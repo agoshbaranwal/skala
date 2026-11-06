@@ -1,0 +1,384 @@
+{
+ "id": "albumsales",
+ "name": "Album sales",
+ "group": "Pop culture",
+ "property": "Copies sold",
+ "top": "Best-selling",
+ "bottom": "Least-selling",
+ "format": {
+  "sig": 3
+ },
+ "cards": [
+  {
+   "id": "albumsales-1",
+   "label": "Thriller",
+   "detail": "Michael Jackson, 1982",
+   "value": 70000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums"
+  },
+  {
+   "id": "albumsales-2",
+   "label": "Back in Black",
+   "detail": "AC/DC, 1980",
+   "value": 50000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums"
+  },
+  {
+   "id": "albumsales-3",
+   "label": "The Dark Side of the Moon",
+   "detail": "Pink Floyd, 1973",
+   "value": 45000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums"
+  },
+  {
+   "id": "albumsales-4",
+   "label": "Hotel California",
+   "detail": "Eagles, 1976",
+   "value": 42000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums"
+  },
+  {
+   "id": "albumsales-5",
+   "label": "Rumours",
+   "detail": "Fleetwood Mac, 1977",
+   "value": 40000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums"
+  },
+  {
+   "id": "albumsales-6",
+   "label": "Led Zeppelin IV",
+   "detail": "Led Zeppelin, 1971",
+   "value": 37000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums"
+  },
+  {
+   "id": "albumsales-7",
+   "label": "Bad",
+   "detail": "Michael Jackson, 1987",
+   "value": 35000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums"
+  },
+  {
+   "id": "albumsales-8",
+   "label": "Jagged Little Pill",
+   "detail": "Alanis Morissette, 1995",
+   "value": 33000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums"
+  },
+  {
+   "id": "albumsales-9",
+   "label": "Abbey Road",
+   "detail": "The Beatles, 1969",
+   "value": 30000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums"
+  },
+  {
+   "id": "albumsales-10",
+   "label": "Come Away with Me",
+   "detail": "Norah Jones, 2002",
+   "value": 28000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums"
+  },
+  {
+   "id": "albumsales-11",
+   "label": "Titanic (soundtrack)",
+   "detail": "James Horner film score, 1997",
+   "value": 27000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums"
+  },
+  {
+   "id": "albumsales-12",
+   "label": "Unplugged",
+   "detail": "Eric Clapton, 1992",
+   "value": 26000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums"
+  },
+  {
+   "id": "albumsales-13",
+   "label": "Dilwale Dulhania Le Jayenge",
+   "detail": "Bollywood soundtrack by Jatin–Lalit, 1995",
+   "value": 25000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_India"
+  },
+  {
+   "id": "albumsales-14",
+   "label": "Millennium",
+   "detail": "Backstreet Boys, 1999",
+   "value": 24000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums"
+  },
+  {
+   "id": "albumsales-15",
+   "label": "Spice",
+   "detail": "Spice Girls, 1996",
+   "value": 23000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums"
+  },
+  {
+   "id": "albumsales-16",
+   "label": "(What's the Story) Morning Glory?",
+   "detail": "Oasis, 1995",
+   "value": 22000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums"
+  },
+  {
+   "id": "albumsales-17",
+   "label": "Like a Virgin",
+   "detail": "Madonna, 1984",
+   "value": 21000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums"
+  },
+  {
+   "id": "albumsales-18",
+   "label": "Romanza",
+   "detail": "Andrea Bocelli, 1997",
+   "value": 20000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums"
+  },
+  {
+   "id": "albumsales-19",
+   "label": "Oxygène",
+   "detail": "Jean-Michel Jarre, 1976",
+   "value": 18000000,
+   "source": "https://en.wikipedia.org/wiki/Oxyg%C3%A8ne"
+  },
+  {
+   "id": "albumsales-20",
+   "label": "No Need to Argue",
+   "detail": "The Cranberries, 1994",
+   "value": 17000000,
+   "source": "https://en.wikipedia.org/wiki/No_Need_to_Argue"
+  },
+  {
+   "id": "albumsales-21",
+   "label": "Graceland",
+   "detail": "Paul Simon, 1986",
+   "value": 16000000,
+   "source": "https://en.wikipedia.org/wiki/Graceland_(album)"
+  },
+  {
+   "id": "albumsales-22",
+   "label": "The Fame",
+   "detail": "Lady Gaga, 2008",
+   "value": 15000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_of_the_21st_century"
+  },
+  {
+   "id": "albumsales-23",
+   "label": "Aquarium",
+   "detail": "Aqua, 1997",
+   "value": 14000000,
+   "source": "https://en.wikipedia.org/wiki/Aquarium_(Aqua_album)"
+  },
+  {
+   "id": "albumsales-24",
+   "label": "Laundry Service",
+   "detail": "Shakira, 2001",
+   "value": 13000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_of_the_21st_century"
+  },
+  {
+   "id": "albumsales-25",
+   "label": "Dil To Pagal Hai",
+   "detail": "Bollywood soundtrack by Uttam Singh, 1997",
+   "value": 12500000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_India"
+  },
+  {
+   "id": "albumsales-26",
+   "label": "Momentos",
+   "detail": "Julio Iglesias, 1982",
+   "value": 12000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Latin_albums"
+  },
+  {
+   "id": "albumsales-27",
+   "label": "Back to Bedlam",
+   "detail": "James Blunt, 2004",
+   "value": 11000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_of_the_21st_century"
+  },
+  {
+   "id": "albumsales-28",
+   "label": "Frozen (soundtrack)",
+   "detail": "Disney film soundtrack, 2013",
+   "value": 10000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_of_the_21st_century"
+  },
+  {
+   "id": "albumsales-29",
+   "label": "Elephunk",
+   "detail": "Black Eyed Peas, 2003",
+   "value": 9000000,
+   "source": "https://en.wikipedia.org/wiki/Elephunk"
+  },
+  {
+   "id": "albumsales-30",
+   "label": "Buena Vista Social Club",
+   "detail": "Cuban musicians' ensemble, 1997",
+   "value": 8000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Latin_albums"
+  },
+  {
+   "id": "albumsales-31",
+   "label": "Greatest Works of Art",
+   "detail": "Jay Chou, 2022",
+   "value": 7200000,
+   "source": "https://en.wikipedia.org/wiki/Greatest_Works_of_Art"
+  },
+  {
+   "id": "albumsales-32",
+   "label": "OK Computer",
+   "detail": "Radiohead, 1997",
+   "value": 6900000,
+   "source": "https://en.wikipedia.org/wiki/OK_Computer"
+  },
+  {
+   "id": "albumsales-33",
+   "label": "FML",
+   "detail": "Seventeen, 2023",
+   "value": 6392515,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_South_Korea"
+  },
+  {
+   "id": "albumsales-34",
+   "label": "Fever",
+   "detail": "Kylie Minogue, 2001",
+   "value": 6000000,
+   "source": "https://en.wikipedia.org/wiki/Fever_(Kylie_Minogue_album)"
+  },
+  {
+   "id": "albumsales-35",
+   "label": "5-Star",
+   "detail": "Stray Kids, 2023",
+   "value": 5357008,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_South_Korea"
+  },
+  {
+   "id": "albumsales-36",
+   "label": "Pure Heroine",
+   "detail": "Lorde, 2013",
+   "value": 5000000,
+   "source": "https://en.wikipedia.org/wiki/Pure_Heroine"
+  },
+  {
+   "id": "albumsales-37",
+   "label": "Debut",
+   "detail": "Björk, 1993",
+   "value": 4700000,
+   "source": "https://en.wikipedia.org/wiki/Debut_(Bj%C3%B6rk_album)"
+  },
+  {
+   "id": "albumsales-38",
+   "label": "Ölürüm Sana",
+   "detail": "Tarkan, 1997",
+   "value": 4500000,
+   "source": "https://en.wikipedia.org/wiki/%C3%96l%C3%BCr%C3%BCm_Sana_(album)"
+  },
+  {
+   "id": "albumsales-39",
+   "label": "Worldbeat",
+   "detail": "Kaoma, 1989",
+   "value": 4000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Latin_albums"
+  },
+  {
+   "id": "albumsales-40",
+   "label": "Sueños Líquidos",
+   "detail": "Maná, 1997",
+   "value": 3500000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Latin_albums"
+  },
+  {
+   "id": "albumsales-41",
+   "label": "5×20 All the Best!!",
+   "detail": "Arashi, 2019",
+   "value": 3300400,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_Japan"
+  },
+  {
+   "id": "albumsales-42",
+   "label": "Born Pink",
+   "detail": "Blackpink, 2022",
+   "value": 3066220,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_South_Korea"
+  },
+  {
+   "id": "albumsales-43",
+   "label": "Hijas del Tomate",
+   "detail": "Las Ketchup, 2002",
+   "value": 2600000,
+   "source": "https://en.wikipedia.org/wiki/Hijas_del_Tomate"
+  },
+  {
+   "id": "albumsales-44",
+   "label": "Voyage",
+   "detail": "ABBA, 2021",
+   "value": 2500000,
+   "source": "https://en.wikipedia.org/wiki/Voyage_(ABBA_album)"
+  },
+  {
+   "id": "albumsales-45",
+   "label": "Get Up",
+   "detail": "NewJeans, 2023",
+   "value": 2357912,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_South_Korea"
+  },
+  {
+   "id": "albumsales-46",
+   "label": "Mi Reflejo",
+   "detail": "Christina Aguilera, 2000",
+   "value": 2200000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Latin_albums"
+  },
+  {
+   "id": "albumsales-47",
+   "label": "YHLQMDLG",
+   "detail": "Bad Bunny, 2020",
+   "value": 2000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Latin_albums"
+  },
+  {
+   "id": "albumsales-48",
+   "label": "Blackstar",
+   "detail": "David Bowie, 2016",
+   "value": 1900000,
+   "source": "https://en.wikipedia.org/wiki/Blackstar_(album)"
+  },
+  {
+   "id": "albumsales-49",
+   "label": "Ready to Be",
+   "detail": "Twice, 2023",
+   "value": 1674143,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_South_Korea"
+  },
+  {
+   "id": "albumsales-50",
+   "label": "Wings",
+   "detail": "BTS, 2016",
+   "value": 1528355,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_South_Korea"
+  },
+  {
+   "id": "albumsales-51",
+   "label": "Don't Fight the Feeling",
+   "detail": "Exo, 2021",
+   "value": 1326189,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_South_Korea"
+  },
+  {
+   "id": "albumsales-52",
+   "label": "Hounds of Love",
+   "detail": "Kate Bush, 1985",
+   "value": 1100000,
+   "source": "https://en.wikipedia.org/wiki/Hounds_of_Love"
+  },
+  {
+   "id": "albumsales-53",
+   "label": "To Pimp a Butterfly",
+   "detail": "Kendrick Lamar, 2015",
+   "value": 1000000,
+   "source": "https://en.wikipedia.org/wiki/To_Pimp_a_Butterfly"
+  }
+ ]
+}

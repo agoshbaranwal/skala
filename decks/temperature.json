@@ -1,0 +1,435 @@
+{
+  "id": "temperature",
+  "name": "Temperature",
+  "group": "Nature and science",
+  "property": "Temperature",
+  "top": "Hottest",
+  "bottom": "Coldest",
+  "format": {
+    "suffix": "°C",
+    "sig": 3,
+    "compactFrom": 1000000
+  },
+  "cards": [
+    {
+      "id": "temperature-1",
+      "label": "Absolute zero",
+      "detail": "The coldest anything can ever be",
+      "value": -273,
+      "source": "https://en.wikipedia.org/wiki/Absolute_zero"
+    },
+    {
+      "id": "temperature-2",
+      "label": "Liquid hydrogen boils",
+      "detail": "Rocket fuel kept in super-cold tanks",
+      "value": -253,
+      "source": "https://en.wikipedia.org/wiki/Liquid_hydrogen"
+    },
+    {
+      "id": "temperature-3",
+      "label": "Pluto's surface",
+      "detail": "Average on the icy dwarf planet",
+      "value": -229,
+      "source": "https://en.wikipedia.org/wiki/Pluto"
+    },
+    {
+      "id": "temperature-4",
+      "label": "Nitrogen freezes",
+      "detail": "The main gas in air turns solid",
+      "value": -210,
+      "source": "https://en.wikipedia.org/wiki/Nitrogen"
+    },
+    {
+      "id": "temperature-5",
+      "label": "Liquid nitrogen boils",
+      "detail": "Used by doctors to freeze off warts",
+      "value": -196,
+      "source": "https://en.wikipedia.org/wiki/Liquid_nitrogen"
+    },
+    {
+      "id": "temperature-6",
+      "label": "Liquid oxygen boils",
+      "detail": "Pale blue liquid used in rockets",
+      "value": -183,
+      "source": "https://en.wikipedia.org/wiki/Liquid_oxygen"
+    },
+    {
+      "id": "temperature-7",
+      "label": "Moon's surface at night",
+      "detail": "After the Sun has set on the lunar surface",
+      "value": -171,
+      "source": "https://en.wikipedia.org/wiki/Moon"
+    },
+    {
+      "id": "temperature-8",
+      "label": "Natural gas turns liquid",
+      "detail": "Chilled so tankers can ship it",
+      "value": -162,
+      "source": "https://en.wikipedia.org/wiki/Liquefied_natural_gas"
+    },
+    {
+      "id": "temperature-9",
+      "label": "Alcohol freezes",
+      "detail": "Pure ethanol turns solid",
+      "value": -114,
+      "source": "https://en.wikipedia.org/wiki/Ethanol"
+    },
+    {
+      "id": "temperature-10",
+      "label": "Coldest air on Earth",
+      "detail": "Record at Vostok Station, Antarctica",
+      "value": -89,
+      "source": "https://en.wikipedia.org/wiki/Vostok_Station"
+    },
+    {
+      "id": "temperature-11",
+      "label": "Dry ice turns to gas",
+      "detail": "Frozen carbon dioxide skips being a liquid",
+      "value": -78,
+      "source": "https://en.wikipedia.org/wiki/Dry_ice"
+    },
+    {
+      "id": "temperature-12",
+      "label": "Oymyakon's record low",
+      "detail": "Russian village, coldest town on Earth",
+      "value": -68,
+      "source": "https://en.wikipedia.org/wiki/Oymyakon"
+    },
+    {
+      "id": "temperature-13",
+      "label": "Average on Mars",
+      "detail": "Mean surface temperature of the red planet",
+      "value": -60,
+      "source": "https://en.wikipedia.org/wiki/Mars"
+    },
+    {
+      "id": "temperature-14",
+      "label": "Liquid mercury freezes",
+      "detail": "The metal in old thermometers turns solid",
+      "value": -39,
+      "source": "https://en.wikipedia.org/wiki/Mercury_(element)"
+    },
+    {
+      "id": "temperature-15",
+      "label": "Salty brine freezes",
+      "detail": "Lowest freezing point salt water can reach",
+      "value": -21,
+      "source": "https://en.wikipedia.org/wiki/Brine"
+    },
+    {
+      "id": "temperature-16",
+      "label": "Home freezer",
+      "detail": "Standard setting for frozen food",
+      "value": -18,
+      "source": "https://en.wikipedia.org/wiki/Refrigerator"
+    },
+    {
+      "id": "temperature-17",
+      "label": "Seawater freezes",
+      "detail": "Salt lets the sea stay liquid below ice point",
+      "value": -2,
+      "source": "https://en.wikipedia.org/wiki/Seawater"
+    },
+    {
+      "id": "temperature-18",
+      "label": "Ice melts",
+      "detail": "Fixed point of the Celsius scale",
+      "value": 0,
+      "source": "https://en.wikipedia.org/wiki/Celsius"
+    },
+    {
+      "id": "temperature-19",
+      "label": "Fridge",
+      "detail": "Best setting for keeping food fresh",
+      "value": 4,
+      "source": "https://en.wikipedia.org/wiki/Refrigerator"
+    },
+    {
+      "id": "temperature-20",
+      "label": "Earth's average",
+      "detail": "Mean surface temperature of the planet",
+      "value": 15,
+      "source": "https://en.wikipedia.org/wiki/Global_surface_temperature"
+    },
+    {
+      "id": "temperature-21",
+      "label": "Gallium melts",
+      "detail": "A metal that melts in your hand",
+      "value": 30,
+      "source": "https://en.wikipedia.org/wiki/Gallium"
+    },
+    {
+      "id": "temperature-22",
+      "label": "Human body",
+      "detail": "Normal internal temperature",
+      "value": 37,
+      "source": "https://en.wikipedia.org/wiki/Human_body_temperature"
+    },
+    {
+      "id": "temperature-23",
+      "label": "Europe's hottest day",
+      "detail": "Record set in Floridia, Sicily",
+      "value": 49,
+      "source": "https://en.wikipedia.org/wiki/Floridia"
+    },
+    {
+      "id": "temperature-24",
+      "label": "World's hottest day",
+      "detail": "Official record, Death Valley, California",
+      "value": 57,
+      "source": "https://en.wikipedia.org/wiki/Highest_temperature_recorded_on_Earth"
+    },
+    {
+      "id": "temperature-25",
+      "label": "Chicken safely cooked",
+      "detail": "Minimum inside temperature advised",
+      "value": 74,
+      "source": "https://en.wikipedia.org/wiki/Chicken_as_food"
+    },
+    {
+      "id": "temperature-26",
+      "label": "Alcohol boils",
+      "detail": "Pure ethanol turns to vapour",
+      "value": 78,
+      "source": "https://en.wikipedia.org/wiki/Ethanol"
+    },
+    {
+      "id": "temperature-27",
+      "label": "Espresso water",
+      "detail": "Water leaving the machine onto the coffee",
+      "value": 88,
+      "source": "https://en.wikipedia.org/wiki/Espresso"
+    },
+    {
+      "id": "temperature-28",
+      "label": "Water boils",
+      "detail": "At sea level",
+      "value": 100,
+      "source": "https://en.wikipedia.org/wiki/Celsius"
+    },
+    {
+      "id": "temperature-29",
+      "label": "Pressure cooker",
+      "detail": "Water's boiling point under extra pressure",
+      "value": 121,
+      "source": "https://en.wikipedia.org/wiki/Pressure_cooker"
+    },
+    {
+      "id": "temperature-30",
+      "label": "Sugar caramelises",
+      "detail": "Table sugar starts to turn brown",
+      "value": 170,
+      "source": "https://en.wikipedia.org/wiki/Caramelization"
+    },
+    {
+      "id": "temperature-31",
+      "label": "Popcorn pops",
+      "detail": "The kernel's shell bursts open",
+      "value": 180,
+      "source": "https://en.wikipedia.org/wiki/Popcorn"
+    },
+    {
+      "id": "temperature-32",
+      "label": "Tin melts",
+      "detail": "Soft metal once used for toy soldiers",
+      "value": 232,
+      "source": "https://en.wikipedia.org/wiki/Tin"
+    },
+    {
+      "id": "temperature-33",
+      "label": "Lead melts",
+      "detail": "Heavy, soft metal with a low melting point",
+      "value": 327,
+      "source": "https://en.wikipedia.org/wiki/Lead"
+    },
+    {
+      "id": "temperature-34",
+      "label": "Liquid mercury boils",
+      "detail": "The liquid metal turns to vapour",
+      "value": 357,
+      "source": "https://en.wikipedia.org/wiki/Mercury_(element)"
+    },
+    {
+      "id": "temperature-35",
+      "label": "Planet Mercury by day",
+      "detail": "Peak daytime heat on the planet nearest the Sun",
+      "value": 427,
+      "source": "https://en.wikipedia.org/wiki/Mercury_(planet)"
+    },
+    {
+      "id": "temperature-36",
+      "label": "Venus's surface",
+      "detail": "Average under its thick clouds",
+      "value": 464,
+      "source": "https://en.wikipedia.org/wiki/Venus"
+    },
+    {
+      "id": "temperature-37",
+      "label": "Pizza oven",
+      "detail": "Wood-fired oven for a true Neapolitan pizza",
+      "value": 485,
+      "source": "https://en.wikipedia.org/wiki/Neapolitan_pizza"
+    },
+    {
+      "id": "temperature-38",
+      "label": "Aluminium melts",
+      "detail": "Metal of cans and foil",
+      "value": 660,
+      "source": "https://en.wikipedia.org/wiki/Aluminium"
+    },
+    {
+      "id": "temperature-39",
+      "label": "Table salt melts",
+      "detail": "Common salt becomes a liquid",
+      "value": 801,
+      "source": "https://en.wikipedia.org/wiki/Sodium_chloride"
+    },
+    {
+      "id": "temperature-40",
+      "label": "Gold melts",
+      "detail": "Precious metal turns liquid",
+      "value": 1064,
+      "source": "https://en.wikipedia.org/wiki/Gold"
+    },
+    {
+      "id": "temperature-41",
+      "label": "Runny lava",
+      "detail": "Basalt lava, like in Hawaii and Iceland",
+      "value": 1200,
+      "source": "https://en.wikipedia.org/wiki/Lava"
+    },
+    {
+      "id": "temperature-42",
+      "label": "Candle flame",
+      "detail": "Its hottest, faint blue part",
+      "value": 1400,
+      "source": "https://en.wikipedia.org/wiki/Candle"
+    },
+    {
+      "id": "temperature-43",
+      "label": "Iron melts",
+      "detail": "The main metal in steel",
+      "value": 1538,
+      "source": "https://en.wikipedia.org/wiki/Iron"
+    },
+    {
+      "id": "temperature-44",
+      "label": "Space Shuttle re-entry",
+      "detail": "Heat on the shuttle's tiles coming home",
+      "value": 1650,
+      "source": "https://en.wikipedia.org/wiki/Space_Shuttle_thermal_protection_system"
+    },
+    {
+      "id": "temperature-45",
+      "label": "Platinum melts",
+      "detail": "Precious metal used in jewellery",
+      "value": 1768,
+      "source": "https://en.wikipedia.org/wiki/Platinum"
+    },
+    {
+      "id": "temperature-46",
+      "label": "Propane torch flame",
+      "detail": "Hottest flame of an air-fed blowtorch",
+      "value": 2000,
+      "source": "https://en.wikipedia.org/wiki/Propane_torch"
+    },
+    {
+      "id": "temperature-47",
+      "label": "Proxima Centauri",
+      "detail": "Surface of the nearest star to the Sun",
+      "value": 2560,
+      "source": "https://en.wikipedia.org/wiki/Proxima_Centauri"
+    },
+    {
+      "id": "temperature-48",
+      "label": "Tungsten melts",
+      "detail": "Metal with the highest melting point",
+      "value": 3422,
+      "source": "https://en.wikipedia.org/wiki/Tungsten"
+    },
+    {
+      "id": "temperature-49",
+      "label": "KELT-9b",
+      "detail": "Day side of the hottest known exoplanet",
+      "value": 4300,
+      "source": "https://en.wikipedia.org/wiki/KELT-9b"
+    },
+    {
+      "id": "temperature-50",
+      "label": "Sun's surface",
+      "detail": "The visible glowing layer",
+      "value": 5500,
+      "source": "https://en.wikipedia.org/wiki/Sun"
+    },
+    {
+      "id": "temperature-51",
+      "label": "Sirius",
+      "detail": "Surface of the brightest star in the night sky",
+      "value": 9570,
+      "source": "https://en.wikipedia.org/wiki/Sirius"
+    },
+    {
+      "id": "temperature-52",
+      "label": "Rigel",
+      "detail": "Surface of the blue supergiant in Orion",
+      "value": 11800,
+      "source": "https://en.wikipedia.org/wiki/Rigel"
+    },
+    {
+      "id": "temperature-53",
+      "label": "Lightning bolt",
+      "detail": "Air heated by the flash",
+      "value": 30000,
+      "source": "https://en.wikipedia.org/wiki/Lightning"
+    },
+    {
+      "id": "temperature-54",
+      "label": "Wolf–Rayet star",
+      "detail": "Surface of one of the hottest stars known",
+      "value": 200000,
+      "source": "https://en.wikipedia.org/wiki/WR_102"
+    },
+    {
+      "id": "temperature-55",
+      "label": "Neutron star",
+      "detail": "Surface of a well-studied lone neutron star",
+      "value": 434000,
+      "source": "https://en.wikipedia.org/wiki/Neutron_star"
+    },
+    {
+      "id": "temperature-56",
+      "label": "Sun's corona",
+      "detail": "The Sun's outer halo, seen in eclipses",
+      "value": 3000000,
+      "source": "https://en.wikipedia.org/wiki/Solar_corona"
+    },
+    {
+      "id": "temperature-57",
+      "label": "Sun's core",
+      "detail": "Where hydrogen fuses into helium",
+      "value": 15700000,
+      "source": "https://en.wikipedia.org/wiki/Sun"
+    },
+    {
+      "id": "temperature-58",
+      "label": "ITER fusion plasma",
+      "detail": "Planned heat inside the reactor in France",
+      "value": 150000000,
+      "source": "https://en.wikipedia.org/wiki/ITER"
+    },
+    {
+      "id": "temperature-59",
+      "label": "Inside a supernova",
+      "detail": "An exploding star",
+      "value": 10000000000,
+      "source": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(temperature)"
+    },
+    {
+      "id": "temperature-60",
+      "label": "Large Hadron Collider",
+      "detail": "Highest temperature ever made by people",
+      "value": 5500000000000,
+      "source": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(temperature)"
+    }
+  ]
+}

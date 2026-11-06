@@ -1,0 +1,434 @@
+{
+ "id": "height",
+ "name": "Height",
+ "group": "Big and small",
+ "property": "Height",
+ "top": "Tallest",
+ "bottom": "Shortest",
+ "format": {
+  "suffix": " m",
+  "compactFrom": null
+ },
+ "cards": [
+  {
+   "id": "height-1",
+   "label": "Michelangelo's David",
+   "detail": "Marble statue of the biblical hero, in Florence",
+   "value": 5,
+   "source": "https://en.wikipedia.org/wiki/David_(Michelangelo)"
+  },
+  {
+   "id": "height-2",
+   "label": "Merlion",
+   "detail": "Half-lion, half-fish statue spouting water in Singapore",
+   "value": 9,
+   "source": "https://en.wikipedia.org/wiki/Merlion"
+  },
+  {
+   "id": "height-3",
+   "label": "Parthenon",
+   "detail": "Marble temple on the Acropolis of Athens",
+   "value": 14,
+   "source": "https://en.wikipedia.org/wiki/Parthenon"
+  },
+  {
+   "id": "height-4",
+   "label": "Great Sphinx of Giza",
+   "detail": "Lion-bodied limestone figure beside the pyramids",
+   "value": 20,
+   "source": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza"
+  },
+  {
+   "id": "height-5",
+   "label": "Louvre Pyramid",
+   "detail": "Glass and steel entrance to the Paris museum",
+   "value": 22,
+   "source": "https://en.wikipedia.org/wiki/Louvre_Pyramid"
+  },
+  {
+   "id": "height-6",
+   "label": "Brandenburg Gate",
+   "detail": "Neoclassical gateway in central Berlin",
+   "value": 26,
+   "source": "https://en.wikipedia.org/wiki/Brandenburg_Gate"
+  },
+  {
+   "id": "height-7",
+   "label": "Christ the Redeemer",
+   "detail": "Statue above Rio de Janeiro, not counting its pedestal",
+   "value": 30,
+   "source": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)"
+  },
+  {
+   "id": "height-8",
+   "label": "Tian Tan Buddha",
+   "detail": "Seated bronze Buddha on Lantau Island, Hong Kong",
+   "value": 34,
+   "source": "https://en.wikipedia.org/wiki/Tian_Tan_Buddha"
+  },
+  {
+   "id": "height-9",
+   "label": "Temple of Heaven",
+   "detail": "Beijing's round Hall of Prayer for Good Harvests",
+   "value": 38,
+   "source": "https://en.wikipedia.org/wiki/Temple_of_Heaven"
+  },
+  {
+   "id": "height-10",
+   "label": "Pantheon",
+   "detail": "Roman temple, from its floor up to the dome's opening",
+   "value": 43,
+   "source": "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  },
+  {
+   "id": "height-11",
+   "label": "Colosseum",
+   "detail": "Rome's ancient amphitheatre, its outer wall",
+   "value": 48,
+   "source": "https://en.wikipedia.org/wiki/Colosseum"
+  },
+  {
+   "id": "height-12",
+   "label": "Niagara Falls",
+   "detail": "Falls on the Canada and United States border",
+   "value": 51,
+   "source": "https://en.wikipedia.org/wiki/Niagara_Falls"
+  },
+  {
+   "id": "height-13",
+   "label": "Leaning Tower of Pisa",
+   "detail": "Tilting bell tower in Italy, on its lower side",
+   "value": 56,
+   "source": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa"
+  },
+  {
+   "id": "height-14",
+   "label": "Seljalandsfoss",
+   "detail": "Icelandic waterfall you can walk behind",
+   "value": 60,
+   "source": "https://en.wikipedia.org/wiki/Seljalandsfoss"
+  },
+  {
+   "id": "height-15",
+   "label": "Sydney Opera House",
+   "detail": "Sail-roofed arts venue on Sydney Harbour",
+   "value": 65,
+   "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+  },
+  {
+   "id": "height-16",
+   "label": "Taj Mahal",
+   "detail": "White marble mausoleum in Agra, India",
+   "value": 73,
+   "source": "https://en.wikipedia.org/wiki/Taj_Mahal"
+  },
+  {
+   "id": "height-17",
+   "label": "General Sherman tree",
+   "detail": "Giant sequoia, the largest tree on Earth by volume",
+   "value": 84,
+   "source": "https://en.wikipedia.org/wiki/General_Sherman_(tree)"
+  },
+  {
+   "id": "height-18",
+   "label": "Statue of Liberty",
+   "detail": "New York's copper statue, from the ground to the torch",
+   "value": 93,
+   "source": "https://en.wikipedia.org/wiki/Statue_of_Liberty"
+  },
+  {
+   "id": "height-19",
+   "label": "Atomium",
+   "detail": "Giant steel model of an iron crystal in Brussels",
+   "value": 102,
+   "source": "https://en.wikipedia.org/wiki/Atomium"
+  },
+  {
+   "id": "height-20",
+   "label": "Victoria Falls",
+   "detail": "Curtain of water between Zambia and Zimbabwe",
+   "value": 108,
+   "source": "https://en.wikipedia.org/wiki/Victoria_Falls"
+  },
+  {
+   "id": "height-21",
+   "label": "Hyperion",
+   "detail": "Californian coast redwood, the tallest known tree",
+   "value": 116,
+   "source": "https://en.wikipedia.org/wiki/Hyperion_(tree)"
+  },
+  {
+   "id": "height-22",
+   "label": "Great Pyramid of Giza",
+   "detail": "Egypt's biggest pyramid, as it stands today",
+   "value": 139,
+   "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+  },
+  {
+   "id": "height-23",
+   "label": "Ulm Minster",
+   "detail": "Gothic church in Germany, to the tip of its steeple",
+   "value": 162,
+   "source": "https://en.wikipedia.org/wiki/Ulm_Minster"
+  },
+  {
+   "id": "height-24",
+   "label": "Sagrada Família",
+   "detail": "Gaudí's basilica in Barcelona, to its tallest tower",
+   "value": 173,
+   "source": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia"
+  },
+  {
+   "id": "height-25",
+   "label": "Statue of Unity",
+   "detail": "Statue of Sardar Patel in Gujarat, India",
+   "value": 182,
+   "source": "https://en.wikipedia.org/wiki/Statue_of_Unity"
+  },
+  {
+   "id": "height-26",
+   "label": "Golden Gate Bridge",
+   "detail": "San Francisco bridge, its towers above the water",
+   "value": 227,
+   "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge"
+  },
+  {
+   "id": "height-27",
+   "label": "Jog Falls",
+   "detail": "Monsoon waterfall on the Sharavati River, India",
+   "value": 253,
+   "source": "https://en.wikipedia.org/wiki/Jog_Falls"
+  },
+  {
+   "id": "height-28",
+   "label": "Grande Dixence Dam",
+   "detail": "Concrete dam wall high in the Swiss Alps",
+   "value": 285,
+   "source": "https://en.wikipedia.org/wiki/Grande_Dixence_Dam"
+  },
+  {
+   "id": "height-29",
+   "label": "The Shard",
+   "detail": "Glass-clad skyscraper beside London Bridge",
+   "value": 310,
+   "source": "https://en.wikipedia.org/wiki/The_Shard"
+  },
+  {
+   "id": "height-30",
+   "label": "Eiffel Tower",
+   "detail": "Iron lattice tower in Paris, antennas included",
+   "value": 330,
+   "source": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+  },
+  {
+   "id": "height-31",
+   "label": "Uluru",
+   "detail": "Sandstone monolith, above the central Australian plain",
+   "value": 348,
+   "source": "https://en.wikipedia.org/wiki/Uluru"
+  },
+  {
+   "id": "height-32",
+   "label": "Empire State Building",
+   "detail": "Art Deco skyscraper in New York, to its roof",
+   "value": 381,
+   "source": "https://en.wikipedia.org/wiki/Empire_State_Building"
+  },
+  {
+   "id": "height-33",
+   "label": "Petronas Towers",
+   "detail": "Twin skyscrapers in Kuala Lumpur, Malaysia",
+   "value": 452,
+   "source": "https://en.wikipedia.org/wiki/Petronas_Towers"
+  },
+  {
+   "id": "height-34",
+   "label": "CN Tower",
+   "detail": "Concrete communications tower in Toronto",
+   "value": 553,
+   "source": "https://en.wikipedia.org/wiki/CN_Tower"
+  },
+  {
+   "id": "height-35",
+   "label": "Canton Tower",
+   "detail": "Twisting TV tower in Guangzhou, antenna included",
+   "value": 604,
+   "source": "https://en.wikipedia.org/wiki/Canton_Tower"
+  },
+  {
+   "id": "height-36",
+   "label": "Tokyo Skytree",
+   "detail": "Broadcasting and observation tower in Tokyo",
+   "value": 634,
+   "source": "https://en.wikipedia.org/wiki/Tokyo_Skytree"
+  },
+  {
+   "id": "height-37",
+   "label": "Yosemite Falls",
+   "detail": "Waterfall in California, all its drops together",
+   "value": 739,
+   "source": "https://en.wikipedia.org/wiki/Yosemite_Falls"
+  },
+  {
+   "id": "height-38",
+   "label": "Burj Khalifa",
+   "detail": "Skyscraper in Dubai, the world's tallest building",
+   "value": 828,
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa"
+  },
+  {
+   "id": "height-39",
+   "label": "El Capitan",
+   "detail": "Granite cliff in Yosemite, from base to summit",
+   "value": 914,
+   "source": "https://en.wikipedia.org/wiki/El_Capitan"
+  },
+  {
+   "id": "height-40",
+   "label": "Angel Falls",
+   "detail": "Venezuelan waterfall, the highest unbroken drop",
+   "value": 979,
+   "source": "https://en.wikipedia.org/wiki/Angel_Falls"
+  },
+  {
+   "id": "height-41",
+   "label": "Table Mountain",
+   "detail": "Cape Town's level-topped landmark",
+   "value": 1085,
+   "source": "https://en.wikipedia.org/wiki/Table_Mountain"
+  },
+  {
+   "id": "height-42",
+   "label": "Mount Vesuvius",
+   "detail": "Volcano overlooking the Bay of Naples",
+   "value": 1281,
+   "source": "https://en.wikipedia.org/wiki/Mount_Vesuvius"
+  },
+  {
+   "id": "height-43",
+   "label": "Ben Nevis",
+   "detail": "The highest mountain in the British Isles",
+   "value": 1345,
+   "source": "https://en.wikipedia.org/wiki/Ben_Nevis"
+  },
+  {
+   "id": "height-44",
+   "label": "Mount Tai",
+   "detail": "Sacred mountain in Shandong, China, climbed by steps",
+   "value": 1533,
+   "source": "https://en.wikipedia.org/wiki/Mount_Tai"
+  },
+  {
+   "id": "height-45",
+   "label": "Hallasan",
+   "detail": "Shield volcano on Jeju Island, South Korea",
+   "value": 1947,
+   "source": "https://en.wikipedia.org/wiki/Hallasan"
+  },
+  {
+   "id": "height-46",
+   "label": "Mount Kosciuszko",
+   "detail": "The highest mountain on mainland Australia",
+   "value": 2228,
+   "source": "https://en.wikipedia.org/wiki/Mount_Kosciuszko"
+  },
+  {
+   "id": "height-47",
+   "label": "Mount Taranaki",
+   "detail": "Near-perfect volcanic cone in New Zealand",
+   "value": 2518,
+   "source": "https://en.wikipedia.org/wiki/Mount_Taranaki"
+  },
+  {
+   "id": "height-48",
+   "label": "Mount Olympus",
+   "detail": "Home of the gods in Greek myth",
+   "value": 2918,
+   "source": "https://en.wikipedia.org/wiki/Mount_Olympus"
+  },
+  {
+   "id": "height-49",
+   "label": "Fansipan",
+   "detail": "Vietnam's highest peak, reached by cable car",
+   "value": 3147,
+   "source": "https://en.wikipedia.org/wiki/Fansipan"
+  },
+  {
+   "id": "height-50",
+   "label": "Mount Fuji",
+   "detail": "Snow-capped volcano and symbol of Japan",
+   "value": 3776,
+   "source": "https://en.wikipedia.org/wiki/Mount_Fuji"
+  },
+  {
+   "id": "height-51",
+   "label": "Mount Kinabalu",
+   "detail": "Granite peak in Sabah, on the island of Borneo",
+   "value": 4095,
+   "source": "https://en.wikipedia.org/wiki/Mount_Kinabalu"
+  },
+  {
+   "id": "height-52",
+   "label": "Matterhorn",
+   "detail": "Pyramid-shaped peak on the Swiss-Italian border",
+   "value": 4478,
+   "source": "https://en.wikipedia.org/wiki/Matterhorn"
+  },
+  {
+   "id": "height-53",
+   "label": "Mont Blanc",
+   "detail": "The highest mountain in the Alps",
+   "value": 4806,
+   "source": "https://en.wikipedia.org/wiki/Mont_Blanc"
+  },
+  {
+   "id": "height-54",
+   "label": "Mount Ararat",
+   "detail": "Snow-capped volcano in eastern Turkey",
+   "value": 5137,
+   "source": "https://en.wikipedia.org/wiki/Mount_Ararat"
+  },
+  {
+   "id": "height-55",
+   "label": "Mount Elbrus",
+   "detail": "Twin-summit volcano in the Caucasus, Russia",
+   "value": 5642,
+   "source": "https://en.wikipedia.org/wiki/Mount_Elbrus"
+  },
+  {
+   "id": "height-56",
+   "label": "Kilimanjaro",
+   "detail": "Tanzania's free-standing volcano, Africa's highest",
+   "value": 5895,
+   "source": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro"
+  },
+  {
+   "id": "height-57",
+   "label": "Denali",
+   "detail": "Alaska's peak, the highest in North America",
+   "value": 6190,
+   "source": "https://en.wikipedia.org/wiki/Denali"
+  },
+  {
+   "id": "height-58",
+   "label": "Aconcagua",
+   "detail": "Argentine peak, the highest outside Asia",
+   "value": 6961,
+   "source": "https://en.wikipedia.org/wiki/Aconcagua"
+  },
+  {
+   "id": "height-59",
+   "label": "Annapurna",
+   "detail": "Himalayan massif in central Nepal",
+   "value": 8091,
+   "source": "https://en.wikipedia.org/wiki/Annapurna"
+  },
+  {
+   "id": "height-60",
+   "label": "Mount Everest",
+   "detail": "On the Nepal-China border, the world's highest",
+   "value": 8849,
+   "source": "https://en.wikipedia.org/wiki/Mount_Everest"
+  }
+ ]
+}

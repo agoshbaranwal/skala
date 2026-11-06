@@ -1,0 +1,142 @@
+{
+ "decks": [
+  {
+   "id": "boxoffice",
+   "name": "Box office",
+   "group": "Money",
+   "file": "boxoffice.json"
+  },
+  {
+   "id": "networth",
+   "name": "Net worth",
+   "group": "Money",
+   "file": "networth.json"
+  },
+  {
+   "id": "price",
+   "name": "Price",
+   "group": "Money",
+   "file": "price.json"
+  },
+  {
+   "id": "area",
+   "name": "Area",
+   "group": "Big and small",
+   "file": "area.json"
+  },
+  {
+   "id": "depth",
+   "name": "Depth",
+   "group": "Big and small",
+   "file": "depth.json"
+  },
+  {
+   "id": "distance",
+   "name": "Distance",
+   "group": "Big and small",
+   "file": "distance.json"
+  },
+  {
+   "id": "elevation",
+   "name": "Elevation",
+   "group": "Big and small",
+   "file": "elevation.json"
+  },
+  {
+   "id": "height",
+   "name": "Height",
+   "group": "Big and small",
+   "file": "height.json"
+  },
+  {
+   "id": "weight",
+   "name": "Weight",
+   "group": "Big and small",
+   "file": "weight.json"
+  },
+  {
+   "id": "horsepower",
+   "name": "Horsepower",
+   "group": "Nature and science",
+   "file": "horsepower.json"
+  },
+  {
+   "id": "lifespan",
+   "name": "Lifespan",
+   "group": "Nature and science",
+   "file": "lifespan.json"
+  },
+  {
+   "id": "speed",
+   "name": "Speed",
+   "group": "Nature and science",
+   "file": "speed.json"
+  },
+  {
+   "id": "temperature",
+   "name": "Temperature",
+   "group": "Nature and science",
+   "file": "temperature.json"
+  },
+  {
+   "id": "albumsales",
+   "name": "Album sales",
+   "group": "Pop culture",
+   "file": "albumsales.json"
+  },
+  {
+   "id": "gamesales",
+   "name": "Game sales",
+   "group": "Pop culture",
+   "file": "gamesales.json"
+  },
+  {
+   "id": "followers",
+   "name": "Instagram followers",
+   "group": "Pop culture",
+   "file": "followers.json"
+  },
+  {
+   "id": "streams",
+   "name": "Spotify streams",
+   "group": "Pop culture",
+   "file": "streams.json"
+  },
+  {
+   "id": "population",
+   "name": "Population",
+   "group": "World",
+   "file": "population.json"
+  },
+  {
+   "id": "stadiums",
+   "name": "Stadium capacity",
+   "group": "World",
+   "file": "stadiums.json"
+  },
+  {
+   "id": "founded",
+   "name": "Year founded",
+   "group": "World",
+   "file": "founded.json"
+  },
+  {
+   "id": "calories",
+   "name": "Calories",
+   "group": "Food and time",
+   "file": "calories.json"
+  },
+  {
+   "id": "duration",
+   "name": "Duration",
+   "group": "Food and time",
+   "file": "duration.json"
+  },
+  {
+   "id": "preptime",
+   "name": "Prep time",
+   "group": "Food and time",
+   "file": "preptime.json"
+  }
+ ]
+}

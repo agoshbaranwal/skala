@@ -1,0 +1,13 @@
+{
+  "name": "rankup",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A card-ordering game: one engine, many decks, any site.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "decks": "node scripts/check-decks.mjs",
+    "test": "node --test test/engine.test.mjs && node scripts/check-decks.mjs",
+    "play": "python3 test/play.py"
+  }
+}

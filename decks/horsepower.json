@@ -1,0 +1,427 @@
+{
+ "id": "horsepower",
+ "name": "Horsepower",
+ "group": "Nature and science",
+ "property": "Power",
+ "top": "Most powerful",
+ "bottom": "Least powerful",
+ "format": {
+  "suffix": " hp",
+  "compactFrom": 1000000
+ },
+ "cards": [
+  {
+   "id": "horsepower-1",
+   "label": "Benz Patent-Motorwagen",
+   "detail": "The first true petrol car, built in Germany",
+   "value": 1,
+   "source": "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen"
+  },
+  {
+   "id": "horsepower-2",
+   "label": "Original Vespa scooter",
+   "detail": "Italy's first Vespa, from just after the war",
+   "value": 3,
+   "source": "https://www.autoevolution.com/moto/vespa-98-1946.html"
+  },
+  {
+   "id": "horsepower-3",
+   "label": "Peel P50",
+   "detail": "Tiny one-seat car from the Isle of Man",
+   "value": 4,
+   "source": "https://en.wikipedia.org/wiki/Peel_P50"
+  },
+  {
+   "id": "horsepower-4",
+   "label": "Hero Splendor",
+   "detail": "India's best-selling commuter motorbike",
+   "value": 8,
+   "source": "https://en.wikipedia.org/wiki/Hero_Splendor"
+  },
+  {
+   "id": "horsepower-5",
+   "label": "Citroën 2CV",
+   "detail": "France's tin-snail car, the first version",
+   "value": 9,
+   "source": "https://en.wikipedia.org/wiki/Citro%C3%ABn_2CV"
+  },
+  {
+   "id": "horsepower-6",
+   "label": "Wright Flyer",
+   "detail": "The first powered aeroplane to fly",
+   "value": 12,
+   "source": "https://en.wikipedia.org/wiki/Wright_Flyer"
+  },
+  {
+   "id": "horsepower-7",
+   "label": "Tata Ace",
+   "detail": "Small Indian delivery truck, the first model",
+   "value": 16,
+   "source": "https://en.wikipedia.org/wiki/Tata_Ace"
+  },
+  {
+   "id": "horsepower-8",
+   "label": "Ford Model T",
+   "detail": "The car that put America on wheels",
+   "value": 20,
+   "source": "https://en.wikipedia.org/wiki/Ford_Model_T"
+  },
+  {
+   "id": "horsepower-9",
+   "label": "Ferguson TE20 tractor",
+   "detail": "The little grey Fergie, with its first engine",
+   "value": 23,
+   "source": "https://en.wikipedia.org/wiki/Ferguson_TE20"
+  },
+  {
+   "id": "horsepower-10",
+   "label": "Trabant",
+   "detail": "East Germany's plastic-bodied people's car",
+   "value": 26,
+   "source": "https://en.wikipedia.org/wiki/Trabant"
+  },
+  {
+   "id": "horsepower-11",
+   "label": "Original Mini",
+   "detail": "Britain's tiny car with wheels at each corner",
+   "value": 34,
+   "source": "https://en.wikipedia.org/wiki/Mini"
+  },
+  {
+   "id": "horsepower-12",
+   "label": "Tata Nano",
+   "detail": "India's tiny budget car",
+   "value": 37,
+   "source": "https://en.wikipedia.org/wiki/Tata_Nano"
+  },
+  {
+   "id": "horsepower-13",
+   "label": "Ford Model A",
+   "detail": "The car that replaced the Model T",
+   "value": 40,
+   "source": "https://en.wikipedia.org/wiki/Ford_Model_A_(1927%E2%80%931931)"
+  },
+  {
+   "id": "horsepower-14",
+   "label": "Royal Enfield Interceptor",
+   "detail": "Retro twin-cylinder motorbike",
+   "value": 47,
+   "source": "https://en.wikipedia.org/wiki/Royal_Enfield_Interceptor_650"
+  },
+  {
+   "id": "horsepower-15",
+   "label": "Land Rover Series I",
+   "detail": "The very first Land Rover off-roader",
+   "value": 50,
+   "source": "https://en.wikipedia.org/wiki/Land_Rover_Series"
+  },
+  {
+   "id": "horsepower-16",
+   "label": "Piper J-3 Cub",
+   "detail": "Yellow light plane many pilots learned on",
+   "value": 65,
+   "source": "https://en.wikipedia.org/wiki/Piper_J-3_Cub"
+  },
+  {
+   "id": "horsepower-17",
+   "label": "Citroën DS",
+   "detail": "Sleek French car that rides on oil and gas",
+   "value": 75,
+   "source": "https://en.wikipedia.org/wiki/Citro%C3%ABn_DS"
+  },
+  {
+   "id": "horsepower-18",
+   "label": "BMW R 18",
+   "detail": "Big-engined German cruiser motorbike",
+   "value": 91,
+   "source": "https://bmw-motorrad.co.uk/en/models/heritage/r18-2024.html"
+  },
+  {
+   "id": "horsepower-19",
+   "label": "Volkswagen Golf GTI",
+   "detail": "The first hot hatchback, the original model",
+   "value": 108,
+   "source": "https://en.wikipedia.org/wiki/Volkswagen_Golf_Mk1"
+  },
+  {
+   "id": "horsepower-20",
+   "label": "Mazda MX-5",
+   "detail": "Small Japanese two-seat sports car, first model",
+   "value": 115,
+   "source": "https://en.wikipedia.org/wiki/Mazda_MX-5_(NA)"
+  },
+  {
+   "id": "horsepower-21",
+   "label": "DeLorean DMC-12",
+   "detail": "Steel sports car from Back to the Future",
+   "value": 130,
+   "source": "https://en.wikipedia.org/wiki/DMC_DeLorean"
+  },
+  {
+   "id": "horsepower-22",
+   "label": "Cessna Skyhawk",
+   "detail": "Four-seat light plane, today's model",
+   "value": 180,
+   "source": "https://en.wikipedia.org/wiki/Cessna_172"
+  },
+  {
+   "id": "horsepower-23",
+   "label": "BYD Atto 3",
+   "detail": "Chinese electric family SUV",
+   "value": 201,
+   "source": "https://en.wikipedia.org/wiki/BYD_Atto_3"
+  },
+  {
+   "id": "horsepower-24",
+   "label": "Spirit of St. Louis",
+   "detail": "Plane flown solo, non-stop across the Atlantic",
+   "value": 223,
+   "source": "https://en.wikipedia.org/wiki/Spirit_of_St._Louis"
+  },
+  {
+   "id": "horsepower-25",
+   "label": "Jaguar E-Type",
+   "detail": "British sports car of the swinging sixties",
+   "value": 265,
+   "source": "https://en.wikipedia.org/wiki/Jaguar_E-Type"
+  },
+  {
+   "id": "horsepower-26",
+   "label": "Kawasaki Ninja H2R",
+   "detail": "Supercharged track-only motorbike",
+   "value": 326,
+   "source": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_H2"
+  },
+  {
+   "id": "horsepower-27",
+   "label": "Lamborghini Countach",
+   "detail": "Wedge-shaped Italian supercar, the first one",
+   "value": 370,
+   "source": "https://en.wikipedia.org/wiki/Lamborghini_Countach"
+  },
+  {
+   "id": "horsepower-28",
+   "label": "Bell JetRanger",
+   "detail": "Small turbine helicopter",
+   "value": 400,
+   "source": "https://en.wikipedia.org/wiki/Bell_206"
+  },
+  {
+   "id": "horsepower-29",
+   "label": "Ferrari F40",
+   "detail": "Ferrari's turbocharged supercar of the eighties",
+   "value": 471,
+   "source": "https://en.wikipedia.org/wiki/Ferrari_F40"
+  },
+  {
+   "id": "horsepower-30",
+   "label": "Nissan GT-R",
+   "detail": "Japanese supercar nicknamed Godzilla",
+   "value": 562,
+   "source": "https://en.wikipedia.org/wiki/Nissan_GT-R"
+  },
+  {
+   "id": "horsepower-31",
+   "label": "McLaren F1",
+   "detail": "British road car with the driver in the middle",
+   "value": 618,
+   "source": "https://en.wikipedia.org/wiki/McLaren_F1"
+  },
+  {
+   "id": "horsepower-32",
+   "label": "Lamborghini Aventador",
+   "detail": "Italian V12 supercar, the original version",
+   "value": 690,
+   "source": "https://en.wikipedia.org/wiki/Lamborghini_Aventador"
+  },
+  {
+   "id": "horsepower-33",
+   "label": "Volvo FH16 truck",
+   "detail": "Swedish heavy truck with its strongest engine",
+   "value": 769,
+   "source": "https://en.wikipedia.org/wiki/Volvo_FH"
+  },
+  {
+   "id": "horsepower-34",
+   "label": "Caterpillar D11",
+   "detail": "Giant bulldozer",
+   "value": 850,
+   "source": "https://en.wikipedia.org/wiki/Caterpillar_D11"
+  },
+  {
+   "id": "horsepower-35",
+   "label": "Bugatti Veyron",
+   "detail": "French hypercar, the standard model",
+   "value": 987,
+   "source": "https://en.wikipedia.org/wiki/Bugatti_Veyron"
+  },
+  {
+   "id": "horsepower-36",
+   "label": "Big Bud tractor",
+   "detail": "The world's biggest farm tractor, as upgraded",
+   "value": 1100,
+   "source": "https://en.wikipedia.org/wiki/Big_Bud_747"
+  },
+  {
+   "id": "horsepower-37",
+   "label": "Koenigsegg One:1",
+   "detail": "Hypercar built in Sweden",
+   "value": 1341,
+   "source": "https://en.wikipedia.org/wiki/Koenigsegg_Agera"
+  },
+  {
+   "id": "horsepower-38",
+   "label": "Bugatti Chiron",
+   "detail": "The hypercar that replaced the Veyron",
+   "value": 1479,
+   "source": "https://en.wikipedia.org/wiki/Bugatti_Chiron"
+  },
+  {
+   "id": "horsepower-39",
+   "label": "Rimac Nevera",
+   "detail": "All-electric hypercar from Croatia",
+   "value": 1888,
+   "source": "https://en.wikipedia.org/wiki/Rimac_Nevera"
+  },
+  {
+   "id": "horsepower-40",
+   "label": "Turbinia",
+   "detail": "The first ship driven by steam turbines",
+   "value": 2100,
+   "source": "https://en.wikipedia.org/wiki/Turbinia"
+  },
+  {
+   "id": "horsepower-41",
+   "label": "Douglas DC-3",
+   "detail": "Classic propeller airliner, both engines",
+   "value": 2400,
+   "source": "https://en.wikipedia.org/wiki/Douglas_DC-3"
+  },
+  {
+   "id": "horsepower-42",
+   "label": "Indian WDM-2 locomotive",
+   "detail": "Workhorse diesel of India's railways",
+   "value": 2600,
+   "source": "https://en.wikipedia.org/wiki/Indian_locomotive_class_WDM-2"
+  },
+  {
+   "id": "horsepower-43",
+   "label": "Class 66 locomotive",
+   "detail": "Diesel freight engine in Britain and Europe",
+   "value": 3200,
+   "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66"
+  },
+  {
+   "id": "horsepower-44",
+   "label": "EMD SD70ACe locomotive",
+   "detail": "American freight diesel locomotive",
+   "value": 4300,
+   "source": "https://en.wikipedia.org/wiki/EMD_SD70_series"
+  },
+  {
+   "id": "horsepower-45",
+   "label": "BelAZ giant dump truck",
+   "detail": "Biggest mining truck, both engines together",
+   "value": 4600,
+   "source": "https://en.wikipedia.org/wiki/BelAZ_75710"
+  },
+  {
+   "id": "horsepower-46",
+   "label": "ATR 72 airliner",
+   "detail": "Turboprop airliner, both engines together",
+   "value": 5500,
+   "source": "https://en.wikipedia.org/wiki/ATR_72"
+  },
+  {
+   "id": "horsepower-47",
+   "label": "Union Pacific Big Boy",
+   "detail": "Huge American steam locomotive",
+   "value": 6290,
+   "source": "https://en.wikipedia.org/wiki/Union_Pacific_Big_Boy"
+  },
+  {
+   "id": "horsepower-48",
+   "label": "Siemens Vectron",
+   "detail": "European electric locomotive",
+   "value": 8600,
+   "source": "https://en.wikipedia.org/wiki/Siemens_Vectron"
+  },
+  {
+   "id": "horsepower-49",
+   "label": "Top Fuel dragster",
+   "detail": "Drag-racing car that burns nitromethane",
+   "value": 11000,
+   "source": "https://en.wikipedia.org/wiki/Top_Fuel"
+  },
+  {
+   "id": "horsepower-50",
+   "label": "Kuznetsov NK-12 engine",
+   "detail": "The most powerful propeller aircraft engine",
+   "value": 15000,
+   "source": "https://en.wikipedia.org/wiki/Kuznetsov_NK-12"
+  },
+  {
+   "id": "horsepower-51",
+   "label": "Original Eurostar train",
+   "detail": "High-speed train through the Channel Tunnel",
+   "value": 16414,
+   "source": "https://en.wikipedia.org/wiki/British_Rail_Class_373"
+  },
+  {
+   "id": "horsepower-52",
+   "label": "Mil Mi-26 helicopter",
+   "detail": "Heaviest-lifting helicopter, both engines",
+   "value": 22800,
+   "source": "https://en.wikipedia.org/wiki/Mil_Mi-26"
+  },
+  {
+   "id": "horsepower-53",
+   "label": "Saturn V F-1 turbopump",
+   "detail": "Turbine feeding one Apollo moon-rocket engine",
+   "value": 55000,
+   "source": "https://en.wikipedia.org/wiki/Rocketdyne_F-1"
+  },
+  {
+   "id": "horsepower-54",
+   "label": "RMS Mauretania",
+   "detail": "Record-breaking Cunard liner, as launched",
+   "value": 68000,
+   "source": "https://en.wikipedia.org/wiki/RMS_Mauretania_(1906)"
+  },
+  {
+   "id": "horsepower-55",
+   "label": "Arktika icebreaker",
+   "detail": "Russian nuclear-powered icebreaker",
+   "value": 80000,
+   "source": "https://en.wikipedia.org/wiki/Arktika_(2016_icebreaker)"
+  },
+  {
+   "id": "horsepower-56",
+   "label": "Emma Mærsk",
+   "detail": "Giant container ship's single main engine",
+   "value": 107390,
+   "source": "https://en.wikipedia.org/wiki/Emma_M%C3%A6rsk"
+  },
+  {
+   "id": "horsepower-57",
+   "label": "Queen Mary 2",
+   "detail": "Ocean liner, all its engines together",
+   "value": 157000,
+   "source": "https://en.wikipedia.org/wiki/Queen_Mary_2"
+  },
+  {
+   "id": "horsepower-58",
+   "label": "SS United States",
+   "detail": "The fastest ocean liner ever built",
+   "value": 240000,
+   "source": "https://en.wikipedia.org/wiki/SS_United_States"
+  },
+  {
+   "id": "horsepower-59",
+   "label": "Space Shuttle main engines",
+   "detail": "All three engines at full power",
+   "value": 37000000,
+   "source": "https://www.nasa.gov/news-release/nasa-2004-news-releases-21"
+  }
+ ]
+}

@@ -1,0 +1,434 @@
+{
+ "id": "networth",
+ "name": "Net worth",
+ "group": "Money",
+ "property": "Worth",
+ "top": "Richest",
+ "bottom": "Least rich",
+ "format": {
+  "prefix": "$",
+  "sig": 3
+ },
+ "cards": [
+  {
+   "id": "networth-1",
+   "label": "Serena Williams",
+   "detail": "American tennis champion",
+   "value": 350000000,
+   "source": "https://www.forbes.com/profile/serena-williams/"
+  },
+  {
+   "id": "networth-2",
+   "label": "Reese Witherspoon",
+   "detail": "American actor and film producer",
+   "value": 440000000,
+   "source": "https://www.forbes.com/profile/reese-witherspoon/"
+  },
+  {
+   "id": "networth-3",
+   "label": "Barbra Streisand",
+   "detail": "American singer and actor",
+   "value": 510000000,
+   "source": "https://www.forbes.com/profile/barbra-streisand/"
+  },
+  {
+   "id": "networth-4",
+   "label": "Celine Dion",
+   "detail": "Canadian singer",
+   "value": 570000000,
+   "source": "https://www.forbes.com/profile/celine-dion/"
+  },
+  {
+   "id": "networth-5",
+   "label": "Kylie Jenner",
+   "detail": "Founder of Kylie Cosmetics",
+   "value": 670000000,
+   "source": "https://www.forbes.com/profile/kylie-jenner/"
+  },
+  {
+   "id": "networth-6",
+   "label": "Selena Gomez",
+   "detail": "Singer, actor, founder of Rare Beauty",
+   "value": 700000000,
+   "source": "https://www.forbes.com/profile/selena-gomez/"
+  },
+  {
+   "id": "networth-7",
+   "label": "Madonna",
+   "detail": "American pop singer",
+   "value": 850000000,
+   "source": "https://www.forbes.com/profile/madonna/"
+  },
+  {
+   "id": "networth-8",
+   "label": "Rihanna",
+   "detail": "Barbadian singer, founder of Fenty Beauty",
+   "value": 1000000000,
+   "source": "https://www.forbes.com/profile/rihanna/"
+  },
+  {
+   "id": "networth-9",
+   "label": "Lionel Messi",
+   "detail": "Argentine footballer",
+   "value": 1100000000,
+   "source": "https://www.forbes.com/profile/lionel-messi/"
+  },
+  {
+   "id": "networth-10",
+   "label": "Cristiano Ronaldo",
+   "detail": "Portuguese footballer",
+   "value": 1200000000,
+   "source": "https://www.forbes.com/profile/cristiano-ronaldo/"
+  },
+  {
+   "id": "networth-11",
+   "label": "LeBron James",
+   "detail": "American basketball star",
+   "value": 1400000000,
+   "source": "https://www.forbes.com/profile/lebron-james/"
+  },
+  {
+   "id": "networth-12",
+   "label": "Tiger Woods",
+   "detail": "American golf champion",
+   "value": 1500000000,
+   "source": "https://www.forbes.com/profile/tiger-woods/"
+  },
+  {
+   "id": "networth-13",
+   "label": "Magic Johnson",
+   "detail": "Basketball legend turned business investor",
+   "value": 1600000000,
+   "source": "https://www.forbes.com/profile/magic-johnson/"
+  },
+  {
+   "id": "networth-14",
+   "label": "Kim Kardashian",
+   "detail": "TV personality, co-founder of Skims",
+   "value": 1900000000,
+   "source": "https://www.forbes.com/profile/kim-kardashian/"
+  },
+  {
+   "id": "networth-15",
+   "label": "Taylor Swift",
+   "detail": "American singer-songwriter",
+   "value": 2000000000,
+   "source": "https://www.forbes.com/profile/taylor-swift/"
+  },
+  {
+   "id": "networth-16",
+   "label": "Evan Spiegel",
+   "detail": "Co-founder of Snapchat",
+   "value": 2200000000,
+   "source": "https://www.forbes.com/profile/evan-spiegel/"
+  },
+  {
+   "id": "networth-17",
+   "label": "Richard Branson",
+   "detail": "British founder of the Virgin group",
+   "value": 2800000000,
+   "source": "https://www.forbes.com/profile/richard-branson/"
+  },
+  {
+   "id": "networth-18",
+   "label": "Oprah Winfrey",
+   "detail": "American talk-show host",
+   "value": 3200000000,
+   "source": "https://www.forbes.com/profile/oprah-winfrey/"
+  },
+  {
+   "id": "networth-19",
+   "label": "Sam Altman",
+   "detail": "Head of ChatGPT maker OpenAI",
+   "value": 3400000000,
+   "source": "https://www.forbes.com/profile/sam-altman/"
+  },
+  {
+   "id": "networth-20",
+   "label": "Michael Jordan",
+   "detail": "Retired Chicago Bulls star",
+   "value": 4300000000,
+   "source": "https://www.forbes.com/profile/michael-jordan/"
+  },
+  {
+   "id": "networth-21",
+   "label": "Miuccia Prada",
+   "detail": "Italian head of the Prada fashion house",
+   "value": 4800000000,
+   "source": "https://www.forbes.com/profile/miuccia-prada/"
+  },
+  {
+   "id": "networth-22",
+   "label": "George Lucas",
+   "detail": "American creator of Star Wars",
+   "value": 5200000000,
+   "source": "https://www.forbes.com/profile/george-lucas/"
+  },
+  {
+   "id": "networth-23",
+   "label": "Mark Cuban",
+   "detail": "American investor, ex-Shark Tank star",
+   "value": 6000000000,
+   "source": "https://www.forbes.com/profile/mark-cuban/"
+  },
+  {
+   "id": "networth-24",
+   "label": "Steven Spielberg",
+   "detail": "American director of Jaws and E.T.",
+   "value": 7100000000,
+   "source": "https://www.forbes.com/profile/steven-spielberg/"
+  },
+  {
+   "id": "networth-25",
+   "label": "Melanie Perkins",
+   "detail": "Australian co-founder of Canva",
+   "value": 7600000000,
+   "source": "https://www.forbes.com/profile/melanie-perkins/"
+  },
+  {
+   "id": "networth-26",
+   "label": "Marc Benioff",
+   "detail": "American founder of Salesforce",
+   "value": 8000000000,
+   "source": "https://www.forbes.com/profile/marc-benioff/"
+  },
+  {
+   "id": "networth-27",
+   "label": "Azim Premji",
+   "detail": "Indian founder chairman of Wipro",
+   "value": 8700000000,
+   "source": "https://www.forbes.com/profile/azim-premji/"
+  },
+  {
+   "id": "networth-28",
+   "label": "Brian Chesky",
+   "detail": "Co-founder of Airbnb",
+   "value": 9500000000,
+   "source": "https://www.forbes.com/profile/brian-chesky/"
+  },
+  {
+   "id": "networth-29",
+   "label": "Daniel Ek",
+   "detail": "Swedish co-founder of Spotify",
+   "value": 9900000000,
+   "source": "https://www.forbes.com/profile/daniel-ek/"
+  },
+  {
+   "id": "networth-30",
+   "label": "Tobi Lütke",
+   "detail": "German-born founder of Canadian firm Shopify",
+   "value": 10700000000,
+   "source": "https://www.forbes.com/profile/tobi-lutke/"
+  },
+  {
+   "id": "networth-31",
+   "label": "Ralph Lauren",
+   "detail": "American fashion designer",
+   "value": 14100000000,
+   "source": "https://www.forbes.com/profile/ralph-lauren/"
+  },
+  {
+   "id": "networth-32",
+   "label": "James Dyson",
+   "detail": "British inventor of the bagless vacuum",
+   "value": 15000000000,
+   "source": "https://www.forbes.com/profile/james-dyson/"
+  },
+  {
+   "id": "networth-33",
+   "label": "Johann Rupert",
+   "detail": "South African owner of Cartier's parent",
+   "value": 16100000000,
+   "source": "https://www.forbes.com/profile/johann-rupert/"
+  },
+  {
+   "id": "networth-34",
+   "label": "Jan Koum",
+   "detail": "Ukrainian-born co-founder of WhatsApp",
+   "value": 17100000000,
+   "source": "https://www.forbes.com/profile/jan-koum/"
+  },
+  {
+   "id": "networth-35",
+   "label": "Jorge Paulo Lemann",
+   "detail": "Brazilian investor behind brewer AB InBev",
+   "value": 19800000000,
+   "source": "https://www.forbes.com/profile/jorge-paulo-lemann/"
+  },
+  {
+   "id": "networth-36",
+   "label": "Stefan Persson",
+   "detail": "Swedish chairman of clothing chain H&M",
+   "value": 24200000000,
+   "source": "https://www.forbes.com/profile/stefan-persson/"
+  },
+  {
+   "id": "networth-37",
+   "label": "Gina Rinehart",
+   "detail": "Australian mining magnate",
+   "value": 25500000000,
+   "source": "https://www.forbes.com/profile/gina-rinehart/"
+  },
+  {
+   "id": "networth-38",
+   "label": "Jay Y. Lee",
+   "detail": "South Korean chairman of Samsung Electronics",
+   "value": 27000000000,
+   "source": "https://www.forbes.com/profile/jay-y-lee/"
+  },
+  {
+   "id": "networth-39",
+   "label": "Jack Ma",
+   "detail": "Chinese founder of Alibaba",
+   "value": 29100000000,
+   "source": "https://www.forbes.com/profile/jack-ma/"
+  },
+  {
+   "id": "networth-40",
+   "label": "Phil Knight",
+   "detail": "American co-founder of Nike",
+   "value": 31100000000,
+   "source": "https://www.forbes.com/profile/phil-knight/"
+  },
+  {
+   "id": "networth-41",
+   "label": "Eduardo Saverin",
+   "detail": "Brazilian-born Facebook co-founder",
+   "value": 35900000000,
+   "source": "https://www.forbes.com/profile/eduardo-saverin/"
+  },
+  {
+   "id": "networth-42",
+   "label": "Alain Wertheimer",
+   "detail": "French co-owner of Chanel",
+   "value": 39400000000,
+   "source": "https://www.forbes.com/profile/alain-wertheimer/"
+  },
+  {
+   "id": "networth-43",
+   "label": "Li Ka-shing",
+   "detail": "Hong Kong tycoon behind CK Hutchison",
+   "value": 47000000000,
+   "source": "https://www.forbes.com/profile/li-ka-shing/"
+  },
+  {
+   "id": "networth-44",
+   "label": "Giovanni Ferrero",
+   "detail": "Italian head of Nutella maker Ferrero",
+   "value": 48800000000,
+   "source": "https://www.forbes.com/profile/giovanni-ferrero/"
+  },
+  {
+   "id": "networth-45",
+   "label": "Masayoshi Son",
+   "detail": "Japanese founder of SoftBank",
+   "value": 51500000000,
+   "source": "https://www.forbes.com/profile/masayoshi-son/"
+  },
+  {
+   "id": "networth-46",
+   "label": "Ma Huateng",
+   "detail": "Chinese founder of Tencent",
+   "value": 53800000000,
+   "source": "https://www.forbes.com/profile/ma-huateng/"
+  },
+  {
+   "id": "networth-47",
+   "label": "Tadashi Yanai",
+   "detail": "Japanese founder of Uniqlo",
+   "value": 61800000000,
+   "source": "https://www.forbes.com/profile/tadashi-yanai/"
+  },
+  {
+   "id": "networth-48",
+   "label": "Zhang Yiming",
+   "detail": "Chinese founder of TikTok owner ByteDance",
+   "value": 69300000000,
+   "source": "https://www.forbes.com/profile/zhang-yiming/"
+  },
+  {
+   "id": "networth-49",
+   "label": "Mukesh Ambani",
+   "detail": "Indian chairman of Reliance Industries",
+   "value": 99700000000,
+   "source": "https://www.forbes.com/profile/mukesh-ambani/"
+  },
+  {
+   "id": "networth-50",
+   "label": "Bill Gates",
+   "detail": "American co-founder of Microsoft",
+   "value": 108000000000,
+   "source": "https://www.forbes.com/profile/bill-gates/"
+  },
+  {
+   "id": "networth-51",
+   "label": "Carlos Slim",
+   "detail": "Mexican telecoms tycoon",
+   "value": 125000000000,
+   "source": "https://www.forbes.com/profile/carlos-slim-helu/"
+  },
+  {
+   "id": "networth-52",
+   "label": "Alice Walton",
+   "detail": "American Walmart heiress and art patron",
+   "value": 134000000000,
+   "source": "https://www.forbes.com/profile/alice-walton/"
+  },
+  {
+   "id": "networth-53",
+   "label": "Warren Buffett",
+   "detail": "American investor behind Berkshire Hathaway",
+   "value": 149000000000,
+   "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires"
+  },
+  {
+   "id": "networth-54",
+   "label": "Jensen Huang",
+   "detail": "Co-founder and CEO of chip maker Nvidia",
+   "value": 154000000000,
+   "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires"
+  },
+  {
+   "id": "networth-55",
+   "label": "Bernard Arnault",
+   "detail": "French head of luxury group LVMH",
+   "value": 171000000000,
+   "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires"
+  },
+  {
+   "id": "networth-56",
+   "label": "Larry Ellison",
+   "detail": "American co-founder of Oracle",
+   "value": 190000000000,
+   "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires"
+  },
+  {
+   "id": "networth-57",
+   "label": "Mark Zuckerberg",
+   "detail": "American founder of Facebook",
+   "value": 222000000000,
+   "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires"
+  },
+  {
+   "id": "networth-58",
+   "label": "Sergey Brin",
+   "detail": "Moscow-born co-founder of Google",
+   "value": 237000000000,
+   "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires"
+  },
+  {
+   "id": "networth-59",
+   "label": "Larry Page",
+   "detail": "American co-founder of Google",
+   "value": 257000000000,
+   "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires"
+  },
+  {
+   "id": "networth-60",
+   "label": "Elon Musk",
+   "detail": "CEO of Tesla and SpaceX",
+   "value": 839000000000,
+   "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires"
+  }
+ ]
+}

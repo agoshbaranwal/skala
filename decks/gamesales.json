@@ -1,0 +1,377 @@
+{
+ "id": "gamesales",
+ "name": "Game sales",
+ "group": "Pop culture",
+ "property": "Copies sold",
+ "top": "Best-selling",
+ "bottom": "Least-selling",
+ "format": {
+  "sig": 3
+ },
+ "cards": [
+  {
+   "id": "gamesales-1",
+   "label": "Minecraft",
+   "detail": "Survive and build in a world of blocks, 2011",
+   "value": 425000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-2",
+   "label": "Grand Theft Auto V",
+   "detail": "Heists and chaos in Los Santos, 2013",
+   "value": 230000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-3",
+   "label": "Red Dead Redemption 2",
+   "detail": "Wild West action-adventure, 2018",
+   "value": 87000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-4",
+   "label": "Wii Sports",
+   "detail": "Motion-controlled sports bundle, 2006",
+   "value": 82900000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-5",
+   "label": "Mario Kart 8 (Wii U and Switch)",
+   "detail": "Kart racing game, 2014",
+   "value": 79990000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-6",
+   "label": "PUBG: Battlegrounds",
+   "detail": "Battle royale shooter, 2017",
+   "value": 75000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-7",
+   "label": "Terraria",
+   "detail": "2D sandbox adventure, 2011",
+   "value": 70000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-8",
+   "label": "The Witcher 3: Wild Hunt",
+   "detail": "Fantasy role-playing game from Poland, 2015",
+   "value": 65000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-9",
+   "label": "Super Mario Bros.",
+   "detail": "Side-scrolling platformer, 1985",
+   "value": 58000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-10",
+   "label": "Animal Crossing: New Horizons",
+   "detail": "Cosy Nintendo island-building game, 2020",
+   "value": 50290000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-11",
+   "label": "Pokémon Red, Blue and Yellow",
+   "detail": "Monster-catching role-playing game, 1996",
+   "value": 47440000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-12",
+   "label": "Wii Fit and Wii Fit Plus",
+   "detail": "Balance-board fitness game, 2007",
+   "value": 43800000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-13",
+   "label": "Hogwarts Legacy",
+   "detail": "Wizarding-school action role-playing, 2023",
+   "value": 40000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-14",
+   "label": "Mario Kart Wii",
+   "detail": "Kart racing with a steering wheel, 2008",
+   "value": 37380000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-15",
+   "label": "Tetris (Game Boy)",
+   "detail": "Falling-block puzzle, 1989",
+   "value": 35000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Game_Boy_video_games"
+  },
+  {
+   "id": "gamesales-16",
+   "label": "Wii Sports Resort",
+   "detail": "Motion-controlled sports sequel, 2009",
+   "value": 33140000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-17",
+   "label": "Elden Ring",
+   "detail": "Open-world dark fantasy action game, 2022",
+   "value": 30000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-18",
+   "label": "Black Myth: Wukong",
+   "detail": "Chinese myth action game, 2024",
+   "value": 28000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-19",
+   "label": "Call of Duty: Modern Warfare 3",
+   "detail": "Military first-person shooter, 2011",
+   "value": 26500000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-20",
+   "label": "Garry's Mod",
+   "detail": "Physics sandbox for PC, 2006",
+   "value": 25560000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games"
+  },
+  {
+   "id": "gamesales-21",
+   "label": "Euro Truck Simulator 2",
+   "detail": "Truck-driving simulator from Czechia, 2012",
+   "value": 22000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_PC_games"
+  },
+  {
+   "id": "gamesales-22",
+   "label": "Baldur's Gate 3",
+   "detail": "Fantasy role-playing game from Belgium, 2023",
+   "value": 20000000,
+   "source": "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3"
+  },
+  {
+   "id": "gamesales-23",
+   "label": "Monster Hunter Rise",
+   "detail": "Monster-hunting action game, 2021",
+   "value": 19300000,
+   "source": "https://www.capcom.co.jp/ir/english/business/million.html"
+  },
+  {
+   "id": "gamesales-24",
+   "label": "Nintendo Switch Sports",
+   "detail": "Motion-controlled sports, 2022",
+   "value": 18320000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_Switch_video_games"
+  },
+  {
+   "id": "gamesales-25",
+   "label": "Super Mario Bros. Wonder",
+   "detail": "Side-scrolling platformer, 2023",
+   "value": 17440000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_Switch_video_games"
+  },
+  {
+   "id": "gamesales-26",
+   "label": "Resident Evil 4 remake",
+   "detail": "Survival horror remake, 2023",
+   "value": 16000000,
+   "source": "https://www.capcom.co.jp/ir/english/business/million.html"
+  },
+  {
+   "id": "gamesales-27",
+   "label": "Final Fantasy VII",
+   "detail": "Japanese role-playing game, 1997",
+   "value": 15300000,
+   "source": "https://en.wikipedia.org/wiki/Final_Fantasy_VII"
+  },
+  {
+   "id": "gamesales-28",
+   "label": "Halo 3",
+   "detail": "Sci-fi first-person shooter, 2007",
+   "value": 14500000,
+   "source": "https://en.wikipedia.org/wiki/Halo_3"
+  },
+  {
+   "id": "gamesales-29",
+   "label": "Splatoon 2",
+   "detail": "Paint-splatting team shooter, 2017",
+   "value": 13600000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_Switch_video_games"
+  },
+  {
+   "id": "gamesales-30",
+   "label": "Super Mario 64",
+   "detail": "3D platformer, 1996",
+   "value": 11910000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_64_video_games"
+  },
+  {
+   "id": "gamesales-31",
+   "label": "Gran Turismo",
+   "detail": "Racing simulator, 1997",
+   "value": 10850000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_PlayStation_video_games"
+  },
+  {
+   "id": "gamesales-32",
+   "label": "Kingdom Come: Deliverance",
+   "detail": "Medieval role-playing game from Czechia, 2018",
+   "value": 10000000,
+   "source": "https://en.wikipedia.org/wiki/Kingdom_Come:_Deliverance"
+  },
+  {
+   "id": "gamesales-33",
+   "label": "Bloodborne",
+   "detail": "Gothic action role-playing game, 2015",
+   "value": 9300000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_PlayStation_4_video_games"
+  },
+  {
+   "id": "gamesales-34",
+   "label": "Tekken 3",
+   "detail": "3D fighting game, 1997",
+   "value": 8300000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_PlayStation_video_games"
+  },
+  {
+   "id": "gamesales-35",
+   "label": "Clair Obscur: Expedition 33",
+   "detail": "Turn-based fantasy RPG from France, 2025",
+   "value": 8000000,
+   "source": "https://en.wikipedia.org/wiki/Clair_Obscur:_Expedition_33"
+  },
+  {
+   "id": "gamesales-36",
+   "label": "Zelda: Ocarina of Time",
+   "detail": "3D action-adventure, 1998",
+   "value": 7600000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_64_video_games"
+  },
+  {
+   "id": "gamesales-37",
+   "label": "Street Fighter 6",
+   "detail": "One-on-one fighting game, 2023",
+   "value": 7200000,
+   "source": "https://www.capcom.co.jp/ir/english/business/million.html"
+  },
+  {
+   "id": "gamesales-38",
+   "label": "Crash Bandicoot",
+   "detail": "3D platformer, 1996",
+   "value": 6820000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_PlayStation_video_games"
+  },
+  {
+   "id": "gamesales-39",
+   "label": "Zelda: Link's Awakening",
+   "detail": "Remade island adventure, 2019",
+   "value": 6460000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_Switch_video_games"
+  },
+  {
+   "id": "gamesales-40",
+   "label": "Cuphead",
+   "detail": "Cartoon-style run-and-gun, 2017",
+   "value": 6000000,
+   "source": "https://en.wikipedia.org/wiki/Cuphead"
+  },
+  {
+   "id": "gamesales-41",
+   "label": "Super Smash Bros.",
+   "detail": "Crossover fighting game, 1999",
+   "value": 5550000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_64_video_games"
+  },
+  {
+   "id": "gamesales-42",
+   "label": "Disco Elysium",
+   "detail": "Detective role-playing game from Estonia, 2019",
+   "value": 5000000,
+   "source": "https://en.wikipedia.org/wiki/Disco_Elysium"
+  },
+  {
+   "id": "gamesales-43",
+   "label": "Kirby Star Allies",
+   "detail": "Cute co-op platformer, 2018",
+   "value": 4380000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_Switch_video_games"
+  },
+  {
+   "id": "gamesales-44",
+   "label": "Populous",
+   "detail": "God game, 1989",
+   "value": 4000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_PC_games"
+  },
+  {
+   "id": "gamesales-45",
+   "label": "Banjo-Kazooie",
+   "detail": "3D platformer with a bear and bird, 1998",
+   "value": 3650000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_64_video_games"
+  },
+  {
+   "id": "gamesales-46",
+   "label": "Factorio",
+   "detail": "Factory-building strategy, 2016",
+   "value": 3500000,
+   "source": "https://en.wikipedia.org/wiki/Factorio"
+  },
+  {
+   "id": "gamesales-47",
+   "label": "Gris",
+   "detail": "Watercolour puzzle-platformer from Spain, 2018",
+   "value": 3000000,
+   "source": "https://en.wikipedia.org/wiki/Gris_(video_game)"
+  },
+  {
+   "id": "gamesales-48",
+   "label": "E.T. the Extra-Terrestrial",
+   "detail": "Atari 2600 film tie-in, 1982",
+   "value": 2600000,
+   "source": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial_(video_game)"
+  },
+  {
+   "id": "gamesales-49",
+   "label": "Black & White",
+   "detail": "God game for PC, 2001",
+   "value": 2000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_PC_games"
+  },
+  {
+   "id": "gamesales-50",
+   "label": "Celeste",
+   "detail": "Mountain-climbing platformer, 2018",
+   "value": 1700000,
+   "source": "https://en.wikipedia.org/wiki/Celeste_(video_game)"
+  },
+  {
+   "id": "gamesales-51",
+   "label": "Shenmue",
+   "detail": "Open-world Dreamcast adventure, 1999",
+   "value": 1200000,
+   "source": "https://en.wikipedia.org/wiki/Shenmue_(video_game)"
+  },
+  {
+   "id": "gamesales-52",
+   "label": "Untitled Goose Game",
+   "detail": "Mischievous goose puzzle game, 2019",
+   "value": 1000000,
+   "source": "https://en.wikipedia.org/wiki/Untitled_Goose_Game"
+  }
+ ]
+}

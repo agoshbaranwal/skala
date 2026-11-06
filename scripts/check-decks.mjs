@@ -1,0 +1,52 @@
+// Checks decks with the same rules the game uses, plus RankUp's content rules:
+// every card has its own wording and a source URL where its number can be checked.
+//   node scripts/check-decks.mjs                  every deck listed in decks/index.json
+//   node scripts/check-decks.mjs path/to/x.json   one deck file
+// Exit code 1 if anything is not fit to play.
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const E = require("../src/engine.js");
+const MIN_CARDS = 45;
+
+function problemsIn(deck) {
+  const problems = E.checkDeck(deck);
+  for (const k of ["id", "name", "group", "property", "top", "bottom", "format", "cards"]) {
+    if (deck[k] === undefined) problems.push("deck is missing " + k);
+  }
+  const cards = deck.cards || [];
+  if (cards.length < MIN_CARDS) problems.push("only " + cards.length + " cards; aim for 60, at least " + MIN_CARDS);
+  for (const c of cards) {
+    const who = c.id + " (" + c.label + ")";
+    if (!c.id || !c.id.startsWith(deck.id + "-")) problems.push(who + ": id must start with '" + deck.id + "-'");
+    if (!c.source || !/^https:\/\//.test(c.source)) problems.push(who + ": needs a source URL (https://...) where the number can be checked");
+    if (!c.detail) problems.push(who + ": needs a detail line");
+    if ((c.label || "").length > 34) problems.push(who + ": label longer than 34 characters");
+    if ((c.detail || "").length > 60) problems.push(who + ": detail longer than 60 characters");
+    if (/\d{3,}/.test(c.label || "") && deck.format && deck.format.kind !== "year") problems.push(who + ": label has a long number in it; it may give the answer away");
+  }
+  return problems;
+}
+
+function report(deck, expectId) {
+  const problems = problemsIn(deck);
+  if (expectId && deck.id !== expectId) problems.push("index says " + expectId + ", file says " + deck.id);
+  const vals = (deck.cards || []).map((c) => c.value).filter((v) => typeof v === "number").sort((a, b) => a - b);
+  const span = vals.length ? E.format(vals[0], deck.format) + " to " + E.format(vals[vals.length - 1], deck.format) : "no numbers";
+  console.log((problems.length ? "FAIL " : "ok   ") + String(deck.id).padEnd(12) + " " + String((deck.cards || []).length).padStart(3) + " cards  " + span);
+  for (const p of problems) console.log("       - " + p);
+  return problems.length ? 1 : 0;
+}
+
+const arg = process.argv[2];
+if (arg && arg.endsWith(".json") && path.basename(arg) !== "index.json") {
+  process.exit(report(JSON.parse(fs.readFileSync(arg, "utf8"))));
+}
+const dir = path.resolve(arg || "decks");
+const index = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8"));
+let bad = 0;
+for (const d of index.decks) bad += report(JSON.parse(fs.readFileSync(path.join(dir, d.file), "utf8")), d.id);
+console.log(bad ? "\n" + bad + " deck(s) not fit to play" : "\nall " + index.decks.length + " decks fit to play");
+process.exit(bad ? 1 : 0);

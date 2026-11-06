@@ -1,0 +1,433 @@
+{
+ "id": "population",
+ "name": "Population",
+ "group": "World",
+ "property": "Population",
+ "top": "Most people",
+ "bottom": "Fewest people",
+ "format": {
+  "sig": 3
+ },
+ "cards": [
+  {
+   "id": "population-1",
+   "label": "Cocos (Keeling) Islands",
+   "detail": "Australian coral atolls in the Indian Ocean",
+   "value": 593,
+   "source": "https://en.wikipedia.org/wiki/Cocos_(Keeling)_Islands"
+  },
+  {
+   "id": "population-2",
+   "label": "Vatican City",
+   "detail": "World's smallest country, inside Rome",
+   "value": 882,
+   "source": "https://en.wikipedia.org/wiki/Vatican_City"
+  },
+  {
+   "id": "population-3",
+   "label": "Niue",
+   "detail": "Self-governing island in the South Pacific",
+   "value": 1681,
+   "source": "https://en.wikipedia.org/wiki/Niue"
+  },
+  {
+   "id": "population-4",
+   "label": "Norfolk Island",
+   "detail": "Australian island in the Pacific",
+   "value": 2188,
+   "source": "https://en.wikipedia.org/wiki/Norfolk_Island"
+  },
+  {
+   "id": "population-5",
+   "label": "Falkland Islands",
+   "detail": "Remote islands in the South Atlantic",
+   "value": 3662,
+   "source": "https://en.wikipedia.org/wiki/Falkland_Islands"
+  },
+  {
+   "id": "population-6",
+   "label": "Saint Helena",
+   "detail": "Remote Atlantic island, Napoleon's last home",
+   "value": 4439,
+   "source": "https://en.wikipedia.org/wiki/Saint_Helena"
+  },
+  {
+   "id": "population-7",
+   "label": "Tuvalu",
+   "detail": "Pacific island nation of low-lying atolls",
+   "value": 10643,
+   "source": "https://en.wikipedia.org/wiki/Tuvalu"
+  },
+  {
+   "id": "population-8",
+   "label": "Cook Islands",
+   "detail": "Pacific island country linked with New Zealand",
+   "value": 15040,
+   "source": "https://en.wikipedia.org/wiki/Cook_Islands"
+  },
+  {
+   "id": "population-9",
+   "label": "Monaco",
+   "detail": "Tiny principality on the French Riviera",
+   "value": 38857,
+   "source": "https://en.wikipedia.org/wiki/Monaco"
+  },
+  {
+   "id": "population-10",
+   "label": "Greenland",
+   "detail": "World's biggest island, linked to Denmark",
+   "value": 56831,
+   "source": "https://en.wikipedia.org/wiki/Greenland"
+  },
+  {
+   "id": "population-11",
+   "label": "Bermuda",
+   "detail": "British island territory in the Atlantic",
+   "value": 64055,
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population"
+  },
+  {
+   "id": "population-12",
+   "label": "Isle of Man",
+   "detail": "Self-governing island in the Irish Sea",
+   "value": 84975,
+   "source": "https://en.wikipedia.org/wiki/Isle_of_Man"
+  },
+  {
+   "id": "population-13",
+   "label": "Tonga",
+   "detail": "Polynesian kingdom in the South Pacific",
+   "value": 100179,
+   "source": "https://en.wikipedia.org/wiki/Tonga"
+  },
+  {
+   "id": "population-14",
+   "label": "Seychelles",
+   "detail": "Island country in the Indian Ocean",
+   "value": 121355,
+   "source": "https://en.wikipedia.org/wiki/Seychelles"
+  },
+  {
+   "id": "population-15",
+   "label": "Curaçao",
+   "detail": "Dutch Caribbean island off Venezuela",
+   "value": 155826,
+   "source": "https://en.wikipedia.org/wiki/Cura%C3%A7ao"
+  },
+  {
+   "id": "population-16",
+   "label": "Samoa",
+   "detail": "Island country in Polynesia",
+   "value": 205557,
+   "source": "https://en.wikipedia.org/wiki/Samoa"
+  },
+  {
+   "id": "population-17",
+   "label": "Barbados",
+   "detail": "Easternmost island of the Caribbean",
+   "value": 269090,
+   "source": "https://en.wikipedia.org/wiki/Barbados"
+  },
+  {
+   "id": "population-18",
+   "label": "Iceland",
+   "detail": "Nordic island country of volcanoes",
+   "value": 389500,
+   "source": "https://en.wikipedia.org/wiki/Demographics_of_Iceland"
+  },
+  {
+   "id": "population-19",
+   "label": "Brunei",
+   "detail": "Oil-rich sultanate on Borneo",
+   "value": 458600,
+   "source": "https://en.wikipedia.org/wiki/Brunei"
+  },
+  {
+   "id": "population-20",
+   "label": "Maldives",
+   "detail": "Indian Ocean country of coral atolls",
+   "value": 515132,
+   "source": "https://en.wikipedia.org/wiki/Maldives"
+  },
+  {
+   "id": "population-21",
+   "label": "Malta",
+   "detail": "Mediterranean island country",
+   "value": 588254,
+   "source": "https://en.wikipedia.org/wiki/Malta"
+  },
+  {
+   "id": "population-22",
+   "label": "Luxembourg",
+   "detail": "Small country between France and Germany",
+   "value": 643941,
+   "source": "https://en.wikipedia.org/wiki/Luxembourg"
+  },
+  {
+   "id": "population-23",
+   "label": "Djibouti",
+   "detail": "Country on the Horn of Africa",
+   "value": 1066809,
+   "source": "https://en.wikipedia.org/wiki/Djibouti"
+  },
+  {
+   "id": "population-24",
+   "label": "Mauritius",
+   "detail": "Island country east of Madagascar",
+   "value": 1235260,
+   "source": "https://en.wikipedia.org/wiki/Mauritius"
+  },
+  {
+   "id": "population-25",
+   "label": "Hawaii",
+   "detail": "US island state in the Pacific",
+   "value": 1432820,
+   "source": "https://en.wikipedia.org/wiki/Hawaii"
+  },
+  {
+   "id": "population-26",
+   "label": "Zanzibar",
+   "detail": "Spice islands off the coast of Tanzania",
+   "value": 1889773,
+   "source": "https://en.wikipedia.org/wiki/Zanzibar"
+  },
+  {
+   "id": "population-27",
+   "label": "Paris",
+   "detail": "Capital of France (city proper)",
+   "value": 2102650,
+   "source": "https://en.wikipedia.org/wiki/Paris"
+  },
+  {
+   "id": "population-28",
+   "label": "Jamaica",
+   "detail": "Caribbean island country, home of reggae",
+   "value": 2774538,
+   "source": "https://en.wikipedia.org/wiki/Jamaica"
+  },
+  {
+   "id": "population-29",
+   "label": "Buenos Aires",
+   "detail": "Capital of Argentina (city proper)",
+   "value": 3121707,
+   "source": "https://en.wikipedia.org/wiki/Buenos_Aires"
+  },
+  {
+   "id": "population-30",
+   "label": "Mongolia",
+   "detail": "Vast country between Russia and China",
+   "value": 3591120,
+   "source": "https://en.wikipedia.org/wiki/Mongolia"
+  },
+  {
+   "id": "population-31",
+   "label": "Dubai",
+   "detail": "Emirate and city in the UAE (whole emirate)",
+   "value": 3944751,
+   "source": "https://en.wikipedia.org/wiki/Dubai"
+  },
+  {
+   "id": "population-32",
+   "label": "Bali",
+   "detail": "Indonesian holiday island",
+   "value": 4461260,
+   "source": "https://en.wikipedia.org/wiki/Bali"
+  },
+  {
+   "id": "population-33",
+   "label": "New Zealand",
+   "detail": "Island country in the South Pacific",
+   "value": 4993923,
+   "source": "https://en.wikipedia.org/wiki/New_Zealand"
+  },
+  {
+   "id": "population-34",
+   "label": "Singapore",
+   "detail": "Island nation off Malaysia's tip",
+   "value": 6110200,
+   "source": "https://en.wikipedia.org/wiki/Singapore"
+  },
+  {
+   "id": "population-35",
+   "label": "Hong Kong",
+   "detail": "Special administrative region of China",
+   "value": 7498100,
+   "source": "https://en.wikipedia.org/wiki/Hong_Kong"
+  },
+  {
+   "id": "population-36",
+   "label": "Cairo",
+   "detail": "Capital of Egypt (city proper)",
+   "value": 9801536,
+   "source": "https://en.wikipedia.org/wiki/Cairo"
+  },
+  {
+   "id": "population-37",
+   "label": "São Paulo",
+   "detail": "Brazil's biggest city (city proper)",
+   "value": 11904961,
+   "source": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo"
+  },
+  {
+   "id": "population-38",
+   "label": "Tokyo",
+   "detail": "Japan's capital: Tokyo Metropolis, not the metro area",
+   "value": 14254039,
+   "source": "https://en.wikipedia.org/wiki/Tokyo"
+  },
+  {
+   "id": "population-39",
+   "label": "Istanbul",
+   "detail": "Turkey's biggest city (whole province)",
+   "value": 15754053,
+   "source": "https://en.wikipedia.org/wiki/Istanbul"
+  },
+  {
+   "id": "population-40",
+   "label": "Sri Lanka",
+   "detail": "Island country south of India",
+   "value": 21781800,
+   "source": "https://en.wikipedia.org/wiki/Sri_Lanka"
+  },
+  {
+   "id": "population-41",
+   "label": "Shanghai",
+   "detail": "Chinese city (whole municipality)",
+   "value": 24874500,
+   "source": "https://en.wikipedia.org/wiki/Shanghai"
+  },
+  {
+   "id": "population-42",
+   "label": "Australia",
+   "detail": "Country that is also a continent",
+   "value": 27801023,
+   "source": "https://en.wikipedia.org/wiki/Australia"
+  },
+  {
+   "id": "population-43",
+   "label": "Ghana",
+   "detail": "West African country on the Gulf of Guinea",
+   "value": 30832019,
+   "source": "https://en.wikipedia.org/wiki/Demographics_of_Ghana"
+  },
+  {
+   "id": "population-44",
+   "label": "Peru",
+   "detail": "Andean country in South America",
+   "value": 34157732,
+   "source": "https://en.wikipedia.org/wiki/Peru"
+  },
+  {
+   "id": "population-45",
+   "label": "Canada",
+   "detail": "Country north of the United States",
+   "value": 41528680,
+   "source": "https://www.cp24.com/news/canada/2025/03/19/statistics-canada-says-population-rose-to-41528680-at-jan-1-as-growth-slowed/"
+  },
+  {
+   "id": "population-46",
+   "label": "Argentina",
+   "detail": "South American country, land of tango",
+   "value": 46044703,
+   "source": "https://en.wikipedia.org/wiki/Argentina"
+  },
+  {
+   "id": "population-47",
+   "label": "South Korea",
+   "detail": "East Asian country, capital Seoul",
+   "value": 51817499,
+   "source": "https://en.wikipedia.org/wiki/Demographics_of_South_Korea"
+  },
+  {
+   "id": "population-48",
+   "label": "South Africa",
+   "detail": "Country at Africa's southern tip",
+   "value": 62027503,
+   "source": "https://en.wikipedia.org/wiki/South_Africa"
+  },
+  {
+   "id": "population-49",
+   "label": "United Kingdom",
+   "detail": "England, Scotland, Wales and Northern Ireland",
+   "value": 69487000,
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population"
+  },
+  {
+   "id": "population-50",
+   "label": "Germany",
+   "detail": "Central European country",
+   "value": 83467117,
+   "source": "https://en.wikipedia.org/wiki/Germany"
+  },
+  {
+   "id": "population-51",
+   "label": "Honshu",
+   "detail": "Japan's main island",
+   "value": 102572815,
+   "source": "https://en.wikipedia.org/wiki/Honshu"
+  },
+  {
+   "id": "population-52",
+   "label": "Philippines",
+   "detail": "Southeast Asian island country",
+   "value": 112729484,
+   "source": "https://en.wikipedia.org/wiki/Philippines"
+  },
+  {
+   "id": "population-53",
+   "label": "Japan",
+   "detail": "East Asian island country",
+   "value": 126146099,
+   "source": "https://en.wikipedia.org/wiki/Japan"
+  },
+  {
+   "id": "population-54",
+   "label": "Java",
+   "detail": "Indonesian island, home of Jakarta",
+   "value": 158079100,
+   "source": "https://en.wikipedia.org/wiki/Java"
+  },
+  {
+   "id": "population-55",
+   "label": "Bangladesh",
+   "detail": "South Asian country on the Bay of Bengal",
+   "value": 169828911,
+   "source": "https://en.wikipedia.org/wiki/Bangladesh"
+  },
+  {
+   "id": "population-56",
+   "label": "Brazil",
+   "detail": "Largest country in South America",
+   "value": 203080756,
+   "source": "https://en.wikipedia.org/wiki/Brazil"
+  },
+  {
+   "id": "population-57",
+   "label": "Pakistan",
+   "detail": "South Asian country, capital Islamabad",
+   "value": 241499431,
+   "source": "https://en.wikipedia.org/wiki/Pakistan"
+  },
+  {
+   "id": "population-58",
+   "label": "Indonesia",
+   "detail": "World's biggest archipelago country",
+   "value": 270203917,
+   "source": "https://en.wikipedia.org/wiki/Indonesia"
+  },
+  {
+   "id": "population-59",
+   "label": "United States",
+   "detail": "North American federal republic",
+   "value": 341784857,
+   "source": "https://en.wikipedia.org/wiki/United_States"
+  },
+  {
+   "id": "population-60",
+   "label": "China",
+   "detail": "East Asian country of the Great Wall",
+   "value": 1404890000,
+   "source": "https://en.wikipedia.org/wiki/China"
+  }
+ ]
+}
