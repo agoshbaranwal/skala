@@ -105,9 +105,9 @@
 /* ---- home ------------------------------------------------------------ */
 .ru-home { height: 100%; overflow-y: auto; padding: 20px 18px 32px; }
 .ru-home-in { max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
-.ru-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.ru-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 28px; letter-spacing: -0.6px; margin: 0; }
-.ru-top-right { display: flex; align-items: center; gap: 14px; }
+.ru-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ru-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 24px; letter-spacing: -0.6px; margin: 0; min-width: 0; }
+.ru-top-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .ru-best { font-weight: 500; font-size: 15px; }
 .ru-best b { font-weight: 800; }
 .ru-main { display: flex; flex-direction: column; gap: 18px; }
@@ -164,9 +164,9 @@
 }
 
 /* ---- home: the map ------------------------------------------------------ */
-.ru-brand-mark { width: 40px; height: 40px; display: inline-flex; }
+.ru-brand-mark { width: 32px; height: 32px; display: inline-flex; flex-shrink: 0; }
 .ru-top-right { position: relative; }
-.ru-level-btn { gap: 6px; border-radius: 999px; padding: 0 14px; font-weight: 800; font-size: 14px; }
+.ru-level-btn { gap: 6px; border-radius: 999px; padding: 0 12px; font-weight: 800; font-size: 14px; }
 .ru-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; }
 .ru-bars span { width: 5px; border: 1.5px solid currentColor; border-radius: 2px; background: transparent; }
 .ru-bars span:nth-child(1) { height: 7px; }
@@ -511,6 +511,11 @@
 .ru[data-motion="reduce"] .ru-tile.squash, .ru[data-motion="reduce"] .ru-tile.pulse,
 .ru[data-motion="reduce"] .ru-tile.flip .v { animation-name: ru-fade !important; }
 
+@container rankup (min-width: 900px) {
+  .ru-brand-mark { width: 40px; height: 40px; }
+  .ru-top-right { gap: 14px; }
+}
+
 /* Small phones (320-359 px): the top bar must still fit on one line. */
 @container rankup (max-width: 359px) {
   .ru-info { padding: 12px 12px 6px; }
@@ -521,7 +526,9 @@
   .ru-streak { font-size: 13px; padding: 4px 9px; }
   .ru-bar .ru-btn:not(.ru-btn-icon) { padding: 0 10px; }
   .ru-home { padding: 16px 12px 28px; }
-  .ru-brand { font-size: 24px; }
+  .ru-brand { font-size: 20px; gap: 6px; }
+  .ru-brand-mark { width: 26px; height: 26px; }
+  .ru-level-btn { padding: 0 9px; gap: 4px; font-size: 13px; }
   .ru-switch button { min-width: 44px; padding: 6px 9px; }
   .ru-panel { left: 10px; right: 10px; bottom: 10px; padding: 18px 16px 16px; }
   .ru-panel h2 { font-size: 26px; }

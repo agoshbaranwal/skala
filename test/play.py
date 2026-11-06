@@ -232,7 +232,18 @@ def play(c, deck, how, moves, label, rng, right_share=0.55):
         check(hit is None, where + f": no tile sits on a gap bar {hit or ''}")
     return n
 
+OFF_SCREEN_JS = """
+  const W = innerWidth;
+  return [...document.querySelectorAll('.ru button, .ru a, .ru [role=button]')].filter(b => {
+    const r = b.getBoundingClientRect(), cs = getComputedStyle(b);
+    return r.width && cs.visibility !== 'hidden' && (r.left < -1 || r.right > W + 1);
+  }).map(b => (b.textContent || b.getAttribute('aria-label') || '').trim().slice(0, 24) + ' [' + Math.round(b.getBoundingClientRect().left) + '..' + Math.round(b.getBoundingClientRect().right) + ']');
+"""
+
 def no_sideways(c, what):
+    # Scroll width can't see anything off the LEFT edge, so look at every control too.
+    off = c.eval(OFF_SCREEN_JS)
+    check(not off, f"{what}: every button is on screen {off[:5]}")
     w = c.eval("return [document.documentElement.scrollWidth, document.documentElement.clientWidth, document.querySelector('.ru').scrollWidth, document.querySelector('.ru').clientWidth]")
     check(w[0] <= w[1] and w[2] <= w[3], f"{what}: no sideways scroll {w}")
 
@@ -419,8 +430,14 @@ def phone_round2():
         shot(c, "phone-end-art.png"); contrast(c, "end art")
 
 def pick_level(c, lvl):
-    c.eval("document.querySelector('[data-act=level]').click(); return 1"); time.sleep(0.15)
-    c.eval(f"document.querySelector('.ru-level-menu .ru-level[data-level={lvl}]').click(); return 1"); time.sleep(0.15)
+    # Real taps at real screen positions: a script's .click() works even on a
+    # button that is off the screen, which once hid Easy from every phone.
+    c.eval("document.querySelector('.ru-home').scrollTop = 0; return 1")
+    x, y = center(c, "[data-act=level]"); click(c, x, y); time.sleep(0.2)
+    check(c.eval("return !!document.querySelector('.ru-level-menu')"), f"tapping the difficulty button opens the menu (for {lvl})")
+    no_sideways(c, f"difficulty menu ({lvl})")
+    x, y = center(c, f".ru-level-menu .ru-level[data-level={lvl}]"); click(c, x, y); time.sleep(0.2)
+    check(c.eval("return document.querySelector('[data-act=level]').dataset.level") == lvl, f"tapping {lvl} chooses it")
 
 def rects_overlap(a, b):
     return a[0] < b[2] - 1 and b[0] < a[2] - 1 and a[1] < b[3] - 1 and b[1] < a[3] - 1
@@ -595,6 +612,28 @@ def phone_variety():
         check(len(seen) >= 7, f"the first game dealt tiles ({len(seen)})")
         check(not again, f"the next game of that category repeats no tile from the last one {again[:5]}")
 
+HEADER_JS = """
+  const R = e => e.getBoundingClientRect();
+  const a = R(document.querySelector('.ru-brand')), b = R(document.querySelector('[data-act=level]')), d = R(document.querySelector('[data-act=theme]'));
+  return { oneRow: Math.abs((a.top + a.bottom) - (b.top + b.bottom)) < 8 && Math.abs((b.top + b.bottom) - (d.top + d.bottom)) < 8,
+           clear: a.right <= b.left + 0.5, fits: d.right <= innerWidth - 4 };
+"""
+
+def header():
+    """The header stays on one row and the difficulty menu is usable, at every screen size, in the words we use."""
+    for name, w, h_, mob in (("phone 390", 390, 844, True), ("phone 320", 320, 640, True), ("desktop 1280", 1280, 800, False)):
+        with Chrome(w, h_, mobile=mob) as c:
+            if mob: touch_on(c)
+            fresh(c)
+            r = c.eval(HEADER_JS)
+            check(r["oneRow"] and r["clear"] and r["fits"], f"{name}: logo, difficulty and theme share one clear row {r}")
+            for lvl in ("easy", "hard", "normal"): pick_level(c, lvl)
+            x, y = center(c, "[data-act=level]"); click(c, x, y); time.sleep(0.2)
+            shot(c, "menu-" + name.replace(" ", "-") + ".png"); contrast(c, name + " difficulty menu")
+            text = c.eval("return document.querySelector('.ru').innerText")
+            check("Normal" not in text, f"{name}: the word Normal is gone from the home page")
+            check("always Medium" in text, f"{name}: the menu says the daily puzzle is always Medium")
+
 def phone_320():
     with Chrome(320, 640, mobile=True) as c:
         touch_on(c); fresh(c)
@@ -681,7 +720,7 @@ def daily():
 
 if __name__ == "__main__":
     t0 = time.time()
-    runs = [phone_home_hints, phone_tap, phone_touch, phone_keys, phone_details_end, phone_autoscroll, phone_round2, phone_levels, phone_map, phone_variety, phone_320, fits,
+    runs = [phone_home_hints, phone_tap, phone_touch, phone_keys, phone_details_end, phone_autoscroll, phone_round2, phone_levels, phone_map, phone_variety, header, phone_320, fits,
             desktop_drag, desktop_tap_keys, desktop_map, themes, reduced, daily]
     only = [a for a in sys.argv[1:] if a != "quick"]
     if only: runs = [r for r in runs if r.__name__ in only or any(r.__name__.startswith(o) for o in only)]

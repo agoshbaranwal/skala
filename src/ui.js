@@ -278,7 +278,7 @@
     return E.LEVELS[l] ? l : "normal";
   };
 
-  // Best streaks are kept per level; Normal keeps the one saved before levels existed.
+  // Best streaks are kept per level; Medium keeps the one saved before levels existed.
   App.prototype.bestFor = function (level) {
     return this.st.get("best:" + level, level === "normal" ? this.st.get("best", 0) : 0);
   };
@@ -330,7 +330,7 @@
         levelBars(l),
         h("span", { class: "ru-level-name", text: LEVEL_NAMES[l] }),
         h("span", { class: "ru-level-text", text: LEVEL_TEXT[l] })))),
-      this.o.daily ? h("p", { class: "ru-levels-note", text: "The daily puzzle is always Normal, so everyone plays the same game." }) : null);
+      this.o.daily ? h("p", { class: "ru-levels-note", text: "The daily puzzle is always Medium, so everyone plays the same game." }) : null);
     btn.closest(".ru-top-right").append(menu);
     btn.setAttribute("aria-expanded", "true");
     setTimeout(() => document.addEventListener("pointerdown", outside, true), 0);
