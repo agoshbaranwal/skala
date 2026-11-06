@@ -42,6 +42,10 @@ for d in json.load(open(os.path.join(REPO, "decks", "index.json")))["decks"]:
     DECKS[deck["id"]] = {c["id"]: c["value"] for c in deck["cards"]}
 VALUE = {}
 for vals in DECKS.values(): VALUE.update(vals)
+KNOWN = {}
+for d in json.load(open(os.path.join(REPO, "decks", "index.json")))["decks"]:
+    for c in json.load(open(os.path.join(REPO, "decks", d["file"])))["cards"]:
+        KNOWN[c["id"]] = c["known"]
 
 def free_port():
     s = socket.socket(); s.bind(("127.0.0.1", 0)); p = s.getsockname()[1]; s.close(); return p
@@ -498,18 +502,37 @@ def phone_levels():
         touch_on(c); fresh(c)
         check(c.eval("return document.querySelector('[data-act=level]').dataset.level") == "normal", "Normal is chosen by default")
         shot(c, "phone-home-levels.png"); contrast(c, "home with levels")
-        for lvl, hearts in (("easy", 5), ("hard", 2), ("normal", 3)):
+        check("Medium" in c.eval("return document.querySelector('[data-act=level]').textContent"), "the middle level is called Medium")
+        c.eval("document.querySelector('[data-act=level]').click(); return 1"); time.sleep(0.15)
+        words = c.eval("return [...document.querySelectorAll('.ru-level')].map(b => b.textContent)")
+        check(len(words) == 3 and "Well-known" in words[0] and "Lesser-known" in words[1] and "Obscure" in words[2], f"the menu says what each level deals {words}")
+        check(c.eval("return [...document.querySelectorAll('.ru-level .ru-bars')].map(b => b.querySelectorAll('[data-on=true]').length).join()") == "1,2,3", "the menu shows one, two and three bars")
+        c.eval("document.querySelector('[data-act=level]').click(); return 1"); time.sleep(0.15)
+        for lvl, hearts, most in (("easy", 3, 1), ("hard", 3, 3), ("normal", 3, 2)):
             pick_level(c, lvl)
             check(c.eval("return document.querySelector('[data-act=level]').dataset.level") == lvl, f"{lvl} can be chosen")
             start(c, "speed")
             check(c.eval("return document.querySelectorAll('.ru-heart').length") == hearts, f"{lvl}: {hearts} hearts")
+            # Play real tiles and look at which cards this level actually deals.
+            met = []
+            for _ in range(8):
+                st = state(c)
+                if not st["hand"]: break
+                met.append(KNOWN[st["hand"]])
+                vals = [VALUE[t["id"]] for t in st["line"]]
+                do_move(c, "tap", sum(1 for v in vals if v < VALUE[st["hand"]])); wait_ready(c)
+            check(max(met) <= most, f"{lvl} deals nothing less familiar than its rating {met}")
+            # Whether it leads with them is measured over thousands of tiles in the
+            # rules tests; eight tiles can only show the level is wired up.
+            check(most in met, f"{lvl} does deal its own kind of card {met}")
             if lvl == "hard": shot(c, "phone-hard.png")
             c.eval("document.querySelector('.ru-bar .ru-btn:not(.ru-btn-icon)').click(); return 1"); wait_ready(c)
         pick_level(c, "hard")
         c.goto(BASE, settle=0.8); wait_ready(c)
         check(c.eval("return document.querySelector('[data-act=level]').dataset.level") == "hard", "the level is remembered after a reload")
         c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
-        check(c.eval("return document.querySelectorAll('.ru-heart').length") == 3, "the daily puzzle is Normal (3 hearts) even on Hard")
+        first = state(c)
+        check(all(KNOWN[t["id"]] <= 2 for t in first["line"]) and KNOWN[first["hand"]] <= 2, "the daily deals Medium's cards even when the player has chosen Hard")
 
 FIT_JS = """
   const out = { overV: [], overGap: [], overL: [], smallest: 99, total: 0 };
@@ -625,8 +648,10 @@ def daily():
             fresh(c)
             if strategy == "wrong-first":
                 # This player has 'seen' every card: the daily must not care.
-                c.eval("""return fetch('dist/decks.json').then(r => r.json()).then(all => { for (const d of all.decks)
-                  localStorage.setItem('rankup:rankup:seen:' + d.id, JSON.stringify(d.cards.map(x => x.id))); return 1; })""")
+                # They have also chosen Hard.
+                c.eval("""localStorage.setItem('rankup:rankup:level', '"hard"');
+                  return fetch('dist/decks.json').then(r => r.json()).then(all => { for (const d of all.decks)
+                  localStorage.setItem('rankup:rankup:seen:' + d.id + ':normal', JSON.stringify(d.cards.map(x => x.id))); return 1; })""")
             deck = c.eval("return document.querySelector('.ru-daily h2').textContent")
             c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
             first = state(c)["line"][0]["id"]

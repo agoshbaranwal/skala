@@ -15,420 +15,480 @@
    "label": "Iceberg lettuce leaf",
    "detail": "One medium leaf, raw",
    "value": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/169248/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/169248/nutrients",
+   "known": 1
   },
   {
    "id": "calories-2",
    "label": "Black coffee",
    "detail": "One cup, brewed, nothing added",
    "value": 2,
-   "source": "https://fdc.nal.usda.gov/food-details/171890/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/171890/nutrients",
+   "known": 1
   },
   {
    "id": "calories-3",
    "label": "Cherry tomato",
    "detail": "One tomato, raw",
    "value": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/170457/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/170457/nutrients",
+   "known": 1
   },
   {
    "id": "calories-4",
    "label": "Strawberry",
    "detail": "One medium berry, raw",
    "value": 4,
-   "source": "https://fdc.nal.usda.gov/food-details/167762/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/167762/nutrients",
+   "known": 1
   },
   {
    "id": "calories-5",
    "label": "Black olive",
    "detail": "One large olive, from a can",
    "value": 5,
-   "source": "https://fdc.nal.usda.gov/food-details/169094/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/169094/nutrients",
+   "known": 2
   },
   {
    "id": "calories-6",
    "label": "Celery stalk",
    "detail": "One medium stalk, raw",
    "value": 6,
-   "source": "https://fdc.nal.usda.gov/food-details/169988/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/169988/nutrients",
+   "known": 2
   },
   {
    "id": "calories-7",
    "label": "Almond",
    "detail": "One nut, raw",
    "value": 7,
-   "source": "https://fdc.nal.usda.gov/food-details/170567/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/170567/nutrients",
+   "known": 2
   },
   {
    "id": "calories-8",
    "label": "Sugar cube",
    "detail": "One white cube",
    "value": 9,
-   "source": "https://fdc.nal.usda.gov/food-details/169655/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/169655/nutrients",
+   "known": 1
   },
   {
    "id": "calories-9",
    "label": "Soy sauce",
    "detail": "One tablespoon, the tamari kind",
    "value": 11,
-   "source": "https://fdc.nal.usda.gov/food-details/174278/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/174278/nutrients",
+   "known": 2
   },
   {
    "id": "calories-10",
    "label": "Egg white",
    "detail": "The white of one large egg, raw",
    "value": 17,
-   "source": "https://fdc.nal.usda.gov/food-details/172183/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/172183/nutrients",
+   "known": 2
   },
   {
    "id": "calories-11",
    "label": "Carrot",
    "detail": "One medium, raw",
    "value": 25,
-   "source": "https://fdc.nal.usda.gov/food-details/170393/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/170393/nutrients",
+   "known": 1
   },
   {
    "id": "calories-12",
    "label": "Plum",
    "detail": "One fruit, raw",
    "value": 30,
-   "source": "https://fdc.nal.usda.gov/food-details/169949/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/169949/nutrients",
+   "known": 2
   },
   {
    "id": "calories-13",
    "label": "Clementine",
    "detail": "One fruit, peeled",
    "value": 35,
-   "source": "https://fdc.nal.usda.gov/food-details/168195/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/168195/nutrients",
+   "known": 2
   },
   {
    "id": "calories-14",
    "label": "Kiwi fruit",
    "detail": "One green fruit, raw",
    "value": 42,
-   "source": "https://fdc.nal.usda.gov/food-details/168153/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/168153/nutrients",
+   "known": 2
   },
   {
    "id": "calories-15",
    "label": "Jaffa Cake",
    "detail": "One McVitie's cake",
    "value": 46,
-   "source": "https://en.wikipedia.org/wiki/Jaffa_Cakes"
+   "source": "https://en.wikipedia.org/wiki/Jaffa_Cakes",
+   "known": 3
   },
   {
    "id": "calories-16",
    "label": "Miso soup",
    "detail": "One small bowl with tofu, Japanese style",
    "value": 57,
-   "source": "https://www.justonecookbook.com/homemade-miso-soup/"
+   "source": "https://www.justonecookbook.com/homemade-miso-soup/",
+   "known": 2
   },
   {
    "id": "calories-17",
    "label": "Orange",
    "detail": "One medium fruit, peeled",
    "value": 62,
-   "source": "https://fdc.nal.usda.gov/food-details/169097/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/169097/nutrients",
+   "known": 1
   },
   {
    "id": "calories-18",
    "label": "White bread",
    "detail": "One slice from a sandwich loaf",
    "value": 67,
-   "source": "https://fdc.nal.usda.gov/food-details/174924/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/174924/nutrients",
+   "known": 1
   },
   {
    "id": "calories-19",
    "label": "Egg",
    "detail": "One large, whole, raw",
    "value": 72,
-   "source": "https://fdc.nal.usda.gov/food-details/171287/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/171287/nutrients",
+   "known": 1
   },
   {
    "id": "calories-20",
    "label": "Falafel",
    "detail": "One walnut-sized ball, fried",
    "value": 76,
-   "source": "https://www.recipetineats.com/falafel/"
+   "source": "https://www.recipetineats.com/falafel/",
+   "known": 2
   },
   {
    "id": "calories-21",
    "label": "Nutella",
    "detail": "One small serving of the spread, fifteen grams",
    "value": 80,
-   "source": "https://en.wikipedia.org/wiki/Nutella"
+   "source": "https://en.wikipedia.org/wiki/Nutella",
+   "known": 1
   },
   {
    "id": "calories-22",
    "label": "Apple",
    "detail": "One medium, raw with skin",
    "value": 95,
-   "source": "https://fdc.nal.usda.gov/food-details/171688/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/171688/nutrients",
+   "known": 1
   },
   {
    "id": "calories-23",
    "label": "Banana",
    "detail": "One medium, peeled",
    "value": 105,
-   "source": "https://fdc.nal.usda.gov/food-details/173944/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/173944/nutrients",
+   "known": 1
   },
   {
    "id": "calories-24",
    "label": "Olive oil",
    "detail": "One tablespoon",
    "value": 119,
-   "source": "https://fdc.nal.usda.gov/food-details/171413/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/171413/nutrients",
+   "known": 2
   },
   {
    "id": "calories-25",
    "label": "Guacamole",
    "detail": "One serving of the Mexican avocado dip",
    "value": 130,
-   "source": "https://www.recipetineats.com/best-ever-authentic-guacamole/"
+   "source": "https://www.recipetineats.com/best-ever-authentic-guacamole/",
+   "known": 2
   },
   {
    "id": "calories-26",
    "label": "Coca-Cola",
    "detail": "One standard US can",
    "value": 140,
-   "source": "https://en.wikipedia.org/wiki/Coca-Cola"
+   "source": "https://en.wikipedia.org/wiki/Coca-Cola",
+   "known": 1
   },
   {
    "id": "calories-27",
    "label": "Whole milk",
    "detail": "One cup",
    "value": 149,
-   "source": "https://fdc.nal.usda.gov/food-details/171265/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/171265/nutrients",
+   "known": 1
   },
   {
    "id": "calories-28",
    "label": "Baked potato",
    "detail": "One medium with skin, nothing added",
    "value": 161,
-   "source": "https://fdc.nal.usda.gov/food-details/170093/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/170093/nutrients",
+   "known": 1
   },
   {
    "id": "calories-29",
    "label": "Salmon fillet",
    "detail": "One small cooked piece, three ounces",
    "value": 175,
-   "source": "https://fdc.nal.usda.gov/food-details/175168/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/175168/nutrients",
+   "known": 2
   },
   {
    "id": "calories-30",
    "label": "Krispy Kreme glazed doughnut",
    "detail": "One Original Glazed from the chain",
    "value": 190,
-   "source": "https://en.wikipedia.org/wiki/Krispy_Kreme"
+   "source": "https://en.wikipedia.org/wiki/Krispy_Kreme",
+   "known": 2
   },
   {
    "id": "calories-31",
    "label": "Mango",
    "detail": "One whole fruit, flesh only",
    "value": 202,
-   "source": "https://fdc.nal.usda.gov/food-details/169910/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/169910/nutrients",
+   "known": 1
   },
   {
    "id": "calories-32",
    "label": "Croissant",
    "detail": "One medium, made with butter",
    "value": 231,
-   "source": "https://fdc.nal.usda.gov/food-details/174987/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/174987/nutrients",
+   "known": 1
   },
   {
    "id": "calories-33",
    "label": "Tamale",
    "detail": "One Mexican tamale with beef or chicken",
    "value": 244,
-   "source": "https://fdc.nal.usda.gov/food-details/2708571/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/2708571/nutrients",
+   "known": 3
   },
   {
    "id": "calories-34",
    "label": "Mars bar",
    "detail": "One regular single bar, about two ounces",
    "value": 260,
-   "source": "https://en.wikipedia.org/wiki/Mars_(chocolate_bar)"
+   "source": "https://en.wikipedia.org/wiki/Mars_(chocolate_bar)",
+   "known": 1
   },
   {
    "id": "calories-35",
    "label": "Cheese pizza slice",
    "detail": "One slice, an eighth of a large chain pizza",
    "value": 285,
-   "source": "https://fdc.nal.usda.gov/food-details/173292/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/173292/nutrients",
+   "known": 1
   },
   {
    "id": "calories-36",
    "label": "Samosa",
    "detail": "One regular, the large Indian kind",
    "value": 310,
-   "source": "https://fdc.nal.usda.gov/food-details/2708730/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/2708730/nutrients",
+   "known": 2
   },
   {
    "id": "calories-37",
    "label": "Avocado",
    "detail": "One whole fruit, flesh only",
    "value": 322,
-   "source": "https://fdc.nal.usda.gov/food-details/171705/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
+   "known": 1
   },
   {
    "id": "calories-38",
    "label": "Mapo tofu",
    "detail": "One serving of the spicy Sichuan dish",
    "value": 335,
-   "source": "https://thewoksoflife.com/ma-po-tofu-real-deal/"
+   "source": "https://thewoksoflife.com/ma-po-tofu-real-deal/",
+   "known": 3
   },
   {
    "id": "calories-39",
    "label": "Baklava",
    "detail": "One piece of the honeyed nut pastry",
    "value": 352,
-   "source": "https://fdc.nal.usda.gov/food-details/2708044/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/2708044/nutrients",
+   "known": 2
   },
   {
    "id": "calories-40",
    "label": "French onion soup",
    "detail": "One bowl of the classic French soup",
    "value": 386,
-   "source": "https://www.recipetineats.com/french-onion-soup/"
+   "source": "https://www.recipetineats.com/french-onion-soup/",
+   "known": 2
   },
   {
    "id": "calories-41",
    "label": "Butter chicken",
    "detail": "One serving of the Indian curry",
    "value": 402,
-   "source": "https://www.recipetineats.com/butter-chicken/"
+   "source": "https://www.recipetineats.com/butter-chicken/",
+   "known": 2
   },
   {
    "id": "calories-42",
    "label": "Moussaka",
    "detail": "One serving of the Greek bake",
    "value": 434,
-   "source": "https://www.recipetineats.com/moussaka/"
+   "source": "https://www.recipetineats.com/moussaka/",
+   "known": 3
   },
   {
    "id": "calories-43",
    "label": "Nasi goreng",
    "detail": "One plate of Indonesian fried rice with egg",
    "value": 453,
-   "source": "https://www.recipetineats.com/nasi-goreng-indonesian-fried-rice/"
+   "source": "https://www.recipetineats.com/nasi-goreng-indonesian-fried-rice/",
+   "known": 3
   },
   {
    "id": "calories-44",
    "label": "Pho",
    "detail": "One bowl of Vietnamese beef noodle soup",
    "value": 495,
-   "source": "https://thewoksoflife.com/pho-vietnamese-noodle-soup/"
+   "source": "https://thewoksoflife.com/pho-vietnamese-noodle-soup/",
+   "known": 2
   },
   {
    "id": "calories-45",
    "label": "Tonkotsu ramen",
    "detail": "One bowl of Japanese pork-broth noodles",
    "value": 523,
-   "source": "https://www.justonecookbook.com/easy-tonkotsu-ramen-recipe/"
+   "source": "https://www.justonecookbook.com/easy-tonkotsu-ramen-recipe/",
+   "known": 2
   },
   {
    "id": "calories-46",
    "label": "Big Mac",
    "detail": "One burger from McDonald's, US menu",
    "value": 580,
-   "source": "https://en.wikipedia.org/wiki/Big_Mac"
+   "source": "https://en.wikipedia.org/wiki/Big_Mac",
+   "known": 1
   },
   {
    "id": "calories-47",
    "label": "Cottage pie",
    "detail": "One serving of the British beef and mash bake",
    "value": 611,
-   "source": "https://www.recipetineats.com/cottage-pie/"
+   "source": "https://www.recipetineats.com/cottage-pie/",
+   "known": 3
   },
   {
    "id": "calories-48",
    "label": "Pad Thai",
    "detail": "One generous plate with chicken",
    "value": 650,
-   "source": "https://www.recipetineats.com/chicken-pad-thai/"
+   "source": "https://www.recipetineats.com/chicken-pad-thai/",
+   "known": 2
   },
   {
    "id": "calories-49",
    "label": "Bibimbap",
    "detail": "One Korean rice bowl",
    "value": 689,
-   "source": "https://www.recipetineats.com/bibimbap/"
+   "source": "https://www.recipetineats.com/bibimbap/",
+   "known": 3
   },
   {
    "id": "calories-50",
    "label": "Chicken biryani",
    "detail": "One serving of the one-pot Indian rice dish",
    "value": 753,
-   "source": "https://www.indianhealthyrecipes.com/chicken-biryani-recipe/"
+   "source": "https://www.indianhealthyrecipes.com/chicken-biryani-recipe/",
+   "known": 2
   },
   {
    "id": "calories-51",
    "label": "Cinnabon Classic Roll",
    "detail": "One frosted roll from the chain",
    "value": 880,
-   "source": "https://www.cinnabon.com/-/media/cinnabon/nutrition/nutritional-guide-domestic-042025.pdf?v=1&d=20250630T084309Z"
+   "source": "https://www.cinnabon.com/-/media/cinnabon/nutrition/nutritional-guide-domestic-042025.pdf?v=1&d=20250630T084309Z",
+   "known": 3
   },
   {
    "id": "calories-52",
    "label": "Baconator",
    "detail": "One double burger from Wendy's",
    "value": 930,
-   "source": "https://en.wikipedia.org/wiki/Baconator"
+   "source": "https://en.wikipedia.org/wiki/Baconator",
+   "known": 3
   },
   {
    "id": "calories-53",
    "label": "Laksa",
    "detail": "One large bowl of spicy coconut noodle soup",
    "value": 979,
-   "source": "https://thewoksoflife.com/laksa/"
+   "source": "https://thewoksoflife.com/laksa/",
+   "known": 3
   },
   {
    "id": "calories-54",
    "label": "Five Guys regular fries",
    "detail": "One regular order, the chain's European menu",
    "value": 1122,
-   "source": "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/nutritional-info/EURO%20Nutritional%20Information%20EN.pdf"
+   "source": "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/nutritional-info/EURO%20Nutritional%20Information%20EN.pdf",
+   "known": 3
   },
   {
    "id": "calories-55",
    "label": "Whole watermelon",
    "detail": "One large melon, no rind",
    "value": 1355,
-   "source": "https://fdc.nal.usda.gov/food-details/167765/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/167765/nutrients",
+   "known": 1
   },
   {
    "id": "calories-56",
    "label": "Five Guys large fries",
    "detail": "One large order, the chain's European menu",
    "value": 1491,
-   "source": "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/nutritional-info/EURO%20Nutritional%20Information%20EN.pdf"
+   "source": "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/nutritional-info/EURO%20Nutritional%20Information%20EN.pdf",
+   "known": 3
   },
   {
    "id": "calories-57",
    "label": "Blooming onion",
    "detail": "One whole deep-fried onion with dip",
    "value": 1660,
-   "source": "https://en.wikipedia.org/wiki/Bloomin%27_Onion"
+   "source": "https://en.wikipedia.org/wiki/Bloomin%27_Onion",
+   "known": 3
   },
   {
    "id": "calories-58",
    "label": "Whole cheese pizza",
    "detail": "One large chain pizza, all eight slices",
    "value": 2269,
-   "source": "https://fdc.nal.usda.gov/food-details/173292/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/173292/nutrients",
+   "known": 1
   },
   {
    "id": "calories-59",
    "label": "Crispy Chicken Costoletta",
    "detail": "One plate from The Cheesecake Factory",
    "value": 2610,
-   "source": "https://en.wikipedia.org/wiki/The_Cheesecake_Factory"
+   "source": "https://en.wikipedia.org/wiki/The_Cheesecake_Factory",
+   "known": 3
   },
   {
    "id": "calories-60",
    "label": "Cheesecake Factory pasta",
    "detail": "One plate of Bistro Shrimp Pasta",
    "value": 3120,
-   "source": "https://en.wikipedia.org/wiki/The_Cheesecake_Factory"
+   "source": "https://en.wikipedia.org/wiki/The_Cheesecake_Factory",
+   "known": 3
   }
  ]
 }

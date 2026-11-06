@@ -10,13 +10,18 @@
   "use strict";
 
   const LIVES = 3;
-  /* Difficulty. `spread` is how the next tile is chosen against the line:
+  /* Difficulty is in the cards; every level has the same hearts. A card's
+   * `known` says how familiar it is: 1 almost everyone, 2 many, 3 few (a deck
+   * without ratings counts as all 1). `known` is the least familiar a level
+   * deals, so each level adds to the one before; `mix` is the chance of drawing
+   * each rating, so Medium and Hard lead with their less familiar cards.
+   * `spread` is how the next tile is chosen against the line:
    * far = always well apart in value, normal = apart at first then closer,
    * close = near a tile already on the line from the first draw. */
   const LEVELS = {
-    easy: { lives: 5, spread: "far" },
-    normal: { lives: 3, spread: "normal" },
-    hard: { lives: 2, spread: "close" }
+    easy: { lives: 3, known: 1, mix: [[1, 1]], spread: "far" },
+    normal: { lives: 3, known: 2, mix: [[2, 0.75], [1, 0.25]], spread: "normal" },
+    hard: { lives: 3, known: 3, mix: [[3, 0.6], [2, 0.3], [1, 0.1]], spread: "close" }
   };
 
   // ---- numbers on tiles -------------------------------------------------
@@ -135,6 +140,7 @@
   // ---- decks -------------------------------------------------------------
 
   const MIN_CARDS = 20;
+  const MIN_POOL = 12; // the fewest cards a level will play with
 
   /* Returns every reason a deck is not fit to play. Empty list = playable. */
   function checkDeck(deck) {
@@ -151,6 +157,7 @@
       ids.add(c.id);
       if (!c.label) problems.push(c.id + ": no label");
       if (typeof c.value !== "number" || !isFinite(c.value)) { problems.push(c.id + ": value is not a number"); continue; }
+      if (c.known !== undefined && ![1, 2, 3].includes(c.known)) problems.push(c.id + ": known must be 1, 2 or 3");
       const text = String(c.label || "") + " " + String(c.detail || "");
       const display = format(c.value, deck.format);
       // The card must not give its own answer away.
@@ -167,7 +174,11 @@
   function createGame(deck, opts) {
     const o = opts || {};
     const level = LEVELS[o.level] ? o.level : "normal";
-    const sorted = deck.cards.slice().sort((a, b) => a.value - b.value || (a.id < b.id ? -1 : 1));
+    const def = LEVELS[level];
+    // A deck too small to split at this level is dealt whole.
+    const eligible = deck.cards.filter((c) => (c.known || 1) <= def.known);
+    const cards = eligible.length >= MIN_POOL ? eligible : deck.cards;
+    const sorted = cards.slice().sort((a, b) => a.value - b.value || (a.id < b.id ? -1 : 1));
     const rank = new Map(sorted.map((c, i) => [c.id, i]));
     const g = {
       deck: deck,
@@ -180,9 +191,10 @@
       line: [], // { card, side, correct, start } in true order, lowest first
       hand: null,
       level: level,
-      spread: LEVELS[level].spread,
-      lives: LEVELS[level].lives,
-      maxLives: LEVELS[level].lives,
+      spread: def.spread,
+      mix: def.mix,
+      lives: def.lives,
+      maxLives: def.lives,
       score: 0,
       streak: 0,
       bestStreak: 0,
@@ -197,39 +209,48 @@
     return g;
   }
 
-  /* Picks the next tile. Exactly two random numbers per draw, whatever the
+  /* Picks the next tile. Exactly three random numbers per draw, whatever the
    * state, so a seeded daily puzzle deals the same tiles to everyone. The line
    * holds every tile dealt (wrong ones are moved, not removed), so it never
    * depends on the player's answers either. */
   function draw(g) {
     const b = g.rand();
     const p = g.rand();
+    const m = g.rand();
     const left = g.sorted.filter((c) => !g.used.has(c.id));
     if (!left.length) return null;
     // Prefer tiles this player hasn't seen lately, so no two games feel alike;
     // once those run out, any tile will do.
     const fresh = left.filter((c) => !g.avoid.has(c.id));
-    const pool = fresh.length ? fresh : left;
+    const unseen = fresh.length ? fresh : left;
+    // Which familiarity to draw this time; if none of it is left, any will do.
+    let want = g.mix[g.mix.length - 1][0];
+    for (let i = 0, sum = 0; i < g.mix.length; i++) {
+      sum += g.mix[i][1];
+      if (m < sum) { want = g.mix[i][0]; break; }
+    }
+    const rated = unseen.filter((c) => (c.known || 1) === want);
+    const pool = rated.length ? rated : unseen;
     const N = g.sorted.length;
     const lineRanks = g.line.map((e) => g.rank.get(e.card.id));
     const dist = (c) => lineRanks.reduce((m, r) => Math.min(m, Math.abs(g.rank.get(c.id) - r)), Infinity);
-    const far = (c, k) => dist(c) >= k;
     const third = Math.min(2, Math.floor(b * 3));
     const inThird = (c) => Math.min(2, Math.floor((g.rank.get(c.id) / N) * 3)) === third;
     let cands = [];
     if (g.spread === "close" && lineRanks.length) {
-      // Hard: the next tile sits right next to one already on the line (by
+      // Hard: the next tile sits right next to one already on the path (by
       // rank, so it works for any scale); widen only when none is left.
       for (let k = 1; k <= N && !cands.length; k++) cands = pool.filter((c) => dist(c) <= k);
     } else {
-      // Keep new tiles apart from what is already on the line. Normal narrows
-      // the gap as the line fills; Easy keeps it at least three ranks wide.
-      let k = Math.max(1, Math.floor(N / (g.line.length + 3)));
-      if (g.spread === "far") k = Math.max(3, Math.floor(N / (g.line.length + 2)));
-      for (; k >= 1 && !cands.length; k--) {
-        cands = pool.filter((c) => inThird(c) && far(c, k));
-        if (!cands.length) cands = pool.filter((c) => far(c, k));
-      }
+      // Easy: always from the tiles furthest from the path. Medium: the same for
+      // its first tiles, then from the nearer half, so the numbers close in.
+      // Within those, one of the low, middle or high tiles, for spread.
+      const byDist = pool.slice().sort((x, y) => dist(y) - dist(x));
+      const nearer = g.spread === "normal" && g.line.length >= 3;
+      const part = Math.max(1, Math.ceil(byDist.length * (nearer ? 0.5 : 0.4)));
+      const near = !lineRanks.length ? byDist : nearer ? byDist.slice(-part) : byDist.slice(0, part);
+      const band = near.filter(inThird);
+      cands = band.length ? band : near;
     }
     if (!cands.length) cands = pool;
     const card = cands[Math.min(cands.length - 1, Math.floor(p * cands.length))];
@@ -247,9 +268,9 @@
     return [lo, hi];
   }
 
-  /* Tiles keep their side once placed (so nobody loses track of a tile), and a
-   * new tile takes the side that makes the shorter run of same-side tiles, so
-   * the path keeps winding. */
+  /* A new tile takes the side that makes the shorter run of same-side tiles, so
+   * the path keeps winding. Tiles otherwise keep their side (so nobody loses
+   * track of one); breakRun moves one across only if a run reaches four. */
   function sideFor(g, index) {
     const run = (side) => {
       let n = 1;
@@ -261,6 +282,21 @@
     if (l !== r) return l < r ? "left" : "right";
     const below = g.line[index - 1];
     return below && below.side === "left" ? "right" : "left";
+  }
+
+  function breakRun(g, at) {
+    for (;;) {
+      const side = g.line[at].side;
+      let lo = at, hi = at;
+      while (lo > 0 && g.line[lo - 1].side === side) lo--;
+      while (hi < g.line.length - 1 && g.line[hi + 1].side === side) hi++;
+      if (hi - lo + 1 < 4) return;
+      // An inner tile, never the one just placed: both its neighbours stay put,
+      // so its new side can't start another run.
+      let flip = lo + Math.floor((hi - lo) / 2);
+      if (flip === at) flip++;
+      g.line[flip].side = side === "left" ? "right" : "left";
+    }
   }
 
   function finish(g, outcome) {
@@ -280,6 +316,7 @@
     const finalIndex = correct ? index : lo;
     const entry = { card: card, side: sideFor(g, finalIndex), correct: correct, start: false };
     g.line.splice(finalIndex, 0, entry);
+    breakRun(g, finalIndex);
     if (correct) {
       g.score++;
       g.streak++;
@@ -387,11 +424,11 @@
   const TOUCH_LIFT = 72;
   // The smallest a number on a tile or the words in a gap may shrink to.
   const MIN_VALUE_PX = 13, MIN_GAP_PX = 11.5;
-  const LEVEL_NAMES = { easy: "Easy", normal: "Normal", hard: "Hard" };
+  const LEVEL_NAMES = { easy: "Easy", normal: "Medium", hard: "Hard" };
   const LEVEL_TEXT = {
-    easy: "5 hearts. Numbers far apart.",
-    normal: "3 hearts. Far apart at first, closer later.",
-    hard: "2 hearts. Close calls from the first tile."
+    easy: "Well-known things. Numbers far apart.",
+    normal: "Lesser-known things. Numbers get closer.",
+    hard: "Obscure things. Numbers right next to each other."
   };
 
   // ---- small helpers ---------------------------------------------------
@@ -627,11 +664,16 @@
   // Difficulty: a small button at the top that opens a menu of the three levels.
   App.prototype.levelButton = function () {
     const now = this.level();
-    const heart = s("svg", { viewBox: "0 0 28 26", width: 14, height: 13, "aria-hidden": "true", class: "ru-mini-heart" }, s("path", { d: HEART }));
     return h("button", { class: "ru-btn ru-level-btn", type: "button", "data-act": "level", "data-level": now, "aria-haspopup": "true", "aria-expanded": "false",
       "aria-label": "Difficulty: " + LEVEL_NAMES[now], onclick: (e) => this.levelMenu(e.currentTarget) },
-      heart, h("span", { text: LEVEL_NAMES[now] }), icon("M6 9l6 6 6-6", 12, "currentColor", 3.5));
+      levelBars(now), h("span", { text: LEVEL_NAMES[now] }), icon("M6 9l6 6 6-6", 12, "currentColor", 3.5));
   };
+
+  // One, two or three rising bars: how hard a level is, at a glance.
+  function levelBars(level) {
+    const n = Object.keys(E.LEVELS).indexOf(level) + 1;
+    return h("span", { class: "ru-bars", "aria-hidden": "true" }, [1, 2, 3].map((i) => h("span", { "data-on": String(i <= n) })));
+  }
 
   App.prototype.levelMenu = function (btn) {
     const old = this.el.querySelector(".ru-level-menu");
@@ -650,7 +692,7 @@
           if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); menu.querySelectorAll(".ru-level")[(i + keys.length - 1) % keys.length].focus(); }
         }
       },
-        h("span", { class: "ru-level-hearts", "aria-hidden": "true" }, Array.from({ length: E.LEVELS[l].lives }, () => s("svg", { viewBox: "0 0 28 26" }, s("path", { d: HEART })))),
+        levelBars(l),
         h("span", { class: "ru-level-name", text: LEVEL_NAMES[l] }),
         h("span", { class: "ru-level-text", text: LEVEL_TEXT[l] })))),
       this.o.daily ? h("p", { class: "ru-levels-note", text: "The daily puzzle is always Normal, so everyone plays the same game." }) : null);
@@ -825,7 +867,7 @@
     if (!daily) this.st.set("last", { deck: deck.id, level: this.lvl });
     this.g = E.createGame(deck, daily
       ? { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id)), length: this.o.dailyLength, level: "normal" }
-      : { rand: Math.random, level: this.lvl, avoid: this.st.get("seen:" + deck.id, []) });
+      : { rand: Math.random, level: this.lvl, avoid: this.st.get("seen:" + deck.id + ":" + this.lvl, []) });
     this.rememberSeen();
     this.busy = false;
     this.target = null;
@@ -839,14 +881,14 @@
     if (!this.st.get("hintsSeen", false)) this.showHints();
   };
 
-  /* Remembers which tiles of this category came up lately (the most recent
-   * 60%), so the next game deals others first. The daily puzzle is the same
+  /* Remembers which tiles of this category and level came up lately (the most
+   * recent 60% of what the level deals), so the next game deals others first. The daily puzzle is the same
    * for everyone, so it neither reads nor adds to this. */
   App.prototype.rememberSeen = function () {
     if (this.daily || !this.g) return;
-    const key = "seen:" + this.deck.id, used = this.g.used;
+    const key = "seen:" + this.deck.id + ":" + this.lvl, used = this.g.used;
     const seen = this.st.get(key, []).filter((id) => !used.has(id)).concat(Array.from(used));
-    this.st.set(key, seen.slice(-Math.floor(this.deck.cards.length * 0.6)));
+    this.st.set(key, seen.slice(-Math.floor(this.g.sorted.length * 0.6)));
   };
 
   App.prototype.buildGame = function () {

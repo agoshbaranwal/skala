@@ -16,420 +16,480 @@
    "label": "Camera flash",
    "detail": "Full-power burst from a clip-on flashgun",
    "value": 0.001,
-   "source": "https://en.wikipedia.org/wiki/Flash_(photography)"
+   "source": "https://en.wikipedia.org/wiki/Flash_(photography)",
+   "known": 1
   },
   {
    "id": "duration-2",
    "label": "Finger snap",
    "detail": "The click of a thumb-and-finger snap",
    "value": 0.007,
-   "source": "https://en.wikipedia.org/wiki/Finger_snapping"
+   "source": "https://en.wikipedia.org/wiki/Finger_snapping",
+   "known": 1
   },
   {
    "id": "duration-3",
    "label": "One frame of film",
    "detail": "A single picture in a standard cinema film",
    "value": 0.0417,
-   "source": "https://en.wikipedia.org/wiki/Frame_rate"
+   "source": "https://en.wikipedia.org/wiki/Frame_rate",
+   "known": 2
   },
   {
    "id": "duration-4",
    "label": "Venus flytrap snap",
    "detail": "The leaf trap closing on an insect",
    "value": 0.1,
-   "source": "https://en.wikipedia.org/wiki/Venus_flytrap"
+   "source": "https://en.wikipedia.org/wiki/Venus_flytrap",
+   "known": 2
   },
   {
    "id": "duration-5",
    "label": "Lightning flash",
    "detail": "A typical flash, made of several strokes",
    "value": 0.52,
-   "source": "https://en.wikipedia.org/wiki/Lightning"
+   "source": "https://en.wikipedia.org/wiki/Lightning",
+   "known": 1
   },
   {
    "id": "duration-6",
    "label": "Heartbeat",
    "detail": "One full beat of a resting adult heart",
    "value": 0.8,
-   "source": "https://en.wikipedia.org/wiki/Cardiac_cycle"
+   "source": "https://en.wikipedia.org/wiki/Cardiac_cycle",
+   "known": 1
   },
   {
    "id": "duration-7",
    "label": "Moonlight's trip to Earth",
    "detail": "Light travelling from the Moon to us",
    "value": 1.28,
-   "source": "https://en.wikipedia.org/wiki/Lunar_distance"
+   "source": "https://en.wikipedia.org/wiki/Lunar_distance",
+   "known": 3
   },
   {
    "id": "duration-8",
    "label": "F1 pit stop record",
    "detail": "McLaren's fastest tyre change, Qatar 2023",
    "value": 1.8,
-   "source": "https://en.wikipedia.org/wiki/Pit_stop"
+   "source": "https://en.wikipedia.org/wiki/Pit_stop",
+   "known": 2
   },
   {
    "id": "duration-9",
    "label": "Rubik's Cube record",
    "detail": "Fastest official solve of the classic cube",
    "value": 2.51,
-   "source": "https://en.wikipedia.org/wiki/Rubik%27s_Cube"
+   "source": "https://en.wikipedia.org/wiki/Rubik%27s_Cube",
+   "known": 2
   },
   {
    "id": "duration-10",
    "label": "A yawn",
    "detail": "One typical human yawn",
    "value": 6,
-   "source": "https://en.wikipedia.org/wiki/Yawn"
+   "source": "https://en.wikipedia.org/wiki/Yawn",
+   "known": 1
   },
   {
    "id": "duration-11",
    "label": "Bull ride",
    "detail": "Time a rodeo rider must stay on to score",
    "value": 8,
-   "source": "https://en.wikipedia.org/wiki/Bull_riding"
+   "source": "https://en.wikipedia.org/wiki/Bull_riding",
+   "known": 2
   },
   {
    "id": "duration-12",
    "label": "Usain Bolt's record run",
    "detail": "Men's 100 m world record, Berlin 2009",
    "value": 9.58,
-   "source": "https://en.wikipedia.org/wiki/List_of_world_records_in_athletics"
+   "source": "https://en.wikipedia.org/wiki/List_of_world_records_in_athletics",
+   "known": 1
   },
   {
    "id": "duration-13",
    "label": "Wright brothers' first flight",
    "detail": "Orville's first powered hop, 1903",
    "value": 12,
-   "source": "https://en.wikipedia.org/wiki/Wright_Flyer"
+   "source": "https://en.wikipedia.org/wiki/Wright_Flyer",
+   "known": 3
   },
   {
    "id": "duration-14",
    "label": "50 m freestyle record",
    "detail": "Fastest men's swim, long-course pool",
    "value": 20.88,
-   "source": "https://en.wikipedia.org/wiki/List_of_world_records_in_swimming"
+   "source": "https://en.wikipedia.org/wiki/List_of_world_records_in_swimming",
+   "known": 3
   },
   {
    "id": "duration-15",
    "label": "NBA shot clock",
    "detail": "Time a team has to attempt a shot",
    "value": 24,
-   "source": "https://en.wikipedia.org/wiki/Shot_clock"
+   "source": "https://en.wikipedia.org/wiki/Shot_clock",
+   "known": 2
   },
   {
    "id": "duration-16",
    "label": "Wayde van Niekerk's record",
    "detail": "Men's 400 m world record, Rio 2016",
    "value": 43.03,
-   "source": "https://en.wikipedia.org/wiki/List_of_world_records_in_athletics"
+   "source": "https://en.wikipedia.org/wiki/List_of_world_records_in_athletics",
+   "known": 3
   },
   {
    "id": "duration-17",
    "label": "Shortest airline flight",
    "detail": "Scheduled hop between two Orkney islands",
    "value": 90,
-   "source": "https://en.wikipedia.org/wiki/Westray_to_Papa_Westray_flight"
+   "source": "https://en.wikipedia.org/wiki/Westray_to_Papa_Westray_flight",
+   "known": 2
   },
   {
    "id": "duration-18",
    "label": "David Rudisha's record",
    "detail": "Men's 800 m world record, London 2012",
    "value": 100.91,
-   "source": "https://en.wikipedia.org/wiki/List_of_world_records_in_athletics"
+   "source": "https://en.wikipedia.org/wiki/List_of_world_records_in_athletics",
+   "known": 3
   },
   {
    "id": "duration-19",
    "label": "Old Town Road",
    "detail": "Lil Nas X's original country-rap hit",
    "value": 113,
-   "source": "https://en.wikipedia.org/wiki/Old_Town_Road"
+   "source": "https://en.wikipedia.org/wiki/Old_Town_Road",
+   "known": 2
   },
   {
    "id": "duration-20",
    "label": "Imagine",
    "detail": "John Lennon's 1971 song",
    "value": 183,
-   "source": "https://en.wikipedia.org/wiki/Imagine_(John_Lennon_song)"
+   "source": "https://en.wikipedia.org/wiki/Imagine_(John_Lennon_song)",
+   "known": 1
   },
   {
    "id": "duration-21",
    "label": "Hicham El Guerrouj's record",
    "detail": "Men's 1500 m world record, Rome 1998",
    "value": 206,
-   "source": "https://en.wikipedia.org/wiki/List_of_world_records_in_athletics"
+   "source": "https://en.wikipedia.org/wiki/List_of_world_records_in_athletics",
+   "known": 3
   },
   {
    "id": "duration-22",
    "label": "Gangnam Style",
    "detail": "Psy's K-pop hit with the horse-riding dance",
    "value": 219,
-   "source": "https://en.wikipedia.org/wiki/Gangnam_Style"
+   "source": "https://en.wikipedia.org/wiki/Gangnam_Style",
+   "known": 1
   },
   {
    "id": "duration-23",
    "label": "Baumgartner's free fall",
    "detail": "Skydive from a balloon near space, 2012",
    "value": 259,
-   "source": "https://en.wikipedia.org/wiki/Red_Bull_Stratos"
+   "source": "https://en.wikipedia.org/wiki/Red_Bull_Stratos",
+   "known": 3
   },
   {
    "id": "duration-24",
    "label": "Africa by Toto",
    "detail": "The soft-rock hit, album version",
    "value": 295,
-   "source": "https://en.wikipedia.org/wiki/Africa_(Toto_song)"
+   "source": "https://en.wikipedia.org/wiki/Africa_(Toto_song)",
+   "known": 2
   },
   {
    "id": "duration-25",
    "label": "Bohemian Rhapsody",
    "detail": "Queen's operatic rock epic",
    "value": 355,
-   "source": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody"
+   "source": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody",
+   "known": 1
   },
   {
    "id": "duration-26",
    "label": "Hotel California",
    "detail": "The Eagles' song, album version",
    "value": 390,
-   "source": "https://en.wikipedia.org/wiki/Hotel_California_(song)"
+   "source": "https://en.wikipedia.org/wiki/Hotel_California_(song)",
+   "known": 1
   },
   {
    "id": "duration-27",
    "label": "Hey Jude",
    "detail": "Beatles single with the long 'na-na' ending",
    "value": 432,
-   "source": "https://en.wikipedia.org/wiki/Hey_Jude"
+   "source": "https://en.wikipedia.org/wiki/Hey_Jude",
+   "known": 1
   },
   {
    "id": "duration-28",
    "label": "Total solar eclipse",
    "detail": "The longest totality that is possible",
    "value": 452,
-   "source": "https://en.wikipedia.org/wiki/Solar_eclipse"
+   "source": "https://en.wikipedia.org/wiki/Solar_eclipse",
+   "known": 2
   },
   {
    "id": "duration-29",
    "label": "Sunlight's trip to Earth",
    "detail": "Light leaving the Sun until it reaches us",
    "value": 499,
-   "source": "https://en.wikipedia.org/wiki/Astronomical_unit"
+   "source": "https://en.wikipedia.org/wiki/Astronomical_unit",
+   "known": 1
   },
   {
    "id": "duration-30",
    "label": "Ravel's Bolero",
    "detail": "The orchestral piece, average performance",
    "value": 900,
-   "source": "https://en.wikipedia.org/wiki/Bol%C3%A9ro"
+   "source": "https://en.wikipedia.org/wiki/Bol%C3%A9ro",
+   "known": 2
   },
   {
    "id": "duration-31",
    "label": "TED talk",
    "detail": "The time limit on the main TED stage",
    "value": 1080,
-   "source": "https://www.inc.com/carmine-gallo/why-your-next-pitch-should-follow-teds-18-minute-rule.html"
+   "source": "https://www.inc.com/carmine-gallo/why-your-next-pitch-should-follow-teds-18-minute-rule.html",
+   "known": 2
   },
   {
    "id": "duration-32",
    "label": "Joshua Cheptegei's record",
    "detail": "Men's 10,000 m world record, Valencia 2020",
    "value": 1571,
-   "source": "https://en.wikipedia.org/wiki/List_of_world_records_in_athletics"
+   "source": "https://en.wikipedia.org/wiki/List_of_world_records_in_athletics",
+   "known": 3
   },
   {
    "id": "duration-33",
    "label": "The Dark Side of the Moon",
    "detail": "Pink Floyd's 1973 album, start to finish",
    "value": 2569,
-   "source": "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon"
+   "source": "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon",
+   "known": 2
   },
   {
    "id": "duration-34",
    "label": "NBA game",
    "detail": "Regulation playing time on the game clock",
    "value": 2880,
-   "source": "https://en.wikipedia.org/wiki/Basketball"
+   "source": "https://en.wikipedia.org/wiki/Basketball",
+   "known": 2
   },
   {
    "id": "duration-35",
    "label": "Ice hockey game",
    "detail": "Regulation playing time, three periods",
    "value": 3600,
-   "source": "https://en.wikipedia.org/wiki/Ice_hockey"
+   "source": "https://en.wikipedia.org/wiki/Ice_hockey",
+   "known": 2
   },
   {
    "id": "duration-36",
    "label": "Toy Story",
    "detail": "Pixar's first feature film",
    "value": 4860,
-   "source": "https://en.wikipedia.org/wiki/Toy_Story"
+   "source": "https://en.wikipedia.org/wiki/Toy_Story",
+   "known": 1
   },
   {
    "id": "duration-37",
    "label": "Football match",
    "detail": "Regulation time, not counting stoppages",
    "value": 5400,
-   "source": "https://en.wikipedia.org/wiki/Association_football"
+   "source": "https://en.wikipedia.org/wiki/Association_football",
+   "known": 1
   },
   {
    "id": "duration-38",
    "label": "Gagarin's spaceflight",
    "detail": "First human flight into space, 1961",
    "value": 6480,
-   "source": "https://en.wikipedia.org/wiki/Vostok_1"
+   "source": "https://en.wikipedia.org/wiki/Vostok_1",
+   "known": 2
   },
   {
    "id": "duration-39",
    "label": "Spirited Away",
    "detail": "Studio Ghibli's Oscar-winning film",
    "value": 7440,
-   "source": "https://en.wikipedia.org/wiki/Spirited_Away"
+   "source": "https://en.wikipedia.org/wiki/Spirited_Away",
+   "known": 2
   },
   {
    "id": "duration-40",
    "label": "First moonwalk",
    "detail": "Armstrong and Aldrin outside the lander",
    "value": 9100,
-   "source": "https://en.wikipedia.org/wiki/Apollo_11"
+   "source": "https://en.wikipedia.org/wiki/Apollo_11",
+   "known": 2
   },
   {
    "id": "duration-41",
    "label": "Concorde's record crossing",
    "detail": "Fastest airliner trip, New York to London",
    "value": 10379,
-   "source": "https://en.wikipedia.org/wiki/Concorde"
+   "source": "https://en.wikipedia.org/wiki/Concorde",
+   "known": 3
   },
   {
    "id": "duration-42",
    "label": "Avengers: Endgame",
    "detail": "Marvel's superhero finale, 2019",
    "value": 10860,
-   "source": "https://en.wikipedia.org/wiki/Avengers:_Endgame"
+   "source": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
+   "known": 1
   },
   {
    "id": "duration-43",
    "label": "Lawrence of Arabia",
    "detail": "David Lean's desert epic, 1962",
    "value": 13320,
-   "source": "https://en.wikipedia.org/wiki/Lawrence_of_Arabia_(film)"
+   "source": "https://en.wikipedia.org/wiki/Lawrence_of_Arabia_(film)",
+   "known": 2
   },
   {
    "id": "duration-44",
    "label": "Djokovic v Federer final",
    "detail": "Wimbledon men's final, 2019",
    "value": 17820,
-   "source": "https://en.wikipedia.org/wiki/2019_Wimbledon_Championships_%E2%80%93_Men%27s_singles_final"
+   "source": "https://en.wikipedia.org/wiki/2019_Wimbledon_Championships_%E2%80%93_Men%27s_singles_final",
+   "known": 3
   },
   {
    "id": "duration-45",
    "label": "Day on Jupiter",
    "detail": "One spin of the giant planet, noon to noon",
    "value": 35733,
-   "source": "https://en.wikipedia.org/wiki/Jupiter"
+   "source": "https://en.wikipedia.org/wiki/Jupiter",
+   "known": 3
   },
   {
    "id": "duration-46",
    "label": "Longest tennis match",
    "detail": "Isner v Mahut, Wimbledon 2010",
    "value": 39900,
-   "source": "https://en.wikipedia.org/wiki/Isner%E2%80%93Mahut_match_at_the_2010_Wimbledon_Championships"
+   "source": "https://en.wikipedia.org/wiki/Isner%E2%80%93Mahut_match_at_the_2010_Wimbledon_Championships",
+   "known": 3
   },
   {
    "id": "duration-47",
    "label": "Wagner's Ring cycle",
    "detail": "All four operas, played in full",
    "value": 54000,
-   "source": "https://en.wikipedia.org/wiki/Der_Ring_des_Nibelungen"
+   "source": "https://en.wikipedia.org/wiki/Der_Ring_des_Nibelungen",
+   "known": 3
   },
   {
    "id": "duration-48",
    "label": "Day on Mars",
    "detail": "One sol, from noon to noon",
    "value": 88775,
-   "source": "https://en.wikipedia.org/wiki/Mars_sol"
+   "source": "https://en.wikipedia.org/wiki/Mars_sol",
+   "known": 1
   },
   {
    "id": "duration-49",
    "label": "Tour de France win",
    "detail": "Total riding time of the 2024 winner",
    "value": 301136,
-   "source": "https://en.wikipedia.org/wiki/2024_Tour_de_France"
+   "source": "https://en.wikipedia.org/wiki/2024_Tour_de_France",
+   "known": 2
   },
   {
    "id": "duration-50",
    "label": "Test cricket match",
    "detail": "Longest a single match is scheduled for",
    "value": 432000,
-   "source": "https://en.wikipedia.org/wiki/Test_cricket"
+   "source": "https://en.wikipedia.org/wiki/Test_cricket",
+   "known": 2
   },
   {
    "id": "duration-51",
    "label": "Apollo 11 mission",
    "detail": "Launch to splashdown, first Moon landing",
    "value": 703115,
-   "source": "https://en.wikipedia.org/wiki/Apollo_11"
+   "source": "https://en.wikipedia.org/wiki/Apollo_11",
+   "known": 2
   },
   {
    "id": "duration-52",
    "label": "Paris Olympics",
    "detail": "Opening to closing ceremony, 2024 Games",
    "value": 1468800,
-   "source": "https://en.wikipedia.org/wiki/2024_Summer_Olympics"
+   "source": "https://en.wikipedia.org/wiki/2024_Summer_Olympics",
+   "known": 1
   },
   {
    "id": "duration-53",
    "label": "Moon's orbit",
    "detail": "One lap around Earth, against the stars",
    "value": 2360621,
-   "source": "https://en.wikipedia.org/wiki/Orbit_of_the_Moon"
+   "source": "https://en.wikipedia.org/wiki/Orbit_of_the_Moon",
+   "known": 1
   },
   {
    "id": "duration-54",
    "label": "FIFA World Cup",
    "detail": "The 2022 tournament, first to last match",
    "value": 2505600,
-   "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup"
+   "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+   "known": 1
   },
   {
    "id": "duration-55",
    "label": "Logistics (film)",
    "detail": "Swedish art film, the longest ever made",
    "value": 3085200,
-   "source": "https://en.wikipedia.org/wiki/Logistics_(film)"
+   "source": "https://en.wikipedia.org/wiki/Logistics_(film)",
+   "known": 3
   },
   {
    "id": "duration-56",
    "label": "Year on Mercury",
    "detail": "One trip of the closest planet around the Sun",
    "value": 7600530,
-   "source": "https://en.wikipedia.org/wiki/Mercury_(planet)"
+   "source": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+   "known": 3
   },
   {
    "id": "duration-57",
    "label": "Day on Venus",
    "detail": "One spin of the planet on its axis",
    "value": 20997153,
-   "source": "https://en.wikipedia.org/wiki/Venus"
+   "source": "https://en.wikipedia.org/wiki/Venus",
+   "known": 3
   },
   {
    "id": "duration-58",
    "label": "Human pregnancy",
    "detail": "Typical term, counted from the last period",
    "value": 24192000,
-   "source": "https://en.wikipedia.org/wiki/Pregnancy"
+   "source": "https://en.wikipedia.org/wiki/Pregnancy",
+   "known": 1
   },
   {
    "id": "duration-59",
    "label": "Earth's year",
    "detail": "One orbit of the Sun, measured by the stars",
    "value": 31558150,
-   "source": "https://en.wikipedia.org/wiki/Year"
+   "source": "https://en.wikipedia.org/wiki/Year",
+   "known": 1
   },
   {
    "id": "duration-60",
    "label": "Year on Mars",
    "detail": "One orbit of the Sun by the red planet",
    "value": 59355072,
-   "source": "https://en.wikipedia.org/wiki/Mars"
+   "source": "https://en.wikipedia.org/wiki/Mars",
+   "known": 2
   }
  ]
 }

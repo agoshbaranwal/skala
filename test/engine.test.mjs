@@ -118,8 +118,8 @@ test("a perfect game uses up the deck and says so", () => {
   const g = E.createGame(price, { rand: E.rng(11) });
   while (!g.over) E.place(g, trueSlot(g));
   assert.equal(g.outcome, "deck");
-  assert.equal(g.line.length, price.cards.length);
-  assert.equal(new Set(g.line.map((e) => e.card.id)).size, price.cards.length, "no tile dealt twice");
+  assert.equal(g.line.length, g.sorted.length, "the whole of Medium's cards");
+  assert.equal(new Set(g.line.map((e) => e.card.id)).size, g.sorted.length, "no tile dealt twice");
 });
 
 test("a daily puzzle ends after its set number of placements", () => {
@@ -149,18 +149,18 @@ test("the same seed deals the same tiles, whatever the player does", () => {
   assert.deepEqual(a.slice(0, n), c.slice(0, n));
 });
 
-test("early tiles are kept apart; nothing dealt twice", () => {
-  for (const d of decks) {
-    const g = E.createGame(d, { rand: E.rng(21) });
+test("the first two tiles are kept apart on Easy and Medium, on every seed", () => {
+  for (const level of ["easy", "normal"]) for (const d of decks) for (let s = 1; s <= 40; s++) {
+    const g = E.createGame(d, { rand: E.rng(s), level: level });
     const r0 = g.rank.get(g.line[0].card.id), r1 = g.rank.get(g.hand.id);
-    assert.ok(Math.abs(r0 - r1) >= Math.floor(d.cards.length / 4) - 1, d.id + " first two tiles too close");
+    // Measured over 1,840 games: 20% of the level's cards apart at worst on Easy,
+    // 18% on Medium, and 30% or more in nine games out of ten.
+    assert.ok(Math.abs(r0 - r1) >= Math.floor(g.sorted.length * 0.15), d.id + " first two tiles too close");
   }
 });
 
-test("the path keeps winding: never five tiles in a row on one side", () => {
-  // Tiles keep their side once placed, so a tile slotted between two others
-  // sometimes has to share a side. Measured on the 60-card decks over 6,600
-  // games: the longest run is three or fewer in 99% of games, four at most.
+test("the path keeps winding: never four tiles in a row on one side", () => {
+  // A firm rule: when a run would reach four, one tile in it moves across.
   for (const d of decks) {
     for (let s = 1; s <= 30; s++) {
       const g = E.createGame(d, { rand: E.rng(s) });
@@ -170,42 +170,84 @@ test("the path keeps winding: never five tiles in a row on one side", () => {
       for (let i = 1; i < g.line.length; i++) {
         assert.ok(["left", "right"].includes(g.line[i].side));
         run = g.line[i].side === g.line[i - 1].side ? run + 1 : 1;
-        assert.ok(run <= 4, `${d.id} seed ${s}: ${run} in a row at ${i}`);
+        assert.ok(run <= 3, `${d.id} seed ${s}: ${run} in a row at ${i}`);
       }
     }
   }
 });
 
-test("levels: Easy 5 hearts, Normal 3, Hard 2; unknown means Normal", () => {
-  assert.equal(E.createGame(price, { rand: E.rng(1), level: "easy" }).lives, 5);
-  assert.equal(E.createGame(price, { rand: E.rng(1), level: "normal" }).lives, 3);
-  assert.equal(E.createGame(price, { rand: E.rng(1), level: "hard" }).lives, 2);
+test("every level has three hearts; an unknown level means Medium", () => {
+  for (const level of ["easy", "normal", "hard"]) {
+    const g = E.createGame(price, { rand: E.rng(1), level: level });
+    assert.equal(g.lives, 3);
+    assert.equal(g.maxLives, 3);
+  }
   assert.equal(E.createGame(price, { rand: E.rng(1), level: "silly" }).level, "normal");
-  assert.equal(E.createGame(price, { rand: E.rng(1) }).maxLives, 3);
-  const g = E.createGame(price, { rand: E.rng(4), level: "hard" });
-  E.place(g, trueSlot(g) === 0 ? g.line.length : 0);
-  E.place(g, trueSlot(g) === 0 ? g.line.length : 0);
-  assert.ok(g.over && g.outcome === "lives", "two wrong drops end a Hard game");
 });
 
-test("levels change how close the tiles are dealt: Hard closest, Easy furthest", () => {
-  // Average rank distance from each new tile to its nearest neighbour on the
-  // line, over the first 8 tiles, across every deck and 30 seeds.
-  const gap = (level) => {
-    let sum = 0, n = 0;
-    for (const d of decks) for (let s = 1; s <= 30; s++) {
+test("each level deals only its own cards, in every deck", () => {
+  const max = { easy: 1, normal: 2, hard: 3 };
+  for (const level of Object.keys(max)) for (const d of decks) for (let s = 1; s <= 10; s++) {
+    const g = E.createGame(d, { rand: E.rng(s), level: level });
+    while (!g.over) E.place(g, trueSlot(g));
+    for (const e of g.line) assert.ok(e.card.known <= max[level], d.id + " " + level + " dealt " + e.card.label);
+    assert.equal(g.line.length, d.cards.filter((c) => c.known <= max[level]).length, d.id + " " + level + " runs through its whole pool");
+  }
+});
+
+// What a player meets in the first 12 tiles of a game, across every deck.
+function dealt(level) {
+  const out = { tiles: 0, known: [0, 0, 0, 0], gap: 0 };
+  for (const d of decks) {
+    const all = d.cards.slice().sort((a, b) => a.value - b.value);
+    const place = new Map(all.map((c, i) => [c.id, i])); // the whole category's order, so levels compare
+    for (let s = 1; s <= 30; s++) {
       const g = E.createGame(d, { rand: E.rng(s), level: level });
-      for (let i = 0; i < 8 && !g.over; i++) {
-        const r = g.rank.get(g.hand.id);
-        sum += Math.min(...g.line.map((e) => Math.abs(g.rank.get(e.card.id) - r))); n++;
+      for (let i = 0; i < 12 && !g.over; i++) {
+        out.tiles++;
+        out.known[g.hand.known]++;
+        out.gap += Math.min(...g.line.map((e) => Math.abs(place.get(e.card.id) - place.get(g.hand.id))));
         E.place(g, trueSlot(g));
       }
     }
-    return sum / n;
-  };
-  const easy = gap("easy"), normal = gap("normal"), hard = gap("hard");
-  assert.ok(hard < normal && normal < easy, `hard ${hard.toFixed(2)} < normal ${normal.toFixed(2)} < easy ${easy.toFixed(2)}`);
-  assert.ok(hard < 1.6, "Hard deals next-door tiles: " + hard.toFixed(2));
+  }
+  return out;
+}
+
+test("Medium and Hard lead with their less familiar cards", () => {
+  const medium = dealt("normal"), hard = dealt("hard");
+  assert.ok(medium.known[2] / medium.tiles > 0.6, "Medium is mostly lesser known: " + (medium.known[2] / medium.tiles).toFixed(2));
+  assert.ok(medium.known[1] / medium.tiles > 0.1, "Medium keeps some famous cards to hold on to");
+  assert.ok(hard.known[3] / hard.tiles > 0.5, "Hard is mostly obscure: " + (hard.known[3] / hard.tiles).toFixed(2));
+  assert.ok(hard.known[1] / hard.tiles < 0.2, "Hard is rarely famous");
+});
+
+test("numbers close in level by level, by a real margin", () => {
+  const gap = (level) => { const d = dealt(level); return d.gap / d.tiles; };
+  const easy = gap("easy"), medium = gap("normal"), hard = gap("hard");
+  const say = "easy " + easy.toFixed(2) + ", medium " + medium.toFixed(2) + ", hard " + hard.toFixed(2);
+  assert.ok(easy >= medium * 1.1, "Easy clearly further apart than Medium: " + say);
+  assert.ok(medium >= hard * 2, "Medium at least twice as far apart as Hard: " + say);
+});
+
+test("a deck without ratings, or too small to split, plays whole at every level", () => {
+  const unrated = structuredClone(price);
+  for (const c of unrated.cards) delete c.known;
+  const small = structuredClone(price);
+  small.cards.forEach((c, i) => { c.known = i < 3 ? 1 : 3; });
+  for (const level of ["easy", "normal", "hard"]) {
+    for (const d of [unrated, small]) {
+      const g = E.createGame(d, { rand: E.rng(2), level: level });
+      while (!g.over) E.place(g, trueSlot(g));
+      assert.equal(g.line.length, price.cards.length, level);
+    }
+  }
+});
+
+test("the checker rejects a bad rating", () => {
+  const bad = structuredClone(price);
+  bad.cards[0].known = 4;
+  assert.match(E.checkDeck(bad).join(), /known must be 1, 2 or 3/);
 });
 
 test("every level still gives the right verdict and keeps the line in order", () => {
@@ -228,14 +270,16 @@ test("tiles seen lately are dealt last, in every deck and at every level", () =>
     const next = E.createGame(d, { rand: E.rng(6), level: level, avoid: seen });
     for (let i = 0; i < 8 && !next.over; i++) E.place(next, trueSlot(next));
     const again = Array.from(next.used).filter((id) => seen.includes(id));
-    assert.deepEqual(again, [], d.id + " " + level + " repeated tiles from the last game");
+    // A repeat is allowed only once this level's other cards have run out.
+    const room = next.sorted.length - seen.length;
+    assert.ok(again.length <= Math.max(0, next.used.size - room), d.id + " " + level + " repeated " + again.length + " tiles too soon");
   }
 });
 
 test("a player who has seen every tile still gets a full game", () => {
   const g = E.createGame(price, { rand: E.rng(8), avoid: price.cards.map((c) => c.id) });
   while (!g.over) E.place(g, trueSlot(g));
-  assert.equal(g.line.length, price.cards.length);
+  assert.equal(g.line.length, g.sorted.length);
 });
 
 test("daily dates are UTC and numbered from the launch day", () => {

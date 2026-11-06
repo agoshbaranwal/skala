@@ -15,420 +15,480 @@
    "label": "Olympic swimming pool",
    "detail": "Length of one full pool",
    "value": 0.05,
-   "source": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool"
+   "source": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
+   "known": 1
   },
   {
    "id": "distance-2",
    "label": "Football pitch",
    "detail": "Length recommended for top matches",
    "value": 0.105,
-   "source": "https://en.wikipedia.org/wiki/Football_pitch"
+   "source": "https://en.wikipedia.org/wiki/Football_pitch",
+   "known": 1
   },
   {
    "id": "distance-3",
    "label": "Tower Bridge",
    "detail": "London's lifting bridge, end to end",
    "value": 0.29,
-   "source": "https://en.wikipedia.org/wiki/Tower_Bridge"
+   "source": "https://en.wikipedia.org/wiki/Tower_Bridge",
+   "known": 2
   },
   {
    "id": "distance-4",
    "label": "Eiffel Tower",
    "detail": "Height to the tip of the antenna",
    "value": 0.33,
-   "source": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+   "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+   "known": 1
   },
   {
    "id": "distance-5",
    "label": "Running track lap",
    "detail": "Once round the inside lane",
    "value": 0.4,
-   "source": "https://en.wikipedia.org/wiki/Running_track"
+   "source": "https://en.wikipedia.org/wiki/Running_track",
+   "known": 1
   },
   {
    "id": "distance-6",
    "label": "Shanghai Tower",
    "detail": "China's tallest skyscraper, height",
    "value": 0.632,
-   "source": "https://en.wikipedia.org/wiki/Shanghai_Tower"
+   "source": "https://en.wikipedia.org/wiki/Shanghai_Tower",
+   "known": 2
   },
   {
    "id": "distance-7",
    "label": "Burj Khalifa",
    "detail": "Dubai's supertall tower, full height",
    "value": 0.8298,
-   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa"
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "known": 1
   },
   {
    "id": "distance-8",
    "label": "Angel Falls",
    "detail": "Venezuelan waterfall, total height",
    "value": 0.979,
-   "source": "https://en.wikipedia.org/wiki/Angel_Falls"
+   "source": "https://en.wikipedia.org/wiki/Angel_Falls",
+   "known": 2
   },
   {
    "id": "distance-9",
    "label": "Sydney Harbour Bridge",
    "detail": "Steel arch bridge, total length",
    "value": 1.149,
-   "source": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
+   "source": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge",
+   "known": 2
   },
   {
    "id": "distance-10",
    "label": "Brooklyn Bridge",
    "detail": "New York suspension bridge, end to end",
    "value": 1.834,
-   "source": "https://en.wikipedia.org/wiki/Brooklyn_Bridge"
+   "source": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
+   "known": 2
   },
   {
    "id": "distance-11",
    "label": "Golden Gate Bridge",
    "detail": "San Francisco bridge, end to end",
    "value": 2.737,
-   "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge"
+   "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+   "known": 1
   },
   {
    "id": "distance-12",
    "label": "Circuit de Monaco",
    "detail": "One lap of the Grand Prix street track",
    "value": 3.337,
-   "source": "https://en.wikipedia.org/wiki/Circuit_de_Monaco"
+   "source": "https://en.wikipedia.org/wiki/Circuit_de_Monaco",
+   "known": 2
   },
   {
    "id": "distance-13",
    "label": "Akashi Kaikyō Bridge",
    "detail": "Japan's giant suspension bridge",
    "value": 3.911,
-   "source": "https://en.wikipedia.org/wiki/Akashi_Kaiky%C5%8D_Bridge"
+   "source": "https://en.wikipedia.org/wiki/Akashi_Kaiky%C5%8D_Bridge",
+   "known": 3
   },
   {
    "id": "distance-14",
    "label": "Mont Blanc",
    "detail": "Highest peak of the Alps, height",
    "value": 4.807,
-   "source": "https://en.wikipedia.org/wiki/Mont_Blanc"
+   "source": "https://en.wikipedia.org/wiki/Mont_Blanc",
+   "known": 2
   },
   {
    "id": "distance-15",
    "label": "Mount Kilimanjaro",
    "detail": "Africa's highest peak, height",
    "value": 5.895,
-   "source": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro"
+   "source": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
+   "known": 1
   },
   {
    "id": "distance-16",
    "label": "Øresund Bridge",
    "detail": "Road and rail link, Denmark to Sweden",
    "value": 7.845,
-   "source": "https://en.wikipedia.org/wiki/%C3%98resund_Bridge"
+   "source": "https://en.wikipedia.org/wiki/%C3%98resund_Bridge",
+   "known": 3
   },
   {
    "id": "distance-17",
    "label": "Mount Everest",
    "detail": "Height above sea level",
    "value": 8.849,
-   "source": "https://en.wikipedia.org/wiki/Mount_Everest"
+   "source": "https://en.wikipedia.org/wiki/Mount_Everest",
+   "known": 1
   },
   {
    "id": "distance-18",
    "label": "Challenger Deep",
    "detail": "Ocean floor at the bottom of the Mariana Trench",
    "value": 10.935,
-   "source": "https://en.wikipedia.org/wiki/Challenger_Deep"
+   "source": "https://en.wikipedia.org/wiki/Challenger_Deep",
+   "known": 3
   },
   {
    "id": "distance-19",
    "label": "Le Mans circuit",
    "detail": "One lap of the 24-hour race track",
    "value": 13.626,
-   "source": "https://en.wikipedia.org/wiki/Circuit_de_la_Sarthe"
+   "source": "https://en.wikipedia.org/wiki/Circuit_de_la_Sarthe",
+   "known": 3
   },
   {
    "id": "distance-20",
    "label": "Nürburgring Nordschleife",
    "detail": "One lap of Germany's 'Green Hell'",
    "value": 20.832,
-   "source": "https://en.wikipedia.org/wiki/N%C3%BCrburgring"
+   "source": "https://en.wikipedia.org/wiki/N%C3%BCrburgring",
+   "known": 3
   },
   {
    "id": "distance-21",
    "label": "Strait of Dover",
    "detail": "Narrowest crossing, England to France",
    "value": 33.2,
-   "source": "https://en.wikipedia.org/wiki/Strait_of_Dover"
+   "source": "https://en.wikipedia.org/wiki/Strait_of_Dover",
+   "known": 2
   },
   {
    "id": "distance-22",
    "label": "Marathon",
    "detail": "The official race distance",
    "value": 42.195,
-   "source": "https://en.wikipedia.org/wiki/Marathon"
+   "source": "https://en.wikipedia.org/wiki/Marathon",
+   "known": 1
   },
   {
    "id": "distance-23",
    "label": "Channel Tunnel",
    "detail": "Rail tunnel under the English Channel",
    "value": 50.46,
-   "source": "https://en.wikipedia.org/wiki/Channel_Tunnel"
+   "source": "https://en.wikipedia.org/wiki/Channel_Tunnel",
+   "known": 1
   },
   {
    "id": "distance-24",
    "label": "Panama Canal",
    "detail": "Waterway linking two oceans",
    "value": 82,
-   "source": "https://en.wikipedia.org/wiki/Panama_Canal"
+   "source": "https://en.wikipedia.org/wiki/Panama_Canal",
+   "known": 1
   },
   {
    "id": "distance-25",
    "label": "Kármán line",
    "detail": "Usual height where space begins",
    "value": 100,
-   "source": "https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_line"
+   "source": "https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_line",
+   "known": 3
   },
   {
    "id": "distance-26",
    "label": "Hadrian's Wall",
    "detail": "Roman wall across northern England",
    "value": 117.5,
-   "source": "https://en.wikipedia.org/wiki/Hadrian%27s_Wall"
+   "source": "https://en.wikipedia.org/wiki/Hadrian%27s_Wall",
+   "known": 2
   },
   {
    "id": "distance-27",
    "label": "Danyang–Kunshan Grand Bridge",
    "detail": "Rail viaduct in China, longest bridge",
    "value": 164.8,
-   "source": "https://en.wikipedia.org/wiki/Danyang%E2%80%93Kunshan_Grand_Bridge"
+   "source": "https://en.wikipedia.org/wiki/Danyang%E2%80%93Kunshan_Grand_Bridge",
+   "known": 3
   },
   {
    "id": "distance-28",
    "label": "Suez Canal",
    "detail": "Links the Mediterranean and Red Sea",
    "value": 193.3,
-   "source": "https://en.wikipedia.org/wiki/Suez_Canal"
+   "source": "https://en.wikipedia.org/wiki/Suez_Canal",
+   "known": 1
   },
   {
    "id": "distance-29",
    "label": "River Thames",
    "detail": "River that flows through London",
    "value": 346,
-   "source": "https://en.wikipedia.org/wiki/River_Thames"
+   "source": "https://en.wikipedia.org/wiki/River_Thames",
+   "known": 1
   },
   {
    "id": "distance-30",
    "label": "Grand Canyon",
    "detail": "Length of Arizona's great gorge",
    "value": 446,
-   "source": "https://en.wikipedia.org/wiki/Grand_Canyon"
+   "source": "https://en.wikipedia.org/wiki/Grand_Canyon",
+   "known": 1
   },
   {
    "id": "distance-31",
    "label": "Tokyo–Osaka bullet train",
    "detail": "The world's first high-speed rail line",
    "value": 515.4,
-   "source": "https://en.wikipedia.org/wiki/T%C5%8Dkaid%C5%8D_Shinkansen"
+   "source": "https://en.wikipedia.org/wiki/T%C5%8Dkaid%C5%8D_Shinkansen",
+   "known": 2
   },
   {
    "id": "distance-32",
    "label": "Seine",
    "detail": "River that flows through Paris",
    "value": 777,
-   "source": "https://en.wikipedia.org/wiki/Seine"
+   "source": "https://en.wikipedia.org/wiki/Seine",
+   "known": 2
   },
   {
    "id": "distance-33",
    "label": "Rhine",
    "detail": "River from the Alps to the North Sea",
    "value": 1230,
-   "source": "https://en.wikipedia.org/wiki/Rhine"
+   "source": "https://en.wikipedia.org/wiki/Rhine",
+   "known": 2
   },
   {
    "id": "distance-34",
    "label": "Dubai to Mumbai flight",
    "detail": "Straight-line distance between airports",
    "value": 1928,
-   "source": "https://www.greatcirclemapper.net/en/great-circle-mapper/route/OMDB-VABB.html"
+   "source": "https://www.greatcirclemapper.net/en/great-circle-mapper/route/OMDB-VABB.html",
+   "known": 3
   },
   {
    "id": "distance-35",
    "label": "Sydney to Auckland flight",
    "detail": "Straight-line distance across the Tasman",
    "value": 2164,
-   "source": "https://www.greatcirclemapper.net/en/great-circle-mapper/route/YSSY-NZAA.html"
+   "source": "https://www.greatcirclemapper.net/en/great-circle-mapper/route/YSSY-NZAA.html",
+   "known": 3
   },
   {
    "id": "distance-36",
    "label": "Ganges",
    "detail": "Sacred river of northern India",
    "value": 2525,
-   "source": "https://en.wikipedia.org/wiki/Ganges"
+   "source": "https://en.wikipedia.org/wiki/Ganges",
+   "known": 1
   },
   {
    "id": "distance-37",
    "label": "Danube",
    "detail": "River through four European capitals",
    "value": 2850,
-   "source": "https://en.wikipedia.org/wiki/Danube"
+   "source": "https://en.wikipedia.org/wiki/Danube",
+   "known": 2
   },
   {
    "id": "distance-38",
    "label": "Moon's diameter",
    "detail": "Straight through the Moon",
    "value": 3474,
-   "source": "https://en.wikipedia.org/wiki/Moon"
+   "source": "https://en.wikipedia.org/wiki/Moon",
+   "known": 2
   },
   {
    "id": "distance-39",
    "label": "Niger River",
    "detail": "Great river of West Africa",
    "value": 4180,
-   "source": "https://en.wikipedia.org/wiki/Niger_River"
+   "source": "https://en.wikipedia.org/wiki/Niger_River",
+   "known": 3
   },
   {
    "id": "distance-40",
    "label": "London to New York flight",
    "detail": "Straight-line distance between airports",
    "value": 5555,
-   "source": "https://www.greatcirclemapper.net/en/great-circle-mapper/route/EGLL-KJFK.html"
+   "source": "https://www.greatcirclemapper.net/en/great-circle-mapper/route/EGLL-KJFK.html",
+   "known": 1
   },
   {
    "id": "distance-41",
    "label": "Nile",
    "detail": "Africa's longest river",
    "value": 6650,
-   "source": "https://en.wikipedia.org/wiki/List_of_rivers_by_length"
+   "source": "https://en.wikipedia.org/wiki/List_of_rivers_by_length",
+   "known": 1
   },
   {
    "id": "distance-42",
    "label": "Trans-Canada Highway",
    "detail": "Main route, Pacific to Atlantic",
    "value": 7821,
-   "source": "https://en.wikipedia.org/wiki/Trans-Canada_Highway"
+   "source": "https://en.wikipedia.org/wiki/Trans-Canada_Highway",
+   "known": 3
   },
   {
    "id": "distance-43",
    "label": "Trans-Siberian Railway",
    "detail": "Moscow to Vladivostok by train",
    "value": 9289,
-   "source": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway"
+   "source": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway",
+   "known": 2
   },
   {
    "id": "distance-44",
    "label": "Earth's diameter",
    "detail": "Straight through the planet at the equator",
    "value": 12756,
-   "source": "https://en.wikipedia.org/wiki/Earth"
+   "source": "https://en.wikipedia.org/wiki/Earth",
+   "known": 1
   },
   {
    "id": "distance-45",
    "label": "Singapore to New York flight",
    "detail": "Route of the longest non-stop flight",
    "value": 15349,
-   "source": "https://en.wikipedia.org/wiki/Longest_flights"
+   "source": "https://en.wikipedia.org/wiki/Longest_flights",
+   "known": 2
   },
   {
    "id": "distance-46",
    "label": "London to Sydney flight",
    "detail": "Straight-line distance between airports",
    "value": 17016,
-   "source": "https://www.greatcirclemapper.net/en/great-circle-mapper/route/EGLL-YSSY.html"
+   "source": "https://www.greatcirclemapper.net/en/great-circle-mapper/route/EGLL-YSSY.html",
+   "known": 1
   },
   {
    "id": "distance-47",
    "label": "Great Wall of China",
    "detail": "All its walls and branches together",
    "value": 21196,
-   "source": "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+   "source": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+   "known": 1
   },
   {
    "id": "distance-48",
    "label": "Pan-American Highway",
    "detail": "Road from Alaska to the tip of Argentina",
    "value": 30000,
-   "source": "https://en.wikipedia.org/wiki/Pan-American_Highway"
+   "source": "https://en.wikipedia.org/wiki/Pan-American_Highway",
+   "known": 3
   },
   {
    "id": "distance-49",
    "label": "Geostationary orbit",
    "detail": "Height where satellites keep pace with Earth",
    "value": 35786,
-   "source": "https://en.wikipedia.org/wiki/Geostationary_orbit"
+   "source": "https://en.wikipedia.org/wiki/Geostationary_orbit",
+   "known": 3
   },
   {
    "id": "distance-50",
    "label": "Earth's equator",
    "detail": "Once all the way round the planet",
    "value": 40075,
-   "source": "https://en.wikipedia.org/wiki/Earth"
+   "source": "https://en.wikipedia.org/wiki/Earth",
+   "known": 1
   },
   {
    "id": "distance-51",
    "label": "Jupiter's diameter",
    "detail": "Width of the largest planet",
    "value": 142976,
-   "source": "https://en.wikipedia.org/wiki/Jupiter"
+   "source": "https://en.wikipedia.org/wiki/Jupiter",
+   "known": 2
   },
   {
    "id": "distance-52",
    "label": "Earth to the Moon",
    "detail": "Average distance",
    "value": 384400,
-   "source": "https://en.wikipedia.org/wiki/Moon"
+   "source": "https://en.wikipedia.org/wiki/Moon",
+   "known": 1
   },
   {
    "id": "distance-53",
    "label": "Sun's diameter",
    "detail": "Straight through our star",
    "value": 1391400,
-   "source": "https://en.wikipedia.org/wiki/Sun"
+   "source": "https://en.wikipedia.org/wiki/Sun",
+   "known": 2
   },
   {
    "id": "distance-54",
    "label": "Venus at its closest",
    "detail": "Nearest it can come to Earth",
    "value": 38000000,
-   "source": "https://www.universetoday.com/14152/venus-distance-from-earth/"
+   "source": "https://www.universetoday.com/14152/venus-distance-from-earth/",
+   "known": 3
   },
   {
    "id": "distance-55",
    "label": "Mars at its closest",
    "detail": "Its record close pass by Earth in 2003",
    "value": 55760000,
-   "source": "https://www.spider.seds.org/spider/Mars/mars2003.html"
+   "source": "https://www.spider.seds.org/spider/Mars/mars2003.html",
+   "known": 2
   },
   {
    "id": "distance-56",
    "label": "Earth to the Sun",
    "detail": "Average distance",
    "value": 149600000,
-   "source": "https://en.wikipedia.org/wiki/Sun"
+   "source": "https://en.wikipedia.org/wiki/Sun",
+   "known": 1
   },
   {
    "id": "distance-57",
    "label": "Sun to Jupiter",
    "detail": "Average distance",
    "value": 778479000,
-   "source": "https://en.wikipedia.org/wiki/Jupiter"
+   "source": "https://en.wikipedia.org/wiki/Jupiter",
+   "known": 3
   },
   {
    "id": "distance-58",
    "label": "Sun to Saturn",
    "detail": "Average distance",
    "value": 1433530000,
-   "source": "https://en.wikipedia.org/wiki/Saturn"
+   "source": "https://en.wikipedia.org/wiki/Saturn",
+   "known": 3
   },
   {
    "id": "distance-59",
    "label": "Sun to Neptune",
    "detail": "Average distance",
    "value": 4500000000,
-   "source": "https://en.wikipedia.org/wiki/Neptune"
+   "source": "https://en.wikipedia.org/wiki/Neptune",
+   "known": 3
   },
   {
    "id": "distance-60",
    "label": "Sun to Pluto",
    "detail": "Average distance of the dwarf planet",
    "value": 5906380000,
-   "source": "https://en.wikipedia.org/wiki/Pluto"
+   "source": "https://en.wikipedia.org/wiki/Pluto",
+   "known": 2
   }
  ]
 }

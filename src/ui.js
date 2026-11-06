@@ -59,11 +59,11 @@
   const TOUCH_LIFT = 72;
   // The smallest a number on a tile or the words in a gap may shrink to.
   const MIN_VALUE_PX = 13, MIN_GAP_PX = 11.5;
-  const LEVEL_NAMES = { easy: "Easy", normal: "Normal", hard: "Hard" };
+  const LEVEL_NAMES = { easy: "Easy", normal: "Medium", hard: "Hard" };
   const LEVEL_TEXT = {
-    easy: "5 hearts. Numbers far apart.",
-    normal: "3 hearts. Far apart at first, closer later.",
-    hard: "2 hearts. Close calls from the first tile."
+    easy: "Well-known things. Numbers far apart.",
+    normal: "Lesser-known things. Numbers get closer.",
+    hard: "Obscure things. Numbers right next to each other."
   };
 
   // ---- small helpers ---------------------------------------------------
@@ -299,11 +299,16 @@
   // Difficulty: a small button at the top that opens a menu of the three levels.
   App.prototype.levelButton = function () {
     const now = this.level();
-    const heart = s("svg", { viewBox: "0 0 28 26", width: 14, height: 13, "aria-hidden": "true", class: "ru-mini-heart" }, s("path", { d: HEART }));
     return h("button", { class: "ru-btn ru-level-btn", type: "button", "data-act": "level", "data-level": now, "aria-haspopup": "true", "aria-expanded": "false",
       "aria-label": "Difficulty: " + LEVEL_NAMES[now], onclick: (e) => this.levelMenu(e.currentTarget) },
-      heart, h("span", { text: LEVEL_NAMES[now] }), icon("M6 9l6 6 6-6", 12, "currentColor", 3.5));
+      levelBars(now), h("span", { text: LEVEL_NAMES[now] }), icon("M6 9l6 6 6-6", 12, "currentColor", 3.5));
   };
+
+  // One, two or three rising bars: how hard a level is, at a glance.
+  function levelBars(level) {
+    const n = Object.keys(E.LEVELS).indexOf(level) + 1;
+    return h("span", { class: "ru-bars", "aria-hidden": "true" }, [1, 2, 3].map((i) => h("span", { "data-on": String(i <= n) })));
+  }
 
   App.prototype.levelMenu = function (btn) {
     const old = this.el.querySelector(".ru-level-menu");
@@ -322,7 +327,7 @@
           if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); menu.querySelectorAll(".ru-level")[(i + keys.length - 1) % keys.length].focus(); }
         }
       },
-        h("span", { class: "ru-level-hearts", "aria-hidden": "true" }, Array.from({ length: E.LEVELS[l].lives }, () => s("svg", { viewBox: "0 0 28 26" }, s("path", { d: HEART })))),
+        levelBars(l),
         h("span", { class: "ru-level-name", text: LEVEL_NAMES[l] }),
         h("span", { class: "ru-level-text", text: LEVEL_TEXT[l] })))),
       this.o.daily ? h("p", { class: "ru-levels-note", text: "The daily puzzle is always Normal, so everyone plays the same game." }) : null);
@@ -497,7 +502,7 @@
     if (!daily) this.st.set("last", { deck: deck.id, level: this.lvl });
     this.g = E.createGame(deck, daily
       ? { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id)), length: this.o.dailyLength, level: "normal" }
-      : { rand: Math.random, level: this.lvl, avoid: this.st.get("seen:" + deck.id, []) });
+      : { rand: Math.random, level: this.lvl, avoid: this.st.get("seen:" + deck.id + ":" + this.lvl, []) });
     this.rememberSeen();
     this.busy = false;
     this.target = null;
@@ -511,14 +516,14 @@
     if (!this.st.get("hintsSeen", false)) this.showHints();
   };
 
-  /* Remembers which tiles of this category came up lately (the most recent
-   * 60%), so the next game deals others first. The daily puzzle is the same
+  /* Remembers which tiles of this category and level came up lately (the most
+   * recent 60% of what the level deals), so the next game deals others first. The daily puzzle is the same
    * for everyone, so it neither reads nor adds to this. */
   App.prototype.rememberSeen = function () {
     if (this.daily || !this.g) return;
-    const key = "seen:" + this.deck.id, used = this.g.used;
+    const key = "seen:" + this.deck.id + ":" + this.lvl, used = this.g.used;
     const seen = this.st.get(key, []).filter((id) => !used.has(id)).concat(Array.from(used));
-    this.st.set(key, seen.slice(-Math.floor(this.deck.cards.length * 0.6)));
+    this.st.set(key, seen.slice(-Math.floor(this.g.sorted.length * 0.6)));
   };
 
   App.prototype.buildGame = function () {

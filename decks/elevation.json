@@ -15,420 +15,480 @@
    "label": "Dead Sea",
    "detail": "Surface of the salt lake where swimmers float",
    "value": -440,
-   "source": "https://en.wikipedia.org/wiki/Dead_Sea"
+   "source": "https://en.wikipedia.org/wiki/Dead_Sea",
+   "known": 1
   },
   {
    "id": "elevation-2",
    "label": "Turpan Depression",
    "detail": "Hot desert basin in north-west China, its lowest point",
    "value": -154,
-   "source": "https://en.wikipedia.org/wiki/Turpan_Depression"
+   "source": "https://en.wikipedia.org/wiki/Turpan_Depression",
+   "known": 3
   },
   {
    "id": "elevation-3",
    "label": "Qattara Depression",
    "detail": "Desert basin in north-west Egypt, its lowest point",
    "value": -133,
-   "source": "https://en.wikipedia.org/wiki/Qattara_Depression"
+   "source": "https://en.wikipedia.org/wiki/Qattara_Depression",
+   "known": 3
   },
   {
    "id": "elevation-4",
    "label": "Laguna del Carbón",
    "detail": "Salt lake in Patagonia, Argentina",
    "value": -105,
-   "source": "https://en.wikipedia.org/wiki/Laguna_del_Carb%C3%B3n"
+   "source": "https://en.wikipedia.org/wiki/Laguna_del_Carb%C3%B3n",
+   "known": 3
   },
   {
    "id": "elevation-5",
    "label": "Badwater Basin",
    "detail": "Salt flat in Death Valley, California",
    "value": -86,
-   "source": "https://en.wikipedia.org/wiki/Badwater_Basin"
+   "source": "https://en.wikipedia.org/wiki/Badwater_Basin",
+   "known": 2
   },
   {
    "id": "elevation-6",
    "label": "Salton Sea",
    "detail": "Salty inland lake in southern California",
    "value": -72,
-   "source": "https://en.wikipedia.org/wiki/Salton_Sea"
+   "source": "https://en.wikipedia.org/wiki/Salton_Sea",
+   "known": 2
   },
   {
    "id": "elevation-7",
    "label": "Lake Enriquillo",
    "detail": "Salt lake with crocodiles in the Dominican Republic",
    "value": -46,
-   "source": "https://en.wikipedia.org/wiki/Lake_Enriquillo"
+   "source": "https://en.wikipedia.org/wiki/Lake_Enriquillo",
+   "known": 3
   },
   {
    "id": "elevation-8",
    "label": "Baku",
    "detail": "Capital of Azerbaijan, on the Caspian shore",
    "value": -28,
-   "source": "https://en.wikipedia.org/wiki/Baku"
+   "source": "https://en.wikipedia.org/wiki/Baku",
+   "known": 2
   },
   {
    "id": "elevation-9",
    "label": "Lake Eyre",
    "detail": "Outback salt lake in South Australia, its lowest point",
    "value": -15,
-   "source": "https://en.wikipedia.org/wiki/Lake_Eyre"
+   "source": "https://en.wikipedia.org/wiki/Lake_Eyre",
+   "known": 3
   },
   {
    "id": "elevation-10",
    "label": "Lammefjord",
    "detail": "Drained fjord in Denmark, now farmland",
    "value": -7,
-   "source": "https://en.wikipedia.org/wiki/Lammefjord"
+   "source": "https://en.wikipedia.org/wiki/Lammefjord",
+   "known": 3
   },
   {
    "id": "elevation-11",
    "label": "Amsterdam Schiphol Airport",
    "detail": "The Netherlands' main airport, on a drained lake",
    "value": -3,
-   "source": "https://en.wikipedia.org/wiki/Amsterdam_Airport_Schiphol"
+   "source": "https://en.wikipedia.org/wiki/Amsterdam_Airport_Schiphol",
+   "known": 2
   },
   {
    "id": "elevation-12",
    "label": "Venice",
    "detail": "Italian city built on islands in a lagoon",
    "value": 1,
-   "source": "https://en.wikipedia.org/wiki/Venice"
+   "source": "https://en.wikipedia.org/wiki/Venice",
+   "known": 1
   },
   {
    "id": "elevation-13",
    "label": "Malé",
    "detail": "Crowded island capital of the Maldives",
    "value": 2,
-   "source": "https://en.wikipedia.org/wiki/Mal%C3%A9"
+   "source": "https://en.wikipedia.org/wiki/Mal%C3%A9",
+   "known": 2
   },
   {
    "id": "elevation-14",
    "label": "Singapore Changi Airport",
    "detail": "Singapore's main airport, beside the sea",
    "value": 7,
-   "source": "https://en.wikipedia.org/wiki/Changi_Airport"
+   "source": "https://en.wikipedia.org/wiki/Changi_Airport",
+   "known": 2
   },
   {
    "id": "elevation-15",
    "label": "Mumbai",
    "detail": "India's financial capital, on the Arabian Sea",
    "value": 14,
-   "source": "https://en.wikipedia.org/wiki/Mumbai"
+   "source": "https://en.wikipedia.org/wiki/Mumbai",
+   "known": 1
   },
   {
    "id": "elevation-16",
    "label": "Dubai Airport",
    "detail": "Busy airport hub in the United Arab Emirates",
    "value": 19,
-   "source": "https://en.wikipedia.org/wiki/Dubai_International_Airport"
+   "source": "https://en.wikipedia.org/wiki/Dubai_International_Airport",
+   "known": 1
   },
   {
    "id": "elevation-17",
    "label": "Cairo",
    "detail": "Egypt's capital, on the River Nile",
    "value": 23,
-   "source": "https://en.wikipedia.org/wiki/Cairo"
+   "source": "https://en.wikipedia.org/wiki/Cairo",
+   "known": 1
   },
   {
    "id": "elevation-18",
    "label": "Berlin",
    "detail": "Germany's capital, on the River Spree",
    "value": 34,
-   "source": "https://en.wikipedia.org/wiki/Berlin"
+   "source": "https://en.wikipedia.org/wiki/Berlin",
+   "known": 1
   },
   {
    "id": "elevation-19",
    "label": "Seoul",
    "detail": "South Korea's capital, on the Han River",
    "value": 38,
-   "source": "https://en.wikipedia.org/wiki/Seoul"
+   "source": "https://en.wikipedia.org/wiki/Seoul",
+   "known": 1
   },
   {
    "id": "elevation-20",
    "label": "Beijing",
    "detail": "China's capital, on the edge of the North China Plain",
    "value": 44,
-   "source": "https://en.wikipedia.org/wiki/Beijing"
+   "source": "https://en.wikipedia.org/wiki/Beijing",
+   "known": 1
   },
   {
    "id": "elevation-21",
    "label": "Royal Observatory, Greenwich",
    "detail": "London observatory on the prime meridian",
    "value": 68,
-   "source": "https://en.wikipedia.org/wiki/Royal_Observatory,_Greenwich"
+   "source": "https://en.wikipedia.org/wiki/Royal_Observatory,_Greenwich",
+   "known": 2
   },
   {
    "id": "elevation-22",
    "label": "Frankfurt Airport",
    "detail": "Germany's busiest airport",
    "value": 111,
-   "source": "https://en.wikipedia.org/wiki/Frankfurt_Airport"
+   "source": "https://en.wikipedia.org/wiki/Frankfurt_Airport",
+   "known": 2
   },
   {
    "id": "elevation-23",
    "label": "Edinburgh Castle",
    "detail": "Fortress in Scotland's capital, top of its rock",
    "value": 130,
-   "source": "https://en.wikipedia.org/wiki/Edinburgh_Castle"
+   "source": "https://en.wikipedia.org/wiki/Edinburgh_Castle",
+   "known": 2
   },
   {
    "id": "elevation-24",
    "label": "Zagreb",
    "detail": "Capital of Croatia, below the Medvednica hills",
    "value": 158,
-   "source": "https://en.wikipedia.org/wiki/Zagreb"
+   "source": "https://en.wikipedia.org/wiki/Zagreb",
+   "known": 2
   },
   {
    "id": "elevation-25",
    "label": "Lake Como",
    "detail": "Glacial lake in northern Italy, its surface",
    "value": 198,
-   "source": "https://en.wikipedia.org/wiki/Lake_Como"
+   "source": "https://en.wikipedia.org/wiki/Lake_Como",
+   "known": 2
   },
   {
    "id": "elevation-26",
    "label": "Delhi Airport",
    "detail": "Indira Gandhi International, India's busiest airport",
    "value": 237,
-   "source": "https://en.wikipedia.org/wiki/Indira_Gandhi_International_Airport"
+   "source": "https://en.wikipedia.org/wiki/Indira_Gandhi_International_Airport",
+   "known": 1
   },
   {
    "id": "elevation-27",
    "label": "Lake Lugano",
    "detail": "Lake on the Swiss-Italian border, its surface",
    "value": 271,
-   "source": "https://en.wikipedia.org/wiki/Lake_Lugano"
+   "source": "https://en.wikipedia.org/wiki/Lake_Lugano",
+   "known": 3
   },
   {
    "id": "elevation-28",
    "label": "Chiang Mai",
    "detail": "Temple-filled city in northern Thailand",
    "value": 304,
-   "source": "https://en.wikipedia.org/wiki/Chiang_Mai"
+   "source": "https://en.wikipedia.org/wiki/Chiang_Mai",
+   "known": 2
   },
   {
    "id": "elevation-29",
    "label": "Prague Airport",
    "detail": "Václav Havel Airport, the Czech Republic's main hub",
    "value": 376,
-   "source": "https://en.wikipedia.org/wiki/V%C3%A1clav_Havel_Airport_Prague"
+   "source": "https://en.wikipedia.org/wiki/V%C3%A1clav_Havel_Airport_Prague",
+   "known": 2
   },
   {
    "id": "elevation-30",
    "label": "Zürich",
    "detail": "Swiss city, measured at its main railway station",
    "value": 408,
-   "source": "https://en.wikipedia.org/wiki/Z%C3%BCrich"
+   "source": "https://en.wikipedia.org/wiki/Z%C3%BCrich",
+   "known": 1
   },
   {
    "id": "elevation-31",
    "label": "Lake Baikal",
    "detail": "Siberia's great lake, its surface",
    "value": 456,
-   "source": "https://en.wikipedia.org/wiki/Lake_Baikal"
+   "source": "https://en.wikipedia.org/wiki/Lake_Baikal",
+   "known": 2
   },
   {
    "id": "elevation-32",
    "label": "Munich",
    "detail": "Bavarian capital, home of Oktoberfest",
    "value": 520,
-   "source": "https://en.wikipedia.org/wiki/Munich"
+   "source": "https://en.wikipedia.org/wiki/Munich",
+   "known": 1
   },
   {
    "id": "elevation-33",
    "label": "Innsbruck",
    "detail": "Austrian Alpine city, twice a Winter Olympics host",
    "value": 574,
-   "source": "https://en.wikipedia.org/wiki/Innsbruck"
+   "source": "https://en.wikipedia.org/wiki/Innsbruck",
+   "known": 2
   },
   {
    "id": "elevation-34",
    "label": "Madrid",
    "detail": "Spain's capital, in the middle of the country",
    "value": 660,
-   "source": "https://en.wikipedia.org/wiki/Madrid"
+   "source": "https://en.wikipedia.org/wiki/Madrid",
+   "known": 1
   },
   {
    "id": "elevation-35",
    "label": "São Paulo",
    "detail": "Brazil's largest city",
    "value": 760,
-   "source": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo"
+   "source": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo",
+   "known": 1
   },
   {
    "id": "elevation-36",
    "label": "Belo Horizonte",
    "detail": "Brazilian city ringed by mountains",
    "value": 852,
-   "source": "https://en.wikipedia.org/wiki/Belo_Horizonte"
+   "source": "https://en.wikipedia.org/wiki/Belo_Horizonte",
+   "known": 3
   },
   {
    "id": "elevation-37",
    "label": "Ankara",
    "detail": "Capital of Turkey, on the Anatolian plateau",
    "value": 938,
-   "source": "https://en.wikipedia.org/wiki/Ankara"
+   "source": "https://en.wikipedia.org/wiki/Ankara",
+   "known": 2
   },
   {
    "id": "elevation-38",
    "label": "Andorra la Vella",
    "detail": "Capital of Andorra, in the Pyrenees",
    "value": 1023,
-   "source": "https://en.wikipedia.org/wiki/Andorra_la_Vella"
+   "source": "https://en.wikipedia.org/wiki/Andorra_la_Vella",
+   "known": 2
   },
   {
    "id": "elevation-39",
    "label": "Kampala",
    "detail": "Uganda's capital, built on hills near Lake Victoria",
    "value": 1200,
-   "source": "https://en.wikipedia.org/wiki/Kampala"
+   "source": "https://en.wikipedia.org/wiki/Kampala",
+   "known": 3
   },
   {
    "id": "elevation-40",
    "label": "Lusaka",
    "detail": "Capital of Zambia",
    "value": 1279,
-   "source": "https://en.wikipedia.org/wiki/Lusaka"
+   "source": "https://en.wikipedia.org/wiki/Lusaka",
+   "known": 3
   },
   {
    "id": "elevation-41",
    "label": "Kathmandu",
    "detail": "Nepal's capital, in a Himalayan valley",
    "value": 1400,
-   "source": "https://en.wikipedia.org/wiki/Kathmandu"
+   "source": "https://en.wikipedia.org/wiki/Kathmandu",
+   "known": 1
   },
   {
    "id": "elevation-42",
    "label": "Harare",
    "detail": "Capital of Zimbabwe",
    "value": 1490,
-   "source": "https://en.wikipedia.org/wiki/Harare"
+   "source": "https://en.wikipedia.org/wiki/Harare",
+   "known": 3
   },
   {
    "id": "elevation-43",
    "label": "Denver",
    "detail": "Colorado's capital, at the foot of the Rockies",
    "value": 1610,
-   "source": "https://en.wikipedia.org/wiki/Denver"
+   "source": "https://en.wikipedia.org/wiki/Denver",
+   "known": 1
   },
   {
    "id": "elevation-44",
    "label": "Nairobi",
    "detail": "Kenya's capital, beside a national park",
    "value": 1795,
-   "source": "https://en.wikipedia.org/wiki/Nairobi"
+   "source": "https://en.wikipedia.org/wiki/Nairobi",
+   "known": 1
   },
   {
    "id": "elevation-45",
    "label": "Lake Tahoe",
    "detail": "Lake on the California-Nevada border, its surface",
    "value": 1897,
-   "source": "https://en.wikipedia.org/wiki/Lake_Tahoe"
+   "source": "https://en.wikipedia.org/wiki/Lake_Tahoe",
+   "known": 2
   },
   {
    "id": "elevation-46",
    "label": "Darjeeling",
    "detail": "Indian hill town famous for its tea",
    "value": 2045,
-   "source": "https://en.wikipedia.org/wiki/Darjeeling"
+   "source": "https://en.wikipedia.org/wiki/Darjeeling",
+   "known": 2
   },
   {
    "id": "elevation-47",
    "label": "Mexico City",
    "detail": "Mexico's capital, built on an old lake bed",
    "value": 2240,
-   "source": "https://en.wikipedia.org/wiki/Mexico_City"
+   "source": "https://en.wikipedia.org/wiki/Mexico_City",
+   "known": 1
   },
   {
    "id": "elevation-48",
    "label": "Machu Picchu",
    "detail": "Inca citadel on a ridge in the Peruvian Andes",
    "value": 2430,
-   "source": "https://en.wikipedia.org/wiki/Machu_Picchu"
+   "source": "https://en.wikipedia.org/wiki/Machu_Picchu",
+   "known": 1
   },
   {
    "id": "elevation-49",
    "label": "Bogotá",
    "detail": "Colombia's capital, on an Andean plateau",
    "value": 2640,
-   "source": "https://en.wikipedia.org/wiki/Bogot%C3%A1"
+   "source": "https://en.wikipedia.org/wiki/Bogot%C3%A1",
+   "known": 1
   },
   {
    "id": "elevation-50",
    "label": "Quito",
    "detail": "Ecuador's capital, close to the equator",
    "value": 2850,
-   "source": "https://en.wikipedia.org/wiki/Quito"
+   "source": "https://en.wikipedia.org/wiki/Quito",
+   "known": 2
   },
   {
    "id": "elevation-51",
    "label": "Tiger's Nest Monastery",
    "detail": "Bhutanese monastery clinging to a cliff",
    "value": 3120,
-   "source": "https://en.wikipedia.org/wiki/Paro_Taktsang"
+   "source": "https://en.wikipedia.org/wiki/Paro_Taktsang",
+   "known": 3
   },
   {
    "id": "elevation-52",
    "label": "Jungfraujoch station",
    "detail": "Swiss railway station in a glacier saddle",
    "value": 3454,
-   "source": "https://en.wikipedia.org/wiki/Jungfraujoch_railway_station"
+   "source": "https://en.wikipedia.org/wiki/Jungfraujoch_railway_station",
+   "known": 3
   },
   {
    "id": "elevation-53",
    "label": "La Paz",
    "detail": "Bolivia's seat of government, in an Andean bowl",
    "value": 3650,
-   "source": "https://en.wikipedia.org/wiki/La_Paz"
+   "source": "https://en.wikipedia.org/wiki/La_Paz",
+   "known": 1
   },
   {
    "id": "elevation-54",
    "label": "Lake Titicaca",
    "detail": "Andean lake shared by Peru and Bolivia, its surface",
    "value": 3812,
-   "source": "https://en.wikipedia.org/wiki/Lake_Titicaca"
+   "source": "https://en.wikipedia.org/wiki/Lake_Titicaca",
+   "known": 1
   },
   {
    "id": "elevation-55",
    "label": "Rohtang Pass",
    "detail": "Himalayan road pass in Himachal Pradesh, India",
    "value": 3978,
-   "source": "https://en.wikipedia.org/wiki/Rohtang_Pass"
+   "source": "https://en.wikipedia.org/wiki/Rohtang_Pass",
+   "known": 3
   },
   {
    "id": "elevation-56",
    "label": "El Alto",
    "detail": "Fast-growing Bolivian city on the Altiplano",
    "value": 4150,
-   "source": "https://en.wikipedia.org/wiki/El_Alto"
+   "source": "https://en.wikipedia.org/wiki/El_Alto",
+   "known": 3
   },
   {
    "id": "elevation-57",
    "label": "Daocheng Yading Airport",
    "detail": "Mountain airport in Sichuan, China",
    "value": 4411,
-   "source": "https://en.wikipedia.org/wiki/Daocheng_Yading_Airport"
+   "source": "https://en.wikipedia.org/wiki/Daocheng_Yading_Airport",
+   "known": 3
   },
   {
    "id": "elevation-58",
    "label": "Namtso",
    "detail": "Turquoise salt lake on the Tibetan Plateau",
    "value": 4718,
-   "source": "https://en.wikipedia.org/wiki/Namtso"
+   "source": "https://en.wikipedia.org/wiki/Namtso",
+   "known": 3
   },
   {
    "id": "elevation-59",
    "label": "ALMA Observatory",
    "detail": "Radio telescope array in Chile's Atacama Desert",
    "value": 5059,
-   "source": "https://en.wikipedia.org/wiki/Atacama_Large_Millimeter_Array"
+   "source": "https://en.wikipedia.org/wiki/Atacama_Large_Millimeter_Array",
+   "known": 3
   },
   {
    "id": "elevation-60",
    "label": "Everest Base Camp",
    "detail": "Climbers' camp on the Nepal side of the mountain",
    "value": 5364,
-   "source": "https://en.wikipedia.org/wiki/Everest_base_camps"
+   "source": "https://en.wikipedia.org/wiki/Everest_base_camps",
+   "known": 1
   }
  ]
 }

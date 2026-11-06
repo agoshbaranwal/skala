@@ -16,420 +16,480 @@
    "label": "Mimosa",
    "detail": "Sparkling wine and orange juice cocktail",
    "value": 2,
-   "source": "https://www.foodnetwork.com/recipes/mimosas-recipe-1960236"
+   "source": "https://www.foodnetwork.com/recipes/mimosas-recipe-1960236",
+   "known": 2
   },
   {
    "id": "preptime-2",
    "label": "Mojito",
    "detail": "Cuban rum cocktail with mint and lime",
    "value": 3,
-   "source": "https://www.recipetineats.com/mojito/"
+   "source": "https://www.recipetineats.com/mojito/",
+   "known": 1
   },
   {
    "id": "preptime-3",
    "label": "Tamago kake gohan",
    "detail": "Japanese raw egg stirred into hot rice",
    "value": 5,
-   "source": "https://www.justonecookbook.com/tamago-kake-gohan/"
+   "source": "https://www.justonecookbook.com/tamago-kake-gohan/",
+   "known": 3
   },
   {
    "id": "preptime-4",
    "label": "Soft-boiled egg",
    "detail": "Japanese-style egg with a jammy yolk",
    "value": 7,
-   "source": "https://www.justonecookbook.com/how-to-make-soft-boiled-egg-hanjuku-tamago/"
+   "source": "https://www.justonecookbook.com/how-to-make-soft-boiled-egg-hanjuku-tamago/",
+   "known": 1
   },
   {
    "id": "preptime-5",
    "label": "Mango lassi",
    "detail": "Indian yogurt and mango drink",
    "value": 8,
-   "source": "https://www.indianhealthyrecipes.com/mango-lassi-recipe/"
+   "source": "https://www.indianhealthyrecipes.com/mango-lassi-recipe/",
+   "known": 2
   },
   {
    "id": "preptime-6",
    "label": "Guacamole",
    "detail": "Mexican avocado dip, mashed by hand",
    "value": 10,
-   "source": "https://www.recipetineats.com/best-ever-authentic-guacamole/"
+   "source": "https://www.recipetineats.com/best-ever-authentic-guacamole/",
+   "known": 1
   },
   {
    "id": "preptime-7",
    "label": "Turkish coffee",
    "detail": "Finely ground coffee simmered in a small pot",
    "value": 12,
-   "source": "https://www.foodnetwork.com/recipes/turkish-coffee-recipe-1969668"
+   "source": "https://www.foodnetwork.com/recipes/turkish-coffee-recipe-1969668",
+   "known": 2
   },
   {
    "id": "preptime-8",
    "label": "Miso soup",
    "detail": "Japanese soup of dashi and miso paste",
    "value": 15,
-   "source": "https://www.justonecookbook.com/miso-soup/"
+   "source": "https://www.justonecookbook.com/miso-soup/",
+   "known": 1
   },
   {
    "id": "preptime-9",
    "label": "Spaghetti carbonara",
    "detail": "Roman pasta with egg, cheese and guanciale",
    "value": 20,
-   "source": "https://www.recipetineats.com/carbonara/"
+   "source": "https://www.recipetineats.com/carbonara/",
+   "known": 1
   },
   {
    "id": "preptime-10",
    "label": "Scones",
    "detail": "Quick Australian scones made with lemonade",
    "value": 25,
-   "source": "https://www.recipetineats.com/lemonade-scones/"
+   "source": "https://www.recipetineats.com/lemonade-scones/",
+   "known": 2
   },
   {
    "id": "preptime-11",
    "label": "Pad Thai",
    "detail": "Thai stir-fried rice noodles",
    "value": 30,
-   "source": "https://www.recipetineats.com/chicken-pad-thai/"
+   "source": "https://www.recipetineats.com/chicken-pad-thai/",
+   "known": 1
   },
   {
    "id": "preptime-12",
    "label": "Mapo tofu",
    "detail": "Spicy Sichuan tofu with minced pork",
    "value": 35,
-   "source": "https://thewoksoflife.com/ma-po-tofu-real-deal/"
+   "source": "https://thewoksoflife.com/ma-po-tofu-real-deal/",
+   "known": 2
   },
   {
    "id": "preptime-13",
    "label": "Pão de queijo",
    "detail": "Chewy Brazilian cheese bread balls",
    "value": 40,
-   "source": "https://www.foodnetwork.com/fnk/recipes/chewy-cheesy-brazilian-cheese-bread-8066904"
+   "source": "https://www.foodnetwork.com/fnk/recipes/chewy-cheesy-brazilian-cheese-bread-8066904",
+   "known": 3
   },
   {
    "id": "preptime-14",
    "label": "Spanish tortilla",
    "detail": "Thick potato and egg omelette from Spain",
    "value": 45,
-   "source": "https://www.foodnetwork.com/recipes/melissa-darabian/spanish-tortilla-recipe-2118520"
+   "source": "https://www.foodnetwork.com/recipes/melissa-darabian/spanish-tortilla-recipe-2118520",
+   "known": 2
   },
   {
    "id": "preptime-15",
    "label": "Shakshuka",
    "detail": "Eggs poached in a spiced tomato sauce",
    "value": 50,
-   "source": "https://www.foodnetwork.com/recipes/marc-murphy/shakshuka-8009855"
+   "source": "https://www.foodnetwork.com/recipes/marc-murphy/shakshuka-8009855",
+   "known": 2
   },
   {
    "id": "preptime-16",
    "label": "Bibimbap",
    "detail": "Korean rice bowl with vegetables and egg",
    "value": 55,
-   "source": "https://www.koreanbapsang.com/bibimbap/"
+   "source": "https://www.koreanbapsang.com/bibimbap/",
+   "known": 2
   },
   {
    "id": "preptime-17",
    "label": "Chicken adobo",
    "detail": "Filipino chicken braised in vinegar and soy",
    "value": 60,
-   "source": "https://www.kawalingpinoy.com/chicken-adobo/"
+   "source": "https://www.kawalingpinoy.com/chicken-adobo/",
+   "known": 2
   },
   {
    "id": "preptime-18",
    "label": "Laksa",
    "detail": "Spicy coconut curry noodle soup from Malaysia",
    "value": 70,
-   "source": "https://thewoksoflife.com/laksa/"
+   "source": "https://thewoksoflife.com/laksa/",
+   "known": 3
   },
   {
    "id": "preptime-19",
    "label": "Gyoza",
    "detail": "Japanese pan-fried dumplings, folded by hand",
    "value": 80,
-   "source": "https://www.justonecookbook.com/gyoza/"
+   "source": "https://www.justonecookbook.com/gyoza/",
+   "known": 2
   },
   {
    "id": "preptime-20",
    "label": "Fish and chips",
    "detail": "British battered fish with fried potatoes",
    "value": 90,
-   "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/fish-and-chips-recipe-3361513"
+   "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/fish-and-chips-recipe-3361513",
+   "known": 1
   },
   {
    "id": "preptime-21",
    "label": "Pavlova",
    "detail": "Meringue dessert topped with cream and fruit",
    "value": 100,
-   "source": "https://www.recipetineats.com/pavlova-recipe/"
+   "source": "https://www.recipetineats.com/pavlova-recipe/",
+   "known": 2
   },
   {
    "id": "preptime-22",
    "label": "Pierogi",
    "detail": "Polish dumplings filled with potato and cheese",
    "value": 120,
-   "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/the-best-potato-and-cheese-pierogi-19951953"
+   "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/the-best-potato-and-cheese-pierogi-19951953",
+   "known": 2
   },
   {
    "id": "preptime-23",
    "label": "Moussaka",
    "detail": "Greek baked layers of aubergine and beef",
    "value": 140,
-   "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/beef-moussaka-3362440"
+   "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/beef-moussaka-3362440",
+   "known": 2
   },
   {
    "id": "preptime-24",
    "label": "Jollof rice",
    "detail": "Ghana-style tomato rice, cooked with beef",
    "value": 150,
-   "source": "https://www.africanbites.com/ghana-jollof-rice/"
+   "source": "https://www.africanbites.com/ghana-jollof-rice/",
+   "known": 3
   },
   {
    "id": "preptime-25",
    "label": "Tiramisu",
    "detail": "Italian coffee and mascarpone dessert, chilled",
    "value": 166,
-   "source": "https://www.giallozafferano.com/recipes/Tiramisu.html"
+   "source": "https://www.giallozafferano.com/recipes/Tiramisu.html",
+   "known": 1
   },
   {
    "id": "preptime-26",
    "label": "Baklava",
    "detail": "Layered filo pastry with nuts and honey",
    "value": 180,
-   "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/mixed-nut-honey-baklava-recipe2-1928230"
+   "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/mixed-nut-honey-baklava-recipe2-1928230",
+   "known": 1
   },
   {
    "id": "preptime-27",
    "label": "Beef rendang",
    "detail": "Slow-cooked Indonesian coconut beef curry",
    "value": 200,
-   "source": "https://www.recipetineats.com/beef-rendang/"
+   "source": "https://www.recipetineats.com/beef-rendang/",
+   "known": 3
   },
   {
    "id": "preptime-28",
    "label": "Lamb tagine",
    "detail": "Slow-cooked Moroccan spiced lamb stew",
    "value": 225,
-   "source": "https://www.foodnetwork.com/recipes/ina-garten/moroccan-lamb-tagine-3363647"
+   "source": "https://www.foodnetwork.com/recipes/ina-garten/moroccan-lamb-tagine-3363647",
+   "known": 2
   },
   {
    "id": "preptime-29",
    "label": "Beef Wellington",
    "detail": "Beef fillet baked in puff pastry",
    "value": 250,
-   "source": "https://www.foodnetwork.com/recipes/nancy-fuller/beef-wellington-2383007"
+   "source": "https://www.foodnetwork.com/recipes/nancy-fuller/beef-wellington-2383007",
+   "known": 1
   },
   {
    "id": "preptime-30",
    "label": "Croissants",
    "detail": "Flaky French pastry, layered with butter",
    "value": 270,
-   "source": "https://www.kingarthurbaking.com/recipes/bakers-croissants-recipe"
+   "source": "https://www.kingarthurbaking.com/recipes/bakers-croissants-recipe",
+   "known": 1
   },
   {
    "id": "preptime-31",
    "label": "Tonkotsu ramen",
    "detail": "Japanese noodle soup with a rich pork broth",
    "value": 310,
-   "source": "https://www.justonecookbook.com/easy-tonkotsu-ramen-recipe/"
+   "source": "https://www.justonecookbook.com/easy-tonkotsu-ramen-recipe/",
+   "known": 2
   },
   {
    "id": "preptime-32",
    "label": "Risotto alla milanese",
    "detail": "Saffron risotto, starting from homemade broth",
    "value": 330,
-   "source": "https://www.giallozafferano.com/recipes/Risotto-alla-milanese-con-zafferano.html"
+   "source": "https://www.giallozafferano.com/recipes/Risotto-alla-milanese-con-zafferano.html",
+   "known": 2
   },
   {
    "id": "preptime-33",
    "label": "Pho",
    "detail": "Vietnamese beef noodle soup, broth from scratch",
    "value": 360,
-   "source": "https://thewoksoflife.com/pho-vietnamese-noodle-soup/"
+   "source": "https://thewoksoflife.com/pho-vietnamese-noodle-soup/",
+   "known": 1
   },
   {
    "id": "preptime-34",
    "label": "Pizza Margherita",
    "detail": "Neapolitan pizza with dough risen at home",
    "value": 405,
-   "source": "https://www.giallozafferano.com/recipes/Pizza-Margherita.html"
+   "source": "https://www.giallozafferano.com/recipes/Pizza-Margherita.html",
+   "known": 1
   },
   {
    "id": "preptime-35",
    "label": "Tres leches cake",
    "detail": "Latin American sponge soaked in milk, chilled",
    "value": 440,
-   "source": "https://www.foodnetwork.com/recipes/ina-garten/tres-leches-cake-with-berries-1-6565515"
+   "source": "https://www.foodnetwork.com/recipes/ina-garten/tres-leches-cake-with-berries-1-6565515",
+   "known": 3
   },
   {
    "id": "preptime-36",
    "label": "Beef stock",
    "detail": "Stock simmered from beef bones",
    "value": 490,
-   "source": "https://www.recipetineats.com/homemade-beef-stock/"
+   "source": "https://www.recipetineats.com/homemade-beef-stock/",
+   "known": 2
   },
   {
    "id": "preptime-37",
    "label": "Jerk chicken",
    "detail": "Spicy Caribbean chicken, marinated then grilled",
    "value": 530,
-   "source": "https://www.foodnetwork.com/recipes/ree-drummond/jerk-chicken-3329367"
+   "source": "https://www.foodnetwork.com/recipes/ree-drummond/jerk-chicken-3329367",
+   "known": 2
   },
   {
    "id": "preptime-38",
    "label": "Dal makhani",
    "detail": "Punjabi black lentils, soaked and slow-cooked",
    "value": 610,
-   "source": "https://www.indianhealthyrecipes.com/dal-makhani-recipe/"
+   "source": "https://www.indianhealthyrecipes.com/dal-makhani-recipe/",
+   "known": 2
   },
   {
    "id": "preptime-39",
    "label": "Pan de muerto",
    "detail": "Mexican sweet bread for the Day of the Dead",
    "value": 660,
-   "source": "https://www.kingarthurbaking.com/recipes/pan-de-muerto-day-of-the-dead-bread-recipe"
+   "source": "https://www.kingarthurbaking.com/recipes/pan-de-muerto-day-of-the-dead-bread-recipe",
+   "known": 3
   },
   {
    "id": "preptime-40",
    "label": "Dosa",
    "detail": "South Indian crepe from soaked, fermented batter",
    "value": 745,
-   "source": "https://www.indianhealthyrecipes.com/dosa-recipe-dosa-batter/"
+   "source": "https://www.indianhealthyrecipes.com/dosa-recipe-dosa-batter/",
+   "known": 2
   },
   {
    "id": "preptime-41",
    "label": "Sourdough bread",
    "detail": "Crusty loaf raised with a wild starter",
    "value": 840,
-   "source": "https://www.theclevercarrot.com/2014/01/sourdough-bread-a-beginners-guide/"
+   "source": "https://www.theclevercarrot.com/2014/01/sourdough-bread-a-beginners-guide/",
+   "known": 1
   },
   {
    "id": "preptime-42",
    "label": "Zongzi",
    "detail": "Chinese sticky rice parcels in bamboo leaves",
    "value": 960,
-   "source": "https://thewoksoflife.com/sticky-rice-dumpling-shanghai-pork-zongzi/"
+   "source": "https://thewoksoflife.com/sticky-rice-dumpling-shanghai-pork-zongzi/",
+   "known": 3
   },
   {
    "id": "preptime-43",
    "label": "Baguette",
    "detail": "French loaf made with a pre-ferment",
    "value": 1190,
-   "source": "https://www.kingarthurbaking.com/recipes/classic-baguettes-recipe"
+   "source": "https://www.kingarthurbaking.com/recipes/classic-baguettes-recipe",
+   "known": 1
   },
   {
    "id": "preptime-44",
    "label": "Pernil",
    "detail": "Puerto Rican roast pork shoulder",
    "value": 1365,
-   "source": "https://www.foodnetwork.com/recipes/pernil-al-horno-5458015"
+   "source": "https://www.foodnetwork.com/recipes/pernil-al-horno-5458015",
+   "known": 3
   },
   {
    "id": "preptime-45",
    "label": "Falafel",
    "detail": "Fried balls of soaked dried chickpeas",
    "value": 1490,
-   "source": "https://www.foodnetwork.com/recipes/tyler-florence/falafel-recipe-2102638"
+   "source": "https://www.foodnetwork.com/recipes/tyler-florence/falafel-recipe-2102638",
+   "known": 1
   },
   {
    "id": "preptime-46",
    "label": "Feijoada",
    "detail": "Brazilian black bean and pork stew",
    "value": 1620,
-   "source": "https://www.foodnetwork.com/recipes/tyler-florence/brazilian-feijoada-recipe-1941525"
+   "source": "https://www.foodnetwork.com/recipes/tyler-florence/brazilian-feijoada-recipe-1941525",
+   "known": 3
   },
   {
    "id": "preptime-47",
    "label": "Chinese roast duck",
    "detail": "Whole duck, air-dried for crisp skin",
    "value": 1800,
-   "source": "https://thewoksoflife.com/chinese-roast-duck/"
+   "source": "https://thewoksoflife.com/chinese-roast-duck/",
+   "known": 2
   },
   {
    "id": "preptime-48",
    "label": "Kimchi",
    "detail": "Korean spiced cabbage, salted then fermented",
    "value": 1920,
-   "source": "https://www.koreanbapsang.com/baechu-kimchi-napa-cabbage-kimchi/"
+   "source": "https://www.koreanbapsang.com/baechu-kimchi-napa-cabbage-kimchi/",
+   "known": 1
   },
   {
    "id": "preptime-49",
    "label": "Gravlax",
    "detail": "Nordic salmon cured with salt, sugar and dill",
    "value": 2895,
-   "source": "https://www.foodnetwork.com/recipes/ina-garten/gravlax-with-mustard-sauce-recipe-1953595"
+   "source": "https://www.foodnetwork.com/recipes/ina-garten/gravlax-with-mustard-sauce-recipe-1953595",
+   "known": 3
   },
   {
    "id": "preptime-50",
    "label": "Sauerbraten",
    "detail": "German pot roast in a tangy marinade",
    "value": 3450,
-   "source": "https://www.foodnetwork.com/recipes/sunny-anderson/sunnys-easy-slow-cooker-sauerbraten-3895879"
+   "source": "https://www.foodnetwork.com/recipes/sunny-anderson/sunnys-easy-slow-cooker-sauerbraten-3895879",
+   "known": 3
   },
   {
    "id": "preptime-51",
    "label": "Injera",
    "detail": "Ethiopian fermented flatbread made from teff",
    "value": 4410,
-   "source": "https://www.foodnetwork.com/recipes/injera-11367318"
+   "source": "https://www.foodnetwork.com/recipes/injera-11367318",
+   "known": 3
   },
   {
    "id": "preptime-52",
    "label": "Limoncello",
    "detail": "Italian lemon liqueur, steeped at home",
    "value": 6490,
-   "source": "https://www.foodnetwork.com/recipes/giada-de-laurentiis/limoncello-7150898"
+   "source": "https://www.foodnetwork.com/recipes/giada-de-laurentiis/limoncello-7150898",
+   "known": 2
   },
   {
    "id": "preptime-53",
    "label": "Pastrami",
    "detail": "Brined, spiced and smoked beef brisket",
    "value": 7710,
-   "source": "https://www.foodnetwork.com/fnk/recipes/primetime-pastrami-8049756"
+   "source": "https://www.foodnetwork.com/fnk/recipes/primetime-pastrami-8049756",
+   "known": 2
   },
   {
    "id": "preptime-54",
    "label": "Bacon",
    "detail": "Pork belly cured, then smoked at home",
    "value": 10425,
-   "source": "https://www.americastestkitchen.com/recipes/15796-brown-sugar-black-pepper-homemade-bacon"
+   "source": "https://www.americastestkitchen.com/recipes/15796-brown-sugar-black-pepper-homemade-bacon",
+   "known": 1
   },
   {
    "id": "preptime-55",
    "label": "Dill pickles",
    "detail": "Cucumbers fermented in a salty brine",
    "value": 14415,
-   "source": "https://www.foodnetwork.com/recipes/alton-brown/dill-pickles-recipe-1950656"
+   "source": "https://www.foodnetwork.com/recipes/alton-brown/dill-pickles-recipe-1950656",
+   "known": 1
   },
   {
    "id": "preptime-56",
    "label": "Hot sauce",
    "detail": "Red chilli sauce, aged in the jar before use",
    "value": 20195,
-   "source": "https://www.foodnetwork.com/recipes/homemade-red-hot-sauce-3645026"
+   "source": "https://www.foodnetwork.com/recipes/homemade-red-hot-sauce-3645026",
+   "known": 1
   },
   {
    "id": "preptime-57",
    "label": "Sauerkraut",
    "detail": "German fermented shredded cabbage",
    "value": 30285,
-   "source": "https://www.tasteofhome.com/recipes/homemade-sauerkraut/"
+   "source": "https://www.tasteofhome.com/recipes/homemade-sauerkraut/",
+   "known": 1
   },
   {
    "id": "preptime-58",
    "label": "Kombucha",
    "detail": "Fermented sweet tea, flavoured and bottled",
    "value": 35280,
-   "source": "https://www.foodnetwork.com/recipes/alton-brown/mango-ginger-kombucha-9874063"
+   "source": "https://www.foodnetwork.com/recipes/alton-brown/mango-ginger-kombucha-9874063",
+   "known": 1
   },
   {
    "id": "preptime-59",
    "label": "Preserved lemons",
    "detail": "Moroccan-style lemons cured in salt",
    "value": 40335,
-   "source": "https://www.emerils.com/print/129502"
+   "source": "https://www.emerils.com/print/129502",
+   "known": 3
   },
   {
    "id": "preptime-60",
    "label": "Umeboshi",
    "detail": "Japanese salted plums, pickled and sun-dried",
    "value": 49020,
-   "source": "https://www.justonecookbook.com/how-to-make-umeboshi/"
+   "source": "https://www.justonecookbook.com/how-to-make-umeboshi/",
+   "known": 3
   }
  ]
 }

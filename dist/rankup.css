@@ -167,7 +167,12 @@
 .ru-brand-mark { width: 40px; height: 40px; display: inline-flex; }
 .ru-top-right { position: relative; }
 .ru-level-btn { gap: 6px; border-radius: 999px; padding: 0 14px; font-weight: 800; font-size: 14px; }
-.ru-mini-heart { fill: var(--ru-coral); stroke: var(--ru-line); stroke-width: 3; stroke-linejoin: round; overflow: visible; }
+.ru-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; }
+.ru-bars span { width: 5px; border: 1.5px solid currentColor; border-radius: 2px; background: transparent; }
+.ru-bars span:nth-child(1) { height: 7px; }
+.ru-bars span:nth-child(2) { height: 11px; }
+.ru-bars span:nth-child(3) { height: 16px; }
+.ru-bars span[data-on="true"] { background: currentColor; }
 .ru-level-menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 30; width: 340px; max-width: calc(100cqw - 32px); background: var(--ru-surface); border: 3px solid var(--ru-line); border-radius: 20px; box-shadow: 5px 5px 0 var(--ru-shadow); padding: 12px; display: flex; flex-direction: column; gap: 10px; animation: ru-fade 140ms ease both; }
 .ru-side { display: flex; flex-direction: column; gap: 14px; }
 .ru-quick { justify-content: flex-start; gap: 12px; min-height: 58px; padding: 0 16px; text-align: left; border-width: 3px; border-color: var(--ru-line); }
@@ -400,8 +405,6 @@
 .ru-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .ru-level { border: 3px solid var(--ru-chip-line); border-radius: 16px; padding: 10px 6px 12px; background: var(--ru-surface); color: var(--ru-ink); display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; cursor: pointer; min-height: 44px; }
 .ru-level[aria-checked="true"] { background: var(--ru-sun); color: #1B1530; border-color: var(--ru-line); box-shadow: 3px 3px 0 var(--ru-shadow); }
-.ru-level-hearts { display: flex; gap: 2px; height: 16px; align-items: center; }
-.ru-level-hearts svg { width: 16px; height: 15px; fill: var(--ru-coral); stroke: var(--ru-line); stroke-width: 3; stroke-linejoin: round; overflow: visible; }
 .ru-level-name { font-weight: 800; font-size: 17px; }
 .ru-level-text { font-weight: 500; font-size: 12px; line-height: 1.3; }
 .ru-levels-note { margin: 0; background: var(--ru-bg); border-radius: 12px; padding: 10px 12px; font-weight: 500; font-size: 13px; line-height: 1.4; }

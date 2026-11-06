@@ -16,434 +16,496 @@
    "label": "Vatican City",
    "detail": "Smallest country, surrounded by Rome",
    "value": 0.44,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 1
   },
   {
    "id": "area-2",
    "label": "Hyde Park",
    "detail": "Royal park in central London",
    "value": 1.42,
-   "source": "https://en.wikipedia.org/wiki/Hyde_Park,_London"
+   "source": "https://en.wikipedia.org/wiki/Hyde_Park,_London",
+   "known": 3
   },
   {
    "id": "area-3",
    "label": "Monaco",
    "detail": "Tiny state on the French Riviera",
    "value": 2,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 1
   },
   {
    "id": "area-4",
    "label": "Central Park",
    "detail": "New York's great city park",
    "value": 3.41,
-   "source": "https://en.wikipedia.org/wiki/Central_Park"
+   "source": "https://en.wikipedia.org/wiki/Central_Park",
+   "known": 1
   },
   {
    "id": "area-5",
    "label": "Gibraltar",
    "detail": "British territory on Spain's south tip",
    "value": 6.8,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 3
   },
   {
    "id": "area-6",
    "label": "Nauru",
    "detail": "Island nation in the Pacific",
    "value": 21,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 3
   },
   {
    "id": "area-7",
    "label": "Loch Ness",
    "detail": "Scottish lake of monster legend",
    "value": 56,
-   "source": "https://en.wikipedia.org/wiki/Loch_Ness"
+   "source": "https://en.wikipedia.org/wiki/Loch_Ness",
+   "known": 3
   },
   {
    "id": "area-8",
    "label": "Manhattan",
    "detail": "New York borough, its water included",
    "value": 87.69,
-   "source": "https://en.wikipedia.org/wiki/Manhattan"
+   "source": "https://en.wikipedia.org/wiki/Manhattan",
+   "known": 1
   },
   {
    "id": "area-9",
    "label": "Paris",
    "detail": "The city proper, not the suburbs",
    "value": 105.4,
-   "source": "https://en.wikipedia.org/wiki/Paris"
+   "source": "https://en.wikipedia.org/wiki/Paris",
+   "known": 1
   },
   {
    "id": "area-10",
    "label": "Easter Island",
    "detail": "Chilean island of the moai statues",
    "value": 163.6,
-   "source": "https://en.wikipedia.org/wiki/Easter_Island"
+   "source": "https://en.wikipedia.org/wiki/Easter_Island",
+   "known": 3
   },
   {
    "id": "area-11",
    "label": "Malta",
    "detail": "Island nation in the Mediterranean",
    "value": 315,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 2
   },
   {
    "id": "area-12",
    "label": "Barbados",
    "detail": "Island nation in the eastern Caribbean",
    "value": 431,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 3
   },
   {
    "id": "area-13",
    "label": "Lake Geneva",
    "detail": "Lake shared by Switzerland and France",
    "value": 580,
-   "source": "https://en.wikipedia.org/wiki/Lake_Geneva"
+   "source": "https://en.wikipedia.org/wiki/Lake_Geneva",
+   "known": 3
   },
   {
    "id": "area-14",
    "label": "Singapore",
    "detail": "Island city-state in Southeast Asia",
    "value": 745,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 1
   },
   {
    "id": "area-15",
    "label": "Hong Kong",
    "detail": "Special region on China's south coast",
    "value": 1114,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 1
   },
   {
    "id": "area-16",
    "label": "Greater London",
    "detail": "The whole UK capital, all boroughs",
    "value": 1572,
-   "source": "https://en.wikipedia.org/wiki/Greater_London"
+   "source": "https://en.wikipedia.org/wiki/Greater_London",
+   "known": 2
   },
   {
    "id": "area-17",
    "label": "Tokyo",
    "detail": "Japan's capital, the whole metropolis",
    "value": 2194,
-   "source": "https://en.wikipedia.org/wiki/Tokyo"
+   "source": "https://en.wikipedia.org/wiki/Tokyo",
+   "known": 1
   },
   {
    "id": "area-18",
    "label": "Luxembourg",
    "detail": "Small country in western Europe",
    "value": 2586,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 2
   },
   {
    "id": "area-19",
    "label": "Mallorca",
    "detail": "Biggest of Spain's Balearic Islands",
    "value": 3630,
-   "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "known": 3
   },
   {
    "id": "area-20",
    "label": "Grand Canyon National Park",
    "detail": "Park around Arizona's famous gorge",
    "value": 4926,
-   "source": "https://en.wikipedia.org/wiki/Grand_Canyon_National_Park"
+   "source": "https://en.wikipedia.org/wiki/Grand_Canyon_National_Park",
+   "known": 2
   },
   {
    "id": "area-21",
    "label": "Bali",
    "detail": "Indonesian holiday island",
    "value": 5413,
-   "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "known": 2
   },
   {
    "id": "area-22",
    "label": "Yellowstone National Park",
    "detail": "The world's first national park, USA",
    "value": 8983,
-   "source": "https://en.wikipedia.org/wiki/Yellowstone_National_Park"
+   "source": "https://en.wikipedia.org/wiki/Yellowstone_National_Park",
+   "known": 2
   },
   {
    "id": "area-23",
    "label": "Jamaica",
    "detail": "Island nation south of Cuba",
    "value": 10991,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 2
   },
   {
    "id": "area-24",
    "label": "Serengeti National Park",
    "detail": "Tanzanian park of the great migration",
    "value": 14763,
-   "source": "https://en.wikipedia.org/wiki/Serengeti_National_Park"
+   "source": "https://en.wikipedia.org/wiki/Serengeti_National_Park",
+   "known": 3
   },
   {
    "id": "area-25",
    "label": "Wales",
    "detail": "Country in the west of Great Britain",
    "value": 21218,
-   "source": "https://en.wikipedia.org/wiki/Wales"
+   "source": "https://en.wikipedia.org/wiki/Wales",
+   "known": 2
   },
   {
    "id": "area-26",
    "label": "Sicily",
    "detail": "Island off the toe of Italy",
    "value": 25498,
-   "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "known": 3
   },
   {
    "id": "area-27",
    "label": "Lake Baikal",
    "detail": "Siberian lake, the deepest on Earth",
    "value": 31722,
-   "source": "https://en.wikipedia.org/wiki/List_of_lakes_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+   "known": 3
   },
   {
    "id": "area-28",
    "label": "Switzerland",
    "detail": "Alpine country in central Europe",
    "value": 41291,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 1
   },
   {
    "id": "area-29",
    "label": "Lake Victoria",
    "detail": "Africa's biggest lake",
    "value": 59940,
-   "source": "https://en.wikipedia.org/wiki/List_of_lakes_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+   "known": 2
   },
   {
    "id": "area-30",
    "label": "Sri Lanka",
    "detail": "Island nation south of India",
    "value": 67240,
-   "source": "https://en.wikipedia.org/wiki/Sri_Lanka"
+   "source": "https://en.wikipedia.org/wiki/Sri_Lanka",
+   "known": 2
   },
   {
    "id": "area-31",
    "label": "Island of Ireland",
    "detail": "Both sides of the border together",
    "value": 83721,
-   "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "known": 2
   },
   {
    "id": "area-32",
    "label": "Iceland",
    "detail": "Volcanic island nation, North Atlantic",
    "value": 103000,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 1
   },
   {
    "id": "area-33",
    "label": "Greece",
    "detail": "Mediterranean country of many islands",
    "value": 131957,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 1
   },
   {
    "id": "area-34",
    "label": "Great Britain",
    "detail": "The island of England, Scotland, Wales",
    "value": 218634,
-   "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "known": 1
   },
   {
    "id": "area-35",
    "label": "New Zealand",
    "detail": "Island nation in the South Pacific",
    "value": 268838,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 2
   },
   {
    "id": "area-36",
    "label": "Italy",
    "detail": "Boot-shaped country in southern Europe",
    "value": 302068,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 1
   },
   {
    "id": "area-37",
    "label": "Caspian Sea",
    "detail": "Largest lake on Earth, despite its name",
    "value": 371000,
-   "source": "https://en.wikipedia.org/wiki/Caspian_Sea"
+   "source": "https://en.wikipedia.org/wiki/Caspian_Sea",
+   "known": 3
   },
   {
    "id": "area-38",
    "label": "Spain",
    "detail": "Country on the Iberian Peninsula",
    "value": 505370,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 1
   },
   {
    "id": "area-39",
    "label": "Madagascar",
    "detail": "Island nation off south-east Africa",
    "value": 587041,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 2
   },
   {
    "id": "area-40",
    "label": "Borneo",
    "detail": "Island shared by three countries",
    "value": 723154,
-   "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "known": 3
   },
   {
    "id": "area-41",
    "label": "Northeast Greenland Park",
    "detail": "The world's largest national park",
    "value": 972000,
-   "source": "https://en.wikipedia.org/wiki/Northeast_Greenland_National_Park"
+   "source": "https://en.wikipedia.org/wiki/Northeast_Greenland_National_Park",
+   "known": 3
   },
   {
    "id": "area-42",
    "label": "Gobi Desert",
    "detail": "Cold desert of Mongolia and China",
    "value": 1295000,
-   "source": "https://en.wikipedia.org/wiki/Gobi_Desert"
+   "source": "https://en.wikipedia.org/wiki/Gobi_Desert",
+   "known": 3
   },
   {
    "id": "area-43",
    "label": "Iran",
    "detail": "Country in western Asia",
    "value": 1648195,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 2
   },
   {
    "id": "area-44",
    "label": "Mexico",
    "detail": "Country south of the United States",
    "value": 1964375,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 1
   },
   {
    "id": "area-45",
    "label": "Greenland",
    "detail": "Huge ice-covered Arctic island",
    "value": 2166086,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 1
   },
   {
    "id": "area-46",
    "label": "Mediterranean Sea",
    "detail": "Sea between Europe and Africa",
    "value": 2500000,
-   "source": "https://en.wikipedia.org/wiki/Mediterranean_Sea"
+   "source": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
+   "known": 2
   },
   {
    "id": "area-47",
    "label": "Argentina",
    "detail": "Country of the pampas and Patagonia",
    "value": 2780400,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 2
   },
   {
    "id": "area-48",
    "label": "India",
    "detail": "Country of South Asia",
    "value": 3287263,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 1
   },
   {
    "id": "area-49",
    "label": "Amazon rainforest",
    "detail": "South America's great jungle",
    "value": 5500000,
-   "source": "https://en.wikipedia.org/wiki/Amazon_rainforest"
+   "source": "https://en.wikipedia.org/wiki/Amazon_rainforest",
+   "known": 1
   },
   {
    "id": "area-50",
    "label": "Australia",
    "detail": "Country that is also a continent",
    "value": 7741220,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 1
   },
   {
    "id": "area-51",
    "label": "Brazil",
    "detail": "South America's biggest country",
    "value": 8510346,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 1
   },
   {
    "id": "area-52",
    "label": "Sahara",
    "detail": "The great desert of North Africa",
    "value": 9200000,
-   "source": "https://en.wikipedia.org/wiki/Sahara"
+   "source": "https://en.wikipedia.org/wiki/Sahara",
+   "known": 1
   },
   {
    "id": "area-53",
    "label": "Canada",
    "detail": "Second-largest country on Earth",
    "value": 9984670,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 1
   },
   {
    "id": "area-54",
    "label": "Antarctica",
    "detail": "Ice-covered continent at the South Pole",
    "value": 14200000,
-   "source": "https://en.wikipedia.org/wiki/Antarctica"
+   "source": "https://en.wikipedia.org/wiki/Antarctica",
+   "known": 1
   },
   {
    "id": "area-55",
    "label": "Russia",
    "detail": "Largest country on Earth",
    "value": 17098246,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "known": 1
   },
   {
    "id": "area-56",
    "label": "Southern Ocean",
    "detail": "Ocean that rings Antarctica",
    "value": 21960000,
-   "source": "https://en.wikipedia.org/wiki/Southern_Ocean"
+   "source": "https://en.wikipedia.org/wiki/Southern_Ocean",
+   "known": 3
   },
   {
    "id": "area-57",
    "label": "Africa",
    "detail": "The whole continent, with its islands",
    "value": 30370000,
-   "source": "https://en.wikipedia.org/wiki/Africa"
+   "source": "https://en.wikipedia.org/wiki/Africa",
+   "known": 1
   },
   {
    "id": "area-58",
    "label": "Asia",
    "detail": "The whole continent",
    "value": 44579000,
-   "source": "https://en.wikipedia.org/wiki/Asia"
+   "source": "https://en.wikipedia.org/wiki/Asia",
+   "known": 1
   },
   {
    "id": "area-59",
    "label": "Indian Ocean",
    "detail": "Ocean between Africa and Australia",
    "value": 70560000,
-   "source": "https://en.wikipedia.org/wiki/Indian_Ocean"
+   "source": "https://en.wikipedia.org/wiki/Indian_Ocean",
+   "known": 2
   },
   {
    "id": "area-60",
    "label": "Atlantic Ocean",
    "detail": "Including the seas at its edges",
    "value": 106460000,
-   "source": "https://en.wikipedia.org/wiki/Atlantic_Ocean"
+   "source": "https://en.wikipedia.org/wiki/Atlantic_Ocean",
+   "known": 1
   },
   {
    "id": "area-61",
    "label": "All land on Earth",
    "detail": "Every continent and island together",
    "value": 148940000,
-   "source": "https://en.wikipedia.org/wiki/Earth"
+   "source": "https://en.wikipedia.org/wiki/Earth",
+   "known": 2
   },
   {
    "id": "area-62",
    "label": "Pacific Ocean",
    "detail": "The biggest of the oceans",
    "value": 165250000,
-   "source": "https://en.wikipedia.org/wiki/Pacific_Ocean"
+   "source": "https://en.wikipedia.org/wiki/Pacific_Ocean",
+   "known": 1
   }
  ]
 }

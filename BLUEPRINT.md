@@ -12,15 +12,19 @@ categories, words and colours.
 2. Right: the number is revealed and the tile takes its place. Wrong: it turns
    coral, costs a heart, and **hops along the path to where it belongs**, so the
    path is always in true order.
-3. Hearts: Easy 5, Normal 3, Hard 2. No hearts left ends the game. Score = tiles
+3. Three hearts at every level. No hearts left ends the game. Score = tiles
    placed right; streak = right in a row; best streaks are kept per category
    and per level, and give medals: bronze at 5, silver at 10, gold at 15.
-4. Dealing: Normal keeps new tiles well apart from those already on the path at
-   first and closes up as the path fills; Easy keeps them apart; Hard deals
-   next-door tiles from the first draw. Exactly two random numbers per draw, so
-   a seeded game deals the same tiles whatever the player answers. Tiles seen in
+4. Levels are in the cards (his idea, 6 Nov 2026). Every card is rated `known` 1, 2
+   or 3 for an average adult worldwide; `decks/RATINGS.md` lists them. **Easy** deals
+   only well-known cards, always from those furthest from the path. **Medium** adds
+   lesser-known cards and leads with them (75%); its numbers close in after the first
+   tiles. **Hard** deals everything, led by obscure cards (60%), right next to a tile
+   already on the path. Exactly three random numbers per draw, so a seeded game deals
+   the same tiles whatever the player answers. Tiles seen in
    recent games of a category are dealt last (the most recent 60% are
-   remembered), so two games in a row share no tiles; the daily ignores this.
+   remembered, per level), so two games in a row share as few as they can; the daily
+   ignores this and is always Medium.
 5. Daily puzzle: the same 8 tiles for everyone that day (seeded from the UTC
    date), always Normal, one try a day, days in a row, a result to share.
 6. Tap a placed tile for its details and a link to where the number comes from.
@@ -74,7 +78,7 @@ emoji, legible at 320 px, reduce-motion honoured.
 - **The path** winds up the board, highest at the top, with scenery (hills,
   clouds, trees, a podium and pennant, signposts). A short path stretches to
   fill the screen and closes up as tiles arrive. Tiles keep their side once
-  placed; at most four in a row share a side.
+  placed; if a run would reach four, one tile moves across, so at most three in a row share a side.
 - **Placing, worry-free:** every gap is a compact pill that says what is either
   side ("Between $1K and $30K"), tappable across the full width; or drag — the
   tile floats above a finger, the nearest gap opens with a ghost, the tile says

@@ -3,7 +3,8 @@
 Put things in order. Each tile hides a number (a price, a speed, a height...);
 place it on the winding path where you think it belongs, highest at the top.
 Tap a gap, or drag the tile and let go anywhere. A wrong tile hops to where it
-belongs and costs a heart. Easy, Normal or Hard; medals for streaks in every
+belongs and costs a heart. Easy deals well-known things, Medium lesser-known, Hard
+obscure things with numbers right next to each other; medals for streaks in every
 category; a daily puzzle that is the same for everyone.
 
 One engine, many homes: the standalone site, then Utsav, On Record and Witness,
@@ -47,8 +48,8 @@ The game is light by default; dark only when the player picks it.
 | `dist/` | what a site loads: `npm run build` joins the two scripts into `rankup.js`. |
 | `decks/` | one JSON file per category; `index.json` lists them. |
 
-A deck: `{ id, name, group, property, top, bottom, format, cards: [{ id, label, detail, value, source }] }`. Every card is our own, with a `source` URL where its number can be checked.
-`group` is its region on the home map; `format` says how to write the number (`{ prefix: "$" }`, `{ suffix: " km/h" }`,
+A deck: `{ id, name, group, property, top, bottom, format, cards: [{ id, label, detail, value, known, source }] }`. Every card is our own, with a `source` URL where its number can be checked.
+`known` (1, 2 or 3) says how familiar a card is, which decides the levels that deal it; `group` is its region on the home map; `format` says how to write the number (`{ prefix: "$" }`, `{ suffix: " km/h" }`,
 `{ kind: "year" | "duration" | "mass" | "distance" }`, `sig` for significant digits).
 
 ## Checks
