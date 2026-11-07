@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RankUp · Make your own</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="exp.css">
+<style>
+  .ideas { display: flex; gap: 6px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
+  .ideas::-webkit-scrollbar { display: none; }
+  .ideas button { flex: none; min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); font-weight: 700; font-size: 14px; color: var(--mut); }
+  label.f { display: flex; flex-direction: column; gap: 5px; font-weight: 700; font-size: 14px; }
+  .in { width: 100%; height: 48px; border: 0; border-radius: 14px; padding: 0 14px; background: var(--card); box-shadow: var(--shadow); font: inherit; font-size: 16px; color: var(--ink); }
+  .in::placeholder { color: var(--mut); opacity: 1; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .rows { display: flex; flex-direction: column; gap: 8px; }
+  .r { display: grid; grid-template-columns: minmax(0, 1fr) 112px 34px; gap: 8px; align-items: center; }
+  .r .x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--soft); font-weight: 800; color: var(--mut); }
+  .add { align-self: flex-start; border: 0; background: none; color: #4A30C9; font-weight: 800; font-size: 15px; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
+  .err { margin: 0; color: #B02E1E; font-weight: 700; font-size: 14px; min-height: 18px; }
+  .dock { position: sticky; bottom: 0; padding: 10px 0 calc(6px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 22%); }
+  .how { margin: 0; font-size: 15px; font-weight: 600; }
+  .made { display: flex; flex-direction: column; gap: 6px; }
+</style>
+</head>
+<body data-variant="make">
+<div class="app" id="app"></div>
+<script src="../src/engine.js"></script>
+<script src="common.js"></script>
+<script>
+/* E: Make your own category. Anyone writes a few things and their numbers (the
+ * ages in a family, the prices of our phones), and the link lets friends put
+ * them in order. The category travels in the link: nothing is stored anywhere
+ * else, and the game never checks the numbers: they are the maker's. */
+(function () {
+  const { E, h } = LAB, app = document.getElementById("app");
+  const MIN = 4, MAX = 8;
+  const IDEAS = [
+    { name: "Ages in our family", top: "Oldest", unit: "years", items: ["Me", "Mum", "Dad", "", ""] },
+    { name: "Our heights", top: "Tallest", unit: "cm", items: ["", "", "", "", ""] },
+    { name: "What our phones cost", top: "Dearest", unit: "₹", items: ["", "", "", "", ""] },
+    { name: "Years we met", top: "Newest", unit: "", items: ["", "", "", "", ""] }
+  ];
+  const OPP = { oldest: "Youngest", youngest: "Oldest", tallest: "Shortest", shortest: "Tallest", dearest: "Cheapest", cheapest: "Dearest", biggest: "Smallest", smallest: "Biggest", fastest: "Slowest", slowest: "Fastest", highest: "Lowest", lowest: "Highest", longest: "Shortest", newest: "Oldest", heaviest: "Lightest", lightest: "Heaviest", most: "Least", best: "Worst" };
+  const CURRENCY = /^[₹$€£¥]$/;
+
+  // The category, in and out of the link.
+  const pack = (m) => btoa(unescape(encodeURIComponent(JSON.stringify(m)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const unpack = (code) => {
+    try {
+      const m = JSON.parse(decodeURIComponent(escape(atob(code.replace(/-/g, "+").replace(/_/g, "/")))));
+      if (!m || typeof m.n !== "string" || !Array.isArray(m.i) || m.i.length < MIN || m.i.length > MAX) return null;
+      const items = m.i.filter((x) => Array.isArray(x) && typeof x[0] === "string" && x[0].trim() && Number.isFinite(x[1]));
+      return items.length === m.i.length ? { n: m.n.slice(0, 40), t: String(m.t || "Highest").slice(0, 20), u: String(m.u || "").slice(0, 10), i: items.map(([l, v]) => [l.slice(0, 40), v]) } : null;
+    } catch (e) { return null; }
+  };
+  const deckOf = (m) => {
+    const top = m.t || "Highest", first = top.split(" ")[0].toLowerCase();
+    const fmt = { sig: 6, compactFrom: Infinity };
+    if (m.u && CURRENCY.test(m.u)) fmt.prefix = m.u; else if (m.u) fmt.suffix = " " + m.u;
+    // Plain whole numbers from 1000 to 2100 are years: 2019, not 2,019.
+    else if (m.i.every(([, v]) => Number.isInteger(v) && v >= 1000 && v <= 2100)) fmt.kind = "year";
+    return { id: "custom", name: m.n, top: top, bottom: OPP[first] ? OPP[first] + top.slice(first.length) : "Lowest", format: fmt,
+      cards: m.i.map(([label, value], k) => ({ id: "c" + k, label: label, value: value, known: 1 })) };
+  };
+
+  // ---- making one ----
+  function make(start) {
+    let draft = start;
+    if (!draft) { try { draft = JSON.parse(localStorage.getItem("lab:make:draft")); } catch (e) { draft = null; } }
+    draft = draft || { name: "", top: "", unit: "", items: [["", ""], ["", ""], ["", ""], ["", ""], ["", ""]] };
+    const save = () => { try { localStorage.setItem("lab:make:draft", JSON.stringify(draft)); } catch (e) { /* private */ } };
+    const err = h("p", { class: "err", role: "status" });
+    const field = (key, words, ph, extra) => h("label", { class: "f" }, words, Object.assign(h("input", Object.assign({ class: "in", type: "text", placeholder: ph, maxlength: "40", oninput: (e) => { draft[key] = e.target.value; save(); } }, extra || {})), { value: draft[key] || "" }));
+    const rows = h("div", { class: "rows" });
+    const drawRows = () => {
+      rows.replaceChildren(...draft.items.map((it, k) => h("div", { class: "r" },
+        Object.assign(h("input", { class: "in", type: "text", placeholder: "Thing " + (k + 1), maxlength: "40", "aria-label": "Thing " + (k + 1), oninput: (e) => { it[0] = e.target.value; save(); } }), { value: it[0] }),
+        Object.assign(h("input", { class: "in", type: "text", inputmode: "decimal", placeholder: "Number", "aria-label": "Its number", oninput: (e) => { it[1] = e.target.value; save(); } }), { value: it[1] }),
+        draft.items.length > MIN ? h("button", { class: "x", type: "button", "aria-label": "Remove thing " + (k + 1), text: "×", onclick: () => { draft.items.splice(k, 1); save(); drawRows(); } }) : h("span"))));
+      add.hidden = draft.items.length >= MAX;
+    };
+    const add = h("button", { class: "add", type: "button", text: "+ Add one", onclick: () => { draft.items.push(["", ""]); save(); drawRows(); } });
+    drawRows();
+    LAB.show(app,
+      h("div", { class: "bar" }, LAB.logo(), h("span", { class: "pill", text: "Make your own" })),
+      h("h1", { text: "Make a category" }),
+      h("p", { class: "lead", text: "Write " + MIN + " to " + MAX + " things and their numbers. Your friends put them in order." }),
+      h("div", { class: "ideas", role: "group", "aria-label": "Ideas" }, IDEAS.map((idea) => h("button", { type: "button", text: idea.name,
+        onclick: () => make({ name: idea.name, top: idea.top, unit: idea.unit, items: idea.items.map((x) => [x, ""]) }) }))),
+      field("name", "Name", "Ages in our family"),
+      h("div", { class: "two" }, field("top", "What goes at the top", "Highest"), field("unit", "Unit (optional)", "years, cm, ₹", { maxlength: "10" })),
+      rows, add, err,
+      h("div", { class: "dock" }, h("button", { class: "btn", type: "button", text: "Done", onclick: () => done() })));
+
+    function done() {
+      const nums = draft.items.map((it) => parseFloat(String(it[1]).replace(/,/g, "")));
+      const problem = !draft.name.trim() ? "Give it a name."
+        : draft.items.some((it) => !it[0].trim()) ? "Every thing needs a name."
+        : nums.some((v) => !Number.isFinite(v)) ? "Every thing needs a number."
+        : new Set(nums).size !== nums.length ? "Two things have the same number. Make each one different."
+        : "";
+      err.textContent = problem;
+      if (problem) return;
+      const m = { n: draft.name.trim(), t: draft.top.trim() || "Highest", u: draft.unit.trim(), i: draft.items.map((it, k) => [it[0].trim(), nums[k]]) };
+      LAB.log("end", { score: 0, dur: Math.round(performance.now() - LAB.t0), made: true });
+      ready(m);
+    }
+  }
+
+  function ready(m) {
+    const code = pack(m), deck = deckOf(m);
+    const link = LAB.linkWith({ m: code });
+    const sorted = deck.cards.slice().sort((a, b) => b.value - a.value);
+    LAB.show(app,
+      h("div", { class: "bar" }, LAB.logo(), h("span", { class: "pill", text: "Make your own" })),
+      h("h1", { text: m.n }),
+      h("p", { class: "lead", text: "Your friends get these in a mixed-up order and put them in yours: " + deck.top.toLowerCase() + " at the top." }),
+      h("div", { class: "made" }, sorted.map((c) => h("div", { class: "tile" }, h("span", { class: "l", text: c.label }), h("span", { class: "n", text: LAB.fmt(c, deck) })))),
+      h("div", { class: "grow" }),
+      h("button", { class: "btn", type: "button", text: "Send to friends", onclick: () => LAB.share("I made a RankUp: " + m.n + ". Put them in order. Can you get them all?", link) }),
+      h("button", { class: "btn soft", type: "button", text: "Change it", onclick: () => make() }));
+  }
+
+  // ---- playing one a friend made ----
+  function play(m, code) {
+    const deck = deckOf(m), total = deck.cards.length - 1;
+    const g = E.createGame(deck, { rand: E.rng(E.hash("make:" + code)), level: "easy" });
+    const marks = [], t0 = performance.now();
+    let last = -1, firstDone = false;
+    const draw = () => LAB.show(app,
+      h("div", { class: "bar" }, LAB.logo(), h("span", { class: "pill", text: marks.length + " of " + total })),
+      !marks.length ? h("div", { class: "banner", text: "A friend made this one for you." }) : null,
+      h("h1", { text: m.n }),
+      h("p", { class: "how", text: deck.top + " at the top. Tap the + where it goes." }),
+      LAB.path(deck, g, pick, last),
+      g.hand ? h("div", { class: "dock" }, LAB.hand(g.hand)) : null);
+    const pick = (j) => {
+      if (g.over) return;
+      if (!firstDone) { firstDone = true; LAB.log("first"); }
+      g.lives = g.maxLives; // no hearts: everyone plays every tile
+      const res = E.place(g, j);
+      marks.push(res.correct); last = res.finalIndex;
+      LAB.log("tile", { ok: res.correct });
+      draw();
+      if (g.over) setTimeout(end, 800);
+    };
+    const end = () => {
+      const score = marks.filter(Boolean).length;
+      LAB.log("end", { score, dur: Math.round(performance.now() - t0), link: true });
+      const sorted = deck.cards.slice().sort((a, b) => b.value - a.value);
+      LAB.show(app,
+        h("div", { class: "bar" }, LAB.logo(), h("span", { class: "pill", text: "Made by a friend" })),
+        h("div", { class: "center" }, h("div", { class: "big", text: score + " of " + total }), h("p", { class: "lead", text: m.n + (score === total ? ". Every one right." : "") })),
+        LAB.squares(marks),
+        h("div", { class: "made" }, sorted.map((c) => h("div", { class: "tile" }, h("span", { class: "l", text: c.label }), h("span", { class: "n", text: LAB.fmt(c, deck) })))),
+        h("button", { class: "btn", type: "button", text: "Make your own", onclick: () => { LAB.log("again"); history.replaceState(null, "", location.pathname); make(); } }),
+        h("button", { class: "btn soft", type: "button", text: "Send your score back", onclick: () => LAB.share("I got " + score + " of " + total + " on " + m.n + ".", "") }));
+    };
+    draw();
+  }
+
+  const code = LAB.param("m"), m = code && unpack(code);
+  if (m) play(m, code);
+  else make();
+})();
+</script>
+</body>
+</html>

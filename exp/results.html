@@ -45,7 +45,7 @@
 (function () {
   const { h } = LAB;
   document.querySelector(".brand").replaceWith(LAB.logo());
-  const NAMES = { straight: "A Straight in", hilo: "B This or that", rush: "C Rush", knowme: "D Know me" };
+  const NAMES = { straight: "A Straight in", hilo: "B This or that", rush: "C Rush", knowme: "D Know me", make: "E Make your own" };
   const median = (xs) => { if (!xs.length) return null; const a = xs.slice().sort((p, q) => p - q), m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
   const sec = (ms) => (ms === null ? "–" : (ms / 1000 < 10 ? (ms / 1000).toFixed(1) : Math.round(ms / 1000)) + " s");
   const pct = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "–");
