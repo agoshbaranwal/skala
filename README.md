@@ -2,8 +2,8 @@
 
 Put things in order. Each tile hides a number (a price, a speed, a height...);
 place it on the winding path where you think it belongs, highest at the top.
-Tap a gap, or drag the tile and let go anywhere. A wrong tile hops to where it
-belongs and costs a heart. Easy deals well-known things, Medium lesser-known, Hard
+Pull the tile up and it sticks to the nearest space, or tap a +. A wrong tile
+hops to where it belongs and costs a heart. Easy deals well-known things, Medium lesser-known, Hard
 obscure things with numbers right next to each other; medals for streaks in every
 category; a daily puzzle that is the same for everyone.
 
@@ -29,13 +29,16 @@ Open http://127.0.0.1:5190.
     decksUrl: "decks/index.json",  // or decks: [deckObject, ...]
     title: "RankUp",                // shown on the home screen and in shared results
     storage: "rankup",              // keeps scores and settings apart per site
+    shareUrl: "https://...",        // the link in shared results; defaults to this page
     onGameOver: (r) => {}           // { deck, daily, score, bestStreak, placements, outcome }
   });
 </script>
 ```
 
 Colours come from `--ru-*` variables on the `.ru` element (see `src/rankup.css`),
-so a site can dress the game in its own palette without touching the code.
+so a site can dress the game in its own palette without touching the code:
+`--ru-ramp` is the tiles' colours from the bottom of the path to the top, `--ru-hand`
+the tile being placed, `--ru-r1` to `--ru-r6` the regions of the map.
 The game is light by default; dark only when the player picks it.
 
 ## Files
@@ -43,7 +46,7 @@ The game is light by default; dark only when the player picks it.
 | | |
 |---|---|
 | `src/engine.js` | the rules: dealing, the verdict, hearts, streaks, the daily puzzle. No screen code. |
-| `src/ui.js` | the screens: home, the path, drag and tap, details, hints, the end. |
+| `src/ui.js` | the screens: home, the path, the drag, details, the first-game hint, the end, the share picture. |
 | `src/rankup.css` | the Board Game look, phone and desktop. |
 | `dist/` | what a site loads: `npm run build` joins the two scripts into `rankup.js`. |
 | `decks/` | one JSON file per category; `index.json` lists them. |
@@ -67,5 +70,6 @@ real numbers, no card giving its own answer away, no two cards showing the
 same number, at least 20 cards). `npm run play` runs automatic players in
 headless Chrome on a phone and a desktop with taps, mouse drags, finger drags
 and keys, checking every verdict against the deck files, the path's order
-after every move, contrast, light-by-default and the daily puzzle. Screenshots
+after every move, where a dragged tile sticks, contrast, light-by-default and
+the daily puzzle. Screenshots
 land in `test/out/`. One part at a time: `python3 test/play.py phone_touch`.

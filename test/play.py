@@ -12,7 +12,9 @@ decks/*.json:
   - light by default even when the device asks for dark; Dark sticks once chosen
   - reduce motion still plays correctly
   - the daily puzzle deals the same tiles whatever the player does
-  - end panel, Play again, Home, details card, hints
+  - a drag: the tile sticks to one space, between the right two tiles, on screen
+  - a long path gathers so every tile is on screen and every space within reach
+  - end panel, Play again, See path, Home, details card, first-game hint, rules
   - every piece of text passes contrast (4.5:1, or 3:1 for large text)
 
 Run:  python3 test/play.py                 (all of it, about 8 minutes)
@@ -71,7 +73,7 @@ STATE_JS = """
   const hand = root.querySelector('.ru-hand');
   return {
     state: root.dataset.state,
-    line: tiles.map(t => ({ id: t.dataset.id, wrong: t.dataset.c === 'coral', bottom: parseFloat(t.style.bottom),
+    line: tiles.map(t => ({ id: t.dataset.id, wrong: t.dataset.c === 'coral', bottom: (r => -(r.top + r.height / 2))(t.getBoundingClientRect()),
                             rect: (r => [r.left, r.top, r.right, r.bottom])(t.getBoundingClientRect()) })),
     hand: hand ? hand.dataset.id : null,
     hearts: root.querySelectorAll('.ru-heart[data-on=true]').length,
@@ -139,52 +141,78 @@ def scroll_space(c, j):
           b.scrollTo({{top: b.scrollTop + (r.top + r.height/2) - (br.top + br.height/2), behavior: 'instant'}}); return 1""")
         time.sleep(0.08)
 
-SLOT_JS = "const s=document.querySelector('.ru-slot'); if(!s) return null; const r=s.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]"
+OPEN_JS = """
+  const j = %d, R = e => (r => [r.left, r.top, r.right, r.bottom])(e.getBoundingClientRect());
+  const tiles = [...document.querySelectorAll('.ru-tile')].sort((a,b) => (+a.dataset.index) - (+b.dataset.index));
+  const hold = document.querySelector('.ru-hold'), board = document.querySelector('.ru-board');
+  return { focus: document.querySelector('.ru').dataset.focus, hold: hold && R(hold), holdW: hold && hold.offsetWidth, board: R(board),
+    near: tiles.filter(t => t.classList.contains('near')).map(t => +t.dataset.index),
+    lower: tiles[j-1] ? R(tiles[j-1]) : null, upper: tiles[j] ? R(tiles[j]) : null,
+    plus: getComputedStyle(document.querySelector('.ru-gap')).opacity };
+"""
 
-LIFT = 72  # ui.js TOUCH_LIFT
+def open_ok(c, j, how):
+    """Before letting go: the tile sticks to that space, tile-sized, on screen, between the right two."""
+    time.sleep(0.32)  # the tiles finish opening
+    o = c.eval(OPEN_JS % j)
+    where = f"{how} to space {j}"
+    if not check(o["hold"] is not None and o["focus"] == str(j), f"{where}: the tile is on that space ({o['focus']!r})"): return
+    tiles = c.eval("return document.querySelector('.ru-tile').offsetWidth")
+    check(o["holdW"] <= tiles + 8, f"{where}: the tile in the hand is tile-sized ({o['holdW']} vs {tiles})")
+    want = [i for i in (j - 1, j) if (i >= 0 and i < c.eval("return document.querySelectorAll('.ru-tile').length"))]
+    check(o["near"] == want, f"{where}: its two neighbours light up, no others ({o['near']} vs {want})")
+    h_, b_ = o["hold"], o["board"]
+    check(h_[1] >= b_[1] - 2 and h_[3] <= b_[3] + 2, f"{where}: the tile is on the board {h_} {b_}")
+    mid = (h_[1] + h_[3]) / 2
+    if o["upper"]: check(o["upper"][1] < mid, f"{where}: the tile above is higher on screen")
+    if o["lower"]: check(o["lower"][3] > mid, f"{where}: the tile below is lower on screen")
+    for name in ("upper", "lower"):
+        if o[name]: check(not rects_overlap(h_, o[name]), f"{where}: the tile covers neither neighbour ({name})")
 
-def chip_matches(c, j):
-    chip, gap = c.eval(f"""return [(document.querySelector('.ru-hand-chip')||{{}}).textContent,
-      (document.querySelector('.ru-gap[data-space="{j}"] .t')||{{}}).textContent]""")
-    check(chip and chip == gap, f"while dragging, the tile says where it will land ({chip!r} vs gap {gap!r})")
+def steady_hand(c):
+    # A person grabs the tile once it has landed in the tray.
+    t0 = time.time()
+    while time.time() - t0 < 2 and c.eval("const h=document.querySelector('.ru-hand'); return h ? h.getAnimations().filter(a => a.playState === 'running').length : 0"):
+        time.sleep(0.05)
 
-def slot_matches(c, tx, ty, how, j):
-    s = c.eval(SLOT_JS)
-    if how == "touch": ty = ty - LIFT
-    ok = s is not None and abs(s[1] - ty) < 12
-    check(ok, f"{how} to space {j}: 'Drop here' shows under the finger before letting go (slot {s}, aim {[round(tx), round(ty)]})")
+def seek(c, j, move, x, y, stop_y, step):
+    """Moves a finger or mouse a little at a time and stops when the tile is on space j,
+    as a person does: watching the tile, not measuring."""
+    while True:
+        move(x, y)
+        time.sleep(0.008)
+        if c.eval("return document.querySelector('.ru').dataset.focus") == str(j): return y
+        y -= step
+        if y < stop_y: return None
 
 def do_move(c, how, j):
     if how == "tap":
         scroll_space(c, j)
         x, y = center(c, f'.ru-gap[data-space="{j}"]')
         click(c, x, y)
-    elif how in ("drag", "touch"):
-        # A person grabs the tile once it has landed in the tray; it bounces in
-        # for 380 ms, and pressing mid-bounce misses it.
-        t0 = time.time()
-        while time.time() - t0 < 2 and c.eval("const h=document.querySelector('.ru-hand'); return h ? h.getAnimations().filter(a => a.playState === 'running').length : 0"):
-            time.sleep(0.05)
-        scroll_space(c, j)
-        tx, ty = center(c, f'.ru-gap[data-space="{j}"]')
-        gy = ty                                   # where the tile should end up
-        if how == "touch": ty = ty + LIFT         # the finger, below the floating tile
+    elif how == "drag":
+        steady_hand(c)
         hx, hy = center(c, ".ru-hand")
-        steps = 14
-        if how == "drag":
-            mouse(c, "mouseMoved", hx, hy, 0); mouse(c, "mousePressed", hx, hy)
-            for i in range(1, steps + 1):
-                mouse(c, "mouseMoved", hx + (tx - hx) * i / steps, hy + (ty - hy) * i / steps); time.sleep(0.012)
-            time.sleep(0.05); slot_matches(c, tx, ty, how, j); chip_matches(c, j); mouse(c, "mouseReleased", tx, ty, 0)
-        else:
-            c.send("Input.dispatchTouchEvent", type="touchStart", touchPoints=[{"x": hx, "y": hy}])
-            for i in range(1, steps + 1):
-                c.send("Input.dispatchTouchEvent", type="touchMove", touchPoints=[{"x": hx + (tx - hx) * i / steps, "y": hy + (ty - hy) * i / steps}]); time.sleep(0.012)
-            time.sleep(0.05); slot_matches(c, tx, ty, how, j); chip_matches(c, j); c.send("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[])
+        b = c.eval("const r=document.querySelector('.ru-board').getBoundingClientRect(); return [r.left+r.width/2, r.top, r.bottom]")
+        mouse(c, "mouseMoved", hx, hy, 0); mouse(c, "mousePressed", hx, hy)
+        for i in range(1, 9): mouse(c, "mouseMoved", hx + (b[0] - hx) * i / 8, hy + (b[2] - 4 - hy) * i / 8); time.sleep(0.01)
+        check(seek(c, j, lambda x, y: mouse(c, "mouseMoved", x, y), b[0], b[2] - 4, b[1], 4) is not None, f"mouse reaches space {j}")
+        open_ok(c, j, how)
+        r = c.eval("const r=document.querySelector('.ru-hold').getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]")
+        mouse(c, "mouseReleased", r[0], r[1], 0)
+    elif how == "touch":
+        steady_hand(c)
+        hx, hy = center(c, ".ru-hand")
+        c.send("Input.dispatchTouchEvent", type="touchStart", touchPoints=[{"x": hx, "y": hy}])
+        check(seek(c, j, lambda x, y: c.send("Input.dispatchTouchEvent", type="touchMove", touchPoints=[{"x": x, "y": y}]), hx, hy - 8, 0, 5) is not None, f"finger reaches space {j}")
+        open_ok(c, j, how)
+        c.send("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[])
     elif how == "keys":
         c.eval("document.querySelector('.ru-hand').focus(); return 1")
         key(c, "ArrowDown")                      # space 0
         for _ in range(j): key(c, "ArrowUp")
+        time.sleep(0.05)
+        check(c.eval("return document.querySelector('.ru').dataset.focus") == str(j), f"keys choose space {j}")
         key(c, "Enter")
 
 def overlaps(line):
@@ -294,14 +322,29 @@ def phone_home_hints():
         fresh(c, hints=True)
         no_sideways(c, "phone home"); contrast(c, "phone home light"); shot(c, "phone-home.png")
         play_on_screen(c, "phone home")
+        words = c.eval("return document.querySelector('.ru-daily p').textContent")
+        check("in order" in words and "at the top" in words, f"the home page says what the game is ({words!r})")
+        shown = c.eval("return [...document.querySelectorAll('.ru-stop')].filter(s => s.getBoundingClientRect().bottom <= innerHeight).length")
+        check(shown >= 6, f"several categories show without scrolling ({shown})")
+        height = c.eval("return document.querySelector('.ru-home').scrollHeight / innerHeight")
+        check(height <= 2.0, f"the home page is under two phone screens ({height:.1f})")
         start(c, "price")
-        check(c.eval("return !!document.querySelector('.ru-hints')"), "hints show on the first game")
-        contrast(c, "hints"); shot(c, "phone-hints.png")
-        c.eval("[...document.querySelectorAll('.ru-hints button')].find(b => b.textContent === 'Got it').click(); return 1")
-        check(not c.eval("return !!document.querySelector('.ru-hints')"), "Got it closes the hints")
-        c.eval("document.querySelector('.ru-bar .ru-btn:not(.ru-btn-icon)').click(); return 1"); wait_ready(c)
+        check(c.eval("return !document.querySelector('.ru-hints-card')"), "no How to play box on the first game")
+        check(c.eval("return !!document.querySelector('.ru-hint') && !!document.querySelector('.ru-ghost')"), "the first game shows one line and a moving hand")
+        contrast(c, "first-game hint"); time.sleep(0.9); shot(c, "phone-hints.png")
+        x, y = center(c, ".ru-hand")
+        c.send("Input.dispatchTouchEvent", type="touchStart", touchPoints=[{"x": x, "y": y}])
+        c.send("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[])
+        time.sleep(0.4)
+        check(c.eval("return !document.querySelector('.ru-hint') && !document.querySelector('.ru-ghost')"), "the first touch clears the hint")
+        c.eval("document.querySelector('.ru-help').click(); return 1"); time.sleep(0.2)
+        check(c.eval("return !!document.querySelector('.ru-hints-card')"), "the ? button shows the rules")
+        contrast(c, "rules"); shot(c, "phone-rules.png")
+        c.eval("[...document.querySelectorAll('.ru-hints-card button')].find(b => b.textContent === 'Got it').click(); return 1"); time.sleep(0.1)
+        check(not c.eval("return !!document.querySelector('.ru-hints-card')"), "Got it closes the rules")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
         start(c, "price")
-        check(not c.eval("return !!document.querySelector('.ru-hints')"), "hints not shown again")
+        check(not c.eval("return !!document.querySelector('.ru-hint')"), "the hint is not shown again")
 
 def phone_tap():
     with phone_c() as c:
@@ -326,6 +369,13 @@ def phone_details_end():
         c.eval("document.querySelector('.ru-tile').click(); return 1"); c.sleep(0.3)
         check(c.eval("return !!document.querySelector('.ru-detail')"), "tapping a tile shows its details")
         contrast(c, "details"); shot(c, "phone-details.png")
+        src = c.eval("const a=document.querySelector('.ru-detail a'); return a && [a.textContent, a.href]")
+        host = src[1].split("/")[2] if src else ""
+        named = src[0].replace("Source: ", "") if src else ""
+        check(src and ((named == "Wikipedia") == ("wikipedia.org" in host)) and (named == "Wikipedia" or host.endswith(named) or named in ("Wikidata", "Internet Archive")), f"the details name the card's real source ({src})")
+        names = c.eval("""return ['https://www.forbes.com/x', 'https://registrar.fas.harvard.edu/y', 'https://en.wikipedia.org/wiki/Z', 'https://www.bbc.co.uk/a', 'https://fdc.nal.usda.gov/b'].map(RankUp.sourceName)""")
+        check(names == ["forbes.com", "harvard.edu", "Wikipedia", "bbc.co.uk", "usda.gov"], f"a source is named by its site, not always Wikipedia ({names})")
+        check(c.eval("return document.querySelector('.ru-detail .ru-where').textContent.includes('it:')"), "the details say what is either side")
         key(c, "Escape"); c.sleep(0.2)
         check(not c.eval("return !!document.querySelector('.ru-detail')"), "Escape closes the details")
         fresh(c); start(c, "speed")
@@ -336,40 +386,84 @@ def phone_details_end():
         check(c.eval("return !!document.querySelector('.ru-panel')"), "three wrong drops show the end panel")
         check(c.eval("return document.querySelector('.ru').dataset.state") == "over", "state is over")
         shot(c, "phone-end.png"); contrast(c, "end panel")
+        got = c.eval("return (document.querySelector('.ru-got')||{}).textContent || ''")
+        check("The one that got you" in got and ("too low" in got or "too high" in got), f"the end panel names the tile you missed by most ({got!r})")
+        # See path: the panel steps aside, the tiles can be read, and it comes back.
+        c.eval("document.querySelector('[data-act=path]').click(); return 1"); time.sleep(0.2)
+        check(c.eval("return getComputedStyle(document.querySelector('.ru-overlay')).display") == "none", "See path moves the panel aside")
+        shot(c, "phone-path.png")
+        c.eval("document.querySelector('.ru-tile').click(); return 1"); time.sleep(0.2)
+        check(c.eval("return !!document.querySelector('.ru-detail')"), "after the game, tiles still show their details")
+        key(c, "Escape"); time.sleep(0.1)
+        c.eval("document.querySelector('[data-act=back]').click(); return 1"); time.sleep(0.1)
+        check(c.eval("return getComputedStyle(document.querySelector('.ru-panel').parentElement).display") != "none", "Back to results brings the panel back")
+        # Share: the words carry a way in, and the picture draws.
+        c.eval("""window.__shared = null; navigator.canShare = () => true; navigator.share = async (d) => { window.__shared = { text: d.text, files: (d.files || []).length }; };
+          [...document.querySelectorAll('.ru-panel button')].find(b => b.textContent === 'Share').click(); return 1"""); time.sleep(0.5)
+        shared = c.eval("return window.__shared") or {}
+        check("Can you beat me?" in (shared.get("text") or "") and "http" in shared["text"], f"a shared result has a link to the game ({shared})")
+        check(shared.get("files") == 1, f"a shared result carries the picture ({shared})")
+        # A share sheet that can't open still does something: it copies instead.
+        c.eval("""window.__copied = null; navigator.share = async () => { throw new DOMException('no', 'NotAllowedError'); };
+          Object.defineProperty(navigator, 'clipboard', {value: {writeText: async (t) => { window.__copied = t; }}, configurable: true});
+          [...document.querySelectorAll('.ru-panel button')].find(b => b.textContent === 'Share').click(); return 1"""); time.sleep(0.5)
+        check("Can you beat me?" in (c.eval("return window.__copied") or ""), "if the share sheet can't open, the result is copied instead")
+        art = c.eval("""const k = document.createElement('canvas'); RankUp.drawShare(k, {heading:'RankUp No. 6', name:'Spotify streams', score:'6 of 8', marks:[true,true,false,true,true,true,false,true]});
+          const d = k.getContext('2d').getImageData(0,0,k.width,k.height).data, seen = new Set(); for (let i = 0; i < d.length; i += 4000) seen.add(d[i]+','+d[i+1]+','+d[i+2]);
+          window.__share = k.toDataURL('image/png'); return seen.size""")
+        check(art >= 3, f"the share picture is drawn ({art} colours)")
+        import base64
+        open(os.path.join(OUT, "share.png"), "wb").write(base64.b64decode(c.eval("return window.__share").split(",")[1]))
         c.eval("document.querySelector('[data-act=again]').click(); return 1"); wait_ready(c)
         check(not c.eval("return !!document.querySelector('.ru-panel')") and state(c)["hearts"] == 3, "Play again starts a fresh game")
-        c.eval("document.querySelector('.ru-bar .ru-btn:not(.ru-btn-icon)').click(); return 1"); wait_ready(c)
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
         check(c.eval("return document.querySelector('.ru').dataset.state") == "home" and not c.eval("return !!document.querySelector('.ru-overlay')"), "Exit goes home, nothing left on top")
 
-def phone_autoscroll():
-    """A long path: hold the tile at the top edge and the path scrolls to reveal more."""
+def phone_long_path():
+    """A long path: the whole of it comes on screen while dragging, and every space is within reach."""
     with phone_c() as c:
         touch_on(c); fresh(c); start(c, "price")
-        for _ in range(12):   # build a line taller than the screen, all right
+        for _ in range(14):   # build a line taller than the screen, all right
             st = state(c)
             if not st["hand"]: break
-            vals = [VALUE[t["id"]] for t in st["line"]]
-            do_move(c, "tap", sum(1 for v in vals if v < VALUE[st["hand"]])); wait_ready(c); time.sleep(0.3)
-        c.eval("const b=document.querySelector('.ru-board'); b.scrollTo({top: b.scrollHeight, behavior: 'instant'}); return 1"); time.sleep(0.4)
-        before = c.eval("return document.querySelector('.ru-board').scrollTop")
-        check(before > 100, f"the path is taller than the screen (scroll {before})")
+            vals = [VALUE[t_["id"]] for t_ in st["line"]]
+            do_move(c, "tap", sum(1 for v in vals if v < VALUE[st["hand"]])); wait_ready(c); time.sleep(0.15)
+        sizes = c.eval("const b=document.querySelector('.ru-board'); return [b.scrollHeight, b.clientHeight]")
+        check(sizes[0] > sizes[1] + 100, f"the path is taller than the screen {sizes}")
+        n = len(state(c)["line"])
+        # Scrolled to the middle: wherever you are, a drag gathers it all.
+        c.eval("const b=document.querySelector('.ru-board'); b.scrollTop = (b.scrollHeight-b.clientHeight)/2; return 1"); time.sleep(0.2)
+        steady_hand(c)
         hx, hy = center(c, ".ru-hand")
         top = c.eval("return document.querySelector('.ru-board').getBoundingClientRect().top")
         c.send("Input.dispatchTouchEvent", type="touchStart", touchPoints=[{"x": hx, "y": hy}])
-        for i in range(1, 16):
-            c.send("Input.dispatchTouchEvent", type="touchMove", touchPoints=[{"x": hx, "y": hy + (top + 20 - hy) * i / 15}]); time.sleep(0.015)
-        time.sleep(1.4)   # rest at the top edge
-        during = c.eval("return document.querySelector('.ru-board').scrollTop")
-        c.send("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[]); wait_ready(c)
-        check(during < before - 150, f"resting at the top edge scrolls the path up ({before} -> {during})")
-
-def touch_drag(c, pts, release=True):
-    c.send("Input.dispatchTouchEvent", type="touchStart", touchPoints=[{"x": pts[0][0], "y": pts[0][1]}])
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-        for i in range(1, 11):
-            c.send("Input.dispatchTouchEvent", type="touchMove", touchPoints=[{"x": x0 + (x1 - x0) * i / 10, "y": y0 + (y1 - y0) * i / 10}]); time.sleep(0.012)
-    time.sleep(0.08)
-    if release: c.send("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[])
+        seen, y, moved_at_top = [], hy, None
+        while y > top:
+            y -= 4
+            c.send("Input.dispatchTouchEvent", type="touchMove", touchPoints=[{"x": hx, "y": y}]); time.sleep(0.006)
+            f = c.eval("return document.querySelector('.ru').dataset.focus")
+            if f != "" and (not seen or seen[-1] != int(f)): seen.append(int(f))
+            if seen and seen[-1] == n: moved_at_top = hy - y; break
+        check(seen == list(range(0, n + 1)), f"pulling up visits every space in order, none skipped ({seen})")
+        board_h = sizes[1]
+        check(moved_at_top is not None and moved_at_top <= board_h * 0.75 + 20, f"the top is within a thumb's reach: {moved_at_top} px of a {board_h} px board")
+        time.sleep(0.5)
+        vis = c.eval("""const b=document.querySelector('.ru-board').getBoundingClientRect(), all=[...document.querySelectorAll('.ru-tile')];
+          return [all.filter(t=>{const r=t.getBoundingClientRect();return r.top>=b.top-1&&r.bottom<=b.bottom+1}).length, all.length]""")
+        check(vis[0] == vis[1], f"every tile is on screen during the drag {vis}")
+        shot(c, "phone-long-drag.png")
+        # Numbers stay readable: nothing covers the top of a tile on the same side by more than the name.
+        cov = c.eval("""const all=[...document.querySelectorAll('.ru-tile')].map(t=>({r:t.getBoundingClientRect(),z:+getComputedStyle(t).zIndex||0,id:t.dataset.id}));
+          let bad=[]; for(const a of all) for(const b of all){ if(a===b||b.z<=a.z) continue; const sameCol=a.r.left<b.r.right-1&&b.r.left<a.r.right-1; if(sameCol&&b.r.top<a.r.top+28&&b.r.bottom>a.r.top+2) bad.push(a.id); } return bad""")
+        check(not cov, f"every tile's number still shows during the drag {cov[:4]}")
+        # Back to where it started: nothing is placed, and the path returns as it was.
+        for i in range(1, 20): c.send("Input.dispatchTouchEvent", type="touchMove", touchPoints=[{"x": hx, "y": y + (hy + 4 - y) * i / 19}]); time.sleep(0.006)
+        c.send("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[]); time.sleep(0.8)
+        check(len(state(c)["line"]) == n and not c.eval("return !!document.querySelector('.ru-hold')"), "bringing the tile back to the tray places nothing")
+        over = c.eval("""const b=document.querySelector('.ru-board').getBoundingClientRect(), all=[...document.querySelectorAll('.ru-tile')];
+          return all.filter(t=>{const r=t.getBoundingClientRect();return r.top>=b.top-1&&r.bottom<=b.bottom+1}).length""")
+        check(4 <= over <= 8, f"at rest the path scrolls again, showing about 5 or 6 tiles ({over})")
+        shot(c, "phone-long-rest.png")
 
 def settle_hand(c):
     t0 = time.time()
@@ -386,24 +480,32 @@ def phone_round2():
         frac = (geo[2] - geo[0]) / geo[1]
         check(0.25 < frac < 0.75, f"the first tile starts near the middle, not the bottom ({frac:.2f} of the way down)")
         check(c.eval("return !!document.querySelector('.ru-scenery .hill1') && document.querySelectorAll('.ru-sign').length === 2"), "scenery and both signposts are drawn")
-        check(c.eval("return document.querySelectorAll('.ru-tile .ru-pic svg').length === document.querySelectorAll('.ru-tile').length"), "every tile has its little drawing")
-        # Let go anywhere: drag to a gap, wander off to the far left edge, let go.
-        settle_hand(c); scroll_space(c, 1)
+        check(c.eval("return !document.querySelector('.ru-tile svg') && !document.querySelector('.ru-gap .t') && document.querySelectorAll('.ru-gap .dot').length === document.querySelectorAll('.ru-gap').length"), "tiles carry no icon; each space is a small +, with no sentence")
+        # Let go anywhere: pull up to a space, wander off to the far left edge, let go.
+        settle_hand(c)
         st = state(c); vals = [VALUE[t["id"]] for t in st["line"]]; truth = sum(1 for v in vals if v < VALUE[st["hand"]])
-        hx, hy = center(c, ".ru-hand"); gx, gy = center(c, '.ru-gap[data-space="1"]')
-        touch_drag(c, [(hx, hy), (gx, gy + LIFT), (6, gy + LIFT)])
+        hx, hy = center(c, ".ru-hand")
+        c.send("Input.dispatchTouchEvent", type="touchStart", touchPoints=[{"x": hx, "y": hy}])
+        at = seek(c, 1, lambda x, y: c.send("Input.dispatchTouchEvent", type="touchMove", touchPoints=[{"x": x, "y": y}]), hx, hy - 8, 0, 5)
+        c.send("Input.dispatchTouchEvent", type="touchMove", touchPoints=[{"x": 6, "y": at}]); time.sleep(0.1)
+        check(c.eval("return document.querySelector('.ru').dataset.focus") == "1", "wandering off to the side keeps the space that was open")
+        c.send("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[])
         wait_ready(c); time.sleep(0.4)
         after = state(c); ids = [t["id"] for t in after["line"]]
-        check(st["hand"] in ids, "let go off to the side: the tile still drops into the open gap")
+        check(st["hand"] in ids, "letting go off to the side still places the tile in the open space")
         if st["hand"] in ids:
-            check(after["line"][ids.index(st["hand"])]["wrong"] == (truth != 1), "let go off to the side: judged at the gap that was open")
-        # Put back: drag up over the path, then back down onto the tray, let go.
+            check(after["line"][ids.index(st["hand"])]["wrong"] == (truth != 1), "judged at the space that was open")
         settle_hand(c)
-        st = state(c); hx, hy = center(c, ".ru-hand"); gx, gy = center(c, '.ru-gap[data-space="0"]')
-        touch_drag(c, [(hx, hy), (gx, gy + LIFT), (hx, hy)])
+        st = state(c); hx, hy = center(c, ".ru-hand")
+        c.send("Input.dispatchTouchEvent", type="touchStart", touchPoints=[{"x": hx, "y": hy}])
+        seek(c, 0, lambda x, y: c.send("Input.dispatchTouchEvent", type="touchMove", touchPoints=[{"x": x, "y": y}]), hx, hy - 8, 0, 5)
+        # Put back: pull up over the path, then back to where it started, let go.
+        c.send("Input.dispatchTouchEvent", type="touchMove", touchPoints=[{"x": hx, "y": hy + 4}]); time.sleep(0.1)
+        check(c.eval("return document.querySelector('.ru').dataset.focus") == "", "back at the start, no space is open")
+        c.send("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[])
         time.sleep(0.5); after = state(c)
         check(after["hand"] == st["hand"] and len(after["line"]) == len(st["line"]) and after["hearts"] == st["hearts"],
-              "letting go over the tray puts the tile back: nothing placed, no heart lost")
+              "letting go there puts the tile back: nothing placed, no heart lost")
         # Streak burst at 5 in a row.
         for _ in range(8):
             st = state(c)
@@ -415,6 +517,11 @@ def phone_round2():
         burst = c.eval("return (document.querySelector('.ru-burst')||{}).textContent")
         check(bool(burst) and "in a row" in burst, f"a burst marks every 5 in a row ({burst!r})")
         shot(c, "phone-burst.png")
+        # Colour means height: warmer as the path climbs, and only a wrong tile is coral.
+        tones = c.eval("""return [...document.querySelectorAll('.ru-tile')].sort((a,b)=>a.dataset.index-b.dataset.index).map(t=>({c:t.dataset.c, rgb:getComputedStyle(t).backgroundColor.match(/\\d+/g).map(Number)}))""")
+        right = [x["rgb"] for x in tones if x["c"] == "ramp"]
+        check(len(right) >= 3 and right[0][2] > right[0][0] and right[-1][0] > right[-1][2] + 80, f"tiles warm as the path climbs (bottom {right[0]}, top {right[-1]})")
+        check(all(x["rgb"] != [255, 122, 107] for x in tones if x["c"] == "ramp"), "a right tile is never coral")
         wait_ready(c); time.sleep(1.8)
         shot(c, "phone-scenery.png"); contrast(c, "scenery game")
         # End art: lose on purpose.
@@ -426,28 +533,33 @@ def phone_round2():
         art = c.eval("const a=document.querySelector('.ru-end-art'); return a && a.dataset.art")
         title = c.eval("return (document.querySelector('#ru-end-title')||{}).textContent")
         check(art in ("trophy", "medal", "flag"), f"the end panel has its drawing ({art}, '{title}')")
-        check(title == "New best streak!" and art == "trophy", f"a first streak of 5+ is a new best, with a trophy ('{title}', {art})")
+        sub = c.eval("return (document.querySelector('.ru-end-sub')||{}).textContent || ''")
+        check(title.endswith(" right") and "first streak" in sub and art == "trophy", f"a first streak of 5+ is a new best, with a trophy ('{title}', '{sub}', {art})")
         shot(c, "phone-end-art.png"); contrast(c, "end art")
+
+def level_now(c):
+    return c.eval("return (document.querySelector('.ru-level[aria-checked=true]')||{dataset:{}}).dataset.level")
 
 def pick_level(c, lvl):
     # Real taps at real screen positions: a script's .click() works even on a
     # button that is off the screen, which once hid Easy from every phone.
-    c.eval("document.querySelector('.ru-home').scrollTop = 0; return 1")
-    x, y = center(c, "[data-act=level]"); click(c, x, y); time.sleep(0.2)
-    check(c.eval("return !!document.querySelector('.ru-level-menu')"), f"tapping the difficulty button opens the menu (for {lvl})")
-    no_sideways(c, f"difficulty menu ({lvl})")
-    x, y = center(c, f".ru-level-menu .ru-level[data-level={lvl}]"); click(c, x, y); time.sleep(0.2)
-    check(c.eval("return document.querySelector('[data-act=level]').dataset.level") == lvl, f"tapping {lvl} chooses it")
+    c.eval(f"document.querySelector('.ru-level[data-level={lvl}]').scrollIntoView({{block:'center'}}); return 1"); time.sleep(0.1)
+    x, y = center(c, f".ru-level[data-level={lvl}]")
+    check(c.eval(f"const e=document.elementFromPoint({x},{y}); return !!e && !!e.closest('.ru-level[data-level={lvl}]')"), f"the {lvl} button is what's at its place on screen")
+    click(c, x, y); time.sleep(0.2)
+    check(level_now(c) == lvl, f"tapping {lvl} chooses it")
+    no_sideways(c, f"difficulty ({lvl})")
 
 def rects_overlap(a, b):
     return a[0] < b[2] - 1 and b[0] < a[2] - 1 and a[1] < b[3] - 1 and b[1] < a[3] - 1
 
 MAP_JS = """
   const R = e => (r => [r.left, r.top, r.right, r.bottom])(e.getBoundingClientRect());
+  const text = e => { const g = document.createRange(); g.selectNodeContents(e); return R(g); };
   return {
-    stops: [...document.querySelectorAll('.ru-stop')].map(e => ({ id: e.dataset.deck, token: R(e.querySelector('.ru-token')), name: R(e.querySelector('.ru-stop-name')) })),
+    stops: [...document.querySelectorAll('.ru-stop')].map(e => ({ id: e.dataset.deck, token: R(e.querySelector('.ru-token')), name: text(e.querySelector('.ru-stop-name')) })),
     regions: [...document.querySelectorAll('.ru-region')].map(e => ({ t: e.textContent, r: R(e) })),
-    decos: [...document.querySelectorAll('.ru-map-deco')].map(R)
+    road: !!document.querySelector('.ru-map-road .r')
   };
 """
 
@@ -457,40 +569,40 @@ def map_layout_ok(c, what):
     clash = next(((a, b) for i, (a, ra) in enumerate(boxes) for (b, rb) in boxes[i + 1:]
                   if not (a.split()[1:] == b.split()[1:]) and rects_overlap(ra, rb)), None)
     check(clash is None, f"{what}: no stop, label or region sits on another {clash or ''}")
-    deco_hit = next((n for n, r in boxes for d in m["decos"] if rects_overlap(r, d)), None)
-    check(deco_hit is None, f"{what}: no tree or cloud covers a stop or region {deco_hit or ''}")
+    check(m["road"], f"{what}: the road is drawn")
     return m
 
 def phone_map():
-    """The home map: every category is a stop, grouped in order; medals, last played, quick play, week."""
+    """The home map: every category is a stop, grouped in order; medals, last played, quick play."""
     with phone_c() as c:
         touch_on(c); fresh(c)
         m = map_layout_ok(c, "phone map")
         check(len(m["stops"]) == len(DECKS), f"every category is a stop ({len(m['stops'])} of {len(DECKS)})")
         check([r["t"] for r in m["regions"]] == ["Money", "Big and small", "Nature and science", "Pop culture", "World", "Food and time"], "regions in order: " + str([r["t"] for r in m["regions"]]))
-        check(c.eval("return document.querySelectorAll('.ru-week .ru-day').length") == 7, "the daily card shows the week")
+        check(not c.eval("return !!document.querySelector('.ru-week')"), "the seven day squares are gone")
         check(not c.eval("return !!document.querySelector('.ru-medal, .ru-pin')"), "no medals or pins before playing")
-        # The level menu opens, and Escape closes it.
-        c.eval("document.querySelector('[data-act=level]').click(); return 1"); time.sleep(0.15)
-        check(c.eval("return !!document.querySelector('.ru-level-menu')"), "the difficulty button opens its menu")
-        contrast(c, "level menu"); shot(c, "phone-level-menu.png")
-        key(c, "Escape"); time.sleep(0.1)
-        check(not c.eval("return !!document.querySelector('.ru-level-menu')"), "Escape closes the difficulty menu")
+        check(c.eval("return document.querySelectorAll('.ru-levels .ru-level').length") == 3, "the three levels are plain buttons beside the categories")
+        # Sound is off until asked for, and remembered.
+        check(c.eval("return document.querySelector('[data-act=sound]').getAttribute('aria-pressed')") == "false", "sound is off by default")
+        c.eval("document.querySelector('[data-act=sound]').click(); return 1"); time.sleep(0.1)
+        c.goto(BASE, settle=0.6); wait_ready(c)
+        check(c.eval("return document.querySelector('[data-act=sound]').getAttribute('aria-pressed')") == "true", "the sound choice is remembered")
+        c.eval("document.querySelector('[data-act=sound]').click(); return 1"); time.sleep(0.1)
         # Quick play starts a game.
         c.eval("document.querySelector('[data-act=quick]').click(); return 1"); wait_ready(c)
         check(c.eval("return document.querySelector('.ru').dataset.state") == "ready", "Quick play starts a game")
-        c.eval("document.querySelector('.ru-bar .ru-btn:not(.ru-btn-icon)').click(); return 1"); wait_ready(c)
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
         # A bronze medal: 5 in a row on Height, then lose.
         start(c, "height")
         for _ in range(7):
             st = state(c)
             if not st["hand"]: break
-            vals = [VALUE[t["id"]] for t in st["line"]]
+            vals = [VALUE[t_["id"]] for t_ in st["line"]]
             do_move(c, "tap", sum(1 for v in vals if v < VALUE[st["hand"]])); wait_ready(c)
         for _ in range(4):
             st = state(c)
             if st["over"] or not st["hand"]: break
-            vals = [VALUE[t["id"]] for t in st["line"]]; truth = sum(1 for v in vals if v < VALUE[st["hand"]])
+            vals = [VALUE[t_["id"]] for t_ in st["line"]]; truth = sum(1 for v in vals if v < VALUE[st["hand"]])
             do_move(c, "tap", 0 if truth else len(vals)); wait_ready(c)
         sub = c.eval("return (document.querySelector('.ru-end-sub')||{}).textContent || ''")
         check("bronze medal" in sub, f"the end panel says a medal was earned ({sub!r})")
@@ -499,35 +611,45 @@ def phone_map():
         check(medal is not None and medal[0] == "bronze" and int(medal[1]) >= 5, f"the Height stop shows its bronze medal ({medal})")
         pin = c.eval("return [...document.querySelectorAll('.ru-pin')].map(p => p.closest('.ru-stop').dataset.deck)")
         check(pin == ["height"], f"'Last played' marks Height only ({pin})")
+        count = c.eval("return (document.querySelector('.ru-sec small')||{}).textContent || ''")
+        check(count == f"1 of {len(DECKS)} medals", f"the medal count is shown ({count!r})")
         c.eval("document.querySelector('[data-deck=height]').scrollIntoView({block: 'center'}); return 1"); time.sleep(0.3)
         shot(c, "phone-map-medal.png"); contrast(c, "map with medal")
+        map_layout_ok(c, "phone map after playing")
+        # Leaving mid-game keeps what you earned: 5 in a row on Speed, then Exit.
+        start(c, "speed")
+        for _ in range(6):
+            st = state(c)
+            vals = [VALUE[t_["id"]] for t_ in st["line"]]
+            do_move(c, "tap", sum(1 for v in vals if v < VALUE[st["hand"]])); wait_ready(c)
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
+        kept = c.eval("const m=document.querySelector('[data-deck=speed] .ru-medal'); return m && [m.dataset.m, m.textContent]")
+        check(kept is not None and kept[0] == "bronze", f"Exit mid-game keeps the medal and the streak ({kept})")
         # Medals are per difficulty: on Hard, Height has none yet.
         pick_level(c, "hard")
         check(not c.eval("return !!document.querySelector('[data-deck=height] .ru-medal')"), "medals belong to a difficulty: none on Hard yet")
-        map_layout_ok(c, "phone map after playing")
+        map_layout_ok(c, "phone map on Hard")
 
 def desktop_map():
     with Chrome(1280, 800) as c:
-        fresh(c)
+        c.resize(1280, 660); fresh(c)   # a laptop screen, with the browser's own bars taken off
         map_layout_ok(c, "desktop map")
         play_on_screen(c, "desktop home")
+        n = c.eval("return [...document.querySelectorAll('.ru-stop')].filter(s => s.getBoundingClientRect().bottom <= innerHeight).length")
+        check(n == len(DECKS), f"on a computer, all {len(DECKS)} categories fit on one screen ({n})")
         c.eval("document.querySelector('[data-act=theme]').click(); return 1"); time.sleep(0.2)
         contrast(c, "desktop map dark"); shot(c, "desktop-map-dark.png")
 
 def phone_levels():
     with phone_c() as c:
         touch_on(c); fresh(c)
-        check(c.eval("return document.querySelector('[data-act=level]').dataset.level") == "normal", "Normal is chosen by default")
+        check(level_now(c) == "normal", "Medium is chosen by default")
         shot(c, "phone-home-levels.png"); contrast(c, "home with levels")
-        check("Medium" in c.eval("return document.querySelector('[data-act=level]').textContent"), "the middle level is called Medium")
-        c.eval("document.querySelector('[data-act=level]').click(); return 1"); time.sleep(0.15)
-        words = c.eval("return [...document.querySelectorAll('.ru-level')].map(b => b.textContent)")
-        check(len(words) == 3 and "Well-known" in words[0] and "Lesser-known" in words[1] and "Obscure" in words[2], f"the menu says what each level deals {words}")
-        check(c.eval("return [...document.querySelectorAll('.ru-level .ru-bars')].map(b => b.querySelectorAll('[data-on=true]').length).join()") == "1,2,3", "the menu shows one, two and three bars")
-        c.eval("document.querySelector('[data-act=level]').click(); return 1"); time.sleep(0.15)
-        for lvl, hearts, most in (("easy", 3, 1), ("hard", 3, 3), ("normal", 3, 2)):
+        check(c.eval("return document.querySelector('.ru-level[aria-checked=true]').textContent") == "Medium", "the middle level is called Medium")
+        check(c.eval("return [...document.querySelectorAll('.ru-level .ru-bars')].map(b => b.querySelectorAll('[data-on=true]').length).join()") == "1,2,3", "the buttons show one, two and three bars")
+        for lvl, hearts, most, word in (("easy", 3, 1, "Well-known"), ("hard", 3, 3, "Obscure"), ("normal", 3, 2, "Lesser-known")):
             pick_level(c, lvl)
-            check(c.eval("return document.querySelector('[data-act=level]').dataset.level") == lvl, f"{lvl} can be chosen")
+            check(word in c.eval("return document.querySelector('.ru-level-note').textContent"), f"{lvl}: the line under the buttons says what it deals")
             start(c, "speed")
             check(c.eval("return document.querySelectorAll('.ru-heart').length") == hearts, f"{lvl}: {hearts} hearts")
             # Play real tiles and look at which cards this level actually deals.
@@ -543,20 +665,19 @@ def phone_levels():
             # rules tests; eight tiles can only show the level is wired up.
             check(most in met, f"{lvl} does deal its own kind of card {met}")
             if lvl == "hard": shot(c, "phone-hard.png")
-            c.eval("document.querySelector('.ru-bar .ru-btn:not(.ru-btn-icon)').click(); return 1"); wait_ready(c)
+            c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
         pick_level(c, "hard")
         c.goto(BASE, settle=0.8); wait_ready(c)
-        check(c.eval("return document.querySelector('[data-act=level]').dataset.level") == "hard", "the level is remembered after a reload")
+        check(level_now(c) == "hard", "the level is remembered after a reload")
         c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
         first = state(c)
         check(all(KNOWN[t["id"]] <= 2 for t in first["line"]) and KNOWN[first["hand"]] <= 2, "the daily deals Medium's cards even when the player has chosen Hard")
 
 FIT_JS = """
-  const out = { overV: [], overGap: [], overL: [], smallest: 99, total: 0 };
+  const out = { overV: [], overL: [], smallest: 99, total: 0 };
   return fetch('dist/decks.json').then(r => r.json()).then(all => {
     const E = window.RankUpEngine, R = window.RankUp;
     const v = document.querySelector('.ru-tile .v'), l = document.querySelector('.ru-tile .l');
-    const gap = document.querySelector('.ru-gap .t');
     for (const d of all.decks) {
       const sorted = d.cards.slice().sort((a, b) => a.value - b.value);
       sorted.forEach((c, i) => {
@@ -567,10 +688,6 @@ FIT_JS = """
         if (v.scrollWidth > v.clientWidth + 0.5) out.overV.push(d.id + ': ' + f);
         l.textContent = c.label;
         if (l.scrollHeight > l.clientHeight + 1) out.overL.push(d.id + ': ' + c.label);
-        if (i) {
-          gap.textContent = R.betweenText(E.format(sorted[i - 1].value, d.format), f); R.fitText(gap, R.MIN_GAP_PX);
-          if (gap.scrollWidth > gap.clientWidth + 0.5) out.overGap.push(d.id + ': ' + gap.textContent);
-        }
       });
     }
     return out;
@@ -578,7 +695,7 @@ FIT_JS = """
 """
 
 def fits():
-    """Every number, gap and name in every deck, measured on the real tile at each screen size."""
+    """Every number and name in every deck, measured on the real tile at each screen size."""
     for name, w, h, mob in (("phone 390", 390, 844, True), ("phone 320", 320, 640, True), ("desktop 1280", 1280, 800, False)):
         with Chrome(w, h, mobile=mob) as c:
             fresh(c); start(c, "price"); time.sleep(0.5)
@@ -586,7 +703,6 @@ def fits():
             print(f"  {name}: {r['total']} cards, smallest number {r['smallest']} px, names over two lines: {len(r['overL'])}")
             check(r["total"] > 1000, f"{name}: measured every card ({r['total']})")
             check(not r["overV"], f"{name}: no number is cut off {r['overV'][:6]}")
-            check(not r["overGap"], f"{name}: no gap's words are cut off {r['overGap'][:6]}")
             limit = {"phone 390": 0, "phone 320": 0, "desktop 1280": 0}[name]
             check(len(r["overL"]) <= limit, f"{name}: no name runs past two lines {r['overL'][:12]}")
 
@@ -601,7 +717,7 @@ def phone_variety():
             vals = [VALUE[t["id"]] for t in st["line"]]
             do_move(c, "tap", sum(1 for v in vals if v < VALUE[st["hand"]])); wait_ready(c)
         st = state(c); seen.update(t["id"] for t in st["line"]); seen.add(st["hand"])
-        c.eval("document.querySelector('.ru-bar .ru-btn:not(.ru-btn-icon)').click(); return 1"); wait_ready(c)
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
         start(c, "calories")
         again = []
         for _ in range(6):
@@ -614,25 +730,34 @@ def phone_variety():
 
 HEADER_JS = """
   const R = e => e.getBoundingClientRect();
-  const a = R(document.querySelector('.ru-brand')), b = R(document.querySelector('[data-act=level]')), d = R(document.querySelector('[data-act=theme]'));
-  return { oneRow: Math.abs((a.top + a.bottom) - (b.top + b.bottom)) < 8 && Math.abs((b.top + b.bottom) - (d.top + d.bottom)) < 8,
+  const a = R(document.querySelector('.ru-brand')), b = R(document.querySelector('[data-act=sound]')), d = R(document.querySelector('[data-act=theme]'));
+  return { oneRow: Math.abs((a.top + a.bottom) - (b.top + b.bottom)) < 12 && Math.abs((b.top + b.bottom) - (d.top + d.bottom)) < 8,
            clear: a.right <= b.left + 0.5, fits: d.right <= innerWidth - 4 };
+"""
+BAR_JS = """
+  const bar = document.querySelector('.ru-bar'), kids = [...bar.children].filter(k => getComputedStyle(k).display !== 'none').map(k => k.getBoundingClientRect());
+  const row = kids.every(k => Math.abs((k.top + k.bottom) - (kids[0].top + kids[0].bottom)) < 8);
+  const clash = kids.some((k, i) => kids.slice(i + 1).some(o => k.left < o.right - 1 && o.left < k.right - 1 && k.top < o.bottom - 1 && o.top < k.bottom - 1));
+  return { row, clash, fits: bar.scrollWidth <= bar.clientWidth + 1 && kids.every(k => k.right <= innerWidth), height: bar.getBoundingClientRect().height };
 """
 
 def header():
-    """The header stays on one row and the difficulty menu is usable, at every screen size, in the words we use."""
+    """The headers stay tidy and the difficulty buttons are usable, at every screen size, in the words we use."""
     for name, w, h_, mob in (("phone 390", 390, 844, True), ("phone 320", 320, 640, True), ("desktop 1280", 1280, 800, False)):
         with Chrome(w, h_, mobile=mob) as c:
             if mob: touch_on(c)
             fresh(c)
             r = c.eval(HEADER_JS)
-            check(r["oneRow"] and r["clear"] and r["fits"], f"{name}: logo, difficulty and theme share one clear row {r}")
+            check(r["oneRow"] and r["clear"] and r["fits"], f"{name}: logo, sound and theme share one clear row {r}")
             for lvl in ("easy", "hard", "normal"): pick_level(c, lvl)
-            x, y = center(c, "[data-act=level]"); click(c, x, y); time.sleep(0.2)
-            shot(c, "menu-" + name.replace(" ", "-") + ".png"); contrast(c, name + " difficulty menu")
+            shot(c, "menu-" + name.replace(" ", "-") + ".png"); contrast(c, name + " difficulty")
             text = c.eval("return document.querySelector('.ru').innerText")
             check("Normal" not in text, f"{name}: the word Normal is gone from the home page")
-            check("always Medium" in text, f"{name}: the menu says the daily puzzle is always Medium")
+            # The longest name in the game, in the game's one header row.
+            start(c, "followers")
+            b = c.eval(BAR_JS)
+            check(b["fits"] and not b["clash"], f"{name}: the game's header fits with the longest category name {b}")
+            if mob: check(b["row"] and b["height"] <= 50, f"{name}: the game's header is one row {b}")
 
 def phone_320():
     with Chrome(320, 640, mobile=True) as c:
@@ -696,6 +821,19 @@ def daily():
             first = state(c)["line"][0]["id"]
             seq = [first]
             k = 0
+            if strategy == "random":
+                # Leave after three moves: it picks up where it was, so it can't be
+                # restarted knowing the answers.
+                for _ in range(3):
+                    st = state(c); seq.append(st["hand"])
+                    do_move(c, "tap", rng.randint(0, len(st["line"]))); wait_ready(c); k += 1
+                before = state(c)
+                c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
+                btn = c.eval("return document.querySelector('[data-play=daily]').textContent")
+                check(btn == "Continue", f"a daily left midway says Continue ({btn!r})")
+                c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
+                after = state(c)
+                check([t_["id"] for t_ in after["line"]] == [t_["id"] for t_ in before["line"]] and after["hand"] == before["hand"] and after["hearts"] == before["hearts"], "coming back to the daily: same tiles, same next tile, same hearts")
             while True:
                 st = state(c)
                 if st["over"] or not st["hand"]: break
@@ -708,7 +846,7 @@ def daily():
             seqs.append((strategy, deck, seq))
             if strategy == "right":
                 check(k == 8, f"a perfect daily is 8 placements ({k})")
-                check("8/8" in c.eval("return document.querySelector('.ru-score b').textContent"), "a perfect daily scores 8/8")
+                check("8 of 8" in c.eval("return document.querySelector('#ru-end-title').textContent"), "a perfect daily scores 8 of 8")
                 c.eval("document.querySelector('[data-act=home]').click(); return 1"); wait_ready(c)
                 check(c.eval("return !document.querySelector('[data-play=daily]')"), "the daily can't be replayed the same day")
                 check("8 of 8" in c.eval("return document.querySelector('.ru-daily h2').textContent"), "home shows today's result")
@@ -720,7 +858,7 @@ def daily():
 
 if __name__ == "__main__":
     t0 = time.time()
-    runs = [phone_home_hints, phone_tap, phone_touch, phone_keys, phone_details_end, phone_autoscroll, phone_round2, phone_levels, phone_map, phone_variety, header, phone_320, fits,
+    runs = [phone_home_hints, phone_tap, phone_touch, phone_keys, phone_details_end, phone_long_path, phone_round2, phone_levels, phone_map, phone_variety, header, phone_320, fits,
             desktop_drag, desktop_tap_keys, desktop_map, themes, reduced, daily]
     only = [a for a in sys.argv[1:] if a != "quick"]
     if only: runs = [r for r in runs if r.__name__ in only or any(r.__name__.startswith(o) for o in only)]

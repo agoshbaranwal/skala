@@ -9,7 +9,7 @@
  *     onGameOver: (result) => {} // { deck, daily, score, bestStreak, placements }
  *   })
  *
- * The page stays in true order at all times; a wrong tile is moved by the
+ * The path stays in true order at all times; a wrong tile is moved by the
  * engine and this file animates the move. Text from decks is only ever set with
  * textContent, never as HTML. */
 (function (root) {
@@ -48,22 +48,24 @@
     gamesales: "M6 9h12a4 4 0 0 1 0 8H6a4 4 0 0 1 0-8zM8 11v4M6 13h4M16 12h.01M18 14h.01",
     other: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"
   };
-  const CAT_COLORS = [null, "mint", "coral", null, null, "sun"];
-  const TILE_COLORS = ["mint", "sun", "violet", "paper"];
-  // The path: points are STEP apart (tile to gap); the path stretches up to
-  // STEP_MAX so a short line fills the board, and never squeezes below
-  // STEP_MIN, which keeps a 40 px gap bar clear of the tiles either side.
-  const STEP_MIN = 62, STEP_MAX = 118, PAD_B = 86, PAD_T = 100, TILE_H = 68, GAP_H = 44;
-  // On a touch screen the dragged tile floats this far above the finger, so
-  // the finger never hides it; the gap is chosen by the tile, not the finger.
-  const TOUCH_LIFT = 72;
-  // The smallest a number on a tile or the words in a gap may shrink to.
-  const MIN_VALUE_PX = 13, MIN_GAP_PX = 11.5;
+  // The path. A tile sits P apart from the next, between P_MIN and P_MAX; short
+  // paths stretch to fill the board. ROOM is how far apart two neighbours' centres
+  // must be for the tile in your hand to fit between them.
+  const TILE_H = 68, GAP_H = 40, P_MIN = 108, P_MAX = 146, PAD_B = 62, PAD_T = 112, FLAG_Y = 78, ROOM = 148;
+  // The smallest a number on a tile may shrink to.
+  const MIN_VALUE_PX = 13;
   const LEVEL_NAMES = { easy: "Easy", normal: "Medium", hard: "Hard" };
   const LEVEL_TEXT = {
     easy: "Well-known things. Numbers far apart.",
     normal: "Lesser-known things. Numbers get closer.",
     hard: "Obscure things. Numbers right next to each other."
+  };
+  // Tile colours climb with the path: this is the fallback for --ru-ramp.
+  const RAMP = ["#C9BFFF", "#E6E1FF", "#FFFFFF", "#FFEBA6", "#FFD23F"];
+  const DECO = {
+    tree: [["path", { class: "trunk", d: "M23 42V26" }], ["circle", { class: "leaf", cx: 23, cy: 18, r: 13 }], ["circle", { class: "leaf2", cx: 13, cy: 26, r: 8 }]],
+    pine: [["path", { class: "trunk", d: "M23 42V34" }], ["path", { class: "leaf", d: "M10 36l13-22 13 22z" }], ["path", { class: "leaf2", d: "M13 24l10-17 10 17z" }]],
+    flower: [["path", { class: "trunk", d: "M23 42V22" }], ["circle", { class: "flower", cx: 23, cy: 16, r: 8 }], ["circle", { class: "flower-mid", cx: 23, cy: 16, r: 3 }], ["path", { class: "leaf2", d: "M23 36c6-8 11-8 13-6c-4 6-8 8-13 6z" }]]
   };
 
   // ---- small helpers ---------------------------------------------------
@@ -108,26 +110,34 @@
     const size = parseFloat(getComputedStyle(el).fontSize);
     el.style.fontSize = Math.max(min, Math.floor((size * el.clientWidth / el.scrollWidth) * 10) / 10) + "px";
   }
-  // Says a shared unit once: "Between 331,000 and 657,000 tonnes".
-  function betweenText(lo, hi) {
-    const cut = lo.lastIndexOf(" ");
-    return "Between " + (cut > 0 && hi.endsWith(lo.slice(cut)) ? lo.slice(0, cut) : lo) + " and " + hi;
-  }
   function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
   function hoursLeft(ms) {
     const hrs = Math.floor(ms / 3600000);
-    if (hrs >= 1) return hrs + " h";
-    return Math.max(1, Math.round(ms / 60000)) + " min";
+    if (hrs >= 1) return plural(hrs, "hour", "hours");
+    return plural(Math.max(1, Math.round(ms / 60000)), "minute", "minutes");
   }
-  function colorFor(id) { return TILE_COLORS[E.hash(id) % TILE_COLORS.length]; }
   function wait(ms) { return new Promise((r) => setTimeout(r, ms)); }
-  function done(anim) { return anim && anim.finished ? anim.finished.catch(() => {}) : Promise.resolve(); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function hex(c) { const v = c.trim().replace("#", ""); return [parseInt(v.slice(0, 2), 16), parseInt(v.slice(2, 4), 16), parseInt(v.slice(4, 6), 16)]; }
+  // One small spring step: position, speed, target. Returns the new [position, speed].
+  function spring(p, v, t, k, c, dt) { v += (k * (t - p) - c * v) * dt; return [p + v * dt, v]; }
+  // The name of the site a card's number comes from.
+  function sourceName(url) {
+    try {
+      const host = new URL(url).hostname.replace(/^www\./, "");
+      const named = { "en.wikipedia.org": "Wikipedia", "wikipedia.org": "Wikipedia", "wikidata.org": "Wikidata", "web.archive.org": "Internet Archive" };
+      if (named[host]) return named[host];
+      const p = host.split(".");
+      return p.length > 2 && /^(co|com|org|ac|gov|net)$/.test(p[p.length - 2]) ? p.slice(-3).join(".") : p.slice(-2).join(".");
+    } catch (e) { return ""; }
+  }
 
   function store(ns) {
     const key = (k) => "rankup:" + ns + ":" + k;
     return {
       get(k, d) { try { const v = localStorage.getItem(key(k)); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-      set(k, v) { try { localStorage.setItem(key(k), JSON.stringify(v)); } catch (e) { /* private mode: play on without saving */ } }
+      set(k, v) { try { localStorage.setItem(key(k), JSON.stringify(v)); } catch (e) { /* private mode: play on without saving */ } },
+      del(k) { try { localStorage.removeItem(key(k)); } catch (e) { /* private mode */ } }
     };
   }
 
@@ -147,17 +157,19 @@
     this.live = h("div", { class: "ru-sr", "aria-live": "polite" });
     this.screen = h("div", { style: "height:100%" });
     el.append(this.screen, this.live);
-    el.addEventListener("keydown", (e) => { if (e.key === "Escape" && this.closeOverlay) { e.preventDefault(); this.closeOverlay(); } });
+    el.addEventListener("keydown", (e) => { this.pointer = false; if (e.key === "Escape" && this.closeOverlay) { e.preventDefault(); this.closeOverlay(); } });
+    el.addEventListener("pointerdown", () => { this.pointer = true; }, true);
     if (root.ResizeObserver) {
-      let last = 0;
+      let lastW = 0, lastH = 0;
       new ResizeObserver(() => {
-        const w = el.clientWidth;
-        if (w === last) return;
-        last = w;
-        // The home map lays out differently at desktop width.
-        if (!this.track && el.dataset.state === "home" && (w >= 900) !== this.homeWide) { this.home(); return; }
+        const w = el.clientWidth, hh = el.clientHeight;
+        if (w === lastW && hh === lastH) return;
+        const widthChanged = w !== lastW;
+        lastW = w; lastH = hh;
+        // The home map is drawn to fit its width.
+        if (!this.track && el.dataset.state === "home" && widthChanged && w !== this.homeW) { this.home(); return; }
         if (!this.track) return;
-        if (this.busy) this.relayout = true; // after the move finishes
+        if (this.phase !== "idle") this.relayout = true; // after the move finishes
         else this.layoutBoard(false);
       }).observe(el);
     }
@@ -215,6 +227,26 @@
     }
   };
 
+  // ---- sound and touch: browser-made, sound off until the player turns it on -------
+
+  App.prototype.tone = function (freq, ms, gain, type, slide) {
+    if (!this.st.get("sound", false)) return;
+    try {
+      this.audio = this.audio || new (root.AudioContext || root.webkitAudioContext)();
+      if (this.audio.state === "suspended") this.audio.resume();
+      const o = this.audio.createOscillator(), g = this.audio.createGain(), t = this.audio.currentTime;
+      o.type = type || "triangle";
+      o.frequency.setValueAtTime(freq, t);
+      if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + ms / 1000);
+      g.gain.setValueAtTime(gain, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + ms / 1000);
+      o.connect(g); g.connect(this.audio.destination);
+      o.start(t); o.stop(t + ms / 1000 + 0.02);
+    } catch (e) { /* no sound here */ }
+  };
+  function buzz(p) { if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) { /* not allowed yet */ } } }
+  App.prototype.tick = function () { buzz(7); this.tone(1250, 30, 0.035, "square"); };
+
   // ---- home ----------------------------------------------------------------
 
   App.prototype.dailyDeck = function (day) {
@@ -229,48 +261,37 @@
     return gap <= 1 ? d.n : 0;
   };
 
-  App.prototype.themeSwitch = function () {
-    const set = (t) => {
-      this.el.dataset.theme = t;
-      this.st.set("theme", t);
-      light.setAttribute("aria-pressed", String(t === "light"));
-      dark.setAttribute("aria-pressed", String(t === "dark"));
-    };
-    const t = this.el.dataset.theme;
-    const light = h("button", { type: "button", "aria-pressed": String(t === "light"), text: "Light", onclick: () => set("light") });
-    const dark = h("button", { type: "button", "aria-pressed": String(t === "dark"), text: "Dark", onclick: () => set("dark") });
-    return h("div", { class: "ru-switch", role: "group", "aria-label": "Colour theme" }, light, dark);
-  };
-
-  // Removes any panel, details card or hints left on top of the screen.
+  // Removes any panel, details card or rules left on top of the screen.
   App.prototype.clearLayers = function () {
     this.closeOverlay = null;
     this.el.querySelectorAll(":scope > .ru-overlay, :scope > .ru-hints").forEach((n) => n.remove());
-    delete this.el.dataset.hints;
   };
 
-  /* Home: a board-game map. Today's puzzle sits at the top with Quick play;
-   * below it the road winds through every category, grouped into regions,
-   * each stop showing your medal at the current difficulty. */
+  /* Home: today's puzzle, then the difficulty and the map. The map is a board:
+   * a road snakes through every category, region by region. */
   App.prototype.home = function () {
+    const old = this.screen.querySelector(".ru-home");
+    const scrollTop = old ? old.scrollTop : 0;
     this.clearLayers();
+    this.stopLoop();
     this.track = null;
     this.g = null;
     const el = this.el;
     el.dataset.state = "home";
-    delete el.dataset.hints;
-    this.homeWide = el.clientWidth >= 900;
+    delete el.dataset.focus;
+    this.homeW = el.clientWidth;
+    const wide = this.homeW >= 900;
     const top = h("header", { class: "ru-top" },
       h("h1", { class: "ru-brand" }, h("span", { class: "ru-brand-mark" }, bars()), this.o.title),
-      h("div", { class: "ru-top-right" }, this.levelButton(), this.themeButton()));
-    const quick = h("button", { class: "ru-btn ru-quick", type: "button", "data-act": "quick", onclick: () => this.quickPlay() },
-      icon("M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.5 8.5h.01M15.5 15.5h.01M12 12h.01M15.5 8.5h.01M8.5 15.5h.01", 22, "currentColor", 2.6),
-      h("span", null, h("b", { text: "Quick play" }), h("small", { text: "A random category at " + LEVEL_NAMES[this.level()] })));
-    this.screen.replaceChildren(h("div", { class: "ru-home" },
+      h("div", { class: "ru-top-right" }, this.soundButton(), this.themeButton()));
+    const daily = this.o.daily ? this.dailyCard() : null;
+    const home = h("div", { class: "ru-home" },
       h("div", { class: "ru-home-in" }, top,
-        h("div", { class: "ru-main" },
-          h("div", { class: "ru-side" }, this.o.daily ? this.dailyCard() : null, quick),
-          this.mapView()))));
+        wide
+          ? h("div", { class: "ru-main" }, h("div", { class: "ru-side" }, daily, this.picker(true)), this.mapView())
+          : h("div", { class: "ru-main" }, daily, this.picker(false), this.mapView())));
+    this.screen.replaceChildren(home);
+    home.scrollTop = scrollTop;
   };
 
   App.prototype.level = function () {
@@ -296,12 +317,12 @@
         : "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z", 20, "currentColor", 2.4));
   };
 
-  // Difficulty: a small button at the top that opens a menu of the three levels.
-  App.prototype.levelButton = function () {
-    const now = this.level();
-    return h("button", { class: "ru-btn ru-level-btn", type: "button", "data-act": "level", "data-level": now, "aria-haspopup": "true", "aria-expanded": "false",
-      "aria-label": "Difficulty: " + LEVEL_NAMES[now], onclick: (e) => this.levelMenu(e.currentTarget) },
-      levelBars(now), h("span", { text: LEVEL_NAMES[now] }), icon("M6 9l6 6 6-6", 12, "currentColor", 3.5));
+  App.prototype.soundButton = function () {
+    const on = !!this.st.get("sound", false);
+    return h("button", { class: "ru-btn ru-btn-icon", type: "button", "data-act": "sound", "aria-pressed": String(on),
+      "aria-label": on ? "Turn sound off" : "Turn sound on", title: on ? "Sound on" : "Sound off",
+      onclick: () => { this.st.set("sound", !on); if (!on) this.tone(660, 90, 0.05); this.home(); const b = this.el.querySelector("[data-act=sound]"); if (b) b.focus({ preventScroll: true }); } },
+      icon(on ? "M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" : "M4 9v6h4l5 4V5L8 9zM17 9.5l5 5M22 9.5l-5 5", 20, "currentColor", 2.4));
   };
 
   // One, two or three rising bars: how hard a level is, at a glance.
@@ -310,32 +331,25 @@
     return h("span", { class: "ru-bars", "aria-hidden": "true" }, [1, 2, 3].map((i) => h("span", { "data-on": String(i <= n) })));
   }
 
-  App.prototype.levelMenu = function (btn) {
-    const old = this.el.querySelector(".ru-level-menu");
-    if (old) { old.remove(); btn.setAttribute("aria-expanded", "false"); return; }
-    const now = this.level();
-    const close = () => { menu.remove(); document.removeEventListener("pointerdown", outside, true); btn.setAttribute("aria-expanded", "false"); };
-    const outside = (e) => { if (!menu.contains(e.target) && e.target !== btn && !btn.contains(e.target)) close(); };
-    const pick = (l) => { this.st.set("level", l); close(); this.home(); const b = this.el.querySelector("[data-act=level]"); if (b) b.focus({ preventScroll: true }); };
-    const keys = Object.keys(E.LEVELS);
-    const menu = h("div", { class: "ru-level-menu", role: "radiogroup", "aria-label": "Difficulty",
-      onkeydown: (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); btn.focus(); } } },
-      h("div", { class: "ru-levels" }, keys.map((l, i) => h("button", {
+  /* Difficulty, as three plain buttons beside the categories it changes. Quick
+   * play sits with them: it plays at the level chosen here. */
+  App.prototype.picker = function (wide) {
+    const now = this.level(), keys = Object.keys(E.LEVELS);
+    const medals = this.decks.filter((d) => this.deckBest(now, d.id) >= MEDALS[MEDALS.length - 1][0]).length;
+    const pick = (l) => { this.st.set("level", l); this.home(); const b = this.el.querySelector('.ru-level[data-level="' + l + '"]'); if (b) b.focus({ preventScroll: true }); };
+    const quick = h("button", { class: "ru-btn ru-quick", type: "button", "data-act": "quick", "aria-label": "Quick play: a random category at " + LEVEL_NAMES[now], onclick: () => this.quickPlay() },
+      icon("M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.5 8.5h.01M15.5 15.5h.01M12 12h.01M15.5 8.5h.01M8.5 15.5h.01", 17, "currentColor", 2.6), "Quick play");
+    return h("div", { class: "ru-picker" },
+      h("div", { class: "ru-sec" },
+        h("div", null, h("h2", { class: "ru-h", text: wide ? "Difficulty" : "Pick a category" }), medals ? h("small", { text: medals + " of " + plural(this.decks.length, "medal", "medals") }) : null),
+        quick),
+      h("div", { class: "ru-levels", role: "radiogroup", "aria-label": "Difficulty" }, keys.map((l, i) => h("button", {
         class: "ru-level", type: "button", role: "radio", "aria-checked": String(l === now), "data-level": l, onclick: () => pick(l),
         onkeydown: (e) => {
-          if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); menu.querySelectorAll(".ru-level")[(i + 1) % keys.length].focus(); }
-          if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); menu.querySelectorAll(".ru-level")[(i + keys.length - 1) % keys.length].focus(); }
-        }
-      },
-        levelBars(l),
-        h("span", { class: "ru-level-name", text: LEVEL_NAMES[l] }),
-        h("span", { class: "ru-level-text", text: LEVEL_TEXT[l] })))),
-      this.o.daily ? h("p", { class: "ru-levels-note", text: "The daily puzzle is always Medium, so everyone plays the same game." }) : null);
-    btn.closest(".ru-top-right").append(menu);
-    btn.setAttribute("aria-expanded", "true");
-    setTimeout(() => document.addEventListener("pointerdown", outside, true), 0);
-    const cur = menu.querySelector('[aria-checked="true"]');
-    if (cur) cur.focus({ preventScroll: true });
+          if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); pick(keys[(i + 1) % keys.length]); }
+          if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); pick(keys[(i + keys.length - 1) % keys.length]); }
+        } }, levelBars(l), h("span", { text: LEVEL_NAMES[l] })))),
+      h("p", { class: "ru-level-note", text: LEVEL_TEXT[now] }));
   };
 
   App.prototype.quickPlay = function () {
@@ -343,148 +357,115 @@
     this.start(list[Math.floor(Math.random() * list.length)], false);
   };
 
+  /* Today's puzzle. It says what the game is, in one line, for anyone who has
+   * never seen it; once played it shrinks to the result and when the next one comes. */
   App.prototype.dailyCard = function () {
     const day = E.utcDay();
     const deck = this.dailyDeck(day);
     const no = E.dayNumber(day, this.o.epoch);
     const result = this.st.get("daily:" + day, null);
     const days = this.daysInRow();
-    // The last seven days, ending today: played, missed, or today still to play.
-    const letters = ["S", "M", "T", "W", "T", "F", "S"];
-    const week = h("div", { class: "ru-week", role: "img" });
-    let played = 0;
-    for (let i = 6; i >= 0; i--) {
-      const d = new Date(Date.now() - i * 86400000), key = E.utcDay(d);
-      const did = !!this.st.get("daily:" + key, null);
-      if (did) played++;
-      week.appendChild(h("span", { class: "ru-day", "data-did": String(did), "data-today": String(i === 0) },
-        did ? icon(TICK, 12, "#1B1530", 4) : h("span", { text: letters[d.getUTCDay()] })));
-    }
-    week.setAttribute("aria-label", "Daily puzzles this week: " + played + " of 7");
-    const streak = days ? h("div", { class: "ru-days" }, h("b", { text: String(days) }), h("span", { text: days === 1 ? "day in a row" : "days in a row" })) : null;
+    const inRow = days >= 2 ? " " + days + " days in a row." : "";
     if (result) {
-      return h("section", { class: "ru-daily", "aria-label": "Daily puzzle" },
-        h("div", { class: "ru-daily-art" }, dailyArt()),
-        h("span", { class: "ru-chip", text: "Daily puzzle · No. " + no }),
-        h("h2", { text: result.score + " of " + result.length }),
-        h("p", { text: "Today's " + deck.name + " puzzle is done. A new one in " + hoursLeft(E.msToNextDay()) + "." }),
-        marks(result.marks),
-        h("div", { class: "ru-daily-row" },
-          h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Share result", onclick: (e) => this.share(this.dailyText(no, deck, result), e.currentTarget) }),
-          streak),
-        week);
+      return h("section", { class: "ru-daily ru-daily-done", "aria-label": "Daily puzzle" },
+        h("div", null, h("h2", { text: result.score + " of " + result.length }), marks(result.marks)),
+        h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Share", onclick: (e) => this.share(this.dailyShare(no, deck, result), e.currentTarget) }),
+        h("p", null, "Today's " + deck.name + " is done. ", h("b", { text: "New puzzle in " + hoursLeft(E.msToNextDay()) + "." }), inRow));
     }
+    const moves = this.st.get("dailyMoves:" + day, []);
+    const going = Array.isArray(moves) && moves.length > 0;
+    const top = (deck.top || "Highest").toLowerCase();
     return h("section", { class: "ru-daily", "aria-label": "Daily puzzle" },
-      h("div", { class: "ru-daily-art" }, dailyArt()),
-      h("span", { class: "ru-chip", text: "Daily puzzle · No. " + no }),
+      h("span", { class: "ru-chip", text: "Today's puzzle · No. " + no }),
+      dailyDemo(deck),
       h("h2", { text: deck.name }),
-      h("p", { text: plural(this.o.dailyLength, "tile", "tiles") + ". Same for everyone today." }),
-      h("div", { class: "ru-daily-row" },
-        h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Play", "data-play": "daily", onclick: () => this.start(deck, true) }),
-        streak),
-      week);
+      h("p", { text: going ? moves.length + " of " + this.o.dailyLength + " placed. Pick up where you left off." : "Put " + this.o.dailyLength + " in order, " + top + " at the top." + inRow }),
+      h("button", { class: "ru-btn ru-btn-primary", type: "button", text: going ? "Continue" : "Play", "data-play": "daily", onclick: () => this.start(deck, true) }));
   };
 
-  // A small drawing for the daily card: three tiles climbing a road.
-  function dailyArt() {
-    const g = s("svg", { viewBox: "0 0 120 100", fill: "none", "aria-hidden": "true" });
-    const add = (tag, a) => g.appendChild(s(tag, a));
-    add("path", { d: "M14 100C14 74 60 80 60 56C60 32 104 38 104 10", stroke: "#1B1530", "stroke-width": 11, "stroke-linecap": "round" });
-    add("path", { d: "M14 100C14 74 60 80 60 56C60 32 104 38 104 10", stroke: "#FFFFFF", "stroke-width": 2, "stroke-dasharray": "5 6", "stroke-linecap": "round" });
-    [[2, 70, "#FFFFFF"], [40, 44, "#3DDC97"], [78, 14, "#FF7A6B"]].forEach(([x, y, f]) =>
-      add("rect", { x: x, y: y, width: 40, height: 22, rx: 7, fill: f, stroke: "#1B1530", "stroke-width": 3 }));
-    add("path", { d: "M104 10V-2", stroke: "#1B1530", "stroke-width": 3 });
-    return g;
+  // The game in three small tiles: one drops between two others and turns green.
+  function dailyDemo(deck) {
+    const v = deck.cards.map((c) => c.value).sort((a, b) => a - b), n = v.length;
+    const say = (q) => E.format(v[Math.floor(q * (n - 1))], deck.format);
+    return h("div", { class: "ru-demo", "aria-hidden": "true" },
+      h("i", { class: "a", text: say(0.85) }), h("i", { class: "c", text: say(0.2) }), h("i", { class: "b", text: say(0.5) }));
   }
 
   const GROUP_ORDER = ["Money", "Big and small", "Nature and science", "Pop culture", "World", "Food and time"];
   const MEDALS = [[15, "gold", "Gold"], [10, "silver", "Silver"], [5, "bronze", "Bronze"]];
-  const STOP_COLORS = ["paper", "mint", "coral", "sun", "lilac"];
 
-  /* The map: regions in order, each a banner on the road and its stops. Stops
-   * zigzag across the width; the road joins them; scenery fills the other side. */
+  // A road through every row: straight along the row, turning in the margins,
+  // so it never crosses a name. It ends at the last stop.
+  function snake(rowYs, W, gut, r, endX) {
+    const L = gut, R = W - gut;
+    let side = L, d = "M" + L + " -4";
+    rowYs.forEach((y, i) => {
+      const other = side === L ? R : L, dir = other > side ? 1 : -1, last = i === rowYs.length - 1;
+      d += "V" + (y - r) + "Q" + side + " " + y + " " + (side + dir * r) + " " + y;
+      if (last) d += "H" + (dir > 0 ? endX.max : endX.min);
+      else { d += "H" + (other - dir * r) + "Q" + other + " " + y + " " + other + " " + (y + r); side = other; }
+    });
+    return d;
+  }
+
+  /* The map: each region is a coloured patch of the board. A phone gets a label
+   * above up to four stops a row; a wider screen gets one row per region, with
+   * the label at its start, so everything fits on one screen. */
   App.prototype.mapView = function () {
     const level = this.level();
     const last = this.st.get("last", null);
     const order = (this.o.groupOrder || GROUP_ORDER).slice();
     this.decks.forEach((d) => { const g = d.group || "More"; if (order.indexOf(g) < 0) order.push(g); });
     const groups = order.map((g) => ({ name: g, decks: this.decks.filter((d) => (d.group || "More") === g) })).filter((g) => g.decks.length);
-    const wide = this.homeWide;
-    const xs = wide ? [22, 50, 78, 50] : [27, 73];
-    const STOP = 112, BANNER = 64;
-    const items = [];
-    let y = 40, k = 0;
-    const pts = [{ x: 50, y: 0 }];
-    groups.forEach((g) => {
-      items.push({ banner: g.name, y: y });
-      pts.push({ x: 50, y: y + 16 });
-      y += BANNER;
-      g.decks.forEach((d) => {
-        const x = xs[k % xs.length];
-        items.push({ deck: d, x: x, y: y, i: k });
-        pts.push({ x: x, y: y + 34 });
-        y += STOP; k++;
+    const cw = this.el.clientWidth, wide = cw >= 900;
+    const W = wide ? Math.min(cw - 48, 1160) - 366 : cw - 16;
+    const bands = W >= 640;
+    const perRow = bands ? 99 : W >= 460 ? 6 : 4;
+    const rowH = bands ? 84 : 96, topPad = bands ? 0 : 40, botPad = bands ? 0 : 8, gap = bands ? 4 : 10;
+    const map = h("section", { class: "ru-map" + (bands ? " bands" : ""), "aria-label": "Categories" });
+    const rowYs = [];
+    let y = 0, endX = { min: 0, max: 0 };
+    groups.forEach((g, gi) => {
+      const rows = [], list = g.decks;
+      if (list.length <= perRow) rows.push(list);
+      else { const count = Math.ceil(list.length / perRow), size = Math.ceil(list.length / count); for (let i = 0; i < list.length; i += size) rows.push(list.slice(i, i + size)); }
+      const ph = topPad + rows.length * rowH + botPad;
+      const patch = h("div", { class: "ru-patch", style: "top:" + y + "px;height:" + ph + "px;background:var(--ru-r" + (gi % 6 + 1) + ")" },
+        h("h2", { class: "ru-region", text: g.name }));
+      rows.forEach((row, r) => {
+        const ry = topPad + r * rowH + (bands ? 3 : 0);
+        rowYs.push(y + ry + (bands ? 25 : 28));
+        const x0 = bands ? 190 : 20, span = W - x0 - (bands ? 30 : 20);
+        row.forEach((dk, i) => {
+          const x = x0 + ((i + 0.5) / row.length) * span;
+          endX = { min: x, max: x };
+          patch.appendChild(this.stopFor(dk, level, last, x, ry));
+        });
+        const xs = row.map((_, i) => x0 + ((i + 0.5) / row.length) * span);
+        endX = { min: Math.min.apply(null, xs), max: Math.max.apply(null, xs) };
       });
+      map.appendChild(patch);
+      y += ph + gap;
     });
-    const H = y + 70;
-    pts.push({ x: 50, y: H });
-    let d = "M" + pts[0].x + " " + pts[0].y;
-    for (let i = 1; i < pts.length; i++) {
-      const p = pts[i - 1], q = pts[i], m = (p.y + q.y) / 2;
-      d += " C" + p.x + " " + m + " " + q.x + " " + m + " " + q.x + " " + q.y;
-    }
-    const map = h("section", { class: "ru-map", "aria-label": "Categories", style: "height:" + H + "px" });
-    map.appendChild(s("svg", { class: "ru-map-road", viewBox: "0 0 100 " + H, preserveAspectRatio: "none", width: "100%", height: H, "aria-hidden": "true" },
-      s("path", { class: "r", d: d, "vector-effect": "non-scaling-stroke" }), s("path", { class: "d", d: d, "vector-effect": "non-scaling-stroke" })));
-    map.appendChild(s("svg", { class: "ru-map-hills", viewBox: "0 0 100 70", preserveAspectRatio: "none", "aria-hidden": "true" },
-      s("path", { class: "hill1", d: "M-5 30C15 2 30 6 50 24C68 0 86 4 105 26V75H-5z", "vector-effect": "non-scaling-stroke" }),
-      s("path", { class: "hill2", d: "M-5 52C20 30 38 34 58 50C74 34 90 36 105 50V75H-5z", "vector-effect": "non-scaling-stroke" })));
-    // Scenery beside each stop, on the side away from it.
-    items.forEach((it) => {
-      if (!it.deck) return;
-      const kind = E.hash(it.deck.id + ":map") % 6;
-      if (kind > 3) return;
-      const sx = it.x < 50 ? 88 - (E.hash(it.deck.id) % 8) : 10 + (E.hash(it.deck.id) % 8);
-      map.appendChild(h("span", { class: "ru-map-deco", "aria-hidden": "true", style: "left:" + sx + "%;top:" + (it.y + 6) + "px" }, decoArt(kind)));
-    });
-    [[14, 2, 1], [86, 0, 0.8]].forEach(([x, top, k2]) => map.appendChild(h("span", { class: "ru-map-deco", "aria-hidden": "true", style: "left:" + x + "%;top:" + top + "px;transform:translateX(-50%) scale(" + k2 + ")" }, decoArt(9))));
-    items.forEach((it) => {
-      if (it.banner) {
-        map.appendChild(h("h2", { class: "ru-region", style: "top:" + it.y + "px", text: it.banner }));
-        return;
-      }
-      const dk = it.deck, best = this.deckBest(level, dk.id);
-      const medal = MEDALS.find(([n]) => best >= n);
-      const isLast = last && last.deck === dk.id;
-      const color = STOP_COLORS[it.i % STOP_COLORS.length];
-      map.appendChild(h("button", { class: "ru-stop", type: "button", "data-deck": dk.id, style: "left:" + it.x + "%;top:" + it.y + "px",
-        "aria-label": dk.name + (best ? ", best streak " + best + (medal ? ", " + medal[2].toLowerCase() + " medal" : "") : "") + (isLast ? ", last played" : ""),
-        onclick: () => this.start(dk, false) },
-        isLast ? h("span", { class: "ru-pin", text: "Last played" }) : null,
-        h("span", { class: "ru-token", "data-c": color }, icon(ICONS[dk.id] || ICONS.other, 30, "#1B1530", 2.2),
-          medal ? h("span", { class: "ru-medal", "data-m": medal[1], text: String(best) }) : null),
-        h("span", { class: "ru-stop-name", text: dk.name }),
-        best && !medal ? h("span", { class: "ru-stop-best", text: "Best " + best }) : null));
-    });
+    const H = y - gap;
+    map.style.height = H + "px";
+    const d = snake(rowYs, W, bands ? 10 : 9, bands ? 16 : 20, endX);
+    map.prepend(s("svg", { class: "ru-map-road", width: W, height: H, viewBox: "0 0 " + W + " " + H, "aria-hidden": "true" }, s("path", { class: "r", d: d }), s("path", { class: "d", d: d })));
     return h("div", { class: "ru-map-wrap" }, map);
   };
 
-  // Small drawings for the map: tree, bush, pine, flower, cloud.
-  function decoArt(kind) {
-    const g = s("svg", { viewBox: "0 0 60 50", width: 60, height: 50, class: "ru-deco" });
-    const add = (tag, a) => g.appendChild(s(tag, a));
-    if (kind === 0) { add("path", { class: "trunk", d: "M30 48v-18" }); add("circle", { class: "leaf", cx: 30, cy: 22, r: 15 }); add("circle", { class: "leaf2", cx: 19, cy: 30, r: 9 }); }
-    else if (kind === 1) { add("circle", { class: "bush", cx: 22, cy: 36, r: 12 }); add("circle", { class: "bush2", cx: 39, cy: 39, r: 9 }); }
-    else if (kind === 2) { add("path", { class: "trunk", d: "M30 48v-10" }); add("path", { class: "leaf", d: "M16 40l14-26 14 26z" }); add("path", { class: "leaf2", d: "M19 28l11-20 11 20z" }); }
-    else if (kind === 3) { add("path", { class: "trunk", d: "M30 48v-22" }); add("circle", { class: "flower", cx: 30, cy: 20, r: 8 }); add("circle", { class: "flower-mid", cx: 30, cy: 20, r: 3 }); add("path", { class: "leaf2", d: "M30 38c6-8 12-8 14-6c-4 6-9 8-14 6z" }); }
-    else { add("path", { class: "cloud", d: "M10 34a10 10 0 0 1 4-18a13 13 0 0 1 24-6a11 11 0 0 1 20 6a9 9 0 0 1 0 18z" }); }
-    return g;
-  }
-
-  function short(label) {
-    const t = String(label).replace(/\s*\(.*?\)\s*/g, " ").trim();
-    return t.length > 18 ? t.slice(0, 17).trim() + "…" : t;
-  }
+  App.prototype.stopFor = function (dk, level, last, x, y) {
+    const best = this.deckBest(level, dk.id);
+    const medal = MEDALS.find(([n]) => best >= n);
+    const isLast = last && last.deck === dk.id;
+    return h("button", { class: "ru-stop", type: "button", "data-deck": dk.id, style: "left:" + x + "px;top:" + y + "px",
+      "aria-label": dk.name + (best ? ", best streak " + best + (medal ? ", " + medal[2].toLowerCase() + " medal" : "") : "") + (isLast ? ", last played" : ""),
+      onclick: () => this.start(dk, false) },
+      h("span", { class: "ru-token" }, icon(ICONS[dk.id] || ICONS.other, 25, "#1B1530", 2.2),
+        best ? h("span", { class: "ru-medal", "data-m": medal ? medal[1] : "none", text: String(best) }) : null,
+        isLast ? h("span", { class: "ru-pin", text: "Last played" }) : null),
+      h("span", { class: "ru-stop-name", text: dk.name }));
+  };
 
   function marks(list) {
     return h("div", { class: "ru-marks", role: "img", "aria-label": list.filter(Boolean).length + " right, " + list.filter((x) => !x).length + " wrong" },
@@ -495,6 +476,7 @@
 
   App.prototype.start = function (deck, daily) {
     this.clearLayers();
+    this.stopLoop();
     const day = E.utcDay();
     this.deck = deck;
     this.daily = daily ? { day: day, no: E.dayNumber(day, this.o.epoch) } : null;
@@ -503,17 +485,35 @@
     this.g = E.createGame(deck, daily
       ? { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id)), length: this.o.dailyLength, level: "normal" }
       : { rand: Math.random, level: this.lvl, avoid: this.st.get("seen:" + deck.id + ":" + this.lvl, []) });
+    this.misses = [];
+    this.bestAtStart = daily ? 0 : this.deckBest(this.lvl, deck.id);
+    // A daily left midway picks up where it was: same seed, same moves, so it
+    // can't be restarted knowing the answers.
+    if (daily) {
+      const moves = this.st.get("dailyMoves:" + day, []);
+      if (Array.isArray(moves)) moves.forEach((j) => { if (!this.g.over && Number.isInteger(j) && j >= 0 && j <= this.g.line.length) this.applyMove(j, true); });
+    }
     this.rememberSeen();
-    this.busy = false;
-    this.target = null;
-    this.tiles = new Map();
-    this.lastMove = null;
+    this.phase = "idle";
+    this.focus = null;
+    delete this.el.dataset.focus;
+    this.items = new Map();
+    this.gaps = [];
+    this.badge = null;
+    this.holdEl = null;
+    this.hold = null;
+    this.relayout = false;
+    this.wind = 1;
+    this.windT = 1;
+    this.trackH = 0;
+    this.drawnFor = "";
     this.buildGame();
     this.layoutBoard(false);
-    this.scrollTo(null, false);
-    this.renderHand(true);
+    this.board.scrollTop = this.board.scrollHeight;
+    this.renderHand(!this.reduce);
     this.el.dataset.state = "ready";
-    if (!this.st.get("hintsSeen", false)) this.showHints();
+    if (!this.st.get("hintsSeen", false)) this.firstHint();
+    if (this.g.over) this.end();
   };
 
   /* Remembers which tiles of this category and level came up lately (the most
@@ -522,8 +522,29 @@
   App.prototype.rememberSeen = function () {
     if (this.daily || !this.g) return;
     const key = "seen:" + this.deck.id + ":" + this.lvl, used = this.g.used;
-    const seen = this.st.get(key, []).filter((id) => !used.has(id)).concat(Array.from(used));
-    this.st.set(key, seen.slice(-Math.floor(this.g.sorted.length * 0.6)));
+    const old = this.st.get(key, []).filter((id) => !used.has(id));
+    const keep = Math.ceil(this.g.sorted.length * 0.6);
+    this.st.set(key, old.concat(Array.from(used)).slice(-keep));
+  };
+
+  // A move, in the rules and in what is saved. Bests save as they happen, so
+  // leaving a game mid-streak keeps what you earned.
+  App.prototype.applyMove = function (j, quiet) {
+    const g = this.g, lower = g.line[j - 1], upper = g.line[j];
+    const res = E.place(g, j);
+    if (!res.correct) {
+      this.misses.push({ card: res.card, lower: lower && lower.card, upper: upper && upper.card, places: Math.abs(res.finalIndex - j), low: res.finalIndex > j });
+    }
+    if (quiet) return res;
+    if (this.daily) {
+      const key = "dailyMoves:" + this.daily.day, moves = this.st.get(key, []);
+      this.st.set(key, (Array.isArray(moves) ? moves : []).concat([j]));
+    } else {
+      const deck = this.deck.id, lvl = this.lvl;
+      if (g.bestStreak > this.deckBest(lvl, deck)) this.st.set("best:" + lvl + ":" + deck, g.bestStreak);
+      if (g.bestStreak > this.bestFor(lvl)) this.st.set("best:" + lvl, g.bestStreak);
+    }
+    return res;
   };
 
   App.prototype.buildGame = function () {
@@ -531,28 +552,38 @@
     this.hearts = Array.from({ length: this.g.maxLives }, () => h("span", { class: "ru-heart", "data-on": "true" },
       s("svg", { viewBox: "0 0 28 26", "aria-hidden": "true" }, s("path", { class: "gone", d: HEART }), s("path", { class: "full", d: HEART }))));
     this.heartBox = h("div", { class: "ru-hearts", role: "img" }, this.hearts);
-    this.streakEl = h("span", { class: "ru-chip ru-streak" });
+    this.streakEl = h("div", { class: "ru-streak" });
     this.statStreak = h("b");
-    this.statBest = h("b", { text: String(this.daily ? this.bestFor("normal") : this.deckBest(this.lvl, d.id)) });
+    this.statBest = h("b");
+    const best = this.daily ? null : this.bestAtStart;
     const info = h("div", { class: "ru-info" },
-      h("div", { class: "ru-bar" }, this.heartBox, this.streakEl,
-        h("div", { class: "ru-bar-right" },
-          h("button", { class: "ru-btn ru-btn-icon", type: "button", "aria-label": "Show hints", text: "?", style: "background:var(--ru-sun);color:#1B1530", onclick: () => this.showHints() }),
-          h("button", { class: "ru-btn", type: "button", text: "Exit", onclick: () => this.home() }))),
-      h("div", { class: "ru-titlerow" },
-        this.daily ? h("span", { class: "ru-chip", text: "Daily puzzle · No. " + this.daily.no })
-          : this.lvl !== "normal" ? h("span", { class: "ru-chip", text: LEVEL_NAMES[this.lvl] }) : null,
-        h("h2", { text: d.name }),
-        h("span", { text: (d.top || "Highest") + " at the top" })),
+      h("div", { class: "ru-bar" },
+        h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": "Exit", title: "Exit", onclick: () => this.home() }, icon(CROSS, 22, "currentColor", 3)),
+        h("div", { class: "ru-titlebox" },
+          h("h2", { class: "ru-title", text: d.name }),
+          this.daily ? null : h("span", { class: "ru-title-level", role: "img", "aria-label": "Difficulty: " + LEVEL_NAMES[this.lvl], title: LEVEL_NAMES[this.lvl] }, levelBars(this.lvl))),
+        h("button", { class: "ru-plain ru-help", type: "button", "aria-label": "How to play", title: "How to play", text: "?", onclick: () => this.showHints() }),
+        this.heartBox, this.streakEl),
       h("div", { class: "ru-sidestats" },
-        h("div", { class: "ru-stat" }, h("span", { text: "Streak" }), this.statStreak),
-        h("div", { class: "ru-stat" }, h("span", { text: "Best" }), this.statBest)));
-
+        h("div", { class: "ru-stat" }, h("span", { text: this.daily ? "Placed" : "Streak" }), this.statStreak),
+        best === null ? null : h("div", { class: "ru-stat" }, h("span", { text: "Best" }), this.statBest)));
     this.track = h("div", { class: "ru-track" });
-    this.board = h("div", { class: "ru-board", role: "group", "aria-label": d.name + ", " + (d.top || "highest") + " at the top" }, this.track);
+    this.board = h("div", { class: "ru-board", role: "group", "aria-label": d.name + ", " + (d.top || "highest") + " at the top" },
+      h("span", { class: "ru-sign up", text: d.top || "Highest" }), this.track,
+      h("span", { class: "ru-sign down", text: d.bottom || "Lowest" }));
+    this.wrap = h("div", { class: "ru-boardwrap" }, this.board);
     this.tray = h("div", { class: "ru-tray" });
-    this.game = h("div", { class: "ru-game" }, info, this.board, this.tray);
+    this.game = h("div", { class: "ru-game" }, info, this.wrap, this.tray);
     this.screen.replaceChildren(this.game);
+    fitText(info.querySelector(".ru-title"), 15);
+    // The path's fixed pieces: hills and clouds, the road and its finish.
+    this.scenery = s("svg", { class: "ru-scenery", "aria-hidden": "true" });
+    this.roadR = s("path", { class: "r" });
+    this.roadD = s("path", { class: "d" });
+    this.flag = s("g", { class: "ru-flag" });
+    this.road = s("svg", { class: "ru-road", "aria-hidden": "true" }, this.roadR, this.roadD, this.flag);
+    this.track.append(this.scenery, this.road);
+    this.wireTray();
     this.updateStatus();
   };
 
@@ -560,114 +591,106 @@
     const g = this.g;
     this.hearts.forEach((el, i) => { el.dataset.on = String(i < g.lives); });
     this.heartBox.setAttribute("aria-label", plural(g.lives, "life", "lives") + " left");
-    this.streakEl.textContent = "Streak " + g.streak;
-    this.statStreak.textContent = String(g.streak);
-  };
-
-  /* Where everything sits on the path, measured from the bottom of the track.
-   * Points from the bottom: gap 0, tile 0, gap 1, tile 1, ... gap n. A short
-   * line is stretched to fill the board and centred; as tiles arrive the
-   * points close up, down to STEP_MIN, and then the board scrolls. */
-  App.prototype.geometry = function (line) {
-    const W = Math.max(280, this.board.clientWidth || 390);
-    const Hb = Math.max(320, this.board.clientHeight || 600);
-    const tileW = Math.max(134, Math.min(160, Math.floor((W - 76) / 2)));
-    const off = Math.min(W * 0.25, (W - tileW) / 2 - 10);
-    const n = line.length;
-    const step = n ? Math.max(STEP_MIN, Math.min(STEP_MAX, (Hb - PAD_B - PAD_T) / (2 * n))) : STEP_MIN;
-    let H = PAD_B + PAD_T + 2 * n * step, padB = PAD_B;
-    if (H < Hb) { padB += (Hb - H) / 2; H = Hb; }
-    const pts = [];
-    for (let k = 0; k <= 2 * n; k++) {
-      const tile = k % 2 === 1 ? line[(k - 1) / 2] : null;
-      pts.push({ x: tile ? W / 2 + (tile.side === "left" ? -off : off) : W / 2, b: padB + k * step });
+    if (this.daily) {
+      this.streakEl.replaceChildren(h("b", { text: g.placements.length + " of " + this.o.dailyLength }));
+      this.statStreak.textContent = g.placements.length + " of " + this.o.dailyLength;
+    } else {
+      this.streakEl.replaceChildren("Streak ", h("b", { text: String(g.streak) }));
+      this.statStreak.textContent = String(g.streak);
+      this.statBest.textContent = String(Math.max(this.bestAtStart, g.bestStreak));
     }
-    return { W: W, H: H, tileW: tileW, step: step, padB: padB, pts: pts, tile: (i) => pts[2 * i + 1], space: (j) => pts[2 * j] };
   };
 
-  App.prototype.tilePos = function (geo, p) {
-    return { left: p.x - geo.tileW / 2, bottom: p.b - TILE_H / 2 };
+  // ---- the path: where everything wants to be ----------------------------------
+
+  /* Measured from the bottom of the track, points go: space 0, tile 0, space 1,
+   * tile 1, ... space n. A short path stretches to fill the board and is centred;
+   * as tiles arrive it closes up, and then the board scrolls. */
+  App.prototype.baseLayout = function (n) {
+    const Hb = this.Hb;
+    const p = n ? clamp((Hb - PAD_B - PAD_T) / n, P_MIN, P_MAX) : P_MIN;
+    let H = PAD_B + n * p + PAD_T, o = 0;
+    if (H < Hb) { o = (Hb - H) / 2; H = Hb; }
+    const ty = [], gy = [];
+    for (let i = 0; i <= n; i++) { gy.push(o + PAD_B + i * p); if (i < n) ty.push(o + PAD_B + (i + 0.5) * p); }
+    return { p, H, ty, gy };
+  };
+
+  // The whole path fits on the board even with a space opened in it.
+  App.prototype.zipFits = function () {
+    const b = this.base, z = Math.max(0, (ROOM - b.p) / 2);
+    return b.H <= this.Hb && b.gy[0] - z - 34 >= 0 && b.gy[b.gy.length - 1] + z + 34 <= this.Hb;
+  };
+
+  /* The path gathered to fit the screen, opened at space j, in board terms (0 is
+   * the bottom of the board). Tiles beside the space keep their gap; further ones
+   * close up, like a dock, and each still shows its number: tiles on the same side
+   * stay far enough apart to read, and opposite ones can pass each other. */
+  App.prototype.gather = function (j) {
+    const line = this.g.line, n = line.length, Hb = this.Hb;
+    const padB = 30, padT = 34, avail = Hb - padB - padT, near = 74;
+    const yf = padB + 8 + (n ? j / n : 0) * (avail - 16);
+    const ty = new Array(n);
+    const sum = (list) => list.reduce((a, b) => a + b, 0);
+    const run = (ids, room) => {
+      if (ids.length <= 1) return [];
+      const floors = [], want = [];
+      for (let k = 0; k < ids.length - 1; k++) {
+        const fl = line[ids[k]].side === line[ids[k + 1]].side ? 36 : 18;
+        floors.push(fl);
+        want.push(Math.max(fl, 84 - k * 20));
+      }
+      const total = sum(want), least = sum(floors);
+      if (total <= room) return want;
+      if (least >= room) return floors.map((x) => (x * Math.max(0, room)) / least);
+      const k = (room - least) / (total - least);
+      return want.map((w, i) => floors[i] + (w - floors[i]) * k);
+    };
+    const ups = [], dns = [];
+    for (let i = j; i < n; i++) ups.push(i);
+    for (let i = j - 1; i >= 0; i--) dns.push(i);
+    const upGaps = run(ups, Hb - padT - 34 - (yf + near));
+    let y = yf + near;
+    ups.forEach((i, k) => { ty[i] = y; y += upGaps[k] || 0; });
+    const dnGaps = run(dns, yf - near - padB - 34);
+    y = yf - near;
+    dns.forEach((i, k) => { ty[i] = y; y -= dnGaps[k] || 0; });
+    return { ty, yf };
   };
 
   App.prototype.layoutBoard = function (animate) {
     if (!this.track || !this.g) return;
-    const g = this.g, geo = this.geometry(g.line);
-    this.geo = geo;
-    this.track.style.height = geo.H + "px";
-    this.track.querySelectorAll(".ru-road,.ru-scenery,.ru-gap,.ru-sign,.ru-slot").forEach((n) => n.remove());
-
-    // The road: through every point, then on to the flag at the top.
-    const y = (b) => geo.H - b;
-    const top = geo.H - 46;
-    const all = [{ x: geo.W / 2, b: 0 }].concat(geo.pts, [{ x: geo.W / 2, b: top }]);
-    let d = "M" + all[0].x + " " + y(all[0].b);
-    for (let i = 1; i < all.length; i++) {
-      const p = all[i - 1], q = all[i], m = (y(p.b) + y(q.b)) / 2;
-      d += " C" + p.x + " " + m + " " + q.x + " " + m + " " + q.x + " " + y(q.b);
+    const board = this.board;
+    this.W = Math.max(280, board.clientWidth || 390);
+    this.Hb = Math.max(320, board.clientHeight || 600);
+    const W = this.W, band = W >= 360 ? 20 : 13;
+    this.tileW = clamp(Math.floor((W - 24 - band * 2) / 2), 126, 172);
+    this.off = Math.min(W * 0.25, (W - this.tileW) / 2 - 12);
+    const base = this.base = this.baseLayout(this.g.line.length);
+    if (base.H !== this.trackH) {
+      this.track.style.height = base.H + "px";
+      // Everything is placed from the bottom, so growing keeps your view by
+      // moving the scroll with it.
+      if (this.trackH) board.scrollTop += base.H - this.trackH;
+      this.trackH = base.H;
     }
-    const fx = geo.W / 2, fy = y(top);
-    const road = s("svg", { class: "ru-road", width: geo.W, height: geo.H, viewBox: "0 0 " + geo.W + " " + geo.H, "aria-hidden": "true" },
-      s("path", { class: "r", d: d }), s("path", { class: "d", d: d }),
-      // the finish: a podium with a pennant on a pole, and two sparkles
-      s("rect", { class: "podium", x: fx - 22, y: fy - 2, width: 44, height: 16, rx: 4 }),
-      s("path", { class: "pole", d: "M" + fx + " " + (fy - 2) + "V" + (fy - 40) }),
-      s("path", { class: "pennant", d: "M" + fx + " " + (fy - 40) + "h26l-7 8 7 8h-26z" }),
-      s("path", { class: "spark", d: star(fx - 40, fy - 30, 8) }),
-      s("path", { class: "spark2", d: star(fx + 46, fy - 6, 5) }));
-    this.track.prepend(road);
-    this.track.prepend(this.scenery(geo));
-    // Signposts: the top and bottom of this deck's scale.
-    this.track.append(
-      h("span", { class: "ru-sign", style: "left:" + (fx + 34) + "px;top:" + (fy - 44) + "px", text: this.deck.top || "Highest" }),
-      h("span", { class: "ru-sign ru-sign-post", style: "right:14px;bottom:12px", text: this.deck.bottom || "Lowest" }));
-
-    // Tiles: reuse each tile's element so moves can glide.
-    const keep = new Set();
-    g.line.forEach((entry, i) => {
-      keep.add(entry.card.id);
-      let el = this.tiles.get(entry.card.id);
-      if (!el) { el = this.makeTile(entry); this.tiles.set(entry.card.id, el); this.track.append(el); }
-      el.style.transition = animate ? "" : "none";
-      const p = this.tilePos(geo, geo.tile(i));
-      el.style.width = geo.tileW + "px";
-      el.style.left = p.left + "px";
-      el.style.bottom = p.bottom + "px";
-      el.style.transform = "";
-      el.dataset.index = String(i);
-      fitText(el.querySelector(".v"), MIN_VALUE_PX);
-      if (!animate) { void el.offsetWidth; el.style.transition = ""; }
-    });
-    for (const [id, el] of this.tiles) if (!keep.has(id)) { el.remove(); this.tiles.delete(id); }
-    if (this.badge) this.positionBadge();
-
-    // The gaps: a wide bar between every pair of tiles and one at each end,
-    // saying what is either side, so one tap anywhere on it places the tile.
-    if (!g.over) for (let j = 0; j <= g.line.length; j++) {
-      const p = geo.space(j);
-      this.track.append(h("button", {
-        class: "ru-gap", type: "button", "data-space": String(j),
-        style: "bottom:" + (p.b - GAP_H / 2) + "px",
-        "aria-label": this.spaceName(j),
-        onclick: () => this.place(j, null)
-      }, h("span", { class: "pill" }, h("span", { class: "plus", "aria-hidden": "true", text: "+" }), h("span", { class: "t", text: this.gapText(j) }))));
-      fitText(this.track.lastChild.querySelector(".t"), MIN_GAP_PX);
-    }
-    if (this.target !== null) this.showTarget(this.target);
+    this.drawScenery();
+    this.syncLine();
+    this.targets();
+    if (!animate || this.reduce) this.snap();
+    this.render();
+    this.kick();
   };
 
-  function star(cx, cy, r) {
-    const q = r * 0.32;
-    return "M" + cx + " " + (cy - r) + "L" + (cx + q) + " " + (cy - q) + "L" + (cx + r) + " " + cy + "L" + (cx + q) + " " + (cy + q) +
-      "L" + cx + " " + (cy + r) + "L" + (cx - q) + " " + (cy + q) + "L" + (cx - r) + " " + cy + "L" + (cx - q) + " " + (cy - q) + "Z";
-  }
-
-  /* The scenery: hills along the bottom, clouds at the top, and a tree, bush,
-   * pine or flower beside most tiles, on the side away from the tile, so
-   * nothing ever sits on a tile or a gap. Chosen from the tile's id, so a tile
-   * keeps the same neighbour for the whole game. */
-  App.prototype.scenery = function (geo) {
-    const W = geo.W, H = geo.H, y = (b) => H - b;
-    const g = s("svg", { class: "ru-scenery", width: W, height: H, viewBox: "0 0 " + W + " " + H, "aria-hidden": "true" });
+  // Hills along the bottom, two clouds at the top, the flag at the finish.
+  App.prototype.drawScenery = function () {
+    const W = this.W, H = this.trackH, key = W + "x" + H;
+    if (this.drawnFor === key) return;
+    this.drawnFor = key;
+    const g = this.scenery;
+    g.setAttribute("width", W); g.setAttribute("height", H); g.setAttribute("viewBox", "0 0 " + W + " " + H);
+    this.road.setAttribute("width", W); this.road.setAttribute("height", H); this.road.setAttribute("viewBox", "0 0 " + W + " " + H);
+    g.replaceChildren();
     const add = (tag, attrs) => g.appendChild(s(tag, attrs));
     add("path", { class: "hill1", d: "M-20 " + (H - 30) + "C" + W * 0.15 + " " + (H - 78) + " " + W * 0.34 + " " + (H - 70) + " " + W * 0.5 + " " + (H - 44) +
       "C" + W * 0.68 + " " + (H - 80) + " " + W * 0.86 + " " + (H - 74) + " " + (W + 20) + " " + (H - 38) + "V" + (H + 4) + "H-20Z" });
@@ -675,22 +698,71 @@
       "C" + W * 0.76 + " " + (H - 40) + " " + W * 0.9 + " " + (H - 38) + " " + (W + 20) + " " + (H - 16) + "V" + (H + 4) + "H-20Z" });
     const cloud = (cx, cy, k) => add("path", { class: "cloud", d:
       "M" + (cx - 24 * k) + " " + (cy + 8 * k) + "a" + 10 * k + " " + 10 * k + " 0 0 1 4-18a" + 13 * k + " " + 13 * k + " 0 0 1 24-6a" + 11 * k + " " + 11 * k + " 0 0 1 20 6a" + 9 * k + " " + 9 * k + " 0 0 1 0 18z" });
-    cloud(W * 0.16, 42, 1);
-    cloud(W * 0.84, 62, 0.8);
-    this.g.line.forEach((e, i) => {
-      const kind = E.hash(e.card.id + ":scene") % 7;
-      if (kind > 4) return;
-      const p = geo.tile(i), cy = y(p.b), jig = E.hash(e.card.id) % 18;
-      const cx = e.side === "left" ? W - 30 - jig : 30 + jig;
-      if (kind === 0) { add("path", { class: "trunk", d: "M" + cx + " " + (cy + 20) + "v-18" }); add("circle", { class: "leaf", cx: cx, cy: cy - 6, r: 15 }); add("circle", { class: "leaf2", cx: cx - 11, cy: cy + 2, r: 9 }); }
-      else if (kind === 1) { add("circle", { class: "bush", cx: cx - 8, cy: cy + 6, r: 12 }); add("circle", { class: "bush2", cx: cx + 9, cy: cy + 9, r: 9 }); }
-      else if (kind === 2) { add("path", { class: "trunk", d: "M" + cx + " " + (cy + 20) + "v-12" }); add("path", { class: "leaf", d: "M" + (cx - 14) + " " + (cy + 10) + "l14-26 14 26z" }); add("path", { class: "leaf2", d: "M" + (cx - 11) + " " + (cy - 2) + "l11-20 11 20z" }); }
-      else if (kind === 3) { add("path", { class: "trunk", d: "M" + cx + " " + (cy + 20) + "v-20" }); add("circle", { class: "flower", cx: cx, cy: cy - 6, r: 8 }); add("circle", { class: "flower-mid", cx: cx, cy: cy - 6, r: 3 }); add("path", { class: "leaf2", d: "M" + cx + " " + (cy + 10) + "c6-8 12-8 14-6c-4 6-9 8-14 6z" }); }
-      else { add("path", { class: "rock", d: "M" + (cx - 16) + " " + (cy + 18) + "l6-14 10-6 12 8 4 12z" }); }
+    cloud(W * 0.16, 48, 1);
+    cloud(W * 0.84, 66, 0.8);
+    const fx = W / 2, fy = FLAG_Y, f = this.flag;
+    f.replaceChildren(
+      s("rect", { class: "podium", x: fx - 22, y: fy - 2, width: 44, height: 15, rx: 4 }),
+      s("path", { class: "pole", d: "M" + fx + " " + (fy - 2) + "V" + (fy - 34) }),
+      s("path", { class: "pennant", d: "M" + fx + " " + (fy - 34) + "h24l-6 7 6 7h-24z" }));
+  };
+
+  // Tiles keep their element across moves, so they glide; gaps are rebuilt.
+  App.prototype.syncLine = function () {
+    const g = this.g, line = g.line, keep = new Set();
+    line.forEach((entry, i) => {
+      keep.add(entry.card.id);
+      let it = this.items.get(entry.card.id);
+      if (!it) {
+        const el = this.makeTile(entry);
+        const name = ["tree", "pine", "flower"][E.hash(entry.card.id + ":scene") % 5];
+        let deco = null;
+        if (name) {
+          deco = s("svg", { class: "ru-deco", viewBox: "0 0 46 44", width: 46, height: 44, "aria-hidden": "true" });
+          DECO[name].forEach(([tag, a]) => deco.appendChild(s(tag, a)));
+          this.track.insertBefore(deco, this.road.nextSibling);
+        }
+        this.track.append(el);
+        it = { el, e: entry, deco, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, fresh: true, free: 0, jig: E.hash(entry.card.id) % 10 };
+        this.items.set(entry.card.id, it);
+      }
+      it.e = entry;
+      it.el.dataset.index = String(i);
+      it.el.style.width = this.tileW + "px";
+      fitText(it.el.querySelector(".v"), MIN_VALUE_PX);
     });
-    // The signpost's pole at the bottom right.
-    add("path", { class: "trunk", d: "M" + (W - 50) + " " + (H - 4) + "v-26" });
-    return g;
+    for (const [id, it] of this.items) if (!keep.has(id)) { it.el.remove(); if (it.deco) it.deco.remove(); this.items.delete(id); }
+    this.colourAll();
+    const count = g.over ? 0 : line.length + 1;
+    if (this.gaps.length !== count) {
+      this.gaps.forEach((gp) => gp.el.remove());
+      this.gaps = [];
+      const first = this.track.querySelector(".ru-tile");
+      for (let j = 0; j < count; j++) {
+        const el = h("button", { class: "ru-gap", type: "button", "data-space": String(j), "aria-label": this.spaceName(j), onclick: () => this.tapGap(j) },
+          h("span", { class: "dot", "aria-hidden": "true", text: "+" }));
+        this.track.insertBefore(el, first);
+        this.gaps.push({ el, j });
+      }
+    } else this.gaps.forEach((gp) => gp.el.setAttribute("aria-label", this.spaceName(gp.j)));
+  };
+
+  // Colour means height: the path warms as it climbs. Coral is kept for wrong.
+  App.prototype.colourAll = function () {
+    if (!this.ramp) {
+      const raw = getComputedStyle(this.el).getPropertyValue("--ru-ramp");
+      const list = (raw.match(/#[0-9a-fA-F]{6}/g) || RAMP).map(hex);
+      this.ramp = list.length >= 2 ? list : RAMP.map(hex);
+    }
+    const line = this.g.line, n = line.length, r = this.ramp;
+    line.forEach((entry, i) => {
+      const it = this.items.get(entry.card.id);
+      if (!it) return;
+      if (!entry.correct) { it.el.style.backgroundColor = ""; it.el.dataset.c = "coral"; return; }
+      const t = (n > 1 ? i / (n - 1) : 0.5) * (r.length - 1), k = Math.min(r.length - 2, Math.floor(t)), f = t - k;
+      it.el.dataset.c = "ramp";
+      it.el.style.backgroundColor = "rgb(" + r[k].map((c, q) => Math.round(c + (r[k + 1][q] - c) * f)).join(",") + ")";
+    });
   };
 
   App.prototype.spaceName = function (j) {
@@ -701,313 +773,430 @@
     return "Place between " + line[j - 1].card.label + " and " + line[j].card.label;
   };
 
-  // What a gap says: the numbers either side, as they read on the tiles.
-  App.prototype.gapText = function (j) {
-    const line = this.g.line, f = (e) => E.format(e.card.value, this.deck.format);
-    if (!line.length) return "Place here";
-    if (j === 0) return "Below " + f(line[0]);
-    if (j === line.length) return "Above " + f(line[line.length - 1]);
-    return betweenText(f(line[j - 1]), f(line[j]));
-  };
-
   App.prototype.makeTile = function (entry) {
-    const el = h("button", { class: "ru-tile", type: "button", "data-id": entry.card.id, "data-c": entry.correct ? colorFor(entry.card.id) : "coral" },
+    const el = h("button", { class: "ru-tile", type: "button", "data-id": entry.card.id, "data-c": entry.correct ? "ramp" : "coral" },
       h("span", { class: "v", text: E.format(entry.card.value, this.deck.format) }),
-      h("span", { class: "l", text: entry.card.label }),
-      h("span", { class: "ru-pic", "aria-hidden": "true" }, icon(ICONS[this.deck.id] || ICONS.other, 13, "#1B1530", 2.8)));
+      h("span", { class: "l", text: entry.card.label }));
     el.setAttribute("aria-label", entry.card.label + ", " + E.format(entry.card.value, this.deck.format) + (entry.correct ? "" : ", placed wrong") + ". Show details");
-    el.addEventListener("click", () => { if (!this.busy && !this.dragging) this.showDetail(entry); });
+    el.addEventListener("click", () => { if (this.phase === "idle" || this.g.over) this.showDetail(entry); });
     return el;
   };
 
-  // The hand: the face-down tile waiting at the bottom.
+  /* Where every tile wants to be right now, depending on what's happening:
+   * at rest; with a space opened for the tile in your hand; or, on a drag when
+   * the path is too long for the board, gathered so the whole path is on screen. */
+  App.prototype.targets = function () {
+    const g = this.g, line = g.line, n = line.length, base = this.base;
+    const choosing = this.phase === "drag" || this.phase === "keys";
+    const j = this.focus;
+    let ty = base.ty, focusY = null, gathered = false;
+    if (choosing) {
+      if (this.phase === "drag" && !this.zipFits()) {
+        const f = this.gather(j === null ? 0 : j);
+        // from board terms to the track's: the board's bottom sits this far up it
+        const bb = this.trackH - this.Hb - this.board.scrollTop;
+        ty = f.ty.map((y) => y + bb);
+        gathered = true;
+        if (j !== null) focusY = f.yf + bb;
+      } else if (j !== null) {
+        const z = Math.max(0, (ROOM - base.p) / 2);
+        ty = base.ty.map((y, i) => y + (i >= j ? z : -z));
+        focusY = base.gy[j];
+      }
+    }
+    this.gathered = gathered;
+    this.windT = gathered ? 0 : 1;
+    const cx = this.W / 2;
+    line.forEach((entry, i) => {
+      const it = this.items.get(entry.card.id);
+      if (!it) return;
+      it.tx = cx + (entry.side === "left" ? -this.off : this.off);
+      it.ty = ty[i];
+      if (it.fresh) { it.x = it.tx; it.y = it.ty; it.fresh = false; }
+      const near = choosing && j !== null && (i === j || i === j - 1);
+      it.el.classList.toggle("near", near);
+      it.el.classList.toggle("far", choosing && !near);
+      it.el.style.zIndex = near ? 28 : gathered ? 2 + Math.min(20, n - i) : "";
+    });
+    this.gaps.forEach((gp) => gp.el.classList.toggle("here", choosing && gp.j === j));
+    this.board.toggleAttribute("data-drag", choosing);
+    if (this.hold && this.phase !== "busy") {
+      if (focusY !== null) { this.hold.tx = this.bx + cx; this.hold.rungY = focusY; this.hold.onRung = true; }
+      else { this.hold.onRung = false; this.hold.rungY = null; }
+    }
+  };
+
+  App.prototype.snap = function () {
+    for (const it of this.items.values()) { it.x = it.tx; it.y = it.ty; it.vx = it.vy = 0; }
+    this.wind = this.windT;
+    if (this.hold) {
+      if (this.hold.rungY !== null && this.hold.rungY !== undefined) this.hold.ty = this.gameY(this.hold.rungY);
+      this.hold.x = this.hold.tx; this.hold.y = this.hold.ty; this.hold.vx = this.hold.vy = 0;
+    }
+  };
+
+  // From a height on the track to a position in the game box.
+  App.prototype.gameY = function (y) { return this.by + this.trackH - y - this.board.scrollTop; };
+
+  // ---- the loop: one small spring for everything that moves ------------------------
+
+  App.prototype.stopLoop = function () { if (this.raf) cancelAnimationFrame(this.raf); this.raf = 0; };
+  App.prototype.kick = function () {
+    if (this.raf) return;
+    let last = 0;
+    const go = (now) => {
+      this.raf = 0;
+      if (!this.track || !this.g) return;
+      const dt = last ? Math.min(0.032, (now - last) / 1000) : 0.016;
+      last = now;
+      const moving = this.step(dt);
+      if (moving || this.phase === "drag" || this.phase === "keys") this.raf = requestAnimationFrame(go);
+    };
+    this.raf = requestAnimationFrame(go);
+  };
+
+  App.prototype.step = function (dt) {
+    let moving = false;
+    for (const it of this.items.values()) {
+      const k = it.free || 420, c = it.free ? 2 * Math.sqrt(it.free) * 0.9 : 34;
+      if (this.reduce) { it.x = it.tx; it.y = it.ty; it.vx = it.vy = 0; continue; }
+      [it.y, it.vy] = spring(it.y, it.vy, it.ty, k, c, dt);
+      [it.x, it.vx] = spring(it.x, it.vx, it.tx, k, c, dt);
+      if (Math.abs(it.y - it.ty) > 0.2 || Math.abs(it.x - it.tx) > 0.2 || Math.abs(it.vy) > 2 || Math.abs(it.vx) > 2) moving = true;
+      else { it.x = it.tx; it.y = it.ty; it.vx = it.vy = 0; }
+    }
+    if (Math.abs(this.wind - this.windT) > 0.004) { this.wind += (this.windT - this.wind) * Math.min(1, dt * 12); moving = true; } else this.wind = this.windT;
+    const p = this.hold;
+    if (p) {
+      if (p.onRung && p.rungY !== null && p.rungY !== undefined) p.ty = this.gameY(p.rungY);
+      const k = p.onRung ? 900 : 1400, c = p.onRung ? 52 : 70;
+      if (this.reduce) { p.x = p.tx; p.y = p.ty; p.vx = p.vy = 0; }
+      else {
+        [p.y, p.vy] = spring(p.y, p.vy, p.ty, k, c, dt);
+        [p.x, p.vx] = spring(p.x, p.vx, p.tx, k, c, dt);
+        if (Math.abs(p.y - p.ty) > 0.2 || Math.abs(p.x - p.tx) > 0.2) moving = true;
+      }
+    }
+    this.render();
+    return moving;
+  };
+
+  App.prototype.render = function () {
+    const tw = this.tileW, W = this.W;
+    for (const it of this.items.values()) {
+      // Whole pixels: a tile resting on a half pixel looks soft on an ordinary monitor.
+      it.el.style.transform = "translate3d(" + Math.round(it.x - tw / 2) + "px," + Math.round(-(it.y - TILE_H / 2)) + "px,0)";
+      if (it.deco) {
+        const cx = it.e.side === "left" ? W - 36 - it.jig : 36 + it.jig;
+        it.deco.style.transform = "translate3d(" + (cx - 23) + "px," + Math.round(-(it.y - 24)) + "px,0)";
+      }
+    }
+    const line = this.g.line, n = line.length, p = this.base.p;
+    const yOf = (i) => { const it = this.items.get(line[i].card.id); return it ? it.y : 0; };
+    const gapAt = (j) => (!n ? this.base.gy[0] : j === 0 ? yOf(0) - p / 2 : j === n ? yOf(n - 1) + p / 2 : (yOf(j - 1) + yOf(j)) / 2);
+    this.gaps.forEach((gp) => { gp.el.style.transform = "translate3d(0," + Math.round(-(gapAt(gp.j) - GAP_H / 2)) + "px,0)"; });
+    // The road: through every space and tile, then on to the flag. It straightens
+    // as the path gathers, because tiles that close are too tight to wind between.
+    const H = this.trackH, cx = W / 2, w = this.wind;
+    const pts = [{ x: cx, y: H + 20 }];
+    for (let j = 0; j <= n; j++) {
+      pts.push({ x: cx, y: H - gapAt(j) });
+      if (j < n) { const it = this.items.get(line[j].card.id); pts.push({ x: cx + ((it ? it.x : cx) - cx) * w, y: H - yOf(j) }); }
+    }
+    pts.push({ x: cx, y: FLAG_Y });
+    let d = "M" + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], m = ((a.y + b.y) / 2).toFixed(1);
+      d += "C" + a.x.toFixed(1) + " " + m + " " + b.x.toFixed(1) + " " + m + " " + b.x.toFixed(1) + " " + b.y.toFixed(1);
+    }
+    this.roadR.setAttribute("d", d);
+    this.roadD.setAttribute("d", d);
+    const q = this.hold;
+    if (q && this.holdEl) {
+      const tilt = this.reduce || q.still ? 0 : clamp(q.vy * 0.004, -3.5, 3.5) + clamp(q.vx * 0.004, -3, 3);
+      this.holdEl.style.transform = "translate3d(" + Math.round(q.x - (tw + 6) / 2) + "px," + Math.round(q.y - TILE_H / 2) + "px,0) rotate(" + tilt.toFixed(2) + "deg)";
+    }
+    if (this.badge) this.positionBadge();
+  };
+
+  // ---- the tile in your hand -----------------------------------------------------
+
   App.prototype.renderHand = function (arrive) {
     const card = this.g.hand;
     this.tray.replaceChildren();
     this.hand = null;
     if (!card) return;
-    this.chip = h("span", { class: "ru-hand-chip", "aria-hidden": "true" });
     const hand = h("div", { class: "ru-hand" + (arrive ? " arrive" : ""), tabindex: "0", role: "button", "data-id": card.id,
       "aria-label": "Next tile: " + card.label + ". " + (card.detail ? card.detail + ". " : "") + "Drag it onto the path, or use the arrow keys and Enter." },
-      this.chip,
-      h("div", null, h("div", { class: "ru-hand-name", text: card.label }), card.detail ? h("div", { class: "ru-hand-detail", text: card.detail }) : null,
-        h("div", { class: "ru-hand-prop" }, h("span", { text: this.deck.property || this.deck.name }), h("span", { class: "ru-q", text: "?" }))),
+      h("div", { class: "ru-hand-text" }, h("div", { class: "ru-hand-name", text: card.label }), card.detail ? h("div", { class: "ru-hand-detail", text: card.detail }) : null),
       h("span", { class: "ru-q", text: "?" }));
-    this.tray.append(
-      h("div", { class: "ru-putback", "aria-hidden": "true", text: "Drop here to put it back" }),
-      h("div", { class: "ru-tray-title", text: "Next tile" }),
-      hand,
-      h("div", { class: "ru-tray-hint" },
-        h("span", { class: "t", text: "Drag it onto the path, or tap a gap" }),
-        h("span", { class: "k", text: "Drag it onto the path, or click a gap." }),
-        h("span", { class: "k", text: "Let go anywhere: it drops into the open gap." }),
-        h("span", { class: "k", text: "Keys: arrows to choose a gap, Enter to drop." })));
+    this.tray.append(h("div", { class: "ru-tray-title", text: "Next tile" }), hand);
     this.hand = hand;
-    this.wireHand(hand);
+    hand.addEventListener("keydown", (e) => this.handKeys(e));
   };
 
-  /* Dragging, made forgiving:
-   *  - the tile floats above a finger (TOUCH_LIFT), and the gap is chosen by
-   *    where the tile is, so what you see is where it lands;
-   *  - the nearest gap opens wide with a ghost of the tile, and the tile says
-   *    "Between X and Y";
-   *  - let go anywhere and it drops into the open gap; only letting go over
-   *    the tray puts it back. */
-  App.prototype.wireHand = function (hand) {
-    let start = null, raf = 0, last = null, inside = false, edgeSince = 0, lift = 0;
-    // The path scrolls when the tile rests near its top or bottom edge, but
-    // only once it has been over the path itself and has stayed at the edge
-    // for a moment; every drag on a phone crosses the bottom edge on its way up.
-    const EDGE = 56, DWELL = 220;
-    const scroll = (now) => {
-      if (!this.dragging || !last) return;
-      const r = this.board.getBoundingClientRect();
-      const ty = last.y - lift;
-      if (ty > r.top + EDGE && ty < r.bottom - EDGE) { inside = true; edgeSince = 0; }
-      const up = ty < r.top + EDGE, down = ty > r.bottom - EDGE && ty < r.bottom + 40;
-      if (inside && (up || down)) {
-        if (!edgeSince) edgeSince = now;
-        if (now - edgeSince > DWELL) {
-          const depth = up ? r.top + EDGE - ty : ty - (r.bottom - EDGE);
-          this.board.scrollTop += (up ? -1 : 1) * Math.min(14, 4 + depth / 6);
-        }
-      } else edgeSince = 0;
-      this.setTarget(this.dropTarget(last.x, last.y, lift), true);
-      raf = requestAnimationFrame(scroll);
-    };
-    hand.addEventListener("pointerdown", (e) => {
-      if (this.busy || e.button > 0) return;
-      start = { x: e.clientX, y: e.clientY, id: e.pointerId };
-      lift = e.pointerType === "touch" || e.pointerType === "pen" ? TOUCH_LIFT : 0;
-      inside = false; edgeSince = 0; last = null;
-      try { hand.setPointerCapture(e.pointerId); } catch (err) { /* old browsers */ }
-    });
-    hand.addEventListener("pointermove", (e) => {
-      if (!start || e.pointerId !== start.id) return;
-      const dx = e.clientX - start.x, dy = e.clientY - start.y;
-      if (!this.dragging && Math.hypot(dx, dy) < 6) return;
-      if (!this.dragging) {
-        this.dragging = true;
-        hand.classList.remove("arrive", "back");
-        hand.classList.add("dragging");
-        this.tray.classList.add("dragging");
-        raf = requestAnimationFrame(scroll);
-      }
-      last = { x: e.clientX, y: e.clientY };
-      hand.style.transform = "translate(" + dx + "px," + (dy - lift * Math.min(1, Math.abs(dy) / 60)) + "px) rotate(-2deg) scale(1.06)";
-      this.setTarget(this.dropTarget(e.clientX, e.clientY, lift), true);
-    });
-    const end = (e, cancel) => {
-      if (!start || (e && e.pointerId !== start.id)) return;
-      start = null;
-      cancelAnimationFrame(raf);
-      if (!this.dragging) return;
-      const t = cancel ? null : this.target;
-      setTimeout(() => { this.dragging = false; }, 0);
-      hand.classList.remove("dragging");
-      this.tray.classList.remove("dragging");
-      if (t !== null) this.place(t, hand);
-      else {
-        this.setTarget(null);
-        hand.classList.add("back");
-        hand.style.transform = "";
-      }
-    };
-    hand.addEventListener("pointerup", (e) => end(e, false));
-    hand.addEventListener("pointercancel", (e) => end(e, true));
-    hand.addEventListener("keydown", (e) => {
-      if (this.busy) return;
-      const n = this.g.line.length;
-      if (e.key === "ArrowUp" || e.key === "ArrowRight") { e.preventDefault(); this.setTarget(this.target === null ? n : Math.min(n, this.target + 1), false, true); }
-      else if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); this.setTarget(this.target === null ? 0 : Math.max(0, this.target - 1), false, true); }
-      else if ((e.key === "Enter" || e.key === " ") && this.target !== null) { e.preventDefault(); this.place(this.target, null); }
-      else if (e.key === "Escape" && this.target !== null) { e.preventDefault(); this.setTarget(null); }
-    });
-  };
-
-  /* Where a dragged tile would land. Null only while the finger is over the
-   * tray (that puts it back); anywhere else it is the gap nearest the tile,
-   * clamped to the path, so letting go off to the side still places it. */
-  App.prototype.dropTarget = function (x, y, lift) {
-    const tr = this.tray.getBoundingClientRect();
-    if (x >= tr.left && x <= tr.right && y >= tr.top && y <= tr.bottom) return null;
-    return this.spaceAt(y - lift);
-  };
-
-  App.prototype.spaceAt = function (y) {
-    const r = this.board.getBoundingClientRect();
-    const tr = this.track.getBoundingClientRect();
-    const b = tr.bottom - Math.min(Math.max(y, r.top), r.bottom);
-    const j = Math.round((b - this.geo.padB) / (2 * this.geo.step));
-    return Math.max(0, Math.min(this.g.line.length, j));
-  };
-
-  App.prototype.setTarget = function (j, drag, announce) {
-    if (j === this.target) return;
-    this.target = j;
-    this.showTarget(j);
-    if (drag && j !== null && navigator.vibrate) { try { navigator.vibrate(8); } catch (err) { /* not allowed */ } }
-    if (announce && j !== null) {
-      this.say(this.spaceName(j).replace(/^Place/, "Gap"));
-      this.scrollTo(this.geo.space(j).b, true);
-    }
-  };
-
-  // While choosing, the chosen gap opens wide: the tiles either side ease
-  // apart and a ghost of the tile shows exactly where it will land. The tile
-  // being dragged says where that is.
-  App.prototype.showTarget = function (j) {
-    const geo = this.geo;
-    this.track.querySelectorAll(".ru-slot").forEach((n) => n.remove());
-    this.g.line.forEach((entry, i) => {
-      const el = this.tiles.get(entry.card.id);
-      if (el) el.style.transform = j === null ? "" : i >= j ? "translateY(-18px)" : "translateY(18px)";
-    });
-    this.track.querySelectorAll(".ru-gap").forEach((sp) => {
-      const near = j !== null && Math.abs(Number(sp.dataset.space) - j) <= 0;
-      sp.style.visibility = near ? "hidden" : "";
-      sp.style.transform = j === null ? "" : Number(sp.dataset.space) > j ? "translateY(-18px)" : Number(sp.dataset.space) < j ? "translateY(18px)" : "";
-    });
-    if (this.chip) {
-      this.chip.textContent = j === null ? "" : this.gapText(j);
-      this.chip.style.visibility = j === null ? "hidden" : "visible";
-    }
-    if (j === null) return;
-    const p = geo.space(j), w = geo.tileW + 16;
-    this.track.append(h("div", { class: "ru-slot", "aria-hidden": "true",
-      style: "width:" + w + "px;left:" + (p.x - w / 2) + "px;bottom:" + (p.b - 33) + "px" }));
-  };
-
-  App.prototype.scrollTo = function (b, smooth) {
-    const board = this.board;
-    if (!board) return;
-    const trackTop = this.track.offsetTop;
-    const target = b === null ? board.scrollHeight : trackTop + this.geo.H - b - board.clientHeight / 2;
-    board.scrollTo({ top: Math.max(0, target), behavior: smooth && !this.reduce ? "smooth" : "auto" });
-  };
-
-  // ---- placing a tile ----------------------------------------------------------
-
-  App.prototype.place = async function (j, fromEl) {
-    if (this.busy || !this.g || this.g.over || !this.g.hand) return;
-    this.busy = true;
-    this.el.dataset.state = "busy";
-    const g = this.g, deck = this.deck;
-    const oldGeo = this.geo;
-    const handRect = (fromEl || this.hand).getBoundingClientRect();
-    const res = E.place(g, j);
-    this.rememberSeen();
-    const entry = g.line[res.finalIndex];
-    this.target = null;
-    this.track.querySelectorAll(".ru-slot,.ru-gap").forEach((n) => n.remove());
+  // Lifts a tile-sized copy out of the tray; the card stays behind, faded, so its
+  // words can still be read, and it's where you bring the tile back to.
+  App.prototype.lift = function (phase) {
+    const gr = this.game.getBoundingClientRect(), br = this.board.getBoundingClientRect(), hr = this.hand.getBoundingClientRect();
+    this.bx = br.left - gr.left;
+    this.by = br.top - gr.top;
+    this.hand.classList.remove("arrive");
+    this.hand.classList.add("lifted");
     if (this.badge) { this.badge.remove(); this.badge = null; }
-    this.g.line.forEach((e) => { const el = this.tiles.get(e.card.id); if (el) el.style.transform = ""; });
+    this.dismissHint();
+    const el = h("div", { class: "ru-hold", "aria-hidden": "true" }, h("span", { class: "v", text: "?" }), h("span", { class: "l", text: this.g.hand.label }));
+    el.style.width = (this.tileW + 6) + "px";
+    this.game.append(el);
+    this.holdEl = el;
+    const x = hr.left - gr.left + hr.width / 2, y = hr.top - gr.top + hr.height / 2;
+    this.hold = { x, y, vx: 0, vy: 0, tx: x, ty: y, onRung: false, rungY: null };
+    this.phase = phase;
+    this.focus = null;
+    this.el.dataset.focus = "";
+    this.targets();
+    this.render();
+    this.kick();
+  };
 
-    // 1. The tile lands in the chosen space, face down.
-    const el = this.makeTile(entry);
-    el.dataset.c = "sun";
-    el.querySelector(".v").textContent = "?";
-    const drop = this.tilePos(oldGeo, oldGeo.space(j));
-    el.style.width = oldGeo.tileW + "px";
-    el.style.left = drop.left + "px";
-    el.style.bottom = drop.bottom + "px";
-    el.style.transition = "none";
-    this.track.append(el);
-    this.tiles.set(entry.card.id, el);
-    if (this.hand) this.hand.style.visibility = "hidden";
-    if (!this.reduce) {
-      const r = el.getBoundingClientRect();
-      await done(el.animate([
-        { transform: "translate(" + (handRect.left - r.left) + "px," + (handRect.top - r.top) + "px) rotate(-4deg)" },
-        { transform: "none" }], { duration: fromEl ? 150 : 240, easing: "cubic-bezier(.3,.7,.4,1)" }));
-      el.classList.add("squash");
-      await wait(180);
-      el.classList.remove("squash");
+  App.prototype.setFocus = function (j, announce) {
+    if (j === this.focus) return;
+    this.focus = j;
+    this.el.dataset.focus = j === null ? "" : String(j);
+    if (j !== null) this.tick();
+    this.targets();
+    if (announce && j !== null) {
+      this.say(this.spaceName(j).replace(/^Place/, "Space"));
+      this.centre(this.base.gy[j], true);
     }
+    this.kick();
+  };
 
-    // 2. The reveal: the ? turns into the number.
-    el.querySelector(".v").textContent = E.format(entry.card.value, deck.format);
-    fitText(el.querySelector(".v"), MIN_VALUE_PX);
-    el.classList.add("flip");
-    el.dataset.c = res.correct ? colorFor(entry.card.id) : "coral";
-    await wait(this.reduce ? 150 : 320);
-    el.classList.remove("flip");
+  // Brings a height on the track to the middle of the board.
+  App.prototype.centre = function (y, smooth) {
+    const top = Math.max(0, this.trackH - y - this.Hb / 2);
+    this.board.scrollTo({ top: top, behavior: smooth && !this.reduce ? "smooth" : "auto" });
+  };
 
-    // 3. Everything moves to its true place; a wrong tile hops there along the path.
-    const geo = this.geometry(g.line);
-    const final = this.tilePos(geo, geo.tile(res.finalIndex));
-    // One hop per tile it passes: through the + spaces of the new line.
-    const waypoints = [];
-    if (!res.correct) {
-      if (res.finalIndex > j) for (let k = j + 1; k < res.finalIndex; k++) waypoints.push(this.tilePos(geo, geo.space(k)));
-      else for (let k = j - 1; k > res.finalIndex; k--) waypoints.push(this.tilePos(geo, geo.space(k)));
+  /* Dragging. The tile is the size of a tile and sticks to one space at a time;
+   * the space's two neighbours light up and the rest fade. On a phone it goes by
+   * how far you have pulled up from where you started, so the whole path is within
+   * a thumb's reach; with a mouse, or when the tile isn't below the path, the tile
+   * goes where the pointer is. Back to where you started puts it back. */
+  App.prototype.wireTray = function () {
+    let press = null;
+    const pullRung = (p) => {
+      const n = this.g.line.length;
+      const travel = Math.max(n * 22, Math.min(this.Hb * 0.7, n * P_MAX));
+      const pulled = p.anchor - p.y;
+      if (pulled < 16) return null;
+      return clamp((pulled - 16) / Math.max(1, travel), 0, 1) * n;
+    };
+    const pointRung = (p) => {
+      const tr = this.tray.getBoundingClientRect();
+      if (p.cx >= tr.left && p.cx <= tr.right && p.cy >= tr.top && p.cy <= tr.bottom) return null;
+      const br = this.board.getBoundingClientRect(), n = this.g.line.length;
+      const yb = clamp(br.bottom - p.cy, 0, this.Hb);
+      if (!this.zipFits()) return clamp((yb - 38) / Math.max(1, this.Hb - 64 - 16), 0, 1) * n;
+      return clamp((yb - this.base.gy[0]) / this.base.p, 0, n);
+    };
+    const follow = (p) => {
+      const q = this.hold;
+      if (!q) return;
+      q.tx = clamp(p.cx - this.game.getBoundingClientRect().left, this.tileW / 2 + 6, this.game.clientWidth - this.tileW / 2 - 6);
+      q.ty = p.y - (p.pull ? 58 : 0);
+      q.onRung = false;
+      q.rungY = null;
+    };
+    this.tray.addEventListener("pointerdown", (e) => {
+      if (this.phase !== "idle" || !this.hand || e.button > 0) return;
+      // In a wide layout the tray is a whole column: only the tile itself lifts.
+      if (this.el.clientWidth >= 900 && !this.hand.contains(e.target)) return;
+      e.preventDefault();
+      const gr = this.game.getBoundingClientRect();
+      press = { id: e.pointerId, cx: e.clientX, cy: e.clientY, y: e.clientY - gr.top, anchor: e.clientY - gr.top, pull: e.pointerType !== "mouse" && this.el.clientWidth < 900, top: gr.top };
+      try { this.tray.setPointerCapture(e.pointerId); } catch (err) { /* old browsers */ }
+      this.lift("drag");
+      follow(press);
+    });
+    this.tray.addEventListener("pointermove", (e) => {
+      if (!press || e.pointerId !== press.id) return;
+      press.cx = e.clientX; press.cy = e.clientY; press.y = e.clientY - press.top;
+      const t = press.pull ? pullRung(press) : pointRung(press);
+      if (t === null) { this.setFocus(null); follow(press); this.kick(); return; }
+      const cur = this.focus;
+      const next = cur === null || Math.abs(t - cur) > 0.62 ? Math.round(t) : cur;
+      this.setFocus(clamp(next, 0, this.g.line.length));
+    });
+    const finish = (e, cancelled) => {
+      if (!press || e.pointerId !== press.id) return;
+      press = null;
+      const j = this.focus;
+      if (cancelled || j === null) this.putBack();
+      else this.place(j);
+    };
+    this.tray.addEventListener("pointerup", (e) => finish(e, false));
+    this.tray.addEventListener("pointercancel", (e) => finish(e, true));
+  };
+
+  App.prototype.handKeys = function (e) {
+    if (this.phase !== "idle" && this.phase !== "keys") return;
+    const n = this.g.line.length;
+    const up = e.key === "ArrowUp" || e.key === "ArrowRight", down = e.key === "ArrowDown" || e.key === "ArrowLeft";
+    if (up || down) {
+      e.preventDefault();
+      if (this.phase === "idle") this.lift("keys");
+      const cur = this.focus;
+      this.setFocus(cur === null ? (up ? n : 0) : clamp(cur + (up ? 1 : -1), 0, n), true);
+    } else if ((e.key === "Enter" || e.key === " ") && this.phase === "keys" && this.focus !== null) { e.preventDefault(); this.place(this.focus); }
+    else if (e.key === "Escape" && this.phase === "keys") { e.preventDefault(); e.stopPropagation(); this.putBack(); }
+  };
+
+  App.prototype.putBack = function () {
+    const hr = this.hand.getBoundingClientRect(), gr = this.game.getBoundingClientRect();
+    if (this.hold) { this.hold.tx = hr.left - gr.left + hr.width / 2; this.hold.ty = hr.top - gr.top + hr.height / 2; this.hold.onRung = false; this.hold.rungY = null; }
+    this.focus = null;
+    this.el.dataset.focus = "";
+    this.phase = "busy";
+    this.targets();
+    this.kick();
+    setTimeout(() => {
+      if (this.holdEl) { this.holdEl.remove(); this.holdEl = null; this.hold = null; }
+      if (this.hand) this.hand.classList.remove("lifted");
+      this.phase = "idle";
+      this.finishRelayout();
+    }, this.reduce ? 0 : 180);
+    if (this.reduce) { this.snap(); this.render(); }
+  };
+  App.prototype.finishRelayout = function () { if (this.relayout) { this.relayout = false; this.layoutBoard(false); } };
+
+  App.prototype.tapGap = function (j) {
+    if (this.phase !== "idle" || !this.g.hand) return;
+    this.lift("keys");
+    this.setFocus(j);
+    this.place(j, true);
+  };
+
+  // ---- placing a tile: the reveal ---------------------------------------------------
+
+  function roll(el, from, to, fmt, ms) {
+    return new Promise((res) => {
+      const t0 = performance.now(), geo = from > 0 && to > 0;
+      let finished = false;
+      const end = () => { if (!finished) { finished = true; el.textContent = fmt(to); res(); } };
+      setTimeout(end, ms + 80); // a hidden page draws no frames; the game must not wait for them
+      const go = (now) => {
+        if (finished) return;
+        const t = clamp((now - t0) / ms, 0, 1), ease = 1 - Math.pow(1 - t, 3);
+        if (t >= 1) { end(); return; }
+        el.textContent = fmt(geo ? from * Math.pow(to / from, ease) : from + (to - from) * ease);
+        requestAnimationFrame(go);
+      };
+      requestAnimationFrame(go);
+    });
+  }
+
+  App.prototype.place = async function (j, tapped) {
+    if (this.phase === "busy" || !this.g || this.g.over || !this.g.hand) return;
+    const g = this.g, deck = this.deck, card = g.hand;
+    const fmt = (v) => E.format(v, deck.format);
+    const lower = g.line[j - 1];
+    const holdEl = this.holdEl, hold = this.hold;
+    // A tap sends the tile flying there first; a drag already has it in place.
+    this.phase = "busy";
+    this.el.dataset.state = "busy";
+    if (hold) { hold.tx = this.bx + this.W / 2; if (hold.rungY === null || hold.rungY === undefined) hold.rungY = this.base.gy[j]; hold.onRung = true; hold.still = true; }
+    this.kick();
+    if (!this.reduce) await wait(tapped ? 170 : 70);
+    this.tone(170, 90, 0.09, "sine");
+    buzz(14);
+    // It turns over: the number rolls up.
+    const res = this.applyMove(j, false);
+    this.rememberSeen();
+    const v = holdEl.querySelector(".v");
+    holdEl.classList.add("open");
+    v.textContent = fmt(card.value);
+    fitText(v, MIN_VALUE_PX);
+    if (this.reduce) { /* no rolling */ }
+    else {
+      const from = lower ? lower.card.value : card.value > 0 ? card.value * 0.3 : card.value - 10;
+      await roll(v, from === 0 ? card.value * 0.1 : from, card.value, fmt, 420);
     }
+    holdEl.dataset.verdict = res.correct ? "right" : "wrong";
+    if (res.correct) { this.tone(660, 90, 0.05); setTimeout(() => this.tone(990, 150, 0.05), 80); buzz(18); }
+    else { this.tone(240, 240, 0.07, "triangle", 150); buzz([30, 40, 30]); }
+    await wait(this.reduce ? 60 : res.correct ? 200 : 380);
+
+    // The real tile takes over from the one in your hand, exactly where it is.
+    const hx = hold.x - this.bx, hy = hold.y;
+    holdEl.remove();
+    this.holdEl = null;
+    this.hold = null;
+    this.focus = null;
+    this.el.dataset.focus = "";
     this.layoutBoard(true);
-    el.style.transition = "none";
-    el.style.left = final.left + "px";
-    el.style.bottom = final.bottom + "px";
-    void el.offsetWidth;
-    if (this.reduce) {
-      el.classList.add("appear");
-    } else {
-      const from = [drop].concat(waypoints, [final]);
-      const hops = from.length - 1;
-      const per = Math.min(260, 1200 / Math.max(1, hops));
-      const at = (p, lift) => "translate(" + (p.left - final.left) + "px," + (final.bottom - p.bottom - lift) + "px) scale(" + (lift ? 1.08 : 1) + ")";
-      const frames = [];
-      for (let i = 0; i < from.length; i++) {
-        frames.push({ transform: at(from[i], 0), offset: i / hops });
-        if (i < hops) {
-          const mid = { left: (from[i].left + from[i + 1].left) / 2, bottom: (from[i].bottom + from[i + 1].bottom) / 2 };
-          frames.push({ transform: at(mid, res.correct ? 6 : 22), offset: (i + 0.5) / hops });
-        }
+    const entry = g.line[res.finalIndex], it = this.items.get(entry.card.id);
+    it.x = hx; it.y = this.trackH - this.board.scrollTop - (hy - this.by); it.vx = it.vy = 0;
+    const finalX = it.tx, finalY = it.ty;
+    it.el.style.zIndex = 27;
+    if (res.correct) { it.el.classList.add("right"); setTimeout(() => it.el.classList.remove("right"), 950); }
+    if (this.reduce) { it.x = finalX; it.y = finalY; }
+    else if (!res.correct) {
+      // A wrong tile climbs the path to where it belongs, one space at a time.
+      const hops = Math.abs(res.finalIndex - j);
+      it.free = 620;
+      for (let k = 1; k < hops; k++) {
+        it.tx = this.W / 2;
+        it.ty = this.base.gy[res.finalIndex > j ? j + k : j - k];
+        this.kick();
+        await wait(Math.min(150, 700 / hops));
       }
-      await done(el.animate(frames, { duration: res.correct ? 220 : per * hops, easing: "ease-in-out" }));
-      el.classList.add(res.correct ? "pulse" : "squash");
-      setTimeout(() => el.classList.remove("pulse", "squash"), 540);
+      it.tx = finalX; it.ty = finalY;
     }
-    el.style.transition = "";
-
-    // 4. Hearts, streak, the words.
+    it.free = 0;
+    this.kick();
+    this.render();
+    const lost = this.hearts[g.lives];
+    if (!res.correct && lost) { lost.dataset.lost = ""; setTimeout(() => delete lost.dataset.lost, 450); }
+    this.updateStatus();
     if (!res.correct) {
-      const lost = this.hearts[g.lives];
-      if (lost) { lost.dataset.lost = ""; setTimeout(() => delete lost.dataset.lost, 450); }
       const moved = Math.abs(res.finalIndex - j);
-      this.badge = h("span", { class: "ru-badge", "data-for": entry.card.id, text: "Wrong · moved " + (res.finalIndex > j ? "up " : "down ") + moved });
+      this.badge = h("span", { class: "ru-badge", "data-for": entry.card.id, text: (res.finalIndex > j ? "Higher, " : "Lower, ") + plural(moved, "place", "places") });
       this.track.append(this.badge);
       this.positionBadge();
     }
-    this.updateStatus();
-    if (res.correct && g.streak > 0 && g.streak % 5 === 0) this.burst(el, g.streak);
-    this.lastMove = res;
-    const where = this.whereText(res.finalIndex);
-    this.say((res.correct ? "Right. " : "Wrong. ") + entry.card.label + ": " + E.format(entry.card.value, deck.format) + ". " + where);
-    this.scrollTo(geo.tile(res.finalIndex).b, true);
-
-    // 5. Next tile, or the end.
+    if (res.correct && g.streak > 0 && g.streak % 5 === 0) this.burst(it, g.streak);
+    this.say((res.correct ? "Right. " : "Wrong. ") + entry.card.label + ": " + fmt(entry.card.value) + ". " + this.whereText(res.finalIndex));
+    this.centre(finalY, true);
+    if (!this.reduce) await wait(res.correct ? 170 : 240);
+    it.el.style.zIndex = "";
     if (this.relayout) { this.relayout = false; this.layoutBoard(false); }
+
+    // Next tile, or the end.
     if (g.over) {
-      await wait(this.reduce ? 100 : 500);
+      await wait(this.reduce ? 100 : 400);
       this.layoutBoard(false);
-      this.busy = false;
+      this.phase = "idle";
       this.end();
       return;
     }
     this.renderHand(!this.reduce);
-    this.busy = false;
+    this.phase = "idle";
     this.el.dataset.state = "ready";
-    if (fromEl === null && document.activeElement === this.el.ownerDocument.body) this.hand.focus({ preventScroll: true });
+    // Keys carry straight on to the next tile; a finger or mouse needs no focus ring.
+    if (!this.pointer && this.hand) this.hand.focus({ preventScroll: true });
   };
 
   /* Every 5 in a row: confetti from the tile and a "5 in a row!" badge. */
-  App.prototype.burst = function (tile, n) {
-    const left = parseFloat(tile.style.left) + tile.offsetWidth / 2, bottom = parseFloat(tile.style.bottom) + TILE_H / 2;
-    // The badge sits on the tile itself, centred on the path, above everything.
-    const badge = h("span", { class: "ru-burst", text: n + " in a row!", style: "left:" + this.geo.W / 2 + "px;bottom:" + (bottom - 16) + "px" });
+  App.prototype.burst = function (it, n) {
+    const left = it.tx, bottom = it.ty;
+    // The badge floats above the tile, so it never covers the number just revealed.
+    const badge = h("span", { class: "ru-burst", text: n + " in a row!", style: "left:" + left + "px;bottom:" + (bottom + TILE_H / 2 + 6) + "px" });
     this.track.append(badge);
     this.streakEl.classList.add("hot");
     setTimeout(() => { badge.remove(); this.streakEl && this.streakEl.classList.remove("hot"); }, 1700);
     this.say(n + " in a row!");
+    this.tone(880, 120, 0.05); setTimeout(() => this.tone(1320, 200, 0.05), 110);
     if (this.reduce) return;
     const colors = ["coral", "mint", "violet", "sun", "paper"];
     for (let i = 0; i < 16; i++) {
@@ -1031,11 +1220,11 @@
   };
 
   App.prototype.positionBadge = function () {
-    const id = this.badge.dataset.for, el = this.tiles.get(id);
-    if (!el) return;
-    const left = parseFloat(el.style.left), bottom = parseFloat(el.style.bottom);
-    this.badge.style.left = Math.max(4, left + 6) + "px";
-    this.badge.style.bottom = bottom + TILE_H - 4 + "px";
+    const it = this.items.get(this.badge.dataset.for);
+    if (!it) return;
+    const w = this.badge.offsetWidth || 100;
+    const left = clamp(it.x - this.tileW / 2 + 6, 4, this.W - w - 4);
+    this.badge.style.transform = "translate3d(" + left.toFixed(1) + "px," + (-(it.y + TILE_H / 2 - 4)).toFixed(1) + "px,0)";
   };
 
   // ---- the end ---------------------------------------------------------------
@@ -1043,14 +1232,8 @@
   App.prototype.end = function () {
     const g = this.g, deck = this.deck;
     this.el.dataset.state = "over";
-    // Best streaks: per category at this level (the medals on the map), and
-    // overall at this level.
-    const prev = this.daily ? 0 : this.deckBest(this.lvl, deck.id);
-    const best = Math.max(prev, g.bestStreak);
-    if (!this.daily) {
-      this.st.set("best:" + this.lvl + ":" + deck.id, best);
-      this.st.set("best:" + this.lvl, Math.max(this.bestFor(this.lvl), g.bestStreak));
-    }
+    const prev = this.bestAtStart;
+    const best = this.daily ? g.bestStreak : Math.max(prev, g.bestStreak);
     const newBest = !this.daily && g.bestStreak > prev && g.bestStreak > 0;
     const medalNow = MEDALS.find(([n]) => best >= n), medalBefore = MEDALS.find(([n]) => prev >= n);
     const newMedal = !this.daily && medalNow && (!medalBefore || medalNow[0] > medalBefore[0]) ? medalNow[2] : null;
@@ -1059,6 +1242,7 @@
     if (this.daily) {
       result = { score: g.score, length: this.o.dailyLength, marks: list, deck: deck.id };
       this.st.set("daily:" + this.daily.day, result);
+      this.st.del("dailyMoves:" + this.daily.day);
       const d = this.st.get("dailyDays", { n: 0, last: null });
       if (d.last !== this.daily.day) {
         const gap = d.last ? Math.round((Date.parse(this.daily.day + "T00:00:00Z") - Date.parse(d.last + "T00:00:00Z")) / 86400000) : 99;
@@ -1070,78 +1254,161 @@
       catch (err) { console.error(err); }
     }
     const perfect = this.daily && g.score === this.o.dailyLength;
-    const title = newBest ? "New best streak!" : perfect ? "Perfect puzzle!" : g.outcome === "deck" ? "You placed every tile"
-      : this.daily && g.outcome === "complete" ? "Puzzle done" : "Game over";
-    const sub = (newBest ? (prev ? g.bestStreak + " right in a row beats your " + prev + " on " + deck.name + "." : "Your first streak on " + deck.name + ": " + g.bestStreak + " in a row.")
-      : perfect ? "Every tile in the right place." : "") + (newMedal ? " You earned the " + newMedal.toLowerCase() + " medal." : "");
+    const title = this.daily ? g.score + " of " + this.o.dailyLength : g.score + " right";
+    const words = [];
+    if (perfect) words.push("Perfect puzzle. Every tile in the right place.");
+    else if (g.outcome === "deck") words.push("You placed every tile.");
+    if (newBest) words.push(prev ? "New best on " + deck.name + ": " + g.bestStreak + " in a row, beating " + prev + "." : "Your first streak on " + deck.name + ": " + g.bestStreak + " in a row.");
+    else if (!this.daily) words.push("Best streak " + g.bestStreak + ". Your best on " + deck.name + " is " + best + ".");
+    else if (!perfect) words.push("Best streak " + g.bestStreak + ".");
+    if (newMedal) words.push("You earned the " + newMedal.toLowerCase() + " medal.");
     const art = newBest || perfect ? "trophy" : g.score >= 5 ? "medal" : "flag";
-    const close = E.closestCall(g);
+    const shareData = this.daily ? this.dailyShare(this.daily.no, deck, result) : this.gameShare(deck, g, list);
     const fmt = (v) => E.format(v, deck.format);
-    const text = this.daily ? this.dailyText(this.daily.no, deck, result) : this.o.title + " · " + deck.name + "\nScore " + g.score + " · best streak " + g.bestStreak + "\n" + list.map((x) => (x ? "✓" : "✗")).join("");
+    // The tile missed by the most: the surprise is the reason to play.
+    const miss = this.misses.slice().sort((a, b) => b.places - a.places)[0];
+    let lesson = null;
+    if (miss) {
+      const by = miss.low ? miss.upper : miss.lower;
+      const tail = (by ? "You put it " + (miss.low ? "below " : "above ") + by.label + " (" + fmt(by.value) + "), " : "You were ") +
+        plural(miss.places, "place", "places") + " too " + (miss.low ? "low." : "high.");
+      lesson = h("div", { class: "ru-got" },
+        h("span", { class: "lb", text: "The one that got you" }),
+        h("span", { class: "nm" }, miss.card.label + ": ", h("b", { text: fmt(miss.card.value) })),
+        h("p", { text: (miss.card.detail ? miss.card.detail + ". " : "") + tail }));
+    } else {
+      const close = E.closestCall(g);
+      if (close) lesson = h("div", { class: "ru-got ok" }, h("span", { class: "lb", text: "Your closest call" }), h("span", { class: "nm" }, close.label + ": ", h("b", { text: fmt(close.value) })));
+    }
     const panel = h("section", { class: "ru-panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-end-title" },
-      h("div", { class: "ru-end-art", "data-art": art }, endArt(art)),
       h("div", { class: "ru-end-head" },
-        h("span", { class: "ru-chip", text: deck.name + (this.lvl !== "normal" ? " · " + LEVEL_NAMES[this.lvl] : "") }),
-        h("h2", { id: "ru-end-title", text: title }), sub ? h("p", { class: "ru-end-sub", text: sub.trim() }) : null),
-      h("div", { class: "ru-scores" },
-        h("div", { class: "ru-score" }, h("span", { text: "Score" }), h("b", { text: this.daily ? g.score + "/" + this.o.dailyLength : String(g.score) })),
-        h("div", { class: "ru-score" }, h("span", { text: "Best streak" }), h("b", { text: String(this.daily ? g.bestStreak : best) }))),
-      list.length ? h("div", null, h("div", { class: "ru-panel-note", style: "margin-bottom:8px", text: "Your game" }), marks(list)) : null,
-      close ? h("div", { class: "ru-panel-note" }, "Closest call you got right: ", h("b", { text: close.label + ", " + fmt(close.value) })) : null,
+        h("div", { class: "ru-end-art", "data-art": art }, endArt(art)),
+        h("div", null,
+          h("h2", { id: "ru-end-title", text: title }),
+          words.length ? h("p", { class: "ru-end-sub", text: words.join(" ") }) : null)),
+      list.length ? marks(list) : null,
+      lesson,
       h("div", { class: "ru-actions" },
-        this.daily ? null : h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Play again", "data-act": "again", onclick: () => this.start(deck, false) }),
+        this.daily
+          ? h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Share", onclick: (e) => this.share(shareData, e.currentTarget) })
+          : h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Play again", "data-act": "again", onclick: () => this.start(deck, false) }),
         h("div", { class: "ru-actions-row" },
-          h("button", { class: "ru-btn", type: "button", text: "Share result", onclick: (e) => this.share(text, e.currentTarget) }),
-          h("button", { class: "ru-btn", type: "button", text: this.daily ? "More games" : "Home", "data-act": "home", onclick: () => this.home() }))),
+          this.daily ? null : h("button", { class: "ru-btn", type: "button", text: "Share", onclick: (e) => this.share(shareData, e.currentTarget) }),
+          h("button", { class: "ru-btn", type: "button", text: "See path", "data-act": "path", onclick: () => this.seePath(dim) }),
+          h("button", { class: "ru-btn", type: "button", text: "Home", "data-act": "home", onclick: () => this.home() }))),
       this.daily ? h("div", { class: "ru-next" }, h("span", { text: "Next daily puzzle" }), h("b", { text: "in " + hoursLeft(E.msToNextDay()) })) : null);
     this.overlay(panel, () => this.home(), true);
-    this.say(title + ". Score " + g.score + ".");
+    const dim = panel.parentElement;
+    this.say(title + ".");
   };
 
-  /* The drawing at the top of the end panel: a trophy for a new best streak
-   * or a perfect puzzle, a medal for 5 or more, a flag otherwise. */
+  // The panel steps aside so you can look at what you built, tile details and all.
+  App.prototype.seePath = function (dim) {
+    dim.hidden = true;
+    this.tray.replaceChildren(h("button", { class: "ru-btn ru-btn-primary ru-back", type: "button", text: "Back to results", "data-act": "back",
+      onclick: () => { dim.hidden = false; this.tray.replaceChildren(); const first = dim.querySelector("button"); if (first) first.focus({ preventScroll: true }); } }));
+    const b = this.tray.querySelector("button");
+    if (b) b.focus({ preventScroll: true });
+  };
+
+  /* The drawing beside the score: a trophy for a new best streak or a perfect
+   * puzzle, a medal for 5 or more, a flag otherwise. */
   function endArt(kind) {
-    const g = s("svg", { viewBox: "0 0 352 150", preserveAspectRatio: "xMidYMid meet", "aria-hidden": "true" });
+    const g = s("svg", { viewBox: "0 0 64 72", "aria-hidden": "true" });
     const add = (tag, a) => g.appendChild(s(tag, a));
-    add("path", { class: "ground", d: "M0 124C60 100 120 116 176 108C240 98 300 116 352 106V150H0z" });
-    const cx = 176;
+    const cx = 32;
     if (kind === "trophy") {
-      add("rect", { class: "base", x: cx - 30, y: 116, width: 60, height: 16, rx: 4 });
-      add("rect", { class: "paper", x: cx - 16, y: 100, width: 32, height: 18, rx: 3 });
-      add("path", { class: "paper", d: "M" + (cx - 26) + " 20h52v30a26 26 0 0 1-52 0z" });
-      add("path", { class: "line", d: "M" + (cx - 26) + " 28h-14a14 14 0 0 0 16 24M" + (cx + 26) + " 28h14a14 14 0 0 1-16 24M" + cx + " 76v24" });
-      add("path", { class: "coral", d: star(cx, 44, 12) });
+      add("rect", { class: "base", x: cx - 19, y: 58, width: 38, height: 11, rx: 3 });
+      add("rect", { class: "paper", x: cx - 9, y: 46, width: 18, height: 13, rx: 2 });
+      add("path", { class: "line", d: "M" + (cx - 17) + " 12h-9a9 9 0 0 0 10 16M" + (cx + 17) + " 12h9a9 9 0 0 1-10 16" });
+      add("path", { class: "paper", d: "M" + (cx - 17) + " 5h34v18a17 17 0 0 1-34 0z" });
+      add("path", { class: "coral", d: star(cx, 21, 9) });
     } else if (kind === "medal") {
-      add("path", { class: "violet", d: "M" + (cx - 26) + " 10h18l14 34h-18zM" + (cx + 26) + " 10h-18l-14 34h18z" });
-      add("circle", { class: "sun", cx: cx, cy: 74, r: 30 });
-      add("circle", { class: "paper", cx: cx, cy: 74, r: 18 });
-      add("path", { class: "coral", d: star(cx, 74, 10) });
+      add("path", { class: "violet", d: "M" + (cx - 14) + " 3h12l8 22H" + (cx - 6) + "zM" + (cx + 14) + " 3H" + (cx + 2) + "l-8 22h12z" });
+      add("circle", { class: "sun", cx: cx, cy: 46, r: 22 });
+      add("circle", { class: "paper", cx: cx, cy: 46, r: 13 });
+      add("path", { class: "coral", d: star(cx, 46, 7) });
     } else {
-      add("path", { class: "line", d: "M" + (cx - 20) + " 128V22" });
-      add("path", { class: "coral", d: "M" + (cx - 20) + " 24h56l-12 16 12 16h-56z" });
-      add("rect", { class: "base", x: cx - 40, y: 120, width: 40, height: 12, rx: 4 });
+      add("path", { class: "line", d: "M" + (cx - 12) + " 66V6" });
+      add("path", { class: "coral", d: "M" + (cx - 12) + " 7h34l-8 10 8 10h-34z" });
+      add("rect", { class: "base", x: cx - 24, y: 60, width: 24, height: 9, rx: 3 });
     }
-    // confetti
-    [[70, 34, -25, "coral"], [278, 30, 30, "mint"], [96, 86, 15, "violet"], [262, 88, -40, "paper"], [44, 104, 50, "mint"], [304, 104, -10, "coral"]]
-      .forEach(([x, y, r, c]) => add("rect", { class: c + " bit", x: x, y: y, width: 12, height: 6, rx: 1, transform: "rotate(" + r + " " + (x + 6) + " " + (y + 3) + ")" }));
-    add("path", { class: "paper bit", d: star(228, 24, 7) });
-    add("path", { class: "paper bit", d: star(124, 54, 5) });
     return g;
   }
+  function star(cx, cy, r) {
+    const q = r * 0.32;
+    return "M" + cx + " " + (cy - r) + "L" + (cx + q) + " " + (cy - q) + "L" + (cx + r) + " " + cy + "L" + (cx + q) + " " + (cy + q) +
+      "L" + cx + " " + (cy + r) + "L" + (cx - q) + " " + (cy + q) + "L" + (cx - r) + " " + cy + "L" + (cx - q) + " " + (cy - q) + "Z";
+  }
 
-  App.prototype.dailyText = function (no, deck, r) {
-    return this.o.title + " No. " + no + " · " + deck.name + "\n" + r.marks.map((x) => (x ? "✓" : "✗")).join("") + "  " + r.score + "/" + r.length;
+  // ---- sharing: a picture of your path, your score and a way in -------------------
+
+  App.prototype.shareLink = function () {
+    if (this.o.shareUrl !== undefined) return this.o.shareUrl || "";
+    return /^https?:$/.test(location.protocol) ? location.origin + location.pathname : "";
+  };
+  const tickRow = (list) => list.map((x) => (x ? "✓" : "✗")).join("");
+  App.prototype.dailyShare = function (no, deck, r) {
+    return { heading: this.o.title + " No. " + no, name: deck.name, score: r.score + " of " + r.length, marks: r.marks,
+      text: this.o.title + " No. " + no + " · " + deck.name + "\n" + tickRow(r.marks) + "  " + r.score + "/" + r.length };
+  };
+  App.prototype.gameShare = function (deck, g, list) {
+    return { heading: this.o.title, name: deck.name, score: g.score + " right", marks: list,
+      text: this.o.title + " · " + deck.name + "\n" + g.score + " right, best streak " + g.bestStreak + "\n" + tickRow(list) };
   };
 
-  App.prototype.share = async function (text, btn) {
-    const old = btn.textContent;
+  // The share picture, drawn in the game's own look. Also makes the link preview.
+  function drawShare(canvas, data) {
+    const W = canvas.width = 1200, H = canvas.height = 630, x = canvas.getContext("2d");
+    const ink = "#1B1530", font = (w, px) => w + " " + px + 'px Rubik, system-ui, sans-serif';
+    const box = (l, t, w, hh, r, fill, line) => {
+      x.beginPath();
+      x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + hh, r); x.arcTo(l + w, t + hh, l, t + hh, r); x.arcTo(l, t + hh, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath();
+      x.fillStyle = fill; x.fill();
+      if (line) { x.lineWidth = line; x.strokeStyle = ink; x.stroke(); }
+    };
+    x.fillStyle = "#FFD23F"; x.fillRect(0, 0, W, H);
+    x.lineWidth = 20; x.strokeStyle = ink; x.strokeRect(10, 10, W - 20, H - 20);
+    x.fillStyle = ink; x.textBaseline = "alphabetic";
+    x.font = font(800, 62); x.fillText(data.heading, 68, 120);
+    x.font = font(700, 44); x.fillText(data.name, 68, 396, 620);
+    x.font = font(800, 150); x.fillText(data.score, 62, 530, 650);
+    // the path: a road up the right, a tile either side for each answer
+    const m = data.marks.slice(0, 12), cx = 930, rows = Math.max(1, m.length), top = 62, room = H - 124, step = Math.min(76, room / rows);
+    x.lineCap = "round"; x.lineWidth = 16; x.strokeStyle = ink; x.beginPath(); x.moveTo(cx, 26); x.lineTo(cx, H - 26); x.stroke();
+    x.setLineDash([10, 13]); x.lineWidth = 3; x.strokeStyle = "#FFFFFF"; x.beginPath(); x.moveTo(cx, 26); x.lineTo(cx, H - 26); x.stroke(); x.setLineDash([]);
+    m.forEach((ok, i) => {
+      const yy = top + room - (i + 1) * step + (step - Math.min(54, step - 10)) / 2, hh = Math.min(54, step - 10);
+      box(i % 2 ? cx + 20 : cx - 20 - 170, yy + 5, 170, hh, 13, ink);
+      box(i % 2 ? cx + 14 : cx - 14 - 170, yy, 170, hh, 13, ok ? "#FFFFFF" : "#FF7A6B", 5);
+    });
+  }
+
+  App.prototype.share = async function (data, btn) {
+    const old = btn.textContent, link = this.shareLink();
+    const text = data.text + (link ? "\nCan you beat me? " + link : "");
+    const copied = async () => { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; setTimeout(() => { btn.textContent = old; }, 2000); };
     try {
-      if (navigator.share && root.matchMedia && root.matchMedia("(pointer: coarse)").matches) await navigator.share({ text: text });
-      else { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; setTimeout(() => { btn.textContent = old; }, 2000); }
-    } catch (err) { /* the player closed the share sheet */ }
+      if (navigator.share && root.matchMedia && root.matchMedia("(pointer: coarse)").matches) {
+        let files = null;
+        try {
+          if (document.fonts && document.fonts.load) await document.fonts.load('800 62px Rubik');
+          const canvas = document.createElement("canvas");
+          drawShare(canvas, data);
+          const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
+          const file = blob && new File([blob], "rankup.png", { type: "image/png" });
+          if (file && navigator.canShare && navigator.canShare({ files: [file] })) files = [file];
+        } catch (err) { /* share the words alone */ }
+        await navigator.share(files ? { text: text, files: files } : { text: text });
+      } else await copied();
+    } catch (err) {
+      // Closing the share sheet is fine; a sheet that can't open still shouldn't leave the button dead.
+      if (err && err.name === "AbortError") return;
+      try { await copied(); } catch (e) { btn.textContent = "Couldn't share"; setTimeout(() => { btn.textContent = old; }, 2000); }
+    }
   };
 
-  // ---- overlays: details and hints --------------------------------------------------
+  // ---- overlays: details and the rules -----------------------------------------------
 
   App.prototype.overlay = function (content, onClose, stay) {
     this.closeOverlay && this.closeOverlay();
@@ -1161,65 +1428,85 @@
   };
 
   App.prototype.showDetail = function (entry) {
-    const deck = this.deck, card = entry.card;
+    const deck = this.deck, card = entry.card, line = this.g.line, i = line.indexOf(entry);
     const f = Object.assign({}, deck.format);
     f.compactFrom = Math.max(f.compactFrom === null ? Infinity : f.compactFrom || 1000, 1e6);
     f.sig = Math.max(f.sig || 3, 4);
-    const verdict = entry.start ? "The starting tile" : entry.correct ? "Right, first time" : "Wrong, it was moved";
+    const say = (e) => e.card.label + " (" + E.format(e.card.value, deck.format) + ")";
+    const above = line[i + 1], below = line[i - 1], src = card.source ? sourceName(card.source) : "";
     let close;
-    const panel = h("section", { class: "ru-detail", role: "dialog", "aria-modal": "true", "aria-label": card.label, "data-c": entry.correct ? colorFor(card.id) : "coral" },
-      h("div", { style: "display:flex;justify-content:space-between;align-items:flex-start;gap:10px" },
-        h("span", { class: "ru-chip", text: deck.name }),
-        h("button", { class: "ru-btn ru-btn-icon", type: "button", "aria-label": "Close", onclick: () => close() }, icon(CROSS, 18, "#1B1530", 3))),
+    const panel = h("section", { class: "ru-detail", role: "dialog", "aria-modal": "true", "aria-label": card.label },
+      h("button", { class: "ru-plain ru-detail-x", type: "button", "aria-label": "Close", onclick: () => close() }, icon(CROSS, 20, "currentColor", 3)),
       h("h3", { text: card.label }),
-      h("div", { class: "prop", text: deck.property || deck.name }),
       h("div", { class: "big", text: E.format(card.value, f) }),
+      h("div", { class: "prop", text: deck.property || deck.name }),
       card.detail ? h("p", { text: card.detail.replace(/\.?$/, ".") }) : null,
-      h("div", { class: "ru-verdict" }, h("span", { text: "You placed it" }), h("b", { text: verdict })),
-      card.source ? h("a", { href: card.source, target: "_blank", rel: "noopener noreferrer" }, "Read more on Wikipedia", icon("M7 17L17 7M9 7h8v8", 16, "currentColor", 2.6)) : null);
+      above || below ? h("div", { class: "ru-where" },
+        above ? h("div", null, h("span", { text: "Above it: " }), h("b", { text: say(above) })) : null,
+        below ? h("div", null, h("span", { text: "Below it: " }), h("b", { text: say(below) })) : null) : null,
+      src ? h("a", { href: card.source, target: "_blank", rel: "noopener noreferrer" }, "Source: " + src, icon("M7 17L17 7M9 7h8v8", 16, "currentColor", 2.6)) : null);
     close = this.overlay(panel, null, false);
+  };
+
+  /* The first game teaches itself: one line and a hand showing the move, gone
+   * at the first touch. The rules stay behind the ? button. */
+  App.prototype.firstHint = function () {
+    const top = this.deck.top || "Highest";
+    const wide = this.el.clientWidth >= 900;
+    this.hintEl = h("div", { class: "ru-hint" }, h("b", { text: top + " goes at the top. " }), wide ? "Drag the tile to where it belongs, or click a +." : "Drag the tile to where it belongs, or tap a +.");
+    this.wrap.append(this.hintEl);
+    if (this.reduce || !this.hand) return;
+    // Measured from the layout, not the screen: the card may still be bouncing in.
+    const gr = this.game.getBoundingClientRect(), br = this.board.getBoundingClientRect(), tr = this.tray.getBoundingClientRect(), hand = this.hand;
+    const fromX = tr.left - gr.left + hand.offsetLeft + hand.offsetWidth / 2, fromY = tr.top - gr.top + hand.offsetTop + hand.offsetHeight / 2;
+    const toX = br.left - gr.left + this.W / 2, toY = br.top - gr.top + this.trackH - this.board.scrollTop - this.base.gy[this.g.line.length];
+    const w = this.tileW + 6;
+    const ghost = h("div", { class: "ru-ghost", "aria-hidden": "true" },
+      h("div", { class: "ru-hold", style: "position:static;width:" + w + "px;transform:none" }, h("span", { class: "v", text: "?" }), h("span", { class: "l", text: this.g.hand.label })),
+      s("svg", { viewBox: "0 0 24 24", width: 40, height: 40, class: "ru-ghost-hand" }, s("path", { d: "M9 11V5a2 2 0 1 1 4 0v5l5.5 1.2A2 2 0 0 1 20 13.2V17a5 5 0 0 1-5 5h-2a6 6 0 0 1-4.6-2.2L4.6 15a1.8 1.8 0 0 1 2.7-2.3L9 14.3" })));
+    this.game.append(ghost);
+    this.ghostEl = ghost;
+    const at = (x, y) => "translate3d(" + (x - w / 2).toFixed(1) + "px," + (y - TILE_H / 2).toFixed(1) + "px,0)";
+    ghost.animate([
+      { transform: at(fromX, fromY), opacity: 0, offset: 0 },
+      { transform: at(fromX, fromY), opacity: 1, offset: 0.1 },
+      { transform: at(toX, toY), opacity: 1, offset: 0.55 },
+      { transform: at(toX, toY), opacity: 1, offset: 0.82 },
+      { transform: at(toX, toY), opacity: 0, offset: 1 }],
+      { duration: 3200, iterations: Infinity, easing: "ease-in-out" });
+  };
+  App.prototype.dismissHint = function () {
+    if (this.ghostEl) { this.ghostEl.remove(); this.ghostEl = null; }
+    if (this.hintEl) { this.hintEl.remove(); this.hintEl = null; this.st.set("hintsSeen", true); }
   };
 
   App.prototype.showHints = function () {
     if (!this.track) return;
     this.closeOverlay && this.closeOverlay();
-    const el = this.el;
-    el.dataset.hints = "";
-    const top = this.deck.top || "Highest";
-    let box;
-    const close = () => {
-      box.remove();
-      delete el.dataset.hints;
-      this.closeOverlay = null;
-      this.st.set("hintsSeen", true);
-      if (this.hand) this.hand.focus({ preventScroll: true });
-    };
-    const got = h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Got it", onclick: close });
-    const wide = el.clientWidth >= 900;
+    this.dismissHint();
+    const top = this.deck.top || "Highest", wide = this.el.clientWidth >= 900;
     const step = (n, strong, rest) => h("li", null, h("span", { class: "ru-num", text: String(n) }), h("span", null, h("b", { text: strong }), rest));
-    // One card at the top, clear of the tray and the path, on any screen size.
-    box = h("div", { class: "ru-hints", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-hints-title" },
-      h("div", { class: "ru-hints-dim" }),
-      h("div", { class: "ru-hints-card" },
-        h("h2", { id: "ru-hints-title", text: "How to play" }),
-        h("ol", null,
-          step(1, "Drag the yellow tile", (wide ? " onto the path." : " up onto the path.") + " The gap it will land in opens up; let go anywhere."),
-          step(2, wide ? "Or click a gap" : "Or tap a gap", " to drop it there."),
-          step(3, top + " goes at the top.", " A wrong tile costs a heart and hops to where it belongs.")),
-        got));
-    el.append(box);
-    this.closeOverlay = close;
+    const got = h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Got it", onclick: () => close() });
+    const card = h("div", { class: "ru-hints-card", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-hints-title" },
+      h("h2", { id: "ru-hints-title", text: "How to play" }),
+      h("ol", null,
+        step(1, wide ? "Drag the tile" : "Pull the tile up.", wide ? " to the space where it belongs, or click a +." : " It sticks to the nearest space. Let go to place it, or tap a +."),
+        step(2, top + " goes at the top.", " A wrong tile costs a heart and moves to where it belongs."),
+        step(3, "Tap any tile on the path", " to read about it.")),
+      wide ? h("p", { class: "ru-keys", text: "Keys: arrows to choose a space, Enter to place it." }) : null,
+      got);
+    const close = this.overlay(card, null, false);
     got.focus({ preventScroll: true });
   };
 
   // ---- public ------------------------------------------------------------------
 
   root.RankUp = {
-    version: "0.1.0",
+    version: "0.2.0",
     fitText: fitText,
-    betweenText: betweenText,
+    drawShare: drawShare,
+    sourceName: sourceName,
     MIN_VALUE_PX: MIN_VALUE_PX,
-    MIN_GAP_PX: MIN_GAP_PX,
     mount(el, opts) {
       if (!el) throw new Error("RankUp.mount: no element");
       const app = new App(el, opts);
