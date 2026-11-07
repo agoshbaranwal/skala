@@ -626,6 +626,16 @@
     el.append(this.screen, this.live);
     el.addEventListener("keydown", (e) => { this.pointer = false; if (e.key === "Escape" && this.closeOverlay) { e.preventDefault(); this.closeOverlay(); } });
     el.addEventListener("pointerdown", () => { this.pointer = true; }, true);
+    // A drag listens to the whole window, not only the tray: a release can land
+    // anywhere, or never arrive at all (the browser lost the pointer, the window lost
+    // focus). A tile must never stay held with no finger or button on it.
+    if (root.addEventListener) {
+      root.addEventListener("pointermove", (e) => { if (this.drag) this.drag.move(e); }, true);
+      root.addEventListener("pointerup", (e) => { if (this.drag) this.drag.end(e, false); }, true);
+      root.addEventListener("pointercancel", (e) => { if (this.drag) this.drag.end(e, true); }, true);
+      root.addEventListener("blur", () => { if (this.drag) this.drag.end(null, true); });
+      document.addEventListener("visibilitychange", () => { if (document.hidden && this.drag) this.drag.end(null, true); });
+    }
     if (root.ResizeObserver) {
       let lastW = 0, lastH = 0;
       new ResizeObserver(() => {
@@ -2044,7 +2054,8 @@
    * the space's two neighbours light up and the rest fade. On a phone it goes by
    * how far you have pulled up from where you started, so the whole path is within
    * a thumb's reach; with a mouse, or when the tile isn't below the path, the tile
-   * goes where the pointer is. Back to where you started puts it back. */
+   * goes where the pointer is, and takes a space as soon as it touches the path.
+   * Back to where you started puts it back. */
   App.prototype.wireTray = function () {
     let press = null;
     const pullRung = (p) => {
@@ -2055,9 +2066,10 @@
       return clamp((pulled - 16) / Math.max(1, travel), 0, 1) * n;
     };
     const pointRung = (p) => {
-      const tr = this.tray.getBoundingClientRect();
-      if (p.cx >= tr.left && p.cx <= tr.right && p.cy >= tr.top && p.cy <= tr.bottom) return null;
-      const br = this.board.getBoundingClientRect(), n = this.g.line.length;
+      const tr = this.tray.getBoundingClientRect(), br = this.board.getBoundingClientRect(), n = this.g.line.length;
+      // The tile hangs on the pointer: it is on the path once its edge is over the
+      // board, and back with the tray while it is wholly on the tray's side.
+      if (tr.left >= br.right - 1 ? p.cx - (this.tileW + 6) / 2 > br.right : p.cy - 34 > br.bottom) return null;
       const yb = clamp(br.bottom - p.cy, 0, this.Hb);
       if (!this.zipFits()) return clamp((yb - 38) / Math.max(1, this.Hb - 64 - 16), 0, 1) * n;
       return clamp((yb - this.base.gy[0]) / this.base.p, 0, n);
@@ -2070,7 +2082,29 @@
       q.onRung = false;
       q.rungY = null;
     };
+    const end = (e, cancelled) => {
+      if (!press || (e && e.pointerId !== press.id)) return;
+      press = null;
+      if (this.phase !== "drag" || !this.tray.isConnected) return;
+      const j = this.focus;
+      if (cancelled || j === null) this.putBack();
+      else this.place(j);
+    };
+    const move = (e) => {
+      if (!press || e.pointerId !== press.id) return;
+      // The button is up but the release never reached the page: that was the drop.
+      if (e.pointerType === "mouse" && !(e.buttons & 1)) { end(e, false); return; }
+      press.cx = e.clientX; press.cy = e.clientY; press.y = e.clientY - press.top;
+      const t = press.pull ? pullRung(press) : pointRung(press);
+      if (t === null) { this.setFocus(null); follow(press); this.kick(); return; }
+      const cur = this.focus;
+      const next = cur === null || Math.abs(t - cur) > 0.62 ? Math.round(t) : cur;
+      this.setFocus(clamp(next, 0, this.g.line.length));
+    };
+    this.drag = { move, end };
     this.tray.addEventListener("pointerdown", (e) => {
+      // A mouse can't press twice without letting go: an old press we never heard end goes first.
+      if (press && (e.pointerId === press.id || e.pointerType === "mouse")) end(null, true);
       if (this.phase !== "idle" || !this.hand || e.button > 0) return;
       if (e.target.closest && e.target.closest(".ru-tool")) return;
       // In a wide layout the tray is a whole column: only the tile itself lifts.
@@ -2082,24 +2116,6 @@
       this.lift("drag");
       follow(press);
     });
-    this.tray.addEventListener("pointermove", (e) => {
-      if (!press || e.pointerId !== press.id) return;
-      press.cx = e.clientX; press.cy = e.clientY; press.y = e.clientY - press.top;
-      const t = press.pull ? pullRung(press) : pointRung(press);
-      if (t === null) { this.setFocus(null); follow(press); this.kick(); return; }
-      const cur = this.focus;
-      const next = cur === null || Math.abs(t - cur) > 0.62 ? Math.round(t) : cur;
-      this.setFocus(clamp(next, 0, this.g.line.length));
-    });
-    const finish = (e, cancelled) => {
-      if (!press || e.pointerId !== press.id) return;
-      press = null;
-      const j = this.focus;
-      if (cancelled || j === null) this.putBack();
-      else this.place(j);
-    };
-    this.tray.addEventListener("pointerup", (e) => finish(e, false));
-    this.tray.addEventListener("pointercancel", (e) => finish(e, true));
   };
 
   App.prototype.handKeys = function (e) {

@@ -161,11 +161,14 @@ three ways to drag and a Today/New of every page sat in `lab/` while this was de
 - **Dragging, the Magnet:** the tile is tile-sized and sticks to one space at a time.
   Its two neighbours light up, everything else fades. On a phone it goes by how far
   you have pulled up from where you started (the whole path within about 70% of the
-  board), so the thumb needn't reach the top; with a mouse it goes where the pointer
-  is. If the path is too long for the board it gathers on screen as you lift the tile:
+  board), so the thumb needn't reach the top; with a mouse it hangs on the pointer and
+  takes a space as soon as its edge is over the path. If the path is too long for the board it gathers on screen as you lift the tile:
   tiles by the space keep their gap, further ones close up like a dock, and every
   number still shows. The road straightens while it is gathered. Back to where you
-  started puts the tile back. One spring loop moves everything.
+  started puts the tile back. One spring loop moves everything. **A tile is never left
+  held** (his report, 7 Nov 2026: it stuck to the cursor and the game froze): the drag
+  hears a release anywhere on the page, takes a move with the button already up as the
+  drop, and puts the tile back if the window loses focus or the page is hidden.
 - **Moments:** the tile turns over and its number rolls up, then a tick or a cross; a
   wrong tile climbs the path to its place and says how far ("Higher, 3 places"); a
   burst every 5 in a row. Optional sound, made by the browser, off by default.
@@ -225,8 +228,11 @@ motion and the daily puzzle; and the Hub stage: region buttons and search, the t
 every Settings switch remembered, reset (asks first, keeps settings), past puzzles worked out independently
 from the date, carrying on a normal game and a tour after the page is closed, the report email's address and
 contents, and playing with no connection (while a changed file is always fetched fresh); and the one-screen
-home: everything clears the tab bar at 390 by 844 and at 390 by 664, the Categories tab with region names, a
-number on each card, the page scrolling as the web page with search kept on top, Exit back to Categories. `scripts/verify-cards.py` downloads each card's real source page and looks for
+home: everything clears the tab bar at 390 by 844 and at 390 by 664, the Categories tab with region names, only a
+name and a drawing on each card, the page scrolling as the web page with search kept on top, Exit back to Categories; and
+a lifted tile never staying held (`never_stuck`: a release the page lost hold of, a release that never
+arrives, the window losing focus, the page hidden, a cancelled touch, letting go off the window's edge, and
+a tile whose edge is over the path), each check proven by planting the fault it guards against. `scripts/verify-cards.py` downloads each card's real source page and looks for
 its number and the claims in its fact. Writing rules are in `decks/HOW-TO-WRITE-A-DECK.md`.
 
 Facts go through `scripts/fact-sheet.py` (a worksheet of the page's own words) and `scripts/apply-facts.py`,

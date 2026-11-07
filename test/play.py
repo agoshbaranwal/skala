@@ -1359,6 +1359,100 @@ def desktop_drag():
         play(c, "price", "drag", 8 if QUICK else 16, "desktop", random.Random(11))
         shot(c, "desktop-game.png"); contrast(c, "desktop game"); no_sideways(c, "desktop game")
 
+def never_stuck():
+    """A lifted tile never stays held with no button or finger on it (his report, 7 Nov
+    2026: the tile stuck to the cursor and the game froze). The release can reach the
+    page anywhere or not at all; the window can lose focus; and a tile touching the path
+    takes a space."""
+    LINE = "return document.querySelectorAll('.ru-tile').length"
+    # (A game that just ended leaves its last card faded in the tray: that is not a held tile.)
+    HELD = "return !!document.querySelector('.ru-hold') || (!!document.querySelector('.ru-hand.lifted') && document.querySelector('.ru').dataset.state !== 'over')"
+    FOCUS = "return document.querySelector('.ru').dataset.focus"
+    def board_mid(c):
+        b = c.eval("const r=document.querySelector('.ru-board').getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]")
+        return b, (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+    def lift_to(c, tx, ty):
+        steady_hand(c)
+        hx, hy = center(c, ".ru-hand")
+        mouse(c, "mouseMoved", hx, hy, 0); mouse(c, "mousePressed", hx, hy)
+        for i in range(1, 11): mouse(c, "mouseMoved", hx + (tx - hx) * i / 10, hy + (ty - hy) * i / 10); time.sleep(0.016)
+        time.sleep(0.05)
+        return hx, hy
+    def ensure(c):
+        """A game with a tile in hand (three wrong drops end a game)."""
+        if state(c)["over"] or not state(c)["hand"]:
+            c.eval("const a=document.querySelector('[data-act=again]'); if (a) a.click(); return 1"); wait_ready(c)
+        settle_hand(c)
+        return board_mid(c)
+    def settled(c, before, placed, what):
+        wait_ready(c); time.sleep(0.5)
+        n = c.eval(LINE)
+        check(not c.eval(HELD), f"{what}: nothing is left held")
+        check(n == before + (1 if placed else 0), f"{what}: the tile {'lands' if placed else 'goes back'} ({before} -> {n} tiles)")
+    for w, h in ((1000, 570), (1280, 800)):
+        with Chrome(w, h) as c:
+            fresh(c); start(c, "price")
+            b, mx, my = ensure(c)
+            # 1. The page loses hold of the pointer mid-drag; the button comes up over the path.
+            n = c.eval(LINE); lift_to(c, mx, my)
+            check(c.eval(FOCUS) != "", f"{w}: over the path, a space is open")
+            c.eval("document.querySelector('.ru-tray').releasePointerCapture(1); return 1")
+            mouse(c, "mouseReleased", mx, my, 0)
+            settled(c, n, True, f"{w}: release after the page lost hold of the pointer")
+            # 2. The release never arrives: the next thing is a move with no button down.
+            b, mx, my = ensure(c); n = c.eval(LINE); lift_to(c, mx, my)
+            c.eval(f"""document.body.dispatchEvent(new PointerEvent('pointermove', {{pointerId: 1, pointerType: 'mouse', isPrimary: true,
+              buttons: 0, clientX: {mx}, clientY: {my - 20}, bubbles: true}})); return 1""")
+            settled(c, n, True, f"{w}: a move with the button already up drops the tile")
+            mouse(c, "mouseReleased", mx, my - 20, 0); time.sleep(0.2)
+            # 3. The window loses focus mid-drag (another app, a screenshot, a call).
+            b, mx, my = ensure(c); n = c.eval(LINE); lift_to(c, mx, my)
+            c.eval("window.dispatchEvent(new Event('blur')); return 1")
+            settled(c, n, False, f"{w}: the window losing focus mid-drag")
+            mouse(c, "mouseReleased", mx, my, 0); time.sleep(0.3)
+            check(c.eval(LINE) == n and not c.eval(HELD), f"{w}: the button coming up later changes nothing")
+            # 4. Let go beyond the right edge of the window: back to the tray, not onto the path.
+            b, mx, my = ensure(c); n = c.eval(LINE); lift_to(c, w + 40, my)
+            mouse(c, "mouseReleased", w + 40, my, 0)
+            settled(c, n, False, f"{w}: let go off the right edge of the window")
+            # 5. The tile hangs on the pointer: its edge over the path opens a space; clear of it, none.
+            b, mx, my = ensure(c)
+            hx, hy = center(c, ".ru-hand")
+            mouse(c, "mouseMoved", hx, hy, 0); mouse(c, "mousePressed", hx, hy)
+            half = c.eval("return document.querySelector('.ru-hold').getBoundingClientRect().width / 2")
+            for x in (hx - 30, b[2] + half + 14):
+                mouse(c, "mouseMoved", x, my); time.sleep(0.05)
+            check(c.eval(FOCUS) == "", f"{w}: a tile wholly clear of the path opens no space")
+            mouse(c, "mouseMoved", b[2] + half - 10, my); time.sleep(0.08)
+            check(c.eval(FOCUS) != "", f"{w}: a tile whose edge is over the path opens a space")
+            n = c.eval(LINE)
+            mouse(c, "mouseReleased", b[2] + half - 10, my, 0)
+            settled(c, n, True, f"{w}: let go with the tile's edge over the path")
+            # 6. And the game still plays normally afterwards.
+            c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
+            play(c, "price", "drag", 3, f"{w} after the stuck checks", random.Random(w))
+    with phone_c() as c:
+        touch_on(c); fresh(c); start(c, "price")
+        for what, interrupt in (("the window losing focus", "window.dispatchEvent(new Event('blur'))"),
+                                ("the page being hidden", "Object.defineProperty(document, 'hidden', {value: true, configurable: true}); document.dispatchEvent(new Event('visibilitychange')); delete document.hidden")):
+            settle_hand(c)
+            n = c.eval(LINE); hx, hy = center(c, ".ru-hand")
+            c.send("Input.dispatchTouchEvent", type="touchStart", touchPoints=[{"x": hx, "y": hy}])
+            check(seek(c, 1, lambda x, y: c.send("Input.dispatchTouchEvent", type="touchMove", touchPoints=[{"x": x, "y": y}]), hx, hy - 8, 0, 5) is not None, f"phone, {what}: the finger reaches a space")
+            c.eval(interrupt + "; return 1")
+            settled(c, n, False, f"phone, {what} mid-drag")
+            c.send("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[]); time.sleep(0.3)
+            check(c.eval(LINE) == n and not c.eval(HELD), f"phone, {what}: lifting the finger later changes nothing")
+        # A cancelled touch (the phone took the gesture) puts the tile back, and the next drag works.
+        settle_hand(c)
+        n = c.eval(LINE); hx, hy = center(c, ".ru-hand")
+        c.send("Input.dispatchTouchEvent", type="touchStart", touchPoints=[{"x": hx, "y": hy}])
+        seek(c, 1, lambda x, y: c.send("Input.dispatchTouchEvent", type="touchMove", touchPoints=[{"x": x, "y": y}]), hx, hy - 8, 0, 5)
+        c.send("Input.dispatchTouchEvent", type="touchCancel", touchPoints=[])
+        settled(c, n, False, "phone, a cancelled touch")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
+        play(c, "price", "touch", 3, "phone after the stuck checks", random.Random(9))
+
 def desktop_tap_keys():
     with Chrome(1280, 800) as c:
         fresh(c); play(c, "boxoffice", "tap", 5 if QUICK else 10, "desktop", random.Random(13))
@@ -1451,7 +1545,7 @@ def daily():
 if __name__ == "__main__":
     t0 = time.time()
     runs = [phone_home_hints, phone_hub, phone_pages, phone_archive, phone_carry, phone_report, phone_learning, phone_stars, phone_challenge, phone_tour, phone_tap, phone_touch, slow_phone, phone_keys, phone_details_end, phone_long_path, phone_round2, phone_levels, phone_variety, header, phone_320, fits,
-            desktop_drag, desktop_tap_keys, desktop_home, themes, reduced, daily, offline]
+            desktop_drag, never_stuck, desktop_tap_keys, desktop_home, themes, reduced, daily, offline]
     only = [a for a in sys.argv[1:] if a != "quick"]
     if only: runs = [r for r in runs if r.__name__ in only or any(r.__name__.startswith(o) for o in only)]
     for run in runs:
