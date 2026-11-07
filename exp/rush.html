@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RankUp · Rush</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="exp.css">
+<style>
+  .clock { position: relative; height: 12px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+  .clock i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--vio); border-radius: 999px; transition: width .25s linear; }
+  .clock.low i { background: var(--coral); }
+  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .row h1 { font-size: 23px; }
+  .score { font-weight: 800; font-size: 22px; }
+  .dock { position: sticky; bottom: 0; padding: 10px 0 calc(6px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 22%); }
+  .wait { text-align: center; font-weight: 700; font-size: 14px; color: var(--mut); }
+  .path.shake { animation: shake .25s; }
+</style>
+</head>
+<body data-variant="rush">
+<div class="app" id="app"></div>
+<script src="../src/engine.js"></script>
+<script src="common.js"></script>
+<script>
+/* C: Rush. 60 seconds to place as many tiles as you can. The clock starts at
+ * your first tap. A wrong tile costs 3 seconds. Every 4 tiles a new category
+ * starts, so the path never gets long and every choice stays quick. */
+(async function () {
+  const { E, h } = LAB, app = document.getElementById("app");
+  const decks = await LAB.decks();
+  const beat = LAB.param("s") !== null ? +LAB.param("s") : null;
+  const TIME = 60, PENALTY = 3, PER = 4;
+  let best = 0;
+  try { best = +localStorage.getItem("lab:rush:best") || 0; } catch (e) { /* private */ }
+
+  function run(seed, given) {
+    const rand = E.rng(seed);
+    const order = LAB.shuffle(decks, rand);
+    let k = 0, right = 0, left = TIME * 1000, started = 0, timer = 0, over = false, lastI = -1, deck, g;
+    const marks = [];
+    const next = () => { deck = order[k++ % order.length]; g = E.createGame(deck, { rand, length: PER, level: "easy" }); lastI = -1; };
+    const remaining = () => (started ? Math.max(0, left - (performance.now() - started)) : left);
+    const draw = (shake) => {
+      const r = remaining();
+      const path = LAB.path(deck, g, pick, lastI);
+      if (shake) path.classList.add("shake");
+      LAB.show(app, 
+        h("div", { class: "bar" }, LAB.logo(), h("span", { class: "pill", text: Math.ceil(r / 1000) + " s" })),
+        h("div", { class: "clock" + (r < 10000 ? " low" : "") }, h("i", { style: "width:" + (100 * r / (TIME * 1000)).toFixed(1) + "%" })),
+        beat !== null && !started ? h("div", { class: "banner", text: "A friend placed " + beat + " in 60 seconds. Same tiles for you." }) : null,
+        h("div", { class: "row" }, h("h1", { text: deck.name }), h("span", { class: "score", text: right + " right" })),
+        path,
+        g.hand ? h("div", { class: "dock" }, LAB.hand(g.hand), !started ? h("p", { class: "wait", text: "The clock starts with your first tap." }) : null) : null);
+    };
+    const pick = (j) => {
+      if (over || g.over) return;
+      if (!started) { started = performance.now(); LAB.log("first"); timer = setInterval(tick, 250); }
+      g.lives = g.maxLives; // no hearts here: the clock is the only limit
+      const res = E.place(g, j);
+      marks.push(res.correct);
+      LAB.log("tile", { ok: res.correct });
+      if (res.correct) right++; else left -= PENALTY * 1000;
+      lastI = res.finalIndex;
+      if (g.over) { draw(!res.correct); setTimeout(() => { if (!over) { next(); draw(); } }, 380); }
+      else draw(!res.correct);
+      if (!res.correct) LAB.toast("−" + PENALTY + " seconds");
+    };
+    const tick = () => {
+      if (over) return;
+      if (remaining() <= 0) { finish(); return; }
+      const pill = app.querySelector(".pill"), bar = app.querySelector(".clock");
+      const r = remaining();
+      if (pill) pill.textContent = Math.ceil(r / 1000) + " s";
+      if (bar) { bar.classList.toggle("low", r < 10000); bar.firstChild.style.width = (100 * r / (TIME * 1000)).toFixed(1) + "%"; }
+    };
+    const finish = () => {
+      over = true; clearInterval(timer);
+      LAB.log("end", { score: right, dur: TIME * 1000 });
+      const was = best;
+      if (right > best) { best = right; try { localStorage.setItem("lab:rush:best", String(best)); } catch (e) { /* private */ } }
+      const words = given !== null ? (right > given ? "You beat your friend's " + given + "!" : right === given ? "A tie with your friend." : "Your friend got " + given + ".") : right > was && was ? "A new best." : "Your best: " + best + ".";
+      const text = "RankUp · Rush\n" + right + " placed right in 60 seconds\n" + LAB.tick(marks.slice(0, 30)) + "\nCan you beat me?";
+      LAB.show(app, 
+        h("div", { class: "bar" }, LAB.logo()),
+        h("div", { class: "grow" }),
+        h("div", { class: "center" }, h("div", { class: "big", text: String(right) }), h("p", { class: "lead", text: "placed right in 60 seconds. " + words })),
+        LAB.squares(marks.slice(0, 40)),
+        h("div", { class: "grow" }),
+        h("button", { class: "btn", type: "button", text: "Send to a friend", onclick: () => LAB.share(text, LAB.linkWith({ seed, s: right })) }),
+        h("button", { class: "btn soft", type: "button", text: "Play again", onclick: () => { LAB.log("again"); run(LAB.seed(), null); } }));
+    };
+    next(); draw();
+  }
+
+  const s = LAB.param("seed");
+  run(s ? +s : LAB.seed(), beat);
+})();
+</script>
+</body>
+</html>

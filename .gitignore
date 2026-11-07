@@ -4,3 +4,4 @@ test/out/
 lab/
 .cache/
 site/
+exp/log.jsonl

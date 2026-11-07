@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RankUp · Know me</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="exp.css">
+<style>
+  .lists { display: flex; gap: 6px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
+  .lists::-webkit-scrollbar { display: none; }
+  .lists button { flex: none; min-height: 40px; padding: 0 15px; border: 0; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); font-weight: 700; font-size: 14.5px; color: var(--mut); }
+  .lists button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .items { display: flex; flex-direction: column; gap: 8px; }
+  .item { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 14px; border: 0; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); font-weight: 700; font-size: 17px; text-align: left; }
+  .item .no { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--soft); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: var(--mut); }
+  .item[data-rank] .no { background: var(--vio); color: #fff; }
+  .item.ok { background: #E2F9EE; } .item.ok .no { background: var(--mint); color: var(--ink); }
+  .item.no-match { background: #FFF0EE; } .item.no-match .no { background: var(--coral); color: var(--ink); }
+  .item small { display: block; font-weight: 500; font-size: 13px; color: var(--mut); }
+  .name { width: 100%; height: 48px; border: 0; border-radius: 14px; padding: 0 14px; background: var(--card); box-shadow: var(--shadow); font: inherit; font-size: 16px; color: var(--ink); }
+  .name::placeholder { color: var(--mut); }
+</style>
+</head>
+<body data-variant="knowme">
+<div class="app" id="app"></div>
+<script src="../src/engine.js"></script>
+<script src="common.js"></script>
+<script>
+/* D: Know me. Not trivia: you put five things in your own order (favourite
+ * first) and send it; friends guess your order and see how well they know you,
+ * then make their own. Ordering is still the game; the people are the reason to
+ * share. Everything travels in the link: nothing is stored anywhere else. */
+(function () {
+  const { h } = LAB, app = document.getElementById("app");
+  const LISTS = [
+    { id: "food", name: "Foods", what: "favourite foods", items: ["Pizza", "Biryani", "Sushi", "Ice cream", "Tacos"] },
+    { id: "trip", name: "Holidays", what: "favourite kinds of holiday", items: ["Beach", "Mountains", "City break", "Road trip", "Staying home"] },
+    { id: "weekend", name: "Weekends", what: "favourite ways to spend a weekend", items: ["Sleeping in", "A party", "Sport", "Films and series", "Seeing family"] },
+    { id: "power", name: "Superpowers", what: "favourite superpowers", items: ["Flying", "Being invisible", "Reading minds", "Teleporting", "Time travel"] },
+    { id: "pet", name: "Pets", what: "favourite pets", items: ["Dog", "Cat", "Fish", "Rabbit", "Parrot"] },
+    { id: "drink", name: "Drinks", what: "favourite drinks", items: ["Coffee", "Tea", "Juice", "Fizzy drinks", "Water"] }
+  ];
+  const find = (id) => LISTS.find((l) => l.id === id);
+  let firstDone = false;
+  const first = () => { if (!firstDone) { firstDone = true; LAB.log("first"); } };
+  const t0 = performance.now();
+
+  // Tap the items in order: the first tap is number 1. Tap a numbered one to take it back.
+  function ranker(list, done) {
+    const order = [];
+    const box = h("div", { class: "items" });
+    const draw = () => {
+      box.replaceChildren(...list.items.map((name, i) => {
+        const at = order.indexOf(i);
+        return h("button", { class: "item", type: "button", "data-rank": at >= 0 ? String(at + 1) : null, "aria-pressed": String(at >= 0),
+          onclick: () => { first(); if (at >= 0) order.splice(at, 1); else order.push(i); draw(); if (order.length === list.items.length) done(order.slice()); } },
+          h("span", { class: "no", text: at >= 0 ? String(at + 1) : "" }), name);
+      }));
+    };
+    draw();
+    return box;
+  }
+
+  function make(listId) {
+    const list = find(listId) || LISTS[0];
+    const nameIn = h("input", { class: "name", type: "text", maxlength: "20", placeholder: "Your first name (optional)", "aria-label": "Your first name, shown to your friends", autocomplete: "given-name" });
+    try { nameIn.value = localStorage.getItem("lab:knowme:name") || ""; } catch (e) { /* private */ }
+    LAB.show(app, 
+      h("div", { class: "bar" }, LAB.logo(), h("span", { class: "pill", text: "Know me" })),
+      h("h1", { text: "How well do your friends know you?" }),
+      h("p", { class: "lead", text: "Put these in your order, favourite first. Then send it: your friends guess your order." }),
+      h("div", { class: "lists", role: "group", "aria-label": "Lists" }, LISTS.map((l) => h("button", { type: "button", "aria-pressed": String(l.id === list.id), text: l.name, onclick: () => make(l.id) }))),
+      nameIn,
+      ranker(list, (order) => ready(list, order, nameIn.value.trim())));
+  }
+
+  function ready(list, order, name) {
+    try { localStorage.setItem("lab:knowme:name", name); } catch (e) { /* private */ }
+    LAB.log("end", { score: 0, dur: Math.round(performance.now() - t0), made: true });
+    const link = LAB.linkWith(Object.assign({ k: list.id, o: order.join("") }, name ? { n: name } : {}));
+    const text = "How well do you know me? Put my " + list.what + " in my order.";
+    LAB.show(app, 
+      h("div", { class: "bar" }, LAB.logo(), h("span", { class: "pill", text: "Know me" })),
+      h("div", { class: "grow" }),
+      h("h1", { text: "Your " + list.what }),
+      h("div", { class: "items" }, order.map((i, k) => h("div", { class: "item", "data-rank": String(k + 1) }, h("span", { class: "no", text: String(k + 1) }), list.items[i]))),
+      h("div", { class: "grow" }),
+      h("button", { class: "btn", type: "button", text: "Send to friends", onclick: () => LAB.share(text, link) }),
+      h("button", { class: "btn soft", type: "button", text: "Change it", onclick: () => make(list.id) }));
+  }
+
+  function guess(list, truth, name) {
+    const who = name || "your friend";
+    LAB.show(app, 
+      h("div", { class: "bar" }, LAB.logo(), h("span", { class: "pill", text: "Know me" })),
+      h("div", { class: "banner", text: "How well do you know " + who + "?" }),
+      h("h1", { text: "Put " + (name ? name + "'s" : "their") + " " + list.what + " in order, favourite first." }),
+      h("p", { class: "lead", text: "Tap them in order. Tap a number to take it back." }),
+      ranker(list, (order) => reveal(list, truth, order, name)));
+  }
+
+  function reveal(list, truth, order, name) {
+    const right = order.filter((x, k) => x === truth[k]).length;
+    LAB.log("end", { score: right, dur: Math.round(performance.now() - t0), link: true });
+    const who = name || "your friend";
+    const text = "I got " + right + " of 5 on " + (name ? name + "'s" : "your") + " " + list.what + ".";
+    LAB.show(app, 
+      h("div", { class: "bar" }, LAB.logo(), h("span", { class: "pill", text: "Know me" })),
+      h("div", { class: "center" }, h("div", { class: "big", text: right + " of 5" }), h("p", { class: "lead", text: right >= 4 ? "You know " + who + " well." : right >= 2 ? "Not bad." : "Time to get to know " + who + " better." })),
+      LAB.squares(order.map((x, k) => x === truth[k])),
+      h("p", { class: "small", text: (name ? name + "'s" : "Their") + " order:" }),
+      h("div", { class: "items" }, truth.map((i, k) => h("div", { class: "item " + (order[k] === i ? "ok" : "no-match") }, h("span", { class: "no", text: String(k + 1) }),
+        h("span", null, list.items[i], order[k] === i ? null : h("small", { text: "You said " + list.items[order[k]] }))))),
+      h("button", { class: "btn", type: "button", text: "Make your own", onclick: () => { LAB.log("again"); history.replaceState(null, "", location.pathname); make(list.id); } }),
+      h("button", { class: "btn soft", type: "button", text: "Send your score back", onclick: () => LAB.share(text, "") }));
+  }
+
+  const list = find(LAB.param("k")), o = LAB.param("o");
+  const truth = o && /^[0-4]{5}$/.test(o) && new Set(o).size === 5 ? o.split("").map(Number) : null;
+  if (list && truth) guess(list, truth, (LAB.param("n") || "").slice(0, 20));
+  else make("food");
+})();
+</script>
+</body>
+</html>

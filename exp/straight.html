@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RankUp · Straight in</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="exp.css">
+<style>
+  .dock { position: sticky; bottom: 0; padding: 10px 0 calc(6px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 22%); }
+  .how { margin: 0; font-size: 15px; font-weight: 600; }
+</style>
+</head>
+<body data-variant="straight">
+<div class="app" id="app"></div>
+<script src="../src/engine.js"></script>
+<script src="common.js"></script>
+<script>
+/* A: Straight in. The link opens straight into today's puzzle: no home page,
+ * no menu, 5 well-known tiles, tap only, the answer shows at once. The end is
+ * one result and one big button to send it. A friend's link says what to beat. */
+(async function () {
+  const { E, h } = LAB, app = document.getElementById("app");
+  const decks = await LAB.decks();
+  const day = LAB.param("d") || E.utcDay(), no = E.dayNumber(day, "2026-11-01");
+  const beat = LAB.param("s") !== null ? +LAB.param("s") : null;
+  const LEN = 5;
+  let firstDone = false;
+
+  function round(deck, daily) {
+    const rand = daily ? E.rng(E.hash("viral:" + day + ":" + deck.id)) : Math.random;
+    const g = E.createGame(deck, { rand, length: LEN, level: "easy" });
+    const marks = [], t0 = performance.now();
+    let last = -1;
+    const draw = () => {
+      const head = h("div", { class: "bar" }, LAB.logo(), h("span", { class: "pill", text: (daily ? "No. " + no + " · " : "") + marks.length + " of " + LEN }));
+      LAB.show(app, head,
+        beat !== null && daily && !marks.length ? h("div", { class: "banner", text: "A friend got " + beat + " of " + LEN + " on today's puzzle. Can you beat it?" }) : null,
+        h("h1", { text: deck.name }),
+        h("p", { class: "how", text: (deck.top || "Highest") + " at the top. Tap the + where it goes." }),
+        LAB.path(deck, g, pick, last),
+        g.hand ? h("div", { class: "dock" }, LAB.hand(g.hand)) : null);
+    };
+    const pick = (j) => {
+      if (g.over) return;
+      if (!firstDone) { firstDone = true; LAB.log("first"); }
+      g.lives = g.maxLives; // no hearts here: every game is all 5 tiles
+      const res = E.place(g, j);
+      marks.push(res.correct);
+      last = res.finalIndex;
+      LAB.log("tile", { ok: res.correct });
+      draw();
+      if (!res.correct) LAB.toast((res.finalIndex > j ? "Higher, " : "Lower, ") + Math.abs(res.finalIndex - j) + (Math.abs(res.finalIndex - j) === 1 ? " place" : " places"));
+      if (g.over) setTimeout(() => end(deck, daily, marks, performance.now() - t0), 700);
+    };
+    draw();
+  }
+
+  function end(deck, daily, marks, dur) {
+    const score = marks.filter(Boolean).length;
+    LAB.log("end", { score, dur: Math.round(dur), daily });
+    if (daily) try { localStorage.setItem("lab:straight:" + day, JSON.stringify({ score, marks })); } catch (e) { /* private */ }
+    const text = "RankUp" + (daily ? " No. " + no : "") + " · " + deck.name + "\n" + LAB.tick(marks) + "  " + score + "/" + LEN + (daily ? "\nCan you beat me?" : "");
+    const link = daily ? LAB.linkWith({ d: day, s: score }) : location.href.split("?")[0];
+    const words = beat !== null && daily ? (score > beat ? "You beat your friend's " + beat + "!" : score === beat ? "A tie with your friend." : "Your friend got " + beat + ".") : score === LEN ? "Every one right." : "";
+    LAB.show(app, 
+      h("div", { class: "bar" }, LAB.logo(), daily ? h("span", { class: "pill", text: "No. " + no }) : null),
+      h("div", { class: "grow" }),
+      h("div", { class: "center" }, h("div", { class: "big", text: score + " of " + LEN }), h("p", { class: "lead", text: deck.name + (words ? ". " + words : "") })),
+      LAB.squares(marks),
+      h("div", { class: "grow" }),
+      h("button", { class: "btn", type: "button", text: "Send to a friend", onclick: () => LAB.share(text, link) }),
+      h("button", { class: "btn soft", type: "button", text: "Play another", onclick: () => { LAB.log("again"); round(decks[Math.floor(Math.random() * decks.length)], false); } }),
+      daily ? h("p", { class: "small center", text: "A new puzzle every day." }) : null);
+  }
+
+  round(LAB.dailyDeck(decks, day), true);
+})();
+</script>
+</body>
+</html>

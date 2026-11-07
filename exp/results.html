@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RankUp experiments · Results</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="exp.css">
+<style>
+  .app { max-width: 900px; }
+  .wrap { overflow-x: auto; margin: 0 -16px; padding: 0 16px; }
+  table { width: 100%; min-width: 620px; border-collapse: collapse; background: var(--card); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; font-size: 15px; }
+  th, td { padding: 11px 12px; text-align: right; border-bottom: 1px solid var(--hair); }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font-size: 12.5px; font-weight: 700; color: var(--mut); vertical-align: bottom; line-height: 1.2; }
+  tbody td { font-weight: 700; }
+  tbody td:first-child { font-weight: 800; }
+  tr:last-child td { border-bottom: 0; }
+  dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 14px; line-height: 1.35; }
+  dt { font-weight: 800; } dd { margin: 0; color: var(--mut); font-weight: 500; }
+</style>
+</head>
+<body data-variant="results">
+<div class="app">
+  <div class="bar"><a class="brand" href="./"></a><button class="pill" type="button" id="again" style="border:0">Refresh</button></div>
+  <h1>Results</h1>
+  <p class="lead" id="sum">Loading the log...</p>
+  <div class="wrap"><table id="t"></table></div>
+  <div class="card">
+    <dl>
+      <dt>People</dt><dd>Phones that opened this version. Each phone gets a random code; no names.</dd>
+      <dt>From a link</dt><dd>Of those, how many came from a friend's link.</dd>
+      <dt>Link to play</dt><dd>Of the people who came from a link, the share who played. The strongest sign a version spreads.</dd>
+      <dt>To first move</dt><dd>Typical seconds from opening the page to the first tap that plays. Lower is easier to start.</dd>
+      <dt>Game length</dt><dd>Typical seconds for one game.</dd>
+      <dt>Games each</dt><dd>Games finished per person who finished one. Above 1 means people play again.</dd>
+      <dt>Shares</dt><dd>Share taps per finished game.</dd>
+    </dl>
+  </div>
+  <p class="small">The log is <b>exp/log.jsonl</b> in the experiments folder. Delete it to start counting again.</p>
+</div>
+<script src="../src/engine.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  const { h } = LAB;
+  document.querySelector(".brand").replaceWith(LAB.logo());
+  const NAMES = { straight: "A Straight in", hilo: "B This or that", rush: "C Rush", knowme: "D Know me" };
+  const median = (xs) => { if (!xs.length) return null; const a = xs.slice().sort((p, q) => p - q), m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+  const sec = (ms) => (ms === null ? "–" : (ms / 1000 < 10 ? (ms / 1000).toFixed(1) : Math.round(ms / 1000)) + " s");
+  const pct = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "–");
+  async function load() {
+    let lines = [];
+    try { const r = await fetch("log.jsonl", { cache: "no-store" }); if (r.ok) lines = (await r.text()).split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean); } catch (e) { /* none yet */ }
+    const rows = Object.keys(NAMES).map((v) => {
+      const ev = lines.filter((e) => e.v === v);
+      const opens = ev.filter((e) => e.t === "open"), people = new Set(opens.map((e) => e.dev));
+      const fromLink = new Set(opens.filter((e) => e.link).map((e) => e.dev));
+      const firsts = ev.filter((e) => e.t === "first"), players = new Set(firsts.map((e) => e.dev));
+      const ends = ev.filter((e) => e.t === "end" && !e.made), finishers = new Set(ends.map((e) => e.dev));
+      const linkPlayed = [...fromLink].filter((d) => players.has(d)).length;
+      const shares = ev.filter((e) => e.t === "share").length;
+      return [NAMES[v], String(people.size), String(fromLink.size), pct(linkPlayed, fromLink.size), sec(median(firsts.map((e) => e.ms))),
+        sec(median(ends.map((e) => e.dur).filter((x) => typeof x === "number"))), finishers.size ? (ends.length / finishers.size).toFixed(1) : "–",
+        ends.length ? (shares / ends.length).toFixed(2) : "–"];
+    });
+    document.getElementById("t").replaceChildren(
+      h("thead", null, h("tr", null, ["Version", "People", "From a link", "Link to play", "To first move", "Game length", "Games each", "Shares"].map((x) => h("th", { scope: "col", text: x })))),
+      h("tbody", null, rows.map((r) => h("tr", null, r.map((x) => h("td", { text: x }))))));
+    const devs = new Set(lines.map((e) => e.dev));
+    document.getElementById("sum").textContent = lines.length ? lines.length + " events from " + devs.size + (devs.size === 1 ? " phone." : " phones.") : "Nothing yet. Play a version on a phone connected to this Mac.";
+  }
+  document.getElementById("again").addEventListener("click", load);
+  load();
+})();
+</script>
+</body>
+</html>
