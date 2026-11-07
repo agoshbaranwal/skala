@@ -33,6 +33,16 @@ fs.mkdirSync("dist", { recursive: true });
 fs.writeFileSync("dist/rankup.js", js);
 fs.writeFileSync("dist/rankup.css", css);
 fs.writeFileSync("dist/decks.json", decks + "\n");
+// Stamp the addresses in index.html with each file's content, so a browser that kept
+// an old copy fetches the new one (a phone played a two-rounds-old game on 7 Nov 2026).
+import("node:crypto").then(({ createHash }) => {
+  const stamp = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);
+  const page = fs.readFileSync("index.html", "utf8")
+    .replace(/dist\/rankup\.css(\?v=\w+)?/, "dist/rankup.css?v=" + stamp(css))
+    .replace(/dist\/rankup\.js(\?v=\w+)?/, "dist/rankup.js?v=" + stamp(js))
+    .replace(/dist\/decks\.json(\?v=\w+)?/, "dist/decks.json?v=" + stamp(decks));
+  fs.writeFileSync("index.html", page);
+});
 console.log("dist/rankup.js  " + kb(js));
 console.log("dist/rankup.css " + kb(css));
 console.log("dist/decks.json " + kb(decks) + ", " + index.decks.length + " decks");

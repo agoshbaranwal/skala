@@ -1014,6 +1014,12 @@
       for (let j = 0; j < count; j++) {
         const el = h("button", { class: "ru-gap", type: "button", "data-space": String(j), "aria-label": this.spaceName(j), onclick: () => this.tapGap(j) },
           h("span", { class: "dot", "aria-hidden": "true", text: "+" }));
+        // Pointing at a + (or tabbing to it) lights up the two tiles it sits between.
+        const show = (on) => { if (this.phase !== "idle") return; const line = this.g.line; [line[j - 1], line[j]].forEach((e) => { const it = e && this.items.get(e.card.id); if (it) it.el.classList.toggle("near", on); }); };
+        el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") show(true); });
+        el.addEventListener("pointerleave", () => show(false));
+        el.addEventListener("focus", () => show(true));
+        el.addEventListener("blur", () => show(false));
         this.track.insertBefore(el, first);
         this.gaps.push({ el, j });
       }
@@ -1901,6 +1907,7 @@
     version: "0.3.0",
     fitText: fitText,
     spring: spring,
+    icons: ICONS,
     drawShare: drawShare,
     sourceName: sourceName,
     MIN_VALUE_PX: MIN_VALUE_PX,
