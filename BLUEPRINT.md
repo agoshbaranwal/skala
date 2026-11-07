@@ -116,6 +116,8 @@ one ink; Rubik. Dark is a separate palette, only when chosen.
   carry on if there is one, Today, World Tour and Quick play, **Pick a category** (four: the ones played
   lately, then the first of each region) and **All 38 categories**. It fits a phone under Safari's bars
   (390 by 664); a check holds it there. The welcome line and the chips went (the numbers are on You).
+  **No moving demo on the Today card** (his ruling, 7 Nov 2026: "I absolutely hate this animation" — the
+  three small tiles with one dropping in are gone; the title has the card's full width).
 - **Categories** is a tab of its own: Easy / Medium / Hard with a line on what each deals, then search and
   the region buttons, which stay on top while the cards scroll under them; the cards come region by
   region under the region's name. Each card is the region's **bold colour** (sunflower, violet, mint,

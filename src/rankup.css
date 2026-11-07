@@ -194,25 +194,12 @@ button.ru-mode:active { transform: scale(0.98); }
 .ru-quick { background: var(--ru-mint); }
 .ru-quick .art { color: rgba(23, 18, 43, 0.16); }
 .ru-daily { grid-column: 1 / -1; background: var(--ru-sun); justify-content: flex-start; gap: 6px; min-height: 0; cursor: default; }
-.ru-daily h2 { position: relative; margin: 2px 0 0; padding-right: 112px; font-weight: 800; font-size: 31px; letter-spacing: -1.2px; line-height: 1; overflow-wrap: anywhere; }
+.ru-daily h2 { position: relative; margin: 2px 0 0; font-weight: 800; font-size: 31px; letter-spacing: -1.2px; line-height: 1; overflow-wrap: anywhere; }
 .ru-daily p { position: relative; margin: 0; font-weight: 500; font-size: 15px; line-height: 1.35; }
 .ru-daily p b { font-weight: 700; }
 .ru-mode-row { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .ru-daily .ru-btn-primary { background: #17122B; color: #FFFFFF; min-height: 48px; padding: 0 24px; font-size: 16px; }
 .ru-daily .ru-btn-soft { min-height: 48px; font-size: 15px; }
-.ru-daily-done h2 { padding-right: 0; }
-/* The game in three small tiles. */
-.ru-demo { position: absolute; right: 14px; top: 14px; width: 104px; height: 96px; }
-.ru-demo i { position: absolute; left: 0; width: 92px; height: 26px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(23, 18, 43, 0.14), 0 3px 8px rgba(23, 18, 43, 0.08); display: flex; align-items: center; padding-left: 8px; font: 800 10.5px var(--ru-font); font-style: normal; color: #17122B; white-space: nowrap; overflow: hidden; }
-.ru-demo .a { top: 2px; }
-.ru-demo .c { top: 66px; background: #EEEAFF; }
-.ru-demo .b { top: 34px; left: 10px; background: #5A3FE0; color: #FFFFFF; animation: ru-demo 3.6s cubic-bezier(.3, .8, .3, 1) infinite; }
-@keyframes ru-demo {
-  0%, 12% { transform: translate(34px, 70px) rotate(-3deg); opacity: 0; }
-  22% { opacity: 1; }
-  48% { transform: none; opacity: 1; background: #5A3FE0; color: #FFFFFF; }
-  62%, 100% { transform: none; opacity: 1; background: #3DDC97; color: #17122B; }
-}
 .ru-marks { display: flex; gap: 4px; flex-wrap: wrap; }
 .ru-mark { width: 24px; height: 24px; border-radius: 7px; display: flex; align-items: center; justify-content: center; background: var(--ru-mint); color: #17122B; }
 .ru-mark[data-ok="false"] { background: var(--ru-coral); }
@@ -669,7 +656,6 @@ div.ru-row { cursor: default; }
 }
 .ru[data-motion="reduce"] .ru-hand.arrive, .ru[data-motion="reduce"] .ru-panel,
 .ru[data-motion="reduce"] .ru-tile.right { animation-name: ru-fade !important; }
-.ru[data-motion="reduce"] .ru-demo .b { animation: none; transform: none; opacity: 1; background: #3DDC97; color: #17122B; }
 
 /* Small phones (320-359 px): everything must still fit. Keep this block last. */
 @container rankup (max-width: 359px) {
@@ -695,8 +681,7 @@ div.ru-row { cursor: default; }
   .ru-hello { font-size: 24px; }
   .ru-mode { padding: 14px; min-height: 124px; }
   .ru-mode .t { font-size: 18.5px; }
-  .ru-daily h2 { font-size: 29px; padding-right: 96px; }
-  .ru-demo { transform: scale(.86); transform-origin: top right; }
+  .ru-daily h2 { font-size: 29px; }
   .ru-level { padding: 0 13px; font-size: 14px; }
   .ru-grid { gap: 8px; }
   .ru-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

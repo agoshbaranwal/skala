@@ -345,6 +345,9 @@ def phone_home_hints():
           return ['[data-play=daily]', '[data-act=tour]', '[data-act=quick]'].map(q => document.querySelector(q).getBoundingClientRect().bottom <= bar)""")
         check(all(seen), f"today's puzzle, World Tour and Quick play all show without scrolling {seen}")
         check(not c.eval("return !!document.querySelector('.ru-toppill')"), "a first visit has no pill by the gear")
+        # His ruling (7 Nov 2026): nothing moves on the Today card.
+        moving = c.eval("return [...document.querySelectorAll('.ru-daily, .ru-daily *')].filter(e => getComputedStyle(e).animationName !== 'none').map(e => e.className)")
+        check(not moving, f"nothing on the Today card is animated {moving}")
         # Home is one screen (his pick B): everything on it clears the tab bar, even
         # under an iPhone's Safari bars (390 by 664 left for the page).
         FITS = """const bar = document.querySelector('.ru-tabs').getBoundingClientRect().top;

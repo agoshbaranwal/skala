@@ -959,7 +959,6 @@
     const going = Array.isArray(moves) && moves.length > 0;
     const top = (deck.top || "Highest").toLowerCase();
     return h("section", { class: "ru-mode ru-daily", "aria-label": "Today's puzzle" },
-      dailyDemo(deck),
       h("span", { class: "k", text: "Today · No. " + no }),
       h("h2", { text: deck.name }),
       h("p", { text: going ? moves.length + " of " + this.o.dailyLength + " placed. Pick up where you left off." : "Put " + this.o.dailyLength + " in order, " + top + " at the top." + inRow }),
@@ -967,14 +966,6 @@
         h("button", { class: "ru-btn ru-btn-primary", type: "button", text: going ? "Continue" : "Play", "data-play": "daily", onclick: () => this.start(deck, true) }),
         past));
   };
-
-  // The game in three small tiles: one drops between two others and turns green.
-  function dailyDemo(deck) {
-    const v = deck.cards.map((c) => c.value).sort((a, b) => a - b), n = v.length;
-    const say = (q) => E.format(v[Math.floor(q * (n - 1))], deck.format);
-    return h("div", { class: "ru-demo", "aria-hidden": "true" },
-      h("i", { class: "a", text: say(0.85) }), h("i", { class: "c", text: say(0.2) }), h("i", { class: "b", text: say(0.5) }));
-  }
 
   App.prototype.quickCard = function () {
     return h("button", { class: "ru-mode ru-quick", type: "button", "data-act": "quick", "aria-label": "Quick play: a random category at " + LEVEL_NAMES[this.level()], onclick: () => this.quickPlay() },
