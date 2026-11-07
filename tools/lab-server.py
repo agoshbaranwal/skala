@@ -5,16 +5,19 @@ how long, the score, whether Share was pressed) to POST /log; they are written t
 exp/log.jsonl, one per line. Nothing personal goes in the log: no addresses, no
 names; a device is a random code made on that device.
 
-It also keeps the RankUps people make in "Make your own" (exp/made.json), so a
-link can be short and every RankUp has a scoreboard:
+It also keeps the debates people start in "Settle it" (exp/debates.json), so a
+link can be short and everyone who ranks lands in one result:
 
-    POST /api/made                {q, a: [answers, number 1 first], n, dev}  -> {code}
-    GET  /api/made/<code>?dev=..  -> {q, a, n, mine, plays: [{name, score, of, table}]}
-    POST /api/played              {code, dev, name, score, of, table}         -> {plays}
-    GET  /api/made-summary        -> counts only, for the Results page
+    POST /api/debate        {q, items: [3-6], dev, name, order}   -> the debate as this phone may see it
+    GET  /api/debate/<code>?dev=..                                 -> the same
+    POST /api/rank          {code, dev, name, order, table}        -> the same
+    GET  /api/debate-summary                                       -> counts only, for the Results page
 
-The names on a scoreboard are what players typed for their friends to see. They
-stay in exp/made.json on this Mac (never in git, never in the log).
+An order lists the items' numbers, the top one first. Nobody sees anyone's order
+until their own phone has ranked: before that a phone gets the question, the
+items and the names of who has ranked, never the orders. The names are what
+people typed for their group to see. They stay in exp/debates.json on this Mac
+(never in git, never in the log).
 
     python3 tools/lab-server.py 5192          (then open http://<this Mac>:5192/exp/)
 """
@@ -25,8 +28,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # LAB_DATA points a test run at a folder of its own, so it never touches the real counts.
 DATA = os.environ.get("LAB_DATA") or os.path.join(ROOT, "exp")
 LOG = os.path.join(DATA, "log.jsonl")
-MADE = os.path.join(DATA, "made.json")
-KEYS = {"v", "t", "dev", "at", "ms", "ok", "score", "dur", "daily", "link", "made", "table"}
+DEBATES = os.path.join(DATA, "debates.json")
+KEYS = {"v", "t", "dev", "at", "ms", "ok", "score", "dur", "daily", "link", "made", "table", "what", "n"}
 LETTERS = "abcdefghjkmnpqrstuvwxyz23456789"   # no 0/o, 1/l/i: easy to read out
 LOCK = threading.Lock()
 
@@ -35,25 +38,33 @@ def text(v, most):
 
 def load():
     try:
-        with open(MADE) as f: return json.load(f)
+        with open(DEBATES) as f: return json.load(f)
     except (OSError, ValueError):
         return {}
 
 def save(all_):
-    tmp = MADE + ".tmp"
+    tmp = DEBATES + ".tmp"
     with open(tmp, "w") as f: json.dump(all_, f, ensure_ascii=False, indent=1)
-    os.replace(tmp, MADE)
+    os.replace(tmp, DEBATES)
 
-def board(m):
-    plays = sorted(m.get("plays", []), key=lambda p: (-p["score"], p["at"]))
-    return [{"name": p["name"], "score": p["score"], "of": p["of"], "table": p.get("table", False), "me": False, "dev": p["dev"]} for p in plays]
+def an_order(v, n):
+    """The items' numbers, each once: [2, 0, 1] means item 2 on top."""
+    return isinstance(v, list) and len(v) == n and sorted(x for x in v if isinstance(x, int) and not isinstance(x, bool)) == list(range(n))
 
-def public(m, dev):
-    rows = board(m)
-    for r in rows:
-        r["me"] = bool(dev) and r.pop("dev") == dev and not r["table"]
-        r.pop("dev", None)
-    return {"q": m["q"], "a": m["a"], "n": m["n"], "mine": bool(dev) and m["dev"] == dev, "plays": rows}
+def view(d, dev):
+    """The debate as one phone may see it: the orders only once that phone has ranked."""
+    ranks = d["ranks"]
+    seen = bool(dev) and any(r["dev"] == dev for r in ranks)
+    out = {"q": d["q"], "items": d["items"], "n": d["n"], "mine": bool(dev) and d["dev"] == dev,
+           "count": len(ranks), "names": [r["name"] for r in ranks], "ranked": seen}
+    if seen:
+        out["ranks"] = [{"name": r["name"], "order": r["order"], "table": r["table"], "me": r["dev"] == dev and not r["table"]} for r in ranks]
+    return out
+
+def taken(d, name, dev, table):
+    """Someone else in this debate already goes by this name. The same phone ranking
+    again (or the same name again at that phone's table) is the same person."""
+    return any(r["name"].lower() == name.lower() and not (r["dev"] == dev and r["table"] == table) for r in d["ranks"])
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
@@ -75,19 +86,22 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         u = urlparse(self.path)
-        if u.path.startswith("/api/made/"):
+        if u.path.startswith("/api/debate/"):
             code = u.path.rsplit("/", 1)[-1]
             dev = text(parse_qs(u.query).get("dev", [""])[0], 20)
-            with LOCK: m = load().get(code)
-            return self.json_out(public(m, dev) if m else {"error": "not found"}, 200 if m else 404)
-        if u.path == "/api/made-summary":
+            with LOCK: d = load().get(code)
+            return self.json_out(view(d, dev) if d else {"error": "not found"}, 200 if d else 404)
+        if u.path == "/api/debate-summary":
             with LOCK: all_ = load()
-            plays = [p for m in all_.values() for p in m.get("plays", [])]
+            ds = list(all_.values())
+            people = sorted(len(d["ranks"]) for d in ds)
             return self.json_out({
-                "made": len(all_), "makers": len({m["dev"] for m in all_.values()}),
-                "played": sum(1 for m in all_.values() if m.get("plays")),
-                "byLink": sum(1 for p in plays if not p.get("table")), "atTable": sum(1 for p in plays if p.get("table")),
-                "named": sum(1 for p in plays if p["name"]),
+                "debates": len(ds), "makers": len({d["dev"] for d in ds}),
+                "two": sum(1 for x in people if x >= 2), "three": sum(1 for x in people if x >= 3),
+                "people": people[len(people) // 2] if people else 0,
+                "byLink": sum(1 for d in ds for r in d["ranks"][1:] if not r["table"]),
+                "atTable": sum(1 for d in ds for r in d["ranks"] if r["table"]),
+                "own": sum(1 for d in ds if d.get("own")),
             })
         return super().do_GET()
 
@@ -102,37 +116,44 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             except OSError:
                 pass
             self.send_response(204); self.end_headers(); return
-        if path == "/api/made":
+        if path == "/api/debate":
             b = self.body()
-            q, n, dev = text(b.get("q"), 80), text(b.get("n"), 20), text(b.get("dev"), 20)
-            a = [text(x, 30) for x in b.get("a", [])] if isinstance(b.get("a"), list) else []
-            if not q or not dev or not 4 <= len(a) <= 6 or not all(a) or len({x.lower() for x in a}) != len(a):
-                return self.json_out({"error": "a question and 4 to 6 different answers"}, 400)
+            q, name, dev = text(b.get("q"), 80), text(b.get("name"), 20), text(b.get("dev"), 20)
+            items = [text(x, 30) for x in b.get("items", [])] if isinstance(b.get("items"), list) else []
+            if not q or not dev or not name or not 3 <= len(items) <= 6 or not all(items) or len({x.lower() for x in items}) != len(items) or not an_order(b.get("order"), len(items)):
+                return self.json_out({"error": "a question, 3 to 6 different items, a name and an order"}, 400)
             with LOCK:
                 all_ = load()
                 code = "".join(random.choice(LETTERS) for _ in range(5))
                 while code in all_: code = "".join(random.choice(LETTERS) for _ in range(5))
-                all_[code] = {"q": q, "a": a, "n": n, "dev": dev, "at": int(time.time() * 1000), "plays": []}
+                now = int(time.time() * 1000)
+                all_[code] = {"q": q, "items": items, "n": name, "dev": dev, "at": now, "own": b.get("own") is True,
+                              "ranks": [{"dev": dev, "name": name, "order": b["order"], "table": False, "at": now}]}
                 save(all_)
-            return self.json_out({"code": code})
-        if path == "/api/played":
+                out = view(all_[code], dev)
+            out["code"] = code
+            return self.json_out(out)
+        if path == "/api/rank":
             b = self.body()
             code, dev, name = text(b.get("code"), 10), text(b.get("dev"), 20), text(b.get("name"), 20)
             table = b.get("table") is True
-            score, of = b.get("score"), b.get("of")
-            if not dev or not isinstance(score, int) or not isinstance(of, int) or not 0 <= score <= of <= 6:
-                return self.json_out({"error": "bad play"}, 400)
             with LOCK:
                 all_ = load()
-                m = all_.get(code)
-                if not m: return self.json_out({"error": "not found"}, 404)
-                # One row per phone; at the table (one phone, many people) one row per name.
-                same = (lambda p: p["dev"] == dev and p.get("table") and p["name"].lower() == name.lower()) if table else (lambda p: p["dev"] == dev and not p.get("table"))
-                old = next((p for p in m["plays"] if same(p)), None)
-                if old: old.update({"name": name, "score": score, "of": of})
-                else: m["plays"].append({"dev": dev, "name": name, "score": score, "of": of, "table": table, "at": int(time.time() * 1000)})
+                d = all_.get(code)
+                if not d: return self.json_out({"error": "not found"}, 404)
+                if not dev or not name or not an_order(b.get("order"), len(d["items"])):
+                    return self.json_out({"error": "a name and an order"}, 400)
+                if taken(d, name, dev, table):
+                    return self.json_out({"error": "name taken"}, 409)
+                # One order per phone; at the table (one phone, many people) one per name.
+                same = (lambda r: r["dev"] == dev and r["table"] and r["name"].lower() == name.lower()) if table else (lambda r: r["dev"] == dev and not r["table"])
+                old = next((r for r in d["ranks"] if same(r)), None)
+                if old: old.update({"name": name, "order": b["order"]})
+                else: d["ranks"].append({"dev": dev, "name": name, "order": b["order"], "table": table, "at": int(time.time() * 1000)})
+                if not table and d["dev"] == dev: d["n"] = name
                 save(all_)
-            return self.json_out({"plays": public(m, dev)["plays"]})
+                out = view(d, dev)
+            return self.json_out(out)
         self.send_error(404)
 
     def log_message(self, *args):  # no addresses in the Terminal either
@@ -141,5 +162,5 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 5192
     os.chdir(ROOT)
-    print(f"RankUp experiments on port {port}: /exp/  (log: exp/log.jsonl, made: exp/made.json)")
+    print(f"RankUp experiments on port {port}: /exp/  (log: exp/log.jsonl, debates: exp/debates.json)")
     http.server.ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()

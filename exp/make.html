@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RankUp · Make your own</title>
+<title>RankUp · Settle it</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="exp.css">
 <style>
@@ -16,8 +16,8 @@
   .chip.dark { background: var(--ink); color: #fff; padding-right: 8px; }
   .chip.dark .x { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.18); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .addrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
-  .addrow button { min-width: 72px; border: 0; border-radius: 14px; background: var(--vio); color: #fff; font-weight: 800; font-size: 16px; }
+  .addrow, .namebox { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .addrow button, .namebox button { min-width: 72px; border: 0; border-radius: 14px; padding: 0 16px; background: var(--vio); color: #fff; font-weight: 800; font-size: 16px; }
   .err { margin: 0; color: #B02E1E; font-weight: 700; font-size: 14.5px; }
   .err:empty { display: none; }
   .dock { position: sticky; bottom: 0; padding: 10px 0 calc(6px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 22%); display: flex; flex-direction: column; gap: 8px; }
@@ -25,29 +25,44 @@
   .item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 8px 14px; border: 0; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); font-weight: 700; font-size: 17px; text-align: left; color: var(--ink); }
   .item .no { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--soft); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: var(--mut); }
   .item[data-rank] .no { background: var(--vio); color: #fff; }
-  .item.ok { background: #E2F9EE; } .item.ok .no { background: var(--mint); color: var(--ink); }
-  .item.miss { background: #FFF0EE; } .item.miss .no { background: var(--coral); color: var(--ink); }
-  .item small { display: block; font-weight: 500; font-size: 13px; color: var(--mut); }
-  .preview { background: var(--card); border-radius: 18px; padding: 14px; box-shadow: var(--shadow); font-size: 15.5px; font-weight: 500; line-height: 1.4; }
-  .preview b { font-weight: 800; }
-  .preview .u { display: block; margin-top: 6px; color: #4A30C9; font-weight: 700; font-size: 14px; word-break: break-all; }
-  .board { background: var(--card); border-radius: 18px; padding: 6px 14px; box-shadow: var(--shadow); }
-  .board h2 { margin: 8px 0 4px; font-size: 16px; font-weight: 800; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .board h2 button { border: 0; background: none; padding: 4px 0; color: #4A30C9; font-weight: 700; font-size: 14px; }
-  .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--hair); font-weight: 700; font-size: 16px; }
-  .row:first-of-type { border-top: 0; }
-  .row.me { color: #4A30C9; }
-  .row .s { font-weight: 800; white-space: nowrap; }
-  .row small { font-weight: 500; color: var(--mut); font-size: 13px; }
-  .none { margin: 6px 0 10px; color: var(--mut); font-weight: 500; font-size: 15px; }
+  .back { border: 0; background: var(--card); box-shadow: var(--shadow); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 14px; }
+  .link { align-self: flex-start; border: 0; background: none; padding: 6px 0; color: #4A30C9; font-weight: 700; font-size: 15px; }
+
+  /* the start: ready debates as big coloured buttons */
+  .picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .deb { display: flex; align-items: flex-end; min-height: 74px; padding: 12px 14px; border: 0; border-radius: 18px; text-align: left; font-weight: 800; font-size: 16.5px; line-height: 1.15; letter-spacing: -.2px; color: var(--ink); box-shadow: var(--shadow); overflow-wrap: anywhere; }
+  .deb:active { transform: scale(.98); }
+  .deb.c0 { background: #FFD23F; } .deb.c1 { background: #3DDC97; } .deb.c2 { background: #E1DAFF; }
+  .deb.c3 { background: #FFDAD5; } .deb.c4 { background: #D2E7FF; } .deb.c5 { background: #FFE0C2; }
+  .write { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 58px; padding: 0 16px; border: 0; border-radius: 18px; background: var(--ink); color: #fff; font-weight: 800; font-size: 17px; box-shadow: var(--shadow-up); }
+  .write .plus { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.16); display: inline-flex; align-items: center; justify-content: center; font-size: 21px; }
   .mine { display: flex; flex-direction: column; gap: 6px; }
   .mine a { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px; }
   .mine a span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mine a span:last-child { flex: none; color: var(--mut); font-weight: 600; font-size: 13.5px; }
-  .back { border: 0; background: var(--card); box-shadow: var(--shadow); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 14px; }
+
+  /* the result */
+  .who { margin: -4px 0 0; font-size: 14.5px; font-weight: 600; color: var(--mut); line-height: 1.35; }
+  .calls { display: flex; flex-direction: column; gap: 8px; }
+  .call { border-radius: 18px; padding: 12px 14px; }
+  .call b { display: block; font-size: 13px; font-weight: 800; color: rgba(23, 18, 43, .72); }
+  .call span { display: block; margin-top: 2px; font-size: 18px; font-weight: 800; letter-spacing: -.3px; line-height: 1.2; }
+  .call small { display: block; margin-top: 3px; font-size: 14px; font-weight: 600; color: rgba(23, 18, 43, .78); line-height: 1.3; }
+  .call.odd { background: #FFDAD5; } .call.twin { background: #E1DAFF; } .call.split { background: #FFEDB3; } .call.all { background: #C8F3DD; }
+  .order { display: flex; flex-direction: column; gap: 8px; }
+  .gr { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); font-weight: 700; font-size: 17px; }
+  .gr .no { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--soft); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; }
+  .gr:first-child .no { background: var(--sun); }
+  .gr .nm { min-width: 0; overflow-wrap: anywhere; }
+  .gr .you { flex: none; margin-left: auto; padding: 4px 9px; border-radius: 999px; background: var(--soft); color: var(--mut); font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .gr .you.same { background: #C8F3DD; color: var(--ok); }
+  details.all { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 4px 14px; }
+  details.all summary { padding: 10px 0; font-weight: 800; font-size: 15.5px; cursor: pointer; }
+  .each { padding: 9px 0; border-top: 1px solid var(--hair); font-size: 14.5px; line-height: 1.35; }
+  .each b { font-weight: 800; }
+  .each span { color: var(--mut); font-weight: 500; }
   .turn { text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; }
-  .namebox { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
-  .namebox button { border: 0; border-radius: 14px; padding: 0 16px; background: var(--ink); color: #fff; font-weight: 800; font-size: 15px; }
+  .tick { width: 72px; height: 72px; border-radius: 50%; background: var(--mint); display: flex; align-items: center; justify-content: center; }
 </style>
 </head>
 <body data-variant="make">
@@ -55,105 +70,181 @@
 <script src="../src/engine.js"></script>
 <script src="common.js"></script>
 <script>
-/* E: Make your own, round 2 (his picks, 7 Nov 2026: the maker's own order, and a
- * scoreboard). Write a question your friends can guess, 4 to 6 answers, tap them
- * into your order: that order is the answer. Send a short link to the group, or
- * pass the phone round the table. Everyone who plays lands on one scoreboard,
- * which the maker sees too. The RankUp and its scoreboard are kept by the lab
- * server on the Mac (tools/lab-server.py); if it can't be reached, the RankUp
- * travels in a long link instead, with no scoreboard. */
+/* E: Settle it, round 3 (his pick, 8 Nov 2026: "settle a debate", and it must be
+ * fun enough to share unasked). Someone puts up a list (a ready debate, or their
+ * own question and 3 to 6 things), ranks it, and sends the link to the group.
+ * Everyone ranks the same list; nobody sees anyone's order until they have
+ * ranked. The result is the group's order, the odd one out, your twin, and what
+ * split the group (or what everyone agrees on). One phone can go round the table
+ * too. The lab server on the Mac keeps the debates (tools/lab-server.py).
+ * Round 2 (guess the maker's order, a scoreboard) is in git history. */
 (function () {
   const { E, h } = LAB, app = document.getElementById("app");
-  const MIN = 4, MAX = 6;
-  const STARTERS = ["Who's the oldest in our group?", "Who's the tallest in our group?", "Who replies fastest on WhatsApp?", "Who's most likely to be late?",
-    "Who cooks best in my family?", "My favourite films, best first", "My favourite foods, best first", "The best trips I've been on"];
-  const t0 = performance.now();
-  let firstDone = false;
+  const MIN = 3, MAX = 6;
+  const READY = [
+    { q: "Best SRK film", items: ["Dilwale Dulhania Le Jayenge", "Kuch Kuch Hota Hai", "Swades", "Chak De! India", "Kal Ho Naa Ho"] },
+    { q: "Best mango", items: ["Alphonso", "Dasheri", "Langra", "Kesar", "Chausa"] },
+    { q: "Best street food", items: ["Pani puri", "Vada pav", "Momos", "Chole bhature", "Pav bhaji"] },
+    { q: "Best Indian sweet", items: ["Gulab jamun", "Rasgulla", "Jalebi", "Kaju katli", "Rasmalai"] },
+    { q: "Best biryani", items: ["Hyderabadi", "Lucknowi", "Kolkata", "Malabar", "Ambur"] },
+    { q: "Best India captain", items: ["MS Dhoni", "Virat Kohli", "Sourav Ganguly", "Rohit Sharma", "Kapil Dev"] },
+    { q: "Best tea-time snack", items: ["Samosa", "Pakora", "Biscuits", "Mathri", "Bread pakora"] },
+    { q: "Best Friends character", items: ["Rachel", "Monica", "Phoebe", "Joey", "Chandler", "Ross"] },
+    { q: "Best season", items: ["Summer", "Monsoon", "Winter", "Spring", "Autumn"] },
+    { q: "Best way to travel", items: ["Train", "Flight", "Road trip", "Bus", "Bike"] },
+    { q: "Best pizza topping", items: ["Paneer", "Mushroom", "Pepperoni", "Olives", "Pineapple"] },
+    { q: "Worst chore", items: ["Washing dishes", "Laundry", "Ironing", "Cleaning the bathroom", "Making the bed"] }
+  ];
+  const IDEAS = ["Where shall we eat tonight?", "Which film tonight?", "Where should we go on the trip?", "Best biryani place in town"];
+  const TICK = '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#17122B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  let firstDone = false, ticker = null;
   const first = () => { if (!firstDone) { firstDone = true; LAB.log("first"); } };
+  const stop = () => { clearInterval(ticker); ticker = null; };
 
-  // What this phone remembers.
+  // What this phone remembers (the name carries over from round 2).
   const mem = {
     get(k, d) { try { const v = localStorage.getItem("lab:make:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem("lab:make:" + k, JSON.stringify(v)); } catch (e) { /* private */ } }
   };
   const myName = () => mem.get("name", "");
-  const remember = (answers) => mem.set("used", answers.concat(mem.get("used", []).filter((x) => answers.every((a) => a.toLowerCase() !== x.toLowerCase()))).slice(0, 16));
+  const remember = (items) => mem.set("used", items.concat(mem.get("used", []).filter((x) => items.every((a) => a.toLowerCase() !== x.toLowerCase()))).slice(0, 16));
+  const ord = (k) => k + (k === 1 ? "st" : k === 2 ? "nd" : k === 3 ? "rd" : "th");
+  const list = (names) => names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
 
-  // The lab server keeps RankUps and scoreboards. null when it can't be reached.
+  // The lab server keeps debates. {error} when it says no, null when it can't be reached.
   async function api(path, body) {
     try {
       const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
-      return r.ok ? await r.json() : null;
+      return r.ok ? await r.json() : { error: r.status === 409 ? "taken" : r.status === 404 ? "gone" : "bad" };
     } catch (e) { return null; }
   }
-  // The fallback: the whole RankUp in the link, no scoreboard.
-  const pack = (m) => btoa(unescape(encodeURIComponent(JSON.stringify({ q: m.q, a: m.a, n: m.n })))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  const unpack = (code) => {
-    try {
-      const m = JSON.parse(decodeURIComponent(escape(atob(code.replace(/-/g, "+").replace(/_/g, "/")))));
-      const ok = m && typeof m.q === "string" && Array.isArray(m.a) && m.a.length >= MIN && m.a.length <= MAX && m.a.every((x) => typeof x === "string" && x.trim());
-      return ok ? { q: m.q.slice(0, 80), a: m.a.map((x) => x.slice(0, 30)), n: String(m.n || "").slice(0, 20), plays: null } : null;
-    } catch (e) { return null; }
-  };
-  const linkTo = (made) => made.code ? LAB.linkWith({ c: made.code }) : LAB.linkWith({ m: pack(made) });
-  const who = (made) => made.n || "A friend";
-
+  const get = (code) => api("/api/debate/" + code + "?dev=" + LAB.device());
+  const linkTo = (code) => LAB.linkWith({ c: code });
+  const home = () => { history.replaceState(null, "", location.pathname); start(); };
   const bar = (pill, back) => h("div", { class: "bar" }, back ? h("button", { class: "back", type: "button", text: "Back", onclick: back }) : LAB.logo(), pill ? h("span", { class: "pill", text: pill }) : null);
+  const offline = "Couldn't reach the Mac that keeps debates. Is it on?";
 
-  /* Tap the answers in order: the first tap is number 1; tap a numbered one to
-   * take it back. done(order) gets the answers' indexes, number 1 first. */
-  function ranker(answers, done) {
-    const order = [];
+  /* Tap the items in your order: the first tap is number 1, the last one fills
+   * itself in; tap a numbered one to take it back. done(order) gets the items'
+   * indexes, number 1 first (null while not all are numbered). */
+  function ranker(items, done, shown) {
+    const order = [], at = shown || items.map((_, i) => i);
     const box = h("div", { class: "items" });
-    const draw = () => box.replaceChildren(...answers.map((name, i) => {
-      const at = order.indexOf(i);
-      return h("button", { class: "item", type: "button", "data-rank": at >= 0 ? String(at + 1) : null, "aria-pressed": String(at >= 0),
-        onclick: () => { first(); if (at >= 0) order.splice(at, 1); else order.push(i); draw(); done(order.length === answers.length ? order.slice() : null); } },
-        h("span", { class: "no", text: at >= 0 ? String(at + 1) : "" }), name);
+    const draw = () => box.replaceChildren(...at.map((i) => {
+      const k = order.indexOf(i);
+      return h("button", { class: "item", type: "button", "data-rank": k >= 0 ? String(k + 1) : null, "aria-pressed": String(k >= 0),
+        onclick: () => {
+          first();
+          if (k >= 0) order.splice(k, 1); else order.push(i);
+          if (k < 0 && order.length === items.length - 1) order.push(at.find((x) => order.indexOf(x) < 0));
+          draw(); done(order.length === items.length ? order.slice() : null);
+        } },
+        h("span", { class: "no", text: k >= 0 ? String(k + 1) : "" }), items[i]);
     }));
     draw();
     return box;
   }
+  const nameBox = () => {
+    const el = h("input", { class: "in", type: "text", maxlength: "20", placeholder: "Your first name", "aria-label": "Your first name, shown to the group", autocomplete: "given-name", autocapitalize: "words" });
+    el.value = myName();
+    return el;
+  };
 
-  // A scoreboard, best first. `meName` marks the row that is you.
-  function scoreboard(made, refresh) {
-    const box = h("section", { class: "board", "aria-live": "polite" });
-    const draw = () => {
-      const plays = made.plays || [];
-      LAB.show(box,
-        h("h2", null, h("span", { text: plays.length ? "Scoreboard · " + plays.length + " played" : "Scoreboard" }),
-          refresh ? h("button", { type: "button", text: "Refresh", onclick: async () => { await refresh(); draw(); } }) : null),
-        plays.length ? plays.map((p) => h("div", { class: "row" + (p.me ? " me" : "") },
-          h("span", null, (p.name || "Someone") + (p.me ? " (you)" : ""), p.table ? h("small", { text: " · at the table" }) : null),
-          h("span", { class: "s", text: p.score + " of " + p.of })))
-          : h("p", { class: "none", text: made.mine ? "No one yet. Send it to the group, or pass the phone." : "No one yet." }));
-    };
-    draw();
-    box.redraw = draw;
-    return box;
+  /* ---- the sums ----
+   * Each order lists item numbers, top first. The group's order is by average
+   * place (more first places breaks a tie, then the list's own order). How alike
+   * two orders are: 100% the same order, 0% as far apart as two orders can be. */
+  function tally(items, ranks) {
+    const n = items.length, idx = items.map((_, i) => i);
+    const pos = ranks.map((r) => { const p = []; r.order.forEach((it, k) => { p[it] = k; }); return p; });
+    const avg = idx.map((i) => pos.reduce((s, p) => s + p[i], 0) / pos.length);
+    const firsts = idx.map((i) => pos.filter((p) => p[i] === 0).length);
+    const group = idx.slice().sort((a, b) => avg[a] - avg[b] || firsts[b] - firsts[a] || a - b);
+    const gpos = []; group.forEach((it, k) => { gpos[it] = k; });
+    const most = Math.floor((n * n) / 2);
+    const alike = (p, q) => Math.round(100 * (1 - idx.reduce((s, i) => s + Math.abs(p[i] - q[i]), 0) / most));
+    const out = { group, gpos, pos, alike, odd: null, twin: null, split: null, all: null };
+    const people = ranks.length;
+    // The odd one out: furthest from the group's order, and alone down there.
+    if (people >= 3) {
+      const scores = pos.map((p) => alike(p, gpos)), low = Math.min(...scores);
+      if (low < 100 && scores.filter((x) => x === low).length === 1) {
+        const r = scores.indexOf(low), p = pos[r];
+        const far = group.slice().sort((a, b) => Math.abs(p[b] - gpos[b]) - Math.abs(p[a] - gpos[a]) || gpos[a] - gpos[b])[0];
+        out.odd = { who: r, item: far, put: p[far], group: gpos[far] };
+      }
+    }
+    // Your twin: whoever ranked most like you.
+    const me = ranks.findIndex((r) => r.me);
+    if (me >= 0 && people >= 2) {
+      let best = -1, score = -1;
+      pos.forEach((p, r) => { if (r !== me && alike(pos[me], p) > score) { score = alike(pos[me], p); best = r; } });
+      out.twin = { who: best, score: score, of: people };
+    }
+    // Everyone (or everyone but the odd one out) put the same one top; or what
+    // split the group most. Both leave the odd one out aside: one person against
+    // the rest is the odd one out's story, not a split.
+    const rest = out.odd ? pos.filter((_, r) => r !== out.odd.who) : pos;
+    if (rest.length >= 2) {
+      const top = idx.find((i) => rest.every((p) => p[i] === 0));
+      if (top !== undefined) out.all = { item: top, but: out.odd && pos[out.odd.who][top] !== 0 ? out.odd.who : null };
+      const spread = (i) => Math.max(...rest.map((p) => p[i])) - Math.min(...rest.map((p) => p[i]));
+      const s = group.slice().sort((a, b) => spread(b) - spread(a) || gpos[a] - gpos[b])[0];
+      if (spread(s) >= 2) out.split = { item: s, hi: Math.min(...rest.map((p) => p[s])), lo: Math.max(...rest.map((p) => p[s])) };
+    }
+    return out;
   }
 
-  // ---- making one ----
-  function write(note) {
-    let d = mem.get("draft", null);
-    if (!d || typeof d.q !== "string" || !Array.isArray(d.a)) d = { q: "", a: [] };
-    const save = () => mem.set("draft", d);
+  // ---- the start ----
+  function start(note) {
+    stop();
+    const mine = mem.get("debates", []);
+    const mineBox = mine.length ? h("section", { class: "mine", "aria-label": "Your debates" }, h("p", { class: "lbl", text: "Your debates" })) : null;
+    if (mineBox) mine.slice(-3).reverse().forEach(async (code) => {
+      const a = h("a", { href: linkTo(code) }, h("span", { text: "…" }), h("span", { text: "" }));
+      mineBox.append(a);
+      const d = await get(code);
+      if (!d || d.error) { a.remove(); if (mineBox.childElementCount < 2) mineBox.remove(); return; }
+      a.firstChild.textContent = d.q;
+      a.lastChild.textContent = d.count + " ranked";
+    });
+    LAB.show(app,
+      bar("Settle it"),
+      note ? h("div", { class: "banner", text: note }) : null,
+      h("h1", { text: "Settle a debate" }),
+      h("p", { class: "lead", text: "Everyone ranks the same list. See the group's order, and who's the odd one out." }),
+      h("button", { class: "write", type: "button", onclick: () => { first(); write(); } }, h("span", { class: "plus", "aria-hidden": "true", text: "+" }), "Write your own"),
+      mineBox,
+      h("p", { class: "lbl", text: "Or pick one" }),
+      h("div", { class: "picks" }, READY.map((d, k) => h("button", { class: "deb c" + (k % 6), type: "button", "data-q": d.q, text: d.q,
+        onclick: () => { first(); rankFirst({ q: d.q, items: d.items.slice(), own: false }); } }))));
+  }
+
+  // ---- writing your own ----
+  function write(draft) {
+    stop();
+    let d = draft || mem.get("draft", null);
+    if (!d || typeof d.q !== "string" || !Array.isArray(d.items)) d = { q: "", items: [] };
+    d = { q: d.q, items: d.items.filter((x) => typeof x === "string").slice(0, MAX), own: true };
+    const save = () => mem.set("draft", { q: d.q, items: d.items });
     const err = h("p", { class: "err", role: "status" });
-    const q = Object.assign(h("input", { class: "in", type: "text", maxlength: "80", placeholder: "Write a question", "aria-label": "Your question", enterkeyhint: "next",
-      oninput: () => { first(); d.q = q.value; save(); err.textContent = ""; },
+    const q = Object.assign(h("input", { class: "in", type: "text", maxlength: "80", placeholder: "What's the debate?", "aria-label": "The debate", enterkeyhint: "next",
+      oninput: () => { d.q = q.value; save(); err.textContent = ""; },
       onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); add.focus(); } } }), { value: d.q });
     const chips = h("div", { class: "chips" });
-    const add = h("input", { class: "in", type: "text", maxlength: "30", placeholder: "Type an answer", "aria-label": "Type an answer", enterkeyhint: "done", autocapitalize: "words",
+    // No length limit on the box: a pasted list ("a, b, c") is split, and each one is cut to 30.
+    const add = h("input", { class: "in", type: "text", maxlength: "300", placeholder: "Type one", "aria-label": "Type one thing to rank", enterkeyhint: "done", autocapitalize: "sentences",
       onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); take(add.value); } },
-      oninput: () => { first(); if (/[,\n]/.test(add.value)) take(add.value); } });
+      oninput: () => { if (/[,\n]/.test(add.value)) take(add.value); } });
     const addBtn = h("button", { type: "button", text: "Add", onclick: () => { take(add.value); add.focus(); } });
     const again = h("div", { class: "swipe", role: "group", "aria-label": "Used before" });
-    const drawAnswers = () => {
-      chips.replaceChildren(...d.a.map((x, k) => h("button", { class: "chip dark", type: "button", "aria-label": "Remove " + x, onclick: () => { d.a.splice(k, 1); save(); drawAnswers(); } }, x, h("span", { class: "x", "aria-hidden": "true", text: "×" }))));
-      const full = d.a.length >= MAX;
+    const againWrap = h("div", null, h("p", { class: "small", text: "Used before, tap to add:" }), again);
+    const drawItems = () => {
+      chips.replaceChildren(...d.items.map((x, k) => h("button", { class: "chip dark", type: "button", "aria-label": "Remove " + x, onclick: () => { d.items.splice(k, 1); save(); drawItems(); } }, x, h("span", { class: "x", "aria-hidden": "true", text: "×" }))));
+      const full = d.items.length >= MAX;
       add.disabled = addBtn.disabled = full;
-      add.placeholder = full ? "That's " + MAX + ", the most" : d.a.length ? "Add another" : "Type an answer";
-      const old = mem.get("used", []).filter((x) => d.a.every((a) => a.toLowerCase() !== x.toLowerCase()));
+      add.placeholder = full ? "That's " + MAX + ", the most" : d.items.length ? "Add another" : "Type one";
+      const old = mem.get("used", []).filter((x) => d.items.every((a) => a.toLowerCase() !== x.toLowerCase()));
       again.replaceChildren(...(full ? [] : old.slice(0, 10).map((x) => h("button", { class: "chip", type: "button", text: "+ " + x, onclick: () => take(x) }))));
       againWrap.hidden = !again.childElementCount;
     };
@@ -162,246 +253,292 @@
       let dup = "";
       const left = [];
       for (const x of parts) {
-        if (d.a.some((a) => a.toLowerCase() === x.toLowerCase())) { dup = x; continue; }
-        if (d.a.length >= MAX) { left.push(x); continue; }
-        d.a.push(x);
+        if (d.items.some((a) => a.toLowerCase() === x.toLowerCase())) { dup = x; continue; }
+        if (d.items.length >= MAX) { left.push(x); continue; }
+        d.items.push(x);
       }
-      add.value = ""; save(); drawAnswers();
+      add.value = ""; save(); drawItems();
       err.textContent = left.length ? MAX + " is the most, so " + left.join(", ") + (left.length === 1 ? " was" : " were") + " left out." : dup ? "“" + dup + "” is already there." : "";
     };
-    const againWrap = h("div", null, h("p", { class: "small", text: "Used before, tap to add:" }), again);
-    drawAnswers();
-    const mine = mem.get("mine", []);
-    const mineBox = mine.length ? h("section", { class: "mine", "aria-label": "Your RankUps" }, h("p", { class: "lbl", text: "Your RankUps" })) : null;
-    if (mineBox) mine.slice(-3).reverse().forEach(async (code) => {
-      const a = h("a", { href: LAB.linkWith({ c: code }) }, h("span", { text: "…" }), h("span", { text: "" }));
-      mineBox.append(a);
-      const m = await api("/api/made/" + code + "?dev=" + LAB.device());
-      if (!m) { a.remove(); return; }
-      a.firstChild.textContent = m.q;
-      a.lastChild.textContent = m.plays.length ? m.plays.length + " played" : "No one yet";
-    });
+    drawItems();
     LAB.show(app,
-      bar("Make your own"),
-      note ? h("div", { class: "banner", text: note }) : null,
-      h("h1", { text: "Make a RankUp" }),
-      h("p", { class: "lead", text: "Ask something your friends can guess. Add " + MIN + " to " + MAX + " answers, then put them in your order." }),
-      h("p", { class: "lbl", text: "Your question" }), q,
-      h("div", { class: "swipe", role: "group", "aria-label": "Ideas" }, STARTERS.map((s) => h("button", { class: "chip", type: "button", text: s,
-        onclick: () => { first(); d.q = q.value = s; save(); err.textContent = ""; add.focus(); } }))),
-      h("p", { class: "lbl", text: "The answers, " + MIN + " to " + MAX }),
+      bar("Settle it", () => start()),
+      h("h1", { text: "Your own debate" }),
+      h("p", { class: "lbl", text: "The debate" }), q,
+      h("div", { class: "swipe", role: "group", "aria-label": "Ideas" }, IDEAS.map((s) => h("button", { class: "chip", type: "button", text: s,
+        onclick: () => { d.q = q.value = s; save(); err.textContent = ""; add.focus(); } }))),
+      h("p", { class: "lbl", text: "What to rank, " + MIN + " to " + MAX }),
       chips,
       h("div", { class: "addrow" }, add, addBtn),
       againWrap,
-      mineBox,
       h("div", { class: "grow" }),
-      h("div", { class: "dock" }, err, h("button", { class: "btn", type: "button", text: "Next: put them in order", onclick: () => {
+      h("div", { class: "dock" }, err, h("button", { class: "btn", type: "button", text: "Next: your order", onclick: () => {
         if (add.value.trim()) take(add.value);
-        const problem = !d.q.trim() ? "Write a question first, or tap one of the ideas."
-          : d.a.length < MIN ? "Add " + (MIN - d.a.length) + " more " + (MIN - d.a.length === 1 ? "answer" : "answers") + "."
-          : "";
+        const problem = !d.q.trim() ? "Write the debate first, or tap one of the ideas."
+          : d.items.length < MIN ? "Add " + (MIN - d.items.length) + " more to rank." : "";
         err.textContent = problem;
-        if (!problem) order(d);
+        if (!problem) rankFirst({ q: d.q.trim(), items: d.items.slice(), own: true });
       } })));
   }
 
-  function order(d) {
+  // ---- the one who starts it ranks first ----
+  function rankFirst(d) {
+    stop();
     const err = h("p", { class: "err", role: "status" });
     let picked = null;
-    const name = h("input", { class: "in", type: "text", maxlength: "20", placeholder: "Your first name", "aria-label": "Your first name, shown to your friends", autocomplete: "given-name", autocapitalize: "words" });
-    name.value = myName();
+    const name = nameBox();
+    const t1 = performance.now();
     LAB.show(app,
-      bar(null, () => write()),
+      bar("Settle it", () => (d.own ? write(d) : start())),
       h("h1", { text: d.q }),
       h("p", { class: "lead", text: "Tap them in your order, number 1 first. Tap a number to take it back." }),
-      ranker(d.a, (o) => { picked = o; err.textContent = ""; }),
-      h("p", { class: "lbl", text: "Your name, so friends know it's from you" }), name,
+      ranker(d.items, (o) => { picked = o; err.textContent = ""; }),
+      d.own ? null : h("button", { class: "link", type: "button", text: "Change the list", onclick: () => write({ q: d.q, items: d.items.slice() }) }),
+      h("p", { class: "lbl", text: "Your name, so the group knows who's who" }), name,
       h("div", { class: "grow" }),
       h("div", { class: "dock" }, err, h("button", { class: "btn", type: "button", text: "Done", onclick: async (e) => {
-        if (!picked) { err.textContent = "Tap all " + d.a.length + " in order first."; return; }
         const n = name.value.trim().slice(0, 20);
+        if (!picked) { err.textContent = "Tap all " + d.items.length + " in your order first."; return; }
+        if (!n) { err.textContent = "Add your name, so the group knows who's who."; name.focus(); return; }
         mem.set("name", n);
-        // "Me" in the answers is the maker: friends see the maker's name there.
-        const me = (x) => /^(me|myself)$/i.test(x) && n && d.a.every((y) => y.toLowerCase() !== n.toLowerCase()) ? n : x;
-        const made = { q: d.q.trim(), a: picked.map((i) => me(d.a[i])), n: n, plays: [], mine: true };
-        e.currentTarget.disabled = true;
-        const got = await api("/api/made", { q: made.q, a: made.a, n: n, dev: LAB.device() });
-        if (got && got.code) { made.code = got.code; mem.set("mine", mem.get("mine", []).concat([got.code]).slice(-20)); }
-        else made.plays = null;
-        remember(d.a);
-        mem.set("draft", null);
-        LAB.log("end", { score: 0, dur: Math.round(performance.now() - t0), made: true });
-        if (made.code) history.replaceState(null, "", linkTo(made));
-        send(made);
+        const btn = e.currentTarget; btn.disabled = true;
+        const got = await api("/api/debate", { q: d.q, items: d.items, dev: LAB.device(), name: n, order: picked, own: d.own });
+        btn.disabled = false;
+        if (!got || got.error) { err.textContent = offline; return; }
+        mem.set("debates", mem.get("debates", []).filter((c) => c !== got.code).concat([got.code]).slice(-20));
+        if (d.own) { remember(d.items); mem.set("draft", null); }
+        LAB.log("end", { made: true, dur: Math.round(performance.now() - t1), n: d.items.length, what: d.own ? "own" : "ready" });
+        history.replaceState(null, "", linkTo(got.code));
+        result(got.code, got);
       } })));
   }
 
-  // The maker's page for one RankUp: send it, play it at the table, watch the scoreboard.
-  function send(made) {
-    const link = linkTo(made);
-    const words = (made.n ? made.n + " made" : "I made") + " a RankUp: " + made.q + " Can you get all " + made.a.length + " in order?";
-    const refresh = async () => { const m = made.code && await api("/api/made/" + made.code + "?dev=" + LAB.device()); if (m) made.plays = m.plays; };
-    const board = made.plays ? scoreboard(made, refresh) : h("p", { class: "small", text: "The scoreboard needs the Mac's lab server, which couldn't be reached. The link still works." });
-    LAB.show(app,
-      bar("Your RankUp", () => { history.replaceState(null, "", location.pathname); write(); }),
-      h("h1", { text: "Ready to send" }),
-      h("div", { class: "preview" }, (made.n ? made.n + " made" : "Someone made") + " a RankUp: ", h("b", { text: made.q }), " Can you get all " + made.a.length + " in order?", h("span", { class: "u", text: link.replace(/^https?:\/\//, "") })),
-      h("button", { class: "btn", type: "button", text: "Send to the group", onclick: () => LAB.share(words, link) }),
-      h("button", { class: "btn soft", type: "button", text: "Play here: pass the phone", onclick: () => table(made, []) }),
-      board,
-      h("p", { class: "small", text: "Your order: " + made.a.map((x, k) => (k + 1) + " " + x).join(" · ") }),
-      h("button", { class: "btn soft", type: "button", text: "Make another", onclick: () => { history.replaceState(null, "", location.pathname); write(); } }));
-    // Scores arrive while the maker waits.
-    if (made.code) {
-      refresh().then(() => { if (board.redraw) board.redraw(); });
-      const tick = setInterval(async () => {
-        if (!document.body.contains(board)) { clearInterval(tick); return; }
-        if (document.visibilityState !== "visible") return;
-        const before = JSON.stringify(made.plays);
-        await refresh();
-        if (JSON.stringify(made.plays) !== before && board.redraw) board.redraw();
-      }, 6000);
-    }
-  }
-
-  // ---- playing one ----
-  // A mixed-up order, the same for everyone with this link; never the answer itself.
-  function shuffled(made, salt) {
-    const mix = LAB.shuffle(made.a.map((_, i) => i), E.rng(E.hash("make:" + (made.code || made.q) + salt)));
-    if (mix.every((x, k) => x === k)) mix.push(mix.shift());
-    return mix;
-  }
-
-  function play(made) {
-    const mix = shuffled(made, "");
-    const t1 = performance.now();
-    LAB.show(app,
-      bar("Made by " + who(made).replace(/^A friend$/, "a friend")),
-      h("div", { class: "banner", text: who(made) + " made this for you. Put the answers in " + (made.n ? made.n + "'s" : "their") + " order." }),
-      h("h1", { text: made.q }),
-      h("p", { class: "lead", text: "Tap them in order, number 1 first. Tap a number to take it back." }),
-      ranker(mix.map((i) => made.a[i]), (o) => {
-        if (!o) return;
-        const pick = o.map((k) => mix[k]);
-        setTimeout(() => result(made, pick, Math.round(performance.now() - t1), true), 260);
-      }));
-  }
-
-  async function result(made, pick, dur, fresh) {
-    const score = pick.filter((x, k) => x === k).length, of = made.a.length;
-    if (fresh) {
-      LAB.log("end", { score, dur, link: true });
-      if (made.code) mem.set("played:" + made.code, { pick });
-    }
-    const nameIn = h("input", { class: "in", type: "text", maxlength: "20", placeholder: "Your first name", "aria-label": "Your name on the scoreboard", autocomplete: "given-name", autocapitalize: "words" });
-    nameIn.value = myName();
-    const board = made.plays ? scoreboard(made, made.code ? async () => { const m = await api("/api/made/" + made.code + "?dev=" + LAB.device()); if (m) made.plays = m.plays; } : null) : null;
-    const post = async () => {
-      if (!made.code) return;
-      const got = await api("/api/played", { code: made.code, dev: LAB.device(), name: nameIn.value.trim(), score, of, table: false });
-      if (got) { made.plays = got.plays; board && board.redraw(); }
-    };
-    const owner = made.n ? made.n + "'s" : "Their";
-    const words = "I got " + score + " of " + of + " on " + (made.n ? made.n + "'s" : "this") + " RankUp: " + made.q + " Can you beat me?";
-    LAB.show(app,
-      bar("Made by " + who(made).replace(/^A friend$/, "a friend")),
-      h("div", { class: "center" }, h("div", { class: "big", text: score + " of " + of }),
-        h("p", { class: "lead", text: score === of ? "Every one right." : score >= of - 1 ? "So close." : score >= 2 ? "Not bad." : "Ask " + (made.n || "them") + " why." })),
-      h("p", { class: "lbl", text: owner + " order" }),
-      h("div", { class: "items" }, made.a.map((x, k) => h("div", { class: "item " + (pick[k] === k ? "ok" : "miss") }, h("span", { class: "no", text: String(k + 1) }),
-        h("span", null, x, pick[k] === k ? null : h("small", { text: "You said " + made.a[pick[k]] }))))),
-      board ? h("div", { class: "namebox" }, nameIn, h("button", { type: "button", text: myName() ? "Save" : "Add me", onclick: async (e) => { mem.set("name", nameIn.value.trim().slice(0, 20)); e.currentTarget.textContent = "Saved"; await post(); } })) : null,
-      board,
-      h("button", { class: "btn", type: "button", text: "Make one back", onclick: () => { LAB.log("again"); history.replaceState(null, "", location.pathname); write(made.n ? "Make one for " + made.n + " to play." : null); } }),
-      h("button", { class: "btn soft", type: "button", text: "Send to the group", onclick: () => LAB.share(words, linkTo(made)) }));
-    // On the board at once, under the name this phone remembers (or none yet).
-    if (fresh) await post();
-  }
-
-  // ---- at the table: one phone, many players, the answer hidden till the end ----
-  function table(made, done) {
-    const name = h("input", { class: "in", type: "text", maxlength: "20", placeholder: "Or type a name", "aria-label": "Who's playing next", autocapitalize: "words" });
+  // ---- a friend's link: rank it, then see the group ----
+  function rankIt(code, d, again) {
+    stop();
     const err = h("p", { class: "err", role: "status" });
-    const seen = done.map((p) => p.name.toLowerCase());
-    const picks = made.a.concat(mem.get("used", [])).filter((x, i, all) => all.findIndex((y) => y.toLowerCase() === x.toLowerCase()) === i && seen.indexOf(x.toLowerCase()) < 0 && x.toLowerCase() !== (made.n || "").toLowerCase() && !/^(me|myself)$/i.test(x)).slice(0, 10);
-    const go = (who) => {
-      const n = (who || name.value).trim().slice(0, 20);
-      if (!n) { err.textContent = "Tap a name or type one."; return; }
-      if (seen.indexOf(n.toLowerCase()) >= 0) { err.textContent = n + " has played already."; return; }
-      turn(made, done, n);
-    };
-    LAB.show(app,
-      bar("At the table", () => send(made)),
-      h("h1", { text: "Pass the phone" }),
-      h("p", { class: "lead", text: "Each person plays on this phone. The answer stays hidden until everyone's done." }),
-      h("p", { class: "lbl", text: "Who's playing next?" }),
-      picks.length ? h("div", { class: "chips" }, picks.map((x) => h("button", { class: "chip", type: "button", text: x, onclick: () => go(x) }))) : null,
-      h("div", { class: "namebox" }, name, h("button", { type: "button", text: "Start", onclick: () => go() })),
-      err,
-      done.length ? h("section", { class: "board" }, h("h2", { text: "So far" }), done.map((p) => h("div", { class: "row" }, h("span", { text: p.name }), h("span", { class: "s", text: p.score + " of " + made.a.length })))) : null,
-      h("div", { class: "grow" }),
-      done.length ? h("button", { class: "btn", type: "button", text: "Everyone's done: show the answer", onclick: () => reveal(made, done) }) : null);
-  }
-
-  function turn(made, done, player) {
-    const mix = shuffled(made, ":" + player);
+    let picked = null;
+    const name = nameBox();
+    const mix = LAB.shuffle(d.items.map((_, i) => i), E.rng(E.hash("settle:" + code + ":" + LAB.device())));
     const t1 = performance.now();
     LAB.show(app,
-      bar(player + "'s turn"),
-      h("h1", { text: made.q }),
-      h("p", { class: "lead", text: "Tap them in order, number 1 first. Tap a number to take it back." }),
-      ranker(mix.map((i) => made.a[i]), async (o) => {
-        if (!o) return;
-        const pick = o.map((k) => mix[k]), score = pick.filter((x, k) => x === k).length;
-        LAB.log("end", { score, dur: Math.round(performance.now() - t1), table: true });
-        done.push({ name: player, score, pick });
-        if (made.code) { const got = await api("/api/played", { code: made.code, dev: LAB.device(), name: player, score, of: made.a.length, table: true }); if (got) made.plays = got.plays; }
-        LAB.show(app,
-          bar("At the table"),
-          h("div", { class: "grow" }),
-          h("div", { class: "turn" }, h("p", { class: "lead", text: player + " got" }), h("div", { class: "big", text: score + " of " + made.a.length }),
-            h("p", { class: "lead", text: "The answer stays hidden until everyone's done." })),
-          h("div", { class: "grow" }),
-          h("button", { class: "btn", type: "button", text: "Pass to the next person", onclick: () => table(made, done) }),
-          h("button", { class: "btn soft", type: "button", text: "Everyone's done: show the answer", onclick: () => reveal(made, done) }));
-      }));
+      bar(d.count + " ranked", again ? () => result(code, d) : null),
+      again ? null : h("div", { class: "banner", text: d.n + " started this debate." + (d.count > 1 ? " " + d.count + " have ranked." : "") + " Rank it to see the group's order." }),
+      h("h1", { text: d.q }),
+      h("p", { class: "lead", text: "Tap them in your order, number 1 first. Tap a number to take it back." }),
+      ranker(d.items, (o) => { picked = o; err.textContent = ""; }, mix),
+      h("p", { class: "lbl", text: "Your name, so the group knows who's who" }), name,
+      h("div", { class: "grow" }),
+      h("div", { class: "dock" }, err, h("button", { class: "btn", type: "button", text: again ? "Save my order" : "Done: see the group's order", onclick: async (e) => {
+        const n = name.value.trim().slice(0, 20);
+        if (!picked) { err.textContent = "Tap all " + d.items.length + " in your order first."; return; }
+        if (!n) { err.textContent = "Add your name, so the group knows who's who."; name.focus(); return; }
+        mem.set("name", n);
+        const btn = e.currentTarget; btn.disabled = true;
+        const got = await api("/api/rank", { code, dev: LAB.device(), name: n, order: picked, table: false });
+        btn.disabled = false;
+        if (got && got.error === "taken") { err.textContent = "Someone called " + n + " has ranked already. Add a letter, like " + n + " S."; return; }
+        if (!got || got.error) { err.textContent = offline; return; }
+        if (!again) LAB.log("end", { dur: Math.round(performance.now() - t1), link: true, n: d.items.length });
+        result(code, got);
+      } })));
   }
 
-  function reveal(made, done) {
-    const best = done.slice().sort((a, b) => b.score - a.score);
-    const top = best[0];
+  // ---- the result ----
+  function result(code, d) {
+    stop();
+    let open = false;
+    const draw = () => {
+      const me = (d.ranks || []).find((r) => r.me);
+      const names = (d.ranks || []).filter((r) => !r.me).map((r) => r.name).concat(me ? ["you"] : []);
+      if (d.count < 2) {
+        LAB.show(app,
+          bar("1 ranked"),
+          h("h1", { text: d.q }),
+          h("div", { class: "banner", text: "Only you so far. Send it to the group: the result shows as soon as someone else ranks." }),
+          h("button", { class: "btn", type: "button", text: "Send to the group", onclick: () => send(code, d, "debate") }),
+          h("button", { class: "btn soft", type: "button", text: "Pass the phone", onclick: () => table(code, d) }),
+          me ? h("p", { class: "lbl", text: "Your order" }) : null,
+          me ? h("div", { class: "order" }, me.order.map((it, k) => h("div", { class: "gr" }, h("span", { class: "no", text: String(k + 1) }), h("span", { class: "nm", text: d.items[it] })))) : null,
+          h("button", { class: "btn soft", type: "button", text: "Start a new debate", onclick: home }));
+        return;
+      }
+      const t = tally(d.items, d.ranks);
+      const calls = [];
+      if (t.odd) {
+        const r = d.ranks[t.odd.who];
+        calls.push(h("div", { class: "call odd", "data-call": "odd" }, h("b", { text: "Odd one out" }), h("span", { text: r.me ? "You" : r.name }),
+          h("small", { text: (r.me ? "You put " : "Put ") + d.items[t.odd.item] + " " + ord(t.odd.put + 1) + ". The group says " + ord(t.odd.group + 1) + "." })));
+      }
+      if (t.twin) {
+        const r = d.ranks[t.twin.who];
+        calls.push(t.twin.of > 2
+          ? h("div", { class: "call twin", "data-call": "twin" }, h("b", { text: "Your twin" }), h("span", { text: r.name }), h("small", { text: t.twin.score + "% the same order as you" }))
+          : h("div", { class: "call twin", "data-call": "twin" }, h("b", { text: "You and " + r.name }), h("span", { text: t.twin.score + "% the same order" })));
+      }
+      if (t.all) calls.push(h("div", { class: "call all", "data-call": "all" }, h("b", { text: t.all.but === null ? "Everyone agrees" : "All but one agree" }), h("span", { text: agree(d, t) })));
+      else if (t.split) calls.push(h("div", { class: "call split", "data-call": "split" }, h("b", { text: "Split the group" }), h("span", { text: d.items[t.split.item] }),
+        h("small", { text: "Ranked anywhere from " + ord(t.split.hi + 1) + " to " + ord(t.split.lo + 1) + "." })));
+      const mypos = me ? (() => { const p = []; me.order.forEach((it, k) => { p[it] = k; }); return p; })() : null;
+      const all = h("details", { class: "all" }, h("summary", { text: "Everyone's order" }),
+        d.ranks.map((r) => h("div", { class: "each" }, h("b", { text: (r.me ? "You" : r.name) + ": " }), h("span", { text: r.order.map((it, k) => (k + 1) + " " + d.items[it]).join(" · ") }))));
+      all.open = open;
+      all.addEventListener("toggle", () => { open = all.open; });
+      LAB.show(app,
+        bar(d.count + " ranked"),
+        h("h1", { text: d.q }),
+        h("p", { class: "who", text: list(names) + " ranked it." }),
+        h("div", { class: "calls" }, calls),
+        h("p", { class: "lbl", text: "The group's order" }),
+        h("div", { class: "order" }, t.group.map((it, k) => h("div", { class: "gr", "data-item": d.items[it] }, h("span", { class: "no", text: String(k + 1) }), h("span", { class: "nm", text: d.items[it] }),
+          mypos ? h("span", { class: "you" + (mypos[it] === k ? " same" : ""), text: "You: " + ord(mypos[it] + 1) }) : null))),
+        h("button", { class: "btn", type: "button", text: "Send to the group", onclick: () => send(code, d, "result") }),
+        h("button", { class: "btn soft", type: "button", text: "Pass the phone", onclick: () => table(code, d) }),
+        all,
+        h("button", { class: "btn soft", type: "button", text: "Share the final order", onclick: () => send(code, d, "final") }),
+        me ? h("button", { class: "link", type: "button", text: "Change my order", onclick: () => rankIt(code, d, true) }) : null,
+        h("button", { class: "btn soft", type: "button", text: "Start a new debate", onclick: home }));
+    };
+    draw();
+    // Rankings arrive while you look.
+    ticker = setInterval(async () => {
+      if (document.visibilityState !== "visible") return;
+      const now = await get(code);
+      if (ticker && now && !now.error && now.ranked && JSON.stringify(now.ranks) !== JSON.stringify(d.ranks)) { d = now; draw(); }
+    }, 5000);
+  }
+
+  // "Everyone put Swades first", or "Everyone but Rahul put Swades first".
+  const agree = (d, t) => "Everyone " + (t.all.but === null ? "" : "but " + (d.ranks[t.all.but].me ? "you" : d.ranks[t.all.but].name) + " ") + "put " + d.items[t.all.item] + " first";
+
+  /* What goes to the group. The debate and the "so far" news never give the
+   * order away (anyone who hasn't ranked would only copy it); the final order is
+   * its own button, for when everyone's in. */
+  function send(code, d, what) {
+    const link = linkTo(code);
+    let words;
+    if (what === "debate") words = "Settle it: " + d.q + "\nI've ranked it. Your turn, then we see the group's order.";
+    else if (what === "result") {
+      const t = tally(d.items, d.ranks);
+      words = "Settle it: " + d.q + "\n" + d.count + " of us have ranked." + (t.odd ? " Odd one out so far: " + (d.ranks[t.odd.who].me ? myName() || "me" : d.ranks[t.odd.who].name) + "." : "") +
+        (t.all ? " " + agree(d, t).replace(/^Everyone but you /, "Everyone but " + (myName() || "me") + " ") + "." : "") + "\nYour turn: rank it and see where you stand.";
+    } else {
+      const t = tally(d.items, d.ranks);
+      words = "Settle it: " + d.q + "\nThe group's order (" + d.count + " ranked):\n" + t.group.map((it, k) => (k + 1) + " " + d.items[it]).join("\n") +
+        (t.odd ? "\nOdd one out: " + d.ranks[t.odd.who].name : "") + (t.all ? "\n" + agree(d, t).replace(/^Everyone but you /, "Everyone but " + (myName() || "me") + " ") : "");
+    }
+    LAB.log("send", { what });
+    if (what === "final") return sharePicture(d, words, link);
+    LAB.share(words, link);
+  }
+
+  // The final order as a picture where the phone can share one (https only), else the words.
+  async function sharePicture(d, words, link) {
+    try {
+      const canvas = drawCard(d);
+      const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
+      const file = blob && new File([blob], "settle-it.png", { type: "image/png" });
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) { LAB.log("share"); await navigator.share({ files: [file], text: words + "\n" + link }); return; }
+    } catch (e) { if (e && e.name === "AbortError") return; }
+    LAB.share(words, link);
+  }
+  function drawCard(d) {
+    const t = tally(d.items, d.ranks), W = 1080, H = 1350, c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const x = c.getContext("2d");
+    const box = (l, tp, w, hh, r, fill) => { x.beginPath(); if (x.roundRect) x.roundRect(l, tp, w, hh, r); else x.rect(l, tp, w, hh); x.fillStyle = fill; x.fill(); };
+    const fit = (text, size, weight, maxW) => { let s = size; do { x.font = weight + " " + s + "px Rubik, system-ui, sans-serif"; s -= 2; } while (x.measureText(text).width > maxW && s > 20); };
+    x.fillStyle = "#F5F4F9"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#5A3FE0"; x.font = "800 40px Rubik, system-ui, sans-serif"; x.fillText("Settle it", 80, 120);
+    x.fillStyle = "#17122B"; fit(d.q, 76, 800, W - 160); x.fillText(d.q, 80, 215);
+    x.fillStyle = "#5C5677"; x.font = "600 36px Rubik, system-ui, sans-serif"; x.fillText("The group's order · " + d.count + " ranked", 80, 285);
+    const rowH = Math.min(130, Math.floor(720 / t.group.length));
+    t.group.forEach((it, k) => {
+      const top = 330 + k * rowH, mid = top + (rowH - 20) / 2;
+      box(80, top, W - 160, rowH - 20, 28, "#FFFFFF");
+      box(110, mid - 34, 68, 68, 34, k === 0 ? "#FFD23F" : "#EEEBF6");
+      x.fillStyle = "#17122B"; x.font = "800 36px Rubik, system-ui, sans-serif"; x.textAlign = "center"; x.fillText(String(k + 1), 144, mid + 13);
+      x.textAlign = "left"; fit(d.items[it], 46, 700, W - 340); x.fillText(d.items[it], 205, mid + 16);
+    });
+    const line = t.odd ? "Odd one out: " + d.ranks[t.odd.who].name : t.all ? agree(d, t) : null;
+    if (line) { fit(line, 44, 800, W - 240); const w = Math.min(x.measureText(line).width + 80, W - 160); box(80, 1100, w, 96, 48, t.odd ? "#FFDAD5" : "#C8F3DD"); x.fillStyle = "#17122B"; x.fillText(line, 120, 1162); }
+    x.fillStyle = "#5C5677"; x.font = "700 34px Rubik, system-ui, sans-serif"; x.fillText("RankUp", 80, 1290);
+    return c;
+  }
+
+  // ---- one phone round the table: each person ranks; the result at the end ----
+  function table(code, d, done) {
+    stop();
+    done = done || [];
+    const err = h("p", { class: "err", role: "status" });
+    const go = () => {
+      const n = name.value.trim().slice(0, 20);
+      if (!n) { err.textContent = "Type the next person's name."; return; }
+      if (d.names.concat(done).some((x) => x.toLowerCase() === n.toLowerCase())) { err.textContent = n + " has ranked already."; return; }
+      turn(code, d, done, n);
+    };
+    const name = h("input", { class: "in", type: "text", maxlength: "20", placeholder: "Their first name", "aria-label": "Who's next", autocapitalize: "words",
+      onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } } });
     LAB.show(app,
-      bar("At the table"),
-      h("h1", { text: made.q }),
-      h("p", { class: "lead", text: best.length > 1 && top.score > best[1].score ? top.name + " knows best." : best.length > 1 ? "A tie at the top." : "" }),
-      h("p", { class: "lbl", text: "The answer" }),
-      h("div", { class: "items" }, made.a.map((x, k) => h("div", { class: "item", "data-rank": String(k + 1) }, h("span", { class: "no", text: String(k + 1) }), x))),
-      h("section", { class: "board" }, h("h2", { text: "Scores" }), best.map((p) => h("div", { class: "row" }, h("span", { text: p.name }), h("span", { class: "s", text: p.score + " of " + made.a.length })))),
-      h("button", { class: "btn", type: "button", text: "Send to the group", onclick: () => LAB.share((made.n ? made.n + " made" : "I made") + " a RankUp: " + made.q + " Can you get all " + made.a.length + " in order?", linkTo(made)) }),
-      h("button", { class: "btn soft", type: "button", text: "Done", onclick: () => send(made) }));
+      bar("Pass the phone", () => result(code, d)),
+      h("h1", { text: "Who's next?" }),
+      h("p", { class: "lead", text: "Each person ranks on this phone. Nobody sees the result until you're all done." }),
+      h("div", { class: "namebox" }, name, h("button", { type: "button", text: "Start", onclick: go })),
+      err,
+      done.length ? h("p", { class: "small", text: "Ranked on this phone: " + list(done) + "." }) : null,
+      h("div", { class: "grow" }),
+      h("button", { class: "btn soft", type: "button", text: "Everyone's done: show the result", onclick: async () => { const now = await get(code); result(code, now && !now.error ? now : d); } }));
+  }
+
+  function turn(code, d, done, player) {
+    const err = h("p", { class: "err", role: "status" });
+    let picked = null;
+    const mix = LAB.shuffle(d.items.map((_, i) => i), E.rng(E.hash("settle:" + code + ":" + player.toLowerCase())));
+    const t1 = performance.now();
+    LAB.show(app,
+      bar(player + "'s turn", () => table(code, d, done)),
+      h("h1", { text: d.q }),
+      h("p", { class: "lead", text: "Tap them in your order, number 1 first. Tap a number to take it back." }),
+      ranker(d.items, (o) => { picked = o; err.textContent = ""; }, mix),
+      h("div", { class: "grow" }),
+      h("div", { class: "dock" }, err, h("button", { class: "btn", type: "button", text: "Done", onclick: async (e) => {
+        if (!picked) { err.textContent = "Tap all " + d.items.length + " in your order first."; return; }
+        const btn = e.currentTarget; btn.disabled = true;
+        const got = await api("/api/rank", { code, dev: LAB.device(), name: player, order: picked, table: true });
+        btn.disabled = false;
+        if (got && got.error === "taken") { err.textContent = "Someone called " + player + " has ranked already."; return; }
+        if (!got || got.error) { err.textContent = offline; return; }
+        LAB.log("end", { dur: Math.round(performance.now() - t1), table: true, n: d.items.length });
+        d = got; done.push(player);
+        const tick = h("div", { class: "tick" });
+        tick.innerHTML = TICK;
+        LAB.show(app,
+          bar("Pass the phone"),
+          h("div", { class: "grow" }),
+          h("div", { class: "turn" }, tick, h("h1", { text: "Thanks, " + player }), h("p", { class: "lead", text: "Pass the phone to the next person." })),
+          h("div", { class: "grow" }),
+          h("button", { class: "btn", type: "button", text: "Next person", onclick: () => table(code, d, done) }),
+          h("button", { class: "btn soft", type: "button", text: "Everyone's done: show the result", onclick: () => result(code, d) }));
+      } })));
   }
 
   // ---- where a link lands ----
   async function open() {
-    const c = LAB.param("c"), m = LAB.param("m");
+    const c = LAB.param("c");
     if (c && /^[a-z0-9]{5}$/.test(c)) {
       LAB.show(app, bar(null), h("p", { class: "lead", text: "Loading…" }));
-      const got = await api("/api/made/" + c + "?dev=" + LAB.device());
-      if (!got) {
-        LAB.show(app, bar(null), h("h1", { text: "This RankUp isn't here" }), h("p", { class: "lead", text: "The link may be cut short, or the Mac that keeps RankUps is off." }),
-          h("button", { class: "btn", type: "button", text: "Make your own", onclick: () => { history.replaceState(null, "", location.pathname); write(); } }));
+      const d = await get(c);
+      if (!d || d.error) {
+        LAB.show(app, bar(null), h("h1", { text: "This debate isn't here" }),
+          h("p", { class: "lead", text: d ? "The link may be cut short." : "The Mac that keeps debates may be off." }),
+          h("button", { class: "btn", type: "button", text: "Start a debate", onclick: home }));
         return;
       }
-      const made = Object.assign(got, { code: c });
-      if (made.mine) return send(made);
-      const before = mem.get("played:" + c, null);
-      if (before && Array.isArray(before.pick) && before.pick.length === made.a.length) return result(made, before.pick, 0, false);
-      return play(made);
+      return d.ranked ? result(c, d) : rankIt(c, d);
     }
-    const packed = m && unpack(m);
-    if (packed) return play(packed);
-    write();
+    start();
   }
+  window.SETTLE = { tally, drawCard };
   open();
 })();
 </script>

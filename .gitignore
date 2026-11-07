@@ -7,3 +7,5 @@ site/
 exp/log.jsonl
 exp/made.json
 exp/made.json.tmp
+exp/debates.json
+exp/debates.json.tmp

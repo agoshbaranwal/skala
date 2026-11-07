@@ -215,6 +215,16 @@ three ways to drag and a Today/New of every page sat in `lab/` while this was de
 8. **One-screen home and colour** (7 Nov 2026, his picks B and "colour by category", after "cleaner and
    better, but somehow feels dull; on a phone the home is hard to navigate") — built on the `viral`
    branch next to the experiments, to compare with the old home before it moves to main.
+9. **Spreading experiments** (`exp/`, the `viral` branch only; served with its log by `tools/lab-server.py`):
+   A Straight in, B This or that, C Rush, D Know me (he liked B, C, D), and **E Settle it** (round 3, 8 Nov
+   2026, his pick "settle a debate", and his bar: *fun enough to share unasked*). Someone picks a ready
+   debate or writes their own (3 to 6 things), ranks it and sends a short link; everyone ranks the same
+   list and **nobody sees anyone's order until they have ranked** (the server holds the orders back).
+   The result: the group's order (by average place), the odd one out (furthest from the group, alone
+   down there), your twin, and either what everyone (or everyone but the odd one out) put first or what
+   split the group, both with the odd one out left aside. What is sent to the group never gives the order
+   away; "Share the final order" does, as a picture where the phone can share one. One phone can go round
+   the table. D Know me already covers "how well do you know me", so E must not repeat it.
 
 ## 5. Checks
 
@@ -232,7 +242,9 @@ home: everything clears the tab bar at 390 by 844 and at 390 by 664, the Categor
 name and a drawing on each card, the page scrolling as the web page with search kept on top, Exit back to Categories; and
 a lifted tile never staying held (`never_stuck`: a release the page lost hold of, a release that never
 arrives, the window losing focus, the page hidden, a cancelled touch, letting go off the window's edge, and
-a tile whose edge is over the path), each check proven by planting the fault it guards against. `scripts/verify-cards.py` downloads each card's real source page and looks for
+a tile whose edge is over the path), each check proven by planting the fault it guards against.
+`python3 test/exp_make.py`: Settle it from start to result on its own lab server, its sums worked out
+independently in the test, with six planted faults caught. `scripts/verify-cards.py` downloads each card's real source page and looks for
 its number and the claims in its fact. Writing rules are in `decks/HOW-TO-WRITE-A-DECK.md`.
 
 Facts go through `scripts/fact-sheet.py` (a worksheet of the page's own words) and `scripts/apply-facts.py`,

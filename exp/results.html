@@ -46,7 +46,7 @@
 (function () {
   const { h } = LAB;
   document.querySelector(".brand").replaceWith(LAB.logo());
-  const NAMES = { straight: "A Straight in", hilo: "B This or that", rush: "C Rush", knowme: "D Know me", make: "E Make your own" };
+  const NAMES = { straight: "A Straight in", hilo: "B This or that", rush: "C Rush", knowme: "D Know me", make: "E Settle it" };
   const median = (xs) => { if (!xs.length) return null; const a = xs.slice().sort((p, q) => p - q), m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
   const sec = (ms) => (ms === null ? "–" : (ms / 1000 < 10 ? (ms / 1000).toFixed(1) : Math.round(ms / 1000)) + " s");
   const pct = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "–");
@@ -70,12 +70,15 @@
       h("tbody", null, rows.map((r) => h("tr", null, r.map((x) => h("td", { text: x }))))));
     const devs = new Set(lines.map((e) => e.dev));
     document.getElementById("sum").textContent = lines.length ? lines.length + " events from " + devs.size + (devs.size === 1 ? " phone." : " phones.") : "Nothing yet. Play a version on a phone connected to this Mac.";
-    const m = await (async () => { try { const r = await fetch("/api/made-summary", { cache: "no-store" }); return r.ok ? await r.json() : null; } catch (e) { return null; } })();
+    const m = await (async () => { try { const r = await fetch("/api/debate-summary", { cache: "no-store" }); return r.ok ? await r.json() : null; } catch (e) { return null; } })();
+    const sent = (what) => lines.filter((e) => e.v === "make" && e.t === "send" && e.what === what).length;
     const box = document.getElementById("made");
     box.hidden = !m;
-    if (m) box.replaceChildren(h("p", { class: "lbl", style: "margin:0 0 8px;font-weight:800", text: "E Make your own" }),
-      h("dl", null, [["RankUps made", m.made + " by " + m.makers + (m.makers === 1 ? " phone" : " phones")], ["Played at least once", m.played + " of " + m.made],
-        ["Plays from a link", String(m.byLink)], ["Plays at the table", String(m.atTable)], ["Plays with a name", String(m.named)]].map(([a, b]) => [h("dt", { text: a }), h("dd", { text: b })]).flat()));
+    if (m) box.replaceChildren(h("p", { class: "lbl", style: "margin:0 0 8px;font-weight:800", text: "E Settle it" }),
+      h("dl", null, [["Debates started", m.debates + " by " + m.makers + (m.makers === 1 ? " phone" : " phones") + (m.own ? ", " + m.own + " written by them" : "")],
+        ["Ranked by 2 or more", m.two + " of " + m.debates], ["Ranked by 3 or more", m.three + " of " + m.debates], ["People per debate", m.debates ? "typically " + m.people : "–"],
+        ["Ranked from a link", String(m.byLink)], ["Ranked at the table", String(m.atTable)],
+        ["Sent to the group", sent("debate") + sent("result") + " times"], ["Final order shared", sent("final") + " times"]].map(([a, b]) => [h("dt", { text: a }), h("dd", { text: b })]).flat()));
   }
   document.getElementById("again").addEventListener("click", load);
   load();
