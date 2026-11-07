@@ -88,7 +88,7 @@ def wait_ready(c, timeout=8):
     t0 = time.time()
     while time.time() - t0 < timeout:
         st = c.eval("return document.querySelector('.ru').dataset.state")
-        if st in ("ready", "over", "home"): return st
+        if st in ("ready", "over", "home", "catalog"): return st
         time.sleep(0.08)
     return c.eval("return document.querySelector('.ru').dataset.state")
 
@@ -121,7 +121,18 @@ def fresh(c, url=BASE, clear=True, hints=False):
     while time.time() - t0 < 8 and c.eval("const r=document.querySelector('.ru'); return r && r.dataset.state") != "home":
         time.sleep(0.1)
 
+def to_page(c, tab, want):
+    """Opens a tab (play, cats, learned, you) unless its page is already showing."""
+    if ru_state(c) == want: return
+    c.eval(f"document.querySelector('[data-tab={tab}]').click(); return 1")
+    t0 = time.time()
+    while time.time() - t0 < 5 and ru_state(c) != want: time.sleep(0.05)
+
+def to_catalog(c): to_page(c, "cats", "catalog")
+def to_home(c): to_page(c, "play", "home")
+
 def start(c, deck):
+    if not c.eval(f"return !!document.querySelector('.ru-cat[data-deck={deck}]')"): to_catalog(c)
     ok = c.eval(f"""const b = document.querySelector('.ru-cat[data-deck={deck}]');
       if (b) {{ b.click(); return 'ok'; }}
       return document.querySelector('.ru').dataset.state + ' / ' + location.href""")
@@ -333,8 +344,18 @@ def phone_home_hints():
         seen = c.eval("""const bar = document.querySelector('.ru-tabs').getBoundingClientRect().top;
           return ['[data-play=daily]', '[data-act=tour]', '[data-act=quick]'].map(q => document.querySelector(q).getBoundingClientRect().bottom <= bar)""")
         check(all(seen), f"today's puzzle, World Tour and Quick play all show without scrolling {seen}")
-        hello = c.eval("return document.querySelector('.ru-hello').textContent")
-        check(hello == "Put things in order.", f"a first visit is told what the game is ({hello!r})")
+        check(not c.eval("return !!document.querySelector('.ru-toppill')"), "a first visit has no pill by the gear")
+        # Home is one screen (his pick B): everything on it clears the tab bar, even
+        # under an iPhone's Safari bars (390 by 664 left for the page).
+        FITS = """const bar = document.querySelector('.ru-tabs').getBoundingClientRect().top;
+          return [...document.querySelectorAll('.ru-page-in > *')].map(e => [e.className, Math.round(e.getBoundingClientRect().bottom), Math.round(bar)]).filter(x => x[1] > x[2])"""
+        over = c.eval(FITS)
+        check(not over, f"the whole home shows without scrolling on a 390 by 844 phone {over}")
+        c.resize(390, 664, mobile=True); time.sleep(0.3)
+        over = c.eval(FITS)
+        check(not over, f"the whole home shows without scrolling in Safari on that phone (390 by 664) {over}")
+        shot(c, "phone-home-664.png")
+        c.resize(390, 844, mobile=True); time.sleep(0.2)
         start(c, "price")
         check(c.eval("return !document.querySelector('.ru-hints-card')"), "no How to play box on the first game")
         check(c.eval("return !!document.querySelector('.ru-hint') && !!document.querySelector('.ru-ghost')"), "the first game shows one line and a moving hand")
@@ -442,7 +463,7 @@ def phone_details_end():
         c.eval("document.querySelector('[data-act=again]').click(); return 1"); wait_ready(c)
         check(not c.eval("return !!document.querySelector('.ru-panel')") and state(c)["hearts"] == 3, "Play again starts a fresh game")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
-        check(c.eval("return document.querySelector('.ru').dataset.state") == "home" and not c.eval("return !!document.querySelector('.ru-overlay')"), "Exit goes home, nothing left on top")
+        check(c.eval("return document.querySelector('.ru').dataset.state") == "catalog" and not c.eval("return !!document.querySelector('.ru-overlay')"), "Exit goes back to the categories it was opened from, nothing left on top")
 
 def phone_long_path():
     """A long path: the whole of it comes on screen while dragging, and every space is within reach."""
@@ -563,9 +584,11 @@ def phone_round2():
         shot(c, "phone-end-art.png"); contrast(c, "end art")
 
 def level_now(c):
+    to_catalog(c)
     return c.eval("return (document.querySelector('.ru-level[aria-checked=true]')||{dataset:{}}).dataset.level")
 
 def pick_level(c, lvl):
+    to_catalog(c)
     # Real taps at real screen positions: a script's .click() works even on a
     # button that is off the screen, which once hid Easy from every phone.
     c.eval(f"document.querySelector('.ru-level[data-level={lvl}]').scrollIntoView({{block:'center'}}); return 1"); time.sleep(0.1)
@@ -578,9 +601,16 @@ def pick_level(c, lvl):
 def rects_overlap(a, b):
     return a[0] < b[2] - 1 and b[0] < a[2] - 1 and a[1] < b[3] - 1 and b[1] < a[3] - 1
 
+HOME_ONLY = ("[data-act=tour]", "[data-act=quick]", "[data-act=carry]", "[data-act=categories]")
+
+def home_first(c, selector):
+    """A game opened from Categories exits back to Categories: the ways to play are on home."""
+    if selector in HOME_ONLY and not c.eval(f"return !!document.querySelector({json.dumps(selector)})"): to_home(c)
+
 def tap(c, selector, wait=0.2):
     """A real tap at the control's place on screen, after scrolling it into view,
     and only if the control is what's actually there (not covered by the tab bar)."""
+    home_first(c, selector)
     c.eval(f"document.querySelector({json.dumps(selector)}).scrollIntoView({{block:'center'}}); return 1"); time.sleep(0.15)
     x, y = center(c, selector)
     on = c.eval(f"const e = document.elementFromPoint({x},{y}); return !!e && !!e.closest({json.dumps(selector)})")
@@ -597,10 +627,13 @@ def type_text(c, selector, text):
 CARDS_JS = """return [...document.querySelectorAll('.ru-cat')].filter(b => !b.hidden && b.getBoundingClientRect().width).map(b => [b.dataset.deck, b.dataset.group])"""
 
 def phone_hub():
-    """The Hub home: every category as a card, in region order; region buttons and
+    """The Categories tab: every category as a card, in region order; region buttons and
     search narrow the grid; medals per level; Quick play; nothing overlaps."""
     with phone_c() as c:
         touch_on(c); fresh(c)
+        check(not c.eval("return !!document.querySelector('.ru-cat')"), "the home page has no category grid (it has its own tab)")
+        to_catalog(c)
+        check(c.eval("return document.querySelector('.ru-tab[aria-current=page]').dataset.tab") == "cats", "the Categories tab says it is the current one")
         cards = c.eval(CARDS_JS)
         check(len(cards) == len(DECKS) and {d for d, _ in cards} == set(DECKS), f"every category is a card ({len(cards)} of {len(DECKS)})")
         want = ["Money", "Big and small", "Nature and science", "History and dates", "Pop culture", "World", "Food and time"]
@@ -615,6 +648,16 @@ def phone_hub():
         check(not names, f"every category name fits its card {names}")
         check(not c.eval("return !!document.querySelector('.ru-medal')"), "no medals before playing")
         check(c.eval("return document.querySelectorAll('.ru-levels .ru-level').length") == 3, "the three levels are plain buttons above the categories")
+        heads = c.eval("return [...document.querySelectorAll('.ru-region:not([hidden]) .ru-region-name')].map(x => x.textContent)")
+        check(heads == [g for g in want if g in heads] and len(heads) == len(order), f"each region has its name over its cards {heads}")
+        eg = c.eval("return [...document.querySelectorAll('.ru-cat-eg')].filter(e => e.textContent.trim() && e.scrollWidth <= e.clientWidth + 1).length")
+        check(eg >= len(DECKS) - 2, f"each card shows a number from its category, and it fits ({eg} of {len(DECKS)})")
+        # The page itself scrolls (no box inside it), and search and the region buttons stay on top.
+        c.eval("window.scrollTo(0, 900); return 1"); time.sleep(0.25)
+        sc = c.eval("return [scrollY, Math.round(document.querySelector('.ru-findbar').getBoundingClientRect().top), document.querySelector('.ru-page').scrollHeight <= document.querySelector('.ru-page').clientHeight + 1]")
+        check(sc[0] >= 800 and abs(sc[1]) <= 1 and sc[2], f"the categories scroll as the web page and the search bar stays on top {sc}")
+        shot(c, "phone-cats-scrolled.png")
+        c.eval("window.scrollTo(0, 0); return 1"); time.sleep(0.15)
         # A region button, tapped where it is: only that region's cards stay.
         tap(c, ".ru-filters [data-group='World']")
         shown = c.eval(CARDS_JS)
@@ -633,6 +676,7 @@ def phone_hub():
         type_text(c, ".ru-search-in", "")
         check(len(c.eval(CARDS_JS)) == len(DECKS), "clearing the search brings every category back")
         # Quick play starts a game.
+        to_home(c)
         tap(c, "[data-act=quick]"); wait_ready(c)
         check(ru_state(c) == "ready", "Quick play starts a game")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
@@ -651,13 +695,16 @@ def phone_hub():
         sub = c.eval("return (document.querySelector('.ru-end-sub')||{}).textContent || ''")
         check("bronze medal" in sub, f"the end panel says a medal was earned ({sub!r})")
         c.eval("document.querySelector('[data-act=home]').click(); return 1"); wait_ready(c)
+        quick = c.eval("return [...document.querySelectorAll('.ru-rcat')].map(b => b.dataset.deck)")
+        check(quick[:2] == ["height", "price"] or quick[0] == "height", f"Pick a category starts with the one played last {quick}")
+        to_catalog(c)
         medal = c.eval("const m=document.querySelector('[data-deck=height] .ru-medal'); return m && [m.dataset.m, m.textContent]")
         check(medal is not None and medal[0] == "bronze" and int(medal[1]) >= 5, f"the Height card shows its bronze medal ({medal})")
-        chips = c.eval("return [...document.querySelectorAll('.ru-chips .ru-chip')].map(x => x.textContent)")
-        check("1 medal" in chips, f"the home page counts the medal {chips}")
-        check(c.eval("return document.querySelector('.ru-hello').textContent") == "Welcome back.", "someone who has played is welcomed back")
         c.eval("document.querySelector('[data-deck=height]').scrollIntoView({block: 'center'}); return 1"); time.sleep(0.3)
-        shot(c, "phone-hub-medal.png"); contrast(c, "home with a medal")
+        shot(c, "phone-hub-medal.png"); contrast(c, "categories with a medal")
+        to_home(c)
+        pill = c.eval("return (document.querySelector('.ru-toppill')||{}).textContent || ''")
+        check(pill == "1 medal", f"the pill by the gear counts the medal ({pill!r})")
         # Leaving mid-game keeps what you earned: 5 in a row on Speed, then Exit.
         start(c, "speed")
         for _ in range(6):
@@ -665,11 +712,13 @@ def phone_hub():
             vals = [VALUE[t_["id"]] for t_ in st["line"]]
             do_move(c, "tap", sum(1 for v in vals if v < VALUE[st["hand"]])); wait_ready(c)
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
+        check(ru_state(c) == "catalog", "Exit from a game opened on Categories goes back to Categories")
         kept = c.eval("const m=document.querySelector('[data-deck=speed] .ru-medal'); return m && [m.dataset.m, m.textContent]")
         check(kept is not None and kept[0] == "bronze", f"Exit mid-game keeps the medal and the streak ({kept})")
         # Medals are per difficulty: on Hard, Height has none yet.
         pick_level(c, "hard")
         check(not c.eval("return !!document.querySelector('[data-deck=height] .ru-medal')"), "medals belong to a difficulty: none on Hard yet")
+        to_home(c)
         check("Hard" in c.eval("return document.querySelector('[data-act=quick] .s').textContent"), "Quick play says the level it plays at")
 
 def desktop_home():
@@ -678,13 +727,17 @@ def desktop_home():
         play_on_screen(c, "desktop home")
         tops = c.eval("return ['[data-play=daily]', '[data-act=tour]', '[data-act=quick]'].map(q => Math.round(document.querySelector(q).closest('.ru-mode').getBoundingClientRect().top))")
         check(len(set(tops)) == 1, f"on a computer the three ways to play sit in one row {tops}")
-        cols = c.eval("return new Set([...document.querySelectorAll('.ru-cat')].slice(0, 12).map(b => Math.round(b.getBoundingClientRect().top))).size")
-        check(cols == 2, f"the categories sit six to a row ({cols} rows for the first 12)")
         bar = c.eval("const r = document.querySelector('.ru-tabs').getBoundingClientRect(); return [r.left, r.right, r.bottom, innerWidth, innerHeight]")
         check(bar[0] > 200 and bar[1] < bar[3] - 200 and bar[2] < bar[4], f"the tabs float as one small bar at the bottom {bar}")
         no_sideways(c, "desktop home"); contrast(c, "desktop home"); shot(c, "desktop-home.png")
+        to_catalog(c)
+        cols = c.eval("return new Set([...document.querySelectorAll('.ru-cat')].map(b => Math.round(b.getBoundingClientRect().left))).size")
+        check(cols == 6, f"on a computer the categories sit six to a row ({cols} columns)")
+        no_sideways(c, "desktop categories"); contrast(c, "desktop categories"); shot(c, "desktop-cats.png")
+        to_home(c)
         set_switch(c, "theme")
         contrast(c, "desktop home dark"); shot(c, "desktop-home-dark.png")
+        to_catalog(c); contrast(c, "desktop categories dark"); shot(c, "desktop-cats-dark.png")
 
 def set_switch(c, act):
     """Settings is a page of its own: open it, flip one switch, come back home."""
@@ -697,7 +750,7 @@ def phone_pages():
     with phone_c() as c:
         touch_on(c); fresh(c)
         tabs = c.eval("return [...document.querySelectorAll('.ru-tab')].map(t => t.textContent.trim())")
-        check(tabs == ["Play", "Learned", "You"], f"three tabs along the bottom {tabs}")
+        check(tabs == ["Play", "Categories", "Learned", "You"], f"four tabs along the bottom {tabs}")
         check(c.eval("return document.querySelector('.ru-tab[aria-current=page]').dataset.tab") == "play", "Play is the current tab at home")
         start(c, "price")
         place_right(c); place_right(c); place_wrong(c); place_wrong(c)
@@ -756,7 +809,7 @@ def phone_pages():
         tap(c, "[data-act=reset]"); tap(c, "[data-act=reset-yes]")
         left = c.eval("return Object.keys(localStorage).filter(k => k.startsWith('rankup:rankup:')).map(k => k.slice(14)).sort()")
         check(set(left) <= {"theme", "sound", "motion", "level"} and "level" in left, f"Delete clears progress but keeps settings {left}")
-        check(ru_state(c) == "home" and c.eval("return document.querySelector('.ru-hello').textContent") == "Put things in order.", "after a reset the home page is a first visit again")
+        check(ru_state(c) == "home" and not c.eval("return !!document.querySelector('.ru-toppill')"), "after a reset the home page is a first visit again")
 
 def phone_archive():
     """Past puzzles: every day from the first, each the same for everyone; a past
@@ -912,6 +965,7 @@ def offline():
             c.goto("about:blank", settle=0.2)
             c.goto(home, settle=1.2)
             check(c.eval("const r = document.querySelector('.ru'); return r ? r.dataset.state : 'no game'") in ("home", "loading") and wait_ready(c) == "home", "with no connection the game still opens")
+            to_catalog(c)
             check(len(c.eval(CARDS_JS)) == len(DECKS), "every category is there offline")
             start(c, "price"); place_right(c)
             check(len(state(c)["line"]) == 2, "and a game plays offline")
@@ -950,7 +1004,7 @@ def phone_levels():
         pick_level(c, "hard")
         c.goto(BASE, settle=0.8); wait_ready(c)
         check(level_now(c) == "hard", "the level is remembered after a reload")
-        c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
+        to_home(c); c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
         first = state(c)
         check(all(KNOWN[t["id"]] <= 2 for t in first["line"]) and KNOWN[first["hand"]] <= 2, "the daily deals Medium's cards even when the player has chosen Hard")
 
@@ -1053,6 +1107,7 @@ def place_wrong(c):
     do_move(c, "tap", 0 if j else n); wait_ready(c); time.sleep(0.1)
 
 def tap_at(c, selector):
+    home_first(c, selector)
     x, y = center(c, selector); click(c, x, y); time.sleep(0.15)
 
 def stars_of(c):
@@ -1165,7 +1220,7 @@ def phone_stars():
         check(stars_of(c) == 1 + 0, f"the skip cost a star ({stars_of(c)})")
         # Fairness: stars stay out of the daily.
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
-        c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
+        to_home(c); c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
         check(not c.eval("return !!document.querySelector('.ru-tools')"), "no stars in the daily")
 
 def share_text(c):
@@ -1337,7 +1392,7 @@ def daily():
                   return fetch('dist/decks.json').then(r => r.json()).then(all => { for (const d of all.decks)
                   localStorage.setItem('rankup:rankup:seen:' + d.id + ':normal', JSON.stringify(d.cards.map(x => x.id))); return 1; })""")
             deck = c.eval("return document.querySelector('.ru-daily h2').textContent")
-            c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
+            to_home(c); c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
             first = state(c)["line"][0]["id"]
             seq = [first]
             k = 0
@@ -1351,7 +1406,7 @@ def daily():
                 c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
                 btn = c.eval("return document.querySelector('[data-play=daily]').textContent")
                 check(btn == "Continue", f"a daily left midway says Continue ({btn!r})")
-                c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
+                to_home(c); c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
                 after = state(c)
                 check([t_["id"] for t_ in after["line"]] == [t_["id"] for t_ in before["line"]] and after["hand"] == before["hand"] and after["hearts"] == before["hearts"], "coming back to the daily: same tiles, same next tile, same hearts")
             while True:

@@ -19,19 +19,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="dist/rankup.css?v=2c95eb2c0d">
+<link rel="stylesheet" href="dist/rankup.css?v=89eae08e61">
 <style>
-  html, body { margin: 0; height: 100%; background: #F5F4F9; }
-  #game { height: 100vh; height: 100dvh; }
+  html, body { margin: 0; min-height: 100%; background: #F5F4F9; }
+  body:has(.ru[data-theme="dark"]) { background: #13101D; }
+  /* The game screen is exactly the screen; the other pages grow and the page scrolls. */
+  #game:not([data-paged]) { height: 100vh; height: 100dvh; }
 </style>
 </head>
 <body>
 <main id="game" aria-label="RankUp"></main>
 <noscript><p style="font-family:system-ui;padding:24px">RankUp needs JavaScript to play.</p></noscript>
-<script src="dist/rankup.js?v=cfd20d5fda"></script>
+<script src="dist/rankup.js?v=8e1daffd0c"></script>
 <script>
   RankUp.mount(document.getElementById("game"), {
     decksUrl: "dist/decks.json?v=af5c0fd11e", title: "RankUp", storage: "rankup",
+    page: true,                             // the game is this whole page: its pages scroll as the page
     install: true,                          // this page can be added to a home screen
     reportEmail: "agoshbaranwal@gmail.com"  // where "Report a mistake" writes to
   });

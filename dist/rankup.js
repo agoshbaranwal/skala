@@ -420,6 +420,9 @@
  *     storage: "rankup",         // keeps scores and settings apart per site
  *     theme: "light",            // first visit only; the player's choice wins after that
  *     daily: true, dailyLength: 8,
+ *     page: false,               // true when the game is the whole page: its pages then
+ *                                // scroll as the web page itself (a phone's address bar
+ *                                // shrinks, a tap on the top of the screen goes back up)
  *     onGameOver: (result) => {} // { deck, daily, score, bestStreak, placements }
  *   })
  *
@@ -498,7 +501,8 @@
     next: "M9 5l7 7-7 7",
     search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5",
     dice: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.5 8.5h.01M15.5 15.5h.01M12 12h.01M15.5 8.5h.01M8.5 15.5h.01",
-    route: "M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"
+    route: "M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6",
+    grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"
   };
   const STAR = "M12 3l2.800 5.800 6.200.9-4.500 4.400 1 6.300-5.500-3-5.500 3 1-6.300L3 9.700l6.200-.9z";
   const LEVEL_NAMES = { easy: "Easy", normal: "Medium", hard: "Hard" };
@@ -615,6 +619,7 @@
     el.dataset.theme = this.st.get("theme", this.o.theme === "dark" ? "dark" : "light");
     el.dataset.motion = this.reduce ? "reduce" : "full";
     el.dataset.state = "loading";
+    if (this.o.page) el.dataset.scroll = "page";
     el.textContent = "";
     this.live = h("div", { class: "ru-sr", "aria-live": "polite" });
     this.screen = h("div", { style: "height:100%" });
@@ -740,13 +745,15 @@
    * or, for a page reached from one of those, a back button instead. A page
    * drawn again in place keeps its scroll. */
   App.prototype.page = function (state, tab, content) {
+    const doc = this.el.dataset.scroll === "page";
     const old = this.screen.querySelector(".ru-page");
-    const keep = old && old.dataset.page === state ? old.scrollTop : 0;
+    const keep = old && old.dataset.page === state ? (doc ? root.scrollY : old.scrollTop) : 0;
     this.leave();
     this.el.dataset.state = state;
+    this.el.dataset.paged = "";
     const page = h("div", { class: "ru-page ru-" + state + (tab ? " tabbed" : ""), "data-page": state }, h("div", { class: "ru-page-in" }, content));
     this.screen.replaceChildren.apply(this.screen, [page].concat(tab ? [this.tabBar(tab)] : []));
-    page.scrollTop = keep;
+    if (doc) root.scrollTo(0, keep); else page.scrollTop = keep;
     return page;
   };
 
@@ -760,6 +767,7 @@
       badge ? h("span", { class: "ru-note-count", "aria-hidden": "true", text: badge > 99 ? "99+" : String(badge) }) : null);
     return h("nav", { class: "ru-tabs", "aria-label": "Sections" },
       tab("play", "Play", PATH.home, () => this.home()),
+      tab("cats", "Categories", PATH.grid, () => this.catalog()),
       tab("learned", "Learned", PATH.book, () => this.notebook(), waiting),
       tab("you", "You", PATH.user, () => this.you()));
   };
@@ -773,32 +781,58 @@
   }
   function label(text) { return h("h2", { class: "ru-label", text: text }); }
 
-  // Someone who has played before sees what they have done; a first visit sees what the game is.
-  App.prototype.cameBack = function () {
-    return !!(this.st.get("stats", {}).games || this.st.get("last", null) || this.st.get("dailyDays", { last: null }).last);
-  };
 
-  /* Home: what to play now (today's puzzle, World Tour, Quick play, a game left
-   * midway), then every category, to search or filter by region. */
+  /* Home: what to play now, on one phone screen: today's puzzle, World Tour,
+   * Quick play, a game left midway, the categories played lately, and the way to
+   * every category (its own tab, his pick B, 7 Nov 2026). */
   App.prototype.home = function () {
-    const back = this.cameBack(), s = this.statsNow();
-    const chip = (n, words) => h("span", { class: "ru-chip" }, n === null ? null : h("b", { text: String(n) }), n === null ? words : " " + words);
-    const chips = back
-      ? [s.days >= 2 ? chip(s.days, "days in a row") : null, s.medals ? chip(s.medals, s.medals === 1 ? "medal" : "medals") : null, s.learned ? chip(s.learned, s.learned === 1 ? "tile learned" : "tiles learned") : null].filter(Boolean)
-      : [chip(null, "A new puzzle every day"), chip(this.decks.length, "categories")];
+    const s = this.statsNow();
+    // One pill by the gear (mockup B): days in a row, else medals. The rest is on You.
+    const pill = s.days >= 2 ? [s.days, "days in a row"] : s.medals ? [s.medals, s.medals === 1 ? "medal" : "medals"] : null;
     this.page("home", "play", [
       h("header", { class: "ru-top" },
         h("h1", { class: "ru-brand" }, h("span", { class: "ru-brand-mark" }, bars()), this.o.title),
-        roundButton("settings", "Settings", PATH.gear, () => this.settings("home"))),
-      h("p", { class: "ru-hello", text: back ? "Welcome back." : "Put things in order." }),
-      chips.length ? h("div", { class: "ru-chips" }, chips) : null,
+        h("div", { class: "ru-top-end" },
+          pill ? h("span", { class: "ru-chip ru-toppill" }, h("b", { text: String(pill[0]) }), " " + pill[1]) : null,
+          roundButton("settings", "Settings", PATH.gear, () => this.settings("home")))),
       this.carryCard(),
-      label("Play"),
       h("div", { class: "ru-modes" }, this.o.daily ? this.dailyCard() : null, this.tourCard(), this.quickCard()),
-      label("Categories"),
+      this.recentRow(),
+      h("button", { class: "ru-btn ru-btn-primary ru-allcats", type: "button", "data-act": "categories", onclick: () => this.catalog() },
+        "All " + plural(this.decks.length, "category", "categories"), icon(PATH.next, 18, "currentColor", 2.8))
+    ]);
+  };
+
+  /* Four categories a tap away: the ones played lately, newest first, then the
+   * first of each region to fill the row. */
+  App.prototype.recentRow = function () {
+    const groups = this.groups();
+    const mine = this.st.get("recent", []).map((id) => this.decks.find((d) => d.id === id)).filter(Boolean).slice(0, 4);
+    const list = mine.concat(groups.map((g) => g.decks.find((d) => mine.indexOf(d) < 0)).filter(Boolean)).slice(0, 4);
+    return h("section", { class: "ru-recent", "aria-labelledby": "ru-recent-title" },
+      h("h2", { class: "ru-label", id: "ru-recent-title", text: "Pick a category" }),
+      h("div", { class: "ru-recent-row" }, list.map((dk) => h("button", { class: "ru-rcat", type: "button", "data-deck": dk.id, "data-r": this.regionOf(dk), onclick: () => this.start(dk, false) },
+        h("span", { class: "i" }, icon(ICONS[dk.id] || ICONS.other, 17, "currentColor", 2.2)), h("span", { class: "n", text: dk.name })))));
+  };
+
+  // Which of the seven region colours a category wears, on its card and its board.
+  App.prototype.regionOf = function (deck) {
+    const gs = this.groups(), g = gs.find((x) => x.decks.indexOf(deck) >= 0) || gs.find((x) => x.name === deck.group);
+    return String(g ? g.i % 7 + 1 : 2);
+  };
+
+  // Categories: a tab of their own, with search and region buttons that stay on top.
+  App.prototype.catalog = function () {
+    this.page("catalog", "cats", [
+      pageHead("Categories"),
       this.picker(),
       this.categories()
     ]);
+  };
+
+  // Back to the page a game was opened from: the categories, or home.
+  App.prototype.goBack = function () {
+    if (this.from === "catalog") this.catalog(); else this.home();
   };
 
   App.prototype.level = function () {
@@ -819,7 +853,7 @@
    * line on what the chosen one deals. Quick play and World Tour use it too. */
   App.prototype.picker = function () {
     const now = this.level(), keys = Object.keys(E.LEVELS);
-    const pick = (l) => { this.st.set("level", l); this.home(); const b = this.el.querySelector('.ru-level[data-level="' + l + '"]'); if (b) b.focus({ preventScroll: true }); };
+    const pick = (l) => { this.st.set("level", l); this.catalog(); const b = this.el.querySelector('.ru-level[data-level="' + l + '"]'); if (b) b.focus({ preventScroll: true }); };
     return h("div", { class: "ru-picker" },
       h("div", { class: "ru-levels", role: "radiogroup", "aria-label": "Difficulty" }, keys.map((l, i) => h("button", {
         class: "ru-level", type: "button", role: "radio", "aria-checked": String(l === now), "data-level": l, text: LEVEL_NAMES[l], onclick: () => pick(l),
@@ -841,16 +875,21 @@
     return order.map((g, i) => ({ name: g, i: i, decks: this.decks.filter((d) => (d.group || "More") === g) })).filter((g) => g.decks.length);
   };
 
-  /* Every category as a card, with its region's colour and, once played, your
-   * best streak at this level on a medal. Search and the region buttons only
-   * hide cards, so the page never jumps or loses the search box. */
+  /* Every category as a card in its region's colour, with a number from it and,
+   * once played, your best streak at this level on a medal. Region by region, each
+   * under its name. Search and the region buttons only hide cards, so the page
+   * never jumps; they stay on top while the cards scroll under them. */
   App.prototype.categories = function () {
     const level = this.level(), groups = this.groups();
     const f = this.find || (this.find = { q: "", group: "All" });
     if (f.group !== "All" && !groups.some((g) => g.name === f.group)) f.group = "All";
-    const cards = [];
-    const grid = h("div", { class: "ru-grid" });
-    groups.forEach((g) => g.decks.forEach((dk) => { const b = this.catButton(dk, level, g); cards.push(b); grid.appendChild(b); }));
+    const cards = [], sections = [];
+    const grid = h("div", { class: "ru-regions" }, groups.map((g) => {
+      const row = h("div", { class: "ru-grid" }, g.decks.map((dk) => { const b = this.catButton(dk, level, g); cards.push(b); return b; }));
+      const sec = h("section", { class: "ru-region", "data-group": g.name, "aria-label": g.name }, h("h2", { class: "ru-region-name", text: g.name }), row);
+      sections.push(sec);
+      return sec;
+    }));
     const empty = h("p", { class: "ru-empty", role: "status" });
     const regions = h("div", { class: "ru-filters", role: "group", "aria-label": "Regions" },
       ["All"].concat(groups.map((g) => g.name)).map((name) => h("button", { type: "button", "data-group": name, "aria-pressed": String(f.group === name), text: name,
@@ -863,6 +902,7 @@
         b.hidden = !ok;
         if (ok) shown++;
       });
+      sections.forEach((sec) => { sec.hidden = !sec.querySelector(".ru-cat:not([hidden])"); });
       empty.textContent = shown ? "" : "No category matches “" + f.q.trim() + "”.";
       regions.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.group === f.group)));
     };
@@ -871,17 +911,26 @@
     search.value = f.q;
     apply();
     return h("div", { class: "ru-cats" },
-      h("label", { class: "ru-search" }, icon(PATH.search, 18, "currentColor", 2.4), search),
-      regions, grid, empty);
+      h("div", { class: "ru-findbar" }, h("label", { class: "ru-search" }, icon(PATH.search, 18, "currentColor", 2.4), search), regions),
+      grid, empty);
+  };
+
+  // A number from the category, to show what kind of numbers it holds: the
+  // middle one of its best-known tiles.
+  App.prototype.sample = function (dk) {
+    const known = dk.cards.filter((c) => (c.known || 2) <= 1);
+    const pool = (known.length >= 3 ? known : dk.cards).map((c) => c.value).sort((a, b) => a - b);
+    return E.format(pool[Math.floor(pool.length / 2)], Object.assign({}, dk.format, { sig: 2 }));
   };
 
   App.prototype.catButton = function (dk, level, group) {
     const best = this.deckBest(level, dk.id), medal = MEDALS.find(([n]) => best >= n);
     return h("button", { class: "ru-cat", type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": (dk.name + " " + (dk.property || "")).toLowerCase(),
       "aria-label": dk.name + (best ? ", best streak " + best + (medal ? ", " + medal[2].toLowerCase() + " medal" : "") : ""),
-      onclick: () => this.start(dk, false) },
-      h("span", { class: "ru-cat-icon", style: "background:var(--ru-r" + (group.i % 7 + 1) + ")" }, icon(ICONS[dk.id] || ICONS.other, 24, "currentColor", 2.1)),
+      "data-r": String(group.i % 7 + 1), onclick: () => this.start(dk, false) },
+      h("span", { class: "ru-cat-icon" }, icon(ICONS[dk.id] || ICONS.other, 20, "currentColor", 2.2)),
       h("span", { class: "ru-cat-name", text: dk.name }),
+      h("span", { class: "ru-cat-eg", "aria-hidden": "true", text: this.sample(dk) }),
       best ? h("span", { class: "ru-medal", "data-m": medal ? medal[1] : "none", text: String(best) }) : null);
   };
 
@@ -1197,7 +1246,12 @@
     this.mode = daily ? "daily" : o.mode || "classic";
     this.daily = daily ? { day: day, no: E.dayNumber(day, this.o.epoch), past: day !== today } : null;
     this.lvl = daily ? "normal" : this.mode === "practice" ? "hard" : o.level || this.level();
-    if (this.mode === "classic") this.st.set("last", { deck: deck.id, level: this.lvl });
+    if (this.mode === "classic") {
+      this.st.set("last", { deck: deck.id, level: this.lvl });
+      this.st.set("recent", [deck.id].concat(this.st.get("recent", []).filter((id) => id !== deck.id)).slice(0, 8));
+    }
+    // Exit goes back to the page the game was opened from.
+    if (this.el.dataset.paged !== undefined) this.from = this.el.dataset.state;
     const fresh = this.mode === "classic" || this.mode === "tour";
     const resumed = !!(o.replay || o.resumed);
     if (fresh && !resumed) this.bumpPlays(deck.id);
@@ -1461,6 +1515,7 @@
 
   App.prototype.buildGame = function () {
     const d = this.deck;
+    if (this.el.dataset.paged !== undefined) { delete this.el.dataset.paged; if (this.el.dataset.scroll === "page") root.scrollTo(0, 0); }
     this.hearts = Array.from({ length: this.g.maxLives }, () => h("span", { class: "ru-heart", "data-on": "true" },
       s("svg", { viewBox: "0 0 28 26", "aria-hidden": "true" }, s("path", { class: "gone", d: HEART }), s("path", { class: "full", d: HEART }))));
     this.heartBox = h("div", { class: "ru-hearts", role: "img" }, this.hearts);
@@ -1469,7 +1524,7 @@
     this.statBest = h("b");
     const info = h("div", { class: "ru-info" },
       h("div", { class: "ru-bar" },
-        h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": "Exit", title: "Exit", onclick: () => this.home() }, icon(CROSS, 22, "currentColor", 3)),
+        h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": "Exit", title: "Exit", onclick: () => this.goBack() }, icon(CROSS, 22, "currentColor", 3)),
         h("div", { class: "ru-titlebox" },
           h("h2", { class: "ru-title", text: d.name }),
           this.mode === "daily" || this.mode === "practice" ? null : h("span", { class: "ru-title-level", role: "img", "aria-label": "Difficulty: " + LEVEL_NAMES[this.lvl], title: LEVEL_NAMES[this.lvl] }, levelBars(this.lvl))),
@@ -1484,7 +1539,7 @@
       h("span", { class: "ru-sign down", text: d.bottom || "Lowest" }));
     this.wrap = h("div", { class: "ru-boardwrap" }, this.board);
     this.tray = h("div", { class: "ru-tray" });
-    this.game = h("div", { class: "ru-game" }, info, this.wrap, this.tray);
+    this.game = h("div", { class: "ru-game", "data-r": this.regionOf(d) }, info, this.wrap, this.tray);
     this.screen.replaceChildren(this.game);
     this.titleEl = info.querySelector(".ru-title");
     // The path's fixed pieces: hills and clouds, the road and its finish.

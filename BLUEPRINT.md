@@ -111,19 +111,27 @@ the game screens follow it ("Follow the home"). Soft white cards with soft shado
 World Tour violet #5A3FE0, Quick play mint #3DDC97; coral #FF7A6B for wrong; pills for buttons, the main
 one ink; Rubik. Dark is a separate palette, only when chosen.
 
-- **Home:** the logo and a Settings gear; "Put things in order." on a first visit, "Welcome back." with
-  days in a row, medals and tiles learned after; **Your game** to carry on, if there is one; then Play:
-  Today (with three small tiles acting out the move, Play or Continue, and Past puzzles), World Tour and
-  Quick play; then Categories: Easy / Medium / Hard with a line on what each deals, a search box, region
-  buttons (a row that swipes on a phone) and every category as a card with its region's colour and, once
-  played, a medal with the best streak at that level. A computer gets the three ways to play in one row
-  and six categories to a row.
-- **Tabs:** Play, Learned (the notebook, with how many tiles wait to be practised) and You, along the
-  bottom of a phone; one small floating bar on a computer.
+- **Home, one screen (his pick B, 7 Nov 2026, after "it feels dull, and on a phone the home is hard to
+  get around"):** the logo, one pill by the Settings gear (days in a row, else medals), **Your game** to
+  carry on if there is one, Today, World Tour and Quick play, **Pick a category** (four: the ones played
+  lately, then the first of each region) and **All 38 categories**. It fits a phone under Safari's bars
+  (390 by 664); a check holds it there. The welcome line and the chips went (the numbers are on You).
+- **Categories** is a tab of its own: Easy / Medium / Hard with a line on what each deals, then search and
+  the region buttons, which stay on top while the cards scroll under them; the cards come region by
+  region under the region's name. Each card is the region's **bold colour** (sunflower, violet, mint,
+  orange, pink, sky, lime; coral is kept for wrong) with its drawing, its name, a number from it and,
+  once played, a medal. A phone shows three to a row (two under 360 px), a computer six.
+- **Tabs:** Play, Categories, Learned (the notebook, with how many tiles wait to be practised) and You,
+  along the bottom of a phone; one small floating bar on a computer. Exit from a game goes back to the
+  page it was opened from.
+- **The page scrolls as the web page** when the game is the whole page (mount option `page: true`, set by
+  the standalone): a phone's address bar shrinks and a tap on the top of the screen goes back up. Homes
+  that embed the game keep it in its own box.
 - **The game** keeps its layout and the winding road (round 3) in the new look: borderless tiles with soft
-  shadows climbing lilac to yellow, a pale road with white dashes, soft hills and trees with no outlines,
-  white round buttons, a violet tile in hand, a white tray; the end panel, details, rules and stop cards
-  are white sheets.
+  shadows climbing lilac to yellow, soft hills and trees with no outlines, a violet tile in hand, a white
+  tray; the end panel, details, rules and stop cards are white sheets. **Since 7 Nov 2026 (his pick) the
+  board takes its category's colour:** a light tint of the region's colour, a white road with dashes and
+  hills a little deeper in that colour, and dark + buttons; on a computer only the board itself.
 
 The look before (4 to 7 Nov 2026), kept here for the record:
 
@@ -194,6 +202,9 @@ three ways to drag and a Today/New of every page sat in `lab/` while this was de
    at the real address.
 7. **The Hub stage** (7 Nov 2026, his picks): the Hub home, the game restyled to match, You, Settings, Past
    puzzles, carry on, install and play offline, Report a mistake — built.
+8. **One-screen home and colour** (7 Nov 2026, his picks B and "colour by category", after "cleaner and
+   better, but somehow feels dull; on a phone the home is hard to navigate") — built on the `viral`
+   branch next to the experiments, to compare with the old home before it moves to main.
 
 ## 5. Checks
 
@@ -206,7 +217,9 @@ sharing, the notebook, stars, World Tour, challenge links, a slowed-down phone, 
 motion and the daily puzzle; and the Hub stage: region buttons and search, the tab bar, You's numbers,
 every Settings switch remembered, reset (asks first, keeps settings), past puzzles worked out independently
 from the date, carrying on a normal game and a tour after the page is closed, the report email's address and
-contents, and playing with no connection (while a changed file is always fetched fresh). `scripts/verify-cards.py` downloads each card's real source page and looks for
+contents, and playing with no connection (while a changed file is always fetched fresh); and the one-screen
+home: everything clears the tab bar at 390 by 844 and at 390 by 664, the Categories tab with region names, a
+number on each card, the page scrolling as the web page with search kept on top, Exit back to Categories. `scripts/verify-cards.py` downloads each card's real source page and looks for
 its number and the claims in its fact. Writing rules are in `decks/HOW-TO-WRITE-A-DECK.md`.
 
 Facts go through `scripts/fact-sheet.py` (a worksheet of the page's own words) and `scripts/apply-facts.py`,

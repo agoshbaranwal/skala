@@ -40,6 +40,7 @@ Open http://127.0.0.1:5190.
     challenges: true,               // set false if another script uses ?c= in the address
     reportEmail: "",                // where "Report a mistake" writes to; empty hides it
     install: false,                 // true on a page of its own: Settings offers Add to home screen
+    page: false,                    // true when the game is the whole page: its pages scroll as the page
     onGameOver: (r) => {}           // { deck, daily, score, bestStreak, placements, outcome }
   });
 </script>
@@ -56,7 +57,7 @@ The game is light by default; dark only when the player picks it.
 | | |
 |---|---|
 | `src/engine.js` | the rules: dealing, the verdict, hearts, streaks, the daily puzzle. No screen code. |
-| `src/ui.js` | the screens: home, Learned, You, Settings, Past puzzles, the path, the drag, details, the first-game hint, the end, the share picture. |
+| `src/ui.js` | the screens: home, Categories, Learned, You, Settings, Past puzzles, the path, the drag, details, the first-game hint, the end, the share picture. |
 | `src/rankup.css` | the Hub look, phone and desktop, light and dark. |
 | `src/sw.js` | the offline copy for the standalone page; the build makes `sw.js` from it. |
 | `dist/` | what a site loads: `npm run build` joins the two scripts into `rankup.js`. |
@@ -64,7 +65,7 @@ The game is light by default; dark only when the player picks it.
 | `decks/` | one JSON file per category; `index.json` lists them. |
 
 A deck: `{ id, name, group, property, top, bottom, format, cards: [{ id, label, detail, value, known, source }] }`. Every card is our own, with a `source` URL where its number can be checked.
-`known` (1, 2 or 3) says how familiar a card is, which decides the levels that deal it; `group` is its region on the home map; `format` says how to write the number (`{ prefix: "$" }`, `{ suffix: " km/h" }`,
+`known` (1, 2 or 3) says how familiar a card is, which decides the levels that deal it; `group` is its region (its colour on the Categories tab and on its board); `format` says how to write the number (`{ prefix: "$" }`, `{ suffix: " km/h" }`,
 `{ kind: "year" | "duration" | "mass" | "distance" }`, `sig` for significant digits).
 
 ## Checks
