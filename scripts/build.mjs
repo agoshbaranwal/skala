@@ -3,6 +3,7 @@
 // dependencies: dist/ is what gets embedded.
 import fs from "node:fs";
 import zlib from "node:zlib";
+import { createHash } from "node:crypto";
 
 const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(1) + " KB (" + (zlib.gzipSync(s).length / 1024).toFixed(1) + " KB gzipped)";
 const banner = "/*! RankUp — put things in order. (c) Agosh Baranwal. */\n";
@@ -16,7 +17,7 @@ const decks = JSON.stringify({ decks: index.decks.map((d) => JSON.parse(fs.readF
 
 // A guard: on 4 Nov 2026 a bad text replacement inflated the stylesheet to
 // 35 MB and the build shipped it. Refuse anything far past the real sizes, before writing.
-for (const [name, text, max] of [["rankup.js", js, 150 * 1024], ["rankup.css", css, 80 * 1024], ["decks.json", decks, 2 * 1024 * 1024]]) {
+for (const [name, text, max] of [["rankup.js", js, 220 * 1024], ["rankup.css", css, 80 * 1024], ["decks.json", decks, 2 * 1024 * 1024]]) {
   if (Buffer.byteLength(text) > max) { console.error("build refused: dist/" + name + " is " + (Buffer.byteLength(text) / 1024).toFixed(0) + " KB, over " + max / 1024 + " KB"); process.exit(1); }
 }
 // And the stylesheet's braces must balance: one stray "}" silently drops the
@@ -35,14 +36,28 @@ fs.writeFileSync("dist/rankup.css", css);
 fs.writeFileSync("dist/decks.json", decks + "\n");
 // Stamp the addresses in index.html with each file's content, so a browser that kept
 // an old copy fetches the new one (a phone played a two-rounds-old game on 7 Nov 2026).
-import("node:crypto").then(({ createHash }) => {
-  const stamp = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);
-  const page = fs.readFileSync("index.html", "utf8")
-    .replace(/dist\/rankup\.css(\?v=\w+)?/, "dist/rankup.css?v=" + stamp(css))
-    .replace(/dist\/rankup\.js(\?v=\w+)?/, "dist/rankup.js?v=" + stamp(js))
-    .replace(/dist\/decks\.json(\?v=\w+)?/, "dist/decks.json?v=" + stamp(decks));
-  fs.writeFileSync("index.html", page);
-});
+const stamp = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);
+const assets = { css: "dist/rankup.css?v=" + stamp(css), js: "dist/rankup.js?v=" + stamp(js), decks: "dist/decks.json?v=" + stamp(decks) };
+const page = fs.readFileSync("index.html", "utf8")
+  .replace(/dist\/rankup\.css(\?v=\w+)?/, assets.css)
+  .replace(/dist\/rankup\.js(\?v=\w+)?/, assets.js)
+  .replace(/dist\/decks\.json(\?v=\w+)?/, assets.decks);
+fs.writeFileSync("index.html", page);
+
+// The offline copy: this version's files, saved when the game is first opened.
+const icons = ["icons/icon-192.png", "icons/icon-512.png", "icons/apple-180.png"];
+const files = ["./", assets.css, assets.js, assets.decks, "manifest.webmanifest"].concat(icons);
+const sw = fs.readFileSync("src/sw.js", "utf8")
+  .replace("__VERSION__", stamp(page + css + js + decks))
+  .replace("__FILES__", JSON.stringify(files));
+fs.writeFileSync("sw.js", sw);
+
+// site/ holds only what players get, so the scripts, tests and notes stay private.
+fs.rmSync("site", { recursive: true, force: true });
+for (const f of ["index.html", "sw.js", "manifest.webmanifest", "og.png", "dist/rankup.js", "dist/rankup.css", "dist/decks.json", "icons/maskable-512.png"].concat(icons)) {
+  fs.mkdirSync("site/" + f.split("/").slice(0, -1).join("/"), { recursive: true });
+  fs.copyFileSync(f, "site/" + f);
+}
 console.log("dist/rankup.js  " + kb(js));
 console.log("dist/rankup.css " + kb(css));
 console.log("dist/decks.json " + kb(decks) + ", " + index.decks.length + " decks");

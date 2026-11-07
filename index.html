@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RankUp — put things in order</title>
 <meta name="description" content="A daily game: put things in order by price, speed, height and more. Three hearts. A new puzzle every day.">
-<meta name="theme-color" content="#F3F0FF">
+<meta name="theme-color" content="#F5F4F9">
 <meta property="og:title" content="RankUp: put things in order">
 <meta property="og:description" content="A daily game. Which costs more, a Stradivarius or a Boeing? Three hearts, a new puzzle every day.">
 <meta property="og:type" content="website">
@@ -13,21 +13,33 @@
 <meta property="og:image" content="https://agoshbaranwal.github.io/rankup/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 74'%3E%3Cg fill='none' stroke='%231B1530' stroke-width='5' stroke-linejoin='round'%3E%3Crect x='6' y='40' width='18' height='28' rx='4' fill='%23FFFFFF'/%3E%3Crect x='28' y='24' width='18' height='44' rx='4' fill='%233DDC97'/%3E%3Crect x='50' y='8' width='18' height='60' rx='4' fill='%23FF7A6B'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="RankUp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="dist/rankup.css?v=9c5b8bce2c">
+<link rel="stylesheet" href="dist/rankup.css?v=2c95eb2c0d">
 <style>
-  html, body { margin: 0; height: 100%; background: #F3F0FF; }
+  html, body { margin: 0; height: 100%; background: #F5F4F9; }
   #game { height: 100vh; height: 100dvh; }
 </style>
 </head>
 <body>
 <main id="game" aria-label="RankUp"></main>
 <noscript><p style="font-family:system-ui;padding:24px">RankUp needs JavaScript to play.</p></noscript>
-<script src="dist/rankup.js?v=8127c4e742"></script>
+<script src="dist/rankup.js?v=cfd20d5fda"></script>
 <script>
-  RankUp.mount(document.getElementById("game"), { decksUrl: "dist/decks.json?v=af5c0fd11e", title: "RankUp", storage: "rankup" });
+  RankUp.mount(document.getElementById("game"), {
+    decksUrl: "dist/decks.json?v=af5c0fd11e", title: "RankUp", storage: "rankup",
+    install: true,                          // this page can be added to a home screen
+    reportEmail: "agoshbaranwal@gmail.com"  // where "Report a mistake" writes to
+  });
+  // The offline copy, so the game can be installed and played with no connection.
+  // Browsers allow it only on https (or on this computer).
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
 </script>
 </body>
 </html>

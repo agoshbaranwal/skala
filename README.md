@@ -10,6 +10,9 @@ category; a daily puzzle that is the same for everyone.
 It also teaches: each reveal compares the tile with its neighbour and gives a fact, tiles you miss
 wait in a notebook and come back later. World Tour changes category every 5 tiles. Every 5 in a row
 earns a star, spent to skip a tile or get a hint. One link challenges a friend to the same tiles.
+A game left midway carries on where it was; every past daily puzzle can be played; You shows your
+numbers; Settings holds sound, dark theme, less motion and reset; any tile can be reported as wrong;
+the standalone page installs on a phone and plays with no connection.
 
 One engine, many homes: the standalone site, then Utsav, On Record and Witness,
 each with its own decks and colours. The design is in [BLUEPRINT.md](BLUEPRINT.md).
@@ -17,7 +20,7 @@ each with its own decks and colours. The design is in [BLUEPRINT.md](BLUEPRINT.m
 ## Run it
 
 ```bash
-python3 -m http.server 5190 --bind 127.0.0.1
+python3 tools/serve.py 5190
 ```
 
 Open http://127.0.0.1:5190.
@@ -35,6 +38,8 @@ Open http://127.0.0.1:5190.
     storage: "rankup",              // keeps scores and settings apart per site
     shareUrl: "https://...",        // the link in shared results; defaults to this page
     challenges: true,               // set false if another script uses ?c= in the address
+    reportEmail: "",                // where "Report a mistake" writes to; empty hides it
+    install: false,                 // true on a page of its own: Settings offers Add to home screen
     onGameOver: (r) => {}           // { deck, daily, score, bestStreak, placements, outcome }
   });
 </script>
@@ -43,7 +48,7 @@ Open http://127.0.0.1:5190.
 Colours come from `--ru-*` variables on the `.ru` element (see `src/rankup.css`),
 so a site can dress the game in its own palette without touching the code:
 `--ru-ramp` is the tiles' colours from the bottom of the path to the top, `--ru-hand`
-the tile being placed, `--ru-r1` to `--ru-r6` the regions of the map.
+the tile being placed, `--ru-r1` to `--ru-r7` the regions' colours.
 The game is light by default; dark only when the player picks it.
 
 ## Files
@@ -51,9 +56,11 @@ The game is light by default; dark only when the player picks it.
 | | |
 |---|---|
 | `src/engine.js` | the rules: dealing, the verdict, hearts, streaks, the daily puzzle. No screen code. |
-| `src/ui.js` | the screens: home, the path, the drag, details, the first-game hint, the end, the share picture. |
-| `src/rankup.css` | the Board Game look, phone and desktop. |
+| `src/ui.js` | the screens: home, Learned, You, Settings, Past puzzles, the path, the drag, details, the first-game hint, the end, the share picture. |
+| `src/rankup.css` | the Hub look, phone and desktop, light and dark. |
+| `src/sw.js` | the offline copy for the standalone page; the build makes `sw.js` from it. |
 | `dist/` | what a site loads: `npm run build` joins the two scripts into `rankup.js`. |
+| `site/` | made by the build: only what players get. This is what goes online (`vercel.json`). |
 | `decks/` | one JSON file per category; `index.json` lists them. |
 
 A deck: `{ id, name, group, property, top, bottom, format, cards: [{ id, label, detail, value, known, source }] }`. Every card is our own, with a `source` URL where its number can be checked.

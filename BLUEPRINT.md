@@ -49,6 +49,20 @@ categories, words and colours.
     your score to beat, and they can challenge back. No accounts: the tiles are written in the link
     as places in each deck. A link made before a deck changed size is turned away. No medals or stars come
     from a challenge.
+13. **Carry on.** One unfinished game is kept: a normal game or your own World Tour, saved from its first
+    tile as the tiles dealt (in order) and where each was put. Close the page, come back, Continue: the same
+    tiles, next tile, hearts, streak and stop. It goes when the game ends.
+14. **Past puzzles.** Every day's puzzle comes from its date, so any day since No. 1 can be played, the same
+    for everyone. Only today's counts towards days in a row.
+15. **You and Settings.** Games, tiles, how often right, days in a row, best streaks and tours per level, medals
+    per level (counted from 7 Nov 2026). Settings: sound, dark theme, less motion (the player's choice beats the
+    device's), how to play, about and sources, install, and reset progress (asks first; keeps the settings).
+16. **Report a mistake**, on every tile's details: what is wrong (number, name, fact, source, other) and a
+    note; the player's own email app opens with the report written, to the address the site gives
+    (`reportEmail`; the standalone page uses agoshbaranwal@gmail.com, his choice). Nothing is sent by the game.
+17. **Install and play offline** (standalone page only, `install: true`): a manifest, icons and a service
+    worker. The game's own files always come from the network first, so a new version is never held back;
+    the saved copy is used only with no connection, or after 4 seconds without an answer.
 
 ## 2. How it is built
 
@@ -65,6 +79,8 @@ script and one stylesheet** that mount into any element.
     decksUrl: "decks.json",   // or decks: [deckObject, ...]
     title: "RankUp",
     storage: "rankup",        // keeps scores and settings apart per site
+    reportEmail: "",          // where Report a mistake writes to; empty hides it
+    install: false,           // true only on a page of its own: offers Add to home screen
     onGameOver: (result) => {}
   });
 </script>
@@ -73,9 +89,10 @@ script and one stylesheet** that mount into any element.
 | Part | File | What it does |
 |---|---|---|
 | Rules | `src/engine.js` | dealing, the verdict, hearts, streaks, levels, the daily seed, the deck checker. No screen code; tested in Node. |
-| Screens | `src/ui.js` | the map home, the path, the Magnet drag (Pointer Events, mouse and touch) and tap, keys, the reveal and the hop, details, the first-game hint, the end panel, the share picture. |
-| Look | `src/rankup.css` | the Board Game look as `--ru-*` variables; light by default, dark only when chosen; phone, small phone and desktop by container width. |
-| Build | `scripts/build.mjs` | joins the scripts, bundles every deck into one file, refuses a file that is suspiciously large or a stylesheet whose braces don't balance. |
+| Screens | `src/ui.js` | the Hub home, Learned, You, Settings, Past puzzles, carry on, the path, the Magnet drag (Pointer Events, mouse and touch) and tap, keys, the reveal and the hop, details, the first-game hint, the end panel, the share picture. |
+| Look | `src/rankup.css` | the Hub look as `--ru-*` variables; light by default, dark only when chosen; phone, small phone and desktop by container width. |
+| Build | `scripts/build.mjs` | joins the scripts, bundles every deck into one file, refuses a file that is suspiciously large or a stylesheet whose braces don't balance; stamps each file's address with its content, writes `sw.js` (the offline copy) from `src/sw.js`, and puts only what players get into `site/`, which is what goes online, so the scripts, tests and notes stay private. |
+| Offline | `src/sw.js`, `manifest.webmanifest`, `icons/` | the service worker, the install manifest and the app icons (`scripts/make-icons.py`). |
 | Decks | `decks/*.json` | one category per file, listed in `decks/index.json`. |
 
 A deck: `{ id, name, group, property, top, bottom, format, cards: [{ id, label,
@@ -86,7 +103,29 @@ worded for RankUp, with a `source` URL where its number can be checked.** The
 checker rejects a deck with duplicate ids, non-numbers, a card that gives its
 own answer away, two cards that would show the same number, or too few cards.
 
-## 3. The look: Board Game (chosen 4 Nov 2026, rebuilt 7 Nov 2026)
+## 3. The look: the Hub (his pick, 7 Nov 2026)
+
+Out of three home pages tried in `lab/home.html` (A Hub, B Almanac, C Deck) he picked **A Hub**, and that
+the game screens follow it ("Follow the home"). Soft white cards with soft shadows on a pale ground
+(#F5F4F9), no thick outlines; ink #17122B; one bold colour per way to play: Today sunflower #FFD23F,
+World Tour violet #5A3FE0, Quick play mint #3DDC97; coral #FF7A6B for wrong; pills for buttons, the main
+one ink; Rubik. Dark is a separate palette, only when chosen.
+
+- **Home:** the logo and a Settings gear; "Put things in order." on a first visit, "Welcome back." with
+  days in a row, medals and tiles learned after; **Your game** to carry on, if there is one; then Play:
+  Today (with three small tiles acting out the move, Play or Continue, and Past puzzles), World Tour and
+  Quick play; then Categories: Easy / Medium / Hard with a line on what each deals, a search box, region
+  buttons (a row that swipes on a phone) and every category as a card with its region's colour and, once
+  played, a medal with the best streak at that level. A computer gets the three ways to play in one row
+  and six categories to a row.
+- **Tabs:** Play, Learned (the notebook, with how many tiles wait to be practised) and You, along the
+  bottom of a phone; one small floating bar on a computer.
+- **The game** keeps its layout and the winding road (round 3) in the new look: borderless tiles with soft
+  shadows climbing lilac to yellow, a pale road with white dashes, soft hills and trees with no outlines,
+  white round buttons, a violet tile in hand, a white tray; the end panel, details, rules and stop cards
+  are white sheets.
+
+The look before (4 to 7 Nov 2026), kept here for the record:
 
 Chunky tiles with thick dark outlines and a solid offset shadow on a pale lavender
 ground (#F3F0FF), ink #1B1530; sunflower #FFD23F, violet #5A3FE0, mint #3DDC97,
@@ -149,7 +188,12 @@ three ways to drag and a Today/New of every page sat in `lab/` while this was de
    a source per card. `decks/NOTES.md` lists the figures worth another look.
 5. **Homes, one at a time** — Utsav, then On Record, then Witness (its plan
    names all four surfaces); each with its own decks, skin and placement.
-6. **Ship the standalone** — GitHub Pages, repo agoshbaranwal/rankup.
+6. **Ship the standalone** — his pick (7 Nov 2026): a **private** GitHub repo, agoshbaranwal/rankup, and
+   Vercel's free plan, so the code isn't public; only `site/` is served (vercel.json). Goes online only
+   after he has played the finished stage, on his word. Before then: point `og:image` and the share link
+   at the real address.
+7. **The Hub stage** (7 Nov 2026, his picks): the Hub home, the game restyled to match, You, Settings, Past
+   puzzles, carry on, install and play offline, Report a mistake — built.
 
 ## 5. Checks
 
@@ -159,7 +203,10 @@ mouse drag, finger drag and keys, checking every verdict against the deck
 files, the path's order after every move, where a dragged tile sticks and what it
 covers, a long path gathering on screen, contrast, layout, levels, medals, the map,
 sharing, the notebook, stars, World Tour, challenge links, a slowed-down phone, light by default, reduce
-motion and the daily puzzle. `scripts/verify-cards.py` downloads each card's real source page and looks for
+motion and the daily puzzle; and the Hub stage: region buttons and search, the tab bar, You's numbers,
+every Settings switch remembered, reset (asks first, keeps settings), past puzzles worked out independently
+from the date, carrying on a normal game and a tour after the page is closed, the report email's address and
+contents, and playing with no connection (while a changed file is always fetched fresh). `scripts/verify-cards.py` downloads each card's real source page and looks for
 its number and the claims in its fact. Writing rules are in `decks/HOW-TO-WRITE-A-DECK.md`.
 
 Facts go through `scripts/fact-sheet.py` (a worksheet of the page's own words) and `scripts/apply-facts.py`,
