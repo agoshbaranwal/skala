@@ -782,12 +782,12 @@
   function label(text) { return h("h2", { class: "ru-label", text: text }); }
 
 
-  /* Home: what to play now, on one phone screen: today's puzzle, World Tour,
-   * Quick play, a game left midway, the categories played lately, and the way to
-   * every category (its own tab, his pick B, 7 Nov 2026). */
+  /* Home (his pick C, 7 Nov 2026): today's puzzle named at the top, then four big
+   * buttons in the lower half of the screen, where a thumb rests: Today's puzzle,
+   * World Tour, Quick play, Categories. Drawings and names, no descriptions. */
   App.prototype.home = function () {
     const s = this.statsNow();
-    // One pill by the gear (mockup B): days in a row, else medals. The rest is on You.
+    // One pill by the gear: days in a row, else medals. The rest is on You.
     const pill = s.days >= 2 ? [s.days, "days in a row"] : s.medals ? [s.medals, s.medals === 1 ? "medal" : "medals"] : null;
     this.page("home", "play", [
       h("header", { class: "ru-top" },
@@ -795,24 +795,10 @@
         h("div", { class: "ru-top-end" },
           pill ? h("span", { class: "ru-chip ru-toppill" }, h("b", { text: String(pill[0]) }), " " + pill[1]) : null,
           roundButton("settings", "Settings", PATH.gear, () => this.settings("home")))),
+      this.o.daily ? this.todayHead() : null,
       this.carryCard(),
-      h("div", { class: "ru-modes" }, this.o.daily ? this.dailyCard() : null, this.tourCard(), this.quickCard()),
-      this.recentRow(),
-      h("button", { class: "ru-btn ru-btn-primary ru-allcats", type: "button", "data-act": "categories", onclick: () => this.catalog() },
-        "All " + plural(this.decks.length, "category", "categories"), icon(PATH.next, 18, "currentColor", 2.8))
+      h("div", { class: "ru-big4" }, this.o.daily ? this.todaySquare() : null, this.tourCard(), this.quickCard(), this.catsSquare())
     ]);
-  };
-
-  /* Four categories a tap away: the ones played lately, newest first, then the
-   * first of each region to fill the row. */
-  App.prototype.recentRow = function () {
-    const groups = this.groups();
-    const mine = this.st.get("recent", []).map((id) => this.decks.find((d) => d.id === id)).filter(Boolean).slice(0, 4);
-    const list = mine.concat(groups.map((g) => g.decks.find((d) => mine.indexOf(d) < 0)).filter(Boolean)).slice(0, 4);
-    return h("section", { class: "ru-recent", "aria-labelledby": "ru-recent-title" },
-      h("h2", { class: "ru-label", id: "ru-recent-title", text: "Pick a category" }),
-      h("div", { class: "ru-recent-row" }, list.map((dk) => h("button", { class: "ru-rcat", type: "button", "data-deck": dk.id, "data-r": this.regionOf(dk), onclick: () => this.start(dk, false) },
-        h("span", { class: "i" }, icon(ICONS[dk.id] || ICONS.other, 17, "currentColor", 2.2)), h("span", { class: "n", text: dk.name })))));
   };
 
   // Which of the seven region colours a category wears, on its card and its board.
@@ -875,8 +861,9 @@
     return order.map((g, i) => ({ name: g, i: i, decks: this.decks.filter((d) => (d.group || "More") === g) })).filter((g) => g.decks.length);
   };
 
-  /* Every category as a card in its region's colour, with a number from it and,
-   * once played, your best streak at this level on a medal. Region by region, each
+  /* Every category as a card in its region's colour: its name and a big drawing
+   * (his ruling, 7 Nov 2026: no examples, no number) and, once played, your best
+   * streak at this level on a medal. Region by region, each
    * under its name. Search and the region buttons only hide cards, so the page
    * never jumps; they stay on top while the cards scroll under them. */
   App.prototype.categories = function () {
@@ -915,62 +902,64 @@
       grid, empty);
   };
 
-  // A number from the category, to show what kind of numbers it holds: the
-  // middle one of its best-known tiles.
-  App.prototype.sample = function (dk) {
-    const known = dk.cards.filter((c) => (c.known || 2) <= 1);
-    const pool = (known.length >= 3 ? known : dk.cards).map((c) => c.value).sort((a, b) => a - b);
-    return E.format(pool[Math.floor(pool.length / 2)], Object.assign({}, dk.format, { sig: 2 }));
-  };
-
   App.prototype.catButton = function (dk, level, group) {
     const best = this.deckBest(level, dk.id), medal = MEDALS.find(([n]) => best >= n);
     return h("button", { class: "ru-cat", type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": (dk.name + " " + (dk.property || "")).toLowerCase(),
       "aria-label": dk.name + (best ? ", best streak " + best + (medal ? ", " + medal[2].toLowerCase() + " medal" : "") : ""),
       "data-r": String(group.i % 7 + 1), onclick: () => this.start(dk, false) },
-      h("span", { class: "ru-cat-icon" }, icon(ICONS[dk.id] || ICONS.other, 20, "currentColor", 2.2)),
+      h("span", { class: "ru-cat-art", "aria-hidden": "true" }, icon(ICONS[dk.id] || ICONS.other, 58, "currentColor", 2)),
       h("span", { class: "ru-cat-name", text: dk.name }),
-      h("span", { class: "ru-cat-eg", "aria-hidden": "true", text: this.sample(dk) }),
       best ? h("span", { class: "ru-medal", "data-m": medal ? medal[1] : "none", text: String(best) }) : null);
   };
 
-  /* Today's puzzle. It says what the game is, in one line, for anyone who has
-   * never seen it; once played it shows the result and when the next one comes. */
-  App.prototype.dailyCard = function () {
-    const day = E.utcDay();
-    const deck = this.dailyDeck(day);
-    const no = E.dayNumber(day, this.o.epoch);
+  // Today's puzzle, named at the top of the home; once played, the result and Share.
+  App.prototype.todayHead = function () {
+    const day = E.utcDay(), deck = this.dailyDeck(day), no = E.dayNumber(day, this.o.epoch);
     const result = this.st.get("daily:" + day, null);
     const shown = result && this.decks.find((d) => d.id === result.deck);
-    const days = this.daysInRow();
-    const inRow = days >= 2 ? " " + days + " days in a row." : "";
-    const past = no > 1 ? h("button", { class: "ru-btn ru-btn-soft", type: "button", "data-act": "archive", text: "Past puzzles", onclick: () => this.archive() }) : null;
+    const past = no > 1 ? h("button", { class: "ru-link", type: "button", "data-act": "archive", text: "Past puzzles", onclick: () => this.archive() }) : null;
     if (result) {
-      return h("section", { class: "ru-mode ru-daily ru-daily-done", "aria-label": "Today's puzzle" },
-        h("span", { class: "k", text: "Today · No. " + no }),
-        h("h2", { text: result.score + " of " + result.length }),
-        marks(result.marks),
-        h("p", null, (shown || deck).name + " is done. ", h("b", { text: "New puzzle in " + hoursLeft(E.msToNextDay()) + "." }), inRow),
+      return h("section", { class: "ru-daily ru-daily-done", "aria-label": "Today's puzzle" },
+        h("span", { class: "k", text: "Today · " + (shown || deck).name }),
+        h("div", { class: "ru-score" }, h("h2", { text: result.score + " of " + result.length }), marks(result.marks)),
         h("div", { class: "ru-mode-row" },
           h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Share", "data-act": "daily-share", onclick: (e) => this.share(this.dailyShare(no, shown || deck, result), e.currentTarget) }),
-          past));
+          h("span", { class: "ru-tnote", text: "Next in " + hoursLeft(E.msToNextDay()) })));
+    }
+    return h("section", { class: "ru-daily", "aria-label": "Today's puzzle" },
+      h("span", { class: "k", text: "Today · No. " + no }),
+      h("h2", { text: deck.name }),
+      past ? h("div", { class: "ru-mode-row" }, past) : null);
+  };
+
+  // The day's number on a little calendar page.
+  function calendar(day) {
+    return h("span", { class: "ru-cal", "aria-hidden": "true" }, h("i"), h("b", { text: String(+day.slice(8, 10)) }));
+  }
+
+  App.prototype.todaySquare = function () {
+    const day = E.utcDay(), deck = this.dailyDeck(day);
+    const result = this.st.get("daily:" + day, null);
+    if (result) {
+      return h("button", { class: "ru-mode ru-sq ru-sq-today", type: "button", "data-act": "archive", onclick: () => this.archive() },
+        h("span", { class: "art" }, icon(TICK, 46, "currentColor", 3)), h("span", { class: "t", text: "Past puzzles" }));
     }
     const moves = this.st.get("dailyMoves:" + day + ":" + deck.id, []);
     const going = Array.isArray(moves) && moves.length > 0;
-    const top = (deck.top || "Highest").toLowerCase();
-    return h("section", { class: "ru-mode ru-daily", "aria-label": "Today's puzzle" },
-      h("span", { class: "k", text: "Today · No. " + no }),
-      h("h2", { text: deck.name }),
-      h("p", { text: going ? moves.length + " of " + this.o.dailyLength + " placed. Pick up where you left off." : "Put " + this.o.dailyLength + " in order, " + top + " at the top." + inRow }),
-      h("div", { class: "ru-mode-row" },
-        h("button", { class: "ru-btn ru-btn-primary", type: "button", text: going ? "Continue" : "Play", "data-play": "daily", onclick: () => this.start(deck, true) }),
-        past));
+    return h("button", { class: "ru-mode ru-sq ru-sq-today", type: "button", "data-play": "daily", "aria-label": (going ? "Continue" : "Play") + " today's puzzle: " + deck.name, onclick: () => this.start(deck, true) },
+      h("span", { class: "art" }, calendar(day)), h("span", { class: "t", text: "Today" }), going ? h("span", { class: "s", text: "Continue" }) : null);
+  };
+
+  App.prototype.catsSquare = function () {
+    return h("button", { class: "ru-mode ru-sq ru-sq-cats", type: "button", "data-act": "categories", onclick: () => this.catalog() },
+      h("span", { class: "art", "aria-hidden": "true" }, icon(PATH.grid, 46, "currentColor", 2.4)),
+      h("span", { class: "t", text: "Categories" }), h("span", { class: "s", text: String(this.decks.length) }));
   };
 
   App.prototype.quickCard = function () {
-    return h("button", { class: "ru-mode ru-quick", type: "button", "data-act": "quick", "aria-label": "Quick play: a random category at " + LEVEL_NAMES[this.level()], onclick: () => this.quickPlay() },
-      h("span", { class: "art", "aria-hidden": "true" }, icon(PATH.dice, 64, "currentColor", 2.2)),
-      h("span", { class: "k", text: "Random" }), h("span", { class: "t", text: "Quick play" }), h("span", { class: "s", text: "Any category, " + LEVEL_NAMES[this.level()] }));
+    return h("button", { class: "ru-mode ru-sq ru-quick", type: "button", "data-act": "quick", "aria-label": "Quick play: a random category at " + LEVEL_NAMES[this.level()], onclick: () => this.quickPlay() },
+      h("span", { class: "art", "aria-hidden": "true" }, icon(PATH.dice, 46, "currentColor", 2.4)),
+      h("span", { class: "t", text: "Quick play" }), h("span", { class: "s", text: LEVEL_NAMES[this.level()] }));
   };
 
   const GROUP_ORDER = ["Money", "Big and small", "Nature and science", "History and dates", "Pop culture", "World", "Food and time"];
@@ -1196,7 +1185,7 @@
     const sofar = tour ? plural(c.right + c.score, "tile", "tiles") + " right" : plural(c.moves.length, "tile", "tiles") + " placed";
     return h("section", { class: "ru-carry", "aria-label": "Your unfinished game" },
       h("div", { class: "tx" }, h("span", { class: "k", text: "Your game" }), h("b", { text: words }),
-        h("small", { text: LEVEL_NAMES[c.level] + " · " + sofar + " · " + plural(c.lives, "heart", "hearts") + " left" })),
+        h("small", { text: sofar + " · " + plural(c.lives, "heart", "hearts") + " left" })),
       h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "carry", text: "Continue", onclick: () => this.resume() }));
   };
 
@@ -1396,10 +1385,10 @@
 
   App.prototype.tourCard = function () {
     const best = this.tourBest(this.level());
-    return h("button", { class: "ru-mode ru-tour", type: "button", "data-act": "tour", onclick: () => this.startTour() },
-      h("span", { class: "art", "aria-hidden": "true" }, icon(PATH.route, 64, "currentColor", 2.2)),
-      h("span", { class: "k", text: TOUR_STOPS + " stops" }), h("span", { class: "t", text: "World Tour" }),
-      h("span", { class: "s", text: best ? "Your best: " + best + " right" : "A new category every " + TOUR_TILES + " tiles" }));
+    return h("button", { class: "ru-mode ru-sq ru-tour", type: "button", "data-act": "tour", onclick: () => this.startTour() },
+      h("span", { class: "art", "aria-hidden": "true" }, icon(PATH.route, 46, "currentColor", 2.4)),
+      h("span", { class: "t", text: "World Tour" }),
+      best ? h("span", { class: "s", text: "Your best: " + best + " right" }) : null);
   };
 
   // Eight categories, spread across the regions, no two alike.

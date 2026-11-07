@@ -170,62 +170,57 @@
 .ru-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 23px; letter-spacing: -0.6px; margin: 0; min-width: 0; }
 .ru-brand-mark { width: 30px; height: 30px; display: inline-flex; flex-shrink: 0; }
 .ru-page-title { margin: 0; font-weight: 800; font-size: 26px; letter-spacing: -0.7px; line-height: 1.1; }
-.ru-hello { margin: 6px 0 0; font-weight: 800; font-size: 27px; letter-spacing: -0.8px; line-height: 1.1; }
-.ru-chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .ru-label { margin: 14px 0 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ru-muted); }
 .ru-sub { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--ru-muted); }
 .ru-small { margin: 0; font-size: 13.5px; font-weight: 500; line-height: 1.4; color: var(--ru-muted); }
 .ru-small .ru-link { min-height: 0; padding: 0; font-size: 13.5px; }
 
-/* the ways to play */
-.ru-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+/* home (his pick C): today named at the top, four big buttons in the lower half */
+.ru-home.ru-page { display: flex; flex-direction: column; min-height: 100%; padding-top: 10px; }
+.ru[data-scroll="page"] .ru-home.ru-page { min-height: 100vh; min-height: 100dvh; }
+.ru-home .ru-page-in { flex: 1; width: 100%; gap: 10px; }
 .ru-mode {
   position: relative; overflow: hidden; border: 0; border-radius: 24px; padding: 16px; text-align: left;
-  display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; min-height: 118px;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 132px;
   color: #17122B; box-shadow: var(--ru-shadow-up); cursor: pointer;
 }
-button.ru-mode:active { transform: scale(0.98); }
-.ru-mode .k { position: relative; font-size: 12.5px; font-weight: 700; }
+button.ru-mode:active { transform: scale(0.97); }
 .ru-mode .t { position: relative; font-size: 21px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.05; }
-.ru-mode .s { position: relative; font-size: 13.5px; font-weight: 500; line-height: 1.25; }
-.ru-mode .art { position: absolute; right: -8px; top: -8px; display: flex; }
+.ru-mode .s { position: relative; font-size: 14px; font-weight: 600; line-height: 1.25; opacity: 0.85; }
+.ru-mode .art { position: absolute; left: 16px; top: 16px; display: flex; }
+.ru-big4 { margin-top: auto; padding-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+/* Bigger on a taller phone: the buttons take the room, not the gap above them. */
+.ru-big4 .ru-mode { min-height: clamp(132px, 21vh, 190px); }
+.ru-sq-today { background: var(--ru-sun); }
 .ru-tour { background: var(--ru-violet); color: #FFFFFF; }
-.ru-tour .art { color: rgba(255, 255, 255, 0.32); }
 .ru-quick { background: var(--ru-mint); }
-.ru-quick .art { color: rgba(23, 18, 43, 0.16); }
-.ru-daily { grid-column: 1 / -1; background: var(--ru-sun); justify-content: flex-start; gap: 6px; min-height: 0; cursor: default; }
-.ru-daily h2 { position: relative; margin: 2px 0 0; font-weight: 800; font-size: 31px; letter-spacing: -1.2px; line-height: 1; overflow-wrap: anywhere; }
-.ru-daily p { position: relative; margin: 0; font-weight: 500; font-size: 15px; line-height: 1.35; }
-.ru-daily p b { font-weight: 700; }
-.ru-mode-row { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.ru-daily .ru-btn-primary { background: #17122B; color: #FFFFFF; min-height: 48px; padding: 0 24px; font-size: 16px; }
-.ru-daily .ru-btn-soft { min-height: 48px; font-size: 15px; }
+.ru-sq-cats { background: var(--ru-primary); color: var(--ru-primary-ink); }
+/* The day's number on a little calendar page. */
+.ru-cal { display: flex; flex-direction: column; width: 46px; height: 50px; border-radius: 11px; overflow: hidden; background: #FFFFFF; box-shadow: 0 1px 2px rgba(23, 18, 43, 0.16); }
+.ru-cal i { height: 13px; background: #17122B; }
+.ru-cal b { flex: 1; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; color: #17122B; }
+/* Today, named: the category of the day, big; once played, the result and Share. */
+.ru-daily { display: flex; flex-direction: column; gap: 6px; padding: 10px 2px 0; }
+/* The label wears Today's yellow, so the name above and the yellow button below read as one. */
+.ru-daily .k { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: var(--ru-sun); color: #17122B; font-size: 13.5px; font-weight: 800; }
+.ru-daily h2 { margin: 0; font-weight: 800; font-size: 34px; letter-spacing: -1.3px; line-height: 1.02; overflow-wrap: anywhere; }
+.ru-mode-row { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 2px; }
+.ru-daily .ru-btn-primary { min-height: 46px; padding: 0 24px; font-size: 16px; }
+.ru-daily .ru-link { padding: 0; min-height: 32px; }
+.ru-tnote { font-size: 14.5px; font-weight: 600; color: var(--ru-muted); }
+.ru-score { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
 .ru-marks { display: flex; gap: 4px; flex-wrap: wrap; }
 .ru-mark { width: 24px; height: 24px; border-radius: 7px; display: flex; align-items: center; justify-content: center; background: var(--ru-mint); color: #17122B; }
 .ru-mark[data-ok="false"] { background: var(--ru-coral); }
 .ru-mark svg { width: 13px; height: 13px; }
 
 /* a game left midway */
-.ru-carry { display: flex; align-items: center; gap: 12px; background: var(--ru-surface); border-radius: 20px; padding: 14px 14px 14px 16px; box-shadow: var(--ru-shadow); margin-top: 4px; }
+.ru-carry { display: flex; align-items: center; gap: 12px; background: var(--ru-surface); border-radius: 20px; padding: 10px 10px 10px 16px; box-shadow: var(--ru-shadow); margin-top: 2px; }
 .ru-carry .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .ru-carry .k { font-size: 12.5px; font-weight: 700; color: var(--ru-link); }
 .ru-carry b { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.15; }
 .ru-carry small { font-size: 13px; font-weight: 500; color: var(--ru-muted); }
 .ru-carry .ru-btn-primary { flex: none; min-height: 46px; padding: 0 18px; font-size: 15.5px; }
-
-/* played lately, and the way to every category */
-.ru-recent { display: flex; flex-direction: column; gap: 8px; }
-.ru-recent .ru-label { margin-top: 4px; }
-.ru-recent-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.ru-rcat { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 6px 10px 6px 6px; border: 0; border-radius: 16px; background: var(--ru-surface); color: var(--ru-ink); box-shadow: var(--ru-shadow); text-align: left; font-weight: 700; font-size: 14.5px; line-height: 1.15; cursor: pointer; }
-.ru-rcat:active { transform: scale(0.97); }
-.ru-rcat .i { flex: none; width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--ru-c1); color: var(--ru-c-ink); }
-.ru-rcat .n { min-width: 0; overflow-wrap: anywhere; }
-.ru-allcats { width: 100%; margin-top: 2px; }
-/* Home is one phone screen, even under Safari's bars: a little tighter than other pages. */
-.ru-home.ru-page { padding-top: 10px; }
-.ru-home .ru-page-in { gap: 9px; }
-.ru-home .ru-daily { padding: 14px 16px; }
 
 /* difficulty, search, regions, categories */
 .ru-picker { display: flex; flex-direction: column; gap: 6px; }
@@ -251,20 +246,19 @@ button.ru-mode:active { transform: scale(0.98); }
 .ru-filters button { flex: none; min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ru-surface); color: var(--ru-muted); box-shadow: var(--ru-shadow); font-weight: 700; font-size: 14px; cursor: pointer; }
 .ru-filters button[aria-pressed="true"] { background: var(--ru-primary); color: var(--ru-primary-ink); }
 .ru-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.ru-cat { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 108px; padding: 10px 8px 11px; border: 0; border-radius: 20px; background: var(--ru-c1); color: var(--ru-c-ink); box-shadow: var(--ru-shadow); text-align: left; cursor: pointer; transition: transform 120ms, box-shadow 120ms; }
+.ru-cat { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 104px; padding: 10px 10px 11px; border: 0; border-radius: 20px; background: var(--ru-c1); color: var(--ru-c-ink); box-shadow: var(--ru-shadow); text-align: left; cursor: pointer; transition: transform 120ms, box-shadow 120ms; }
 .ru-cat:active { transform: scale(0.97); }
-.ru-cat-icon { width: 34px; height: 34px; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.55); color: #17122B; }
-.ru-cat-name { font-weight: 800; font-size: 13.5px; line-height: 1.12; overflow-wrap: break-word; }
-.ru-cat-eg { margin-top: auto; font-weight: 800; font-size: 17px; letter-spacing: -0.3px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; opacity: 0.78; }
-[data-r="2"].ru-cat, .ru-rcat[data-r="2"] .i { background: var(--ru-c2); color: var(--ru-c2-ink); }
-[data-r="3"].ru-cat, .ru-rcat[data-r="3"] .i { background: var(--ru-c3); }
-[data-r="4"].ru-cat, .ru-rcat[data-r="4"] .i { background: var(--ru-c4); }
-[data-r="5"].ru-cat, .ru-rcat[data-r="5"] .i { background: var(--ru-c5); }
-[data-r="6"].ru-cat, .ru-rcat[data-r="6"] .i { background: var(--ru-c6); }
-[data-r="7"].ru-cat, .ru-rcat[data-r="7"] .i { background: var(--ru-c7); }
-.ru-cat[data-r="2"] .ru-cat-icon { background: rgba(255, 255, 255, 0.2); color: #FFFFFF; }
-.ru-cat[data-r="2"] .ru-cat-eg { opacity: 0.9; }
-.ru-medal { position: absolute; top: 8px; right: 8px; min-width: 24px; height: 22px; padding: 0 6px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: var(--ru-soft); color: var(--ru-ink); font-weight: 800; font-size: 11.5px; }
+/* The drawing is the card's picture: big, in the corner, a shade of the card. */
+.ru-cat-art { position: absolute; right: -6px; top: -6px; display: flex; color: rgba(23, 18, 43, 0.22); }
+.ru-cat[data-r="2"] .ru-cat-art { color: rgba(255, 255, 255, 0.34); }
+.ru-cat-name { position: relative; font-weight: 800; font-size: 15px; line-height: 1.1; letter-spacing: -0.2px; overflow-wrap: break-word; }
+[data-r="2"].ru-cat { background: var(--ru-c2); color: var(--ru-c2-ink); }
+[data-r="3"].ru-cat { background: var(--ru-c3); }
+[data-r="4"].ru-cat { background: var(--ru-c4); }
+[data-r="5"].ru-cat { background: var(--ru-c5); }
+[data-r="6"].ru-cat { background: var(--ru-c6); }
+[data-r="7"].ru-cat { background: var(--ru-c7); }
+.ru-medal { position: absolute; top: 8px; left: 8px; min-width: 24px; height: 22px; padding: 0 6px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: var(--ru-soft); color: var(--ru-ink); font-weight: 800; font-size: 11.5px; }
 .ru-medal[data-m="bronze"] { background: #F2B58A; color: #17122B; }
 .ru-medal[data-m="silver"] { background: #DEDAEC; color: #17122B; }
 .ru-medal[data-m="gold"] { background: #FFD23F; color: #17122B; }
@@ -362,9 +356,10 @@ div.ru-row { cursor: default; }
 @container rankup (min-width: 860px) {
   .ru-brand { font-size: 28px; }
   .ru-brand-mark { width: 36px; height: 36px; }
-  .ru-hello { font-size: 32px; }
-  .ru-modes { grid-template-columns: 2fr 1fr 1fr; }
-  .ru-daily { grid-column: auto; min-height: 210px; }
+  /* No thumb to reach for on a computer: the buttons sit right under today's name. */
+  .ru-big4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 12px; }
+  .ru-mode { min-height: 180px; }
+  .ru-daily h2 { font-size: 48px; }
   .ru-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 
@@ -678,7 +673,6 @@ div.ru-row { cursor: default; }
   .ru-findbar { margin: 0 -12px; padding: 8px 12px 2px; }
   .ru-brand { font-size: 20px; gap: 6px; }
   .ru-brand-mark { width: 26px; height: 26px; }
-  .ru-hello { font-size: 24px; }
   .ru-mode { padding: 14px; min-height: 124px; }
   .ru-mode .t { font-size: 18.5px; }
   .ru-daily h2 { font-size: 29px; }

@@ -338,8 +338,15 @@ def phone_home_hints():
         fresh(c, hints=True)
         no_sideways(c, "phone home"); contrast(c, "phone home light"); shot(c, "phone-home.png")
         play_on_screen(c, "phone home")
-        words = c.eval("return document.querySelector('.ru-daily p').textContent")
-        check("in order" in words and "at the top" in words, f"the home page says what the game is ({words!r})")
+        # Home C (his pick, 7 Nov 2026): today's category named big at the top, four big
+        # buttons in the lower half where a thumb rests, and no descriptions on them.
+        name = c.eval("return document.querySelector('.ru-daily h2').textContent")
+        check(name in c.eval("return document.querySelector('[data-play=daily]').getAttribute('aria-label')"), f"the home names today's category, and the Today button plays it ({name!r})")
+        big = c.eval("""return [...document.querySelectorAll('.ru-big4 > button')].map(b => [b.querySelector('.t').textContent, Math.round(b.getBoundingClientRect().top), Math.round(b.getBoundingClientRect().height), innerHeight])""")
+        check([b[0] for b in big] == ["Today", "World Tour", "Quick play", "Categories"], f"four big buttons: Today, World Tour, Quick play, Categories {[b[0] for b in big]}")
+        check(all(t >= 0.4 * ih and hgt >= 130 for _, t, hgt, ih in big), f"they sit in the lower part of the screen, each at least 130 px tall {big}")
+        words = c.eval("return [...document.querySelectorAll('.ru-big4 .s')].map(e => e.textContent)")
+        check(all(len(w.split()) <= 4 for w in words), f"no descriptions on the buttons {words}")
         # Every way to play shows without scrolling, clear of the tab bar.
         seen = c.eval("""const bar = document.querySelector('.ru-tabs').getBoundingClientRect().top;
           return ['[data-play=daily]', '[data-act=tour]', '[data-act=quick]'].map(q => document.querySelector(q).getBoundingClientRect().bottom <= bar)""")
@@ -653,8 +660,9 @@ def phone_hub():
         check(c.eval("return document.querySelectorAll('.ru-levels .ru-level').length") == 3, "the three levels are plain buttons above the categories")
         heads = c.eval("return [...document.querySelectorAll('.ru-region:not([hidden]) .ru-region-name')].map(x => x.textContent)")
         check(heads == [g for g in want if g in heads] and len(heads) == len(order), f"each region has its name over its cards {heads}")
-        eg = c.eval("return [...document.querySelectorAll('.ru-cat-eg')].filter(e => e.textContent.trim() && e.scrollWidth <= e.clientWidth + 1).length")
-        check(eg >= len(DECKS) - 2, f"each card shows a number from its category, and it fits ({eg} of {len(DECKS)})")
+        # His ruling (7 Nov 2026): a category card is its name and a drawing; no examples, no number.
+        art = c.eval("return [...document.querySelectorAll('.ru-cat')].filter(b => b.querySelector('.ru-cat-art svg') && b.innerText.trim() === b.querySelector('.ru-cat-name').textContent).length")
+        check(art == len(DECKS), f"every card is its name and a drawing, nothing else ({art} of {len(DECKS)})")
         # The page itself scrolls (no box inside it), and search and the region buttons stay on top.
         c.eval("window.scrollTo(0, 900); return 1"); time.sleep(0.25)
         sc = c.eval("return [scrollY, Math.round(document.querySelector('.ru-findbar').getBoundingClientRect().top), document.querySelector('.ru-page').scrollHeight <= document.querySelector('.ru-page').clientHeight + 1]")
@@ -698,8 +706,6 @@ def phone_hub():
         sub = c.eval("return (document.querySelector('.ru-end-sub')||{}).textContent || ''")
         check("bronze medal" in sub, f"the end panel says a medal was earned ({sub!r})")
         c.eval("document.querySelector('[data-act=home]').click(); return 1"); wait_ready(c)
-        quick = c.eval("return [...document.querySelectorAll('.ru-rcat')].map(b => b.dataset.deck)")
-        check(quick[:2] == ["height", "price"] or quick[0] == "height", f"Pick a category starts with the one played last {quick}")
         to_catalog(c)
         medal = c.eval("const m=document.querySelector('[data-deck=height] .ru-medal'); return m && [m.dataset.m, m.textContent]")
         check(medal is not None and medal[0] == "bronze" and int(medal[1]) >= 5, f"the Height card shows its bronze medal ({medal})")
@@ -1407,7 +1413,7 @@ def daily():
                     do_move(c, "tap", rng.randint(0, len(st["line"]))); wait_ready(c); k += 1
                 before = state(c)
                 c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
-                btn = c.eval("return document.querySelector('[data-play=daily]').textContent")
+                btn = c.eval("return document.querySelector('[data-play=daily] .s').textContent")
                 check(btn == "Continue", f"a daily left midway says Continue ({btn!r})")
                 to_home(c); c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
                 after = state(c)
@@ -1429,6 +1435,14 @@ def daily():
                 check(c.eval("return !document.querySelector('[data-play=daily]')"), "the daily can't be replayed the same day")
                 check("8 of 8" in c.eval("return document.querySelector('.ru-daily h2').textContent"), "home shows today's result")
                 shot(c, "phone-home-daily-done.png")
+                # The tallest home: today done and a game left midway, under Safari's bars.
+                start(c, "speed"); place_right(c)
+                c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c); to_home(c)
+                c.resize(390, 664, mobile=True); time.sleep(0.3)
+                over = c.eval("""const bar = document.querySelector('.ru-tabs').getBoundingClientRect().top;
+                  return [...document.querySelectorAll('.ru-page-in > *, .ru-big4 > *')].map(e => [e.className, Math.round(e.getBoundingClientRect().bottom), Math.round(bar)]).filter(x => x[1] > x[2])""")
+                check(c.eval("return !!document.querySelector('.ru-carry')") and not over, f"with today done and a game to carry on, the whole home still fits at 390 by 664 {over}")
+                shot(c, "phone-home-tallest-664.png")
     decks = {d for _, d, _ in seqs}
     check(len(decks) == 1, f"everyone gets the same daily category {decks}")
     shortest = min(len(s) for _, _, s in seqs)

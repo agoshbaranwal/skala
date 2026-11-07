@@ -111,18 +111,23 @@ the game screens follow it ("Follow the home"). Soft white cards with soft shado
 World Tour violet #5A3FE0, Quick play mint #3DDC97; coral #FF7A6B for wrong; pills for buttons, the main
 one ink; Rubik. Dark is a separate palette, only when chosen.
 
-- **Home, one screen (his pick B, 7 Nov 2026, after "it feels dull, and on a phone the home is hard to
-  get around"):** the logo, one pill by the Settings gear (days in a row, else medals), **Your game** to
-  carry on if there is one, Today, World Tour and Quick play, **Pick a category** (four: the ones played
-  lately, then the first of each region) and **All 38 categories**. It fits a phone under Safari's bars
-  (390 by 664); a check holds it there. The welcome line and the chips went (the numbers are on You).
-  **No moving demo on the Today card** (his ruling, 7 Nov 2026: "I absolutely hate this animation" — the
-  three small tiles with one dropping in are gone; the title has the card's full width).
+- **Home: big buttons (his pick C, 7 Nov 2026, after "make it obvious for a first-time user, buttons easy
+  to reach, no tutorial, no obvious descriptions").** At the top, today's category named big under a yellow
+  "Today · No. 7" label (once played: the score, its squares, Share and when the next one comes). Then
+  **Your game** to carry on, if there is one. Then four big buttons in the lower half of the phone, where a
+  thumb rests: **Today** (yellow, a calendar page with the date; Continue, or Past puzzles once played),
+  **World Tour** (violet, a route), **Quick play** (mint, a die, and the level), **Categories** (ink, a grid,
+  and how many). A name and a drawing each; one short line at most. They grow on taller phones; everything
+  fits under Safari's bars at 390 by 664 even in the tallest case (today done and a game to carry on), and a
+  check holds it there. On a computer the four sit in one row under today's name. One pill by the gear:
+  days in a row, else medals. First visit: this home, nothing else (his pick).
+  **No moving demo on the Today card** (his ruling, 7 Nov 2026: "I absolutely hate this animation").
 - **Categories** is a tab of its own: Easy / Medium / Hard with a line on what each deals, then search and
   the region buttons, which stay on top while the cards scroll under them; the cards come region by
   region under the region's name. Each card is the region's **bold colour** (sunflower, violet, mint,
-  orange, pink, sky, lime; coral is kept for wrong) with its drawing, its name, a number from it and,
-  once played, a medal. A phone shows three to a row (two under 360 px), a computer six.
+  orange, pink, sky, lime; coral is kept for wrong) with **only its name and a big drawing** in the
+  corner and, once played, a medal (his ruling, 7 Nov 2026, after trying chips, bars and ranked examples:
+  examples made the card crowded; no examples, no number). A phone shows three to a row (two under 360 px), a computer six.
 - **Tabs:** Play, Categories, Learned (the notebook, with how many tiles wait to be practised) and You,
   along the bottom of a phone; one small floating bar on a computer. Exit from a game goes back to the
   page it was opened from.
