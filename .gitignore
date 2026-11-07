@@ -5,3 +5,5 @@ lab/
 .cache/
 site/
 exp/log.jsonl
+exp/made.json
+exp/made.json.tmp

@@ -7,21 +7,47 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="exp.css">
 <style>
-  .ideas { display: flex; gap: 6px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
-  .ideas::-webkit-scrollbar { display: none; }
-  .ideas button { flex: none; min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); font-weight: 700; font-size: 14px; color: var(--mut); }
-  label.f { display: flex; flex-direction: column; gap: 5px; font-weight: 700; font-size: 14px; }
-  .in { width: 100%; height: 48px; border: 0; border-radius: 14px; padding: 0 14px; background: var(--card); box-shadow: var(--shadow); font: inherit; font-size: 16px; color: var(--ink); }
-  .in::placeholder { color: var(--mut); opacity: 1; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .rows { display: flex; flex-direction: column; gap: 8px; }
-  .r { display: grid; grid-template-columns: minmax(0, 1fr) 112px 34px; gap: 8px; align-items: center; }
-  .r .x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--soft); font-weight: 800; color: var(--mut); }
-  .add { align-self: flex-start; border: 0; background: none; color: #4A30C9; font-weight: 800; font-size: 15px; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
-  .err { margin: 0; color: #B02E1E; font-weight: 700; font-size: 14px; min-height: 18px; }
-  .dock { position: sticky; bottom: 0; padding: 10px 0 calc(6px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 22%); }
-  .how { margin: 0; font-size: 15px; font-weight: 600; }
-  .made { display: flex; flex-direction: column; gap: 6px; }
+  .lbl { margin: 4px 0 0; font-weight: 800; font-size: 15px; }
+  .in { width: 100%; height: 50px; border: 0; border-radius: 14px; padding: 0 14px; background: var(--card); box-shadow: var(--shadow); font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); }
+  .in::placeholder { color: var(--mut); font-weight: 500; opacity: 1; }
+  .swipe { display: flex; gap: 6px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
+  .swipe::-webkit-scrollbar { display: none; }
+  .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); font-weight: 700; font-size: 14.5px; color: var(--ink); }
+  .chip.dark { background: var(--ink); color: #fff; padding-right: 8px; }
+  .chip.dark .x { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.18); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .addrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .addrow button { min-width: 72px; border: 0; border-radius: 14px; background: var(--vio); color: #fff; font-weight: 800; font-size: 16px; }
+  .err { margin: 0; color: #B02E1E; font-weight: 700; font-size: 14.5px; }
+  .err:empty { display: none; }
+  .dock { position: sticky; bottom: 0; padding: 10px 0 calc(6px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 22%); display: flex; flex-direction: column; gap: 8px; }
+  .items { display: flex; flex-direction: column; gap: 8px; }
+  .item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 8px 14px; border: 0; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); font-weight: 700; font-size: 17px; text-align: left; color: var(--ink); }
+  .item .no { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--soft); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: var(--mut); }
+  .item[data-rank] .no { background: var(--vio); color: #fff; }
+  .item.ok { background: #E2F9EE; } .item.ok .no { background: var(--mint); color: var(--ink); }
+  .item.miss { background: #FFF0EE; } .item.miss .no { background: var(--coral); color: var(--ink); }
+  .item small { display: block; font-weight: 500; font-size: 13px; color: var(--mut); }
+  .preview { background: var(--card); border-radius: 18px; padding: 14px; box-shadow: var(--shadow); font-size: 15.5px; font-weight: 500; line-height: 1.4; }
+  .preview b { font-weight: 800; }
+  .preview .u { display: block; margin-top: 6px; color: #4A30C9; font-weight: 700; font-size: 14px; word-break: break-all; }
+  .board { background: var(--card); border-radius: 18px; padding: 6px 14px; box-shadow: var(--shadow); }
+  .board h2 { margin: 8px 0 4px; font-size: 16px; font-weight: 800; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .board h2 button { border: 0; background: none; padding: 4px 0; color: #4A30C9; font-weight: 700; font-size: 14px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--hair); font-weight: 700; font-size: 16px; }
+  .row:first-of-type { border-top: 0; }
+  .row.me { color: #4A30C9; }
+  .row .s { font-weight: 800; white-space: nowrap; }
+  .row small { font-weight: 500; color: var(--mut); font-size: 13px; }
+  .none { margin: 6px 0 10px; color: var(--mut); font-weight: 500; font-size: 15px; }
+  .mine { display: flex; flex-direction: column; gap: 6px; }
+  .mine a { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px; }
+  .mine a span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mine a span:last-child { flex: none; color: var(--mut); font-weight: 600; font-size: 13.5px; }
+  .back { border: 0; background: var(--card); box-shadow: var(--shadow); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 14px; }
+  .turn { text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .namebox { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .namebox button { border: 0; border-radius: 14px; padding: 0 16px; background: var(--ink); color: #fff; font-weight: 800; font-size: 15px; }
 </style>
 </head>
 <body data-variant="make">
@@ -29,141 +55,354 @@
 <script src="../src/engine.js"></script>
 <script src="common.js"></script>
 <script>
-/* E: Make your own category. Anyone writes a few things and their numbers (the
- * ages in a family, the prices of our phones), and the link lets friends put
- * them in order. The category travels in the link: nothing is stored anywhere
- * else, and the game never checks the numbers: they are the maker's. */
+/* E: Make your own, round 2 (his picks, 7 Nov 2026: the maker's own order, and a
+ * scoreboard). Write a question your friends can guess, 4 to 6 answers, tap them
+ * into your order: that order is the answer. Send a short link to the group, or
+ * pass the phone round the table. Everyone who plays lands on one scoreboard,
+ * which the maker sees too. The RankUp and its scoreboard are kept by the lab
+ * server on the Mac (tools/lab-server.py); if it can't be reached, the RankUp
+ * travels in a long link instead, with no scoreboard. */
 (function () {
   const { E, h } = LAB, app = document.getElementById("app");
-  const MIN = 4, MAX = 8;
-  const IDEAS = [
-    { name: "Ages in our family", top: "Oldest", unit: "years", items: ["Me", "Mum", "Dad", "", ""] },
-    { name: "Our heights", top: "Tallest", unit: "cm", items: ["", "", "", "", ""] },
-    { name: "What our phones cost", top: "Dearest", unit: "₹", items: ["", "", "", "", ""] },
-    { name: "Years we met", top: "Newest", unit: "", items: ["", "", "", "", ""] }
-  ];
-  const OPP = { oldest: "Youngest", youngest: "Oldest", tallest: "Shortest", shortest: "Tallest", dearest: "Cheapest", cheapest: "Dearest", biggest: "Smallest", smallest: "Biggest", fastest: "Slowest", slowest: "Fastest", highest: "Lowest", lowest: "Highest", longest: "Shortest", newest: "Oldest", heaviest: "Lightest", lightest: "Heaviest", most: "Least", best: "Worst" };
-  const CURRENCY = /^[₹$€£¥]$/;
+  const MIN = 4, MAX = 6;
+  const STARTERS = ["Who's the oldest in our group?", "Who's the tallest in our group?", "Who replies fastest on WhatsApp?", "Who's most likely to be late?",
+    "Who cooks best in my family?", "My favourite films, best first", "My favourite foods, best first", "The best trips I've been on"];
+  const t0 = performance.now();
+  let firstDone = false;
+  const first = () => { if (!firstDone) { firstDone = true; LAB.log("first"); } };
 
-  // The category, in and out of the link.
-  const pack = (m) => btoa(unescape(encodeURIComponent(JSON.stringify(m)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  // What this phone remembers.
+  const mem = {
+    get(k, d) { try { const v = localStorage.getItem("lab:make:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("lab:make:" + k, JSON.stringify(v)); } catch (e) { /* private */ } }
+  };
+  const myName = () => mem.get("name", "");
+  const remember = (answers) => mem.set("used", answers.concat(mem.get("used", []).filter((x) => answers.every((a) => a.toLowerCase() !== x.toLowerCase()))).slice(0, 16));
+
+  // The lab server keeps RankUps and scoreboards. null when it can't be reached.
+  async function api(path, body) {
+    try {
+      const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+      return r.ok ? await r.json() : null;
+    } catch (e) { return null; }
+  }
+  // The fallback: the whole RankUp in the link, no scoreboard.
+  const pack = (m) => btoa(unescape(encodeURIComponent(JSON.stringify({ q: m.q, a: m.a, n: m.n })))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   const unpack = (code) => {
     try {
       const m = JSON.parse(decodeURIComponent(escape(atob(code.replace(/-/g, "+").replace(/_/g, "/")))));
-      if (!m || typeof m.n !== "string" || !Array.isArray(m.i) || m.i.length < MIN || m.i.length > MAX) return null;
-      const items = m.i.filter((x) => Array.isArray(x) && typeof x[0] === "string" && x[0].trim() && Number.isFinite(x[1]));
-      return items.length === m.i.length ? { n: m.n.slice(0, 40), t: String(m.t || "Highest").slice(0, 20), u: String(m.u || "").slice(0, 10), i: items.map(([l, v]) => [l.slice(0, 40), v]) } : null;
+      const ok = m && typeof m.q === "string" && Array.isArray(m.a) && m.a.length >= MIN && m.a.length <= MAX && m.a.every((x) => typeof x === "string" && x.trim());
+      return ok ? { q: m.q.slice(0, 80), a: m.a.map((x) => x.slice(0, 30)), n: String(m.n || "").slice(0, 20), plays: null } : null;
     } catch (e) { return null; }
   };
-  const deckOf = (m) => {
-    const top = m.t || "Highest", first = top.split(" ")[0].toLowerCase();
-    const fmt = { sig: 6, compactFrom: Infinity };
-    if (m.u && CURRENCY.test(m.u)) fmt.prefix = m.u; else if (m.u) fmt.suffix = " " + m.u;
-    // Plain whole numbers from 1000 to 2100 are years: 2019, not 2,019.
-    else if (m.i.every(([, v]) => Number.isInteger(v) && v >= 1000 && v <= 2100)) fmt.kind = "year";
-    return { id: "custom", name: m.n, top: top, bottom: OPP[first] ? OPP[first] + top.slice(first.length) : "Lowest", format: fmt,
-      cards: m.i.map(([label, value], k) => ({ id: "c" + k, label: label, value: value, known: 1 })) };
-  };
+  const linkTo = (made) => made.code ? LAB.linkWith({ c: made.code }) : LAB.linkWith({ m: pack(made) });
+  const who = (made) => made.n || "A friend";
+
+  const bar = (pill, back) => h("div", { class: "bar" }, back ? h("button", { class: "back", type: "button", text: "Back", onclick: back }) : LAB.logo(), pill ? h("span", { class: "pill", text: pill }) : null);
+
+  /* Tap the answers in order: the first tap is number 1; tap a numbered one to
+   * take it back. done(order) gets the answers' indexes, number 1 first. */
+  function ranker(answers, done) {
+    const order = [];
+    const box = h("div", { class: "items" });
+    const draw = () => box.replaceChildren(...answers.map((name, i) => {
+      const at = order.indexOf(i);
+      return h("button", { class: "item", type: "button", "data-rank": at >= 0 ? String(at + 1) : null, "aria-pressed": String(at >= 0),
+        onclick: () => { first(); if (at >= 0) order.splice(at, 1); else order.push(i); draw(); done(order.length === answers.length ? order.slice() : null); } },
+        h("span", { class: "no", text: at >= 0 ? String(at + 1) : "" }), name);
+    }));
+    draw();
+    return box;
+  }
+
+  // A scoreboard, best first. `meName` marks the row that is you.
+  function scoreboard(made, refresh) {
+    const box = h("section", { class: "board", "aria-live": "polite" });
+    const draw = () => {
+      const plays = made.plays || [];
+      LAB.show(box,
+        h("h2", null, h("span", { text: plays.length ? "Scoreboard · " + plays.length + " played" : "Scoreboard" }),
+          refresh ? h("button", { type: "button", text: "Refresh", onclick: async () => { await refresh(); draw(); } }) : null),
+        plays.length ? plays.map((p) => h("div", { class: "row" + (p.me ? " me" : "") },
+          h("span", null, (p.name || "Someone") + (p.me ? " (you)" : ""), p.table ? h("small", { text: " · at the table" }) : null),
+          h("span", { class: "s", text: p.score + " of " + p.of })))
+          : h("p", { class: "none", text: made.mine ? "No one yet. Send it to the group, or pass the phone." : "No one yet." }));
+    };
+    draw();
+    box.redraw = draw;
+    return box;
+  }
 
   // ---- making one ----
-  function make(start) {
-    let draft = start;
-    if (!draft) { try { draft = JSON.parse(localStorage.getItem("lab:make:draft")); } catch (e) { draft = null; } }
-    draft = draft || { name: "", top: "", unit: "", items: [["", ""], ["", ""], ["", ""], ["", ""], ["", ""]] };
-    const save = () => { try { localStorage.setItem("lab:make:draft", JSON.stringify(draft)); } catch (e) { /* private */ } };
+  function write(note) {
+    let d = mem.get("draft", null);
+    if (!d || typeof d.q !== "string" || !Array.isArray(d.a)) d = { q: "", a: [] };
+    const save = () => mem.set("draft", d);
     const err = h("p", { class: "err", role: "status" });
-    const field = (key, words, ph, extra) => h("label", { class: "f" }, words, Object.assign(h("input", Object.assign({ class: "in", type: "text", placeholder: ph, maxlength: "40", oninput: (e) => { draft[key] = e.target.value; save(); } }, extra || {})), { value: draft[key] || "" }));
-    const rows = h("div", { class: "rows" });
-    const drawRows = () => {
-      rows.replaceChildren(...draft.items.map((it, k) => h("div", { class: "r" },
-        Object.assign(h("input", { class: "in", type: "text", placeholder: "Thing " + (k + 1), maxlength: "40", "aria-label": "Thing " + (k + 1), oninput: (e) => { it[0] = e.target.value; save(); } }), { value: it[0] }),
-        Object.assign(h("input", { class: "in", type: "text", inputmode: "decimal", placeholder: "Number", "aria-label": "Its number", oninput: (e) => { it[1] = e.target.value; save(); } }), { value: it[1] }),
-        draft.items.length > MIN ? h("button", { class: "x", type: "button", "aria-label": "Remove thing " + (k + 1), text: "×", onclick: () => { draft.items.splice(k, 1); save(); drawRows(); } }) : h("span"))));
-      add.hidden = draft.items.length >= MAX;
+    const q = Object.assign(h("input", { class: "in", type: "text", maxlength: "80", placeholder: "Write a question", "aria-label": "Your question", enterkeyhint: "next",
+      oninput: () => { first(); d.q = q.value; save(); err.textContent = ""; },
+      onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); add.focus(); } } }), { value: d.q });
+    const chips = h("div", { class: "chips" });
+    const add = h("input", { class: "in", type: "text", maxlength: "30", placeholder: "Type an answer", "aria-label": "Type an answer", enterkeyhint: "done", autocapitalize: "words",
+      onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); take(add.value); } },
+      oninput: () => { first(); if (/[,\n]/.test(add.value)) take(add.value); } });
+    const addBtn = h("button", { type: "button", text: "Add", onclick: () => { take(add.value); add.focus(); } });
+    const again = h("div", { class: "swipe", role: "group", "aria-label": "Used before" });
+    const drawAnswers = () => {
+      chips.replaceChildren(...d.a.map((x, k) => h("button", { class: "chip dark", type: "button", "aria-label": "Remove " + x, onclick: () => { d.a.splice(k, 1); save(); drawAnswers(); } }, x, h("span", { class: "x", "aria-hidden": "true", text: "×" }))));
+      const full = d.a.length >= MAX;
+      add.disabled = addBtn.disabled = full;
+      add.placeholder = full ? "That's " + MAX + ", the most" : d.a.length ? "Add another" : "Type an answer";
+      const old = mem.get("used", []).filter((x) => d.a.every((a) => a.toLowerCase() !== x.toLowerCase()));
+      again.replaceChildren(...(full ? [] : old.slice(0, 10).map((x) => h("button", { class: "chip", type: "button", text: "+ " + x, onclick: () => take(x) }))));
+      againWrap.hidden = !again.childElementCount;
     };
-    const add = h("button", { class: "add", type: "button", text: "+ Add one", onclick: () => { draft.items.push(["", ""]); save(); drawRows(); } });
-    drawRows();
+    const take = (raw) => {
+      const parts = String(raw).split(/[,\n]/).map((x) => x.trim().slice(0, 30)).filter(Boolean);
+      let dup = "";
+      const left = [];
+      for (const x of parts) {
+        if (d.a.some((a) => a.toLowerCase() === x.toLowerCase())) { dup = x; continue; }
+        if (d.a.length >= MAX) { left.push(x); continue; }
+        d.a.push(x);
+      }
+      add.value = ""; save(); drawAnswers();
+      err.textContent = left.length ? MAX + " is the most, so " + left.join(", ") + (left.length === 1 ? " was" : " were") + " left out." : dup ? "“" + dup + "” is already there." : "";
+    };
+    const againWrap = h("div", null, h("p", { class: "small", text: "Used before, tap to add:" }), again);
+    drawAnswers();
+    const mine = mem.get("mine", []);
+    const mineBox = mine.length ? h("section", { class: "mine", "aria-label": "Your RankUps" }, h("p", { class: "lbl", text: "Your RankUps" })) : null;
+    if (mineBox) mine.slice(-3).reverse().forEach(async (code) => {
+      const a = h("a", { href: LAB.linkWith({ c: code }) }, h("span", { text: "…" }), h("span", { text: "" }));
+      mineBox.append(a);
+      const m = await api("/api/made/" + code + "?dev=" + LAB.device());
+      if (!m) { a.remove(); return; }
+      a.firstChild.textContent = m.q;
+      a.lastChild.textContent = m.plays.length ? m.plays.length + " played" : "No one yet";
+    });
     LAB.show(app,
-      h("div", { class: "bar" }, LAB.logo(), h("span", { class: "pill", text: "Make your own" })),
-      h("h1", { text: "Make a category" }),
-      h("p", { class: "lead", text: "Write " + MIN + " to " + MAX + " things and their numbers. Your friends put them in order." }),
-      h("div", { class: "ideas", role: "group", "aria-label": "Ideas" }, IDEAS.map((idea) => h("button", { type: "button", text: idea.name,
-        onclick: () => make({ name: idea.name, top: idea.top, unit: idea.unit, items: idea.items.map((x) => [x, ""]) }) }))),
-      field("name", "Name", "Ages in our family"),
-      h("div", { class: "two" }, field("top", "What goes at the top", "Highest"), field("unit", "Unit (optional)", "years, cm, ₹", { maxlength: "10" })),
-      rows, add, err,
-      h("div", { class: "dock" }, h("button", { class: "btn", type: "button", text: "Done", onclick: () => done() })));
+      bar("Make your own"),
+      note ? h("div", { class: "banner", text: note }) : null,
+      h("h1", { text: "Make a RankUp" }),
+      h("p", { class: "lead", text: "Ask something your friends can guess. Add " + MIN + " to " + MAX + " answers, then put them in your order." }),
+      h("p", { class: "lbl", text: "Your question" }), q,
+      h("div", { class: "swipe", role: "group", "aria-label": "Ideas" }, STARTERS.map((s) => h("button", { class: "chip", type: "button", text: s,
+        onclick: () => { first(); d.q = q.value = s; save(); err.textContent = ""; add.focus(); } }))),
+      h("p", { class: "lbl", text: "The answers, " + MIN + " to " + MAX }),
+      chips,
+      h("div", { class: "addrow" }, add, addBtn),
+      againWrap,
+      mineBox,
+      h("div", { class: "grow" }),
+      h("div", { class: "dock" }, err, h("button", { class: "btn", type: "button", text: "Next: put them in order", onclick: () => {
+        if (add.value.trim()) take(add.value);
+        const problem = !d.q.trim() ? "Write a question first, or tap one of the ideas."
+          : d.a.length < MIN ? "Add " + (MIN - d.a.length) + " more " + (MIN - d.a.length === 1 ? "answer" : "answers") + "."
+          : "";
+        err.textContent = problem;
+        if (!problem) order(d);
+      } })));
+  }
 
-    function done() {
-      const nums = draft.items.map((it) => parseFloat(String(it[1]).replace(/,/g, "")));
-      const problem = !draft.name.trim() ? "Give it a name."
-        : draft.items.some((it) => !it[0].trim()) ? "Every thing needs a name."
-        : nums.some((v) => !Number.isFinite(v)) ? "Every thing needs a number."
-        : new Set(nums).size !== nums.length ? "Two things have the same number. Make each one different."
-        : "";
-      err.textContent = problem;
-      if (problem) return;
-      const m = { n: draft.name.trim(), t: draft.top.trim() || "Highest", u: draft.unit.trim(), i: draft.items.map((it, k) => [it[0].trim(), nums[k]]) };
-      LAB.log("end", { score: 0, dur: Math.round(performance.now() - LAB.t0), made: true });
-      ready(m);
+  function order(d) {
+    const err = h("p", { class: "err", role: "status" });
+    let picked = null;
+    const name = h("input", { class: "in", type: "text", maxlength: "20", placeholder: "Your first name", "aria-label": "Your first name, shown to your friends", autocomplete: "given-name", autocapitalize: "words" });
+    name.value = myName();
+    LAB.show(app,
+      bar(null, () => write()),
+      h("h1", { text: d.q }),
+      h("p", { class: "lead", text: "Tap them in your order, number 1 first. Tap a number to take it back." }),
+      ranker(d.a, (o) => { picked = o; err.textContent = ""; }),
+      h("p", { class: "lbl", text: "Your name, so friends know it's from you" }), name,
+      h("div", { class: "grow" }),
+      h("div", { class: "dock" }, err, h("button", { class: "btn", type: "button", text: "Done", onclick: async (e) => {
+        if (!picked) { err.textContent = "Tap all " + d.a.length + " in order first."; return; }
+        const n = name.value.trim().slice(0, 20);
+        mem.set("name", n);
+        // "Me" in the answers is the maker: friends see the maker's name there.
+        const me = (x) => /^(me|myself)$/i.test(x) && n && d.a.every((y) => y.toLowerCase() !== n.toLowerCase()) ? n : x;
+        const made = { q: d.q.trim(), a: picked.map((i) => me(d.a[i])), n: n, plays: [], mine: true };
+        e.currentTarget.disabled = true;
+        const got = await api("/api/made", { q: made.q, a: made.a, n: n, dev: LAB.device() });
+        if (got && got.code) { made.code = got.code; mem.set("mine", mem.get("mine", []).concat([got.code]).slice(-20)); }
+        else made.plays = null;
+        remember(d.a);
+        mem.set("draft", null);
+        LAB.log("end", { score: 0, dur: Math.round(performance.now() - t0), made: true });
+        if (made.code) history.replaceState(null, "", linkTo(made));
+        send(made);
+      } })));
+  }
+
+  // The maker's page for one RankUp: send it, play it at the table, watch the scoreboard.
+  function send(made) {
+    const link = linkTo(made);
+    const words = (made.n ? made.n + " made" : "I made") + " a RankUp: " + made.q + " Can you get all " + made.a.length + " in order?";
+    const refresh = async () => { const m = made.code && await api("/api/made/" + made.code + "?dev=" + LAB.device()); if (m) made.plays = m.plays; };
+    const board = made.plays ? scoreboard(made, refresh) : h("p", { class: "small", text: "The scoreboard needs the Mac's lab server, which couldn't be reached. The link still works." });
+    LAB.show(app,
+      bar("Your RankUp", () => { history.replaceState(null, "", location.pathname); write(); }),
+      h("h1", { text: "Ready to send" }),
+      h("div", { class: "preview" }, (made.n ? made.n + " made" : "Someone made") + " a RankUp: ", h("b", { text: made.q }), " Can you get all " + made.a.length + " in order?", h("span", { class: "u", text: link.replace(/^https?:\/\//, "") })),
+      h("button", { class: "btn", type: "button", text: "Send to the group", onclick: () => LAB.share(words, link) }),
+      h("button", { class: "btn soft", type: "button", text: "Play here: pass the phone", onclick: () => table(made, []) }),
+      board,
+      h("p", { class: "small", text: "Your order: " + made.a.map((x, k) => (k + 1) + " " + x).join(" · ") }),
+      h("button", { class: "btn soft", type: "button", text: "Make another", onclick: () => { history.replaceState(null, "", location.pathname); write(); } }));
+    // Scores arrive while the maker waits.
+    if (made.code) {
+      refresh().then(() => { if (board.redraw) board.redraw(); });
+      const tick = setInterval(async () => {
+        if (!document.body.contains(board)) { clearInterval(tick); return; }
+        if (document.visibilityState !== "visible") return;
+        const before = JSON.stringify(made.plays);
+        await refresh();
+        if (JSON.stringify(made.plays) !== before && board.redraw) board.redraw();
+      }, 6000);
     }
   }
 
-  function ready(m) {
-    const code = pack(m), deck = deckOf(m);
-    const link = LAB.linkWith({ m: code });
-    const sorted = deck.cards.slice().sort((a, b) => b.value - a.value);
+  // ---- playing one ----
+  // A mixed-up order, the same for everyone with this link; never the answer itself.
+  function shuffled(made, salt) {
+    const mix = LAB.shuffle(made.a.map((_, i) => i), E.rng(E.hash("make:" + (made.code || made.q) + salt)));
+    if (mix.every((x, k) => x === k)) mix.push(mix.shift());
+    return mix;
+  }
+
+  function play(made) {
+    const mix = shuffled(made, "");
+    const t1 = performance.now();
     LAB.show(app,
-      h("div", { class: "bar" }, LAB.logo(), h("span", { class: "pill", text: "Make your own" })),
-      h("h1", { text: m.n }),
-      h("p", { class: "lead", text: "Your friends get these in a mixed-up order and put them in yours: " + deck.top.toLowerCase() + " at the top." }),
-      h("div", { class: "made" }, sorted.map((c) => h("div", { class: "tile" }, h("span", { class: "l", text: c.label }), h("span", { class: "n", text: LAB.fmt(c, deck) })))),
+      bar("Made by " + who(made).replace(/^A friend$/, "a friend")),
+      h("div", { class: "banner", text: who(made) + " made this for you. Put the answers in " + (made.n ? made.n + "'s" : "their") + " order." }),
+      h("h1", { text: made.q }),
+      h("p", { class: "lead", text: "Tap them in order, number 1 first. Tap a number to take it back." }),
+      ranker(mix.map((i) => made.a[i]), (o) => {
+        if (!o) return;
+        const pick = o.map((k) => mix[k]);
+        setTimeout(() => result(made, pick, Math.round(performance.now() - t1), true), 260);
+      }));
+  }
+
+  async function result(made, pick, dur, fresh) {
+    const score = pick.filter((x, k) => x === k).length, of = made.a.length;
+    if (fresh) {
+      LAB.log("end", { score, dur, link: true });
+      if (made.code) mem.set("played:" + made.code, { pick });
+    }
+    const nameIn = h("input", { class: "in", type: "text", maxlength: "20", placeholder: "Your first name", "aria-label": "Your name on the scoreboard", autocomplete: "given-name", autocapitalize: "words" });
+    nameIn.value = myName();
+    const board = made.plays ? scoreboard(made, made.code ? async () => { const m = await api("/api/made/" + made.code + "?dev=" + LAB.device()); if (m) made.plays = m.plays; } : null) : null;
+    const post = async () => {
+      if (!made.code) return;
+      const got = await api("/api/played", { code: made.code, dev: LAB.device(), name: nameIn.value.trim(), score, of, table: false });
+      if (got) { made.plays = got.plays; board && board.redraw(); }
+    };
+    const owner = made.n ? made.n + "'s" : "Their";
+    const words = "I got " + score + " of " + of + " on " + (made.n ? made.n + "'s" : "this") + " RankUp: " + made.q + " Can you beat me?";
+    LAB.show(app,
+      bar("Made by " + who(made).replace(/^A friend$/, "a friend")),
+      h("div", { class: "center" }, h("div", { class: "big", text: score + " of " + of }),
+        h("p", { class: "lead", text: score === of ? "Every one right." : score >= of - 1 ? "So close." : score >= 2 ? "Not bad." : "Ask " + (made.n || "them") + " why." })),
+      h("p", { class: "lbl", text: owner + " order" }),
+      h("div", { class: "items" }, made.a.map((x, k) => h("div", { class: "item " + (pick[k] === k ? "ok" : "miss") }, h("span", { class: "no", text: String(k + 1) }),
+        h("span", null, x, pick[k] === k ? null : h("small", { text: "You said " + made.a[pick[k]] }))))),
+      board ? h("div", { class: "namebox" }, nameIn, h("button", { type: "button", text: myName() ? "Save" : "Add me", onclick: async (e) => { mem.set("name", nameIn.value.trim().slice(0, 20)); e.currentTarget.textContent = "Saved"; await post(); } })) : null,
+      board,
+      h("button", { class: "btn", type: "button", text: "Make one back", onclick: () => { LAB.log("again"); history.replaceState(null, "", location.pathname); write(made.n ? "Make one for " + made.n + " to play." : null); } }),
+      h("button", { class: "btn soft", type: "button", text: "Send to the group", onclick: () => LAB.share(words, linkTo(made)) }));
+    // On the board at once, under the name this phone remembers (or none yet).
+    if (fresh) await post();
+  }
+
+  // ---- at the table: one phone, many players, the answer hidden till the end ----
+  function table(made, done) {
+    const name = h("input", { class: "in", type: "text", maxlength: "20", placeholder: "Or type a name", "aria-label": "Who's playing next", autocapitalize: "words" });
+    const err = h("p", { class: "err", role: "status" });
+    const seen = done.map((p) => p.name.toLowerCase());
+    const picks = made.a.concat(mem.get("used", [])).filter((x, i, all) => all.findIndex((y) => y.toLowerCase() === x.toLowerCase()) === i && seen.indexOf(x.toLowerCase()) < 0 && x.toLowerCase() !== (made.n || "").toLowerCase() && !/^(me|myself)$/i.test(x)).slice(0, 10);
+    const go = (who) => {
+      const n = (who || name.value).trim().slice(0, 20);
+      if (!n) { err.textContent = "Tap a name or type one."; return; }
+      if (seen.indexOf(n.toLowerCase()) >= 0) { err.textContent = n + " has played already."; return; }
+      turn(made, done, n);
+    };
+    LAB.show(app,
+      bar("At the table", () => send(made)),
+      h("h1", { text: "Pass the phone" }),
+      h("p", { class: "lead", text: "Each person plays on this phone. The answer stays hidden until everyone's done." }),
+      h("p", { class: "lbl", text: "Who's playing next?" }),
+      picks.length ? h("div", { class: "chips" }, picks.map((x) => h("button", { class: "chip", type: "button", text: x, onclick: () => go(x) }))) : null,
+      h("div", { class: "namebox" }, name, h("button", { type: "button", text: "Start", onclick: () => go() })),
+      err,
+      done.length ? h("section", { class: "board" }, h("h2", { text: "So far" }), done.map((p) => h("div", { class: "row" }, h("span", { text: p.name }), h("span", { class: "s", text: p.score + " of " + made.a.length })))) : null,
       h("div", { class: "grow" }),
-      h("button", { class: "btn", type: "button", text: "Send to friends", onclick: () => LAB.share("I made a RankUp: " + m.n + ". Put them in order. Can you get them all?", link) }),
-      h("button", { class: "btn soft", type: "button", text: "Change it", onclick: () => make() }));
+      done.length ? h("button", { class: "btn", type: "button", text: "Everyone's done: show the answer", onclick: () => reveal(made, done) }) : null);
   }
 
-  // ---- playing one a friend made ----
-  function play(m, code) {
-    const deck = deckOf(m), total = deck.cards.length - 1;
-    const g = E.createGame(deck, { rand: E.rng(E.hash("make:" + code)), level: "easy" });
-    const marks = [], t0 = performance.now();
-    let last = -1, firstDone = false;
-    const draw = () => LAB.show(app,
-      h("div", { class: "bar" }, LAB.logo(), h("span", { class: "pill", text: marks.length + " of " + total })),
-      !marks.length ? h("div", { class: "banner", text: "A friend made this one for you." }) : null,
-      h("h1", { text: m.n }),
-      h("p", { class: "how", text: deck.top + " at the top. Tap the + where it goes." }),
-      LAB.path(deck, g, pick, last),
-      g.hand ? h("div", { class: "dock" }, LAB.hand(g.hand)) : null);
-    const pick = (j) => {
-      if (g.over) return;
-      if (!firstDone) { firstDone = true; LAB.log("first"); }
-      g.lives = g.maxLives; // no hearts: everyone plays every tile
-      const res = E.place(g, j);
-      marks.push(res.correct); last = res.finalIndex;
-      LAB.log("tile", { ok: res.correct });
-      draw();
-      if (g.over) setTimeout(end, 800);
-    };
-    const end = () => {
-      const score = marks.filter(Boolean).length;
-      LAB.log("end", { score, dur: Math.round(performance.now() - t0), link: true });
-      const sorted = deck.cards.slice().sort((a, b) => b.value - a.value);
-      LAB.show(app,
-        h("div", { class: "bar" }, LAB.logo(), h("span", { class: "pill", text: "Made by a friend" })),
-        h("div", { class: "center" }, h("div", { class: "big", text: score + " of " + total }), h("p", { class: "lead", text: m.n + (score === total ? ". Every one right." : "") })),
-        LAB.squares(marks),
-        h("div", { class: "made" }, sorted.map((c) => h("div", { class: "tile" }, h("span", { class: "l", text: c.label }), h("span", { class: "n", text: LAB.fmt(c, deck) })))),
-        h("button", { class: "btn", type: "button", text: "Make your own", onclick: () => { LAB.log("again"); history.replaceState(null, "", location.pathname); make(); } }),
-        h("button", { class: "btn soft", type: "button", text: "Send your score back", onclick: () => LAB.share("I got " + score + " of " + total + " on " + m.n + ".", "") }));
-    };
-    draw();
+  function turn(made, done, player) {
+    const mix = shuffled(made, ":" + player);
+    const t1 = performance.now();
+    LAB.show(app,
+      bar(player + "'s turn"),
+      h("h1", { text: made.q }),
+      h("p", { class: "lead", text: "Tap them in order, number 1 first. Tap a number to take it back." }),
+      ranker(mix.map((i) => made.a[i]), async (o) => {
+        if (!o) return;
+        const pick = o.map((k) => mix[k]), score = pick.filter((x, k) => x === k).length;
+        LAB.log("end", { score, dur: Math.round(performance.now() - t1), table: true });
+        done.push({ name: player, score, pick });
+        if (made.code) { const got = await api("/api/played", { code: made.code, dev: LAB.device(), name: player, score, of: made.a.length, table: true }); if (got) made.plays = got.plays; }
+        LAB.show(app,
+          bar("At the table"),
+          h("div", { class: "grow" }),
+          h("div", { class: "turn" }, h("p", { class: "lead", text: player + " got" }), h("div", { class: "big", text: score + " of " + made.a.length }),
+            h("p", { class: "lead", text: "The answer stays hidden until everyone's done." })),
+          h("div", { class: "grow" }),
+          h("button", { class: "btn", type: "button", text: "Pass to the next person", onclick: () => table(made, done) }),
+          h("button", { class: "btn soft", type: "button", text: "Everyone's done: show the answer", onclick: () => reveal(made, done) }));
+      }));
   }
 
-  const code = LAB.param("m"), m = code && unpack(code);
-  if (m) play(m, code);
-  else make();
+  function reveal(made, done) {
+    const best = done.slice().sort((a, b) => b.score - a.score);
+    const top = best[0];
+    LAB.show(app,
+      bar("At the table"),
+      h("h1", { text: made.q }),
+      h("p", { class: "lead", text: best.length > 1 && top.score > best[1].score ? top.name + " knows best." : best.length > 1 ? "A tie at the top." : "" }),
+      h("p", { class: "lbl", text: "The answer" }),
+      h("div", { class: "items" }, made.a.map((x, k) => h("div", { class: "item", "data-rank": String(k + 1) }, h("span", { class: "no", text: String(k + 1) }), x))),
+      h("section", { class: "board" }, h("h2", { text: "Scores" }), best.map((p) => h("div", { class: "row" }, h("span", { text: p.name }), h("span", { class: "s", text: p.score + " of " + made.a.length })))),
+      h("button", { class: "btn", type: "button", text: "Send to the group", onclick: () => LAB.share((made.n ? made.n + " made" : "I made") + " a RankUp: " + made.q + " Can you get all " + made.a.length + " in order?", linkTo(made)) }),
+      h("button", { class: "btn soft", type: "button", text: "Done", onclick: () => send(made) }));
+  }
+
+  // ---- where a link lands ----
+  async function open() {
+    const c = LAB.param("c"), m = LAB.param("m");
+    if (c && /^[a-z0-9]{5}$/.test(c)) {
+      LAB.show(app, bar(null), h("p", { class: "lead", text: "Loading…" }));
+      const got = await api("/api/made/" + c + "?dev=" + LAB.device());
+      if (!got) {
+        LAB.show(app, bar(null), h("h1", { text: "This RankUp isn't here" }), h("p", { class: "lead", text: "The link may be cut short, or the Mac that keeps RankUps is off." }),
+          h("button", { class: "btn", type: "button", text: "Make your own", onclick: () => { history.replaceState(null, "", location.pathname); write(); } }));
+        return;
+      }
+      const made = Object.assign(got, { code: c });
+      if (made.mine) return send(made);
+      const before = mem.get("played:" + c, null);
+      if (before && Array.isArray(before.pick) && before.pick.length === made.a.length) return result(made, before.pick, 0, false);
+      return play(made);
+    }
+    const packed = m && unpack(m);
+    if (packed) return play(packed);
+    write();
+  }
+  open();
 })();
 </script>
 </body>

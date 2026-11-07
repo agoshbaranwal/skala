@@ -26,6 +26,7 @@
   <h1>Results</h1>
   <p class="lead" id="sum">Loading the log...</p>
   <div class="wrap"><table id="t"></table></div>
+  <div class="card" id="made" hidden></div>
   <div class="card">
     <dl>
       <dt>People</dt><dd>Phones that opened this version. Each phone gets a random code; no names.</dd>
@@ -69,6 +70,12 @@
       h("tbody", null, rows.map((r) => h("tr", null, r.map((x) => h("td", { text: x }))))));
     const devs = new Set(lines.map((e) => e.dev));
     document.getElementById("sum").textContent = lines.length ? lines.length + " events from " + devs.size + (devs.size === 1 ? " phone." : " phones.") : "Nothing yet. Play a version on a phone connected to this Mac.";
+    const m = await (async () => { try { const r = await fetch("/api/made-summary", { cache: "no-store" }); return r.ok ? await r.json() : null; } catch (e) { return null; } })();
+    const box = document.getElementById("made");
+    box.hidden = !m;
+    if (m) box.replaceChildren(h("p", { class: "lbl", style: "margin:0 0 8px;font-weight:800", text: "E Make your own" }),
+      h("dl", null, [["RankUps made", m.made + " by " + m.makers + (m.makers === 1 ? " phone" : " phones")], ["Played at least once", m.played + " of " + m.made],
+        ["Plays from a link", String(m.byLink)], ["Plays at the table", String(m.atTable)], ["Plays with a name", String(m.named)]].map(([a, b]) => [h("dt", { text: a }), h("dd", { text: b })]).flat()));
   }
   document.getElementById("again").addEventListener("click", load);
   load();
