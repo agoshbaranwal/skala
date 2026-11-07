@@ -33,6 +33,22 @@ categories, words and colours.
 7. The first game teaches itself: one line and a moving hand, gone at the first
    touch. The rules stay behind the ? button.
 8. Best streaks save as they happen, so leaving mid-game keeps a medal you earned.
+9. **It teaches.** Each reveal says how the tile compares with its neighbour (worked out from
+   the numbers, on every card) and gives its fact, if it has one. Tiles you miss wait in **Things you
+   learned**, kept on the device, and come back a couple of games later of that category, with a
+   tag; get one right and it moves to Got it now. You can also practise them by category. The research
+   behind this: guessing before seeing the answer helps memory, confident mistakes that get corrected
+   tend to stick, but can fade after about a week, so seeing them again matters.
+10. **Stars.** Every 5 in a row earns one (up to 9, kept on the device, never for sale). Spend one to skip a
+    tile at no cost, or for a hint that rules out about half the spaces and is never wrong. Not in the
+    daily, a challenge or practice, which have to stay fair.
+11. **World Tour**, a mode of its own: 8 stops spread across the regions, 5 tiles at each. Your hearts carry
+    on, and a stop with no mistakes wins one back. Finishing earns the trophy; the best score is kept per
+    level. A run draws on every category, so no single category runs out.
+12. **Challenge.** At the end of a normal game or a tour, one link gives a friend your tiles in your order, with
+    your score to beat, and they can challenge back. No accounts: the tiles are written in the link
+    as places in each deck. A link made before a deck changed size is turned away. No medals or stars come
+    from a challenge.
 
 ## 2. How it is built
 
@@ -102,6 +118,9 @@ three ways to drag and a Today/New of every page sat in `lab/` while this was de
 - **Numbers always fit:** count categories drop the word the category already says
   ("230M", not "230M copies"), and a long number shrinks to fit its tile. Names get
   two lines. A check measures every card at three screen sizes.
+- **Regions that open (his pick, 7 Nov 2026):** with 38 categories, a phone shows each region's first row
+  and a Show more button; a region stays open once opened, and always opens for the category played
+  last. A computer shows every stop.
 - **Home:** today's puzzle on top, saying what the game is ("Put 8 in order, most
   followed at the top") with three small tiles acting out the move; once played it
   shrinks to the result, Share and when the next one comes. Then difficulty as three
@@ -124,7 +143,8 @@ three ways to drag and a Today/New of every page sat in `lab/` while this was de
 1. Design — done.
 2. Engine and game — done (4 Nov 2026).
 3. Design pass, round 2 and the map home — done (4 Nov 2026). Round 3, the Magnet drag
-   and every page — done (7 Nov 2026).
+   and every page — done (7 Nov 2026). Round 4, learning, stars, World Tour, challenges and 15 new
+   categories — done (7 Nov 2026).
 4. Content — done (6 Nov 2026): our own decks for all 23 categories, 1,363 cards,
    a source per card. `decks/NOTES.md` lists the figures worth another look.
 5. **Homes, one at a time** — Utsav, then On Record, then Witness (its plan
@@ -138,4 +158,11 @@ automatic players in headless Chrome on phone, small phone and desktop, by tap,
 mouse drag, finger drag and keys, checking every verdict against the deck
 files, the path's order after every move, where a dragged tile sticks and what it
 covers, a long path gathering on screen, contrast, layout, levels, medals, the map,
-sharing, light by default, reduce motion and the daily puzzle.
+sharing, the notebook, stars, World Tour, challenge links, a slowed-down phone, light by default, reduce
+motion and the daily puzzle. `scripts/verify-cards.py` downloads each card's real source page and looks for
+its number and the claims in its fact. Writing rules are in `decks/HOW-TO-WRITE-A-DECK.md`.
+
+Facts go through `scripts/fact-sheet.py` (a worksheet of the page's own words) and `scripts/apply-facts.py`,
+which only accepts a fact whose quoted sentence is word for word on the page, because helpers working from
+memory or from a summary got things wrong. Raw Wikidata agreed with our checked cards only about 3 times in 4,
+so it may be used to find candidates, never to fill a card.

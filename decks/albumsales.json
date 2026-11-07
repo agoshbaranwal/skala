@@ -23,7 +23,9 @@
    "detail": "AC/DC, 1980",
    "value": 50000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1
+   "known": 1,
+   "fact": "AC/DC recorded Back in Black over seven weeks in the Bahamas.",
+   "factSource": "https://en.wikipedia.org/wiki/Back_in_Black"
   },
   {
    "id": "albumsales-3",
@@ -31,7 +33,9 @@
    "detail": "Pink Floyd, 1973",
    "value": 45000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1
+   "known": 1,
+   "fact": "Pink Floyd made The Dark Side of the Moon at EMI Studios, now known as Abbey Road Studios.",
+   "factSource": "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon"
   },
   {
    "id": "albumsales-4",
@@ -55,7 +59,9 @@
    "detail": "Led Zeppelin, 1971",
    "value": 37000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1
+   "known": 1,
+   "fact": "Led Zeppelin's fourth album had no title, just four symbols, one chosen by each band member.",
+   "factSource": "https://en.wikipedia.org/wiki/Led_Zeppelin_IV"
   },
   {
    "id": "albumsales-7",
@@ -71,7 +77,9 @@
    "detail": "Alanis Morissette, 1995",
    "value": 33000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1
+   "known": 1,
+   "fact": "The title Jagged Little Pill comes from a line in the song You Learn.",
+   "factSource": "https://en.wikipedia.org/wiki/Jagged_Little_Pill"
   },
   {
    "id": "albumsales-9",
@@ -79,7 +87,9 @@
    "detail": "The Beatles, 1969",
    "value": 30000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1
+   "known": 1,
+   "fact": "Abbey Road was the last album the Beatles recorded, though Let It Be was released after it.",
+   "factSource": "https://en.wikipedia.org/wiki/Abbey_Road"
   },
   {
    "id": "albumsales-10",
@@ -135,7 +145,9 @@
    "detail": "Oasis, 1995",
    "value": 22000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1
+   "known": 1,
+   "fact": "Morning Glory sold a record 345,000 copies in its first week, then spent 10 weeks at number one.",
+   "factSource": "https://en.wikipedia.org/wiki/Morning_Glory%3F"
   },
   {
    "id": "albumsales-17",
@@ -175,7 +187,8 @@
    "detail": "Paul Simon, 1986",
    "value": 16000000,
    "source": "https://en.wikipedia.org/wiki/Graceland_(album)",
-   "known": 1
+   "known": 1,
+   "fact": "Paul Simon built Graceland after getting hooked on a bootleg cassette of South African street music."
   },
   {
    "id": "albumsales-22",
@@ -183,7 +196,9 @@
    "detail": "Lady Gaga, 2008",
    "value": 15000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_of_the_21st_century",
-   "known": 1
+   "known": 1,
+   "fact": "Lady Gaga's first two singles, Just Dance and Poker Face, both topped charts in several countries.",
+   "factSource": "https://en.wikipedia.org/wiki/The_Fame"
   },
   {
    "id": "albumsales-23",
@@ -343,7 +358,9 @@
    "detail": "Blackpink, 2022",
    "value": 3066220,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_South_Korea",
-   "known": 1
+   "known": 1,
+   "fact": "Blackpink's Pink Venom topped the national charts of 10 countries.",
+   "factSource": "https://en.wikipedia.org/wiki/Born_Pink"
   },
   {
    "id": "albumsales-43",

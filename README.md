@@ -7,6 +7,10 @@ hops to where it belongs and costs a heart. Easy deals well-known things, Medium
 obscure things with numbers right next to each other; medals for streaks in every
 category; a daily puzzle that is the same for everyone.
 
+It also teaches: each reveal compares the tile with its neighbour and gives a fact, tiles you miss
+wait in a notebook and come back later. World Tour changes category every 5 tiles. Every 5 in a row
+earns a star, spent to skip a tile or get a hint. One link challenges a friend to the same tiles.
+
 One engine, many homes: the standalone site, then Utsav, On Record and Witness,
 each with its own decks and colours. The design is in [BLUEPRINT.md](BLUEPRINT.md).
 
@@ -30,6 +34,7 @@ Open http://127.0.0.1:5190.
     title: "RankUp",                // shown on the home screen and in shared results
     storage: "rankup",              // keeps scores and settings apart per site
     shareUrl: "https://...",        // the link in shared results; defaults to this page
+    challenges: true,               // set false if another script uses ?c= in the address
     onGameOver: (r) => {}           // { deck, daily, score, bestStreak, placements, outcome }
   });
 </script>
@@ -64,6 +69,9 @@ npm test
 ```bash
 npm run play
 ```
+
+To check cards against their real source pages: `python3 scripts/verify-cards.py`.
+How a card is written: `decks/HOW-TO-WRITE-A-DECK.md`.
 
 `npm test` runs the rules tests and the deck checker (every deck: unique ids,
 real numbers, no card giving its own answer away, no two cards showing the

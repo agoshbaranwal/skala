@@ -15,7 +15,8 @@
    "detail": "Home of America's most famous car race",
    "value": 257325,
    "source": "https://en.wikipedia.org/wiki/Indianapolis_Motor_Speedway",
-   "known": 1
+   "known": 1,
+   "fact": "Indianapolis Motor Speedway was the first track ever to be called a speedway."
   },
   {
    "id": "stadiums-2",
@@ -47,7 +48,9 @@
    "detail": "Australia's great cricket and footy ground",
    "value": 100024,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 1
+   "known": 1,
+   "fact": "The MCG hosts the AFL Grand Final, the second best attended league final in the world.",
+   "factSource": "https://en.wikipedia.org/wiki/Melbourne_Cricket_Ground"
   },
   {
    "id": "stadiums-6",
@@ -63,7 +66,9 @@
    "detail": "England's national football stadium, London",
    "value": 90000,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 1
+   "known": 1,
+   "fact": "Wembley is the biggest stadium in the UK, and second in Europe behind Camp Nou.",
+   "factSource": "https://en.wikipedia.org/wiki/Wembley_Stadium"
   },
   {
    "id": "stadiums-8",
@@ -79,7 +84,8 @@
    "detail": "The Bird's Nest, built for the Olympics",
    "value": 80000,
    "source": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
-   "known": 1
+   "known": 1,
+   "fact": "Beijing's Bird's Nest cost US$428 million to build."
   },
   {
    "id": "stadiums-10",
@@ -127,7 +133,9 @@
    "detail": "Liverpool FC's home ground",
    "value": 61276,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 1
+   "known": 1,
+   "fact": "Everton played at Anfield first, then left for Goodison Park after a dispute with the owner.",
+   "factSource": "https://en.wikipedia.org/wiki/Anfield"
   },
   {
    "id": "stadiums-16",
@@ -175,7 +183,9 @@
    "detail": "Covered baseball stadium in central Tokyo",
    "value": 45600,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 1
+   "known": 1,
+   "fact": "Tokyo Dome's roof is held up by slightly pressurized air inside the stadium.",
+   "factSource": "https://en.wikipedia.org/wiki/Tokyo_Dome"
   },
   {
    "id": "stadiums-22",
@@ -191,7 +201,8 @@
    "detail": "Boston Red Sox ballpark with the Green Monster",
    "value": 37755,
    "source": "https://en.wikipedia.org/wiki/Fenway_Park",
-   "known": 1
+   "known": 1,
+   "fact": "Fenway Park has hosted the World Series 11 times, and the Red Sox won six of them."
   },
   {
    "id": "stadiums-24",
@@ -215,7 +226,8 @@
    "detail": "London ground known as the Home of Cricket",
    "value": 31100,
    "source": "https://en.wikipedia.org/wiki/Lord%27s",
-   "known": 1
+   "known": 1,
+   "fact": "One early Lord's ground was given up because Regent's Canal was dug right through the outfield."
   },
   {
    "id": "stadiums-27",
@@ -255,7 +267,8 @@
    "detail": "Open-air concert venue in Los Angeles",
    "value": 17500,
    "source": "https://en.wikipedia.org/wiki/Hollywood_Bowl",
-   "known": 1
+   "known": 1,
+   "fact": "The Hollywood Bowl is carved into a hollow that was first called Daisy Dell."
   },
   {
    "id": "stadiums-32",
@@ -271,7 +284,8 @@
    "detail": "Main tennis court at Wimbledon, London",
    "value": 14979,
    "source": "https://en.wikipedia.org/wiki/Centre_Court",
-   "known": 1
+   "known": 1,
+   "fact": "Centre Court is regularly used for play only during the two weeks of Wimbledon each year."
   },
   {
    "id": "stadiums-34",
@@ -327,7 +341,8 @@
    "detail": "Round concert hall in London, home of the Proms",
    "value": 5272,
    "source": "https://en.wikipedia.org/wiki/Royal_Albert_Hall",
-   "known": 1
+   "known": 1,
+   "fact": "The Royal Albert Hall puts on more than 390 shows a year in its main hall."
   },
   {
    "id": "stadiums-41",
@@ -351,7 +366,8 @@
    "detail": "Los Angeles theatre that hosts the Oscars",
    "value": 3400,
    "source": "https://en.wikipedia.org/wiki/Dolby_Theatre",
-   "known": 1
+   "known": 1,
+   "fact": "The Dolby Theatre was designed specifically with the Oscar ceremonies in mind."
   },
   {
    "id": "stadiums-44",
@@ -367,7 +383,8 @@
    "detail": "New York concert hall, main auditorium",
    "value": 2790,
    "source": "https://en.wikipedia.org/wiki/Carnegie_Hall",
-   "known": 1
+   "known": 1,
+   "fact": "Carnegie Hall's biggest room, Stern Auditorium, is five stories tall."
   },
   {
    "id": "stadiums-46",
@@ -375,7 +392,8 @@
    "detail": "Its Concert Hall, under the famous sails",
    "value": 2679,
    "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
-   "known": 1
+   "known": 1,
+   "fact": "The Sydney Opera House opened 16 years after its architect won the design contest."
   },
   {
    "id": "stadiums-47",
@@ -415,7 +433,8 @@
    "detail": "Moscow's historic ballet and opera house",
    "value": 1740,
    "source": "https://en.wikipedia.org/wiki/Bolshoi_Theatre",
-   "known": 1
+   "known": 1,
+   "fact": "The Bolshoi Theatre's front is printed on the Russian 100-ruble banknote."
   },
   {
    "id": "stadiums-52",

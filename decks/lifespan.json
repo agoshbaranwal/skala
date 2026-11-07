@@ -17,7 +17,8 @@
    "detail": "Grows, flowers and dies in a single season",
    "value": 1,
    "source": "https://en.wikipedia.org/wiki/Common_sunflower",
-   "known": 1
+   "known": 1,
+   "fact": "The tallest sunflower ever recorded stood 10.9 metres high."
   },
   {
    "id": "lifespan-2",
@@ -33,7 +34,8 @@
    "detail": "Most wild rats barely make it past a year",
    "value": 3,
    "source": "https://en.wikipedia.org/wiki/Brown_rat",
-   "known": 1
+   "known": 1,
+   "fact": "Wild rats in different New York City neighbourhoods have slowly evolved their own distinct genes."
   },
   {
    "id": "lifespan-4",
@@ -41,7 +43,9 @@
    "detail": "Record for a mouse kept in captivity",
    "value": 4,
    "source": "https://genomics.senescence.info/species/entry.php?species=Mus_musculus",
-   "known": 1
+   "known": 1,
+   "fact": "You can tell a house mouse by the sharp notch in its upper front teeth.",
+   "factSource": "https://en.wikipedia.org/wiki/House_mouse"
   },
   {
    "id": "lifespan-5",
@@ -57,7 +61,8 @@
    "detail": "Record for a worm kept in captivity",
    "value": 6,
    "source": "https://en.wikipedia.org/wiki/Lumbricus_terrestris",
-   "known": 1
+   "known": 1,
+   "fact": "In German, the common earthworm is called the common rain worm."
   },
   {
    "id": "lifespan-7",
@@ -73,7 +78,8 @@
    "detail": "Pet rodent first kept in the Andes",
    "value": 8,
    "source": "https://en.wikipedia.org/wiki/Guinea_pig",
-   "known": 1
+   "known": 1,
+   "fact": "A guinea pig's front teeth never stop growing, so it must keep chewing to wear them down."
   },
   {
    "id": "lifespan-9",
@@ -89,7 +95,8 @@
    "detail": "World's largest rodent, in the wild",
    "value": 10,
    "source": "https://en.wikipedia.org/wiki/Capybara",
-   "known": 1
+   "known": 1,
+   "fact": "The name capybara comes from a Tupi word meaning grass-eater."
   },
   {
    "id": "lifespan-11",
@@ -169,7 +176,9 @@
    "detail": "Most widespread wild dog, record in captivity",
    "value": 21,
    "source": "https://genomics.senescence.info/species/entry.php?species=Vulpes_vulpes",
-   "known": 1
+   "known": 1,
+   "fact": "Despite its name, the red fox is often born with colours other than red.",
+   "factSource": "https://en.wikipedia.org/wiki/Red_fox"
   },
   {
    "id": "lifespan-21",
@@ -177,7 +186,9 @@
    "detail": "Eucalyptus-eating marsupial, in captivity",
    "value": 22,
    "source": "https://genomics.senescence.info/species/entry.php?species=Phascolarctos_cinereus",
-   "known": 1
+   "known": 1,
+   "fact": "Koalas can sleep for up to twenty hours a day.",
+   "factSource": "https://en.wikipedia.org/wiki/Koala"
   },
   {
    "id": "lifespan-22",
@@ -225,7 +236,9 @@
    "detail": "The city pigeon, record in captivity",
    "value": 35,
    "source": "https://genomics.senescence.info/species/entry.php?species=Columba_livia",
-   "known": 1
+   "known": 1,
+   "fact": "Around 1,000 breeds of domestic pigeon all descend from the wild rock dove.",
+   "factSource": "https://en.wikipedia.org/wiki/Rock_pigeon"
   },
   {
    "id": "lifespan-28",
@@ -249,7 +262,9 @@
    "detail": "Arctic hunter, record in captivity",
    "value": 44,
    "source": "https://genomics.senescence.info/species/entry.php?species=Ursus_maritimus",
-   "known": 1
+   "known": 1,
+   "fact": "A polar bear has black skin under its white or yellowish fur.",
+   "factSource": "https://en.wikipedia.org/wiki/Polar_bear"
   },
   {
    "id": "lifespan-31",
@@ -273,7 +288,9 @@
    "detail": "Record for a horse kept by people",
    "value": 57,
    "source": "https://genomics.senescence.info/species/entry.php?species=Equus_caballus",
-   "known": 1
+   "known": 1,
+   "fact": "Today's one-toed horse evolved from a small animal with many toes, called Eohippus.",
+   "factSource": "https://en.wikipedia.org/wiki/Horse"
   },
   {
    "id": "lifespan-34",
@@ -281,7 +298,9 @@
    "detail": "Ape of central Africa, record in captivity",
    "value": 60,
    "source": "https://genomics.senescence.info/species/entry.php?species=Gorilla_gorilla",
-   "known": 1
+   "known": 1,
+   "fact": "The western gorilla is huge, yet the eastern gorilla is even bigger.",
+   "factSource": "https://en.wikipedia.org/wiki/Western_gorilla"
   },
   {
    "id": "lifespan-35",
@@ -289,7 +308,9 @@
    "detail": "Largest land animal, record in captivity",
    "value": 65,
    "source": "https://genomics.senescence.info/species/entry.php?species=Loxodonta_africana",
-   "known": 1
+   "known": 1,
+   "fact": "The elephant genus name Loxodonta refers to the lozenge shaped enamel on its molar teeth.",
+   "factSource": "https://en.wikipedia.org/wiki/African_elephant"
   },
   {
    "id": "lifespan-36",
@@ -321,7 +342,8 @@
    "detail": "Record from a bird kept at a zoo",
    "value": 83,
    "source": "https://en.wikipedia.org/wiki/Greater_flamingo",
-   "known": 1
+   "known": 1,
+   "fact": "Greater flamingos were once thought to be the same species as American flamingos."
   },
   {
    "id": "lifespan-40",
@@ -329,7 +351,9 @@
    "detail": "Orca; record from the wild",
    "value": 90,
    "source": "https://genomics.senescence.info/species/entry.php?species=Orcinus_orca",
-   "known": 1
+   "known": 1,
+   "fact": "Orca hunting skills and calls pass down through families, which scientists see as animal culture.",
+   "factSource": "https://en.wikipedia.org/wiki/Killer_whale"
   },
   {
    "id": "lifespan-41",
@@ -345,7 +369,9 @@
    "detail": "Largest animal ever known",
    "value": 110,
    "source": "https://genomics.senescence.info/species/entry.php?species=Balaenoptera_musculus",
-   "known": 1
+   "known": 1,
+   "fact": "Blue whales, the biggest animals ever, eat almost nothing but krill.",
+   "factSource": "https://en.wikipedia.org/wiki/Blue_whale"
   },
   {
    "id": "lifespan-43",
@@ -353,7 +379,9 @@
    "detail": "Oldest fully documented person",
    "value": 122,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
-   "known": 1
+   "known": 1,
+   "fact": "Our species name, Homo sapiens, means wise man.",
+   "factSource": "https://en.wikipedia.org/wiki/Human"
   },
   {
    "id": "lifespan-44",
@@ -369,7 +397,8 @@
    "detail": "Giant tortoise, record in captivity",
    "value": 175,
    "source": "https://en.wikipedia.org/wiki/Gal%C3%A1pagos_tortoise",
-   "known": 1
+   "known": 1,
+   "fact": "Spanish explorers named the Galápagos Islands after the word for tortoise."
   },
   {
    "id": "lifespan-46",
@@ -417,7 +446,8 @@
    "detail": "Europe's classic oak tree",
    "value": 1000,
    "source": "https://en.wikipedia.org/wiki/Quercus_robur",
-   "known": 1
+   "known": 1,
+   "fact": "Its other name, pedunculate oak, comes from the stalk that holds each acorn."
   },
   {
    "id": "lifespan-52",
@@ -465,7 +495,9 @@
    "detail": "Largest tree on Earth by volume",
    "value": 3200,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
-   "known": 1
+   "known": 1,
+   "fact": "Giant sequoia wood is so brittle that it mostly ends up as fence posts and matchsticks.",
+   "factSource": "https://en.wikipedia.org/wiki/Giant_sequoia"
   },
   {
    "id": "lifespan-58",

@@ -56,7 +56,9 @@
    "detail": "One burger at a US McDonald's",
    "value": 6.12,
    "source": "https://mashed.com/2192511/mcdonalds-big-mac-cost",
-   "known": 1
+   "known": 1,
+   "fact": "The Big Mac's creator said he merely copied a double-decker burger that Big Boy sold since the 1940s.",
+   "factSource": "https://en.wikipedia.org/wiki/Big_Mac"
   },
   {
    "id": "price-7",
@@ -80,7 +82,8 @@
    "detail": "One person's US monthly plan",
    "value": 12.99,
    "source": "https://en.wikipedia.org/wiki/Spotify",
-   "known": 1
+   "known": 1,
+   "fact": "Spotify has over 100 million songs, 8 million podcasts and 800,000 audiobooks."
   },
   {
    "id": "price-10",
@@ -88,7 +91,9 @@
    "detail": "OpenAI's popular monthly paid plan",
    "value": 20,
    "source": "https://dupple.com/learn/chatgpt-plus-vs-pro",
-   "known": 1
+   "known": 1,
+   "fact": "ChatGPT reached 100 million monthly users just two months after it launched.",
+   "factSource": "https://en.wikipedia.org/wiki/ChatGPT_Plus"
   },
   {
    "id": "price-11",
@@ -120,7 +125,9 @@
    "detail": "Apple's noise-cancelling earbuds, new",
    "value": 249,
    "source": "https://www.apple.com/shop/product/MFHP4LL/A/airpods-pro-3",
-   "known": 1
+   "known": 1,
+   "fact": "AirPods Pro 3 were the first AirPods that can track your heart rate.",
+   "factSource": "https://en.wikipedia.org/wiki/AirPods_Pro"
   },
   {
    "id": "price-15",
@@ -128,7 +135,8 @@
    "detail": "US list price of the console",
    "value": 499.99,
    "source": "https://en.wikipedia.org/wiki/Nintendo_Switch_2",
-   "known": 1
+   "known": 1,
+   "fact": "The new console's controllers can also work like a computer mouse."
   },
   {
    "id": "price-16",
@@ -144,7 +152,9 @@
    "detail": "Base storage, new",
    "value": 1199,
    "source": "https://www.apple.com/shop/buy-iphone/iphone-17",
-   "known": 1
+   "known": 1,
+   "fact": "The newest Pro iPhone was the first Pro shown without a regular model beside it.",
+   "factSource": "https://en.wikipedia.org/wiki/IPhone_18_Pro"
   },
   {
    "id": "price-18",
@@ -152,7 +162,9 @@
    "detail": "Apple's thin laptop, base model",
    "value": 1299,
    "source": "https://www.apple.com/shop/buy-mac/macbook-air",
-   "known": 1
+   "known": 1,
+   "fact": "The first MacBook Air was sold as the world's thinnest notebook, at just 19 mm.",
+   "factSource": "https://en.wikipedia.org/wiki/MacBook_Air"
   },
   {
    "id": "price-19",
@@ -192,7 +204,9 @@
    "detail": "Swiss steel diving watch, date model, new",
    "value": 11350,
    "source": "https://www.loupe.watch/watch-guides/rolex-price-increase-2026",
-   "known": 1
+   "known": 1,
+   "fact": "The Submariner was the first watch that stayed waterproof down to 100 metres.",
+   "factSource": "https://en.wikipedia.org/wiki/Rolex_Submariner"
   },
   {
    "id": "price-24",
@@ -216,7 +230,9 @@
    "detail": "Japanese family sedan, base model",
    "value": 24620,
    "source": "https://www.caranddriver.com/toyota/corolla",
-   "known": 1
+   "known": 1,
+   "fact": "The name Corolla means small crown in Latin.",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Corolla"
   },
   {
    "id": "price-27",
@@ -224,7 +240,9 @@
    "detail": "American electric sedan, base model",
    "value": 38630,
    "source": "https://www.caranddriver.com/tesla/model-3",
-   "known": 1
+   "known": 1,
+   "fact": "The Model 3 was the first electric car to pass 1 million sales worldwide.",
+   "factSource": "https://en.wikipedia.org/wiki/Tesla_Model_3"
   },
   {
    "id": "price-28",
@@ -264,7 +282,9 @@
    "detail": "British luxury sedan, base model",
    "value": 555350,
    "source": "https://www.caranddriver.com/rolls-royce/phantom",
-   "known": 1
+   "known": 1,
+   "fact": "A Rolls-Royce Phantom was only started once the buyer's order had been placed.",
+   "factSource": "https://en.wikipedia.org/wiki/Rolls-Royce_Phantom"
   },
   {
    "id": "price-33",
@@ -360,7 +380,8 @@
    "detail": "A320neo, list price in 2018",
    "value": 110600000,
    "source": "https://en.wikipedia.org/wiki/Airbus_A320neo_family",
-   "known": 1
+   "known": 1,
+   "fact": "The A320neo is 15% to 20% more fuel efficient than the jets before it."
   },
   {
    "id": "price-45",
@@ -416,7 +437,8 @@
    "detail": "Dubai skyscraper, cost to build",
    "value": 1500000000,
    "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
-   "known": 1
+   "known": 1,
+   "fact": "Some of the Burj Khalifa's steel was salvaged from a demolished building in East Berlin."
   },
   {
    "id": "price-52",
@@ -488,7 +510,8 @@
    "detail": "Total cost of the orbiting lab, up to 2010",
    "value": 150000000000,
    "source": "https://en.wikipedia.org/wiki/International_Space_Station",
-   "known": 1
+   "known": 1,
+   "fact": "The International Space Station is as big as a full-sized football field."
   }
  ]
 }

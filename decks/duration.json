@@ -17,7 +17,8 @@
    "detail": "Full-power burst from a clip-on flashgun",
    "value": 0.001,
    "source": "https://en.wikipedia.org/wiki/Flash_(photography)",
-   "known": 1
+   "known": 1,
+   "fact": "A camera flash is quick enough to freeze the wings of a hummingbird hawk-moth."
   },
   {
    "id": "duration-2",
@@ -25,7 +26,8 @@
    "detail": "The click of a thumb-and-finger snap",
    "value": 0.007,
    "source": "https://en.wikipedia.org/wiki/Finger_snapping",
-   "known": 1
+   "known": 1,
+   "fact": "A finger snap takes seven milliseconds, while a blink of an eye takes 150."
   },
   {
    "id": "duration-3",
@@ -49,7 +51,8 @@
    "detail": "A typical flash, made of several strokes",
    "value": 0.52,
    "source": "https://en.wikipedia.org/wiki/Lightning",
-   "known": 1
+   "known": 1,
+   "fact": "The air around a lightning flash heats up to about 30,000 °C."
   },
   {
    "id": "duration-6",
@@ -89,7 +92,8 @@
    "detail": "One typical human yawn",
    "value": 6,
    "source": "https://en.wikipedia.org/wiki/Yawn",
-   "known": 1
+   "known": 1,
+   "fact": "Almost all backboned animals yawn, and that even includes fish."
   },
   {
    "id": "duration-11",
@@ -169,7 +173,8 @@
    "detail": "John Lennon's 1971 song",
    "value": 183,
    "source": "https://en.wikipedia.org/wiki/Imagine_(John_Lennon_song)",
-   "known": 1
+   "known": 1,
+   "fact": "Imagine only came out as a single in Britain in 1975, to promote a compilation."
   },
   {
    "id": "duration-21",
@@ -185,7 +190,8 @@
    "detail": "Psy's K-pop hit with the horse-riding dance",
    "value": 219,
    "source": "https://en.wikipedia.org/wiki/Gangnam_Style",
-   "known": 1
+   "known": 1,
+   "fact": "'Gangnam Style' is also a word for a new-money lifestyle linked to one part of Seoul."
   },
   {
    "id": "duration-23",
@@ -209,7 +215,8 @@
    "detail": "Queen's operatic rock epic",
    "value": 355,
    "source": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody",
-   "known": 1
+   "known": 1,
+   "fact": "Freddie Mercury called Bohemian Rhapsody a 'mock opera' built from three songs."
   },
   {
    "id": "duration-26",
@@ -217,7 +224,8 @@
    "detail": "The Eagles' song, album version",
    "value": 390,
    "source": "https://en.wikipedia.org/wiki/Hotel_California_(song)",
-   "known": 1
+   "known": 1,
+   "fact": "In 1998, readers of Guitarist voted its guitar solo the best of all time."
   },
   {
    "id": "duration-27",
@@ -225,7 +233,8 @@
    "detail": "Beatles single with the long 'na-na' ending",
    "value": 432,
    "source": "https://en.wikipedia.org/wiki/Hey_Jude",
-   "known": 1
+   "known": 1,
+   "fact": "The 'na-na-na' ending of Hey Jude goes on for over four minutes."
   },
   {
    "id": "duration-28",
@@ -297,7 +306,8 @@
    "detail": "Pixar's first feature film",
    "value": 4860,
    "source": "https://en.wikipedia.org/wiki/Toy_Story",
-   "known": 1
+   "known": 1,
+   "fact": "Toy Story was the first feature film made entirely with computer animation."
   },
   {
    "id": "duration-37",
@@ -305,7 +315,8 @@
    "detail": "Regulation time, not counting stoppages",
    "value": 5400,
    "source": "https://en.wikipedia.org/wiki/Association_football",
-   "known": 1
+   "known": 1,
+   "fact": "About 250 million people play football, in over 200 countries and territories."
   },
   {
    "id": "duration-38",
@@ -345,7 +356,8 @@
    "detail": "Marvel's superhero finale, 2019",
    "value": 10860,
    "source": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
-   "known": 1
+   "known": 1,
+   "fact": "Avengers: Endgame is one of the most expensive films ever made."
   },
   {
    "id": "duration-43",
@@ -393,7 +405,8 @@
    "detail": "One sol, from noon to noon",
    "value": 88775,
    "source": "https://en.wikipedia.org/wiki/Mars_sol",
-   "known": 1
+   "known": 1,
+   "fact": "A day on Mars is about 24 hours, 39 minutes and 35 seconds long."
   },
   {
    "id": "duration-49",
@@ -425,7 +438,8 @@
    "detail": "Opening to closing ceremony, 2024 Games",
    "value": 1468800,
    "source": "https://en.wikipedia.org/wiki/2024_Summer_Olympics",
-   "known": 1
+   "known": 1,
+   "fact": "Athletes were paraded by boat along the Seine at the first stadium-free opening ceremony."
   },
   {
    "id": "duration-53",
@@ -441,7 +455,8 @@
    "detail": "The 2022 tournament, first to last match",
    "value": 2505600,
    "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
-   "known": 1
+   "known": 1,
+   "fact": "The 2022 World Cup was the first to be held in the Middle East and the Arabian Peninsula."
   },
   {
    "id": "duration-55",
@@ -481,7 +496,8 @@
    "detail": "One orbit of the Sun, measured by the stars",
    "value": 31558150,
    "source": "https://en.wikipedia.org/wiki/Year",
-   "known": 1
+   "known": 1,
+   "fact": "A year on Earth is about 365 days, 5 hours, 48 minutes and 45 seconds."
   },
   {
    "id": "duration-60",

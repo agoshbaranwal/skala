@@ -1,0 +1,561 @@
+{
+ "id": "inventions",
+ "name": "Inventions",
+ "group": "History and dates",
+ "property": "Invented",
+ "top": "Newest",
+ "bottom": "Oldest",
+ "format": {
+  "kind": "year"
+ },
+ "cards": [
+  {
+   "id": "inventions-1",
+   "label": "Paper",
+   "detail": "What books and notebooks are made of",
+   "value": 105,
+   "source": "https://en.wikipedia.org/wiki/Cai_Lun",
+   "known": 1,
+   "fact": "Cai Lun is the only early inventor of the four great Chinese inventions whose name is known."
+  },
+  {
+   "id": "inventions-2",
+   "label": "Seismoscope",
+   "detail": "A device that signals a far-off earthquake",
+   "value": 132,
+   "source": "https://en.wikipedia.org/wiki/Zhang_Heng",
+   "known": 3,
+   "fact": "It once signalled a quake to the northwest that no one in the capital felt; a messenger confirmed it later."
+  },
+  {
+   "id": "inventions-3",
+   "label": "Clay movable type",
+   "detail": "Separate printing letters made by Bi Sheng in China",
+   "value": 1040,
+   "source": "https://en.wikipedia.org/wiki/Movable_type",
+   "known": 3,
+   "fact": "The oldest surviving book printed with metal type was made in Korea in 1377."
+  },
+  {
+   "id": "inventions-4",
+   "label": "Korean metal-type book",
+   "detail": "Jikji, a Buddhist text printed with metal letters",
+   "value": 1377,
+   "source": "https://en.wikipedia.org/wiki/Movable_type",
+   "known": 3,
+   "fact": "A 2022 study suggests a book printed in 1239 may also have used metal type, which would make it older."
+  },
+  {
+   "id": "inventions-5",
+   "label": "Telescope",
+   "detail": "Eyeglass maker Lipperhey sought a patent for it",
+   "value": 1608,
+   "source": "https://en.wikipedia.org/wiki/Telescope",
+   "known": 1,
+   "fact": "The word telescope was coined in 1611, at a banquet showing off one of Galileo's instruments."
+  },
+  {
+   "id": "inventions-6",
+   "label": "Pascaline",
+   "detail": "A gear-driven adding machine built by a teenager",
+   "value": 1642,
+   "source": "https://en.wikipedia.org/wiki/Pascal%27s_calculator",
+   "known": 3,
+   "fact": "Pascal began it at 18 to ease the long sums his tax-official father had to do."
+  },
+  {
+   "id": "inventions-7",
+   "label": "Pendulum clock",
+   "detail": "Christiaan Huygens made it in the Netherlands",
+   "value": 1656,
+   "source": "https://en.wikipedia.org/wiki/Pendulum_clock",
+   "known": 3,
+   "fact": "It cut clock errors from about 15 minutes a day to about 15 seconds a day."
+  },
+  {
+   "id": "inventions-8",
+   "label": "Newcomen steam engine",
+   "detail": "Pumped water out of mines with steam",
+   "value": 1712,
+   "source": "https://en.wikipedia.org/wiki/Newcomen_atmospheric_engine",
+   "known": 3,
+   "fact": "Its boiler ran at no more than 1 to 2 psi, barely above normal air pressure."
+  },
+  {
+   "id": "inventions-9",
+   "label": "Lightning rod",
+   "detail": "Franklin's pointed metal rod on a roof",
+   "value": 1749,
+   "source": "https://en.wikipedia.org/wiki/Lightning_rod",
+   "known": 2,
+   "fact": "Franklin's first rod was not connected to the ground at all."
+  },
+  {
+   "id": "inventions-10",
+   "label": "Hot air balloon",
+   "detail": "Brothers Montgolfier lifted people into the sky",
+   "value": 1783,
+   "source": "https://en.wikipedia.org/wiki/Montgolfier_brothers",
+   "known": 2,
+   "fact": "The first passengers were a sheep, a duck and a rooster, flown before the king allowed human flights."
+  },
+  {
+   "id": "inventions-11",
+   "label": "Smallpox vaccine",
+   "detail": "Jenner tried cowpox on a boy named Phipps",
+   "value": 1796,
+   "source": "https://en.wikipedia.org/wiki/Edward_Jenner",
+   "known": 1,
+   "fact": "The word vaccine comes from a Latin phrase meaning pustules of the cow."
+  },
+  {
+   "id": "inventions-12",
+   "label": "Steam locomotive",
+   "detail": "First engine to pull a train along rails",
+   "value": 1804,
+   "source": "https://en.wikipedia.org/wiki/Richard_Trevithick",
+   "known": 3,
+   "fact": "It cracked the cast-iron track, so the line went back to horses after the one run."
+  },
+  {
+   "id": "inventions-13",
+   "label": "Stethoscope",
+   "detail": "Doctors' tube for listening to the chest",
+   "value": 1816,
+   "source": "https://en.wikipedia.org/wiki/Stethoscope",
+   "known": 1,
+   "fact": "Laennec's first one was a plain wooden tube, much like an ear trumpet."
+  },
+  {
+   "id": "inventions-14",
+   "label": "Draisine",
+   "detail": "Early two-wheeler pushed along with the feet",
+   "value": 1817,
+   "source": "https://en.wikipedia.org/wiki/Dandy_horse",
+   "known": 3,
+   "fact": "A year without a summer killed many horses, which pushed Drais to look for a vehicle without one."
+  },
+  {
+   "id": "inventions-15",
+   "label": "Revolver",
+   "detail": "Colt's pistol with a turning cylinder of bullets",
+   "value": 1836,
+   "source": "https://en.wikipedia.org/wiki/Revolver",
+   "known": 3,
+   "fact": "Colt said the idea came to him at sea, from the ratchet on a ship's capstan."
+  },
+  {
+   "id": "inventions-16",
+   "label": "Electric telegraph",
+   "detail": "Cooke and Wheatstone sent signals along wires",
+   "value": 1837,
+   "source": "https://en.wikipedia.org/wiki/Electrical_telegraph",
+   "known": 2,
+   "fact": "The telegraph can be called the very first example of electrical engineering."
+  },
+  {
+   "id": "inventions-17",
+   "label": "Postage stamp",
+   "detail": "The Penny Black of Britain, a first of its kind",
+   "value": 1840,
+   "source": "https://en.wikipedia.org/wiki/Penny_Black",
+   "known": 2,
+   "fact": "Britain is still the only country that leaves its name off its stamps."
+  },
+  {
+   "id": "inventions-18",
+   "label": "Safety pin",
+   "detail": "Bent wire with a guarded clasp",
+   "value": 1849,
+   "source": "https://en.wikipedia.org/wiki/Safety_pin",
+   "known": 3,
+   "fact": "Walter Hunt sold the patent for $400, and the buyer later made millions from it."
+  },
+  {
+   "id": "inventions-19",
+   "label": "Passenger safety elevator",
+   "detail": "Otis showed a lift that would not fall",
+   "value": 1854,
+   "source": "https://en.wikipedia.org/wiki/Elisha_Otis",
+   "known": 3,
+   "fact": "The first passenger safety elevator was installed in a New York City store in 1857."
+  },
+  {
+   "id": "inventions-20",
+   "label": "Dynamite",
+   "detail": "Alfred Nobel's safer explosive, patented that year",
+   "value": 1867,
+   "source": "https://en.wikipedia.org/wiki/Dynamite",
+   "known": 1,
+   "fact": "Dynamite was the first explosive stronger than black powder that could be handled safely."
+  },
+  {
+   "id": "inventions-21",
+   "label": "Telephone",
+   "detail": "Bell won the first patent for it",
+   "value": 1876,
+   "source": "https://en.wikipedia.org/wiki/Telephone",
+   "known": 1,
+   "fact": "The first clear sentence was Bell calling out for his assistant Watson to come."
+  },
+  {
+   "id": "inventions-22",
+   "label": "Phonograph",
+   "detail": "Edison's machine that recorded and played sound",
+   "value": 1877,
+   "source": "https://en.wikipedia.org/wiki/Phonograph",
+   "known": 2,
+   "fact": "Some early phonographs played into the listener's ears through stethoscope-style earphones."
+  },
+  {
+   "id": "inventions-23",
+   "label": "Light bulb",
+   "detail": "Edison's lamp with a glowing carbon thread",
+   "value": 1879,
+   "source": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
+   "known": 1,
+   "fact": "A carbonised bamboo thread from Japan lasted more than 1,200 hours."
+  },
+  {
+   "id": "inventions-24",
+   "label": "Benz Motorwagen",
+   "detail": "The first practical petrol-engined car",
+   "value": 1886,
+   "source": "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen",
+   "known": 1,
+   "fact": "Bertha Benz once cleared a blocked fuel line with her hatpin on a long trip."
+  },
+  {
+   "id": "inventions-25",
+   "label": "Pneumatic tyre",
+   "detail": "Air-filled rubber tyre by John Boyd Dunlop",
+   "value": 1888,
+   "source": "https://en.wikipedia.org/wiki/Pneumatic_tire",
+   "known": 3,
+   "fact": "He first made it so his young son's tricycle would not shake him on rough streets."
+  },
+  {
+   "id": "inventions-26",
+   "label": "X-ray",
+   "detail": "Röntgen found rays that show bones",
+   "value": 1895,
+   "source": "https://en.wikipedia.org/wiki/X-ray",
+   "known": 1,
+   "fact": "Röntgen won the very first Nobel Prize in Physics for it."
+  },
+  {
+   "id": "inventions-27",
+   "label": "Aspirin",
+   "detail": "Bayer made the pain reliever in a pure form",
+   "value": 1897,
+   "source": "https://en.wikipedia.org/wiki/Aspirin",
+   "known": 2,
+   "fact": "Bayer lost its US trademark on the name, so 'aspirin' became a common word."
+  },
+  {
+   "id": "inventions-28",
+   "label": "Powered vacuum cleaner",
+   "detail": "Booth's suction machine, pulled by a horse",
+   "value": 1901,
+   "source": "https://en.wikipedia.org/wiki/Vacuum_cleaner",
+   "known": 2,
+   "fact": "His first machine, 'Puffing Billy', was taken round on a horse-drawn cart."
+  },
+  {
+   "id": "inventions-29",
+   "label": "Air conditioning",
+   "detail": "Carrier's system for a printing works",
+   "value": 1902,
+   "source": "https://en.wikipedia.org/wiki/Air_conditioning",
+   "known": 2,
+   "fact": "It was built to control humidity so paper would not change size and colours stayed lined up."
+  },
+  {
+   "id": "inventions-30",
+   "label": "Aeroplane",
+   "detail": "The Wright brothers' Flyer at Kitty Hawk",
+   "value": 1903,
+   "source": "https://en.wikipedia.org/wiki/Wright_Flyer",
+   "known": 1,
+   "fact": "The first flight lasted 12 seconds, shorter than a Boeing 747's wingspan."
+  },
+  {
+   "id": "inventions-31",
+   "label": "Bakelite",
+   "detail": "The first fully man-made plastic",
+   "value": 1907,
+   "source": "https://en.wikipedia.org/wiki/Bakelite",
+   "known": 3,
+   "fact": "In 1943 it was tested as a material for the US penny during a metal shortage."
+  },
+  {
+   "id": "inventions-32",
+   "label": "Zip fastener",
+   "detail": "Sundback's closer for clothes and bags",
+   "value": 1913,
+   "source": "https://en.wikipedia.org/wiki/Zipper",
+   "known": 1,
+   "fact": "The name 'zipper' came from a tyre company, not from either inventor."
+  },
+  {
+   "id": "inventions-33",
+   "label": "Insulin",
+   "detail": "Banting and Best isolated the diabetes hormone",
+   "value": 1921,
+   "source": "https://en.wikipedia.org/wiki/Insulin",
+   "known": 2
+  },
+  {
+   "id": "inventions-34",
+   "label": "Penicillin",
+   "detail": "Fleming noticed mould killing bacteria",
+   "value": 1928,
+   "source": "https://en.wikipedia.org/wiki/Penicillin",
+   "known": 1,
+   "fact": "About 10% of Americans say they are allergic to penicillin, but 90% of them can eventually tolerate it."
+  },
+  {
+   "id": "inventions-35",
+   "label": "Nylon",
+   "detail": "Man-made fibre from Carothers' lab",
+   "value": 1935,
+   "source": "https://en.wikipedia.org/wiki/Nylon",
+   "known": 2,
+   "fact": "Its first product was a toothbrush, not the stockings it became famous for."
+  },
+  {
+   "id": "inventions-36",
+   "label": "Ballpoint pen",
+   "detail": "Bíró's pen with a rolling tip",
+   "value": 1938,
+   "source": "https://en.wikipedia.org/wiki/Ballpoint_pen",
+   "known": 1,
+   "fact": "The very first ballpoint was meant for marking boxes, and it proved too coarse for letters."
+  },
+  {
+   "id": "inventions-37",
+   "label": "Microwave oven",
+   "detail": "Spencer's cooker, patented after a melted sweet",
+   "value": 1945,
+   "source": "https://en.wikipedia.org/wiki/Microwave_oven",
+   "known": 1,
+   "fact": "He noticed it when a candy bar in his pocket melted near a radar set."
+  },
+  {
+   "id": "inventions-38",
+   "label": "Transistor",
+   "detail": "Tiny switch at the heart of all computers",
+   "value": 1947,
+   "source": "https://en.wikipedia.org/wiki/Transistor",
+   "known": 2,
+   "fact": "The transistor was proposed in 1925, but the first working one came only in 1947."
+  },
+  {
+   "id": "inventions-39",
+   "label": "Instant film",
+   "detail": "Polaroid roll film that develops by itself",
+   "value": 1948,
+   "source": "https://en.wikipedia.org/wiki/Instant_film",
+   "known": 2,
+   "fact": "Instant film came in speeds from ISO 40 up to ISO 20,000."
+  },
+  {
+   "id": "inventions-40",
+   "label": "Barcode",
+   "detail": "Stripes on a label that a scanner can read",
+   "value": 1952,
+   "source": "https://en.wikipedia.org/wiki/Barcode",
+   "known": 3,
+   "fact": "Woodland first sketched it in beach sand, stretching out Morse code dots and dashes."
+  },
+  {
+   "id": "inventions-41",
+   "label": "Polio vaccine",
+   "detail": "Salk's shot that protected children",
+   "value": 1955,
+   "source": "https://en.wikipedia.org/wiki/Polio_vaccine",
+   "known": 2,
+   "fact": "It was announced as effective in 1955 after a huge field trial."
+  },
+  {
+   "id": "inventions-42",
+   "label": "Lego brick",
+   "detail": "The studs-and-tubes brick still in use",
+   "value": 1958,
+   "source": "https://en.wikipedia.org/wiki/Lego",
+   "known": 1,
+   "fact": "Six 2 by 4 bricks can be joined in 915,103,765 different ways."
+  },
+  {
+   "id": "inventions-43",
+   "label": "Hovercraft",
+   "detail": "Cockerell's craft that rides on a cushion of air",
+   "value": 1959,
+   "source": "https://en.wikipedia.org/wiki/Hovercraft",
+   "known": 3,
+   "fact": "The idea came from a hairdryer and two tin cans, one for coffee and one for cat food."
+  },
+  {
+   "id": "inventions-44",
+   "label": "Laser",
+   "detail": "Maiman's ruby device that makes a pure beam",
+   "value": 1960,
+   "source": "https://en.wikipedia.org/wiki/Laser",
+   "known": 2,
+   "fact": "The first one gave off red light, but only in short pulses."
+  },
+  {
+   "id": "inventions-45",
+   "label": "Compact cassette",
+   "detail": "Philips tape in a small plastic case",
+   "value": 1963,
+   "source": "https://en.wikipedia.org/wiki/Compact_Cassette",
+   "known": 2,
+   "fact": "Philips licensed the format for free so it would win out over rivals."
+  },
+  {
+   "id": "inventions-46",
+   "label": "Computer mouse",
+   "detail": "Engelbart's pointer for moving a cursor",
+   "value": 1964,
+   "source": "https://en.wikipedia.org/wiki/Computer_mouse",
+   "known": 2,
+   "fact": "Engelbart never got royalties; the patent ran out before mice were common."
+  },
+  {
+   "id": "inventions-47",
+   "label": "Kevlar",
+   "detail": "Light fibre that stops bullets",
+   "value": 1965,
+   "source": "https://en.wikipedia.org/wiki/Kevlar",
+   "known": 3,
+   "fact": "Weight for weight, Kevlar is five times stronger than steel."
+  },
+  {
+   "id": "inventions-48",
+   "label": "Cash machine",
+   "detail": "First ATM, at a bank in north London",
+   "value": 1967,
+   "source": "https://en.wikipedia.org/wiki/Automated_teller_machine",
+   "known": 2,
+   "fact": "The inventor got the idea from a chocolate vending machine, with cash instead of chocolate."
+  },
+  {
+   "id": "inventions-49",
+   "label": "Email",
+   "detail": "Messages sent between computers with an @ sign",
+   "value": 1971,
+   "source": "https://en.wikipedia.org/wiki/Email",
+   "known": 1,
+   "fact": "The word 'e-mail' did not appear in print until 1979."
+  },
+  {
+   "id": "inventions-50",
+   "label": "Pong",
+   "detail": "Two paddles and a square ball on a screen",
+   "value": 1972,
+   "source": "https://en.wikipedia.org/wiki/Pong",
+   "known": 1,
+   "fact": "Home Pong first went on sale only through Sears stores, at Christmas 1975."
+  },
+  {
+   "id": "inventions-51",
+   "label": "Mobile phone call",
+   "detail": "First call on a handheld cell phone",
+   "value": 1973,
+   "source": "https://en.wikipedia.org/wiki/Martin_Cooper_(inventor)",
+   "known": 1,
+   "fact": "The first handheld phone call was made from a Manhattan sidewalk to a rival company."
+  },
+  {
+   "id": "inventions-52",
+   "label": "Rubik's Cube",
+   "detail": "Hungarian puzzle of turning coloured squares",
+   "value": 1974,
+   "source": "https://en.wikipedia.org/wiki/Rubik%27s_Cube",
+   "known": 1,
+   "fact": "It was first called the Magic Cube, and has about 43 quintillion positions."
+  },
+  {
+   "id": "inventions-53",
+   "label": "Digital camera",
+   "detail": "Kodak's first camera without film",
+   "value": 1975,
+   "source": "https://en.wikipedia.org/wiki/Digital_camera",
+   "known": 2,
+   "fact": "Its sensor was a monochrome Fairchild CCD built into a self-contained camera."
+  },
+  {
+   "id": "inventions-54",
+   "label": "Walkman",
+   "detail": "Sony's pocket cassette player",
+   "value": 1979,
+   "source": "https://en.wikipedia.org/wiki/Walkman",
+   "known": 1,
+   "fact": "Sony expected 5,000 sales a month but sold over 30,000 in two months."
+  },
+  {
+   "id": "inventions-55",
+   "label": "Compact disc",
+   "detail": "Shiny disc of music, first sold in Japan",
+   "value": 1982,
+   "source": "https://en.wikipedia.org/wiki/Compact_disc",
+   "known": 1,
+   "fact": "The story that it was sized to fit Beethoven's Ninth is called a myth by its own engineer."
+  },
+  {
+   "id": "inventions-56",
+   "label": "Tetris",
+   "detail": "Falling-blocks puzzle from the Soviet Union",
+   "value": 1985,
+   "source": "https://en.wikipedia.org/wiki/Tetris",
+   "known": 1,
+   "fact": "Tetris has had about 220 versions, on at least 70 different platforms."
+  },
+  {
+   "id": "inventions-57",
+   "label": "World Wide Web",
+   "detail": "Berners-Lee's proposal for linked pages",
+   "value": 1989,
+   "source": "https://en.wikipedia.org/wiki/World_Wide_Web",
+   "known": 1,
+   "fact": "The 'www' in addresses spread partly by accident at CERN."
+  },
+  {
+   "id": "inventions-58",
+   "label": "USB",
+   "detail": "The standard plug for keyboards and drives",
+   "value": 1996,
+   "source": "https://en.wikipedia.org/wiki/USB",
+   "known": 2,
+   "fact": "The first version could not use extension cables."
+  },
+  {
+   "id": "inventions-59",
+   "label": "Google",
+   "detail": "The web search engine used worldwide",
+   "value": 1998,
+   "source": "https://en.wikipedia.org/wiki/Google",
+   "known": 1,
+   "fact": "The name is a deliberate misspelling of a huge number."
+  },
+  {
+   "id": "inventions-60",
+   "label": "YouTube",
+   "detail": "Website for sharing videos, started that year",
+   "value": 2005,
+   "source": "https://en.wikipedia.org/wiki/YouTube",
+   "known": 1,
+   "fact": "The first video was a short clip filmed at the San Diego Zoo."
+  },
+  {
+   "id": "inventions-61",
+   "label": "iPhone",
+   "detail": "The first Apple smartphone",
+   "value": 2007,
+   "source": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+   "known": 1,
+   "fact": "Apple built the first iPhone in secret from 2005 until it was shown in 2007."
+  }
+ ]
+}

@@ -16,7 +16,9 @@
    "detail": "American tennis champion",
    "value": 350000000,
    "source": "https://www.forbes.com/profile/serena-williams/",
-   "known": 1
+   "known": 1,
+   "fact": "Serena Williams is the only tennis player with a Career Golden Slam in both singles and doubles.",
+   "factSource": "https://en.wikipedia.org/wiki/Serena_Williams"
   },
   {
    "id": "networth-2",
@@ -40,7 +42,9 @@
    "detail": "Canadian singer",
    "value": 570000000,
    "source": "https://www.forbes.com/profile/celine-dion/",
-   "known": 1
+   "known": 1,
+   "fact": "Before going worldwide, Celine Dion made eight French-language albums as a teen star at home.",
+   "factSource": "https://en.wikipedia.org/wiki/Celine_Dion"
   },
   {
    "id": "networth-5",
@@ -48,7 +52,9 @@
    "detail": "Founder of Kylie Cosmetics",
    "value": 670000000,
    "source": "https://www.forbes.com/profile/kylie-jenner/",
-   "known": 1
+   "known": 1,
+   "fact": "Kylie Jenner helped launch a clothing line with her sister when she was only 14.",
+   "factSource": "https://en.wikipedia.org/wiki/Kylie_Jenner"
   },
   {
    "id": "networth-6",
@@ -56,7 +62,9 @@
    "detail": "Singer, actor, founder of Rare Beauty",
    "value": 700000000,
    "source": "https://www.forbes.com/profile/selena-gomez/",
-   "known": 1
+   "known": 1,
+   "fact": "Selena Gomez began as a child actress on the TV show Barney & Friends.",
+   "factSource": "https://en.wikipedia.org/wiki/Selena_Gomez"
   },
   {
    "id": "networth-7",
@@ -64,7 +72,9 @@
    "detail": "American pop singer",
    "value": 850000000,
    "source": "https://www.forbes.com/profile/madonna/",
-   "known": 1
+   "known": 1,
+   "fact": "Before her debut album, Madonna played drums and guitar in rock bands.",
+   "factSource": "https://en.wikipedia.org/wiki/Madonna"
   },
   {
    "id": "networth-8",
@@ -72,7 +82,9 @@
    "detail": "Barbadian singer, founder of Fenty Beauty",
    "value": 1000000000,
    "source": "https://www.forbes.com/profile/rihanna/",
-   "known": 1
+   "known": 1,
+   "fact": "Rihanna's record sales are estimated to be over 250 million.",
+   "factSource": "https://en.wikipedia.org/wiki/Rihanna"
   },
   {
    "id": "networth-9",
@@ -80,7 +92,9 @@
    "detail": "Argentine footballer",
    "value": 1100000000,
    "source": "https://www.forbes.com/profile/lionel-messi/",
-   "known": 1
+   "known": 1,
+   "fact": "Messi played for Argentina's national team for 21 years and has won eight Ballons d'Or.",
+   "factSource": "https://en.wikipedia.org/wiki/Lionel_Messi"
   },
   {
    "id": "networth-10",
@@ -96,7 +110,9 @@
    "detail": "American basketball star",
    "value": 1400000000,
    "source": "https://www.forbes.com/profile/lebron-james/",
-   "known": 1
+   "known": 1,
+   "fact": "LeBron James has been picked for the All-Star team a record 22 times.",
+   "factSource": "https://en.wikipedia.org/wiki/LeBron_James"
   },
   {
    "id": "networth-12",
@@ -104,7 +120,9 @@
    "detail": "American golf champion",
    "value": 1500000000,
    "source": "https://www.forbes.com/profile/tiger-woods/",
-   "known": 1
+   "known": 1,
+   "fact": "Tiger Woods once won four major titles in a row, a feat nicknamed the Tiger Slam.",
+   "factSource": "https://en.wikipedia.org/wiki/Tiger_Woods"
   },
   {
    "id": "networth-13",
@@ -120,7 +138,9 @@
    "detail": "TV personality, co-founder of Skims",
    "value": 1900000000,
    "source": "https://www.forbes.com/profile/kim-kardashian/",
-   "known": 1
+   "known": 1,
+   "fact": "Skims, which Kim Kardashian started in 2019, was valued at over $4 billion by 2023.",
+   "factSource": "https://en.wikipedia.org/wiki/Kim_Kardashian"
   },
   {
    "id": "networth-15",
@@ -128,7 +148,9 @@
    "detail": "American singer-songwriter",
    "value": 2000000000,
    "source": "https://www.forbes.com/profile/taylor-swift/",
-   "known": 1
+   "known": 1,
+   "fact": "Taylor Swift is the highest-grossing live music artist and the wealthiest female musician.",
+   "factSource": "https://en.wikipedia.org/wiki/Taylor_Swift"
   },
   {
    "id": "networth-16",
@@ -152,7 +174,9 @@
    "detail": "American talk-show host",
    "value": 3200000000,
    "source": "https://www.forbes.com/profile/oprah-winfrey/",
-   "known": 1
+   "known": 1,
+   "fact": "Oprah Winfrey landed a job in radio while she was still in high school.",
+   "factSource": "https://en.wikipedia.org/wiki/Oprah_Winfrey"
   },
   {
    "id": "networth-19",
@@ -168,7 +192,9 @@
    "detail": "Retired Chicago Bulls star",
    "value": 4300000000,
    "source": "https://www.forbes.com/profile/michael-jordan/",
-   "known": 1
+   "known": 1,
+   "fact": "Michael Jordan won a national college title as a freshman, in 1982.",
+   "factSource": "https://en.wikipedia.org/wiki/Michael_Jordan"
   },
   {
    "id": "networth-21",
@@ -200,7 +226,9 @@
    "detail": "American director of Jaws and E.T.",
    "value": 7100000000,
    "source": "https://www.forbes.com/profile/steven-spielberg/",
-   "known": 1
+   "known": 1,
+   "fact": "Spielberg's films have earned almost $11 billion, more than any other director's.",
+   "factSource": "https://en.wikipedia.org/wiki/Steven_Spielberg"
   },
   {
    "id": "networth-25",
@@ -320,7 +348,9 @@
    "detail": "Chinese founder of Alibaba",
    "value": 29100000000,
    "source": "https://www.forbes.com/profile/jack-ma/",
-   "known": 1
+   "known": 1,
+   "fact": "Jack Ma took China's gaokao exam three times before earning his English degree.",
+   "factSource": "https://en.wikipedia.org/wiki/Jack_Ma"
   },
   {
    "id": "networth-40",
@@ -408,7 +438,9 @@
    "detail": "American co-founder of Microsoft",
    "value": 108000000000,
    "source": "https://www.forbes.com/profile/bill-gates/",
-   "known": 1
+   "known": 1,
+   "fact": "Bill Gates became the world's youngest billionaire in 1987, at age 31.",
+   "factSource": "https://en.wikipedia.org/wiki/Bill_Gates"
   },
   {
    "id": "networth-51",

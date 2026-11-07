@@ -17,7 +17,8 @@
    "detail": "The coldest anything can ever be",
    "value": -273,
    "source": "https://en.wikipedia.org/wiki/Absolute_zero",
-   "known": 1
+   "known": 1,
+   "fact": "Scientists can get close to absolute zero, but they can never actually reach it."
   },
   {
    "id": "temperature-2",
@@ -89,7 +90,8 @@
    "detail": "Record at Vostok Station, Antarctica",
    "value": -89,
    "source": "https://en.wikipedia.org/wiki/Vostok_Station",
-   "known": 1
+   "known": 1,
+   "fact": "Vostok Station is named after a ship, the lead vessel of the first Russian Antarctic expedition."
   },
   {
    "id": "temperature-11",
@@ -137,7 +139,8 @@
    "detail": "Standard setting for frozen food",
    "value": -18,
    "source": "https://en.wikipedia.org/wiki/Refrigerator",
-   "known": 1
+   "known": 1,
+   "fact": "The fridge replaced the icebox, a household item that was used for almost a century and a half."
   },
   {
    "id": "temperature-17",
@@ -145,7 +148,8 @@
    "detail": "Salt lets the sea stay liquid below ice point",
    "value": -2,
    "source": "https://en.wikipedia.org/wiki/Seawater",
-   "known": 1
+   "known": 1,
+   "fact": "Record cold liquid seawater was found in 2010, in a stream under an Antarctic glacier."
   },
   {
    "id": "temperature-18",
@@ -153,7 +157,8 @@
    "detail": "Fixed point of the Celsius scale",
    "value": 0,
    "source": "https://en.wikipedia.org/wiki/Celsius",
-   "known": 1
+   "known": 1,
+   "fact": "Celsius used to be called centigrade, from Latin words meaning 100 and steps."
   },
   {
    "id": "temperature-19",
@@ -161,7 +166,8 @@
    "detail": "Best setting for keeping food fresh",
    "value": 4,
    "source": "https://en.wikipedia.org/wiki/Refrigerator",
-   "known": 1
+   "known": 1,
+   "fact": "A fridge keeps food fresh by slowing down how fast bacteria multiply."
   },
   {
    "id": "temperature-20",
@@ -169,7 +175,8 @@
    "detail": "Mean surface temperature of the planet",
    "value": 15,
    "source": "https://en.wikipedia.org/wiki/Global_surface_temperature",
-   "known": 1
+   "known": 1,
+   "fact": "Scientists work out past global temperatures from tree rings, corals and ice cores."
   },
   {
    "id": "temperature-21",
@@ -185,7 +192,8 @@
    "detail": "Normal internal temperature",
    "value": 37,
    "source": "https://en.wikipedia.org/wiki/Human_body_temperature",
-   "known": 1
+   "known": 1,
+   "fact": "Normal body temperature shifts with the time of day, your age and even your emotions."
   },
   {
    "id": "temperature-23",
@@ -201,7 +209,8 @@
    "detail": "Official record, Death Valley, California",
    "value": 57,
    "source": "https://en.wikipedia.org/wiki/Highest_temperature_recorded_on_Earth",
-   "known": 1
+   "known": 1,
+   "fact": "A reading from Libya in 1922 held the world heat record for about 90 years, until it was thrown out in 2012."
   },
   {
    "id": "temperature-25",
@@ -209,7 +218,8 @@
    "detail": "Minimum inside temperature advised",
    "value": 74,
    "source": "https://en.wikipedia.org/wiki/Chicken_as_food",
-   "known": 1
+   "known": 1,
+   "fact": "In 2011 there were about 19 billion chickens on Earth, more than twice the number of people."
   },
   {
    "id": "temperature-26",
@@ -233,7 +243,8 @@
    "detail": "At sea level",
    "value": 100,
    "source": "https://en.wikipedia.org/wiki/Celsius",
-   "known": 1
+   "known": 1,
+   "fact": "Anders Celsius first made 0 the boiling point of water and 100 the freezing point, the reverse of today."
   },
   {
    "id": "temperature-29",
@@ -257,7 +268,8 @@
    "detail": "The kernel's shell bursts open",
    "value": 180,
    "source": "https://en.wikipedia.org/wiki/Popcorn",
-   "known": 1
+   "known": 1,
+   "fact": "A popcorn kernel swells to 20 to 50 times its size as steam builds up inside."
   },
   {
    "id": "temperature-32",
@@ -305,7 +317,8 @@
    "detail": "Wood-fired oven for a true Neapolitan pizza",
    "value": 485,
    "source": "https://en.wikipedia.org/wiki/Neapolitan_pizza",
-   "known": 1
+   "known": 1,
+   "fact": "UNESCO lists the art of making Neapolitan pizza as part of humanity's cultural heritage."
   },
   {
    "id": "temperature-38",
@@ -313,7 +326,8 @@
    "detail": "Metal of cans and foil",
    "value": 660,
    "source": "https://en.wikipedia.org/wiki/Aluminium",
-   "known": 1
+   "known": 1,
+   "fact": "Aluminium is only about one third as dense as steel."
   },
   {
    "id": "temperature-39",
@@ -329,7 +343,8 @@
    "detail": "Precious metal turns liquid",
    "value": 1064,
    "source": "https://en.wikipedia.org/wiki/Gold",
-   "known": 1
+   "known": 1,
+   "fact": "Gold resists most acids, but aqua regia, a mix of nitric and hydrochloric acid, dissolves it."
   },
   {
    "id": "temperature-41",
@@ -337,7 +352,8 @@
    "detail": "Basalt lava, like in Hawaii and Iceland",
    "value": 1200,
    "source": "https://en.wikipedia.org/wiki/Lava",
-   "known": 1
+   "known": 1,
+   "fact": "Lava is about as runny as ketchup, which is 10,000 to 100,000 times thicker than water."
   },
   {
    "id": "temperature-42",
@@ -345,7 +361,8 @@
    "detail": "Its hottest, faint blue part",
    "value": 1400,
    "source": "https://en.wikipedia.org/wiki/Candle",
-   "known": 1
+   "known": 1,
+   "fact": "Early beeswax candles were so expensive that only the elite and churches used them."
   },
   {
    "id": "temperature-43",
@@ -353,7 +370,8 @@
    "detail": "The main metal in steel",
    "value": 1538,
    "source": "https://en.wikipedia.org/wiki/Iron",
-   "known": 1
+   "known": 1,
+   "fact": "By mass, iron is the most common element on Earth, and it forms much of the planet's core."
   },
   {
    "id": "temperature-44",
@@ -409,7 +427,8 @@
    "detail": "The visible glowing layer",
    "value": 5500,
    "source": "https://en.wikipedia.org/wiki/Sun",
-   "known": 1
+   "known": 1,
+   "fact": "The Sun makes up about 99.86% of all the mass in the Solar System."
   },
   {
    "id": "temperature-51",
@@ -433,7 +452,8 @@
    "detail": "Air heated by the flash",
    "value": 30000,
    "source": "https://en.wikipedia.org/wiki/Lightning",
-   "known": 1
+   "known": 1,
+   "fact": "Thunder is the shock wave made when lightning suddenly heats the air around it."
   },
   {
    "id": "temperature-54",
@@ -465,7 +485,8 @@
    "detail": "Where hydrogen fuses into helium",
    "value": 15700000,
    "source": "https://en.wikipedia.org/wiki/Sun",
-   "known": 1
+   "known": 1,
+   "fact": "The Sun is about 109 times wider than Earth."
   },
   {
    "id": "temperature-58",

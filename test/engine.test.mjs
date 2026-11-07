@@ -296,3 +296,88 @@ test("the closest call is a right tile, never the free one", () => {
   assert.ok(c);
   assert.notEqual(c.id, g.line.find((e) => e.start).card.id);
 });
+
+test("a set order is dealt first, in that order, then the game carries on", () => {
+  const ids = price.cards.slice(0, 5).map((c) => c.id);
+  const g = E.createGame(price, { rand: E.rng(5), level: "hard", order: ids });
+  assert.equal(g.line[0].card.id, ids[0]);
+  const got = [];
+  for (let i = 0; i < 4; i++) { got.push(g.hand.id); E.place(g, trueSlot(g)); }
+  assert.deepEqual(got, ids.slice(1));
+  assert.ok(g.hand && !ids.includes(g.hand.id));
+  assert.deepEqual(g.dealt.slice(0, 5), ids);
+});
+
+test("replaying what a game dealt gives a friend the same tiles", () => {
+  const a = E.createGame(price, { rand: E.rng(21), level: "normal" });
+  for (let i = 0; i < 9 && !a.over; i++) E.place(a, trueSlot(a));
+  const b = E.createGame(price, { rand: E.rng(99), level: "normal", order: a.dealt });
+  assert.equal(b.line[0].card.id, a.dealt[0]);
+  const seen = [b.line[0].card.id];
+  for (let i = 0; i < a.dealt.length - 1; i++) { seen.push(b.hand.id); E.place(b, trueSlot(b)); }
+  assert.deepEqual(seen, a.dealt);
+});
+
+test("a missed tile comes back within a game or two, and never as the free first tile", () => {
+  const due = price.cards.find((c) => c.known === 1).id;
+  let back = 0, first = 0;
+  for (let seed = 1; seed <= 200; seed++) {
+    const g = E.createGame(price, { rand: E.rng(seed), level: "easy", due: [due] });
+    if (g.line[0].card.id === due) first++;
+    for (let i = 0; i < 10 && !g.over; i++) { if (g.hand.id === due) { back++; break; } E.place(g, trueSlot(g)); }
+  }
+  assert.equal(first, 0);
+  assert.ok(back > 180, "came back in " + back + " of 200 games");
+  // A tile the level doesn't deal stays away.
+  const obscure = price.cards.find((c) => c.known === 3).id;
+  const h = E.createGame(price, { rand: E.rng(3), level: "easy", due: [obscure] });
+  for (let i = 0; i < 12 && !h.over; i++) { assert.notEqual(h.hand.id, obscure); E.place(h, trueSlot(h)); }
+});
+
+test("the daily is not changed by any of this: the same seed deals the same tiles", () => {
+  const deal = (extra) => { const g = E.createGame(price, Object.assign({ rand: E.rng(77), length: 8, level: "normal" }, extra)); const out = [g.line[0].card.id]; while (!g.over) { out.push(g.hand.id); E.place(g, trueSlot(g)); } return out; };
+  assert.deepEqual(deal({}), deal({ avoid: [] }));
+  assert.equal(deal({}).length, 9);
+});
+
+test("a skip swaps the tile at no cost and leaves it out of a replay", () => {
+  const g = E.createGame(price, { rand: E.rng(8), level: "normal" });
+  for (let i = 0; i < 3; i++) E.place(g, trueSlot(g));
+  const old = g.hand.id, lives = g.lives, streak = g.streak, n = g.line.length;
+  assert.equal(E.skip(g), true);
+  assert.notEqual(g.hand.id, old);
+  assert.equal(g.lives, lives);
+  assert.equal(g.streak, streak);
+  assert.equal(g.line.length, n);
+  assert.ok(!g.dealt.includes(old));
+  assert.ok(g.dealt.includes(g.hand.id));
+  // Nothing left to swap for: the tile stays.
+  const small = E.createGame(price, { rand: E.rng(9), level: "hard", order: price.cards.map((c) => c.id) });
+  while (small.sorted.length - small.used.size > 0) small.used.add(small.sorted.find((c) => !small.used.has(c.id)).id);
+  const kept = small.hand.id;
+  assert.equal(E.skip(small), false);
+  assert.equal(small.hand.id, kept);
+});
+
+test("a hint is always true and rules out about half the spaces", () => {
+  for (let seed = 1; seed <= 120; seed++) {
+    const g = E.createGame(price, { rand: E.rng(seed), level: "hard" });
+    for (let i = 0; i < 12 && !g.over; i++) {
+      const hint = E.hint(g), truth = trueSlot(g), n = g.line.length;
+      assert.ok(hint.spaces.includes(truth), "the true space is never ruled out");
+      if (n >= 3) assert.ok(hint.spaces.length <= Math.ceil((n + 1) / 2) + 1, "spaces " + hint.spaces.length + " of " + (n + 1));
+      assert.equal(g.line[hint.index].card.value < g.hand.value, hint.above);
+      E.place(g, truth);
+    }
+  }
+});
+
+test("a game can start with fewer hearts, and never more than the level gives", () => {
+  assert.equal(E.createGame(price, { rand: E.rng(1), lives: 1 }).lives, 1);
+  assert.equal(E.createGame(price, { rand: E.rng(1), lives: 9 }).lives, 3);
+  assert.equal(E.createGame(price, { rand: E.rng(1) }).lives, 3);
+  const g = E.createGame(price, { rand: E.rng(2), lives: 1, length: 5 });
+  const wrong = g.line[0].card.value < g.hand.value ? 0 : 1;
+  assert.equal(E.place(g, wrong).over, true);
+  assert.equal(g.outcome, "lives");
+});

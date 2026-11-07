@@ -1,0 +1,598 @@
+{
+ "id": "books",
+ "name": "Books",
+ "group": "History and dates",
+ "property": "First published",
+ "top": "Newest",
+ "bottom": "Oldest",
+ "format": {
+  "kind": "year"
+ },
+ "cards": [
+  {
+   "id": "books-1",
+   "label": "Utopia",
+   "detail": "Thomas More's book about an imagined island society",
+   "value": 1516,
+   "source": "https://en.wikipedia.org/wiki/Utopia_(book)",
+   "known": 3,
+   "fact": "More made up the word 'utopia' from Greek, and it literally means 'nowhere'."
+  },
+  {
+   "id": "books-2",
+   "label": "The Prince",
+   "detail": "Machiavelli's handbook on how rulers keep power",
+   "value": 1532,
+   "source": "https://en.wikipedia.org/wiki/The_Prince",
+   "known": 2,
+   "fact": "It was written years earlier and only printed five years after Machiavelli died."
+  },
+  {
+   "id": "books-3",
+   "label": "Don Quixote",
+   "detail": "Spanish novel about a knight who reads too much",
+   "value": 1605,
+   "source": "https://en.wikipedia.org/wiki/Don_Quixote",
+   "known": 1,
+   "fact": "Most of the first 400 copies were lost in a shipwreck near Havana on their way to the New World."
+  },
+  {
+   "id": "books-4",
+   "label": "The Pilgrim's Progress",
+   "detail": "Bunyan's allegory of a man's journey to a heavenly city",
+   "value": 1678,
+   "source": "https://en.wikipedia.org/wiki/The_Pilgrim%27s_Progress",
+   "known": 3,
+   "fact": "Bunyan began writing it while in prison."
+  },
+  {
+   "id": "books-5",
+   "label": "Principia Mathematica",
+   "detail": "Newton's book on motion and gravity",
+   "value": 1687,
+   "source": "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica",
+   "known": 3,
+   "fact": "Halley paid for the printing himself because the Royal Society was out of money."
+  },
+  {
+   "id": "books-6",
+   "label": "Robinson Crusoe",
+   "detail": "Castaway novel by Daniel Defoe",
+   "value": 1719,
+   "source": "https://en.wikipedia.org/wiki/Robinson_Crusoe",
+   "known": 1,
+   "fact": "The first edition named Crusoe as the author, so many readers thought he was real."
+  },
+  {
+   "id": "books-7",
+   "label": "Gulliver's Travels",
+   "detail": "Swift's satire about giants and tiny people",
+   "value": 1726,
+   "source": "https://en.wikipedia.org/wiki/Gulliver%27s_Travels",
+   "known": 1,
+   "fact": "One poet said everyone read Gulliver's Travels, from the cabinet council to the nursery."
+  },
+  {
+   "id": "books-8",
+   "label": "Johnson's Dictionary",
+   "detail": "One man's big dictionary of English",
+   "value": 1755,
+   "source": "https://en.wikipedia.org/wiki/A_Dictionary_of_the_English_Language",
+   "known": 3,
+   "fact": "Johnson claimed he could finish it in three years but needed seven."
+  },
+  {
+   "id": "books-9",
+   "label": "The Wealth of Nations",
+   "detail": "Adam Smith's book on how markets work",
+   "value": 1776,
+   "source": "https://en.wikipedia.org/wiki/The_Wealth_of_Nations",
+   "known": 2,
+   "fact": "The famous 'invisible hand' phrase appears in it only once."
+  },
+  {
+   "id": "books-10",
+   "label": "Dream of the Red Chamber",
+   "detail": "Chinese novel about the fall of a great family",
+   "value": 1791,
+   "source": "https://en.wikipedia.org/wiki/Dream_of_the_Red_Chamber",
+   "known": 3,
+   "fact": "The family name Jia sounds like 'false' and the name Zhen sounds like 'real'."
+  },
+  {
+   "id": "books-11",
+   "label": "Grimms' Fairy Tales",
+   "detail": "German collection with Snow White and Hansel",
+   "value": 1812,
+   "source": "https://en.wikipedia.org/wiki/Grimms%27_Fairy_Tales",
+   "known": 2,
+   "fact": "In the first edition the cruel figure was the mother, later changed to a stepmother."
+  },
+  {
+   "id": "books-12",
+   "label": "Pride and Prejudice",
+   "detail": "Austen's story of the Bennet sisters",
+   "value": 1813,
+   "source": "https://en.wikipedia.org/wiki/Pride_and_Prejudice",
+   "known": 1,
+   "fact": "Jane Austen wrote Pride and Prejudice when she was only 20 or 21."
+  },
+  {
+   "id": "books-13",
+   "label": "Frankenstein",
+   "detail": "Mary Shelley's tale of a man-made creature",
+   "value": 1818,
+   "source": "https://en.wikipedia.org/wiki/Frankenstein",
+   "known": 1,
+   "fact": "It grew from a ghost-story challenge among friends near Lake Geneva."
+  },
+  {
+   "id": "books-14",
+   "label": "Jane Eyre",
+   "detail": "Brontë's novel of an orphan turned governess",
+   "value": 1847,
+   "source": "https://en.wikipedia.org/wiki/Jane_Eyre",
+   "known": 1,
+   "fact": "Charlotte Brontë first published Jane Eyre under the pen name Currer Bell."
+  },
+  {
+   "id": "books-15",
+   "label": "The Communist Manifesto",
+   "detail": "Short political pamphlet by Marx and Engels",
+   "value": 1848,
+   "source": "https://en.wikipedia.org/wiki/The_Communist_Manifesto",
+   "known": 1,
+   "fact": "The first edition was a pamphlet of just 23 pages."
+  },
+  {
+   "id": "books-16",
+   "label": "Moby-Dick",
+   "detail": "Melville's whale-hunting novel",
+   "value": 1851,
+   "source": "https://en.wikipedia.org/wiki/Moby-Dick",
+   "known": 1,
+   "fact": "It was out of print when Melville died, 40 years later."
+  },
+  {
+   "id": "books-17",
+   "label": "Uncle Tom's Cabin",
+   "detail": "Stowe's antislavery novel",
+   "value": 1852,
+   "source": "https://en.wikipedia.org/wiki/Uncle_Tom%27s_Cabin",
+   "known": 3,
+   "fact": "It sold 3,000 copies on its first day and 300,000 in its first year."
+  },
+  {
+   "id": "books-18",
+   "label": "Madame Bovary",
+   "detail": "Flaubert's French novel of a doctor's wife",
+   "value": 1857,
+   "source": "https://en.wikipedia.org/wiki/Madame_Bovary",
+   "known": 2,
+   "fact": "Eleanor Marx translated Madame Bovary into English in 1886."
+  },
+  {
+   "id": "books-19",
+   "label": "On the Origin of Species",
+   "detail": "Darwin's book on natural selection",
+   "value": 1859,
+   "source": "https://en.wikipedia.org/wiki/On_the_Origin_of_Species",
+   "known": 1,
+   "fact": "Booksellers snapped up the whole first printing of about 1,250 copies before it went on sale."
+  },
+  {
+   "id": "books-20",
+   "label": "Alice in Wonderland",
+   "detail": "Carroll's story of a girl who follows a rabbit",
+   "value": 1865,
+   "source": "https://en.wikipedia.org/wiki/Alice%27s_Adventures_in_Wonderland",
+   "known": 1,
+   "fact": "Alice in Wonderland has never been out of print and exists in 174 languages."
+  },
+  {
+   "id": "books-21",
+   "label": "Crime and Punishment",
+   "detail": "Dostoevsky's novel of a student and a murder",
+   "value": 1866,
+   "source": "https://en.wikipedia.org/wiki/Crime_and_Punishment",
+   "known": 2,
+   "fact": "It first came out in twelve monthly parts in a magazine."
+  },
+  {
+   "id": "books-22",
+   "label": "Little Women",
+   "detail": "Alcott's tale of four sisters",
+   "value": 1868,
+   "source": "https://en.wikipedia.org/wiki/Little_Women",
+   "known": 2,
+   "fact": "Alcott wrote the first part in about ten weeks."
+  },
+  {
+   "id": "books-23",
+   "label": "War and Peace",
+   "detail": "Tolstoy's huge Russian novel about the Napoleonic wars",
+   "value": 1869,
+   "source": "https://en.wikipedia.org/wiki/War_and_Peace",
+   "known": 2,
+   "fact": "About 160 real people are named or mentioned in it."
+  },
+  {
+   "id": "books-24",
+   "label": "20,000 Leagues Under the Sea",
+   "detail": "Verne's submarine adventure",
+   "value": 1870,
+   "source": "https://en.wikipedia.org/wiki/Twenty_Thousand_Leagues_Under_the_Seas",
+   "known": 2,
+   "fact": "The 20,000 leagues are the distance travelled, not the depth."
+  },
+  {
+   "id": "books-25",
+   "label": "Tom Sawyer",
+   "detail": "Twain's tale of a mischievous boy on the Mississippi",
+   "value": 1876,
+   "source": "https://en.wikipedia.org/wiki/The_Adventures_of_Tom_Sawyer",
+   "known": 2,
+   "fact": "Twain claimed it was one of the first novels written on a typewriter."
+  },
+  {
+   "id": "books-26",
+   "label": "Anna Karenina",
+   "detail": "Tolstoy's novel of love and a railway station",
+   "value": 1878,
+   "source": "https://en.wikipedia.org/wiki/Anna_Karenina",
+   "known": 2,
+   "fact": "By the time Tolstoy finished Anna Karenina, he had come to hate it."
+  },
+  {
+   "id": "books-27",
+   "label": "Heidi",
+   "detail": "Swiss girl who lives with her grandfather in the Alps",
+   "value": 1880,
+   "source": "https://en.wikipedia.org/wiki/Heidi",
+   "known": 3,
+   "fact": "A TV film of it once cut off the end of a live American football game."
+  },
+  {
+   "id": "books-28",
+   "label": "Treasure Island",
+   "detail": "Stevenson's pirate adventure with a map",
+   "value": 1883,
+   "source": "https://en.wikipedia.org/wiki/Treasure_Island",
+   "known": 1,
+   "fact": "It began as a rainy-day game of a treasure map for his stepson."
+  },
+  {
+   "id": "books-29",
+   "label": "The Jungle Book",
+   "detail": "Kipling's stories of Mowgli and the animals",
+   "value": 1894,
+   "source": "https://en.wikipedia.org/wiki/The_Jungle_Book",
+   "known": 1,
+   "fact": "Kipling was born in Bombay and lived in India for his first six years."
+  },
+  {
+   "id": "books-30",
+   "label": "Dracula",
+   "detail": "Stoker's vampire novel",
+   "value": 1897,
+   "source": "https://en.wikipedia.org/wiki/Dracula",
+   "known": 1,
+   "fact": "Stoker picked the name Dracula because he thought it meant devil in Romanian."
+  },
+  {
+   "id": "books-31",
+   "label": "The Wizard of Oz",
+   "detail": "Dorothy, Toto and a yellow brick road",
+   "value": 1900,
+   "source": "https://en.wikipedia.org/wiki/The_Wonderful_Wizard_of_Oz",
+   "known": 1,
+   "fact": "In the book her magic shoes are silver, not ruby."
+  },
+  {
+   "id": "books-32",
+   "label": "The Call of the Wild",
+   "detail": "Jack London's story of a sled dog",
+   "value": 1903,
+   "source": "https://en.wikipedia.org/wiki/The_Call_of_the_Wild",
+   "known": 3,
+   "fact": "Buck in The Call of the Wild is a 140-pound mix of St. Bernard and Scotch Shepherd."
+  },
+  {
+   "id": "books-33",
+   "label": "Anne of Green Gables",
+   "detail": "Canadian orphan girl with red hair",
+   "value": 1908,
+   "source": "https://en.wikipedia.org/wiki/Anne_of_Green_Gables",
+   "known": 3,
+   "fact": "It is a school favourite in Japan, where it has been taught since 1952."
+  },
+  {
+   "id": "books-34",
+   "label": "The Metamorphosis",
+   "detail": "Kafka's tale of a man who wakes as an insect",
+   "value": 1915,
+   "source": "https://en.wikipedia.org/wiki/The_Metamorphosis",
+   "known": 2,
+   "fact": "Kafka insisted the insect must never be drawn on the cover."
+  },
+  {
+   "id": "books-35",
+   "label": "Ulysses",
+   "detail": "Joyce's novel set on a single day in Dublin",
+   "value": 1922,
+   "source": "https://en.wikipedia.org/wiki/Ulysses_(novel)",
+   "known": 2,
+   "fact": "Its single day, 16 June, is now celebrated by fans as Bloomsday."
+  },
+  {
+   "id": "books-36",
+   "label": "The Prophet",
+   "detail": "Kahlil Gibran's poetic essays on life",
+   "value": 1923,
+   "source": "https://en.wikipedia.org/wiki/The_Prophet_(book)",
+   "known": 2,
+   "fact": "Its first printing was 2,000 copies and only about 1,159 sold in the first year."
+  },
+  {
+   "id": "books-37",
+   "label": "The Great Gatsby",
+   "detail": "Fitzgerald's novel of parties on Long Island",
+   "value": 1925,
+   "source": "https://en.wikipedia.org/wiki/The_Great_Gatsby",
+   "known": 1,
+   "fact": "Fitzgerald once considered the title 'Trimalchio in West Egg'."
+  },
+  {
+   "id": "books-38",
+   "label": "Winnie-the-Pooh",
+   "detail": "Milne's honey-loving bear",
+   "value": 1926,
+   "source": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
+   "known": 1,
+   "fact": "'Winnie' came from a real bear at London Zoo named after Winnipeg."
+  },
+  {
+   "id": "books-39",
+   "label": "Godan",
+   "detail": "Premchand's Hindi novel of a poor farmer",
+   "value": 1936,
+   "source": "https://en.wikipedia.org/wiki/Godaan",
+   "known": 3,
+   "fact": "It was the last novel Premchand completed."
+  },
+  {
+   "id": "books-40",
+   "label": "The Hobbit",
+   "detail": "Tolkien's tale of Bilbo and a dragon",
+   "value": 1937,
+   "source": "https://en.wikipedia.org/wiki/The_Hobbit",
+   "known": 1,
+   "fact": "He wrote the first line on a blank page while marking exam papers."
+  },
+  {
+   "id": "books-41",
+   "label": "The Little Prince",
+   "detail": "Saint-Exupéry's tale of a boy from a tiny planet",
+   "value": 1943,
+   "source": "https://en.wikipedia.org/wiki/The_Little_Prince",
+   "known": 1,
+   "fact": "It has even been translated into Latin."
+  },
+  {
+   "id": "books-42",
+   "label": "Pippi Longstocking",
+   "detail": "Strong red-haired girl from Sweden",
+   "value": 1945,
+   "source": "https://en.wikipedia.org/wiki/Pippi_Longstocking",
+   "known": 2,
+   "fact": "The stories began as bedtime tales for Lindgren's sick daughter, who named Pippi."
+  },
+  {
+   "id": "books-43",
+   "label": "Nineteen Eighty-Four",
+   "detail": "Orwell's novel of Big Brother",
+   "value": 1949,
+   "source": "https://en.wikipedia.org/wiki/Nineteen_Eighty-Four",
+   "known": 1,
+   "fact": "Orwell's working title was 'The Last Man in Europe'."
+  },
+  {
+   "id": "books-44",
+   "label": "Lion, Witch and the Wardrobe",
+   "detail": "First Narnia story",
+   "value": 1950,
+   "source": "https://en.wikipedia.org/wiki/The_Lion,_the_Witch_and_the_Wardrobe",
+   "known": 1,
+   "fact": "C. S. Lewis dedicated it to his goddaughter Lucy Barfield."
+  },
+  {
+   "id": "books-45",
+   "label": "The Catcher in the Rye",
+   "detail": "Salinger's novel of a restless teenager",
+   "value": 1951,
+   "source": "https://en.wikipedia.org/wiki/The_Catcher_in_the_Rye",
+   "known": 1,
+   "fact": "The Catcher in the Rye still sells about one million copies every year."
+  },
+  {
+   "id": "books-46",
+   "label": "Charlotte's Web",
+   "detail": "Spider saves a pig",
+   "value": 1952,
+   "source": "https://en.wikipedia.org/wiki/Charlotte%27s_Web",
+   "known": 1,
+   "fact": "It was named the best-selling children's paperback of all time."
+  },
+  {
+   "id": "books-47",
+   "label": "Lord of the Flies",
+   "detail": "Golding's story of boys stranded on an island",
+   "value": 1954,
+   "source": "https://en.wikipedia.org/wiki/Lord_of_the_Flies",
+   "known": 2,
+   "fact": "Golding wrote Lord of the Flies because he found The Coral Island unrealistic."
+  },
+  {
+   "id": "books-48",
+   "label": "The Cat in the Hat",
+   "detail": "Dr. Seuss's rhyme about a very naughty visitor",
+   "value": 1957,
+   "source": "https://en.wikipedia.org/wiki/The_Cat_in_the_Hat",
+   "known": 1,
+   "fact": "The whole book uses just 236 different words."
+  },
+  {
+   "id": "books-49",
+   "label": "Things Fall Apart",
+   "detail": "Achebe's novel of a Nigerian village",
+   "value": 1958,
+   "source": "https://en.wikipedia.org/wiki/Things_Fall_Apart",
+   "known": 2,
+   "fact": "Its first hardback run was only about 2,000 copies, but it is now in over fifty languages."
+  },
+  {
+   "id": "books-50",
+   "label": "To Kill a Mockingbird",
+   "detail": "Harper Lee's novel of a lawyer in a small town",
+   "value": 1960,
+   "source": "https://en.wikipedia.org/wiki/To_Kill_a_Mockingbird",
+   "known": 1,
+   "fact": "It won the Pulitzer Prize the year after it came out."
+  },
+  {
+   "id": "books-51",
+   "label": "Silent Spring",
+   "detail": "Rachel Carson's warning about pesticides",
+   "value": 1962,
+   "source": "https://en.wikipedia.org/wiki/Silent_Spring",
+   "known": 3,
+   "fact": "Silent Spring helped lead to the creation of the US Environmental Protection Agency."
+  },
+  {
+   "id": "books-52",
+   "label": "One Hundred Years of Solitude",
+   "detail": "García Márquez's tale of the Buendía family",
+   "value": 1967,
+   "source": "https://en.wikipedia.org/wiki/One_Hundred_Years_of_Solitude",
+   "known": 2,
+   "fact": "It has sold more than 50 million copies."
+  },
+  {
+   "id": "books-53",
+   "label": "The Very Hungry Caterpillar",
+   "detail": "Picture book with holes in the pages",
+   "value": 1969,
+   "source": "https://en.wikipedia.org/wiki/The_Very_Hungry_Caterpillar",
+   "known": 1,
+   "fact": "Carle made the holes with a hole punch from his studio."
+  },
+  {
+   "id": "books-54",
+   "label": "Hitchhiker's Guide to the Galaxy",
+   "detail": "Adams's comic space adventure with a towel",
+   "value": 1979,
+   "source": "https://en.wikipedia.org/wiki/The_Hitchhiker%27s_Guide_to_the_Galaxy_(novel)",
+   "known": 2,
+   "fact": "It started as a radio comedy before it became a novel."
+  },
+  {
+   "id": "books-55",
+   "label": "Midnight's Children",
+   "detail": "Rushdie's novel about children born at India's independence",
+   "value": 1981,
+   "source": "https://en.wikipedia.org/wiki/Midnight%27s_Children",
+   "known": 3,
+   "fact": "Midnight's Children won the Booker Prize, then two special Booker awards in 1993 and 2008."
+  },
+  {
+   "id": "books-56",
+   "label": "Love in the Time of Cholera",
+   "detail": "García Márquez's long, patient love story",
+   "value": 1985,
+   "source": "https://en.wikipedia.org/wiki/Love_in_the_Time_of_Cholera",
+   "known": 3,
+   "fact": "The author persuaded Shakira to write two songs for its film."
+  },
+  {
+   "id": "books-57",
+   "label": "The Alchemist",
+   "detail": "Coelho's fable of a shepherd seeking treasure",
+   "value": 1988,
+   "source": "https://en.wikipedia.org/wiki/The_Alchemist_(novel)",
+   "known": 2,
+   "fact": "It has been translated into more than 65 languages."
+  },
+  {
+   "id": "books-58",
+   "label": "Sophie's World",
+   "detail": "Norwegian novel that teaches the history of philosophy",
+   "value": 1991,
+   "source": "https://en.wikipedia.org/wiki/Sophie%27s_World",
+   "known": 3,
+   "fact": "The Chinese edition cut a long run of passages about Marx."
+  },
+  {
+   "id": "books-59",
+   "label": "Harry Potter, the first book",
+   "detail": "First book about a young wizard",
+   "value": 1997,
+   "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone",
+   "known": 1,
+   "fact": "In the United States, the first Harry Potter book was published as Sorcerer's Stone."
+  },
+  {
+   "id": "books-60",
+   "label": "The Gruffalo",
+   "detail": "Rhyming picture book about a mouse and a monster",
+   "value": 1999,
+   "source": "https://en.wikipedia.org/wiki/The_Gruffalo",
+   "known": 3,
+   "fact": "The monster was first planned as a tiger, but the author could not find rhymes for 'tiger'."
+  },
+  {
+   "id": "books-61",
+   "label": "Life of Pi",
+   "detail": "Boy shares a lifeboat with a tiger",
+   "value": 2001,
+   "source": "https://en.wikipedia.org/wiki/Life_of_Pi",
+   "known": 2,
+   "fact": "Pi is named after a swimming pool in Paris."
+  },
+  {
+   "id": "books-62",
+   "label": "The Da Vinci Code",
+   "detail": "Dan Brown's thriller about a hidden church secret",
+   "value": 2003,
+   "source": "https://en.wikipedia.org/wiki/The_Da_Vinci_Code",
+   "known": 1,
+   "fact": "It reportedly sold 80 million copies by 2009."
+  },
+  {
+   "id": "books-63",
+   "label": "Diary of a Wimpy Kid",
+   "detail": "Illustrated diary of a middle-schooler",
+   "value": 2007,
+   "source": "https://en.wikipedia.org/wiki/Diary_of_a_Wimpy_Kid_(book)",
+   "known": 2,
+   "fact": "It was read online 20 million times before it was printed."
+  },
+  {
+   "id": "books-64",
+   "label": "The Hunger Games",
+   "detail": "Teen fight to survive on live television",
+   "value": 2008,
+   "source": "https://en.wikipedia.org/wiki/The_Hunger_Games_(novel)",
+   "known": 1,
+   "fact": "Collins says she had not heard of the similar novel Battle Royale until her book was done."
+  },
+  {
+   "id": "books-65",
+   "label": "Sapiens",
+   "detail": "Short history of humankind by Yuval Noah Harari",
+   "value": 2011,
+   "source": "https://en.wikipedia.org/wiki/Sapiens:_A_Brief_History_of_Humankind",
+   "known": 2,
+   "fact": "A self-published English version, 'From Animals Into Gods', came out before the main one."
+  }
+ ]
+}

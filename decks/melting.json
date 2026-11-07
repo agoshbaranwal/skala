@@ -1,0 +1,611 @@
+{
+ "id": "melting",
+ "name": "Melting point",
+ "group": "Nature and science",
+ "property": "Melts at",
+ "top": "Highest",
+ "bottom": "Lowest",
+ "format": {
+  "suffix": " °C",
+  "sig": 4,
+  "compactFrom": null
+ },
+ "cards": [
+  {
+   "id": "melting-1",
+   "label": "Tungsten",
+   "detail": "Metal used for old light-bulb filaments",
+   "value": 3422,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "fact": "It has the highest melting point of any metal.",
+   "factSource": "https://en.wikipedia.org/wiki/Tungsten"
+  },
+  {
+   "id": "melting-2",
+   "label": "Rhenium",
+   "detail": "Rare silvery metal used in jet engines",
+   "value": 3186,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "It was the last stable element to be discovered, in 1925.",
+   "factSource": "https://en.wikipedia.org/wiki/Rhenium"
+  },
+  {
+   "id": "melting-3",
+   "label": "Osmium",
+   "detail": "Dense bluish-white metal",
+   "value": 3033,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "It is the densest naturally occurring element.",
+   "factSource": "https://en.wikipedia.org/wiki/Osmium"
+  },
+  {
+   "id": "melting-4",
+   "label": "Tantalum",
+   "detail": "Metal used in phone and laptop parts",
+   "value": 3017,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3
+  },
+  {
+   "id": "melting-5",
+   "label": "Molybdenum",
+   "detail": "Metal added to steel to strengthen it",
+   "value": 2623,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "Most of it goes into steel alloys to make them stronger.",
+   "factSource": "https://en.wikipedia.org/wiki/Molybdenum"
+  },
+  {
+   "id": "melting-6",
+   "label": "Niobium",
+   "detail": "Metal used in MRI scanner magnets",
+   "value": 2477,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "It is used in the superconducting magnets of MRI scanners.",
+   "factSource": "https://en.wikipedia.org/wiki/Niobium"
+  },
+  {
+   "id": "melting-7",
+   "label": "Iridium",
+   "detail": "One of the densest metals, used on spark plug tips",
+   "value": 2446,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "Spark plugs often have an iridium tip because it lasts so long.",
+   "factSource": "https://en.wikipedia.org/wiki/Iridium"
+  },
+  {
+   "id": "melting-8",
+   "label": "Boron",
+   "detail": "Hard element found in borax",
+   "value": 2076,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "It is added to glass to make it resist heat.",
+   "factSource": "https://en.wikipedia.org/wiki/Boron"
+  },
+  {
+   "id": "melting-9",
+   "label": "Chromium",
+   "detail": "Shiny metal that makes steel stainless",
+   "value": 1907,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 2,
+   "fact": "Adding it is what makes stainless steel resist rust.",
+   "factSource": "https://en.wikipedia.org/wiki/Chromium"
+  },
+  {
+   "id": "melting-10",
+   "label": "Zirconium",
+   "detail": "Metal whose oxide is used to imitate diamond",
+   "value": 1855,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "Cubic zirconia, a diamond lookalike, is made from its oxide.",
+   "factSource": "https://en.wikipedia.org/wiki/Zirconium"
+  },
+  {
+   "id": "melting-11",
+   "label": "Platinum",
+   "detail": "Precious metal used in jewellery and car exhausts",
+   "value": 1768.3,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "fact": "It is much rarer than gold.",
+   "factSource": "https://en.wikipedia.org/wiki/Platinum"
+  },
+  {
+   "id": "melting-12",
+   "label": "Silica",
+   "detail": "Pure sand, the main ingredient of glass",
+   "value": 1713,
+   "source": "https://en.wikipedia.org/wiki/Silicon_dioxide",
+   "known": 3,
+   "fact": "It is the main ingredient of sand, quartz and glass.",
+   "factSource": "https://en.wikipedia.org/wiki/Silicon_dioxide"
+  },
+  {
+   "id": "melting-13",
+   "label": "Titanium",
+   "detail": "Light, strong metal used in aircraft and implants",
+   "value": 1668,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "fact": "It is as strong as steel but much lighter.",
+   "factSource": "https://en.wikipedia.org/wiki/Titanium"
+  },
+  {
+   "id": "melting-14",
+   "label": "Iron",
+   "detail": "The metal behind steel",
+   "value": 1538,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "fact": "Earth's core is mostly iron.",
+   "factSource": "https://en.wikipedia.org/wiki/Iron"
+  },
+  {
+   "id": "melting-15",
+   "label": "Cobalt",
+   "detail": "Metal that gives glass and pottery a deep blue",
+   "value": 1495,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 2,
+   "fact": "Its compounds give a deep blue colour to glass and ceramics.",
+   "factSource": "https://en.wikipedia.org/wiki/Cobalt"
+  },
+  {
+   "id": "melting-16",
+   "label": "Nickel",
+   "detail": "Metal in many coins and stainless steel",
+   "value": 1455,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "fact": "The US five-cent coin is called a nickel and is 25% nickel.",
+   "factSource": "https://en.wikipedia.org/wiki/Nickel"
+  },
+  {
+   "id": "melting-17",
+   "label": "Silicon",
+   "detail": "The element computer chips are made from",
+   "value": 1414,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "fact": "Computer chips are made from very pure silicon.",
+   "factSource": "https://en.wikipedia.org/wiki/Silicon"
+  },
+  {
+   "id": "melting-18",
+   "label": "Manganese",
+   "detail": "Metal used in steel and in many batteries",
+   "value": 1246,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "Most of it is used to make steel.",
+   "factSource": "https://en.wikipedia.org/wiki/Manganese"
+  },
+  {
+   "id": "melting-19",
+   "label": "Uranium",
+   "detail": "Heavy metal used as nuclear fuel",
+   "value": 1132.2,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 2,
+   "fact": "It is the fuel for most nuclear power stations.",
+   "factSource": "https://en.wikipedia.org/wiki/Uranium"
+  },
+  {
+   "id": "melting-20",
+   "label": "Copper",
+   "detail": "Reddish metal used for wires and pipes",
+   "value": 1084.62,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "fact": "It conducts electricity so well that it is the standard metal for wiring.",
+   "factSource": "https://en.wikipedia.org/wiki/Copper"
+  },
+  {
+   "id": "melting-21",
+   "label": "Gold",
+   "detail": "Precious yellow metal",
+   "value": 1064.18,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "fact": "It does not tarnish, so ancient gold objects still shine.",
+   "factSource": "https://en.wikipedia.org/wiki/Gold"
+  },
+  {
+   "id": "melting-22",
+   "label": "Silver",
+   "detail": "Shiny white precious metal",
+   "value": 961.78,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "fact": "It is the best electrical conductor of all the metals.",
+   "factSource": "https://en.wikipedia.org/wiki/Silver"
+  },
+  {
+   "id": "melting-23",
+   "label": "Germanium",
+   "detail": "Metal-like element used in early transistors",
+   "value": 938.25,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "It was used in early transistors and is still used in fibre optics.",
+   "factSource": "https://en.wikipedia.org/wiki/Germanium"
+  },
+  {
+   "id": "melting-24",
+   "label": "Calcium",
+   "detail": "Metal that bones and teeth are built from",
+   "value": 842,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 2
+  },
+  {
+   "id": "melting-25",
+   "label": "Table salt",
+   "detail": "Sodium chloride, the seasoning",
+   "value": 800.7,
+   "source": "https://en.wikipedia.org/wiki/Sodium_chloride",
+   "known": 1,
+   "fact": "About 250 million tonnes of salt are produced a year, much of it for chemicals and de-icing."
+  },
+  {
+   "id": "melting-26",
+   "label": "Strontium",
+   "detail": "Soft metal that gives fireworks a red colour",
+   "value": 777,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "It gives fireworks a bright red colour.",
+   "factSource": "https://en.wikipedia.org/wiki/Strontium"
+  },
+  {
+   "id": "melting-27",
+   "label": "Barium",
+   "detail": "Soft metal, its salts are used in X-ray scans",
+   "value": 727,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "A barium mixture is swallowed to make the gut show up on X-rays.",
+   "factSource": "https://en.wikipedia.org/wiki/Barium"
+  },
+  {
+   "id": "melting-28",
+   "label": "Magnesium",
+   "detail": "Light metal that burns with a dazzling white flame",
+   "value": 650,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1
+  },
+  {
+   "id": "melting-29",
+   "label": "Plutonium",
+   "detail": "Man-made fuel and weapons metal",
+   "value": 639.4,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 2,
+   "fact": "It was first produced in a laboratory in 1940.",
+   "factSource": "https://en.wikipedia.org/wiki/Plutonium"
+  },
+  {
+   "id": "melting-30",
+   "label": "Antimony",
+   "detail": "Brittle silvery element",
+   "value": 630.63,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3
+  },
+  {
+   "id": "melting-31",
+   "label": "Zinc",
+   "detail": "Metal used to coat steel against rust",
+   "value": 419.53,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "fact": "Coating steel with it, called galvanising, protects against rust.",
+   "factSource": "https://en.wikipedia.org/wiki/Zinc"
+  },
+  {
+   "id": "melting-32",
+   "label": "Lead",
+   "detail": "Soft, heavy grey metal",
+   "value": 327.46,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "fact": "The word plumbing comes from plumbum, the Latin name for lead.",
+   "factSource": "https://en.wikipedia.org/wiki/Lead"
+  },
+  {
+   "id": "melting-33",
+   "label": "Cadmium",
+   "detail": "Soft metal used in some rechargeable batteries",
+   "value": 321.07,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3
+  },
+  {
+   "id": "melting-34",
+   "label": "Bismuth",
+   "detail": "Pinkish metal that grows rainbow stepped crystals",
+   "value": 271.5,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3
+  },
+  {
+   "id": "melting-35",
+   "label": "Tin",
+   "detail": "Metal used for coating cans and making bronze",
+   "value": 231.93,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "fact": "Tin mixed with copper makes bronze.",
+   "factSource": "https://en.wikipedia.org/wiki/Tin"
+  },
+  {
+   "id": "melting-36",
+   "label": "Lead-free solder",
+   "detail": "Modern electronics solder: tin, silver and copper",
+   "value": 217,
+   "source": "https://en.wikipedia.org/wiki/Solder",
+   "known": 3,
+   "fact": "Most lead-free solders melt 50 to 200 degrees hotter than tin-lead ones.",
+   "factSource": "https://en.wikipedia.org/wiki/Solder"
+  },
+  {
+   "id": "melting-37",
+   "label": "Tin-lead solder",
+   "detail": "Old-style electronics solder in the classic mix",
+   "value": 183,
+   "source": "https://en.wikipedia.org/wiki/Solder",
+   "known": 2,
+   "fact": "This mix melts lower than any other tin-lead blend.",
+   "factSource": "https://en.wikipedia.org/wiki/Solder"
+  },
+  {
+   "id": "melting-38",
+   "label": "Lithium",
+   "detail": "The lightest metal, used in rechargeable batteries",
+   "value": 180.5,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 2,
+   "fact": "It is the lightest metal and powers rechargeable batteries.",
+   "factSource": "https://en.wikipedia.org/wiki/Lithium"
+  },
+  {
+   "id": "melting-39",
+   "label": "Indium",
+   "detail": "Soft metal used in touchscreens",
+   "value": 156.6,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "Touchscreens use a thin coating made from indium tin oxide.",
+   "factSource": "https://en.wikipedia.org/wiki/Indium"
+  },
+  {
+   "id": "melting-40",
+   "label": "Sulfur",
+   "detail": "Yellow element found near volcanoes",
+   "value": 115.21,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "fact": "Ancient people burned it as brimstone.",
+   "factSource": "https://en.wikipedia.org/wiki/Sulfur"
+  },
+  {
+   "id": "melting-41",
+   "label": "Iodine",
+   "detail": "Dark element used to disinfect wounds",
+   "value": 113.7,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 2
+  },
+  {
+   "id": "melting-42",
+   "label": "Sodium",
+   "detail": "Soft metal found in salt",
+   "value": 97.794,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1
+  },
+  {
+   "id": "melting-43",
+   "label": "Beeswax",
+   "detail": "Wax that bees build honeycomb from",
+   "value": 63,
+   "source": "https://en.wikipedia.org/wiki/Beeswax",
+   "known": 2,
+   "fact": "Bees make it to build the honeycomb.",
+   "factSource": "https://en.wikipedia.org/wiki/Beeswax"
+  },
+  {
+   "id": "melting-44",
+   "label": "Potassium",
+   "detail": "Soft metal found in bananas",
+   "value": 63.5,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 2,
+   "fact": "It reacts with water so strongly that the hydrogen can catch fire.",
+   "factSource": "https://en.wikipedia.org/wiki/Potassium"
+  },
+  {
+   "id": "melting-45",
+   "label": "Phosphorus",
+   "detail": "Waxy white form of the glow-in-the-dark element",
+   "value": 44.15,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "Its name means light-bringer, because white phosphorus glows.",
+   "factSource": "https://en.wikipedia.org/wiki/Phosphorus"
+  },
+  {
+   "id": "melting-46",
+   "label": "Rubidium",
+   "detail": "Soft silvery metal",
+   "value": 39.3,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "It reacts with water, igniting the hydrogen it releases.",
+   "factSource": "https://en.wikipedia.org/wiki/Rubidium"
+  },
+  {
+   "id": "melting-47",
+   "label": "Cocoa butter",
+   "detail": "The fat in chocolate",
+   "value": 34.1,
+   "source": "https://en.wikipedia.org/wiki/Cocoa_butter",
+   "known": 2,
+   "fact": "It melts just below body heat, so chocolate melts in the mouth.",
+   "factSource": "https://en.wikipedia.org/wiki/Cocoa_butter"
+  },
+  {
+   "id": "melting-48",
+   "label": "Gallium",
+   "detail": "Silvery metal that melts in your hand",
+   "value": 29.7646,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "It melts in your hand because its melting point is below body heat.",
+   "factSource": "https://en.wikipedia.org/wiki/Gallium"
+  },
+  {
+   "id": "melting-49",
+   "label": "Caesium",
+   "detail": "Soft golden metal, used in atomic clocks",
+   "value": 28.5,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "Atomic clocks based on it define the length of the second.",
+   "factSource": "https://en.wikipedia.org/wiki/Caesium"
+  },
+  {
+   "id": "melting-50",
+   "label": "Coconut oil",
+   "detail": "Cooking oil from coconuts, solid in a cool kitchen",
+   "value": 25,
+   "source": "https://en.wikipedia.org/wiki/Coconut_oil",
+   "known": 2,
+   "fact": "It is a white solid when cool and turns into a clear liquid when warm.",
+   "factSource": "https://en.wikipedia.org/wiki/Coconut_oil"
+  },
+  {
+   "id": "melting-51",
+   "label": "Ice",
+   "detail": "Frozen water",
+   "value": 0,
+   "source": "https://en.wikipedia.org/wiki/Ice",
+   "known": 1,
+   "fact": "Ice comes in at least nineteen different forms, depending on temperature and pressure."
+  },
+  {
+   "id": "melting-52",
+   "label": "Bromine",
+   "detail": "Reddish-brown liquid element",
+   "value": -7.3,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "It is one of only two elements that are liquid at room temperature.",
+   "factSource": "https://en.wikipedia.org/wiki/Bromine"
+  },
+  {
+   "id": "melting-53",
+   "label": "Mercury",
+   "detail": "Silvery liquid metal once used in thermometers",
+   "value": -38.83,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "fact": "It is the only metal that is liquid at room temperature.",
+   "factSource": "https://en.wikipedia.org/wiki/Mercury_(element)"
+  },
+  {
+   "id": "melting-54",
+   "label": "Chlorine",
+   "detail": "Greenish gas used to disinfect water",
+   "value": -101.5,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 2,
+   "fact": "It is added to swimming pools and drinking water to kill germs.",
+   "factSource": "https://en.wikipedia.org/wiki/Chlorine"
+  },
+  {
+   "id": "melting-55",
+   "label": "Xenon",
+   "detail": "Rare gas used in bright car headlamps",
+   "value": -111.75,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3
+  },
+  {
+   "id": "melting-56",
+   "label": "Krypton",
+   "detail": "Rare gas, name meaning the hidden one",
+   "value": -157.37,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3
+  },
+  {
+   "id": "melting-57",
+   "label": "Argon",
+   "detail": "Gas that fills many light bulbs",
+   "value": -189.34,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 2
+  },
+  {
+   "id": "melting-58",
+   "label": "Nitrogen",
+   "detail": "The main gas in air",
+   "value": -210,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "fact": "It makes up about 78% of Earth's air.",
+   "factSource": "https://en.wikipedia.org/wiki/Nitrogen"
+  },
+  {
+   "id": "melting-59",
+   "label": "Oxygen",
+   "detail": "The gas we breathe",
+   "value": -218.79,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "fact": "When liquid, oxygen has a pale blue colour.",
+   "factSource": "https://en.wikipedia.org/wiki/Oxygen"
+  },
+  {
+   "id": "melting-60",
+   "label": "Fluorine",
+   "detail": "Pale yellow gas, the root of fluoride",
+   "value": -219.67,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "Fluoride, from this element, is added to toothpaste.",
+   "factSource": "https://en.wikipedia.org/wiki/Fluorine"
+  },
+  {
+   "id": "melting-61",
+   "label": "Neon",
+   "detail": "Gas that glows orange-red in signs",
+   "value": -248.59,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 3,
+   "fact": "It glows reddish-orange when electricity passes through it.",
+   "factSource": "https://en.wikipedia.org/wiki/Neon"
+  },
+  {
+   "id": "melting-62",
+   "label": "Hydrogen",
+   "detail": "The lightest element",
+   "value": -259.16,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "fact": "It is the most abundant element in the universe.",
+   "factSource": "https://en.wikipedia.org/wiki/Hydrogen"
+  }
+ ]
+}

@@ -95,3 +95,47 @@ Tiramisu, pizza, beef stock and mapo tofu are added up from listed times.
 **Duration.** Rubik's Cube and 50 m freestyle are 2026 records and may change.
 Lightning, camera flash, yawn and heartbeat are typical values. Test cricket is the
 scheduled maximum.
+
+## The decks added on 7 November 2026
+
+Numbers were checked by `scripts/verify-cards.py` against each card's page where the page could be read.
+Sugar's pages only draw in a browser, so its numbers come from USDA's downloadable data; they could not be
+checked that way. A year on a page doesn't prove it's the right year, so year decks are the weakest check.
+
+**Inventions.** Dynamite (1867) is the patent; invented 1866. Microwave oven (1945) is the patent filing; first
+sold 1947. Zip fastener (1913) is Sundback's design. Clay movable type is "around 1040".
+
+**Landmarks.** Parthenon (438 BC; decoration until 432). Taj Mahal (1653, the whole complex; the tomb 1648).
+Hoover Dam (1936; dedicated 1935). Maracanã (1950, opening match; fully finished 1965). Petronas Towers is the
+completion year, Burj Al Arab the opening year. Great Pyramid and Angkor Wat left out: their dates are too wide.
+
+**Books.** First publication in the original language. Crime and Punishment and Anna Karenina first ran in
+magazines. Don Quixote is Part One. Sapiens is the Hebrew edition.
+
+**Famous birthdays.** Beethoven and Shakespeare: only the baptism is on record. García Márquez and Kahlo gave
+other years themselves; these are the record's.
+
+**Films and Video games.** First release anywhere, which may be a festival or Japan. Minecraft (2009) is the
+first public alpha; full release 2011. Tetris left out: its pages disagree.
+
+**Hit songs.** First release. Bésame Mucho (1940) is the first recording; written 1932. Hound Dog and Tennessee
+Waltz: the page's own short description gives a year earlier than its infobox.
+
+**Animal weight and Pregnancy length.** AnAge's figures, one number for a species that varies a lot. Skipped where
+AnAge looked off against common knowledge. Honey bee and monarch butterfly come from other pages.
+
+**Rivers.** Nile, Amazon, Yangtze and others are disputed; Wikipedia's list figures are used. Mississippi-Missouri
+and Murray-Darling are combined systems. Euphrates, Tigris and Yukon left out as too disputed.
+
+**Size in space.** Mostly diameters worked out by doubling a published radius. Stars use solar radii × 2 × 695,700 km.
+Betelgeuse and other huge stars left out: their sizes vary too much. Spacecraft are widths, not lengths.
+
+**Melting point.** Beeswax is the middle of a 62 to 64 °C range. Silica is the amorphous form. Cocoa butter varies.
+
+**Caffeine.** The weakest deck for sourcing: many cards come from Caffeine Informer, a crowd database, and serving
+sizes vary by country. Espresso and drip coffee are disputed.
+
+**Water to make it.** Mostly Hoekstra 2010. Per kilogram, per item or per litre as published, and the card says which,
+so the path mixes bases on purpose. Rice and Cotton T-shirt come from a PDF the checker can't read.
+
+**Sugar.** USDA's 2018 data, so branded products are as of then. Fruit uses USDA's generic portions.

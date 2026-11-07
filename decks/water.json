@@ -1,0 +1,537 @@
+{
+ "id": "water",
+ "name": "Water to make it",
+ "group": "Food and time",
+ "property": "Water used",
+ "top": "Most water",
+ "bottom": "Least water",
+ "format": {
+  "suffix": " L",
+  "sig": 3,
+  "compactFrom": 1000000
+ },
+ "cards": [
+  {
+   "id": "water-1",
+   "label": "Beef",
+   "detail": "Per kilogram, from farm to shop",
+   "value": 15415,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "Most of it is the water used to grow the feed the animal eats."
+  },
+  {
+   "id": "water-2",
+   "label": "Chicken meat",
+   "detail": "Per kilogram, from farm to shop",
+   "value": 4325,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "That is under a third of what a kilo of beef takes (15,415)."
+  },
+  {
+   "id": "water-3",
+   "label": "Pork",
+   "detail": "Per kilogram, from farm to shop",
+   "value": 5988,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "About 40% of the water a kilo of beef takes."
+  },
+  {
+   "id": "water-4",
+   "label": "Hen's egg",
+   "detail": "One 60-gram egg",
+   "value": 200,
+   "known": 1,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
+   "fact": "People in Southeast Asia began collecting chicken eggs for food around 1500 BCE.",
+   "factSource": "https://en.wikipedia.org/wiki/Hen%27s_egg"
+  },
+  {
+   "id": "water-5",
+   "label": "Cheese",
+   "detail": "Per kilogram",
+   "value": 3178,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint"
+  },
+  {
+   "id": "water-6",
+   "label": "Cow's milk",
+   "detail": "Per kilogram of milk",
+   "value": 1021,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "About 3.5 times the water a kilo of potatoes takes."
+  },
+  {
+   "id": "water-7",
+   "label": "Wheat bread",
+   "detail": "Per kilogram of loaf",
+   "value": 1608,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "Dry pasta needs a little more per kilo: 1,849."
+  },
+  {
+   "id": "water-8",
+   "label": "Rice",
+   "detail": "Per kilogram",
+   "value": 3400,
+   "known": 1,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
+   "fact": "Africa grew its own rice: African rice was domesticated separately in West Africa about 3,000 years ago.",
+   "factSource": "https://en.wikipedia.org/wiki/Rice"
+  },
+  {
+   "id": "water-9",
+   "label": "Potato",
+   "detail": "Per kilogram, raw",
+   "value": 287,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "Fresh tomatoes need even less: 214 per kilo."
+  },
+  {
+   "id": "water-10",
+   "label": "Fresh tomato",
+   "detail": "Per kilogram, raw",
+   "value": 214,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint"
+  },
+  {
+   "id": "water-11",
+   "label": "Apple",
+   "detail": "Per kilogram, raw",
+   "value": 822,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "Only a little more than a kilo of bananas (790)."
+  },
+  {
+   "id": "water-12",
+   "label": "Banana",
+   "detail": "Per kilogram, raw",
+   "value": 790,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint"
+  },
+  {
+   "id": "water-13",
+   "label": "Orange",
+   "detail": "Per kilogram, raw",
+   "value": 560,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "Less water per kilo than apples (822) or bananas (790)."
+  },
+  {
+   "id": "water-14",
+   "label": "Chocolate",
+   "detail": "Per kilogram",
+   "value": 17196,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "A kilo of chocolate takes more water than a kilo of beef (15,415)."
+  },
+  {
+   "id": "water-15",
+   "label": "Cup of coffee",
+   "detail": "One 125 ml cup, bean to cup",
+   "value": 140,
+   "known": 1,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf"
+  },
+  {
+   "id": "water-16",
+   "label": "Cup of tea",
+   "detail": "One 250 ml cup",
+   "value": 30,
+   "known": 1,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf"
+  },
+  {
+   "id": "water-17",
+   "label": "Beer",
+   "detail": "One 250 ml glass, from barley",
+   "value": 75,
+   "known": 1,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
+   "fact": "Hops give most modern beer its bitterness, and they also act as a natural preservative.",
+   "factSource": "https://en.wikipedia.org/wiki/Beer"
+  },
+  {
+   "id": "water-18",
+   "label": "Wine",
+   "detail": "One 125 ml glass",
+   "value": 120,
+   "known": 1,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
+   "fact": "The oldest evidence of wine dates from around 6000 BCE, in what is now Georgia.",
+   "factSource": "https://en.wikipedia.org/wiki/Wine"
+  },
+  {
+   "id": "water-19",
+   "label": "Sheet of paper",
+   "detail": "One A4 sheet, 80 g",
+   "value": 10,
+   "known": 1,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
+   "fact": "Before wood pulp, most paper was rag paper, made from old cloth collected by ragpickers.",
+   "factSource": "https://en.wikipedia.org/wiki/Sheet_of_paper"
+  },
+  {
+   "id": "water-20",
+   "label": "Cotton T-shirt",
+   "detail": "One shirt weighing 250 g",
+   "value": 2700,
+   "known": 1,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf"
+  },
+  {
+   "id": "water-21",
+   "label": "Blue jeans",
+   "detail": "One pair, over its whole life",
+   "value": 3479,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Jeans",
+   "fact": "That count includes the many washes the owner gives them."
+  },
+  {
+   "id": "water-22",
+   "label": "Beef burger",
+   "detail": "One burger with 150 g of beef",
+   "value": 2500,
+   "known": 1,
+   "source": "https://www.ltrr.arizona.edu/~katie/kt/natsgc/Assignments/I-1%20Footprints%202010/Poster-A3-WaterFootprint-of-Products.pdf",
+   "fact": "The word hamburger comes from Hamburg in Germany, though the exact link to the city is argued over.",
+   "factSource": "https://en.wikipedia.org/wiki/Beef_burger"
+  },
+  {
+   "id": "water-23",
+   "label": "Pizza margherita",
+   "detail": "One pizza weighing 725 g",
+   "value": 1200,
+   "known": 1,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
+   "fact": "The toppings of pizza Margherita were already common in Naples between 1796 and 1810.",
+   "factSource": "https://en.wikipedia.org/wiki/Pizza_Margherita"
+  },
+  {
+   "id": "water-24",
+   "label": "Dry pasta",
+   "detail": "Per kilogram, uncooked",
+   "value": 1849,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "A little more per kilo than bread (1,608)."
+  },
+  {
+   "id": "water-25",
+   "label": "Lettuce",
+   "detail": "Per kilogram",
+   "value": 130,
+   "known": 1,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
+   "fact": "Ancient Egyptians turned lettuce from a plant grown for seed oil into a leafy food crop.",
+   "factSource": "https://en.wikipedia.org/wiki/Lettuce"
+  },
+  {
+   "id": "water-26",
+   "label": "Sugar",
+   "detail": "Per kilogram, from sugar cane",
+   "value": 1500,
+   "known": 1,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
+   "fact": "Lactose is the one sugar you cannot get from plants, because it is found only in milk.",
+   "factSource": "https://en.wikipedia.org/wiki/Sugar"
+  },
+  {
+   "id": "water-27",
+   "label": "Cabbage",
+   "detail": "Per kilogram, raw",
+   "value": 237,
+   "known": 2,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint"
+  },
+  {
+   "id": "water-28",
+   "label": "Cucumber",
+   "detail": "Per kilogram, raw",
+   "value": 353,
+   "known": 2,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "Pumpkin comes out at exactly the same figure."
+  },
+  {
+   "id": "water-29",
+   "label": "Maize",
+   "detail": "Per kilogram of grain",
+   "value": 1222,
+   "known": 2,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "Wheat bread takes 1,608 per kilo."
+  },
+  {
+   "id": "water-30",
+   "label": "Butter",
+   "detail": "Per kilogram",
+   "value": 5553,
+   "known": 2,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "Almost twice what a kilo of cheese needs (3,178)."
+  },
+  {
+   "id": "water-31",
+   "label": "Almonds",
+   "detail": "Per kilogram, shelled",
+   "value": 16194,
+   "known": 2,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "More than a kilo of beef (15,415)."
+  },
+  {
+   "id": "water-32",
+   "label": "Olive oil",
+   "detail": "Per kilogram",
+   "value": 14430,
+   "known": 2,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "Olives themselves take 4,400 per kilo in another table."
+  },
+  {
+   "id": "water-33",
+   "label": "Leather",
+   "detail": "Per kilogram of cow leather",
+   "value": 17093,
+   "known": 2,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "More than a kilo of beef (15,415)."
+  },
+  {
+   "id": "water-34",
+   "label": "Avocado",
+   "detail": "Per kilogram, raw",
+   "value": 283,
+   "known": 2,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint"
+  },
+  {
+   "id": "water-35",
+   "label": "Mango or guava",
+   "detail": "Per kilogram, raw",
+   "value": 1800,
+   "known": 2,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "Over twice what a kilo of apples takes (822)."
+  },
+  {
+   "id": "water-36",
+   "label": "Peach or nectarine",
+   "detail": "Per kilogram, raw",
+   "value": 910,
+   "known": 2,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint"
+  },
+  {
+   "id": "water-37",
+   "label": "Goat meat",
+   "detail": "Per kilogram",
+   "value": 4000,
+   "known": 3,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
+   "fact": "In South Asia, goat meat is often called mutton, a word that elsewhere means sheep meat.",
+   "factSource": "https://en.wikipedia.org/wiki/Goat_meat"
+  },
+  {
+   "id": "water-38",
+   "label": "Lamb",
+   "detail": "Per kilogram",
+   "value": 6000,
+   "known": 2,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf"
+  },
+  {
+   "id": "water-39",
+   "label": "Soybeans",
+   "detail": "Per kilogram of beans",
+   "value": 1789,
+   "known": 2,
+   "source": "https://en.wikipedia.org/wiki/Virtual_water",
+   "fact": "Cotton seed in the same table takes about twice as much (3,644)."
+  },
+  {
+   "id": "water-40",
+   "label": "Wheat",
+   "detail": "Per kilogram of grain",
+   "value": 1334,
+   "known": 2,
+   "source": "https://en.wikipedia.org/wiki/Virtual_water",
+   "fact": "Barley in the same table takes a little more (1,388)."
+  },
+  {
+   "id": "water-41",
+   "label": "Sugar beet sugar",
+   "detail": "Per kilogram of sugar",
+   "value": 935,
+   "known": 2,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
+   "fact": "Sugar from cane takes 1,500 per kilo."
+  },
+  {
+   "id": "water-42",
+   "label": "Roasted coffee",
+   "detail": "Per kilogram of roasted beans",
+   "value": 20682,
+   "known": 2,
+   "source": "https://en.wikipedia.org/wiki/Virtual_water"
+  },
+  {
+   "id": "water-43",
+   "label": "Olives",
+   "detail": "Per kilogram",
+   "value": 4400,
+   "known": 2,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
+   "fact": "About 80% of the olives picked are pressed into oil, and only the rest become table olives.",
+   "factSource": "https://en.wikipedia.org/wiki/Olive"
+  },
+  {
+   "id": "water-44",
+   "label": "Dates",
+   "detail": "Per kilogram",
+   "value": 2277,
+   "known": 3,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "Fresh mangoes take less per kilo: 1,800."
+  },
+  {
+   "id": "water-45",
+   "label": "Peanuts in shell",
+   "detail": "Per kilogram, still in the shell",
+   "value": 2782,
+   "known": 2,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "More than a kilo of dry pasta needs (1,849)."
+  },
+  {
+   "id": "water-46",
+   "label": "Coconut",
+   "detail": "Per kilogram",
+   "value": 2545,
+   "known": 2,
+   "source": "https://en.wikipedia.org/wiki/Virtual_water"
+  },
+  {
+   "id": "water-47",
+   "label": "Vanilla beans",
+   "detail": "Per kilogram",
+   "value": 126505,
+   "known": 3,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint"
+  },
+  {
+   "id": "water-48",
+   "label": "Cotton fibre",
+   "detail": "Per kilogram of raw cotton lint",
+   "value": 9114,
+   "known": 3,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint"
+  },
+  {
+   "id": "water-49",
+   "label": "Dried tomatoes",
+   "detail": "Per kilogram",
+   "value": 4275,
+   "known": 3,
+   "source": "https://en.wikipedia.org/wiki/Water_footprint",
+   "fact": "Fresh tomatoes take only 214 per kilo."
+  },
+  {
+   "id": "water-50",
+   "label": "Sorghum",
+   "detail": "Per kilogram of grain",
+   "value": 2853,
+   "known": 3,
+   "source": "https://en.wikipedia.org/wiki/Virtual_water"
+  },
+  {
+   "id": "water-51",
+   "label": "Millet",
+   "detail": "Per kilogram of grain",
+   "value": 4596,
+   "known": 3,
+   "source": "https://en.wikipedia.org/wiki/Virtual_water"
+  },
+  {
+   "id": "water-52",
+   "label": "Barley",
+   "detail": "Per kilogram of grain",
+   "value": 1388,
+   "known": 3,
+   "source": "https://en.wikipedia.org/wiki/Virtual_water",
+   "fact": "Wheat in the same table takes 1,334."
+  },
+  {
+   "id": "water-53",
+   "label": "Brown rice",
+   "detail": "Per kilogram, husked not polished",
+   "value": 2975,
+   "known": 3,
+   "source": "https://en.wikipedia.org/wiki/Virtual_water"
+  },
+  {
+   "id": "water-54",
+   "label": "Rice in the husk",
+   "detail": "Per kilogram of paddy rice",
+   "value": 2291,
+   "known": 3,
+   "source": "https://en.wikipedia.org/wiki/Virtual_water"
+  },
+  {
+   "id": "water-55",
+   "label": "Cotton seed",
+   "detail": "Per kilogram",
+   "value": 3644,
+   "known": 3,
+   "source": "https://en.wikipedia.org/wiki/Virtual_water"
+  },
+  {
+   "id": "water-56",
+   "label": "Sugar cane stalks",
+   "detail": "Per kilogram of cane, before refining",
+   "value": 175,
+   "known": 3,
+   "source": "https://en.wikipedia.org/wiki/Virtual_water"
+  },
+  {
+   "id": "water-57",
+   "label": "Soy biodiesel",
+   "detail": "Per litre of fuel",
+   "value": 14000,
+   "known": 3,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
+   "fact": "Fuels from plants can be far thirstier than a kilo of beef."
+  },
+  {
+   "id": "water-58",
+   "label": "Maize ethanol",
+   "detail": "Per litre of fuel",
+   "value": 2600,
+   "known": 3,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
+   "fact": "Ethanol from sugar cane needs 2,500 per litre in the same table."
+  },
+  {
+   "id": "water-59",
+   "label": "Sugar beet ethanol",
+   "detail": "Per litre of fuel",
+   "value": 1400,
+   "known": 3,
+   "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
+   "fact": "The least thirsty plant fuel in its table."
+  }
+ ]
+}

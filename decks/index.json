@@ -55,6 +55,12 @@
    "file": "weight.json"
   },
   {
+   "id": "animalweight",
+   "name": "Animal weight",
+   "group": "Nature and science",
+   "file": "animalweight.json"
+  },
+  {
    "id": "horsepower",
    "name": "Horsepower",
    "group": "Nature and science",
@@ -67,6 +73,30 @@
    "file": "lifespan.json"
   },
   {
+   "id": "melting",
+   "name": "Melting point",
+   "group": "Nature and science",
+   "file": "melting.json"
+  },
+  {
+   "id": "pregnancy",
+   "name": "Pregnancy length",
+   "group": "Nature and science",
+   "file": "pregnancy.json"
+  },
+  {
+   "id": "rivers",
+   "name": "Rivers",
+   "group": "Nature and science",
+   "file": "rivers.json"
+  },
+  {
+   "id": "space",
+   "name": "Size in space",
+   "group": "Nature and science",
+   "file": "space.json"
+  },
+  {
    "id": "speed",
    "name": "Speed",
    "group": "Nature and science",
@@ -77,6 +107,48 @@
    "name": "Temperature",
    "group": "Nature and science",
    "file": "temperature.json"
+  },
+  {
+   "id": "books",
+   "name": "Books",
+   "group": "History and dates",
+   "file": "books.json"
+  },
+  {
+   "id": "birthdays",
+   "name": "Famous birthdays",
+   "group": "History and dates",
+   "file": "birthdays.json"
+  },
+  {
+   "id": "films",
+   "name": "Films",
+   "group": "History and dates",
+   "file": "films.json"
+  },
+  {
+   "id": "songs",
+   "name": "Hit songs",
+   "group": "History and dates",
+   "file": "songs.json"
+  },
+  {
+   "id": "inventions",
+   "name": "Inventions",
+   "group": "History and dates",
+   "file": "inventions.json"
+  },
+  {
+   "id": "landmarks",
+   "name": "Landmarks built",
+   "group": "History and dates",
+   "file": "landmarks.json"
+  },
+  {
+   "id": "videogames",
+   "name": "Video games",
+   "group": "History and dates",
+   "file": "videogames.json"
   },
   {
    "id": "albumsales",
@@ -121,6 +193,12 @@
    "file": "founded.json"
   },
   {
+   "id": "caffeine",
+   "name": "Caffeine",
+   "group": "Food and time",
+   "file": "caffeine.json"
+  },
+  {
    "id": "calories",
    "name": "Calories",
    "group": "Food and time",
@@ -137,6 +215,18 @@
    "name": "Prep time",
    "group": "Food and time",
    "file": "preptime.json"
+  },
+  {
+   "id": "sugar",
+   "name": "Sugar",
+   "group": "Food and time",
+   "file": "sugar.json"
+  },
+  {
+   "id": "water",
+   "name": "Water to make it",
+   "group": "Food and time",
+   "file": "water.json"
   }
  ]
 }

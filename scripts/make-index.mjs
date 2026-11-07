@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const GROUPS = ["Money", "Big and small", "Nature and science", "Pop culture", "World", "Food and time"];
+const GROUPS = ["Money", "Big and small", "Nature and science", "History and dates", "Pop culture", "World", "Food and time"];
 const dir = path.resolve(process.argv[2] || "decks");
 const decks = fs.readdirSync(dir)
   .filter((f) => f.endsWith(".json") && f !== "index.json")

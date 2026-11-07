@@ -140,6 +140,7 @@
 
   const MIN_CARDS = 20;
   const MIN_POOL = 12; // the fewest cards a level will play with
+  const DUE_CHANCE = 0.35; // how often a tile you missed before comes back, while any are waiting
 
   /* Returns every reason a deck is not fit to play. Empty list = playable. */
   function checkDeck(deck) {
@@ -187,12 +188,15 @@
       rank: rank,
       used: new Set(),
       avoid: new Set(o.avoid || []), // ids to deal last: seen in recent games
+      due: new Set(o.due || []), // ids of tiles missed before, to bring back now and then
+      order: (o.order || []).slice(), // ids to deal first, in this order: a friend's challenge, a practice round
+      dealt: [], // every tile dealt so far, first tile included, so a game can be replayed by a friend
       line: [], // { card, side, correct, start } in true order, lowest first
       hand: null,
       level: level,
       spread: def.spread,
       mix: def.mix,
-      lives: def.lives,
+      lives: o.lives > 0 ? Math.min(o.lives, def.lives) : def.lives, // a World Tour carries its hearts between stops
       maxLives: def.lives,
       score: 0,
       streak: 0,
@@ -201,9 +205,9 @@
       over: false,
       outcome: null // "lives" | "complete" | "deck"
     };
-    const first = draw(g);
+    const first = deal(g);
     g.line.push({ card: first, side: "left", correct: true, start: true });
-    g.hand = draw(g);
+    g.hand = deal(g);
     if (!g.hand) finish(g, "deck");
     return g;
   }
@@ -218,9 +222,24 @@
     const m = g.rand();
     const left = g.sorted.filter((c) => !g.used.has(c.id));
     if (!left.length) return null;
+    // A set order comes first. Ids this level doesn't hold are passed over.
+    while (g.order.length) {
+      const id = g.order.shift(), set = left.find((c) => c.id === id);
+      if (set) { g.used.add(id); return set; }
+    }
+    // A tile missed before comes back now and then, but never as the free first tile.
+    if (g.due.size && g.line.length && b < DUE_CHANCE) {
+      const back = left.filter((c) => g.due.has(c.id));
+      if (back.length) {
+        const card = back[Math.min(back.length - 1, Math.floor(p * back.length))];
+        g.used.add(card.id);
+        return card;
+      }
+    }
     // Prefer tiles this player hasn't seen lately, so no two games feel alike;
     // once those run out, any tile will do.
-    const fresh = left.filter((c) => !g.avoid.has(c.id));
+    // (A tile waiting to come back isn't given away as the free first tile.)
+    const fresh = left.filter((c) => !g.avoid.has(c.id) && (g.line.length || !g.due.has(c.id)));
     const unseen = fresh.length ? fresh : left;
     // Which familiarity to draw this time; if none of it is left, any will do.
     let want = g.mix[g.mix.length - 1][0];
@@ -255,6 +274,36 @@
     const card = cands[Math.min(cands.length - 1, Math.floor(p * cands.length))];
     g.used.add(card.id);
     return card;
+  }
+
+  function deal(g) {
+    const card = draw(g);
+    if (card) g.dealt.push(card.id);
+    return card;
+  }
+
+  /* Swaps the tile in hand for another, at no cost: a star was spent on it. The
+   * old tile isn't revealed, and a friend replaying this game won't get it.
+   * False if there is nothing left to swap for. */
+  function skip(g) {
+    if (g.over || !g.hand) return false;
+    const old = g.hand, next = draw(g);
+    if (!next) return false;
+    g.dealt = g.dealt.filter((id) => id !== old.id);
+    g.dealt.push(next.id);
+    g.hand = next;
+    return true;
+  }
+
+  /* A hint: which side of the tile nearest the middle of the path the hand tile
+   * belongs, and so which spaces it can be in. Cuts the spaces about in half. */
+  function hint(g) {
+    if (g.over || !g.hand || !g.line.length) return null;
+    const n = g.line.length, mid = Math.floor((n - 1) / 2);
+    const above = slotsFor(g, g.hand)[0] > mid;
+    const spaces = [];
+    for (let j = above ? mid + 1 : 0; j <= (above ? n : mid); j++) spaces.push(j);
+    return { index: mid, above: above, spaces: spaces };
   }
 
   // Where the hand tile truly belongs: the number of tiles below it. Equal
@@ -329,7 +378,7 @@
     if (g.lives <= 0) finish(g, "lives");
     else if (g.length && g.placements.length >= g.length) finish(g, "complete");
     else {
-      g.hand = draw(g);
+      g.hand = deal(g);
       if (!g.hand) finish(g, "deck");
     }
     return { card: card, correct: correct, dropIndex: index, finalIndex: finalIndex, lives: g.lives, over: g.over, outcome: g.outcome };
@@ -356,7 +405,7 @@
   const api = {
     LIVES, LEVELS, MIN_CARDS,
     format, rng, hash, utcDay, dayNumber, msToNextDay,
-    checkDeck, createGame, place, closestCall, slotsFor
+    checkDeck, createGame, place, skip, hint, closestCall, slotsFor
   };
   root.RankUpEngine = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

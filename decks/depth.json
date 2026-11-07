@@ -96,7 +96,8 @@
    "detail": "The shallowest of North America's Great Lakes",
    "value": 64,
    "source": "https://en.wikipedia.org/wiki/Lake_Erie",
-   "known": 1
+   "known": 1,
+   "fact": "Lake Erie is the only Great Lake whose deepest point is above sea level."
   },
   {
    "id": "depth-12",
@@ -104,7 +105,8 @@
    "detail": "Rail tunnel under the sea, England to France",
    "value": 75,
    "source": "https://en.wikipedia.org/wiki/Channel_Tunnel",
-   "known": 1
+   "known": 1,
+   "fact": "The Channel Tunnel was built for 200 km/h, but trains are held to 160 km/h for safety."
   },
   {
    "id": "depth-13",
@@ -136,7 +138,8 @@
    "detail": "Round marine sinkhole off the coast of Belize",
    "value": 124,
    "source": "https://en.wikipedia.org/wiki/Great_Blue_Hole",
-   "known": 1
+   "known": 1,
+   "fact": "Jacques Cousteau made the Great Blue Hole famous, calling it a top five scuba diving site."
   },
   {
    "id": "depth-17",
@@ -144,7 +147,8 @@
    "detail": "Lake beside Switzerland's largest city",
    "value": 136,
    "source": "https://en.wikipedia.org/wiki/Lake_Zurich",
-   "known": 1
+   "known": 1,
+   "fact": "A canal finished in 1811 steered the Linth river away from Lake Zurich."
   },
   {
    "id": "depth-18",
@@ -176,7 +180,8 @@
    "detail": "Central Africa's great river, in its lower reaches",
    "value": 220,
    "source": "https://en.wikipedia.org/wiki/Congo_River",
-   "known": 1
+   "known": 1,
+   "fact": "The Congo is the only major river to cross the equator twice."
   },
   {
    "id": "depth-22",
@@ -184,7 +189,8 @@
    "detail": "Scottish loch famous for its monster legend",
    "value": 230,
    "source": "https://en.wikipedia.org/wiki/Loch_Ness",
-   "known": 1
+   "known": 1,
+   "fact": "Loch Ness holds more water than any other lake in Great Britain."
   },
   {
    "id": "depth-23",
@@ -208,7 +214,8 @@
    "detail": "Alpine lake shared by Switzerland and France",
    "value": 310,
    "source": "https://en.wikipedia.org/wiki/Lake_Geneva",
-   "known": 1
+   "known": 1,
+   "fact": "Lake Geneva's old Latin name came from a Greek phrase meaning port's lake."
   },
   {
    "id": "depth-26",
@@ -224,7 +231,8 @@
    "detail": "The largest of the Great Lakes by area",
    "value": 406,
    "source": "https://en.wikipedia.org/wiki/Lake_Superior",
-   "known": 1
+   "known": 1,
+   "fact": "Water spends 191 years in Lake Superior before it flows out."
   },
   {
    "id": "depth-28",
@@ -232,7 +240,8 @@
    "detail": "Northern European sea, at its deepest point",
    "value": 459,
    "source": "https://en.wikipedia.org/wiki/Baltic_Sea",
-   "known": 1
+   "known": 1,
+   "fact": "The Baltic Sea is the world's largest brackish water basin."
   },
   {
    "id": "depth-29",
@@ -256,7 +265,8 @@
    "detail": "Lake in a collapsed volcano in Oregon",
    "value": 594,
    "source": "https://en.wikipedia.org/wiki/Crater_Lake",
-   "known": 1
+   "known": 1,
+   "fact": "No rivers flow into or out of Crater Lake. Rain and snow keep it full."
   },
   {
    "id": "depth-32",
@@ -272,7 +282,8 @@
    "detail": "African rift lake famous for its colourful cichlids",
    "value": 706,
    "source": "https://en.wikipedia.org/wiki/Lake_Malawi",
-   "known": 1
+   "known": 1,
+   "fact": "Lake Malawi has more fish species than any other lake, including at least 700 kinds of cichlid."
   },
   {
    "id": "depth-34",
@@ -280,7 +291,8 @@
    "detail": "Narrow sea passage between Spain and Morocco",
    "value": 900,
    "source": "https://en.wikipedia.org/wiki/Strait_of_Gibraltar",
-   "known": 1
+   "known": 1,
+   "fact": "Ferries cross the Strait of Gibraltar between two continents in as little as 35 minutes."
   },
   {
    "id": "depth-35",
@@ -312,7 +324,8 @@
    "detail": "Long rift lake shared by four African countries",
    "value": 1470,
    "source": "https://en.wikipedia.org/wiki/Lake_Tanganyika",
-   "known": 1
+   "known": 1,
+   "fact": "Lake Tanganyika is one of only twenty lakes more than a million years old."
   },
   {
    "id": "depth-39",
@@ -328,7 +341,8 @@
    "detail": "Ancient Siberian lake, the deepest on Earth",
    "value": 1642,
    "source": "https://en.wikipedia.org/wiki/Lake_Baikal",
-   "known": 1
+   "known": 1,
+   "fact": "Lake Baikal holds 22 to 23% of the world's fresh surface water, more than all the Great Lakes combined."
   },
   {
    "id": "depth-41",
@@ -336,7 +350,8 @@
    "detail": "Arizona canyon carved by the Colorado River",
    "value": 1857,
    "source": "https://en.wikipedia.org/wiki/Grand_Canyon",
-   "known": 1
+   "known": 1,
+   "fact": "The Grand Canyon's rock layers show nearly two billion years of Earth's history."
   },
   {
    "id": "depth-42",
@@ -400,7 +415,8 @@
    "detail": "Bay between India, Bangladesh and Myanmar",
    "value": 4694,
    "source": "https://en.wikipedia.org/wiki/Bay_of_Bengal",
-   "known": 1
+   "known": 1,
+   "fact": "The Bay of Bengal's coast holds the Sundarbans, the largest mangrove forest in the world."
   },
   {
    "id": "depth-50",
@@ -480,7 +496,8 @@
    "detail": "Western Pacific trench, the deepest part of any ocean",
    "value": 10935,
    "source": "https://en.wikipedia.org/wiki/Mariana_Trench",
-   "known": 1
+   "known": 1,
+   "fact": "The bottom of the Mariana Trench is over 2 km farther from sea level than Everest's peak."
   },
   {
    "id": "depth-60",
@@ -488,7 +505,8 @@
    "detail": "Soviet science hole drilled into the Earth's crust",
    "value": 12262,
    "source": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
-   "known": 1
+   "known": 1,
+   "fact": "For almost three decades, the Kola borehole was the longest hole ever drilled on Earth."
   }
  ]
 }

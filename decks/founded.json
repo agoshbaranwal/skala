@@ -71,7 +71,8 @@
    "detail": "English university on the River Cam",
    "value": 1209,
    "source": "https://en.wikipedia.org/wiki/University_of_Cambridge",
-   "known": 1
+   "known": 1,
+   "fact": "Cambridge began when scholars left Oxford after a dispute with local townspeople."
   },
   {
    "id": "founded-9",
@@ -159,7 +160,8 @@
    "detail": "University near Boston, USA",
    "value": 1636,
    "source": "https://en.wikipedia.org/wiki/Harvard_University",
-   "known": 1
+   "known": 1,
+   "fact": "Harvard's 1836 party used September 8 as its birthday, but the 1936 one used September 18."
   },
   {
    "id": "founded-20",
@@ -191,7 +193,8 @@
    "detail": "London museum of world history and culture",
    "value": 1753,
    "source": "https://en.wikipedia.org/wiki/British_Museum",
-   "known": 1
+   "known": 1,
+   "fact": "The British Museum holds eight million artefacts, the biggest collection in the world."
   },
   {
    "id": "founded-24",
@@ -199,7 +202,8 @@
    "detail": "Dublin's famous stout brewery",
    "value": 1759,
    "source": "https://en.wikipedia.org/wiki/Guinness_Brewery",
-   "known": 1
+   "known": 1,
+   "fact": "Arthur Guinness leased his brewery site for £45 a year, for 9,000 years."
   },
   {
    "id": "founded-25",
@@ -215,7 +219,8 @@
    "detail": "Paris museum, home of the Mona Lisa",
    "value": 1793,
    "source": "https://en.wikipedia.org/wiki/Louvre",
-   "known": 1
+   "known": 1,
+   "fact": "The Louvre began as a fortress, and bits of it are still visible in the basement."
   },
   {
    "id": "founded-27",
@@ -255,7 +260,8 @@
    "detail": "French luxury luggage and fashion house",
    "value": 1854,
    "source": "https://en.wikipedia.org/wiki/Louis_Vuitton",
-   "known": 1
+   "known": 1,
+   "fact": "Louis Vuitton was named the world's most valuable luxury brand six years in a row."
   },
   {
    "id": "founded-32",
@@ -271,7 +277,8 @@
    "detail": "Humanitarian movement started in Geneva",
    "value": 1863,
    "source": "https://en.wikipedia.org/wiki/International_Committee_of_the_Red_Cross",
-   "known": 1
+   "known": 1,
+   "fact": "The Red Cross has won the Nobel Prize three times."
   },
   {
    "id": "founded-34",
@@ -295,7 +302,8 @@
    "detail": "Fizzy drink first mixed by an Atlanta chemist",
    "value": 1886,
    "source": "https://en.wikipedia.org/wiki/The_Coca-Cola_Company",
-   "known": 1
+   "known": 1,
+   "fact": "In 1889 the Coca-Cola formula and brand were sold for just $2,300."
   },
   {
    "id": "founded-37",
@@ -303,7 +311,8 @@
    "detail": "Japanese games company that began with cards",
    "value": 1889,
    "source": "https://en.wikipedia.org/wiki/Nintendo",
-   "known": 1
+   "known": 1,
+   "fact": "Nintendo was called Nintendo Playing Card Co. until 1963."
   },
   {
    "id": "founded-38",
@@ -327,7 +336,8 @@
    "detail": "Spanish football club",
    "value": 1902,
    "source": "https://en.wikipedia.org/wiki/Real_Madrid_CF",
-   "known": 1
+   "known": 1,
+   "fact": "The 'Real' in Real Madrid means Royal, and Alfonso XIII added it in 1920."
   },
   {
    "id": "founded-41",
@@ -343,7 +353,8 @@
    "detail": "German maker of cars and motorbikes",
    "value": 1916,
    "source": "https://en.wikipedia.org/wiki/BMW",
-   "known": 1
+   "known": 1,
+   "fact": "BMW started life under another name, Rapp Motorenwerke."
   },
   {
    "id": "founded-43",
@@ -367,7 +378,8 @@
    "detail": "Danish toy brick company",
    "value": 1932,
    "source": "https://en.wikipedia.org/wiki/The_Lego_Group",
-   "known": 1
+   "known": 1,
+   "fact": "The name Lego comes from the Danish words 'leg godt', which mean play well."
   },
   {
    "id": "founded-46",
@@ -375,7 +387,8 @@
    "detail": "Japanese carmaker",
    "value": 1937,
    "source": "https://en.wikipedia.org/wiki/Toyota",
-   "known": 1
+   "known": 1,
+   "fact": "Toyota makes about 10 million vehicles a year, more than any other carmaker."
   },
   {
    "id": "founded-47",
@@ -383,7 +396,8 @@
    "detail": "Swedish flat-pack furniture store",
    "value": 1943,
    "source": "https://en.wikipedia.org/wiki/IKEA",
-   "known": 1
+   "known": 1,
+   "fact": "IKEA's name joins the founder's initials with his family farm and his hometown."
   },
   {
    "id": "founded-48",
@@ -391,7 +405,8 @@
    "detail": "German sportswear brand with three stripes",
    "value": 1949,
    "source": "https://en.wikipedia.org/wiki/Adidas",
-   "known": 1
+   "known": 1,
+   "fact": "Adidas owns 8.33% of the football club Bayern Munich."
   },
   {
    "id": "founded-49",
@@ -407,7 +422,8 @@
    "detail": "Italian supercar maker",
    "value": 1963,
    "source": "https://en.wikipedia.org/wiki/Lamborghini",
-   "known": 1
+   "known": 1,
+   "fact": "Ferruccio Lamborghini started his car company to take on Ferrari."
   },
   {
    "id": "founded-51",
@@ -415,7 +431,8 @@
    "detail": "Maker of the iPhone and the Mac",
    "value": 1976,
    "source": "https://en.wikipedia.org/wiki/Apple_Inc.",
-   "known": 1
+   "known": 1,
+   "fact": "Apple was called Apple Computer until 2007, when it moved beyond computers."
   },
   {
    "id": "founded-52",
@@ -439,7 +456,8 @@
    "detail": "Online shop that began by selling books",
    "value": 1994,
    "source": "https://en.wikipedia.org/wiki/Amazon_(company)",
-   "known": 1
+   "known": 1,
+   "fact": "Amazon also owns Zoox, a self-driving car company."
   },
   {
    "id": "founded-55",
@@ -455,7 +473,8 @@
    "detail": "Free online encyclopedia anyone can edit",
    "value": 2001,
    "source": "https://en.wikipedia.org/wiki/Wikipedia",
-   "known": 1
+   "known": 1,
+   "fact": "Wikipedia is available in 348 languages."
   },
   {
    "id": "founded-57",

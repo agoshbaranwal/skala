@@ -31,7 +31,9 @@
    "detail": "Wild West action-adventure, 2018",
    "value": 87000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1
+   "known": 1,
+   "fact": "Rockstar's Wild West game took over eight years to make and became one of the most expensive ever.",
+   "factSource": "https://en.wikipedia.org/wiki/Red_Dead_Redemption_2"
   },
   {
    "id": "gamesales-4",
@@ -39,7 +41,9 @@
    "detail": "Motion-controlled sports bundle, 2006",
    "value": 82900000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1
+   "known": 1,
+   "fact": "Wii Sports came free with the Wii in most places, but not in Japan or Korea.",
+   "factSource": "https://en.wikipedia.org/wiki/Wii_Sports"
   },
   {
    "id": "gamesales-5",
@@ -47,7 +51,9 @@
    "detail": "Kart racing game, 2014",
    "value": 79990000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1
+   "known": 1,
+   "fact": "In Mario Kart, anti-gravity sections let you drive up walls and on ceilings.",
+   "factSource": "https://en.wikipedia.org/wiki/Mario_Kart_8"
   },
   {
    "id": "gamesales-6",
@@ -55,7 +61,9 @@
    "detail": "Battle royale shooter, 2017",
    "value": 75000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1
+   "known": 1,
+   "fact": "PUBG began as mods made by Brendan Greene, who is known online as PlayerUnknown.",
+   "factSource": "https://en.wikipedia.org/wiki/PUBG:_Battlegrounds"
   },
   {
    "id": "gamesales-7",
@@ -71,7 +79,9 @@
    "detail": "Fantasy role-playing game from Poland, 2015",
    "value": 65000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1
+   "known": 1,
+   "fact": "CD Projekt's Witcher game is set in a fantasy world based on Slavic folklore.",
+   "factSource": "https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt"
   },
   {
    "id": "gamesales-9",
@@ -79,7 +89,9 @@
    "detail": "Side-scrolling platformer, 1985",
    "value": 58000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1
+   "known": 1,
+   "fact": "In the first Super Mario Bros., Bowser was still called King Koopa and the princess was Toadstool.",
+   "factSource": "https://en.wikipedia.org/wiki/Super_Mario_Bros."
   },
   {
    "id": "gamesales-10",
@@ -87,7 +99,9 @@
    "detail": "Cosy Nintendo island-building game, 2020",
    "value": 50290000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1
+   "known": 1,
+   "fact": "Animal Crossing: New Horizons started development in 2012, right after New Leaf came out.",
+   "factSource": "https://en.wikipedia.org/wiki/Animal_Crossing:_New_Horizons"
   },
   {
    "id": "gamesales-11",
@@ -95,7 +109,9 @@
    "detail": "Monster-catching role-playing game, 1996",
    "value": 47440000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1
+   "known": 1,
+   "fact": "Pokémon Red and Blue first came out in Japan as Pocket Monsters Red and Green.",
+   "factSource": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow"
   },
   {
    "id": "gamesales-12",
@@ -111,7 +127,9 @@
    "detail": "Wizarding-school action role-playing, 2023",
    "value": 40000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1
+   "known": 1,
+   "fact": "Hogwarts Legacy is set a century before the Harry Potter books.",
+   "factSource": "https://en.wikipedia.org/wiki/Hogwarts_Legacy"
   },
   {
    "id": "gamesales-14",
@@ -119,7 +137,9 @@
    "detail": "Kart racing with a steering wheel, 2008",
    "value": 37380000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1
+   "known": 1,
+   "fact": "Mario Kart Wii's online racing worked until Nintendo shut its Wi-Fi service in May 2014.",
+   "factSource": "https://en.wikipedia.org/wiki/Mario_Kart_Wii"
   },
   {
    "id": "gamesales-15",
@@ -127,7 +147,9 @@
    "detail": "Falling-block puzzle, 1989",
    "value": 35000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Game_Boy_video_games",
-   "known": 1
+   "known": 1,
+   "fact": "Tetris has had about 220 versions on at least 70 different platforms.",
+   "factSource": "https://en.wikipedia.org/wiki/Tetris"
   },
   {
    "id": "gamesales-16",
@@ -143,7 +165,9 @@
    "detail": "Open-world dark fantasy action game, 2022",
    "value": 30000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1
+   "known": 1,
+   "fact": "Elden Ring's six main areas can be crossed on a steed named Torrent.",
+   "factSource": "https://en.wikipedia.org/wiki/Elden_Ring"
   },
   {
    "id": "gamesales-18",
@@ -223,7 +247,8 @@
    "detail": "Japanese role-playing game, 1997",
    "value": 15300000,
    "source": "https://en.wikipedia.org/wiki/Final_Fantasy_VII",
-   "known": 1
+   "known": 1,
+   "fact": "Final Fantasy VII started on the Super Nintendo and was tried on the Nintendo 64 before the PlayStation."
   },
   {
    "id": "gamesales-28",
@@ -247,7 +272,9 @@
    "detail": "3D platformer, 1996",
    "value": 11910000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_64_video_games",
-   "known": 1
+   "known": 1,
+   "fact": "This Mario game took twenty months to produce, and the team began with the camera system.",
+   "factSource": "https://en.wikipedia.org/wiki/Super_Mario_64"
   },
   {
    "id": "gamesales-31",
@@ -311,7 +338,9 @@
    "detail": "3D platformer, 1996",
    "value": 6820000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_PlayStation_video_games",
-   "known": 1
+   "known": 1,
+   "fact": "Crash Bandicoot started out as a character called Willy the Wombat.",
+   "factSource": "https://en.wikipedia.org/wiki/Crash_Bandicoot"
   },
   {
    "id": "gamesales-39",

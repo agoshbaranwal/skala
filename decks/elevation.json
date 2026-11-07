@@ -16,7 +16,8 @@
    "detail": "Surface of the salt lake where swimmers float",
    "value": -440,
    "source": "https://en.wikipedia.org/wiki/Dead_Sea",
-   "known": 1
+   "known": 1,
+   "fact": "The Dead Sea is 9.6 times as salty as the ocean, so swimming in it feels like floating."
   },
   {
    "id": "elevation-2",
@@ -104,7 +105,8 @@
    "detail": "Italian city built on islands in a lagoon",
    "value": 1,
    "source": "https://en.wikipedia.org/wiki/Venice",
-   "known": 1
+   "known": 1,
+   "fact": "Venice is built on 126 islands and linked by 472 bridges."
   },
   {
    "id": "elevation-13",
@@ -128,7 +130,8 @@
    "detail": "India's financial capital, on the Arabian Sea",
    "value": 14,
    "source": "https://en.wikipedia.org/wiki/Mumbai",
-   "known": 1
+   "known": 1,
+   "fact": "Mumbai began as an archipelago of seven islands."
   },
   {
    "id": "elevation-16",
@@ -136,7 +139,8 @@
    "detail": "Busy airport hub in the United Arab Emirates",
    "value": 19,
    "source": "https://en.wikipedia.org/wiki/Dubai_International_Airport",
-   "known": 1
+   "known": 1,
+   "fact": "Dubai Airport's Terminal 3 is the largest airport terminal in the world."
   },
   {
    "id": "elevation-17",
@@ -144,7 +148,8 @@
    "detail": "Egypt's capital, on the River Nile",
    "value": 23,
    "source": "https://en.wikipedia.org/wiki/Cairo",
-   "known": 1
+   "known": 1,
+   "fact": "The Giza pyramids are today within the city of Cairo."
   },
   {
    "id": "elevation-18",
@@ -152,7 +157,8 @@
    "detail": "Germany's capital, on the River Spree",
    "value": 34,
    "source": "https://en.wikipedia.org/wiki/Berlin",
-   "known": 1
+   "known": 1,
+   "fact": "Berlin is also a German state, the third-smallest in the country by area."
   },
   {
    "id": "elevation-19",
@@ -216,7 +222,8 @@
    "detail": "Indira Gandhi International, India's busiest airport",
    "value": 237,
    "source": "https://en.wikipedia.org/wiki/Indira_Gandhi_International_Airport",
-   "known": 1
+   "known": 1,
+   "fact": "Delhi's airport began in the Second World War as a British air base called RAF Palam."
   },
   {
    "id": "elevation-27",
@@ -248,7 +255,8 @@
    "detail": "Swiss city, measured at its main railway station",
    "value": 408,
    "source": "https://en.wikipedia.org/wiki/Z%C3%BCrich",
-   "known": 1
+   "known": 1,
+   "fact": "Zurich was founded by the Romans, who called it Turicum."
   },
   {
    "id": "elevation-31",
@@ -280,7 +288,8 @@
    "detail": "Spain's capital, in the middle of the country",
    "value": 660,
    "source": "https://en.wikipedia.org/wiki/Madrid",
-   "known": 1
+   "known": 1,
+   "fact": "Madrid is the second-largest city in the European Union, after Berlin."
   },
   {
    "id": "elevation-35",
@@ -336,7 +345,8 @@
    "detail": "Nepal's capital, in a Himalayan valley",
    "value": 1400,
    "source": "https://en.wikipedia.org/wiki/Kathmandu",
-   "known": 1
+   "known": 1,
+   "fact": "Kathmandu is one of the oldest continuously inhabited places in the world."
   },
   {
    "id": "elevation-42",
@@ -392,7 +402,8 @@
    "detail": "Inca citadel on a ridge in the Peruvian Andes",
    "value": 2430,
    "source": "https://en.wikipedia.org/wiki/Machu_Picchu",
-   "known": 1
+   "known": 1,
+   "fact": "Machu Picchu was built around 1450 and was abandoned roughly a century later."
   },
   {
    "id": "elevation-49",
@@ -400,7 +411,8 @@
    "detail": "Colombia's capital, on an Andean plateau",
    "value": 2640,
    "source": "https://en.wikipedia.org/wiki/Bogot%C3%A1",
-   "known": 1
+   "known": 1,
+   "fact": "Bogota's high flat plain was once a lake that lasted until around 30,000 years ago."
   },
   {
    "id": "elevation-50",
@@ -440,7 +452,8 @@
    "detail": "Andean lake shared by Peru and Bolivia, its surface",
    "value": 3812,
    "source": "https://en.wikipedia.org/wiki/Lake_Titicaca",
-   "known": 1
+   "known": 1,
+   "fact": "Lake Titicaca is often called the highest navigable lake in the world."
   },
   {
    "id": "elevation-55",
@@ -488,7 +501,8 @@
    "detail": "Climbers' camp on the Nepal side of the mountain",
    "value": 5364,
    "source": "https://en.wikipedia.org/wiki/Everest_base_camps",
-   "known": 1
+   "known": 1,
+   "fact": "Supplies reach Everest's south base camp by porters, usually helped by yaks."
   }
  ]
 }

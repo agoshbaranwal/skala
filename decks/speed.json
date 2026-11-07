@@ -49,7 +49,8 @@
    "detail": "Its usual walking pace",
    "value": 0.3,
    "source": "https://en.wikipedia.org/wiki/Gal%C3%A1pagos_tortoise",
-   "known": 1
+   "known": 1,
+   "fact": "On dry Galápagos islands, tortoises are smaller and have saddleback shells and long necks."
   },
   {
    "id": "speed-6",
@@ -65,7 +66,8 @@
    "detail": "Climbing as fast as it can",
    "value": 2.16,
    "source": "https://en.wikipedia.org/wiki/Sloth",
-   "known": 1
+   "known": 1,
+   "fact": "Extinct ground sloths once grew as big as elephants."
   },
   {
    "id": "speed-8",
@@ -81,7 +83,8 @@
    "detail": "Average pace at a street crossing",
    "value": 5,
    "source": "https://en.wikipedia.org/wiki/Walking",
-   "known": 1
+   "known": 1,
+   "fact": "Walking works like an upside down pendulum, with your body vaulting over each stiff leg."
   },
   {
    "id": "speed-10",
@@ -105,7 +108,8 @@
    "detail": "Usual cruising speed of a large dragonfly",
    "value": 16,
    "source": "https://en.wikipedia.org/wiki/Dragonfly",
-   "known": 1
+   "known": 1,
+   "fact": "Each eye of an adult dragonfly has nearly 24,000 parts called ommatidia."
   },
   {
    "id": "speed-13",
@@ -113,7 +117,8 @@
    "detail": "Top speed on land",
    "value": 25,
    "source": "https://en.wikipedia.org/wiki/Elephant",
-   "known": 1
+   "known": 1,
+   "fact": "An elephant's big ears help keep its body temperature steady and help it communicate."
   },
   {
    "id": "speed-14",
@@ -137,7 +142,8 @@
    "detail": "Peak speed in his world-record sprint",
    "value": 44.72,
    "source": "https://en.wikipedia.org/wiki/Footspeed",
-   "known": 1
+   "known": 1,
+   "fact": "Top sprinters can have 80% fast-twitch muscle fibres, while top distance runners may have only 20%."
   },
   {
    "id": "speed-17",
@@ -145,7 +151,8 @@
    "detail": "A burst of speed when disturbed",
    "value": 48,
    "source": "https://en.wikipedia.org/wiki/Blue_whale",
-   "known": 1
+   "known": 1,
+   "fact": "Scientists think a blue whale population off Chile could be a fifth subspecies."
   },
   {
    "id": "speed-18",
@@ -153,7 +160,8 @@
    "detail": "Flying between flowers while foraging",
    "value": 54,
    "source": "https://en.wikipedia.org/wiki/Bumblebee",
-   "known": 1
+   "known": 1,
+   "fact": "Bumblebee nests are small, sometimes holding as few as 50 bees."
   },
   {
    "id": "speed-19",
@@ -161,7 +169,8 @@
    "detail": "Bounding at full speed",
    "value": 60,
    "source": "https://en.wikipedia.org/wiki/Red_kangaroo",
-   "known": 1
+   "known": 1,
+   "fact": "Australians call adult male red kangaroos Big Reds."
   },
   {
    "id": "speed-20",
@@ -169,7 +178,8 @@
    "detail": "Fastest animal on two legs",
    "value": 70,
    "source": "https://en.wikipedia.org/wiki/Common_ostrich",
-   "known": 1
+   "known": 1,
+   "fact": "An ostrich can keep running at 55 km/h for a long time."
   },
   {
    "id": "speed-21",
@@ -201,7 +211,8 @@
    "detail": "Fastest land animal, reliably measured",
    "value": 104,
    "source": "https://en.wikipedia.org/wiki/Cheetah",
-   "known": 1
+   "known": 1,
+   "fact": "Cheetahs have black streaks on their faces that look like tear tracks."
   },
   {
    "id": "speed-25",
@@ -241,7 +252,8 @@
    "detail": "Falling belly-down before the parachute opens",
    "value": 200,
    "source": "https://en.wikipedia.org/wiki/Parachuting",
-   "known": 1
+   "known": 1,
+   "fact": "The first well documented parachute jump was in 1797, from a balloon over Paris."
   },
   {
    "id": "speed-30",
@@ -257,7 +269,8 @@
    "detail": "Fastest serve ever recorded",
    "value": 263,
    "source": "https://en.wikipedia.org/wiki/Fastest_recorded_tennis_serves",
-   "known": 1
+   "known": 1,
+   "fact": "The fastest serve on record is not official, because radars at Challenger events are not strictly calibrated."
   },
   {
    "id": "speed-32",
@@ -265,7 +278,8 @@
    "detail": "Top speed in passenger service",
    "value": 320,
    "source": "https://en.wikipedia.org/wiki/E5_Series_Shinkansen",
-   "known": 1
+   "known": 1,
+   "fact": "The E5 bullet train can tilt up to 1.5 degrees, so it can take curves at high speed."
   },
   {
    "id": "speed-33",
@@ -273,7 +287,8 @@
    "detail": "Diving on its prey",
    "value": 389,
    "source": "https://en.wikipedia.org/wiki/Peregrine_falcon",
-   "known": 1
+   "known": 1,
+   "fact": "The peregrine is the world's most widespread bird of prey, yet it is missing from New Zealand."
   },
   {
    "id": "speed-34",
@@ -313,7 +328,8 @@
    "detail": "Crossing the deep open ocean",
    "value": 800,
    "source": "https://en.wikipedia.org/wiki/Tsunami",
-   "known": 1
+   "known": 1,
+   "fact": "A tsunami can first look like a rapidly rising tide rather than a breaking wave."
   },
   {
    "id": "speed-39",
@@ -321,7 +337,8 @@
    "detail": "Usual cruising speed of an Airbus superjumbo",
    "value": 903,
    "source": "https://en.wikipedia.org/wiki/Airbus_A380",
-   "known": 1
+   "known": 1,
+   "fact": "The A380 can be certified for up to 853 passengers, though it typically seats 525."
   },
   {
    "id": "speed-40",
@@ -329,7 +346,8 @@
    "detail": "At room temperature",
    "value": 1235,
    "source": "https://en.wikipedia.org/wiki/Speed_of_sound",
-   "known": 1
+   "known": 1,
+   "fact": "Sound moves almost 15 times faster through iron than through air."
   },
   {
    "id": "speed-41",
@@ -353,7 +371,8 @@
    "detail": "Cruising speed of the supersonic airliner",
    "value": 2150,
    "source": "https://en.wikipedia.org/wiki/Concorde",
-   "known": 1
+   "known": 1,
+   "fact": "Concorde was narrow, seating just four across, with room for 92 to 128 passengers."
   },
   {
    "id": "speed-44",
@@ -401,7 +420,8 @@
    "detail": "Circling Earth in orbit",
    "value": 27600,
    "source": "https://en.wikipedia.org/wiki/International_Space_Station",
-   "known": 1
+   "known": 1,
+   "fact": "The space station circles Earth 15.5 times a day, once every 93 minutes."
   },
   {
    "id": "speed-50",
@@ -489,7 +509,8 @@
    "detail": "The cosmic speed limit, in a vacuum",
    "value": 1080000000,
    "source": "https://en.wikipedia.org/wiki/Speed_of_light",
-   "known": 1
+   "known": 1,
+   "fact": "A metre is officially defined by how far light travels in a tiny fraction of a second."
   }
  ]
 }

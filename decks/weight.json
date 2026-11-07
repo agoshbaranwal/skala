@@ -25,7 +25,8 @@
    "detail": "Official competition ball",
    "value": 0.0027,
    "source": "https://en.wikipedia.org/wiki/Table_tennis",
-   "known": 1
+   "known": 1,
+   "fact": "In table tennis, spin can bend the ball's path more than in other ball sports."
   },
   {
    "id": "weight-3",
@@ -33,7 +34,8 @@
    "detail": "Ordinary office printer paper",
    "value": 0.005,
    "source": "https://en.wikipedia.org/wiki/ISO_216",
-   "known": 1
+   "known": 1,
+   "fact": "Fold a sheet of this paper in half and each half keeps the same shape."
   },
   {
    "id": "weight-4",
@@ -41,7 +43,8 @@
    "detail": "Coin used across the eurozone",
    "value": 0.0075,
    "source": "https://en.wikipedia.org/wiki/1_euro_coin",
-   "known": 1
+   "known": 1,
+   "fact": "A Belgian artist won a Europe-wide competition to design the euro coin's shared side."
   },
   {
    "id": "weight-5",
@@ -73,7 +76,8 @@
    "detail": "Heaviest allowed under the rules",
    "value": 0.0459,
    "source": "https://en.wikipedia.org/wiki/Golf_ball",
-   "known": 1
+   "known": 1,
+   "fact": "It is commonly believed that early golf balls were hard wooden ones made from beech and box."
   },
   {
    "id": "weight-9",
@@ -81,7 +85,8 @@
    "detail": "Approved for official matches",
    "value": 0.058,
    "source": "https://en.wikipedia.org/wiki/Tennis_ball",
-   "known": 1
+   "known": 1,
+   "fact": "Yellow and white are the only colours the ITF approves for tennis balls."
   },
   {
    "id": "weight-10",
@@ -105,7 +110,8 @@
    "detail": "Full-size match ball",
    "value": 0.43,
    "source": "https://en.wikipedia.org/wiki/Ball_(association_football)",
-   "known": 1
+   "known": 1,
+   "fact": "The classic 32-panel football design was developed in 1962 by Eigil Nielsen."
   },
   {
    "id": "weight-13",
@@ -113,7 +119,8 @@
    "detail": "Full-size men's ball",
    "value": 0.6,
    "source": "https://en.wikipedia.org/wiki/Basketball_(ball)",
-   "known": 1
+   "known": 1,
+   "fact": "Some training basketballs are nearly 2 feet across."
   },
   {
    "id": "weight-14",
@@ -129,7 +136,8 @@
    "detail": "Enough to fill a big water bottle",
    "value": 1,
    "source": "https://en.wikipedia.org/wiki/Litre",
-   "known": 1
+   "known": 1,
+   "fact": "The word litre comes from an old Greek word for a unit of weight, not volume."
   },
   {
    "id": "weight-16",
@@ -161,7 +169,8 @@
    "detail": "Adult pet cat, typical",
    "value": 4.5,
    "source": "https://en.wikipedia.org/wiki/Cat",
-   "known": 1
+   "known": 1,
+   "fact": "Cats can hear sounds too faint or too high for human ears."
   },
   {
    "id": "weight-20",
@@ -249,7 +258,8 @@
    "detail": "Adult male, average",
    "value": 190,
    "source": "https://en.wikipedia.org/wiki/Lion",
-   "known": 1
+   "known": 1,
+   "fact": "A lion pride is made of related females and cubs, with a few unrelated males."
   },
   {
    "id": "weight-31",
@@ -265,7 +275,8 @@
    "detail": "Black-and-white dairy cow, adult",
    "value": 680,
    "source": "https://en.wikipedia.org/wiki/Holstein_Friesian",
-   "known": 1
+   "known": 1,
+   "fact": "President William Howard Taft once had a Holstein cow named Pauline."
   },
   {
    "id": "weight-33",
@@ -273,7 +284,9 @@
    "detail": "Lowest allowed, with driver, no fuel",
    "value": 768,
    "source": "https://www.formula1.com/en/latest/article/from-smaller-cars-to-a-bigger-budget-cap-12-rule-changes-you-need-to-know-in.56uUTFhB0z5j3iZfhC0rGP",
-   "known": 1
+   "known": 1,
+   "fact": "An F1 engine can make up to 950 hp, enough for speeds up to 375 km/h.",
+   "factSource": "https://en.wikipedia.org/wiki/Formula_One_car"
   },
   {
    "id": "weight-34",
@@ -289,7 +302,8 @@
    "detail": "Adult male, average",
    "value": 1192,
    "source": "https://en.wikipedia.org/wiki/Giraffe",
-   "known": 1
+   "known": 1,
+   "fact": "Giraffes are the tallest land animals and the largest ruminants on Earth."
   },
   {
    "id": "weight-36",
@@ -297,7 +311,8 @@
    "detail": "Adult male, average",
    "value": 1500,
    "source": "https://en.wikipedia.org/wiki/Hippopotamus",
-   "known": 1
+   "known": 1,
+   "fact": "Hippos look like pigs, but their closest living relatives are whales and dolphins."
   },
   {
    "id": "weight-37",
@@ -321,7 +336,8 @@
    "detail": "Adult male, average",
    "value": 6000,
    "source": "https://en.wikipedia.org/wiki/African_bush_elephant",
-   "known": 1
+   "known": 1,
+   "fact": "African elephants carry a baby for about 22 months, the longest of any mammal."
   },
   {
    "id": "weight-40",
@@ -393,7 +409,8 @@
    "detail": "Heaviest one ever weighed",
    "value": 190000,
    "source": "https://en.wikipedia.org/wiki/Blue_whale",
-   "known": 1
+   "known": 1,
+   "fact": "The blue whale is the largest animal known to have ever existed."
   },
   {
    "id": "weight-49",
@@ -409,7 +426,8 @@
    "detail": "The whole station in orbit",
    "value": 450000,
    "source": "https://en.wikipedia.org/wiki/International_Space_Station",
-   "known": 1
+   "known": 1,
+   "fact": "The space station circles Earth roughly every 93 minutes, about 15.5 times a day."
   },
   {
    "id": "weight-51",
@@ -417,7 +435,8 @@
    "detail": "The double-deck A380, full at take-off",
    "value": 575000,
    "source": "https://en.wikipedia.org/wiki/Airbus_A380",
-   "known": 1
+   "known": 1,
+   "fact": "The A380 is the only jet airliner with two full-length decks."
   },
   {
    "id": "weight-52",
@@ -449,7 +468,8 @@
    "detail": "Paris landmark, with all its fittings",
    "value": 10100000,
    "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
-   "known": 1
+   "known": 1,
+   "fact": "Leading French artists first criticised the Eiffel Tower, yet it became a global icon."
   },
   {
    "id": "weight-56",
@@ -473,7 +493,8 @@
    "detail": "Art deco skyscraper in New York",
    "value": 331000000,
    "source": "https://en.wikipedia.org/wiki/Empire_State_Building",
-   "known": 1
+   "known": 1,
+   "fact": "The Empire State Building is named after New York's nickname, the Empire State."
   },
   {
    "id": "weight-59",
@@ -497,7 +518,8 @@
    "detail": "Egypt's biggest pyramid",
    "value": 6000000000,
    "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
-   "known": 1
+   "known": 1,
+   "fact": "The Great Pyramid shrank from 146.6 m to 138.5 m when its smooth casing stones were removed."
   }
  ]
 }

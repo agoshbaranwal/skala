@@ -73,7 +73,9 @@
    "detail": "Japanese soup of dashi and miso paste",
    "value": 15,
    "source": "https://www.justonecookbook.com/miso-soup/",
-   "known": 1
+   "known": 1,
+   "fact": "Miso soup is often one part of a Japanese 'one soup, three dishes' meal.",
+   "factSource": "https://en.wikipedia.org/wiki/Miso_soup"
   },
   {
    "id": "preptime-9",
@@ -81,7 +83,9 @@
    "detail": "Roman pasta with egg, cheese and guanciale",
    "value": 20,
    "source": "https://www.recipetineats.com/carbonara/",
-   "known": 1
+   "known": 1,
+   "fact": "The name carbonara first showed up in print in a 1939 newspaper from the Dutch East Indies.",
+   "factSource": "https://en.wikipedia.org/wiki/Spaghetti_carbonara"
   },
   {
    "id": "preptime-10",
@@ -97,7 +101,9 @@
    "detail": "Thai stir-fried rice noodles",
    "value": 30,
    "source": "https://www.recipetineats.com/chicken-pad-thai/",
-   "known": 1
+   "known": 1,
+   "fact": "Pad thai is a modern dish, invented in the mid-20th century.",
+   "factSource": "https://en.wikipedia.org/wiki/Pad_thai"
   },
   {
    "id": "preptime-12",
@@ -169,7 +175,9 @@
    "detail": "British battered fish with fried potatoes",
    "value": 90,
    "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/fish-and-chips-recipe-3361513",
-   "known": 1
+   "known": 1,
+   "fact": "Fish and chips was one of the few UK foods that was never rationed in the wars.",
+   "factSource": "https://en.wikipedia.org/wiki/Fish_and_chips"
   },
   {
    "id": "preptime-21",
@@ -209,7 +217,9 @@
    "detail": "Italian coffee and mascarpone dessert, chilled",
    "value": 166,
    "source": "https://www.giallozafferano.com/recipes/Tiramisu.html",
-   "known": 1
+   "known": 1,
+   "fact": "Tiramisu means 'pick me up' in Italian.",
+   "factSource": "https://en.wikipedia.org/wiki/Tiramisu"
   },
   {
    "id": "preptime-26",
@@ -217,7 +227,9 @@
    "detail": "Layered filo pastry with nuts and honey",
    "value": 180,
    "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/mixed-nut-honey-baklava-recipe2-1928230",
-   "known": 1
+   "known": 1,
+   "fact": "An old poem mentions two hundred trays of baklava, some filled with lentils.",
+   "factSource": "https://en.wikipedia.org/wiki/Baklava"
   },
   {
    "id": "preptime-27",
@@ -241,7 +253,9 @@
    "detail": "Beef fillet baked in puff pastry",
    "value": 250,
    "source": "https://www.foodnetwork.com/recipes/nancy-fuller/beef-wellington-2383007",
-   "known": 1
+   "known": 1,
+   "fact": "Nobody knows exactly why Beef Wellington has its name, but the Duke of Wellington is the guess.",
+   "factSource": "https://en.wikipedia.org/wiki/Beef_Wellington"
   },
   {
    "id": "preptime-30",
@@ -249,7 +263,9 @@
    "detail": "Flaky French pastry, layered with butter",
    "value": 270,
    "source": "https://www.kingarthurbaking.com/recipes/bakers-croissants-recipe",
-   "known": 1
+   "known": 1,
+   "fact": "Crescent-shaped breads have been baked since the Renaissance, and crescent cakes maybe since antiquity.",
+   "factSource": "https://en.wikipedia.org/wiki/Croissant"
   },
   {
    "id": "preptime-31",
@@ -273,7 +289,9 @@
    "detail": "Vietnamese beef noodle soup, broth from scratch",
    "value": 360,
    "source": "https://thewoksoflife.com/pho-vietnamese-noodle-soup/",
-   "known": 1
+   "known": 1,
+   "fact": "Vietnam has its own Day of Pho, on December 12.",
+   "factSource": "https://en.wikipedia.org/wiki/Pho"
   },
   {
    "id": "preptime-34",
@@ -281,7 +299,9 @@
    "detail": "Neapolitan pizza with dough risen at home",
    "value": 405,
    "source": "https://www.giallozafferano.com/recipes/Pizza-Margherita.html",
-   "known": 1
+   "known": 1,
+   "fact": "Pizza Margherita is sometimes folded into four and wrapped in paper.",
+   "factSource": "https://en.wikipedia.org/wiki/Pizza_Margherita"
   },
   {
    "id": "preptime-35",
@@ -337,7 +357,9 @@
    "detail": "Crusty loaf raised with a wild starter",
    "value": 840,
    "source": "https://www.theclevercarrot.com/2014/01/sourdough-bread-a-beginners-guide/",
-   "known": 1
+   "known": 1,
+   "fact": "A sourdough bread from about 3700 BC was dug up in Switzerland.",
+   "factSource": "https://en.wikipedia.org/wiki/Sourdough_bread"
   },
   {
    "id": "preptime-42",
@@ -353,7 +375,9 @@
    "detail": "French loaf made with a pre-ferment",
    "value": 1190,
    "source": "https://www.kingarthurbaking.com/recipes/classic-baguettes-recipe",
-   "known": 1
+   "known": 1,
+   "fact": "In 2022, baguette know-how and culture was added to UNESCO's heritage lists.",
+   "factSource": "https://en.wikipedia.org/wiki/Baguette"
   },
   {
    "id": "preptime-44",
@@ -369,7 +393,9 @@
    "detail": "Fried balls of soaked dried chickpeas",
    "value": 1490,
    "source": "https://www.foodnetwork.com/recipes/tyler-florence/falafel-recipe-2102638",
-   "known": 1
+   "known": 1,
+   "fact": "In Egypt falafel is mostly made with fava beans, but in the Levant with chickpeas.",
+   "factSource": "https://en.wikipedia.org/wiki/Falafel"
   },
   {
    "id": "preptime-46",
@@ -393,7 +419,9 @@
    "detail": "Korean spiced cabbage, salted then fermented",
    "value": 1920,
    "source": "https://www.koreanbapsang.com/baechu-kimchi-napa-cabbage-kimchi/",
-   "known": 1
+   "known": 1,
+   "fact": "There are hundreds of types of kimchi, and it goes with almost every Korean meal.",
+   "factSource": "https://en.wikipedia.org/wiki/Kimchi"
   },
   {
    "id": "preptime-49",
@@ -441,7 +469,9 @@
    "detail": "Pork belly cured, then smoked at home",
    "value": 10425,
    "source": "https://www.americastestkitchen.com/recipes/15796-brown-sugar-black-pepper-homemade-bacon",
-   "known": 1
+   "known": 1,
+   "fact": "The word bacon comes from an old Germanic word meaning 'back meat'.",
+   "factSource": "https://en.wikipedia.org/wiki/Bacon"
   },
   {
    "id": "preptime-55",
@@ -449,7 +479,9 @@
    "detail": "Cucumbers fermented in a salty brine",
    "value": 14415,
    "source": "https://www.foodnetwork.com/recipes/alton-brown/dill-pickles-recipe-1950656",
-   "known": 1
+   "known": 1,
+   "fact": "A popular claim says pickled cucumbers were first made for workers building the Great Wall of China.",
+   "factSource": "https://en.wikipedia.org/wiki/Dill_pickles"
   },
   {
    "id": "preptime-56",
@@ -465,7 +497,9 @@
    "detail": "German fermented shredded cabbage",
    "value": 30285,
    "source": "https://www.tasteofhome.com/recipes/homemade-sauerkraut/",
-   "known": 1
+   "known": 1,
+   "fact": "Despite its German name, sauerkraut did not originate in Germany.",
+   "factSource": "https://en.wikipedia.org/wiki/Sauerkraut"
   },
   {
    "id": "preptime-58",
@@ -473,7 +507,9 @@
    "detail": "Fermented sweet tea, flavoured and bottled",
    "value": 35280,
    "source": "https://www.foodnetwork.com/recipes/alton-brown/mango-ginger-kombucha-9874063",
-   "known": 1
+   "known": 1,
+   "fact": "Kombucha shares its name with a Japanese seaweed tea, but they are unrelated drinks.",
+   "factSource": "https://en.wikipedia.org/wiki/Kombucha"
   },
   {
    "id": "preptime-59",

@@ -15,7 +15,9 @@
    "detail": "The Weeknd, 2019",
    "value": 5670000000,
    "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
-   "known": 1
+   "known": 1,
+   "fact": "Blinding Lights was the first song to hold a place in the top ten for an entire year.",
+   "factSource": "https://en.wikipedia.org/wiki/Blinding_Lights"
   },
   {
    "id": "streams-2",
@@ -23,7 +25,9 @@
    "detail": "Ed Sheeran, 2017",
    "value": 5170000000,
    "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
-   "known": 1
+   "known": 1,
+   "fact": "Shape of You stayed at number one in Canada for 16 weeks in a row, tying a record.",
+   "factSource": "https://en.wikipedia.org/wiki/Shape_of_You"
   },
   {
    "id": "streams-3",
@@ -55,7 +59,9 @@
    "detail": "The Police, 1983",
    "value": 3850000000,
    "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
-   "known": 1
+   "known": 1,
+   "fact": "BMI named Every Breath You Take the most played song in radio history.",
+   "factSource": "https://en.wikipedia.org/wiki/Every_Breath_You_Take"
   },
   {
    "id": "streams-7",
@@ -71,7 +77,9 @@
    "detail": "Linkin Park, 2000",
    "value": 3450000000,
    "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
-   "known": 1
+   "known": 1,
+   "fact": "In the End reached number two in the US, the highest chart peak Linkin Park ever had.",
+   "factSource": "https://en.wikipedia.org/wiki/In_the_End"
   },
   {
    "id": "streams-9",
@@ -79,7 +87,9 @@
    "detail": "Queen, 1975",
    "value": 3320000000,
    "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
-   "known": 1
+   "known": 1,
+   "fact": "Queen copied Bohemian Rhapsody across eight generations of 24-track tape, for nearly 200 tracks.",
+   "factSource": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody"
   },
   {
    "id": "streams-10",
@@ -87,7 +97,9 @@
    "detail": "Nirvana, 1991",
    "value": 3160000000,
    "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
-   "known": 1
+   "known": 1,
+   "fact": "Its title came from a phrase about a deodorant called Teen Spirit, which Cobain took for a slogan.",
+   "factSource": "https://en.wikipedia.org/wiki/Smells_Like_Teen_Spirit"
   },
   {
    "id": "streams-11",
@@ -95,7 +107,9 @@
    "detail": "a-ha, 1984",
    "value": 2990000000,
    "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
-   "known": 1
+   "known": 1,
+   "fact": "The Take On Me video, with the band in live-action pencil sketch animation, won six awards.",
+   "factSource": "https://en.wikipedia.org/wiki/Take_On_Me"
   },
   {
    "id": "streams-12",
@@ -111,7 +125,9 @@
    "detail": "Coolio featuring L.V., 1995",
    "value": 2700000000,
    "source": "https://kworb.net/spotify/songs.html",
-   "known": 1
+   "known": 1,
+   "fact": "Gangsta's Paradise was the first rap single ever to go straight in at number one in Britain.",
+   "factSource": "https://en.wikipedia.org/wiki/Gangsta%27s_Paradise"
   },
   {
    "id": "streams-14",
@@ -135,7 +151,9 @@
    "detail": "Luis Fonsi and Daddy Yankee, 2017",
    "value": 2240000000,
    "source": "https://kworb.net/spotify/artist/4VMYDCV2IEDYJArk749S6m_songs.html",
-   "known": 1
+   "known": 1,
+   "fact": "Despacito topped the charts in 47 countries.",
+   "factSource": "https://en.wikipedia.org/wiki/Despacito"
   },
   {
    "id": "streams-17",
@@ -175,7 +193,9 @@
    "detail": "Bee Gees, 1977",
    "value": 1620000000,
    "source": "https://kworb.net/spotify/songs.html",
-   "known": 1
+   "known": 1,
+   "fact": "Stayin' Alive was the second of six US number ones in a row for the Bee Gees.",
+   "factSource": "https://en.wikipedia.org/wiki/Stayin%27_Alive"
   },
   {
    "id": "streams-22",
@@ -191,7 +211,9 @@
    "detail": "Elvis Presley, 1961",
    "value": 1420000000,
    "source": "https://kworb.net/spotify/artist/43ZHCT0cAZBISjO8DG9PnE_songs.html",
-   "known": 1
+   "known": 1,
+   "fact": "Elvis's song borrows its tune from a French love song written in 1784.",
+   "factSource": "https://en.wikipedia.org/wiki/Can%27t_Help_Falling_in_Love"
   },
   {
    "id": "streams-24",
@@ -215,7 +237,9 @@
    "detail": "Shakira, World Cup song, 2010",
    "value": 1180000000,
    "source": "https://kworb.net/spotify/artist/0EmeFodog0BfCgMzAIvKQp_songs.html",
-   "known": 1
+   "known": 1,
+   "fact": "Waka Waka is built on an older Cameroonian song called Zamina Mina.",
+   "factSource": "https://en.wikipedia.org/wiki/Waka_Waka_(This_Time_for_Africa)"
   },
   {
    "id": "streams-27",
@@ -287,7 +311,9 @@
    "detail": "Aqua, 1997",
    "value": 790000000,
    "source": "https://kworb.net/spotify/songs.html",
-   "known": 1
+   "known": 1,
+   "fact": "Barbie Girl was inspired by an exhibit on kitsch culture that featured Barbie dolls.",
+   "factSource": "https://en.wikipedia.org/wiki/Barbie_Girl"
   },
   {
    "id": "streams-36",
@@ -295,7 +321,9 @@
    "detail": "Psy, 2012",
    "value": 710000000,
    "source": "https://kworb.net/spotify/artist/2dd5mrQZvg6SmahdgVKDzh_songs.html",
-   "known": 1
+   "known": 1,
+   "fact": "At number two, Gangnam Style was the highest charting US song by a South Korean artist at the time.",
+   "factSource": "https://en.wikipedia.org/wiki/Gangnam_Style"
   },
   {
    "id": "streams-37",

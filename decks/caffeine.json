@@ -1,0 +1,526 @@
+{
+ "id": "caffeine",
+ "name": "Caffeine",
+ "group": "Food and time",
+ "property": "Caffeine",
+ "top": "Most caffeine",
+ "bottom": "Least caffeine",
+ "format": {
+  "suffix": " mg",
+  "compactFrom": null
+ },
+ "cards": [
+  {
+   "id": "caffeine-1",
+   "label": "Sprite",
+   "detail": "One 12 fl oz (355 ml) can of lemon-lime soda",
+   "value": 0,
+   "known": 1,
+   "source": "https://www.caffeineinformer.com/caffeine-content/sprite"
+  },
+  {
+   "id": "caffeine-2",
+   "label": "Decaf coffee",
+   "detail": "One 8 fl oz (237 ml) cup, brewed",
+   "value": 5.6,
+   "known": 1,
+   "source": "https://www.caffeineinformer.com/caffeine-content/coffee-decaf-brewed",
+   "fact": "A regular 240 ml cup of drip coffee has around 95 mg.",
+   "factSource": "https://en.wikipedia.org/wiki/Espresso"
+  },
+  {
+   "id": "caffeine-3",
+   "label": "Kit Kat bar",
+   "detail": "One 42 g chocolate wafer bar",
+   "value": 6,
+   "known": 1,
+   "source": "https://www.caffeineinformer.com/caffeine-content/kit-kat",
+   "fact": "A can of Coca-Cola has about six times as much (34 mg).",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/coca-cola-classic"
+  },
+  {
+   "id": "caffeine-4",
+   "label": "Milk chocolate",
+   "detail": "100 g of plain milk chocolate",
+   "value": 20,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Caffeine",
+   "fact": "Dark chocolate with 60-69% cocoa has over four times as much per 100 g (86 mg)."
+  },
+  {
+   "id": "caffeine-5",
+   "label": "Root beer",
+   "detail": "One 12 fl oz (355 ml) can of Barq's",
+   "value": 22,
+   "known": 3,
+   "source": "https://www.caffeineinformer.com/caffeine-content/barqs-root-beer",
+   "fact": "Root beer began as a type of brewed small beer.",
+   "factSource": "https://en.wikipedia.org/wiki/Root_beer"
+  },
+  {
+   "id": "caffeine-6",
+   "label": "Nestea iced tea",
+   "detail": "One 16.9 fl oz (500 ml) bottle",
+   "value": 23,
+   "known": 2,
+   "source": "https://www.caffeineinformer.com/caffeine-content/nestea-iced-tea",
+   "fact": "A bigger bottle than a Coca-Cola can, yet less caffeine than its 34 mg.",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/coca-cola-classic"
+  },
+  {
+   "id": "caffeine-7",
+   "label": "Lipton iced tea",
+   "detail": "One 20 fl oz (590 ml) bottle",
+   "value": 25,
+   "known": 1,
+   "source": "https://www.caffeineinformer.com/caffeine-content/lipton-iced-tea",
+   "fact": "Bigger than a 12 oz can of Coca-Cola, yet with less caffeine than its 34 mg.",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/coca-cola-classic"
+  },
+  {
+   "id": "caffeine-8",
+   "label": "White tea",
+   "detail": "One 8 fl oz (237 ml) cup, brewed",
+   "value": 28,
+   "known": 3,
+   "source": "https://www.caffeineinformer.com/caffeine-content/white-tea",
+   "fact": "Oolong tea in the same size cup has 37 mg.",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/oolong-tea"
+  },
+  {
+   "id": "caffeine-9",
+   "label": "Guarana Antarctica",
+   "detail": "One 350 ml can of Brazilian guarana soda",
+   "value": 30,
+   "known": 3,
+   "source": "https://en.wikipedia.org/wiki/Caffeine",
+   "fact": "The same table lists Coca-Cola at 34 mg for a 355 ml can."
+  },
+  {
+   "id": "caffeine-10",
+   "label": "Anacin tablet",
+   "detail": "One Anacin Regular Strength tablet",
+   "value": 32,
+   "known": 3,
+   "source": "https://en.wikipedia.org/wiki/Anacin",
+   "fact": "Anacin, trademarked in 1918, is one of the oldest pain relief brands in the United States."
+  },
+  {
+   "id": "caffeine-11",
+   "label": "Coca-Cola",
+   "detail": "One 12 fl oz (355 ml) can",
+   "value": 34,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Coca-Cola",
+   "fact": "Diet Coke has a third more caffeine in the same size can (46 mg).",
+   "factSource": "https://en.wikipedia.org/wiki/Diet_Coke"
+  },
+  {
+   "id": "caffeine-12",
+   "label": "Oolong tea",
+   "detail": "One 8 fl oz cup, brewed",
+   "value": 37,
+   "known": 2,
+   "source": "https://www.caffeineinformer.com/caffeine-content/oolong-tea",
+   "fact": "Black tea in the same size cup has 47 mg.",
+   "factSource": "https://en.wikipedia.org/wiki/Black_tea"
+  },
+  {
+   "id": "caffeine-13",
+   "label": "Pepsi",
+   "detail": "One 12 fl oz (355 ml) can",
+   "value": 38,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Pepsi",
+   "fact": "Coca-Cola's can of the same size has 34 mg.",
+   "factSource": "https://en.wikipedia.org/wiki/Coca-Cola"
+  },
+  {
+   "id": "caffeine-14",
+   "label": "Dr Pepper",
+   "detail": "One 12 fl oz (355 ml) can",
+   "value": 42,
+   "known": 1,
+   "source": "https://www.caffeineinformer.com/caffeine-content/dr-pepper",
+   "fact": "More than Pepsi (38 mg) or Coca-Cola (34 mg) in the same size can.",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/pepsi-cola"
+  },
+  {
+   "id": "caffeine-15",
+   "label": "Starbucks Refresher",
+   "detail": "One 16 fl oz (473 ml) cold fruit drink",
+   "value": 45,
+   "known": 3,
+   "source": "https://www.caffeineinformer.com/caffeine-content/starbucks-refreshers",
+   "fact": "A 16 oz Grande brewed coffee from the same chain has 310 mg.",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/starbucks-grande-coffee"
+  },
+  {
+   "id": "caffeine-16",
+   "label": "Diet Coke",
+   "detail": "One 12 fl oz (355 ml) can",
+   "value": 46,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Diet_Coke",
+   "fact": "It has a third more than regular Coca-Cola, whose can has 34 mg."
+  },
+  {
+   "id": "caffeine-17",
+   "label": "Black tea",
+   "detail": "One 8 fl oz (237 ml) cup, no sweetener",
+   "value": 47,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Black_tea",
+   "fact": "More than a can of Coca-Cola, which has 34 mg.",
+   "factSource": "https://en.wikipedia.org/wiki/Coca-Cola"
+  },
+  {
+   "id": "caffeine-18",
+   "label": "Chai tea",
+   "detail": "One 8 fl oz (237 ml) cup",
+   "value": 50,
+   "known": 1,
+   "source": "https://www.caffeineinformer.com/caffeine-content/chai-tea",
+   "fact": "The word chai traces back to cha, the Chinese word for tea.",
+   "factSource": "https://en.wikipedia.org/wiki/Chai_tea"
+  },
+  {
+   "id": "caffeine-19",
+   "label": "Surge",
+   "detail": "One 12 fl oz (355 ml) can of citrus soda from the 1990s",
+   "value": 51,
+   "known": 3,
+   "source": "https://en.wikipedia.org/wiki/Surge_(drink)",
+   "fact": "Surge began in Norway as Urge in 1996, then came to the United States as Surge in 1997."
+  },
+  {
+   "id": "caffeine-20",
+   "label": "Mountain Dew",
+   "detail": "One 12 fl oz (355 ml) can",
+   "value": 54,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Mountain_Dew",
+   "fact": "Mountain Dew was first made in 1940 by two Tennessee bottlers, Barney and Ally Hartman."
+  },
+  {
+   "id": "caffeine-21",
+   "label": "Lipton black tea",
+   "detail": "One 8 fl oz (237 ml) cup, brewed from a tea bag",
+   "value": 55,
+   "known": 1,
+   "source": "https://www.caffeineinformer.com/caffeine-content/lipton-tea",
+   "fact": "Lipton's iced tea in a 20 oz bottle has only 25 mg.",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/lipton-iced-tea"
+  },
+  {
+   "id": "caffeine-22",
+   "label": "Instant coffee",
+   "detail": "One 8 fl oz (237 ml) cup",
+   "value": 57,
+   "known": 1,
+   "source": "https://www.caffeineinformer.com/caffeine-content/coffee-instant",
+   "fact": "A 240 ml cup of drip coffee has around 95 mg.",
+   "factSource": "https://en.wikipedia.org/wiki/Espresso"
+  },
+  {
+   "id": "caffeine-23",
+   "label": "Green tea",
+   "detail": "One 8 fl oz (237 ml) cup, brewed",
+   "value": 18,
+   "known": 1,
+   "source": "https://www.caffeineinformer.com/caffeine-content/green-tea",
+   "fact": "Green tea is made from Camellia sinensis leaves that skip the withering and oxidation steps.",
+   "factSource": "https://en.wikipedia.org/wiki/Green_tea"
+  },
+  {
+   "id": "caffeine-24",
+   "label": "Matcha",
+   "detail": "One 8 fl oz (237 ml) cup of whisked green tea powder",
+   "value": 64,
+   "known": 1,
+   "source": "https://www.caffeineinformer.com/caffeine-content/matcha-green-tea",
+   "fact": "Regular brewed green tea in the same size cup has 18 mg.",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/green-tea"
+  },
+  {
+   "id": "caffeine-25",
+   "label": "Espresso",
+   "detail": "One 30 ml (1 fl oz) shot",
+   "value": 65,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Espresso",
+   "fact": "A 240 ml cup of drip coffee has more, about 95 mg."
+  },
+  {
+   "id": "caffeine-26",
+   "label": "Red Bull",
+   "detail": "One 250 ml can",
+   "value": 80,
+   "known": 1,
+   "source": "https://www.caffeineinformer.com/caffeine-content/red-bull",
+   "fact": "Krating Daeng, its Thai original, also has 80 mg in a 250 ml can.",
+   "factSource": "https://en.wikipedia.org/wiki/Krating_Daeng"
+  },
+  {
+   "id": "caffeine-27",
+   "label": "Yerba mate",
+   "detail": "6 g of loose leaf, brewed (Guayaki)",
+   "value": 85,
+   "known": 3,
+   "source": "https://en.wikipedia.org/wiki/Caffeine",
+   "fact": "A 6-ounce cup of coffee typically holds 50-175 mg."
+  },
+  {
+   "id": "caffeine-28",
+   "label": "Dark chocolate",
+   "detail": "100 g of dark chocolate, 60-69% cocoa",
+   "value": 86,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Caffeine",
+   "fact": "Plain milk chocolate has about 20 mg per 100 g."
+  },
+  {
+   "id": "caffeine-29",
+   "label": "Drip coffee",
+   "detail": "One 240 ml (8 fl oz) cup",
+   "value": 95,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Espresso",
+   "fact": "A single 30 ml espresso shot holds roughly 65 mg."
+  },
+  {
+   "id": "caffeine-30",
+   "label": "Coke Zero Sugar",
+   "detail": "One 1-litre bottle",
+   "value": 96,
+   "known": 2,
+   "source": "https://en.wikipedia.org/wiki/Coca-Cola_Zero_Sugar",
+   "fact": "Per 355 ml can that works out at about 34 mg, the same as Coca-Cola.",
+   "factSource": "https://en.wikipedia.org/wiki/Coca-Cola"
+  },
+  {
+   "id": "caffeine-31",
+   "label": "Caffeine pill",
+   "detail": "One regular-strength tablet",
+   "value": 100,
+   "known": 2,
+   "source": "https://en.wikipedia.org/wiki/Caffeine",
+   "fact": "NoDoz tablets sold in shops hold the same amount."
+  },
+  {
+   "id": "caffeine-32",
+   "label": "Folgers coffee",
+   "detail": "One 8 fl oz (237 ml) cup, brewed",
+   "value": 112,
+   "known": 3,
+   "source": "https://www.caffeineinformer.com/caffeine-content/folgers",
+   "fact": "The company behind Folgers coffee began in San Francisco in 1850.",
+   "factSource": "https://en.wikipedia.org/wiki/Folgers_Coffee"
+  },
+  {
+   "id": "caffeine-33",
+   "label": "McDonald's iced coffee",
+   "detail": "One 11.5 fl oz (340 ml) cup",
+   "value": 133,
+   "known": 2,
+   "source": "https://www.caffeineinformer.com/caffeine-content/mcdonalds-iced-coffee",
+   "fact": "Their latte has 142 mg in a bigger 16 oz cup.",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/mcdonalds-latte"
+  },
+  {
+   "id": "caffeine-34",
+   "label": "Mountain Dew Amp",
+   "detail": "One 16 fl oz (473 ml) can",
+   "value": 142,
+   "known": 3,
+   "source": "https://www.caffeineinformer.com/caffeine-content/amp-energy-drink",
+   "fact": "Amp Energy went solo in 2009, then returned to Mountain Dew branding in 2018.",
+   "factSource": "https://en.wikipedia.org/wiki/Mountain_Dew_Amp"
+  },
+  {
+   "id": "caffeine-35",
+   "label": "Monster Energy",
+   "detail": "One 16 fl oz (473 ml) can",
+   "value": 160,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Monster_Energy",
+   "fact": "Java Monster Vanilla and Mocha go up to 300 mg per can."
+  },
+  {
+   "id": "caffeine-36",
+   "label": "Dunkin' latte",
+   "detail": "One 14 fl oz (414 ml) cup",
+   "value": 166,
+   "known": 2,
+   "source": "https://www.caffeineinformer.com/caffeine-content/dunkin-donuts-latte",
+   "fact": "Plain brewed coffee at the same chain, same 14 oz size, has 210 mg.",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/dunkin-donuts-coffee"
+  },
+  {
+   "id": "caffeine-37",
+   "label": "Panera coffee",
+   "detail": "One 16 fl oz (473 ml) cup, brewed",
+   "value": 189,
+   "known": 3,
+   "source": "https://www.caffeineinformer.com/caffeine-content/panera-bread-coffee",
+   "fact": "A 16 oz Grande from Starbucks has 310 mg.",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/starbucks-grande-coffee"
+  },
+  {
+   "id": "caffeine-38",
+   "label": "Celsius",
+   "detail": "One 12 fl oz (355 ml) can of fitness energy drink",
+   "value": 200,
+   "known": 2,
+   "source": "https://www.caffeineinformer.com/caffeine-content/celsius-energy-drink"
+  },
+  {
+   "id": "caffeine-39",
+   "label": "Starbucks cold brew",
+   "detail": "One 16 fl oz (473 ml) cup",
+   "value": 205,
+   "known": 2,
+   "source": "https://www.caffeineinformer.com/caffeine-content/starbucks-cold-brew",
+   "fact": "Their nitro cold brew in the same size has 280 mg.",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/starbucks-nitro-cold-brew"
+  },
+  {
+   "id": "caffeine-40",
+   "label": "Dunkin' brewed coffee",
+   "detail": "One 14 fl oz (414 ml) cup",
+   "value": 210,
+   "known": 2,
+   "source": "https://www.caffeineinformer.com/caffeine-content/dunkin-donuts-coffee",
+   "fact": "Its iced coffee has 294 mg, in a 24 oz cup.",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/dunkin-iced-coffee"
+  },
+  {
+   "id": "caffeine-41",
+   "label": "Costa coffee",
+   "detail": "One 299 ml cup, brewed",
+   "value": 241,
+   "known": 3,
+   "source": "https://www.caffeineinformer.com/caffeine-content/costa-coffee",
+   "fact": "Costa Coffee began in 1971 as two brothers' wholesale business, supplying roasted coffee to caterers.",
+   "factSource": "https://en.wikipedia.org/wiki/Costa_Coffee"
+  },
+  {
+   "id": "caffeine-42",
+   "label": "Seattle's Best coffee",
+   "detail": "One 12 fl oz (355 ml) cup, brewed",
+   "value": 260,
+   "known": 3,
+   "source": "https://www.caffeineinformer.com/caffeine-content/seattles-best-coffee",
+   "fact": "Starbucks still roasts the coffee for Seattle's Best, even though it sold the brand in 2022.",
+   "factSource": "https://en.wikipedia.org/wiki/Seattle%27s_Best_Coffee"
+  },
+  {
+   "id": "caffeine-43",
+   "label": "Starbucks nitro cold brew",
+   "detail": "One 16 fl oz (473 ml) cup",
+   "value": 280,
+   "known": 3,
+   "source": "https://www.caffeineinformer.com/caffeine-content/starbucks-nitro-cold-brew",
+   "fact": "Their regular cold brew in the same size has 205 mg.",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/starbucks-cold-brew"
+  },
+  {
+   "id": "caffeine-44",
+   "label": "Dunkin' iced coffee",
+   "detail": "One 24 fl oz (710 ml) cup",
+   "value": 294,
+   "known": 2,
+   "source": "https://www.caffeineinformer.com/caffeine-content/dunkin-iced-coffee",
+   "fact": "Its hot coffee, in a 14 oz cup, has 210 mg.",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/dunkin-donuts-coffee"
+  },
+  {
+   "id": "caffeine-45",
+   "label": "Bang Energy",
+   "detail": "One 16 fl oz (473 ml) can",
+   "value": 300,
+   "known": 2,
+   "source": "https://www.caffeineinformer.com/caffeine-content/bang-energy-drink",
+   "fact": "Reign Total Body Fuel also lists 300 mg per 16 oz can.",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/reign-energy-drink"
+  },
+  {
+   "id": "caffeine-46",
+   "label": "Caribou coffee",
+   "detail": "One 16 fl oz (473 ml) cup, brewed",
+   "value": 305,
+   "known": 3,
+   "source": "https://www.caffeineinformer.com/caffeine-content/caribou-coffee",
+   "fact": "Caribou Coffee's founder got the idea for a coffee company after a trip to Denali in Alaska.",
+   "factSource": "https://en.wikipedia.org/wiki/Caribou_Coffee"
+  },
+  {
+   "id": "caffeine-47",
+   "label": "Starbucks Grande coffee",
+   "detail": "One 16 fl oz (473 ml) cup, brewed",
+   "value": 310,
+   "known": 1,
+   "source": "https://www.caffeineinformer.com/caffeine-content/starbucks-grande-coffee",
+   "fact": "The same chain's nitro cold brew in this size has 280 mg.",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/starbucks-nitro-cold-brew"
+  },
+  {
+   "id": "caffeine-48",
+   "label": "Death Wish coffee",
+   "detail": "One 12 fl oz (355 ml) cup brewed from extra-strong grounds",
+   "value": 728,
+   "known": 3,
+   "source": "https://www.caffeineinformer.com/caffeine-content/death-wish-coffee"
+  },
+  {
+   "id": "caffeine-49",
+   "label": "Hot chocolate",
+   "detail": "100 g of the drink",
+   "value": 2,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Hot_chocolate",
+   "fact": "Dark chocolate holds over 40 times as much per 100 g (86 mg).",
+   "factSource": "https://en.wikipedia.org/wiki/Caffeine"
+  },
+  {
+   "id": "caffeine-50",
+   "label": "Chocolate milk",
+   "detail": "One 244 g (1 cup) glass",
+   "value": 2.44,
+   "known": 1,
+   "source": "https://en.wikipedia.org/wiki/Chocolate_milk",
+   "fact": "Less than half the caffeine of a cup of decaf coffee (5.6 mg).",
+   "factSource": "https://www.caffeineinformer.com/caffeine-content/coffee-decaf-brewed"
+  },
+  {
+   "id": "caffeine-51",
+   "label": "Diet Dr Pepper",
+   "detail": "One 12 fl oz (355 ml) can",
+   "value": 41,
+   "known": 2,
+   "source": "https://www.caffeineinformer.com/caffeine-content/diet-dr-pepper",
+   "fact": "In 1966 the US food regulator decided Dr Pepper is not a cola, root beer or fruit-flavoured drink.",
+   "factSource": "https://en.wikipedia.org/wiki/Diet_Dr_Pepper"
+  },
+  {
+   "id": "caffeine-52",
+   "label": "Dutch Bros coffee",
+   "detail": "One 20 fl oz (591 ml) cup, classic brew",
+   "value": 187,
+   "known": 3,
+   "source": "https://www.caffeineinformer.com/caffeine-content/dutch-bros-coffee",
+   "fact": "Dutch Bros began in 1992 when two brothers from a dairy farm family started an espresso cart.",
+   "factSource": "https://en.wikipedia.org/wiki/Dutch_Bros_Coffee"
+  },
+  {
+   "id": "caffeine-53",
+   "label": "Rockstar Pure Zero",
+   "detail": "One 16 fl oz (473 ml) can",
+   "value": 240,
+   "known": 3,
+   "source": "https://www.caffeineinformer.com/caffeine-content/rockstar-pure-zero",
+   "fact": "Monster's 16 oz can has 160 mg.",
+   "factSource": "https://en.wikipedia.org/wiki/Monster_Energy"
+  }
+ ]
+}

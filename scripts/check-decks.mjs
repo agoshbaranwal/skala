@@ -2,6 +2,7 @@
 // every card has its own wording and a source URL where its number can be checked.
 //   node scripts/check-decks.mjs                  every deck listed in decks/index.json
 //   node scripts/check-decks.mjs path/to/x.json   one deck file
+//   add --facts to also require a fact on every card (see decks/HOW-TO-WRITE-A-DECK.md)
 // Exit code 1 if anything is not fit to play.
 import fs from "node:fs";
 import path from "node:path";
@@ -9,7 +10,9 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const E = require("../src/engine.js");
-const MIN_CARDS = 45, MIN_EASY = 18, MIN_MEDIUM = 35, MIN_OBSCURE = 15;
+const MIN_CARDS = 45, MIN_EASY = 18, MIN_MEDIUM = 35, MIN_OBSCURE = 15, MAX_FACT = 110;
+const argv = process.argv.slice(2);
+const NEED_FACTS = argv.includes("--facts");
 
 function problemsIn(deck) {
   const problems = E.checkDeck(deck);
@@ -32,6 +35,13 @@ function problemsIn(deck) {
     if ((c.label || "").length > 34) problems.push(who + ": label longer than 34 characters");
     if ((c.detail || "").length > 60) problems.push(who + ": detail longer than 60 characters");
     if (/\d{3,}/.test(c.label || "") && deck.format && deck.format.kind !== "year") problems.push(who + ": label has a long number in it; it may give the answer away");
+    if (NEED_FACTS && !c.fact) problems.push(who + ": needs a fact");
+    if (c.fact !== undefined) {
+      if (typeof c.fact !== "string" || c.fact.length > MAX_FACT) problems.push(who + ": fact longer than " + MAX_FACT + " characters");
+      if (c.fact === c.detail) problems.push(who + ": fact just repeats the detail");
+      if (/\s[—–]\s/.test(c.fact || "")) problems.push(who + ": fact has a dash; use a full stop or comma");
+    }
+    if (c.factSource !== undefined && !/^https:\/\//.test(c.factSource)) problems.push(who + ": factSource must be a https URL");
   }
   return problems;
 }
@@ -46,7 +56,7 @@ function report(deck, expectId) {
   return problems.length ? 1 : 0;
 }
 
-const arg = process.argv[2];
+const arg = argv.find((a) => !a.startsWith("--"));
 if (arg && arg.endsWith(".json") && path.basename(arg) !== "index.json") {
   process.exit(report(JSON.parse(fs.readFileSync(arg, "utf8"))));
 }

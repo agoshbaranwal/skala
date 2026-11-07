@@ -5,7 +5,7 @@ column; Medium adds the second and leads with it; Hard deals all three and
 leads with the third. To change a rating, change the card's `known` in its
 deck file (1, 2 or 3), then run `node scripts/make-ratings-list.mjs`.
 
-Totals: 494 well known, 480 lesser known, 389 obscure.
+Totals: 928 well known, 741 lesser known, 650 obscure.
 
 ## Box office
 
@@ -79,6 +79,14 @@ Totals: 494 well known, 480 lesser known, 389 obscure.
 
 **Obscure (Hard), 15:** Bee hummingbird, ENIAC computer, Flying Scotsman, General Sherman tree, Hoba meteorite, Men's discus, Men's javelin, Palace of the Parliament, Perseverance rover, Routemaster bus, Seawise Giant, Sputnik 1, Stanley Cup, Tata Nano, Tsar Bell.
 
+## Animal weight
+
+**Well known (Easy), 39:** African elephant, American bison, Asian elephant, Blue whale, Brown bear, Brown rat, Cheetah, Chimpanzee, Domestic cat, Donkey, Dromedary camel, Emperor penguin, European hedgehog, European rabbit, Giant panda, Giraffe, Golden hamster, Gray wolf, Guinea pig, Honey bee, House mouse, House sparrow, Human, Humpback whale, Leopard, Mallard, Meerkat, Moose, Mute swan, Orangutan, Orca, Ostrich, Plains zebra, Polar bear, Red fox, Reindeer, Rock pigeon, Sperm whale, Western gorilla.
+
+**Lesser known (Medium), 17:** Bald eagle, Capybara, Chinchilla, Emu, European badger, European mole, Ferret, Indian peafowl, Indian rhinoceros, Jaguar, Monarch butterfly, Puma, Raccoon, Ring-tailed lemur, Walrus, Water buffalo, White rhinoceros.
+
+**Obscure (Hard), 15:** Anna's hummingbird, Common marmoset, Common shrew, Egyptian fruit bat, Etruscan shrew, Eurasian eagle-owl, Golden jackal, Indian flying fox, Little brown bat, Lowland tapir, Mongolian gerbil, Nine-banded armadillo, Rhesus macaque, Squirrel monkey, Virginia opossum.
+
 ## Horsepower
 
 **Well known (Easy), 18:** Bugatti Chiron, Bugatti Veyron, DeLorean DMC-12, Ferrari F40, Ford Model T, Jaguar E-Type, Lamborghini Aventador, Lamborghini Countach, Mazda MX-5, McLaren F1, Nissan GT-R, Original Mini, Original Vespa scooter, Queen Mary 2, Space Shuttle main engines, Tata Nano, Volkswagen Golf GTI, Wright Flyer.
@@ -95,6 +103,38 @@ Totals: 494 well known, 480 lesser known, 389 obscure.
 
 **Obscure (Hard), 17:** Alerce, Antarctic sponge, Bald cypress, Black coral, Black garden ant (queen), Bowhead whale, Brandt's bat, Deep-sea tube worm, Great Basin bristlecone pine, Laysan albatross, Monkey puzzle tree, Naked mole-rat, Ocean quahog, Olm, Orange roughy, Scots pine, Short-beaked echidna.
 
+## Melting point
+
+**Well known (Easy), 21:** Copper, Gold, Hydrogen, Ice, Iron, Lead, Magnesium, Mercury, Nickel, Nitrogen, Oxygen, Platinum, Silicon, Silver, Sodium, Sulfur, Table salt, Tin, Titanium, Tungsten, Zinc.
+
+**Lesser known (Medium), 14:** Argon, Beeswax, Calcium, Chlorine, Chromium, Cobalt, Cocoa butter, Coconut oil, Iodine, Lithium, Plutonium, Potassium, Tin-lead solder, Uranium.
+
+**Obscure (Hard), 27:** Antimony, Barium, Bismuth, Boron, Bromine, Cadmium, Caesium, Fluorine, Gallium, Germanium, Indium, Iridium, Krypton, Lead-free solder, Manganese, Molybdenum, Neon, Niobium, Osmium, Phosphorus, Rhenium, Rubidium, Silica, Strontium, Tantalum, Xenon, Zirconium.
+
+## Pregnancy length
+
+**Well known (Easy), 34:** African elephant, American bison, Asian elephant, Blue whale, Bottlenose dolphin, Brown rat, Chimpanzee, Cow, Domestic cat, Donkey, Dromedary camel, European rabbit, Giraffe, Goat, Golden hamster, Gray wolf, Guinea pig, Hippopotamus, Horse, House mouse, Human, Humpback whale, Leopard, Lion, Orangutan, Pig, Red fox, Red kangaroo, Red squirrel, Reindeer, Sheep, Sperm whale, Tiger, Western gorilla.
+
+**Lesser known (Medium), 3:** Meerkat, Raccoon, Water buffalo.
+
+**Obscure (Hard), 16:** Alpaca, Capybara, Chinchilla, Common marmoset, Egyptian fruit bat, Ferret, Indian flying fox, Indian rhinoceros, Jaguar, Lowland tapir, Red deer, Rhesus macaque, Ring-tailed lemur, Spotted hyena, Squirrel monkey, Virginia opossum.
+
+## Rivers
+
+**Well known (Easy), 19:** Amazon, Colorado, Congo, Danube, Ganges, Indus, Jordan, Mekong, Mississippi–Missouri, Niger, Nile, Rhine, Seine, Thames, Tiber, Volga, Yangtze, Yellow River, Zambezi.
+
+**Lesser known (Medium), 24:** Amur, Brahmaputra, Chao Phraya, Dnieper, Godavari, Hudson, Irrawaddy, Kaveri, Krishna, Lena, Liffey, Limpopo, Loire, Murray–Darling, Narmada, Orange, Orinoco, Paraná, Po, Rhône, Rio Grande, Severn, Shannon, Yamuna.
+
+**Obscure (Hard), 21:** Arkansas, Columbia–Snake, Don, Ebro, Fraser, Han River (China), Huai, Kolyma, Mackenzie, Magdalena, Murrumbidgee, Ob, Oder, Paraguay, Pearl River, Senegal, Uruguay, Vistula, Volta, Waikato, Yenisei.
+
+## Size in space
+
+**Well known (Easy), 18:** Earth, Halley's Comet, Hubble Space Telescope, International Space Station, Jupiter, Mars, Mercury, Neptune, Pluto, Polaris, Proxima Centauri, Saturn, Sirius A, Sputnik 1, The Moon, The Sun, Uranus, Venus.
+
+**Lesser known (Medium), 17:** Aldebaran, Alpha Centauri A, Callisto, Ceres, Charon, Enceladus, Eris, Europa, Ganymede, Io, James Webb Space Telescope, Mimas, Phobos, Titan, Triton, Vega, Vesta.
+
+**Obscure (Hard), 25:** Amalthea, Arcturus, Arrokoth, Bennu, Deimos, Dimorphos, Dione, Eros, Gonggong, Hygiea, Hyperion, Iapetus, Makemake, Miranda, Oberon, Pallas, Phoebe, Pollux, Proteus, Quaoar, Rhea, Ryugu, Sirius B, Tethys, Titania.
+
 ## Speed
 
 **Well known (Easy), 22:** Airliner cruising, Blue whale, Bumblebee, Cheetah, Concorde, Dragonfly, Elephant, Galápagos tortoise, International Space Station, Light, Ostrich, Peregrine falcon, Person walking, Raindrop, Red kangaroo, Shinkansen bullet train, Skydiver, Sloth, Sound in air, Tennis serve, Tsunami, Usain Bolt.
@@ -110,6 +150,62 @@ Totals: 494 well known, 480 lesser known, 389 obscure.
 **Lesser known (Medium), 20:** Alcohol boils, Dry ice turns to gas, Espresso water, Europe's hottest day, Inside a supernova, Large Hadron Collider, Lead melts, Liquid nitrogen boils, Moon's surface at night, Neutron star, Oymyakon's record low, Planet Mercury by day, Pluto's surface, Pressure cooker, Propane torch flame, Space Shuttle re-entry, Sugar caramelises, Sun's corona, Tin melts, Tungsten melts.
 
 **Obscure (Hard), 17:** Alcohol freezes, Gallium melts, ITER fusion plasma, KELT-9b, Liquid hydrogen boils, Liquid mercury boils, Liquid mercury freezes, Liquid oxygen boils, Natural gas turns liquid, Nitrogen freezes, Platinum melts, Proxima Centauri, Rigel, Salty brine freezes, Sirius, Table salt melts, Wolf–Rayet star.
+
+## Books
+
+**Well known (Easy), 28:** Alice in Wonderland, Charlotte's Web, Don Quixote, Dracula, Frankenstein, Gulliver's Travels, Harry Potter, the first book, Jane Eyre, Lion, Witch and the Wardrobe, Moby-Dick, Nineteen Eighty-Four, On the Origin of Species, Pride and Prejudice, Robinson Crusoe, The Cat in the Hat, The Catcher in the Rye, The Communist Manifesto, The Da Vinci Code, The Great Gatsby, The Hobbit, The Hunger Games, The Jungle Book, The Little Prince, The Very Hungry Caterpillar, The Wizard of Oz, To Kill a Mockingbird, Treasure Island, Winnie-the-Pooh.
+
+**Lesser known (Medium), 22:** 20,000 Leagues Under the Sea, Anna Karenina, Crime and Punishment, Diary of a Wimpy Kid, Grimms' Fairy Tales, Hitchhiker's Guide to the Galaxy, Life of Pi, Little Women, Lord of the Flies, Madame Bovary, One Hundred Years of Solitude, Pippi Longstocking, Sapiens, The Alchemist, The Metamorphosis, The Prince, The Prophet, The Wealth of Nations, Things Fall Apart, Tom Sawyer, Ulysses, War and Peace.
+
+**Obscure (Hard), 15:** Anne of Green Gables, Dream of the Red Chamber, Godan, Heidi, Johnson's Dictionary, Love in the Time of Cholera, Midnight's Children, Principia Mathematica, Silent Spring, Sophie's World, The Call of the Wild, The Gruffalo, The Pilgrim's Progress, Uncle Tom's Cabin, Utopia.
+
+## Famous birthdays
+
+**Well known (Easy), 28:** Albert Einstein, Barack Obama, Bill Gates, Charles Darwin, Charlie Chaplin, Cristiano Ronaldo, Jackie Chan, Leonardo da Vinci, Lionel Messi, Ludwig van Beethoven, Madonna, Mahatma Gandhi, Marie Curie, Michael Jordan, Michelangelo, Muhammad Ali, Neil Armstrong, Nelson Mandela, Nikola Tesla, Pablo Picasso, Pele, Rihanna, Taylor Swift, Thomas Edison, Vincent van Gogh, Walt Disney, William Shakespeare, Wolfgang Amadeus Mozart.
+
+**Lesser known (Medium), 25:** Agatha Christie, Billie Eilish, David Attenborough, Diego Maradona, Dolly Parton, Greta Thunberg, Hayao Miyazaki, Jane Austen, Jennifer Lopez, Johann Sebastian Bach, Kylian Mbappe, LeBron James, Malala Yousafzai, Mick Jagger, Mohamed Salah, Rosa Parks, Sachin Tendulkar, Serena Williams, Shah Rukh Khan, Shakira, The Dalai Lama, Tiger Woods, Usain Bolt, Yao Ming, Yuri Gagarin.
+
+**Obscure (Hard), 16:** A. R. Rahman, Ada Lovelace, Akira Kurosawa, Charles Dickens, Desmond Tutu, Florence Nightingale, Frida Kahlo, Gabriel Garcia Marquez, Jack Ma, Lata Mangeshkar, Mary Kom, Miriam Makeba, Naguib Mahfouz, Rabindranath Tagore, Ravi Shankar, Satyajit Ray.
+
+## Films
+
+**Well known (Easy), 21:** Aladdin, Avatar, Back to the Future, Barbie, Black Panther, E.T. the Extra-Terrestrial, Finding Nemo, Frozen, Home Alone, Inception, Interstellar, Jurassic Park, Snow White and the Seven Dwarfs, Star Wars, The Avengers, The Dark Knight, The Godfather, The Lion King, The Matrix, The Wizard of Oz, Titanic.
+
+**Lesser known (Medium), 36:** 101 Dalmatians, 2001: A Space Odyssey, Alien, Batman, Ben-Hur, Casablanca, Citizen Kane, City of God, Coco, Crouching Tiger, Hidden Dragon, Dilwale Dulhania Le Jayenge, Dune, Enter the Dragon, Ghostbusters, Inside Out 2, King Kong, Lawrence of Arabia, My Neighbor Totoro, Narnia: the wardrobe film, Pan's Labyrinth, Parasite, Psycho, Raiders of the Lost Ark, Ratatouille, Rocky, RRR, Seven Samurai, Sholay, Soul, Spirited Away, Terminator 2, The Good, the Bad and the Ugly, The Jungle Book, The Sound of Music, Top Gun, Your Name.
+
+**Obscure (Hard), 16:** A Separation, A Trip to the Moon, Baahubali: The Beginning, Battleship Potemkin, Cairo Station, City Lights, Kuch Kuch Hota Hai, Kung Fu Hustle, Metropolis, Mother India, Ne Zha 2, Pather Panchali, Rashomon, The Gods Must Be Crazy, Tokyo Story, Yeelen.
+
+## Hit songs
+
+**Well known (Easy), 53:** A Hard Day's Night, All I Want for Christmas Is You, Another Brick in the Wall, Another One Bites the Dust, Barbie Girl, Billie Jean, Blowin' in the Wind, Bohemian Rhapsody, Butter, Bye Bye Bye, Crazy in Love, Dancing Queen, Despacito, Don't Stop Believin', Don't Worry, Be Happy, Dynamite, Eye of the Tiger, Flowers, Gangnam Style, Heartbreak Hotel, Hello, Hey Jude, Hips Don't Lie, I Gotta Feeling, Imagine, Jailhouse Rock, La Bamba, Let It Be, Like a Prayer, Live and Let Die, Livin' la Vida Loca, Livin' on a Prayer, Lose Yourself, Never Gonna Give You Up, Over the Rainbow, Poker Face, Purple Rain, Rock Around the Clock, Satisfaction, Shake It Off, Smells Like Teen Spirit, Stayin' Alive, Umbrella, Vogue, Waka Waka, Wannabe, Waterloo, We Are the World, What Is Love, Whenever, Wherever, White Christmas, Wonderwall, Y.M.C.A..
+
+**Lesser known (Medium), 7:** Bésame Mucho, Closer, Good Vibrations, Jerusalema, La Vie en Rose, Sukiyaki, Under the Bridge.
+
+**Obscure (Hard), 15:** Awaara Hoon, Calm Down, Chattanooga Choo Choo, Hound Dog, Kajra Re, Mera Joota Hai Japani, Mere Sapno Ki Rani, Never on Sunday, Pata Pata, Soul Makossa, Tennessee Waltz, Tum Hi Ho, Why This Kolaveri Di, Ye, Yeah!.
+
+## Inventions
+
+**Well known (Easy), 26:** Aeroplane, Ballpoint pen, Benz Motorwagen, Compact disc, Dynamite, Email, Google, iPhone, Lego brick, Light bulb, Microwave oven, Mobile phone call, Paper, Penicillin, Pong, Rubik's Cube, Smallpox vaccine, Stethoscope, Telephone, Telescope, Tetris, Walkman, World Wide Web, X-ray, YouTube, Zip fastener.
+
+**Lesser known (Medium), 19:** Air conditioning, Aspirin, Cash machine, Compact cassette, Computer mouse, Digital camera, Electric telegraph, Hot air balloon, Instant film, Insulin, Laser, Lightning rod, Nylon, Phonograph, Polio vaccine, Postage stamp, Powered vacuum cleaner, Transistor, USB.
+
+**Obscure (Hard), 16:** Bakelite, Barcode, Clay movable type, Draisine, Hovercraft, Kevlar, Korean metal-type book, Newcomen steam engine, Pascaline, Passenger safety elevator, Pendulum clock, Pneumatic tyre, Revolver, Safety pin, Seismoscope, Steam locomotive.
+
+## Landmarks built
+
+**Well known (Easy), 20:** Brooklyn Bridge, Burj Khalifa, Channel Tunnel, Christ the Redeemer, Colosseum, Eiffel Tower, Elizabeth Tower, Forbidden City, Golden Gate Bridge, Hagia Sophia, Louvre Pyramid, Mount Rushmore, Panama Canal, Parthenon, Pisa tower, Statue of Liberty, Suez Canal, Sydney Opera House, Taj Mahal, Tower Bridge.
+
+**Lesser known (Medium), 16:** Beijing National Stadium, Burj Al Arab, CN Tower, Cologne Cathedral, Gateway Arch, Gateway of India, Hoover Dam, Maracanã Stadium, Petronas Towers, Sheikh Zayed Grand Mosque, St Basil's Cathedral, Statue of Unity, Sydney Harbour Bridge, Taipei 101, Tokyo Skytree, Tokyo Tower.
+
+**Obscure (Hard), 15:** Akashi Kaikyō Bridge, Blue Mosque, Cairo Tower, Charles Bridge, Florence Cathedral dome, Great Mosque of Djenné, Guggenheim Museum Bilbao, Hassan II Mosque, Lotus Temple, Red Fort, Rialto Bridge, Samarra Great Mosque, St Paul's Cathedral, Victoria Falls Bridge, Victoria Memorial.
+
+## Video games
+
+**Well known (Easy), 18:** Among Us, Call of Duty, Candy Crush Saga, Donkey Kong, Grand Theft Auto V, Mario Kart Wii, Minecraft, Pac-Man, Pokémon Go, Pokémon Red and Green, Pong, Sonic the Hedgehog, Space Invaders, Super Mario Bros., The Legend of Zelda, The Sims, Wii Sports, World of Warcraft.
+
+**Lesser known (Medium), 17:** Animal Crossing: New Horizons, Apex Legends, Asteroids, Black Myth: Wukong, Breath of the Wild, Doom, Elden Ring, Final Fantasy VII, God of War, Grand Theft Auto III, Hogwarts Legacy, Mortal Kombat, Ocarina of Time, Red Dead Redemption, Skyrim, Super Mario World, The Witcher 3.
+
+**Obscure (Hard), 17:** Breakout, Chrono Trigger, Counter-Strike, Donkey Kong Country, Duck Hunt, Final Fantasy, Hollow Knight: Silksong, It Takes Two, Kingdom Hearts, Mario Bros., Monument Valley, Pitfall!, Portal, SimCity, Spacewar!, Super Mario Bros. 3, Tennis for Two.
 
 ## Album sales
 
@@ -167,6 +263,14 @@ Totals: 494 well known, 480 lesser known, 389 obscure.
 
 **Obscure (Hard), 15:** Al-Azhar University, Charles University, Flipkart, Heidelberg University, Hudson's Bay Company, Leiden University, Monte dei Paschi di Siena, Sheffield FC, St. Peter Stiftskeller, University of al-Qarawiyyin, University of Cape Town, University of Coimbra, University of San Marcos, University of Santo Tomas, Weihenstephan Brewery.
 
+## Caffeine
+
+**Well known (Easy), 24:** Black tea, Chai tea, Chocolate milk, Coca-Cola, Dark chocolate, Decaf coffee, Diet Coke, Dr Pepper, Drip coffee, Espresso, Green tea, Hot chocolate, Instant coffee, Kit Kat bar, Lipton black tea, Lipton iced tea, Matcha, Milk chocolate, Monster Energy, Mountain Dew, Pepsi, Red Bull, Sprite, Starbucks Grande coffee.
+
+**Lesser known (Medium), 12:** Bang Energy, Caffeine pill, Celsius, Coke Zero Sugar, Diet Dr Pepper, Dunkin' brewed coffee, Dunkin' iced coffee, Dunkin' latte, McDonald's iced coffee, Nestea iced tea, Oolong tea, Starbucks cold brew.
+
+**Obscure (Hard), 17:** Anacin tablet, Caribou coffee, Costa coffee, Death Wish coffee, Dutch Bros coffee, Folgers coffee, Guarana Antarctica, Mountain Dew Amp, Panera coffee, Rockstar Pure Zero, Root beer, Seattle's Best coffee, Starbucks nitro cold brew, Starbucks Refresher, Surge, White tea, Yerba mate.
+
 ## Calories
 
 **Well known (Easy), 23:** Apple, Avocado, Baked potato, Banana, Big Mac, Black coffee, Carrot, Cheese pizza slice, Cherry tomato, Coca-Cola, Croissant, Egg, Iceberg lettuce leaf, Mango, Mars bar, Nutella, Orange, Strawberry, Sugar cube, White bread, Whole cheese pizza, Whole milk, Whole watermelon.
@@ -190,3 +294,19 @@ Totals: 494 well known, 480 lesser known, 389 obscure.
 **Lesser known (Medium), 23:** Beef stock, Bibimbap, Chicken adobo, Chinese roast duck, Dal makhani, Dosa, Gyoza, Jerk chicken, Lamb tagine, Limoncello, Mango lassi, Mapo tofu, Mimosa, Moussaka, Pastrami, Pavlova, Pierogi, Risotto alla milanese, Scones, Shakshuka, Spanish tortilla, Tonkotsu ramen, Turkish coffee.
 
 **Obscure (Hard), 15:** Beef rendang, Feijoada, Gravlax, Injera, Jollof rice, Laksa, Pan de muerto, Pão de queijo, Pernil, Preserved lemons, Sauerbraten, Tamago kake gohan, Tres leches cake, Umeboshi, Zongzi.
+
+## Sugar
+
+**Well known (Easy), 59:** Apple, Apple juice, Apple pie, Banana, Brown sugar, Cheerios, Cheesecake, Chewing gum, Chocolate brownie, Chocolate cake, Chocolate fudge sauce, Chocolate hazelnut spread, Cinnamon roll, Coconut water, Cola, Corn flakes, Diet cola, Frosted doughnut, Frosted Flakes, Frosted toaster pastry, Frozen yogurt, Fruit jam, Fruit snacks, Fruit yogurt, Ginger ale, Grapes, Gummy bears, Hard candy, Hot chocolate, Ketchup, Kit Kat, Kiwi, Lemonade, Mango, Maple syrup, Marshmallow, McFlurry with Oreo, Milky Way, Monster Energy, Orange, Orange juice, Pancake syrup, Pineapple, Plain cake doughnut, Raisins, Raw carrots, Raw onion, Red Bull, Reese's Peanut Butter Cups, Root beer, Skittles, Snickers, Sprite, Starburst chews, Strawberries, Table sugar, Vanilla ice cream, Watermelon, Whole milk.
+
+**Lesser known (Medium), 14:** 3 Musketeers, Arroz con leche, Barbecue sauce, Caramel sweet, Cranberry sauce, Dried fig, Fruit leather, Granola, Hoisin sauce, M&M's almond, Medjool date, Pomegranate, Sweetened condensed milk, Toblerone.
+
+**Obscure (Hard), 15:** Bit-O-Honey, Butterfinger, Dried lychee, Dulce de leche, Guava pastry, Jackfruit, Lychee, Molasses, Pan dulce, Persimmon, Raisinets, Salpora de arroz, Symphony chocolate bar, Tamarind candy, Tamarind pulp.
+
+## Water to make it
+
+**Well known (Easy), 26:** Apple, Banana, Beef, Beef burger, Beer, Blue jeans, Cheese, Chicken meat, Chocolate, Cotton T-shirt, Cow's milk, Cup of coffee, Cup of tea, Dry pasta, Fresh tomato, Hen's egg, Lettuce, Orange, Pizza margherita, Pork, Potato, Rice, Sheet of paper, Sugar, Wheat bread, Wine.
+
+**Lesser known (Medium), 18:** Almonds, Avocado, Butter, Cabbage, Coconut, Cucumber, Lamb, Leather, Maize, Mango or guava, Olive oil, Olives, Peach or nectarine, Peanuts in shell, Roasted coffee, Soybeans, Sugar beet sugar, Wheat.
+
+**Obscure (Hard), 15:** Barley, Brown rice, Cotton fibre, Cotton seed, Dates, Dried tomatoes, Goat meat, Maize ethanol, Millet, Rice in the husk, Sorghum, Soy biodiesel, Sugar beet ethanol, Sugar cane stalks, Vanilla beans.

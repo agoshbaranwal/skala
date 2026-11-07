@@ -41,7 +41,8 @@
    "detail": "New York's great city park",
    "value": 3.41,
    "source": "https://en.wikipedia.org/wiki/Central_Park",
-   "known": 1
+   "known": 1,
+   "fact": "Central Park is the most visited urban park in the United States, with about 42 million visitors a year."
   },
   {
    "id": "area-5",
@@ -73,7 +74,8 @@
    "detail": "New York borough, its water included",
    "value": 87.69,
    "source": "https://en.wikipedia.org/wiki/Manhattan",
-   "known": 1
+   "known": 1,
+   "fact": "New York was the capital of the United States from 1785 until 1790."
   },
   {
    "id": "area-9",
@@ -81,7 +83,8 @@
    "detail": "The city proper, not the suburbs",
    "value": 105.4,
    "source": "https://en.wikipedia.org/wiki/Paris",
-   "known": 1
+   "known": 1,
+   "fact": "Paris is nicknamed the City of Light because of its leading role in the Age of Enlightenment."
   },
   {
    "id": "area-10",
@@ -145,7 +148,8 @@
    "detail": "Japan's capital, the whole metropolis",
    "value": 2194,
    "source": "https://en.wikipedia.org/wiki/Tokyo",
-   "known": 1
+   "known": 1,
+   "fact": "Tokyo was once Edo, a small fishing village that grew to over a million people."
   },
   {
    "id": "area-18",
@@ -281,7 +285,9 @@
    "detail": "The island of England, Scotland, Wales",
    "value": 218634,
    "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
-   "known": 1
+   "known": 1,
+   "fact": "Great Britain was joined to mainland Europe by a land bridge until 9,000 years ago.",
+   "factSource": "https://en.wikipedia.org/wiki/Great_Britain"
   },
   {
    "id": "area-35",
@@ -401,7 +407,8 @@
    "detail": "South America's great jungle",
    "value": 5500000,
    "source": "https://en.wikipedia.org/wiki/Amazon_rainforest",
-   "known": 1
+   "known": 1,
+   "fact": "The Amazon holds an estimated 390 billion trees in about 16,000 species."
   },
   {
    "id": "area-50",
@@ -425,7 +432,8 @@
    "detail": "The great desert of North Africa",
    "value": 9200000,
    "source": "https://en.wikipedia.org/wiki/Sahara",
-   "known": 1
+   "known": 1,
+   "fact": "The Sahara has swung between desert and grassland in a 20,000-year cycle."
   },
   {
    "id": "area-53",
@@ -441,7 +449,8 @@
    "detail": "Ice-covered continent at the South Pole",
    "value": 14200000,
    "source": "https://en.wikipedia.org/wiki/Antarctica",
-   "known": 1
+   "known": 1,
+   "fact": "About 70% of the world's fresh water is frozen in Antarctica."
   },
   {
    "id": "area-55",
@@ -465,7 +474,8 @@
    "detail": "The whole continent, with its islands",
    "value": 30370000,
    "source": "https://en.wikipedia.org/wiki/Africa",
-   "known": 1
+   "known": 1,
+   "fact": "Africa stretches across both the equator and the prime meridian."
   },
   {
    "id": "area-58",
@@ -473,7 +483,8 @@
    "detail": "The whole continent",
    "value": 44579000,
    "source": "https://en.wikipedia.org/wiki/Asia",
-   "known": 1
+   "known": 1,
+   "fact": "Roughly 60% of the world's people live in Asia."
   },
   {
    "id": "area-59",
@@ -489,7 +500,8 @@
    "detail": "Including the seas at its edges",
    "value": 106460000,
    "source": "https://en.wikipedia.org/wiki/Atlantic_Ocean",
-   "known": 1
+   "known": 1,
+   "fact": "The Norse were the first known people to cross the Atlantic Ocean."
   },
   {
    "id": "area-61",
@@ -505,7 +517,8 @@
    "detail": "The biggest of the oceans",
    "value": 165250000,
    "source": "https://en.wikipedia.org/wiki/Pacific_Ocean",
-   "known": 1
+   "known": 1,
+   "fact": "The Pacific covers about 32% of the planet, more than all the land put together."
   }
  ]
 }

@@ -151,7 +151,8 @@
    "detail": "Nordic island country of volcanoes",
    "value": 389500,
    "source": "https://en.wikipedia.org/wiki/Demographics_of_Iceland",
-   "known": 1
+   "known": 1,
+   "fact": "For most of the time since settlement, Iceland had only 30,000 to 80,000 people."
   },
   {
    "id": "population-19",
@@ -223,7 +224,8 @@
    "detail": "Capital of France (city proper)",
    "value": 2102650,
    "source": "https://en.wikipedia.org/wiki/Paris",
-   "known": 1
+   "known": 1,
+   "fact": "Paris is only the fourth most populous city in the whole European Union."
   },
   {
    "id": "population-28",
@@ -255,7 +257,8 @@
    "detail": "Emirate and city in the UAE (whole emirate)",
    "value": 3944751,
    "source": "https://en.wikipedia.org/wiki/Dubai",
-   "known": 1
+   "known": 1,
+   "fact": "Almost everyone living in Dubai, 92%, is an expatriate."
   },
   {
    "id": "population-32",
@@ -295,7 +298,8 @@
    "detail": "Capital of Egypt (city proper)",
    "value": 9801536,
    "source": "https://en.wikipedia.org/wiki/Cairo",
-   "known": 1
+   "known": 1,
+   "fact": "Cairo is part of the biggest urban area in Africa."
   },
   {
    "id": "population-37",
@@ -311,7 +315,8 @@
    "detail": "Japan's capital: Tokyo Metropolis, not the metro area",
    "value": 14254039,
    "source": "https://en.wikipedia.org/wiki/Tokyo",
-   "known": 1
+   "known": 1,
+   "fact": "Greater Tokyo has 33 million residents, the third biggest metro area in the world."
   },
   {
    "id": "population-39",
@@ -319,7 +324,8 @@
    "detail": "Turkey's biggest city (whole province)",
    "value": 15754053,
    "source": "https://en.wikipedia.org/wiki/Istanbul",
-   "known": 1
+   "known": 1,
+   "fact": "Istanbul sits on two continents, and about two-thirds of its people live on the European side."
   },
   {
    "id": "population-40",
@@ -335,7 +341,8 @@
    "detail": "Chinese city (whole municipality)",
    "value": 24874500,
    "source": "https://en.wikipedia.org/wiki/Shanghai",
-   "known": 1
+   "known": 1,
+   "fact": "The world's busiest container port is in Shanghai."
   },
   {
    "id": "population-42",
@@ -383,7 +390,8 @@
    "detail": "East Asian country, capital Seoul",
    "value": 51817499,
    "source": "https://en.wikipedia.org/wiki/Demographics_of_South_Korea",
-   "known": 1
+   "known": 1,
+   "fact": "South Korea passed 50 million people for the first time in 2012."
   },
   {
    "id": "population-48",
@@ -431,7 +439,8 @@
    "detail": "East Asian island country",
    "value": 126146099,
    "source": "https://en.wikipedia.org/wiki/Japan",
-   "known": 1
+   "known": 1,
+   "fact": "About 75% of Japan is mountainous, so people crowd onto the eastern coastal plains."
   },
   {
    "id": "population-54",
@@ -487,7 +496,8 @@
    "detail": "East Asian country of the Great Wall",
    "value": 1404890000,
    "source": "https://en.wikipedia.org/wiki/China",
-   "known": 1
+   "known": 1,
+   "fact": "About 17% of all the people on Earth live in China."
   }
  ]
 }

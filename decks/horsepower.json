@@ -56,7 +56,8 @@
    "detail": "The first powered aeroplane to fly",
    "value": 12,
    "source": "https://en.wikipedia.org/wiki/Wright_Flyer",
-   "known": 1
+   "known": 1,
+   "fact": "The Wright Flyer's wings were covered in cotton cloth of a type used for women's underwear."
   },
   {
    "id": "horsepower-7",
@@ -72,7 +73,8 @@
    "detail": "The car that put America on wheels",
    "value": 20,
    "source": "https://en.wikipedia.org/wiki/Ford_Model_T",
-   "known": 1
+   "known": 1,
+   "fact": "A Model T cost $780 in 1910, but mass production cut the price to $290 by 1924."
   },
   {
    "id": "horsepower-9",
@@ -104,7 +106,8 @@
    "detail": "India's tiny budget car",
    "value": 37,
    "source": "https://en.wikipedia.org/wiki/Tata_Nano",
-   "known": 1
+   "known": 1,
+   "fact": "The Tata Nano launched at just ₹100,000, aimed at people who rode motorcycles and scooters."
   },
   {
    "id": "horsepower-13",
@@ -160,7 +163,8 @@
    "detail": "The first hot hatchback, the original model",
    "value": 108,
    "source": "https://en.wikipedia.org/wiki/Volkswagen_Golf_Mk1",
-   "known": 1
+   "known": 1,
+   "fact": "The Golf was sold as the Volkswagen Rabbit in the United States and as the Caribe in Mexico."
   },
   {
    "id": "horsepower-20",
@@ -168,7 +172,8 @@
    "detail": "Small Japanese two-seat sports car, first model",
    "value": 115,
    "source": "https://en.wikipedia.org/wiki/Mazda_MX-5_(NA)",
-   "known": 1
+   "known": 1,
+   "fact": "The Mazda MX-5 went on to become the best selling sports car in the world."
   },
   {
    "id": "horsepower-21",
@@ -176,7 +181,8 @@
    "detail": "Steel sports car from Back to the Future",
    "value": 130,
    "source": "https://en.wikipedia.org/wiki/DMC_DeLorean",
-   "known": 1
+   "known": 1,
+   "fact": "Only about 9,000 DeLoreans were built, yet Back to the Future made the car famous."
   },
   {
    "id": "horsepower-22",
@@ -208,7 +214,8 @@
    "detail": "British sports car of the swinging sixties",
    "value": 265,
    "source": "https://en.wikipedia.org/wiki/Jaguar_E-Type",
-   "known": 1
+   "known": 1,
+   "fact": "Rumour says Enzo Ferrari called the E-Type the most beautiful car ever made, but it is unproven."
   },
   {
    "id": "horsepower-26",
@@ -224,7 +231,8 @@
    "detail": "Wedge-shaped Italian supercar, the first one",
    "value": 370,
    "source": "https://en.wikipedia.org/wiki/Lamborghini_Countach",
-   "known": 1
+   "known": 1,
+   "fact": "The Countach first appeared in 1971 at the Geneva Motor Show, as a concept called the LP500."
   },
   {
    "id": "horsepower-28",
@@ -240,7 +248,8 @@
    "detail": "Ferrari's turbocharged supercar of the eighties",
    "value": 471,
    "source": "https://en.wikipedia.org/wiki/Ferrari_F40",
-   "known": 1
+   "known": 1,
+   "fact": "Nigel Mansell's Ferrari F40 sold for a record £1 million in 1990, and the record lasted into the 2010s."
   },
   {
    "id": "horsepower-30",
@@ -248,7 +257,8 @@
    "detail": "Japanese supercar nicknamed Godzilla",
    "value": 562,
    "source": "https://en.wikipedia.org/wiki/Nissan_GT-R",
-   "known": 1
+   "known": 1,
+   "fact": "The GT-R was one of the first production cars to come with launch control and a dual-clutch gearbox."
   },
   {
    "id": "horsepower-31",
@@ -256,7 +266,8 @@
    "detail": "British road car with the driver in the middle",
    "value": 618,
    "source": "https://en.wikipedia.org/wiki/McLaren_F1",
-   "known": 1
+   "known": 1,
+   "fact": "The McLaren F1 was the last series-built road car to win the 24 Hours of Le Mans outright."
   },
   {
    "id": "horsepower-32",
@@ -264,7 +275,8 @@
    "detail": "Italian V12 supercar, the original version",
    "value": 690,
    "source": "https://en.wikipedia.org/wiki/Lamborghini_Aventador",
-   "known": 1
+   "known": 1,
+   "fact": "By March 2016 Lamborghini had built 5,000 Aventadors, its second best seller ever."
   },
   {
    "id": "horsepower-33",
@@ -288,7 +300,8 @@
    "detail": "French hypercar, the standard model",
    "value": 987,
    "source": "https://en.wikipedia.org/wiki/Bugatti_Veyron",
-   "known": 1
+   "known": 1,
+   "fact": "Top Gear named the Bugatti Veyron its car of the decade for the 2000s."
   },
   {
    "id": "horsepower-36",
@@ -312,7 +325,8 @@
    "detail": "The hypercar that replaced the Veyron",
    "value": 1479,
    "source": "https://en.wikipedia.org/wiki/Bugatti_Chiron",
-   "known": 1
+   "known": 1,
+   "fact": "The Chiron is named after Louis Chiron, a racing driver from Monaco."
   },
   {
    "id": "horsepower-39",
@@ -464,7 +478,8 @@
    "detail": "Ocean liner, all its engines together",
    "value": 157000,
    "source": "https://en.wikipedia.org/wiki/Queen_Mary_2",
-   "known": 1
+   "known": 1,
+   "fact": "An ocean liner needs 40% more steel than a standard cruise ship."
   },
   {
    "id": "horsepower-58",
@@ -480,7 +495,9 @@
    "detail": "All three engines at full power",
    "value": 37000000,
    "source": "https://www.nasa.gov/news-release/nasa-2004-news-releases-21",
-   "known": 1
+   "known": 1,
+   "fact": "Shuttle engines could be throttled up or down in one-percent steps, between 67% and 109% power.",
+   "factSource": "https://en.wikipedia.org/wiki/Space_Shuttle_main_engines"
   }
  ]
 }

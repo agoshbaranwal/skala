@@ -96,7 +96,8 @@
    "detail": "1994 prison drama about friendship",
    "value": 73300000,
    "source": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption",
-   "known": 1
+   "known": 1,
+   "fact": "The director wrote the whole script in just eight weeks, five years after buying the story's rights."
   },
   {
    "id": "boxoffice-12",
@@ -208,7 +209,8 @@
    "detail": "1976 boxing underdog drama",
    "value": 225000000,
    "source": "https://en.wikipedia.org/wiki/Rocky",
-   "known": 1
+   "known": 1,
+   "fact": "Rocky cost just $1 million to make and earned $225 million."
   },
   {
    "id": "boxoffice-26",
@@ -240,7 +242,8 @@
    "detail": "1978 superhero film",
    "value": 300000000,
    "source": "https://en.wikipedia.org/wiki/Superman_(1978_film)",
-   "known": 1
+   "known": 1,
+   "fact": "A producer had the Superman film idea in 1973, but getting DC Comics to agree was a difficult process."
   },
   {
    "id": "boxoffice-30",
@@ -312,7 +315,8 @@
    "detail": "1990 Christmas family comedy",
    "value": 476700000,
    "source": "https://en.wikipedia.org/wiki/Home_Alone",
-   "known": 1
+   "known": 1,
+   "fact": "Home Alone was shut down at one studio for going over budget, then restarted at another."
   },
   {
    "id": "boxoffice-39",
@@ -320,7 +324,8 @@
    "detail": "1975 shark thriller",
    "value": 495000000,
    "source": "https://en.wikipedia.org/wiki/Jaws_(film)",
-   "known": 1
+   "known": 1,
+   "fact": "Jaws cost $9 million to make and earned $495 million."
   },
   {
    "id": "boxoffice-40",
@@ -336,7 +341,8 @@
    "detail": "2012 survival drama with a tiger in a boat",
    "value": 609000000,
    "source": "https://en.wikipedia.org/wiki/Life_of_Pi_(film)",
-   "known": 1
+   "known": 1,
+   "fact": "In the story, a boy and a tiger are stuck together on a lifeboat for 227 days."
   },
   {
    "id": "boxoffice-42",
@@ -344,7 +350,8 @@
    "detail": "1994 American comedy-drama",
    "value": 678000000,
    "source": "https://en.wikipedia.org/wiki/Forrest_Gump",
-   "known": 1
+   "known": 1,
+   "fact": "Visual effects were used to put Tom Hanks into old archive footage."
   },
   {
    "id": "boxoffice-43",
@@ -352,7 +359,8 @@
    "detail": "2008 ABBA jukebox musical",
    "value": 708200000,
    "source": "https://en.wikipedia.org/wiki/Mamma_Mia!_(film)",
-   "known": 1
+   "known": 1,
+   "fact": "Mamma Mia! was filmed on a Greek island, and two ABBA members wrote its score."
   },
   {
    "id": "boxoffice-44",
@@ -368,7 +376,8 @@
    "detail": "1982 Spielberg family sci-fi",
    "value": 797300000,
    "source": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
-   "known": 1
+   "known": 1,
+   "fact": "E.T. beat Star Wars as the top-earning film ever and held that record for eleven years."
   },
   {
    "id": "boxoffice-46",
@@ -384,7 +393,8 @@
    "detail": "2003 Pixar undersea adventure",
    "value": 940300000,
    "source": "https://en.wikipedia.org/wiki/Finding_Nemo",
-   "known": 1
+   "known": 1,
+   "fact": "Pixar's animators took a crash course in fish biology to make the swimming look real."
   },
   {
    "id": "boxoffice-48",
@@ -392,7 +402,8 @@
    "detail": "2023 biopic of a physicist",
    "value": 983100000,
    "source": "https://en.wikipedia.org/wiki/Oppenheimer_(film)",
-   "known": 1
+   "known": 1,
+   "fact": "It was Nolan's first film away from Warner Bros. since Memento in 2000."
   },
   {
    "id": "boxoffice-49",
@@ -400,7 +411,8 @@
    "detail": "2025 live-action remake with an alien",
    "value": 1038000000,
    "source": "https://en.wikipedia.org/wiki/Lilo_&_Stitch_(2025_film)",
-   "known": 1
+   "known": 1,
+   "fact": "The original film's writer and director, Chris Sanders, again voices Stitch."
   },
   {
    "id": "boxoffice-50",
@@ -408,7 +420,8 @@
    "detail": "2019 comic-book crime drama",
    "value": 1079000000,
    "source": "https://en.wikipedia.org/wiki/Joker_(2019_film)",
-   "known": 1
+   "known": 1,
+   "fact": "Joker was inspired by Scorsese films, and Scorsese was first attached as a producer."
   },
   {
    "id": "boxoffice-51",
@@ -416,7 +429,8 @@
    "detail": "2003 fantasy epic shot in New Zealand",
    "value": 1149000000,
    "source": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
-   "known": 1
+   "known": 1,
+   "fact": "All three Lord of the Rings films were shot at the same time, entirely in New Zealand."
   },
   {
    "id": "boxoffice-52",
@@ -424,7 +438,8 @@
    "detail": "Disney's 2013 story of two royal sisters",
    "value": 1280000000,
    "source": "https://en.wikipedia.org/wiki/Frozen_(2013_film)",
-   "known": 1
+   "known": 1,
+   "fact": "Frozen was the top-earning animated film until the Lion King remake passed it in 2019."
   },
   {
    "id": "boxoffice-53",
@@ -432,7 +447,8 @@
    "detail": "2011 final film of the wizard series",
    "value": 1380000000,
    "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Deathly_Hallows_%E2%80%93_Part_2",
-   "known": 1
+   "known": 1,
+   "fact": "Of all the Harry Potter films, only this last one came out in 3D."
   },
   {
    "id": "boxoffice-54",
@@ -440,7 +456,8 @@
    "detail": "2023 fantasy comedy about the famous doll",
    "value": 1448000000,
    "source": "https://en.wikipedia.org/wiki/Barbie_(film)",
-   "known": 1
+   "known": 1,
+   "fact": "Barbie opened alongside Oppenheimer, and fans turned the two into a double feature."
   },
   {
    "id": "boxoffice-55",
@@ -448,7 +465,8 @@
    "detail": "2012 superhero team-up",
    "value": 1520000000,
    "source": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
-   "known": 1
+   "known": 1,
+   "fact": "The Avengers has more than 2,200 visual effects shots."
   },
   {
    "id": "boxoffice-56",
@@ -456,7 +474,8 @@
    "detail": "2015 dinosaur theme-park adventure",
    "value": 1671000000,
    "source": "https://en.wikipedia.org/wiki/Jurassic_World",
-   "known": 1
+   "known": 1,
+   "fact": "A fourth Jurassic Park film was planned for 2005 but stayed stuck in development."
   },
   {
    "id": "boxoffice-57",
@@ -472,7 +491,8 @@
    "detail": "2015 space-opera sequel",
    "value": 2071000000,
    "source": "https://en.wikipedia.org/wiki/Star_Wars:_The_Force_Awakens",
-   "known": 1
+   "known": 1,
+   "fact": "With a net budget of $536 million, it is the second most expensive film ever made."
   },
   {
    "id": "boxoffice-59",
@@ -480,7 +500,8 @@
    "detail": "1997 romance aboard a famous ocean liner",
    "value": 2264000000,
    "source": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
-   "known": 1
+   "known": 1,
+   "fact": "Titanic was the priciest film ever made at the time, costing $200 million."
   },
   {
    "id": "boxoffice-60",
