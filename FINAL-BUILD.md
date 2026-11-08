@@ -56,9 +56,17 @@ my help. For whatever needs my input, only ask for it at the end."
 - [x] W9 Anonymous counting + private counts page
 - [x] W10 Keep-awake GitHub Action (free Supabase pauses after a quiet week)
 - [x] W11 The game-over Next tile fix
-- [ ] W12 Tests for all of it, planted faults, a real-browser pass at phone size
-- [ ] W13 Move into main; servers restarted; BLUEPRINT, README, memory; commits as Agosh
-- [ ] W14 Review page updated; ONE end-of-session list of what needs him
+- [x] W12 Tests for all of it, planted faults, a real-browser pass at phone size
+- [x] W13 Move into main; servers restarted; BLUEPRINT, README, memory; commits as Agosh
+- [x] W14 Review page updated; ONE end-of-session list of what needs him
+
+## Results (8 Nov 2026)
+
+test/final.py 233 passed, 0 failed; `faults` 8 of 8 caught; test/play.py 2,111 passed (one old check made
+date-proof: three random daily moves could all be wrong); test/exp_make.py 110 passed; npm test clean.
+Moved into main (fast-forward to 763d406). The full version for his phone: launch.json `triviw-full`
+(tools/dev-cloud/server.py --fresh, from main) at http://<Mac>:5194, mailbox at :5195/dev/mailbox.
+triviw.com and triviw.io were unregistered on 8 Nov 2026 (whois).
 
 ## What needs him (collect here, ask only at the end)
 
