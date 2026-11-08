@@ -282,11 +282,12 @@ test("a player who has seen every tile still gets a full game", () => {
   assert.equal(g.line.length, g.sorted.length);
 });
 
-test("daily dates are UTC and numbered from the launch day", () => {
-  assert.equal(E.utcDay(new Date("2026-11-04T23:59:00Z")), "2026-11-04");
+test("daily dates are the player's own calendar days, numbered from the launch day", () => {
+  assert.equal(E.utcDay(new Date(2026, 10, 4, 23, 59)), "2026-11-04");
+  assert.equal(E.utcDay(new Date(2026, 10, 5, 0, 1)), "2026-11-05");
   assert.equal(E.dayNumber("2026-11-01"), 1);
   assert.equal(E.dayNumber("2026-11-04"), 4);
-  assert.equal(E.msToNextDay(new Date("2026-11-04T23:00:00Z")), 3600000);
+  assert.equal(E.msToNextDay(new Date(2026, 10, 4, 23, 0)), 3600000);
 });
 
 test("the closest call is a right tile, never the free one", () => {

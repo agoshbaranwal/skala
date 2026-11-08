@@ -123,8 +123,13 @@
   }
 
   // UTC, so the puzzle changes at the same moment for everyone.
+  /* The day a daily puzzle belongs to: the player's own calendar day, so it changes at their midnight,
+   * the same moment the streak's day does (round 3, 9 Nov 2026: with UTC, an Indian player's puzzle
+   * changed at 5:30 am while the streak changed at midnight, and the screens disagreed about the
+   * date). Everyone gets the same puzzle on the same date, like Wordle. (The name is from before.) */
   function utcDay(date) {
-    return (date || new Date()).toISOString().slice(0, 10);
+    const d = date || new Date(), p = (n) => (n < 10 ? "0" : "") + n;
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
   }
 
   function dayNumber(day, epoch) {
@@ -133,7 +138,7 @@
 
   function msToNextDay(now) {
     const n = now || new Date();
-    return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) - n.getTime();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1).getTime() - n.getTime();
   }
 
   // ---- decks -------------------------------------------------------------

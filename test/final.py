@@ -580,16 +580,27 @@ def knowme():
         c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
         tap(c, "[data-act=knowme]", what="Know me"); wait_state(c, "knowme")
         type_in(c, ".ru-knowme .ru-in", "Asha")
-        rank_by_taps(c, [2, 0, 4, 1, 3], auto_last=False)
+        check(c.eval("return document.querySelector('[data-act=knowme-next]').disabled") is True, "Done waits until all five are in order")
+        rank_by_taps(c, [2, 0, 4, 1, 3])
+        check(c.eval("return document.querySelectorAll('.ru-knowme .ru-item[data-rank]').length") == 5, "four taps and the last one fills itself in")
+        check(ru_state(c) == "knowme", "it waits for Done, so the order can be looked over")
+        tap(c, ".ru-item[data-item='0']", what="item 0 again")
+        check(c.eval("return document.querySelector('[data-act=knowme-next]').disabled") is True, "taking one out turns Done off again")
+        tap(c, ".ru-item[data-item='0']", what="item 0 back"); tap(c, ".ru-item[data-item='4']", what="item 4 out")
+        tap(c, ".ru-item[data-item='1']", what="item 1 out"); tap(c, ".ru-item[data-item='3']", what="item 3 out")
+        rank_by_taps(c, [4, 1, 3])
+        tap(c, "[data-act=knowme-next]", what="Done")
         wait_state(c, "knowme-ready")
-        check(ru_state(c) == "knowme-ready", "five taps make your order")
+        check(ru_state(c) == "knowme-ready", "Done makes your order")
         catch(c); tap(c, "[data-act=send]", what="Send to friends")
         msg = sent(c) or ""
         m = re.search(r"\?k=food&o=20413&n=Asha", msg)
         check(bool(m) and "How well do you know me?" in msg, "the link carries your order and name")
         fresh(c, url=BASE + "?k=food&o=20413&n=Asha", dev="knowme02")
         check(ru_state(c) == "knowme-guess" and "How well do you know Asha?" in text_of(c), "the link opens on guessing Asha's order")
-        rank_by_taps(c, [2, 0, 1, 4, 3], auto_last=False)
+        rank_by_taps(c, [2, 0, 1, 4, 3])
+        check(ru_state(c) == "knowme-guess", "the guess waits for Done too")
+        tap(c, "[data-act=done]", what="Done: see my score")
         wait_state(c, "knowme-reveal")
         check(text_of(c, ".ru-x-big") == "3 of 5", "the score counts the places guessed right (%s)" % text_of(c, ".ru-x-big"))
         rows = c.eval("return [...document.querySelectorAll('.ru-knowme-reveal .ru-item')].map(x => x.classList.contains('ok'))")
@@ -837,7 +848,7 @@ def bubble():
         shot(c, "final-bubble")
         place(c, False, 1.6)
         b = look()
-        check(b and re.fullmatch(r"(Higher|Lower), \d+ places?", b["chip"] or ""), "a wrong tile says which way and how far (%s)" % (b and b["chip"]))
+        check(b and re.fullmatch(r"\d+ places? (higher|lower)", b["chip"] or ""), "a wrong tile says how far and which way (%s)" % (b and b["chip"]))
         check(b and not b["hit"], "the wrong bubble covers no other tile either")
         c.eval("document.querySelector('.ru-gap').click(); return 1"); time.sleep(0.15)
         check(not c.eval("const b = document.querySelector('.ru-bubble'); return !!b && !b.classList.contains('out')"), "picking up the next tile sends the bubble away")
@@ -938,7 +949,7 @@ def streak():
         time.sleep(0.6)
         sf = store(c, "streak")
         check(sf["n"] == 12 and sf["freezes"] == 0 and d(1) in sf["frozen"] and sf["last"] == d(1), "a freeze covers the missed day; the streak stays 12 %s" % {k: sf[k] for k in ("n", "freezes", "last")})
-        check("Your streak is safe" in text_of(c, ".ru-moment"), "coming back, it says a freeze saved it")
+        check("Your 12-day streak is safe" in text_of(c, ".ru-moment"), "coming back, it says a freeze saved it, with the number")
         shot(c, "final-streak-saved")
         # Two missed days, one freeze: ended.
         fresh(c, extra={"streak": {"n": 9, "last": d(3), "best": 9, "freezes": 1, "played": [d(k) for k in range(3, 12)], "frozen": []}})
@@ -1042,6 +1053,26 @@ def streak2():
         one_game(c)
         check("Reach 7 days" in moment_words(c), "the first day says what to aim for")
 
+def nudge():
+    """Once, from day 2 of a streak, the home offers to put the game on the home screen; on an iPhone it
+    says Safari's steps; Not now ends it for good; never on day 1."""
+    import datetime as dt
+    today = dt.date.today(); d = lambda k: (today - dt.timedelta(days=k)).isoformat()
+    iphone = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+    with phone() as c:
+        c.send("Emulation.setUserAgentOverride", userAgent=iphone)
+        fresh(c, extra={"streak": {"n": 1, "last": d(1), "best": 1, "freezes": 0, "played": [d(1)], "frozen": []}})
+        check(not c.eval("return !!document.querySelector('.ru-nudge')"), "on day 1 of a streak, no home screen card")
+        fresh(c, extra={"streak": {"n": 3, "last": d(1), "best": 3, "freezes": 0, "played": [d(k) for k in range(1, 4)], "frozen": []}})
+        check(c.eval("return !!document.querySelector('.ru-nudge')"), "from day 2, the home offers the home screen")
+        shot(c, "final-nudge")
+        tap(c, "[data-act=nudge-add]", what="Add")
+        check("Add to Home Screen" in text_of(c, ".ru-nudge"), "on an iPhone, Add says Safari's two steps")
+        tap(c, "[data-act=nudge-no]", what="Not now")
+        check(not c.eval("return !!document.querySelector('.ru-nudge')"), "Not now takes it away")
+        c.goto(BASE, settle=0.6); wait_state(c, "home")
+        check(not c.eval("return !!document.querySelector('.ru-nudge')"), "and it doesn't come back")
+
 def gone():
     """Stars are gone; the first game has no tutorial; the reminder switch is offered; the Rush
     timer shows tenths; the new category names say what's compared."""
@@ -1087,7 +1118,7 @@ def reminders():
     out = subprocess.run(["psql", "-X", "-At", "-d", DB, "-c", "set role anon; select count(*) from public.reminders"], capture_output=True, text=True)
     check("permission denied" in out.stderr, "the public role can't read the reminders table")
 
-PARTS = {"names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
+PARTS = {"names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
@@ -1103,11 +1134,15 @@ FAULTS = [
     ("tabs too wide for a phone", CSS, ".ru-tab { min-width: 0; flex: 1 1 0; padding-inline: 2px; }", ".ru-tab { min-width: 80px; }", "tabs"),
     ("names may clash", "sql2", None, None, "settle"),
     ("the bubble sits on the tile's own side", JS, "const x = tileLeft ? this.W / 2 + 18 : this.W / 2 - 18 - w;", "const x = tileLeft ? this.W / 2 - 18 - w : this.W / 2 + 18;", "bubble"),
-    ("a game doesn't keep the streak", JS, "    s.n += 1;\n    s.last = today;", "    s.n += 0;\n    s.last = today;", "streak"),
+    ("a game doesn't keep the streak", JS, "      s.n += 1;\n      s.last = today;", "      s.n += 0;\n      s.last = today;", "streak"),
     ("freezes don't cover a missed day", JS, "if ((s.freezes || 0) >= missed) {", "if (false) {", "streak"),
     ("the tile snaps to the road instead of the finger", JS, 'if (focusY !== null && this.phase === "keys")', "if (focusY !== null)", "drag"),
     ("a thumb gets no extra reach", JS, "const REACH = 0.55;", "const REACH = 0;", "drag"),
     ("a tap on the tile answers nothing", JS, "if (!cancelled && !was.moved && performance.now() - was.t0 < 400) this.nudgeGaps();", "", "drag"),
+    ("a won-back streak never comes back", JS, "if (s.repair.games >= REPAIR_GAMES) {", "if (false) {", "streak2"),
+    ("the home ignores the way chosen", JS, 'if (w === "rush" && this.rush) this.rush({ deck: dk });', 'if (false) this.rush({ deck: dk });', "ways"),
+    ("Settle it needs a server again", JS, 'if (!this.cloud) { const here = localDebates(this); return here[fn] ? here[fn](args) : { error: "offline" }; }', 'if (!this.cloud) return { error: "offline" };', "settle_alone"),
+    ("a clock set back counts a game twice", JS, "if (s.last && dayNo(s.last) >= dayNo(today)) { this.syncStreak(s); return null; }", "if (s.last === today) { this.syncStreak(s); return null; }", "streak2"),
     ("the reminder comes even after playing", "sqlfn", ("create or replace function private.take_due_reminders()", "and coalesce(r.played_day, date '2000-01-01') <"), "and date '2000-01-01' <", "reminders"),
     ("nothing counted", JS, "if (!this.cloud) return;\n    this.cloud.rpc(\"count_event\"", "return;\n    this.cloud.rpc(\"count_event\"", "counts"),
 ]
@@ -1157,12 +1192,15 @@ def faults():
             text = open(where).read()
             if old not in text:
                 check(False, "fault '%s' could not be planted" % what); caught.append((what, False)); continue
-            restore = (where, text)
-            open(where, "w").write(text.replace(old, new, 1))
+            # The built site (site/dist/) carries its own copy, served by the no-server tests: plant it there too.
+            copies = [where] + [c for c in [os.path.join(REPO, "site", "dist", os.path.basename(where))] if os.path.exists(c)]
+            restore = [(c, open(c).read()) for c in copies]
+            for c, was_text in restore: open(c, "w").write(was_text.replace(old, new, 1))
         try:
             run_parts([part])
         finally:
-            if restore: open(restore[0], "w").write(restore[1])
+            if restore:
+                for c, was_text in restore: open(c, "w").write(was_text)
         caught.append((what, len(FAIL) > 0))
         print("   planted: %s -> %s" % (what, "CAUGHT (%d checks failed)" % len(FAIL) if FAIL else "NOT CAUGHT"))
     stop_server()

@@ -114,6 +114,7 @@
         h("div", { class: "ru-end-art", "data-art": o.art }, T._.endArt(o.art)),
         h("div", null, h("h2", { id: "ru-end-title", text: o.title }), o.sub ? h("p", { class: "ru-end-sub", text: o.sub }) : null)),
       o.marks && o.marks.length ? T._.marks(o.marks.slice(0, 40)) : null,
+      o.lesson || null,
       h("div", { class: "ru-actions" },
         button(" ru-btn-primary", "Play again", "again", o.again),
         h("div", { class: "ru-actions-row" }, o.share ? button("", o.share[0], "send", o.share[1]) : null, button("", "Home", "home", () => this.home()))),
@@ -152,7 +153,7 @@
     this.stopX();
     this.rushRun = {
       seed: seed, rand: rand, deck0: deck0, order: deck0 ? null : shuffle(this.decks, rand), k: 0, lvl: lvl, scope: scope,
-      given: o.beat === undefined ? null : o.beat, right: 0, tiles: 0, marks: [], left: RUSH_TIME * 1000, started: 0,
+      given: o.beat === undefined ? null : o.beat, right: 0, tiles: 0, marks: [], misses: [], left: RUSH_TIME * 1000, started: 0,
       used: [], round: 0, over: false, ended: false, best0: this.st.get("rush:best:" + lvl + ":" + scope, 0)
     };
     this.rushRound();
@@ -210,6 +211,7 @@
     r.tiles++;
     r.marks.push(res.correct);
     r.used.push(res.card.id);
+    if (!res.correct && this.misses && this.misses.length) r.misses.push(this.misses[this.misses.length - 1]);
     if (res.correct) r.right++;
     else {
       r.left -= RUSH_PENALTY * 1000;
@@ -246,7 +248,8 @@
     const text = this.o.title + " · Rush · " + where + "\n" + r.right + " right in " + RUSH_TIME + " seconds\n" + tickRow(r.marks.slice(0, 30));
     const link = this.linkWith({ rush: r.seed, s: r.right, cat: r.scope, lvl: r.lvl });
     const art = newBest || (r.given !== null && r.right > r.given) ? "trophy" : r.right >= 5 ? "medal" : "flag";
-    this.endPanel({ title: r.right + " right", sub: "In " + RUSH_TIME + " seconds. " + words, marks: r.marks, art: art,
+    const miss = r.misses.slice().sort((a, b) => b.places - a.places)[0];
+    this.endPanel({ title: r.right + " right", sub: "In " + RUSH_TIME + " seconds. " + words, marks: r.marks, art: art, lesson: miss ? this.missLesson(miss) : null,
       again: () => this.rush({ deck: r.deck0, level: r.lvl }),
       share: [r.given !== null ? "Challenge back" : "Challenge", (e) => this.shareText(text + "\nSame tiles for you. Can you beat me?", link, e.currentTarget, "rush")], mode: "rush" });
     this.say(r.right + " right in " + RUSH_TIME + " seconds. " + words);
@@ -274,7 +277,7 @@
     // How far apart, as a share of the category's places: 40%, then 25%, 15%, 8%, next door.
     const apart = (n) => [0.4, 0.4, 0.4, 0.25, 0.25, 0.25, 0.25, 0.15, 0.15, 0.15, 0.15, 0.15, 0.08][n] || 0.03;
     const start = lvl === "easy" ? 0 : lvl === "normal" ? 3 : 7;
-    let streak = 0, busy = false, firstDone = false, drawn = false;
+    let streak = 0, busy = false, firstDone = false, drawn = false, lastMiss = null;
     const marks = [], run = {}, seen = new Set();
     const pair = () => {
       for (let tries = 0; tries < 60; tries++) {
@@ -308,6 +311,7 @@
         h("div", { class: "ru-x-pair" }, A, h("span", { class: "ru-x-or", text: "or" }), B)
       ], drawn);
       box.dataset.r = this.regionOf(deck);
+      this.xDeck = deck;
       drawn = true;
       this.xRun = run;
       function choose(c, other, el) { pickOne(c, other, el, A, B); }
@@ -321,10 +325,11 @@
       (ok ? el : el === A ? B : A).classList.add("win");
       if (!ok) el.classList.add("lose");
       marks.push(ok);
+      if (!ok) lastMiss = { deck: this.xDeck, picked: c, higher: other };
       this.countTile(ok, marks.length === 1);
       if (ok) this.tick(); else buzz(30);
       this.say(ok ? "Right." : "Wrong. " + other.label + " is higher.");
-      this.xWait = setTimeout(() => { busy = false; if (this.xRun !== run) return; if (ok) { streak++; show(); } else end(); }, ok ? 650 : 1200);
+      this.xWait = setTimeout(() => { busy = false; if (this.xRun !== run) return; if (ok) { streak++; show(); } else end(); }, ok ? 650 : 1700);
     };
     // Classic's own end panel over the last pair.
     const end = () => {
@@ -338,7 +343,16 @@
       const text = this.o.title + " · Higher · " + where + "\n" + streak + " in a row";
       const link = this.linkWith({ tot: seed, s: streak, cat: scope, lvl: lvl });
       this.el.dataset.state = "tot-end";
-      this.endPanel({ title: streak + " in a row", sub: words, marks: marks, art: newBest || (given !== null && streak > given) ? "trophy" : streak >= 5 ? "medal" : "flag",
+      // The pair that ended it, with both numbers: the answer stays in sight on the panel.
+      let lesson = null;
+      if (lastMiss) {
+        const fmt = (c) => E.format(c.value, lastMiss.deck.format), hi = lastMiss.higher, lo = lastMiss.picked;
+        lesson = h("div", { class: "ru-got" },
+          h("span", { class: "lb", text: "The one that got you" }),
+          h("span", { class: "nm" }, hi.label + ": ", h("b", { text: fmt(hi) })),
+          h("p", { text: "Higher than " + lo.label + " (" + fmt(lo) + "). " + (hi.fact || (hi.detail ? hi.detail + "." : "")) }));
+      }
+      this.endPanel({ title: streak + " in a row", sub: words, marks: marks, lesson: lesson, art: newBest || (given !== null && streak > given) ? "trophy" : streak >= 5 ? "medal" : "flag",
         again: () => this.tot({ deck: deck0, level: lvl }),
         share: [given !== null ? "Challenge back" : "Challenge", (e) => this.shareText(text + "\nSame pairs for you. Can you beat me?", link, e.currentTarget, "tot")], mode: "tot" });
       this.say(streak + " in a row. " + words);
@@ -598,9 +612,8 @@
     const layer = h("div", { class: "ru-moment " + (frozen ? "frozen" : "lost"), role: "dialog", "aria-modal": "true", "aria-label": frozen ? "Your streak is safe" : "Your streak ended", onclick: () => close(false) },
       h("div", { class: "ru-moment-in" },
         h("div", { class: "fl", onclick: (e) => { e.stopPropagation(); flame.tap(); } }, flame.el),
-        h("p", { class: "w", text: frozen ? "Your streak is safe" : "Your streak ended" }),
-        h("p", { class: "sub", text: sub }),
-        repair ? h("p", { class: "fz back" }, "Finish " + REPAIR_GAMES + " games today to bring it back") : null,
+        h("p", { class: "w", text: frozen ? "Your " + n.n + "-day streak is safe" : "Your streak ended" }),
+        h("p", { class: "sub", text: sub + (repair ? " Finish " + REPAIR_GAMES + " games today to bring it back." : "") }),
         frozen ? this.weekRow(false) : null,
         h("div", { class: "b" },
           h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "moment-continue", text: frozen ? "Continue" : repair ? "Bring it back" : "Play", onclick: (e) => { e.stopPropagation(); close(!frozen); } }),
@@ -732,17 +745,19 @@
   // ---- Friends ----------------------------------------------------------------------------
 
   App.prototype.friends = function () {
-    const card = (act, cls, name, sub, fn) => h("button", { class: "ru-fcard " + cls, type: "button", "data-act": act, onclick: fn },
+    const card = (act, cls, name, sub, how, fn) => h("button", { class: "ru-fcard " + cls, type: "button", "data-act": act, onclick: fn },
       h("span", { class: "art", "aria-hidden": "true" }, icon(ICON[act], 30, "currentColor", 2.3)),
-      h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: sub })));
+      h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: sub }), h("em", { text: how })),
+      h("span", { class: "go", "aria-hidden": "true" }, "Start", icon(PATH.next, 16, "currentColor", 2.8)));
     const mine = this.myDebates();
     this.page("friends", "friends", [
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: "Friends" })),
       // Not the trivia: two party games for a group, so the page says so before anything else.
       h("p", { class: "ru-sub ru-fintro", text: "Two party games for a group, with no right answers: just everyone's opinions." }),
       h("div", { class: "ru-fcards" },
-        card("settle", "c-settle", "Settle it", "Everyone ranks the same list. See the group's order and the odd one out.", () => this.settle()),
-        card("knowme", "c-knowme", "Know me", "Put things in your own order. Friends guess it.", () => this.knowMe())),
+        card("settle", "c-settle", "Settle it", "Everyone ranks the same list. See the group's order and the odd one out.",
+          this.cloud ? "Send it to the group, or pass one phone round." : "Pass one phone round the group.", () => this.settle()),
+        card("knowme", "c-knowme", "Know me", "Put things in your own order. Friends guess it.", "Send it to friends as a link.", () => this.knowMe())),
       mine
     ]);
   };
@@ -787,18 +802,30 @@
   ];
   const findList = (id) => LISTS.find((l) => l.id === id);
 
+  /* Know me (round 3: a visible next step): tap them in your order (the last one fills itself in),
+   * your name after the list, then Next, lit once all are ranked, so you can look your order over. */
   App.prototype.knowMe = function (listId) {
     const list = findList(listId) || LISTS[0];
     const name = this.nameBox("Your first name (optional)", "Your first name, shown to your friends");
     const err = h("p", { class: "ru-err", role: "status" });
+    let picked = null;
+    const hint = h("p", { class: "ru-small ru-kmhint", role: "status", text: "Tap all " + list.items.length + " in your order." });
+    const next = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "knowme-next", text: "Done", disabled: true, onclick: () => {
+      if (!picked) { err.textContent = "Tap all " + list.items.length + " in your order first."; return; }
+      const n = name.value.trim().slice(0, 20);
+      this.st.set("fname", n || this.myName());
+      this.knowMeReady(list, picked, n);
+    } });
     this.page("knowme", "friends", [
       pageHead("Know me", back(this)),
       h("h2", { class: "ru-x-h", text: "How well do your friends know you?" }),
       h("p", { class: "ru-sub", text: "Put these in your order, favourite first." }),
       h("div", { class: "ru-filters ru-lists", role: "group", "aria-label": "Lists" }, LISTS.map((l) => h("button", { type: "button", "aria-pressed": String(l.id === list.id), text: l.name, "data-list": l.id, onclick: () => this.knowMe(l.id) }))),
+      ranker(list.items, (order) => { picked = order; next.disabled = !order; err.textContent = ""; hint.textContent = order ? "Done. Tap one to change it." : "Tap all " + list.items.length + " in your order."; }, null, true),
+      hint,
       name,
-      ranker(list.items, (order) => { if (order) { this.st.set("fname", name.value.trim().slice(0, 20) || this.myName()); this.knowMeReady(list, order, name.value.trim().slice(0, 20)); } }, null, false),
-      err
+      err,
+      next
     ]);
   };
   App.prototype.knowMeReady = function (list, order, name) {
@@ -816,11 +843,17 @@
   };
   App.prototype.knowMeGuess = function (list, truth, name) {
     const who = name || "your friend";
+    let picked = null;
+    const hint = h("p", { class: "ru-small ru-kmhint", role: "status", text: "Tap all " + list.items.length + " in their order." });
+    const done = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "done", text: "Done: see my score", disabled: true,
+      onclick: () => { if (picked) this.knowMeReveal(list, truth, picked, name); } });
     this.page("knowme-guess", "friends", [
       pageHead("Know me", back(this)),
       h("div", { class: "ru-x-banner", text: "How well do you know " + who + "?" }),
       h("h2", { class: "ru-x-h", text: "Put " + (name ? name + "'s" : "their") + " " + list.what + " in order, favourite first." }),
-      ranker(list.items, (order) => { if (order) this.knowMeReveal(list, truth, order, name); }, null, false)
+      ranker(list.items, (order) => { picked = order; done.disabled = !order; hint.textContent = order ? "Done. Tap one to change it." : "Tap all " + list.items.length + " in their order."; }, null, true),
+      hint,
+      done
     ]);
   };
   App.prototype.knowMeReveal = function (list, truth, order, name) {
@@ -988,8 +1021,7 @@
     this.page("settle", "friends", [
       pageHead("Settle it", back(this)),
       note ? h("div", { class: "ru-x-banner", text: note }) : null,
-      h("h2", { class: "ru-x-h", text: "Settle a debate" }),
-      h("p", { class: "ru-sub", text: "Everyone ranks the same list." }),
+      // One heading (round 3): the Friends card has just said what this is.
       h("button", { class: "ru-btn ru-btn-primary ru-write", type: "button", "data-act": "write", onclick: () => this.settleWrite() }, h("span", { class: "plus", "aria-hidden": "true", text: "+" }), "Write your own"),
       this.myDebates(),
       label("Or pick one"),

@@ -4,8 +4,8 @@
  * The game's own files always come from the network first, so a new version is
  * never held back (a phone kept a two-rounds-old game on 7 Nov 2026). The saved
  * copy is used only with no connection, or after 4 seconds without an answer. */
-const CACHE = "rankup-6d14d113bf";
-const FILES = ["./","config.js","dist/rankup.css?v=70a2bda280","dist/rankup.js?v=eccd5cd9c7","dist/decks.json?v=a3aa5315ba","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png"];
+const CACHE = "rankup-b7be39be3d";
+const FILES = ["./","config.js","dist/rankup.css?v=5610c8cd16","dist/rankup.js?v=c2f1f266d4","dist/decks.json?v=26c2821687","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

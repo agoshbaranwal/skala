@@ -297,7 +297,9 @@ def no_sideways(c, what):
     check(all(a <= b for a, b in pages), f"{what}: the page doesn't scroll sideways {pages}")
 
 CONTRAST_JS = """
-  function rgb(s){ const m = s.match(/[\\d.]+/g); return m ? m.map(Number) : [0,0,0,0]; }
+  // color-mix() computes to color(srgb r g b / a) with 0-1 channels: scale them, or a pastel reads as black.
+  function rgb(s){ const m = s.match(/[\\d.]+/g); if (!m) return [0,0,0,0]; const v = m.map(Number);
+    return /^color\\(srgb/.test(s) ? [v[0] * 255, v[1] * 255, v[2] * 255, v[3] === undefined ? 1 : v[3]] : v; }
   function lum(c){ const f = v => { v/=255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }; return 0.2126*f(c[0])+0.7152*f(c[1])+0.0722*f(c[2]); }
   function bg(el){ for (; el; el = el.parentElement) { const c = rgb(getComputedStyle(el).backgroundColor); if ((c[3] === undefined ? 1 : c[3]) > 0.99) return c; } return [255,255,255,1]; }
   const bad = [];
@@ -675,7 +677,6 @@ def phone_hub():
         shot(c, "phone-cats-scrolled.png")
         c.eval("window.scrollTo(0, 0); return 1"); time.sleep(0.15)
         # Search, by name or by what is measured.
-        tap(c, "[data-act=search]")
         type_text(c, ".ru-search-in", "speed")
         found = [d for d, _ in c.eval(SHOWN_JS)]
         check("speed" in found and len(found) <= 3, f"searching 'speed' finds Speed ({found})")
@@ -684,7 +685,6 @@ def phone_hub():
         contrast(c, "empty search")
         type_text(c, ".ru-search-in", "")
         check(len(c.eval(CARDS_JS)) == len(DECKS), "clearing the search brings every category back")
-        tap(c, "[data-act=search]")
         # A bronze medal: 5 in a row on Height, then lose.
         start(c, "height")
         for _ in range(7):
@@ -1127,7 +1127,7 @@ def phone_learning():
         place_right(c)
         fact = c.eval("return (document.querySelector('.ru-bubble')||{}).textContent || ''")
         st = state(c); ids = [t_["id"] for t_ in st["line"]]
-        check(("×" in fact or "Just" in fact or " above " in fact or " below " in fact), f"each reveal says how the tile compares, in the bubble beside it ({fact!r})")
+        check((" times " in fact or "Just" in fact or " above " in fact or " below " in fact), f"each reveal says how the tile compares, in the bubble beside it ({fact!r})")
         contrast(c, "reveal bubble"); shot(c, "phone-fact.png")
         through = c.eval("""const r = document.querySelector('.ru-bubble').getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
           return !e || !e.closest('.ru-bubble')""")
@@ -1203,9 +1203,15 @@ def phone_stars():
         b = c.eval(BAR_JS); check(b["fits"] and not b["clash"], f"the header fits {b}")
 
 def share_text(c):
+    """What Share hands the phone's share sheet. The sheet opens once the share picture is drawn,
+    so wait for it (up to 3 s) instead of a fixed pause."""
     c.eval("""window.__shared = null; navigator.canShare = () => false; navigator.share = async (d) => { window.__shared = d.text; };
-      document.querySelector('[data-act=share]').click(); return 1"""); time.sleep(0.3)
-    return c.eval("return window.__shared") or ""
+      document.querySelector('[data-act=share]').click(); return 1""")
+    for _ in range(30):
+        got = c.eval("return window.__shared")
+        if got: return got
+        time.sleep(0.1)
+    return ""
 
 def phone_challenge():
     with phone_c() as c:
@@ -1305,8 +1311,10 @@ def phone_tour():
         text = share_text(c); link = text.split()[-1]
         check("World Tour" in text and "?c=" in link, f"a tour can be shared as a challenge ({len(link)} characters)")
         tap_at(c, "[data-act=home]")
-        best = c.eval("return (document.querySelector('.ru-mix .ru-medal') || {}).textContent")
-        check(best == "39", f"the home page shows the tour's best on its tile ({best!r})")
+        tap_at(c, "[data-tab=you]")
+        best = c.eval("return [...document.querySelectorAll('.ru-bests .row')].map(r => r.textContent)")
+        check(any(r.startswith("World Tour") and r.endswith("39") for r in best), f"You shows the tour's best ({best!r})")
+        tap_at(c, "[data-tab=play]")
         # A friend takes on the same tour.
         c.goto(link, settle=0.5); t0 = time.time()
         while time.time() - t0 < 6 and not c.eval("return !!document.querySelector('[data-act=accept]')"): time.sleep(0.1)

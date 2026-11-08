@@ -27,7 +27,7 @@
    "value": 4325,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "That is under a third of what a kilo of beef takes (15,415)."
+   "fact": "That is under a third of what a kilo of beef takes (15,415 L)."
   },
   {
    "id": "water-3",
@@ -108,7 +108,7 @@
    "value": 822,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "Only a little more than a kilo of bananas (790)."
+   "fact": "Only a little more than a kilo of bananas (790 L)."
   },
   {
    "id": "water-12",
@@ -125,7 +125,7 @@
    "value": 560,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "Less water per kilo than apples (822) or bananas (790)."
+   "fact": "Less water per kilo than apples (822 L) or bananas (790 L)."
   },
   {
    "id": "water-14",
@@ -134,7 +134,7 @@
    "value": 17196,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "A kilo of chocolate takes more water than a kilo of beef (15,415)."
+   "fact": "A kilo of chocolate takes more water than a kilo of beef (15,415 L)."
   },
   {
    "id": "water-15",
@@ -226,7 +226,7 @@
    "value": 1849,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "A little more per kilo than bread (1,608)."
+   "fact": "A little more per kilo than bread (1,608 L)."
   },
   {
    "id": "water-25",
@@ -281,7 +281,7 @@
    "value": 5553,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "Almost twice what a kilo of cheese needs (3,178)."
+   "fact": "Almost twice what a kilo of cheese needs (3,178 L)."
   },
   {
    "id": "water-31",
@@ -290,7 +290,7 @@
    "value": 16194,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "More than a kilo of beef (15,415)."
+   "fact": "More than a kilo of beef (15,415 L)."
   },
   {
    "id": "water-32",
@@ -308,7 +308,7 @@
    "value": 17093,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "More than a kilo of beef (15,415)."
+   "fact": "More than a kilo of beef (15,415 L)."
   },
   {
    "id": "water-34",
@@ -325,7 +325,7 @@
    "value": 1800,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "Over twice what a kilo of apples takes (822)."
+   "fact": "Over twice what a kilo of apples takes (822 L)."
   },
   {
    "id": "water-36",
@@ -360,7 +360,7 @@
    "value": 1789,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Virtual_water",
-   "fact": "Cotton seed in the same table takes about twice as much (3,644)."
+   "fact": "Cotton seed in the same table takes about twice as much (3,644 L)."
   },
   {
    "id": "water-40",
@@ -369,7 +369,7 @@
    "value": 1334,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Virtual_water",
-   "fact": "Barley in the same table takes a little more (1,388)."
+   "fact": "Barley in the same table takes a little more (1,388 L)."
   },
   {
    "id": "water-41",
@@ -414,7 +414,7 @@
    "value": 2782,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "More than a kilo of dry pasta needs (1,849)."
+   "fact": "More than a kilo of dry pasta needs (1,849 L)."
   },
   {
    "id": "water-46",

@@ -3,7 +3,7 @@
  "name": "Price",
  "group": "Money",
  "property": "Price",
- "top": "Dearest",
+ "top": "Most expensive",
  "bottom": "Cheapest",
  "format": {
   "prefix": "$",

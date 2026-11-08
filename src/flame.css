@@ -12,7 +12,7 @@
 
 /* The pill in the corner of home: the fire and your days. */
 .ru-streakpill { display: inline-flex; align-items: center; gap: 3px; height: 38px; padding: 0 12px 0 7px; border: 0; cursor: pointer; border-radius: 999px; background: var(--ru-surface); box-shadow: var(--ru-shadow); color: var(--ru-ink); }
-.ru-streakpill b { font-weight: 800; font-size: 17px; font-variant-numeric: tabular-nums; letter-spacing: -0.2px; }
+.ru-streakpill b { font-weight: 800; font-size: 17px; font-variant-numeric: tabular-nums; }
 .ru-streakpill[data-state="dozing"] b, .ru-streakpill[data-state="broken"] b { color: var(--ru-muted); }
 .ru-streakpill[data-state="risk"] b { color: #E5204B; }
 .ru-streakpill[data-state="frozen"] b { color: #2F7DD1; }
@@ -36,7 +36,8 @@
 .ru-spanel .n b { font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -1.4px; font-variant-numeric: tabular-nums; }
 .ru-spanel .n span { font-weight: 700; font-size: 15px; color: var(--ru-muted); }
 .ru-spanel .line { font-weight: 500; font-size: 14.5px; line-height: 1.35; color: var(--ru-muted); }
-.ru-spanel .ru-week { align-self: stretch; justify-content: space-between; }
+.ru-spanel .ru-week { align-self: stretch; }
+.ru-spanel .ru-week .d { flex: 1; width: auto; } /* wide cells, so days in a row join into one bar */
 .ru-spanel:hover { box-shadow: var(--ru-shadow-up); }
 
 /* A freeze waiting: a little ice cube. */
@@ -63,6 +64,7 @@
 .ru-moment .w { margin: 0; font-weight: 800; font-size: 24px; letter-spacing: -0.4px; color: var(--ru-ink); }
 .ru-moment .sub { margin: 0; font-weight: 500; font-size: 16px; line-height: 1.4; color: var(--ru-muted); max-width: 30ch; }
 .ru-moment .ru-week { margin-top: 10px; }
+.ru-moment .ru-week .d[data-kind="none"] i { background: rgba(255, 255, 255, 0.85); box-shadow: inset 0 0 0 2px rgba(23, 18, 43, 0.14); }
 .ru-moment .fz { margin: 4px 0 0; display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; background: rgba(124, 200, 255, 0.25); font-weight: 700; font-size: 14.5px; color: var(--ru-ink); animation: ru-pop-in 420ms cubic-bezier(.2, 1.6, .4, 1) 1.4s both; }
 .ru-moment .fz.back { background: rgba(255, 90, 54, 0.14); animation: none; }
 @keyframes ru-pop-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }

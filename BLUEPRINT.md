@@ -147,6 +147,29 @@ worded for RankUp, with a `source` URL where its number can be checked.** The
 checker rejects a deck with duplicate ids, non-numbers, a card that gives its
 own answer away, two cards that would show the same number, or too few cards.
 
+## 2b. Round 3 (9 Nov 2026): what changed, and what it replaced
+
+His brief: "go with the jelly fire ... Finalize in every way and for every scenario the streak feature",
+then "the whole app is for trivia via ranking ... You can play the ranking trivia as classic, rush or this or
+that (we need a better one word name for this one) ... it should be clear from home that it is this one game
+... The friends section is separate", then an audit with "major, visible changes", polish, every platform,
+live. He said: take judgement calls, don't ask. ROUND3.md and AUDIT.md hold the detail.
+
+- **The fire is the jelly** (his pick C among six): src/flame.js. Supersedes the 8 Nov layered fire.
+- **"This or that" is Higher** (my call, from research: Duel, Versus and Face-off read as playing a person;
+  Higher or Lower is the known format). Saved bests keep the inside name `tot`.
+- **The home** (supersedes "Home C, four big buttons" and "one-screen home" below): today's puzzle first,
+  then Play: Classic, Rush and Higher side by side with the chosen one's rule, the difficulty, search, a quick
+  start (World Tour in Classic, Mix otherwise, then the categories played last) and the regions. A tap on a
+  category starts it the chosen way at once: **the "How to play?" sheet is gone**. The switch stays on top
+  while the categories scroll, so the way chosen is always in sight. Kept: his rulings on the category card
+  (name + drawing + medal), on the Today card (nothing moving), first row + Show all on a phone.
+- **Tabs: Play, Learned, Friends, You.** The Categories tab is gone (the categories are on the home).
+- **The streak, finished:** win-back (3 games the day you return after a 1-2 day miss), the streak page,
+  the home strip on days it needs something, a desktop panel beside today's puzzle, varied reminder words.
+- **Settle it without a server** plays on one phone (Pass the phone); "Send to the group" needs the server.
+- **You** has a medal case: every category with its medal at a chosen level; a tap plays it.
+
 ## 3. The look: the Hub (his pick, 7 Nov 2026)
 
 Out of three home pages tried in `lab/home.html` (A Hub, B Almanac, C Deck) he picked **A Hub**, and that

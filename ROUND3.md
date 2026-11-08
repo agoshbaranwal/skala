@@ -37,12 +37,12 @@ Tick a box only when built AND checked.
       streak, at risk, clock oddities), a streak sheet (calendar, freezes, next milestone, reminder), copy
 - [x] H1 Home: one game, three ways to play, categories on home, today's puzzle, continue, streak; Friends apart
 - [x] H2 The mode name and the mode switch everywhere (no "How to play?" sheet before every game)
-- [ ] A1 Audit start to finish (AUDIT.md): design, UI, UX, animation, transition, text
-- [ ] A2 Fix every finding; major visible changes
-- [ ] P1 Polish phone and desktop
+- [x] A1 Audit start to finish (AUDIT.md): design, UI, UX, animation, transition, text
+- [x] A2 Fix every finding; major visible changes
+- [x] P1 Polish phone and desktop
 - [ ] S1 PWA/platforms: manifest, icons (maskable, monochrome), screenshots, iOS meta + splash, offline, SEO/social
 - [ ] S2 Android TWA project + assetlinks; iOS wrapper notes; store listing text; privacy page
-- [ ] T1 Tests: every suite green, planted faults, real-browser pass at phone and desktop
+- [x] T1 Tests: every suite green, planted faults, real-browser pass at phone and desktop
 - [ ] L1 Push (private repo agoshbaranwal/triviw), deploy (Vercel), verify on the live site
 
 ## Built (9 Nov 2026, round 3)
@@ -62,3 +62,13 @@ Tick a box only when built AND checked.
   iPad splash screens, apple/mobile meta, JSON-LD, canonical, OG image, robots, sitemap, privacy page,
   .vercelignore (private keys never upload), Android TWA manifest, Capacitor config, assetlinks script,
   docs/STORES.md, store/LISTING.md.
+- The audit (AUDIT.md): 14 findings of mine and 28 from an independent reviewer who saw only the screens; 39
+  acted on, 3 kept by his rulings. The visible ones: pages arrive with motion; You is a medal case, not a
+  table; Higher fills the screen; every way of playing ends on "the one that got you"; the end signs sit on
+  the board's panel and the path fades under them; a computer gets a 680 px board with 216 px tiles and
+  Rush's clock across the top; Know me and its guess wait for Done; Settle it says one thing once.
+- Checks: final.py 342 passed; 19 of 19 planted faults caught (two plantings repaired: one pattern drifted
+  with an indent, and the no-server test serves site/, which the plant never reached); the tab bar clears
+  the end of every page on phone and computer (37-40 px); play.py 2,093 passed, and its 3 failures were the
+  checker's (a colour format it misread, an old "×" wording, a fixed 0.3 s wait for the share sheet),
+  repaired and passing; npm test (engine, reminders, all 38 decks) green.
