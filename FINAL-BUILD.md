@@ -28,7 +28,7 @@ my help. For whatever needs my input, only ask for it at the end."
 9. Card numbers ship as they are; fix what players report.
 10. (Not asked, my call given his note on 2) Settle it's 12 ready debates stay as they are until its
     repurposing round.
-11. Clean-up AFTER the game is online: delete lab/ (main, gitignored: unrecoverable), exp/ pages, Results.
+11. Clean-up AFTER the game is online: delete lab/ (main, gitignored: unrecoverable), exp/ pages, Results. **Done 9 Nov 2026** (lab/ to the Trash; see GO-LIVE.md step 5).
 12. Build it all now; he plays it on his phone before anything goes online, on his word. Anything that
     needs him waits for ONE list at the end of the session.
 

@@ -4,12 +4,9 @@ test/out/
 lab/
 .cache/
 site/
-exp/log.jsonl
-exp/made.json
-exp/made.json.tmp
-exp/debates.json
-exp/debates.json.tmp
 config.js
 .env.local
 tools/dev-cloud/mailbox.jsonl
 tools/dev-cloud/.counts-key
+.vercel
+.env*

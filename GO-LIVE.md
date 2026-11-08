@@ -3,12 +3,18 @@
 Triviw goes online only on his word (his rule, 8 Nov 2026). **His word came on 9 Nov 2026:** "Don't stop
 until each and everything above is done, tested, pushed and made live." Everything is on free plans.
 
-**State on 9 Nov 2026:** the code is pushed (private repo `agoshbaranwal/triviw`) and the site is live on
-Vercel **without the database**: everything that works on one device works (the daily, all three ways to
-play, World Tour, challenges by link, the streak, the notebook, Know me by link, Settle it on one phone by
-passing it round). What needs the database waits for one sign-in by him (step 1): Settle it sent to a group,
-signing in to keep progress on every device, the evening reminder, and the anonymous counts. When it is on,
-Settle it's "Send to the group" and the sign-in card appear by themselves.
+**State on 9 Nov 2026 (checked on the live site):** the game is live at **https://triviw.vercel.app**
+(Vercel project `triviw` on his account), from the private repo **agoshbaranwal/triviw** (branch `main`). It runs
+**without the database**: everything that works on one device works (the daily, Classic, Rush and Higher, World
+Tour, challenges by link, the streak, the notebook, Know me by link, Settle it on one phone by passing it round),
+installs as an app, and opens offline. Checked live on a phone-size and a computer-size browser: the font loads,
+no console errors, no failed requests, the offline copy takes over, a game plays, the shortcut links open.
+
+What needs the database waits for one sign-in by him (step 1): Settle it sent to a group, signing in to keep
+progress on every device, the evening reminder, and the anonymous counts. When it is on, Settle it's "Send to
+the group" and the sign-in card appear by themselves (after a redeploy with the two values set, step 4).
+
+To put a change live: commit, push `main`, then from the main folder `npx vercel@latest deploy --prod`.
 
 This is the order, and who does each step.
 
@@ -38,21 +44,23 @@ This is the order, and who does each step.
 
 ## 3. The code (GitHub, private)
 
-- Already signed in on the Mac as agoshbaranwal. **Claude:** create the private repo
-  `agoshbaranwal/triviw` and push the main branch. Repo secrets for the keep-awake job:
-  `TRIVIW_SUPABASE_URL`, `TRIVIW_SUPABASE_ANON_KEY` (the public key; safe in a page).
+- **Done 9 Nov 2026:** the private repo `agoshbaranwal/triviw` holds `main`. Still to add once the database
+  exists (step 1), for the keep-awake job: repo secrets `TRIVIW_SUPABASE_URL`, `TRIVIW_SUPABASE_ANON_KEY`
+  (the public key; safe in a page).
 
 ## 4. The site (Vercel, free plan)
 
-- **Agosh:** sign in once: `npx vercel login`.
-- **Claude:** create the project `triviw` (address `triviw.vercel.app`), set the same two
-  values as environment variables (the build writes them into `config.js`), deploy, then check
-  the live site: fonts load, no console errors, a shared link opens on its game, Settle it works
-  between two phones, sign-in works both ways, the counts page answers with the key.
+- **Done 9 Nov 2026:** project `triviw` created and deployed at `triviw.vercel.app` (Vercel was already
+  signed in as agoshbaranwal); live checks passed (above).
+- **Still to do once the database exists (Claude):** set the same two values as environment variables (the
+  build writes them into `config.js`), redeploy, then check: Settle it between two phones, sign-in both
+  ways, the counts page answers with the key.
 - `vercel.json` serves only `site/`: the scripts, tests and notes stay private.
 
-## 5. After it's online
+## 5. After it's online (done 9 Nov 2026)
 
-- Delete `lab/` in the main folder (not in git, so it can't be brought back), the `exp/` pages
-  and the Results counter (they stay in git's history): his pick, 8 Nov 2026.
+- Done, his pick of 8 Nov: `lab/` moved to the Mac's Trash (it was never in git; it can be put back from
+  there until the Trash is emptied); the `exp/` pages, their Results counter, their server
+  (`tools/lab-server.py`) and test removed (in git's history, last in commit c51a60b); their local logs
+  moved to the Trash as `triviw-exp-logs-2026-11-09`.
 - The counts page: `https://triviw.vercel.app/counts.html#key=<the counts key>`.

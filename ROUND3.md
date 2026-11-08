@@ -40,10 +40,10 @@ Tick a box only when built AND checked.
 - [x] A1 Audit start to finish (AUDIT.md): design, UI, UX, animation, transition, text
 - [x] A2 Fix every finding; major visible changes
 - [x] P1 Polish phone and desktop
-- [ ] S1 PWA/platforms: manifest, icons (maskable, monochrome), screenshots, iOS meta + splash, offline, SEO/social
-- [ ] S2 Android TWA project + assetlinks; iOS wrapper notes; store listing text; privacy page
+- [x] S1 PWA/platforms: manifest, icons (maskable, monochrome), screenshots, iOS meta + splash, offline, SEO/social
+- [x] S2 Android TWA project + assetlinks; iOS wrapper notes; store listing text; privacy page
 - [x] T1 Tests: every suite green, planted faults, real-browser pass at phone and desktop
-- [ ] L1 Push (private repo agoshbaranwal/triviw), deploy (Vercel), verify on the live site
+- [x] L1 Push (private repo agoshbaranwal/triviw), deploy (Vercel), verify on the live site
 
 ## Built (9 Nov 2026, round 3)
 - src/flame.js rewritten as the jelly: a soft body of 30 springs, blobs that pinch off, bubbles, a lagging

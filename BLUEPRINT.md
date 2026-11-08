@@ -284,7 +284,9 @@ three ways to drag and a Today/New of every page sat in `lab/` while this was de
 8. **One-screen home and colour** (7 Nov 2026, his picks B and "colour by category", after "cleaner and
    better, but somehow feels dull; on a phone the home is hard to navigate") — built on the `viral`
    branch next to the experiments, to compare with the old home before it moves to main.
-9. **Spreading experiments** (`exp/`, the `viral` branch only; served with its log by `tools/lab-server.py`):
+9. **Spreading experiments** (`exp/`, the `viral` branch only; served with its log by `tools/lab-server.py`;
+   **removed on 9 Nov 2026 once the game was online, by his pick: they are in git's history, last in commit
+   c51a60b**):
    A Straight in, B This or that, C Rush, D Know me (he liked B, C, D), and **E Settle it** (round 3, 8 Nov
    2026, his pick "settle a debate", and his bar: *fun enough to share unasked*). Someone picks a ready
    debate or writes their own (3 to 6 things), ranks it and sends a short link; everyone ranks the same
@@ -328,9 +330,8 @@ giving a friend the same tiles), This or that (verdicts against the deck files, 
 the same pairs for a friend), Settle it end to end with its sums worked out independently, Know me, the links,
 signing in by email and Google, two devices merging, a run-out sign-in renewing, sign out, delete my account,
 the counts and their page, and the database's rules called as a stranger would. `python3 test/final.py faults`
-plants eight faults, one per guard, and proves each is caught.
-`python3 test/exp_make.py`: Settle it from start to result on its own lab server, its sums worked out
-independently in the test, with six planted faults caught. `scripts/verify-cards.py` downloads each card's real source page and looks for
+plants 19 faults, one per guard, and proves each is caught.
+(`test/exp_make.py` tested the experiments' Settle it; it went with them on 9 Nov 2026.) `scripts/verify-cards.py` downloads each card's real source page and looks for
 its number and the claims in its fact. Writing rules are in `decks/HOW-TO-WRITE-A-DECK.md`.
 
 Facts go through `scripts/fact-sheet.py` (a worksheet of the page's own words) and `scripts/apply-facts.py`,
