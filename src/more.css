@@ -23,37 +23,9 @@
 /* A screen of its own: Rush and This or that */
 .ru-x { height: 100%; overflow-y: auto; max-width: 540px; margin: 0 auto; padding: 10px 16px calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 12px; }
 .ru[data-scroll="page"] .ru-x { height: 100vh; height: 100dvh; }
-.ru-x-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
-.ru-x-bar .ru-plain { background: var(--ru-surface); box-shadow: var(--ru-shadow); width: 38px; height: 38px; }
-.ru-x-title { margin: 0; flex: 1; font-weight: 800; font-size: 19px; letter-spacing: -0.3px; }
-.ru-x-time, .ru-x-streak { font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
-.ru-x-time[data-low="true"] { background: var(--ru-coral); color: #17122B; }
-.ru-x-clock { position: relative; height: 12px; border-radius: 999px; background: var(--ru-soft); overflow: hidden; }
-.ru-x-clock i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ru-violet); border-radius: 999px; transition: width 0.25s linear; }
-.ru-x-clock[data-low="true"] i { background: var(--ru-coral); }
+
 .ru-x-banner { background: var(--ru-sun); color: #17122B; border-radius: 18px; padding: 12px 14px; font-weight: 700; font-size: 15px; line-height: 1.3; }
-.ru-x-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.ru-x-row h1 { margin: 0; font-weight: 800; font-size: 23px; letter-spacing: -0.5px; line-height: 1.1; min-width: 0; }
-.ru-x-score { flex: none; font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
-.ru-x-path { display: flex; flex-direction: column; }
-.ru-x-sign { align-self: center; font-size: 12px; font-weight: 800; color: var(--ru-muted); text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 0; }
-.ru-x-tile { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 8px 14px; border-radius: 14px; background: var(--ru-surface); color: var(--ru-ink); box-shadow: var(--ru-shadow); }
-.ru-x-tile .l { font-weight: 600; font-size: 14.5px; line-height: 1.2; min-width: 0; }
-.ru-x-tile .n { font-weight: 800; font-size: 19px; letter-spacing: -0.3px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ru-x-tile.wrong { background: var(--ru-coral); color: #17122B; }
-.ru-x-tile.new { animation: ru-x-pop 0.32s ease-out; }
-.ru-x-tile.right { box-shadow: 0 0 0 3px var(--ru-mint), var(--ru-shadow); }
-.ru-x-slot { display: flex; align-items: center; justify-content: center; height: 42px; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.ru-x-slot span { width: 36px; height: 30px; border-radius: 999px; background: var(--ru-surface); box-shadow: var(--ru-shadow); color: var(--ru-violet); font-weight: 800; font-size: 20px; line-height: 30px; text-align: center; transition: transform 0.1s; }
-.ru-x-slot:active span, .ru-x-slot:focus-visible span { transform: scale(1.2); background: var(--ru-soft); }
-@media (hover: hover) { .ru-x-slot:hover span { transform: scale(1.15); } }
-.ru-x-dock { position: sticky; bottom: 0; margin-top: auto; padding-top: 10px; background: linear-gradient(transparent, var(--ru-bg) 22%); display: flex; flex-direction: column; gap: 8px; }
-.ru-x-hand { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 64px; padding: 10px 16px; border-radius: 18px; background: var(--ru-hand); color: var(--ru-hand-ink); box-shadow: 0 8px 20px rgba(90, 63, 224, 0.3); }
-.ru-x-hand b { font-size: 18px; font-weight: 800; }
-.ru-x-hand small { display: block; font-size: 13px; font-weight: 500; opacity: 0.9; }
-.ru-x-hand .q { flex: none; width: 40px; height: 40px; border-radius: 12px; background: #FFFFFF; color: #17122B; font-weight: 800; font-size: 22px; display: flex; align-items: center; justify-content: center; }
-.ru-x-wait { margin: 0; text-align: center; font-weight: 700; font-size: 14px; color: var(--ru-muted); }
-.ru-x-grow { flex: 1; }
+
 .ru-x-center { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .ru-x-big { font-weight: 800; font-size: 60px; letter-spacing: -2px; line-height: 1; font-variant-numeric: tabular-nums; }
 .ru-x-buttons { display: flex; flex-direction: column; gap: 8px; }
@@ -74,10 +46,7 @@
 .ru-x-pick.lose { background: var(--ru-coral); color: #17122B; }
 .ru-x-pick.win small, .ru-x-pick.lose small { color: #17122B; }
 .ru-x-or { align-self: center; font-weight: 800; color: var(--ru-muted); font-size: 14px; }
-.ru-shake { animation: ru-x-shake 0.25s; }
-@keyframes ru-x-pop { 0% { transform: scale(0.92); opacity: 0.4; } 100% { transform: none; opacity: 1; } }
-@keyframes ru-x-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-.ru[data-motion="reduce"] .ru-x-tile.new, .ru[data-motion="reduce"] .ru-shake { animation: none; }
+
 
 /* Friends and its games */
 .ru-x-h { margin: 0; font-weight: 800; font-size: 26px; letter-spacing: -0.7px; line-height: 1.1; text-wrap: balance; }

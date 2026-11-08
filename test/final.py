@@ -332,6 +332,8 @@ def rush():
         place(c, False, 0.9)
         st = board(c)
         check(st["time"] == "57.0" and st["right"].startswith("1"), "a wrong tile counts nothing and costs 3 seconds (%s, %s)" % (st["time"], st["right"]))
+        chip = c.eval("const b = document.querySelector('.ru-bubble .chip'); return b ? b.textContent : null")
+        check(chip and chip.endswith("· −3 s"), "the bubble beside the wrong tile says what it cost, where you're looking (%s)" % chip)
         vals = [CARD[i][1]["value"] for i in st["line"]]
         check(vals == sorted(vals), "the path stays in true order after a wrong tile")
         for _ in range(3): place(c, True, 0.8); rights += 1
@@ -798,19 +800,36 @@ def drag():
         open_how(c, "height"); tap(c, "[data-how=classic]", what="Classic"); wait_state(c, "ready")
         place(c, True, 1.4); place(c, True, 1.4)
         def touch(kind, x=0, y=0): c.send("Input.dispatchTouchEvent", type=kind, touchPoints=[] if kind == "touchEnd" else [{"x": x, "y": y, "id": 1}])
-        hx, hy = c.eval("const r = document.querySelector('.ru-hand').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]")
-        touch("touchStart", hx, hy); time.sleep(0.05)
-        tx, ty = hx - 20, 300
-        for k in range(10): touch("touchMove", hx + (tx - hx) * (k + 1) / 10, hy + (ty - hy) * (k + 1) / 10); time.sleep(0.03)
+        hx, hy, hw = c.eval("const r = document.querySelector('.ru-hand').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width]")
+        # A tap on the tile (no pull) puts it back, and the + spaces bounce once to say where taps go.
+        touch("touchStart", hx, hy); time.sleep(0.08); touch("touchEnd"); time.sleep(0.3)
+        nud = c.eval("return { held: !!document.querySelector('.ru-hold'), moving: [...document.querySelectorAll('.ru-gap .dot')].filter(d => d.getAnimations().length).length, gaps: document.querySelectorAll('.ru-gap').length }")
+        check(not nud["held"] and nud["moving"] == nud["gaps"] and nud["gaps"] > 0, "a tap on the tile puts it back and the + spaces bounce %s" % nud)
+        time.sleep(0.6)
+        touch("touchStart", hx, hy); time.sleep(0.03)
+        w0 = c.eval("return document.querySelector('.ru-hold').getBoundingClientRect().width")
+        check(w0 > hw * 0.9, "the tile you touch lifts as it is, as wide as it was (%.0f of %.0f)" % (w0, hw))
+        # Up and a little left, stopping on the very move that opens space 2: a tile snapped onto the
+        # road shows only right after a space opens, so that is when to look.
+        tx, ty, last = hx - 30, hy, None
+        touch("touchMove", tx, hy - 4); time.sleep(0.03)
+        while ty > 120:
+            ty -= 6; touch("touchMove", tx, ty); time.sleep(0.03)
+            f = c.eval("return document.querySelector('.ru').dataset.focus")
+            if f == "2" and last != "2": break
+            last = f
         time.sleep(0.45)
         got = c.eval("""const h = document.querySelector('.ru-hold').getBoundingClientRect(), s = document.querySelector('.ru-gap.here');
-          return { x: h.left + h.width / 2, y: h.top + h.height / 2, focus: document.querySelector('.ru').dataset.focus,
+          return { x: h.left + h.width / 2, y: h.top + h.height / 2, w: h.width, focus: document.querySelector('.ru').dataset.focus, tw: parseFloat(getComputedStyle(document.querySelector('.ru-board')).getPropertyValue('--ru-slot-w')),
                    slot: s ? (r => [r.width, r.height])(s.querySelector('.dot').getBoundingClientRect()) : null }""")
-        # It rides the finger sideways, and over an open slot settles most of the way into it.
-        check(abs(got["x"] - tx) < 14 and abs(got["y"] - (ty - 62)) < 48, "the tile rides just above the finger (%.0f,%.0f vs %.0f,%.0f)" % (got["x"], got["y"], tx, ty - 62))
+        # It rides the finger sideways; up and down it sits between the finger and the open slot
+        # (the slot reaches ahead of a thumb, and the tile leans into it).
         sy = c.eval("const r = document.querySelector('.ru-gap.here .dot').getBoundingClientRect(); return r.top + r.height / 2")
+        check(abs(got["x"] - tx) < 14, "the tile rides the finger sideways (%.0f vs %.0f)" % (got["x"], tx))
+        check(min(ty - 62, sy) - 4 <= got["y"] <= max(ty - 62, sy) + 4, "the tile sits between the finger and the slot (%.0f; finger %.0f, slot %.0f)" % (got["y"], ty - 62, sy))
         check(abs(got["y"] - sy) < abs((ty - 62) - sy) + 1, "over a slot, the tile leans into it")
         check(got["slot"] and got["slot"][0] > 100 and got["slot"][1] > 40, "a tile-sized slot opens where it will land %s" % got["slot"])
+        check(abs(got["w"] / 1.06 - got["tw"]) < 3, "over the road, with a space open, it is a road tile (%.0f vs %.0f)" % (got["w"] / 1.06, got["tw"]))
         focus = int(got["focus"]) if got["focus"] not in (None, "") else None
         line = board(c)["line"]; hand = board(c)["hand"]
         touch("touchEnd"); time.sleep(1.6)
@@ -818,6 +837,19 @@ def drag():
         check(hand in after, "letting go places the tile")
         right = sum(1 for i in line if CARD[i][1]["value"] < CARD[hand][1]["value"])
         check(focus is not None and (after.index(hand) == focus) == (focus == right), "it lands in the slot that was open (space %s)" % focus)
+        # One thumb reaches the top of a long road: a finger 45% of the way down picks the top space.
+        for _ in range(6): place(c, True, 1.3)
+        n = len(board(c)["line"])
+        hx, hy = c.eval("const r = document.querySelector('.ru-hand').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]")
+        vh = c.eval("return innerHeight")
+        touch("touchStart", hx, hy); time.sleep(0.05)
+        for k in range(12): touch("touchMove", hx, hy + (vh * 0.45 - hy) * (k + 1) / 12); time.sleep(0.03)
+        time.sleep(0.4)
+        top = c.eval("return document.querySelector('.ru').dataset.focus")
+        check(top == str(n), "with %d tiles down, a thumb 45%% down the screen reaches the top space (%s)" % (n, top))
+        shot(c, "final-drag-reach")
+        touch("touchMove", hx, hy); time.sleep(0.3); touch("touchEnd"); time.sleep(0.4)
+        check(not c.eval("return !!document.querySelector('.ru-hold')") and board(c)["line"] and len(board(c)["line"]) == n, "back over the tray, letting go places nothing")
 
 def streak():
     """The streak (his picks): any finished game keeps it, once a day; a freeze every 7 days, up to
@@ -941,6 +973,8 @@ FAULTS = [
     ("a game doesn't keep the streak", JS, "    s.n += 1;\n    s.last = today;", "    s.n += 0;\n    s.last = today;", "streak"),
     ("freezes don't cover a missed day", JS, "if ((s.freezes || 0) >= missed) {", "if (false) {", "streak"),
     ("the tile snaps to the road instead of the finger", JS, 'if (focusY !== null && this.phase === "keys")', "if (focusY !== null)", "drag"),
+    ("a thumb gets no extra reach", JS, "const REACH = 0.55;", "const REACH = 0;", "drag"),
+    ("a tap on the tile answers nothing", JS, "if (!cancelled && !was.moved && performance.now() - was.t0 < 400) this.nudgeGaps();", "", "drag"),
     ("the reminder comes even after playing", "sqlfn", ("create or replace function private.take_due_reminders()", "and coalesce(r.played_day, date '2000-01-01') <"), "and date '2000-01-01' <", "reminders"),
     ("nothing counted", JS, "if (!this.cloud) return;\n    this.cloud.rpc(\"count_event\"", "return;\n    this.cloud.rpc(\"count_event\"", "counts"),
 ]

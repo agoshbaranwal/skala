@@ -1293,7 +1293,6 @@
     this.windT = 1;
     this.trackH = 0;
     this.drawnFor = "";
-    this.hinted = null;
     this.buildGame();
     this.layoutBoard(false);
     this.board.scrollTop = this.board.scrollHeight;
@@ -1442,7 +1441,8 @@
       h("span", { class: "ru-chip", text: "World Tour · Stop " + (t.at + 1) + " of " + t.stops.length }),
       h("div", { class: "ru-trip", "aria-hidden": "true" }, t.stops.map((_, i) => h("i", { "data-s": i < t.at ? "done" : i === t.at ? "now" : "next" }))),
       h("h3", { id: "ru-stop-title", text: (t.at ? "Next stop: " : "First stop: ") + deck.name }),
-      h("p", { text: (deck.top || "Highest") + " at the top. " + (clean && this.tourHealed ? "A clean stop won you a heart back. " : "") + "Your hearts come with you." }),
+      // The board's own sign says which end is top; the card says only what the board can't.
+      t.at === 0 ? h("p", { text: "Your hearts come with you to every stop." }) : clean && this.tourHealed ? h("p", { text: "A clean stop won you a heart back." }) : null,
       go);
     const close = this.overlay(card, null, true);
     go.addEventListener("click", () => { close(); if (this.hand && !this.pointer) this.hand.focus({ preventScroll: true }); });
@@ -1498,12 +1498,12 @@
     if (root.history && history.replaceState) { const u = new URL(location.href); u.searchParams.delete("c"); history.replaceState(null, "", u); }
     if (!c) { this.say("That challenge link is from an older version of the game."); return; }
     const tourLink = c.stops.length > 1;
-    const yes = h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Accept", "data-act": "accept" });
+    const yes = h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Play", "data-act": "accept" });
     const no = h("button", { class: "ru-btn", type: "button", text: "Not now", "data-act": "decline" });
     const card = h("section", { class: "ru-stopcard", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-chal-title" },
       h("span", { class: "ru-chip", text: "A friend challenged you" }),
       h("h3", { id: "ru-chal-title", text: "Can you beat " + c.score + "?" }),
-      h("p", { text: (tourLink ? "World Tour" : c.stops[0].deck.name) + ", " + LEVEL_NAMES[c.level] + ". The same tiles your friend played, in the same order. Three hearts." }),
+      h("p", { text: (tourLink ? "World Tour" : c.stops[0].deck.name) + " · " + LEVEL_NAMES[c.level] + ". The same tiles they played." }),
       yes, no);
     const close = this.overlay(card, null, true);
     no.addEventListener("click", () => close());
@@ -1814,7 +1814,6 @@
     });
     this.gaps.forEach((gp) => {
       gp.el.classList.toggle("here", choosing && gp.j === j);
-      gp.el.classList.toggle("out", !!this.hinted && this.hinted.spaces.indexOf(gp.j) < 0);
     });
     this.board.toggleAttribute("data-drag", choosing);
     if (this.hold && this.phase !== "busy") {
@@ -1829,7 +1828,7 @@
     this.wind = this.windT;
     if (this.hold) {
       if (this.hold.rungY !== null && this.hold.rungY !== undefined) this.hold.ty = this.gameY(this.hold.rungY);
-      this.hold.x = this.hold.tx; this.hold.y = this.hold.ty; this.hold.vx = this.hold.vy = 0;
+      this.hold.x = this.hold.tx; this.hold.y = this.hold.ty; this.hold.vx = this.hold.vy = 0; this.hold.w = this.tileW + 6; this.hold.vw = 0;
     }
   };
 
@@ -1873,11 +1872,17 @@
         const sy = this.gameY(this.slotY), room = this.slotRoom || [0, 0];
         p.ty = clamp(clamp(p.fy, sy - room[0], sy + room[1]), this.by + TILE_H / 2 + 2, this.by + this.Hb - TILE_H / 2 - 2);
       }
-      const k = p.onRung ? 900 : 1400, c = p.onRung ? 52 : 70;
-      if (this.reduce) { p.x = p.tx; p.y = p.ty; p.vx = p.vy = 0; }
+      const k = p.onRung ? 900 : 1400, c = p.onRung ? 52 : 70, tw = this.tileW + 6;
+      if (this.reduce) { p.x = p.tx; p.y = p.ty; p.vx = p.vy = 0; p.w = tw; }
       else {
         [p.y, p.vy] = spring(p.y, p.vy, p.ty, k, c, dt);
-        [p.x, p.vx] = spring(p.x, p.vx, p.tx, k, c, dt);
+        // While it is still wider than a road tile it stays wholly on screen.
+        const half = (p.w || tw) * 0.53, gw = this.gameW || this.game.clientWidth; // 0.53: half of it, lifted 6%
+        [p.x, p.vx] = spring(p.x, p.vx, p.w > tw ? clamp(p.tx, half + 6, gw - half - 6) : p.tx, k, c, dt);
+        // Still over the tray it is the tray's tile; with a space open it is a road tile, so it
+        // never covers the two tiles beside the gap.
+        const wt = this.phase === "drag" && this.focus === null && !p.onRung ? p.w0 : tw;
+        if (p.w !== wt) { [p.w, p.vw] = spring(p.w, p.vw, wt, 900, 56, dt); if (Math.abs(p.w - wt) < 0.5) { p.w = wt; p.vw = 0; } else moving = true; }
         if (Math.abs(p.y - p.ty) > 0.2 || Math.abs(p.x - p.tx) > 0.2) moving = true;
       }
     }
@@ -1919,8 +1924,9 @@
     if (q && this.holdEl) {
       const tilt = this.reduce || q.still ? 0 : clamp(q.vx * 0.012, -9, 9) + clamp(q.vy * 0.003, -2.5, 2.5);
       // In hand it's a little bigger; once it turns over it's tile-sized again.
-      const lift = this.holdEl.classList.contains("open") ? 1 : 1.06;
-      this.holdEl.style.transform = "translate3d(" + Math.round(q.x - (tw + 6) / 2) + "px," + Math.round(q.y - TILE_H / 2) + "px,0) rotate(" + tilt.toFixed(2) + "deg) scale(" + lift + ")";
+      const lift = this.holdEl.classList.contains("open") ? 1 : 1.06, qw = q.w || tw + 6;
+      if (q.drawnW !== Math.round(qw)) { q.drawnW = Math.round(qw); this.holdEl.style.width = q.drawnW + "px"; }
+      this.holdEl.style.transform = "translate3d(" + Math.round(q.x - qw / 2) + "px," + Math.round(q.y - TILE_H / 2) + "px,0) rotate(" + tilt.toFixed(2) + "deg) scale(" + lift + ")";
     }
     if (this.badge) this.positionBadge();
   };
@@ -1931,7 +1937,6 @@
     const card = this.g.hand;
     this.tray.replaceChildren();
     this.hand = null;
-    this.clearHint();
     if (!card) return;
     const notes = this.st.get("notes", {}), missed = this.mode !== "practice" && notes[card.id] && !notes[card.id].ok;
     const hand = h("div", { class: "ru-hand" + (arrive ? " arrive" : ""), tabindex: "0", role: "button", "data-id": card.id,
@@ -1945,11 +1950,6 @@
     this.updateStatus();
   };
 
-  App.prototype.clearHint = function () {
-    this.hinted = null;
-    if (this.hintChip) { this.hintChip.remove(); this.hintChip = null; }
-    if (this.gaps) this.gaps.forEach((gp) => gp.el.classList.remove("out"));
-  };
 
   /* After a tile lands: how it compares with the tile beside it, worked out from
    * the numbers, and its fact if it has one. It goes when you pick up the next tile. */
@@ -1976,7 +1976,8 @@
   App.prototype.showFact = function (entry, i, correct, moved) {
     this.dismissFact();
     const cmp = this.compareText(i), card = entry.card;
-    const chip = correct ? "Right" : (moved > 0 ? "Higher, " : "Lower, ") + plural(Math.abs(moved), "place", "places");
+    const extra = this.bubbleExtra ? this.bubbleExtra(correct) : null; // Rush: what a wrong tile cost, where you're looking
+    const chip = (correct ? "Right" : (moved > 0 ? "Higher, " : "Lower, ") + plural(Math.abs(moved), "place", "places")) + (extra ? " · " + extra : "");
     const words = (correct ? "Right. " : "Wrong. ") + [cmp, card.fact].filter(Boolean).join(". ");
     // Rush is against the clock: no long reading there.
     const fact = card.fact && this.mode !== "rush" ? h("span", { class: "fa", text: card.fact }) : null;
@@ -2010,21 +2011,25 @@
 
   // Lifts a tile-sized copy out of the tray; the card stays behind, faded, so its
   // words can still be read, and it's where you bring the tile back to.
-  App.prototype.lift = function (phase) {
+  App.prototype.lift = function (phase, touch) {
     if (this.onLift) this.onLift();
     const gr = this.game.getBoundingClientRect(), br = this.board.getBoundingClientRect(), hr = this.hand.getBoundingClientRect();
     this.bx = br.left - gr.left;
     this.by = br.top - gr.top;
+    this.gameW = this.game.clientWidth;
     this.hand.classList.remove("arrive");
     this.hand.classList.add("lifted");
-    this.dismissHint();
     this.dismissFact();
     const el = h("div", { class: "ru-hold", "aria-hidden": "true" }, h("span", { class: "v", text: "?" }), h("span", { class: "l", text: this.g.hand.label }));
-    el.style.width = (this.tileW + 6) + "px";
+    // A finger picks up the very tile it touched, as wide as it was; it becomes a road tile the
+    // moment a space opens for it. (A mouse gets the road tile at once: there's no finger to hide.)
+    const w0 = phase === "drag" && touch && !this.reduce ? Math.max(this.tileW + 6, Math.min(hr.width, this.game.clientWidth - 12)) : this.tileW + 6;
+    el.style.width = w0 + "px";
     this.game.append(el);
     this.holdEl = el;
     const x = hr.left - gr.left + hr.width / 2, y = hr.top - gr.top + hr.height / 2;
-    this.hold = { x, y, vx: 0, vy: 0, tx: x, ty: y, onRung: false, rungY: null };
+    this.hold = { x, y, vx: 0, vy: 0, tx: x, ty: y, onRung: false, rungY: null, w: w0, vw: 0, w0: w0 };
+    if (phase === "drag") { buzz(8); this.tone(520, 70, 0.03, "sine", 700); }
     this.phase = phase;
     this.focus = null;
     this.el.dataset.focus = "";
@@ -2052,24 +2057,33 @@
     this.board.scrollTo({ top: top, behavior: smooth && !this.reduce ? "smooth" : "auto" });
   };
 
-  /* Dragging. The tile is the size of a tile and sticks to one space at a time;
-   * the space's two neighbours light up and the rest fade. On a phone it goes by
-   * how far you have pulled up from where you started, so the whole path is within
-   * a thumb's reach; with a mouse, or when the tile isn't below the path, the tile
-   * goes where the pointer is, and takes a space as soon as it touches the path.
-   * Back to where you started puts it back. */
+  /* Dragging ("pick up and part", his pick 8 Nov 2026). The tile you touch lifts as it
+   * is and rides just above your finger; once it's over the road, the road opens a gap at
+   * the space it will take and the tile becomes a road tile. On a phone the space reaches a little ahead of the
+   * finger (REACH), so the whole road is within a thumb's reach. A finger back on the
+   * tray puts it back; a tap on the tile (no pull) makes the + spaces bounce once. */
   App.prototype.wireTray = function () {
     let press = null;
     const LIFT = 62; // how far above a finger the tile rides, so the finger doesn't hide it
+    const REACH = 0.55; // how much further than the finger a touch drag reaches (see pointRung)
     const pointRung = (p) => {
       const tr = this.tray.getBoundingClientRect(), br = this.board.getBoundingClientRect(), n = this.g.line.length;
-      const cy = p.cy - (p.touch ? LIFT : 0);
+      // A finger reaches a little further than it travels: the further above the tray it goes, the
+      // further ahead the space it picks, so the top of a long road is in a thumb's reach and the
+      // bottom space is still right where the finger leaves the tray. (The tile itself still rides
+      // the finger, held inside the open gap.)
+      const cy = p.cy - (p.touch ? LIFT + Math.max(0, tr.top - p.cy) * REACH : 0);
       // The tile hangs on the pointer: it is on the path once its edge is over the
       // board, and back with the tray while it is wholly on the tray's side. A finger
       // back over the tray means "not this time", wherever the tile above it is.
       if (tr.left >= br.right - 1 ? p.cx - (this.tileW + 6) / 2 > br.right : cy - 34 > br.bottom || (p.touch && p.cy > tr.top + 6)) return null;
       const yb = clamp(br.bottom - cy, 0, this.Hb);
-      if (!this.zipFits()) return clamp((yb - 38) / Math.max(1, this.Hb - 64 - 16), 0, 1) * n;
+      // Gathered: the road's height maps onto the spaces. For a finger, the bottom space starts
+      // where the finger leaves the tray (lower than that, the tile can't go).
+      if (!this.zipFits()) {
+        const y0 = p.touch && tr.top >= br.bottom - 1 ? clamp(br.bottom - tr.top + LIFT - 6, 38, this.Hb / 3) : 38;
+        return clamp((yb - y0) / Math.max(1, this.Hb - 42 - y0), 0, 1) * n;
+      }
       return clamp((yb - this.base.gy[0]) / this.base.p, 0, n);
     };
     const follow = (p) => {
@@ -2082,17 +2096,22 @@
     };
     const end = (e, cancelled) => {
       if (!press || (e && e.pointerId !== press.id)) return;
+      const was = press;
       press = null;
       if (this.phase !== "drag" || !this.tray.isConnected) return;
       const j = this.focus;
-      if (cancelled || j === null) this.putBack();
-      else this.place(j);
+      if (cancelled || j === null) {
+        this.putBack();
+        // A tap on the tile, not a pull: the spaces you can tap answer with one small bounce.
+        if (!cancelled && !was.moved && performance.now() - was.t0 < 400) this.nudgeGaps();
+      } else this.place(j);
     };
     const move = (e) => {
       if (!press || e.pointerId !== press.id) return;
       // The button is up but the release never reached the page: that was the drop.
       if (e.pointerType === "mouse" && !(e.buttons & 1)) { end(e, false); return; }
       press.cx = e.clientX; press.cy = e.clientY; press.y = e.clientY - press.top;
+      if (Math.abs(press.cx - press.sx) + Math.abs(press.cy - press.sy) > 10) press.moved = true;
       const t = pointRung(press);
       follow(press);
       if (t === null) { this.setFocus(null); this.kick(); return; }
@@ -2106,14 +2125,13 @@
       // A mouse can't press twice without letting go: an old press we never heard end goes first.
       if (press && (e.pointerId === press.id || e.pointerType === "mouse")) end(null, true);
       if (this.phase !== "idle" || !this.hand || e.button > 0) return;
-      if (e.target.closest && e.target.closest(".ru-tool")) return;
       // In a wide layout the tray is a whole column: only the tile itself lifts.
       if (this.el.clientWidth >= 900 && !this.hand.contains(e.target)) return;
       e.preventDefault();
       const gr = this.game.getBoundingClientRect();
-      press = { id: e.pointerId, cx: e.clientX, cy: e.clientY, y: e.clientY - gr.top, anchor: e.clientY - gr.top, touch: e.pointerType !== "mouse", top: gr.top };
+      press = { id: e.pointerId, cx: e.clientX, cy: e.clientY, sx: e.clientX, sy: e.clientY, y: e.clientY - gr.top, touch: e.pointerType !== "mouse", top: gr.top, t0: performance.now(), moved: false };
       try { this.tray.setPointerCapture(e.pointerId); } catch (err) { /* old browsers */ }
-      this.lift("drag");
+      this.lift("drag", press.touch);
       follow(press);
     });
   };
@@ -2146,6 +2164,14 @@
       this.finishRelayout();
     }, this.reduce ? 0 : 180);
     if (this.reduce) { this.snap(); this.render(); }
+  };
+  App.prototype.nudgeGaps = function () {
+    if (this.reduce || !this.gaps) return;
+    this.gaps.forEach((gp, k) => {
+      const dot = gp.el.querySelector(".dot");
+      if (dot && dot.animate) dot.animate([{ transform: "scale(1)" }, { transform: "scale(1.3)" }, { transform: "scale(1)" }],
+        { duration: 360, delay: 200 + k * 35, easing: "cubic-bezier(.3,1.6,.6,1)" });
+    });
   };
   App.prototype.finishRelayout = function () { if (this.relayout) { this.relayout = false; this.layoutBoard(false); } };
 
@@ -2244,7 +2270,6 @@
     this.updateStatus();
     if (res.correct && g.streak > 0 && g.streak % 5 === 0) this.burst(it, g.streak);
     if (!g.over) this.showFact(entry, res.finalIndex, res.correct, res.finalIndex - j);
-    this.clearHint();
     this.say((res.correct ? "Right. " : "Wrong. ") + entry.card.label + ": " + fmt(entry.card.value) + ". " + this.whereText(res.finalIndex));
     this.centre(finalY, true);
     if (!this.reduce) await wait((res.correct ? 170 : 240) * sp);
@@ -2358,13 +2383,13 @@
     const words = [];
     if (given) words.push(won ? "You beat your friend's " + given.score + "!" : score === given.score ? "You tied with your friend on " + score + "." : "Your friend got " + given.score + ".");
     if (tour) words.push(finished ? "You finished the tour!" : "You reached stop " + tour.at + " of " + tour.stops.length + ".");
-    if (tourBest) words.push(tour.startedBest ? "A new best, beating " + tour.startedBest + "." : "Your first tour score.");
+    if (tourBest && tour.startedBest) words.push("New best (was " + tour.startedBest + ").");
     if (mode === "practice") words.push(g.score === g.length ? "You got them all. They move to Got it now." : "The others stay in your notebook.");
-    if (perfect) words.push("Perfect puzzle. Every tile in the right place.");
+    if (perfect) words.push("Perfect! Every tile in the right place.");
     else if (g.outcome === "deck" && !tour) words.push("You placed every tile.");
-    if (newBest) words.push(prev ? "New best on " + deck.name + ": " + g.bestStreak + " in a row, beating " + prev + "." : "Your best on " + deck.name + ": " + g.bestStreak + " in a row.");
-    else if (mode === "classic") words.push(g.bestStreak + " in a row at best. Your best on " + deck.name + " is " + best + ".");
-    else if (mode === "daily" && !perfect) words.push(g.bestStreak + " in a row at best.");
+    if (newBest) words.push("New best: " + g.bestStreak + " in a row" + (prev ? " (was " + prev + ")." : "."));
+    else if (mode === "classic" && g.bestStreak) words.push("Most in a row: " + g.bestStreak + ". Your best: " + best + ".");
+    else if (mode === "daily" && !perfect && g.bestStreak > 1) words.push("Most in a row: " + g.bestStreak + ".");
     if (newMedal) words.push("You earned the " + newMedal.toLowerCase() + " medal.");
     const art = newBest || perfect || finished || won || tourBest ? "trophy" : score >= 5 ? "medal" : "flag";
     // The tile missed by the most: the surprise is the reason to play.
@@ -2615,42 +2640,9 @@
     picks[0].focus({ preventScroll: true });
   };
 
-  /* The first game teaches itself: one line and a hand showing the move, gone
-   * at the first touch. The rules stay behind the ? button. */
-  App.prototype.firstHint = function () {
-    const top = this.deck.top || "Highest";
-    const wide = this.el.clientWidth >= 900;
-    this.hintEl = h("div", { class: "ru-hint" }, h("b", { text: top + " goes at the top. " }), wide ? "Drag the tile to where it belongs, or click a +." : "Drag the tile to where it belongs, or tap a +.");
-    this.wrap.append(this.hintEl);
-    if (this.reduce || !this.hand) return;
-    // Measured from the layout, not the screen: the card may still be bouncing in.
-    const gr = this.game.getBoundingClientRect(), br = this.board.getBoundingClientRect(), tr = this.tray.getBoundingClientRect(), hand = this.hand;
-    const fromX = tr.left - gr.left + hand.offsetLeft + hand.offsetWidth / 2, fromY = tr.top - gr.top + hand.offsetTop + hand.offsetHeight / 2;
-    const toX = br.left - gr.left + this.W / 2, toY = br.top - gr.top + this.trackH - this.board.scrollTop - this.base.gy[this.g.line.length];
-    const w = this.tileW + 6;
-    const ghost = h("div", { class: "ru-ghost", "aria-hidden": "true" },
-      h("div", { class: "ru-hold", style: "position:static;width:" + w + "px;transform:none" }, h("span", { class: "v", text: "?" }), h("span", { class: "l", text: this.g.hand.label })),
-      s("svg", { viewBox: "0 0 24 24", width: 40, height: 40, class: "ru-ghost-hand" }, s("path", { d: "M9 11V5a2 2 0 1 1 4 0v5l5.5 1.2A2 2 0 0 1 20 13.2V17a5 5 0 0 1-5 5h-2a6 6 0 0 1-4.6-2.2L4.6 15a1.8 1.8 0 0 1 2.7-2.3L9 14.3" })));
-    this.game.append(ghost);
-    this.ghostEl = ghost;
-    const at = (x, y) => "translate3d(" + (x - w / 2).toFixed(1) + "px," + (y - TILE_H / 2).toFixed(1) + "px,0)";
-    ghost.animate([
-      { transform: at(fromX, fromY), opacity: 0, offset: 0 },
-      { transform: at(fromX, fromY), opacity: 1, offset: 0.1 },
-      { transform: at(toX, toY), opacity: 1, offset: 0.55 },
-      { transform: at(toX, toY), opacity: 1, offset: 0.82 },
-      { transform: at(toX, toY), opacity: 0, offset: 1 }],
-      { duration: 3200, iterations: Infinity, easing: "ease-in-out" });
-  };
-  App.prototype.dismissHint = function () {
-    if (this.ghostEl) { this.ghostEl.remove(); this.ghostEl = null; }
-    if (this.hintEl) { this.hintEl.remove(); this.hintEl = null; this.st.set("hintsSeen", true); }
-  };
-
   App.prototype.showHints = function (general) {
     if (!this.track && !general) return;
     this.closeOverlay && this.closeOverlay();
-    if (this.track) this.dismissHint();
     const top = this.track ? this.deck.top || "Highest" : "Highest", wide = this.el.clientWidth >= 900;
     const step = (n, strong, rest) => h("li", null, h("span", { class: "ru-num", text: String(n) }), h("span", null, h("b", { text: strong }), rest));
     const got = h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Got it", onclick: () => close() });
@@ -3256,6 +3248,7 @@
       this.rushDraw();
     }
   };
+  App.prototype.bubbleExtra = function (ok) { return this.mode === "rush" && !ok ? "−" + RUSH_PENALTY + " s" : null; };
   App.prototype.interrupt = function () {
     const r = this.mode === "rush" && this.rushRun;
     if (r && r.over) { this.rushEnd(); return true; }
@@ -3275,7 +3268,7 @@
     if (newBest) this.st.set("rush:best:" + r.lvl + ":" + r.scope, r.right);
     this.note("end", "rush", r.scope, r.right);
     if (this.gameDone) this.gameDone("rush");
-    const words = beatLine(r.right, r.given) || (newBest && r.best0 ? "A new best, beating " + r.best0 + "." : "Your best: " + Math.max(r.best0, r.right) + ".");
+    const words = beatLine(r.right, r.given) || (newBest && r.best0 ? "New best (was " + r.best0 + ")." : "Your best: " + Math.max(r.best0, r.right) + ".");
     const where = r.deck0 ? r.deck0.name : "Quick play";
     const text = this.o.title + " · Rush · " + where + "\n" + r.right + " right in " + RUSH_TIME + " seconds\n" + tickRow(r.marks.slice(0, 30));
     const link = this.linkWith({ rush: r.seed, s: r.right, cat: r.scope, lvl: r.lvl });
@@ -3367,7 +3360,7 @@
       if (newBest) this.st.set("tot:best:" + lvl + ":" + scope, streak);
       this.note("end", "tot", scope, streak);
       if (this.gameDone) this.gameDone("tot");
-      const words = beatLine(streak, given) || (newBest && best0 ? "A new best, beating " + best0 + "." : "Your best: " + Math.max(best0, streak) + ".");
+      const words = beatLine(streak, given) || (newBest && best0 ? "New best (was " + best0 + ")." : "Your best: " + Math.max(best0, streak) + ".");
       const where = deck0 ? deck0.name : "Quick play";
       const text = this.o.title + " · This or that · " + where + "\n" + streak + " in a row";
       const link = this.linkWith({ tot: seed, s: streak, cat: scope, lvl: lvl });
@@ -3546,7 +3539,7 @@
     delete s.notice;
     this.st.set("streak", s);
     const frozen = n.kind === "frozen";
-    const flame = T.Flame.create({ size: 160, state: frozen ? "lit" : "lit" });
+    const flame = T.Flame.create({ size: 160, state: "lit" });
     const close = () => { layer.classList.add("out"); setTimeout(() => { flame.destroy(); layer.remove(); if (this.el.dataset.state === "home") this.home(); }, this.reduce ? 0 : 220); };
     const layer = h("div", { class: "ru-moment " + (frozen ? "frozen" : "lost"), role: "dialog", "aria-modal": "true", onclick: () => close() },
       h("div", { class: "ru-moment-in" },
@@ -3566,7 +3559,7 @@
     const s = this.streak(), state = this.flameState();
     const f = T.Flame.icon(state === "risk" ? "dozing" : state, 44);
     const card = h("section", { class: "ru-card ru-streakcard", "aria-label": "Your streak" },
-      h("div", { class: "top" }, f.el, h("div", null, h("b", { class: "big", text: String(s.n) }), h("span", { text: s.n === 1 ? "day streak" : "day streak" })),
+      h("div", { class: "top" }, f.el, h("div", null, h("b", { class: "big", text: String(s.n) }), h("span", { text: "day streak" })),
         h("div", { class: "fr", "aria-label": plural(s.freezes || 0, "freeze", "freezes") + " waiting" },
           [0, 1].map((i) => h("span", { class: "ice", "data-on": String(i < (s.freezes || 0)), "aria-hidden": "true" })), h("small", { text: (s.freezes || 0) + " of " + FREEZE_MAX + " freezes" }))),
       h("p", { class: "ru-small", text: (state === "lit" ? "Played today. " : "Play any game today to keep it. ") + "Longest: " + plural(Math.max(s.best || 0, s.n), "day", "days") + ". A freeze comes every " + FREEZE_EVERY + " days." }),

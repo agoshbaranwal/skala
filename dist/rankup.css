@@ -137,7 +137,7 @@
 .ru-btn:active { transform: scale(0.97); }
 .ru-btn:disabled { opacity: 0.45; cursor: default; transform: none; }
 .ru-btn-primary { background: var(--ru-primary); color: var(--ru-primary-ink); font-weight: 800; font-size: 17px; min-height: 52px; }
-.ru-btn-soft { background: rgba(255, 255, 255, 0.7); color: #17122B; box-shadow: none; }
+
 .ru-btn-danger { background: #C4321F; color: #FFFFFF; font-weight: 800; }
 /* A button with no background: Exit and ? in the game's header row. */
 .ru-plain { flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ru-ink); display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -453,7 +453,6 @@ div.ru-row { cursor: default; }
 .ru-tile[data-c="coral"]::after, .ru-tile.right::after { content: ""; position: absolute; right: -8px; top: -8px; z-index: 3; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #FFFFFF; background: #FF7A6B center/13px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317122B' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); box-shadow: 0 1px 3px rgba(23, 18, 43, 0.3); }
 .ru-tile.right::after { background-color: #3DDC97; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317122B' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"); animation: ru-stamp 900ms ease both; }
 .ru-tile.right { animation: ru-ring 560ms ease-out both; }
-.ru-badge { position: absolute; left: 0; bottom: 0; z-index: 29; background: var(--ru-primary); color: var(--ru-primary-ink); border-radius: 999px; padding: 4px 10px; font-weight: 700; font-size: 12px; white-space: nowrap; pointer-events: none; }
 
 /* The tile in your hand: shaped like a tile, its number hidden. */
 .ru-hold { position: absolute; left: 0; top: 0; z-index: 40; height: 68px; padding: 4px 12px; display: flex; flex-direction: column; justify-content: center; gap: 1px; border: 0; border-radius: 16px; box-shadow: 0 2px 6px rgba(23, 18, 43, 0.2), 0 14px 30px rgba(23, 18, 43, 0.26); background: var(--ru-hand); color: var(--ru-hand-ink); pointer-events: none; will-change: transform; transition: background-color 160ms, color 160ms; }
@@ -462,10 +461,7 @@ div.ru-row { cursor: default; }
 .ru-hold.open { background: #FFFFFF; color: #17122B; }
 .ru-hold[data-verdict="right"] { background: #3DDC97; }
 .ru-hold[data-verdict="wrong"] { background: #FF7A6B; }
-.ru-ghost { position: absolute; left: 0; top: 0; z-index: 39; pointer-events: none; }
-.ru-ghost-hand { position: absolute; right: 12px; top: 34px; fill: #FFFFFF; stroke: #17122B; stroke-width: 2; stroke-linejoin: round; }
-.ru-hint { position: absolute; left: 12px; right: 12px; top: 40px; z-index: 3; max-width: 460px; margin: 0 auto; background: var(--ru-primary); color: var(--ru-primary-ink); border-radius: 14px; padding: 9px 13px; font-weight: 500; font-size: 14px; line-height: 1.3; text-align: center; pointer-events: none; box-shadow: var(--ru-shadow-up); }
-.ru-hint b { font-weight: 800; }
+
 /* The two ends of the scale stay in view wherever the path has scrolled to, and
  * pass behind the tiles, so a sign never covers a number. */
 .ru-sign { flex: none; align-self: center; position: sticky; z-index: 1; height: 24px; background: var(--ru-surface); color: var(--ru-ink); border-radius: 999px; padding: 3px 11px; box-shadow: var(--ru-shadow); font-weight: 800; font-size: 12px; line-height: 18px; white-space: nowrap; pointer-events: none; }
@@ -614,19 +610,11 @@ div.ru-row { cursor: default; }
 .ru-trip i[data-s="now"] { background: var(--ru-sun); width: 22px; height: 22px; }
 
 /* ---- round 4: the reveal line, stars, the tour ---- */
-.ru-fact { position: absolute; left: 12px; right: 12px; top: 36px; z-index: 4; pointer-events: none; display: flex; flex-direction: column; gap: 3px; max-width: 460px; margin: 0 auto; padding: 10px 13px; text-align: left; background: #FFFFFF; color: #17122B; border-radius: 16px; box-shadow: 0 2px 6px rgba(23, 18, 43, 0.12), 0 10px 26px rgba(23, 18, 43, 0.14); font-size: 13.5px; font-weight: 500; line-height: 1.3; animation: ru-fade 180ms ease both; }
-.ru-fact b { font-weight: 800; font-size: 14px; }
-.ru-fact .ra { align-self: flex-start; background: #E2F9EE; border-radius: 7px; padding: 0 6px; font-weight: 800; color: #0F5A3A; }
-.ru-hintchip { position: absolute; left: 50%; top: 36px; transform: translateX(-50%); z-index: 3; max-width: calc(100% - 24px); width: max-content; background: var(--ru-primary); color: var(--ru-primary-ink); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 13px; text-align: center; pointer-events: none; box-shadow: var(--ru-shadow-up); }
-.ru-gap.out { opacity: 0.22; pointer-events: none; }
+
 .ru-tray-row { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 420px; }
 .ru-tray-row .ru-hand { flex: 1; min-width: 0; }
-.ru-tools { flex: none; display: flex; flex-direction: column; gap: 7px; }
-.ru-tool { display: flex; align-items: center; justify-content: center; gap: 4px; width: 70px; height: 37px; padding: 0; border: 0; border-radius: 999px; background: var(--ru-soft); color: var(--ru-ink); font-weight: 800; font-size: 13px; cursor: pointer; touch-action: manipulation; }
-.ru-tool:active { transform: scale(0.96); }
-.ru-tool:disabled { opacity: 0.4; cursor: default; }
-.ru-tray-row:has(.ru-tools) .ru-q { display: none; }
-.ru-stars { flex: none; display: inline-flex; align-items: center; gap: 2px; font-weight: 800; font-size: 14px; }
+
+
 .ru-tag { position: absolute; left: 12px; top: -11px; z-index: 1; background: #FFD23F; color: #17122B; border-radius: 999px; padding: 1px 9px; font-weight: 800; font-size: 11px; line-height: 17px; white-space: nowrap; box-shadow: 0 1px 3px rgba(23, 18, 43, 0.2); }
 @container rankup (min-width: 900px) {
   .ru-tray-row { flex-direction: column; align-items: stretch; max-width: 300px; }
@@ -725,37 +713,9 @@ div.ru-row { cursor: default; }
 /* A screen of its own: Rush and This or that */
 .ru-x { height: 100%; overflow-y: auto; max-width: 540px; margin: 0 auto; padding: 10px 16px calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 12px; }
 .ru[data-scroll="page"] .ru-x { height: 100vh; height: 100dvh; }
-.ru-x-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
-.ru-x-bar .ru-plain { background: var(--ru-surface); box-shadow: var(--ru-shadow); width: 38px; height: 38px; }
-.ru-x-title { margin: 0; flex: 1; font-weight: 800; font-size: 19px; letter-spacing: -0.3px; }
-.ru-x-time, .ru-x-streak { font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
-.ru-x-time[data-low="true"] { background: var(--ru-coral); color: #17122B; }
-.ru-x-clock { position: relative; height: 12px; border-radius: 999px; background: var(--ru-soft); overflow: hidden; }
-.ru-x-clock i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ru-violet); border-radius: 999px; transition: width 0.25s linear; }
-.ru-x-clock[data-low="true"] i { background: var(--ru-coral); }
+
 .ru-x-banner { background: var(--ru-sun); color: #17122B; border-radius: 18px; padding: 12px 14px; font-weight: 700; font-size: 15px; line-height: 1.3; }
-.ru-x-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.ru-x-row h1 { margin: 0; font-weight: 800; font-size: 23px; letter-spacing: -0.5px; line-height: 1.1; min-width: 0; }
-.ru-x-score { flex: none; font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
-.ru-x-path { display: flex; flex-direction: column; }
-.ru-x-sign { align-self: center; font-size: 12px; font-weight: 800; color: var(--ru-muted); text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 0; }
-.ru-x-tile { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 8px 14px; border-radius: 14px; background: var(--ru-surface); color: var(--ru-ink); box-shadow: var(--ru-shadow); }
-.ru-x-tile .l { font-weight: 600; font-size: 14.5px; line-height: 1.2; min-width: 0; }
-.ru-x-tile .n { font-weight: 800; font-size: 19px; letter-spacing: -0.3px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ru-x-tile.wrong { background: var(--ru-coral); color: #17122B; }
-.ru-x-tile.new { animation: ru-x-pop 0.32s ease-out; }
-.ru-x-tile.right { box-shadow: 0 0 0 3px var(--ru-mint), var(--ru-shadow); }
-.ru-x-slot { display: flex; align-items: center; justify-content: center; height: 42px; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.ru-x-slot span { width: 36px; height: 30px; border-radius: 999px; background: var(--ru-surface); box-shadow: var(--ru-shadow); color: var(--ru-violet); font-weight: 800; font-size: 20px; line-height: 30px; text-align: center; transition: transform 0.1s; }
-.ru-x-slot:active span, .ru-x-slot:focus-visible span { transform: scale(1.2); background: var(--ru-soft); }
-@media (hover: hover) { .ru-x-slot:hover span { transform: scale(1.15); } }
-.ru-x-dock { position: sticky; bottom: 0; margin-top: auto; padding-top: 10px; background: linear-gradient(transparent, var(--ru-bg) 22%); display: flex; flex-direction: column; gap: 8px; }
-.ru-x-hand { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 64px; padding: 10px 16px; border-radius: 18px; background: var(--ru-hand); color: var(--ru-hand-ink); box-shadow: 0 8px 20px rgba(90, 63, 224, 0.3); }
-.ru-x-hand b { font-size: 18px; font-weight: 800; }
-.ru-x-hand small { display: block; font-size: 13px; font-weight: 500; opacity: 0.9; }
-.ru-x-hand .q { flex: none; width: 40px; height: 40px; border-radius: 12px; background: #FFFFFF; color: #17122B; font-weight: 800; font-size: 22px; display: flex; align-items: center; justify-content: center; }
-.ru-x-wait { margin: 0; text-align: center; font-weight: 700; font-size: 14px; color: var(--ru-muted); }
-.ru-x-grow { flex: 1; }
+
 .ru-x-center { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .ru-x-big { font-weight: 800; font-size: 60px; letter-spacing: -2px; line-height: 1; font-variant-numeric: tabular-nums; }
 .ru-x-buttons { display: flex; flex-direction: column; gap: 8px; }
@@ -776,10 +736,7 @@ div.ru-row { cursor: default; }
 .ru-x-pick.lose { background: var(--ru-coral); color: #17122B; }
 .ru-x-pick.win small, .ru-x-pick.lose small { color: #17122B; }
 .ru-x-or { align-self: center; font-weight: 800; color: var(--ru-muted); font-size: 14px; }
-.ru-shake { animation: ru-x-shake 0.25s; }
-@keyframes ru-x-pop { 0% { transform: scale(0.92); opacity: 0.4; } 100% { transform: none; opacity: 1; } }
-@keyframes ru-x-shake { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-.ru[data-motion="reduce"] .ru-x-tile.new, .ru[data-motion="reduce"] .ru-shake { animation: none; }
+
 
 /* Friends and its games */
 .ru-x-h { margin: 0; font-weight: 800; font-size: 26px; letter-spacing: -0.7px; line-height: 1.1; text-wrap: balance; }

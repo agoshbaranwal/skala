@@ -248,6 +248,7 @@
       this.rushDraw();
     }
   };
+  App.prototype.bubbleExtra = function (ok) { return this.mode === "rush" && !ok ? "−" + RUSH_PENALTY + " s" : null; };
   App.prototype.interrupt = function () {
     const r = this.mode === "rush" && this.rushRun;
     if (r && r.over) { this.rushEnd(); return true; }
@@ -267,7 +268,7 @@
     if (newBest) this.st.set("rush:best:" + r.lvl + ":" + r.scope, r.right);
     this.note("end", "rush", r.scope, r.right);
     if (this.gameDone) this.gameDone("rush");
-    const words = beatLine(r.right, r.given) || (newBest && r.best0 ? "A new best, beating " + r.best0 + "." : "Your best: " + Math.max(r.best0, r.right) + ".");
+    const words = beatLine(r.right, r.given) || (newBest && r.best0 ? "New best (was " + r.best0 + ")." : "Your best: " + Math.max(r.best0, r.right) + ".");
     const where = r.deck0 ? r.deck0.name : "Quick play";
     const text = this.o.title + " · Rush · " + where + "\n" + r.right + " right in " + RUSH_TIME + " seconds\n" + tickRow(r.marks.slice(0, 30));
     const link = this.linkWith({ rush: r.seed, s: r.right, cat: r.scope, lvl: r.lvl });
@@ -359,7 +360,7 @@
       if (newBest) this.st.set("tot:best:" + lvl + ":" + scope, streak);
       this.note("end", "tot", scope, streak);
       if (this.gameDone) this.gameDone("tot");
-      const words = beatLine(streak, given) || (newBest && best0 ? "A new best, beating " + best0 + "." : "Your best: " + Math.max(best0, streak) + ".");
+      const words = beatLine(streak, given) || (newBest && best0 ? "New best (was " + best0 + ")." : "Your best: " + Math.max(best0, streak) + ".");
       const where = deck0 ? deck0.name : "Quick play";
       const text = this.o.title + " · This or that · " + where + "\n" + streak + " in a row";
       const link = this.linkWith({ tot: seed, s: streak, cat: scope, lvl: lvl });
@@ -538,7 +539,7 @@
     delete s.notice;
     this.st.set("streak", s);
     const frozen = n.kind === "frozen";
-    const flame = T.Flame.create({ size: 160, state: frozen ? "lit" : "lit" });
+    const flame = T.Flame.create({ size: 160, state: "lit" });
     const close = () => { layer.classList.add("out"); setTimeout(() => { flame.destroy(); layer.remove(); if (this.el.dataset.state === "home") this.home(); }, this.reduce ? 0 : 220); };
     const layer = h("div", { class: "ru-moment " + (frozen ? "frozen" : "lost"), role: "dialog", "aria-modal": "true", onclick: () => close() },
       h("div", { class: "ru-moment-in" },
@@ -558,7 +559,7 @@
     const s = this.streak(), state = this.flameState();
     const f = T.Flame.icon(state === "risk" ? "dozing" : state, 44);
     const card = h("section", { class: "ru-card ru-streakcard", "aria-label": "Your streak" },
-      h("div", { class: "top" }, f.el, h("div", null, h("b", { class: "big", text: String(s.n) }), h("span", { text: s.n === 1 ? "day streak" : "day streak" })),
+      h("div", { class: "top" }, f.el, h("div", null, h("b", { class: "big", text: String(s.n) }), h("span", { text: "day streak" })),
         h("div", { class: "fr", "aria-label": plural(s.freezes || 0, "freeze", "freezes") + " waiting" },
           [0, 1].map((i) => h("span", { class: "ice", "data-on": String(i < (s.freezes || 0)), "aria-hidden": "true" })), h("small", { text: (s.freezes || 0) + " of " + FREEZE_MAX + " freezes" }))),
       h("p", { class: "ru-small", text: (state === "lit" ? "Played today. " : "Play any game today to keep it. ") + "Longest: " + plural(Math.max(s.best || 0, s.n), "day", "days") + ". A freeze comes every " + FREEZE_EVERY + " days." }),
