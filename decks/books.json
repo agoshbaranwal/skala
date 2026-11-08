@@ -1,6 +1,6 @@
 {
  "id": "books",
- "name": "Books",
+ "name": "Books by year",
  "group": "History and dates",
  "property": "First published",
  "top": "Newest",

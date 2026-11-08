@@ -33,18 +33,19 @@ categories, words and colours.
    midway keeps your place (the moves are saved and replayed), so it can't be
    restarted knowing the answers.
 6. Tap a placed tile for its details and a link to where the number comes from.
-7. The first game teaches itself: one line and a moving hand, gone at the first
-   touch. The rules stay behind the ? button.
+7. No tutorial (his rule, 8 Nov 2026: nothing a normal person doesn't need). The rules stay
+   behind the ? button.
 8. Best streaks save as they happen, so leaving mid-game keeps a medal you earned.
-9. **It teaches.** Each reveal says how the tile compares with its neighbour (worked out from
-   the numbers, on every card) and gives its fact, if it has one. Tiles you miss wait in **Things you
+9. **It teaches** (lightly: players come back to feel they're learning, his rule). Each reveal shows a
+   white bubble beside the tile just placed, on the other side of the road (his pick, 8 Nov 2026): Right, or
+   which way and how far it was off; how it compares with its neighbour; and its fact when there's room
+   between the neighbours (in Rush, no fact). It goes when you pick up the next tile. Tiles you miss wait in **Things you
    learned**, kept on the device, and come back a couple of games later of that category, with a
    tag; get one right and it moves to Got it now. You can also practise them by category. The research
    behind this: guessing before seeing the answer helps memory, confident mistakes that get corrected
    tend to stick, but can fade after about a week, so seeing them again matters.
-10. **Stars.** Every 5 in a row earns one (up to 9, kept on the device, never for sale). Spend one to skip a
-    tile at no cost, or for a hint that rules out about half the spaces and is never wrong. Not in the
-    daily, a challenge or practice, which have to stay fair.
+10. **Stars: removed** (his pick, 8 Nov 2026). Skip and Hint beside every tile were a choice to make on
+    every turn; 5 in a row is still celebrated with its burst.
 11. **World Tour**, a mode of its own: 8 stops spread across the regions, 5 tiles at each. Your hearts carry
     on, and a stop with no mistakes wins one back. Finishing earns the trophy; the best score is kept per
     level. A run draws on every category, so no single category runs out.
@@ -67,9 +68,11 @@ categories, words and colours.
     worker. The game's own files always come from the network first, so a new version is never held back;
     the saved copy is used only with no connection, or after 4 seconds without an answer.
 18. **How to play** (his pick, 8 Nov 2026): Quick play and every category ask Classic, **Rush** or
-    **This or that**, starting on the way you played last. Rush: 60 seconds from your first tap,
-    a wrong tile costs 3 seconds, rounds of 4 tiles on a short tapped path (a new category each
-    round in Quick play). This or that: two from the category, tap the higher, one wrong ends it;
+    **This or that**, starting on the way you played last. Rush (round 2): on the Classic road with
+    Classic's header, the hearts replaced by a thick bar that drains, in tenths of a second, from your
+    first touch; red and pulsing under 10 seconds, ticking under 5; a wrong tile costs 3 seconds ("−3 s");
+    rounds of 5 tiles (a new category each round in Quick play); Classic's end panel. This or that keeps
+    its two cards under Classic's header, in its category's colour, and ends on Classic's end panel. This or that: two from the category, tap the higher, one wrong ends it;
     pairs start a quarter to 40% of the category's places apart and close in (counted in places, so
     years and temperatures work). Both keep a best per category and level, and send a friend a link
     with the same tiles and the score to beat.
@@ -90,6 +93,17 @@ categories, words and colours.
 22. **Anonymous counts:** visits (and from which kind of link), games started and ended by kind, shares
     by what was sent, sign-ins. A device is a random code made on it; no names, no emails. The private
     page `counts.html` needs the counts key.
+23. **The streak** (round 2, his picks): days, shown as a fire. Any finished game keeps it, once a day,
+    by the player's own calendar. A freeze arrives every 7 days, up to 2 waiting, and covers a missed
+    day by itself; more missed days than freezes end it (the best is kept). The day's first game ends on
+    the streak moment (the fire flares, the number rolls, the week fills; milestones at 7, 30, 50, 100,
+    200, 365 with Share). Coming back: "Your streak is safe" (the fire freezes over) or "Your streak
+    ended". The home's pill dozes grey until today's game; You has the streak, the freezes and a month
+    calendar. Tiles right one after another are now "in a row". The fire has no face; its life is in
+    movement (docs/FIRE-BRIEF.md, src/flame.js).
+24. **Evening reminder** (round 2): around 8 pm local time, if you haven't played that day; an empty
+    web push from a once-an-hour job (supabase/functions/remind, supabase/schedule.sql); on an iPhone
+    only once the game is on the home screen. Off by default; a switch in Settings and on the streak card.
 
 ## 2. How it is built
 
@@ -188,7 +202,9 @@ three ways to drag and a Today/New of every page sat in `lab/` while this was de
   right and wrong; the tile being placed is violet.
 - **A space is a small +** on the road. It always shows; the whole width at its height
   answers a tap. The ends of the scale stay pinned to the board and pass behind tiles.
-- **Dragging, the Magnet:** the tile is tile-sized and sticks to one space at a time.
+- **Dragging (round 2: "pick up and part", his pick):** the tile rides just above the finger, tilting as it
+  moves; the road opens a tile-sized slot where it will land; let go and it drops in. The + is unchanged.
+  Before that, **the Magnet:** the tile is tile-sized and sticks to one space at a time.
   Its two neighbours light up, everything else fades. On a phone it goes by how far
   you have pulled up from where you started (the whole path within about 70% of the
   board), so the thumb needn't reach the top; with a mouse it hangs on the pointer and
@@ -260,6 +276,11 @@ three ways to drag and a Today/New of every page sat in `lab/` while this was de
     Triviw and its mark, the new home into main, How to play with Rush and This or that, the Friends
     tab, today's link straight in, Supabase (free) for Settle it, optional sign-in, anonymous counts.
     Going online follows `GO-LIVE.md`, after he plays it, on his word.
+
+11. **Round 2** (8 Nov 2026, after he played the final build; ROUND2.md is the checklist): the fact bubble,
+    pick up and part, Rush on the board, This or that in Classic's clothes, the streak and its fire, the
+    evening reminder, stars removed, tutorial and instruction lines removed, clearer category names. The
+    home page is next, worked out with him separately.
 
 ## 5. Checks
 

@@ -197,7 +197,7 @@ create table if not exists private.settings (k text primary key, v text not null
 create or replace function public.count_event(kind text, dev text, mode text default null, what text default null, n int default null)
 returns boolean language plpgsql security definer set search_path = public, private as $$
 begin
-  if kind not in ('open', 'play', 'end', 'share', 'signin') or private.clean(dev, 12) = '' then return false; end if;
+  if kind not in ('open', 'play', 'end', 'share', 'signin', 'streak') or private.clean(dev, 12) = '' then return false; end if;
   insert into public.events (kind, dev, mode, what, n)
   values (kind, private.clean(dev, 12), nullif(private.clean(mode, 20), ''), nullif(private.clean(what, 30), ''), greatest(-1, least(n, 100000)));
   return true;
@@ -246,3 +246,76 @@ grant execute on function public.create_debate(text, jsonb, text, text, jsonb, b
   public.count_event(text, text, text, text, int), public.counts(text, int), public.ping()
   to anon, authenticated;
 grant execute on function public.get_progress(), public.save_progress(jsonb), public.delete_my_account() to authenticated;
+
+-- ---- the evening reminder (his pick, 8 Nov 2026) ---------------------------------
+-- A device that asked for it: where to send an (empty) push, its time zone, and the
+-- local days it last played and was last reminded. No names, no accounts.
+create table if not exists public.reminders (
+  dev        text primary key,
+  endpoint   text not null check (endpoint ~ '^https://'),
+  p256dh     text not null,
+  auth       text not null,
+  tz_min     int not null default 0,     -- minutes behind UTC, as the browser reports it
+  hour       int not null default 20 check (hour between 0 and 23),
+  played_day date,
+  sent_day   date,
+  created_at timestamptz not null default now()
+);
+alter table public.reminders enable row level security;
+
+create or replace function public.save_reminder(dev text, endpoint text, p256dh text, auth text, tz_min int, hour int default 20)
+returns boolean language plpgsql security definer set search_path = public, private as $$
+begin
+  if private.clean(dev, 12) = '' or endpoint !~ '^https://' or length(endpoint) > 1000 or length(p256dh) > 200 or length(auth) > 100 then
+    raise exception 'bad' using errcode = '22023';
+  end if;
+  insert into public.reminders (dev, endpoint, p256dh, auth, tz_min, hour)
+  values (private.clean(dev, 12), save_reminder.endpoint, save_reminder.p256dh, save_reminder.auth, greatest(-900, least(save_reminder.tz_min, 900)), greatest(0, least(coalesce(save_reminder.hour, 20), 23)))
+  on conflict on constraint reminders_pkey do update set endpoint = excluded.endpoint, p256dh = excluded.p256dh, auth = excluded.auth, tz_min = excluded.tz_min, hour = excluded.hour;
+  return true;
+end $$;
+
+create or replace function public.stop_reminder(dev text)
+returns boolean language sql security definer set search_path = public, private as $$
+  delete from public.reminders where reminders.dev = private.clean(stop_reminder.dev, 12) returning true
+$$;
+
+-- The device played today (its own date): no reminder tonight.
+create or replace function public.reminder_played(dev text, day date)
+returns boolean language sql security definer set search_path = public, private as $$
+  update public.reminders set played_day = greatest(coalesce(played_day, day), day) where reminders.dev = private.clean(reminder_played.dev, 12) returning true
+$$;
+
+-- For the hourly job only (the service role): devices whose local time is their reminder
+-- hour, who haven't played or been reminded today. Marks them reminded.
+create or replace function private.take_due_reminders()
+returns table (dev text, endpoint text) language sql security definer set search_path = public as $$
+  update public.reminders r set sent_day = ((now() at time zone 'utc') - make_interval(mins => r.tz_min))::date
+  where extract(hour from ((now() at time zone 'utc') - make_interval(mins => r.tz_min))) = r.hour
+    and coalesce(r.played_day, date '2000-01-01') < ((now() at time zone 'utc') - make_interval(mins => r.tz_min))::date
+    and coalesce(r.sent_day, date '2000-01-01') < ((now() at time zone 'utc') - make_interval(mins => r.tz_min))::date
+  returning r.dev, r.endpoint
+$$;
+create or replace function private.drop_reminder(p_dev text) returns void language sql security definer set search_path = public as $$
+  delete from public.reminders where dev = p_dev
+$$;
+-- The service role reads due devices through this wrapper.
+create or replace function public.due_reminders(secret text)
+returns table (dev text, endpoint text) language plpgsql security definer set search_path = public, private as $$
+begin
+  if secret is null or secret <> coalesce((select v from private.settings where k = 'remind'), '') then raise exception 'no' using errcode = '28000'; end if;
+  return query select * from private.take_due_reminders();
+end $$;
+create or replace function public.gone_reminder(secret text, dev text)
+returns boolean language plpgsql security definer set search_path = public, private as $$
+begin
+  if secret is null or secret <> coalesce((select v from private.settings where k = 'remind'), '') then raise exception 'no' using errcode = '28000'; end if;
+  perform private.drop_reminder(gone_reminder.dev);
+  return true;
+end $$;
+
+revoke all on public.reminders from anon, authenticated;
+revoke execute on function public.save_reminder(text, text, text, text, int, int), public.stop_reminder(text), public.reminder_played(text, date),
+  public.due_reminders(text), public.gone_reminder(text, text) from public, anon, authenticated;
+grant execute on function public.save_reminder(text, text, text, text, int, int), public.stop_reminder(text), public.reminder_played(text, date),
+  public.due_reminders(text), public.gone_reminder(text, text) to anon, authenticated;

@@ -73,15 +73,17 @@ def setup(fresh):
 
 
 ARGS = {}  # function name -> [(argument, type)]
+SETS = {}  # function name -> returns a set of rows (sent back as a list, as PostgREST does)
 
 
 def load_args():
-    ok, out = psql("""select p.proname, coalesce(array_to_string(p.proargnames, ','), ''),
+    ok, out = psql("""select p.proname, p.proretset, coalesce(array_to_string(p.proargnames, ','), ''),
                       coalesce((select string_agg(format_type(t, null), ',' order by o) from unnest(p.proargtypes) with ordinality as x(t, o)), '')
                       from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public';""")
     for line in out.splitlines():
-        name, argn, argt = line.split("|")
+        name, many, argn, argt = line.split("|")
         ARGS[name] = list(zip(argn.split(","), argt.split(","))) if argn else []
+        SETS[name] = many == "t"
 
 
 def b64(data):
@@ -264,7 +266,8 @@ class Cloud(http.server.BaseHTTPRequestHandler):
             else:
                 parts.append("%s => (:'a'::jsonb ->> '%s')::%s" % (name, name, typ))
         sql = ("begin;\nset local role %s;\nselect set_config('request.jwt.claims', :'c', true);\n" % role) + \
-              "select coalesce(to_jsonb(public.%s(%s))::text, 'null');\ncommit;\n" % (fn, ", ".join(parts))
+              (("select coalesce(jsonb_agg(t), '[]'::jsonb)::text from public.%s(%s) t;\ncommit;\n" if SETS.get(fn) else
+                "select coalesce(to_jsonb(public.%s(%s))::text, 'null');\ncommit;\n") % (fn, ", ".join(parts)))
         ok, out = psql(sql, {"a": json.dumps(args), "c": json.dumps(claims)})
         if not ok:
             code = 409 if out == "taken" else 404 if out == "gone" else 403 if out in ("no", "signed out") or "permission denied" in out else 400
@@ -287,7 +290,13 @@ class Game(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         if urlparse(self.path).path == "/config.js":
             host = (self.headers.get("Host") or "127.0.0.1").rsplit(":", 1)[0]
-            data = ("window.TRIVIW_CLOUD = " + json.dumps({"url": "http://%s:%d" % (host, CLOUD_PORT), "key": ANON_KEY}) + ";\n").encode()
+            cfg = {"url": "http://%s:%d" % (host, CLOUD_PORT), "key": ANON_KEY}
+            try:
+                for line in open(os.path.join(ROOT, ".env.local")):
+                    if line.startswith("TRIVIW_VAPID_PUBLIC="): cfg["vapid"] = line.split("=", 1)[1].strip()
+            except OSError:
+                pass
+            data = ("window.TRIVIW_CLOUD = " + json.dumps(cfg) + ";\n").encode()
             self.send_response(200)
             self.send_header("Content-Type", "text/javascript; charset=utf-8")
             self.send_header("Content-Length", str(len(data)))

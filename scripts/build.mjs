@@ -8,8 +8,8 @@ import { createHash } from "node:crypto";
 const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(1) + " KB (" + (zlib.gzipSync(s).length / 1024).toFixed(1) + " KB gzipped)";
 const banner = "/*! Triviw — put things in order. (c) Agosh Baranwal. */\n";
 
-const js = banner + ["src/engine.js", "src/ui.js", "src/more.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
-const css = banner + fs.readFileSync("src/rankup.css", "utf8") + "\n" + fs.readFileSync("src/more.css", "utf8");
+const js = banner + ["src/engine.js", "src/ui.js", "src/flame.js", "src/more.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
+const css = banner + ["src/rankup.css", "src/more.css", "src/flame.css"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
 
 // Every deck in one file, so a page needs one request instead of one per deck.
 const index = JSON.parse(fs.readFileSync("decks/index.json", "utf8"));
@@ -37,7 +37,8 @@ for (const [name, text, max] of [["rankup.js", js, 300 * 1024], ["rankup.css", c
 const envFile = (() => { try { return Object.fromEntries(fs.readFileSync(".env.local", "utf8").split("\n").map((l) => l.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/)).filter(Boolean).map((m) => [m[1], m[2].replace(/^["']|["']$/g, "")])); } catch (e) { return {}; } })();
 const cloudUrl = process.env.TRIVIW_SUPABASE_URL || envFile.TRIVIW_SUPABASE_URL || "";
 const cloudKey = process.env.TRIVIW_SUPABASE_ANON_KEY || envFile.TRIVIW_SUPABASE_ANON_KEY || "";
-const config = "window.TRIVIW_CLOUD = " + (cloudUrl && cloudKey ? JSON.stringify({ url: cloudUrl, key: cloudKey }) : "null") + ";\n";
+const vapid = process.env.TRIVIW_VAPID_PUBLIC || envFile.TRIVIW_VAPID_PUBLIC || "";
+const config = "window.TRIVIW_CLOUD = " + (cloudUrl && cloudKey ? JSON.stringify(Object.assign({ url: cloudUrl, key: cloudKey }, vapid ? { vapid: vapid } : {})) : "null") + ";\n";
 fs.writeFileSync("config.js", config);
 fs.mkdirSync("dist", { recursive: true });
 fs.writeFileSync("dist/rankup.js", js);

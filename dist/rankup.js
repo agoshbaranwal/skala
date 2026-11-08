@@ -489,8 +489,6 @@
   const MIN_VALUE_PX = 13;
   // World Tour: how long it runs, and how many tiles at each stop.
   const TOUR_STOPS = 8, TOUR_TILES = 5;
-  // Every 5 in a row earns a star. They never run past this.
-  const MAX_STARS = 9;
   const VERSION = "1.0.0";
   // Small drawings for the pages around the game.
   const PATH = {
@@ -506,7 +504,6 @@
     grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
     friends: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14a6.5 6.5 0 0 1 3 6"
   };
-  const STAR = "M12 3l2.800 5.800 6.200.9-4.500 4.400 1 6.300-5.500-3-5.500 3 1-6.300L3 9.700l6.200-.9z";
   const LEVEL_NAMES = { easy: "Easy", normal: "Medium", hard: "Hard" };
   const LEVEL_TEXT = {
     easy: "Well-known things. Numbers far apart.",
@@ -739,6 +736,7 @@
   };
 
   App.prototype.daysInRow = function () {
+    if (this.streak) return this.streak().n;
     const d = this.st.get("dailyDays", { n: 0, last: null });
     if (!d.last) return 0;
     const gap = Math.round((Date.parse(E.utcDay() + "T00:00:00Z") - Date.parse(d.last + "T00:00:00Z")) / 86400000);
@@ -808,17 +806,18 @@
   App.prototype.home = function () {
     const s = this.statsNow();
     // One pill by the gear: days in a row, else medals. The rest is on You.
-    const pill = s.days >= 2 ? [s.days, "days in a row"] : s.medals ? [s.medals, s.medals === 1 ? "medal" : "medals"] : null;
+    const pill = this.streakPill ? null : s.medals ? [s.medals, s.medals === 1 ? "medal" : "medals"] : null;
     this.page("home", "play", [
       h("header", { class: "ru-top" },
         h("h1", { class: "ru-brand" }, h("span", { class: "ru-brand-mark" }, bars()), this.o.title),
         h("div", { class: "ru-top-end" },
-          pill ? h("span", { class: "ru-chip ru-toppill" }, h("b", { text: String(pill[0]) }), " " + pill[1]) : null,
+          this.streakPill ? this.streakPill() : pill ? h("span", { class: "ru-chip ru-toppill" }, h("b", { text: String(pill[0]) }), " " + pill[1]) : null,
           roundButton("settings", "Settings", PATH.gear, () => this.settings("home")))),
       this.o.daily ? this.todayHead() : null,
       this.carryCard(),
       h("div", { class: "ru-big4" }, this.o.daily ? this.todaySquare() : null, this.tourCard(), this.quickCard(), this.catsSquare())
     ]);
+    if (this.afterHome) this.afterHome();
   };
 
   // Which of the seven region colours a category wears, on its card and its board.
@@ -925,7 +924,7 @@
   App.prototype.catButton = function (dk, level, group) {
     const best = this.deckBest(level, dk.id), medal = MEDALS.find(([n]) => best >= n);
     return h("button", { class: "ru-cat", type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": (dk.name + " " + (dk.property || "")).toLowerCase(),
-      "aria-label": dk.name + (best ? ", best streak " + best + (medal ? ", " + medal[2].toLowerCase() + " medal" : "") : ""),
+      "aria-label": dk.name + (best ? ", best " + best + " in a row" + (medal ? ", " + medal[2].toLowerCase() + " medal" : "") : ""),
       "data-r": String(group.i % 7 + 1), onclick: () => (this.howToPlay ? this.howToPlay(dk) : this.start(dk, false)) },
       h("span", { class: "ru-cat-art", "aria-hidden": "true" }, icon(ICONS[dk.id] || ICONS.other, 58, "currentColor", 2)),
       h("span", { class: "ru-cat-name", text: dk.name }),
@@ -998,7 +997,7 @@
     s.tiles = (s.tiles || 0) + 1;
     if (res.correct) s.right = (s.right || 0) + 1;
     // A game counts once, at its first tile; a World Tour is one game, not eight.
-    if (g.placements.length === 1 && !(this.mode === "tour" && this.tour.at > 0)) s.games = (s.games || 0) + 1;
+    if (g.placements.length === 1 && !(this.mode === "tour" && this.tour.at > 0) && !(this.mode === "rush" && this.rushRun && this.rushRun.round > 1)) s.games = (s.games || 0) + 1;
     if (!s.since) s.since = E.utcDay();
     this.st.set("stats", s);
   };
@@ -1011,7 +1010,7 @@
     const dailies = this.st.keys("daily:").map((k) => this.st.get(k, null)).filter((r) => r && r.length);
     return {
       games: s.games || 0, tiles: s.tiles || 0, right: s.right || 0, since: s.since || null,
-      days: this.daysInRow(), longest: Math.max(dd.best || 0, dd.n || 0), medals: medals,
+      days: this.daysInRow(), longest: this.streak ? this.streak().best : Math.max(dd.best || 0, dd.n || 0), medals: medals,
       learned: Object.keys(this.st.get("got", {})).length, dailies: dailies.length,
       perfect: dailies.filter((r) => r.score === r.length).length
     };
@@ -1033,11 +1032,12 @@
         box(s.games, s.games === 1 ? "game played" : "games played"),
         box(s.tiles, s.tiles === 1 ? "tile placed" : "tiles placed"),
         box(s.tiles ? Math.round((100 * s.right) / s.tiles) + "%" : "–", "placed right"),
-        box(s.days, s.days === 1 ? "day in a row" : "days in a row", s.longest > s.days ? "Longest: " + s.longest : null)),
+        box(s.days, s.days === 1 ? "day streak" : "day streak", s.longest > s.days ? "Longest: " + s.longest : null)),
+      this.streakCard ? this.streakCard() : null,
       this.accountCard ? this.accountCard() : null,
       s.since ? h("p", { class: "ru-small", text: "Games and tiles counted since " + new Date(s.since + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) + "." }) : null,
       label("Best scores"),
-      h("div", { class: "ru-card" }, table(["", "Best streak", "World Tour"], levels.map((l) => [LEVEL_NAMES[l], String(this.bestFor(l)), String(this.tourBest(l))]))),
+      h("div", { class: "ru-card" }, table(["", "Best in a row", "World Tour"], levels.map((l) => [LEVEL_NAMES[l], String(this.bestFor(l)), String(this.tourBest(l))]))),
       label("Medals"),
       h("div", { class: "ru-card" },
         table(["", medal("gold", "Gold"), medal("silver", "Silver"), medal("bronze", "Bronze")], levels.map((l) => [LEVEL_NAMES[l], String(medalCount(l, "gold")), String(medalCount(l, "silver")), String(medalCount(l, "bronze"))])),
@@ -1131,7 +1131,7 @@
     const no = h("button", { class: "ru-btn", type: "button", "data-act": "reset-no", text: "Cancel" });
     const card = h("section", { class: "ru-stopcard", role: "alertdialog", "aria-modal": "true", "aria-labelledby": "ru-reset-title", "aria-describedby": "ru-reset-text" },
       h("h3", { id: "ru-reset-title", text: "Delete all your progress?" }),
-      h("p", { id: "ru-reset-text", text: "Your scores, medals, stats, daily results, stars, notebook and any game left midway, on this device. This can't be undone. Your settings stay." }),
+      h("p", { id: "ru-reset-text", text: "Your scores, medals, stats, daily results, notebook and any game left midway, on this device. This can't be undone. Your settings stay." }),
       h("div", { class: "ru-actions" }, yes, no));
     const close = this.overlay(card, null, false);
     no.addEventListener("click", () => close());
@@ -1162,7 +1162,7 @@
     }
     this.page("archive", null, [
       pageHead("Past puzzles", from === "you" ? () => this.you() : () => this.home()),
-      h("p", { class: "ru-sub", text: "Every day has its own puzzle, the same for everyone. Play any you missed. Only today's counts towards days in a row." }),
+      h("p", { class: "ru-sub", text: "Every day has its own puzzle, the same for everyone. Play any you missed." }),
       h("div", { class: "ru-card ru-rows" }, rows)
     ]);
   };
@@ -1257,14 +1257,14 @@
     const fresh = this.mode === "classic" || this.mode === "tour";
     const resumed = !!(o.replay || o.resumed);
     if (fresh && !resumed) this.bumpPlays(deck.id);
-    if (this.note && !resumed) this.note("play", this.mode, deck.id);
+    if (this.note && !resumed && !o.quiet) this.note("play", this.mode, deck.id);
     this.moves = [];
     this.stopLives = o.lives || 0;
     this.g = E.createGame(deck, daily
       ? { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id)), length: this.o.dailyLength, level: "normal" }
       : {
-        rand: Math.random, level: this.lvl, length: o.length, lives: o.lives, order: o.order,
-        avoid: fresh ? this.st.get("seen:" + deck.id + ":" + this.lvl, []) : [],
+        rand: o.rand || Math.random, level: this.lvl, length: o.length, lives: o.lives, order: o.order,
+        avoid: o.avoid || (fresh ? this.st.get("seen:" + deck.id + ":" + this.lvl, []) : []),
         due: fresh ? this.dueFor(deck.id) : []
       });
     this.misses = [];
@@ -1299,7 +1299,6 @@
     this.board.scrollTop = this.board.scrollHeight;
     this.renderHand(!this.reduce);
     this.el.dataset.state = "ready";
-    if (!this.st.get("hintsSeen", false)) this.firstHint();
     if (this.g.over) { if (this.mode === "tour") this.finishStop(); else this.end(); }
   };
 
@@ -1521,7 +1520,7 @@
     if (this.el.dataset.paged !== undefined) { delete this.el.dataset.paged; if (this.el.dataset.scroll === "page") root.scrollTo(0, 0); }
     this.hearts = Array.from({ length: this.g.maxLives }, () => h("span", { class: "ru-heart", "data-on": "true" },
       s("svg", { viewBox: "0 0 28 26", "aria-hidden": "true" }, s("path", { class: "gone", d: HEART }), s("path", { class: "full", d: HEART }))));
-    this.heartBox = h("div", { class: "ru-hearts", role: "img" }, this.hearts);
+    this.heartBox = h("div", { class: "ru-hearts", role: "img", hidden: this.mode === "rush" }, this.hearts);
     this.streakEl = h("div", { class: "ru-streak" });
     this.statStreak = h("b");
     this.statBest = h("b");
@@ -1532,10 +1531,11 @@
           h("h2", { class: "ru-title", text: d.name }),
           this.mode === "daily" || this.mode === "practice" ? null : h("span", { class: "ru-title-level", role: "img", "aria-label": "Difficulty: " + LEVEL_NAMES[this.lvl], title: LEVEL_NAMES[this.lvl] }, levelBars(this.lvl))),
         h("button", { class: "ru-plain ru-help", type: "button", "aria-label": "How to play", title: "How to play", text: "?", onclick: () => this.showHints() }),
-        this.heartBox, this.starEl = h("span", { class: "ru-stars" }), this.streakEl),
+        this.heartBox, this.streakEl),
       h("div", { class: "ru-sidestats" },
-        h("div", { class: "ru-stat" }, h("span", { text: this.mode === "daily" || this.mode === "practice" ? "Placed" : this.mode === "tour" ? "Right" : "Streak" }), this.statStreak),
+        h("div", { class: "ru-stat" }, h("span", { text: this.mode === "daily" || this.mode === "practice" ? "Placed" : this.mode === "tour" || this.mode === "rush" ? "Right" : "In a row" }), this.statStreak),
         this.mode === "classic" ? h("div", { class: "ru-stat" }, h("span", { text: "Best" }), this.statBest) : null));
+    if (this.gameExtras) this.gameExtras(info);
     this.track = h("div", { class: "ru-track" });
     this.board = h("div", { class: "ru-board", role: "group", "aria-label": d.name + ", " + (d.top || "highest") + " at the top" },
       h("span", { class: "ru-sign up", text: d.top || "Highest" }), this.track,
@@ -1560,10 +1560,6 @@
     const g = this.g;
     this.hearts.forEach((el, i) => { el.dataset.on = String(i < g.lives); });
     this.heartBox.setAttribute("aria-label", plural(g.lives, "life", "lives") + " left");
-    const stars = this.canUseStars() ? this.st.get("stars", 0) : 0;
-    this.starEl.replaceChildren();
-    if (stars) { this.starEl.append(starIcon(16), String(stars)); this.starEl.setAttribute("aria-label", plural(stars, "star", "stars")); }
-    this.starEl.style.display = stars ? "" : "none";
     // A long name takes two smaller lines rather than losing its end.
     this.titleEl.classList.remove("two");
     if (this.titleEl.scrollWidth > this.titleEl.clientWidth) this.titleEl.classList.add("two");
@@ -1571,22 +1567,18 @@
       const total = this.mode === "daily" ? this.o.dailyLength : g.length;
       this.streakEl.replaceChildren(h("b", { text: g.placements.length + " of " + total }));
       this.statStreak.textContent = g.placements.length + " of " + total;
+    } else if (this.mode === "rush") {
+      this.streakEl.replaceChildren(h("b", { text: String(this.rushRun ? this.rushRun.right : 0) }), " right");
+      this.statStreak.textContent = String(this.rushRun ? this.rushRun.right : 0);
     } else if (this.mode === "tour") {
       const right = this.tour.right + g.score;
       this.streakEl.replaceChildren(h("b", { text: String(right) }), " right");
       this.statStreak.textContent = String(right);
     } else {
-      this.streakEl.replaceChildren("Streak ", h("b", { text: String(g.streak) }));
+      this.streakEl.replaceChildren(h("b", { text: String(g.streak) }), " in a row");
       this.statStreak.textContent = String(g.streak);
       this.statBest.textContent = String(Math.max(this.bestAtStart, g.bestStreak));
     }
-  };
-  function starIcon(size) {
-    return s("svg", { viewBox: "0 0 24 24", width: size, height: size, fill: "#FFD23F", stroke: "#1B1530", "stroke-width": 2.2, "stroke-linejoin": "round", "aria-hidden": "true" }, s("path", { d: STAR }));
-  }
-  // Stars change which tiles you face, so they stay out of anything played for a fair comparison.
-  App.prototype.canUseStars = function () {
-    return this.mode === "classic" || (this.mode === "tour" && !this.tour.given);
   };
 
   // ---- the path: where everything wants to be ----------------------------------
@@ -1653,6 +1645,7 @@
     this.Hb = Math.max(320, board.clientHeight || 600);
     const W = this.W, band = W >= 360 ? 20 : 13;
     this.tileW = clamp(Math.floor((W - 24 - band * 2) / 2), 126, 172);
+    if (this.board) this.board.style.setProperty("--ru-slot-w", (this.tileW + 6) + "px");
     this.off = Math.min(W * 0.25, (W - this.tileW) / 2 - 12);
     const base = this.base = this.baseLayout(this.g.line.length);
     if (base.H !== this.trackH) {
@@ -1793,12 +1786,19 @@
         gathered = true;
         if (j !== null) focusY = f.yf + bb;
       } else if (j !== null) {
-        const z = Math.max(0, (ROOM - base.p) / 2);
+        // "Pick up and part" (his pick, 8 Nov 2026): the road opens a clear gap where it'll land.
+        const z = this.phase === "drag" ? Math.max(44, (ROOM - base.p) / 2 + 44) : Math.max(0, (ROOM - base.p) / 2);
         ty = base.ty.map((y, i) => y + (i >= j ? z : -z));
         focusY = base.gy[j];
       }
     }
     this.gathered = gathered;
+    this.slotY = this.phase === "drag" && focusY !== null ? focusY : null;
+    // How far the tile may ride above or below the open slot without covering its neighbours.
+    if (this.slotY !== null) {
+      const up = j < n ? ty[j] - TILE_H - 4 - focusY : Infinity, down = j > 0 ? focusY - ty[j - 1] - TILE_H - 4 : Infinity;
+      this.slotRoom = [Math.max(0, up), Math.max(0, down)];
+    }
     this.windT = gathered ? 0 : 1;
     const cx = this.W / 2;
     line.forEach((entry, i) => {
@@ -1818,7 +1818,8 @@
     });
     this.board.toggleAttribute("data-drag", choosing);
     if (this.hold && this.phase !== "busy") {
-      if (focusY !== null) { this.hold.tx = this.bx + cx; this.hold.rungY = focusY; this.hold.onRung = true; }
+      // Keys still move the tile onto the road; a finger or mouse keeps it in hand.
+      if (focusY !== null && this.phase === "keys") { this.hold.tx = this.bx + cx; this.hold.rungY = focusY; this.hold.onRung = true; }
       else { this.hold.onRung = false; this.hold.rungY = null; }
     }
   };
@@ -1866,6 +1867,12 @@
     const p = this.hold;
     if (p) {
       if (p.onRung && p.rungY !== null && p.rungY !== undefined) p.ty = this.gameY(p.rungY);
+      else if (this.phase === "drag" && this.slotY !== null && this.slotY !== undefined && p.fy !== undefined) {
+        // Over an open slot the tile still rides the finger, held inside the gap so it never covers
+        // the two tiles it's being compared with, and never leaves the board.
+        const sy = this.gameY(this.slotY), room = this.slotRoom || [0, 0];
+        p.ty = clamp(clamp(p.fy, sy - room[0], sy + room[1]), this.by + TILE_H / 2 + 2, this.by + this.Hb - TILE_H / 2 - 2);
+      }
       const k = p.onRung ? 900 : 1400, c = p.onRung ? 52 : 70;
       if (this.reduce) { p.x = p.tx; p.y = p.ty; p.vx = p.vy = 0; }
       else {
@@ -1910,8 +1917,10 @@
     this.roadD.setAttribute("d", d);
     const q = this.hold;
     if (q && this.holdEl) {
-      const tilt = this.reduce || q.still ? 0 : clamp(q.vy * 0.004, -3.5, 3.5) + clamp(q.vx * 0.004, -3, 3);
-      this.holdEl.style.transform = "translate3d(" + Math.round(q.x - (tw + 6) / 2) + "px," + Math.round(q.y - TILE_H / 2) + "px,0) rotate(" + tilt.toFixed(2) + "deg)";
+      const tilt = this.reduce || q.still ? 0 : clamp(q.vx * 0.012, -9, 9) + clamp(q.vy * 0.003, -2.5, 2.5);
+      // In hand it's a little bigger; once it turns over it's tile-sized again.
+      const lift = this.holdEl.classList.contains("open") ? 1 : 1.06;
+      this.holdEl.style.transform = "translate3d(" + Math.round(q.x - (tw + 6) / 2) + "px," + Math.round(q.y - TILE_H / 2) + "px,0) rotate(" + tilt.toFixed(2) + "deg) scale(" + lift + ")";
     }
     if (this.badge) this.positionBadge();
   };
@@ -1930,53 +1939,12 @@
       missed ? h("span", { class: "ru-tag", text: "You missed this one before" }) : null,
       h("div", { class: "ru-hand-text" }, h("div", { class: "ru-hand-name", text: card.label }), card.detail ? h("div", { class: "ru-hand-detail", text: card.detail }) : null),
       h("span", { class: "ru-q", text: "?" }));
-    const stars = this.canUseStars() ? this.st.get("stars", 0) : 0;
-    const tools = stars ? h("div", { class: "ru-tools" },
-      h("button", { class: "ru-tool", type: "button", "data-act": "skip", "aria-label": "Spend a star to skip this tile", onclick: () => this.useSkip() }, starIcon(14), "Skip"),
-      h("button", { class: "ru-tool", type: "button", "data-act": "hint", "aria-label": "Spend a star for a hint", onclick: () => this.useHint() }, starIcon(14), "Hint")) : null;
-    this.tray.append(h("div", { class: "ru-tray-title", text: "Next tile" }), h("div", { class: "ru-tray-row" }, hand, tools));
+    this.tray.append(h("div", { class: "ru-tray-title", text: "Next tile" }), h("div", { class: "ru-tray-row" }, hand));
     this.hand = hand;
     hand.addEventListener("keydown", (e) => this.handKeys(e));
     this.updateStatus();
   };
 
-  // Stars: spend one to swap this tile, or to rule out half the spaces.
-  App.prototype.spendStar = function () {
-    const n = this.st.get("stars", 0);
-    if (n < 1 || this.phase !== "idle" || !this.g.hand) return false;
-    this.st.set("stars", n - 1);
-    return true;
-  };
-  App.prototype.useSkip = function () {
-    if (this.st.get("stars", 0) < 1 || this.phase !== "idle") return;
-    const had = this.g.hand;
-    if (!E.skip(this.g)) { this.say("There are no other tiles left."); return; }
-    this.spendStar();
-    this.dismissFact();
-    this.rememberSeen();
-    this.saveCarry();
-    this.renderHand(!this.reduce);
-    this.say("Skipped " + had.label + ". Next tile: " + this.g.hand.label + ".");
-    if (this.hand && !this.pointer) this.hand.focus({ preventScroll: true });
-  };
-  App.prototype.useHint = function () {
-    if (this.hinted || !this.g.hand) return;
-    const hint = E.hint(this.g);
-    if (!hint || !this.spendStar()) return;
-    this.dismissFact();
-    this.hinted = hint;
-    const by = this.g.line[hint.index].card;
-    const words = "Hint: it goes " + (hint.above ? "above " : "below ") + E.format(by.value, this.deck.format) + ".";
-    this.hintChip = h("div", { class: "ru-hintchip", text: words });
-    this.wrap.append(this.hintChip);
-    this.say(words);
-    this.targets();
-    this.updateStatus();
-    const btn = this.tray.querySelector("[data-act=hint]");
-    if (btn) btn.disabled = true;
-    if (!this.st.get("stars", 0)) this.tray.querySelectorAll(".ru-tool").forEach((b) => { b.disabled = true; });
-    if (this.hand && !this.pointer) this.hand.focus({ preventScroll: true });
-  };
   App.prototype.clearHint = function () {
     this.hinted = null;
     if (this.hintChip) { this.hintChip.remove(); this.hintChip = null; }
@@ -2001,33 +1969,54 @@
     }
     return E.format(Math.abs(a - b), fmt) + (a > b ? " above " : " below ") + name;
   };
-  App.prototype.showFact = function (entry, i) {
+  /* The fact sits in a white bubble beside the tile you just placed (his pick, 8 Nov
+   * 2026): your eyes are already there. Right or wrong, how it compares, and its fact
+   * when there's room for it between the neighbours. It goes when you pick up the next
+   * tile, or after a while. Taps pass through it. */
+  App.prototype.showFact = function (entry, i, correct, moved) {
     this.dismissFact();
     const cmp = this.compareText(i), card = entry.card;
-    if (!cmp && !card.fact) return;
-    this.say([cmp, card.fact].filter(Boolean).join(". ") + ".");
-    // Taps pass through it: it must never stand between a finger and a space.
-    const el = h("div", { class: "ru-fact", role: "status" },
-      h("b", { text: card.label + ": " + E.format(card.value, this.deck.format) }),
-      cmp ? h("span", { class: "ra", text: cmp }) : null,
-      card.fact ? h("span", { class: "fa", text: card.fact }) : null);
-    this.factEl = el;
-    this.wrap.append(el);
-    // Long enough to read, then out of the way of the lowest space.
+    const chip = correct ? "Right" : (moved > 0 ? "Higher, " : "Lower, ") + plural(Math.abs(moved), "place", "places");
+    const words = (correct ? "Right. " : "Wrong. ") + [cmp, card.fact].filter(Boolean).join(". ");
+    // Rush is against the clock: no long reading there.
+    const fact = card.fact && this.mode !== "rush" ? h("span", { class: "fa", text: card.fact }) : null;
+    const el = h("div", { class: "ru-bubble", "data-for": card.id, "data-ok": String(!!correct), role: "status", "aria-label": words },
+      h("span", { class: "chip", text: chip }), cmp ? h("b", { text: cmp }) : null, fact);
+    this.badge = el;
+    this.track.append(el);
+    this.positionBadge();
+    // Too tall for the room beside the tile: the fact goes (it's in the tile's details).
+    if (fact && el.offsetHeight > this.bubbleRoom()) { fact.remove(); this.positionBadge(); }
     clearTimeout(this.factTimer);
-    this.factTimer = setTimeout(() => this.dismissFact(), card.fact ? 9000 : 6000);
+    this.factTimer = setTimeout(() => this.dismissFact(), card.fact ? 11000 : 7000);
   };
-  App.prototype.dismissFact = function () { clearTimeout(this.factTimer); if (this.factEl) { this.factEl.remove(); this.factEl = null; } };
+  App.prototype.dismissFact = function () {
+    clearTimeout(this.factTimer);
+    if (this.badge) { const b = this.badge; this.badge = null; b.classList.add("out"); setTimeout(() => b.remove(), this.reduce ? 0 : 180); }
+  };
+  // How tall a bubble may be: the gap between the nearest tiles on its side of the road.
+  App.prototype.bubbleRoom = function () {
+    const b = this.badge, it = b && this.items.get(b.dataset.for);
+    if (!it) return 120;
+    const left = it.tx < this.W / 2;
+    let up = Infinity, down = Infinity;
+    this.items.forEach((o) => {
+      if (o === it || (o.tx < this.W / 2) === left) return;
+      const d = o.ty - it.ty;
+      if (d > 0) up = Math.min(up, d - TILE_H / 2); else down = Math.min(down, -d - TILE_H / 2);
+    });
+    return Math.max(56, 2 * Math.min(up, down, 110) - 10);
+  };
 
   // Lifts a tile-sized copy out of the tray; the card stays behind, faded, so its
   // words can still be read, and it's where you bring the tile back to.
   App.prototype.lift = function (phase) {
+    if (this.onLift) this.onLift();
     const gr = this.game.getBoundingClientRect(), br = this.board.getBoundingClientRect(), hr = this.hand.getBoundingClientRect();
     this.bx = br.left - gr.left;
     this.by = br.top - gr.top;
     this.hand.classList.remove("arrive");
     this.hand.classList.add("lifted");
-    if (this.badge) { this.badge.remove(); this.badge = null; }
     this.dismissHint();
     this.dismissFact();
     const el = h("div", { class: "ru-hold", "aria-hidden": "true" }, h("span", { class: "v", text: "?" }), h("span", { class: "l", text: this.g.hand.label }));
@@ -2071,19 +2060,15 @@
    * Back to where you started puts it back. */
   App.prototype.wireTray = function () {
     let press = null;
-    const pullRung = (p) => {
-      const n = this.g.line.length;
-      const travel = Math.max(n * 22, Math.min(this.Hb * 0.7, n * P_MAX));
-      const pulled = p.anchor - p.y;
-      if (pulled < 16) return null;
-      return clamp((pulled - 16) / Math.max(1, travel), 0, 1) * n;
-    };
+    const LIFT = 62; // how far above a finger the tile rides, so the finger doesn't hide it
     const pointRung = (p) => {
       const tr = this.tray.getBoundingClientRect(), br = this.board.getBoundingClientRect(), n = this.g.line.length;
+      const cy = p.cy - (p.touch ? LIFT : 0);
       // The tile hangs on the pointer: it is on the path once its edge is over the
-      // board, and back with the tray while it is wholly on the tray's side.
-      if (tr.left >= br.right - 1 ? p.cx - (this.tileW + 6) / 2 > br.right : p.cy - 34 > br.bottom) return null;
-      const yb = clamp(br.bottom - p.cy, 0, this.Hb);
+      // board, and back with the tray while it is wholly on the tray's side. A finger
+      // back over the tray means "not this time", wherever the tile above it is.
+      if (tr.left >= br.right - 1 ? p.cx - (this.tileW + 6) / 2 > br.right : cy - 34 > br.bottom || (p.touch && p.cy > tr.top + 6)) return null;
+      const yb = clamp(br.bottom - cy, 0, this.Hb);
       if (!this.zipFits()) return clamp((yb - 38) / Math.max(1, this.Hb - 64 - 16), 0, 1) * n;
       return clamp((yb - this.base.gy[0]) / this.base.p, 0, n);
     };
@@ -2091,7 +2076,7 @@
       const q = this.hold;
       if (!q) return;
       q.tx = clamp(p.cx - this.game.getBoundingClientRect().left, this.tileW / 2 + 6, this.game.clientWidth - this.tileW / 2 - 6);
-      q.ty = p.y - (p.pull ? 58 : 0);
+      q.ty = q.fy = p.y - (p.touch ? LIFT : 0);
       q.onRung = false;
       q.rungY = null;
     };
@@ -2108,11 +2093,13 @@
       // The button is up but the release never reached the page: that was the drop.
       if (e.pointerType === "mouse" && !(e.buttons & 1)) { end(e, false); return; }
       press.cx = e.clientX; press.cy = e.clientY; press.y = e.clientY - press.top;
-      const t = press.pull ? pullRung(press) : pointRung(press);
-      if (t === null) { this.setFocus(null); follow(press); this.kick(); return; }
+      const t = pointRung(press);
+      follow(press);
+      if (t === null) { this.setFocus(null); this.kick(); return; }
       const cur = this.focus;
       const next = cur === null || Math.abs(t - cur) > 0.62 ? Math.round(t) : cur;
       this.setFocus(clamp(next, 0, this.g.line.length));
+      this.kick();
     };
     this.drag = { move, end };
     this.tray.addEventListener("pointerdown", (e) => {
@@ -2124,7 +2111,7 @@
       if (this.el.clientWidth >= 900 && !this.hand.contains(e.target)) return;
       e.preventDefault();
       const gr = this.game.getBoundingClientRect();
-      press = { id: e.pointerId, cx: e.clientX, cy: e.clientY, y: e.clientY - gr.top, anchor: e.clientY - gr.top, pull: e.pointerType !== "mouse" && this.el.clientWidth < 900, top: gr.top };
+      press = { id: e.pointerId, cx: e.clientX, cy: e.clientY, y: e.clientY - gr.top, anchor: e.clientY - gr.top, touch: e.pointerType !== "mouse", top: gr.top };
       try { this.tray.setPointerCapture(e.pointerId); } catch (err) { /* old browsers */ }
       this.lift("drag");
       follow(press);
@@ -2194,17 +2181,21 @@
     const fmt = (v) => E.format(v, deck.format);
     const lower = g.line[j - 1];
     const holdEl = this.holdEl, hold = this.hold;
+    // Rush moves quicker: the clock is running.
+    const sp = this.mode === "rush" ? 0.5 : 1;
+    if (this.mode === "rush") g.lives = g.maxLives;
     // A tap sends the tile flying there first; a drag already has it in place.
     this.phase = "busy";
     this.el.dataset.state = "busy";
     if (hold) { hold.tx = this.bx + this.W / 2; if (hold.rungY === null || hold.rungY === undefined) hold.rungY = this.base.gy[j]; hold.onRung = true; hold.still = true; }
     this.kick();
-    if (!this.reduce) await wait(tapped ? 170 : 70);
+    if (!this.reduce) await wait((tapped ? 170 : 70) * sp);
     this.tone(170, 90, 0.09, "sine");
     buzz(14);
     // It turns over: the number rolls up.
     const res = this.applyMove(j, false);
     this.rememberSeen();
+    if (this.onPlaced) this.onPlaced(res);
     const v = holdEl.querySelector(".v");
     holdEl.classList.add("open");
     v.textContent = fmt(card.value);
@@ -2212,12 +2203,12 @@
     if (this.reduce) { /* no rolling */ }
     else {
       const from = lower ? lower.card.value : card.value > 0 ? card.value * 0.3 : card.value - 10;
-      await roll(v, from === 0 ? card.value * 0.1 : from, card.value, fmt, 420);
+      await roll(v, from === 0 ? card.value * 0.1 : from, card.value, fmt, 420 * sp);
     }
     holdEl.dataset.verdict = res.correct ? "right" : "wrong";
     if (res.correct) { this.tone(660, 90, 0.05); setTimeout(() => this.tone(990, 150, 0.05), 80); buzz(18); }
     else { this.tone(240, 240, 0.07, "triangle", 150); buzz([30, 40, 30]); }
-    await wait(this.reduce ? 60 : res.correct ? 200 : 380);
+    await wait(this.reduce ? 60 : (res.correct ? 200 : 380) * sp);
 
     // The real tile takes over from the one in your hand, exactly where it is.
     const hx = hold.x - this.bx, hy = hold.y;
@@ -2241,7 +2232,7 @@
         it.tx = this.W / 2;
         it.ty = this.base.gy[res.finalIndex > j ? j + k : j - k];
         this.kick();
-        await wait(Math.min(150, 700 / hops));
+        await wait(Math.min(150, 700 / hops) * sp);
       }
       it.tx = finalX; it.ty = finalY;
     }
@@ -2251,31 +2242,24 @@
     const lost = this.hearts[g.lives];
     if (!res.correct && lost) { lost.dataset.lost = ""; setTimeout(() => delete lost.dataset.lost, 450); }
     this.updateStatus();
-    if (!res.correct) {
-      const moved = Math.abs(res.finalIndex - j);
-      this.badge = h("span", { class: "ru-badge", "data-for": entry.card.id, text: (res.finalIndex > j ? "Higher, " : "Lower, ") + plural(moved, "place", "places") });
-      this.track.append(this.badge);
-      this.positionBadge();
-    }
-    if (res.correct && g.streak > 0 && g.streak % 5 === 0) {
-      const earns = this.canUseStars() && this.st.get("stars", 0) < MAX_STARS;
-      if (earns) this.st.set("stars", this.st.get("stars", 0) + 1);
-      this.burst(it, g.streak, earns);
-    }
-    if (!g.over) this.showFact(entry, res.finalIndex);
+    if (res.correct && g.streak > 0 && g.streak % 5 === 0) this.burst(it, g.streak);
+    if (!g.over) this.showFact(entry, res.finalIndex, res.correct, res.finalIndex - j);
     this.clearHint();
     this.say((res.correct ? "Right. " : "Wrong. ") + entry.card.label + ": " + fmt(entry.card.value) + ". " + this.whereText(res.finalIndex));
     this.centre(finalY, true);
-    if (!this.reduce) await wait(res.correct ? 170 : 240);
+    if (!this.reduce) await wait((res.correct ? 170 : 240) * sp);
     it.el.style.zIndex = "";
     if (this.relayout) { this.relayout = false; this.layoutBoard(false); }
+    // Rush's time ran out while this tile was landing.
+    if (this.interrupt && this.interrupt()) return;
 
     // Next tile, or the end.
     if (g.over) {
-      await wait(this.reduce ? 100 : 400);
+      await wait(this.reduce ? 100 : 400 * sp);
       this.layoutBoard(false);
       this.phase = "idle";
       if (this.mode === "tour") this.finishStop();
+      else if (this.mode === "rush") this.rushRound();
       else this.end();
       return;
     }
@@ -2287,14 +2271,14 @@
   };
 
   /* Every 5 in a row: confetti from the tile and a "5 in a row!" badge. */
-  App.prototype.burst = function (it, n, starred) {
+  App.prototype.burst = function (it, n) {
     const left = it.tx, bottom = it.ty;
     // The badge floats above the tile, so it never covers the number just revealed.
-    const badge = h("span", { class: "ru-burst", text: n + " in a row!" + (starred ? " +1 star" : ""), style: "left:" + left + "px;bottom:" + (bottom + TILE_H / 2 + 6) + "px" });
+    const badge = h("span", { class: "ru-burst", text: n + " in a row!", style: "left:" + left + "px;bottom:" + (bottom + TILE_H / 2 + 6) + "px" });
     this.track.append(badge);
     this.streakEl.classList.add("hot");
     setTimeout(() => { badge.remove(); this.streakEl && this.streakEl.classList.remove("hot"); }, 1700);
-    this.say(n + " in a row!" + (starred ? " You earned a star." : ""));
+    this.say(n + " in a row!");
     this.tone(880, 120, 0.05); setTimeout(() => this.tone(1320, 200, 0.05), 110);
     if (this.reduce) return;
     const colors = ["coral", "mint", "violet", "sun", "paper"];
@@ -2319,11 +2303,15 @@
   };
 
   App.prototype.positionBadge = function () {
-    const it = this.items.get(this.badge.dataset.for);
+    const b = this.badge, it = b && this.items.get(b.dataset.for);
     if (!it) return;
-    const w = this.badge.offsetWidth || 100;
-    const left = clamp(it.x - this.tileW / 2 + 6, 4, this.W - w - 4);
-    this.badge.style.transform = "translate3d(" + left.toFixed(1) + "px," + (-(it.y + TILE_H / 2 - 4)).toFixed(1) + "px,0)";
+    // On the other side of the road from the tile, pointing at it.
+    const tileLeft = it.tx < this.W / 2, w = Math.max(110, Math.floor(this.W / 2 - 26));
+    if (b.dataset.side !== (tileLeft ? "right" : "left")) { b.dataset.side = tileLeft ? "right" : "left"; b.style.width = w + "px"; }
+    const hh = b.offsetHeight || 60;
+    const x = tileLeft ? this.W / 2 + 18 : this.W / 2 - 18 - w;
+    const mid = clamp(it.y, hh / 2 + 4, Math.max(hh / 2 + 4, this.trackH - hh / 2 - 4));
+    b.style.transform = "translate3d(" + x.toFixed(1) + "px," + (-(mid - hh / 2)).toFixed(1) + "px,0)";
   };
 
   // ---- the end ---------------------------------------------------------------
@@ -2374,9 +2362,9 @@
     if (mode === "practice") words.push(g.score === g.length ? "You got them all. They move to Got it now." : "The others stay in your notebook.");
     if (perfect) words.push("Perfect puzzle. Every tile in the right place.");
     else if (g.outcome === "deck" && !tour) words.push("You placed every tile.");
-    if (newBest) words.push(prev ? "New best on " + deck.name + ": " + g.bestStreak + " in a row, beating " + prev + "." : "Your first streak on " + deck.name + ": " + g.bestStreak + " in a row.");
-    else if (mode === "classic") words.push("Best streak " + g.bestStreak + ". Your best on " + deck.name + " is " + best + ".");
-    else if (mode === "daily" && !perfect) words.push("Best streak " + g.bestStreak + ".");
+    if (newBest) words.push(prev ? "New best on " + deck.name + ": " + g.bestStreak + " in a row, beating " + prev + "." : "Your best on " + deck.name + ": " + g.bestStreak + " in a row.");
+    else if (mode === "classic") words.push(g.bestStreak + " in a row at best. Your best on " + deck.name + " is " + best + ".");
+    else if (mode === "daily" && !perfect) words.push(g.bestStreak + " in a row at best.");
     if (newMedal) words.push("You earned the " + newMedal.toLowerCase() + " medal.");
     const art = newBest || perfect || finished || won || tourBest ? "trophy" : score >= 5 ? "medal" : "flag";
     // The tile missed by the most: the surprise is the reason to play.
@@ -2421,6 +2409,7 @@
     if (this.note) this.note("end", mode, null, score);
     this.overlay(panel, () => this.home(), true);
     const dim = panel.parentElement;
+    if (this.gameDone) this.gameDone(mode);
     this.say(title + ".");
   };
 
@@ -2670,8 +2659,7 @@
       h("ol", null,
         step(1, wide ? "Drag the tile" : "Pull the tile up.", wide ? " to the space where it belongs, or click a +." : " It sticks to the nearest space. Let go to place it, or tap a +."),
         step(2, top + " goes at the top.", " A wrong tile costs a heart and moves to where it belongs."),
-        step(3, "Tap any tile on the path", " to read about it."),
-        !this.track || this.canUseStars() ? step(4, "Every 5 in a row earns a star.", " Spend it to skip a tile or get a hint.") : null),
+        step(3, "Tap any tile on the path", " to read about it.")),
       wide ? h("p", { class: "ru-keys", text: "Keys: arrows to choose a space, Enter to place it." }) : null,
       got);
     const close = this.overlay(card, null, false);
@@ -2684,7 +2672,7 @@
     version: VERSION,
     // For src/more.js (the extra ways to play, Friends, saved progress): the app and its helpers.
     _: { App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars,
-      PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars },
+      PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars, endArt: endArt, MEDALS: MEDALS, hoursLeftFn: hoursLeft },
     fitText: fitText,
     spring: spring,
     icons: ICONS,
@@ -2697,6 +2685,325 @@
       return { home: () => app.home(), play: (id, daily) => { const d = app.decks.find((x) => x.id === id); if (d) app.start(d, !!daily); } };
     }
   };
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+/* Triviw — the streak fire (8 Nov 2026). Load after ui.js, before more.js.
+ *
+ * His brief: no face; character comes from movement, many small motions, extremely
+ * polished, in the range of the best streak fires (docs/FIRE-BRIEF.md). Every layer runs
+ * on its own clock (durations that never line up), and small gestures come at random,
+ * so it never visibly loops. Transform and opacity only.
+ *
+ *   const f = Triviw.Flame.create({ size: 160, state: "lit" });   // lit, dozing, frozen, broken
+ *   el.append(f.el);
+ *   f.set("dozing");        // posture, colour and tempo change smoothly
+ *   await f.extend();       // the day's celebration: crouch, launch, settle, sparks
+ *   await f.milestone();    // bigger: longer crouch, a colour wipe, a double burst
+ *   await f.freeze();       // ice grows from the base and the flame slows to a stop
+ *   await f.thaw();         // the ice cracks and falls away, the flame relights
+ *   f.destroy();            // stops its timers
+ *   Triviw.Flame.icon(state, size)   // a light copy for small places: CSS only, no timers
+ */
+(function (root) {
+  "use strict";
+  const T = root.Triviw;
+  if (!T) throw new Error("Triviw: load ui.js before flame.js");
+  const NS = "http://www.w3.org/2000/svg";
+  let uid = 0;
+
+  const SHAPES = {
+    outer: "M100 222C54 222 34 192 36 160C38 130 56 112 66 90C70 106 78 114 86 118C82 94 90 66 108 42C112 66 128 82 140 100C152 116 166 134 164 166C162 198 142 222 100 222Z",
+    mid: "M100 216C66 216 52 194 54 170C56 148 70 136 76 120C80 132 86 138 92 140C90 122 96 100 110 82C114 100 126 112 134 126C142 138 150 152 148 174C146 198 130 216 100 216Z",
+    inner: "M100 211C76 211 66 196 68 178C70 162 80 154 85 142C89 152 94 156 99 157C99 143 104 128 113 116C118 132 127 142 131 154C135 165 137 176 135 188C133 202 121 211 100 211Z",
+    core: "M100 206C86 206 80 197 81 186C82 177 88 171 91 164C94 170 97 172 100 172C101 164 104 156 109 150C112 160 117 166 119 173C121 180 121 187 119 194C117 201 110 206 100 206Z",
+    tl: "M60 124C47 105 47 84 56 64C60 84 70 97 86 106Z",
+    tr: "M144 118C157 101 161 80 154 58C148 78 136 91 120 99Z",
+    tt: "M97 80C90 56 95 30 112 8C112 31 121 50 131 72Z",
+    shine: "M58 170C57 152 64 139 71 129"
+  };
+  const PALETTES = {
+    lit: ["#FF4D2E", "#FF8A1F", "#FFA21F", "#FFD23F", "#FFF4B8", "#FFB547"],
+    dozing: ["#C3BBD3", "#D3CCE0", "#DAD4E5", "#E7E3EF", "#F5F3F9", "#D9D3E4"],
+    frozen: ["#3D8BFF", "#5FB6FF", "#8FD2FF", "#B9E4FF", "#E6F6FF", "#7CCBFF"],
+    broken: ["#8E879F", "#A7A0B6", "#B9B3C6", "#CFCADA", "#E3E0EA", "#B8B2C6"]
+  };
+  const EMBER_COLORS = ["#FFB627", "#FF7A1F", "#FFE066"];
+
+  function el(tag, attrs, kids) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs || {}) n.setAttribute(k, attrs[k]);
+    (kids || []).forEach((c) => c && n.appendChild(c));
+    return n;
+  }
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  // Effects scale and turn about their own centre, not the picture's corner.
+  function own(n) { n.style.transformBox = "fill-box"; n.style.transformOrigin = "center"; return n; }
+  const reduced = () => root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function build(k, lite) {
+    const g = (cls, kids, extra) => el("g", Object.assign({ class: cls }, extra || {}), kids);
+    const path = (d, cls, fill) => el("path", { d: d, class: cls || "", fill: fill });
+    const defs = el("defs", null, [
+      el("linearGradient", { id: "fo" + k, x1: "0", y1: "0", x2: "0", y2: "1" }, [el("stop", { offset: "0", class: "s1" }), el("stop", { offset: "1", class: "s2" })]),
+      el("radialGradient", { id: "fg" + k, cx: "50%", cy: "72%", r: "55%" }, [el("stop", { offset: "0", class: "g1" }), el("stop", { offset: "1", class: "g2" })]),
+      el("clipPath", { id: "fc" + k }, [el("rect", { class: "fl-cliprect", x: "0", y: "0", width: "200", height: "240" })]),
+      el("clipPath", { id: "fb" + k }, [path(SHAPES.outer)])
+    ]);
+    const outerFill = "url(#fo" + k + ")";
+    const body = g("fl-body", [
+      g("fl-t fl-tl", [path(SHAPES.tl, "", outerFill)]),
+      g("fl-t fl-tr", [path(SHAPES.tr, "", outerFill)]),
+      g("fl-t fl-tt", [path(SHAPES.tt, "", outerFill)]),
+      g("fl-outer", [path(SHAPES.outer, "", outerFill)]),
+      g("fl-mid", [path(SHAPES.mid, "p-mid")]),
+      g("fl-inner", [path(SHAPES.inner, "p-inner")]),
+      g("fl-core", [path(SHAPES.core, "p-core")]),
+      el("path", { d: SHAPES.shine, class: "fl-shine", fill: "none", stroke: "#FFFFFF", "stroke-width": "6", "stroke-linecap": "round" })
+    ]);
+    // The ice: a pale copy of the body, grown from the base by a rising clip, with crystals and a glint.
+    const ice = g("fl-ice", [
+      g("", [
+        path(SHAPES.outer, "", "#BFE6FF"),
+        path(SHAPES.mid, "", "#D8F0FF"),
+        el("path", { d: "M62 140l20-20M58 162l10-10M140 132l-14 14M128 196l12-12M80 200l-8-8", stroke: "#FFFFFF", "stroke-width": "3.2", "stroke-linecap": "round", fill: "none", opacity: ".8" }),
+        g("", [el("rect", { class: "fl-glint", x: "-90", y: "0", width: "56", height: "240", fill: "#FFFFFF", opacity: ".6" })], { "clip-path": "url(#fb" + k + ")" })
+      ], { "clip-path": "url(#fc" + k + ")" })
+    ]);
+    const svg = el("svg", { viewBox: "0 0 200 240", class: "fl-svg", "aria-hidden": "true", focusable: "false" }, [
+      defs,
+      g("fl-scene", [
+        el("ellipse", { class: "fl-glow", cx: "100", cy: "172", rx: "100", ry: "74", fill: "url(#fg" + k + ")" }),
+        el("ellipse", { class: "fl-shadow", cx: "100", cy: "226", rx: "48", ry: "7", fill: "#17122B" }),
+        g("fl-gesture", [g("fl-root", [g("fl-breath", [g("fl-wobble", [body])])])]),
+        ice,
+        lite ? null : g("fl-heat", [
+          el("path", { class: "fl-h fl-h1", d: "M104 36c-5-6 5-10 0-16s5-10 0-16", fill: "none", "stroke-width": "2.4", "stroke-linecap": "round" }),
+          el("path", { class: "fl-h fl-h2", d: "M118 48c-4-5 4-8 0-13s4-8 0-13", fill: "none", "stroke-width": "2", "stroke-linecap": "round" })]),
+        g("fl-fx")
+      ])
+    ]);
+    return svg;
+  }
+
+  function create(o) {
+    o = o || {};
+    const k = "f" + (++uid), size = o.size || 120, lite = !!o.lite;
+    const wrap = document.createElement("span");
+    wrap.className = "ru-flame" + (lite ? " lite" : "");
+    wrap.style.width = size + "px";
+    wrap.style.height = Math.round(size * 1.2) + "px";
+    const svg = build(k, lite);
+    wrap.appendChild(svg);
+    const q = (s) => svg.querySelector(s);
+    const fx = q(".fl-fx"), gesture = q(".fl-gesture"), scene = q(".fl-scene"), tt = q(".fl-tt"), clip = q(".fl-cliprect");
+    let state = null, timers = [], alive = true, busy = false;
+    const later = (fn, ms) => { const t = setTimeout(() => { timers = timers.filter((x) => x !== t); if (alive) fn(); }, ms); timers.push(t); return t; };
+    const anim = (node, frames, opts) => (node && node.animate && !reduced() ? node.animate(frames, opts) : null);
+    const done = (a) => (a ? a.finished.catch(() => {}) : Promise.resolve());
+
+    function paint(name) {
+      const p = PALETTES[name] || PALETTES.lit;
+      wrap.style.setProperty("--fl-o1", p[0]); wrap.style.setProperty("--fl-o2", p[1]);
+      wrap.style.setProperty("--fl-m", p[2]); wrap.style.setProperty("--fl-i", p[3]);
+      wrap.style.setProperty("--fl-c", p[4]); wrap.style.setProperty("--fl-g", p[5]);
+    }
+
+    // ---- small things that happen now and then -----------------------------------------
+    function ember(big) {
+      if (!fx.isConnected) return;
+      const r = big ? rnd(2.6, 3.6) : [1.4, 2, 2.6][Math.floor(Math.random() * 3)];
+      const x = rnd(70, 130), y = rnd(70, 120);
+      const c = own(el("circle", { cx: String(x), cy: String(y), r: String(r), fill: EMBER_COLORS[Math.floor(Math.random() * 3)] }));
+      fx.appendChild(c);
+      const dx = rnd(-10, 10), h = rnd(26, 46), dur = rnd(1200, 2200);
+      const a = anim(c, [
+        { transform: "translate(0,0) scale(1)", opacity: 0 },
+        { transform: "translate(" + (dx * 0.4) + "px," + (-h * 0.3) + "px) scale(1)", opacity: 1, offset: 0.15 },
+        { transform: "translate(" + (-dx * 0.5) + "px," + (-h * 0.65) + "px) scale(.7)", opacity: 0.9, offset: 0.6 },
+        { transform: "translate(" + dx + "px," + (-h) + "px) scale(.2)", opacity: 0 }], { duration: dur, easing: "cubic-bezier(.2,.6,.4,1)" });
+      if (a) a.onfinish = () => c.remove(); else c.remove();
+    }
+    // A small tip pinches off the top and rises away.
+    function pinch() {
+      if (!fx.isConnected) return;
+      const d = own(el("path", { d: "M112 22c-3-7 0-13 4-18c0 6 3 10 2 15c-1 3-4 5-6 3z", fill: "var(--fl-o2)" }));
+      fx.appendChild(d);
+      const a = anim(d, [{ transform: "translate(0,0) scale(1)", opacity: 0.95 }, { transform: "translate(" + rnd(-3, 4) + "px,-16px) scale(.3)", opacity: 0 }], { duration: 640, easing: "ease-out" });
+      if (a) a.onfinish = () => d.remove(); else d.remove();
+    }
+    // A gesture now and then: a stretch with a crouch first, a double flick, or a lean.
+    function gestureOnce() {
+      if (busy) return;
+      const pick = Math.random();
+      if (pick < 0.4) {
+        anim(gesture, [{ transform: "scale(1,1)" }, { transform: "scale(1.06,.9)", offset: 0.22 }, { transform: "scale(.95,1.12)", offset: 0.5 }, { transform: "scale(1.02,.98)", offset: 0.78 }, { transform: "scale(1,1)" }], { duration: 760, easing: "ease-in-out" });
+      } else if (pick < 0.7) {
+        anim(tt, [{ transform: "scale(1,1)" }, { transform: "scale(.9,1.32) rotate(5deg)", offset: 0.25 }, { transform: "scale(1,.9)", offset: 0.5 }, { transform: "scale(.92,1.28) rotate(-4deg)", offset: 0.75 }, { transform: "scale(1,1)" }], { duration: 620, easing: "ease-in-out", composite: "add" });
+        ember(true);
+      } else {
+        const side = Math.random() < 0.5 ? -1 : 1;
+        anim(gesture, [{ transform: "rotate(0deg)" }, { transform: "rotate(" + (side * 6) + "deg) scale(1.02,.98)", offset: 0.45 }, { transform: "rotate(" + (-side * 1.5) + "deg)", offset: 0.8 }, { transform: "rotate(0deg)" }], { duration: 1100, easing: "ease-in-out" });
+      }
+    }
+    // At risk (late and not played): the flame dips now and then.
+    function dip() {
+      anim(q(".fl-wobble"), [{ opacity: 1, transform: "scale(1,1)" }, { opacity: 0.68, transform: "scale(.97,.9)", offset: 0.4 }, { opacity: 1, transform: "scale(1,1)" }], { duration: 260, easing: "ease-in-out" });
+    }
+    function loop() {
+      timers.forEach(clearTimeout); timers = [];
+      if (lite || reduced()) return;
+      const s = state;
+      if (s === "lit") {
+        (function e() { ember(); later(e, rnd(600, 1800)); })();
+        (function p() { later(() => { pinch(); p(); }, rnd(4000, 9000)); })();
+        (function gst() { later(() => { gestureOnce(); gst(); }, rnd(6000, 12000)); })();
+      } else if (s === "frozen") {
+        (function tw() { later(() => { twinkle(); tw(); }, rnd(1200, 2600)); })();
+      } else if (s === "dozing" || s === "risk") {
+        (function e() { later(() => { ember(); e(); }, rnd(3500, 7000)); })();
+        if (s === "risk") (function d() { later(() => { dip(); d(); }, rnd(1800, 4200)); })();
+      }
+    }
+
+    function set(name) {
+      if (name === state) return api;
+      state = name;
+      wrap.dataset.state = name;
+      paint(name === "risk" ? "dozing" : name);
+      if (name === "frozen") { clip.setAttribute("y", "0"); if (!deco.firstChild) [[28, 92, 10, 0], [174, 70, 12, 0], [180, 168, 8, 0], [20, 176, 9, 0], [100, -2, 8, 0]].forEach((f) => flake(f[0], f[1], f[2], f[3])); }
+      else { clip.setAttribute("y", "240"); clearDeco(); }
+      loop();
+      return api;
+    }
+
+    function burst(n, spread, colors) {
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + rnd(-0.2, 0.2), dist = spread * rnd(0.7, 1.15);
+        const s = own(el("circle", { cx: "100", cy: "140", r: String(rnd(2.4, 4.6)), fill: (colors || EMBER_COLORS)[i % (colors || EMBER_COLORS).length] }));
+        fx.appendChild(s);
+        const x = Math.cos(a) * dist, y = Math.sin(a) * dist * 0.9 - 20;
+        const an = anim(s, [{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: "translate(" + x + "px," + y + "px) scale(.4)", opacity: 0 }], { duration: rnd(480, 640), delay: i * 15, easing: "cubic-bezier(.15,.7,.3,1)", fill: "backwards" });
+        if (an) an.onfinish = () => s.remove(); else s.remove();
+      }
+      const ring = own(el("circle", { cx: "100", cy: "140", r: "60", fill: "none", stroke: (colors || EMBER_COLORS)[0], "stroke-width": "4" }));
+      fx.appendChild(ring);
+      const ra = anim(ring, [{ transform: "scale(.6)", opacity: 0.9 }, { transform: "scale(1.6)", opacity: 0 }], { duration: 560, easing: "ease-out" });
+      if (ra) ra.onfinish = () => ring.remove(); else ring.remove();
+    }
+
+    // The day's celebration: crouch, launch with overshoot, settle, sparks, the camera breathes.
+    async function extend(big) {
+      if (state !== "lit") set("lit");
+      if (reduced()) return;
+      busy = true;
+      const crouch = big ? 400 : 180;
+      await done(anim(gesture, [{ transform: "scale(1,1)" }, { transform: "scale(1.12,.82)" }], { duration: crouch, easing: "cubic-bezier(.5,0,.7,.4)", fill: "forwards" }));
+      anim(scene, [{ transform: "scale(1)" }, { transform: "scale(1.06)", offset: 0.35 }, { transform: "scale(1)" }], { duration: 900, easing: "ease-out" });
+      burst(big ? 14 : 12, big ? 88 : 72);
+      if (big) later(() => burst(12, 110, ["#FFD23F", "#FFFFFF", "#FF8A1F"]), 220);
+      for (let i = 0; i < 5; i++) later(() => ember(true), i * 70);
+      await done(anim(gesture, [{ transform: "scale(1.12,.82)" }, { transform: "scale(1.35,1.35)" }], { duration: 260, easing: "cubic-bezier(.2,1.6,.4,1)", fill: "forwards" }));
+      await done(anim(gesture, [{ transform: "scale(1.35,1.35)" }, { transform: "scale(.94,.94)", offset: 0.35 }, { transform: "scale(1.04,1.04)", offset: 0.7 }, { transform: "scale(1,1)" }], { duration: 620, easing: "ease-out" }));
+      gesture.getAnimations && gesture.getAnimations().forEach((a) => a.cancel());
+      busy = false;
+    }
+    async function milestone() {
+      if (reduced()) { set("lit"); return; }
+      // A bright wipe climbs the body first.
+      const wipe = el("rect", { x: "0", y: "240", width: "200", height: "240", fill: "#FFF4B8", opacity: ".55" });
+      const holder = el("g", { "clip-path": "url(#fb" + k + ")" }, [wipe]);
+      q(".fl-body").appendChild(holder);
+      anim(wipe, [{ transform: "translateY(0)" }, { transform: "translateY(-260px)" }], { duration: 700, easing: "ease-in-out", fill: "forwards" });
+      later(() => holder.remove(), 760);
+      await extend(true);
+    }
+    // Snowflakes that spin in around the ice and stay while it's frozen; twinkles on the ice.
+    function flake(x, y, r, delay) {
+      const arms = [0, 60, 120].map((a) => el("path", { transform: "rotate(" + a + ")", d: "M0 -" + r + "V" + r + "M-" + (r * 0.36) + " -" + (r * 0.7) + "L0 -" + (r * 0.4) + "L" + (r * 0.36) + " -" + (r * 0.7) + "M-" + (r * 0.36) + " " + (r * 0.7) + "L0 " + (r * 0.4) + "L" + (r * 0.36) + " " + (r * 0.7) }));
+      const inner = own(el("g", { stroke: "#7CC8FF", "stroke-width": "2.4", "stroke-linecap": "round", fill: "none" }, arms));
+      const g = el("g", { class: "fl-flake", transform: "translate(" + x + " " + y + ")" }, [inner]);
+      deco.appendChild(g);
+      anim(inner, [{ transform: "scale(0) rotate(-90deg)", opacity: 0 }, { transform: "scale(1.2) rotate(20deg)", opacity: 1, offset: 0.7 }, { transform: "scale(1) rotate(0deg)", opacity: 1 }], { duration: 520, delay: delay, easing: "cubic-bezier(.2,.9,.3,1.2)", fill: "backwards" });
+      anim(inner, [{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }], { duration: rnd(14000, 22000), delay: delay + 520, iterations: Infinity, composite: "add" });
+    }
+    function twinkle() {
+      if (state !== "frozen" || !deco.isConnected) return;
+      const x = rnd(62, 138), y = rnd(110, 200), r = rnd(3, 5.5);
+      const d4 = "M" + x + " " + (y - r * 2) + "Q" + (x + r * 0.3) + " " + (y - r * 0.3) + " " + (x + r * 2) + " " + y + "Q" + (x + r * 0.3) + " " + (y + r * 0.3) + " " + x + " " + (y + r * 2) + "Q" + (x - r * 0.3) + " " + (y + r * 0.3) + " " + (x - r * 2) + " " + y + "Q" + (x - r * 0.3) + " " + (y - r * 0.3) + " " + x + " " + (y - r * 2) + "Z";
+      const t = own(el("path", { d: d4, fill: "#FFFFFF" }));
+      deco.appendChild(t);
+      const a = anim(t, [{ transform: "scale(0) rotate(0deg)", opacity: 0 }, { transform: "scale(1.15) rotate(45deg)", opacity: 1, offset: 0.45 }, { transform: "scale(0) rotate(90deg)", opacity: 0 }], { duration: 900, easing: "ease-in-out" });
+      if (a) a.onfinish = () => t.remove(); else t.remove();
+    }
+    const deco = el("g", { class: "fl-deco" });
+    scene.appendChild(deco);
+    function clearDeco() { while (deco.firstChild) deco.firstChild.remove(); }
+
+    // Ice grows from the base; the flame slows, then stops; a glint passes every few seconds.
+    async function freeze() {
+      set("lit");
+      busy = true;
+      if (reduced()) { set("frozen"); busy = false; return; }
+      wrap.classList.add("cooling");
+      clip.setAttribute("y", "240");
+      wrap.dataset.state = "frozen";
+      paint("frozen");
+      await done(anim(clip, [{ transform: "translateY(0)" }, { transform: "translateY(-240px)" }], { duration: 520, easing: "cubic-bezier(.3,.7,.3,1)", fill: "forwards" }));
+      clip.setAttribute("y", "0");
+      clip.getAnimations && clip.getAnimations().forEach((a) => a.cancel());
+      anim(gesture, [{ transform: "translateX(0)" }, { transform: "translateX(-2.5px)", offset: 0.2 }, { transform: "translateX(2.5px)", offset: 0.4 }, { transform: "translateX(-1.5px)", offset: 0.6 }, { transform: "translateX(1px)", offset: 0.8 }, { transform: "translateX(0)" }], { duration: 420 });
+      burst(10, 70, ["#BFE6FF", "#FFFFFF", "#7CCBFF"]);
+      [[28, 92, 10, 0], [174, 70, 12, 90], [180, 168, 8, 180], [20, 176, 9, 260], [100, -2, 8, 340]].forEach((f) => flake(f[0], f[1], f[2], f[3]));
+      wrap.classList.remove("cooling");
+      state = "frozen";
+      loop();
+      busy = false;
+    }
+    async function thaw() {
+      busy = true;
+      if (!reduced()) {
+        anim(gesture, [{ transform: "rotate(0)" }, { transform: "rotate(-3deg)", offset: 0.25 }, { transform: "rotate(3deg)", offset: 0.5 }, { transform: "rotate(-2deg)", offset: 0.75 }, { transform: "rotate(0)" }], { duration: 360 });
+        burst(8, 80, ["#BFE6FF", "#FFFFFF", "#8FD2FF"]);
+        [...deco.querySelectorAll(".fl-flake > g")].forEach((f, i) => anim(f, [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.2) rotate(120deg)" }], { duration: 380, delay: i * 30, fill: "forwards", composite: "add" }));
+        await done(anim(clip, [{ transform: "translateY(0)" }, { transform: "translateY(240px)" }], { duration: 420, easing: "ease-in", fill: "forwards" }));
+        clip.getAnimations && clip.getAnimations().forEach((a) => a.cancel());
+      }
+      state = null;
+      set("lit");
+      busy = false;
+      await extend();
+    }
+    // A broken streak: a few failing flickers, a curl of smoke, a grey ember left.
+    async function breakDown() {
+      busy = true;
+      if (!reduced()) {
+        await done(anim(q(".fl-wobble"), [{ opacity: 1, transform: "scale(1)" }, { opacity: 0.6, transform: "scale(.9,.8)", offset: 0.25 }, { opacity: 0.85, transform: "scale(.95,.92)", offset: 0.45 }, { opacity: 0.35, transform: "scale(.8,.6)", offset: 0.75 }, { opacity: 1, transform: "scale(.55,.45)" }], { duration: 1200, easing: "ease-in", fill: "forwards" }));
+        const smoke = el("path", { d: "M100 150c-10-14 10-22 0-36s10-22 0-36", fill: "none", stroke: "#8E879F", "stroke-width": "5", "stroke-linecap": "round", opacity: ".5" });
+        fx.appendChild(smoke);
+        const sa = anim(smoke, [{ transform: "translateY(0)", opacity: 0.55 }, { transform: "translateY(-40px)", opacity: 0 }], { duration: 1500, easing: "ease-out" });
+        if (sa) sa.onfinish = () => smoke.remove(); else smoke.remove();
+      }
+      set("broken");
+      busy = false;
+    }
+    function tap() {
+      if (busy || reduced()) return;
+      anim(gesture, [{ transform: "scale(1,1)" }, { transform: "scale(1.08,.9)", offset: 0.18 }, { transform: "scale(.94,1.12)", offset: 0.45 }, { transform: "scale(1.02,.98)", offset: 0.75 }, { transform: "scale(1,1)" }], { duration: 480, easing: "ease-out" });
+      if (state === "lit") for (let i = 0; i < 3; i++) later(() => ember(true), i * 60);
+    }
+    function destroy() { alive = false; timers.forEach(clearTimeout); timers = []; }
+
+    const api = { el: wrap, set: set, extend: () => extend(false), milestone: milestone, freeze: freeze, thaw: thaw, breakDown: breakDown, tap: tap, destroy: destroy, get state() { return state; } };
+    // Timers stop by themselves once the flame leaves the page.
+    if (root.MutationObserver) {
+      const watch = () => { if (!wrap.isConnected && alive && wrap.dataset.seen) destroy(); else if (wrap.isConnected) wrap.dataset.seen = "1"; };
+      later(function check() { watch(); if (alive) later(check, 2000); }, 2000);
+    }
+    set(o.state || "lit");
+    return api;
+  }
+
+  T.Flame = { create: create, icon: (state, size) => create({ state: state, size: size, lite: true }) };
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 /* Triviw — the rest of the game (his final decisions, 8 Nov 2026). Load after ui.js.
@@ -2727,7 +3034,7 @@
     knowme: "M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z",
     mail: "M3 6h18v12H3zM3 7l9 6 9-6"
   };
-  const RUSH_TIME = 60, RUSH_PENALTY = 3, RUSH_PER = 4;
+  const RUSH_TIME = 60, RUSH_PENALTY = 3, RUSH_PER = 5;
   const KNOWN_MAX = { easy: 1, normal: 2, hard: 3 };
 
   // ---- small helpers -------------------------------------------------------------
@@ -2782,8 +3089,11 @@
   // A screen of its own, like the board: no tab bar. Its timers stop when you leave it.
   App.prototype.stopX = function () { clearInterval(this.xTimer); this.xTimer = 0; clearTimeout(this.xWait); this.xWait = 0; this.xRun = null; };
   const baseLeave = App.prototype.leave, baseStart = App.prototype.start;
-  App.prototype.leave = function () { this.stopX(); baseLeave.call(this); };
-  App.prototype.start = function () { this.stopX(); return baseStart.apply(this, arguments); };
+  App.prototype.leave = function () { this.stopX(); if (this.rushRun && !this.rushRun.ended) this.rushRun.ended = true; baseLeave.call(this); };
+  App.prototype.start = function (deck, daily, opts) {
+    if (!(opts && opts.mode === "rush")) { this.stopX(); this.rushRun = null; }
+    return baseStart.apply(this, arguments);
+  };
   // `again`: the same screen drawn anew (its clock keeps running).
   App.prototype.xScreen = function (state, kids, again) {
     if (this.el.dataset.paged !== undefined) this.from = this.el.dataset.state;
@@ -2794,11 +3104,30 @@
     this.screen.replaceChildren(box);
     return box;
   };
-  App.prototype.xBar = function (title, right) {
-    return h("div", { class: "ru-x-bar" },
+  // Classic's game header: Exit, the name and level, and what's counting on the right.
+  App.prototype.xHead = function (title, lvl, right) {
+    return h("div", { class: "ru-info ru-xinfo" }, h("div", { class: "ru-bar" },
       h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": "Exit", title: "Exit", onclick: () => this.goBack() }, icon(T._.CROSS, 22, "currentColor", 3)),
-      h("h2", { class: "ru-x-title", text: title }), right || h("span"));
+      h("div", { class: "ru-titlebox" }, h("h2", { class: "ru-title", text: title }),
+        lvl ? h("span", { class: "ru-title-level", role: "img", "aria-label": "Difficulty: " + LEVEL_NAMES[lvl], title: LEVEL_NAMES[lvl] }, T._.levelBars(lvl)) : null),
+      right || null));
   };
+  // Classic's end panel: a drawing, the score, a line, the marks, Play again, Challenge, Home.
+  App.prototype.endPanel = function (o) {
+    const button = (cls, words, act, fn) => h("button", { class: "ru-btn" + cls, type: "button", text: words, "data-act": act, onclick: fn });
+    const panel = h("section", { class: "ru-panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-end-title" },
+      h("div", { class: "ru-end-head" },
+        h("div", { class: "ru-end-art", "data-art": o.art }, T._.endArt(o.art)),
+        h("div", null, h("h2", { id: "ru-end-title", text: o.title }), o.sub ? h("p", { class: "ru-end-sub", text: o.sub }) : null)),
+      o.marks && o.marks.length ? T._.marks(o.marks.slice(0, 40)) : null,
+      h("div", { class: "ru-actions" },
+        button(" ru-btn-primary", "Play again", "again", o.again),
+        h("div", { class: "ru-actions-row" }, o.share ? button("", o.share[0], "send", o.share[1]) : null, button("", "Home", "home", () => this.home()))),
+      this.endExtras ? this.endExtras(o.mode) : null);
+    this.overlay(panel, () => this.goBack(), true);
+    return panel;
+  };
+
   // Counts a tile in You's numbers, as the board does: a game counts once, at its first tile.
   App.prototype.countTile = function (ok, first) {
     const s = this.st.get("stats", {});
@@ -2831,7 +3160,6 @@
         opt("classic", "Classic", "Three hearts. Build the path as far as you can."),
         opt("rush", "Rush", RUSH_TIME + " seconds. Place as many as you can."),
         opt("tot", "This or that", "Two at a time. Tap the higher one.")),
-      h("p", { class: "ru-small", text: LEVEL_TEXT[lvl] }),
       h("button", { class: "ru-btn", type: "button", "data-act": "how-close", text: "Cancel", onclick: () => close() }));
     const close = this.overlay(card, null, false);
     // It starts on the way you played last (a focus ring shows only for keys).
@@ -2845,118 +3173,117 @@
     return score > given ? "You beat your friend's " + given + "!" : score === given ? "A tie with your friend on " + given + "." : "Your friend got " + given + ".";
   }
 
-  // ---- Rush ---------------------------------------------------------------------------
+  // ---- Rush: the Classic board against a clock --------------------------------------
 
-  /* 60 seconds; the clock starts at your first tap; a wrong one costs 3 seconds. Every
-   * 4 tiles a new round starts (a new category in Quick play), so the path stays short
-   * and every choice quick. A seed makes the same tiles for a friend. */
+  /* 60 seconds from your first touch; a wrong tile costs 3. Rounds of 5 tiles on the same
+   * road as Classic (his rule: similar games look the same), a new category each round in
+   * Quick play. The timer is a thick bar that drains, in tenths of a second (his pick B);
+   * under 10 seconds it turns red and pulses, under 5 it ticks. A seed gives a friend the
+   * same tiles. */
   App.prototype.rush = function (o) {
     o = o || {};
     const deck0 = o.deck || null, lvl = E.LEVELS[o.level] ? o.level : this.level();
-    const seed = o.seed || newSeed(), scope = deck0 ? deck0.id : "all", given = o.beat === undefined ? null : o.beat;
-    const rand = E.rng(seed), order = deck0 ? null : shuffle(this.decks, rand);
-    const best0 = this.st.get("rush:best:" + lvl + ":" + scope, 0);
-    let k = 0, right = 0, left = RUSH_TIME * 1000, started = 0, over = false, lastI = -1, deck = null, g = null, n = 0, drawn = false;
-    const marks = [], used = [];
-    const run = {};
-    const next = () => {
-      deck = deck0 || order[k++ % order.length];
-      g = E.createGame(deck, { rand: rand, length: RUSH_PER, level: lvl, avoid: deck0 ? used : [] });
-      lastI = -1;
-    };
-    const remaining = () => (started ? Math.max(0, left - (performance.now() - started)) : left);
-    const draw = (shake) => {
-      if (this.xRun !== run) return;
-      const r = remaining();
-      const path = this.xPath(deck, g, pick, lastI);
-      if (shake && !this.reduce) path.classList.add("ru-shake");
-      this.xScreen("rush", [
-        this.xBar("Rush", h("span", { class: "ru-chip ru-x-time", "data-low": String(r < 10000), text: Math.ceil(r / 1000) + " s" })),
-        h("div", { class: "ru-x-clock", "data-low": String(r < 10000) }, h("i", { style: "width:" + (100 * r / (RUSH_TIME * 1000)).toFixed(1) + "%" })),
-        given !== null && !started ? h("div", { class: "ru-x-banner", text: "A friend placed " + given + " in " + RUSH_TIME + " seconds. Same tiles for you." }) : null,
-        h("div", { class: "ru-x-row" }, h("h1", { text: deck.name }), h("span", { class: "ru-x-score", text: right + " right" })),
-        path,
-        g.hand ? h("div", { class: "ru-x-dock" }, this.xHand(g.hand), !started ? h("p", { class: "ru-x-wait", text: "The clock starts with your first tap." }) : null) : null
-      ], drawn);
-      drawn = true;
-      this.xRun = run;
-    };
-    const pick = (j) => {
-      if (over || g.over) return;
-      if (!started) {
-        started = performance.now();
-        this.note("play", "rush", scope);
-        this.xTimer = setInterval(tick, 250);
-      }
-      g.lives = g.maxLives; // no hearts here: the clock is the only limit
-      used.push(g.hand.id);
-      const res = E.place(g, j);
-      marks.push(res.correct);
-      this.countTile(res.correct, n++ === 0);
-      if (res.correct) { right++; this.tick(); } else { left -= RUSH_PENALTY * 1000; buzz(30); this.say("Wrong. " + RUSH_PENALTY + " seconds off."); }
-      lastI = res.finalIndex;
-      draw(!res.correct);
-      if (g.over) this.xWait = setTimeout(() => { if (!over && this.xRun === run) { next(); draw(); } }, 380);
-    };
-    const tick = () => {
-      if (over || this.xRun !== run) return;
-      if (remaining() <= 0) { finish(); return; }
-      const r = remaining(), pill = this.screen.querySelector(".ru-x-time"), bar = this.screen.querySelector(".ru-x-clock");
-      if (pill) { pill.textContent = Math.ceil(r / 1000) + " s"; pill.dataset.low = String(r < 10000); }
-      if (bar) { bar.dataset.low = String(r < 10000); bar.firstChild.style.width = (100 * r / (RUSH_TIME * 1000)).toFixed(1) + "%"; }
-    };
-    const finish = () => {
-      over = true;
-      this.stopX();
-      if (right > best0) this.st.set("rush:best:" + lvl + ":" + scope, right);
-      this.note("end", "rush", scope, right);
-      const words = beatLine(right, given) || (right > best0 && best0 ? "A new best, beating " + best0 + "." : "Your best: " + Math.max(best0, right) + ".");
-      const where = deck0 ? deck0.name : "Quick play";
-      const text = this.o.title + " · Rush · " + where + "\n" + right + " placed right in " + RUSH_TIME + " seconds\n" + tickRow(marks.slice(0, 30));
-      const link = this.linkWith({ rush: seed, s: right, cat: scope, lvl: lvl });
-      this.xScreen("rush-end", [
-        this.xBar("Rush"),
-        h("div", { class: "ru-x-grow" }),
-        h("div", { class: "ru-x-center" }, h("div", { class: "ru-x-big", text: String(right) }),
-          h("p", { class: "ru-sub", text: "placed right in " + RUSH_TIME + " seconds. " + words })),
-        squares(marks.slice(0, 40)),
-        h("div", { class: "ru-x-grow" }),
-        h("div", { class: "ru-x-buttons" },
-          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send", text: given !== null ? "Challenge back" : "Send to a friend",
-            onclick: (e) => this.shareText(text + "\nSame tiles for you. Can you beat me?", link, e.currentTarget, "rush") }),
-          h("button", { class: "ru-btn", type: "button", "data-act": "again", text: "Play again", onclick: () => this.rush({ deck: deck0, level: lvl }) }),
-          h("button", { class: "ru-btn", type: "button", "data-act": "home", text: "Back", onclick: () => this.goBack() }))
-      ]);
-      this.say(right + " placed right in " + RUSH_TIME + " seconds. " + words);
-    };
+    const seed = o.seed || newSeed(), scope = deck0 ? deck0.id : "all", rand = E.rng(seed);
     this.stopX();
-    this.xRun = run;
-    next();
-    draw();
+    this.rushRun = {
+      seed: seed, rand: rand, deck0: deck0, order: deck0 ? null : shuffle(this.decks, rand), k: 0, lvl: lvl, scope: scope,
+      given: o.beat === undefined ? null : o.beat, right: 0, tiles: 0, marks: [], left: RUSH_TIME * 1000, started: 0,
+      used: [], round: 0, over: false, ended: false, best0: this.st.get("rush:best:" + lvl + ":" + scope, 0)
+    };
+    this.rushRound();
   };
-
-  /* A short path, highest at the top, that you tap: a + between every two tiles. No
-   * dragging and no rolling numbers: the answer shows at once, so it stays quick. */
-  App.prototype.xPath = function (deck, g, onPick, lastIndex) {
-    const line = g.line, n = line.length, kids = [h("span", { class: "ru-x-sign", text: deck.top || "Highest" })];
-    const fmt = (c) => E.format(c.value, deck.format);
-    const slot = (j) => h("button", { class: "ru-x-slot", type: "button", "data-gap": String(j),
-      "aria-label": j === n ? "Above " + line[n - 1].card.label : j === 0 ? "Below " + line[0].card.label : "Between " + line[j - 1].card.label + " and " + line[j].card.label,
-      onclick: () => onPick(j) }, h("span", { text: "+" }));
-    for (let i = n; i >= 0; i--) {
-      if (!g.over) kids.push(slot(i));
-      if (i > 0) {
-        const e = line[i - 1];
-        kids.push(h("div", { class: "ru-x-tile" + (e.correct === false ? " wrong" : "") + (i - 1 === lastIndex ? " new" + (e.correct ? " right" : "") : "") },
-          h("span", { class: "l", text: e.card.label }), h("span", { class: "n", text: fmt(e.card) })));
-      }
+  App.prototype.rushRound = function () {
+    const r = this.rushRun;
+    if (!r || r.ended) return;
+    if (r.over) { this.rushEnd(); return; }
+    r.round++;
+    const deck = r.deck0 || r.order[r.k++ % r.order.length];
+    this.start(deck, false, { mode: "rush", level: r.lvl, length: RUSH_PER, rand: r.rand, avoid: r.deck0 ? r.used.slice() : [], quiet: true });
+  };
+  App.prototype.gameExtras = function (info) {
+    if (this.mode !== "rush" || !this.rushRun) return;
+    const left = this.rushLeft();
+    this.rushEl = h("div", { class: "ru-rushbar", role: "timer", "aria-label": "Time left", "data-low": String(left < 10000) },
+      h("i", { style: "width:" + (100 * left / (RUSH_TIME * 1000)).toFixed(2) + "%" }), h("span", { class: "t", text: (Math.floor(left / 100) / 10).toFixed(1) }));
+    info.append(this.rushEl);
+  };
+  App.prototype.rushLeft = function () {
+    const r = this.rushRun;
+    return r.started ? Math.max(0, r.left - (performance.now() - r.started)) : r.left;
+  };
+  App.prototype.rushDraw = function () {
+    const r = this.rushRun, el = this.rushEl;
+    if (!r || !el || !el.isConnected) return;
+    const ms = this.rushLeft(), sec = Math.ceil(ms / 1000);
+    // By name: a "−3 s" chip can be the bar's last child for a moment.
+    el.querySelector("i").style.width = (100 * ms / (RUSH_TIME * 1000)).toFixed(2) + "%";
+    el.querySelector(".t").textContent = (Math.floor(ms / 100) / 10).toFixed(1);
+    el.dataset.low = String(ms < 10000);
+    // The last five seconds tick (the sound only when the player has sound on).
+    if (r.started && ms > 0 && sec <= 5 && sec !== r.lastTick) { r.lastTick = sec; this.tone(1500, 35, 0.04, "square"); buzz(8); }
+  };
+  App.prototype.onLift = function () {
+    const r = this.mode === "rush" && this.rushRun;
+    if (!r || r.started) return;
+    r.started = performance.now();
+    this.note("play", "rush", r.scope);
+    clearInterval(this.xTimer);
+    this.xTimer = setInterval(() => this.rushTick(), 50);
+  };
+  App.prototype.rushTick = function () {
+    const r = this.rushRun;
+    if (!r || r.ended || this.mode !== "rush") { clearInterval(this.xTimer); this.xTimer = 0; return; }
+    this.rushDraw();
+    if (this.rushLeft() <= 0 && !r.over) {
+      r.over = true;
+      if (this.phase === "idle" && this.el.dataset.state === "ready") this.rushEnd();
     }
-    kids.push(h("span", { class: "ru-x-sign", text: deck.bottom || "Lowest" }));
-    return h("div", { class: "ru-x-path", role: "group", "aria-label": deck.name + ", " + (deck.top || "highest") + " at the top" }, kids);
   };
-  App.prototype.xHand = function (card) {
-    return h("div", { class: "ru-x-hand", "aria-live": "polite" },
-      h("div", null, h("b", { text: card.label }), card.detail ? h("small", { text: card.detail }) : null), h("span", { class: "q", text: "?" }));
+  App.prototype.onPlaced = function (res) {
+    const r = this.mode === "rush" && this.rushRun;
+    if (!r) return;
+    r.tiles++;
+    r.marks.push(res.correct);
+    r.used.push(res.card.id);
+    if (res.correct) r.right++;
+    else {
+      r.left -= RUSH_PENALTY * 1000;
+      if (this.rushEl) {
+        const m = h("span", { class: "ru-minus", text: "−" + RUSH_PENALTY + " s", "aria-hidden": "true" });
+        this.rushEl.append(m);
+        setTimeout(() => m.remove(), 900);
+      }
+      this.rushDraw();
+    }
+  };
+  App.prototype.interrupt = function () {
+    const r = this.mode === "rush" && this.rushRun;
+    if (r && r.over) { this.rushEnd(); return true; }
+    return false;
+  };
+  App.prototype.rushEnd = function () {
+    const r = this.rushRun;
+    if (!r || r.ended) return;
+    r.ended = true;
+    clearInterval(this.xTimer); this.xTimer = 0;
+    if (this.rushEl) { this.rushEl.querySelector("i").style.width = "0%"; this.rushEl.querySelector(".t").textContent = "0.0"; }
+    this.el.dataset.state = "over";
+    this.phase = "busy";
+    if (this.tray) this.tray.replaceChildren();
+    this.dismissFact();
+    const newBest = r.right > r.best0;
+    if (newBest) this.st.set("rush:best:" + r.lvl + ":" + r.scope, r.right);
+    this.note("end", "rush", r.scope, r.right);
+    if (this.gameDone) this.gameDone("rush");
+    const words = beatLine(r.right, r.given) || (newBest && r.best0 ? "A new best, beating " + r.best0 + "." : "Your best: " + Math.max(r.best0, r.right) + ".");
+    const where = r.deck0 ? r.deck0.name : "Quick play";
+    const text = this.o.title + " · Rush · " + where + "\n" + r.right + " right in " + RUSH_TIME + " seconds\n" + tickRow(r.marks.slice(0, 30));
+    const link = this.linkWith({ rush: r.seed, s: r.right, cat: r.scope, lvl: r.lvl });
+    const art = newBest || (r.given !== null && r.right > r.given) ? "trophy" : r.right >= 5 ? "medal" : "flag";
+    this.endPanel({ title: r.right + " right", sub: "In " + RUSH_TIME + " seconds. " + words, marks: r.marks, art: art,
+      again: () => this.rush({ deck: r.deck0, level: r.lvl }),
+      share: [r.given !== null ? "Challenge back" : "Challenge", (e) => this.shareText(text + "\nSame tiles for you. Can you beat me?", link, e.currentTarget, "rush")], mode: "rush" });
+    this.say(r.right + " right in " + RUSH_TIME + " seconds. " + words);
   };
 
   // ---- This or that -----------------------------------------------------------------------
@@ -3007,12 +3334,14 @@
       const card = (c, other) => h("button", { class: "ru-x-pick", type: "button", "data-card": c.id, onclick: (e) => choose(c, other, e.currentTarget) },
         h("b", { text: c.label }), c.detail ? h("small", { text: c.detail }) : null, h("span", { class: "val", "data-v": fmt(c) }));
       const A = card(a, b), B = card(b, a);
-      this.xScreen("tot", [
-        this.xBar("This or that", h("span", { class: "ru-chip ru-x-streak", text: streak + " in a row" })),
-        given !== null && !streak ? h("div", { class: "ru-x-banner", text: "A friend got " + given + " in a row. Same pairs for you." }) : null,
-        h("div", { class: "ru-x-q" }, h("span", { class: "ru-chip", text: deck.name }), h("h1", { text: (deck.top || "Higher") + "?" })),
+      // Classic's own header (his rule: similar games look the same); the two cards are the difference.
+      const box = this.xScreen("tot", [
+        this.xHead(deck0 ? deck0.name : deck.name, lvl, h("div", { class: "ru-streak" }, h("b", { text: String(streak) }), " in a row")),
+        given !== null && !streak ? h("div", { class: "ru-x-banner", text: "Your friend got " + given + " in a row" }) : null,
+        h("div", { class: "ru-x-q" }, deck0 ? null : h("span", { class: "ru-chip", text: deck.name }), h("h1", { text: (deck.top || "Higher") + "?" })),
         h("div", { class: "ru-x-pair" }, A, h("span", { class: "ru-x-or", text: "or" }), B)
       ], drawn);
+      box.dataset.r = this.regionOf(deck);
       drawn = true;
       this.xRun = run;
       function choose(c, other, el) { pickOne(c, other, el, A, B); }
@@ -3031,30 +3360,283 @@
       this.say(ok ? "Right." : "Wrong. " + other.label + " is higher.");
       this.xWait = setTimeout(() => { busy = false; if (this.xRun !== run) return; if (ok) { streak++; show(); } else end(); }, ok ? 650 : 1200);
     };
+    // Classic's own end panel over the last pair.
     const end = () => {
       this.stopX();
-      if (streak > best0) this.st.set("tot:best:" + lvl + ":" + scope, streak);
+      const newBest = streak > best0;
+      if (newBest) this.st.set("tot:best:" + lvl + ":" + scope, streak);
       this.note("end", "tot", scope, streak);
-      const words = beatLine(streak, given) || (streak > best0 && best0 ? "A new best, beating " + best0 + "." : "Your best: " + Math.max(best0, streak) + ".");
+      if (this.gameDone) this.gameDone("tot");
+      const words = beatLine(streak, given) || (newBest && best0 ? "A new best, beating " + best0 + "." : "Your best: " + Math.max(best0, streak) + ".");
       const where = deck0 ? deck0.name : "Quick play";
       const text = this.o.title + " · This or that · " + where + "\n" + streak + " in a row";
       const link = this.linkWith({ tot: seed, s: streak, cat: scope, lvl: lvl });
-      this.xScreen("tot-end", [
-        this.xBar("This or that"),
-        h("div", { class: "ru-x-grow" }),
-        h("div", { class: "ru-x-center" }, h("div", { class: "ru-x-big", text: String(streak) }), h("p", { class: "ru-sub", text: "in a row. " + words })),
-        h("div", { class: "ru-x-grow" }),
-        h("div", { class: "ru-x-buttons" },
-          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send", text: given !== null ? "Challenge back" : "Send to a friend",
-            onclick: (e) => this.shareText(text + "\nSame pairs for you. Can you beat me?", link, e.currentTarget, "tot") }),
-          h("button", { class: "ru-btn", type: "button", "data-act": "again", text: "Play again", onclick: () => this.tot({ deck: deck0, level: lvl }) }),
-          h("button", { class: "ru-btn", type: "button", "data-act": "home", text: "Back", onclick: () => this.goBack() }))
-      ]);
+      this.el.dataset.state = "tot-end";
+      this.endPanel({ title: streak + " in a row", sub: words, marks: marks, art: newBest || (given !== null && streak > given) ? "trophy" : streak >= 5 ? "medal" : "flag",
+        again: () => this.tot({ deck: deck0, level: lvl }),
+        share: [given !== null ? "Challenge back" : "Challenge", (e) => this.shareText(text + "\nSame pairs for you. Can you beat me?", link, e.currentTarget, "tot")], mode: "tot" });
       this.say(streak + " in a row. " + words);
     };
     this.stopX();
     this.xRun = run;
     show();
+  };
+
+  // ---- the streak: days you played (his picks, 8 Nov 2026) ----------------------------------
+
+  /* Any finished game keeps it (one a day is enough). A freeze arrives every 7 days, up to 2
+   * waiting, and covers a missed day by itself. Days are the player's own calendar days.
+   * "Streak" is days and the fire; tiles right one after another are "in a row". */
+  const MILESTONES = [7, 30, 50, 100, 200, 365, 500, 1000], FREEZE_EVERY = 7, FREEZE_MAX = 2;
+  const pad2 = (n) => (n < 10 ? "0" : "") + n;
+  const localDay = (d) => { d = d || new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); };
+  const dayNo = (x) => Math.round(Date.UTC(+x.slice(0, 4), +x.slice(5, 7) - 1, +x.slice(8, 10)) / 86400000);
+  const dayOf = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
+
+  App.prototype.streak = function () {
+    let s = this.st.get("streak", null), changed = false;
+    if (!s || typeof s !== "object" || typeof s.n !== "number") {
+      // The first time: the daily puzzle's days in a row carry over.
+      s = { n: 0, last: null, best: 0, freezes: 0, played: [], frozen: [] };
+      const dd = this.st.get("dailyDays", null);
+      if (dd && dd.last && dd.n && dayNo(localDay()) - dayNo(dd.last) <= 1) { s.n = dd.n; s.last = dd.last; s.played = [dd.last]; }
+      if (dd) { s.best = Math.max(dd.best || 0, dd.n || 0); changed = true; } // nothing to keep yet otherwise
+    }
+    // Days missed since the last game: freezes cover them, or the streak ends.
+    const today = dayNo(localDay());
+    if (s.n > 0 && s.last && dayNo(s.last) < today - 1) {
+      const missed = today - 1 - dayNo(s.last);
+      if ((s.freezes || 0) >= missed) {
+        for (let k = 1; k <= missed; k++) s.frozen = (s.frozen || []).concat([dayOf(dayNo(s.last) + k)]);
+        s.freezes -= missed;
+        s.last = dayOf(today - 1);
+        s.notice = { kind: "frozen", days: missed, n: s.n };
+      } else {
+        s.notice = { kind: "lost", n: s.n };
+        s.n = 0;
+      }
+      s.frozen = (s.frozen || []).slice(-200);
+      changed = true;
+    }
+    if (changed) this.st.set("streak", s);
+    return s;
+  };
+  App.prototype.playedToday = function () { return this.streak().last === localDay(); };
+
+  // A game finished: the day's first one keeps the streak, and gets its moment.
+  App.prototype.gameDone = function () {
+    const s = this.streak(), today = localDay();
+    if (s.last === today) return null;
+    const from = s.n;
+    s.n += 1;
+    s.last = today;
+    s.best = Math.max(s.best || 0, s.n);
+    s.played = (s.played || []).concat([today]).slice(-400);
+    let freeze = false;
+    if (s.n % FREEZE_EVERY === 0 && (s.freezes || 0) < FREEZE_MAX) { s.freezes = (s.freezes || 0) + 1; freeze = true; }
+    this.st.set("streak", s);
+    if (this.cloud && this.st.get("reminder", false)) this.cloud.rpc("reminder_played", { dev: this.dev(), day: today });
+    const m = { from: from, to: s.n, freeze: freeze, milestone: MILESTONES.indexOf(s.n) >= 0 || (s.n > 1000 && s.n % 365 === 0) };
+    this.note("streak", null, m.milestone ? "milestone" : null, s.n);
+    clearTimeout(this.momentWait);
+    this.momentWait = setTimeout(() => this.streakMoment(m), this.reduce ? 200 : 700);
+    return m;
+  };
+
+  // The number, digit by digit, like an odometer: changed digits roll up.
+  function odometer(from, to) {
+    const a = String(to), b = String(from).padStart(a.length, " ");
+    return h("span", { class: "ru-odo", "aria-label": String(to) }, a.split("").map((d, i) => {
+      const old = b[i];
+      if (old === d) return h("span", { class: "dg" }, h("span", { class: "now", text: d }));
+      return h("span", { class: "dg roll" }, h("span", { class: "was", text: old === " " ? "" : old }), h("span", { class: "now", text: d }));
+    }));
+  }
+  // The last seven days, today at the right: played, frozen, or not.
+  App.prototype.weekRow = function (fresh) {
+    const s = this.streak(), today = dayNo(localDay()), played = new Set(s.played || []), frozen = new Set(s.frozen || []);
+    const names = ["S", "M", "T", "W", "T", "F", "S"];
+    return h("div", { class: "ru-week", role: "img", "aria-label": "The last seven days" }, [6, 5, 4, 3, 2, 1, 0].map((back) => {
+      const day = dayOf(today - back), kind = played.has(day) ? "played" : frozen.has(day) ? "frozen" : "none";
+      return h("span", { class: "d", "data-kind": kind, "data-today": String(back === 0), "data-fresh": String(fresh && back === 0) },
+        h("i", { "aria-hidden": "true" }), h("small", { text: names[new Date(Date.UTC(1970, 0, 1 + today - back)).getUTCDay()] }));
+    }));
+  };
+
+  App.prototype.streakMoment = function (m) {
+    if (this.el.querySelector(".ru-moment")) return;
+    const big = m.milestone;
+    const flame = T.Flame.create({ size: big ? 190 : 170, state: "lit" });
+    const num = odometer(m.from, m.to);
+    const close = () => { layer.classList.add("out"); setTimeout(() => { flame.destroy(); layer.remove(); }, this.reduce ? 0 : 220); const b = this.el.querySelector(".ru-panel .ru-btn-primary"); if (b && !this.pointer) b.focus({ preventScroll: true }); };
+    const share = big ? h("button", { class: "ru-btn", type: "button", "data-act": "share-streak", text: "Share", onclick: (e) => { e.stopPropagation(); this.shareStreak(m.to, e.currentTarget); } }) : null;
+    const go = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "moment-continue", text: "Continue", onclick: (e) => { e.stopPropagation(); close(); } });
+    const layer = h("div", { class: "ru-moment" + (big ? " big" : ""), role: "dialog", "aria-modal": "true", "aria-label": m.to + " day streak", onclick: () => close() },
+      h("div", { class: "ru-moment-in" },
+        h("div", { class: "fl" }, flame.el),
+        h("div", { class: "n" }, num),
+        h("p", { class: "w", text: big ? m.to + " day streak!" : "day streak" }),
+        this.weekRow(true),
+        m.freeze ? h("p", { class: "fz" }, h("span", { class: "ice", "aria-hidden": "true" }), "You earned a streak freeze") : null,
+        h("div", { class: "b" }, go, share)));
+    this.el.append(layer);
+    this.say((big ? "Milestone! " : "") + m.to + " day streak." + (m.freeze ? " You earned a streak freeze." : ""));
+    if (!this.reduce) {
+      (big ? flame.milestone() : flame.extend());
+      setTimeout(() => num.classList.add("go"), big ? 520 : 300);
+      setTimeout(() => layer.querySelector(".ru-week").classList.add("go"), big ? 900 : 700);
+    } else { num.classList.add("go"); layer.querySelector(".ru-week").classList.add("go"); }
+    if (!this.pointer) go.focus({ preventScroll: true });
+  };
+
+  // A milestone's share card: the fire and the number.
+  App.prototype.shareStreak = async function (n, btn) {
+    const text = n + " day streak on " + this.o.title + ".";
+    const link = this.shareLink();
+    try {
+      if (navigator.share && navigator.canShare) {
+        if (document.fonts && document.fonts.load) await document.fonts.load("800 120px Rubik");
+        const c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+        const x = c.getContext("2d");
+        const g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, "#FFF4E6"); g.addColorStop(1, "#FFD9A8");
+        x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+        x.save(); x.translate(290, 160); x.scale(2.5, 2.5);
+        const grad = x.createLinearGradient(0, 0, 0, 240); grad.addColorStop(0, "#FF4D2E"); grad.addColorStop(1, "#FF8A1F");
+        [["tl", grad], ["tr", grad], ["tt", grad], ["outer", grad], ["mid", "#FFA21F"], ["inner", "#FFD23F"], ["core", "#FFF4B8"]].forEach(([k, f]) => { x.fillStyle = f; x.fill(new Path2D(FLAME_SHAPES[k])); });
+        x.restore();
+        x.fillStyle = "#17122B"; x.textAlign = "center";
+        x.font = "800 190px Rubik, system-ui, sans-serif"; x.fillText(String(n), 540, 1000);
+        x.font = "800 64px Rubik, system-ui, sans-serif"; x.fillText("day streak", 540, 1090);
+        x.fillStyle = "#5C5677"; x.font = "700 40px Rubik, system-ui, sans-serif"; x.fillText(this.o.title, 540, 1270);
+        const blob = await new Promise((res) => c.toBlob(res, "image/png"));
+        const file = blob && new File([blob], "streak.png", { type: "image/png" });
+        if (file && navigator.canShare({ files: [file] })) { this.note("share", null, "streak"); await navigator.share({ files: [file], text: text + (link ? "\n" + link : "") }); return; }
+      }
+    } catch (e) { if (e && e.name === "AbortError") return; }
+    this.shareText(text, link, btn, "streak");
+  };
+  const FLAME_SHAPES = {
+    outer: "M100 222C54 222 34 192 36 160C38 130 56 112 66 90C70 106 78 114 86 118C82 94 90 66 108 42C112 66 128 82 140 100C152 116 166 134 164 166C162 198 142 222 100 222Z",
+    mid: "M100 216C66 216 52 194 54 170C56 148 70 136 76 120C80 132 86 138 92 140C90 122 96 100 110 82C114 100 126 112 134 126C142 138 150 152 148 174C146 198 130 216 100 216Z",
+    inner: "M100 211C76 211 66 196 68 178C70 162 80 154 85 142C89 152 94 156 99 157C99 143 104 128 113 116C118 132 127 142 131 154C135 165 137 176 135 188C133 202 121 211 100 211Z",
+    core: "M100 206C86 206 80 197 81 186C82 177 88 171 91 164C94 170 97 172 100 172C101 164 104 156 109 150C112 160 117 166 119 173C121 180 121 187 119 194C117 201 110 206 100 206Z",
+    tl: "M60 124C47 105 47 84 56 64C60 84 70 97 86 106Z", tr: "M144 118C157 101 161 80 154 58C148 78 136 91 120 99Z", tt: "M97 80C90 56 95 30 112 8C112 31 121 50 131 72Z"
+  };
+
+  // The home's pill: the fire and your days. Grey and dozing until today's first game.
+  App.prototype.flameState = function () {
+    const s = this.streak();
+    if (s.notice && s.notice.kind === "frozen") return "frozen";
+    if (s.last === localDay()) return "lit";
+    if (s.n === 0) return "dozing";
+    return new Date().getHours() >= 18 ? "risk" : "dozing";
+  };
+  App.prototype.streakPill = function () {
+    const s = this.streak(), state = this.flameState();
+    const f = T.Flame.icon(state, 22);
+    return h("button", { class: "ru-chip ru-toppill ru-streakpill", type: "button", "data-act": "streak", "data-state": state,
+      "aria-label": s.n + " day streak" + (state === "lit" ? "" : ", not played today"), onclick: () => { this.you(); const c = this.el.querySelector(".ru-streakcard"); if (c) c.scrollIntoView({ block: "start" }); } },
+      f.el, h("b", { text: String(s.n) }));
+  };
+
+  // On coming back after missed days: a freeze saved it, or it ended. Shown once.
+  App.prototype.afterHome = function () {
+    const s = this.streak(), n = s.notice;
+    if (!n || this.el.querySelector(".ru-moment")) return;
+    delete s.notice;
+    this.st.set("streak", s);
+    const frozen = n.kind === "frozen";
+    const flame = T.Flame.create({ size: 160, state: frozen ? "lit" : "lit" });
+    const close = () => { layer.classList.add("out"); setTimeout(() => { flame.destroy(); layer.remove(); if (this.el.dataset.state === "home") this.home(); }, this.reduce ? 0 : 220); };
+    const layer = h("div", { class: "ru-moment " + (frozen ? "frozen" : "lost"), role: "dialog", "aria-modal": "true", onclick: () => close() },
+      h("div", { class: "ru-moment-in" },
+        h("div", { class: "fl" }, flame.el),
+        h("p", { class: "w", text: frozen ? "Your streak is safe" : "Your streak ended" }),
+        h("p", { class: "sub", text: frozen ? "A freeze covered " + plural(n.days, "missed day", "missed days") + ". " + plural(n.n, "day", "days") + " and counting."
+          : "It was " + plural(n.n, "day", "days") + ". One game starts a new one." }),
+        frozen ? this.weekRow(false) : null,
+        h("div", { class: "b" }, h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "moment-continue", text: frozen ? "Continue" : "Play", onclick: (e) => { e.stopPropagation(); close(); } }))));
+    this.el.append(layer);
+    this.say(frozen ? "A streak freeze saved your streak." : "Your streak ended.");
+    setTimeout(() => (frozen ? flame.freeze() : flame.breakDown()), this.reduce ? 0 : 450);
+  };
+
+  // You: the streak, the freezes waiting, and a calendar of the month.
+  App.prototype.streakCard = function () {
+    const s = this.streak(), state = this.flameState();
+    const f = T.Flame.icon(state === "risk" ? "dozing" : state, 44);
+    const card = h("section", { class: "ru-card ru-streakcard", "aria-label": "Your streak" },
+      h("div", { class: "top" }, f.el, h("div", null, h("b", { class: "big", text: String(s.n) }), h("span", { text: s.n === 1 ? "day streak" : "day streak" })),
+        h("div", { class: "fr", "aria-label": plural(s.freezes || 0, "freeze", "freezes") + " waiting" },
+          [0, 1].map((i) => h("span", { class: "ice", "data-on": String(i < (s.freezes || 0)), "aria-hidden": "true" })), h("small", { text: (s.freezes || 0) + " of " + FREEZE_MAX + " freezes" }))),
+      h("p", { class: "ru-small", text: (state === "lit" ? "Played today. " : "Play any game today to keep it. ") + "Longest: " + plural(Math.max(s.best || 0, s.n), "day", "days") + ". A freeze comes every " + FREEZE_EVERY + " days." }),
+      this.calendar(this.calMonth || localDay().slice(0, 7)),
+      this.reminderRow(() => { const c = this.el.querySelector(".ru-streakcard"); if (c) c.replaceWith(this.streakCard()); }));
+    return card;
+  };
+  App.prototype.calendar = function (ym) {
+    const s = this.streak(), played = new Set(s.played || []), frozen = new Set(s.frozen || []), today = localDay();
+    const y = +ym.slice(0, 4), mo = +ym.slice(5, 7), first = new Date(y, mo - 1, 1), days = new Date(y, mo, 0).getDate();
+    const lead = (first.getDay() + 6) % 7;
+    const shift = (k) => { const d = new Date(y, mo - 1 + k, 1); this.calMonth = d.getFullYear() + "-" + pad2(d.getMonth() + 1); const old = this.el.querySelector(".ru-cal2"); if (old) old.replaceWith(this.calendar(this.calMonth)); };
+    const cells = [];
+    for (let i = 0; i < lead; i++) cells.push(h("span", { class: "c pad" }));
+    for (let d = 1; d <= days; d++) {
+      const day = ym + "-" + pad2(d), kind = played.has(day) ? "played" : frozen.has(day) ? "frozen" : "none";
+      cells.push(h("span", { class: "c", "data-kind": kind, "data-today": String(day === today), "aria-label": d + (kind === "played" ? ", played" : kind === "frozen" ? ", saved by a freeze" : "") }, String(d)));
+    }
+    const name = first.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    return h("div", { class: "ru-cal2" },
+      h("div", { class: "hd" }, h("button", { class: "ru-plain", type: "button", "aria-label": "Previous month", onclick: () => shift(-1) }, icon(PATH.back, 18, "currentColor", 2.4)),
+        h("b", { text: name }), h("button", { class: "ru-plain", type: "button", "aria-label": "Next month", onclick: () => shift(1) }, icon(PATH.next, 18, "currentColor", 2.4))),
+      h("div", { class: "wk", "aria-hidden": "true" }, ["M", "T", "W", "T", "F", "S", "S"].map((x) => h("span", { text: x }))),
+      h("div", { class: "gr" }, cells));
+  };
+
+  // ---- the evening reminder (his pick, 8 Nov 2026) ----------------------------------------
+
+  /* Around 8 pm, if you haven't played that day. The browser's own notifications through the
+   * offline script; the server holds only where to send an empty push, the time zone, and the
+   * days played. On an iPhone it works once the game is on the home screen. */
+  const canPush = () => "serviceWorker" in navigator && "PushManager" in root && "Notification" in root && root.isSecureContext;
+  const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const installed = () => (root.matchMedia && root.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  function keyBytes(k) { const t = atob(k.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((k.length + 3) % 4)); return Uint8Array.from(t, (ch) => ch.charCodeAt(0)); }
+  App.prototype.reminderRow = function (redraw) {
+    if (!this.cloud || !this.cloud.vapid) return null;
+    if (!canPush()) {
+      if (!isIOS() || installed()) return null;
+      return h("div", { class: "ru-row", "data-act": "reminder-info" }, h("span", { class: "tx" }, h("b", { text: "Evening reminder" }), h("small", { text: "Add Triviw to your home screen, then turn it on here." })));
+    }
+    const on = !!this.st.get("reminder", false) && Notification.permission === "granted";
+    return h("button", { class: "ru-row ru-switch", type: "button", role: "switch", "aria-checked": String(on), "data-act": "reminder",
+      onclick: async (e) => { const b = e.currentTarget; b.disabled = true; if (on) await this.reminderOff(); else await this.reminderOn(); b.disabled = false; redraw(); } },
+      h("span", { class: "tx" }, h("b", { text: "Evening reminder" }), h("small", { text: "Around 8 pm, if you haven't played that day" })), h("span", { class: "knob", "aria-hidden": "true" }));
+  };
+  App.prototype.reminderSave = async function (ask) {
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub && !ask) return false;
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(this.cloud.vapid) });
+    const j = sub.toJSON();
+    const r = await this.cloud.rpc("save_reminder", { dev: this.dev(), endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, tz_min: new Date().getTimezoneOffset(), hour: 20 });
+    if (r.ok && this.playedToday()) this.cloud.rpc("reminder_played", { dev: this.dev(), day: localDay() });
+    return r.ok;
+  };
+  App.prototype.reminderOn = async function () {
+    try {
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") { this.say("Notifications are off for Triviw. Turn them on in your phone's settings."); return false; }
+      const ok = await this.reminderSave(true);
+      if (ok) { this.st.set("reminder", true); this.say("Evening reminder on."); }
+      return ok;
+    } catch (e) { return false; }
+  };
+  App.prototype.reminderOff = async function () {
+    try { const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (e) { /* already gone */ }
+    if (this.cloud) this.cloud.rpc("stop_reminder", { dev: this.dev() });
+    this.st.set("reminder", false);
+    this.say("Evening reminder off.");
   };
 
   // ---- Friends ----------------------------------------------------------------------------
@@ -3066,7 +3648,6 @@
     const mine = this.myDebates();
     this.page("friends", "friends", [
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: "Friends" })),
-      h("p", { class: "ru-sub", text: "Games to play with people you know." }),
       h("div", { class: "ru-fcards" },
         card("settle", "c-settle", "Settle it", "Everyone ranks the same list. See the group's order and the odd one out.", () => this.settle()),
         card("knowme", "c-knowme", "Know me", "Put things in your own order. Friends guess it.", () => this.knowMe())),
@@ -3121,7 +3702,7 @@
     this.page("knowme", "friends", [
       pageHead("Know me", back(this)),
       h("h2", { class: "ru-x-h", text: "How well do your friends know you?" }),
-      h("p", { class: "ru-sub", text: "Put these in your order, favourite first. Then send it: your friends guess your order." }),
+      h("p", { class: "ru-sub", text: "Put these in your order, favourite first." }),
       h("div", { class: "ru-filters ru-lists", role: "group", "aria-label": "Lists" }, LISTS.map((l) => h("button", { type: "button", "aria-pressed": String(l.id === list.id), text: l.name, "data-list": l.id, onclick: () => this.knowMe(l.id) }))),
       name,
       ranker(list.items, (order) => { if (order) { this.st.set("fname", name.value.trim().slice(0, 20) || this.myName()); this.knowMeReady(list, order, name.value.trim().slice(0, 20)); } }, null, false),
@@ -3147,13 +3728,13 @@
       pageHead("Know me", back(this)),
       h("div", { class: "ru-x-banner", text: "How well do you know " + who + "?" }),
       h("h2", { class: "ru-x-h", text: "Put " + (name ? name + "'s" : "their") + " " + list.what + " in order, favourite first." }),
-      h("p", { class: "ru-sub", text: "Tap them in order. Tap a number to take it back." }),
       ranker(list.items, (order) => { if (order) this.knowMeReveal(list, truth, order, name); }, null, false)
     ]);
   };
   App.prototype.knowMeReveal = function (list, truth, order, name) {
     const right = order.filter((x, k) => x === truth[k]).length, who = name || "your friend";
     this.note("end", "knowme", list.id, right);
+    this.gameDone("knowme");
     const text = "I got " + right + " of " + truth.length + " on " + (name ? name + "'s" : "your") + " " + list.what + ".";
     this.page("knowme-reveal", "friends", [
       pageHead("Know me", back(this)),
@@ -3269,7 +3850,7 @@
       pageHead("Settle it", back(this)),
       note ? h("div", { class: "ru-x-banner", text: note }) : null,
       h("h2", { class: "ru-x-h", text: "Settle a debate" }),
-      h("p", { class: "ru-sub", text: "Everyone ranks the same list. See the group's order, and who's the odd one out." }),
+      h("p", { class: "ru-sub", text: "Everyone ranks the same list." }),
       h("button", { class: "ru-btn ru-btn-primary ru-write", type: "button", "data-act": "write", onclick: () => this.settleWrite() }, h("span", { class: "plus", "aria-hidden": "true", text: "+" }), "Write your own"),
       this.myDebates(),
       label("Or pick one"),
@@ -3344,7 +3925,6 @@
     this.page("settle-first", "friends", [
       pageHead("Settle it", () => (d.own ? this.settleWrite(d) : this.settle())),
       h("h2", { class: "ru-x-h", text: d.q }),
-      h("p", { class: "ru-sub", text: "Tap them in your order, number 1 first. Tap a number to take it back." }),
       ranker(d.items, (o) => { picked = o; err.textContent = ""; }, null, true),
       d.own ? null : h("button", { class: "ru-link", type: "button", "data-act": "change-list", text: "Change the list", onclick: () => this.settleWrite({ q: d.q, items: d.items.slice() }) }),
       label("Your name, so the group knows who's who"), name,
@@ -3361,6 +3941,7 @@
         this.st.set("debates", this.st.get("debates", []).filter((c) => c !== got.code).concat([got.code]).slice(-20));
         if (d.own) { this.st.set("used", d.items.concat(this.st.get("used", []).filter((x) => d.items.every((a) => a.toLowerCase() !== x.toLowerCase()))).slice(0, 16)); this.st.del("draft"); }
         this.note("play", "settle-make", d.own ? "own" : "ready", d.items.length);
+        this.gameDone("settle");
         this.settleResult(got.code, got);
       } })
     ]);
@@ -3376,7 +3957,6 @@
       pageHead(plural(d.count, "person", "people") + " ranked", again ? () => this.settleResult(code, d) : () => this.settle()),
       again ? null : h("div", { class: "ru-x-banner", text: d.n + " started this debate." + (d.count > 1 ? " " + d.count + " have ranked." : "") + " Rank it to see the group's order." }),
       h("h2", { class: "ru-x-h", text: d.q }),
-      h("p", { class: "ru-sub", text: "Tap them in your order, number 1 first. Tap a number to take it back." }),
       ranker(d.items, (o) => { picked = o; err.textContent = ""; }, mix, true),
       label("Your name, so the group knows who's who"), name,
       err,
@@ -3391,7 +3971,7 @@
         if (got && got.error === "taken") { err.textContent = "Someone called " + n + " has ranked already. Add a letter, like " + n + " S."; return; }
         if (got && got.error === "gone") { this.settle("That debate has closed. Debates last 30 days."); return; }
         if (!got || got.error) { err.textContent = OFFLINE; return; }
-        if (!again) this.note("play", "settle-rank", null, d.items.length);
+        if (!again) { this.note("play", "settle-rank", null, d.items.length); this.gameDone("settle"); }
         this.st.set("debates", this.st.get("debates", []).filter((c) => c !== code).concat([code]).slice(-20));
         this.settleResult(code, got);
       } })
@@ -3541,7 +4121,7 @@
     this.page("settle-table", "friends", [
       pageHead("Pass the phone", () => this.settleResult(code, d)),
       h("h2", { class: "ru-x-h", text: "Who's next?" }),
-      h("p", { class: "ru-sub", text: "Each person ranks on this phone. Nobody sees the result until you're all done." }),
+      h("p", { class: "ru-sub", text: "Each person ranks on this phone. The result shows when you're all done." }),
       h("div", { class: "ru-addrow" }, name, h("button", { class: "ru-btn", type: "button", "data-act": "start-turn", text: "Start", onclick: go })),
       err,
       done.length ? h("p", { class: "ru-small", text: "Ranked on this phone: " + names(done) + "." }) : null,
@@ -3556,7 +4136,6 @@
     this.page("settle-turn", "friends", [
       pageHead(player + "'s turn", () => this.settleTable(code, d, done)),
       h("h2", { class: "ru-x-h", text: d.q }),
-      h("p", { class: "ru-sub", text: "Tap them in your order, number 1 first. Tap a number to take it back." }),
       ranker(d.items, (o) => { picked = o; err.textContent = ""; }, mix, true),
       err,
       h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "done", text: "Done", onclick: async (e) => {
@@ -3633,6 +4212,7 @@
   function Cloud(cfg, st) {
     this.url = String(cfg.url).replace(/\/+$/, "");
     this.key = cfg.key;
+    this.vapid = cfg.vapid || "";
     this.st = st;
   }
   Cloud.prototype.session = function () { return this.st.get("session", null); };
@@ -3702,7 +4282,7 @@
   // ---- saved progress: what follows a signed-in player to another device ---------------------
 
   // Kept on each device only: the device's own choices, the unfinished game, the sign-in itself.
-  const DEVICE_ONLY = ["session", "dev", "theme", "sound", "motion", "level", "carry", "how", "draft", "savePrompted", "syncedAt"];
+  const DEVICE_ONLY = ["session", "dev", "theme", "sound", "motion", "level", "carry", "how", "draft", "savePrompted", "syncedAt", "reminder"];
   const synced = (k) => DEVICE_ONLY.indexOf(k) < 0;
   /* Two copies of someone's progress become one. Safe to repeat: numbers keep the higher,
    * lists the longer, records join key by key, a streak of days keeps the later day, and
@@ -3715,6 +4295,11 @@
       return Object.assign({}, later, { best: Math.max(a.best || 0, b.best || 0, a.n || 0, b.n || 0) });
     }
     if (key === "since") return String(a) <= String(b) ? a : b;
+    if (key === "streak" && typeof a === "object" && typeof b === "object") {
+      const later = String(a.last || "") >= String(b.last || "") ? a : b;
+      const join = (x, y) => Array.from(new Set((x || []).concat(y || []))).sort().slice(-400);
+      return Object.assign({}, later, { best: Math.max(a.best || 0, b.best || 0, a.n || 0, b.n || 0), played: join(a.played, b.played), frozen: join(a.frozen, b.frozen) });
+    }
     if (typeof a === "number" && typeof b === "number") return Math.max(a, b);
     if (Array.isArray(a) && Array.isArray(b)) return b.length > a.length ? b : a;
     if (typeof a === "object" && typeof b === "object" && !Array.isArray(a) && !Array.isArray(b)) {
@@ -3767,6 +4352,7 @@
     document.addEventListener("visibilitychange", () => { if (document.hidden && this.pushWait) this.pushProgress(); });
     if (this.cloud.session()) this.pullProgress().then((changed) => { if (changed && this.el.dataset.state === "home") this.home(); if (changed && this.el.dataset.state === "you") this.you(); });
     this.note("open", null, this.via);
+    if (this.st.get("reminder", false) && canPush() && Notification.permission === "granted") this.reminderSave(false).catch(() => {});
     if (this.after) { const go = this.after; this.after = null; setTimeout(go, 0); }
   };
 
@@ -3820,12 +4406,14 @@
   };
 
   App.prototype.accountRows = function (from) {
-    if (!this.cloud || !this.cloud.session()) return null;
+    const rem = this.reminderRow(() => this.settings(from));
+    const out = rem ? [label("Reminders"), h("div", { class: "ru-card ru-rows" }, rem)] : [];
+    if (!this.cloud || !this.cloud.session()) return out.length ? out : null;
     const row = (act, words, sub, fn, danger) => h("button", { class: "ru-row" + (danger ? " ru-row-danger" : ""), type: "button", "data-act": act, onclick: fn },
       h("span", { class: "tx" }, h("b", { text: words }), sub ? h("small", { text: sub }) : null), icon(PATH.next, 18, "currentColor", 2.4));
-    return [label("Account"), h("div", { class: "ru-card ru-rows" },
+    return out.concat([label("Account"), h("div", { class: "ru-card ru-rows" },
       row("signout", "Sign out", this.cloud.session().email || null, async () => { await this.cloud.signOut(); this.settings(from); this.say("Signed out."); }),
-      row("delete-account", "Delete my account", "Deletes what's saved on the server. This device keeps its progress.", () => this.confirmDeleteAccount(from), true))];
+      row("delete-account", "Delete my account", "Deletes what's saved on the server. This device keeps its progress.", () => this.confirmDeleteAccount(from), true))]);
   };
 
   App.prototype.confirmDeleteAccount = function (from) {

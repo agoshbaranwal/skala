@@ -1,6 +1,6 @@
 {
  "id": "films",
- "name": "Films",
+ "name": "Films by year",
  "group": "History and dates",
  "property": "Released",
  "top": "Newest",

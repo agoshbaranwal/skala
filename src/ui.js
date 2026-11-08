@@ -75,8 +75,6 @@
   const MIN_VALUE_PX = 13;
   // World Tour: how long it runs, and how many tiles at each stop.
   const TOUR_STOPS = 8, TOUR_TILES = 5;
-  // Every 5 in a row earns a star. They never run past this.
-  const MAX_STARS = 9;
   const VERSION = "1.0.0";
   // Small drawings for the pages around the game.
   const PATH = {
@@ -92,7 +90,6 @@
     grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
     friends: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14a6.5 6.5 0 0 1 3 6"
   };
-  const STAR = "M12 3l2.800 5.800 6.200.9-4.500 4.400 1 6.300-5.500-3-5.500 3 1-6.300L3 9.700l6.200-.9z";
   const LEVEL_NAMES = { easy: "Easy", normal: "Medium", hard: "Hard" };
   const LEVEL_TEXT = {
     easy: "Well-known things. Numbers far apart.",
@@ -325,6 +322,7 @@
   };
 
   App.prototype.daysInRow = function () {
+    if (this.streak) return this.streak().n;
     const d = this.st.get("dailyDays", { n: 0, last: null });
     if (!d.last) return 0;
     const gap = Math.round((Date.parse(E.utcDay() + "T00:00:00Z") - Date.parse(d.last + "T00:00:00Z")) / 86400000);
@@ -394,17 +392,18 @@
   App.prototype.home = function () {
     const s = this.statsNow();
     // One pill by the gear: days in a row, else medals. The rest is on You.
-    const pill = s.days >= 2 ? [s.days, "days in a row"] : s.medals ? [s.medals, s.medals === 1 ? "medal" : "medals"] : null;
+    const pill = this.streakPill ? null : s.medals ? [s.medals, s.medals === 1 ? "medal" : "medals"] : null;
     this.page("home", "play", [
       h("header", { class: "ru-top" },
         h("h1", { class: "ru-brand" }, h("span", { class: "ru-brand-mark" }, bars()), this.o.title),
         h("div", { class: "ru-top-end" },
-          pill ? h("span", { class: "ru-chip ru-toppill" }, h("b", { text: String(pill[0]) }), " " + pill[1]) : null,
+          this.streakPill ? this.streakPill() : pill ? h("span", { class: "ru-chip ru-toppill" }, h("b", { text: String(pill[0]) }), " " + pill[1]) : null,
           roundButton("settings", "Settings", PATH.gear, () => this.settings("home")))),
       this.o.daily ? this.todayHead() : null,
       this.carryCard(),
       h("div", { class: "ru-big4" }, this.o.daily ? this.todaySquare() : null, this.tourCard(), this.quickCard(), this.catsSquare())
     ]);
+    if (this.afterHome) this.afterHome();
   };
 
   // Which of the seven region colours a category wears, on its card and its board.
@@ -511,7 +510,7 @@
   App.prototype.catButton = function (dk, level, group) {
     const best = this.deckBest(level, dk.id), medal = MEDALS.find(([n]) => best >= n);
     return h("button", { class: "ru-cat", type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": (dk.name + " " + (dk.property || "")).toLowerCase(),
-      "aria-label": dk.name + (best ? ", best streak " + best + (medal ? ", " + medal[2].toLowerCase() + " medal" : "") : ""),
+      "aria-label": dk.name + (best ? ", best " + best + " in a row" + (medal ? ", " + medal[2].toLowerCase() + " medal" : "") : ""),
       "data-r": String(group.i % 7 + 1), onclick: () => (this.howToPlay ? this.howToPlay(dk) : this.start(dk, false)) },
       h("span", { class: "ru-cat-art", "aria-hidden": "true" }, icon(ICONS[dk.id] || ICONS.other, 58, "currentColor", 2)),
       h("span", { class: "ru-cat-name", text: dk.name }),
@@ -584,7 +583,7 @@
     s.tiles = (s.tiles || 0) + 1;
     if (res.correct) s.right = (s.right || 0) + 1;
     // A game counts once, at its first tile; a World Tour is one game, not eight.
-    if (g.placements.length === 1 && !(this.mode === "tour" && this.tour.at > 0)) s.games = (s.games || 0) + 1;
+    if (g.placements.length === 1 && !(this.mode === "tour" && this.tour.at > 0) && !(this.mode === "rush" && this.rushRun && this.rushRun.round > 1)) s.games = (s.games || 0) + 1;
     if (!s.since) s.since = E.utcDay();
     this.st.set("stats", s);
   };
@@ -597,7 +596,7 @@
     const dailies = this.st.keys("daily:").map((k) => this.st.get(k, null)).filter((r) => r && r.length);
     return {
       games: s.games || 0, tiles: s.tiles || 0, right: s.right || 0, since: s.since || null,
-      days: this.daysInRow(), longest: Math.max(dd.best || 0, dd.n || 0), medals: medals,
+      days: this.daysInRow(), longest: this.streak ? this.streak().best : Math.max(dd.best || 0, dd.n || 0), medals: medals,
       learned: Object.keys(this.st.get("got", {})).length, dailies: dailies.length,
       perfect: dailies.filter((r) => r.score === r.length).length
     };
@@ -619,11 +618,12 @@
         box(s.games, s.games === 1 ? "game played" : "games played"),
         box(s.tiles, s.tiles === 1 ? "tile placed" : "tiles placed"),
         box(s.tiles ? Math.round((100 * s.right) / s.tiles) + "%" : "–", "placed right"),
-        box(s.days, s.days === 1 ? "day in a row" : "days in a row", s.longest > s.days ? "Longest: " + s.longest : null)),
+        box(s.days, s.days === 1 ? "day streak" : "day streak", s.longest > s.days ? "Longest: " + s.longest : null)),
+      this.streakCard ? this.streakCard() : null,
       this.accountCard ? this.accountCard() : null,
       s.since ? h("p", { class: "ru-small", text: "Games and tiles counted since " + new Date(s.since + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) + "." }) : null,
       label("Best scores"),
-      h("div", { class: "ru-card" }, table(["", "Best streak", "World Tour"], levels.map((l) => [LEVEL_NAMES[l], String(this.bestFor(l)), String(this.tourBest(l))]))),
+      h("div", { class: "ru-card" }, table(["", "Best in a row", "World Tour"], levels.map((l) => [LEVEL_NAMES[l], String(this.bestFor(l)), String(this.tourBest(l))]))),
       label("Medals"),
       h("div", { class: "ru-card" },
         table(["", medal("gold", "Gold"), medal("silver", "Silver"), medal("bronze", "Bronze")], levels.map((l) => [LEVEL_NAMES[l], String(medalCount(l, "gold")), String(medalCount(l, "silver")), String(medalCount(l, "bronze"))])),
@@ -717,7 +717,7 @@
     const no = h("button", { class: "ru-btn", type: "button", "data-act": "reset-no", text: "Cancel" });
     const card = h("section", { class: "ru-stopcard", role: "alertdialog", "aria-modal": "true", "aria-labelledby": "ru-reset-title", "aria-describedby": "ru-reset-text" },
       h("h3", { id: "ru-reset-title", text: "Delete all your progress?" }),
-      h("p", { id: "ru-reset-text", text: "Your scores, medals, stats, daily results, stars, notebook and any game left midway, on this device. This can't be undone. Your settings stay." }),
+      h("p", { id: "ru-reset-text", text: "Your scores, medals, stats, daily results, notebook and any game left midway, on this device. This can't be undone. Your settings stay." }),
       h("div", { class: "ru-actions" }, yes, no));
     const close = this.overlay(card, null, false);
     no.addEventListener("click", () => close());
@@ -748,7 +748,7 @@
     }
     this.page("archive", null, [
       pageHead("Past puzzles", from === "you" ? () => this.you() : () => this.home()),
-      h("p", { class: "ru-sub", text: "Every day has its own puzzle, the same for everyone. Play any you missed. Only today's counts towards days in a row." }),
+      h("p", { class: "ru-sub", text: "Every day has its own puzzle, the same for everyone. Play any you missed." }),
       h("div", { class: "ru-card ru-rows" }, rows)
     ]);
   };
@@ -843,14 +843,14 @@
     const fresh = this.mode === "classic" || this.mode === "tour";
     const resumed = !!(o.replay || o.resumed);
     if (fresh && !resumed) this.bumpPlays(deck.id);
-    if (this.note && !resumed) this.note("play", this.mode, deck.id);
+    if (this.note && !resumed && !o.quiet) this.note("play", this.mode, deck.id);
     this.moves = [];
     this.stopLives = o.lives || 0;
     this.g = E.createGame(deck, daily
       ? { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id)), length: this.o.dailyLength, level: "normal" }
       : {
-        rand: Math.random, level: this.lvl, length: o.length, lives: o.lives, order: o.order,
-        avoid: fresh ? this.st.get("seen:" + deck.id + ":" + this.lvl, []) : [],
+        rand: o.rand || Math.random, level: this.lvl, length: o.length, lives: o.lives, order: o.order,
+        avoid: o.avoid || (fresh ? this.st.get("seen:" + deck.id + ":" + this.lvl, []) : []),
         due: fresh ? this.dueFor(deck.id) : []
       });
     this.misses = [];
@@ -885,7 +885,6 @@
     this.board.scrollTop = this.board.scrollHeight;
     this.renderHand(!this.reduce);
     this.el.dataset.state = "ready";
-    if (!this.st.get("hintsSeen", false)) this.firstHint();
     if (this.g.over) { if (this.mode === "tour") this.finishStop(); else this.end(); }
   };
 
@@ -1107,7 +1106,7 @@
     if (this.el.dataset.paged !== undefined) { delete this.el.dataset.paged; if (this.el.dataset.scroll === "page") root.scrollTo(0, 0); }
     this.hearts = Array.from({ length: this.g.maxLives }, () => h("span", { class: "ru-heart", "data-on": "true" },
       s("svg", { viewBox: "0 0 28 26", "aria-hidden": "true" }, s("path", { class: "gone", d: HEART }), s("path", { class: "full", d: HEART }))));
-    this.heartBox = h("div", { class: "ru-hearts", role: "img" }, this.hearts);
+    this.heartBox = h("div", { class: "ru-hearts", role: "img", hidden: this.mode === "rush" }, this.hearts);
     this.streakEl = h("div", { class: "ru-streak" });
     this.statStreak = h("b");
     this.statBest = h("b");
@@ -1118,10 +1117,11 @@
           h("h2", { class: "ru-title", text: d.name }),
           this.mode === "daily" || this.mode === "practice" ? null : h("span", { class: "ru-title-level", role: "img", "aria-label": "Difficulty: " + LEVEL_NAMES[this.lvl], title: LEVEL_NAMES[this.lvl] }, levelBars(this.lvl))),
         h("button", { class: "ru-plain ru-help", type: "button", "aria-label": "How to play", title: "How to play", text: "?", onclick: () => this.showHints() }),
-        this.heartBox, this.starEl = h("span", { class: "ru-stars" }), this.streakEl),
+        this.heartBox, this.streakEl),
       h("div", { class: "ru-sidestats" },
-        h("div", { class: "ru-stat" }, h("span", { text: this.mode === "daily" || this.mode === "practice" ? "Placed" : this.mode === "tour" ? "Right" : "Streak" }), this.statStreak),
+        h("div", { class: "ru-stat" }, h("span", { text: this.mode === "daily" || this.mode === "practice" ? "Placed" : this.mode === "tour" || this.mode === "rush" ? "Right" : "In a row" }), this.statStreak),
         this.mode === "classic" ? h("div", { class: "ru-stat" }, h("span", { text: "Best" }), this.statBest) : null));
+    if (this.gameExtras) this.gameExtras(info);
     this.track = h("div", { class: "ru-track" });
     this.board = h("div", { class: "ru-board", role: "group", "aria-label": d.name + ", " + (d.top || "highest") + " at the top" },
       h("span", { class: "ru-sign up", text: d.top || "Highest" }), this.track,
@@ -1146,10 +1146,6 @@
     const g = this.g;
     this.hearts.forEach((el, i) => { el.dataset.on = String(i < g.lives); });
     this.heartBox.setAttribute("aria-label", plural(g.lives, "life", "lives") + " left");
-    const stars = this.canUseStars() ? this.st.get("stars", 0) : 0;
-    this.starEl.replaceChildren();
-    if (stars) { this.starEl.append(starIcon(16), String(stars)); this.starEl.setAttribute("aria-label", plural(stars, "star", "stars")); }
-    this.starEl.style.display = stars ? "" : "none";
     // A long name takes two smaller lines rather than losing its end.
     this.titleEl.classList.remove("two");
     if (this.titleEl.scrollWidth > this.titleEl.clientWidth) this.titleEl.classList.add("two");
@@ -1157,22 +1153,18 @@
       const total = this.mode === "daily" ? this.o.dailyLength : g.length;
       this.streakEl.replaceChildren(h("b", { text: g.placements.length + " of " + total }));
       this.statStreak.textContent = g.placements.length + " of " + total;
+    } else if (this.mode === "rush") {
+      this.streakEl.replaceChildren(h("b", { text: String(this.rushRun ? this.rushRun.right : 0) }), " right");
+      this.statStreak.textContent = String(this.rushRun ? this.rushRun.right : 0);
     } else if (this.mode === "tour") {
       const right = this.tour.right + g.score;
       this.streakEl.replaceChildren(h("b", { text: String(right) }), " right");
       this.statStreak.textContent = String(right);
     } else {
-      this.streakEl.replaceChildren("Streak ", h("b", { text: String(g.streak) }));
+      this.streakEl.replaceChildren(h("b", { text: String(g.streak) }), " in a row");
       this.statStreak.textContent = String(g.streak);
       this.statBest.textContent = String(Math.max(this.bestAtStart, g.bestStreak));
     }
-  };
-  function starIcon(size) {
-    return s("svg", { viewBox: "0 0 24 24", width: size, height: size, fill: "#FFD23F", stroke: "#1B1530", "stroke-width": 2.2, "stroke-linejoin": "round", "aria-hidden": "true" }, s("path", { d: STAR }));
-  }
-  // Stars change which tiles you face, so they stay out of anything played for a fair comparison.
-  App.prototype.canUseStars = function () {
-    return this.mode === "classic" || (this.mode === "tour" && !this.tour.given);
   };
 
   // ---- the path: where everything wants to be ----------------------------------
@@ -1239,6 +1231,7 @@
     this.Hb = Math.max(320, board.clientHeight || 600);
     const W = this.W, band = W >= 360 ? 20 : 13;
     this.tileW = clamp(Math.floor((W - 24 - band * 2) / 2), 126, 172);
+    if (this.board) this.board.style.setProperty("--ru-slot-w", (this.tileW + 6) + "px");
     this.off = Math.min(W * 0.25, (W - this.tileW) / 2 - 12);
     const base = this.base = this.baseLayout(this.g.line.length);
     if (base.H !== this.trackH) {
@@ -1379,12 +1372,19 @@
         gathered = true;
         if (j !== null) focusY = f.yf + bb;
       } else if (j !== null) {
-        const z = Math.max(0, (ROOM - base.p) / 2);
+        // "Pick up and part" (his pick, 8 Nov 2026): the road opens a clear gap where it'll land.
+        const z = this.phase === "drag" ? Math.max(44, (ROOM - base.p) / 2 + 44) : Math.max(0, (ROOM - base.p) / 2);
         ty = base.ty.map((y, i) => y + (i >= j ? z : -z));
         focusY = base.gy[j];
       }
     }
     this.gathered = gathered;
+    this.slotY = this.phase === "drag" && focusY !== null ? focusY : null;
+    // How far the tile may ride above or below the open slot without covering its neighbours.
+    if (this.slotY !== null) {
+      const up = j < n ? ty[j] - TILE_H - 4 - focusY : Infinity, down = j > 0 ? focusY - ty[j - 1] - TILE_H - 4 : Infinity;
+      this.slotRoom = [Math.max(0, up), Math.max(0, down)];
+    }
     this.windT = gathered ? 0 : 1;
     const cx = this.W / 2;
     line.forEach((entry, i) => {
@@ -1404,7 +1404,8 @@
     });
     this.board.toggleAttribute("data-drag", choosing);
     if (this.hold && this.phase !== "busy") {
-      if (focusY !== null) { this.hold.tx = this.bx + cx; this.hold.rungY = focusY; this.hold.onRung = true; }
+      // Keys still move the tile onto the road; a finger or mouse keeps it in hand.
+      if (focusY !== null && this.phase === "keys") { this.hold.tx = this.bx + cx; this.hold.rungY = focusY; this.hold.onRung = true; }
       else { this.hold.onRung = false; this.hold.rungY = null; }
     }
   };
@@ -1452,6 +1453,12 @@
     const p = this.hold;
     if (p) {
       if (p.onRung && p.rungY !== null && p.rungY !== undefined) p.ty = this.gameY(p.rungY);
+      else if (this.phase === "drag" && this.slotY !== null && this.slotY !== undefined && p.fy !== undefined) {
+        // Over an open slot the tile still rides the finger, held inside the gap so it never covers
+        // the two tiles it's being compared with, and never leaves the board.
+        const sy = this.gameY(this.slotY), room = this.slotRoom || [0, 0];
+        p.ty = clamp(clamp(p.fy, sy - room[0], sy + room[1]), this.by + TILE_H / 2 + 2, this.by + this.Hb - TILE_H / 2 - 2);
+      }
       const k = p.onRung ? 900 : 1400, c = p.onRung ? 52 : 70;
       if (this.reduce) { p.x = p.tx; p.y = p.ty; p.vx = p.vy = 0; }
       else {
@@ -1496,8 +1503,10 @@
     this.roadD.setAttribute("d", d);
     const q = this.hold;
     if (q && this.holdEl) {
-      const tilt = this.reduce || q.still ? 0 : clamp(q.vy * 0.004, -3.5, 3.5) + clamp(q.vx * 0.004, -3, 3);
-      this.holdEl.style.transform = "translate3d(" + Math.round(q.x - (tw + 6) / 2) + "px," + Math.round(q.y - TILE_H / 2) + "px,0) rotate(" + tilt.toFixed(2) + "deg)";
+      const tilt = this.reduce || q.still ? 0 : clamp(q.vx * 0.012, -9, 9) + clamp(q.vy * 0.003, -2.5, 2.5);
+      // In hand it's a little bigger; once it turns over it's tile-sized again.
+      const lift = this.holdEl.classList.contains("open") ? 1 : 1.06;
+      this.holdEl.style.transform = "translate3d(" + Math.round(q.x - (tw + 6) / 2) + "px," + Math.round(q.y - TILE_H / 2) + "px,0) rotate(" + tilt.toFixed(2) + "deg) scale(" + lift + ")";
     }
     if (this.badge) this.positionBadge();
   };
@@ -1516,53 +1525,12 @@
       missed ? h("span", { class: "ru-tag", text: "You missed this one before" }) : null,
       h("div", { class: "ru-hand-text" }, h("div", { class: "ru-hand-name", text: card.label }), card.detail ? h("div", { class: "ru-hand-detail", text: card.detail }) : null),
       h("span", { class: "ru-q", text: "?" }));
-    const stars = this.canUseStars() ? this.st.get("stars", 0) : 0;
-    const tools = stars ? h("div", { class: "ru-tools" },
-      h("button", { class: "ru-tool", type: "button", "data-act": "skip", "aria-label": "Spend a star to skip this tile", onclick: () => this.useSkip() }, starIcon(14), "Skip"),
-      h("button", { class: "ru-tool", type: "button", "data-act": "hint", "aria-label": "Spend a star for a hint", onclick: () => this.useHint() }, starIcon(14), "Hint")) : null;
-    this.tray.append(h("div", { class: "ru-tray-title", text: "Next tile" }), h("div", { class: "ru-tray-row" }, hand, tools));
+    this.tray.append(h("div", { class: "ru-tray-title", text: "Next tile" }), h("div", { class: "ru-tray-row" }, hand));
     this.hand = hand;
     hand.addEventListener("keydown", (e) => this.handKeys(e));
     this.updateStatus();
   };
 
-  // Stars: spend one to swap this tile, or to rule out half the spaces.
-  App.prototype.spendStar = function () {
-    const n = this.st.get("stars", 0);
-    if (n < 1 || this.phase !== "idle" || !this.g.hand) return false;
-    this.st.set("stars", n - 1);
-    return true;
-  };
-  App.prototype.useSkip = function () {
-    if (this.st.get("stars", 0) < 1 || this.phase !== "idle") return;
-    const had = this.g.hand;
-    if (!E.skip(this.g)) { this.say("There are no other tiles left."); return; }
-    this.spendStar();
-    this.dismissFact();
-    this.rememberSeen();
-    this.saveCarry();
-    this.renderHand(!this.reduce);
-    this.say("Skipped " + had.label + ". Next tile: " + this.g.hand.label + ".");
-    if (this.hand && !this.pointer) this.hand.focus({ preventScroll: true });
-  };
-  App.prototype.useHint = function () {
-    if (this.hinted || !this.g.hand) return;
-    const hint = E.hint(this.g);
-    if (!hint || !this.spendStar()) return;
-    this.dismissFact();
-    this.hinted = hint;
-    const by = this.g.line[hint.index].card;
-    const words = "Hint: it goes " + (hint.above ? "above " : "below ") + E.format(by.value, this.deck.format) + ".";
-    this.hintChip = h("div", { class: "ru-hintchip", text: words });
-    this.wrap.append(this.hintChip);
-    this.say(words);
-    this.targets();
-    this.updateStatus();
-    const btn = this.tray.querySelector("[data-act=hint]");
-    if (btn) btn.disabled = true;
-    if (!this.st.get("stars", 0)) this.tray.querySelectorAll(".ru-tool").forEach((b) => { b.disabled = true; });
-    if (this.hand && !this.pointer) this.hand.focus({ preventScroll: true });
-  };
   App.prototype.clearHint = function () {
     this.hinted = null;
     if (this.hintChip) { this.hintChip.remove(); this.hintChip = null; }
@@ -1587,33 +1555,54 @@
     }
     return E.format(Math.abs(a - b), fmt) + (a > b ? " above " : " below ") + name;
   };
-  App.prototype.showFact = function (entry, i) {
+  /* The fact sits in a white bubble beside the tile you just placed (his pick, 8 Nov
+   * 2026): your eyes are already there. Right or wrong, how it compares, and its fact
+   * when there's room for it between the neighbours. It goes when you pick up the next
+   * tile, or after a while. Taps pass through it. */
+  App.prototype.showFact = function (entry, i, correct, moved) {
     this.dismissFact();
     const cmp = this.compareText(i), card = entry.card;
-    if (!cmp && !card.fact) return;
-    this.say([cmp, card.fact].filter(Boolean).join(". ") + ".");
-    // Taps pass through it: it must never stand between a finger and a space.
-    const el = h("div", { class: "ru-fact", role: "status" },
-      h("b", { text: card.label + ": " + E.format(card.value, this.deck.format) }),
-      cmp ? h("span", { class: "ra", text: cmp }) : null,
-      card.fact ? h("span", { class: "fa", text: card.fact }) : null);
-    this.factEl = el;
-    this.wrap.append(el);
-    // Long enough to read, then out of the way of the lowest space.
+    const chip = correct ? "Right" : (moved > 0 ? "Higher, " : "Lower, ") + plural(Math.abs(moved), "place", "places");
+    const words = (correct ? "Right. " : "Wrong. ") + [cmp, card.fact].filter(Boolean).join(". ");
+    // Rush is against the clock: no long reading there.
+    const fact = card.fact && this.mode !== "rush" ? h("span", { class: "fa", text: card.fact }) : null;
+    const el = h("div", { class: "ru-bubble", "data-for": card.id, "data-ok": String(!!correct), role: "status", "aria-label": words },
+      h("span", { class: "chip", text: chip }), cmp ? h("b", { text: cmp }) : null, fact);
+    this.badge = el;
+    this.track.append(el);
+    this.positionBadge();
+    // Too tall for the room beside the tile: the fact goes (it's in the tile's details).
+    if (fact && el.offsetHeight > this.bubbleRoom()) { fact.remove(); this.positionBadge(); }
     clearTimeout(this.factTimer);
-    this.factTimer = setTimeout(() => this.dismissFact(), card.fact ? 9000 : 6000);
+    this.factTimer = setTimeout(() => this.dismissFact(), card.fact ? 11000 : 7000);
   };
-  App.prototype.dismissFact = function () { clearTimeout(this.factTimer); if (this.factEl) { this.factEl.remove(); this.factEl = null; } };
+  App.prototype.dismissFact = function () {
+    clearTimeout(this.factTimer);
+    if (this.badge) { const b = this.badge; this.badge = null; b.classList.add("out"); setTimeout(() => b.remove(), this.reduce ? 0 : 180); }
+  };
+  // How tall a bubble may be: the gap between the nearest tiles on its side of the road.
+  App.prototype.bubbleRoom = function () {
+    const b = this.badge, it = b && this.items.get(b.dataset.for);
+    if (!it) return 120;
+    const left = it.tx < this.W / 2;
+    let up = Infinity, down = Infinity;
+    this.items.forEach((o) => {
+      if (o === it || (o.tx < this.W / 2) === left) return;
+      const d = o.ty - it.ty;
+      if (d > 0) up = Math.min(up, d - TILE_H / 2); else down = Math.min(down, -d - TILE_H / 2);
+    });
+    return Math.max(56, 2 * Math.min(up, down, 110) - 10);
+  };
 
   // Lifts a tile-sized copy out of the tray; the card stays behind, faded, so its
   // words can still be read, and it's where you bring the tile back to.
   App.prototype.lift = function (phase) {
+    if (this.onLift) this.onLift();
     const gr = this.game.getBoundingClientRect(), br = this.board.getBoundingClientRect(), hr = this.hand.getBoundingClientRect();
     this.bx = br.left - gr.left;
     this.by = br.top - gr.top;
     this.hand.classList.remove("arrive");
     this.hand.classList.add("lifted");
-    if (this.badge) { this.badge.remove(); this.badge = null; }
     this.dismissHint();
     this.dismissFact();
     const el = h("div", { class: "ru-hold", "aria-hidden": "true" }, h("span", { class: "v", text: "?" }), h("span", { class: "l", text: this.g.hand.label }));
@@ -1657,19 +1646,15 @@
    * Back to where you started puts it back. */
   App.prototype.wireTray = function () {
     let press = null;
-    const pullRung = (p) => {
-      const n = this.g.line.length;
-      const travel = Math.max(n * 22, Math.min(this.Hb * 0.7, n * P_MAX));
-      const pulled = p.anchor - p.y;
-      if (pulled < 16) return null;
-      return clamp((pulled - 16) / Math.max(1, travel), 0, 1) * n;
-    };
+    const LIFT = 62; // how far above a finger the tile rides, so the finger doesn't hide it
     const pointRung = (p) => {
       const tr = this.tray.getBoundingClientRect(), br = this.board.getBoundingClientRect(), n = this.g.line.length;
+      const cy = p.cy - (p.touch ? LIFT : 0);
       // The tile hangs on the pointer: it is on the path once its edge is over the
-      // board, and back with the tray while it is wholly on the tray's side.
-      if (tr.left >= br.right - 1 ? p.cx - (this.tileW + 6) / 2 > br.right : p.cy - 34 > br.bottom) return null;
-      const yb = clamp(br.bottom - p.cy, 0, this.Hb);
+      // board, and back with the tray while it is wholly on the tray's side. A finger
+      // back over the tray means "not this time", wherever the tile above it is.
+      if (tr.left >= br.right - 1 ? p.cx - (this.tileW + 6) / 2 > br.right : cy - 34 > br.bottom || (p.touch && p.cy > tr.top + 6)) return null;
+      const yb = clamp(br.bottom - cy, 0, this.Hb);
       if (!this.zipFits()) return clamp((yb - 38) / Math.max(1, this.Hb - 64 - 16), 0, 1) * n;
       return clamp((yb - this.base.gy[0]) / this.base.p, 0, n);
     };
@@ -1677,7 +1662,7 @@
       const q = this.hold;
       if (!q) return;
       q.tx = clamp(p.cx - this.game.getBoundingClientRect().left, this.tileW / 2 + 6, this.game.clientWidth - this.tileW / 2 - 6);
-      q.ty = p.y - (p.pull ? 58 : 0);
+      q.ty = q.fy = p.y - (p.touch ? LIFT : 0);
       q.onRung = false;
       q.rungY = null;
     };
@@ -1694,11 +1679,13 @@
       // The button is up but the release never reached the page: that was the drop.
       if (e.pointerType === "mouse" && !(e.buttons & 1)) { end(e, false); return; }
       press.cx = e.clientX; press.cy = e.clientY; press.y = e.clientY - press.top;
-      const t = press.pull ? pullRung(press) : pointRung(press);
-      if (t === null) { this.setFocus(null); follow(press); this.kick(); return; }
+      const t = pointRung(press);
+      follow(press);
+      if (t === null) { this.setFocus(null); this.kick(); return; }
       const cur = this.focus;
       const next = cur === null || Math.abs(t - cur) > 0.62 ? Math.round(t) : cur;
       this.setFocus(clamp(next, 0, this.g.line.length));
+      this.kick();
     };
     this.drag = { move, end };
     this.tray.addEventListener("pointerdown", (e) => {
@@ -1710,7 +1697,7 @@
       if (this.el.clientWidth >= 900 && !this.hand.contains(e.target)) return;
       e.preventDefault();
       const gr = this.game.getBoundingClientRect();
-      press = { id: e.pointerId, cx: e.clientX, cy: e.clientY, y: e.clientY - gr.top, anchor: e.clientY - gr.top, pull: e.pointerType !== "mouse" && this.el.clientWidth < 900, top: gr.top };
+      press = { id: e.pointerId, cx: e.clientX, cy: e.clientY, y: e.clientY - gr.top, anchor: e.clientY - gr.top, touch: e.pointerType !== "mouse", top: gr.top };
       try { this.tray.setPointerCapture(e.pointerId); } catch (err) { /* old browsers */ }
       this.lift("drag");
       follow(press);
@@ -1780,17 +1767,21 @@
     const fmt = (v) => E.format(v, deck.format);
     const lower = g.line[j - 1];
     const holdEl = this.holdEl, hold = this.hold;
+    // Rush moves quicker: the clock is running.
+    const sp = this.mode === "rush" ? 0.5 : 1;
+    if (this.mode === "rush") g.lives = g.maxLives;
     // A tap sends the tile flying there first; a drag already has it in place.
     this.phase = "busy";
     this.el.dataset.state = "busy";
     if (hold) { hold.tx = this.bx + this.W / 2; if (hold.rungY === null || hold.rungY === undefined) hold.rungY = this.base.gy[j]; hold.onRung = true; hold.still = true; }
     this.kick();
-    if (!this.reduce) await wait(tapped ? 170 : 70);
+    if (!this.reduce) await wait((tapped ? 170 : 70) * sp);
     this.tone(170, 90, 0.09, "sine");
     buzz(14);
     // It turns over: the number rolls up.
     const res = this.applyMove(j, false);
     this.rememberSeen();
+    if (this.onPlaced) this.onPlaced(res);
     const v = holdEl.querySelector(".v");
     holdEl.classList.add("open");
     v.textContent = fmt(card.value);
@@ -1798,12 +1789,12 @@
     if (this.reduce) { /* no rolling */ }
     else {
       const from = lower ? lower.card.value : card.value > 0 ? card.value * 0.3 : card.value - 10;
-      await roll(v, from === 0 ? card.value * 0.1 : from, card.value, fmt, 420);
+      await roll(v, from === 0 ? card.value * 0.1 : from, card.value, fmt, 420 * sp);
     }
     holdEl.dataset.verdict = res.correct ? "right" : "wrong";
     if (res.correct) { this.tone(660, 90, 0.05); setTimeout(() => this.tone(990, 150, 0.05), 80); buzz(18); }
     else { this.tone(240, 240, 0.07, "triangle", 150); buzz([30, 40, 30]); }
-    await wait(this.reduce ? 60 : res.correct ? 200 : 380);
+    await wait(this.reduce ? 60 : (res.correct ? 200 : 380) * sp);
 
     // The real tile takes over from the one in your hand, exactly where it is.
     const hx = hold.x - this.bx, hy = hold.y;
@@ -1827,7 +1818,7 @@
         it.tx = this.W / 2;
         it.ty = this.base.gy[res.finalIndex > j ? j + k : j - k];
         this.kick();
-        await wait(Math.min(150, 700 / hops));
+        await wait(Math.min(150, 700 / hops) * sp);
       }
       it.tx = finalX; it.ty = finalY;
     }
@@ -1837,31 +1828,24 @@
     const lost = this.hearts[g.lives];
     if (!res.correct && lost) { lost.dataset.lost = ""; setTimeout(() => delete lost.dataset.lost, 450); }
     this.updateStatus();
-    if (!res.correct) {
-      const moved = Math.abs(res.finalIndex - j);
-      this.badge = h("span", { class: "ru-badge", "data-for": entry.card.id, text: (res.finalIndex > j ? "Higher, " : "Lower, ") + plural(moved, "place", "places") });
-      this.track.append(this.badge);
-      this.positionBadge();
-    }
-    if (res.correct && g.streak > 0 && g.streak % 5 === 0) {
-      const earns = this.canUseStars() && this.st.get("stars", 0) < MAX_STARS;
-      if (earns) this.st.set("stars", this.st.get("stars", 0) + 1);
-      this.burst(it, g.streak, earns);
-    }
-    if (!g.over) this.showFact(entry, res.finalIndex);
+    if (res.correct && g.streak > 0 && g.streak % 5 === 0) this.burst(it, g.streak);
+    if (!g.over) this.showFact(entry, res.finalIndex, res.correct, res.finalIndex - j);
     this.clearHint();
     this.say((res.correct ? "Right. " : "Wrong. ") + entry.card.label + ": " + fmt(entry.card.value) + ". " + this.whereText(res.finalIndex));
     this.centre(finalY, true);
-    if (!this.reduce) await wait(res.correct ? 170 : 240);
+    if (!this.reduce) await wait((res.correct ? 170 : 240) * sp);
     it.el.style.zIndex = "";
     if (this.relayout) { this.relayout = false; this.layoutBoard(false); }
+    // Rush's time ran out while this tile was landing.
+    if (this.interrupt && this.interrupt()) return;
 
     // Next tile, or the end.
     if (g.over) {
-      await wait(this.reduce ? 100 : 400);
+      await wait(this.reduce ? 100 : 400 * sp);
       this.layoutBoard(false);
       this.phase = "idle";
       if (this.mode === "tour") this.finishStop();
+      else if (this.mode === "rush") this.rushRound();
       else this.end();
       return;
     }
@@ -1873,14 +1857,14 @@
   };
 
   /* Every 5 in a row: confetti from the tile and a "5 in a row!" badge. */
-  App.prototype.burst = function (it, n, starred) {
+  App.prototype.burst = function (it, n) {
     const left = it.tx, bottom = it.ty;
     // The badge floats above the tile, so it never covers the number just revealed.
-    const badge = h("span", { class: "ru-burst", text: n + " in a row!" + (starred ? " +1 star" : ""), style: "left:" + left + "px;bottom:" + (bottom + TILE_H / 2 + 6) + "px" });
+    const badge = h("span", { class: "ru-burst", text: n + " in a row!", style: "left:" + left + "px;bottom:" + (bottom + TILE_H / 2 + 6) + "px" });
     this.track.append(badge);
     this.streakEl.classList.add("hot");
     setTimeout(() => { badge.remove(); this.streakEl && this.streakEl.classList.remove("hot"); }, 1700);
-    this.say(n + " in a row!" + (starred ? " You earned a star." : ""));
+    this.say(n + " in a row!");
     this.tone(880, 120, 0.05); setTimeout(() => this.tone(1320, 200, 0.05), 110);
     if (this.reduce) return;
     const colors = ["coral", "mint", "violet", "sun", "paper"];
@@ -1905,11 +1889,15 @@
   };
 
   App.prototype.positionBadge = function () {
-    const it = this.items.get(this.badge.dataset.for);
+    const b = this.badge, it = b && this.items.get(b.dataset.for);
     if (!it) return;
-    const w = this.badge.offsetWidth || 100;
-    const left = clamp(it.x - this.tileW / 2 + 6, 4, this.W - w - 4);
-    this.badge.style.transform = "translate3d(" + left.toFixed(1) + "px," + (-(it.y + TILE_H / 2 - 4)).toFixed(1) + "px,0)";
+    // On the other side of the road from the tile, pointing at it.
+    const tileLeft = it.tx < this.W / 2, w = Math.max(110, Math.floor(this.W / 2 - 26));
+    if (b.dataset.side !== (tileLeft ? "right" : "left")) { b.dataset.side = tileLeft ? "right" : "left"; b.style.width = w + "px"; }
+    const hh = b.offsetHeight || 60;
+    const x = tileLeft ? this.W / 2 + 18 : this.W / 2 - 18 - w;
+    const mid = clamp(it.y, hh / 2 + 4, Math.max(hh / 2 + 4, this.trackH - hh / 2 - 4));
+    b.style.transform = "translate3d(" + x.toFixed(1) + "px," + (-(mid - hh / 2)).toFixed(1) + "px,0)";
   };
 
   // ---- the end ---------------------------------------------------------------
@@ -1960,9 +1948,9 @@
     if (mode === "practice") words.push(g.score === g.length ? "You got them all. They move to Got it now." : "The others stay in your notebook.");
     if (perfect) words.push("Perfect puzzle. Every tile in the right place.");
     else if (g.outcome === "deck" && !tour) words.push("You placed every tile.");
-    if (newBest) words.push(prev ? "New best on " + deck.name + ": " + g.bestStreak + " in a row, beating " + prev + "." : "Your first streak on " + deck.name + ": " + g.bestStreak + " in a row.");
-    else if (mode === "classic") words.push("Best streak " + g.bestStreak + ". Your best on " + deck.name + " is " + best + ".");
-    else if (mode === "daily" && !perfect) words.push("Best streak " + g.bestStreak + ".");
+    if (newBest) words.push(prev ? "New best on " + deck.name + ": " + g.bestStreak + " in a row, beating " + prev + "." : "Your best on " + deck.name + ": " + g.bestStreak + " in a row.");
+    else if (mode === "classic") words.push(g.bestStreak + " in a row at best. Your best on " + deck.name + " is " + best + ".");
+    else if (mode === "daily" && !perfect) words.push(g.bestStreak + " in a row at best.");
     if (newMedal) words.push("You earned the " + newMedal.toLowerCase() + " medal.");
     const art = newBest || perfect || finished || won || tourBest ? "trophy" : score >= 5 ? "medal" : "flag";
     // The tile missed by the most: the surprise is the reason to play.
@@ -2007,6 +1995,7 @@
     if (this.note) this.note("end", mode, null, score);
     this.overlay(panel, () => this.home(), true);
     const dim = panel.parentElement;
+    if (this.gameDone) this.gameDone(mode);
     this.say(title + ".");
   };
 
@@ -2256,8 +2245,7 @@
       h("ol", null,
         step(1, wide ? "Drag the tile" : "Pull the tile up.", wide ? " to the space where it belongs, or click a +." : " It sticks to the nearest space. Let go to place it, or tap a +."),
         step(2, top + " goes at the top.", " A wrong tile costs a heart and moves to where it belongs."),
-        step(3, "Tap any tile on the path", " to read about it."),
-        !this.track || this.canUseStars() ? step(4, "Every 5 in a row earns a star.", " Spend it to skip a tile or get a hint.") : null),
+        step(3, "Tap any tile on the path", " to read about it.")),
       wide ? h("p", { class: "ru-keys", text: "Keys: arrows to choose a space, Enter to place it." }) : null,
       got);
     const close = this.overlay(card, null, false);
@@ -2270,7 +2258,7 @@
     version: VERSION,
     // For src/more.js (the extra ways to play, Friends, saved progress): the app and its helpers.
     _: { App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars,
-      PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars },
+      PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars, endArt: endArt, MEDALS: MEDALS, hoursLeftFn: hoursLeft },
     fitText: fitText,
     spring: spring,
     icons: ICONS,

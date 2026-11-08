@@ -116,6 +116,9 @@ def fresh(c, url=BASE, clear=True, hints=False):
     if clear:
         c.eval("localStorage.clear(); return 1")
         if not hints: c.eval("localStorage.setItem('rankup:rankup:hintsSeen','true'); return 1")
+        # Played today already, so the day's streak moment doesn't cover what these players tap.
+        c.eval("""const d = new Date(), p = (n) => (n < 10 ? '0' : '') + n, t = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+          localStorage.setItem('rankup:rankup:streak', JSON.stringify({ n: 1, last: t, best: 1, freezes: 0, played: [t], frozen: [] })); return 1""")
         c.goto(url, settle=0.2)
     t0 = time.time()
     while time.time() - t0 < 8 and c.eval("const r=document.querySelector('.ru'); return r && r.dataset.state") != "home":
@@ -352,7 +355,7 @@ def phone_home_hints():
         seen = c.eval("""const bar = document.querySelector('.ru-tabs').getBoundingClientRect().top;
           return ['[data-play=daily]', '[data-act=tour]', '[data-act=quick]'].map(q => document.querySelector(q).getBoundingClientRect().bottom <= bar)""")
         check(all(seen), f"today's puzzle, World Tour and Quick play all show without scrolling {seen}")
-        check(not c.eval("return !!document.querySelector('.ru-toppill')"), "a first visit has no pill by the gear")
+        check(c.eval("return !!document.querySelector('.ru-streakpill')"), "the streak sits by the gear")
         # His ruling (7 Nov 2026): nothing moves on the Today card.
         moving = c.eval("return [...document.querySelectorAll('.ru-daily, .ru-daily *')].filter(e => getComputedStyle(e).animationName !== 'none').map(e => e.className)")
         check(not moving, f"nothing on the Today card is animated {moving}")
@@ -369,13 +372,9 @@ def phone_home_hints():
         c.resize(390, 844, mobile=True); time.sleep(0.2)
         start(c, "price")
         check(c.eval("return !document.querySelector('.ru-hints-card')"), "no How to play box on the first game")
-        check(c.eval("return !!document.querySelector('.ru-hint') && !!document.querySelector('.ru-ghost')"), "the first game shows one line and a moving hand")
-        contrast(c, "first-game hint"); time.sleep(0.9); shot(c, "phone-hints.png")
-        x, y = center(c, ".ru-hand")
-        c.send("Input.dispatchTouchEvent", type="touchStart", touchPoints=[{"x": x, "y": y}])
-        c.send("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[])
-        time.sleep(0.4)
-        check(c.eval("return !document.querySelector('.ru-hint') && !document.querySelector('.ru-ghost')"), "the first touch clears the hint")
+        # His rule (8 Nov 2026): no tutorial a normal person doesn't need.
+        check(c.eval("return !document.querySelector('.ru-hint') && !document.querySelector('.ru-ghost')"), "the first game has no tutorial")
+        contrast(c, "first game"); time.sleep(0.4); shot(c, "phone-hints.png")
         c.eval("document.querySelector('.ru-help').click(); return 1"); time.sleep(0.2)
         check(c.eval("return !!document.querySelector('.ru-hints-card')"), "the ? button shows the rules")
         contrast(c, "rules"); shot(c, "phone-rules.png")
@@ -503,7 +502,8 @@ def phone_long_path():
             if seen and seen[-1] == n: moved_at_top = hy - y; break
         check(seen == list(range(0, n + 1)), f"pulling up visits every space in order, none skipped ({seen})")
         board_h = sizes[1]
-        check(moved_at_top is not None and moved_at_top <= board_h * 0.75 + 20, f"the top is within a thumb's reach: {moved_at_top} px of a {board_h} px board")
+        # Pick up and part (8 Nov 2026): the tile rides just above the finger, so the top space is reached with the finger still on the board.
+        check(moved_at_top is not None and moved_at_top <= board_h + 20, f"the top space is reached with the finger on the board: {moved_at_top} px of a {board_h} px board")
         time.sleep(0.5)
         vis = c.eval("""const b=document.querySelector('.ru-board').getBoundingClientRect(), all=[...document.querySelectorAll('.ru-tile')];
           return [all.filter(t=>{const r=t.getBoundingClientRect();return r.top>=b.top-1&&r.bottom<=b.bottom+1}).length, all.length]""")
@@ -591,7 +591,7 @@ def phone_round2():
         title = c.eval("return (document.querySelector('#ru-end-title')||{}).textContent")
         check(art in ("trophy", "medal", "flag"), f"the end panel has its drawing ({art}, '{title}')")
         sub = c.eval("return (document.querySelector('.ru-end-sub')||{}).textContent || ''")
-        check(title.endswith(" right") and "first streak" in sub and art == "trophy", f"a first streak of 5+ is a new best, with a trophy ('{title}', '{sub}', {art})")
+        check(title.endswith(" right") and "in a row" in sub and art == "trophy", f"a first 5+ in a row is a new best, with a trophy ('{title}', '{sub}', {art})")
         shot(c, "phone-end-art.png"); contrast(c, "end art")
 
 def level_now(c):
@@ -715,8 +715,8 @@ def phone_hub():
         c.eval("document.querySelector('[data-deck=height]').scrollIntoView({block: 'center'}); return 1"); time.sleep(0.3)
         shot(c, "phone-hub-medal.png"); contrast(c, "categories with a medal")
         to_home(c)
-        pill = c.eval("return (document.querySelector('.ru-toppill')||{}).textContent || ''")
-        check(pill == "1 medal", f"the pill by the gear counts the medal ({pill!r})")
+        pill = c.eval("return (document.querySelector('.ru-streakpill')||{}).textContent || ''")
+        check(pill.strip().isdigit(), f"the pill by the gear is the streak ({pill!r})")
         # Leaving mid-game keeps what you earned: 5 in a row on Speed, then Exit.
         start(c, "speed")
         for _ in range(6):
@@ -821,7 +821,7 @@ def phone_pages():
         tap(c, "[data-act=reset]"); tap(c, "[data-act=reset-yes]")
         left = c.eval("return Object.keys(localStorage).filter(k => k.startsWith('rankup:rankup:')).map(k => k.slice(14)).sort()")
         check(set(left) <= {"theme", "sound", "motion", "level"} and "level" in left, f"Delete clears progress but keeps settings {left}")
-        check(ru_state(c) == "home" and not c.eval("return !!document.querySelector('.ru-toppill')"), "after a reset the home page is a first visit again")
+        check(ru_state(c) == "home" and c.eval("return (document.querySelector('.ru-streakpill')||{}).textContent") == "0", "after a reset the streak is back to 0")
 
 def phone_archive():
     """Past puzzles: every day from the first, each the same for everyone; a past
@@ -1130,22 +1130,22 @@ def phone_learning():
     with phone_c() as c:
         touch_on(c); fresh(c); start(c, "price")
         place_right(c)
-        fact = c.eval("return (document.querySelector('.ru-fact')||{}).textContent || ''")
+        fact = c.eval("return (document.querySelector('.ru-bubble')||{}).textContent || ''")
         st = state(c); ids = [t_["id"] for t_ in st["line"]]
-        check("Price" not in fact and "$" in fact and ("×" in fact or "Just" in fact), f"each reveal says how the tile compares ({fact!r})")
-        contrast(c, "reveal line"); shot(c, "phone-fact.png")
-        through = c.eval("""const r = document.querySelector('.ru-fact').getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-          return !e.closest('.ru-fact')""")
-        check(through, "the line never stands between a finger and a space: taps go through it")
+        check(("×" in fact or "Just" in fact or " above " in fact or " below " in fact), f"each reveal says how the tile compares, in the bubble beside it ({fact!r})")
+        contrast(c, "reveal bubble"); shot(c, "phone-fact.png")
+        through = c.eval("""const r = document.querySelector('.ru-bubble').getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return !e || !e.closest('.ru-bubble')""")
+        check(through, "the bubble never stands between a finger and a space: taps go through it")
         hx, hy = center(c, ".ru-hand")
         c.send("Input.dispatchTouchEvent", type="touchStart", touchPoints=[{"x": hx, "y": hy}]); time.sleep(0.05)
-        check(not c.eval("return !!document.querySelector('.ru-fact')"), "the line goes when you pick up the next tile")
+        check(not c.eval("const b = document.querySelector('.ru-bubble'); return !!b && !b.classList.contains('out')"), "the bubble goes when you pick up the next tile")
         c.send("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[]); time.sleep(0.4)
         # The numbers in the line are right: worked out against the deck, in every kind of category.
         for deck in ("price", "founded", "temperature", "elevation", "duration"):
             c.goto(BASE, settle=0.3); wait_ready(c); start(c, deck)
             place_right(c)
-            f2 = c.eval("return document.querySelector('.ru-fact .ra').textContent")
+            f2 = c.eval("return (document.querySelector('.ru-bubble b') || {}).textContent || ''")
             line = [t_["id"] for t_ in state(c)["line"]]
             check(bool(f2), f"{deck}: compares ({f2!r})")
             if deck == "founded": check(" year" in f2 and ("after" in f2 or "before" in f2), f"years compare in years ({f2!r})")
@@ -1199,41 +1199,13 @@ def phone_learning():
         check(tagged, "a missed tile comes back a few games later, tagged")
 
 def phone_stars():
+    """Stars were removed (his pick, 8 Nov 2026): 5 in a row is still celebrated, nothing to spend."""
     with phone_c() as c:
         touch_on(c); fresh(c); start(c, "weight")
-        check(not c.eval("return !!document.querySelector('.ru-tools')"), "no star buttons before you have a star")
         for _ in range(5): place_right(c)
-        check(stars_of(c) == 1, f"5 in a row earns a star ({stars_of(c)})")
-        check(c.eval("return !!document.querySelector('.ru-tools')"), "the star buttons appear")
-        no_sideways(c, "game with stars"); contrast(c, "game with stars"); shot(c, "phone-stars.png")
-        b = c.eval(BAR_JS); check(b["fits"] and not b["clash"], f"the header still fits with a star {b}")
-        # A hint: never lies, rules out spaces, costs one star, and pressing it doesn't lift the tile.
-        steady_hand(c)
-        j, n, st = truth_of(c)
-        tap_at(c, "[data-act=hint]")
-        check(not c.eval("return !!document.querySelector('.ru-hold')"), "pressing a star button doesn't pick up the tile")
-        out = c.eval("return [...document.querySelectorAll('.ru-gap.out')].map(g => +g.dataset.space)")
-        check(j not in out and len(out) >= 1, f"a hint rules out spaces but never the right one ({j} not in {out})")
-        check(stars_of(c) == 0, "the hint cost a star")
-        chip = c.eval("return (document.querySelector('.ru-hintchip')||{}).textContent || ''")
-        check("above" in chip or "below" in chip, f"the hint says which way ({chip!r})")
-        contrast(c, "hint"); shot(c, "phone-hint.png")
-        place_right(c)
-        check(not c.eval("return !!document.querySelector('.ru-hintchip, .ru-gap.out')"), "the hint ends with that tile")
-        # A skip: new tile, no heart, streak kept, no tile placed.
-        c.eval("localStorage.setItem('rankup:rankup:stars', '2'); document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
-        start(c, "weight")
-        for _ in range(2): place_right(c)
-        st = state(c); streak = c.eval("return document.querySelector('.ru-streak b').textContent")
-        steady_hand(c); tap_at(c, "[data-act=skip]"); time.sleep(0.2)
-        after = state(c)
-        check(after["hand"] != st["hand"] and after["hearts"] == st["hearts"] and len(after["line"]) == len(st["line"]), "a skip swaps the tile and costs no heart")
-        check(c.eval("return document.querySelector('.ru-streak b').textContent") == streak, "a skip keeps the streak")
-        check(stars_of(c) == 1 + 0, f"the skip cost a star ({stars_of(c)})")
-        # Fairness: stars stay out of the daily.
-        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
-        to_home(c); c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
-        check(not c.eval("return !!document.querySelector('.ru-tools')"), "no stars in the daily")
+        check(stars_of(c) == 0 and not c.eval("return !!document.querySelector('.ru-tools, .ru-tool, .ru-stars')"), "5 in a row earns no star and shows no star buttons")
+        no_sideways(c, "game after 5 in a row"); contrast(c, "game after 5 in a row"); shot(c, "phone-stars.png")
+        b = c.eval(BAR_JS); check(b["fits"] and not b["clash"], f"the header fits {b}")
 
 def share_text(c):
     c.eval("""window.__shared = null; navigator.canShare = () => false; navigator.share = async (d) => { window.__shared = d.text; };

@@ -269,8 +269,8 @@ def how():
         check(ru_state(c) == "ready" and text_of(c, ".ru-title") == DECKS["speed"]["name"], "Classic starts that category on the road")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "catalog")
         check(ru_state(c) == "catalog", "Exit goes back to Categories")
-        open_how(c, "speed"); tap(c, "[data-how=rush]", what="Rush"); wait_state(c, "rush")
-        check(ru_state(c) == "rush", "Rush starts")
+        open_how(c, "speed"); tap(c, "[data-how=rush]", what="Rush"); wait_state(c, "ready")
+        check(ru_state(c) == "ready" and c.eval("return !!document.querySelector('.ru-rushbar')"), "Rush starts, on the board with its timer")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "catalog")
         check(ru_state(c) == "catalog", "Exit from Rush goes back to Categories")
         open_how(c, "speed"); tap(c, "[data-how=tot]", what="This or that"); wait_state(c, "tot")
@@ -281,73 +281,83 @@ def how():
 
 FREEZE = """if (!window.__frozen) { const real = performance.now.bind(performance); window.__t = real(); performance.now = () => window.__t; window.__frozen = true; } return 1"""
 
-def rush_state(c):
-    return c.eval("""const h = document.querySelector('.ru-x-hand b');
-      return { state: document.querySelector('.ru').dataset.state, hand: h ? h.textContent : null,
-        line: [...document.querySelectorAll('.ru-x-tile')].map(t => t.querySelector('.l').textContent).reverse(),
-        time: (document.querySelector('.ru-x-time') || {}).textContent, score: (document.querySelector('.ru-x-score') || {}).textContent,
-        deck: (document.querySelector('.ru-x-row h1') || {}).textContent }""")
+def moment_away(c, wait=2.2):
+    """The streak moment comes a beat after a game's first end of the day: wait for it, then Continue."""
+    t0 = time.time()
+    while time.time() - t0 < wait:
+        if c.eval("const m = document.querySelector('.ru-moment [data-act=moment-continue]'); if (m) { m.click(); return true; } return false"):
+            time.sleep(0.35); return True
+        time.sleep(0.1)
+    return False
 
-def card_by_label(deck_id, label):
-    return next(c for c in DECKS[deck_id]["cards"] if c["label"] == label)
+def settled(c, timeout=3):
+    t0 = time.time()
+    while time.time() - t0 < timeout and ru_state(c) != "ready": time.sleep(0.05)
 
-def rush_pick(c, deck_id, right):
-    st = rush_state(c)
-    hand = card_by_label(deck_id, st["hand"])["value"]
-    vals = [card_by_label(deck_id, l)["value"] for l in st["line"]]
-    j = sum(1 for v in vals if v < hand)
-    if not right:
-        j = 0 if j > 0 else len(vals)  # a place that is surely wrong
-    tap(c, ".ru-x-slot[data-gap='%d']" % j, wait=0.12, what="a + on the Rush path")
+def board(c):
+    """The Classic board as it stands: the tile in hand, the path bottom to top, the header."""
+    return c.eval("""const h = document.querySelector('.ru-hand');
+      const t = [...document.querySelectorAll('.ru-tile')].sort((a, b) => (+a.dataset.index) - (+b.dataset.index)).map(x => x.dataset.id);
+      return { state: document.querySelector('.ru').dataset.state, hand: h ? h.dataset.id : null, line: t,
+        time: (document.querySelector('.ru-rushbar .t') || {}).textContent, low: (document.querySelector('.ru-rushbar') || { dataset: {} }).dataset.low,
+        right: (document.querySelector('.ru-streak') || {}).textContent, title: (document.querySelector('.ru-title') || {}).textContent }""")
+
+def place(c, right, wait=1.0):
+    """Places the tile in hand by tapping a +: in its true place, or surely not."""
+    settled(c)
+    st = board(c)
+    v = CARD[st["hand"]][1]["value"]; vals = [CARD[i][1]["value"] for i in st["line"]]
+    j = sum(1 for x in vals if x < v)
+    if not right: j = 0 if j > 0 else len(vals)
+    c.eval("document.querySelector('.ru-gap[data-space=\"%d\"]').click(); return 1" % j); time.sleep(wait); settled(c)
     return st
 
 def rush():
-    """Rush: 60 seconds, the clock starts at the first tap, a wrong one costs 3 seconds, 4
-    tiles a round, the score is what's placed right, a link gives a friend the same tiles."""
+    """Rush on the Classic board (his rule: similar games look the same): the bar drains in tenths
+    from the first touch, a wrong tile costs 3 seconds, rounds of 5, the end panel, the link."""
     with phone() as c:
         fresh(c, dev="rushdev1")
         c.eval(FREEZE)
-        open_how(c, "height"); tap(c, "[data-how=rush]", what="Rush"); wait_state(c, "rush")
-        st = rush_state(c)
+        open_how(c, "height"); tap(c, "[data-how=rush]", what="Rush"); wait_state(c, "ready")
+        st = board(c)
         first_hand = st["hand"]
-        check(st["time"] == "60 s" and "clock starts with your first tap" in text_of(c), "Rush waits at 60 seconds until the first tap")
-        check(st["deck"] == DECKS["height"]["name"], "a category's Rush plays that category")
+        check(st["time"] == "60.0", "Rush waits at 60.0 seconds, in tenths, until the first touch (%s)" % st["time"])
+        check(st["title"] == DECKS["height"]["name"] and c.eval("return !!document.querySelector('.ru-board .ru-track')"), "a category's Rush is played on the Classic road")
+        check(c.eval("return document.querySelector('.ru-hearts').hidden"), "no hearts in Rush: the clock is the limit")
         shot(c, "final-rush")
         rights = 0
-        rush_pick(c, "height", True); rights += 1
-        st = rush_state(c)
-        check(st["score"] == "1 right" and st["time"] == "60 s", "a right tile counts and costs no time (%s, %s)" % (st["score"], st["time"]))
-        rush_pick(c, "height", False)
-        st = rush_state(c)
-        check(st["score"] == "1 right" and st["time"] == "57 s", "a wrong tile counts nothing and costs 3 seconds (%s, %s)" % (st["score"], st["time"]))
-        vals = [card_by_label("height", l)["value"] for l in st["line"]]
+        place(c, True, 0.8); rights += 1
+        st = board(c)
+        check(st["time"] == "60.0" and st["right"].startswith("1"), "a right tile counts and costs no time (%s, %s)" % (st["time"], st["right"]))
+        place(c, False, 0.9)
+        st = board(c)
+        check(st["time"] == "57.0" and st["right"].startswith("1"), "a wrong tile counts nothing and costs 3 seconds (%s, %s)" % (st["time"], st["right"]))
+        vals = [CARD[i][1]["value"] for i in st["line"]]
         check(vals == sorted(vals), "the path stays in true order after a wrong tile")
-        rush_pick(c, "height", True); rights += 1
-        rush_pick(c, "height", True); rights += 1
+        for _ in range(3): place(c, True, 0.8); rights += 1
         time.sleep(0.6)
-        st = rush_state(c)
-        check(len(st["line"]) == 1 and st["hand"], "after 4 tiles a new round starts on a fresh path")
-        for _ in range(3):
-            rush_pick(c, "height", True); rights += 1
-        c.eval("window.__t += 70000; return 1"); wait_state(c, "rush-end", 3)
-        check(ru_state(c) == "rush-end", "when the clock runs out the end screen shows")
-        check(text_of(c, ".ru-x-big") == str(rights), "the score is the tiles placed right (%s, want %d)" % (text_of(c, ".ru-x-big"), rights))
+        st = board(c)
+        check(len(st["line"]) == 1 and st["hand"], "after 5 tiles a new round starts on a fresh road")
+        c.eval("window.__t += 48000; return 1"); time.sleep(0.4)
+        st = board(c)
+        check(st["low"] == "true" and float(st["time"]) < 10, "under 10 seconds the bar turns red (%s)" % st["time"])
+        for _ in range(2): place(c, True, 0.8); rights += 1
+        c.eval("window.__t += 30000; return 1"); wait_state(c, "over", 4)
+        check(ru_state(c) == "over" and text_of(c, "#ru-end-title") == "%d right" % rights, "when time runs out, Classic's end panel shows the score (%s)" % text_of(c, "#ru-end-title"))
         check(store(c, "rush:best:normal:height") == rights, "the best is kept for this category and level")
         stats = store(c, "stats") or {}
-        check(stats.get("games") == 1 and stats.get("tiles") == rights + 1 and stats.get("right") == rights, "You's numbers count a Rush as one game and every tile %s" % stats)
+        check(stats.get("games") == 1 and stats.get("right") == rights, "You's numbers count a Rush as one game %s" % stats)
         shot(c, "final-rush-end")
-        catch(c); tap(c, "[data-act=send]", what="Send to a friend")
+        moment_away(c)
+        catch(c); tap(c, ".ru-panel [data-act=send]", what="Challenge")
         msg = sent(c) or ""
         m = re.search(r"\?rush=(\d+)&s=(\d+)&cat=height&lvl=normal", msg)
         check(bool(m) and m.group(2) == str(rights), "the link carries the tiles, the score, the category and the level")
-        check(("%d placed right in 60 seconds" % rights) in msg and "Triviw · Rush · " + DECKS["height"]["name"] in msg, "the words say the score")
-        # A friend's phone: the same first tile, and the score to beat.
+        check(("%d right in 60 seconds" % rights) in msg, "the words say the score")
         if m:
             fresh(c, url=msg[msg.index("http"):].split()[0], dev="rushdev2")
-            check(ru_state(c) == "rush", "the link opens straight into Rush")
-            st = rush_state(c)
-            check(st["hand"] == first_hand, "the friend gets the same tiles (%s / %s)" % (st["hand"], first_hand))
-            check(("A friend placed %d" % rights) in text_of(c), "the friend sees the score to beat")
+            wait_state(c, "ready")
+            check(board(c)["hand"] == first_hand, "the friend gets the same tiles")
             check("rush=" not in c.eval("return location.href"), "the address is tidied after opening")
 
 def tot_cards(c):
@@ -376,22 +386,25 @@ def tot():
             hi = a if CARD[a][1]["value"] > CARD[b][1]["value"] else b
             tap(c, ".ru-x-pick[data-card='%s']" % hi, wait=0.9, what="the higher one")
             streak += 1
-            check(text_of(c, ".ru-x-streak") == "%d in a row" % streak, "the higher one is right: %d in a row" % streak)
+            check(text_of(c, ".ru-streak").replace("\n", " ") == "%d in a row" % streak, "the higher one is right: %d in a row" % streak)
         a, b = tot_cards(c)
         lo = a if CARD[a][1]["value"] < CARD[b][1]["value"] else b
         tap(c, ".ru-x-pick[data-card='%s']" % lo, wait=0.2, what="the lower one")
         check(c.eval("return !!document.querySelector('.ru-x-pick.lose') && !!document.querySelector('.ru-x-pick.win')"), "a wrong tap shows which was higher")
         wait_state(c, "tot-end", 3)
-        check(ru_state(c) == "tot-end" and text_of(c, ".ru-x-big") == str(streak), "one wrong ends it, the score is the streak")
+        time.sleep(0.3)
+        check(ru_state(c) == "tot-end" and text_of(c, "#ru-end-title") == "%d in a row" % streak, "one wrong ends it, on Classic's end panel")
+        check(c.eval("return !!document.querySelector('.ru-x-tot .ru-info .ru-plain[data-act=exit]') && !!document.querySelector('.ru-x-tot .ru-title')"), "This or that wears Classic's header")
+        moment_away(c)
         check(store(c, "tot:best:normal:founded") == streak, "the best is kept")
-        catch(c); tap(c, "[data-act=send]", what="Send to a friend")
+        catch(c); tap(c, ".ru-panel [data-act=send]", what="Challenge")
         msg = sent(c) or ""
         m = re.search(r"\?tot=(\d+)&s=(\d+)&cat=founded&lvl=normal", msg)
         check(bool(m) and m.group(2) == str(streak), "the link carries the pairs and the score")
         if m:
             fresh(c, url=msg[msg.index("http"):].split()[0], dev="totdev02")
             check(ru_state(c) == "tot" and sorted(tot_cards(c)) == sorted(firsts), "the friend gets the same first pair")
-            check(("A friend got %d in a row" % streak) in text_of(c), "the friend sees the score to beat")
+            check(("Your friend got %d in a row" % streak) in text_of(c), "the friend sees the score to beat")
 
 def rank_by_taps(c, order, auto_last=True):
     """Taps items in this order (item numbers); the last one fills itself in where it does."""
@@ -419,6 +432,7 @@ def settle():
         check(c.eval("return [...document.querySelectorAll('.ru-item')].every(x => x.dataset.rank)"), "the last item fills itself in")
         type_in(c, ".ru-settle-first .ru-in", "Asha")
         tap(c, "[data-act=done]", what="Done"); wait_state(c, "settle-result")
+        moment_away(c)
         check("Only you so far" in text_of(c), "with only you, it waits for the group")
         code = (store(c, "debates") or [None])[-1]
         check(bool(code) and re.fullmatch(r"[a-z0-9]{5}", code or ""), "the debate has a short code")
@@ -442,6 +456,7 @@ def settle():
         check("Someone called asha has ranked already" in text_of(c, ".ru-err"), "a name already taken is refused, whatever its capitals")
         type_in(c, ".ru-settle-rank .ru-in", "Ravi")
         tap(c, "[data-act=done]", what="Done"); wait_state(c, "settle-result")
+        moment_away(c)
         orders["Ravi"] = b_order
         check("2 people ranked" in text_of(c), "after ranking, the result: 2 people")
         check("you and asha" in text_of(c, ".ru-calls").lower(), "with two, it says how alike you are")
@@ -646,10 +661,11 @@ def counts():
         wait_state(c, "ready")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
         c.eval(FREEZE)
-        open_how(c); tap(c, "[data-how=rush]", what="Rush"); wait_state(c, "rush")
-        tap(c, ".ru-x-slot", what="a + on the Rush path")
-        c.eval("window.__t += 70000; return 1"); wait_state(c, "rush-end", 3)
-        catch(c); tap(c, "[data-act=send]", what="Send to a friend"); time.sleep(0.5)
+        open_how(c); tap(c, "[data-how=rush]", what="Rush"); wait_state(c, "ready")
+        c.eval("document.querySelector('.ru-gap').click(); return 1"); time.sleep(0.9)
+        c.eval("window.__t += 70000; return 1"); wait_state(c, "over", 4)
+        moment_away(c)
+        catch(c); tap(c, ".ru-panel [data-act=send]", what="Challenge"); time.sleep(0.5)
     got = counted()
     core = ["open::daily", "play:daily:", "play:rush:all", "end:rush:all", "share::rush"]
     missing = [w for w in core if not any(g.startswith(w) for g in got)]
@@ -745,7 +761,168 @@ def gameover():
         check(left == 0, "at the end nothing stays under Next tile (%d left)" % left)
         shot(c, "final-gameover-desktop")
 
-PARTS = {"names": names, "gameover": gameover, "tabs": tabs, "how": how, "rush": rush, "tot": tot, "settle": settle, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
+def bubble():
+    """The fact sits in a white bubble beside the tile just placed (his pick), on the other side of
+    the road, level with it, covering no tile; wrong says which way and how far; it goes when you
+    pick up the next tile. No fact card at the top any more."""
+    import json as _j
+    with phone() as c:
+        fresh(c)
+        open_how(c, "water"); tap(c, "[data-how=classic]", what="Classic"); wait_state(c, "ready")
+        def look():
+            return c.eval("""const b = document.querySelector('.ru-bubble'); if (!b) return null;
+              const r = b.getBoundingClientRect(), t = document.querySelector('.ru-tile[data-id="' + b.dataset.for + '"]').getBoundingClientRect();
+              const others = [...document.querySelectorAll('.ru-tile')].filter(x => x.dataset.id !== b.dataset.for).map(x => x.getBoundingClientRect());
+              const hit = others.some(o => !(o.right <= r.left || o.left >= r.right || o.bottom <= r.top || o.top >= r.bottom));
+              return { chip: b.querySelector('.chip').textContent, side: b.dataset.side, dy: Math.abs((r.top + r.height / 2) - (t.top + t.height / 2)),
+                apart: r.right <= t.left + 1 || r.left >= t.right - 1, hit: hit, top: !!document.querySelector('.ru-fact') }""")
+        place(c, True, 1.4)
+        b = look()
+        check(b and b["chip"] == "Right", "a right tile gets a bubble saying Right %s" % b)
+        check(b and b["apart"] and b["dy"] < 8, "the bubble sits beside the tile, level with it")
+        check(b and not b["hit"], "the bubble covers no other tile")
+        check(b and not b["top"], "no fact card at the top of the board")
+        shot(c, "final-bubble")
+        place(c, False, 1.6)
+        b = look()
+        check(b and re.fullmatch(r"(Higher|Lower), \d+ places?", b["chip"] or ""), "a wrong tile says which way and how far (%s)" % (b and b["chip"]))
+        check(b and not b["hit"], "the wrong bubble covers no other tile either")
+        c.eval("document.querySelector('.ru-gap').click(); return 1"); time.sleep(0.15)
+        check(not c.eval("const b = document.querySelector('.ru-bubble'); return !!b && !b.classList.contains('out')"), "picking up the next tile sends the bubble away")
+
+def drag():
+    """Pick up and part (his pick): the tile rides just above the finger, the road opens a
+    tile-sized slot where it will land, and letting go places it there. The + is unchanged."""
+    with phone() as c:
+        fresh(c)
+        open_how(c, "height"); tap(c, "[data-how=classic]", what="Classic"); wait_state(c, "ready")
+        place(c, True, 1.4); place(c, True, 1.4)
+        def touch(kind, x=0, y=0): c.send("Input.dispatchTouchEvent", type=kind, touchPoints=[] if kind == "touchEnd" else [{"x": x, "y": y, "id": 1}])
+        hx, hy = c.eval("const r = document.querySelector('.ru-hand').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]")
+        touch("touchStart", hx, hy); time.sleep(0.05)
+        tx, ty = hx - 20, 300
+        for k in range(10): touch("touchMove", hx + (tx - hx) * (k + 1) / 10, hy + (ty - hy) * (k + 1) / 10); time.sleep(0.03)
+        time.sleep(0.45)
+        got = c.eval("""const h = document.querySelector('.ru-hold').getBoundingClientRect(), s = document.querySelector('.ru-gap.here');
+          return { x: h.left + h.width / 2, y: h.top + h.height / 2, focus: document.querySelector('.ru').dataset.focus,
+                   slot: s ? (r => [r.width, r.height])(s.querySelector('.dot').getBoundingClientRect()) : null }""")
+        # It rides the finger sideways, and over an open slot settles most of the way into it.
+        check(abs(got["x"] - tx) < 14 and abs(got["y"] - (ty - 62)) < 48, "the tile rides just above the finger (%.0f,%.0f vs %.0f,%.0f)" % (got["x"], got["y"], tx, ty - 62))
+        sy = c.eval("const r = document.querySelector('.ru-gap.here .dot').getBoundingClientRect(); return r.top + r.height / 2")
+        check(abs(got["y"] - sy) < abs((ty - 62) - sy) + 1, "over a slot, the tile leans into it")
+        check(got["slot"] and got["slot"][0] > 100 and got["slot"][1] > 40, "a tile-sized slot opens where it will land %s" % got["slot"])
+        focus = int(got["focus"]) if got["focus"] not in (None, "") else None
+        line = board(c)["line"]; hand = board(c)["hand"]
+        touch("touchEnd"); time.sleep(1.6)
+        after = board(c)["line"]
+        check(hand in after, "letting go places the tile")
+        right = sum(1 for i in line if CARD[i][1]["value"] < CARD[hand][1]["value"])
+        check(focus is not None and (after.index(hand) == focus) == (focus == right), "it lands in the slot that was open (space %s)" % focus)
+
+def streak():
+    """The streak (his picks): any finished game keeps it, once a day; a freeze every 7 days, up to
+    2, covers a missed day by itself; more missed days than freezes end it; the moment, the pill,
+    the calendar."""
+    import datetime as dt
+    today = dt.date.today(); d = lambda k: (today - dt.timedelta(days=k)).isoformat()
+    def quick_rush(c):
+        c.eval(FREEZE)
+        open_how(c); tap(c, "[data-how=rush]", what="Rush"); wait_state(c, "ready")
+        c.eval("document.querySelector('.ru-gap').click(); return 1"); time.sleep(0.9)
+        c.eval("window.__t += 70000; return 1"); wait_state(c, "over", 4); time.sleep(1.2)
+    with phone() as c:
+        fresh(c)
+        check(c.eval("return document.querySelector('.ru-streakpill').dataset.state") == "dozing", "before any game the fire dozes")
+        quick_rush(c)
+        check(c.eval("return !!document.querySelector('.ru-moment')") and "1" in text_of(c, ".ru-moment .n"), "the day's first game shows the streak moment: 1")
+        s1 = store(c, "streak")
+        check(s1["n"] == 1 and s1["last"] == today.isoformat(), "one game starts a streak of 1 %s" % s1)
+        c.eval("document.querySelector('[data-act=moment-continue]').click(); return 1"); time.sleep(0.4)
+        tap(c, ".ru-panel [data-act=again]", what="Play again"); wait_state(c, "ready")
+        c.eval("document.querySelector('.ru-gap').click(); return 1"); time.sleep(0.9)
+        c.eval("window.__t += 140000; return 1"); wait_state(c, "over", 4); time.sleep(1.2)
+        check(not c.eval("return !!document.querySelector('.ru-moment')") and store(c, "streak")["n"] == 1, "a second game the same day adds nothing")
+        c.eval("document.querySelector('.ru-panel [data-act=home]').click(); return 1"); wait_state(c, "home")
+        check(c.eval("return document.querySelector('.ru-streakpill').dataset.state") == "lit", "after playing, the home's fire is lit")
+        # Day 7 earns a freeze and is a milestone.
+        fresh(c, extra={"streak": {"n": 6, "last": d(1), "best": 6, "freezes": 0, "played": [d(k) for k in range(1, 7)], "frozen": []}})
+        quick_rush(c)
+        s7 = store(c, "streak")
+        check(s7["n"] == 7 and s7["freezes"] == 1, "day 7 earns a freeze %s" % {k: s7[k] for k in ("n", "freezes")})
+        check("streak freeze" in text_of(c, ".ru-moment") and c.eval("return !!document.querySelector('.ru-moment.big [data-act=share-streak]')"), "day 7 is a milestone, with Share and the freeze")
+        shot(c, "final-streak-moment")
+        # One missed day, one freeze: saved.
+        fresh(c, extra={"streak": {"n": 12, "last": d(2), "best": 12, "freezes": 1, "played": [d(k) for k in range(2, 14)], "frozen": []}})
+        time.sleep(0.6)
+        sf = store(c, "streak")
+        check(sf["n"] == 12 and sf["freezes"] == 0 and d(1) in sf["frozen"] and sf["last"] == d(1), "a freeze covers the missed day; the streak stays 12 %s" % {k: sf[k] for k in ("n", "freezes", "last")})
+        check("Your streak is safe" in text_of(c, ".ru-moment"), "coming back, it says a freeze saved it")
+        shot(c, "final-streak-saved")
+        # Two missed days, one freeze: ended.
+        fresh(c, extra={"streak": {"n": 9, "last": d(3), "best": 9, "freezes": 1, "played": [d(k) for k in range(3, 12)], "frozen": []}})
+        time.sleep(0.6)
+        sl = store(c, "streak")
+        check(sl["n"] == 0 and sl["best"] == 9, "more missed days than freezes ends it, keeping the best")
+        check("Your streak ended" in text_of(c, ".ru-moment"), "coming back, it says the streak ended")
+        # The calendar.
+        fresh(c, extra={"streak": {"n": 3, "last": d(0), "best": 5, "freezes": 1, "played": [d(0), d(1), d(3)], "frozen": [d(2)]}})
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
+        kinds = c.eval("return Object.fromEntries([...document.querySelectorAll('.ru-cal2 .c[data-kind]')].map(x => [x.textContent, x.dataset.kind]).filter(x => x[1] !== 'none'))")
+        want = {str(int(x[8:])): "played" for x in (d(0), d(1), d(3)) if x[:7] == today.isoformat()[:7]}
+        if d(2)[:7] == today.isoformat()[:7]: want[str(int(d(2)[8:]))] = "frozen"
+        check(kinds == want, "the calendar marks played and frozen days %s" % kinds)
+        check("1 of 2 freezes" in text_of(c, ".ru-streakcard"), "You shows the freezes waiting")
+        shot(c, "final-streak-you")
+        m = c.eval("""const m = Triviw.merge, a = {streak: {n: 4, last: '2026-11-07', best: 6, played: ['2026-11-07'], frozen: []}}, b = {streak: {n: 5, last: '2026-11-08', best: 5, played: ['2026-11-08'], frozen: ['2026-11-05']}};
+          const x = m(a, b).streak; return [x.n, x.last, x.best, x.played.length, x.frozen.length, JSON.stringify(m(m(a, b), b)) === JSON.stringify(m(a, b))]""")
+        check(m == [5, "2026-11-08", 6, 2, 1, True], "two devices' streaks join: the later day, the best, every day played %s" % m)
+
+def gone():
+    """Stars are gone; the first game has no tutorial; the reminder switch is offered; the Rush
+    timer shows tenths; the new category names say what's compared."""
+    with phone() as c:
+        c.goto(BASE + "config.js", settle=0.05); c.eval("localStorage.clear(); return 1"); c.goto(BASE, settle=1.2)
+        open_how(c, "price"); tap(c, "[data-how=classic]", what="Classic"); wait_state(c, "ready"); time.sleep(0.6)
+        check(not c.eval("return !!document.querySelector('.ru-hints, .ru-hint, .ru-tool, .ru-stars')"), "the first game has no tutorial, and no star buttons")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.3)
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); time.sleep(0.3)
+        c.eval("document.querySelector('[data-act=settings]').click(); return 1"); time.sleep(0.3)
+        check("Evening reminder" in text_of(c), "Settings offers the evening reminder")
+        c.eval("document.querySelector('.ru-tab, [data-act=back]') && document.querySelector('[data-act=back]').click(); return 1"); time.sleep(0.2)
+        c.eval("document.querySelector('.ru-tab[data-tab=cats]').click(); return 1"); time.sleep(0.3)
+        names = c.eval("return [...document.querySelectorAll('.ru-cat-name')].map(x => x.textContent)")
+        check("Water to produce" in names and "Water to make it" not in names and "Films by year" in names, "category names say what's compared")
+
+def reminders():
+    """The reminder's database rules: who is due at their local 8 pm, once a day, never after
+    playing, and nothing without the job's secret."""
+    st_, _ = rpc("save_reminder", {"dev": "remdev01", "endpoint": "http://not-https.example/x", "p256dh": "k", "auth": "a", "tz_min": 0})
+    check(st_ == 400, "only https push addresses are kept")
+    st_, _ = rpc("due_reminders", {"secret": "guess"})
+    check(st_ == 403, "the due list needs the job's secret")
+    sql("insert into private.settings (k, v) values ('remind', 'job-secret') on conflict (k) do update set v = excluded.v")
+    hour_now = int(sql("select extract(hour from now() at time zone 'UTC')"))
+    # A device whose local time is 20:xx now: offset in minutes behind UTC.
+    tz = (hour_now - 20) * 60
+    tz = ((tz + 720) % 1440) - 720
+    for dev in ("remdev01", "remdev02"):
+        st_, ok = rpc("save_reminder", {"dev": dev, "endpoint": "https://push.example/" + dev, "p256dh": "k", "auth": "a", "tz_min": tz})
+        check(st_ == 200 and ok is True, "a device can ask for the reminder (%s)" % st_)
+    st_, ok = rpc("save_reminder", {"dev": "remdev01", "endpoint": "https://push.example/remdev01b", "p256dh": "k", "auth": "a", "tz_min": tz})
+    check(st_ == 200 and sql("select endpoint from reminders where dev = 'remdev01'").endswith("01b"), "asking again updates the same device")
+    local_today = sql("select ((now() at time zone 'UTC') - make_interval(mins => %d))::date" % tz)
+    rpc("reminder_played", {"dev": "remdev02", "day": local_today})
+    st_, due = rpc("due_reminders", {"secret": "job-secret"})
+    devs = sorted(x["dev"] for x in due) if st_ == 200 else due
+    check(devs == ["remdev01"], "at their 8 pm, only the device that hasn't played is due %s" % devs)
+    st_, due2 = rpc("due_reminders", {"secret": "job-secret"})
+    check(st_ == 200 and due2 == [], "once reminded, not again that day")
+    rpc("stop_reminder", {"dev": "remdev01"})
+    check(sql("select count(*) from reminders where dev = 'remdev01'") == "0", "turning it off forgets the device")
+    out = subprocess.run(["psql", "-X", "-At", "-d", DB, "-c", "set role anon; select count(*) from public.reminders"], capture_output=True, text=True)
+    check("permission denied" in out.stderr, "the public role can't read the reminders table")
+
+PARTS = {"names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "gone": gone, "reminders": reminders, "tabs": tabs, "how": how, "rush": rush, "tot": tot, "settle": settle, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
@@ -760,6 +937,11 @@ FAULTS = [
     ("today's link ignored", JS, "if (q.get(\"p\") === \"today\") {", "if (q.get(\"p\") === \"never\") {", "links"),
     ("tabs too wide for a phone", CSS, ".ru-tab { min-width: 0; flex: 1 1 0; padding-inline: 2px; }", ".ru-tab { min-width: 80px; }", "tabs"),
     ("names may clash", "sql2", None, None, "settle"),
+    ("the bubble sits on the tile's own side", JS, "const x = tileLeft ? this.W / 2 + 18 : this.W / 2 - 18 - w;", "const x = tileLeft ? this.W / 2 - 18 - w : this.W / 2 + 18;", "bubble"),
+    ("a game doesn't keep the streak", JS, "    s.n += 1;\n    s.last = today;", "    s.n += 0;\n    s.last = today;", "streak"),
+    ("freezes don't cover a missed day", JS, "if ((s.freezes || 0) >= missed) {", "if (false) {", "streak"),
+    ("the tile snaps to the road instead of the finger", JS, 'if (focusY !== null && this.phase === "keys")', "if (focusY !== null)", "drag"),
+    ("the reminder comes even after playing", "sqlfn", ("create or replace function private.take_due_reminders()", "and coalesce(r.played_day, date '2000-01-01') <"), "and date '2000-01-01' <", "reminders"),
     ("nothing counted", JS, "if (!this.cloud) return;\n    this.cloud.rpc(\"count_event\"", "return;\n    this.cloud.rpc(\"count_event\"", "counts"),
 ]
 
@@ -791,6 +973,13 @@ def faults():
                 'ranked', exists (select 1 from public.debate_ranks r where r.code = d.code and r.dev = p_dev),
                 'ranks', (select jsonb_agg(jsonb_build_object('name', r.name, 'order', r.ord, 'table', r.at_table, 'me', r.dev = p_dev and not r.at_table) order by r.id) from public.debate_ranks r where r.code = d.code))
               from public.debates d where d.code = p_code $$;""")
+        elif where == "sqlfn":
+            src = open(os.path.join(REPO, "supabase", "migrations", "20261108000000_triviw.sql")).read()
+            mark, was = old
+            st0 = src.index(mark)
+            fn = src[st0:src.index("$$;", st0) + 3]
+            if was not in fn: check(False, "fault '%s' could not be planted" % what)
+            sql(fn.replace(was, new))
         elif where == "sql2":
             src = open(os.path.join(REPO, "supabase", "migrations", "20261108000000_triviw.sql")).read()
             start_ = src.index("create or replace function public.rank_debate")

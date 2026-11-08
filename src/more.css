@@ -158,3 +158,47 @@ button.ru-item { cursor: pointer; }
 
 /* On a computer, Friends and its games read as one column, like You and Settings. */
 .ru-page[data-page="friends"] .ru-page-in, .ru-page[data-page^="settle"] .ru-page-in, .ru-page[data-page^="knowme"] .ru-page-in { max-width: 680px; }
+
+/* The fact beside the tile you just placed (his pick, 8 Nov 2026): white, calm, pointing at the tile. */
+.ru-bubble { position: absolute; left: 0; bottom: 0; z-index: 26; box-sizing: border-box; padding: 9px 11px 10px; border-radius: 14px; background: var(--ru-surface); color: var(--ru-ink); box-shadow: 0 6px 18px rgba(23, 18, 43, 0.14); font-size: 12.5px; line-height: 1.35; pointer-events: none; animation: ru-bub-in 220ms cubic-bezier(.2, .9, .3, 1.2) both; }
+.ru-bubble.out { animation: ru-bub-out 180ms ease both; }
+.ru-bubble::after { content: ""; position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.ru-bubble[data-side="right"]::after { left: -5px; }
+.ru-bubble[data-side="left"]::after { right: -5px; }
+.ru-bubble .chip { display: inline-block; border-radius: 999px; padding: 1px 8px; font-weight: 800; font-size: 11.5px; background: #DDF8EC; color: #0F6B43; }
+.ru-bubble[data-ok="false"] .chip { background: #FFE5E1; color: #A3271A; }
+.ru-bubble b { display: block; margin-top: 4px; font-weight: 800; font-size: 13px; }
+.ru-bubble .fa { display: block; margin-top: 2px; color: var(--ru-muted); font-weight: 500; }
+@container rankup (max-width: 359px) { .ru-bubble { font-size: 11.5px; padding: 7px 9px 8px; } }
+@keyframes ru-bub-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ru-bub-out { to { opacity: 0; } }
+.ru[data-motion="reduce"] .ru-bubble { animation: none; }
+
+/* Rush's timer (his pick B): a thick bar that drains, the seconds inside in tenths. */
+.ru-rushbar { position: relative; height: 30px; margin: 2px 0 4px; border-radius: 999px; background: var(--ru-soft); overflow: visible; box-shadow: inset 0 0 0 2px rgba(23, 18, 43, 0.04); }
+.ru-rushbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--ru-violet); transition: background-color 200ms; }
+.ru-rushbar .t { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; letter-spacing: -0.3px; color: var(--ru-ink); font-variant-numeric: tabular-nums; }
+.ru-rushbar[data-low="true"] i { background: #E2402E; }
+.ru-rushbar[data-low="true"] .t { color: #B3261E; animation: ru-rush-pulse 1s ease-in-out infinite; }
+.ru[data-theme="dark"] .ru-rushbar[data-low="true"] .t { color: #FF9C91; }
+@keyframes ru-rush-pulse { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.18); } }
+.ru-minus { position: absolute; right: 8px; top: -6px; z-index: 3; padding: 1px 8px; border-radius: 999px; background: #E2402E; color: #FFFFFF; font-weight: 800; font-size: 13px; animation: ru-minus 900ms ease-out both; pointer-events: none; }
+@keyframes ru-minus { 0% { opacity: 0; transform: translateY(6px) scale(.8); } 15% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-12px); } }
+.ru[data-motion="reduce"] .ru-rushbar .t, .ru[data-motion="reduce"] .ru-minus { animation: none; }
+
+/* This or that wears its category's board colour, like Classic, under Classic's own header. */
+.ru-x-tot { padding-top: 4px; }
+.ru-x-tot .ru-xinfo { padding: 0; margin: 0 -6px 0 -8px; }
+.ru-x[data-r="1"] { background: var(--ru-b1); } .ru-x[data-r="2"] { background: var(--ru-b2); } .ru-x[data-r="3"] { background: var(--ru-b3); }
+.ru-x[data-r="4"] { background: var(--ru-b4); } .ru-x[data-r="5"] { background: var(--ru-b5); } .ru-x[data-r="6"] { background: var(--ru-b6); } .ru-x[data-r="7"] { background: var(--ru-b7); }
+.ru-x { max-width: none; }
+.ru-x > * { width: 100%; max-width: 540px; margin-left: auto; margin-right: auto; }
+.ru-x-pair { flex: 1; }
+
+/* Pick up and part (his pick, 8 Nov 2026): while a tile is in hand, the space it will land
+ * in opens on the road as a tile-sized slot; the tile lifts a little bigger in the hand. */
+.ru-board[data-drag] .ru-gap.here { opacity: 1; }
+.ru-board[data-drag] .ru-gap.here .dot { width: var(--ru-slot-w, 150px); height: 58px; padding: 0; border-radius: 16px; background: rgba(90, 63, 224, 0.1); box-shadow: inset 0 0 0 2.5px var(--ru-violet); color: transparent; transform: none; animation: ru-slot-in 160ms cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes ru-slot-in { from { scale: .6; opacity: 0; } to { scale: 1; opacity: 1; } }
+/* The lift is drawn in the tile's own transform (ui.js render): a CSS scale would also scale where it sits. */
+.ru[data-motion="reduce"] .ru-board[data-drag] .ru-gap.here .dot { animation: none; }

@@ -1,4 +1,4 @@
-/* RankUp's offline copy. scripts/build.mjs makes sw.js from this file, with the
+/* Triviw's offline copy. scripts/build.mjs makes sw.js from this file, with the
  * version and the list of files filled in: edit this one, not sw.js.
  *
  * The game's own files always come from the network first, so a new version is
@@ -45,5 +45,24 @@ self.addEventListener("fetch", (e) => {
       clearTimeout(slow);
       saved().then((hit) => answer(hit || Response.error()));
     });
+  }));
+});
+
+// The evening reminder (his pick, 8 Nov 2026): the server sends an empty push around 8 pm to
+// players who asked for it and haven't played today; this shows it. Tapping it opens the game.
+self.addEventListener("push", (e) => {
+  e.waitUntil(self.registration.showNotification("Triviw", {
+    body: "One game keeps your streak going.",
+    icon: "icons/icon-192.png",
+    badge: "icons/icon-192.png",
+    tag: "streak",
+    renotify: false
+  }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+    const open = list.find((c) => c.url.indexOf(self.registration.scope) === 0);
+    return open ? open.focus() : self.clients.openWindow("./");
   }));
 });
