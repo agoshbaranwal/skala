@@ -17,8 +17,11 @@ const decks = JSON.stringify({ decks: index.decks.map((d) => JSON.parse(fs.readF
 
 // A guard: on 4 Nov 2026 a bad text replacement inflated the stylesheet to
 // 35 MB and the build shipped it. Refuse anything far past the real sizes, before writing.
-for (const [name, text, max] of [["rankup.js", js, 300 * 1024], ["rankup.css", css, 110 * 1024], ["decks.json", decks, 2 * 1024 * 1024]]) {
+// What a phone downloads is the gzipped size: that is the budget that matters (raw has a loose cap).
+for (const [name, text, max, maxGz] of [["rankup.js", js, 400 * 1024, 120 * 1024], ["rankup.css", css, 130 * 1024, 26 * 1024], ["decks.json", decks, 2 * 1024 * 1024, 400 * 1024]]) {
   if (Buffer.byteLength(text) > max) { console.error("build refused: dist/" + name + " is " + (Buffer.byteLength(text) / 1024).toFixed(0) + " KB, over " + max / 1024 + " KB"); process.exit(1); }
+  const gz = zlib.gzipSync(text).length;
+  if (gz > maxGz) { console.error("build refused: dist/" + name + " is " + (gz / 1024).toFixed(0) + " KB gzipped, over " + maxGz / 1024 + " KB"); process.exit(1); }
 }
 // And the stylesheet's braces must balance: one stray "}" silently drops the
 // rule after it (it happened once while editing).
@@ -55,7 +58,7 @@ const page = fs.readFileSync("index.html", "utf8")
 fs.writeFileSync("index.html", page);
 
 // The offline copy: this version's files, saved when the game is first opened.
-const icons = ["icons/icon-192.png", "icons/icon-512.png", "icons/apple-180.png"];
+const icons = ["icons/icon-192.png", "icons/icon-512.png", "icons/apple-180.png", "icons/favicon-32.png"];
 const files = ["./", "config.js", assets.css, assets.js, assets.decks, "manifest.webmanifest"].concat(icons);
 const sw = fs.readFileSync("src/sw.js", "utf8")
   .replace("__VERSION__", stamp(page + css + js + decks + config))
@@ -64,7 +67,12 @@ fs.writeFileSync("sw.js", sw);
 
 // site/ holds only what players get, so the scripts, tests and notes stay private.
 fs.rmSync("site", { recursive: true, force: true });
-for (const f of ["index.html", "config.js", "counts.html", "sw.js", "manifest.webmanifest", "og.png", "dist/rankup.js", "dist/rankup.css", "dist/decks.json", "icons/maskable-512.png"].concat(icons)) {
+const extra = ["robots.txt", "sitemap.xml", "privacy.html"]
+  .concat(fs.readdirSync("icons").filter((f) => f.endsWith(".png")).map((f) => "icons/" + f))
+  .concat(fs.existsSync("splash") ? fs.readdirSync("splash").filter((f) => f.endsWith(".png")).map((f) => "splash/" + f) : [])
+  .concat(fs.existsSync("shots") ? fs.readdirSync("shots").filter((f) => f.endsWith(".png")).map((f) => "shots/" + f) : [])
+  .concat(fs.existsSync(".well-known") ? fs.readdirSync(".well-known").map((f) => ".well-known/" + f) : []);
+for (const f of new Set(["index.html", "config.js", "counts.html", "sw.js", "manifest.webmanifest", "og.png", "dist/rankup.js", "dist/rankup.css", "dist/decks.json"].concat(icons, extra))) {
   fs.mkdirSync("site/" + f.split("/").slice(0, -1).join("/"), { recursive: true });
   fs.copyFileSync(f, "site/" + f);
 }

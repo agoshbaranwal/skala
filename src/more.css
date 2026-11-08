@@ -6,19 +6,6 @@
 .ru-tab { min-width: 0; flex: 1 1 0; padding-inline: 2px; }
 @container rankup (min-width: 640px) { .ru-tab { flex: none; min-width: 88px; padding-inline: 12px; } }
 
-/* How to play */
-.ru-howcard { gap: 12px; }
-.ru-how-k { align-self: flex-start; background: var(--ru-soft); border-radius: 999px; padding: 3px 10px; font-weight: 700; font-size: 13px; color: var(--ru-muted); }
-.ru-hows { display: flex; flex-direction: column; gap: 8px; }
-.ru-how { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px; border: 0; border-radius: 18px; background: var(--ru-soft); color: var(--ru-ink); text-align: left; cursor: pointer; }
-.ru-how:active { transform: scale(0.98); }
-.ru-how .art { flex: none; width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--ru-surface); }
-.ru-how[data-how="classic"] .art { background: var(--ru-sun); color: #17122B; }
-.ru-how[data-how="rush"] .art { background: var(--ru-coral); color: #17122B; }
-.ru-how[data-how="tot"] .art { background: var(--ru-c6); color: #17122B; }
-.ru-how .tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ru-how b { font-weight: 800; font-size: 17px; }
-.ru-how small { font-weight: 500; font-size: 13.5px; line-height: 1.3; color: var(--ru-muted); }
 
 /* A screen of its own: Rush and This or that */
 .ru-x { height: 100%; overflow-y: auto; max-width: 540px; margin: 0 auto; padding: 10px 16px calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 12px; }
@@ -52,6 +39,7 @@
 .ru-x-h { margin: 0; font-weight: 800; font-size: 26px; letter-spacing: -0.7px; line-height: 1.1; text-wrap: balance; }
 .ru-fcards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 @container rankup (min-width: 640px) { .ru-fcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ru-fintro { margin: -2px 2px 4px; max-width: 46ch; }
 .ru-fcard { display: flex; align-items: flex-start; gap: 14px; min-height: 112px; padding: 18px; border: 0; border-radius: 24px; color: #17122B; box-shadow: var(--ru-shadow); text-align: left; cursor: pointer; }
 .ru-fcard:active { transform: scale(0.99); }
 .ru-fcard.c-settle { background: #D9E9FF; }
@@ -158,6 +146,12 @@ button.ru-item { cursor: pointer; }
 
 /* This or that wears its category's board colour, like Classic, under Classic's own header. */
 .ru-x-tot { padding-top: 4px; }
+/* Higher: the two tiles fill the screen, head to head, with the "or" where they meet. */
+.ru-x-tot .ru-x-pair { flex: 1; min-height: 0; justify-content: stretch; gap: 0; padding: 4px 0 6px; }
+.ru-x-tot .ru-x-pick { flex: 1 1 0; min-height: 140px; max-height: 300px; border-radius: 26px; box-shadow: var(--ru-shadow-up); }
+.ru-x-tot .ru-x-pick b { font-size: 26px; text-wrap: balance; }
+.ru-x-tot .ru-x-pick .val { font-size: 38px; letter-spacing: -1.2px; }
+.ru-x-tot .ru-x-or { position: relative; z-index: 2; flex: none; width: 48px; height: 48px; margin: -12px 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--ru-primary); color: var(--ru-primary-ink); font-size: 15px; box-shadow: 0 0 0 5px var(--ru-x-bg, rgba(255, 255, 255, 0.6)), var(--ru-shadow-up); }
 .ru-x-tot .ru-xinfo { padding: 0; margin: 0 -6px 0 -8px; }
 .ru-x[data-r="1"] { background: var(--ru-b1); } .ru-x[data-r="2"] { background: var(--ru-b2); } .ru-x[data-r="3"] { background: var(--ru-b3); }
 .ru-x[data-r="4"] { background: var(--ru-b4); } .ru-x[data-r="5"] { background: var(--ru-b5); } .ru-x[data-r="6"] { background: var(--ru-b6); } .ru-x[data-r="7"] { background: var(--ru-b7); }

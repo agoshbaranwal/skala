@@ -1,11 +1,12 @@
 /* Triviw — the rest of the game (his final decisions, 8 Nov 2026). Load after ui.js.
  *
- *   How to play: from Quick play or any category, Classic, Rush or This or that.
- *   Rush: 60 seconds to place as many as you can; a wrong one costs 3 seconds.
- *   This or that: two at a time, tap the higher; one wrong and it's over.
+ *   Three ways to play the one game (the home picks one; a category tap starts it at once):
+ *   Classic (in ui.js), Rush: 60 seconds to place as many as you can, a wrong one costs 3
+ *   seconds; Higher (his "this or that", renamed 9 Nov 2026): two at a time, tap the higher
+ *   one, one wrong and it's over.
  *   Friends (a tab): Settle it (everyone ranks the same list) and Know me (friends
  *     guess your order). He said both get repurposed later; for now they are as tried.
- *   Links: today's puzzle opens straight into it; a friend's Rush, This or that,
+ *   Links: today's puzzle opens straight into it; a friend's Rush, Higher,
  *     Know me or debate opens on it.
  *   The server (Supabase, or the Mac's stand-in tools/dev-cloud.mjs, same calls):
  *     Settle it's debates, saved progress for players who choose to sign in (never a
@@ -89,6 +90,7 @@
   // `again`: the same screen drawn anew (its clock keeps running).
   App.prototype.xScreen = function (state, kids, again) {
     if (this.el.dataset.paged !== undefined) this.from = this.el.dataset.state;
+    this.pageNow = { state: state, tab: null };
     if (again) this.clearLayers(); else this.leave();
     this.el.dataset.state = state;
     if (this.el.dataset.paged !== undefined) { delete this.el.dataset.paged; if (this.el.dataset.scroll === "page") root.scrollTo(0, 0); }
@@ -130,35 +132,6 @@
     this.st.set("stats", s);
   };
 
-  // ---- how to play: Classic, Rush or This or that ------------------------------------
-
-  App.prototype.howToPlay = function (deck) {
-    const lvl = this.level(), was = this.st.get("how", "classic");
-    const go = (how) => {
-      close();
-      this.st.set("how", how);
-      if (how === "rush") this.rush({ deck: deck });
-      else if (how === "tot") this.tot({ deck: deck });
-      else if (deck) this.start(deck, false);
-      else this.quickPlay();
-    };
-    const opt = (how, name, sub) => h("button", { class: "ru-how", type: "button", "data-how": how, onclick: () => go(how) },
-      h("span", { class: "art", "aria-hidden": "true" }, icon(ICON[how], 26, "currentColor", 2.3)),
-      h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: sub })));
-    const card = h("section", { class: "ru-stopcard ru-howcard", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-how-title" },
-      h("span", { class: "ru-how-k", text: deck ? LEVEL_NAMES[lvl] : "Quick play · " + LEVEL_NAMES[lvl] }),
-      h("h3", { id: "ru-how-title", text: deck ? deck.name : "Any category" }),
-      h("div", { class: "ru-hows" },
-        opt("classic", "Classic", "Three hearts. Build the path as far as you can."),
-        opt("rush", "Rush", RUSH_TIME + " seconds. Place as many as you can."),
-        opt("tot", "This or that", "Two at a time. Tap the higher one.")),
-      h("button", { class: "ru-btn", type: "button", "data-act": "how-close", text: "Cancel", onclick: () => close() }));
-    const close = this.overlay(card, null, false);
-    // It starts on the way you played last (a focus ring shows only for keys).
-    const b = card.querySelector('[data-how="' + was + '"]');
-    if (b) b.focus({ preventScroll: true });
-  };
-
   // A friend's score, when the link carried one.
   function beatLine(score, given, what) {
     if (given === null || given === undefined) return null;
@@ -169,7 +142,7 @@
 
   /* 60 seconds from your first touch; a wrong tile costs 3. Rounds of 5 tiles on the same
    * road as Classic (his rule: similar games look the same), a new category each round in
-   * Quick play. The timer is a thick bar that drains, in tenths of a second (his pick B);
+   * a Mix. The timer is a thick bar that drains, in tenths of a second (his pick B);
    * under 10 seconds it turns red and pulses, under 5 it ticks. A seed gives a friend the
    * same tiles. */
   App.prototype.rush = function (o) {
@@ -269,7 +242,7 @@
     this.note("end", "rush", r.scope, r.right);
     if (this.gameDone) this.gameDone("rush");
     const words = beatLine(r.right, r.given) || (newBest && r.best0 ? "New best (was " + r.best0 + ")." : "Your best: " + Math.max(r.best0, r.right) + ".");
-    const where = r.deck0 ? r.deck0.name : "Quick play";
+    const where = r.deck0 ? r.deck0.name : "Mix";
     const text = this.o.title + " · Rush · " + where + "\n" + r.right + " right in " + RUSH_TIME + " seconds\n" + tickRow(r.marks.slice(0, 30));
     const link = this.linkWith({ rush: r.seed, s: r.right, cat: r.scope, lvl: r.lvl });
     const art = newBest || (r.given !== null && r.right > r.given) ? "trophy" : r.right >= 5 ? "medal" : "flag";
@@ -279,7 +252,7 @@
     this.say(r.right + " right in " + RUSH_TIME + " seconds. " + words);
   };
 
-  // ---- This or that -----------------------------------------------------------------------
+  // ---- Higher (his "this or that") --------------------------------------------------------
 
   /* Two things; tap the one that's higher. One wrong and the run ends. Pairs start far
    * apart in their category and get closer as you go; how far apart is counted in
@@ -361,8 +334,8 @@
       this.note("end", "tot", scope, streak);
       if (this.gameDone) this.gameDone("tot");
       const words = beatLine(streak, given) || (newBest && best0 ? "New best (was " + best0 + ")." : "Your best: " + Math.max(best0, streak) + ".");
-      const where = deck0 ? deck0.name : "Quick play";
-      const text = this.o.title + " · This or that · " + where + "\n" + streak + " in a row";
+      const where = deck0 ? deck0.name : "Mix";
+      const text = this.o.title + " · Higher · " + where + "\n" + streak + " in a row";
       const link = this.linkWith({ tot: seed, s: streak, cat: scope, lvl: lvl });
       this.el.dataset.state = "tot-end";
       this.endPanel({ title: streak + " in a row", sub: words, marks: marks, art: newBest || (given !== null && streak > given) ? "trophy" : streak >= 5 ? "medal" : "flag",
@@ -375,16 +348,20 @@
     show();
   };
 
-  // ---- the streak: days you played (his picks, 8 Nov 2026) ----------------------------------
+  // ---- the streak: days you played (his picks, 8 Nov 2026; finished 9 Nov) --------------------
 
   /* Any finished game keeps it (one a day is enough). A freeze arrives every 7 days, up to 2
-   * waiting, and covers a missed day by itself. Days are the player's own calendar days.
+   * waiting, and covers a missed day by itself. If a streak ends after a short miss, finishing
+   * 3 games on the day you come back brings it back (Duolingo's "earn back": free, never sold).
+   * Days are the player's own calendar days; a clock that runs backwards breaks nothing.
    * "Streak" is days and the fire; tiles right one after another are "in a row". */
-  const MILESTONES = [7, 30, 50, 100, 200, 365, 500, 1000], FREEZE_EVERY = 7, FREEZE_MAX = 2;
+  const MILESTONES = [7, 30, 50, 100, 200, 365, 500, 1000], FREEZE_EVERY = 7, FREEZE_MAX = 2, REPAIR_GAMES = 3;
   const pad2 = (n) => (n < 10 ? "0" : "") + n;
   const localDay = (d) => { d = d || new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); };
   const dayNo = (x) => Math.round(Date.UTC(+x.slice(0, 4), +x.slice(5, 7) - 1, +x.slice(8, 10)) / 86400000);
   const dayOf = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
+  const isMilestone = (n) => MILESTONES.indexOf(n) >= 0 || (n > 1000 && n % 365 === 0);
+  const nextMilestone = (n) => MILESTONES.find((m) => m > n) || (Math.floor(n / 365) + 1) * 365;
 
   App.prototype.streak = function () {
     let s = this.st.get("streak", null), changed = false;
@@ -395,17 +372,21 @@
       if (dd && dd.last && dd.n && dayNo(localDay()) - dayNo(dd.last) <= 1) { s.n = dd.n; s.last = dd.last; s.played = [dd.last]; }
       if (dd) { s.best = Math.max(dd.best || 0, dd.n || 0); changed = true; } // nothing to keep yet otherwise
     }
-    // Days missed since the last game: freezes cover them, or the streak ends.
     const today = dayNo(localDay());
+    // A chance to bring an ended streak back lasts until the end of the day it was offered.
+    if (s.repair && s.repair.day !== localDay()) { delete s.repair; changed = true; }
+    // Days missed since the last game: freezes cover them, or the streak ends.
     if (s.n > 0 && s.last && dayNo(s.last) < today - 1) {
       const missed = today - 1 - dayNo(s.last);
       if ((s.freezes || 0) >= missed) {
         for (let k = 1; k <= missed; k++) s.frozen = (s.frozen || []).concat([dayOf(dayNo(s.last) + k)]);
         s.freezes -= missed;
         s.last = dayOf(today - 1);
-        s.notice = { kind: "frozen", days: missed, n: s.n };
+        s.notice = { kind: "frozen", days: missed, n: s.n, left: s.freezes };
       } else {
-        s.notice = { kind: "lost", n: s.n };
+        s.notice = { kind: "lost", n: s.n, best: Math.max(s.best || 0, s.n) };
+        // A short miss can be won back today; a long one can't.
+        if (missed <= 2 && s.n >= 3) s.repair = { n: s.n, from: s.last, day: localDay(), games: 0 };
         s.n = 0;
       }
       s.frozen = (s.frozen || []).slice(-200);
@@ -414,26 +395,49 @@
     if (changed) this.st.set("streak", s);
     return s;
   };
-  App.prototype.playedToday = function () { return this.streak().last === localDay(); };
+  App.prototype.playedToday = function () { const s = this.streak(); return !!s.last && dayNo(s.last) >= dayNo(localDay()); };
 
   // A game finished: the day's first one keeps the streak, and gets its moment.
   App.prototype.gameDone = function () {
     const s = this.streak(), today = localDay();
-    if (s.last === today) return null;
-    const from = s.n;
-    s.n += 1;
-    s.last = today;
-    s.best = Math.max(s.best || 0, s.n);
-    s.played = (s.played || []).concat([today]).slice(-400);
-    let freeze = false;
-    if (s.n % FREEZE_EVERY === 0 && (s.freezes || 0) < FREEZE_MAX) { s.freezes = (s.freezes || 0) + 1; freeze = true; }
-    this.st.set("streak", s);
+    let m = null;
+    if (s.repair && s.repair.day === today) {
+      s.repair.games += 1;
+      if (s.repair.games >= REPAIR_GAMES) {
+        // Brought back: the missed days count as saved, and today counts too.
+        const old = s.repair.n, gapFrom = dayNo(s.repair.from);
+        for (let k = gapFrom + 1; k < dayNo(today); k++) s.frozen = (s.frozen || []).concat([dayOf(k)]);
+        const from = s.n;
+        s.n = old + 1; s.last = today; s.best = Math.max(s.best || 0, s.n);
+        if ((s.played || []).indexOf(today) < 0) s.played = (s.played || []).concat([today]).slice(-400);
+        delete s.repair;
+        this.st.set("streak", s);
+        m = { from: from, to: s.n, kind: "repaired", freeze: false, milestone: false, best: false };
+      } else this.st.set("streak", s);
+    }
+    if (!m) {
+      if (s.last && dayNo(s.last) >= dayNo(today)) { this.syncStreak(s); return null; } // already counted today (or the clock went back)
+      const from = s.n, yesterday = dayOf(dayNo(today) - 1), prevBest = s.best || 0;
+      const kind = from === 0 ? (prevBest > 0 ? "restart" : "first") : (s.frozen || []).indexOf(yesterday) >= 0 ? "thawed" : "extend";
+      s.n += 1;
+      s.last = today;
+      s.best = Math.max(prevBest, s.n);
+      s.played = (s.played || []).concat([today]).slice(-400);
+      let freeze = false;
+      if (s.n % FREEZE_EVERY === 0 && (s.freezes || 0) < FREEZE_MAX) { s.freezes = (s.freezes || 0) + 1; freeze = true; }
+      this.st.set("streak", s);
+      m = { from: from, to: s.n, kind: kind, freeze: freeze, milestone: isMilestone(s.n), best: s.n > prevBest && prevBest >= 3, repair: s.repair ? REPAIR_GAMES - s.repair.games : 0, oldN: s.repair ? s.repair.n : 0, prevBest: prevBest };
+    }
     if (this.cloud && this.st.get("reminder", false)) this.cloud.rpc("reminder_played", { dev: this.dev(), day: today });
-    const m = { from: from, to: s.n, freeze: freeze, milestone: MILESTONES.indexOf(s.n) >= 0 || (s.n > 1000 && s.n % 365 === 0) };
-    this.note("streak", null, m.milestone ? "milestone" : null, s.n);
+    this.note("streak", null, m.milestone ? "milestone" : m.kind === "repaired" ? "repaired" : null, m.to);
+    this.syncStreak(s);
     clearTimeout(this.momentWait);
     this.momentWait = setTimeout(() => this.streakMoment(m), this.reduce ? 200 : 700);
     return m;
+  };
+  // The offline script reads this to word the evening reminder ("your 12-day streak").
+  App.prototype.syncStreak = function (s) {
+    try { if (root.caches) caches.open("triviw-meta").then((c) => c.put("/__streak", new Response(JSON.stringify({ n: s.n, last: s.last, best: s.best || 0 }), { headers: { "Content-Type": "application/json" } }))).catch(() => {}); } catch (e) { /* no cache here */ }
   };
 
   // The number, digit by digit, like an odometer: changed digits roll up.
@@ -445,44 +449,67 @@
       return h("span", { class: "dg roll" }, h("span", { class: "was", text: old === " " ? "" : old }), h("span", { class: "now", text: d }));
     }));
   }
-  // The last seven days, today at the right: played, frozen, or not.
+  // The last seven days, today at the right: played, frozen, or not. Days played one after
+  // another join into one bar, so a full week reads as one.
   App.prototype.weekRow = function (fresh) {
     const s = this.streak(), today = dayNo(localDay()), played = new Set(s.played || []), frozen = new Set(s.frozen || []);
     const names = ["S", "M", "T", "W", "T", "F", "S"];
+    const kindOf = (back) => { const day = dayOf(today - back); return played.has(day) && !(fresh && back === 0) ? "played" : frozen.has(day) ? "frozen" : "none"; };
     return h("div", { class: "ru-week", role: "img", "aria-label": "The last seven days" }, [6, 5, 4, 3, 2, 1, 0].map((back) => {
-      const day = dayOf(today - back), kind = played.has(day) ? "played" : frozen.has(day) ? "frozen" : "none";
-      return h("span", { class: "d", "data-kind": kind, "data-today": String(back === 0), "data-fresh": String(fresh && back === 0) },
+      const kind = fresh && back === 0 ? "played" : kindOf(back);
+      const prev = back < 6 ? (fresh && back + 1 === 0 ? "played" : kindOf(back + 1)) : "none", next = back > 0 ? (fresh && back - 1 === 0 ? "played" : kindOf(back - 1)) : "none";
+      return h("span", { class: "d", "data-kind": kind, "data-today": String(back === 0), "data-fresh": String(!!fresh && back === 0),
+        "data-joinl": String(kind !== "none" && prev !== "none"), "data-joinr": String(kind !== "none" && next !== "none") },
         h("i", { "aria-hidden": "true" }), h("small", { text: names[new Date(Date.UTC(1970, 0, 1 + today - back)).getUTCDay()] }));
     }));
   };
 
+  // What the moment says under the number.
+  function momentWords(m, n) {
+    if (m.kind === "repaired") return "Your streak is back.";
+    if (m.kind === "first") return "Reach 7 days to make it a habit.";
+    if (m.kind === "restart") return m.repair ? "Finish " + plural(m.repair, "more game", "more games") + " today to bring back your " + m.oldN + "-day streak." : "A new streak. Your best is " + plural(m.prevBest, "day", "days") + ".";
+    if (m.milestone) return n === 7 ? "A whole week, every day." : n === 30 ? "A whole month, every day." : n === 365 ? "A whole year, every day." : n === 100 ? "100 days. Very few get here." : plural(n, "day", "days") + " in a row.";
+    if (m.best) return "Your longest streak yet.";
+    if (m.kind === "thawed") return "Your freeze kept it going.";
+    return "Come back tomorrow to make it " + (n + 1) + ".";
+  }
+
   App.prototype.streakMoment = function (m) {
-    if (this.el.querySelector(".ru-moment")) return;
+    if (!m || this.el.querySelector(".ru-moment")) return;
     const big = m.milestone;
-    const flame = T.Flame.create({ size: big ? 190 : 170, state: "lit" });
+    // It starts as yesterday left it: asleep, frozen by a freeze, a grey ember, or (won back) lit.
+    const start = m.kind === "restart" ? "broken" : m.kind === "thawed" ? "frozen" : m.kind === "repaired" ? "lit" : "dozing";
+    const flame = T.Flame.create({ size: big ? 200 : 180, state: start, still: this.reduce });
     const num = odometer(m.from, m.to);
-    const close = () => { layer.classList.add("out"); setTimeout(() => { flame.destroy(); layer.remove(); }, this.reduce ? 0 : 220); const b = this.el.querySelector(".ru-panel .ru-btn-primary"); if (b && !this.pointer) b.focus({ preventScroll: true }); };
-    const share = big ? h("button", { class: "ru-btn", type: "button", "data-act": "share-streak", text: "Share", onclick: (e) => { e.stopPropagation(); this.shareStreak(m.to, e.currentTarget); } }) : null;
+    const close = () => {
+      layer.classList.add("out");
+      setTimeout(() => { flame.destroy(); layer.remove(); }, this.reduce ? 0 : 240);
+      const b = this.el.querySelector(".ru-panel .ru-btn-primary"); if (b && !this.pointer) b.focus({ preventScroll: true });
+    };
+    const share = big || m.kind === "repaired" ? h("button", { class: "ru-btn", type: "button", "data-act": "share-streak", text: "Share", onclick: (e) => { e.stopPropagation(); this.shareStreak(m.to, e.currentTarget); } }) : null;
     const go = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "moment-continue", text: "Continue", onclick: (e) => { e.stopPropagation(); close(); } });
-    const layer = h("div", { class: "ru-moment" + (big ? " big" : ""), role: "dialog", "aria-modal": "true", "aria-label": m.to + " day streak", onclick: () => close() },
+    const layer = h("div", { class: "ru-moment" + (big ? " big" : "") + (m.kind === "repaired" ? " back" : ""), role: "dialog", "aria-modal": "true", "aria-label": m.to + " day streak", onclick: () => close() },
       h("div", { class: "ru-moment-in" },
-        h("div", { class: "fl" }, flame.el),
+        h("div", { class: "fl", onclick: (e) => { e.stopPropagation(); flame.tap(); } }, flame.el),
         h("div", { class: "n" }, num),
         h("p", { class: "w", text: big ? m.to + " day streak!" : "day streak" }),
+        h("p", { class: "sub", text: momentWords(m, m.to) }),
         this.weekRow(true),
         m.freeze ? h("p", { class: "fz" }, h("span", { class: "ice", "aria-hidden": "true" }), "You earned a streak freeze") : null,
         h("div", { class: "b" }, go, share)));
     this.el.append(layer);
-    this.say((big ? "Milestone! " : "") + m.to + " day streak." + (m.freeze ? " You earned a streak freeze." : ""));
-    if (!this.reduce) {
-      (big ? flame.milestone() : flame.extend());
-      setTimeout(() => num.classList.add("go"), big ? 520 : 300);
-      setTimeout(() => layer.querySelector(".ru-week").classList.add("go"), big ? 900 : 700);
-    } else { num.classList.add("go"); layer.querySelector(".ru-week").classList.add("go"); }
+    this.say((big ? "Milestone! " : "") + m.to + " day streak. " + momentWords(m, m.to) + (m.freeze ? " You earned a streak freeze." : ""));
+    const roll = (at) => setTimeout(() => num.classList.add("go"), at), fill = (at) => setTimeout(() => { const w = layer.querySelector(".ru-week"); if (w) w.classList.add("go"); }, at);
+    if (this.reduce) { num.classList.add("go"); fill(0); }
+    else if (m.kind === "thawed") { flame.thaw().then(() => flame.extend()); roll(1900); fill(2300); }
+    else if (m.kind === "restart") { flame.relight(); roll(950); fill(1400); }
+    else if (big || m.kind === "repaired") { flame.milestone(); roll(560); fill(1000); }
+    else { flame.extend(); roll(380); fill(800); }
     if (!this.pointer) go.focus({ preventScroll: true });
   };
 
-  // A milestone's share card: the fire and the number.
+  // A share card: the fire, the number, the name.
   App.prototype.shareStreak = async function (n, btn) {
     const text = n + " day streak on " + this.o.title + ".";
     const link = this.shareLink();
@@ -491,16 +518,16 @@
         if (document.fonts && document.fonts.load) await document.fonts.load("800 120px Rubik");
         const c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
         const x = c.getContext("2d");
-        const g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, "#FFF4E6"); g.addColorStop(1, "#FFD9A8");
+        const g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, "#FFF6EC"); g.addColorStop(1, "#FFD7B0");
         x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
-        x.save(); x.translate(290, 160); x.scale(2.5, 2.5);
-        const grad = x.createLinearGradient(0, 0, 0, 240); grad.addColorStop(0, "#FF4D2E"); grad.addColorStop(1, "#FF8A1F");
-        [["tl", grad], ["tr", grad], ["tt", grad], ["outer", grad], ["mid", "#FFA21F"], ["inner", "#FFD23F"], ["core", "#FFF4B8"]].forEach(([k, f]) => { x.fillStyle = f; x.fill(new Path2D(FLAME_SHAPES[k])); });
-        x.restore();
+        const glow = x.createRadialGradient(540, 560, 0, 540, 560, 420); glow.addColorStop(0, "rgba(255,138,61,0.35)"); glow.addColorStop(1, "rgba(255,138,61,0)");
+        x.fillStyle = glow; x.fillRect(0, 0, 1080, 1350);
+        x.fillStyle = "rgba(42,10,48,0.12)"; x.beginPath(); x.ellipse(540, 812, 190, 26, 0, 0, Math.PI * 2); x.fill();
+        T.Flame.paint(x, 540, 800, 560, "lit");
         x.fillStyle = "#17122B"; x.textAlign = "center";
-        x.font = "800 190px Rubik, system-ui, sans-serif"; x.fillText(String(n), 540, 1000);
-        x.font = "800 64px Rubik, system-ui, sans-serif"; x.fillText("day streak", 540, 1090);
-        x.fillStyle = "#5C5677"; x.font = "700 40px Rubik, system-ui, sans-serif"; x.fillText(this.o.title, 540, 1270);
+        x.font = "800 190px Rubik, system-ui, sans-serif"; x.fillText(String(n), 540, 1040);
+        x.font = "800 64px Rubik, system-ui, sans-serif"; x.fillText("day streak", 540, 1125);
+        x.fillStyle = "#5C5677"; x.font = "700 40px Rubik, system-ui, sans-serif"; x.fillText(this.o.title, 540, 1280);
         const blob = await new Promise((res) => c.toBlob(res, "image/png"));
         const file = blob && new File([blob], "streak.png", { type: "image/png" });
         if (file && navigator.canShare({ files: [file] })) { this.note("share", null, "streak"); await navigator.share({ files: [file], text: text + (link ? "\n" + link : "") }); return; }
@@ -508,64 +535,131 @@
     } catch (e) { if (e && e.name === "AbortError") return; }
     this.shareText(text, link, btn, "streak");
   };
-  const FLAME_SHAPES = {
-    outer: "M100 222C54 222 34 192 36 160C38 130 56 112 66 90C70 106 78 114 86 118C82 94 90 66 108 42C112 66 128 82 140 100C152 116 166 134 164 166C162 198 142 222 100 222Z",
-    mid: "M100 216C66 216 52 194 54 170C56 148 70 136 76 120C80 132 86 138 92 140C90 122 96 100 110 82C114 100 126 112 134 126C142 138 150 152 148 174C146 198 130 216 100 216Z",
-    inner: "M100 211C76 211 66 196 68 178C70 162 80 154 85 142C89 152 94 156 99 157C99 143 104 128 113 116C118 132 127 142 131 154C135 165 137 176 135 188C133 202 121 211 100 211Z",
-    core: "M100 206C86 206 80 197 81 186C82 177 88 171 91 164C94 170 97 172 100 172C101 164 104 156 109 150C112 160 117 166 119 173C121 180 121 187 119 194C117 201 110 206 100 206Z",
-    tl: "M60 124C47 105 47 84 56 64C60 84 70 97 86 106Z", tr: "M144 118C157 101 161 80 154 58C148 78 136 91 120 99Z", tt: "M97 80C90 56 95 30 112 8C112 31 121 50 131 72Z"
-  };
 
-  // The home's pill: the fire and your days. Grey and dozing until today's first game.
+  // How the fire looks now: lit once today's game is done; dozing before; at risk in the
+  // evening; frozen the day a freeze is used; a grey ember after a streak ends.
   App.prototype.flameState = function () {
     const s = this.streak();
+    if (this.playedToday()) return "lit";
     if (s.notice && s.notice.kind === "frozen") return "frozen";
-    if (s.last === localDay()) return "lit";
-    if (s.n === 0) return "dozing";
+    if (s.n === 0) return s.best > 0 ? "broken" : "dozing";
+    if ((s.frozen || []).indexOf(dayOf(dayNo(localDay()) - 1)) >= 0) return "frozen";
     return new Date().getHours() >= 18 ? "risk" : "dozing";
+  };
+  // One line on where the streak stands, for the streak page and the home.
+  App.prototype.streakLine = function () {
+    const s = this.streak(), st = this.flameState();
+    if (s.repair) return "Finish " + plural(REPAIR_GAMES - s.repair.games, "more game", "more games") + " today to bring back your " + s.repair.n + "-day streak.";
+    if (st === "lit") return "Done for today. Come back tomorrow to make it " + (s.n + 1) + ".";
+    if (s.n === 0) return s.best > 0 ? "Your best is " + plural(s.best, "day", "days") + ". One game starts a new streak." : "Play one game a day to build a streak.";
+    if (st === "frozen") return "A freeze kept your streak. Play today to keep it going.";
+    if (st === "risk") return "Play one game today to keep your " + s.n + "-day streak.";
+    return "Play one game today to make it " + (s.n + 1) + ".";
   };
   App.prototype.streakPill = function () {
     const s = this.streak(), state = this.flameState();
-    const f = T.Flame.icon(state, 22);
     return h("button", { class: "ru-chip ru-toppill ru-streakpill", type: "button", "data-act": "streak", "data-state": state,
-      "aria-label": s.n + " day streak" + (state === "lit" ? "" : ", not played today"), onclick: () => { this.you(); const c = this.el.querySelector(".ru-streakcard"); if (c) c.scrollIntoView({ block: "start" }); } },
-      f.el, h("b", { text: String(s.n) }));
+      "aria-label": s.n + "-day streak. " + this.streakLine(), onclick: () => this.streakPage(this.el.dataset.state) },
+      T.Flame.icon(state, 24).el, h("b", { text: String(s.n) }));
   };
 
-  // On coming back after missed days: a freeze saved it, or it ended. Shown once.
+  // On the home, only when the streak needs something today: one line that opens the streak page.
+  App.prototype.streakStrip = function () {
+    const s = this.streak(), st = this.flameState();
+    if (!(s.repair || st === "risk" || (st === "frozen" && s.n > 0))) return null;
+    return h("button", { class: "ru-sstrip", type: "button", "data-act": "streak-strip", "data-state": s.repair ? "repair" : st, onclick: () => this.streakPage("home") },
+      T.Flame.icon(s.repair ? "broken" : st, 28).el, h("span", { class: "tx", text: this.streakLine() }), icon(PATH.next, 16, "currentColor", 2.6));
+  };
+
+  // A computer's home: the streak beside today's puzzle.
+  App.prototype.streakPanel = function () {
+    const s = this.streak(), st = this.flameState();
+    return h("button", { class: "ru-card ru-spanel", type: "button", "data-act": "streak-panel", "data-state": st, onclick: () => this.streakPage("home") },
+      h("span", { class: "top" }, T.Flame.icon(st, 62).el, h("span", { class: "n" }, h("b", { text: String(s.n) }), h("span", { text: "day streak" }))),
+      h("span", { class: "line", text: this.streakLine() }),
+      this.weekRow(false));
+  };
+
+  // Coming back after missed days: a freeze saved it, or it ended. Shown once.
   App.prototype.afterHome = function () {
     const s = this.streak(), n = s.notice;
     if (!n || this.el.querySelector(".ru-moment")) return;
     delete s.notice;
     this.st.set("streak", s);
-    const frozen = n.kind === "frozen";
-    const flame = T.Flame.create({ size: 160, state: "lit" });
-    const close = () => { layer.classList.add("out"); setTimeout(() => { flame.destroy(); layer.remove(); if (this.el.dataset.state === "home") this.home(); }, this.reduce ? 0 : 220); };
-    const layer = h("div", { class: "ru-moment " + (frozen ? "frozen" : "lost"), role: "dialog", "aria-modal": "true", onclick: () => close() },
+    const frozen = n.kind === "frozen", repair = !frozen && s.repair;
+    const flame = T.Flame.create({ size: 170, state: "lit", still: this.reduce });
+    const close = (play) => {
+      layer.classList.add("out");
+      setTimeout(() => { flame.destroy(); layer.remove(); if (play) this.playNow(); else if (this.el.dataset.state === "home") this.home(); }, this.reduce ? 0 : 240);
+    };
+    const sub = frozen
+      ? (n.days === 1 ? "A freeze covered the day you missed." : "Freezes covered the " + n.days + " days you missed.") + " " + (n.left === 1 ? "1 freeze left." : n.left ? n.left + " freezes left." : "No freezes left.")
+      : "It was " + plural(n.n, "day", "days") + (n.best > n.n ? ". Your best is " + n.best + "." : ".");
+    const layer = h("div", { class: "ru-moment " + (frozen ? "frozen" : "lost"), role: "dialog", "aria-modal": "true", "aria-label": frozen ? "Your streak is safe" : "Your streak ended", onclick: () => close(false) },
       h("div", { class: "ru-moment-in" },
-        h("div", { class: "fl" }, flame.el),
+        h("div", { class: "fl", onclick: (e) => { e.stopPropagation(); flame.tap(); } }, flame.el),
         h("p", { class: "w", text: frozen ? "Your streak is safe" : "Your streak ended" }),
-        h("p", { class: "sub", text: frozen ? "A freeze covered " + plural(n.days, "missed day", "missed days") + ". " + plural(n.n, "day", "days") + " and counting."
-          : "It was " + plural(n.n, "day", "days") + ". One game starts a new one." }),
+        h("p", { class: "sub", text: sub }),
+        repair ? h("p", { class: "fz back" }, "Finish " + REPAIR_GAMES + " games today to bring it back") : null,
         frozen ? this.weekRow(false) : null,
-        h("div", { class: "b" }, h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "moment-continue", text: frozen ? "Continue" : "Play", onclick: (e) => { e.stopPropagation(); close(); } }))));
+        h("div", { class: "b" },
+          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "moment-continue", text: frozen ? "Continue" : repair ? "Bring it back" : "Play", onclick: (e) => { e.stopPropagation(); close(!frozen); } }),
+          frozen ? null : h("button", { class: "ru-btn", type: "button", "data-act": "moment-later", text: "Not now", onclick: (e) => { e.stopPropagation(); close(false); } }))));
     this.el.append(layer);
-    this.say(frozen ? "A streak freeze saved your streak." : "Your streak ended.");
+    this.say(frozen ? "A streak freeze saved your streak." : "Your streak ended. " + sub);
     setTimeout(() => (frozen ? flame.freeze() : flame.breakDown()), this.reduce ? 0 : 450);
   };
+  // "Play" from a streak screen: today's puzzle if it's waiting, else a quick game.
+  App.prototype.playNow = function () {
+    const day = E.utcDay();
+    if (this.o.daily && !this.st.get("daily:" + day, null)) { this.start(this.dailyDeck(day), true); return; }
+    if (this.playMix) this.playMix(); else this.quickPlay();
+  };
 
-  // You: the streak, the freezes waiting, and a calendar of the month.
+  // The streak page: the fire, the week, freezes, the next milestone, the month, reminders.
+  App.prototype.streakPage = function (from) {
+    const s = this.streak(), state = this.flameState(), back = from === "you" ? () => this.you() : () => this.home();
+    if (this.streakFlame) { this.streakFlame.destroy(); this.streakFlame = null; }
+    const flame = T.Flame.create({ size: 150, state: state, still: this.reduce });
+    this.streakFlame = flame;
+    const nextM = nextMilestone(s.n), prevM = MILESTONES.filter((x) => x <= s.n).pop() || 0;
+    const toGo = nextM - s.n, pct = Math.round((100 * (s.n - prevM)) / Math.max(1, nextM - prevM));
+    const fz = s.freezes || 0, fzNext = FREEZE_EVERY - (s.n % FREEZE_EVERY);
+    const slots = h("span", { class: "slots", "aria-hidden": "true" }, [0, 1].map((i) => h("span", { class: "ice", "data-on": String(i < fz) })));
+    const stat = (big, small) => h("div", { class: "ru-sstat" }, h("b", { text: big }), h("span", { text: small }));
+    const redraw = () => { const y = this.el.querySelector(".ru-streakpage"); if (y) this.streakPage(from); };
+    this.page("streakpage", null, [
+      pageHead("Streak", back),
+      h("section", { class: "ru-card ru-streakhero", "data-state": state },
+        h("div", { class: "fl", role: "button", tabindex: "0", "aria-label": "The fire", onclick: () => flame.tap(), onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flame.tap(); } } }, flame.el),
+        h("div", { class: "num" }, h("b", { text: String(s.n) }), h("span", { text: "day streak" })),
+        h("p", { class: "line", text: this.streakLine() }),
+        state !== "lit" ? h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "streak-play", text: s.repair ? "Bring it back" : "Play now", onclick: () => this.playNow() }) : null,
+        s.repair ? h("div", { class: "ru-repair", role: "img", "aria-label": s.repair.games + " of " + REPAIR_GAMES + " games" }, Array.from({ length: REPAIR_GAMES }, (_, i) => h("i", { "data-on": String(i < s.repair.games) }))) : null,
+        this.weekRow(false)),
+      h("div", { class: "ru-sstats" },
+        stat(plural(Math.max(s.best || 0, s.n), "day", "days"), "Longest streak"),
+        h("div", { class: "ru-sstat" }, slots, h("span", { text: fz + " of " + FREEZE_MAX + " freezes" }))),
+      h("section", { class: "ru-card ru-streakinfo" },
+        h("div", { class: "ru-mile" },
+          h("div", { class: "hd" }, h("b", { text: "Next milestone: " + plural(nextM, "day", "days") }), h("span", { text: toGo + " to go" })),
+          h("div", { class: "bar", role: "img", "aria-label": pct + "% of the way" }, h("i", { style: "width:" + pct + "%" }))),
+        h("p", { class: "ru-small", text: fz >= FREEZE_MAX ? "You hold the most freezes you can (" + FREEZE_MAX + ")." : "Next freeze in " + plural(fzNext, "day", "days") + "." })),
+      h("section", { class: "ru-card ru-streakcal" }, this.calendar(this.calMonth || localDay().slice(0, 7))),
+      this.reminderRow ? this.reminderRow(redraw) : null,
+      h("section", { class: "ru-howstreak" },
+        h("p", { text: "Any game you finish keeps your streak going, once a day." }),
+        h("p", { text: "You get a freeze every 7 days and can hold 2. A freeze covers a day you miss, by itself." }),
+        h("p", { text: "If your streak ends after a day or two away, finish 3 games the day you come back to bring it back." }))
+    ]);
+  };
+  // You: one row that leads to the streak page.
   App.prototype.streakCard = function () {
     const s = this.streak(), state = this.flameState();
-    const f = T.Flame.icon(state === "risk" ? "dozing" : state, 44);
-    const card = h("section", { class: "ru-card ru-streakcard", "aria-label": "Your streak" },
-      h("div", { class: "top" }, f.el, h("div", null, h("b", { class: "big", text: String(s.n) }), h("span", { text: "day streak" })),
-        h("div", { class: "fr", "aria-label": plural(s.freezes || 0, "freeze", "freezes") + " waiting" },
-          [0, 1].map((i) => h("span", { class: "ice", "data-on": String(i < (s.freezes || 0)), "aria-hidden": "true" })), h("small", { text: (s.freezes || 0) + " of " + FREEZE_MAX + " freezes" }))),
-      h("p", { class: "ru-small", text: (state === "lit" ? "Played today. " : "Play any game today to keep it. ") + "Longest: " + plural(Math.max(s.best || 0, s.n), "day", "days") + ". A freeze comes every " + FREEZE_EVERY + " days." }),
-      this.calendar(this.calMonth || localDay().slice(0, 7)),
-      this.reminderRow(() => { const c = this.el.querySelector(".ru-streakcard"); if (c) c.replaceWith(this.streakCard()); }));
-    return card;
+    return h("button", { class: "ru-card ru-streakrow", type: "button", "data-act": "to-streak", onclick: () => this.streakPage("you") },
+      T.Flame.icon(state, 40).el,
+      h("span", { class: "tx" }, h("b", { text: s.n + "-day streak" }), h("small", { text: this.streakLine() })),
+      icon(PATH.next, 18, "currentColor", 2.4));
   };
   App.prototype.calendar = function (ym) {
     const s = this.streak(), played = new Set(s.played || []), frozen = new Set(s.frozen || []), today = localDay();
@@ -579,9 +673,12 @@
       cells.push(h("span", { class: "c", "data-kind": kind, "data-today": String(day === today), "aria-label": d + (kind === "played" ? ", played" : kind === "frozen" ? ", saved by a freeze" : "") }, String(d)));
     }
     const name = first.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    const atStart = ym <= ((s.played || [])[0] || today).slice(0, 7), atEnd = ym >= today.slice(0, 7);
     return h("div", { class: "ru-cal2" },
-      h("div", { class: "hd" }, h("button", { class: "ru-plain", type: "button", "aria-label": "Previous month", onclick: () => shift(-1) }, icon(PATH.back, 18, "currentColor", 2.4)),
-        h("b", { text: name }), h("button", { class: "ru-plain", type: "button", "aria-label": "Next month", onclick: () => shift(1) }, icon(PATH.next, 18, "currentColor", 2.4))),
+      h("div", { class: "hd" },
+        h("button", { class: "ru-plain", type: "button", "aria-label": "Previous month", disabled: atStart, onclick: () => shift(-1) }, icon(PATH.back, 18, "currentColor", 2.4)),
+        h("b", { text: name }),
+        h("button", { class: "ru-plain", type: "button", "aria-label": "Next month", disabled: atEnd, onclick: () => shift(1) }, icon(PATH.next, 18, "currentColor", 2.4))),
       h("div", { class: "wk", "aria-hidden": "true" }, ["M", "T", "W", "T", "F", "S", "S"].map((x) => h("span", { text: x }))),
       h("div", { class: "gr" }, cells));
   };
@@ -641,6 +738,8 @@
     const mine = this.myDebates();
     this.page("friends", "friends", [
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: "Friends" })),
+      // Not the trivia: two party games for a group, so the page says so before anything else.
+      h("p", { class: "ru-sub ru-fintro", text: "Two party games for a group, with no right answers: just everyone's opinions." }),
       h("div", { class: "ru-fcards" },
         card("settle", "c-settle", "Settle it", "Everyone ranks the same list. See the group's order and the odd one out.", () => this.settle()),
         card("knowme", "c-knowme", "Know me", "Put things in your own order. Friends guess it.", () => this.knowMe())),
@@ -809,9 +908,56 @@
   // "Everyone put Swades first", or "Everyone but Rahul put Swades first".
   const agree = (d, t) => "Everyone " + (t.all.but === null ? "" : "but " + (d.ranks[t.all.but].me ? "you" : d.ranks[t.all.but].name) + " ") + "put " + d.items[t.all.item] + " first";
 
+  /* With no server (the site before Supabase is set up), debates live on this phone, made and
+   * answered exactly as supabase/migrations does it (the same checks, names rule, 30 days, and the
+   * same view of a debate), so Pass the phone plays in full. Sending it to the group needs the
+   * server, so that button only shows when there is one. */
+  function localDebates(app) {
+    const L = "abcdefghjkmnpqrstuvwxyz23456789"; // no 0/o, 1/l/i: easy to read out
+    const clean = (v, most) => String(v === null || v === undefined ? "" : v).trim().slice(0, most);
+    const isOrder = (o, n) => Array.isArray(o) && o.length === n && o.every((x) => Number.isInteger(x) && x >= 0 && x < n) && new Set(o).size === n;
+    const load = () => {
+      const o = app.st.get("localDebates", {}), now = Date.now();
+      let gone = false;
+      for (const k in o) if (!o[k] || now - o[k].at > 30 * 86400000) { delete o[k]; gone = true; }
+      if (gone) app.st.set("localDebates", o);
+      return o;
+    };
+    const view = (d, dev) => {
+      const ranked = !!dev && d.ranks.some((r) => r.dev === dev);
+      const v = { code: d.code, q: d.q, items: d.items.slice(), n: d.maker, mine: !!dev && d.maker_dev === dev, count: d.ranks.length, names: d.ranks.map((r) => r.name), ranked: ranked };
+      if (ranked) v.ranks = d.ranks.map((r) => ({ name: r.name, order: r.ord.slice(), table: r.at_table, me: r.dev === dev && !r.at_table }));
+      return v;
+    };
+    return {
+      create_debate(a) {
+        const items = (Array.isArray(a.items) ? a.items : []).map((x) => clean(x, 30)), q = clean(a.q, 80), name = clean(a.name, 20), dev = clean(a.dev, 20);
+        if (!q || !dev || !name || items.length < 3 || items.length > 6 || items.some((x) => !x) || new Set(items.map((x) => x.toLowerCase())).size !== items.length || !isOrder(a.ord, items.length)) return { error: "bad" };
+        const o = load();
+        let code;
+        do { code = Array.from({ length: 5 }, () => L[Math.floor(Math.random() * L.length)]).join(""); } while (o[code]);
+        o[code] = { code: code, q: q, items: items, maker: name, maker_dev: dev, own: !!a.own, at: Date.now(), ranks: [{ dev: dev, name: name, ord: a.ord.slice(), at_table: false }] };
+        app.st.set("localDebates", o);
+        return view(o[code], dev);
+      },
+      get_debate(a) { const d = load()[clean(a.code, 10)]; return d ? view(d, clean(a.dev, 20)) : { error: "gone" }; },
+      rank_debate(a) {
+        const o = load(), d = o[clean(a.code, 10)], dev = clean(a.dev, 20), name = clean(a.name, 20), table = !!a.at_table;
+        if (!d) return { error: "gone" };
+        if (!dev || !name || !isOrder(a.ord, d.items.length)) return { error: "bad" };
+        // Someone else already goes by this name; the same phone (or the same name at its table) is the same person.
+        if (d.ranks.some((r) => r.name.toLowerCase() === name.toLowerCase() && !(r.dev === dev && r.at_table === table))) return { error: "taken" };
+        const old = d.ranks.find((r) => r.dev === dev && (table ? r.at_table && r.name.toLowerCase() === name.toLowerCase() : !r.at_table));
+        if (old) { old.name = name; old.ord = a.ord.slice(); } else d.ranks.push({ dev: dev, name: name, ord: a.ord.slice(), at_table: table });
+        if (!table && d.maker_dev === dev) d.maker = name;
+        app.st.set("localDebates", o);
+        return view(d, dev);
+      }
+    };
+  }
   // The server keeps debates. {error} when it says no ("taken", "gone", "bad"), "offline" when it can't be reached.
   App.prototype.debateCall = async function (fn, args) {
-    if (!this.cloud) return { error: "offline" };
+    if (!this.cloud) { const here = localDebates(this); return here[fn] ? here[fn](args) : { error: "offline" }; }
     const r = await this.cloud.rpc(fn, args);
     return r.ok ? r.data : { error: r.error || "offline" };
   };
@@ -820,7 +966,7 @@
 
   App.prototype.myDebates = function () {
     const mine = this.st.get("debates", []);
-    if (!mine.length || !this.cloud) return null;
+    if (!mine.length) return null;
     const box = h("section", { class: "ru-mine", "aria-label": "Your debates" }, label("Your debates"));
     const rows = h("div", { class: "ru-card ru-rows" });
     box.append(rows);
@@ -980,10 +1126,10 @@
         this.page("settle-result", "friends", [
           pageHead("1 person ranked", () => this.settle()),
           h("h2", { class: "ru-x-h", text: d.q }),
-          h("div", { class: "ru-x-banner", text: "Only you so far. Send it to the group: the result shows as soon as someone else ranks." }),
+          h("div", { class: "ru-x-banner", text: this.cloud ? "Only you so far. Send it to the group: the result shows as soon as someone else ranks." : "Only you so far. Pass the phone: the result shows as soon as someone else ranks." }),
           h("div", { class: "ru-x-buttons" },
-            h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send", text: "Send to the group", onclick: (e) => this.settleSend(code, d, "debate", e.currentTarget) }),
-            h("button", { class: "ru-btn", type: "button", "data-act": "table", text: "Pass the phone", onclick: () => this.settleTable(code, d) })),
+            this.cloud ? h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send", text: "Send to the group", onclick: (e) => this.settleSend(code, d, "debate", e.currentTarget) }) : null,
+            h("button", { class: "ru-btn" + (this.cloud ? "" : " ru-btn-primary"), type: "button", "data-act": "table", text: "Pass the phone", onclick: () => this.settleTable(code, d) })),
           me ? label("Your order") : null,
           me ? h("div", { class: "ru-order" }, me.order.map((it, k) => h("div", { class: "ru-gr" }, h("span", { class: "no", text: String(k + 1) }), h("span", { class: "nm", text: d.items[it] })))) : null,
           h("button", { class: "ru-link", type: "button", "data-act": "new", text: "Start a new debate", onclick: () => this.settle() })
@@ -1019,8 +1165,8 @@
         h("div", { class: "ru-order" }, t.group.map((it, k) => h("div", { class: "ru-gr", "data-item": d.items[it] }, h("span", { class: "no", text: String(k + 1) }), h("span", { class: "nm", text: d.items[it] }),
           mypos ? h("span", { class: "you" + (mypos[it] === k ? " same" : ""), text: "You: " + ord(mypos[it] + 1) }) : null))),
         h("div", { class: "ru-x-buttons" },
-          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send", text: "Send to the group", onclick: (e) => this.settleSend(code, d, "result", e.currentTarget) }),
-          h("button", { class: "ru-btn", type: "button", "data-act": "table", text: "Pass the phone", onclick: () => this.settleTable(code, d) })),
+          this.cloud ? h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send", text: "Send to the group", onclick: (e) => this.settleSend(code, d, "result", e.currentTarget) }) : null,
+          h("button", { class: "ru-btn" + (this.cloud ? "" : " ru-btn-primary"), type: "button", "data-act": "table", text: "Pass the phone", onclick: () => this.settleTable(code, d) })),
         all,
         h("div", { class: "ru-x-buttons" },
           h("button", { class: "ru-btn", type: "button", "data-act": "final", text: "Share the final order", onclick: (e) => this.settleSend(code, d, "final", e.currentTarget) }),
@@ -1044,7 +1190,8 @@
   /* What goes to the group. The debate and the "so far" news never give the order away
    * (anyone who hasn't ranked would only copy it); the final order is its own button. */
   App.prototype.settleSend = function (code, d, what, btn) {
-    const link = this.debateLink(code), me = this.myName() || "me";
+    // A debate kept only on this phone (no server) can't be opened elsewhere: share the words alone.
+    const link = this.cloud ? this.debateLink(code) : "", me = this.myName() || "me";
     let words;
     if (what === "debate") words = "Settle it: " + d.q + "\nI've ranked it. Your turn, then we see the group's order.";
     else {
@@ -1169,7 +1316,7 @@
 
   // ---- links that open on something ---------------------------------------------------------
 
-  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl"];
+  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl", "go", "from"];
   App.prototype.linkKind = function (q) {
     return q.get("p") === "today" ? "daily" : q.get("debate") ? "debate" : q.get("k") ? "knowme" : q.get("rush") ? "rush" : q.get("tot") ? "tot" : q.get("c") ? "challenge" : null;
   };
@@ -1181,6 +1328,11 @@
     const deckOf = (id) => (id && id !== "all" ? this.decks.find((d) => d.id === id) || null : null);
     const num = (k) => { const v = q.get(k); return v !== null && /^\d{1,10}$/.test(v) ? +v : undefined; };
     const lvl = E.LEVELS[q.get("lvl")] ? q.get("lvl") : undefined;
+    // The installed app's shortcuts (manifest.webmanifest) and its start address.
+    const go = q.get("go");
+    if (go === "streak") { this.streakPage("home"); return; }
+    if (go === "learned") { this.notebook(); return; }
+    if (go === "friends" && this.friends) { this.friends(); return; }
     if (q.get("p") === "today") {
       const day = E.utcDay(), deck = this.dailyDeck(day);
       if (!this.st.get("daily:" + day, null)) this.start(deck, true);
@@ -1275,7 +1427,7 @@
   // ---- saved progress: what follows a signed-in player to another device ---------------------
 
   // Kept on each device only: the device's own choices, the unfinished game, the sign-in itself.
-  const DEVICE_ONLY = ["session", "dev", "theme", "sound", "motion", "level", "carry", "how", "draft", "savePrompted", "syncedAt", "reminder"];
+  const DEVICE_ONLY = ["session", "dev", "theme", "sound", "motion", "level", "way", "openRegions", "localDebates", "carry", "how", "draft", "savePrompted", "syncedAt", "reminder"];
   const synced = (k) => DEVICE_ONLY.indexOf(k) < 0;
   /* Two copies of someone's progress become one. Safe to repeat: numbers keep the higher,
    * lists the longer, records join key by key, a streak of days keeps the later day, and

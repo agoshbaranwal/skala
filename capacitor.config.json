@@ -1,0 +1,8 @@
+{
+  "appId": "com.agoshbaranwal.triviw",
+  "appName": "Triviw",
+  "webDir": "site",
+  "backgroundColor": "#F5F4F9",
+  "ios": { "contentInset": "never", "backgroundColor": "#F5F4F9" },
+  "android": { "backgroundColor": "#F5F4F9" }
+}

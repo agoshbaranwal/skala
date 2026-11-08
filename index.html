@@ -3,43 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Triviw — put things in order</title>
-<meta name="description" content="A daily game: put things in order by price, speed, height and more. Three hearts. A new puzzle every day.">
+<title>Triviw: put things in order</title>
+<meta name="description" content="A daily trivia game: put things in order by price, speed, height, year and more. A new puzzle every day, 38 categories, Classic, Rush and Higher, and a streak to keep.">
+<link rel="canonical" href="https://triviw.vercel.app/">
 <meta name="theme-color" content="#F5F4F9">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="Triviw">
+<meta property="og:site_name" content="Triviw">
 <meta property="og:title" content="Triviw: put things in order">
-<meta property="og:description" content="A daily game. Which costs more, a Stradivarius or a Boeing? Three hearts, a new puzzle every day.">
+<meta property="og:description" content="Which costs more, a Stradivarius or a Boeing? Put things in order by price, speed, height and year. A new puzzle every day.">
 <meta property="og:type" content="website">
 <!-- Link previews need a full address: the game's address on Vercel (his pick, 8 Nov 2026). -->
 <meta property="og:url" content="https://triviw.vercel.app/">
 <meta property="og:image" content="https://triviw.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Triviw: tiles put in order on a winding path">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Triviw: put things in order">
+<meta name="twitter:description" content="A daily trivia game: put things in order by price, speed, height and year.">
+<meta name="twitter:image" content="https://triviw.vercel.app/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%235A3FE0'/%3E%3Crect x='16' y='18' width='64' height='22' rx='8' fill='%23FFFFFF'/%3E%3Crect x='37' y='45' width='22' height='34' rx='8' fill='%23FFD23F'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <meta name="apple-mobile-web-app-title" content="Triviw">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<!-- iPhone and iPad launch screens (tools/make-assets.py makes them and these lines). -->
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1080x2340.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-640x1136.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-2048x2732.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-2064x2752.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-1640x2360.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-1668x2224.png">
+<link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-1620x2160.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-1536x2048.png">
+<link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-1488x2266.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"], "name": "Triviw",
+ "description": "A daily trivia game: put things in order by price, speed, height, year and more.",
+ "url": "https://triviw.vercel.app/", "applicationCategory": "GameApplication", "genre": ["Trivia", "Puzzle"],
+ "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true,
+ "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+ "author": {"@type": "Person", "name": "Agosh Baranwal"}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="dist/rankup.css?v=ec10834f53">
+<link rel="stylesheet" href="dist/rankup.css?v=70a2bda280">
 <style>
   html, body { margin: 0; min-height: 100%; background: #F5F4F9; }
   body:has(.ru[data-theme="dark"]) { background: #13101D; }
   /* The game screen is exactly the screen; the other pages grow and the page scrolls. */
   #game:not([data-paged]) { height: 100vh; height: 100dvh; }
+  /* Until the game is ready: the mark, breathing, on the game's own ground. */
+  .ru-boot { position: fixed; inset: 0; display: grid; place-items: center; background: #F5F4F9; }
+  .ru-boot svg { width: 76px; height: 76px; animation: ru-boot 1.3s ease-in-out infinite; }
+  @keyframes ru-boot { 50% { transform: scale(0.92); } }
+  @media (prefers-reduced-motion: reduce) { .ru-boot svg { animation: none; } }
 </style>
 </head>
 <body>
-<main id="game" aria-label="Triviw"></main>
+<main id="game" aria-label="Triviw"><div class="ru-boot" role="img" aria-label="Triviw is loading"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#5A3FE0"/><rect x="16" y="18" width="64" height="22" rx="8" fill="#FFFFFF"/><rect x="37" y="45" width="22" height="34" rx="8" fill="#FFD23F"/></svg></div></main>
 <noscript><p style="font-family:system-ui;padding:24px">Triviw needs JavaScript to play.</p></noscript>
 <script src="config.js"></script>
-<script src="dist/rankup.js?v=71c210c04f"></script>
+<script src="dist/rankup.js?v=eccd5cd9c7"></script>
 <script>
   Triviw.mount(document.getElementById("game"), {
     decksUrl: "dist/decks.json?v=a3aa5315ba", title: "Triviw", storage: "rankup", // saved progress keeps its first name
     cloud: window.TRIVIW_CLOUD,             // Settle it, signing in and the counts (config.js, made by the build)
     page: true,                             // the game is this whole page: its pages scroll as the page
     install: true,                          // this page can be added to a home screen
-    reportEmail: "agoshbaranwal@gmail.com"  // where "Report a mistake" writes to
+    reportEmail: "agoshbaranwal@gmail.com", // where "Report a mistake" writes to
+    // Inside an app-store wrapper the page has no web address of its own: links point at the site.
+    shareUrl: /^https?:$/.test(location.protocol) ? undefined : "https://triviw.vercel.app/"
   });
   // The offline copy, so the game can be installed and played with no connection.
   // Browsers allow it only on https (or on this computer).

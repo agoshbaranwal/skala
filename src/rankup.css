@@ -162,7 +162,18 @@
 .ru[data-scroll="page"] .ru-tabs, .ru[data-scroll="page"] .ru-overlay { position: fixed; }
 .ru-page.tabbed { padding-bottom: 104px; }
 .ru-page-in { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-.ru-notes .ru-page-in, .ru-you .ru-page-in, .ru-settings .ru-page-in, .ru-archive .ru-page-in { max-width: 680px; }
+/* How a page arrives (ui.js page()): a tab fades up; a page opened from another slides in from the
+ * right; going back slides in from the left. A game fades in. Small and quick, never in the way. */
+.ru-page[data-enter="tab"] > .ru-page-in { animation: ru-enter-tab 220ms cubic-bezier(.2, .8, .2, 1) both; }
+.ru-page[data-enter="push"] > .ru-page-in { animation: ru-enter-push 260ms cubic-bezier(.2, .8, .2, 1) both; }
+.ru-page[data-enter="pop"] > .ru-page-in { animation: ru-enter-pop 260ms cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes ru-enter-tab { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes ru-enter-push { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@keyframes ru-enter-pop { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+.ru-game { animation: ru-enter-game 240ms ease both; }
+@keyframes ru-enter-game { from { opacity: 0; } to { opacity: 1; } }
+.ru[data-motion="reduce"] .ru-page > .ru-page-in, .ru[data-motion="reduce"] .ru-game { animation: none; }
+.ru-notes .ru-page-in, .ru-you .ru-page-in, .ru-settings .ru-page-in, .ru-archive .ru-page-in, .ru-streakpage .ru-page-in { max-width: 680px; }
 .ru-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
 .ru-subtop { justify-content: flex-start; gap: 12px; }
 .ru-top-end { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -175,38 +186,37 @@
 .ru-small { margin: 0; font-size: 13.5px; font-weight: 500; line-height: 1.4; color: var(--ru-muted); }
 .ru-small .ru-link { min-height: 0; padding: 0; font-size: 13.5px; }
 
-/* home (his pick C): today named at the top, four big buttons in the lower half */
-.ru-home.ru-page { display: flex; flex-direction: column; min-height: 100%; padding-top: 10px; }
-.ru[data-scroll="page"] .ru-home.ru-page { min-height: 100vh; min-height: 100dvh; }
-.ru-home .ru-page-in { flex: 1; width: 100%; gap: 10px; }
-.ru-mode {
-  position: relative; overflow: hidden; border: 0; border-radius: 24px; padding: 16px; text-align: left;
-  display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 132px;
-  color: #17122B; box-shadow: var(--ru-shadow-up); cursor: pointer;
-}
-button.ru-mode:active { transform: scale(0.97); }
-.ru-mode .t { position: relative; font-size: 21px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.05; }
-.ru-mode .s { position: relative; font-size: 14px; font-weight: 600; line-height: 1.25; opacity: 0.85; }
-.ru-mode .art { position: absolute; left: 16px; top: 16px; display: flex; }
-.ru-big4 { margin-top: auto; padding-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-/* Bigger on a taller phone: the buttons take the room, not the gap above them. */
-.ru-big4 .ru-mode { min-height: clamp(132px, 21vh, 190px); }
-.ru-sq-today { background: var(--ru-sun); }
-.ru-tour { background: var(--ru-violet); color: #FFFFFF; }
-.ru-quick { background: var(--ru-mint); }
-.ru-sq-cats { background: var(--ru-primary); color: var(--ru-primary-ink); }
+/* home (his brief, 9 Nov 2026): today's puzzle first and biggest, a game left midway, then the
+ * one game: the three ways to play side by side, the difficulty, and the categories. */
+.ru-home.ru-page { padding-top: 10px; }
+.ru-home .ru-page-in { gap: 12px; }
+.ru-hometop { min-height: 46px; }
+.ru-homehead { display: flex; flex-direction: column; gap: 12px; }
+.ru-homehead > .main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.ru-homehead > .side { display: none; }
 /* The day's number on a little calendar page. */
 .ru-cal { display: flex; flex-direction: column; width: 46px; height: 50px; border-radius: 11px; overflow: hidden; background: #FFFFFF; box-shadow: 0 1px 2px rgba(23, 18, 43, 0.16); }
 .ru-cal i { height: 13px; background: #17122B; }
 .ru-cal b { flex: 1; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; color: #17122B; }
-/* Today, named: the category of the day, big; once played, the result and Share. */
-.ru-daily { display: flex; flex-direction: column; gap: 6px; padding: 10px 2px 0; }
-/* The label wears Today's yellow, so the name above and the yellow button below read as one. */
-.ru-daily .k { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: var(--ru-sun); color: #17122B; font-size: 13.5px; font-weight: 800; }
-.ru-daily h2 { margin: 0; font-weight: 800; font-size: 34px; letter-spacing: -1.3px; line-height: 1.02; overflow-wrap: anywhere; }
-.ru-mode-row { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 2px; }
-.ru-daily .ru-btn-primary { min-height: 46px; padding: 0 24px; font-size: 16px; }
-.ru-daily .ru-link { padding: 0; min-height: 32px; }
+/* Today's puzzle: sunflower until played; then a white card with the result. */
+.ru-today { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 16px; border-radius: 26px; background: var(--ru-sun); color: #17122B; box-shadow: var(--ru-shadow-up); }
+.ru-today::after { content: ""; position: absolute; z-index: 0; right: -40px; bottom: -60px; width: 190px; height: 190px; border-radius: 50%; background: rgba(255, 255, 255, 0.28); pointer-events: none; }
+.ru-today > * { position: relative; z-index: 1; }
+.ru-today > .art { position: absolute; right: 16px; top: 16px; z-index: 1; }
+.ru-today .k { position: relative; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); font-size: 13px; font-weight: 800; letter-spacing: 0.01em; }
+.ru-today h2 { position: relative; margin: 2px 64px 0 0; font-weight: 800; font-size: 32px; letter-spacing: -1.2px; line-height: 1.02; overflow-wrap: anywhere; text-wrap: balance; }
+.ru-today .sub { position: relative; margin: 0; font-weight: 600; font-size: 14.5px; opacity: 0.8; }
+.ru-today .row { position: relative; z-index: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
+.ru-today .ru-btn-primary { min-height: 52px; padding: 0 30px; font-size: 17px; background: #17122B; color: #FFFFFF; }
+.ru-today .ru-link { color: #17122B; padding: 0; min-height: 36px; }
+.ru-today.done { background: var(--ru-surface); color: var(--ru-ink); }
+.ru-today.done::after { background: rgba(61, 220, 151, 0.12); }
+.ru-today.done .k { background: var(--ru-sun); color: #17122B; }
+.ru-today.done .art { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--ru-mint); color: #17122B; }
+.ru-today.done .ru-btn-primary { background: var(--ru-primary); color: var(--ru-primary-ink); }
+.ru-today .foot { position: relative; margin-top: -2px; }
+.ru-today .foot .ru-link { color: var(--ru-link); }
+.ru-today .ru-score .sc { font-weight: 800; font-size: 22px; letter-spacing: -0.4px; }
 .ru-tnote { font-size: 14.5px; font-weight: 600; color: var(--ru-muted); }
 .ru-score { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
 .ru-marks { display: flex; gap: 4px; flex-wrap: wrap; }
@@ -222,50 +232,76 @@ button.ru-mode:active { transform: scale(0.97); }
 .ru-carry small { font-size: 13px; font-weight: 500; color: var(--ru-muted); }
 .ru-carry .ru-btn-primary { flex: none; min-height: 46px; padding: 0 18px; font-size: 15.5px; }
 
-/* difficulty, search, regions, categories */
-.ru-picker { display: flex; flex-direction: column; gap: 6px; }
-.ru-levels { display: inline-flex; align-self: flex-start; gap: 2px; padding: 4px; border-radius: 999px; background: var(--ru-surface); box-shadow: var(--ru-shadow); }
-.ru-level { min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ru-muted); font-weight: 700; font-size: 14.5px; cursor: pointer; }
+/* the one game: three ways to play, the difficulty, search, the categories */
+.ru-play { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; scroll-margin-top: 8px; }
+.ru-playhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ru-playhead h2 { margin: 0; font-weight: 800; font-size: 26px; letter-spacing: -0.7px; }
+.ru-findbtn { width: 42px; height: 42px; }
+.ru-findbtn[aria-expanded="true"] { background: var(--ru-primary); color: var(--ru-primary-ink); }
+/* The switch stays on top while the categories scroll under it, so the way chosen is always in sight. */
+.ru-waybar { position: sticky; top: 0; z-index: 6; margin: 0 -16px; padding: 6px 16px 6px; background: var(--ru-bg); }
+.ru[data-scroll="page"] .ru-waybar { top: env(safe-area-inset-top, 0px); }
+.ru-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 20px; background: var(--ru-surface); box-shadow: var(--ru-shadow); }
+.ru-way { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 52px; padding: 0 8px; border: 0; border-radius: 16px; background: transparent; color: var(--ru-muted); font-weight: 800; font-size: 16px; cursor: pointer; transition: background-color 160ms, color 160ms, transform 90ms; }
+.ru-way svg { flex: none; }
+.ru-way:active { transform: scale(0.97); }
+.ru-way[aria-checked="true"] { background: var(--ru-primary); color: var(--ru-primary-ink); view-transition-name: ru-way-on; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+::view-transition-group(ru-way-on) { animation-duration: 260ms; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+.ru-wayline { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; padding: 0 2px; }
+.ru-way-rule { margin: 0; min-width: 0; font-weight: 600; font-size: 15px; line-height: 1.3; color: var(--ru-ink); }
+.ru-lvlbtn { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--ru-surface); box-shadow: var(--ru-shadow); color: var(--ru-ink); font-weight: 700; font-size: 14px; cursor: pointer; }
+.ru-lvlbtn[aria-expanded="true"] { background: var(--ru-primary); color: var(--ru-primary-ink); }
+.ru-lvlrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; padding: 8px; border-radius: 18px; background: var(--ru-surface); box-shadow: var(--ru-shadow); }
+.ru-level { min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--ru-soft); color: var(--ru-ink); font-weight: 700; font-size: 14.5px; cursor: pointer; }
 .ru-level[aria-checked="true"] { background: var(--ru-primary); color: var(--ru-primary-ink); }
-.ru-level-note { margin: 0; padding: 0 4px; font-weight: 500; font-size: 13.5px; color: var(--ru-muted); }
-.ru-cats { display: flex; flex-direction: column; gap: 10px; }
-/* Search and the region buttons stay on top while the cards scroll under them. */
-.ru-findbar { position: sticky; top: 0; z-index: 5; min-width: 0; display: flex; flex-direction: column; gap: 8px; margin: 0 -16px; padding: 8px 16px 2px; background: var(--ru-bg); }
-.ru-findbar .ru-search { margin-top: 0; }
-.ru-regions { display: flex; flex-direction: column; gap: 16px; }
-.ru-region { display: flex; flex-direction: column; gap: 8px; }
-.ru-region-name { margin: 0; font-weight: 800; font-size: 18px; letter-spacing: -0.3px; }
-.ru-search { display: flex; align-items: center; gap: 9px; height: 48px; padding: 0 14px; border-radius: 14px; background: var(--ru-surface); color: var(--ru-muted); box-shadow: var(--ru-shadow); margin-top: 4px; }
+.ru-level-note { flex-basis: 100%; margin: 2px 4px 0; font-weight: 500; font-size: 13.5px; color: var(--ru-muted); }
+.ru-search { display: flex; align-items: center; gap: 9px; height: 48px; padding: 0 14px; border-radius: 14px; background: var(--ru-surface); color: var(--ru-muted); box-shadow: var(--ru-shadow); }
 .ru-search:focus-within { outline: 3px solid var(--ru-focus); outline-offset: 2px; }
 .ru-search svg { flex: none; }
 .ru-search-in { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--ru-ink); font-size: 16px; }
 .ru-search-in::placeholder { color: var(--ru-muted); opacity: 1; }
-/* A row of region buttons that swipes sideways on a phone. */
-.ru-filters { display: flex; gap: 6px; min-width: 0; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
-.ru-filters::-webkit-scrollbar { display: none; }
-.ru-filters button { flex: none; min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ru-surface); color: var(--ru-muted); box-shadow: var(--ru-shadow); font-weight: 700; font-size: 14px; cursor: pointer; }
-.ru-filters button[aria-pressed="true"] { background: var(--ru-primary); color: var(--ru-primary-ink); }
+.ru-regions { display: flex; flex-direction: column; gap: 18px; margin-top: 4px; }
+.ru-region { display: flex; flex-direction: column; gap: 8px; }
+.ru-region-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; }
+.ru-region-name { margin: 0; font-weight: 800; font-size: 18px; letter-spacing: -0.3px; }
+.ru-more { flex: none; min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--ru-soft); color: var(--ru-ink); font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.ru-region[data-open="false"] .ru-grid > :nth-child(n+4) { display: none; }
+.ru-region:not(:has(.ru-grid > :nth-child(4))) .ru-more { display: none; }
+.ru-regions.searching .ru-more { display: none; }
+.ru-regions.searching .ru-region[data-open="false"] .ru-grid > :not([hidden]) { display: flex; }
 .ru-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.ru-cat { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 104px; padding: 10px 10px 11px; border: 0; border-radius: 20px; background: var(--ru-c1); color: var(--ru-c-ink); box-shadow: var(--ru-shadow); text-align: left; cursor: pointer; transition: transform 120ms, box-shadow 120ms; }
+.ru-cat { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 108px; padding: 10px 10px 11px; border: 0; border-radius: 20px; background: var(--ru-c1); color: var(--ru-c-ink); text-align: left; box-shadow: var(--ru-shadow); cursor: pointer; transition: transform 120ms, box-shadow 160ms; }
 .ru-cat:active { transform: scale(0.97); }
 /* The drawing is the card's picture: big, in the corner, a shade of the card. */
 .ru-cat-art { position: absolute; right: -6px; top: -6px; display: flex; color: rgba(23, 18, 43, 0.22); }
 .ru-cat[data-r="2"] .ru-cat-art { color: rgba(255, 255, 255, 0.34); }
 .ru-cat-name { position: relative; font-weight: 800; font-size: 15px; line-height: 1.1; letter-spacing: -0.2px; overflow-wrap: break-word; }
+.ru-cat-sub { position: relative; margin-top: 2px; font-weight: 600; font-size: 12.5px; opacity: 0.82; }
 [data-r="2"].ru-cat { background: var(--ru-c2); color: var(--ru-c2-ink); }
 [data-r="3"].ru-cat { background: var(--ru-c3); }
 [data-r="4"].ru-cat { background: var(--ru-c4); }
 [data-r="5"].ru-cat { background: var(--ru-c5); }
 [data-r="6"].ru-cat { background: var(--ru-c6); }
 [data-r="7"].ru-cat { background: var(--ru-c7); }
-.ru-medal { position: absolute; top: 8px; left: 8px; min-width: 24px; height: 22px; padding: 0 6px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: var(--ru-soft); color: var(--ru-ink); font-weight: 800; font-size: 11.5px; }
+/* Every category at once: violet for the World Tour, ink for a Mix. */
+.ru-mix { background: var(--ru-violet); color: #FFFFFF; }
+.ru-mix .ru-cat-art { color: rgba(255, 255, 255, 0.3); }
+.ru-mix[data-way="rush"], .ru-mix[data-way="tot"] { background: var(--ru-primary); color: var(--ru-primary-ink); }
+.ru-medal { position: absolute; top: 8px; left: 8px; min-width: 24px; height: 22px; padding: 0 6px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.82); color: #17122B; font-weight: 800; font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .ru-medal[data-m="bronze"] { background: #F2B58A; color: #17122B; }
 .ru-medal[data-m="silver"] { background: #DEDAEC; color: #17122B; }
 .ru-medal[data-m="gold"] { background: #FFD23F; color: #17122B; }
 .ru-empty { margin: 4px 2px; font-size: 15px; font-weight: 500; color: var(--ru-muted); }
 .ru-empty:empty { display: none; }
+/* A row of pill buttons that swipes sideways on a phone (Know me's lists). */
+.ru-filters { display: flex; gap: 6px; min-width: 0; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
+.ru-filters::-webkit-scrollbar { display: none; }
+.ru-filters button { flex: none; min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ru-surface); color: var(--ru-muted); box-shadow: var(--ru-shadow); font-weight: 700; font-size: 14px; cursor: pointer; }
+.ru-filters button[aria-pressed="true"] { background: var(--ru-primary); color: var(--ru-primary-ink); }
 @media (hover: hover) {
-  .ru-cat:hover, button.ru-mode:hover { box-shadow: var(--ru-shadow-up); transform: translateY(-2px); }
+  .ru-cat:hover { box-shadow: var(--ru-shadow-up); transform: translateY(-2px); }
+  .ru-way:not([aria-checked="true"]):hover { background: var(--ru-soft); color: var(--ru-ink); }
   .ru-btn:hover { box-shadow: var(--ru-shadow-up); }
 }
 
@@ -275,7 +311,70 @@ button.ru-mode:active { transform: scale(0.97); }
 .ru-tab[aria-current="page"] { color: var(--ru-link); }
 .ru-note-count { position: absolute; right: 14px; top: 0; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--ru-coral); color: #17122B; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; }
 
-/* you: numbers */
+/* the end panel's medal track: bronze, silver, gold on one bar, and your best along it */
+.ru-mtrack { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 22px; border-radius: 16px; background: var(--ru-soft); }
+.ru-mtrack .hd { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ru-mtrack .hd b { font-weight: 800; font-size: 14.5px; }
+.ru-mtrack .hd span { font-weight: 600; font-size: 12.5px; color: var(--ru-muted); }
+.ru-mtrack .bar { position: relative; height: 10px; margin: 0 8px; border-radius: 999px; background: var(--ru-surface); }
+.ru-mtrack .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, #E9A273, #FFD23F); }
+.ru-mtrack .stop { position: absolute; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--ru-surface); box-shadow: inset 0 0 0 3px var(--ru-hair); }
+.ru-mtrack .stop[data-won="true"][data-m="bronze"] { background: #E9A273; box-shadow: none; }
+.ru-mtrack .stop[data-won="true"][data-m="silver"] { background: #C9C4DC; box-shadow: none; }
+.ru-mtrack .stop[data-won="true"][data-m="gold"] { background: #FFD23F; box-shadow: none; }
+.ru-mtrack .stop em { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); font-style: normal; font-weight: 800; font-size: 11.5px; color: var(--ru-muted); }
+
+/* you: the streak, three numbers, bests at a level, the medal case */
+.ru-ystats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 12px 6px; border-radius: 20px; background: var(--ru-surface); box-shadow: var(--ru-shadow); }
+.ru-ystat { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; padding: 0 4px; }
+.ru-ystat + .ru-ystat { border-left: 1px solid var(--ru-hair); }
+.ru-ystat b { font-weight: 800; font-size: 26px; letter-spacing: -0.8px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.ru-ystat span { font-weight: 600; font-size: 12.5px; color: var(--ru-muted); }
+.ru-yhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.ru-yhead h2 { margin: 0; font-weight: 800; font-size: 20px; letter-spacing: -0.4px; }
+.ru-minilevels { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--ru-surface); box-shadow: var(--ru-shadow); }
+.ru-minilevels button { min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--ru-muted); font-weight: 700; font-size: 13px; cursor: pointer; }
+.ru-minilevels button[aria-checked="true"] { background: var(--ru-primary); color: var(--ru-primary-ink); }
+.ru-bests { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 4px 0; }
+.ru-bests .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px; }
+.ru-bests .row:nth-child(odd) { border-right: 1px solid var(--ru-hair); }
+.ru-bests .row:nth-child(-n+2) { border-bottom: 1px solid var(--ru-hair); }
+.ru-bests .nm { display: flex; flex-direction: column; min-width: 0; }
+.ru-bests .nm b { font-weight: 800; font-size: 15px; }
+.ru-bests .nm small { font-weight: 500; font-size: 12px; color: var(--ru-muted); }
+.ru-bests .v { font-weight: 800; font-size: 24px; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+.ru-medalcase { display: flex; flex-direction: column; gap: 10px; padding: 14px 14px 12px; }
+.ru-medalcase .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ru-medalcase .hd p { margin: 0; font-size: 15px; font-weight: 500; }
+.ru-medalcase .hd b { font-weight: 800; }
+.ru-medalcase .keys { display: flex; gap: 10px; }
+.ru-medalcase .k { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ru-medalcase .k i { width: 12px; height: 12px; border-radius: 50%; }
+.ru-medalcase .k[data-m="gold"] i { background: #FFD23F; }
+.ru-medalcase .k[data-m="silver"] i { background: #C9C4DC; }
+.ru-medalcase .k[data-m="bronze"] i { background: #E9A273; }
+.ru-case { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ru-case-item { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-height: 66px; padding: 8px 9px; border: 0; border-radius: 14px; background: var(--ru-soft); color: var(--ru-muted); text-align: left; font: inherit; cursor: pointer; }
+.ru-case-item .nm { font-weight: 700; font-size: 12.5px; line-height: 1.15; overflow-wrap: anywhere; }
+.ru-case-item .md { display: flex; align-items: center; gap: 4px; min-height: 18px; }
+.ru-case-item .md i { font-style: normal; font-weight: 800; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+/* Each category in a pale shade of its region's colour; a medal won shows as a coin in its metal. */
+.ru-case-item { color: var(--ru-ink); }
+.ru-case-item[data-r="1"] { background: color-mix(in srgb, var(--ru-c1) 30%, var(--ru-surface)); }
+.ru-case-item[data-r="2"] { background: color-mix(in srgb, var(--ru-c2) 22%, var(--ru-surface)); }
+.ru-case-item[data-r="3"] { background: color-mix(in srgb, var(--ru-c3) 30%, var(--ru-surface)); }
+.ru-case-item[data-r="4"] { background: color-mix(in srgb, var(--ru-c4) 30%, var(--ru-surface)); }
+.ru-case-item[data-r="5"] { background: color-mix(in srgb, var(--ru-c5) 30%, var(--ru-surface)); }
+.ru-case-item[data-r="6"] { background: color-mix(in srgb, var(--ru-c6) 30%, var(--ru-surface)); }
+.ru-case-item[data-r="7"] { background: color-mix(in srgb, var(--ru-c7) 30%, var(--ru-surface)); }
+.ru-case-item .md svg { flex: none; width: 20px; height: 20px; padding: 2px; border-radius: 50%; color: #17122B; }
+.ru-case-item[data-m="bronze"] .md svg { background: #E9A273; }
+.ru-case-item[data-m="silver"] .md svg { background: #D5D0E6; }
+.ru-case-item[data-m="gold"] .md svg { background: #FFD23F; }
+.ru-case-item[data-m="none"] .md i { opacity: 0.7; }
+.ru-case-item:active { transform: scale(0.97); }
+.ru-since { text-align: center; margin-top: 4px; }
+/* you: numbers (kept for the old stat boxes elsewhere) */
 .ru-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .ru-statbox { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 20px; background: var(--ru-surface); box-shadow: var(--ru-shadow); }
 .ru-statbox b { font-weight: 800; font-size: 32px; letter-spacing: -1px; line-height: 1.05; }
@@ -340,6 +439,11 @@ div.ru-row { cursor: default; }
 .ru-nrow .t { font-weight: 800; font-size: 15.5px; line-height: 1.2; }
 .ru-nrow .p { font-weight: 500; font-size: 14px; line-height: 1.32; }
 .ru-nrow .w { font-weight: 600; font-size: 12.5px; color: var(--ru-muted); }
+.ru-nfirst { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 20px 20px; text-align: center; }
+.ru-nfirst .art { width: 76px; height: 76px; border-radius: 22px; display: flex; align-items: center; justify-content: center; background: var(--ru-sun); color: #17122B; margin-bottom: 4px; }
+.ru-nfirst h2 { margin: 0; font-weight: 800; font-size: 22px; letter-spacing: -0.4px; }
+.ru-nfirst p { margin: 0 0 8px; max-width: 34ch; font-weight: 500; font-size: 15px; line-height: 1.45; color: var(--ru-muted); }
+.ru-nfirst .ru-btn { min-width: 200px; }
 .ru-nempty { margin: 12px 2px; font-weight: 500; font-size: 15px; line-height: 1.4; color: var(--ru-muted); }
 
 @container rankup (min-width: 640px) {
@@ -347,6 +451,9 @@ div.ru-row { cursor: default; }
   .ru-page.tabbed { padding-bottom: 110px; }
   .ru-filters { margin: 0; padding: 2px 0 6px; flex-wrap: wrap; overflow: visible; }
   .ru-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ru-region[data-open="false"] .ru-grid > :nth-child(4) { display: flex; }
+  .ru-region:not(:has(.ru-grid > :nth-child(5))) .ru-more { display: none; }
+  .ru-waybar { margin: 0 -28px; padding: 6px 28px; }
   .ru-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ru-tabs { left: 50%; right: auto; bottom: 16px; transform: translateX(-50%); gap: 6px; padding: 6px 12px; border: 1px solid var(--ru-hair); border-radius: 999px; box-shadow: var(--ru-shadow-up); }
   .ru-tab { min-width: 88px; flex-direction: row; gap: 7px; min-height: 44px; font-size: 14px; border-radius: 999px; }
@@ -356,11 +463,16 @@ div.ru-row { cursor: default; }
 @container rankup (min-width: 860px) {
   .ru-brand { font-size: 28px; }
   .ru-brand-mark { width: 36px; height: 36px; }
-  /* No thumb to reach for on a computer: the buttons sit right under today's name. */
-  .ru-big4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 12px; }
-  .ru-mode { min-height: 180px; }
-  .ru-daily h2 { font-size: 48px; }
+  .ru-today { padding: 22px 24px; min-height: 236px; }
+  .ru-today h2 { font-size: 44px; }
+  .ru-homehead { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); align-items: stretch; gap: 16px; }
+  .ru-homehead > .side { display: flex; }
+  .ru-homehead .ru-sstrip { display: none; }
+  .ru-hometop .ru-streakpill { display: none; } /* the panel says it, bigger */
   .ru-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  /* Six to a row: every category shows, nothing to open. */
+  .ru-region[data-open="false"] .ru-grid > :nth-child(n) { display: flex; }
+  .ru-more { display: none; }
 }
 
 /* ---- the game ---------------------------------------------------------- */
@@ -658,15 +770,16 @@ div.ru-row { cursor: default; }
   .ru-page { padding: 12px 12px 24px; }
   .ru-page.tabbed { padding-bottom: 96px; }
   .ru-filters { margin: 0 -12px; padding: 2px 12px 6px; }
-  .ru-findbar { margin: 0 -12px; padding: 8px 12px 2px; }
+  .ru-waybar { margin: 0 -12px; padding: 6px 12px; }
+  .ru-way { font-size: 14.5px; gap: 5px; }
   .ru-brand { font-size: 20px; gap: 6px; }
   .ru-brand-mark { width: 26px; height: 26px; }
-  .ru-mode { padding: 14px; min-height: 124px; }
-  .ru-mode .t { font-size: 18.5px; }
-  .ru-daily h2 { font-size: 29px; }
+  .ru-today h2 { font-size: 28px; }
   .ru-level { padding: 0 13px; font-size: 14px; }
   .ru-grid { gap: 8px; }
   .ru-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ru-region[data-open="false"] .ru-grid > :nth-child(3) { display: none; }
+  .ru-region:has(.ru-grid > :nth-child(3)) .ru-more { display: inline-flex; }
   .ru-cat { min-height: 96px; }
   .ru-tab { min-width: 70px; }
   .ru-carry { flex-wrap: wrap; }

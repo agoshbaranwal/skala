@@ -1,0 +1,16 @@
+# Only what the build needs goes to Vercel: never local settings or private keys.
+.env*
+config.js
+test/
+tools/
+lab/
+exp/
+docs/
+supabase/
+site/
+android/
+ios/
+node_modules/
+.cache/
+__pycache__/
+*.md

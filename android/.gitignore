@@ -1,0 +1,10 @@
+# The signing key and its passwords never go in git: every update must be signed with this key.
+*.keystore
+*.jks
+*.aab
+*.apk
+app/
+gradle/
+build/
+.gradle/
+local.properties

@@ -1,7 +1,16 @@
 # Going online
 
-Triviw goes online only after Agosh has played the finished build on his phone, and only on
-his word (his rule, confirmed 8 Nov 2026: set the services up only after he plays and says go). Everything is on free plans. This is the order, and who does each step.
+Triviw goes online only on his word (his rule, 8 Nov 2026). **His word came on 9 Nov 2026:** "Don't stop
+until each and everything above is done, tested, pushed and made live." Everything is on free plans.
+
+**State on 9 Nov 2026:** the code is pushed (private repo `agoshbaranwal/triviw`) and the site is live on
+Vercel **without the database**: everything that works on one device works (the daily, all three ways to
+play, World Tour, challenges by link, the streak, the notebook, Know me by link, Settle it on one phone by
+passing it round). What needs the database waits for one sign-in by him (step 1): Settle it sent to a group,
+signing in to keep progress on every device, the evening reminder, and the anonymous counts. When it is on,
+Settle it's "Send to the group" and the sign-in card appear by themselves.
+
+This is the order, and who does each step.
 
 ## 1. The database (Supabase, free plan)
 

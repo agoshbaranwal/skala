@@ -163,6 +163,17 @@
 .ru[data-scroll="page"] .ru-tabs, .ru[data-scroll="page"] .ru-overlay { position: fixed; }
 .ru-page.tabbed { padding-bottom: 104px; }
 .ru-page-in { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+/* How a page arrives (ui.js page()): a tab fades up; a page opened from another slides in from the
+ * right; going back slides in from the left. A game fades in. Small and quick, never in the way. */
+.ru-page[data-enter="tab"] > .ru-page-in { animation: ru-enter-tab 220ms cubic-bezier(.2, .8, .2, 1) both; }
+.ru-page[data-enter="push"] > .ru-page-in { animation: ru-enter-push 260ms cubic-bezier(.2, .8, .2, 1) both; }
+.ru-page[data-enter="pop"] > .ru-page-in { animation: ru-enter-pop 260ms cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes ru-enter-tab { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes ru-enter-push { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@keyframes ru-enter-pop { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+.ru-game { animation: ru-enter-game 240ms ease both; }
+@keyframes ru-enter-game { from { opacity: 0; } to { opacity: 1; } }
+.ru[data-motion="reduce"] .ru-page > .ru-page-in, .ru[data-motion="reduce"] .ru-game { animation: none; }
 .ru-notes .ru-page-in, .ru-you .ru-page-in, .ru-settings .ru-page-in, .ru-archive .ru-page-in { max-width: 680px; }
 .ru-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
 .ru-subtop { justify-content: flex-start; gap: 12px; }
@@ -176,38 +187,37 @@
 .ru-small { margin: 0; font-size: 13.5px; font-weight: 500; line-height: 1.4; color: var(--ru-muted); }
 .ru-small .ru-link { min-height: 0; padding: 0; font-size: 13.5px; }
 
-/* home (his pick C): today named at the top, four big buttons in the lower half */
-.ru-home.ru-page { display: flex; flex-direction: column; min-height: 100%; padding-top: 10px; }
-.ru[data-scroll="page"] .ru-home.ru-page { min-height: 100vh; min-height: 100dvh; }
-.ru-home .ru-page-in { flex: 1; width: 100%; gap: 10px; }
-.ru-mode {
-  position: relative; overflow: hidden; border: 0; border-radius: 24px; padding: 16px; text-align: left;
-  display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 132px;
-  color: #17122B; box-shadow: var(--ru-shadow-up); cursor: pointer;
-}
-button.ru-mode:active { transform: scale(0.97); }
-.ru-mode .t { position: relative; font-size: 21px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.05; }
-.ru-mode .s { position: relative; font-size: 14px; font-weight: 600; line-height: 1.25; opacity: 0.85; }
-.ru-mode .art { position: absolute; left: 16px; top: 16px; display: flex; }
-.ru-big4 { margin-top: auto; padding-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-/* Bigger on a taller phone: the buttons take the room, not the gap above them. */
-.ru-big4 .ru-mode { min-height: clamp(132px, 21vh, 190px); }
-.ru-sq-today { background: var(--ru-sun); }
-.ru-tour { background: var(--ru-violet); color: #FFFFFF; }
-.ru-quick { background: var(--ru-mint); }
-.ru-sq-cats { background: var(--ru-primary); color: var(--ru-primary-ink); }
+/* home (his brief, 9 Nov 2026): today's puzzle first and biggest, a game left midway, then the
+ * one game: the three ways to play side by side, the difficulty, and the categories. */
+.ru-home.ru-page { padding-top: 10px; }
+.ru-home .ru-page-in { gap: 12px; }
+.ru-hometop { min-height: 46px; }
+.ru-homehead { display: flex; flex-direction: column; gap: 12px; }
+.ru-homehead > .main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.ru-homehead > .side { display: none; }
 /* The day's number on a little calendar page. */
 .ru-cal { display: flex; flex-direction: column; width: 46px; height: 50px; border-radius: 11px; overflow: hidden; background: #FFFFFF; box-shadow: 0 1px 2px rgba(23, 18, 43, 0.16); }
 .ru-cal i { height: 13px; background: #17122B; }
 .ru-cal b { flex: 1; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; color: #17122B; }
-/* Today, named: the category of the day, big; once played, the result and Share. */
-.ru-daily { display: flex; flex-direction: column; gap: 6px; padding: 10px 2px 0; }
-/* The label wears Today's yellow, so the name above and the yellow button below read as one. */
-.ru-daily .k { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: var(--ru-sun); color: #17122B; font-size: 13.5px; font-weight: 800; }
-.ru-daily h2 { margin: 0; font-weight: 800; font-size: 34px; letter-spacing: -1.3px; line-height: 1.02; overflow-wrap: anywhere; }
-.ru-mode-row { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 2px; }
-.ru-daily .ru-btn-primary { min-height: 46px; padding: 0 24px; font-size: 16px; }
-.ru-daily .ru-link { padding: 0; min-height: 32px; }
+/* Today's puzzle: sunflower until played; then a white card with the result. */
+.ru-today { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 16px; border-radius: 26px; background: var(--ru-sun); color: #17122B; box-shadow: var(--ru-shadow-up); }
+.ru-today::after { content: ""; position: absolute; z-index: 0; right: -40px; bottom: -60px; width: 190px; height: 190px; border-radius: 50%; background: rgba(255, 255, 255, 0.28); pointer-events: none; }
+.ru-today > * { position: relative; z-index: 1; }
+.ru-today > .art { position: absolute; right: 16px; top: 16px; z-index: 1; }
+.ru-today .k { position: relative; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); font-size: 13px; font-weight: 800; letter-spacing: 0.01em; }
+.ru-today h2 { position: relative; margin: 2px 64px 0 0; font-weight: 800; font-size: 32px; letter-spacing: -1.2px; line-height: 1.02; overflow-wrap: anywhere; text-wrap: balance; }
+.ru-today .sub { position: relative; margin: 0; font-weight: 600; font-size: 14.5px; opacity: 0.8; }
+.ru-today .row { position: relative; z-index: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
+.ru-today .ru-btn-primary { min-height: 52px; padding: 0 30px; font-size: 17px; background: #17122B; color: #FFFFFF; }
+.ru-today .ru-link { color: #17122B; padding: 0; min-height: 36px; }
+.ru-today.done { background: var(--ru-surface); color: var(--ru-ink); }
+.ru-today.done::after { background: rgba(61, 220, 151, 0.12); }
+.ru-today.done .k { background: var(--ru-sun); color: #17122B; }
+.ru-today.done .art { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--ru-mint); color: #17122B; }
+.ru-today.done .ru-btn-primary { background: var(--ru-primary); color: var(--ru-primary-ink); }
+.ru-today .foot { position: relative; margin-top: -2px; }
+.ru-today .foot .ru-link { color: var(--ru-link); }
+.ru-today .ru-score .sc { font-weight: 800; font-size: 22px; letter-spacing: -0.4px; }
 .ru-tnote { font-size: 14.5px; font-weight: 600; color: var(--ru-muted); }
 .ru-score { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
 .ru-marks { display: flex; gap: 4px; flex-wrap: wrap; }
@@ -223,50 +233,74 @@ button.ru-mode:active { transform: scale(0.97); }
 .ru-carry small { font-size: 13px; font-weight: 500; color: var(--ru-muted); }
 .ru-carry .ru-btn-primary { flex: none; min-height: 46px; padding: 0 18px; font-size: 15.5px; }
 
-/* difficulty, search, regions, categories */
-.ru-picker { display: flex; flex-direction: column; gap: 6px; }
-.ru-levels { display: inline-flex; align-self: flex-start; gap: 2px; padding: 4px; border-radius: 999px; background: var(--ru-surface); box-shadow: var(--ru-shadow); }
-.ru-level { min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ru-muted); font-weight: 700; font-size: 14.5px; cursor: pointer; }
+/* the one game: three ways to play, the difficulty, search, the categories */
+.ru-play { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; scroll-margin-top: 8px; }
+.ru-playhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ru-playhead h2 { margin: 0; font-weight: 800; font-size: 26px; letter-spacing: -0.7px; }
+.ru-findbtn { width: 42px; height: 42px; }
+.ru-findbtn[aria-expanded="true"] { background: var(--ru-primary); color: var(--ru-primary-ink); }
+/* The switch stays on top while the categories scroll under it, so the way chosen is always in sight. */
+.ru-waybar { position: sticky; top: 0; z-index: 6; margin: 0 -16px; padding: 6px 16px 6px; background: var(--ru-bg); }
+.ru[data-scroll="page"] .ru-waybar { top: env(safe-area-inset-top, 0px); }
+.ru-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 20px; background: var(--ru-surface); box-shadow: var(--ru-shadow); }
+.ru-way { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 52px; padding: 0 8px; border: 0; border-radius: 16px; background: transparent; color: var(--ru-muted); font-weight: 800; font-size: 16px; cursor: pointer; transition: background-color 160ms, color 160ms, transform 90ms; }
+.ru-way svg { flex: none; }
+.ru-way:active { transform: scale(0.97); }
+.ru-way[aria-checked="true"] { background: var(--ru-primary); color: var(--ru-primary-ink); }
+.ru-wayline { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; padding: 0 2px; }
+.ru-way-rule { margin: 0; min-width: 0; font-weight: 600; font-size: 15px; line-height: 1.3; color: var(--ru-ink); }
+.ru-lvlbtn { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--ru-surface); box-shadow: var(--ru-shadow); color: var(--ru-ink); font-weight: 700; font-size: 14px; cursor: pointer; }
+.ru-lvlbtn[aria-expanded="true"] { background: var(--ru-primary); color: var(--ru-primary-ink); }
+.ru-lvlrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; padding: 8px; border-radius: 18px; background: var(--ru-surface); box-shadow: var(--ru-shadow); }
+.ru-level { min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--ru-soft); color: var(--ru-ink); font-weight: 700; font-size: 14.5px; cursor: pointer; }
 .ru-level[aria-checked="true"] { background: var(--ru-primary); color: var(--ru-primary-ink); }
-.ru-level-note { margin: 0; padding: 0 4px; font-weight: 500; font-size: 13.5px; color: var(--ru-muted); }
-.ru-cats { display: flex; flex-direction: column; gap: 10px; }
-/* Search and the region buttons stay on top while the cards scroll under them. */
-.ru-findbar { position: sticky; top: 0; z-index: 5; min-width: 0; display: flex; flex-direction: column; gap: 8px; margin: 0 -16px; padding: 8px 16px 2px; background: var(--ru-bg); }
-.ru-findbar .ru-search { margin-top: 0; }
-.ru-regions { display: flex; flex-direction: column; gap: 16px; }
-.ru-region { display: flex; flex-direction: column; gap: 8px; }
-.ru-region-name { margin: 0; font-weight: 800; font-size: 18px; letter-spacing: -0.3px; }
-.ru-search { display: flex; align-items: center; gap: 9px; height: 48px; padding: 0 14px; border-radius: 14px; background: var(--ru-surface); color: var(--ru-muted); box-shadow: var(--ru-shadow); margin-top: 4px; }
+.ru-level-note { flex-basis: 100%; margin: 2px 4px 0; font-weight: 500; font-size: 13.5px; color: var(--ru-muted); }
+.ru-search { display: flex; align-items: center; gap: 9px; height: 48px; padding: 0 14px; border-radius: 14px; background: var(--ru-surface); color: var(--ru-muted); box-shadow: var(--ru-shadow); }
 .ru-search:focus-within { outline: 3px solid var(--ru-focus); outline-offset: 2px; }
 .ru-search svg { flex: none; }
 .ru-search-in { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--ru-ink); font-size: 16px; }
 .ru-search-in::placeholder { color: var(--ru-muted); opacity: 1; }
-/* A row of region buttons that swipes sideways on a phone. */
-.ru-filters { display: flex; gap: 6px; min-width: 0; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
-.ru-filters::-webkit-scrollbar { display: none; }
-.ru-filters button { flex: none; min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ru-surface); color: var(--ru-muted); box-shadow: var(--ru-shadow); font-weight: 700; font-size: 14px; cursor: pointer; }
-.ru-filters button[aria-pressed="true"] { background: var(--ru-primary); color: var(--ru-primary-ink); }
+.ru-regions { display: flex; flex-direction: column; gap: 18px; margin-top: 4px; }
+.ru-region { display: flex; flex-direction: column; gap: 8px; }
+.ru-region-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; }
+.ru-region-name { margin: 0; font-weight: 800; font-size: 18px; letter-spacing: -0.3px; }
+.ru-more { flex: none; min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--ru-soft); color: var(--ru-ink); font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.ru-region[data-open="false"] .ru-grid > :nth-child(n+4) { display: none; }
+.ru-region:not(:has(.ru-grid > :nth-child(4))) .ru-more { display: none; }
+.ru-regions.searching .ru-more { display: none; }
+.ru-regions.searching .ru-region[data-open="false"] .ru-grid > :not([hidden]) { display: flex; }
 .ru-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.ru-cat { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 104px; padding: 10px 10px 11px; border: 0; border-radius: 20px; background: var(--ru-c1); color: var(--ru-c-ink); box-shadow: var(--ru-shadow); text-align: left; cursor: pointer; transition: transform 120ms, box-shadow 120ms; }
+.ru-cat { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 108px; padding: 10px 10px 11px; border: 0; border-radius: 20px; background: var(--ru-c1); color: var(--ru-c-ink); text-align: left; box-shadow: var(--ru-shadow); cursor: pointer; transition: transform 120ms, box-shadow 160ms; }
 .ru-cat:active { transform: scale(0.97); }
 /* The drawing is the card's picture: big, in the corner, a shade of the card. */
 .ru-cat-art { position: absolute; right: -6px; top: -6px; display: flex; color: rgba(23, 18, 43, 0.22); }
 .ru-cat[data-r="2"] .ru-cat-art { color: rgba(255, 255, 255, 0.34); }
 .ru-cat-name { position: relative; font-weight: 800; font-size: 15px; line-height: 1.1; letter-spacing: -0.2px; overflow-wrap: break-word; }
+.ru-cat-sub { position: relative; margin-top: 2px; font-weight: 600; font-size: 12.5px; opacity: 0.82; }
 [data-r="2"].ru-cat { background: var(--ru-c2); color: var(--ru-c2-ink); }
 [data-r="3"].ru-cat { background: var(--ru-c3); }
 [data-r="4"].ru-cat { background: var(--ru-c4); }
 [data-r="5"].ru-cat { background: var(--ru-c5); }
 [data-r="6"].ru-cat { background: var(--ru-c6); }
 [data-r="7"].ru-cat { background: var(--ru-c7); }
-.ru-medal { position: absolute; top: 8px; left: 8px; min-width: 24px; height: 22px; padding: 0 6px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: var(--ru-soft); color: var(--ru-ink); font-weight: 800; font-size: 11.5px; }
+/* Every category at once: violet for the World Tour, ink for a Mix. */
+.ru-mix { background: var(--ru-violet); color: #FFFFFF; }
+.ru-mix .ru-cat-art { color: rgba(255, 255, 255, 0.3); }
+.ru-mix[data-way="rush"], .ru-mix[data-way="tot"] { background: var(--ru-primary); color: var(--ru-primary-ink); }
+.ru-medal { position: absolute; top: 8px; left: 8px; min-width: 24px; height: 22px; padding: 0 6px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.82); color: #17122B; font-weight: 800; font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .ru-medal[data-m="bronze"] { background: #F2B58A; color: #17122B; }
 .ru-medal[data-m="silver"] { background: #DEDAEC; color: #17122B; }
 .ru-medal[data-m="gold"] { background: #FFD23F; color: #17122B; }
 .ru-empty { margin: 4px 2px; font-size: 15px; font-weight: 500; color: var(--ru-muted); }
 .ru-empty:empty { display: none; }
+/* A row of pill buttons that swipes sideways on a phone (Know me's lists). */
+.ru-filters { display: flex; gap: 6px; min-width: 0; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
+.ru-filters::-webkit-scrollbar { display: none; }
+.ru-filters button { flex: none; min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ru-surface); color: var(--ru-muted); box-shadow: var(--ru-shadow); font-weight: 700; font-size: 14px; cursor: pointer; }
+.ru-filters button[aria-pressed="true"] { background: var(--ru-primary); color: var(--ru-primary-ink); }
 @media (hover: hover) {
-  .ru-cat:hover, button.ru-mode:hover { box-shadow: var(--ru-shadow-up); transform: translateY(-2px); }
+  .ru-cat:hover { box-shadow: var(--ru-shadow-up); transform: translateY(-2px); }
+  .ru-way:not([aria-checked="true"]):hover { background: var(--ru-soft); color: var(--ru-ink); }
   .ru-btn:hover { box-shadow: var(--ru-shadow-up); }
 }
 
@@ -276,7 +310,60 @@ button.ru-mode:active { transform: scale(0.97); }
 .ru-tab[aria-current="page"] { color: var(--ru-link); }
 .ru-note-count { position: absolute; right: 14px; top: 0; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--ru-coral); color: #17122B; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; }
 
-/* you: numbers */
+/* the end panel's medal track: bronze, silver, gold on one bar, and your best along it */
+.ru-mtrack { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 22px; border-radius: 16px; background: var(--ru-soft); }
+.ru-mtrack .hd { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ru-mtrack .hd b { font-weight: 800; font-size: 14.5px; }
+.ru-mtrack .hd span { font-weight: 600; font-size: 12.5px; color: var(--ru-muted); }
+.ru-mtrack .bar { position: relative; height: 10px; margin: 0 8px; border-radius: 999px; background: var(--ru-surface); }
+.ru-mtrack .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, #E9A273, #FFD23F); }
+.ru-mtrack .stop { position: absolute; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--ru-surface); box-shadow: inset 0 0 0 3px var(--ru-hair); }
+.ru-mtrack .stop[data-won="true"][data-m="bronze"] { background: #E9A273; box-shadow: none; }
+.ru-mtrack .stop[data-won="true"][data-m="silver"] { background: #C9C4DC; box-shadow: none; }
+.ru-mtrack .stop[data-won="true"][data-m="gold"] { background: #FFD23F; box-shadow: none; }
+.ru-mtrack .stop em { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); font-style: normal; font-weight: 800; font-size: 11.5px; color: var(--ru-muted); }
+
+/* you: the streak, three numbers, bests at a level, the medal case */
+.ru-ystats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 12px 6px; border-radius: 20px; background: var(--ru-surface); box-shadow: var(--ru-shadow); }
+.ru-ystat { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; padding: 0 4px; }
+.ru-ystat + .ru-ystat { border-left: 1px solid var(--ru-hair); }
+.ru-ystat b { font-weight: 800; font-size: 26px; letter-spacing: -0.8px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.ru-ystat span { font-weight: 600; font-size: 12.5px; color: var(--ru-muted); }
+.ru-yhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.ru-yhead h2 { margin: 0; font-weight: 800; font-size: 20px; letter-spacing: -0.4px; }
+.ru-minilevels { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--ru-surface); box-shadow: var(--ru-shadow); }
+.ru-minilevels button { min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--ru-muted); font-weight: 700; font-size: 13px; cursor: pointer; }
+.ru-minilevels button[aria-checked="true"] { background: var(--ru-primary); color: var(--ru-primary-ink); }
+.ru-bests { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 4px 0; }
+.ru-bests .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px; }
+.ru-bests .row:nth-child(odd) { border-right: 1px solid var(--ru-hair); }
+.ru-bests .row:nth-child(-n+2) { border-bottom: 1px solid var(--ru-hair); }
+.ru-bests .nm { display: flex; flex-direction: column; min-width: 0; }
+.ru-bests .nm b { font-weight: 800; font-size: 15px; }
+.ru-bests .nm small { font-weight: 500; font-size: 12px; color: var(--ru-muted); }
+.ru-bests .v { font-weight: 800; font-size: 24px; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+.ru-medalcase { display: flex; flex-direction: column; gap: 10px; padding: 14px 14px 12px; }
+.ru-medalcase .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ru-medalcase .hd p { margin: 0; font-size: 15px; font-weight: 500; }
+.ru-medalcase .hd b { font-weight: 800; }
+.ru-medalcase .keys { display: flex; gap: 10px; }
+.ru-medalcase .k { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ru-medalcase .k i { width: 12px; height: 12px; border-radius: 50%; }
+.ru-medalcase .k[data-m="gold"] i { background: #FFD23F; }
+.ru-medalcase .k[data-m="silver"] i { background: #C9C4DC; }
+.ru-medalcase .k[data-m="bronze"] i { background: #E9A273; }
+.ru-case { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ru-case-item { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-height: 66px; padding: 8px 9px; border: 0; border-radius: 14px; background: var(--ru-soft); color: var(--ru-muted); text-align: left; font: inherit; cursor: pointer; }
+.ru-case-item .nm { font-weight: 700; font-size: 12.5px; line-height: 1.15; overflow-wrap: anywhere; }
+.ru-case-item .md { display: flex; align-items: center; gap: 4px; min-height: 18px; }
+.ru-case-item .md i { font-style: normal; font-weight: 800; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.ru-case-item[data-m="bronze"] { background: #F7D3B8; color: #17122B; }
+.ru-case-item[data-m="silver"] { background: #E6E2F1; color: #17122B; }
+.ru-case-item[data-m="gold"] { background: #FFE07A; color: #17122B; }
+.ru-case-item[data-m="none"] .md i { color: var(--ru-ink); }
+.ru-case-item:active { transform: scale(0.97); }
+.ru-since { text-align: center; margin-top: 4px; }
+/* you: numbers (kept for the old stat boxes elsewhere) */
 .ru-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .ru-statbox { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 20px; background: var(--ru-surface); box-shadow: var(--ru-shadow); }
 .ru-statbox b { font-weight: 800; font-size: 32px; letter-spacing: -1px; line-height: 1.05; }
@@ -348,6 +435,9 @@ div.ru-row { cursor: default; }
   .ru-page.tabbed { padding-bottom: 110px; }
   .ru-filters { margin: 0; padding: 2px 0 6px; flex-wrap: wrap; overflow: visible; }
   .ru-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ru-region[data-open="false"] .ru-grid > :nth-child(4) { display: flex; }
+  .ru-region:not(:has(.ru-grid > :nth-child(5))) .ru-more { display: none; }
+  .ru-waybar { margin: 0 -28px; padding: 6px 28px; }
   .ru-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ru-tabs { left: 50%; right: auto; bottom: 16px; transform: translateX(-50%); gap: 6px; padding: 6px 12px; border: 1px solid var(--ru-hair); border-radius: 999px; box-shadow: var(--ru-shadow-up); }
   .ru-tab { min-width: 88px; flex-direction: row; gap: 7px; min-height: 44px; font-size: 14px; border-radius: 999px; }
@@ -357,11 +447,15 @@ div.ru-row { cursor: default; }
 @container rankup (min-width: 860px) {
   .ru-brand { font-size: 28px; }
   .ru-brand-mark { width: 36px; height: 36px; }
-  /* No thumb to reach for on a computer: the buttons sit right under today's name. */
-  .ru-big4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 12px; }
-  .ru-mode { min-height: 180px; }
-  .ru-daily h2 { font-size: 48px; }
+  .ru-today { padding: 22px 24px; min-height: 236px; }
+  .ru-today h2 { font-size: 44px; }
+  .ru-homehead { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); align-items: stretch; gap: 16px; }
+  .ru-homehead > .side { display: flex; }
+  .ru-homehead .ru-sstrip { display: none; }
   .ru-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  /* Six to a row: every category shows, nothing to open. */
+  .ru-region[data-open="false"] .ru-grid > :nth-child(n) { display: flex; }
+  .ru-more { display: none; }
 }
 
 /* ---- the game ---------------------------------------------------------- */
@@ -659,15 +753,16 @@ div.ru-row { cursor: default; }
   .ru-page { padding: 12px 12px 24px; }
   .ru-page.tabbed { padding-bottom: 96px; }
   .ru-filters { margin: 0 -12px; padding: 2px 12px 6px; }
-  .ru-findbar { margin: 0 -12px; padding: 8px 12px 2px; }
+  .ru-waybar { margin: 0 -12px; padding: 6px 12px; }
+  .ru-way { font-size: 14.5px; gap: 5px; }
   .ru-brand { font-size: 20px; gap: 6px; }
   .ru-brand-mark { width: 26px; height: 26px; }
-  .ru-mode { padding: 14px; min-height: 124px; }
-  .ru-mode .t { font-size: 18.5px; }
-  .ru-daily h2 { font-size: 29px; }
+  .ru-today h2 { font-size: 28px; }
   .ru-level { padding: 0 13px; font-size: 14px; }
   .ru-grid { gap: 8px; }
   .ru-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ru-region[data-open="false"] .ru-grid > :nth-child(3) { display: none; }
+  .ru-region:has(.ru-grid > :nth-child(3)) .ru-more { display: inline-flex; }
   .ru-cat { min-height: 96px; }
   .ru-tab { min-width: 70px; }
   .ru-carry { flex-wrap: wrap; }
@@ -696,19 +791,6 @@ div.ru-row { cursor: default; }
 .ru-tab { min-width: 0; flex: 1 1 0; padding-inline: 2px; }
 @container rankup (min-width: 640px) { .ru-tab { flex: none; min-width: 88px; padding-inline: 12px; } }
 
-/* How to play */
-.ru-howcard { gap: 12px; }
-.ru-how-k { align-self: flex-start; background: var(--ru-soft); border-radius: 999px; padding: 3px 10px; font-weight: 700; font-size: 13px; color: var(--ru-muted); }
-.ru-hows { display: flex; flex-direction: column; gap: 8px; }
-.ru-how { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px; border: 0; border-radius: 18px; background: var(--ru-soft); color: var(--ru-ink); text-align: left; cursor: pointer; }
-.ru-how:active { transform: scale(0.98); }
-.ru-how .art { flex: none; width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--ru-surface); }
-.ru-how[data-how="classic"] .art { background: var(--ru-sun); color: #17122B; }
-.ru-how[data-how="rush"] .art { background: var(--ru-coral); color: #17122B; }
-.ru-how[data-how="tot"] .art { background: var(--ru-c6); color: #17122B; }
-.ru-how .tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ru-how b { font-weight: 800; font-size: 17px; }
-.ru-how small { font-weight: 500; font-size: 13.5px; line-height: 1.3; color: var(--ru-muted); }
 
 /* A screen of its own: Rush and This or that */
 .ru-x { height: 100%; overflow-y: auto; max-width: 540px; margin: 0 auto; padding: 10px 16px calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 12px; }
@@ -863,120 +945,158 @@ button.ru-item { cursor: pointer; }
 /* The lift is drawn in the tile's own transform (ui.js render): a CSS scale would also scale where it sits. */
 .ru[data-motion="reduce"] .ru-board[data-drag] .ru-gap.here .dot { animation: none; }
 
-/* Triviw — the streak fire's look and its idle life. Every layer on its own clock (durations
- * that never line up); colours come from --fl-* set by flame.js for each state. */
-.ru-flame { display: inline-block; position: relative; flex: none; line-height: 0; --fl-speed: 1; }
-.ru-flame .fl-svg { width: 100%; height: 100%; overflow: visible; }
-.ru-flame .s1 { stop-color: var(--fl-o1); transition: stop-color 450ms; }
-.ru-flame .s2 { stop-color: var(--fl-o2); transition: stop-color 450ms; }
-.ru-flame .g1 { stop-color: var(--fl-g); stop-opacity: .55; }
-.ru-flame .g2 { stop-color: var(--fl-g); stop-opacity: 0; }
-.ru-flame .p-mid { fill: var(--fl-m); transition: fill 450ms; }
-.ru-flame .p-inner { fill: var(--fl-i); transition: fill 450ms; }
-.ru-flame .p-core { fill: var(--fl-c); transition: fill 450ms; }
-.ru-flame .fl-shadow { opacity: .12; transform-origin: 100px 226px; animation: fl-shad calc(1.9s * var(--fl-speed)) ease-in-out infinite alternate; }
-.ru-flame .fl-shine { opacity: .2; }
-.ru-flame .fl-scene { transform-origin: 100px 222px; transition: transform 500ms cubic-bezier(.3, 1.4, .5, 1); }
-.ru-flame .fl-gesture { transform-origin: 100px 222px; }
-.ru-flame .fl-root { transform-origin: 100px 222px; animation: fl-sway calc(2.6s * var(--fl-speed)) ease-in-out infinite alternate; }
-.ru-flame .fl-breath { transform-origin: 100px 222px; animation: fl-breath calc(1.9s * var(--fl-speed)) ease-in-out infinite alternate; }
-.ru-flame .fl-wobble { transform-origin: 100px 222px; animation: fl-wob calc(1.1s * var(--fl-speed)) ease-in-out infinite alternate; }
-.ru-flame .fl-tt { transform-origin: 114px 76px; animation: fl-tip calc(1.3s * var(--fl-speed)) ease-in-out .18s infinite alternate; }
-.ru-flame .fl-tl { transform-origin: 86px 106px; animation: fl-flick calc(1.7s * var(--fl-speed)) cubic-bezier(.3, 0, .2, 1) infinite; }
-.ru-flame .fl-tr { transform-origin: 120px 99px; animation: fl-flick2 calc(2.3s * var(--fl-speed)) cubic-bezier(.3, 0, .2, 1) -.7s infinite; }
-.ru-flame .fl-mid { animation: fl-par calc(3.1s * var(--fl-speed)) ease-in-out infinite alternate; }
-.ru-flame .fl-inner { transform-origin: 100px 211px; animation: fl-shim calc(.9s * var(--fl-speed)) ease-in-out infinite alternate; }
-.ru-flame .fl-core { transform-origin: 100px 206px; animation: fl-core calc(.7s * var(--fl-speed)) ease-in-out -.2s infinite alternate; }
-.ru-flame .fl-glow { transform-origin: 100px 172px; animation: fl-glow calc(3.4s * var(--fl-speed)) ease-in-out infinite alternate; }
-.ru-flame .fl-h { stroke: var(--fl-g); opacity: 0; animation: fl-heat 2.4s linear infinite; }
-.ru-flame .fl-h2 { animation-delay: 1.1s; animation-duration: 2.9s; }
-.ru-flame .fl-glint { transform: translateX(0); animation: fl-glint 3s ease-in-out infinite; }
-@keyframes fl-sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
-@keyframes fl-breath { from { transform: scale(1, 1); } to { transform: scale(.98, 1.04); } }
-@keyframes fl-wob { from { transform: scale(1, 1); } to { transform: scale(1.035, .99); } }
-@keyframes fl-tip { 0% { transform: skewX(-4deg) scaleY(.92); } 50% { transform: skewX(0deg) scaleY(1.14); } 100% { transform: skewX(4deg) scaleY(.96); } }
-@keyframes fl-flick { 0% { transform: scale(1, 1) rotate(0deg); } 30% { transform: scale(.86, .8) rotate(4deg); } 62% { transform: scale(1.08, 1.16) rotate(-6deg); } 100% { transform: scale(1, 1) rotate(0deg); } }
-@keyframes fl-flick2 { 0% { transform: scale(1, 1) rotate(0deg); } 40% { transform: scale(1.1, 1.18) rotate(6deg); } 72% { transform: scale(.88, .84) rotate(-3deg); } 100% { transform: scale(1, 1) rotate(0deg); } }
-@keyframes fl-par { from { transform: translateX(-1.5px); } to { transform: translateX(1.5px); } }
-@keyframes fl-shim { from { transform: scale(.97, 1.03); } to { transform: scale(1.02, .97); } }
-@keyframes fl-core { from { transform: scale(.95, 1.04); opacity: .85; } to { transform: scale(1.04, .96); opacity: 1; } }
-@keyframes fl-glow { from { transform: scale(.95); opacity: .7; } to { transform: scale(1.03); opacity: 1; } }
-@keyframes fl-shad { from { transform: scaleX(.96); } to { transform: scaleX(1.05); } }
-@keyframes fl-heat { 0% { transform: translateY(8px); opacity: 0; } 40% { opacity: .35; } 100% { transform: translateY(-16px); opacity: 0; } }
-@keyframes fl-glint { 0%, 62% { transform: translateX(0); } 100% { transform: translateX(300px); } }
-/* Not played today: smaller, paler, slower, the heat gone. At risk dips now and then (flame.js). */
-.ru-flame[data-state="dozing"], .ru-flame[data-state="risk"] { --fl-speed: 1.8; }
-.ru-flame[data-state="dozing"] .fl-scene, .ru-flame[data-state="risk"] .fl-scene { transform: scale(.86); }
-.ru-flame[data-state="dozing"] .fl-heat, .ru-flame[data-state="risk"] .fl-heat, .ru-flame[data-state="broken"] .fl-heat, .ru-flame[data-state="frozen"] .fl-heat { display: none; }
-.ru-flame[data-state="dozing"] .fl-shine, .ru-flame[data-state="risk"] .fl-shine { opacity: .35; }
-/* Frozen: everything stops but the glint. */
-.ru-flame[data-state="frozen"] .fl-scene * { animation-play-state: paused; }
-.ru-flame[data-state="frozen"] .fl-glint { animation-play-state: running; }
-.ru-flame.cooling { --fl-speed: 4; }
-/* Broken: a small grey ember that glows now and then. */
-.ru-flame[data-state="broken"] { --fl-speed: 2.4; }
-.ru-flame[data-state="broken"] .fl-scene { transform: scale(.5); }
-@media (prefers-reduced-motion: reduce) { .ru-flame .fl-scene * { animation: none !important; } }
-.ru[data-motion="reduce"] .ru-flame .fl-scene * { animation: none !important; }
+/* Triviw — the streak: the jelly fire's frame, and every screen that shows the streak. */
+.ru-flame { display: inline-block; position: relative; flex: none; line-height: 0; vertical-align: middle; }
+.ru-flame > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+/* The still flame breathes with CSS alone: no timers in the small places. */
+.ru-flame-ico .fl-b { transform-box: fill-box; transform-origin: 50% 100%; animation: ru-fl-breathe 2.4s ease-in-out infinite; }
+.ru-flame-ico[data-state="dozing"] .fl-b { animation-duration: 4.6s; }
+.ru-flame-ico[data-state="risk"] .fl-b { animation: ru-fl-gutter 1.9s ease-in-out infinite; }
+.ru-flame-ico[data-state="frozen"] .fl-b, .ru-flame-ico[data-state="broken"] .fl-b { animation: none; }
+@keyframes ru-fl-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(0.965, 1.045); } }
+@keyframes ru-fl-gutter { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(1, 1.04); } 46% { transform: scale(0.93, 0.84); } 62% { transform: scale(1.03, 1.06); } 78% { transform: scale(0.99, 0.98); } }
+.ru[data-motion="reduce"] .ru-flame-ico .fl-b { animation: none; }
 
-/* The streak's pieces around the fire. */
-.ru-streakpill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px 3px 5px; border: 0; cursor: pointer; }
-.ru-streakpill b { font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
-.ru-streakpill[data-state="dozing"] b, .ru-streakpill[data-state="risk"] b { color: var(--ru-muted); }
-.ru-streakpill .ru-flame { margin-top: -4px; }
-/* The ice cube for a freeze waiting. */
-.ru-streakcard .ice, .ru-moment .ice { display: inline-block; width: 18px; height: 18px; border-radius: 5px; background: linear-gradient(160deg, #E6F6FF, #9CD6FF); box-shadow: inset 0 0 0 2px #7CC8FF; transform: rotate(-8deg); }
-.ru-streakcard .ice[data-on="false"] { background: transparent; box-shadow: inset 0 0 0 2px var(--ru-hair); }
-/* The moment after the day's first game: the fire flares, the number rolls, the week fills. */
-.ru-moment { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 24px; background: linear-gradient(180deg, #FFF7EC, #FFE3BF); animation: ru-fade 220ms ease both; cursor: pointer; }
-.ru[data-theme="dark"] .ru-moment { background: linear-gradient(180deg, #2A1E14, #3A2614); }
-.ru-moment.frozen { background: linear-gradient(180deg, #F2FAFF, #CFEBFF); }
-.ru-moment.lost { background: linear-gradient(180deg, #F7F6FA, #E6E3EE); }
-.ru[data-theme="dark"] .ru-moment.frozen { background: linear-gradient(180deg, #14202E, #1B3150); }
-.ru[data-theme="dark"] .ru-moment.lost { background: linear-gradient(180deg, #19161F, #24202D); }
+/* The pill in the corner of home: the fire and your days. */
+.ru-streakpill { display: inline-flex; align-items: center; gap: 3px; height: 38px; padding: 0 12px 0 7px; border: 0; cursor: pointer; border-radius: 999px; background: var(--ru-surface); box-shadow: var(--ru-shadow); color: var(--ru-ink); }
+.ru-streakpill b { font-weight: 800; font-size: 17px; font-variant-numeric: tabular-nums; letter-spacing: -0.2px; }
+.ru-streakpill[data-state="dozing"] b, .ru-streakpill[data-state="broken"] b { color: var(--ru-muted); }
+.ru-streakpill[data-state="risk"] b { color: #E5204B; }
+.ru-streakpill[data-state="frozen"] b { color: #2F7DD1; }
+.ru-streakpill .ru-flame { margin-top: -3px; }
+.ru-streakpill:active { transform: scale(0.96); }
+
+/* The home's strip, only when the streak needs something today. */
+.ru-sstrip { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 8px 14px 8px 12px; border: 0; border-radius: 18px; background: #FFEDE6; color: #17122B; text-align: left; font: inherit; font-weight: 700; font-size: 14.5px; line-height: 1.3; cursor: pointer; box-shadow: var(--ru-shadow); }
+.ru-sstrip .tx { flex: 1; min-width: 0; }
+.ru-sstrip > svg { flex: none; opacity: 0.6; }
+.ru-sstrip[data-state="frozen"] { background: #E3F2FF; }
+.ru-sstrip[data-state="repair"] { background: #FFE6DD; }
+.ru[data-theme="dark"] .ru-sstrip { background: #3A2219; color: #F3F0FF; }
+.ru[data-theme="dark"] .ru-sstrip[data-state="frozen"] { background: #18304A; }
+.ru-sstrip:active { transform: scale(0.98); }
+
+/* A computer's home: the streak beside today's puzzle. */
+.ru-spanel { width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 18px 18px 16px; border: 0; text-align: left; font: inherit; color: var(--ru-ink); cursor: pointer; }
+.ru-spanel .top { display: flex; align-items: center; gap: 12px; }
+.ru-spanel .n { display: flex; flex-direction: column; }
+.ru-spanel .n b { font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -1.4px; font-variant-numeric: tabular-nums; }
+.ru-spanel .n span { font-weight: 700; font-size: 15px; color: var(--ru-muted); }
+.ru-spanel .line { font-weight: 500; font-size: 14.5px; line-height: 1.35; color: var(--ru-muted); }
+.ru-spanel .ru-week { align-self: stretch; justify-content: space-between; }
+.ru-spanel:hover { box-shadow: var(--ru-shadow-up); }
+
+/* A freeze waiting: a little ice cube. */
+.ru-ice, .ru-streakpage .ice, .ru-moment .ice { display: inline-block; width: 18px; height: 18px; border-radius: 5px; background: linear-gradient(160deg, #E6F6FF, #9CD6FF); box-shadow: inset 0 0 0 2px #7CC8FF, 0 2px 0 rgba(14, 42, 87, 0.12); transform: rotate(-8deg); }
+.ru-streakpage .ice[data-on="false"] { background: transparent; box-shadow: inset 0 0 0 2px var(--ru-hair); }
+
+/* The moment after the day's first game, and the notices when you come back. */
+.ru-moment { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 24px 24px calc(24px + env(safe-area-inset-bottom, 0px)); background: radial-gradient(120% 70% at 50% 38%, #FFF3E2 0%, #FFE2BF 55%, #FFD2A1 100%); animation: ru-moment-in 260ms ease both; cursor: pointer; overflow: hidden; }
+.ru-moment.big { background: radial-gradient(120% 70% at 50% 38%, #FFF8D9 0%, #FFE59A 52%, #FFC861 100%); }
+.ru-moment.frozen { background: radial-gradient(120% 70% at 50% 38%, #F5FBFF 0%, #DDF0FF 55%, #C3E3FF 100%); }
+.ru-moment.lost { background: radial-gradient(120% 70% at 50% 38%, #FAF9FC 0%, #ECE9F2 60%, #DEDAE8 100%); }
+.ru-moment.back { background: radial-gradient(120% 70% at 50% 38%, #FFF3E2 0%, #FFD9C9 55%, #FFC2B3 100%); }
+.ru[data-theme="dark"] .ru-moment { background: radial-gradient(120% 70% at 50% 38%, #3A2516 0%, #2A1B12 60%, #1C130E 100%); }
+.ru[data-theme="dark"] .ru-moment.frozen { background: radial-gradient(120% 70% at 50% 38%, #1B3150 0%, #14233A 60%, #0E1828 100%); }
+.ru[data-theme="dark"] .ru-moment.lost { background: radial-gradient(120% 70% at 50% 38%, #2A2633 0%, #1E1B26 60%, #15131C 100%); }
 .ru[data-scroll="page"] .ru-moment { position: fixed; }
-.ru-moment.out { animation: ru-moment-out 220ms ease both; }
-@keyframes ru-moment-out { to { opacity: 0; } }
-.ru-moment-in { width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; cursor: default; }
-.ru-moment .fl { height: 210px; display: flex; align-items: flex-end; justify-content: center; }
-.ru-moment.big .fl { height: 236px; }
-.ru-moment .n { font-weight: 800; font-size: 76px; line-height: 1; letter-spacing: -2px; color: var(--ru-ink); font-variant-numeric: tabular-nums; }
+@keyframes ru-moment-in { from { opacity: 0; } to { opacity: 1; } }
+.ru-moment.out { animation: ru-moment-out 240ms ease both; }
+@keyframes ru-moment-out { to { opacity: 0; transform: scale(1.02); } }
+.ru-moment-in { width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; cursor: default; }
+.ru-moment .fl { height: 220px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 4px; cursor: pointer; }
+.ru-moment.big .fl { height: 240px; }
+.ru-moment .n { font-weight: 800; font-size: 84px; line-height: 0.95; letter-spacing: -3px; color: var(--ru-ink); font-variant-numeric: tabular-nums; }
 .ru-moment .w { margin: 0; font-weight: 800; font-size: 24px; letter-spacing: -0.4px; color: var(--ru-ink); }
 .ru-moment .sub { margin: 0; font-weight: 500; font-size: 16px; line-height: 1.4; color: var(--ru-muted); max-width: 30ch; }
-.ru-moment .fz { margin: 2px 0 0; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(124, 200, 255, 0.22); font-weight: 700; font-size: 14.5px; color: var(--ru-ink); }
-.ru-moment .b { width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.ru-moment .ru-week { margin-top: 10px; }
+.ru-moment .fz { margin: 4px 0 0; display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; background: rgba(124, 200, 255, 0.25); font-weight: 700; font-size: 14.5px; color: var(--ru-ink); animation: ru-pop-in 420ms cubic-bezier(.2, 1.6, .4, 1) 1.4s both; }
+.ru-moment .fz.back { background: rgba(255, 90, 54, 0.14); animation: none; }
+@keyframes ru-pop-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+.ru-moment .b { width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 .ru-moment .b .ru-btn { width: 100%; }
+.ru-moment .w, .ru-moment .sub, .ru-moment .b { animation: ru-rise-in 360ms ease both; }
+.ru-moment .w { animation-delay: 120ms; }
+.ru-moment .sub { animation-delay: 220ms; }
+.ru-moment .b { animation-delay: 420ms; }
+@keyframes ru-rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* The number rolls like an odometer. */
 .ru-odo { display: inline-flex; }
 .ru-odo .dg { position: relative; display: inline-block; height: 1em; overflow: hidden; line-height: 1; }
 .ru-odo .dg .was, .ru-odo .dg .now { display: block; }
 .ru-odo .dg.roll .was { position: absolute; left: 0; right: 0; top: 0; }
 .ru-odo .dg.roll .now { transform: translateY(110%); }
-.ru-odo.go .dg.roll .was { transform: translateY(-110%); transition: transform 220ms cubic-bezier(.5, 0, .9, .4); }
-.ru-odo.go .dg.roll .now { transform: translateY(0); transition: transform 320ms cubic-bezier(.2, 1.6, .4, 1) 90ms; }
-.ru-week { display: flex; gap: 8px; justify-content: center; }
-.ru-week .d { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.ru-week .d i { width: 26px; height: 26px; border-radius: 50%; background: rgba(23, 18, 43, 0.08); transition: transform 300ms cubic-bezier(.2, 1.6, .4, 1), background-color 200ms; }
+.ru-odo.go .dg.roll .was { transform: translateY(-110%); transition: transform 240ms cubic-bezier(.5, 0, .9, .4); }
+.ru-odo.go .dg.roll .now { transform: translateY(0); transition: transform 360ms cubic-bezier(.2, 1.6, .4, 1) 100ms; }
+
+/* The last seven days: days played one after another join into one bar. */
+.ru-week { display: flex; gap: 0; justify-content: center; }
+.ru-week .d { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; width: 40px; }
+.ru-week .d i { position: relative; z-index: 1; width: 28px; height: 28px; border-radius: 50%; background: rgba(23, 18, 43, 0.08); transition: transform 320ms cubic-bezier(.2, 1.6, .4, 1), background-color 200ms; }
+.ru[data-theme="dark"] .ru-week .d i { background: rgba(255, 255, 255, 0.1); }
+.ru-week .d::before { content: ""; position: absolute; top: 4px; height: 20px; left: 0; right: 0; background: transparent; }
+.ru-week .d[data-joinl="true"][data-kind="played"]::before { left: 0; right: 50%; background: #FF7A33; }
+.ru-week .d[data-joinr="true"][data-kind="played"]::after { content: ""; position: absolute; top: 4px; height: 20px; left: 50%; right: 0; background: #FF7A33; }
+.ru-week .d[data-joinl="true"][data-kind="frozen"]::before { left: 0; right: 50%; background: #B9E1FF; }
+.ru-week .d[data-joinr="true"][data-kind="frozen"]::after { content: ""; position: absolute; top: 4px; height: 20px; left: 50%; right: 0; background: #B9E1FF; }
 .ru-week .d small { font-weight: 700; font-size: 11.5px; color: var(--ru-muted); }
-.ru-week .d[data-kind="played"] i { background: var(--ru-coral); background: linear-gradient(180deg, #FF8A1F, #FF4D2E); }
+.ru-week .d[data-kind="played"] i { background: linear-gradient(180deg, #FFA53A, #FF5A36); box-shadow: inset 0 -2px 0 rgba(62, 11, 74, 0.18); }
 .ru-week .d[data-kind="frozen"] i { background: linear-gradient(160deg, #E6F6FF, #9CD6FF); box-shadow: inset 0 0 0 2px #7CC8FF; }
 .ru-week .d[data-today="true"] small { color: var(--ru-ink); }
-.ru-week .d[data-fresh="true"] i { transform: scale(.4); background: rgba(23, 18, 43, 0.08); }
-.ru-week.go .d[data-fresh="true"] i { transform: scale(1); background: linear-gradient(180deg, #FF8A1F, #FF4D2E); }
-/* You: the streak card and the month. */
-.ru-streakcard { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
-.ru-streakcard .top { display: flex; align-items: center; gap: 12px; }
-.ru-streakcard .top .big { display: block; font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: -1px; }
-.ru-streakcard .top span { font-weight: 700; font-size: 14px; color: var(--ru-muted); }
-.ru-streakcard .fr { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-.ru-streakcard .fr small { width: 100%; text-align: right; font-weight: 600; font-size: 12px; color: var(--ru-muted); }
-.ru-streakcard > .ru-small { margin: 0; padding: 0; }
+.ru-week .d[data-today="true"] i { outline: 2px solid var(--ru-ink); outline-offset: 2px; }
+.ru-week .d[data-fresh="true"] i { transform: scale(0.35); background: rgba(23, 18, 43, 0.08); }
+.ru-week .d[data-fresh="true"]::before, .ru-week .d[data-fresh="true"]::after { opacity: 0; transition: opacity 200ms 250ms; }
+.ru-week.go .d[data-fresh="true"] i { transform: scale(1); background: linear-gradient(180deg, #FFA53A, #FF5A36); }
+.ru-week.go .d[data-fresh="true"]::before, .ru-week.go .d[data-fresh="true"]::after { opacity: 1; }
+
+/* The streak page. */
+.ru-streakhero { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 16px 18px; text-align: center; background: radial-gradient(120% 80% at 50% 0%, #FFF4E6 0%, var(--ru-surface) 70%); }
+.ru-streakhero[data-state="frozen"] { background: radial-gradient(120% 80% at 50% 0%, #EAF6FF 0%, var(--ru-surface) 70%); }
+.ru-streakhero[data-state="broken"], .ru-streakhero[data-state="dozing"] { background: var(--ru-surface); }
+.ru[data-theme="dark"] .ru-streakhero { background: var(--ru-surface); }
+.ru-streakhero .fl { height: 160px; display: flex; align-items: flex-end; justify-content: center; cursor: pointer; border-radius: 16px; }
+.ru-streakhero .fl:focus-visible { outline: 3px solid var(--ru-focus); outline-offset: 4px; }
+.ru-streakhero .num { display: flex; align-items: baseline; gap: 8px; }
+.ru-streakhero .num b { font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -2px; font-variant-numeric: tabular-nums; }
+.ru-streakhero .num span { font-weight: 800; font-size: 20px; color: var(--ru-muted); }
+.ru-streakhero .line { margin: 0 0 6px; max-width: 32ch; font-weight: 500; font-size: 15.5px; line-height: 1.4; color: var(--ru-muted); }
+.ru-streakhero > .ru-btn { width: 100%; max-width: 320px; margin-bottom: 8px; }
+.ru-streakhero .ru-week { margin-top: 6px; }
+.ru-repair { display: flex; gap: 8px; margin-bottom: 4px; }
+.ru-repair i { width: 34px; height: 8px; border-radius: 999px; background: var(--ru-soft); }
+.ru-repair i[data-on="true"] { background: linear-gradient(90deg, #FF5A36, #FFA53A); }
+.ru-sstats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ru-sstat { display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 70px; padding: 12px 14px; border-radius: 18px; background: var(--ru-surface); box-shadow: var(--ru-shadow); }
+.ru-sstat b { font-weight: 800; font-size: 20px; letter-spacing: -0.3px; }
+.ru-sstat > span:last-child { font-weight: 600; font-size: 13px; color: var(--ru-muted); }
+.ru-sstat .slots { display: flex; gap: 6px; }
+.ru-streakinfo { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; }
+.ru-mile .hd { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.ru-mile .hd b { font-weight: 800; font-size: 15.5px; }
+.ru-mile .hd span { font-weight: 700; font-size: 13.5px; color: var(--ru-muted); white-space: nowrap; }
+.ru-mile .bar { height: 12px; border-radius: 999px; background: var(--ru-soft); overflow: hidden; }
+.ru-mile .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #FF5A36, #FFB21E); min-width: 12px; }
+.ru-streakinfo .ru-small { margin: 0; padding: 0; }
+.ru-streakcal { padding: 14px 16px 16px; }
+.ru-howstreak { display: flex; flex-direction: column; gap: 6px; padding: 2px 4px 8px; }
+.ru-howstreak p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ru-muted); }
+/* You: one row to the streak page. */
+.ru-streakrow { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border: 0; text-align: left; color: var(--ru-ink); cursor: pointer; font: inherit; }
+.ru-streakrow .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ru-streakrow .tx b { font-weight: 800; font-size: 17px; }
+.ru-streakrow .tx small { font-weight: 500; font-size: 13.5px; color: var(--ru-muted); line-height: 1.35; }
+.ru-streakrow > svg { color: var(--ru-muted); flex: none; }
+
+/* The month. */
 .ru-cal2 { display: flex; flex-direction: column; gap: 6px; }
 .ru-cal2 .hd { display: flex; align-items: center; justify-content: space-between; }
 .ru-cal2 .hd b { font-weight: 800; font-size: 15px; }
+.ru-cal2 .hd .ru-plain:disabled { opacity: 0.3; cursor: default; }
 .ru-cal2 .wk, .ru-cal2 .gr { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
 .ru-cal2 .wk span { font-weight: 700; font-size: 11.5px; color: var(--ru-muted); }
 .ru-cal2 .c { aspect-ratio: 1; max-height: 40px; display: grid; place-items: center; border-radius: 50%; font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ru-muted); }
 .ru-cal2 .c[data-kind="played"] { background-color: #FFA040; background-image: linear-gradient(180deg, #FFB347, #FF8A1F); color: #17122B; font-weight: 800; }
 .ru-cal2 .c[data-kind="frozen"] { background: linear-gradient(160deg, #E6F6FF, #9CD6FF); color: #1B4F80; font-weight: 800; }
 .ru-cal2 .c[data-today="true"] { box-shadow: 0 0 0 2px var(--ru-ink); }
-.ru[data-motion="reduce"] .ru-odo .dg, .ru[data-motion="reduce"] .ru-week .d i { transition: none !important; }
+.ru[data-motion="reduce"] .ru-odo .dg, .ru[data-motion="reduce"] .ru-week .d i, .ru[data-motion="reduce"] .ru-moment, .ru[data-motion="reduce"] .ru-moment * { transition: none !important; animation: none !important; }

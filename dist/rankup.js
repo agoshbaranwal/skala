@@ -504,6 +504,7 @@
     grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
     friends: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14a6.5 6.5 0 0 1 3 6"
   };
+  const MEDAL_ICON = "M8 3h8l-2.5 5h-3zM12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z";
   const LEVEL_NAMES = { easy: "Easy", normal: "Medium", hard: "Hard" };
   const LEVEL_TEXT = {
     easy: "Well-known things. Numbers far apart.",
@@ -624,9 +625,11 @@
     el.dataset.motion = this.reduce ? "reduce" : "full";
     el.dataset.state = "loading";
     if (this.o.page) el.dataset.scroll = "page";
+    const boot = el.querySelector(".ru-boot"); // the page's own loading mark stays until the first screen
     el.textContent = "";
     this.live = h("div", { class: "ru-sr", "aria-live": "polite" });
     this.screen = h("div", { style: "height:100%" });
+    if (boot) this.screen.append(boot);
     el.append(this.screen, this.live);
     el.addEventListener("keydown", (e) => { this.pointer = false; if (e.key === "Escape" && this.closeOverlay) { e.preventDefault(); this.closeOverlay(); } });
     el.addEventListener("pointerdown", () => { this.pointer = true; }, true);
@@ -769,6 +772,11 @@
     this.el.dataset.state = state;
     this.el.dataset.paged = "";
     const page = h("div", { class: "ru-page ru-" + state + (tab ? " tabbed" : ""), "data-page": state }, h("div", { class: "ru-page-in" }, content));
+    // How it arrives: a tab fades in; a page opened from another slides in from the right, and
+    // going back slides in from the left; the same page drawn again (a setting changed) just is.
+    const was = this.pageNow || null;
+    page.dataset.enter = !was || was.state === state ? "none" : tab ? (was.tab ? "tab" : "pop") : "push";
+    this.pageNow = { state: state, tab: tab || null };
     this.screen.replaceChildren.apply(this.screen, [page].concat(tab ? [this.tabBar(tab)] : []));
     if (doc) root.scrollTo(0, keep); else page.scrollTop = keep;
     return page;
@@ -784,9 +792,8 @@
       badge ? h("span", { class: "ru-note-count", "aria-hidden": "true", text: badge > 99 ? "99+" : String(badge) }) : null);
     return h("nav", { class: "ru-tabs", "aria-label": "Sections" },
       tab("play", "Play", PATH.home, () => this.home()),
-      tab("cats", "Categories", PATH.grid, () => this.catalog()),
-      this.friends ? tab("friends", "Friends", PATH.friends, () => this.friends()) : null,
       tab("learned", "Learned", PATH.book, () => this.notebook(), waiting),
+      this.friends ? tab("friends", "Friends", PATH.friends, () => this.friends()) : null,
       tab("you", "You", PATH.user, () => this.you()));
   };
 
@@ -800,22 +807,24 @@
   function label(text) { return h("h2", { class: "ru-label", text: text }); }
 
 
-  /* Home (his pick C, 7 Nov 2026): today's puzzle named at the top, then four big
-   * buttons in the lower half of the screen, where a thumb rests: Today's puzzle,
-   * World Tour, Quick play, Categories. Drawings and names, no descriptions. */
+  /* Home (his brief, 9 Nov 2026: "The whole app is for trivia via ranking. It has categories. You can
+   * play the ranking trivia as classic, rush or this or that ... it should be clear from home that it is
+   * this one game that is the main point. The friends section is separate ... simplified yet have more
+   * utility."). Top to bottom: today's puzzle (play, carry on, or the result); a game left midway; then
+   * the one game: the three ways to play side by side, the difficulty, and the categories. A tap on a
+   * category starts it the chosen way at once. The way chosen shows twice: lit in the switch, and
+   * named on the strip that stays on top while the categories scroll. Friends has its own tab. */
   App.prototype.home = function () {
-    const s = this.statsNow();
-    // One pill by the gear: days in a row, else medals. The rest is on You.
-    const pill = this.streakPill ? null : s.medals ? [s.medals, s.medals === 1 ? "medal" : "medals"] : null;
     this.page("home", "play", [
-      h("header", { class: "ru-top" },
+      h("header", { class: "ru-top ru-hometop" },
         h("h1", { class: "ru-brand" }, h("span", { class: "ru-brand-mark" }, bars()), this.o.title),
-        h("div", { class: "ru-top-end" },
-          this.streakPill ? this.streakPill() : pill ? h("span", { class: "ru-chip ru-toppill" }, h("b", { text: String(pill[0]) }), " " + pill[1]) : null,
-          roundButton("settings", "Settings", PATH.gear, () => this.settings("home")))),
-      this.o.daily ? this.todayHead() : null,
-      this.carryCard(),
-      h("div", { class: "ru-big4" }, this.o.daily ? this.todaySquare() : null, this.tourCard(), this.quickCard(), this.catsSquare())
+        h("div", { class: "ru-top-end" }, this.streakPill ? this.streakPill() : null)),
+      // On a computer today's puzzle shares its row with the streak; on a phone the streak is the
+      // pill up top, plus a strip only on a day it needs something.
+      h("div", { class: "ru-homehead" },
+        h("div", { class: "main" }, this.o.daily ? this.todayCard() : null, this.streakStrip ? this.streakStrip() : null, this.carryCard()),
+        this.streakPanel ? h("aside", { class: "side", "aria-label": "Your streak" }, this.streakPanel()) : null),
+      this.playSection()
     ]);
     if (this.afterHome) this.afterHome();
   };
@@ -826,18 +835,16 @@
     return String(g ? g.i % 7 + 1 : 2);
   };
 
-  // Categories: a tab of their own, with search and region buttons that stay on top.
+  // The categories live on the home now; anything that asks for them gets the home, at them.
   App.prototype.catalog = function () {
-    this.page("catalog", "cats", [
-      pageHead("Categories"),
-      this.picker(),
-      this.categories()
-    ]);
+    this.home();
+    const sec = this.el.querySelector(".ru-play");
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ block: "start" });
   };
 
-  // Back to the page a game was opened from: the categories, or home.
+  // Back to the page a game was opened from.
   App.prototype.goBack = function () {
-    if (this.from === "catalog") this.catalog(); else this.home();
+    if (this.from === "streakpage" && this.streakPage) this.streakPage(); else this.home();
   };
 
   App.prototype.level = function () {
@@ -854,21 +861,6 @@
     return this.st.get("best:" + level + ":" + id, 0);
   };
 
-  /* Difficulty, as three plain buttons above the categories it changes, with a
-   * line on what the chosen one deals. Quick play and World Tour use it too. */
-  App.prototype.picker = function () {
-    const now = this.level(), keys = Object.keys(E.LEVELS);
-    const pick = (l) => { this.st.set("level", l); this.catalog(); const b = this.el.querySelector('.ru-level[data-level="' + l + '"]'); if (b) b.focus({ preventScroll: true }); };
-    return h("div", { class: "ru-picker" },
-      h("div", { class: "ru-levels", role: "radiogroup", "aria-label": "Difficulty" }, keys.map((l, i) => h("button", {
-        class: "ru-level", type: "button", role: "radio", "aria-checked": String(l === now), "data-level": l, text: LEVEL_NAMES[l], onclick: () => pick(l),
-        onkeydown: (e) => {
-          if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); pick(keys[(i + 1) % keys.length]); }
-          if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); pick(keys[(i + keys.length - 1) % keys.length]); }
-        } }))),
-      h("p", { class: "ru-level-note", text: LEVEL_TEXT[now] }));
-  };
-
   App.prototype.quickPlay = function () {
     const list = this.decks;
     this.start(list[Math.floor(Math.random() * list.length)], false);
@@ -880,106 +872,184 @@
     return order.map((g, i) => ({ name: g, i: i, decks: this.decks.filter((d) => (d.group || "More") === g) })).filter((g) => g.decks.length);
   };
 
-  /* Every category as a card in its region's colour: its name and a big drawing
-   * (his ruling, 7 Nov 2026: no examples, no number) and, once played, your best
-   * streak at this level on a medal. Region by region, each
-   * under its name. Search and the region buttons only hide cards, so the page
-   * never jumps; they stay on top while the cards scroll under them. */
-  App.prototype.categories = function () {
-    const level = this.level(), groups = this.groups();
-    const f = this.find || (this.find = { q: "", group: "All" });
-    if (f.group !== "All" && !groups.some((g) => g.name === f.group)) f.group = "All";
-    const cards = [], sections = [];
-    const grid = h("div", { class: "ru-regions" }, groups.map((g) => {
-      const row = h("div", { class: "ru-grid" }, g.decks.map((dk) => { const b = this.catButton(dk, level, g); cards.push(b); return b; }));
-      const sec = h("section", { class: "ru-region", "data-group": g.name, "aria-label": g.name }, h("h2", { class: "ru-region-name", text: g.name }), row);
-      sections.push(sec);
-      return sec;
-    }));
-    const empty = h("p", { class: "ru-empty", role: "status" });
-    const regions = h("div", { class: "ru-filters", role: "group", "aria-label": "Regions" },
-      ["All"].concat(groups.map((g) => g.name)).map((name) => h("button", { type: "button", "data-group": name, "aria-pressed": String(f.group === name), text: name,
-        onclick: () => { f.group = name; apply(); } })));
-    const apply = () => {
-      const q = f.q.trim().toLowerCase();
-      let shown = 0;
-      cards.forEach((b) => {
-        const ok = (f.group === "All" || b.dataset.group === f.group) && (!q || b.dataset.find.indexOf(q) >= 0);
-        b.hidden = !ok;
-        if (ok) shown++;
-      });
-      sections.forEach((sec) => { sec.hidden = !sec.querySelector(".ru-cat:not([hidden])"); });
-      empty.textContent = shown ? "" : "No category matches “" + f.q.trim() + "”.";
-      regions.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.group === f.group)));
-    };
-    const search = h("input", { type: "search", class: "ru-search-in", enterkeyhint: "search", autocomplete: "off", placeholder: "Search " + plural(this.decks.length, "category", "categories"), "aria-label": "Search categories",
-      oninput: (e) => { f.q = e.target.value; apply(); } });
-    search.value = f.q;
-    apply();
-    return h("div", { class: "ru-cats" },
-      h("div", { class: "ru-findbar" }, h("label", { class: "ru-search" }, icon(PATH.search, 18, "currentColor", 2.4), search), regions),
-      grid, empty);
+  // ---- the one game, three ways to play -----------------------------------------------------
+
+  // "tot" is the old inside name of Higher (his "this or that"); its saved bests keep the name.
+  const WAYS = {
+    classic: { name: "Classic", rule: "Three hearts. Go as far as you can.", icon: "M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6" },
+    rush: { name: "Rush", rule: "60 seconds. Place as many as you can.", icon: "M12 8v4.5l3 1.8M12 21a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM10 2h4" },
+    tot: { name: "Higher", rule: "Two tiles at a time. Tap the higher one.", icon: "M3 9h7v11H3zM14 9h7v11h-7zM17.5 6.5V2.2M15.3 4.3l2.2-2.2 2.2 2.2" }
+  };
+  App.prototype.way = function () { const w = this.st.get("way", "classic"); return WAYS[w] ? w : "classic"; };
+  App.prototype.setWay = function (w) {
+    if (!WAYS[w] || w === this.way()) return;
+    this.st.set("way", w);
+    this.redrawPlay();
+    const b = this.el.querySelector('.ru-way[data-way="' + w + '"]');
+    if (b && !this.pointer) b.focus({ preventScroll: true });
+    this.say(WAYS[w].name + ". " + WAYS[w].rule);
+  };
+  App.prototype.redrawPlay = function () {
+    const old = this.el.querySelector(".ru-play");
+    if (old) old.replaceWith(this.playSection());
+  };
+  // A category, the way chosen on the home.
+  App.prototype.playCategory = function (dk) {
+    this.st.set("recent", [dk.id].concat(this.st.get("recent", []).filter((id) => id !== dk.id)).slice(0, 8));
+    const w = this.way();
+    if (w === "rush" && this.rush) this.rush({ deck: dk });
+    else if (w === "tot" && this.tot) this.tot({ deck: dk });
+    else this.start(dk, false);
+  };
+  // Every category at once: in Classic that is the World Tour, else a new category each turn.
+  App.prototype.playMix = function () {
+    const w = this.way();
+    if (w === "rush" && this.rush) this.rush({});
+    else if (w === "tot" && this.tot) this.tot({});
+    else this.startTour();
+  };
+  App.prototype.bestIn = function (w, level, scope) {
+    if (w === "rush") return this.st.get("rush:best:" + level + ":" + scope, 0);
+    if (w === "tot") return this.st.get("tot:best:" + level + ":" + scope, 0);
+    return scope === "all" ? this.tourBest(level) : this.deckBest(level, scope);
   };
 
-  App.prototype.catButton = function (dk, level, group) {
-    const best = this.deckBest(level, dk.id), medal = MEDALS.find(([n]) => best >= n);
+  /* The way to play, the difficulty, search, and the categories: a quick-start row (every
+   * category at once, then the ones played last), then region by region in the region's bold
+   * colour. A phone shows each region's first row and a Show all button (his pick, 7 Nov 2026). */
+  App.prototype.playSection = function () {
+    const w = this.way(), level = this.level(), f = this.find || (this.find = { q: "", open: false });
+    const sec = h("section", { class: "ru-play", "aria-label": "Play", "data-way": w });
+    const ways = h("div", { class: "ru-ways", role: "radiogroup", "aria-label": "How to play" }, Object.keys(WAYS).map((k, i, all) => h("button", {
+      class: "ru-way", type: "button", role: "radio", "aria-checked": String(k === w), "data-way": k, onclick: () => this.setWay(k),
+      onkeydown: (e) => {
+        const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+        if (step) { e.preventDefault(); this.setWay(all[(i + step + all.length) % all.length]); }
+      } }, icon(WAYS[k].icon, 22, "currentColor", 2.3), h("span", { text: WAYS[k].name }))));
+    const lvlRow = h("div", { class: "ru-lvlrow", hidden: !f.levels }, Object.keys(E.LEVELS).map((l) => h("button", {
+      class: "ru-level", type: "button", role: "radio", "aria-checked": String(l === level), "data-level": l, text: LEVEL_NAMES[l],
+      onclick: () => { this.st.set("level", l); f.levels = false; this.redrawPlay(); this.say("Difficulty: " + LEVEL_NAMES[l] + ". " + LEVEL_TEXT[l]); } })),
+      h("p", { class: "ru-level-note", text: LEVEL_TEXT[level] }));
+    const lvlBtn = h("button", { class: "ru-lvlbtn", type: "button", "data-act": "level", "aria-expanded": String(!!f.levels), "aria-label": "Difficulty: " + LEVEL_NAMES[level],
+      onclick: () => { f.levels = !f.levels; lvlRow.hidden = !f.levels; lvlBtn.setAttribute("aria-expanded", String(f.levels)); } },
+      levelBars(level), h("span", { text: LEVEL_NAMES[level] }));
+    const grid = this.categoryGrid(w, level);
+    const search = h("input", { type: "search", class: "ru-search-in", enterkeyhint: "search", autocomplete: "off", placeholder: "Search " + plural(this.decks.length, "category", "categories"), "aria-label": "Search categories",
+      oninput: (e) => { f.q = e.target.value; grid.filter(f.q); } });
+    search.value = f.q;
+    const find = h("label", { class: "ru-search", hidden: !f.open && !f.q }, icon(PATH.search, 18, "currentColor", 2.4), search);
+    const findBtn = h("button", { class: "ru-round ru-findbtn", type: "button", "data-act": "search", "aria-label": "Search categories", "aria-expanded": String(!find.hidden),
+      onclick: () => { f.open = find.hidden; find.hidden = !f.open; findBtn.setAttribute("aria-expanded", String(f.open)); if (f.open) search.focus(); else { f.q = ""; search.value = ""; grid.filter(""); } } },
+      icon(PATH.search, 19, "currentColor", 2.4));
+    sec.append(
+      h("div", { class: "ru-playhead" }, h("h2", { text: "Play" }), findBtn),
+      h("div", { class: "ru-waybar" }, ways),
+      h("div", { class: "ru-wayline" }, h("p", { class: "ru-way-rule", text: WAYS[w].rule }), lvlBtn),
+      lvlRow, find, grid.el);
+    if (f.q) grid.filter(f.q);
+    return sec;
+  };
+
+  App.prototype.categoryGrid = function (w, level) {
+    const groups = this.groups();
+    const open = new Set(this.st.get("openRegions", [])), recent = this.st.get("recent", []).map((id) => this.decks.find((d) => d.id === id)).filter(Boolean);
+    const last = recent[0];
+    if (last) open.add(last.group || "More");
+    const cards = [], sections = [];
+    // Quick start: every category at once, then the two played last (or two to try).
+    const mixBest = this.bestIn(w, level, "all");
+    const mix = h("button", { class: "ru-cat ru-mix", type: "button", "data-act": "mix", "data-way": w, "data-find": "mix world tour all",
+      "aria-label": (w === "classic" ? "World Tour: eight categories in one run" : "Mix: a new category each turn") + (mixBest ? ", best " + mixBest : ""), onclick: () => this.playMix() },
+      h("span", { class: "ru-cat-art", "aria-hidden": "true" }, icon(w === "classic" ? PATH.route : PATH.dice, 58, "currentColor", 2)),
+      h("span", { class: "ru-cat-name", text: w === "classic" ? "World Tour" : "Mix" }),
+      h("span", { class: "ru-cat-sub", text: w === "classic" ? "8 categories" : "All categories" }),
+      mixBest ? h("span", { class: "ru-medal", text: String(mixBest) }) : null);
+    // New players get two of the most familiar categories to try, never the first in a row below.
+    const TRY = ["height", "speed", "population", "calories", "lifespan", "price"];
+    const fresh = TRY.map((id) => this.decks.find((d) => d.id === id)).filter((d) => d && !groups.some((g) => g.decks[0] === d));
+    const picks = (recent.length ? recent : fresh.length >= 2 ? fresh : groups.slice(1, 3).map((g) => g.decks[1] || g.decks[0])).slice(0, 2);
+    const quick = h("section", { class: "ru-region ru-quickrow", "aria-label": "Quick start" },
+      h("div", { class: "ru-region-head" }, h("h3", { class: "ru-region-name", text: recent.length ? "Quick start" : "Start here" })),
+      h("div", { class: "ru-grid" }, mix, picks.map((dk) => this.catButton(dk, level, groups.find((g) => g.decks.indexOf(dk) >= 0) || groups[0], w, true))));
+    const regions = groups.map((g) => {
+      const row = h("div", { class: "ru-grid" }, g.decks.map((dk) => { const b = this.catButton(dk, level, g, w); cards.push(b); return b; }));
+      // How many make a first row depends on the width (CSS); the button hides when all fit.
+      const more = g.decks.length > 2;
+      const isOpen = !more || open.has(g.name);
+      const toggle = more ? h("button", { class: "ru-more", type: "button", "data-act": "more", "aria-expanded": String(isOpen), text: isOpen ? "Show less" : "Show all " + g.decks.length,
+        onclick: () => {
+          const now = sec.dataset.open !== "true";
+          sec.dataset.open = String(now);
+          toggle.textContent = now ? "Show less" : "Show all " + g.decks.length;
+          toggle.setAttribute("aria-expanded", String(now));
+          const list = new Set(this.st.get("openRegions", []));
+          if (now) list.add(g.name); else list.delete(g.name);
+          this.st.set("openRegions", Array.from(list));
+        } }) : null;
+      const sec = h("section", { class: "ru-region", "data-group": g.name, "data-open": String(isOpen), "data-more": String(!!more), "aria-label": g.name },
+        h("div", { class: "ru-region-head" }, h("h3", { class: "ru-region-name", text: g.name }), toggle), row);
+      sections.push(sec);
+      return sec;
+    });
+    const empty = h("p", { class: "ru-empty", role: "status" });
+    const el = h("div", { class: "ru-regions" }, quick, regions, empty);
+    const filter = (q) => {
+      q = (q || "").trim().toLowerCase();
+      let shown = 0;
+      el.classList.toggle("searching", !!q);
+      quick.hidden = !!q;
+      cards.forEach((b) => { const ok = !q || b.dataset.find.indexOf(q) >= 0; b.hidden = !ok; if (ok) shown++; });
+      sections.forEach((sec) => { sec.hidden = !sec.querySelector(".ru-cat:not([hidden])"); });
+      empty.textContent = shown ? "" : "No category matches “" + q + "”.";
+    };
+    return { el: el, filter: filter };
+  };
+
+  // A category's card: its region's bold colour, its name and a big drawing; once played, your
+  // best for the way chosen (on a medal in Classic). No examples, no number (his ruling, 7 Nov 2026).
+  App.prototype.catButton = function (dk, level, group, w, quick) {
+    w = w || this.way();
+    const best = this.bestIn(w, level, dk.id), medal = w === "classic" ? MEDALS.find(([n]) => best >= n) : null;
+    const unit = w === "rush" ? " right in Rush" : w === "tot" ? " in a row in Higher" : " in a row";
     return h("button", { class: "ru-cat", type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": (dk.name + " " + (dk.property || "")).toLowerCase(),
-      "aria-label": dk.name + (best ? ", best " + best + " in a row" + (medal ? ", " + medal[2].toLowerCase() + " medal" : "") : ""),
-      "data-r": String(group.i % 7 + 1), onclick: () => (this.howToPlay ? this.howToPlay(dk) : this.start(dk, false)) },
+      "aria-label": dk.name + (best ? ", best " + best + unit + (medal ? ", " + medal[2].toLowerCase() + " medal" : "") : ""),
+      "data-r": String(group.i % 7 + 1), "data-quick": quick ? "true" : null, onclick: () => this.playCategory(dk) },
       h("span", { class: "ru-cat-art", "aria-hidden": "true" }, icon(ICONS[dk.id] || ICONS.other, 58, "currentColor", 2)),
       h("span", { class: "ru-cat-name", text: dk.name }),
       best ? h("span", { class: "ru-medal", "data-m": medal ? medal[1] : "none", text: String(best) }) : null);
   };
 
-  // Today's puzzle, named at the top of the home; once played, the result and Share.
-  App.prototype.todayHead = function () {
+  /* Today's puzzle, first and biggest: the category, one short line, Play (or Continue, with how
+   * far you got); once played, your score, its squares, Share and when the next one comes. */
+  App.prototype.todayCard = function () {
     const day = E.utcDay(), deck = this.dailyDeck(day), no = E.dayNumber(day, this.o.epoch);
-    const result = this.st.get("daily:" + day, null);
-    const shown = result && this.decks.find((d) => d.id === result.deck);
+    const result = this.st.get("daily:" + day, null), shown = result && this.decks.find((d) => d.id === result.deck);
     const past = no > 1 ? h("button", { class: "ru-link", type: "button", "data-act": "archive", text: "Past puzzles", onclick: () => this.archive() }) : null;
+    const k = h("span", { class: "k", text: "Today's puzzle · No. " + no });
     if (result) {
-      return h("section", { class: "ru-daily ru-daily-done", "aria-label": "Today's puzzle" },
-        h("span", { class: "k", text: "Today · " + (shown || deck).name }),
-        h("div", { class: "ru-score" }, h("h2", { text: result.score + " of " + result.length }), marks(result.marks)),
-        h("div", { class: "ru-mode-row" },
+      return h("section", { class: "ru-today done", "aria-label": "Today's puzzle" },
+        h("span", { class: "art", "aria-hidden": "true" }, icon(TICK, 30, "currentColor", 3.2)),
+        k, h("h2", { text: (shown || deck).name }),
+        h("div", { class: "ru-score" }, h("b", { class: "sc", text: result.score + " of " + result.length }), marks(result.marks)),
+        h("div", { class: "row" },
           h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Share", "data-act": "daily-share", onclick: (e) => this.share(this.dailyShare(no, shown || deck, result), e.currentTarget) }),
-          h("span", { class: "ru-tnote", text: "Next in " + hoursLeft(E.msToNextDay()) })));
+          h("span", { class: "ru-tnote", text: "Next in " + hoursLeft(E.msToNextDay()) })),
+        past ? h("div", { class: "foot" }, past) : null);
     }
-    return h("section", { class: "ru-daily", "aria-label": "Today's puzzle" },
-      h("span", { class: "k", text: "Today · No. " + no }),
-      h("h2", { text: deck.name }),
-      past ? h("div", { class: "ru-mode-row" }, past) : null);
+    const moves = this.st.get("dailyMoves:" + day + ":" + deck.id, []), going = Array.isArray(moves) && moves.length > 0;
+    return h("section", { class: "ru-today", "aria-label": "Today's puzzle", "data-r": this.regionOf(deck) },
+      h("span", { class: "art", "aria-hidden": "true" }, calendar(day)),
+      k, h("h2", { text: deck.name }),
+      h("p", { class: "sub", text: going ? plural(moves.length, "tile", "tiles") + " placed of " + this.o.dailyLength + "." : this.o.dailyLength + " tiles, the same for everyone." }),
+      h("div", { class: "row" },
+        h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-play": "daily", text: going ? "Continue" : "Play", "aria-label": (going ? "Continue" : "Play") + " today's puzzle: " + deck.name, onclick: () => this.start(deck, true) }),
+        past));
   };
 
   // The day's number on a little calendar page.
   function calendar(day) {
     return h("span", { class: "ru-cal", "aria-hidden": "true" }, h("i"), h("b", { text: String(+day.slice(8, 10)) }));
   }
-
-  App.prototype.todaySquare = function () {
-    const day = E.utcDay(), deck = this.dailyDeck(day);
-    const result = this.st.get("daily:" + day, null);
-    if (result) {
-      return h("button", { class: "ru-mode ru-sq ru-sq-today", type: "button", "data-act": "archive", onclick: () => this.archive() },
-        h("span", { class: "art" }, icon(TICK, 46, "currentColor", 3)), h("span", { class: "t", text: "Past puzzles" }));
-    }
-    const moves = this.st.get("dailyMoves:" + day + ":" + deck.id, []);
-    const going = Array.isArray(moves) && moves.length > 0;
-    return h("button", { class: "ru-mode ru-sq ru-sq-today", type: "button", "data-play": "daily", "aria-label": (going ? "Continue" : "Play") + " today's puzzle: " + deck.name, onclick: () => this.start(deck, true) },
-      h("span", { class: "art" }, calendar(day)), h("span", { class: "t", text: "Today" }), going ? h("span", { class: "s", text: "Continue" }) : null);
-  };
-
-  App.prototype.catsSquare = function () {
-    return h("button", { class: "ru-mode ru-sq ru-sq-cats", type: "button", "data-act": "categories", onclick: () => this.catalog() },
-      h("span", { class: "art", "aria-hidden": "true" }, icon(PATH.grid, 46, "currentColor", 2.4)),
-      h("span", { class: "t", text: "Categories" }), h("span", { class: "s", text: String(this.decks.length) }));
-  };
-
-  App.prototype.quickCard = function () {
-    return h("button", { class: "ru-mode ru-sq ru-quick", type: "button", "data-act": "quick", "aria-label": "Quick play: a random category at " + LEVEL_NAMES[this.level()], onclick: () => (this.howToPlay ? this.howToPlay(null) : this.quickPlay()) },
-      h("span", { class: "art", "aria-hidden": "true" }, icon(PATH.dice, 46, "currentColor", 2.4)),
-      h("span", { class: "t", text: "Quick play" }), h("span", { class: "s", text: LEVEL_NAMES[this.level()] }));
-  };
 
   const GROUP_ORDER = ["Money", "Big and small", "Nature and science", "History and dates", "Pop culture", "World", "Food and time"];
   const MEDALS = [[15, "gold", "Gold"], [10, "silver", "Silver"], [5, "bronze", "Bronze"]];
@@ -1017,39 +1087,51 @@
   };
 
   // You: what you have done, in numbers. Counting started with this page.
+  /* You (round 3): the streak first; three numbers; your bests at a level; then the medal case,
+   * every category with its medal at that level (a tap plays it in Classic), so what's left to win
+   * is in plain sight; the daily puzzles and the notebook. */
   App.prototype.you = function () {
-    const s = this.statsNow(), levels = Object.keys(E.LEVELS);
-    const box = (n, words, sub) => h("div", { class: "ru-statbox" }, h("b", { text: String(n) }), h("span", { text: words }), sub ? h("small", { text: sub }) : null);
-    const medalCount = (l, kind) => this.decks.filter((d) => { const m = MEDALS.find(([n]) => this.deckBest(l, d.id) >= n); return m && m[1] === kind; }).length;
-    const table = (head, rows) => h("table", { class: "ru-table" },
-      h("thead", null, h("tr", null, head.map((x, i) => h(i ? "th" : "td", { scope: i ? "col" : null }, x)))),
-      h("tbody", null, rows.map((r) => h("tr", null, r.map((x, i) => h(i ? "td" : "th", { scope: i ? null : "row" }, x))))));
-    const medal = (kind, words) => h("span", { class: "ru-medal-key" }, h("span", { class: "ru-dot", "data-m": kind, "aria-hidden": "true" }), words);
-    const waiting = this.notesWaiting().length;
+    const s = this.statsNow(), lv = E.LEVELS[this.youLevel] ? this.youLevel : this.level();
+    const medalOf = (id) => { const b = this.deckBest(lv, id), m = MEDALS.find(([n]) => b >= n); return { best: b, m: m ? m[1] : null }; };
+    const won = { gold: 0, silver: 0, bronze: 0 };
+    this.decks.forEach((d) => { const m = medalOf(d.id).m; if (m) won[m]++; });
+    const bestOf = (prefix) => Math.max(0, ...this.st.keys(prefix + lv + ":").map((k) => +this.st.get(k, 0) || 0));
+    const stat = (n, words) => h("div", { class: "ru-ystat" }, h("b", { text: String(n) }), h("span", { text: words }));
+    const levels = h("div", { class: "ru-minilevels", role: "radiogroup", "aria-label": "Difficulty for bests and medals" }, Object.keys(E.LEVELS).map((l) => h("button", {
+      type: "button", role: "radio", "aria-checked": String(l === lv), "data-level": l, text: LEVEL_NAMES[l], onclick: () => { this.youLevel = l; this.you(); } })));
+    const best = (name, v, sub) => h("div", { class: "row" }, h("span", { class: "nm" }, h("b", { text: name }), sub ? h("small", { text: sub }) : null), h("b", { class: "v", text: v ? String(v) : "–" }));
+    const items = [];
+    this.groups().forEach((g) => g.decks.forEach((d) => {
+      const x = medalOf(d.id);
+      items.push(h("button", { class: "ru-case-item", type: "button", "data-m": x.m || "none", "data-r": String(g.i % 7 + 1), "data-deck": d.id,
+        "aria-label": d.name + (x.best ? ", best " + x.best + " in a row" : ", not played yet") + (x.m ? ", " + x.m + " medal" : ""),
+        onclick: () => { this.st.set("way", "classic"); this.playCategory(d); } },
+        h("span", { class: "md", "aria-hidden": "true" }, x.m ? icon(MEDAL_ICON, 16, "currentColor", 2.4) : null, x.best ? h("i", { text: String(x.best) }) : null),
+        h("span", { class: "nm", text: d.name })));
+    }));
+    const waiting = this.notesWaiting().length, pct = s.tiles ? Math.round((100 * s.right) / s.tiles) + "%" : "–";
     this.page("you", "you", [
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: "You" }), roundButton("settings", "Settings", PATH.gear, () => this.settings("you"))),
-      h("div", { class: "ru-stats" },
-        box(s.games, s.games === 1 ? "game played" : "games played"),
-        box(s.tiles, s.tiles === 1 ? "tile placed" : "tiles placed"),
-        box(s.tiles ? Math.round((100 * s.right) / s.tiles) + "%" : "–", "placed right"),
-        box(s.days, s.days === 1 ? "day streak" : "day streak", s.longest > s.days ? "Longest: " + s.longest : null)),
       this.streakCard ? this.streakCard() : null,
+      h("div", { class: "ru-ystats" }, stat(s.games, s.games === 1 ? "game played" : "games played"), stat(s.tiles, s.tiles === 1 ? "tile placed" : "tiles placed"), stat(pct, "placed right")),
       this.accountCard ? this.accountCard() : null,
-      s.since ? h("p", { class: "ru-small", text: "Games and tiles counted since " + new Date(s.since + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) + "." }) : null,
-      label("Best scores"),
-      h("div", { class: "ru-card" }, table(["", "Best in a row", "World Tour"], levels.map((l) => [LEVEL_NAMES[l], String(this.bestFor(l)), String(this.tourBest(l))]))),
-      label("Medals"),
-      h("div", { class: "ru-card" },
-        table(["", medal("gold", "Gold"), medal("silver", "Silver"), medal("bronze", "Bronze")], levels.map((l) => [LEVEL_NAMES[l], String(medalCount(l, "gold")), String(medalCount(l, "silver")), String(medalCount(l, "bronze"))])),
-        h("p", { class: "ru-small", text: "Each category has its own medals: bronze for " + MEDALS[2][0] + " in a row, silver for " + MEDALS[1][0] + ", gold for " + MEDALS[0][0] + "." })),
-      label("Daily puzzles"),
+      h("div", { class: "ru-yhead" }, h("h2", { text: "Bests and medals" }), levels),
+      h("section", { class: "ru-card ru-bests", "aria-label": "Your bests at " + LEVEL_NAMES[lv] },
+        best("Classic", this.bestFor(lv), "in a row"), best("World Tour", this.tourBest(lv), "right"),
+        best("Rush", bestOf("rush:best:"), "right in 60 seconds"), best("Higher", bestOf("tot:best:"), "in a row")),
+      h("section", { class: "ru-card ru-medalcase", "aria-label": "Medals at " + LEVEL_NAMES[lv] },
+        h("div", { class: "hd" },
+          h("p", null, h("b", { text: (won.gold + won.silver + won.bronze) + " of " + this.decks.length }), " categories with a medal"),
+          h("div", { class: "keys", "aria-hidden": "true" }, ["gold", "silver", "bronze"].map((k) => h("span", { class: "k", "data-m": k }, h("i"), String(won[k]))))),
+        h("div", { class: "ru-case" }, items),
+        h("p", { class: "ru-small", text: "In Classic: bronze for " + MEDALS[2][0] + " in a row, silver for " + MEDALS[1][0] + ", gold for " + MEDALS[0][0] + ". Tap a category to play it." })),
       h("div", { class: "ru-card ru-rowcard" },
-        h("p", null, h("b", { text: plural(s.dailies, "puzzle", "puzzles") }), " played, ", h("b", { text: String(s.perfect) }), " perfect."),
+        h("p", null, h("b", { text: plural(s.dailies, "daily puzzle", "daily puzzles") }), " played, ", h("b", { text: String(s.perfect) }), " perfect."),
         h("button", { class: "ru-btn", type: "button", "data-act": "archive", text: "Past puzzles", onclick: () => this.archive("you") })),
-      label("Learning"),
       h("div", { class: "ru-card ru-rowcard" },
-        h("p", null, h("b", { text: plural(s.learned, "tile", "tiles") }), " placed right at least once, ", h("b", { text: String(waiting) }), " to practise."),
-        h("button", { class: "ru-btn", type: "button", "data-act": "to-notebook", text: "Notebook", onclick: () => this.notebook() }))
+        h("p", null, h("b", { text: plural(s.learned, "tile", "tiles") }), " learned, ", h("b", { text: String(waiting) }), " to practise."),
+        h("button", { class: "ru-btn", type: "button", "data-act": "to-notebook", text: "Notebook", onclick: () => this.notebook() })),
+      s.since ? h("p", { class: "ru-small ru-since", text: "Counted since " + new Date(s.since + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) + "." }) : null
     ]);
   };
 
@@ -1404,14 +1486,6 @@
 
   App.prototype.tourBest = function (level) { return this.st.get("tour:best:" + level, 0); };
 
-  App.prototype.tourCard = function () {
-    const best = this.tourBest(this.level());
-    return h("button", { class: "ru-mode ru-sq ru-tour", type: "button", "data-act": "tour", onclick: () => this.startTour() },
-      h("span", { class: "art", "aria-hidden": "true" }, icon(PATH.route, 46, "currentColor", 2.4)),
-      h("span", { class: "t", text: "World Tour" }),
-      best ? h("span", { class: "s", text: "Your best: " + best + " right" }) : null);
-  };
-
   // Eight categories, spread across the regions, no two alike.
   App.prototype.pickStops = function () {
     const groups = {};
@@ -1517,6 +1591,7 @@
 
   App.prototype.buildGame = function () {
     const d = this.deck;
+    this.pageNow = { state: "game", tab: null }; // the page after a game slides in, as from a page opened
     if (this.el.dataset.paged !== undefined) { delete this.el.dataset.paged; if (this.el.dataset.scroll === "page") root.scrollTo(0, 0); }
     this.hearts = Array.from({ length: this.g.maxLives }, () => h("span", { class: "ru-heart", "data-on": "true" },
       s("svg", { viewBox: "0 0 28 26", "aria-hidden": "true" }, s("path", { class: "gone", d: HEART }), s("path", { class: "full", d: HEART }))));
@@ -2422,6 +2497,7 @@
           h("h2", { id: "ru-end-title", text: title }),
           words.length ? h("p", { class: "ru-end-sub", text: words.join(" ") }) : null)),
       list.length ? marks(list) : null,
+      mode === "classic" ? this.medalTrack(deck, best) : null,
       lesson,
       h("div", { class: "ru-actions" }, main,
         h("div", { class: "ru-actions-row" },
@@ -2436,6 +2512,18 @@
     const dim = panel.parentElement;
     if (this.gameDone) this.gameDone(mode);
     this.say(title + ".");
+  };
+
+  /* After a Classic game: this category's medals as a track, your best on it, and how many more in
+   * a row win the next one. It turns "game over" into the next thing to aim for. */
+  App.prototype.medalTrack = function (deck, best) {
+    const steps = MEDALS.slice().reverse(), top = steps[steps.length - 1][0], next = steps.find(([n]) => best < n);
+    const pct = Math.min(100, Math.round((100 * best) / top));
+    return h("div", { class: "ru-mtrack", role: "img", "aria-label": next ? (next[0] - best) + " more in a row for " + next[2].toLowerCase() + " on " + deck.name : "Gold on " + deck.name },
+      h("div", { class: "hd" }, h("b", { text: next ? (next[0] - best) + " more in a row for " + next[2].toLowerCase() : "Gold on " + deck.name + ". The best there is." }),
+        h("span", { text: "Best " + best + " · " + LEVEL_NAMES[this.lvl] })),
+      h("div", { class: "bar" }, h("i", { style: "width:" + pct + "%" }),
+        steps.map(([n, kind]) => h("span", { class: "stop", "data-m": kind, "data-won": String(best >= n), style: "left:" + Math.round((100 * n) / top) + "%" }, h("em", { text: String(n) })))));
   };
 
   // The panel steps aside so you can look at what you built, tile details and all.
@@ -2679,333 +2767,772 @@
   };
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
-/* Triviw — the streak fire (8 Nov 2026). Load after ui.js, before more.js.
+/* Triviw — the streak fire: the jelly (his pick C, 9 Nov 2026: "go with the jelly fire. Polish
+ * it. Make a better animation, more realistic. The animation duration can be longer. Make all the
+ * necessary versions of the animation. Also the freezing part."). Load after ui.js, before more.js.
  *
- * His brief: no face; character comes from movement, many small motions, extremely
- * polished, in the range of the best streak fires (docs/FIRE-BRIEF.md). Every layer runs
- * on its own clock (durations that never line up), and small gestures come at random,
- * so it never visibly loops. Transform and opacity only.
+ * A soft-bodied flame of glossy goo with a bold outline. Its outline is a ring of springs, so a
+ * squash, a hop or a poke ripples round it like real jelly; blobs rise off the tip and pinch
+ * away; bubbles climb inside and pop near the top; the bright core lags the body; drops that fall
+ * splat on the ground and are drawn back in. Every mood changes smoothly, and every moment is a
+ * short scene with anticipation, action and follow-through.
  *
- *   const f = Triviw.Flame.create({ size: 160, state: "lit" });   // lit, dozing, frozen, broken
- *   el.append(f.el);
- *   f.set("dozing");        // posture, colour and tempo change smoothly
- *   await f.extend();       // the day's celebration: crouch, launch, settle, sparks
- *   await f.milestone();    // bigger: longer crouch, a colour wipe, a double burst
- *   await f.freeze();       // ice grows from the base and the flame slows to a stop
- *   await f.thaw();         // the ice cracks and falls away, the flame relights
- *   f.destroy();            // stops its timers
- *   Triviw.Flame.icon(state, size)   // a light copy for small places: CSS only, no timers
- */
+ *   const f = Triviw.Flame.create({ size: 200, state: "lit" });  // lit, dozing, risk, frozen, broken
+ *   host.append(f.el);
+ *   f.set("risk");          // a mood: posture, colour and tempo
+ *   await f.extend();       // +1 day: squash, launch, burst, drops fall and splat     (~2.5 s)
+ *   await f.milestone();    // a milestone: bigger, a gold wash, two bursts, a ring     (~3.8 s)
+ *   await f.freeze();       // a freeze is used: ice climbs from the base, it stops   (~2.4 s)
+ *   await f.thaw();         // the ice cracks and falls away, the flame comes back    (~1.7 s)
+ *   await f.breakDown();    // the streak ended: it sputters, sags, greys, smokes     (~2.9 s)
+ *   await f.relight();      // from a grey ember to a new flame                       (~1.9 s)
+ *   f.tap(); f.destroy();
+ *   Triviw.Flame.icon(state, size)              // a still jelly for small places (CSS breath only)
+ *   Triviw.Flame.paint(ctx, cx, baseY, h, st)   // a still jelly on a canvas (the share card)
+ *
+ * Moments resolve on a timer too, so a page that draws no frames never waits on them. */
 (function (root) {
   "use strict";
   const T = root.Triviw;
   if (!T) throw new Error("Triviw: load ui.js before flame.js");
-  const NS = "http://www.w3.org/2000/svg";
-  let uid = 0;
+  const NS = "http://www.w3.org/2000/svg", TAU = Math.PI * 2;
 
-  const SHAPES = {
-    outer: "M100 222C54 222 34 192 36 160C38 130 56 112 66 90C70 106 78 114 86 118C82 94 90 66 108 42C112 66 128 82 140 100C152 116 166 134 164 166C162 198 142 222 100 222Z",
-    mid: "M100 216C66 216 52 194 54 170C56 148 70 136 76 120C80 132 86 138 92 140C90 122 96 100 110 82C114 100 126 112 134 126C142 138 150 152 148 174C146 198 130 216 100 216Z",
-    inner: "M100 211C76 211 66 196 68 178C70 162 80 154 85 142C89 152 94 156 99 157C99 143 104 128 113 116C118 132 127 142 131 154C135 165 137 176 135 188C133 202 121 211 100 211Z",
-    core: "M100 206C86 206 80 197 81 186C82 177 88 171 91 164C94 170 97 172 100 172C101 164 104 156 109 150C112 160 117 166 119 173C121 180 121 187 119 194C117 201 110 206 100 206Z",
-    tl: "M60 124C47 105 47 84 56 64C60 84 70 97 86 106Z",
-    tr: "M144 118C157 101 161 80 154 58C148 78 136 91 120 99Z",
-    tt: "M97 80C90 56 95 30 112 8C112 31 121 50 131 72Z",
-    shine: "M58 170C57 152 64 139 71 129"
-  };
-  const PALETTES = {
-    lit: ["#FF4D2E", "#FF8A1F", "#FFA21F", "#FFD23F", "#FFF4B8", "#FFB547"],
-    dozing: ["#C3BBD3", "#D3CCE0", "#DAD4E5", "#E7E3EF", "#F5F3F9", "#D9D3E4"],
-    frozen: ["#3D8BFF", "#5FB6FF", "#8FD2FF", "#B9E4FF", "#E6F6FF", "#7CCBFF"],
-    broken: ["#8E879F", "#A7A0B6", "#B9B3C6", "#CFCADA", "#E3E0EA", "#B8B2C6"]
-  };
-  const EMBER_COLORS = ["#FFB627", "#FF7A1F", "#FFE066"];
-
-  function el(tag, attrs, kids) {
+  // ---- small helpers -----------------------------------------------------------------------
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const f1 = (n) => Math.round(n * 10) / 10;
+  function hash(n) { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123; return s - Math.floor(s); }
+  function noise(x) { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return lerp(hash(i), hash(i + 1), u) * 2 - 1; }
+  const HEX = {};
+  function hex(c) { if (HEX[c]) return HEX[c]; const n = parseInt(c.slice(1), 16); return (HEX[c] = [(n >> 16) & 255, (n >> 8) & 255, n & 255]); }
+  function mix(a, b, t) { const A = typeof a === "string" ? hex(a) : a, B = typeof b === "string" ? hex(b) : b; t = clamp(t, 0, 1); return [lerp(A[0], B[0], t), lerp(A[1], B[1], t), lerp(A[2], B[2], t)]; }
+  const rgb = (c) => "rgb(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + ")";
+  function el(tag, attrs, parent) {
     const n = document.createElementNS(NS, tag);
     for (const k in attrs || {}) n.setAttribute(k, attrs[k]);
-    (kids || []).forEach((c) => c && n.appendChild(c));
+    if (parent) parent.appendChild(n);
     return n;
   }
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  // Effects scale and turn about their own centre, not the picture's corner.
-  function own(n) { n.style.transformBox = "fill-box"; n.style.transformOrigin = "center"; return n; }
-  const reduced = () => root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let uid = 0;
 
-  function build(k, lite) {
-    const g = (cls, kids, extra) => el("g", Object.assign({ class: cls }, extra || {}), kids);
-    const path = (d, cls, fill) => el("path", { d: d, class: cls || "", fill: fill });
-    const defs = el("defs", null, [
-      el("linearGradient", { id: "fo" + k, x1: "0", y1: "0", x2: "0", y2: "1" }, [el("stop", { offset: "0", class: "s1" }), el("stop", { offset: "1", class: "s2" })]),
-      el("radialGradient", { id: "fg" + k, cx: "50%", cy: "72%", r: "55%" }, [el("stop", { offset: "0", class: "g1" }), el("stop", { offset: "1", class: "g2" })]),
-      el("clipPath", { id: "fc" + k }, [el("rect", { class: "fl-cliprect", x: "0", y: "0", width: "200", height: "240" })]),
-      el("clipPath", { id: "fb" + k }, [path(SHAPES.outer)])
-    ]);
-    const outerFill = "url(#fo" + k + ")";
-    const body = g("fl-body", [
-      g("fl-t fl-tl", [path(SHAPES.tl, "", outerFill)]),
-      g("fl-t fl-tr", [path(SHAPES.tr, "", outerFill)]),
-      g("fl-t fl-tt", [path(SHAPES.tt, "", outerFill)]),
-      g("fl-outer", [path(SHAPES.outer, "", outerFill)]),
-      g("fl-mid", [path(SHAPES.mid, "p-mid")]),
-      g("fl-inner", [path(SHAPES.inner, "p-inner")]),
-      g("fl-core", [path(SHAPES.core, "p-core")]),
-      el("path", { d: SHAPES.shine, class: "fl-shine", fill: "none", stroke: "#FFFFFF", "stroke-width": "6", "stroke-linecap": "round" })
-    ]);
-    // The ice: a pale copy of the body, grown from the base by a rising clip, with crystals and a glint.
-    const ice = g("fl-ice", [
-      g("", [
-        path(SHAPES.outer, "", "#BFE6FF"),
-        path(SHAPES.mid, "", "#D8F0FF"),
-        el("path", { d: "M62 140l20-20M58 162l10-10M140 132l-14 14M128 196l12-12M80 200l-8-8", stroke: "#FFFFFF", "stroke-width": "3.2", "stroke-linecap": "round", fill: "none", opacity: ".8" }),
-        g("", [el("rect", { class: "fl-glint", x: "-90", y: "0", width: "56", height: "240", fill: "#FFFFFF", opacity: ".6" })], { "clip-path": "url(#fb" + k + ")" })
-      ], { "clip-path": "url(#fc" + k + ")" })
-    ]);
-    const svg = el("svg", { viewBox: "0 0 200 240", class: "fl-svg", "aria-hidden": "true", focusable: "false" }, [
-      defs,
-      g("fl-scene", [
-        el("ellipse", { class: "fl-glow", cx: "100", cy: "172", rx: "100", ry: "74", fill: "url(#fg" + k + ")" }),
-        el("ellipse", { class: "fl-shadow", cx: "100", cy: "226", rx: "48", ry: "7", fill: "#17122B" }),
-        g("fl-gesture", [g("fl-root", [g("fl-breath", [g("fl-wobble", [body])])])]),
-        ice,
-        lite ? null : g("fl-heat", [
-          el("path", { class: "fl-h fl-h1", d: "M104 36c-5-6 5-10 0-16s5-10 0-16", fill: "none", "stroke-width": "2.4", "stroke-linecap": "round" }),
-          el("path", { class: "fl-h fl-h2", d: "M118 48c-4-5 4-8 0-13s4-8 0-13", fill: "none", "stroke-width": "2", "stroke-linecap": "round" })]),
-        g("fl-fx")
-      ])
-    ]);
-    return svg;
+  // Points round a teardrop flame, tip first, clockwise; f(v, side, i) nudges each by [dx, dy].
+  // v is the height on the flame: 0 at the base, 1 at the tip.
+  function teardrop(cx, by, w, h, n, f) {
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * TAU, s = Math.sin(a / 2);
+      const sx = (Math.sin(a) * Math.pow(Math.abs(s), 1.4)) / 0.69, v = (1 + Math.cos(a)) / 2;
+      let x = cx + (sx * w) / 2, y = by - v * h;
+      if (f) { const d = f(v, sx >= 0 ? 1 : -1, i); x += d[0]; y += d[1]; }
+      pts.push([x, y]);
+    }
+    return pts;
+  }
+  // A smooth closed path through points (Catmull-Rom as cubic curves).
+  function pathOf(p) {
+    const n = p.length;
+    let d = "M" + f1(p[0][0]) + " " + f1(p[0][1]);
+    for (let i = 0; i < n; i++) {
+      const p0 = p[(i - 1 + n) % n], p1 = p[i], p2 = p[(i + 1) % n], p3 = p[(i + 2) % n];
+      d += "C" + f1(p1[0] + (p2[0] - p0[0]) / 6) + " " + f1(p1[1] + (p2[1] - p0[1]) / 6) + " " + f1(p2[0] - (p3[0] - p1[0]) / 6) + " " + f1(p2[1] - (p3[1] - p1[1]) / 6) + " " + f1(p2[0]) + " " + f1(p2[1]);
+    }
+    return d + "Z";
+  }
+  function star(cx, cy, r) {
+    const q = r * 0.26;
+    return "M" + f1(cx) + " " + f1(cy - r) + "Q" + f1(cx + q) + " " + f1(cy - q) + " " + f1(cx + r) + " " + f1(cy) + "Q" + f1(cx + q) + " " + f1(cy + q) + " " + f1(cx) + " " + f1(cy + r) + "Q" + f1(cx - q) + " " + f1(cy + q) + " " + f1(cx - r) + " " + f1(cy) + "Q" + f1(cx - q) + " " + f1(cy - q) + " " + f1(cx) + " " + f1(cy - r) + "Z";
+  }
+  function flake(cx, cy, r) {
+    let d = "";
+    for (let k = 0; k < 6; k++) {
+      const a = (k / 6) * TAU, ex = cx + Math.cos(a) * r, ey = cy + Math.sin(a) * r, bx = cx + Math.cos(a) * r * 0.55, by = cy + Math.sin(a) * r * 0.55;
+      d += "M" + f1(cx) + " " + f1(cy) + "L" + f1(ex) + " " + f1(ey) + "M" + f1(bx) + " " + f1(by) + "L" + f1(bx + Math.cos(a + 0.8) * r * 0.3) + " " + f1(by + Math.sin(a + 0.8) * r * 0.3) + "M" + f1(bx) + " " + f1(by) + "L" + f1(bx + Math.cos(a - 0.8) * r * 0.3) + " " + f1(by + Math.sin(a - 0.8) * r * 0.3);
+    }
+    return d;
   }
 
-  function create(o) {
-    o = o || {};
-    const k = "f" + (++uid), size = o.size || 120, lite = !!o.lite;
-    const wrap = document.createElement("span");
-    wrap.className = "ru-flame" + (lite ? " lite" : "");
-    wrap.style.width = size + "px";
-    wrap.style.height = Math.round(size * 1.2) + "px";
-    const svg = build(k, lite);
-    wrap.appendChild(svg);
-    const q = (s) => svg.querySelector(s);
-    const fx = q(".fl-fx"), gesture = q(".fl-gesture"), scene = q(".fl-scene"), tt = q(".fl-tt"), clip = q(".fl-cliprect");
-    let state = null, timers = [], alive = true, busy = false;
-    const later = (fn, ms) => { const t = setTimeout(() => { timers = timers.filter((x) => x !== t); if (alive) fn(); }, ms); timers.push(t); return t; };
-    const anim = (node, frames, opts) => (node && node.animate && !reduced() ? node.animate(frames, opts) : null);
-    const done = (a) => (a ? a.finished.catch(() => {}) : Promise.resolve());
+  // ---- colours: the body bottom to top, the core, the outline, the glow --------------------
+  const PAL = {
+    fire: { body: ["#FF2F6D", "#FF5A36", "#FF8F1F", "#FFB21E"], core: ["#FFC93C", "#FFE38A", "#FFF6CF"], line: "#3E0B4A", glow: "#FF8A3D" },
+    doze: { body: ["#D7638A", "#E1856C", "#E9A262", "#EEBB66"], core: ["#F3D37A", "#F6E2A8", "#FBF1D8"], line: "#4B2C57", glow: "#FFB98A" },
+    risk: { body: ["#E5204B", "#EF3F2B", "#F4641C", "#F7851F"], core: ["#FFAD36", "#FFCF70", "#FFEAB8"], line: "#3E0B4A", glow: "#FF5A2E" },
+    ice: { body: ["#2F7DD1", "#4A9BE6", "#6FB8F2", "#A8E0FF"], core: ["#D8F2FF", "#EEF9FF", "#FFFFFF"], line: "#0E2A57", glow: "#8FCBFF" },
+    ash: { body: ["#8C859D", "#9A94AB", "#ABA5BC", "#BCB7CB"], core: ["#C9A49A", "#D6CCD8", "#E5E2EC"], line: "#4A4458", glow: "#B8B2C6" },
+    gold: { body: ["#FFB21E", "#FFCC3D", "#FFE27A", "#FFF4C2"], core: ["#FFFFFF", "#FFFFFF", "#FFFFFF"], line: "#5A2300", glow: "#FFD23F" }
+  };
+  // What each mood aims for: size, flicker, blobs a second, bubbles, breath, tip lean, colours.
+  const MOOD = {
+    lit: { sc: 1, flick: 1, rate: 2.6, bub: 1, breath: 0.022, bs: 2.0, lean: 0, doze: 0, risk: 0, ice: 0, ash: 0 },
+    dozing: { sc: 0.8, flick: 0.32, rate: 0, bub: 0.35, breath: 0.045, bs: 0.85, lean: 4.5, doze: 1, risk: 0, ice: 0, ash: 0 },
+    risk: { sc: 0.78, flick: 1.3, rate: 0.7, bub: 0.6, breath: 0.03, bs: 3.2, lean: 0, doze: 0.25, risk: 1, ice: 0, ash: 0 },
+    frozen: { sc: 0.97, flick: 0, rate: 0, bub: 0, breath: 0, bs: 0, lean: 0, doze: 0, risk: 0, ice: 1, ash: 0 },
+    broken: { sc: 0.44, flick: 0.1, rate: 0, bub: 0, breath: 0.035, bs: 0.6, lean: 0, doze: 0, risk: 0, ice: 0, ash: 1 }
+  };
 
-    function paint(name) {
-      const p = PALETTES[name] || PALETTES.lit;
-      wrap.style.setProperty("--fl-o1", p[0]); wrap.style.setProperty("--fl-o2", p[1]);
-      wrap.style.setProperty("--fl-m", p[2]); wrap.style.setProperty("--fl-i", p[3]);
-      wrap.style.setProperty("--fl-c", p[4]); wrap.style.setProperty("--fl-g", p[5]);
-    }
+  // One clock for every live flame on the page.
+  const LIVE = new Set();
+  let raf = 0, last = 0;
+  function loop(now) {
+    raf = 0;
+    const dt = clamp((now - last) / 1000, 0, 0.05);
+    last = now;
+    LIVE.forEach((f) => {
+      if (!f.el.isConnected) { if (f.seenOnPage) f.destroy(); return; }
+      f.seenOnPage = true;
+      if (dt > 0) { try { f.step(dt); } catch (e) { if (!f.failed) { f.failed = true; console.error(e); } } }
+    });
+    if (LIVE.size) raf = requestAnimationFrame(loop);
+  }
+  function wake() { if (!raf && LIVE.size) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+  function spring(s, k, c, dt) { s.v += (-k * (s.x - s.t) - c * s.v) * dt; s.x += s.v * dt; }
 
-    // ---- small things that happen now and then -----------------------------------------
-    function ember(big) {
-      if (!fx.isConnected) return;
-      const r = big ? rnd(2.6, 3.6) : [1.4, 2, 2.6][Math.floor(Math.random() * 3)];
-      const x = rnd(70, 130), y = rnd(70, 120);
-      const c = own(el("circle", { cx: String(x), cy: String(y), r: String(r), fill: EMBER_COLORS[Math.floor(Math.random() * 3)] }));
-      fx.appendChild(c);
-      const dx = rnd(-10, 10), h = rnd(26, 46), dur = rnd(1200, 2200);
-      const a = anim(c, [
-        { transform: "translate(0,0) scale(1)", opacity: 0 },
-        { transform: "translate(" + (dx * 0.4) + "px," + (-h * 0.3) + "px) scale(1)", opacity: 1, offset: 0.15 },
-        { transform: "translate(" + (-dx * 0.5) + "px," + (-h * 0.65) + "px) scale(.7)", opacity: 0.9, offset: 0.6 },
-        { transform: "translate(" + dx + "px," + (-h) + "px) scale(.2)", opacity: 0 }], { duration: dur, easing: "cubic-bezier(.2,.6,.4,1)" });
-      if (a) a.onfinish = () => c.remove(); else c.remove();
+  // ---- the live flame ----------------------------------------------------------------------
+  function Jelly(opts) {
+    opts = opts || {};
+    const k = ++uid, lite = !!opts.lite, size = opts.size || 160;
+    this.lite = lite;
+    this.still = !!opts.still || !!(root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    this.state = MOOD[opts.state] ? opts.state : "lit";
+    this.el = document.createElement("span");
+    this.el.className = "ru-flame ru-jelly";
+    this.el.dataset.state = this.state;
+    this.el.style.width = Math.round(size * 0.84) + "px";
+    this.el.style.height = Math.round(size) + "px";
+    this.el.setAttribute("aria-hidden", "true");
+    const svg = el("svg", { viewBox: "0 0 100 120", class: "fl-svg", overflow: "visible" });
+    this.el.appendChild(svg);
+    const defs = el("defs", null, svg);
+    // The goo: blur, then a hard alpha edge, then a bold outline from a grown copy.
+    const goo = el("filter", { id: "jg" + k, x: "-50%", y: "-50%", width: "200%", height: "200%", "color-interpolation-filters": "sRGB" }, defs);
+    el("feGaussianBlur", { in: "SourceGraphic", stdDeviation: lite ? "2.6" : "3.2", result: "b" }, goo);
+    el("feColorMatrix", { in: "b", type: "matrix", values: "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -14", result: "g" }, goo);
+    el("feGaussianBlur", { in: "g", stdDeviation: size < 90 ? "1.2" : "1.55", result: "gb" }, goo);
+    el("feColorMatrix", { in: "gb", type: "matrix", values: "0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 28 -1.5", result: "d" }, goo);
+    this.lineFlood = el("feFlood", { "flood-color": PAL.fire.line, result: "fc" }, goo);
+    el("feComposite", { in: "fc", in2: "d", operator: "in", result: "ol" }, goo);
+    const mg = el("feMerge", null, goo); el("feMergeNode", { in: "ol" }, mg); el("feMergeNode", { in: "g" }, mg);
+    const goo2 = el("filter", { id: "jc" + k, x: "-50%", y: "-50%", width: "200%", height: "200%", "color-interpolation-filters": "sRGB" }, defs);
+    el("feGaussianBlur", { in: "SourceGraphic", stdDeviation: "2.4", result: "b" }, goo2);
+    el("feColorMatrix", { in: "b", type: "matrix", values: "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12" }, goo2);
+    const soft = el("filter", { id: "js" + k, x: "-80%", y: "-80%", width: "260%", height: "260%" }, defs);
+    el("feGaussianBlur", { stdDeviation: "2.2" }, soft);
+    // Colours run up the flame by height, so tongues and blobs match the body they leave.
+    const grad = el("linearGradient", { id: "jb" + k, gradientUnits: "userSpaceOnUse", x1: "0", y1: "110", x2: "0", y2: "12" }, defs);
+    this.grad = grad;
+    this.stops = [0, 1, 2, 3, 4, 5, 6, 7].map((o) => el("stop", { offset: String(f1((o / 7) * 100) / 100) }, grad));
+    const cgrad = el("linearGradient", { id: "jk" + k, gradientUnits: "userSpaceOnUse", x1: "0", y1: "108", x2: "0", y2: "50" }, defs);
+    this.cgrad = cgrad;
+    this.cstops = [0, 0.6, 1].map((o) => el("stop", { offset: String(o) }, cgrad));
+    const glowG = el("radialGradient", { id: "jw" + k }, defs);
+    this.glowStop = el("stop", { offset: "0" }, glowG);
+    this.glowEdge = el("stop", { offset: "1", "stop-opacity": "0", "stop-color": "#FF8A3D" }, glowG);
+    const sheen = el("linearGradient", { id: "jh" + k, x1: "0", y1: "0", x2: "1", y2: "1" }, defs);
+    el("stop", { offset: "0", "stop-color": "#FFFFFF", "stop-opacity": "0.9" }, sheen);
+    el("stop", { offset: "0.45", "stop-color": "#FFFFFF", "stop-opacity": "0.15" }, sheen);
+    el("stop", { offset: "1", "stop-color": "#FFFFFF", "stop-opacity": "0" }, sheen);
+    const clip = el("clipPath", { id: "jx" + k }, defs);
+    this.clipPath = el("path", null, clip);
+
+    this.glow = el("ellipse", { fill: "url(#jw" + k + ")", cx: "50", cy: "76" }, svg);
+    this.shadow = el("ellipse", { cx: "50", cy: "113", ry: "3.3", fill: "#2A0A30", opacity: "0.15" }, svg);
+    this.ring = el("ellipse", { cx: "50", cy: "110", fill: "none", stroke: "#FFB21E", "stroke-width": "2.5", opacity: "0" }, svg);
+    this.smokeG = el("g", { filter: "url(#js" + k + ")" }, svg);
+    this.wob = el("g", null, svg);
+    this.outerG = el("g", { filter: "url(#jg" + k + ")" }, this.wob);
+    this.coreG = el("g", { filter: "url(#jc" + k + ")" }, this.wob);
+    this.detail = el("g", { "clip-path": "url(#jx" + k + ")" }, this.wob);
+    this.fx = el("g", null, this.wob);
+    const bodyFill = "url(#jb" + k + ")";
+    this.tongues = [el("path", { fill: bodyFill }, this.outerG), el("path", { fill: bodyFill }, this.outerG)];
+    this.body = el("path", { fill: bodyFill }, this.outerG);
+    this.blobs = Array.from({ length: lite ? 6 : 20 }, () => ({ e: el("ellipse", { rx: "0", ry: "0" }, this.outerG), on: false }));
+    this.core = el("path", { fill: "url(#jk" + k + ")" }, this.coreG);
+    this.cblobs = Array.from({ length: lite ? 2 : 6 }, () => ({ e: el("ellipse", { rx: "0", ry: "0" }, this.coreG), on: false }));
+    this.bubbles = lite ? [] : Array.from({ length: 10 }, () => ({ e: el("circle", { r: "0", fill: "#FFFFFF" }, this.detail), on: false }));
+    this.sheen = el("rect", { x: "0", y: "0", width: "100", height: "120", fill: "url(#jh" + k + ")", opacity: "0" }, this.detail);
+    this.band = el("rect", { x: "-30", y: "-20", width: "14", height: "170", fill: "#FFFFFF", opacity: "0" }, this.detail);
+    this.cracks = [0, 1, 2].map(() => el("path", { fill: "none", stroke: "#FFFFFF", "stroke-width": "1.5", "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-dasharray": "60", "stroke-dashoffset": "60", opacity: "0" }, this.detail));
+    this.gloss = el("ellipse", { fill: "#FFFFFF" }, this.fx);
+    this.dot = el("circle", { fill: "#FFFFFF" }, this.fx);
+    this.flakes = lite ? [] : Array.from({ length: 6 }, () => el("path", { fill: "none", stroke: "#FFFFFF", "stroke-width": "1.25", "stroke-linecap": "round", opacity: "0" }, this.fx));
+    this.sparks = lite ? [] : Array.from({ length: 12 }, () => ({ e: el("path", { opacity: "0" }, svg), on: false }));
+    this.shards = lite ? [] : Array.from({ length: 10 }, () => ({ e: el("polygon", { points: "-2.4,-1.6 2.6,-1 1.4,2.2 -1.8,1.6", fill: "#CFEBFF", stroke: "#FFFFFF", "stroke-width": "0.6", opacity: "0" }, svg), on: false }));
+    this.confetti = lite ? [] : Array.from({ length: 14 }, () => ({ e: el("circle", { r: "0", stroke: PAL.fire.line, "stroke-width": "0.9" }, svg), on: false }));
+    this.smoke = lite ? [] : Array.from({ length: 7 }, () => ({ e: el("circle", { r: "0", fill: "#A39DB3" }, this.smokeG), on: false }));
+
+    // The body: a ring of springs that chases a moving teardrop.
+    this.N = lite ? 18 : 30;
+    this.nodes = [];
+    this.t = Math.random() * 40;
+    this.seed = Math.random() * 100;
+    const m = MOOD[this.state];
+    this.p = Object.assign({}, m); // the mood as it is now; it eases towards MOOD[state]
+    this.sc = { x: m.sc, v: 0, t: m.sc };
+    this.sx = { x: 1, v: 0, t: 1 };
+    this.sy = { x: 1, v: 0, t: 1 };
+    this.lean = { x: m.lean, v: 0, t: m.lean };
+    this.lag = { x: 0, v: 0, t: 0 };
+    this.tl = [{ x: 0, v: 0, t: 0 }, { x: 0, v: 0, t: 0 }];
+    this.coreBoost = { x: 1, v: 0, t: 1 };
+    this.pulse = { x: 1, v: 0, t: 1 };
+    this.front = { ice: m.ice, ash: m.ash, gold: 0 };
+    this.frontT = { ice: m.ice, ash: m.ash, gold: 0 };
+    this.acc = 0; this.bacc = 0; this.cacc = 0;
+    this.nextGesture = rnd(3, 7);
+    this.scene = null;
+    this.shake = 0;
+    this.bandT = -1;
+    const rest = this.restShape();
+    for (let i = 0; i < this.N; i++) this.nodes.push({ x: rest[i][0], y: rest[i][1], vx: 0, vy: 0 });
+    this.draw(0);
+    if (!this.still) { LIVE.add(this); wake(); }
+  }
+
+  Jelly.prototype.restShape = function () {
+    const sc = this.sc.x, W = 54 * sc * this.sx.x, H = 96 * sc * this.sy.x, t = this.t, p = this.p;
+    const fl = p.flick * this.ts(), lean = this.lean.x, seed = this.seed;
+    return teardrop(50, 108, W, H, this.N, (v, side) => {
+      const a = Math.sin(v * 6.2 + t * 4.4 + side * 0.9 + seed) * 2.2 + noise(t * 1.7 + side * 3.1 + v * 2.3 + seed) * 1.5;
+      const out = Math.max(0, a) * v * fl * 0.8;
+      return [lean * v * v + side * out, v > 0.84 ? -Math.abs(a) * fl * 0.7 : 0];
+    });
+  };
+  // Time runs slower as ice climbs, and stops when it's frozen through.
+  Jelly.prototype.ts = function () { return 1 - ease(this.front.ice); };
+
+  Jelly.prototype.set = function (state) {
+    if (!MOOD[state]) return;
+    this.state = state;
+    this.el.dataset.state = state;
+    const m = MOOD[state];
+    this.sc.t = m.sc; this.lean.t = m.lean;
+    this.frontT.ice = m.ice; this.frontT.ash = m.ash;
+    if (this.still) {
+      this.p = Object.assign({}, m); this.sc.x = m.sc; this.lean.x = m.lean;
+      this.front.ice = m.ice; this.front.ash = m.ash; this.front.gold = 0;
+      this.snap(); this.draw(0);
     }
-    // A small tip pinches off the top and rises away.
-    function pinch() {
-      if (!fx.isConnected) return;
-      const d = own(el("path", { d: "M112 22c-3-7 0-13 4-18c0 6 3 10 2 15c-1 3-4 5-6 3z", fill: "var(--fl-o2)" }));
-      fx.appendChild(d);
-      const a = anim(d, [{ transform: "translate(0,0) scale(1)", opacity: 0.95 }, { transform: "translate(" + rnd(-3, 4) + "px,-16px) scale(.3)", opacity: 0 }], { duration: 640, easing: "ease-out" });
-      if (a) a.onfinish = () => d.remove(); else d.remove();
+  };
+  Jelly.prototype.snap = function () {
+    const rest = this.restShape();
+    this.nodes.forEach((n, i) => { n.x = rest[i][0]; n.y = rest[i][1]; n.vx = n.vy = 0; });
+  };
+
+  // A scene: a timeline of steps, resolved by the clock or, if no frames come, by a timer.
+  Jelly.prototype.play = function (kind, dur, to) {
+    if (this.scene && this.scene.resolve) this.scene.resolve();
+    this.scene = null;
+    return new Promise((resolve) => {
+      if (this.still || this.dead) {
+        this.set(to);
+        setTimeout(resolve, this.dead ? 0 : 450);
+        return;
+      }
+      let done = false;
+      const finish = () => { if (done) return; done = true; if (this.scene && this.scene.kind === kind) { this.scene = null; this.set(to); } resolve(); };
+      this.scene = { kind: kind, t: 0, dur: dur, fired: {}, to: to, resolve: finish };
+      setTimeout(finish, dur * 1000 + 160);
+      wake();
+    });
+  };
+  Jelly.prototype.once = function (name, at) {
+    const s = this.scene;
+    if (!s || s.fired[name] || s.t < at) return false;
+    s.fired[name] = true;
+    return true;
+  };
+
+  Jelly.prototype.extend = function () { this.set("lit"); return this.play("extend", 2.5, "lit"); };
+  Jelly.prototype.milestone = function () { this.set("lit"); return this.play("milestone", 3.8, "lit"); };
+  Jelly.prototype.freeze = function () { return this.play("freeze", 2.4, "frozen"); };
+  Jelly.prototype.thaw = function () { return this.play("thaw", 1.7, "lit"); };
+  Jelly.prototype.breakDown = function () { return this.play("break", 2.9, "broken"); };
+  Jelly.prototype.relight = function () { return this.play("relight", 1.9, "lit"); };
+  Jelly.prototype.tap = function () {
+    if (this.still) return;
+    if (this.state === "frozen" || this.state === "broken") { this.pulse.v -= 1.4; wake(); return; }
+    this.sy.v -= 2.2; this.sx.v += 1.4;
+    this.nodes.forEach((n) => { n.vx += (n.x - 50) * rnd(1.5, 3); n.vy += rnd(-14, 14); });
+    for (let j = 0; j < 2; j++) this.drop(this.nodes[0].x, this.nodes[0].y + 6, rnd(-35, 35), rnd(-70, -50), rnd(2.2, 3));
+    wake();
+  };
+  Jelly.prototype.destroy = function () {
+    this.dead = true;
+    LIVE.delete(this);
+    if (this.scene && this.scene.resolve) this.scene.resolve();
+  };
+
+  // ---- particles ---------------------------------------------------------------------------
+  function take(pool) { for (let i = 0; i < pool.length; i++) if (!pool[i].on) return pool[i]; return null; }
+  Jelly.prototype.rise = function (x, y, r0, vx, vy, life, burst) {
+    const b = take(this.blobs);
+    if (b) Object.assign(b, { on: true, kind: "rise", x: x, y: y, vx: vx, vy: vy, r0: r0, age: 0, life: life, burst: burst || 0, g: burst ? 230 : -18, dying: false });
+  };
+  Jelly.prototype.drop = function (x, y, vx, vy, r) {
+    const b = take(this.blobs);
+    if (b) Object.assign(b, { on: true, kind: "drop", x: x, y: y, vx: vx, vy: vy, r0: r, age: 0, life: 3, g: 240, burst: 0 });
+  };
+  Jelly.prototype.sparkle = function (x, y, r, col, life) {
+    const s = take(this.sparks);
+    if (!s) return;
+    Object.assign(s, { on: true, x: x, y: y, r: r, age: 0, life: life || 0.9 });
+    s.e.setAttribute("fill", col || "#FFB21E");
+  };
+  Jelly.prototype.burst = function (x, y, n, sp, spread) {
+    for (let j = 0; j < n; j++) {
+      const a = -Math.PI / 2 + (j / Math.max(1, n - 1) - 0.5) * (spread || 2.4) + rnd(-0.12, 0.12), s = sp * rnd(0.75, 1.15);
+      this.drop(x, y, Math.cos(a) * s, Math.sin(a) * s, rnd(2.8, 4));
     }
-    // A gesture now and then: a stretch with a crouch first, a double flick, or a lean.
-    function gestureOnce() {
-      if (busy) return;
-      const pick = Math.random();
-      if (pick < 0.4) {
-        anim(gesture, [{ transform: "scale(1,1)" }, { transform: "scale(1.06,.9)", offset: 0.22 }, { transform: "scale(.95,1.12)", offset: 0.5 }, { transform: "scale(1.02,.98)", offset: 0.78 }, { transform: "scale(1,1)" }], { duration: 760, easing: "ease-in-out" });
-      } else if (pick < 0.7) {
-        anim(tt, [{ transform: "scale(1,1)" }, { transform: "scale(.9,1.32) rotate(5deg)", offset: 0.25 }, { transform: "scale(1,.9)", offset: 0.5 }, { transform: "scale(.92,1.28) rotate(-4deg)", offset: 0.75 }, { transform: "scale(1,1)" }], { duration: 620, easing: "ease-in-out", composite: "add" });
-        ember(true);
+  };
+  Jelly.prototype.puff = function () {
+    const s = take(this.smoke), tip = this.nodes[0];
+    if (s) Object.assign(s, { on: true, x: tip.x + rnd(-2, 2), y: tip.y + 4, vx: rnd(-4, 4), vy: rnd(-22, -16), r: rnd(1.8, 2.6), age: 0, life: rnd(1.6, 2.2), ph: rnd(0, TAU) });
+  };
+
+  // ---- the scenes --------------------------------------------------------------------------
+  Jelly.prototype.direct = function (dt) {
+    const s = this.scene;
+    if (!s) return;
+    s.t += dt;
+    const t = s.t, tip = this.nodes[0];
+    if (s.kind === "extend") {
+      if (this.once("crouch", 0)) { this.sy.t = 0.8; this.sx.t = 1.16; this.coreBoost.t = 1.3; }
+      if (this.once("launch", 0.32)) {
+        this.sy.t = 1.3; this.sx.t = 0.88; this.sy.v += 3;
+        this.rise(tip.x, tip.y + 8, 8, 0, -150, 0.46, 7);
+      }
+      if (this.once("settle", 0.56)) { this.sy.t = 1; this.sx.t = 1; }
+      for (let j = 0; j < 5; j++) if (this.once("sp" + j, 0.62 + j * 0.16)) this.sparkle(rnd(18, 82), rnd(12, 70), rnd(2.4, 4), "#FFB21E");
+      if (this.once("calm", 1.2)) this.coreBoost.t = 1;
+    } else if (s.kind === "milestone") {
+      if (this.once("crouch", 0)) { this.sy.t = 0.72; this.sx.t = 1.22; this.coreBoost.t = 1.35; }
+      if (t < 0.5) this.lean.x = Math.sin(t * 70) * 1.2;
+      if (this.once("launch", 0.5)) {
+        this.sy.t = 1.42; this.sx.t = 0.84; this.sy.v += 4;
+        this.rise(tip.x, tip.y + 8, 11, 0, -175, 0.5, 9);
+        this.frontT.gold = 1; this.ringAt = t;
+      }
+      if (this.once("settle", 0.85)) { this.sy.t = 1; this.sx.t = 1; }
+      if (this.once("again", 1.3)) {
+        this.sy.v += 2.6; this.ringAt = t;
+        const cols = ["#FF5A36", "#FFB21E", "#5A3FE0", "#3DDC97", "#FF2F6D", "#FFE27A"];
+        this.confetti.forEach((c, j) => {
+          const a = -Math.PI / 2 + (j / Math.max(1, this.confetti.length - 1) - 0.5) * 3.2, sp = rnd(70, 120);
+          Object.assign(c, { on: true, x: tip.x, y: tip.y + 4, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 20, r: rnd(1.8, 2.8), age: 0, life: 1.8 });
+          c.e.setAttribute("fill", cols[j % cols.length]);
+        });
+      }
+      if (this.once("ungold", 1.75)) this.frontT.gold = 0;
+      for (let j = 0; j < 10; j++) if (this.once("sp" + j, 0.7 + j * 0.17)) this.sparkle(rnd(10, 90), rnd(4, 76), rnd(2.6, 4.6), j % 3 ? "#FFB21E" : "#FF5A36");
+      if (this.once("calm", 2.2)) this.coreBoost.t = 1;
+    } else if (s.kind === "freeze") {
+      if (this.once("start", 0)) {
+        this.frontT.ice = 1; this.iceRate = 0.62; this.sy.t = 0.98;
+        this.blobs.forEach((b) => { if (b.on && b.kind === "rise") { b.life = Math.min(b.life, b.age + 0.25); b.dying = true; } });
+        this.cblobs.forEach((c) => { if (c.on) { c.life = Math.min(c.life, c.age + 0.25); c.dying = true; } });
+      }
+      if (this.once("clink", 1.65)) { this.pulse.v += 1.6; this.bandT = 0; for (let j = 0; j < 4; j++) this.sparkle(rnd(24, 76), rnd(14, 92), rnd(2.4, 3.8), "#8FD2FF", 1.1); }
+    } else if (s.kind === "thaw") {
+      if (this.once("crack", 0)) this.crackStart = 0;
+      if (t < 0.4) this.shake = 1.3 * (1 - t / 0.4);
+      if (this.once("break", 0.4)) {
+        this.shake = 0; this.frontT.ice = 0; this.iceRate = 2.4;
+        this.shards.forEach((sh, j) => {
+          const n = this.nodes[Math.floor((j / this.shards.length) * this.N)], a = Math.atan2(n.y - 70, n.x - 50);
+          Object.assign(sh, { on: true, x: n.x, y: n.y, vx: Math.cos(a) * rnd(30, 60), vy: Math.sin(a) * rnd(20, 40) - 40, r: rnd(0, 360), vr: rnd(-500, 500), age: 0, life: 1 });
+        });
+      }
+      if (this.once("jolt", 0.5)) { this.sy.v += 3; this.sx.v -= 1; }
+      for (let j = 0; j < 3; j++) if (this.once("sp" + j, 0.7 + j * 0.15)) this.sparkle(rnd(22, 78), rnd(14, 70), rnd(2.4, 3.6), "#FFB21E");
+    } else if (s.kind === "break") {
+      if (t < 0.95) {
+        this.p.flick = 2.2;
+        if (this.once("sp" + Math.floor(t / 0.13), 0)) {
+          this.sc.v += rnd(-0.9, 0.5);
+          if (Math.random() < 0.5) this.drop(tip.x, tip.y + 6, rnd(-45, 45), rnd(-50, -20), rnd(1.6, 2.4));
+        }
+      }
+      if (this.once("drain", 0.8)) { this.frontT.ash = 1; this.ashRate = 0.8; this.sy.t = 0.62; this.sx.t = 1.18; this.lean.t = -6; }
+      if (this.once("shrink", 1.6)) { this.sc.t = MOOD.broken.sc; this.sy.t = 1; this.sx.t = 1; this.lean.t = 0; }
+      for (let j = 0; j < 5; j++) if (this.once("smoke" + j, 1.75 + j * 0.2)) this.puff();
+    } else if (s.kind === "relight") {
+      if (this.once("spark", 0)) { this.coreBoost.t = 0.6; this.sparkle(50, 98, 3, "#FFE27A", 0.7); }
+      if (this.once("warm", 0.3)) { this.frontT.ash = 0; this.ashRate = 1.6; this.sc.t = 0.7; this.sy.t = 0.84; }
+      if (this.once("pop", 0.82)) {
+        this.sc.t = 1; this.sy.t = 1.24; this.sy.v += 3; this.coreBoost.t = 1.2;
+        this.burst(this.nodes[0].x, this.nodes[0].y + 10, 5, 80, 2);
+        for (let j = 0; j < 4; j++) this.sparkle(rnd(20, 80), rnd(10, 70), rnd(2.4, 3.6), "#FFB21E");
+      }
+      if (this.once("settle", 1.05)) { this.sy.t = 1; this.coreBoost.t = 1; }
+    }
+    if (this.scene && s.t >= s.dur) { const fin = s.resolve; if (fin) fin(); }
+  };
+
+  // ---- one frame ----------------------------------------------------------------------------
+  Jelly.prototype.step = function (dt) {
+    this.direct(dt);
+    const ts = this.ts(), d = dt * ts, m = MOOD[this.state], sceneKind = this.scene ? this.scene.kind : "";
+    this.t += d;
+    // the mood eases towards its targets (scenes steer some of them directly)
+    const p = this.p, ap = (key, rate) => { p[key] += clamp(m[key] - p[key], -dt * rate, dt * rate); };
+    ap("flick", sceneKind === "break" ? 0 : 1.6); ap("rate", 3); ap("bub", 2); ap("breath", 0.2); ap("bs", 2); ap("doze", 1.3); ap("risk", 1.3);
+    // colour fronts: ice climbs from the base, ash drains from the top, gold washes up
+    const fr = (key, rate) => { this.front[key] += clamp(this.frontT[key] - this.front[key], -dt * rate, dt * rate); };
+    fr("ice", this.iceRate || 1.4); fr("ash", this.ashRate || 1.2); fr("gold", 1.6);
+    // the posture springs run on the real clock, so a freezing flame can still settle
+    const h = dt / 3;
+    for (let q = 0; q < 3; q++) {
+      spring(this.sc, 120, 13, h); spring(this.sx, 170, 11, h); spring(this.sy, 170, 11, h);
+      spring(this.lean, 60, 9, h); spring(this.coreBoost, 90, 12, h); spring(this.pulse, 220, 16, h);
+      spring(this.tl[0], 90, 7, h); spring(this.tl[1], 90, 7, h);
+    }
+    // breathing, and each mood's own little habits
+    if (!this.scene) {
+      const br = Math.sin(this.t * p.bs) * p.breath;
+      this.sy.t = 1 + br; this.sx.t = 1 - br * 0.6;
+      this.nextGesture -= d;
+      if (this.nextGesture <= 0 && ts > 0.5) this.gesture();
+    }
+    // the soft body: each node chases its place on the moving teardrop, and its neighbours
+    const rest = this.restShape(), N = this.N, nodes = this.nodes, hh = d / 3;
+    if (hh > 0) for (let q = 0; q < 3; q++) {
+      for (let i = 0; i < N; i++) {
+        const n = nodes[i], a = nodes[(i - 1 + N) % N], b = nodes[(i + 1) % N], r = rest[i];
+        n.vx += (320 * (r[0] - n.x) + 90 * ((a.x + b.x) / 2 - n.x) - 15 * n.vx) * hh;
+        n.vy += (320 * (r[1] - n.y) + 90 * ((a.y + b.y) / 2 - n.y) - 15 * n.vy) * hh;
+      }
+      for (let i = 0; i < N; i++) { nodes[i].x += nodes[i].vx * hh; nodes[i].y += nodes[i].vy * hh; }
+    }
+    // the core lags the tip; the side tongues lag the lean
+    this.lag.t = (nodes[0].x - 50) * 0.55;
+    spring(this.lag, 70, 7, d);
+    this.tl[0].t = this.lean.x * 0.5 - 1.5; this.tl[1].t = this.lean.x * 0.5 + 1.5;
+    // blobs off the tip, little ones off the core, bubbles from the base
+    const sc = this.sc.x, tip = nodes[0];
+    this.acc += d * p.rate;
+    while (this.acc >= 1) { this.acc--; this.rise(tip.x + rnd(-3, 3), tip.y + rnd(8, 16) * sc, rnd(4, 6.8) * sc, rnd(-6, 6), rnd(-34, -20), rnd(0.75, 1.15)); }
+    this.cacc += d * p.rate * 0.6;
+    while (this.cacc >= 1) { this.cacc--; const c = take(this.cblobs); if (c) Object.assign(c, { on: true, x: 50 + this.lag.x * 0.5 + rnd(-2, 2), y: 108 - 40 * sc, vy: rnd(-20, -13), r0: rnd(3, 4.4) * sc, age: 0, life: rnd(0.7, 1), dying: false }); }
+    this.bacc += d * p.bub * 2.4;
+    while (this.bacc >= 1) { this.bacc--; const b = take(this.bubbles); if (b) Object.assign(b, { on: true, x: 50 + rnd(-12, 12) * sc, y: 104, vy: rnd(-13, -7), r: rnd(0.6, 1.5) * sc, age: 0, ph: rnd(0, TAU), pop: 0 }); }
+    this.moveParticles(dt, d);
+    this.draw(dt);
+  };
+
+  Jelly.prototype.gesture = function () {
+    const st = this.state, r = Math.random(), tip = this.nodes[0];
+    if (st === "lit") {
+      this.nextGesture = rnd(4.5, 10);
+      if (r < 0.34) { this.sy.v += 1.7; this.sx.v -= 0.8; }                               // a little hop
+      else if (r < 0.67) this.lean.v += (Math.random() < 0.5 ? -1 : 1) * 26;               // a flick to one side
+      else this.rise(tip.x, tip.y + 6, 6.5 * this.sc.x, 0, -62, 0.9);                       // a big blob lets go
+    } else if (st === "dozing") {
+      this.nextGesture = rnd(7, 13);
+      this.sy.v += 0.9; this.lean.t = (Math.random() < 0.5 ? -1 : 1) * rnd(3, 5.5);         // a slow stretch, then it slumps the other way
+    } else if (st === "risk") {
+      this.nextGesture = rnd(0.7, 2.1);
+      this.sc.v -= rnd(0.5, 1.1); this.p.flick = 1.9;                                       // it gutters, and catches again
+      if (r < 0.35) this.drop(tip.x, tip.y + 6, rnd(-30, 30), rnd(-40, -20), 1.8);
+    } else if (st === "broken") {
+      this.nextGesture = rnd(4, 7);
+      this.puff();                                                                            // a wisp from the ember
+    } else this.nextGesture = rnd(3, 6);
+  };
+
+  Jelly.prototype.moveParticles = function (dt, d) {
+    const sc = this.sc.x, top = 108 - 96 * sc * this.sy.x;
+    this.blobs.forEach((b) => {
+      if (!b.on) return;
+      const dd = b.kind === "rise" && !b.dying ? d : dt; // drops already in the air finish their fall
+      b.age += dd;
+      if (b.kind === "rise") {
+        b.vy += b.g * dd; b.vx *= 1 - 1.2 * dd;
+        b.x += b.vx * dd; b.y += b.vy * dd;
+        if (b.age >= b.life) { b.on = false; if (b.burst) this.burst(b.x, b.y, b.burst, 92, 2.6); }
+      } else if (b.kind === "drop") {
+        b.vy += b.g * dd; b.vx *= 1 - 0.4 * dd;
+        b.x += b.vx * dd; b.y += b.vy * dd;
+        if (b.y >= 109 - b.r0 * 0.4) { b.kind = "splat"; b.y = 109.5 - b.r0 * 0.3; b.age = 0; b.life = 0.5; b.vx = (50 - b.x) * 0.8; }
+        if (b.age > 3) b.on = false;
       } else {
-        const side = Math.random() < 0.5 ? -1 : 1;
-        anim(gesture, [{ transform: "rotate(0deg)" }, { transform: "rotate(" + (side * 6) + "deg) scale(1.02,.98)", offset: 0.45 }, { transform: "rotate(" + (-side * 1.5) + "deg)", offset: 0.8 }, { transform: "rotate(0deg)" }], { duration: 1100, easing: "ease-in-out" });
+        b.x += b.vx * dd;
+        if (b.age >= b.life) b.on = false;
       }
-    }
-    // At risk (late and not played): the flame dips now and then.
-    function dip() {
-      anim(q(".fl-wobble"), [{ opacity: 1, transform: "scale(1,1)" }, { opacity: 0.68, transform: "scale(.97,.9)", offset: 0.4 }, { opacity: 1, transform: "scale(1,1)" }], { duration: 260, easing: "ease-in-out" });
-    }
-    function loop() {
-      timers.forEach(clearTimeout); timers = [];
-      if (lite || reduced()) return;
-      const s = state;
-      if (s === "lit") {
-        (function e() { ember(); later(e, rnd(600, 1800)); })();
-        (function p() { later(() => { pinch(); p(); }, rnd(4000, 9000)); })();
-        (function gst() { later(() => { gestureOnce(); gst(); }, rnd(6000, 12000)); })();
-      } else if (s === "frozen") {
-        (function tw() { later(() => { twinkle(); tw(); }, rnd(1200, 2600)); })();
-      } else if (s === "dozing" || s === "risk") {
-        (function e() { later(() => { ember(); e(); }, rnd(3500, 7000)); })();
-        if (s === "risk") (function d() { later(() => { dip(); d(); }, rnd(1800, 4200)); })();
-      }
-    }
+    });
+    this.cblobs.forEach((c) => { if (!c.on) return; const dd = c.dying ? dt : d; c.age += dd; c.y += c.vy * dd; if (c.age >= c.life) c.on = false; });
+    this.bubbles.forEach((b) => {
+      if (!b.on) return;
+      b.age += d; b.y += b.vy * d;
+      if (!b.pop && b.y < top + 34 * sc) b.pop = 0.0001;
+      if (b.pop) { b.pop += d / 0.18; if (b.pop >= 1) b.on = false; }
+    });
+    this.sparks.forEach((s) => { if (!s.on) return; s.age += dt; if (s.age >= s.life) s.on = false; });
+    this.shards.forEach((s) => { if (!s.on) return; s.age += dt; s.vy += 220 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.r += s.vr * dt; if (s.age >= s.life) s.on = false; });
+    this.confetti.forEach((c) => { if (!c.on) return; c.age += dt; c.vy += 170 * dt; c.vx *= 1 - 0.9 * dt; c.x += c.vx * dt; c.y += c.vy * dt; if (c.age >= c.life || c.y > 116) c.on = false; });
+    this.smoke.forEach((s) => { if (!s.on) return; s.age += dt; s.x += (s.vx + Math.sin(s.age * 3 + s.ph) * 7) * dt; s.y += s.vy * dt; s.r += 3.2 * dt; if (s.age >= s.life) s.on = false; });
+    if (this.bandT >= 0) { this.bandT += dt; if (this.bandT > 1.1) this.bandT = -1; }
+  };
 
-    function set(name) {
-      if (name === state) return api;
-      state = name;
-      wrap.dataset.state = name;
-      paint(name === "risk" ? "dozing" : name);
-      if (name === "frozen") { clip.setAttribute("y", "0"); if (!deco.firstChild) [[28, 92, 10, 0], [174, 70, 12, 0], [180, 168, 8, 0], [20, 176, 9, 0], [100, -2, 8, 0]].forEach((f) => flake(f[0], f[1], f[2], f[3])); }
-      else { clip.setAttribute("y", "240"); clearDeco(); }
-      loop();
-      return api;
+  // the colour of the body at a height (for blobs that leave it)
+  Jelly.prototype.colAt = function (y) {
+    const h = this.bodyH || 98;
+    return rgb(this.bodyCol(clamp((110 - y) / h, 0, 1)));
+  };
+  // A colour along one of the palettes' runs (stops at 0, .36, .7, 1).
+  const POS = [0, 0.36, 0.7, 1];
+  function runAt(list, v) {
+    for (let i = 1; i < list.length; i++) if (v <= POS[i]) return mix(list[i - 1], list[i], (v - POS[i - 1]) / (POS[i] - POS[i - 1]));
+    return hex(list[list.length - 1]);
+  }
+  // The body's colour at height v: the mood, then fronts of gold (up), ice (up, with a frost
+  // line where it meets the flame) and ash (down).
+  Jelly.prototype.bodyCol = function (v) {
+    const p = this.p, fr = this.front;
+    let c = mix(runAt(PAL.fire.body, v), runAt(PAL.doze.body, v), p.doze);
+    c = mix(c, runAt(PAL.risk.body, v), p.risk);
+    if (fr.gold > 0.001) c = mix(c, runAt(PAL.gold.body, v), ease((fr.gold * 1.3 - v) / 0.16));
+    if (fr.ice > 0.001) {
+      const line = fr.ice * 1.22 - 0.06;
+      c = mix(c, runAt(PAL.ice.body, v), ease((line - v) / 0.07 + 0.5));
+      if (fr.ice < 0.995) c = mix(c, "#F4FBFF", Math.max(0, 1 - Math.abs(v - line) / 0.05) * 0.85);
     }
+    if (fr.ash > 0.001) c = mix(c, runAt(PAL.ash.body, v), ease((fr.ash * 1.25 - (1 - v)) / 0.12 + 0.3));
+    return c;
+  };
 
-    function burst(n, spread, colors) {
-      for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2 + rnd(-0.2, 0.2), dist = spread * rnd(0.7, 1.15);
-        const s = own(el("circle", { cx: "100", cy: "140", r: String(rnd(2.4, 4.6)), fill: (colors || EMBER_COLORS)[i % (colors || EMBER_COLORS).length] }));
-        fx.appendChild(s);
-        const x = Math.cos(a) * dist, y = Math.sin(a) * dist * 0.9 - 20;
-        const an = anim(s, [{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: "translate(" + x + "px," + y + "px) scale(.4)", opacity: 0 }], { duration: rnd(480, 640), delay: i * 15, easing: "cubic-bezier(.15,.7,.3,1)", fill: "backwards" });
-        if (an) an.onfinish = () => s.remove(); else s.remove();
-      }
-      const ring = own(el("circle", { cx: "100", cy: "140", r: "60", fill: "none", stroke: (colors || EMBER_COLORS)[0], "stroke-width": "4" }));
-      fx.appendChild(ring);
-      const ra = anim(ring, [{ transform: "scale(.6)", opacity: 0.9 }, { transform: "scale(1.6)", opacity: 0 }], { duration: 560, easing: "ease-out" });
-      if (ra) ra.onfinish = () => ring.remove(); else ring.remove();
+  Jelly.prototype.palette = function () {
+    const p = this.p, fr = this.front, body = [], core = [];
+    for (let i = 0; i < 8; i++) body.push(this.bodyCol(i / 7));
+    for (let i = 0; i < 3; i++) {
+      let c = mix(PAL.fire.core[i], PAL.doze.core[i], p.doze);
+      c = mix(c, PAL.risk.core[i], p.risk);
+      c = mix(c, PAL.gold.core[i], fr.gold);
+      c = mix(c, PAL.ice.core[i], ease((fr.ice * 1.35 - i * 0.16) / 0.5));
+      c = mix(c, PAL.ash.core[i], ease((fr.ash * 1.35 - (2 - i) * 0.16) / 0.5));
+      core.push(c);
     }
+    let line = mix(PAL.fire.line, PAL.doze.line, p.doze);
+    line = mix(line, PAL.gold.line, fr.gold * 0.6);
+    line = mix(line, PAL.ice.line, fr.ice);
+    line = mix(line, PAL.ash.line, fr.ash);
+    let glow = mix(PAL.fire.glow, PAL.risk.glow, p.risk);
+    glow = mix(glow, PAL.gold.glow, fr.gold);
+    glow = mix(glow, PAL.ice.glow, fr.ice);
+    return { body: body, core: core, line: line, glow: glow };
+  };
 
-    // The day's celebration: crouch, launch with overshoot, settle, sparks, the camera breathes.
-    async function extend(big) {
-      if (state !== "lit") set("lit");
-      if (reduced()) return;
-      busy = true;
-      const crouch = big ? 400 : 180;
-      await done(anim(gesture, [{ transform: "scale(1,1)" }, { transform: "scale(1.12,.82)" }], { duration: crouch, easing: "cubic-bezier(.5,0,.7,.4)", fill: "forwards" }));
-      anim(scene, [{ transform: "scale(1)" }, { transform: "scale(1.06)", offset: 0.35 }, { transform: "scale(1)" }], { duration: 900, easing: "ease-out" });
-      burst(big ? 14 : 12, big ? 88 : 72);
-      if (big) later(() => burst(12, 110, ["#FFD23F", "#FFFFFF", "#FF8A1F"]), 220);
-      for (let i = 0; i < 5; i++) later(() => ember(true), i * 70);
-      await done(anim(gesture, [{ transform: "scale(1.12,.82)" }, { transform: "scale(1.35,1.35)" }], { duration: 260, easing: "cubic-bezier(.2,1.6,.4,1)", fill: "forwards" }));
-      await done(anim(gesture, [{ transform: "scale(1.35,1.35)" }, { transform: "scale(.94,.94)", offset: 0.35 }, { transform: "scale(1.04,1.04)", offset: 0.7 }, { transform: "scale(1,1)" }], { duration: 620, easing: "ease-out" }));
-      gesture.getAnimations && gesture.getAnimations().forEach((a) => a.cancel());
-      busy = false;
-    }
-    async function milestone() {
-      if (reduced()) { set("lit"); return; }
-      // A bright wipe climbs the body first.
-      const wipe = el("rect", { x: "0", y: "240", width: "200", height: "240", fill: "#FFF4B8", opacity: ".55" });
-      const holder = el("g", { "clip-path": "url(#fb" + k + ")" }, [wipe]);
-      q(".fl-body").appendChild(holder);
-      anim(wipe, [{ transform: "translateY(0)" }, { transform: "translateY(-260px)" }], { duration: 700, easing: "ease-in-out", fill: "forwards" });
-      later(() => holder.remove(), 760);
-      await extend(true);
-    }
-    // Snowflakes that spin in around the ice and stay while it's frozen; twinkles on the ice.
-    function flake(x, y, r, delay) {
-      const arms = [0, 60, 120].map((a) => el("path", { transform: "rotate(" + a + ")", d: "M0 -" + r + "V" + r + "M-" + (r * 0.36) + " -" + (r * 0.7) + "L0 -" + (r * 0.4) + "L" + (r * 0.36) + " -" + (r * 0.7) + "M-" + (r * 0.36) + " " + (r * 0.7) + "L0 " + (r * 0.4) + "L" + (r * 0.36) + " " + (r * 0.7) }));
-      const inner = own(el("g", { stroke: "#7CC8FF", "stroke-width": "2.4", "stroke-linecap": "round", fill: "none" }, arms));
-      const g = el("g", { class: "fl-flake", transform: "translate(" + x + " " + y + ")" }, [inner]);
-      deco.appendChild(g);
-      anim(inner, [{ transform: "scale(0) rotate(-90deg)", opacity: 0 }, { transform: "scale(1.2) rotate(20deg)", opacity: 1, offset: 0.7 }, { transform: "scale(1) rotate(0deg)", opacity: 1 }], { duration: 520, delay: delay, easing: "cubic-bezier(.2,.9,.3,1.2)", fill: "backwards" });
-      anim(inner, [{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }], { duration: rnd(14000, 22000), delay: delay + 520, iterations: Infinity, composite: "add" });
-    }
-    function twinkle() {
-      if (state !== "frozen" || !deco.isConnected) return;
-      const x = rnd(62, 138), y = rnd(110, 200), r = rnd(3, 5.5);
-      const d4 = "M" + x + " " + (y - r * 2) + "Q" + (x + r * 0.3) + " " + (y - r * 0.3) + " " + (x + r * 2) + " " + y + "Q" + (x + r * 0.3) + " " + (y + r * 0.3) + " " + x + " " + (y + r * 2) + "Q" + (x - r * 0.3) + " " + (y + r * 0.3) + " " + (x - r * 2) + " " + y + "Q" + (x - r * 0.3) + " " + (y - r * 0.3) + " " + x + " " + (y - r * 2) + "Z";
-      const t = own(el("path", { d: d4, fill: "#FFFFFF" }));
-      deco.appendChild(t);
-      const a = anim(t, [{ transform: "scale(0) rotate(0deg)", opacity: 0 }, { transform: "scale(1.15) rotate(45deg)", opacity: 1, offset: 0.45 }, { transform: "scale(0) rotate(90deg)", opacity: 0 }], { duration: 900, easing: "ease-in-out" });
-      if (a) a.onfinish = () => t.remove(); else t.remove();
-    }
-    const deco = el("g", { class: "fl-deco" });
-    scene.appendChild(deco);
-    function clearDeco() { while (deco.firstChild) deco.firstChild.remove(); }
+  // set an attribute only when it changes (most of the scene is still most of the time)
+  function at(e, k, v) { if (e.getAttribute(k) !== v) e.setAttribute(k, v); }
 
-    // Ice grows from the base; the flame slows, then stops; a glint passes every few seconds.
-    async function freeze() {
-      set("lit");
-      busy = true;
-      if (reduced()) { set("frozen"); busy = false; return; }
-      wrap.classList.add("cooling");
-      clip.setAttribute("y", "240");
-      wrap.dataset.state = "frozen";
-      paint("frozen");
-      await done(anim(clip, [{ transform: "translateY(0)" }, { transform: "translateY(-240px)" }], { duration: 520, easing: "cubic-bezier(.3,.7,.3,1)", fill: "forwards" }));
-      clip.setAttribute("y", "0");
-      clip.getAnimations && clip.getAnimations().forEach((a) => a.cancel());
-      anim(gesture, [{ transform: "translateX(0)" }, { transform: "translateX(-2.5px)", offset: 0.2 }, { transform: "translateX(2.5px)", offset: 0.4 }, { transform: "translateX(-1.5px)", offset: 0.6 }, { transform: "translateX(1px)", offset: 0.8 }, { transform: "translateX(0)" }], { duration: 420 });
-      burst(10, 70, ["#BFE6FF", "#FFFFFF", "#7CCBFF"]);
-      [[28, 92, 10, 0], [174, 70, 12, 90], [180, 168, 8, 180], [20, 176, 9, 260], [100, -2, 8, 340]].forEach((f) => flake(f[0], f[1], f[2], f[3]));
-      wrap.classList.remove("cooling");
-      state = "frozen";
-      loop();
-      busy = false;
-    }
-    async function thaw() {
-      busy = true;
-      if (!reduced()) {
-        anim(gesture, [{ transform: "rotate(0)" }, { transform: "rotate(-3deg)", offset: 0.25 }, { transform: "rotate(3deg)", offset: 0.5 }, { transform: "rotate(-2deg)", offset: 0.75 }, { transform: "rotate(0)" }], { duration: 360 });
-        burst(8, 80, ["#BFE6FF", "#FFFFFF", "#8FD2FF"]);
-        [...deco.querySelectorAll(".fl-flake > g")].forEach((f, i) => anim(f, [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.2) rotate(120deg)" }], { duration: 380, delay: i * 30, fill: "forwards", composite: "add" }));
-        await done(anim(clip, [{ transform: "translateY(0)" }, { transform: "translateY(240px)" }], { duration: 420, easing: "ease-in", fill: "forwards" }));
-        clip.getAnimations && clip.getAnimations().forEach((a) => a.cancel());
-      }
-      state = null;
-      set("lit");
-      busy = false;
-      await extend();
-    }
-    // A broken streak: a few failing flickers, a curl of smoke, a grey ember left.
-    async function breakDown() {
-      busy = true;
-      if (!reduced()) {
-        await done(anim(q(".fl-wobble"), [{ opacity: 1, transform: "scale(1)" }, { opacity: 0.6, transform: "scale(.9,.8)", offset: 0.25 }, { opacity: 0.85, transform: "scale(.95,.92)", offset: 0.45 }, { opacity: 0.35, transform: "scale(.8,.6)", offset: 0.75 }, { opacity: 1, transform: "scale(.55,.45)" }], { duration: 1200, easing: "ease-in", fill: "forwards" }));
-        const smoke = el("path", { d: "M100 150c-10-14 10-22 0-36s10-22 0-36", fill: "none", stroke: "#8E879F", "stroke-width": "5", "stroke-linecap": "round", opacity: ".5" });
-        fx.appendChild(smoke);
-        const sa = anim(smoke, [{ transform: "translateY(0)", opacity: 0.55 }, { transform: "translateY(-40px)", opacity: 0 }], { duration: 1500, easing: "ease-out" });
-        if (sa) sa.onfinish = () => smoke.remove(); else smoke.remove();
-      }
-      set("broken");
-      busy = false;
-    }
-    function tap() {
-      if (busy || reduced()) return;
-      anim(gesture, [{ transform: "scale(1,1)" }, { transform: "scale(1.08,.9)", offset: 0.18 }, { transform: "scale(.94,1.12)", offset: 0.45 }, { transform: "scale(1.02,.98)", offset: 0.75 }, { transform: "scale(1,1)" }], { duration: 480, easing: "ease-out" });
-      if (state === "lit") for (let i = 0; i < 3; i++) later(() => ember(true), i * 60);
-    }
-    function destroy() { alive = false; timers.forEach(clearTimeout); timers = []; }
+  Jelly.prototype.draw = function (dt) {
+    const pal = this.palette(), nodes = this.nodes, sc = this.sc.x, sy = this.sy.x, sx = this.sx.x, fr = this.front, p = this.p;
+    this.cols = pal.body;
+    this.stops.forEach((s, i) => at(s, "stop-color", rgb(pal.body[i])));
+    this.bodyH = 98 * sc * sy;
+    at(this.grad, "y2", String(f1(108 - this.bodyH)));
+    this.cstops.forEach((s, i) => at(s, "stop-color", rgb(pal.core[i])));
+    at(this.lineFlood, "flood-color", rgb(pal.line));
+    const sh = this.shake;
+    const d = pathOf(nodes.map((n) => [n.x + (sh ? rnd(-sh, sh) : 0), n.y]));
+    this.body.setAttribute("d", d);
+    this.clipPath.setAttribute("d", d);
+    // side tongues, merged into the body by the goo
+    const W = 54 * sc * sx, H = 96 * sc * sy, t = this.t, fl = p.flick * this.ts();
+    const tongueOn = 1 - fr.ash;
+    [[-1, 0.36, 0.42, 0.5, 2.1], [1, 0.34, 0.38, 0.45, 4.2]].forEach(([side, off, w, hgt, ph], j) => {
+      const cx = 50 + side * W * off, lean = (side * (12 + 2.6 * Math.sin(t * 2.3 + ph) * fl) + this.tl[j].x) * sc;
+      const tp = teardrop(cx, 108 - H * 0.1, W * w * tongueOn, H * hgt * tongueOn * (1 + 0.08 * Math.sin(t * 3.1 + ph) * fl), 16, (v) => [lean * v, 0]);
+      this.tongues[j].setAttribute("d", pathOf(tp));
+    });
+    // the core: a smaller flame that lags the body; it swells in a celebration
+    const cb = this.coreBoost.x * (1 - 0.35 * fr.ash);
+    const ch = H * 0.52 * cb * (1 - p.doze * 0.12);
+    const ct = teardrop(50 + this.lag.x * 0.45, 106, W * 0.5 * cb, ch, 18, (v, side) => {
+      const a = Math.sin(v * 5 + t * 3.6 + side + 1.7) * 1.4 * v * fl;
+      return [this.lag.x * 0.4 * v * v + side * Math.max(0, a) * 0.6, 0];
+    });
+    this.core.setAttribute("d", pathOf(ct));
+    at(this.cgrad, "y2", String(f1(106 - ch)));
+    // blobs
+    this.blobs.forEach((b) => {
+      if (!b.on) { at(b.e, "rx", "0"); at(b.e, "ry", "0"); return; }
+      const u = clamp(b.age / b.life, 0, 1);
+      let r = b.r0, rx, ry, ang = 0;
+      if (b.kind === "rise") {
+        r = b.r0 * Math.pow(1 - u, b.burst ? 0.3 : 0.9);
+        const s = clamp(Math.hypot(b.vx, b.vy) / 160, 0, 0.45);
+        rx = r * (1 - s * 0.35); ry = r * (1 + s); ang = (Math.atan2(b.vy, b.vx) * 180) / Math.PI + 90;
+      } else if (b.kind === "drop") {
+        const s = clamp(Math.hypot(b.vx, b.vy) / 160, 0, 0.6);
+        rx = r * (1 - s * 0.3); ry = r * (1 + s * 0.8); ang = (Math.atan2(b.vy, b.vx) * 180) / Math.PI + 90;
+      } else { r = b.r0 * (1 - u); rx = r * 1.7; ry = r * 0.55; }
+      b.e.setAttribute("cx", f1(b.x)); b.e.setAttribute("cy", f1(b.y)); b.e.setAttribute("rx", f1(Math.max(0, rx))); b.e.setAttribute("ry", f1(Math.max(0, ry)));
+      b.e.setAttribute("transform", "rotate(" + f1(ang) + " " + f1(b.x) + " " + f1(b.y) + ")");
+      b.e.setAttribute("fill", this.colAt(b.y));
+    });
+    this.cblobs.forEach((c) => {
+      if (!c.on) { at(c.e, "rx", "0"); at(c.e, "ry", "0"); return; }
+      const r = c.r0 * Math.pow(1 - c.age / c.life, 0.9);
+      c.e.setAttribute("cx", f1(c.x)); c.e.setAttribute("cy", f1(c.y)); c.e.setAttribute("rx", f1(r)); c.e.setAttribute("ry", f1(r * 1.25));
+      at(c.e, "fill", rgb(pal.core[2]));
+    });
+    this.bubbles.forEach((b) => {
+      if (!b.on) { at(b.e, "r", "0"); return; }
+      b.e.setAttribute("cx", f1(b.x + Math.sin(b.age * 5 + b.ph) * 1.4)); b.e.setAttribute("cy", f1(b.y));
+      b.e.setAttribute("r", f1(b.r * (1 + (b.pop || 0) * 0.6)));
+      b.e.setAttribute("opacity", f1((b.pop ? 1 - b.pop : Math.min(1, b.age * 3)) * 0.55));
+    });
+    // the gloss sits on the upper left of the body and rides its wobble
+    const gi = Math.round(this.N * 0.84), gn = nodes[gi % this.N], gm = nodes[(gi + 1) % this.N];
+    const gx = (gn.x + gm.x) / 2 + 6.5 * sc, gy = (gn.y + gm.y) / 2 + 4 * sc;
+    const go = String(f1(clamp(0.82 + fr.ice * 0.14 - fr.ash * 0.5 - p.doze * 0.18, 0, 1)));
+    this.gloss.setAttribute("cx", f1(gx)); this.gloss.setAttribute("cy", f1(gy));
+    this.gloss.setAttribute("rx", f1(4.3 * sc)); this.gloss.setAttribute("ry", f1((8.8 + fr.ice * 2.5) * sc * sy));
+    this.gloss.setAttribute("transform", "rotate(" + f1(-24 + this.lean.x * 1.5) + " " + f1(gx) + " " + f1(gy) + ")");
+    at(this.gloss, "opacity", go);
+    this.dot.setAttribute("cx", f1(gx + 4.2 * sc)); this.dot.setAttribute("cy", f1(gy - 12.5 * sc * sy)); this.dot.setAttribute("r", f1(2 * sc)); at(this.dot, "opacity", go);
+    // light on the ground, and the shadow under it
+    const heat = (1 - fr.ash) * (1 - p.doze * 0.45) * (1 - fr.ice * 0.4);
+    at(this.glowStop, "stop-color", rgb(pal.glow)); at(this.glowEdge, "stop-color", rgb(pal.glow));
+    this.glowStop.setAttribute("stop-opacity", String(f1(clamp(0.34 * heat * (1 + noise(t * 3) * 0.12 * fl), 0, 0.5) * 100) / 100));
+    this.glow.setAttribute("rx", f1(54 * sc)); this.glow.setAttribute("ry", f1(58 * sc)); this.glow.setAttribute("cy", f1(108 - 40 * sc));
+    this.shadow.setAttribute("rx", f1(25 * sc * sx));
+    // ice: a sheen, a light that sweeps across now and then, frost flakes; cracks when it breaks
+    at(this.sheen, "opacity", String(f1(0.32 * ease(fr.ice))));
+    if (this.bandT >= 0) {
+      const bx = -30 + this.bandT * 150;
+      this.band.setAttribute("x", f1(bx)); this.band.setAttribute("transform", "rotate(24 " + f1(bx) + " 60)");
+      this.band.setAttribute("opacity", f1(0.55 * Math.sin(Math.PI * clamp(this.bandT / 1.1, 0, 1))));
+    } else at(this.band, "opacity", "0");
+    if (this.state === "frozen" && !this.scene && this.bandT < 0 && Math.random() < dt / 3.2) this.bandT = 0;
+    this.flakes.forEach((fk, j) => {
+      const s = ease((fr.ice - 0.55 - j * 0.06) / 0.25);
+      if (s <= 0.01) { at(fk, "opacity", "0"); return; }
+      const n = nodes[Math.floor(((j + 0.5) / this.flakes.length) * this.N)];
+      fk.setAttribute("d", flake(lerp(n.x, 50, 0.3), lerp(n.y, 76, 0.22), (2.6 + (j % 3) * 0.6) * sc * s));
+      fk.setAttribute("opacity", f1(s * 0.95));
+    });
+    const sc0 = this.scene;
+    const lines = [[[50, 58], [44, 70], [49, 80], [41, 92]], [[54, 64], [61, 74], [57, 86]], [[47, 40], [52, 50], [48, 58]]];
+    this.cracks.forEach((c, j) => {
+      if (!sc0 || sc0.kind !== "thaw") { at(c, "opacity", "0"); return; }
+      at(c, "d", "M" + lines[j].map((q) => q.join(" ")).join("L"));
+      const u = clamp((sc0.t - j * 0.07) / 0.28, 0, 1);
+      c.setAttribute("stroke-dashoffset", f1(60 * (1 - u)));
+      c.setAttribute("opacity", f1(sc0.t < 0.45 ? 1 : clamp(1 - (sc0.t - 0.45) / 0.3, 0, 1)));
+    });
+    this.shards.forEach((s) => {
+      if (!s.on) { at(s.e, "opacity", "0"); return; }
+      s.e.setAttribute("transform", "translate(" + f1(s.x) + " " + f1(s.y) + ") rotate(" + f1(s.r) + ")");
+      s.e.setAttribute("opacity", f1(clamp((1 - s.age / s.life) * 1.4, 0, 1)));
+    });
+    this.sparks.forEach((s) => {
+      if (!s.on) { at(s.e, "opacity", "0"); return; }
+      const u = s.age / s.life, kk = Math.sin(Math.PI * u);
+      s.e.setAttribute("d", star(s.x, s.y - u * 4, s.r * kk)); s.e.setAttribute("opacity", f1(kk));
+    });
+    this.confetti.forEach((c) => {
+      if (!c.on) { at(c.e, "r", "0"); return; }
+      c.e.setAttribute("cx", f1(c.x)); c.e.setAttribute("cy", f1(c.y)); c.e.setAttribute("r", f1(c.r * clamp((c.life - c.age) * 3, 0, 1)));
+    });
+    this.smoke.forEach((s) => {
+      if (!s.on) { at(s.e, "r", "0"); return; }
+      const u = s.age / s.life;
+      s.e.setAttribute("cx", f1(s.x)); s.e.setAttribute("cy", f1(s.y)); s.e.setAttribute("r", f1(s.r));
+      s.e.setAttribute("opacity", f1(0.55 * Math.sin(Math.PI * Math.min(1, u * 1.4)) * (1 - u)));
+    });
+    // a ring on the ground for a milestone
+    if (this.ringAt !== undefined && sc0 && sc0.kind === "milestone") {
+      const u = clamp((sc0.t - this.ringAt) / 0.8, 0, 1);
+      this.ring.setAttribute("rx", f1(20 + u * 62)); this.ring.setAttribute("ry", f1(4 + u * 12));
+      this.ring.setAttribute("opacity", f1((1 - u) * 0.9)); this.ring.setAttribute("stroke-width", f1(3 * (1 - u) + 0.4));
+    } else at(this.ring, "opacity", "0");
+    const pu = this.pulse.x;
+    at(this.wob, "transform", Math.abs(pu - 1) < 0.002 ? "" : "translate(50 110) scale(" + f1(pu * 100) / 100 + " " + f1((2 - pu) * 100) / 100 + ") translate(-50 -110)");
+  };
 
-    const api = { el: wrap, set: set, extend: () => extend(false), milestone: milestone, freeze: freeze, thaw: thaw, breakDown: breakDown, tap: tap, destroy: destroy, get state() { return state; } };
-    // Timers stop by themselves once the flame leaves the page.
-    if (root.MutationObserver) {
-      const watch = () => { if (!wrap.isConnected && alive && wrap.dataset.seen) destroy(); else if (wrap.isConnected) wrap.dataset.seen = "1"; };
-      later(function check() { watch(); if (alive) later(check, 2000); }, 2000);
+  // ---- a still flame: small places and the share card --------------------------------------
+  // The same shapes at rest, with a little character in the tongues; the outline comes from a
+  // fatter plum copy underneath, so it needs no filter and stays crisp at 20 pixels.
+  const STILL = {};
+  function stillShapes(state) {
+    if (STILL[state]) return STILL[state];
+    const sc = state === "broken" ? 0.56 : state === "dozing" || state === "risk" ? 0.88 : 1, W = 54 * sc, H = 96 * sc;
+    const lean = state === "dozing" ? 4 : 0;
+    const body = teardrop(50, 108, W, H, 30, (v, side) => [lean * v * v + side * Math.max(0, Math.sin(v * 6.2 + side * 0.9 + 1.2) * 2) * v * 0.6, 0]);
+    const tongues = state === "broken" ? [] : [[-1, 0.36, 0.42, 0.5], [1, 0.34, 0.38, 0.45]].map(([side, off, w, hh]) => teardrop(50 + side * W * off, 108 - H * 0.1, W * w, H * hh, 16, (v) => [side * 12 * sc * v, 0]));
+    const core = teardrop(50 + lean * 0.3, 106, W * 0.5, H * 0.52 * (state === "dozing" ? 0.85 : 1), 18, (v) => [lean * 0.4 * v * v, 0]);
+    const pal = state === "frozen" ? PAL.ice : state === "broken" ? PAL.ash : state === "dozing" ? PAL.doze : state === "risk" ? PAL.risk : PAL.fire;
+    return (STILL[state] = { body: pathOf(body), tongues: tongues.map(pathOf), core: pathOf(core), pal: pal, sc: sc, top: 108 - H, lean: lean });
+  }
+  function icon(state, size) {
+    state = MOOD[state] ? state : "lit";
+    const k = ++uid, sh = stillShapes(state), pal = sh.pal, px = size || 24;
+    const wrap = document.createElement("span");
+    wrap.className = "ru-flame ru-flame-ico";
+    wrap.dataset.state = state;
+    wrap.style.width = Math.round(px * 0.84) + "px";
+    wrap.style.height = px + "px";
+    wrap.setAttribute("aria-hidden", "true");
+    const svg = el("svg", { viewBox: "0 0 100 120", overflow: "visible" });
+    wrap.appendChild(svg);
+    const defs = el("defs", null, svg);
+    const g = el("linearGradient", { id: "ib" + k, gradientUnits: "userSpaceOnUse", x1: "0", y1: "110", x2: "0", y2: String(f1(sh.top)) }, defs);
+    pal.body.forEach((c, i) => el("stop", { offset: String([0, 0.36, 0.7, 1][i]), "stop-color": c }, g));
+    const cg = el("linearGradient", { id: "ic" + k, gradientUnits: "userSpaceOnUse", x1: "0", y1: "108", x2: "0", y2: String(f1(108 - 50 * sh.sc)) }, defs);
+    pal.core.forEach((c, i) => el("stop", { offset: String([0, 0.6, 1][i]), "stop-color": c }, cg));
+    const all = sh.tongues.concat([sh.body]);
+    const b = el("g", { class: "fl-b" }, svg);
+    const line = px < 40 ? 12 : 8;
+    all.forEach((d) => el("path", { d: d, fill: pal.line, stroke: pal.line, "stroke-width": String(line), "stroke-linejoin": "round" }, b));
+    all.forEach((d) => el("path", { d: d, fill: "url(#ib" + k + ")" }, b));
+    el("path", { d: sh.core, fill: "url(#ic" + k + ")" }, b);
+    if (px >= 30) {
+      const gx = 39 + sh.lean * 0.3, gy = 108 - 52 * sh.sc;
+      el("ellipse", { cx: f1(gx), cy: f1(gy), rx: f1(4.3 * sh.sc), ry: f1(8.8 * sh.sc), fill: "#FFFFFF", opacity: state === "broken" ? "0.35" : "0.82", transform: "rotate(-24 " + f1(gx) + " " + f1(gy) + ")" }, b);
     }
-    set(o.state || "lit");
-    return api;
+    if (state === "frozen" && px >= 30) el("path", { d: flake(60, 74, 5), fill: "none", stroke: "#FFFFFF", "stroke-width": "2", "stroke-linecap": "round" }, b);
+    return { el: wrap };
+  }
+  // Paints a still flame on a canvas: centred on cx, standing on baseY, h tall.
+  function paint(ctx, cx, baseY, h, state) {
+    const sh = stillShapes(MOOD[state] ? state : "lit"), pal = sh.pal, s = h / 98;
+    ctx.save();
+    ctx.translate(cx - 50 * s, baseY - 108 * s);
+    ctx.scale(s, s);
+    const all = sh.tongues.concat([sh.body]).map((d) => new Path2D(d));
+    ctx.lineJoin = "round"; ctx.lineWidth = 9; ctx.strokeStyle = pal.line; ctx.fillStyle = pal.line;
+    all.forEach((q) => { ctx.fill(q); ctx.stroke(q); });
+    const g = ctx.createLinearGradient(0, 110, 0, sh.top);
+    pal.body.forEach((c, i) => g.addColorStop([0, 0.36, 0.7, 1][i], c));
+    ctx.fillStyle = g; all.forEach((q) => ctx.fill(q));
+    const cg = ctx.createLinearGradient(0, 108, 0, 108 - 50 * sh.sc);
+    pal.core.forEach((c, i) => cg.addColorStop([0, 0.6, 1][i], c));
+    ctx.fillStyle = cg; ctx.fill(new Path2D(sh.core));
+    ctx.translate(39, 108 - 52 * sh.sc); ctx.rotate((-24 * Math.PI) / 180);
+    ctx.fillStyle = "rgba(255,255,255,0.82)"; ctx.beginPath(); ctx.ellipse(0, 0, 4.3 * sh.sc, 8.8 * sh.sc, 0, 0, TAU); ctx.fill();
+    ctx.restore();
   }
 
-  T.Flame = { create: create, icon: (state, size) => create({ state: state, size: size, lite: true }) };
+  T.Flame = {
+    create: (opts) => new Jelly(opts),
+    icon: icon,
+    paint: paint,
+    MOODS: Object.keys(MOOD)
+  };
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 /* Triviw — the rest of the game (his final decisions, 8 Nov 2026). Load after ui.js.
  *
- *   How to play: from Quick play or any category, Classic, Rush or This or that.
- *   Rush: 60 seconds to place as many as you can; a wrong one costs 3 seconds.
- *   This or that: two at a time, tap the higher; one wrong and it's over.
+ *   Three ways to play the one game (the home picks one; a category tap starts it at once):
+ *   Classic (in ui.js), Rush: 60 seconds to place as many as you can, a wrong one costs 3
+ *   seconds; Higher (his "this or that", renamed 9 Nov 2026): two at a time, tap the higher
+ *   one, one wrong and it's over.
  *   Friends (a tab): Settle it (everyone ranks the same list) and Know me (friends
  *     guess your order). He said both get repurposed later; for now they are as tried.
- *   Links: today's puzzle opens straight into it; a friend's Rush, This or that,
+ *   Links: today's puzzle opens straight into it; a friend's Rush, Higher,
  *     Know me or debate opens on it.
  *   The server (Supabase, or the Mac's stand-in tools/dev-cloud.mjs, same calls):
  *     Settle it's debates, saved progress for players who choose to sign in (never a
@@ -3089,6 +3616,7 @@
   // `again`: the same screen drawn anew (its clock keeps running).
   App.prototype.xScreen = function (state, kids, again) {
     if (this.el.dataset.paged !== undefined) this.from = this.el.dataset.state;
+    this.pageNow = { state: state, tab: null };
     if (again) this.clearLayers(); else this.leave();
     this.el.dataset.state = state;
     if (this.el.dataset.paged !== undefined) { delete this.el.dataset.paged; if (this.el.dataset.scroll === "page") root.scrollTo(0, 0); }
@@ -3130,35 +3658,6 @@
     this.st.set("stats", s);
   };
 
-  // ---- how to play: Classic, Rush or This or that ------------------------------------
-
-  App.prototype.howToPlay = function (deck) {
-    const lvl = this.level(), was = this.st.get("how", "classic");
-    const go = (how) => {
-      close();
-      this.st.set("how", how);
-      if (how === "rush") this.rush({ deck: deck });
-      else if (how === "tot") this.tot({ deck: deck });
-      else if (deck) this.start(deck, false);
-      else this.quickPlay();
-    };
-    const opt = (how, name, sub) => h("button", { class: "ru-how", type: "button", "data-how": how, onclick: () => go(how) },
-      h("span", { class: "art", "aria-hidden": "true" }, icon(ICON[how], 26, "currentColor", 2.3)),
-      h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: sub })));
-    const card = h("section", { class: "ru-stopcard ru-howcard", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-how-title" },
-      h("span", { class: "ru-how-k", text: deck ? LEVEL_NAMES[lvl] : "Quick play · " + LEVEL_NAMES[lvl] }),
-      h("h3", { id: "ru-how-title", text: deck ? deck.name : "Any category" }),
-      h("div", { class: "ru-hows" },
-        opt("classic", "Classic", "Three hearts. Build the path as far as you can."),
-        opt("rush", "Rush", RUSH_TIME + " seconds. Place as many as you can."),
-        opt("tot", "This or that", "Two at a time. Tap the higher one.")),
-      h("button", { class: "ru-btn", type: "button", "data-act": "how-close", text: "Cancel", onclick: () => close() }));
-    const close = this.overlay(card, null, false);
-    // It starts on the way you played last (a focus ring shows only for keys).
-    const b = card.querySelector('[data-how="' + was + '"]');
-    if (b) b.focus({ preventScroll: true });
-  };
-
   // A friend's score, when the link carried one.
   function beatLine(score, given, what) {
     if (given === null || given === undefined) return null;
@@ -3169,7 +3668,7 @@
 
   /* 60 seconds from your first touch; a wrong tile costs 3. Rounds of 5 tiles on the same
    * road as Classic (his rule: similar games look the same), a new category each round in
-   * Quick play. The timer is a thick bar that drains, in tenths of a second (his pick B);
+   * a Mix. The timer is a thick bar that drains, in tenths of a second (his pick B);
    * under 10 seconds it turns red and pulses, under 5 it ticks. A seed gives a friend the
    * same tiles. */
   App.prototype.rush = function (o) {
@@ -3269,7 +3768,7 @@
     this.note("end", "rush", r.scope, r.right);
     if (this.gameDone) this.gameDone("rush");
     const words = beatLine(r.right, r.given) || (newBest && r.best0 ? "New best (was " + r.best0 + ")." : "Your best: " + Math.max(r.best0, r.right) + ".");
-    const where = r.deck0 ? r.deck0.name : "Quick play";
+    const where = r.deck0 ? r.deck0.name : "Mix";
     const text = this.o.title + " · Rush · " + where + "\n" + r.right + " right in " + RUSH_TIME + " seconds\n" + tickRow(r.marks.slice(0, 30));
     const link = this.linkWith({ rush: r.seed, s: r.right, cat: r.scope, lvl: r.lvl });
     const art = newBest || (r.given !== null && r.right > r.given) ? "trophy" : r.right >= 5 ? "medal" : "flag";
@@ -3279,7 +3778,7 @@
     this.say(r.right + " right in " + RUSH_TIME + " seconds. " + words);
   };
 
-  // ---- This or that -----------------------------------------------------------------------
+  // ---- Higher (his "this or that") --------------------------------------------------------
 
   /* Two things; tap the one that's higher. One wrong and the run ends. Pairs start far
    * apart in their category and get closer as you go; how far apart is counted in
@@ -3361,8 +3860,8 @@
       this.note("end", "tot", scope, streak);
       if (this.gameDone) this.gameDone("tot");
       const words = beatLine(streak, given) || (newBest && best0 ? "New best (was " + best0 + ")." : "Your best: " + Math.max(best0, streak) + ".");
-      const where = deck0 ? deck0.name : "Quick play";
-      const text = this.o.title + " · This or that · " + where + "\n" + streak + " in a row";
+      const where = deck0 ? deck0.name : "Mix";
+      const text = this.o.title + " · Higher · " + where + "\n" + streak + " in a row";
       const link = this.linkWith({ tot: seed, s: streak, cat: scope, lvl: lvl });
       this.el.dataset.state = "tot-end";
       this.endPanel({ title: streak + " in a row", sub: words, marks: marks, art: newBest || (given !== null && streak > given) ? "trophy" : streak >= 5 ? "medal" : "flag",
@@ -3375,16 +3874,20 @@
     show();
   };
 
-  // ---- the streak: days you played (his picks, 8 Nov 2026) ----------------------------------
+  // ---- the streak: days you played (his picks, 8 Nov 2026; finished 9 Nov) --------------------
 
   /* Any finished game keeps it (one a day is enough). A freeze arrives every 7 days, up to 2
-   * waiting, and covers a missed day by itself. Days are the player's own calendar days.
+   * waiting, and covers a missed day by itself. If a streak ends after a short miss, finishing
+   * 3 games on the day you come back brings it back (Duolingo's "earn back": free, never sold).
+   * Days are the player's own calendar days; a clock that runs backwards breaks nothing.
    * "Streak" is days and the fire; tiles right one after another are "in a row". */
-  const MILESTONES = [7, 30, 50, 100, 200, 365, 500, 1000], FREEZE_EVERY = 7, FREEZE_MAX = 2;
+  const MILESTONES = [7, 30, 50, 100, 200, 365, 500, 1000], FREEZE_EVERY = 7, FREEZE_MAX = 2, REPAIR_GAMES = 3;
   const pad2 = (n) => (n < 10 ? "0" : "") + n;
   const localDay = (d) => { d = d || new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); };
   const dayNo = (x) => Math.round(Date.UTC(+x.slice(0, 4), +x.slice(5, 7) - 1, +x.slice(8, 10)) / 86400000);
   const dayOf = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
+  const isMilestone = (n) => MILESTONES.indexOf(n) >= 0 || (n > 1000 && n % 365 === 0);
+  const nextMilestone = (n) => MILESTONES.find((m) => m > n) || (Math.floor(n / 365) + 1) * 365;
 
   App.prototype.streak = function () {
     let s = this.st.get("streak", null), changed = false;
@@ -3395,17 +3898,21 @@
       if (dd && dd.last && dd.n && dayNo(localDay()) - dayNo(dd.last) <= 1) { s.n = dd.n; s.last = dd.last; s.played = [dd.last]; }
       if (dd) { s.best = Math.max(dd.best || 0, dd.n || 0); changed = true; } // nothing to keep yet otherwise
     }
-    // Days missed since the last game: freezes cover them, or the streak ends.
     const today = dayNo(localDay());
+    // A chance to bring an ended streak back lasts until the end of the day it was offered.
+    if (s.repair && s.repair.day !== localDay()) { delete s.repair; changed = true; }
+    // Days missed since the last game: freezes cover them, or the streak ends.
     if (s.n > 0 && s.last && dayNo(s.last) < today - 1) {
       const missed = today - 1 - dayNo(s.last);
       if ((s.freezes || 0) >= missed) {
         for (let k = 1; k <= missed; k++) s.frozen = (s.frozen || []).concat([dayOf(dayNo(s.last) + k)]);
         s.freezes -= missed;
         s.last = dayOf(today - 1);
-        s.notice = { kind: "frozen", days: missed, n: s.n };
+        s.notice = { kind: "frozen", days: missed, n: s.n, left: s.freezes };
       } else {
-        s.notice = { kind: "lost", n: s.n };
+        s.notice = { kind: "lost", n: s.n, best: Math.max(s.best || 0, s.n) };
+        // A short miss can be won back today; a long one can't.
+        if (missed <= 2 && s.n >= 3) s.repair = { n: s.n, from: s.last, day: localDay(), games: 0 };
         s.n = 0;
       }
       s.frozen = (s.frozen || []).slice(-200);
@@ -3414,26 +3921,49 @@
     if (changed) this.st.set("streak", s);
     return s;
   };
-  App.prototype.playedToday = function () { return this.streak().last === localDay(); };
+  App.prototype.playedToday = function () { const s = this.streak(); return !!s.last && dayNo(s.last) >= dayNo(localDay()); };
 
   // A game finished: the day's first one keeps the streak, and gets its moment.
   App.prototype.gameDone = function () {
     const s = this.streak(), today = localDay();
-    if (s.last === today) return null;
-    const from = s.n;
-    s.n += 1;
-    s.last = today;
-    s.best = Math.max(s.best || 0, s.n);
-    s.played = (s.played || []).concat([today]).slice(-400);
-    let freeze = false;
-    if (s.n % FREEZE_EVERY === 0 && (s.freezes || 0) < FREEZE_MAX) { s.freezes = (s.freezes || 0) + 1; freeze = true; }
-    this.st.set("streak", s);
+    let m = null;
+    if (s.repair && s.repair.day === today) {
+      s.repair.games += 1;
+      if (s.repair.games >= REPAIR_GAMES) {
+        // Brought back: the missed days count as saved, and today counts too.
+        const old = s.repair.n, gapFrom = dayNo(s.repair.from);
+        for (let k = gapFrom + 1; k < dayNo(today); k++) s.frozen = (s.frozen || []).concat([dayOf(k)]);
+        const from = s.n;
+        s.n = old + 1; s.last = today; s.best = Math.max(s.best || 0, s.n);
+        if ((s.played || []).indexOf(today) < 0) s.played = (s.played || []).concat([today]).slice(-400);
+        delete s.repair;
+        this.st.set("streak", s);
+        m = { from: from, to: s.n, kind: "repaired", freeze: false, milestone: false, best: false };
+      } else this.st.set("streak", s);
+    }
+    if (!m) {
+      if (s.last && dayNo(s.last) >= dayNo(today)) { this.syncStreak(s); return null; } // already counted today (or the clock went back)
+      const from = s.n, yesterday = dayOf(dayNo(today) - 1), prevBest = s.best || 0;
+      const kind = from === 0 ? (prevBest > 0 ? "restart" : "first") : (s.frozen || []).indexOf(yesterday) >= 0 ? "thawed" : "extend";
+      s.n += 1;
+      s.last = today;
+      s.best = Math.max(prevBest, s.n);
+      s.played = (s.played || []).concat([today]).slice(-400);
+      let freeze = false;
+      if (s.n % FREEZE_EVERY === 0 && (s.freezes || 0) < FREEZE_MAX) { s.freezes = (s.freezes || 0) + 1; freeze = true; }
+      this.st.set("streak", s);
+      m = { from: from, to: s.n, kind: kind, freeze: freeze, milestone: isMilestone(s.n), best: s.n > prevBest && prevBest >= 3, repair: s.repair ? REPAIR_GAMES - s.repair.games : 0, oldN: s.repair ? s.repair.n : 0, prevBest: prevBest };
+    }
     if (this.cloud && this.st.get("reminder", false)) this.cloud.rpc("reminder_played", { dev: this.dev(), day: today });
-    const m = { from: from, to: s.n, freeze: freeze, milestone: MILESTONES.indexOf(s.n) >= 0 || (s.n > 1000 && s.n % 365 === 0) };
-    this.note("streak", null, m.milestone ? "milestone" : null, s.n);
+    this.note("streak", null, m.milestone ? "milestone" : m.kind === "repaired" ? "repaired" : null, m.to);
+    this.syncStreak(s);
     clearTimeout(this.momentWait);
     this.momentWait = setTimeout(() => this.streakMoment(m), this.reduce ? 200 : 700);
     return m;
+  };
+  // The offline script reads this to word the evening reminder ("your 12-day streak").
+  App.prototype.syncStreak = function (s) {
+    try { if (root.caches) caches.open("triviw-meta").then((c) => c.put("/__streak", new Response(JSON.stringify({ n: s.n, last: s.last, best: s.best || 0 }), { headers: { "Content-Type": "application/json" } }))).catch(() => {}); } catch (e) { /* no cache here */ }
   };
 
   // The number, digit by digit, like an odometer: changed digits roll up.
@@ -3445,44 +3975,67 @@
       return h("span", { class: "dg roll" }, h("span", { class: "was", text: old === " " ? "" : old }), h("span", { class: "now", text: d }));
     }));
   }
-  // The last seven days, today at the right: played, frozen, or not.
+  // The last seven days, today at the right: played, frozen, or not. Days played one after
+  // another join into one bar, so a full week reads as one.
   App.prototype.weekRow = function (fresh) {
     const s = this.streak(), today = dayNo(localDay()), played = new Set(s.played || []), frozen = new Set(s.frozen || []);
     const names = ["S", "M", "T", "W", "T", "F", "S"];
+    const kindOf = (back) => { const day = dayOf(today - back); return played.has(day) && !(fresh && back === 0) ? "played" : frozen.has(day) ? "frozen" : "none"; };
     return h("div", { class: "ru-week", role: "img", "aria-label": "The last seven days" }, [6, 5, 4, 3, 2, 1, 0].map((back) => {
-      const day = dayOf(today - back), kind = played.has(day) ? "played" : frozen.has(day) ? "frozen" : "none";
-      return h("span", { class: "d", "data-kind": kind, "data-today": String(back === 0), "data-fresh": String(fresh && back === 0) },
+      const kind = fresh && back === 0 ? "played" : kindOf(back);
+      const prev = back < 6 ? (fresh && back + 1 === 0 ? "played" : kindOf(back + 1)) : "none", next = back > 0 ? (fresh && back - 1 === 0 ? "played" : kindOf(back - 1)) : "none";
+      return h("span", { class: "d", "data-kind": kind, "data-today": String(back === 0), "data-fresh": String(!!fresh && back === 0),
+        "data-joinl": String(kind !== "none" && prev !== "none"), "data-joinr": String(kind !== "none" && next !== "none") },
         h("i", { "aria-hidden": "true" }), h("small", { text: names[new Date(Date.UTC(1970, 0, 1 + today - back)).getUTCDay()] }));
     }));
   };
 
+  // What the moment says under the number.
+  function momentWords(m, n) {
+    if (m.kind === "repaired") return "Your streak is back.";
+    if (m.kind === "first") return "Reach 7 days to make it a habit.";
+    if (m.kind === "restart") return m.repair ? "Finish " + plural(m.repair, "more game", "more games") + " today to bring back your " + m.oldN + "-day streak." : "A new streak. Your best is " + plural(m.prevBest, "day", "days") + ".";
+    if (m.milestone) return n === 7 ? "A whole week, every day." : n === 30 ? "A whole month, every day." : n === 365 ? "A whole year, every day." : n === 100 ? "100 days. Very few get here." : plural(n, "day", "days") + " in a row.";
+    if (m.best) return "Your longest streak yet.";
+    if (m.kind === "thawed") return "Your freeze kept it going.";
+    return "Come back tomorrow to make it " + (n + 1) + ".";
+  }
+
   App.prototype.streakMoment = function (m) {
-    if (this.el.querySelector(".ru-moment")) return;
+    if (!m || this.el.querySelector(".ru-moment")) return;
     const big = m.milestone;
-    const flame = T.Flame.create({ size: big ? 190 : 170, state: "lit" });
+    // It starts as yesterday left it: asleep, frozen by a freeze, a grey ember, or (won back) lit.
+    const start = m.kind === "restart" ? "broken" : m.kind === "thawed" ? "frozen" : m.kind === "repaired" ? "lit" : "dozing";
+    const flame = T.Flame.create({ size: big ? 200 : 180, state: start, still: this.reduce });
     const num = odometer(m.from, m.to);
-    const close = () => { layer.classList.add("out"); setTimeout(() => { flame.destroy(); layer.remove(); }, this.reduce ? 0 : 220); const b = this.el.querySelector(".ru-panel .ru-btn-primary"); if (b && !this.pointer) b.focus({ preventScroll: true }); };
-    const share = big ? h("button", { class: "ru-btn", type: "button", "data-act": "share-streak", text: "Share", onclick: (e) => { e.stopPropagation(); this.shareStreak(m.to, e.currentTarget); } }) : null;
+    const close = () => {
+      layer.classList.add("out");
+      setTimeout(() => { flame.destroy(); layer.remove(); }, this.reduce ? 0 : 240);
+      const b = this.el.querySelector(".ru-panel .ru-btn-primary"); if (b && !this.pointer) b.focus({ preventScroll: true });
+    };
+    const share = big || m.kind === "repaired" ? h("button", { class: "ru-btn", type: "button", "data-act": "share-streak", text: "Share", onclick: (e) => { e.stopPropagation(); this.shareStreak(m.to, e.currentTarget); } }) : null;
     const go = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "moment-continue", text: "Continue", onclick: (e) => { e.stopPropagation(); close(); } });
-    const layer = h("div", { class: "ru-moment" + (big ? " big" : ""), role: "dialog", "aria-modal": "true", "aria-label": m.to + " day streak", onclick: () => close() },
+    const layer = h("div", { class: "ru-moment" + (big ? " big" : "") + (m.kind === "repaired" ? " back" : ""), role: "dialog", "aria-modal": "true", "aria-label": m.to + " day streak", onclick: () => close() },
       h("div", { class: "ru-moment-in" },
-        h("div", { class: "fl" }, flame.el),
+        h("div", { class: "fl", onclick: (e) => { e.stopPropagation(); flame.tap(); } }, flame.el),
         h("div", { class: "n" }, num),
         h("p", { class: "w", text: big ? m.to + " day streak!" : "day streak" }),
+        h("p", { class: "sub", text: momentWords(m, m.to) }),
         this.weekRow(true),
         m.freeze ? h("p", { class: "fz" }, h("span", { class: "ice", "aria-hidden": "true" }), "You earned a streak freeze") : null,
         h("div", { class: "b" }, go, share)));
     this.el.append(layer);
-    this.say((big ? "Milestone! " : "") + m.to + " day streak." + (m.freeze ? " You earned a streak freeze." : ""));
-    if (!this.reduce) {
-      (big ? flame.milestone() : flame.extend());
-      setTimeout(() => num.classList.add("go"), big ? 520 : 300);
-      setTimeout(() => layer.querySelector(".ru-week").classList.add("go"), big ? 900 : 700);
-    } else { num.classList.add("go"); layer.querySelector(".ru-week").classList.add("go"); }
+    this.say((big ? "Milestone! " : "") + m.to + " day streak. " + momentWords(m, m.to) + (m.freeze ? " You earned a streak freeze." : ""));
+    const roll = (at) => setTimeout(() => num.classList.add("go"), at), fill = (at) => setTimeout(() => { const w = layer.querySelector(".ru-week"); if (w) w.classList.add("go"); }, at);
+    if (this.reduce) { num.classList.add("go"); fill(0); }
+    else if (m.kind === "thawed") { flame.thaw().then(() => flame.extend()); roll(1900); fill(2300); }
+    else if (m.kind === "restart") { flame.relight(); roll(950); fill(1400); }
+    else if (big || m.kind === "repaired") { flame.milestone(); roll(560); fill(1000); }
+    else { flame.extend(); roll(380); fill(800); }
     if (!this.pointer) go.focus({ preventScroll: true });
   };
 
-  // A milestone's share card: the fire and the number.
+  // A share card: the fire, the number, the name.
   App.prototype.shareStreak = async function (n, btn) {
     const text = n + " day streak on " + this.o.title + ".";
     const link = this.shareLink();
@@ -3491,16 +4044,16 @@
         if (document.fonts && document.fonts.load) await document.fonts.load("800 120px Rubik");
         const c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
         const x = c.getContext("2d");
-        const g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, "#FFF4E6"); g.addColorStop(1, "#FFD9A8");
+        const g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, "#FFF6EC"); g.addColorStop(1, "#FFD7B0");
         x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
-        x.save(); x.translate(290, 160); x.scale(2.5, 2.5);
-        const grad = x.createLinearGradient(0, 0, 0, 240); grad.addColorStop(0, "#FF4D2E"); grad.addColorStop(1, "#FF8A1F");
-        [["tl", grad], ["tr", grad], ["tt", grad], ["outer", grad], ["mid", "#FFA21F"], ["inner", "#FFD23F"], ["core", "#FFF4B8"]].forEach(([k, f]) => { x.fillStyle = f; x.fill(new Path2D(FLAME_SHAPES[k])); });
-        x.restore();
+        const glow = x.createRadialGradient(540, 560, 0, 540, 560, 420); glow.addColorStop(0, "rgba(255,138,61,0.35)"); glow.addColorStop(1, "rgba(255,138,61,0)");
+        x.fillStyle = glow; x.fillRect(0, 0, 1080, 1350);
+        x.fillStyle = "rgba(42,10,48,0.12)"; x.beginPath(); x.ellipse(540, 812, 190, 26, 0, 0, Math.PI * 2); x.fill();
+        T.Flame.paint(x, 540, 800, 560, "lit");
         x.fillStyle = "#17122B"; x.textAlign = "center";
-        x.font = "800 190px Rubik, system-ui, sans-serif"; x.fillText(String(n), 540, 1000);
-        x.font = "800 64px Rubik, system-ui, sans-serif"; x.fillText("day streak", 540, 1090);
-        x.fillStyle = "#5C5677"; x.font = "700 40px Rubik, system-ui, sans-serif"; x.fillText(this.o.title, 540, 1270);
+        x.font = "800 190px Rubik, system-ui, sans-serif"; x.fillText(String(n), 540, 1040);
+        x.font = "800 64px Rubik, system-ui, sans-serif"; x.fillText("day streak", 540, 1125);
+        x.fillStyle = "#5C5677"; x.font = "700 40px Rubik, system-ui, sans-serif"; x.fillText(this.o.title, 540, 1280);
         const blob = await new Promise((res) => c.toBlob(res, "image/png"));
         const file = blob && new File([blob], "streak.png", { type: "image/png" });
         if (file && navigator.canShare({ files: [file] })) { this.note("share", null, "streak"); await navigator.share({ files: [file], text: text + (link ? "\n" + link : "") }); return; }
@@ -3508,64 +4061,131 @@
     } catch (e) { if (e && e.name === "AbortError") return; }
     this.shareText(text, link, btn, "streak");
   };
-  const FLAME_SHAPES = {
-    outer: "M100 222C54 222 34 192 36 160C38 130 56 112 66 90C70 106 78 114 86 118C82 94 90 66 108 42C112 66 128 82 140 100C152 116 166 134 164 166C162 198 142 222 100 222Z",
-    mid: "M100 216C66 216 52 194 54 170C56 148 70 136 76 120C80 132 86 138 92 140C90 122 96 100 110 82C114 100 126 112 134 126C142 138 150 152 148 174C146 198 130 216 100 216Z",
-    inner: "M100 211C76 211 66 196 68 178C70 162 80 154 85 142C89 152 94 156 99 157C99 143 104 128 113 116C118 132 127 142 131 154C135 165 137 176 135 188C133 202 121 211 100 211Z",
-    core: "M100 206C86 206 80 197 81 186C82 177 88 171 91 164C94 170 97 172 100 172C101 164 104 156 109 150C112 160 117 166 119 173C121 180 121 187 119 194C117 201 110 206 100 206Z",
-    tl: "M60 124C47 105 47 84 56 64C60 84 70 97 86 106Z", tr: "M144 118C157 101 161 80 154 58C148 78 136 91 120 99Z", tt: "M97 80C90 56 95 30 112 8C112 31 121 50 131 72Z"
-  };
 
-  // The home's pill: the fire and your days. Grey and dozing until today's first game.
+  // How the fire looks now: lit once today's game is done; dozing before; at risk in the
+  // evening; frozen the day a freeze is used; a grey ember after a streak ends.
   App.prototype.flameState = function () {
     const s = this.streak();
+    if (this.playedToday()) return "lit";
     if (s.notice && s.notice.kind === "frozen") return "frozen";
-    if (s.last === localDay()) return "lit";
-    if (s.n === 0) return "dozing";
+    if (s.n === 0) return s.best > 0 ? "broken" : "dozing";
+    if ((s.frozen || []).indexOf(dayOf(dayNo(localDay()) - 1)) >= 0) return "frozen";
     return new Date().getHours() >= 18 ? "risk" : "dozing";
+  };
+  // One line on where the streak stands, for the streak page and the home.
+  App.prototype.streakLine = function () {
+    const s = this.streak(), st = this.flameState();
+    if (s.repair) return "Finish " + plural(REPAIR_GAMES - s.repair.games, "more game", "more games") + " today to bring back your " + s.repair.n + "-day streak.";
+    if (st === "lit") return "Done for today. Come back tomorrow to make it " + (s.n + 1) + ".";
+    if (s.n === 0) return s.best > 0 ? "Your best is " + plural(s.best, "day", "days") + ". One game starts a new streak." : "Play one game a day to build a streak.";
+    if (st === "frozen") return "A freeze kept your streak. Play today to keep it going.";
+    if (st === "risk") return "Play one game today to keep your " + s.n + "-day streak.";
+    return "Play one game today to make it " + (s.n + 1) + ".";
   };
   App.prototype.streakPill = function () {
     const s = this.streak(), state = this.flameState();
-    const f = T.Flame.icon(state, 22);
     return h("button", { class: "ru-chip ru-toppill ru-streakpill", type: "button", "data-act": "streak", "data-state": state,
-      "aria-label": s.n + " day streak" + (state === "lit" ? "" : ", not played today"), onclick: () => { this.you(); const c = this.el.querySelector(".ru-streakcard"); if (c) c.scrollIntoView({ block: "start" }); } },
-      f.el, h("b", { text: String(s.n) }));
+      "aria-label": s.n + "-day streak. " + this.streakLine(), onclick: () => this.streakPage(this.el.dataset.state) },
+      T.Flame.icon(state, 24).el, h("b", { text: String(s.n) }));
   };
 
-  // On coming back after missed days: a freeze saved it, or it ended. Shown once.
+  // On the home, only when the streak needs something today: one line that opens the streak page.
+  App.prototype.streakStrip = function () {
+    const s = this.streak(), st = this.flameState();
+    if (!(s.repair || st === "risk" || (st === "frozen" && s.n > 0))) return null;
+    return h("button", { class: "ru-sstrip", type: "button", "data-act": "streak-strip", "data-state": s.repair ? "repair" : st, onclick: () => this.streakPage("home") },
+      T.Flame.icon(s.repair ? "broken" : st, 28).el, h("span", { class: "tx", text: this.streakLine() }), icon(PATH.next, 16, "currentColor", 2.6));
+  };
+
+  // A computer's home: the streak beside today's puzzle.
+  App.prototype.streakPanel = function () {
+    const s = this.streak(), st = this.flameState();
+    return h("button", { class: "ru-card ru-spanel", type: "button", "data-act": "streak-panel", "data-state": st, onclick: () => this.streakPage("home") },
+      h("span", { class: "top" }, T.Flame.icon(st, 62).el, h("span", { class: "n" }, h("b", { text: String(s.n) }), h("span", { text: "day streak" }))),
+      h("span", { class: "line", text: this.streakLine() }),
+      this.weekRow(false));
+  };
+
+  // Coming back after missed days: a freeze saved it, or it ended. Shown once.
   App.prototype.afterHome = function () {
     const s = this.streak(), n = s.notice;
     if (!n || this.el.querySelector(".ru-moment")) return;
     delete s.notice;
     this.st.set("streak", s);
-    const frozen = n.kind === "frozen";
-    const flame = T.Flame.create({ size: 160, state: "lit" });
-    const close = () => { layer.classList.add("out"); setTimeout(() => { flame.destroy(); layer.remove(); if (this.el.dataset.state === "home") this.home(); }, this.reduce ? 0 : 220); };
-    const layer = h("div", { class: "ru-moment " + (frozen ? "frozen" : "lost"), role: "dialog", "aria-modal": "true", onclick: () => close() },
+    const frozen = n.kind === "frozen", repair = !frozen && s.repair;
+    const flame = T.Flame.create({ size: 170, state: "lit", still: this.reduce });
+    const close = (play) => {
+      layer.classList.add("out");
+      setTimeout(() => { flame.destroy(); layer.remove(); if (play) this.playNow(); else if (this.el.dataset.state === "home") this.home(); }, this.reduce ? 0 : 240);
+    };
+    const sub = frozen
+      ? (n.days === 1 ? "A freeze covered the day you missed." : "Freezes covered the " + n.days + " days you missed.") + " " + (n.left === 1 ? "1 freeze left." : n.left ? n.left + " freezes left." : "No freezes left.")
+      : "It was " + plural(n.n, "day", "days") + (n.best > n.n ? ". Your best is " + n.best + "." : ".");
+    const layer = h("div", { class: "ru-moment " + (frozen ? "frozen" : "lost"), role: "dialog", "aria-modal": "true", "aria-label": frozen ? "Your streak is safe" : "Your streak ended", onclick: () => close(false) },
       h("div", { class: "ru-moment-in" },
-        h("div", { class: "fl" }, flame.el),
+        h("div", { class: "fl", onclick: (e) => { e.stopPropagation(); flame.tap(); } }, flame.el),
         h("p", { class: "w", text: frozen ? "Your streak is safe" : "Your streak ended" }),
-        h("p", { class: "sub", text: frozen ? "A freeze covered " + plural(n.days, "missed day", "missed days") + ". " + plural(n.n, "day", "days") + " and counting."
-          : "It was " + plural(n.n, "day", "days") + ". One game starts a new one." }),
+        h("p", { class: "sub", text: sub }),
+        repair ? h("p", { class: "fz back" }, "Finish " + REPAIR_GAMES + " games today to bring it back") : null,
         frozen ? this.weekRow(false) : null,
-        h("div", { class: "b" }, h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "moment-continue", text: frozen ? "Continue" : "Play", onclick: (e) => { e.stopPropagation(); close(); } }))));
+        h("div", { class: "b" },
+          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "moment-continue", text: frozen ? "Continue" : repair ? "Bring it back" : "Play", onclick: (e) => { e.stopPropagation(); close(!frozen); } }),
+          frozen ? null : h("button", { class: "ru-btn", type: "button", "data-act": "moment-later", text: "Not now", onclick: (e) => { e.stopPropagation(); close(false); } }))));
     this.el.append(layer);
-    this.say(frozen ? "A streak freeze saved your streak." : "Your streak ended.");
+    this.say(frozen ? "A streak freeze saved your streak." : "Your streak ended. " + sub);
     setTimeout(() => (frozen ? flame.freeze() : flame.breakDown()), this.reduce ? 0 : 450);
   };
+  // "Play" from a streak screen: today's puzzle if it's waiting, else a quick game.
+  App.prototype.playNow = function () {
+    const day = E.utcDay();
+    if (this.o.daily && !this.st.get("daily:" + day, null)) { this.start(this.dailyDeck(day), true); return; }
+    if (this.playMix) this.playMix(); else this.quickPlay();
+  };
 
-  // You: the streak, the freezes waiting, and a calendar of the month.
+  // The streak page: the fire, the week, freezes, the next milestone, the month, reminders.
+  App.prototype.streakPage = function (from) {
+    const s = this.streak(), state = this.flameState(), back = from === "you" ? () => this.you() : () => this.home();
+    if (this.streakFlame) { this.streakFlame.destroy(); this.streakFlame = null; }
+    const flame = T.Flame.create({ size: 150, state: state, still: this.reduce });
+    this.streakFlame = flame;
+    const nextM = nextMilestone(s.n), prevM = MILESTONES.filter((x) => x <= s.n).pop() || 0;
+    const toGo = nextM - s.n, pct = Math.round((100 * (s.n - prevM)) / Math.max(1, nextM - prevM));
+    const fz = s.freezes || 0, fzNext = FREEZE_EVERY - (s.n % FREEZE_EVERY);
+    const slots = h("span", { class: "slots", "aria-hidden": "true" }, [0, 1].map((i) => h("span", { class: "ice", "data-on": String(i < fz) })));
+    const stat = (big, small) => h("div", { class: "ru-sstat" }, h("b", { text: big }), h("span", { text: small }));
+    const redraw = () => { const y = this.el.querySelector(".ru-streakpage"); if (y) this.streakPage(from); };
+    this.page("streakpage", null, [
+      pageHead("Streak", back),
+      h("section", { class: "ru-card ru-streakhero", "data-state": state },
+        h("div", { class: "fl", role: "button", tabindex: "0", "aria-label": "The fire", onclick: () => flame.tap(), onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flame.tap(); } } }, flame.el),
+        h("div", { class: "num" }, h("b", { text: String(s.n) }), h("span", { text: "day streak" })),
+        h("p", { class: "line", text: this.streakLine() }),
+        state !== "lit" ? h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "streak-play", text: s.repair ? "Bring it back" : "Play now", onclick: () => this.playNow() }) : null,
+        s.repair ? h("div", { class: "ru-repair", role: "img", "aria-label": s.repair.games + " of " + REPAIR_GAMES + " games" }, Array.from({ length: REPAIR_GAMES }, (_, i) => h("i", { "data-on": String(i < s.repair.games) }))) : null,
+        this.weekRow(false)),
+      h("div", { class: "ru-sstats" },
+        stat(plural(Math.max(s.best || 0, s.n), "day", "days"), "Longest streak"),
+        h("div", { class: "ru-sstat" }, slots, h("span", { text: fz + " of " + FREEZE_MAX + " freezes" }))),
+      h("section", { class: "ru-card ru-streakinfo" },
+        h("div", { class: "ru-mile" },
+          h("div", { class: "hd" }, h("b", { text: "Next milestone: " + plural(nextM, "day", "days") }), h("span", { text: toGo + " to go" })),
+          h("div", { class: "bar", role: "img", "aria-label": pct + "% of the way" }, h("i", { style: "width:" + pct + "%" }))),
+        h("p", { class: "ru-small", text: fz >= FREEZE_MAX ? "You hold the most freezes you can (" + FREEZE_MAX + ")." : "Next freeze in " + plural(fzNext, "day", "days") + " of streak." })),
+      h("section", { class: "ru-card ru-streakcal" }, this.calendar(this.calMonth || localDay().slice(0, 7))),
+      this.reminderRow ? this.reminderRow(redraw) : null,
+      h("section", { class: "ru-howstreak" },
+        h("p", { text: "Any game you finish keeps your streak going, once a day." }),
+        h("p", { text: "You get a freeze every 7 days and can hold 2. A freeze covers a day you miss, by itself." }),
+        h("p", { text: "If your streak ends after a day or two away, finish 3 games the day you come back to bring it back." }))
+    ]);
+  };
+  // You: one row that leads to the streak page.
   App.prototype.streakCard = function () {
     const s = this.streak(), state = this.flameState();
-    const f = T.Flame.icon(state === "risk" ? "dozing" : state, 44);
-    const card = h("section", { class: "ru-card ru-streakcard", "aria-label": "Your streak" },
-      h("div", { class: "top" }, f.el, h("div", null, h("b", { class: "big", text: String(s.n) }), h("span", { text: "day streak" })),
-        h("div", { class: "fr", "aria-label": plural(s.freezes || 0, "freeze", "freezes") + " waiting" },
-          [0, 1].map((i) => h("span", { class: "ice", "data-on": String(i < (s.freezes || 0)), "aria-hidden": "true" })), h("small", { text: (s.freezes || 0) + " of " + FREEZE_MAX + " freezes" }))),
-      h("p", { class: "ru-small", text: (state === "lit" ? "Played today. " : "Play any game today to keep it. ") + "Longest: " + plural(Math.max(s.best || 0, s.n), "day", "days") + ". A freeze comes every " + FREEZE_EVERY + " days." }),
-      this.calendar(this.calMonth || localDay().slice(0, 7)),
-      this.reminderRow(() => { const c = this.el.querySelector(".ru-streakcard"); if (c) c.replaceWith(this.streakCard()); }));
-    return card;
+    return h("button", { class: "ru-card ru-streakrow", type: "button", "data-act": "to-streak", onclick: () => this.streakPage("you") },
+      T.Flame.icon(state, 40).el,
+      h("span", { class: "tx" }, h("b", { text: s.n + "-day streak" }), h("small", { text: this.streakLine() })),
+      icon(PATH.next, 18, "currentColor", 2.4));
   };
   App.prototype.calendar = function (ym) {
     const s = this.streak(), played = new Set(s.played || []), frozen = new Set(s.frozen || []), today = localDay();
@@ -3579,9 +4199,12 @@
       cells.push(h("span", { class: "c", "data-kind": kind, "data-today": String(day === today), "aria-label": d + (kind === "played" ? ", played" : kind === "frozen" ? ", saved by a freeze" : "") }, String(d)));
     }
     const name = first.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    const atStart = ym <= ((s.played || [])[0] || today).slice(0, 7), atEnd = ym >= today.slice(0, 7);
     return h("div", { class: "ru-cal2" },
-      h("div", { class: "hd" }, h("button", { class: "ru-plain", type: "button", "aria-label": "Previous month", onclick: () => shift(-1) }, icon(PATH.back, 18, "currentColor", 2.4)),
-        h("b", { text: name }), h("button", { class: "ru-plain", type: "button", "aria-label": "Next month", onclick: () => shift(1) }, icon(PATH.next, 18, "currentColor", 2.4))),
+      h("div", { class: "hd" },
+        h("button", { class: "ru-plain", type: "button", "aria-label": "Previous month", disabled: atStart, onclick: () => shift(-1) }, icon(PATH.back, 18, "currentColor", 2.4)),
+        h("b", { text: name }),
+        h("button", { class: "ru-plain", type: "button", "aria-label": "Next month", disabled: atEnd, onclick: () => shift(1) }, icon(PATH.next, 18, "currentColor", 2.4))),
       h("div", { class: "wk", "aria-hidden": "true" }, ["M", "T", "W", "T", "F", "S", "S"].map((x) => h("span", { text: x }))),
       h("div", { class: "gr" }, cells));
   };
@@ -3809,9 +4432,56 @@
   // "Everyone put Swades first", or "Everyone but Rahul put Swades first".
   const agree = (d, t) => "Everyone " + (t.all.but === null ? "" : "but " + (d.ranks[t.all.but].me ? "you" : d.ranks[t.all.but].name) + " ") + "put " + d.items[t.all.item] + " first";
 
+  /* With no server (the site before Supabase is set up), debates live on this phone, made and
+   * answered exactly as supabase/migrations does it (the same checks, names rule, 30 days, and the
+   * same view of a debate), so Pass the phone plays in full. Sending it to the group needs the
+   * server, so that button only shows when there is one. */
+  function localDebates(app) {
+    const L = "abcdefghjkmnpqrstuvwxyz23456789"; // no 0/o, 1/l/i: easy to read out
+    const clean = (v, most) => String(v === null || v === undefined ? "" : v).trim().slice(0, most);
+    const isOrder = (o, n) => Array.isArray(o) && o.length === n && o.every((x) => Number.isInteger(x) && x >= 0 && x < n) && new Set(o).size === n;
+    const load = () => {
+      const o = app.st.get("localDebates", {}), now = Date.now();
+      let gone = false;
+      for (const k in o) if (!o[k] || now - o[k].at > 30 * 86400000) { delete o[k]; gone = true; }
+      if (gone) app.st.set("localDebates", o);
+      return o;
+    };
+    const view = (d, dev) => {
+      const ranked = !!dev && d.ranks.some((r) => r.dev === dev);
+      const v = { code: d.code, q: d.q, items: d.items.slice(), n: d.maker, mine: !!dev && d.maker_dev === dev, count: d.ranks.length, names: d.ranks.map((r) => r.name), ranked: ranked };
+      if (ranked) v.ranks = d.ranks.map((r) => ({ name: r.name, order: r.ord.slice(), table: r.at_table, me: r.dev === dev && !r.at_table }));
+      return v;
+    };
+    return {
+      create_debate(a) {
+        const items = (Array.isArray(a.items) ? a.items : []).map((x) => clean(x, 30)), q = clean(a.q, 80), name = clean(a.name, 20), dev = clean(a.dev, 20);
+        if (!q || !dev || !name || items.length < 3 || items.length > 6 || items.some((x) => !x) || new Set(items.map((x) => x.toLowerCase())).size !== items.length || !isOrder(a.ord, items.length)) return { error: "bad" };
+        const o = load();
+        let code;
+        do { code = Array.from({ length: 5 }, () => L[Math.floor(Math.random() * L.length)]).join(""); } while (o[code]);
+        o[code] = { code: code, q: q, items: items, maker: name, maker_dev: dev, own: !!a.own, at: Date.now(), ranks: [{ dev: dev, name: name, ord: a.ord.slice(), at_table: false }] };
+        app.st.set("localDebates", o);
+        return view(o[code], dev);
+      },
+      get_debate(a) { const d = load()[clean(a.code, 10)]; return d ? view(d, clean(a.dev, 20)) : { error: "gone" }; },
+      rank_debate(a) {
+        const o = load(), d = o[clean(a.code, 10)], dev = clean(a.dev, 20), name = clean(a.name, 20), table = !!a.at_table;
+        if (!d) return { error: "gone" };
+        if (!dev || !name || !isOrder(a.ord, d.items.length)) return { error: "bad" };
+        // Someone else already goes by this name; the same phone (or the same name at its table) is the same person.
+        if (d.ranks.some((r) => r.name.toLowerCase() === name.toLowerCase() && !(r.dev === dev && r.at_table === table))) return { error: "taken" };
+        const old = d.ranks.find((r) => r.dev === dev && (table ? r.at_table && r.name.toLowerCase() === name.toLowerCase() : !r.at_table));
+        if (old) { old.name = name; old.ord = a.ord.slice(); } else d.ranks.push({ dev: dev, name: name, ord: a.ord.slice(), at_table: table });
+        if (!table && d.maker_dev === dev) d.maker = name;
+        app.st.set("localDebates", o);
+        return view(d, dev);
+      }
+    };
+  }
   // The server keeps debates. {error} when it says no ("taken", "gone", "bad"), "offline" when it can't be reached.
   App.prototype.debateCall = async function (fn, args) {
-    if (!this.cloud) return { error: "offline" };
+    if (!this.cloud) { const here = localDebates(this); return here[fn] ? here[fn](args) : { error: "offline" }; }
     const r = await this.cloud.rpc(fn, args);
     return r.ok ? r.data : { error: r.error || "offline" };
   };
@@ -3820,7 +4490,7 @@
 
   App.prototype.myDebates = function () {
     const mine = this.st.get("debates", []);
-    if (!mine.length || !this.cloud) return null;
+    if (!mine.length) return null;
     const box = h("section", { class: "ru-mine", "aria-label": "Your debates" }, label("Your debates"));
     const rows = h("div", { class: "ru-card ru-rows" });
     box.append(rows);
@@ -3980,10 +4650,10 @@
         this.page("settle-result", "friends", [
           pageHead("1 person ranked", () => this.settle()),
           h("h2", { class: "ru-x-h", text: d.q }),
-          h("div", { class: "ru-x-banner", text: "Only you so far. Send it to the group: the result shows as soon as someone else ranks." }),
+          h("div", { class: "ru-x-banner", text: this.cloud ? "Only you so far. Send it to the group: the result shows as soon as someone else ranks." : "Only you so far. Pass the phone: the result shows as soon as someone else ranks." }),
           h("div", { class: "ru-x-buttons" },
-            h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send", text: "Send to the group", onclick: (e) => this.settleSend(code, d, "debate", e.currentTarget) }),
-            h("button", { class: "ru-btn", type: "button", "data-act": "table", text: "Pass the phone", onclick: () => this.settleTable(code, d) })),
+            this.cloud ? h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send", text: "Send to the group", onclick: (e) => this.settleSend(code, d, "debate", e.currentTarget) }) : null,
+            h("button", { class: "ru-btn" + (this.cloud ? "" : " ru-btn-primary"), type: "button", "data-act": "table", text: "Pass the phone", onclick: () => this.settleTable(code, d) })),
           me ? label("Your order") : null,
           me ? h("div", { class: "ru-order" }, me.order.map((it, k) => h("div", { class: "ru-gr" }, h("span", { class: "no", text: String(k + 1) }), h("span", { class: "nm", text: d.items[it] })))) : null,
           h("button", { class: "ru-link", type: "button", "data-act": "new", text: "Start a new debate", onclick: () => this.settle() })
@@ -4019,8 +4689,8 @@
         h("div", { class: "ru-order" }, t.group.map((it, k) => h("div", { class: "ru-gr", "data-item": d.items[it] }, h("span", { class: "no", text: String(k + 1) }), h("span", { class: "nm", text: d.items[it] }),
           mypos ? h("span", { class: "you" + (mypos[it] === k ? " same" : ""), text: "You: " + ord(mypos[it] + 1) }) : null))),
         h("div", { class: "ru-x-buttons" },
-          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send", text: "Send to the group", onclick: (e) => this.settleSend(code, d, "result", e.currentTarget) }),
-          h("button", { class: "ru-btn", type: "button", "data-act": "table", text: "Pass the phone", onclick: () => this.settleTable(code, d) })),
+          this.cloud ? h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send", text: "Send to the group", onclick: (e) => this.settleSend(code, d, "result", e.currentTarget) }) : null,
+          h("button", { class: "ru-btn" + (this.cloud ? "" : " ru-btn-primary"), type: "button", "data-act": "table", text: "Pass the phone", onclick: () => this.settleTable(code, d) })),
         all,
         h("div", { class: "ru-x-buttons" },
           h("button", { class: "ru-btn", type: "button", "data-act": "final", text: "Share the final order", onclick: (e) => this.settleSend(code, d, "final", e.currentTarget) }),
@@ -4044,7 +4714,8 @@
   /* What goes to the group. The debate and the "so far" news never give the order away
    * (anyone who hasn't ranked would only copy it); the final order is its own button. */
   App.prototype.settleSend = function (code, d, what, btn) {
-    const link = this.debateLink(code), me = this.myName() || "me";
+    // A debate kept only on this phone (no server) can't be opened elsewhere: share the words alone.
+    const link = this.cloud ? this.debateLink(code) : "", me = this.myName() || "me";
     let words;
     if (what === "debate") words = "Settle it: " + d.q + "\nI've ranked it. Your turn, then we see the group's order.";
     else {
@@ -4169,7 +4840,7 @@
 
   // ---- links that open on something ---------------------------------------------------------
 
-  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl"];
+  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl", "go", "from"];
   App.prototype.linkKind = function (q) {
     return q.get("p") === "today" ? "daily" : q.get("debate") ? "debate" : q.get("k") ? "knowme" : q.get("rush") ? "rush" : q.get("tot") ? "tot" : q.get("c") ? "challenge" : null;
   };
@@ -4181,6 +4852,11 @@
     const deckOf = (id) => (id && id !== "all" ? this.decks.find((d) => d.id === id) || null : null);
     const num = (k) => { const v = q.get(k); return v !== null && /^\d{1,10}$/.test(v) ? +v : undefined; };
     const lvl = E.LEVELS[q.get("lvl")] ? q.get("lvl") : undefined;
+    // The installed app's shortcuts (manifest.webmanifest) and its start address.
+    const go = q.get("go");
+    if (go === "streak") { this.streakPage("home"); return; }
+    if (go === "learned") { this.notebook(); return; }
+    if (go === "friends" && this.friends) { this.friends(); return; }
     if (q.get("p") === "today") {
       const day = E.utcDay(), deck = this.dailyDeck(day);
       if (!this.st.get("daily:" + day, null)) this.start(deck, true);
@@ -4275,7 +4951,7 @@
   // ---- saved progress: what follows a signed-in player to another device ---------------------
 
   // Kept on each device only: the device's own choices, the unfinished game, the sign-in itself.
-  const DEVICE_ONLY = ["session", "dev", "theme", "sound", "motion", "level", "carry", "how", "draft", "savePrompted", "syncedAt", "reminder"];
+  const DEVICE_ONLY = ["session", "dev", "theme", "sound", "motion", "level", "way", "openRegions", "localDebates", "carry", "how", "draft", "savePrompted", "syncedAt", "reminder"];
   const synced = (k) => DEVICE_ONLY.indexOf(k) < 0;
   /* Two copies of someone's progress become one. Safe to repeat: numbers keep the higher,
    * lists the longer, records join key by key, a streak of days keeps the later day, and

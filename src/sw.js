@@ -49,20 +49,25 @@ self.addEventListener("fetch", (e) => {
 });
 
 // The evening reminder (his pick, 8 Nov 2026): the server sends an empty push around 8 pm to
-// players who asked for it and haven't played today; this shows it. Tapping it opens the game.
+// players who asked for it and haven't played today; this shows it, worded with the streak the
+// game left in the cache ("triviw-meta"). The words vary: a fresh line works better than the
+// same one every evening (Duolingo's finding), and nothing guilts.
+const REMIND = {
+  streak: ["Your %n-day streak is waiting. One game keeps it.", "%n days in a row. One game makes it %m.", "A quick game keeps your %n-day streak going."],
+  start: ["Today's puzzle is waiting.", "One quick game today?", "Eight tiles today. Can you get them all in order?"]
+};
 self.addEventListener("push", (e) => {
-  e.waitUntil(self.registration.showNotification("Triviw", {
-    body: "One game keeps your streak going.",
-    icon: "icons/icon-192.png",
-    badge: "icons/icon-192.png",
-    tag: "streak",
-    renotify: false
+  e.waitUntil(caches.open("triviw-meta").then((c) => c.match("/__streak")).then((r) => (r ? r.json() : null)).catch(() => null).then((s) => {
+    const n = (s && s.n) || 0, pool = n >= 3 ? REMIND.streak : REMIND.start;
+    const body = pool[Math.floor(Math.random() * pool.length)].replace("%n", n).replace("%m", n + 1);
+    return self.registration.showNotification("Triviw", { body: body, icon: "icons/icon-192.png", badge: "icons/monochrome-512.png", tag: "streak", renotify: false, data: { url: "./?p=today" } });
   }));
 });
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
     const open = list.find((c) => c.url.indexOf(self.registration.scope) === 0);
-    return open ? open.focus() : self.clients.openWindow("./");
+    const url = (e.notification.data && e.notification.data.url) || "./";
+    return open ? open.focus() : self.clients.openWindow(url);
   }));
 });
