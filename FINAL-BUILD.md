@@ -68,6 +68,12 @@ Moved into main (fast-forward to 763d406). The full version for his phone: launc
 (tools/dev-cloud/server.py --fresh, from main) at http://<Mac>:5194, mailbox at :5195/dev/mailbox.
 triviw.com and triviw.io were unregistered on 8 Nov 2026 (whois).
 
+## His answers at the end (8 Nov 2026)
+
+- Email sender: HIS GMAIL WITH AN APP PASSWORD (free, ~500 a day; players see his Gmail as the sender).
+- Setup timing: AFTER HE PLAYS AND SAYS GO. He plays on the Mac's stand-in first; then his sign-ins and one
+  go-live pass (GO-LIVE.md).
+
 ## What needs him (collect here, ask only at the end)
 
 - Play the finished build on his phone; then his word to go online.

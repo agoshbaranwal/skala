@@ -1,7 +1,7 @@
 # Going online
 
 Triviw goes online only after Agosh has played the finished build on his phone, and only on
-his word (his rule). Everything is on free plans. This is the order, and who does each step.
+his word (his rule, confirmed 8 Nov 2026: set the services up only after he plays and says go). Everything is on free plans. This is the order, and who does each step.
 
 ## 1. The database (Supabase, free plan)
 
@@ -23,6 +23,9 @@ his word (his rule). Everything is on free plans. This is the order, and who doe
   needed. Without a domain of his own the free choice is his Gmail through an app password
   (about 500 emails a day, sent from his address). With a domain, a sender like Resend (free:
   3,000 a month) sends from an address on it. Until one is set, Google sign-in still works.
+  **His pick (8 Nov 2026): his Gmail with an app password.** He turns on 2-step verification and makes
+  one app password; it goes into Supabase's SMTP settings (smtp.gmail.com, port 465), typed by him,
+  never by Claude and never printed.
 
 ## 3. The code (GitHub, private)
 
