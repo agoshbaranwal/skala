@@ -879,7 +879,8 @@ button.ru-item { cursor: pointer; }
 /* Rush's timer (his pick B): a thick bar that drains, the seconds inside in tenths. */
 .ru-rushbar { position: relative; height: 30px; margin: 2px 0 4px; border-radius: 999px; background: var(--ru-soft); overflow: visible; box-shadow: inset 0 0 0 2px rgba(23, 18, 43, 0.04); }
 .ru-rushbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--ru-violet); transition: background-color 200ms; }
-.ru-rushbar .t { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; letter-spacing: -0.3px; color: var(--ru-ink); font-variant-numeric: tabular-nums; }
+/* The seconds sit in a small pill in the middle, so they read the same over the fill and the empty part. */
+.ru-rushbar .t { position: absolute; inset: 0; margin: auto; width: max-content; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--ru-surface); box-shadow: 0 1px 3px rgba(23, 18, 43, 0.18); display: flex; align-items: center; font-weight: 800; font-size: 17px; letter-spacing: -0.3px; color: var(--ru-ink); font-variant-numeric: tabular-nums; }
 .ru-rushbar[data-low="true"] i { background: #E2402E; }
 .ru-rushbar[data-low="true"] .t { color: #B3261E; animation: ru-rush-pulse 1s ease-in-out infinite; }
 .ru[data-theme="dark"] .ru-rushbar[data-low="true"] .t { color: #FF9C91; }

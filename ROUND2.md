@@ -37,7 +37,8 @@ His feedback and answers. Tick a box only when built AND checked. The home page 
 - [x] R9 Evening reminder (web push, installed app; server job; free)
 - [x] R10 Hints and tutorial text audit; text audit (category names, labels) for anything that breaks focus
 - [ ] R11 Tests, planted faults, real-browser pass; commit; main
-- [ ] R12 Then: the home page, together
+- [ ] R12 The home page, together: NEXT SESSION. His answers: a first-time player picks something they like within
+      five seconds; a returning player sees where they left off; work by live prototypes he taps on his phone.
 
 ## Built (9 Nov 2026)
 
