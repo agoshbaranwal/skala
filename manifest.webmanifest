@@ -1,6 +1,6 @@
 {
-  "name": "RankUp",
-  "short_name": "RankUp",
+  "name": "Triviw",
+  "short_name": "Triviw",
   "description": "Put things in order: prices, speeds, heights, dates and more. A new puzzle every day.",
   "start_url": "./",
   "scope": "./",

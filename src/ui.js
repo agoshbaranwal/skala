@@ -1,8 +1,9 @@
-/* RankUp — the screens. Needs engine.js loaded first (RankUpEngine).
+/* Triviw — the screens. Needs engine.js loaded first (RankUpEngine; the engine kept
+ * its first name inside, players never see it).
  *
- *   RankUp.mount(element, {
+ *   Triviw.mount(element, {      (RankUp.mount still works)
  *     decks: [deckObject, ...]   or  decksUrl: "decks/index.json",
- *     title: "RankUp",           // name on the home screen and in shared results
+ *     title: "Triviw",           // name on the home screen and in shared results
  *     storage: "rankup",         // keeps scores and settings apart per site
  *     theme: "light",            // first visit only; the player's choice wins after that
  *     daily: true, dailyLength: 8,
@@ -18,7 +19,7 @@
 (function (root) {
   "use strict";
   const E = root.RankUpEngine;
-  if (!E) throw new Error("RankUp: load engine.js before ui.js");
+  if (!E) throw new Error("Triviw: load engine.js before ui.js");
 
   const SVG = "http://www.w3.org/2000/svg";
   const HEART = "M14 23S3 16 3 9a5.5 5.5 0 0 1 11-1 5.5 5.5 0 0 1 11 1c0 7-11 14-11 14z";
@@ -76,7 +77,7 @@
   const TOUR_STOPS = 8, TOUR_TILES = 5;
   // Every 5 in a row earns a star. They never run past this.
   const MAX_STARS = 9;
-  const VERSION = "0.4.0";
+  const VERSION = "1.0.0";
   // Small drawings for the pages around the game.
   const PATH = {
     home: "M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z",
@@ -88,7 +89,8 @@
     search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5",
     dice: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.5 8.5h.01M15.5 15.5h.01M12 12h.01M15.5 8.5h.01M8.5 15.5h.01",
     route: "M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6",
-    grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"
+    grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+    friends: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14a6.5 6.5 0 0 1 3 6"
   };
   const STAR = "M12 3l2.800 5.800 6.200.9-4.500 4.400 1 6.300-5.500-3-5.500 3 1-6.300L3 9.700l6.200-.9z";
   const LEVEL_NAMES = { easy: "Easy", normal: "Medium", hard: "Hard" };
@@ -134,10 +136,12 @@
   function icon(d, size, stroke, width) {
     return s("svg", { viewBox: "0 0 24 24", width: size, height: size, fill: "none", stroke: stroke || "#1B1530", "stroke-width": width || 2.4, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }, s("path", { d: d }));
   }
+  // The mark (his pick C, 8 Nov 2026): a T made of two tiles, white over yellow, on violet.
   function bars() {
-    const g = s("svg", { viewBox: "0 0 74 74", fill: "none", stroke: "#1B1530", "stroke-width": 3, "stroke-linejoin": "round", "aria-hidden": "true" });
-    [[6, 40, 28, "#FFFFFF"], [28, 24, 44, "#3DDC97"], [50, 8, 60, "#FF7A6B"]].forEach(([x, y, hh, f]) => g.appendChild(s("rect", { x: x, y: y, width: 18, height: hh, rx: 4, fill: f })));
-    return g;
+    return s("svg", { viewBox: "0 0 96 96", "aria-hidden": "true" },
+      s("rect", { width: 96, height: 96, rx: 22, fill: "#5A3FE0" }),
+      s("rect", { x: 16, y: 18, width: 64, height: 22, rx: 8, fill: "#FFFFFF" }),
+      s("rect", { x: 37, y: 45, width: 22, height: 34, rx: 8, fill: "#FFD23F" }));
   }
   /* Shrinks a line of text just enough to fit its box, never below `min` px, so
    * a long number is never cut off, whatever a deck holds. */
@@ -176,12 +180,14 @@
     } catch (e) { return ""; }
   }
 
+  // Saved names keep their first prefix ("rankup:"), so nobody's progress is lost to the new name.
   function store(ns) {
     const key = (k) => "rankup:" + ns + ":" + k;
-    return {
+    const st = {
+      changed: null, // called with the name of anything saved or deleted (saved progress follows it)
       get(k, d) { try { const v = localStorage.getItem(key(k)); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-      set(k, v) { try { localStorage.setItem(key(k), JSON.stringify(v)); } catch (e) { /* private mode: play on without saving */ } },
-      del(k) { try { localStorage.removeItem(key(k)); } catch (e) { /* private mode */ } },
+      set(k, v) { try { localStorage.setItem(key(k), JSON.stringify(v)); } catch (e) { /* private mode: play on without saving */ } if (st.changed) st.changed(k); },
+      del(k) { try { localStorage.removeItem(key(k)); } catch (e) { /* private mode */ } if (st.changed) st.changed(k); },
       // Every saved name starting with `prefix`, without this site's part.
       keys(prefix) {
         const head = key(prefix || ""), out = [];
@@ -189,13 +195,14 @@
         return out;
       }
     };
+    return st;
   }
 
   // ---- the app -----------------------------------------------------------
 
   function App(el, opts) {
     this.el = el;
-    this.o = Object.assign({ title: "RankUp", storage: "rankup", daily: true, dailyLength: 8, epoch: "2026-11-01", theme: "light", install: false, reportEmail: "" }, opts || {});
+    this.o = Object.assign({ title: "Triviw", storage: "rankup", daily: true, dailyLength: 8, epoch: "2026-11-01", theme: "light", install: false, reportEmail: "" }, opts || {});
     this.st = store(this.o.storage);
     // Less motion: the player's own choice in Settings, else the site's, else the device's.
     const mq = root.matchMedia ? root.matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -265,7 +272,7 @@
             const i = next++, d = list[i];
             if (d.cards) { got[i] = d; continue; }
             try { got[i] = await get(new URL(d.file, base)); }
-            catch (err) { console.warn("RankUp: couldn't load " + d.file, err); }
+            catch (err) { console.warn("Triviw: couldn't load " + d.file, err); }
           }
         };
         await Promise.all([worker(), worker(), worker(), worker()]);
@@ -273,14 +280,16 @@
       }
       this.decks = (decks || []).filter((d) => {
         const p = E.checkDeck(d);
-        if (p.length) console.warn("RankUp: skipping deck " + (d && d.id) + ": " + p.join("; "));
+        if (p.length) console.warn("Triviw: skipping deck " + (d && d.id) + ": " + p.join("; "));
         return !p.length;
       });
       if (!this.decks.length) throw new Error("no playable decks");
+      if (this.ready) this.ready(); // the parts added by more.js: saved progress, counts
       this.home();
       this.openChallenge();
+      if (this.openLink) this.openLink(); // a link to today's puzzle, a debate, a friend's score
     } catch (err) {
-      console.error("RankUp:", err);
+      console.error("Triviw:", err);
       this.el.dataset.state = "error";
       this.screen.replaceChildren(h("div", { class: "ru-error" },
         h("p", { text: "The cards didn't load." }),
@@ -364,6 +373,7 @@
     return h("nav", { class: "ru-tabs", "aria-label": "Sections" },
       tab("play", "Play", PATH.home, () => this.home()),
       tab("cats", "Categories", PATH.grid, () => this.catalog()),
+      this.friends ? tab("friends", "Friends", PATH.friends, () => this.friends()) : null,
       tab("learned", "Learned", PATH.book, () => this.notebook(), waiting),
       tab("you", "You", PATH.user, () => this.you()));
   };
@@ -502,7 +512,7 @@
     const best = this.deckBest(level, dk.id), medal = MEDALS.find(([n]) => best >= n);
     return h("button", { class: "ru-cat", type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": (dk.name + " " + (dk.property || "")).toLowerCase(),
       "aria-label": dk.name + (best ? ", best streak " + best + (medal ? ", " + medal[2].toLowerCase() + " medal" : "") : ""),
-      "data-r": String(group.i % 7 + 1), onclick: () => this.start(dk, false) },
+      "data-r": String(group.i % 7 + 1), onclick: () => (this.howToPlay ? this.howToPlay(dk) : this.start(dk, false)) },
       h("span", { class: "ru-cat-art", "aria-hidden": "true" }, icon(ICONS[dk.id] || ICONS.other, 58, "currentColor", 2)),
       h("span", { class: "ru-cat-name", text: dk.name }),
       best ? h("span", { class: "ru-medal", "data-m": medal ? medal[1] : "none", text: String(best) }) : null);
@@ -553,7 +563,7 @@
   };
 
   App.prototype.quickCard = function () {
-    return h("button", { class: "ru-mode ru-sq ru-quick", type: "button", "data-act": "quick", "aria-label": "Quick play: a random category at " + LEVEL_NAMES[this.level()], onclick: () => this.quickPlay() },
+    return h("button", { class: "ru-mode ru-sq ru-quick", type: "button", "data-act": "quick", "aria-label": "Quick play: a random category at " + LEVEL_NAMES[this.level()], onclick: () => (this.howToPlay ? this.howToPlay(null) : this.quickPlay()) },
       h("span", { class: "art", "aria-hidden": "true" }, icon(PATH.dice, 46, "currentColor", 2.4)),
       h("span", { class: "t", text: "Quick play" }), h("span", { class: "s", text: LEVEL_NAMES[this.level()] }));
   };
@@ -610,6 +620,7 @@
         box(s.tiles, s.tiles === 1 ? "tile placed" : "tiles placed"),
         box(s.tiles ? Math.round((100 * s.right) / s.tiles) + "%" : "–", "placed right"),
         box(s.days, s.days === 1 ? "day in a row" : "days in a row", s.longest > s.days ? "Longest: " + s.longest : null)),
+      this.accountCard ? this.accountCard() : null,
       s.since ? h("p", { class: "ru-small", text: "Games and tiles counted since " + new Date(s.since + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) + "." }) : null,
       label("Best scores"),
       h("div", { class: "ru-card" }, table(["", "Best streak", "World Tour"], levels.map((l) => [LEVEL_NAMES[l], String(this.bestFor(l)), String(this.tourBest(l))]))),
@@ -660,6 +671,7 @@
         row("rules", "How to play", null, () => this.showHints(true)),
         row("about", "About and sources", "Where the numbers come from", () => this.about())),
       this.o.install ? this.installCard(from) : null,
+      this.accountRows ? this.accountRows(from) : null,
       label("Your progress"),
       h("div", { class: "ru-card ru-rows" },
         row("reset", "Reset progress", "Deletes your scores, medals, stats and notebook on this device", () => this.confirmReset())),
@@ -692,7 +704,7 @@
       h("p", { text: "A game about putting things in order: prices, speeds, heights, dates and more. " + plural(this.decks.length, "category", "categories") + ", " + tiles.toLocaleString("en-US") + " tiles." }),
       h("p", { text: "Every number comes from a public source, mostly Wikipedia. Tap any tile on the path to see its source. Numbers that change, like a fortune or a population, are the figure on that page when the tile was written." }),
       this.o.reportEmail ? h("p", { text: "Spotted a mistake? Open the tile and choose Report a mistake." }) : null,
-      h("p", { text: "Your scores stay on this device. Nothing is sent anywhere." }),
+      h("p", { text: this.privacyText ? this.privacyText() : "Your scores stay on this device. Nothing is sent anywhere." }),
       ok);
     const close = this.overlay(card, null, false);
     ok.addEventListener("click", () => close());
@@ -831,6 +843,7 @@
     const fresh = this.mode === "classic" || this.mode === "tour";
     const resumed = !!(o.replay || o.resumed);
     if (fresh && !resumed) this.bumpPlays(deck.id);
+    if (this.note && !resumed) this.note("play", this.mode, deck.id);
     this.moves = [];
     this.stopLives = o.lives || 0;
     this.g = E.createGame(deck, daily
@@ -1904,6 +1917,8 @@
   App.prototype.end = function () {
     const g = this.g, deck = this.deck, mode = this.mode, tour = mode === "tour" ? this.tour : null;
     this.el.dataset.state = "over";
+    // Nothing is left to place: the tray empties, so no faded tile stays under "Next tile".
+    if (this.tray) this.tray.replaceChildren();
     const score = tour ? tour.right : g.score;
     const list = tour ? tour.marks : g.placements.map((p) => p.correct);
     const misses = tour ? tour.misses : this.misses;
@@ -1987,7 +2002,9 @@
           mode === "daily" && this.daily.past ? button("", "Past puzzles", "archive", () => this.archive()) : null,
           button("", "See path", "path", () => this.seePath(dim)),
           button("", "Home", "home", () => this.home()))),
-      mode === "daily" && !this.daily.past ? h("div", { class: "ru-next" }, h("span", { text: "Next daily puzzle" }), h("b", { text: "in " + hoursLeft(E.msToNextDay()) })) : null);
+      mode === "daily" && !this.daily.past ? h("div", { class: "ru-next" }, h("span", { text: "Next daily puzzle" }), h("b", { text: "in " + hoursLeft(E.msToNextDay()) })) : null,
+      this.endExtras ? this.endExtras(mode) : null);
+    if (this.note) this.note("end", mode, null, score);
     this.overlay(panel, () => this.home(), true);
     const dim = panel.parentElement;
     this.say(title + ".");
@@ -2039,8 +2056,10 @@
     return /^https?:$/.test(location.protocol) ? location.origin + location.pathname : "";
   };
   const tickRow = (list) => list.map((x) => (x ? "✓" : "✗")).join("");
+  // A link to today's puzzle opens straight into it (his pick, 8 Nov 2026).
   App.prototype.dailyShare = function (no, deck, r) {
-    return { heading: this.o.title + " No. " + no, name: deck.name, score: r.score + " of " + r.length, marks: r.marks,
+    const base = this.shareLink();
+    return { kind: "daily", link: base ? base + "?p=today" : "", heading: this.o.title + " No. " + no, name: deck.name, score: r.score + " of " + r.length, marks: r.marks,
       text: this.o.title + " No. " + no + " · " + deck.name + "\n" + tickRow(r.marks) + "  " + r.score + "/" + r.length };
   };
   // What a finished game shares. Anything but a daily carries its own tiles, so the
@@ -2070,7 +2089,13 @@
     x.fillStyle = "#FFD23F"; x.fillRect(0, 0, W, H);
     x.lineWidth = 20; x.strokeStyle = ink; x.strokeRect(10, 10, W - 20, H - 20);
     x.fillStyle = ink; x.textBaseline = "alphabetic";
-    x.font = font(800, 62); x.fillText(data.heading, 68, 120);
+    // The mark (his pick C): a white tile over a yellow tile on violet, before the name.
+    const u = 70 / 96, mx = 68, my = 66;
+    box(mx, my, 96 * u, 96 * u, 22 * u, "#5A3FE0");
+    box(mx + 16 * u, my + 18 * u, 64 * u, 22 * u, 8 * u, "#FFFFFF");
+    box(mx + 37 * u, my + 45 * u, 22 * u, 34 * u, 8 * u, "#FFD23F");
+    x.fillStyle = ink;
+    x.font = font(800, 62); x.fillText(data.heading, 158, 122, 560);
     x.font = font(700, 44); x.fillText(data.name, 68, 396, 620);
     x.font = font(800, 150); x.fillText(data.score, 62, 530, 650);
     // the path: a road up the right, a tile either side for each answer
@@ -2085,6 +2110,7 @@
   }
 
   App.prototype.share = async function (data, btn) {
+    if (this.note) this.note("share", null, data.kind || this.mode);
     const old = btn.textContent, link = data.link !== undefined ? data.link : this.shareLink();
     const text = data.text + (link ? "\n" + (data.ask || "Can you beat me?") + " " + link : "");
     const copied = async () => { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; setTimeout(() => { btn.textContent = old; }, 2000); };
@@ -2096,7 +2122,7 @@
           const canvas = document.createElement("canvas");
           drawShare(canvas, data);
           const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
-          const file = blob && new File([blob], "rankup.png", { type: "image/png" });
+          const file = blob && new File([blob], "triviw.png", { type: "image/png" });
           if (file && navigator.canShare && navigator.canShare({ files: [file] })) files = [file];
         } catch (err) { /* share the words alone */ }
         await navigator.share(files ? { text: text, files: files } : { text: text });
@@ -2240,8 +2266,11 @@
 
   // ---- public ------------------------------------------------------------------
 
-  root.RankUp = {
+  root.RankUp = root.Triviw = {
     version: VERSION,
+    // For src/more.js (the extra ways to play, Friends, saved progress): the app and its helpers.
+    _: { App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars,
+      PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars },
     fitText: fitText,
     spring: spring,
     icons: ICONS,
@@ -2249,7 +2278,7 @@
     sourceName: sourceName,
     MIN_VALUE_PX: MIN_VALUE_PX,
     mount(el, opts) {
-      if (!el) throw new Error("RankUp.mount: no element");
+      if (!el) throw new Error("Triviw.mount: no element");
       const app = new App(el, opts);
       return { home: () => app.home(), play: (id, daily) => { const d = app.decks.find((x) => x.id === id); if (d) app.start(d, !!daily); } };
     }

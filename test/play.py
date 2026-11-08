@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automatic players for RankUp, in headless Chrome over DevTools (no tab anywhere).
+"""Automatic players for Triviw (first called RankUp), in headless Chrome over DevTools (no tab anywhere).
 
 They play real games with real input (taps, mouse drags, finger drags, keys),
 on a phone and on a desktop, and check every move against the true values in
@@ -133,8 +133,9 @@ def to_home(c): to_page(c, "play", "home")
 
 def start(c, deck):
     if not c.eval(f"return !!document.querySelector('.ru-cat[data-deck={deck}]')"): to_catalog(c)
+    # A category asks how to play (Classic, Rush, This or that): these players play Classic.
     ok = c.eval(f"""const b = document.querySelector('.ru-cat[data-deck={deck}]');
-      if (b) {{ b.click(); return 'ok'; }}
+      if (b) {{ b.click(); const how = document.querySelector('[data-how=classic]'); if (!how) return 'no How to play sheet'; how.click(); return 'ok'; }}
       return document.querySelector('.ru').dataset.state + ' / ' + location.href""")
     if ok != "ok": raise RuntimeError("JS: no category button for " + deck + " (" + str(ok) + ")")
     wait_ready(c)
@@ -688,8 +689,10 @@ def phone_hub():
         check(len(c.eval(CARDS_JS)) == len(DECKS), "clearing the search brings every category back")
         # Quick play starts a game.
         to_home(c)
-        tap(c, "[data-act=quick]"); wait_ready(c)
-        check(ru_state(c) == "ready", "Quick play starts a game")
+        tap(c, "[data-act=quick]")
+        check(c.eval("return !!document.querySelector('.ru-howcard')"), "Quick play asks how to play")
+        tap(c, "[data-how=classic]"); wait_ready(c)
+        check(ru_state(c) == "ready", "Quick play, Classic, starts a game")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
         # A bronze medal: 5 in a row on Height, then lose.
         start(c, "height")
@@ -759,7 +762,7 @@ def phone_pages():
     with phone_c() as c:
         touch_on(c); fresh(c)
         tabs = c.eval("return [...document.querySelectorAll('.ru-tab')].map(t => t.textContent.trim())")
-        check(tabs == ["Play", "Categories", "Learned", "You"], f"four tabs along the bottom {tabs}")
+        check(tabs == ["Play", "Categories", "Friends", "Learned", "You"], f"five tabs along the bottom {tabs}")
         check(c.eval("return document.querySelector('.ru-tab[aria-current=page]').dataset.tab") == "play", "Play is the current tab at home")
         start(c, "price")
         place_right(c); place_right(c); place_wrong(c); place_wrong(c)
@@ -1502,9 +1505,12 @@ def daily():
             if strategy == "random":
                 # Leave after three moves: it picks up where it was, so it can't be
                 # restarted knowing the answers.
-                for _ in range(3):
+                # One random move, then two right ones: three random moves can all be wrong
+                # on some day's puzzle, and three wrong end the game (it did on 8 Nov 2026).
+                for i in range(3):
                     st = state(c); seq.append(st["hand"])
-                    do_move(c, "tap", rng.randint(0, len(st["line"]))); wait_ready(c); k += 1
+                    vals = [VALUE[t["id"]] for t in st["line"]]; truth = sum(1 for v in vals if v < VALUE[st["hand"]])
+                    do_move(c, "tap", rng.randint(0, len(st["line"])) if i == 0 else truth); wait_ready(c); k += 1
                 before = state(c)
                 c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
                 btn = c.eval("return document.querySelector('[data-play=daily] .s').textContent")

@@ -1,4 +1,7 @@
-# RankUp — design
+# Triviw — design
+
+(First called RankUp. Renamed Triviw by his pick, 8 Nov 2026, with a new mark: a T made of two
+tiles, a white bar over a yellow stem, on violet. Saved progress keeps its internal "rankup" key.)
 
 A game about putting things in order. One engine, four homes: a standalone
 site, and one game each inside Utsav, On Record and Witness, each with its own
@@ -63,6 +66,30 @@ categories, words and colours.
 17. **Install and play offline** (standalone page only, `install: true`): a manifest, icons and a service
     worker. The game's own files always come from the network first, so a new version is never held back;
     the saved copy is used only with no connection, or after 4 seconds without an answer.
+18. **How to play** (his pick, 8 Nov 2026): Quick play and every category ask Classic, **Rush** or
+    **This or that**, starting on the way you played last. Rush: 60 seconds from your first tap,
+    a wrong tile costs 3 seconds, rounds of 4 tiles on a short tapped path (a new category each
+    round in Quick play). This or that: two from the category, tap the higher, one wrong ends it;
+    pairs start a quarter to 40% of the category's places apart and close in (counted in places, so
+    years and temperatures work). Both keep a best per category and level, and send a friend a link
+    with the same tiles and the score to beat.
+19. **Friends**, a fifth tab: **Settle it** (everyone ranks the same list; nobody sees an order until
+    they have ranked; the group's order, the odd one out, your twin, what everyone put first or what
+    split the group; pass the phone; debates and the names typed are deleted after 30 days) and
+    **Know me** (friends guess your order; everything travels in the link). His note: both "need to
+    be repurposed, new branding and new positioning... but keep it for now".
+20. **Links that open on something:** today's puzzle (`?p=today`, straight in; home if already
+    played), a debate (`?debate=`), Know me (`?k=&o=&n=`), a Rush or This or that challenge
+    (`?rush=` / `?tot=` with `s`, `cat`, `lvl`), a classic challenge (`?c=`).
+21. **Saved progress, optional, never a wall:** "Save your progress" in You, and once after the first
+    daily puzzle. Google or an email link. What's saved follows the player to every device; two
+    devices merge safely (numbers keep the higher, lists the longer, records join, a streak of days
+    keeps the later day, the start date the earlier), so nothing is counted twice. The device's own
+    choices (theme, sound, motion, level) and an unfinished game stay on the device. Sign out; Delete
+    my account in Settings.
+22. **Anonymous counts:** visits (and from which kind of link), games started and ended by kind, shares
+    by what was sent, sign-ins. A device is a random code made on it; no names, no emails. The private
+    page `counts.html` needs the counts key.
 
 ## 2. How it is built
 
@@ -91,6 +118,9 @@ script and one stylesheet** that mount into any element.
 | Rules | `src/engine.js` | dealing, the verdict, hearts, streaks, levels, the daily seed, the deck checker. No screen code; tested in Node. |
 | Screens | `src/ui.js` | the Hub home, Learned, You, Settings, Past puzzles, carry on, the path, the Magnet drag (Pointer Events, mouse and touch) and tap, keys, the reveal and the hop, details, the first-game hint, the end panel, the share picture. |
 | Look | `src/rankup.css` | the Hub look as `--ru-*` variables; light by default, dark only when chosen; phone, small phone and desktop by container width. |
+| More | `src/more.js`, `src/more.css` | How to play, Rush, This or that, Friends (Settle it, Know me), links, the server's calls, signing in, saved progress, counts. |
+| Server | `supabase/migrations/*.sql` | the database: every table closed (row-level security, no policies); only functions the game may call, each checking what it's given. |
+| Stand-in | `tools/dev-cloud/` | the same calls over the Mac's Postgres, standard library only: play and test everything before Supabase exists. |
 | Build | `scripts/build.mjs` | joins the scripts, bundles every deck into one file, refuses a file that is suspiciously large or a stylesheet whose braces don't balance; stamps each file's address with its content, writes `sw.js` (the offline copy) from `src/sw.js`, and puts only what players get into `site/`, which is what goes online, so the scripts, tests and notes stay private. |
 | Offline | `src/sw.js`, `manifest.webmanifest`, `icons/` | the service worker, the install manifest and the app icons (`scripts/make-icons.py`). |
 | Decks | `decks/*.json` | one category per file, listed in `decks/index.json`. |
@@ -128,7 +158,7 @@ one ink; Rubik. Dark is a separate palette, only when chosen.
   orange, pink, sky, lime; coral is kept for wrong) with **only its name and a big drawing** in the
   corner and, once played, a medal (his ruling, 7 Nov 2026, after trying chips, bars and ranked examples:
   examples made the card crowded; no examples, no number). A phone shows three to a row (two under 360 px), a computer six.
-- **Tabs:** Play, Categories, Learned (the notebook, with how many tiles wait to be practised) and You,
+- **Tabs:** Play, Categories, Friends (Settle it and Know me, since 8 Nov 2026), Learned (the notebook, with how many tiles wait to be practised) and You,
   along the bottom of a phone; one small floating bar on a computer. Exit from a game goes back to the
   page it was opened from.
 - **The page scrolls as the web page** when the game is the whole page (mount option `page: true`, set by
@@ -226,6 +256,11 @@ three ways to drag and a Today/New of every page sat in `lab/` while this was de
    away; "Share the final order" does, as a picture where the phone can share one. One phone can go round
    the table. D Know me already covers "how well do you know me", so E must not repeat it.
 
+10. **The final build** (8 Nov 2026, his 12 decisions; `FINAL-BUILD.md` is the checklist): the name
+    Triviw and its mark, the new home into main, How to play with Rush and This or that, the Friends
+    tab, today's link straight in, Supabase (free) for Settle it, optional sign-in, anonymous counts.
+    Going online follows `GO-LIVE.md`, after he plays it, on his word.
+
 ## 5. Checks
 
 `npm test`: the rules tests and the deck checker. `python3 test/play.py`:
@@ -243,6 +278,13 @@ name and a drawing on each card, the page scrolling as the web page with search 
 a lifted tile never staying held (`never_stuck`: a release the page lost hold of, a release that never
 arrives, the window losing focus, the page hidden, a cancelled touch, letting go off the window's edge, and
 a tile whose edge is over the path), each check proven by planting the fault it guards against.
+`python3 test/final.py`: the final build on its own stand-in and a database of its own: the name and mark,
+five tabs at 390, 320 and 1280, How to play, Rush (the clock, the 3-second cost, rounds, the score, the link
+giving a friend the same tiles), This or that (verdicts against the deck files, how far apart a pair starts,
+the same pairs for a friend), Settle it end to end with its sums worked out independently, Know me, the links,
+signing in by email and Google, two devices merging, a run-out sign-in renewing, sign out, delete my account,
+the counts and their page, and the database's rules called as a stranger would. `python3 test/final.py faults`
+plants eight faults, one per guard, and proves each is caught.
 `python3 test/exp_make.py`: Settle it from start to result on its own lab server, its sums worked out
 independently in the test, with six planted faults caught. `scripts/verify-cards.py` downloads each card's real source page and looks for
 its number and the claims in its fact. Writing rules are in `decks/HOW-TO-WRITE-A-DECK.md`.

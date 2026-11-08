@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Triviw counts</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+  :root { --bg: #F5F4F9; --ink: #17122B; --mut: #5C5677; --card: #FFFFFF; --soft: #EEEBF6; --vio: #5A3FE0; --shadow: 0 1px 2px rgba(23,18,43,.08), 0 4px 14px rgba(23,18,43,.06); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Rubik, system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-left)) 48px; display: flex; flex-direction: column; gap: 14px; }
+  h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.8px; }
+  h2 { margin: 8px 0 0; font-size: 18px; font-weight: 800; }
+  p { margin: 0; color: var(--mut); line-height: 1.45; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .tile { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 14px; }
+  .tile b { display: block; font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .tile span { font-size: 14px; font-weight: 500; color: var(--mut); }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--soft); font-size: 14.5px; }
+  th { font-weight: 700; color: var(--mut); }
+  .wrap { overflow-x: auto; }
+  form { display: flex; gap: 8px; }
+  input, button, select { font: inherit; font-size: 16px; min-height: 46px; border-radius: 12px; border: 0; box-shadow: var(--shadow); padding: 0 12px; }
+  input { flex: 1; min-width: 0; background: var(--card); color: var(--ink); }
+  button { background: var(--ink); color: #fff; font-weight: 700; cursor: pointer; }
+  .err { color: #B3261E; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Triviw counts</h1>
+  <p>Anonymous: what was played and shared, never who. A device is a random code made on that device.</p>
+  <form id="f"><input id="key" type="password" autocomplete="off" placeholder="Your counts key" aria-label="Your counts key"><select id="days" aria-label="How far back"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option></select><button>Show</button></form>
+  <p id="msg" role="status"></p>
+  <div id="out"></div>
+</main>
+<script src="config.js"></script>
+<script>
+(function () {
+  const cfg = window.TRIVIW_CLOUD, out = document.getElementById("out"), msg = document.getElementById("msg");
+  const keyIn = document.getElementById("key"), daysIn = document.getElementById("days");
+  const fromHash = new URLSearchParams(location.hash.slice(1)).get("key");
+  if (fromHash) { keyIn.value = fromHash; history.replaceState(null, "", location.pathname); }
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+  const NAMES = { daily: "Today's puzzle", classic: "Classic", tour: "World Tour", challenge: "A friend's challenge", practice: "Practice", rush: "Rush", tot: "This or that",
+    knowme: "Know me", "knowme-score": "Know me score", "settle-make": "Settle it, started", "settle-rank": "Settle it, ranked from a link", "settle-table": "Settle it, passed the phone",
+    debate: "Settle it", "settle-debate": "Settle it, the debate", "settle-result": "Settle it, the news", "settle-final": "Settle it, the final order" };
+  const nice = (k) => NAMES[k] || k;
+  const table = (title, obj) => {
+    const keys = Object.keys(obj || {}).sort((a, b) => obj[b] - obj[a]);
+    const box = el("div"); box.append(el("h2", title));
+    if (!keys.length) { box.append(el("p", "None yet.")); return box; }
+    const t = el("table"), w = el("div", undefined, "wrap");
+    keys.forEach((k) => { const tr = el("tr"); tr.append(el("td", nice(k)), el("td", String(obj[k]))); t.append(tr); });
+    w.append(t); box.append(w); return box;
+  };
+  async function show() {
+    msg.textContent = ""; msg.className = "";
+    if (!cfg) { msg.textContent = "This copy of the game has no server set up."; return; }
+    const r = await fetch(cfg.url.replace(/\/+$/, "") + "/rest/v1/rpc/counts", { method: "POST", headers: { apikey: cfg.key, Authorization: "Bearer " + cfg.key, "Content-Type": "application/json" },
+      body: JSON.stringify({ secret: keyIn.value, days: +daysIn.value }) }).catch(() => null);
+    if (!r || !r.ok) { msg.textContent = r ? "That key isn't right." : "Couldn't reach the server."; msg.className = "err"; out.replaceChildren(); return; }
+    const c = await r.json();
+    const tiles = el("div", undefined, "tiles");
+    [[c.devices, "devices"], [c.opens, "visits"], [Object.values(c.plays || {}).reduce((a, b) => a + b, 0), "games started"], [Object.values(c.shares || {}).reduce((a, b) => a + b, 0), "shares"],
+     [Object.values(c.fromLinks || {}).reduce((a, b) => a + b, 0), "visits from a shared link"], [c.debates, "debates open"], [c.debatePeople, "people per debate"], [c.accounts, "signed-in players"]]
+      .forEach(([n, words]) => { const t = el("div", undefined, "tile"); t.append(el("b", String(n)), el("span", words)); tiles.append(t); });
+    const days = el("div"); days.append(el("h2", "By day"));
+    const t = el("table"), head = el("tr"), w = el("div", undefined, "wrap");
+    ["Day", "Devices", "Games", "Shares", "From links"].forEach((x) => head.append(el("th", x)));
+    t.append(head);
+    (c.byDay || []).forEach((d) => { const tr = el("tr"); [d.day, d.devices, d.plays, d.shares, d.linkOpens].forEach((x) => tr.append(el("td", String(x)))); t.append(tr); });
+    w.append(t); days.append(w);
+    out.replaceChildren(tiles, table("Games started, by kind", c.plays), table("Shares, by what was sent", c.shares), table("Visits from shared links, by kind", c.fromLinks), days);
+  }
+  document.getElementById("f").addEventListener("submit", (e) => { e.preventDefault(); show(); });
+  if (keyIn.value) show();
+})();
+</script>
+</body>
+</html>

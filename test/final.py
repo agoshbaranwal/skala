@@ -1,0 +1,827 @@
+#!/usr/bin/env python3
+"""The final build's checks (8 Nov 2026, his 12 decisions): the name Triviw and its mark,
+five tabs, How to play, Rush, This or that, Friends (Settle it, Know me), links that open
+on something, signing in and saved progress, anonymous counts, the counts page, and the
+database's own rules. Real input in headless Chrome over DevTools (no tab anywhere).
+
+It runs its own stand-in for Supabase (tools/dev-cloud/server.py) on a database of its
+own (triviw_test, made fresh), so it never touches anyone's debates or counts.
+
+    python3 test/final.py                  all of it
+    python3 test/final.py settle account   some parts
+    python3 test/final.py faults           plants each fault the checks guard against
+                                           and proves the checks catch it
+The sums for Settle it are worked out here independently (ref), not by the page."""
+import atexit, json, os, re, socket, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(REPO, "tools"))
+from cdp import Chrome  # noqa: E402
+
+OUT = os.path.join(HERE, "out")
+os.makedirs(OUT, exist_ok=True)
+DB = "triviw_test"
+COUNTS_KEY = "test-counts-key-8nov"
+
+def free_port():
+    s = socket.socket(); s.bind(("127.0.0.1", 0)); p = s.getsockname()[1]; s.close(); return p
+
+GAME, CLOUD = free_port(), free_port()
+BASE = "http://127.0.0.1:%d/" % GAME
+API = "http://127.0.0.1:%d" % CLOUD
+SERVER = None
+
+def start_server():
+    global SERVER
+    env = dict(os.environ, DEV_DB=DB, DEV_GAME_PORT=str(GAME), DEV_CLOUD_PORT=str(CLOUD), DEV_BIND="127.0.0.1", DEV_COUNTS_KEY=COUNTS_KEY, DEV_JWT_SECRET="test-secret")
+    SERVER = subprocess.Popen([sys.executable, os.path.join(REPO, "tools", "dev-cloud", "server.py"), "--fresh"], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(100):
+        try:
+            urllib.request.urlopen(BASE + "config.js", timeout=1).read(); return
+        except Exception:
+            time.sleep(0.1)
+    sys.exit("the stand-in didn't start")
+
+def stop_server():
+    if SERVER: SERVER.kill(); SERVER.wait()
+atexit.register(stop_server)
+
+DECKS = {}
+for d in json.load(open(os.path.join(REPO, "decks", "index.json")))["decks"]:
+    deck = json.load(open(os.path.join(REPO, "decks", d["file"])))
+    DECKS[deck["id"]] = deck
+CARD = {c["id"]: (deck["id"], c) for deck in DECKS.values() for c in deck["cards"]}
+
+FAIL, PASS = [], []
+def check(ok, what):
+    (PASS if ok else FAIL).append(what)
+    if not ok: print("  FAIL:", what)
+    return ok
+
+def jsround(x):
+    import math
+    return math.floor(x + 0.5)
+
+def ref(items, orders, me=None):
+    """The Settle it sums, worked out here. orders: lists of item names, top first."""
+    n = len(items)
+    pos = [{name: k for k, name in enumerate(o)} for o in orders]
+    avg = {i: sum(p[i] for p in pos) / len(pos) for i in items}
+    firsts = {i: sum(1 for p in pos if p[i] == 0) for i in items}
+    group = sorted(items, key=lambda i: (avg[i], -firsts[i], items.index(i)))
+    gpos = {i: k for k, i in enumerate(group)}
+    alike = lambda p, q: jsround(100 * (1 - sum(abs(p[i] - q[i]) for i in items) / (n * n // 2)))
+    out = {"group": group, "odd": None, "twin": None, "all": None, "split": None}
+    if len(orders) >= 3:
+        sc = [alike(p, gpos) for p in pos]
+        low = min(sc)
+        if low < 100 and sc.count(low) == 1:
+            r = sc.index(low)
+            far = sorted(group, key=lambda i: (-abs(pos[r][i] - gpos[i]), gpos[i]))[0]
+            out["odd"] = (r, far, pos[r][far], gpos[far])
+    if me is not None:
+        best = max((alike(pos[me], p), -r, r) for r, p in enumerate(pos) if r != me)
+        out["twin"] = (best[2], best[0])
+    rest = [p for r, p in enumerate(pos) if not out["odd"] or r != out["odd"][0]]
+    if len(rest) >= 2:
+        tops = [i for i in items if all(p[i] == 0 for p in rest)]
+        if tops: out["all"] = (tops[0], out["odd"][0] if out["odd"] and pos[out["odd"][0]][tops[0]] != 0 else None)
+        spread = {i: max(p[i] for p in rest) - min(p[i] for p in rest) for i in items}
+        s = sorted(group, key=lambda i: (-spread[i], gpos[i]))[0]
+        if spread[s] >= 2: out["split"] = (s, min(p[s] for p in rest), max(p[s] for p in rest))
+    return out
+
+# ---- the server, called directly ------------------------------------------------------
+
+def api(path, body=None, token=None, method="POST"):
+    req = urllib.request.Request(API + path, data=json.dumps(body or {}).encode() if method == "POST" else None, method=method,
+                                 headers={"apikey": "dev-anon-key", "Authorization": "Bearer " + (token or "dev-anon-key"), "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req) as r:
+            t = r.read().decode(); return r.status, (json.loads(t) if t else None)
+    except urllib.error.HTTPError as e:
+        t = e.read().decode()
+        try: return e.code, json.loads(t)
+        except ValueError: return e.code, t
+
+def rpc(fn, args, token=None): return api("/rest/v1/rpc/" + fn, args, token)
+
+def sql(q):
+    r = subprocess.run(["psql", "-X", "-At", "-v", "ON_ERROR_STOP=1", "-d", DB, "-c", q], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else "ERROR: " + r.stderr.strip()
+
+def mailbox(): return json.loads(urllib.request.urlopen(API + "/dev/mailbox.json").read())
+
+# ---- the page ---------------------------------------------------------------------------
+
+def ru_state(c): return c.eval("const r = document.querySelector('.ru'); return r ? r.dataset.state : null")
+
+def wait_state(c, want, timeout=8):
+    wants = [want] if isinstance(want, str) else want
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        if ru_state(c) in wants: return True
+        time.sleep(0.06)
+    return False
+
+def fresh(c, url=BASE, dev=None, keep=None, extra=None):
+    """A phone of its own: nothing remembered but what's given here."""
+    c.goto("about:blank", settle=0.05)
+    c.goto(BASE + "config.js", settle=0.05)
+    c.eval("localStorage.clear(); localStorage.setItem('rankup:rankup:hintsSeen', 'true'); return 1")
+    if dev: c.eval("localStorage.setItem('rankup:rankup:dev', %s); return 1" % json.dumps(json.dumps(dev)))
+    for k, v in (extra or {}).items():
+        c.eval("localStorage.setItem(%s, %s); return 1" % (json.dumps("rankup:rankup:" + k), json.dumps(json.dumps(v))))
+    c.goto(url, settle=0.1)
+    t0 = time.time()
+    while time.time() - t0 < 8 and not c.eval("const r = document.querySelector('.ru'); return !!r && r.dataset.state !== 'loading'"):
+        time.sleep(0.06)
+    time.sleep(0.2)
+
+def mouse(c, kind, x, y, buttons=1):
+    c.send("Input.dispatchMouseEvent", type=kind, x=x, y=y, button="left", buttons=buttons, clickCount=1, pointerType="mouse")
+
+def tap(c, selector, wait=0.15, what=None):
+    """A real click at the control's place on screen, only if the control is what's there."""
+    c.eval("const e = document.querySelector(%s); if (e) e.scrollIntoView({block: 'center'}); return 1" % json.dumps(selector)); time.sleep(0.1)
+    at = c.eval("""const e = document.querySelector(%s); if (!e) return null; const r = e.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2, hit = document.elementFromPoint(x, y);
+      return [x, y, !!hit && !!hit.closest(%s)]""" % (json.dumps(selector), json.dumps(selector)))
+    if not at:
+        check(False, (what or selector) + ": not on the page"); return False
+    check(at[2], (what or selector) + " is what's at its place on screen")
+    mouse(c, "mouseMoved", at[0], at[1], 0); mouse(c, "mousePressed", at[0], at[1]); mouse(c, "mouseReleased", at[0], at[1], 0)
+    time.sleep(wait)
+    return True
+
+def type_in(c, selector, text):
+    c.eval("const e = document.querySelector(%s); e.focus(); e.value = ''; e.dispatchEvent(new Event('input', {bubbles: true})); return 1" % json.dumps(selector))
+    c.send("Input.insertText", text=text); time.sleep(0.1)
+
+def text_of(c, selector="body"): return c.eval("const e = document.querySelector(%s); return e ? e.innerText : ''" % json.dumps(selector))
+
+# What the share and copy buttons would send: caught here instead of the clipboard.
+CATCH = """window.__sent = []; try { Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { window.__sent.push(t); return Promise.resolve(); } }, configurable: true }); } catch (e) {}
+           navigator.share = undefined; return 1"""
+def catch(c): c.eval(CATCH)
+def sent(c, timeout=3):
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        got = c.eval("return (window.__sent || []).slice(-1)[0] || null")
+        if got: return got
+        time.sleep(0.1)
+    return None
+
+def store(c, k): return c.eval("const v = localStorage.getItem(%s); return v === null ? null : JSON.parse(v)" % json.dumps("rankup:rankup:" + k))
+def put(c, k, v): c.eval("localStorage.setItem(%s, %s); return 1" % (json.dumps("rankup:rankup:" + k), json.dumps(json.dumps(v))))
+def shot(c, name): c.shot(os.path.join(OUT, name + ".png"))
+
+def phone():
+    c = Chrome(390, 844, mobile=True)
+    c.resize(390, 844, mobile=True, dpr=2)
+    c.send("Emulation.setTouchEmulationEnabled", enabled=True, maxTouchPoints=5)
+    return c
+
+def to_catalog(c):
+    c.eval("document.querySelector('.ru-tab[data-tab=cats]').click(); return 1"); wait_state(c, "catalog")
+
+def open_how(c, deck=None):
+    if deck:
+        to_catalog(c)
+        tap(c, ".ru-cat[data-deck=%s]" % deck, what="the %s card" % deck)
+    else:
+        c.eval("document.querySelector('.ru-tab[data-tab=play]').click(); return 1"); wait_state(c, "home")
+        tap(c, "[data-act=quick]", what="Quick play")
+    time.sleep(0.25)
+    return c.eval("return !!document.querySelector('.ru-howcard')")
+
+# ---- the parts --------------------------------------------------------------------------
+
+def names():
+    """The new name, Triviw, everywhere a player looks; the new mark (his pick C)."""
+    from PIL import Image
+    with phone() as c:
+        fresh(c)
+        check(c.eval("return document.title").startswith("Triviw"), "the page's title says Triviw")
+        check(text_of(c, ".ru-brand").strip() == "Triviw", "the header says Triviw")
+        fills = c.eval("return [...document.querySelectorAll('.ru-brand-mark rect')].map(r => r.getAttribute('fill'))")
+        check(fills == ["#5A3FE0", "#FFFFFF", "#FFD23F"], "the mark is a white tile over a yellow tile on violet %s" % fills)
+        check("triviw.vercel.app/og.png" in c.eval("return document.querySelector('meta[property=\"og:image\"]').content"), "the link preview points at the new address")
+        man = json.loads(urllib.request.urlopen(BASE + "manifest.webmanifest").read())
+        check(man["name"] == "Triviw" and man["short_name"] == "Triviw", "the app's installed name is Triviw")
+        im = Image.open(os.path.join(REPO, "icons", "icon-192.png")).convert("RGB")
+        check(im.getpixel((4, 4)) == (90, 63, 224) and min(im.getpixel((96, 50))) > 240 and im.getpixel((96, 140))[2] < 120,
+              "the app icon is the new mark: violet, a white bar, a yellow stem")
+        # Every page a player can reach, read for the old name.
+        seen = []
+        def read(where):
+            seen.append((where, text_of(c)))
+        read("home")
+        for tab in ("cats", "friends", "learned", "you"):
+            c.eval("document.querySelector('.ru-tab[data-tab=%s]').click(); return 1" % tab); time.sleep(0.25); read(tab)
+        open_how(c, "height"); read("how to play")
+        c.eval("document.querySelector('[data-how=rush]').click(); return 1"); time.sleep(0.3); read("rush")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.2)
+        open_how(c, "height"); c.eval("document.querySelector('[data-how=tot]').click(); return 1"); time.sleep(0.3); read("this or that")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.2)
+        c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); time.sleep(0.2)
+        c.eval("document.querySelector('[data-act=settle]').click(); return 1"); time.sleep(0.2); read("settle it")
+        c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); time.sleep(0.2)
+        c.eval("document.querySelector('[data-act=knowme]').click(); return 1"); time.sleep(0.2); read("know me")
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); time.sleep(0.2)
+        c.eval("document.querySelector('[data-act=settings]').click(); return 1"); time.sleep(0.2); read("settings")
+        check("Triviw 1.0.0" in text_of(c), "Settings shows the version: Triviw 1.0.0")
+        c.eval("document.querySelector('[data-act=about]').click(); return 1"); time.sleep(0.2); read("about")
+        check("counts plays and shares without any names" in text_of(c), "About says what is counted")
+        old = [w for w, t in seen if "RankUp" in t]
+        check(not old, "no page a player can reach says RankUp %s" % old)
+
+def tabs():
+    """Five tabs share a phone's width, even a small one; on a computer they float in one bar."""
+    for w, hgt in ((390, 844), (320, 640), (1280, 800)):
+        with Chrome(max(w, 500), hgt, mobile=w < 600) as c:
+            c.resize(w, hgt, mobile=w < 600, dpr=1)
+            fresh(c)
+            got = c.eval("""return [...document.querySelectorAll('.ru-tab')].map(t => { const r = t.getBoundingClientRect(), s = t.querySelector('span');
+              return [t.dataset.tab, r.left, r.right, s.scrollWidth <= s.clientWidth + 1, r.height]; })""")
+            check([g[0] for g in got] == ["play", "cats", "friends", "learned", "you"], "%dpx: five tabs in order %s" % (w, [g[0] for g in got]))
+            check(all(g[1] >= 0 and g[2] <= w + 0.5 for g in got), "%dpx: every tab is on screen" % w)
+            check(all(g[3] for g in got), "%dpx: no tab's name is cut off" % w)
+            check(all(g[4] >= 44 for g in got), "%dpx: every tab is at least 44px tall to tap" % w)
+            check(c.eval("return document.documentElement.scrollWidth") <= w, "%dpx: nothing scrolls sideways" % w)
+            if w == 390: shot(c, "final-home")
+
+def how():
+    """Quick play and every category ask how to play: Classic, Rush or This or that."""
+    with phone() as c:
+        fresh(c)
+        check(open_how(c), "Quick play opens How to play")
+        opts = c.eval("return [...document.querySelectorAll('.ru-how b')].map(b => b.textContent)")
+        check(opts == ["Classic", "Rush", "This or that"], "three ways to play %s" % opts)
+        check("Any category" in text_of(c, ".ru-howcard"), "Quick play's sheet says any category")
+        shot(c, "final-how")
+        tap(c, "[data-act=how-close]", what="Cancel")
+        check(not c.eval("return !!document.querySelector('.ru-howcard')") and ru_state(c) == "home", "Cancel closes it and stays home")
+        check(open_how(c, "speed"), "a category opens How to play")
+        check(text_of(c, "#ru-how-title") == DECKS["speed"]["name"], "the sheet is titled with the category's name")
+        tap(c, "[data-how=classic]", what="Classic"); wait_state(c, "ready")
+        check(ru_state(c) == "ready" and text_of(c, ".ru-title") == DECKS["speed"]["name"], "Classic starts that category on the road")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "catalog")
+        check(ru_state(c) == "catalog", "Exit goes back to Categories")
+        open_how(c, "speed"); tap(c, "[data-how=rush]", what="Rush"); wait_state(c, "rush")
+        check(ru_state(c) == "rush", "Rush starts")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "catalog")
+        check(ru_state(c) == "catalog", "Exit from Rush goes back to Categories")
+        open_how(c, "speed"); tap(c, "[data-how=tot]", what="This or that"); wait_state(c, "tot")
+        check(ru_state(c) == "tot", "This or that starts")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "catalog")
+        open_how(c, "speed")
+        check(c.eval("return document.activeElement && document.activeElement.dataset.how") == "tot", "the sheet starts on the last way you played")
+
+FREEZE = """if (!window.__frozen) { const real = performance.now.bind(performance); window.__t = real(); performance.now = () => window.__t; window.__frozen = true; } return 1"""
+
+def rush_state(c):
+    return c.eval("""const h = document.querySelector('.ru-x-hand b');
+      return { state: document.querySelector('.ru').dataset.state, hand: h ? h.textContent : null,
+        line: [...document.querySelectorAll('.ru-x-tile')].map(t => t.querySelector('.l').textContent).reverse(),
+        time: (document.querySelector('.ru-x-time') || {}).textContent, score: (document.querySelector('.ru-x-score') || {}).textContent,
+        deck: (document.querySelector('.ru-x-row h1') || {}).textContent }""")
+
+def card_by_label(deck_id, label):
+    return next(c for c in DECKS[deck_id]["cards"] if c["label"] == label)
+
+def rush_pick(c, deck_id, right):
+    st = rush_state(c)
+    hand = card_by_label(deck_id, st["hand"])["value"]
+    vals = [card_by_label(deck_id, l)["value"] for l in st["line"]]
+    j = sum(1 for v in vals if v < hand)
+    if not right:
+        j = 0 if j > 0 else len(vals)  # a place that is surely wrong
+    tap(c, ".ru-x-slot[data-gap='%d']" % j, wait=0.12, what="a + on the Rush path")
+    return st
+
+def rush():
+    """Rush: 60 seconds, the clock starts at the first tap, a wrong one costs 3 seconds, 4
+    tiles a round, the score is what's placed right, a link gives a friend the same tiles."""
+    with phone() as c:
+        fresh(c, dev="rushdev1")
+        c.eval(FREEZE)
+        open_how(c, "height"); tap(c, "[data-how=rush]", what="Rush"); wait_state(c, "rush")
+        st = rush_state(c)
+        first_hand = st["hand"]
+        check(st["time"] == "60 s" and "clock starts with your first tap" in text_of(c), "Rush waits at 60 seconds until the first tap")
+        check(st["deck"] == DECKS["height"]["name"], "a category's Rush plays that category")
+        shot(c, "final-rush")
+        rights = 0
+        rush_pick(c, "height", True); rights += 1
+        st = rush_state(c)
+        check(st["score"] == "1 right" and st["time"] == "60 s", "a right tile counts and costs no time (%s, %s)" % (st["score"], st["time"]))
+        rush_pick(c, "height", False)
+        st = rush_state(c)
+        check(st["score"] == "1 right" and st["time"] == "57 s", "a wrong tile counts nothing and costs 3 seconds (%s, %s)" % (st["score"], st["time"]))
+        vals = [card_by_label("height", l)["value"] for l in st["line"]]
+        check(vals == sorted(vals), "the path stays in true order after a wrong tile")
+        rush_pick(c, "height", True); rights += 1
+        rush_pick(c, "height", True); rights += 1
+        time.sleep(0.6)
+        st = rush_state(c)
+        check(len(st["line"]) == 1 and st["hand"], "after 4 tiles a new round starts on a fresh path")
+        for _ in range(3):
+            rush_pick(c, "height", True); rights += 1
+        c.eval("window.__t += 70000; return 1"); wait_state(c, "rush-end", 3)
+        check(ru_state(c) == "rush-end", "when the clock runs out the end screen shows")
+        check(text_of(c, ".ru-x-big") == str(rights), "the score is the tiles placed right (%s, want %d)" % (text_of(c, ".ru-x-big"), rights))
+        check(store(c, "rush:best:normal:height") == rights, "the best is kept for this category and level")
+        stats = store(c, "stats") or {}
+        check(stats.get("games") == 1 and stats.get("tiles") == rights + 1 and stats.get("right") == rights, "You's numbers count a Rush as one game and every tile %s" % stats)
+        shot(c, "final-rush-end")
+        catch(c); tap(c, "[data-act=send]", what="Send to a friend")
+        msg = sent(c) or ""
+        m = re.search(r"\?rush=(\d+)&s=(\d+)&cat=height&lvl=normal", msg)
+        check(bool(m) and m.group(2) == str(rights), "the link carries the tiles, the score, the category and the level")
+        check(("%d placed right in 60 seconds" % rights) in msg and "Triviw · Rush · " + DECKS["height"]["name"] in msg, "the words say the score")
+        # A friend's phone: the same first tile, and the score to beat.
+        if m:
+            fresh(c, url=msg[msg.index("http"):].split()[0], dev="rushdev2")
+            check(ru_state(c) == "rush", "the link opens straight into Rush")
+            st = rush_state(c)
+            check(st["hand"] == first_hand, "the friend gets the same tiles (%s / %s)" % (st["hand"], first_hand))
+            check(("A friend placed %d" % rights) in text_of(c), "the friend sees the score to beat")
+            check("rush=" not in c.eval("return location.href"), "the address is tidied after opening")
+
+def tot_cards(c):
+    return c.eval("return [...document.querySelectorAll('.ru-x-pick')].map(b => b.dataset.card)")
+
+def tot():
+    """This or that: two at a time from the category, tap the higher, one wrong ends it;
+    pairs start far apart in places; a link gives a friend the same pairs."""
+    with phone() as c:
+        fresh(c, dev="totdev01")
+        open_how(c, "founded"); tap(c, "[data-how=tot]", what="This or that"); wait_state(c, "tot")
+        shot(c, "final-tot")
+        firsts = tot_cards(c)
+        deck = DECKS["founded"]
+        check(len(firsts) == 2 and all(CARD[i][0] == "founded" for i in firsts), "both come from the category")
+        pool = sorted([x for x in deck["cards"] if x.get("known", 1) <= 2], key=lambda x: x["value"])
+        if len(pool) < 8: pool = sorted(deck["cards"], key=lambda x: x["value"])
+        ids = [x["id"] for x in pool]
+        d = abs(ids.index(firsts[0]) - ids.index(firsts[1])) if all(i in ids for i in firsts) else -1
+        want = max(1, round(0.25 * len(pool)))
+        check(want <= d <= 2 * want, "Medium's first pair is a quarter to a half of the category apart (%d places, want %d to %d)" % (d, want, 2 * want))
+        check(text_of(c, ".ru-x-q h1") == deck["top"] + "?", "the question is the category's top word: " + deck["top"] + "?")
+        streak = 0
+        for _ in range(3):
+            a, b = tot_cards(c)
+            hi = a if CARD[a][1]["value"] > CARD[b][1]["value"] else b
+            tap(c, ".ru-x-pick[data-card='%s']" % hi, wait=0.9, what="the higher one")
+            streak += 1
+            check(text_of(c, ".ru-x-streak") == "%d in a row" % streak, "the higher one is right: %d in a row" % streak)
+        a, b = tot_cards(c)
+        lo = a if CARD[a][1]["value"] < CARD[b][1]["value"] else b
+        tap(c, ".ru-x-pick[data-card='%s']" % lo, wait=0.2, what="the lower one")
+        check(c.eval("return !!document.querySelector('.ru-x-pick.lose') && !!document.querySelector('.ru-x-pick.win')"), "a wrong tap shows which was higher")
+        wait_state(c, "tot-end", 3)
+        check(ru_state(c) == "tot-end" and text_of(c, ".ru-x-big") == str(streak), "one wrong ends it, the score is the streak")
+        check(store(c, "tot:best:normal:founded") == streak, "the best is kept")
+        catch(c); tap(c, "[data-act=send]", what="Send to a friend")
+        msg = sent(c) or ""
+        m = re.search(r"\?tot=(\d+)&s=(\d+)&cat=founded&lvl=normal", msg)
+        check(bool(m) and m.group(2) == str(streak), "the link carries the pairs and the score")
+        if m:
+            fresh(c, url=msg[msg.index("http"):].split()[0], dev="totdev02")
+            check(ru_state(c) == "tot" and sorted(tot_cards(c)) == sorted(firsts), "the friend gets the same first pair")
+            check(("A friend got %d in a row" % streak) in text_of(c), "the friend sees the score to beat")
+
+def rank_by_taps(c, order, auto_last=True):
+    """Taps items in this order (item numbers); the last one fills itself in where it does."""
+    for i in (order[:-1] if auto_last else order):
+        tap(c, ".ru-item[data-item='%d']" % i, wait=0.05, what="item %d" % i)
+
+def settle():
+    """Settle it inside the game, on the server: write your own, rank first, a friend's
+    link, orders hidden until you've ranked, name clashes, the result's sums, pass the
+    phone, the 30-day limit, Your debates."""
+    items = ["Dosa place", "Pizza", "Thai", "Momos"]
+    with phone() as c:
+        fresh(c, dev="settlea1")
+        c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
+        shot(c, "final-friends")
+        tap(c, "[data-act=settle]", what="Settle it"); wait_state(c, "settle")
+        check(c.eval("return document.querySelectorAll('.ru-deb').length") == 12, "12 ready debates")
+        tap(c, "[data-act=write]", what="Write your own"); wait_state(c, "settle-write")
+        type_in(c, ".ru-settle-write .ru-in", "Where shall we eat tonight?")
+        type_in(c, ".ru-settle-write .ru-addrow .ru-in", ", ".join(items) + ",")
+        chips = c.eval("return [...document.querySelectorAll('.ru-chip-dark')].map(x => x.firstChild.textContent)")
+        check(chips == items, "a pasted list becomes one chip each %s" % chips)
+        tap(c, "[data-act=next]", what="Next"); wait_state(c, "settle-first")
+        rank_by_taps(c, [2, 0, 3, 1])
+        check(c.eval("return [...document.querySelectorAll('.ru-item')].every(x => x.dataset.rank)"), "the last item fills itself in")
+        type_in(c, ".ru-settle-first .ru-in", "Asha")
+        tap(c, "[data-act=done]", what="Done"); wait_state(c, "settle-result")
+        check("Only you so far" in text_of(c), "with only you, it waits for the group")
+        code = (store(c, "debates") or [None])[-1]
+        check(bool(code) and re.fullmatch(r"[a-z0-9]{5}", code or ""), "the debate has a short code")
+        st, d = rpc("get_debate", {"code": code, "dev": "someone"})
+        check(st == 200 and d["count"] == 1 and "ranks" not in d and d["n"] == "Asha", "a phone that hasn't ranked gets no orders at all")
+        catch(c); tap(c, "[data-act=send]", what="Send to the group")
+        msg = sent(c) or ""
+        check("?debate=" + code in msg and "Your turn" in msg and not any(x in msg for x in items), "the invitation gives the link and no order")
+        # A friend's phone, from the link.
+        orders = {"Asha": [items[2], items[0], items[3], items[1]]}
+        link = BASE + "?debate=" + code
+        fresh(c, url=link, dev="settleb2")
+        wait_state(c, "settle-rank")
+        check(ru_state(c) == "settle-rank" and "Asha started this debate" in text_of(c), "the link opens on ranking it, with who started it")
+        check("Everyone's order" not in text_of(c) and "Asha:" not in text_of(c), "nobody's order shows before you rank")
+        rank_by_taps(c, [1, 2, 0, 3])
+        b_order = [items[i] for i in [1, 2, 0, 3]]
+        type_in(c, ".ru-settle-rank .ru-in", "asha")
+        tap(c, "[data-act=done]", what="Done")
+        time.sleep(0.4)
+        check("Someone called asha has ranked already" in text_of(c, ".ru-err"), "a name already taken is refused, whatever its capitals")
+        type_in(c, ".ru-settle-rank .ru-in", "Ravi")
+        tap(c, "[data-act=done]", what="Done"); wait_state(c, "settle-result")
+        orders["Ravi"] = b_order
+        check("2 people ranked" in text_of(c), "after ranking, the result: 2 people")
+        check("you and asha" in text_of(c, ".ru-calls").lower(), "with two, it says how alike you are")
+        # Two more through the server; the page updates by itself.
+        rpc("rank_debate", {"code": code, "dev": "settlec3", "name": "Meena", "ord": [2, 0, 3, 1], "at_table": False}); orders["Meena"] = [items[i] for i in [2, 0, 3, 1]]
+        rpc("rank_debate", {"code": code, "dev": "settled4", "name": "Kabir", "ord": [3, 1, 0, 2], "at_table": False}); orders["Kabir"] = [items[i] for i in [3, 1, 0, 2]]
+        t0 = time.time()
+        while time.time() - t0 < 9 and "4 people ranked" not in text_of(c): time.sleep(0.3)
+        check("4 people ranked" in text_of(c), "new rankings arrive while you look")
+        st, d = rpc("get_debate", {"code": code, "dev": "settleb2"})
+        names = [r["name"] for r in d["ranks"]]
+        want = ref(items, [orders[n] for n in names], me=names.index("Ravi"))
+        group = c.eval("return [...document.querySelectorAll('.ru-gr .nm')].map(x => x.textContent)")
+        check(group == want["group"], "the group's order is by average place %s / %s" % (group, want["group"]))
+        calls = c.eval("return Object.fromEntries([...document.querySelectorAll('.ru-call')].map(x => [x.dataset.call, x.innerText]))")
+        if want["odd"]:
+            who = names[want["odd"][0]]
+            check("odd" in calls and (("You" if who == "Ravi" else who) in calls["odd"]), "the odd one out is %s %s" % (who, calls.get("odd")))
+        else:
+            check("odd" not in calls, "no odd one out when nobody is alone at the bottom")
+        tw = names[want["twin"][0]]
+        check("twin" in calls and tw in calls["twin"] and ("%d%%" % want["twin"][1]) in calls["twin"], "your twin is %s at %d%% %s" % (tw, want["twin"][1], calls.get("twin")))
+        if want["all"]:
+            check("all" in calls and want["all"][0] in calls["all"], "what everyone put first")
+        elif want["split"]:
+            check("split" in calls and want["split"][0] in calls["split"], "what split the group")
+        shot(c, "final-settle-result")
+        catch(c); tap(c, "[data-act=send]", what="Send to the group")
+        news = sent(c) or ""
+        check("4 of us have ranked" in news and "1 " + want["group"][0] not in news, "the news says how many ranked, not the order")
+        catch(c); tap(c, "[data-act=final]", what="Share the final order")
+        final = sent(c) or ""
+        check(all(("%d %s" % (k + 1, it)) in final for k, it in enumerate(want["group"])), "the final order gives the whole order")
+        # Pass the phone.
+        tap(c, "[data-act=table]", what="Pass the phone"); wait_state(c, "settle-table")
+        type_in(c, ".ru-settle-table .ru-in", "Meena")
+        tap(c, "[data-act=start-turn]", what="Start")
+        check("Meena has ranked already" in text_of(c, ".ru-err"), "at the table, a name that has ranked is refused")
+        type_in(c, ".ru-settle-table .ru-in", "Kiran")
+        tap(c, "[data-act=start-turn]", what="Start"); wait_state(c, "settle-turn")
+        rank_by_taps(c, [0, 1, 2, 3])
+        tap(c, "[data-act=done]", what="Done"); wait_state(c, "settle-thanks")
+        check("Thanks, Kiran" in text_of(c), "a turn ends with thanks")
+        tap(c, "[data-act=table-done]", what="Everyone's done"); wait_state(c, "settle-result")
+        check("5 people ranked" in text_of(c), "the person at the table counts")
+        # Your debates, on the phone that started it.
+        fresh(c, dev="settlea1", extra={"debates": [code]})
+        c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
+        time.sleep(0.8)
+        check("Where shall we eat tonight?" in text_of(c, ".ru-mine") and "5 people ranked" in text_of(c, ".ru-mine"), "Your debates lists it with how many ranked")
+        # A code that isn't there, and one past 30 days.
+        fresh(c, url=BASE + "?debate=zzzzz", dev="settlee5")
+        t0 = time.time()
+        while time.time() - t0 < 5 and "isn't here" not in text_of(c): time.sleep(0.2)
+        check("This debate isn't here" in text_of(c), "an unknown debate says so")
+        sql("update debates set created_at = now() - interval '31 days' where code = '%s'" % code)
+        fresh(c, url=link, dev="settlef6")
+        t0 = time.time()
+        while time.time() - t0 < 5 and "isn't here" not in text_of(c): time.sleep(0.2)
+        check("debates last 30 days" in text_of(c), "a debate past 30 days has closed")
+        rpc("create_debate", {"q": "Tidy", "items": ["a", "b", "c"], "dev": "x", "name": "X", "ord": [0, 1, 2]})
+        check(sql("select count(*) from debates where code = '%s'" % code) == "0" and sql("select count(*) from debate_ranks where code = '%s'" % code) == "0",
+              "it is deleted, names and all, when the next debate starts")
+
+def knowme():
+    """Know me: your order travels in the link; a friend guesses it and sees the score."""
+    with phone() as c:
+        fresh(c, dev="knowme01")
+        c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
+        tap(c, "[data-act=knowme]", what="Know me"); wait_state(c, "knowme")
+        type_in(c, ".ru-knowme .ru-in", "Asha")
+        rank_by_taps(c, [2, 0, 4, 1, 3], auto_last=False)
+        wait_state(c, "knowme-ready")
+        check(ru_state(c) == "knowme-ready", "five taps make your order")
+        catch(c); tap(c, "[data-act=send]", what="Send to friends")
+        msg = sent(c) or ""
+        m = re.search(r"\?k=food&o=20413&n=Asha", msg)
+        check(bool(m) and "How well do you know me?" in msg, "the link carries your order and name")
+        fresh(c, url=BASE + "?k=food&o=20413&n=Asha", dev="knowme02")
+        check(ru_state(c) == "knowme-guess" and "How well do you know Asha?" in text_of(c), "the link opens on guessing Asha's order")
+        rank_by_taps(c, [2, 0, 1, 4, 3], auto_last=False)
+        wait_state(c, "knowme-reveal")
+        check(text_of(c, ".ru-x-big") == "3 of 5", "the score counts the places guessed right (%s)" % text_of(c, ".ru-x-big"))
+        rows = c.eval("return [...document.querySelectorAll('.ru-knowme-reveal .ru-item')].map(x => x.classList.contains('ok'))")
+        check(rows == [True, True, False, False, True], "each place says right or not %s" % rows)
+        fresh(c, url=BASE + "?k=food&o=00000", dev="knowme03")
+        check(ru_state(c) == "knowme", "a broken link opens Know me to make your own")
+
+def links():
+    """A link to today's puzzle opens straight into it; a finished one stays home; sharing
+    today's result gives that link."""
+    with phone() as c:
+        fresh(c)
+        today = text_of(c, ".ru-daily h2")
+        fresh(c, url=BASE + "?p=today")
+        wait_state(c, "ready")
+        check(ru_state(c) == "ready" and text_of(c, ".ru-title") == today, "?p=today opens today's puzzle (%s)" % today)
+        check("p=today" not in c.eval("return location.href"), "and tidies the address")
+        day = c.eval("return RankUpEngine.utcDay()")
+        deck_id = next(d["id"] for d in DECKS.values() if d["name"] == today)
+        res = {"score": 6, "length": 8, "marks": [True] * 6 + [False] * 2, "deck": deck_id}
+        fresh(c, url=BASE + "?p=today", extra={"daily:" + day: res})
+        check(ru_state(c) == "home", "a puzzle already played today opens on home")
+        catch(c); tap(c, "[data-act=daily-share]", what="Share today's result")
+        msg = sent(c) or ""
+        check("?p=today" in msg and "Triviw No." in msg, "sharing today's result gives the link straight into it")
+
+def finish_daily(c):
+    """Plays today's puzzle by tapping spaces until it ends."""
+    for _ in range(40):
+        if ru_state(c) == "over": return True
+        c.eval("const g = document.querySelector('.ru-gap'); if (g) g.click(); return 1"); time.sleep(0.9)
+    return ru_state(c) == "over"
+
+def sign_in_by_email(c, email):
+    c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
+    type_in(c, ".ru-account input[type=email]", email)
+    before = len(mailbox())
+    tap(c, "[data-act=email-send]", wait=0.6, what="Email me a link")
+    box = mailbox()
+    ok = len(box) == before + 1 and box[0]["to"] == email
+    check(ok and "Check your email" in text_of(c, ".ru-account"), "Email me a link sends one link and says so")
+    if not ok: return False
+    c.goto(box[0]["link"], settle=0.3)
+    wait_state(c, "you")
+    time.sleep(0.6)
+    return True
+
+def account():
+    """Signing in is optional; progress follows you; two devices merge safely; the token
+    renews; Google; sign out; delete my account; the nudge after the first daily."""
+    email = "agosh.test@example.com"
+    a = {"stats": {"games": 5, "tiles": 40, "right": 30, "since": "2026-11-05"}, "best:normal:height": 7, "got": {"c1": 1}}
+    b = {"stats": {"games": 2, "tiles": 10, "right": 5, "since": "2026-11-07"}, "best:normal:height": 3, "best:normal:speed": 6, "got": {"c2": 1}}
+    with phone() as c:
+        fresh(c, extra=a)
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
+        check("Save your progress" in text_of(c, ".ru-account") and "Optional" in text_of(c, ".ru-account"), "You offers to save your progress, and says it's optional")
+        shot(c, "final-you")
+        sign_in_by_email(c, email)
+        check("Signed in as " + email in text_of(c, ".ru-account"), "the link signs you in and shows who")
+        check("access_token" not in c.eval("return location.href"), "the sign-in leaves no token in the address")
+        time.sleep(1.0)
+        row = sql("select data from progress p join auth.users u on u.id = p.user_id where u.email = '%s'" % email)
+        data = json.loads(row) if row and not row.startswith("ERROR") else {}
+        check(data.get("stats", {}).get("games") == 5 and data.get("best:normal:height") == 7, "your progress is saved on the server")
+        check("session" not in data and "dev" not in data and "theme" not in data, "the sign-in itself and the device's own choices stay on the device")
+        # A second device with its own progress.
+        fresh(c, extra=b)
+        sign_in_by_email(c, email)
+        time.sleep(1.2)
+        st = store(c, "stats") or {}
+        check(st.get("games") == 5 and st.get("tiles") == 40 and st.get("since") == "2026-11-05", "the second device keeps the higher numbers and the earlier start %s" % st)
+        check(store(c, "best:normal:height") == 7 and store(c, "best:normal:speed") == 6, "bests from both devices are kept")
+        check(set((store(c, "got") or {}).keys()) == {"c1", "c2"}, "notebooks join")
+        data = json.loads(sql("select data from progress p join auth.users u on u.id = p.user_id where u.email = '%s'" % email))
+        check(data.get("best:normal:speed") == 6 and data["stats"]["games"] == 5, "the server now has both devices' progress")
+        same = c.eval("""const m = Triviw.merge, x = {stats: {games: 3, since: '2026-11-02'}, a: [1, 2], dailyDays: {n: 2, last: '2026-11-07', best: 4}}, y = {stats: {games: 5, since: '2026-11-04'}, a: [1], dailyDays: {n: 1, last: '2026-11-08', best: 2}};
+          const once = m(x, y), twice = m(once, y);
+          return [JSON.stringify(once) === JSON.stringify(twice), JSON.stringify(m(x, x)) === JSON.stringify(x), once.stats.games, once.dailyDays.last, once.dailyDays.best, once.stats.since]""")
+        check(same[:2] == [True, True], "merging twice gives the same as once (nothing is counted twice)")
+        check(same[2:] == [5, "2026-11-08", 4, "2026-11-02"], "merge keeps the higher number, the later day, the best streak, the earlier start %s" % same[2:])
+        # The sign-in token runs out and renews by itself.
+        s = store(c, "session"); s["exp"] = int(time.time()) - 10; put(c, "session", s)
+        old = s["access"]
+        c.goto(BASE, settle=1.2)
+        s2 = store(c, "session") or {}
+        check(s2.get("access") and s2["access"] != old and s2.get("email") == email, "a run-out sign-in renews by itself")
+        # Sign out.
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
+        tap(c, "[data-act=signout]", wait=0.5, what="Sign out")
+        check(store(c, "session") is None and "Save your progress" in text_of(c, ".ru-account"), "Sign out signs out; progress stays on the device")
+        check((store(c, "stats") or {}).get("games") == 5, "signing out keeps this device's progress")
+        # Google (the stand-in's page takes Google's place on this Mac).
+        c.goto(API + "/dev/google?" + urllib.parse.urlencode({"email": "g.player@example.com", "redirect_to": BASE}), settle=1)
+        wait_state(c, "you")
+        check("Signed in as g.player@example.com" in text_of(c, ".ru-account"), "Continue with Google signs you in")
+        # Delete my account.
+        c.eval("document.querySelector('[data-act=settings]').click(); return 1"); wait_state(c, "settings")
+        check(c.eval("return !!document.querySelector('[data-act=delete-account]')"), "Settings has Delete my account when signed in")
+        tap(c, "[data-act=delete-account]", what="Delete my account")
+        tap(c, "[data-act=delete-yes]", wait=0.8, what="Delete my account, confirmed")
+        check(sql("select count(*) from auth.users where email = 'g.player@example.com'") == "0", "the account is deleted from the server")
+        check(store(c, "session") is None and not c.eval("return !!document.querySelector('[data-act=delete-account]')"), "and this device is signed out")
+        # The nudge after the first daily, once.
+        fresh(c, url=BASE + "?p=today")
+        wait_state(c, "ready")
+        check(finish_daily(c), "today's puzzle plays to the end")
+        check(c.eval("return !!document.querySelector('.ru-savenote')"), "after the first daily: Save your progress, once")
+        shot(c, "final-daily-nudge")
+        tap(c, "[data-act=save-progress]", wait=0.3, what="Save your progress")
+        check(c.eval("return !!document.querySelector('#ru-si-title')") and c.eval("return !!document.querySelector('[data-act=not-now]')"), "it opens sign-in with Not now")
+        check(store(c, "savePrompted") is True, "the nudge remembers it was shown")
+
+def counted():
+    return set(sql("select kind || ':' || coalesce(mode, '') || ':' || coalesce(what, '') from events").splitlines())
+
+def counts():
+    """Anonymous counts: what happened, never who; the private page needs its key."""
+    with phone() as c:
+        fresh(c, url=BASE + "?p=today", dev="counts01")
+        wait_state(c, "ready")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
+        c.eval(FREEZE)
+        open_how(c); tap(c, "[data-how=rush]", what="Rush"); wait_state(c, "rush")
+        tap(c, ".ru-x-slot", what="a + on the Rush path")
+        c.eval("window.__t += 70000; return 1"); wait_state(c, "rush-end", 3)
+        catch(c); tap(c, "[data-act=send]", what="Send to a friend"); time.sleep(0.5)
+    got = counted()
+    core = ["open::daily", "play:daily:", "play:rush:all", "end:rush:all", "share::rush"]
+    missing = [w for w in core if not any(g.startswith(w) for g in got)]
+    check(not missing, "a visit from a link, a game, its end and a share are each counted %s" % missing)
+    devs = sql("select distinct dev from events").splitlines()
+    check("counts01" in devs and all(re.fullmatch(r"[a-z0-9]{8}", d) for d in devs), "each count carries only a device's random code")
+    names = sql("select count(*) from events where concat(kind, dev, mode, what) ~* '(asha|ravi|meena|kabir|kiran|example\\.com|@)'")
+    check(names == "0", "no names or email addresses in the counts")
+    with Chrome(1280, 900) as c:
+        c.goto(BASE + "counts.html", settle=0.5)
+        type_in(c, "#key", "wrong")
+        c.eval("document.querySelector('#f button').click(); return 1"); time.sleep(0.6)
+        check("That key isn't right" in text_of(c, "#msg"), "the counts page refuses a wrong key")
+        c.goto("about:blank", settle=0.1)
+        c.goto(BASE + "counts.html#key=" + COUNTS_KEY, settle=1.2)
+        check("visits from a shared link" in text_of(c) and "#key" not in c.eval("return location.href"), "with the key, the numbers show and the key leaves the address")
+        shot(c, "final-counts")
+
+def every_count():
+    """After every part has run: every kind of play, share and visit from a link was counted."""
+    got = counted()
+    want = ["open::daily", "open::debate", "open::knowme", "open::rush", "open::tot", "play:rush:height", "play:tot:founded", "play:settle-make:own",
+            "play:settle-rank:", "play:knowme:food", "end:rush:height", "end:tot:founded", "end:knowme:food", "share::rush", "share::tot", "share::knowme", "share::settle-debate", "share::settle-final", "share::daily", "signin::", "play:daily:"]
+    missing = [w for w in want if not any(g.startswith(w) for g in got)]
+    check(not missing, "every kind of play, share and visit from a link is counted %s" % missing)
+    names = sql("select count(*) from events where concat(kind, dev, mode, what) ~* '(asha|ravi|meena|kabir|kiran|example\\.com|@)'")
+    check(names == "0", "no names or email addresses anywhere in the counts")
+
+def database():
+    """The database's own rules, called the way a stranger could call them."""
+    bad = [({"q": "Q", "items": ["a", "b"], "dev": "d", "name": "N", "ord": [0, 1]}, "2 items"),
+           ({"q": "Q", "items": list("abcdefg"), "dev": "d", "name": "N", "ord": list(range(7))}, "7 items"),
+           ({"q": "Q", "items": ["a", "A", "b"], "dev": "d", "name": "N", "ord": [0, 1, 2]}, "the same item twice"),
+           ({"q": "Q", "items": ["a", " ", "b"], "dev": "d", "name": "N", "ord": [0, 1, 2]}, "an empty item"),
+           ({"q": "Q", "items": ["a", "b", "c"], "dev": "d", "name": "N", "ord": [0, 0, 1]}, "an order with a repeat"),
+           ({"q": "Q", "items": ["a", "b", "c"], "dev": "d", "name": "N", "ord": [0, 1]}, "an order too short"),
+           ({"q": "Q", "items": ["a", "b", "c"], "dev": "d", "name": "N", "ord": [0, 1.5, 2]}, "an order that isn't whole numbers"),
+           ({"q": "Q", "items": ["a", "b", "c"], "dev": "d", "name": " ", "ord": [0, 1, 2]}, "no name"),
+           ({"q": "", "items": ["a", "b", "c"], "dev": "d", "name": "N", "ord": [0, 1, 2]}, "no question")]
+    for body, what in bad:
+        st, out = rpc("create_debate", body)
+        check(st == 400, "a debate with %s is refused (%s)" % (what, st))
+    st, d = rpc("create_debate", {"q": "x" * 100, "items": ["a" * 40, "b", "c"], "dev": "m1", "name": "Maker", "ord": [1, 0, 2]})
+    check(st == 200 and len(d["q"]) == 80 and len(d["items"][0]) == 30, "long words are cut, not refused")
+    code = d["code"]
+    st, d = rpc("rank_debate", {"code": code, "dev": "m1", "name": "Mo", "ord": [0, 1, 2], "at_table": False})
+    check(d["count"] == 1 and d["n"] == "Mo" and d["ranks"][0]["order"] == [0, 1, 2], "the same phone ranking again changes its order and name")
+    rpc("rank_debate", {"code": code, "dev": "t1", "name": "Ann", "ord": [2, 1, 0], "at_table": True})
+    rpc("rank_debate", {"code": code, "dev": "t1", "name": "Ben", "ord": [2, 0, 1], "at_table": True})
+    st, d = rpc("rank_debate", {"code": code, "dev": "t1", "name": "ann", "ord": [1, 2, 0], "at_table": True})
+    check(st == 200 and d["count"] == 3, "at the table, one order per name (the same name again changes it)")
+    st, _ = rpc("rank_debate", {"code": code, "dev": "t9", "name": "BEN", "ord": [1, 2, 0], "at_table": False})
+    check(st == 409, "a name used at the table can't be taken from another phone")
+    st, d = rpc("get_debate", {"code": code, "dev": "t1"})
+    check(sum(1 for r in d["ranks"] if r["me"]) == 0, "orders made at the table are nobody's 'me'")
+    st, _ = rpc("rank_debate", {"code": "nopee", "dev": "x", "name": "X", "ord": [0, 1, 2]})
+    check(st == 404, "ranking a debate that isn't there says so")
+    st, _ = rpc("get_progress", {})
+    check(st in (401, 403), "progress can't be read without signing in (%s)" % st)
+    st, _ = rpc("delete_my_account", {})
+    check(st in (401, 403), "no account can be deleted without signing in")
+    st, _ = rpc("counts", {"secret": "guess"})
+    check(st == 403, "the counts need their key")
+    st, ok = rpc("count_event", {"kind": "evil", "dev": "abcdefgh"})
+    check(st == 200 and ok is False and sql("select count(*) from events where kind = 'evil'") == "0", "only known kinds of count are kept")
+    for t in ("debates", "debate_ranks", "events", "progress"):
+        out = subprocess.run(["psql", "-X", "-At", "-d", DB, "-c", "set role anon; select count(*) from public.%s" % t], capture_output=True, text=True)
+        check("permission denied" in out.stderr, "the public role can't read the %s table" % t)
+    out = subprocess.run(["psql", "-X", "-At", "-d", DB, "-c", "set role anon; select private.debate_view('%s', 'x')" % code], capture_output=True, text=True)
+    check("permission denied" in out.stderr, "the public role can't call the private helpers")
+
+def gameover():
+    """At the end of a game on a computer, nothing is left under Next tile (a faded tile used to stay)."""
+    with Chrome(1280, 800) as c:
+        c.resize(1280, 800)
+        fresh(c)
+        open_how(c, "price"); tap(c, "[data-how=classic]", what="Classic"); wait_state(c, "ready")
+        for _ in range(12):
+            if ru_state(c) == "over": break
+            # A wrong place each time: below everything if the tile is higher than the lowest, else above everything.
+            j = c.eval("""const hand = document.querySelector('.ru-hand'); if (!hand) return null;
+              const tiles = [...document.querySelectorAll('.ru-tile')].sort((a, b) => (+a.dataset.index) - (+b.dataset.index));
+              return { hand: hand.dataset.id, line: tiles.map(t => t.dataset.id) }""")
+            if not j: time.sleep(0.4); continue
+            v = CARD[j["hand"]][1]["value"]; line = [CARD[i][1]["value"] for i in j["line"]]
+            space = 0 if v > line[0] else len(line)
+            c.eval("const g = document.querySelector('.ru-gap[data-space=\"%d\"]'); if (g) g.click(); return 1" % space)
+            t0 = time.time()
+            while time.time() - t0 < 4 and ru_state(c) not in ("ready", "over"): time.sleep(0.1)
+        check(ru_state(c) == "over", "three wrong tiles end the game")
+        time.sleep(0.6)
+        left = c.eval("return document.querySelectorAll('.ru-tray .ru-hand, .ru-tray-title').length")
+        check(left == 0, "at the end nothing stays under Next tile (%d left)" % left)
+        shot(c, "final-gameover-desktop")
+
+PARTS = {"names": names, "gameover": gameover, "tabs": tabs, "how": how, "rush": rush, "tot": tot, "settle": settle, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
+
+# ---- planted faults: each must make its part fail --------------------------------------
+
+JS = os.path.join(REPO, "dist", "rankup.js")
+CSS = os.path.join(REPO, "dist", "rankup.css")
+FAULTS = [
+    ("orders shown before ranking", "sql", "create or replace function private.debate_view_t(p_code text, p_dev text) returns jsonb language sql as $$ select 1::text::jsonb $$;",
+     None, "settle"),
+    ("Rush costs no time for a wrong tile", JS, "left -= RUSH_PENALTY * 1000;", "left -= 0;", "rush"),
+    ("This or that counts the lower one right", JS, "const ok = c.value > other.value;", "const ok = c.value < other.value;", "tot"),
+    ("merge adds numbers (counts twice)", JS, "if (typeof a === \"number\" && typeof b === \"number\") return Math.max(a, b);", "if (typeof a === \"number\" && typeof b === \"number\") return a + b;", "account"),
+    ("today's link ignored", JS, "if (q.get(\"p\") === \"today\") {", "if (q.get(\"p\") === \"never\") {", "links"),
+    ("tabs too wide for a phone", CSS, ".ru-tab { min-width: 0; flex: 1 1 0; padding-inline: 2px; }", ".ru-tab { min-width: 80px; }", "tabs"),
+    ("names may clash", "sql2", None, None, "settle"),
+    ("nothing counted", JS, "if (!this.cloud) return;\n    this.cloud.rpc(\"count_event\"", "return;\n    this.cloud.rpc(\"count_event\"", "counts"),
+]
+
+def run_parts(names_):
+    for n in names_:
+        print("--", n)
+        t0 = time.time()
+        for attempt in (1, 2):
+            try:
+                PARTS[n](); break
+            except Exception as e:  # a reaped browser: try once more
+                if attempt == 2: check(False, "%s ran: %s" % (n, e))
+                else: print("   retrying", n, "after", repr(e)[:120])
+        print("   %.0fs" % (time.time() - t0))
+
+def faults():
+    caught = []
+    for what, where, old, new, part in FAULTS:
+        global FAIL, PASS
+        FAIL, PASS = [], []
+        restore = None
+        stop_server(); start_server()
+        if where == "sql":
+            # The view that hides orders now always adds them.
+            sql("""create or replace function private.debate_view(p_code text, p_dev text) returns jsonb language sql stable as $$
+              select jsonb_build_object('code', d.code, 'q', d.q, 'items', d.items, 'n', d.maker, 'mine', d.maker_dev = p_dev,
+                'count', (select count(*) from public.debate_ranks r where r.code = d.code),
+                'names', (select jsonb_agg(r.name order by r.id) from public.debate_ranks r where r.code = d.code),
+                'ranked', exists (select 1 from public.debate_ranks r where r.code = d.code and r.dev = p_dev),
+                'ranks', (select jsonb_agg(jsonb_build_object('name', r.name, 'order', r.ord, 'table', r.at_table, 'me', r.dev = p_dev and not r.at_table) order by r.id) from public.debate_ranks r where r.code = d.code))
+              from public.debates d where d.code = p_code $$;""")
+        elif where == "sql2":
+            src = open(os.path.join(REPO, "supabase", "migrations", "20261108000000_triviw.sql")).read()
+            start_ = src.index("create or replace function public.rank_debate")
+            fn = src[start_:src.index("end $$;", start_) + len("end $$;")]
+            fn = fn.replace("raise exception 'taken' using errcode = '23505';", "null;")
+            out = sql(fn)
+        else:
+            text = open(where).read()
+            if old not in text:
+                check(False, "fault '%s' could not be planted" % what); caught.append((what, False)); continue
+            restore = (where, text)
+            open(where, "w").write(text.replace(old, new, 1))
+        try:
+            run_parts([part])
+        finally:
+            if restore: open(restore[0], "w").write(restore[1])
+        caught.append((what, len(FAIL) > 0))
+        print("   planted: %s -> %s" % (what, "CAUGHT (%d checks failed)" % len(FAIL) if FAIL else "NOT CAUGHT"))
+    stop_server()
+    print("\nfaults caught: %d of %d" % (sum(1 for _, c in caught if c), len(caught)))
+    return all(c for _, c in caught)
+
+if __name__ == "__main__":
+    args = [a for a in sys.argv[1:]]
+    start_server()
+    if args == ["faults"]:
+        ok = faults()
+        sys.exit(0 if ok else 1)
+    chosen = [a for a in args if a in PARTS] or list(PARTS)
+    if "every_count" in chosen and chosen != list(PARTS): chosen.remove("every_count")  # needs every part run first
+    run_parts(chosen)
+    print("\n%d passed, %d failed" % (len(PASS), len(FAIL)))
+    for f in FAIL: print("  FAIL:", f)
+    sys.exit(1 if FAIL else 0)

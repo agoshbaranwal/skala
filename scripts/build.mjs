@@ -6,10 +6,10 @@ import zlib from "node:zlib";
 import { createHash } from "node:crypto";
 
 const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(1) + " KB (" + (zlib.gzipSync(s).length / 1024).toFixed(1) + " KB gzipped)";
-const banner = "/*! RankUp — put things in order. (c) Agosh Baranwal. */\n";
+const banner = "/*! Triviw — put things in order. (c) Agosh Baranwal. */\n";
 
-const js = banner + fs.readFileSync("src/engine.js", "utf8") + "\n" + fs.readFileSync("src/ui.js", "utf8");
-const css = banner + fs.readFileSync("src/rankup.css", "utf8");
+const js = banner + ["src/engine.js", "src/ui.js", "src/more.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
+const css = banner + fs.readFileSync("src/rankup.css", "utf8") + "\n" + fs.readFileSync("src/more.css", "utf8");
 
 // Every deck in one file, so a page needs one request instead of one per deck.
 const index = JSON.parse(fs.readFileSync("decks/index.json", "utf8"));
@@ -17,7 +17,7 @@ const decks = JSON.stringify({ decks: index.decks.map((d) => JSON.parse(fs.readF
 
 // A guard: on 4 Nov 2026 a bad text replacement inflated the stylesheet to
 // 35 MB and the build shipped it. Refuse anything far past the real sizes, before writing.
-for (const [name, text, max] of [["rankup.js", js, 220 * 1024], ["rankup.css", css, 80 * 1024], ["decks.json", decks, 2 * 1024 * 1024]]) {
+for (const [name, text, max] of [["rankup.js", js, 300 * 1024], ["rankup.css", css, 110 * 1024], ["decks.json", decks, 2 * 1024 * 1024]]) {
   if (Buffer.byteLength(text) > max) { console.error("build refused: dist/" + name + " is " + (Buffer.byteLength(text) / 1024).toFixed(0) + " KB, over " + max / 1024 + " KB"); process.exit(1); }
 }
 // And the stylesheet's braces must balance: one stray "}" silently drops the
@@ -26,10 +26,19 @@ for (const [name, text, max] of [["rankup.js", js, 220 * 1024], ["rankup.css", c
   let depth = 0;
   for (const ch of css.replace(/\/\*[\s\S]*?\*\//g, "")) {
     depth += ch === "{" ? 1 : ch === "}" ? -1 : 0;
-    if (depth < 0) { console.error("build refused: a stray } in src/rankup.css"); process.exit(1); }
+    if (depth < 0) { console.error("build refused: a stray } in src/rankup.css or src/more.css"); process.exit(1); }
   }
-  if (depth) { console.error("build refused: " + depth + " unclosed { in src/rankup.css"); process.exit(1); }
+  if (depth) { console.error("build refused: " + depth + " unclosed { in src/rankup.css or src/more.css"); process.exit(1); }
 }
+// Where the game's server is (Supabase): from Vercel's settings when it builds there, else
+// from .env.local on the Mac. The key is the project's public one: in a web page it can only
+// call the functions in supabase/migrations. No server: the game plays, minus Settle it,
+// signing in and the counts.
+const envFile = (() => { try { return Object.fromEntries(fs.readFileSync(".env.local", "utf8").split("\n").map((l) => l.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/)).filter(Boolean).map((m) => [m[1], m[2].replace(/^["']|["']$/g, "")])); } catch (e) { return {}; } })();
+const cloudUrl = process.env.TRIVIW_SUPABASE_URL || envFile.TRIVIW_SUPABASE_URL || "";
+const cloudKey = process.env.TRIVIW_SUPABASE_ANON_KEY || envFile.TRIVIW_SUPABASE_ANON_KEY || "";
+const config = "window.TRIVIW_CLOUD = " + (cloudUrl && cloudKey ? JSON.stringify({ url: cloudUrl, key: cloudKey }) : "null") + ";\n";
+fs.writeFileSync("config.js", config);
 fs.mkdirSync("dist", { recursive: true });
 fs.writeFileSync("dist/rankup.js", js);
 fs.writeFileSync("dist/rankup.css", css);
@@ -46,15 +55,15 @@ fs.writeFileSync("index.html", page);
 
 // The offline copy: this version's files, saved when the game is first opened.
 const icons = ["icons/icon-192.png", "icons/icon-512.png", "icons/apple-180.png"];
-const files = ["./", assets.css, assets.js, assets.decks, "manifest.webmanifest"].concat(icons);
+const files = ["./", "config.js", assets.css, assets.js, assets.decks, "manifest.webmanifest"].concat(icons);
 const sw = fs.readFileSync("src/sw.js", "utf8")
-  .replace("__VERSION__", stamp(page + css + js + decks))
+  .replace("__VERSION__", stamp(page + css + js + decks + config))
   .replace("__FILES__", JSON.stringify(files));
 fs.writeFileSync("sw.js", sw);
 
 // site/ holds only what players get, so the scripts, tests and notes stay private.
 fs.rmSync("site", { recursive: true, force: true });
-for (const f of ["index.html", "sw.js", "manifest.webmanifest", "og.png", "dist/rankup.js", "dist/rankup.css", "dist/decks.json", "icons/maskable-512.png"].concat(icons)) {
+for (const f of ["index.html", "config.js", "counts.html", "sw.js", "manifest.webmanifest", "og.png", "dist/rankup.js", "dist/rankup.css", "dist/decks.json", "icons/maskable-512.png"].concat(icons)) {
   fs.mkdirSync("site/" + f.split("/").slice(0, -1).join("/"), { recursive: true });
   fs.copyFileSync(f, "site/" + f);
 }

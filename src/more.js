@@ -1,0 +1,1172 @@
+/* Triviw — the rest of the game (his final decisions, 8 Nov 2026). Load after ui.js.
+ *
+ *   How to play: from Quick play or any category, Classic, Rush or This or that.
+ *   Rush: 60 seconds to place as many as you can; a wrong one costs 3 seconds.
+ *   This or that: two at a time, tap the higher; one wrong and it's over.
+ *   Friends (a tab): Settle it (everyone ranks the same list) and Know me (friends
+ *     guess your order). He said both get repurposed later; for now they are as tried.
+ *   Links: today's puzzle opens straight into it; a friend's Rush, This or that,
+ *     Know me or debate opens on it.
+ *   The server (Supabase, or the Mac's stand-in tools/dev-cloud.mjs, same calls):
+ *     Settle it's debates, saved progress for players who choose to sign in (never a
+ *     wall), and anonymous counts. The game plays without it; only Settle it,
+ *     signing in and the counts need it.
+ * Text from players and decks is only ever set with textContent. */
+(function (root) {
+  "use strict";
+  const T = root.Triviw, E = root.RankUpEngine;
+  if (!T || !T._) throw new Error("Triviw: load ui.js before more.js");
+  const { App, h, icon, plural, label, pageHead, PATH, LEVEL_NAMES, LEVEL_TEXT, buzz } = T._;
+
+  const ICON = {
+    classic: "M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6",
+    rush: "M12 8v4.5l3 1.8M12 21a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM10 2h4",
+    tot: "M3 6h7v12H3zM14 6h7v12h-7z",
+    settle: "M4 6h10M4 12h16M4 18h7M17 15l3 3-3 3",
+    knowme: "M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z",
+    mail: "M3 6h18v12H3zM3 7l9 6 9-6"
+  };
+  const RUSH_TIME = 60, RUSH_PENALTY = 3, RUSH_PER = 4;
+  const KNOWN_MAX = { easy: 1, normal: 2, hard: 3 };
+
+  // ---- small helpers -------------------------------------------------------------
+
+  const ord = (k) => k + (k % 100 >= 11 && k % 100 <= 13 ? "th" : k % 10 === 1 ? "st" : k % 10 === 2 ? "nd" : k % 10 === 3 ? "rd" : "th");
+  const names = (list) => list.length < 2 ? list.join("") : list.slice(0, -1).join(", ") + " and " + list[list.length - 1];
+  const newSeed = () => 1 + Math.floor(Math.random() * 2147483646);
+  function shuffle(list, rand) { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const tickRow = (list) => list.map((x) => (x ? "✓" : "✗")).join("");
+  function squares(list) {
+    return h("div", { class: "ru-sq-row", role: "img", "aria-label": list.filter(Boolean).length + " right, " + list.filter((x) => !x).length + " wrong" },
+      list.map((ok) => h("i", { "data-ok": String(ok) })));
+  }
+  // Over plain http (the Mac's Wi-Fi address) phones allow neither the share sheet nor
+  // the clipboard; the old way of copying still works there.
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* try the old way */ }
+    const box = h("textarea", { style: "position:fixed;left:-9999px;top:0", readonly: true });
+    box.value = text; document.body.append(box); box.select(); box.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { /* no way to copy */ }
+    box.remove();
+    return ok;
+  }
+
+  // The phone's share sheet where there is one, else the words are copied.
+  App.prototype.shareText = async function (text, link, btn, kind) {
+    this.note("share", null, kind || this.mode);
+    const all = text + (link ? "\n" + link : ""), old = btn ? btn.textContent : "";
+    const show = (words) => { if (!btn) return; btn.textContent = words; setTimeout(() => { btn.textContent = old; }, 2000); };
+    try {
+      if (navigator.share && root.matchMedia && root.matchMedia("(pointer: coarse)").matches) { await navigator.share({ text: all }); return; }
+    } catch (e) { if (e && e.name === "AbortError") return; }
+    show((await copyText(all)) ? "Copied" : "Couldn't copy");
+  };
+
+  App.prototype.linkWith = function (params) {
+    const base = this.shareLink();
+    if (!base) return "";
+    const u = new URL(base);
+    for (const k in params) if (params[k] !== null && params[k] !== undefined && params[k] !== "") u.searchParams.set(k, params[k]);
+    return u.href;
+  };
+
+  // A random code made on this device: it tells one device's plays from another's, nothing more.
+  App.prototype.dev = function () {
+    let d = this.st.get("dev", "");
+    if (!/^[a-z0-9]{8}$/.test(d)) { d = Math.random().toString(36).slice(2, 10).padEnd(8, "0"); this.st.set("dev", d); }
+    return d;
+  };
+
+  // A screen of its own, like the board: no tab bar. Its timers stop when you leave it.
+  App.prototype.stopX = function () { clearInterval(this.xTimer); this.xTimer = 0; clearTimeout(this.xWait); this.xWait = 0; this.xRun = null; };
+  const baseLeave = App.prototype.leave, baseStart = App.prototype.start;
+  App.prototype.leave = function () { this.stopX(); baseLeave.call(this); };
+  App.prototype.start = function () { this.stopX(); return baseStart.apply(this, arguments); };
+  // `again`: the same screen drawn anew (its clock keeps running).
+  App.prototype.xScreen = function (state, kids, again) {
+    if (this.el.dataset.paged !== undefined) this.from = this.el.dataset.state;
+    if (again) this.clearLayers(); else this.leave();
+    this.el.dataset.state = state;
+    if (this.el.dataset.paged !== undefined) { delete this.el.dataset.paged; if (this.el.dataset.scroll === "page") root.scrollTo(0, 0); }
+    const box = h("div", { class: "ru-x ru-x-" + state }, kids);
+    this.screen.replaceChildren(box);
+    return box;
+  };
+  App.prototype.xBar = function (title, right) {
+    return h("div", { class: "ru-x-bar" },
+      h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": "Exit", title: "Exit", onclick: () => this.goBack() }, icon(T._.CROSS, 22, "currentColor", 3)),
+      h("h2", { class: "ru-x-title", text: title }), right || h("span"));
+  };
+  // Counts a tile in You's numbers, as the board does: a game counts once, at its first tile.
+  App.prototype.countTile = function (ok, first) {
+    const s = this.st.get("stats", {});
+    s.tiles = (s.tiles || 0) + 1;
+    if (ok) s.right = (s.right || 0) + 1;
+    if (first) s.games = (s.games || 0) + 1;
+    if (!s.since) s.since = E.utcDay();
+    this.st.set("stats", s);
+  };
+
+  // ---- how to play: Classic, Rush or This or that ------------------------------------
+
+  App.prototype.howToPlay = function (deck) {
+    const lvl = this.level(), was = this.st.get("how", "classic");
+    const go = (how) => {
+      close();
+      this.st.set("how", how);
+      if (how === "rush") this.rush({ deck: deck });
+      else if (how === "tot") this.tot({ deck: deck });
+      else if (deck) this.start(deck, false);
+      else this.quickPlay();
+    };
+    const opt = (how, name, sub) => h("button", { class: "ru-how", type: "button", "data-how": how, onclick: () => go(how) },
+      h("span", { class: "art", "aria-hidden": "true" }, icon(ICON[how], 26, "currentColor", 2.3)),
+      h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: sub })));
+    const card = h("section", { class: "ru-stopcard ru-howcard", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-how-title" },
+      h("span", { class: "ru-how-k", text: deck ? LEVEL_NAMES[lvl] : "Quick play · " + LEVEL_NAMES[lvl] }),
+      h("h3", { id: "ru-how-title", text: deck ? deck.name : "Any category" }),
+      h("div", { class: "ru-hows" },
+        opt("classic", "Classic", "Three hearts. Build the path as far as you can."),
+        opt("rush", "Rush", RUSH_TIME + " seconds. Place as many as you can."),
+        opt("tot", "This or that", "Two at a time. Tap the higher one.")),
+      h("p", { class: "ru-small", text: LEVEL_TEXT[lvl] }),
+      h("button", { class: "ru-btn", type: "button", "data-act": "how-close", text: "Cancel", onclick: () => close() }));
+    const close = this.overlay(card, null, false);
+    // It starts on the way you played last (a focus ring shows only for keys).
+    const b = card.querySelector('[data-how="' + was + '"]');
+    if (b) b.focus({ preventScroll: true });
+  };
+
+  // A friend's score, when the link carried one.
+  function beatLine(score, given, what) {
+    if (given === null || given === undefined) return null;
+    return score > given ? "You beat your friend's " + given + "!" : score === given ? "A tie with your friend on " + given + "." : "Your friend got " + given + ".";
+  }
+
+  // ---- Rush ---------------------------------------------------------------------------
+
+  /* 60 seconds; the clock starts at your first tap; a wrong one costs 3 seconds. Every
+   * 4 tiles a new round starts (a new category in Quick play), so the path stays short
+   * and every choice quick. A seed makes the same tiles for a friend. */
+  App.prototype.rush = function (o) {
+    o = o || {};
+    const deck0 = o.deck || null, lvl = E.LEVELS[o.level] ? o.level : this.level();
+    const seed = o.seed || newSeed(), scope = deck0 ? deck0.id : "all", given = o.beat === undefined ? null : o.beat;
+    const rand = E.rng(seed), order = deck0 ? null : shuffle(this.decks, rand);
+    const best0 = this.st.get("rush:best:" + lvl + ":" + scope, 0);
+    let k = 0, right = 0, left = RUSH_TIME * 1000, started = 0, over = false, lastI = -1, deck = null, g = null, n = 0, drawn = false;
+    const marks = [], used = [];
+    const run = {};
+    const next = () => {
+      deck = deck0 || order[k++ % order.length];
+      g = E.createGame(deck, { rand: rand, length: RUSH_PER, level: lvl, avoid: deck0 ? used : [] });
+      lastI = -1;
+    };
+    const remaining = () => (started ? Math.max(0, left - (performance.now() - started)) : left);
+    const draw = (shake) => {
+      if (this.xRun !== run) return;
+      const r = remaining();
+      const path = this.xPath(deck, g, pick, lastI);
+      if (shake && !this.reduce) path.classList.add("ru-shake");
+      this.xScreen("rush", [
+        this.xBar("Rush", h("span", { class: "ru-chip ru-x-time", "data-low": String(r < 10000), text: Math.ceil(r / 1000) + " s" })),
+        h("div", { class: "ru-x-clock", "data-low": String(r < 10000) }, h("i", { style: "width:" + (100 * r / (RUSH_TIME * 1000)).toFixed(1) + "%" })),
+        given !== null && !started ? h("div", { class: "ru-x-banner", text: "A friend placed " + given + " in " + RUSH_TIME + " seconds. Same tiles for you." }) : null,
+        h("div", { class: "ru-x-row" }, h("h1", { text: deck.name }), h("span", { class: "ru-x-score", text: right + " right" })),
+        path,
+        g.hand ? h("div", { class: "ru-x-dock" }, this.xHand(g.hand), !started ? h("p", { class: "ru-x-wait", text: "The clock starts with your first tap." }) : null) : null
+      ], drawn);
+      drawn = true;
+      this.xRun = run;
+    };
+    const pick = (j) => {
+      if (over || g.over) return;
+      if (!started) {
+        started = performance.now();
+        this.note("play", "rush", scope);
+        this.xTimer = setInterval(tick, 250);
+      }
+      g.lives = g.maxLives; // no hearts here: the clock is the only limit
+      used.push(g.hand.id);
+      const res = E.place(g, j);
+      marks.push(res.correct);
+      this.countTile(res.correct, n++ === 0);
+      if (res.correct) { right++; this.tick(); } else { left -= RUSH_PENALTY * 1000; buzz(30); this.say("Wrong. " + RUSH_PENALTY + " seconds off."); }
+      lastI = res.finalIndex;
+      draw(!res.correct);
+      if (g.over) this.xWait = setTimeout(() => { if (!over && this.xRun === run) { next(); draw(); } }, 380);
+    };
+    const tick = () => {
+      if (over || this.xRun !== run) return;
+      if (remaining() <= 0) { finish(); return; }
+      const r = remaining(), pill = this.screen.querySelector(".ru-x-time"), bar = this.screen.querySelector(".ru-x-clock");
+      if (pill) { pill.textContent = Math.ceil(r / 1000) + " s"; pill.dataset.low = String(r < 10000); }
+      if (bar) { bar.dataset.low = String(r < 10000); bar.firstChild.style.width = (100 * r / (RUSH_TIME * 1000)).toFixed(1) + "%"; }
+    };
+    const finish = () => {
+      over = true;
+      this.stopX();
+      if (right > best0) this.st.set("rush:best:" + lvl + ":" + scope, right);
+      this.note("end", "rush", scope, right);
+      const words = beatLine(right, given) || (right > best0 && best0 ? "A new best, beating " + best0 + "." : "Your best: " + Math.max(best0, right) + ".");
+      const where = deck0 ? deck0.name : "Quick play";
+      const text = this.o.title + " · Rush · " + where + "\n" + right + " placed right in " + RUSH_TIME + " seconds\n" + tickRow(marks.slice(0, 30));
+      const link = this.linkWith({ rush: seed, s: right, cat: scope, lvl: lvl });
+      this.xScreen("rush-end", [
+        this.xBar("Rush"),
+        h("div", { class: "ru-x-grow" }),
+        h("div", { class: "ru-x-center" }, h("div", { class: "ru-x-big", text: String(right) }),
+          h("p", { class: "ru-sub", text: "placed right in " + RUSH_TIME + " seconds. " + words })),
+        squares(marks.slice(0, 40)),
+        h("div", { class: "ru-x-grow" }),
+        h("div", { class: "ru-x-buttons" },
+          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send", text: given !== null ? "Challenge back" : "Send to a friend",
+            onclick: (e) => this.shareText(text + "\nSame tiles for you. Can you beat me?", link, e.currentTarget, "rush") }),
+          h("button", { class: "ru-btn", type: "button", "data-act": "again", text: "Play again", onclick: () => this.rush({ deck: deck0, level: lvl }) }),
+          h("button", { class: "ru-btn", type: "button", "data-act": "home", text: "Back", onclick: () => this.goBack() }))
+      ]);
+      this.say(right + " placed right in " + RUSH_TIME + " seconds. " + words);
+    };
+    this.stopX();
+    this.xRun = run;
+    next();
+    draw();
+  };
+
+  /* A short path, highest at the top, that you tap: a + between every two tiles. No
+   * dragging and no rolling numbers: the answer shows at once, so it stays quick. */
+  App.prototype.xPath = function (deck, g, onPick, lastIndex) {
+    const line = g.line, n = line.length, kids = [h("span", { class: "ru-x-sign", text: deck.top || "Highest" })];
+    const fmt = (c) => E.format(c.value, deck.format);
+    const slot = (j) => h("button", { class: "ru-x-slot", type: "button", "data-gap": String(j),
+      "aria-label": j === n ? "Above " + line[n - 1].card.label : j === 0 ? "Below " + line[0].card.label : "Between " + line[j - 1].card.label + " and " + line[j].card.label,
+      onclick: () => onPick(j) }, h("span", { text: "+" }));
+    for (let i = n; i >= 0; i--) {
+      if (!g.over) kids.push(slot(i));
+      if (i > 0) {
+        const e = line[i - 1];
+        kids.push(h("div", { class: "ru-x-tile" + (e.correct === false ? " wrong" : "") + (i - 1 === lastIndex ? " new" + (e.correct ? " right" : "") : "") },
+          h("span", { class: "l", text: e.card.label }), h("span", { class: "n", text: fmt(e.card) })));
+      }
+    }
+    kids.push(h("span", { class: "ru-x-sign", text: deck.bottom || "Lowest" }));
+    return h("div", { class: "ru-x-path", role: "group", "aria-label": deck.name + ", " + (deck.top || "highest") + " at the top" }, kids);
+  };
+  App.prototype.xHand = function (card) {
+    return h("div", { class: "ru-x-hand", "aria-live": "polite" },
+      h("div", null, h("b", { text: card.label }), card.detail ? h("small", { text: card.detail }) : null), h("span", { class: "q", text: "?" }));
+  };
+
+  // ---- This or that -----------------------------------------------------------------------
+
+  /* Two things; tap the one that's higher. One wrong and the run ends. Pairs start far
+   * apart in their category and get closer as you go; how far apart is counted in
+   * places, not by how big the numbers are, so years and temperatures work too. */
+  App.prototype.tot = function (o) {
+    o = o || {};
+    const deck0 = o.deck || null, lvl = E.LEVELS[o.level] ? o.level : this.level();
+    const seed = o.seed || newSeed(), scope = deck0 ? deck0.id : "all", given = o.beat === undefined ? null : o.beat;
+    const rand = E.rng(seed), best0 = this.st.get("tot:best:" + lvl + ":" + scope, 0);
+    const pools = new Map();
+    const poolOf = (d) => {
+      if (pools.has(d.id)) return pools.get(d.id);
+      let p = d.cards.filter((c) => (c.known || 1) <= KNOWN_MAX[lvl]);
+      if (p.length < 8) p = d.cards.slice();
+      p = p.slice().sort((a, b) => a.value - b.value);
+      pools.set(d.id, p);
+      return p;
+    };
+    // How far apart, as a share of the category's places: 40%, then 25%, 15%, 8%, next door.
+    const apart = (n) => [0.4, 0.4, 0.4, 0.25, 0.25, 0.25, 0.25, 0.15, 0.15, 0.15, 0.15, 0.15, 0.08][n] || 0.03;
+    const start = lvl === "easy" ? 0 : lvl === "normal" ? 3 : 7;
+    let streak = 0, busy = false, firstDone = false, drawn = false;
+    const marks = [], run = {}, seen = new Set();
+    const pair = () => {
+      for (let tries = 0; tries < 60; tries++) {
+        const deck = deck0 || this.decks[Math.floor(rand() * this.decks.length)];
+        const p = poolOf(deck), want = Math.max(1, Math.round(apart(start + streak) * p.length));
+        const i = Math.floor(rand() * p.length);
+        const lo = Math.max(0, i - want * 2), hi = Math.min(p.length - 1, i + want * 2);
+        const near = [];
+        for (let j = lo; j <= hi; j++) { const d = Math.abs(j - i); if (d >= want && d <= want * 2 && !seen.has(p[j].id) && !seen.has(p[i].id)) near.push(j); }
+        if (!near.length && tries < 50) continue;
+        const j = near.length ? near[Math.floor(rand() * near.length)] : (i === 0 ? 1 : i - 1);
+        const a = p[i], b = p[j];
+        seen.add(a.id); seen.add(b.id);
+        return rand() < 0.5 ? { deck: deck, a: a, b: b } : { deck: deck, a: b, b: a };
+      }
+      seen.clear();
+      return pair();
+    };
+    const show = () => {
+      if (this.xRun !== run) return;
+      const { deck, a, b } = pair();
+      const fmt = (c) => E.format(c.value, deck.format);
+      const card = (c, other) => h("button", { class: "ru-x-pick", type: "button", "data-card": c.id, onclick: (e) => choose(c, other, e.currentTarget) },
+        h("b", { text: c.label }), c.detail ? h("small", { text: c.detail }) : null, h("span", { class: "val", "data-v": fmt(c) }));
+      const A = card(a, b), B = card(b, a);
+      this.xScreen("tot", [
+        this.xBar("This or that", h("span", { class: "ru-chip ru-x-streak", text: streak + " in a row" })),
+        given !== null && !streak ? h("div", { class: "ru-x-banner", text: "A friend got " + given + " in a row. Same pairs for you." }) : null,
+        h("div", { class: "ru-x-q" }, h("span", { class: "ru-chip", text: deck.name }), h("h1", { text: (deck.top || "Higher") + "?" })),
+        h("div", { class: "ru-x-pair" }, A, h("span", { class: "ru-x-or", text: "or" }), B)
+      ], drawn);
+      drawn = true;
+      this.xRun = run;
+      function choose(c, other, el) { pickOne(c, other, el, A, B); }
+    };
+    const pickOne = (c, other, el, A, B) => {
+      if (busy || this.xRun !== run) return;
+      busy = true;
+      if (!firstDone) { firstDone = true; this.note("play", "tot", scope); }
+      const ok = c.value > other.value;
+      [A, B].forEach((x) => { const v = x.querySelector(".val"); v.textContent = v.dataset.v; x.disabled = true; });
+      (ok ? el : el === A ? B : A).classList.add("win");
+      if (!ok) el.classList.add("lose");
+      marks.push(ok);
+      this.countTile(ok, marks.length === 1);
+      if (ok) this.tick(); else buzz(30);
+      this.say(ok ? "Right." : "Wrong. " + other.label + " is higher.");
+      this.xWait = setTimeout(() => { busy = false; if (this.xRun !== run) return; if (ok) { streak++; show(); } else end(); }, ok ? 650 : 1200);
+    };
+    const end = () => {
+      this.stopX();
+      if (streak > best0) this.st.set("tot:best:" + lvl + ":" + scope, streak);
+      this.note("end", "tot", scope, streak);
+      const words = beatLine(streak, given) || (streak > best0 && best0 ? "A new best, beating " + best0 + "." : "Your best: " + Math.max(best0, streak) + ".");
+      const where = deck0 ? deck0.name : "Quick play";
+      const text = this.o.title + " · This or that · " + where + "\n" + streak + " in a row";
+      const link = this.linkWith({ tot: seed, s: streak, cat: scope, lvl: lvl });
+      this.xScreen("tot-end", [
+        this.xBar("This or that"),
+        h("div", { class: "ru-x-grow" }),
+        h("div", { class: "ru-x-center" }, h("div", { class: "ru-x-big", text: String(streak) }), h("p", { class: "ru-sub", text: "in a row. " + words })),
+        h("div", { class: "ru-x-grow" }),
+        h("div", { class: "ru-x-buttons" },
+          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send", text: given !== null ? "Challenge back" : "Send to a friend",
+            onclick: (e) => this.shareText(text + "\nSame pairs for you. Can you beat me?", link, e.currentTarget, "tot") }),
+          h("button", { class: "ru-btn", type: "button", "data-act": "again", text: "Play again", onclick: () => this.tot({ deck: deck0, level: lvl }) }),
+          h("button", { class: "ru-btn", type: "button", "data-act": "home", text: "Back", onclick: () => this.goBack() }))
+      ]);
+      this.say(streak + " in a row. " + words);
+    };
+    this.stopX();
+    this.xRun = run;
+    show();
+  };
+
+  // ---- Friends ----------------------------------------------------------------------------
+
+  App.prototype.friends = function () {
+    const card = (act, cls, name, sub, fn) => h("button", { class: "ru-fcard " + cls, type: "button", "data-act": act, onclick: fn },
+      h("span", { class: "art", "aria-hidden": "true" }, icon(ICON[act], 30, "currentColor", 2.3)),
+      h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: sub })));
+    const mine = this.myDebates();
+    this.page("friends", "friends", [
+      h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: "Friends" })),
+      h("p", { class: "ru-sub", text: "Games to play with people you know." }),
+      h("div", { class: "ru-fcards" },
+        card("settle", "c-settle", "Settle it", "Everyone ranks the same list. See the group's order and the odd one out.", () => this.settle()),
+        card("knowme", "c-knowme", "Know me", "Put things in your own order. Friends guess it.", () => this.knowMe())),
+      mine
+    ]);
+  };
+  const back = (app) => () => app.friends();
+  App.prototype.myName = function () { return this.st.get("fname", ""); };
+  App.prototype.nameBox = function (placeholder, label_) {
+    const el = h("input", { class: "ru-in", type: "text", maxlength: "20", placeholder: placeholder || "Your first name", "aria-label": label_ || "Your first name, shown to the group", autocomplete: "given-name", autocapitalize: "words" });
+    el.value = this.myName();
+    return el;
+  };
+
+  /* Tap the items in order: the first tap is number 1, the last fills itself in; tap a
+   * numbered one to take it back. done(order) gets the items' numbers, number 1 first
+   * (null while not all are numbered). `shown` is the order they appear in. */
+  function ranker(items, done, shown, autoLast) {
+    const order = [], at = shown || items.map((_, i) => i);
+    const box = h("div", { class: "ru-items" });
+    const draw = () => box.replaceChildren.apply(box, at.map((i) => {
+      const k = order.indexOf(i);
+      return h("button", { class: "ru-item", type: "button", "data-rank": k >= 0 ? String(k + 1) : null, "aria-pressed": String(k >= 0), "data-item": String(i),
+        onclick: () => {
+          if (k >= 0) order.splice(k, 1); else order.push(i);
+          if (autoLast && k < 0 && order.length === items.length - 1) order.push(at.find((x) => order.indexOf(x) < 0));
+          draw(); done(order.length === items.length ? order.slice() : null);
+          const again = box.querySelector('[data-item="' + i + '"]'); if (again) again.focus({ preventScroll: true });
+        } },
+        h("span", { class: "no", text: k >= 0 ? String(k + 1) : "" }), h("span", { class: "nm", text: items[i] }));
+    }));
+    draw();
+    return box;
+  }
+
+  // ---- Know me: friends guess your order (everything travels in the link) ---------------
+
+  const LISTS = [
+    { id: "food", name: "Foods", what: "favourite foods", items: ["Pizza", "Biryani", "Sushi", "Ice cream", "Tacos"] },
+    { id: "trip", name: "Holidays", what: "favourite kinds of holiday", items: ["Beach", "Mountains", "City break", "Road trip", "Staying home"] },
+    { id: "weekend", name: "Weekends", what: "favourite ways to spend a weekend", items: ["Sleeping in", "A party", "Sport", "Films and series", "Seeing family"] },
+    { id: "power", name: "Superpowers", what: "favourite superpowers", items: ["Flying", "Being invisible", "Reading minds", "Teleporting", "Time travel"] },
+    { id: "pet", name: "Pets", what: "favourite pets", items: ["Dog", "Cat", "Fish", "Rabbit", "Parrot"] },
+    { id: "drink", name: "Drinks", what: "favourite drinks", items: ["Coffee", "Tea", "Juice", "Fizzy drinks", "Water"] }
+  ];
+  const findList = (id) => LISTS.find((l) => l.id === id);
+
+  App.prototype.knowMe = function (listId) {
+    const list = findList(listId) || LISTS[0];
+    const name = this.nameBox("Your first name (optional)", "Your first name, shown to your friends");
+    const err = h("p", { class: "ru-err", role: "status" });
+    this.page("knowme", "friends", [
+      pageHead("Know me", back(this)),
+      h("h2", { class: "ru-x-h", text: "How well do your friends know you?" }),
+      h("p", { class: "ru-sub", text: "Put these in your order, favourite first. Then send it: your friends guess your order." }),
+      h("div", { class: "ru-filters ru-lists", role: "group", "aria-label": "Lists" }, LISTS.map((l) => h("button", { type: "button", "aria-pressed": String(l.id === list.id), text: l.name, "data-list": l.id, onclick: () => this.knowMe(l.id) }))),
+      name,
+      ranker(list.items, (order) => { if (order) { this.st.set("fname", name.value.trim().slice(0, 20) || this.myName()); this.knowMeReady(list, order, name.value.trim().slice(0, 20)); } }, null, false),
+      err
+    ]);
+  };
+  App.prototype.knowMeReady = function (list, order, name) {
+    this.note("play", "knowme", list.id);
+    const link = this.linkWith(Object.assign({ k: list.id, o: order.join("") }, name ? { n: name } : {}));
+    const text = "How well do you know me? Put my " + list.what + " in my order.";
+    this.page("knowme-ready", "friends", [
+      pageHead("Know me", back(this)),
+      h("h2", { class: "ru-x-h", text: "Your " + list.what }),
+      h("div", { class: "ru-items" }, order.map((i, k) => h("div", { class: "ru-item", "data-rank": String(k + 1) }, h("span", { class: "no", text: String(k + 1) }), h("span", { class: "nm", text: list.items[i] })))),
+      h("div", { class: "ru-x-buttons" },
+        h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send", text: "Send to friends", onclick: (e) => this.shareText(text, link, e.currentTarget, "knowme") }),
+        h("button", { class: "ru-btn", type: "button", "data-act": "change", text: "Change it", onclick: () => this.knowMe(list.id) }))
+    ]);
+  };
+  App.prototype.knowMeGuess = function (list, truth, name) {
+    const who = name || "your friend";
+    this.page("knowme-guess", "friends", [
+      pageHead("Know me", back(this)),
+      h("div", { class: "ru-x-banner", text: "How well do you know " + who + "?" }),
+      h("h2", { class: "ru-x-h", text: "Put " + (name ? name + "'s" : "their") + " " + list.what + " in order, favourite first." }),
+      h("p", { class: "ru-sub", text: "Tap them in order. Tap a number to take it back." }),
+      ranker(list.items, (order) => { if (order) this.knowMeReveal(list, truth, order, name); }, null, false)
+    ]);
+  };
+  App.prototype.knowMeReveal = function (list, truth, order, name) {
+    const right = order.filter((x, k) => x === truth[k]).length, who = name || "your friend";
+    this.note("end", "knowme", list.id, right);
+    const text = "I got " + right + " of " + truth.length + " on " + (name ? name + "'s" : "your") + " " + list.what + ".";
+    this.page("knowme-reveal", "friends", [
+      pageHead("Know me", back(this)),
+      h("div", { class: "ru-x-center" }, h("div", { class: "ru-x-big", text: right + " of " + truth.length }),
+        h("p", { class: "ru-sub", text: right >= 4 ? "You know " + who + " well." : right >= 2 ? "Not bad." : "Time to get to know " + who + " better." })),
+      squares(order.map((x, k) => x === truth[k])),
+      h("p", { class: "ru-small", text: (name ? name + "'s" : "Their") + " order:" }),
+      h("div", { class: "ru-items" }, truth.map((i, k) => h("div", { class: "ru-item " + (order[k] === i ? "ok" : "miss") }, h("span", { class: "no", text: String(k + 1) }),
+        h("span", { class: "nm" }, list.items[i], order[k] === i ? null : h("small", { text: "You said " + list.items[order[k]] }))))),
+      h("div", { class: "ru-x-buttons" },
+        h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "make", text: "Make your own", onclick: () => this.knowMe(list.id) }),
+        h("button", { class: "ru-btn", type: "button", "data-act": "send-back", text: "Send your score back", onclick: (e) => this.shareText(text, "", e.currentTarget, "knowme-score") }))
+    ]);
+  };
+
+  // ---- Settle it: a debate the group ranks together -----------------------------------------
+
+  const MIN = 3, MAX = 6;
+  const READY = [
+    { q: "Best SRK film", items: ["Dilwale Dulhania Le Jayenge", "Kuch Kuch Hota Hai", "Swades", "Chak De! India", "Kal Ho Naa Ho"] },
+    { q: "Best mango", items: ["Alphonso", "Dasheri", "Langra", "Kesar", "Chausa"] },
+    { q: "Best street food", items: ["Pani puri", "Vada pav", "Momos", "Chole bhature", "Pav bhaji"] },
+    { q: "Best Indian sweet", items: ["Gulab jamun", "Rasgulla", "Jalebi", "Kaju katli", "Rasmalai"] },
+    { q: "Best biryani", items: ["Hyderabadi", "Lucknowi", "Kolkata", "Malabar", "Ambur"] },
+    { q: "Best India captain", items: ["MS Dhoni", "Virat Kohli", "Sourav Ganguly", "Rohit Sharma", "Kapil Dev"] },
+    { q: "Best tea-time snack", items: ["Samosa", "Pakora", "Biscuits", "Mathri", "Bread pakora"] },
+    { q: "Best Friends character", items: ["Rachel", "Monica", "Phoebe", "Joey", "Chandler", "Ross"] },
+    { q: "Best season", items: ["Summer", "Monsoon", "Winter", "Spring", "Autumn"] },
+    { q: "Best way to travel", items: ["Train", "Flight", "Road trip", "Bus", "Bike"] },
+    { q: "Best pizza topping", items: ["Paneer", "Mushroom", "Pepperoni", "Olives", "Pineapple"] },
+    { q: "Worst chore", items: ["Washing dishes", "Laundry", "Ironing", "Cleaning the bathroom", "Making the bed"] }
+  ];
+  const IDEAS = ["Where shall we eat tonight?", "Which film tonight?", "Where should we go on the trip?", "Best biryani place in town"];
+  const OFFLINE = "Couldn't reach the game's server. Check your connection and try again.";
+
+  /* The sums. Each order lists item numbers, top first. The group's order is by average
+   * place (more first places breaks a tie, then the list's own order). How alike two
+   * orders are: 100% the same order, 0% as far apart as two orders can be. */
+  function tally(items, ranks) {
+    const n = items.length, idx = items.map((_, i) => i);
+    const pos = ranks.map((r) => { const p = []; r.order.forEach((it, k) => { p[it] = k; }); return p; });
+    const avg = idx.map((i) => pos.reduce((s_, p) => s_ + p[i], 0) / pos.length);
+    const firsts = idx.map((i) => pos.filter((p) => p[i] === 0).length);
+    const group = idx.slice().sort((a, b) => avg[a] - avg[b] || firsts[b] - firsts[a] || a - b);
+    const gpos = []; group.forEach((it, k) => { gpos[it] = k; });
+    const most = Math.floor((n * n) / 2);
+    const alike = (p, q) => Math.round(100 * (1 - idx.reduce((s_, i) => s_ + Math.abs(p[i] - q[i]), 0) / most));
+    const out = { group: group, gpos: gpos, pos: pos, alike: alike, odd: null, twin: null, split: null, all: null };
+    const people = ranks.length;
+    // The odd one out: furthest from the group's order, and alone down there.
+    if (people >= 3) {
+      const scores = pos.map((p) => alike(p, gpos)), low = Math.min.apply(null, scores);
+      if (low < 100 && scores.filter((x) => x === low).length === 1) {
+        const r = scores.indexOf(low), p = pos[r];
+        const far = group.slice().sort((a, b) => Math.abs(p[b] - gpos[b]) - Math.abs(p[a] - gpos[a]) || gpos[a] - gpos[b])[0];
+        out.odd = { who: r, item: far, put: p[far], group: gpos[far] };
+      }
+    }
+    // Your twin: whoever ranked most like you.
+    const me = ranks.findIndex((r) => r.me);
+    if (me >= 0 && people >= 2) {
+      let best = -1, score = -1;
+      pos.forEach((p, r) => { if (r !== me && alike(pos[me], p) > score) { score = alike(pos[me], p); best = r; } });
+      out.twin = { who: best, score: score, of: people };
+    }
+    // Everyone (or everyone but the odd one out) put the same one top; or what split the
+    // group most. Both leave the odd one out aside: one person against the rest is the
+    // odd one out's story, not a split.
+    const rest = out.odd ? pos.filter((_, r) => r !== out.odd.who) : pos;
+    if (rest.length >= 2) {
+      const top = idx.find((i) => rest.every((p) => p[i] === 0));
+      if (top !== undefined) out.all = { item: top, but: out.odd && pos[out.odd.who][top] !== 0 ? out.odd.who : null };
+      const spread = (i) => Math.max.apply(null, rest.map((p) => p[i])) - Math.min.apply(null, rest.map((p) => p[i]));
+      const sp = group.slice().sort((a, b) => spread(b) - spread(a) || gpos[a] - gpos[b])[0];
+      if (spread(sp) >= 2) out.split = { item: sp, hi: Math.min.apply(null, rest.map((p) => p[sp])), lo: Math.max.apply(null, rest.map((p) => p[sp])) };
+    }
+    return out;
+  }
+  // "Everyone put Swades first", or "Everyone but Rahul put Swades first".
+  const agree = (d, t) => "Everyone " + (t.all.but === null ? "" : "but " + (d.ranks[t.all.but].me ? "you" : d.ranks[t.all.but].name) + " ") + "put " + d.items[t.all.item] + " first";
+
+  // The server keeps debates. {error} when it says no ("taken", "gone", "bad"), "offline" when it can't be reached.
+  App.prototype.debateCall = async function (fn, args) {
+    if (!this.cloud) return { error: "offline" };
+    const r = await this.cloud.rpc(fn, args);
+    return r.ok ? r.data : { error: r.error || "offline" };
+  };
+  const getDebate = (app, code) => app.debateCall("get_debate", { code: code, dev: app.dev() });
+  App.prototype.debateLink = function (code) { return this.linkWith({ debate: code }); };
+
+  App.prototype.myDebates = function () {
+    const mine = this.st.get("debates", []);
+    if (!mine.length || !this.cloud) return null;
+    const box = h("section", { class: "ru-mine", "aria-label": "Your debates" }, label("Your debates"));
+    const rows = h("div", { class: "ru-card ru-rows" });
+    box.append(rows);
+    mine.slice(-4).reverse().forEach(async (code) => {
+      const row = h("button", { class: "ru-row", type: "button", "data-debate": code, onclick: () => this.openDebate(code) },
+        h("span", { class: "tx" }, h("b", { text: "…" }), h("small", { text: "" })), icon(PATH.next, 18, "currentColor", 2.4));
+      rows.append(row);
+      const d = await getDebate(this, code);
+      if (!d || d.error) { row.remove(); if (!rows.childElementCount) box.remove(); return; }
+      row.querySelector("b").textContent = d.q;
+      row.querySelector("small").textContent = plural(d.count, "person", "people") + " ranked";
+    });
+    return box;
+  };
+
+  App.prototype.settle = function (note) {
+    const pick = (d, k) => h("button", { class: "ru-deb", type: "button", "data-c": String(k % 6), "data-q": d.q, text: d.q,
+      onclick: () => this.settleRankFirst({ q: d.q, items: d.items.slice(), own: false }) });
+    this.page("settle", "friends", [
+      pageHead("Settle it", back(this)),
+      note ? h("div", { class: "ru-x-banner", text: note }) : null,
+      h("h2", { class: "ru-x-h", text: "Settle a debate" }),
+      h("p", { class: "ru-sub", text: "Everyone ranks the same list. See the group's order, and who's the odd one out." }),
+      h("button", { class: "ru-btn ru-btn-primary ru-write", type: "button", "data-act": "write", onclick: () => this.settleWrite() }, h("span", { class: "plus", "aria-hidden": "true", text: "+" }), "Write your own"),
+      this.myDebates(),
+      label("Or pick one"),
+      h("div", { class: "ru-debs" }, READY.map(pick))
+    ]);
+  };
+
+  App.prototype.settleWrite = function (draft) {
+    let d = draft || this.st.get("draft", null);
+    if (!d || typeof d.q !== "string" || !Array.isArray(d.items)) d = { q: "", items: [] };
+    d = { q: d.q, items: d.items.filter((x) => typeof x === "string").slice(0, MAX), own: true };
+    const save = () => this.st.set("draft", { q: d.q, items: d.items });
+    const err = h("p", { class: "ru-err", role: "status" });
+    const q = h("input", { class: "ru-in", type: "text", maxlength: "80", placeholder: "What's the debate?", "aria-label": "The debate", enterkeyhint: "next",
+      oninput: () => { d.q = q.value; save(); err.textContent = ""; },
+      onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); add.focus(); } } });
+    q.value = d.q;
+    const chips = h("div", { class: "ru-chips" });
+    // No length limit on the box: a pasted list ("a, b, c") is split, and each one is cut to 30.
+    const add = h("input", { class: "ru-in", type: "text", maxlength: "300", placeholder: "Type one", "aria-label": "Type one thing to rank", enterkeyhint: "done", autocapitalize: "sentences",
+      onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); take(add.value); } },
+      oninput: () => { if (/[,\n]/.test(add.value)) take(add.value); } });
+    const addBtn = h("button", { class: "ru-btn", type: "button", text: "Add", "data-act": "add", onclick: () => { take(add.value); add.focus(); } });
+    const again = h("div", { class: "ru-swipe", role: "group", "aria-label": "Used before" });
+    const againWrap = h("div", null, h("p", { class: "ru-small", text: "Used before, tap to add:" }), again);
+    const drawItems = () => {
+      chips.replaceChildren.apply(chips, d.items.map((x, k) => h("button", { class: "ru-chip ru-chip-dark", type: "button", "aria-label": "Remove " + x, onclick: () => { d.items.splice(k, 1); save(); drawItems(); } }, x, h("span", { class: "x", "aria-hidden": "true", text: "×" }))));
+      const full = d.items.length >= MAX;
+      add.disabled = addBtn.disabled = full;
+      add.placeholder = full ? "That's " + MAX + ", the most" : d.items.length ? "Add another" : "Type one";
+      const old = this.st.get("used", []).filter((x) => d.items.every((a) => a.toLowerCase() !== x.toLowerCase()));
+      again.replaceChildren.apply(again, full ? [] : old.slice(0, 10).map((x) => h("button", { class: "ru-chip", type: "button", text: "+ " + x, onclick: () => take(x) })));
+      againWrap.hidden = !again.childElementCount;
+    };
+    const take = (raw) => {
+      const parts = String(raw).split(/[,\n]/).map((x) => x.trim().slice(0, 30)).filter(Boolean);
+      let dup = "";
+      const left = [];
+      for (const x of parts) {
+        if (d.items.some((a) => a.toLowerCase() === x.toLowerCase())) { dup = x; continue; }
+        if (d.items.length >= MAX) { left.push(x); continue; }
+        d.items.push(x);
+      }
+      add.value = ""; save(); drawItems();
+      err.textContent = left.length ? MAX + " is the most, so " + left.join(", ") + (left.length === 1 ? " was" : " were") + " left out." : dup ? "“" + dup + "” is already there." : "";
+    };
+    drawItems();
+    this.page("settle-write", "friends", [
+      pageHead("Your own debate", () => this.settle()),
+      label("The debate"), q,
+      h("div", { class: "ru-swipe", role: "group", "aria-label": "Ideas" }, IDEAS.map((x) => h("button", { class: "ru-chip", type: "button", text: x,
+        onclick: () => { d.q = q.value = x; save(); err.textContent = ""; add.focus(); } }))),
+      label("What to rank, " + MIN + " to " + MAX),
+      chips,
+      h("div", { class: "ru-addrow" }, add, addBtn),
+      againWrap,
+      err,
+      h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "next", text: "Next: your order", onclick: () => {
+        if (add.value.trim()) take(add.value);
+        const problem = !d.q.trim() ? "Write the debate first, or tap one of the ideas." : d.items.length < MIN ? "Add " + (MIN - d.items.length) + " more to rank." : "";
+        err.textContent = problem;
+        if (!problem) this.settleRankFirst({ q: d.q.trim(), items: d.items.slice(), own: true });
+      } })
+    ]);
+  };
+
+  // The one who starts it ranks first.
+  App.prototype.settleRankFirst = function (d) {
+    const err = h("p", { class: "ru-err", role: "status" });
+    let picked = null;
+    const name = this.nameBox();
+    this.page("settle-first", "friends", [
+      pageHead("Settle it", () => (d.own ? this.settleWrite(d) : this.settle())),
+      h("h2", { class: "ru-x-h", text: d.q }),
+      h("p", { class: "ru-sub", text: "Tap them in your order, number 1 first. Tap a number to take it back." }),
+      ranker(d.items, (o) => { picked = o; err.textContent = ""; }, null, true),
+      d.own ? null : h("button", { class: "ru-link", type: "button", "data-act": "change-list", text: "Change the list", onclick: () => this.settleWrite({ q: d.q, items: d.items.slice() }) }),
+      label("Your name, so the group knows who's who"), name,
+      err,
+      h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "done", text: "Done", onclick: async (e) => {
+        const n = name.value.trim().slice(0, 20);
+        if (!picked) { err.textContent = "Tap all " + d.items.length + " in your order first."; return; }
+        if (!n) { err.textContent = "Add your name, so the group knows who's who."; name.focus(); return; }
+        this.st.set("fname", n);
+        const btn = e.currentTarget; btn.disabled = true;
+        const got = await this.debateCall("create_debate", { q: d.q, items: d.items, dev: this.dev(), name: n, ord: picked, own: d.own });
+        btn.disabled = false;
+        if (!got || got.error) { err.textContent = got && got.error === "bad" ? "Something in the list isn't allowed. Check it and try again." : OFFLINE; return; }
+        this.st.set("debates", this.st.get("debates", []).filter((c) => c !== got.code).concat([got.code]).slice(-20));
+        if (d.own) { this.st.set("used", d.items.concat(this.st.get("used", []).filter((x) => d.items.every((a) => a.toLowerCase() !== x.toLowerCase()))).slice(0, 16)); this.st.del("draft"); }
+        this.note("play", "settle-make", d.own ? "own" : "ready", d.items.length);
+        this.settleResult(got.code, got);
+      } })
+    ]);
+  };
+
+  // A friend's link: rank it, then see the group.
+  App.prototype.settleRankIt = function (code, d, again) {
+    const err = h("p", { class: "ru-err", role: "status" });
+    let picked = null;
+    const name = this.nameBox();
+    const mix = shuffle(d.items.map((_, i) => i), E.rng(E.hash("settle:" + code + ":" + this.dev())));
+    this.page("settle-rank", "friends", [
+      pageHead(plural(d.count, "person", "people") + " ranked", again ? () => this.settleResult(code, d) : () => this.settle()),
+      again ? null : h("div", { class: "ru-x-banner", text: d.n + " started this debate." + (d.count > 1 ? " " + d.count + " have ranked." : "") + " Rank it to see the group's order." }),
+      h("h2", { class: "ru-x-h", text: d.q }),
+      h("p", { class: "ru-sub", text: "Tap them in your order, number 1 first. Tap a number to take it back." }),
+      ranker(d.items, (o) => { picked = o; err.textContent = ""; }, mix, true),
+      label("Your name, so the group knows who's who"), name,
+      err,
+      h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "done", text: again ? "Save my order" : "Done: see the group's order", onclick: async (e) => {
+        const n = name.value.trim().slice(0, 20);
+        if (!picked) { err.textContent = "Tap all " + d.items.length + " in your order first."; return; }
+        if (!n) { err.textContent = "Add your name, so the group knows who's who."; name.focus(); return; }
+        this.st.set("fname", n);
+        const btn = e.currentTarget; btn.disabled = true;
+        const got = await this.debateCall("rank_debate", { code: code, dev: this.dev(), name: n, ord: picked, at_table: false });
+        btn.disabled = false;
+        if (got && got.error === "taken") { err.textContent = "Someone called " + n + " has ranked already. Add a letter, like " + n + " S."; return; }
+        if (got && got.error === "gone") { this.settle("That debate has closed. Debates last 30 days."); return; }
+        if (!got || got.error) { err.textContent = OFFLINE; return; }
+        if (!again) this.note("play", "settle-rank", null, d.items.length);
+        this.st.set("debates", this.st.get("debates", []).filter((c) => c !== code).concat([code]).slice(-20));
+        this.settleResult(code, got);
+      } })
+    ]);
+  };
+
+  App.prototype.settleResult = function (code, d) {
+    let open = false;
+    const draw = () => {
+      const me = (d.ranks || []).find((r) => r.me);
+      const who = (d.ranks || []).filter((r) => !r.me).map((r) => r.name).concat(me ? ["you"] : []);
+      if (d.count < 2) {
+        this.page("settle-result", "friends", [
+          pageHead("1 person ranked", () => this.settle()),
+          h("h2", { class: "ru-x-h", text: d.q }),
+          h("div", { class: "ru-x-banner", text: "Only you so far. Send it to the group: the result shows as soon as someone else ranks." }),
+          h("div", { class: "ru-x-buttons" },
+            h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send", text: "Send to the group", onclick: (e) => this.settleSend(code, d, "debate", e.currentTarget) }),
+            h("button", { class: "ru-btn", type: "button", "data-act": "table", text: "Pass the phone", onclick: () => this.settleTable(code, d) })),
+          me ? label("Your order") : null,
+          me ? h("div", { class: "ru-order" }, me.order.map((it, k) => h("div", { class: "ru-gr" }, h("span", { class: "no", text: String(k + 1) }), h("span", { class: "nm", text: d.items[it] })))) : null,
+          h("button", { class: "ru-link", type: "button", "data-act": "new", text: "Start a new debate", onclick: () => this.settle() })
+        ]);
+        return;
+      }
+      const t = tally(d.items, d.ranks), calls = [];
+      if (t.odd) {
+        const r = d.ranks[t.odd.who];
+        calls.push(h("div", { class: "ru-call odd", "data-call": "odd" }, h("b", { text: "Odd one out" }), h("span", { text: r.me ? "You" : r.name }),
+          h("small", { text: (r.me ? "You put " : "Put ") + d.items[t.odd.item] + " " + ord(t.odd.put + 1) + ". The group says " + ord(t.odd.group + 1) + "." })));
+      }
+      if (t.twin) {
+        const r = d.ranks[t.twin.who];
+        calls.push(t.twin.of > 2
+          ? h("div", { class: "ru-call twin", "data-call": "twin" }, h("b", { text: "Your twin" }), h("span", { text: r.name }), h("small", { text: t.twin.score + "% the same order as you" }))
+          : h("div", { class: "ru-call twin", "data-call": "twin" }, h("b", { text: "You and " + r.name }), h("span", { text: t.twin.score + "% the same order" })));
+      }
+      if (t.all) calls.push(h("div", { class: "ru-call all", "data-call": "all" }, h("b", { text: t.all.but === null ? "Everyone agrees" : "All but one agree" }), h("span", { text: agree(d, t) })));
+      else if (t.split) calls.push(h("div", { class: "ru-call split", "data-call": "split" }, h("b", { text: "Split the group" }), h("span", { text: d.items[t.split.item] }),
+        h("small", { text: "Ranked anywhere from " + ord(t.split.hi + 1) + " to " + ord(t.split.lo + 1) + "." })));
+      const mypos = me ? (() => { const p = []; me.order.forEach((it, k) => { p[it] = k; }); return p; })() : null;
+      const all = h("details", { class: "ru-allorders" }, h("summary", { text: "Everyone's order" }),
+        d.ranks.map((r) => h("div", { class: "each" }, h("b", { text: (r.me ? "You" : r.name) + ": " }), h("span", { text: r.order.map((it, k) => (k + 1) + " " + d.items[it]).join(" · ") }))));
+      all.open = open;
+      all.addEventListener("toggle", () => { open = all.open; });
+      this.page("settle-result", "friends", [
+        pageHead(plural(d.count, "person", "people") + " ranked", () => this.settle()),
+        h("h2", { class: "ru-x-h", text: d.q }),
+        h("p", { class: "ru-sub", text: names(who) + " ranked it." }),
+        h("div", { class: "ru-calls" }, calls),
+        label("The group's order"),
+        h("div", { class: "ru-order" }, t.group.map((it, k) => h("div", { class: "ru-gr", "data-item": d.items[it] }, h("span", { class: "no", text: String(k + 1) }), h("span", { class: "nm", text: d.items[it] }),
+          mypos ? h("span", { class: "you" + (mypos[it] === k ? " same" : ""), text: "You: " + ord(mypos[it] + 1) }) : null))),
+        h("div", { class: "ru-x-buttons" },
+          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send", text: "Send to the group", onclick: (e) => this.settleSend(code, d, "result", e.currentTarget) }),
+          h("button", { class: "ru-btn", type: "button", "data-act": "table", text: "Pass the phone", onclick: () => this.settleTable(code, d) })),
+        all,
+        h("div", { class: "ru-x-buttons" },
+          h("button", { class: "ru-btn", type: "button", "data-act": "final", text: "Share the final order", onclick: (e) => this.settleSend(code, d, "final", e.currentTarget) }),
+          me ? h("button", { class: "ru-link", type: "button", "data-act": "change", text: "Change my order", onclick: () => this.settleRankIt(code, d, true) }) : null,
+          h("button", { class: "ru-link", type: "button", "data-act": "new", text: "Start a new debate", onclick: () => this.settle() }))
+      ]);
+    };
+    // Rankings arrive while you look. Drawing the page stops timers, so the check starts
+    // again after every draw; leaving the page stops it for good.
+    const poll = () => {
+      this.xTimer = setInterval(async () => {
+        if (document.visibilityState !== "visible" || this.el.dataset.state !== "settle-result") return;
+        const now = await getDebate(this, code);
+        if (this.el.dataset.state === "settle-result" && now && !now.error && now.ranked && JSON.stringify(now.ranks) !== JSON.stringify(d.ranks)) { d = now; draw(); poll(); }
+      }, 5000);
+    };
+    draw();
+    poll();
+  };
+
+  /* What goes to the group. The debate and the "so far" news never give the order away
+   * (anyone who hasn't ranked would only copy it); the final order is its own button. */
+  App.prototype.settleSend = function (code, d, what, btn) {
+    const link = this.debateLink(code), me = this.myName() || "me";
+    let words;
+    if (what === "debate") words = "Settle it: " + d.q + "\nI've ranked it. Your turn, then we see the group's order.";
+    else {
+      const t = tally(d.items, d.ranks);
+      const agreed = t.all ? agree(d, t).replace(/^Everyone but you /, "Everyone but " + me + " ") : "";
+      if (what === "result") {
+        words = "Settle it: " + d.q + "\n" + d.count + " of us have ranked." + (t.odd ? " Odd one out so far: " + (d.ranks[t.odd.who].me ? me : d.ranks[t.odd.who].name) + "." : "") +
+          (agreed ? " " + agreed + "." : "") + "\nYour turn: rank it and see where you stand.";
+      } else {
+        words = "Settle it: " + d.q + "\nThe group's order (" + d.count + " ranked):\n" + t.group.map((it, k) => (k + 1) + " " + d.items[it]).join("\n") +
+          (t.odd ? "\nOdd one out: " + (d.ranks[t.odd.who].me ? me : d.ranks[t.odd.who].name) : "") + (agreed ? "\n" + agreed : "");
+        return this.settlePicture(d, words, link, btn);
+      }
+    }
+    this.shareText(words, link, btn, "settle-" + what);
+  };
+
+  // The final order as a picture where the phone can share one (https only), else the words.
+  App.prototype.settlePicture = async function (d, words, link, btn) {
+    try {
+      if (navigator.share && navigator.canShare) {
+        if (document.fonts && document.fonts.load) await document.fonts.load("800 40px Rubik");
+        const canvas = drawCard(d, this.o.title);
+        const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
+        const file = blob && new File([blob], "settle-it.png", { type: "image/png" });
+        if (file && navigator.canShare({ files: [file] })) { this.note("share", null, "settle-final"); await navigator.share({ files: [file], text: words + "\n" + link }); return; }
+      }
+    } catch (e) { if (e && e.name === "AbortError") return; }
+    this.shareText(words, link, btn, "settle-final");
+  };
+  function drawCard(d, title) {
+    const t = tally(d.items, d.ranks), W = 1080, H = 1350, c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const x = c.getContext("2d");
+    const box = (l, tp, w, hh, r, fill) => { x.beginPath(); if (x.roundRect) x.roundRect(l, tp, w, hh, r); else x.rect(l, tp, w, hh); x.fillStyle = fill; x.fill(); };
+    const fit = (text, size, weight, maxW) => { let sz = size; do { x.font = weight + " " + sz + "px Rubik, system-ui, sans-serif"; sz -= 2; } while (x.measureText(text).width > maxW && sz > 20); };
+    x.fillStyle = "#F5F4F9"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#5A3FE0"; x.font = "800 40px Rubik, system-ui, sans-serif"; x.fillText("Settle it", 80, 120);
+    x.fillStyle = "#17122B"; fit(d.q, 76, 800, W - 160); x.fillText(d.q, 80, 215);
+    x.fillStyle = "#5C5677"; x.font = "600 36px Rubik, system-ui, sans-serif"; x.fillText("The group's order · " + d.count + " ranked", 80, 285);
+    const rowH = Math.min(130, Math.floor(720 / t.group.length));
+    t.group.forEach((it, k) => {
+      const top = 330 + k * rowH, mid = top + (rowH - 20) / 2;
+      box(80, top, W - 160, rowH - 20, 28, "#FFFFFF");
+      box(110, mid - 34, 68, 68, 34, k === 0 ? "#FFD23F" : "#EEEBF6");
+      x.fillStyle = "#17122B"; x.font = "800 36px Rubik, system-ui, sans-serif"; x.textAlign = "center"; x.fillText(String(k + 1), 144, mid + 13);
+      x.textAlign = "left"; fit(d.items[it], 46, 700, W - 340); x.fillText(d.items[it], 205, mid + 16);
+    });
+    const line = t.odd ? "Odd one out: " + d.ranks[t.odd.who].name : t.all ? agree(d, t) : null;
+    if (line) { fit(line, 44, 800, W - 240); const w = Math.min(x.measureText(line).width + 80, W - 160); box(80, 1100, w, 96, 48, t.odd ? "#FFDAD5" : "#C8F3DD"); x.fillStyle = "#17122B"; x.fillText(line, 120, 1162); }
+    x.fillStyle = "#5C5677"; x.font = "700 34px Rubik, system-ui, sans-serif"; x.fillText(title, 80, 1290);
+    return c;
+  }
+
+  // One phone round the table: each person ranks; the result at the end.
+  App.prototype.settleTable = function (code, d, done) {
+    done = done || [];
+    const err = h("p", { class: "ru-err", role: "status" });
+    const name = h("input", { class: "ru-in", type: "text", maxlength: "20", placeholder: "Their first name", "aria-label": "Who's next", autocapitalize: "words",
+      onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } } });
+    const go = () => {
+      const n = name.value.trim().slice(0, 20);
+      if (!n) { err.textContent = "Type the next person's name."; return; }
+      if ((d.names || []).concat(done).some((x) => x.toLowerCase() === n.toLowerCase())) { err.textContent = n + " has ranked already."; return; }
+      this.settleTurn(code, d, done, n);
+    };
+    this.page("settle-table", "friends", [
+      pageHead("Pass the phone", () => this.settleResult(code, d)),
+      h("h2", { class: "ru-x-h", text: "Who's next?" }),
+      h("p", { class: "ru-sub", text: "Each person ranks on this phone. Nobody sees the result until you're all done." }),
+      h("div", { class: "ru-addrow" }, name, h("button", { class: "ru-btn", type: "button", "data-act": "start-turn", text: "Start", onclick: go })),
+      err,
+      done.length ? h("p", { class: "ru-small", text: "Ranked on this phone: " + names(done) + "." }) : null,
+      h("button", { class: "ru-btn", type: "button", "data-act": "table-done", text: "Everyone's done: show the result", onclick: async () => { const now = await getDebate(this, code); this.settleResult(code, now && !now.error ? now : d); } })
+    ]);
+    name.focus({ preventScroll: true });
+  };
+  App.prototype.settleTurn = function (code, d, done, player) {
+    const err = h("p", { class: "ru-err", role: "status" });
+    let picked = null;
+    const mix = shuffle(d.items.map((_, i) => i), E.rng(E.hash("settle:" + code + ":" + player.toLowerCase())));
+    this.page("settle-turn", "friends", [
+      pageHead(player + "'s turn", () => this.settleTable(code, d, done)),
+      h("h2", { class: "ru-x-h", text: d.q }),
+      h("p", { class: "ru-sub", text: "Tap them in your order, number 1 first. Tap a number to take it back." }),
+      ranker(d.items, (o) => { picked = o; err.textContent = ""; }, mix, true),
+      err,
+      h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "done", text: "Done", onclick: async (e) => {
+        if (!picked) { err.textContent = "Tap all " + d.items.length + " in your order first."; return; }
+        const btn = e.currentTarget; btn.disabled = true;
+        const got = await this.debateCall("rank_debate", { code: code, dev: this.dev(), name: player, ord: picked, at_table: true });
+        btn.disabled = false;
+        if (got && got.error === "taken") { err.textContent = "Someone called " + player + " has ranked already."; return; }
+        if (!got || got.error) { err.textContent = OFFLINE; return; }
+        this.note("play", "settle-table", null, d.items.length);
+        d = got; done.push(player);
+        this.page("settle-thanks", "friends", [
+          pageHead("Pass the phone", null),
+          h("div", { class: "ru-x-center ru-thanks" }, h("span", { class: "tick", "aria-hidden": "true" }, icon(T._.TICK, 40, "currentColor", 3)),
+            h("h2", { class: "ru-x-h", text: "Thanks, " + player }), h("p", { class: "ru-sub", text: "Pass the phone to the next person." })),
+          h("div", { class: "ru-x-buttons" },
+            h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "next-person", text: "Next person", onclick: () => this.settleTable(code, d, done) }),
+            h("button", { class: "ru-btn", type: "button", "data-act": "table-done", text: "Everyone's done: show the result", onclick: () => this.settleResult(code, d) }))
+        ]);
+      } })
+    ]);
+  };
+
+  App.prototype.openDebate = async function (code) {
+    if (!/^[a-z0-9]{5}$/.test(code)) { this.settle(); return; }
+    this.page("settle-open", "friends", [pageHead("Settle it", () => this.settle()), h("p", { class: "ru-sub", text: "Loading the debate…" })]);
+    const d = await getDebate(this, code);
+    if (this.el.dataset.state !== "settle-open") return;
+    if (!d || d.error) {
+      this.page("settle-open", "friends", [pageHead("Settle it", () => this.settle()),
+        h("h2", { class: "ru-x-h", text: "This debate isn't here" }),
+        h("p", { class: "ru-sub", text: d && d.error === "gone" ? "It may have closed: debates last 30 days. Or the link was cut short." : OFFLINE }),
+        h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "new", text: "Start a debate", onclick: () => this.settle() })]);
+      return;
+    }
+    if (d.ranked) this.settleResult(code, d); else this.settleRankIt(code, d);
+  };
+
+  // ---- links that open on something ---------------------------------------------------------
+
+  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl"];
+  App.prototype.linkKind = function (q) {
+    return q.get("p") === "today" ? "daily" : q.get("debate") ? "debate" : q.get("k") ? "knowme" : q.get("rush") ? "rush" : q.get("tot") ? "tot" : q.get("c") ? "challenge" : null;
+  };
+  App.prototype.openLink = function () {
+    if (!root.location || !root.URLSearchParams) return;
+    const q = new URLSearchParams(location.search);
+    if (!LINK_KEYS.some((k) => q.has(k))) return;
+    if (root.history && history.replaceState) { const u = new URL(location.href); LINK_KEYS.forEach((k) => u.searchParams.delete(k)); history.replaceState(null, "", u); }
+    const deckOf = (id) => (id && id !== "all" ? this.decks.find((d) => d.id === id) || null : null);
+    const num = (k) => { const v = q.get(k); return v !== null && /^\d{1,10}$/.test(v) ? +v : undefined; };
+    const lvl = E.LEVELS[q.get("lvl")] ? q.get("lvl") : undefined;
+    if (q.get("p") === "today") {
+      const day = E.utcDay(), deck = this.dailyDeck(day);
+      if (!this.st.get("daily:" + day, null)) this.start(deck, true);
+      return;
+    }
+    if (q.get("debate")) { this.openDebate(q.get("debate")); return; }
+    if (q.get("k")) {
+      const list = findList(q.get("k")), o = q.get("o") || "";
+      const truth = list && new RegExp("^[0-" + (list.items.length - 1) + "]{" + list.items.length + "}$").test(o) && new Set(o).size === list.items.length ? o.split("").map(Number) : null;
+      if (list && truth) this.knowMeGuess(list, truth, (q.get("n") || "").trim().slice(0, 20));
+      else this.knowMe();
+      return;
+    }
+    if (q.get("rush") && num("rush")) { this.rush({ seed: num("rush"), beat: num("s"), deck: deckOf(q.get("cat")), level: lvl }); return; }
+    if (q.get("tot") && num("tot")) { this.tot({ seed: num("tot"), beat: num("s"), deck: deckOf(q.get("cat")), level: lvl }); }
+  };
+
+  // ---- the server: Supabase's calls, from the browser, with nothing to install --------------
+
+  /* cfg = { url, key }: the project's address and its public key (safe in a web page: it
+   * only lets the game call the functions in supabase/migrations, never read a table). */
+  function Cloud(cfg, st) {
+    this.url = String(cfg.url).replace(/\/+$/, "");
+    this.key = cfg.key;
+    this.st = st;
+  }
+  Cloud.prototype.session = function () { return this.st.get("session", null); };
+  Cloud.prototype.headers = function (token) {
+    return { apikey: this.key, Authorization: "Bearer " + (token || this.key), "Content-Type": "application/json" };
+  };
+  // A fresh access token, or null when signed out (or the sign-in has run out).
+  Cloud.prototype.token = async function () {
+    const s = this.session();
+    if (!s) return null;
+    if (s.exp * 1000 - Date.now() > 60000) return s.access;
+    try {
+      const r = await fetch(this.url + "/auth/v1/token?grant_type=refresh_token", { method: "POST", headers: this.headers(), body: JSON.stringify({ refresh_token: s.refresh }) });
+      if (r.status === 400 || r.status === 401 || r.status === 403) { this.st.del("session"); return null; }
+      if (!r.ok) return s.access;
+      this.keep(await r.json());
+      return this.session().access;
+    } catch (e) { return s.access; }
+  };
+  function claims(jwt) {
+    try { return JSON.parse(decodeURIComponent(escape(atob(jwt.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))))); } catch (e) { return {}; }
+  }
+  Cloud.prototype.keep = function (t) {
+    const c = claims(t.access_token || "");
+    this.st.set("session", { access: t.access_token, refresh: t.refresh_token, exp: c.exp || Math.floor(Date.now() / 1000) + (+t.expires_in || 3600), email: c.email || (t.user && t.user.email) || "", id: c.sub || "" });
+  };
+  Cloud.prototype.rpc = async function (fn, args, asUser) {
+    try {
+      const token = asUser ? await this.token() : null;
+      if (asUser && !token) return { ok: false, error: "signed out" };
+      const r = await fetch(this.url + "/rest/v1/rpc/" + fn, { method: "POST", headers: this.headers(token), body: JSON.stringify(args || {}), keepalive: fn === "count_event" || fn === "save_progress" });
+      const text = await r.text();
+      let data = null;
+      try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+      if (r.ok) return { ok: true, data: data };
+      const msg = data && data.message ? String(data.message) : "";
+      return { ok: false, error: /taken/.test(msg) ? "taken" : /gone/.test(msg) ? "gone" : /signed out|JWT/.test(msg) ? "signed out" : /^no$/.test(msg) ? "no" : "bad" };
+    } catch (e) { return { ok: false, error: "offline" }; }
+  };
+  // Where a sign-in comes back to: this page, without any link it was opened with.
+  const here = () => location.origin + location.pathname;
+  Cloud.prototype.emailLink = async function (email) {
+    try {
+      const r = await fetch(this.url + "/auth/v1/otp?redirect_to=" + encodeURIComponent(here()), { method: "POST", headers: this.headers(), body: JSON.stringify({ email: email, create_user: true }) });
+      return r.ok ? "sent" : r.status === 429 ? "busy" : "bad";
+    } catch (e) { return "offline"; }
+  };
+  Cloud.prototype.google = function () { location.assign(this.url + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(here())); };
+  // After a sign-in link or Google, the tokens arrive after the # in the address.
+  Cloud.prototype.takeTokens = function () {
+    if (!location.hash || location.hash.indexOf("access_token=") < 0) {
+      if (location.hash && /error_description=/.test(location.hash)) { history.replaceState(null, "", location.pathname + location.search); return "failed"; }
+      return null;
+    }
+    const p = new URLSearchParams(location.hash.slice(1));
+    history.replaceState(null, "", location.pathname + location.search);
+    if (!p.get("access_token") || !p.get("refresh_token")) return "failed";
+    this.keep({ access_token: p.get("access_token"), refresh_token: p.get("refresh_token"), expires_in: p.get("expires_in") });
+    return "in";
+  };
+  Cloud.prototype.signOut = async function () {
+    const s = this.session();
+    this.st.del("session");
+    if (s) { try { await fetch(this.url + "/auth/v1/logout", { method: "POST", headers: this.headers(s.access) }); } catch (e) { /* signed out here anyway */ } }
+  };
+
+  // ---- saved progress: what follows a signed-in player to another device ---------------------
+
+  // Kept on each device only: the device's own choices, the unfinished game, the sign-in itself.
+  const DEVICE_ONLY = ["session", "dev", "theme", "sound", "motion", "level", "carry", "how", "draft", "savePrompted", "syncedAt"];
+  const synced = (k) => DEVICE_ONLY.indexOf(k) < 0;
+  /* Two copies of someone's progress become one. Safe to repeat: numbers keep the higher,
+   * lists the longer, records join key by key, a streak of days keeps the later day, and
+   * the date counting started keeps the earlier. */
+  function merge(a, b, key) {
+    if (a === undefined || a === null) return b;
+    if (b === undefined || b === null) return a;
+    if (key === "dailyDays" && typeof a === "object" && typeof b === "object") {
+      const later = String(a.last || "") >= String(b.last || "") ? a : b;
+      return Object.assign({}, later, { best: Math.max(a.best || 0, b.best || 0, a.n || 0, b.n || 0) });
+    }
+    if (key === "since") return String(a) <= String(b) ? a : b;
+    if (typeof a === "number" && typeof b === "number") return Math.max(a, b);
+    if (Array.isArray(a) && Array.isArray(b)) return b.length > a.length ? b : a;
+    if (typeof a === "object" && typeof b === "object" && !Array.isArray(a) && !Array.isArray(b)) {
+      const out = {};
+      Object.keys(a).concat(Object.keys(b)).forEach((k) => { if (!(k in out)) out[k] = merge(a[k], b[k], k); });
+      return out;
+    }
+    return a;
+  }
+  App.prototype.progressNow = function () {
+    const out = {};
+    this.st.keys("").forEach((k) => { if (synced(k)) out[k] = this.st.get(k, null); });
+    return out;
+  };
+  App.prototype.pullProgress = async function () {
+    if (!this.cloud || !this.cloud.session()) return false;
+    const r = await this.cloud.rpc("get_progress", {}, true);
+    if (!r.ok) { if (r.error === "signed out") this.cloud.st.del("session"); return false; }
+    const mine = this.progressNow(), theirs = r.data && typeof r.data === "object" ? r.data : {};
+    const both = merge(mine, theirs);
+    this.quiet = true;
+    Object.keys(both).forEach((k) => { if (synced(k) && JSON.stringify(both[k]) !== JSON.stringify(mine[k])) this.st.set(k, both[k]); });
+    this.quiet = false;
+    await this.pushProgress();
+    return true;
+  };
+  App.prototype.pushProgress = async function () {
+    clearTimeout(this.pushWait); this.pushWait = 0;
+    if (!this.cloud || !this.cloud.session()) return;
+    const r = await this.cloud.rpc("save_progress", { data: this.progressNow() }, true);
+    if (r.ok) { this.quiet = true; this.st.set("syncedAt", Date.now()); this.quiet = false; }
+  };
+
+  // ---- the start: the server, a returning sign-in, and the first count ----------------------
+
+  App.prototype.ready = function () {
+    const cfg = this.o.cloud || root.TRIVIW_CLOUD || null;
+    this.cloud = cfg && cfg.url && cfg.key ? new Cloud(cfg, this.st) : null;
+    this.via = root.URLSearchParams && root.location ? this.linkKind(new URLSearchParams(location.search)) : null;
+    if (!this.cloud) return;
+    const came = this.cloud.takeTokens();
+    if (came === "in") { this.note("signin"); this.after = () => { this.you(); this.say("Signed in. Your progress is saved."); }; }
+    if (came === "failed") this.after = () => { this.you(); this.say("That sign-in link didn't work. It may have run out: ask for a new one."); };
+    // Anything saved while signed in goes to the server a few seconds later, or as the page closes.
+    this.st.changed = (k) => {
+      if (this.quiet || !synced(k) || !this.cloud.session()) return;
+      clearTimeout(this.pushWait);
+      this.pushWait = setTimeout(() => this.pushProgress(), 4000);
+    };
+    document.addEventListener("visibilitychange", () => { if (document.hidden && this.pushWait) this.pushProgress(); });
+    if (this.cloud.session()) this.pullProgress().then((changed) => { if (changed && this.el.dataset.state === "home") this.home(); if (changed && this.el.dataset.state === "you") this.you(); });
+    this.note("open", null, this.via);
+    if (this.after) { const go = this.after; this.after = null; setTimeout(go, 0); }
+  };
+
+  // One anonymous count: what happened, never who. Nothing at all without the server.
+  App.prototype.note = function (kind, mode, what, n) {
+    if (!this.cloud) return;
+    this.cloud.rpc("count_event", { kind: kind, dev: this.dev(), mode: mode || null, what: what || null, n: typeof n === "number" ? n : null });
+  };
+
+  App.prototype.privacyText = function () {
+    return this.cloud
+      ? "Your scores stay on this device unless you sign in to save them. The game counts plays and shares without any names, to see what people enjoy."
+      : "Your scores stay on this device. Nothing is sent anywhere.";
+  };
+
+  // ---- signing in (optional, never a wall) ----------------------------------------------------
+
+  App.prototype.signInBox = function (onSent) {
+    const err = h("p", { class: "ru-err", role: "status" });
+    const email = h("input", { class: "ru-in", type: "email", inputmode: "email", autocomplete: "email", placeholder: "you@example.com", "aria-label": "Your email", enterkeyhint: "send",
+      onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); send.click(); } } });
+    const send = h("button", { class: "ru-btn", type: "button", "data-act": "email-send", text: "Email me a link", onclick: async () => {
+      const v = email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.textContent = "Type your email address first."; email.focus(); return; }
+      send.disabled = true;
+      const r = await this.cloud.emailLink(v);
+      send.disabled = false;
+      if (r === "sent") { box.replaceChildren(h("p", { class: "ru-ok", role: "status", text: "Check your email. We sent a sign-in link to " + v + "." })); if (onSent) onSent(); return; }
+      err.textContent = r === "busy" ? "Too many emails just now. Try again in a minute." : r === "offline" ? OFFLINE : "Couldn't send the email. Check the address and try again.";
+    } });
+    const box = h("div", { class: "ru-signin" },
+      h("button", { class: "ru-btn ru-btn-primary ru-google", type: "button", "data-act": "google", text: "Continue with Google", onclick: () => this.cloud.google() }),
+      h("p", { class: "ru-or", text: "or" }),
+      h("div", { class: "ru-addrow" }, email, send),
+      err);
+    return box;
+  };
+
+  App.prototype.accountCard = function () {
+    if (!this.cloud) return null;
+    const s = this.cloud.session();
+    if (s) {
+      return h("section", { class: "ru-card ru-account in", "aria-label": "Your account" },
+        h("p", null, "Signed in as ", h("b", { text: s.email || "you" }), ". Your progress is saved on every device you sign in on."),
+        h("button", { class: "ru-btn", type: "button", "data-act": "signout", text: "Sign out", onclick: async () => { await this.cloud.signOut(); this.you(); this.say("Signed out. Your progress stays on this device."); } }));
+    }
+    return h("section", { class: "ru-card ru-account", "aria-labelledby": "ru-save-title" },
+      h("h2", { id: "ru-save-title", class: "ru-account-h", text: "Save your progress" }),
+      h("p", { class: "ru-small", text: "Keep your streaks, medals and notebook on every device. Optional: the game plays the same without it." }),
+      this.signInBox());
+  };
+
+  App.prototype.accountRows = function (from) {
+    if (!this.cloud || !this.cloud.session()) return null;
+    const row = (act, words, sub, fn, danger) => h("button", { class: "ru-row" + (danger ? " ru-row-danger" : ""), type: "button", "data-act": act, onclick: fn },
+      h("span", { class: "tx" }, h("b", { text: words }), sub ? h("small", { text: sub }) : null), icon(PATH.next, 18, "currentColor", 2.4));
+    return [label("Account"), h("div", { class: "ru-card ru-rows" },
+      row("signout", "Sign out", this.cloud.session().email || null, async () => { await this.cloud.signOut(); this.settings(from); this.say("Signed out."); }),
+      row("delete-account", "Delete my account", "Deletes what's saved on the server. This device keeps its progress.", () => this.confirmDeleteAccount(from), true))];
+  };
+
+  App.prototype.confirmDeleteAccount = function (from) {
+    const yes = h("button", { class: "ru-btn ru-btn-danger", type: "button", "data-act": "delete-yes", text: "Delete my account" });
+    const no = h("button", { class: "ru-btn", type: "button", "data-act": "delete-no", text: "Cancel" });
+    const err = h("p", { class: "ru-err", role: "status" });
+    const card = h("section", { class: "ru-stopcard", role: "alertdialog", "aria-modal": "true", "aria-labelledby": "ru-del-title", "aria-describedby": "ru-del-text" },
+      h("h3", { id: "ru-del-title", text: "Delete your account?" }),
+      h("p", { id: "ru-del-text", text: "Your account and the progress saved with it are deleted from the server. This can't be undone. What's on this device stays." }),
+      err, h("div", { class: "ru-actions" }, yes, no));
+    const close = this.overlay(card, null, false);
+    no.addEventListener("click", () => close());
+    yes.addEventListener("click", async () => {
+      yes.disabled = true;
+      const r = await this.cloud.rpc("delete_my_account", {}, true);
+      yes.disabled = false;
+      if (!r.ok && r.error !== "signed out") { err.textContent = OFFLINE; return; }
+      this.st.del("session");
+      close();
+      this.settings(from);
+      this.say("Your account was deleted.");
+    });
+    no.focus({ preventScroll: true });
+  };
+
+  // After the first daily puzzle, once: the moment a streak is worth keeping.
+  App.prototype.endExtras = function (mode) {
+    if (mode !== "daily" || !this.cloud || this.cloud.session() || this.st.get("savePrompted", false)) return null;
+    this.st.set("savePrompted", true);
+    return h("div", { class: "ru-savenote" },
+      h("span", { text: "Keep your streak on every device." }),
+      h("button", { class: "ru-link", type: "button", "data-act": "save-progress", text: "Save your progress", onclick: () => {
+        const card = h("section", { class: "ru-stopcard", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-si-title" },
+          h("h3", { id: "ru-si-title", text: "Save your progress" }),
+          h("p", { text: "Sign in to keep your streaks, medals and notebook on every device. You can keep playing without it." }),
+          this.signInBox(),
+          h("button", { class: "ru-btn", type: "button", "data-act": "not-now", text: "Not now", onclick: () => closeIt() }));
+        const closeIt = this.overlay(card, null, false);
+      } }));
+  };
+
+  T.tally = tally;
+  T.merge = merge;
+  T.drawDebateCard = drawCard;
+})(typeof globalThis !== "undefined" ? globalThis : this);
