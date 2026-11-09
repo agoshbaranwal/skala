@@ -1,0 +1,10 @@
+# The live project's settings that live in this repo. `npx supabase config push` applies them.
+project_id = "triviw"
+
+[auth]
+site_url = "https://triviw.vercel.app"
+additional_redirect_urls = ["https://triviw.vercel.app"]
+
+[functions.remind]
+# The reminder job checks its own secret (REMIND_SECRET), so it doesn't take a sign-in token.
+verify_jwt = false

@@ -11,3 +11,6 @@ tools/dev-cloud/.counts-key
 .vercel
 .env*
 node_modules/
+
+# The Supabase command line keeps its working notes here
+supabase/.temp/

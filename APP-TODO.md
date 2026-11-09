@@ -8,7 +8,7 @@ Expect 3 to 4 weeks, mostly Google's 14-day tester rule. Cost: $124 in the first
 
 ## 1. Decide first (Agosh)
 - [ ] 1. Buy a web address, or stay on triviw.vercel.app. Recommended: buy one now, because shared links and app links depend on it and changing it later breaks them.
-- [ ] 2. Launch with or without the database. Without it, Settle it only works on one phone, progress can't move between devices, and there are no usage numbers. Recommended for the first version: without.
+- [x] 2. Launch with or without the database. **With it: on since 9 Nov 2026.** When building the apps, set the live values for that build so invites work in them (GO-LIVE.md).
 - [ ] 3. Sign up as an individual or a company. An individual is quickest, and the legal name shows as the seller. A company needs extra paperwork.
 - [ ] 4. Choose the public contact email. The stores show it, and the game currently uses his Gmail.
 - [ ] 5. Confirm it stays free with no ads, because the store listing promises that.
@@ -20,7 +20,7 @@ Expect 3 to 4 weeks, mostly Google's 14-day tester rule. Cost: $124 in the first
 - [ ] 9. Create a Google Play Console account: $25 once, with an ID check.
 - [ ] 10. Have a real iPhone and a real Android phone to test on, ideally a cheap Android too.
 - [ ] 11. If buying a web address: buy it (Claude connects it).
-- [ ] 12. If using the database: sign in to Supabase once, approve the Google sign-in setup, make a Gmail app password.
+- [x] 12. Sign in to Supabase once: done 9 Nov 2026. The Google sign-in setup and a Gmail app password are only needed if sign-in is turned on.
 
 ## 3. Build the apps (Claude)
 - [ ] 13. Add the Android app with Capacitor and remove the old Android setup.
@@ -92,5 +92,5 @@ Expect 3 to 4 weeks, mostly Google's 14-day tester rule. Cost: $124 in the first
 - [ ] 66. Update the apps for each year's new iPhone and Android rules.
 - [ ] 67. Refresh the numbers that go stale, regularly.
 - [ ] 68. Rework the Friends games, as he said he would later.
-- [ ] 69. If the database is on: set up the daily job that stops the free plan pausing.
+- [x] 69. The daily job that stops the free plan pausing: on, and its first run passed (9 Nov 2026).
 - [ ] 70. Optional: list it in the Microsoft Store (free).

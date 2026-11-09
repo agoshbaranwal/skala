@@ -751,6 +751,7 @@ def counts():
     check("counts01" in devs and all(re.fullmatch(r"[a-z0-9]{8}", d) for d in devs), "each count carries only a device's random code")
     names = sql("select count(*) from events where concat(kind, dev, mode, what) ~* '(asha|ravi|meena|kabir|kiran|example\\.com|@)'")
     check(names == "0", "no names or email addresses in the counts")
+    check(sql("select count(*) from events where kind = 'open' and n is not null") == "0", "a count with no number stores no number")
     with Chrome(1280, 900) as c:
         c.goto(BASE + "counts.html", settle=0.5)
         type_in(c, "#key", "wrong")
@@ -1745,6 +1746,7 @@ FAULTS = [
     ("today's box cuts a word in two again", CSS, 'html:not([lang="en"]) .ru-today .ru-btn-primary { padding: 0 13px; font-size: 16px; }', 'html:not([lang="en"]) .ru-today .ru-btn-primary { padding: 0 34px; font-size: 19px; }', "langs_wide"),
     ("a long name is cut on the road's tiles", JS, 'if (entry.card.label.length > 15) fitName(it.el.querySelector(".l"), MIN_LABEL_PX);', "", "names_fit"),
     ("a long name is cut in the tray", JS, 'if (nm) { fitName(nm, MIN_HAND_PX);', 'if (nm) {', "names_fit"),
+    ("a count with no number is stored as 100000", "sqlfn", ("create or replace function public.count_event", "case when n is null then null else greatest(-1, least(n, 100000)) end", "20261109000001_count_event_n.sql"), "greatest(-1, least(n, 100000))", "counts"),
     ("nothing counted", JS, "if (!this.cloud) return;\n    this.cloud.rpc(\"count_event\"", "return;\n    this.cloud.rpc(\"count_event\"", "counts"),
 ]
 

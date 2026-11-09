@@ -60,15 +60,19 @@ The sweep is kept: `python3 test/sweep.py 0 en es ...`, and `python3 test/fitlan
 |---|---|
 | `npm test` (game rules, previews, words, language files, decks) | 103 of 103 |
 | `python3 test/final.py` (every part, against the stand-in server and a real Postgres) | 1,096 of 1,096 |
-| `python3 test/final.py faults` (bugs planted on purpose, one at a time) | 52 of 52 caught |
+| `python3 test/final.py faults` (bugs planted on purpose, one at a time) | 53 of 53 caught |
 | `python3 test/play.py` (real play-throughs, 15 minutes) | 2,239 of 2,239 |
 | Fresh readers, one per language, looking at 29 real screens | 13 languages; what they found is fixed |
 | Dark theme, looked at by eye | all 29 screens, in English |
-| Live site, phone and computer | 104 of 104 |
+| Live site, phone and computer, with the database on | 104 of 104 |
+| Live site and live database: invite games and Settle it between two browsers, room rules, outsiders' attempts | 109 of 109, after correcting three checks that expected the wrong answer (the game was right) |
+
+One more check and one more planted bug were added after the full run, for a stored count, and passed on their own. The test data was deleted from the live database afterwards.
 
 ## Not checked
 
 - Real phones: the fire, dragging, sound, vibration and sharing have only been tested in Chrome's phone mode (APP-TODO.md, section 4).
 - A native speaker of each language: every line had a second reader, but not a native one.
-- Invites between two phones on the live site: they need the database, which needs one sign-in by Agosh (GO-LIVE.md, step 1). The rooms themselves are tested against a real Postgres and a stand-in server.
+- Invites between two real phones: they were played between two separate browsers on the live site, not two handsets, and not through WhatsApp's own link opening.
+- A real evening reminder arriving on a phone: the hourly job is installed and answers, and browsers without a phone can't receive one.
 - Safari and Firefox: only Chrome ran these checks.
