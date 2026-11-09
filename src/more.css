@@ -214,6 +214,7 @@ button.ru-item { cursor: pointer; }
 @container rankup (min-width: 900px) {
   .ru-fcard { min-height: 300px; padding: 28px; }
   .ru-fcard b { font-size: 34px; }
+  html:not([lang="en"]) .ru-fcard b { font-size: 27px; }
   .ru-fcard small { font-size: 18px; }
   .ru-fcard em { font-size: 16px; }
   .ru-x-tot { padding-top: 26px; }
@@ -321,7 +322,9 @@ button.ru-item { cursor: pointer; }
 @keyframes ru-count-in { from { transform: scale(0.5); opacity: 0; } 60% { opacity: 1; } to { transform: scale(1); opacity: 1; } }
 
 /* ---- languages ---- */
-.ru-flag { flex: none; display: inline-flex; border-radius: 50%; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(10, 6, 30, 0.14); }
+.ru-flag { position: relative; flex: none; display: inline-flex; border-radius: 50%; overflow: hidden; }
+/* A ring drawn over the picture, so a white flag (Japan, Indonesia, Korea) keeps its edge on a white sheet. */
+.ru-flag::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(10, 6, 30, 0.2); pointer-events: none; }
 .ru-flag svg { display: block; }
 .ru-lang { flex: none; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: var(--ru-lift); display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .ru-lang:active { transform: scale(0.94); }
@@ -360,10 +363,33 @@ html[lang="ja"] .ru-herobig, html[lang="ja"] .ru-herotop, html[lang="ja"] .ru-x-
 /* Other languages run longer: a button's words may take two lines, a name in the tray two lines (then its description one). */
 html:not([lang="en"]) .ru-actions-row .ru-btn { line-height: 1.08; padding: 2px 5px; overflow-wrap: anywhere; }
 html:not([lang="en"]) .ru-hand-name { -webkit-line-clamp: 2; line-clamp: 2; }
-.ru-hand-text[data-two] .ru-hand-detail { -webkit-line-clamp: 1; line-clamp: 1; }
+@container rankup (max-width: 899.98px) { .ru-hand-text[data-two] .ru-hand-detail { -webkit-line-clamp: 1; line-clamp: 1; } }
 
 .ru-mtrack .stop em { white-space: nowrap; }
 html:not([lang="en"]) .ru-actions-row .ru-btn { font-size: 13px; }
-html:not([lang="en"]) .ru-lvlpop { width: 240px; margin-left: -120px; }
-html[lang="es"] .ru-seg button svg { display: none; }
+/* Only the phone's drop-down: from 900 up the same element is the row of three in the top bar. */
+@container rankup (max-width: 899.98px) { html:not([lang="en"]) .ru-lvlpop { width: 240px; margin-left: -120px; } }
+html:not([lang="en"]) .ru-seg button svg { display: none; }
 html:not([lang="en"]) .ru-bubble .chip { white-space: normal; }
+
+/* The sweep across every language and screen width (9 Nov 2026): whole names, whole words, nothing pushed out. */
+html[lang="ja"] .ru-tile .l, html[lang="ja"] .ru-hold .l, html[lang="ja"] .ru-hand-name { word-break: normal; }
+html:not([lang="en"]) .ru-case-item .nm { hyphens: auto; overflow-wrap: anywhere; }
+@container rankup (min-width: 900px) {
+  .ru-hand { padding-right: 52px; } /* the "?" sits in this space: no name runs under it */
+  .ru-hand-text { width: 100%; } /* so a word too long for the card shows up as too long, and the name is made to fit */
+  .ru-hand-name, html:not([lang="en"]) .ru-hand-name { -webkit-line-clamp: 3; line-clamp: 3; }
+  .ru-hand-detail { -webkit-line-clamp: 4; line-clamp: 4; }
+}
+@container rankup (max-width: 405px) {
+  html:not([lang="en"]) .ru-today .ru-btn-primary { padding: 0 13px; font-size: 16px; }
+}
+@container rankup (max-width: 379px) {
+  html:not([lang="en"]) .ru-actions-row .ru-btn { font-size: 12px; padding: 2px 3px; }
+  html:not([lang="en"]) .ru-today h2 { font-size: 18px; }
+  html:not([lang="en"]) .ru-today .sub { font-size: 13px; }
+}
+@container rankup (max-width: 359px) {
+  html:not([lang="en"]) .ru-today .ru-cal { display: none; }
+}
+html:not([lang="en"]) .ru-bubble { hyphens: auto; }

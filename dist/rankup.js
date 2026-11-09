@@ -634,7 +634,7 @@
     { code: "ko", name: "한국어", flag: "kr" },
     { code: "zh", name: "简体中文", flag: "cn" }
   ];
-  const STAMPS = {"de":"6c0b2fa4f1","es":"2c23029f27","fr":"ca129a52a3","id":"1ddddab09c","it":"bbe60e6374","ja":"8f7527e2f5","ko":"212294e187","nl":"65a46403b0","pt":"58daa3fab2","ru":"34072177a6","tr":"fd93a7b2d2","zh":"ffcf9ed6ad"};
+  const STAMPS = {"de":"165827f8b4","es":"2c23029f27","fr":"ca129a52a3","id":"a4dc735acb","it":"bbe60e6374","ja":"8f7527e2f5","ko":"212294e187","nl":"85939f9316","pt":"9641a732c3","ru":"34072177a6","tr":"fd93a7b2d2","zh":"ffcf9ed6ad"};
   const fill = (s, p) => (p ? String(s).replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m)) : String(s));
   // Russian typography: a one-letter word never ends a line, and "12-дневную" never breaks at its hyphen.
   const polish = (s) => (I.lang === "ru" ? String(s).replace(/(^|[\s(])([вкоусиаВКОУСИА])\s/g, "$1$2\u00A0").replace(/(\d)-(?=[а-яё])/g, "$1\u2011") : s);
@@ -912,6 +912,7 @@
   const TILE_H = 68, GAP_H = 40, P_MIN = 108, P_MAX = 146, PAD_B = 62, PAD_T = 112, FLAG_Y = 78, ROOM = 148;
   // The smallest a number on a tile may shrink to.
   const MIN_VALUE_PX = 13;
+  const MIN_LABEL_PX = 10, MIN_HAND_PX = 13;
   // World Tour: how long it runs, and how many tiles at each stop.
   const TOUR_STOPS = 8, TOUR_TILES = 5;
   const VERSION = "1.2.0";
@@ -989,7 +990,19 @@
     el.style.fontSize = "";
     if (el.scrollWidth <= el.clientWidth) return;
     const size = parseFloat(getComputedStyle(el).fontSize);
-    el.style.fontSize = Math.max(min, Math.floor((size * el.clientWidth / el.scrollWidth) * 10) / 10) + "px";
+    let px = Math.max(min, Math.floor((size * el.clientWidth / el.scrollWidth) * 10) / 10);
+    el.style.fontSize = px + "px";
+    while (px > min && el.scrollWidth > el.clientWidth) { px = Math.max(min, px - 0.5); el.style.fontSize = px + "px"; }
+  }
+  /* A name that needs more room than its box has: a little smaller, so the whole name shows and no long
+   * word runs under the "?". Names that fit are left exactly as they were. */
+  function fitName(el, min) {
+    el.style.fontSize = "";
+    el.style.overflowWrap = "normal"; // measured as whole words: a word that doesn't fit counts as too big, not as two pieces
+    const over = () => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth;
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while (size > min && over()) { size = Math.max(min, size - 0.5); el.style.fontSize = size + "px"; }
+    el.style.overflowWrap = over() ? "" : "normal"; // only a name too long even at the smallest size may be split
   }
   function plural(n, one, many) { return tn(n, one, many); }
   function hoursLeft(ms) {
@@ -2496,6 +2509,7 @@
       it.el.dataset.index = String(i);
       it.el.style.width = this.tileW + "px";
       fitText(it.el.querySelector(".v"), MIN_VALUE_PX);
+      if (entry.card.label.length > 15) fitName(it.el.querySelector(".l"), MIN_LABEL_PX);
     });
     for (const [id, it] of this.items) if (!keep.has(id)) { it.el.remove(); if (it.deco) it.deco.remove(); this.items.delete(id); }
     this.colourAll();
@@ -2731,7 +2745,8 @@
       h("span", { class: "ru-q", text: "?" }));
     this.tray.append(h("div", { class: "ru-tray-title", text: tx("Next tile") }), h("div", { class: "ru-tray-row" }, hand));
     this.hand = hand;
-    if (I.lang !== "en") { const nm = hand.querySelector(".ru-hand-name"); if (nm && nm.getBoundingClientRect().height > parseFloat(getComputedStyle(nm).fontSize) * 1.5) nm.parentElement.dataset.two = ""; }
+    const nm = hand.querySelector(".ru-hand-name");
+    if (nm) { fitName(nm, MIN_HAND_PX); if (I.lang !== "en" && nm.getBoundingClientRect().height > parseFloat(getComputedStyle(nm).fontSize) * 1.5) nm.parentElement.dataset.two = ""; }
     hand.addEventListener("keydown", (e) => this.handKeys(e));
     this.updateStatus();
   };
@@ -2835,6 +2850,7 @@
     const w0 = phase === "drag" && touch && !this.reduce ? Math.max(this.tileW + 6, Math.min(hr.width, this.game.clientWidth - 12)) : this.tileW + 6;
     el.style.width = w0 + "px";
     this.game.append(el);
+    if (this.g.hand.label.length > 15) fitName(el.querySelector(".l"), MIN_LABEL_PX);
     this.holdEl = el;
     const x = hr.left - gr.left + hr.width / 2, y = hr.top - gr.top + hr.height / 2;
     this.hold = { x, y, vx: 0, vy: 0, tx: x, ty: y, onRung: false, rungY: null, w: w0, vw: 0, w0: w0 };
@@ -3647,6 +3663,9 @@
     _: { refill: refill, WAYS: WAYS, tx: tx, tn: tn, tnw: tnw, rich: rich, sayLines: sayLines, rangeOf: rangeOf, segment: segment, setting: setting, SAY: SAY, App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars,
       PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars, endArt: endArt, MEDALS: MEDALS, hoursLeftFn: hoursLeft, win: win },
     fitText: fitText,
+    fitName: fitName,
+    MIN_LABEL_PX: MIN_LABEL_PX,
+    MIN_HAND_PX: MIN_HAND_PX,
     spring: spring,
     icons: ICONS,
     drawShare: drawShare,

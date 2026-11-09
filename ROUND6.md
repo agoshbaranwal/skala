@@ -18,7 +18,7 @@ His note, what it became, and how each is held in place.
 | Tiles | 2,319 tiles per language (names, lines, facts) translated in full, with the form each name takes mid-sentence |
 | A second reader | A separate reader compared every line of every language with the English: **5,273 corrections**. Real catches: Gandhi called "Führer" in German, "Male" (bad) for the capital of the Maldives, a Korean slur for the mute swan, "Porcupine" for hedgehog in Brazil, film titles left in Taiwanese forms on the mainland file |
 | The interface | 647 lines per language written by one translator and rewritten where needed by a second, who read real sentences the game builds from real tiles |
-| The machines | Every line present, every placeholder kept, plural forms right for each language, no number changed (centuries and decades written the local way were read by people), no English left, nothing cut off on a 360-pixel phone |
+| The machines | Every line present, every placeholder kept, plural forms right for each language, no number changed (centuries and decades written the local way were read by people), no English left, the interface's words fit a 360-pixel phone |
 
 Every number on a tile is written the language's way (1,2 Mio. in German, 120万 in Japanese, 500 v. Chr.). Sentences like "15 times taller than the Eiffel Tower" are rebuilt for each language's grammar (`say` and `cmp` in `i18n/<code>.json`); `I.join` in `src/i18n.js` handles de + el = del and its cousins. A link shared from another language has its preview in that language with a picture that carries no words.
 
@@ -36,13 +36,37 @@ Every number on a tile is written the language's way (1,2 Mio. in German, 120万
 - `src/friends.js`: rooms and pass the phone. `supabase/migrations/20261109000000_rooms.sql`: the room's tables and functions (7 days, first names and scores only).
 - `scripts/i18n-keys.mjs`: finds every line the game can show. `test/i18n.test.mjs` fails if one escaped.
 
+## Found after the first push, by looking at the live site
+
+Every automated check had passed. Looking at the live screens found what they couldn't see, because the reading of screens had only been done at phone size:
+
+| Found | Fixed | Held by |
+|---|---|---|
+| On a computer, in every language but English, the difficulty row slid under the sidebar (a rule meant for the phone's drop-down) | The rule now applies only below 900 wide | `langs_wide` |
+| Today's box broke a Russian word in two next to a long Continue button | Roomier button and heading on small phones | `langs_wide` |
+| White flags (Japan, Indonesia, Korea) lost their edge on the white list | A thin ring drawn over the flag | looked at |
+| Long names were cut on the road's tiles and in the tray; on a computer some ran under the "?", in English too | `fitName` in `src/ui.js`: a name that doesn't fit gets a little smaller, and never gets cut in two | `names_fit` |
+| Sound's Off button spilled in French and Italian; German Challenge at small sizes; a Turkish title on the Friends cards | Sized for it | the sweep below |
+
+**The sweep:** 13 languages at 6 screen widths (320 to 1280) over about 25 screens each, looking for words cut in two, cut-off text, buttons covered or pushed off screen, and text on text. At the end: no word cut in two, no button spilling, nothing off screen. What it still lists is the mode bar passing over headings while scrolling, and tiles caught mid-slide.
+
+**Every name, measured on the real tile and tray in every language:** at 390 wide and up, none is cut. At 320 to 360, between 0 and 15 of the 2,319 tiles per language (very long film titles) end in "…"; tapping the tile shows the whole name.
+
 ## Checks at ship (9 Nov 2026)
 
 | Check | Result |
 |---|---|
 | `npm test` (game rules, previews, words, language files, decks) | 103 of 103 |
-| `python3 test/final.py` (every part, against the stand-in server and a real Postgres) | 991 of 991 |
-| `python3 test/final.py faults` (bugs planted on purpose, one at a time) | 48 of 48 caught |
-| `python3 test/play.py` (real play-throughs, 15 minutes) | 2,241 of 2,241 |
+| `python3 test/final.py` (every part, against the stand-in server and a real Postgres) | 1,096 of 1,096 |
+| `python3 test/final.py faults` (bugs planted on purpose, one at a time) | 52 of 52 caught |
+| `python3 test/play.py` (real play-throughs, 15 minutes) | 2,239 of 2,239 |
 | Fresh readers, one per language, looking at 29 real screens | 13 languages; what they found is fixed |
 | Dark theme, looked at by eye | all 29 screens, in English |
+| Live site, phone and computer | LIVE_RESULT |
+
+## Not checked
+
+- Real phones: the fire, dragging, sound, vibration and sharing have only been tested in Chrome's phone mode (APP-TODO.md, section 4).
+- A native speaker of each language: every line had a second reader, but not a native one.
+- Invites between two phones on the live site: they need the database, which needs one sign-in by Agosh (GO-LIVE.md, step 1). The rooms themselves are tested against a real Postgres and a stand-in server.
+- Safari and Firefox: only Chrome ran these checks.

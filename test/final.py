@@ -1620,7 +1620,73 @@ def langs():
         r = c.eval("const e = document.querySelector('.ru-lang'); const b = e.getBoundingClientRect(); return [b.width, b.left, getComputedStyle(e).visibility]")
         check(r[0] > 20 and r[2] == "visible", "a computer shows the flag too %s" % r)
 
-PARTS = {"room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
+BROKEN_WORDS = r"""return (() => {
+  const out = [], root = document.querySelector('.ru');
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const n = walker.currentNode, p = n.parentElement;
+    if (!n.textContent.trim() || !p || p.closest('[aria-hidden=true],.ru-sr,svg')) continue;
+    const s = getComputedStyle(p); if (s.hyphens === 'auto' || s.visibility === 'hidden' || s.display === 'none') continue;
+    const h = parseFloat(s.fontSize) * 0.6, re = /[\p{L}\p{N}]{4,}/gu; let m;
+    while ((m = re.exec(n.textContent))) {
+      if (/[぀-ヿ㐀-鿿]/.test(m[0])) continue;
+      const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+      const tops = []; for (const b of r.getClientRects()) if (b.width > 0.5 && !tops.some(t => Math.abs(t - b.top) < h)) tops.push(b.top);
+      if (tops.length > 1) out.push(m[0]);
+    }
+  }
+  return out;
+})()"""
+def langs_wide():
+    """Found by looking at the live site on 9 Nov 2026: a rule meant for phones pushed the difficulty row under the
+    computer's sidebar in every language but English, and Today's box broke a Russian word in two."""
+    for code in LANG_CODES:
+        with Chrome(1280, 860) as c:
+            c.resize(1280, 860, dpr=1); fresh(c, extra={"lang": code, "installNudge": "done"}); wait_state(c, "home", 8); time.sleep(0.2)
+            r = c.eval("const t = document.querySelector('.ru-hometop').getBoundingClientRect(), all = [...document.querySelectorAll('.ru-level')]; return { left: all[0].getBoundingClientRect().left, top: t.left, n: all.length, press: all.every(e => { const b = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)); }) }")
+            check(r["n"] == 3 and r["left"] >= r["top"] - 1 and r["press"], code + ": on a computer all three difficulties show and can be pressed %s" % r)
+            w = c.eval(BROKEN_WORDS); check(not w, code + ": no word cut in two on a computer's home %s" % w[:4])
+            c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(0.2)
+            w = c.eval(BROKEN_WORDS); check(not w, code + ": no word cut in two on a computer's Friends %s" % w[:4])
+            c.resize(1024, 768, dpr=1); time.sleep(0.25)
+            w = c.eval(BROKEN_WORDS); check(not w, code + ": nor at 1024 wide %s" % w[:4])
+        for width, height in ((360, 780), (320, 640)):
+            c = Chrome(width, height, mobile=False)
+            try:
+                c.resize(width, height, dpr=2); fresh(c, extra={"lang": code, "installNudge": "done", "streak": {"n": 128, "last": None, "best": 130, "freezes": 1, "played": [], "frozen": []}}); wait_state(c, "home", 8)
+                c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_state(c, "ready"); time.sleep(0.4)
+                place(c, True, 1.6)
+                c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home"); time.sleep(0.35)
+                check("" != text_of(c, ".ru-today .ru-btn-primary"), code + ": today's box shows Continue at %d wide" % width)
+                w = c.eval(BROKEN_WORDS); check(not w, code + ": no word cut in two on the home at %d wide %s" % (width, w[:4]))
+            finally:
+                c.close()
+
+def names_fit():
+    """A long name shows whole: on the road's tiles and in the tray, on a phone and on a computer."""
+    was = _cdp.INIT_SCRIPT
+    # Every tile in every deck gets a very long name, through the game's real path.
+    _cdp.INIT_SCRIPT = (was or "") + """; { const f = window.fetch; window.fetch = (u, o) => f(u, o).then(r => { if (!String(u).includes('decks.json')) return r; return r.json().then(d => { d.decks.forEach(x => x.cards.forEach((c, i) => { c.label = 'Extraordinarily Long Superlative Words'; })); return new Response(JSON.stringify(d), { headers: { 'content-type': 'application/json' } }); }); }); }"""
+    try:
+        for name, w, h in (("phone", 390, 844), ("small phone", 320, 640), ("computer", 1280, 860)):
+            c = Chrome(w, h, mobile=False)
+            try:
+                c.resize(w, h, dpr=2 if w < 768 else 1); fresh(c, extra={"installNudge": "done"}); wait_state(c, "home", 8)
+                c.eval("document.querySelector('.ru-region:not(.ru-quickrow) .ru-cat[data-deck=height]').click(); return 1"); wait_state(c, "ready"); time.sleep(0.4)
+                check(c.eval("return document.querySelector('.ru-hand-name').textContent").startswith("Extraordinarily"), name + ": the long names are in the game")
+                r = c.eval("const n = document.querySelector('.ru-hand-name'), q = document.querySelector('.ru-q'); const g = document.createRange(); g.selectNodeContents(n); let right = 0; for (const b of g.getClientRects()) right = Math.max(right, b.right); return { cut: n.scrollHeight > n.clientHeight + 1, abs: getComputedStyle(q).position === 'absolute', right, q: q.getBoundingClientRect().left }")
+                if name != "small phone": check(not r["cut"], name + ": the whole name shows in the tray %s" % r)
+                if r["abs"]: check(r["right"] <= r["q"] + 1, name + ": and it stops short of the question mark %s" % r)
+                place(c, True, 1.6); place(c, True, 1.6)
+                bad = c.eval("return [...document.querySelectorAll('.ru-tile .l')].filter(l => l.scrollHeight > l.clientHeight + 1).length")
+                n = c.eval("return document.querySelectorAll('.ru-tile .l').length")
+                check(n >= 2 and bad == 0, name + ": the whole name shows on every tile on the road (%d of %d cut)" % (bad, n))
+            finally:
+                c.close()
+    finally:
+        _cdp.INIT_SCRIPT = was
+
+PARTS = {"langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
@@ -1675,6 +1741,10 @@ FAULTS = [
     ("numbers keep English formatting", JS, "if (root.RankUpEngine) root.RankUpEngine.setLocale(I.format);", "", "langs"),
     ("the phone's language is ignored", JS, "const code = saved && LANGS.some((x) => x.code === saved) ? saved : I.device();", 'const code = saved && LANGS.some((x) => x.code === saved) ? saved : "en";', "langs"),
     ("a language's top bar spills over the phone", CSS, ".ru-lvlbtn .chev { display: none; }", ".ru-lvlbtn { min-width: 170px; }", "langs"),
+    ("the difficulty row goes under the computer's sidebar", CSS, '@container rankup (max-width: 899.98px) { html:not([lang="en"]) .ru-lvlpop { width: 240px; margin-left: -120px; } }', 'html:not([lang="en"]) .ru-lvlpop { width: 240px; margin-left: -120px; }', "langs_wide"),
+    ("today's box cuts a word in two again", CSS, 'html:not([lang="en"]) .ru-today .ru-btn-primary { padding: 0 13px; font-size: 16px; }', 'html:not([lang="en"]) .ru-today .ru-btn-primary { padding: 0 34px; font-size: 19px; }', "langs_wide"),
+    ("a long name is cut on the road's tiles", JS, 'if (entry.card.label.length > 15) fitName(it.el.querySelector(".l"), MIN_LABEL_PX);', "", "names_fit"),
+    ("a long name is cut in the tray", JS, 'if (nm) { fitName(nm, MIN_HAND_PX);', 'if (nm) {', "names_fit"),
     ("nothing counted", JS, "if (!this.cloud) return;\n    this.cloud.rpc(\"count_event\"", "return;\n    this.cloud.rpc(\"count_event\"", "counts"),
 ]
 
