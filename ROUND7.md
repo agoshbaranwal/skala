@@ -23,7 +23,7 @@ His note, what it became, and how each is held in place.
 | `python3 test/final.py faults` | 57 of 57 caught. One slipped at first (a wrong tile not breaking the run): the test was too weak, so it was strengthened and caught on the re-run |
 | `python3 test/play.py` | 2,234 passed. The one crash was the test tapping before a busy machine had drawn the home; it now waits, and World Tour passes 42 of 42 |
 | Filmed frame by frame and looked at | idle, tap, every mood, every moment |
-| Live site | LIVE_RESULT |
+| Live site | 118 of 118, phone and computer, with the database on |
 
 ## Not checked
 
