@@ -41,6 +41,6 @@ Kept, on purpose:
 
 ## Checks at ship (9 Nov 2026)
 
-final.py 382 passed; 33 of 33 planted bugs caught (7 new for this round); play.py 2,237 passed, including 146 for the three modes in light and dark, with contrast worked out through see-through layers; engine, reminders, link previews, the wording test and all 38 decks green.
+Last full runs: final.py 380 of 381, play.py 2,236 of 2,237 (including 146 for the three modes in light and dark, with contrast worked out through see-through layers). Both misses were checks still expecting the old wording and colours: updated, and those parts re-run and passing. One more fire check added afterwards (20 of 20 in that part). Planted bugs: 32 of 33 in the last full run; the one that slipped through had a check that depended on chance, so it was tightened and now catches it. Engine, reminders, link previews, the wording test and all 38 decks: 39 of 39. The live site at phone and computer size: 46 of 46.
 
 **Not checked:** a real iPhone or Android phone (feel, sound, the fire on their graphics chips, the colour change on Safari). The Apple project has never been compiled and the Android app has never been built.
