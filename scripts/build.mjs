@@ -8,12 +8,15 @@ import { createHash } from "node:crypto";
 const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(1) + " KB (" + (zlib.gzipSync(s).length / 1024).toFixed(1) + " KB gzipped)";
 const banner = "/*! Triviw — put things in order. (c) Agosh Baranwal. */\n";
 
-const js = banner + ["src/engine.js", "src/ui.js", "src/flame.js", "src/more.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
+const js = banner + ["src/engine.js", "src/native.js", "src/art.js", "src/ui.js", "src/flame.js", "src/more.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
 const css = banner + ["src/rankup.css", "src/more.css", "src/flame.css"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
 
 // Every deck in one file, so a page needs one request instead of one per deck.
 const index = JSON.parse(fs.readFileSync("decks/index.json", "utf8"));
-const decks = JSON.stringify({ decks: index.decks.map((d) => JSON.parse(fs.readFileSync("decks/" + d.file, "utf8"))) });
+const allDecks = index.decks.map((d) => JSON.parse(fs.readFileSync("decks/" + d.file, "utf8")));
+const decks = JSON.stringify({ decks: allDecks });
+// The link-preview function names the category from this (api/preview.js).
+fs.writeFileSync("api/names.json", JSON.stringify(Object.fromEntries(allDecks.map((d) => [d.id, d.name])), null, 0) + "\n");
 
 // A guard: on 4 Nov 2026 a bad text replacement inflated the stylesheet to
 // 35 MB and the build shipped it. Refuse anything far past the real sizes, before writing.
@@ -58,7 +61,7 @@ const page = fs.readFileSync("index.html", "utf8")
 fs.writeFileSync("index.html", page);
 
 // The offline copy: this version's files, saved when the game is first opened.
-const icons = ["icons/icon-192.png", "icons/icon-512.png", "icons/apple-180.png", "icons/favicon-32.png"];
+const icons = ["icons/icon-192.png", "icons/icon-512.png", "icons/apple-180.png", "icons/favicon-32.png"].concat(fs.existsSync("fire") ? fs.readdirSync("fire").filter((f) => f.endsWith(".webp")).map((f) => "fire/" + f) : [], fs.existsSync("fonts") ? fs.readdirSync("fonts").filter((f) => f.endsWith(".woff2")).map((f) => "fonts/" + f) : []);
 const files = ["./", "config.js", assets.css, assets.js, assets.decks, "manifest.webmanifest"].concat(icons);
 const sw = fs.readFileSync("src/sw.js", "utf8")
   .replace("__VERSION__", stamp(page + css + js + decks + config))
@@ -67,9 +70,10 @@ fs.writeFileSync("sw.js", sw);
 
 // site/ holds only what players get, so the scripts, tests and notes stay private.
 fs.rmSync("site", { recursive: true, force: true });
-const extra = ["robots.txt", "sitemap.xml", "privacy.html"]
+const extra = ["robots.txt", "sitemap.xml", "privacy.html", "fire.html"]
   .concat(fs.readdirSync("icons").filter((f) => f.endsWith(".png")).map((f) => "icons/" + f))
   .concat(fs.existsSync("splash") ? fs.readdirSync("splash").filter((f) => f.endsWith(".png")).map((f) => "splash/" + f) : [])
+  .concat(fs.existsSync("og") ? fs.readdirSync("og").filter((f) => f.endsWith(".jpg")).map((f) => "og/" + f) : [])
   .concat(fs.existsSync("shots") ? fs.readdirSync("shots").filter((f) => f.endsWith(".png")).map((f) => "shots/" + f) : [])
   .concat(fs.existsSync(".well-known") ? fs.readdirSync(".well-known").map((f) => ".well-known/" + f) : []);
 for (const f of new Set(["index.html", "config.js", "counts.html", "sw.js", "manifest.webmanifest", "og.png", "dist/rankup.js", "dist/rankup.css", "dist/decks.json"].concat(icons, extra))) {

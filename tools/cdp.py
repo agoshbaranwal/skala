@@ -23,6 +23,9 @@ import websocket   # websocket-client
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
+# A script to run at the start of every page of every browser this module opens (tests use it).
+INIT_SCRIPT = None
+
 # Every browser this module opens, so a crash, a Ctrl-C or a plain `return` can never leave one
 # resident. A leaked headless Chrome is ~11 processes and well over a gigabyte, and it does not
 # exit on its own: the machine just gets hot.
@@ -85,6 +88,7 @@ class Chrome:
         self._id = 0
         self.send("Page.enable"); self.send("Runtime.enable"); self.send("Log.enable")
         self.send("Runtime.evaluate", expression="1")   # warm
+        if INIT_SCRIPT: self.send("Page.addScriptToEvaluateOnNewDocument", source=INIT_SCRIPT)
         # Headless clamps --window-size to a 500px minimum, so a phone-width request silently
         # renders at 500 and every "mobile" screenshot is a lie. Always drive the width through
         # the device-metrics override, which has no floor.

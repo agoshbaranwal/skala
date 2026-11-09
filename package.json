@@ -7,7 +7,22 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "decks": "node scripts/check-decks.mjs",
-    "test": "node --test test/engine.test.mjs test/remind.test.mjs && node scripts/check-decks.mjs",
-    "play": "python3 test/play.py"
+    "test": "node --test test/engine.test.mjs test/remind.test.mjs test/preview.test.mjs && node scripts/check-decks.mjs",
+    "play": "python3 test/play.py",
+    "ios": "node scripts/build.mjs && npx cap sync ios && npx cap open ios",
+    "android": "cd android && npx @bubblewrap/cli@latest build",
+    "store-shots": "python3 tools/store-shots.py"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.0",
+    "@capacitor/core": "^8.6.0",
+    "@capacitor/filesystem": "^8.1.5",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.6.0",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/share": "^8.0.3",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4"
   }
 }

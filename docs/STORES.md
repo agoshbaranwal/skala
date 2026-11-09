@@ -1,70 +1,62 @@
-# Triviw in the app stores: what is ready, and the steps only Agosh can do
+# Triviw in the app stores: what is ready, and what only Agosh can do
 
-Researched 9 Nov 2026 (sources in the round-3 notes). The game is a web app (PWA): one code base for the
-web, Android, iPhone, iPad, Mac and Windows. Everything the stores need that can be made without his
-accounts is made and in the repo. Each store needs his own developer account, so the last steps are his.
+Researched 9 Nov 2026 against the stores' own pages (requirements below). One code base: the web app, wrapped for
+each store. Everything that can be made without his paid accounts is made and in the repo.
 
-## Ready now (nothing to do)
-- **Install from the browser:** Chrome and Edge (Android, Windows, Mac, Linux) offer "Install app" with the
-  richer install dialog (screenshots + description in `manifest.webmanifest`). Safari: Share > Add to Home
-  Screen (iPhone/iPad) and File > Add to Dock (Mac). It opens full screen, works offline, has its own icon,
-  splash screens on every iPhone and iPad (`splash/`), and long-press shortcuts (Today's puzzle, Your streak).
-- **Icons:** `icons/` (any, maskable, monochrome, apple-touch, favicon, shortcuts). Remake them all with
-  `python3 tools/make-assets.py` if the mark changes.
-- **Privacy policy:** https://triviw.vercel.app/privacy.html (both stores ask for this link).
-- **Store text:** `store/LISTING.md` (names, descriptions, keywords, rating and data-safety answers).
+## Ready now
+| Piece | Where |
+|---|---|
+| The iPhone and iPad app project (Xcode, app id `com.agoshbaranwal.triviw`, icon, launch screen, privacy file, plugins) | `ios/` |
+| Things that make it a real app, not a website (Apple's rule 4.2): the game's files inside the app, works with no connection, phone-storage progress, real haptics, the phone's share sheet, an evening reminder set on the phone | `src/native.js`, plugins in `package.json` |
+| The Android app's settings (Trusted Web Activity) | `android/twa-manifest.json` |
+| Store pictures: iPhone 6.9" and 6.3", iPad 13", Android phone, Google Play feature graphic | `store/screens/` |
+| Store text, rating and data-safety answers | `store/LISTING.md` |
+| Privacy policy (a link inside the app too: Settings) | https://triviw.vercel.app/privacy.html |
+| Install from the browser: Chrome and Edge one click; Safari Add to Home Screen; icons, splash screens, shortcuts, offline | done, live |
 
-## Google Play (Android): about 30 minutes of his time, then Google's review
-Google calls a PWA in the Play Store a Trusted Web Activity. The tool is Bubblewrap; it downloads its own Java
-and Android SDK the first time (about 1 GB) and asks you to accept Android's SDK licence, which is why it is
-your step. `android/twa-manifest.json` is filled in already.
+Not built or run here: this Mac has no Xcode and no Android SDK, so the two app projects have never been compiled or
+opened on a device. The first build is where anything wrong would show.
 
-1. Make a Play Console account (once, $25, ID check): https://play.google.com/console
-   New personal accounts must run a closed test with 12 testers for 14 days before going to production.
-2. In Terminal, in this folder:
-   ```
-   cd android && npx @bubblewrap/cli@1.27.0 build
-   ```
-   The first run asks to install Java and the Android SDK (say yes), to accept the SDK licence, and for two
-   passwords for the signing key it creates (`android/android.keystore`). Keep that file and the passwords
-   safe and out of git: every update must be signed with it.
-3. It writes `app-release-bundle.aab`. In Play Console: Create app > Production (or Closed testing) > upload it.
-4. Play Console > Setup > App integrity: copy the **SHA-256** of the "App signing key". Then run
-   ```
-   node scripts/assetlinks.mjs <that SHA-256> <your upload key's SHA-256>
-   ```
-   (the second one is printed by `npx @bubblewrap/cli@1.27.0 fingerprint list` in `android/`). Commit and
-   push: the site then proves the app is yours and the app opens with no browser bar.
-5. Fill in the store listing from `store/LISTING.md`, the content rating, the data safety form and the
-   privacy policy link; send for review.
+## Before any store: a domain of his own (recommended, not required)
+The Android app and players' saved progress are tied to the web address. Moving off `triviw.vercel.app` later means a
+new listing and players starting again. If he buys one: add it in Vercel, then change the address in `index.html`,
+`robots.txt`, `sitemap.xml`, `privacy.html`, `api/preview.js` users, `android/twa-manifest.json` before packaging.
 
-No Java at all: https://www.pwabuilder.com > enter https://triviw.vercel.app > Package for stores > Android
-makes the same signed bundle in the browser.
+## Google Play (Android)
+Rules that matter (support.google.com/googleplay/android-developer): target API 36 (Bubblewrap sets it); a new personal
+account needs a closed test with **12 testers for 14 days in a row** before it can apply for production, then about a
+week's review; data safety form, content rating and privacy policy even when collecting nothing.
 
-## Apple App Store (iPhone, iPad): needs Xcode (free) and the developer programme ($99 a year)
-Apple only builds iPhone apps with Xcode on a Mac. This Mac has the Command Line Tools but not Xcode.
-Apple rejects apps that are "just a website" (guideline 4.2), so the iPhone app should carry the game's own
-files inside it (it does: Capacitor copies `site/` into the app, so it plays with no connection).
-1. Install Xcode from the Mac App Store, open it once, accept its licence.
-2. Join the Apple Developer Program: https://developer.apple.com/programs/
-3. In Terminal, in this folder:
-   ```
-   npm run build && npx @capacitor/cli@8 add ios && npx @capacitor/cli@8 sync ios && npx @capacitor/cli@8 open ios
-   ```
-   (`capacitor.config.json` is ready: app id com.agoshbaranwal.triviw, the files from `site/`.)
-4. In Xcode: pick your team under Signing, set the version, Product > Archive > Distribute > App Store Connect.
-5. In App Store Connect: the listing from `store/LISTING.md`, screenshots (iPhone 1206x2622; iPad 2064x2752 if
-   iPad is on), App Privacy answers, the privacy policy link, the age rating questionnaire; submit.
+1. Make a Play Console account (once, $25, ID check and an Android phone): https://play.google.com/console
+2. In Terminal, in this folder: `npm run android`. The first run offers to install Java and the Android SDK (say yes),
+   asks you to accept the SDK licence, and asks for two passwords for the signing key it creates
+   (`android/android.keystore`). Keep that file and the passwords safe and out of git.
+3. It writes `app-release-bundle.aab`. In Play Console: Create app > Testing > Closed testing > upload it; add 12 testers.
+4. Play Console > Setup > App signing: copy the **SHA-256**. Then `node scripts/assetlinks.mjs <that SHA-256>
+   <your upload key's SHA-256>` (the second from `npx @bubblewrap/cli fingerprint list` in `android/`), commit and push.
+   That file is what removes the browser bar.
+5. Listing from `store/LISTING.md`; pictures from `store/screens/android-phone-*.jpg` and
+   `google-play-feature-1024x500.jpg`; icon `icons/icon-512.png`. After 14 days, apply for production.
 
-## Microsoft Store (Windows): free for individuals
-1. Register (free, ID + selfie): https://storedeveloper.microsoft.com
-2. Partner Center > New product > MSIX or PWA app; reserve "Triviw"; copy the Package ID, Publisher ID and
-   Publisher display name.
-3. https://www.pwabuilder.com > https://triviw.vercel.app > Package for stores > Windows, paste those three.
-4. Upload both files it makes; fill in the listing; submit (about 1 to 2 days).
+## Apple App Store (iPhone, iPad, and Macs with Apple chips)
+Rules that matter (developer.apple.com): built with Xcode 26 or later; the game inside the app (done); the sign-in rule
+4.8 is met by leaving Google sign-in out of the app (done in `src/more.js`, email link only); accounts can be deleted
+in the app (done); privacy file (done); age rating questionnaire; screenshots at 1320x2868 and 2064x2752 (done).
 
-## Before any store: a domain of his own (recommended)
-The Play app, the Windows package and players' saved progress are tied to the web address. Moving off
-`triviw.vercel.app` later means a new app listing and players starting again. If he buys a domain, add it in
-Vercel first, then change the address in `index.html`, `robots.txt`, `sitemap.xml`, `privacy.html`,
-`android/twa-manifest.json` and `capacitor.config.json` before packaging.
+1. Install Xcode from the Mac App Store (free, large), open it once and accept its licence.
+2. Join the Apple Developer Program ($99 a year): https://developer.apple.com/programs/
+3. In Terminal, in this folder: `npm install`, then `npm run ios`. It updates the app with the latest game and opens Xcode.
+4. In Xcode: App > Signing & Capabilities > choose your team. Run it on your iPhone once. Then Product > Archive >
+   Distribute App > App Store Connect.
+5. In App Store Connect: listing from `store/LISTING.md`, pictures from `store/screens/iphone-*.jpg` and `ipad-*.jpg`,
+   privacy answers ("Data not collected" while there is no database), age rating, then submit. In the notes for the
+   reviewer, paste:
+   > Triviw is a trivia game. All game content ships inside the app and it plays with no connection. Native features:
+   > progress stored on the device, haptics on every placement, the system share sheet for results with a generated
+   > image, and a local evening reminder for the daily streak (Settings > Reminders). No account is needed.
+
+No Mac with Xcode? Codemagic (500 free minutes a month) builds it in the cloud from the repo.
+
+## Microsoft Store (Windows, free)
+Register at https://storedeveloper.microsoft.com, reserve "Triviw", then https://www.pwabuilder.com > the site address >
+Package for stores > Windows, and upload what it makes.

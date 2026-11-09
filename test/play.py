@@ -32,6 +32,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(REPO, "tools"))
 from cdp import Chrome  # noqa: E402
+import cdp as _cdp
+# The grow-into-the-game transition makes a tap land a frame later; the checks read the game at once.
+_cdp.INIT_SCRIPT = "try { delete Document.prototype.startViewTransition; } catch (e) {}"
 from websocket import WebSocketConnectionClosedException as WSClosed  # noqa: E402
 
 QUICK = "quick" in sys.argv
@@ -282,7 +285,7 @@ OFF_SCREEN_JS = """
   const W = innerWidth;
   // The region buttons are a row you swipe sideways: the row itself must be on screen.
   return [...document.querySelectorAll('.ru button, .ru a, .ru [role=button]')].filter(b => {
-    const row = b.closest('.ru-filters'), r = (row || b).getBoundingClientRect(), cs = getComputedStyle(b);
+    const row = b.closest('.ru-filters, .ru-shelf'), r = (row || b).getBoundingClientRect(), cs = getComputedStyle(b);
     return b.getBoundingClientRect().width && cs.visibility !== 'hidden' && (r.left < -1 || r.right > W + 1);
   }).map(b => (b.textContent || b.getAttribute('aria-label') || '').trim().slice(0, 24) + ' [' + Math.round(b.getBoundingClientRect().left) + '..' + Math.round(b.getBoundingClientRect().right) + ']');
 """
@@ -301,7 +304,11 @@ CONTRAST_JS = """
   function rgb(s){ const m = s.match(/[\\d.]+/g); if (!m) return [0,0,0,0]; const v = m.map(Number);
     return /^color\\(srgb/.test(s) ? [v[0] * 255, v[1] * 255, v[2] * 255, v[3] === undefined ? 1 : v[3]] : v; }
   function lum(c){ const f = v => { v/=255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }; return 0.2126*f(c[0])+0.7152*f(c[1])+0.0722*f(c[2]); }
-  function bg(el){ for (; el; el = el.parentElement) { const c = rgb(getComputedStyle(el).backgroundColor); if ((c[3] === undefined ? 1 : c[3]) > 0.99) return c; } return [255,255,255,1]; }
+  // A gradient behind the text counts as every colour in it: the worst one decides.
+  function bgs(el){ for (; el; el = el.parentElement) { const cs = getComputedStyle(el); const c = rgb(cs.backgroundColor);
+      if ((c[3] === undefined ? 1 : c[3]) > 0.99) return [c];
+      if (/gradient/.test(cs.backgroundImage)) { const stops = (cs.backgroundImage.match(/rgba?\\([^)]*\\)/g) || []).map(rgb).filter(x => (x[3] === undefined ? 1 : x[3]) > 0.99); if (stops.length) return stops; } }
+    return [[255,255,255,1]]; }
   const bad = [];
   const root = document.querySelector('.ru');
   for (const el of root.querySelectorAll('*')) {
@@ -311,8 +318,8 @@ CONTRAST_JS = """
     const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
     const cs = getComputedStyle(el); if (cs.visibility === 'hidden') continue;
     if (el.closest('.ru-overlay, .ru-hints') === null && root.querySelector(':scope > .ru-overlay, :scope > .ru-hints')) continue;
-    const fg = rgb(cs.color), b = bg(el);
-    const L1 = lum(fg), L2 = lum(b), ratio = (Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05);
+    const fg = rgb(cs.color), L1 = lum(fg);
+    const ratio = Math.min(...bgs(el).map(b => { const L2 = lum(b); return (Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05); }));
     const size = parseFloat(cs.fontSize), bold = parseInt(cs.fontWeight) >= 700;
     const need = (size >= 24 || (bold && size >= 18.66)) ? 3 : 4.5;
     if (ratio < need) bad.push(el.textContent.trim().slice(0,30) + ' ' + ratio.toFixed(2) + ' < ' + need);
@@ -347,8 +354,10 @@ def phone_home_hints():
         play_on_screen(c, "phone home")
         # The home (his brief, 9 Nov 2026): today's puzzle first and biggest, then the one game:
         # Classic, Rush and Higher side by side over the categories.
-        name = c.eval("return document.querySelector('.ru-today h2').textContent")
-        check(name in c.eval("return document.querySelector('[data-play=daily]').getAttribute('aria-label')"), f"the home names today's category, and its Play button plays it ({name!r})")
+        name = c.eval("return document.querySelector('[data-play=daily]').getAttribute('aria-label').split(': ').pop()")
+        said = c.eval("return document.querySelector('.ru-today .sub').textContent")
+        head = c.eval("return document.querySelector('.ru-today h2').textContent")
+        check(name in said and " to " in head, f"the home says what today's puzzle is in words, and its Play button plays it ({head!r}, {said!r})")
         ways = c.eval("return [...document.querySelectorAll('.ru-way')].map(b => b.textContent.trim())")
         check(ways == ["Classic", "Rush", "Higher"], f"three ways to play the one game, side by side {ways}")
         first = c.eval("""const bar = document.querySelector('.ru-tabs').getBoundingClientRect().top;
@@ -647,17 +656,12 @@ def phone_hub():
         check(order == [g for g in want if g in order] and len(order) == len(set(order)), f"categories come region by region, in order {order}")
         heads = c.eval("return [...document.querySelectorAll('.ru-region:not(.ru-quickrow) .ru-region-name')].map(x => x.textContent)")
         check(heads == [g for g in want if g in heads] and len(heads) == len(order), f"each region has its name over its cards {heads}")
-        # His pick (7 Nov 2026): a phone shows each region's first row and a Show all button.
-        rows = c.eval("""return [...document.querySelectorAll('.ru-region:not(.ru-quickrow)')].map(r => [r.dataset.group,
-          [...r.querySelectorAll('.ru-cat')].filter(b => b.getBoundingClientRect().width).length, r.querySelectorAll('.ru-cat').length, !!r.querySelector('.ru-more') && getComputedStyle(r.querySelector('.ru-more')).display !== 'none'])""")
-        check(all(shown == min(3, total) and (more == (total > 3)) for _, shown, total, more in rows), f"each region shows its first row of three, and Show all when it has more {rows}")
-        big = next(g for g, _, total, _ in rows if total > 3)
-        tap(c, ".ru-region[data-group='%s'] .ru-more" % big)
-        opened = c.eval("const r = document.querySelector(\".ru-region[data-group='%s']\"); return [[...r.querySelectorAll('.ru-cat')].filter(b => b.getBoundingClientRect().width).length, r.querySelectorAll('.ru-cat').length]" % big)
-        check(opened[0] == opened[1], f"Show all opens the whole region {opened}")
-        c.goto(BASE, settle=0.6); wait_ready(c)
-        again = c.eval("const r = document.querySelector(\".ru-region[data-group='%s']\"); return [...r.querySelectorAll('.ru-cat')].filter(b => b.getBoundingClientRect().width).length" % big)
-        check(again == opened[1], f"an opened region stays open ({again})")
+        # Round 4: a phone swipes each subject's shelf sideways, so the page stays short; the first
+        # three show whole and the fourth peeks, so the row reads as one you can swipe.
+        rows = c.eval("""return [...document.querySelectorAll('.ru-region:not(.ru-quickrow)')].map(r => { const s = r.querySelector('.ru-shelf'), b = s.getBoundingClientRect();
+          const whole = [...s.querySelectorAll('.ru-cat')].filter(x => { const q = x.getBoundingClientRect(); return q.right <= innerWidth + 1 && q.left >= -1; }).length;
+          return [r.dataset.group, whole, s.querySelectorAll('.ru-cat').length, s.scrollWidth > s.clientWidth + 8 || s.querySelectorAll('.ru-cat').length <= 3]; })""")
+        check(all(whole == min(3, total) and swipes for _, whole, total, swipes in rows), f"each subject shows three cards whole and swipes for the rest {rows}")
         boxes = c.eval("return [...document.querySelectorAll('.ru-cat')].filter(b => b.getBoundingClientRect().width).map(b => (r => [r.left, r.top, r.right, r.bottom])(b.getBoundingClientRect()))")
         clash = next(((i, k) for i in range(len(boxes)) for k in range(i + 1, len(boxes)) if rects_overlap(boxes[i], boxes[k])), None)
         check(clash is None, f"no two category cards overlap {clash}")
@@ -668,15 +672,16 @@ def phone_hub():
         check(c.eval("return [...document.querySelectorAll('.ru-lvlrow .ru-level')].filter(b => b.getBoundingClientRect().width).length") == 3, "the difficulty button opens three plain buttons")
         tap(c, "[data-act=level]")
         # His ruling (7 Nov 2026): a category card is its name and a drawing; no examples, no number.
-        art = c.eval("return [...document.querySelectorAll('.ru-region:not(.ru-quickrow) .ru-cat')].filter(b => b.querySelector('.ru-cat-art svg') && b.textContent.trim() === b.querySelector('.ru-cat-name').textContent).length")
+        art = c.eval("return [...document.querySelectorAll('.ru-region:not(.ru-quickrow) .ru-cat')].filter(b => b.querySelector('.ru-art svg') && b.textContent.trim() === b.querySelector('.ru-cat-name').textContent).length")
         check(art == len(DECKS), f"every card is its name and a drawing, nothing else ({art} of {len(DECKS)})")
         # The page itself scrolls (no box inside it), and the three ways stay on top.
         c.eval("window.scrollTo(0, 1100); return 1"); time.sleep(0.25)
         sc = c.eval("return [scrollY, Math.round(document.querySelector('.ru-waybar').getBoundingClientRect().top), document.querySelector('.ru-page').scrollHeight <= document.querySelector('.ru-page').clientHeight + 1]")
-        check(sc[0] >= 900 and abs(sc[1]) <= 1 and sc[2], f"the home scrolls as the web page and the three ways stay on top {sc}")
+        check(sc[0] >= 900 and abs(sc[1]) <= 1 and sc[2], f"the home scrolls as the web page and the way chosen stays on top {sc}")
         shot(c, "phone-cats-scrolled.png")
         c.eval("window.scrollTo(0, 0); return 1"); time.sleep(0.15)
         # Search, by name or by what is measured.
+        c.eval("document.querySelector('[data-act=search]').click(); return 1"); time.sleep(0.15)
         type_text(c, ".ru-search-in", "speed")
         found = [d for d, _ in c.eval(SHOWN_JS)]
         check("speed" in found and len(found) <= 3, f"searching 'speed' finds Speed ({found})")
@@ -732,9 +737,9 @@ def desktop_home():
         c.resize(1280, 840); fresh(c)   # a computer screen, with the browser's own bars taken off
         play_on_screen(c, "desktop home")
         bar = c.eval("const r = document.querySelector('.ru-tabs').getBoundingClientRect(); return [r.left, r.right, r.bottom, innerWidth, innerHeight]")
-        check(bar[0] > 200 and bar[1] < bar[3] - 200 and bar[2] < bar[4], f"the tabs float as one small bar at the bottom {bar}")
+        check(bar[0] == 0 and bar[1] < 260 and bar[2] >= bar[4] - 1, f"on a computer the menu runs down the left {bar}")
         cols = c.eval("return new Set([...document.querySelectorAll('.ru-region:not(.ru-quickrow) .ru-cat')].map(b => Math.round(b.getBoundingClientRect().left))).size")
-        check(cols == 6, f"on a computer the categories sit six to a row ({cols} columns)")
+        check(cols >= 4, f"on a computer the categories sit four or more to a row ({cols} columns)")
         shown = c.eval("return [...document.querySelectorAll('.ru-region:not(.ru-quickrow) .ru-cat')].filter(b => b.getBoundingClientRect().width).length")
         check(shown == len(DECKS), f"on a computer every category shows, nothing to open ({shown} of {len(DECKS)})")
         no_sideways(c, "desktop home"); contrast(c, "desktop home"); shot(c, "desktop-home.png")
@@ -772,12 +777,12 @@ def phone_pages():
         tap(c, "[data-act=settings]")
         check(ru_state(c) == "settings", "Settings opens from You")
         no_sideways(c, "settings"); contrast(c, "settings"); shot(c, "phone-settings.png")
-        # Sound: off until asked for, and remembered.
-        check(c.eval("return document.querySelector('[data-act=sound]').getAttribute('aria-checked')") == "false", "sound is off by default")
+        # Sound: on until turned off, and remembered.
+        check(c.eval("return document.querySelector('[data-act=sound]').getAttribute('aria-checked')") == "true", "sound is on by default: a game is played with its sounds")
         tap(c, "[data-act=sound]")
         c.goto(BASE, settle=0.6); wait_ready(c)
         tap(c, "[data-act=settings]")
-        check(c.eval("return document.querySelector('[data-act=sound]').getAttribute('aria-checked')") == "true", "the sound choice is remembered")
+        check(c.eval("return document.querySelector('[data-act=sound]').getAttribute('aria-checked')") == "false", "the sound choice is remembered")
         tap(c, "[data-act=sound]")
         # Less motion: the player's choice, kept.
         check(c.eval("return document.querySelector('[data-act=motion]').getAttribute('aria-checked')") == "false", "full motion here by default (the device didn't ask for less)")

@@ -417,6 +417,143 @@
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
+/* Triviw — when the game runs inside its iPhone/iPad app. Load before ui.js. On the web this file
+ * does nothing. Inside the app it gives the game what a web page can't have for sure:
+ *   - progress kept in the phone's own storage (iOS may clear a web view's storage when space is short)
+ *   - a real tap in the hand (iPhones have no web vibration)
+ *   - the phone's share sheet, with the picture
+ *   - the evening reminder, set on the phone itself: no server, no account */
+(function (root) {
+  "use strict";
+  const C = root.Capacitor;
+  const on = !!C && ((C.isNativePlatform && C.isNativePlatform()) || (C.getPlatform && C.getPlatform() !== "web") || (C.platform && C.platform !== "web"));
+  // The app's plugins, whichever way this version of its bridge offers them; nothing is bundled here.
+  const plug = (name) => {
+    if (C.Plugins && C.Plugins[name]) return C.Plugins[name];
+    if (C.registerPlugin) return C.registerPlugin(name);
+    if (C.nativePromise) return new Proxy({}, { get: (_, m) => (opts) => C.nativePromise(name, String(m), opts || {}) });
+    return null;
+  };
+  const P = {};
+  if (on) ["Preferences", "Haptics", "Share", "Filesystem", "LocalNotifications", "SplashScreen", "StatusBar"].forEach((k) => { P[k] = plug(k); });
+  const N = {
+    on: on,
+    platform: on && C.getPlatform ? C.getPlatform() : "web",
+    // Everything the game wrote, kept in the phone's storage too; put back if the web view lost it.
+    restore: async function (prefix) {
+      if (!on || !P.Preferences) return;
+      try {
+        const keys = (await P.Preferences.keys()).keys.filter((k) => k.indexOf(prefix) === 0);
+        for (const k of keys) { if (localStorage.getItem(k) === null) { const v = await P.Preferences.get({ key: k }); if (v.value !== null) localStorage.setItem(k, v.value); } }
+      } catch (e) { /* play on with what the web view has */ }
+    },
+    save: function (key, value) { if (on && P.Preferences) P.Preferences.set({ key: key, value: value }).catch(() => {}); },
+    drop: function (key) { if (on && P.Preferences) P.Preferences.remove({ key: key }).catch(() => {}); },
+    buzz: function (pattern) {
+      if (!on || !P.Haptics) return false;
+      const kind = Array.isArray(pattern) ? "ERROR" : pattern >= 18 ? "SUCCESS" : null;
+      if (kind) P.Haptics.notification({ type: kind }).catch(() => {});
+      else P.Haptics.impact({ style: pattern >= 12 ? "MEDIUM" : "LIGHT" }).catch(() => {});
+      return true;
+    },
+    // Share a picture (a data: address) and words through the phone's own sheet.
+    share: async function (text, url, dataUrl, name) {
+      if (!on || !P.Share) return false;
+      let files;
+      if (dataUrl && P.Filesystem) {
+        const f = await P.Filesystem.writeFile({ path: name || "triviw.png", data: dataUrl.split(",")[1], directory: "CACHE" });
+        files = [f.uri];
+      }
+      await P.Share.share(Object.assign({ text: text }, url ? { url: url } : {}, files ? { files: files } : {}));
+      return true;
+    },
+    // The evening reminder: one notification at 8 pm, today if it's still ahead and not played, else tomorrow.
+    canRemind: on && !!P.LocalNotifications,
+    remindAsk: async function () {
+      if (!N.canRemind) return false;
+      try { const r = await P.LocalNotifications.requestPermissions(); return r.display === "granted"; } catch (e) { return false; }
+    },
+    remindSet: async function (playedToday, body) {
+      if (!N.canRemind) return;
+      try {
+        await P.LocalNotifications.cancel({ notifications: [{ id: 2026 }] });
+        const at = new Date(); at.setHours(20, 0, 0, 0);
+        if (playedToday || at.getTime() <= Date.now()) at.setDate(at.getDate() + 1);
+        await P.LocalNotifications.schedule({ notifications: [{ id: 2026, title: "Triviw", body: body, schedule: { at: at, allowWhileIdle: true } }] });
+      } catch (e) { /* the reminder is a nicety */ }
+    },
+    remindOff: async function () { if (N.canRemind) { try { await P.LocalNotifications.cancel({ notifications: [{ id: 2026 }] }); } catch (e) { /* gone */ } } },
+    ready: function () {
+      if (!on) return;
+      try { if (P.SplashScreen) P.SplashScreen.hide(); } catch (e) { /* no splash */ }
+      try { if (P.StatusBar) P.StatusBar.setStyle({ style: "LIGHT" }); } catch (e) { /* no bar */ }
+    }
+  };
+  root.TriviwNative = N;
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* Triviw — the drawings: one bold picture per category and per way to play (his ruling: a category
+ * card is a name and one big drawing). Drawn by hand for this game, 64 x 64, in four inks the card
+ * sets: m main, d shade, a accent, i ink; with s on the end for a line instead of a fill. */
+(function (root) {
+  "use strict";
+  const A = {
+    boxoffice: '<path class="d" d="M12 22c-5-9 6-16 12-10 2-9 16-9 18 0 6-6 17 1 12 10z"/><circle class="m" cx="19" cy="19" r="8"/><circle class="m" cx="32" cy="14" r="9"/><circle class="m" cx="45" cy="19" r="8"/><path class="m" d="M13 25h38l-5 32a3 3 0 0 1-3 2.600H21a3 3 0 0 1-3-2.600z"/><path class="a" d="M21 25h7l1.600 34.600h-6.400zM36 25h7l-3.200 34.600h-6.400z"/>',
+    networth: '<path class="m" d="M23 22C14 28 8 38 8 46c0 10 9 13 24 13s24-3 24-13c0-8-6-18-15-24z"/><path class="a" d="M23 23h18l5-14c-5-4-9 2-14 0s-9-4-14 0z"/><rect class="i" x="22" y="20" width="20" height="4.500" rx="2.250"/><path class="as2" d="M39 36c-2-3-13-3-14 2-1 6 15 4 14 10-1 5-12 5-15 1M32 31v24"/>',
+    price: '<path class="m" d="M6 30L28 8c1-1 2.400-1.500 3.800-1.500H52c3 0 5.500 2.500 5.500 5.500v20.200c0 1.400-.5 2.800-1.500 3.800L34 58c-2.300 2.300-6 2.300-8.200 0L6 38.200c-2.300-2.300-2.300-6 0-8.200z"/><circle class="a" cx="45" cy="19" r="6"/><path class="ds" d="M20 33l13 13M27 26l13 13"/>',
+    area: '<path class="m" d="M6 15l17-7 18 7 17-7v41l-17 7-18-7-17 7z"/><path class="d" d="M23 8v41l18 7V15z"/><path class="a" d="M32 18c-6 0-10 4.400-10 10 0 7.500 10 17 10 17s10-9.500 10-17c0-5.600-4-10-10-10z"/><circle class="m" cx="32" cy="28" r="3.800"/>',
+    depth: '<path class="ms" d="M4 13c5 0 5-5 10-5s5 5 10 5 5-5 9.900-5 5.100 5 10.100 5 5-5 10-5 5 5 6 5"/><rect class="m" x="8" y="31" width="48" height="23" rx="11.500"/><rect class="m" x="24" y="21" width="15" height="14" rx="3"/><path class="ms" d="M32 21v-6h7"/><circle class="a" cx="20" cy="42.500" r="4.500"/><circle class="a" cx="32" cy="42.500" r="4.500"/><circle class="a" cx="44" cy="42.500" r="4.500"/>',
+    distance: '<path class="dd" d="M16 46C21 28 44 44 46 25"/><circle class="m" cx="14" cy="50" r="8"/><circle class="d" cx="14" cy="50" r="3"/><path class="a" d="M46 4c-7.700 0-13 5.700-13 12.500C33 25.500 46 36 46 36s13-10.500 13-19.500C59 9.700 53.700 4 46 4z"/><circle class="m" cx="46" cy="16.500" r="5"/>',
+    elevation: '<path class="m" d="M3 53L24 17l10 16 7-10 20 30z"/><path class="d" d="M24 17l10 16-6 4-5-5-5 5-5-3zM41 23l6.500 9.800-4 2.200-3-3-3.500 3-2-3.500z" /><path class="is" d="M24 17V5"/><path class="a" d="M24 4l12 4.500L24 13z"/><path class="ms" d="M2 60c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3"/>',
+    height: '<rect class="m" x="20" y="12" width="24" height="48" rx="2.500"/><path class="m" d="M29 12V4h6v8z"/><path class="a" d="M23 20h7v5h-7zM34 20h7v5h-7zM23 29h7v5h-7zM34 29h7v5h-7zM23 38h7v5h-7zM34 38h7v5h-7z"/><rect class="i" x="28" y="49" width="8" height="11"/><path class="d" d="M6 26c0-3 2.400-5 5-5 .8-3 3.800-5 6-4.800V33H10c-2.200 0-4-1.800-4-4zM58 42a4.400 4.400 0 0 0-4.200-4.500c-.8-3-3.400-4.600-6-4.500v13.500h6c2.400 0 4.200-2 4.200-4.500z"/>',
+    weight: '<path class="ms2" d="M21 26C16 8 48 8 43 26"/><circle class="m" cx="32" cy="41" r="20"/><circle class="d" cx="32" cy="41" r="10"/><path class="a" d="M28 45c0-3 4-5 4-9 2 2 4 5 4 9a4 4 0 0 1-8 0z" opacity="0"/><rect class="a" x="27" y="35" width="10" height="12" rx="3"/>',
+    animalweight: '<path class="m" d="M16 22h22c9 0 17 6 18 15v2c0 2-2 3-3 3v13c0 1-1 2-2 2h-5c-1 0-2-1-2-2v-7H26v7c0 1-1 2-2 2h-5c-1 0-2-1-2-2V45c-4-2-6-5-6-8v2c0 6-1 9-3 11-1 2-5 1-4-2 1-3 1-6 1-10v-5C5 26 10 22 16 22z"/><path class="d" d="M20 22c6 0 11 4 11 10s-4 11-11 11-8-5-8-11 3-10 8-10z"/><circle class="i" cx="10.500" cy="30" r="2"/><path class="a" d="M6 44c-1 3-3 2.500-3.600 1.500 1-2 1.300-3 1.300-6z" opacity="0"/>',
+    horsepower: '<path class="m" d="M32 5C18 5 8 16 8 31c0 11 4 20 8 28h12c-4-9-8-17-8-27 0-8 5-14 12-14s12 6 12 14c0 10-4 18-8 27h12c4-8 8-17 8-28C56 16 46 5 32 5z"/><circle class="a" cx="15" cy="30" r="2.600"/><circle class="a" cx="17" cy="42" r="2.600"/><circle class="a" cx="20" cy="17" r="2.600"/><circle class="a" cx="49" cy="30" r="2.600"/><circle class="a" cx="47" cy="42" r="2.600"/><circle class="a" cx="44" cy="17" r="2.600"/><circle class="a" cx="32" cy="11" r="2.600"/>',
+    lifespan: '<path class="d" d="M16 50c-1 3-1 6 1 7h6c1-1 1-4 0-7zM44 50c1 3 1 6-1 7h-6c-1-1-1-4 0-7z"/><path class="m" d="M8 49c0-16 10-26 24-26s24 10 24 26c0 2-2 3-4 3H12c-2 0-4-1-4-3z"/><path class="a" d="M24 27l8-3 8 3 2 8-6 5h-8l-6-5zM13 41l5-4 5 4-2 8h-7zM41 41l5-4 5 4 1 8h-9z"/><path class="m" d="M52 47c6 1 11-3 11-9 0-5-4-8-8-7-3 1-6 5-5 8z" /><circle class="i" cx="57" cy="37" r="1.900"/>',
+    melting: '<rect class="a" x="28" y="44" width="8" height="18" rx="3"/><path class="m" d="M18 6h28c4 0 7 3 7 7v28c0 2-2 4-4 4s-4-2-4-4v-2c0-2-1-3-3-3s-3 1-3 3v8c0 2-2 4-4 4s-4-2-4-4v-5c0-2-1-3-3-3s-3 1-3 3v2c0 2-2 4-4 4s-4-2-4-4V13c0-4 3-7 7-7z"/><path class="d" d="M20 13h7v21c-3 1-7 2-7-1z"/>',
+    pregnancy: '<path class="m" d="M30 11C17 11 7 21 7 34h23z"/><path class="a" d="M32 34h25c0 12-11 19-25 19S7 46 7 34z"/><path class="ms" d="M32 34l7-20c1-3 4-3 8-3"/><circle class="m" cx="19" cy="56" r="6"/><circle class="m" cx="46" cy="56" r="6"/><circle class="d" cx="19" cy="56" r="2"/><circle class="d" cx="46" cy="56" r="2"/>',
+    rivers: '<path class="m" d="M38 2c-9 9 6 13 6 21S22 33 22 44c0 7 4 12 9 18h20c-7-6-12-11-12-18 0-8 22-11 22-21S49 11 55 2z"/><path class="a" d="M36 44c0 0 3 7 12 7s12-7 12-7z" transform="translate(-14 -3)"/><path class="is" d="M34 41V27"/><path class="i" d="M34 27l9 11h-9z"/><path class="ds" d="M47 11c1 4 5 6 5 11"/>',
+    space: '<circle class="m" cx="30" cy="34" r="18"/><path class="d" d="M13 39c3-1 11-1 17 1s13 2 17-2c-2 8-9 14-17 14s-15-5-17-13z"/><path class="as2" d="M50 22c7-3 11-3 12-1 1 4-11 14-27 21S6 53 3 50c-1-2 2-6 8-11"/><path class="a" d="M52 3l1.700 5.300L59 10l-5.300 1.700L52 17l-1.700-5.300L45 10l5.300-1.700z"/>',
+    speed: '<path class="a" d="M12 42c-6 2-9 8-9 16 8 0 14-3 16-9z"/><path class="m" d="M56 5c2-2 3 0 3 3 0 14-8 26-19 32l-2 9-9 7-1-11c-3-.5-6-3.500-7-7l-11-1 7-9 9-2C29 15 42 7 56 5z"/><circle class="a" cx="42" cy="22" r="6.500"/><circle class="m" cx="42" cy="22" r="3"/>',
+    temperature: '<path class="m" d="M21 11a11 11 0 1 1 22 0v25.600a17 17 0 1 1-22 0z"/><circle class="a" cx="32" cy="49" r="11"/><rect class="a" x="28" y="17" width="8" height="30" rx="4"/><path class="ds" d="M52 12h7M52 22h5M52 32h7"/>',
+    books: '<path class="m" d="M32 15C25 8 14 8 4 11v41c10-3 21-3 28 4 7-7 18-7 28-4V11C50 8 39 8 32 15z"/><path class="d" d="M32 15v41c-7-7-18-7-28-4V11C14 8 25 8 32 15z"/><path class="as" d="M11 21c5-1 10-1 14 1M11 31c5-1 10-1 14 1M39 22c4-2 9-2 14-1M39 32c4-2 9-2 14-1"/>',
+    birthdays: '<path class="a" d="M18 11c0-3 2.500-3.500 3-7 2 2 3.500 4 3.500 7a3.200 3.200 0 1 1-6.500 0zM41 11c0-3 2.500-3.500 3-7 2 2 3.500 4 3.500 7a3.200 3.200 0 1 1-6.500 0zM29.500 8c0-3 2.500-3.500 3-7 2 2 3.500 4 3.500 7a3.200 3.200 0 1 1-6.500 0z"/><path class="d" d="M19 17h5v12h-5zM30 14h5v15h-5zM42 17h5v12h-5z"/><rect class="m" x="6" y="27" width="52" height="32" rx="6"/><path class="a" d="M6 39c6 0 6 6 13 6s6.500-6 13-6 6 6 13 6 7-6 13-6v-6c0-3-3-6-6-6H12c-3 0-6 3-6 6z" /><rect class="i" x="2" y="57" width="60" height="4.500" rx="2.250"/>',
+    films: '<rect class="m" x="6" y="25" width="52" height="33" rx="5"/><path class="i" d="M4.500 13.200l50-9c2-.4 3.700 1 4 3l1.300 7.500-52 9.200-1.700-7.600c-.3-1.500-.9-3 -1.600-3.100z" /><path class="m" d="M13 12l9 8.600-7 1.300L6.500 13.400zM27 9.500l9 8.600-7 1.300-9-8.600zM41 7l9 8.600-7 1.300-9-8.600z"/><path class="ds" d="M15 35h34M15 45h20"/>',
+    songs: '<rect class="m" x="20" y="4" width="24" height="36" rx="12"/><path class="d" d="M20 20h24v2c0 1-1 2-2 2H22c-1 0-2-1-2-2z"/><path class="as2" d="M12 28c0 13 8 22 20 22s20-9 20-22"/><path class="ms" d="M32 50v9M21 60h22"/>',
+    inventions: '<path class="m" d="M32 3C19 3 10 13 10 24c0 8 4 12 8 17 2 2.500 3 5 3 7h22c0-2 1-4.500 3-7 4-5 8-9 8-17C54 13 45 3 32 3z"/><rect class="i" x="22" y="50" width="20" height="5" rx="2.500"/><rect class="i" x="25" y="57" width="14" height="5" rx="2.500"/><path class="as2" d="M32 48V29M25 26l7 7 7-7"/><path class="d" d="M19 25c0-8 6-13 13-14-5 4-9 8-9 16z"/>',
+    landmarks: '<path class="a" d="M4 25L32 5l28 20z"/><rect class="m" x="8" y="26" width="48" height="6" rx="1.500"/><rect class="m" x="12" y="32" width="8" height="19"/><rect class="m" x="28" y="32" width="8" height="19"/><rect class="m" x="44" y="32" width="8" height="19"/><rect class="d" x="24" y="51" width="16" height="1"/><rect class="m" x="6" y="51" width="52" height="8" rx="1.500"/>',
+    videogames: '<rect class="i" x="28.500" y="16" width="7" height="27"/><circle class="a" cx="32" cy="14" r="11"/><path class="m" d="M8 44h48c2 0 4 2 4 4v8c0 2-2 4-4 4H8c-2 0-4-2-4-4v-8c0-2 2-4 4-4z"/><circle class="d" cx="46" cy="52" r="4"/><rect class="d" x="12" y="50" width="18" height="4" rx="2"/>',
+    albumsales: '<circle class="i" cx="32" cy="32" r="28"/><circle class="ms3" cx="32" cy="32" r="21"/><circle class="m" cx="32" cy="32" r="12"/><circle class="a" cx="32" cy="32" r="8"/><circle class="i" cx="32" cy="32" r="2.500"/>',
+    gamesales: '<path class="m" d="M17 16h30c9 0 14 8 15 20 1 10-1 18-7 18-7 0-10-11-14-11H23c-4 0-7 11-14 11-6 0-8-8-7-18 1-12 6-20 15-20z"/><rect class="i" x="16.500" y="23" width="6" height="16" rx="1.500"/><rect class="i" x="11.500" y="28" width="16" height="6" rx="1.500"/><circle class="a" cx="44" cy="25" r="4"/><circle class="a" cx="51" cy="32" r="4"/>',
+    followers: '<path class="m" d="M12 5h40c4 0 7 3 7 7v28c0 4-3 7-7 7H28L14 60V47h-2c-4 0-7-3-7-7V12c0-4 3-7 7-7z"/><path class="a" d="M32 39S15 30 15 19c0-5 4-8 8-8 4 0 7 2 9 6 2-4 5-6 9-6 4 0 8 3 8 8 0 11-17 20-17 20z"/>',
+    streams: '<path class="ms2" d="M9 40v-7C9 18 19 8 32 8s23 10 23 25v7"/><rect class="a" x="4" y="36" width="15" height="24" rx="6"/><rect class="a" x="45" y="36" width="15" height="24" rx="6"/><path class="m" d="M29 25v21c0 3-3 6-6.500 6S17 50 17 46.500 20 41 22.500 41c1 0 2 .2 2.500 .5V25l22-3v20c0 3-3 6-6.500 6S34.500 46 34.500 42.500 37 37 40.500 37c1 0 2 .3 2.500 .6V26.700z" transform="translate(4 -2) scale(.9)"/>',
+    population: '<circle class="d" cx="14" cy="24" r="9"/><path class="d" d="M0 52c0-10 6-17 14-17s14 7 14 17z"/><circle class="d" cx="50" cy="24" r="9"/><path class="d" d="M36 52c0-10 6-17 14-17s14 7 14 17z"/><circle class="m" cx="32" cy="20" r="12"/><path class="m" d="M12 58c0-14 9-24 20-24s20 10 20 24z"/><circle class="a" cx="32" cy="46" r="5"/>',
+    stadiums: '<path class="a" d="M12 8l10 4-10 4zM42 8l10 4-10 4z"/><path class="is" d="M12 8v15M42 8v15"/><path class="m" d="M4 30c0-8 13-13 28-13s28 5 28 13v14c0 8-13 13-28 13S4 52 4 44z"/><ellipse class="d" cx="32" cy="30" rx="19" ry="7.500"/><ellipse class="a" cx="32" cy="30" rx="11" ry="4"/><path class="ds" d="M13 40v9M24 44v9M40 44v9M51 40v9"/>',
+    founded: '<rect class="m" x="8" y="26" width="48" height="33" rx="2"/><path class="a" d="M6 8h52l5 17c0 5-4 8-8 8s-7-2-8-6c-1 4-5 6-8 6s-7-2-7-6c-1 4-4 6-8 6s-7-2-8-6c-1 4-4 6-8 6s-7-3-7-8z"/><path class="m" d="M16 9h8l-2 18c-.5 4-3.500 6-7 6zM40 9h8l5 24c-3.500 0-6.500-2-7-6z" opacity=".5"/><rect class="i" x="36" y="39" width="13" height="20" rx="1.500"/><rect class="d" x="15" y="39" width="15" height="11" rx="1.500"/>',
+    caffeine: '<path class="ms" d="M21 15c-3-4 3-6 0-10M33 15c-3-4 3-6 0-10"/><path class="m" d="M7 21h41v18c0 11-9 20-20 20h-1C16 59 7 50 7 39z"/><path class="ms2" d="M48 26h3c11 0 11 18 0 18h-4"/><path class="a" d="M12 26h31v7c-5 3-10 3-15 1s-11-2-16 0z"/>',
+    calories: '<path class="a" d="M7 25C7 12 19 5 32 5s25 7 25 20z"/><circle class="m" cx="23" cy="13" r="1.900"/><circle class="m" cx="33" cy="11" r="1.900"/><circle class="m" cx="43" cy="14" r="1.900"/><path class="m" d="M4 30c5 0 5 4 10 4s5-4 9-4 5 4 9 4 5-4 9-4 5 4 10 4 4-4 9-4v5H4z"/><rect class="i" x="5" y="37" width="54" height="9" rx="4.500"/><path class="m" d="M7 48h50v2c0 5-4 9-9 9H16c-5 0-9-4-9-9z"/>',
+    duration: '<rect class="m" x="10" y="3" width="44" height="8" rx="3.500"/><rect class="m" x="10" y="53" width="44" height="8" rx="3.500"/><path class="m" d="M15 11h34v5c0 8-11 13-11 16s11 8 11 16v5H15v-5c0-8 11-13 11-16S15 24 15 16z"/><path class="a" d="M22 19h20c-2 5-8 8-10 12-2-4-8-7-10-12zM20 51c1-6 9-10 12-14 3 4 11 8 12 14z"/>',
+    preptime: '<circle class="m" cx="32" cy="35" r="25"/><rect class="m" x="26" y="3" width="12" height="7" rx="2.500"/><path class="m" d="M50 11l6 6-4 4-6-6z"/><path class="a" d="M32 16a19 19 0 0 1 19 19H32z"/><path class="is" d="M32 35V19M32 35l10 6"/><circle class="i" cx="32" cy="35" r="3"/>',
+    sugar: '<path class="m" d="M32 4C16 4 4 16 4 32s12 28 28 28 28-12 28-28S48 4 32 4zm0 20a8 8 0 1 1 0 16 8 8 0 0 1 0-16z"/><path class="a" d="M32 8C18 8 8 18 8 31c2 3 5 3 7 1s5-3 7 0 5 2 3-2c2-5 9-9 14-6 2 2 5 2 7 0s5 0 7 3c2-1 3-2 3-4C53 15 43 8 32 8z"/><path class="ds2" d="M19 20l3-3M34 13h4M46 22l3 3M14 42l3 2M44 46l4-2M29 52h4"/>',
+    water: '<path class="m" d="M32 3s21 21 21 37c0 12-9 21-21 21s-21-9-21-21C11 24 32 3 32 3z"/><path class="a" d="M14 40c4-1 7 2 11 2s7-5 12-5 8 3 12 3c0 10-8 18-17 18s-18-8-18-18z"/><path class="ms" d="M21 42c0-6 3-11 6-15" />',
+    tour: '<circle class="m" cx="32" cy="32" r="27"/><path class="a" d="M16 12c6 2 8 1 12 4s-1 9 4 11 8 4 5 9-7 2-10 7-1 11-6 11c-6-4-13-13-14-23-1-7 3-14 9-19zM43 9c6 3 11 8 13 15-4 1-6-2-9-1s-7-1-7-5 2-6 3-9z"/><path class="id" d="M12 46c8-6 20-30 42-28"/>',
+    mix: '<rect class="m" x="6" y="6" width="52" height="52" rx="13"/><circle class="a" cx="20" cy="20" r="5.500"/><circle class="a" cx="44" cy="20" r="5.500"/><circle class="a" cx="32" cy="32" r="5.500"/><circle class="a" cx="20" cy="44" r="5.500"/><circle class="a" cx="44" cy="44" r="5.500"/>',
+    settle: '<rect class="a" x="22" y="10" width="20" height="50" rx="4"/><rect class="m" x="2" y="26" width="20" height="34" rx="4"/><rect class="m" x="42" y="36" width="20" height="24" rx="4"/><circle class="i" cx="32" cy="22" r="4"/><circle class="i" cx="12" cy="37" r="3.400"/><circle class="i" cx="52" cy="46" r="3.400"/>',
+    knowme: '<path class="m" d="M32 57S6 42 6 22C6 12 14 6 22 6c5 0 8 3 10 7 2-4 5-7 10-7 8 0 16 6 16 16 0 20-26 35-26 35z"/><path class="is2" d="M24 23c0-5 4-8 8-8s8 3 8 7c0 7-8 7-8 13"/><circle class="i" cx="32" cy="43" r="3"/>',
+    classic: '<path class="ms4" d="M12 60V48c0-10 40-4 40-14s-40-4-40-14V8"/><rect class="a" x="28" y="26" width="30" height="15" rx="5"/><rect class="m" x="2" y="10" width="30" height="15" rx="5"/><rect class="m" x="6" y="42" width="30" height="15" rx="5"/>',
+    rush: '<rect class="m" x="28" y="3" width="11" height="7" rx="2.500"/><circle class="m" cx="35" cy="36" r="24"/><path class="a" d="M35 18a18 18 0 1 1-12.700 5.300L35 36z"/><circle class="i" cx="35" cy="36" r="3.200"/><path class="ms" d="M3 24h9M1 36h7M3 48h9"/>',
+    higher: '<rect class="m" x="4" y="28" width="26" height="32" rx="7"/><rect class="a" x="34" y="14" width="26" height="46" rx="7"/><path class="is2" d="M47 48V27M39 34l8-8 8 8"/>'
+  };
+  function art(id, size) {
+    const span = document.createElement("span");
+    span.className = "ru-art";
+    span.setAttribute("aria-hidden", "true");
+    span.innerHTML = '<svg viewBox="0 0 64 64" width="' + (size || 64) + '" height="' + (size || 64) + '">' + (A[id] || A.mix) + "</svg>";
+    return span;
+  }
+  root.TriviwArt = { art: art, has: (id) => !!A[id] };
+})(typeof window !== "undefined" ? window : globalThis);
+
 /* Triviw — the screens. Needs engine.js loaded first (RankUpEngine; the engine kept
  * its first name inside, players never see it).
  *
@@ -439,6 +576,7 @@
   "use strict";
   const E = root.RankUpEngine;
   if (!E) throw new Error("Triviw: load engine.js before ui.js");
+  const art = root.TriviwArt.art;
 
   const SVG = "http://www.w3.org/2000/svg";
   const HEART = "M14 23S3 16 3 9a5.5 5.5 0 0 1 11-1 5.5 5.5 0 0 1 11 1c0 7-11 14-11 14z";
@@ -603,8 +741,8 @@
     const st = {
       changed: null, // called with the name of anything saved or deleted (saved progress follows it)
       get(k, d) { try { const v = localStorage.getItem(key(k)); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-      set(k, v) { try { localStorage.setItem(key(k), JSON.stringify(v)); } catch (e) { /* private mode: play on without saving */ } if (st.changed) st.changed(k); },
-      del(k) { try { localStorage.removeItem(key(k)); } catch (e) { /* private mode */ } if (st.changed) st.changed(k); },
+      set(k, v) { try { const j = JSON.stringify(v); localStorage.setItem(key(k), j); if (root.TriviwNative && root.TriviwNative.on) root.TriviwNative.save(key(k), j); } catch (e) { /* private mode: play on without saving */ } if (st.changed) st.changed(k); },
+      del(k) { try { localStorage.removeItem(key(k)); if (root.TriviwNative && root.TriviwNative.on) root.TriviwNative.drop(key(k)); } catch (e) { /* private mode */ } if (st.changed) st.changed(k); },
       // Every saved name starting with `prefix`, without this site's part.
       keys(prefix) {
         const head = key(prefix || ""), out = [];
@@ -654,13 +792,33 @@
         const w = el.clientWidth, hh = el.clientHeight;
         if (w === lastW && hh === lastH) return;
         lastW = w; lastH = hh;
+        if (el.dataset.state === "home" && (w >= WIDE) !== !!this.homeWide) { this.home(); return; }
         if (!this.track) return;
         if (this.phase !== "idle") this.relayout = true; // after the move finishes
         else this.layoutBoard(false);
       }).observe(el);
     }
+    this.wireBack();
     this.load();
   }
+
+  /* The back button (Android's, a browser's, a swipe): it steps back through the game instead of
+   * leaving it. A pop-up closes; a game or an inner page goes home; only at home does it leave. */
+  App.prototype.wireBack = function () {
+    if (!root.history || !history.pushState || !root.addEventListener) return;
+    try { history.replaceState({ ru: "root" }, ""); } catch (e) { return; }
+    this.armBack = () => { try { if (!history.state || history.state.ru !== "app") history.pushState({ ru: "app" }, ""); } catch (e) { /* no history here */ } };
+    root.addEventListener("popstate", () => {
+      if (this.drag) this.drag.end(null, true);
+      const moment = this.el.querySelector(".ru-moment");
+      if (moment) { moment.click(); this.armBack(); return; }
+      if (this.closeOverlay) { this.closeOverlay(); this.armBack(); return; }
+      const st = this.el.dataset.state;
+      if (st === "home") return;
+      if (["learned", "notes", "friends", "you"].indexOf(st) < 0 && this.goBack && this.el.dataset.paged === undefined) { this.goBack(); return; }
+      this.home();
+    });
+  };
 
   App.prototype.say = function (text) {
     this.live.textContent = "";
@@ -718,23 +876,59 @@
 
   // ---- sound and touch: browser-made, sound off until the player turns it on -------
 
-  App.prototype.tone = function (freq, ms, gain, type, slide) {
-    if (!this.st.get("sound", false)) return;
+  App.prototype.soundOn = function () { return !!this.st.get("sound", true); };
+  App.prototype.ac = function () {
+    this.audio = this.audio || new (root.AudioContext || root.webkitAudioContext)();
+    if (this.audio.state === "suspended") this.audio.resume();
+    return this.audio;
+  };
+  App.prototype.tone = function (freq, ms, gain, type, slide, at) {
+    if (!this.soundOn()) return;
     try {
-      this.audio = this.audio || new (root.AudioContext || root.webkitAudioContext)();
-      if (this.audio.state === "suspended") this.audio.resume();
-      const o = this.audio.createOscillator(), g = this.audio.createGain(), t = this.audio.currentTime;
+      const a = this.ac(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime + (at || 0);
       o.type = type || "triangle";
       o.frequency.setValueAtTime(freq, t);
       if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + ms / 1000);
-      g.gain.setValueAtTime(gain, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(gain, t + 0.006);
       g.gain.exponentialRampToValueAtTime(0.0001, t + ms / 1000);
-      o.connect(g); g.connect(this.audio.destination);
+      o.connect(g); g.connect(a.destination);
       o.start(t); o.stop(t + ms / 1000 + 0.02);
     } catch (e) { /* no sound here */ }
   };
-  function buzz(p) { if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) { /* not allowed yet */ } } }
-  App.prototype.tick = function () { buzz(7); this.tone(1250, 30, 0.035, "square"); };
+  // A burst of filtered noise: a whoosh of fire, a crackle of ice, a tile set down on wood.
+  App.prototype.noise = function (ms, gain, type, f0, f1, at) {
+    if (!this.soundOn()) return;
+    try {
+      const a = this.ac();
+      if (!this.noiseBuf) { const n = a.sampleRate, b = a.createBuffer(1, n, n), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; this.noiseBuf = b; }
+      const s = a.createBufferSource(), fl = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime + (at || 0), dur = ms / 1000;
+      s.buffer = this.noiseBuf; s.loop = true; fl.type = type; fl.frequency.setValueAtTime(f0, t);
+      if (f1) fl.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + Math.min(0.03, dur / 3)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      s.connect(fl); fl.connect(g); g.connect(a.destination);
+      s.start(t); s.stop(t + dur + 0.02);
+    } catch (e) { /* no sound here */ }
+  };
+  // The game's few sounds, each made here: nothing to download.
+  App.prototype.sfx = function (name) {
+    const note = (f, at, ms, g, type) => this.tone(f, ms || 180, g || 0.07, type || "triangle", null, at);
+    if (name === "place") { this.noise(70, 0.16, "lowpass", 900, 240); this.tone(150, 80, 0.12, "sine", 90); }
+    else if (name === "right") { note(660, 0, 150, 0.075); note(990, 0.08, 220, 0.075); note(1320, 0.16, 200, 0.03, "sine"); }
+    else if (name === "wrong") { this.tone(260, 260, 0.1, "triangle", 130); this.tone(196, 300, 0.05, "sawtooth", 98, 0.02); }
+    else if (name === "run") { [523, 659, 784, 1047].forEach((f, i) => note(f, i * 0.075, 200, 0.07)); }
+    else if (name === "best") { [523, 659, 784, 1047, 1319].forEach((f, i) => note(f, i * 0.09, 260, 0.08)); note(1568, 0.5, 420, 0.06, "sine"); }
+    else if (name === "over") { [392, 330, 262].forEach((f, i) => note(f, i * 0.14, 300, 0.07)); }
+    else if (name === "tick") { this.tone(1250, 30, 0.03, "square"); }
+    else if (name === "hurry") { this.tone(880, 60, 0.05, "square"); }
+    else if (name === "whoosh") { this.noise(620, 0.22, "bandpass", 300, 2400); this.tone(90, 420, 0.1, "sine", 200); }
+    else if (name === "roar") { this.noise(1400, 0.3, "bandpass", 180, 2800); this.noise(1000, 0.16, "highpass", 2000, 6000, 0.3); this.tone(70, 900, 0.14, "sine", 180); }
+    else if (name === "freeze") { for (let i = 0; i < 16; i++) this.noise(30, 0.05 + Math.random() * 0.05, "highpass", 3000 + Math.random() * 4000, null, 0.9 + i * 0.15 + Math.random() * 0.08); this.tone(1800, 500, 0.03, "sine", 2800, 3.4); this.tone(2640, 700, 0.03, "sine", null, 3.45); }
+    else if (name === "shatter") { for (let i = 0; i < 12; i++) this.noise(90, 0.1, "highpass", 2500 + Math.random() * 5000, null, i * 0.025); this.noise(900, 0.2, "bandpass", 300, 2200, 0.05); }
+    else if (name === "fizzle") { this.noise(1600, 0.16, "highpass", 3600, 900); this.tone(180, 1200, 0.07, "sine", 70); }
+  };
+  function buzz(p) { if (root.TriviwNative && root.TriviwNative.buzz(Array.isArray(p) ? p : p)) return; if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) { /* not allowed yet */ } } }
+  App.prototype.tick = function () { buzz(7); this.sfx("tick"); };
 
   // ---- home ----------------------------------------------------------------
 
@@ -776,13 +970,16 @@
     this.leave();
     this.el.dataset.state = state;
     this.el.dataset.paged = "";
-    const page = h("div", { class: "ru-page ru-" + state + (tab ? " tabbed" : ""), "data-page": state }, h("div", { class: "ru-page-in" }, content));
+    if (tab) this.lastTab = tab;
+    if (state !== "home" && this.armBack) this.armBack();
+    const bar = tab || ((this.el.clientWidth || 0) >= 900 ? this.lastTab || "play" : null);
+    const page = h("div", { class: "ru-page ru-" + state + (bar ? " tabbed" : ""), "data-page": state }, h("div", { class: "ru-page-in" }, content));
     // How it arrives: a tab fades in; a page opened from another slides in from the right, and
     // going back slides in from the left; the same page drawn again (a setting changed) just is.
     const was = this.pageNow || null;
     page.dataset.enter = !was || was.state === state ? "none" : tab ? (was.tab ? "tab" : "pop") : "push";
     this.pageNow = { state: state, tab: tab || null };
-    this.screen.replaceChildren.apply(this.screen, [page].concat(tab ? [this.tabBar(tab)] : []));
+    this.screen.replaceChildren.apply(this.screen, [page].concat(bar ? [this.tabBar(bar)] : []));
     if (doc) root.scrollTo(0, keep); else page.scrollTop = keep;
     return page;
   };
@@ -796,6 +993,7 @@
       icon(d, 22, "currentColor", 2.2), h("span", { text: label }),
       badge ? h("span", { class: "ru-note-count", "aria-hidden": "true", text: badge > 99 ? "99+" : String(badge) }) : null);
     return h("nav", { class: "ru-tabs", "aria-label": "Sections" },
+      h("div", { class: "ru-railbrand", "aria-hidden": "true" }, h("span", { class: "mk" }, bars()), this.o.title),
       tab("play", "Play", PATH.home, () => this.home()),
       tab("learned", "Learned", PATH.book, () => this.notebook(), waiting),
       this.friends ? tab("friends", "Friends", PATH.friends, () => this.friends()) : null,
@@ -812,24 +1010,34 @@
   function label(text) { return h("h2", { class: "ru-label", text: text }); }
 
 
-  /* Home (his brief, 9 Nov 2026: "The whole app is for trivia via ranking. It has categories. You can
-   * play the ranking trivia as classic, rush or this or that ... it should be clear from home that it is
-   * this one game that is the main point. The friends section is separate ... simplified yet have more
-   * utility."). Top to bottom: today's puzzle (play, carry on, or the result); a game left midway; then
-   * the one game: the three ways to play side by side, the difficulty, and the categories. A tap on a
-   * category starts it the chosen way at once. The way chosen shows twice: lit in the switch, and
-   * named on the strip that stays on top while the categories scroll. Friends has its own tab. */
+  /* Home, from the start (his brief, 9 Nov 2026, round 4): "The whole app is for trivia via ranking. It
+   * has categories. You can play the ranking trivia as classic, rush or this or that ... it should be
+   * clear from home that it is this one game that is the main point ... simplified yet have more
+   * utility ... Easy to navigate. Easy to interpret."
+   *
+   * Top to bottom: where you left off, if anywhere; the game itself, said in four words, its three
+   * ways to play as three pictures, and one big Play; today's puzzle as one line, in plain words; then
+   * the categories, a shelf per subject, each card a name and a drawing with your medal once won. On
+   * a computer the streak and today's puzzle move to a column on the right. Friends has its own tab. */
+  const WIDE = 1120;
   App.prototype.home = function () {
-    this.page("home", "play", [
+    const wide = (this.el.clientWidth || 400) >= WIDE;
+    this.homeWide = wide;
+    const main = [
       h("header", { class: "ru-top ru-hometop" },
         h("h1", { class: "ru-brand" }, h("span", { class: "ru-brand-mark" }, bars()), this.o.title),
         h("div", { class: "ru-top-end" }, this.streakPill ? this.streakPill() : null)),
-      // On a computer today's puzzle shares its row with the streak; on a phone the streak is the
-      // pill up top, plus a strip only on a day it needs something.
-      h("div", { class: "ru-homehead" },
-        h("div", { class: "main" }, this.o.daily ? this.todayCard() : null, this.streakStrip ? this.streakStrip() : null, this.carryCard(), this.installNudge()),
-        this.streakPanel ? h("aside", { class: "side", "aria-label": "Your streak" }, this.streakPanel()) : null),
-      this.playSection()
+      this.carryCard(),
+      this.streakStrip ? this.streakStrip() : null,
+      this.heroCard(),
+      !wide && this.o.daily ? this.todayCard() : null,
+      this.installNudge(),
+      this.categories()
+    ];
+    this.page("home", "play", [
+      h("div", { class: "ru-homewrap" },
+        h("div", { class: "main" }, main),
+        wide ? h("aside", { class: "side", "aria-label": "Today" }, this.streakPanel ? this.streakPanel() : null, this.o.daily ? this.todayCard() : null) : null)
     ]);
     if (this.afterHome) this.afterHome();
   };
@@ -881,9 +1089,9 @@
 
   // "tot" is the old inside name of Higher (his "this or that"); its saved bests keep the name.
   const WAYS = {
-    classic: { name: "Classic", rule: "Three hearts. Go as far as you can.", icon: "M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6" },
-    rush: { name: "Rush", rule: "60 seconds. Place as many as you can.", icon: "M12 8v4.5l3 1.8M12 21a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM10 2h4" },
-    tot: { name: "Higher", rule: "Two tiles at a time. Tap the higher one.", icon: "M3 9h7v11H3zM14 9h7v11h-7zM17.5 6.5V2.2M15.3 4.3l2.2-2.2 2.2 2.2" }
+    classic: { name: "Classic", art: "classic", rule: "Three mistakes and you're out.", best: " in a row" },
+    rush: { name: "Rush", art: "rush", rule: "60 seconds. As many as you can.", best: " right" },
+    tot: { name: "Higher", art: "higher", rule: "Pick the higher one. One miss ends it.", best: " in a row" }
   };
   App.prototype.way = function () { const w = this.st.get("way", "classic"); return WAYS[w] ? w : "classic"; };
   App.prototype.setWay = function (w) {
@@ -894,21 +1102,37 @@
       const b = this.el.querySelector('.ru-way[data-way="' + w + '"]');
       if (b && !this.pointer) b.focus({ preventScroll: true });
     };
-    // Where the browser can, the dark pill glides to the new way and the cards crossfade.
+    // Where the browser can, the white card glides to the new way and the rest crossfades.
     if (document.startViewTransition && !this.reduce) document.startViewTransition(go); else go();
     this.say(WAYS[w].name + ". " + WAYS[w].rule);
   };
   App.prototype.redrawPlay = function () {
-    const old = this.el.querySelector(".ru-play");
-    if (old) old.replaceWith(this.playSection());
+    const hero = this.el.querySelector(".ru-hero"), cats = this.el.querySelector(".ru-play");
+    if (hero) hero.replaceWith(this.heroCard());
+    if (cats) cats.replaceWith(this.categories());
+  };
+  // What you press grows into the game. Only where the browser can do it smoothly; never in the way.
+  App.prototype.zoom = function (from, go) {
+    if (!document.startViewTransition || this.reduce || !from || document.hidden) { go(); return; }
+    from.style.viewTransitionName = "ru-zoom";
+    const vt = document.startViewTransition(() => {
+      from.style.viewTransitionName = "";
+      go();
+      const g = this.el.querySelector(".ru-game, .ru-x");
+      if (g) g.style.viewTransitionName = "ru-zoom";
+    });
+    const clear = () => { const g = this.el.querySelector(".ru-game, .ru-x"); if (g) g.style.viewTransitionName = ""; };
+    vt.finished.then(clear, clear);
   };
   // A category, the way chosen on the home.
-  App.prototype.playCategory = function (dk) {
+  App.prototype.playCategory = function (dk, from) {
     this.st.set("recent", [dk.id].concat(this.st.get("recent", []).filter((id) => id !== dk.id)).slice(0, 8));
     const w = this.way();
-    if (w === "rush" && this.rush) this.rush({ deck: dk });
-    else if (w === "tot" && this.tot) this.tot({ deck: dk });
-    else this.start(dk, false);
+    this.zoom(from, () => {
+      if (w === "rush" && this.rush) this.rush({ deck: dk });
+      else if (w === "tot" && this.tot) this.tot({ deck: dk });
+      else this.start(dk, false);
+    });
   };
   // Every category at once: in Classic that is the World Tour, else a new category each turn.
   App.prototype.playMix = function () {
@@ -923,18 +1147,30 @@
     return scope === "all" ? this.tourBest(level) : this.deckBest(level, scope);
   };
 
-  /* The way to play, the difficulty, search, and the categories: a quick-start row (every
-   * category at once, then the ones played last), then region by region in the region's bold
-   * colour. A phone shows each region's first row and a Show all button (his pick, 7 Nov 2026). */
-  App.prototype.playSection = function () {
-    const w = this.way(), level = this.level(), f = this.find || (this.find = { q: "", open: false });
-    const sec = h("section", { class: "ru-play", "aria-label": "Play", "data-way": w });
+  // The big Play: the way chosen, on something you haven't just played.
+  App.prototype.playAny = function (from) {
+    const w = this.way();
+    if (w === "rush" && this.rush) { this.zoom(from, () => this.rush({})); return; }
+    if (w === "tot" && this.tot) { this.zoom(from, () => this.tot({})); return; }
+    const recent = this.st.get("recent", []).slice(0, 6), fresh = this.decks.filter((d) => recent.indexOf(d.id) < 0), list = fresh.length ? fresh : this.decks;
+    this.playCategory(list[Math.floor(Math.random() * list.length)], from);
+  };
+  App.prototype.bestOfWay = function (w, level) {
+    if (w === "rush" || w === "tot") return this.bestIn(w, level, "all");
+    return this.bestFor(level);
+  };
+
+  /* The game, at the top of the home. One sentence says what it is; three pictures are the three
+   * ways to play it; one big button starts it. Your best for what you're about to play sits under
+   * the button, and so does the difficulty. */
+  App.prototype.heroCard = function () {
+    const w = this.way(), level = this.level(), f = this.find || (this.find = { q: "", open: false }), best = this.bestOfWay(w, level);
     const ways = h("div", { class: "ru-ways", role: "radiogroup", "aria-label": "How to play" }, Object.keys(WAYS).map((k, i, all) => h("button", {
       class: "ru-way", type: "button", role: "radio", "aria-checked": String(k === w), "data-way": k, tabindex: k === w ? "0" : "-1", onclick: () => this.setWay(k),
       onkeydown: (e) => {
         const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
         if (step) { e.preventDefault(); this.setWay(all[(i + step + all.length) % all.length]); }
-      } }, icon(WAYS[k].icon, 22, "currentColor", 2.3), h("span", { text: WAYS[k].name }))));
+      } }, art(WAYS[k].art, 46), h("span", { text: WAYS[k].name }))));
     const lvlRow = h("div", { class: "ru-lvlrow", hidden: !f.levels }, Object.keys(E.LEVELS).map((l) => h("button", {
       class: "ru-level", type: "button", role: "radio", "aria-checked": String(l === level), "data-level": l, text: LEVEL_NAMES[l],
       onclick: () => { this.st.set("level", l); f.levels = false; this.redrawPlay(); this.say("Difficulty: " + LEVEL_NAMES[l] + ". " + LEVEL_TEXT[l]); } })),
@@ -942,59 +1178,60 @@
     const lvlBtn = h("button", { class: "ru-lvlbtn", type: "button", "data-act": "level", "aria-expanded": String(!!f.levels), "aria-label": "Difficulty: " + LEVEL_NAMES[level],
       onclick: () => { f.levels = !f.levels; lvlRow.hidden = !f.levels; lvlBtn.setAttribute("aria-expanded", String(f.levels)); } },
       levelBars(level), h("span", { text: LEVEL_NAMES[level] }));
+    return h("section", { class: "ru-hero", "aria-label": "Play", "data-way": w },
+      h("div", { class: "ru-herotext" },
+        h("h2", { text: "Put things in order." }),
+        h("p", { class: "ru-herosub", text: "Trivia you rank: tallest, oldest, priciest." })),
+      ways,
+      h("p", { class: "ru-way-rule", text: WAYS[w].rule }),
+      h("button", { class: "ru-btn ru-btn-primary ru-heroplay", type: "button", "data-play": "any", "aria-label": "Play " + WAYS[w].name, onclick: (e) => this.playAny(e.currentTarget) }, h("span", { text: "Play" })),
+      h("div", { class: "ru-herofoot" },
+        h("span", { class: "ru-herobest", "data-empty": String(!best) }, best ? "Your best: " : w === "classic" ? "A random category" : "A new category every turn", best ? h("b", { text: best + WAYS[w].best }) : null),
+        lvlBtn),
+      lvlRow);
+  };
+
+  /* The categories: what you played last, then a shelf per subject. A phone swipes each shelf
+   * sideways, so the page stays short and nothing hides behind a "Show all"; a computer shows them all. */
+  App.prototype.categories = function () {
+    const w = this.way(), level = this.level(), f = this.find || (this.find = { q: "", open: false });
     const grid = this.categoryGrid(w, level);
     const search = h("input", { type: "search", class: "ru-search-in", enterkeyhint: "search", autocomplete: "off", placeholder: "Search " + plural(this.decks.length, "category", "categories"), "aria-label": "Search categories",
       oninput: (e) => { f.q = e.target.value; grid.filter(f.q); } });
     search.value = f.q;
-    const find = h("label", { class: "ru-search" }, icon(PATH.search, 18, "currentColor", 2.4), search);
-    sec.append(
-      h("h2", { class: "ru-sr", text: "Play" }),
-      h("div", { class: "ru-waybar" }, ways),
-      h("div", { class: "ru-wayline" }, h("p", { class: "ru-way-rule", text: WAYS[w].rule }), lvlBtn),
-      lvlRow, find, grid.el);
+    const find = h("label", { class: "ru-search", hidden: !f.open && !f.q }, icon(PATH.search, 18, "currentColor", 2.4), search);
+    const findBtn = h("button", { class: "ru-round ru-findbtn", type: "button", "data-act": "search", "aria-label": "Search categories", "aria-expanded": String(!!(f.open || f.q)),
+      onclick: () => { f.open = find.hidden; find.hidden = !f.open; findBtn.setAttribute("aria-expanded", String(f.open)); if (f.open) search.focus(); else { f.q = ""; search.value = ""; grid.filter(""); } } }, icon(PATH.search, 19, "currentColor", 2.4));
+    // The way chosen stays in sight while the categories scroll under it (a tap on one starts it that way).
+    const mini = h("div", { class: "ru-waymini", role: "group", "aria-label": "How to play" }, Object.keys(WAYS).map((k) => h("button", { class: "ru-wm", type: "button", "data-way": k, "aria-pressed": String(k === w), onclick: () => this.setWay(k) },
+      art(WAYS[k].art, 22), h("span", { text: WAYS[k].name }))));
+    const sec = h("section", { class: "ru-play", "aria-label": "Categories", "data-way": w },
+      h("h2", { class: "ru-playhead", text: "Or pick a category" }),
+      h("div", { class: "ru-waybar" }, mini, findBtn),
+      find, grid.el);
     if (f.q) grid.filter(f.q);
     return sec;
   };
 
   App.prototype.categoryGrid = function (w, level) {
     const groups = this.groups();
-    const open = new Set(this.st.get("openRegions", [])), recent = this.st.get("recent", []).map((id) => this.decks.find((d) => d.id === id)).filter(Boolean);
-    const last = recent[0];
-    if (last) open.add(last.group || "More");
+    const recent = this.st.get("recent", []).map((id) => this.decks.find((d) => d.id === id)).filter(Boolean);
     const cards = [], sections = [];
-    // Quick start: every category at once, then the two played last (or two to try).
     const mixBest = this.bestIn(w, level, "all");
     const mix = h("button", { class: "ru-cat ru-mix", type: "button", "data-act": "mix", "data-way": w, "data-find": "mix world tour all",
       "aria-label": (w === "classic" ? "World Tour: eight categories in one run" : "Mix: a new category each turn") + (mixBest ? ", best " + mixBest : ""), onclick: () => this.playMix() },
-      h("span", { class: "ru-cat-art", "aria-hidden": "true" }, icon(w === "classic" ? PATH.route : PATH.dice, 58, "currentColor", 2)),
-      h("span", { class: "ru-cat-name", text: w === "classic" ? "World Tour" : "Mix" }),
-      h("span", { class: "ru-cat-sub", text: w === "classic" ? "8 categories" : "All categories" }));
-    // New players get two of the most familiar categories to try, never the first in a row below.
-    const TRY = ["height", "speed", "population", "calories", "lifespan", "price"];
-    const fresh = TRY.map((id) => this.decks.find((d) => d.id === id)).filter((d) => d && !groups.some((g) => g.decks[0] === d));
-    // Played last first, then ones to try, so the row is always full (five on a computer's six columns).
-    const room = (this.el.clientWidth || 400) >= 860 ? 5 : 2, picks = [];
-    recent.concat(fresh, groups.map((g) => g.decks[1] || g.decks[0])).forEach((d) => { if (d && picks.length < room && picks.indexOf(d) < 0) picks.push(d); });
-    const quick = h("section", { class: "ru-region ru-quickrow", "aria-label": "Quick start" },
-      h("div", { class: "ru-region-head" }, h("h3", { class: "ru-region-name", text: recent.length ? "Quick start" : "Start here" })),
-      h("div", { class: "ru-grid" }, mix, picks.map((dk) => this.catButton(dk, level, groups.find((g) => g.decks.indexOf(dk) >= 0) || groups[0], w, true))));
+      art(w === "classic" ? "tour" : "mix", 64),
+      h("span", { class: "ru-cat-name", text: w === "classic" ? "World Tour" : "Mix" }));
+    const TRY = ["height", "speed", "population", "calories", "price", "lifespan", "films", "followers"];
+    const fresh = TRY.map((id) => this.decks.find((d) => d.id === id)).filter(Boolean);
+    const picks = [];
+    recent.concat(fresh).forEach((d) => { if (d && picks.length < 7 && picks.indexOf(d) < 0) picks.push(d); });
+    const quick = h("section", { class: "ru-region ru-quickrow", "aria-label": recent.length ? "Yours" : "Start here" },
+      h("div", { class: "ru-region-head" }, h("h3", { class: "ru-region-name", text: recent.length ? "Jump back in" : "Start here" })),
+      h("div", { class: "ru-shelf" }, mix, picks.map((dk) => this.catButton(dk, level, groups.find((g) => g.decks.indexOf(dk) >= 0) || groups[0], w, true))));
     const regions = groups.map((g) => {
-      const row = h("div", { class: "ru-grid" }, g.decks.map((dk) => { const b = this.catButton(dk, level, g, w); cards.push(b); return b; }));
-      // How many make a first row depends on the width (CSS); the button hides when all fit.
-      const more = g.decks.length > 2;
-      const isOpen = !more || open.has(g.name);
-      const toggle = more ? h("button", { class: "ru-more", type: "button", "data-act": "more", "aria-expanded": String(isOpen), text: isOpen ? "Show less" : "Show all " + g.decks.length,
-        onclick: () => {
-          const now = sec.dataset.open !== "true";
-          sec.dataset.open = String(now);
-          toggle.textContent = now ? "Show less" : "Show all " + g.decks.length;
-          toggle.setAttribute("aria-expanded", String(now));
-          const list = new Set(this.st.get("openRegions", []));
-          if (now) list.add(g.name); else list.delete(g.name);
-          this.st.set("openRegions", Array.from(list));
-        } }) : null;
-      const sec = h("section", { class: "ru-region", "data-group": g.name, "data-open": String(isOpen), "data-more": String(!!more), "aria-label": g.name },
-        h("div", { class: "ru-region-head" }, h("h3", { class: "ru-region-name", text: g.name }), toggle), row);
+      const row = h("div", { class: "ru-shelf" }, g.decks.map((dk) => { const b = this.catButton(dk, level, g, w); cards.push(b); return b; }));
+      const sec = h("section", { class: "ru-region", "data-group": g.name, "aria-label": g.name }, h("div", { class: "ru-region-head" }, h("h3", { class: "ru-region-name", text: g.name })), row);
       sections.push(sec);
       return sec;
     });
@@ -1012,46 +1249,42 @@
     return { el: el, filter: filter };
   };
 
-  // A category's card: its region's bold colour, its name and a big drawing; once played, your
-  // best for the way chosen (on a medal in Classic). No examples, no number (his ruling, 7 Nov 2026).
+  // A category's card: its subject's bold colour, its name and a big drawing; once won, a medal.
+  // No examples, no number (his ruling, 7 Nov 2026).
   App.prototype.catButton = function (dk, level, group, w, quick) {
     w = w || this.way();
-    // Only a medal shows on a card (his ruling: a name, a drawing and, once won, a medal; no bare numbers).
     const best = this.bestIn(w, level, dk.id), medal = w === "classic" ? MEDALS.find(([n]) => best >= n) : null;
     const unit = w === "rush" ? " right in Rush" : w === "tot" ? " in a row in Higher" : " in a row";
     return h("button", { class: "ru-cat", type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": (dk.name + " " + (dk.property || "")).toLowerCase(),
-      "aria-label": dk.name + (best ? ", best " + best + unit + (medal ? ", " + medal[2].toLowerCase() + " medal" : "") : ""),
-      "data-r": String(group.i % 7 + 1), "data-quick": quick ? "true" : null, onclick: () => this.playCategory(dk) },
-      h("span", { class: "ru-cat-art", "aria-hidden": "true" }, icon(ICONS[dk.id] || ICONS.other, 58, "currentColor", 2)),
-      h("span", { class: "ru-cat-name", text: dk.name }),
+      "aria-label": dk.name + (dk.top && dk.bottom ? ": " + dk.top.toLowerCase() + " to " + dk.bottom.toLowerCase() : "") + (best ? ", best " + best + unit + (medal ? ", " + medal[2].toLowerCase() + " medal" : "") : ""),
+      "data-r": String(group.i % 7 + 1), "data-quick": quick ? "true" : null, onclick: (e) => this.playCategory(dk, e.currentTarget) },
+      art(root.TriviwArt.has(dk.id) ? dk.id : "mix", 64),
+      h("span", { class: "ru-cat-name", "data-long": dk.name.length > 19 ? "true" : null, text: dk.name }),
       medal ? h("span", { class: "ru-medal", "data-m": medal[1], text: String(best) }) : null);
   };
 
-  /* Today's puzzle, first and biggest: the category, one short line, Play (or Continue, with how
-   * far you got); once played, your score, its squares, Share and when the next one comes. */
+  /* Today's puzzle, in one line that says what it is: "Fastest to slowest" (his complaint, 8 Nov 2026:
+   * "Water to make it - without context, that is the most horrible and confusing way to present
+   * the home page"). Once played: your score, its squares, Share and when the next one comes. */
   App.prototype.todayCard = function () {
     const day = E.utcDay(), deck = this.dailyDeck(day), no = E.dayNumber(day, this.o.epoch);
     const result = this.st.get("daily:" + day, null), shown = result && this.decks.find((d) => d.id === result.deck);
     const past = no > 1 ? h("button", { class: "ru-link", type: "button", "data-act": "archive", text: "Past puzzles", onclick: () => this.archive() }) : null;
-    const k = h("span", { class: "k", text: "Today's puzzle · No. " + no });
     if (result) {
       return h("section", { class: "ru-today done", "aria-label": "Today's puzzle" },
-        h("span", { class: "art", "aria-hidden": "true" }, icon(TICK, 30, "currentColor", 3.2)),
-        k, h("h2", { text: (shown || deck).name }),
-        h("div", { class: "ru-score" }, h("b", { class: "sc", text: result.score + " of " + result.length }), marks(result.marks)),
-        h("div", { class: "row" },
-          h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Share", "data-act": "daily-share", onclick: (e) => this.share(this.dailyShare(no, shown || deck, result), e.currentTarget) }),
+        h("span", { class: "art", "aria-hidden": "true" }, icon(TICK, 26, "currentColor", 3.4)),
+        h("div", { class: "tx" }, h("span", { class: "k" }, "Today's puzzle", past),
+          h("div", { class: "ru-score" }, h("b", { class: "sc", text: result.score + " of " + result.length }), marks(result.marks)),
           h("span", { class: "ru-tnote", text: "Next in " + hoursLeft(E.msToNextDay()) })),
-        past ? h("div", { class: "foot" }, past) : null);
+        h("div", { class: "act" }, h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Share", "data-act": "daily-share", onclick: (e) => this.share(this.dailyShare(no, shown || deck, result), e.currentTarget) })));
     }
     const moves = this.st.get("dailyMoves:" + day + ":" + deck.id, []), going = Array.isArray(moves) && moves.length > 0;
+    const what = deck.top && deck.bottom ? deck.top + " to " + deck.bottom.toLowerCase() : deck.name;
     return h("section", { class: "ru-today", "aria-label": "Today's puzzle", "data-r": this.regionOf(deck) },
       h("span", { class: "art", "aria-hidden": "true" }, calendar(day)),
-      k, h("h2", { text: deck.name }),
-      h("p", { class: "sub", text: going ? plural(moves.length, "tile", "tiles") + " placed of " + this.o.dailyLength + "." : this.o.dailyLength + " tiles, the same for everyone." }),
-      h("div", { class: "row" },
-        h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-play": "daily", text: going ? "Continue" : "Play", "aria-label": (going ? "Continue" : "Play") + " today's puzzle: " + deck.name, onclick: () => this.start(deck, true) }),
-        past));
+      h("div", { class: "tx" }, h("span", { class: "k" }, "Today's puzzle", past), h("h2", { text: what }),
+        h("span", { class: "sub", text: going ? plural(moves.length, "tile", "tiles") + " placed of " + this.o.dailyLength : deck.name + " · same for everyone" })),
+      h("div", { class: "act" }, h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-play": "daily", text: going ? "Continue" : "Play", "aria-label": (going ? "Continue" : "Play") + " today's puzzle: " + deck.name, onclick: (e) => this.zoom(e.currentTarget.closest(".ru-today"), () => this.start(deck, true)) })));
   };
 
   // The day's number on a little calendar page.
@@ -1059,6 +1292,22 @@
     return h("span", { class: "ru-cal", "aria-hidden": "true" }, h("i"), h("b", { text: String(+day.slice(8, 10)) }));
   }
 
+  /* How each category talks: the question Higher asks, and how one tile compares with another
+   * ("19 times taller than the Temple of Heaven", or "5 times the calories of a banana"). */
+  const SAY = {
+    boxoffice: { q: "Which made more?", the: "box office" }, networth: { q: "Who is richer?", more: "richer" }, price: { q: "Which costs more?", more: "pricier" },
+    area: { q: "Which is larger?", more: "larger" }, depth: { q: "Which is deeper?", more: "deeper" }, distance: { q: "Which is farther?", more: "farther" },
+    elevation: { q: "Which is higher up?", more: "higher" }, height: { q: "Which is taller?", more: "taller" }, weight: { q: "Which is heavier?", more: "heavier" },
+    animalweight: { q: "Which is heavier?", more: "heavier" }, horsepower: { q: "Which is more powerful?", more: "more powerful" }, lifespan: { q: "Which lives longer?", more: "longer-lived" },
+    melting: { q: "Which melts at a higher heat?" }, pregnancy: { q: "Which carries its young longer?", more: "longer" }, rivers: { q: "Which is longer?", more: "longer" },
+    space: { q: "Which is bigger?", more: "bigger" }, speed: { q: "Which is faster?", more: "faster" }, temperature: { q: "Which is hotter?" },
+    books: { q: "Which is newer?" }, birthdays: { q: "Who is younger?" }, films: { q: "Which is newer?" }, songs: { q: "Which is newer?" }, inventions: { q: "Which is newer?" },
+    landmarks: { q: "Which is newer?" }, videogames: { q: "Which is newer?" }, founded: { q: "Which is newer?" },
+    albumsales: { q: "Which sold more?", the: "sales" }, gamesales: { q: "Which sold more?", the: "sales" }, followers: { q: "Who has more followers?", the: "followers" },
+    streams: { q: "Which has more streams?", the: "streams" }, population: { q: "Which has more people?", the: "people" }, stadiums: { q: "Which is bigger?", more: "bigger" },
+    caffeine: { q: "Which has more caffeine?", the: "caffeine" }, calories: { q: "Which has more calories?", the: "calories" }, duration: { q: "Which lasts longer?", more: "longer" },
+    preptime: { q: "Which takes longer?", more: "longer" }, sugar: { q: "Which has more sugar?", the: "sugar" }, water: { q: "Which uses more water?", the: "water" }
+  };
   const GROUP_ORDER = ["Money", "Big and small", "Nature and science", "History and dates", "Pop culture", "World", "Food and time"];
   const MEDALS = [[15, "gold", "Gold"], [10, "silver", "Silver"], [5, "bronze", "Bronze"]];
 
@@ -1114,9 +1363,9 @@
       items.push(h("button", { class: "ru-case-item", type: "button", "data-m": x.m || "none", "data-r": String(g.i % 7 + 1), "data-deck": d.id,
         "aria-label": d.name + (x.best ? ", best " + x.best + " in a row" : ", not played yet") + (x.m ? ", " + x.m + " medal" : ""),
         onclick: () => { this.st.set("way", "classic"); this.playCategory(d); } },
-        h("span", { class: "md", "aria-hidden": "true" }, x.m ? icon(MEDAL_ICON, 16, "currentColor", 2.4) : h("b", { class: "ring" }), x.best ? h("i", { text: String(x.best) }) : null),
-        h("span", { class: "art", "aria-hidden": "true" }, icon(ICONS[d.id] || ICONS.other, 26, "currentColor", 2)),
-        h("span", { class: "nm", text: d.name })));
+        h("span", { class: "art", "aria-hidden": "true" }, art(root.TriviwArt.has(d.id) ? d.id : "mix", 46)),
+        h("span", { class: "nm", text: d.name }),
+        x.m ? h("span", { class: "md", "aria-hidden": "true" }, icon(MEDAL_ICON, 15, "currentColor", 2.4), x.best ? h("i", { text: String(x.best) }) : null) : (x.best ? h("span", { class: "md plain", "aria-hidden": "true" }, h("i", { text: String(x.best) })) : null)));
     }));
     const waiting = this.notesWaiting().length, pct = s.tiles ? Math.round((100 * s.right) / s.tiles) + "%" : "–";
     this.page("you", "you", [
@@ -1165,18 +1414,19 @@
       h("span", { class: "tx" }, h("b", { text: words }), sub ? h("small", { text: sub }) : null), h("span", { class: "knob", "aria-hidden": "true" }));
     const row = (act, words, sub, fn) => h("button", { class: "ru-row", type: "button", "data-act": act, onclick: fn },
       h("span", { class: "tx" }, h("b", { text: words }), sub ? h("small", { text: sub }) : null), icon(PATH.next, 18, "currentColor", 2.4));
-    const sound = !!this.st.get("sound", false), dark = this.el.dataset.theme === "dark", less = !!this.reduce;
+    const sound = this.soundOn(), dark = this.el.dataset.theme === "dark", less = !!this.reduce;
     this.page("settings", null, [
       pageHead("Settings", back),
       label("Game"),
       h("div", { class: "ru-card ru-rows" },
-        sw("sound", "Sound", "Clicks and chimes as you play", sound, () => { this.st.set("sound", !sound); if (!sound) this.tone(660, 90, 0.05); redraw("sound"); }),
+        sw("sound", "Sound", "Clicks and chimes as you play", sound, () => { this.st.set("sound", !sound); if (!sound) this.sfx("right"); redraw("sound"); }),
         sw("theme", "Dark theme", null, dark, () => { const t = dark ? "light" : "dark"; this.el.dataset.theme = t; this.st.set("theme", t); this.ramp = null; redraw("theme"); }),
         sw("motion", "Less motion", "Tiles jump into place instead of gliding", less, () => { this.setMotion(!less); redraw("motion"); })),
       label("Help"),
       h("div", { class: "ru-card ru-rows" },
         row("rules", "How to play", null, () => this.showHints(true)),
-        row("about", "About and sources", "Where the numbers come from", () => this.about())),
+        row("about", "About and sources", "Where the numbers come from", () => this.about()),
+        h("a", { class: "ru-row", href: "https://triviw.vercel.app/privacy.html", target: "_blank", rel: "noopener", "data-act": "privacy" }, h("span", { class: "tx" }, h("b", { text: "Privacy policy" })), icon(PATH.next, 18, "currentColor", 2.4))),
       this.o.install ? this.installCard(from) : null,
       this.accountRows ? this.accountRows(from) : null,
       label("Your progress"),
@@ -1501,7 +1751,7 @@
       cards.map((c) => row(d, c, notes[c.id]))))
       : (ids.length || got ? h("p", { class: "ru-nempty", text: which === "practise" ? "Nothing to practise. Tiles you miss will wait here, with what makes them interesting." : "Nothing here yet. When you get a missed tile right, it moves here." })
         : h("section", { class: "ru-card ru-nfirst" },
-            h("span", { class: "art", "aria-hidden": "true" }, icon(PATH.book, 44, "currentColor", 2)),
+            h("span", { class: "art", "aria-hidden": "true" }, art("books", 76)),
             h("h2", { text: "Your notebook" }),
             h("p", { text: "Every tile you miss waits here with its fact, and comes back in later games. Get it right and it moves to Got it now." }),
             h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "notes-play", text: "Play a game", onclick: () => (this.playNow ? this.playNow() : this.home()) })));
@@ -1632,6 +1882,7 @@
   App.prototype.buildGame = function () {
     const d = this.deck;
     this.pageNow = { state: "game", tab: null }; // the page after a game slides in, as from a page opened
+    if (this.armBack) this.armBack();
     if (this.el.dataset.paged !== undefined) { delete this.el.dataset.paged; if (this.el.dataset.scroll === "page") root.scrollTo(0, 0); }
     this.hearts = Array.from({ length: this.g.maxLives }, () => h("span", { class: "ru-heart", "data-on": "true" },
       s("svg", { viewBox: "0 0 28 26", "aria-hidden": "true" }, s("path", { class: "gone", d: HEART }), s("path", { class: "full", d: HEART }))));
@@ -1640,6 +1891,7 @@
     this.statStreak = h("b");
     this.statBest = h("b");
     const info = h("div", { class: "ru-info" },
+      h("span", { class: "ru-gameart", "aria-hidden": "true" }, art(root.TriviwArt.has(d.id) ? d.id : "mix", 112)),
       h("div", { class: "ru-bar" },
         h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": "Exit", title: "Exit", onclick: () => this.goBack() }, icon(CROSS, 22, "currentColor", 3)),
         h("div", { class: "ru-titlebox" },
@@ -2094,7 +2346,9 @@
       const r = Math.max(a, b) / Math.min(a, b);
       if (r < 1.05) return (a >= b ? "Just above " : "Just below ") + name;
       const t = r >= 100 ? Math.round(r).toLocaleString("en-US") : r >= 10 ? String(Math.round(r)) : r.toFixed(1).replace(/\.0$/, "");
-      return a >= b ? t + " times " + name : name + " is " + t + " times this";
+      const say = SAY[this.deck.id] || {};
+      if (a >= b) return say.more ? t + " times " + say.more + " than " + name : say.the ? t + " times the " + say.the + " of " + name : t + " times " + name;
+      return say.more ? name + " is " + t + " times " + say.more : say.the ? name + " has " + t + " times the " + say.the : name + " is " + t + " times this";
     }
     return E.format(Math.abs(a - b), fmt) + (a > b ? " above " : " below ") + name;
   };
@@ -2345,7 +2599,7 @@
     if (hold) { hold.tx = this.bx + this.W / 2; if (hold.rungY === null || hold.rungY === undefined) hold.rungY = this.base.gy[j]; hold.onRung = true; hold.still = true; }
     this.kick();
     if (!this.reduce) await wait((tapped ? 170 : 70) * sp);
-    this.tone(170, 90, 0.09, "sine");
+    this.sfx("place");
     buzz(14);
     // It turns over: the number rolls up.
     const res = this.applyMove(j, false);
@@ -2361,8 +2615,8 @@
       await roll(v, from === 0 ? card.value * 0.1 : from, card.value, fmt, 420 * sp);
     }
     holdEl.dataset.verdict = res.correct ? "right" : "wrong";
-    if (res.correct) { this.tone(660, 90, 0.05); setTimeout(() => this.tone(990, 150, 0.05), 80); buzz(18); }
-    else { this.tone(240, 240, 0.07, "triangle", 150); buzz([30, 40, 30]); }
+    if (res.correct) { this.sfx("right"); buzz(18); }
+    else { this.sfx("wrong"); buzz([30, 40, 30]); this.game.dataset.hit = ""; setTimeout(() => { if (this.game) delete this.game.dataset.hit; }, 420); }
     await wait(this.reduce ? 60 : (res.correct ? 200 : 380) * sp);
 
     // The real tile takes over from the one in your hand, exactly where it is.
@@ -2397,7 +2651,7 @@
     const lost = this.hearts[g.lives];
     if (!res.correct && lost) { lost.dataset.lost = ""; setTimeout(() => delete lost.dataset.lost, 450); }
     this.updateStatus();
-    if (res.correct && g.streak > 0 && g.streak % 5 === 0) this.burst(it, g.streak);
+    if (res.correct && g.streak > 0 && g.streak % 5 === 0) { this.burst(it, g.streak); this.sfx("run"); }
     if (!g.over) this.showFact(entry, res.finalIndex, res.correct, res.finalIndex - j);
     this.say((res.correct ? "Right. " : "Wrong. ") + entry.card.label + ": " + fmt(entry.card.value) + ". " + this.whereText(res.finalIndex));
     this.centre(finalY, true);
@@ -2433,7 +2687,6 @@
     this.streakEl.classList.add("hot");
     setTimeout(() => { badge.remove(); this.streakEl && this.streakEl.classList.remove("hot"); }, 1700);
     this.say(n + " in a row!");
-    this.tone(880, 120, 0.05); setTimeout(() => this.tone(1320, 200, 0.05), 110);
     if (this.reduce) return;
     const colors = ["coral", "mint", "violet", "sun", "paper"];
     for (let i = 0; i < 16; i++) {
@@ -2446,6 +2699,21 @@
         { duration: 800 + (i % 3) * 120, easing: "cubic-bezier(.2,.7,.3,1)" });
       anim.onfinish = () => bit.remove();
     }
+  };
+
+  // A new best, a perfect day, a won challenge: the whole screen says so.
+  App.prototype.celebrate = function () {
+    if (this.reduce || !this.el.animate) return;
+    const layer = h("div", { class: "ru-confetti", "aria-hidden": "true" }), W = this.el.clientWidth || 390, H = this.el.clientHeight || 800;
+    const cols = ["#FF5A5F", "#FFD23F", "#5A3FE0", "#3DDC97", "#FF8FC0", "#39A7FF"];
+    for (let i = 0; i < 70; i++) {
+      const x = Math.random() * W, drift = (Math.random() - 0.5) * 120, size = 7 + Math.random() * 7;
+      const b = h("i", { style: "left:" + x + "px;width:" + size + "px;height:" + size * 0.55 + "px;background:" + cols[i % cols.length] });
+      layer.append(b);
+      b.animate([{ transform: "translate(0," + (-30 - Math.random() * 120) + "px) rotate(0deg)", opacity: 1 }, { offset: 0.85, opacity: 1 }, { transform: "translate(" + drift + "px," + (H + 40) + "px) rotate(" + (360 + Math.random() * 720) + "deg)", opacity: 0 }], { duration: 1500 + Math.random() * 1300, delay: Math.random() * 280, easing: "cubic-bezier(.25,.6,.4,1)", fill: "both" });
+    }
+    this.el.append(layer);
+    setTimeout(() => layer.remove(), 3200);
   };
 
   App.prototype.whereText = function (i) {
@@ -2487,7 +2755,7 @@
     const newMedal = mode === "classic" && medalNow && (!medalBefore || medalNow[0] > medalBefore[0]) ? medalNow[2] : null;
     let result = null;
     if (mode === "daily") {
-      result = { score: g.score, length: this.o.dailyLength, marks: list, deck: deck.id };
+      result = { score: g.score, length: this.o.dailyLength, marks: list, deck: deck.id, offs: g.placements.map((p) => Math.abs(p.finalIndex - p.dropIndex)) };
       this.st.set("daily:" + this.daily.day, result);
       this.st.del("dailyMoves:" + this.daily.day + ":" + deck.id);
       // Days in a row count puzzles played on their own day.
@@ -2521,6 +2789,7 @@
     else if (mode === "daily" && !perfect && g.bestStreak > 1) words.push("Most in a row: " + g.bestStreak + ".");
     if (newMedal) words.push("You earned the " + newMedal.toLowerCase() + " medal.");
     const art = newBest || perfect || finished || won || tourBest ? "trophy" : score >= 5 ? "medal" : "flag";
+    if (newBest || perfect || finished || won || tourBest) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
     // The tile missed by the most: the surprise is the reason to play.
     const miss = misses.slice().sort((a, b) => b.places - a.places)[0];
     let lesson = null;
@@ -2630,58 +2899,65 @@
     if (this.o.shareUrl !== undefined) return this.o.shareUrl || "";
     return /^https?:$/.test(location.protocol) ? location.origin + location.pathname : "";
   };
-  const tickRow = (list) => list.map((x) => (x ? "✓" : "✗")).join("");
+  // The result as coloured squares, the form people already know how to read: nothing about the answers.
+  // Green right; yellow one place off; red further. (The only emoji in the game: they're for pasting.)
+  const squares = (marks, offs) => marks.map((ok, i) => (ok ? "\u{1F7E9}" : offs && offs[i] === 1 ? "\u{1F7E8}" : "\u{1F7E5}")).join("");
+  const tickRow = (list) => squares(list);
   // A link to today's puzzle opens straight into it (his pick, 8 Nov 2026).
   App.prototype.dailyShare = function (no, deck, r) {
-    const base = this.shareLink();
-    return { kind: "daily", link: base ? base + "?p=today" : "", heading: this.o.title + " No. " + no, name: deck.name, score: r.score + " of " + r.length, marks: r.marks,
-      text: this.o.title + " No. " + no + " · " + deck.name + "\n" + tickRow(r.marks) + "  " + r.score + "/" + r.length };
+    const base = this.shareLink(), what = deck.top && deck.bottom ? deck.top + " to " + deck.bottom.toLowerCase() : deck.name;
+    return { kind: "daily", link: base ? base + "?p=today" : "", heading: this.o.title + " No. " + no, name: what, big: r.score + "/" + r.length, score: r.score + " of " + r.length, marks: r.marks, offs: r.offs || null,
+      ask: "Can you beat it?", text: this.o.title + " No. " + no + ": " + what + "\n" + r.score + "/" + r.length + " " + squares(r.marks, r.offs) };
   };
   // What a finished game shares. Anything but a daily carries its own tiles, so the
   // link gives a friend the same game.
   App.prototype.shareFor = function (score, list) {
     const tour = this.mode === "tour" ? this.tour : null, g = this.g, deck = this.deck;
-    if (this.mode === "daily") return this.dailyShare(this.daily.no, deck, { score: g.score, length: this.o.dailyLength, marks: list });
+    if (this.mode === "daily") return this.dailyShare(this.daily.no, deck, { score: g.score, length: this.o.dailyLength, marks: list, offs: g.placements.map((p) => Math.abs(p.finalIndex - p.dropIndex)) });
     const name = tour ? "World Tour" : deck.name;
     const stops = tour ? tour.played : [{ deck: deck, order: g.dealt.slice() }];
     const base = this.shareLink();
     let link = "";
     if (base) { const u = new URL(base, location.href); u.searchParams.set("c", this.challengeCode(score, this.lvl, stops)); link = u.href; }
-    return { heading: this.o.title, name: name, score: score + " right", marks: list, link: link, ask: "Same tiles for you. Can you beat me?",
-      text: this.o.title + " · " + name + "\n" + score + " right\n" + tickRow(list) };
+    return { heading: this.o.title, name: name, big: String(score), score: score + " right", marks: list, link: link, ask: "Same tiles for you. Can you beat me?",
+      text: this.o.title + ": " + name + "\n" + score + " right " + tickRow(list) };
   };
 
-  // The share picture, drawn in the game's own look. Also makes the link preview.
+  // The share picture, tall enough for a story, drawn in the game's own look.
   function drawShare(canvas, data) {
-    const W = canvas.width = 1200, H = canvas.height = 630, x = canvas.getContext("2d");
-    const ink = "#1B1530", font = (w, px) => w + " " + px + 'px Rubik, system-ui, sans-serif';
-    const box = (l, t, w, hh, r, fill, line) => {
-      x.beginPath();
-      x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + hh, r); x.arcTo(l + w, t + hh, l, t + hh, r); x.arcTo(l, t + hh, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath();
-      x.fillStyle = fill; x.fill();
-      if (line) { x.lineWidth = line; x.strokeStyle = ink; x.stroke(); }
-    };
-    x.fillStyle = "#FFD23F"; x.fillRect(0, 0, W, H);
-    x.lineWidth = 20; x.strokeStyle = ink; x.strokeRect(10, 10, W - 20, H - 20);
-    x.fillStyle = ink; x.textBaseline = "alphabetic";
-    // The mark (his pick C): a white tile over a yellow tile on violet, before the name.
-    const u = 70 / 96, mx = 68, my = 66;
-    box(mx, my, 96 * u, 96 * u, 22 * u, "#5A3FE0");
-    box(mx + 16 * u, my + 18 * u, 64 * u, 22 * u, 8 * u, "#FFFFFF");
+    const W = canvas.width = 1080, H = canvas.height = 1920, x = canvas.getContext("2d");
+    const font = (w, px) => w + " " + px + 'px Rubik, system-ui, sans-serif';
+    const box = (l, t, w, hh, r, fill) => { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + hh, r); x.arcTo(l + w, t + hh, l, t + hh, r); x.arcTo(l, t + hh, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); x.fillStyle = fill; x.fill(); };
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#6B4FF0"); g.addColorStop(0.55, "#5A3FE0"); g.addColorStop(1, "#3C25A8");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.save(); x.globalAlpha = 0.07; x.translate(880, 180); x.rotate(-0.25); box(-220, -70, 440, 150, 42, "#FFFFFF"); x.restore();
+    x.save(); x.globalAlpha = 0.12; x.translate(150, 1760); x.rotate(-0.25); box(-210, -70, 420, 150, 42, "#FFD23F"); x.restore();
+    // The mark (his pick C) and the name.
+    const u = 112 / 96, mx = 330, my = 150;
+    box(mx, my, 96 * u, 96 * u, 22 * u, "#FFFFFF");
+    box(mx + 16 * u, my + 18 * u, 64 * u, 22 * u, 8 * u, "#5A3FE0");
     box(mx + 37 * u, my + 45 * u, 22 * u, 34 * u, 8 * u, "#FFD23F");
-    x.fillStyle = ink;
-    x.font = font(800, 62); x.fillText(data.heading, 158, 122, 560);
-    x.font = font(700, 44); x.fillText(data.name, 68, 396, 620);
-    x.font = font(800, 150); x.fillText(data.score, 62, 530, 650);
-    // the path: a road up the right, a tile either side for each answer
-    const m = data.marks.slice(0, 12), cx = 930, rows = Math.max(1, m.length), top = 62, room = H - 124, step = Math.min(76, room / rows);
-    x.lineCap = "round"; x.lineWidth = 16; x.strokeStyle = ink; x.beginPath(); x.moveTo(cx, 26); x.lineTo(cx, H - 26); x.stroke();
-    x.setLineDash([10, 13]); x.lineWidth = 3; x.strokeStyle = "#FFFFFF"; x.beginPath(); x.moveTo(cx, 26); x.lineTo(cx, H - 26); x.stroke(); x.setLineDash([]);
+    x.fillStyle = "#FFFFFF"; x.textBaseline = "alphabetic"; x.textAlign = "left"; x.font = font(800, 96); x.fillText("Triviw", mx + 136, my + 92);
+    // The card: lip, then face.
+    const cx = 80, cy = 380, cw = 920, ch = 1040;
+    box(cx, cy + 18, cw, ch, 72, "#2C1A86"); box(cx, cy, cw, ch, 72, "#FFFFFF");
+    x.textAlign = "center"; x.fillStyle = "#5C5677"; x.font = font(700, 52); x.fillText(data.heading.replace(/^Triviw ?/, "") || "My score", W / 2, cy + 112);
+    x.fillStyle = "#17122B"; x.font = font(800, 76);
+    const words = String(data.name).split(" "), lines = []; let line = "";
+    words.forEach((w) => { const t = line ? line + " " + w : w; if (x.measureText(t).width > cw - 120) { lines.push(line); line = w; } else line = t; });
+    lines.push(line);
+    lines.slice(0, 2).forEach((l, i) => x.fillText(l, W / 2, cy + 214 + i * 88));
+    x.font = font(800, 300); x.fillText(data.big || data.score, W / 2, cy + 660, cw - 100);
+    // The squares.
+    const m = (data.marks || []).slice(0, 24), size = m.length > 12 ? 62 : m.length > 8 ? 76 : 88, gap = 16, per = Math.min(m.length, 8), rows = Math.ceil(m.length / 8), top = cy + 760 + (rows > 1 ? 0 : 40);
     m.forEach((ok, i) => {
-      const yy = top + room - (i + 1) * step + (step - Math.min(54, step - 10)) / 2, hh = Math.min(54, step - 10);
-      box(i % 2 ? cx + 20 : cx - 20 - 170, yy + 5, 170, hh, 13, ink);
-      box(i % 2 ? cx + 14 : cx - 14 - 170, yy, 170, hh, 13, ok ? "#FFFFFF" : "#FF7A6B", 5);
+      const r = Math.floor(i / 8), inRow = r < rows - 1 ? 8 : m.length - 8 * (rows - 1), rowW = inRow * size + (inRow - 1) * gap, left = (W - rowW) / 2;
+      const col = ok ? "#3DDC97" : data.offs && data.offs[i] === 1 ? "#FFD23F" : "#FF7A6B";
+      box(left + (i % 8) * (size + gap), top + r * (size + gap), size, size, 18, col);
     });
+    void per;
+    x.textAlign = "center"; x.fillStyle = "#FFFFFF"; x.font = font(800, 84); x.fillText(data.ask ? data.ask.replace(/^Same tiles for you\. /, "") : "Can you beat me?", W / 2, 1590);
+    x.fillStyle = "#FFD23F"; x.font = font(800, 60); x.fillText("triviw.vercel.app", W / 2, 1690);
   }
 
   App.prototype.share = async function (data, btn) {
@@ -2689,6 +2965,14 @@
     const old = btn.textContent, link = data.link !== undefined ? data.link : this.shareLink();
     const text = data.text + (link ? "\n" + (data.ask || "Can you beat me?") + " " + link : "");
     const copied = async () => { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; setTimeout(() => { btn.textContent = old; }, 2000); };
+    if (root.TriviwNative && root.TriviwNative.on) {
+      try {
+        let dataUrl = null;
+        try { if (document.fonts && document.fonts.load) await document.fonts.load("800 62px Rubik"); const cv = document.createElement("canvas"); drawShare(cv, data); dataUrl = cv.toDataURL("image/png"); } catch (e) { /* words alone */ }
+        await root.TriviwNative.share(data.text + (data.ask ? "\n" + data.ask : ""), link, dataUrl);
+        return;
+      } catch (e) { if (e && /cancel/i.test(e.message || "")) return; }
+    }
     try {
       if (navigator.share && root.matchMedia && root.matchMedia("(pointer: coarse)").matches) {
         let files = null;
@@ -2810,7 +3094,7 @@
   root.RankUp = root.Triviw = {
     version: VERSION,
     // For src/more.js (the extra ways to play, Friends, saved progress): the app and its helpers.
-    _: { App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars,
+    _: { SAY: SAY, App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars,
       PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars, endArt: endArt, MEDALS: MEDALS, hoursLeftFn: hoursLeft },
     fitText: fitText,
     spring: spring,
@@ -2826,261 +3110,407 @@
   };
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
-/* Triviw — the streak fire: the jelly (his pick C, 9 Nov 2026: "go with the jelly fire. Polish
- * it. Make a better animation, more realistic. The animation duration can be longer. Make all the
- * necessary versions of the animation. Also the freezing part."). Load after ui.js, before more.js.
+/* Triviw — the streak fire: the jelly, now a living thing (his brief, 9 Nov 2026: "go with the jelly
+ * fire. Polish it. Make a better animation, more realistic. The animation duration can be longer.
+ * Make all the necessary versions of the animation. Also the freezing part.").
  *
- * A soft-bodied flame of glossy goo with a bold outline. Its outline is a ring of springs, so a
- * squash, a hop or a poke ripples round it like real jelly; blobs rise off the tip and pinch
- * away; bubbles climb inside and pop near the top; the bright core lags the body; drops that fall
- * splat on the ground and are drawn back in. Every mood changes smoothly, and every moment is a
- * short scene with anticipation, action and follow-through.
+ * The body is drawn by a small program on the graphics chip, so it is a real, licking flame made of
+ * gel: tongues that rise and fall on their own clocks, a hot core that lags the body, a wet shine
+ * that slides as it moves, blobs that neck and pinch off the tip. Round it, on an ordinary canvas:
+ * sparks, smoke, snow, shards and drips. Where the chip's drawing isn't available, or the player
+ * asked for less motion, a picture of the same fire stands in (fire/*.webp), and every moment still
+ * resolves on time.
  *
- *   const f = Triviw.Flame.create({ size: 200, state: "lit" });  // lit, dozing, risk, frozen, broken
+ *   const f = Triviw.Flame.create({ size: 200, state: "lit", tier: 2 });
  *   host.append(f.el);
- *   f.set("risk");          // a mood: posture, colour and tempo
- *   await f.extend();       // +1 day: squash, launch, burst, drops fall and splat     (~2.5 s)
- *   await f.milestone();    // a milestone: bigger, a gold wash, two bursts, a ring     (~3.8 s)
- *   await f.freeze();       // a freeze is used: ice climbs from the base, it stops   (~2.4 s)
- *   await f.thaw();         // the ice cracks and falls away, the flame comes back    (~1.7 s)
- *   await f.breakDown();    // the streak ended: it sputters, sags, greys, smokes     (~2.9 s)
- *   await f.relight();      // from a grey ember to a new flame                       (~1.9 s)
+ *   f.set("risk");           // lit, dozing, risk, frozen, broken
+ *   await f.extend();        // +1 day: it gathers, launches, and settles prouder         4.2 s
+ *   await f.milestone(tier); // a milestone: two launches, a gold wash, a fountain      6.4-8 s
+ *   await f.freeze();        // a chill, ice climbs from the base, it is caught mid-lick   5.0 s
+ *   await f.thaw();          // the ember beats, the ice cracks, shards, it comes back     4.2 s
+ *   await f.breakDown();     // it falters, tries twice, goes out; smoke; a grey ember     5.4 s
+ *   await f.relight();       // a spark on the ember, hiccups, a new flame                 3.8 s
  *   f.tap(); f.destroy();
- *   Triviw.Flame.icon(state, size)              // a still jelly for small places (CSS breath only)
- *   Triviw.Flame.paint(ctx, cx, baseY, h, st)   // a still jelly on a canvas (the share card)
+ *   Triviw.Flame.icon(state, size, tier)          // a still picture for small places
+ *   await Triviw.Flame.paint(ctx, cx, baseY, h, state, tier)  // on a canvas (the share card)
+ *   Triviw.Flame.tierOf(days)                     // 0-4: the fire grows with the streak
  *
  * Moments resolve on a timer too, so a page that draws no frames never waits on them. */
 (function (root) {
   "use strict";
   const T = root.Triviw;
   if (!T) throw new Error("Triviw: load ui.js before flame.js");
-  const NS = "http://www.w3.org/2000/svg", TAU = Math.PI * 2;
 
-  // ---- small helpers -----------------------------------------------------------------------
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => a + (b - a) * t;
+  const seg = (a, b, t) => clamp((t - a) / (b - a), 0, 1);
   const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const f1 = (n) => Math.round(n * 10) / 10;
-  function hash(n) { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123; return s - Math.floor(s); }
-  function noise(x) { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return lerp(hash(i), hash(i + 1), u) * 2 - 1; }
-  const HEX = {};
-  function hex(c) { if (HEX[c]) return HEX[c]; const n = parseInt(c.slice(1), 16); return (HEX[c] = [(n >> 16) & 255, (n >> 8) & 255, n & 255]); }
-  function mix(a, b, t) { const A = typeof a === "string" ? hex(a) : a, B = typeof b === "string" ? hex(b) : b; t = clamp(t, 0, 1); return [lerp(A[0], B[0], t), lerp(A[1], B[1], t), lerp(A[2], B[2], t)]; }
-  const rgb = (c) => "rgb(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + ")";
-  function el(tag, attrs, parent) {
-    const n = document.createElementNS(NS, tag);
-    for (const k in attrs || {}) n.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(n);
-    return n;
-  }
-  let uid = 0;
+  const TAU = Math.PI * 2;
 
-  // Points round a teardrop flame, tip first, clockwise; f(v, side, i) nudges each by [dx, dy].
-  // v is the height on the flame: 0 at the base, 1 at the tip.
-  function teardrop(cx, by, w, h, n, f) {
-    const pts = [];
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * TAU, s = Math.sin(a / 2);
-      const sx = (Math.sin(a) * Math.pow(Math.abs(s), 1.4)) / 0.69, v = (1 + Math.cos(a)) / 2;
-      let x = cx + (sx * w) / 2, y = by - v * h;
-      if (f) { const d = f(v, sx >= 0 ? 1 : -1, i); x += d[0]; y += d[1]; }
-      pts.push([x, y]);
-    }
-    return pts;
-  }
-  // A smooth closed path through points (Catmull-Rom as cubic curves).
-  function pathOf(p) {
-    const n = p.length;
-    let d = "M" + f1(p[0][0]) + " " + f1(p[0][1]);
-    for (let i = 0; i < n; i++) {
-      const p0 = p[(i - 1 + n) % n], p1 = p[i], p2 = p[(i + 1) % n], p3 = p[(i + 2) % n];
-      d += "C" + f1(p1[0] + (p2[0] - p0[0]) / 6) + " " + f1(p1[1] + (p2[1] - p0[1]) / 6) + " " + f1(p2[0] - (p3[0] - p1[0]) / 6) + " " + f1(p2[1] - (p3[1] - p1[1]) / 6) + " " + f1(p2[0]) + " " + f1(p2[1]);
-    }
-    return d + "Z";
-  }
-  function star(cx, cy, r) {
-    const q = r * 0.26;
-    return "M" + f1(cx) + " " + f1(cy - r) + "Q" + f1(cx + q) + " " + f1(cy - q) + " " + f1(cx + r) + " " + f1(cy) + "Q" + f1(cx + q) + " " + f1(cy + q) + " " + f1(cx) + " " + f1(cy + r) + "Q" + f1(cx - q) + " " + f1(cy + q) + " " + f1(cx - r) + " " + f1(cy) + "Q" + f1(cx - q) + " " + f1(cy - q) + " " + f1(cx) + " " + f1(cy - r) + "Z";
-  }
-  function flake(cx, cy, r) {
-    let d = "";
-    for (let k = 0; k < 6; k++) {
-      const a = (k / 6) * TAU, ex = cx + Math.cos(a) * r, ey = cy + Math.sin(a) * r, bx = cx + Math.cos(a) * r * 0.55, by = cy + Math.sin(a) * r * 0.55;
-      d += "M" + f1(cx) + " " + f1(cy) + "L" + f1(ex) + " " + f1(ey) + "M" + f1(bx) + " " + f1(by) + "L" + f1(bx + Math.cos(a + 0.8) * r * 0.3) + " " + f1(by + Math.sin(a + 0.8) * r * 0.3) + "M" + f1(bx) + " " + f1(by) + "L" + f1(bx + Math.cos(a - 0.8) * r * 0.3) + " " + f1(by + Math.sin(a - 0.8) * r * 0.3);
-    }
-    return d;
-  }
+  // ---- how the fire is drawn ---------------------------------------------------------------
 
-  // ---- colours: the body bottom to top, the core, the outline, the glow --------------------
-  const PAL = {
-    fire: { body: ["#FF2F6D", "#FF5A36", "#FF8F1F", "#FFB21E"], core: ["#FFC93C", "#FFE38A", "#FFF6CF"], line: "#3E0B4A", glow: "#FF8A3D" },
-    doze: { body: ["#D7638A", "#E1856C", "#E9A262", "#EEBB66"], core: ["#F3D37A", "#F6E2A8", "#FBF1D8"], line: "#4B2C57", glow: "#FFB98A" },
-    risk: { body: ["#E5204B", "#EF3F2B", "#F4641C", "#F7851F"], core: ["#FFAD36", "#FFCF70", "#FFEAB8"], line: "#3E0B4A", glow: "#FF5A2E" },
-    ice: { body: ["#2F7DD1", "#4A9BE6", "#6FB8F2", "#A8E0FF"], core: ["#D8F2FF", "#EEF9FF", "#FFFFFF"], line: "#0E2A57", glow: "#8FCBFF" },
-    ash: { body: ["#8C859D", "#9A94AB", "#ABA5BC", "#BCB7CB"], core: ["#C9A49A", "#D6CCD8", "#E5E2EC"], line: "#4A4458", glow: "#B8B2C6" },
-    gold: { body: ["#FFB21E", "#FFCC3D", "#FFE27A", "#FFF4C2"], core: ["#FFFFFF", "#FFFFFF", "#FFFFFF"], line: "#5A2300", glow: "#FFD23F" }
+  const VS = "attribute vec2 a;varying vec2 vUv;void main(){vUv=a*.5+.5;gl_Position=vec4(a,0.,1.);}";
+  const FS = `#extension GL_OES_standard_derivatives : enable
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 vUv;
+uniform vec4 uView;   // the world on this canvas: x0, y0, width, height
+uniform float uT;     // the flame's own clock: it slows and stops as the ice climbs
+uniform vec4 uShape;  // height, width, side tongues, licks
+uniform vec4 uSp;     // how far the spine is pushed sideways at a quarter, half, 3/4 and the tip
+uniform vec4 uHeat;   // heat, pilot light (blue foot), ember, aura (violet edge)
+uniform vec4 uFx;     // ice front, ash, gold, glint position
+uniform vec3 uBlob[8];
+uniform float uPx;    // world units per pixel
+uniform float uSeed;
+
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<3;i++){s+=a*vn(p);p=p*2.04+vec2(3.1,7.7);a*=.5;}return s;}
+float n2(vec2 p,float lod){return lod>.5?vn(p):vn(p)*.64+vn(p*2.04+vec2(3.1,7.7))*.36;}
+float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float S(float a,float b,float x){return smoothstep(a,b,x);}
+vec3 voro(vec2 x){vec2 n=floor(x),f=fract(x);float a=8.,b=8.,id=0.;
+  for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(float(i),float(j));vec2 o=vec2(hash(n+g),hash(n+g+7.3));vec2 r=g+o-f;float d=dot(r,r);if(d<a){b=a;a=d;id=hash(n+g+3.1);}else if(d<b){b=d;}}
+  return vec3(sqrt(a),sqrt(b)-sqrt(a),id);}
+
+float spine(float v){float c=0.;c=mix(c,uSp.x,S(0.,.25,v));c=mix(c,uSp.y,S(.25,.5,v));c=mix(c,uSp.z,S(.5,.75,v));c=mix(c,uSp.w,S(.75,1.,v));return c;}
+float prof(float v){v=clamp(v,0.,1.);return sqrt(v)*pow(1.-v,1.15)*1.16;}
+
+// One teardrop of flame with licks running up each side.
+float drop(vec2 p,float H,float W,float lick,float s,float lod){
+  float v=(p.y+.03)/(H+.03);
+  float c=spine(v)*(H/uShape.x);
+  float q=p.x-c;
+  float t=uT;
+  float lL=n2(vec2(v*2.3-t*1.25,s+3.1),lod)-.5,lR=n2(vec2(v*2.3-t*1.37,s+17.9),lod)-.5;
+  float wob=sin(v*7.-t*5.2+s)*.12+sin(v*13.-t*9.1+s*2.)*.05;
+  float gr=S(.08,.55,v);
+  float w0=prof(v)*W;
+  float k=mix(lL,lR,S(-.5,.5,q/max(w0,.02)));
+  float w=w0*(1.+gr*lick*(k*1.5+wob));
+  float e=.035;
+  float d=sqrt(q*q+e*e)-e-w;
+  if(v<0.)d=length(vec2(q,p.y+.03));
+  else if(v>1.)d=length(vec2(p.x-spine(1.)*(H/uShape.x),p.y-H));
+  return d*.74;
+}
+vec2 map(vec2 p){
+  float H=uShape.x,W=uShape.y,tg=uShape.z,fl=uShape.w,t=uT;
+  float d=drop(p,H,W,fl,uSeed,0.);
+  if(tg>.01){
+    float h1=H*(.44+.2*sin(t*2.13+uSeed)+.09*sin(t*5.3))*tg;
+    float h2=H*(.52+.22*sin(t*1.71+uSeed*2.)+.08*sin(t*6.1+1.))*tg;
+    vec2 q1=p-vec2(-.15*W/.74,0.);q1.x+=q1.y*.36;
+    vec2 q2=p-vec2(.18*W/.74,0.);q2.x-=q2.y*.30;
+    d=smin(d,drop(q1,max(h1,.05),W*.6,fl*1.2,uSeed+5.,1.),.09);
+    d=smin(d,drop(q2,max(h2,.05),W*.58,fl*1.2,uSeed+9.,1.),.09);
+  }
+  for(int i=0;i<8;i++){vec3 b=uBlob[i];if(b.z>0.){d=smin(d,length(p-b.xy)-b.z,.08);}}
+  float dc=drop(p-vec2(uSp.x*.25,0.),H*.66,W*.58,fl*.8,uSeed+21.,1.);
+  return vec2(d,dc);
+}
+vec3 ramp(float h){
+  vec3 c0=vec3(.74,.05,.16),c1=vec3(.98,.16,.13),c2=vec3(1.,.42,.07),c3=vec3(1.,.66,.09),c4=vec3(1.,.85,.30),c5=vec3(1.,.96,.76);
+  vec3 c=mix(c0,c1,S(0.,.2,h));c=mix(c,c2,S(.18,.42,h));c=mix(c,c3,S(.4,.62,h));c=mix(c,c4,S(.6,.82,h));c=mix(c,c5,S(.82,1.1,h));return c;
+}
+vec3 goldRamp(float h){
+  vec3 c0=vec3(.80,.36,.02),c1=vec3(1.,.62,.05),c2=vec3(1.,.82,.20),c3=vec3(1.,.95,.62),c4=vec3(1.,1.,.94);
+  vec3 c=mix(c0,c1,S(0.,.3,h));c=mix(c,c2,S(.28,.55,h));c=mix(c,c3,S(.52,.8,h));c=mix(c,c4,S(.78,1.05,h));return c;
+}
+void main(){
+  vec2 p=uView.xy+vUv*uView.zw;
+  float ice=uFx.x,ash=uFx.y,gold=uFx.z,ember=uHeat.z;
+  float n0=ice>0.?fbm(p*7.+uSeed)-.5:0.;
+  float front=ice*(uShape.x+.25)-.12;
+  float frozen=ice>0.?1.-S(front-.05,front+.05,p.y+n0*.16):0.;
+  // Far from the flame there is only a whisper of glow: no need to work the shape out.
+  float far=max(abs(p.x)-(uShape.y*.62+.52),p.y-(uShape.x+.78));
+  vec2 m=far>0.?vec2(1.,1.):map(p);
+  float d=m.x,dc=m.y;
+  if(frozen>.01){vec3 v0=voro(p*11.+3.);d-=frozen*(.008*S(.5,.1,v0.x)+.004);}
+  float px=uPx;
+  float a=1.-S(-px,px,d);
+  float H=uShape.x;
+  float v=clamp(p.y/H,0.,1.2);
+  vec3 col=vec3(0.);
+  float th=clamp(-d/.19,0.,1.);
+  float core=S(0.,.16,-dc);
+  if(a>.001){
+    float z=S(0.,1.,th);z=sqrt(max(0.,1.-(1.-z)*(1.-z)));
+    vec3 n=normalize(vec3(-dFdx(z)/px*.14,-dFdy(z)/px*.14,1.));
+    float fl=n2(p*vec2(3.4,1.5)-vec2(0.,uT*1.9),0.)-.5;
+    float heat=(th*(1.-.34*v)*.70+core*.46*(1.-.25*v)+fl*.36*th)*uHeat.x;
+    vec3 fire=ramp(heat);
+    if(gold>0.)fire=mix(fire,goldRamp(heat*1.08),gold);
+    if(uHeat.y>0.)fire=mix(fire,vec3(.25,.42,1.),S(.34,.04,v)*(1.-core*.7)*uHeat.y*.9);
+    float fres=pow(1.-n.z,2.);
+    fire=mix(fire,fire*vec3(.86,.48,.52),fres*.5);
+    vec3 L=normalize(vec3(-.48,.6,.64)),V=vec3(0.,0.,1.),Hv=normalize(L+V);
+    float ndh=max(dot(n,Hv),0.);
+    vec3 c=fire+vec3(1.,.97,.92)*(pow(ndh,120.)*1.1+pow(ndh,16.)*.22);
+    c+=vec3(1.,.55,.2)*pow(max(dot(n,normalize(vec3(.62,-.42,.55))),0.),5.)*.22;
+    c=mix(c,mix(vec3(.55,.05,.14),vec3(.42,.12,.72),uHeat.w),S(-.018,-.004,d)*.7);
+    if(ash>0.){
+      float lum=dot(c,vec3(.3,.55,.15));
+      vec3 g=mix(vec3(.15,.14,.18),vec3(.50,.48,.54),lum);
+      vec2 eq=p-vec2(0.,H*.34);
+      float em=exp(-dot(eq,eq)*26.)*ember*(.45+1.5*S(.42,.68,fbm(p*15.+vec2(0.,uT*.5))));
+      c=mix(c,g,ash)+vec3(1.,.34,.06)*em*ash;
+    }
+    if(frozen>.001){
+      vec2 wq=p+vec2(fbm(p*3.+1.)-.5,fbm(p*3.+8.)-.5)*.22;
+      vec3 vc=voro(wq*vec2(3.2,2.6)+uSeed);
+      vec3 ni=normalize(n+vec3((vc.z-.5)*.26,(fract(vc.z*7.)-.5)*.26,0.));
+      float depth=S(.05,.95,th);
+      vec3 cIce=mix(vec3(.80,.93,1.),vec3(.34,.68,.97),depth);
+      cIce=mix(cIce,vec3(.13,.42,.86),core*.9);
+      cIce=mix(cIce,vec3(.60,.86,1.),fl*.8*depth);
+      float ndi=max(dot(ni,Hv),0.);
+      cIce+=vec3(1.)*(pow(ndi,140.)*.95+pow(ndi,20.)*.16);
+      cIce=mix(cIce,vec3(.95,.99,1.),pow(1.-n.z,2.5)*.7);
+      float hot=S(.25,1.,ember);
+      float crack=S(.035+hot*.03,.006,vc.y)*S(.12,.5,th)*S(.25-hot*.25,.7-hot*.5,vn(wq*2.2+5.));
+      cIce=mix(cIce,mix(vec3(.93,.98,1.),vec3(1.,.62,.14),hot),crack*.85);
+      cIce=mix(cIce,vec3(.97,.99,1.),S(.42,0.,th)*(.45+.55*fbm(p*20.))*.9);
+      float gl=exp(-pow((p.x+p.y*.62-uFx.w)/.055,2.));
+      cIce+=vec3(1.)*gl*.55*S(0.,.5,th);
+      vec2 eq=p-vec2(spine(.2)*.5,H*.26);
+      float em=exp(-dot(eq,eq)*(26.-hot*17.))*ember;
+      cIce=mix(cIce,vec3(1.,.55,.16),clamp(em*1.6,0.,.9));
+      cIce=mix(cIce,vec3(.15,.40,.78),S(-.014,-.003,d)*.8);
+      c=mix(c,cIce,frozen);
+      float band=exp(-pow((p.y+n0*.16-front)/.02,2.))*(1.-S(.9,1.,ice));
+      c=mix(c,vec3(.94,.99,1.),band*.85);
+    }
+    col=c;
+  }
+  float g0=exp(-max(d,0.)*9.)*.24*uHeat.x*(1.-S(-.22,0.,far));
+  vec3 gc=vec3(1.,.5,.16);
+  if(gold>0.)gc=mix(gc,vec3(1.,.8,.25),gold);
+  gc=mix(gc,vec3(.62,.36,1.),uHeat.w);
+  gc=mix(gc,vec3(.5,.8,1.),clamp(ice*1.2,0.,1.));
+  g0*=1.-ash*.82;
+  float sh=exp(-pow(p.x/(.34+.2*H),2.)-pow((p.y+.02)/.05,2.))*.18;
+  float dn=(hash(gl_FragCoord.xy*.37)-.5)/255.;
+  vec3 oc=col*a+gc*g0*(1.-a);
+  float oa=a+g0*(1.-a);
+  oc+=vec3(.26,.06,.12)*sh*(1.-oa);
+  oa+=sh*(1.-oa);
+  gl_FragColor=vec4(oc+dn*step(.002,oa),oa+dn*step(.002,oa));
+}`;
+
+  // One graphics context for every flame on the page: each flame draws in turn and copies the
+  // picture to its own canvas, so any number of flames can be alive at once.
+  const GL = {
+    canvas: null, gl: null, u: null, dead: false,
+    ready() {
+      if (this.gl) return true;
+      if (this.dead) return false;
+      try {
+        const cv = document.createElement("canvas");
+        const gl = cv.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
+        if (!gl || !gl.getExtension("OES_standard_derivatives")) throw new Error("no webgl");
+        const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
+        const pr = gl.createProgram();
+        gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+        gl.useProgram(pr);
+        const b = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        const a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+        const u = {};
+        ["uView", "uT", "uShape", "uSp", "uHeat", "uFx", "uPx", "uSeed", "uBlob"].forEach((n) => { u[n] = gl.getUniformLocation(pr, n); });
+        cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); GL.gl = null; GL.u = null; });
+        cv.addEventListener("webglcontextrestored", () => { GL.canvas = null; });
+        this.canvas = cv; this.gl = gl; this.u = u;
+        return true;
+      } catch (e) { this.dead = true; return false; }
+    },
+    // Draws one frame of the body; the caller copies the bottom-left w x h of the canvas.
+    draw(s, w, h) {
+      const gl = this.gl, u = this.u, cv = this.canvas;
+      if (cv.width < w) cv.width = Math.ceil(w);
+      if (cv.height < h) cv.height = Math.ceil(h);
+      gl.viewport(0, 0, w, h);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform4f(u.uView, VX, VY, VW, VH);
+      gl.uniform1f(u.uT, s.t);
+      gl.uniform4f(u.uShape, s.h, s.w, s.tg, s.fl);
+      gl.uniform4f(u.uSp, s.sp[0], s.sp[1], s.sp[2], s.sp[3]);
+      gl.uniform4f(u.uHeat, s.heat, s.cool, s.ember, s.aura);
+      gl.uniform4f(u.uFx, s.ice, s.ash, s.gold, s.glint);
+      gl.uniform1f(u.uPx, VW / w);
+      gl.uniform1f(u.uSeed, s.seed);
+      gl.uniform3fv(u.uBlob, s.blob);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
   };
-  // What each mood aims for: size, flicker, blobs a second, bubbles, breath, tip lean, colours.
+  // The part of the world the body is drawn in, and the bigger square its sparks fly about in.
+  const VX = -1.02, VY = -0.24, VW = 2.04, VH = 2.24;
+  const CX = -1.3, CY = -0.42, CW = 2.6;
+  const UNIT = 1.24; // the box a flame sits in is 1.24 world units tall
+
+  // ---- what each mood aims for --------------------------------------------------------------
   const MOOD = {
-    lit: { sc: 1, flick: 1, rate: 2.6, bub: 1, breath: 0.022, bs: 2.0, lean: 0, doze: 0, risk: 0, ice: 0, ash: 0 },
-    dozing: { sc: 0.8, flick: 0.32, rate: 0, bub: 0.35, breath: 0.045, bs: 0.85, lean: 4.5, doze: 1, risk: 0, ice: 0, ash: 0 },
-    risk: { sc: 0.78, flick: 1.3, rate: 0.7, bub: 0.6, breath: 0.03, bs: 3.2, lean: 0, doze: 0.25, risk: 1, ice: 0, ash: 0 },
-    frozen: { sc: 0.97, flick: 0, rate: 0, bub: 0, breath: 0, bs: 0, lean: 0, doze: 0, risk: 0, ice: 1, ash: 0 },
-    broken: { sc: 0.44, flick: 0.1, rate: 0, bub: 0, breath: 0.035, bs: 0.6, lean: 0, doze: 0, risk: 0, ice: 0, ash: 1 }
+    lit: { h: 1.1, w: 0.74, tg: 1, fl: 1, heat: 1, cool: 0, tempo: 1, ice: 0, ash: 0, ember: 0, rate: 1 },
+    dozing: { h: 0.6, w: 0.6, tg: 0.5, fl: 0.45, heat: 0.86, cool: 0.5, tempo: 0.6, ice: 0, ash: 0, ember: 0, rate: 0 },
+    risk: { h: 0.74, w: 0.58, tg: 0.72, fl: 1.5, heat: 0.92, cool: 0, tempo: 1.3, ice: 0, ash: 0, ember: 0, rate: 0.35 },
+    frozen: { h: 1.04, w: 0.72, tg: 1, fl: 1, heat: 1, cool: 0, tempo: 0, ice: 1.4, ash: 0, ember: 0.1, rate: 0 },
+    broken: { h: 0.3, w: 0.5, tg: 0.35, fl: 0.2, heat: 0.7, cool: 0, tempo: 0.5, ice: 0, ash: 1, ember: 0.34, rate: 0 }
   };
+  // The fire grows with the streak (a week, a month, a hundred days, a year).
+  const TIER = [
+    { h: 0.92, w: 0.96, tg: 0.85, gold: 0, aura: 0, embers: 0.5 },
+    { h: 1, w: 1, tg: 1, gold: 0, aura: 0, embers: 1 },
+    { h: 1.1, w: 1.05, tg: 1.08, gold: 0.18, aura: 0, embers: 1.9 },
+    { h: 1.16, w: 1.08, tg: 1.12, gold: 0.82, aura: 0, embers: 2.6 },
+    { h: 1.22, w: 1.1, tg: 1.15, gold: 1, aura: 0.9, embers: 3.4 }
+  ];
+  const tierOf = (n) => (n >= 365 ? 4 : n >= 100 ? 3 : n >= 30 ? 2 : n >= 7 ? 1 : 0);
+
+  // ---- little pictures for the particles ------------------------------------------------------
+  const SPR = {};
+  function glowDot(key, inner, mid) {
+    if (SPR[key]) return SPR[key];
+    const c = document.createElement("canvas"); c.width = c.height = 64;
+    const x = c.getContext("2d"), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, inner); g.addColorStop(0.28, mid); g.addColorStop(1, mid.replace(/[\d.]+\)$/, "0)"));
+    x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+    return (SPR[key] = c);
+  }
 
   // One clock for every live flame on the page.
   const LIVE = new Set();
-  let raf = 0, last = 0;
+  let raf = 0, last = 0, slow = 0, quick = 0, quality = 1;
   function loop(now) {
     raf = 0;
-    const dt = clamp((now - last) / 1000, 0, 0.05);
+    const raw = (now - last) / 1000;
     last = now;
+    const dt = clamp(raw, 0, 0.05);
+    // A phone that can't keep up draws the fire a little coarser, rather than stuttering.
+    if (raw > 0.03 && raw < 0.3) { slow++; quick = 0; if (slow > 24) { quality = Math.max(0.5, quality * 0.84); slow = 0; } }
+    else if (raw < 0.0185) { quick++; if (quick > 240) { quality = Math.min(1, quality * 1.08); quick = 0; slow = Math.max(0, slow - 8); } }
     LIVE.forEach((f) => {
       if (!f.el.isConnected) { if (f.seenOnPage) f.destroy(); return; }
       f.seenOnPage = true;
-      if (dt > 0) { try { f.step(dt); } catch (e) { if (!f.failed) { f.failed = true; console.error(e); } } }
+      if (dt > 0 && !f.manual) { try { f.step(dt); if (f.onScreen !== false) f.render(); } catch (e) { if (!f.failed) { f.failed = true; console.error(e); } } }
     });
     if (LIVE.size) raf = requestAnimationFrame(loop);
   }
   function wake() { if (!raf && LIVE.size) { last = performance.now(); raf = requestAnimationFrame(loop); } }
-  function spring(s, k, c, dt) { s.v += (-k * (s.x - s.t) - c * s.v) * dt; s.x += s.v * dt; }
+  function spring(s, k, c, dt) { // solved implicitly: stable however long the frame
+    const n = Math.max(1, Math.ceil(dt / 0.012)), h = dt / n;
+    for (let i = 0; i < n; i++) {
+      s.v = (s.v - h * k * (s.x - s.t)) / (1 + h * c + h * h * k * 0);
+      s.x += s.v * h;
+    }
+  }
+  const towards = (x, t, rate, dt) => x + (t - x) * (1 - Math.exp(-rate * dt));
+  const sp = (x) => ({ x: x, v: 0, t: x });
 
-  // ---- the live flame ----------------------------------------------------------------------
-  function Jelly(opts) {
+  // ---- the flame --------------------------------------------------------------------------
+  function Flame(opts) {
     opts = opts || {};
-    const k = ++uid, lite = !!opts.lite, size = opts.size || 160;
-    this.lite = lite;
-    this.still = !!opts.still || !!(root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const size = opts.size || 160;
+    this.size = size;
+    this.unit = size / UNIT;
     this.state = MOOD[opts.state] ? opts.state : "lit";
+    this.tier = clamp(opts.tier | 0, 0, 4);
+    this.manual = !!opts.manual;
+    // Soft shapes hold up well below the screen's full sharpness, and a phone's battery notices.
+    const coarse = root.matchMedia && root.matchMedia("(pointer: coarse)").matches;
+    this.dpr = Math.min(opts.dpr || root.devicePixelRatio || 1, coarse ? 1.6 : 2);
     this.el = document.createElement("span");
-    this.el.className = "ru-flame ru-jelly";
+    this.el.className = "ru-flame ru-fire";
     this.el.dataset.state = this.state;
     this.el.style.width = Math.round(size * 0.84) + "px";
     this.el.style.height = Math.round(size) + "px";
     this.el.setAttribute("aria-hidden", "true");
-    const svg = el("svg", { viewBox: "0 0 100 120", class: "fl-svg", overflow: "visible" });
-    this.el.appendChild(svg);
-    const defs = el("defs", null, svg);
-    // The goo: blur, then a hard alpha edge, then a bold outline from a grown copy.
-    const goo = el("filter", { id: "jg" + k, x: "-50%", y: "-50%", width: "200%", height: "200%", "color-interpolation-filters": "sRGB" }, defs);
-    el("feGaussianBlur", { in: "SourceGraphic", stdDeviation: lite ? "2.6" : "3.2", result: "b" }, goo);
-    el("feColorMatrix", { in: "b", type: "matrix", values: "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -14", result: "g" }, goo);
-    el("feGaussianBlur", { in: "g", stdDeviation: size < 90 ? "1.2" : "1.55", result: "gb" }, goo);
-    el("feColorMatrix", { in: "gb", type: "matrix", values: "0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 28 -1.5", result: "d" }, goo);
-    this.lineFlood = el("feFlood", { "flood-color": PAL.fire.line, result: "fc" }, goo);
-    el("feComposite", { in: "fc", in2: "d", operator: "in", result: "ol" }, goo);
-    const mg = el("feMerge", null, goo); el("feMergeNode", { in: "ol" }, mg); el("feMergeNode", { in: "g" }, mg);
-    const goo2 = el("filter", { id: "jc" + k, x: "-50%", y: "-50%", width: "200%", height: "200%", "color-interpolation-filters": "sRGB" }, defs);
-    el("feGaussianBlur", { in: "SourceGraphic", stdDeviation: "2.4", result: "b" }, goo2);
-    el("feColorMatrix", { in: "b", type: "matrix", values: "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12" }, goo2);
-    const soft = el("filter", { id: "js" + k, x: "-80%", y: "-80%", width: "260%", height: "260%" }, defs);
-    el("feGaussianBlur", { stdDeviation: "2.2" }, soft);
-    // Colours run up the flame by height, so tongues and blobs match the body they leave.
-    const grad = el("linearGradient", { id: "jb" + k, gradientUnits: "userSpaceOnUse", x1: "0", y1: "110", x2: "0", y2: "12" }, defs);
-    this.grad = grad;
-    this.stops = [0, 1, 2, 3, 4, 5, 6, 7].map((o) => el("stop", { offset: String(f1((o / 7) * 100) / 100) }, grad));
-    const cgrad = el("linearGradient", { id: "jk" + k, gradientUnits: "userSpaceOnUse", x1: "0", y1: "108", x2: "0", y2: "50" }, defs);
-    this.cgrad = cgrad;
-    this.cstops = [0, 0.6, 1].map((o) => el("stop", { offset: String(o) }, cgrad));
-    const glowG = el("radialGradient", { id: "jw" + k }, defs);
-    this.glowStop = el("stop", { offset: "0" }, glowG);
-    this.glowEdge = el("stop", { offset: "1", "stop-opacity": "0", "stop-color": "#FF8A3D" }, glowG);
-    const sheen = el("linearGradient", { id: "jh" + k, x1: "0", y1: "0", x2: "1", y2: "1" }, defs);
-    el("stop", { offset: "0", "stop-color": "#FFFFFF", "stop-opacity": "0.9" }, sheen);
-    el("stop", { offset: "0.45", "stop-color": "#FFFFFF", "stop-opacity": "0.15" }, sheen);
-    el("stop", { offset: "1", "stop-color": "#FFFFFF", "stop-opacity": "0" }, sheen);
-    const clip = el("clipPath", { id: "jx" + k }, defs);
-    this.clipPath = el("path", null, clip);
+    this.halo = document.createElement("i");
+    this.halo.className = "ru-fire-halo";
+    this.el.appendChild(this.halo);
+    this.useGL = !opts.still && !(root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches) && GL.ready();
+    if (!this.useGL) {
+      this.still = true;
+      this.img = document.createElement("img");
+      this.img.className = "ru-fire-still";
+      this.img.alt = "";
+      this.img.decoding = "async";
+      this.showStill();
+      this.el.appendChild(this.img);
+      return;
+    }
+    const cv = document.createElement("canvas");
+    cv.className = "ru-fire-cv";
+    const css = CW * this.unit;
+    cv.style.width = css + "px"; cv.style.height = css + "px";
+    cv.style.left = "calc(50% - " + css / 2 + "px)";
+    cv.style.bottom = (CY + 0.06) * this.unit + "px";
+    this.cv = cv;
+    this.x = cv.getContext("2d");
+    this.el.appendChild(cv);
 
-    this.glow = el("ellipse", { fill: "url(#jw" + k + ")", cx: "50", cy: "76" }, svg);
-    this.shadow = el("ellipse", { cx: "50", cy: "113", ry: "3.3", fill: "#2A0A30", opacity: "0.15" }, svg);
-    this.ring = el("ellipse", { cx: "50", cy: "110", fill: "none", stroke: "#FFB21E", "stroke-width": "2.5", opacity: "0" }, svg);
-    this.smokeG = el("g", { filter: "url(#js" + k + ")" }, svg);
-    this.wob = el("g", null, svg);
-    this.outerG = el("g", { filter: "url(#jg" + k + ")" }, this.wob);
-    this.coreG = el("g", { filter: "url(#jc" + k + ")" }, this.wob);
-    this.detail = el("g", { "clip-path": "url(#jx" + k + ")" }, this.wob);
-    this.fx = el("g", null, this.wob);
-    const bodyFill = "url(#jb" + k + ")";
-    this.tongues = [el("path", { fill: bodyFill }, this.outerG), el("path", { fill: bodyFill }, this.outerG)];
-    this.body = el("path", { fill: bodyFill }, this.outerG);
-    this.blobs = Array.from({ length: lite ? 6 : 20 }, () => ({ e: el("ellipse", { rx: "0", ry: "0" }, this.outerG), on: false }));
-    this.core = el("path", { fill: "url(#jk" + k + ")" }, this.coreG);
-    this.cblobs = Array.from({ length: lite ? 2 : 6 }, () => ({ e: el("ellipse", { rx: "0", ry: "0" }, this.coreG), on: false }));
-    this.bubbles = lite ? [] : Array.from({ length: 10 }, () => ({ e: el("circle", { r: "0", fill: "#FFFFFF" }, this.detail), on: false }));
-    this.sheen = el("rect", { x: "0", y: "0", width: "100", height: "120", fill: "url(#jh" + k + ")", opacity: "0" }, this.detail);
-    this.band = el("rect", { x: "-30", y: "-20", width: "14", height: "170", fill: "#FFFFFF", opacity: "0" }, this.detail);
-    this.cracks = [0, 1, 2].map(() => el("path", { fill: "none", stroke: "#FFFFFF", "stroke-width": "1.5", "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-dasharray": "60", "stroke-dashoffset": "60", opacity: "0" }, this.detail));
-    this.gloss = el("ellipse", { fill: "#FFFFFF" }, this.fx);
-    this.dot = el("circle", { fill: "#FFFFFF" }, this.fx);
-    this.flakes = lite ? [] : Array.from({ length: 6 }, () => el("path", { fill: "none", stroke: "#FFFFFF", "stroke-width": "1.25", "stroke-linecap": "round", opacity: "0" }, this.fx));
-    this.sparks = lite ? [] : Array.from({ length: 12 }, () => ({ e: el("path", { opacity: "0" }, svg), on: false }));
-    this.shards = lite ? [] : Array.from({ length: 10 }, () => ({ e: el("polygon", { points: "-2.4,-1.6 2.6,-1 1.4,2.2 -1.8,1.6", fill: "#CFEBFF", stroke: "#FFFFFF", "stroke-width": "0.6", opacity: "0" }, svg), on: false }));
-    this.confetti = lite ? [] : Array.from({ length: 14 }, () => ({ e: el("circle", { r: "0", stroke: PAL.fire.line, "stroke-width": "0.9" }, svg), on: false }));
-    this.smoke = lite ? [] : Array.from({ length: 7 }, () => ({ e: el("circle", { r: "0", fill: "#A39DB3" }, this.smokeG), on: false }));
-
-    // The body: a ring of springs that chases a moving teardrop.
-    this.N = lite ? 18 : 30;
-    this.nodes = [];
+    const m = MOOD[this.state], tr = TIER[this.tier], lit = this.state === "lit";
     this.t = Math.random() * 40;
-    this.seed = Math.random() * 100;
-    const m = MOOD[this.state];
-    this.p = Object.assign({}, m); // the mood as it is now; it eases towards MOOD[state]
-    this.sc = { x: m.sc, v: 0, t: m.sc };
-    this.sx = { x: 1, v: 0, t: 1 };
-    this.sy = { x: 1, v: 0, t: 1 };
-    this.lean = { x: m.lean, v: 0, t: m.lean };
-    this.lag = { x: 0, v: 0, t: 0 };
-    this.tl = [{ x: 0, v: 0, t: 0 }, { x: 0, v: 0, t: 0 }];
-    this.coreBoost = { x: 1, v: 0, t: 1 };
-    this.pulse = { x: 1, v: 0, t: 1 };
-    this.front = { ice: m.ice, ash: m.ash, gold: 0 };
-    this.frontT = { ice: m.ice, ash: m.ash, gold: 0 };
-    this.acc = 0; this.bacc = 0; this.cacc = 0;
-    this.nextGesture = rnd(3, 7);
+    this.seed = rnd(2, 12);
+    this.H = sp(m.h * (lit ? tr.h : 1));
+    this.W = sp(m.w * (lit ? tr.w : 1));
+    this.lean = sp(0);
+    this.nodes = [0, 0, 0, 0].map(() => ({ x: 0, v: 0 }));
+    this.p = { tg: m.tg, fl: m.fl, heat: m.heat, cool: m.cool, tempo: m.tempo, ice: m.ice, ash: m.ash, ember: m.ember, gold: lit ? tr.gold : 0, aura: lit ? tr.aura : 0, glint: -9 };
+    this.blobs = [];
+    this.blobArr = new Float32Array(24);
+    this.parts = [];
     this.scene = null;
-    this.shake = 0;
-    this.bandT = -1;
-    const rest = this.restShape();
-    for (let i = 0; i < this.N; i++) this.nodes.push({ x: rest[i][0], y: rest[i][1], vx: 0, vy: 0 });
-    this.draw(0);
-    if (!this.still) { LIVE.add(this); wake(); }
+    this.ov = {};     // what a scene asks for this frame, over the mood
+    this.shiver = 0;
+    this.clockShiver = 0;
+    this.nextGesture = rnd(2.5, 5);
+    this.nextGlint = rnd(1.2, 2.6);
+    this.nextBlob = rnd(0.8, 2);
+    this.emberPhase = 0;
+    this.acc = { spark: 0, smoke: 0, mist: 0, snow: 0 };
+    this.render();
+    if (!this.manual) {
+      LIVE.add(this); wake();
+      if (root.IntersectionObserver) {
+        this.io = new IntersectionObserver((e) => { this.onScreen = e[e.length - 1].isIntersecting; });
+        this.io.observe(this.el);
+      }
+    }
+    // The fire leans away from a pointer that comes close, and a poke sets it wobbling.
+    this.onMove = (e) => {
+      const r = this.el.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / Math.max(r.width, 1), dy = (e.clientY - (r.top + r.height / 2)) / Math.max(r.height, 1);
+      const near = clamp(1.4 - Math.hypot(dx, dy), 0, 1);
+      this.push = -clamp(dx, -1, 1) * near * 0.22;
+    };
+    if (root.matchMedia && root.matchMedia("(pointer: fine)").matches) root.addEventListener("pointermove", this.onMove, { passive: true });
   }
 
-  Jelly.prototype.restShape = function () {
-    const sc = this.sc.x, W = 54 * sc * this.sx.x, H = 96 * sc * this.sy.x, t = this.t, p = this.p;
-    const fl = p.flick * this.ts(), lean = this.lean.x, seed = this.seed;
-    return teardrop(50, 108, W, H, this.N, (v, side) => {
-      const a = Math.sin(v * 6.2 + t * 4.4 + side * 0.9 + seed) * 2.2 + noise(t * 1.7 + side * 3.1 + v * 2.3 + seed) * 1.5;
-      const out = Math.max(0, a) * v * fl * 0.8;
-      return [lean * v * v + side * out, v > 0.84 ? -Math.abs(a) * fl * 0.7 : 0];
-    });
-  };
-  // Time runs slower as ice climbs, and stops when it's frozen through.
-  Jelly.prototype.ts = function () { return 1 - ease(this.front.ice); };
+  const STILLS = { lit: 1, dozing: 1, risk: 1, frozen: 1, broken: 1 };
+  function stillSrc(state, tier) {
+    if (state === "lit" && tier >= 3) return "fire/gold.webp";
+    return "fire/" + (STILLS[state] ? state : "lit") + ".webp";
+  }
+  Flame.prototype.showStill = function () { this.img.src = stillSrc(this.state, this.tier); };
 
-  Jelly.prototype.set = function (state) {
+  Flame.prototype.set = function (state, tier) {
     if (!MOOD[state]) return;
     this.state = state;
+    if (tier !== undefined) this.tier = clamp(tier | 0, 0, 4);
     this.el.dataset.state = state;
-    const m = MOOD[state];
-    this.sc.t = m.sc; this.lean.t = m.lean;
-    this.frontT.ice = m.ice; this.frontT.ash = m.ash;
-    if (this.still) {
-      this.p = Object.assign({}, m); this.sc.x = m.sc; this.lean.x = m.lean;
-      this.front.ice = m.ice; this.front.ash = m.ash; this.front.gold = 0;
-      this.snap(); this.draw(0);
-    }
-  };
-  Jelly.prototype.snap = function () {
-    const rest = this.restShape();
-    this.nodes.forEach((n, i) => { n.x = rest[i][0]; n.y = rest[i][1]; n.vx = n.vy = 0; });
+    if (this.still) this.showStill();
   };
 
-  // A scene: a timeline of steps, resolved by the clock or, if no frames come, by a timer.
-  Jelly.prototype.play = function (kind, dur, to) {
+  // A scene: a timeline, resolved by the clock or, if no frames come, by a timer.
+  Flame.prototype.play = function (kind, dur, to) {
     if (this.scene && this.scene.resolve) this.scene.resolve();
     this.scene = null;
     return new Promise((resolve) => {
@@ -3092,496 +3522,369 @@
       let done = false;
       const finish = () => { if (done) return; done = true; if (this.scene && this.scene.kind === kind) { this.scene = null; this.set(to); } resolve(); };
       this.scene = { kind: kind, t: 0, dur: dur, fired: {}, to: to, resolve: finish };
-      setTimeout(finish, dur * 1000 + 160);
+      setTimeout(finish, dur * 1000 + 200);
       wake();
     });
   };
-  Jelly.prototype.once = function (name, at) {
+  Flame.prototype.once = function (name, at) {
     const s = this.scene;
     if (!s || s.fired[name] || s.t < at) return false;
     s.fired[name] = true;
     return true;
   };
-
-  Jelly.prototype.extend = function () { this.set("lit"); return this.play("extend", 2.5, "lit"); };
-  Jelly.prototype.milestone = function () { this.set("lit"); return this.play("milestone", 3.8, "lit"); };
-  Jelly.prototype.freeze = function () { return this.play("freeze", 2.4, "frozen"); };
-  Jelly.prototype.thaw = function () { return this.play("thaw", 1.7, "lit"); };
-  Jelly.prototype.breakDown = function () { return this.play("break", 2.9, "broken"); };
-  Jelly.prototype.relight = function () { return this.play("relight", 1.9, "lit"); };
-  Jelly.prototype.tap = function () {
-    if (this.still) return;
-    if (this.state === "frozen" || this.state === "broken") { this.pulse.v -= 1.4; wake(); return; }
-    this.sy.v -= 2.2; this.sx.v += 1.4;
-    this.nodes.forEach((n) => { n.vx += (n.x - 50) * rnd(1.5, 3); n.vy += rnd(-14, 14); });
-    for (let j = 0; j < 2; j++) this.drop(this.nodes[0].x, this.nodes[0].y + 6, rnd(-35, 35), rnd(-70, -50), rnd(2.2, 3));
-    wake();
+  Flame.prototype.extend = function () { this.set("lit"); return this.play("extend", 4.2, "lit"); };
+  Flame.prototype.milestone = function (tier) {
+    if (tier !== undefined) this.tierNext = clamp(tier | 0, 0, 4);
+    this.set("lit");
+    return this.play("milestone", 6.4 + (this.tierNext || 0) * 0.4, "lit");
   };
-  Jelly.prototype.destroy = function () {
+  Flame.prototype.freeze = function () { return this.play("freeze", 5, "frozen"); };
+  Flame.prototype.thaw = function () { return this.play("thaw", 4.2, "lit"); };
+  Flame.prototype.breakDown = function () { return this.play("break", 5.4, "broken"); };
+  Flame.prototype.relight = function () { return this.play("relight", 3.8, "lit"); };
+  Flame.prototype.tap = function () {
+    if (this.still || this.dead) return;
+    wake();
+    if (this.state === "frozen") { this.p.ember = Math.min(0.7, this.p.ember + 0.34); this.p.glint = -1; this.burst("snow", 5); return; }
+    if (this.state === "broken") { this.p.ember = Math.min(1, this.p.ember + 0.5); this.burst("spark", 3); return; }
+    this.H.v -= 3.4; this.W.v += 1.6;
+    this.nodes.forEach((n, i) => { n.v += rnd(-1, 1) * (i + 1) * 1.4; });
+    this.tossBlob(1);
+    this.burst("spark", 6);
+  };
+  // A streak freeze earned: a breath of frost round the fire.
+  Flame.prototype.kiss = function () { if (!this.still && !this.dead) { this.burst("snow", 12); this.ring("#9CD6FF", 3, 0.8, 0.8); } };
+  Flame.prototype.destroy = function () {
     this.dead = true;
     LIVE.delete(this);
+    if (this.io) this.io.disconnect();
+    if (this.onMove) root.removeEventListener("pointermove", this.onMove);
     if (this.scene && this.scene.resolve) this.scene.resolve();
   };
 
-  // ---- particles ---------------------------------------------------------------------------
-  function take(pool) { for (let i = 0; i < pool.length; i++) if (!pool[i].on) return pool[i]; return null; }
-  Jelly.prototype.rise = function (x, y, r0, vx, vy, life, burst) {
-    const b = take(this.blobs);
-    if (b) Object.assign(b, { on: true, kind: "rise", x: x, y: y, vx: vx, vy: vy, r0: r0, age: 0, life: life, burst: burst || 0, g: burst ? 230 : -18, dying: false });
-  };
-  Jelly.prototype.drop = function (x, y, vx, vy, r) {
-    const b = take(this.blobs);
-    if (b) Object.assign(b, { on: true, kind: "drop", x: x, y: y, vx: vx, vy: vy, r0: r, age: 0, life: 3, g: 240, burst: 0 });
-  };
-  Jelly.prototype.sparkle = function (x, y, r, col, life) {
-    const s = take(this.sparks);
-    if (!s) return;
-    Object.assign(s, { on: true, x: x, y: y, r: r, age: 0, life: life || 0.9 });
-    s.e.setAttribute("fill", col || "#FFB21E");
-  };
-  Jelly.prototype.burst = function (x, y, n, sp, spread) {
-    for (let j = 0; j < n; j++) {
-      const a = -Math.PI / 2 + (j / Math.max(1, n - 1) - 0.5) * (spread || 2.4) + rnd(-0.12, 0.12), s = sp * rnd(0.75, 1.15);
-      this.drop(x, y, Math.cos(a) * s, Math.sin(a) * s, rnd(2.8, 4));
+  // ---- particles ------------------------------------------------------------------------------
+  Flame.prototype.spawn = function (o) { if (this.parts.length < 160) this.parts.push(Object.assign({ age: 0, life: 1, x: 0, y: 0, vx: 0, vy: 0, g: 0, r: 0.02, drag: 0, rot: 0, spin: 0 }, o)); };
+  Flame.prototype.burst = function (kind, n, a) {
+    a = a || {};
+    const H = this.H.x, gold = this.p.gold > 0.5 ? "g" : "";
+    for (let i = 0; i < n; i++) {
+      if (kind === "spark") {
+        const ang = rnd(-Math.PI * (a.wide || 0.5), Math.PI * (a.wide || 0.5)) - Math.PI / 2, sp2 = rnd(0.5, a.speed || 1.7);
+        this.spawn({ k: "spark", c: gold || (Math.random() < 0.3 ? "y" : "o"), x: rnd(-0.14, 0.14), y: (a.y !== undefined ? a.y : H * rnd(0.55, 0.95)), vx: Math.cos(ang) * sp2 * (a.w || 0.75), vy: -Math.sin(ang) * sp2, g: -0.4, drag: 0.9, r: rnd(0.012, 0.03), life: rnd(0.55, a.life || 1.5) });
+      } else if (kind === "suck") {
+        const ang = rnd(0, TAU), R = rnd(0.7, 1.1);
+        this.spawn({ k: "suck", c: "y", x: Math.cos(ang) * R, y: 0.55 + Math.sin(ang) * R, r: rnd(0.012, 0.026), life: rnd(0.32, 0.5), tx: 0, ty: 0.3 });
+      } else if (kind === "snow") {
+        this.spawn({ k: "snow", x: rnd(-0.85, 0.85), y: H + rnd(-0.25, 0.42), vx: rnd(-0.12, 0.12), vy: rnd(-0.24, -0.08), r: rnd(0.014, 0.036), life: rnd(1.2, 2.3), rot: rnd(0, 3), spin: rnd(-1, 1) });
+      } else if (kind === "shard") {
+        const ang = rnd(0, TAU), v = rnd(1, 2.9), s = rnd(0.03, 0.1);
+        const pts = [[s * rnd(1.4, 2.2), 0], [-s * rnd(0.2, 0.6), s * rnd(0.34, 0.6)], [-s * rnd(0.7, 1.2), -s * rnd(0.1, 0.4)]];
+        this.spawn({ k: "shard", x: rnd(-0.34, 0.34), y: rnd(0.02, H), vx: Math.cos(ang) * v, vy: Math.sin(ang) * v * 0.8 + 0.6, g: -3.4, drag: 0.15, life: rnd(0.9, 1.5), rot: rnd(0, 6), spin: rnd(-9, 9), pts: pts });
+      } else if (kind === "drip") {
+        this.spawn({ k: "drip", x: rnd(-0.36, 0.36), y: rnd(0.3, H * 0.9), vx: rnd(-0.08, 0.08), vy: rnd(-0.2, 0.1), g: -3.8, r: rnd(0.016, 0.032), life: rnd(0.5, 1) });
+      } else if (kind === "confetti") {
+        const ang = rnd(0, Math.PI), v = rnd(1.1, 3);
+        const cs = ["#FF5A5F", "#FFD23F", "#5A3FE0", "#3FDD9B", "#FF8FC0", "#39A7FF"];
+        this.spawn({ k: "conf", col: cs[(Math.random() * cs.length) | 0], x: rnd(-0.2, 0.2), y: H * 0.8, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, g: -2.3, drag: 1.1, r: rnd(0.026, 0.05), life: rnd(1.6, 2.8), rot: rnd(0, 6), spin: rnd(-11, 11) });
+      }
     }
   };
-  Jelly.prototype.puff = function () {
-    const s = take(this.smoke), tip = this.nodes[0];
-    if (s) Object.assign(s, { on: true, x: tip.x + rnd(-2, 2), y: tip.y + 4, vx: rnd(-4, 4), vy: rnd(-22, -16), r: rnd(1.8, 2.6), age: 0, life: rnd(1.6, 2.2), ph: rnd(0, TAU) });
+  Flame.prototype.ring = function (col, w, life, max) { this.spawn({ k: "ring", col: col, r: 0.1, max: max || 1.25, life: life || 0.8, w: w || 5, y: 0 }); };
+  Flame.prototype.puff = function (x, y, big) { this.spawn({ k: "smoke", x: x, y: y, vx: rnd(-0.03, 0.03), vy: rnd(0.34, 0.52), r: big ? rnd(0.05, 0.08) : rnd(0.03, 0.055), grow: 0.1, life: rnd(1.5, 2.6), a: big ? 0.3 : 0.2 }); };
+  Flame.prototype.tossBlob = function (power) {
+    if (this.blobs.length >= 8) return;
+    const H = this.H.x, tip = this.nodes[3].x;
+    this.blobs.push({ x: tip, y: H - 0.05, vx: rnd(-0.2, 0.2) * power, vy: rnd(1.5, 2.05) * power, r: rnd(0.05, 0.085), r0: 0, age: 0, life: rnd(0.65, 1.05) });
   };
 
-  // ---- the scenes --------------------------------------------------------------------------
-  Jelly.prototype.direct = function (dt) {
-    const s = this.scene;
-    if (!s) return;
-    s.t += dt;
-    const t = s.t, tip = this.nodes[0];
-    if (s.kind === "extend") {
-      if (this.once("crouch", 0)) { this.sy.t = 0.8; this.sx.t = 1.16; this.coreBoost.t = 1.3; }
-      if (this.once("launch", 0.32)) {
-        this.sy.t = 1.3; this.sx.t = 0.88; this.sy.v += 3;
-        this.rise(tip.x, tip.y + 8, 8, 0, -150, 0.46, 7);
-      }
-      if (this.once("settle", 0.56)) { this.sy.t = 1; this.sx.t = 1; }
-      for (let j = 0; j < 5; j++) if (this.once("sp" + j, 0.62 + j * 0.16)) this.sparkle(rnd(18, 82), rnd(12, 70), rnd(2.4, 4), "#FFB21E");
-      if (this.once("calm", 1.2)) this.coreBoost.t = 1;
-    } else if (s.kind === "milestone") {
-      if (this.once("crouch", 0)) { this.sy.t = 0.72; this.sx.t = 1.22; this.coreBoost.t = 1.35; }
-      if (t < 0.5) this.lean.x = Math.sin(t * 70) * 1.2;
-      if (this.once("launch", 0.5)) {
-        this.sy.t = 1.42; this.sx.t = 0.84; this.sy.v += 4;
-        this.rise(tip.x, tip.y + 8, 11, 0, -175, 0.5, 9);
-        this.frontT.gold = 1; this.ringAt = t;
-      }
-      if (this.once("settle", 0.85)) { this.sy.t = 1; this.sx.t = 1; }
-      if (this.once("again", 1.3)) {
-        this.sy.v += 2.6; this.ringAt = t;
-        const cols = ["#FF5A36", "#FFB21E", "#5A3FE0", "#3DDC97", "#FF2F6D", "#FFE27A"];
-        this.confetti.forEach((c, j) => {
-          const a = -Math.PI / 2 + (j / Math.max(1, this.confetti.length - 1) - 0.5) * 3.2, sp = rnd(70, 120);
-          Object.assign(c, { on: true, x: tip.x, y: tip.y + 4, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 20, r: rnd(1.8, 2.8), age: 0, life: 1.8 });
-          c.e.setAttribute("fill", cols[j % cols.length]);
-        });
-      }
-      if (this.once("ungold", 1.75)) this.frontT.gold = 0;
-      for (let j = 0; j < 10; j++) if (this.once("sp" + j, 0.7 + j * 0.17)) this.sparkle(rnd(10, 90), rnd(4, 76), rnd(2.6, 4.6), j % 3 ? "#FFB21E" : "#FF5A36");
-      if (this.once("calm", 2.2)) this.coreBoost.t = 1;
-    } else if (s.kind === "freeze") {
-      if (this.once("start", 0)) {
-        this.frontT.ice = 1; this.iceRate = 0.62; this.sy.t = 0.98;
-        this.blobs.forEach((b) => { if (b.on && b.kind === "rise") { b.life = Math.min(b.life, b.age + 0.25); b.dying = true; } });
-        this.cblobs.forEach((c) => { if (c.on) { c.life = Math.min(c.life, c.age + 0.25); c.dying = true; } });
-      }
-      if (this.once("clink", 1.65)) { this.pulse.v += 1.6; this.bandT = 0; for (let j = 0; j < 4; j++) this.sparkle(rnd(24, 76), rnd(14, 92), rnd(2.4, 3.8), "#8FD2FF", 1.1); }
-    } else if (s.kind === "thaw") {
-      if (this.once("crack", 0)) this.crackStart = 0;
-      if (t < 0.4) this.shake = 1.3 * (1 - t / 0.4);
-      if (this.once("break", 0.4)) {
-        this.shake = 0; this.frontT.ice = 0; this.iceRate = 2.4;
-        this.shards.forEach((sh, j) => {
-          const n = this.nodes[Math.floor((j / this.shards.length) * this.N)], a = Math.atan2(n.y - 70, n.x - 50);
-          Object.assign(sh, { on: true, x: n.x, y: n.y, vx: Math.cos(a) * rnd(30, 60), vy: Math.sin(a) * rnd(20, 40) - 40, r: rnd(0, 360), vr: rnd(-500, 500), age: 0, life: 1 });
-        });
-      }
-      if (this.once("jolt", 0.5)) { this.sy.v += 3; this.sx.v -= 1; }
-      for (let j = 0; j < 3; j++) if (this.once("sp" + j, 0.7 + j * 0.15)) this.sparkle(rnd(22, 78), rnd(14, 70), rnd(2.4, 3.6), "#FFB21E");
-    } else if (s.kind === "break") {
-      if (t < 0.95) {
-        this.p.flick = 2.2;
-        if (this.once("sp" + Math.floor(t / 0.13), 0)) {
-          this.sc.v += rnd(-0.9, 0.5);
-          if (Math.random() < 0.5) this.drop(tip.x, tip.y + 6, rnd(-45, 45), rnd(-50, -20), rnd(1.6, 2.4));
-        }
-      }
-      if (this.once("drain", 0.8)) { this.frontT.ash = 1; this.ashRate = 0.8; this.sy.t = 0.62; this.sx.t = 1.18; this.lean.t = -6; }
-      if (this.once("shrink", 1.6)) { this.sc.t = MOOD.broken.sc; this.sy.t = 1; this.sx.t = 1; this.lean.t = 0; }
-      for (let j = 0; j < 5; j++) if (this.once("smoke" + j, 1.75 + j * 0.2)) this.puff();
-    } else if (s.kind === "relight") {
-      if (this.once("spark", 0)) { this.coreBoost.t = 0.6; this.sparkle(50, 98, 3, "#FFE27A", 0.7); }
-      if (this.once("warm", 0.3)) { this.frontT.ash = 0; this.ashRate = 1.6; this.sc.t = 0.7; this.sy.t = 0.84; }
-      if (this.once("pop", 0.82)) {
-        this.sc.t = 1; this.sy.t = 1.24; this.sy.v += 3; this.coreBoost.t = 1.2;
-        this.burst(this.nodes[0].x, this.nodes[0].y + 10, 5, 80, 2);
-        for (let j = 0; j < 4; j++) this.sparkle(rnd(20, 80), rnd(10, 70), rnd(2.4, 3.6), "#FFB21E");
-      }
-      if (this.once("settle", 1.05)) { this.sy.t = 1; this.coreBoost.t = 1; }
-    }
-    if (this.scene && s.t >= s.dur) { const fin = s.resolve; if (fin) fin(); }
+  // ---- each frame -----------------------------------------------------------------------------
+  Flame.prototype.step = function (dt) {
+    const m = MOOD[this.state], tr = TIER[this.tier], lit = this.state === "lit", p = this.p;
+    const ov = (this.ov = {});
+    this.shiver = 0;
+    if (this.scene) this.runScene(dt);
+    const a = (k, base) => (ov[k] !== undefined ? ov[k] : base);
+    const inFire = !this.scene ? lit : (ov.lit !== undefined ? ov.lit : false);
+    // Size, with jelly: a stretched flame thins, a squashed one spreads, and both wobble back.
+    const hT = a("h", m.h * (inFire ? tr.h : 1)), wT = a("w", m.w * (inFire ? tr.w : 1));
+    this.H.t = hT;
+    const vol = Math.sqrt(clamp(m.h * (inFire ? tr.h : 1) / Math.max(this.H.x, 0.1), 0.55, 1.5));
+    this.W.t = wT * (ov.noVol ? 1 : vol);
+    spring(this.H, ov.hk || 95, ov.hc || 9.5, dt);
+    spring(this.W, 70, 10, dt);
+    p.tg = towards(p.tg, a("tg", m.tg * (inFire ? tr.tg : 1)), 5, dt);
+    p.fl = towards(p.fl, a("fl", m.fl), 6, dt);
+    p.heat = towards(p.heat, a("heat", m.heat), ov.heatRate || 7, dt);
+    p.cool = towards(p.cool, a("cool", m.cool), 4, dt);
+    p.tempo = towards(p.tempo, a("tempo", m.tempo), ov.tempoRate || 5, dt);
+    p.ash = ov.ash !== undefined ? ov.ash : towards(p.ash, m.ash, 3, dt);
+    p.ice = ov.ice !== undefined ? ov.ice : towards(p.ice, m.ice, 4, dt);
+    p.gold = ov.gold !== undefined ? ov.gold : towards(p.gold, inFire ? tr.gold : 0, 2.2, dt);
+    p.aura = ov.aura !== undefined ? ov.aura : towards(p.aura, inFire ? tr.aura : 0, 2.2, dt);
+    p.ember = ov.ember !== undefined ? ov.ember : towards(p.ember, m.ember, 5, dt);
+    this.t += dt * p.tempo;
+    const clock = this.t;
+    // Wind and sway, felt from the bottom of the flame up: each part of the spine chases the one below.
+    const wind = (Math.sin(clock * 1.27 + this.seed) * 0.62 + Math.sin(clock * 2.91 + this.seed * 2) * 0.28 + Math.sin(clock * 5.7) * 0.1) * p.fl;
+    this.lean.t = a("lean", 0) + (this.push || 0);
+    spring(this.lean, 26, 6, dt);
+    let prev = 0;
+    this.nodes.forEach((n, i) => {
+      const f = (i + 1) / 4, target = prev * 0.92 + (this.lean.x * f * f * 1.6 + wind * 0.11 * f * f * Math.min(1, this.H.x)) / (1 + i * 0.25);
+      n.v += ((target - n.x) * (70 - i * 13) - n.v * (7.5 - i * 0.9)) * dt;
+      n.x += n.v * dt;
+      if (this.shiver) n.x += Math.sin(this.clockShiver * (61 + i * 13)) * this.shiver * 0.018 * f;
+      prev = n.x;
+    });
+    this.clockShiver = (this.clockShiver || 0) + dt;
+    // Blobs leave the tip, neck, pinch off and shrink away.
+    this.blobs.forEach((b) => {
+      b.age += dt; b.vy -= 1.1 * dt; b.vx *= 1 - 0.8 * dt; b.y += b.vy * dt; b.x += b.vx * dt;
+      const k = b.age / b.life;
+      b.r0 = k < 0.2 ? b.r * ease(k / 0.2) : k > 0.7 ? b.r * (1 - ease((k - 0.7) / 0.3)) : b.r;
+    });
+    this.blobs = this.blobs.filter((b) => { if (b.age < b.life) return true; if (this.parts.length < 120) this.spawn({ k: "spark", c: "y", x: b.x, y: b.y, vx: rnd(-0.3, 0.3), vy: rnd(0.1, 0.5), r: 0.018, life: 0.5, g: 0, drag: 1 }); return false; });
+    // A little life of its own when nothing is happening.
+    if (!this.scene) this.idle(dt);
+    // Particles.
+    this.parts.forEach((q) => {
+      q.age += dt;
+      q.vy += q.g * dt; if (q.drag) { const d = 1 - q.drag * dt; q.vx *= d; q.vy *= d; }
+      q.x += q.vx * dt; q.y += q.vy * dt; q.rot += q.spin * dt;
+      if (q.k === "suck") { const k = 1 - Math.pow(1 - q.age / q.life, 3); q.dx = lerp(q.x, q.tx, k); q.dy = lerp(q.y, q.ty, k); }
+      if (q.k === "spark") q.vx += Math.sin(q.age * 9 + q.y * 3) * 0.5 * dt;
+      if (q.k === "smoke") { q.r += (q.grow || 0) * dt; q.vx = Math.sin(q.y * 4.2 + this.t * 1.6) * 0.16; }
+    });
+    this.parts = this.parts.filter((q) => q.age < q.life);
   };
 
-  // ---- one frame ----------------------------------------------------------------------------
-  Jelly.prototype.step = function (dt) {
-    this.direct(dt);
-    const ts = this.ts(), d = dt * ts, m = MOOD[this.state], sceneKind = this.scene ? this.scene.kind : "";
-    this.t += d;
-    // the mood eases towards its targets (scenes steer some of them directly)
-    const p = this.p, ap = (key, rate) => { p[key] += clamp(m[key] - p[key], -dt * rate, dt * rate); };
-    ap("flick", sceneKind === "break" ? 0 : 1.6); ap("rate", 3); ap("bub", 2); ap("breath", 0.2); ap("bs", 2); ap("doze", 1.3); ap("risk", 1.3);
-    // colour fronts: ice climbs from the base, ash drains from the top, gold washes up
-    const fr = (key, rate) => { this.front[key] += clamp(this.frontT[key] - this.front[key], -dt * rate, dt * rate); };
-    fr("ice", this.iceRate || 1.4); fr("ash", this.ashRate || 1.2); fr("gold", 1.6);
-    // the posture springs run on the real clock, so a freezing flame can still settle
-    const h = dt / 3;
-    for (let q = 0; q < 3; q++) {
-      spring(this.sc, 120, 13, h); spring(this.sx, 170, 11, h); spring(this.sy, 170, 11, h);
-      spring(this.lean, 60, 9, h); spring(this.coreBoost, 90, 12, h); spring(this.pulse, 220, 16, h);
-      spring(this.tl[0], 90, 7, h); spring(this.tl[1], 90, 7, h);
-    }
-    // breathing, and each mood's own little habits
-    if (!this.scene) {
-      const br = Math.sin(this.t * p.bs) * p.breath;
-      this.sy.t = 1 + br; this.sx.t = 1 - br * 0.6;
-      this.nextGesture -= d;
-      if (this.nextGesture <= 0 && ts > 0.5) this.gesture();
-    }
-    // the soft body: each node chases its place on the moving teardrop, and its neighbours
-    const rest = this.restShape(), N = this.N, nodes = this.nodes, hh = d / 3;
-    if (hh > 0) for (let q = 0; q < 3; q++) {
-      for (let i = 0; i < N; i++) {
-        const n = nodes[i], a = nodes[(i - 1 + N) % N], b = nodes[(i + 1) % N], r = rest[i];
-        n.vx += (320 * (r[0] - n.x) + 90 * ((a.x + b.x) / 2 - n.x) - 15 * n.vx) * hh;
-        n.vy += (320 * (r[1] - n.y) + 90 * ((a.y + b.y) / 2 - n.y) - 15 * n.vy) * hh;
-      }
-      for (let i = 0; i < N; i++) { nodes[i].x += nodes[i].vx * hh; nodes[i].y += nodes[i].vy * hh; }
-    }
-    // the core lags the tip; the side tongues lag the lean
-    this.lag.t = (nodes[0].x - 50) * 0.55;
-    spring(this.lag, 70, 7, d);
-    this.tl[0].t = this.lean.x * 0.5 - 1.5; this.tl[1].t = this.lean.x * 0.5 + 1.5;
-    // blobs off the tip, little ones off the core, bubbles from the base
-    const sc = this.sc.x, tip = nodes[0];
-    this.acc += d * p.rate;
-    while (this.acc >= 1) { this.acc--; this.rise(tip.x + rnd(-3, 3), tip.y + rnd(8, 16) * sc, rnd(4, 6.8) * sc, rnd(-6, 6), rnd(-34, -20), rnd(0.75, 1.15)); }
-    this.cacc += d * p.rate * 0.6;
-    while (this.cacc >= 1) { this.cacc--; const c = take(this.cblobs); if (c) Object.assign(c, { on: true, x: 50 + this.lag.x * 0.5 + rnd(-2, 2), y: 108 - 40 * sc, vy: rnd(-20, -13), r0: rnd(3, 4.4) * sc, age: 0, life: rnd(0.7, 1), dying: false }); }
-    this.bacc += d * p.bub * 2.4;
-    while (this.bacc >= 1) { this.bacc--; const b = take(this.bubbles); if (b) Object.assign(b, { on: true, x: 50 + rnd(-12, 12) * sc, y: 104, vy: rnd(-13, -7), r: rnd(0.6, 1.5) * sc, age: 0, ph: rnd(0, TAU), pop: 0 }); }
-    this.moveParticles(dt, d);
-    this.draw(dt);
-  };
-
-  Jelly.prototype.gesture = function () {
-    const st = this.state, r = Math.random(), tip = this.nodes[0];
+  Flame.prototype.idle = function (dt) {
+    const st = this.state, p = this.p, tr = TIER[this.tier];
+    this.nextGesture -= dt; this.nextBlob -= dt; this.nextGlint -= dt;
     if (st === "lit") {
-      this.nextGesture = rnd(4.5, 10);
-      if (r < 0.34) { this.sy.v += 1.7; this.sx.v -= 0.8; }                               // a little hop
-      else if (r < 0.67) this.lean.v += (Math.random() < 0.5 ? -1 : 1) * 26;               // a flick to one side
-      else this.rise(tip.x, tip.y + 6, 6.5 * this.sc.x, 0, -62, 0.9);                       // a big blob lets go
+      this.acc.spark += dt * 1.1 * tr.embers;
+      while (this.acc.spark > 1) { this.acc.spark -= 1; this.burst("spark", 1, { wide: 0.18, speed: 1.05, y: this.H.x * rnd(0.6, 0.98), life: 1.25 }); }
+      if (this.nextBlob <= 0) { this.tossBlob(rnd(0.75, 1.05)); this.nextBlob = rnd(1.1, 3.2); }
+      if (this.nextGesture <= 0) {
+        const g = Math.random();
+        if (g < 0.4) { this.H.v += 3.6; this.burst("spark", 4); }
+        else if (g < 0.75) { this.lean.v += rnd(-1.6, 1.6) * 3; }
+        else { this.H.v -= 2.8; setTimeout(() => { if (!this.dead) this.H.v += 5; }, 170); }
+        this.nextGesture = rnd(2.6, 6.2);
+      }
     } else if (st === "dozing") {
-      this.nextGesture = rnd(7, 13);
-      this.sy.v += 0.9; this.lean.t = (Math.random() < 0.5 ? -1 : 1) * rnd(3, 5.5);         // a slow stretch, then it slumps the other way
+      if (this.nextGesture <= 0) { this.H.v += 0.9; this.nextGesture = rnd(3.4, 6.5); }
     } else if (st === "risk") {
-      this.nextGesture = rnd(0.7, 2.1);
-      this.sc.v -= rnd(0.5, 1.1); this.p.flick = 1.9;                                       // it gutters, and catches again
-      if (r < 0.35) this.drop(tip.x, tip.y + 6, rnd(-30, 30), rnd(-40, -20), 1.8);
+      this.acc.spark += dt * 0.5;
+      while (this.acc.spark > 1) { this.acc.spark -= 1; this.burst("spark", 1, { wide: 0.2, speed: 0.8, life: 0.9 }); }
+      if (this.nextGesture <= 0) { this.H.v -= 3.8; p.heat -= 0.12; setTimeout(() => { if (!this.dead) this.H.v += 4.4; }, 190); this.nextGesture = rnd(1.3, 3.1); }
+    } else if (st === "frozen") {
+      this.emberPhase += dt;
+      p.ember = 0.1 + Math.pow(Math.max(0, Math.sin(this.emberPhase * 1.75)), 22) * 0.18 + Math.max(0, p.ember - 0.1 - Math.pow(Math.max(0, Math.sin(this.emberPhase * 1.75)), 22) * 0.18) * Math.exp(-3.2 * dt);
+      if (this.nextGlint <= 0) { p.glint = -1.1; this.nextGlint = rnd(2.8, 5.2); }
+      this.acc.mist += dt * 2;
+      while (this.acc.mist > 1) { this.acc.mist -= 1; this.spawn({ k: "mist", x: rnd(-0.42, 0.42), y: rnd(0.02, 0.3), vx: rnd(-0.14, 0.14), vy: rnd(-0.13, -0.05), r: rnd(0.1, 0.2), grow: 0.2, life: rnd(1.2, 2.2), a: 0.26 }); }
+      this.acc.snow += dt * 0.7;
+      while (this.acc.snow > 1) { this.acc.snow -= 1; this.burst("snow", 1); }
     } else if (st === "broken") {
-      this.nextGesture = rnd(4, 7);
-      this.puff();                                                                            // a wisp from the ember
-    } else this.nextGesture = rnd(3, 6);
+      this.acc.smoke += dt * 2.4;
+      while (this.acc.smoke > 1) { this.acc.smoke -= 1; if (Math.sin(this.t * 0.9) > -0.2) this.puff(rnd(-0.02, 0.02), this.H.x * 0.9); }
+      p.ember = 0.26 + Math.sin(this.t * 2.3) * 0.08;
+    }
+    if (p.glint > -8) { p.glint += dt * 1.05; if (p.glint > 2.6) p.glint = -9; }
   };
 
-  Jelly.prototype.moveParticles = function (dt, d) {
-    const sc = this.sc.x, top = 108 - 96 * sc * this.sy.x;
-    this.blobs.forEach((b) => {
-      if (!b.on) return;
-      const dd = b.kind === "rise" && !b.dying ? d : dt; // drops already in the air finish their fall
-      b.age += dd;
-      if (b.kind === "rise") {
-        b.vy += b.g * dd; b.vx *= 1 - 1.2 * dd;
-        b.x += b.vx * dd; b.y += b.vy * dd;
-        if (b.age >= b.life) { b.on = false; if (b.burst) this.burst(b.x, b.y, b.burst, 92, 2.6); }
-      } else if (b.kind === "drop") {
-        b.vy += b.g * dd; b.vx *= 1 - 0.4 * dd;
-        b.x += b.vx * dd; b.y += b.vy * dd;
-        if (b.y >= 109 - b.r0 * 0.4) { b.kind = "splat"; b.y = 109.5 - b.r0 * 0.3; b.age = 0; b.life = 0.5; b.vx = (50 - b.x) * 0.8; }
-        if (b.age > 3) b.on = false;
+  Flame.prototype.runScene = function (dt) {
+    const s = this.scene, ov = this.ov, p = this.p;
+    s.t += dt;
+    const t = s.t;
+    if (this.once("__end", s.dur)) { const r = s.resolve; r(); return; }
+    const k = s.kind, tr = TIER[this.tier];
+    if (k === "extend") {
+      ov.lit = true;
+      ov.cool = t < 0.5 ? 0.6 : 0;
+      if (t < 0.5) { ov.h = lerp(0.74, 0.46, ease(t / 0.5)); ov.w = 0.86; ov.noVol = true; ov.heat = 0.92; ov.tg = 0.6; ov.fl = 0.5; ov.lean = 0; if ((s.fired.s = (s.fired.s || 0) + dt) > 0.022) { s.fired.s = 0; this.burst("suck", 1); } }
+      if (this.once("launch", 0.5)) { this.H.v += 10; this.burst("spark", 34, { wide: 0.42, speed: 2.7, life: 1.5 }); this.ring("#FFB21E", 6, 0.9); for (let i = 0; i < 3; i++) this.tossBlob(1.25); }
+      if (t >= 0.5 && t < 0.78) { ov.h = 1.82; ov.w = 0.6; ov.noVol = true; ov.heat = 1.28; ov.tg = 1.2; ov.fl = 1.4; ov.tempo = 2.1; }
+      if (t >= 0.78 && t < 2) { ov.h = lerp(1.3, 1.16, seg(0.78, 2, t)); ov.heat = lerp(1.2, 1.04, seg(0.78, 2, t)); ov.fl = 1.3; ov.tempo = 1.5; }
+      if (this.once("again", 1.15)) this.burst("spark", 14, { wide: 0.3, speed: 2 });
+    } else if (k === "milestone") {
+      const lv = this.tierNext || 0, end = s.dur;
+      ov.lit = true; ov.cool = 0;
+      if (t < 0.7) { ov.h = lerp(0.9, 0.42, ease(t / 0.7)); ov.w = 0.9; ov.noVol = true; ov.heat = 0.95; ov.tg = 0.5; ov.fl = 0.5; if ((s.fired.s = (s.fired.s || 0) + dt) > 0.014) { s.fired.s = 0; this.burst("suck", 2); } }
+      if (this.once("l1", 0.7)) { this.H.v += 12; this.burst("spark", 40, { wide: 0.44, speed: 3, life: 1.6 }); this.ring("#FFB21E", 6, 1); }
+      if (t >= 0.7 && t < 1.05) { ov.h = 1.72; ov.w = 0.62; ov.noVol = true; ov.heat = 1.3; ov.tempo = 2.2; ov.gold = 0.5; ov.fl = 1.4; }
+      if (t >= 1.05 && t < 1.85) { ov.h = lerp(1.22, 0.54, ease(seg(1.05, 1.85, t))); ov.gold = lerp(0.5, 0.75, seg(1.05, 1.85, t)); ov.heat = 1.08; ov.w = lerp(0.72, 0.9, seg(1.05, 1.85, t)); ov.noVol = true; if (t > 1.5 && (s.fired.s = (s.fired.s || 0) + dt) > 0.012) { s.fired.s = 0; this.burst("suck", 2); } }
+      if (this.once("l2", 1.85)) { this.H.v += 14; this.burst("spark", 70 + lv * 14, { wide: 0.5, speed: 3.6, life: 2 }); this.burst("confetti", 34 + lv * 10); this.ring("#FFD23F", 8, 1.2, 1.3); this.ring("#FFFFFF", 4, 0.7, 0.9); for (let i = 0; i < 4; i++) this.tossBlob(1.35); }
+      if (t >= 1.85 && t < 2.3) { ov.h = 1.92; ov.w = 0.66; ov.noVol = true; ov.heat = 1.4; ov.gold = 1; ov.tempo = 2.4; ov.fl = 1.5; ov.aura = lv >= 4 ? 1 : 0; }
+      if (t >= 2.3 && t < end - 1.2) {
+        ov.h = 1.4 + Math.sin(t * 4) * 0.05; ov.w = 0.8; ov.heat = 1.22; ov.gold = 1; ov.tempo = 1.7; ov.fl = 1.35; ov.tg = 1.2; ov.aura = lv >= 4 ? 1 : 0;
+        if ((s.fired.c = (s.fired.c || 0) + dt) > 0.05) { s.fired.c = 0; this.burst("spark", 2, { wide: 0.3, speed: 2.1, life: 1.5 }); }
+      }
+      if (this.once("l3", 3.6) && lv >= 2) { this.burst("confetti", 20 + lv * 8); this.ring("#FFD23F", 5, 1, 1.1); this.H.v += 6; }
+      if (t >= end - 1.2) { const q = seg(end - 1.2, end, t); ov.gold = lerp(1, TIER[lv].gold, q); ov.aura = lerp(lv >= 4 ? 1 : 0, TIER[lv].aura, q); ov.h = lerp(1.4, 1.1 * TIER[lv].h, ease(q)); ov.heat = lerp(1.22, 1, q); }
+      if (t >= end - 0.05 && this.tierNext !== undefined) this.tier = this.tierNext;
+    } else if (k === "freeze") {
+      ov.noVol = true;
+      if (t < 0.9) {
+        ov.h = lerp(1.1 * tr.h, 0.98, seg(0, 0.9, t)); ov.heat = lerp(1, 0.86, t / 0.9); ov.fl = lerp(1, 1.6, t / 0.9); ov.tempo = lerp(1, 1.5, t / 0.9); ov.tg = 1; ov.ice = 0; ov.ember = 0; ov.lit = true;
+        this.shiver = seg(0.15, 0.9, t);
+        if ((s.fired.s = (s.fired.s || 0) + dt) > 0.13) { s.fired.s = 0; this.burst("snow", 1); }
       } else {
-        b.x += b.vx * dd;
-        if (b.age >= b.life) b.on = false;
+        const q = seg(0.9, 3.4, t);
+        ov.ice = lerp(0, 1.14, Math.pow(q, 0.82)); ov.tempo = 1.1 * (1 - ease(seg(0.25, 0.96, q))); ov.tempoRate = 30; ov.h = 1.02 + Math.sin(q * Math.PI) * 0.1; ov.w = 0.74; ov.tg = 1; ov.heat = lerp(0.9, 1, q); ov.ember = 0.12; ov.fl = lerp(1.5, 1, q); ov.hk = 40; ov.hc = 12;
+        this.shiver = (1 - q) * 0.7;
+        if ((s.fired.s = (s.fired.s || 0) + dt) > 0.22 && q < 1) { s.fired.s = 0; this.burst("snow", 1); }
+      }
+      if (this.once("tink", 3.4)) { p.glint = -1.3; this.burst("snow", 9); this.ring("#9CD6FF", 3, 0.9, 1); }
+      if (t >= 3.4) { ov.ice = lerp(1.14, 1.4, seg(3.4, 4, t)); ov.tempo = 0; ov.tempoRate = 30; ov.h = 1.04; ov.w = 0.72; ov.tg = 1; ov.ember = 0.12 + Math.pow(Math.max(0, Math.sin((t - 3.9) * 3)), 8) * 0.4; if ((s.fired.m = (s.fired.m || 0) + dt) > 0.09) { s.fired.m = 0; this.spawn({ k: "mist", x: rnd(-0.42, 0.42), y: rnd(0.02, 0.3), vx: rnd(-0.14, 0.14), vy: rnd(-0.13, -0.05), r: rnd(0.1, 0.2), grow: 0.2, life: rnd(1.2, 2.2), a: 0.26 }); } }
+      if (p.glint > -8) { p.glint += dt * 1.05; if (p.glint > 2.6) p.glint = -9; }
+    } else if (k === "thaw") {
+      if (t < 1.5) {
+        // Three heartbeats from inside; each one shakes the ice and spreads the cracks.
+        const beats = [0.28, 0.76, 1.22]; let e = 0.14;
+        beats.forEach((b, i) => { const x = t - b; if (x >= 0) e = Math.max(e, (0.42 + i * 0.26) * Math.exp(-x * 5)); });
+        e = Math.max(e, 0.16 + 0.14 * beats.filter((b) => t > b).length);
+        ov.ember = Math.min(1, e); ov.ice = 1.4; ov.tempo = 0; ov.tempoRate = 40; ov.h = 1.04; ov.w = 0.72; ov.tg = 1; ov.noVol = true;
+        beats.forEach((b, i) => { if (this.once("beat" + i, b)) { this.H.v -= 1.2 + i * 0.4; this.lean.v += i % 2 ? 2.2 : -2.2; this.burst("snow", 3 + i * 2); } });
+        this.shiver = seg(0.9, 1.5, t) * 0.5;
+      }
+      if (this.once("shatter", 1.5)) { this.burst("shard", 42); this.burst("snow", 8); this.burst("spark", 30, { wide: 0.5, speed: 3 }); this.ring("#9CD6FF", 6, 0.9, 1.25); this.ring("#FFB21E", 5, 0.8, 1); this.H.v += 11; this.burst("drip", 10); }
+      if (t >= 1.5 && t < 4.2) {
+        const q = seg(1.5, 4.2, t);
+        ov.lit = true; ov.ice = 0; ov.ember = 0; ov.tempo = lerp(2, 1, q); ov.tempoRate = 16;
+        ov.h = t < 1.82 ? 1.72 : lerp(1.28, 1.1 * tr.h, ease(q)); ov.w = t < 1.82 ? 0.62 : 0.76; ov.noVol = t < 1.82; ov.heat = lerp(1.3, 1, q); ov.fl = lerp(1.5, 1, q);
+        ov.lean = Math.sin((t - 1.5) * 13) * 0.2 * (1 - seg(1.5, 3, t));
+        if ((s.fired.d = (s.fired.d || 0) + dt) > 0.14 && t < 3) { s.fired.d = 0; this.burst("drip", 1); }
+      }
+    } else if (k === "break") {
+      const tryAt = (a, b, from, to) => lerp(from, to, ease(seg(a, b, t)));
+      ov.ice = 0; ov.tempo = t < 3.4 ? 1.35 : 0.5; ov.fl = 1.5; ov.noVol = false;
+      if (t < 0.6) { ov.h = tryAt(0, 0.6, 1.08, 0.56); ov.heat = 0.92; ov.w = 0.72; ov.lit = true; }
+      else if (t < 1.1) { ov.h = tryAt(0.6, 1.1, 0.56, 0.92); ov.heat = 0.96; ov.w = 0.66; }
+      else if (t < 1.8) { ov.h = tryAt(1.1, 1.8, 0.92, 0.36); ov.heat = 0.86; ov.w = 0.6; ov.ash = seg(1.2, 1.8, t) * 0.3; }
+      else if (t < 2.3) { ov.h = tryAt(1.8, 2.3, 0.36, 0.62); ov.heat = 0.86; ov.w = 0.56; ov.ash = 0.3; }
+      else if (t < 3.4) { ov.h = tryAt(2.3, 3.4, 0.62, 0.2); ov.heat = lerp(0.84, 0.66, seg(2.3, 3.4, t)); ov.w = 0.5; ov.ash = lerp(0.3, 1, seg(2.3, 3.4, t)); ov.ember = 0.8; }
+      else { ov.h = 0.26; ov.w = 0.5; ov.ash = 1; ov.heat = 0.7; ov.ember = lerp(0.9, 0.3, seg(3.4, 5.4, t)); ov.tg = 0.35; ov.fl = 0.2; }
+      if (this.once("s1", 0.65)) this.burst("spark", 6, { wide: 0.3, speed: 1.2, life: 0.9 });
+      if (this.once("s2", 1.85)) this.burst("spark", 4, { wide: 0.3, speed: 0.9, life: 0.8 });
+      if (this.once("out", 3.4)) { this.puff(0, this.H.x, true); this.burst("spark", 3, { wide: 0.2, speed: 0.7, life: 0.7 }); }
+      if (t > 3.4 && (s.fired.p = (s.fired.p || 0) + dt) > 0.075) { s.fired.p = 0; this.puff(rnd(-0.02, 0.02), this.H.x * 0.95, t < 4.4); }
+    } else if (k === "relight") {
+      if (t < 0.9) { ov.h = 0.28; ov.w = 0.5; ov.ash = 1; ov.tempo = 0.5; ov.tg = 0.35; ov.fl = 0.3; ov.ember = 0.3 + 0.7 * ease(t / 0.9) * (0.7 + 0.3 * Math.sin(t * 22)); }
+      if (this.once("catch", 0.9)) { this.burst("spark", 10, { wide: 0.4, speed: 1.3, y: 0.2 }); this.H.v += 3.4; }
+      if (t >= 0.9 && t < 1.5) { const q = seg(0.9, 1.5, t); ov.ash = lerp(0.9, 0.1, q); ov.h = lerp(0.3, 0.56, q); ov.w = 0.56; ov.heat = 0.95; ov.tg = 0.6; ov.ember = lerp(0.9, 0, q); ov.tempo = 1.3; }
+      if (t >= 1.5 && t < 2.3) { ov.ash = 0; ov.lit = true; const q = seg(1.5, 2.3, t); ov.h = 0.56 + Math.abs(Math.sin(q * 9)) * 0.36 * (0.5 + q * 0.5); ov.heat = lerp(1, 1.16, q); ov.tempo = 1.8; ov.w = 0.68; ov.fl = 1.3; ov.ember = 0; }
+      if (this.once("up", 2.3)) { this.H.v += 9; this.burst("spark", 30, { wide: 0.42, speed: 2.6, life: 1.5 }); this.ring("#FFB21E", 6, 0.9); this.tossBlob(1.2); }
+      if (t >= 2.3) { const q = seg(2.3, 3.8, t); ov.lit = true; ov.ash = 0; ov.ember = 0; ov.h = lerp(1.42, 1.1 * tr.h, ease(q)); ov.heat = lerp(1.2, 1, q); ov.tempo = lerp(1.7, 1, q); ov.fl = lerp(1.35, 1, q); }
+    }
+  };
+
+  // Draws the frame: the body from the graphics chip, then everything round it.
+  Flame.prototype.render = function () {
+    if (this.still || this.dead) return;
+    if (!GL.gl && !GL.ready()) return;
+    const cv = this.cv, q = this.dpr * quality, px = this.unit * q, full = Math.round(CW * px);
+    if (cv.width !== full) { cv.width = full; cv.height = full; }
+    const x = this.x, gw = Math.round(VW * px), gh = Math.round(VH * px);
+    const sp = this.nodes.map((n) => n.x);
+    const p = this.p;
+    const fl = Math.sin(this.t * 11.3) * Math.sin(this.t * 3.71) * 0.022 * Math.min(1.4, p.fl);
+    this.blobs.forEach((b, i) => { this.blobArr[i * 3] = b.x; this.blobArr[i * 3 + 1] = b.y; this.blobArr[i * 3 + 2] = b.r0; });
+    for (let i = this.blobs.length; i < 8; i++) this.blobArr[i * 3 + 2] = 0;
+    GL.draw({ t: this.t, h: Math.max(0.12, this.H.x * (1 + fl)), w: Math.max(0.3, this.W.x), tg: p.tg, fl: p.fl, sp: sp, heat: p.heat * (1 + fl * 1.4), cool: p.cool, ember: p.ember, aura: p.aura, ice: p.ice, ash: p.ash, gold: p.gold, glint: p.glint, seed: this.seed, blob: this.blobArr }, gw, gh);
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.clearRect(0, 0, full, full);
+    x.drawImage(GL.canvas, 0, GL.canvas.height - gh, gw, gh, Math.round((VX - CX) * px), Math.round(full - (VY - CY + VH) * px), gw, gh);
+    this.halo.style.opacity = String(clamp((1 - p.ash) * (0.5 + 0.4 * p.heat + fl * 3), 0, 1));
+    const light = p.ice > 0.5 ? "ice" : p.gold > 0.5 ? "gold" : "fire";
+    if (light !== this.light) {
+      this.light = light;
+      this.halo.style.background = light === "ice" ? "radial-gradient(closest-side, rgba(120,200,255,.42), rgba(120,200,255,0))" : light === "gold" ? "radial-gradient(closest-side, rgba(255,205,70,.5), rgba(255,205,70,0))" : "radial-gradient(closest-side, rgba(255,130,50,.42), rgba(255,130,50,0))";
+    }
+    if (this.parts.length) this.drawParts(x, px, full);
+  };
+  Flame.prototype.drawParts = function (x, px, full) {
+    const X = (w) => (w - CX) * px, Y = (w) => full - (w - CY) * px;
+    const spark = { o: glowDot("o", "rgba(255,120,30,1)", "rgba(255,84,30,.62)"), y: glowDot("y", "rgba(255,190,40,1)", "rgba(255,150,30,.62)"), g: glowDot("g", "rgba(255,206,60,1)", "rgba(255,180,40,.66)") };
+    const smoke = glowDot("sm", "rgba(150,145,165,.9)", "rgba(150,145,165,.5)"), mist = glowDot("mi", "rgba(205,232,255,.9)", "rgba(205,232,255,.45)");
+    this.parts.forEach((q) => {
+      const k = q.age / q.life, f = 1 - k;
+      if (q.k === "spark" || q.k === "suck") {
+        const a = q.k === "suck" ? Math.min(1, k * 4) * 0.9 : Math.min(1, f * 2.2);
+        const qx = q.k === "suck" ? q.dx : q.x, qy = q.k === "suck" ? q.dy : q.y;
+        const r = q.r * px * (q.k === "suck" ? 2.6 : 3) * (0.5 + f * 0.6);
+        x.globalAlpha = a; x.drawImage(spark[q.c] || spark.o, X(qx) - r, Y(qy) - r, r * 2, r * 2);
+      } else if (q.k === "smoke" || q.k === "mist") {
+        const r = q.r * px * 1.5, a = q.a * Math.sin(Math.min(1, k * 1.08) * Math.PI);
+        x.globalAlpha = a; x.drawImage(q.k === "smoke" ? smoke : mist, X(q.x) - r, Y(q.y) - r, r * 2, r * 2);
+      } else if (q.k === "snow") {
+        x.globalAlpha = Math.min(1, f * 2) * Math.min(1, k * 6); x.strokeStyle = "#7CC4FF"; x.lineWidth = Math.max(1, q.r * px * 0.18); x.lineCap = "round";
+        const cx = X(q.x), cy = Y(q.y), R = q.r * px * 0.9;
+        x.beginPath();
+        for (let i = 0; i < 3; i++) { const a = q.rot + (i / 3) * Math.PI; x.moveTo(cx - Math.cos(a) * R, cy - Math.sin(a) * R); x.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); }
+        x.stroke();
+      } else if (q.k === "shard") {
+        x.save(); x.globalAlpha = Math.min(1, f * 3); x.translate(X(q.x), Y(q.y)); x.rotate(q.rot); x.beginPath();
+        q.pts.forEach((pt, i) => { if (i) x.lineTo(pt[0] * px, pt[1] * px); else x.moveTo(pt[0] * px, pt[1] * px); });
+        x.closePath(); const g = x.createLinearGradient(-q.pts[0][0] * px, 0, q.pts[0][0] * px, 0); g.addColorStop(0, "rgba(120,190,245,.95)"); g.addColorStop(1, "rgba(232,247,255,.95)"); x.fillStyle = g; x.fill(); x.lineWidth = Math.max(0.6, px * 0.004); x.strokeStyle = "rgba(60,135,216,.7)"; x.stroke(); x.restore();
+      } else if (q.k === "drip") {
+        x.globalAlpha = Math.min(1, f * 3); x.fillStyle = "#6DB9F2"; const r = q.r * px; x.beginPath(); x.ellipse(X(q.x), Y(q.y), r * 0.82, r * 1.25, 0, 0, TAU); x.fill();
+      } else if (q.k === "conf") {
+        x.save(); x.globalAlpha = Math.min(1, f * 3); x.translate(X(q.x), Y(q.y)); x.rotate(q.rot); x.scale(1, Math.abs(Math.cos(q.rot * 1.7)) * 0.8 + 0.25); x.fillStyle = q.col; const r = q.r * px; x.fillRect(-r, -r * 0.55, r * 2, r * 1.1); x.restore();
+      } else if (q.k === "ring") {
+        const r = lerp(q.r, q.max, 1 - Math.pow(f, 2.2));
+        const wd = q.w * (px / 100) * (0.5 + f);
+        x.strokeStyle = q.col; x.globalAlpha = Math.min(0.34, f * 0.42); x.lineWidth = wd * 2.4; x.beginPath(); x.ellipse(X(0), Y(0), r * px, r * px * 0.22, 0, 0, TAU); x.stroke();
       }
     });
-    this.cblobs.forEach((c) => { if (!c.on) return; const dd = c.dying ? dt : d; c.age += dd; c.y += c.vy * dd; if (c.age >= c.life) c.on = false; });
-    this.bubbles.forEach((b) => {
-      if (!b.on) return;
-      b.age += d; b.y += b.vy * d;
-      if (!b.pop && b.y < top + 34 * sc) b.pop = 0.0001;
-      if (b.pop) { b.pop += d / 0.18; if (b.pop >= 1) b.on = false; }
-    });
-    this.sparks.forEach((s) => { if (!s.on) return; s.age += dt; if (s.age >= s.life) s.on = false; });
-    this.shards.forEach((s) => { if (!s.on) return; s.age += dt; s.vy += 220 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.r += s.vr * dt; if (s.age >= s.life) s.on = false; });
-    this.confetti.forEach((c) => { if (!c.on) return; c.age += dt; c.vy += 170 * dt; c.vx *= 1 - 0.9 * dt; c.x += c.vx * dt; c.y += c.vy * dt; if (c.age >= c.life || c.y > 116) c.on = false; });
-    this.smoke.forEach((s) => { if (!s.on) return; s.age += dt; s.x += (s.vx + Math.sin(s.age * 3 + s.ph) * 7) * dt; s.y += s.vy * dt; s.r += 3.2 * dt; if (s.age >= s.life) s.on = false; });
-    if (this.bandT >= 0) { this.bandT += dt; if (this.bandT > 1.1) this.bandT = -1; }
+    x.globalAlpha = 1;
   };
 
-  // the colour of the body at a height (for blobs that leave it)
-  Jelly.prototype.colAt = function (y) {
-    const h = this.bodyH || 98;
-    return rgb(this.bodyCol(clamp((110 - y) / h, 0, 1)));
-  };
-  // A colour along one of the palettes' runs (stops at 0, .36, .7, 1).
-  const POS = [0, 0.36, 0.7, 1];
-  function runAt(list, v) {
-    for (let i = 1; i < list.length; i++) if (v <= POS[i]) return mix(list[i - 1], list[i], (v - POS[i - 1]) / (POS[i] - POS[i - 1]));
-    return hex(list[list.length - 1]);
+  // ---- pictures for small places, and for the share card --------------------------------------
+  function icon(state, size, tier) {
+    const box = document.createElement("span");
+    box.className = "ru-flame ru-flame-ico";
+    box.dataset.state = state;
+    box.style.width = Math.round(size * 0.84) + "px";
+    box.style.height = Math.round(size) + "px";
+    box.setAttribute("aria-hidden", "true");
+    const img = document.createElement("img");
+    img.alt = ""; img.decoding = "async"; img.width = Math.round(size * 0.84); img.height = Math.round(size);
+    img.src = stillSrc(state, tier || 0);
+    box.appendChild(img);
+    return { el: box, set: () => {}, tap: () => {}, destroy: () => {} };
   }
-  // The body's colour at height v: the mood, then fronts of gold (up), ice (up, with a frost
-  // line where it meets the flame) and ash (down).
-  Jelly.prototype.bodyCol = function (v) {
-    const p = this.p, fr = this.front;
-    let c = mix(runAt(PAL.fire.body, v), runAt(PAL.doze.body, v), p.doze);
-    c = mix(c, runAt(PAL.risk.body, v), p.risk);
-    if (fr.gold > 0.001) c = mix(c, runAt(PAL.gold.body, v), ease((fr.gold * 1.3 - v) / 0.16));
-    if (fr.ice > 0.001) {
-      const line = fr.ice * 1.22 - 0.06;
-      c = mix(c, runAt(PAL.ice.body, v), ease((line - v) / 0.07 + 0.5));
-      if (fr.ice < 0.995) c = mix(c, "#F4FBFF", Math.max(0, 1 - Math.abs(v - line) / 0.05) * 0.85);
+  async function paint(ctx, cx, baseY, h, state, tier) {
+    tier = tier || 0;
+    state = state || "lit";
+    const tr = TIER[tier], lit = state === "lit", m = MOOD[state];
+    const unit = h / UNIT;
+    if (GL.ready()) {
+      const px = Math.min(unit, 620), gw = Math.round(VW * px), gh = Math.round(VH * px), blob = new Float32Array(24);
+      GL.draw({ t: 12.4, h: m.h * (lit ? tr.h : 1), w: m.w * (lit ? tr.w : 1), tg: m.tg * (lit ? tr.tg : 1), fl: m.fl, sp: [0.01, 0.03, 0.05, 0.09], heat: m.heat, cool: m.cool, ember: m.ember, aura: lit ? tr.aura : 0, ice: m.ice, ash: m.ash, gold: lit ? tr.gold : 0, glint: -9, seed: 3.7, blob: blob }, gw, gh);
+      const k = unit / px;
+      ctx.drawImage(GL.canvas, 0, GL.canvas.height - gh, gw, gh, cx + VX * unit, baseY - (VY + VH) * unit, gw * k, gh * k);
+      return true;
     }
-    if (fr.ash > 0.001) c = mix(c, runAt(PAL.ash.body, v), ease((fr.ash * 1.25 - (1 - v)) / 0.12 + 0.3));
-    return c;
-  };
-
-  Jelly.prototype.palette = function () {
-    const p = this.p, fr = this.front, body = [], core = [];
-    for (let i = 0; i < 8; i++) body.push(this.bodyCol(i / 7));
-    for (let i = 0; i < 3; i++) {
-      let c = mix(PAL.fire.core[i], PAL.doze.core[i], p.doze);
-      c = mix(c, PAL.risk.core[i], p.risk);
-      c = mix(c, PAL.gold.core[i], fr.gold);
-      c = mix(c, PAL.ice.core[i], ease((fr.ice * 1.35 - i * 0.16) / 0.5));
-      c = mix(c, PAL.ash.core[i], ease((fr.ash * 1.35 - (2 - i) * 0.16) / 0.5));
-      core.push(c);
-    }
-    let line = mix(PAL.fire.line, PAL.doze.line, p.doze);
-    line = mix(line, PAL.gold.line, fr.gold * 0.6);
-    line = mix(line, PAL.ice.line, fr.ice);
-    line = mix(line, PAL.ash.line, fr.ash);
-    let glow = mix(PAL.fire.glow, PAL.risk.glow, p.risk);
-    glow = mix(glow, PAL.gold.glow, fr.gold);
-    glow = mix(glow, PAL.ice.glow, fr.ice);
-    return { body: body, core: core, line: line, glow: glow };
-  };
-
-  // set an attribute only when it changes (most of the scene is still most of the time)
-  function at(e, k, v) { if (e.getAttribute(k) !== v) e.setAttribute(k, v); }
-
-  Jelly.prototype.draw = function (dt) {
-    const pal = this.palette(), nodes = this.nodes, sc = this.sc.x, sy = this.sy.x, sx = this.sx.x, fr = this.front, p = this.p;
-    this.cols = pal.body;
-    this.stops.forEach((s, i) => at(s, "stop-color", rgb(pal.body[i])));
-    this.bodyH = 98 * sc * sy;
-    at(this.grad, "y2", String(f1(108 - this.bodyH)));
-    this.cstops.forEach((s, i) => at(s, "stop-color", rgb(pal.core[i])));
-    at(this.lineFlood, "flood-color", rgb(pal.line));
-    const sh = this.shake;
-    const d = pathOf(nodes.map((n) => [n.x + (sh ? rnd(-sh, sh) : 0), n.y]));
-    this.body.setAttribute("d", d);
-    this.clipPath.setAttribute("d", d);
-    // side tongues, merged into the body by the goo
-    const W = 54 * sc * sx, H = 96 * sc * sy, t = this.t, fl = p.flick * this.ts();
-    const tongueOn = 1 - fr.ash;
-    [[-1, 0.36, 0.42, 0.5, 2.1], [1, 0.34, 0.38, 0.45, 4.2]].forEach(([side, off, w, hgt, ph], j) => {
-      const cx = 50 + side * W * off, lean = (side * (12 + 2.6 * Math.sin(t * 2.3 + ph) * fl) + this.tl[j].x) * sc;
-      const tp = teardrop(cx, 108 - H * 0.1, W * w * tongueOn, H * hgt * tongueOn * (1 + 0.08 * Math.sin(t * 3.1 + ph) * fl), 16, (v) => [lean * v, 0]);
-      this.tongues[j].setAttribute("d", pathOf(tp));
+    return new Promise((res) => {
+      const img = new Image();
+      img.onload = () => { const hh = h * 1.0, w = hh * 0.84; ctx.drawImage(img, cx - w / 2, baseY - hh, w, hh); res(true); };
+      img.onerror = () => res(false);
+      img.src = stillSrc(state, tier);
     });
-    // the core: a smaller flame that lags the body; it swells in a celebration
-    const cb = this.coreBoost.x * (1 - 0.35 * fr.ash);
-    const ch = H * 0.52 * cb * (1 - p.doze * 0.12);
-    const ct = teardrop(50 + this.lag.x * 0.45, 106, W * 0.5 * cb, ch, 18, (v, side) => {
-      const a = Math.sin(v * 5 + t * 3.6 + side + 1.7) * 1.4 * v * fl;
-      return [this.lag.x * 0.4 * v * v + side * Math.max(0, a) * 0.6, 0];
-    });
-    this.core.setAttribute("d", pathOf(ct));
-    at(this.cgrad, "y2", String(f1(106 - ch)));
-    // blobs
-    this.blobs.forEach((b) => {
-      if (!b.on) { at(b.e, "rx", "0"); at(b.e, "ry", "0"); return; }
-      const u = clamp(b.age / b.life, 0, 1);
-      let r = b.r0, rx, ry, ang = 0;
-      if (b.kind === "rise") {
-        r = b.r0 * Math.pow(1 - u, b.burst ? 0.3 : 0.9);
-        const s = clamp(Math.hypot(b.vx, b.vy) / 160, 0, 0.45);
-        rx = r * (1 - s * 0.35); ry = r * (1 + s); ang = (Math.atan2(b.vy, b.vx) * 180) / Math.PI + 90;
-      } else if (b.kind === "drop") {
-        const s = clamp(Math.hypot(b.vx, b.vy) / 160, 0, 0.6);
-        rx = r * (1 - s * 0.3); ry = r * (1 + s * 0.8); ang = (Math.atan2(b.vy, b.vx) * 180) / Math.PI + 90;
-      } else { r = b.r0 * (1 - u); rx = r * 1.7; ry = r * 0.55; }
-      b.e.setAttribute("cx", f1(b.x)); b.e.setAttribute("cy", f1(b.y)); b.e.setAttribute("rx", f1(Math.max(0, rx))); b.e.setAttribute("ry", f1(Math.max(0, ry)));
-      b.e.setAttribute("transform", "rotate(" + f1(ang) + " " + f1(b.x) + " " + f1(b.y) + ")");
-      b.e.setAttribute("fill", this.colAt(b.y));
-    });
-    this.cblobs.forEach((c) => {
-      if (!c.on) { at(c.e, "rx", "0"); at(c.e, "ry", "0"); return; }
-      const r = c.r0 * Math.pow(1 - c.age / c.life, 0.9);
-      c.e.setAttribute("cx", f1(c.x)); c.e.setAttribute("cy", f1(c.y)); c.e.setAttribute("rx", f1(r)); c.e.setAttribute("ry", f1(r * 1.25));
-      at(c.e, "fill", rgb(pal.core[2]));
-    });
-    this.bubbles.forEach((b) => {
-      if (!b.on) { at(b.e, "r", "0"); return; }
-      b.e.setAttribute("cx", f1(b.x + Math.sin(b.age * 5 + b.ph) * 1.4)); b.e.setAttribute("cy", f1(b.y));
-      b.e.setAttribute("r", f1(b.r * (1 + (b.pop || 0) * 0.6)));
-      b.e.setAttribute("opacity", f1((b.pop ? 1 - b.pop : Math.min(1, b.age * 3)) * 0.55));
-    });
-    // the gloss sits on the upper left of the body and rides its wobble
-    const gi = Math.round(this.N * 0.84), gn = nodes[gi % this.N], gm = nodes[(gi + 1) % this.N];
-    const gx = (gn.x + gm.x) / 2 + 6.5 * sc, gy = (gn.y + gm.y) / 2 + 4 * sc;
-    const go = String(f1(clamp(0.82 + fr.ice * 0.14 - fr.ash * 0.5 - p.doze * 0.18, 0, 1)));
-    this.gloss.setAttribute("cx", f1(gx)); this.gloss.setAttribute("cy", f1(gy));
-    this.gloss.setAttribute("rx", f1(4.3 * sc)); this.gloss.setAttribute("ry", f1((8.8 + fr.ice * 2.5) * sc * sy));
-    this.gloss.setAttribute("transform", "rotate(" + f1(-24 + this.lean.x * 1.5) + " " + f1(gx) + " " + f1(gy) + ")");
-    at(this.gloss, "opacity", go);
-    this.dot.setAttribute("cx", f1(gx + 4.2 * sc)); this.dot.setAttribute("cy", f1(gy - 12.5 * sc * sy)); this.dot.setAttribute("r", f1(2 * sc)); at(this.dot, "opacity", go);
-    // light on the ground, and the shadow under it
-    const heat = (1 - fr.ash) * (1 - p.doze * 0.45) * (1 - fr.ice * 0.4);
-    at(this.glowStop, "stop-color", rgb(pal.glow)); at(this.glowEdge, "stop-color", rgb(pal.glow));
-    this.glowStop.setAttribute("stop-opacity", String(f1(clamp(0.34 * heat * (1 + noise(t * 3) * 0.12 * fl), 0, 0.5) * 100) / 100));
-    this.glow.setAttribute("rx", f1(54 * sc)); this.glow.setAttribute("ry", f1(58 * sc)); this.glow.setAttribute("cy", f1(108 - 40 * sc));
-    this.shadow.setAttribute("rx", f1(25 * sc * sx));
-    // ice: a sheen, a light that sweeps across now and then, frost flakes; cracks when it breaks
-    at(this.sheen, "opacity", String(f1(0.32 * ease(fr.ice))));
-    if (this.bandT >= 0) {
-      const bx = -30 + this.bandT * 150;
-      this.band.setAttribute("x", f1(bx)); this.band.setAttribute("transform", "rotate(24 " + f1(bx) + " 60)");
-      this.band.setAttribute("opacity", f1(0.55 * Math.sin(Math.PI * clamp(this.bandT / 1.1, 0, 1))));
-    } else at(this.band, "opacity", "0");
-    if (this.state === "frozen" && !this.scene && this.bandT < 0 && Math.random() < dt / 3.2) this.bandT = 0;
-    this.flakes.forEach((fk, j) => {
-      const s = ease((fr.ice - 0.55 - j * 0.06) / 0.25);
-      if (s <= 0.01) { at(fk, "opacity", "0"); return; }
-      const n = nodes[Math.floor(((j + 0.5) / this.flakes.length) * this.N)];
-      fk.setAttribute("d", flake(lerp(n.x, 50, 0.3), lerp(n.y, 76, 0.22), (2.6 + (j % 3) * 0.6) * sc * s));
-      fk.setAttribute("opacity", f1(s * 0.95));
-    });
-    const sc0 = this.scene;
-    const lines = [[[50, 58], [44, 70], [49, 80], [41, 92]], [[54, 64], [61, 74], [57, 86]], [[47, 40], [52, 50], [48, 58]]];
-    this.cracks.forEach((c, j) => {
-      if (!sc0 || sc0.kind !== "thaw") { at(c, "opacity", "0"); return; }
-      at(c, "d", "M" + lines[j].map((q) => q.join(" ")).join("L"));
-      const u = clamp((sc0.t - j * 0.07) / 0.28, 0, 1);
-      c.setAttribute("stroke-dashoffset", f1(60 * (1 - u)));
-      c.setAttribute("opacity", f1(sc0.t < 0.45 ? 1 : clamp(1 - (sc0.t - 0.45) / 0.3, 0, 1)));
-    });
-    this.shards.forEach((s) => {
-      if (!s.on) { at(s.e, "opacity", "0"); return; }
-      s.e.setAttribute("transform", "translate(" + f1(s.x) + " " + f1(s.y) + ") rotate(" + f1(s.r) + ")");
-      s.e.setAttribute("opacity", f1(clamp((1 - s.age / s.life) * 1.4, 0, 1)));
-    });
-    this.sparks.forEach((s) => {
-      if (!s.on) { at(s.e, "opacity", "0"); return; }
-      const u = s.age / s.life, kk = Math.sin(Math.PI * u);
-      s.e.setAttribute("d", star(s.x, s.y - u * 4, s.r * kk)); s.e.setAttribute("opacity", f1(kk));
-    });
-    this.confetti.forEach((c) => {
-      if (!c.on) { at(c.e, "r", "0"); return; }
-      c.e.setAttribute("cx", f1(c.x)); c.e.setAttribute("cy", f1(c.y)); c.e.setAttribute("r", f1(c.r * clamp((c.life - c.age) * 3, 0, 1)));
-    });
-    this.smoke.forEach((s) => {
-      if (!s.on) { at(s.e, "r", "0"); return; }
-      const u = s.age / s.life;
-      s.e.setAttribute("cx", f1(s.x)); s.e.setAttribute("cy", f1(s.y)); s.e.setAttribute("r", f1(s.r));
-      s.e.setAttribute("opacity", f1(0.55 * Math.sin(Math.PI * Math.min(1, u * 1.4)) * (1 - u)));
-    });
-    // a ring on the ground for a milestone
-    if (this.ringAt !== undefined && sc0 && sc0.kind === "milestone") {
-      const u = clamp((sc0.t - this.ringAt) / 0.8, 0, 1);
-      this.ring.setAttribute("rx", f1(20 + u * 62)); this.ring.setAttribute("ry", f1(4 + u * 12));
-      this.ring.setAttribute("opacity", f1((1 - u) * 0.9)); this.ring.setAttribute("stroke-width", f1(3 * (1 - u) + 0.4));
-    } else at(this.ring, "opacity", "0");
-    const pu = this.pulse.x;
-    at(this.wob, "transform", Math.abs(pu - 1) < 0.002 ? "" : "translate(50 110) scale(" + f1(pu * 100) / 100 + " " + f1((2 - pu) * 100) / 100 + ") translate(-50 -110)");
-  };
-
-  // ---- a still flame: small places and the share card --------------------------------------
-  // The same shapes at rest, with a little character in the tongues; the outline comes from a
-  // fatter plum copy underneath, so it needs no filter and stays crisp at 20 pixels.
-  const STILL = {};
-  function stillShapes(state) {
-    if (STILL[state]) return STILL[state];
-    const sc = state === "broken" ? 0.56 : state === "dozing" || state === "risk" ? 0.88 : 1, W = 54 * sc, H = 96 * sc;
-    const lean = state === "dozing" ? 4 : 0;
-    const body = teardrop(50, 108, W, H, 30, (v, side) => [lean * v * v + side * Math.max(0, Math.sin(v * 6.2 + side * 0.9 + 1.2) * 2) * v * 0.6, 0]);
-    const tongues = state === "broken" ? [] : [[-1, 0.36, 0.42, 0.5], [1, 0.34, 0.38, 0.45]].map(([side, off, w, hh]) => teardrop(50 + side * W * off, 108 - H * 0.1, W * w, H * hh, 16, (v) => [side * 12 * sc * v, 0]));
-    const core = teardrop(50 + lean * 0.3, 106, W * 0.5, H * 0.52 * (state === "dozing" ? 0.85 : 1), 18, (v) => [lean * 0.4 * v * v, 0]);
-    const pal = state === "frozen" ? PAL.ice : state === "broken" ? PAL.ash : state === "dozing" ? PAL.doze : state === "risk" ? PAL.risk : PAL.fire;
-    return (STILL[state] = { body: pathOf(body), tongues: tongues.map(pathOf), core: pathOf(core), pal: pal, sc: sc, top: 108 - H, lean: lean });
-  }
-  function icon(state, size) {
-    state = MOOD[state] ? state : "lit";
-    const k = ++uid, sh = stillShapes(state), pal = sh.pal, px = size || 24;
-    const wrap = document.createElement("span");
-    wrap.className = "ru-flame ru-flame-ico";
-    wrap.dataset.state = state;
-    wrap.style.width = Math.round(px * 0.84) + "px";
-    wrap.style.height = px + "px";
-    wrap.setAttribute("aria-hidden", "true");
-    const svg = el("svg", { viewBox: "0 0 100 120", overflow: "visible" });
-    wrap.appendChild(svg);
-    const defs = el("defs", null, svg);
-    const g = el("linearGradient", { id: "ib" + k, gradientUnits: "userSpaceOnUse", x1: "0", y1: "110", x2: "0", y2: String(f1(sh.top)) }, defs);
-    pal.body.forEach((c, i) => el("stop", { offset: String([0, 0.36, 0.7, 1][i]), "stop-color": c }, g));
-    const cg = el("linearGradient", { id: "ic" + k, gradientUnits: "userSpaceOnUse", x1: "0", y1: "108", x2: "0", y2: String(f1(108 - 50 * sh.sc)) }, defs);
-    pal.core.forEach((c, i) => el("stop", { offset: String([0, 0.6, 1][i]), "stop-color": c }, cg));
-    const all = sh.tongues.concat([sh.body]);
-    const b = el("g", { class: "fl-b" }, svg);
-    const line = px < 40 ? 12 : 8;
-    all.forEach((d) => el("path", { d: d, fill: pal.line, stroke: pal.line, "stroke-width": String(line), "stroke-linejoin": "round" }, b));
-    all.forEach((d) => el("path", { d: d, fill: "url(#ib" + k + ")" }, b));
-    el("path", { d: sh.core, fill: "url(#ic" + k + ")" }, b);
-    if (px >= 30) {
-      const gx = 39 + sh.lean * 0.3, gy = 108 - 52 * sh.sc;
-      el("ellipse", { cx: f1(gx), cy: f1(gy), rx: f1(4.3 * sh.sc), ry: f1(8.8 * sh.sc), fill: "#FFFFFF", opacity: state === "broken" ? "0.35" : "0.82", transform: "rotate(-24 " + f1(gx) + " " + f1(gy) + ")" }, b);
-    }
-    if (state === "frozen" && px >= 30) el("path", { d: flake(60, 74, 5), fill: "none", stroke: "#FFFFFF", "stroke-width": "2", "stroke-linecap": "round" }, b);
-    return { el: wrap };
-  }
-  // Paints a still flame on a canvas: centred on cx, standing on baseY, h tall.
-  function paint(ctx, cx, baseY, h, state) {
-    const sh = stillShapes(MOOD[state] ? state : "lit"), pal = sh.pal, s = h / 98;
-    ctx.save();
-    ctx.translate(cx - 50 * s, baseY - 108 * s);
-    ctx.scale(s, s);
-    const all = sh.tongues.concat([sh.body]).map((d) => new Path2D(d));
-    ctx.lineJoin = "round"; ctx.lineWidth = 9; ctx.strokeStyle = pal.line; ctx.fillStyle = pal.line;
-    all.forEach((q) => { ctx.fill(q); ctx.stroke(q); });
-    const g = ctx.createLinearGradient(0, 110, 0, sh.top);
-    pal.body.forEach((c, i) => g.addColorStop([0, 0.36, 0.7, 1][i], c));
-    ctx.fillStyle = g; all.forEach((q) => ctx.fill(q));
-    const cg = ctx.createLinearGradient(0, 108, 0, 108 - 50 * sh.sc);
-    pal.core.forEach((c, i) => cg.addColorStop([0, 0.6, 1][i], c));
-    ctx.fillStyle = cg; ctx.fill(new Path2D(sh.core));
-    ctx.translate(39, 108 - 52 * sh.sc); ctx.rotate((-24 * Math.PI) / 180);
-    ctx.fillStyle = "rgba(255,255,255,0.82)"; ctx.beginPath(); ctx.ellipse(0, 0, 4.3 * sh.sc, 8.8 * sh.sc, 0, 0, TAU); ctx.fill();
-    ctx.restore();
   }
 
   T.Flame = {
-    create: (opts) => new Jelly(opts),
+    create: (o) => new Flame(o),
     icon: icon,
     paint: paint,
-    MOODS: Object.keys(MOOD)
+    tierOf: tierOf,
+    available: () => GL.ready(),
+    // When the number should roll and the week should fill, per moment (ms from the start).
+    BEATS: { extend: [600, 1050], first: [600, 1050], milestone: [1950, 2450], thaw: [1700, 2300], relight: [2350, 2750], freeze: [3400, 3400] }
   };
-})(typeof globalThis !== "undefined" ? globalThis : this);
+})(typeof window !== "undefined" ? window : globalThis);
 
 /* Triviw — the rest of the game (his final decisions, 8 Nov 2026). Load after ui.js.
  *
@@ -3621,7 +3924,7 @@
   const names = (list) => list.length < 2 ? list.join("") : list.slice(0, -1).join(", ") + " and " + list[list.length - 1];
   const newSeed = () => 1 + Math.floor(Math.random() * 2147483646);
   function shuffle(list, rand) { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-  const tickRow = (list) => list.map((x) => (x ? "✓" : "✗")).join("");
+  const tickRow = (list) => list.map((x) => (x ? "\u{1F7E9}" : "\u{1F7E5}")).join("");
   function squares(list) {
     return h("div", { class: "ru-sq-row", role: "img", "aria-label": list.filter(Boolean).length + " right, " + list.filter((x) => !x).length + " wrong" },
       list.map((ok) => h("i", { "data-ok": String(ok) })));
@@ -3643,6 +3946,7 @@
     this.note("share", null, kind || this.mode);
     const all = text + (link ? "\n" + link : ""), old = btn ? btn.textContent : "";
     const show = (words) => { if (!btn) return; btn.textContent = words; setTimeout(() => { btn.textContent = old; }, 2000); };
+    if (root.TriviwNative && root.TriviwNative.on) { try { await root.TriviwNative.share(text, link); return; } catch (e) { if (e && /cancel/i.test(e.message || "")) return; } }
     try {
       if (navigator.share && root.matchMedia && root.matchMedia("(pointer: coarse)").matches) { await navigator.share({ text: all }); return; }
     } catch (e) { if (e && e.name === "AbortError") return; }
@@ -3676,6 +3980,7 @@
   App.prototype.xScreen = function (state, kids, again) {
     if (this.el.dataset.paged !== undefined) this.from = this.el.dataset.state;
     this.pageNow = { state: state, tab: null };
+    if (this.armBack) this.armBack();
     if (again) this.clearLayers(); else this.leave();
     this.el.dataset.state = state;
     if (this.el.dataset.paged !== undefined) { delete this.el.dataset.paged; if (this.el.dataset.scroll === "page") root.scrollTo(0, 0); }
@@ -3785,7 +4090,9 @@
     const r = this.rushRun;
     if (!r || r.ended || this.mode !== "rush") { clearInterval(this.xTimer); this.xTimer = 0; return; }
     this.rushDraw();
-    if (this.rushLeft() <= 0 && !r.over) {
+    const left = this.rushLeft();
+    if (left > 0 && left <= 5 && Math.ceil(left) !== r.lastTick) { r.lastTick = Math.ceil(left); this.sfx("hurry"); }
+    if (left <= 0 && !r.over) {
       r.over = true;
       if (this.phase === "idle" && this.el.dataset.state === "ready") this.rushEnd();
     }
@@ -3826,6 +4133,7 @@
     this.dismissFact();
     const newBest = r.right > r.best0;
     if (newBest) this.st.set("rush:best:" + r.lvl + ":" + r.scope, r.right);
+    if (newBest || (r.given !== null && r.right > r.given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
     this.note("end", "rush", r.scope, r.right);
     if (this.gameDone) this.gameDone("rush");
     const words = beatLine(r.right, r.given) || (newBest && r.best0 ? "New best (was " + r.best0 + ")." : "Your best: " + Math.max(r.best0, r.right) + ".");
@@ -3892,10 +4200,11 @@
       const box = this.xScreen("tot", [
         this.xHead(deck0 ? deck0.name : deck.name, lvl, h("div", { class: "ru-streak" }, h("b", { text: String(streak) }), " in a row")),
         given !== null && !streak ? h("div", { class: "ru-x-banner", text: "Your friend got " + given + " in a row" }) : null,
-        h("div", { class: "ru-x-q" }, deck0 ? null : h("span", { class: "ru-chip", text: deck.name }), h("h1", { text: (deck.top || "Higher") + "?" })),
+        h("div", { class: "ru-x-q" }, deck0 ? null : h("span", { class: "ru-chip", text: deck.name }), h("h1", { text: T._.SAY[deck.id] ? T._.SAY[deck.id].q : (deck.top || "Higher") + "?" })),
         h("div", { class: "ru-x-pair" }, A, h("span", { class: "ru-x-or", text: "or" }), B)
       ], drawn);
       box.dataset.r = this.regionOf(deck);
+      if (!this.xKeys) { this.xKeys = (e) => { if (this.el.dataset.state !== "tot" || e.metaKey || e.ctrlKey || e.altKey) return; const first = e.key === "1" || e.key === "ArrowLeft" || e.key === "ArrowUp", second = e.key === "2" || e.key === "ArrowRight" || e.key === "ArrowDown"; if (!first && !second) return; const picks = this.el.querySelectorAll(".ru-x-pick"); if (picks.length === 2 && !picks[0].disabled) { e.preventDefault(); picks[first ? 0 : 1].click(); } }; document.addEventListener("keydown", this.xKeys); }
       this.xDeck = deck;
       drawn = true;
       this.xRun = run;
@@ -3906,13 +4215,14 @@
       busy = true;
       if (!firstDone) { firstDone = true; this.note("play", "tot", scope); }
       const ok = c.value > other.value;
-      [A, B].forEach((x) => { const v = x.querySelector(".val"); v.textContent = v.dataset.v; x.disabled = true; });
+      [A, B].forEach((x) => { const v = x.querySelector(".val"); v.textContent = v.dataset.v; x.disabled = true; x.classList.add("shown"); });
       (ok ? el : el === A ? B : A).classList.add("win");
       if (!ok) el.classList.add("lose");
+      if (ok) this.sfx("right"); else this.sfx("wrong");
       marks.push(ok);
       if (!ok) lastMiss = { deck: this.xDeck, picked: c, higher: other };
       this.countTile(ok, marks.length === 1);
-      if (ok) this.tick(); else buzz(30);
+      buzz(ok ? 18 : [30, 40, 30]);
       this.say(ok ? "Right." : "Wrong. " + other.label + " is higher.");
       this.xWait = setTimeout(() => { busy = false; if (this.xRun !== run) return; if (ok) { streak++; show(); } else end(); }, ok ? 650 : 1700);
     };
@@ -3922,6 +4232,7 @@
       const newBest = streak > best0;
       if (newBest) this.st.set("tot:best:" + lvl + ":" + scope, streak);
       this.note("end", "tot", scope, streak);
+      if (newBest || (given !== null && streak > given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
       if (this.gameDone) this.gameDone("tot");
       const words = beatLine(streak, given) || (newBest && best0 ? "New best (was " + best0 + ")." : "Your best: " + Math.max(best0, streak) + ".");
       const where = deck0 ? deck0.name : "Mix";
@@ -3983,7 +4294,7 @@
         s.last = dayOf(today - 1);
         s.notice = { kind: "frozen", days: missed, n: s.n, left: s.freezes };
       } else {
-        s.notice = { kind: "lost", n: s.n, best: Math.max(s.best || 0, s.n) };
+        if (s.n >= 2) s.notice = { kind: "lost", n: s.n, best: Math.max(s.best || 0, s.n) };
         // A short miss can be won back today; a long one can't.
         if (missed <= 2 && s.n >= 3) s.repair = { n: s.n, from: s.last, day: localDay(), games: 0 };
         s.n = 0;
@@ -4015,7 +4326,12 @@
       } else this.st.set("streak", s);
     }
     if (!m) {
-      if (s.last && dayNo(s.last) >= dayNo(today)) { this.syncStreak(s); return null; } // already counted today (or the clock went back)
+      if (s.last && dayNo(s.last) >= dayNo(today)) {
+        // Already counted today (or the clock went back): nothing to celebrate, unless a win-back is under way.
+        this.syncStreak(s);
+        if (s.repair && s.repair.games > 0) { clearTimeout(this.momentWait); this.momentWait = setTimeout(() => this.repairMoment(s.repair.games, s.repair.n), this.reduce ? 200 : 700); }
+        return null;
+      }
       const from = s.n, yesterday = dayOf(dayNo(today) - 1), prevBest = s.best || 0;
       const kind = from === 0 ? (prevBest > 0 ? "restart" : "first") : (s.frozen || []).indexOf(yesterday) >= 0 ? "thawed" : "extend";
       s.n += 1;
@@ -4030,6 +4346,7 @@
     if (this.cloud && this.st.get("reminder", false)) this.cloud.rpc("reminder_played", { dev: this.dev(), day: today });
     this.note("streak", null, m.milestone ? "milestone" : m.kind === "repaired" ? "repaired" : null, m.to);
     this.syncStreak(s);
+    if (this.nativeRemind) this.nativeRemind();
     clearTimeout(this.momentWait);
     this.momentWait = setTimeout(() => this.streakMoment(m), this.reduce ? 200 : 700);
     return m;
@@ -4077,9 +4394,10 @@
   App.prototype.streakMoment = function (m) {
     if (!m || this.el.querySelector(".ru-moment")) return;
     const big = m.milestone;
+    const tier = T.Flame.tierOf(m.to), was = T.Flame.tierOf(Math.max(0, m.to - 1));
     // It starts as yesterday left it: asleep, frozen by a freeze, a grey ember, or (won back) lit.
     const start = m.kind === "restart" ? "broken" : m.kind === "thawed" ? "frozen" : m.kind === "repaired" ? "lit" : "dozing";
-    const flame = T.Flame.create({ size: big ? 200 : 180, state: start, still: this.reduce });
+    const flame = T.Flame.create({ size: big ? 250 : 230, state: start, tier: was, still: this.reduce });
     const num = odometer(m.from, m.to);
     const close = () => {
       layer.classList.add("out");
@@ -4088,11 +4406,12 @@
     };
     const share = big || m.kind === "repaired" ? h("button", { class: "ru-btn", type: "button", "data-act": "share-streak", text: "Share", onclick: (e) => { e.stopPropagation(); this.shareStreak(m.to, e.currentTarget); } }) : null;
     const go = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "moment-continue", text: "Continue", onclick: (e) => { e.stopPropagation(); close(); } });
-    const layer = h("div", { class: "ru-moment" + (big ? " big" : "") + (m.kind === "repaired" ? " back" : ""), role: "dialog", "aria-modal": "true", "aria-label": m.to + " day streak", onclick: () => close() },
+    const headline = big ? m.to + " day streak!" : m.best ? "Longest streak yet" : "day streak";
+    const layer = h("div", { class: "ru-moment" + (big ? " big" : "") + (m.kind === "repaired" ? " back" : "") + (m.kind === "thawed" ? " thawed" : ""), role: "dialog", "aria-modal": "true", "aria-label": m.to + " day streak", onclick: () => close() },
       h("div", { class: "ru-moment-in" },
         h("div", { class: "fl", onclick: (e) => { e.stopPropagation(); flame.tap(); } }, flame.el),
         h("div", { class: "n" }, num),
-        h("p", { class: "w", text: big ? m.to + " day streak!" : "day streak" }),
+        h("p", { class: "w", text: headline }),
         h("p", { class: "sub", text: momentWords(m, m.to) }),
         this.weekRow(true),
         m.freeze ? h("p", { class: "fz" }, h("span", { class: "ice", "aria-hidden": "true" }), "You earned a streak freeze") : null,
@@ -4100,12 +4419,32 @@
     this.el.append(layer);
     this.say((big ? "Milestone! " : "") + m.to + " day streak. " + momentWords(m, m.to) + (m.freeze ? " You earned a streak freeze." : ""));
     const roll = (at) => setTimeout(() => num.classList.add("go"), at), fill = (at) => setTimeout(() => { const w = layer.querySelector(".ru-week"); if (w) w.classList.add("go"); }, at);
+    const beats = T.Flame.BEATS;
     if (this.reduce) { num.classList.add("go"); fill(0); }
-    else if (m.kind === "thawed") { flame.thaw().then(() => flame.extend()); roll(1900); fill(2300); }
-    else if (m.kind === "restart") { flame.relight(); roll(950); fill(1400); }
-    else if (big || m.kind === "repaired") { flame.milestone(); roll(560); fill(1000); }
-    else { flame.extend(); roll(380); fill(800); }
+    else if (m.kind === "thawed") { flame.thaw(); setTimeout(() => this.sfx("shatter"), 1500); roll(beats.thaw[0]); fill(beats.thaw[1]); }
+    else if (m.kind === "restart") { flame.relight(); setTimeout(() => this.sfx("whoosh"), 2300); roll(beats.relight[0]); fill(beats.relight[1]); }
+    else if (big || m.kind === "repaired") { flame.milestone(tier); setTimeout(() => this.sfx("whoosh"), 700); setTimeout(() => this.sfx("roar"), 1850); roll(beats.milestone[0]); fill(beats.milestone[1]); }
+    else { flame.set("lit", tier); flame.extend(); setTimeout(() => this.sfx("whoosh"), 500); roll(beats.extend[0]); fill(beats.extend[1]); }
+    if (m.freeze && !this.reduce) setTimeout(() => { flame.kiss(); this.tone(1760, 180, 0.04, "sine"); this.tone(2640, 260, 0.03, "sine", null, 0.09); }, big ? 4200 : 2300);
     if (!this.pointer) go.focus({ preventScroll: true });
+  };
+
+  // Games 1 and 2 of the three that bring a streak back: the ember glows brighter each time.
+  App.prototype.repairMoment = function (done, old) {
+    if (this.el.querySelector(".ru-moment")) return;
+    const flame = T.Flame.create({ size: 170, state: "broken", still: this.reduce });
+    const left = REPAIR_GAMES - done;
+    const close = () => { layer.classList.add("out"); setTimeout(() => { flame.destroy(); layer.remove(); }, this.reduce ? 0 : 240); };
+    const layer = h("div", { class: "ru-moment lost", role: "dialog", "aria-modal": "true", "aria-label": done + " of " + REPAIR_GAMES + " games", onclick: () => close() },
+      h("div", { class: "ru-moment-in" },
+        h("div", { class: "fl small", onclick: (e) => { e.stopPropagation(); flame.tap(); } }, flame.el),
+        h("p", { class: "w", text: done + " of " + REPAIR_GAMES }),
+        h("p", { class: "sub", text: plural(left, "more game brings", "more games bring") + " back your " + old + "-day streak." }),
+        h("div", { class: "ru-repair big", "aria-hidden": "true" }, Array.from({ length: REPAIR_GAMES }, (_, i) => h("i", { "data-on": String(i < done) }))),
+        h("div", { class: "b" }, h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "moment-continue", text: "Keep going", onclick: (e) => { e.stopPropagation(); close(); } }))));
+    this.el.append(layer);
+    this.say(done + " of " + REPAIR_GAMES + ". " + plural(left, "more game brings", "more games bring") + " back your streak.");
+    setTimeout(() => flame.tap(), 300);
   };
 
   // A share card: the fire, the number, the name.
@@ -4113,20 +4452,23 @@
     const text = n + " day streak on " + this.o.title + ".";
     const link = this.shareLink();
     try {
-      if (navigator.share && navigator.canShare) {
+      const inApp = root.TriviwNative && root.TriviwNative.on;
+      if (inApp || (navigator.share && navigator.canShare)) {
         if (document.fonts && document.fonts.load) await document.fonts.load("800 120px Rubik");
-        const c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+        const c = document.createElement("canvas"); c.width = 1080; c.height = 1920;
         const x = c.getContext("2d");
-        const g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, "#FFF6EC"); g.addColorStop(1, "#FFD7B0");
-        x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
-        const glow = x.createRadialGradient(540, 560, 0, 540, 560, 420); glow.addColorStop(0, "rgba(255,138,61,0.35)"); glow.addColorStop(1, "rgba(255,138,61,0)");
-        x.fillStyle = glow; x.fillRect(0, 0, 1080, 1350);
-        x.fillStyle = "rgba(42,10,48,0.12)"; x.beginPath(); x.ellipse(540, 812, 190, 26, 0, 0, Math.PI * 2); x.fill();
-        T.Flame.paint(x, 540, 800, 560, "lit");
-        x.fillStyle = "#17122B"; x.textAlign = "center";
-        x.font = "800 190px Rubik, system-ui, sans-serif"; x.fillText(String(n), 540, 1040);
-        x.font = "800 64px Rubik, system-ui, sans-serif"; x.fillText("day streak", 540, 1125);
-        x.fillStyle = "#5C5677"; x.font = "700 40px Rubik, system-ui, sans-serif"; x.fillText(this.o.title, 540, 1280);
+        const g = x.createRadialGradient(540, 820, 60, 540, 900, 1250); g.addColorStop(0, "#7A2E1C"); g.addColorStop(0.5, "#3A1630"); g.addColorStop(1, "#170B24");
+        x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+        const box = (l, t, w, hh, r, fill) => { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + hh, r); x.arcTo(l + w, t + hh, l, t + hh, r); x.arcTo(l, t + hh, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); x.fillStyle = fill; x.fill(); };
+        const u = 112 / 96, mx = 330, my = 150;
+        box(mx, my, 96 * u, 96 * u, 22 * u, "#5A3FE0"); box(mx + 16 * u, my + 18 * u, 64 * u, 22 * u, 8 * u, "#FFFFFF"); box(mx + 37 * u, my + 45 * u, 22 * u, 34 * u, 8 * u, "#FFD23F");
+        x.fillStyle = "#FFFFFF"; x.textAlign = "left"; x.font = "800 96px Rubik, system-ui, sans-serif"; x.fillText(this.o.title, mx + 136, my + 92);
+        await T.Flame.paint(x, 540, 1130, 760, "lit", T.Flame.tierOf(n));
+        x.fillStyle = "#FFFFFF"; x.textAlign = "center";
+        x.font = "800 260px Rubik, system-ui, sans-serif"; x.fillText(String(n), 540, 1420);
+        x.font = "800 88px Rubik, system-ui, sans-serif"; x.fillText("day streak", 540, 1540);
+        x.fillStyle = "#FFD23F"; x.font = "800 60px Rubik, system-ui, sans-serif"; x.fillText("triviw.vercel.app", 540, 1740);
+        if (inApp) { await root.TriviwNative.share(text, link, c.toDataURL("image/png"), "streak.png"); return; }
         const blob = await new Promise((res) => c.toBlob(res, "image/png"));
         const file = blob && new File([blob], "streak.png", { type: "image/png" });
         if (file && navigator.canShare({ files: [file] })) { this.note("share", null, "streak"); await navigator.share({ files: [file], text: text + (link ? "\n" + link : "") }); return; }
@@ -4152,14 +4494,17 @@
     if (st === "lit") return "Done for today. Come back tomorrow to make it " + (s.n + 1) + ".";
     if (s.n === 0) return s.best > 0 ? "Your best is " + plural(s.best, "day", "days") + ". One game starts a new streak." : "Play one game a day to build a streak.";
     if (st === "frozen") return "A freeze kept your streak. Play today to keep it going.";
-    if (st === "risk") return "Play one game today to keep your " + s.n + "-day streak.";
+    if (st === "risk") {
+      const left = 24 - new Date().getHours();
+      return (left <= 2 ? (left === 1 ? "Less than an hour left" : "Less than 2 hours left") + " to keep your " : "Play one game today to keep your ") + s.n + "-day streak.";
+    }
     return "Play one game today to make it " + (s.n + 1) + ".";
   };
   App.prototype.streakPill = function () {
     const s = this.streak(), state = this.flameState();
     return h("button", { class: "ru-chip ru-toppill ru-streakpill", type: "button", "data-act": "streak", "data-state": state,
       "aria-label": s.n + "-day streak. " + this.streakLine(), onclick: () => this.streakPage(this.el.dataset.state) },
-      T.Flame.icon(state, 24).el, h("b", { text: String(s.n) }));
+      T.Flame.icon(state, 24, T.Flame.tierOf(s.n)).el, h("b", { text: String(s.n) }));
   };
 
   // On the home, only when the streak needs something today: one line that opens the streak page.
@@ -4170,11 +4515,13 @@
       T.Flame.icon(s.repair ? "broken" : st, 28).el, h("span", { class: "tx", text: this.streakLine() }), icon(PATH.next, 16, "currentColor", 2.6));
   };
 
-  // A computer's home: the streak beside today's puzzle.
+  // A computer's home: the streak, with the live fire, in the column on the right.
   App.prototype.streakPanel = function () {
     const s = this.streak(), st = this.flameState();
-    return h("button", { class: "ru-card ru-spanel", type: "button", "data-act": "streak-panel", "data-state": st, onclick: () => this.streakPage("home") },
-      h("span", { class: "top" }, T.Flame.icon(st, 62).el, h("span", { class: "n" }, h("b", { text: String(s.n) }), h("span", { text: "day streak" }))),
+    if (this.panelFlame) this.panelFlame.destroy();
+    const flame = this.panelFlame = T.Flame.create({ size: 118, state: st, tier: T.Flame.tierOf(s.n), still: this.reduce });
+    return h("button", { class: "ru-spanel", type: "button", "data-act": "streak-panel", "data-state": st, onclick: () => this.streakPage("home") },
+      h("span", { class: "top" }, h("span", { class: "fl" }, flame.el), h("span", { class: "n" }, h("b", { text: String(s.n) }), h("span", { text: "day streak" }))),
       h("span", { class: "line", text: this.streakLine() }),
       this.weekRow(false));
   };
@@ -4186,7 +4533,7 @@
     delete s.notice;
     this.st.set("streak", s);
     const frozen = n.kind === "frozen", repair = !frozen && s.repair;
-    const flame = T.Flame.create({ size: 170, state: "lit", still: this.reduce });
+    const flame = T.Flame.create({ size: 220, state: "lit", tier: T.Flame.tierOf(n.n), still: this.reduce });
     const close = (play) => {
       layer.classList.add("out");
       setTimeout(() => { flame.destroy(); layer.remove(); if (play) this.playNow(); else if (this.el.dataset.state === "home") this.home(); }, this.reduce ? 0 : 240);
@@ -4205,7 +4552,7 @@
           frozen ? null : h("button", { class: "ru-btn", type: "button", "data-act": "moment-later", text: "Not now", onclick: (e) => { e.stopPropagation(); close(false); } }))));
     this.el.append(layer);
     this.say(frozen ? "A streak freeze saved your streak." : "Your streak ended. " + sub);
-    setTimeout(() => (frozen ? flame.freeze() : flame.breakDown()), this.reduce ? 0 : 450);
+    setTimeout(() => { if (frozen) { flame.freeze(); this.sfx("freeze"); } else { flame.breakDown(); this.sfx("fizzle"); } }, this.reduce ? 0 : 500);
   };
   // "Play" from a streak screen: today's puzzle if it's waiting, else a quick game.
   App.prototype.playNow = function () {
@@ -4216,9 +4563,10 @@
 
   // The streak page: the fire, the week, freezes, the next milestone, the month, reminders.
   App.prototype.streakPage = function (from) {
+    this.streakFrom = from;
     const s = this.streak(), state = this.flameState(), back = from === "you" ? () => this.you() : () => this.home();
     if (this.streakFlame) { this.streakFlame.destroy(); this.streakFlame = null; }
-    const flame = T.Flame.create({ size: 150, state: state, still: this.reduce });
+    const flame = T.Flame.create({ size: 190, state: state, tier: T.Flame.tierOf(s.n), still: this.reduce });
     this.streakFlame = flame;
     const nextM = nextMilestone(s.n), prevM = MILESTONES.filter((x) => x <= s.n).pop() || 0;
     const toGo = nextM - s.n, pct = Math.round((100 * (s.n - prevM)) / Math.max(1, nextM - prevM));
@@ -4233,6 +4581,7 @@
         h("div", { class: "num" }, h("b", { text: String(s.n) }), h("span", { text: "day streak" })),
         h("p", { class: "line", text: this.streakLine() }),
         state !== "lit" ? h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "streak-play", text: s.repair ? "Bring it back" : "Play now", onclick: () => this.playNow() }) : null,
+        s.n > 0 && state === "lit" ? h("button", { class: "ru-btn", type: "button", "data-act": "streak-share", text: "Share my streak", onclick: (e) => this.shareStreak(s.n, e.currentTarget) }) : null,
         s.repair ? h("div", { class: "ru-repair", role: "img", "aria-label": s.repair.games + " of " + REPAIR_GAMES + " games" }, Array.from({ length: REPAIR_GAMES }, (_, i) => h("i", { "data-on": String(i < s.repair.games) }))) : null,
         this.weekRow(false)),
       h("div", { class: "ru-sstats" },
@@ -4290,7 +4639,19 @@
   const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const installed = () => (root.matchMedia && root.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
   function keyBytes(k) { const t = atob(k.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((k.length + 3) % 4)); return Uint8Array.from(t, (ch) => ch.charCodeAt(0)); }
+  const Native = root.TriviwNative;
+  App.prototype.nativeRemind = function () {
+    if (!Native || !Native.canRemind || !this.st.get("reminder", false)) return;
+    const s = this.streak();
+    Native.remindSet(this.playedToday(), s.n > 0 ? "Your " + s.n + "-day streak is waiting. One game keeps it." : "Today's puzzle is waiting.");
+  };
   App.prototype.reminderRow = function (redraw) {
+    if (Native && Native.canRemind) {
+      const on = !!this.st.get("reminder", false);
+      return h("button", { class: "ru-row ru-switch", type: "button", role: "switch", "aria-checked": String(on), "data-act": "reminder",
+        onclick: async (e) => { const b = e.currentTarget; b.disabled = true; if (on) { this.st.set("reminder", false); await Native.remindOff(); } else if (await Native.remindAsk()) { this.st.set("reminder", true); this.nativeRemind(); } else this.say("Notifications are off for Triviw. Turn them on in your phone's settings."); b.disabled = false; redraw(); } },
+        h("span", { class: "tx" }, h("b", { text: "Evening reminder" }), h("small", { text: "Around 8 pm, if you haven't played that day" })), h("span", { class: "knob", "aria-hidden": "true" }));
+    }
     if (!this.cloud || !this.cloud.vapid) return null;
     if (!canPush()) {
       if (!isIOS() || installed()) return null;
@@ -4331,7 +4692,7 @@
 
   App.prototype.friends = function () {
     const card = (act, cls, name, sub, how, fn) => h("button", { class: "ru-fcard " + cls, type: "button", "data-act": act, onclick: fn },
-      h("span", { class: "art", "aria-hidden": "true" }, icon(ICON[act], 30, "currentColor", 2.3)),
+      h("span", { class: "art", "aria-hidden": "true" }, root.TriviwArt.art(act, 96)),
       h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: sub }), h("em", { text: how })),
       h("span", { class: "go", "aria-hidden": "true" }, "Start", icon(PATH.next, 16, "currentColor", 2.8)));
     const mine = this.myDebates();
@@ -5101,6 +5462,20 @@
     const cfg = this.o.cloud || root.TRIVIW_CLOUD || null;
     this.cloud = cfg && cfg.url && cfg.key ? new Cloud(cfg, this.st) : null;
     this.via = root.URLSearchParams && root.location ? this.linkKind(new URLSearchParams(location.search)) : null;
+    // The day turns over with the game open: the fire, today's puzzle and the week turn over with it.
+    this.dayNow = localDay();
+    const turnover = () => {
+      const d = localDay();
+      if (d === this.dayNow) return;
+      this.dayNow = d;
+      const st = this.el.dataset.state;
+      if (st === "home") this.home();
+      else if (st === "streakpage") this.streakPage(this.streakFrom);
+    };
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) turnover(); });
+    root.addEventListener("focus", turnover);
+    setInterval(turnover, 30000);
+    if (root.TriviwNative && root.TriviwNative.on) { root.TriviwNative.ready(); this.nativeRemind(); }
     if (!this.cloud) return;
     const came = this.cloud.takeTokens();
     if (came === "in") { this.note("signin"); this.after = () => { this.you(); this.say("Signed in. Your progress is saved."); }; }
@@ -5146,7 +5521,8 @@
       err.textContent = r === "busy" ? "Too many emails just now. Try again in a minute." : r === "offline" ? OFFLINE : "Couldn't send the email. Check the address and try again.";
     } });
     const box = h("div", { class: "ru-signin" },
-      h("button", { class: "ru-btn ru-btn-primary ru-google", type: "button", "data-act": "google", text: "Continue with Google", onclick: () => this.cloud.google() }),
+      // Inside the Apple app, Google sign-in would need Sign in with Apple beside it (guideline 4.8), and Google blocks web views: the email link does the job there.
+      root.TriviwNative && root.TriviwNative.on ? null : h("button", { class: "ru-btn ru-btn-primary ru-google", type: "button", "data-act": "google", text: "Continue with Google", onclick: () => this.cloud.google() }),
       h("p", { class: "ru-or", text: "or" }),
       h("div", { class: "ru-addrow" }, email, send),
       err);

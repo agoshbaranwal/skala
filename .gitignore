@@ -10,3 +10,4 @@ tools/dev-cloud/mailbox.jsonl
 tools/dev-cloud/.counts-key
 .vercel
 .env*
+node_modules/

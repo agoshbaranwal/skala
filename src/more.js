@@ -36,7 +36,7 @@
   const names = (list) => list.length < 2 ? list.join("") : list.slice(0, -1).join(", ") + " and " + list[list.length - 1];
   const newSeed = () => 1 + Math.floor(Math.random() * 2147483646);
   function shuffle(list, rand) { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-  const tickRow = (list) => list.map((x) => (x ? "✓" : "✗")).join("");
+  const tickRow = (list) => list.map((x) => (x ? "\u{1F7E9}" : "\u{1F7E5}")).join("");
   function squares(list) {
     return h("div", { class: "ru-sq-row", role: "img", "aria-label": list.filter(Boolean).length + " right, " + list.filter((x) => !x).length + " wrong" },
       list.map((ok) => h("i", { "data-ok": String(ok) })));
@@ -58,6 +58,7 @@
     this.note("share", null, kind || this.mode);
     const all = text + (link ? "\n" + link : ""), old = btn ? btn.textContent : "";
     const show = (words) => { if (!btn) return; btn.textContent = words; setTimeout(() => { btn.textContent = old; }, 2000); };
+    if (root.TriviwNative && root.TriviwNative.on) { try { await root.TriviwNative.share(text, link); return; } catch (e) { if (e && /cancel/i.test(e.message || "")) return; } }
     try {
       if (navigator.share && root.matchMedia && root.matchMedia("(pointer: coarse)").matches) { await navigator.share({ text: all }); return; }
     } catch (e) { if (e && e.name === "AbortError") return; }
@@ -91,6 +92,7 @@
   App.prototype.xScreen = function (state, kids, again) {
     if (this.el.dataset.paged !== undefined) this.from = this.el.dataset.state;
     this.pageNow = { state: state, tab: null };
+    if (this.armBack) this.armBack();
     if (again) this.clearLayers(); else this.leave();
     this.el.dataset.state = state;
     if (this.el.dataset.paged !== undefined) { delete this.el.dataset.paged; if (this.el.dataset.scroll === "page") root.scrollTo(0, 0); }
@@ -200,7 +202,9 @@
     const r = this.rushRun;
     if (!r || r.ended || this.mode !== "rush") { clearInterval(this.xTimer); this.xTimer = 0; return; }
     this.rushDraw();
-    if (this.rushLeft() <= 0 && !r.over) {
+    const left = this.rushLeft();
+    if (left > 0 && left <= 5 && Math.ceil(left) !== r.lastTick) { r.lastTick = Math.ceil(left); this.sfx("hurry"); }
+    if (left <= 0 && !r.over) {
       r.over = true;
       if (this.phase === "idle" && this.el.dataset.state === "ready") this.rushEnd();
     }
@@ -241,6 +245,7 @@
     this.dismissFact();
     const newBest = r.right > r.best0;
     if (newBest) this.st.set("rush:best:" + r.lvl + ":" + r.scope, r.right);
+    if (newBest || (r.given !== null && r.right > r.given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
     this.note("end", "rush", r.scope, r.right);
     if (this.gameDone) this.gameDone("rush");
     const words = beatLine(r.right, r.given) || (newBest && r.best0 ? "New best (was " + r.best0 + ")." : "Your best: " + Math.max(r.best0, r.right) + ".");
@@ -307,10 +312,11 @@
       const box = this.xScreen("tot", [
         this.xHead(deck0 ? deck0.name : deck.name, lvl, h("div", { class: "ru-streak" }, h("b", { text: String(streak) }), " in a row")),
         given !== null && !streak ? h("div", { class: "ru-x-banner", text: "Your friend got " + given + " in a row" }) : null,
-        h("div", { class: "ru-x-q" }, deck0 ? null : h("span", { class: "ru-chip", text: deck.name }), h("h1", { text: (deck.top || "Higher") + "?" })),
+        h("div", { class: "ru-x-q" }, deck0 ? null : h("span", { class: "ru-chip", text: deck.name }), h("h1", { text: T._.SAY[deck.id] ? T._.SAY[deck.id].q : (deck.top || "Higher") + "?" })),
         h("div", { class: "ru-x-pair" }, A, h("span", { class: "ru-x-or", text: "or" }), B)
       ], drawn);
       box.dataset.r = this.regionOf(deck);
+      if (!this.xKeys) { this.xKeys = (e) => { if (this.el.dataset.state !== "tot" || e.metaKey || e.ctrlKey || e.altKey) return; const first = e.key === "1" || e.key === "ArrowLeft" || e.key === "ArrowUp", second = e.key === "2" || e.key === "ArrowRight" || e.key === "ArrowDown"; if (!first && !second) return; const picks = this.el.querySelectorAll(".ru-x-pick"); if (picks.length === 2 && !picks[0].disabled) { e.preventDefault(); picks[first ? 0 : 1].click(); } }; document.addEventListener("keydown", this.xKeys); }
       this.xDeck = deck;
       drawn = true;
       this.xRun = run;
@@ -321,13 +327,14 @@
       busy = true;
       if (!firstDone) { firstDone = true; this.note("play", "tot", scope); }
       const ok = c.value > other.value;
-      [A, B].forEach((x) => { const v = x.querySelector(".val"); v.textContent = v.dataset.v; x.disabled = true; });
+      [A, B].forEach((x) => { const v = x.querySelector(".val"); v.textContent = v.dataset.v; x.disabled = true; x.classList.add("shown"); });
       (ok ? el : el === A ? B : A).classList.add("win");
       if (!ok) el.classList.add("lose");
+      if (ok) this.sfx("right"); else this.sfx("wrong");
       marks.push(ok);
       if (!ok) lastMiss = { deck: this.xDeck, picked: c, higher: other };
       this.countTile(ok, marks.length === 1);
-      if (ok) this.tick(); else buzz(30);
+      buzz(ok ? 18 : [30, 40, 30]);
       this.say(ok ? "Right." : "Wrong. " + other.label + " is higher.");
       this.xWait = setTimeout(() => { busy = false; if (this.xRun !== run) return; if (ok) { streak++; show(); } else end(); }, ok ? 650 : 1700);
     };
@@ -337,6 +344,7 @@
       const newBest = streak > best0;
       if (newBest) this.st.set("tot:best:" + lvl + ":" + scope, streak);
       this.note("end", "tot", scope, streak);
+      if (newBest || (given !== null && streak > given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
       if (this.gameDone) this.gameDone("tot");
       const words = beatLine(streak, given) || (newBest && best0 ? "New best (was " + best0 + ")." : "Your best: " + Math.max(best0, streak) + ".");
       const where = deck0 ? deck0.name : "Mix";
@@ -398,7 +406,7 @@
         s.last = dayOf(today - 1);
         s.notice = { kind: "frozen", days: missed, n: s.n, left: s.freezes };
       } else {
-        s.notice = { kind: "lost", n: s.n, best: Math.max(s.best || 0, s.n) };
+        if (s.n >= 2) s.notice = { kind: "lost", n: s.n, best: Math.max(s.best || 0, s.n) };
         // A short miss can be won back today; a long one can't.
         if (missed <= 2 && s.n >= 3) s.repair = { n: s.n, from: s.last, day: localDay(), games: 0 };
         s.n = 0;
@@ -430,7 +438,12 @@
       } else this.st.set("streak", s);
     }
     if (!m) {
-      if (s.last && dayNo(s.last) >= dayNo(today)) { this.syncStreak(s); return null; } // already counted today (or the clock went back)
+      if (s.last && dayNo(s.last) >= dayNo(today)) {
+        // Already counted today (or the clock went back): nothing to celebrate, unless a win-back is under way.
+        this.syncStreak(s);
+        if (s.repair && s.repair.games > 0) { clearTimeout(this.momentWait); this.momentWait = setTimeout(() => this.repairMoment(s.repair.games, s.repair.n), this.reduce ? 200 : 700); }
+        return null;
+      }
       const from = s.n, yesterday = dayOf(dayNo(today) - 1), prevBest = s.best || 0;
       const kind = from === 0 ? (prevBest > 0 ? "restart" : "first") : (s.frozen || []).indexOf(yesterday) >= 0 ? "thawed" : "extend";
       s.n += 1;
@@ -445,6 +458,7 @@
     if (this.cloud && this.st.get("reminder", false)) this.cloud.rpc("reminder_played", { dev: this.dev(), day: today });
     this.note("streak", null, m.milestone ? "milestone" : m.kind === "repaired" ? "repaired" : null, m.to);
     this.syncStreak(s);
+    if (this.nativeRemind) this.nativeRemind();
     clearTimeout(this.momentWait);
     this.momentWait = setTimeout(() => this.streakMoment(m), this.reduce ? 200 : 700);
     return m;
@@ -492,9 +506,10 @@
   App.prototype.streakMoment = function (m) {
     if (!m || this.el.querySelector(".ru-moment")) return;
     const big = m.milestone;
+    const tier = T.Flame.tierOf(m.to), was = T.Flame.tierOf(Math.max(0, m.to - 1));
     // It starts as yesterday left it: asleep, frozen by a freeze, a grey ember, or (won back) lit.
     const start = m.kind === "restart" ? "broken" : m.kind === "thawed" ? "frozen" : m.kind === "repaired" ? "lit" : "dozing";
-    const flame = T.Flame.create({ size: big ? 200 : 180, state: start, still: this.reduce });
+    const flame = T.Flame.create({ size: big ? 250 : 230, state: start, tier: was, still: this.reduce });
     const num = odometer(m.from, m.to);
     const close = () => {
       layer.classList.add("out");
@@ -503,11 +518,12 @@
     };
     const share = big || m.kind === "repaired" ? h("button", { class: "ru-btn", type: "button", "data-act": "share-streak", text: "Share", onclick: (e) => { e.stopPropagation(); this.shareStreak(m.to, e.currentTarget); } }) : null;
     const go = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "moment-continue", text: "Continue", onclick: (e) => { e.stopPropagation(); close(); } });
-    const layer = h("div", { class: "ru-moment" + (big ? " big" : "") + (m.kind === "repaired" ? " back" : ""), role: "dialog", "aria-modal": "true", "aria-label": m.to + " day streak", onclick: () => close() },
+    const headline = big ? m.to + " day streak!" : m.best ? "Longest streak yet" : "day streak";
+    const layer = h("div", { class: "ru-moment" + (big ? " big" : "") + (m.kind === "repaired" ? " back" : "") + (m.kind === "thawed" ? " thawed" : ""), role: "dialog", "aria-modal": "true", "aria-label": m.to + " day streak", onclick: () => close() },
       h("div", { class: "ru-moment-in" },
         h("div", { class: "fl", onclick: (e) => { e.stopPropagation(); flame.tap(); } }, flame.el),
         h("div", { class: "n" }, num),
-        h("p", { class: "w", text: big ? m.to + " day streak!" : "day streak" }),
+        h("p", { class: "w", text: headline }),
         h("p", { class: "sub", text: momentWords(m, m.to) }),
         this.weekRow(true),
         m.freeze ? h("p", { class: "fz" }, h("span", { class: "ice", "aria-hidden": "true" }), "You earned a streak freeze") : null,
@@ -515,12 +531,32 @@
     this.el.append(layer);
     this.say((big ? "Milestone! " : "") + m.to + " day streak. " + momentWords(m, m.to) + (m.freeze ? " You earned a streak freeze." : ""));
     const roll = (at) => setTimeout(() => num.classList.add("go"), at), fill = (at) => setTimeout(() => { const w = layer.querySelector(".ru-week"); if (w) w.classList.add("go"); }, at);
+    const beats = T.Flame.BEATS;
     if (this.reduce) { num.classList.add("go"); fill(0); }
-    else if (m.kind === "thawed") { flame.thaw().then(() => flame.extend()); roll(1900); fill(2300); }
-    else if (m.kind === "restart") { flame.relight(); roll(950); fill(1400); }
-    else if (big || m.kind === "repaired") { flame.milestone(); roll(560); fill(1000); }
-    else { flame.extend(); roll(380); fill(800); }
+    else if (m.kind === "thawed") { flame.thaw(); setTimeout(() => this.sfx("shatter"), 1500); roll(beats.thaw[0]); fill(beats.thaw[1]); }
+    else if (m.kind === "restart") { flame.relight(); setTimeout(() => this.sfx("whoosh"), 2300); roll(beats.relight[0]); fill(beats.relight[1]); }
+    else if (big || m.kind === "repaired") { flame.milestone(tier); setTimeout(() => this.sfx("whoosh"), 700); setTimeout(() => this.sfx("roar"), 1850); roll(beats.milestone[0]); fill(beats.milestone[1]); }
+    else { flame.set("lit", tier); flame.extend(); setTimeout(() => this.sfx("whoosh"), 500); roll(beats.extend[0]); fill(beats.extend[1]); }
+    if (m.freeze && !this.reduce) setTimeout(() => { flame.kiss(); this.tone(1760, 180, 0.04, "sine"); this.tone(2640, 260, 0.03, "sine", null, 0.09); }, big ? 4200 : 2300);
     if (!this.pointer) go.focus({ preventScroll: true });
+  };
+
+  // Games 1 and 2 of the three that bring a streak back: the ember glows brighter each time.
+  App.prototype.repairMoment = function (done, old) {
+    if (this.el.querySelector(".ru-moment")) return;
+    const flame = T.Flame.create({ size: 170, state: "broken", still: this.reduce });
+    const left = REPAIR_GAMES - done;
+    const close = () => { layer.classList.add("out"); setTimeout(() => { flame.destroy(); layer.remove(); }, this.reduce ? 0 : 240); };
+    const layer = h("div", { class: "ru-moment lost", role: "dialog", "aria-modal": "true", "aria-label": done + " of " + REPAIR_GAMES + " games", onclick: () => close() },
+      h("div", { class: "ru-moment-in" },
+        h("div", { class: "fl small", onclick: (e) => { e.stopPropagation(); flame.tap(); } }, flame.el),
+        h("p", { class: "w", text: done + " of " + REPAIR_GAMES }),
+        h("p", { class: "sub", text: plural(left, "more game brings", "more games bring") + " back your " + old + "-day streak." }),
+        h("div", { class: "ru-repair big", "aria-hidden": "true" }, Array.from({ length: REPAIR_GAMES }, (_, i) => h("i", { "data-on": String(i < done) }))),
+        h("div", { class: "b" }, h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "moment-continue", text: "Keep going", onclick: (e) => { e.stopPropagation(); close(); } }))));
+    this.el.append(layer);
+    this.say(done + " of " + REPAIR_GAMES + ". " + plural(left, "more game brings", "more games bring") + " back your streak.");
+    setTimeout(() => flame.tap(), 300);
   };
 
   // A share card: the fire, the number, the name.
@@ -528,20 +564,23 @@
     const text = n + " day streak on " + this.o.title + ".";
     const link = this.shareLink();
     try {
-      if (navigator.share && navigator.canShare) {
+      const inApp = root.TriviwNative && root.TriviwNative.on;
+      if (inApp || (navigator.share && navigator.canShare)) {
         if (document.fonts && document.fonts.load) await document.fonts.load("800 120px Rubik");
-        const c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+        const c = document.createElement("canvas"); c.width = 1080; c.height = 1920;
         const x = c.getContext("2d");
-        const g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, "#FFF6EC"); g.addColorStop(1, "#FFD7B0");
-        x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
-        const glow = x.createRadialGradient(540, 560, 0, 540, 560, 420); glow.addColorStop(0, "rgba(255,138,61,0.35)"); glow.addColorStop(1, "rgba(255,138,61,0)");
-        x.fillStyle = glow; x.fillRect(0, 0, 1080, 1350);
-        x.fillStyle = "rgba(42,10,48,0.12)"; x.beginPath(); x.ellipse(540, 812, 190, 26, 0, 0, Math.PI * 2); x.fill();
-        T.Flame.paint(x, 540, 800, 560, "lit");
-        x.fillStyle = "#17122B"; x.textAlign = "center";
-        x.font = "800 190px Rubik, system-ui, sans-serif"; x.fillText(String(n), 540, 1040);
-        x.font = "800 64px Rubik, system-ui, sans-serif"; x.fillText("day streak", 540, 1125);
-        x.fillStyle = "#5C5677"; x.font = "700 40px Rubik, system-ui, sans-serif"; x.fillText(this.o.title, 540, 1280);
+        const g = x.createRadialGradient(540, 820, 60, 540, 900, 1250); g.addColorStop(0, "#7A2E1C"); g.addColorStop(0.5, "#3A1630"); g.addColorStop(1, "#170B24");
+        x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+        const box = (l, t, w, hh, r, fill) => { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + hh, r); x.arcTo(l + w, t + hh, l, t + hh, r); x.arcTo(l, t + hh, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); x.fillStyle = fill; x.fill(); };
+        const u = 112 / 96, mx = 330, my = 150;
+        box(mx, my, 96 * u, 96 * u, 22 * u, "#5A3FE0"); box(mx + 16 * u, my + 18 * u, 64 * u, 22 * u, 8 * u, "#FFFFFF"); box(mx + 37 * u, my + 45 * u, 22 * u, 34 * u, 8 * u, "#FFD23F");
+        x.fillStyle = "#FFFFFF"; x.textAlign = "left"; x.font = "800 96px Rubik, system-ui, sans-serif"; x.fillText(this.o.title, mx + 136, my + 92);
+        await T.Flame.paint(x, 540, 1130, 760, "lit", T.Flame.tierOf(n));
+        x.fillStyle = "#FFFFFF"; x.textAlign = "center";
+        x.font = "800 260px Rubik, system-ui, sans-serif"; x.fillText(String(n), 540, 1420);
+        x.font = "800 88px Rubik, system-ui, sans-serif"; x.fillText("day streak", 540, 1540);
+        x.fillStyle = "#FFD23F"; x.font = "800 60px Rubik, system-ui, sans-serif"; x.fillText("triviw.vercel.app", 540, 1740);
+        if (inApp) { await root.TriviwNative.share(text, link, c.toDataURL("image/png"), "streak.png"); return; }
         const blob = await new Promise((res) => c.toBlob(res, "image/png"));
         const file = blob && new File([blob], "streak.png", { type: "image/png" });
         if (file && navigator.canShare({ files: [file] })) { this.note("share", null, "streak"); await navigator.share({ files: [file], text: text + (link ? "\n" + link : "") }); return; }
@@ -567,14 +606,17 @@
     if (st === "lit") return "Done for today. Come back tomorrow to make it " + (s.n + 1) + ".";
     if (s.n === 0) return s.best > 0 ? "Your best is " + plural(s.best, "day", "days") + ". One game starts a new streak." : "Play one game a day to build a streak.";
     if (st === "frozen") return "A freeze kept your streak. Play today to keep it going.";
-    if (st === "risk") return "Play one game today to keep your " + s.n + "-day streak.";
+    if (st === "risk") {
+      const left = 24 - new Date().getHours();
+      return (left <= 2 ? (left === 1 ? "Less than an hour left" : "Less than 2 hours left") + " to keep your " : "Play one game today to keep your ") + s.n + "-day streak.";
+    }
     return "Play one game today to make it " + (s.n + 1) + ".";
   };
   App.prototype.streakPill = function () {
     const s = this.streak(), state = this.flameState();
     return h("button", { class: "ru-chip ru-toppill ru-streakpill", type: "button", "data-act": "streak", "data-state": state,
       "aria-label": s.n + "-day streak. " + this.streakLine(), onclick: () => this.streakPage(this.el.dataset.state) },
-      T.Flame.icon(state, 24).el, h("b", { text: String(s.n) }));
+      T.Flame.icon(state, 24, T.Flame.tierOf(s.n)).el, h("b", { text: String(s.n) }));
   };
 
   // On the home, only when the streak needs something today: one line that opens the streak page.
@@ -585,11 +627,13 @@
       T.Flame.icon(s.repair ? "broken" : st, 28).el, h("span", { class: "tx", text: this.streakLine() }), icon(PATH.next, 16, "currentColor", 2.6));
   };
 
-  // A computer's home: the streak beside today's puzzle.
+  // A computer's home: the streak, with the live fire, in the column on the right.
   App.prototype.streakPanel = function () {
     const s = this.streak(), st = this.flameState();
-    return h("button", { class: "ru-card ru-spanel", type: "button", "data-act": "streak-panel", "data-state": st, onclick: () => this.streakPage("home") },
-      h("span", { class: "top" }, T.Flame.icon(st, 62).el, h("span", { class: "n" }, h("b", { text: String(s.n) }), h("span", { text: "day streak" }))),
+    if (this.panelFlame) this.panelFlame.destroy();
+    const flame = this.panelFlame = T.Flame.create({ size: 118, state: st, tier: T.Flame.tierOf(s.n), still: this.reduce });
+    return h("button", { class: "ru-spanel", type: "button", "data-act": "streak-panel", "data-state": st, onclick: () => this.streakPage("home") },
+      h("span", { class: "top" }, h("span", { class: "fl" }, flame.el), h("span", { class: "n" }, h("b", { text: String(s.n) }), h("span", { text: "day streak" }))),
       h("span", { class: "line", text: this.streakLine() }),
       this.weekRow(false));
   };
@@ -601,7 +645,7 @@
     delete s.notice;
     this.st.set("streak", s);
     const frozen = n.kind === "frozen", repair = !frozen && s.repair;
-    const flame = T.Flame.create({ size: 170, state: "lit", still: this.reduce });
+    const flame = T.Flame.create({ size: 220, state: "lit", tier: T.Flame.tierOf(n.n), still: this.reduce });
     const close = (play) => {
       layer.classList.add("out");
       setTimeout(() => { flame.destroy(); layer.remove(); if (play) this.playNow(); else if (this.el.dataset.state === "home") this.home(); }, this.reduce ? 0 : 240);
@@ -620,7 +664,7 @@
           frozen ? null : h("button", { class: "ru-btn", type: "button", "data-act": "moment-later", text: "Not now", onclick: (e) => { e.stopPropagation(); close(false); } }))));
     this.el.append(layer);
     this.say(frozen ? "A streak freeze saved your streak." : "Your streak ended. " + sub);
-    setTimeout(() => (frozen ? flame.freeze() : flame.breakDown()), this.reduce ? 0 : 450);
+    setTimeout(() => { if (frozen) { flame.freeze(); this.sfx("freeze"); } else { flame.breakDown(); this.sfx("fizzle"); } }, this.reduce ? 0 : 500);
   };
   // "Play" from a streak screen: today's puzzle if it's waiting, else a quick game.
   App.prototype.playNow = function () {
@@ -631,9 +675,10 @@
 
   // The streak page: the fire, the week, freezes, the next milestone, the month, reminders.
   App.prototype.streakPage = function (from) {
+    this.streakFrom = from;
     const s = this.streak(), state = this.flameState(), back = from === "you" ? () => this.you() : () => this.home();
     if (this.streakFlame) { this.streakFlame.destroy(); this.streakFlame = null; }
-    const flame = T.Flame.create({ size: 150, state: state, still: this.reduce });
+    const flame = T.Flame.create({ size: 190, state: state, tier: T.Flame.tierOf(s.n), still: this.reduce });
     this.streakFlame = flame;
     const nextM = nextMilestone(s.n), prevM = MILESTONES.filter((x) => x <= s.n).pop() || 0;
     const toGo = nextM - s.n, pct = Math.round((100 * (s.n - prevM)) / Math.max(1, nextM - prevM));
@@ -648,6 +693,7 @@
         h("div", { class: "num" }, h("b", { text: String(s.n) }), h("span", { text: "day streak" })),
         h("p", { class: "line", text: this.streakLine() }),
         state !== "lit" ? h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "streak-play", text: s.repair ? "Bring it back" : "Play now", onclick: () => this.playNow() }) : null,
+        s.n > 0 && state === "lit" ? h("button", { class: "ru-btn", type: "button", "data-act": "streak-share", text: "Share my streak", onclick: (e) => this.shareStreak(s.n, e.currentTarget) }) : null,
         s.repair ? h("div", { class: "ru-repair", role: "img", "aria-label": s.repair.games + " of " + REPAIR_GAMES + " games" }, Array.from({ length: REPAIR_GAMES }, (_, i) => h("i", { "data-on": String(i < s.repair.games) }))) : null,
         this.weekRow(false)),
       h("div", { class: "ru-sstats" },
@@ -705,7 +751,19 @@
   const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const installed = () => (root.matchMedia && root.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
   function keyBytes(k) { const t = atob(k.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((k.length + 3) % 4)); return Uint8Array.from(t, (ch) => ch.charCodeAt(0)); }
+  const Native = root.TriviwNative;
+  App.prototype.nativeRemind = function () {
+    if (!Native || !Native.canRemind || !this.st.get("reminder", false)) return;
+    const s = this.streak();
+    Native.remindSet(this.playedToday(), s.n > 0 ? "Your " + s.n + "-day streak is waiting. One game keeps it." : "Today's puzzle is waiting.");
+  };
   App.prototype.reminderRow = function (redraw) {
+    if (Native && Native.canRemind) {
+      const on = !!this.st.get("reminder", false);
+      return h("button", { class: "ru-row ru-switch", type: "button", role: "switch", "aria-checked": String(on), "data-act": "reminder",
+        onclick: async (e) => { const b = e.currentTarget; b.disabled = true; if (on) { this.st.set("reminder", false); await Native.remindOff(); } else if (await Native.remindAsk()) { this.st.set("reminder", true); this.nativeRemind(); } else this.say("Notifications are off for Triviw. Turn them on in your phone's settings."); b.disabled = false; redraw(); } },
+        h("span", { class: "tx" }, h("b", { text: "Evening reminder" }), h("small", { text: "Around 8 pm, if you haven't played that day" })), h("span", { class: "knob", "aria-hidden": "true" }));
+    }
     if (!this.cloud || !this.cloud.vapid) return null;
     if (!canPush()) {
       if (!isIOS() || installed()) return null;
@@ -746,7 +804,7 @@
 
   App.prototype.friends = function () {
     const card = (act, cls, name, sub, how, fn) => h("button", { class: "ru-fcard " + cls, type: "button", "data-act": act, onclick: fn },
-      h("span", { class: "art", "aria-hidden": "true" }, icon(ICON[act], 30, "currentColor", 2.3)),
+      h("span", { class: "art", "aria-hidden": "true" }, root.TriviwArt.art(act, 96)),
       h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: sub }), h("em", { text: how })),
       h("span", { class: "go", "aria-hidden": "true" }, "Start", icon(PATH.next, 16, "currentColor", 2.8)));
     const mine = this.myDebates();
@@ -1516,6 +1574,20 @@
     const cfg = this.o.cloud || root.TRIVIW_CLOUD || null;
     this.cloud = cfg && cfg.url && cfg.key ? new Cloud(cfg, this.st) : null;
     this.via = root.URLSearchParams && root.location ? this.linkKind(new URLSearchParams(location.search)) : null;
+    // The day turns over with the game open: the fire, today's puzzle and the week turn over with it.
+    this.dayNow = localDay();
+    const turnover = () => {
+      const d = localDay();
+      if (d === this.dayNow) return;
+      this.dayNow = d;
+      const st = this.el.dataset.state;
+      if (st === "home") this.home();
+      else if (st === "streakpage") this.streakPage(this.streakFrom);
+    };
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) turnover(); });
+    root.addEventListener("focus", turnover);
+    setInterval(turnover, 30000);
+    if (root.TriviwNative && root.TriviwNative.on) { root.TriviwNative.ready(); this.nativeRemind(); }
     if (!this.cloud) return;
     const came = this.cloud.takeTokens();
     if (came === "in") { this.note("signin"); this.after = () => { this.you(); this.say("Signed in. Your progress is saved."); }; }
@@ -1561,7 +1633,8 @@
       err.textContent = r === "busy" ? "Too many emails just now. Try again in a minute." : r === "offline" ? OFFLINE : "Couldn't send the email. Check the address and try again.";
     } });
     const box = h("div", { class: "ru-signin" },
-      h("button", { class: "ru-btn ru-btn-primary ru-google", type: "button", "data-act": "google", text: "Continue with Google", onclick: () => this.cloud.google() }),
+      // Inside the Apple app, Google sign-in would need Sign in with Apple beside it (guideline 4.8), and Google blocks web views: the email link does the job there.
+      root.TriviwNative && root.TriviwNative.on ? null : h("button", { class: "ru-btn ru-btn-primary ru-google", type: "button", "data-act": "google", text: "Continue with Google", onclick: () => this.cloud.google() }),
       h("p", { class: "ru-or", text: "or" }),
       h("div", { class: "ru-addrow" }, email, send),
       err);

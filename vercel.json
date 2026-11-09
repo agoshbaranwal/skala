@@ -46,5 +46,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/go",
+      "destination": "/api/preview"
+    }
   ]
 }

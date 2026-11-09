@@ -22,9 +22,9 @@ EVERY DAY
   day or two away, finish 3 games to bring it back.
 
 THREE WAYS TO PLAY
-- Classic: three hearts. Go as far as you can.
-- Rush: 60 seconds. Place as many as you can.
-- Higher: two tiles at a time. Tap the higher one.
+- Classic: place each tile in the right spot. Three mistakes and you are out.
+- Rush: 60 seconds. As many as you can.
+- Higher: two tiles. Pick the higher one. One miss ends it.
 - World Tour: eight categories in one run, your hearts carried from stop to stop.
 
 38 CATEGORIES

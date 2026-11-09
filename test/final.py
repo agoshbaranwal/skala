@@ -18,6 +18,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(REPO, "tools"))
 from cdp import Chrome  # noqa: E402
+import cdp as _cdp
+# The grow-into-the-game transition makes a tap land a frame later; the checks read the game at once.
+_cdp.INIT_SCRIPT = "try { delete Document.prototype.startViewTransition; } catch (e) {}"
 
 OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
@@ -194,11 +197,11 @@ def play_way(c, way, deck=None):
         tap(c, ".ru-way[data-way=%s]" % way, what="the %s switch" % way); time.sleep(0.3)  # the switch glides
     if deck:
         sel = ".ru-region:not(.ru-quickrow) .ru-cat[data-deck=%s]" % deck
-        if c.eval("const b = document.querySelector(%s); return !b.getBoundingClientRect().width" % json.dumps(sel)):
-            c.eval("document.querySelector(%s).closest('.ru-region').querySelector('.ru-more').click(); return 1" % json.dumps(sel)); time.sleep(0.15)
+        c.eval("document.querySelector(%s).scrollIntoView({block:'center',inline:'center',behavior:'instant'}); return 1" % json.dumps(sel)); time.sleep(0.15)
         tap(c, sel, what="the %s card" % deck)
     else:
         tap(c, ".ru-mix", what="every category at once")
+    time.sleep(0.5)  # the card grows into the game
 
 # ---- the parts --------------------------------------------------------------------------
 
@@ -264,7 +267,7 @@ def ways():
         opts = c.eval("return [...document.querySelectorAll('.ru-way')].map(b => b.textContent.trim())")
         check(opts == ["Classic", "Rush", "Higher"], "three ways to play, side by side %s" % opts)
         check(c.eval("return document.querySelector('.ru-way[aria-checked=true]').dataset.way") == "classic", "Classic is chosen at first")
-        check("Three hearts" in text_of(c, ".ru-way-rule"), "the rule under the switch is Classic's")
+        check("Three mistakes" in text_of(c, ".ru-way-rule"), "the rule under the switch is Classic's")
         check(text_of(c, ".ru-mix .ru-cat-name") == "World Tour", "every category at once, in Classic, is the World Tour")
         shot(c, "final-ways")
         play_way(c, "classic", "speed"); wait_state(c, "ready")
@@ -282,7 +285,7 @@ def ways():
         check(c.eval("return document.querySelector('.ru-way[aria-checked=true]').dataset.way") == "tot", "the way chosen is still chosen next time")
         check(not c.eval("return !!document.querySelector('.ru-tab[data-tab=cats]')"), "no Categories tab: the categories are on the home")
         c.eval("document.querySelector(\".ru-region[data-group='Food and time']\").scrollIntoView(); return 1"); time.sleep(0.3)
-        r = c.eval("const r = document.querySelector('.ru-ways').getBoundingClientRect(); return [r.top, r.bottom]")
+        r = c.eval("const r = document.querySelector('.ru-waymini').getBoundingClientRect(); return [r.top, r.bottom]")
         check(r[0] >= -1 and r[1] < 140, "the way chosen stays in sight while the categories scroll %s" % r)
 
 FREEZE = """if (!window.__frozen) { const real = performance.now.bind(performance); window.__t = real(); performance.now = () => window.__t; window.__frozen = true; } return 1"""
@@ -387,7 +390,8 @@ def tot():
         d = abs(ids.index(firsts[0]) - ids.index(firsts[1])) if all(i in ids for i in firsts) else -1
         want = max(1, round(0.25 * len(pool)))
         check(want <= d <= 2 * want, "Medium's first pair is a quarter to a half of the category apart (%d places, want %d to %d)" % (d, want, 2 * want))
-        check(text_of(c, ".ru-x-q h1") == deck["top"] + "?", "the question is the category's top word: " + deck["top"] + "?")
+        q = text_of(c, ".ru-x-q h1")
+        check(q.startswith(("Which", "Who")) and q.endswith("?"), "the question is a plain question: " + q)
         streak = 0
         for _ in range(3):
             a, b = tot_cards(c)
@@ -613,7 +617,7 @@ def links():
     today's result gives that link."""
     with phone() as c:
         fresh(c)
-        today = text_of(c, ".ru-today h2")
+        today = c.eval("return document.querySelector('[data-play=daily]').getAttribute('aria-label').split(': ').pop()")
         fresh(c, url=BASE + "?p=today")
         wait_state(c, "ready")
         check(ru_state(c) == "ready" and text_of(c, ".ru-title") == today, "?p=today opens today's puzzle (%s)" % today)
@@ -1118,7 +1122,98 @@ def reminders():
     out = subprocess.run(["psql", "-X", "-At", "-d", DB, "-c", "set role anon; select count(*) from public.reminders"], capture_output=True, text=True)
     check("permission denied" in out.stderr, "the public role can't read the reminders table")
 
-PARTS = {"names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
+def fire():
+    """The fire itself, on a real graphics path (round 4): each mood draws, in the right colours; every
+    scene plays to its end, moves, and leaves the flame in the right mood; nothing logs an error."""
+    with Chrome(390, 844, mobile=True, gpu=True) as c:
+        c.resize(390, 844, mobile=True, dpr=1)
+        fresh(c)
+        check(c.eval("return Triviw.Flame.available()") is True, "the graphics chip's drawing is on")
+        c.eval("window.__e = []; const oe = console.error.bind(console); console.error = (...a) => { window.__e.push(String(a[0])); oe(...a); }; return 1")
+        STEP = """const mk = (st, tier) => { const f = Triviw.Flame.create({ size: 200, state: st, tier: tier, manual: true, dpr: 1 }); document.body.append(f.el); return f; };
+          const run = (f, s) => { for (let i = 0; i < s * 30; i++) f.step(1 / 30); f.render(); };
+          const avg = (f) => { const x = f.cv.getContext('2d'), w = f.cv.width, d = x.getImageData(0, 0, w, w).data; let r = 0, g = 0, b = 0, n = 0; for (let i = 0; i < d.length; i += 16) if (d[i + 3] > 200) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; } return n ? [r / n, g / n, b / n, n] : [0, 0, 0, 0]; };
+          const silhouette = (f) => { const x = f.cv.getContext('2d'), w = f.cv.width, d = x.getImageData(0, 0, w, w).data, s = []; for (let i = 3; i < d.length; i += 4 * 12) s.push(d[i] > 128 ? 1 : 0); return s; };"""
+        lit = c.eval(STEP + "const f = mk('lit', 1); run(f, 1.5); const a = avg(f); f.destroy(); return a")
+        check(lit[3] > 500 and lit[0] > 180 and lit[0] > lit[2] * 1.5, "lit: a body of warm colour %s" % [round(x) for x in lit])
+        ice = c.eval(STEP + "const f = mk('frozen', 1); run(f, 1); const a = avg(f); f.destroy(); return a")
+        check(ice[3] > 500 and ice[2] > ice[0] * 1.1, "frozen: a body of cold colour %s" % [round(x) for x in ice])
+        ash = c.eval(STEP + "const f = mk('broken', 0); run(f, 1); const a = avg(f); f.destroy(); return a")
+        check(ash[3] > 50 and ash[0] < 170, "gone out: a small dark coal %s" % [round(x) for x in ash])
+        dz = c.eval(STEP + "const f = mk('dozing', 0); run(f, 1); const a = avg(f); f.destroy(); return a")
+        check(0 < dz[3] < lit[3] * 0.75, "waiting: smaller than a lit flame (%d vs %d)" % (dz[3], lit[3]))
+        gold = c.eval(STEP + "const f = mk('lit', 3); run(f, 2); const a = avg(f); f.destroy(); return a")
+        check(gold[1] > lit[1] * 1.08, "100 days: a golden fire %s" % [round(x) for x in gold])
+        # The flame really moves: a second later its outline is different in a good share of its pixels.
+        moved = c.eval(STEP + "const f = mk('lit', 1); run(f, 1); const a = silhouette(f); run(f, 0.7); const b = silhouette(f); let n = 0, on = 0; a.forEach((v, i) => { if (v !== b[i]) n++; if (v) on++; }); f.destroy(); return [n, on]")
+        check(moved[0] > moved[1] * 0.08, "the idle flame really moves: %d of %d outline samples changed in 0.7 s" % tuple(moved))
+        for fn, start, end, secs in (("extend()", "dozing", "lit", 4.3), ("milestone(3)", "lit", "lit", 7.8), ("freeze()", "lit", "frozen", 5.1), ("thaw()", "frozen", "lit", 4.3), ("breakDown()", "lit", "broken", 5.5), ("relight()", "broken", "lit", 3.9)):
+            r = c.eval(STEP + "const f = mk('%s', 1); run(f, 0.5); let done = false; const p = f.%s; p.then(() => { done = true; }); const dur = f.scene ? f.scene.dur : 0; run(f, %s); return new Promise((res) => setTimeout(() => { const st = f.state, sc = !!f.scene; f.destroy(); res([dur, st, sc, done]); }, 60))" % (start, fn, secs))
+            check(r[0] >= 3.7 and r[1] == end and not r[2] and r[3], "%s runs %.1f s and ends %s %s" % (fn, r[0], end, r))
+        check(not c.eval("return window.__e"), "no errors from the fire %s" % c.eval("return window.__e"))
+        # No graphics chip: the picture stands in, and a moment still resolves.
+    with phone() as c:
+        fresh(c)
+        r = c.eval("const f = Triviw.Flame.create({ size: 200, state: 'lit', still: true }); document.body.append(f.el); return f.extend().then(() => [!!f.el.querySelector('img.ru-fire-still'), f.state])")
+        check(r[0] and r[1] == "lit", "with no drawing available a picture stands in and moments still resolve %s" % r)
+
+def streak3():
+    """The streak's remaining cases (round 4)."""
+    import datetime as dt
+    today = dt.date.today(); d = lambda k: (today - dt.timedelta(days=k)).isoformat()
+    def game(c):
+        c.eval(FREEZE); play_way(c, "rush"); wait_state(c, "ready")
+        c.eval("document.querySelector('.ru-gap').click(); return 1"); time.sleep(0.9)
+        c.eval("window.__t += 70000; return 1"); wait_state(c, "over", 4); time.sleep(1.2)
+    def words(c, wait=2.5):
+        t0 = time.time()
+        while time.time() - t0 < wait:
+            t = c.eval("const m = document.querySelector('.ru-moment'); return m ? m.innerText : null")
+            if t: return t
+            time.sleep(0.1)
+        return ""
+    def away(c):
+        c.eval("const m = document.querySelector('[data-act=moment-continue]'); if (m) m.click(); return 1"); time.sleep(0.4)
+        c.eval("const h = document.querySelector('.ru-panel [data-act=home]'); if (h) h.click(); return 1"); wait_state(c, "home")
+    with phone() as c:
+        # A one-day streak ending is no drama.
+        fresh(c, extra={"streak": {"n": 1, "last": d(3), "best": 1, "freezes": 0, "played": [d(3)], "frozen": []}})
+        time.sleep(1)
+        check(not c.eval("return !!document.querySelector('.ru-moment')") and store(c, "streak")["n"] == 0, "a one-day streak ending shows nothing")
+        # Win-back: game 2 of 3 says where you stand.
+        fresh(c, extra={"streak": {"n": 9, "last": d(2), "best": 9, "freezes": 0, "played": [d(k) for k in range(2, 11)], "frozen": []}})
+        time.sleep(0.8)
+        c.eval("document.querySelector('[data-act=moment-later]').click(); return 1"); time.sleep(0.4)
+        game(c); away(c); game(c)
+        w = words(c)
+        check("2 of 3" in w and "brings back your 9-day" in w.replace("\n", " "), "the second win-back game says 2 of 3 %r" % w[:120])
+        away(c)
+        # The day turns over with the game open.
+        lit = {"streak": {"n": 4, "last": today.isoformat(), "best": 4, "freezes": 0, "played": [d(k) for k in range(0, 4)], "frozen": []}}
+        fresh(c, extra=lit); time.sleep(0.3)
+        check(c.eval("return document.querySelector('.ru-streakpill').dataset.state") == "lit", "played today: lit")
+        c.eval("const R = Date; const shift = 86400000; class D extends R { constructor(...a) { if (a.length) super(...a); else super(R.now() + shift); } static now() { return R.now() + shift; } } window.Date = D; document.dispatchEvent(new Event('visibilitychange')); return 1"); time.sleep(0.5)
+        st = c.eval("return document.querySelector('.ru-streakpill').dataset.state")
+        check(st in ("dozing", "risk"), "the day turns over with the game open: the fire goes back to waiting (%s)" % st)
+        # Share from the streak page, on a day it's lit.
+        fresh(c, extra=lit)
+        c.eval("document.querySelector('.ru-streakpill').click(); return 1"); wait_state(c, "streakpage")
+        check(c.eval("return !!document.querySelector('[data-act=streak-share]')"), "the streak page offers Share once it's lit")
+        # Late evening says how long is left.
+        fresh(c, extra={"streak": {"n": 12, "last": d(1), "best": 12, "freezes": 0, "played": [d(k) for k in range(1, 13)], "frozen": []}})
+        c.eval("Date.prototype.getHours = function () { return 23; }; document.querySelector('.ru-tab[data-tab=play]').click(); return 1"); time.sleep(0.4)
+        c.eval("document.querySelector('.ru-streakpill').click(); return 1"); wait_state(c, "streakpage")
+        check("Less than an hour left" in text_of(c, ".ru-streakhero .line"), "in the last hour the line says so %r" % text_of(c, ".ru-streakhero .line"))
+        # Today's result shares as squares, with the near misses shown.
+        day = c.eval("return RankUpEngine.utcDay()")
+        deck = c.eval("return document.querySelector('.ru') && 'x'")
+        fresh(c, extra={"daily:" + day: {"score": 6, "length": 8, "marks": [True, True, False, True, True, False, True, True], "offs": [0, 0, 1, 0, 0, 3, 0, 0], "deck": "height"}})
+        catch(c); tap(c, "[data-act=daily-share]", what="Share today's result")
+        msg = sent(c) or ""
+        check("\U0001F7E9\U0001F7E9\U0001F7E8\U0001F7E9\U0001F7E9\U0001F7E5\U0001F7E9\U0001F7E9" in msg and "6/8" in msg, "the result shares as coloured squares, yellow for one place off %r" % msg[:120])
+
+
+PARTS = {"fire": fire, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
