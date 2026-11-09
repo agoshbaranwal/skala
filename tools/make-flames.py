@@ -30,7 +30,7 @@ try:
             js = """document.getElementById('h').innerHTML='';
               const F=Triviw.Flame.create({size:%d,state:'%s',tier:%d,manual:true,dpr:1}); F.seed=5.3; F.t=7.1;
               document.getElementById('h').append(F.el);
-              for(let i=0;i<%d;i++)F.step(1/30); F.parts.length=0; F.blobs.length=0; for(let i=0;i<24;i++)F.blobArr[i]=0; F.render();
+              for(let i=0;i<%d;i++)F.step(1/30); F.parts.length=0; F.render();
               return F.cv.toDataURL('image/png')""" % (SIZE, state, tier, int(run * 30))
             data = c.eval(js)
             im = Image.open(io.BytesIO(base64.b64decode(data.split(",")[1]))).convert("RGBA")

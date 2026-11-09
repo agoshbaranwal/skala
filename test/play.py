@@ -305,10 +305,15 @@ CONTRAST_JS = """
     return /^color\\(srgb/.test(s) ? [v[0] * 255, v[1] * 255, v[2] * 255, v[3] === undefined ? 1 : v[3]] : v; }
   function lum(c){ const f = v => { v/=255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }; return 0.2126*f(c[0])+0.7152*f(c[1])+0.0722*f(c[2]); }
   // A gradient behind the text counts as every colour in it: the worst one decides.
-  function bgs(el){ for (; el; el = el.parentElement) { const cs = getComputedStyle(el); const c = rgb(cs.backgroundColor);
-      if ((c[3] === undefined ? 1 : c[3]) > 0.99) return [c];
-      if (/gradient/.test(cs.backgroundImage)) { const stops = (cs.backgroundImage.match(/rgba?\\([^)]*\\)/g) || []).map(rgb).filter(x => (x[3] === undefined ? 1 : x[3]) > 0.99); if (stops.length) return stops; } }
-    return [[255,255,255,1]]; }
+  const alpha = (c) => (c[3] === undefined ? 1 : c[3]);
+  const over = (top, under) => [0, 1, 2].map((i) => top[i] * alpha(top) + under[i] * (1 - alpha(top))).concat(1);
+  // Translucent layers (the world's lighter tiles) count too: they are worked out over what's beneath them.
+  function bgs(el){ const layers = []; const done = (list) => list.map((b) => layers.reduceRight((u, t) => over(t, u), b));
+    for (; el; el = el.parentElement) { const cs = getComputedStyle(el); const c = rgb(cs.backgroundColor);
+      if (alpha(c) > 0.99) return done([c]);
+      if (/gradient/.test(cs.backgroundImage)) { const stops = (cs.backgroundImage.match(/rgba?\\([^)]*\\)/g) || []).map(rgb).filter(x => (x[3] === undefined ? 1 : x[3]) > 0.99); if (stops.length) return done(stops); }
+      if (alpha(c) > 0) layers.push(c); }
+    return done([[255,255,255,1]]); }
   const bad = [];
   const root = document.querySelector('.ru');
   for (const el of root.querySelectorAll('*')) {
@@ -318,8 +323,8 @@ CONTRAST_JS = """
     const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
     const cs = getComputedStyle(el); if (cs.visibility === 'hidden') continue;
     if (el.closest('.ru-overlay, .ru-hints') === null && root.querySelector(':scope > .ru-overlay, :scope > .ru-hints')) continue;
-    const fg = rgb(cs.color), L1 = lum(fg);
-    const ratio = Math.min(...bgs(el).map(b => { const L2 = lum(b); return (Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05); }));
+    const fg = rgb(cs.color);
+    const ratio = Math.min(...bgs(el).map(b => { const L1 = lum(over(fg, b)), L2 = lum(b); return (Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05); }));
     const size = parseFloat(cs.fontSize), bold = parseInt(cs.fontWeight) >= 700;
     const need = (size >= 24 || (bold && size >= 18.66)) ? 3 : 4.5;
     if (ratio < need) bad.push(el.textContent.trim().slice(0,30) + ' ' + ratio.toFixed(2) + ' < ' + need);
@@ -352,17 +357,18 @@ def phone_home_hints():
         fresh(c, hints=True)
         no_sideways(c, "phone home"); contrast(c, "phone home light"); shot(c, "phone-home.png")
         play_on_screen(c, "phone home")
-        # The home (his brief, 9 Nov 2026): today's puzzle first and biggest, then the one game:
-        # Classic, Rush and Higher side by side over the categories.
-        name = c.eval("return document.querySelector('[data-play=daily]').getAttribute('aria-label').split(': ').pop()")
+        # The home (his picks, 9 Nov 2026): the rule of the mode as the biggest words, three modes, Play;
+        # then Today's trivia as its name and one small line.
         said = c.eval("return document.querySelector('.ru-today .sub').textContent")
         head = c.eval("return document.querySelector('.ru-today h2').textContent")
-        check(name in said and " to " in head, f"the home says what today's puzzle is in words, and its Play button plays it ({head!r}, {said!r})")
+        check(head == "Today's trivia" and " to " in said, f"today's box says Today's trivia and one small line ({head!r}, {said!r})")
+        extra = c.eval("return [...document.querySelectorAll('.ru-today *')].filter(e => e.children.length === 0 && e.textContent.trim() && !e.closest('.ru-cal')).map(e => e.textContent.trim())")
+        check(len(extra) == 3, f"today's box holds only its name, one line and Play {extra}")
         ways = c.eval("return [...document.querySelectorAll('.ru-way')].map(b => b.textContent.trim())")
         check(ways == ["Classic", "Rush", "Higher"], f"three ways to play the one game, side by side {ways}")
         first = c.eval("""const bar = document.querySelector('.ru-tabs').getBoundingClientRect().top;
-          return ['[data-play=daily]', '.ru-ways', '.ru-way-rule'].map(q => document.querySelector(q).getBoundingClientRect().bottom <= bar)""")
-        check(all(first), f"today's Play, the three ways and the rule all show without scrolling {first}")
+          return ['[data-play=daily]', '.ru-ways', '.ru-herobig', '.ru-heroplay'].map(q => document.querySelector(q).getBoundingClientRect().bottom <= bar)""")
+        check(all(first), f"today's Play, the three modes, the rule and Play all show without scrolling {first}")
         check(c.eval("return !!document.querySelector('.ru-streakpill')"), "the streak sits at the top of the home")
         check(not c.eval("return !!document.querySelector('.ru-tab[data-tab=cats]')"), "no Categories tab: the categories are on the home")
         # His ruling (7 Nov 2026): nothing moves on the Today card.
@@ -459,13 +465,13 @@ def phone_details_end():
         c.eval("""window.__shared = null; navigator.canShare = () => true; navigator.share = async (d) => { window.__shared = { text: d.text, files: (d.files || []).length }; };
           document.querySelector('[data-act=share]').click(); return 1"""); time.sleep(0.5)
         shared = c.eval("return window.__shared") or {}
-        check("Can you beat me?" in (shared.get("text") or "") and "?c=" in shared["text"], f"a shared result has a link to the same tiles ({shared})")
+        check("Can you beat me" in (shared.get("text") or "") and "?c=" in shared["text"], f"a shared result has a link to the same tiles ({shared})")
         check(shared.get("files") == 1, f"a shared result carries the picture ({shared})")
         # A share sheet that can't open still does something: it copies instead.
         c.eval("""window.__copied = null; navigator.share = async () => { throw new DOMException('no', 'NotAllowedError'); };
           Object.defineProperty(navigator, 'clipboard', {value: {writeText: async (t) => { window.__copied = t; }}, configurable: true});
           document.querySelector('[data-act=share]').click(); return 1"""); time.sleep(0.5)
-        check("Can you beat me?" in (c.eval("return window.__copied") or ""), "if the share sheet can't open, the result is copied instead")
+        check("Can you beat me" in (c.eval("return window.__copied") or ""), "if the share sheet can't open, the result is copied instead")
         art = c.eval("""const k = document.createElement('canvas'); RankUp.drawShare(k, {heading:'RankUp No. 6', name:'Spotify streams', score:'6 of 8', marks:[true,true,false,true,true,true,false,true]});
           const d = k.getContext('2d').getImageData(0,0,k.width,k.height).data, seen = new Set(); for (let i = 0; i < d.length; i += 4000) seen.add(d[i]+','+d[i+1]+','+d[i+2]);
           window.__share = k.toDataURL('image/png'); return seen.size""")
@@ -579,7 +585,7 @@ def phone_round2():
         # Colour means height: warmer as the path climbs, and only a wrong tile is coral.
         tones = c.eval("""return [...document.querySelectorAll('.ru-tile')].sort((a,b)=>a.dataset.index-b.dataset.index).map(t=>({c:t.dataset.c, rgb:getComputedStyle(t).backgroundColor.match(/\\d+/g).map(Number)}))""")
         right = [x["rgb"] for x in tones if x["c"] == "ramp"]
-        check(len(right) >= 3 and right[0][2] > right[0][0] and right[-1][0] > right[-1][2] + 80, f"tiles warm as the path climbs (bottom {right[0]}, top {right[-1]})")
+        check(len(right) >= 3 and right[0][2] > right[0][0] and right[-1][0] > right[-1][2] + 60, f"tiles warm as the path climbs (bottom {right[0]}, top {right[-1]})")
         check(all(x["rgb"] != [255, 122, 107] for x in tones if x["c"] == "ramp"), "a right tile is never coral")
         wait_ready(c); time.sleep(1.8)
         shot(c, "phone-scenery.png"); contrast(c, "scenery game")
@@ -593,7 +599,7 @@ def phone_round2():
         title = c.eval("return (document.querySelector('#ru-end-title')||{}).textContent")
         check(art in ("trophy", "medal", "flag"), f"the end panel has its drawing ({art}, '{title}')")
         sub = c.eval("return (document.querySelector('.ru-end-sub')||{}).textContent || ''")
-        check(title.endswith(" right") and "in a row" in sub and art == "trophy", f"a first 5+ in a row is a new best, with a trophy ('{title}', '{sub}', {art})")
+        check(title.endswith(" right") and "New best" in sub and art == "trophy", f"a first 5+ in a row is a new best, with a trophy ('{title}', '{sub}', {art})")
         shot(c, "phone-end-art.png"); contrast(c, "end art")
 
 def level_now(c):
@@ -602,7 +608,7 @@ def level_now(c):
 
 def pick_level(c, lvl):
     to_home(c)
-    if c.eval("return document.querySelector('.ru-lvlrow').hidden"): tap(c, "[data-act=level]")
+    if c.eval("const b = document.querySelector('[data-act=level]'); return b.getBoundingClientRect().width > 0 && document.querySelector('.ru-lvl').dataset.open !== 'true'"): tap(c, "[data-act=level]"); time.sleep(0.25)
     # Real taps at real screen positions: a script's .click() works even on a
     # button that is off the screen, which once hid Easy from every phone.
     c.eval(f"document.querySelector('.ru-level[data-level={lvl}]').scrollIntoView({{block:'center'}}); return 1"); time.sleep(0.1)
@@ -669,10 +675,10 @@ def phone_hub():
         check(not names, f"every category name fits its card {names}")
         check(not c.eval("return !!document.querySelector('.ru-medal')"), "no medals before playing")
         tap(c, "[data-act=level]")
-        check(c.eval("return [...document.querySelectorAll('.ru-lvlrow .ru-level')].filter(b => b.getBoundingClientRect().width).length") == 3, "the difficulty button opens three plain buttons")
+        check(c.eval("return [...document.querySelectorAll('.ru-lvlpop .ru-level')].filter(b => b.getBoundingClientRect().width).length") == 3, "the difficulty button opens three plain buttons")
         tap(c, "[data-act=level]")
         # His ruling (7 Nov 2026): a category card is its name and a drawing; no examples, no number.
-        art = c.eval("return [...document.querySelectorAll('.ru-region:not(.ru-quickrow) .ru-cat')].filter(b => b.querySelector('.ru-art svg') && b.textContent.trim() === b.querySelector('.ru-cat-name').textContent).length")
+        art = c.eval("return [...document.querySelectorAll('.ru-region:not(.ru-quickrow) .ru-cat')].filter(b => b.querySelector('.ru-win .ru-art svg') && b.textContent.trim() === b.querySelector('.ru-cat-name').textContent).length")
         check(art == len(DECKS), f"every card is its name and a drawing, nothing else ({art} of {len(DECKS)})")
         # The page itself scrolls (no box inside it), and the three ways stay on top.
         c.eval("window.scrollTo(0, 1100); return 1"); time.sleep(0.25)
@@ -703,7 +709,7 @@ def phone_hub():
             vals = [VALUE[t_["id"]] for t_ in st["line"]]; truth = sum(1 for v in vals if v < VALUE[st["hand"]])
             do_move(c, "tap", 0 if truth else len(vals)); wait_ready(c)
         sub = c.eval("return (document.querySelector('.ru-end-sub')||{}).textContent || ''")
-        check("bronze medal" in sub, f"the end panel says a medal was earned ({sub!r})")
+        check("earned bronze" in sub, f"the end panel says a medal was earned ({sub!r})")
         c.eval("document.querySelector('[data-act=home]').click(); return 1"); wait_ready(c)
         medal = c.eval("const m=document.querySelector('.ru-region:not(.ru-quickrow) [data-deck=height] .ru-medal'); return m && [m.dataset.m, m.textContent]")
         check(medal is not None and medal[0] == "bronze" and int(medal[1]) >= 5, f"the Height card shows its bronze medal ({medal})")
@@ -804,7 +810,7 @@ def phone_pages():
         key(c, "Escape"); time.sleep(0.1)
         tap(c, "[data-act=about]")
         about = c.eval("return (document.querySelector('.ru-about')||{}).textContent || ''")
-        check("Wikipedia" in about and "38 categories" in about and "Report a mistake" in about, f"About says where the numbers come from ({about[:60]!r})")
+        check("Wikipedia" in about and "38 categories" in about and "report it" in about, f"About says where the numbers come from ({about[:60]!r})")
         contrast(c, "about")
         tap(c, ".ru-about [data-act=close]")
         check(not c.eval("return !!document.querySelector('.ru-about')"), "Close shuts About")
@@ -821,18 +827,19 @@ def phone_pages():
         check(ru_state(c) == "home" and c.eval("return (document.querySelector('.ru-streakpill')||{}).textContent") == "0", "after a reset the streak is back to 0")
 
 def phone_archive():
-    """Past puzzles: every day from the first, each the same for everyone; a past
+    """Past trivia: every day from the first, each the same for everyone; a past
     day plays like the day itself but doesn't count towards days in a row."""
     with phone_c() as c:
         touch_on(c); fresh(c)
+        tap(c, ".ru-tab[data-tab=you]"); time.sleep(0.2)
         tap(c, "[data-act=archive]")
-        check(ru_state(c) == "archive", "Past puzzles opens from today's puzzle")
+        check(ru_state(c) == "archive", "Past trivia opens from You")
         rows = c.eval("return [...document.querySelectorAll('.ru-arow')].map(r => [r.dataset.day, r.querySelector('.tx b').textContent, r.querySelector('.no').textContent])")
         # Worked out here, independently: which category each day's puzzle is.
         expect = c.eval("""const E = window.RankUpEngine;
           return fetch('dist/decks.json').then(r => r.json()).then(all => {
             const ds = all.decks.slice().sort((a, b) => a.id < b.id ? -1 : 1), out = [];
-            for (let t = Date.parse(E.utcDay() + 'T00:00:00Z'); t >= Date.parse('2026-11-01T00:00:00Z'); t -= 864e5) {
+            for (let t = Date.parse(E.utcDay() + 'T00:00:00Z') - 864e5; t >= Date.parse('2026-11-01T00:00:00Z'); t -= 864e5) {
               const day = new Date(t).toISOString().slice(0, 10);
               out.push([day, ds[Math.floor(E.rng(E.hash('rankup:' + day))() * ds.length)].name]); }
             return out; })""")
@@ -851,7 +858,7 @@ def phone_archive():
             place_right(c); k += 1
         time.sleep(0.6)
         check(k == 8 and "8 of 8" in c.eval("return document.querySelector('#ru-end-title').textContent"), f"a past puzzle is 8 tiles ({k})")
-        check(not c.eval("return !!document.querySelector('.ru-next')") and c.eval("return !!document.querySelector('.ru-panel [data-act=archive]')"), "its end offers Past puzzles, not a countdown to the next one")
+        check(not c.eval("return !!document.querySelector('.ru-next')") and c.eval("return !!document.querySelector('.ru-panel [data-act=archive]')"), "its end offers Past trivia, not a countdown to the next one")
         check(c.eval("return localStorage.getItem('rankup:rankup:dailyDays')") is None, "a past day doesn't count towards days in a row")
         tap(c, ".ru-panel [data-act=archive]")
         done = c.eval("const r = document.querySelector(" + json.dumps(f".ru-arow[data-day='{day}']") + "); return [r.classList.contains('done'), r.textContent]")
@@ -943,7 +950,7 @@ def phone_report():
         check(u.scheme == "mailto" and u.path == "agoshbaranwal@gmail.com", f"the email goes to the address the site gives ({u.scheme}:{u.path})")
         check(tile in body and "What's wrong: The number" in body and "It should be lower" in body and "Source: http" in body,
               f"the email names the tile, what's wrong, the note and the source ({body[:90]!r})")
-        check("copy the report" in c.eval("return document.querySelector('.ru-detail [role=status]').textContent"), "and says what to do if no email app opened")
+        check("Email it to" in c.eval("return document.querySelector('.ru-detail [role=status]').textContent"), "and says what to do if no email app opened")
 
 def offline():
     """Installed or not, the game opens with no connection once it has been opened
@@ -990,10 +997,10 @@ def phone_levels():
         touch_on(c); fresh(c)
         check(level_now(c) == "normal", "Medium is chosen by default")
         shot(c, "phone-home-levels.png"); contrast(c, "home with levels")
-        check(c.eval("return document.querySelector('.ru-level[aria-checked=true]').textContent") == "Medium", "the middle level is called Medium")
-        for lvl, hearts, most, word in (("easy", 3, 1, "Well-known"), ("hard", 3, 3, "Obscure"), ("normal", 3, 2, "Lesser-known")):
+        check(c.eval("return document.querySelector('.ru-level[aria-checked=true] b').textContent") == "Medium", "the middle level is called Medium")
+        for lvl, hearts, most, word in (("easy", 3, 1, "Well known"), ("hard", 3, 3, "Obscure"), ("normal", 3, 2, "Lesser known")):
             pick_level(c, lvl)
-            check(word in c.eval("return document.querySelector('.ru-level-note').textContent"), f"{lvl}: the line under the buttons says what it deals")
+            check(word == c.eval(f"return document.querySelector('.ru-level[data-level={lvl}] small').textContent"), f"{lvl}: its button says what it deals")
             start(c, "speed")
             check(c.eval("return document.querySelectorAll('.ru-heart').length") == hearts, f"{lvl}: {hearts} hearts")
             # Play real tiles and look at which cards this level actually deals.
@@ -1477,7 +1484,7 @@ def daily():
                 c.eval("""localStorage.setItem('rankup:rankup:level', '"hard"');
                   return fetch('dist/decks.json').then(r => r.json()).then(all => { for (const d of all.decks)
                   localStorage.setItem('rankup:rankup:seen:' + d.id + ':normal', JSON.stringify(d.cards.map(x => x.id))); return 1; })""")
-            deck = c.eval("return document.querySelector('.ru-today h2').textContent")
+            deck = c.eval("return document.querySelector('.ru-today .sub').textContent")
             to_home(c); c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
             first = state(c)["line"][0]["id"]
             seq = [first]
@@ -1513,7 +1520,7 @@ def daily():
                 check("8 of 8" in c.eval("return document.querySelector('#ru-end-title').textContent"), "a perfect daily scores 8 of 8")
                 c.eval("document.querySelector('[data-act=home]').click(); return 1"); wait_ready(c)
                 check(c.eval("return !document.querySelector('[data-play=daily]')"), "the daily can't be replayed the same day")
-                check("8 of 8" in c.eval("return document.querySelector('.ru-today .sc').textContent"), "home shows today's result")
+                check("8 of 8" in c.eval("return document.querySelector('.ru-today .sub').textContent"), "home shows today's result")
                 shot(c, "phone-home-daily-done.png")
                 # The busiest top of the home: today done and a game left midway, under Safari's bars:
                 # the ways to play still show on the first screen.
@@ -1528,10 +1535,96 @@ def daily():
     shortest = min(len(s) for _, _, s in seqs)
     check(all(s[:shortest] == seqs[0][2][:shortest] for _, _, s in seqs), "everyone gets the same daily tiles, whatever they answer")
 
+def worlds():
+    """His picks (9 Nov 2026): the mode you choose is the colour of the whole app; the rule of the mode is the
+    biggest words on the home; difficulty sits between the logo and the streak; every category has its own look."""
+    LINES = {"classic": "Three mistakes and you're out", "rush": "How many in 60 seconds?", "tot": "Pick the higher one till you miss"}
+    page_colour = "return getComputedStyle(document.querySelector('.ru')).getPropertyValue('--ru-page').trim()"
+    def set_way(c, way, theme="light"):
+        c.eval(f"""localStorage.setItem('rankup:rankup:way', JSON.stringify('{way}')); localStorage.setItem('rankup:rankup:theme', JSON.stringify('{theme}')); location.reload(); return 1""")
+        time.sleep(0.5)
+        t0 = time.time()
+        while time.time() - t0 < 8 and c.eval("const r=document.querySelector('.ru'); return r && r.dataset.state") != "home": time.sleep(0.1)
+    with phone_c() as c:
+        touch_on(c); fresh(c)
+        seen = {}
+        for theme in ("light", "dark"):
+            for way in LINES:
+                set_way(c, way, theme); what = f"{way} ({theme})"
+                colour = c.eval(page_colour); seen[(theme, way)] = colour
+                check(c.eval("return document.querySelector('.ru').dataset.mode") == way, f"{what}: the app wears the mode chosen")
+                check(c.eval("return document.querySelector('meta[name=theme-color]').content") == colour, f"{what}: the phone's top bar is the world's colour")
+                check(c.eval("return document.querySelector('.ru-herobig').textContent") == LINES[way], f"{what}: the rule is the big line")
+                sizes = c.eval("return ['.ru-herobig', '.ru-herotop', '.ru-way .nm', '.ru-today h2', '.ru-brand'].map(q => parseFloat(getComputedStyle(document.querySelector(q)).fontSize))")
+                check(sizes[0] == max(sizes), f"{what}: the rule is the biggest text on the home {sizes}")
+                text = c.eval("return document.querySelector('.ru-hero').innerText")
+                check("random" not in text.lower() and "new category" not in text.lower(), f"{what}: nothing about random categories in the hero")
+                no_sideways(c, f"home {what}"); contrast(c, f"home {what}")
+                shot(c, f"world-{way}-{theme}-home.png")
+                # The other pages stay in the world.
+                for tab in ("learned", "friends", "you"):
+                    c.eval(f"document.querySelector('.ru-tab[data-tab={tab}]').click(); return 1"); time.sleep(0.2)
+                    check(c.eval("return document.querySelector('.ru').dataset.mode") == way, f"{what}: {tab} is in the same world")
+                    contrast(c, f"{tab} {what}")
+                c.eval("document.querySelector('.ru-tab[data-tab=you] ').click(); return 1"); time.sleep(0.15)
+                c.eval("document.querySelector('[data-act=settings]').click(); return 1"); time.sleep(0.2)
+                contrast(c, f"settings {what}")
+                c.eval("document.querySelector('[data-act=back]').click(); return 1"); time.sleep(0.15)
+                to_home(c)
+                # The mode's own game, in the mode's own world.
+                c.eval("document.querySelector('.ru-region:not(.ru-quickrow) .ru-cat[data-deck=speed]').click(); return 1"); time.sleep(0.5)
+                check(c.eval("return document.querySelector('.ru').dataset.mode") == way, f"{what}: its game is in the same world")
+                check(c.eval(page_colour) == colour, f"{what}: the game is on the same colour")
+                contrast(c, f"game {what}")
+                shot(c, f"world-{way}-{theme}-game.png")
+                if way == "tot":
+                    white = c.eval("return [...document.querySelectorAll('.ru-x-pick')].map(b => getComputedStyle(b).backgroundColor)")
+                    check(len(set(white)) == 1, f"{what}: Higher's two tiles look the same until you choose {white}")
+                c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.2)
+        check(len(set(seen.values())) == 6, f"three worlds, light and dark, are all different colours {seen}")
+        # Today's trivia and friends' challenges are Classic games, whatever mode is chosen.
+        set_way(c, "rush")
+        c.eval("document.querySelector('[data-play=daily]').click(); return 1"); time.sleep(0.5)
+        check(c.eval("return document.querySelector('.ru').dataset.mode") == "classic", "Today's trivia is in Classic's world even with Rush chosen")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.2)
+        check(c.eval("return document.querySelector('.ru').dataset.mode") == "rush", "and home is back in Rush's")
+        # Tapping a mode changes the whole page at once.
+        before = c.eval(page_colour)
+        tap(c, ".ru-way[data-way=tot]"); time.sleep(0.25)
+        after = c.eval(page_colour)
+        check(before != after and c.eval("return getComputedStyle(document.documentElement).backgroundColor") == c.eval("return getComputedStyle(document.querySelector('.ru')).backgroundColor"), f"tapping a mode turns the whole page ({before} to {after})")
+        # Difficulty: between the logo and the streak, and it opens by the same pill.
+        set_way(c, "classic")
+        order = c.eval("return ['.ru-brand', '[data-act=level]', '.ru-streakpill'].map(q => { const r = document.querySelector(q).getBoundingClientRect(); return [r.left, r.right, (r.top + r.bottom) / 2]; })")
+        check(order[0][1] <= order[1][0] and order[1][1] <= order[2][0] and abs(order[0][2] - order[1][2]) < 3 and abs(order[1][2] - order[2][2]) < 3, f"difficulty sits between the logo and the streak {order}")
+        tap(c, "[data-act=level]"); time.sleep(0.25)
+        shot(c, "world-difficulty-open.png"); contrast(c, "difficulty open")
+        boxes = c.eval("return (r => [r.left, r.right, innerWidth])(document.querySelector('.ru-lvlpop').getBoundingClientRect())")
+        check(boxes[0] >= 0 and boxes[1] <= boxes[2], f"the difficulty menu is on the screen {boxes}")
+        c.eval("document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); return 1"); time.sleep(0.1)
+        check(c.eval("return document.querySelector('.ru-lvl').dataset.open") == "false", "a tap anywhere else closes it")
+        # Every category looks like itself.
+        windows = c.eval("return [...document.querySelectorAll('.ru-region:not(.ru-quickrow) .ru-cat .ru-win')].map(w => getComputedStyle(w).backgroundColor)")
+        check(len(windows) == len(DECKS) and len(set(windows)) >= len(DECKS), f"all {len(DECKS)} categories have a colour of their own ({len(set(windows))} different)")
+        frames = c.eval("return [...new Set([...document.querySelectorAll('.ru-region:not(.ru-quickrow) .ru-cat')].map(b => getComputedStyle(b).backgroundColor))]")
+        check(frames == ["rgb(255, 255, 255)"], f"each is framed in white, so none blends with the next {frames}")
+    with Chrome(1280, 860) as c:
+        fresh(c)
+        for way in LINES:
+            set_way(c, way)
+            contrast(c, f"computer home ({way})"); no_sideways(c, f"computer home ({way})")
+            shot(c, f"world-{way}-desktop-home.png")
+            r = c.eval("return ['.ru-railbrand', '.ru-level[data-level=easy]', '.ru-level[data-level=hard]'].map(q => (x => [x.left, x.right, x.top])(document.querySelector(q).getBoundingClientRect()))")
+            check(r[0][1] <= r[1][0] and r[1][1] <= r[2][0] + 1, f"computer ({way}): difficulty sits in the page's top row, right of the logo {r}")
+            c.eval("document.querySelector('.ru-region:not(.ru-quickrow) .ru-cat[data-deck=height]').click(); return 1"); time.sleep(0.5)
+            contrast(c, f"computer game ({way})")
+            shot(c, f"world-{way}-desktop-game.png")
+            c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.2)
+
 if __name__ == "__main__":
     t0 = time.time()
     runs = [phone_home_hints, phone_hub, phone_pages, phone_archive, phone_carry, phone_report, phone_learning, phone_stars, phone_challenge, phone_tour, phone_tap, phone_touch, slow_phone, phone_keys, phone_details_end, phone_long_path, phone_round2, phone_levels, phone_variety, header, phone_320, fits,
-            desktop_drag, never_stuck, desktop_tap_keys, desktop_home, themes, reduced, daily, offline]
+            desktop_drag, never_stuck, desktop_tap_keys, desktop_home, themes, reduced, daily, offline, worlds]
     only = [a for a in sys.argv[1:] if a != "quick"]
     if only: runs = [r for r in runs if r.__name__ in only or any(r.__name__.startswith(o) for o in only)]
     for run in runs:

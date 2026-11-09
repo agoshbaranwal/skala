@@ -12,13 +12,13 @@
     distance: '<path class="dd" d="M16 46C21 28 44 44 46 25"/><circle class="m" cx="14" cy="50" r="8"/><circle class="d" cx="14" cy="50" r="3"/><path class="a" d="M46 4c-7.700 0-13 5.700-13 12.500C33 25.500 46 36 46 36s13-10.500 13-19.500C59 9.700 53.700 4 46 4z"/><circle class="m" cx="46" cy="16.500" r="5"/>',
     elevation: '<path class="m" d="M3 53L24 17l10 16 7-10 20 30z"/><path class="d" d="M24 17l10 16-6 4-5-5-5 5-5-3zM41 23l6.500 9.800-4 2.200-3-3-3.500 3-2-3.500z" /><path class="is" d="M24 17V5"/><path class="a" d="M24 4l12 4.500L24 13z"/><path class="ms" d="M2 60c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3"/>',
     height: '<rect class="m" x="20" y="12" width="24" height="48" rx="2.500"/><path class="m" d="M29 12V4h6v8z"/><path class="a" d="M23 20h7v5h-7zM34 20h7v5h-7zM23 29h7v5h-7zM34 29h7v5h-7zM23 38h7v5h-7zM34 38h7v5h-7z"/><rect class="i" x="28" y="49" width="8" height="11"/><path class="d" d="M6 26c0-3 2.400-5 5-5 .8-3 3.800-5 6-4.800V33H10c-2.200 0-4-1.800-4-4zM58 42a4.400 4.400 0 0 0-4.200-4.500c-.8-3-3.400-4.600-6-4.500v13.500h6c2.400 0 4.200-2 4.200-4.500z"/>',
-    weight: '<path class="ms2" d="M21 26C16 8 48 8 43 26"/><circle class="m" cx="32" cy="41" r="20"/><circle class="d" cx="32" cy="41" r="10"/><path class="a" d="M28 45c0-3 4-5 4-9 2 2 4 5 4 9a4 4 0 0 1-8 0z" opacity="0"/><rect class="a" x="27" y="35" width="10" height="12" rx="3"/>',
+    weight: '<rect class="m" x="20" y="28" width="24" height="8" rx="2"/><rect class="m" x="11" y="14" width="11" height="36" rx="3.500"/><rect class="m" x="42" y="14" width="11" height="36" rx="3.500"/><rect class="a" x="3" y="21" width="9" height="22" rx="3"/><rect class="a" x="52" y="21" width="9" height="22" rx="3"/>',
     animalweight: '<path class="m" d="M16 22h22c9 0 17 6 18 15v2c0 2-2 3-3 3v13c0 1-1 2-2 2h-5c-1 0-2-1-2-2v-7H26v7c0 1-1 2-2 2h-5c-1 0-2-1-2-2V45c-4-2-6-5-6-8v2c0 6-1 9-3 11-1 2-5 1-4-2 1-3 1-6 1-10v-5C5 26 10 22 16 22z"/><path class="d" d="M20 22c6 0 11 4 11 10s-4 11-11 11-8-5-8-11 3-10 8-10z"/><circle class="i" cx="10.500" cy="30" r="2"/><path class="a" d="M6 44c-1 3-3 2.500-3.600 1.500 1-2 1.300-3 1.300-6z" opacity="0"/>',
     horsepower: '<path class="m" d="M32 5C18 5 8 16 8 31c0 11 4 20 8 28h12c-4-9-8-17-8-27 0-8 5-14 12-14s12 6 12 14c0 10-4 18-8 27h12c4-8 8-17 8-28C56 16 46 5 32 5z"/><circle class="a" cx="15" cy="30" r="2.600"/><circle class="a" cx="17" cy="42" r="2.600"/><circle class="a" cx="20" cy="17" r="2.600"/><circle class="a" cx="49" cy="30" r="2.600"/><circle class="a" cx="47" cy="42" r="2.600"/><circle class="a" cx="44" cy="17" r="2.600"/><circle class="a" cx="32" cy="11" r="2.600"/>',
     lifespan: '<path class="d" d="M16 50c-1 3-1 6 1 7h6c1-1 1-4 0-7zM44 50c1 3 1 6-1 7h-6c-1-1-1-4 0-7z"/><path class="m" d="M8 49c0-16 10-26 24-26s24 10 24 26c0 2-2 3-4 3H12c-2 0-4-1-4-3z"/><path class="a" d="M24 27l8-3 8 3 2 8-6 5h-8l-6-5zM13 41l5-4 5 4-2 8h-7zM41 41l5-4 5 4 1 8h-9z"/><path class="m" d="M52 47c6 1 11-3 11-9 0-5-4-8-8-7-3 1-6 5-5 8z" /><circle class="i" cx="57" cy="37" r="1.900"/>',
     melting: '<rect class="a" x="28" y="44" width="8" height="18" rx="3"/><path class="m" d="M18 6h28c4 0 7 3 7 7v28c0 2-2 4-4 4s-4-2-4-4v-2c0-2-1-3-3-3s-3 1-3 3v8c0 2-2 4-4 4s-4-2-4-4v-5c0-2-1-3-3-3s-3 1-3 3v2c0 2-2 4-4 4s-4-2-4-4V13c0-4 3-7 7-7z"/><path class="d" d="M20 13h7v21c-3 1-7 2-7-1z"/>',
     pregnancy: '<path class="m" d="M30 11C17 11 7 21 7 34h23z"/><path class="a" d="M32 34h25c0 12-11 19-25 19S7 46 7 34z"/><path class="ms" d="M32 34l7-20c1-3 4-3 8-3"/><circle class="m" cx="19" cy="56" r="6"/><circle class="m" cx="46" cy="56" r="6"/><circle class="d" cx="19" cy="56" r="2"/><circle class="d" cx="46" cy="56" r="2"/>',
-    rivers: '<path class="m" d="M38 2c-9 9 6 13 6 21S22 33 22 44c0 7 4 12 9 18h20c-7-6-12-11-12-18 0-8 22-11 22-21S49 11 55 2z"/><path class="a" d="M36 44c0 0 3 7 12 7s12-7 12-7z" transform="translate(-14 -3)"/><path class="is" d="M34 41V27"/><path class="i" d="M34 27l9 11h-9z"/><path class="ds" d="M47 11c1 4 5 6 5 11"/>',
+    rivers: '<path class="m" d="M25 1C25 15 8 19 8 32C8 46 27 48 27 63H49C49 44 31 42 31 32C31 22 43 17 43 1Z"/><path class="ds" d="M34 8C33 17 21 22 20 32M23 42C28 46 36 50 38 57"/><path class="a" d="M44 30l9-3v8l-9-3z"/><path class="ds2" d="M44 26v13"/>',
     space: '<circle class="m" cx="30" cy="34" r="18"/><path class="d" d="M13 39c3-1 11-1 17 1s13 2 17-2c-2 8-9 14-17 14s-15-5-17-13z"/><path class="as2" d="M50 22c7-3 11-3 12-1 1 4-11 14-27 21S6 53 3 50c-1-2 2-6 8-11"/><path class="a" d="M52 3l1.700 5.300L59 10l-5.300 1.700L52 17l-1.700-5.300L45 10l5.300-1.700z"/>',
     speed: '<path class="a" d="M12 42c-6 2-9 8-9 16 8 0 14-3 16-9z"/><path class="m" d="M56 5c2-2 3 0 3 3 0 14-8 26-19 32l-2 9-9 7-1-11c-3-.5-6-3.500-7-7l-11-1 7-9 9-2C29 15 42 7 56 5z"/><circle class="a" cx="42" cy="22" r="6.500"/><circle class="m" cx="42" cy="22" r="3"/>',
     temperature: '<path class="m" d="M21 11a11 11 0 1 1 22 0v25.600a17 17 0 1 1-22 0z"/><circle class="a" cx="32" cy="49" r="11"/><rect class="a" x="28" y="17" width="8" height="30" rx="4"/><path class="ds" d="M52 12h7M52 22h5M52 32h7"/>',
@@ -57,5 +57,53 @@
     span.innerHTML = '<svg viewBox="0 0 64 64" width="' + (size || 64) + '" height="' + (size || 64) + '">' + (A[id] || A.mix) + "</svg>";
     return span;
   }
-  root.TriviwArt = { art: art, has: (id) => !!A[id] };
+  /* Each category's own colours (his note, 9 Nov 2026: "the categories should also have some personality and should
+   * not mix with each other"): the window behind the drawing, the drawing's main ink, its accent, and a pattern.
+   * [window, main, accent, pattern, shade?, ink?]. Chosen against the subject: gold and green for money, deep navy
+   * for the sea, a sky for what's tall. Used everywhere a category appears. */
+  const SK = {
+    boxoffice: ["#1F2A44", "#FFF8EC", "#E53935", "rays"],
+    networth: ["#0E9F6E", "#FFF4D6", "#F5B301", "dots"],
+    price: ["#EC2E8C", "#FFFFFF", "#FFD23F", "stripes"],
+    area: ["#E3C187", "#FFFDF2", "#D32F2F", "grid"],
+    depth: ["#0B3C73", "#FFD23F", "#7FD1FF", "waves"],
+    distance: ["#B5CC2E", "#FFFFFF", "#D32F2F", "dots"],
+    elevation: ["#5B7FDB", "#FFFFFF", "#FFD23F", "zig"],
+    height: ["#35B2EC", "#FFFFFF", "#FFD23F", "grid"],
+    weight: ["#455A64", "#ECEFF1", "#FFB300", "stripes"],
+    animalweight: ["#F2A65A", "#6B4A2F", "#FFD9A8", "dots"],
+    horsepower: ["#8E1B2F", "#FFD23F", "#FFFFFF", "checks"],
+    lifespan: ["#5DAE3B", "#F1FFE3", "#FFD23F", "bubbles"],
+    melting: ["#37B6C9", "#F06292", "#FFE0A8", "waves"],
+    pregnancy: ["#F0A1BC", "#FFFFFF", "#D81B60", "dots"],
+    rivers: ["#16735F", "#8FE0FF", "#FFD23F", "zig"],
+    space: ["#1A1147", "#FFB74D", "#7FD1FF", "stars"],
+    speed: ["#FF6D00", "#FFFFFF", "#FFE082", "stripes"],
+    temperature: ["#E53935", "#FFFFFF", "#FFD23F", "rays"],
+    books: ["#6D4C41", "#FFF8E1", "#FFB300", "stripes"],
+    birthdays: ["#26AFC0", "#FFFFFF", "#FFD23F", "dots"],
+    films: ["#F5B700", "#17122B", "#FFFFFF", "checks"],
+    songs: ["#D81B60", "#FFFFFF", "#FFD23F", "bubbles"],
+    inventions: ["#283593", "#FFF59D", "#FF8F00", "rays"],
+    landmarks: ["#C9552B", "#FFF3E0", "#FFD23F", "zig"],
+    videogames: ["#7B1FA2", "#FFFFFF", "#F44336", "grid"],
+    albumsales: ["#FFAB91", "#17122B", "#FFD23F", "dots"],
+    gamesales: ["#1E88E5", "#FFFFFF", "#FFD23F", "checks"],
+    followers: ["#B5179E", "#FFFFFF", "#FFC2DD", "bubbles"],
+    streams: ["#00A84A", "#FFFFFF", "#1A1147", "stripes"],
+    population: ["#00897B", "#FFFFFF", "#FFD23F", "dots"],
+    stadiums: ["#2E7D32", "#FFFFFF", "#FFD23F", "stripes"],
+    founded: ["#FFA000", "#FFFFFF", "#C62828", "grid"],
+    caffeine: ["#4E342E", "#FFF8E1", "#A1887F", "bubbles"],
+    calories: ["#E2513A", "#FFF3D6", "#FFC46B", "dots"],
+    duration: ["#5E35B1", "#FFFFFF", "#FFCA28", "stripes"],
+    preptime: ["#AFB42B", "#FFFFFF", "#E53935", "checks"],
+    sugar: ["#CDA8F0", "#D7A86E", "#FF4081", "bubbles"],
+    water: ["#29B6F6", "#FFFFFF", "#0277BD", "waves"]
+  };
+  function skin(id) {
+    const k = SK[id] || ["#3B22B0", "#FFFFFF", "#FFD23F", "dots"];
+    return { p: k[3], css: "--cc:" + k[0] + ";--am:" + k[1] + ";--aa:" + k[2] + (k[4] ? ";--ad:" + k[4] : "") + (k[5] ? ";--ai:" + k[5] : "") };
+  }
+  root.TriviwArt = { art: art, has: (id) => !!A[id], skin: skin, skins: SK };
 })(typeof window !== "undefined" ? window : globalThis);

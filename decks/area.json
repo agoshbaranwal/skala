@@ -14,7 +14,7 @@
   {
    "id": "area-1",
    "label": "Vatican City",
-   "detail": "Smallest country, surrounded by Rome",
+   "detail": "The country inside Rome",
    "value": 0.44,
    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
    "known": 1
@@ -30,7 +30,7 @@
   {
    "id": "area-3",
    "label": "Monaco",
-   "detail": "Tiny state on the French Riviera",
+   "detail": "A state on the French Riviera",
    "value": 2,
    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
    "known": 1
@@ -42,12 +42,12 @@
    "value": 3.41,
    "source": "https://en.wikipedia.org/wiki/Central_Park",
    "known": 1,
-   "fact": "Central Park is the most visited urban park in the United States, with about 42 million visitors a year."
+   "fact": "Most visited urban park in the US, about 42 million a year"
   },
   {
    "id": "area-5",
    "label": "Gibraltar",
-   "detail": "British territory on Spain's south tip",
+   "detail": "A British territory at the tip of Spain",
    "value": 6.8,
    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
    "known": 3
@@ -55,7 +55,7 @@
   {
    "id": "area-6",
    "label": "Nauru",
-   "detail": "Island nation in the Pacific",
+   "detail": "An island country in the Pacific",
    "value": 21,
    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
    "known": 3
@@ -71,25 +71,25 @@
   {
    "id": "area-8",
    "label": "Manhattan",
-   "detail": "New York borough, its water included",
+   "detail": "The New York borough, water included",
    "value": 87.69,
    "source": "https://en.wikipedia.org/wiki/Manhattan",
    "known": 1,
-   "fact": "New York was the capital of the United States from 1785 until 1790."
+   "fact": "New York was the US capital from 1785 until 1790"
   },
   {
    "id": "area-9",
    "label": "Paris",
-   "detail": "The city proper, not the suburbs",
+   "detail": "The city itself, not the suburbs",
    "value": 105.4,
    "source": "https://en.wikipedia.org/wiki/Paris",
    "known": 1,
-   "fact": "Paris is nicknamed the City of Light because of its leading role in the Age of Enlightenment."
+   "fact": "Called the City of Light for its role in the Age of Enlightenment"
   },
   {
    "id": "area-10",
    "label": "Easter Island",
-   "detail": "Chilean island of the moai statues",
+   "detail": "The Chilean island with the moai statues",
    "value": 163.6,
    "source": "https://en.wikipedia.org/wiki/Easter_Island",
    "known": 3
@@ -137,7 +137,7 @@
   {
    "id": "area-16",
    "label": "Greater London",
-   "detail": "The whole UK capital, all boroughs",
+   "detail": "The whole of London, all boroughs",
    "value": 1572,
    "source": "https://en.wikipedia.org/wiki/Greater_London",
    "known": 2
@@ -149,12 +149,12 @@
    "value": 2194,
    "source": "https://en.wikipedia.org/wiki/Tokyo",
    "known": 1,
-   "fact": "Tokyo was once Edo, a small fishing village that grew to over a million people."
+   "fact": "Once Edo, a small fishing village that grew past a million people"
   },
   {
    "id": "area-18",
    "label": "Luxembourg",
-   "detail": "Small country in western Europe",
+   "detail": "A country in western Europe",
    "value": 2586,
    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
    "known": 2
@@ -162,7 +162,7 @@
   {
    "id": "area-19",
    "label": "Mallorca",
-   "detail": "Biggest of Spain's Balearic Islands",
+   "detail": "A Balearic island of Spain",
    "value": 3630,
    "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
    "known": 3
@@ -186,7 +186,7 @@
   {
    "id": "area-22",
    "label": "Yellowstone National Park",
-   "detail": "The world's first national park, USA",
+   "detail": "The world's first national park, in the USA",
    "value": 8983,
    "source": "https://en.wikipedia.org/wiki/Yellowstone_National_Park",
    "known": 2
@@ -226,7 +226,7 @@
   {
    "id": "area-27",
    "label": "Lake Baikal",
-   "detail": "Siberian lake, the deepest on Earth",
+   "detail": "A lake in Siberia",
    "value": 31722,
    "source": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
    "known": 3
@@ -242,7 +242,7 @@
   {
    "id": "area-29",
    "label": "Lake Victoria",
-   "detail": "Africa's biggest lake",
+   "detail": "A lake in Africa",
    "value": 59940,
    "source": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
    "known": 2
@@ -261,7 +261,8 @@
    "detail": "Both sides of the border together",
    "value": 83721,
    "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
-   "known": 2
+   "known": 2,
+   "as": "the island of Ireland"
   },
   {
    "id": "area-32",
@@ -282,11 +283,11 @@
   {
    "id": "area-34",
    "label": "Great Britain",
-   "detail": "The island of England, Scotland, Wales",
+   "detail": "The island with England, Scotland and Wales",
    "value": 218634,
    "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
    "known": 1,
-   "fact": "Great Britain was joined to mainland Europe by a land bridge until 9,000 years ago.",
+   "fact": "A land bridge joined it to Europe until 9,000 years ago",
    "factSource": "https://en.wikipedia.org/wiki/Great_Britain"
   },
   {
@@ -308,10 +309,11 @@
   {
    "id": "area-37",
    "label": "Caspian Sea",
-   "detail": "Largest lake on Earth, despite its name",
+   "detail": "A lake that is called a sea",
    "value": 371000,
    "source": "https://en.wikipedia.org/wiki/Caspian_Sea",
-   "known": 3
+   "known": 3,
+   "as": "the Caspian Sea"
   },
   {
    "id": "area-38",
@@ -340,10 +342,11 @@
   {
    "id": "area-41",
    "label": "Northeast Greenland Park",
-   "detail": "The world's largest national park",
+   "detail": "A national park in Greenland",
    "value": 972000,
    "source": "https://en.wikipedia.org/wiki/Northeast_Greenland_National_Park",
-   "known": 3
+   "known": 3,
+   "as": "the Northeast Greenland Park"
   },
   {
    "id": "area-42",
@@ -351,7 +354,8 @@
    "detail": "Cold desert of Mongolia and China",
    "value": 1295000,
    "source": "https://en.wikipedia.org/wiki/Gobi_Desert",
-   "known": 3
+   "known": 3,
+   "as": "the Gobi Desert"
   },
   {
    "id": "area-43",
@@ -372,7 +376,7 @@
   {
    "id": "area-45",
    "label": "Greenland",
-   "detail": "Huge ice-covered Arctic island",
+   "detail": "An ice-covered Arctic island",
    "value": 2166086,
    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
    "known": 1
@@ -383,7 +387,8 @@
    "detail": "Sea between Europe and Africa",
    "value": 2500000,
    "source": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
-   "known": 2
+   "known": 2,
+   "as": "the Mediterranean Sea"
   },
   {
    "id": "area-47",
@@ -408,7 +413,8 @@
    "value": 5500000,
    "source": "https://en.wikipedia.org/wiki/Amazon_rainforest",
    "known": 1,
-   "fact": "The Amazon holds an estimated 390 billion trees in about 16,000 species."
+   "fact": "It holds an estimated 390 billion trees in about 16,000 species",
+   "as": "the Amazon rainforest"
   },
   {
    "id": "area-50",
@@ -421,7 +427,7 @@
   {
    "id": "area-51",
    "label": "Brazil",
-   "detail": "South America's biggest country",
+   "detail": "A country in South America",
    "value": 8510346,
    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
    "known": 1
@@ -433,12 +439,13 @@
    "value": 9200000,
    "source": "https://en.wikipedia.org/wiki/Sahara",
    "known": 1,
-   "fact": "The Sahara has swung between desert and grassland in a 20,000-year cycle."
+   "fact": "It swings between desert and grassland every 20,000 years",
+   "as": "the Sahara"
   },
   {
    "id": "area-53",
    "label": "Canada",
-   "detail": "Second-largest country on Earth",
+   "detail": "A country north of the United States",
    "value": 9984670,
    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
    "known": 1
@@ -450,12 +457,12 @@
    "value": 14200000,
    "source": "https://en.wikipedia.org/wiki/Antarctica",
    "known": 1,
-   "fact": "About 70% of the world's fresh water is frozen in Antarctica."
+   "fact": "About 70% of the world's fresh water is frozen here"
   },
   {
    "id": "area-55",
    "label": "Russia",
-   "detail": "Largest country on Earth",
+   "detail": "A country in Europe and Asia",
    "value": 17098246,
    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
    "known": 1
@@ -463,10 +470,11 @@
   {
    "id": "area-56",
    "label": "Southern Ocean",
-   "detail": "Ocean that rings Antarctica",
+   "detail": "The ocean around Antarctica",
    "value": 21960000,
    "source": "https://en.wikipedia.org/wiki/Southern_Ocean",
-   "known": 3
+   "known": 3,
+   "as": "the Southern Ocean"
   },
   {
    "id": "area-57",
@@ -475,7 +483,7 @@
    "value": 30370000,
    "source": "https://en.wikipedia.org/wiki/Africa",
    "known": 1,
-   "fact": "Africa stretches across both the equator and the prime meridian."
+   "fact": "It crosses both the equator and the prime meridian"
   },
   {
    "id": "area-58",
@@ -484,7 +492,7 @@
    "value": 44579000,
    "source": "https://en.wikipedia.org/wiki/Asia",
    "known": 1,
-   "fact": "Roughly 60% of the world's people live in Asia."
+   "fact": "Roughly 60% of the world's people live here"
   },
   {
    "id": "area-59",
@@ -492,7 +500,8 @@
    "detail": "Ocean between Africa and Australia",
    "value": 70560000,
    "source": "https://en.wikipedia.org/wiki/Indian_Ocean",
-   "known": 2
+   "known": 2,
+   "as": "the Indian Ocean"
   },
   {
    "id": "area-60",
@@ -501,7 +510,8 @@
    "value": 106460000,
    "source": "https://en.wikipedia.org/wiki/Atlantic_Ocean",
    "known": 1,
-   "fact": "The Norse were the first known people to cross the Atlantic Ocean."
+   "fact": "The Norse were the first known people to cross it",
+   "as": "the Atlantic Ocean"
   },
   {
    "id": "area-61",
@@ -509,16 +519,18 @@
    "detail": "Every continent and island together",
    "value": 148940000,
    "source": "https://en.wikipedia.org/wiki/Earth",
-   "known": 2
+   "known": 2,
+   "as": "all land on Earth"
   },
   {
    "id": "area-62",
    "label": "Pacific Ocean",
-   "detail": "The biggest of the oceans",
+   "detail": "One of the world's oceans",
    "value": 165250000,
    "source": "https://en.wikipedia.org/wiki/Pacific_Ocean",
    "known": 1,
-   "fact": "The Pacific covers about 32% of the planet, more than all the land put together."
+   "fact": "About 32% of the planet, more than all the land together",
+   "as": "the Pacific Ocean"
   }
  ]
 }

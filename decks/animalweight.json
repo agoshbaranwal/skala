@@ -18,8 +18,9 @@
    "value": 0.0001,
    "known": 1,
    "source": "https://www.pbs.org/wnet/nature/animal-guide-honeybee/499",
-   "fact": "Honey bees are the most valuable helpful insects for farming and gardening.",
-   "factSource": "https://en.wikipedia.org/wiki/Honey_bee"
+   "fact": "The most valuable helpful insect for farming and gardens",
+   "factSource": "https://en.wikipedia.org/wiki/Honey_bee",
+   "as": "a honey bee"
   },
   {
    "id": "animalweight-2",
@@ -28,8 +29,9 @@
    "value": 0.0005,
    "known": 2,
    "source": "https://journeynorth.org/tm/symbolic/BonusMonarchMathAns.html",
-   "fact": "Monarchs fly thousands of miles south each autumn, then later generations make the trip back north.",
-   "factSource": "https://en.wikipedia.org/wiki/Monarch_butterfly"
+   "fact": "They fly thousands of miles south, later generations fly back",
+   "factSource": "https://en.wikipedia.org/wiki/Monarch_butterfly",
+   "as": "a monarch butterfly"
   },
   {
    "id": "animalweight-3",
@@ -38,8 +40,9 @@
    "value": 0.0021,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Suncus_etruscus",
-   "fact": "An Etruscan shrew eats about 1.5–2 times its own body weight every day.",
-   "factSource": "https://en.wikipedia.org/wiki/Etruscan_shrew"
+   "fact": "It eats about 1.5 to 2 times its body weight every day",
+   "factSource": "https://en.wikipedia.org/wiki/Etruscan_shrew",
+   "as": "an Etruscan shrew"
   },
   {
    "id": "animalweight-4",
@@ -48,8 +51,9 @@
    "value": 0.0044,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Calypte_anna",
-   "fact": "Garden plants and winter feeders let Anna's hummingbirds stay put instead of migrating.",
-   "factSource": "https://en.wikipedia.org/wiki/Anna%27s_hummingbird"
+   "fact": "Garden plants and winter feeders let it stay put, not migrate",
+   "factSource": "https://en.wikipedia.org/wiki/Anna%27s_hummingbird",
+   "as": "an Anna's hummingbird"
   },
   {
    "id": "animalweight-5",
@@ -58,8 +62,9 @@
    "value": 0.009,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Sorex_araneus",
-   "fact": "The common shrew is one of the few mammals that make venom.",
-   "factSource": "https://en.wikipedia.org/wiki/Common_shrew"
+   "fact": "One of the few mammals that make venom",
+   "factSource": "https://en.wikipedia.org/wiki/Common_shrew",
+   "as": "a common shrew"
   },
   {
    "id": "animalweight-6",
@@ -68,8 +73,9 @@
    "value": 0.01,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Myotis_lucifugus",
-   "fact": "Despite its name, the little brown bat is not closely related to the big brown bat.",
-   "factSource": "https://en.wikipedia.org/wiki/Little_brown_bat"
+   "fact": "It isn't closely related to the big brown bat",
+   "factSource": "https://en.wikipedia.org/wiki/Little_brown_bat",
+   "as": "a little brown bat"
   },
   {
    "id": "animalweight-8",
@@ -78,8 +84,9 @@
    "value": 0.0205,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Mus_musculus",
-   "fact": "The lab mouse is one of the most important animals for studying biology and medicine.",
-   "factSource": "https://en.wikipedia.org/wiki/House_mouse"
+   "fact": "Lab mice are among the most important animals in medicine",
+   "factSource": "https://en.wikipedia.org/wiki/House_mouse",
+   "as": "a house mouse"
   },
   {
    "id": "animalweight-7",
@@ -88,8 +95,9 @@
    "value": 0.0253,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Passer_domesticus",
-   "fact": "The house sparrow is the most widely spread wild bird in the world.",
-   "factSource": "https://en.wikipedia.org/wiki/House_sparrow"
+   "fact": "The most widespread wild bird in the world",
+   "factSource": "https://en.wikipedia.org/wiki/House_sparrow",
+   "as": "a house sparrow"
   },
   {
    "id": "animalweight-9",
@@ -98,8 +106,9 @@
    "value": 0.0532,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Meriones_unguiculatus",
-   "fact": "Gerbils only became pets in English-speaking countries after 1954, when they reached the United States.",
-   "factSource": "https://en.wikipedia.org/wiki/Mongolian_gerbil"
+   "fact": "In English-speaking countries, gerbils only became pets after 1954",
+   "factSource": "https://en.wikipedia.org/wiki/Mongolian_gerbil",
+   "as": "a Mongolian gerbil"
   },
   {
    "id": "animalweight-10",
@@ -107,7 +116,8 @@
    "detail": "Velvet-furred digger that lives underground",
    "value": 0.0925,
    "known": 2,
-   "source": "https://genomics.senescence.info/species/entry.php?species=Talpa_europaea"
+   "source": "https://genomics.senescence.info/species/entry.php?species=Talpa_europaea",
+   "as": "a European mole"
   },
   {
    "id": "animalweight-11",
@@ -116,8 +126,9 @@
    "value": 0.105,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Mesocricetus_auratus",
-   "fact": "Wild golden hamsters were named \"mister saddlebags\" in Arabic, after their huge cheek pouches.",
-   "factSource": "https://en.wikipedia.org/wiki/Golden_hamster"
+   "fact": "Arabic named them mister saddlebags for their huge cheek pouches",
+   "factSource": "https://en.wikipedia.org/wiki/Golden_hamster",
+   "as": "a golden hamster"
   },
   {
    "id": "animalweight-12",
@@ -126,8 +137,9 @@
    "value": 0.125,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Rousettus_aegyptiacus",
-   "fact": "Egyptian fruit bats usually roost in colonies with thousands of other bats.",
-   "factSource": "https://en.wikipedia.org/wiki/Egyptian_fruit_bat"
+   "fact": "They usually roost in colonies of thousands",
+   "factSource": "https://en.wikipedia.org/wiki/Egyptian_fruit_bat",
+   "as": "an Egyptian fruit bat"
   },
   {
    "id": "animalweight-13",
@@ -136,8 +148,9 @@
    "value": 0.255,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Callithrix_jacchus",
-   "fact": "The common marmoset was the first New World monkey to have its whole genome read.",
-   "factSource": "https://en.wikipedia.org/wiki/Common_marmoset"
+   "fact": "The first New World monkey to have its whole genome read",
+   "factSource": "https://en.wikipedia.org/wiki/Common_marmoset",
+   "as": "a common marmoset"
   },
   {
    "id": "animalweight-14",
@@ -146,8 +159,9 @@
    "value": 0.3,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Rattus_norvegicus",
-   "fact": "The brown rat lives on every continent except Antarctica.",
-   "factSource": "https://en.wikipedia.org/wiki/Brown_rat"
+   "fact": "It lives on every continent except Antarctica",
+   "factSource": "https://en.wikipedia.org/wiki/Brown_rat",
+   "as": "a brown rat"
   },
   {
    "id": "animalweight-15",
@@ -156,8 +170,9 @@
    "value": 0.359,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Columba_livia",
-   "fact": "About 1,000 breeds of domestic pigeon all come from the wild rock pigeon.",
-   "factSource": "https://en.wikipedia.org/wiki/Rock_pigeon"
+   "fact": "About 1,000 pigeon breeds all come from the wild rock pigeon",
+   "factSource": "https://en.wikipedia.org/wiki/Rock_pigeon",
+   "as": "a rock pigeon"
   },
   {
    "id": "animalweight-16",
@@ -166,8 +181,9 @@
    "value": 0.6425,
    "known": 2,
    "source": "https://genomics.senescence.info/species/entry.php?species=Chinchilla_lanigera",
-   "fact": "Chinchillas have the densest fur of any land mammal, with 50 hairs growing from each follicle.",
-   "factSource": "https://en.wikipedia.org/wiki/Chinchilla"
+   "fact": "The densest fur of any land mammal, 50 hairs per follicle",
+   "factSource": "https://en.wikipedia.org/wiki/Chinchilla",
+   "as": "a chinchilla"
   },
   {
    "id": "animalweight-17",
@@ -176,8 +192,9 @@
    "value": 0.728,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Cavia_porcellus",
-   "fact": "A guinea pig's front teeth never stop growing, so it must keep chewing to wear them down.",
-   "factSource": "https://en.wikipedia.org/wiki/Guinea_pig"
+   "fact": "Its front teeth never stop growing, so it keeps chewing",
+   "factSource": "https://en.wikipedia.org/wiki/Guinea_pig",
+   "as": "a guinea pig"
   },
   {
    "id": "animalweight-19",
@@ -186,8 +203,9 @@
    "value": 0.75,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Erinaceus_europaeus",
-   "fact": "A European hedgehog can have up to 6000 spines on its body.",
-   "factSource": "https://en.wikipedia.org/wiki/European_hedgehog"
+   "fact": "It can have up to 6000 spines",
+   "factSource": "https://en.wikipedia.org/wiki/European_hedgehog",
+   "as": "a European hedgehog"
   },
   {
    "id": "animalweight-18",
@@ -196,8 +214,9 @@
    "value": 0.776,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Suricata_suricatta",
-   "fact": "In a meerkat pack, the members who do not breed help look after the pups.",
-   "factSource": "https://en.wikipedia.org/wiki/Meerkat"
+   "fact": "Members that don't breed help look after the pups",
+   "factSource": "https://en.wikipedia.org/wiki/Meerkat",
+   "as": "a meerkat"
   },
   {
    "id": "animalweight-20",
@@ -206,8 +225,9 @@
    "value": 0.809,
    "known": 2,
    "source": "https://genomics.senescence.info/species/entry.php?species=Mustela_putorius",
-   "fact": "A ferret can have young with a wild European polecat, a clue that it is a tamed polecat.",
-   "factSource": "https://en.wikipedia.org/wiki/Ferret"
+   "fact": "It can have young with a wild polecat, a clue it's a tamed one",
+   "factSource": "https://en.wikipedia.org/wiki/Ferret",
+   "as": "a ferret"
   },
   {
    "id": "animalweight-21",
@@ -216,8 +236,9 @@
    "value": 0.925,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Saimiri_sciureus",
-   "fact": "The squirrel monkey's genus name Saimiri comes from Tupi words that mean small monkey.",
-   "factSource": "https://en.wikipedia.org/wiki/Squirrel_monkey"
+   "fact": "Saimiri comes from Tupi words meaning small monkey",
+   "factSource": "https://en.wikipedia.org/wiki/Squirrel_monkey",
+   "as": "a squirrel monkey"
   },
   {
    "id": "animalweight-22",
@@ -226,8 +247,9 @@
    "value": 1.048,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Anas_platyrhynchos",
-   "fact": "Mallards have been taken as far afield as New Zealand, Peru and the Falkland Islands.",
-   "factSource": "https://en.wikipedia.org/wiki/Mallard"
+   "fact": "They've been taken to New Zealand, Peru and the Falkland Islands",
+   "factSource": "https://en.wikipedia.org/wiki/Mallard",
+   "as": "a mallard"
   },
   {
    "id": "animalweight-23",
@@ -236,8 +258,9 @@
    "value": 1.175,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Pteropus_giganteus",
-   "fact": "The Indian flying fox is a huge bat that wakes at night to feast on ripe mangoes and bananas.",
-   "factSource": "https://en.wikipedia.org/wiki/Indian_flying_fox"
+   "fact": "A huge bat that feasts on ripe mangoes and bananas at night",
+   "factSource": "https://en.wikipedia.org/wiki/Indian_flying_fox",
+   "as": "an Indian flying fox"
   },
   {
    "id": "animalweight-24",
@@ -246,8 +269,9 @@
    "value": 1.8,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Oryctolagus_cuniculus",
-   "fact": "This rabbit comes from Spain, Portugal and France, but people have taken it to hundreds of places.",
-   "factSource": "https://en.wikipedia.org/wiki/European_rabbit"
+   "fact": "From Spain, Portugal and France, but taken to hundreds of places",
+   "factSource": "https://en.wikipedia.org/wiki/European_rabbit",
+   "as": "a European rabbit"
   },
   {
    "id": "animalweight-25",
@@ -256,8 +280,9 @@
    "value": 2.555,
    "known": 2,
    "source": "https://genomics.senescence.info/species/entry.php?species=Lemur_catta",
-   "fact": "In ring-tailed lemur troops, the females are the ones in charge.",
-   "factSource": "https://en.wikipedia.org/wiki/Ring-tailed_lemur"
+   "fact": "The females are in charge of the troop",
+   "factSource": "https://en.wikipedia.org/wiki/Ring-tailed_lemur",
+   "as": "a ring-tailed lemur"
   },
   {
    "id": "animalweight-26",
@@ -266,8 +291,9 @@
    "value": 2.686,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Bubo_bubo",
-   "fact": "A female Eurasian eagle-owl can have a wingspan of 188 centimetres, more than 6 feet.",
-   "factSource": "https://en.wikipedia.org/wiki/Eurasian_eagle-owl"
+   "fact": "A female's wingspan can reach 188 centimetres, over 6 feet",
+   "factSource": "https://en.wikipedia.org/wiki/Eurasian_eagle-owl",
+   "as": "a Eurasian eagle-owl"
   },
   {
    "id": "animalweight-27",
@@ -276,8 +302,9 @@
    "value": 3.0,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Didelphis_virginiana",
-   "fact": "The Virginia opossum is the northernmost marsupial in the world, living up into southern Canada.",
-   "factSource": "https://en.wikipedia.org/wiki/Virginia_opossum"
+   "fact": "The northernmost marsupial, living up into southern Canada",
+   "factSource": "https://en.wikipedia.org/wiki/Virginia_opossum",
+   "as": "a Virginia opossum"
   },
   {
    "id": "animalweight-28",
@@ -286,8 +313,9 @@
    "value": 3.175,
    "known": 2,
    "source": "https://genomics.senescence.info/species/entry.php?species=Haliaeetus_leucocephalus",
-   "fact": "Bald eagles build the largest tree nests ever recorded for any animal, up to 4 m deep.",
-   "factSource": "https://en.wikipedia.org/wiki/Bald_eagle"
+   "fact": "Their tree nests are the biggest ever recorded, up to 4 m deep",
+   "factSource": "https://en.wikipedia.org/wiki/Bald_eagle",
+   "as": "a bald eagle"
   },
   {
    "id": "animalweight-29",
@@ -296,8 +324,9 @@
    "value": 3.9,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Felis_catus",
-   "fact": "A cat can hear sounds too faint or too high-pitched for people, like the squeaks of small animals.",
-   "factSource": "https://en.wikipedia.org/wiki/Domestic_cat"
+   "fact": "Cats hear the squeaks of small animals that people can't",
+   "factSource": "https://en.wikipedia.org/wiki/Domestic_cat",
+   "as": "a domestic cat"
   },
   {
    "id": "animalweight-30",
@@ -306,8 +335,9 @@
    "value": 4.132,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Vulpes_vulpes",
-   "fact": "Despite the name, many red foxes are not red. Some are born in other colours.",
-   "factSource": "https://en.wikipedia.org/wiki/Red_fox"
+   "fact": "Many red foxes aren't red, some are born in other colours",
+   "factSource": "https://en.wikipedia.org/wiki/Red_fox",
+   "as": "a red fox"
   },
   {
    "id": "animalweight-31",
@@ -316,8 +346,9 @@
    "value": 4.2,
    "known": 2,
    "source": "https://genomics.senescence.info/species/entry.php?species=Pavo_cristatus",
-   "fact": "Strictly, only males are peacocks. Females are peahens, though many people call both peacocks.",
-   "factSource": "https://en.wikipedia.org/wiki/Indian_peafowl"
+   "fact": "Only males are peacocks, females are peahens",
+   "factSource": "https://en.wikipedia.org/wiki/Indian_peafowl",
+   "as": "an Indian peafowl"
   },
   {
    "id": "animalweight-32",
@@ -326,8 +357,9 @@
    "value": 5.5,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Dasypus_novemcinctus",
-   "fact": "A frightened nine-banded armadillo can jump 3–4 ft straight up into the air.",
-   "factSource": "https://en.wikipedia.org/wiki/Nine-banded_armadillo"
+   "fact": "A frightened one can jump 3 to 4 ft straight up",
+   "factSource": "https://en.wikipedia.org/wiki/Nine-banded_armadillo",
+   "as": "a nine-banded armadillo"
   },
   {
    "id": "animalweight-33",
@@ -336,8 +368,9 @@
    "value": 6.0,
    "known": 2,
    "source": "https://genomics.senescence.info/species/entry.php?species=Procyon_lotor",
-   "fact": "A raccoon can remember how to solve a task for at least three years.",
-   "factSource": "https://en.wikipedia.org/wiki/Raccoon"
+   "fact": "It can remember how to solve a task for at least three years",
+   "factSource": "https://en.wikipedia.org/wiki/Raccoon",
+   "as": "a raccoon"
   },
   {
    "id": "animalweight-34",
@@ -346,8 +379,9 @@
    "value": 8.235,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Macaca_mulatta",
-   "fact": "The rhesus macaque lives across a wider area than any other primate apart from humans.",
-   "factSource": "https://en.wikipedia.org/wiki/Rhesus_macaque"
+   "fact": "It lives across a wider area than any primate except humans",
+   "factSource": "https://en.wikipedia.org/wiki/Rhesus_macaque",
+   "as": "a rhesus macaque"
   },
   {
    "id": "animalweight-35",
@@ -356,8 +390,9 @@
    "value": 8.3,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Cygnus_olor",
-   "fact": "The mute swan is called mute simply because it is less vocal than other swans.",
-   "factSource": "https://en.wikipedia.org/wiki/Mute_swan"
+   "fact": "It's called mute because it's less vocal than other swans",
+   "factSource": "https://en.wikipedia.org/wiki/Mute_swan",
+   "as": "a mute swan"
   },
   {
    "id": "animalweight-36",
@@ -366,8 +401,9 @@
    "value": 11.0,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Canis_aureus",
-   "fact": "The golden jackal is closer kin to wolves and coyotes than to the other jackals.",
-   "factSource": "https://en.wikipedia.org/wiki/Golden_jackal"
+   "fact": "It's closer kin to wolves and coyotes than other jackals",
+   "factSource": "https://en.wikipedia.org/wiki/Golden_jackal",
+   "as": "a golden jackal"
   },
   {
    "id": "animalweight-37",
@@ -376,8 +412,9 @@
    "value": 13.0,
    "known": 2,
    "source": "https://genomics.senescence.info/species/entry.php?species=Meles_meles",
-   "fact": "Badgers dig underground passages 35–81 m long, with many chambers and entrances.",
-   "factSource": "https://en.wikipedia.org/wiki/European_badger"
+   "fact": "Badgers dig tunnels 35 to 81 m long with many chambers",
+   "factSource": "https://en.wikipedia.org/wiki/European_badger",
+   "as": "a European badger"
   },
   {
    "id": "animalweight-39",
@@ -386,8 +423,9 @@
    "value": 26.625,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Canis_lupus",
-   "fact": "A wolf can have fertile young with a coyote or a golden jackal.",
-   "factSource": "https://en.wikipedia.org/wiki/Gray_wolf"
+   "fact": "A wolf can have fertile young with a coyote or golden jackal",
+   "factSource": "https://en.wikipedia.org/wiki/Gray_wolf",
+   "as": "a gray wolf"
   },
   {
    "id": "animalweight-40",
@@ -396,8 +434,9 @@
    "value": 29.5,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Aptenodytes_forsteri",
-   "fact": "An emperor penguin can stay underwater about 20 minutes and dive 535 m deep.",
-   "factSource": "https://en.wikipedia.org/wiki/Emperor_penguin"
+   "fact": "It can stay under about 20 minutes and dive 535 m",
+   "factSource": "https://en.wikipedia.org/wiki/Emperor_penguin",
+   "as": "an emperor penguin"
   },
   {
    "id": "animalweight-41",
@@ -406,8 +445,9 @@
    "value": 38.925,
    "known": 2,
    "source": "https://genomics.senescence.info/species/entry.php?species=Dromaius_novaehollandiae",
-   "fact": "The emu can sprint at 48 km/h and can go for weeks without eating.",
-   "factSource": "https://en.wikipedia.org/wiki/Emu"
+   "fact": "It can sprint at 48 km/h and go weeks without eating",
+   "factSource": "https://en.wikipedia.org/wiki/Emu",
+   "as": "an emu"
   },
   {
    "id": "animalweight-42",
@@ -416,8 +456,9 @@
    "value": 44.984,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Pan_troglodytes",
-   "fact": "A chimp group can have over 200 members, but they travel in much smaller parties by day.",
-   "factSource": "https://en.wikipedia.org/wiki/Chimpanzee"
+   "fact": "Groups can top 200, but by day they travel in smaller parties",
+   "factSource": "https://en.wikipedia.org/wiki/Chimpanzee",
+   "as": "a chimpanzee"
   },
   {
    "id": "animalweight-43",
@@ -426,8 +467,9 @@
    "value": 53.5,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Acinonyx_jubatus",
-   "fact": "The cheetah is the fastest land animal, built for speed with strong hind legs and a long lower spine.",
-   "factSource": "https://en.wikipedia.org/wiki/Cheetah"
+   "fact": "The fastest land animal, with strong hind legs",
+   "factSource": "https://en.wikipedia.org/wiki/Cheetah",
+   "as": "a cheetah"
   },
   {
    "id": "animalweight-44",
@@ -436,8 +478,9 @@
    "value": 53.75,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Panthera_pardus",
-   "fact": "Leopards used to live all across Europe, long ago.",
-   "factSource": "https://en.wikipedia.org/wiki/Leopard"
+   "fact": "Leopards used to live all across Europe",
+   "factSource": "https://en.wikipedia.org/wiki/Leopard",
+   "as": "a leopard"
   },
   {
    "id": "animalweight-38",
@@ -446,8 +489,9 @@
    "value": 55.0,
    "known": 2,
    "source": "https://genomics.senescence.info/species/entry.php?species=Hydrochoerus_hydrochaeris",
-   "fact": "Capybaras usually live in groups of 10–20, but some groups hold as many as 100.",
-   "factSource": "https://en.wikipedia.org/wiki/Capybara"
+   "fact": "Usually 10 to 20 live together, but some groups hit 100",
+   "factSource": "https://en.wikipedia.org/wiki/Capybara",
+   "as": "a capybara"
   },
   {
    "id": "animalweight-46",
@@ -456,8 +500,9 @@
    "value": 62.035,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Homo_sapiens",
-   "fact": "Of all the primates, humans are the most abundant and the most widespread.",
-   "factSource": "https://en.wikipedia.org/wiki/Human"
+   "fact": "Humans are the most abundant and widespread primate",
+   "factSource": "https://en.wikipedia.org/wiki/Human",
+   "as": "a human"
   },
   {
    "id": "animalweight-45",
@@ -465,7 +510,8 @@
    "detail": "Tawny American big cat with many names",
    "value": 63.0,
    "known": 2,
-   "source": "https://genomics.senescence.info/species/entry.php?species=Puma_concolor"
+   "source": "https://genomics.senescence.info/species/entry.php?species=Puma_concolor",
+   "as": "a puma"
   },
   {
    "id": "animalweight-47",
@@ -474,8 +520,9 @@
    "value": 64.475,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Pongo_pygmaeus",
-   "fact": "A third orangutan species was only identified for certain in 2017.",
-   "factSource": "https://en.wikipedia.org/wiki/Orangutan"
+   "fact": "A third species was only confirmed in 2017",
+   "factSource": "https://en.wikipedia.org/wiki/Orangutan",
+   "as": "an orangutan"
   },
   {
    "id": "animalweight-48",
@@ -484,8 +531,9 @@
    "value": 81.15,
    "known": 2,
    "source": "https://genomics.senescence.info/species/entry.php?species=Panthera_onca",
-   "fact": "The jaguar is the biggest cat in the Americas and the third largest cat in the world.",
-   "factSource": "https://en.wikipedia.org/wiki/Jaguar"
+   "fact": "The biggest cat in the Americas, third largest in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Jaguar",
+   "as": "a jaguar"
   },
   {
    "id": "animalweight-52",
@@ -494,8 +542,9 @@
    "value": 101.25,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Rangifer_tarandus",
-   "fact": "Reindeer are unique among deer because the females can grow antlers too.",
-   "factSource": "https://en.wikipedia.org/wiki/Reindeer"
+   "fact": "Females grow antlers too, unlike other deer",
+   "factSource": "https://en.wikipedia.org/wiki/Reindeer",
+   "as": "a reindeer"
   },
   {
    "id": "animalweight-53",
@@ -504,8 +553,9 @@
    "value": 111.0,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Struthio_camelus",
-   "fact": "An ostrich lays the largest eggs of any living land animal and can run at 70 km/h.",
-   "factSource": "https://en.wikipedia.org/wiki/Ostrich"
+   "fact": "It lays the biggest eggs of any living land animal, runs 70 km/h",
+   "factSource": "https://en.wikipedia.org/wiki/Ostrich",
+   "as": "an ostrich"
   },
   {
    "id": "animalweight-49",
@@ -514,8 +564,9 @@
    "value": 117.5,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Ailuropoda_melanoleuca",
-   "fact": "A giant panda's thumb helps it hold bamboo in place while it eats.",
-   "factSource": "https://en.wikipedia.org/wiki/Giant_panda"
+   "fact": "Its thumb helps it hold bamboo while it eats",
+   "factSource": "https://en.wikipedia.org/wiki/Giant_panda",
+   "as": "a giant panda"
   },
   {
    "id": "animalweight-50",
@@ -524,8 +575,9 @@
    "value": 139.842,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Gorilla_gorilla",
-   "fact": "Among living primates, only the eastern gorilla is bigger than the western gorilla.",
-   "factSource": "https://en.wikipedia.org/wiki/Western_gorilla"
+   "fact": "Only the eastern gorilla is bigger among living primates",
+   "factSource": "https://en.wikipedia.org/wiki/Western_gorilla",
+   "as": "a western gorilla"
   },
   {
    "id": "animalweight-51",
@@ -534,8 +586,9 @@
    "value": 164.998,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Equus_asinus",
-   "fact": "People in Africa first tamed donkeys some 5000–7000 years ago.",
-   "factSource": "https://en.wikipedia.org/wiki/Donkey"
+   "fact": "First tamed in Africa some 5000 to 7000 years ago",
+   "factSource": "https://en.wikipedia.org/wiki/Donkey",
+   "as": "a donkey"
   },
   {
    "id": "animalweight-56",
@@ -544,8 +597,9 @@
    "value": 250.0,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Tapirus_terrestris",
-   "fact": "The lowland tapir is the largest land mammal native to the Amazon.",
-   "factSource": "https://en.wikipedia.org/wiki/Lowland_tapir"
+   "fact": "The largest land mammal native to the Amazon",
+   "factSource": "https://en.wikipedia.org/wiki/Lowland_tapir",
+   "as": "a lowland tapir"
   },
   {
    "id": "animalweight-54",
@@ -554,8 +608,9 @@
    "value": 277.5,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Ursus_arctos",
-   "fact": "The brown bear has big hump muscles, unique among bears, that help it dig through dirt.",
-   "factSource": "https://en.wikipedia.org/wiki/Brown_bear"
+   "fact": "Its hump muscles, unique among bears, help it dig",
+   "factSource": "https://en.wikipedia.org/wiki/Brown_bear",
+   "as": "a brown bear"
   },
   {
    "id": "animalweight-55",
@@ -564,8 +619,9 @@
    "value": 280.0,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Equus_quagga",
-   "fact": "The quagga was once thought to be its own species, but it is a kind of plains zebra.",
-   "factSource": "https://en.wikipedia.org/wiki/Plains_zebra"
+   "fact": "Once thought a separate species, the quagga is a plains zebra",
+   "factSource": "https://en.wikipedia.org/wiki/Plains_zebra",
+   "as": "a plains zebra"
   },
   {
    "id": "animalweight-57",
@@ -574,8 +630,9 @@
    "value": 386.0,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Alces_alces",
-   "fact": "Only the American bison outweighs the moose among North America's land animals.",
-   "factSource": "https://en.wikipedia.org/wiki/Moose"
+   "fact": "Only the American bison outweighs it in North America",
+   "factSource": "https://en.wikipedia.org/wiki/Moose",
+   "as": "a moose"
   },
   {
    "id": "animalweight-58",
@@ -584,8 +641,9 @@
    "value": 434.0,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Camelus_dromedarius",
-   "fact": "A dromedary can lose more than 30% of the water in its body and still manage in the desert.",
-   "factSource": "https://en.wikipedia.org/wiki/Dromedary_camel"
+   "fact": "It can lose over 30% of its body water and still cope",
+   "factSource": "https://en.wikipedia.org/wiki/Dromedary_camel",
+   "as": "a dromedary camel"
   },
   {
    "id": "animalweight-59",
@@ -594,8 +652,9 @@
    "value": 475.0,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Ursus_maritimus",
-   "fact": "A polar bear's fur looks white or yellowish, but its skin underneath is black.",
-   "factSource": "https://en.wikipedia.org/wiki/Polar_bear"
+   "fact": "Its fur looks white or yellowish but its skin is black",
+   "factSource": "https://en.wikipedia.org/wiki/Polar_bear",
+   "as": "a polar bear"
   },
   {
    "id": "animalweight-60",
@@ -604,8 +663,9 @@
    "value": 630.0,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Bison_bison",
-   "fact": "Bison once roamed a huge grassland belt that ran from Alaska south to the Gulf of Mexico.",
-   "factSource": "https://en.wikipedia.org/wiki/American_bison"
+   "fact": "They roamed grassland from Alaska south to the Gulf of Mexico",
+   "factSource": "https://en.wikipedia.org/wiki/American_bison",
+   "as": "an American bison"
   },
   {
    "id": "animalweight-61",
@@ -614,8 +674,9 @@
    "value": 725.0,
    "known": 2,
    "source": "https://genomics.senescence.info/species/entry.php?species=Bubalus_bubalis",
-   "fact": "Water buffalo were already being traded from the Indus Valley to Mesopotamia in 2500 BC.",
-   "factSource": "https://en.wikipedia.org/wiki/Water_buffalo"
+   "fact": "Already traded from the Indus Valley to Mesopotamia in 2500 BC",
+   "factSource": "https://en.wikipedia.org/wiki/Water_buffalo",
+   "as": "a water buffalo"
   },
   {
    "id": "animalweight-62",
@@ -624,8 +685,9 @@
    "value": 800.0,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Giraffa_camelopardalis",
-   "fact": "The okapi is the giraffe's closest living relative.",
-   "factSource": "https://en.wikipedia.org/wiki/Giraffe"
+   "fact": "The okapi is its closest living relative",
+   "factSource": "https://en.wikipedia.org/wiki/Giraffe",
+   "as": "a giraffe"
   },
   {
    "id": "animalweight-63",
@@ -634,8 +696,9 @@
    "value": 1012.5,
    "known": 2,
    "source": "https://genomics.senescence.info/species/entry.php?species=Odobenus_rosmarus",
-   "fact": "Only the two elephant seal species are bigger than adult male Pacific walruses.",
-   "factSource": "https://en.wikipedia.org/wiki/Walrus"
+   "fact": "Only elephant seals are bigger than adult male Pacific walruses",
+   "factSource": "https://en.wikipedia.org/wiki/Walrus",
+   "as": "a walrus"
   },
   {
    "id": "animalweight-64",
@@ -644,8 +707,9 @@
    "value": 1602.33,
    "known": 2,
    "source": "https://genomics.senescence.info/species/entry.php?species=Rhinoceros_unicornis",
-   "fact": "An Indian rhino's upper legs and shoulders are covered in wart-like bumps.",
-   "factSource": "https://en.wikipedia.org/wiki/Indian_rhinoceros"
+   "fact": "Its upper legs and shoulders are covered in wart-like bumps",
+   "factSource": "https://en.wikipedia.org/wiki/Indian_rhinoceros",
+   "as": "an Indian rhinoceros"
   },
   {
    "id": "animalweight-65",
@@ -654,8 +718,9 @@
    "value": 2175.0,
    "known": 2,
    "source": "https://genomics.senescence.info/species/entry.php?species=Ceratotherium_simum",
-   "fact": "The white rhino is the biggest rhino and the most social of all rhino species.",
-   "factSource": "https://en.wikipedia.org/wiki/White_rhinoceros"
+   "fact": "The biggest rhino and the most social",
+   "factSource": "https://en.wikipedia.org/wiki/White_rhinoceros",
+   "as": "a white rhinoceros"
   },
   {
    "id": "animalweight-66",
@@ -664,8 +729,9 @@
    "value": 3178.0,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Elephas_maximus",
-   "fact": "The Asian elephant is highly intelligent and self-aware, with a large, well developed brain.",
-   "factSource": "https://en.wikipedia.org/wiki/Asian_elephant"
+   "fact": "Highly intelligent and self-aware, with a large brain",
+   "factSource": "https://en.wikipedia.org/wiki/Asian_elephant",
+   "as": "an Asian elephant"
   },
   {
    "id": "animalweight-67",
@@ -674,8 +740,9 @@
    "value": 3987.5,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Orcinus_orca",
-   "fact": "The orca, or killer whale, is really the biggest member of the dolphin family.",
-   "factSource": "https://en.wikipedia.org/wiki/Orca"
+   "fact": "It's really the biggest member of the dolphin family",
+   "factSource": "https://en.wikipedia.org/wiki/Orca",
+   "as": "an orca"
   },
   {
    "id": "animalweight-68",
@@ -684,8 +751,9 @@
    "value": 4800.0,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Loxodonta_africana",
-   "fact": "Loxodonta, the African elephant group's name, points to lozenge-shaped enamel on the molar teeth.",
-   "factSource": "https://en.wikipedia.org/wiki/African_elephant"
+   "fact": "Its group name Loxodonta points to lozenge-shaped molar enamel",
+   "factSource": "https://en.wikipedia.org/wiki/African_elephant",
+   "as": "an African elephant"
   },
   {
    "id": "animalweight-69",
@@ -694,8 +762,9 @@
    "value": 28500.0,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Physeter_macrocephalus",
-   "fact": "A sperm whale can dive 2,250 metres down, the third deepest of any mammal.",
-   "factSource": "https://en.wikipedia.org/wiki/Sperm_whale"
+   "fact": "It can dive 2,250 metres, the third deepest of any mammal",
+   "factSource": "https://en.wikipedia.org/wiki/Sperm_whale",
+   "as": "a sperm whale"
   },
   {
    "id": "animalweight-70",
@@ -704,8 +773,9 @@
    "value": 30000.0,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Megaptera_novaeangliae",
-   "fact": "A male humpback whale sings a complex song that can last from 4 to 33 minutes.",
-   "factSource": "https://en.wikipedia.org/wiki/Humpback_whale"
+   "fact": "A male sings a complex song lasting 4 to 33 minutes",
+   "factSource": "https://en.wikipedia.org/wiki/Humpback_whale",
+   "as": "a humpback whale"
   },
   {
    "id": "animalweight-71",
@@ -714,8 +784,9 @@
    "value": 136000.0,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Balaenoptera_musculus",
-   "fact": "The blue whale is the biggest animal known ever to have existed, and it is a marine mammal.",
-   "factSource": "https://en.wikipedia.org/wiki/Blue_whale"
+   "fact": "The biggest animal known to have existed, and a marine mammal",
+   "factSource": "https://en.wikipedia.org/wiki/Blue_whale",
+   "as": "a blue whale"
   }
  ]
 }

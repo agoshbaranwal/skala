@@ -6,7 +6,7 @@ Written 9 Nov 2026 to paste into each store. Standard words, no claims we can't 
 - **App name (30 characters max on both stores):** Triviw: Put Things in Order
 - **Short name / launcher name:** Triviw
 - **Subtitle (App Store, 30 max):** Daily trivia, in order
-- **Short description (Play, 80 max):** Put things in order by price, speed, height and year. A new puzzle every day.
+- **Short description (Play, 80 max):** Put things in order by price, speed, height and year. A new one every day
 
 ## Full description (Play 4,000 max; App Store 4,000 max)
 Which costs more, a Stradivarius or a Boeing? Which is taller, the Eiffel Tower or the Golden Gate Bridge?
@@ -17,7 +17,7 @@ a year. Place it on the path where you think it belongs, then watch the number r
 path grows. Get it wrong and it slides to where it really goes, with the fact that makes it interesting.
 
 EVERY DAY
-- Today's puzzle: 8 tiles, the same for everyone. Share your result without giving the answers away.
+- Today's trivia: 8 tiles, the same for everyone. Share your result without giving the answers away.
 - A streak of days. Play any game to keep it. Earn a streak freeze every 7 days, and if a streak ends after a
   day or two away, finish 3 games to bring it back.
 

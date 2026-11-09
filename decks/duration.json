@@ -18,7 +18,8 @@
    "value": 0.001,
    "source": "https://en.wikipedia.org/wiki/Flash_(photography)",
    "known": 1,
-   "fact": "A camera flash is quick enough to freeze the wings of a hummingbird hawk-moth."
+   "fact": "Quick enough to freeze a hummingbird hawk moth's wings",
+   "as": "a camera flash"
   },
   {
    "id": "duration-2",
@@ -27,7 +28,8 @@
    "value": 0.007,
    "source": "https://en.wikipedia.org/wiki/Finger_snapping",
    "known": 1,
-   "fact": "A finger snap takes seven milliseconds, while a blink of an eye takes 150."
+   "fact": "A snap takes seven milliseconds, a blink takes 150",
+   "as": "a finger snap"
   },
   {
    "id": "duration-3",
@@ -35,7 +37,8 @@
    "detail": "A single picture in a standard cinema film",
    "value": 0.0417,
    "source": "https://en.wikipedia.org/wiki/Frame_rate",
-   "known": 2
+   "known": 2,
+   "as": "one frame of film"
   },
   {
    "id": "duration-4",
@@ -43,7 +46,8 @@
    "detail": "The leaf trap closing on an insect",
    "value": 0.1,
    "source": "https://en.wikipedia.org/wiki/Venus_flytrap",
-   "known": 2
+   "known": 2,
+   "as": "a Venus flytrap snap"
   },
   {
    "id": "duration-5",
@@ -52,7 +56,8 @@
    "value": 0.52,
    "source": "https://en.wikipedia.org/wiki/Lightning",
    "known": 1,
-   "fact": "The air around a lightning flash heats up to about 30,000 °C."
+   "fact": "The air around it heats to about 30,000 °C",
+   "as": "a lightning flash"
   },
   {
    "id": "duration-6",
@@ -60,7 +65,8 @@
    "detail": "One full beat of a resting adult heart",
    "value": 0.8,
    "source": "https://en.wikipedia.org/wiki/Cardiac_cycle",
-   "known": 1
+   "known": 1,
+   "as": "a heartbeat"
   },
   {
    "id": "duration-7",
@@ -68,7 +74,8 @@
    "detail": "Light travelling from the Moon to us",
    "value": 1.28,
    "source": "https://en.wikipedia.org/wiki/Lunar_distance",
-   "known": 3
+   "known": 3,
+   "as": "moonlight's trip to Earth"
   },
   {
    "id": "duration-8",
@@ -76,7 +83,8 @@
    "detail": "McLaren's fastest tyre change, Qatar 2023",
    "value": 1.8,
    "source": "https://en.wikipedia.org/wiki/Pit_stop",
-   "known": 2
+   "known": 2,
+   "as": "the F1 pit stop record"
   },
   {
    "id": "duration-9",
@@ -84,7 +92,8 @@
    "detail": "Fastest official solve of the classic cube",
    "value": 2.51,
    "source": "https://en.wikipedia.org/wiki/Rubik%27s_Cube",
-   "known": 2
+   "known": 2,
+   "as": "the Rubik's Cube record"
   },
   {
    "id": "duration-10",
@@ -93,7 +102,8 @@
    "value": 6,
    "source": "https://en.wikipedia.org/wiki/Yawn",
    "known": 1,
-   "fact": "Almost all backboned animals yawn, and that even includes fish."
+   "fact": "Almost all backboned animals yawn, even fish",
+   "as": "a yawn"
   },
   {
    "id": "duration-11",
@@ -101,7 +111,8 @@
    "detail": "Time a rodeo rider must stay on to score",
    "value": 8,
    "source": "https://en.wikipedia.org/wiki/Bull_riding",
-   "known": 2
+   "known": 2,
+   "as": "a bull ride"
   },
   {
    "id": "duration-12",
@@ -117,7 +128,8 @@
    "detail": "Orville's first powered hop, 1903",
    "value": 12,
    "source": "https://en.wikipedia.org/wiki/Wright_Flyer",
-   "known": 3
+   "known": 3,
+   "as": "the Wright brothers' first flight"
   },
   {
    "id": "duration-14",
@@ -125,7 +137,8 @@
    "detail": "Fastest men's swim, long-course pool",
    "value": 20.88,
    "source": "https://en.wikipedia.org/wiki/List_of_world_records_in_swimming",
-   "known": 3
+   "known": 3,
+   "as": "the 50 m freestyle record"
   },
   {
    "id": "duration-15",
@@ -133,7 +146,8 @@
    "detail": "Time a team has to attempt a shot",
    "value": 24,
    "source": "https://en.wikipedia.org/wiki/Shot_clock",
-   "known": 2
+   "known": 2,
+   "as": "the NBA shot clock"
   },
   {
    "id": "duration-16",
@@ -149,7 +163,8 @@
    "detail": "Scheduled hop between two Orkney islands",
    "value": 90,
    "source": "https://en.wikipedia.org/wiki/Westray_to_Papa_Westray_flight",
-   "known": 2
+   "known": 2,
+   "as": "the shortest airline flight"
   },
   {
    "id": "duration-18",
@@ -174,7 +189,7 @@
    "value": 183,
    "source": "https://en.wikipedia.org/wiki/Imagine_(John_Lennon_song)",
    "known": 1,
-   "fact": "Imagine only came out as a single in Britain in 1975, to promote a compilation."
+   "fact": "Only a single in Britain in 1975, to promote a compilation"
   },
   {
    "id": "duration-21",
@@ -191,7 +206,7 @@
    "value": 219,
    "source": "https://en.wikipedia.org/wiki/Gangnam_Style",
    "known": 1,
-   "fact": "'Gangnam Style' is also a word for a new-money lifestyle linked to one part of Seoul."
+   "fact": "Also a word for a new money lifestyle linked to one part of Seoul"
   },
   {
    "id": "duration-23",
@@ -216,7 +231,7 @@
    "value": 355,
    "source": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody",
    "known": 1,
-   "fact": "Freddie Mercury called Bohemian Rhapsody a 'mock opera' built from three songs."
+   "fact": "Freddie Mercury called it a mock opera built from three songs"
   },
   {
    "id": "duration-26",
@@ -225,7 +240,7 @@
    "value": 390,
    "source": "https://en.wikipedia.org/wiki/Hotel_California_(song)",
    "known": 1,
-   "fact": "In 1998, readers of Guitarist voted its guitar solo the best of all time."
+   "fact": "Readers of Guitarist voted its solo the best ever in 1998"
   },
   {
    "id": "duration-27",
@@ -234,15 +249,16 @@
    "value": 432,
    "source": "https://en.wikipedia.org/wiki/Hey_Jude",
    "known": 1,
-   "fact": "The 'na-na-na' ending of Hey Jude goes on for over four minutes."
+   "fact": "The na na na ending goes on for over four minutes"
   },
   {
    "id": "duration-28",
    "label": "Total solar eclipse",
-   "detail": "The longest totality that is possible",
+   "detail": "The longest totality possible",
    "value": 452,
    "source": "https://en.wikipedia.org/wiki/Solar_eclipse",
-   "known": 2
+   "known": 2,
+   "as": "a total solar eclipse"
   },
   {
    "id": "duration-29",
@@ -250,7 +266,8 @@
    "detail": "Light leaving the Sun until it reaches us",
    "value": 499,
    "source": "https://en.wikipedia.org/wiki/Astronomical_unit",
-   "known": 1
+   "known": 1,
+   "as": "sunlight's trip to Earth"
   },
   {
    "id": "duration-30",
@@ -266,7 +283,8 @@
    "detail": "The time limit on the main TED stage",
    "value": 1080,
    "source": "https://www.inc.com/carmine-gallo/why-your-next-pitch-should-follow-teds-18-minute-rule.html",
-   "known": 2
+   "known": 2,
+   "as": "a TED talk"
   },
   {
    "id": "duration-32",
@@ -290,7 +308,8 @@
    "detail": "Regulation playing time on the game clock",
    "value": 2880,
    "source": "https://en.wikipedia.org/wiki/Basketball",
-   "known": 2
+   "known": 2,
+   "as": "an NBA game"
   },
   {
    "id": "duration-35",
@@ -298,7 +317,8 @@
    "detail": "Regulation playing time, three periods",
    "value": 3600,
    "source": "https://en.wikipedia.org/wiki/Ice_hockey",
-   "known": 2
+   "known": 2,
+   "as": "an ice hockey game"
   },
   {
    "id": "duration-36",
@@ -307,7 +327,7 @@
    "value": 4860,
    "source": "https://en.wikipedia.org/wiki/Toy_Story",
    "known": 1,
-   "fact": "Toy Story was the first feature film made entirely with computer animation."
+   "fact": "The first feature film made fully with computer animation"
   },
   {
    "id": "duration-37",
@@ -316,7 +336,8 @@
    "value": 5400,
    "source": "https://en.wikipedia.org/wiki/Association_football",
    "known": 1,
-   "fact": "About 250 million people play football, in over 200 countries and territories."
+   "fact": "About 250 million play it, in over 200 countries",
+   "as": "a football match"
   },
   {
    "id": "duration-38",
@@ -340,7 +361,8 @@
    "detail": "Armstrong and Aldrin outside the lander",
    "value": 9100,
    "source": "https://en.wikipedia.org/wiki/Apollo_11",
-   "known": 2
+   "known": 2,
+   "as": "the first moonwalk"
   },
   {
    "id": "duration-41",
@@ -357,7 +379,7 @@
    "value": 10860,
    "source": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
    "known": 1,
-   "fact": "Avengers: Endgame is one of the most expensive films ever made."
+   "fact": "One of the most expensive films ever made"
   },
   {
    "id": "duration-43",
@@ -373,7 +395,8 @@
    "detail": "Wimbledon men's final, 2019",
    "value": 17820,
    "source": "https://en.wikipedia.org/wiki/2019_Wimbledon_Championships_%E2%80%93_Men%27s_singles_final",
-   "known": 3
+   "known": 3,
+   "as": "the Djokovic v Federer final"
   },
   {
    "id": "duration-45",
@@ -381,7 +404,8 @@
    "detail": "One spin of the giant planet, noon to noon",
    "value": 35733,
    "source": "https://en.wikipedia.org/wiki/Jupiter",
-   "known": 3
+   "known": 3,
+   "as": "a day on Jupiter"
   },
   {
    "id": "duration-46",
@@ -389,7 +413,8 @@
    "detail": "Isner v Mahut, Wimbledon 2010",
    "value": 39900,
    "source": "https://en.wikipedia.org/wiki/Isner%E2%80%93Mahut_match_at_the_2010_Wimbledon_Championships",
-   "known": 3
+   "known": 3,
+   "as": "the longest tennis match"
   },
   {
    "id": "duration-47",
@@ -406,7 +431,8 @@
    "value": 88775,
    "source": "https://en.wikipedia.org/wiki/Mars_sol",
    "known": 1,
-   "fact": "A day on Mars is about 24 hours, 39 minutes and 35 seconds long."
+   "fact": "About 24 hours, 39 minutes and 35 seconds long",
+   "as": "a day on Mars"
   },
   {
    "id": "duration-49",
@@ -414,7 +440,8 @@
    "detail": "Total riding time of the 2024 winner",
    "value": 301136,
    "source": "https://en.wikipedia.org/wiki/2024_Tour_de_France",
-   "known": 2
+   "known": 2,
+   "as": "a Tour de France win"
   },
   {
    "id": "duration-50",
@@ -422,7 +449,8 @@
    "detail": "Longest a single match is scheduled for",
    "value": 432000,
    "source": "https://en.wikipedia.org/wiki/Test_cricket",
-   "known": 2
+   "known": 2,
+   "as": "a test cricket match"
   },
   {
    "id": "duration-51",
@@ -430,7 +458,8 @@
    "detail": "Launch to splashdown, first Moon landing",
    "value": 703115,
    "source": "https://en.wikipedia.org/wiki/Apollo_11",
-   "known": 2
+   "known": 2,
+   "as": "the Apollo 11 mission"
   },
   {
    "id": "duration-52",
@@ -439,7 +468,8 @@
    "value": 1468800,
    "source": "https://en.wikipedia.org/wiki/2024_Summer_Olympics",
    "known": 1,
-   "fact": "Athletes were paraded by boat along the Seine at the first stadium-free opening ceremony."
+   "fact": "Athletes went by boat on the Seine, a first with no stadium",
+   "as": "the Paris Olympics"
   },
   {
    "id": "duration-53",
@@ -447,7 +477,8 @@
    "detail": "One lap around Earth, against the stars",
    "value": 2360621,
    "source": "https://en.wikipedia.org/wiki/Orbit_of_the_Moon",
-   "known": 1
+   "known": 1,
+   "as": "the Moon's orbit"
   },
   {
    "id": "duration-54",
@@ -456,7 +487,8 @@
    "value": 2505600,
    "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
    "known": 1,
-   "fact": "The 2022 World Cup was the first to be held in the Middle East and the Arabian Peninsula."
+   "fact": "The 2022 one was the first in the Middle East and Arabian Peninsula",
+   "as": "the FIFA World Cup"
   },
   {
    "id": "duration-55",
@@ -472,7 +504,8 @@
    "detail": "One trip of the closest planet around the Sun",
    "value": 7600530,
    "source": "https://en.wikipedia.org/wiki/Mercury_(planet)",
-   "known": 3
+   "known": 3,
+   "as": "a year on Mercury"
   },
   {
    "id": "duration-57",
@@ -480,7 +513,8 @@
    "detail": "One spin of the planet on its axis",
    "value": 20997153,
    "source": "https://en.wikipedia.org/wiki/Venus",
-   "known": 3
+   "known": 3,
+   "as": "a day on Venus"
   },
   {
    "id": "duration-58",
@@ -488,7 +522,8 @@
    "detail": "Typical term, counted from the last period",
    "value": 24192000,
    "source": "https://en.wikipedia.org/wiki/Pregnancy",
-   "known": 1
+   "known": 1,
+   "as": "a human pregnancy"
   },
   {
    "id": "duration-59",
@@ -497,7 +532,7 @@
    "value": 31558150,
    "source": "https://en.wikipedia.org/wiki/Year",
    "known": 1,
-   "fact": "A year on Earth is about 365 days, 5 hours, 48 minutes and 45 seconds."
+   "fact": "About 365 days, 5 hours, 48 minutes and 45 seconds"
   },
   {
    "id": "duration-60",
@@ -505,7 +540,8 @@
    "detail": "One orbit of the Sun by the red planet",
    "value": 59355072,
    "source": "https://en.wikipedia.org/wiki/Mars",
-   "known": 2
+   "known": 2,
+   "as": "a year on Mars"
   }
  ]
 }

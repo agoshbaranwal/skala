@@ -32,17 +32,17 @@
    "value": 87000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
-   "fact": "Rockstar's Wild West game took over eight years to make and became one of the most expensive ever.",
+   "fact": "Over eight years to make, and one of the most expensive ever",
    "factSource": "https://en.wikipedia.org/wiki/Red_Dead_Redemption_2"
   },
   {
    "id": "gamesales-4",
    "label": "Wii Sports",
-   "detail": "Motion-controlled sports bundle, 2006",
+   "detail": "A motion-controlled sports game, 2006",
    "value": 82900000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
-   "fact": "Wii Sports came free with the Wii in most places, but not in Japan or Korea.",
+   "fact": "Free with the Wii in most places, but not Japan or Korea",
    "factSource": "https://en.wikipedia.org/wiki/Wii_Sports"
   },
   {
@@ -52,7 +52,7 @@
    "value": 79990000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
-   "fact": "In Mario Kart, anti-gravity sections let you drive up walls and on ceilings.",
+   "fact": "Some sections let you drive up walls and on ceilings",
    "factSource": "https://en.wikipedia.org/wiki/Mario_Kart_8"
   },
   {
@@ -62,7 +62,7 @@
    "value": 75000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
-   "fact": "PUBG began as mods made by Brendan Greene, who is known online as PlayerUnknown.",
+   "fact": "Began as mods by Brendan Greene, known online as PlayerUnknown",
    "factSource": "https://en.wikipedia.org/wiki/PUBG:_Battlegrounds"
   },
   {
@@ -80,7 +80,7 @@
    "value": 65000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
-   "fact": "CD Projekt's Witcher game is set in a fantasy world based on Slavic folklore.",
+   "fact": "Set in a fantasy world based on Slavic folklore",
    "factSource": "https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt"
   },
   {
@@ -90,7 +90,7 @@
    "value": 58000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
-   "fact": "In the first Super Mario Bros., Bowser was still called King Koopa and the princess was Toadstool.",
+   "fact": "Bowser was still King Koopa and the princess was Toadstool",
    "factSource": "https://en.wikipedia.org/wiki/Super_Mario_Bros."
   },
   {
@@ -100,7 +100,7 @@
    "value": 50290000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
-   "fact": "Animal Crossing: New Horizons started development in 2012, right after New Leaf came out.",
+   "fact": "Development started in 2012, right after New Leaf came out",
    "factSource": "https://en.wikipedia.org/wiki/Animal_Crossing:_New_Horizons"
   },
   {
@@ -110,13 +110,13 @@
    "value": 47440000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
-   "fact": "Pokémon Red and Blue first came out in Japan as Pocket Monsters Red and Green.",
+   "fact": "First came out in Japan as Pocket Monsters Red and Green",
    "factSource": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow"
   },
   {
    "id": "gamesales-12",
    "label": "Wii Fit and Wii Fit Plus",
-   "detail": "Balance-board fitness game, 2007",
+   "detail": "A fitness game with a balance board, 2007",
    "value": 43800000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1
@@ -128,7 +128,7 @@
    "value": 40000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
-   "fact": "Hogwarts Legacy is set a century before the Harry Potter books.",
+   "fact": "Set a century before the Harry Potter books",
    "factSource": "https://en.wikipedia.org/wiki/Hogwarts_Legacy"
   },
   {
@@ -138,7 +138,7 @@
    "value": 37380000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
-   "fact": "Mario Kart Wii's online racing worked until Nintendo shut its Wi-Fi service in May 2014.",
+   "fact": "Online racing ended when Nintendo shut its service in May 2014",
    "factSource": "https://en.wikipedia.org/wiki/Mario_Kart_Wii"
   },
   {
@@ -148,7 +148,7 @@
    "value": 35000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Game_Boy_video_games",
    "known": 1,
-   "fact": "Tetris has had about 220 versions on at least 70 different platforms.",
+   "fact": "About 220 versions on at least 70 platforms",
    "factSource": "https://en.wikipedia.org/wiki/Tetris"
   },
   {
@@ -166,7 +166,7 @@
    "value": 30000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
-   "fact": "Elden Ring's six main areas can be crossed on a steed named Torrent.",
+   "fact": "You can cross its six main areas on a steed named Torrent",
    "factSource": "https://en.wikipedia.org/wiki/Elden_Ring"
   },
   {
@@ -220,7 +220,7 @@
   {
    "id": "gamesales-24",
    "label": "Nintendo Switch Sports",
-   "detail": "Motion-controlled sports, 2022",
+   "detail": "A motion-controlled sports game, 2022",
    "value": 18320000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_Switch_video_games",
    "known": 2
@@ -248,7 +248,7 @@
    "value": 15300000,
    "source": "https://en.wikipedia.org/wiki/Final_Fantasy_VII",
    "known": 1,
-   "fact": "Final Fantasy VII started on the Super Nintendo and was tried on the Nintendo 64 before the PlayStation."
+   "fact": "Started on Super Nintendo, tried on Nintendo 64, then PlayStation"
   },
   {
    "id": "gamesales-28",
@@ -273,7 +273,7 @@
    "value": 11910000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_64_video_games",
    "known": 1,
-   "fact": "This Mario game took twenty months to produce, and the team began with the camera system.",
+   "fact": "Took twenty months, and the team began with the camera system",
    "factSource": "https://en.wikipedia.org/wiki/Super_Mario_64"
   },
   {
@@ -339,7 +339,7 @@
    "value": 6820000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_PlayStation_video_games",
    "known": 1,
-   "fact": "Crash Bandicoot started out as a character called Willy the Wombat.",
+   "fact": "Started out as a character called Willy the Wombat",
    "factSource": "https://en.wikipedia.org/wiki/Crash_Bandicoot"
   },
   {
@@ -417,7 +417,7 @@
   {
    "id": "gamesales-48",
    "label": "E.T. the Extra-Terrestrial",
-   "detail": "Atari 2600 film tie-in, 1982",
+   "detail": "The Atari 2600 game of the film, 1982",
    "value": 2600000,
    "source": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial_(video_game)",
    "known": 3

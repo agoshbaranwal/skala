@@ -92,7 +92,8 @@
       default: {
         if (v === 1 && f.one) return (f.prefix || "") + "1" + f.one;
         const from = f.compactFrom === undefined ? 1000 : f.compactFrom === null ? Infinity : f.compactFrom;
-        const body = compact(v, sig, from);
+        let body = compact(v, sig, from);
+        if (f.prefix === "$" && /^-?\d+\.\d$/.test(body)) body += "0"; // money: $11.30, never $11.3
         const neg = body.startsWith("-");
         return (neg ? "-" : "") + (f.prefix || "") + (neg ? body.slice(1) : body) + (f.suffix || "");
       }

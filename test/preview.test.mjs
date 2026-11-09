@@ -26,7 +26,7 @@ test("a challenge link says the score and the category", async () => {
   assert.match(r.body, /<base href="\/">/);
 });
 test("today's link, Know me with a name, Settle it, Rush and Higher", async () => {
-  assert.match((await hit("/go?p=today")).body, /Today's Triviw puzzle/);
+  assert.match((await hit("/go?p=today")).body, /Today's Triviw/);
   assert.match((await hit("/go?k=foods&o=01234&n=Asha")).body, /How well do you know Asha\?/);
   assert.match((await hit("/go?debate=abc")).body, /Settle it/);
   assert.match((await hit("/go?rush=123&s=31")).body, /beat 30|beat-30|Can you beat 31 in 60 seconds/);

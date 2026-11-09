@@ -16,7 +16,8 @@
    "detail": "The first true petrol car, built in Germany",
    "value": 1,
    "source": "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen",
-   "known": 2
+   "known": 2,
+   "as": "the Benz Patent-Motorwagen"
   },
   {
    "id": "horsepower-2",
@@ -24,7 +25,8 @@
    "detail": "Italy's first Vespa, from just after the war",
    "value": 3,
    "source": "https://www.autoevolution.com/moto/vespa-98-1946.html",
-   "known": 1
+   "known": 1,
+   "as": "the original Vespa scooter"
   },
   {
    "id": "horsepower-3",
@@ -32,7 +34,8 @@
    "detail": "Tiny one-seat car from the Isle of Man",
    "value": 4,
    "source": "https://en.wikipedia.org/wiki/Peel_P50",
-   "known": 3
+   "known": 3,
+   "as": "a Peel P50"
   },
   {
    "id": "horsepower-4",
@@ -40,15 +43,17 @@
    "detail": "India's best-selling commuter motorbike",
    "value": 8,
    "source": "https://en.wikipedia.org/wiki/Hero_Splendor",
-   "known": 3
+   "known": 3,
+   "as": "a Hero Splendor"
   },
   {
    "id": "horsepower-5",
    "label": "Citroën 2CV",
-   "detail": "France's tin-snail car, the first version",
+   "detail": "The French tin-snail car, first version",
    "value": 9,
    "source": "https://en.wikipedia.org/wiki/Citro%C3%ABn_2CV",
-   "known": 2
+   "known": 2,
+   "as": "a Citroën 2CV"
   },
   {
    "id": "horsepower-6",
@@ -57,7 +62,8 @@
    "value": 12,
    "source": "https://en.wikipedia.org/wiki/Wright_Flyer",
    "known": 1,
-   "fact": "The Wright Flyer's wings were covered in cotton cloth of a type used for women's underwear."
+   "fact": "Its wings were covered in the cotton used for women's underwear",
+   "as": "the Wright Flyer"
   },
   {
    "id": "horsepower-7",
@@ -65,7 +71,8 @@
    "detail": "Small Indian delivery truck, the first model",
    "value": 16,
    "source": "https://en.wikipedia.org/wiki/Tata_Ace",
-   "known": 3
+   "known": 3,
+   "as": "a Tata Ace"
   },
   {
    "id": "horsepower-8",
@@ -74,7 +81,8 @@
    "value": 20,
    "source": "https://en.wikipedia.org/wiki/Ford_Model_T",
    "known": 1,
-   "fact": "A Model T cost $780 in 1910, but mass production cut the price to $290 by 1924."
+   "fact": "Mass production cut it from $780 in 1910 to $290 by 1924",
+   "as": "a Ford Model T"
   },
   {
    "id": "horsepower-9",
@@ -82,7 +90,8 @@
    "detail": "The little grey Fergie, with its first engine",
    "value": 23,
    "source": "https://en.wikipedia.org/wiki/Ferguson_TE20",
-   "known": 3
+   "known": 3,
+   "as": "a Ferguson TE20 tractor"
   },
   {
    "id": "horsepower-10",
@@ -90,7 +99,8 @@
    "detail": "East Germany's plastic-bodied people's car",
    "value": 26,
    "source": "https://en.wikipedia.org/wiki/Trabant",
-   "known": 2
+   "known": 2,
+   "as": "a Trabant"
   },
   {
    "id": "horsepower-11",
@@ -98,7 +108,8 @@
    "detail": "Britain's tiny car with wheels at each corner",
    "value": 34,
    "source": "https://en.wikipedia.org/wiki/Mini",
-   "known": 1
+   "known": 1,
+   "as": "the original Mini"
   },
   {
    "id": "horsepower-12",
@@ -107,7 +118,8 @@
    "value": 37,
    "source": "https://en.wikipedia.org/wiki/Tata_Nano",
    "known": 1,
-   "fact": "The Tata Nano launched at just ₹100,000, aimed at people who rode motorcycles and scooters."
+   "fact": "It launched at just ₹100,000, aimed at motorcycle and scooter riders",
+   "as": "a Tata Nano"
   },
   {
    "id": "horsepower-13",
@@ -115,7 +127,8 @@
    "detail": "The car that replaced the Model T",
    "value": 40,
    "source": "https://en.wikipedia.org/wiki/Ford_Model_A_(1927%E2%80%931931)",
-   "known": 2
+   "known": 2,
+   "as": "a Ford Model A"
   },
   {
    "id": "horsepower-14",
@@ -123,7 +136,8 @@
    "detail": "Retro twin-cylinder motorbike",
    "value": 47,
    "source": "https://en.wikipedia.org/wiki/Royal_Enfield_Interceptor_650",
-   "known": 2
+   "known": 2,
+   "as": "a Royal Enfield Interceptor"
   },
   {
    "id": "horsepower-15",
@@ -131,7 +145,8 @@
    "detail": "The very first Land Rover off-roader",
    "value": 50,
    "source": "https://en.wikipedia.org/wiki/Land_Rover_Series",
-   "known": 2
+   "known": 2,
+   "as": "a Land Rover Series I"
   },
   {
    "id": "horsepower-16",
@@ -139,7 +154,8 @@
    "detail": "Yellow light plane many pilots learned on",
    "value": 65,
    "source": "https://en.wikipedia.org/wiki/Piper_J-3_Cub",
-   "known": 2
+   "known": 2,
+   "as": "a Piper J-3 Cub"
   },
   {
    "id": "horsepower-17",
@@ -147,7 +163,8 @@
    "detail": "Sleek French car that rides on oil and gas",
    "value": 75,
    "source": "https://en.wikipedia.org/wiki/Citro%C3%ABn_DS",
-   "known": 2
+   "known": 2,
+   "as": "a Citroën DS"
   },
   {
    "id": "horsepower-18",
@@ -155,7 +172,8 @@
    "detail": "Big-engined German cruiser motorbike",
    "value": 91,
    "source": "https://bmw-motorrad.co.uk/en/models/heritage/r18-2024.html",
-   "known": 3
+   "known": 3,
+   "as": "a BMW R 18"
   },
   {
    "id": "horsepower-19",
@@ -164,16 +182,18 @@
    "value": 108,
    "source": "https://en.wikipedia.org/wiki/Volkswagen_Golf_Mk1",
    "known": 1,
-   "fact": "The Golf was sold as the Volkswagen Rabbit in the United States and as the Caribe in Mexico."
+   "fact": "Sold as the Rabbit in the US and the Caribe in Mexico",
+   "as": "a Volkswagen Golf GTI"
   },
   {
    "id": "horsepower-20",
    "label": "Mazda MX-5",
-   "detail": "Small Japanese two-seat sports car, first model",
+   "detail": "A small Japanese sports car, first model",
    "value": 115,
    "source": "https://en.wikipedia.org/wiki/Mazda_MX-5_(NA)",
    "known": 1,
-   "fact": "The Mazda MX-5 went on to become the best selling sports car in the world."
+   "fact": "It became the best selling sports car in the world",
+   "as": "a Mazda MX-5"
   },
   {
    "id": "horsepower-21",
@@ -182,7 +202,8 @@
    "value": 130,
    "source": "https://en.wikipedia.org/wiki/DMC_DeLorean",
    "known": 1,
-   "fact": "Only about 9,000 DeLoreans were built, yet Back to the Future made the car famous."
+   "fact": "Only about 9,000 were built, yet Back to the Future made it famous",
+   "as": "a DeLorean DMC-12"
   },
   {
    "id": "horsepower-22",
@@ -190,7 +211,8 @@
    "detail": "Four-seat light plane, today's model",
    "value": 180,
    "source": "https://en.wikipedia.org/wiki/Cessna_172",
-   "known": 2
+   "known": 2,
+   "as": "a Cessna Skyhawk"
   },
   {
    "id": "horsepower-23",
@@ -198,7 +220,8 @@
    "detail": "Chinese electric family SUV",
    "value": 201,
    "source": "https://en.wikipedia.org/wiki/BYD_Atto_3",
-   "known": 3
+   "known": 3,
+   "as": "a BYD Atto 3"
   },
   {
    "id": "horsepower-24",
@@ -206,7 +229,8 @@
    "detail": "Plane flown solo, non-stop across the Atlantic",
    "value": 223,
    "source": "https://en.wikipedia.org/wiki/Spirit_of_St._Louis",
-   "known": 2
+   "known": 2,
+   "as": "the Spirit of St. Louis"
   },
   {
    "id": "horsepower-25",
@@ -215,7 +239,8 @@
    "value": 265,
    "source": "https://en.wikipedia.org/wiki/Jaguar_E-Type",
    "known": 1,
-   "fact": "Rumour says Enzo Ferrari called the E-Type the most beautiful car ever made, but it is unproven."
+   "fact": "Enzo Ferrari supposedly called it the most beautiful car ever made",
+   "as": "a Jaguar E-Type"
   },
   {
    "id": "horsepower-26",
@@ -223,7 +248,8 @@
    "detail": "Supercharged track-only motorbike",
    "value": 326,
    "source": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_H2",
-   "known": 2
+   "known": 2,
+   "as": "a Kawasaki Ninja H2R"
   },
   {
    "id": "horsepower-27",
@@ -232,7 +258,8 @@
    "value": 370,
    "source": "https://en.wikipedia.org/wiki/Lamborghini_Countach",
    "known": 1,
-   "fact": "The Countach first appeared in 1971 at the Geneva Motor Show, as a concept called the LP500."
+   "fact": "First shown in 1971 at Geneva as a concept called the LP500",
+   "as": "a Lamborghini Countach"
   },
   {
    "id": "horsepower-28",
@@ -240,7 +267,8 @@
    "detail": "Small turbine helicopter",
    "value": 400,
    "source": "https://en.wikipedia.org/wiki/Bell_206",
-   "known": 2
+   "known": 2,
+   "as": "a Bell JetRanger"
   },
   {
    "id": "horsepower-29",
@@ -249,7 +277,8 @@
    "value": 471,
    "source": "https://en.wikipedia.org/wiki/Ferrari_F40",
    "known": 1,
-   "fact": "Nigel Mansell's Ferrari F40 sold for a record £1 million in 1990, and the record lasted into the 2010s."
+   "fact": "Nigel Mansell's sold for a record £1 million in 1990",
+   "as": "a Ferrari F40"
   },
   {
    "id": "horsepower-30",
@@ -258,7 +287,8 @@
    "value": 562,
    "source": "https://en.wikipedia.org/wiki/Nissan_GT-R",
    "known": 1,
-   "fact": "The GT-R was one of the first production cars to come with launch control and a dual-clutch gearbox."
+   "fact": "One of the first production cars with launch control",
+   "as": "a Nissan GT-R"
   },
   {
    "id": "horsepower-31",
@@ -267,7 +297,8 @@
    "value": 618,
    "source": "https://en.wikipedia.org/wiki/McLaren_F1",
    "known": 1,
-   "fact": "The McLaren F1 was the last series-built road car to win the 24 Hours of Le Mans outright."
+   "fact": "The last series-built road car to win the Le Mans 24 Hours",
+   "as": "a McLaren F1"
   },
   {
    "id": "horsepower-32",
@@ -276,7 +307,8 @@
    "value": 690,
    "source": "https://en.wikipedia.org/wiki/Lamborghini_Aventador",
    "known": 1,
-   "fact": "By March 2016 Lamborghini had built 5,000 Aventadors, its second best seller ever."
+   "fact": "5,000 built by March 2016, Lamborghini's second best seller",
+   "as": "a Lamborghini Aventador"
   },
   {
    "id": "horsepower-33",
@@ -284,7 +316,8 @@
    "detail": "Swedish heavy truck with its strongest engine",
    "value": 769,
    "source": "https://en.wikipedia.org/wiki/Volvo_FH",
-   "known": 2
+   "known": 2,
+   "as": "a Volvo FH16 truck"
   },
   {
    "id": "horsepower-34",
@@ -292,7 +325,8 @@
    "detail": "Giant bulldozer",
    "value": 850,
    "source": "https://en.wikipedia.org/wiki/Caterpillar_D11",
-   "known": 2
+   "known": 2,
+   "as": "a Caterpillar D11"
   },
   {
    "id": "horsepower-35",
@@ -301,7 +335,8 @@
    "value": 987,
    "source": "https://en.wikipedia.org/wiki/Bugatti_Veyron",
    "known": 1,
-   "fact": "Top Gear named the Bugatti Veyron its car of the decade for the 2000s."
+   "fact": "Top Gear named it car of the decade for the 2000s",
+   "as": "a Bugatti Veyron"
   },
   {
    "id": "horsepower-36",
@@ -309,7 +344,8 @@
    "detail": "The world's biggest farm tractor, as upgraded",
    "value": 1100,
    "source": "https://en.wikipedia.org/wiki/Big_Bud_747",
-   "known": 3
+   "known": 3,
+   "as": "the Big Bud tractor"
   },
   {
    "id": "horsepower-37",
@@ -317,7 +353,8 @@
    "detail": "Hypercar built in Sweden",
    "value": 1341,
    "source": "https://en.wikipedia.org/wiki/Koenigsegg_Agera",
-   "known": 2
+   "known": 2,
+   "as": "a Koenigsegg One:1"
   },
   {
    "id": "horsepower-38",
@@ -326,7 +363,8 @@
    "value": 1479,
    "source": "https://en.wikipedia.org/wiki/Bugatti_Chiron",
    "known": 1,
-   "fact": "The Chiron is named after Louis Chiron, a racing driver from Monaco."
+   "fact": "Named after Louis Chiron, a racing driver from Monaco",
+   "as": "a Bugatti Chiron"
   },
   {
    "id": "horsepower-39",
@@ -334,7 +372,8 @@
    "detail": "All-electric hypercar from Croatia",
    "value": 1888,
    "source": "https://en.wikipedia.org/wiki/Rimac_Nevera",
-   "known": 2
+   "known": 2,
+   "as": "a Rimac Nevera"
   },
   {
    "id": "horsepower-40",
@@ -350,7 +389,8 @@
    "detail": "Classic propeller airliner, both engines",
    "value": 2400,
    "source": "https://en.wikipedia.org/wiki/Douglas_DC-3",
-   "known": 2
+   "known": 2,
+   "as": "a Douglas DC-3"
   },
   {
    "id": "horsepower-42",
@@ -358,7 +398,8 @@
    "detail": "Workhorse diesel of India's railways",
    "value": 2600,
    "source": "https://en.wikipedia.org/wiki/Indian_locomotive_class_WDM-2",
-   "known": 3
+   "known": 3,
+   "as": "an Indian WDM-2 locomotive"
   },
   {
    "id": "horsepower-43",
@@ -366,7 +407,8 @@
    "detail": "Diesel freight engine in Britain and Europe",
    "value": 3200,
    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66",
-   "known": 3
+   "known": 3,
+   "as": "a Class 66 locomotive"
   },
   {
    "id": "horsepower-44",
@@ -374,7 +416,8 @@
    "detail": "American freight diesel locomotive",
    "value": 4300,
    "source": "https://en.wikipedia.org/wiki/EMD_SD70_series",
-   "known": 3
+   "known": 3,
+   "as": "an EMD SD70ACe locomotive"
   },
   {
    "id": "horsepower-45",
@@ -382,7 +425,8 @@
    "detail": "Biggest mining truck, both engines together",
    "value": 4600,
    "source": "https://en.wikipedia.org/wiki/BelAZ_75710",
-   "known": 3
+   "known": 3,
+   "as": "a BelAZ giant dump truck"
   },
   {
    "id": "horsepower-46",
@@ -390,7 +434,8 @@
    "detail": "Turboprop airliner, both engines together",
    "value": 5500,
    "source": "https://en.wikipedia.org/wiki/ATR_72",
-   "known": 3
+   "known": 3,
+   "as": "an ATR 72 airliner"
   },
   {
    "id": "horsepower-47",
@@ -398,7 +443,8 @@
    "detail": "Huge American steam locomotive",
    "value": 6290,
    "source": "https://en.wikipedia.org/wiki/Union_Pacific_Big_Boy",
-   "known": 3
+   "known": 3,
+   "as": "the Union Pacific Big Boy"
   },
   {
    "id": "horsepower-48",
@@ -406,7 +452,8 @@
    "detail": "European electric locomotive",
    "value": 8600,
    "source": "https://en.wikipedia.org/wiki/Siemens_Vectron",
-   "known": 3
+   "known": 3,
+   "as": "a Siemens Vectron"
   },
   {
    "id": "horsepower-49",
@@ -414,7 +461,8 @@
    "detail": "Drag-racing car that burns nitromethane",
    "value": 11000,
    "source": "https://en.wikipedia.org/wiki/Top_Fuel",
-   "known": 2
+   "known": 2,
+   "as": "a Top Fuel dragster"
   },
   {
    "id": "horsepower-50",
@@ -422,7 +470,8 @@
    "detail": "The most powerful propeller aircraft engine",
    "value": 15000,
    "source": "https://en.wikipedia.org/wiki/Kuznetsov_NK-12",
-   "known": 3
+   "known": 3,
+   "as": "a Kuznetsov NK-12 engine"
   },
   {
    "id": "horsepower-51",
@@ -430,7 +479,8 @@
    "detail": "High-speed train through the Channel Tunnel",
    "value": 16414,
    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_373",
-   "known": 2
+   "known": 2,
+   "as": "the original Eurostar train"
   },
   {
    "id": "horsepower-52",
@@ -438,7 +488,8 @@
    "detail": "Heaviest-lifting helicopter, both engines",
    "value": 22800,
    "source": "https://en.wikipedia.org/wiki/Mil_Mi-26",
-   "known": 2
+   "known": 2,
+   "as": "a Mil Mi-26 helicopter"
   },
   {
    "id": "horsepower-53",
@@ -446,7 +497,8 @@
    "detail": "Turbine feeding one Apollo moon-rocket engine",
    "value": 55000,
    "source": "https://en.wikipedia.org/wiki/Rocketdyne_F-1",
-   "known": 3
+   "known": 3,
+   "as": "a Saturn V F-1 turbopump"
   },
   {
    "id": "horsepower-54",
@@ -462,7 +514,8 @@
    "detail": "Russian nuclear-powered icebreaker",
    "value": 80000,
    "source": "https://en.wikipedia.org/wiki/Arktika_(2016_icebreaker)",
-   "known": 3
+   "known": 3,
+   "as": "the Arktika icebreaker"
   },
   {
    "id": "horsepower-56",
@@ -479,7 +532,7 @@
    "value": 157000,
    "source": "https://en.wikipedia.org/wiki/Queen_Mary_2",
    "known": 1,
-   "fact": "An ocean liner needs 40% more steel than a standard cruise ship."
+   "fact": "An ocean liner needs 40% more steel than a standard cruise ship"
   },
   {
    "id": "horsepower-58",
@@ -487,7 +540,8 @@
    "detail": "The fastest ocean liner ever built",
    "value": 240000,
    "source": "https://en.wikipedia.org/wiki/SS_United_States",
-   "known": 2
+   "known": 2,
+   "as": "the SS United States"
   },
   {
    "id": "horsepower-59",
@@ -496,8 +550,9 @@
    "value": 37000000,
    "source": "https://www.nasa.gov/news-release/nasa-2004-news-releases-21",
    "known": 1,
-   "fact": "Shuttle engines could be throttled up or down in one-percent steps, between 67% and 109% power.",
-   "factSource": "https://en.wikipedia.org/wiki/Space_Shuttle_main_engines"
+   "fact": "They could be throttled from 67% to 109% in one-percent steps",
+   "factSource": "https://en.wikipedia.org/wiki/Space_Shuttle_main_engines",
+   "as": "the Space Shuttle main engines"
   }
  ]
 }

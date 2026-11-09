@@ -20,10 +20,11 @@
   {
    "id": "founded-2",
    "label": "University of al-Qarawiyyin",
-   "detail": "Fez, Morocco; began as a mosque school",
+   "detail": "It began as a mosque school in Fez, Morocco",
    "value": 859,
    "source": "https://en.wikipedia.org/wiki/List_of_oldest_universities_in_continuous_operation",
-   "known": 3
+   "known": 3,
+   "as": "the University of al-Qarawiyyin"
   },
   {
    "id": "founded-3",
@@ -31,7 +32,8 @@
    "detail": "The maker of Britain's coins",
    "value": 886,
    "source": "https://en.wikipedia.org/wiki/List_of_oldest_companies",
-   "known": 2
+   "known": 2,
+   "as": "the Royal Mint"
   },
   {
    "id": "founded-4",
@@ -47,7 +49,8 @@
    "detail": "Bavarian brewery that began in an abbey",
    "value": 1040,
    "source": "https://en.wikipedia.org/wiki/List_of_oldest_companies",
-   "known": 3
+   "known": 3,
+   "as": "the Weihenstephan Brewery"
   },
   {
    "id": "founded-6",
@@ -55,7 +58,8 @@
    "detail": "Italian university long famous for law",
    "value": 1088,
    "source": "https://en.wikipedia.org/wiki/University_of_Bologna",
-   "known": 2
+   "known": 2,
+   "as": "the University of Bologna"
   },
   {
    "id": "founded-7",
@@ -63,7 +67,8 @@
    "detail": "English university of dreaming spires",
    "value": 1096,
    "source": "https://en.wikipedia.org/wiki/University_of_Oxford",
-   "known": 1
+   "known": 1,
+   "as": "the University of Oxford"
   },
   {
    "id": "founded-8",
@@ -72,7 +77,8 @@
    "value": 1209,
    "source": "https://en.wikipedia.org/wiki/University_of_Cambridge",
    "known": 1,
-   "fact": "Cambridge began when scholars left Oxford after a dispute with local townspeople."
+   "fact": "Began when scholars left Oxford after a dispute with townspeople",
+   "as": "the University of Cambridge"
   },
   {
    "id": "founded-9",
@@ -80,7 +86,8 @@
    "detail": "Portugal's historic hilltop university",
    "value": 1290,
    "source": "https://en.wikipedia.org/wiki/List_of_oldest_universities_in_continuous_operation",
-   "known": 3
+   "known": 3,
+   "as": "the University of Coimbra"
   },
   {
    "id": "founded-10",
@@ -120,7 +127,8 @@
    "detail": "The popes' art collection in Rome",
    "value": 1506,
    "source": "https://en.wikipedia.org/wiki/Vatican_Museums",
-   "known": 2
+   "known": 2,
+   "as": "the Vatican Museums"
   },
   {
    "id": "founded-15",
@@ -128,7 +136,8 @@
    "detail": "Public university in Lima, Peru",
    "value": 1551,
    "source": "https://en.wikipedia.org/wiki/National_University_of_San_Marcos",
-   "known": 3
+   "known": 3,
+   "as": "the University of San Marcos"
   },
   {
    "id": "founded-16",
@@ -152,7 +161,8 @@
    "detail": "Catholic university in Manila",
    "value": 1611,
    "source": "https://en.wikipedia.org/wiki/University_of_Santo_Tomas",
-   "known": 3
+   "known": 3,
+   "as": "the University of Santo Tomas"
   },
   {
    "id": "founded-19",
@@ -161,7 +171,7 @@
    "value": 1636,
    "source": "https://en.wikipedia.org/wiki/Harvard_University",
    "known": 1,
-   "fact": "Harvard's 1836 party used September 8 as its birthday, but the 1936 one used September 18."
+   "fact": "Its 1836 party used September 8, but the 1936 one used September 18"
   },
   {
    "id": "founded-20",
@@ -169,7 +179,8 @@
    "detail": "Canadian fur-trading firm turned retailer",
    "value": 1670,
    "source": "https://en.wikipedia.org/wiki/Hudson%27s_Bay_Company",
-   "known": 3
+   "known": 3,
+   "as": "the Hudson's Bay Company"
   },
   {
    "id": "founded-21",
@@ -177,7 +188,8 @@
    "detail": "The UK's central bank",
    "value": 1694,
    "source": "https://en.wikipedia.org/wiki/Bank_of_England",
-   "known": 2
+   "known": 2,
+   "as": "the Bank of England"
   },
   {
    "id": "founded-22",
@@ -194,7 +206,8 @@
    "value": 1753,
    "source": "https://en.wikipedia.org/wiki/British_Museum",
    "known": 1,
-   "fact": "The British Museum holds eight million artefacts, the biggest collection in the world."
+   "fact": "Holds eight million artefacts, the biggest collection in the world",
+   "as": "the British Museum"
   },
   {
    "id": "founded-24",
@@ -203,7 +216,7 @@
    "value": 1759,
    "source": "https://en.wikipedia.org/wiki/Guinness_Brewery",
    "known": 1,
-   "fact": "Arthur Guinness leased his brewery site for £45 a year, for 9,000 years."
+   "fact": "Arthur Guinness leased the brewery for £45 a year, for 9,000 years"
   },
   {
    "id": "founded-25",
@@ -211,7 +224,8 @@
    "detail": "Art museum in St Petersburg's Winter Palace",
    "value": 1764,
    "source": "https://en.wikipedia.org/wiki/Hermitage_Museum",
-   "known": 2
+   "known": 2,
+   "as": "the Hermitage Museum"
   },
   {
    "id": "founded-26",
@@ -220,7 +234,8 @@
    "value": 1793,
    "source": "https://en.wikipedia.org/wiki/Louvre",
    "known": 1,
-   "fact": "The Louvre began as a fortress, and bits of it are still visible in the basement."
+   "fact": "Began as a fortress, bits of it still visible in the basement",
+   "as": "the Louvre"
   },
   {
    "id": "founded-27",
@@ -236,7 +251,8 @@
    "detail": "Spain's national art museum in Madrid",
    "value": 1819,
    "source": "https://en.wikipedia.org/wiki/Museo_del_Prado",
-   "known": 2
+   "known": 2,
+   "as": "the Prado Museum"
   },
   {
    "id": "founded-29",
@@ -244,7 +260,8 @@
    "detail": "University below Table Mountain, South Africa",
    "value": 1829,
    "source": "https://en.wikipedia.org/wiki/University_of_Cape_Town",
-   "known": 3
+   "known": 3,
+   "as": "the University of Cape Town"
   },
   {
    "id": "founded-30",
@@ -252,7 +269,8 @@
    "detail": "American daily newspaper",
    "value": 1851,
    "source": "https://en.wikipedia.org/wiki/The_New_York_Times",
-   "known": 1
+   "known": 1,
+   "as": "the New York Times"
   },
   {
    "id": "founded-31",
@@ -261,7 +279,7 @@
    "value": 1854,
    "source": "https://en.wikipedia.org/wiki/Louis_Vuitton",
    "known": 1,
-   "fact": "Louis Vuitton was named the world's most valuable luxury brand six years in a row."
+   "fact": "Named the world's most valuable luxury brand six years in a row"
   },
   {
    "id": "founded-32",
@@ -278,7 +296,8 @@
    "value": 1863,
    "source": "https://en.wikipedia.org/wiki/International_Committee_of_the_Red_Cross",
    "known": 1,
-   "fact": "The Red Cross has won the Nobel Prize three times."
+   "fact": "Has won the Nobel Prize three times",
+   "as": "the Red Cross"
   },
   {
    "id": "founded-34",
@@ -294,7 +313,8 @@
    "detail": "Japan's leading public university",
    "value": 1877,
    "source": "https://en.wikipedia.org/wiki/University_of_Tokyo",
-   "known": 2
+   "known": 2,
+   "as": "the University of Tokyo"
   },
   {
    "id": "founded-36",
@@ -303,7 +323,7 @@
    "value": 1886,
    "source": "https://en.wikipedia.org/wiki/The_Coca-Cola_Company",
    "known": 1,
-   "fact": "In 1889 the Coca-Cola formula and brand were sold for just $2,300."
+   "fact": "The formula and brand sold in 1889 for just $2,300"
   },
   {
    "id": "founded-37",
@@ -312,7 +332,7 @@
    "value": 1889,
    "source": "https://en.wikipedia.org/wiki/Nintendo",
    "known": 1,
-   "fact": "Nintendo was called Nintendo Playing Card Co. until 1963."
+   "fact": "Was called Nintendo Playing Card Company until 1963"
   },
   {
    "id": "founded-38",
@@ -320,7 +340,8 @@
    "detail": "The body that runs the modern Olympic Games",
    "value": 1894,
    "source": "https://en.wikipedia.org/wiki/International_Olympic_Committee",
-   "known": 2
+   "known": 2,
+   "as": "the Olympic Committee (IOC)"
   },
   {
    "id": "founded-39",
@@ -337,7 +358,7 @@
    "value": 1902,
    "source": "https://en.wikipedia.org/wiki/Real_Madrid_CF",
    "known": 1,
-   "fact": "The 'Real' in Real Madrid means Royal, and Alfonso XIII added it in 1920."
+   "fact": "Real means Royal, and Alfonso XIII added it in 1920"
   },
   {
    "id": "founded-41",
@@ -354,7 +375,7 @@
    "value": 1916,
    "source": "https://en.wikipedia.org/wiki/BMW",
    "known": 1,
-   "fact": "BMW started life under another name, Rapp Motorenwerke."
+   "fact": "Started life under another name, Rapp Motorenwerke"
   },
   {
    "id": "founded-43",
@@ -379,7 +400,7 @@
    "value": 1932,
    "source": "https://en.wikipedia.org/wiki/The_Lego_Group",
    "known": 1,
-   "fact": "The name Lego comes from the Danish words 'leg godt', which mean play well."
+   "fact": "Comes from the Danish leg godt, meaning play well"
   },
   {
    "id": "founded-46",
@@ -388,7 +409,7 @@
    "value": 1937,
    "source": "https://en.wikipedia.org/wiki/Toyota",
    "known": 1,
-   "fact": "Toyota makes about 10 million vehicles a year, more than any other carmaker."
+   "fact": "Makes about 10 million vehicles a year, more than anyone"
   },
   {
    "id": "founded-47",
@@ -397,7 +418,7 @@
    "value": 1943,
    "source": "https://en.wikipedia.org/wiki/IKEA",
    "known": 1,
-   "fact": "IKEA's name joins the founder's initials with his family farm and his hometown."
+   "fact": "Joins the founder's initials with his family farm and hometown"
   },
   {
    "id": "founded-48",
@@ -406,7 +427,7 @@
    "value": 1949,
    "source": "https://en.wikipedia.org/wiki/Adidas",
    "known": 1,
-   "fact": "Adidas owns 8.33% of the football club Bayern Munich."
+   "fact": "Owns 8.33% of Bayern Munich"
   },
   {
    "id": "founded-49",
@@ -423,7 +444,7 @@
    "value": 1963,
    "source": "https://en.wikipedia.org/wiki/Lamborghini",
    "known": 1,
-   "fact": "Ferruccio Lamborghini started his car company to take on Ferrari."
+   "fact": "Started his car company to take on Ferrari"
   },
   {
    "id": "founded-51",
@@ -432,7 +453,7 @@
    "value": 1976,
    "source": "https://en.wikipedia.org/wiki/Apple_Inc.",
    "known": 1,
-   "fact": "Apple was called Apple Computer until 2007, when it moved beyond computers."
+   "fact": "Called Apple Computer until 2007, when it moved beyond computers"
   },
   {
    "id": "founded-52",
@@ -457,7 +478,7 @@
    "value": 1994,
    "source": "https://en.wikipedia.org/wiki/Amazon_(company)",
    "known": 1,
-   "fact": "Amazon also owns Zoox, a self-driving car company."
+   "fact": "Also owns Zoox, a self-driving car company"
   },
   {
    "id": "founded-55",
@@ -474,7 +495,7 @@
    "value": 2001,
    "source": "https://en.wikipedia.org/wiki/Wikipedia",
    "known": 1,
-   "fact": "Wikipedia is available in 348 languages."
+   "fact": "Available in 348 languages"
   },
   {
    "id": "founded-57",

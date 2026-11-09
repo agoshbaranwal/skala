@@ -147,6 +147,16 @@ worded for RankUp, with a `source` URL where its number can be checked.** The
 checker rejects a deck with duplicate ids, non-numbers, a card that gives its
 own answer away, two cards that would show the same number, or too few cards.
 
+## 2a. Round 5 (9 Nov 2026): the current look (supersedes the look sections below)
+
+ROUND5.md holds the detail and his exact words. In short: **the mode is the colour of the whole app** (three worlds on
+`.ru[data-mode]` in src/rankup.css: violet Classic, magenta Rush, teal Higher; today's trivia and challenges are
+Classic). Colour meanings are fixed: the world's colour is the place, white is content and what's chosen, yellow is go,
+mint right, coral wrong. **The home's biggest text is the rule of the mode** (his pick F); **difficulty sits between
+the logo and the streak**; **today's box is "Today's trivia", one small line, Play** (his pick H); **each category is
+a collectible card with its own colours** (`SK` in src/art.js). **No full stops on single lines, short natural words**
+(test/copy.test.mjs). **The fire keeps the outline of a fire**; a tap is a small flare.
+
 ## 2b. Round 3 (9 Nov 2026): what changed, and what it replaced
 
 His brief: "go with the jelly fire ... Finalize in every way and for every scenario the streak feature",

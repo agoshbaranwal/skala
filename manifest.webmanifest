@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Triviw",
   "short_name": "Triviw",
-  "description": "A daily trivia game: put things in order by price, speed, height, year and more. A new puzzle every day, 38 categories, three ways to play, and a streak to keep.",
+  "description": "A daily trivia game: put things in order by price, speed, height, year and more. A new one every day, 38 categories, three ways to play, and a streak to keep.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/?from=app",
@@ -10,8 +10,8 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
-  "background_color": "#F5F4F9",
-  "theme_color": "#F5F4F9",
+  "background_color": "#4B2FD0",
+  "theme_color": "#4B2FD0",
   "categories": ["games", "education", "entertainment"],
   "prefer_related_applications": false,
   "launch_handler": { "client_mode": ["focus-existing", "auto"] },
@@ -23,11 +23,11 @@
     { "src": "/icons/monochrome-512.png", "sizes": "512x512", "type": "image/png", "purpose": "monochrome" }
   ],
   "shortcuts": [
-    { "name": "Today's puzzle", "short_name": "Today", "url": "/?p=today", "icons": [{ "src": "/icons/shortcut-today.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Today's trivia", "short_name": "Today", "url": "/?p=today", "icons": [{ "src": "/icons/shortcut-today.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "Your streak", "short_name": "Streak", "url": "/?go=streak", "icons": [{ "src": "/icons/shortcut-streak.png", "sizes": "192x192", "type": "image/png" }] }
   ],
   "screenshots": [
-    { "src": "/shots/phone-home.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Today's puzzle and every category on the home" },
+    { "src": "/shots/phone-home.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Today's trivia and every category on the home" },
     { "src": "/shots/phone-game.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Put the tile where it belongs on the path" },
     { "src": "/shots/phone-streak.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Keep your streak going, one game a day" },
     { "src": "/shots/desktop-home.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Triviw on a computer" }

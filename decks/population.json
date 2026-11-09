@@ -15,7 +15,8 @@
    "detail": "Australian coral atolls in the Indian Ocean",
    "value": 593,
    "source": "https://en.wikipedia.org/wiki/Cocos_(Keeling)_Islands",
-   "known": 3
+   "known": 3,
+   "as": "the Cocos (Keeling) Islands"
   },
   {
    "id": "population-2",
@@ -47,7 +48,8 @@
    "detail": "Remote islands in the South Atlantic",
    "value": 3662,
    "source": "https://en.wikipedia.org/wiki/Falkland_Islands",
-   "known": 2
+   "known": 2,
+   "as": "the Falkland Islands"
   },
   {
    "id": "population-6",
@@ -71,7 +73,8 @@
    "detail": "Pacific island country linked with New Zealand",
    "value": 15040,
    "source": "https://en.wikipedia.org/wiki/Cook_Islands",
-   "known": 3
+   "known": 3,
+   "as": "the Cook Islands"
   },
   {
    "id": "population-9",
@@ -103,7 +106,8 @@
    "detail": "Self-governing island in the Irish Sea",
    "value": 84975,
    "source": "https://en.wikipedia.org/wiki/Isle_of_Man",
-   "known": 3
+   "known": 3,
+   "as": "the Isle of Man"
   },
   {
    "id": "population-13",
@@ -119,7 +123,8 @@
    "detail": "Island country in the Indian Ocean",
    "value": 121355,
    "source": "https://en.wikipedia.org/wiki/Seychelles",
-   "known": 3
+   "known": 3,
+   "as": "the Seychelles"
   },
   {
    "id": "population-15",
@@ -152,7 +157,7 @@
    "value": 389500,
    "source": "https://en.wikipedia.org/wiki/Demographics_of_Iceland",
    "known": 1,
-   "fact": "For most of the time since settlement, Iceland had only 30,000 to 80,000 people."
+   "fact": "Since settlement it mostly had 30,000 to 80,000 people"
   },
   {
    "id": "population-19",
@@ -168,7 +173,8 @@
    "detail": "Indian Ocean country of coral atolls",
    "value": 515132,
    "source": "https://en.wikipedia.org/wiki/Maldives",
-   "known": 2
+   "known": 2,
+   "as": "the Maldives"
   },
   {
    "id": "population-21",
@@ -221,11 +227,11 @@
   {
    "id": "population-27",
    "label": "Paris",
-   "detail": "Capital of France (city proper)",
+   "detail": "France's capital, the city itself",
    "value": 2102650,
    "source": "https://en.wikipedia.org/wiki/Paris",
    "known": 1,
-   "fact": "Paris is only the fourth most populous city in the whole European Union."
+   "fact": "Only the fourth biggest city in the European Union"
   },
   {
    "id": "population-28",
@@ -238,7 +244,7 @@
   {
    "id": "population-29",
    "label": "Buenos Aires",
-   "detail": "Capital of Argentina (city proper)",
+   "detail": "Argentina's capital, the city itself",
    "value": 3121707,
    "source": "https://en.wikipedia.org/wiki/Buenos_Aires",
    "known": 2
@@ -254,11 +260,11 @@
   {
    "id": "population-31",
    "label": "Dubai",
-   "detail": "Emirate and city in the UAE (whole emirate)",
+   "detail": "The whole emirate in the UAE",
    "value": 3944751,
    "source": "https://en.wikipedia.org/wiki/Dubai",
    "known": 1,
-   "fact": "Almost everyone living in Dubai, 92%, is an expatriate."
+   "fact": "92% of people living there are expatriates"
   },
   {
    "id": "population-32",
@@ -295,16 +301,16 @@
   {
    "id": "population-36",
    "label": "Cairo",
-   "detail": "Capital of Egypt (city proper)",
+   "detail": "Egypt's capital, the city itself",
    "value": 9801536,
    "source": "https://en.wikipedia.org/wiki/Cairo",
    "known": 1,
-   "fact": "Cairo is part of the biggest urban area in Africa."
+   "fact": "Part of the biggest urban area in Africa"
   },
   {
    "id": "population-37",
    "label": "São Paulo",
-   "detail": "Brazil's biggest city (city proper)",
+   "detail": "Brazil's biggest city, city limits only",
    "value": 11904961,
    "source": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo",
    "known": 1
@@ -312,20 +318,20 @@
   {
    "id": "population-38",
    "label": "Tokyo",
-   "detail": "Japan's capital: Tokyo Metropolis, not the metro area",
+   "detail": "Japan's capital, the city not the metro area",
    "value": 14254039,
    "source": "https://en.wikipedia.org/wiki/Tokyo",
    "known": 1,
-   "fact": "Greater Tokyo has 33 million residents, the third biggest metro area in the world."
+   "fact": "33 million live in Greater Tokyo, the world's third biggest metro"
   },
   {
    "id": "population-39",
    "label": "Istanbul",
-   "detail": "Turkey's biggest city (whole province)",
+   "detail": "Turkey's biggest city, the whole province",
    "value": 15754053,
    "source": "https://en.wikipedia.org/wiki/Istanbul",
    "known": 1,
-   "fact": "Istanbul sits on two continents, and about two-thirds of its people live on the European side."
+   "fact": "Sits on two continents, about two thirds live on the European side"
   },
   {
    "id": "population-40",
@@ -338,11 +344,11 @@
   {
    "id": "population-41",
    "label": "Shanghai",
-   "detail": "Chinese city (whole municipality)",
+   "detail": "The whole Chinese municipality",
    "value": 24874500,
    "source": "https://en.wikipedia.org/wiki/Shanghai",
    "known": 1,
-   "fact": "The world's busiest container port is in Shanghai."
+   "fact": "Home to the world's busiest container port"
   },
   {
    "id": "population-42",
@@ -391,7 +397,7 @@
    "value": 51817499,
    "source": "https://en.wikipedia.org/wiki/Demographics_of_South_Korea",
    "known": 1,
-   "fact": "South Korea passed 50 million people for the first time in 2012."
+   "fact": "Passed 50 million people for the first time in 2012"
   },
   {
    "id": "population-48",
@@ -407,7 +413,8 @@
    "detail": "England, Scotland, Wales and Northern Ireland",
    "value": 69487000,
    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
-   "known": 1
+   "known": 1,
+   "as": "the United Kingdom"
   },
   {
    "id": "population-50",
@@ -431,7 +438,8 @@
    "detail": "Southeast Asian island country",
    "value": 112729484,
    "source": "https://en.wikipedia.org/wiki/Philippines",
-   "known": 2
+   "known": 2,
+   "as": "the Philippines"
   },
   {
    "id": "population-53",
@@ -440,7 +448,7 @@
    "value": 126146099,
    "source": "https://en.wikipedia.org/wiki/Japan",
    "known": 1,
-   "fact": "About 75% of Japan is mountainous, so people crowd onto the eastern coastal plains."
+   "fact": "About 75% is mountainous, so people crowd eastern coastal plains"
   },
   {
    "id": "population-54",
@@ -488,7 +496,8 @@
    "detail": "North American federal republic",
    "value": 341784857,
    "source": "https://en.wikipedia.org/wiki/United_States",
-   "known": 1
+   "known": 1,
+   "as": "the United States"
   },
   {
    "id": "population-60",
@@ -497,7 +506,7 @@
    "value": 1404890000,
    "source": "https://en.wikipedia.org/wiki/China",
    "known": 1,
-   "fact": "About 17% of all the people on Earth live in China."
+   "fact": "About 17% of all people on Earth live there"
   }
  ]
 }

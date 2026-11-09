@@ -9,7 +9,7 @@ const num = (v) => (v !== null && /^\d{1,6}$/.test(v) ? +v : null);
 function describe(q, origin) {
   const pic = (f) => origin + "/og/" + f;
   const beat = (n) => pic(n > 0 ? "beat-" + Math.min(n, 30) + ".jpg" : "today.jpg");
-  if (q.get("p") === "today") return { title: "Today's Triviw puzzle", desc: "Eight things to put in order, the same for everyone. Can you get them all?", image: pic("today.jpg") };
+  if (q.get("p") === "today") return { title: "Today's Triviw", desc: "Eight things to put in order, the same for everyone", image: pic("today.jpg") };
   if (q.get("c")) {
     try {
       const [score, , stops] = JSON.parse(Buffer.from(q.get("c").replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8"));

@@ -2,22 +2,22 @@
   "appId": "com.agoshbaranwal.triviw",
   "appName": "Triviw",
   "webDir": "site",
-  "backgroundColor": "#5A3FE0",
+  "backgroundColor": "#4B2FD0",
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#F5F4F9",
+    "backgroundColor": "#4B2FD0",
     "scheme": "Triviw",
     "limitsNavigationsToAppBoundDomains": false
   },
   "plugins": {
     "SplashScreen": {
       "launchAutoHide": false,
-      "backgroundColor": "#5A3FE0",
+      "backgroundColor": "#4B2FD0",
       "showSpinner": false,
       "launchFadeOutDuration": 200
     },
     "LocalNotifications": {
-      "iconColor": "#5A3FE0"
+      "iconColor": "#4B2FD0"
     }
   }
 }

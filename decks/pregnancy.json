@@ -18,8 +18,9 @@
    "value": 12,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Didelphis_virginiana",
-   "fact": "The Virginia opossum is the northernmost marsupial in the world, living up into southern Canada.",
-   "factSource": "https://en.wikipedia.org/wiki/Virginia_opossum"
+   "fact": "The northernmost marsupial, living up into southern Canada",
+   "factSource": "https://en.wikipedia.org/wiki/Virginia_opossum",
+   "as": "a Virginia opossum"
   },
   {
    "id": "pregnancy-2",
@@ -28,8 +29,9 @@
    "value": 16,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Mesocricetus_auratus",
-   "fact": "Wild golden hamsters were named \"mister saddlebags\" in Arabic, after their huge cheek pouches.",
-   "factSource": "https://en.wikipedia.org/wiki/Golden_hamster"
+   "fact": "Arabic named them mister saddlebags for their huge cheek pouches",
+   "factSource": "https://en.wikipedia.org/wiki/Golden_hamster",
+   "as": "a golden hamster"
   },
   {
    "id": "pregnancy-3",
@@ -38,8 +40,9 @@
    "value": 19,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Mus_musculus",
-   "fact": "You can spot a house mouse by the sharp notch in its upper front teeth.",
-   "factSource": "https://en.wikipedia.org/wiki/House_mouse"
+   "fact": "You can spot it by the sharp notch in its upper front teeth",
+   "factSource": "https://en.wikipedia.org/wiki/House_mouse",
+   "as": "a house mouse"
   },
   {
    "id": "pregnancy-4",
@@ -48,8 +51,9 @@
    "value": 21,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Rattus_norvegicus",
-   "fact": "Rats in different neighbourhoods of New York City can evolve their own distinct genomes.",
-   "factSource": "https://en.wikipedia.org/wiki/Brown_rat"
+   "fact": "NYC rats in different neighbourhoods can evolve distinct genomes",
+   "factSource": "https://en.wikipedia.org/wiki/Brown_rat",
+   "as": "a brown rat"
   },
   {
    "id": "pregnancy-5",
@@ -58,8 +62,9 @@
    "value": 30,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Oryctolagus_cuniculus",
-   "fact": "This rabbit comes from Spain, Portugal and France, but people have taken it to hundreds of places.",
-   "factSource": "https://en.wikipedia.org/wiki/European_rabbit"
+   "fact": "From Spain, Portugal and France, but taken to hundreds of places",
+   "factSource": "https://en.wikipedia.org/wiki/European_rabbit",
+   "as": "a European rabbit"
   },
   {
    "id": "pregnancy-6",
@@ -68,8 +73,9 @@
    "value": 33,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Macropus_rufus",
-   "fact": "The red kangaroo is the largest marsupial alive and the biggest land mammal native to Australia.",
-   "factSource": "https://en.wikipedia.org/wiki/Red_kangaroo"
+   "fact": "Largest living marsupial and Australia's biggest native land mammal",
+   "factSource": "https://en.wikipedia.org/wiki/Red_kangaroo",
+   "as": "a red kangaroo"
   },
   {
    "id": "pregnancy-7",
@@ -78,18 +84,20 @@
    "value": 38,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Sciurus_vulgaris",
-   "fact": "In Ireland, 43% of red squirrels are not local. They came over from mainland Europe.",
-   "factSource": "https://en.wikipedia.org/wiki/Red_squirrel"
+   "fact": "In Ireland, 43% of red squirrels came from mainland Europe",
+   "factSource": "https://en.wikipedia.org/wiki/Red_squirrel",
+   "as": "a red squirrel"
   },
   {
    "id": "pregnancy-8",
    "label": "Ferret",
-   "detail": "Slim, playful relative of the weasel kept as a pet",
+   "detail": "A playful pet cousin of the weasel",
    "value": 42,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Mustela_putorius",
-   "fact": "A ferret can have young with a wild European polecat, a clue that it is a tamed polecat.",
-   "factSource": "https://en.wikipedia.org/wiki/Ferret"
+   "fact": "It can have young with a wild polecat, a clue it's a tamed one",
+   "factSource": "https://en.wikipedia.org/wiki/Ferret",
+   "as": "a ferret"
   },
   {
    "id": "pregnancy-9",
@@ -98,8 +106,9 @@
    "value": 52,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Vulpes_vulpes",
-   "fact": "Despite the name, many red foxes are not red. Some are born in other colours.",
-   "factSource": "https://en.wikipedia.org/wiki/Red_fox"
+   "fact": "Many red foxes aren't red, some are born in other colours",
+   "factSource": "https://en.wikipedia.org/wiki/Red_fox",
+   "as": "a red fox"
   },
   {
    "id": "pregnancy-10",
@@ -108,8 +117,9 @@
    "value": 62,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Canis_lupus",
-   "fact": "A wolf can have fertile young with a coyote or a golden jackal.",
-   "factSource": "https://en.wikipedia.org/wiki/Gray_wolf"
+   "fact": "A wolf can have fertile young with a coyote or golden jackal",
+   "factSource": "https://en.wikipedia.org/wiki/Gray_wolf",
+   "as": "a gray wolf"
   },
   {
    "id": "pregnancy-11",
@@ -118,8 +128,9 @@
    "value": 63,
    "known": 2,
    "source": "https://genomics.senescence.info/species/entry.php?species=Procyon_lotor",
-   "fact": "A raccoon can remember how to solve a task for at least three years.",
-   "factSource": "https://en.wikipedia.org/wiki/Raccoon"
+   "fact": "It can remember how to solve a task for at least three years",
+   "factSource": "https://en.wikipedia.org/wiki/Raccoon",
+   "as": "a raccoon"
   },
   {
    "id": "pregnancy-12",
@@ -128,8 +139,9 @@
    "value": 65,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Felis_catus",
-   "fact": "A cat can hear sounds too faint or too high-pitched for people, like the squeaks of small animals.",
-   "factSource": "https://en.wikipedia.org/wiki/Domestic_cat"
+   "fact": "It can hear sounds too faint or too high for people",
+   "factSource": "https://en.wikipedia.org/wiki/Domestic_cat",
+   "as": "a domestic cat"
   },
   {
    "id": "pregnancy-13",
@@ -138,8 +150,9 @@
    "value": 68,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Cavia_porcellus",
-   "fact": "A guinea pig's front teeth never stop growing, so it must keep chewing to wear them down.",
-   "factSource": "https://en.wikipedia.org/wiki/Guinea_pig"
+   "fact": "Its front teeth never stop growing, so it keeps chewing",
+   "factSource": "https://en.wikipedia.org/wiki/Guinea_pig",
+   "as": "a guinea pig"
   },
   {
    "id": "pregnancy-14",
@@ -148,8 +161,9 @@
    "value": 77,
    "known": 2,
    "source": "https://genomics.senescence.info/species/entry.php?species=Suricata_suricatta",
-   "fact": "In a meerkat pack, the members who do not breed help look after the pups.",
-   "factSource": "https://en.wikipedia.org/wiki/Meerkat"
+   "fact": "Meerkats that don't breed help look after the pups",
+   "factSource": "https://en.wikipedia.org/wiki/Meerkat",
+   "as": "a meerkat"
   },
   {
    "id": "pregnancy-15",
@@ -158,8 +172,9 @@
    "value": 97,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Panthera_pardus",
-   "fact": "Leopards used to live all across Europe, long ago.",
-   "factSource": "https://en.wikipedia.org/wiki/Leopard"
+   "fact": "They used to live all across Europe, long ago",
+   "factSource": "https://en.wikipedia.org/wiki/Leopard",
+   "as": "a leopard"
   },
   {
    "id": "pregnancy-16",
@@ -168,8 +183,9 @@
    "value": 99,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Panthera_onca",
-   "fact": "The jaguar is the biggest cat in the Americas and the third largest cat in the world.",
-   "factSource": "https://en.wikipedia.org/wiki/Jaguar"
+   "fact": "The biggest cat in the Americas, third largest in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Jaguar",
+   "as": "a jaguar"
   },
   {
    "id": "pregnancy-17",
@@ -178,8 +194,9 @@
    "value": 105,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Panthera_tigris",
-   "fact": "Tiger cubs, usually two or three in a litter, stay with their mother for about two years.",
-   "factSource": "https://en.wikipedia.org/wiki/Tiger"
+   "fact": "Cubs stay with their mother for about two years",
+   "factSource": "https://en.wikipedia.org/wiki/Tiger",
+   "as": "a tiger"
   },
   {
    "id": "pregnancy-18",
@@ -188,8 +205,9 @@
    "value": 109,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Panthera_leo",
-   "fact": "In a lion pride the females are all relatives, but the adult male is not related to them.",
-   "factSource": "https://en.wikipedia.org/wiki/Lion"
+   "fact": "The females are all relatives, but the adult male isn't",
+   "factSource": "https://en.wikipedia.org/wiki/Lion",
+   "as": "a lion"
   },
   {
    "id": "pregnancy-19",
@@ -198,8 +216,9 @@
    "value": 110,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Crocuta_crocuta",
-   "fact": "Cave hyenas, a close kind of spotted hyena, roamed across Eurasia for at least a million years.",
-   "factSource": "https://en.wikipedia.org/wiki/Spotted_hyena"
+   "fact": "Cave hyenas roamed Eurasia for at least a million years",
+   "factSource": "https://en.wikipedia.org/wiki/Spotted_hyena",
+   "as": "a spotted hyena"
   },
   {
    "id": "pregnancy-20",
@@ -208,8 +227,9 @@
    "value": 111,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Chinchilla_lanigera",
-   "fact": "Chinchillas have the densest fur of any land mammal, with 50 hairs growing from each follicle.",
-   "factSource": "https://en.wikipedia.org/wiki/Chinchilla"
+   "fact": "The densest fur of any land mammal, 50 hairs per follicle",
+   "factSource": "https://en.wikipedia.org/wiki/Chinchilla",
+   "as": "a chinchilla"
   },
   {
    "id": "pregnancy-21",
@@ -218,8 +238,9 @@
    "value": 115,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Sus_scrofa",
-   "fact": "Pigs were tamed twice on their own, once in the Near East and once in China.",
-   "factSource": "https://en.wikipedia.org/wiki/Pig"
+   "fact": "Pigs were tamed twice, in the Near East and in China",
+   "factSource": "https://en.wikipedia.org/wiki/Pig",
+   "as": "a pig"
   },
   {
    "id": "pregnancy-22",
@@ -228,8 +249,9 @@
    "value": 116,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Rousettus_aegyptiacus",
-   "fact": "Few fruit bats use echolocation, but this one does, in a simpler form than other bats.",
-   "factSource": "https://en.wikipedia.org/wiki/Egyptian_fruit_bat"
+   "fact": "It's one of few fruit bats that use echolocation",
+   "factSource": "https://en.wikipedia.org/wiki/Egyptian_fruit_bat",
+   "as": "an Egyptian fruit bat"
   },
   {
    "id": "pregnancy-23",
@@ -238,8 +260,9 @@
    "value": 135,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Lemur_catta",
-   "fact": "In ring-tailed lemur troops, the females are the ones in charge.",
-   "factSource": "https://en.wikipedia.org/wiki/Ring-tailed_lemur"
+   "fact": "In their troops the females are in charge",
+   "factSource": "https://en.wikipedia.org/wiki/Ring-tailed_lemur",
+   "as": "a ring-tailed lemur"
   },
   {
    "id": "pregnancy-24",
@@ -248,8 +271,9 @@
    "value": 144,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Callithrix_jacchus",
-   "fact": "The common marmoset was the first New World monkey to have its whole genome read.",
-   "factSource": "https://en.wikipedia.org/wiki/Common_marmoset"
+   "fact": "The first New World monkey to have its whole genome read",
+   "factSource": "https://en.wikipedia.org/wiki/Common_marmoset",
+   "as": "a common marmoset"
   },
   {
    "id": "pregnancy-25",
@@ -258,8 +282,9 @@
    "value": 145,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Pteropus_giganteus",
-   "fact": "The Indian flying fox is a huge bat that wakes at night to feast on ripe mangoes and bananas.",
-   "factSource": "https://en.wikipedia.org/wiki/Indian_flying_fox"
+   "fact": "A huge bat that wakes at night to eat ripe mangoes",
+   "factSource": "https://en.wikipedia.org/wiki/Indian_flying_fox",
+   "as": "an Indian flying fox"
   },
   {
    "id": "pregnancy-26",
@@ -268,8 +293,9 @@
    "value": 146,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Ovis_aries",
-   "fact": "There are about 1.3 billion sheep in the world, easily the most common kind of sheep.",
-   "factSource": "https://en.wikipedia.org/wiki/Sheep"
+   "fact": "There are about 1.3 billion sheep in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Sheep",
+   "as": "a sheep"
   },
   {
    "id": "pregnancy-27",
@@ -278,18 +304,20 @@
    "value": 150,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Hydrochoerus_hydrochaeris",
-   "fact": "Capybaras usually live in groups of 10–20, but some groups hold as many as 100.",
-   "factSource": "https://en.wikipedia.org/wiki/Capybara"
+   "fact": "Groups are usually 10 to 20, but some hold as many as 100",
+   "factSource": "https://en.wikipedia.org/wiki/Capybara",
+   "as": "a capybara"
   },
   {
    "id": "pregnancy-28",
    "label": "Goat",
-   "detail": "Hardy farm animal that climbs and chews anything",
+   "detail": "Hardy farm animal that will chew anything",
    "value": 155,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Capra_hircus",
-   "fact": "India is home to 150 million of the world's 1.1 billion goats.",
-   "factSource": "https://en.wikipedia.org/wiki/Goat"
+   "fact": "India has 150 million of the world's 1.1 billion goats",
+   "factSource": "https://en.wikipedia.org/wiki/Goat",
+   "as": "a goat"
   },
   {
    "id": "pregnancy-29",
@@ -298,8 +326,9 @@
    "value": 161,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Saimiri_sciureus",
-   "fact": "The squirrel monkey's genus name Saimiri comes from Tupi words that mean small monkey.",
-   "factSource": "https://en.wikipedia.org/wiki/Squirrel_monkey"
+   "fact": "Saimiri comes from Tupi words that mean small monkey",
+   "factSource": "https://en.wikipedia.org/wiki/Squirrel_monkey",
+   "as": "a squirrel monkey"
   },
   {
    "id": "pregnancy-30",
@@ -308,8 +337,9 @@
    "value": 165,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Macaca_mulatta",
-   "fact": "The rhesus macaque lives across a wider area than any other primate apart from humans.",
-   "factSource": "https://en.wikipedia.org/wiki/Rhesus_macaque"
+   "fact": "It lives across a wider area than any primate except humans",
+   "factSource": "https://en.wikipedia.org/wiki/Rhesus_macaque",
+   "as": "a rhesus macaque"
   },
   {
    "id": "pregnancy-31",
@@ -318,8 +348,9 @@
    "value": 228,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Rangifer_tarandus",
-   "fact": "Reindeer are unique among deer because the females can grow antlers too.",
-   "factSource": "https://en.wikipedia.org/wiki/Reindeer"
+   "fact": "Females can grow antlers too, unlike other deer",
+   "factSource": "https://en.wikipedia.org/wiki/Reindeer",
+   "as": "a reindeer"
   },
   {
    "id": "pregnancy-32",
@@ -328,8 +359,9 @@
    "value": 229,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Pan_troglodytes",
-   "fact": "DNA shows that chimpanzees and bonobos are the closest living relatives of humans.",
-   "factSource": "https://en.wikipedia.org/wiki/Chimpanzee"
+   "fact": "DNA shows it and bonobos are our closest living relatives",
+   "factSource": "https://en.wikipedia.org/wiki/Chimpanzee",
+   "as": "a chimpanzee"
   },
   {
    "id": "pregnancy-33",
@@ -338,8 +370,9 @@
    "value": 234,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Hippopotamus_amphibius",
-   "fact": "A hippo's closest living relatives are whales and dolphins, which split from it 55 million years ago.",
-   "factSource": "https://en.wikipedia.org/wiki/Hippopotamus"
+   "fact": "Its closest living relatives are whales and dolphins",
+   "factSource": "https://en.wikipedia.org/wiki/Hippopotamus",
+   "as": "a hippopotamus"
   },
   {
    "id": "pregnancy-34",
@@ -348,8 +381,9 @@
    "value": 245,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Cervus_elaphus",
-   "fact": "The red deer is the only living kind of deer found in Africa.",
-   "factSource": "https://en.wikipedia.org/wiki/Red_deer"
+   "fact": "The only living deer found in Africa",
+   "factSource": "https://en.wikipedia.org/wiki/Red_deer",
+   "as": "a red deer"
   },
   {
    "id": "pregnancy-35",
@@ -358,8 +392,9 @@
    "value": 249,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Pongo_pygmaeus",
-   "fact": "Orangutans are the great apes that spend the most time up in trees.",
-   "factSource": "https://en.wikipedia.org/wiki/Orangutan"
+   "fact": "The great apes that spend the most time up in trees",
+   "factSource": "https://en.wikipedia.org/wiki/Orangutan",
+   "as": "an orangutan"
   },
   {
    "id": "pregnancy-36",
@@ -368,8 +403,9 @@
    "value": 256,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Gorilla_gorilla",
-   "fact": "Among living primates, only the eastern gorilla is bigger than the western gorilla.",
-   "factSource": "https://en.wikipedia.org/wiki/Western_gorilla"
+   "fact": "Only the eastern gorilla is bigger among living primates",
+   "factSource": "https://en.wikipedia.org/wiki/Western_gorilla",
+   "as": "a western gorilla"
   },
   {
    "id": "pregnancy-37",
@@ -378,8 +414,9 @@
    "value": 274,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Bison_bison",
-   "fact": "Bison once roamed a huge grassland belt that ran from Alaska south to the Gulf of Mexico.",
-   "factSource": "https://en.wikipedia.org/wiki/American_bison"
+   "fact": "They once roamed grassland from Alaska to the Gulf of Mexico",
+   "factSource": "https://en.wikipedia.org/wiki/American_bison",
+   "as": "an American bison"
   },
   {
    "id": "pregnancy-38",
@@ -388,8 +425,9 @@
    "value": 277,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Bos_taurus",
-   "fact": "People first tamed cattle about 10,500 years ago, from wild animals called aurochs.",
-   "factSource": "https://en.wikipedia.org/wiki/Cow"
+   "fact": "First tamed about 10,500 years ago, from wild aurochs",
+   "factSource": "https://en.wikipedia.org/wiki/Cow",
+   "as": "a cow"
   },
   {
    "id": "pregnancy-39",
@@ -398,8 +436,9 @@
    "value": 280,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Homo_sapiens",
-   "fact": "Of all the primates, humans are the most abundant and the most widespread.",
-   "factSource": "https://en.wikipedia.org/wiki/Human"
+   "fact": "The most abundant and widespread of all primates",
+   "factSource": "https://en.wikipedia.org/wiki/Human",
+   "as": "a human"
   },
   {
    "id": "pregnancy-40",
@@ -408,8 +447,9 @@
    "value": 311,
    "known": 2,
    "source": "https://genomics.senescence.info/species/entry.php?species=Bubalus_bubalis",
-   "fact": "Water buffalo were already being traded from the Indus Valley to Mesopotamia in 2500 BC.",
-   "factSource": "https://en.wikipedia.org/wiki/Water_buffalo"
+   "fact": "Already traded from the Indus Valley to Mesopotamia in 2500 BC",
+   "factSource": "https://en.wikipedia.org/wiki/Water_buffalo",
+   "as": "a water buffalo"
   },
   {
    "id": "pregnancy-41",
@@ -418,8 +458,9 @@
    "value": 337,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Equus_caballus",
-   "fact": "Horses grew from a small creature with several toes, called Eohippus, into today's one-toed animal.",
-   "factSource": "https://en.wikipedia.org/wiki/Horse"
+   "fact": "It started as Eohippus, a small animal with several toes",
+   "factSource": "https://en.wikipedia.org/wiki/Horse",
+   "as": "a horse"
   },
   {
    "id": "pregnancy-42",
@@ -428,8 +469,9 @@
    "value": 342,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Megaptera_novaeangliae",
-   "fact": "A male humpback whale sings a complex song that can last from 4 to 33 minutes.",
-   "factSource": "https://en.wikipedia.org/wiki/Humpback_whale"
+   "fact": "A male's song can last from 4 to 33 minutes",
+   "factSource": "https://en.wikipedia.org/wiki/Humpback_whale",
+   "as": "a humpback whale"
   },
   {
    "id": "pregnancy-43",
@@ -438,8 +480,9 @@
    "value": 345,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Vicugna_pacos",
-   "fact": "Alpacas are shorter than their llama cousins and are bred mostly for their wool.",
-   "factSource": "https://en.wikipedia.org/wiki/Alpaca"
+   "fact": "Shorter than llamas and bred mostly for wool",
+   "factSource": "https://en.wikipedia.org/wiki/Alpaca",
+   "as": "an alpaca"
   },
   {
    "id": "pregnancy-44",
@@ -448,8 +491,9 @@
    "value": 350,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Balaenoptera_musculus",
-   "fact": "The blue whale is the biggest animal known ever to have existed, and it is a marine mammal.",
-   "factSource": "https://en.wikipedia.org/wiki/Blue_whale"
+   "fact": "The biggest animal known ever to have existed",
+   "factSource": "https://en.wikipedia.org/wiki/Blue_whale",
+   "as": "a blue whale"
   },
   {
    "id": "pregnancy-45",
@@ -458,8 +502,9 @@
    "value": 359,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Equus_asinus",
-   "fact": "Donkeys called jacks are often mated with female horses to make mules.",
-   "factSource": "https://en.wikipedia.org/wiki/Donkey"
+   "fact": "Jack donkeys are often mated with mares to make mules",
+   "factSource": "https://en.wikipedia.org/wiki/Donkey",
+   "as": "a donkey"
   },
   {
    "id": "pregnancy-46",
@@ -468,8 +513,9 @@
    "value": 365,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Tursiops_truncatus",
-   "fact": "The dolphin's Latin name means blunt teeth, but that came from one old animal with worn teeth.",
-   "factSource": "https://en.wikipedia.org/wiki/Bottlenose_dolphin"
+   "fact": "Its Latin name means blunt teeth, from one worn old animal",
+   "factSource": "https://en.wikipedia.org/wiki/Bottlenose_dolphin",
+   "as": "a bottlenose dolphin"
   },
   {
    "id": "pregnancy-47",
@@ -478,8 +524,9 @@
    "value": 398,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Tapirus_terrestris",
-   "fact": "The lowland tapir is the largest land mammal native to the Amazon.",
-   "factSource": "https://en.wikipedia.org/wiki/Lowland_tapir"
+   "fact": "The largest land mammal native to the Amazon",
+   "factSource": "https://en.wikipedia.org/wiki/Lowland_tapir",
+   "as": "a lowland tapir"
   },
   {
    "id": "pregnancy-48",
@@ -488,8 +535,9 @@
    "value": 405,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Camelus_dromedarius",
-   "fact": "A dromedary can lose more than 30% of the water in its body and still manage in the desert.",
-   "factSource": "https://en.wikipedia.org/wiki/Dromedary_camel"
+   "fact": "It can lose over 30% of its body water and still cope",
+   "factSource": "https://en.wikipedia.org/wiki/Dromedary_camel",
+   "as": "a dromedary camel"
   },
   {
    "id": "pregnancy-49",
@@ -498,8 +546,9 @@
    "value": 457,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Giraffa_camelopardalis",
-   "fact": "The okapi is the giraffe's closest living relative.",
-   "factSource": "https://en.wikipedia.org/wiki/Giraffe"
+   "fact": "The okapi is its closest living relative",
+   "factSource": "https://en.wikipedia.org/wiki/Giraffe",
+   "as": "a giraffe"
   },
   {
    "id": "pregnancy-50",
@@ -508,8 +557,9 @@
    "value": 479,
    "known": 3,
    "source": "https://genomics.senescence.info/species/entry.php?species=Rhinoceros_unicornis",
-   "fact": "An Indian rhino's upper legs and shoulders are covered in wart-like bumps.",
-   "factSource": "https://en.wikipedia.org/wiki/Indian_rhinoceros"
+   "fact": "Its upper legs and shoulders are covered in warty bumps",
+   "factSource": "https://en.wikipedia.org/wiki/Indian_rhinoceros",
+   "as": "an Indian rhinoceros"
   },
   {
    "id": "pregnancy-51",
@@ -518,18 +568,20 @@
    "value": 502,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Physeter_macrocephalus",
-   "fact": "A sperm whale can dive 2,250 metres down, the third deepest of any mammal.",
-   "factSource": "https://en.wikipedia.org/wiki/Sperm_whale"
+   "fact": "It can dive 2,250 metres, third deepest of any mammal",
+   "factSource": "https://en.wikipedia.org/wiki/Sperm_whale",
+   "as": "a sperm whale"
   },
   {
    "id": "pregnancy-52",
    "label": "Asian elephant",
-   "detail": "Elephant with smaller ears than its African cousin",
+   "detail": "The elephant with the smaller ears",
    "value": 644,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Elephas_maximus",
-   "fact": "The Asian elephant is highly intelligent and self-aware, with a large, well developed brain.",
-   "factSource": "https://en.wikipedia.org/wiki/Asian_elephant"
+   "fact": "Highly intelligent and self aware, with a large brain",
+   "factSource": "https://en.wikipedia.org/wiki/Asian_elephant",
+   "as": "an Asian elephant"
   },
   {
    "id": "pregnancy-53",
@@ -538,8 +590,9 @@
    "value": 670,
    "known": 1,
    "source": "https://genomics.senescence.info/species/entry.php?species=Loxodonta_africana",
-   "fact": "Loxodonta, the African elephant group's name, points to lozenge-shaped enamel on the molar teeth.",
-   "factSource": "https://en.wikipedia.org/wiki/African_elephant"
+   "fact": "Its group name Loxodonta points to lozenge shaped molar enamel",
+   "factSource": "https://en.wikipedia.org/wiki/African_elephant",
+   "as": "an African elephant"
   }
  ]
 }

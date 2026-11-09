@@ -45,7 +45,7 @@
   const fromHash = new URLSearchParams(location.hash.slice(1)).get("key");
   if (fromHash) { keyIn.value = fromHash; history.replaceState(null, "", location.pathname); }
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
-  const NAMES = { daily: "Today's puzzle", classic: "Classic", tour: "World Tour", challenge: "A friend's challenge", practice: "Practice", rush: "Rush", tot: "This or that",
+  const NAMES = { daily: "Today's trivia", classic: "Classic", tour: "World Tour", challenge: "A friend's challenge", practice: "Practice", rush: "Rush", tot: "This or that",
     knowme: "Know me", "knowme-score": "Know me score", "settle-make": "Settle it, started", "settle-rank": "Settle it, ranked from a link", "settle-table": "Settle it, passed the phone",
     debate: "Settle it", "settle-debate": "Settle it, the debate", "settle-result": "Settle it, the news", "settle-final": "Settle it, the final order" };
   const nice = (k) => NAMES[k] || k;

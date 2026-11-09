@@ -16,7 +16,8 @@
    "value": -438,
    "source": "https://en.wikipedia.org/wiki/Parthenon",
    "known": 1,
-   "fact": "Work on its carvings and decoration carried on until 432 BC, after the building itself was done."
+   "fact": "Carvings went on until 432 BC, after the building was done",
+   "as": "the Parthenon"
   },
   {
    "id": "landmarks-2",
@@ -25,7 +26,8 @@
    "value": 80,
    "source": "https://en.wikipedia.org/wiki/Colosseum",
    "known": 1,
-   "fact": "The Colosseum had an average audience of about 65,000 people."
+   "fact": "Its average crowd was about 65,000 people",
+   "as": "the Colosseum"
   },
   {
    "id": "landmarks-3",
@@ -34,7 +36,8 @@
    "value": 851,
    "source": "https://en.wikipedia.org/wiki/Great_Mosque_of_Samarra",
    "known": 3,
-   "fact": "Its spiral minaret inspired a 1976 chapel in Dallas."
+   "fact": "Its spiral minaret inspired a 1976 chapel in Dallas",
+   "as": "the Samarra Great Mosque"
   },
   {
    "id": "landmarks-4",
@@ -43,7 +46,7 @@
    "value": 537,
    "source": "https://en.wikipedia.org/wiki/Hagia_Sophia",
    "known": 1,
-   "fact": "The whole building went up in only about five years and ten months."
+   "fact": "It went up in only about five years and ten months"
   },
   {
    "id": "landmarks-5",
@@ -52,16 +55,18 @@
    "value": 1653,
    "source": "https://en.wikipedia.org/wiki/Taj_Mahal",
    "known": 1,
-   "fact": "In 1942 it was covered in scaffolding to hide it from air raids."
+   "fact": "In 1942 it was hidden under scaffolding from air raids",
+   "as": "the Taj Mahal"
   },
   {
    "id": "landmarks-6",
    "label": "Pisa tower",
-   "detail": "Italy's famous bell tower that leans",
+   "detail": "Italy's leaning bell tower",
    "value": 1372,
    "source": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
    "known": 1,
-   "fact": "Building it took 199 years, with a long pause that let the soil settle."
+   "fact": "It took 199 years, with a long pause for the soil to settle",
+   "as": "the Pisa tower"
   },
   {
    "id": "landmarks-7",
@@ -70,7 +75,8 @@
    "value": 1402,
    "source": "https://en.wikipedia.org/wiki/Charles_Bridge",
    "known": 3,
-   "fact": "Work began at 5:31 on 9 July 1357, a time picked because it reads as a palindrome."
+   "fact": "It was started at a palindrome time on 9 July 1357",
+   "as": "the Charles Bridge"
   },
   {
    "id": "landmarks-8",
@@ -79,7 +85,8 @@
    "value": 1420,
    "source": "https://en.wikipedia.org/wiki/Forbidden_City",
    "known": 1,
-   "fact": "The tale of 9,999 rooms is tradition; surveys count about 8,886 bays of rooms."
+   "fact": "Surveys count about 8,886 bays, not 9,999 rooms",
+   "as": "the Forbidden City"
   },
   {
    "id": "landmarks-9",
@@ -88,7 +95,8 @@
    "value": 1436,
    "source": "https://en.wikipedia.org/wiki/Florence_Cathedral",
    "known": 3,
-   "fact": "It was the first octagonal dome built without a wooden frame to hold it up."
+   "fact": "The first octagonal dome built without a wooden frame",
+   "as": "the Florence Cathedral dome"
   },
   {
    "id": "landmarks-10",
@@ -97,7 +105,7 @@
    "value": 1561,
    "source": "https://en.wikipedia.org/wiki/Saint_Basil%27s_Cathedral",
    "known": 2,
-   "fact": "Tales say the builder was blinded, but he later worked on other Russian buildings."
+   "fact": "Tales say the builder was blinded but he built more"
   },
   {
    "id": "landmarks-11",
@@ -106,7 +114,8 @@
    "value": 1591,
    "source": "https://en.wikipedia.org/wiki/Rialto_Bridge",
    "known": 3,
-   "fact": "Rialto Bridge was so daring that an architect predicted it would fall into ruin."
+   "fact": "An architect predicted it would fall into ruin",
+   "as": "the Rialto Bridge"
   },
   {
    "id": "landmarks-12",
@@ -115,7 +124,8 @@
    "value": 1617,
    "source": "https://en.wikipedia.org/wiki/Sultan_Ahmed_Mosque",
    "known": 3,
-   "fact": "The Blue Mosque got its name from the thousands of mostly blue tiles inside."
+   "fact": "Named for the thousands of mostly blue tiles inside",
+   "as": "the Blue Mosque"
   },
   {
    "id": "landmarks-13",
@@ -124,7 +134,8 @@
    "value": 1648,
    "source": "https://en.wikipedia.org/wiki/Red_Fort",
    "known": 3,
-   "fact": "Its silver ceiling in the Diwan-i-Khas was melted down to pay for Delhi's defence."
+   "fact": "Its silver ceiling was melted down to pay for Delhi's defence",
+   "as": "the Red Fort"
   },
   {
    "id": "landmarks-14",
@@ -133,7 +144,7 @@
    "value": 1710,
    "source": "https://en.wikipedia.org/wiki/St_Paul%27s_Cathedral",
    "known": 3,
-   "fact": "Its roof statues were only added years after the building was finished."
+   "fact": "Its roof statues were added years after it was finished"
   },
   {
    "id": "landmarks-15",
@@ -142,7 +153,7 @@
    "value": 1880,
    "source": "https://en.wikipedia.org/wiki/Cologne_Cathedral",
    "known": 2,
-   "fact": "Building took 632 years, starting in 1248."
+   "fact": "Building took 632 years, starting in 1248"
   },
   {
    "id": "landmarks-16",
@@ -151,7 +162,8 @@
    "value": 1883,
    "source": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
    "known": 1,
-   "fact": "P. T. Barnum led 21 elephants across it to show it was sturdy."
+   "fact": "Barnum led 21 elephants across it to show it was sturdy",
+   "as": "the Brooklyn Bridge"
   },
   {
    "id": "landmarks-17",
@@ -160,7 +172,8 @@
    "value": 1859,
    "source": "https://en.wikipedia.org/wiki/Elizabeth_Tower",
    "known": 1,
-   "fact": "Big Ben's clock is adjusted by adding or removing old pennies on its pendulum."
+   "fact": "Old pennies on the pendulum adjust Big Ben's clock",
+   "as": "the Elizabeth Tower"
   },
   {
    "id": "landmarks-18",
@@ -169,7 +182,8 @@
    "value": 1886,
    "source": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
    "known": 1,
-   "fact": "It was built in France, shipped across the Atlantic in crates, and put together again."
+   "fact": "Built in France, shipped in crates and put together again",
+   "as": "the Statue of Liberty"
   },
   {
    "id": "landmarks-19",
@@ -178,7 +192,8 @@
    "value": 1889,
    "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
    "known": 1,
-   "fact": "Some of France's leading artists first criticised the design of the Eiffel Tower."
+   "fact": "Some of France's leading artists first criticised it",
+   "as": "the Eiffel Tower"
   },
   {
    "id": "landmarks-20",
@@ -187,7 +202,7 @@
    "value": 1894,
    "source": "https://en.wikipedia.org/wiki/Tower_Bridge",
    "known": 1,
-   "fact": "A bus driver once leapt the widening gap as it rose, and was given a £10 bonus."
+   "fact": "A bus driver leapt the rising gap and got a £10 bonus"
   },
   {
    "id": "landmarks-21",
@@ -196,7 +211,8 @@
    "value": 1905,
    "source": "https://en.wikipedia.org/wiki/Victoria_Falls_Bridge",
    "known": 3,
-   "fact": "It now has a 111 m bungee jump."
+   "fact": "It now has a 111 m bungee jump",
+   "as": "the Victoria Falls Bridge"
   },
   {
    "id": "landmarks-22",
@@ -205,7 +221,8 @@
    "value": 1907,
    "source": "https://en.wikipedia.org/wiki/Great_Mosque_of_Djenn%C3%A9",
    "known": 3,
-   "fact": "It is the largest adobe building in the world and is replastered by the town each year."
+   "fact": "The world's biggest adobe building, replastered every year",
+   "as": "the Great Mosque of Djenné"
   },
   {
    "id": "landmarks-23",
@@ -214,7 +231,8 @@
    "value": 1869,
    "source": "https://en.wikipedia.org/wiki/Suez_Canal",
    "known": 1,
-   "fact": "Fifteen ships stuck in it by a war stayed trapped for eight years."
+   "fact": "Fifteen ships stuck by a war stayed trapped for eight years",
+   "as": "the Suez Canal"
   },
   {
    "id": "landmarks-24",
@@ -223,7 +241,8 @@
    "value": 1914,
    "source": "https://en.wikipedia.org/wiki/Panama_Canal",
    "known": 1,
-   "fact": "The first ocean-to-ocean crossing was by a ship called Cristobal, two weeks early."
+   "fact": "The first crossing was a ship called Cristobal, two weeks early",
+   "as": "the Panama Canal"
   },
   {
    "id": "landmarks-25",
@@ -232,7 +251,8 @@
    "value": 1921,
    "source": "https://en.wikipedia.org/wiki/Victoria_Memorial,_Kolkata",
    "known": 3,
-   "fact": "No monument to a monarch anywhere in the world is bigger than Kolkata's Victoria Memorial."
+   "fact": "No monument to a monarch is bigger",
+   "as": "the Victoria Memorial"
   },
   {
    "id": "landmarks-26",
@@ -241,7 +261,8 @@
    "value": 1924,
    "source": "https://en.wikipedia.org/wiki/Gateway_of_India",
    "known": 2,
-   "fact": "A royal couple visiting before it existed saw only a cardboard model."
+   "fact": "A visiting royal couple saw only a cardboard model",
+   "as": "the Gateway of India"
   },
   {
    "id": "landmarks-27",
@@ -250,7 +271,7 @@
    "value": 1931,
    "source": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)",
    "known": 1,
-   "fact": "Its outer layers are soapstone over a core of reinforced concrete."
+   "fact": "Its outer layers are soapstone over reinforced concrete"
   },
   {
    "id": "landmarks-28",
@@ -259,7 +280,8 @@
    "value": 1932,
    "source": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge",
    "known": 2,
-   "fact": "Sydney Harbour Bridge is nicknamed the Coathanger because of its arch shape."
+   "fact": "It's nicknamed the Coathanger for its arch shape",
+   "as": "the Sydney Harbour Bridge"
   },
   {
    "id": "landmarks-29",
@@ -268,7 +290,8 @@
    "value": 1936,
    "source": "https://en.wikipedia.org/wiki/Hoover_Dam",
    "known": 2,
-   "fact": "It was handed over more than two years ahead of schedule."
+   "fact": "It was finished more than two years early",
+   "as": "the Hoover Dam"
   },
   {
    "id": "landmarks-30",
@@ -277,7 +300,8 @@
    "value": 1937,
    "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
    "known": 1,
-   "fact": "Its colour has an official name, 'international orange'."
+   "fact": "Its colour is officially called international orange",
+   "as": "the Golden Gate Bridge"
   },
   {
    "id": "landmarks-31",
@@ -286,7 +310,7 @@
    "value": 1941,
    "source": "https://en.wikipedia.org/wiki/Mount_Rushmore",
    "known": 1,
-   "fact": "Jefferson was meant to sit on Washington's left, but the rock there was unsuitable."
+   "fact": "Jefferson was meant to be on Washington's left but the rock was bad"
   },
   {
    "id": "landmarks-32",
@@ -295,7 +319,8 @@
    "value": 1950,
    "source": "https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium",
    "known": 2,
-   "fact": "The 1950 final here drew what is called the largest crowd ever at a football match."
+   "fact": "The 1950 final reportedly drew the biggest football crowd ever",
+   "as": "the Maracanã Stadium"
   },
   {
    "id": "landmarks-33",
@@ -304,7 +329,8 @@
    "value": 1958,
    "source": "https://en.wikipedia.org/wiki/Tokyo_Tower",
    "known": 2,
-   "fact": "About a third of its steel came from damaged American tanks."
+   "fact": "A third of its steel came from damaged American tanks",
+   "as": "the Tokyo Tower"
   },
   {
    "id": "landmarks-34",
@@ -313,7 +339,8 @@
    "value": 1961,
    "source": "https://en.wikipedia.org/wiki/Cairo_Tower",
    "known": 3,
-   "fact": "It was built from 1956 to 1961."
+   "fact": "It was built from 1956 to 1961",
+   "as": "the Cairo Tower"
   },
   {
    "id": "landmarks-35",
@@ -322,7 +349,8 @@
    "value": 1965,
    "source": "https://en.wikipedia.org/wiki/Gateway_Arch",
    "known": 2,
-   "fact": "It is 630 feet tall and also 630 feet wide."
+   "fact": "It is 630 feet tall and 630 feet wide",
+   "as": "the Gateway Arch"
   },
   {
    "id": "landmarks-36",
@@ -331,7 +359,8 @@
    "value": 1973,
    "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
    "known": 1,
-   "fact": "It opened ten years late and cost far more than the first estimate."
+   "fact": "It opened ten years late and cost far more than planned",
+   "as": "the Sydney Opera House"
   },
   {
    "id": "landmarks-37",
@@ -340,7 +369,8 @@
    "value": 1976,
    "source": "https://en.wikipedia.org/wiki/CN_Tower",
    "known": 2,
-   "fact": "It held the title of tallest free-standing structure for 32 years."
+   "fact": "It was the tallest free standing structure for 32 years",
+   "as": "the CN Tower"
   },
   {
    "id": "landmarks-38",
@@ -349,7 +379,8 @@
    "value": 1986,
    "source": "https://en.wikipedia.org/wiki/Lotus_Temple",
    "known": 3,
-   "fact": "Its 27 petals stand in three rings of nine."
+   "fact": "Its 27 petals stand in three rings of nine",
+   "as": "the Lotus Temple"
   },
   {
    "id": "landmarks-39",
@@ -358,7 +389,8 @@
    "value": 1989,
    "source": "https://en.wikipedia.org/wiki/Louvre_Pyramid",
    "known": 1,
-   "fact": "An old rumour says it has 666 panes; the real count is 673."
+   "fact": "Rumour says 666 panes, but the real count is 673",
+   "as": "the Louvre Pyramid"
   },
   {
    "id": "landmarks-40",
@@ -367,7 +399,8 @@
    "value": 1993,
    "source": "https://en.wikipedia.org/wiki/Hassan_II_Mosque",
    "known": 3,
-   "fact": "Part of it stands on land and part is built over the Atlantic."
+   "fact": "Part of it stands on land and part over the Atlantic",
+   "as": "the Hassan II Mosque"
   },
   {
    "id": "landmarks-41",
@@ -376,7 +409,8 @@
    "value": 1994,
    "source": "https://en.wikipedia.org/wiki/Channel_Tunnel",
    "known": 1,
-   "fact": "It has the longest undersea section of any tunnel, about 37.9 km."
+   "fact": "The longest undersea tunnel section, about 37.9 km",
+   "as": "the Channel Tunnel"
   },
   {
    "id": "landmarks-42",
@@ -385,7 +419,8 @@
    "value": 1996,
    "source": "https://en.wikipedia.org/wiki/Petronas_Towers",
    "known": 2,
-   "fact": "The site was moved about 61 metres so the towers could sit on solid rock."
+   "fact": "The site was moved about 61 metres to reach solid rock",
+   "as": "the Petronas Towers"
   },
   {
    "id": "landmarks-43",
@@ -394,16 +429,18 @@
    "value": 1997,
    "source": "https://en.wikipedia.org/wiki/Guggenheim_Museum_Bilbao",
    "known": 3,
-   "fact": "Its titanium plates are only 0.4 mm thick."
+   "fact": "Its titanium plates are only 0.4 mm thick",
+   "as": "the Guggenheim Museum Bilbao"
   },
   {
    "id": "landmarks-44",
    "label": "Akashi Kaikyō Bridge",
-   "detail": "Japanese suspension bridge with a very long span",
+   "detail": "A suspension bridge in Japan",
    "value": 1998,
    "source": "https://en.wikipedia.org/wiki/Akashi_Kaiky%C5%8D_Bridge",
    "known": 3,
-   "fact": "An earthquake moved its towers, so its main span ended up 1 metre longer."
+   "fact": "An earthquake made its main span 1 metre longer",
+   "as": "the Akashi Kaikyō Bridge"
   },
   {
    "id": "landmarks-45",
@@ -412,7 +449,8 @@
    "value": 1999,
    "source": "https://en.wikipedia.org/wiki/Burj_Al_Arab",
    "known": 2,
-   "fact": "39% of the Burj Al Arab's total height is space people cannot use."
+   "fact": "39% of its height is space people cannot use",
+   "as": "the Burj Al Arab"
   },
   {
    "id": "landmarks-46",
@@ -429,7 +467,8 @@
    "value": 2007,
    "source": "https://en.wikipedia.org/wiki/Sheikh_Zayed_Grand_Mosque",
    "known": 2,
-   "fact": "A smaller copy of the Sheikh Zayed Grand Mosque stands in Surakarta, Indonesia."
+   "fact": "A smaller copy stands in Surakarta, Indonesia",
+   "as": "the Sheikh Zayed Grand Mosque"
   },
   {
    "id": "landmarks-48",
@@ -438,7 +477,8 @@
    "value": 2008,
    "source": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
    "known": 2,
-   "fact": "The Bird's Nest stadium design came from a study of Chinese ceramics."
+   "fact": "The Bird's Nest design came from studying Chinese ceramics",
+   "as": "the Beijing National Stadium"
   },
   {
    "id": "landmarks-49",
@@ -447,7 +487,8 @@
    "value": 2010,
    "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
    "known": 1,
-   "fact": "A large share of its height is a spire with little usable space."
+   "fact": "A big share of its height is a spire with little usable space",
+   "as": "the Burj Khalifa"
   },
   {
    "id": "landmarks-50",
@@ -456,16 +497,18 @@
    "value": 2012,
    "source": "https://en.wikipedia.org/wiki/Tokyo_Skytree",
    "known": 2,
-   "fact": "Its height of 634 m reads as 'Musashi', an old name for the area."
+   "fact": "Its 634 m height reads as Musashi, an old name for the area",
+   "as": "the Tokyo Skytree"
   },
   {
    "id": "landmarks-51",
    "label": "Statue of Unity",
-   "detail": "Giant statue of an Indian independence leader",
+   "detail": "Statue of an Indian independence leader",
    "value": 2018,
    "source": "https://en.wikipedia.org/wiki/Statue_of_Unity",
    "known": 2,
-   "fact": "Its 182 m height matches the number of seats in Gujarat's assembly."
+   "fact": "Its 182 m height matches seats in Gujarat's assembly",
+   "as": "the Statue of Unity"
   }
  ]
 }

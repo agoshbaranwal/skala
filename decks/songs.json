@@ -12,29 +12,29 @@
   {
    "id": "songs-1",
    "label": "Over the Rainbow",
-   "detail": "Dreamy ballad by Judy Garland about a land beyond the clouds",
+   "detail": "Judy Garland's dreamy ballad of a distant land",
    "value": 1939,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Over_the_Rainbow",
-   "fact": "In the film, Dorothy sings it about five minutes in, after nobody will listen to her story."
+   "fact": "Dorothy sings it about five minutes in"
   },
   {
    "id": "songs-2",
    "label": "Bésame Mucho",
-   "detail": "Mexican bolero by Consuelo Velázquez, sung by many stars",
+   "detail": "Consuelo Velázquez's Mexican bolero",
    "value": 1940,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Bésame_Mucho",
-   "fact": "Consuelo Velázquez said she wrote a song about kissing before she had ever been kissed."
+   "fact": "She wrote it before she had ever been kissed"
   },
   {
    "id": "songs-69",
    "label": "Chattanooga Choo Choo",
-   "detail": "Glenn Miller's swinging tune about a train journey",
+   "detail": "Glenn Miller's swing tune about a train trip",
    "value": 1941,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Chattanooga_Choo_Choo",
-   "fact": "Chattanooga Choo Choo was the first song to earn a gold record, after about 1.2 million sales."
+   "fact": "The first gold record, after about 1.2 million sales"
   },
   {
    "id": "songs-3",
@@ -43,25 +43,25 @@
    "value": 1942,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/White_Christmas_(song)",
-   "fact": "Bing Crosby's White Christmas is the best-selling single on physical media, with over 50 million copies."
+   "fact": "The best selling physical single, with over 50 million copies"
   },
   {
    "id": "songs-70",
    "label": "La Vie en Rose",
-   "detail": "Édith Piaf's French love song seen through rosy eyes",
+   "detail": "Édith Piaf's French love song",
    "value": 1947,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/La_Vie_en_rose",
-   "fact": "The title La Vie en Rose literally means Life in Pink."
+   "fact": "The title literally means Life in Pink"
   },
   {
    "id": "songs-71",
    "label": "Tennessee Waltz",
-   "detail": "Pee Wee King's slow country waltz about losing a love",
+   "detail": "Pee Wee King's slow country waltz of lost love",
    "value": 1948,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Tennessee_Waltz",
-   "fact": "The words of Tennessee Waltz were first written on a matchbox."
+   "fact": "Its words were first written on a matchbox"
   },
   {
    "id": "songs-4",
@@ -70,61 +70,61 @@
    "value": 1951,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Awaara_Hoon",
-   "fact": "Awaara Hoon was a hit in China, where it was said to be a favourite of Chairman Mao."
+   "fact": "Hit in China, where it was said to be a Mao favourite"
   },
   {
    "id": "songs-72",
    "label": "Hound Dog",
-   "detail": "Blues number first recorded by Big Mama Thornton",
+   "detail": "Blues song first recorded by Big Mama Thornton",
    "value": 1953,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Hound_Dog_(song)",
-   "fact": "Elvis's Hound Dog stayed top of the US pop chart for 11 weeks, a record that lasted 36 years."
+   "fact": "Top of the US pop chart for 11 weeks, a record for 36 years"
   },
   {
    "id": "songs-5",
    "label": "Rock Around the Clock",
-   "detail": "Bill Haley & His Comets' shout-along dance tune",
+   "detail": "Bill Haley & His Comets' singalong dance hit",
    "value": 1954,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Rock_Around_the_Clock",
-   "fact": "Bill Haley's Rock Around the Clock stayed at number one for two months."
+   "fact": "It stayed at number one for two months"
   },
   {
    "id": "songs-6",
    "label": "Mera Joota Hai Japani",
-   "detail": "Mukesh sings of mixed-up clothes and a loyal heart",
+   "detail": "Mukesh sings of odd clothes and a loyal heart",
    "value": 1955,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Mera_Joota_Hai_Japani",
-   "fact": "This song says the shoes are Japanese and the trousers English, but the heart is Indian."
+   "fact": "The shoes are Japanese, the trousers English, the heart Indian"
   },
   {
    "id": "songs-7",
    "label": "Heartbreak Hotel",
-   "detail": "Elvis Presley's moody blues about a lonely street",
+   "detail": "Elvis's moody blues about a lonely street",
    "value": 1956,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Heartbreak_Hotel",
-   "fact": "Heartbreak Hotel was Elvis Presley's first million-seller."
+   "fact": "Elvis Presley's first million seller"
   },
   {
    "id": "songs-8",
    "label": "Jailhouse Rock",
-   "detail": "Elvis Presley's rock tune about a party behind bars",
+   "detail": "Elvis's rock tune about a party behind bars",
    "value": 1957,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Jailhouse_Rock_(song)",
-   "fact": "Shifty Henry, named in Jailhouse Rock, was a real and well-known Los Angeles musician."
+   "fact": "Shifty Henry in the song was a real Los Angeles musician"
   },
   {
    "id": "songs-9",
    "label": "La Bamba",
-   "detail": "Mexican folk song turned into a rock hit by Ritchie Valens",
+   "detail": "Mexican folk song as a Ritchie Valens rock hit",
    "value": 1958,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/La_Bamba_(song)",
-   "fact": "Ritchie Valens's La Bamba is the only song on Rolling Stone's 500 greatest list not in English."
+   "fact": "The only song not in English on Rolling Stone's 500 greatest"
   },
   {
    "id": "songs-73",
@@ -133,34 +133,34 @@
    "value": 1960,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Never_on_Sunday_(song)",
-   "fact": "Never on Sunday was the first song from a foreign-language film to win the Best Original Song Oscar."
+   "fact": "First foreign language film song to win Best Original Song"
   },
   {
    "id": "songs-10",
    "label": "Sukiyaki",
-   "detail": "Kyu Sakamoto's Japanese song about looking up while walking",
+   "detail": "Kyu Sakamoto's Japanese song about looking up",
    "value": 1961,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Sukiyaki_(song)",
-   "fact": "Sukiyaki, a Japanese song, topped the US chart in 1963 and sold over 13 million copies."
+   "fact": "A Japanese song that topped the US chart in 1963"
   },
   {
    "id": "songs-11",
    "label": "Blowin' in the Wind",
-   "detail": "Bob Dylan's folk song that asks questions with no answers",
+   "detail": "Bob Dylan's folk song full of questions",
    "value": 1963,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Blowin%27_in_the_Wind",
-   "fact": "Peter, Paul and Mary covered Blowin' in the Wind just three weeks after Dylan's album came out."
+   "fact": "Peter, Paul and Mary covered it three weeks after Dylan's album"
   },
   {
    "id": "songs-12",
    "label": "A Hard Day's Night",
-   "detail": "The Beatles' jangly song named after a muddled remark",
+   "detail": "The Beatles' jangly song with a muddled name",
    "value": 1964,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/A_Hard_Day%27s_Night_(song)",
-   "fact": "A Hard Day's Night put the Beatles at the top of the UK and US singles and albums charts at once."
+   "fact": "It put the Beatles top of UK and US singles and albums at once"
   },
   {
    "id": "songs-13",
@@ -169,43 +169,43 @@
    "value": 1965,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/(I_Can%27t_Get_No)_Satisfaction",
-   "fact": "Keith Richards wrote the Satisfaction riff in his sleep and woke up not knowing he had."
+   "fact": "Keith Richards wrote the riff in his sleep without knowing"
   },
   {
    "id": "songs-14",
    "label": "Good Vibrations",
-   "detail": "Beach Boys pop piece built from many separate sections",
+   "detail": "Beach Boys pop song built from many sections",
    "value": 1966,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Good_Vibrations",
-   "fact": "Good Vibrations ate up over 90 hours of tape, making it the costliest pop single of its day."
+   "fact": "Over 90 hours of tape made it the priciest pop single then"
   },
   {
    "id": "songs-15",
    "label": "Pata Pata",
-   "detail": "Miriam Makeba's South African township dance song",
+   "detail": "Miriam Makeba's South African dance song",
    "value": 1967,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Pata_Pata",
-   "fact": "In Xhosa, the words Pata Pata mean touch touch."
+   "fact": "In Xhosa, Pata Pata means touch touch"
   },
   {
    "id": "songs-16",
    "label": "Hey Jude",
-   "detail": "The Beatles' piano ballad with a long singalong ending",
+   "detail": "The Beatles' piano ballad with a long ending",
    "value": 1968,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Hey_Jude",
-   "fact": "Paul McCartney wrote the song that became Hey Jude to comfort John Lennon's young son Julian."
+   "fact": "Paul McCartney wrote it to comfort John Lennon's son Julian"
   },
   {
    "id": "songs-17",
    "label": "Mere Sapno Ki Rani",
-   "detail": "Kishore Kumar sings to a girl on a moving train",
+   "detail": "Kishore Kumar sings to a girl on a train",
    "value": 1969,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Mere_Sapno_Ki_Rani",
-   "fact": "In the film, the hero sings this song from an open jeep while chasing a toy train in Darjeeling."
+   "fact": "The hero sings it from a jeep chasing a toy train in Darjeeling"
   },
   {
    "id": "songs-18",
@@ -214,52 +214,52 @@
    "value": 1970,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Let_It_Be_(song)",
-   "fact": "When Let It Be came out, it had the highest debut ever on the Billboard Hot 100."
+   "fact": "When it came out it had the highest Hot 100 debut ever"
   },
   {
    "id": "songs-19",
    "label": "Imagine",
-   "detail": "John Lennon's piano song picturing a world without borders",
+   "detail": "John Lennon's song of a world without borders",
    "value": 1971,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Imagine_(song)",
-   "fact": "Since 2005, Imagine has been played or performed in the last minutes before the Times Square Ball Drop."
+   "fact": "It has played before the Times Square Ball Drop since 2005"
   },
   {
    "id": "songs-20",
    "label": "Soul Makossa",
-   "detail": "Manu Dibango's Cameroonian sax groove with a chant",
+   "detail": "Manu Dibango's sax groove from Cameroon",
    "value": 1972,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Soul_Makossa",
-   "fact": "Soul Makossa is the most sampled African song in history."
+   "fact": "The most sampled African song ever"
   },
   {
    "id": "songs-21",
    "label": "Live and Let Die",
-   "detail": "Wings' spy-film theme with a gentle verse and loud blasts",
+   "detail": "Wings' spy-film theme with loud blasts",
    "value": 1973,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Live_and_Let_Die_(song)",
-   "fact": "Live and Let Die was the first rock song to open a Bond film."
+   "fact": "The first rock song to open a Bond film"
   },
   {
    "id": "songs-22",
    "label": "Waterloo",
-   "detail": "ABBA's song about love and giving in, a contest winner",
+   "detail": "ABBA's song about giving in, a contest winner",
    "value": 1974,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Waterloo_(song)",
-   "fact": "In 2005, fans chose Waterloo as the best song in the history of the Eurovision Song Contest."
+   "fact": "Fans chose it in 2005 as Eurovision's best song ever"
   },
   {
    "id": "songs-23",
    "label": "Bohemian Rhapsody",
-   "detail": "Queen's six-minute rock piece with an opera section",
+   "detail": "Queen's six-minute song with an opera section",
    "value": 1975,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody",
-   "fact": "Queen layered Bohemian Rhapsody so heavily that it needed nearly 200 tracks for overdubs."
+   "fact": "It needed nearly 200 tracks for overdubs"
   },
   {
    "id": "songs-24",
@@ -268,34 +268,34 @@
    "value": 1976,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Dancing_Queen",
-   "fact": "Dancing Queen was ABBA's only US number one, and it topped the charts of 15 other countries."
+   "fact": "ABBA's only US number one, and top in 15 other countries"
   },
   {
    "id": "songs-25",
    "label": "Stayin' Alive",
-   "detail": "The Bee Gees' falsetto dance song with a steady strut",
+   "detail": "The Bee Gees' falsetto dance song with a strut",
    "value": 1977,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Stayin%27_Alive",
-   "fact": "Stayin' Alive became so well known partly because it played over the opening credits of Saturday Night Fever."
+   "fact": "It played over the opening credits of Saturday Night Fever"
   },
   {
    "id": "songs-26",
    "label": "Y.M.C.A.",
-   "detail": "Village People's dance song where arms make letters",
+   "detail": "Village People's song with the arm letters",
    "value": 1978,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Y.M.C.A._(song)",
-   "fact": "At parties and ball games, crowds spell out the four letters of Y.M.C.A. with their arms."
+   "fact": "Crowds spell out the four letters with their arms"
   },
   {
    "id": "songs-27",
    "label": "Another Brick in the Wall",
-   "detail": "Pink Floyd's rock song about school, with a children's choir",
+   "detail": "Pink Floyd's song about school with a choir",
    "value": 1979,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Another_Brick_in_the_Wall",
-   "fact": "Pink Floyd's Another Brick in the Wall sold over four million copies and topped charts in 14 countries."
+   "fact": "It sold over four million and topped charts in 14 countries"
   },
   {
    "id": "songs-28",
@@ -304,16 +304,16 @@
    "value": 1980,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Another_One_Bites_the_Dust",
-   "fact": "Another One Bites the Dust spent 31 weeks on the US chart, more than any other song in 1980."
+   "fact": "31 weeks on the US chart, more than any song in 1980"
   },
   {
    "id": "songs-29",
    "label": "Don't Stop Believin'",
-   "detail": "Journey's piano-led rock anthem about small-town dreamers",
+   "detail": "Journey's anthem about small-town dreamers",
    "value": 1981,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Don%27t_Stop_Believin%27",
-   "fact": "In Don't Stop Believin', the chorus does not arrive until the song is nearly over."
+   "fact": "The chorus does not arrive until nearly the end"
   },
   {
    "id": "songs-30",
@@ -322,34 +322,34 @@
    "value": 1982,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Eye_of_the_Tiger",
-   "fact": "Sylvester Stallone turned to Survivor after Queen would not let him use one of their songs."
+   "fact": "Stallone turned to Survivor after Queen said no"
   },
   {
    "id": "songs-31",
    "label": "Billie Jean",
-   "detail": "Michael Jackson's bass-led song about a false claim",
+   "detail": "Michael Jackson's song about a false claim",
    "value": 1983,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Billie_Jean",
-   "fact": "Billie Jean helped make Thriller the best-selling album of all time."
+   "fact": "It helped make Thriller the best selling album ever"
   },
   {
    "id": "songs-32",
    "label": "Purple Rain",
-   "detail": "Prince's guitar ballad with a huge closing solo",
+   "detail": "Prince's guitar ballad with a big final solo",
    "value": 1984,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Purple_Rain_(song)",
-   "fact": "When Prince played Purple Rain at the 2007 Super Bowl, rain fell while the stadium glowed purple."
+   "fact": "At the 2007 Super Bowl, rain fell as the stadium glowed purple"
   },
   {
    "id": "songs-33",
    "label": "We Are the World",
-   "detail": "A charity single sung by dozens of stars together",
+   "detail": "A charity single sung by dozens of stars",
    "value": 1985,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/We_Are_the_World",
-   "fact": "We Are the World sold over 20 million copies, making it the eighth best-selling single ever."
+   "fact": "It sold over 20 million, the eighth best selling single ever"
   },
   {
    "id": "songs-34",
@@ -358,7 +358,7 @@
    "value": 1986,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Livin%27_on_a_Prayer",
-   "fact": "Livin' on a Prayer has sold over 13 million copies, one of the best-selling singles of all time."
+   "fact": "It has sold over 13 million copies"
   },
   {
    "id": "songs-35",
@@ -367,16 +367,16 @@
    "value": 1987,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Never_Gonna_Give_You_Up",
-   "fact": "Never Gonna Give You Up found new fame in 2007 as the Rickroll internet meme."
+   "fact": "It found new fame in 2007 as the Rickroll meme"
   },
   {
    "id": "songs-36",
    "label": "Don't Worry, Be Happy",
-   "detail": "Bobby McFerrin's whistled, voice-only feelgood tune",
+   "detail": "Bobby McFerrin's whistled feelgood tune",
    "value": 1988,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Don%27t_Worry,_Be_Happy",
-   "fact": "Don't Worry, Be Happy was the first a cappella song to reach number one on the Billboard Hot 100."
+   "fact": "The first a cappella song to reach number one on the Hot 100"
   },
   {
    "id": "songs-37",
@@ -385,16 +385,16 @@
    "value": 1989,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Like_a_Prayer_(song)",
-   "fact": "Like a Prayer was Madonna's seventh number one on the US Billboard Hot 100."
+   "fact": "Madonna's seventh number one on the US Hot 100"
   },
   {
    "id": "songs-38",
    "label": "Vogue",
-   "detail": "Madonna's dance track named after a club dance style",
+   "detail": "Madonna's dance track named after a dance",
    "value": 1990,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Vogue_(Madonna_song)",
-   "fact": "Madonna's Vogue was inspired by a dance craze that took off in New York City in the late 1980s."
+   "fact": "It was inspired by a New York dance craze of the late 1980s"
   },
   {
    "id": "songs-39",
@@ -403,25 +403,25 @@
    "value": 1991,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Smells_Like_Teen_Spirit",
-   "fact": "The title came from a deodorant brand, which Kurt Cobain mistook for a revolutionary slogan."
+   "fact": "Named after a deodorant Cobain took for a revolutionary slogan"
   },
   {
    "id": "songs-74",
    "label": "Under the Bridge",
-   "detail": "Red Hot Chili Peppers' ballad about loneliness in a big city",
+   "detail": "A Red Hot Chili Peppers ballad of loneliness",
    "value": 1992,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Under_the_Bridge",
-   "fact": "Under the Bridge was the Red Hot Chili Peppers' highest-charting single, reaching number two in the US."
+   "fact": "The Chili Peppers' highest charting single, number two in the US"
   },
   {
    "id": "songs-40",
    "label": "What Is Love",
-   "detail": "Haddaway's dance-floor question with a head-nodding beat",
+   "detail": "Haddaway's dance-floor question",
    "value": 1993,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/What_Is_Love_(Haddaway_song)",
-   "fact": "Haddaway said the tune for What Is Love took about 45 minutes and the whole song a day and a half."
+   "fact": "The tune took about 45 minutes, the whole song a day and a half"
   },
   {
    "id": "songs-41",
@@ -430,16 +430,16 @@
    "value": 1994,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/All_I_Want_for_Christmas_Is_You",
-   "fact": "Every year before Christmas, All I Want for Christmas Is You climbs the charts all over again."
+   "fact": "Every year before Christmas it climbs the charts again"
   },
   {
    "id": "songs-42",
    "label": "Wonderwall",
-   "detail": "Oasis' strummed song about an imaginary rescuer",
+   "detail": "Oasis' strummed song about an imagined rescuer",
    "value": 1995,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Wonderwall_(song)",
-   "fact": "Wonderwall was first meant to be recorded on a wall outside Rockfield Studios, but that was dropped."
+   "fact": "First meant to be recorded on a wall outside Rockfield Studios"
   },
   {
    "id": "songs-43",
@@ -448,7 +448,7 @@
    "value": 1996,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Wannabe",
-   "fact": "Wannabe is about the value of friendship between women over romance."
+   "fact": "It is about friendship between women over romance"
   },
   {
    "id": "songs-44",
@@ -457,16 +457,16 @@
    "value": 1997,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Barbie_Girl",
-   "fact": "Barbie Girl was written after a band member saw a Danish exhibit on kitsch featuring Barbie dolls."
+   "fact": "It came from a Danish exhibit on kitsch with Barbie dolls"
   },
   {
    "id": "songs-45",
    "label": "Livin' la Vida Loca",
-   "detail": "Ricky Martin's salsa-tinged pop song about a wild woman",
+   "detail": "Ricky Martin's pop song about a wild woman",
    "value": 1999,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Livin%27_la_Vida_Loca",
-   "fact": "Livin' la Vida Loca reached number one in more than 20 countries."
+   "fact": "It hit number one in more than 20 countries"
   },
   {
    "id": "songs-46",
@@ -475,16 +475,16 @@
    "value": 2000,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Bye_Bye_Bye",
-   "fact": "Bye Bye Bye got a new burst of popularity in 2024 after it appeared in Deadpool & Wolverine."
+   "fact": "It got a new burst of fame in 2024 from Deadpool & Wolverine"
   },
   {
    "id": "songs-47",
    "label": "Whenever, Wherever",
-   "detail": "Shakira's pop song with Andean pipes and a punchy chorus",
+   "detail": "Shakira's pop song with Andean pipes",
    "value": 2001,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Whenever,_Wherever",
-   "fact": "Whenever, Wherever began as a Spanish song called Suerte, which means good luck."
+   "fact": "It began as a Spanish song called Suerte, meaning good luck"
   },
   {
    "id": "songs-48",
@@ -493,7 +493,7 @@
    "value": 2002,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Lose_Yourself",
-   "fact": "Lose Yourself stayed at number one on the US Hot 100 for twelve weeks in a row."
+   "fact": "Twelve weeks in a row at number one on the US Hot 100"
   },
   {
    "id": "songs-49",
@@ -502,34 +502,34 @@
    "value": 2003,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Crazy_in_Love",
-   "fact": "Crazy in Love samples a 1970 Chi-Lites song, so one of that group's members got a writing credit."
+   "fact": "A Chi Lites member got a writing credit for the sample"
   },
   {
    "id": "songs-50",
    "label": "Yeah!",
-   "detail": "Usher's club hit with rapper guests Lil Jon and Ludacris",
+   "detail": "Usher's club hit with Lil Jon and Ludacris",
    "value": 2004,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Yeah!_(Usher_song)",
-   "fact": "Lil Jon coined the name crunk&B for the sound in Usher's Yeah!"
+   "fact": "Lil Jon coined the name crunk&B for the sound"
   },
   {
    "id": "songs-51",
    "label": "Kajra Re",
-   "detail": "Hindi film dance number about dark kohl-lined eyes",
+   "detail": "Hindi film dance number about kohl-lined eyes",
    "value": 2005,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Kajra_Re",
-   "fact": "Kajra Re comes from an old folk song of the Braj region, where the dark eyes belong to Krishna."
+   "fact": "It comes from an old Braj folk song about Krishna's dark eyes"
   },
   {
    "id": "songs-52",
    "label": "Hips Don't Lie",
-   "detail": "Shakira and Wyclef Jean's Latin-flavoured dance hit",
+   "detail": "Shakira and Wyclef Jean's Latin dance hit",
    "value": 2006,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Hips_Don%27t_Lie",
-   "fact": "Hips Don't Lie is Shakira's first and only number one in the United States."
+   "fact": "Shakira's first and only number one in the US"
   },
   {
    "id": "songs-53",
@@ -538,12 +538,12 @@
    "value": 2007,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Umbrella_(Rihanna_song)",
-   "fact": "Rihanna's Umbrella was number one in the UK for 10 weeks, the longest run of any single of that decade."
+   "fact": "10 weeks at number one in the UK, the longest of its decade"
   },
   {
    "id": "songs-54",
    "label": "Poker Face",
-   "detail": "Lady Gaga's synth-pop song with a gambling title",
+   "detail": "Lady Gaga's synth-pop with a gambling title",
    "value": 2008,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Poker_Face_(song)"
@@ -551,20 +551,20 @@
   {
    "id": "songs-55",
    "label": "I Gotta Feeling",
-   "detail": "The Black Eyed Peas' good-night-out party anthem",
+   "detail": "The Black Eyed Peas' night-out party anthem",
    "value": 2009,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/I_Gotta_Feeling",
-   "fact": "I Gotta Feeling spent 14 weeks in a row at number one, the longest run of any single in 2009."
+   "fact": "14 weeks in a row at number one, the longest of 2009"
   },
   {
    "id": "songs-56",
    "label": "Waka Waka",
-   "detail": "Shakira's football-tournament song with an African band",
+   "detail": "Shakira's football tournament song",
    "value": 2010,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Waka_Waka_(This_Time_for_Africa)",
-   "fact": "Waka Waka borrows its tune from a Cameroonian song called Zamina mina."
+   "fact": "It borrows its tune from a Cameroonian song, Zamina mina"
   },
   {
    "id": "songs-57",
@@ -573,7 +573,7 @@
    "value": 2011,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Why_This_Kolaveri_Di",
-   "fact": "Anirudh composed the Kolaveri Di tune in about 10 minutes, and Dhanush wrote the words in about 20."
+   "fact": "Tune in about 10 minutes, words in about 20"
   },
   {
    "id": "songs-58",
@@ -582,7 +582,7 @@
    "value": 2012,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Gangnam_Style",
-   "fact": "Gangnam Style was the highest-charting song by a South Korean artist in the US at the time."
+   "fact": "The highest charting song by a South Korean artist in the US then"
   },
   {
    "id": "songs-59",
@@ -591,7 +591,7 @@
    "value": 2013,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Tum_Hi_Ho",
-   "fact": "Tum Hi Ho was recorded with Arijit Singh two years before it was released."
+   "fact": "It was recorded with Arijit Singh two years before release"
   },
   {
    "id": "songs-60",
@@ -600,16 +600,16 @@
    "value": 2014,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Shake_It_Off",
-   "fact": "The saxophone line in Shake It Off is based on a Mellotron."
+   "fact": "The saxophone line is based on a Mellotron"
   },
   {
    "id": "songs-61",
    "label": "Hello",
-   "detail": "Adele's piano ballad about calling an old flame",
+   "detail": "Adele's piano ballad about an old flame",
    "value": 2015,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Hello_(Adele_song)",
-   "fact": "Adele's Hello was the first song to sell over a million digital copies in a single week."
+   "fact": "The first song to sell over a million digital copies in a week"
   },
   {
    "id": "songs-75",
@@ -618,16 +618,16 @@
    "value": 2016,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Closer_(The_Chainsmokers_song)",
-   "fact": "Closer stayed at number one in the US for 12 weeks in a row."
+   "fact": "Twelve weeks in a row at number one in the US"
   },
   {
    "id": "songs-62",
    "label": "Despacito",
-   "detail": "A slow Latin pop song by Luis Fonsi and Daddy Yankee",
+   "detail": "Luis Fonsi and Daddy Yankee's Latin pop song",
    "value": 2017,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Despacito",
-   "fact": "Despacito reached number one in 47 countries."
+   "fact": "It reached number one in 47 countries"
   },
   {
    "id": "songs-63",
@@ -636,16 +636,16 @@
    "value": 2018,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Ye_(song)",
-   "fact": "Burna Boy's Ye saw streams jump 200 percent after people looking for Kanye West's album found it by accident."
+   "fact": "Streams jumped 200 percent when Kanye fans found it by accident"
   },
   {
    "id": "songs-64",
    "label": "Jerusalema",
-   "detail": "Master KG's South African house song sung in Zulu",
+   "detail": "Master KG's house song sung in Zulu",
    "value": 2019,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Jerusalema",
-   "fact": "Jerusalema went viral around the world in 2020 thanks to the #JerusalemaDanceChallenge."
+   "fact": "It went viral in 2020 thanks to a dance challenge"
   },
   {
    "id": "songs-65",
@@ -654,7 +654,7 @@
    "value": 2020,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Dynamite_(BTS_song)",
-   "fact": "Dynamite made its band the first Korean pop act ever nominated for a Grammy."
+   "fact": "It made the band the first Korean pop act nominated for a Grammy"
   },
   {
    "id": "songs-66",
@@ -663,7 +663,7 @@
    "value": 2021,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Butter_(BTS_song)",
-   "fact": "Butter topped charts in places as different as Hungary, India, Japan, Mexico and Vietnam."
+   "fact": "It topped charts in Hungary, India, Japan, Mexico and Vietnam"
   },
   {
    "id": "songs-67",
@@ -672,7 +672,7 @@
    "value": 2022,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Calm_Down_(Rema_song)",
-   "fact": "Calm Down spent a record 58 weeks at the top of the US Afrobeats Songs chart."
+   "fact": "A record 58 weeks atop the US Afrobeats Songs chart"
   },
   {
    "id": "songs-68",
@@ -681,7 +681,7 @@
    "value": 2023,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Flowers_(Miley_Cyrus_song)",
-   "fact": "Flowers spent 57 weeks at number one on Billboard's Adult Contemporary chart, an airplay record."
+   "fact": "57 weeks at number one on Adult Contemporary, an airplay record"
   }
  ]
 }

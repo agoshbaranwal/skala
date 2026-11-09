@@ -17,7 +17,8 @@
    "value": 0.05,
    "source": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
    "known": 1,
-   "fact": "People use the Olympic swimming pool as a loose unit for measuring volume."
+   "fact": "People use it as a loose unit for measuring volume",
+   "as": "an Olympic swimming pool"
   },
   {
    "id": "distance-2",
@@ -26,7 +27,8 @@
    "value": 0.105,
    "source": "https://en.wikipedia.org/wiki/Football_pitch",
    "known": 1,
-   "fact": "In football, the whole ball must cross the touchline before it counts as out."
+   "fact": "The whole ball must cross the touchline to be out",
+   "as": "a football pitch"
   },
   {
    "id": "distance-3",
@@ -43,7 +45,8 @@
    "value": 0.33,
    "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
    "known": 1,
-   "fact": "Locals call the Eiffel Tower the Iron Lady, because it is built of wrought iron."
+   "fact": "Locals call it the Iron Lady because it's wrought iron",
+   "as": "the Eiffel Tower"
   },
   {
    "id": "distance-5",
@@ -52,29 +55,32 @@
    "value": 0.4,
    "source": "https://en.wikipedia.org/wiki/Running_track",
    "known": 1,
-   "fact": "The Tartan running track surface was first dreamed up for horse racing."
+   "fact": "The Tartan track surface was first dreamed up for horse racing",
+   "as": "a running track lap"
   },
   {
    "id": "distance-6",
    "label": "Shanghai Tower",
-   "detail": "China's tallest skyscraper, height",
+   "detail": "Height of China's tallest skyscraper",
    "value": 0.632,
    "source": "https://en.wikipedia.org/wiki/Shanghai_Tower",
-   "known": 2
+   "known": 2,
+   "as": "the Shanghai Tower"
   },
   {
    "id": "distance-7",
    "label": "Burj Khalifa",
-   "detail": "Dubai's supertall tower, full height",
+   "detail": "Full height of the tower in Dubai",
    "value": 0.8298,
    "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
    "known": 1,
-   "fact": "The Burj Khalifa overtook Taipei 101, which had been the tallest building since 2004."
+   "fact": "It overtook Taipei 101, the tallest building since 2004",
+   "as": "the Burj Khalifa"
   },
   {
    "id": "distance-8",
    "label": "Angel Falls",
-   "detail": "Venezuelan waterfall, total height",
+   "detail": "Total height of the Venezuelan waterfall",
    "value": 0.979,
    "source": "https://en.wikipedia.org/wiki/Angel_Falls",
    "known": 2
@@ -82,10 +88,11 @@
   {
    "id": "distance-9",
    "label": "Sydney Harbour Bridge",
-   "detail": "Steel arch bridge, total length",
+   "detail": "Total length of the steel arch bridge",
    "value": 1.149,
    "source": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge",
-   "known": 2
+   "known": 2,
+   "as": "the Sydney Harbour Bridge"
   },
   {
    "id": "distance-10",
@@ -93,7 +100,8 @@
    "detail": "New York suspension bridge, end to end",
    "value": 1.834,
    "source": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
-   "known": 2
+   "known": 2,
+   "as": "the Brooklyn Bridge"
   },
   {
    "id": "distance-11",
@@ -102,7 +110,8 @@
    "value": 2.737,
    "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
    "known": 1,
-   "fact": "Civil engineers named the Golden Gate Bridge one of the Wonders of the Modern World."
+   "fact": "Engineers named it one of the Wonders of the Modern World",
+   "as": "the Golden Gate Bridge"
   },
   {
    "id": "distance-12",
@@ -110,7 +119,8 @@
    "detail": "One lap of the Grand Prix street track",
    "value": 3.337,
    "source": "https://en.wikipedia.org/wiki/Circuit_de_Monaco",
-   "known": 2
+   "known": 2,
+   "as": "the Circuit de Monaco"
   },
   {
    "id": "distance-13",
@@ -118,12 +128,13 @@
    "detail": "Japan's giant suspension bridge",
    "value": 3.911,
    "source": "https://en.wikipedia.org/wiki/Akashi_Kaiky%C5%8D_Bridge",
-   "known": 3
+   "known": 3,
+   "as": "the Akashi Kaikyō Bridge"
   },
   {
    "id": "distance-14",
    "label": "Mont Blanc",
-   "detail": "Highest peak of the Alps, height",
+   "detail": "Height of the highest peak in the Alps",
    "value": 4.807,
    "source": "https://en.wikipedia.org/wiki/Mont_Blanc",
    "known": 2
@@ -131,11 +142,11 @@
   {
    "id": "distance-15",
    "label": "Mount Kilimanjaro",
-   "detail": "Africa's highest peak, height",
+   "detail": "Height of Africa's highest peak",
    "value": 5.895,
    "source": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
    "known": 1,
-   "fact": "Kilimanjaro is the highest free-standing mountain above sea level in the world."
+   "fact": "The world's highest free-standing mountain above sea level"
   },
   {
    "id": "distance-16",
@@ -143,7 +154,8 @@
    "detail": "Road and rail link, Denmark to Sweden",
    "value": 7.845,
    "source": "https://en.wikipedia.org/wiki/%C3%98resund_Bridge",
-   "known": 3
+   "known": 3,
+   "as": "the Øresund Bridge"
   },
   {
    "id": "distance-17",
@@ -167,7 +179,8 @@
    "detail": "One lap of the 24-hour race track",
    "value": 13.626,
    "source": "https://en.wikipedia.org/wiki/Circuit_de_la_Sarthe",
-   "known": 3
+   "known": 3,
+   "as": "the Le Mans circuit"
   },
   {
    "id": "distance-20",
@@ -183,7 +196,8 @@
    "detail": "Narrowest crossing, England to France",
    "value": 33.2,
    "source": "https://en.wikipedia.org/wiki/Strait_of_Dover",
-   "known": 2
+   "known": 2,
+   "as": "the Strait of Dover"
   },
   {
    "id": "distance-22",
@@ -192,7 +206,8 @@
    "value": 42.195,
    "source": "https://en.wikipedia.org/wiki/Marathon",
    "known": 1,
-   "fact": "The marathon distance was not made standard until 1921."
+   "fact": "The marathon wasn't made standard until 1921",
+   "as": "a marathon"
   },
   {
    "id": "distance-23",
@@ -201,7 +216,8 @@
    "value": 50.46,
    "source": "https://en.wikipedia.org/wiki/Channel_Tunnel",
    "known": 1,
-   "fact": "The Channel Tunnel is still the only fixed link between Great Britain and mainland Europe."
+   "fact": "Still the only fixed link from Great Britain to mainland Europe",
+   "as": "the Channel Tunnel"
   },
   {
    "id": "distance-24",
@@ -210,7 +226,8 @@
    "value": 82,
    "source": "https://en.wikipedia.org/wiki/Panama_Canal",
    "known": 1,
-   "fact": "A single ship passing through the Panama Canal uses an average of 200,000,000 litres of fresh water."
+   "fact": "Each ship uses an average of 200,000,000 litres of fresh water",
+   "as": "the Panama Canal"
   },
   {
    "id": "distance-25",
@@ -218,7 +235,8 @@
    "detail": "Usual height where space begins",
    "value": 100,
    "source": "https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_line",
-   "known": 3
+   "known": 3,
+   "as": "the Kármán line"
   },
   {
    "id": "distance-26",
@@ -234,7 +252,8 @@
    "detail": "Rail viaduct in China, longest bridge",
    "value": 164.8,
    "source": "https://en.wikipedia.org/wiki/Danyang%E2%80%93Kunshan_Grand_Bridge",
-   "known": 3
+   "known": 3,
+   "as": "the Danyang–Kunshan Grand Bridge"
   },
   {
    "id": "distance-28",
@@ -243,7 +262,8 @@
    "value": 193.3,
    "source": "https://en.wikipedia.org/wiki/Suez_Canal",
    "known": 1,
-   "fact": "The Suez Canal cuts about 8,900 km off the sea trip from the Arabian Sea to London."
+   "fact": "It cuts about 8,900 km off the trip from the Arabian Sea to London",
+   "as": "the Suez Canal"
   },
   {
    "id": "distance-29",
@@ -252,7 +272,8 @@
    "value": 346,
    "source": "https://en.wikipedia.org/wiki/River_Thames",
    "known": 1,
-   "fact": "The tide makes the Thames in London rise and fall by about 7 m."
+   "fact": "The tide makes it rise and fall about 7 m in London",
+   "as": "the River Thames"
   },
   {
    "id": "distance-30",
@@ -261,7 +282,8 @@
    "value": 446,
    "source": "https://en.wikipedia.org/wiki/Grand_Canyon",
    "known": 1,
-   "fact": "The Grand Canyon drops to a depth of over a mile."
+   "fact": "It drops to a depth of over a mile",
+   "as": "the Grand Canyon"
   },
   {
    "id": "distance-31",
@@ -269,7 +291,8 @@
    "detail": "The world's first high-speed rail line",
    "value": 515.4,
    "source": "https://en.wikipedia.org/wiki/T%C5%8Dkaid%C5%8D_Shinkansen",
-   "known": 2
+   "known": 2,
+   "as": "the Tokyo–Osaka bullet train"
   },
   {
    "id": "distance-32",
@@ -277,7 +300,8 @@
    "detail": "River that flows through Paris",
    "value": 777,
    "source": "https://en.wikipedia.org/wiki/Seine",
-   "known": 2
+   "known": 2,
+   "as": "the Seine"
   },
   {
    "id": "distance-33",
@@ -285,7 +309,8 @@
    "detail": "River from the Alps to the North Sea",
    "value": 1230,
    "source": "https://en.wikipedia.org/wiki/Rhine",
-   "known": 2
+   "known": 2,
+   "as": "the Rhine"
   },
   {
    "id": "distance-34",
@@ -293,7 +318,8 @@
    "detail": "Straight-line distance between airports",
    "value": 1928,
    "source": "https://www.greatcirclemapper.net/en/great-circle-mapper/route/OMDB-VABB.html",
-   "known": 3
+   "known": 3,
+   "as": "the Dubai to Mumbai flight"
   },
   {
    "id": "distance-35",
@@ -301,7 +327,8 @@
    "detail": "Straight-line distance across the Tasman",
    "value": 2164,
    "source": "https://www.greatcirclemapper.net/en/great-circle-mapper/route/YSSY-NZAA.html",
-   "known": 3
+   "known": 3,
+   "as": "the Sydney to Auckland flight"
   },
   {
    "id": "distance-36",
@@ -309,7 +336,8 @@
    "detail": "Sacred river of northern India",
    "value": 2525,
    "source": "https://en.wikipedia.org/wiki/Ganges",
-   "known": 1
+   "known": 1,
+   "as": "the Ganges"
   },
   {
    "id": "distance-37",
@@ -317,7 +345,8 @@
    "detail": "River through four European capitals",
    "value": 2850,
    "source": "https://en.wikipedia.org/wiki/Danube",
-   "known": 2
+   "known": 2,
+   "as": "the Danube"
   },
   {
    "id": "distance-38",
@@ -325,7 +354,8 @@
    "detail": "Straight through the Moon",
    "value": 3474,
    "source": "https://en.wikipedia.org/wiki/Moon",
-   "known": 2
+   "known": 2,
+   "as": "the Moon's diameter"
   },
   {
    "id": "distance-39",
@@ -333,7 +363,8 @@
    "detail": "Great river of West Africa",
    "value": 4180,
    "source": "https://en.wikipedia.org/wiki/Niger_River",
-   "known": 3
+   "known": 3,
+   "as": "the Niger River"
   },
   {
    "id": "distance-40",
@@ -341,7 +372,8 @@
    "detail": "Straight-line distance between airports",
    "value": 5555,
    "source": "https://www.greatcirclemapper.net/en/great-circle-mapper/route/EGLL-KJFK.html",
-   "known": 1
+   "known": 1,
+   "as": "the London to New York flight"
   },
   {
    "id": "distance-41",
@@ -350,8 +382,9 @@
    "value": 6650,
    "source": "https://en.wikipedia.org/wiki/List_of_rivers_by_length",
    "known": 1,
-   "fact": "The longer White Nile carries far less water than the Blue Nile, which adds over twice as much.",
-   "factSource": "https://en.wikipedia.org/wiki/Nile"
+   "fact": "The Blue Nile adds over twice as much water as the White",
+   "factSource": "https://en.wikipedia.org/wiki/Nile",
+   "as": "the Nile"
   },
   {
    "id": "distance-42",
@@ -359,7 +392,8 @@
    "detail": "Main route, Pacific to Atlantic",
    "value": 7821,
    "source": "https://en.wikipedia.org/wiki/Trans-Canada_Highway",
-   "known": 3
+   "known": 3,
+   "as": "the Trans-Canada Highway"
   },
   {
    "id": "distance-43",
@@ -367,7 +401,8 @@
    "detail": "Moscow to Vladivostok by train",
    "value": 9289,
    "source": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway",
-   "known": 2
+   "known": 2,
+   "as": "the Trans-Siberian Railway"
   },
   {
    "id": "distance-44",
@@ -376,7 +411,7 @@
    "value": 12756,
    "source": "https://en.wikipedia.org/wiki/Earth",
    "known": 1,
-   "fact": "Earth's ocean covers 70.8% of its crust."
+   "fact": "Oceans cover 70.8% of Earth's crust"
   },
   {
    "id": "distance-45",
@@ -384,7 +419,8 @@
    "detail": "Route of the longest non-stop flight",
    "value": 15349,
    "source": "https://en.wikipedia.org/wiki/Longest_flights",
-   "known": 2
+   "known": 2,
+   "as": "the Singapore to New York flight"
   },
   {
    "id": "distance-46",
@@ -392,7 +428,8 @@
    "detail": "Straight-line distance between airports",
    "value": 17016,
    "source": "https://www.greatcirclemapper.net/en/great-circle-mapper/route/EGLL-YSSY.html",
-   "known": 1
+   "known": 1,
+   "as": "the London to Sydney flight"
   },
   {
    "id": "distance-47",
@@ -401,7 +438,8 @@
    "value": 21196,
    "source": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
    "known": 1,
-   "fact": "The first walls of the Great Wall date back to the 7th century BC."
+   "fact": "Its first walls date back to the 7th century BC",
+   "as": "the Great Wall of China"
   },
   {
    "id": "distance-48",
@@ -409,7 +447,8 @@
    "detail": "Road from Alaska to the tip of Argentina",
    "value": 30000,
    "source": "https://en.wikipedia.org/wiki/Pan-American_Highway",
-   "known": 3
+   "known": 3,
+   "as": "the Pan-American Highway"
   },
   {
    "id": "distance-49",
@@ -417,7 +456,8 @@
    "detail": "Height where satellites keep pace with Earth",
    "value": 35786,
    "source": "https://en.wikipedia.org/wiki/Geostationary_orbit",
-   "known": 3
+   "known": 3,
+   "as": "geostationary orbit"
   },
   {
    "id": "distance-50",
@@ -449,7 +489,8 @@
    "detail": "Straight through our star",
    "value": 1391400,
    "source": "https://en.wikipedia.org/wiki/Sun",
-   "known": 2
+   "known": 2,
+   "as": "the Sun's diameter"
   },
   {
    "id": "distance-54",
@@ -474,7 +515,7 @@
    "value": 149600000,
    "source": "https://en.wikipedia.org/wiki/Sun",
    "known": 1,
-   "fact": "The Sun is around 109 times wider than Earth."
+   "fact": "The Sun is around 109 times wider than Earth"
   },
   {
    "id": "distance-57",

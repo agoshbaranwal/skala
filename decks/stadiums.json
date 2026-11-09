@@ -16,7 +16,7 @@
    "value": 257325,
    "source": "https://en.wikipedia.org/wiki/Indianapolis_Motor_Speedway",
    "known": 1,
-   "fact": "Indianapolis Motor Speedway was the first track ever to be called a speedway."
+   "fact": "The first track ever called a speedway"
   },
   {
    "id": "stadiums-2",
@@ -49,7 +49,7 @@
    "value": 100024,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
    "known": 1,
-   "fact": "The MCG hosts the AFL Grand Final, the second best attended league final in the world.",
+   "fact": "Hosts the AFL Grand Final, the world's second best attended final",
    "factSource": "https://en.wikipedia.org/wiki/Melbourne_Cricket_Ground"
   },
   {
@@ -67,7 +67,7 @@
    "value": 90000,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
    "known": 1,
-   "fact": "Wembley is the biggest stadium in the UK, and second in Europe behind Camp Nou.",
+   "fact": "The biggest stadium in the UK, second in Europe to Camp Nou",
    "factSource": "https://en.wikipedia.org/wiki/Wembley_Stadium"
   },
   {
@@ -85,7 +85,7 @@
    "value": 80000,
    "source": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
    "known": 1,
-   "fact": "Beijing's Bird's Nest cost US$428 million to build."
+   "fact": "The Bird's Nest cost US$428 million to build"
   },
   {
    "id": "stadiums-10",
@@ -134,7 +134,7 @@
    "value": 61276,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
    "known": 1,
-   "fact": "Everton played at Anfield first, then left for Goodison Park after a dispute with the owner.",
+   "fact": "Everton played here first, then left after a dispute with the owner",
    "factSource": "https://en.wikipedia.org/wiki/Anfield"
   },
   {
@@ -148,10 +148,11 @@
   {
    "id": "stadiums-17",
    "label": "Philippine Arena",
-   "detail": "Huge indoor arena north of Manila",
+   "detail": "Indoor arena north of Manila",
    "value": 55000,
    "source": "https://en.wikipedia.org/wiki/Philippine_Arena",
-   "known": 3
+   "known": 3,
+   "as": "the Philippine Arena"
   },
   {
    "id": "stadiums-18",
@@ -184,8 +185,9 @@
    "value": 45600,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
    "known": 1,
-   "fact": "Tokyo Dome's roof is held up by slightly pressurized air inside the stadium.",
-   "factSource": "https://en.wikipedia.org/wiki/Tokyo_Dome"
+   "fact": "The roof is held up by slightly pressurized air inside",
+   "factSource": "https://en.wikipedia.org/wiki/Tokyo_Dome",
+   "as": "the Tokyo Dome"
   },
   {
    "id": "stadiums-22",
@@ -202,7 +204,7 @@
    "value": 37755,
    "source": "https://en.wikipedia.org/wiki/Fenway_Park",
    "known": 1,
-   "fact": "Fenway Park has hosted the World Series 11 times, and the Red Sox won six of them."
+   "fact": "Hosted the World Series 11 times, and the Red Sox won six"
   },
   {
    "id": "stadiums-24",
@@ -227,7 +229,7 @@
    "value": 31100,
    "source": "https://en.wikipedia.org/wiki/Lord%27s",
    "known": 1,
-   "fact": "One early Lord's ground was given up because Regent's Canal was dug right through the outfield."
+   "fact": "An early ground was lost to Regent's Canal, dug through the outfield"
   },
   {
    "id": "stadiums-27",
@@ -235,7 +237,8 @@
    "detail": "Cricket ground in south London",
    "value": 27500,
    "source": "https://en.wikipedia.org/wiki/The_Oval",
-   "known": 2
+   "known": 2,
+   "as": "the Oval"
   },
   {
    "id": "stadiums-28",
@@ -251,7 +254,8 @@
    "detail": "Montreal Canadiens' ice hockey arena",
    "value": 20962,
    "source": "https://en.wikipedia.org/wiki/Bell_Centre",
-   "known": 3
+   "known": 3,
+   "as": "the Bell Centre"
   },
   {
    "id": "stadiums-30",
@@ -268,7 +272,8 @@
    "value": 17500,
    "source": "https://en.wikipedia.org/wiki/Hollywood_Bowl",
    "known": 1,
-   "fact": "The Hollywood Bowl is carved into a hollow that was first called Daisy Dell."
+   "fact": "Carved into a hollow first called Daisy Dell",
+   "as": "the Hollywood Bowl"
   },
   {
    "id": "stadiums-32",
@@ -285,7 +290,7 @@
    "value": 14979,
    "source": "https://en.wikipedia.org/wiki/Centre_Court",
    "known": 1,
-   "fact": "Centre Court is regularly used for play only during the two weeks of Wimbledon each year."
+   "fact": "Only regularly used during the two weeks of Wimbledon"
   },
   {
    "id": "stadiums-34",
@@ -293,7 +298,8 @@
    "detail": "Upside-down pyramid arena in Hong Kong",
    "value": 12500,
    "source": "https://en.wikipedia.org/wiki/Hong_Kong_Coliseum",
-   "known": 3
+   "known": 3,
+   "as": "the Hong Kong Coliseum"
   },
   {
    "id": "stadiums-35",
@@ -342,7 +348,8 @@
    "value": 5272,
    "source": "https://en.wikipedia.org/wiki/Royal_Albert_Hall",
    "known": 1,
-   "fact": "The Royal Albert Hall puts on more than 390 shows a year in its main hall."
+   "fact": "Puts on more than 390 shows a year in its main hall",
+   "as": "the Royal Albert Hall"
   },
   {
    "id": "stadiums-41",
@@ -350,7 +357,8 @@
    "detail": "Lavish old movie palace in Atlanta",
    "value": 4665,
    "source": "https://en.wikipedia.org/wiki/Fox_Theatre_(Atlanta)",
-   "known": 3
+   "known": 3,
+   "as": "the Fox Theatre, Atlanta"
   },
   {
    "id": "stadiums-42",
@@ -358,7 +366,8 @@
    "detail": "New York's opera house at Lincoln Center",
    "value": 3850,
    "source": "https://en.wikipedia.org/wiki/Metropolitan_Opera_House_(Lincoln_Center)",
-   "known": 2
+   "known": 2,
+   "as": "the Metropolitan Opera House"
   },
   {
    "id": "stadiums-43",
@@ -367,15 +376,17 @@
    "value": 3400,
    "source": "https://en.wikipedia.org/wiki/Dolby_Theatre",
    "known": 1,
-   "fact": "The Dolby Theatre was designed specifically with the Oscar ceremonies in mind."
+   "fact": "Designed specifically with the Oscar ceremonies in mind",
+   "as": "the Dolby Theatre"
   },
   {
    "id": "stadiums-44",
    "label": "Sejong Center",
-   "detail": "Main theatre of Seoul's big arts centre",
+   "detail": "Main theatre of Seoul's arts centre",
    "value": 3000,
    "source": "https://en.wikipedia.org/wiki/Sejong_Center",
-   "known": 3
+   "known": 3,
+   "as": "the Sejong Center"
   },
   {
    "id": "stadiums-45",
@@ -384,7 +395,7 @@
    "value": 2790,
    "source": "https://en.wikipedia.org/wiki/Carnegie_Hall",
    "known": 1,
-   "fact": "Carnegie Hall's biggest room, Stern Auditorium, is five stories tall."
+   "fact": "Stern Auditorium, its biggest room, is five stories tall"
   },
   {
    "id": "stadiums-46",
@@ -393,7 +404,8 @@
    "value": 2679,
    "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
    "known": 1,
-   "fact": "The Sydney Opera House opened 16 years after its architect won the design contest."
+   "fact": "Opened 16 years after its architect won the design contest",
+   "as": "the Sydney Opera House"
   },
   {
    "id": "stadiums-47",
@@ -409,7 +421,8 @@
    "detail": "West End theatre famous for variety shows",
    "value": 2286,
    "source": "https://en.wikipedia.org/wiki/London_Palladium",
-   "known": 2
+   "known": 2,
+   "as": "the London Palladium"
   },
   {
    "id": "stadiums-49",
@@ -425,7 +438,8 @@
    "detail": "German opera house built for Wagner",
    "value": 1925,
    "source": "https://en.wikipedia.org/wiki/Bayreuth_Festspielhaus",
-   "known": 3
+   "known": 3,
+   "as": "the Bayreuth Festspielhaus"
   },
   {
    "id": "stadiums-51",
@@ -434,7 +448,8 @@
    "value": 1740,
    "source": "https://en.wikipedia.org/wiki/Bolshoi_Theatre",
    "known": 1,
-   "fact": "The Bolshoi Theatre's front is printed on the Russian 100-ruble banknote."
+   "fact": "Its front is on the Russian 100 ruble banknote",
+   "as": "the Bolshoi Theatre"
   },
   {
    "id": "stadiums-52",
@@ -450,12 +465,13 @@
    "detail": "Famous music hall in Harlem, New York",
    "value": 1500,
    "source": "https://en.wikipedia.org/wiki/Apollo_Theater",
-   "known": 2
+   "known": 2,
+   "as": "the Apollo Theater"
   },
   {
    "id": "stadiums-54",
    "label": "Teatro Massimo",
-   "detail": "Palermo's opera house, the biggest in Italy",
+   "detail": "Palermo's opera house",
    "value": 1381,
    "source": "https://en.wikipedia.org/wiki/Teatro_Massimo",
    "known": 3
@@ -466,7 +482,8 @@
    "detail": "Main hall of Egypt's national opera",
    "value": 1200,
    "source": "https://en.wikipedia.org/wiki/Cairo_Opera_House",
-   "known": 3
+   "known": 3,
+   "as": "the Cairo Opera House"
   },
   {
    "id": "stadiums-56",
@@ -474,7 +491,8 @@
    "detail": "Oman's opera house",
    "value": 1100,
    "source": "https://en.wikipedia.org/wiki/Royal_Opera_House_Muscat",
-   "known": 3
+   "known": 3,
+   "as": "the Royal Opera House Muscat"
   },
   {
    "id": "stadiums-57",
@@ -482,12 +500,13 @@
    "detail": "Sheffield theatre, home of world snooker",
    "value": 980,
    "source": "https://en.wikipedia.org/wiki/Crucible_Theatre",
-   "known": 3
+   "known": 3,
+   "as": "the Crucible Theatre"
   },
   {
    "id": "stadiums-58",
    "label": "Comédie-Française",
-   "detail": "Its Salle Richelieu theatre in Paris",
+   "detail": "The Salle Richelieu theatre in Paris",
    "value": 862,
    "source": "https://en.wikipedia.org/wiki/Salle_Richelieu",
    "known": 3

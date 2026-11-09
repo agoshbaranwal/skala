@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "decks": "node scripts/check-decks.mjs",
-    "test": "node --test test/engine.test.mjs test/remind.test.mjs test/preview.test.mjs && node scripts/check-decks.mjs",
+    "test": "node --test test/engine.test.mjs test/remind.test.mjs test/preview.test.mjs test/copy.test.mjs && node scripts/check-decks.mjs",
     "play": "python3 test/play.py",
     "ios": "node scripts/build.mjs && npx cap sync ios && npx cap open ios",
     "android": "cd android && npx @bubblewrap/cli@latest build",

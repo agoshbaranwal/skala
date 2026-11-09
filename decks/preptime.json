@@ -17,7 +17,8 @@
    "detail": "Sparkling wine and orange juice cocktail",
    "value": 2,
    "source": "https://www.foodnetwork.com/recipes/mimosas-recipe-1960236",
-   "known": 2
+   "known": 2,
+   "as": "a mimosa"
   },
   {
    "id": "preptime-2",
@@ -25,7 +26,8 @@
    "detail": "Cuban rum cocktail with mint and lime",
    "value": 3,
    "source": "https://www.recipetineats.com/mojito/",
-   "known": 1
+   "known": 1,
+   "as": "a mojito"
   },
   {
    "id": "preptime-3",
@@ -41,7 +43,8 @@
    "detail": "Japanese-style egg with a jammy yolk",
    "value": 7,
    "source": "https://www.justonecookbook.com/how-to-make-soft-boiled-egg-hanjuku-tamago/",
-   "known": 1
+   "known": 1,
+   "as": "a soft-boiled egg"
   },
   {
    "id": "preptime-5",
@@ -49,7 +52,8 @@
    "detail": "Indian yogurt and mango drink",
    "value": 8,
    "source": "https://www.indianhealthyrecipes.com/mango-lassi-recipe/",
-   "known": 2
+   "known": 2,
+   "as": "a mango lassi"
   },
   {
    "id": "preptime-6",
@@ -57,7 +61,8 @@
    "detail": "Mexican avocado dip, mashed by hand",
    "value": 10,
    "source": "https://www.recipetineats.com/best-ever-authentic-guacamole/",
-   "known": 1
+   "known": 1,
+   "as": "guacamole"
   },
   {
    "id": "preptime-7",
@@ -74,8 +79,9 @@
    "value": 15,
    "source": "https://www.justonecookbook.com/miso-soup/",
    "known": 1,
-   "fact": "Miso soup is often one part of a Japanese 'one soup, three dishes' meal.",
-   "factSource": "https://en.wikipedia.org/wiki/Miso_soup"
+   "fact": "Often part of a Japanese meal of one soup and three dishes",
+   "factSource": "https://en.wikipedia.org/wiki/Miso_soup",
+   "as": "miso soup"
   },
   {
    "id": "preptime-9",
@@ -84,8 +90,9 @@
    "value": 20,
    "source": "https://www.recipetineats.com/carbonara/",
    "known": 1,
-   "fact": "The name carbonara first showed up in print in a 1939 newspaper from the Dutch East Indies.",
-   "factSource": "https://en.wikipedia.org/wiki/Spaghetti_carbonara"
+   "fact": "First in print in a 1939 newspaper from the Dutch East Indies",
+   "factSource": "https://en.wikipedia.org/wiki/Spaghetti_carbonara",
+   "as": "spaghetti carbonara"
   },
   {
    "id": "preptime-10",
@@ -93,7 +100,8 @@
    "detail": "Quick Australian scones made with lemonade",
    "value": 25,
    "source": "https://www.recipetineats.com/lemonade-scones/",
-   "known": 2
+   "known": 2,
+   "as": "scones"
   },
   {
    "id": "preptime-11",
@@ -102,7 +110,7 @@
    "value": 30,
    "source": "https://www.recipetineats.com/chicken-pad-thai/",
    "known": 1,
-   "fact": "Pad thai is a modern dish, invented in the mid-20th century.",
+   "fact": "A modern dish, invented in the mid 20th century",
    "factSource": "https://en.wikipedia.org/wiki/Pad_thai"
   },
   {
@@ -111,7 +119,8 @@
    "detail": "Spicy Sichuan tofu with minced pork",
    "value": 35,
    "source": "https://thewoksoflife.com/ma-po-tofu-real-deal/",
-   "known": 2
+   "known": 2,
+   "as": "mapo tofu"
   },
   {
    "id": "preptime-13",
@@ -127,7 +136,8 @@
    "detail": "Thick potato and egg omelette from Spain",
    "value": 45,
    "source": "https://www.foodnetwork.com/recipes/melissa-darabian/spanish-tortilla-recipe-2118520",
-   "known": 2
+   "known": 2,
+   "as": "a Spanish tortilla"
   },
   {
    "id": "preptime-15",
@@ -135,7 +145,8 @@
    "detail": "Eggs poached in a spiced tomato sauce",
    "value": 50,
    "source": "https://www.foodnetwork.com/recipes/marc-murphy/shakshuka-8009855",
-   "known": 2
+   "known": 2,
+   "as": "shakshuka"
   },
   {
    "id": "preptime-16",
@@ -143,7 +154,8 @@
    "detail": "Korean rice bowl with vegetables and egg",
    "value": 55,
    "source": "https://www.koreanbapsang.com/bibimbap/",
-   "known": 2
+   "known": 2,
+   "as": "bibimbap"
   },
   {
    "id": "preptime-17",
@@ -151,7 +163,8 @@
    "detail": "Filipino chicken braised in vinegar and soy",
    "value": 60,
    "source": "https://www.kawalingpinoy.com/chicken-adobo/",
-   "known": 2
+   "known": 2,
+   "as": "chicken adobo"
   },
   {
    "id": "preptime-18",
@@ -159,7 +172,8 @@
    "detail": "Spicy coconut curry noodle soup from Malaysia",
    "value": 70,
    "source": "https://thewoksoflife.com/laksa/",
-   "known": 3
+   "known": 3,
+   "as": "laksa"
   },
   {
    "id": "preptime-19",
@@ -167,7 +181,8 @@
    "detail": "Japanese pan-fried dumplings, folded by hand",
    "value": 80,
    "source": "https://www.justonecookbook.com/gyoza/",
-   "known": 2
+   "known": 2,
+   "as": "gyoza"
   },
   {
    "id": "preptime-20",
@@ -176,8 +191,9 @@
    "value": 90,
    "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/fish-and-chips-recipe-3361513",
    "known": 1,
-   "fact": "Fish and chips was one of the few UK foods that was never rationed in the wars.",
-   "factSource": "https://en.wikipedia.org/wiki/Fish_and_chips"
+   "fact": "One of the few UK foods never rationed in the wars",
+   "factSource": "https://en.wikipedia.org/wiki/Fish_and_chips",
+   "as": "fish and chips"
   },
   {
    "id": "preptime-21",
@@ -185,7 +201,8 @@
    "detail": "Meringue dessert topped with cream and fruit",
    "value": 100,
    "source": "https://www.recipetineats.com/pavlova-recipe/",
-   "known": 2
+   "known": 2,
+   "as": "a pavlova"
   },
   {
    "id": "preptime-22",
@@ -193,7 +210,8 @@
    "detail": "Polish dumplings filled with potato and cheese",
    "value": 120,
    "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/the-best-potato-and-cheese-pierogi-19951953",
-   "known": 2
+   "known": 2,
+   "as": "pierogi"
   },
   {
    "id": "preptime-23",
@@ -201,7 +219,8 @@
    "detail": "Greek baked layers of aubergine and beef",
    "value": 140,
    "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/beef-moussaka-3362440",
-   "known": 2
+   "known": 2,
+   "as": "moussaka"
   },
   {
    "id": "preptime-24",
@@ -209,7 +228,8 @@
    "detail": "Ghana-style tomato rice, cooked with beef",
    "value": 150,
    "source": "https://www.africanbites.com/ghana-jollof-rice/",
-   "known": 3
+   "known": 3,
+   "as": "jollof rice"
   },
   {
    "id": "preptime-25",
@@ -218,8 +238,9 @@
    "value": 166,
    "source": "https://www.giallozafferano.com/recipes/Tiramisu.html",
    "known": 1,
-   "fact": "Tiramisu means 'pick me up' in Italian.",
-   "factSource": "https://en.wikipedia.org/wiki/Tiramisu"
+   "fact": "Means pick me up in Italian",
+   "factSource": "https://en.wikipedia.org/wiki/Tiramisu",
+   "as": "tiramisu"
   },
   {
    "id": "preptime-26",
@@ -228,8 +249,9 @@
    "value": 180,
    "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/mixed-nut-honey-baklava-recipe2-1928230",
    "known": 1,
-   "fact": "An old poem mentions two hundred trays of baklava, some filled with lentils.",
-   "factSource": "https://en.wikipedia.org/wiki/Baklava"
+   "fact": "An old poem mentions two hundred trays, some with lentils",
+   "factSource": "https://en.wikipedia.org/wiki/Baklava",
+   "as": "baklava"
   },
   {
    "id": "preptime-27",
@@ -237,7 +259,8 @@
    "detail": "Slow-cooked Indonesian coconut beef curry",
    "value": 200,
    "source": "https://www.recipetineats.com/beef-rendang/",
-   "known": 3
+   "known": 3,
+   "as": "beef rendang"
   },
   {
    "id": "preptime-28",
@@ -245,7 +268,8 @@
    "detail": "Slow-cooked Moroccan spiced lamb stew",
    "value": 225,
    "source": "https://www.foodnetwork.com/recipes/ina-garten/moroccan-lamb-tagine-3363647",
-   "known": 2
+   "known": 2,
+   "as": "a lamb tagine"
   },
   {
    "id": "preptime-29",
@@ -254,8 +278,9 @@
    "value": 250,
    "source": "https://www.foodnetwork.com/recipes/nancy-fuller/beef-wellington-2383007",
    "known": 1,
-   "fact": "Nobody knows exactly why Beef Wellington has its name, but the Duke of Wellington is the guess.",
-   "factSource": "https://en.wikipedia.org/wiki/Beef_Wellington"
+   "fact": "Nobody knows why it has that name, maybe the Duke of Wellington",
+   "factSource": "https://en.wikipedia.org/wiki/Beef_Wellington",
+   "as": "a beef Wellington"
   },
   {
    "id": "preptime-30",
@@ -264,8 +289,9 @@
    "value": 270,
    "source": "https://www.kingarthurbaking.com/recipes/bakers-croissants-recipe",
    "known": 1,
-   "fact": "Crescent-shaped breads have been baked since the Renaissance, and crescent cakes maybe since antiquity.",
-   "factSource": "https://en.wikipedia.org/wiki/Croissant"
+   "fact": "Crescent breads date from the Renaissance, cakes maybe antiquity",
+   "factSource": "https://en.wikipedia.org/wiki/Croissant",
+   "as": "croissants"
   },
   {
    "id": "preptime-31",
@@ -273,7 +299,8 @@
    "detail": "Japanese noodle soup with a rich pork broth",
    "value": 310,
    "source": "https://www.justonecookbook.com/easy-tonkotsu-ramen-recipe/",
-   "known": 2
+   "known": 2,
+   "as": "tonkotsu ramen"
   },
   {
    "id": "preptime-32",
@@ -281,17 +308,19 @@
    "detail": "Saffron risotto, starting from homemade broth",
    "value": 330,
    "source": "https://www.giallozafferano.com/recipes/Risotto-alla-milanese-con-zafferano.html",
-   "known": 2
+   "known": 2,
+   "as": "risotto alla milanese"
   },
   {
    "id": "preptime-33",
    "label": "Pho",
-   "detail": "Vietnamese beef noodle soup, broth from scratch",
+   "detail": "Vietnamese noodle soup, broth from scratch",
    "value": 360,
    "source": "https://thewoksoflife.com/pho-vietnamese-noodle-soup/",
    "known": 1,
-   "fact": "Vietnam has its own Day of Pho, on December 12.",
-   "factSource": "https://en.wikipedia.org/wiki/Pho"
+   "fact": "Vietnam has its own Day of Pho, on December 12",
+   "factSource": "https://en.wikipedia.org/wiki/Pho",
+   "as": "pho"
   },
   {
    "id": "preptime-34",
@@ -300,8 +329,9 @@
    "value": 405,
    "source": "https://www.giallozafferano.com/recipes/Pizza-Margherita.html",
    "known": 1,
-   "fact": "Pizza Margherita is sometimes folded into four and wrapped in paper.",
-   "factSource": "https://en.wikipedia.org/wiki/Pizza_Margherita"
+   "fact": "Sometimes folded into four and wrapped in paper",
+   "factSource": "https://en.wikipedia.org/wiki/Pizza_Margherita",
+   "as": "a pizza Margherita"
   },
   {
    "id": "preptime-35",
@@ -309,7 +339,8 @@
    "detail": "Latin American sponge soaked in milk, chilled",
    "value": 440,
    "source": "https://www.foodnetwork.com/recipes/ina-garten/tres-leches-cake-with-berries-1-6565515",
-   "known": 3
+   "known": 3,
+   "as": "a tres leches cake"
   },
   {
    "id": "preptime-36",
@@ -317,15 +348,17 @@
    "detail": "Stock simmered from beef bones",
    "value": 490,
    "source": "https://www.recipetineats.com/homemade-beef-stock/",
-   "known": 2
+   "known": 2,
+   "as": "beef stock"
   },
   {
    "id": "preptime-37",
    "label": "Jerk chicken",
-   "detail": "Spicy Caribbean chicken, marinated then grilled",
+   "detail": "Spicy Caribbean chicken, marinated and grilled",
    "value": 530,
    "source": "https://www.foodnetwork.com/recipes/ree-drummond/jerk-chicken-3329367",
-   "known": 2
+   "known": 2,
+   "as": "jerk chicken"
   },
   {
    "id": "preptime-38",
@@ -333,7 +366,8 @@
    "detail": "Punjabi black lentils, soaked and slow-cooked",
    "value": 610,
    "source": "https://www.indianhealthyrecipes.com/dal-makhani-recipe/",
-   "known": 2
+   "known": 2,
+   "as": "dal makhani"
   },
   {
    "id": "preptime-39",
@@ -346,10 +380,11 @@
   {
    "id": "preptime-40",
    "label": "Dosa",
-   "detail": "South Indian crepe from soaked, fermented batter",
+   "detail": "South Indian crepe from fermented batter",
    "value": 745,
    "source": "https://www.indianhealthyrecipes.com/dosa-recipe-dosa-batter/",
-   "known": 2
+   "known": 2,
+   "as": "a dosa"
   },
   {
    "id": "preptime-41",
@@ -358,8 +393,9 @@
    "value": 840,
    "source": "https://www.theclevercarrot.com/2014/01/sourdough-bread-a-beginners-guide/",
    "known": 1,
-   "fact": "A sourdough bread from about 3700 BC was dug up in Switzerland.",
-   "factSource": "https://en.wikipedia.org/wiki/Sourdough_bread"
+   "fact": "A sourdough from about 3700 BC was dug up in Switzerland",
+   "factSource": "https://en.wikipedia.org/wiki/Sourdough_bread",
+   "as": "sourdough bread"
   },
   {
    "id": "preptime-42",
@@ -367,7 +403,8 @@
    "detail": "Chinese sticky rice parcels in bamboo leaves",
    "value": 960,
    "source": "https://thewoksoflife.com/sticky-rice-dumpling-shanghai-pork-zongzi/",
-   "known": 3
+   "known": 3,
+   "as": "zongzi"
   },
   {
    "id": "preptime-43",
@@ -376,8 +413,9 @@
    "value": 1190,
    "source": "https://www.kingarthurbaking.com/recipes/classic-baguettes-recipe",
    "known": 1,
-   "fact": "In 2022, baguette know-how and culture was added to UNESCO's heritage lists.",
-   "factSource": "https://en.wikipedia.org/wiki/Baguette"
+   "fact": "In 2022 baguette know how and culture joined UNESCO heritage lists",
+   "factSource": "https://en.wikipedia.org/wiki/Baguette",
+   "as": "a baguette"
   },
   {
    "id": "preptime-44",
@@ -385,7 +423,8 @@
    "detail": "Puerto Rican roast pork shoulder",
    "value": 1365,
    "source": "https://www.foodnetwork.com/recipes/pernil-al-horno-5458015",
-   "known": 3
+   "known": 3,
+   "as": "pernil"
   },
   {
    "id": "preptime-45",
@@ -394,8 +433,9 @@
    "value": 1490,
    "source": "https://www.foodnetwork.com/recipes/tyler-florence/falafel-recipe-2102638",
    "known": 1,
-   "fact": "In Egypt falafel is mostly made with fava beans, but in the Levant with chickpeas.",
-   "factSource": "https://en.wikipedia.org/wiki/Falafel"
+   "fact": "Mostly fava beans in Egypt, but chickpeas in the Levant",
+   "factSource": "https://en.wikipedia.org/wiki/Falafel",
+   "as": "falafel"
   },
   {
    "id": "preptime-46",
@@ -403,7 +443,8 @@
    "detail": "Brazilian black bean and pork stew",
    "value": 1620,
    "source": "https://www.foodnetwork.com/recipes/tyler-florence/brazilian-feijoada-recipe-1941525",
-   "known": 3
+   "known": 3,
+   "as": "feijoada"
   },
   {
    "id": "preptime-47",
@@ -420,8 +461,9 @@
    "value": 1920,
    "source": "https://www.koreanbapsang.com/baechu-kimchi-napa-cabbage-kimchi/",
    "known": 1,
-   "fact": "There are hundreds of types of kimchi, and it goes with almost every Korean meal.",
-   "factSource": "https://en.wikipedia.org/wiki/Kimchi"
+   "fact": "Hundreds of types, and it goes with almost every Korean meal",
+   "factSource": "https://en.wikipedia.org/wiki/Kimchi",
+   "as": "kimchi"
   },
   {
    "id": "preptime-49",
@@ -429,7 +471,8 @@
    "detail": "Nordic salmon cured with salt, sugar and dill",
    "value": 2895,
    "source": "https://www.foodnetwork.com/recipes/ina-garten/gravlax-with-mustard-sauce-recipe-1953595",
-   "known": 3
+   "known": 3,
+   "as": "gravlax"
   },
   {
    "id": "preptime-50",
@@ -437,7 +480,8 @@
    "detail": "German pot roast in a tangy marinade",
    "value": 3450,
    "source": "https://www.foodnetwork.com/recipes/sunny-anderson/sunnys-easy-slow-cooker-sauerbraten-3895879",
-   "known": 3
+   "known": 3,
+   "as": "sauerbraten"
   },
   {
    "id": "preptime-51",
@@ -445,7 +489,8 @@
    "detail": "Ethiopian fermented flatbread made from teff",
    "value": 4410,
    "source": "https://www.foodnetwork.com/recipes/injera-11367318",
-   "known": 3
+   "known": 3,
+   "as": "injera"
   },
   {
    "id": "preptime-52",
@@ -453,7 +498,8 @@
    "detail": "Italian lemon liqueur, steeped at home",
    "value": 6490,
    "source": "https://www.foodnetwork.com/recipes/giada-de-laurentiis/limoncello-7150898",
-   "known": 2
+   "known": 2,
+   "as": "limoncello"
   },
   {
    "id": "preptime-53",
@@ -461,7 +507,8 @@
    "detail": "Brined, spiced and smoked beef brisket",
    "value": 7710,
    "source": "https://www.foodnetwork.com/fnk/recipes/primetime-pastrami-8049756",
-   "known": 2
+   "known": 2,
+   "as": "pastrami"
   },
   {
    "id": "preptime-54",
@@ -470,8 +517,9 @@
    "value": 10425,
    "source": "https://www.americastestkitchen.com/recipes/15796-brown-sugar-black-pepper-homemade-bacon",
    "known": 1,
-   "fact": "The word bacon comes from an old Germanic word meaning 'back meat'.",
-   "factSource": "https://en.wikipedia.org/wiki/Bacon"
+   "fact": "Comes from an old Germanic word meaning back meat",
+   "factSource": "https://en.wikipedia.org/wiki/Bacon",
+   "as": "bacon"
   },
   {
    "id": "preptime-55",
@@ -480,8 +528,9 @@
    "value": 14415,
    "source": "https://www.foodnetwork.com/recipes/alton-brown/dill-pickles-recipe-1950656",
    "known": 1,
-   "fact": "A popular claim says pickled cucumbers were first made for workers building the Great Wall of China.",
-   "factSource": "https://en.wikipedia.org/wiki/Dill_pickles"
+   "fact": "Popular claim says it began with workers building the Great Wall",
+   "factSource": "https://en.wikipedia.org/wiki/Dill_pickles",
+   "as": "dill pickles"
   },
   {
    "id": "preptime-56",
@@ -489,7 +538,8 @@
    "detail": "Red chilli sauce, aged in the jar before use",
    "value": 20195,
    "source": "https://www.foodnetwork.com/recipes/homemade-red-hot-sauce-3645026",
-   "known": 1
+   "known": 1,
+   "as": "hot sauce"
   },
   {
    "id": "preptime-57",
@@ -498,8 +548,9 @@
    "value": 30285,
    "source": "https://www.tasteofhome.com/recipes/homemade-sauerkraut/",
    "known": 1,
-   "fact": "Despite its German name, sauerkraut did not originate in Germany.",
-   "factSource": "https://en.wikipedia.org/wiki/Sauerkraut"
+   "fact": "Sauerkraut did not originate in Germany",
+   "factSource": "https://en.wikipedia.org/wiki/Sauerkraut",
+   "as": "sauerkraut"
   },
   {
    "id": "preptime-58",
@@ -508,8 +559,9 @@
    "value": 35280,
    "source": "https://www.foodnetwork.com/recipes/alton-brown/mango-ginger-kombucha-9874063",
    "known": 1,
-   "fact": "Kombucha shares its name with a Japanese seaweed tea, but they are unrelated drinks.",
-   "factSource": "https://en.wikipedia.org/wiki/Kombucha"
+   "fact": "Shares its name with a Japanese seaweed tea, but unrelated",
+   "factSource": "https://en.wikipedia.org/wiki/Kombucha",
+   "as": "kombucha"
   },
   {
    "id": "preptime-59",
@@ -517,7 +569,8 @@
    "detail": "Moroccan-style lemons cured in salt",
    "value": 40335,
    "source": "https://www.emerils.com/print/129502",
-   "known": 3
+   "known": 3,
+   "as": "preserved lemons"
   },
   {
    "id": "preptime-60",
@@ -525,7 +578,8 @@
    "detail": "Japanese salted plums, pickled and sun-dried",
    "value": 49020,
    "source": "https://www.justonecookbook.com/how-to-make-umeboshi/",
-   "known": 3
+   "known": 3,
+   "as": "umeboshi"
   }
  ]
 }

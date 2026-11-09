@@ -17,7 +17,7 @@
    "value": 350000000,
    "source": "https://www.forbes.com/profile/serena-williams/",
    "known": 1,
-   "fact": "Serena Williams is the only tennis player with a Career Golden Slam in both singles and doubles.",
+   "fact": "Only player with a Career Golden Slam in singles and doubles",
    "factSource": "https://en.wikipedia.org/wiki/Serena_Williams"
   },
   {
@@ -43,7 +43,7 @@
    "value": 570000000,
    "source": "https://www.forbes.com/profile/celine-dion/",
    "known": 1,
-   "fact": "Before going worldwide, Celine Dion made eight French-language albums as a teen star at home.",
+   "fact": "She made eight French albums as a teen before going worldwide",
    "factSource": "https://en.wikipedia.org/wiki/Celine_Dion"
   },
   {
@@ -53,7 +53,7 @@
    "value": 670000000,
    "source": "https://www.forbes.com/profile/kylie-jenner/",
    "known": 1,
-   "fact": "Kylie Jenner helped launch a clothing line with her sister when she was only 14.",
+   "fact": "She helped launch a clothing line at only 14",
    "factSource": "https://en.wikipedia.org/wiki/Kylie_Jenner"
   },
   {
@@ -63,7 +63,7 @@
    "value": 700000000,
    "source": "https://www.forbes.com/profile/selena-gomez/",
    "known": 1,
-   "fact": "Selena Gomez began as a child actress on the TV show Barney & Friends.",
+   "fact": "She started as a child actress on Barney & Friends",
    "factSource": "https://en.wikipedia.org/wiki/Selena_Gomez"
   },
   {
@@ -73,7 +73,7 @@
    "value": 850000000,
    "source": "https://www.forbes.com/profile/madonna/",
    "known": 1,
-   "fact": "Before her debut album, Madonna played drums and guitar in rock bands.",
+   "fact": "She played drums and guitar in rock bands first",
    "factSource": "https://en.wikipedia.org/wiki/Madonna"
   },
   {
@@ -83,7 +83,7 @@
    "value": 1000000000,
    "source": "https://www.forbes.com/profile/rihanna/",
    "known": 1,
-   "fact": "Rihanna's record sales are estimated to be over 250 million.",
+   "fact": "Her record sales are estimated at over 250 million",
    "factSource": "https://en.wikipedia.org/wiki/Rihanna"
   },
   {
@@ -93,7 +93,7 @@
    "value": 1100000000,
    "source": "https://www.forbes.com/profile/lionel-messi/",
    "known": 1,
-   "fact": "Messi played for Argentina's national team for 21 years and has won eight Ballons d'Or.",
+   "fact": "Played for Argentina 21 years and won eight Ballons d'Or",
    "factSource": "https://en.wikipedia.org/wiki/Lionel_Messi"
   },
   {
@@ -111,7 +111,7 @@
    "value": 1400000000,
    "source": "https://www.forbes.com/profile/lebron-james/",
    "known": 1,
-   "fact": "LeBron James has been picked for the All-Star team a record 22 times.",
+   "fact": "Picked for the All-Star team a record 22 times",
    "factSource": "https://en.wikipedia.org/wiki/LeBron_James"
   },
   {
@@ -121,7 +121,7 @@
    "value": 1500000000,
    "source": "https://www.forbes.com/profile/tiger-woods/",
    "known": 1,
-   "fact": "Tiger Woods once won four major titles in a row, a feat nicknamed the Tiger Slam.",
+   "fact": "He won four majors in a row, the Tiger Slam",
    "factSource": "https://en.wikipedia.org/wiki/Tiger_Woods"
   },
   {
@@ -139,7 +139,7 @@
    "value": 1900000000,
    "source": "https://www.forbes.com/profile/kim-kardashian/",
    "known": 1,
-   "fact": "Skims, which Kim Kardashian started in 2019, was valued at over $4 billion by 2023.",
+   "fact": "Skims, started in 2019, was valued over $4 billion by 2023",
    "factSource": "https://en.wikipedia.org/wiki/Kim_Kardashian"
   },
   {
@@ -149,7 +149,7 @@
    "value": 2000000000,
    "source": "https://www.forbes.com/profile/taylor-swift/",
    "known": 1,
-   "fact": "Taylor Swift is the highest-grossing live music artist and the wealthiest female musician.",
+   "fact": "The highest-grossing live artist and wealthiest female musician",
    "factSource": "https://en.wikipedia.org/wiki/Taylor_Swift"
   },
   {
@@ -175,7 +175,7 @@
    "value": 3200000000,
    "source": "https://www.forbes.com/profile/oprah-winfrey/",
    "known": 1,
-   "fact": "Oprah Winfrey landed a job in radio while she was still in high school.",
+   "fact": "She got a radio job while still in high school",
    "factSource": "https://en.wikipedia.org/wiki/Oprah_Winfrey"
   },
   {
@@ -193,7 +193,7 @@
    "value": 4300000000,
    "source": "https://www.forbes.com/profile/michael-jordan/",
    "known": 1,
-   "fact": "Michael Jordan won a national college title as a freshman, in 1982.",
+   "fact": "He won a national college title as a freshman in 1982",
    "factSource": "https://en.wikipedia.org/wiki/Michael_Jordan"
   },
   {
@@ -223,11 +223,11 @@
   {
    "id": "networth-24",
    "label": "Steven Spielberg",
-   "detail": "American director of Jaws and E.T.",
+   "detail": "American director of E.T. and Jaws",
    "value": 7100000000,
    "source": "https://www.forbes.com/profile/steven-spielberg/",
    "known": 1,
-   "fact": "Spielberg's films have earned almost $11 billion, more than any other director's.",
+   "fact": "His films earned almost $11 billion, more than any director",
    "factSource": "https://en.wikipedia.org/wiki/Steven_Spielberg"
   },
   {
@@ -249,7 +249,7 @@
   {
    "id": "networth-27",
    "label": "Azim Premji",
-   "detail": "Indian founder chairman of Wipro",
+   "detail": "Indian founder and chairman of Wipro",
    "value": 8700000000,
    "source": "https://www.forbes.com/profile/azim-premji/",
    "known": 3
@@ -349,7 +349,7 @@
    "value": 29100000000,
    "source": "https://www.forbes.com/profile/jack-ma/",
    "known": 1,
-   "fact": "Jack Ma took China's gaokao exam three times before earning his English degree.",
+   "fact": "He took China's gaokao three times before his English degree",
    "factSource": "https://en.wikipedia.org/wiki/Jack_Ma"
   },
   {
@@ -439,7 +439,7 @@
    "value": 108000000000,
    "source": "https://www.forbes.com/profile/bill-gates/",
    "known": 1,
-   "fact": "Bill Gates became the world's youngest billionaire in 1987, at age 31.",
+   "fact": "The world's youngest billionaire in 1987, at 31",
    "factSource": "https://en.wikipedia.org/wiki/Bill_Gates"
   },
   {

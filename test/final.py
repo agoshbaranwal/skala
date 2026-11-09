@@ -212,13 +212,13 @@ def names():
         fresh(c)
         check(c.eval("return document.title").startswith("Triviw"), "the page's title says Triviw")
         check(text_of(c, ".ru-brand").strip() == "Triviw", "the header says Triviw")
-        fills = c.eval("return [...document.querySelectorAll('.ru-brand-mark rect')].map(r => r.getAttribute('fill'))")
-        check(fills == ["#5A3FE0", "#FFFFFF", "#FFD23F"], "the mark is a white tile over a yellow tile on violet %s" % fills)
+        fills = c.eval("return [...document.querySelectorAll('.ru-brand-mark rect')].map(r => getComputedStyle(r).fill)")
+        check(fills == ["rgb(255, 255, 255)", "rgb(75, 47, 208)", "rgb(255, 210, 63)"], "the mark is a T of two tiles, white with the world's colour and yellow %s" % fills)
         check("triviw.vercel.app/og.png" in c.eval("return document.querySelector('meta[property=\"og:image\"]').content"), "the link preview points at the new address")
         man = json.loads(urllib.request.urlopen(BASE + "manifest.webmanifest").read())
         check(man["name"] == "Triviw" and man["short_name"] == "Triviw", "the app's installed name is Triviw")
         im = Image.open(os.path.join(REPO, "icons", "icon-192.png")).convert("RGB")
-        check(im.getpixel((20, 100)) == (90, 63, 224) and min(im.getpixel((96, 50))) > 240 and im.getpixel((96, 140))[2] < 120,
+        check(im.getpixel((20, 100)) == (75, 47, 208) and min(im.getpixel((96, 50))) > 240 and im.getpixel((96, 140))[2] < 120,
               "the app icon is the new mark: violet, a white bar, a yellow stem")
         # Every page a player can reach, read for the old name.
         seen = []
@@ -237,9 +237,9 @@ def names():
         c.eval("document.querySelector('[data-act=knowme]').click(); return 1"); time.sleep(0.2); read("know me")
         c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); time.sleep(0.2)
         c.eval("document.querySelector('[data-act=settings]').click(); return 1"); time.sleep(0.2); read("settings")
-        check("Triviw 1.0.0" in text_of(c), "Settings shows the version: Triviw 1.0.0")
+        check("Triviw 1.2.0" in text_of(c), "Settings shows the version: Triviw 1.2.0")
         c.eval("document.querySelector('[data-act=about]').click(); return 1"); time.sleep(0.2); read("about")
-        check("counts plays and shares without any names" in text_of(c), "About says what is counted")
+        check("counted with no names" in text_of(c), "About says what is counted")
         old = [w for w, t in seen if "RankUp" in t]
         check(not old, "no page a player can reach says RankUp %s" % old)
 
@@ -267,7 +267,7 @@ def ways():
         opts = c.eval("return [...document.querySelectorAll('.ru-way')].map(b => b.textContent.trim())")
         check(opts == ["Classic", "Rush", "Higher"], "three ways to play, side by side %s" % opts)
         check(c.eval("return document.querySelector('.ru-way[aria-checked=true]').dataset.way") == "classic", "Classic is chosen at first")
-        check("Three mistakes" in text_of(c, ".ru-way-rule"), "the rule under the switch is Classic's")
+        check("Three mistakes" in text_of(c, ".ru-herobig"), "the big line is Classic's rule")
         check(text_of(c, ".ru-mix .ru-cat-name") == "World Tour", "every category at once, in Classic, is the World Tour")
         shot(c, "final-ways")
         play_way(c, "classic", "speed"); wait_state(c, "ready")
@@ -277,7 +277,7 @@ def ways():
         play_way(c, "rush", "speed"); wait_state(c, "ready")
         check(c.eval("return !!document.querySelector('.ru-rushbar')"), "with Rush chosen, the same tap starts Rush on the board with its timer")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
-        check("60 seconds" in text_of(c, ".ru-way-rule") and text_of(c, ".ru-mix .ru-cat-name") == "Mix", "Rush's rule shows, and every category at once is a Mix")
+        check("60 seconds" in text_of(c, ".ru-herobig") and text_of(c, ".ru-mix .ru-cat-name") == "Mix", "Rush's rule shows, and every category at once is a Mix")
         play_way(c, "tot", "speed"); wait_state(c, "tot")
         check(ru_state(c) == "tot", "with Higher chosen, the tap starts Higher")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
@@ -342,7 +342,7 @@ def rush():
         st = board(c)
         check(st["time"] == "57.0" and st["right"].startswith("1"), "a wrong tile counts nothing and costs 3 seconds (%s, %s)" % (st["time"], st["right"]))
         chip = c.eval("const b = document.querySelector('.ru-bubble .chip'); return b ? b.textContent : null")
-        check(chip and chip.endswith("· −3 s"), "the bubble beside the wrong tile says what it cost, where you're looking (%s)" % chip)
+        check(chip and chip.replace("\u00a0", " ").endswith("· −3 s"), "the bubble beside the wrong tile says what it cost, where you're looking (%s)" % chip)
         vals = [CARD[i][1]["value"] for i in st["line"]]
         check(vals == sorted(vals), "the path stays in true order after a wrong tile")
         for _ in range(3): place(c, True, 0.8); rights += 1
@@ -452,20 +452,20 @@ def settle():
         check(st == 200 and d["count"] == 1 and "ranks" not in d and d["n"] == "Asha", "a phone that hasn't ranked gets no orders at all")
         catch(c); tap(c, "[data-act=send]", what="Send to the group")
         msg = sent(c) or ""
-        check("?debate=" + code in msg and "Your turn" in msg and not any(x in msg for x in items), "the invitation gives the link and no order")
+        check("?debate=" + code in msg and "your turn" in msg and not any(x in msg for x in items), "the invitation gives the link and no order")
         # A friend's phone, from the link.
         orders = {"Asha": [items[2], items[0], items[3], items[1]]}
         link = BASE + "?debate=" + code
         fresh(c, url=link, dev="settleb2")
         wait_state(c, "settle-rank")
-        check(ru_state(c) == "settle-rank" and "Asha started this debate" in text_of(c), "the link opens on ranking it, with who started it")
+        check(ru_state(c) == "settle-rank" and "Asha started this" in text_of(c), "the link opens on ranking it, with who started it")
         check("Everyone's order" not in text_of(c) and "Asha:" not in text_of(c), "nobody's order shows before you rank")
         rank_by_taps(c, [1, 2, 0, 3])
         b_order = [items[i] for i in [1, 2, 0, 3]]
         type_in(c, ".ru-settle-rank .ru-in", "asha")
         tap(c, "[data-act=done]", what="Done")
         time.sleep(0.4)
-        check("Someone called asha has ranked already" in text_of(c, ".ru-err"), "a name already taken is refused, whatever its capitals")
+        check("asha has ranked already" in text_of(c, ".ru-err"), "a name already taken is refused, whatever its capitals")
         type_in(c, ".ru-settle-rank .ru-in", "Ravi")
         tap(c, "[data-act=done]", what="Done"); wait_state(c, "settle-result")
         moment_away(c)
@@ -528,7 +528,7 @@ def settle():
         fresh(c, url=link, dev="settlef6")
         t0 = time.time()
         while time.time() - t0 < 5 and "isn't here" not in text_of(c): time.sleep(0.2)
-        check("debates last 30 days" in text_of(c), "a debate past 30 days has closed")
+        check("may have closed" in text_of(c), "a debate past 30 days has closed")
         rpc("create_debate", {"q": "Tidy", "items": ["a", "b", "c"], "dev": "x", "name": "X", "ord": [0, 1, 2]})
         check(sql("select count(*) from debates where code = '%s'" % code) == "0" and sql("select count(*) from debate_ranks where code = '%s'" % code) == "0",
               "it is deleted, names and all, when the next debate starts")
@@ -1055,7 +1055,7 @@ def streak2():
         # The very first day.
         fresh(c)
         one_game(c)
-        check("Reach 7 days" in moment_words(c), "the first day says what to aim for")
+        check("7 days makes it a habit" in moment_words(c), "the first day says what to aim for")
 
 def nudge():
     """Once, from day 2 of a streak, the home offers to put the game on the home screen; on an iPhone it
@@ -1091,7 +1091,7 @@ def gone():
         c.eval("document.querySelector('.ru-tab, [data-act=back]') && document.querySelector('[data-act=back]').click(); return 1"); time.sleep(0.2)
         c.eval("document.querySelector('.ru-tab[data-tab=play]').click(); return 1"); time.sleep(0.3)
         names = c.eval("return [...document.querySelectorAll('.ru-cat-name')].map(x => x.textContent)")
-        check("Water to produce" in names and "Water to make it" not in names and "Films by year" in names, "category names say what's compared")
+        check("Water footprint" in names and "Water to make it" not in names and "Films by year" in names, "category names say what's compared")
 
 def reminders():
     """The reminder's database rules: who is due at their local 8 pm, once a day, never after
@@ -1146,7 +1146,20 @@ def fire():
         check(gold[1] > lit[1] * 1.08, "100 days: a golden fire %s" % [round(x) for x in gold])
         # The flame really moves: a second later its outline is different in a good share of its pixels.
         moved = c.eval(STEP + "const f = mk('lit', 1); run(f, 1); const a = silhouette(f); run(f, 0.7); const b = silhouette(f); let n = 0, on = 0; a.forEach((v, i) => { if (v !== b[i]) n++; if (v) on++; }); f.destroy(); return [n, on]")
-        check(moved[0] > moved[1] * 0.08, "the idle flame really moves: %d of %d outline samples changed in 0.7 s" % tuple(moved))
+        # His note (9 Nov 2026): "the movements can be minimal while looking realistic": it moves, and only a little.
+        check(moved[1] * 0.01 < moved[0] < moved[1] * 0.3, "the idle flame moves a little: %d of %d outline samples changed in 0.7 s" % tuple(moved))
+        # Over a few seconds of idling the outline stays the same fire (fixed seed, so the number means the same every run).
+        drift = c.eval(STEP + "const f = mk('lit', 1); f.seed = 5.3; f.t = 7.1; run(f, 1); const a = silhouette(f), on = a.reduce((x, y) => x + y, 0); let worst = 0; for (let k = 0; k < 15; k++) { run(f, 0.2); const b = silhouette(f); let n = 0; a.forEach((v, i) => { if (v !== b[i]) n++; }); worst = Math.max(worst, n); } f.destroy(); return [worst, on]")
+        check(drift[0] < drift[1] * 0.2, "over 3 s the fire keeps its shape: at most %d of %d outline samples differ" % tuple(drift))
+        # His note: "when I click it ... it becomes so distorted that it does not look like a fire at all."
+        t = c.eval(STEP + """const f = mk('lit', 1); run(f, 1.5); const a = silhouette(f), on = a.reduce((x, y) => x + y, 0), H0 = f.H.x; const heat0 = avg(f); f.tap(); let worst = 0, tall = 0, side = 0, bright = 0;
+          for (let k = 0; k < 24; k++) { f.step(1 / 30); if (k % 2 === 0) { f.render(); const b = silhouette(f); let n = 0; a.forEach((v, i) => { if (v !== b[i]) n++; }); worst = Math.max(worst, n); bright = Math.max(bright, avg(f)[1]); } tall = Math.max(tall, Math.abs(f.H.x - H0)); side = Math.max(side, ...f.nodes.map((n) => Math.abs(n.x))); }
+          f.destroy(); return [worst, on, tall / H0, side, bright - heat0[1]]""")
+        check(t[0] < t[1] * 0.3, "a tap leaves the outline of a fire: at most %d of %d samples changed" % (t[0], t[1]))
+        check(t[2] < 0.16 and t[3] < 0.09, "a tap is a small flare: %.0f%% taller at most, tip moved %.3f" % (t[2] * 100, t[3]))
+        check(t[4] > 2, "and a tap is still seen: the fire burns brighter for a moment (+%.0f)" % t[4])
+        peak = c.eval(STEP + "const f = mk('lit', 1); run(f, 0.5); f.milestone(4); let top = 0; for (let i = 0; i < 8 * 30; i++) { f.step(1 / 30); top = Math.max(top, f.H.x); } f.destroy(); return top")
+        check(peak < 1.75, "even the biggest milestone stays the shape of a fire (height %.2f)" % peak)
         for fn, start, end, secs in (("extend()", "dozing", "lit", 4.3), ("milestone(3)", "lit", "lit", 7.8), ("freeze()", "lit", "frozen", 5.1), ("thaw()", "frozen", "lit", 4.3), ("breakDown()", "lit", "broken", 5.5), ("relight()", "broken", "lit", 3.9)):
             r = c.eval(STEP + "const f = mk('%s', 1); run(f, 0.5); let done = false; const p = f.%s; p.then(() => { done = true; }); const dur = f.scene ? f.scene.dur : 0; run(f, %s); return new Promise((res) => setTimeout(() => { const st = f.state, sc = !!f.scene; f.destroy(); res([dur, st, sc, done]); }, 60))" % (start, fn, secs))
             check(r[0] >= 3.7 and r[1] == end and not r[2] and r[3], "%s runs %.1f s and ends %s %s" % (fn, r[0], end, r))
@@ -1213,7 +1226,34 @@ def streak3():
         check("\U0001F7E9\U0001F7E9\U0001F7E8\U0001F7E9\U0001F7E9\U0001F7E5\U0001F7E9\U0001F7E9" in msg and "6/8" in msg, "the result shares as coloured squares, yellow for one place off %r" % msg[:120])
 
 
-PARTS = {"fire": fire, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
+def worlds_quick():
+    """His picks (9 Nov 2026): the mode is the colour of the whole app; the rule is the big line; difficulty at the top;
+    today's box holds its name, one line and Play; every category has its own colours."""
+    with phone() as c:
+        fresh(c)
+        colour = lambda: c.eval("return getComputedStyle(document.querySelector('.ru')).backgroundColor")
+        classic = colour()
+        check(c.eval("return document.querySelector('.ru').dataset.mode") == "classic", "Classic's world first")
+        c.eval("document.querySelector('.ru-way[data-way=rush]').click(); return 1"); time.sleep(0.2)
+        rush = colour()
+        check(rush != classic, "choosing Rush turns the page %s to %s" % (classic, rush))
+        check("60 seconds" in text_of(c, ".ru-herobig"), "and the big line is Rush's rule")
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); time.sleep(0.2)
+        check(colour() == rush, "You is in Rush's world too")
+        c.eval("document.querySelector('.ru-tab[data-tab=play]').click(); return 1"); time.sleep(0.2)
+        c.eval("document.querySelector('.ru-region:not(.ru-quickrow) .ru-cat[data-deck=speed]').click(); return 1"); wait_state(c, "ready")
+        check(c.eval("return document.querySelector('.ru').dataset.mode") == "rush", "Rush's game is in Rush's world")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
+        c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_state(c, "ready")
+        check(c.eval("return document.querySelector('.ru').dataset.mode") == "classic", "Today's trivia is a Classic game, in Classic's world")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
+        check(c.eval("return !!document.querySelector('.ru-hometop .ru-lvl') && !document.querySelector('.ru-hero .ru-lvl')"), "difficulty is at the top of the page, not in the hero")
+        items = c.eval("return [...document.querySelectorAll('.ru-today *')].filter(e => e.children.length === 0 && e.textContent.trim() && !e.closest('.ru-cal')).map(e => e.textContent.trim())")
+        check(len(items) == 3 and items[0] == "Today's trivia", "today's box is its name, one line and Play %s" % items)
+        cc = c.eval("return [...document.querySelectorAll('.ru-region:not(.ru-quickrow) .ru-win')].map(w => getComputedStyle(w).backgroundColor)")
+        check(len(set(cc)) == len(cc) >= 38, "every category wears its own colours (%d of %d)" % (len(set(cc)), len(cc)))
+
+PARTS = {"fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
@@ -1242,6 +1282,13 @@ FAULTS = [
     ("a one-day streak ending makes a scene", JS, "if (s.n >= 2) s.notice =", "s.notice =", "streak3"),
     ("the fire stays lit when frozen", JS, 'frozen: { h: 1.04, w: 0.72, tg: 1, fl: 1, heat: 1, cool: 0, tempo: 0, ice: 1.4,', 'frozen: { h: 1.04, w: 0.72, tg: 1, fl: 1, heat: 1, cool: 0, tempo: 0, ice: 0,', "fire"),
     ("the idle fire stands still", JS, "this.t += dt * p.tempo;", "this.t += 0;", "fire"),
+    ("a tap distorts the fire again", JS, "this.flare = 1;", "this.H.v -= 3.4; this.W.v += 1.6; this.nodes.forEach((n, i) => { n.v += (i + 1) * 1.4; });", "fire"),
+    ("the fire goes back to wild moves", JS, "(vn(vec2(v*9.-t*2.,s+41.+side*2.2))-.5)*S(.3,.7,v)*(1.-S(.82,1.,v))*.07*W*min(lick,1.2)", "(vn(vec2(v*9.-t*2.,s+41.+side*2.2))-.5)*.9*W", "fire"),
+    ("a game ignores the mode's colour", JS, 'this.skin(this.mode === "rush" ? "rush" : "classic");', "", "worlds_quick"),
+    ("Rush has no colour of its own", CSS, '.ru[data-mode="rush"] {', '.ru[data-mode="never"] {', "worlds_quick"),
+    ("difficulty drops back into the hero", JS, "        this.levelControl(),\n        h(\"div\", { class: \"ru-top-end\" }", "        h(\"div\", { class: \"ru-top-end\" }", "worlds_quick"),
+    ("today's box gets crowded again", JS, 'h("div", { class: "tx" }, h("h2", { text: "Today\'s trivia" }), h("span", { class: "sub", text: going', 'h("div", { class: "tx" }, h("h2", { text: "Today\'s trivia" }), h("span", { class: "k", text: "Same for everyone" }), h("span", { class: "sub", text: going', "worlds_quick"),
+    ("every category goes the same colour", JS, '"--cc:" + k[0]', '"--cc:#3B22B0"', "worlds_quick"),
     ("a moment never ends", JS, 'if (this.once("__end", s.dur)) { const r = s.resolve; r(); return; }', '', "fire"),
     ("results share as ticks again", JS, 'ok ? "\\u{1F7E9}"', 'ok ? "x"', "streak3"),
     ("a clock set back counts a game twice", JS, "if (s.last && dayNo(s.last) >= dayNo(today)) {", "if (false) {", "streak2"),
@@ -1265,6 +1312,7 @@ def faults():
     caught = []
     for what, where, old, new, part in FAULTS:
         global FAIL, PASS
+        if os.environ.get("FAULT") and os.environ["FAULT"] not in what: continue
         FAIL, PASS = [], []
         restore = None
         stop_server(); start_server()

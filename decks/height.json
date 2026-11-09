@@ -17,7 +17,7 @@
    "value": 5,
    "source": "https://en.wikipedia.org/wiki/David_(Michelangelo)",
    "known": 1,
-   "fact": "David was meant for a cathedral roofline, but ended up in a public square."
+   "fact": "Meant for a cathedral roofline, it ended up in a public square"
   },
   {
    "id": "height-2",
@@ -25,7 +25,8 @@
    "detail": "Half-lion, half-fish statue spouting water in Singapore",
    "value": 9,
    "source": "https://en.wikipedia.org/wiki/Merlion",
-   "known": 3
+   "known": 3,
+   "as": "the Merlion"
   },
   {
    "id": "height-3",
@@ -34,7 +35,8 @@
    "value": 14,
    "source": "https://en.wikipedia.org/wiki/Parthenon",
    "known": 1,
-   "fact": "The Parthenon also worked as the city treasury of Athens."
+   "fact": "It also worked as the city treasury of Athens",
+   "as": "the Parthenon"
   },
   {
    "id": "height-4",
@@ -43,7 +45,8 @@
    "value": 20,
    "source": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
    "known": 1,
-   "fact": "Experts still disagree about which pharaoh's face the Sphinx was carved to show."
+   "fact": "Experts still disagree which pharaoh's face it shows",
+   "as": "the Great Sphinx of Giza"
   },
   {
    "id": "height-5",
@@ -51,7 +54,8 @@
    "detail": "Glass and steel entrance to the Paris museum",
    "value": 22,
    "source": "https://en.wikipedia.org/wiki/Louvre_Pyramid",
-   "known": 2
+   "known": 2,
+   "as": "the Louvre Pyramid"
   },
   {
    "id": "height-6",
@@ -59,7 +63,8 @@
    "detail": "Neoclassical gateway in central Berlin",
    "value": 26,
    "source": "https://en.wikipedia.org/wiki/Brandenburg_Gate",
-   "known": 2
+   "known": 2,
+   "as": "the Brandenburg Gate"
   },
   {
    "id": "height-7",
@@ -68,7 +73,7 @@
    "value": 30,
    "source": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)",
    "known": 1,
-   "fact": "Christ the Redeemer was made by people from Brazil, France, Poland and Romania."
+   "fact": "Made by people from Brazil, France, Poland and Romania"
   },
   {
    "id": "height-8",
@@ -76,7 +81,8 @@
    "detail": "Seated bronze Buddha on Lantau Island, Hong Kong",
    "value": 34,
    "source": "https://en.wikipedia.org/wiki/Tian_Tan_Buddha",
-   "known": 3
+   "known": 3,
+   "as": "the Tian Tan Buddha"
   },
   {
    "id": "height-9",
@@ -84,16 +90,18 @@
    "detail": "Beijing's round Hall of Prayer for Good Harvests",
    "value": 38,
    "source": "https://en.wikipedia.org/wiki/Temple_of_Heaven",
-   "known": 2
+   "known": 2,
+   "as": "the Temple of Heaven"
   },
   {
    "id": "height-10",
    "label": "Pantheon",
-   "detail": "Roman temple, from its floor up to the dome's opening",
+   "detail": "A Roman temple, floor to the dome's opening",
    "value": 43,
    "source": "https://en.wikipedia.org/wiki/Pantheon,_Rome",
    "known": 1,
-   "fact": "The Pantheon's builder reused an older temple's date, so its real date is uncertain."
+   "fact": "Its builder reused an older temple's date, so nobody is sure",
+   "as": "the Pantheon"
   },
   {
    "id": "height-11",
@@ -102,7 +110,8 @@
    "value": 48,
    "source": "https://en.wikipedia.org/wiki/Colosseum",
    "known": 1,
-   "fact": "The Colosseum could hold an estimated 50,000 to 80,000 spectators."
+   "fact": "It could hold an estimated 50,000 to 80,000 people",
+   "as": "the Colosseum"
   },
   {
    "id": "height-12",
@@ -111,7 +120,7 @@
    "value": 51,
    "source": "https://en.wikipedia.org/wiki/Niagara_Falls",
    "known": 1,
-   "fact": "Niagara has the strongest flow of any waterfall in North America, and the seventh in the world."
+   "fact": "Strongest flow in North America, seventh in the world"
   },
   {
    "id": "height-13",
@@ -120,7 +129,8 @@
    "value": 56,
    "source": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
    "known": 1,
-   "fact": "The Leaning Tower has 296 steps on one staircase and two fewer on the north one."
+   "fact": "One staircase has 296 steps, the north one has two fewer",
+   "as": "the Leaning Tower of Pisa"
   },
   {
    "id": "height-14",
@@ -137,7 +147,8 @@
    "value": 65,
    "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
    "known": 1,
-   "fact": "The Sydney Opera House opened 16 years after its design was chosen."
+   "fact": "It opened 16 years after its design was chosen",
+   "as": "the Sydney Opera House"
   },
   {
    "id": "height-16",
@@ -146,7 +157,8 @@
    "value": 73,
    "source": "https://en.wikipedia.org/wiki/Taj_Mahal",
    "known": 1,
-   "fact": "The Taj Mahal complex cost around US$827 million in 2015 money."
+   "fact": "It cost around US$827 million in 2015 money",
+   "as": "the Taj Mahal"
   },
   {
    "id": "height-17",
@@ -154,7 +166,8 @@
    "detail": "Giant sequoia, the largest tree on Earth by volume",
    "value": 84,
    "source": "https://en.wikipedia.org/wiki/General_Sherman_(tree)",
-   "known": 2
+   "known": 2,
+   "as": "the General Sherman tree"
   },
   {
    "id": "height-18",
@@ -163,7 +176,8 @@
    "value": 93,
    "source": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
    "known": 1,
-   "fact": "Gustave Eiffel, of the Eiffel Tower, built the Statue of Liberty's metal framework."
+   "fact": "Eiffel Tower's Gustave Eiffel built its metal framework",
+   "as": "the Statue of Liberty"
   },
   {
    "id": "height-19",
@@ -171,7 +185,8 @@
    "detail": "Giant steel model of an iron crystal in Brussels",
    "value": 102,
    "source": "https://en.wikipedia.org/wiki/Atomium",
-   "known": 3
+   "known": 3,
+   "as": "the Atomium"
   },
   {
    "id": "height-20",
@@ -180,7 +195,7 @@
    "value": 108,
    "source": "https://en.wikipedia.org/wiki/Victoria_Falls",
    "known": 1,
-   "fact": "David Livingstone named Victoria Falls after Queen Victoria in 1855."
+   "fact": "Livingstone named it after Queen Victoria in 1855"
   },
   {
    "id": "height-21",
@@ -197,7 +212,8 @@
    "value": 139,
    "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
    "known": 1,
-   "fact": "The Great Pyramid was the world's tallest human-made structure for more than 3,700 years."
+   "fact": "The tallest human-made structure for over 3,700 years",
+   "as": "the Great Pyramid of Giza"
   },
   {
    "id": "height-23",
@@ -221,7 +237,8 @@
    "detail": "Statue of Sardar Patel in Gujarat, India",
    "value": 182,
    "source": "https://en.wikipedia.org/wiki/Statue_of_Unity",
-   "known": 2
+   "known": 2,
+   "as": "the Statue of Unity"
   },
   {
    "id": "height-26",
@@ -230,7 +247,8 @@
    "value": 227,
    "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
    "known": 1,
-   "fact": "The Golden Gate Bridge crosses a strait that is only one mile wide."
+   "fact": "It crosses a strait only one mile wide",
+   "as": "the Golden Gate Bridge"
   },
   {
    "id": "height-27",
@@ -246,7 +264,8 @@
    "detail": "Concrete dam wall high in the Swiss Alps",
    "value": 285,
    "source": "https://en.wikipedia.org/wiki/Grande_Dixence_Dam",
-   "known": 3
+   "known": 3,
+   "as": "the Grande Dixence Dam"
   },
   {
    "id": "height-29",
@@ -254,7 +273,8 @@
    "detail": "Glass-clad skyscraper beside London Bridge",
    "value": 310,
    "source": "https://en.wikipedia.org/wiki/The_Shard",
-   "known": 2
+   "known": 2,
+   "as": "the Shard"
   },
   {
    "id": "height-30",
@@ -263,12 +283,13 @@
    "value": 330,
    "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
    "known": 1,
-   "fact": "The Eiffel Tower is the most visited monument in the world that charges an entrance fee."
+   "fact": "The most visited paid-entry monument in the world",
+   "as": "the Eiffel Tower"
   },
   {
    "id": "height-31",
    "label": "Uluru",
-   "detail": "Sandstone monolith, above the central Australian plain",
+   "detail": "A sandstone rock above the Australian plain",
    "value": 348,
    "source": "https://en.wikipedia.org/wiki/Uluru",
    "known": 2
@@ -280,7 +301,8 @@
    "value": 381,
    "source": "https://en.wikipedia.org/wiki/Empire_State_Building",
    "known": 1,
-   "fact": "The Empire State Building was the world's tallest building until 1970."
+   "fact": "The world's tallest building until 1970",
+   "as": "the Empire State Building"
   },
   {
    "id": "height-33",
@@ -288,7 +310,8 @@
    "detail": "Twin skyscrapers in Kuala Lumpur, Malaysia",
    "value": 452,
    "source": "https://en.wikipedia.org/wiki/Petronas_Towers",
-   "known": 2
+   "known": 2,
+   "as": "the Petronas Towers"
   },
   {
    "id": "height-34",
@@ -296,7 +319,8 @@
    "detail": "Concrete communications tower in Toronto",
    "value": 553,
    "source": "https://en.wikipedia.org/wiki/CN_Tower",
-   "known": 2
+   "known": 2,
+   "as": "the CN Tower"
   },
   {
    "id": "height-35",
@@ -304,20 +328,22 @@
    "detail": "Twisting TV tower in Guangzhou, antenna included",
    "value": 604,
    "source": "https://en.wikipedia.org/wiki/Canton_Tower",
-   "known": 3
+   "known": 3,
+   "as": "the Canton Tower"
   },
   {
    "id": "height-36",
    "label": "Tokyo Skytree",
-   "detail": "Broadcasting and observation tower in Tokyo",
+   "detail": "A TV and viewing tower in Tokyo",
    "value": 634,
    "source": "https://en.wikipedia.org/wiki/Tokyo_Skytree",
-   "known": 2
+   "known": 2,
+   "as": "the Tokyo Skytree"
   },
   {
    "id": "height-37",
    "label": "Yosemite Falls",
-   "detail": "Waterfall in California, all tiers combined",
+   "detail": "A California waterfall, all its drops together",
    "value": 739,
    "source": "https://en.wikipedia.org/wiki/Yosemite_Falls",
    "known": 2
@@ -329,7 +355,8 @@
    "value": 828,
    "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
    "known": 1,
-   "fact": "The Burj Khalifa is named after a former president of the United Arab Emirates."
+   "fact": "Named after a former president of the United Arab Emirates",
+   "as": "the Burj Khalifa"
   },
   {
    "id": "height-39",
@@ -350,7 +377,7 @@
   {
    "id": "height-41",
    "label": "Table Mountain",
-   "detail": "Cape Town's level-topped landmark",
+   "detail": "The flat-topped mountain above Cape Town",
    "value": 1085,
    "source": "https://en.wikipedia.org/wiki/Table_Mountain",
    "known": 2
@@ -426,7 +453,7 @@
    "value": 3776,
    "source": "https://en.wikipedia.org/wiki/Mount_Fuji",
    "known": 1,
-   "fact": "Mount Fuji is covered in snow for about five months of the year."
+   "fact": "It's covered in snow for about five months a year"
   },
   {
    "id": "height-51",
@@ -475,7 +502,7 @@
    "value": 5895,
    "source": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
    "known": 1,
-   "fact": "Nobody knows what Kilimanjaro's name means. It may be mountain of greatness or unclimbable."
+   "fact": "Its name may mean mountain of greatness or unclimbable"
   },
   {
    "id": "height-57",

@@ -18,7 +18,8 @@
    "value": 1,
    "source": "https://en.wikipedia.org/wiki/Common_sunflower",
    "known": 1,
-   "fact": "The tallest sunflower ever recorded stood 10.9 metres high."
+   "fact": "The tallest ever recorded stood 10.9 metres high",
+   "as": "a common sunflower"
   },
   {
    "id": "lifespan-2",
@@ -26,7 +27,8 @@
    "detail": "Flowers in its second summer, then dies",
    "value": 2,
    "source": "https://en.wikipedia.org/wiki/Carrot",
-   "known": 2
+   "known": 2,
+   "as": "a carrot"
   },
   {
    "id": "lifespan-3",
@@ -35,7 +37,8 @@
    "value": 3,
    "source": "https://en.wikipedia.org/wiki/Brown_rat",
    "known": 1,
-   "fact": "Wild rats in different New York City neighbourhoods have slowly evolved their own distinct genes."
+   "fact": "NYC rats in different neighbourhoods slowly evolved distinct genes",
+   "as": "a brown rat"
   },
   {
    "id": "lifespan-4",
@@ -44,16 +47,18 @@
    "value": 4,
    "source": "https://genomics.senescence.info/species/entry.php?species=Mus_musculus",
    "known": 1,
-   "fact": "You can tell a house mouse by the sharp notch in its upper front teeth.",
-   "factSource": "https://en.wikipedia.org/wiki/House_mouse"
+   "fact": "You can tell it by the sharp notch in its upper front teeth",
+   "factSource": "https://en.wikipedia.org/wiki/House_mouse",
+   "as": "a house mouse"
   },
   {
    "id": "lifespan-5",
    "label": "Giant Pacific octopus",
-   "detail": "Largest octopus; dies soon after breeding",
+   "detail": "An octopus that dies soon after breeding",
    "value": 5,
    "source": "https://en.wikipedia.org/wiki/Giant_Pacific_octopus",
-   "known": 2
+   "known": 2,
+   "as": "a giant Pacific octopus"
   },
   {
    "id": "lifespan-6",
@@ -62,7 +67,8 @@
    "value": 6,
    "source": "https://en.wikipedia.org/wiki/Lumbricus_terrestris",
    "known": 1,
-   "fact": "In German, the common earthworm is called the common rain worm."
+   "fact": "In German it's called the common rain worm",
+   "as": "a common earthworm"
   },
   {
    "id": "lifespan-7",
@@ -70,7 +76,8 @@
    "detail": "Spends almost all its life as a grub in wood",
    "value": 7,
    "source": "https://en.wikipedia.org/wiki/Lucanus_cervus",
-   "known": 2
+   "known": 2,
+   "as": "a stag beetle"
   },
   {
    "id": "lifespan-8",
@@ -79,7 +86,8 @@
    "value": 8,
    "source": "https://en.wikipedia.org/wiki/Guinea_pig",
    "known": 1,
-   "fact": "A guinea pig's front teeth never stop growing, so it must keep chewing to wear them down."
+   "fact": "Its front teeth never stop growing, so it keeps chewing",
+   "as": "a guinea pig"
   },
   {
    "id": "lifespan-9",
@@ -87,7 +95,8 @@
    "detail": "Record from a ringed bird in the wild",
    "value": 9,
    "source": "https://en.wikipedia.org/wiki/Ruby-throated_hummingbird",
-   "known": 2
+   "known": 2,
+   "as": "a ruby-throated hummingbird"
   },
   {
    "id": "lifespan-10",
@@ -96,7 +105,8 @@
    "value": 10,
    "source": "https://en.wikipedia.org/wiki/Capybara",
    "known": 1,
-   "fact": "The name capybara comes from a Tupi word meaning grass-eater."
+   "fact": "The name comes from a Tupi word meaning grass-eater",
+   "as": "a capybara"
   },
   {
    "id": "lifespan-11",
@@ -104,7 +114,8 @@
    "detail": "Fast field runner, record in captivity",
    "value": 11,
    "source": "https://genomics.senescence.info/species/entry.php?species=Lepus_europaeus",
-   "known": 2
+   "known": 2,
+   "as": "a European hare"
   },
   {
    "id": "lifespan-12",
@@ -112,7 +123,8 @@
    "detail": "Garden visitor that rolls into a spiky ball",
    "value": 12,
    "source": "https://genomics.senescence.info/species/entry.php?species=Erinaceus_europaeus",
-   "known": 2
+   "known": 2,
+   "as": "a European hedgehog"
   },
   {
    "id": "lifespan-13",
@@ -120,7 +132,8 @@
    "detail": "Noisy marsupial, record in captivity",
    "value": 13,
    "source": "https://genomics.senescence.info/species/entry.php?species=Sarcophilus_harrisii",
-   "known": 2
+   "known": 2,
+   "as": "a Tasmanian devil"
   },
   {
    "id": "lifespan-14",
@@ -128,7 +141,8 @@
    "detail": "Mexican salamander that regrows its limbs",
    "value": 15,
    "source": "https://en.wikipedia.org/wiki/Axolotl",
-   "known": 2
+   "known": 2,
+   "as": "an axolotl"
   },
   {
    "id": "lifespan-15",
@@ -136,7 +150,8 @@
    "detail": "The most widespread swallow in the world",
    "value": 16,
    "source": "https://genomics.senescence.info/species/entry.php?species=Hirundo_rustica",
-   "known": 2
+   "known": 2,
+   "as": "a barn swallow"
   },
   {
    "id": "lifespan-16",
@@ -144,7 +159,8 @@
    "detail": "Most of its life is spent underground",
    "value": 17,
    "source": "https://en.wikipedia.org/wiki/Periodical_cicadas",
-   "known": 2
+   "known": 2,
+   "as": "a periodical cicada"
   },
   {
    "id": "lifespan-17",
@@ -152,7 +168,8 @@
    "detail": "River otter, record in captivity",
    "value": 18,
    "source": "https://genomics.senescence.info/species/entry.php?species=Lutra_lutra",
-   "known": 2
+   "known": 2,
+   "as": "a Eurasian otter"
   },
   {
    "id": "lifespan-18",
@@ -160,7 +177,8 @@
    "detail": "Red-breasted garden bird, ringed in the wild",
    "value": 19,
    "source": "https://genomics.senescence.info/species/entry.php?species=Erithacus_rubecula",
-   "known": 2
+   "known": 2,
+   "as": "a European robin"
   },
   {
    "id": "lifespan-19",
@@ -168,7 +186,8 @@
    "detail": "Soft-furred Andean rodent, kept as a pet",
    "value": 20,
    "source": "https://en.wikipedia.org/wiki/Chinchilla",
-   "known": 2
+   "known": 2,
+   "as": "a chinchilla"
   },
   {
    "id": "lifespan-20",
@@ -177,8 +196,9 @@
    "value": 21,
    "source": "https://genomics.senescence.info/species/entry.php?species=Vulpes_vulpes",
    "known": 1,
-   "fact": "Despite its name, the red fox is often born with colours other than red.",
-   "factSource": "https://en.wikipedia.org/wiki/Red_fox"
+   "fact": "Red foxes are often born in colours other than red",
+   "factSource": "https://en.wikipedia.org/wiki/Red_fox",
+   "as": "a red fox"
   },
   {
    "id": "lifespan-21",
@@ -187,8 +207,9 @@
    "value": 22,
    "source": "https://genomics.senescence.info/species/entry.php?species=Phascolarctos_cinereus",
    "known": 1,
-   "fact": "Koalas can sleep for up to twenty hours a day.",
-   "factSource": "https://en.wikipedia.org/wiki/Koala"
+   "fact": "They can sleep up to twenty hours a day",
+   "factSource": "https://en.wikipedia.org/wiki/Koala",
+   "as": "a koala"
   },
   {
    "id": "lifespan-22",
@@ -196,7 +217,8 @@
    "detail": "The peacock, record in captivity",
    "value": 23,
    "source": "https://genomics.senescence.info/species/entry.php?species=Pavo_cristatus",
-   "known": 2
+   "known": 2,
+   "as": "an Indian peafowl"
   },
   {
    "id": "lifespan-23",
@@ -204,7 +226,8 @@
    "detail": "Largest kangaroo, record in captivity",
    "value": 25,
    "source": "https://genomics.senescence.info/species/entry.php?species=Macropus_rufus",
-   "known": 1
+   "known": 1,
+   "as": "a red kangaroo"
   },
   {
    "id": "lifespan-24",
@@ -212,7 +235,8 @@
    "detail": "Pond frog of Europe, record in captivity",
    "value": 27,
    "source": "https://genomics.senescence.info/species/entry.php?species=Rana_temporaria",
-   "known": 2
+   "known": 2,
+   "as": "a common frog"
   },
   {
    "id": "lifespan-25",
@@ -228,7 +252,8 @@
    "detail": "Antlered deer of Europe and Asia, in captivity",
    "value": 32,
    "source": "https://genomics.senescence.info/species/entry.php?species=Cervus_elaphus",
-   "known": 2
+   "known": 2,
+   "as": "a red deer"
   },
   {
    "id": "lifespan-27",
@@ -237,8 +262,9 @@
    "value": 35,
    "source": "https://genomics.senescence.info/species/entry.php?species=Columba_livia",
    "known": 1,
-   "fact": "Around 1,000 breeds of domestic pigeon all descend from the wild rock dove.",
-   "factSource": "https://en.wikipedia.org/wiki/Rock_pigeon"
+   "fact": "Around 1,000 pigeon breeds all come from the wild rock dove",
+   "factSource": "https://en.wikipedia.org/wiki/Rock_pigeon",
+   "as": "a rock pigeon"
   },
   {
    "id": "lifespan-28",
@@ -246,15 +272,17 @@
    "detail": "Hairless rodent that lives in colonies underground",
    "value": 37,
    "source": "https://en.wikipedia.org/wiki/Naked_mole-rat",
-   "known": 3
+   "known": 3,
+   "as": "a naked mole-rat"
   },
   {
    "id": "lifespan-29",
    "label": "Brandt's bat",
-   "detail": "Small European bat; record from the wild",
+   "detail": "A small European bat, record from the wild",
    "value": 41,
    "source": "https://genomics.senescence.info/species/entry.php?species=Myotis_brandtii",
-   "known": 3
+   "known": 3,
+   "as": "a Brandt's bat"
   },
   {
    "id": "lifespan-30",
@@ -263,8 +291,9 @@
    "value": 44,
    "source": "https://genomics.senescence.info/species/entry.php?species=Ursus_maritimus",
    "known": 1,
-   "fact": "A polar bear has black skin under its white or yellowish fur.",
-   "factSource": "https://en.wikipedia.org/wiki/Polar_bear"
+   "fact": "It has black skin under white or yellowish fur",
+   "factSource": "https://en.wikipedia.org/wiki/Polar_bear",
+   "as": "a polar bear"
   },
   {
    "id": "lifespan-31",
@@ -272,7 +301,8 @@
    "detail": "Pond and farm fish, record in captivity",
    "value": 47,
    "source": "https://genomics.senescence.info/species/entry.php?species=Cyprinus_carpio",
-   "known": 2
+   "known": 2,
+   "as": "a common carp"
   },
   {
    "id": "lifespan-32",
@@ -280,7 +310,8 @@
    "detail": "Spiny egg-laying mammal, in captivity",
    "value": 50,
    "source": "https://genomics.senescence.info/species/entry.php?species=Tachyglossus_aculeatus",
-   "known": 3
+   "known": 3,
+   "as": "a short-beaked echidna"
   },
   {
    "id": "lifespan-33",
@@ -289,8 +320,9 @@
    "value": 57,
    "source": "https://genomics.senescence.info/species/entry.php?species=Equus_caballus",
    "known": 1,
-   "fact": "Today's one-toed horse evolved from a small animal with many toes, called Eohippus.",
-   "factSource": "https://en.wikipedia.org/wiki/Horse"
+   "fact": "Today's one-toed horse evolved from Eohippus, which had many toes",
+   "factSource": "https://en.wikipedia.org/wiki/Horse",
+   "as": "a horse"
   },
   {
    "id": "lifespan-34",
@@ -299,8 +331,9 @@
    "value": 60,
    "source": "https://genomics.senescence.info/species/entry.php?species=Gorilla_gorilla",
    "known": 1,
-   "fact": "The western gorilla is huge, yet the eastern gorilla is even bigger.",
-   "factSource": "https://en.wikipedia.org/wiki/Western_gorilla"
+   "fact": "It's huge, yet the eastern gorilla is even bigger",
+   "factSource": "https://en.wikipedia.org/wiki/Western_gorilla",
+   "as": "a western gorilla"
   },
   {
    "id": "lifespan-35",
@@ -309,8 +342,9 @@
    "value": 65,
    "source": "https://genomics.senescence.info/species/entry.php?species=Loxodonta_africana",
    "known": 1,
-   "fact": "The elephant genus name Loxodonta refers to the lozenge shaped enamel on its molar teeth.",
-   "factSource": "https://en.wikipedia.org/wiki/African_elephant"
+   "fact": "Loxodonta refers to the lozenge shaped enamel on its molars",
+   "factSource": "https://en.wikipedia.org/wiki/African_elephant",
+   "as": "an African elephant"
   },
   {
    "id": "lifespan-36",
@@ -318,7 +352,8 @@
    "detail": "Clever black bird, record in captivity",
    "value": 69,
    "source": "https://genomics.senescence.info/species/entry.php?species=Corvus_corax",
-   "known": 2
+   "known": 2,
+   "as": "a common raven"
   },
   {
    "id": "lifespan-37",
@@ -326,7 +361,8 @@
    "detail": "Record from a wild bird still raising chicks",
    "value": 74,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
-   "known": 3
+   "known": 3,
+   "as": "a Laysan albatross"
   },
   {
    "id": "lifespan-38",
@@ -334,7 +370,8 @@
    "detail": "Giant vulture of the Andes, in captivity",
    "value": 79,
    "source": "https://genomics.senescence.info/species/entry.php?species=Vultur_gryphus",
-   "known": 2
+   "known": 2,
+   "as": "an Andean condor"
   },
   {
    "id": "lifespan-39",
@@ -343,17 +380,19 @@
    "value": 83,
    "source": "https://en.wikipedia.org/wiki/Greater_flamingo",
    "known": 1,
-   "fact": "Greater flamingos were once thought to be the same species as American flamingos."
+   "fact": "They were once thought the same species as American flamingos",
+   "as": "a greater flamingo"
   },
   {
    "id": "lifespan-40",
    "label": "Killer whale",
-   "detail": "Orca; record from the wild",
+   "detail": "Also called an orca, record from the wild",
    "value": 90,
    "source": "https://genomics.senescence.info/species/entry.php?species=Orcinus_orca",
    "known": 1,
-   "fact": "Orca hunting skills and calls pass down through families, which scientists see as animal culture.",
-   "factSource": "https://en.wikipedia.org/wiki/Killer_whale"
+   "fact": "Hunting skills and calls pass down families, a kind of culture",
+   "factSource": "https://en.wikipedia.org/wiki/Killer_whale",
+   "as": "a killer whale"
   },
   {
    "id": "lifespan-41",
@@ -361,7 +400,8 @@
    "detail": "Blind cave salamander from the Balkans",
    "value": 102,
    "source": "https://genomics.senescence.info/species/entry.php?species=Proteus_anguinus",
-   "known": 3
+   "known": 3,
+   "as": "an olm"
   },
   {
    "id": "lifespan-42",
@@ -370,8 +410,9 @@
    "value": 110,
    "source": "https://genomics.senescence.info/species/entry.php?species=Balaenoptera_musculus",
    "known": 1,
-   "fact": "Blue whales, the biggest animals ever, eat almost nothing but krill.",
-   "factSource": "https://en.wikipedia.org/wiki/Blue_whale"
+   "fact": "The biggest animals ever eat almost nothing but krill",
+   "factSource": "https://en.wikipedia.org/wiki/Blue_whale",
+   "as": "a blue whale"
   },
   {
    "id": "lifespan-43",
@@ -380,8 +421,9 @@
    "value": 122,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
    "known": 1,
-   "fact": "Our species name, Homo sapiens, means wise man.",
-   "factSource": "https://en.wikipedia.org/wiki/Human"
+   "fact": "Homo sapiens means wise man",
+   "factSource": "https://en.wikipedia.org/wiki/Human",
+   "as": "a human"
   },
   {
    "id": "lifespan-44",
@@ -389,7 +431,8 @@
    "detail": "Deep-sea fish often sold as fillets",
    "value": 149,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
-   "known": 3
+   "known": 3,
+   "as": "an orange roughy"
   },
   {
    "id": "lifespan-45",
@@ -398,7 +441,8 @@
    "value": 175,
    "source": "https://en.wikipedia.org/wiki/Gal%C3%A1pagos_tortoise",
    "known": 1,
-   "fact": "Spanish explorers named the Galápagos Islands after the word for tortoise."
+   "fact": "Spanish explorers named the islands after the word for tortoise",
+   "as": "a Galápagos tortoise"
   },
   {
    "id": "lifespan-46",
@@ -406,7 +450,8 @@
    "detail": "Arctic whale, the longest-lived mammal",
    "value": 211,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
-   "known": 3
+   "known": 3,
+   "as": "a bowhead whale"
   },
   {
    "id": "lifespan-47",
@@ -414,7 +459,8 @@
    "detail": "Grows near cold seeps on the ocean floor",
    "value": 300,
    "source": "https://en.wikipedia.org/wiki/Escarpia_laminata",
-   "known": 3
+   "known": 3,
+   "as": "a deep-sea tube worm"
   },
   {
    "id": "lifespan-48",
@@ -422,7 +468,8 @@
    "detail": "Slow cold-water shark, aged by its eye lens",
    "value": 392,
    "source": "https://genomics.senescence.info/species/entry.php?species=Somniosus_microcephalus",
-   "known": 2
+   "known": 2,
+   "as": "a Greenland shark"
   },
   {
    "id": "lifespan-49",
@@ -430,7 +477,8 @@
    "detail": "North Atlantic clam, aged by its shell rings",
    "value": 507,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
-   "known": 3
+   "known": 3,
+   "as": "an ocean quahog"
   },
   {
    "id": "lifespan-50",
@@ -438,7 +486,8 @@
    "detail": "Oldest known trees grow in Finnish Lapland",
    "value": 760,
    "source": "https://en.wikipedia.org/wiki/Pinus_sylvestris",
-   "known": 3
+   "known": 3,
+   "as": "a Scots pine"
   },
   {
    "id": "lifespan-51",
@@ -447,7 +496,8 @@
    "value": 1000,
    "source": "https://en.wikipedia.org/wiki/Quercus_robur",
    "known": 1,
-   "fact": "Its other name, pedunculate oak, comes from the stalk that holds each acorn."
+   "fact": "Pedunculate comes from the stalk that holds each acorn",
+   "as": "an English oak"
   },
   {
    "id": "lifespan-52",
@@ -455,7 +505,8 @@
    "detail": "Spiky conifer from Chile and Argentina",
    "value": 1300,
    "source": "https://en.wikipedia.org/wiki/Araucaria_araucana",
-   "known": 3
+   "known": 3,
+   "as": "a monkey puzzle tree"
   },
   {
    "id": "lifespan-53",
@@ -463,7 +514,8 @@
    "detail": "Grows slowly on the icy Southern Ocean floor",
    "value": 1550,
    "source": "https://en.wikipedia.org/wiki/Cinachyra_antarctica",
-   "known": 3
+   "known": 3,
+   "as": "an Antarctic sponge"
   },
   {
    "id": "lifespan-54",
@@ -471,7 +523,8 @@
    "detail": "World's tallest tree species",
    "value": 2000,
    "source": "https://en.wikipedia.org/wiki/Sequoia_sempervirens",
-   "known": 2
+   "known": 2,
+   "as": "a coast redwood"
   },
   {
    "id": "lifespan-55",
@@ -479,15 +532,17 @@
    "detail": "African tree with a huge water-storing trunk",
    "value": 2450,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
-   "known": 2
+   "known": 2,
+   "as": "a baobab"
   },
   {
    "id": "lifespan-56",
    "label": "Bald cypress",
-   "detail": "Swamp tree; oldest found in North Carolina",
+   "detail": "A swamp tree, oldest found in North Carolina",
    "value": 2624,
    "source": "https://en.wikipedia.org/wiki/Taxodium_distichum",
-   "known": 3
+   "known": 3,
+   "as": "a bald cypress"
   },
   {
    "id": "lifespan-57",
@@ -496,8 +551,9 @@
    "value": 3200,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
    "known": 1,
-   "fact": "Giant sequoia wood is so brittle that it mostly ends up as fence posts and matchsticks.",
-   "factSource": "https://en.wikipedia.org/wiki/Giant_sequoia"
+   "fact": "The wood is so brittle it mostly becomes fence posts and matchsticks",
+   "factSource": "https://en.wikipedia.org/wiki/Giant_sequoia",
+   "as": "a giant sequoia"
   },
   {
    "id": "lifespan-58",
@@ -505,7 +561,8 @@
    "detail": "Patagonian cypress, dated by ring count",
    "value": 3650,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
-   "known": 3
+   "known": 3,
+   "as": "an alerce"
   },
   {
    "id": "lifespan-59",
@@ -513,7 +570,8 @@
    "detail": "Deep-sea coral, aged by radiocarbon dating",
    "value": 4265,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
-   "known": 3
+   "known": 3,
+   "as": "black coral"
   },
   {
    "id": "lifespan-60",
@@ -521,7 +579,8 @@
    "detail": "Oldest known non-clonal tree, in California",
    "value": 4850,
    "source": "https://en.wikipedia.org/wiki/Pinus_longaeva",
-   "known": 3
+   "known": 3,
+   "as": "a Great Basin bristlecone pine"
   }
  ]
 }

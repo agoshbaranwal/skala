@@ -2,10 +2,12 @@
  * fire. Polish it. Make a better animation, more realistic. The animation duration can be longer.
  * Make all the necessary versions of the animation. Also the freezing part.").
  *
- * The body is drawn by a small program on the graphics chip, so it is a real, licking flame made of
- * gel: tongues that rise and fall on their own clocks, a hot core that lags the body, a wet shine
- * that slides as it moves, blobs that neck and pinch off the tip. Round it, on an ordinary canvas:
- * sparks, smoke, snow, shards and drips. Where the chip's drawing isn't available, or the player
+ * The body is drawn by a small program on the graphics chip. His note after trying it (9 Nov 2026): "when
+ * I click it, it becomes so distorted that it does not look like a fire at all. The movements can be
+ * minimal while looking realistic, polished and detailed." So the outline of the fire always stays the
+ * outline of a fire: it breathes and sways a little, and the life is in the detail inside it: nested
+ * layers of heat, fine threads rising, small licks at the edge. A tap is a small flare. Round it, on an
+ * ordinary canvas: embers, smoke, snow, shards and drips. Where the chip's drawing isn't available, or the player
  * asked for less motion, a picture of the same fire stands in (fire/*.webp), and every moment still
  * resolves on time.
  *
@@ -18,7 +20,8 @@
  *   await f.thaw();          // the ember beats, the ice cracks, shards, it comes back     4.2 s
  *   await f.breakDown();     // it falters, tries twice, goes out; smoke; a grey ember     5.4 s
  *   await f.relight();       // a spark on the ember, hiccups, a new flame                 3.8 s
- *   f.tap(); f.destroy();
+ *   f.tap();             // a small flare
+ *   f.destroy();
  *   Triviw.Flame.icon(state, size, tier)          // a still picture for small places
  *   await Triviw.Flame.paint(ctx, cx, baseY, h, state, tier)  // on a canvas (the share card)
  *   Triviw.Flame.tierOf(days)                     // 0-4: the fire grows with the streak
@@ -52,7 +55,6 @@ uniform vec4 uShape;  // height, width, side tongues, licks
 uniform vec4 uSp;     // how far the spine is pushed sideways at a quarter, half, 3/4 and the tip
 uniform vec4 uHeat;   // heat, pilot light (blue foot), ember, aura (violet edge)
 uniform vec4 uFx;     // ice front, ash, gold, glint position
-uniform vec3 uBlob[8];
 uniform float uPx;    // world units per pixel
 uniform float uSeed;
 
@@ -71,18 +73,17 @@ vec3 voro(vec2 x){vec2 n=floor(x),f=fract(x);float a=8.,b=8.,id=0.;
 float spine(float v){float c=0.;c=mix(c,uSp.x,S(0.,.25,v));c=mix(c,uSp.y,S(.25,.5,v));c=mix(c,uSp.z,S(.5,.75,v));c=mix(c,uSp.w,S(.75,1.,v));return c;}
 float prof(float v){v=clamp(v,0.,1.);return sqrt(v)*pow(1.-v,1.15)*1.16;}
 
-// One teardrop of flame with licks running up each side.
+// One teardrop of flame. Its sides breathe a little; small licks run up the edge, more near the tip.
 float drop(vec2 p,float H,float W,float lick,float s,float lod){
   float v=(p.y+.03)/(H+.03);
   float c=spine(v)*(H/uShape.x);
   float q=p.x-c;
   float t=uT;
-  float lL=n2(vec2(v*2.3-t*1.25,s+3.1),lod)-.5,lR=n2(vec2(v*2.3-t*1.37,s+17.9),lod)-.5;
-  float wob=sin(v*7.-t*5.2+s)*.12+sin(v*13.-t*9.1+s*2.)*.05;
-  float gr=S(.08,.55,v);
   float w0=prof(v)*W;
-  float k=mix(lL,lR,S(-.5,.5,q/max(w0,.02)));
-  float w=w0*(1.+gr*lick*(k*1.5+wob));
+  float side=clamp(q/max(w0,.17),-1.2,1.2);
+  float k=n2(vec2(v*2.6-t*.9,s+3.1+side*2.),lod)-.5;
+  float w=w0*(1.+S(.1,.7,v)*lick*k*.5);
+  if(lod<.5)w+=(vn(vec2(v*9.-t*2.,s+41.+side*2.2))-.5)*S(.3,.7,v)*(1.-S(.82,1.,v))*.07*W*min(lick,1.2);
   float e=.035;
   float d=sqrt(q*q+e*e)-e-w;
   if(v<0.)d=sqrt(q*q+(p.y+.03)*(p.y+.03)+e*e)-e;
@@ -91,17 +92,19 @@ float drop(vec2 p,float H,float W,float lick,float s,float lod){
 }
 vec2 map(vec2 p){
   float H=uShape.x,W=uShape.y,tg=uShape.z,fl=uShape.w,t=uT;
+  // The air bends the upper half: one soft, slow curve, not a wobble.
+  float v0=clamp(p.y/H,0.,1.);
+  p.x+=(n2(vec2(p.y*2.2-t*.8,uSeed+2.),0.)-.5)*.13*v0*v0*min(fl,1.2);
   float d=drop(p,H,W,fl,uSeed,0.);
   if(tg>.01){
-    float h1=H*(.44+.2*sin(t*2.13+uSeed)+.09*sin(t*5.3))*tg;
-    float h2=H*(.52+.22*sin(t*1.71+uSeed*2.)+.08*sin(t*6.1+1.))*tg;
-    vec2 q1=p-vec2(-.15*W/.74,0.);q1.x+=q1.y*.36;
-    vec2 q2=p-vec2(.18*W/.74,0.);q2.x-=q2.y*.30;
-    d=smin(d,drop(q1,max(h1,.05),W*.6,fl*1.2,uSeed+5.,1.),.09);
-    d=smin(d,drop(q2,max(h2,.05),W*.58,fl*1.2,uSeed+9.,1.),.09);
+    float h1=H*(.5+.055*sin(t*1.33+uSeed)+.02*sin(t*3.1))*tg;
+    float h2=H*(.58+.06*sin(t*1.11+uSeed*2.)+.02*sin(t*3.7+1.))*tg;
+    vec2 q1=p-vec2(-.17*W/.74,0.);q1.x+=q1.y*.3;
+    vec2 q2=p-vec2(.19*W/.74,0.);q2.x-=q2.y*.26;
+    d=smin(d,drop(q1,max(h1,.05),W*.58,fl*.9,uSeed+5.,1.),.08);
+    d=smin(d,drop(q2,max(h2,.05),W*.56,fl*.9,uSeed+9.,1.),.08);
   }
-  for(int i=0;i<8;i++){vec3 b=uBlob[i];if(b.z>0.){d=smin(d,length(p-b.xy)-b.z,.08);}}
-  float dc=drop(p-vec2(uSp.x*.25,0.),H*.66,W*.58,fl*.8,uSeed+21.,1.);
+  float dc=drop(p-vec2(uSp.x*.25,0.),H*.64,W*.56,fl*.9,uSeed+21.,1.);
   return vec2(d,dc);
 }
 vec3 ramp(float h){
@@ -124,17 +127,23 @@ void main(){
   float d=m.x,dc=m.y;
   if(frozen>.01){vec3 v0=voro(p*11.+3.);d-=frozen*(.008*S(.5,.1,v0.x)+.004);}
   float px=uPx;
-  float a=1.-S(-px,px,d);
   float H=uShape.x;
   float v=clamp(p.y/H,0.,1.2);
+  // A real flame's top melts into the air; its sides stay clean.
+  float soft=px+v*v*.016;
+  float a=1.-S(-soft,soft,d);
   vec3 col=vec3(0.);
   float th=clamp(-d/.19,0.,1.);
   float core=S(0.,.16,-dc);
   if(a>.001){
     float z=S(0.,1.,th);z=sqrt(max(0.,1.-(1.-z)*(1.-z)));
     vec3 n=normalize(vec3(-dFdx(z)/px*.14,-dFdy(z)/px*.14,1.));
-    float fl=n2(p*vec2(3.4,1.5)-vec2(0.,uT*1.9),0.)-.5;
-    float heat=(th*(1.-.34*v)*.70+core*.46*(1.-.25*v)+fl*.36*th)*uHeat.x;
+    float fl=n2(p*vec2(4.2,1.8)-vec2(0.,uT*1.15),0.)-.5;
+    // Heat, in layers: flowing tongues of it nested inside each other, and fine threads rising through them.
+    float th2=clamp(th+fl*.2,0.,1.);
+    float thr=(vn(vec2((p.x-spine(v)*.9)*31.,p.y*1.5-uT*.9))-.5)*.65+(vn(vec2((p.x-spine(v)*.9)*62.,p.y*2.6-uT*1.2))-.5)*.35;
+    float band=S(.26,.34,th2)*.05+S(.5,.58,th2)*.06+S(.72,.8,th2)*.045;
+    float heat=(th2*(1.-.3*v)*.64+core*.42*(1.-.25*v)+band+thr*.11*S(.03,.4,th)*(1.-core*.6))*uHeat.x;
     vec3 fire=ramp(heat);
     if(gold>0.)fire=mix(fire,goldRamp(heat*1.08),gold);
     if(uHeat.y>0.)fire=mix(fire,vec3(.25,.42,1.),S(.24,.02,v)*(1.-core*.7)*uHeat.y*.9);
@@ -142,15 +151,15 @@ void main(){
     fire=mix(fire,fire*vec3(.86,.48,.52),fres*.5);
     vec3 L=normalize(vec3(-.48,.6,.64)),V=vec3(0.,0.,1.),Hv=normalize(L+V);
     float ndh=max(dot(n,Hv),0.);
-    vec3 c=fire+vec3(1.,.97,.92)*(pow(ndh,120.)*1.1+pow(ndh,16.)*.22);
-    c+=vec3(1.,.55,.2)*pow(max(dot(n,normalize(vec3(.62,-.42,.55))),0.),5.)*.22;
-    c=mix(c,mix(vec3(.55,.05,.14),vec3(.42,.12,.72),uHeat.w),S(-.018,-.004,d)*.7);
+    vec3 c=fire+vec3(1.,.97,.92)*(pow(ndh,110.)*.42+pow(ndh,14.)*.07);
+    c+=vec3(1.,.55,.2)*pow(max(dot(n,normalize(vec3(.62,-.42,.55))),0.),5.)*.12;
+    c=mix(c,mix(vec3(.66,.08,.12),vec3(.42,.12,.72),uHeat.w),S(-.034,-.002,d)*.5);
     if(ash>0.){
       float lum=dot(c,vec3(.3,.55,.15));
       vec3 g=mix(vec3(.15,.14,.18),vec3(.50,.48,.54),lum);
       vec2 eq=p-vec2(0.,H*.34);
-      vec3 vo=voro(p*11.+uSeed);
-      float em=exp(-dot(eq,eq)*20.)*ember*(.3+1.7*S(.07,.0,vo.y));
+      vec3 vo=voro((p+vec2(vn(p*5.+3.),vn(p*5.+11.))*.1)*vec2(9.,14.)+uSeed);
+      float em=exp(-dot(eq,eq)*30.)*ember*(.2+1.5*S(.05,.0,vo.y))*(.6+.4*vo.z);
       c=mix(c,g,ash)+vec3(1.,.36,.06)*em*ash;
     }
     if(frozen>.001){
@@ -175,18 +184,18 @@ void main(){
       cIce=mix(cIce,vec3(1.,.55,.16),clamp(em*1.6,0.,.9));
       cIce=mix(cIce,vec3(.15,.40,.78),S(-.014,-.003,d)*.8);
       c=mix(c,cIce,frozen);
-      float band=exp(-sq((p.y+n0*.16-front)/.02))*(1.-S(.9,1.,ice));
-      c=mix(c,vec3(.94,.99,1.),band*.85);
+      float band=exp(-sq((p.y+n0*.16-front)/.012))*(1.-S(.9,1.,ice));
+      c=mix(c,vec3(.94,.99,1.),band*.4);
     }
     col=c;
   }
-  float g0=exp(-max(d,0.)*9.)*.24*uHeat.x*(1.-S(-.22,0.,far));
+  float g0=exp(-max(d,0.)*9.)*.24*uHeat.x*(1.-S(-.22,0.,far))*S(-.24,-.05,p.y);
   vec3 gc=vec3(1.,.5,.16);
   if(gold>0.)gc=mix(gc,vec3(1.,.8,.25),gold);
   gc=mix(gc,vec3(.62,.36,1.),uHeat.w);
   gc=mix(gc,vec3(.5,.8,1.),clamp(ice*1.2,0.,1.));
   g0*=1.-ash*.82;
-  float sh=exp(-sq(p.x/(.34+.2*H))-sq((p.y+.02)/.05))*.18;
+  float sh=exp(-sq(p.x/(.34+.2*H))-sq((p.y+.02)/.07))*.14;
   float dn=(hash(gl_FragCoord.xy*.37)-.5)/255.;
   vec3 oc=col*a+gc*g0*(1.-a);
   float oa=a+g0*(1.-a);
@@ -216,7 +225,7 @@ void main(){
         gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
         const a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
         const u = {};
-        ["uView", "uT", "uShape", "uSp", "uHeat", "uFx", "uPx", "uSeed", "uBlob"].forEach((n) => { u[n] = gl.getUniformLocation(pr, n); });
+        ["uView", "uT", "uShape", "uSp", "uHeat", "uFx", "uPx", "uSeed"].forEach((n) => { u[n] = gl.getUniformLocation(pr, n); });
         // A graphics reset (a phone back from the background, say): drop this context; the next frame makes a new one.
         cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (GL.canvas === cv) { GL.gl = null; GL.u = null; GL.canvas = null; } });
         this.canvas = cv; this.gl = gl; this.u = u;
@@ -243,7 +252,6 @@ void main(){
       gl.uniform4f(u.uFx, s.ice, s.ash, s.gold, s.glint);
       gl.uniform1f(u.uPx, VW / w);
       gl.uniform1f(u.uSeed, s.seed);
-      gl.uniform3fv(u.uBlob, s.blob);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
   };
@@ -254,9 +262,9 @@ void main(){
 
   // ---- what each mood aims for --------------------------------------------------------------
   const MOOD = {
-    lit: { h: 1.1, w: 0.74, tg: 1, fl: 1, heat: 1, cool: 0, tempo: 1, ice: 0, ash: 0, ember: 0, rate: 1 },
-    dozing: { h: 0.6, w: 0.6, tg: 0.5, fl: 0.45, heat: 0.92, cool: 0, tempo: 0.6, ice: 0, ash: 0, ember: 0, rate: 0 },
-    risk: { h: 0.74, w: 0.58, tg: 0.72, fl: 1.5, heat: 0.92, cool: 0, tempo: 1.3, ice: 0, ash: 0, ember: 0, rate: 0.35 },
+    lit: { h: 1.1, w: 0.74, tg: 1, fl: 1, heat: 1, cool: 0, tempo: 0.92, ice: 0, ash: 0, ember: 0, rate: 1 },
+    dozing: { h: 0.66, w: 0.5, tg: 0.86, fl: 0.7, heat: 0.92, cool: 0, tempo: 0.55, ice: 0, ash: 0, ember: 0, rate: 0 },
+    risk: { h: 0.76, w: 0.52, tg: 0.86, fl: 1.1, heat: 0.92, cool: 0, tempo: 1.3, ice: 0, ash: 0, ember: 0, rate: 0.35 },
     frozen: { h: 1.04, w: 0.72, tg: 1, fl: 1, heat: 1, cool: 0, tempo: 0, ice: 1.4, ash: 0, ember: 0.1, rate: 0 },
     broken: { h: 0.3, w: 0.5, tg: 0.35, fl: 0.2, heat: 0.7, cool: 0, tempo: 0.5, ice: 0, ash: 1, ember: 0.34, rate: 0 }
   };
@@ -360,8 +368,7 @@ void main(){
     this.lean = sp(0);
     this.nodes = [0, 0, 0, 0].map(() => ({ x: 0, v: 0 }));
     this.p = { tg: m.tg, fl: m.fl, heat: m.heat, cool: m.cool, tempo: m.tempo, ice: m.ice, ash: m.ash, ember: m.ember, gold: lit ? tr.gold : 0, aura: lit ? tr.aura : 0, glint: -9 };
-    this.blobs = [];
-    this.blobArr = new Float32Array(24);
+    this.flare = 0;
     this.parts = [];
     this.scene = null;
     this.ov = {};     // what a scene asks for this frame, over the mood
@@ -369,7 +376,6 @@ void main(){
     this.clockShiver = 0;
     this.nextGesture = rnd(2.5, 5);
     this.nextGlint = rnd(1.2, 2.6);
-    this.nextBlob = rnd(0.8, 2);
     this.emberPhase = 0;
     this.acc = { spark: 0, smoke: 0, mist: 0, snow: 0 };
     try { this.render(); } catch (e) { /* the next frame tries again */ }
@@ -380,12 +386,12 @@ void main(){
         this.io.observe(this.el);
       }
     }
-    // The fire leans away from a pointer that comes close, and a poke sets it wobbling.
+    // The fire leans a touch away from a pointer that comes close.
     this.onMove = (e) => {
       const r = this.el.getBoundingClientRect();
       const dx = (e.clientX - (r.left + r.width / 2)) / Math.max(r.width, 1), dy = (e.clientY - (r.top + r.height / 2)) / Math.max(r.height, 1);
       const near = clamp(1.4 - Math.hypot(dx, dy), 0, 1);
-      this.push = -clamp(dx, -1, 1) * near * 0.22;
+      this.push = -clamp(dx, -1, 1) * near * 0.07;
     };
     if (root.matchMedia && root.matchMedia("(pointer: fine)").matches) root.addEventListener("pointermove", this.onMove, { passive: true });
   }
@@ -443,10 +449,9 @@ void main(){
     wake();
     if (this.state === "frozen") { this.p.ember = Math.min(0.7, this.p.ember + 0.34); this.p.glint = -1; this.burst("snow", 5); return; }
     if (this.state === "broken") { this.p.ember = Math.min(1, this.p.ember + 0.5); this.burst("spark", 3); return; }
-    this.H.v -= 3.4; this.W.v += 1.6;
-    this.nodes.forEach((n, i) => { n.v += rnd(-1, 1) * (i + 1) * 1.4; });
-    this.tossBlob(1);
-    this.burst("spark", 6);
+    // A small flare: it stands a little taller and burns a little brighter, then settles.
+    this.flare = 1;
+    this.burst("spark", 4, { wide: 0.14, speed: 1, life: 1.3 });
   };
   // A streak freeze earned: a breath of frost round the fire.
   Flame.prototype.kiss = function () { if (!this.still && !this.dead) { this.burst("snow", 12); this.ring("#9CD6FF", 3, 0.8, 0.8); } };
@@ -480,19 +485,13 @@ void main(){
         this.spawn({ k: "drip", x: rnd(-0.36, 0.36), y: rnd(0.3, H * 0.9), vx: rnd(-0.08, 0.08), vy: rnd(-0.2, 0.1), g: -3.8, r: rnd(0.016, 0.032), life: rnd(0.5, 1) });
       } else if (kind === "confetti") {
         const ang = rnd(0, Math.PI), v = rnd(1.1, 3);
-        const cs = ["#FF5A5F", "#FFD23F", "#5A3FE0", "#3FDD9B", "#FF8FC0", "#39A7FF"];
+        const cs = ["#FF5A5F", "#FFD23F", "#7C63FF", "#3FDD9B", "#FF8FC0", "#39A7FF"];
         this.spawn({ k: "conf", col: cs[(Math.random() * cs.length) | 0], x: rnd(-0.2, 0.2), y: H * 0.8, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, g: -2.3, drag: 1.1, r: rnd(0.026, 0.05), life: rnd(1.6, 2.8), rot: rnd(0, 6), spin: rnd(-11, 11) });
       }
     }
   };
   Flame.prototype.ring = function (col, w, life, max) { this.spawn({ k: "ring", col: col, r: 0.1, max: max || 1.25, life: life || 0.8, w: w || 5, y: 0 }); };
   Flame.prototype.puff = function (x, y, big) { this.spawn({ k: "smoke", x: x, y: y, vx: rnd(-0.03, 0.03), vy: rnd(0.34, 0.52), r: big ? rnd(0.05, 0.08) : rnd(0.03, 0.055), grow: 0.1, life: rnd(1.5, 2.6), a: big ? 0.3 : 0.2 }); };
-  Flame.prototype.tossBlob = function (power) {
-    if (this.blobs.length >= 8) return;
-    const H = this.H.x, tip = this.nodes[3].x;
-    this.blobs.push({ x: tip, y: H - 0.05, vx: rnd(-0.2, 0.2) * power, vy: rnd(1.5, 2.05) * power, r: rnd(0.05, 0.085), r0: 0, age: 0, life: rnd(0.65, 1.05) });
-  };
-
   // ---- each frame -----------------------------------------------------------------------------
   Flame.prototype.step = function (dt) {
     const m = MOOD[this.state], tr = TIER[this.tier], lit = this.state === "lit", p = this.p;
@@ -502,12 +501,13 @@ void main(){
     const a = (k, base) => (ov[k] !== undefined ? ov[k] : base);
     const inFire = !this.scene ? lit : (ov.lit !== undefined ? ov.lit : false);
     // Size, with jelly: a stretched flame thins, a squashed one spreads, and both wobble back.
-    const hT = a("h", m.h * (inFire ? tr.h : 1)), wT = a("w", m.w * (inFire ? tr.w : 1));
+    this.flare *= Math.exp(-3.4 * dt);
+    const hT = a("h", m.h * (inFire ? tr.h : 1)) + this.flare * 0.09 * (inFire || this.state === "lit" ? 1 : 0.7), wT = a("w", m.w * (inFire ? tr.w : 1));
     this.H.t = hT;
     const vol = Math.sqrt(clamp(m.h * (inFire ? tr.h : 1) / Math.max(this.H.x, 0.1), 0.55, 1.5));
     this.W.t = wT * (ov.noVol ? 1 : vol);
-    spring(this.H, ov.hk || 95, ov.hc || 9.5, dt);
-    spring(this.W, 70, 10, dt);
+    spring(this.H, ov.hk || 80, ov.hc || 13, dt);
+    spring(this.W, 60, 13, dt);
     p.tg = towards(p.tg, a("tg", m.tg * (inFire ? tr.tg : 1)), 5, dt);
     p.fl = towards(p.fl, a("fl", m.fl), 6, dt);
     p.heat = towards(p.heat, a("heat", m.heat), ov.heatRate || 7, dt);
@@ -521,25 +521,18 @@ void main(){
     this.t += dt * p.tempo;
     const clock = this.t;
     // Wind and sway, felt from the bottom of the flame up: each part of the spine chases the one below.
-    const wind = (Math.sin(clock * 1.27 + this.seed) * 0.62 + Math.sin(clock * 2.91 + this.seed * 2) * 0.28 + Math.sin(clock * 5.7) * 0.1) * p.fl;
+    const wind = (Math.sin(clock * 1.07 + this.seed) * 0.7 + Math.sin(clock * 2.31 + this.seed * 2) * 0.3) * Math.min(p.fl, 1.2);
     this.lean.t = a("lean", 0) + (this.push || 0);
     spring(this.lean, 26, 6, dt);
     let prev = 0;
     this.nodes.forEach((n, i) => {
-      const f = (i + 1) / 4, target = prev * 0.92 + (this.lean.x * f * f * 1.6 + wind * 0.11 * f * f * Math.min(1, this.H.x)) / (1 + i * 0.25);
-      n.v += ((target - n.x) * (70 - i * 13) - n.v * (7.5 - i * 0.9)) * dt;
+      const f = (i + 1) / 4, target = prev * 0.92 + (this.lean.x * f * f * 1.6 + wind * 0.05 * f * f * Math.min(1, this.H.x)) / (1 + i * 0.25);
+      n.v += ((target - n.x) * (70 - i * 13) - n.v * (11 - i * 0.9)) * dt;
       n.x += n.v * dt;
       if (this.shiver) n.x += Math.sin(this.clockShiver * (61 + i * 13)) * this.shiver * 0.018 * f;
       prev = n.x;
     });
     this.clockShiver = (this.clockShiver || 0) + dt;
-    // Blobs leave the tip, neck, pinch off and shrink away.
-    this.blobs.forEach((b) => {
-      b.age += dt; b.vy -= 1.1 * dt; b.vx *= 1 - 0.8 * dt; b.y += b.vy * dt; b.x += b.vx * dt;
-      const k = b.age / b.life;
-      b.r0 = k < 0.2 ? b.r * ease(k / 0.2) : k > 0.7 ? b.r * (1 - ease((k - 0.7) / 0.3)) : b.r;
-    });
-    this.blobs = this.blobs.filter((b) => { if (b.age < b.life) return true; if (this.parts.length < 120) this.spawn({ k: "spark", c: "y", x: b.x, y: b.y, vx: rnd(-0.3, 0.3), vy: rnd(0.1, 0.5), r: 0.018, life: 0.5, g: 0, drag: 1 }); return false; });
     // A little life of its own when nothing is happening.
     if (!this.scene) this.idle(dt);
     // Particles.
@@ -556,24 +549,22 @@ void main(){
 
   Flame.prototype.idle = function (dt) {
     const st = this.state, p = this.p, tr = TIER[this.tier];
-    this.nextGesture -= dt; this.nextBlob -= dt; this.nextGlint -= dt;
+    this.nextGesture -= dt; this.nextGlint -= dt;
     if (st === "lit") {
-      this.acc.spark += dt * 1.1 * tr.embers;
-      while (this.acc.spark > 1) { this.acc.spark -= 1; this.burst("spark", 1, { wide: 0.18, speed: 1.05, y: this.H.x * rnd(0.6, 0.98), life: 1.25 }); }
-      if (this.nextBlob <= 0) { this.tossBlob(rnd(0.75, 1.05)); this.nextBlob = rnd(1.1, 3.2); }
+      this.acc.spark += dt * 0.8 * tr.embers;
+      while (this.acc.spark > 1) { this.acc.spark -= 1; this.burst("spark", 1, { wide: 0.14, speed: 0.95, y: this.H.x * rnd(0.6, 0.98), life: 1.3 }); }
       if (this.nextGesture <= 0) {
-        const g = Math.random();
-        if (g < 0.4) { this.H.v += 3.6; this.burst("spark", 4); }
-        else if (g < 0.75) { this.lean.v += rnd(-1.6, 1.6) * 3; }
-        else { this.H.v -= 2.8; setTimeout(() => { if (!this.dead) this.H.v += 5; }, 170); }
-        this.nextGesture = rnd(2.6, 6.2);
+        // Now and then a soft draught: never more than the fire would do on its own.
+        if (Math.random() < 0.5) { this.H.v += 0.55; this.burst("spark", 2, { wide: 0.14, speed: 1 }); }
+        else this.lean.v += rnd(-1, 1);
+        this.nextGesture = rnd(2.8, 6.4);
       }
     } else if (st === "dozing") {
-      if (this.nextGesture <= 0) { this.H.v += 0.9; this.nextGesture = rnd(3.4, 6.5); }
+      if (this.nextGesture <= 0) { this.H.v += 0.35; this.nextGesture = rnd(3.4, 6.5); }
     } else if (st === "risk") {
       this.acc.spark += dt * 0.5;
       while (this.acc.spark > 1) { this.acc.spark -= 1; this.burst("spark", 1, { wide: 0.2, speed: 0.8, life: 0.9 }); }
-      if (this.nextGesture <= 0) { this.H.v -= 3.8; p.heat -= 0.12; setTimeout(() => { if (!this.dead) this.H.v += 4.4; }, 190); this.nextGesture = rnd(1.3, 3.1); }
+      if (this.nextGesture <= 0) { this.H.v -= 0.9; p.heat -= 0.09; setTimeout(() => { if (!this.dead) this.H.v += 1.2; }, 190); this.nextGesture = rnd(1.6, 3.4); }
     } else if (st === "frozen") {
       this.emberPhase += dt;
       p.ember = 0.1 + Math.pow(Math.max(0, Math.sin(this.emberPhase * 1.75)), 22) * 0.18 + Math.max(0, p.ember - 0.1 - Math.pow(Math.max(0, Math.sin(this.emberPhase * 1.75)), 22) * 0.18) * Math.exp(-3.2 * dt);
@@ -599,36 +590,36 @@ void main(){
     if (k === "extend") {
       ov.lit = true;
       ov.cool = 0;
-      if (t < 0.5) { ov.h = lerp(0.74, 0.46, ease(t / 0.5)); ov.w = 0.86; ov.noVol = true; ov.heat = 0.92; ov.tg = 0.6; ov.fl = 0.5; ov.lean = 0; if ((s.fired.s = (s.fired.s || 0) + dt) > 0.022) { s.fired.s = 0; this.burst("suck", 1); } }
-      if (this.once("launch", 0.5)) { this.H.v += 10; this.burst("spark", 34, { wide: 0.42, speed: 2.7, life: 1.5 }); this.ring("#FFB21E", 6, 0.9); for (let i = 0; i < 3; i++) this.tossBlob(1.25); }
-      if (t >= 0.5 && t < 0.78) { ov.h = 1.82; ov.w = 0.6; ov.noVol = true; ov.heat = 1.28; ov.tg = 1.2; ov.fl = 1.4; ov.tempo = 2.1; }
-      if (t >= 0.78 && t < 2) { ov.h = lerp(1.3, 1.16, seg(0.78, 2, t)); ov.heat = lerp(1.2, 1.04, seg(0.78, 2, t)); ov.fl = 1.3; ov.tempo = 1.5; }
-      if (this.once("again", 1.15)) this.burst("spark", 14, { wide: 0.3, speed: 2 });
+      if (t < 0.5) { ov.h = lerp(0.74, 0.6, ease(t / 0.5)); ov.w = 0.78; ov.noVol = true; ov.heat = 0.92; ov.tg = 0.6; ov.fl = 0.6; ov.lean = 0; if ((s.fired.s = (s.fired.s || 0) + dt) > 0.022) { s.fired.s = 0; this.burst("suck", 1); } }
+      if (this.once("launch", 0.5)) { this.H.v += 2.2; this.burst("spark", 22, { wide: 0.3, speed: 2.1, life: 1.5 }); this.ring("#FFB21E", 5, 0.9); }
+      if (t >= 0.5 && t < 0.85) { ov.h = 1.34; ov.w = 0.68; ov.noVol = true; ov.heat = 1.2; ov.tg = 1.08; ov.fl = 1.05; ov.tempo = 1.35; }
+      if (t >= 0.85 && t < 2) { ov.h = lerp(1.24, 1.14, seg(0.85, 2, t)); ov.heat = lerp(1.14, 1.03, seg(0.85, 2, t)); ov.fl = 1; ov.tempo = 1.15; }
+      if (this.once("again", 1.15)) this.burst("spark", 8, { wide: 0.2, speed: 1.5 });
     } else if (k === "milestone") {
       const lv = this.tierNext || 0, end = s.dur;
       ov.lit = true; ov.cool = 0;
-      if (t < 0.7) { ov.h = lerp(0.9, 0.42, ease(t / 0.7)); ov.w = 0.9; ov.noVol = true; ov.heat = 0.95; ov.tg = 0.5; ov.fl = 0.5; if ((s.fired.s = (s.fired.s || 0) + dt) > 0.014) { s.fired.s = 0; this.burst("suck", 2); } }
-      if (this.once("l1", 0.7)) { this.H.v += 12; this.burst("spark", 40, { wide: 0.44, speed: 3, life: 1.6 }); this.ring("#FFB21E", 6, 1); }
-      if (t >= 0.7 && t < 1.05) { ov.h = 1.72; ov.w = 0.62; ov.noVol = true; ov.heat = 1.3; ov.tempo = 2.2; ov.gold = 0.5; ov.fl = 1.4; }
-      if (t >= 1.05 && t < 1.85) { ov.h = lerp(1.22, 0.54, ease(seg(1.05, 1.85, t))); ov.gold = lerp(0.5, 0.75, seg(1.05, 1.85, t)); ov.heat = 1.08; ov.w = lerp(0.72, 0.9, seg(1.05, 1.85, t)); ov.noVol = true; if (t > 1.5 && (s.fired.s = (s.fired.s || 0) + dt) > 0.012) { s.fired.s = 0; this.burst("suck", 2); } }
-      if (this.once("l2", 1.85)) { this.H.v += 14; this.burst("spark", 70 + lv * 14, { wide: 0.5, speed: 3.6, life: 2 }); this.burst("confetti", 34 + lv * 10); this.ring("#FFD23F", 8, 1.2, 1.3); this.ring("#FFFFFF", 4, 0.7, 0.9); for (let i = 0; i < 4; i++) this.tossBlob(1.35); }
-      if (t >= 1.85 && t < 2.3) { ov.h = 1.92; ov.w = 0.66; ov.noVol = true; ov.heat = 1.4; ov.gold = 1; ov.tempo = 2.4; ov.fl = 1.5; ov.aura = lv >= 4 ? 1 : 0; }
+      if (t < 0.7) { ov.h = lerp(0.96, 0.66, ease(t / 0.7)); ov.w = 0.82; ov.noVol = true; ov.heat = 0.95; ov.tg = 0.55; ov.fl = 0.6; if ((s.fired.s = (s.fired.s || 0) + dt) > 0.014) { s.fired.s = 0; this.burst("suck", 2); } }
+      if (this.once("l1", 0.7)) { this.H.v += 2.6; this.burst("spark", 30, { wide: 0.34, speed: 2.4, life: 1.6 }); this.ring("#FFB21E", 6, 1); }
+      if (t >= 0.7 && t < 1.05) { ov.h = 1.34; ov.w = 0.7; ov.noVol = true; ov.heat = 1.24; ov.tempo = 1.4; ov.gold = 0.5; ov.fl = 1.05; }
+      if (t >= 1.05 && t < 1.85) { ov.h = lerp(1.24, 0.72, ease(seg(1.05, 1.85, t))); ov.gold = lerp(0.5, 0.75, seg(1.05, 1.85, t)); ov.heat = 1.08; ov.w = lerp(0.72, 0.84, seg(1.05, 1.85, t)); ov.noVol = true; if (t > 1.5 && (s.fired.s = (s.fired.s || 0) + dt) > 0.012) { s.fired.s = 0; this.burst("suck", 2); } }
+      if (this.once("l2", 1.85)) { this.H.v += 3; this.burst("spark", 56 + lv * 12, { wide: 0.42, speed: 3, life: 2 }); this.burst("confetti", 34 + lv * 10); this.ring("#FFD23F", 8, 1.2, 1.3); this.ring("#FFFFFF", 4, 0.7, 0.9); }
+      if (t >= 1.85 && t < 2.3) { ov.h = 1.48; ov.w = 0.72; ov.noVol = true; ov.heat = 1.34; ov.gold = 1; ov.tempo = 1.5; ov.fl = 1.1; ov.aura = lv >= 4 ? 1 : 0; }
       if (t >= 2.3 && t < end - 1.2) {
-        ov.h = 1.4 + Math.sin(t * 4) * 0.05; ov.w = 0.8; ov.heat = 1.22; ov.gold = 1; ov.tempo = 1.7; ov.fl = 1.35; ov.tg = 1.2; ov.aura = lv >= 4 ? 1 : 0;
+        ov.h = 1.3 + Math.sin(t * 2.4) * 0.02; ov.w = 0.8; ov.heat = 1.18; ov.gold = 1; ov.tempo = 1.25; ov.fl = 1.05; ov.tg = 1.1; ov.aura = lv >= 4 ? 1 : 0;
         if ((s.fired.c = (s.fired.c || 0) + dt) > 0.05) { s.fired.c = 0; this.burst("spark", 2, { wide: 0.3, speed: 2.1, life: 1.5 }); }
       }
-      if (this.once("l3", 3.6) && lv >= 2) { this.burst("confetti", 20 + lv * 8); this.ring("#FFD23F", 5, 1, 1.1); this.H.v += 6; }
-      if (t >= end - 1.2) { const q = seg(end - 1.2, end, t); ov.gold = lerp(1, TIER[lv].gold, q); ov.aura = lerp(lv >= 4 ? 1 : 0, TIER[lv].aura, q); ov.h = lerp(1.4, 1.1 * TIER[lv].h, ease(q)); ov.heat = lerp(1.22, 1, q); }
+      if (this.once("l3", 3.6) && lv >= 2) { this.burst("confetti", 20 + lv * 8); this.ring("#FFD23F", 5, 1, 1.1); this.H.v += 1; }
+      if (t >= end - 1.2) { const q = seg(end - 1.2, end, t); ov.gold = lerp(1, TIER[lv].gold, q); ov.aura = lerp(lv >= 4 ? 1 : 0, TIER[lv].aura, q); ov.h = lerp(1.3, 1.1 * TIER[lv].h, ease(q)); ov.heat = lerp(1.18, 1, q); }
       if (t >= end - 0.05 && this.tierNext !== undefined) this.tier = this.tierNext;
     } else if (k === "freeze") {
       ov.noVol = true;
       if (t < 0.9) {
-        ov.h = lerp(1.1 * tr.h, 0.98, seg(0, 0.9, t)); ov.heat = lerp(1, 0.86, t / 0.9); ov.fl = lerp(1, 1.6, t / 0.9); ov.tempo = lerp(1, 1.5, t / 0.9); ov.tg = 1; ov.ice = 0; ov.ember = 0; ov.lit = true;
+        ov.h = lerp(1.1 * tr.h, 0.98, seg(0, 0.9, t)); ov.heat = lerp(1, 0.86, t / 0.9); ov.fl = lerp(1, 1.15, t / 0.9); ov.tempo = lerp(1, 1.3, t / 0.9); ov.tg = 1; ov.ice = 0; ov.ember = 0; ov.lit = true;
         this.shiver = seg(0.15, 0.9, t);
         if ((s.fired.s = (s.fired.s || 0) + dt) > 0.13) { s.fired.s = 0; this.burst("snow", 1); }
       } else {
         const q = seg(0.9, 3.4, t);
-        ov.ice = lerp(0, 1.14, Math.pow(q, 0.82)); ov.tempo = 1.1 * (1 - ease(seg(0.25, 0.96, q))); ov.tempoRate = 30; ov.h = 1.02 + Math.sin(q * Math.PI) * 0.1; ov.w = 0.74; ov.tg = 1; ov.heat = lerp(0.9, 1, q); ov.ember = 0.12; ov.fl = lerp(1.5, 1, q); ov.hk = 40; ov.hc = 12;
+        ov.ice = lerp(0, 1.14, Math.pow(q, 0.82)); ov.tempo = 1.1 * (1 - ease(seg(0.25, 0.96, q))); ov.tempoRate = 30; ov.h = 1.02 + Math.sin(q * Math.PI) * 0.1; ov.w = 0.74; ov.tg = 1; ov.heat = lerp(0.9, 1, q); ov.ember = 0.12; ov.fl = lerp(1.15, 1, q); ov.hk = 40; ov.hc = 12;
         this.shiver = (1 - q) * 0.7;
         if ((s.fired.s = (s.fired.s || 0) + dt) > 0.22 && q < 1) { s.fired.s = 0; this.burst("snow", 1); }
       }
@@ -645,17 +636,17 @@ void main(){
         beats.forEach((b, i) => { if (this.once("beat" + i, b)) { this.H.v -= 1.2 + i * 0.4; this.lean.v += i % 2 ? 2.2 : -2.2; this.burst("snow", 3 + i * 2); } });
         this.shiver = seg(0.9, 1.5, t) * 0.5;
       }
-      if (this.once("shatter", 1.5)) { this.burst("shard", 42); this.burst("snow", 8); this.burst("spark", 30, { wide: 0.5, speed: 3 }); this.ring("#9CD6FF", 6, 0.9, 1.25); this.ring("#FFB21E", 5, 0.8, 1); this.H.v += 11; this.burst("drip", 10); }
+      if (this.once("shatter", 1.5)) { this.burst("shard", 42); this.burst("snow", 8); this.burst("spark", 30, { wide: 0.5, speed: 3 }); this.ring("#9CD6FF", 6, 0.9, 1.25); this.ring("#FFB21E", 5, 0.8, 1); this.H.v += 2.6; this.burst("drip", 10); }
       if (t >= 1.5 && t < 4.2) {
         const q = seg(1.5, 4.2, t);
-        ov.lit = true; ov.ice = 0; ov.ember = 0; ov.tempo = lerp(2, 1, q); ov.tempoRate = 16;
-        ov.h = t < 1.82 ? 1.72 : lerp(1.28, 1.1 * tr.h, ease(q)); ov.w = t < 1.82 ? 0.62 : 0.76; ov.noVol = t < 1.82; ov.heat = lerp(1.3, 1, q); ov.fl = lerp(1.5, 1, q);
-        ov.lean = Math.sin((t - 1.5) * 13) * 0.2 * (1 - seg(1.5, 3, t));
+        ov.lit = true; ov.ice = 0; ov.ember = 0; ov.tempo = lerp(1.4, 1, q); ov.tempoRate = 16;
+        ov.h = t < 1.82 ? 1.36 : lerp(1.24, 1.1 * tr.h, ease(q)); ov.w = t < 1.82 ? 0.68 : 0.76; ov.noVol = t < 1.82; ov.heat = lerp(1.24, 1, q); ov.fl = lerp(1.1, 1, q);
+        ov.lean = Math.sin((t - 1.5) * 9) * 0.05 * (1 - seg(1.5, 3, t));
         if ((s.fired.d = (s.fired.d || 0) + dt) > 0.14 && t < 3) { s.fired.d = 0; this.burst("drip", 1); }
       }
     } else if (k === "break") {
       const tryAt = (a, b, from, to) => lerp(from, to, ease(seg(a, b, t)));
-      ov.ice = 0; ov.tempo = t < 3.4 ? 1.35 : 0.5; ov.fl = 1.5; ov.noVol = false;
+      ov.ice = 0; ov.tempo = t < 3.4 ? 1.2 : 0.5; ov.fl = 1.1; ov.noVol = false;
       if (t < 0.6) { ov.h = tryAt(0, 0.6, 1.08, 0.56); ov.heat = 0.92; ov.w = 0.72; ov.lit = true; }
       else if (t < 1.1) { ov.h = tryAt(0.6, 1.1, 0.56, 0.92); ov.heat = 0.96; ov.w = 0.66; }
       else if (t < 1.8) { ov.h = tryAt(1.1, 1.8, 0.92, 0.36); ov.heat = 0.86; ov.w = 0.6; ov.ash = seg(1.2, 1.8, t) * 0.3; }
@@ -668,11 +659,11 @@ void main(){
       if (t > 3.4 && (s.fired.p = (s.fired.p || 0) + dt) > 0.075) { s.fired.p = 0; this.puff(rnd(-0.02, 0.02), this.H.x * 0.95, t < 4.4); }
     } else if (k === "relight") {
       if (t < 0.9) { ov.h = 0.28; ov.w = 0.5; ov.ash = 1; ov.tempo = 0.5; ov.tg = 0.35; ov.fl = 0.3; ov.ember = 0.3 + 0.7 * ease(t / 0.9) * (0.7 + 0.3 * Math.sin(t * 22)); }
-      if (this.once("catch", 0.9)) { this.burst("spark", 10, { wide: 0.4, speed: 1.3, y: 0.2 }); this.H.v += 3.4; }
+      if (this.once("catch", 0.9)) { this.burst("spark", 10, { wide: 0.3, speed: 1.2, y: 0.2 }); this.H.v += 1.2; }
       if (t >= 0.9 && t < 1.5) { const q = seg(0.9, 1.5, t); ov.ash = lerp(0.9, 0.1, q); ov.h = lerp(0.3, 0.56, q); ov.w = 0.56; ov.heat = 0.95; ov.tg = 0.6; ov.ember = lerp(0.9, 0, q); ov.tempo = 1.3; }
-      if (t >= 1.5 && t < 2.3) { ov.ash = 0; ov.lit = true; const q = seg(1.5, 2.3, t); ov.h = 0.56 + Math.abs(Math.sin(q * 9)) * 0.36 * (0.5 + q * 0.5); ov.heat = lerp(1, 1.16, q); ov.tempo = 1.8; ov.w = 0.68; ov.fl = 1.3; ov.ember = 0; }
-      if (this.once("up", 2.3)) { this.H.v += 9; this.burst("spark", 30, { wide: 0.42, speed: 2.6, life: 1.5 }); this.ring("#FFB21E", 6, 0.9); this.tossBlob(1.2); }
-      if (t >= 2.3) { const q = seg(2.3, 3.8, t); ov.lit = true; ov.ash = 0; ov.ember = 0; ov.h = lerp(1.42, 1.1 * tr.h, ease(q)); ov.heat = lerp(1.2, 1, q); ov.tempo = lerp(1.7, 1, q); ov.fl = lerp(1.35, 1, q); }
+      if (t >= 1.5 && t < 2.3) { ov.ash = 0; ov.lit = true; const q = seg(1.5, 2.3, t); ov.h = 0.56 + q * 0.3 + Math.sin(q * 11) * 0.03; ov.heat = lerp(1, 1.12, q); ov.tempo = 1.25; ov.w = lerp(0.6, 0.72, q); ov.noVol = true; ov.tg = lerp(0.55, 0.9, q); ov.fl = 1.05; ov.ember = 0; }
+      if (this.once("up", 2.3)) { this.H.v += 2.4; this.burst("spark", 24, { wide: 0.32, speed: 2.2, life: 1.5 }); this.ring("#FFB21E", 6, 0.9); }
+      if (t >= 2.3) { const q = seg(2.3, 3.8, t); ov.lit = true; ov.ash = 0; ov.ember = 0; ov.h = lerp(1.3, 1.1 * tr.h, ease(q)); ov.w = lerp(0.72, 0.74 * tr.w, ease(q)); ov.noVol = true; ov.tg = lerp(0.9, tr.tg, q); ov.heat = lerp(1.16, 1, q); ov.tempo = lerp(1.25, 1, q); ov.fl = lerp(1.05, 1, q); }
     }
   };
 
@@ -685,10 +676,8 @@ void main(){
     const x = this.x, gw = Math.round(VW * px), gh = Math.round(VH * px);
     const sp = this.nodes.map((n) => n.x);
     const p = this.p;
-    const fl = Math.sin(this.t * 11.3) * Math.sin(this.t * 3.71) * 0.022 * Math.min(1.4, p.fl);
-    this.blobs.forEach((b, i) => { this.blobArr[i * 3] = b.x; this.blobArr[i * 3 + 1] = b.y; this.blobArr[i * 3 + 2] = b.r0; });
-    for (let i = this.blobs.length; i < 8; i++) this.blobArr[i * 3 + 2] = 0;
-    GL.draw({ t: this.t, h: Math.max(0.12, this.H.x * (1 + fl)), w: Math.max(0.3, this.W.x), tg: p.tg, fl: p.fl, sp: sp, heat: p.heat * (1 + fl * 1.4), cool: p.cool, ember: p.ember, aura: p.aura, ice: p.ice, ash: p.ash, gold: p.gold, glint: p.glint, seed: this.seed, blob: this.blobArr }, gw, gh);
+    const fl = Math.sin(this.t * 9.3) * Math.sin(this.t * 3.71) * 0.01 * Math.min(1.2, p.fl);
+    GL.draw({ t: this.t, h: Math.max(0.12, this.H.x * (1 + fl)), w: Math.max(0.3, this.W.x), tg: p.tg, fl: p.fl, sp: sp, heat: p.heat * (1 + fl * 1.4) + this.flare * 0.15, cool: p.cool, ember: p.ember, aura: p.aura, ice: p.ice, ash: p.ash, gold: p.gold, glint: p.glint, seed: this.seed }, gw, gh);
     x.setTransform(1, 0, 0, 1, 0, 0);
     x.clearRect(0, 0, full, full);
     x.drawImage(GL.canvas, 0, GL.canvas.height - gh, gw, gh, Math.round((VX - CX) * px), Math.round(full - (VY - CY + VH) * px), gw, gh);
@@ -707,7 +696,7 @@ void main(){
     this.parts.forEach((q) => {
       const k = q.age / q.life, f = 1 - k;
       if (q.k === "spark" || q.k === "suck") {
-        const a = q.k === "suck" ? Math.min(1, k * 4) * 0.9 : Math.min(1, f * 2.2);
+        const a = q.k === "suck" ? Math.min(1, k * 4) * 0.9 * (1 - k * k) : Math.min(1, f * 2.2);
         const qx = q.k === "suck" ? q.dx : q.x, qy = q.k === "suck" ? q.dy : q.y;
         const r = q.r * px * (q.k === "suck" ? 2.6 : 3) * (0.5 + f * 0.6);
         x.globalAlpha = a; x.drawImage(spark[q.c] || spark.o, X(qx) - r, Y(qy) - r, r * 2, r * 2);
@@ -731,7 +720,7 @@ void main(){
       } else if (q.k === "ring") {
         const r = lerp(q.r, q.max, 1 - Math.pow(f, 2.2));
         const wd = q.w * (px / 100) * (0.5 + f);
-        x.strokeStyle = q.col; x.globalAlpha = Math.min(0.34, f * 0.42); x.lineWidth = wd * 2.4; x.beginPath(); x.ellipse(X(0), Y(0), r * px, r * px * 0.22, 0, 0, TAU); x.stroke();
+        x.strokeStyle = q.col; x.globalAlpha = Math.min(0.2, f * 0.26); x.lineWidth = wd * 0.9; x.beginPath(); x.ellipse(X(0), Y(0), r * px, r * px * 0.22, 0, 0, TAU); x.stroke();
       }
     });
     x.globalAlpha = 1;
@@ -757,8 +746,8 @@ void main(){
     const tr = TIER[tier], lit = state === "lit", m = MOOD[state];
     const unit = h / UNIT;
     if (GL.ready()) {
-      const px = Math.min(unit, 620), gw = Math.round(VW * px), gh = Math.round(VH * px), blob = new Float32Array(24);
-      GL.draw({ t: 12.4, h: m.h * (lit ? tr.h : 1), w: m.w * (lit ? tr.w : 1), tg: m.tg * (lit ? tr.tg : 1), fl: m.fl, sp: [0.01, 0.03, 0.05, 0.09], heat: m.heat, cool: m.cool, ember: m.ember, aura: lit ? tr.aura : 0, ice: m.ice, ash: m.ash, gold: lit ? tr.gold : 0, glint: -9, seed: 3.7, blob: blob }, gw, gh);
+      const px = Math.min(unit, 620), gw = Math.round(VW * px), gh = Math.round(VH * px);
+      GL.draw({ t: 12.4, h: m.h * (lit ? tr.h : 1), w: m.w * (lit ? tr.w : 1), tg: m.tg * (lit ? tr.tg : 1), fl: m.fl, sp: [0.01, 0.03, 0.05, 0.09], heat: m.heat, cool: m.cool, ember: m.ember, aura: lit ? tr.aura : 0, ice: m.ice, ash: m.ash, gold: lit ? tr.gold : 0, glint: -9, seed: 3.7 }, gw, gh);
       const k = unit / px;
       ctx.drawImage(GL.canvas, 0, GL.canvas.height - gh, gw, gh, cx + VX * unit, baseY - (VY + VH) * unit, gw * k, gh * k);
       return true;

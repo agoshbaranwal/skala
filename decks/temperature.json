@@ -18,7 +18,8 @@
    "value": -273,
    "source": "https://en.wikipedia.org/wiki/Absolute_zero",
    "known": 1,
-   "fact": "Scientists can get close to absolute zero, but they can never actually reach it."
+   "fact": "We can get close to absolute zero but never reach it",
+   "as": "absolute zero"
   },
   {
    "id": "temperature-2",
@@ -66,7 +67,8 @@
    "detail": "After the Sun has set on the lunar surface",
    "value": -171,
    "source": "https://en.wikipedia.org/wiki/Moon",
-   "known": 2
+   "known": 2,
+   "as": "the Moon's surface at night"
   },
   {
    "id": "temperature-8",
@@ -91,7 +93,8 @@
    "value": -89,
    "source": "https://en.wikipedia.org/wiki/Vostok_Station",
    "known": 1,
-   "fact": "Vostok Station is named after a ship, the lead vessel of the first Russian Antarctic expedition."
+   "fact": "Vostok Station is named after a Russian expedition's lead ship",
+   "as": "the coldest air on Earth"
   },
   {
    "id": "temperature-11",
@@ -104,7 +107,7 @@
   {
    "id": "temperature-12",
    "label": "Oymyakon's record low",
-   "detail": "Russian village, coldest town on Earth",
+   "detail": "A Russian village",
    "value": -68,
    "source": "https://en.wikipedia.org/wiki/Oymyakon",
    "known": 2
@@ -128,7 +131,7 @@
   {
    "id": "temperature-15",
    "label": "Salty brine freezes",
-   "detail": "Lowest freezing point salt water can reach",
+   "detail": "Salt water at its lowest freezing point",
    "value": -21,
    "source": "https://en.wikipedia.org/wiki/Brine",
    "known": 3
@@ -140,25 +143,26 @@
    "value": -18,
    "source": "https://en.wikipedia.org/wiki/Refrigerator",
    "known": 1,
-   "fact": "The fridge replaced the icebox, a household item that was used for almost a century and a half."
+   "fact": "It replaced the icebox, used for almost a century and a half",
+   "as": "a home freezer"
   },
   {
    "id": "temperature-17",
    "label": "Seawater freezes",
-   "detail": "Salt lets the sea stay liquid below ice point",
+   "detail": "Salt keeps the sea liquid for longer",
    "value": -2,
    "source": "https://en.wikipedia.org/wiki/Seawater",
    "known": 1,
-   "fact": "Record cold liquid seawater was found in 2010, in a stream under an Antarctic glacier."
+   "fact": "Record cold liquid seawater was found under an Antarctic glacier"
   },
   {
    "id": "temperature-18",
    "label": "Ice melts",
-   "detail": "Fixed point of the Celsius scale",
+   "detail": "A fixed point on the Celsius scale",
    "value": 0,
    "source": "https://en.wikipedia.org/wiki/Celsius",
    "known": 1,
-   "fact": "Celsius used to be called centigrade, from Latin words meaning 100 and steps."
+   "fact": "Celsius used to be called centigrade, Latin for 100 steps"
   },
   {
    "id": "temperature-19",
@@ -167,16 +171,17 @@
    "value": 4,
    "source": "https://en.wikipedia.org/wiki/Refrigerator",
    "known": 1,
-   "fact": "A fridge keeps food fresh by slowing down how fast bacteria multiply."
+   "fact": "It keeps food fresh by slowing how fast bacteria multiply",
+   "as": "a fridge"
   },
   {
    "id": "temperature-20",
    "label": "Earth's average",
-   "detail": "Mean surface temperature of the planet",
+   "detail": "The planet's average surface temperature",
    "value": 15,
    "source": "https://en.wikipedia.org/wiki/Global_surface_temperature",
    "known": 1,
-   "fact": "Scientists work out past global temperatures from tree rings, corals and ice cores."
+   "fact": "Past global temperatures come from tree rings, corals and ice cores"
   },
   {
    "id": "temperature-21",
@@ -193,7 +198,8 @@
    "value": 37,
    "source": "https://en.wikipedia.org/wiki/Human_body_temperature",
    "known": 1,
-   "fact": "Normal body temperature shifts with the time of day, your age and even your emotions."
+   "fact": "Normal body temperature shifts with time of day, age and emotions",
+   "as": "the human body"
   },
   {
    "id": "temperature-23",
@@ -210,16 +216,16 @@
    "value": 57,
    "source": "https://en.wikipedia.org/wiki/Highest_temperature_recorded_on_Earth",
    "known": 1,
-   "fact": "A reading from Libya in 1922 held the world heat record for about 90 years, until it was thrown out in 2012."
+   "fact": "A 1922 Libya reading held the heat record for about 90 years"
   },
   {
    "id": "temperature-25",
    "label": "Chicken safely cooked",
-   "detail": "Minimum inside temperature advised",
+   "detail": "How hot the inside should get, at least",
    "value": 74,
    "source": "https://en.wikipedia.org/wiki/Chicken_as_food",
    "known": 1,
-   "fact": "In 2011 there were about 19 billion chickens on Earth, more than twice the number of people."
+   "fact": "In 2011 there were about 19 billion chickens on Earth"
   },
   {
    "id": "temperature-26",
@@ -235,7 +241,8 @@
    "detail": "Water leaving the machine onto the coffee",
    "value": 88,
    "source": "https://en.wikipedia.org/wiki/Espresso",
-   "known": 2
+   "known": 2,
+   "as": "espresso water"
   },
   {
    "id": "temperature-28",
@@ -244,15 +251,16 @@
    "value": 100,
    "source": "https://en.wikipedia.org/wiki/Celsius",
    "known": 1,
-   "fact": "Anders Celsius first made 0 the boiling point of water and 100 the freezing point, the reverse of today."
+   "fact": "Celsius first made 0 the boiling point and 100 the freezing point"
   },
   {
    "id": "temperature-29",
    "label": "Pressure cooker",
-   "detail": "Water's boiling point under extra pressure",
+   "detail": "Water boiling under extra pressure",
    "value": 121,
    "source": "https://en.wikipedia.org/wiki/Pressure_cooker",
-   "known": 2
+   "known": 2,
+   "as": "a pressure cooker"
   },
   {
    "id": "temperature-30",
@@ -269,7 +277,7 @@
    "value": 180,
    "source": "https://en.wikipedia.org/wiki/Popcorn",
    "known": 1,
-   "fact": "A popcorn kernel swells to 20 to 50 times its size as steam builds up inside."
+   "fact": "A kernel swells to 20 to 50 times its size as steam builds"
   },
   {
    "id": "temperature-32",
@@ -314,11 +322,12 @@
   {
    "id": "temperature-37",
    "label": "Pizza oven",
-   "detail": "Wood-fired oven for a true Neapolitan pizza",
+   "detail": "A wood-fired oven for Neapolitan pizza",
    "value": 485,
    "source": "https://en.wikipedia.org/wiki/Neapolitan_pizza",
    "known": 1,
-   "fact": "UNESCO lists the art of making Neapolitan pizza as part of humanity's cultural heritage."
+   "fact": "UNESCO lists Neapolitan pizza making as cultural heritage",
+   "as": "a pizza oven"
   },
   {
    "id": "temperature-38",
@@ -327,7 +336,7 @@
    "value": 660,
    "source": "https://en.wikipedia.org/wiki/Aluminium",
    "known": 1,
-   "fact": "Aluminium is only about one third as dense as steel."
+   "fact": "Aluminium is only about one third as dense as steel"
   },
   {
    "id": "temperature-39",
@@ -344,7 +353,7 @@
    "value": 1064,
    "source": "https://en.wikipedia.org/wiki/Gold",
    "known": 1,
-   "fact": "Gold resists most acids, but aqua regia, a mix of nitric and hydrochloric acid, dissolves it."
+   "fact": "Gold resists most acids, but aqua regia dissolves it"
   },
   {
    "id": "temperature-41",
@@ -353,7 +362,8 @@
    "value": 1200,
    "source": "https://en.wikipedia.org/wiki/Lava",
    "known": 1,
-   "fact": "Lava is about as runny as ketchup, which is 10,000 to 100,000 times thicker than water."
+   "fact": "Lava is about as runny as ketchup",
+   "as": "runny lava"
   },
   {
    "id": "temperature-42",
@@ -362,7 +372,8 @@
    "value": 1400,
    "source": "https://en.wikipedia.org/wiki/Candle",
    "known": 1,
-   "fact": "Early beeswax candles were so expensive that only the elite and churches used them."
+   "fact": "Early beeswax candles were only for the elite and churches",
+   "as": "a candle flame"
   },
   {
    "id": "temperature-43",
@@ -371,7 +382,7 @@
    "value": 1538,
    "source": "https://en.wikipedia.org/wiki/Iron",
    "known": 1,
-   "fact": "By mass, iron is the most common element on Earth, and it forms much of the planet's core."
+   "fact": "By mass, iron is the most common element on Earth"
   },
   {
    "id": "temperature-44",
@@ -392,10 +403,11 @@
   {
    "id": "temperature-46",
    "label": "Propane torch flame",
-   "detail": "Hottest flame of an air-fed blowtorch",
+   "detail": "A blowtorch flame, fed by air",
    "value": 2000,
    "source": "https://en.wikipedia.org/wiki/Propane_torch",
-   "known": 2
+   "known": 2,
+   "as": "a propane torch flame"
   },
   {
    "id": "temperature-47",
@@ -428,7 +440,8 @@
    "value": 5500,
    "source": "https://en.wikipedia.org/wiki/Sun",
    "known": 1,
-   "fact": "The Sun makes up about 99.86% of all the mass in the Solar System."
+   "fact": "The Sun is about 99.86% of the Solar System's mass",
+   "as": "the Sun's surface"
   },
   {
    "id": "temperature-51",
@@ -453,7 +466,8 @@
    "value": 30000,
    "source": "https://en.wikipedia.org/wiki/Lightning",
    "known": 1,
-   "fact": "Thunder is the shock wave made when lightning suddenly heats the air around it."
+   "fact": "Thunder is the shock wave from lightning heating the air",
+   "as": "a lightning bolt"
   },
   {
    "id": "temperature-54",
@@ -461,7 +475,8 @@
    "detail": "Surface of one of the hottest stars known",
    "value": 200000,
    "source": "https://en.wikipedia.org/wiki/WR_102",
-   "known": 3
+   "known": 3,
+   "as": "a Wolf–Rayet star"
   },
   {
    "id": "temperature-55",
@@ -469,7 +484,8 @@
    "detail": "Surface of a well-studied lone neutron star",
    "value": 434000,
    "source": "https://en.wikipedia.org/wiki/Neutron_star",
-   "known": 2
+   "known": 2,
+   "as": "a neutron star"
   },
   {
    "id": "temperature-56",
@@ -477,7 +493,8 @@
    "detail": "The Sun's outer halo, seen in eclipses",
    "value": 3000000,
    "source": "https://en.wikipedia.org/wiki/Solar_corona",
-   "known": 2
+   "known": 2,
+   "as": "the Sun's corona"
   },
   {
    "id": "temperature-57",
@@ -486,7 +503,8 @@
    "value": 15700000,
    "source": "https://en.wikipedia.org/wiki/Sun",
    "known": 1,
-   "fact": "The Sun is about 109 times wider than Earth."
+   "fact": "The Sun is about 109 times wider than Earth",
+   "as": "the Sun's core"
   },
   {
    "id": "temperature-58",
@@ -510,7 +528,8 @@
    "detail": "Highest temperature ever made by people",
    "value": 5500000000000,
    "source": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(temperature)",
-   "known": 2
+   "known": 2,
+   "as": "the Large Hadron Collider"
   }
  ]
 }

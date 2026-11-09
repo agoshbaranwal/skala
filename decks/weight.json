@@ -17,7 +17,8 @@
    "detail": "World's smallest bird, adult male",
    "value": 0.00195,
    "source": "https://en.wikipedia.org/wiki/Bee_hummingbird",
-   "known": 3
+   "known": 3,
+   "as": "a bee hummingbird"
   },
   {
    "id": "weight-2",
@@ -26,7 +27,8 @@
    "value": 0.0027,
    "source": "https://en.wikipedia.org/wiki/Table_tennis",
    "known": 1,
-   "fact": "In table tennis, spin can bend the ball's path more than in other ball sports."
+   "fact": "Spin bends the ball's path more than in other ball sports",
+   "as": "a table tennis ball"
   },
   {
    "id": "weight-3",
@@ -35,7 +37,8 @@
    "value": 0.005,
    "source": "https://en.wikipedia.org/wiki/ISO_216",
    "known": 1,
-   "fact": "Fold a sheet of this paper in half and each half keeps the same shape."
+   "fact": "Fold it in half and each half keeps the same shape",
+   "as": "a sheet of A4 paper"
   },
   {
    "id": "weight-4",
@@ -44,7 +47,8 @@
    "value": 0.0075,
    "source": "https://en.wikipedia.org/wiki/1_euro_coin",
    "known": 1,
-   "fact": "A Belgian artist won a Europe-wide competition to design the euro coin's shared side."
+   "fact": "A Belgian artist won a Europe-wide contest for the shared side",
+   "as": "a one euro coin"
   },
   {
    "id": "weight-5",
@@ -52,15 +56,17 @@
    "detail": "Famous deep-blue diamond in Washington",
    "value": 0.0091,
    "source": "https://en.wikipedia.org/wiki/Hope_Diamond",
-   "known": 2
+   "known": 2,
+   "as": "the Hope Diamond"
   },
   {
    "id": "weight-6",
    "label": "AA battery",
-   "detail": "Standard alkaline cell",
+   "detail": "A standard alkaline one",
    "value": 0.023,
    "source": "https://en.wikipedia.org/wiki/AA_battery",
-   "known": 1
+   "known": 1,
+   "as": "an AA battery"
   },
   {
    "id": "weight-7",
@@ -68,7 +74,8 @@
    "detail": "Small brown bird of towns and cities",
    "value": 0.03,
    "source": "https://en.wikipedia.org/wiki/House_sparrow",
-   "known": 2
+   "known": 2,
+   "as": "a house sparrow"
   },
   {
    "id": "weight-8",
@@ -77,7 +84,8 @@
    "value": 0.0459,
    "source": "https://en.wikipedia.org/wiki/Golf_ball",
    "known": 1,
-   "fact": "It is commonly believed that early golf balls were hard wooden ones made from beech and box."
+   "fact": "Early golf balls were probably hard wood",
+   "as": "a golf ball"
   },
   {
    "id": "weight-9",
@@ -86,7 +94,8 @@
    "value": 0.058,
    "source": "https://en.wikipedia.org/wiki/Tennis_ball",
    "known": 1,
-   "fact": "Yellow and white are the only colours the ITF approves for tennis balls."
+   "fact": "The ITF only approves yellow and white balls",
+   "as": "a tennis ball"
   },
   {
    "id": "weight-10",
@@ -94,7 +103,8 @@
    "detail": "Hard leather ball for men's matches",
    "value": 0.16,
    "source": "https://en.wikipedia.org/wiki/Cricket_ball",
-   "known": 2
+   "known": 2,
+   "as": "a cricket ball"
   },
   {
    "id": "weight-11",
@@ -102,7 +112,8 @@
    "detail": "Indoor match ball",
    "value": 0.27,
    "source": "https://en.wikipedia.org/wiki/Volleyball_(ball)",
-   "known": 2
+   "known": 2,
+   "as": "a volleyball"
   },
   {
    "id": "weight-12",
@@ -111,7 +122,7 @@
    "value": 0.43,
    "source": "https://en.wikipedia.org/wiki/Ball_(association_football)",
    "known": 1,
-   "fact": "The classic 32-panel football design was developed in 1962 by Eigil Nielsen."
+   "fact": "Eigil Nielsen developed the 32-panel design in 1962"
   },
   {
    "id": "weight-13",
@@ -120,7 +131,8 @@
    "value": 0.6,
    "source": "https://en.wikipedia.org/wiki/Basketball_(ball)",
    "known": 1,
-   "fact": "Some training basketballs are nearly 2 feet across."
+   "fact": "Some training ones are nearly 2 feet across",
+   "as": "a basketball"
   },
   {
    "id": "weight-14",
@@ -128,7 +140,8 @@
    "detail": "Spear thrown in athletics",
    "value": 0.8,
    "source": "https://en.wikipedia.org/wiki/Javelin_throw",
-   "known": 3
+   "known": 3,
+   "as": "a men's javelin"
   },
   {
    "id": "weight-15",
@@ -137,7 +150,8 @@
    "value": 1,
    "source": "https://en.wikipedia.org/wiki/Litre",
    "known": 1,
-   "fact": "The word litre comes from an old Greek word for a unit of weight, not volume."
+   "fact": "Litre comes from an old Greek word for weight, not volume",
+   "as": "a litre of water"
   },
   {
    "id": "weight-16",
@@ -145,7 +159,8 @@
    "detail": "Biggest egg of any living bird",
    "value": 1.4,
    "source": "https://en.wikipedia.org/wiki/Common_ostrich",
-   "known": 2
+   "known": 2,
+   "as": "an ostrich egg"
   },
   {
    "id": "weight-17",
@@ -153,7 +168,8 @@
    "detail": "Disc thrown in athletics",
    "value": 2,
    "source": "https://en.wikipedia.org/wiki/Discus_throw",
-   "known": 3
+   "known": 3,
+   "as": "a men's discus"
   },
   {
    "id": "weight-18",
@@ -161,16 +177,18 @@
    "detail": "Gold-plated film award",
    "value": 3.86,
    "source": "https://en.wikipedia.org/wiki/Academy_Awards",
-   "known": 2
+   "known": 2,
+   "as": "an Oscar statuette"
   },
   {
    "id": "weight-19",
    "label": "House cat",
-   "detail": "Adult pet cat, typical",
+   "detail": "A typical adult pet cat",
    "value": 4.5,
    "source": "https://en.wikipedia.org/wiki/Cat",
    "known": 1,
-   "fact": "Cats can hear sounds too faint or too high for human ears."
+   "fact": "Cats hear sounds too faint or too high for people",
+   "as": "a house cat"
   },
   {
    "id": "weight-20",
@@ -178,7 +196,8 @@
    "detail": "Gold prize for football's world champions",
    "value": 6.175,
    "source": "https://en.wikipedia.org/wiki/FIFA_World_Cup_Trophy",
-   "known": 2
+   "known": 2,
+   "as": "the FIFA World Cup Trophy"
   },
   {
    "id": "weight-21",
@@ -186,7 +205,8 @@
    "detail": "Metal ball pushed in athletics",
    "value": 7.26,
    "source": "https://en.wikipedia.org/wiki/Shot_put",
-   "known": 2
+   "known": 2,
+   "as": "the men's shot put"
   },
   {
    "id": "weight-22",
@@ -194,7 +214,8 @@
    "detail": "Standard bar held by central banks",
    "value": 12.4,
    "source": "https://en.wikipedia.org/wiki/Gold_bar",
-   "known": 2
+   "known": 2,
+   "as": "a gold bar"
   },
   {
    "id": "weight-23",
@@ -202,7 +223,8 @@
    "detail": "Ice hockey's championship trophy",
    "value": 15.5,
    "source": "https://en.wikipedia.org/wiki/Stanley_Cup",
-   "known": 3
+   "known": 3,
+   "as": "the Stanley Cup"
   },
   {
    "id": "weight-24",
@@ -210,7 +232,8 @@
    "detail": "Men's weightlifting bar, no plates",
    "value": 20,
    "source": "https://en.wikipedia.org/wiki/Barbell",
-   "known": 2
+   "known": 2,
+   "as": "an Olympic barbell"
   },
   {
    "id": "weight-25",
@@ -218,15 +241,17 @@
    "detail": "Largest penguin, adult",
    "value": 30,
    "source": "https://en.wikipedia.org/wiki/Emperor_penguin",
-   "known": 2
+   "known": 2,
+   "as": "an emperor penguin"
   },
   {
    "id": "weight-26",
    "label": "Grey wolf",
-   "detail": "Adult, average",
+   "detail": "An average adult",
    "value": 40,
    "source": "https://en.wikipedia.org/wiki/Wolf",
-   "known": 2
+   "known": 2,
+   "as": "a grey wolf"
   },
   {
    "id": "weight-27",
@@ -234,7 +259,8 @@
    "detail": "World average for grown-ups",
    "value": 62,
    "source": "https://en.wikipedia.org/wiki/Human_body_weight",
-   "known": 1
+   "known": 1,
+   "as": "an adult human"
   },
   {
    "id": "weight-28",
@@ -250,16 +276,18 @@
    "detail": "Adult male, the largest bird alive",
    "value": 115,
    "source": "https://en.wikipedia.org/wiki/Common_ostrich",
-   "known": 2
+   "known": 2,
+   "as": "an ostrich"
   },
   {
    "id": "weight-30",
    "label": "Lion",
-   "detail": "Adult male, average",
+   "detail": "An average adult male",
    "value": 190,
    "source": "https://en.wikipedia.org/wiki/Lion",
    "known": 1,
-   "fact": "A lion pride is made of related females and cubs, with a few unrelated males."
+   "fact": "A pride is related females and cubs with a few unrelated males",
+   "as": "a lion"
   },
   {
    "id": "weight-31",
@@ -267,26 +295,29 @@
    "detail": "Tiny Indian city car, empty",
    "value": 615,
    "source": "https://en.wikipedia.org/wiki/Tata_Nano",
-   "known": 3
+   "known": 3,
+   "as": "a Tata Nano"
   },
   {
    "id": "weight-32",
    "label": "Holstein cow",
-   "detail": "Black-and-white dairy cow, adult",
+   "detail": "A grown black-and-white dairy cow",
    "value": 680,
    "source": "https://en.wikipedia.org/wiki/Holstein_Friesian",
    "known": 1,
-   "fact": "President William Howard Taft once had a Holstein cow named Pauline."
+   "fact": "President Taft once had a Holstein cow named Pauline",
+   "as": "a Holstein cow"
   },
   {
    "id": "weight-33",
    "label": "Formula One car",
-   "detail": "Lowest allowed, with driver, no fuel",
+   "detail": "The minimum allowed, driver in, no fuel",
    "value": 768,
    "source": "https://www.formula1.com/en/latest/article/from-smaller-cars-to-a-bigger-budget-cap-12-rule-changes-you-need-to-know-in.56uUTFhB0z5j3iZfhC0rGP",
    "known": 1,
-   "fact": "An F1 engine can make up to 950 hp, enough for speeds up to 375 km/h.",
-   "factSource": "https://en.wikipedia.org/wiki/Formula_One_car"
+   "fact": "Up to 950 hp, enough for speeds up to 375 km/h",
+   "factSource": "https://en.wikipedia.org/wiki/Formula_One_car",
+   "as": "a Formula One car"
   },
   {
    "id": "weight-34",
@@ -294,50 +325,56 @@
    "detail": "NASA's car-sized robot on Mars",
    "value": 1025,
    "source": "https://en.wikipedia.org/wiki/Perseverance_(rover)",
-   "known": 3
+   "known": 3,
+   "as": "the Perseverance rover"
   },
   {
    "id": "weight-35",
    "label": "Giraffe",
-   "detail": "Adult male, average",
+   "detail": "An average adult male",
    "value": 1192,
    "source": "https://en.wikipedia.org/wiki/Giraffe",
    "known": 1,
-   "fact": "Giraffes are the tallest land animals and the largest ruminants on Earth."
+   "fact": "The tallest land animal and the largest ruminant",
+   "as": "a giraffe"
   },
   {
    "id": "weight-36",
    "label": "Hippopotamus",
-   "detail": "Adult male, average",
+   "detail": "An average adult male",
    "value": 1500,
    "source": "https://en.wikipedia.org/wiki/Hippopotamus",
    "known": 1,
-   "fact": "Hippos look like pigs, but their closest living relatives are whales and dolphins."
+   "fact": "They look like pigs but are closest to whales and dolphins",
+   "as": "a hippopotamus"
   },
   {
    "id": "weight-37",
    "label": "White rhinoceros",
-   "detail": "Adult male, average",
+   "detail": "An average adult male",
    "value": 2200,
    "source": "https://en.wikipedia.org/wiki/White_rhinoceros",
-   "known": 2
+   "known": 2,
+   "as": "a white rhinoceros"
   },
   {
    "id": "weight-38",
    "label": "Asian elephant",
-   "detail": "Adult male, average",
+   "detail": "An average adult male",
    "value": 4000,
    "source": "https://en.wikipedia.org/wiki/Asian_elephant",
-   "known": 2
+   "known": 2,
+   "as": "an Asian elephant"
   },
   {
    "id": "weight-39",
    "label": "African bush elephant",
-   "detail": "Adult male, average",
+   "detail": "An average adult male",
    "value": 6000,
    "source": "https://en.wikipedia.org/wiki/African_bush_elephant",
    "known": 1,
-   "fact": "African elephants carry a baby for about 22 months, the longest of any mammal."
+   "fact": "Pregnancy lasts about 22 months, the longest of any mammal",
+   "as": "an African bush elephant"
   },
   {
    "id": "weight-40",
@@ -345,15 +382,17 @@
    "detail": "London's classic red double-decker",
    "value": 7470,
    "source": "https://en.wikipedia.org/wiki/AEC_Routemaster",
-   "known": 3
+   "known": 3,
+   "as": "a Routemaster bus"
   },
   {
    "id": "weight-41",
    "label": "Hubble Space Telescope",
-   "detail": "Orbiting telescope, at launch",
+   "detail": "The orbiting telescope at launch",
    "value": 11110,
    "source": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
-   "known": 2
+   "known": 2,
+   "as": "the Hubble Space Telescope"
   },
   {
    "id": "weight-42",
@@ -369,15 +408,17 @@
    "detail": "Room-filling early computer, 1945",
    "value": 27000,
    "source": "https://en.wikipedia.org/wiki/ENIAC",
-   "known": 3
+   "known": 3,
+   "as": "the ENIAC computer"
   },
   {
    "id": "weight-44",
    "label": "Sperm whale",
-   "detail": "Adult male, average",
+   "detail": "An average adult male",
    "value": 45000,
    "source": "https://en.wikipedia.org/wiki/Sperm_whale",
-   "known": 2
+   "known": 2,
+   "as": "a sperm whale"
   },
   {
    "id": "weight-45",
@@ -385,7 +426,8 @@
    "detail": "Biggest known meteorite, in Namibia",
    "value": 60000,
    "source": "https://en.wikipedia.org/wiki/Hoba_meteorite",
-   "known": 3
+   "known": 3,
+   "as": "the Hoba meteorite"
   },
   {
    "id": "weight-46",
@@ -393,7 +435,8 @@
    "detail": "Empty, without fuel or cargo",
    "value": 78000,
    "source": "https://en.wikipedia.org/wiki/Space_Shuttle_orbiter",
-   "known": 2
+   "known": 2,
+   "as": "a Space Shuttle orbiter"
   },
   {
    "id": "weight-47",
@@ -410,7 +453,8 @@
    "value": 190000,
    "source": "https://en.wikipedia.org/wiki/Blue_whale",
    "known": 1,
-   "fact": "The blue whale is the largest animal known to have ever existed."
+   "fact": "The largest animal known to have ever existed",
+   "as": "a blue whale"
   },
   {
    "id": "weight-49",
@@ -418,7 +462,8 @@
    "detail": "Giant bronze bell in Moscow's Kremlin",
    "value": 201924,
    "source": "https://en.wikipedia.org/wiki/Tsar_Bell",
-   "known": 3
+   "known": 3,
+   "as": "the Tsar Bell"
   },
   {
    "id": "weight-50",
@@ -427,7 +472,8 @@
    "value": 450000,
    "source": "https://en.wikipedia.org/wiki/International_Space_Station",
    "known": 1,
-   "fact": "The space station circles Earth roughly every 93 minutes, about 15.5 times a day."
+   "fact": "It circles Earth about every 93 minutes, 15.5 times a day",
+   "as": "the International Space Station"
   },
   {
    "id": "weight-51",
@@ -436,7 +482,8 @@
    "value": 575000,
    "source": "https://en.wikipedia.org/wiki/Airbus_A380",
    "known": 1,
-   "fact": "The A380 is the only jet airliner with two full-length decks."
+   "fact": "The only jet airliner with two full-length decks",
+   "as": "an Airbus superjumbo"
   },
   {
    "id": "weight-52",
@@ -452,7 +499,8 @@
    "detail": "Giant sequoia in California",
    "value": 1910000,
    "source": "https://en.wikipedia.org/wiki/General_Sherman_(tree)",
-   "known": 3
+   "known": 3,
+   "as": "the General Sherman tree"
   },
   {
    "id": "weight-54",
@@ -460,7 +508,8 @@
    "detail": "Moon rocket, fully fuelled",
    "value": 2900000,
    "source": "https://en.wikipedia.org/wiki/Saturn_V",
-   "known": 2
+   "known": 2,
+   "as": "a Saturn V rocket"
   },
   {
    "id": "weight-55",
@@ -469,7 +518,8 @@
    "value": 10100000,
    "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
    "known": 1,
-   "fact": "Leading French artists first criticised the Eiffel Tower, yet it became a global icon."
+   "fact": "French artists first criticised it, but it became a global icon",
+   "as": "the Eiffel Tower"
   },
   {
    "id": "weight-56",
@@ -477,7 +527,8 @@
    "detail": "Tilting bell tower in Italy",
    "value": 14500000,
    "source": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
-   "known": 2
+   "known": 2,
+   "as": "the Leaning Tower of Pisa"
   },
   {
    "id": "weight-57",
@@ -485,7 +536,8 @@
    "detail": "Steel arch bridge, steelwork only",
    "value": 52800000,
    "source": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge",
-   "known": 2
+   "known": 2,
+   "as": "the Sydney Harbour Bridge"
   },
   {
    "id": "weight-58",
@@ -494,7 +546,8 @@
    "value": 331000000,
    "source": "https://en.wikipedia.org/wiki/Empire_State_Building",
    "known": 1,
-   "fact": "The Empire State Building is named after New York's nickname, the Empire State."
+   "fact": "Named after New York's nickname, the Empire State",
+   "as": "the Empire State Building"
   },
   {
    "id": "weight-59",
@@ -510,7 +563,8 @@
    "detail": "Vast government building in Bucharest",
    "value": 4098500000,
    "source": "https://en.wikipedia.org/wiki/Palace_of_the_Parliament",
-   "known": 3
+   "known": 3,
+   "as": "the Palace of the Parliament"
   },
   {
    "id": "weight-61",
@@ -519,7 +573,8 @@
    "value": 6000000000,
    "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
    "known": 1,
-   "fact": "The Great Pyramid shrank from 146.6 m to 138.5 m when its smooth casing stones were removed."
+   "fact": "It shrank from 146.6 m to 138.5 m once the casing stones went",
+   "as": "the Great Pyramid of Giza"
   }
  ]
 }

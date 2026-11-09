@@ -17,8 +17,9 @@
    "value": 1391400,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 1,
-   "fact": "It holds about 99.8% of all the mass in the Solar System.",
-   "factSource": "https://en.wikipedia.org/wiki/Sun"
+   "fact": "It holds about 99.8% of the Solar System's mass",
+   "factSource": "https://en.wikipedia.org/wiki/Sun",
+   "as": "the Sun"
   },
   {
    "id": "space-2",
@@ -27,7 +28,7 @@
    "value": 139772,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 1,
-   "fact": "It has more than twice the mass of all the other planets put together.",
+   "fact": "It has more than twice the mass of all other planets combined",
    "factSource": "https://en.wikipedia.org/wiki/Jupiter"
   },
   {
@@ -37,7 +38,7 @@
    "value": 116464,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 1,
-   "fact": "It is the only planet less dense than water.",
+   "fact": "The only planet less dense than water",
    "factSource": "https://en.wikipedia.org/wiki/Saturn"
   },
   {
@@ -55,7 +56,7 @@
    "value": 49244,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 1,
-   "fact": "Its winds are the fastest in the Solar System, over 2,000 km/h.",
+   "fact": "Its winds are the fastest in the Solar System, over 2,000 km/h",
    "factSource": "https://en.wikipedia.org/wiki/Neptune"
   },
   {
@@ -65,7 +66,7 @@
    "value": 12742,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 1,
-   "fact": "About 71% of its surface is covered in water.",
+   "fact": "About 71% of its surface is water",
    "factSource": "https://en.wikipedia.org/wiki/Earth"
   },
   {
@@ -75,7 +76,7 @@
    "value": 12103.6,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 1,
-   "fact": "A day on Venus lasts longer than its year.",
+   "fact": "A day on Venus is longer than its year",
    "factSource": "https://en.wikipedia.org/wiki/Venus"
   },
   {
@@ -85,7 +86,7 @@
    "value": 6779,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 1,
-   "fact": "Olympus Mons on Mars is the tallest volcano in the Solar System.",
+   "fact": "Olympus Mons is the tallest volcano in the Solar System",
    "factSource": "https://en.wikipedia.org/wiki/Mars"
   },
   {
@@ -95,7 +96,7 @@
    "value": 4878.8,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 1,
-   "fact": "It is the smallest planet in the Solar System.",
+   "fact": "The smallest planet in the Solar System",
    "factSource": "https://en.wikipedia.org/wiki/Mercury_(planet)"
   },
   {
@@ -105,17 +106,17 @@
    "value": 5264.5,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 2,
-   "fact": "Ganymede may hold more water inside than all of Earth's oceans put together.",
+   "fact": "It may hold more water than all of Earth's oceans",
    "factSource": "https://en.wikipedia.org/wiki/Ganymede_(moon)"
   },
   {
    "id": "space-11",
    "label": "Titan",
-   "detail": "Saturn's largest moon, with a thick orange haze",
+   "detail": "Saturn's largest moon, with thick orange haze",
    "value": 5149.5,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 2,
-   "fact": "It is the only moon with a dense atmosphere, and it has methane lakes.",
+   "fact": "The only moon with a dense atmosphere, and it has methane lakes",
    "factSource": "https://en.wikipedia.org/wiki/Titan_(moon)"
   },
   {
@@ -125,17 +126,17 @@
    "value": 4820.6,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 2,
-   "fact": "It is one of the most heavily cratered surfaces in the Solar System.",
+   "fact": "One of the most heavily cratered surfaces in the Solar System",
    "factSource": "https://en.wikipedia.org/wiki/Callisto_(moon)"
   },
   {
    "id": "space-13",
    "label": "Io",
-   "detail": "A moon of Jupiter covered in sulphur and volcanoes",
+   "detail": "A Jupiter moon of sulphur and volcanoes",
    "value": 3648.4,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 2,
-   "fact": "It is the most volcanically active body in the Solar System.",
+   "fact": "The most volcanically active body in the Solar System",
    "factSource": "https://en.wikipedia.org/wiki/Io_(moon)"
   },
   {
@@ -145,8 +146,9 @@
    "value": 3474.8,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 1,
-   "fact": "Its width is roughly a quarter of Earth's.",
-   "factSource": "https://en.wikipedia.org/wiki/Moon"
+   "fact": "Its width is roughly a quarter of Earth's",
+   "factSource": "https://en.wikipedia.org/wiki/Moon",
+   "as": "the Moon"
   },
   {
    "id": "space-15",
@@ -155,7 +157,7 @@
    "value": 3121.6,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 2,
-   "fact": "A deep ocean of salt water lies beneath its icy shell.",
+   "fact": "A deep salt water ocean lies under its icy shell",
    "factSource": "https://en.wikipedia.org/wiki/Europa_(moon)"
   },
   {
@@ -165,7 +167,7 @@
    "value": 2706.8,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 2,
-   "fact": "Triton is the only large moon in the Solar System that orbits against its planet's spin.",
+   "fact": "The only large moon that orbits against its planet's spin",
    "factSource": "https://en.wikipedia.org/wiki/Triton_(moon)"
   },
   {
@@ -175,7 +177,7 @@
    "value": 2376.6,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 1,
-   "fact": "Pluto was reclassified as a dwarf planet in 2006.",
+   "fact": "Reclassified as a dwarf planet in 2006",
    "factSource": "https://en.wikipedia.org/wiki/Pluto"
   },
   {
@@ -185,7 +187,7 @@
    "value": 2326,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 2,
-   "fact": "NASA first called Eris the tenth planet, because it seemed larger than Pluto.",
+   "fact": "First called the tenth planet because it seemed bigger than Pluto",
    "factSource": "https://en.wikipedia.org/wiki/Eris_(dwarf_planet)"
   },
   {
@@ -195,7 +197,7 @@
    "value": 1576.8,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 3,
-   "fact": "It is named after the fairy queen in A Midsummer Night's Dream.",
+   "fact": "Named after the fairy queen in A Midsummer Night's Dream",
    "factSource": "https://en.wikipedia.org/wiki/Titania_(moon)"
   },
   {
@@ -205,7 +207,7 @@
    "value": 1528.1,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 3,
-   "fact": "It is Saturn's second-largest moon.",
+   "fact": "Saturn's second largest moon",
    "factSource": "https://en.wikipedia.org/wiki/Rhea_(moon)"
   },
   {
@@ -215,7 +217,7 @@
    "value": 1522.8,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 3,
-   "fact": "It is named after the fairy king in A Midsummer Night's Dream.",
+   "fact": "Named after the fairy king in A Midsummer Night's Dream",
    "factSource": "https://en.wikipedia.org/wiki/Oberon_(moon)"
   },
   {
@@ -225,7 +227,7 @@
    "value": 1468.8,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 3,
-   "fact": "One side is dark and the other bright, like a two-tone ball.",
+   "fact": "One side is dark and the other bright, like a two tone ball",
    "factSource": "https://en.wikipedia.org/wiki/Iapetus_(moon)"
   },
   {
@@ -235,7 +237,7 @@
    "value": 1430,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 3,
-   "fact": "It is named after the creator god of the Rapa Nui of Easter Island.",
+   "fact": "Named after the creator god of the Rapa Nui of Easter Island",
    "factSource": "https://en.wikipedia.org/wiki/Makemake"
   },
   {
@@ -245,7 +247,7 @@
    "value": 1230,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 3,
-   "fact": "It is named after a Chinese water god.",
+   "fact": "Named after a Chinese water god",
    "factSource": "https://en.wikipedia.org/wiki/Gonggong_(dwarf_planet)"
   },
   {
@@ -255,7 +257,7 @@
    "value": 1212,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 2,
-   "fact": "Pluto and Charon orbit a point in space between the two of them.",
+   "fact": "Pluto and Charon orbit a point between the two of them",
    "factSource": "https://en.wikipedia.org/wiki/Charon_(moon)"
   },
   {
@@ -265,7 +267,7 @@
    "value": 1122.8,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 3,
-   "fact": "Gian Domenico Cassini discovered it in 1684.",
+   "fact": "Gian Domenico Cassini found it in 1684",
    "factSource": "https://en.wikipedia.org/wiki/Dione_(moon)"
   },
   {
@@ -275,7 +277,7 @@
    "value": 1097.6,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 3,
-   "fact": "A ring found round it in 2023 sits farther out than rings should survive.",
+   "fact": "Its ring, found in 2023, sits farther out than rings should survive",
    "factSource": "https://en.wikipedia.org/wiki/50000_Quaoar"
   },
   {
@@ -285,7 +287,7 @@
    "value": 1062,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 3,
-   "fact": "Its giant canyon, Ithaca Chasma, runs most of the way round it.",
+   "fact": "Its giant canyon, Ithaca Chasma, runs most of the way round",
    "factSource": "https://en.wikipedia.org/wiki/Tethys_(moon)"
   },
   {
@@ -295,17 +297,17 @@
    "value": 939.4,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 2,
-   "fact": "The Dawn spacecraft found bright salt deposits in its Occator Crater.",
+   "fact": "Dawn found bright salt deposits in its Occator Crater",
    "factSource": "https://en.wikipedia.org/wiki/Ceres_(dwarf_planet)"
   },
   {
    "id": "space-30",
    "label": "Vesta",
-   "detail": "A bright asteroid, visited by the Dawn spacecraft",
+   "detail": "A bright asteroid the Dawn spacecraft visited",
    "value": 525.4,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 2,
-   "fact": "It is the brightest asteroid and can sometimes be seen with the naked eye.",
+   "fact": "The brightest asteroid, sometimes seen with the naked eye",
    "factSource": "https://en.wikipedia.org/wiki/4_Vesta"
   },
   {
@@ -315,7 +317,7 @@
    "value": 512,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 3,
-   "fact": "It was the second asteroid ever found, in 1802.",
+   "fact": "The second asteroid ever found, in 1802",
    "factSource": "https://en.wikipedia.org/wiki/2_Pallas"
   },
   {
@@ -325,7 +327,7 @@
    "value": 504.2,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 2,
-   "fact": "It shoots jets of water ice from near its south pole.",
+   "fact": "It shoots jets of water ice from near its south pole",
    "factSource": "https://en.wikipedia.org/wiki/Enceladus"
   },
   {
@@ -335,7 +337,7 @@
    "value": 471.6,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 3,
-   "fact": "Its Verona Rupes may be the tallest cliff in the Solar System.",
+   "fact": "Its Verona Rupes may be the tallest cliff in the Solar System",
    "factSource": "https://en.wikipedia.org/wiki/Miranda_(moon)"
   },
   {
@@ -345,7 +347,7 @@
    "value": 432,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 3,
-   "fact": "It is the fourth-largest asteroid and nearly round.",
+   "fact": "The fourth largest asteroid, and nearly round",
    "factSource": "https://en.wikipedia.org/wiki/10_Hygiea"
   },
   {
@@ -355,7 +357,7 @@
    "value": 420,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 3,
-   "fact": "It was not discovered until Voyager 2 flew past Neptune in 1989.",
+   "fact": "It wasn't found until Voyager 2 flew past Neptune in 1989",
    "factSource": "https://en.wikipedia.org/wiki/Proteus_(moon)"
   },
   {
@@ -365,7 +367,7 @@
    "value": 396.4,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 2,
-   "fact": "Its huge Herschel crater makes it look like the Death Star.",
+   "fact": "Its huge Herschel crater makes it look like the Death Star",
    "factSource": "https://en.wikipedia.org/wiki/Mimas_(moon)"
   },
   {
@@ -375,7 +377,7 @@
    "value": 270,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 3,
-   "fact": "It tumbles chaotically as it orbits Saturn and looks like a sponge.",
+   "fact": "It tumbles chaotically around Saturn and looks like a sponge",
    "factSource": "https://en.wikipedia.org/wiki/Hyperion_(moon)"
   },
   {
@@ -385,7 +387,7 @@
    "value": 213,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 3,
-   "fact": "Phoebe was the first moon ever found using photographs.",
+   "fact": "The first moon ever found using photographs",
    "factSource": "https://en.wikipedia.org/wiki/Phoebe_(moon)"
   },
   {
@@ -395,7 +397,7 @@
    "value": 167,
    "source": "https://en.wikipedia.org/wiki/Amalthea_(moon)",
    "known": 3,
-   "fact": "It is less dense than water, so it must be icy, porous or both."
+   "fact": "It's less dense than water, so it must be icy, porous or both"
   },
   {
    "id": "space-40",
@@ -404,7 +406,7 @@
    "value": 22.2,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size#Phobos",
    "known": 2,
-   "fact": "It orbits Mars in under eight hours, faster than Mars spins.",
+   "fact": "It orbits Mars in under eight hours, faster than Mars spins",
    "factSource": "https://en.wikipedia.org/wiki/Phobos_(moon)"
   },
   {
@@ -414,7 +416,7 @@
    "value": 12.5,
    "source": "https://en.wikipedia.org/wiki/Deimos_(moon)",
    "known": 3,
-   "fact": "Deimos was found by an astronomer who was deliberately searching for moons of Mars."
+   "fact": "Found by an astronomer deliberately searching for Mars's moons"
   },
   {
    "id": "space-42",
@@ -423,7 +425,7 @@
    "value": 16.8,
    "source": "https://en.wikipedia.org/wiki/433_Eros",
    "known": 3,
-   "fact": "In 2001 NEAR Shoemaker made the first landing on an asteroid."
+   "fact": "NEAR Shoemaker made the first asteroid landing here in 2001"
   },
   {
    "id": "space-43",
@@ -432,16 +434,16 @@
    "value": 19.9,
    "source": "https://en.wikipedia.org/wiki/486958_Arrokoth",
    "known": 3,
-   "fact": "Its bigger lobe has nearly twice the volume of the smaller one."
+   "fact": "Its bigger lobe has nearly twice the volume of the smaller"
   },
   {
    "id": "space-44",
    "label": "Halley's Comet",
-   "detail": "Famous comet that returns every few decades; nucleus",
+   "detail": "The nucleus of the famous returning comet",
    "value": 11,
    "source": "https://en.wikipedia.org/wiki/Halley%27s_Comet",
    "known": 1,
-   "fact": "Its nucleus is a loose rubble pile, less dense than water."
+   "fact": "Its nucleus is a loose rubble pile, less dense than water"
   },
   {
    "id": "space-45",
@@ -450,7 +452,7 @@
    "value": 0.896,
    "source": "https://en.wikipedia.org/wiki/162173_Ryugu",
    "known": 3,
-   "fact": "About half of its volume is empty space."
+   "fact": "About half of it is empty space"
   },
   {
    "id": "space-46",
@@ -459,7 +461,7 @@
    "value": 0.49,
    "source": "https://en.wikipedia.org/wiki/101955_Bennu",
    "known": 3,
-   "fact": "OSIRIS-REx brought home 121.6 g of it, over twice the target."
+   "fact": "OSIRIS REx brought home 121.6 g, over twice the target"
   },
   {
    "id": "space-47",
@@ -468,7 +470,7 @@
    "value": 0.151,
    "source": "https://en.wikipedia.org/wiki/Dimorphos",
    "known": 3,
-   "fact": "NASA's DART impact cut its orbit round Didymos by about 33 minutes."
+   "fact": "DART cut its orbit round Didymos by about 33 minutes"
   },
   {
    "id": "space-48",
@@ -477,7 +479,7 @@
    "value": 2385416,
    "source": "https://en.wikipedia.org/wiki/Sirius",
    "known": 1,
-   "fact": "A faint white dwarf companion, Sirius B, circles it."
+   "fact": "A faint white dwarf companion, Sirius B, circles it"
   },
   {
    "id": "space-49",
@@ -486,7 +488,7 @@
    "value": 11268,
    "source": "https://en.wikipedia.org/wiki/Sirius",
    "known": 3,
-   "fact": "It is about as wide as Earth but as heavy as the Sun."
+   "fact": "About as wide as Earth but as heavy as the Sun"
   },
   {
    "id": "space-50",
@@ -495,7 +497,7 @@
    "value": 225407,
    "source": "https://en.wikipedia.org/wiki/Proxima_Centauri",
    "known": 1,
-   "fact": "This small red dwarf is only a little wider than Jupiter."
+   "fact": "A small red dwarf only a little wider than Jupiter"
   },
   {
    "id": "space-51",
@@ -504,7 +506,7 @@
    "value": 62752140,
    "source": "https://en.wikipedia.org/wiki/List_of_largest_stars",
    "known": 2,
-   "fact": "It is the bright red-orange star that marks the eye of Taurus.",
+   "fact": "The bright red orange star that marks the eye of Taurus",
    "factSource": "https://en.wikipedia.org/wiki/Aldebaran"
   },
   {
@@ -514,7 +516,7 @@
    "value": 35341560,
    "source": "https://en.wikipedia.org/wiki/List_of_largest_stars",
    "known": 3,
-   "fact": "Its name comes from Greek words meaning guardian of the bear.",
+   "fact": "Its name comes from Greek words meaning guardian of the bear",
    "factSource": "https://en.wikipedia.org/wiki/Arcturus"
   },
   {
@@ -524,7 +526,7 @@
    "value": 64380078,
    "source": "https://en.wikipedia.org/wiki/List_of_largest_stars",
    "known": 1,
-   "fact": "It looks fixed in the sky because it lies nearly above the north pole.",
+   "fact": "It looks fixed because it lies nearly above the north pole",
    "factSource": "https://en.wikipedia.org/wiki/Polaris"
   },
   {
@@ -534,17 +536,18 @@
    "value": 12606084,
    "source": "https://en.wikipedia.org/wiki/List_of_largest_stars",
    "known": 3,
-   "fact": "It is one of the twins of Gemini and has a planet.",
+   "fact": "One of the twins of Gemini, and it has a planet",
    "factSource": "https://en.wikipedia.org/wiki/Pollux_(star)"
   },
   {
    "id": "space-55",
    "label": "International Space Station",
-   "detail": "Crewed lab in orbit, measured across its solar wings",
+   "detail": "Orbiting lab, measured across its solar wings",
    "value": 0.073,
    "source": "https://en.wikipedia.org/wiki/International_Space_Station",
    "known": 1,
-   "fact": "Its pressurised space is similar to the cabin of a Boeing 747."
+   "fact": "Its pressurised space is similar to a Boeing 747 cabin",
+   "as": "the International Space Station"
   },
   {
    "id": "space-56",
@@ -553,7 +556,8 @@
    "value": 0.0042,
    "source": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
    "known": 1,
-   "fact": "Astronauts serviced it in orbit on five Space Shuttle missions."
+   "fact": "Astronauts serviced it in orbit on five Shuttle missions",
+   "as": "the Hubble Space Telescope"
   },
   {
    "id": "space-57",
@@ -562,16 +566,16 @@
    "value": 0.00058,
    "source": "https://en.wikipedia.org/wiki/Sputnik_1",
    "known": 1,
-   "fact": "Most people who looked for it actually saw its rocket stage."
+   "fact": "Most people who looked for it saw its rocket stage"
   },
   {
    "id": "space-58",
    "label": "Vega",
-   "detail": "Bright summer star, measured across its bulging equator",
+   "detail": "Summer star, measured across its equator",
    "value": 3792956,
    "source": "https://en.wikipedia.org/wiki/Vega",
    "known": 2,
-   "fact": "It was the first star other than the Sun to be photographed, in 1850."
+   "fact": "The first star other than the Sun photographed, in 1850"
   },
   {
    "id": "space-59",
@@ -580,7 +584,7 @@
    "value": 1701682,
    "source": "https://en.wikipedia.org/wiki/Alpha_Centauri",
    "known": 2,
-   "fact": "To the naked eye, the system looks like one star, the third-brightest in the sky."
+   "fact": "To the naked eye it's one star, the third brightest in the sky"
   },
   {
    "id": "space-60",
@@ -589,7 +593,8 @@
    "value": 0.0065,
    "source": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
    "known": 2,
-   "fact": "Its mirror is 18 gold-coated hexagons that unfolded after launch."
+   "fact": "Its mirror is 18 gold coated hexagons that unfolded after launch",
+   "as": "the James Webb Space Telescope"
   }
  ]
 }

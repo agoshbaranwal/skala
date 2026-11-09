@@ -93,7 +93,8 @@
       default: {
         if (v === 1 && f.one) return (f.prefix || "") + "1" + f.one;
         const from = f.compactFrom === undefined ? 1000 : f.compactFrom === null ? Infinity : f.compactFrom;
-        const body = compact(v, sig, from);
+        let body = compact(v, sig, from);
+        if (f.prefix === "$" && /^-?\d+\.\d$/.test(body)) body += "0"; // money: $11.30, never $11.3
         const neg = body.startsWith("-");
         return (neg ? "-" : "") + (f.prefix || "") + (neg ? body.slice(1) : body) + (f.suffix || "");
       }
@@ -486,7 +487,7 @@
     ready: function () {
       if (!on) return;
       try { if (P.SplashScreen) P.SplashScreen.hide(); } catch (e) { /* no splash */ }
-      N.bar(false);
+      N.bar(true);
     },
     // "LIGHT" means dark text, for a light page.
     bar: function (dark) { if (!on || !P.StatusBar) return; try { const r = P.StatusBar.setStyle({ style: dark ? "DARK" : "LIGHT" }); if (r && r.catch) r.catch(() => {}); } catch (e) { /* no bar */ } }
@@ -508,13 +509,13 @@
     distance: '<path class="dd" d="M16 46C21 28 44 44 46 25"/><circle class="m" cx="14" cy="50" r="8"/><circle class="d" cx="14" cy="50" r="3"/><path class="a" d="M46 4c-7.700 0-13 5.700-13 12.500C33 25.500 46 36 46 36s13-10.500 13-19.500C59 9.700 53.700 4 46 4z"/><circle class="m" cx="46" cy="16.500" r="5"/>',
     elevation: '<path class="m" d="M3 53L24 17l10 16 7-10 20 30z"/><path class="d" d="M24 17l10 16-6 4-5-5-5 5-5-3zM41 23l6.500 9.800-4 2.200-3-3-3.500 3-2-3.500z" /><path class="is" d="M24 17V5"/><path class="a" d="M24 4l12 4.500L24 13z"/><path class="ms" d="M2 60c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3"/>',
     height: '<rect class="m" x="20" y="12" width="24" height="48" rx="2.500"/><path class="m" d="M29 12V4h6v8z"/><path class="a" d="M23 20h7v5h-7zM34 20h7v5h-7zM23 29h7v5h-7zM34 29h7v5h-7zM23 38h7v5h-7zM34 38h7v5h-7z"/><rect class="i" x="28" y="49" width="8" height="11"/><path class="d" d="M6 26c0-3 2.400-5 5-5 .8-3 3.800-5 6-4.800V33H10c-2.200 0-4-1.800-4-4zM58 42a4.400 4.400 0 0 0-4.200-4.500c-.8-3-3.400-4.600-6-4.500v13.500h6c2.400 0 4.200-2 4.200-4.500z"/>',
-    weight: '<path class="ms2" d="M21 26C16 8 48 8 43 26"/><circle class="m" cx="32" cy="41" r="20"/><circle class="d" cx="32" cy="41" r="10"/><path class="a" d="M28 45c0-3 4-5 4-9 2 2 4 5 4 9a4 4 0 0 1-8 0z" opacity="0"/><rect class="a" x="27" y="35" width="10" height="12" rx="3"/>',
+    weight: '<rect class="m" x="20" y="28" width="24" height="8" rx="2"/><rect class="m" x="11" y="14" width="11" height="36" rx="3.500"/><rect class="m" x="42" y="14" width="11" height="36" rx="3.500"/><rect class="a" x="3" y="21" width="9" height="22" rx="3"/><rect class="a" x="52" y="21" width="9" height="22" rx="3"/>',
     animalweight: '<path class="m" d="M16 22h22c9 0 17 6 18 15v2c0 2-2 3-3 3v13c0 1-1 2-2 2h-5c-1 0-2-1-2-2v-7H26v7c0 1-1 2-2 2h-5c-1 0-2-1-2-2V45c-4-2-6-5-6-8v2c0 6-1 9-3 11-1 2-5 1-4-2 1-3 1-6 1-10v-5C5 26 10 22 16 22z"/><path class="d" d="M20 22c6 0 11 4 11 10s-4 11-11 11-8-5-8-11 3-10 8-10z"/><circle class="i" cx="10.500" cy="30" r="2"/><path class="a" d="M6 44c-1 3-3 2.500-3.600 1.500 1-2 1.300-3 1.300-6z" opacity="0"/>',
     horsepower: '<path class="m" d="M32 5C18 5 8 16 8 31c0 11 4 20 8 28h12c-4-9-8-17-8-27 0-8 5-14 12-14s12 6 12 14c0 10-4 18-8 27h12c4-8 8-17 8-28C56 16 46 5 32 5z"/><circle class="a" cx="15" cy="30" r="2.600"/><circle class="a" cx="17" cy="42" r="2.600"/><circle class="a" cx="20" cy="17" r="2.600"/><circle class="a" cx="49" cy="30" r="2.600"/><circle class="a" cx="47" cy="42" r="2.600"/><circle class="a" cx="44" cy="17" r="2.600"/><circle class="a" cx="32" cy="11" r="2.600"/>',
     lifespan: '<path class="d" d="M16 50c-1 3-1 6 1 7h6c1-1 1-4 0-7zM44 50c1 3 1 6-1 7h-6c-1-1-1-4 0-7z"/><path class="m" d="M8 49c0-16 10-26 24-26s24 10 24 26c0 2-2 3-4 3H12c-2 0-4-1-4-3z"/><path class="a" d="M24 27l8-3 8 3 2 8-6 5h-8l-6-5zM13 41l5-4 5 4-2 8h-7zM41 41l5-4 5 4 1 8h-9z"/><path class="m" d="M52 47c6 1 11-3 11-9 0-5-4-8-8-7-3 1-6 5-5 8z" /><circle class="i" cx="57" cy="37" r="1.900"/>',
     melting: '<rect class="a" x="28" y="44" width="8" height="18" rx="3"/><path class="m" d="M18 6h28c4 0 7 3 7 7v28c0 2-2 4-4 4s-4-2-4-4v-2c0-2-1-3-3-3s-3 1-3 3v8c0 2-2 4-4 4s-4-2-4-4v-5c0-2-1-3-3-3s-3 1-3 3v2c0 2-2 4-4 4s-4-2-4-4V13c0-4 3-7 7-7z"/><path class="d" d="M20 13h7v21c-3 1-7 2-7-1z"/>',
     pregnancy: '<path class="m" d="M30 11C17 11 7 21 7 34h23z"/><path class="a" d="M32 34h25c0 12-11 19-25 19S7 46 7 34z"/><path class="ms" d="M32 34l7-20c1-3 4-3 8-3"/><circle class="m" cx="19" cy="56" r="6"/><circle class="m" cx="46" cy="56" r="6"/><circle class="d" cx="19" cy="56" r="2"/><circle class="d" cx="46" cy="56" r="2"/>',
-    rivers: '<path class="m" d="M38 2c-9 9 6 13 6 21S22 33 22 44c0 7 4 12 9 18h20c-7-6-12-11-12-18 0-8 22-11 22-21S49 11 55 2z"/><path class="a" d="M36 44c0 0 3 7 12 7s12-7 12-7z" transform="translate(-14 -3)"/><path class="is" d="M34 41V27"/><path class="i" d="M34 27l9 11h-9z"/><path class="ds" d="M47 11c1 4 5 6 5 11"/>',
+    rivers: '<path class="m" d="M25 1C25 15 8 19 8 32C8 46 27 48 27 63H49C49 44 31 42 31 32C31 22 43 17 43 1Z"/><path class="ds" d="M34 8C33 17 21 22 20 32M23 42C28 46 36 50 38 57"/><path class="a" d="M44 30l9-3v8l-9-3z"/><path class="ds2" d="M44 26v13"/>',
     space: '<circle class="m" cx="30" cy="34" r="18"/><path class="d" d="M13 39c3-1 11-1 17 1s13 2 17-2c-2 8-9 14-17 14s-15-5-17-13z"/><path class="as2" d="M50 22c7-3 11-3 12-1 1 4-11 14-27 21S6 53 3 50c-1-2 2-6 8-11"/><path class="a" d="M52 3l1.700 5.300L59 10l-5.300 1.700L52 17l-1.700-5.300L45 10l5.300-1.700z"/>',
     speed: '<path class="a" d="M12 42c-6 2-9 8-9 16 8 0 14-3 16-9z"/><path class="m" d="M56 5c2-2 3 0 3 3 0 14-8 26-19 32l-2 9-9 7-1-11c-3-.5-6-3.500-7-7l-11-1 7-9 9-2C29 15 42 7 56 5z"/><circle class="a" cx="42" cy="22" r="6.500"/><circle class="m" cx="42" cy="22" r="3"/>',
     temperature: '<path class="m" d="M21 11a11 11 0 1 1 22 0v25.600a17 17 0 1 1-22 0z"/><circle class="a" cx="32" cy="49" r="11"/><rect class="a" x="28" y="17" width="8" height="30" rx="4"/><path class="ds" d="M52 12h7M52 22h5M52 32h7"/>',
@@ -553,7 +554,55 @@
     span.innerHTML = '<svg viewBox="0 0 64 64" width="' + (size || 64) + '" height="' + (size || 64) + '">' + (A[id] || A.mix) + "</svg>";
     return span;
   }
-  root.TriviwArt = { art: art, has: (id) => !!A[id] };
+  /* Each category's own colours (his note, 9 Nov 2026: "the categories should also have some personality and should
+   * not mix with each other"): the window behind the drawing, the drawing's main ink, its accent, and a pattern.
+   * [window, main, accent, pattern, shade?, ink?]. Chosen against the subject: gold and green for money, deep navy
+   * for the sea, a sky for what's tall. Used everywhere a category appears. */
+  const SK = {
+    boxoffice: ["#1F2A44", "#FFF8EC", "#E53935", "rays"],
+    networth: ["#0E9F6E", "#FFF4D6", "#F5B301", "dots"],
+    price: ["#EC2E8C", "#FFFFFF", "#FFD23F", "stripes"],
+    area: ["#E3C187", "#FFFDF2", "#D32F2F", "grid"],
+    depth: ["#0B3C73", "#FFD23F", "#7FD1FF", "waves"],
+    distance: ["#B5CC2E", "#FFFFFF", "#D32F2F", "dots"],
+    elevation: ["#5B7FDB", "#FFFFFF", "#FFD23F", "zig"],
+    height: ["#35B2EC", "#FFFFFF", "#FFD23F", "grid"],
+    weight: ["#455A64", "#ECEFF1", "#FFB300", "stripes"],
+    animalweight: ["#F2A65A", "#6B4A2F", "#FFD9A8", "dots"],
+    horsepower: ["#8E1B2F", "#FFD23F", "#FFFFFF", "checks"],
+    lifespan: ["#5DAE3B", "#F1FFE3", "#FFD23F", "bubbles"],
+    melting: ["#37B6C9", "#F06292", "#FFE0A8", "waves"],
+    pregnancy: ["#F0A1BC", "#FFFFFF", "#D81B60", "dots"],
+    rivers: ["#16735F", "#8FE0FF", "#FFD23F", "zig"],
+    space: ["#1A1147", "#FFB74D", "#7FD1FF", "stars"],
+    speed: ["#FF6D00", "#FFFFFF", "#FFE082", "stripes"],
+    temperature: ["#E53935", "#FFFFFF", "#FFD23F", "rays"],
+    books: ["#6D4C41", "#FFF8E1", "#FFB300", "stripes"],
+    birthdays: ["#26AFC0", "#FFFFFF", "#FFD23F", "dots"],
+    films: ["#F5B700", "#17122B", "#FFFFFF", "checks"],
+    songs: ["#D81B60", "#FFFFFF", "#FFD23F", "bubbles"],
+    inventions: ["#283593", "#FFF59D", "#FF8F00", "rays"],
+    landmarks: ["#C9552B", "#FFF3E0", "#FFD23F", "zig"],
+    videogames: ["#7B1FA2", "#FFFFFF", "#F44336", "grid"],
+    albumsales: ["#FFAB91", "#17122B", "#FFD23F", "dots"],
+    gamesales: ["#1E88E5", "#FFFFFF", "#FFD23F", "checks"],
+    followers: ["#B5179E", "#FFFFFF", "#FFC2DD", "bubbles"],
+    streams: ["#00A84A", "#FFFFFF", "#1A1147", "stripes"],
+    population: ["#00897B", "#FFFFFF", "#FFD23F", "dots"],
+    stadiums: ["#2E7D32", "#FFFFFF", "#FFD23F", "stripes"],
+    founded: ["#FFA000", "#FFFFFF", "#C62828", "grid"],
+    caffeine: ["#4E342E", "#FFF8E1", "#A1887F", "bubbles"],
+    calories: ["#E2513A", "#FFF3D6", "#FFC46B", "dots"],
+    duration: ["#5E35B1", "#FFFFFF", "#FFCA28", "stripes"],
+    preptime: ["#AFB42B", "#FFFFFF", "#E53935", "checks"],
+    sugar: ["#CDA8F0", "#D7A86E", "#FF4081", "bubbles"],
+    water: ["#29B6F6", "#FFFFFF", "#0277BD", "waves"]
+  };
+  function skin(id) {
+    const k = SK[id] || ["#3B22B0", "#FFFFFF", "#FFD23F", "dots"];
+    return { p: k[3], css: "--cc:" + k[0] + ";--am:" + k[1] + ";--aa:" + k[2] + (k[4] ? ";--ad:" + k[4] : "") + (k[5] ? ";--ai:" + k[5] : "") };
+  }
+  root.TriviwArt = { art: art, has: (id) => !!A[id], skin: skin, skins: SK };
 })(typeof window !== "undefined" ? window : globalThis);
 
 /* Triviw — the screens. Needs engine.js loaded first (RankUpEngine; the engine kept
@@ -634,7 +683,7 @@
   const MIN_VALUE_PX = 13;
   // World Tour: how long it runs, and how many tiles at each stop.
   const TOUR_STOPS = 8, TOUR_TILES = 5;
-  const VERSION = "1.0.0";
+  const VERSION = "1.2.0";
   // Small drawings for the pages around the game.
   const PATH = {
     home: "M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z",
@@ -652,12 +701,12 @@
   const MEDAL_ICON = "M8 3h8l-2.5 5h-3zM12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z";
   const LEVEL_NAMES = { easy: "Easy", normal: "Medium", hard: "Hard" };
   const LEVEL_TEXT = {
-    easy: "Well-known things. Numbers far apart.",
-    normal: "Lesser-known things. Numbers get closer.",
-    hard: "Obscure things. Numbers right next to each other."
+    easy: "Well known",
+    normal: "Lesser known",
+    hard: "Obscure"
   };
   // Tile colours climb with the path: this is the fallback for --ru-ramp.
-  const RAMP = ["#C9BFFF", "#E6E1FF", "#FFFFFF", "#FFEBA6", "#FFD23F"];
+  const RAMP = ["#BFB2FF", "#DDD6FF", "#F7F5FF", "#FFF6DE", "#FFEBB3"];
   const DECO = {
     tree: [["path", { class: "trunk", d: "M23 42V26" }], ["circle", { class: "leaf", cx: 23, cy: 18, r: 13 }], ["circle", { class: "leaf2", cx: 13, cy: 26, r: 8 }]],
     pine: [["path", { class: "trunk", d: "M23 42V34" }], ["path", { class: "leaf", d: "M10 36l13-22 13 22z" }], ["path", { class: "leaf2", d: "M13 24l10-17 10 17z" }]],
@@ -693,12 +742,17 @@
   function icon(d, size, stroke, width) {
     return s("svg", { viewBox: "0 0 24 24", width: size, height: size, fill: "none", stroke: stroke || "#1B1530", "stroke-width": width || 2.4, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }, s("path", { d: d }));
   }
-  // The mark (his pick C, 8 Nov 2026): a T made of two tiles, white over yellow, on violet.
+  // The mark (his pick C, 8 Nov 2026): a T made of two tiles. It takes its colours from the world (src/rankup.css .ru-logo).
   function bars() {
-    return s("svg", { viewBox: "0 0 96 96", "aria-hidden": "true" },
-      s("rect", { width: 96, height: 96, rx: 22, fill: "#5A3FE0" }),
-      s("rect", { x: 16, y: 18, width: 64, height: 22, rx: 8, fill: "#FFFFFF" }),
-      s("rect", { x: 37, y: 45, width: 22, height: 34, rx: 8, fill: "#FFD23F" }));
+    return s("svg", { class: "ru-logo", viewBox: "0 0 96 96", "aria-hidden": "true" },
+      s("rect", { class: "bg", width: 96, height: 96, rx: 22 }),
+      s("rect", { class: "tp", x: 16, y: 18, width: 64, height: 22, rx: 8 }),
+      s("rect", { class: "st", x: 37, y: 45, width: 22, height: 34, rx: 8 }));
+  }
+  // A category's window: its own colours and pattern, its drawing. The same card everywhere it appears.
+  function win(id, size) {
+    const k = root.TriviwArt.has(id) ? id : "mix", sk = root.TriviwArt.skin(k);
+    return h("span", { class: "ru-win", "data-p": sk.p, style: sk.css }, art(k, size));
   }
   /* Shrinks a line of text just enough to fit its box, never below `min` px, so
    * a long number is never cut off, whatever a deck holds. */
@@ -769,6 +823,7 @@
     el.dataset.theme = this.st.get("theme", this.o.theme === "dark" ? "dark" : "light");
     el.dataset.motion = this.reduce ? "reduce" : "full";
     el.dataset.state = "loading";
+    this.skin(this.way());
     if (this.o.page) el.dataset.scroll = "page";
     const boot = el.querySelector(".ru-boot"); // the page's own loading mark stays until the first screen
     el.textContent = "";
@@ -874,7 +929,7 @@
       console.error("Triviw:", err);
       this.el.dataset.state = "error";
       this.screen.replaceChildren(h("div", { class: "ru-error" },
-        h("p", { text: "The cards didn't load." }),
+        h("p", { text: "The cards didn't load" }),
         h("button", { class: "ru-btn", type: "button", text: "Try again", onclick: () => this.load() })));
     }
   };
@@ -983,6 +1038,7 @@
     const keep = old && old.dataset.page === state ? (doc ? root.scrollY : old.scrollTop)
       : state === "home" && this.homeY && this.pageNow && !this.pageNow.tab && this.pageNow.state !== "home" ? this.homeY : 0; // back from a game: where you were
     this.leave();
+    this.skin(this.way());
     this.el.dataset.state = state;
     this.el.dataset.paged = "";
     if (tab) this.lastTab = tab;
@@ -1026,15 +1082,11 @@
   function label(text) { return h("h2", { class: "ru-label", text: text }); }
 
 
-  /* Home, from the start (his brief, 9 Nov 2026, round 4): "The whole app is for trivia via ranking. It
-   * has categories. You can play the ranking trivia as classic, rush or this or that ... it should be
-   * clear from home that it is this one game that is the main point ... simplified yet have more
-   * utility ... Easy to navigate. Easy to interpret."
-   *
-   * Top to bottom: where you left off, if anywhere; the game itself, said in four words, its three
-   * ways to play as three pictures, and one big Play; today's puzzle as one line, in plain words; then
-   * the categories, a shelf per subject, each card a name and a drawing with your medal once won. On
-   * a computer the streak and today's puzzle move to a column on the right. Friends has its own tab. */
+  /* Home. The whole app is one game played three ways, and the way you choose is the colour of
+   * everything (his brief, 9 Nov 2026). Top to bottom: the logo, difficulty, your streak; what the game
+   * is, and the rule of this mode as the biggest words on the page; the three modes; one big Play;
+   * anything left to finish; today's trivia in a line; then the categories. On a computer the streak and
+   * today's trivia move to a column on the right. */
   const WIDE = 1120;
   App.prototype.home = function () {
     const wide = (this.el.clientWidth || 400) >= WIDE;
@@ -1042,14 +1094,15 @@
     const main = [
       h("header", { class: "ru-top ru-hometop" },
         h("h1", { class: "ru-brand" }, h("span", { class: "ru-brand-mark" }, bars()), this.o.title),
+        this.levelControl(),
         h("div", { class: "ru-top-end" }, this.streakPill ? this.streakPill() : null)),
+      this.heroCard(),
       this.carryCard(),
       this.streakStrip ? this.streakStrip() : null,
-      this.heroCard(),
       !wide && this.o.daily ? this.todayCard() : null,
       this.installNudge()
     ];
-    // On a first visit a computer's right column leads with today's puzzle: there is no streak yet.
+    // On a first visit a computer's right column leads with today's trivia: there is no streak yet.
     const s0 = this.streak ? this.streak() : { n: 0 }, panel = this.streakPanel ? this.streakPanel() : null, today = this.o.daily && wide ? this.todayCard() : null;
     const started = s0.n > 0 || (s0.best || 0) > 0;
     this.page("home", "play", [
@@ -1069,12 +1122,6 @@
     if (!hero || !root.IntersectionObserver) return;
     this.heroWatch = new IntersectionObserver((list) => { const bar = this.el.querySelector(".ru-waybar"); if (bar) bar.dataset.show = String(!list[list.length - 1].isIntersecting); });
     this.heroWatch.observe(hero);
-  };
-
-  // Which of the seven region colours a category wears, on its card and its board.
-  App.prototype.regionOf = function (deck) {
-    const gs = this.groups(), g = gs.find((x) => x.decks.indexOf(deck) >= 0) || gs.find((x) => x.name === deck.group);
-    return String(g ? g.i % 7 + 1 : 2);
   };
 
   // The categories live on the home now; anything that asks for them gets the home, at them.
@@ -1118,28 +1165,55 @@
 
   // "tot" is the old inside name of Higher (his "this or that"); its saved bests keep the name.
   const WAYS = {
-    classic: { name: "Classic", art: "classic", rule: "Three mistakes and you're out.", best: " in a row" },
-    rush: { name: "Rush", art: "rush", rule: "60 seconds. As many as you can.", best: " right" },
-    tot: { name: "Higher", art: "higher", rule: "Pick the higher one. One miss ends it.", best: " in a row" }
+    classic: { name: "Classic", art: "classic", top: "Put things in order", line: "Three mistakes and you're out", best: " in a row" },
+    rush: { name: "Rush", art: "rush", top: "Put things in order", line: "How many in 60 seconds?", best: " right" },
+    tot: { name: "Higher", art: "higher", top: "Two things at a time", line: "Pick the higher one till you miss", best: " in a row" }
   };
   App.prototype.way = function () { const w = this.st.get("way", "classic"); return WAYS[w] ? w : "classic"; };
-  App.prototype.setWay = function (w) {
+  /* The whole app wears the world of the mode: the page, its cards, the game's board, the phone's top bar. */
+  App.prototype.skin = function (w) {
+    const el = this.el;
+    el.dataset.mode = w;
+    this.ramp = null;
+    if (!this.o.page) return; // set inside someone else's page, the game colours only itself
+    const c = getComputedStyle(el).getPropertyValue("--ru-page").trim();
+    if (!c) return;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", c);
+    document.documentElement.style.background = c; // what shows past the page's edge, and under a bounce
+    if (document.body) document.body.style.background = c;
+  };
+  // Choosing a mode: the new colour spreads across the screen from the tile you tapped.
+  App.prototype.setWay = function (w, from) {
     if (!WAYS[w] || w === this.way()) return;
     this.st.set("way", w);
     const go = () => {
+      this.skin(w);
       this.redrawPlay();
       const b = this.el.querySelector('.ru-way[data-way="' + w + '"]');
       if (b && !this.pointer) b.focus({ preventScroll: true });
     };
-    // Where the browser can, the white card glides to the new way and the rest crossfades.
-    if (document.startViewTransition && !this.reduce) document.startViewTransition(go); else go();
-    this.say(WAYS[w].name + ". " + WAYS[w].rule);
+    buzz(7);
+    this.tone(w === "rush" ? 660 : w === "tot" ? 520 : 392, 150, 0.05, "sine", w === "rush" ? 990 : w === "tot" ? 780 : 523);
+    this.say(WAYS[w].name + ": " + WAYS[w].line);
+    if (!document.startViewTransition || this.reduce) { go(); return; }
+    const box = from ? from.getBoundingClientRect() : null, x = box ? box.left + box.width / 2 : root.innerWidth / 2, y = box ? box.top + box.height / 2 : 120;
+    const doc = document.documentElement, end = () => doc.classList.remove("ru-wipe");
+    doc.classList.add("ru-wipe");
+    const vt = document.startViewTransition(go);
+    vt.ready.then(() => {
+      const r = Math.hypot(Math.max(x, root.innerWidth - x), Math.max(y, root.innerHeight - y));
+      doc.animate({ clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + r + "px at " + x + "px " + y + "px)"] }, { duration: 460, easing: "cubic-bezier(.3,.6,.2,1)", pseudoElement: "::view-transition-new(root)" });
+    }).catch(() => {});
+    vt.finished.then(end, end);
   };
   App.prototype.redrawPlay = function () {
     const hero = this.el.querySelector(".ru-hero"), cats = this.el.querySelector(".ru-play");
     // Each shelf stays swiped to where it was.
     const key = (s) => { const r = s.closest(".ru-region"); return r ? r.dataset.group || "quick" : ""; }, swiped = {};
     this.el.querySelectorAll(".ru-shelf").forEach((s) => { swiped[key(s)] = s.scrollLeft; });
+    const lvl = this.el.querySelector(".ru-lvl");
+    if (lvl) lvl.replaceWith(this.levelControl());
     if (hero) hero.replaceWith(this.heroCard());
     if (cats) cats.replaceWith(this.categories());
     this.el.querySelectorAll(".ru-shelf").forEach((s) => { if (swiped[key(s)]) s.scrollLeft = swiped[key(s)]; });
@@ -1196,36 +1270,52 @@
     return this.bestFor(level);
   };
 
-  /* The game, at the top of the home. One sentence says what it is; three pictures are the three
-   * ways to play it; one big button starts it. Your best for what you're about to play sits under
-   * the button, and so does the difficulty. */
+  /* A drawing the colour of the world behind the words: the road, speed lines, rising arrows. */
+  const MOTIF = {
+    classic: '<path d="M262 8C150 18 96 44 110 84s132 34 128 86-124 38-122 92" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round"/>',
+    rush: '<g fill="currentColor" transform="rotate(-11 125 125)"><rect x="50" y="26" width="240" height="20" rx="10"/><rect x="118" y="66" width="170" height="20" rx="10"/><rect x="18" y="106" width="270" height="20" rx="10"/><rect x="146" y="146" width="140" height="20" rx="10"/><rect x="82" y="186" width="210" height="20" rx="10"/></g>',
+    tot: '<g fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path d="M46 236l82-74 82 74"/><path d="M46 156l82-74 82 74"/><path d="M46 76l82-74 82 74"/></g>'
+  };
+  function motif(w) {
+    const el = s("svg", { class: "ru-motif", viewBox: "0 0 250 250", "aria-hidden": "true" });
+    el.innerHTML = MOTIF[w];
+    return el;
+  }
+
+  /* Difficulty lives at the top, between the logo and the streak: a pill that opens on a phone, all
+   * three in a row on a computer (the same buttons either way). */
+  App.prototype.levelControl = function () {
+    const level = this.level();
+    const box = h("div", { class: "ru-lvl", "data-open": "false" });
+    let onOutside = null;
+    const close = () => { box.dataset.open = "false"; btn.setAttribute("aria-expanded", "false"); if (onOutside) { document.removeEventListener("pointerdown", onOutside, true); onOutside = null; } if (this.closeOverlay === close) this.closeOverlay = null; };
+    const open = () => { this.closeOverlay && this.closeOverlay(); box.dataset.open = "true"; btn.setAttribute("aria-expanded", "true"); this.closeOverlay = close; onOutside = (e) => { if (!box.contains(e.target)) close(); }; document.addEventListener("pointerdown", onOutside, true); };
+    const btn = h("button", { class: "ru-lvlbtn", type: "button", "data-act": "level", "aria-expanded": "false", "aria-haspopup": "true", "aria-label": "Difficulty: " + LEVEL_NAMES[level], onclick: () => { if (box.dataset.open === "true") close(); else open(); } },
+      levelBars(level), h("span", { text: LEVEL_NAMES[level] }), icon("M6 9l6 6 6-6", 14, "currentColor", 3));
+    btn.lastChild.classList.add("chev");
+    box.append(btn, h("div", { class: "ru-lvlpop", role: "radiogroup", "aria-label": "Difficulty" }, Object.keys(E.LEVELS).map((l) => h("button", {
+      class: "ru-level", type: "button", role: "radio", "aria-checked": String(l === level), "data-level": l,
+      onclick: () => { close(); if (l !== this.level()) { this.st.set("level", l); this.redrawPlay(); this.tick(); } this.say("Difficulty: " + LEVEL_NAMES[l]); } },
+      h("b", { text: LEVEL_NAMES[l] }), h("small", { text: LEVEL_TEXT[l] })))));
+    return box;
+  };
+
+  /* The game. A small line says what it is; the rule of the mode is the biggest thing on the page; three
+   * tiles choose the mode; one big button starts it. */
   App.prototype.heroCard = function () {
-    const w = this.way(), level = this.level(), f = this.find || (this.find = { q: "", open: false }), best = this.bestOfWay(w, level);
+    const w = this.way(), level = this.level(), best = this.bestOfWay(w, level);
     const ways = h("div", { class: "ru-ways", role: "radiogroup", "aria-label": "How to play" }, Object.keys(WAYS).map((k, i, all) => h("button", {
-      class: "ru-way", type: "button", role: "radio", "aria-checked": String(k === w), "data-way": k, tabindex: k === w ? "0" : "-1", onclick: () => this.setWay(k),
+      class: "ru-way", type: "button", role: "radio", "aria-checked": String(k === w), "data-way": k, tabindex: k === w ? "0" : "-1", onclick: (e) => this.setWay(k, e.currentTarget),
       onkeydown: (e) => {
         const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
-        if (step) { e.preventDefault(); this.setWay(all[(i + step + all.length) % all.length]); }
-      } }, art(WAYS[k].art, 46), h("span", { text: WAYS[k].name }))));
-    const lvlRow = h("div", { class: "ru-lvlrow", hidden: !f.levels }, Object.keys(E.LEVELS).map((l) => h("button", {
-      class: "ru-level", type: "button", role: "radio", "aria-checked": String(l === level), "data-level": l, text: LEVEL_NAMES[l],
-      onclick: () => { this.st.set("level", l); f.levels = false; this.redrawPlay(); this.say("Difficulty: " + LEVEL_NAMES[l] + ". " + LEVEL_TEXT[l]); } })),
-      h("p", { class: "ru-level-note", text: LEVEL_TEXT[level] }));
-    const lvlWord = h("span", { text: f.levels ? "Difficulty" : LEVEL_NAMES[level] });
-    const lvlBtn = h("button", { class: "ru-lvlbtn", type: "button", "data-act": "level", "aria-expanded": String(!!f.levels), "aria-label": "Difficulty: " + LEVEL_NAMES[level],
-      onclick: () => { f.levels = !f.levels; lvlRow.hidden = !f.levels; lvlBtn.setAttribute("aria-expanded", String(f.levels)); lvlWord.textContent = f.levels ? "Difficulty" : LEVEL_NAMES[level]; } },
-      levelBars(level), lvlWord);
+        if (step) { e.preventDefault(); this.setWay(all[(i + step + all.length) % all.length], e.currentTarget); }
+      } }, art(WAYS[k].art, 46), h("span", { class: "nm", text: WAYS[k].name }), k === w && best ? h("small", { class: "ru-herobest", text: "Best " + best }) : null)));
     return h("section", { class: "ru-hero", "aria-label": "Play", "data-way": w },
-      h("div", { class: "ru-herotext" },
-        h("h2", { text: "Put things in order." }),
-        h("p", { class: "ru-herosub", text: "Trivia you rank: tallest, oldest, priciest." })),
+      motif(w),
+      h("p", { class: "ru-herotop", text: WAYS[w].top }),
+      h("h2", { class: "ru-herobig", text: WAYS[w].line }),
       ways,
-      h("p", { class: "ru-way-rule", text: WAYS[w].rule }),
-      h("button", { class: "ru-btn ru-btn-primary ru-heroplay", type: "button", "data-play": "any", "aria-label": "Play " + WAYS[w].name, onclick: (e) => this.playAny(e.currentTarget) }, h("span", { text: "Play" })),
-      h("div", { class: "ru-herofoot" },
-        h("span", { class: "ru-herobest", "data-empty": String(!best) }, best ? "Your best: " : w === "classic" ? "A random category" : "A new category every turn", best ? h("b", { text: best + WAYS[w].best }) : null),
-        lvlBtn),
-      lvlRow);
+      h("button", { class: "ru-btn ru-btn-primary ru-heroplay", type: "button", "data-play": "any", "aria-label": "Play " + WAYS[w].name, onclick: (e) => this.playAny(e.currentTarget) }, h("span", { text: "Play" })));
   };
 
   /* The categories: what you played last, then a shelf per subject. A phone swipes each shelf
@@ -1240,7 +1330,7 @@
     const findBtn = h("button", { class: "ru-round ru-findbtn", type: "button", "data-act": "search", "aria-label": "Search categories", "aria-expanded": String(!!(f.open || f.q)),
       onclick: () => { f.open = find.hidden; find.hidden = !f.open; findBtn.setAttribute("aria-expanded", String(f.open)); if (f.open) search.focus(); else { f.q = ""; search.value = ""; grid.filter(""); } } }, icon(PATH.search, 19, "currentColor", 2.4));
     // The way chosen stays in sight while the categories scroll under it (a tap on one starts it that way).
-    const mini = h("div", { class: "ru-waymini", role: "group", "aria-label": "How to play" }, Object.keys(WAYS).map((k) => h("button", { class: "ru-wm", type: "button", "data-way": k, "aria-pressed": String(k === w), onclick: () => this.setWay(k) },
+    const mini = h("div", { class: "ru-waymini", role: "group", "aria-label": "How to play" }, Object.keys(WAYS).map((k) => h("button", { class: "ru-wm", type: "button", "data-way": k, "aria-pressed": String(k === w), onclick: (e) => this.setWay(k, e.currentTarget) },
       art(WAYS[k].art, 22), h("span", { text: WAYS[k].name }))));
     const sec = h("section", { class: "ru-play", "aria-label": "Categories", "data-way": w },
       h("div", { class: "ru-waybar", "data-show": "false" }, mini),
@@ -1257,7 +1347,7 @@
     const mixBest = this.bestIn(w, level, "all");
     const mix = h("button", { class: "ru-cat ru-mix", type: "button", "data-act": "mix", "data-way": w, "data-find": "mix world tour all",
       "aria-label": (w === "classic" ? "World Tour: eight categories in one run" : "Mix: a new category each turn") + (mixBest ? ", best " + mixBest : ""), onclick: () => this.playMix() },
-      art(w === "classic" ? "tour" : "mix", 64),
+      h("span", { class: "ru-win" }, art(w === "classic" ? "tour" : "mix", 64)),
       h("span", { class: "ru-cat-name", text: w === "classic" ? "World Tour" : "Mix" }));
     const TRY = ["height", "speed", "population", "calories", "price", "lifespan", "films", "followers"];
     const fresh = TRY.map((id) => this.decks.find((d) => d.id === id)).filter(Boolean);
@@ -1281,12 +1371,12 @@
       quick.hidden = !!q;
       cards.forEach((b) => { const ok = !q || b.dataset.find.indexOf(q) >= 0; b.hidden = !ok; if (ok) shown++; });
       sections.forEach((sec) => { sec.hidden = !sec.querySelector(".ru-cat:not([hidden])"); });
-      empty.textContent = shown ? "" : "No category matches “" + q + "”.";
+      empty.textContent = shown ? "" : "No category matches “" + q + "”";
     };
     return { el: el, filter: filter };
   };
 
-  // A category's card: its subject's bold colour, its name and a big drawing; once won, a medal.
+  // A category's card: its own colours and a big drawing in a window, its name below; once won, a medal.
   // No examples, no number (his ruling, 7 Nov 2026).
   App.prototype.catButton = function (dk, level, group, w, quick) {
     w = w || this.way();
@@ -1294,34 +1384,29 @@
     const unit = w === "rush" ? " right in Rush" : w === "tot" ? " in a row in Higher" : " in a row";
     return h("button", { class: "ru-cat", type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": (dk.name + " " + (dk.property || "")).toLowerCase(),
       "aria-label": dk.name + (dk.top && dk.bottom ? ": " + dk.top.toLowerCase() + " to " + dk.bottom.toLowerCase() : "") + (best ? ", best " + best + unit + (medal ? ", " + medal[2].toLowerCase() + " medal" : "") : ""),
-      "data-r": String(group.i % 7 + 1), "data-quick": quick ? "true" : null, onclick: (e) => this.playCategory(dk, e.currentTarget) },
-      art(root.TriviwArt.has(dk.id) ? dk.id : "mix", 64),
-      h("span", { class: "ru-cat-name", "data-long": dk.name.length > 19 ? "true" : null, text: dk.name }),
+      "data-quick": quick ? "true" : null, onclick: (e) => this.playCategory(dk, e.currentTarget) },
+      win(dk.id, 64),
+      h("span", { class: "ru-cat-name", "data-long": dk.name.length > 17 ? "true" : null, text: dk.name }),
       medal ? h("span", { class: "ru-medal", "data-m": medal[1], text: String(best) }) : null);
   };
 
-  /* Today's puzzle, in one line that says what it is: "Fastest to slowest" (his complaint, 8 Nov 2026:
-   * "Water to make it - without context, that is the most horrible and confusing way to present
-   * the home page"). Once played: your score, its squares, Share and when the next one comes. */
+  /* Today's trivia: its name, one small line that says what it is ("Fastest to slowest"), Play (his pick H,
+   * 9 Nov 2026: "keep only the text absolutely needed"). Once played: your score and Share. */
   App.prototype.todayCard = function () {
     const day = E.utcDay(), deck = this.dailyDeck(day), no = E.dayNumber(day, this.o.epoch);
     const result = this.st.get("daily:" + day, null), shown = result && this.decks.find((d) => d.id === result.deck);
-    const past = no > 1 ? h("button", { class: "ru-link", type: "button", "data-act": "archive", text: "Past puzzles", onclick: () => this.archive() }) : null;
     if (result) {
-      return h("section", { class: "ru-today done", "aria-label": "Today's puzzle" },
+      return h("section", { class: "ru-today done", "aria-label": "Today's trivia" },
         h("span", { class: "art", "aria-hidden": "true" }, icon(TICK, 26, "currentColor", 3.4)),
-        h("div", { class: "tx" }, h("span", { class: "k" }, "Today's puzzle", past),
-          h("div", { class: "ru-score" }, h("b", { class: "sc", text: result.score + " of " + result.length }), marks(result.marks)),
-          h("span", { class: "ru-tnote", text: "Next in " + hoursLeft(E.msToNextDay()) })),
+        h("div", { class: "tx" }, h("h2", { text: "Today's trivia" }), h("span", { class: "sub", text: result.score + " of " + result.length })),
         h("div", { class: "act" }, h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Share", "data-act": "daily-share", onclick: (e) => this.share(this.dailyShare(no, shown || deck, result), e.currentTarget) })));
     }
     const moves = this.st.get("dailyMoves:" + day + ":" + deck.id, []), going = Array.isArray(moves) && moves.length > 0;
     const what = deck.top && deck.bottom ? deck.top + " to " + deck.bottom.toLowerCase() : deck.name;
-    return h("section", { class: "ru-today", "aria-label": "Today's puzzle", "data-r": this.regionOf(deck) },
+    return h("section", { class: "ru-today", "aria-label": "Today's trivia" },
       h("span", { class: "art", "aria-hidden": "true" }, calendar(day)),
-      h("div", { class: "tx" }, h("span", { class: "k" }, "Today's puzzle", past), h("h2", { text: what }),
-        h("span", { class: "sub", text: going ? plural(moves.length, "tile", "tiles") + " placed of " + this.o.dailyLength : deck.name + " · same for everyone" })),
-      h("div", { class: "act" }, h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-play": "daily", text: going ? "Continue" : "Play", "aria-label": (going ? "Continue" : "Play") + " today's puzzle: " + deck.name, onclick: (e) => this.zoom(e.currentTarget.closest(".ru-today"), () => this.start(deck, true)) })));
+      h("div", { class: "tx" }, h("h2", { text: "Today's trivia" }), h("span", { class: "sub", text: going ? moves.length + " of " + this.o.dailyLength + " placed" : what })),
+      h("div", { class: "act" }, h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-play": "daily", text: going ? "Continue" : "Play", "aria-label": (going ? "Continue" : "Play") + " today's trivia: " + deck.name, onclick: (e) => this.zoom(e.currentTarget.closest(".ru-today"), () => this.start(deck, true)) })));
   };
 
   // The day's number on a little calendar page.
@@ -1397,10 +1482,10 @@
     const items = [];
     this.groups().forEach((g) => g.decks.forEach((d) => {
       const x = medalOf(d.id);
-      items.push(h("button", { class: "ru-case-item", type: "button", "data-m": x.m || "none", "data-r": String(g.i % 7 + 1), "data-deck": d.id,
+      items.push(h("button", { class: "ru-case-item", type: "button", "data-m": x.m || "none", "data-deck": d.id,
         "aria-label": d.name + (x.best ? ", best " + x.best + " in a row" : ", not played yet") + (x.m ? ", " + x.m + " medal" : ""),
         onclick: () => { this.st.set("way", "classic"); this.playCategory(d); } },
-        h("span", { class: "art", "aria-hidden": "true" }, art(root.TriviwArt.has(d.id) ? d.id : "mix", 46)),
+        win(d.id, 44),
         h("span", { class: "nm", text: d.name }),
         x.m ? h("span", { class: "md", "aria-hidden": "true" }, icon(MEDAL_ICON, 15, "currentColor", 2.4), x.best ? h("i", { text: String(x.best) }) : null) : (x.best ? h("span", { class: "md plain", "aria-hidden": "true" }, h("i", { text: String(x.best) })) : null)));
     }));
@@ -1411,23 +1496,23 @@
       h("div", { class: "ru-ystats" }, stat(s.games, s.games === 1 ? "game played" : "games played"), stat(s.tiles, s.tiles === 1 ? "tile placed" : "tiles placed"), stat(pct, "placed right")),
       h("div", { class: "ru-yhead" }, h("h2", { text: "Bests and medals" }), levels),
       h("section", { class: "ru-card ru-bests", "aria-label": "Your bests at " + LEVEL_NAMES[lv] },
-        best("Classic", this.bestFor(lv), "in a row"), best("World Tour", this.tourBest(lv), "right"),
-        best("Rush", bestOf("rush:best:"), "right in 60 seconds"), best("Higher", bestOf("tot:best:"), "in a row")),
+        best("Classic", this.bestFor(lv), "in a row"), best("World Tour", this.tourBest(lv), "tiles right"),
+        best("Rush", bestOf("rush:best:"), "in 60 seconds"), best("Higher", bestOf("tot:best:"), "in a row")),
       h("section", { class: "ru-card ru-medalcase", "aria-label": "Medals at " + LEVEL_NAMES[lv] },
         h("div", { class: "hd" },
           h("p", null, h("b", { text: (won.gold + won.silver + won.bronze) + " of " + this.decks.length }), " categories with a medal"),
           h("div", { class: "keys", "aria-hidden": "true" }, ["gold", "silver", "bronze"].map((k) => h("span", { class: "k", "data-m": k }, h("i"), String(won[k]))))),
         h("div", { class: "ru-case" }, items),
-        h("p", { class: "ru-small", text: "In Classic: bronze for " + MEDALS[2][0] + " in a row, silver for " + MEDALS[1][0] + ", gold for " + MEDALS[0][0] + ". Tap a category to play it." })),
+        h("p", { class: "ru-small", text: "Bronze at " + MEDALS[2][0] + " in a row, silver at " + MEDALS[1][0] + ", gold at " + MEDALS[0][0] })),
       h("div", { class: "ru-card ru-rowcard" },
-        h("p", null, h("b", { text: plural(s.dailies, "daily puzzle", "daily puzzles") }), " played, ", h("b", { text: String(s.perfect) }), " perfect."),
-        h("button", { class: "ru-btn", type: "button", "data-act": "archive", text: "Past puzzles", onclick: () => this.archive("you") })),
+        h("p", null, h("b", { text: String(s.dailies) }), " daily trivia played, ", h("b", { text: String(s.perfect) }), " perfect"),
+        h("button", { class: "ru-btn", type: "button", "data-act": "archive", text: "Past trivia", onclick: () => this.archive("you") })),
       h("div", { class: "ru-card ru-rowcard" },
-        h("p", null, h("b", { text: plural(s.learned, "tile", "tiles") }), " learned, ", h("b", { text: String(waiting) }), " to practise."),
-        h("button", { class: "ru-btn", type: "button", "data-act": "to-notebook", text: "Notebook", onclick: () => this.notebook() })),
+        h("p", null, h("b", { text: plural(s.learned, "tile", "tiles") }), " learned, ", h("b", { text: String(waiting) }), " to practise"),
+        h("button", { class: "ru-btn", type: "button", "data-act": "to-notebook", text: "See them", onclick: () => this.notebook() })),
       // Signing in is optional: it comes after the player's own progress, not before it.
       this.accountCard ? this.accountCard() : null,
-      s.since ? h("p", { class: "ru-small ru-since", text: "Counted since " + new Date(s.since + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) + "." }) : null
+      s.since ? h("p", { class: "ru-small ru-since", text: "Counted since " + new Date(s.since + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) }) : null
     ]);
   };
 
@@ -1457,7 +1542,7 @@
       label("Game"),
       h("div", { class: "ru-card ru-rows" },
         sw("sound", "Sound", "Clicks and chimes as you play", sound, () => { this.st.set("sound", !sound); if (!sound) this.sfx("right"); redraw("sound"); }),
-        sw("theme", "Dark theme", null, dark, () => { const t = dark ? "light" : "dark"; this.el.dataset.theme = t; this.st.set("theme", t); this.ramp = null; if (root.TriviwNative) root.TriviwNative.bar(t === "dark"); redraw("theme"); }),
+        sw("theme", "Dark theme", null, dark, () => { const t = dark ? "light" : "dark"; this.el.dataset.theme = t; this.st.set("theme", t); this.skin(this.way()); redraw("theme"); }),
         sw("motion", "Less motion", "Tiles jump into place instead of gliding", less, () => { this.setMotion(!less); redraw("motion"); })),
       label("Help"),
       h("div", { class: "ru-card ru-rows" },
@@ -1483,11 +1568,11 @@
     const s = this.streak ? this.streak() : { n: 0 };
     if (standalone || (!installEvent && !ios) || (s.n || 0) < 2) return null;
     const card = h("section", { class: "ru-nudge", "aria-label": "Add to your home screen" });
-    const steps = h("p", { class: "steps", hidden: true, text: "In Safari, tap the Share button, then Add to Home Screen." });
+    const steps = h("p", { class: "steps", hidden: true, text: "In Safari, tap Share, then Add to Home Screen" });
     const done = (why) => { this.st.set("installNudge", why); card.remove(); };
     card.append(
       h("span", { class: "mk", "aria-hidden": "true" }, bars()),
-      h("span", { class: "tx" }, h("b", { text: "Put " + this.o.title + " on your home screen" }), h("small", { text: "It opens like an app and plays with no connection." }), steps),
+      h("span", { class: "tx" }, h("b", { text: "Put " + this.o.title + " on your home screen" }), h("small", { text: "Works offline" }), steps),
       h("span", { class: "bt" },
         h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "nudge-add", text: "Add", onclick: async () => {
           if (ios) { steps.hidden = false; this.st.set("installNudge", "shown"); }
@@ -1507,22 +1592,22 @@
     if (installEvent) {
       body = h("button", { class: "ru-row", type: "button", "data-act": "install",
         onclick: async () => { const ev = installEvent; installEvent = null; try { ev.prompt(); await ev.userChoice; } catch (e) { /* closed */ } this.settings(from); } },
-        h("span", { class: "tx" }, h("b", { text: "Install " + this.o.title }), h("small", { text: "Opens from your home screen, and plays with no connection" })),
+        h("span", { class: "tx" }, h("b", { text: "Install " + this.o.title }), h("small", { text: "Works offline" })),
         icon(PATH.next, 18, "currentColor", 2.4));
-    } else if (ios) body = info("Add to your home screen", "In Safari, tap the Share button, then Add to Home Screen. It then plays with no connection.");
-    else body = info("Add to your home screen", "In your browser's menu, choose Install or Add to Home screen. It then plays with no connection.");
+    } else if (ios) body = info("Add to your home screen", "In Safari, tap Share, then Add to Home Screen");
+    else body = info("Add to your home screen", "In your browser's menu, choose Install");
     return [label("App"), h("div", { class: "ru-card ru-rows" }, body)];
   };
 
   App.prototype.about = function () {
     const tiles = this.decks.reduce((n, d) => n + d.cards.length, 0);
-    const ok = h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Close", "data-act": "close" });
+    const ok = h("button", { class: "ru-btn", type: "button", text: "Close", "data-act": "close" });
     const card = h("section", { class: "ru-stopcard ru-about", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-about-title" },
       h("h3", { id: "ru-about-title", text: "About " + this.o.title }),
-      h("p", { text: "A game about putting things in order: prices, speeds, heights, dates and more. " + plural(this.decks.length, "category", "categories") + ", " + tiles.toLocaleString("en-US") + " tiles." }),
-      h("p", { text: "Every number comes from a public source, mostly Wikipedia. Tap any tile on the path to see its source. Numbers that change, like a fortune or a population, are the figure on that page when the tile was written." }),
-      this.o.reportEmail ? h("p", { text: "Spotted a mistake? Open the tile and choose Report a mistake." }) : null,
-      h("p", { text: this.privacyText ? this.privacyText() : "Your scores stay on this device. Nothing is sent anywhere." }),
+      h("p", { text: plural(this.decks.length, "category", "categories") + ", " + tiles.toLocaleString("en-US") + " tiles" }),
+      h("p", { text: "Every number comes from a public source, mostly Wikipedia" }),
+      this.o.reportEmail ? h("p", { text: "Spotted a mistake? Open the tile and report it" }) : null,
+      (this.privacyText ? this.privacyText() : ["Your scores stay on this device"]).map((t) => h("p", { text: t })),
       ok);
     const close = this.overlay(card, null, false);
     ok.addEventListener("click", () => close());
@@ -1535,7 +1620,7 @@
     const no = h("button", { class: "ru-btn", type: "button", "data-act": "reset-no", text: "Cancel" });
     const card = h("section", { class: "ru-stopcard", role: "alertdialog", "aria-modal": "true", "aria-labelledby": "ru-reset-title", "aria-describedby": "ru-reset-text" },
       h("h3", { id: "ru-reset-title", text: "Delete all your progress?" }),
-      h("p", { id: "ru-reset-text", text: "Your scores, medals, stats, daily results, notebook and any game left midway, on this device. This can't be undone. Your settings stay." }),
+      h("p", { id: "ru-reset-text", text: "Your scores, medals and stats will be deleted, and you can't undo it" }),
       h("div", { class: "ru-actions" }, yes, no));
     const close = this.overlay(card, null, false);
     no.addEventListener("click", () => close());
@@ -1543,7 +1628,7 @@
       this.st.keys("").forEach((k) => { if (KEEP.indexOf(k) < 0) this.st.del(k); });
       close();
       this.home();
-      this.say("Your progress was deleted.");
+      this.say("Your progress was deleted");
     });
     no.focus({ preventScroll: true });
   };
@@ -1553,7 +1638,7 @@
   App.prototype.archive = function (from) {
     const today = E.utcDay(), first = Date.parse(this.o.epoch + "T00:00:00Z");
     const rows = [];
-    for (let t = Date.parse(today + "T00:00:00Z"); t >= first; t -= 86400000) {
+    for (let t = Date.parse(today + "T00:00:00Z") - 86400000; t >= first; t -= 86400000) {
       const day = new Date(t).toISOString().slice(0, 10), deck = this.dailyDeck(day), no = E.dayNumber(day, this.o.epoch);
       const r = this.st.get("daily:" + day, null), moves = this.st.get("dailyMoves:" + day + ":" + deck.id, []);
       const going = !r && Array.isArray(moves) && moves.length > 0;
@@ -1565,8 +1650,8 @@
         : h("button", { class: "ru-arow", type: "button", "data-day": day, onclick: () => this.start(deck, true, { day: day }) }, inner, h("span", { class: "go", text: going ? "Continue" : "Play" })));
     }
     this.page("archive", null, [
-      pageHead("Past puzzles", from === "you" ? () => this.you() : () => this.home()),
-      h("p", { class: "ru-sub", text: "Every day has its own puzzle, the same for everyone. Play any you missed." }),
+      pageHead("Past trivia", from === "you" ? () => this.you() : () => this.home()),
+      h("p", { class: "ru-sub", text: "A new one every day, the same for everyone" }),
       h("div", { class: "ru-card ru-rows" }, rows)
     ]);
   };
@@ -1761,7 +1846,7 @@
     }
     const miss = this.misses[this.misses.length - 1], by = miss.low ? miss.upper : miss.lower;
     notes[id] = { d: this.deck.id, m: (old ? old.m : 0) + 1, at: this.st.get("plays:" + this.deck.id, 0), ok: false,
-      w: by ? "You put it " + (miss.low ? "below " : "above ") + by.label + "." : "" };
+      w: by ? "You put it " + (miss.low ? "below " : "above ") + by.label : "" };
     this.st.set("notes", notes);
   };
   App.prototype.notesWaiting = function () {
@@ -1778,23 +1863,23 @@
     const row = (deck, card, note) => h("button", { class: "ru-nrow" + (note.ok ? " ok" : ""), type: "button", "data-note": card.id,
         onclick: () => this.showDetail({ card: card }, deck) },
       h("span", { class: "t" }, card.label + ": ", h("b", { text: E.format(card.value, deck.format) })),
-      card.fact || card.detail ? h("span", { class: "p", text: card.fact || card.detail + "." }) : null,
-      h("span", { class: "w", text: note.ok ? "You got it right later." : (note.w ? note.w + " " : "") + (note.m > 1 ? "Missed " + note.m + " times." : "") }));
+      card.fact || card.detail ? h("span", { class: "p", text: card.fact || card.detail }) : null,
+      h("span", { class: "w", text: note.ok ? "You got it right later" : [(note.w || "").replace(/\.$/, ""), note.m > 1 ? "Missed " + note.m + " times" : ""].filter(Boolean).join(" · ") }));
     const list = which === "practise" ? waiting : done;
     const byDeck = this.decks.map((d) => ({ d: d, cards: list.map((k) => d.cards.find((c) => c.id === k)).filter(Boolean) })).filter((x) => x.cards.length);
     const body = byDeck.length ? byDeck.map(({ d, cards }) => h("section", { class: "ru-ngroup", "aria-label": d.name },
       h("div", { class: "ru-nhead" }, h("h3", { text: d.name }),
         which === "practise" ? h("button", { class: "ru-btn ru-btn-primary ru-practise", type: "button", "data-practise": d.id, text: "Practise " + cards.length, onclick: () => this.practise(d, cards) }) : null),
       cards.map((c) => row(d, c, notes[c.id]))))
-      : (ids.length || got ? h("p", { class: "ru-nempty", text: which === "practise" ? "Nothing to practise. Tiles you miss will wait here, with what makes them interesting." : "Nothing here yet. When you get a missed tile right, it moves here." })
+      : (ids.length || got ? h("p", { class: "ru-nempty", text: which === "practise" ? "Nothing to practise" : "Nothing here yet" })
         : h("section", { class: "ru-card ru-nfirst" },
             h("span", { class: "art", "aria-hidden": "true" }, art("books", 76)),
             h("h2", { text: "Nothing here yet" }),
-            h("p", { text: "Tiles you miss wait here with their facts and come back in later games. Get one right and it moves to Got it." }),
+            h("p", { text: "Tiles you got wrong show up here" }),
             h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "notes-play", text: "Play a game", onclick: () => (this.playNow ? this.playNow() : this.home()) })));
     this.page("notes", "learned", [
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: "Learned" })),
-      got ? h("p", { class: "ru-sub", text: plural(got, "tile", "tiles") + " placed right so far. Tiles you miss come back in later games, or practise them here." }) : null,
+      got ? h("p", { class: "ru-sub", text: plural(got, "tile", "tiles") + " placed right so far" }) : null,
       !(ids.length || got) ? null : h("div", { class: "ru-ntabs", role: "tablist" },
         h("button", { type: "button", role: "tab", "aria-selected": String(which === "practise"), "data-ntab": "practise", text: "To practise (" + waiting.length + ")", onclick: () => this.notebook("practise") }),
         h("button", { type: "button", role: "tab", "aria-selected": String(which === "done"), "data-ntab": "done", text: "Got it (" + done.length + ")", onclick: () => this.notebook("done") })),
@@ -1839,11 +1924,11 @@
     this.saveCarry();
     const go = h("button", { class: "ru-btn ru-btn-primary", type: "button", text: t.at ? "Next stop" : "Start", "data-act": "go" });
     const card = h("section", { class: "ru-stopcard", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-stop-title" },
-      h("span", { class: "ru-chip", text: "World Tour · Stop " + (t.at + 1) + " of " + t.stops.length }),
+      h("span", { class: "ru-chip", text: "World Tour" }),
       h("div", { class: "ru-trip", "aria-hidden": "true" }, t.stops.map((_, i) => h("i", { "data-s": i < t.at ? "done" : i === t.at ? "now" : "next" }))),
       h("h3", { id: "ru-stop-title", text: (t.at ? "Next stop: " : "First stop: ") + deck.name }),
       // The board's own sign says which end is top; the card says only what the board can't.
-      t.at === 0 ? h("p", { text: "Your hearts come with you to every stop." }) : clean && this.tourHealed ? h("p", { text: "A clean stop won you a heart back." }) : null,
+      t.at === 0 ? h("p", { text: "Your hearts carry over" }) : clean && this.tourHealed ? h("p", { text: "Clean stop, one heart back" }) : null,
       go);
     const close = this.overlay(card, null, true);
     go.addEventListener("click", () => { close(); if (this.hand && !this.pointer) this.hand.focus({ preventScroll: true }); });
@@ -1897,14 +1982,14 @@
     if (!code) return;
     const c = this.readChallenge(code);
     if (root.history && history.replaceState) { const u = new URL(location.href); u.searchParams.delete("c"); history.replaceState(null, "", u); }
-    if (!c) { this.say("That challenge link is from an older version of the game."); return; }
+    if (!c) { this.say("That link is from an older version of the game"); return; }
     const tourLink = c.stops.length > 1;
     const yes = h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Play", "data-act": "accept" });
     const no = h("button", { class: "ru-btn", type: "button", text: "Not now", "data-act": "decline" });
     const card = h("section", { class: "ru-stopcard", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-chal-title" },
       h("span", { class: "ru-chip", text: "A friend challenged you" }),
       h("h3", { id: "ru-chal-title", text: "Can you beat " + c.score + "?" }),
-      h("p", { text: (tourLink ? "World Tour" : c.stops[0].deck.name) + " · " + LEVEL_NAMES[c.level] + ". The same tiles they played." }),
+      h("p", { text: (tourLink ? "World Tour" : c.stops[0].deck.name) + " · " + LEVEL_NAMES[c.level] + " · The same tiles" }),
       yes, no);
     const close = this.overlay(card, null, true);
     no.addEventListener("click", () => close());
@@ -1919,6 +2004,8 @@
   App.prototype.buildGame = function () {
     const d = this.deck;
     this.pageNow = { state: "game", tab: null }; // the page after a game slides in, as from a page opened
+    // A game wears its mode's world; today's trivia and friends' challenges are Classic games.
+    this.skin(this.mode === "rush" ? "rush" : "classic");
     if (this.armBack) this.armBack();
     if (this.el.dataset.paged !== undefined) { delete this.el.dataset.paged; if (this.el.dataset.scroll === "page") root.scrollTo(0, 0); }
     this.hearts = Array.from({ length: this.g.maxLives }, () => h("span", { class: "ru-heart", "data-on": "true" },
@@ -1931,9 +2018,9 @@
       h("div", { class: "ru-bar" },
         h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": "Exit", title: "Exit", onclick: () => this.goBack() }, icon(CROSS, 22, "currentColor", 3)),
         h("div", { class: "ru-titlebox" },
-          h("span", { class: "ru-gameart", "aria-hidden": "true" }, art(root.TriviwArt.has(d.id) ? d.id : "mix", 52)),
+          h("span", { class: "ru-gameart", "aria-hidden": "true" }, win(d.id, 62)),
           h("h2", { class: "ru-title", text: d.name }),
-          this.mode === "daily" || this.mode === "practice" ? null : h("span", { class: "ru-title-level", role: "img", "aria-label": "Difficulty: " + LEVEL_NAMES[this.lvl], title: LEVEL_NAMES[this.lvl] }, levelBars(this.lvl))),
+          this.mode === "daily" || this.mode === "practice" ? null : h("span", { class: "ru-title-level", role: "img", "aria-label": "Difficulty: " + LEVEL_NAMES[this.lvl], title: LEVEL_NAMES[this.lvl] }, levelBars(this.lvl), h("span", { text: LEVEL_NAMES[this.lvl] }))),
         h("button", { class: "ru-plain ru-help", type: "button", "aria-label": "How to play", title: "How to play", text: "?", onclick: () => this.showHints() }),
         this.heartBox, this.streakEl),
       h("div", { class: "ru-sidestats" },
@@ -1950,7 +2037,7 @@
     // On a computer Rush's clock goes across the top of the path, where the eyes are.
     if (this.el.clientWidth >= 900) { const rb = info.querySelector(".ru-rushbar"); if (rb) this.wrap.prepend(rb); }
     this.tray = h("div", { class: "ru-tray" });
-    this.game = h("div", { class: "ru-game", "data-r": this.regionOf(d) }, info, this.wrap, this.tray);
+    this.game = h("div", { class: "ru-game" }, info, this.wrap, this.tray);
     this.screen.replaceChildren(this.game);
     this.titleEl = info.querySelector(".ru-title");
     // The path's fixed pieces: hills and clouds, the road and its finish.
@@ -2359,7 +2446,7 @@
     if (!card) return;
     const notes = this.st.get("notes", {}), missed = this.mode !== "practice" && notes[card.id] && !notes[card.id].ok;
     const hand = h("div", { class: "ru-hand" + (arrive ? " arrive" : ""), tabindex: "0", role: "button", "data-id": card.id,
-      "aria-label": "Next tile: " + card.label + ". " + (card.detail ? card.detail + ". " : "") + (missed ? "You missed this one before. " : "") + "Drag it onto the path, or use the arrow keys and Enter." },
+      "aria-label": "Next tile: " + card.label + ", " + (card.detail ? card.detail + ", " : "") + (missed ? "you missed this one before, " : "") + "drag it onto the path, or use the arrow keys and Enter" },
       missed ? h("span", { class: "ru-tag", text: "You missed this one before" }) : null,
       h("div", { class: "ru-hand-text" }, h("div", { class: "ru-hand-name", text: card.label }), card.detail ? h("div", { class: "ru-hand-detail", text: card.detail }) : null),
       h("span", { class: "ru-q", text: "?" }));
@@ -2372,21 +2459,29 @@
 
   /* After a tile lands: how it compares with the tile beside it, worked out from
    * the numbers, and its fact if it has one. It goes when you pick up the next tile. */
+  /* How the tile compares with its neighbour, the way a person would say it: "15 times taller than the Eiffel Tower",
+   * "Just 12 m taller than the Parthenon", "5 times the calories of a banana". `as` on a card is how its name is said
+   * in the middle of a sentence. */
   App.prototype.compareText = function (i) {
     const line = this.g.line, e = line[i], ref = line[i - 1] || line[i + 1], fmt = this.deck.format || {};
     if (!ref) return "";
-    const a = e.card.value, b = ref.card.value, name = ref.card.label;
+    const a = e.card.value, b = ref.card.value, name = ref.card.as || ref.card.label, Name = name.charAt(0).toUpperCase() + name.slice(1);
     if (fmt.kind === "year") {
       const d = Math.abs(a - b);
       return d ? plural(d, "year", "years") + (a > b ? " after " : " before ") + name : "The same year as " + name;
     }
     if (a > 0 && b > 0 && !/°/.test(fmt.suffix || "")) {
-      const r = Math.max(a, b) / Math.min(a, b);
-      if (r < 1.05) return (a >= b ? "Just above " : "Just below ") + name;
+      const r = Math.max(a, b) / Math.min(a, b), say = SAY[this.deck.id] || {};
+      if (r < 1.02) return (a >= b ? "Just above " : "Just below ") + name;
+      // Close together, the difference says more than "1.1 times".
+      if (r < 1.5) {
+        const diff = E.format(Math.abs(a - b), fmt);
+        if (a >= b) return "Just " + diff + (say.more ? " " + say.more : " more") + " than " + name;
+        return Name + (say.the ? " has " + diff + " more" : " is " + diff + (say.more ? " " + say.more : " more"));
+      }
       const t = r >= 100 ? Math.round(r).toLocaleString("en-US") : r >= 10 ? String(Math.round(r)) : r.toFixed(1).replace(/\.0$/, "");
-      const say = SAY[this.deck.id] || {};
       if (a >= b) return say.more ? t + " times " + say.more + " than " + name : say.the ? t + " times the " + say.the + " of " + name : t + " times " + name;
-      return say.more ? name + " is " + t + " times " + say.more + " than this" : say.the ? name + " has " + t + " times the " + say.the + " of this" : name + " is " + t + " times this";
+      return say.more ? Name + " is " + t + " times " + say.more : say.the ? Name + " has " + t + " times the " + say.the : Name + " is " + t + " times this";
     }
     return E.format(Math.abs(a - b), fmt) + (a > b ? " above " : " below ") + name;
   };
@@ -2398,7 +2493,7 @@
     this.dismissFact();
     const cmp = this.compareText(i), card = entry.card;
     const extra = this.bubbleExtra ? this.bubbleExtra(correct) : null; // Rush: what a wrong tile cost, where you're looking
-    const chip = (correct ? "Correct" : plural(Math.abs(moved), "place", "places") + (moved > 0 ? " too low" : " too high")) + (extra ? " · " + extra : "");
+    const chip = correct ? "Correct" + (extra ? " · " + extra : "") : (extra ? Math.abs(moved) : plural(Math.abs(moved), "place", "places")) + (moved > 0 ? " too low" : " too high") + (extra ? " · " + extra : "");
     const words = (correct ? "Correct. " : "Wrong. ") + [cmp, card.fact].filter(Boolean).join(". ");
     // Rush is against the clock: no long reading there.
     const fact = card.fact && this.mode !== "rush" ? h("span", { class: "fa", text: card.fact }) : null;
@@ -2744,7 +2839,7 @@
   App.prototype.celebrate = function () {
     if (this.reduce || !this.el.animate) return;
     const layer = h("div", { class: "ru-confetti", "aria-hidden": "true" }), W = this.el.clientWidth || 390, H = this.el.clientHeight || 800;
-    const cols = ["#FF5A5F", "#FFD23F", "#5A3FE0", "#3DDC97", "#FF8FC0", "#39A7FF"];
+    const cols = ["#FF5A5F", "#FFD23F", "#FFFFFF", "#3DDC97", "#FF8FC0", "#39A7FF"];
     for (let i = 0; i < 70; i++) {
       const x = Math.random() * W, drift = (Math.random() - 0.5) * 120, size = 7 + Math.random() * 7;
       const b = h("i", { style: "left:" + x + "px;width:" + size + "px;height:" + size * 0.55 + "px;background:" + cols[i % cols.length] });
@@ -2759,8 +2854,8 @@
     const line = this.g.line;
     const below = line[i - 1], above = line[i + 1];
     if (below && above) return "It goes between " + below.card.label + " and " + above.card.label + ".";
-    if (below) return "It's the highest so far.";
-    return "It's the lowest so far.";
+    if (below) return "It's the highest so far";
+    return "It's the lowest so far";
   };
 
   App.prototype.positionBadge = function () {
@@ -2817,16 +2912,16 @@
     const won = given && score > given.score;
     const title = mode === "daily" ? g.score + " of " + this.o.dailyLength : mode === "practice" ? g.score + " of " + g.length : score + " right";
     const words = [];
-    if (given) words.push(won ? "You beat your friend's " + given.score + "!" : score === given.score ? "You tied with your friend on " + score + "." : "Your friend got " + given.score + ".");
-    if (tour) words.push(finished ? "You finished the tour!" : "You reached stop " + tour.at + " of " + tour.stops.length + ".");
-    if (tourBest && tour.startedBest) words.push("New best (was " + tour.startedBest + ").");
-    if (mode === "practice") words.push(g.score === g.length ? "You got them all. They move to Got it." : "The others stay in your notebook.");
-    if (perfect) words.push("Perfect! Every tile in the right place.");
-    else if (g.outcome === "deck" && !tour) words.push("You placed every tile.");
-    if (newBest) words.push("New best: " + g.bestStreak + " in a row" + (prev ? " (was " + prev + ")." : "."));
-    else if (mode === "classic" && g.bestStreak) words.push("Most in a row: " + g.bestStreak + ". Your best: " + best + ".");
-    else if (mode === "daily" && !perfect && g.bestStreak > 1) words.push("Most in a row: " + g.bestStreak + ".");
-    if (newMedal) words.push("You earned the " + newMedal.toLowerCase() + " medal.");
+    if (given) words.push(won ? "You beat your friend's " + given.score + "!" : score === given.score ? "You tied with your friend on " + score : "Your friend got " + given.score);
+    if (tour) words.push(finished ? "You finished the tour!" : "You reached stop " + tour.at + " of " + tour.stops.length);
+    if (tourBest && tour.startedBest) words.push("New best, up from " + tour.startedBest);
+    if (mode === "practice") words.push(g.score === g.length ? "You got them all" : "The rest stay in Learned");
+    if (perfect) words.push("Perfect! Every tile in place");
+    else if (g.outcome === "deck" && !tour) words.push("You placed every tile");
+    if (newBest) words.push("New best" + (prev ? ", up from " + prev : ""));
+    else if (mode === "classic" && g.bestStreak) words.push(g.bestStreak + " in a row, your best is " + best);
+    else if (mode === "daily" && !perfect && g.bestStreak > 1) words.push("Best run: " + g.bestStreak + " in a row");
+    if (newMedal) words.push("You earned " + newMedal.toLowerCase());
     const art = newBest || perfect || finished || won || tourBest ? "trophy" : score >= 5 ? "medal" : "flag";
     if (newBest || perfect || finished || won || tourBest) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
     // The tile missed by the most: the surprise is the reason to play.
@@ -2841,7 +2936,7 @@
     const button = (cls, text, act, fn) => h("button", { class: "ru-btn" + cls, type: "button", text: text, "data-act": act, onclick: fn });
     const shareBtn = (cls, text) => { const data = this.shareFor(score, list); return button(cls, text, "share", (e) => this.share(data, e.currentTarget)); };
     const main = mode === "daily" ? shareBtn(" ru-btn-primary", "Share")
-      : mode === "practice" ? button(" ru-btn-primary", "Back to notebook", "notebook-back", () => this.notebook())
+      : mode === "practice" ? button(" ru-btn-primary", "Back to Learned", "notebook-back", () => this.notebook())
       : given ? shareBtn(" ru-btn-primary", "Challenge back")
       : tour ? button(" ru-btn-primary", "Play again", "again", () => this.startTour())
       : button(" ru-btn-primary", "Play again", "again", () => this.start(deck, false));
@@ -2850,16 +2945,16 @@
         h("div", { class: "ru-end-art", "data-art": art }, endArt(art)),
         h("div", null,
           h("h2", { id: "ru-end-title", text: title }),
-          words.length ? h("p", { class: "ru-end-sub", text: words.join(" ") }) : null)),
+          words.length ? h("p", { class: "ru-end-sub", text: words.join(" · ") }) : null)),
       list.length ? marks(list) : null,
       // When the next one comes, as a quiet line under the squares (round 3: it read as a button).
-      mode === "daily" && !this.daily.past ? h("p", { class: "ru-next" }, "Next puzzle ", h("b", { text: "in " + hoursLeft(E.msToNextDay()) })) : null,
+      mode === "daily" && !this.daily.past ? h("p", { class: "ru-next" }, "Next one ", h("b", { text: "in " + hoursLeft(E.msToNextDay()) })) : null,
       mode === "classic" ? this.medalTrack(deck, best) : null,
       lesson,
       h("div", { class: "ru-actions" }, main,
         h("div", { class: "ru-actions-row" },
           mode === "classic" || (tour && !given) ? shareBtn("", "Challenge") : null,
-          mode === "daily" && this.daily.past ? button("", "Past puzzles", "archive", () => this.archive()) : null,
+          mode === "daily" && this.daily.past ? button("", "Past trivia", "archive", () => this.archive()) : null,
           button("", "See path", "path", () => this.seePath(dim)),
           button("", "Home", "home", () => this.home()))),
       this.endExtras ? this.endExtras(mode) : null);
@@ -2867,18 +2962,18 @@
     this.overlay(panel, () => this.home(), true);
     const dim = panel.parentElement;
     if (this.gameDone) this.gameDone(mode);
-    this.say(title + ".");
+    this.say(title);
   };
 
   // The tile missed by the most, with its number and fact: the surprise is the reason to play.
   App.prototype.missLesson = function (miss) {
-    const fmt = (v) => E.format(v, miss.deck.format), by = miss.low ? miss.upper : miss.lower;
-    const tail = (by ? "You put it " + (miss.low ? "below " : "above ") + by.label + " (" + fmt(by.value) + "), " : "You were ") +
-      plural(miss.places, "place", "places") + " too " + (miss.low ? "low." : "high.");
+    const fmt = (v) => E.format(v, miss.deck.format);
+    const fact = miss.card.fact || miss.card.detail || "";
     return h("div", { class: "ru-got" },
       h("span", { class: "lb", text: "You missed this one" }),
       h("span", { class: "nm" }, miss.card.label + ": ", h("b", { text: fmt(miss.card.value) })),
-      h("p", { text: (miss.card.fact || (miss.card.detail ? miss.card.detail + "." : "")) + " " + tail }));
+      fact ? h("p", { text: fact }) : null,
+      h("small", { class: "off", text: "You put it " + plural(miss.places, "place", "places") + " too " + (miss.low ? "low" : "high") }));
   };
 
   /* After a Classic game: this category's medals as a track, your best on it, and how many more in
@@ -2887,7 +2982,7 @@
     const steps = MEDALS.slice().reverse(), top = steps[steps.length - 1][0], next = steps.find(([n]) => best < n);
     const pct = Math.min(100, Math.round((100 * best) / top));
     return h("div", { class: "ru-mtrack", role: "img", "aria-label": next ? (next[0] - best) + " more in a row for " + next[2].toLowerCase() + " on " + deck.name : "Gold on " + deck.name },
-      h("div", { class: "hd" }, h("b", { text: next ? (next[0] - best) + " more in a row for " + next[2].toLowerCase() : "Gold on " + deck.name + ". The best there is." }),
+      h("div", { class: "hd" }, h("b", { text: next ? (next[0] - best) + " more in a row for " + next[2].toLowerCase() : "Gold on " + deck.name }),
         h("span", { text: "Best " + best + " · " + LEVEL_NAMES[this.lvl] })),
       h("div", { class: "bar" }, h("i", { style: "width:" + pct + "%" }),
         steps.map(([n, kind]) => h("span", { class: "stop", "data-m": kind, "data-won": String(best >= n), style: "left:" + Math.round((100 * n) / top) + "%" }, h("em", { text: String(n) })))));
@@ -2896,7 +2991,7 @@
   // The panel steps aside so you can look at what you built, tile details and all.
   App.prototype.seePath = function (dim) {
     dim.hidden = true;
-    this.tray.replaceChildren(h("button", { class: "ru-btn ru-btn-primary ru-back", type: "button", text: "Back to results", "data-act": "back",
+    this.tray.replaceChildren(h("button", { class: "ru-btn ru-back", type: "button", text: "Back to results", "data-act": "back",
       onclick: () => { dim.hidden = false; this.tray.replaceChildren(); const first = dim.querySelector("button"); if (first) first.focus({ preventScroll: true }); } }));
     const b = this.tray.querySelector("button");
     if (b) b.focus({ preventScroll: true });
@@ -2910,18 +3005,18 @@
     const cx = 32;
     if (kind === "trophy") {
       add("rect", { class: "base", x: cx - 19, y: 58, width: 38, height: 11, rx: 3 });
-      add("rect", { class: "paper", x: cx - 9, y: 46, width: 18, height: 13, rx: 2 });
+      add("rect", { class: "sun", x: cx - 6, y: 36, width: 12, height: 23, rx: 1 });
       add("path", { class: "line", d: "M" + (cx - 17) + " 12h-9a9 9 0 0 0 10 16M" + (cx + 17) + " 12h9a9 9 0 0 1-10 16" });
-      add("path", { class: "paper", d: "M" + (cx - 17) + " 5h34v18a17 17 0 0 1-34 0z" });
-      add("path", { class: "coral", d: star(cx, 21, 9) });
+      add("path", { class: "sun", d: "M" + (cx - 17) + " 5h34v18a17 17 0 0 1-34 0z" });
+      add("path", { class: "paper", d: star(cx, 21, 9) });
     } else if (kind === "medal") {
       add("path", { class: "violet", d: "M" + (cx - 14) + " 3h12l8 22H" + (cx - 6) + "zM" + (cx + 14) + " 3H" + (cx + 2) + "l-8 22h12z" });
       add("circle", { class: "sun", cx: cx, cy: 46, r: 22 });
       add("circle", { class: "paper", cx: cx, cy: 46, r: 13 });
-      add("path", { class: "coral", d: star(cx, 46, 7) });
+      add("path", { class: "violet", d: star(cx, 46, 7) });
     } else {
       add("path", { class: "line", d: "M" + (cx - 12) + " 66V6" });
-      add("path", { class: "coral", d: "M" + (cx - 12) + " 7h34l-8 10 8 10h-34z" });
+      add("path", { class: "violet", d: "M" + (cx - 12) + " 7h34l-8 10 8 10h-34z" });
       add("rect", { class: "base", x: cx - 24, y: 60, width: 24, height: 9, rx: 3 });
     }
     return g;
@@ -2958,7 +3053,7 @@
     const base = this.shareLink();
     let link = "";
     if (base) { const u = new URL(base, location.href); u.searchParams.set("c", this.challengeCode(score, this.lvl, stops)); link = u.href; }
-    return { heading: this.o.title, name: name, big: String(score), score: score + " right", marks: list, link: link, ask: "Same tiles for you. Can you beat me?",
+    return { heading: this.o.title, name: name, big: String(score), score: score + " right", marks: list, link: link, ask: "Can you beat me on the same tiles?",
       text: this.o.title + ": " + name + "\n" + score + " right " + tickRow(list) };
   };
 
@@ -2967,19 +3062,19 @@
     const W = canvas.width = 1080, H = canvas.height = 1920, x = canvas.getContext("2d");
     const font = (w, px) => w + " " + px + 'px Rubik, system-ui, sans-serif';
     const box = (l, t, w, hh, r, fill) => { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + hh, r); x.arcTo(l + w, t + hh, l, t + hh, r); x.arcTo(l, t + hh, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); x.fillStyle = fill; x.fill(); };
-    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#6B4FF0"); g.addColorStop(0.55, "#5A3FE0"); g.addColorStop(1, "#3C25A8");
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#5B41E0"); g.addColorStop(0.55, "#4B2FD0"); g.addColorStop(1, "#3B22B0");
     x.fillStyle = g; x.fillRect(0, 0, W, H);
     x.save(); x.globalAlpha = 0.07; x.translate(880, 180); x.rotate(-0.25); box(-220, -70, 440, 150, 42, "#FFFFFF"); x.restore();
     x.save(); x.globalAlpha = 0.12; x.translate(150, 1760); x.rotate(-0.25); box(-210, -70, 420, 150, 42, "#FFD23F"); x.restore();
     // The mark (his pick C) and the name.
     const u = 112 / 96, mx = 330, my = 150;
     box(mx, my, 96 * u, 96 * u, 22 * u, "#FFFFFF");
-    box(mx + 16 * u, my + 18 * u, 64 * u, 22 * u, 8 * u, "#5A3FE0");
+    box(mx + 16 * u, my + 18 * u, 64 * u, 22 * u, 8 * u, "#4B2FD0");
     box(mx + 37 * u, my + 45 * u, 22 * u, 34 * u, 8 * u, "#FFD23F");
     x.fillStyle = "#FFFFFF"; x.textBaseline = "alphabetic"; x.textAlign = "left"; x.font = font(800, 96); x.fillText("Triviw", mx + 136, my + 92);
     // The card: lip, then face.
     const cx = 80, cy = 380, cw = 920, ch = 1040;
-    box(cx, cy + 18, cw, ch, 72, "#2C1A86"); box(cx, cy, cw, ch, 72, "#FFFFFF");
+    box(cx, cy + 18, cw, ch, 72, "#2A1788"); box(cx, cy, cw, ch, 72, "#FFFFFF");
     x.textAlign = "center"; x.fillStyle = "#5C5677"; x.font = font(700, 52); x.fillText(data.heading.replace(/^Triviw ?/, "") || "My score", W / 2, cy + 112);
     x.fillStyle = "#17122B"; x.font = font(800, 76);
     const words = String(data.name).split(" "), lines = []; let line = "";
@@ -2995,7 +3090,7 @@
       box(left + (i % 8) * (size + gap), top + r * (size + gap), size, size, 18, col);
     });
     void per;
-    x.textAlign = "center"; x.fillStyle = "#FFFFFF"; x.font = font(800, 84); x.fillText(data.ask ? data.ask.replace(/^Same tiles for you\. /, "") : "Can you beat me?", W / 2, 1590);
+    x.textAlign = "center"; x.fillStyle = "#FFFFFF"; x.font = font(800, 84); x.fillText(data.ask ? data.ask.replace(/ on the same tiles\?$/, "?") : "Can you beat me?", W / 2, 1590);
     x.fillStyle = "#FFD23F"; x.font = font(800, 60); x.fillText("triviw.vercel.app", W / 2, 1690);
   }
 
@@ -3064,7 +3159,7 @@
       h("h3", { text: card.label }),
       h("div", { class: "big", text: E.format(card.value, f) }),
       h("div", { class: "prop", text: deck.property || deck.name }),
-      card.detail ? h("p", { text: card.detail.replace(/\.?$/, ".") }) : null,
+      card.detail ? h("p", { text: card.detail.replace(/\.$/, "") }) : null,
       card.fact ? h("p", { class: "ru-detail-fact", text: card.fact }) : null,
       above || below ? h("div", { class: "ru-where" },
         above ? h("div", null, h("span", { text: "Above it: " }), h("b", { text: say(above) })) : null,
@@ -3083,7 +3178,7 @@
     const send = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send-report", text: "Email the report", disabled: true });
     const picks = kinds.map((k) => h("button", { class: "ru-pick", type: "button", role: "radio", "aria-checked": "false", text: k,
       onclick: (e) => { kind = k; picks.forEach((b) => b.setAttribute("aria-checked", String(b === e.currentTarget))); send.disabled = false; } }));
-    const note = h("textarea", { class: "ru-textarea", rows: "3", maxlength: "600", "aria-label": "What should it say? (optional)", placeholder: "What should it say? A link helps. (optional)" });
+    const note = h("textarea", { class: "ru-textarea", rows: "3", maxlength: "600", "aria-label": "What should it say? (optional)", placeholder: "What should it say? (optional)" });
     const after = h("p", { class: "ru-small", role: "status" });
     const text = () => [
       "Tile: " + card.label + " (" + card.id + ")",
@@ -3097,7 +3192,7 @@
       const href = "mailto:" + this.o.reportEmail + "?subject=" + encodeURIComponent(this.o.title + " mistake: " + card.label) + "&body=" + encodeURIComponent(text());
       const a = h("a", { href: href, style: "display:none" });
       this.el.append(a); a.click(); a.remove();
-      after.replaceChildren("Your email app should open with the report written; send it from there. If nothing opened, copy the report and email it to " + this.o.reportEmail + ". ",
+      after.replaceChildren("Nothing opened? Email it to " + this.o.reportEmail + " ",
         h("button", { class: "ru-link", type: "button", "data-act": "copy-report", text: "Copy the report",
           onclick: async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(text()); b.textContent = "Copied"; } catch (err) { b.textContent = "Couldn't copy"; } } }));
     });
@@ -3115,14 +3210,15 @@
     this.closeOverlay && this.closeOverlay();
     const top = this.track ? this.deck.top || "Highest" : "Highest", wide = this.el.clientWidth >= 900;
     const step = (n, strong, rest) => h("li", null, h("span", { class: "ru-num", text: String(n) }), h("span", null, h("b", { text: strong }), rest));
-    const got = h("button", { class: "ru-btn ru-btn-primary", type: "button", text: "Got it", onclick: () => close() });
+    const got = h("button", { class: "ru-btn", type: "button", text: "Got it", onclick: () => close() });
     const card = h("div", { class: "ru-hints-card", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-hints-title" },
       h("h2", { id: "ru-hints-title", text: "How to play" }),
       h("ol", null,
-        step(1, wide ? "Drag the tile" : "Pull the tile up.", wide ? " to the space where it belongs, or click a +." : " It sticks to the nearest space. Let go to place it, or tap a +."),
-        step(2, top + " goes at the top.", " A wrong tile costs a heart and moves to where it belongs."),
-        step(3, "Tap any tile on the path", " to read about it.")),
-      wide ? h("p", { class: "ru-keys", text: "Keys: arrows to choose a space, Enter to place it." }) : null,
+        step(1, wide ? "Drag the tile" : "Pull the tile up", wide ? " to where it belongs, or click a +" : " and let go where it belongs, or tap a +"),
+        step(2, top, " goes at the top"),
+        step(3, "A wrong tile", " costs a heart"),
+        step(4, wide ? "Click a tile" : "Tap a tile", " on the path to read about it")),
+      wide ? h("p", { class: "ru-keys", text: "Keys: arrows to choose a space, Enter to place it" }) : null,
       got);
     const close = this.overlay(card, null, false);
     got.focus({ preventScroll: true });
@@ -3134,7 +3230,7 @@
     version: VERSION,
     // For src/more.js (the extra ways to play, Friends, saved progress): the app and its helpers.
     _: { SAY: SAY, App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars,
-      PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars, endArt: endArt, MEDALS: MEDALS, hoursLeftFn: hoursLeft },
+      PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars, endArt: endArt, MEDALS: MEDALS, hoursLeftFn: hoursLeft, win: win },
     fitText: fitText,
     spring: spring,
     icons: ICONS,
@@ -3153,10 +3249,12 @@
  * fire. Polish it. Make a better animation, more realistic. The animation duration can be longer.
  * Make all the necessary versions of the animation. Also the freezing part.").
  *
- * The body is drawn by a small program on the graphics chip, so it is a real, licking flame made of
- * gel: tongues that rise and fall on their own clocks, a hot core that lags the body, a wet shine
- * that slides as it moves, blobs that neck and pinch off the tip. Round it, on an ordinary canvas:
- * sparks, smoke, snow, shards and drips. Where the chip's drawing isn't available, or the player
+ * The body is drawn by a small program on the graphics chip. His note after trying it (9 Nov 2026): "when
+ * I click it, it becomes so distorted that it does not look like a fire at all. The movements can be
+ * minimal while looking realistic, polished and detailed." So the outline of the fire always stays the
+ * outline of a fire: it breathes and sways a little, and the life is in the detail inside it: nested
+ * layers of heat, fine threads rising, small licks at the edge. A tap is a small flare. Round it, on an
+ * ordinary canvas: embers, smoke, snow, shards and drips. Where the chip's drawing isn't available, or the player
  * asked for less motion, a picture of the same fire stands in (fire/*.webp), and every moment still
  * resolves on time.
  *
@@ -3169,7 +3267,8 @@
  *   await f.thaw();          // the ember beats, the ice cracks, shards, it comes back     4.2 s
  *   await f.breakDown();     // it falters, tries twice, goes out; smoke; a grey ember     5.4 s
  *   await f.relight();       // a spark on the ember, hiccups, a new flame                 3.8 s
- *   f.tap(); f.destroy();
+ *   f.tap();             // a small flare
+ *   f.destroy();
  *   Triviw.Flame.icon(state, size, tier)          // a still picture for small places
  *   await Triviw.Flame.paint(ctx, cx, baseY, h, state, tier)  // on a canvas (the share card)
  *   Triviw.Flame.tierOf(days)                     // 0-4: the fire grows with the streak
@@ -3203,7 +3302,6 @@ uniform vec4 uShape;  // height, width, side tongues, licks
 uniform vec4 uSp;     // how far the spine is pushed sideways at a quarter, half, 3/4 and the tip
 uniform vec4 uHeat;   // heat, pilot light (blue foot), ember, aura (violet edge)
 uniform vec4 uFx;     // ice front, ash, gold, glint position
-uniform vec3 uBlob[8];
 uniform float uPx;    // world units per pixel
 uniform float uSeed;
 
@@ -3222,18 +3320,17 @@ vec3 voro(vec2 x){vec2 n=floor(x),f=fract(x);float a=8.,b=8.,id=0.;
 float spine(float v){float c=0.;c=mix(c,uSp.x,S(0.,.25,v));c=mix(c,uSp.y,S(.25,.5,v));c=mix(c,uSp.z,S(.5,.75,v));c=mix(c,uSp.w,S(.75,1.,v));return c;}
 float prof(float v){v=clamp(v,0.,1.);return sqrt(v)*pow(1.-v,1.15)*1.16;}
 
-// One teardrop of flame with licks running up each side.
+// One teardrop of flame. Its sides breathe a little; small licks run up the edge, more near the tip.
 float drop(vec2 p,float H,float W,float lick,float s,float lod){
   float v=(p.y+.03)/(H+.03);
   float c=spine(v)*(H/uShape.x);
   float q=p.x-c;
   float t=uT;
-  float lL=n2(vec2(v*2.3-t*1.25,s+3.1),lod)-.5,lR=n2(vec2(v*2.3-t*1.37,s+17.9),lod)-.5;
-  float wob=sin(v*7.-t*5.2+s)*.12+sin(v*13.-t*9.1+s*2.)*.05;
-  float gr=S(.08,.55,v);
   float w0=prof(v)*W;
-  float k=mix(lL,lR,S(-.5,.5,q/max(w0,.02)));
-  float w=w0*(1.+gr*lick*(k*1.5+wob));
+  float side=clamp(q/max(w0,.17),-1.2,1.2);
+  float k=n2(vec2(v*2.6-t*.9,s+3.1+side*2.),lod)-.5;
+  float w=w0*(1.+S(.1,.7,v)*lick*k*.5);
+  if(lod<.5)w+=(vn(vec2(v*9.-t*2.,s+41.+side*2.2))-.5)*S(.3,.7,v)*(1.-S(.82,1.,v))*.07*W*min(lick,1.2);
   float e=.035;
   float d=sqrt(q*q+e*e)-e-w;
   if(v<0.)d=sqrt(q*q+(p.y+.03)*(p.y+.03)+e*e)-e;
@@ -3242,17 +3339,19 @@ float drop(vec2 p,float H,float W,float lick,float s,float lod){
 }
 vec2 map(vec2 p){
   float H=uShape.x,W=uShape.y,tg=uShape.z,fl=uShape.w,t=uT;
+  // The air bends the upper half: one soft, slow curve, not a wobble.
+  float v0=clamp(p.y/H,0.,1.);
+  p.x+=(n2(vec2(p.y*2.2-t*.8,uSeed+2.),0.)-.5)*.13*v0*v0*min(fl,1.2);
   float d=drop(p,H,W,fl,uSeed,0.);
   if(tg>.01){
-    float h1=H*(.44+.2*sin(t*2.13+uSeed)+.09*sin(t*5.3))*tg;
-    float h2=H*(.52+.22*sin(t*1.71+uSeed*2.)+.08*sin(t*6.1+1.))*tg;
-    vec2 q1=p-vec2(-.15*W/.74,0.);q1.x+=q1.y*.36;
-    vec2 q2=p-vec2(.18*W/.74,0.);q2.x-=q2.y*.30;
-    d=smin(d,drop(q1,max(h1,.05),W*.6,fl*1.2,uSeed+5.,1.),.09);
-    d=smin(d,drop(q2,max(h2,.05),W*.58,fl*1.2,uSeed+9.,1.),.09);
+    float h1=H*(.5+.055*sin(t*1.33+uSeed)+.02*sin(t*3.1))*tg;
+    float h2=H*(.58+.06*sin(t*1.11+uSeed*2.)+.02*sin(t*3.7+1.))*tg;
+    vec2 q1=p-vec2(-.17*W/.74,0.);q1.x+=q1.y*.3;
+    vec2 q2=p-vec2(.19*W/.74,0.);q2.x-=q2.y*.26;
+    d=smin(d,drop(q1,max(h1,.05),W*.58,fl*.9,uSeed+5.,1.),.08);
+    d=smin(d,drop(q2,max(h2,.05),W*.56,fl*.9,uSeed+9.,1.),.08);
   }
-  for(int i=0;i<8;i++){vec3 b=uBlob[i];if(b.z>0.){d=smin(d,length(p-b.xy)-b.z,.08);}}
-  float dc=drop(p-vec2(uSp.x*.25,0.),H*.66,W*.58,fl*.8,uSeed+21.,1.);
+  float dc=drop(p-vec2(uSp.x*.25,0.),H*.64,W*.56,fl*.9,uSeed+21.,1.);
   return vec2(d,dc);
 }
 vec3 ramp(float h){
@@ -3275,17 +3374,23 @@ void main(){
   float d=m.x,dc=m.y;
   if(frozen>.01){vec3 v0=voro(p*11.+3.);d-=frozen*(.008*S(.5,.1,v0.x)+.004);}
   float px=uPx;
-  float a=1.-S(-px,px,d);
   float H=uShape.x;
   float v=clamp(p.y/H,0.,1.2);
+  // A real flame's top melts into the air; its sides stay clean.
+  float soft=px+v*v*.016;
+  float a=1.-S(-soft,soft,d);
   vec3 col=vec3(0.);
   float th=clamp(-d/.19,0.,1.);
   float core=S(0.,.16,-dc);
   if(a>.001){
     float z=S(0.,1.,th);z=sqrt(max(0.,1.-(1.-z)*(1.-z)));
     vec3 n=normalize(vec3(-dFdx(z)/px*.14,-dFdy(z)/px*.14,1.));
-    float fl=n2(p*vec2(3.4,1.5)-vec2(0.,uT*1.9),0.)-.5;
-    float heat=(th*(1.-.34*v)*.70+core*.46*(1.-.25*v)+fl*.36*th)*uHeat.x;
+    float fl=n2(p*vec2(4.2,1.8)-vec2(0.,uT*1.15),0.)-.5;
+    // Heat, in layers: flowing tongues of it nested inside each other, and fine threads rising through them.
+    float th2=clamp(th+fl*.2,0.,1.);
+    float thr=(vn(vec2((p.x-spine(v)*.9)*31.,p.y*1.5-uT*.9))-.5)*.65+(vn(vec2((p.x-spine(v)*.9)*62.,p.y*2.6-uT*1.2))-.5)*.35;
+    float band=S(.26,.34,th2)*.05+S(.5,.58,th2)*.06+S(.72,.8,th2)*.045;
+    float heat=(th2*(1.-.3*v)*.64+core*.42*(1.-.25*v)+band+thr*.11*S(.03,.4,th)*(1.-core*.6))*uHeat.x;
     vec3 fire=ramp(heat);
     if(gold>0.)fire=mix(fire,goldRamp(heat*1.08),gold);
     if(uHeat.y>0.)fire=mix(fire,vec3(.25,.42,1.),S(.24,.02,v)*(1.-core*.7)*uHeat.y*.9);
@@ -3293,15 +3398,15 @@ void main(){
     fire=mix(fire,fire*vec3(.86,.48,.52),fres*.5);
     vec3 L=normalize(vec3(-.48,.6,.64)),V=vec3(0.,0.,1.),Hv=normalize(L+V);
     float ndh=max(dot(n,Hv),0.);
-    vec3 c=fire+vec3(1.,.97,.92)*(pow(ndh,120.)*1.1+pow(ndh,16.)*.22);
-    c+=vec3(1.,.55,.2)*pow(max(dot(n,normalize(vec3(.62,-.42,.55))),0.),5.)*.22;
-    c=mix(c,mix(vec3(.55,.05,.14),vec3(.42,.12,.72),uHeat.w),S(-.018,-.004,d)*.7);
+    vec3 c=fire+vec3(1.,.97,.92)*(pow(ndh,110.)*.42+pow(ndh,14.)*.07);
+    c+=vec3(1.,.55,.2)*pow(max(dot(n,normalize(vec3(.62,-.42,.55))),0.),5.)*.12;
+    c=mix(c,mix(vec3(.66,.08,.12),vec3(.42,.12,.72),uHeat.w),S(-.034,-.002,d)*.5);
     if(ash>0.){
       float lum=dot(c,vec3(.3,.55,.15));
       vec3 g=mix(vec3(.15,.14,.18),vec3(.50,.48,.54),lum);
       vec2 eq=p-vec2(0.,H*.34);
-      vec3 vo=voro(p*11.+uSeed);
-      float em=exp(-dot(eq,eq)*20.)*ember*(.3+1.7*S(.07,.0,vo.y));
+      vec3 vo=voro((p+vec2(vn(p*5.+3.),vn(p*5.+11.))*.1)*vec2(9.,14.)+uSeed);
+      float em=exp(-dot(eq,eq)*30.)*ember*(.2+1.5*S(.05,.0,vo.y))*(.6+.4*vo.z);
       c=mix(c,g,ash)+vec3(1.,.36,.06)*em*ash;
     }
     if(frozen>.001){
@@ -3326,18 +3431,18 @@ void main(){
       cIce=mix(cIce,vec3(1.,.55,.16),clamp(em*1.6,0.,.9));
       cIce=mix(cIce,vec3(.15,.40,.78),S(-.014,-.003,d)*.8);
       c=mix(c,cIce,frozen);
-      float band=exp(-sq((p.y+n0*.16-front)/.02))*(1.-S(.9,1.,ice));
-      c=mix(c,vec3(.94,.99,1.),band*.85);
+      float band=exp(-sq((p.y+n0*.16-front)/.012))*(1.-S(.9,1.,ice));
+      c=mix(c,vec3(.94,.99,1.),band*.4);
     }
     col=c;
   }
-  float g0=exp(-max(d,0.)*9.)*.24*uHeat.x*(1.-S(-.22,0.,far));
+  float g0=exp(-max(d,0.)*9.)*.24*uHeat.x*(1.-S(-.22,0.,far))*S(-.24,-.05,p.y);
   vec3 gc=vec3(1.,.5,.16);
   if(gold>0.)gc=mix(gc,vec3(1.,.8,.25),gold);
   gc=mix(gc,vec3(.62,.36,1.),uHeat.w);
   gc=mix(gc,vec3(.5,.8,1.),clamp(ice*1.2,0.,1.));
   g0*=1.-ash*.82;
-  float sh=exp(-sq(p.x/(.34+.2*H))-sq((p.y+.02)/.05))*.18;
+  float sh=exp(-sq(p.x/(.34+.2*H))-sq((p.y+.02)/.07))*.14;
   float dn=(hash(gl_FragCoord.xy*.37)-.5)/255.;
   vec3 oc=col*a+gc*g0*(1.-a);
   float oa=a+g0*(1.-a);
@@ -3367,7 +3472,7 @@ void main(){
         gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
         const a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
         const u = {};
-        ["uView", "uT", "uShape", "uSp", "uHeat", "uFx", "uPx", "uSeed", "uBlob"].forEach((n) => { u[n] = gl.getUniformLocation(pr, n); });
+        ["uView", "uT", "uShape", "uSp", "uHeat", "uFx", "uPx", "uSeed"].forEach((n) => { u[n] = gl.getUniformLocation(pr, n); });
         // A graphics reset (a phone back from the background, say): drop this context; the next frame makes a new one.
         cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (GL.canvas === cv) { GL.gl = null; GL.u = null; GL.canvas = null; } });
         this.canvas = cv; this.gl = gl; this.u = u;
@@ -3394,7 +3499,6 @@ void main(){
       gl.uniform4f(u.uFx, s.ice, s.ash, s.gold, s.glint);
       gl.uniform1f(u.uPx, VW / w);
       gl.uniform1f(u.uSeed, s.seed);
-      gl.uniform3fv(u.uBlob, s.blob);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
   };
@@ -3405,9 +3509,9 @@ void main(){
 
   // ---- what each mood aims for --------------------------------------------------------------
   const MOOD = {
-    lit: { h: 1.1, w: 0.74, tg: 1, fl: 1, heat: 1, cool: 0, tempo: 1, ice: 0, ash: 0, ember: 0, rate: 1 },
-    dozing: { h: 0.6, w: 0.6, tg: 0.5, fl: 0.45, heat: 0.92, cool: 0, tempo: 0.6, ice: 0, ash: 0, ember: 0, rate: 0 },
-    risk: { h: 0.74, w: 0.58, tg: 0.72, fl: 1.5, heat: 0.92, cool: 0, tempo: 1.3, ice: 0, ash: 0, ember: 0, rate: 0.35 },
+    lit: { h: 1.1, w: 0.74, tg: 1, fl: 1, heat: 1, cool: 0, tempo: 0.92, ice: 0, ash: 0, ember: 0, rate: 1 },
+    dozing: { h: 0.66, w: 0.5, tg: 0.86, fl: 0.7, heat: 0.92, cool: 0, tempo: 0.55, ice: 0, ash: 0, ember: 0, rate: 0 },
+    risk: { h: 0.76, w: 0.52, tg: 0.86, fl: 1.1, heat: 0.92, cool: 0, tempo: 1.3, ice: 0, ash: 0, ember: 0, rate: 0.35 },
     frozen: { h: 1.04, w: 0.72, tg: 1, fl: 1, heat: 1, cool: 0, tempo: 0, ice: 1.4, ash: 0, ember: 0.1, rate: 0 },
     broken: { h: 0.3, w: 0.5, tg: 0.35, fl: 0.2, heat: 0.7, cool: 0, tempo: 0.5, ice: 0, ash: 1, ember: 0.34, rate: 0 }
   };
@@ -3511,8 +3615,7 @@ void main(){
     this.lean = sp(0);
     this.nodes = [0, 0, 0, 0].map(() => ({ x: 0, v: 0 }));
     this.p = { tg: m.tg, fl: m.fl, heat: m.heat, cool: m.cool, tempo: m.tempo, ice: m.ice, ash: m.ash, ember: m.ember, gold: lit ? tr.gold : 0, aura: lit ? tr.aura : 0, glint: -9 };
-    this.blobs = [];
-    this.blobArr = new Float32Array(24);
+    this.flare = 0;
     this.parts = [];
     this.scene = null;
     this.ov = {};     // what a scene asks for this frame, over the mood
@@ -3520,7 +3623,6 @@ void main(){
     this.clockShiver = 0;
     this.nextGesture = rnd(2.5, 5);
     this.nextGlint = rnd(1.2, 2.6);
-    this.nextBlob = rnd(0.8, 2);
     this.emberPhase = 0;
     this.acc = { spark: 0, smoke: 0, mist: 0, snow: 0 };
     try { this.render(); } catch (e) { /* the next frame tries again */ }
@@ -3531,12 +3633,12 @@ void main(){
         this.io.observe(this.el);
       }
     }
-    // The fire leans away from a pointer that comes close, and a poke sets it wobbling.
+    // The fire leans a touch away from a pointer that comes close.
     this.onMove = (e) => {
       const r = this.el.getBoundingClientRect();
       const dx = (e.clientX - (r.left + r.width / 2)) / Math.max(r.width, 1), dy = (e.clientY - (r.top + r.height / 2)) / Math.max(r.height, 1);
       const near = clamp(1.4 - Math.hypot(dx, dy), 0, 1);
-      this.push = -clamp(dx, -1, 1) * near * 0.22;
+      this.push = -clamp(dx, -1, 1) * near * 0.07;
     };
     if (root.matchMedia && root.matchMedia("(pointer: fine)").matches) root.addEventListener("pointermove", this.onMove, { passive: true });
   }
@@ -3594,10 +3696,9 @@ void main(){
     wake();
     if (this.state === "frozen") { this.p.ember = Math.min(0.7, this.p.ember + 0.34); this.p.glint = -1; this.burst("snow", 5); return; }
     if (this.state === "broken") { this.p.ember = Math.min(1, this.p.ember + 0.5); this.burst("spark", 3); return; }
-    this.H.v -= 3.4; this.W.v += 1.6;
-    this.nodes.forEach((n, i) => { n.v += rnd(-1, 1) * (i + 1) * 1.4; });
-    this.tossBlob(1);
-    this.burst("spark", 6);
+    // A small flare: it stands a little taller and burns a little brighter, then settles.
+    this.flare = 1;
+    this.burst("spark", 4, { wide: 0.14, speed: 1, life: 1.3 });
   };
   // A streak freeze earned: a breath of frost round the fire.
   Flame.prototype.kiss = function () { if (!this.still && !this.dead) { this.burst("snow", 12); this.ring("#9CD6FF", 3, 0.8, 0.8); } };
@@ -3631,19 +3732,13 @@ void main(){
         this.spawn({ k: "drip", x: rnd(-0.36, 0.36), y: rnd(0.3, H * 0.9), vx: rnd(-0.08, 0.08), vy: rnd(-0.2, 0.1), g: -3.8, r: rnd(0.016, 0.032), life: rnd(0.5, 1) });
       } else if (kind === "confetti") {
         const ang = rnd(0, Math.PI), v = rnd(1.1, 3);
-        const cs = ["#FF5A5F", "#FFD23F", "#5A3FE0", "#3FDD9B", "#FF8FC0", "#39A7FF"];
+        const cs = ["#FF5A5F", "#FFD23F", "#7C63FF", "#3FDD9B", "#FF8FC0", "#39A7FF"];
         this.spawn({ k: "conf", col: cs[(Math.random() * cs.length) | 0], x: rnd(-0.2, 0.2), y: H * 0.8, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, g: -2.3, drag: 1.1, r: rnd(0.026, 0.05), life: rnd(1.6, 2.8), rot: rnd(0, 6), spin: rnd(-11, 11) });
       }
     }
   };
   Flame.prototype.ring = function (col, w, life, max) { this.spawn({ k: "ring", col: col, r: 0.1, max: max || 1.25, life: life || 0.8, w: w || 5, y: 0 }); };
   Flame.prototype.puff = function (x, y, big) { this.spawn({ k: "smoke", x: x, y: y, vx: rnd(-0.03, 0.03), vy: rnd(0.34, 0.52), r: big ? rnd(0.05, 0.08) : rnd(0.03, 0.055), grow: 0.1, life: rnd(1.5, 2.6), a: big ? 0.3 : 0.2 }); };
-  Flame.prototype.tossBlob = function (power) {
-    if (this.blobs.length >= 8) return;
-    const H = this.H.x, tip = this.nodes[3].x;
-    this.blobs.push({ x: tip, y: H - 0.05, vx: rnd(-0.2, 0.2) * power, vy: rnd(1.5, 2.05) * power, r: rnd(0.05, 0.085), r0: 0, age: 0, life: rnd(0.65, 1.05) });
-  };
-
   // ---- each frame -----------------------------------------------------------------------------
   Flame.prototype.step = function (dt) {
     const m = MOOD[this.state], tr = TIER[this.tier], lit = this.state === "lit", p = this.p;
@@ -3653,12 +3748,13 @@ void main(){
     const a = (k, base) => (ov[k] !== undefined ? ov[k] : base);
     const inFire = !this.scene ? lit : (ov.lit !== undefined ? ov.lit : false);
     // Size, with jelly: a stretched flame thins, a squashed one spreads, and both wobble back.
-    const hT = a("h", m.h * (inFire ? tr.h : 1)), wT = a("w", m.w * (inFire ? tr.w : 1));
+    this.flare *= Math.exp(-3.4 * dt);
+    const hT = a("h", m.h * (inFire ? tr.h : 1)) + this.flare * 0.09 * (inFire || this.state === "lit" ? 1 : 0.7), wT = a("w", m.w * (inFire ? tr.w : 1));
     this.H.t = hT;
     const vol = Math.sqrt(clamp(m.h * (inFire ? tr.h : 1) / Math.max(this.H.x, 0.1), 0.55, 1.5));
     this.W.t = wT * (ov.noVol ? 1 : vol);
-    spring(this.H, ov.hk || 95, ov.hc || 9.5, dt);
-    spring(this.W, 70, 10, dt);
+    spring(this.H, ov.hk || 80, ov.hc || 13, dt);
+    spring(this.W, 60, 13, dt);
     p.tg = towards(p.tg, a("tg", m.tg * (inFire ? tr.tg : 1)), 5, dt);
     p.fl = towards(p.fl, a("fl", m.fl), 6, dt);
     p.heat = towards(p.heat, a("heat", m.heat), ov.heatRate || 7, dt);
@@ -3672,25 +3768,18 @@ void main(){
     this.t += dt * p.tempo;
     const clock = this.t;
     // Wind and sway, felt from the bottom of the flame up: each part of the spine chases the one below.
-    const wind = (Math.sin(clock * 1.27 + this.seed) * 0.62 + Math.sin(clock * 2.91 + this.seed * 2) * 0.28 + Math.sin(clock * 5.7) * 0.1) * p.fl;
+    const wind = (Math.sin(clock * 1.07 + this.seed) * 0.7 + Math.sin(clock * 2.31 + this.seed * 2) * 0.3) * Math.min(p.fl, 1.2);
     this.lean.t = a("lean", 0) + (this.push || 0);
     spring(this.lean, 26, 6, dt);
     let prev = 0;
     this.nodes.forEach((n, i) => {
-      const f = (i + 1) / 4, target = prev * 0.92 + (this.lean.x * f * f * 1.6 + wind * 0.11 * f * f * Math.min(1, this.H.x)) / (1 + i * 0.25);
-      n.v += ((target - n.x) * (70 - i * 13) - n.v * (7.5 - i * 0.9)) * dt;
+      const f = (i + 1) / 4, target = prev * 0.92 + (this.lean.x * f * f * 1.6 + wind * 0.05 * f * f * Math.min(1, this.H.x)) / (1 + i * 0.25);
+      n.v += ((target - n.x) * (70 - i * 13) - n.v * (11 - i * 0.9)) * dt;
       n.x += n.v * dt;
       if (this.shiver) n.x += Math.sin(this.clockShiver * (61 + i * 13)) * this.shiver * 0.018 * f;
       prev = n.x;
     });
     this.clockShiver = (this.clockShiver || 0) + dt;
-    // Blobs leave the tip, neck, pinch off and shrink away.
-    this.blobs.forEach((b) => {
-      b.age += dt; b.vy -= 1.1 * dt; b.vx *= 1 - 0.8 * dt; b.y += b.vy * dt; b.x += b.vx * dt;
-      const k = b.age / b.life;
-      b.r0 = k < 0.2 ? b.r * ease(k / 0.2) : k > 0.7 ? b.r * (1 - ease((k - 0.7) / 0.3)) : b.r;
-    });
-    this.blobs = this.blobs.filter((b) => { if (b.age < b.life) return true; if (this.parts.length < 120) this.spawn({ k: "spark", c: "y", x: b.x, y: b.y, vx: rnd(-0.3, 0.3), vy: rnd(0.1, 0.5), r: 0.018, life: 0.5, g: 0, drag: 1 }); return false; });
     // A little life of its own when nothing is happening.
     if (!this.scene) this.idle(dt);
     // Particles.
@@ -3707,24 +3796,22 @@ void main(){
 
   Flame.prototype.idle = function (dt) {
     const st = this.state, p = this.p, tr = TIER[this.tier];
-    this.nextGesture -= dt; this.nextBlob -= dt; this.nextGlint -= dt;
+    this.nextGesture -= dt; this.nextGlint -= dt;
     if (st === "lit") {
-      this.acc.spark += dt * 1.1 * tr.embers;
-      while (this.acc.spark > 1) { this.acc.spark -= 1; this.burst("spark", 1, { wide: 0.18, speed: 1.05, y: this.H.x * rnd(0.6, 0.98), life: 1.25 }); }
-      if (this.nextBlob <= 0) { this.tossBlob(rnd(0.75, 1.05)); this.nextBlob = rnd(1.1, 3.2); }
+      this.acc.spark += dt * 0.8 * tr.embers;
+      while (this.acc.spark > 1) { this.acc.spark -= 1; this.burst("spark", 1, { wide: 0.14, speed: 0.95, y: this.H.x * rnd(0.6, 0.98), life: 1.3 }); }
       if (this.nextGesture <= 0) {
-        const g = Math.random();
-        if (g < 0.4) { this.H.v += 3.6; this.burst("spark", 4); }
-        else if (g < 0.75) { this.lean.v += rnd(-1.6, 1.6) * 3; }
-        else { this.H.v -= 2.8; setTimeout(() => { if (!this.dead) this.H.v += 5; }, 170); }
-        this.nextGesture = rnd(2.6, 6.2);
+        // Now and then a soft draught: never more than the fire would do on its own.
+        if (Math.random() < 0.5) { this.H.v += 0.55; this.burst("spark", 2, { wide: 0.14, speed: 1 }); }
+        else this.lean.v += rnd(-1, 1);
+        this.nextGesture = rnd(2.8, 6.4);
       }
     } else if (st === "dozing") {
-      if (this.nextGesture <= 0) { this.H.v += 0.9; this.nextGesture = rnd(3.4, 6.5); }
+      if (this.nextGesture <= 0) { this.H.v += 0.35; this.nextGesture = rnd(3.4, 6.5); }
     } else if (st === "risk") {
       this.acc.spark += dt * 0.5;
       while (this.acc.spark > 1) { this.acc.spark -= 1; this.burst("spark", 1, { wide: 0.2, speed: 0.8, life: 0.9 }); }
-      if (this.nextGesture <= 0) { this.H.v -= 3.8; p.heat -= 0.12; setTimeout(() => { if (!this.dead) this.H.v += 4.4; }, 190); this.nextGesture = rnd(1.3, 3.1); }
+      if (this.nextGesture <= 0) { this.H.v -= 0.9; p.heat -= 0.09; setTimeout(() => { if (!this.dead) this.H.v += 1.2; }, 190); this.nextGesture = rnd(1.6, 3.4); }
     } else if (st === "frozen") {
       this.emberPhase += dt;
       p.ember = 0.1 + Math.pow(Math.max(0, Math.sin(this.emberPhase * 1.75)), 22) * 0.18 + Math.max(0, p.ember - 0.1 - Math.pow(Math.max(0, Math.sin(this.emberPhase * 1.75)), 22) * 0.18) * Math.exp(-3.2 * dt);
@@ -3750,36 +3837,36 @@ void main(){
     if (k === "extend") {
       ov.lit = true;
       ov.cool = 0;
-      if (t < 0.5) { ov.h = lerp(0.74, 0.46, ease(t / 0.5)); ov.w = 0.86; ov.noVol = true; ov.heat = 0.92; ov.tg = 0.6; ov.fl = 0.5; ov.lean = 0; if ((s.fired.s = (s.fired.s || 0) + dt) > 0.022) { s.fired.s = 0; this.burst("suck", 1); } }
-      if (this.once("launch", 0.5)) { this.H.v += 10; this.burst("spark", 34, { wide: 0.42, speed: 2.7, life: 1.5 }); this.ring("#FFB21E", 6, 0.9); for (let i = 0; i < 3; i++) this.tossBlob(1.25); }
-      if (t >= 0.5 && t < 0.78) { ov.h = 1.82; ov.w = 0.6; ov.noVol = true; ov.heat = 1.28; ov.tg = 1.2; ov.fl = 1.4; ov.tempo = 2.1; }
-      if (t >= 0.78 && t < 2) { ov.h = lerp(1.3, 1.16, seg(0.78, 2, t)); ov.heat = lerp(1.2, 1.04, seg(0.78, 2, t)); ov.fl = 1.3; ov.tempo = 1.5; }
-      if (this.once("again", 1.15)) this.burst("spark", 14, { wide: 0.3, speed: 2 });
+      if (t < 0.5) { ov.h = lerp(0.74, 0.6, ease(t / 0.5)); ov.w = 0.78; ov.noVol = true; ov.heat = 0.92; ov.tg = 0.6; ov.fl = 0.6; ov.lean = 0; if ((s.fired.s = (s.fired.s || 0) + dt) > 0.022) { s.fired.s = 0; this.burst("suck", 1); } }
+      if (this.once("launch", 0.5)) { this.H.v += 2.2; this.burst("spark", 22, { wide: 0.3, speed: 2.1, life: 1.5 }); this.ring("#FFB21E", 5, 0.9); }
+      if (t >= 0.5 && t < 0.85) { ov.h = 1.34; ov.w = 0.68; ov.noVol = true; ov.heat = 1.2; ov.tg = 1.08; ov.fl = 1.05; ov.tempo = 1.35; }
+      if (t >= 0.85 && t < 2) { ov.h = lerp(1.24, 1.14, seg(0.85, 2, t)); ov.heat = lerp(1.14, 1.03, seg(0.85, 2, t)); ov.fl = 1; ov.tempo = 1.15; }
+      if (this.once("again", 1.15)) this.burst("spark", 8, { wide: 0.2, speed: 1.5 });
     } else if (k === "milestone") {
       const lv = this.tierNext || 0, end = s.dur;
       ov.lit = true; ov.cool = 0;
-      if (t < 0.7) { ov.h = lerp(0.9, 0.42, ease(t / 0.7)); ov.w = 0.9; ov.noVol = true; ov.heat = 0.95; ov.tg = 0.5; ov.fl = 0.5; if ((s.fired.s = (s.fired.s || 0) + dt) > 0.014) { s.fired.s = 0; this.burst("suck", 2); } }
-      if (this.once("l1", 0.7)) { this.H.v += 12; this.burst("spark", 40, { wide: 0.44, speed: 3, life: 1.6 }); this.ring("#FFB21E", 6, 1); }
-      if (t >= 0.7 && t < 1.05) { ov.h = 1.72; ov.w = 0.62; ov.noVol = true; ov.heat = 1.3; ov.tempo = 2.2; ov.gold = 0.5; ov.fl = 1.4; }
-      if (t >= 1.05 && t < 1.85) { ov.h = lerp(1.22, 0.54, ease(seg(1.05, 1.85, t))); ov.gold = lerp(0.5, 0.75, seg(1.05, 1.85, t)); ov.heat = 1.08; ov.w = lerp(0.72, 0.9, seg(1.05, 1.85, t)); ov.noVol = true; if (t > 1.5 && (s.fired.s = (s.fired.s || 0) + dt) > 0.012) { s.fired.s = 0; this.burst("suck", 2); } }
-      if (this.once("l2", 1.85)) { this.H.v += 14; this.burst("spark", 70 + lv * 14, { wide: 0.5, speed: 3.6, life: 2 }); this.burst("confetti", 34 + lv * 10); this.ring("#FFD23F", 8, 1.2, 1.3); this.ring("#FFFFFF", 4, 0.7, 0.9); for (let i = 0; i < 4; i++) this.tossBlob(1.35); }
-      if (t >= 1.85 && t < 2.3) { ov.h = 1.92; ov.w = 0.66; ov.noVol = true; ov.heat = 1.4; ov.gold = 1; ov.tempo = 2.4; ov.fl = 1.5; ov.aura = lv >= 4 ? 1 : 0; }
+      if (t < 0.7) { ov.h = lerp(0.96, 0.66, ease(t / 0.7)); ov.w = 0.82; ov.noVol = true; ov.heat = 0.95; ov.tg = 0.55; ov.fl = 0.6; if ((s.fired.s = (s.fired.s || 0) + dt) > 0.014) { s.fired.s = 0; this.burst("suck", 2); } }
+      if (this.once("l1", 0.7)) { this.H.v += 2.6; this.burst("spark", 30, { wide: 0.34, speed: 2.4, life: 1.6 }); this.ring("#FFB21E", 6, 1); }
+      if (t >= 0.7 && t < 1.05) { ov.h = 1.34; ov.w = 0.7; ov.noVol = true; ov.heat = 1.24; ov.tempo = 1.4; ov.gold = 0.5; ov.fl = 1.05; }
+      if (t >= 1.05 && t < 1.85) { ov.h = lerp(1.24, 0.72, ease(seg(1.05, 1.85, t))); ov.gold = lerp(0.5, 0.75, seg(1.05, 1.85, t)); ov.heat = 1.08; ov.w = lerp(0.72, 0.84, seg(1.05, 1.85, t)); ov.noVol = true; if (t > 1.5 && (s.fired.s = (s.fired.s || 0) + dt) > 0.012) { s.fired.s = 0; this.burst("suck", 2); } }
+      if (this.once("l2", 1.85)) { this.H.v += 3; this.burst("spark", 56 + lv * 12, { wide: 0.42, speed: 3, life: 2 }); this.burst("confetti", 34 + lv * 10); this.ring("#FFD23F", 8, 1.2, 1.3); this.ring("#FFFFFF", 4, 0.7, 0.9); }
+      if (t >= 1.85 && t < 2.3) { ov.h = 1.48; ov.w = 0.72; ov.noVol = true; ov.heat = 1.34; ov.gold = 1; ov.tempo = 1.5; ov.fl = 1.1; ov.aura = lv >= 4 ? 1 : 0; }
       if (t >= 2.3 && t < end - 1.2) {
-        ov.h = 1.4 + Math.sin(t * 4) * 0.05; ov.w = 0.8; ov.heat = 1.22; ov.gold = 1; ov.tempo = 1.7; ov.fl = 1.35; ov.tg = 1.2; ov.aura = lv >= 4 ? 1 : 0;
+        ov.h = 1.3 + Math.sin(t * 2.4) * 0.02; ov.w = 0.8; ov.heat = 1.18; ov.gold = 1; ov.tempo = 1.25; ov.fl = 1.05; ov.tg = 1.1; ov.aura = lv >= 4 ? 1 : 0;
         if ((s.fired.c = (s.fired.c || 0) + dt) > 0.05) { s.fired.c = 0; this.burst("spark", 2, { wide: 0.3, speed: 2.1, life: 1.5 }); }
       }
-      if (this.once("l3", 3.6) && lv >= 2) { this.burst("confetti", 20 + lv * 8); this.ring("#FFD23F", 5, 1, 1.1); this.H.v += 6; }
-      if (t >= end - 1.2) { const q = seg(end - 1.2, end, t); ov.gold = lerp(1, TIER[lv].gold, q); ov.aura = lerp(lv >= 4 ? 1 : 0, TIER[lv].aura, q); ov.h = lerp(1.4, 1.1 * TIER[lv].h, ease(q)); ov.heat = lerp(1.22, 1, q); }
+      if (this.once("l3", 3.6) && lv >= 2) { this.burst("confetti", 20 + lv * 8); this.ring("#FFD23F", 5, 1, 1.1); this.H.v += 1; }
+      if (t >= end - 1.2) { const q = seg(end - 1.2, end, t); ov.gold = lerp(1, TIER[lv].gold, q); ov.aura = lerp(lv >= 4 ? 1 : 0, TIER[lv].aura, q); ov.h = lerp(1.3, 1.1 * TIER[lv].h, ease(q)); ov.heat = lerp(1.18, 1, q); }
       if (t >= end - 0.05 && this.tierNext !== undefined) this.tier = this.tierNext;
     } else if (k === "freeze") {
       ov.noVol = true;
       if (t < 0.9) {
-        ov.h = lerp(1.1 * tr.h, 0.98, seg(0, 0.9, t)); ov.heat = lerp(1, 0.86, t / 0.9); ov.fl = lerp(1, 1.6, t / 0.9); ov.tempo = lerp(1, 1.5, t / 0.9); ov.tg = 1; ov.ice = 0; ov.ember = 0; ov.lit = true;
+        ov.h = lerp(1.1 * tr.h, 0.98, seg(0, 0.9, t)); ov.heat = lerp(1, 0.86, t / 0.9); ov.fl = lerp(1, 1.15, t / 0.9); ov.tempo = lerp(1, 1.3, t / 0.9); ov.tg = 1; ov.ice = 0; ov.ember = 0; ov.lit = true;
         this.shiver = seg(0.15, 0.9, t);
         if ((s.fired.s = (s.fired.s || 0) + dt) > 0.13) { s.fired.s = 0; this.burst("snow", 1); }
       } else {
         const q = seg(0.9, 3.4, t);
-        ov.ice = lerp(0, 1.14, Math.pow(q, 0.82)); ov.tempo = 1.1 * (1 - ease(seg(0.25, 0.96, q))); ov.tempoRate = 30; ov.h = 1.02 + Math.sin(q * Math.PI) * 0.1; ov.w = 0.74; ov.tg = 1; ov.heat = lerp(0.9, 1, q); ov.ember = 0.12; ov.fl = lerp(1.5, 1, q); ov.hk = 40; ov.hc = 12;
+        ov.ice = lerp(0, 1.14, Math.pow(q, 0.82)); ov.tempo = 1.1 * (1 - ease(seg(0.25, 0.96, q))); ov.tempoRate = 30; ov.h = 1.02 + Math.sin(q * Math.PI) * 0.1; ov.w = 0.74; ov.tg = 1; ov.heat = lerp(0.9, 1, q); ov.ember = 0.12; ov.fl = lerp(1.15, 1, q); ov.hk = 40; ov.hc = 12;
         this.shiver = (1 - q) * 0.7;
         if ((s.fired.s = (s.fired.s || 0) + dt) > 0.22 && q < 1) { s.fired.s = 0; this.burst("snow", 1); }
       }
@@ -3796,17 +3883,17 @@ void main(){
         beats.forEach((b, i) => { if (this.once("beat" + i, b)) { this.H.v -= 1.2 + i * 0.4; this.lean.v += i % 2 ? 2.2 : -2.2; this.burst("snow", 3 + i * 2); } });
         this.shiver = seg(0.9, 1.5, t) * 0.5;
       }
-      if (this.once("shatter", 1.5)) { this.burst("shard", 42); this.burst("snow", 8); this.burst("spark", 30, { wide: 0.5, speed: 3 }); this.ring("#9CD6FF", 6, 0.9, 1.25); this.ring("#FFB21E", 5, 0.8, 1); this.H.v += 11; this.burst("drip", 10); }
+      if (this.once("shatter", 1.5)) { this.burst("shard", 42); this.burst("snow", 8); this.burst("spark", 30, { wide: 0.5, speed: 3 }); this.ring("#9CD6FF", 6, 0.9, 1.25); this.ring("#FFB21E", 5, 0.8, 1); this.H.v += 2.6; this.burst("drip", 10); }
       if (t >= 1.5 && t < 4.2) {
         const q = seg(1.5, 4.2, t);
-        ov.lit = true; ov.ice = 0; ov.ember = 0; ov.tempo = lerp(2, 1, q); ov.tempoRate = 16;
-        ov.h = t < 1.82 ? 1.72 : lerp(1.28, 1.1 * tr.h, ease(q)); ov.w = t < 1.82 ? 0.62 : 0.76; ov.noVol = t < 1.82; ov.heat = lerp(1.3, 1, q); ov.fl = lerp(1.5, 1, q);
-        ov.lean = Math.sin((t - 1.5) * 13) * 0.2 * (1 - seg(1.5, 3, t));
+        ov.lit = true; ov.ice = 0; ov.ember = 0; ov.tempo = lerp(1.4, 1, q); ov.tempoRate = 16;
+        ov.h = t < 1.82 ? 1.36 : lerp(1.24, 1.1 * tr.h, ease(q)); ov.w = t < 1.82 ? 0.68 : 0.76; ov.noVol = t < 1.82; ov.heat = lerp(1.24, 1, q); ov.fl = lerp(1.1, 1, q);
+        ov.lean = Math.sin((t - 1.5) * 9) * 0.05 * (1 - seg(1.5, 3, t));
         if ((s.fired.d = (s.fired.d || 0) + dt) > 0.14 && t < 3) { s.fired.d = 0; this.burst("drip", 1); }
       }
     } else if (k === "break") {
       const tryAt = (a, b, from, to) => lerp(from, to, ease(seg(a, b, t)));
-      ov.ice = 0; ov.tempo = t < 3.4 ? 1.35 : 0.5; ov.fl = 1.5; ov.noVol = false;
+      ov.ice = 0; ov.tempo = t < 3.4 ? 1.2 : 0.5; ov.fl = 1.1; ov.noVol = false;
       if (t < 0.6) { ov.h = tryAt(0, 0.6, 1.08, 0.56); ov.heat = 0.92; ov.w = 0.72; ov.lit = true; }
       else if (t < 1.1) { ov.h = tryAt(0.6, 1.1, 0.56, 0.92); ov.heat = 0.96; ov.w = 0.66; }
       else if (t < 1.8) { ov.h = tryAt(1.1, 1.8, 0.92, 0.36); ov.heat = 0.86; ov.w = 0.6; ov.ash = seg(1.2, 1.8, t) * 0.3; }
@@ -3819,11 +3906,11 @@ void main(){
       if (t > 3.4 && (s.fired.p = (s.fired.p || 0) + dt) > 0.075) { s.fired.p = 0; this.puff(rnd(-0.02, 0.02), this.H.x * 0.95, t < 4.4); }
     } else if (k === "relight") {
       if (t < 0.9) { ov.h = 0.28; ov.w = 0.5; ov.ash = 1; ov.tempo = 0.5; ov.tg = 0.35; ov.fl = 0.3; ov.ember = 0.3 + 0.7 * ease(t / 0.9) * (0.7 + 0.3 * Math.sin(t * 22)); }
-      if (this.once("catch", 0.9)) { this.burst("spark", 10, { wide: 0.4, speed: 1.3, y: 0.2 }); this.H.v += 3.4; }
+      if (this.once("catch", 0.9)) { this.burst("spark", 10, { wide: 0.3, speed: 1.2, y: 0.2 }); this.H.v += 1.2; }
       if (t >= 0.9 && t < 1.5) { const q = seg(0.9, 1.5, t); ov.ash = lerp(0.9, 0.1, q); ov.h = lerp(0.3, 0.56, q); ov.w = 0.56; ov.heat = 0.95; ov.tg = 0.6; ov.ember = lerp(0.9, 0, q); ov.tempo = 1.3; }
-      if (t >= 1.5 && t < 2.3) { ov.ash = 0; ov.lit = true; const q = seg(1.5, 2.3, t); ov.h = 0.56 + Math.abs(Math.sin(q * 9)) * 0.36 * (0.5 + q * 0.5); ov.heat = lerp(1, 1.16, q); ov.tempo = 1.8; ov.w = 0.68; ov.fl = 1.3; ov.ember = 0; }
-      if (this.once("up", 2.3)) { this.H.v += 9; this.burst("spark", 30, { wide: 0.42, speed: 2.6, life: 1.5 }); this.ring("#FFB21E", 6, 0.9); this.tossBlob(1.2); }
-      if (t >= 2.3) { const q = seg(2.3, 3.8, t); ov.lit = true; ov.ash = 0; ov.ember = 0; ov.h = lerp(1.42, 1.1 * tr.h, ease(q)); ov.heat = lerp(1.2, 1, q); ov.tempo = lerp(1.7, 1, q); ov.fl = lerp(1.35, 1, q); }
+      if (t >= 1.5 && t < 2.3) { ov.ash = 0; ov.lit = true; const q = seg(1.5, 2.3, t); ov.h = 0.56 + q * 0.3 + Math.sin(q * 11) * 0.03; ov.heat = lerp(1, 1.12, q); ov.tempo = 1.25; ov.w = lerp(0.6, 0.72, q); ov.noVol = true; ov.tg = lerp(0.55, 0.9, q); ov.fl = 1.05; ov.ember = 0; }
+      if (this.once("up", 2.3)) { this.H.v += 2.4; this.burst("spark", 24, { wide: 0.32, speed: 2.2, life: 1.5 }); this.ring("#FFB21E", 6, 0.9); }
+      if (t >= 2.3) { const q = seg(2.3, 3.8, t); ov.lit = true; ov.ash = 0; ov.ember = 0; ov.h = lerp(1.3, 1.1 * tr.h, ease(q)); ov.w = lerp(0.72, 0.74 * tr.w, ease(q)); ov.noVol = true; ov.tg = lerp(0.9, tr.tg, q); ov.heat = lerp(1.16, 1, q); ov.tempo = lerp(1.25, 1, q); ov.fl = lerp(1.05, 1, q); }
     }
   };
 
@@ -3836,10 +3923,8 @@ void main(){
     const x = this.x, gw = Math.round(VW * px), gh = Math.round(VH * px);
     const sp = this.nodes.map((n) => n.x);
     const p = this.p;
-    const fl = Math.sin(this.t * 11.3) * Math.sin(this.t * 3.71) * 0.022 * Math.min(1.4, p.fl);
-    this.blobs.forEach((b, i) => { this.blobArr[i * 3] = b.x; this.blobArr[i * 3 + 1] = b.y; this.blobArr[i * 3 + 2] = b.r0; });
-    for (let i = this.blobs.length; i < 8; i++) this.blobArr[i * 3 + 2] = 0;
-    GL.draw({ t: this.t, h: Math.max(0.12, this.H.x * (1 + fl)), w: Math.max(0.3, this.W.x), tg: p.tg, fl: p.fl, sp: sp, heat: p.heat * (1 + fl * 1.4), cool: p.cool, ember: p.ember, aura: p.aura, ice: p.ice, ash: p.ash, gold: p.gold, glint: p.glint, seed: this.seed, blob: this.blobArr }, gw, gh);
+    const fl = Math.sin(this.t * 9.3) * Math.sin(this.t * 3.71) * 0.01 * Math.min(1.2, p.fl);
+    GL.draw({ t: this.t, h: Math.max(0.12, this.H.x * (1 + fl)), w: Math.max(0.3, this.W.x), tg: p.tg, fl: p.fl, sp: sp, heat: p.heat * (1 + fl * 1.4) + this.flare * 0.15, cool: p.cool, ember: p.ember, aura: p.aura, ice: p.ice, ash: p.ash, gold: p.gold, glint: p.glint, seed: this.seed }, gw, gh);
     x.setTransform(1, 0, 0, 1, 0, 0);
     x.clearRect(0, 0, full, full);
     x.drawImage(GL.canvas, 0, GL.canvas.height - gh, gw, gh, Math.round((VX - CX) * px), Math.round(full - (VY - CY + VH) * px), gw, gh);
@@ -3858,7 +3943,7 @@ void main(){
     this.parts.forEach((q) => {
       const k = q.age / q.life, f = 1 - k;
       if (q.k === "spark" || q.k === "suck") {
-        const a = q.k === "suck" ? Math.min(1, k * 4) * 0.9 : Math.min(1, f * 2.2);
+        const a = q.k === "suck" ? Math.min(1, k * 4) * 0.9 * (1 - k * k) : Math.min(1, f * 2.2);
         const qx = q.k === "suck" ? q.dx : q.x, qy = q.k === "suck" ? q.dy : q.y;
         const r = q.r * px * (q.k === "suck" ? 2.6 : 3) * (0.5 + f * 0.6);
         x.globalAlpha = a; x.drawImage(spark[q.c] || spark.o, X(qx) - r, Y(qy) - r, r * 2, r * 2);
@@ -3882,7 +3967,7 @@ void main(){
       } else if (q.k === "ring") {
         const r = lerp(q.r, q.max, 1 - Math.pow(f, 2.2));
         const wd = q.w * (px / 100) * (0.5 + f);
-        x.strokeStyle = q.col; x.globalAlpha = Math.min(0.34, f * 0.42); x.lineWidth = wd * 2.4; x.beginPath(); x.ellipse(X(0), Y(0), r * px, r * px * 0.22, 0, 0, TAU); x.stroke();
+        x.strokeStyle = q.col; x.globalAlpha = Math.min(0.2, f * 0.26); x.lineWidth = wd * 0.9; x.beginPath(); x.ellipse(X(0), Y(0), r * px, r * px * 0.22, 0, 0, TAU); x.stroke();
       }
     });
     x.globalAlpha = 1;
@@ -3908,8 +3993,8 @@ void main(){
     const tr = TIER[tier], lit = state === "lit", m = MOOD[state];
     const unit = h / UNIT;
     if (GL.ready()) {
-      const px = Math.min(unit, 620), gw = Math.round(VW * px), gh = Math.round(VH * px), blob = new Float32Array(24);
-      GL.draw({ t: 12.4, h: m.h * (lit ? tr.h : 1), w: m.w * (lit ? tr.w : 1), tg: m.tg * (lit ? tr.tg : 1), fl: m.fl, sp: [0.01, 0.03, 0.05, 0.09], heat: m.heat, cool: m.cool, ember: m.ember, aura: lit ? tr.aura : 0, ice: m.ice, ash: m.ash, gold: lit ? tr.gold : 0, glint: -9, seed: 3.7, blob: blob }, gw, gh);
+      const px = Math.min(unit, 620), gw = Math.round(VW * px), gh = Math.round(VH * px);
+      GL.draw({ t: 12.4, h: m.h * (lit ? tr.h : 1), w: m.w * (lit ? tr.w : 1), tg: m.tg * (lit ? tr.tg : 1), fl: m.fl, sp: [0.01, 0.03, 0.05, 0.09], heat: m.heat, cool: m.cool, ember: m.ember, aura: lit ? tr.aura : 0, ice: m.ice, ash: m.ash, gold: lit ? tr.gold : 0, glint: -9, seed: 3.7 }, gw, gh);
       const k = unit / px;
       ctx.drawImage(GL.canvas, 0, GL.canvas.height - gh, gw, gh, cx + VX * unit, baseY - (VY + VH) * unit, gw * k, gh * k);
       return true;
@@ -4029,6 +4114,7 @@ void main(){
     this.pageNow = { state: state, tab: null };
     if (this.armBack) this.armBack();
     if (again) this.clearLayers(); else this.leave();
+    this.skin("tot");
     this.el.dataset.state = state;
     if (this.el.dataset.paged !== undefined) { delete this.el.dataset.paged; if (this.el.dataset.scroll === "page") root.scrollTo(0, 0); }
     const box = h("div", { class: "ru-x ru-x-" + state }, kids);
@@ -4036,11 +4122,11 @@ void main(){
     return box;
   };
   // Classic's game header: Exit, the name and level, and what's counting on the right.
-  App.prototype.xHead = function (title, lvl, right) {
+  App.prototype.xHead = function (title, lvl, right, deckId) {
     return h("div", { class: "ru-info ru-xinfo" }, h("div", { class: "ru-bar" },
       h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": "Exit", title: "Exit", onclick: () => this.goBack() }, icon(T._.CROSS, 22, "currentColor", 3)),
-      h("div", { class: "ru-titlebox" }, h("h2", { class: "ru-title", text: title }),
-        lvl ? h("span", { class: "ru-title-level", role: "img", "aria-label": "Difficulty: " + LEVEL_NAMES[lvl], title: LEVEL_NAMES[lvl] }, T._.levelBars(lvl)) : null),
+      h("div", { class: "ru-titlebox" }, deckId ? h("span", { class: "ru-gameart", "aria-hidden": "true" }, T._.win(deckId, 62)) : null, h("h2", { class: "ru-title", text: title }),
+        lvl ? h("span", { class: "ru-title-level", role: "img", "aria-label": "Difficulty: " + LEVEL_NAMES[lvl], title: LEVEL_NAMES[lvl] }, T._.levelBars(lvl), h("span", { text: LEVEL_NAMES[lvl] })) : null),
       right || null));
   };
   // Classic's end panel: a drawing, the score, a line, the marks, Play again, Challenge, Home.
@@ -4073,7 +4159,7 @@ void main(){
   // A friend's score, when the link carried one.
   function beatLine(score, given, what) {
     if (given === null || given === undefined) return null;
-    return score > given ? "You beat your friend's " + given + "!" : score === given ? "A tie with your friend on " + given + "." : "Your friend got " + given + ".";
+    return score > given ? "You beat your friend's " + given + "!" : score === given ? "A tie with your friend on " + given : "Your friend got " + given;
   }
 
   // ---- Rush: the Classic board against a clock --------------------------------------
@@ -4160,7 +4246,7 @@ void main(){
       this.rushDraw();
     }
   };
-  App.prototype.bubbleExtra = function (ok) { return this.mode === "rush" && !ok ? "−" + RUSH_PENALTY + " s" : null; };
+  App.prototype.bubbleExtra = function (ok) { return this.mode === "rush" && !ok ? "−" + RUSH_PENALTY + "\u00A0s" : null; };
   // A drag let go off the path after the clock ran out: nothing else would end the game.
   App.prototype.afterPutBack = function () { if (this.mode === "rush" && this.rushRun && this.rushRun.over && !this.rushRun.ended && this.phase === "idle") this.rushEnd(); };
   App.prototype.interrupt = function () {
@@ -4183,16 +4269,16 @@ void main(){
     if (newBest || (r.given !== null && r.right > r.given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
     this.note("end", "rush", r.scope, r.right);
     if (this.gameDone) this.gameDone("rush");
-    const words = beatLine(r.right, r.given) || (newBest && r.best0 ? "New best (was " + r.best0 + ")." : "Your best: " + Math.max(r.best0, r.right) + ".");
+    const words = beatLine(r.right, r.given) || (newBest && r.best0 ? "New best, up from " + r.best0 : Math.max(r.best0, r.right) ? "Your best is " + Math.max(r.best0, r.right) : "");
     const where = r.deck0 ? r.deck0.name : "Mix";
     const text = this.o.title + " · Rush · " + where + "\n" + r.right + " right in " + RUSH_TIME + " seconds\n" + tickRow(r.marks.slice(0, 30));
     const link = this.linkWith({ rush: r.seed, s: r.right, cat: r.scope, lvl: r.lvl });
     const art = newBest || (r.given !== null && r.right > r.given) ? "trophy" : r.right >= 5 ? "medal" : "flag";
     const miss = r.misses.slice().sort((a, b) => b.places - a.places)[0];
-    this.endPanel({ title: r.right + " right", sub: "In " + RUSH_TIME + " seconds. " + words, marks: r.marks, art: art, lesson: miss ? this.missLesson(miss) : null,
+    this.endPanel({ title: r.right + " right", sub: "In " + RUSH_TIME + " seconds" + (words ? " · " + words : ""), marks: r.marks, art: art, lesson: miss ? this.missLesson(miss) : null,
       again: () => this.rush({ deck: r.deck0, level: r.lvl }),
-      share: [r.given !== null ? "Challenge back" : "Challenge", (e) => this.shareText(text + "\nSame tiles for you. Can you beat me?", link, e.currentTarget, "rush")], mode: "rush" });
-    this.say(r.right + " right in " + RUSH_TIME + " seconds. " + words);
+      share: [r.given !== null ? "Challenge back" : "Challenge", (e) => this.shareText(text + "\nCan you beat me on the same tiles?", link, e.currentTarget, "rush")], mode: "rush" });
+    this.say(r.right + " right in " + RUSH_TIME + " seconds, " + words);
   };
 
   // ---- Higher (his "this or that") --------------------------------------------------------
@@ -4245,12 +4331,11 @@ void main(){
       const A = card(a, b), B = card(b, a);
       // Classic's own header (his rule: similar games look the same); the two cards are the difference.
       const box = this.xScreen("tot", [
-        this.xHead(deck0 ? deck0.name : deck.name, lvl, h("div", { class: "ru-streak" }, h("b", { text: String(streak) }), " in a row")),
+        this.xHead(deck0 ? deck0.name : deck.name, lvl, h("div", { class: "ru-streak" }, h("b", { text: String(streak) }), " in a row"), deck.id),
         given !== null && !streak ? h("div", { class: "ru-x-banner", text: "Your friend got " + given + " in a row" }) : null,
-        h("div", { class: "ru-x-q" }, deck0 ? null : h("span", { class: "ru-chip", text: deck.name }), h("h1", { text: T._.SAY[deck.id] ? T._.SAY[deck.id].q : (deck.top || "Higher") + "?" })),
+        h("div", { class: "ru-x-q" }, h("h1", { text: T._.SAY[deck.id] ? T._.SAY[deck.id].q : (deck.top || "Higher") + "?" })),
         h("div", { class: "ru-x-pair" }, A, h("span", { class: "ru-x-or", text: "or" }), B)
       ], drawn);
-      box.dataset.r = this.regionOf(deck);
       if (!this.xKeys) { this.xKeys = (e) => { if (this.el.dataset.state !== "tot" || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return; const first = e.key === "1" || e.key === "ArrowLeft" || e.key === "ArrowUp", second = e.key === "2" || e.key === "ArrowRight" || e.key === "ArrowDown"; if (!first && !second) return; const picks = this.el.querySelectorAll(".ru-x-pick"); if (picks.length === 2 && !picks[0].disabled) { e.preventDefault(); picks[first ? 0 : 1].click(); } }; document.addEventListener("keydown", this.xKeys); }
       this.xDeck = deck;
       drawn = true;
@@ -4270,7 +4355,7 @@ void main(){
       if (!ok) lastMiss = { deck: this.xDeck, picked: c, higher: other };
       this.countTile(ok, marks.length === 1);
       buzz(ok ? 18 : [30, 40, 30]);
-      this.say(ok ? "Right." : "Wrong. " + other.label + " is higher.");
+      this.say(ok ? "Right" : "Wrong, " + other.label + " is higher");
       this.xWait = setTimeout(() => { busy = false; if (this.xRun !== run) return; if (ok) { streak++; show(); } else end(); }, ok ? 650 : 1700);
     };
     // Classic's own end panel over the last pair.
@@ -4281,7 +4366,7 @@ void main(){
       this.note("end", "tot", scope, streak);
       if (newBest || (given !== null && streak > given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
       if (this.gameDone) this.gameDone("tot");
-      const words = beatLine(streak, given) || (newBest && best0 ? "New best (was " + best0 + ")." : "Your best: " + Math.max(best0, streak) + ".");
+      const words = beatLine(streak, given) || (newBest && best0 ? "New best, up from " + best0 : Math.max(best0, streak) ? "Your best is " + Math.max(best0, streak) : "");
       const where = deck0 ? deck0.name : "Mix";
       const text = this.o.title + " · Higher · " + where + "\n" + streak + " in a row";
       const link = this.linkWith({ tot: seed, s: streak, cat: scope, lvl: lvl });
@@ -4290,15 +4375,16 @@ void main(){
       let lesson = null;
       if (lastMiss) {
         const fmt = (c) => E.format(c.value, lastMiss.deck.format), hi = lastMiss.higher, lo = lastMiss.picked;
-        lesson = h("div", { class: "ru-got" },
-          h("span", { class: "lb", text: "You missed this one" }),
+        lesson = h("div", { class: "ru-got ok" },
+          h("span", { class: "lb", text: "The answer" }),
           h("span", { class: "nm" }, hi.label + ": ", h("b", { text: fmt(hi) })),
-          h("p", { text: ((T._.SAY[lastMiss.deck.id] || {}).than || "Higher than") + " " + lo.label + " (" + fmt(lo) + "). " + (hi.fact || (hi.detail ? hi.detail + "." : "")) }));
+          h("p", { text: ((T._.SAY[lastMiss.deck.id] || {}).than || "Higher than") + " " + lo.label + " (" + fmt(lo) + ")" }),
+          hi.fact || hi.detail ? h("p", { text: hi.fact || hi.detail }) : null);
       }
       this.endPanel({ title: streak + " in a row", sub: words, marks: marks, lesson: lesson, art: newBest || (given !== null && streak > given) ? "trophy" : streak >= 5 ? "medal" : "flag",
         again: () => this.tot({ deck: deck0, level: lvl }),
-        share: [given !== null ? "Challenge back" : "Challenge", (e) => this.shareText(text + "\nSame pairs for you. Can you beat me?", link, e.currentTarget, "tot")], mode: "tot" });
-      this.say(streak + " in a row. " + words);
+        share: [given !== null ? "Challenge back" : "Challenge", (e) => this.shareText(text + "\nCan you beat me on the same pairs?", link, e.currentTarget, "tot")], mode: "tot" });
+      this.say(streak + " in a row, " + words);
     };
     this.stopX();
     this.xRun = run;
@@ -4429,13 +4515,13 @@ void main(){
 
   // What the moment says under the number.
   function momentWords(m, n) {
-    if (m.kind === "repaired") return "Your streak is back.";
-    if (m.kind === "first") return "Reach 7 days to make it a habit.";
-    if (m.kind === "restart") return m.repair ? "Finish " + plural(m.repair, "more game", "more games") + " today to bring back your " + m.oldN + "-day streak." : "A new streak. Your best is " + plural(m.prevBest, "day", "days") + ".";
-    if (m.milestone) return n === 7 ? "A whole week, every day." : n === 30 ? "A whole month, every day." : n === 365 ? "A whole year, every day." : n === 100 ? "100 days. Very few get here." : plural(n, "day", "days") + " in a row.";
-    if (m.best) return "Your longest streak yet.";
-    if (m.kind === "thawed") return "Your freeze kept it going.";
-    return "Come back tomorrow to make it " + (n + 1) + ".";
+    if (m.kind === "repaired") return "Your streak is back";
+    if (m.kind === "first") return "7 days makes it a habit";
+    if (m.kind === "restart") return m.repair ? "Finish " + plural(m.repair, "more game", "more games") + " today to bring back your " + m.oldN + "-day streak" : "New streak, your best is " + plural(m.prevBest, "day", "days");
+    if (m.milestone) return n === 7 ? "A whole week" : n === 30 ? "A whole month" : n === 365 ? "A whole year" : n === 100 ? "100 days, very few get here" : plural(n, "day", "days") + " in a row";
+    if (m.best) return "Your longest streak yet";
+    if (m.kind === "thawed") return "Your freeze kept it going";
+    return "Come back tomorrow to make it " + (n + 1);
   }
 
   App.prototype.streakMoment = function (m) {
@@ -4465,7 +4551,7 @@ void main(){
         m.freeze ? h("p", { class: "fz" }, h("span", { class: "ice", "aria-hidden": "true" }), "You earned a streak freeze") : null,
         h("div", { class: "b" }, go, share)));
     this.el.append(layer);
-    this.say((big ? "Milestone! " : "") + m.to + " day streak. " + momentWords(m, m.to) + (m.freeze ? " You earned a streak freeze." : ""));
+    this.say((big ? "Milestone! " : "") + m.to + " day streak, " + momentWords(m, m.to) + (m.freeze ? ", you earned a streak freeze" : ""));
     const roll = (at) => setTimeout(() => num.classList.add("go"), at), fill = (at) => setTimeout(() => { const w = layer.querySelector(".ru-week"); if (w) w.classList.add("go"); }, at);
     const beats = T.Flame.BEATS;
     if (this.reduce) { flame.set("lit", tier); num.classList.add("go"); fill(0); }
@@ -4487,17 +4573,17 @@ void main(){
       h("div", { class: "ru-moment-in" },
         h("div", { class: "fl small", onclick: (e) => { e.stopPropagation(); flame.tap(); } }, flame.el),
         h("p", { class: "w", text: done + " of " + REPAIR_GAMES }),
-        h("p", { class: "sub", text: plural(left, "more game brings", "more games bring") + " back your " + old + "-day streak." }),
+        h("p", { class: "sub", text: plural(left, "more game brings", "more games bring") + " back your " + old + "-day streak" }),
         h("div", { class: "ru-repair big", "aria-hidden": "true" }, Array.from({ length: REPAIR_GAMES }, (_, i) => h("i", { "data-on": String(i < done) }))),
         h("div", { class: "b" }, h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "moment-continue", text: "Keep going", onclick: (e) => { e.stopPropagation(); close(); } }))));
     this.el.append(layer);
-    this.say(done + " of " + REPAIR_GAMES + ". " + plural(left, "more game brings", "more games bring") + " back your streak.");
+    this.say(done + " of " + REPAIR_GAMES + ", " + plural(left, "more game brings", "more games bring") + " back your streak");
     setTimeout(() => flame.tap(), 300);
   };
 
   // A share card: the fire, the number, the name.
   App.prototype.shareStreak = async function (n, btn) {
-    const text = n + " day streak on " + this.o.title + ".";
+    const text = n + " day streak on " + this.o.title;
     const link = this.shareLink();
     try {
       const inApp = root.TriviwNative && root.TriviwNative.on;
@@ -4509,7 +4595,7 @@ void main(){
         x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
         const box = (l, t, w, hh, r, fill) => { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + hh, r); x.arcTo(l + w, t + hh, l, t + hh, r); x.arcTo(l, t + hh, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); x.fillStyle = fill; x.fill(); };
         const u = 112 / 96, mx = 330, my = 150;
-        box(mx, my, 96 * u, 96 * u, 22 * u, "#5A3FE0"); box(mx + 16 * u, my + 18 * u, 64 * u, 22 * u, 8 * u, "#FFFFFF"); box(mx + 37 * u, my + 45 * u, 22 * u, 34 * u, 8 * u, "#FFD23F");
+        box(mx, my, 96 * u, 96 * u, 22 * u, "#4B2FD0"); box(mx + 16 * u, my + 18 * u, 64 * u, 22 * u, 8 * u, "#FFFFFF"); box(mx + 37 * u, my + 45 * u, 22 * u, 34 * u, 8 * u, "#FFD23F");
         x.fillStyle = "#FFFFFF"; x.textAlign = "left"; x.font = "800 96px Rubik, system-ui, sans-serif"; x.fillText(this.o.title, mx + 136, my + 92);
         await T.Flame.paint(x, 540, 1130, 760, "lit", T.Flame.tierOf(n));
         x.fillStyle = "#FFFFFF"; x.textAlign = "center";
@@ -4538,20 +4624,20 @@ void main(){
   // One line on where the streak stands, for the streak page and the home.
   App.prototype.streakLine = function () {
     const s = this.streak(), st = this.flameState();
-    if (s.repair) return "Finish " + plural(REPAIR_GAMES - s.repair.games, "more game", "more games") + " today to bring back your " + s.repair.n + "-day streak.";
-    if (st === "lit") return "Done for today. Come back tomorrow to make it " + (s.n + 1) + ".";
-    if (s.n === 0) return s.best > 0 ? "Your best is " + plural(s.best, "day", "days") + ". One game starts a new streak." : "Play one game a day to build a streak.";
-    if (st === "frozen") return "A freeze kept your streak. Play today to keep it going.";
+    if (s.repair) return "Finish " + plural(REPAIR_GAMES - s.repair.games, "more game", "more games") + " today to bring back your " + s.repair.n + "-day streak";
+    if (st === "lit") return "Done for today";
+    if (s.n === 0) return s.best > 0 ? "One game starts a new streak" : "Play a game a day to build a streak";
+    if (st === "frozen") return "A freeze saved your streak";
     if (st === "risk") {
       const left = 24 - new Date().getHours();
-      return (left <= 2 ? (left === 1 ? "Less than an hour left" : "Less than 2 hours left") + " to keep your " : "Play one game today to keep your ") + s.n + "-day streak.";
+      return (left <= 2 ? (left === 1 ? "Less than an hour left" : "Less than 2 hours left") + " to keep your " : "Play today to keep your ") + s.n + "-day streak";
     }
-    return "Play one game today to make it " + (s.n + 1) + ".";
+    return "Play today to make it " + (s.n + 1);
   };
   App.prototype.streakPill = function () {
     const s = this.streak(), state = this.flameState();
     return h("button", { class: "ru-chip ru-toppill ru-streakpill", type: "button", "data-act": "streak", "data-state": state,
-      "aria-label": s.n + "-day streak. " + this.streakLine(), onclick: () => this.streakPage(this.el.dataset.state) },
+      "aria-label": s.n + "-day streak, " + this.streakLine(), onclick: () => this.streakPage(this.el.dataset.state) },
       T.Flame.icon(state, 24, T.Flame.tierOf(s.n)).el, h("b", { text: String(s.n) }));
   };
 
@@ -4588,19 +4674,21 @@ void main(){
       setTimeout(() => { flame.destroy(); layer.remove(); if (play) this.playNow(); else if (this.el.dataset.state === "home") this.home(); }, this.reduce ? 0 : 240);
     };
     const sub = frozen
-      ? (n.days === 1 ? "A freeze covered the day you missed." : "Freezes covered the " + n.days + " days you missed.") + " " + (n.left === 1 ? "1 freeze left." : n.left ? n.left + " freezes left." : "No freezes left.")
-      : "It was " + plural(n.n, "day", "days") + (n.best > n.n ? ". Your best is " + n.best + "." : ".");
+      ? (n.days === 1 ? "A freeze covered the day you missed" : "Freezes covered the " + n.days + " days you missed")
+      : "It was " + plural(n.n, "day", "days") + (n.best > n.n ? ", your best is " + n.best : "");
     const layer = h("div", { class: "ru-moment " + (frozen ? "frozen" : "lost"), role: "dialog", "aria-modal": "true", "aria-label": frozen ? "Your streak is safe" : "Your streak ended", onclick: () => close(false) },
       h("div", { class: "ru-moment-in" },
         h("div", { class: "fl", onclick: (e) => { e.stopPropagation(); flame.tap(); } }, flame.el),
         h("p", { class: "w", text: frozen ? "Your " + n.n + "-day streak is safe" : "Your streak ended" }),
-        h("p", { class: "sub", text: sub + (repair ? " Finish " + REPAIR_GAMES + " games today to bring it back." : "") }),
+        h("p", { class: "sub", text: sub }),
+        repair ? h("p", { class: "sub", text: "Finish " + REPAIR_GAMES + " games today to bring it back" }) : null,
+        frozen ? h("p", { class: "sub", text: n.left === 1 ? "1 freeze left" : n.left ? n.left + " freezes left" : "No freezes left" }) : null,
         frozen ? this.weekRow(false) : null,
         h("div", { class: "b" },
           h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "moment-continue", text: frozen ? "Continue" : repair ? "Bring it back" : "Play", onclick: (e) => { e.stopPropagation(); close(!frozen); } }),
           frozen ? null : h("button", { class: "ru-btn", type: "button", "data-act": "moment-later", text: "Not now", onclick: (e) => { e.stopPropagation(); close(false); } }))));
     this.el.append(layer);
-    this.say(frozen ? "A streak freeze saved your streak." : "Your streak ended. " + sub);
+    this.say(frozen ? "A streak freeze saved your streak" : "Your streak ended, " + sub);
     setTimeout(() => { if (frozen) { flame.freeze(); this.sfx("freeze"); } else { flame.breakDown(); this.sfx("fizzle"); } }, this.reduce ? 0 : 500);
   };
   // "Play" from a streak screen: today's puzzle if it's waiting, else a quick game.
@@ -4640,13 +4728,13 @@ void main(){
         h("div", { class: "ru-mile" },
           h("div", { class: "hd" }, h("b", { text: "Next milestone: " + plural(nextM, "day", "days") }), h("span", { text: toGo + " to go" })),
           h("div", { class: "bar", role: "img", "aria-label": pct + "% of the way" }, h("i", { style: "width:" + pct + "%" }))),
-        h("p", { class: "ru-small", text: fz >= FREEZE_MAX ? "You hold the most freezes you can (" + FREEZE_MAX + ")." : "Next freeze in " + plural(fzNext, "day", "days") + "." })),
+        h("p", { class: "ru-small", text: fz >= FREEZE_MAX ? "Freezes full" : "Next freeze in " + plural(fzNext, "day", "days") })),
       h("section", { class: "ru-card ru-streakcal" }, this.calendar(this.calMonth || localDay().slice(0, 7))),
       this.reminderRow ? this.reminderRow(redraw) : null,
       h("section", { class: "ru-howstreak" },
-        h("p", { text: "Any game you finish keeps your streak going, once a day." }),
-        h("p", { text: "You get a freeze every 7 days and can hold 2. A freeze covers a day you miss, by itself." }),
-        h("p", { text: "If your streak ends after a day or two away, finish 3 games the day you come back to bring it back." }))
+        h("p", { text: "Play one game a day to keep it going" }),
+        h("p", { text: "Every 7 days you earn a freeze for a day you miss" }),
+        h("p", { text: "Lost it? Win 3 games the day you're back to get it back" }))
     ]);
   };
   // You: one row that leads to the streak page.
@@ -4692,19 +4780,19 @@ void main(){
   App.prototype.nativeRemind = function () {
     if (!Native || !Native.canRemind || !this.st.get("reminder", false)) return;
     const s = this.streak();
-    Native.remindSet(this.playedToday(), s.n > 0 ? "Your " + s.n + "-day streak is waiting. One game keeps it." : "Today's puzzle is waiting.");
+    Native.remindSet(this.playedToday(), s.n > 0 ? "Your " + s.n + "-day streak is waiting" : "Today's trivia is waiting");
   };
   App.prototype.reminderRow = function (redraw) {
     if (Native && Native.canRemind) {
       const on = !!this.st.get("reminder", false);
       return h("button", { class: "ru-row ru-switch", type: "button", role: "switch", "aria-checked": String(on), "data-act": "reminder",
-        onclick: async (e) => { const b = e.currentTarget; b.disabled = true; if (on) { this.st.set("reminder", false); await Native.remindOff(); } else if (await Native.remindAsk()) { this.st.set("reminder", true); this.nativeRemind(); } else this.say("Notifications are off for Triviw. Turn them on in your phone's settings."); b.disabled = false; redraw(); } },
+        onclick: async (e) => { const b = e.currentTarget; b.disabled = true; if (on) { this.st.set("reminder", false); await Native.remindOff(); } else if (await Native.remindAsk()) { this.st.set("reminder", true); this.nativeRemind(); } else this.say("Turn on notifications for Triviw in your phone's settings"); b.disabled = false; redraw(); } },
         h("span", { class: "tx" }, h("b", { text: "Evening reminder" }), h("small", { text: "Around 8 pm, if you haven't played that day" })), h("span", { class: "knob", "aria-hidden": "true" }));
     }
     if (!this.cloud || !this.cloud.vapid) return null;
     if (!canPush()) {
       if (!isIOS() || installed()) return null;
-      return h("div", { class: "ru-row", "data-act": "reminder-info" }, h("span", { class: "tx" }, h("b", { text: "Evening reminder" }), h("small", { text: "Add Triviw to your home screen, then turn it on here." })));
+      return h("div", { class: "ru-row", "data-act": "reminder-info" }, h("span", { class: "tx" }, h("b", { text: "Evening reminder" }), h("small", { text: "Add Triviw to your home screen first" })));
     }
     const on = !!this.st.get("reminder", false) && Notification.permission === "granted";
     return h("button", { class: "ru-row ru-switch", type: "button", role: "switch", "aria-checked": String(on), "data-act": "reminder",
@@ -4724,9 +4812,9 @@ void main(){
   App.prototype.reminderOn = async function () {
     try {
       const perm = await Notification.requestPermission();
-      if (perm !== "granted") { this.say("Notifications are off for Triviw. Turn them on in your phone's settings."); return false; }
+      if (perm !== "granted") { this.say("Turn on notifications for Triviw in your phone's settings"); return false; }
       const ok = await this.reminderSave(true);
-      if (ok) { this.st.set("reminder", true); this.say("Evening reminder on."); }
+      if (ok) { this.st.set("reminder", true); this.say("Evening reminder on"); }
       return ok;
     } catch (e) { return false; }
   };
@@ -4734,7 +4822,7 @@ void main(){
     try { const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (e) { /* already gone */ }
     if (this.cloud) this.cloud.rpc("stop_reminder", { dev: this.dev() });
     this.st.set("reminder", false);
-    this.say("Evening reminder off.");
+    this.say("Evening reminder off");
   };
 
   // ---- Friends ----------------------------------------------------------------------------
@@ -4748,11 +4836,11 @@ void main(){
     this.page("friends", "friends", [
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: "Friends" })),
       // Not the trivia: two party games for a group, so the page says so before anything else.
-      h("p", { class: "ru-sub ru-fintro", text: "Two party games to play with your friends." }),
+      h("p", { class: "ru-sub ru-fintro", text: "Two party games for your group" }),
       h("div", { class: "ru-fcards" },
-        card("settle", "c-settle", "Settle it", "Everyone ranks the same list. See the group's order and the odd one out.",
-          this.cloud ? "Send it to the group, or pass one phone round." : "Pass one phone round the group.", () => this.settle()),
-        card("knowme", "c-knowme", "Know me", "Put things in your own order. Friends guess it.", "Send it to friends as a link.", () => this.knowMe())),
+        card("settle", "c-settle", "Settle it", "Everyone ranks it, see who's the odd one out",
+          this.cloud ? "Send a link or pass your phone around" : "Pass your phone around", () => this.settle()),
+        card("knowme", "c-knowme", "Know me", "See if friends can guess your favourites", "Send them a link", () => this.knowMe())),
       mine
     ]);
   };
@@ -4806,7 +4894,7 @@ void main(){
     let picked = null;
     const hint = h("p", { class: "ru-small ru-kmhint", role: "status" });
     const next = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "knowme-next", text: "Done", disabled: true, onclick: () => {
-      if (!picked) { err.textContent = "Tap all " + list.items.length + " in your order first."; return; }
+      if (!picked) { err.textContent = "Pick all " + list.items.length + " first"; return; }
       const n = name.value.trim().slice(0, 20);
       this.st.set("fname", n || this.myName());
       this.knowMeReady(list, picked, n);
@@ -4814,9 +4902,9 @@ void main(){
     this.page("knowme", "friends", [
       pageHead("Know me", back(this)),
       h("h2", { class: "ru-x-h", text: "How well do your friends know you?" }),
-      h("p", { class: "ru-sub", text: "Tap these in your order, favourite first." }),
+      h("p", { class: "ru-sub", text: "Pick them in your order, favourite first" }),
       h("div", { class: "ru-filters ru-lists", role: "group", "aria-label": "Lists" }, LISTS.map((l) => h("button", { type: "button", "aria-pressed": String(l.id === list.id), text: l.name, "data-list": l.id, onclick: () => this.knowMe(l.id) }))),
-      ranker(list.items, (order) => { picked = order; next.disabled = !order; err.textContent = ""; hint.textContent = order ? "Done. Tap one to change it." : ""; }, null, true),
+      ranker(list.items, (order) => { picked = order; next.disabled = !order; err.textContent = ""; hint.textContent = order ? "Pick one again to change it" : ""; }, null, true),
       hint,
       name,
       err,
@@ -4826,7 +4914,7 @@ void main(){
   App.prototype.knowMeReady = function (list, order, name) {
     this.note("play", "knowme", list.id);
     const link = this.linkWith(Object.assign({ k: list.id, o: order.join("") }, name ? { n: name } : {}));
-    const text = "How well do you know me? Put my " + list.what + " in my order.";
+    const text = "How well do you know me? Put my " + list.what + " in order";
     this.page("knowme-ready", "friends", [
       pageHead("Know me", back(this)),
       h("h2", { class: "ru-x-h", text: "Your " + list.what }),
@@ -4839,14 +4927,14 @@ void main(){
   App.prototype.knowMeGuess = function (list, truth, name) {
     const who = name || "your friend";
     let picked = null;
-    const hint = h("p", { class: "ru-small ru-kmhint", role: "status", text: "Tap all " + list.items.length + " in their order." });
+    const hint = h("p", { class: "ru-small ru-kmhint", role: "status", text: "Pick all " + list.items.length + " in their order" });
     const done = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "done", text: "Done: see my score", disabled: true,
       onclick: () => { if (picked) this.knowMeReveal(list, truth, picked, name); } });
     this.page("knowme-guess", "friends", [
       pageHead("Know me", back(this)),
       h("div", { class: "ru-x-banner", text: "How well do you know " + who + "?" }),
-      h("h2", { class: "ru-x-h", text: "Put " + (name ? name + "'s" : "their") + " " + list.what + " in order, favourite first." }),
-      ranker(list.items, (order) => { picked = order; done.disabled = !order; hint.textContent = order ? "Done. Tap one to change it." : "Tap all " + list.items.length + " in their order."; }, null, true),
+      h("h2", { class: "ru-x-h", text: "Put " + (name ? name + "'s" : "their") + " " + list.what + " in order" }),
+      ranker(list.items, (order) => { picked = order; done.disabled = !order; hint.textContent = order ? "Pick one again to change it" : "Pick all " + list.items.length + " in their order"; }, null, true),
       hint,
       done
     ]);
@@ -4855,11 +4943,11 @@ void main(){
     const right = order.filter((x, k) => x === truth[k]).length, who = name || "your friend";
     this.note("end", "knowme", list.id, right);
     this.gameDone("knowme");
-    const text = "I got " + right + " of " + truth.length + " on " + (name ? name + "'s" : "your") + " " + list.what + ".";
+    const text = "I got " + right + " of " + truth.length + " on " + (name ? name + "'s" : "your") + " " + list.what;
     this.page("knowme-reveal", "friends", [
       pageHead("Know me", back(this)),
       h("div", { class: "ru-x-center" }, h("div", { class: "ru-x-big", text: right + " of " + truth.length }),
-        h("p", { class: "ru-sub", text: right >= 4 ? "You know " + who + " well." : right >= 2 ? "Not bad." : "Time to get to know " + who + " better." })),
+        h("p", { class: "ru-sub", text: right >= 4 ? "You know " + who + " well" : right >= 2 ? "Not bad" : "Time to get to know " + who + " better" })),
       squares(order.map((x, k) => x === truth[k])),
       h("p", { class: "ru-small", text: (name ? name + "'s" : "Their") + " order:" }),
       h("div", { class: "ru-items" }, truth.map((i, k) => h("div", { class: "ru-item " + (order[k] === i ? "ok" : "miss") }, h("span", { class: "no", text: String(k + 1) }),
@@ -4888,7 +4976,7 @@ void main(){
     { q: "Worst chore", items: ["Washing dishes", "Laundry", "Ironing", "Cleaning the bathroom", "Making the bed"] }
   ];
   const IDEAS = ["Where shall we eat tonight?", "Which film tonight?", "Where should we go on the trip?", "Best biryani place in town"];
-  const OFFLINE = "Couldn't reach the game's server. Check your connection and try again.";
+  const OFFLINE = "Couldn't connect, try again";
 
   /* The sums. Each order lists item numbers, top first. The group's order is by average
    * place (more first places breaks a tie, then the list's own order). How alike two
@@ -5041,7 +5129,7 @@ void main(){
       oninput: () => { if (/[,\n]/.test(add.value)) take(add.value); } });
     const addBtn = h("button", { class: "ru-btn", type: "button", text: "Add", "data-act": "add", onclick: () => { take(add.value); add.focus(); } });
     const again = h("div", { class: "ru-swipe", role: "group", "aria-label": "Used before" });
-    const againWrap = h("div", null, h("p", { class: "ru-small", text: "Used before, tap to add:" }), again);
+    const againWrap = h("div", null, h("p", { class: "ru-small", text: "Used before" }), again);
     const drawItems = () => {
       chips.replaceChildren.apply(chips, d.items.map((x, k) => h("button", { class: "ru-chip ru-chip-dark", type: "button", "aria-label": "Remove " + x, onclick: () => { d.items.splice(k, 1); save(); drawItems(); } }, x, h("span", { class: "x", "aria-hidden": "true", text: "×" }))));
       const full = d.items.length >= MAX;
@@ -5061,7 +5149,7 @@ void main(){
         d.items.push(x);
       }
       add.value = ""; save(); drawItems();
-      err.textContent = left.length ? MAX + " is the most, so " + left.join(", ") + (left.length === 1 ? " was" : " were") + " left out." : dup ? "“" + dup + "” is already there." : "";
+      err.textContent = left.length ? MAX + " is the most, so " + left.join(", ") + (left.length === 1 ? " was" : " were") + " left out" : dup ? "“" + dup + "” is already there" : "";
     };
     drawItems();
     this.page("settle-write", "friends", [
@@ -5076,7 +5164,7 @@ void main(){
       err,
       h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "next", text: "Next: your order", onclick: () => {
         if (add.value.trim()) take(add.value);
-        const problem = !d.q.trim() ? "Write the debate first, or tap one of the ideas." : d.items.length < MIN ? "Add " + (MIN - d.items.length) + " more to rank." : "";
+        const problem = !d.q.trim() ? "Write the debate first" : d.items.length < MIN ? "Add " + (MIN - d.items.length) + " more to rank" : "";
         err.textContent = problem;
         if (!problem) this.settleRankFirst({ q: d.q.trim(), items: d.items.slice(), own: true });
       } })
@@ -5097,13 +5185,13 @@ void main(){
       err,
       h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "done", text: "Done", onclick: async (e) => {
         const n = name.value.trim().slice(0, 20);
-        if (!picked) { err.textContent = "Tap all " + d.items.length + " in your order first."; return; }
-        if (!n) { err.textContent = "Add your name, so the group knows who's who."; name.focus(); return; }
+        if (!picked) { err.textContent = "Pick all " + d.items.length + " first"; return; }
+        if (!n) { err.textContent = "Add your name first"; name.focus(); return; }
         this.st.set("fname", n);
         const btn = e.currentTarget; btn.disabled = true;
         const got = await this.debateCall("create_debate", { q: d.q, items: d.items, dev: this.dev(), name: n, ord: picked, own: d.own });
         btn.disabled = false;
-        if (!got || got.error) { err.textContent = got && got.error === "bad" ? "Something in the list isn't allowed. Check it and try again." : OFFLINE; return; }
+        if (!got || got.error) { err.textContent = got && got.error === "bad" ? "Something in the list isn't allowed" : OFFLINE; return; }
         this.st.set("debates", this.st.get("debates", []).filter((c) => c !== got.code).concat([got.code]).slice(-20));
         if (d.own) { this.st.set("used", d.items.concat(this.st.get("used", []).filter((x) => d.items.every((a) => a.toLowerCase() !== x.toLowerCase()))).slice(0, 16)); this.st.del("draft"); }
         this.note("play", "settle-make", d.own ? "own" : "ready", d.items.length);
@@ -5121,21 +5209,21 @@ void main(){
     const mix = shuffle(d.items.map((_, i) => i), E.rng(E.hash("settle:" + code + ":" + this.dev())));
     this.page("settle-rank", "friends", [
       pageHead(plural(d.count, "person", "people") + " ranked", again ? () => this.settleResult(code, d) : () => this.settle()),
-      again ? null : h("div", { class: "ru-x-banner", text: d.n + " started this debate." + (d.count > 1 ? " " + d.count + " have ranked." : "") + " Rank it to see the group's order." }),
+      again ? null : h("div", { class: "ru-x-banner", text: d.n + " started this" + (d.count > 1 ? ", " + d.count + " have ranked" : "") }),
       h("h2", { class: "ru-x-h", text: d.q }),
       ranker(d.items, (o) => { picked = o; err.textContent = ""; }, mix, true),
       label("Your name, so the group knows who's who"), name,
       err,
       h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "done", text: again ? "Save my order" : "Done: see the group's order", onclick: async (e) => {
         const n = name.value.trim().slice(0, 20);
-        if (!picked) { err.textContent = "Tap all " + d.items.length + " in your order first."; return; }
-        if (!n) { err.textContent = "Add your name, so the group knows who's who."; name.focus(); return; }
+        if (!picked) { err.textContent = "Pick all " + d.items.length + " first"; return; }
+        if (!n) { err.textContent = "Add your name first"; name.focus(); return; }
         this.st.set("fname", n);
         const btn = e.currentTarget; btn.disabled = true;
         const got = await this.debateCall("rank_debate", { code: code, dev: this.dev(), name: n, ord: picked, at_table: false });
         btn.disabled = false;
-        if (got && got.error === "taken") { err.textContent = "Someone called " + n + " has ranked already. Add a letter, like " + n + " S."; return; }
-        if (got && got.error === "gone") { this.settle("That debate has closed. Debates last 30 days."); return; }
+        if (got && got.error === "taken") { err.textContent = n + " has ranked already, try " + n + " S"; return; }
+        if (got && got.error === "gone") { this.settle("That debate has closed"); return; }
         if (!got || got.error) { err.textContent = OFFLINE; return; }
         if (!again) { this.note("play", "settle-rank", null, d.items.length); this.gameDone("settle"); }
         this.st.set("debates", this.st.get("debates", []).filter((c) => c !== code).concat([code]).slice(-20));
@@ -5153,7 +5241,7 @@ void main(){
         this.page("settle-result", "friends", [
           pageHead("1 person ranked", () => this.settle()),
           h("h2", { class: "ru-x-h", text: d.q }),
-          h("div", { class: "ru-x-banner", text: this.cloud ? "Only you so far. Send it to the group: the result shows as soon as someone else ranks." : "Only you so far. Pass the phone: the result shows as soon as someone else ranks." }),
+          h("div", { class: "ru-x-banner", text: this.cloud ? "Only you so far, send it to the group" : "Only you so far, pass the phone" }),
           h("div", { class: "ru-x-buttons" },
             this.cloud ? h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send", text: "Send to the group", onclick: (e) => this.settleSend(code, d, "debate", e.currentTarget) }) : null,
             h("button", { class: "ru-btn" + (this.cloud ? "" : " ru-btn-primary"), type: "button", "data-act": "table", text: "Pass the phone", onclick: () => this.settleTable(code, d) })),
@@ -5167,7 +5255,7 @@ void main(){
       if (t.odd) {
         const r = d.ranks[t.odd.who];
         calls.push(h("div", { class: "ru-call odd", "data-call": "odd" }, h("b", { text: "Odd one out" }), h("span", { text: r.me ? "You" : r.name }),
-          h("small", { text: (r.me ? "You put " : "Put ") + d.items[t.odd.item] + " " + ord(t.odd.put + 1) + ". The group says " + ord(t.odd.group + 1) + "." })));
+          h("small", { text: (r.me ? "You put " : "Put ") + d.items[t.odd.item] + " " + ord(t.odd.put + 1) + ", the group says " + ord(t.odd.group + 1) })));
       }
       if (t.twin) {
         const r = d.ranks[t.twin.who];
@@ -5177,7 +5265,7 @@ void main(){
       }
       if (t.all) calls.push(h("div", { class: "ru-call all", "data-call": "all" }, h("b", { text: t.all.but === null ? "Everyone agrees" : "All but one agree" }), h("span", { text: agree(d, t) })));
       else if (t.split) calls.push(h("div", { class: "ru-call split", "data-call": "split" }, h("b", { text: "Split the group" }), h("span", { text: d.items[t.split.item] }),
-        h("small", { text: "Ranked anywhere from " + ord(t.split.hi + 1) + " to " + ord(t.split.lo + 1) + "." })));
+        h("small", { text: "Ranked anywhere from " + ord(t.split.hi + 1) + " to " + ord(t.split.lo + 1) })));
       const mypos = me ? (() => { const p = []; me.order.forEach((it, k) => { p[it] = k; }); return p; })() : null;
       const all = h("details", { class: "ru-allorders" }, h("summary", { text: "Everyone's order" }),
         d.ranks.map((r) => h("div", { class: "each" }, h("b", { text: (r.me ? "You" : r.name) + ": " }), h("span", { text: r.order.map((it, k) => (k + 1) + " " + d.items[it]).join(" · ") }))));
@@ -5186,7 +5274,7 @@ void main(){
       this.page("settle-result", "friends", [
         pageHead(plural(d.count, "person", "people") + " ranked", () => this.settle()),
         h("h2", { class: "ru-x-h", text: d.q }),
-        h("p", { class: "ru-sub", text: names(who) + " ranked it." }),
+        h("p", { class: "ru-sub", text: names(who) + " ranked it" }),
         h("div", { class: "ru-calls" }, calls),
         label("The group's order"),
         h("div", { class: "ru-order" }, t.group.map((it, k) => h("div", { class: "ru-gr", "data-item": d.items[it] }, h("span", { class: "no", text: String(k + 1) }), h("span", { class: "nm", text: d.items[it] }),
@@ -5220,13 +5308,13 @@ void main(){
     // A debate kept only on this phone (no server) can't be opened elsewhere: share the words alone.
     const link = this.cloud ? this.debateLink(code) : "", me = this.myName() || "me";
     let words;
-    if (what === "debate") words = "Settle it: " + d.q + "\nI've ranked it. Your turn, then we see the group's order.";
+    if (what === "debate") words = "Settle it: " + d.q + "\nI've ranked it, your turn";
     else {
       const t = tally(d.items, d.ranks);
       const agreed = t.all ? agree(d, t).replace(/^Everyone but you /, "Everyone but " + me + " ") : "";
       if (what === "result") {
-        words = "Settle it: " + d.q + "\n" + d.count + " of us have ranked." + (t.odd ? " Odd one out so far: " + (d.ranks[t.odd.who].me ? me : d.ranks[t.odd.who].name) + "." : "") +
-          (agreed ? " " + agreed + "." : "") + "\nYour turn: rank it and see where you stand.";
+        words = "Settle it: " + d.q + "\n" + d.count + " of us have ranked" + (t.odd ? "\nOdd one out so far: " + (d.ranks[t.odd.who].me ? me : d.ranks[t.odd.who].name) : "") +
+          (agreed ? "\n" + agreed : "") + "\nYour turn";
       } else {
         words = "Settle it: " + d.q + "\nThe group's order (" + d.count + " ranked):\n" + t.group.map((it, k) => (k + 1) + " " + d.items[it]).join("\n") +
           (t.odd ? "\nOdd one out: " + (d.ranks[t.odd.who].me ? me : d.ranks[t.odd.who].name) : "") + (agreed ? "\n" + agreed : "");
@@ -5256,7 +5344,7 @@ void main(){
     const box = (l, tp, w, hh, r, fill) => { x.beginPath(); if (x.roundRect) x.roundRect(l, tp, w, hh, r); else x.rect(l, tp, w, hh); x.fillStyle = fill; x.fill(); };
     const fit = (text, size, weight, maxW) => { let sz = size; do { x.font = weight + " " + sz + "px Rubik, system-ui, sans-serif"; sz -= 2; } while (x.measureText(text).width > maxW && sz > 20); };
     x.fillStyle = "#F5F4F9"; x.fillRect(0, 0, W, H);
-    x.fillStyle = "#5A3FE0"; x.font = "800 40px Rubik, system-ui, sans-serif"; x.fillText("Settle it", 80, 120);
+    x.fillStyle = "#4B2FD0"; x.font = "800 40px Rubik, system-ui, sans-serif"; x.fillText("Settle it", 80, 120);
     x.fillStyle = "#17122B"; fit(d.q, 76, 800, W - 160); x.fillText(d.q, 80, 215);
     x.fillStyle = "#5C5677"; x.font = "600 36px Rubik, system-ui, sans-serif"; x.fillText("The group's order · " + d.count + " ranked", 80, 285);
     const rowH = Math.min(130, Math.floor(720 / t.group.length));
@@ -5281,17 +5369,17 @@ void main(){
       onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } } });
     const go = () => {
       const n = name.value.trim().slice(0, 20);
-      if (!n) { err.textContent = "Type the next person's name."; return; }
-      if ((d.names || []).concat(done).some((x) => x.toLowerCase() === n.toLowerCase())) { err.textContent = n + " has ranked already."; return; }
+      if (!n) { err.textContent = "Type the next person's name"; return; }
+      if ((d.names || []).concat(done).some((x) => x.toLowerCase() === n.toLowerCase())) { err.textContent = n + " has ranked already"; return; }
       this.settleTurn(code, d, done, n);
     };
     this.page("settle-table", "friends", [
       pageHead("Pass the phone", () => this.settleResult(code, d)),
       h("h2", { class: "ru-x-h", text: "Who's next?" }),
-      h("p", { class: "ru-sub", text: "Each person ranks on this phone. The result shows when you're all done." }),
+      h("p", { class: "ru-sub", text: "Everyone ranks on this phone" }),
       h("div", { class: "ru-addrow" }, name, h("button", { class: "ru-btn", type: "button", "data-act": "start-turn", text: "Start", onclick: go })),
       err,
-      done.length ? h("p", { class: "ru-small", text: "Ranked on this phone: " + names(done) + "." }) : null,
+      done.length ? h("p", { class: "ru-small", text: "Ranked on this phone: " + names(done) }) : null,
       h("button", { class: "ru-btn", type: "button", "data-act": "table-done", text: "Everyone's done: show the result", onclick: async () => { const now = await getDebate(this, code); this.settleResult(code, now && !now.error ? now : d); } })
     ]);
     name.focus({ preventScroll: true });
@@ -5306,18 +5394,18 @@ void main(){
       ranker(d.items, (o) => { picked = o; err.textContent = ""; }, mix, true),
       err,
       h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "done", text: "Done", onclick: async (e) => {
-        if (!picked) { err.textContent = "Tap all " + d.items.length + " in your order first."; return; }
+        if (!picked) { err.textContent = "Pick all " + d.items.length + " first"; return; }
         const btn = e.currentTarget; btn.disabled = true;
         const got = await this.debateCall("rank_debate", { code: code, dev: this.dev(), name: player, ord: picked, at_table: true });
         btn.disabled = false;
-        if (got && got.error === "taken") { err.textContent = "Someone called " + player + " has ranked already."; return; }
+        if (got && got.error === "taken") { err.textContent = player + " has ranked already"; return; }
         if (!got || got.error) { err.textContent = OFFLINE; return; }
         this.note("play", "settle-table", null, d.items.length);
         d = got; done.push(player);
         this.page("settle-thanks", "friends", [
           pageHead("Pass the phone", null),
           h("div", { class: "ru-x-center ru-thanks" }, h("span", { class: "tick", "aria-hidden": "true" }, icon(T._.TICK, 40, "currentColor", 3)),
-            h("h2", { class: "ru-x-h", text: "Thanks, " + player }), h("p", { class: "ru-sub", text: "Pass the phone to the next person." })),
+            h("h2", { class: "ru-x-h", text: "Thanks, " + player }), h("p", { class: "ru-sub", text: "Pass the phone on" })),
           h("div", { class: "ru-x-buttons" },
             h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "next-person", text: "Next person", onclick: () => this.settleTable(code, d, done) }),
             h("button", { class: "ru-btn", type: "button", "data-act": "table-done", text: "Everyone's done: show the result", onclick: () => this.settleResult(code, d) }))
@@ -5334,7 +5422,7 @@ void main(){
     if (!d || d.error) {
       this.page("settle-open", "friends", [pageHead("Settle it", () => this.settle()),
         h("h2", { class: "ru-x-h", text: "This debate isn't here" }),
-        h("p", { class: "ru-sub", text: d && d.error === "gone" ? "It may have closed: debates last 30 days. Or the link was cut short." : OFFLINE }),
+        h("p", { class: "ru-sub", text: d && d.error === "gone" ? "It may have closed or the link was cut short" : OFFLINE }),
         h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "new", text: "Start a debate", onclick: () => this.settle() })]);
       return;
     }
@@ -5524,11 +5612,11 @@ void main(){
     document.addEventListener("visibilitychange", () => { if (!document.hidden) turnover(); });
     root.addEventListener("focus", turnover);
     setInterval(turnover, 30000);
-    if (root.TriviwNative && root.TriviwNative.on) { root.TriviwNative.ready(); root.TriviwNative.bar(this.el.dataset.theme === "dark"); this.nativeRemind(); }
+    if (root.TriviwNative && root.TriviwNative.on) { root.TriviwNative.ready(); root.TriviwNative.bar(true); this.nativeRemind(); }
     if (!this.cloud) return;
     const came = this.cloud.takeTokens();
-    if (came === "in") { this.note("signin"); this.after = () => { this.you(); this.say("Signed in. Your progress is saved."); }; }
-    if (came === "failed") this.after = () => { this.you(); this.say("That sign-in link didn't work. It may have run out: ask for a new one."); };
+    if (came === "in") { this.note("signin"); this.after = () => { this.you(); this.say("Signed in, your progress is saved"); }; }
+    if (came === "failed") this.after = () => { this.you(); this.say("That sign-in link didn't work, ask for a new one"); };
     // Anything saved while signed in goes to the server a few seconds later, or as the page closes.
     this.st.changed = (k) => {
       if (this.quiet || !synced(k) || !this.cloud.session()) return;
@@ -5550,8 +5638,8 @@ void main(){
 
   App.prototype.privacyText = function () {
     return this.cloud
-      ? "Your scores stay on this device unless you sign in to save them. The game counts plays and shares without any names, to see what people enjoy."
-      : "Your scores stay on this device. Nothing is sent anywhere.";
+      ? ["Your scores stay on this device unless you sign in", "Plays and shares are counted with no names"]
+      : ["Your scores stay on this device"];
   };
 
   // ---- signing in (optional, never a wall) ----------------------------------------------------
@@ -5562,12 +5650,12 @@ void main(){
       onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); send.click(); } } });
     const send = h("button", { class: "ru-btn", type: "button", "data-act": "email-send", text: "Email me a link", onclick: async () => {
       const v = email.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.textContent = "Type your email address first."; email.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.textContent = "Type your email first"; email.focus(); return; }
       send.disabled = true;
       const r = await this.cloud.emailLink(v);
       send.disabled = false;
-      if (r === "sent") { box.replaceChildren(h("p", { class: "ru-ok", role: "status", text: "Check your email. We sent a sign-in link to " + v + "." })); if (onSent) onSent(); return; }
-      err.textContent = r === "busy" ? "Too many emails just now. Try again in a minute." : r === "offline" ? OFFLINE : "Couldn't send the email. Check the address and try again.";
+      if (r === "sent") { box.replaceChildren(h("p", { class: "ru-ok", role: "status", text: "Check your email, we sent a link to " + v })); if (onSent) onSent(); return; }
+      err.textContent = r === "busy" ? "Too many emails, try again in a minute" : r === "offline" ? OFFLINE : "Couldn't send the email, check the address";
     } });
     const box = h("div", { class: "ru-signin" },
       h("button", { class: "ru-btn ru-btn-primary ru-google", type: "button", "data-act": "google", text: "Continue with Google", onclick: () => this.cloud.google() }),
@@ -5583,12 +5671,12 @@ void main(){
     const s = this.cloud.session();
     if (s) {
       return h("section", { class: "ru-card ru-account in", "aria-label": "Your account" },
-        h("p", null, "Signed in as ", h("b", { text: s.email || "you" }), ". Your progress is saved on every device you sign in on."),
-        h("button", { class: "ru-btn", type: "button", "data-act": "signout", text: "Sign out", onclick: async () => { await this.cloud.signOut(); this.you(); this.say("Signed out. Your progress stays on this device."); } }));
+        h("p", null, "Signed in as ", h("b", { text: s.email || "you" })),
+        h("button", { class: "ru-btn", type: "button", "data-act": "signout", text: "Sign out", onclick: async () => { await this.cloud.signOut(); this.you(); this.say("Signed out, your progress stays on this device"); } }));
     }
     return h("section", { class: "ru-card ru-account", "aria-labelledby": "ru-save-title" },
       h("h2", { id: "ru-save-title", class: "ru-account-h", text: "Save your progress" }),
-      h("p", { class: "ru-small", text: "Keep your streaks, medals and notebook on every device. Optional: the game plays the same without it." }),
+      h("p", { class: "ru-small", text: "Optional: keep your streak and medals on every device" }),
       this.signInBox());
   };
 
@@ -5599,8 +5687,8 @@ void main(){
     const row = (act, words, sub, fn, danger) => h("button", { class: "ru-row" + (danger ? " ru-row-danger" : ""), type: "button", "data-act": act, onclick: fn },
       h("span", { class: "tx" }, h("b", { text: words }), sub ? h("small", { text: sub }) : null), icon(PATH.next, 18, "currentColor", 2.4));
     return out.concat([label("Account"), h("div", { class: "ru-card ru-rows" },
-      row("signout", "Sign out", this.cloud.session().email || null, async () => { await this.cloud.signOut(); this.settings(from); this.say("Signed out."); }),
-      row("delete-account", "Delete my account", "Deletes what's saved on the server. This device keeps its progress.", () => this.confirmDeleteAccount(from), true))]);
+      row("signout", "Sign out", this.cloud.session().email || null, async () => { await this.cloud.signOut(); this.settings(from); this.say("Signed out"); }),
+      row("delete-account", "Delete my account", "This device keeps its progress", () => this.confirmDeleteAccount(from), true))]);
   };
 
   App.prototype.confirmDeleteAccount = function (from) {
@@ -5609,7 +5697,7 @@ void main(){
     const err = h("p", { class: "ru-err", role: "status" });
     const card = h("section", { class: "ru-stopcard", role: "alertdialog", "aria-modal": "true", "aria-labelledby": "ru-del-title", "aria-describedby": "ru-del-text" },
       h("h3", { id: "ru-del-title", text: "Delete your account?" }),
-      h("p", { id: "ru-del-text", text: "Your account and the progress saved with it are deleted from the server. This can't be undone. What's on this device stays." }),
+      h("p", { id: "ru-del-text", text: "Your account and saved progress will be deleted, and you can't undo it" }),
       err, h("div", { class: "ru-actions" }, yes, no));
     const close = this.overlay(card, null, false);
     no.addEventListener("click", () => close());
@@ -5621,7 +5709,7 @@ void main(){
       this.st.del("session");
       close();
       this.settings(from);
-      this.say("Your account was deleted.");
+      this.say("Your account was deleted");
     });
     no.focus({ preventScroll: true });
   };
@@ -5631,11 +5719,11 @@ void main(){
     if (mode !== "daily" || !this.cloud || this.cloud.session() || this.st.get("savePrompted", false)) return null;
     this.st.set("savePrompted", true);
     return h("div", { class: "ru-savenote" },
-      h("span", { text: "Keep your streak on every device." }),
+      h("span", { text: "Keep your streak on every device" }),
       h("button", { class: "ru-link", type: "button", "data-act": "save-progress", text: "Save your progress", onclick: () => {
         const card = h("section", { class: "ru-stopcard", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-si-title" },
           h("h3", { id: "ru-si-title", text: "Save your progress" }),
-          h("p", { text: "Sign in to keep your streaks, medals and notebook on every device. You can keep playing without it." }),
+          h("p", { text: "Keep your streak and medals on every device" }),
           this.signInBox(),
           h("button", { class: "ru-btn", type: "button", "data-act": "not-now", text: "Not now", onclick: () => closeIt() }));
         const closeIt = this.overlay(card, null, false);

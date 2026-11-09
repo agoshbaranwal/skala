@@ -53,8 +53,8 @@ self.addEventListener("fetch", (e) => {
 // game left in the cache ("triviw-meta"). The words vary: a fresh line works better than the
 // same one every evening (Duolingo's finding), and nothing guilts.
 const REMIND = {
-  streak: ["Your %n-day streak is waiting. One game keeps it.", "%n days in a row. One game makes it %m.", "A quick game keeps your %n-day streak going."],
-  start: ["Today's puzzle is waiting.", "One quick game today?", "Eight tiles today. Can you get them all in order?"]
+  streak: ["Your %n-day streak is waiting", "One game makes it %m", "A quick game keeps your %n-day streak going"],
+  start: ["Today's trivia is waiting", "One quick game today?", "Eight tiles today, can you get them all?"]
 };
 self.addEventListener("push", (e) => {
   e.waitUntil(caches.open("triviw-meta").then((c) => c.match("/__streak")).then((r) => (r ? r.json() : null)).catch(() => null).then((s) => {

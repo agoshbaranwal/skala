@@ -8,13 +8,13 @@ a white bar over a yellow stem on violet). Run after changing the mark:  python3
   icons/apple-180.png                      full-bleed: iOS rounds the corners itself
   icons/favicon-32.png                     for browsers without SVG favicons
   icons/shortcut-*.png                     the home screen's long-press shortcuts
-  splash/*.png                             iPhone and iPad launch screens (light, like the game)
+  splash/*.png                             iPhone and iPad launch screens (Classic's violet, like the game)
 """
 import os
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VIOLET, WHITE, SUN, INK, BG = (90, 63, 224), (255, 255, 255), (255, 210, 63), (23, 18, 43), (245, 244, 249)
+VIOLET, WHITE, SUN, INK, BG = (75, 47, 208), (255, 255, 255), (255, 210, 63), (23, 18, 43), (75, 47, 208)
 SS = 4  # draw big, shrink smooth
 
 def rr(d, box, r, fill):
@@ -96,8 +96,8 @@ def splash(w, h):
     W, H = w * SS, h * SS
     s = min(W, H) * 0.28
     x, y = W / 2 - s / 2, H / 2 - s / 2 - H * 0.03
-    rr(d, (x, y, x + s, y + s), s * 22 / 96, VIOLET)
-    tee(d, W / 2, y + s / 2, s)
+    rr(d, (x, y, x + s, y + s), s * 22 / 96, WHITE)
+    tee(d, W / 2, y + s / 2, s, bar=VIOLET)
     save(im, w, h, os.path.join(ROOT, "splash", "splash-%dx%d.png" % (w, h)), flat=BG)
 
 # iPhone and iPad screens (portrait, in pixels) and the CSS size + pixel ratio each answers to.
