@@ -419,8 +419,14 @@
       // The first time: the daily puzzle's days in a row carry over.
       s = { n: 0, last: null, best: 0, freezes: 0, played: [], frozen: [] };
       const dd = this.st.get("dailyDays", null);
-      if (dd && dd.last && dd.n && dayNo(localDay()) - dayNo(dd.last) <= 1) { s.n = dd.n; s.last = dd.last; s.played = [dd.last]; }
-      if (dd) { s.best = Math.max(dd.best || 0, dd.n || 0); changed = true; } // nothing to keep yet otherwise
+      if (dd) { // nothing to keep yet otherwise
+        // A puzzle finished a moment ago is the game being counted now, not a day already kept: it earns its fire.
+        const gap = dd.last ? dayNo(localDay()) - dayNo(dd.last) : 99, doneNow = gap === 0;
+        const n = (dd.n || 0) - (doneNow ? 1 : 0), last = doneNow ? dayOf(dayNo(dd.last) - 1) : dd.last;
+        if (dd.last && n > 0 && gap <= 1) { s.n = n; s.last = last; s.played = [last]; }
+        s.best = Math.max(doneNow && (dd.best || 0) <= (dd.n || 0) ? 0 : dd.best || 0, n);
+        changed = true;
+      }
     }
     const today = dayNo(localDay());
     // A chance to bring an ended streak back lasts until the end of the day it was offered.

@@ -952,6 +952,15 @@ def streak():
         check(not c.eval("return !!document.querySelector('.ru-moment')") and store(c, "streak")["n"] == 1, "a second game the same day adds nothing")
         c.eval("document.querySelector('.ru-panel [data-act=home]').click(); return 1"); wait_state(c, "home")
         check(c.eval("return document.querySelector('.ru-streakpill').dataset.state") == "lit", "after playing, the home's fire is lit")
+        # A new player whose very first game is today's trivia gets the fire too (found on the live site, 9 Nov 2026).
+        fresh(c); c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_state(c, "ready"); time.sleep(0.3)
+        for i in range(10):
+            if ru_state(c) == "over": break
+            place(c, True, 1.4)
+        time.sleep(1.3)
+        first = store(c, "streak")
+        check(c.eval("return !!document.querySelector('.ru-moment')") and first["n"] == 1 and first["best"] == 1, "a first game that is today's trivia shows the fire and counts 1 %s" % first)
+        check("7 days makes it a habit" in text_of(c, ".ru-moment"), "and says what a first day says")
         # Day 7 earns a freeze and is a milestone.
         fresh(c, extra={"streak": {"n": 6, "last": d(1), "best": 6, "freezes": 0, "played": [d(k) for k in range(1, 7)], "frozen": []}})
         quick_rush(c)
@@ -1747,6 +1756,7 @@ FAULTS = [
     ("a long name is cut on the road's tiles", JS, 'if (entry.card.label.length > 15) fitName(it.el.querySelector(".l"), MIN_LABEL_PX);', "", "names_fit"),
     ("a long name is cut in the tray", JS, 'if (nm) { fitName(nm, MIN_HAND_PX);', 'if (nm) {', "names_fit"),
     ("a count with no number is stored as 100000", "sqlfn", ("create or replace function public.count_event", "case when n is null then null else greatest(-1, least(n, 100000)) end", "20261109000001_count_event_n.sql"), "greatest(-1, least(n, 100000))", "counts"),
+    ("a first game that is today's trivia shows no fire", JS, "doneNow = gap === 0;", "doneNow = false;", "streak"),
     ("nothing counted", JS, "if (!this.cloud) return;\n    this.cloud.rpc(\"count_event\"", "return;\n    this.cloud.rpc(\"count_event\"", "counts"),
 ]
 

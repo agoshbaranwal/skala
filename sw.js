@@ -4,8 +4,8 @@
  * The game's own files always come from the network first, so a new version is
  * never held back (a phone kept a two-rounds-old game on 7 Nov 2026). The saved
  * copy is used only with no connection, or after 4 seconds without an answer. */
-const CACHE = "rankup-6dffe7708c";
-const FILES = ["./","config.js","dist/rankup.css?v=ff5f6c4268","dist/rankup.js?v=bb1acae894","dist/decks.json?v=ef614d68cd","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fire/broken.webp","fire/dozing.webp","fire/frozen.webp","fire/gold.webp","fire/lit.webp","fire/risk.webp","fonts/rubik-cyrillic-wght-normal.woff2","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
+const CACHE = "rankup-ef95b58636";
+const FILES = ["./","config.js","dist/rankup.css?v=ff5f6c4268","dist/rankup.js?v=da7bf1958f","dist/decks.json?v=ef614d68cd","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fire/broken.webp","fire/dozing.webp","fire/frozen.webp","fire/gold.webp","fire/lit.webp","fire/risk.webp","fonts/rubik-cyrillic-wght-normal.woff2","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
