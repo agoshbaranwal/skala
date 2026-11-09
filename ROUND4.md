@@ -106,3 +106,7 @@ to match (`api/preview.js`, `og/`).
 **The stores.** The Apple app project (`ios/`, Capacitor 8): icon, launch screen, privacy file, reminders, haptics, share sheet, progress
 in the phone's own storage. Store pictures at every size asked for (`store/screens/`). Font carried with the game (works offline).
 Google and Apple steps: `docs/STORES.md`.
+
+**Checks at ship (9 Nov 2026).** final.py 368 passed; 26 of 26 planted bugs caught (19 old, 7 new for this round); play.py 2,090 passed; engine, reminders, link previews and all 38 decks green. Two independent reviews: the code (14 real bugs, all fixed) and all 80 screens (30 findings; acted on 26; kept: the fire stays realistic rather than flat as the reviewer suggested, because he asked for realistic; two tiles meeting on one side at a game's end; three end drawings; "Challenge" stays one word). The live site, phone and computer: 32 of 32 (font, no errors, no failed requests, offline copy, a game plays, the fire draws, shared links open and tidy their address, previews name the challenge). Lighthouse: computer 100/100/100/100; phone performance 83, the rest 100. The fire held 60 frames a second on this Mac's graphics chip.
+
+**Not checked:** a real iPhone or Android phone (feel, sound, the fire on their graphics chips); the Apple project has never been compiled (no Xcode here) and the Android app has never been built (the SDK licence is his to accept).
