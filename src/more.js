@@ -28,7 +28,7 @@
     knowme: "M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z",
     mail: "M3 6h18v12H3zM3 7l9 6 9-6"
   };
-  const RUSH_TIME = 60, RUSH_PENALTY = 3, RUSH_PER = 5;
+  const RUSH_TIME = 60, RUSH_PENALTY = 3, RUSH_PER = 5, RUSH_RUN = 3, RUSH_BONUS = 2;
   const KNOWN_MAX = { easy: 1, normal: 2, hard: 3 };
 
   // ---- small helpers -------------------------------------------------------------
@@ -160,7 +160,8 @@
 
   // ---- Rush: the Classic board against a clock --------------------------------------
 
-  /* 60 seconds from your first touch; a wrong tile costs 3. Rounds of 5 tiles on the same
+  /* 60 seconds from your first touch; a wrong tile costs 3; every 3 right in a row adds 2 (his pick, 9 Nov 2026:
+   * about half a tile for an average player, in nearly every game, and no runaway games). Rounds of 5 tiles on the same
    * road as Classic (his rule: similar games look the same), a new category each round in
    * a Mix. The timer is a thick bar that drains, in tenths of a second (his pick B);
    * under 10 seconds it turns red and pulses, under 5 it ticks. A seed gives a friend the
@@ -173,7 +174,7 @@
     this.stopX();
     this.rushRun = {
       seed: seed, rand: rand, deck0: deck0, order: deck0 ? null : shuffle(this.decks, rand), k: 0, lvl: lvl, scope: scope,
-      given: o.beat === undefined ? null : o.beat, right: 0, tiles: 0, marks: [], misses: [], left: RUSH_TIME * 1000, started: 0,
+      given: o.beat === undefined ? null : o.beat, right: 0, tiles: 0, marks: [], misses: [], left: RUSH_TIME * 1000, started: 0, run: 0,
       used: [], round: 0, over: false, ended: false, best0: this.st.get("rush:best:" + lvl + ":" + scope, 0)
     };
     this.rushRound();
@@ -190,7 +191,9 @@
     if (this.mode !== "rush" || !this.rushRun) return;
     const left = this.rushLeft();
     this.rushEl = h("div", { class: "ru-rushbar", role: "timer", "aria-label": tx("Time left"), "data-low": String(left < 10000) },
-      h("i", { style: "width:" + (100 * left / (RUSH_TIME * 1000)).toFixed(2) + "%" }), h("span", { class: "t", text: I.dec1(Math.floor(left / 100) / 10) }));
+      h("i", { style: "width:" + Math.min(100, 100 * left / (RUSH_TIME * 1000)).toFixed(2) + "%" }), h("span", { class: "t", text: I.dec1(Math.floor(left / 100) / 10) }),
+      // How far along the run of right tiles is: the third dot pays out.
+      h("span", { class: "pips", "aria-hidden": "true" }, Array.from({ length: RUSH_RUN }, (_, i) => h("b", { "data-on": String(i < this.rushRun.run % RUSH_RUN) }))));
     info.append(this.rushEl);
   };
   /* In Rush with friends every player must get the same tiles in the same order, so tiles already dealt to you are never
@@ -204,7 +207,7 @@
     if (!r || !el || !el.isConnected) return;
     const ms = this.rushLeft(), sec = Math.ceil(ms / 1000);
     // By name: a "−3 s" chip can be the bar's last child for a moment.
-    el.querySelector("i").style.width = (100 * ms / (RUSH_TIME * 1000)).toFixed(2) + "%";
+    el.querySelector("i").style.width = Math.min(100, 100 * ms / (RUSH_TIME * 1000)).toFixed(2) + "%";
     el.querySelector(".t").textContent = I.dec1(Math.floor(ms / 100) / 10);
     el.dataset.low = String(ms < 10000);
     // The last five seconds tick (the sound only when the player has sound on).
@@ -234,8 +237,13 @@
     r.marks.push(res.correct);
     r.used.push(res.card.id);
     if (!res.correct && this.misses && this.misses.length) r.misses.push(this.misses[this.misses.length - 1]);
-    if (res.correct) r.right++;
-    else {
+    if (res.correct) {
+      r.right++;
+      r.run++;
+      if (r.run % RUSH_RUN === 0) this.rushEarn(); else this.rushDots();
+    } else {
+      r.run = 0;
+      this.rushDots();
       r.left -= RUSH_PENALTY * 1000;
       if (this.rushEl) {
         const m = h("span", { class: "ru-minus", text: tx("−{n} s", { n: RUSH_PENALTY }), "aria-hidden": "true" });
@@ -246,7 +254,35 @@
     }
     if (this.roomTouched) this.roomTouched();
   };
-  App.prototype.bubbleExtra = function (ok) { return this.mode === "rush" && !ok ? tx("−{n} s", { n: RUSH_PENALTY }).replace(" ", "\u00A0") : null; };
+  App.prototype.rushDots = function (n) {
+    const r = this.rushRun, el = this.rushEl;
+    if (!r || !el) return;
+    const on = n === undefined ? r.run % RUSH_RUN : n;
+    el.querySelectorAll(".pips b").forEach((b, i) => { b.dataset.on = String(i < on); });
+  };
+  // A full run of right tiles: time back, shown on the bar and said out loud. A tile placed as the clock hits zero can still save the game.
+  App.prototype.rushEarn = function () {
+    const r = this.rushRun, el = this.rushEl;
+    r.left += RUSH_BONUS * 1000;
+    if (r.over && this.rushLeft() > 0) r.over = false;
+    this.rushDraw();
+    this.rushDots(RUSH_RUN);
+    if (this.soundOn && this.soundOn()) { this.tone(880, 90, 0.05, "triangle"); this.tone(1318, 150, 0.05, "triangle", null, 0.08); }
+    buzz([12, 30, 18]);
+    if (el) {
+      const plus = h("span", { class: "ru-plus", text: tx("+{n} s", { n: RUSH_BONUS }), "aria-hidden": "true" });
+      el.append(plus); el.classList.add("gain");
+      setTimeout(() => plus.remove(), 900);
+      setTimeout(() => { el.classList.remove("gain"); this.rushDots(); }, 460);
+    }
+    this.say(tx("+{n} s", { n: RUSH_BONUS }));
+  };
+  App.prototype.bubbleExtra = function (ok) {
+    const r = this.mode === "rush" && this.rushRun;
+    if (!r) return null;
+    if (!ok) return tx("−{n} s", { n: RUSH_PENALTY }).replace(" ", "\u00A0");
+    return r.run && r.run % RUSH_RUN === 0 ? tx("+{n} s", { n: RUSH_BONUS }).replace(" ", "\u00A0") : null;
+  };
   // A drag let go off the path after the clock ran out: nothing else would end the game.
   App.prototype.afterPutBack = function () { if (this.mode === "rush" && this.rushRun && this.rushRun.over && !this.rushRun.ended && this.phase === "idle") this.rushEnd(); };
   App.prototype.interrupt = function () {

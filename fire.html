@@ -22,8 +22,6 @@
   button:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3); }
   .ru-flame { display: inline-block; position: relative; flex: none; line-height: 0; }
   .ru-fire-cv { position: absolute; display: block; pointer-events: none; }
-  .ru-fire-halo { position: absolute; left: 50%; bottom: 8%; width: 230%; aspect-ratio: 1; transform: translate(-50%, 34%); border-radius: 50%; pointer-events: none; opacity: 0; }
-  .ru-fire-still { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
 </style>
 </head>
 <body>
@@ -55,15 +53,15 @@
   const bg = (s) => { document.body.dataset.s = s; };
   const add = (host, words, fn) => { const b = document.createElement("button"); b.type = "button"; b.textContent = words; b.onclick = fn; document.getElementById(host).append(b); };
   add("moods", "Played today", () => { bg("fire"); make("lit"); say.textContent = "Lit: today's game is done."; });
-  add("moods", "Not yet today", () => { bg("fire"); make("dozing"); say.textContent = "Waiting: small, a blue foot, slow breath."; });
-  add("moods", "Evening, not played", () => { bg("fire"); make("risk"); say.textContent = "At risk: low, nervous, gasps."; });
-  add("moods", "Frozen", () => { bg("ice"); make("frozen"); say.textContent = "Caught by a freeze. The ember still beats inside."; });
-  add("moods", "Gone out", () => { bg("ash"); make("broken"); say.textContent = "A coal, a thread of smoke."; });
+  add("moods", "Not yet today", () => { bg("fire"); make("dozing"); say.textContent = "Not played yet: small, heavy, half asleep."; });
+  add("moods", "Evening, not played", () => { bg("fire"); make("risk"); say.textContent = "At risk: low, jumpy, nervous."; });
+  add("moods", "Frozen", () => { bg("ice"); make("frozen"); say.textContent = "Caught mid-move by a freeze. The ember still beats inside."; });
+  add("moods", "Gone out", () => { bg("ash"); make("broken"); say.textContent = "A grey coal, a thread of smoke."; });
   [["1-6 days", 0], ["A week", 1], ["A month", 2], ["100 days", 3], ["A year", 4]].forEach(([w, t]) => add("tiers", w, () => { tier = t; bg(t >= 3 ? "gold" : "fire"); make("lit", t); say.textContent = w + "."; }));
-  add("moments", "A new day", () => { bg("fire"); make("dozing").extend(); say.textContent = "Gathers, launches, settles prouder (4 s)."; });
+  add("moments", "A new day", () => { bg("fire"); make("dozing").extend(); say.textContent = "Gathers, leaps, splats, dances (4 s)."; });
   [["Milestone: a week", 1], ["Milestone: a month", 2], ["Milestone: 100 days", 3], ["Milestone: a year", 4]].forEach(([w, t]) => add("moments", w, () => { bg("gold"); make("lit", Math.max(0, t - 1)).milestone(t); say.textContent = "Two launches, gold, confetti (" + (6.4 + t * 0.4).toFixed(1) + " s)."; }));
-  add("moments", "Freeze used", () => { bg("ice"); make("lit").freeze(); say.textContent = "A chill, ice climbs, it's caught mid-lick (5 s)."; });
-  add("moments", "Thaw", () => { bg("ice"); make("frozen").thaw().then(() => bg("fire")); setTimeout(() => bg("fire"), 1500); say.textContent = "Three heartbeats, cracks, shards (4 s)."; });
+  add("moments", "Freeze used", () => { bg("ice"); make("lit").freeze(); say.textContent = "A chill, ice climbs, it's caught mid-move (5 s)."; });
+  add("moments", "Thaw", () => { bg("ice"); make("frozen").thaw().then(() => bg("fire")); setTimeout(() => bg("fire"), 1500); say.textContent = "Three heartbeats, cracks, shards, it bursts out (4 s)."; });
   add("moments", "Streak ends", () => { bg("fire"); make("lit").breakDown().then(() => bg("ash")); setTimeout(() => bg("ash"), 3400); say.textContent = "It falters, tries twice, goes out (5.4 s)."; });
   add("moments", "Relight", () => { bg("ash"); make("broken").relight(); setTimeout(() => bg("fire"), 1600); say.textContent = "A spark, hiccups, a new flame (3.8 s)."; });
   bg("fire"); make("lit");

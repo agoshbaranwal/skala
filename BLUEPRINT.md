@@ -68,7 +68,7 @@ categories, words and colours.
     worker. The game's own files always come from the network first, so a new version is never held back;
     the saved copy is used only with no connection, or after 4 seconds without an answer.
 18. **How to play** (his pick, 8 Nov 2026): Quick play and every category ask Classic, **Rush** or
-    **This or that**, starting on the way you played last. Rush (round 2): on the Classic road with
+    **This or that**, starting on the way you played last. Rush (round 7: every 3 right in a row adds 2 seconds). Rush (round 2): on the Classic road with
     Classic's header, the hearts replaced by a thick bar that drains, in tenths of a second, from your
     first touch; red and pulsing under 10 seconds, ticking under 5; a wrong tile costs 3 seconds ("−3 s");
     rounds of 5 tiles (a new category each round in Quick play); Classic's end panel. This or that keeps
@@ -100,7 +100,7 @@ categories, words and colours.
     200, 365 with Share). Coming back: "Your streak is safe" (the fire freezes over) or "Your streak
     ended". The home's pill dozes grey until today's game; You has the streak, the freezes and a month
     calendar. Tiles right one after another are now "in a row". The fire has no face; its life is in
-    movement (docs/FIRE-BRIEF.md, src/flame.js).
+    movement (docs/FIRE-BRIEF.md, src/flame.js). Leaving a game with X before it ends does not count (his pick again, 9 Nov 2026).
 24. **Evening reminder** (round 2): around 8 pm local time, if you haven't played that day; an empty
     web push from a once-an-hour job (supabase/functions/remind, supabase/schedule.sql); on an iPhone
     only once the game is on the home screen. Off by default; a switch in Settings and on the streak card.
@@ -170,6 +170,7 @@ that (we need a better one word name for this one) ... it should be clear from h
 live. He said: take judgement calls, don't ask. ROUND3.md and AUDIT.md hold the detail.
 
 - **The fire is the jelly** (his pick C among six): src/flame.js. Supersedes the 8 Nov layered fire.
+  **Superseded 9 Nov 2026 (ROUND7.md):** flat 2D, heavy, deep colours, a bold outline, one body, no face, no resting side tongues, and very active, like goo with a mind of its own.
 - **"This or that" is Higher** (my call, from research: Duel, Versus and Face-off read as playing a person;
   Higher or Lower is the known format). Saved bests keep the inside name `tot`.
 - **The home** (supersedes "Home C, four big buttons" and "one-screen home" below): today's puzzle first,

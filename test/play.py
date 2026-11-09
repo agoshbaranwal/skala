@@ -1323,6 +1323,8 @@ def phone_tour():
         text = share_text(c); link = text.split()[-1]
         check("World Tour" in text and "?c=" in link, f"a tour can be shared as a challenge ({len(link)} characters)")
         tap_at(c, "[data-act=home]")
+        t0 = time.time() # a busy machine can take longer than a tap's pause to draw the home
+        while time.time() - t0 < 5 and not c.eval("return !!document.querySelector('[data-tab=you]')"): time.sleep(0.05)
         tap_at(c, "[data-tab=you]")
         best = c.eval("return [...document.querySelectorAll('.ru-bests .row')].map(r => r.textContent)")
         check(any(r.startswith("World Tour") and r.endswith("39") for r in best), f"You shows the tour's best ({best!r})")

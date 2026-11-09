@@ -2811,7 +2811,8 @@
         step(1, wide ? rich("{drag} to where it belongs, or click a +", { drag: strong(tx("Drag the tile")) }) : rich("{pull} and let go where it belongs, or tap a +", { pull: strong(tx("Pull the tile up")) })),
         step(2, rich("{top} goes at the top", { top: strong(top) })),
         step(3, this.mode === "rush" ? rich("{wrong} costs 3 seconds", { wrong: strong(tx("A wrong tile")) }) : rich("{wrong} costs a heart", { wrong: strong(tx("A wrong tile")) })),
-        step(4, wide ? rich("{tap} on the path to read about it", { tap: strong(tx("Click a tile")) }) : rich("{tap} on the path to read about it", { tap: strong(tx("Tap a tile")) }))),
+        this.mode === "rush" ? step(4, rich("{run} adds 2 seconds", { run: strong(tx("{n} in a row", { n: 3 })) })) : null,
+        step(this.mode === "rush" ? 5 : 4, wide ? rich("{tap} on the path to read about it", { tap: strong(tx("Click a tile")) }) : rich("{tap} on the path to read about it", { tap: strong(tx("Tap a tile")) }))),
       wide ? h("p", { class: "ru-keys", text: tx("Keys: arrows to choose a space, Enter to place it") }) : null,
       got);
     const close = this.overlay(card, null, false);

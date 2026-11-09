@@ -340,6 +340,8 @@ def rush():
         check(st["time"] == "60.0" and st["right"].startswith("1"), "a right tile counts and costs no time (%s, %s)" % (st["time"], st["right"]))
         place(c, False, 0.9)
         st = board(c)
+        check(c.eval("return document.querySelectorAll('.ru-rushbar .pips b').length") == 3, "three dots on the bar count a run of right tiles")
+        check(c.eval("return [...document.querySelectorAll('.ru-rushbar .pips b')].filter(b => b.dataset.on === 'true').length") == 0, "a wrong tile empties them")
         check(st["time"] == "57.0" and st["right"].startswith("1"), "a wrong tile counts nothing and costs 3 seconds (%s, %s)" % (st["time"], st["right"]))
         chip = c.eval("const b = document.querySelector('.ru-bubble .chip'); return b ? b.textContent : null")
         check(chip and chip.replace("\u00a0", " ").endswith("· −3 s"), "the bubble beside the wrong tile says what it cost, where you're looking (%s)" % chip)
@@ -349,7 +351,11 @@ def rush():
         time.sleep(0.6)
         st = board(c)
         check(len(st["line"]) == 1 and st["hand"], "after 5 tiles a new round starts on a fresh road")
-        c.eval("window.__t += 48000; return 1"); time.sleep(0.4)
+        st = board(c)
+        check(st["time"] == "59.0", "three right in a row earn 2 seconds back (%s)" % st["time"])
+        pips = "return [...document.querySelectorAll('.ru-rushbar .pips b')].filter(b => b.dataset.on === 'true').length"
+        check(c.eval(pips) == 0, "the dots start again")
+        c.eval("window.__t += 50000; return 1"); time.sleep(0.4)
         st = board(c)
         check(st["low"] == "true" and float(st["time"]) < 10, "under 10 seconds the bar turns red (%s)" % st["time"])
         for _ in range(2): place(c, True, 0.8); rights += 1
@@ -1143,52 +1149,82 @@ def reminders():
     check("permission denied" in out.stderr, "the public role can't read the reminders table")
 
 def fire():
-    """The fire itself, on a real graphics path (round 4): each mood draws, in the right colours; every
-    scene plays to its end, moves, and leaves the flame in the right mood; nothing logs an error."""
+    """The fire itself (his brief, 9 Nov 2026): flat, heavy, dark, a bold outline, one body, no face, no pair of side
+    tongues; very active, like goo with a mind of its own, and always a fire. Each mood draws in its own colours; every
+    scene plays to its end and leaves the flame in the right mood; nothing logs an error."""
     with Chrome(390, 844, mobile=True, gpu=True) as c:
         c.resize(390, 844, mobile=True, dpr=1)
         fresh(c)
-        check(c.eval("return Triviw.Flame.available()") is True, "the graphics chip's drawing is on")
+        check(c.eval("return Triviw.Flame.available()") is True, "the fire is drawn on an ordinary canvas, on any device")
         c.eval("window.__e = []; const oe = console.error.bind(console); console.error = (...a) => { window.__e.push(String(a[0])); oe(...a); }; return 1")
         STEP = """const mk = (st, tier) => { const f = Triviw.Flame.create({ size: 200, state: st, tier: tier, manual: true, dpr: 1 }); document.body.append(f.el); return f; };
           const run = (f, s) => { for (let i = 0; i < s * 30; i++) f.step(1 / 30); f.render(); };
-          const avg = (f) => { const x = f.cv.getContext('2d'), w = f.cv.width, d = x.getImageData(0, 0, w, w).data; let r = 0, g = 0, b = 0, n = 0; for (let i = 0; i < d.length; i += 16) if (d[i + 3] > 200) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; } return n ? [r / n, g / n, b / n, n] : [0, 0, 0, 0]; };
-          const silhouette = (f) => { const x = f.cv.getContext('2d'), w = f.cv.width, d = x.getImageData(0, 0, w, w).data, s = []; for (let i = 3; i < d.length; i += 4 * 12) s.push(d[i] > 128 ? 1 : 0); return s; };"""
-        lit = c.eval(STEP + "const f = mk('lit', 1); run(f, 1.5); const a = avg(f); f.destroy(); return a")
-        check(lit[3] > 500 and lit[0] > 180 and lit[0] > lit[2] * 1.5, "lit: a body of warm colour %s" % [round(x) for x in lit])
+          const pix = (f) => { const x = f.cv.getContext('2d'), w = f.cv.width; return x.getImageData(0, 0, w, w).data; };
+          const avg = (f) => { const d = pix(f); let r = 0, g = 0, b = 0, n = 0, dark = 0; for (let i = 0; i < d.length; i += 16) if (d[i + 3] > 200) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; if (d[i] < 90 && d[i + 1] < 40) dark++; } return [r / n, g / n, b / n, n, dark]; };
+          const silhouette = (f) => { const d = pix(f), s = []; for (let i = 3; i < d.length; i += 4 * 12) s.push(d[i] > 128 ? 1 : 0); return s; };
+          """
+        lit = c.eval(STEP + "const f = mk('lit', 1); f.seed = 3; run(f, 1.5); const a = avg(f); f.destroy(); return a")
+        check(lit[3] > 500 and lit[0] > 130 and lit[0] > lit[2] * 1.7, "lit: a body of deep warm colour %s" % [round(x) for x in lit])
+        check(lit[4] > lit[3] * 0.06, "with a bold dark outline (%d of %d samples)" % (lit[4], lit[3]))
         ice = c.eval(STEP + "const f = mk('frozen', 1); run(f, 1); const a = avg(f); f.destroy(); return a")
         check(ice[3] > 500 and ice[2] > ice[0] * 1.1, "frozen: a body of cold colour %s" % [round(x) for x in ice])
         ash = c.eval(STEP + "const f = mk('broken', 0); run(f, 1); const a = avg(f); f.destroy(); return a")
         check(ash[3] > 50 and ash[0] < 170, "gone out: a small dark coal %s" % [round(x) for x in ash])
         dz = c.eval(STEP + "const f = mk('dozing', 0); run(f, 1); const a = avg(f); f.destroy(); return a")
-        check(0 < dz[3] < lit[3] * 0.75, "waiting: smaller than a lit flame (%d vs %d)" % (dz[3], lit[3]))
+        check(0 < dz[3] < lit[3] * 0.8, "waiting: smaller than a lit flame (%d vs %d)" % (dz[3], lit[3]))
         gold = c.eval(STEP + "const f = mk('lit', 3); run(f, 2); const a = avg(f); f.destroy(); return a")
         check(gold[1] > lit[1] * 1.08, "100 days: a golden fire %s" % [round(x) for x in gold])
-        # The flame really moves: a second later its outline is different in a good share of its pixels.
-        moved = c.eval(STEP + "const f = mk('lit', 1); run(f, 1); const a = silhouette(f); run(f, 0.7); const b = silhouette(f); let n = 0, on = 0; a.forEach((v, i) => { if (v !== b[i]) n++; if (v) on++; }); f.destroy(); return [n, on]")
-        # His note (9 Nov 2026): "the movements can be minimal while looking realistic": it moves, and only a little.
-        check(moved[1] * 0.01 < moved[0] < moved[1] * 0.3, "the idle flame moves a little: %d of %d outline samples changed in 0.7 s" % tuple(moved))
-        # Over a few seconds of idling the outline stays the same fire (fixed seed, so the number means the same every run).
-        drift = c.eval(STEP + "const f = mk('lit', 1); f.seed = 5.3; f.t = 7.1; run(f, 1); const a = silhouette(f), on = a.reduce((x, y) => x + y, 0); let worst = 0; for (let k = 0; k < 15; k++) { run(f, 0.2); const b = silhouette(f); let n = 0; a.forEach((v, i) => { if (v !== b[i]) n++; }); worst = Math.max(worst, n); } f.destroy(); return [worst, on]")
-        check(drift[0] < drift[1] * 0.2, "over 3 s the fire keeps its shape: at most %d of %d outline samples differ" % tuple(drift))
-        # His note: "when I click it ... it becomes so distorted that it does not look like a fire at all."
-        t = c.eval(STEP + """const f = mk('lit', 1); run(f, 1.5); const a = silhouette(f), on = a.reduce((x, y) => x + y, 0), H0 = f.H.x; const heat0 = avg(f); f.tap(); let worst = 0, tall = 0, side = 0, bright = 0;
-          for (let k = 0; k < 24; k++) { f.step(1 / 30); if (k % 2 === 0) { f.render(); const b = silhouette(f); let n = 0; a.forEach((v, i) => { if (v !== b[i]) n++; }); worst = Math.max(worst, n); bright = Math.max(bright, avg(f)[1]); } tall = Math.max(tall, Math.abs(f.H.x - H0)); side = Math.max(side, ...f.nodes.map((n) => Math.abs(n.x))); }
-          f.destroy(); return [worst, on, tall / H0, side, bright - heat0[1]]""")
-        check(t[0] < t[1] * 0.3, "a tap leaves the outline of a fire: at most %d of %d samples changed" % (t[0], t[1]))
-        check(t[2] < 0.16 and t[3] < 0.09, "a tap is a small flare: %.0f%% taller at most, tip moved %.3f" % (t[2] * 100, t[3]))
-        check(t[4] > 2, "and a tap is still seen: the fire burns brighter for a moment (+%.0f)" % t[4])
-        peak = c.eval(STEP + "const f = mk('lit', 1); run(f, 0.5); f.milestone(4); let top = 0; for (let i = 0; i < 8 * 30; i++) { f.step(1 / 30); top = Math.max(top, f.H.x); } f.destroy(); return top")
-        check(peak < 1.75, "even the biggest milestone stays the shape of a fire (height %.2f)" % peak)
+        # His note: "very active, a lot of excitement and energy to it, a lot of movement".
+        moved = c.eval(STEP + "const f = mk('lit', 1); run(f, 1); let a = silhouette(f), sum = 0, low = 1e9, on = a.reduce((x, y) => x + y, 0); for (let k = 0; k < 14; k++) { run(f, 0.7); const b = silhouette(f); let n = 0; a.forEach((v, i) => { if (v !== b[i]) n++; }); sum += n; low = Math.min(low, n); a = b; } f.destroy(); return [sum / 14, on, low]")
+        check(moved[0] > moved[1] * 0.16, "idle, it is very active: on average %d of %d outline samples change every 0.7 s" % (moved[0], moved[1]))
+        check(moved[2] > moved[1] * 0.04, "and it never goes still: at least %d changed in the calmest 0.7 s" % moved[2])
+        # His note: "the 2 curves on left and right make it look like a campfire thing"; and the older one: it must still look like a fire.
+        idle = c.eval(STEP + """const f = mk('lit', 1); run(f, 1); let both = 0, n = 0, fingers = 0, minH = 9, minRatio = 9, maxY = 0, maxX = 0, moves = {};
+          const g = f.gesture.bind(f); f.gesture = (x) => { g(x); moves[f.lastMove] = (moves[f.lastMove] || 0) + 1; };
+          for (let i = 0; i < 40 * 30; i++) { f.step(1 / 30); n++; const L = f.fingers.some((t) => t.side < 0 && t.len.x > 0.1), R = f.fingers.some((t) => t.side > 0 && t.len.x > 0.1); if (L && R) both++; if (L || R) fingers++; const q = f.snap(); minH = Math.min(minH, q.H / f.H.t); minRatio = Math.min(minRatio, q.H / q.W); maxY = Math.max(maxY, q.y); maxX = Math.max(maxX, Math.abs(q.xo)); }
+          f.destroy(); return [both, n, fingers, minH, minRatio, maxY, maxX, Object.keys(moves).length]""")
+        check(idle[0] < idle[1] * 0.04, "never a pair of tongues left and right: both sides in %d of %d frames" % (idle[0], idle[1]))
+        check(idle[2] > idle[1] * 0.25, "while it does keep throwing fingers of fire (%d of %d frames)" % (idle[2], idle[1]))
+        check(idle[3] >= 0.55, "it squashes but never flattens into a puddle (lowest %.2f of its height)" % idle[3])
+        check(idle[4] > 0.4, "and it is always taller than a blob (height to width %.2f at the lowest)" % idle[4])
+        check(idle[5] < 1.25 and idle[6] < 0.5, "it stays in its frame (highest hop %.2f, furthest to the side %.2f)" % (idle[5], idle[6]))
+        check(idle[7] >= 6, "it has a repertoire: %d different moves in 40 seconds" % idle[7])
+        t = c.eval(STEP + "const f = mk('lit', 1); run(f, 1.5); while (f.airborne || f.crouching) f.step(1 / 30); f.tap(); let y = 0; for (let k = 0; k < 18; k++) { f.step(1 / 30); y = Math.max(y, f.y); } const b = f.blobs.length, p = f.parts.length; f.destroy(); return [y, b, p]")
+        check(t[0] > 0.3 and t[1] > 0 and t[2] > 0, "a tap: it jumps, throws off blobs and sparks %s" % t)
+        swallow = c.eval(STEP + "const f = mk('lit', 1); run(f, 1); f.blobs = []; f.addFinger = () => {}; f.gesture = () => {}; f.throwBlobs(5, 2); const n0 = f.blobs.length; let i = 0; for (; i < 75 && f.blobs.length; i++) f.step(1 / 30); const left = f.blobs.length; f.destroy(); return [n0, left, i]")
+        check(swallow[0] == 5 and swallow[1] == 0, "blobs it throws come back and are swallowed or burn out %s" % swallow)
+        peak = c.eval(STEP + "const f = mk('lit', 1); run(f, 0.5); f.milestone(4); let top = 0; for (let i = 0; i < 8 * 30; i++) { f.step(1 / 30); top = Math.max(top, f.y); } f.destroy(); return top")
+        check(peak < 2.2, "even the biggest milestone's leap stays on the screen (%.2f)" % peak)
         for fn, start, end, secs in (("extend()", "dozing", "lit", 4.3), ("milestone(3)", "lit", "lit", 7.8), ("freeze()", "lit", "frozen", 5.1), ("thaw()", "frozen", "lit", 4.3), ("breakDown()", "lit", "broken", 5.5), ("relight()", "broken", "lit", 3.9)):
             r = c.eval(STEP + "const f = mk('%s', 1); run(f, 0.5); let done = false; const p = f.%s; p.then(() => { done = true; }); const dur = f.scene ? f.scene.dur : 0; run(f, %s); return new Promise((res) => setTimeout(() => { const st = f.state, sc = !!f.scene; f.destroy(); res([dur, st, sc, done]); }, 60))" % (start, fn, secs))
             check(r[0] >= 3.7 and r[1] == end and not r[2] and r[3], "%s runs %.1f s and ends %s %s" % (fn, r[0], end, r))
+        ic = c.eval("const out = {}; for (const st of ['lit', 'dozing', 'risk', 'frozen', 'broken']) { const b = Triviw.Flame.icon(st, 24, 1).el, cv = b.querySelector('canvas'), d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 128) n++; out[st] = n / (cv.width * cv.height); } return out")
+        check(all(v > 0.12 for v in ic.values()), "every mood has its small drawing %s" % {k: round(v, 2) for k, v in ic.items()})
         check(not c.eval("return window.__e"), "no errors from the fire %s" % c.eval("return window.__e"))
-        # No graphics chip: the picture stands in, and a moment still resolves.
     with phone() as c:
         fresh(c)
-        r = c.eval("const f = Triviw.Flame.create({ size: 200, state: 'lit', still: true }); document.body.append(f.el); return f.extend().then(() => [!!f.el.querySelector('img.ru-fire-still'), f.state])")
-        check(r[0] and r[1] == "lit", "with no drawing available a picture stands in and moments still resolve %s" % r)
+        r = c.eval("const f = Triviw.Flame.create({ size: 200, state: 'lit', still: true }); document.body.append(f.el); return f.extend().then(() => [!!f.el.querySelector('canvas.ru-fire-cv'), f.state, f.cv.getContext('2d').getImageData(0, 0, f.cv.width, f.cv.height).data.some((v, i) => i % 4 === 3 && v > 200)])")
+        check(r[0] and r[1] == "lit" and r[2], "asked for less motion, a still drawing stands in and moments still resolve %s" % r)
+        pa = c.eval("return (async () => { const k = document.createElement('canvas'); k.width = 300; k.height = 300; const x = k.getContext('2d'); const ok = await Triviw.Flame.paint(x, 150, 280, 240, 'lit', 2); const d = x.getImageData(0, 0, 300, 300).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 128) n++; return [ok, n]; })()")
+        check(pa[0] is True and pa[1] > 8000, "the share card gets the same fire %s" % pa)
+
+def rush_run():
+    """His pick, 9 Nov 2026: in Rush, every 3 right in a row adds 2 seconds."""
+    with phone() as c:
+        # A run in the middle of a round: the bubble says what it earned, where you're looking.
+        fresh(c); c.eval(FREEZE); play_way(c, "rush", "height"); wait_state(c, "ready")
+        for _ in range(2): place(c, True, 0.8)
+        check(c.eval("return [...document.querySelectorAll('.ru-rushbar .pips b')].filter(b => b.dataset.on === 'true').length") == 2, "two right: two dots")
+        place(c, True, 0.8)
+        chip = c.eval("const b = document.querySelector('.ru-bubble .chip'); return b ? b.textContent : null")
+        check(chip and "+2" in chip.replace("\u00a0", " "), "the third says what it earned (%s)" % chip)
+        check(board(c)["time"] == "62.0", "and the clock has it (%s)" % board(c)["time"])
+        place(c, True, 0.8)
+        check(c.eval("return [...document.querySelectorAll('.ru-rushbar .pips b')].filter(b => b.dataset.on === 'true').length") == 1, "the next right tile starts the dots again")
+        place(c, False, 0.9)
+        check(c.eval("return [...document.querySelectorAll('.ru-rushbar .pips b')].filter(b => b.dataset.on === 'true').length") == 0, "a wrong tile empties the dots")
+        c.eval("document.querySelector('.ru-help:not(.ru-gear)').click(); return 1"); time.sleep(0.2)
+        check("adds 2 seconds" in text_of(c, ".ru-hints-card"), "How to play says so")
 
 def streak3():
     """The streak's remaining cases (round 4)."""
@@ -1696,7 +1732,7 @@ def names_fit():
     finally:
         _cdp.INIT_SCRIPT = was
 
-PARTS = {"langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
+PARTS = {"rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
@@ -1723,10 +1759,13 @@ FAULTS = [
     ("the second win-back game says nothing", JS, "if (s.repair && s.repair.games > 0) { clearTimeout", "if (false) { clearTimeout", "streak3"),
     ("the day never turns over with the game open", JS, "if (d === this.dayNow) return;", "return;", "streak3"),
     ("a one-day streak ending makes a scene", JS, "if (s.n >= 2) s.notice =", "s.notice =", "streak3"),
-    ("the fire stays lit when frozen", JS, 'frozen: { h: 1.04, w: 0.72, tg: 1, fl: 1, heat: 1, cool: 0, tempo: 0, ice: 1.4,', 'frozen: { h: 1.04, w: 0.72, tg: 1, fl: 1, heat: 1, cool: 0, tempo: 0, ice: 0,', "fire"),
-    ("the idle fire stands still", JS, "this.t += dt * p.tempo;", "this.t += 0;", "fire"),
-    ("a tap distorts the fire again", JS, "this.flare = 1;", "this.H.v -= 3.4; this.W.v += 1.6; this.nodes.forEach((n, i) => { n.v += (i + 1) * 1.4; });", "fire"),
-    ("the fire goes back to wild moves", JS, "(vn(vec2(v*9.-t*2.,s+41.+side*2.2))-.5)*S(.3,.7,v)*(1.-S(.82,1.,v))*.07*W*min(lick,1.2)", "(vn(vec2(v*9.-t*2.,s+41.+side*2.2))-.5)*.9*W", "fire"),
+    ("the fire stays lit when frozen", JS, 'frozen: { h: 1.02, w: 0.94, energy: 0,    tempo: 0,    ice: 1.4,', 'frozen: { h: 1.02, w: 0.94, energy: 0,    tempo: 0,    ice: 0,', "fire"),
+    ("the idle fire goes quiet", JS, 'if (this.nextG <= 0) { this.gesture(nervous);', 'if (false) { this.gesture(nervous);', "fire"),
+    ("a tap does nothing", JS, "this.leap(rnd(4.6, 5.6), coin() * rnd(0.15, 0.4));", "", "fire"),
+    ("the fire flattens into a puddle", JS, "H = Math.max(0.12, this.H.t * 0.58, this.H.x * (1 + stretch))", "H = Math.max(0.12, this.H.x * (1 + stretch))", "fire"),
+    ("tongues stand left and right like a campfire", JS, "const side = o.side || (this.fingers.length ? this.fingers[0].side : (Math.abs(this.lean.x) > 0.04 ? Math.sign(this.lean.x) : coin()))", "const side = o.side || coin()", "fire"),
+    ("three in a row earns nothing", JS, "r.left += RUSH_BONUS * 1000;", "r.left += 0;", "rush_run"),
+    ("a wrong tile doesn't break the run", JS, "r.run = 0;\n      this.rushDots();", "this.rushDots();", "rush_run"),
     ("a game ignores the mode's colour", JS, 'this.skin(this.mode === "rush" ? "rush" : "classic");', "", "worlds_quick"),
     ("Rush has no colour of its own", CSS, '.ru[data-mode="rush"] {', '.ru[data-mode="never"] {', "worlds_quick"),
     ("difficulty drops back into the hero", JS, "        this.levelControl(),\n        h(\"div\", { class: \"ru-top-end\" }", "        h(\"div\", { class: \"ru-top-end\" }", "worlds_quick"),

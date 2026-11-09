@@ -44,3 +44,14 @@ Not played today: smaller (0.85), dim core, slow breath, rare embers; towards ev
 Broken: failing flickers, a curl of smoke, a grey ember left behind.
 States: dozing, at risk, lit, extended (once), milestone (once), frozen, thawing, broken, relighting. Reduced
 motion keeps state and colour changes and drops the loops.
+
+## 9 Nov 2026: the fire he wants now
+
+He chose a flat 2D fire and said of the plain option: "Plain and bold but with more weight to its body and darker shade and
+slightly bolder outline. The 2 curves on left and right make it look like a campfire thing. I want it to look like it is a
+fire owned by a wizard. Very active, a lot of excitement and energy to it, a lot of movement but no face. So basically
+remember how flubber movie had this green goo with no face but a lot of activity and character to it."
+
+What that means in `src/flame.js`: one heavy body with one point; no tongues at rest; fingers of fire that climb one side at
+a time; blobs thrown off that fall back and are swallowed; hops, whips, stretches, splats, curls, shimmies, chosen at random
+and never the same twice running. It may squash, but never into a puddle (`fire` in test/final.py holds all of this).
