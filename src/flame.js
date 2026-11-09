@@ -149,15 +149,16 @@ void main(){
       float lum=dot(c,vec3(.3,.55,.15));
       vec3 g=mix(vec3(.15,.14,.18),vec3(.50,.48,.54),lum);
       vec2 eq=p-vec2(0.,H*.34);
-      float em=exp(-dot(eq,eq)*26.)*ember*(.45+1.5*S(.42,.68,fbm(p*15.+vec2(0.,uT*.5))));
-      c=mix(c,g,ash)+vec3(1.,.34,.06)*em*ash;
+      vec3 vo=voro(p*11.+uSeed);
+      float em=exp(-dot(eq,eq)*20.)*ember*(.3+1.7*S(.07,.0,vo.y));
+      c=mix(c,g,ash)+vec3(1.,.36,.06)*em*ash;
     }
     if(frozen>.001){
       vec2 wq=p+vec2(fbm(p*3.+1.)-.5,fbm(p*3.+8.)-.5)*.22;
       vec3 vc=voro(wq*vec2(3.2,2.6)+uSeed);
       vec3 ni=normalize(n+vec3((vc.z-.5)*.26,(fract(vc.z*7.)-.5)*.26,0.));
       float depth=S(.05,.95,th);
-      vec3 cIce=mix(vec3(.80,.93,1.),vec3(.34,.68,.97),depth);
+      vec3 cIce=mix(vec3(.74,.90,1.),vec3(.26,.60,.95),depth);
       cIce=mix(cIce,vec3(.13,.42,.86),core*.9);
       cIce=mix(cIce,vec3(.60,.86,1.),fl*.8*depth);
       float ndi=max(dot(ni,Hv),0.);
@@ -166,7 +167,7 @@ void main(){
       float hot=S(.25,1.,ember);
       float crack=S(.035+hot*.03,.006,vc.y)*S(.12,.5,th)*S(.25-hot*.25,.7-hot*.5,vn(wq*2.2+5.));
       cIce=mix(cIce,mix(vec3(.93,.98,1.),vec3(1.,.62,.14),hot),crack*.85);
-      cIce=mix(cIce,vec3(.97,.99,1.),S(.42,0.,th)*(.45+.55*fbm(p*20.))*.9);
+      cIce=mix(cIce,vec3(.97,.99,1.),S(.3,0.,th)*(.45+.55*fbm(p*20.))*.72);
       float gl=exp(-sq((p.x+p.y*.62-uFx.w)/.055));
       cIce+=vec3(1.)*gl*.55*S(0.,.5,th);
       vec2 eq=p-vec2(spine(.2)*.5,H*.26);
@@ -254,7 +255,7 @@ void main(){
   // ---- what each mood aims for --------------------------------------------------------------
   const MOOD = {
     lit: { h: 1.1, w: 0.74, tg: 1, fl: 1, heat: 1, cool: 0, tempo: 1, ice: 0, ash: 0, ember: 0, rate: 1 },
-    dozing: { h: 0.6, w: 0.6, tg: 0.5, fl: 0.45, heat: 0.86, cool: 0.5, tempo: 0.6, ice: 0, ash: 0, ember: 0, rate: 0 },
+    dozing: { h: 0.6, w: 0.6, tg: 0.5, fl: 0.45, heat: 0.92, cool: 0, tempo: 0.6, ice: 0, ash: 0, ember: 0, rate: 0 },
     risk: { h: 0.74, w: 0.58, tg: 0.72, fl: 1.5, heat: 0.92, cool: 0, tempo: 1.3, ice: 0, ash: 0, ember: 0, rate: 0.35 },
     frozen: { h: 1.04, w: 0.72, tg: 1, fl: 1, heat: 1, cool: 0, tempo: 0, ice: 1.4, ash: 0, ember: 0.1, rate: 0 },
     broken: { h: 0.3, w: 0.5, tg: 0.35, fl: 0.2, heat: 0.7, cool: 0, tempo: 0.5, ice: 0, ash: 1, ember: 0.34, rate: 0 }
@@ -597,7 +598,7 @@ void main(){
     const k = s.kind, tr = TIER[this.tier];
     if (k === "extend") {
       ov.lit = true;
-      ov.cool = t < 0.5 ? 0.6 : 0;
+      ov.cool = 0;
       if (t < 0.5) { ov.h = lerp(0.74, 0.46, ease(t / 0.5)); ov.w = 0.86; ov.noVol = true; ov.heat = 0.92; ov.tg = 0.6; ov.fl = 0.5; ov.lean = 0; if ((s.fired.s = (s.fired.s || 0) + dt) > 0.022) { s.fired.s = 0; this.burst("suck", 1); } }
       if (this.once("launch", 0.5)) { this.H.v += 10; this.burst("spark", 34, { wide: 0.42, speed: 2.7, life: 1.5 }); this.ring("#FFB21E", 6, 0.9); for (let i = 0; i < 3; i++) this.tossBlob(1.25); }
       if (t >= 0.5 && t < 0.78) { ov.h = 1.82; ov.w = 0.6; ov.noVol = true; ov.heat = 1.28; ov.tg = 1.2; ov.fl = 1.4; ov.tempo = 2.1; }

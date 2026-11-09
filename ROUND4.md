@@ -38,32 +38,71 @@ project, the art and the native manners; the last step of each needs his paid de
 
 ## Streak scenarios
 
-- [ ] Never played: small waiting flame, 0, "Play one game a day to build a streak"
-- [ ] First game ever: the fire lights, "1 day streak"
-- [ ] A new day's first game: gathers, launches, number rolls, week fills
-- [ ] A second game the same day: no moment
-- [ ] Milestones 7, 30, 50, 100, 200, 365, 500, 1000: two launches, gold, confetti, bigger each tier, share
-- [ ] The fire grows at 7, 30, 100 and 365 days
-- [ ] A new longest streak is said so
-- [ ] A freeze earned (every 7 days, hold 2): seen arriving
-- [ ] Freezes full: no freeze, no false promise
-- [ ] One day missed, a freeze: ice scene, "safe", the freeze gone from its slot
-- [ ] Two days missed, two freezes: same, both
-- [ ] Two days missed, one freeze: the streak ends and the freeze stays
-- [ ] The day after a freeze: thaws, then counts
-- [ ] Streak ends, can be won back: goes out; Bring it back
-- [ ] Win-back games 1 and 2: progress shown after each
-- [ ] Win-back game 3: back, with its moment
-- [ ] Win-back not finished by midnight: quietly gone
-- [ ] Streak ends, can't be won back: goes out; a new one starts from an ember
-- [ ] A 1-day streak ending: no drama
-- [ ] Not played yet today, morning: small waiting flame
-- [ ] Not played yet, evening: low, nervous flame, a line on home
-- [ ] Played today: full flame
-- [ ] App left open past midnight: everything turns over
-- [ ] Clock put back, or a flight west: nothing breaks, nothing counted twice
-- [ ] Less motion, or a phone with no graphics chip access: pictures, right states, everything still resolves
-- [ ] Share from the streak page, any day
+- [x] Never played: small waiting flame, 0, "Play one game a day to build a streak"
+- [x] First game ever: the fire lights, "1 day streak"
+- [x] A new day's first game: gathers, launches, number rolls, week fills
+- [x] A second game the same day: no moment
+- [x] Milestones 7, 30, 50, 100, 200, 365, 500, 1000: two launches, gold, confetti, bigger each tier, share
+- [x] The fire grows at 7, 30, 100 and 365 days
+- [x] A new longest streak is said so
+- [x] A freeze earned (every 7 days, hold 2): seen arriving
+- [x] Freezes full: no freeze, no false promise
+- [x] One day missed, a freeze: ice scene, "safe", the freeze gone from its slot
+- [x] Two days missed, two freezes: same, both
+- [x] Two days missed, one freeze: the streak ends and the freeze stays
+- [x] The day after a freeze: thaws, then counts
+- [x] Streak ends, can be won back: goes out; Bring it back
+- [x] Win-back games 1 and 2: progress shown after each
+- [x] Win-back game 3: back, with its moment
+- [x] Win-back not finished by midnight: quietly gone
+- [x] Streak ends, can't be won back: goes out; a new one starts from an ember
+- [x] A 1-day streak ending: no drama
+- [x] Not played yet today, morning: small waiting flame
+- [x] Not played yet, evening: low, nervous flame, a line on home
+- [x] Played today: full flame
+- [x] App left open past midnight: everything turns over
+- [x] Clock put back, or a flight west: nothing breaks, nothing counted twice
+- [x] Less motion, or a phone with no graphics chip access: pictures, right states, everything still resolves
+- [x] Share from the streak page, any day
 
-## Built
-(filled in as it's checked)
+## Built (9 Nov 2026, round 4)
+
+**The fire** (`src/flame.js`). Drawn by a small program on the graphics chip, so it is a real licking flame made of gel: three
+tongues with their own clocks, licks running up each side, a hot core that lags the body, a shine that slides, blobs that
+neck and pinch off, sparks, smoke, snow, shards, drips. Moods: lit, waiting (small, a blue foot), evening risk (low, gasps),
+frozen (caught mid-lick, an ember beating inside, mist), gone out (a coal, a thread of smoke). It grows with the streak: under
+a week, a week, a month, 100 days (gold), a year (white-gold with a violet edge). Moments: a new day 4.2 s, milestones 6.8 to
+8 s (two launches, gold, confetti, a third burst from a month up), freeze 5 s, thaw 4.2 s (three heartbeats, cracks, shards),
+ended 5.4 s (it tries twice, goes out), relight 3.8 s. Pictures of the same fire (`fire/*.webp`) stand in for small places, "less
+motion" and phones without the chip's drawing. https://triviw.vercel.app/fire.html plays every one on demand.
+
+**The stage.** The fire's moments stand on a dark room of their own so the light shows; the app stays light everywhere else.
+
+**The streak.** Every scenario above. New this round: win-back game 2 shows where you stand; a one-day streak ending shows
+nothing; the day turning over with the app open; the last two hours say so; Share any day it's lit; the freeze earned arrives with
+frost; the moments have their own sounds.
+
+**The home.** "Put things in order." The three ways as three pictures, each with one line, one big Play, your best under it.
+Today's puzzle in one line that says what it is ("Fastest to slowest"). Categories as shelves you swipe, each card a name and
+a real drawing, medal once won; a small sticky switch shows the way chosen while you scroll. Where you left off comes first.
+
+**The look.** One colour means go (yellow). Everything you can press has a lip and presses down. 43 drawings by hand
+(`src/art.js`). Tiles have weight. The end of a game makes the result the biggest thing.
+
+**The feel.** Real sounds, on by default (a soft knock as a tile lands, chimes, a low bonk; whoosh, roar, ice, shatter for the fire).
+A wrong tile makes the board flinch with a red edge. Confetti and a fanfare for a new best. What you press grows into the game.
+The phone's Back button steps back through the game.
+
+**Words.** Each category says how things compare ("19 times taller than the Parthenon") and Higher asks a real question ("Which is
+faster?").
+
+**The computer.** A real layout: menu down the left on every page, the game in the middle, your streak (live fire) and today on the
+right. Higher side by side, keys 1 and 2. The end of a game in the middle of the window.
+
+**Spreading** (two studies). Results share as coloured squares, the form people read at a glance (green right, yellow one place
+off, red further); a tall picture for stories; links go through `/go`, so WhatsApp and the rest show "Can you beat 7?" with a picture
+to match (`api/preview.js`, `og/`).
+
+**The stores.** The Apple app project (`ios/`, Capacitor 8): icon, launch screen, privacy file, reminders, haptics, share sheet, progress
+in the phone's own storage. Store pictures at every size asked for (`store/screens/`). Font carried with the game (works offline).
+Google and Apple steps: `docs/STORES.md`.

@@ -845,14 +845,14 @@ def bubble():
                 apart: r.right <= t.left + 1 || r.left >= t.right - 1, hit: hit, top: !!document.querySelector('.ru-fact') }""")
         place(c, True, 1.4)
         b = look()
-        check(b and b["chip"] == "Right", "a right tile gets a bubble saying Right %s" % b)
+        check(b and b["chip"] == "Correct", "a right tile gets a bubble saying Correct %s" % b)
         check(b and b["apart"] and b["dy"] < 8, "the bubble sits beside the tile, level with it")
         check(b and not b["hit"], "the bubble covers no other tile")
         check(b and not b["top"], "no fact card at the top of the board")
         shot(c, "final-bubble")
         place(c, False, 1.6)
         b = look()
-        check(b and re.fullmatch(r"\d+ places? (higher|lower)", b["chip"] or ""), "a wrong tile says how far and which way (%s)" % (b and b["chip"]))
+        check(b and re.fullmatch(r"\d+ places? (too low|too high)", b["chip"] or ""), "a wrong tile says how far and which way (%s)" % (b and b["chip"]))
         check(b and not b["hit"], "the wrong bubble covers no other tile either")
         c.eval("document.querySelector('.ru-gap').click(); return 1"); time.sleep(0.15)
         check(not c.eval("const b = document.querySelector('.ru-bubble'); return !!b && !b.classList.contains('out')"), "picking up the next tile sends the bubble away")
@@ -1237,7 +1237,14 @@ FAULTS = [
     ("a won-back streak never comes back", JS, "if (s.repair.games >= REPAIR_GAMES) {", "if (false) {", "streak2"),
     ("the home ignores the way chosen", JS, 'if (w === "rush" && this.rush) this.rush({ deck: dk });', 'if (false) this.rush({ deck: dk });', "ways"),
     ("Settle it needs a server again", JS, 'if (!this.cloud) { const here = localDebates(this); return here[fn] ? here[fn](args) : { error: "offline" }; }', 'if (!this.cloud) return { error: "offline" };', "settle_alone"),
-    ("a clock set back counts a game twice", JS, "if (s.last && dayNo(s.last) >= dayNo(today)) { this.syncStreak(s); return null; }", "if (s.last === today) { this.syncStreak(s); return null; }", "streak2"),
+    ("the second win-back game says nothing", JS, "if (s.repair && s.repair.games > 0) { clearTimeout", "if (false) { clearTimeout", "streak3"),
+    ("the day never turns over with the game open", JS, "if (d === this.dayNow) return;", "return;", "streak3"),
+    ("a one-day streak ending makes a scene", JS, "if (s.n >= 2) s.notice =", "s.notice =", "streak3"),
+    ("the fire stays lit when frozen", JS, 'frozen: { h: 1.04, w: 0.72, tg: 1, fl: 1, heat: 1, cool: 0, tempo: 0, ice: 1.4,', 'frozen: { h: 1.04, w: 0.72, tg: 1, fl: 1, heat: 1, cool: 0, tempo: 0, ice: 0,', "fire"),
+    ("the idle fire stands still", JS, "this.t += dt * p.tempo;", "this.t += 0;", "fire"),
+    ("a moment never ends", JS, 'if (this.once("__end", s.dur)) { const r = s.resolve; r(); return; }', '', "fire"),
+    ("results share as ticks again", JS, 'ok ? "\\u{1F7E9}"', 'ok ? "x"', "streak3"),
+    ("a clock set back counts a game twice", JS, "if (s.last && dayNo(s.last) >= dayNo(today)) {", "if (false) {", "streak2"),
     ("the reminder comes even after playing", "sqlfn", ("create or replace function private.take_due_reminders()", "and coalesce(r.played_day, date '2000-01-01') <"), "and date '2000-01-01' <", "reminders"),
     ("nothing counted", JS, "if (!this.cloud) return;\n    this.cloud.rpc(\"count_event\"", "return;\n    this.cloud.rpc(\"count_event\"", "counts"),
 ]

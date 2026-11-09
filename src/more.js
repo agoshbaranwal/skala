@@ -356,9 +356,9 @@
       if (lastMiss) {
         const fmt = (c) => E.format(c.value, lastMiss.deck.format), hi = lastMiss.higher, lo = lastMiss.picked;
         lesson = h("div", { class: "ru-got" },
-          h("span", { class: "lb", text: "The one that got you" }),
+          h("span", { class: "lb", text: "You missed this one" }),
           h("span", { class: "nm" }, hi.label + ": ", h("b", { text: fmt(hi) })),
-          h("p", { text: "Higher than " + lo.label + " (" + fmt(lo) + "). " + (hi.fact || (hi.detail ? hi.detail + "." : "")) }));
+          h("p", { text: ((T._.SAY[lastMiss.deck.id] || {}).than || "Higher than") + " " + lo.label + " (" + fmt(lo) + "). " + (hi.fact || (hi.detail ? hi.detail + "." : "")) }));
       }
       this.endPanel({ title: streak + " in a row", sub: words, marks: marks, lesson: lesson, art: newBest || (given !== null && streak > given) ? "trophy" : streak >= 5 ? "medal" : "flag",
         again: () => this.tot({ deck: deck0, level: lvl }),
@@ -813,7 +813,7 @@
     this.page("friends", "friends", [
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: "Friends" })),
       // Not the trivia: two party games for a group, so the page says so before anything else.
-      h("p", { class: "ru-sub ru-fintro", text: "Two party games for a group, with no right answers: just everyone's opinions." }),
+      h("p", { class: "ru-sub ru-fintro", text: "Two party games to play with your friends." }),
       h("div", { class: "ru-fcards" },
         card("settle", "c-settle", "Settle it", "Everyone ranks the same list. See the group's order and the odd one out.",
           this.cloud ? "Send it to the group, or pass one phone round." : "Pass one phone round the group.", () => this.settle()),
@@ -869,7 +869,7 @@
     const name = this.nameBox("Your first name (optional)", "Your first name, shown to your friends");
     const err = h("p", { class: "ru-err", role: "status" });
     let picked = null;
-    const hint = h("p", { class: "ru-small ru-kmhint", role: "status", text: "Tap all " + list.items.length + " in your order." });
+    const hint = h("p", { class: "ru-small ru-kmhint", role: "status" });
     const next = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "knowme-next", text: "Done", disabled: true, onclick: () => {
       if (!picked) { err.textContent = "Tap all " + list.items.length + " in your order first."; return; }
       const n = name.value.trim().slice(0, 20);
@@ -879,9 +879,9 @@
     this.page("knowme", "friends", [
       pageHead("Know me", back(this)),
       h("h2", { class: "ru-x-h", text: "How well do your friends know you?" }),
-      h("p", { class: "ru-sub", text: "Put these in your order, favourite first." }),
+      h("p", { class: "ru-sub", text: "Tap these in your order, favourite first." }),
       h("div", { class: "ru-filters ru-lists", role: "group", "aria-label": "Lists" }, LISTS.map((l) => h("button", { type: "button", "aria-pressed": String(l.id === list.id), text: l.name, "data-list": l.id, onclick: () => this.knowMe(l.id) }))),
-      ranker(list.items, (order) => { picked = order; next.disabled = !order; err.textContent = ""; hint.textContent = order ? "Done. Tap one to change it." : "Tap all " + list.items.length + " in your order."; }, null, true),
+      ranker(list.items, (order) => { picked = order; next.disabled = !order; err.textContent = ""; hint.textContent = order ? "Done. Tap one to change it." : ""; }, null, true),
       hint,
       name,
       err,
@@ -1082,7 +1082,7 @@
       pageHead("Settle it", back(this)),
       note ? h("div", { class: "ru-x-banner", text: note }) : null,
       // One heading (round 3): the Friends card has just said what this is.
-      h("button", { class: "ru-btn ru-btn-primary ru-write", type: "button", "data-act": "write", onclick: () => this.settleWrite() }, h("span", { class: "plus", "aria-hidden": "true", text: "+" }), "Write your own"),
+      h("button", { class: "ru-btn ru-write", type: "button", "data-act": "write", onclick: () => this.settleWrite() }, h("span", { class: "plus", "aria-hidden": "true", text: "+" }), "Write your own"),
       this.myDebates(),
       label("Or pick one"),
       h("div", { class: "ru-debs" }, READY.map(pick))

@@ -85,7 +85,7 @@
 .ru-moment .fz { margin: 4px 0 0; display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; background: rgba(124, 200, 255, 0.22); font-weight: 700; font-size: 15px; color: #FFFFFF; animation: ru-pop-in 420ms cubic-bezier(.2, 1.6, .4, 1) 1.4s both; animation-delay: 2.3s; }
 .ru-moment .fz.back { background: rgba(255, 90, 54, 0.14); animation: none; }
 @keyframes ru-pop-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
-.ru-moment .b { width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.ru-moment .b { width: 100%; display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
 .ru-moment .b .ru-btn { width: 100%; }
 .ru-moment .b .ru-btn:not(.ru-btn-primary) { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3); }
 .ru-moment .w, .ru-moment .sub, .ru-moment .b { animation: ru-rise-in 360ms ease both; }

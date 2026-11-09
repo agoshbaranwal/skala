@@ -445,7 +445,7 @@ def phone_details_end():
         check(c.eval("return document.querySelector('.ru').dataset.state") == "over", "state is over")
         shot(c, "phone-end.png"); contrast(c, "end panel")
         got = c.eval("return (document.querySelector('.ru-got')||{}).textContent || ''")
-        check("The one that got you" in got and ("too low" in got or "too high" in got), f"the end panel names the tile you missed by most ({got!r})")
+        check("You missed this one" in got and ("too low" in got or "too high" in got), f"the end panel names the tile you missed by most ({got!r})")
         # See path: the panel steps aside, the tiles can be read, and it comes back.
         c.eval("document.querySelector('[data-act=path]').click(); return 1"); time.sleep(0.2)
         check(c.eval("return getComputedStyle(document.querySelector('.ru-overlay')).display") == "none", "See path moves the panel aside")
@@ -1170,7 +1170,7 @@ def phone_learning():
         c.eval("document.querySelector('.ru-nrow').click(); return 1"); time.sleep(0.2)
         check(c.eval("return !!document.querySelector('.ru-detail')"), "a notebook tile opens its details")
         key(c, "Escape"); time.sleep(0.1)
-        # Practise it: one tile, right, and it moves to Got it now.
+        # Practise it: one tile, right, and it moves to Got it.
         tap_at(c, "[data-practise]"); wait_ready(c)
         st = state(c)
         check(st["hand"] == missed, f"practice deals the missed tile ({st['hand']} vs {missed})")
@@ -1180,7 +1180,7 @@ def phone_learning():
         shot(c, "phone-practice-end.png")
         tap_at(c, "[data-act=notebook-back]")
         tabs = c.eval("return [...document.querySelectorAll('.ru-ntabs button')].map(b => b.textContent)")
-        check(tabs == ["To practise (0)", "Got it now (1)"], f"a practised tile moves to Got it now {tabs}")
+        check(tabs == ["To practise (0)", "Got it (1)"], f"a practised tile moves to Got it {tabs}")
         tap(c, "[data-tab=play]")
         check(not c.eval("return !!document.querySelector('.ru-note-count')"), "nothing left to practise on the home page")
         # A missed tile comes back a couple of games later, with a tag.

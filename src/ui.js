@@ -489,15 +489,28 @@
       this.streakStrip ? this.streakStrip() : null,
       this.heroCard(),
       !wide && this.o.daily ? this.todayCard() : null,
-      this.installNudge(),
-      this.categories()
+      this.installNudge()
     ];
+    // On a first visit a computer's right column leads with today's puzzle: there is no streak yet.
+    const s0 = this.streak ? this.streak() : { n: 0 }, panel = this.streakPanel ? this.streakPanel() : null, today = this.o.daily && wide ? this.todayCard() : null;
+    const started = s0.n > 0 || (s0.best || 0) > 0;
     this.page("home", "play", [
       h("div", { class: "ru-homewrap" },
         h("div", { class: "main" }, main),
-        wide ? h("aside", { class: "side", "aria-label": "Today" }, this.streakPanel ? this.streakPanel() : null, this.o.daily ? this.todayCard() : null) : null)
+        wide ? h("aside", { class: "side", "aria-label": "Today" }, started ? [panel, today] : [today, panel]) : null,
+        this.categories())
     ]);
+    this.watchHero();
     if (this.afterHome) this.afterHome();
+  };
+
+  // The small switch slides in only once the big one has scrolled away: never both on one screen.
+  App.prototype.watchHero = function () {
+    if (this.heroWatch) this.heroWatch.disconnect();
+    const hero = this.el.querySelector(".ru-hero");
+    if (!hero || !root.IntersectionObserver) return;
+    this.heroWatch = new IntersectionObserver((list) => { const bar = this.el.querySelector(".ru-waybar"); if (bar) bar.dataset.show = String(!list[list.length - 1].isIntersecting); });
+    this.heroWatch.observe(hero);
   };
 
   // Which of the seven region colours a category wears, on its card and its board.
@@ -572,6 +585,7 @@
     if (hero) hero.replaceWith(this.heroCard());
     if (cats) cats.replaceWith(this.categories());
     this.el.querySelectorAll(".ru-shelf").forEach((s) => { if (swiped[key(s)]) s.scrollLeft = swiped[key(s)]; });
+    this.watchHero();
   };
   // What you press grows into the game. Only where the browser can do it smoothly; never in the way.
   App.prototype.zoom = function (from, go) {
@@ -639,9 +653,10 @@
       class: "ru-level", type: "button", role: "radio", "aria-checked": String(l === level), "data-level": l, text: LEVEL_NAMES[l],
       onclick: () => { this.st.set("level", l); f.levels = false; this.redrawPlay(); this.say("Difficulty: " + LEVEL_NAMES[l] + ". " + LEVEL_TEXT[l]); } })),
       h("p", { class: "ru-level-note", text: LEVEL_TEXT[level] }));
+    const lvlWord = h("span", { text: f.levels ? "Difficulty" : LEVEL_NAMES[level] });
     const lvlBtn = h("button", { class: "ru-lvlbtn", type: "button", "data-act": "level", "aria-expanded": String(!!f.levels), "aria-label": "Difficulty: " + LEVEL_NAMES[level],
-      onclick: () => { f.levels = !f.levels; lvlRow.hidden = !f.levels; lvlBtn.setAttribute("aria-expanded", String(f.levels)); } },
-      levelBars(level), h("span", { text: LEVEL_NAMES[level] }));
+      onclick: () => { f.levels = !f.levels; lvlRow.hidden = !f.levels; lvlBtn.setAttribute("aria-expanded", String(f.levels)); lvlWord.textContent = f.levels ? "Difficulty" : LEVEL_NAMES[level]; } },
+      levelBars(level), lvlWord);
     return h("section", { class: "ru-hero", "aria-label": "Play", "data-way": w },
       h("div", { class: "ru-herotext" },
         h("h2", { text: "Put things in order." }),
@@ -670,8 +685,8 @@
     const mini = h("div", { class: "ru-waymini", role: "group", "aria-label": "How to play" }, Object.keys(WAYS).map((k) => h("button", { class: "ru-wm", type: "button", "data-way": k, "aria-pressed": String(k === w), onclick: () => this.setWay(k) },
       art(WAYS[k].art, 22), h("span", { text: WAYS[k].name }))));
     const sec = h("section", { class: "ru-play", "aria-label": "Categories", "data-way": w },
-      h("h2", { class: "ru-playhead", text: "Or pick a category" }),
-      h("div", { class: "ru-waybar" }, mini, findBtn),
+      h("div", { class: "ru-waybar", "data-show": "false" }, mini),
+      h("div", { class: "ru-playhead" }, h("h2", { text: "Or pick a category" }), findBtn),
       find, grid.el);
     if (f.q) grid.filter(f.q);
     return sec;
@@ -759,18 +774,18 @@
   /* How each category talks: the question Higher asks, and how one tile compares with another
    * ("19 times taller than the Temple of Heaven", or "5 times the calories of a banana"). */
   const SAY = {
-    boxoffice: { q: "Which made more?", the: "box office" }, networth: { q: "Who is richer?", more: "richer" }, price: { q: "Which costs more?", more: "pricier" },
-    area: { q: "Which is larger?", more: "larger" }, depth: { q: "Which is deeper?", more: "deeper" }, distance: { q: "Which is farther?", more: "farther" },
-    elevation: { q: "Which is higher up?", more: "higher" }, height: { q: "Which is taller?", more: "taller" }, weight: { q: "Which is heavier?", more: "heavier" },
-    animalweight: { q: "Which is heavier?", more: "heavier" }, horsepower: { q: "Which is more powerful?", more: "more powerful" }, lifespan: { q: "Which lives longer?", more: "longer-lived" },
-    melting: { q: "Which melts at a higher heat?" }, pregnancy: { q: "Which carries its young longer?", more: "longer" }, rivers: { q: "Which is longer?", more: "longer" },
-    space: { q: "Which is bigger?", more: "bigger" }, speed: { q: "Which is faster?", more: "faster" }, temperature: { q: "Which is hotter?" },
-    books: { q: "Which is newer?" }, birthdays: { q: "Who is younger?" }, films: { q: "Which is newer?" }, songs: { q: "Which is newer?" }, inventions: { q: "Which is newer?" },
-    landmarks: { q: "Which is newer?" }, videogames: { q: "Which is newer?" }, founded: { q: "Which is newer?" },
-    albumsales: { q: "Which sold more?", the: "sales" }, gamesales: { q: "Which sold more?", the: "sales" }, followers: { q: "Who has more followers?", the: "followers" },
-    streams: { q: "Which has more streams?", the: "streams" }, population: { q: "Which has more people?", the: "people" }, stadiums: { q: "Which is bigger?", more: "bigger" },
-    caffeine: { q: "Which has more caffeine?", the: "caffeine" }, calories: { q: "Which has more calories?", the: "calories" }, duration: { q: "Which lasts longer?", more: "longer" },
-    preptime: { q: "Which takes longer?", more: "longer" }, sugar: { q: "Which has more sugar?", the: "sugar" }, water: { q: "Which uses more water?", the: "water" }
+    boxoffice: { q: "Which made more?", than: "Earned more than", the: "box office" }, networth: { q: "Who is richer?", than: "Richer than", more: "richer" }, price: { q: "Which costs more?", than: "Pricier than", more: "pricier" },
+    area: { q: "Which is larger?", than: "Larger than", more: "larger" }, depth: { q: "Which is deeper?", than: "Deeper than", more: "deeper" }, distance: { q: "Which is farther?", than: "Farther than", more: "farther" },
+    elevation: { q: "Which is higher up?", than: "Higher than", more: "higher" }, height: { q: "Which is taller?", than: "Taller than", more: "taller" }, weight: { q: "Which is heavier?", than: "Heavier than", more: "heavier" },
+    animalweight: { q: "Which is heavier?", than: "Heavier than", more: "heavier" }, horsepower: { q: "Which is more powerful?", than: "More powerful than", more: "more powerful" }, lifespan: { q: "Which lives longer?", than: "Lives longer than", more: "longer-lived" },
+    melting: { q: "Which melts at a higher heat?", than: "Melts hotter than" }, pregnancy: { q: "Which carries its young longer?", than: "Carries longer than", more: "longer" }, rivers: { q: "Which is longer?", than: "Longer than", more: "longer" },
+    space: { q: "Which is bigger?", than: "Bigger than", more: "bigger" }, speed: { q: "Which is faster?", than: "Faster than", more: "faster" }, temperature: { q: "Which is hotter?", than: "Hotter than" },
+    books: { q: "Which is newer?", than: "Newer than" }, birthdays: { q: "Who is younger?", than: "Younger than" }, films: { q: "Which is newer?", than: "Newer than" }, songs: { q: "Which is newer?", than: "Newer than" }, inventions: { q: "Which is newer?", than: "Newer than" },
+    landmarks: { q: "Which is newer?", than: "Newer than" }, videogames: { q: "Which is newer?", than: "Newer than" }, founded: { q: "Which is newer?", than: "Newer than" },
+    albumsales: { q: "Which sold more?", than: "Sold more than", the: "sales" }, gamesales: { q: "Which sold more?", than: "Sold more than", the: "sales" }, followers: { q: "Who has more followers?", than: "More followers than", the: "followers" },
+    streams: { q: "Which has more streams?", than: "More streams than", the: "streams" }, population: { q: "Which has more people?", than: "More people than", the: "people" }, stadiums: { q: "Which is bigger?", than: "Bigger than", more: "bigger" },
+    caffeine: { q: "Which has more caffeine?", than: "More caffeine than", the: "caffeine" }, calories: { q: "Which has more calories?", than: "More calories than", the: "calories" }, duration: { q: "Which lasts longer?", than: "Lasts longer than", more: "longer" },
+    preptime: { q: "Which takes longer?", than: "Takes longer than", more: "longer" }, sugar: { q: "Which has more sugar?", than: "More sugar than", the: "sugar" }, water: { q: "Which uses more water?", than: "Uses more water than", the: "water" }
   };
   const GROUP_ORDER = ["Money", "Big and small", "Nature and science", "History and dates", "Pop culture", "World", "Food and time"];
   const MEDALS = [[15, "gold", "Gold"], [10, "silver", "Silver"], [5, "bronze", "Bronze"]];
@@ -1216,15 +1231,15 @@
       : (ids.length || got ? h("p", { class: "ru-nempty", text: which === "practise" ? "Nothing to practise. Tiles you miss will wait here, with what makes them interesting." : "Nothing here yet. When you get a missed tile right, it moves here." })
         : h("section", { class: "ru-card ru-nfirst" },
             h("span", { class: "art", "aria-hidden": "true" }, art("books", 76)),
-            h("h2", { text: "Your notebook" }),
-            h("p", { text: "Every tile you miss waits here with its fact, and comes back in later games. Get it right and it moves to Got it now." }),
+            h("h2", { text: "Nothing here yet" }),
+            h("p", { text: "Tiles you miss wait here with their facts and come back in later games. Get one right and it moves to Got it." }),
             h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "notes-play", text: "Play a game", onclick: () => (this.playNow ? this.playNow() : this.home()) })));
     this.page("notes", "learned", [
-      h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: "Things you learned" })),
+      h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: "Learned" })),
       got ? h("p", { class: "ru-sub", text: plural(got, "tile", "tiles") + " placed right so far. Tiles you miss come back in later games, or practise them here." }) : null,
       !(ids.length || got) ? null : h("div", { class: "ru-ntabs", role: "tablist" },
         h("button", { type: "button", role: "tab", "aria-selected": String(which === "practise"), "data-ntab": "practise", text: "To practise (" + waiting.length + ")", onclick: () => this.notebook("practise") }),
-        h("button", { type: "button", role: "tab", "aria-selected": String(which === "done"), "data-ntab": "done", text: "Got it now (" + done.length + ")", onclick: () => this.notebook("done") })),
+        h("button", { type: "button", role: "tab", "aria-selected": String(which === "done"), "data-ntab": "done", text: "Got it (" + done.length + ")", onclick: () => this.notebook("done") })),
       body
     ]);
   };
@@ -1355,10 +1370,10 @@
     this.statStreak = h("b");
     this.statBest = h("b");
     const info = h("div", { class: "ru-info" },
-      h("span", { class: "ru-gameart", "aria-hidden": "true" }, art(root.TriviwArt.has(d.id) ? d.id : "mix", 112)),
       h("div", { class: "ru-bar" },
         h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": "Exit", title: "Exit", onclick: () => this.goBack() }, icon(CROSS, 22, "currentColor", 3)),
         h("div", { class: "ru-titlebox" },
+          h("span", { class: "ru-gameart", "aria-hidden": "true" }, art(root.TriviwArt.has(d.id) ? d.id : "mix", 52)),
           h("h2", { class: "ru-title", text: d.name }),
           this.mode === "daily" || this.mode === "practice" ? null : h("span", { class: "ru-title-level", role: "img", "aria-label": "Difficulty: " + LEVEL_NAMES[this.lvl], title: LEVEL_NAMES[this.lvl] }, levelBars(this.lvl))),
         h("button", { class: "ru-plain ru-help", type: "button", "aria-label": "How to play", title: "How to play", text: "?", onclick: () => this.showHints() }),
@@ -1477,7 +1492,8 @@
   App.prototype.boardEdges = function () {
     const b = this.board;
     if (!b) return;
-    const top = String(b.scrollTop < 6), end = String(b.scrollTop + b.clientHeight > b.scrollHeight - 6);
+    // The ends of the road have room above and below their last tiles: fade only when a tile is really out of view.
+    const top = String(b.scrollTop < 70), end = String(b.scrollTop + b.clientHeight > b.scrollHeight - 70);
     if (b.dataset.top !== top) b.dataset.top = top;
     if (b.dataset.end !== end) b.dataset.end = end;
   };
@@ -1812,7 +1828,7 @@
       const t = r >= 100 ? Math.round(r).toLocaleString("en-US") : r >= 10 ? String(Math.round(r)) : r.toFixed(1).replace(/\.0$/, "");
       const say = SAY[this.deck.id] || {};
       if (a >= b) return say.more ? t + " times " + say.more + " than " + name : say.the ? t + " times the " + say.the + " of " + name : t + " times " + name;
-      return say.more ? name + " is " + t + " times " + say.more : say.the ? name + " has " + t + " times the " + say.the : name + " is " + t + " times this";
+      return say.more ? name + " is " + t + " times " + say.more + " than this" : say.the ? name + " has " + t + " times the " + say.the + " of this" : name + " is " + t + " times this";
     }
     return E.format(Math.abs(a - b), fmt) + (a > b ? " above " : " below ") + name;
   };
@@ -1824,8 +1840,8 @@
     this.dismissFact();
     const cmp = this.compareText(i), card = entry.card;
     const extra = this.bubbleExtra ? this.bubbleExtra(correct) : null; // Rush: what a wrong tile cost, where you're looking
-    const chip = (correct ? "Right" : plural(Math.abs(moved), "place", "places") + (moved > 0 ? " higher" : " lower")) + (extra ? " · " + extra : "");
-    const words = (correct ? "Right. " : "Wrong. ") + [cmp, card.fact].filter(Boolean).join(". ");
+    const chip = (correct ? "Correct" : plural(Math.abs(moved), "place", "places") + (moved > 0 ? " too low" : " too high")) + (extra ? " · " + extra : "");
+    const words = (correct ? "Correct. " : "Wrong. ") + [cmp, card.fact].filter(Boolean).join(". ");
     // Rush is against the clock: no long reading there.
     const fact = card.fact && this.mode !== "rush" ? h("span", { class: "fa", text: card.fact }) : null;
     const el = h("div", { class: "ru-bubble", "data-for": card.id, "data-ok": String(!!correct), role: "status", "aria-label": words },
@@ -2118,7 +2134,7 @@
     this.updateStatus();
     if (res.correct && g.streak > 0 && g.streak % 5 === 0) { this.burst(it, g.streak); this.sfx("run"); }
     if (!g.over) this.showFact(entry, res.finalIndex, res.correct, res.finalIndex - j);
-    this.say((res.correct ? "Right. " : "Wrong. ") + entry.card.label + ": " + fmt(entry.card.value) + ". " + this.whereText(res.finalIndex));
+    this.say((res.correct ? "Correct. " : "Wrong. ") + entry.card.label + ": " + fmt(entry.card.value) + ". " + this.whereText(res.finalIndex));
     this.centre(finalY, true);
     if (!this.reduce) await wait((res.correct ? 170 : 240) * sp);
     it.el.style.zIndex = "";
@@ -2246,7 +2262,7 @@
     if (given) words.push(won ? "You beat your friend's " + given.score + "!" : score === given.score ? "You tied with your friend on " + score + "." : "Your friend got " + given.score + ".");
     if (tour) words.push(finished ? "You finished the tour!" : "You reached stop " + tour.at + " of " + tour.stops.length + ".");
     if (tourBest && tour.startedBest) words.push("New best (was " + tour.startedBest + ").");
-    if (mode === "practice") words.push(g.score === g.length ? "You got them all. They move to Got it now." : "The others stay in your notebook.");
+    if (mode === "practice") words.push(g.score === g.length ? "You got them all. They move to Got it." : "The others stay in your notebook.");
     if (perfect) words.push("Perfect! Every tile in the right place.");
     else if (g.outcome === "deck" && !tour) words.push("You placed every tile.");
     if (newBest) words.push("New best: " + g.bestStreak + " in a row" + (prev ? " (was " + prev + ")." : "."));
@@ -2302,7 +2318,7 @@
     const tail = (by ? "You put it " + (miss.low ? "below " : "above ") + by.label + " (" + fmt(by.value) + "), " : "You were ") +
       plural(miss.places, "place", "places") + " too " + (miss.low ? "low." : "high.");
     return h("div", { class: "ru-got" },
-      h("span", { class: "lb", text: "The one that got you" }),
+      h("span", { class: "lb", text: "You missed this one" }),
       h("span", { class: "nm" }, miss.card.label + ": ", h("b", { text: fmt(miss.card.value) })),
       h("p", { text: (miss.card.fact || (miss.card.detail ? miss.card.detail + "." : "")) + " " + tail }));
   };

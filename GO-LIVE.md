@@ -3,16 +3,17 @@
 Triviw goes online only on his word (his rule, 8 Nov 2026). **His word came on 9 Nov 2026:** "Don't stop
 until each and everything above is done, tested, pushed and made live." Everything is on free plans.
 
-**State on 9 Nov 2026 (checked on the live site):** the game is live at **https://triviw.vercel.app**
+**State on 9 Nov 2026 (round 4, checked on the live site):** the game is live at **https://triviw.vercel.app**
 (Vercel project `triviw` on his account), from the private repo **agoshbaranwal/triviw** (branch `main`). It runs
-**without the database**: everything that works on one device works (the daily, Classic, Rush and Higher, World
-Tour, challenges by link, the streak, the notebook, Know me by link, Settle it on one phone by passing it round),
-installs as an app, and opens offline. Checked live on a phone-size and a computer-size browser: the font loads,
-no console errors, no failed requests, the offline copy takes over, a game plays, the shortcut links open.
+**without the database**: everything that works on one device works (the daily, Classic, Rush and Higher, World Tour, the streak with its
+fire, challenges by link, Know me by link, Settle it on one phone by passing it round), installs as an app and opens offline. Shared
+links go through `/go` (`api/preview.js`), so a preview says "Can you beat 7?". `/fire.html` plays every fire animation (not linked from the
+game, not indexed).
 
 What needs the database waits for one sign-in by him (step 1): Settle it sent to a group, signing in to keep
-progress on every device, the evening reminder, and the anonymous counts. When it is on, Settle it's "Send to
-the group" and the sign-in card appear by themselves (after a redeploy with the two values set, step 4).
+progress on every device, the web's evening reminder, and the anonymous counts. When it is on, Settle it's "Send to the group" and the
+sign-in card appear by themselves (after a redeploy with the two values set, step 4). Inside the iPhone app the reminder is local and needs
+no database.
 
 To put a change live: commit, push `main`, then from the main folder `npx vercel@latest deploy --prod`.
 
