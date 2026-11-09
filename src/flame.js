@@ -62,7 +62,8 @@ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
 float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<3;i++){s+=a*vn(p);p=p*2.04+vec2(3.1,7.7);a*=.5;}return s;}
 float n2(vec2 p,float lod){return lod>.5?vn(p):vn(p)*.64+vn(p*2.04+vec2(3.1,7.7))*.36;}
 float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
-float S(float a,float b,float x){return smoothstep(a,b,x);}
+float S(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}
+float sq(float x){return x*x;}
 vec3 voro(vec2 x){vec2 n=floor(x),f=fract(x);float a=8.,b=8.,id=0.;
   for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(float(i),float(j));vec2 o=vec2(hash(n+g),hash(n+g+7.3));vec2 r=g+o-f;float d=dot(r,r);if(d<a){b=a;a=d;id=hash(n+g+3.1);}else if(d<b){b=d;}}
   return vec3(sqrt(a),sqrt(b)-sqrt(a),id);}
@@ -84,8 +85,8 @@ float drop(vec2 p,float H,float W,float lick,float s,float lod){
   float w=w0*(1.+gr*lick*(k*1.5+wob));
   float e=.035;
   float d=sqrt(q*q+e*e)-e-w;
-  if(v<0.)d=length(vec2(q,p.y+.03));
-  else if(v>1.)d=length(vec2(p.x-spine(1.)*(H/uShape.x),p.y-H));
+  if(v<0.)d=sqrt(q*q+(p.y+.03)*(p.y+.03)+e*e)-e;
+  else if(v>1.){float qt=p.x-spine(1.)*(H/uShape.x),dy=p.y-H;d=sqrt(qt*qt+dy*dy+e*e)-e;}
   return d*.74;
 }
 vec2 map(vec2 p){
@@ -136,7 +137,7 @@ void main(){
     float heat=(th*(1.-.34*v)*.70+core*.46*(1.-.25*v)+fl*.36*th)*uHeat.x;
     vec3 fire=ramp(heat);
     if(gold>0.)fire=mix(fire,goldRamp(heat*1.08),gold);
-    if(uHeat.y>0.)fire=mix(fire,vec3(.25,.42,1.),S(.34,.04,v)*(1.-core*.7)*uHeat.y*.9);
+    if(uHeat.y>0.)fire=mix(fire,vec3(.25,.42,1.),S(.24,.02,v)*(1.-core*.7)*uHeat.y*.9);
     float fres=pow(1.-n.z,2.);
     fire=mix(fire,fire*vec3(.86,.48,.52),fres*.5);
     vec3 L=normalize(vec3(-.48,.6,.64)),V=vec3(0.,0.,1.),Hv=normalize(L+V);
@@ -166,14 +167,14 @@ void main(){
       float crack=S(.035+hot*.03,.006,vc.y)*S(.12,.5,th)*S(.25-hot*.25,.7-hot*.5,vn(wq*2.2+5.));
       cIce=mix(cIce,mix(vec3(.93,.98,1.),vec3(1.,.62,.14),hot),crack*.85);
       cIce=mix(cIce,vec3(.97,.99,1.),S(.42,0.,th)*(.45+.55*fbm(p*20.))*.9);
-      float gl=exp(-pow((p.x+p.y*.62-uFx.w)/.055,2.));
+      float gl=exp(-sq((p.x+p.y*.62-uFx.w)/.055));
       cIce+=vec3(1.)*gl*.55*S(0.,.5,th);
       vec2 eq=p-vec2(spine(.2)*.5,H*.26);
       float em=exp(-dot(eq,eq)*(26.-hot*17.))*ember;
       cIce=mix(cIce,vec3(1.,.55,.16),clamp(em*1.6,0.,.9));
       cIce=mix(cIce,vec3(.15,.40,.78),S(-.014,-.003,d)*.8);
       c=mix(c,cIce,frozen);
-      float band=exp(-pow((p.y+n0*.16-front)/.02,2.))*(1.-S(.9,1.,ice));
+      float band=exp(-sq((p.y+n0*.16-front)/.02))*(1.-S(.9,1.,ice));
       c=mix(c,vec3(.94,.99,1.),band*.85);
     }
     col=c;
@@ -184,7 +185,7 @@ void main(){
   gc=mix(gc,vec3(.62,.36,1.),uHeat.w);
   gc=mix(gc,vec3(.5,.8,1.),clamp(ice*1.2,0.,1.));
   g0*=1.-ash*.82;
-  float sh=exp(-pow(p.x/(.34+.2*H),2.)-pow((p.y+.02)/.05,2.))*.18;
+  float sh=exp(-sq(p.x/(.34+.2*H))-sq((p.y+.02)/.05))*.18;
   float dn=(hash(gl_FragCoord.xy*.37)-.5)/255.;
   vec3 oc=col*a+gc*g0*(1.-a);
   float oa=a+g0*(1.-a);
@@ -203,6 +204,7 @@ void main(){
       try {
         const cv = document.createElement("canvas");
         const gl = cv.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
+        this.tried = gl;
         if (!gl || !gl.getExtension("OES_standard_derivatives")) throw new Error("no webgl");
         const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
         const pr = gl.createProgram();
@@ -214,11 +216,16 @@ void main(){
         const a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
         const u = {};
         ["uView", "uT", "uShape", "uSp", "uHeat", "uFx", "uPx", "uSeed", "uBlob"].forEach((n) => { u[n] = gl.getUniformLocation(pr, n); });
-        cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); GL.gl = null; GL.u = null; });
-        cv.addEventListener("webglcontextrestored", () => { GL.canvas = null; });
+        // A graphics reset (a phone back from the background, say): drop this context; the next frame makes a new one.
+        cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (GL.canvas === cv) { GL.gl = null; GL.u = null; GL.canvas = null; } });
         this.canvas = cv; this.gl = gl; this.u = u;
         return true;
-      } catch (e) { this.dead = true; return false; }
+      } catch (e) {
+        // Only a real inability is final; a context lost half way through gets another go next frame.
+        const lost = !!(this.tried && this.tried.isContextLost && this.tried.isContextLost());
+        if (!lost) this.dead = true;
+        return false;
+      }
     },
     // Draws one frame of the body; the caller copies the bottom-left w x h of the canvas.
     draw(s, w, h) {
@@ -364,7 +371,7 @@ void main(){
     this.nextBlob = rnd(0.8, 2);
     this.emberPhase = 0;
     this.acc = { spark: 0, smoke: 0, mist: 0, snow: 0 };
-    this.render();
+    try { this.render(); } catch (e) { /* the next frame tries again */ }
     if (!this.manual) {
       LIVE.add(this); wake();
       if (root.IntersectionObserver) {
@@ -671,7 +678,7 @@ void main(){
   // Draws the frame: the body from the graphics chip, then everything round it.
   Flame.prototype.render = function () {
     if (this.still || this.dead) return;
-    if (!GL.gl && !GL.ready()) return;
+    if ((!GL.gl || !GL.canvas) && !GL.ready()) return;
     const cv = this.cv, q = this.dpr * quality, px = this.unit * q, full = Math.round(CW * px);
     if (cv.width !== full) { cv.width = full; cv.height = full; }
     const x = this.x, gw = Math.round(VW * px), gh = Math.round(VH * px);

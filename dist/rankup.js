@@ -486,8 +486,10 @@
     ready: function () {
       if (!on) return;
       try { if (P.SplashScreen) P.SplashScreen.hide(); } catch (e) { /* no splash */ }
-      try { if (P.StatusBar) P.StatusBar.setStyle({ style: "LIGHT" }); } catch (e) { /* no bar */ }
-    }
+      N.bar(false);
+    },
+    // "LIGHT" means dark text, for a light page.
+    bar: function (dark) { if (!on || !P.StatusBar) return; try { const r = P.StatusBar.setStyle({ style: dark ? "DARK" : "LIGHT" }); if (r && r.catch) r.catch(() => {}); } catch (e) { /* no bar */ } }
   };
   root.TriviwNative = N;
 })(typeof window !== "undefined" ? window : globalThis);
@@ -808,7 +810,10 @@
     if (!root.history || !history.pushState || !root.addEventListener) return;
     try { history.replaceState({ ru: "root" }, ""); } catch (e) { return; }
     this.armBack = () => { try { if (!history.state || history.state.ru !== "app") history.pushState({ ru: "app" }, ""); } catch (e) { /* no history here */ } };
+    // Back home by the game's own buttons: that extra step comes off, so one Back press leaves.
+    this.disarmBack = () => { try { if (history.state && history.state.ru === "app") { this.skipPop = true; history.back(); } } catch (e) { /* no history here */ } };
     root.addEventListener("popstate", () => {
+      if (this.skipPop) { this.skipPop = false; if (this.el.dataset.state !== "home") this.armBack(); return; }
       if (this.drag) this.drag.end(null, true);
       const moment = this.el.querySelector(".ru-moment");
       if (moment) { moment.click(); this.armBack(); return; }
@@ -882,6 +887,13 @@
     if (this.audio.state === "suspended") this.audio.resume();
     return this.audio;
   };
+  // Sounds still to come when a screen closes: called off, and anything already playing stopped.
+  App.prototype.later = function (fn, ms) { const t = setTimeout(fn, ms); (this.laters = this.laters || []).push(t); return t; };
+  App.prototype.hush = function () {
+    (this.laters || []).forEach(clearTimeout); this.laters = [];
+    (this.playing || []).forEach((n) => { try { n.stop(); } catch (e) { /* already done */ } }); this.playing = [];
+  };
+  App.prototype.keep = function (node, dur) { const list = this.playing = (this.playing || []).filter((x) => x.ends > Date.now()); node.ends = Date.now() + dur; list.push(node); };
   App.prototype.tone = function (freq, ms, gain, type, slide, at) {
     if (!this.soundOn()) return;
     try {
@@ -894,6 +906,7 @@
       g.gain.exponentialRampToValueAtTime(0.0001, t + ms / 1000);
       o.connect(g); g.connect(a.destination);
       o.start(t); o.stop(t + ms / 1000 + 0.02);
+      this.keep(o, (at || 0) * 1000 + ms + 40);
     } catch (e) { /* no sound here */ }
   };
   // A burst of filtered noise: a whoosh of fire, a crackle of ice, a tile set down on wood.
@@ -908,6 +921,7 @@
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + Math.min(0.03, dur / 3)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       s.connect(fl); fl.connect(g); g.connect(a.destination);
       s.start(t); s.stop(t + dur + 0.02);
+      this.keep(s, (at || 0) * 1000 + ms + 40);
     } catch (e) { /* no sound here */ }
   };
   // The game's few sounds, each made here: nothing to download.
@@ -966,12 +980,14 @@
   App.prototype.page = function (state, tab, content) {
     const doc = this.el.dataset.scroll === "page";
     const old = this.screen.querySelector(".ru-page");
-    const keep = old && old.dataset.page === state ? (doc ? root.scrollY : old.scrollTop) : 0;
+    const keep = old && old.dataset.page === state ? (doc ? root.scrollY : old.scrollTop)
+      : state === "home" && this.homeY && this.pageNow && !this.pageNow.tab && this.pageNow.state !== "home" ? this.homeY : 0; // back from a game: where you were
     this.leave();
     this.el.dataset.state = state;
     this.el.dataset.paged = "";
     if (tab) this.lastTab = tab;
     if (state !== "home" && this.armBack) this.armBack();
+    else if (state === "home" && this.disarmBack) this.disarmBack();
     const bar = tab || ((this.el.clientWidth || 0) >= 900 ? this.lastTab || "play" : null);
     const page = h("div", { class: "ru-page ru-" + state + (bar ? " tabbed" : ""), "data-page": state }, h("div", { class: "ru-page-in" }, content));
     // How it arrives: a tab fades in; a page opened from another slides in from the right, and
@@ -1108,11 +1124,16 @@
   };
   App.prototype.redrawPlay = function () {
     const hero = this.el.querySelector(".ru-hero"), cats = this.el.querySelector(".ru-play");
+    // Each shelf stays swiped to where it was.
+    const key = (s) => { const r = s.closest(".ru-region"); return r ? r.dataset.group || "quick" : ""; }, swiped = {};
+    this.el.querySelectorAll(".ru-shelf").forEach((s) => { swiped[key(s)] = s.scrollLeft; });
     if (hero) hero.replaceWith(this.heroCard());
     if (cats) cats.replaceWith(this.categories());
+    this.el.querySelectorAll(".ru-shelf").forEach((s) => { if (swiped[key(s)]) s.scrollLeft = swiped[key(s)]; });
   };
   // What you press grows into the game. Only where the browser can do it smoothly; never in the way.
   App.prototype.zoom = function (from, go) {
+    if (this.el.dataset.state === "home") this.homeY = root.scrollY;
     if (!document.startViewTransition || this.reduce || !from || document.hidden) { go(); return; }
     from.style.viewTransitionName = "ru-zoom";
     const vt = document.startViewTransition(() => {
@@ -1136,6 +1157,7 @@
   };
   // Every category at once: in Classic that is the World Tour, else a new category each turn.
   App.prototype.playMix = function () {
+    if (this.el.dataset.state === "home") this.homeY = root.scrollY;
     const w = this.way();
     if (w === "rush" && this.rush) this.rush({});
     else if (w === "tot" && this.tot) this.tot({});
@@ -1420,7 +1442,7 @@
       label("Game"),
       h("div", { class: "ru-card ru-rows" },
         sw("sound", "Sound", "Clicks and chimes as you play", sound, () => { this.st.set("sound", !sound); if (!sound) this.sfx("right"); redraw("sound"); }),
-        sw("theme", "Dark theme", null, dark, () => { const t = dark ? "light" : "dark"; this.el.dataset.theme = t; this.st.set("theme", t); this.ramp = null; redraw("theme"); }),
+        sw("theme", "Dark theme", null, dark, () => { const t = dark ? "light" : "dark"; this.el.dataset.theme = t; this.st.set("theme", t); this.ramp = null; if (root.TriviwNative) root.TriviwNative.bar(t === "dark"); redraw("theme"); }),
         sw("motion", "Less motion", "Tiles jump into place instead of gliding", less, () => { this.setMotion(!less); redraw("motion"); })),
       label("Help"),
       h("div", { class: "ru-card ru-rows" },
@@ -2545,6 +2567,7 @@
       if (this.hand) this.hand.classList.remove("lifted");
       this.phase = "idle";
       this.finishRelayout();
+      if (this.afterPutBack) this.afterPutBack();
     }, this.reduce ? 0 : 180);
     if (this.reduce) { this.snap(); this.render(); }
   };
@@ -3174,7 +3197,8 @@ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
 float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<3;i++){s+=a*vn(p);p=p*2.04+vec2(3.1,7.7);a*=.5;}return s;}
 float n2(vec2 p,float lod){return lod>.5?vn(p):vn(p)*.64+vn(p*2.04+vec2(3.1,7.7))*.36;}
 float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
-float S(float a,float b,float x){return smoothstep(a,b,x);}
+float S(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}
+float sq(float x){return x*x;}
 vec3 voro(vec2 x){vec2 n=floor(x),f=fract(x);float a=8.,b=8.,id=0.;
   for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(float(i),float(j));vec2 o=vec2(hash(n+g),hash(n+g+7.3));vec2 r=g+o-f;float d=dot(r,r);if(d<a){b=a;a=d;id=hash(n+g+3.1);}else if(d<b){b=d;}}
   return vec3(sqrt(a),sqrt(b)-sqrt(a),id);}
@@ -3196,8 +3220,8 @@ float drop(vec2 p,float H,float W,float lick,float s,float lod){
   float w=w0*(1.+gr*lick*(k*1.5+wob));
   float e=.035;
   float d=sqrt(q*q+e*e)-e-w;
-  if(v<0.)d=length(vec2(q,p.y+.03));
-  else if(v>1.)d=length(vec2(p.x-spine(1.)*(H/uShape.x),p.y-H));
+  if(v<0.)d=sqrt(q*q+(p.y+.03)*(p.y+.03)+e*e)-e;
+  else if(v>1.){float qt=p.x-spine(1.)*(H/uShape.x),dy=p.y-H;d=sqrt(qt*qt+dy*dy+e*e)-e;}
   return d*.74;
 }
 vec2 map(vec2 p){
@@ -3248,7 +3272,7 @@ void main(){
     float heat=(th*(1.-.34*v)*.70+core*.46*(1.-.25*v)+fl*.36*th)*uHeat.x;
     vec3 fire=ramp(heat);
     if(gold>0.)fire=mix(fire,goldRamp(heat*1.08),gold);
-    if(uHeat.y>0.)fire=mix(fire,vec3(.25,.42,1.),S(.34,.04,v)*(1.-core*.7)*uHeat.y*.9);
+    if(uHeat.y>0.)fire=mix(fire,vec3(.25,.42,1.),S(.24,.02,v)*(1.-core*.7)*uHeat.y*.9);
     float fres=pow(1.-n.z,2.);
     fire=mix(fire,fire*vec3(.86,.48,.52),fres*.5);
     vec3 L=normalize(vec3(-.48,.6,.64)),V=vec3(0.,0.,1.),Hv=normalize(L+V);
@@ -3278,14 +3302,14 @@ void main(){
       float crack=S(.035+hot*.03,.006,vc.y)*S(.12,.5,th)*S(.25-hot*.25,.7-hot*.5,vn(wq*2.2+5.));
       cIce=mix(cIce,mix(vec3(.93,.98,1.),vec3(1.,.62,.14),hot),crack*.85);
       cIce=mix(cIce,vec3(.97,.99,1.),S(.42,0.,th)*(.45+.55*fbm(p*20.))*.9);
-      float gl=exp(-pow((p.x+p.y*.62-uFx.w)/.055,2.));
+      float gl=exp(-sq((p.x+p.y*.62-uFx.w)/.055));
       cIce+=vec3(1.)*gl*.55*S(0.,.5,th);
       vec2 eq=p-vec2(spine(.2)*.5,H*.26);
       float em=exp(-dot(eq,eq)*(26.-hot*17.))*ember;
       cIce=mix(cIce,vec3(1.,.55,.16),clamp(em*1.6,0.,.9));
       cIce=mix(cIce,vec3(.15,.40,.78),S(-.014,-.003,d)*.8);
       c=mix(c,cIce,frozen);
-      float band=exp(-pow((p.y+n0*.16-front)/.02,2.))*(1.-S(.9,1.,ice));
+      float band=exp(-sq((p.y+n0*.16-front)/.02))*(1.-S(.9,1.,ice));
       c=mix(c,vec3(.94,.99,1.),band*.85);
     }
     col=c;
@@ -3296,7 +3320,7 @@ void main(){
   gc=mix(gc,vec3(.62,.36,1.),uHeat.w);
   gc=mix(gc,vec3(.5,.8,1.),clamp(ice*1.2,0.,1.));
   g0*=1.-ash*.82;
-  float sh=exp(-pow(p.x/(.34+.2*H),2.)-pow((p.y+.02)/.05,2.))*.18;
+  float sh=exp(-sq(p.x/(.34+.2*H))-sq((p.y+.02)/.05))*.18;
   float dn=(hash(gl_FragCoord.xy*.37)-.5)/255.;
   vec3 oc=col*a+gc*g0*(1.-a);
   float oa=a+g0*(1.-a);
@@ -3315,6 +3339,7 @@ void main(){
       try {
         const cv = document.createElement("canvas");
         const gl = cv.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
+        this.tried = gl;
         if (!gl || !gl.getExtension("OES_standard_derivatives")) throw new Error("no webgl");
         const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
         const pr = gl.createProgram();
@@ -3326,11 +3351,16 @@ void main(){
         const a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
         const u = {};
         ["uView", "uT", "uShape", "uSp", "uHeat", "uFx", "uPx", "uSeed", "uBlob"].forEach((n) => { u[n] = gl.getUniformLocation(pr, n); });
-        cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); GL.gl = null; GL.u = null; });
-        cv.addEventListener("webglcontextrestored", () => { GL.canvas = null; });
+        // A graphics reset (a phone back from the background, say): drop this context; the next frame makes a new one.
+        cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); if (GL.canvas === cv) { GL.gl = null; GL.u = null; GL.canvas = null; } });
         this.canvas = cv; this.gl = gl; this.u = u;
         return true;
-      } catch (e) { this.dead = true; return false; }
+      } catch (e) {
+        // Only a real inability is final; a context lost half way through gets another go next frame.
+        const lost = !!(this.tried && this.tried.isContextLost && this.tried.isContextLost());
+        if (!lost) this.dead = true;
+        return false;
+      }
     },
     // Draws one frame of the body; the caller copies the bottom-left w x h of the canvas.
     draw(s, w, h) {
@@ -3476,7 +3506,7 @@ void main(){
     this.nextBlob = rnd(0.8, 2);
     this.emberPhase = 0;
     this.acc = { spark: 0, smoke: 0, mist: 0, snow: 0 };
-    this.render();
+    try { this.render(); } catch (e) { /* the next frame tries again */ }
     if (!this.manual) {
       LIVE.add(this); wake();
       if (root.IntersectionObserver) {
@@ -3783,7 +3813,7 @@ void main(){
   // Draws the frame: the body from the graphics chip, then everything round it.
   Flame.prototype.render = function () {
     if (this.still || this.dead) return;
-    if (!GL.gl && !GL.ready()) return;
+    if ((!GL.gl || !GL.canvas) && !GL.ready()) return;
     const cv = this.cv, q = this.dpr * quality, px = this.unit * q, full = Math.round(CW * px);
     if (cv.width !== full) { cv.width = full; cv.height = full; }
     const x = this.x, gw = Math.round(VW * px), gh = Math.round(VH * px);
@@ -4076,7 +4106,7 @@ void main(){
     el.querySelector(".t").textContent = (Math.floor(ms / 100) / 10).toFixed(1);
     el.dataset.low = String(ms < 10000);
     // The last five seconds tick (the sound only when the player has sound on).
-    if (r.started && ms > 0 && sec <= 5 && sec !== r.lastTick) { r.lastTick = sec; this.tone(1500, 35, 0.04, "square"); buzz(8); }
+    if (r.started && ms > 0 && sec <= 5 && sec !== r.lastTick) { r.lastTick = sec; this.sfx("hurry"); buzz(8); }
   };
   App.prototype.onLift = function () {
     const r = this.mode === "rush" && this.rushRun;
@@ -4090,9 +4120,7 @@ void main(){
     const r = this.rushRun;
     if (!r || r.ended || this.mode !== "rush") { clearInterval(this.xTimer); this.xTimer = 0; return; }
     this.rushDraw();
-    const left = this.rushLeft();
-    if (left > 0 && left <= 5 && Math.ceil(left) !== r.lastTick) { r.lastTick = Math.ceil(left); this.sfx("hurry"); }
-    if (left <= 0 && !r.over) {
+    if (this.rushLeft() <= 0 && !r.over) {
       r.over = true;
       if (this.phase === "idle" && this.el.dataset.state === "ready") this.rushEnd();
     }
@@ -4116,6 +4144,8 @@ void main(){
     }
   };
   App.prototype.bubbleExtra = function (ok) { return this.mode === "rush" && !ok ? "−" + RUSH_PENALTY + " s" : null; };
+  // A drag let go off the path after the clock ran out: nothing else would end the game.
+  App.prototype.afterPutBack = function () { if (this.mode === "rush" && this.rushRun && this.rushRun.over && !this.rushRun.ended && this.phase === "idle") this.rushEnd(); };
   App.prototype.interrupt = function () {
     const r = this.mode === "rush" && this.rushRun;
     if (r && r.over) { this.rushEnd(); return true; }
@@ -4204,7 +4234,7 @@ void main(){
         h("div", { class: "ru-x-pair" }, A, h("span", { class: "ru-x-or", text: "or" }), B)
       ], drawn);
       box.dataset.r = this.regionOf(deck);
-      if (!this.xKeys) { this.xKeys = (e) => { if (this.el.dataset.state !== "tot" || e.metaKey || e.ctrlKey || e.altKey) return; const first = e.key === "1" || e.key === "ArrowLeft" || e.key === "ArrowUp", second = e.key === "2" || e.key === "ArrowRight" || e.key === "ArrowDown"; if (!first && !second) return; const picks = this.el.querySelectorAll(".ru-x-pick"); if (picks.length === 2 && !picks[0].disabled) { e.preventDefault(); picks[first ? 0 : 1].click(); } }; document.addEventListener("keydown", this.xKeys); }
+      if (!this.xKeys) { this.xKeys = (e) => { if (this.el.dataset.state !== "tot" || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return; const first = e.key === "1" || e.key === "ArrowLeft" || e.key === "ArrowUp", second = e.key === "2" || e.key === "ArrowRight" || e.key === "ArrowDown"; if (!first && !second) return; const picks = this.el.querySelectorAll(".ru-x-pick"); if (picks.length === 2 && !picks[0].disabled) { e.preventDefault(); picks[first ? 0 : 1].click(); } }; document.addEventListener("keydown", this.xKeys); }
       this.xDeck = deck;
       drawn = true;
       this.xRun = run;
@@ -4400,6 +4430,7 @@ void main(){
     const flame = T.Flame.create({ size: big ? 250 : 230, state: start, tier: was, still: this.reduce });
     const num = odometer(m.from, m.to);
     const close = () => {
+      this.hush();
       layer.classList.add("out");
       setTimeout(() => { flame.destroy(); layer.remove(); }, this.reduce ? 0 : 240);
       const b = this.el.querySelector(".ru-panel .ru-btn-primary"); if (b && !this.pointer) b.focus({ preventScroll: true });
@@ -4420,12 +4451,12 @@ void main(){
     this.say((big ? "Milestone! " : "") + m.to + " day streak. " + momentWords(m, m.to) + (m.freeze ? " You earned a streak freeze." : ""));
     const roll = (at) => setTimeout(() => num.classList.add("go"), at), fill = (at) => setTimeout(() => { const w = layer.querySelector(".ru-week"); if (w) w.classList.add("go"); }, at);
     const beats = T.Flame.BEATS;
-    if (this.reduce) { num.classList.add("go"); fill(0); }
-    else if (m.kind === "thawed") { flame.thaw(); setTimeout(() => this.sfx("shatter"), 1500); roll(beats.thaw[0]); fill(beats.thaw[1]); }
-    else if (m.kind === "restart") { flame.relight(); setTimeout(() => this.sfx("whoosh"), 2300); roll(beats.relight[0]); fill(beats.relight[1]); }
-    else if (big || m.kind === "repaired") { flame.milestone(tier); setTimeout(() => this.sfx("whoosh"), 700); setTimeout(() => this.sfx("roar"), 1850); roll(beats.milestone[0]); fill(beats.milestone[1]); }
-    else { flame.set("lit", tier); flame.extend(); setTimeout(() => this.sfx("whoosh"), 500); roll(beats.extend[0]); fill(beats.extend[1]); }
-    if (m.freeze && !this.reduce) setTimeout(() => { flame.kiss(); this.tone(1760, 180, 0.04, "sine"); this.tone(2640, 260, 0.03, "sine", null, 0.09); }, big ? 4200 : 2300);
+    if (this.reduce) { flame.set("lit", tier); num.classList.add("go"); fill(0); }
+    else if (m.kind === "thawed") { flame.thaw(); this.later(() => this.sfx("shatter"), 1500); roll(beats.thaw[0]); fill(beats.thaw[1]); }
+    else if (m.kind === "restart") { flame.relight(); this.later(() => this.sfx("whoosh"), 2300); roll(beats.relight[0]); fill(beats.relight[1]); }
+    else if (big || m.kind === "repaired") { flame.milestone(tier); this.later(() => this.sfx("whoosh"), 700); this.later(() => this.sfx("roar"), 1850); roll(beats.milestone[0]); fill(beats.milestone[1]); }
+    else { flame.set("lit", tier); flame.extend(); this.later(() => this.sfx("whoosh"), 500); roll(beats.extend[0]); fill(beats.extend[1]); }
+    if (m.freeze && !this.reduce) this.later(() => { flame.kiss(); this.tone(1760, 180, 0.04, "sine"); this.tone(2640, 260, 0.03, "sine", null, 0.09); }, big ? 4200 : 2300);
     if (!this.pointer) go.focus({ preventScroll: true });
   };
 
@@ -4473,7 +4504,7 @@ void main(){
         const file = blob && new File([blob], "streak.png", { type: "image/png" });
         if (file && navigator.canShare({ files: [file] })) { this.note("share", null, "streak"); await navigator.share({ files: [file], text: text + (link ? "\n" + link : "") }); return; }
       }
-    } catch (e) { if (e && e.name === "AbortError") return; }
+    } catch (e) { if (e && (e.name === "AbortError" || /cancel/i.test(e.message || ""))) return; }
     this.shareText(text, link, btn, "streak");
   };
 
@@ -4535,6 +4566,7 @@ void main(){
     const frozen = n.kind === "frozen", repair = !frozen && s.repair;
     const flame = T.Flame.create({ size: 220, state: "lit", tier: T.Flame.tierOf(n.n), still: this.reduce });
     const close = (play) => {
+      this.hush();
       layer.classList.add("out");
       setTimeout(() => { flame.destroy(); layer.remove(); if (play) this.playNow(); else if (this.el.dataset.state === "home") this.home(); }, this.reduce ? 0 : 240);
     };
@@ -5475,7 +5507,7 @@ void main(){
     document.addEventListener("visibilitychange", () => { if (!document.hidden) turnover(); });
     root.addEventListener("focus", turnover);
     setInterval(turnover, 30000);
-    if (root.TriviwNative && root.TriviwNative.on) { root.TriviwNative.ready(); this.nativeRemind(); }
+    if (root.TriviwNative && root.TriviwNative.on) { root.TriviwNative.ready(); root.TriviwNative.bar(this.el.dataset.theme === "dark"); this.nativeRemind(); }
     if (!this.cloud) return;
     const came = this.cloud.takeTokens();
     if (came === "in") { this.note("signin"); this.after = () => { this.you(); this.say("Signed in. Your progress is saved."); }; }
@@ -5521,8 +5553,7 @@ void main(){
       err.textContent = r === "busy" ? "Too many emails just now. Try again in a minute." : r === "offline" ? OFFLINE : "Couldn't send the email. Check the address and try again.";
     } });
     const box = h("div", { class: "ru-signin" },
-      // Inside the Apple app, Google sign-in would need Sign in with Apple beside it (guideline 4.8), and Google blocks web views: the email link does the job there.
-      root.TriviwNative && root.TriviwNative.on ? null : h("button", { class: "ru-btn ru-btn-primary ru-google", type: "button", "data-act": "google", text: "Continue with Google", onclick: () => this.cloud.google() }),
+      h("button", { class: "ru-btn ru-btn-primary ru-google", type: "button", "data-act": "google", text: "Continue with Google", onclick: () => this.cloud.google() }),
       h("p", { class: "ru-or", text: "or" }),
       h("div", { class: "ru-addrow" }, email, send),
       err);
@@ -5530,7 +5561,8 @@ void main(){
   };
 
   App.prototype.accountCard = function () {
-    if (!this.cloud) return null;
+    // Inside the phone app an email link has no way back in yet: progress stays on the phone there.
+    if (!this.cloud || (root.TriviwNative && root.TriviwNative.on)) return null;
     const s = this.cloud.session();
     if (s) {
       return h("section", { class: "ru-card ru-account in", "aria-label": "Your account" },

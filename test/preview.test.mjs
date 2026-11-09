@@ -8,7 +8,7 @@ const handler = require("../api/preview.js");
 const PAGE = '<!doctype html><html><head><title>Triviw</title><meta property="og:title" content="x"><meta property="og:description" content="x"><meta property="og:image" content="x"><meta property="og:url" content="x"><meta name="twitter:title" content="x"><meta name="twitter:description" content="x"><meta name="twitter:image" content="x"></head><body></body></html>';
 async function hit(path, ok = true) {
   const realFetch = globalThis.fetch;
-  globalThis.fetch = async () => { if (!ok) throw new Error("down"); return { text: async () => PAGE }; };
+  globalThis.fetch = async () => { if (!ok) throw new Error("down"); return { ok, text: async () => PAGE }; };
   const out = { headers: {}, code: 0, body: "" };
   const res = { setHeader: (k, v) => { out.headers[k] = v; }, status(c) { out.code = c; return this; }, send(b) { out.body = b; }, end() {} };
   await handler({ url: path, headers: { host: "triviw.vercel.app" } }, res);
@@ -35,6 +35,10 @@ test("today's link, Know me with a name, Settle it, Rush and Higher", async () =
 test("a name in a link can't inject anything", async () => {
   const r = await hit("/go?k=foods&o=01234&n=" + encodeURIComponent('"><script>x</script>'));
   assert.ok(!r.body.includes("<script>x"), "escaped");
+});
+test("a dollar sign in a name stays a dollar sign", async () => {
+  const r = await hit("/go?k=foods&o=01234&n=" + encodeURIComponent("A$'B"));
+  assert.match(r.body, /How well do you know A\$&#39;B\?|How well do you know A\$'B\?/);
 });
 test("an unknown or broken link still opens the game, and a failure sends the player to the game", async () => {
   const a = await hit("/go?c=notreal");

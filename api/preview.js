@@ -33,11 +33,13 @@ module.exports = async (req, res) => {
   const url = new URL(req.url, origin);
   try {
     const r = await fetch(origin + "/index.html");
+    if (!r.ok) throw new Error("page " + r.status);
     let page = await r.text();
     const d = describe(url.searchParams, origin);
     if (d) {
-      const set = (attr, name, value) => { page = page.replace(new RegExp('<meta ' + attr + '="' + name + '"[^>]*>'), '<meta ' + attr + '="' + name + '" content="' + esc(value) + '">'); };
-      page = page.replace(/<title>[^<]*<\/title>/, "<title>" + esc(d.title) + "</title>");
+      // Replacer functions: a "$" in a name must stay a "$".
+      const set = (attr, name, value) => { const tag = '<meta ' + attr + '="' + name + '" content="' + esc(value) + '">'; page = page.replace(new RegExp('<meta ' + attr + '="' + name + '"[^>]*>'), () => tag); };
+      page = page.replace(/<title>[^<]*<\/title>/, () => "<title>" + esc(d.title) + "</title>");
       set("property", "og:title", d.title); set("property", "og:description", d.desc); set("property", "og:image", d.image); set("property", "og:url", origin + req.url);
       set("name", "twitter:title", d.title); set("name", "twitter:description", d.desc); set("name", "twitter:image", d.image);
     }

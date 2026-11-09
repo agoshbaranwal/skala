@@ -252,7 +252,10 @@
     if (!root.history || !history.pushState || !root.addEventListener) return;
     try { history.replaceState({ ru: "root" }, ""); } catch (e) { return; }
     this.armBack = () => { try { if (!history.state || history.state.ru !== "app") history.pushState({ ru: "app" }, ""); } catch (e) { /* no history here */ } };
+    // Back home by the game's own buttons: that extra step comes off, so one Back press leaves.
+    this.disarmBack = () => { try { if (history.state && history.state.ru === "app") { this.skipPop = true; history.back(); } } catch (e) { /* no history here */ } };
     root.addEventListener("popstate", () => {
+      if (this.skipPop) { this.skipPop = false; if (this.el.dataset.state !== "home") this.armBack(); return; }
       if (this.drag) this.drag.end(null, true);
       const moment = this.el.querySelector(".ru-moment");
       if (moment) { moment.click(); this.armBack(); return; }
@@ -326,6 +329,13 @@
     if (this.audio.state === "suspended") this.audio.resume();
     return this.audio;
   };
+  // Sounds still to come when a screen closes: called off, and anything already playing stopped.
+  App.prototype.later = function (fn, ms) { const t = setTimeout(fn, ms); (this.laters = this.laters || []).push(t); return t; };
+  App.prototype.hush = function () {
+    (this.laters || []).forEach(clearTimeout); this.laters = [];
+    (this.playing || []).forEach((n) => { try { n.stop(); } catch (e) { /* already done */ } }); this.playing = [];
+  };
+  App.prototype.keep = function (node, dur) { const list = this.playing = (this.playing || []).filter((x) => x.ends > Date.now()); node.ends = Date.now() + dur; list.push(node); };
   App.prototype.tone = function (freq, ms, gain, type, slide, at) {
     if (!this.soundOn()) return;
     try {
@@ -338,6 +348,7 @@
       g.gain.exponentialRampToValueAtTime(0.0001, t + ms / 1000);
       o.connect(g); g.connect(a.destination);
       o.start(t); o.stop(t + ms / 1000 + 0.02);
+      this.keep(o, (at || 0) * 1000 + ms + 40);
     } catch (e) { /* no sound here */ }
   };
   // A burst of filtered noise: a whoosh of fire, a crackle of ice, a tile set down on wood.
@@ -352,6 +363,7 @@
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + Math.min(0.03, dur / 3)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       s.connect(fl); fl.connect(g); g.connect(a.destination);
       s.start(t); s.stop(t + dur + 0.02);
+      this.keep(s, (at || 0) * 1000 + ms + 40);
     } catch (e) { /* no sound here */ }
   };
   // The game's few sounds, each made here: nothing to download.
@@ -410,12 +422,14 @@
   App.prototype.page = function (state, tab, content) {
     const doc = this.el.dataset.scroll === "page";
     const old = this.screen.querySelector(".ru-page");
-    const keep = old && old.dataset.page === state ? (doc ? root.scrollY : old.scrollTop) : 0;
+    const keep = old && old.dataset.page === state ? (doc ? root.scrollY : old.scrollTop)
+      : state === "home" && this.homeY && this.pageNow && !this.pageNow.tab && this.pageNow.state !== "home" ? this.homeY : 0; // back from a game: where you were
     this.leave();
     this.el.dataset.state = state;
     this.el.dataset.paged = "";
     if (tab) this.lastTab = tab;
     if (state !== "home" && this.armBack) this.armBack();
+    else if (state === "home" && this.disarmBack) this.disarmBack();
     const bar = tab || ((this.el.clientWidth || 0) >= 900 ? this.lastTab || "play" : null);
     const page = h("div", { class: "ru-page ru-" + state + (bar ? " tabbed" : ""), "data-page": state }, h("div", { class: "ru-page-in" }, content));
     // How it arrives: a tab fades in; a page opened from another slides in from the right, and
@@ -552,11 +566,16 @@
   };
   App.prototype.redrawPlay = function () {
     const hero = this.el.querySelector(".ru-hero"), cats = this.el.querySelector(".ru-play");
+    // Each shelf stays swiped to where it was.
+    const key = (s) => { const r = s.closest(".ru-region"); return r ? r.dataset.group || "quick" : ""; }, swiped = {};
+    this.el.querySelectorAll(".ru-shelf").forEach((s) => { swiped[key(s)] = s.scrollLeft; });
     if (hero) hero.replaceWith(this.heroCard());
     if (cats) cats.replaceWith(this.categories());
+    this.el.querySelectorAll(".ru-shelf").forEach((s) => { if (swiped[key(s)]) s.scrollLeft = swiped[key(s)]; });
   };
   // What you press grows into the game. Only where the browser can do it smoothly; never in the way.
   App.prototype.zoom = function (from, go) {
+    if (this.el.dataset.state === "home") this.homeY = root.scrollY;
     if (!document.startViewTransition || this.reduce || !from || document.hidden) { go(); return; }
     from.style.viewTransitionName = "ru-zoom";
     const vt = document.startViewTransition(() => {
@@ -580,6 +599,7 @@
   };
   // Every category at once: in Classic that is the World Tour, else a new category each turn.
   App.prototype.playMix = function () {
+    if (this.el.dataset.state === "home") this.homeY = root.scrollY;
     const w = this.way();
     if (w === "rush" && this.rush) this.rush({});
     else if (w === "tot" && this.tot) this.tot({});
@@ -864,7 +884,7 @@
       label("Game"),
       h("div", { class: "ru-card ru-rows" },
         sw("sound", "Sound", "Clicks and chimes as you play", sound, () => { this.st.set("sound", !sound); if (!sound) this.sfx("right"); redraw("sound"); }),
-        sw("theme", "Dark theme", null, dark, () => { const t = dark ? "light" : "dark"; this.el.dataset.theme = t; this.st.set("theme", t); this.ramp = null; redraw("theme"); }),
+        sw("theme", "Dark theme", null, dark, () => { const t = dark ? "light" : "dark"; this.el.dataset.theme = t; this.st.set("theme", t); this.ramp = null; if (root.TriviwNative) root.TriviwNative.bar(t === "dark"); redraw("theme"); }),
         sw("motion", "Less motion", "Tiles jump into place instead of gliding", less, () => { this.setMotion(!less); redraw("motion"); })),
       label("Help"),
       h("div", { class: "ru-card ru-rows" },
@@ -1989,6 +2009,7 @@
       if (this.hand) this.hand.classList.remove("lifted");
       this.phase = "idle";
       this.finishRelayout();
+      if (this.afterPutBack) this.afterPutBack();
     }, this.reduce ? 0 : 180);
     if (this.reduce) { this.snap(); this.render(); }
   };

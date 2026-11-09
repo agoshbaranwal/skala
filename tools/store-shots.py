@@ -16,7 +16,7 @@ SHOTS = os.path.join(ROOT, "shots"); os.makedirs(SHOTS, exist_ok=True)
 today = dt.date.today(); d = lambda k: (today - dt.timedelta(days=k)).isoformat()
 lived = {"streak": {"n": 34, "last": today.isoformat(), "best": 34, "freezes": 2, "played": [d(k) for k in range(0, 34)], "frozen": []},
          "recent": ["height", "price", "films"], "best:normal:height": 16, "best:normal:price": 11, "best:normal:speed": 15, "best:normal": 16,
-         "best:normal:films": 7, "stats": {"games": 164, "tiles": 1812, "right": 1390, "since": d(40)}}
+         "best:normal:films": 7, "stats": {"games": 164, "tiles": 1812, "right": 1390, "since": d(40)}, "installNudge": "done"}
 def raw(size, name): return os.path.join(RAW, size + "-" + name + ".png")
 def phone():
     c = Chrome(390, 844, mobile=True, gpu=True); c.resize(390, 844, mobile=True, dpr=3)
@@ -46,7 +46,7 @@ h1{position:absolute;left:%dpx;right:%dpx;top:%dpx;margin:0;text-align:center;co
 def compose(c, name, words, src, w, h, out, wide=False):
     u = w / 1320
     head = 134 * u * (1 if not wide else 0.8)
-    html = PAGE % (ROOT, w, h, 70 * u, 70 * u, 130 * u, head, 420 * u if not wide else 340 * u, 1000 * u if not wide else 1500 * u, 96 * u, 24 * u, 26 * u, 74 * u, words, src)
+    html = PAGE % (ROOT, w, h, 70 * u, 70 * u, 130 * u, head, 420 * u if not wide else 300 * u, 1000 * u if not wide else 1160 * u, 96 * u, 24 * u, 26 * u, 74 * u, words, src)
     path = os.path.join(RAW, "_c.html"); open(path, "w").write(html)
     c.resize(w, h, dpr=1); c.goto("file://" + path, settle=0.5); c.eval("return document.fonts.ready.then(() => 1)"); time.sleep(0.2)
     data = c.send("Page.captureScreenshot", format="jpeg", quality=90)

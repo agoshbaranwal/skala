@@ -55,9 +55,9 @@ fs.writeFileSync("dist/decks.json", decks + "\n");
 const stamp = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);
 const assets = { css: "dist/rankup.css?v=" + stamp(css), js: "dist/rankup.js?v=" + stamp(js), decks: "dist/decks.json?v=" + stamp(decks) };
 const page = fs.readFileSync("index.html", "utf8")
-  .replace(/dist\/rankup\.css(\?v=\w+)?/, assets.css)
-  .replace(/dist\/rankup\.js(\?v=\w+)?/, assets.js)
-  .replace(/dist\/decks\.json(\?v=\w+)?/, assets.decks);
+  .replace(/dist\/rankup\.css(\?v=\w+)?/g, assets.css)
+  .replace(/dist\/rankup\.js(\?v=\w+)?/g, assets.js)
+  .replace(/dist\/decks\.json(\?v=\w+)?/g, assets.decks);
 fs.writeFileSync("index.html", page);
 
 // The offline copy: this version's files, saved when the game is first opened.

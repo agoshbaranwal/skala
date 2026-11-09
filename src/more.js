@@ -188,7 +188,7 @@
     el.querySelector(".t").textContent = (Math.floor(ms / 100) / 10).toFixed(1);
     el.dataset.low = String(ms < 10000);
     // The last five seconds tick (the sound only when the player has sound on).
-    if (r.started && ms > 0 && sec <= 5 && sec !== r.lastTick) { r.lastTick = sec; this.tone(1500, 35, 0.04, "square"); buzz(8); }
+    if (r.started && ms > 0 && sec <= 5 && sec !== r.lastTick) { r.lastTick = sec; this.sfx("hurry"); buzz(8); }
   };
   App.prototype.onLift = function () {
     const r = this.mode === "rush" && this.rushRun;
@@ -202,9 +202,7 @@
     const r = this.rushRun;
     if (!r || r.ended || this.mode !== "rush") { clearInterval(this.xTimer); this.xTimer = 0; return; }
     this.rushDraw();
-    const left = this.rushLeft();
-    if (left > 0 && left <= 5 && Math.ceil(left) !== r.lastTick) { r.lastTick = Math.ceil(left); this.sfx("hurry"); }
-    if (left <= 0 && !r.over) {
+    if (this.rushLeft() <= 0 && !r.over) {
       r.over = true;
       if (this.phase === "idle" && this.el.dataset.state === "ready") this.rushEnd();
     }
@@ -228,6 +226,8 @@
     }
   };
   App.prototype.bubbleExtra = function (ok) { return this.mode === "rush" && !ok ? "−" + RUSH_PENALTY + " s" : null; };
+  // A drag let go off the path after the clock ran out: nothing else would end the game.
+  App.prototype.afterPutBack = function () { if (this.mode === "rush" && this.rushRun && this.rushRun.over && !this.rushRun.ended && this.phase === "idle") this.rushEnd(); };
   App.prototype.interrupt = function () {
     const r = this.mode === "rush" && this.rushRun;
     if (r && r.over) { this.rushEnd(); return true; }
@@ -316,7 +316,7 @@
         h("div", { class: "ru-x-pair" }, A, h("span", { class: "ru-x-or", text: "or" }), B)
       ], drawn);
       box.dataset.r = this.regionOf(deck);
-      if (!this.xKeys) { this.xKeys = (e) => { if (this.el.dataset.state !== "tot" || e.metaKey || e.ctrlKey || e.altKey) return; const first = e.key === "1" || e.key === "ArrowLeft" || e.key === "ArrowUp", second = e.key === "2" || e.key === "ArrowRight" || e.key === "ArrowDown"; if (!first && !second) return; const picks = this.el.querySelectorAll(".ru-x-pick"); if (picks.length === 2 && !picks[0].disabled) { e.preventDefault(); picks[first ? 0 : 1].click(); } }; document.addEventListener("keydown", this.xKeys); }
+      if (!this.xKeys) { this.xKeys = (e) => { if (this.el.dataset.state !== "tot" || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return; const first = e.key === "1" || e.key === "ArrowLeft" || e.key === "ArrowUp", second = e.key === "2" || e.key === "ArrowRight" || e.key === "ArrowDown"; if (!first && !second) return; const picks = this.el.querySelectorAll(".ru-x-pick"); if (picks.length === 2 && !picks[0].disabled) { e.preventDefault(); picks[first ? 0 : 1].click(); } }; document.addEventListener("keydown", this.xKeys); }
       this.xDeck = deck;
       drawn = true;
       this.xRun = run;
@@ -512,6 +512,7 @@
     const flame = T.Flame.create({ size: big ? 250 : 230, state: start, tier: was, still: this.reduce });
     const num = odometer(m.from, m.to);
     const close = () => {
+      this.hush();
       layer.classList.add("out");
       setTimeout(() => { flame.destroy(); layer.remove(); }, this.reduce ? 0 : 240);
       const b = this.el.querySelector(".ru-panel .ru-btn-primary"); if (b && !this.pointer) b.focus({ preventScroll: true });
@@ -532,12 +533,12 @@
     this.say((big ? "Milestone! " : "") + m.to + " day streak. " + momentWords(m, m.to) + (m.freeze ? " You earned a streak freeze." : ""));
     const roll = (at) => setTimeout(() => num.classList.add("go"), at), fill = (at) => setTimeout(() => { const w = layer.querySelector(".ru-week"); if (w) w.classList.add("go"); }, at);
     const beats = T.Flame.BEATS;
-    if (this.reduce) { num.classList.add("go"); fill(0); }
-    else if (m.kind === "thawed") { flame.thaw(); setTimeout(() => this.sfx("shatter"), 1500); roll(beats.thaw[0]); fill(beats.thaw[1]); }
-    else if (m.kind === "restart") { flame.relight(); setTimeout(() => this.sfx("whoosh"), 2300); roll(beats.relight[0]); fill(beats.relight[1]); }
-    else if (big || m.kind === "repaired") { flame.milestone(tier); setTimeout(() => this.sfx("whoosh"), 700); setTimeout(() => this.sfx("roar"), 1850); roll(beats.milestone[0]); fill(beats.milestone[1]); }
-    else { flame.set("lit", tier); flame.extend(); setTimeout(() => this.sfx("whoosh"), 500); roll(beats.extend[0]); fill(beats.extend[1]); }
-    if (m.freeze && !this.reduce) setTimeout(() => { flame.kiss(); this.tone(1760, 180, 0.04, "sine"); this.tone(2640, 260, 0.03, "sine", null, 0.09); }, big ? 4200 : 2300);
+    if (this.reduce) { flame.set("lit", tier); num.classList.add("go"); fill(0); }
+    else if (m.kind === "thawed") { flame.thaw(); this.later(() => this.sfx("shatter"), 1500); roll(beats.thaw[0]); fill(beats.thaw[1]); }
+    else if (m.kind === "restart") { flame.relight(); this.later(() => this.sfx("whoosh"), 2300); roll(beats.relight[0]); fill(beats.relight[1]); }
+    else if (big || m.kind === "repaired") { flame.milestone(tier); this.later(() => this.sfx("whoosh"), 700); this.later(() => this.sfx("roar"), 1850); roll(beats.milestone[0]); fill(beats.milestone[1]); }
+    else { flame.set("lit", tier); flame.extend(); this.later(() => this.sfx("whoosh"), 500); roll(beats.extend[0]); fill(beats.extend[1]); }
+    if (m.freeze && !this.reduce) this.later(() => { flame.kiss(); this.tone(1760, 180, 0.04, "sine"); this.tone(2640, 260, 0.03, "sine", null, 0.09); }, big ? 4200 : 2300);
     if (!this.pointer) go.focus({ preventScroll: true });
   };
 
@@ -585,7 +586,7 @@
         const file = blob && new File([blob], "streak.png", { type: "image/png" });
         if (file && navigator.canShare({ files: [file] })) { this.note("share", null, "streak"); await navigator.share({ files: [file], text: text + (link ? "\n" + link : "") }); return; }
       }
-    } catch (e) { if (e && e.name === "AbortError") return; }
+    } catch (e) { if (e && (e.name === "AbortError" || /cancel/i.test(e.message || ""))) return; }
     this.shareText(text, link, btn, "streak");
   };
 
@@ -647,6 +648,7 @@
     const frozen = n.kind === "frozen", repair = !frozen && s.repair;
     const flame = T.Flame.create({ size: 220, state: "lit", tier: T.Flame.tierOf(n.n), still: this.reduce });
     const close = (play) => {
+      this.hush();
       layer.classList.add("out");
       setTimeout(() => { flame.destroy(); layer.remove(); if (play) this.playNow(); else if (this.el.dataset.state === "home") this.home(); }, this.reduce ? 0 : 240);
     };
@@ -1587,7 +1589,7 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden) turnover(); });
     root.addEventListener("focus", turnover);
     setInterval(turnover, 30000);
-    if (root.TriviwNative && root.TriviwNative.on) { root.TriviwNative.ready(); this.nativeRemind(); }
+    if (root.TriviwNative && root.TriviwNative.on) { root.TriviwNative.ready(); root.TriviwNative.bar(this.el.dataset.theme === "dark"); this.nativeRemind(); }
     if (!this.cloud) return;
     const came = this.cloud.takeTokens();
     if (came === "in") { this.note("signin"); this.after = () => { this.you(); this.say("Signed in. Your progress is saved."); }; }
@@ -1633,8 +1635,7 @@
       err.textContent = r === "busy" ? "Too many emails just now. Try again in a minute." : r === "offline" ? OFFLINE : "Couldn't send the email. Check the address and try again.";
     } });
     const box = h("div", { class: "ru-signin" },
-      // Inside the Apple app, Google sign-in would need Sign in with Apple beside it (guideline 4.8), and Google blocks web views: the email link does the job there.
-      root.TriviwNative && root.TriviwNative.on ? null : h("button", { class: "ru-btn ru-btn-primary ru-google", type: "button", "data-act": "google", text: "Continue with Google", onclick: () => this.cloud.google() }),
+      h("button", { class: "ru-btn ru-btn-primary ru-google", type: "button", "data-act": "google", text: "Continue with Google", onclick: () => this.cloud.google() }),
       h("p", { class: "ru-or", text: "or" }),
       h("div", { class: "ru-addrow" }, email, send),
       err);
@@ -1642,7 +1643,8 @@
   };
 
   App.prototype.accountCard = function () {
-    if (!this.cloud) return null;
+    // Inside the phone app an email link has no way back in yet: progress stays on the phone there.
+    if (!this.cloud || (root.TriviwNative && root.TriviwNative.on)) return null;
     const s = this.cloud.session();
     if (s) {
       return h("section", { class: "ru-card ru-account in", "aria-label": "Your account" },

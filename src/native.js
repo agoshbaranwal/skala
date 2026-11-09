@@ -67,8 +67,10 @@
     ready: function () {
       if (!on) return;
       try { if (P.SplashScreen) P.SplashScreen.hide(); } catch (e) { /* no splash */ }
-      try { if (P.StatusBar) P.StatusBar.setStyle({ style: "LIGHT" }); } catch (e) { /* no bar */ }
-    }
+      N.bar(false);
+    },
+    // "LIGHT" means dark text, for a light page.
+    bar: function (dark) { if (!on || !P.StatusBar) return; try { const r = P.StatusBar.setStyle({ style: dark ? "DARK" : "LIGHT" }); if (r && r.catch) r.catch(() => {}); } catch (e) { /* no bar */ } }
   };
   root.TriviwNative = N;
 })(typeof window !== "undefined" ? window : globalThis);
