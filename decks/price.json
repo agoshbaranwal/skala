@@ -86,7 +86,7 @@
   {
    "id": "price-9",
    "label": "Spotify Premium",
-   "detail": "One person's US monthly plan",
+   "detail": "Monthly plan for one person in the US",
    "value": 12.99,
    "source": "https://en.wikipedia.org/wiki/Spotify",
    "known": 1,

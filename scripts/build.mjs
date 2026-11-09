@@ -8,7 +8,14 @@ import { createHash } from "node:crypto";
 const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(1) + " KB (" + (zlib.gzipSync(s).length / 1024).toFixed(1) + " KB gzipped)";
 const banner = "/*! Triviw — put things in order. (c) Agosh Baranwal. */\n";
 
-const js = banner + ["src/engine.js", "src/native.js", "src/art.js", "src/ui.js", "src/flame.js", "src/more.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
+// Each language is one file, fetched only by players who use it: the words of the game and every tile (i18n/<code>.json).
+const PREVIEW_WORDS = ["World Tour", "Rush", "Higher", "Classic", "{name} invited you to play", "Same tiles for everyone", "Today's trivia", "Eight tiles today, can you get them all?", "Can you beat {n}?", "The same tiles", "How well do you know {name}?", "Know me", "See if friends can guess your favourites", "Settle it", "Everyone ranks it, see who's the odd one out"];
+const langs = fs.existsSync("i18n") ? fs.readdirSync("i18n").filter((f) => /^[a-z]{2}\.json$/.test(f)) : [];
+const langFiles = Object.fromEntries(langs.map((f) => [f.slice(0, 2), JSON.stringify(JSON.parse(fs.readFileSync("i18n/" + f, "utf8")))]));
+const langStamp = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);
+
+const js = banner + ["src/engine.js", "src/native.js", "src/art.js", "src/i18n.js", "src/ui.js", "src/flame.js", "src/more.js", "src/friends.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n")
+  .replace('"__LANG_STAMPS__"', JSON.stringify(Object.fromEntries(Object.entries(langFiles).map(([c, t]) => [c, langStamp(t)]))));
 const css = banner + ["src/rankup.css", "src/more.css", "src/flame.css"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
 
 // Every deck in one file, so a page needs one request instead of one per deck.
@@ -16,12 +23,17 @@ const index = JSON.parse(fs.readFileSync("decks/index.json", "utf8"));
 const allDecks = index.decks.map((d) => JSON.parse(fs.readFileSync("decks/" + d.file, "utf8")));
 const decks = JSON.stringify({ decks: allDecks });
 // The link-preview function names the category from this (api/preview.js).
+// And the words a link preview needs in each language.
+fs.writeFileSync("api/i18n.json", JSON.stringify(Object.fromEntries(langs.map((f) => {
+  const d = JSON.parse(langFiles[f.slice(0, 2)]);
+  return [f.slice(0, 2), { ui: Object.fromEntries(PREVIEW_WORDS.map((k) => [k, d.ui[k] || k])), decks: Object.fromEntries(Object.entries(d.decks).map(([id, x]) => [id, x.name])) }];
+}))) + "\n");
 fs.writeFileSync("api/names.json", JSON.stringify(Object.fromEntries(allDecks.map((d) => [d.id, d.name])), null, 0) + "\n");
 
 // A guard: on 4 Nov 2026 a bad text replacement inflated the stylesheet to
 // 35 MB and the build shipped it. Refuse anything far past the real sizes, before writing.
 // What a phone downloads is the gzipped size: that is the budget that matters (raw has a loose cap).
-for (const [name, text, max, maxGz] of [["rankup.js", js, 400 * 1024, 120 * 1024], ["rankup.css", css, 130 * 1024, 26 * 1024], ["decks.json", decks, 2 * 1024 * 1024, 400 * 1024]]) {
+for (const [name, text, max, maxGz] of [["rankup.js", js, 480 * 1024, 145 * 1024], ["rankup.css", css, 145 * 1024, 30 * 1024], ["decks.json", decks, 2 * 1024 * 1024, 400 * 1024]]) {
   if (Buffer.byteLength(text) > max) { console.error("build refused: dist/" + name + " is " + (Buffer.byteLength(text) / 1024).toFixed(0) + " KB, over " + max / 1024 + " KB"); process.exit(1); }
   const gz = zlib.gzipSync(text).length;
   if (gz > maxGz) { console.error("build refused: dist/" + name + " is " + (gz / 1024).toFixed(0) + " KB gzipped, over " + maxGz / 1024 + " KB"); process.exit(1); }
@@ -50,6 +62,9 @@ fs.mkdirSync("dist", { recursive: true });
 fs.writeFileSync("dist/rankup.js", js);
 fs.writeFileSync("dist/rankup.css", css);
 fs.writeFileSync("dist/decks.json", decks + "\n");
+fs.rmSync("dist/lang", { recursive: true, force: true });
+fs.mkdirSync("dist/lang", { recursive: true });
+for (const [c, t] of Object.entries(langFiles)) fs.writeFileSync("dist/lang/" + c + ".json", t);
 // Stamp the addresses in index.html with each file's content, so a browser that kept
 // an old copy fetches the new one (a phone played a two-rounds-old game on 7 Nov 2026).
 const stamp = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);
@@ -76,7 +91,7 @@ const extra = ["robots.txt", "sitemap.xml", "privacy.html", "fire.html"]
   .concat(fs.existsSync("og") ? fs.readdirSync("og").filter((f) => f.endsWith(".jpg")).map((f) => "og/" + f) : [])
   .concat(fs.existsSync("shots") ? fs.readdirSync("shots").filter((f) => f.endsWith(".png")).map((f) => "shots/" + f) : [])
   .concat(fs.existsSync(".well-known") ? fs.readdirSync(".well-known").map((f) => ".well-known/" + f) : []);
-for (const f of new Set(["index.html", "config.js", "counts.html", "sw.js", "manifest.webmanifest", "og.png", "dist/rankup.js", "dist/rankup.css", "dist/decks.json"].concat(icons, extra))) {
+for (const f of new Set(["index.html", "config.js", "counts.html", "sw.js", "manifest.webmanifest", "og.png", "dist/rankup.js", "dist/rankup.css", "dist/decks.json"].concat(Object.keys(langFiles).map((c) => "dist/lang/" + c + ".json"), icons, extra))) {
   fs.mkdirSync("site/" + f.split("/").slice(0, -1).join("/"), { recursive: true });
   fs.copyFileSync(f, "site/" + f);
 }

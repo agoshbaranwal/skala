@@ -72,7 +72,10 @@
   /* fmt: { kind: "number" | "year" | "duration" | "mass" | "distance",
    *        prefix, suffix, sig (3), compactFrom (1000; Infinity = never),
    *        base ("seconds" | "minutes", for duration), one (suffix for exactly 1) } */
+  let local = null; // set by src/i18n.js when the player's language isn't English
+  function setLocale(fn) { local = fn; }
   function format(v, fmt) {
+    if (local) return local(v, fmt);
     const f = fmt || {};
     const sig = f.sig || 3;
     switch (f.kind) {
@@ -410,7 +413,7 @@
 
   const api = {
     LIVES, LEVELS, MIN_CARDS,
-    format, rng, hash, utcDay, dayNumber, msToNextDay,
+    format, setLocale, rng, hash, utcDay, dayNumber, msToNextDay,
     checkDeck, createGame, place, skip, hint, closestCall, slotsFor
   };
   root.RankUpEngine = api;

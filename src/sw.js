@@ -58,7 +58,7 @@ const REMIND = {
 };
 self.addEventListener("push", (e) => {
   e.waitUntil(caches.open("triviw-meta").then((c) => c.match("/__streak")).then((r) => (r ? r.json() : null)).catch(() => null).then((s) => {
-    const n = (s && s.n) || 0, pool = n >= 3 ? REMIND.streak : REMIND.start;
+    const n = (s && s.n) || 0, words = (s && s.words) || REMIND, pool = n >= 3 ? words.streak : words.start;
     const body = pool[Math.floor(Math.random() * pool.length)].replace("%n", n).replace("%m", n + 1);
     return self.registration.showNotification("Triviw", { body: body, icon: "icons/icon-192.png", badge: "icons/monochrome-512.png", tag: "streak", renotify: false, data: { url: "./?p=today" } });
   }));

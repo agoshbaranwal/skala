@@ -4,8 +4,8 @@
  * The game's own files always come from the network first, so a new version is
  * never held back (a phone kept a two-rounds-old game on 7 Nov 2026). The saved
  * copy is used only with no connection, or after 4 seconds without an answer. */
-const CACHE = "rankup-2ef517ec90";
-const FILES = ["./","config.js","dist/rankup.css?v=3f76f818e7","dist/rankup.js?v=efe65d5ba1","dist/decks.json?v=1daba1e30e","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fire/broken.webp","fire/dozing.webp","fire/frozen.webp","fire/gold.webp","fire/lit.webp","fire/risk.webp","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
+const CACHE = "rankup-93791ea433";
+const FILES = ["./","config.js","dist/rankup.css?v=896a3ed4c4","dist/rankup.js?v=0b22198abc","dist/decks.json?v=ef614d68cd","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fire/broken.webp","fire/dozing.webp","fire/frozen.webp","fire/gold.webp","fire/lit.webp","fire/risk.webp","fonts/rubik-cyrillic-wght-normal.woff2","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -58,7 +58,7 @@ const REMIND = {
 };
 self.addEventListener("push", (e) => {
   e.waitUntil(caches.open("triviw-meta").then((c) => c.match("/__streak")).then((r) => (r ? r.json() : null)).catch(() => null).then((s) => {
-    const n = (s && s.n) || 0, pool = n >= 3 ? REMIND.streak : REMIND.start;
+    const n = (s && s.n) || 0, words = (s && s.words) || REMIND, pool = n >= 3 ? words.streak : words.start;
     const body = pool[Math.floor(Math.random() * pool.length)].replace("%n", n).replace("%m", n + 1);
     return self.registration.showNotification("Triviw", { body: body, icon: "icons/icon-192.png", badge: "icons/monochrome-512.png", tag: "streak", renotify: false, data: { url: "./?p=today" } });
   }));

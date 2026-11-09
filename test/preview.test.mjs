@@ -25,6 +25,21 @@ test("a challenge link says the score and the category", async () => {
   assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/og\/beat-7\.jpg"/);
   assert.match(r.body, /<base href="\/">/);
 });
+test("an invite to play together names who sent it and what it is", async () => {
+  const r = await hit("/go?room=abc234&m=rush&cat=height&n=Asha");
+  assert.match(r.body, /<title>Asha invited you to play<\/title>/);
+  assert.match(r.body, /og:description" content="Height in Rush\. Same tiles for everyone\."/);
+  assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/og\/room\.jpg"/);
+  assert.match((await hit("/go?room=abc234&m=classic&cat=all")).body, /World Tour in Classic/);
+});
+test("a link shared from another language speaks that language, with a picture that has no words", async () => {
+  const W = require("../api/i18n.json"), de = W.de;
+  if (!de) return; // before the languages are built
+  const r = await hit("/go?room=abc234&m=classic&cat=height&n=Asha&hl=de");
+  assert.ok(r.body.includes(de.ui["{name} invited you to play"].replace("{name}", "Asha").replace(/&/g, "&amp;")), "title");
+  assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/og\/neutral\.jpg"/);
+  assert.match((await hit("/go?room=abc234&m=classic&cat=height&n=Asha&hl=xx")).body, /Asha invited you to play/);
+});
 test("today's link, Know me with a name, Settle it, Rush and Higher", async () => {
   assert.match((await hit("/go?p=today")).body, /Today's Triviw/);
   assert.match((await hit("/go?k=foods&o=01234&n=Asha")).body, /How well do you know Asha\?/);

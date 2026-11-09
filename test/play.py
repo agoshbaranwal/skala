@@ -784,12 +784,12 @@ def phone_pages():
         check(ru_state(c) == "settings", "Settings opens from You")
         no_sideways(c, "settings"); contrast(c, "settings"); shot(c, "phone-settings.png")
         # Sound: on until turned off, and remembered.
-        check(c.eval("return document.querySelector('[data-act=sound]').getAttribute('aria-checked')") == "true", "sound is on by default: a game is played with its sounds")
-        tap(c, "[data-act=sound]")
+        check(c.eval("return document.querySelector('[aria-label=Sound] [aria-checked=true]').dataset.v") == "2", "sound starts at Medium: a game is played with its sounds")
+        tap(c, "[aria-label=Sound] [data-v='0']")
         c.goto(BASE, settle=0.6); wait_ready(c)
         tap(c, "[data-act=settings]")
-        check(c.eval("return document.querySelector('[data-act=sound]').getAttribute('aria-checked')") == "false", "the sound choice is remembered")
-        tap(c, "[data-act=sound]")
+        check(c.eval("return document.querySelector('[aria-label=Sound] [aria-checked=true]').dataset.v") == "0", "the sound choice is remembered")
+        tap(c, "[aria-label=Sound] [data-v='2']")
         # Less motion: the player's choice, kept.
         check(c.eval("return document.querySelector('[data-act=motion]').getAttribute('aria-checked')") == "false", "full motion here by default (the device didn't ask for less)")
         tap(c, "[data-act=motion]")
@@ -823,7 +823,7 @@ def phone_pages():
         check(c.eval("return !!localStorage.getItem('rankup:rankup:stats')"), "Cancel keeps your progress")
         tap(c, "[data-act=reset]"); tap(c, "[data-act=reset-yes]")
         left = c.eval("return Object.keys(localStorage).filter(k => k.startsWith('rankup:rankup:')).map(k => k.slice(14)).sort()")
-        check(set(left) <= {"theme", "sound", "motion", "level"} and "level" in left, f"Delete clears progress but keeps settings {left}")
+        check(set(left) <= {"theme", "sound", "volume", "vibrate", "facts", "lang", "motion", "level"} and "level" in left, f"Delete clears progress but keeps settings {left}")
         check(ru_state(c) == "home" and c.eval("return (document.querySelector('.ru-streakpill')||{}).textContent") == "0", "after a reset the streak is back to 0")
 
 def phone_archive():
@@ -935,7 +935,7 @@ def phone_report():
         check(c.eval("return !!document.querySelector('.ru-detail [data-act=report]')"), "each tile's details offer Report a mistake")
         tap(c, ".ru-detail [data-act=report]")
         picks = c.eval("return [...document.querySelectorAll('.ru-pick')].map(b => b.textContent)")
-        check(len(picks) == 5 and picks[0] == "The number", f"it asks what's wrong {picks}")
+        check(len(picks) == 6 and picks[0] == "The number" and "The translation" in picks, f"it asks what's wrong {picks}")
         check(c.eval("return document.querySelector('[data-act=send-report]').disabled"), "nothing to send until you say what's wrong")
         contrast(c, "report"); no_sideways(c, "report"); shot(c, "phone-report.png")
         tap(c, ".ru-pick")

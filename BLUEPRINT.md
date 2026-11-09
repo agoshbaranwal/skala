@@ -147,6 +147,10 @@ worded for RankUp, with a `source` URL where its number can be checked.** The
 checker rejects a deck with duplicate ids, non-numbers, a card that gives its
 own answer away, two cards that would show the same number, or too few cards.
 
+## 2a-i. Round 6 (9 Nov 2026): settings in the game, friends, languages
+
+ROUND6.md holds the detail. **A gear beside the question mark** in every game: difficulty where it's yours to change, Sound Off/Low/Medium/High, vibration, facts, motion, theme, language, feedback. **With a friend beside Play**: an invite link to a room (same tiles from one seed, played at once or later, live scores, one list, rematch), or Pass the phone. **13 languages**: English lives in the code as the text itself (`tx("...")`), the rest are `i18n/<code>.json`; a flag at the top, the names only after a tap; the phone's language first. New words go through `tx()`, or `test/i18n.test.mjs` fails until every language has them.
+
 ## 2a. Round 5 (9 Nov 2026): the current look (supersedes the look sections below)
 
 ROUND5.md holds the detail and his exact words. In short: **the mode is the colour of the whole app** (three worlds on

@@ -433,7 +433,7 @@ def settle():
         c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
         shot(c, "final-friends")
         tap(c, "[data-act=settle]", what="Settle it"); wait_state(c, "settle")
-        check(c.eval("return document.querySelectorAll('.ru-deb').length") == 12, "12 ready debates")
+        check(c.eval("return document.querySelectorAll('.ru-deb').length") == 16, "16 ready debates")
         tap(c, "[data-act=write]", what="Write your own"); wait_state(c, "settle-write")
         type_in(c, ".ru-settle-write .ru-in", "Where shall we eat tonight?")
         type_in(c, ".ru-settle-write .ru-addrow .ru-in", ", ".join(items) + ",")
@@ -654,7 +654,17 @@ def sign_in_by_email(c, email):
 
 def account():
     """Signing in is optional; progress follows you; two devices merge safely; the token
-    renews; Google; sign out; delete my account; the nudge after the first daily."""
+    renews; Google; sign out; delete my account; the nudge after the first daily.
+    Signing in is switched off on the site for now (testing phase); everything behind the switch stays checked."""
+    with phone() as c:
+        fresh(c); tap(c, ".ru-tab[data-tab=you]"); wait_state(c, "you")
+        check(not c.eval("return !!document.querySelector('.ru-account')"), "with the switch off, nobody is asked to sign in")
+    was = _cdp.INIT_SCRIPT
+    _cdp.INIT_SCRIPT = (was or "") + "; window.TRIVIW_SIGNIN = true;"
+    try: account_on()
+    finally: _cdp.INIT_SCRIPT = was
+
+def account_on():
     email = "agosh.test@example.com"
     a = {"stats": {"games": 5, "tiles": 40, "right": 30, "since": "2026-11-05"}, "best:normal:height": 7, "got": {"c1": 1}}
     b = {"stats": {"games": 2, "tiles": 10, "right": 5, "since": "2026-11-07"}, "best:normal:height": 3, "best:normal:speed": 6, "got": {"c2": 1}}
@@ -1253,7 +1263,364 @@ def worlds_quick():
         cc = c.eval("return [...document.querySelectorAll('.ru-region:not(.ru-quickrow) .ru-win')].map(w => getComputedStyle(w).backgroundColor)")
         check(len(set(cc)) == len(cc) >= 38, "every category wears its own colours (%d of %d)" % (len(set(cc)), len(cc)))
 
-PARTS = {"fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
+
+def gear():
+    """His note, 9 Nov 2026: a gear beside the question mark inside the game, with difficulty (not in Rush or with friends),
+    sound down or off, and whatever else is useful."""
+    with phone() as c:
+        fresh(c)
+        play_way(c, "classic", "height"); wait_state(c, "ready")
+        check(c.eval("const g = document.querySelector('.ru-gear'), q = document.querySelector('.ru-help:not(.ru-gear)'); return !!g && q.nextElementSibling === g"), "the gear sits right after the question mark")
+        tap(c, "[data-act=gear]", what="the gear"); time.sleep(0.3)
+        check(c.eval("return !!document.querySelector('.ru-sheet')"), "the gear opens the settings over the game")
+        seg = c.eval("return [...document.querySelectorAll('.ru-sheet .ru-seg')].map(s => [...s.children].map(b => b.textContent.trim() + (b.getAttribute('aria-checked') === 'true' ? '*' : '')))")
+        check(seg == [["Easy", "Medium*", "Hard"], ["Off", "Low", "Medium*", "High"]], "difficulty and four sound levels %s" % seg)
+        check(ru_state(c) == "ready" and c.eval("return !!document.querySelector('.ru-hand')"), "the game is still there underneath")
+        tap(c, ".ru-sheet .ru-seg [data-v=easy]", what="Easy, with nothing placed"); wait_state(c, "ready"); time.sleep(0.3)
+        check(not c.eval("return !!document.querySelector('.ru-sheet')") and store(c, "level") == "easy", "with nothing placed yet it changes straight away")
+        check(c.eval("return document.querySelector('.ru-title-level').getAttribute('aria-label')") == "Difficulty: Easy", "and the game is on Easy")
+        place(c, True, 1.6)
+        check(store(c, "carry") is not None, "the game is being saved")
+        tap(c, "[data-act=gear]"); time.sleep(0.25)
+        tap(c, ".ru-sheet .ru-seg [data-v=hard]", what="Hard, with a tile placed"); time.sleep(0.15)
+        check("Hard starts a new game" in text_of(c, ".ru-setwarn"), "changing it mid-game says it starts a new game")
+        check(store(c, "level") == "easy" and c.eval("return document.querySelector('.ru-title-level').getAttribute('aria-label')") == "Difficulty: Easy", "and nothing has changed yet")
+        tap(c, "[data-act=close]"); time.sleep(0.2)
+        check(c.eval("return document.querySelectorAll('.ru-tile').length") == 2 and store(c, "level") == "easy", "closing it leaves the game as it was")
+        tap(c, "[data-act=gear]"); time.sleep(0.25); tap(c, ".ru-sheet .ru-seg [data-v=hard]"); time.sleep(0.15)
+        tap(c, "[data-act=start-over]", what="Start over"); wait_state(c, "ready"); time.sleep(0.4)
+        check(store(c, "level") == "hard" and c.eval("return document.querySelectorAll('.ru-tile').length") == 1, "Start over is a new game at the new level")
+        check(store(c, "carry") is None, "and forgets the old game")
+        # Sound: Off is silence, and every sound goes through one volume.
+        c.eval("window.__notes = 0; for (const A of [window.AudioContext, window.webkitAudioContext]) { if (!A) continue; const o = A.prototype.createOscillator; A.prototype.createOscillator = function () { window.__notes++; return o.call(this); }; } return 1")
+        tap(c, "[data-act=gear]"); time.sleep(0.25)
+        tap(c, ".ru-sheet [aria-label=Sound] [data-v='0']", what="Sound off"); time.sleep(0.1)
+        check(store(c, "volume") == 0, "Off is remembered")
+        tap(c, "[data-act=close]"); time.sleep(0.2); c.eval("window.__notes = 0; return 1")
+        place(c, True, 1.6)
+        check(c.eval("return window.__notes") == 0, "with sound off, placing a tile makes no sound")
+        tap(c, "[data-act=gear]"); time.sleep(0.25)
+        tap(c, ".ru-sheet [aria-label=Sound] [data-v='3']", what="Sound high"); time.sleep(0.15)
+        check(c.eval("return window.__notes") > 0 and store(c, "volume") == 3, "High plays a sample so you hear the level")
+        tap(c, "[data-act=facts]", what="the facts switch"); time.sleep(0.1)
+        check(store(c, "facts") is False, "the facts can be turned off")
+        tap(c, "[data-act=close]"); time.sleep(0.2)
+        place(c, True, 1.6)
+        check(not c.eval("return !!document.querySelector('.ru-bubble')"), "with facts off, no bubble after a tile")
+        tap(c, "[data-act=gear]"); time.sleep(0.25); tap(c, "[data-act=theme]", what="dark theme"); time.sleep(0.3)
+        check(c.eval("return document.querySelector('.ru').dataset.theme") == "dark" and store(c, "theme") == "dark", "dark theme works from inside a game")
+        check(c.eval("return document.querySelectorAll('.ru-tile').length") >= 2, "without leaving it")
+        tap(c, "[data-act=theme]"); time.sleep(0.2); tap(c, "[data-act=close]"); time.sleep(0.2)
+        # Rush: no difficulty.
+        fresh(c); play_way(c, "rush", "price"); wait_state(c, "ready")
+        tap(c, "[data-act=gear]"); time.sleep(0.25)
+        check(c.eval("return document.querySelectorAll('.ru-sheet .ru-seg').length") == 1 and "null" not in text_of(c, ".ru-sheet"), "Rush's gear has sound but no difficulty")
+        tap(c, "[data-act=close]"); time.sleep(0.15)
+        tap(c, ".ru-help:not(.ru-gear)", what="Rush's question mark"); time.sleep(0.2)
+        check("3 seconds" in text_of(c, ".ru-hints-card"), "Rush's rules say what's true for Rush")
+        # Higher: the same two buttons, its own rules.
+        fresh(c); play_way(c, "tot", "price"); wait_state(c, "tot")
+        check(c.eval("return !!document.querySelector('.ru-xinfo .ru-gear')"), "Higher has the gear too")
+        tap(c, ".ru-xinfo .ru-help:not(.ru-gear)", what="Higher's question mark"); time.sleep(0.2)
+        check("higher one" in text_of(c, ".ru-hints-card"), "and its own rules")
+        c.eval("document.querySelector('.ru-hints-card button').click(); return 1"); time.sleep(0.15)
+        tap(c, "[data-act=gear]"); time.sleep(0.25)
+        check(c.eval("return document.querySelectorAll('.ru-sheet .ru-seg').length") == 2, "Higher can change difficulty")
+        tap(c, ".ru-sheet .ru-seg [data-v=hard]", what="Hard in Higher"); wait_state(c, "tot"); time.sleep(0.4)
+        check(store(c, "level") == "hard" and c.eval("return document.querySelector('.ru-title-level').getAttribute('aria-label')") == "Difficulty: Hard", "and restarts at it")
+        # Today's trivia and a friend's Higher: difficulty isn't yours to change.
+        fresh(c); c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_state(c, "ready")
+        tap(c, "[data-act=gear]"); time.sleep(0.25)
+        check(c.eval("return document.querySelectorAll('.ru-sheet .ru-seg').length") == 1, "today's trivia has no difficulty to change")
+        fresh(c, url=BASE + "?tot=4242&s=3&cat=price&lvl=normal"); wait_state(c, "tot")
+        tap(c, "[data-act=gear]"); time.sleep(0.25)
+        check(c.eval("return document.querySelectorAll('.ru-sheet .ru-seg').length") == 1, "nor does a friend's challenge")
+        # The Settings page has the same controls; a reset keeps them.
+        fresh(c, extra={"sound": False})
+        check(c.eval("return 1") == 1 and store(c, "sound") is False, "(an old player with the sound switched off)")
+        tap(c, ".ru-tab[data-tab=you]"); wait_state(c, "you"); tap(c, "[data-act=settings]"); wait_state(c, "settings")
+        check(c.eval("return document.querySelector('[aria-label=Sound] [aria-checked=true]').dataset.v") == "0", "whoever had sound off still has it off")
+        tap(c, "[aria-label=Sound] [data-v='1']", what="Low on the Settings page"); time.sleep(0.2)
+        check(store(c, "volume") == 1, "the Settings page sets the same volume")
+
+def _join(b, name, code, url_extra=""):
+    fresh(b, url=BASE + "?room=" + code + url_extra)
+    wait_state(b, "room"); time.sleep(0.3)
+    type_in(b, ".ru-in", name)
+    tap(b, "[data-act=join]", what=name + " joining"); time.sleep(0.5)
+
+def _room(a, mode, deck, name="Asha", level="normal"):
+    """From a's home: the sheet, a mode, a category, Send invite. Returns the room's code."""
+    to_home(a)
+    tap(a, ".ru-herofriend", what="With a friend"); time.sleep(0.3)
+    a.eval("document.querySelector('.ru-sheet [aria-label=Mode] [data-v=%s]').click(); return 1" % mode); time.sleep(0.1)
+    a.eval("document.querySelector('.ru-sheet [aria-label=Difficulty] [data-v=%s]').click(); return 1" % level); time.sleep(0.1)
+    a.eval("document.querySelector('[data-act=pick]').click(); return 1"); time.sleep(0.2)
+    a.eval("document.querySelector('.ru-pickrow[data-deck=\"%s\"]').click(); return 1" % deck); time.sleep(0.15)
+    type_in(a, ".ru-sheet .ru-in", name)
+    catch(a)
+    tap(a, "[data-act=send-invite]", what="Send invite"); wait_state(a, "room"); time.sleep(0.4)
+    link = sent(a) or ""
+    m = re.search(r"[?&]room=([a-z0-9]{6})", link)
+    check(bool(m), "the invite carries a link to the room (%s)" % link[:70])
+    return m.group(1) if m else ""
+
+def _both_start(a, b, want):
+    tap(a, "[data-act=room-start]", what="Start")
+    ok = wait_state(a, want, 9) and wait_state(b, want, 9)
+    check(ok, "pressing Start begins the game on both phones")
+    time.sleep(0.5)
+
+def rooms():
+    """His pick, 9 Nov 2026 (everything): an invite link, a shared room, the same tiles for everyone, live scores, one results list, a rematch."""
+    a, b = phone(), phone()
+    try:
+        fresh(a, extra={"recent": ["price"]})
+        # Classic, start to finish.
+        code = _room(a, "classic", "height")
+        check("Waiting for friends" in text_of(a, ".ru-players"), "the room says it's waiting")
+        fresh(b, url=BASE + "?room=" + code + "&m=classic&cat=height&n=Asha"); wait_state(b, "room"); time.sleep(0.3)
+        check("Asha invited you to play" in text_of(b, ".ru-invited"), "the friend sees who invited them")
+        check(c_text := "Height" in text_of(b, ".ru-gamecard"), "and what the game is")
+        type_in(b, ".ru-in", "asha"); tap(b, "[data-act=join]"); time.sleep(0.4)
+        check("already has that name" in text_of(b, ".ru-err"), "two people can't have one name")
+        type_in(b, ".ru-in", "Rahul"); tap(b, "[data-act=join]", what="Join"); time.sleep(0.6)
+        check("Waiting for Asha" in text_of(b, ".ru-roomwait"), "the friend waits for Asha to start, or can play now")
+        t0 = time.time()
+        while time.time() - t0 < 5 and "Rahul" not in text_of(a, ".ru-players"): time.sleep(0.1)
+        check("Rahul" in text_of(a, ".ru-players"), "Rahul appears on Asha's phone by itself")
+        _both_start(a, b, "ready")
+        ba, bb = board(a), board(b)
+        check(ba["hand"] == bb["hand"] and ba["line"] == bb["line"], "both phones are dealt the same tiles (%s)" % ba["hand"])
+        check(c_chips := c_count(a) == 2, "each game shows everyone's score")
+        check("difficulty" not in (a.eval("return document.querySelector('.ru-sheet')?.textContent || ''")).lower(), "(no sheet open)")
+        tap(a, "[data-act=gear]"); time.sleep(0.25)
+        check(a.eval("return document.querySelectorAll('.ru-sheet .ru-seg').length") == 1, "difficulty can't be changed in a game with friends")
+        tap(a, "[data-act=close]"); time.sleep(0.15)
+        place(a, True, 1.7); place(a, True, 1.7)
+        t0 = time.time()
+        while time.time() - t0 < 6 and not chip_has(b, "Asha", "2"): time.sleep(0.2)
+        check(chip_has(b, "Asha", "2"), "Asha's score reaches Rahul's game as she plays")
+        place(b, True, 1.7); ba, bb = board(a), board(b)
+        check(ba["hand"] != None, "the games go on")
+        # Asha finishes first: three wrong tiles.
+        for i in range(4):
+            if ru_state(a) == "over": break
+            place(a, False, 1.9)
+        check(wait_state(a, "over", 5), "Asha's game ends")
+        moment_away(a)
+        check("Still playing" in text_of(a, ".ru-results"), "Rahul shows as still playing on Asha's list")
+        for i in range(4):
+            if ru_state(b) == "over": break
+            place(b, False, 1.9)
+        check(wait_state(b, "over", 5), "Rahul's game ends")
+        moment_away(b)
+        t0 = time.time()
+        while time.time() - t0 < 8 and "Still playing" in text_of(a, ".ru-results"): time.sleep(0.2)
+        check("Still playing" not in text_of(a, ".ru-results"), "Asha's list fills in by itself")
+        ta, tb = text_of(a, "#ru-end-title"), text_of(b, "#ru-end-title")
+        check(ta == "You won" and tb == "Asha won", "both phones agree who won (%s / %s)" % (ta, tb))
+        rows = a.eval("return [...document.querySelectorAll('.ru-results .row')].map(r => r.querySelector('.n').textContent + ':' + r.querySelector('.s').textContent)")
+        check(rows and rows[0].startswith("You:2"), "the list is in order, best first %s" % rows)
+        # Rematch: new tiles, same group.
+        tap(a, "[data-act=rematch]", what="Rematch"); wait_state(a, "room"); time.sleep(0.5)
+        t0 = time.time()
+        while time.time() - t0 < 6 and "wants a rematch" not in text_of(b, ".ru-roompanel"): time.sleep(0.2)
+        check("Asha wants a rematch" in text_of(b, ".ru-roompanel"), "Rahul's list tells him about the rematch")
+        check(text_of(b, "[data-act=rematch]") == "Join the rematch", "and the button joins it")
+        tap(b, "[data-act=rematch]", what="Join the rematch"); wait_state(b, "room"); time.sleep(1.8)
+        check("Rahul" in text_of(a, ".ru-players"), "both end up in the new room")
+        # Leaving midway.
+        _both_start(a, b, "ready")
+        c_exit = tap(b, "[data-act=exit]", what="Exit"); wait_state(b, "home")
+        place(a, False, 1.9); place(a, False, 1.9); place(a, False, 1.9)
+        wait_state(a, "over", 5); moment_away(a, 1.0); time.sleep(3)
+        check("Left" in text_of(a, ".ru-results"), "someone who leaves shows as Left")
+        check(text_of(a, "#ru-end-title") == "You won" or "right" in text_of(a, "#ru-end-title"), "and the game still ends")
+        a.eval("document.querySelector('[data-act=home]').click(); return 1"); wait_state(a, "home")
+        # Rush: same tiles, round after round.
+        code = _room(a, "rush", "price"); _join(b, "Rahul", code); _both_start(a, b, "ready")
+        same = []
+        for i in range(6):
+            ba, bb = board(a), board(b); same.append(ba["hand"] == bb["hand"] and ba["hand"] is not None)
+            place(a, True, 0.9); place(b, True, 0.9)
+        check(all(same), "Rush deals both phones the same tiles, into its second round %s" % same)
+        a.eval("document.querySelector('[data-act=exit]').click(); return 1"); b.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.4)
+        # Higher: same pairs.
+        code = _room(a, "tot", "price"); _join(b, "Rahul", code); _both_start(a, b, "tot")
+        pair = lambda c: c.eval("return [...document.querySelectorAll('.ru-x-pick')].map(x => x.dataset.card).join(',')")
+        check(pair(a) and pair(a) == pair(b), "Higher shows both phones the same pair (%s)" % pair(a))
+        check(c_count(a) == 2, "and everyone's score")
+        a.eval("document.querySelector('[data-act=exit]').click(); return 1"); b.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.4)
+        # World Tour: same stops.
+        code = _room(a, "classic", "all"); _join(b, "Rahul", code); _both_start(a, b, "ready")
+        a.eval("const g = document.querySelector('[data-act=go]'); if (g) g.click(); return 1"); b.eval("const g = document.querySelector('[data-act=go]'); if (g) g.click(); return 1"); time.sleep(0.4)
+        ba, bb = board(a), board(b)
+        check(ba["title"] == bb["title"] and ba["hand"] == bb["hand"], "a World Tour takes both phones to the same stop with the same tiles (%s)" % ba["title"])
+        a.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.3)
+        # A room that isn't there; a late arrival.
+        fresh(b, url=BASE + "?room=zzzzzz"); wait_state(b, "room"); time.sleep(0.8)
+        check("isn't here" in text_of(b), "a link to a game that's gone says so")
+        code = _room(a, "classic", "height"); tap(a, "[data-act=room-start]"); wait_state(a, "ready", 6)
+        _join(b, "Late", code); check(wait_state(b, "ready", 6), "someone arriving after the start goes straight in")
+        # Your games, to come back to.
+        a.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.3)
+        tap(a, ".ru-tab[data-tab=friends]", what="the Friends tab"); wait_state(a, "friends"); time.sleep(0.2)
+        check(a.eval("return document.querySelectorAll('[data-room]').length") >= 1, "the Friends tab lists your games")
+        check(a.eval("return !!document.querySelector('.c-together')"), "and offers Play together")
+    finally:
+        a.close(); b.close()
+
+def c_count(c): return c.eval("return document.querySelectorAll('.ru-scores .ru-chipp').length")
+def chip_has(c, name, n): return c.eval("return [...document.querySelectorAll('.ru-chipp')].some(x => x.querySelector('.n').textContent === %s && x.querySelector('b').textContent === %s)" % (json.dumps(name), json.dumps(n)))
+
+def passphone():
+    """Pass the phone: the same game on one phone, each person in turn, no server."""
+    with phone() as c:
+        fresh(c, extra={"fname": "Asha", "recent": ["height"]})
+        tap(c, ".ru-herofriend"); time.sleep(0.3); tap(c, "[data-act=switch]", what="Or pass this phone around"); time.sleep(0.2)
+        check(c.eval("return document.querySelectorAll('.ru-passnames input').length") == 2, "two names to start with")
+        check(c.eval("return document.querySelector('.ru-passnames input').value") == "Asha", "yours is filled in")
+        tap(c, "[data-act=pass-start]", what="Start, one name short"); time.sleep(0.15)
+        check("at least two" in text_of(c, ".ru-err"), "it needs two players")
+        c.eval("const i = document.querySelectorAll('.ru-passnames input')[1]; i.focus(); return 1"); c.send("Input.insertText", text="Rahul"); time.sleep(0.1)
+        tap(c, "[data-act=pass-start]", what="Start"); wait_state(c, "passturn"); time.sleep(0.2)
+        check("Asha's turn" in text_of(c, ".ru-turn"), "Asha goes first")
+        tap(c, "[data-act=turn-start]", what="Asha's Start"); wait_state(c, "ready"); time.sleep(0.4)
+        first = board(c)
+        for i in range(4):
+            if ru_state(c) == "passturn": break
+            place(c, False, 1.9)
+        check(wait_state(c, "passturn", 5), "after Asha's game, the phone is passed")
+        check("Rahul's turn" in text_of(c, ".ru-turn"), "it's Rahul's turn")
+        tap(c, "[data-act=turn-start]", what="Rahul's Start"); wait_state(c, "ready"); time.sleep(0.4)
+        second = board(c)
+        check(first["hand"] == second["hand"] and first["line"] == second["line"], "Rahul gets the tiles Asha got (%s)" % first["hand"])
+        place(c, True, 1.7)
+        for i in range(5):
+            if c.eval("return !!document.querySelector('.ru-roompanel')"): break
+            place(c, False, 1.9)
+        moment_away(c, 1.2)
+        check(c.eval("return !!document.querySelector('.ru-roompanel')"), "after the last turn, everyone's scores")
+        check(text_of(c, "#ru-end-title") == "Rahul won", "and the winner (%s)" % text_of(c, "#ru-end-title"))
+        tap(c, "[data-act=rematch]", what="Rematch"); wait_state(c, "passturn"); time.sleep(0.2)
+        check("Asha's turn" in text_of(c, ".ru-turn"), "a rematch starts again with the first player")
+
+def room_rules():
+    """What the database itself must refuse, whatever a phone sends."""
+    made = rpc("create_room", {"code": "abc234", "mode": "classic", "deck": "height", "level": "normal", "seed": 5, "dev": "phone1", "name": "Asha"})
+    check(made[0] == 200, "a room can be made")
+    check(rpc("join_room", {"code": "abc234", "dev": "phone2", "name": "asha"})[0] == 409, "a name already taken is refused, whatever its capitals")
+    check(rpc("join_room", {"code": "abc234", "dev": "phone2", "name": "Rahul"})[0] == 200, "another name is fine")
+    rpc("room_update", {"code": "abc234", "dev": "phone2", "state": "done", "score": 5, "tiles": 7})
+    v = rpc("room_update", {"code": "abc234", "dev": "phone2", "state": "playing", "score": 99, "tiles": 99})[1]
+    p = [x for x in v["players"] if x["me"]][0]
+    check(p["score"] == 5 and p["state"] == "done", "a finished game can't be changed afterwards (%s)" % p)
+    check(all("dev" not in x for x in v["players"]), "nobody's phone code is ever sent to anyone")
+    check(rpc("start_room", {"code": "abc234", "dev": "phone2"})[0] == 404, "only whoever made the room can start it for everyone")
+    check(rpc("get_room", {"code": "nope00", "dev": "x"})[0] == 404, "a room that isn't there says so")
+    check(rpc("create_room", {"code": "BAD!", "mode": "classic", "deck": "height", "level": "normal", "seed": 5, "dev": "p", "name": "A"})[0] == 400, "a malformed code is refused")
+    check(rpc("create_room", {"code": "abd234", "mode": "golf", "deck": "height", "level": "normal", "seed": 5, "dev": "p", "name": "A"})[0] == 400, "an unknown mode is refused")
+    sql("update public.rooms set created_at = now() - interval '8 days' where code = 'abc234'")
+    check(rpc("get_room", {"code": "abc234", "dev": "phone1"})[0] == 404, "after 7 days a room is gone")
+    rpc("create_room", {"code": "abe234", "mode": "rush", "deck": "all", "level": "easy", "seed": 9, "dev": "phone1", "name": "Asha"})
+    check(sql("select count(*) from public.rooms where code = 'abc234'").strip().endswith("0"), "and making a new one clears it away")
+
+LANG_CODES = "es pt fr de it nl ru tr id ja ko zh".split()
+def langs():
+    """Every language: the game opens in it, nothing is left in English or half-filled, and it fits."""
+    english = {k["key"].split("@@")[0] for k in json.load(open(os.path.join(REPO, "i18n", "keys.json"))) if k["kind"] in ("text", "rich") and re.search(r"[a-z]{3}", k["key"]) and "{" not in k["key"]}
+    allowed = {"Rush", "Triviw", "Sushi", "Pizza", "Tacos", "Biryani", "Mix", "Classic"}
+    # The text on screen that shouldn't be: an English line, a placeholder left in, an empty value.
+    SCAN = """return [...document.querySelectorAll('.ru *')].filter(e => !e.children.length && e.textContent.trim() && !e.closest('[lang],.ru-sr,svg')).map(e => e.textContent.trim())"""
+    OVER = """const bad = []; for (const s of arguments_) document.querySelectorAll(s).forEach(e => { if (e.scrollWidth > e.clientWidth + 1) bad.push(s + ':' + e.textContent.trim().slice(0, 24)); }); return bad""".replace("arguments_", json.dumps([".ru-way .nm", ".ru-tab span:not(.ru-note-count)", ".ru-heroplay span", ".ru-herofriend span", ".ru-lvlbtn", ".ru-today h2", ".ru-today .sub", ".ru-today .ru-btn"]))
+    def clean(c, where, code):
+        texts = c.eval(SCAN)
+        left = [t for t in texts if t in english and t not in allowed]
+        check(not left, "%s %s: nothing left in English %s" % (code, where, left[:5]))
+        holes = [t for t in texts if re.search(r"\{\w+\}|undefined|\bnull\b|NaN", t)]
+        check(not holes, "%s %s: no blanks unfilled %s" % (code, where, holes[:4]))
+    for code in LANG_CODES:
+        if not os.path.exists(os.path.join(REPO, "i18n", code + ".json")): check(False, code + ": no language file"); continue
+        data = json.load(open(os.path.join(REPO, "i18n", code + ".json"), encoding="utf8"))
+        c = Chrome(360, 780, mobile=False)
+        try:
+            c.resize(360, 780, dpr=2)
+            errs = []
+            fresh(c, extra={"lang": code, "streak": {"n": 128, "last": None, "best": 130, "freezes": 1, "played": [], "frozen": []}, "installNudge": "done"})
+            check(wait_state(c, "home", 8), code + ": the game opens")
+            check(c.eval("return document.documentElement.dataset.lang") == code, code + ": the page says which language it's in")
+            check(text_of(c, ".ru-heroplay") == data["ui"]["Play"], code + ": the words are that language's")
+            clean(c, "home", code)
+            check(c.eval("return document.documentElement.scrollWidth") <= 360, code + ": the home is no wider than a phone")
+            right = c.eval("return Math.round(document.querySelector('.ru-streakpill').getBoundingClientRect().right)")
+            check(right <= 360, code + ": the top bar fits, three-figure streak and all (%d)" % right)
+            over = c.eval(OVER); check(not over, code + ": nothing is cut off on the home %s" % over[:4])
+            check(not c.eval("return [...document.querySelectorAll('.ru-cat-name')].filter(e => e.scrollHeight > e.clientHeight + 2).length"), code + ": every category name fits its card")
+            # A game: the tile lines, the compare line
+            c.eval("document.querySelector('.ru-region:not(.ru-quickrow) .ru-cat[data-deck=height]').click(); return 1"); wait_state(c, "ready"); time.sleep(0.4)
+            clean(c, "game", code)
+            hand = c.eval("return document.querySelector('.ru-hand-name').textContent")
+            cid = c.eval("return document.querySelector('.ru-hand').dataset.id")
+            check(hand == data["decks"]["height"]["cards"][cid][0], code + ": the tile in hand is translated")
+            c.eval("const g=[...document.querySelectorAll('.ru-gap')];g[g.length-1].click();return 1"); time.sleep(1.8)
+            bubble_ = c.eval("return (document.querySelector('.ru-bubble b') || {}).textContent || ''")
+            check(bubble_ and not re.search(r"\{\w+\}|undefined", bubble_), code + ": the line comparing tiles is complete (%s)" % bubble_)
+            tile_v = c.eval("return [...document.querySelectorAll('.ru-tile .v')].map(e => e.textContent)")
+            check(all(tile_v), code + ": tiles have numbers")
+            check(not c.eval("return document.documentElement.scrollWidth > 360"), code + ": the game is no wider than a phone")
+            tap(c, "[data-act=gear]", what=code + " gear"); time.sleep(0.25); clean(c, "settings sheet", code)
+            over = c.eval("return [...document.querySelectorAll('.ru-sheet .ru-seg button')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent)")
+            check(not over, code + ": the settings buttons fit %s" % over)
+            c.eval("document.querySelector('[data-act=close]').click();return 1"); time.sleep(0.15)
+            c.eval("document.querySelector('[data-act=exit]').click();return 1"); wait_state(c, "home")
+            # Higher's question, the other pages
+            c.eval("document.querySelector('.ru-way[data-way=tot]').click();return 1"); time.sleep(0.2)
+            clean(c, "Higher home", code)
+            c.eval("document.querySelector('.ru-region:not(.ru-quickrow) .ru-cat[data-deck=height]').click(); return 1"); wait_state(c, "tot"); time.sleep(0.4)
+            q = text_of(c, ".ru-x-q h1")
+            check(q == data["say"]["height"]["q"], code + ": Higher asks in that language (%s)" % q)
+            clean(c, "Higher", code)
+            c.eval("document.querySelector('[data-act=exit]').click();return 1"); wait_state(c, "home")
+            for tab, st in (("learned", "notes"), ("friends", "friends"), ("you", "you")):
+                c.eval("document.querySelector('.ru-tab[data-tab=%s]').click();return 1" % tab); wait_state(c, st); time.sleep(0.25)
+                clean(c, tab, code)
+                check(c.eval("return document.documentElement.scrollWidth") <= 360, code + ": " + tab + " is no wider than a phone")
+            c.eval("document.querySelector('[data-act=settings]').click();return 1"); wait_state(c, "settings"); time.sleep(0.2); clean(c, "settings page", code)
+            check(data["decks"]["height"]["name"] != "Height" or code == "xx", code + ": category names are translated")
+            # Changing language by hand
+            c.eval("document.querySelector('.ru-tab[data-tab=play], [data-act=back]').click();return 1"); time.sleep(0.2)
+        finally:
+            c.close()
+    # The phone's own language decides on a first visit; English when there's no file for it.
+    was = _cdp.INIT_SCRIPT
+    for said, want in (("de-DE", "de"), ("pt-PT", "pt"), ("zh-TW", "zh"), ("hi-IN", "en"), ("en-IN", "en")):
+        _cdp.INIT_SCRIPT = (was or "") + "; Object.defineProperty(navigator, 'languages', { get: () => [%s] }); Object.defineProperty(navigator, 'language', { get: () => %s });" % (json.dumps(said), json.dumps(said))
+        try:
+            with phone() as c:
+                fresh(c); wait_state(c, "home", 8)
+                check(c.eval("return document.documentElement.dataset.lang") == want, "a phone set to %s opens in %s" % (said, want))
+                if said == "en-IN": check(c.eval("return !!document.querySelector('.ru-lang svg rect[fill=\"#FF9933\"]')"), "English in India shows India's flag")
+        finally: _cdp.INIT_SCRIPT = was
+    with phone() as c:
+        fresh(c, extra={"lang": "de"}); wait_state(c, "home", 8)
+        f = c.eval("return [RankUpEngine.format(1234567, {sig: 3}), RankUpEngine.format(-500, {kind: 'year'}), RankUpEngine.format(5400, {kind: 'duration', sig: 3}), RankUpEngine.format(11.3, {prefix: '$', sig: 3})]")
+        check("Mio" in f[0] and "Chr" in f[1] and "$" in f[3] and "," in f[3], "numbers are written the language's way %s" % f)
+    with phone() as c:
+        fresh(c, extra={"lang": "ja"}); check(c.eval("return document.documentElement.dataset.lang") == "ja", "a language chosen in the game is kept")
+        tap(c, "[data-act=language]", what="the flag"); time.sleep(0.25)
+        check(c.eval("return document.querySelectorAll('.ru-langrow').length") == 13, "thirteen languages to choose from")
+        check(c.eval("return !document.querySelector('.ru-hometop').textContent.includes('English')"), "the top bar shows no language name, only the flag")
+        c.eval("document.querySelector('.ru-langrow[data-lang=fr]').click();return 1"); time.sleep(1.2)
+        t0 = time.time()
+        while time.time() - t0 < 8 and c.eval("return document.querySelector('.ru')?.dataset.state") != "home": time.sleep(0.1)
+        check(c.eval("return document.documentElement.dataset.lang") == "fr" and store(c, "lang") == "fr", "choosing one changes the whole game at once")
+    with Chrome(1280, 860) as c:
+        c.resize(1280, 860, dpr=1); fresh(c, extra={"streak": {"n": 12, "last": None, "best": 21, "freezes": 1, "played": [], "frozen": []}}); wait_state(c, "home", 8)
+        r = c.eval("const e = document.querySelector('.ru-lang'); const b = e.getBoundingClientRect(); return [b.width, b.left, getComputedStyle(e).visibility]")
+        check(r[0] > 20 and r[2] == "visible", "a computer shows the flag too %s" % r)
+
+PARTS = {"room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
@@ -1287,12 +1654,27 @@ FAULTS = [
     ("a game ignores the mode's colour", JS, 'this.skin(this.mode === "rush" ? "rush" : "classic");', "", "worlds_quick"),
     ("Rush has no colour of its own", CSS, '.ru[data-mode="rush"] {', '.ru[data-mode="never"] {', "worlds_quick"),
     ("difficulty drops back into the hero", JS, "        this.levelControl(),\n        h(\"div\", { class: \"ru-top-end\" }", "        h(\"div\", { class: \"ru-top-end\" }", "worlds_quick"),
-    ("today's box gets crowded again", JS, 'h("div", { class: "tx" }, h("h2", { text: "Today\'s trivia" }), h("span", { class: "sub", text: going', 'h("div", { class: "tx" }, h("h2", { text: "Today\'s trivia" }), h("span", { class: "k", text: "Same for everyone" }), h("span", { class: "sub", text: going', "worlds_quick"),
+    ("today's box gets crowded again", JS, 'h("div", { class: "tx" }, h("h2", { text: tx("Today\'s trivia") }), h("span", { class: "sub", text: going', 'h("div", { class: "tx" }, h("h2", { text: tx("Today\'s trivia") }), h("span", { class: "k", text: "Same for everyone" }), h("span", { class: "sub", text: going', "worlds_quick"),
     ("every category goes the same colour", JS, '"--cc:" + k[0]', '"--cc:#3B22B0"', "worlds_quick"),
     ("a moment never ends", JS, 'if (this.once("__end", s.dur)) { const r = s.resolve; r(); return; }', '', "fire"),
     ("results share as ticks again", JS, 'ok ? "\\u{1F7E9}"', 'ok ? "x"', "streak3"),
     ("a clock set back counts a game twice", JS, "if (s.last && dayNo(s.last) >= dayNo(today)) {", "if (false) {", "streak2"),
     ("the reminder comes even after playing", "sqlfn", ("create or replace function private.take_due_reminders()", "and coalesce(r.played_day, date '2000-01-01') <"), "and date '2000-01-01' <", "reminders"),
+    ("the gear offers difficulty in Rush", JS, 'if (m === "classic") return { level: this.lvl', 'if (m === "classic" || m === "rush") return { level: this.lvl', "gear"),
+    ("sound off still plays", JS, "if (!this.soundOn()) return;\n    try {\n      const a = this.ac(), o =", "try {\n      const a = this.ac(), o =", "gear"),
+    ("changing difficulty mid-game doesn't ask", JS, "if (!ctl.placed()) { close(); ctl.again(l); return; }", "if (true) { close(); ctl.again(l); return; }", "gear"),
+    ("the facts switch does nothing", JS, 'if (this.st.get("facts", true) === false) {', 'if (false) {', "gear"),
+    ("friends get different tiles", JS, "rand: E.rng(r.seed), room: r", "rand: Math.random, room: r", "rooms"),
+    ("Start doesn't reach the friends waiting", JS, "if (r.data.started && !v.started && r.data.joined) this.roomCount(r.data);", "", "rooms"),
+    ("scores don't travel during a game", JS, 'this.roomEvery(2500, () => this.roomSend("playing"));', "", "rooms"),
+    ("Rush with friends deals different tiles", JS, 'if (r.mode === "rush") this.rush({ seed: r.seed,', 'if (r.mode === "rush") this.rush({ seed: 1 + Math.floor(Math.random() * 1e9),', "rooms"),
+    ("a finished game can still change its score", "sqlfn", ("create or replace function public.room_update", "score = case when p.state = 'done' then p.score else greatest(p.score, room_update.score) end", "20261109000000_rooms.sql"), "score = room_update.score", "room_rules"),
+    ("two players can have one name", "sqlfn", ("create or replace function public.join_room", "raise exception 'taken' using errcode = '23505';", "20261109000000_rooms.sql"), "null;", "room_rules"),
+    ("pass the phone deals each player new tiles", JS, "r.players[r.at].tiles = res.tiles;", "r.players[r.at].tiles = res.tiles; r.seed++;", "passphone"),
+    ("a tile stays in English", JS, "card.label = polish(x[0] || card.label);", "", "langs"),
+    ("numbers keep English formatting", JS, "if (root.RankUpEngine) root.RankUpEngine.setLocale(I.format);", "", "langs"),
+    ("the phone's language is ignored", JS, "const code = saved && LANGS.some((x) => x.code === saved) ? saved : I.device();", 'const code = saved && LANGS.some((x) => x.code === saved) ? saved : "en";', "langs"),
+    ("a language's top bar spills over the phone", CSS, ".ru-lvlbtn .chev { display: none; }", ".ru-lvlbtn { min-width: 170px; }", "langs"),
     ("nothing counted", JS, "if (!this.cloud) return;\n    this.cloud.rpc(\"count_event\"", "return;\n    this.cloud.rpc(\"count_event\"", "counts"),
 ]
 
@@ -1326,8 +1708,8 @@ def faults():
                 'ranks', (select jsonb_agg(jsonb_build_object('name', r.name, 'order', r.ord, 'table', r.at_table, 'me', r.dev = p_dev and not r.at_table) order by r.id) from public.debate_ranks r where r.code = d.code))
               from public.debates d where d.code = p_code $$;""")
         elif where == "sqlfn":
-            src = open(os.path.join(REPO, "supabase", "migrations", "20261108000000_triviw.sql")).read()
-            mark, was = old
+            mark, was = old[0], old[1]
+            src = open(os.path.join(REPO, "supabase", "migrations", old[2] if len(old) > 2 else "20261108000000_triviw.sql")).read()
             st0 = src.index(mark)
             fn = src[st0:src.index("$$;", st0) + 3]
             if was not in fn: check(False, "fault '%s' could not be planted" % what)

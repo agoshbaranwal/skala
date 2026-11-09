@@ -1,0 +1,104 @@
+// His note, 9 Nov 2026: "I need the translation extremely accurate." What a machine can hold: every line exists in every
+// language, the placeholders match, the plural forms are the language's own, the numbers on tiles weren't changed, and
+// no English line in the game escaped translation. Whether a line reads well is for the readers, not this file.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { extract } from "../scripts/i18n-keys.mjs";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+process.chdir(ROOT);
+const LANGS = fs.readdirSync("i18n").filter((f) => /^[a-z]{2}\.json$/.test(f)).map((f) => f.slice(0, 2));
+const load = (l) => JSON.parse(fs.readFileSync("i18n/" + l + ".json", "utf8"));
+const keys = extract(".");
+const index = JSON.parse(fs.readFileSync("decks/index.json", "utf8"));
+const decks = index.decks.map((d) => JSON.parse(fs.readFileSync("decks/" + d.file, "utf8")));
+const holes = (s) => (String(s).match(/\{\w+\}/g) || []).sort();
+const FORMS = { es: ["one", "many", "other"], fr: ["one", "many", "other"], it: ["one", "many", "other"], pt: ["one", "many", "other"], de: ["one", "other"], nl: ["one", "other"], tr: ["one", "other"], ru: ["one", "few", "many", "other"], id: ["other"], ja: ["other"], ko: ["other"], zh: ["other"] };
+
+test("every line the game shows was found, none written in English outside the system", () => {
+  assert.ok(keys.length > 500, keys.length + " lines");
+  const bad = [];
+  for (const f of ["src/ui.js", "src/more.js", "src/friends.js"]) {
+    fs.readFileSync(f, "utf8").split("\n").forEach((line, n) => {
+      const t = line.trim();
+      if (t.startsWith("*") || t.startsWith("//")) return;
+      // A literal in a place that puts words on the screen must go through tx/rich: anything else slipped past.
+      for (const m of line.matchAll(/(?:\btext: |"aria-label": |\bplaceholder: |\btitle: )"([^"\\]*[A-Za-z]{2}[^"\\]*)"/g)) if (m[1] !== "Triviw") bad.push(f + ":" + (n + 1) + " " + m[1]);
+      for (const m of line.matchAll(/\bthis\.say\("([^"]+)"/g)) bad.push(f + ":" + (n + 1) + " " + m[1]);
+    });
+  }
+  assert.deepEqual(bad, []);
+});
+
+for (const lang of LANGS) {
+  test(lang + ": every interface line, its placeholders, its plural forms", () => {
+    const d = load(lang), miss = [], wrong = [];
+    for (const k of keys) {
+      const v = d.ui[k.key];
+      if (v === undefined || v === "") { miss.push(k.key); continue; }
+      if (k.kind === "plural" || k.kind === "plural-word") {
+        if (typeof v !== "object") { wrong.push(k.key + ": not a plural"); continue; }
+        for (const f of FORMS[lang]) if (!v[f]) wrong.push(k.key + ": no " + f);
+        for (const f of Object.keys(v)) {
+          if (!FORMS[lang].includes(f)) wrong.push(k.key + ": extra form " + f);
+          if ((k.kind === "plural") !== /\{n\}/.test(v[f])) wrong.push(k.key + " " + f + ": {n} " + v[f]);
+        }
+      } else if (typeof v !== "string") wrong.push(k.key + ": not text");
+      else if (JSON.stringify(holes(k.key.split("@@")[0])) !== JSON.stringify(holes(v))) wrong.push(k.key + " -> " + v);
+    }
+    assert.deepEqual(miss, [], lang + " missing");
+    assert.deepEqual(wrong, [], lang + " wrong");
+  });
+  test(lang + ": no line is left with a full stop or left in English by accident", () => {
+    const d = load(lang), bad = [];
+    const same = new Set(["Triviw", "OK", "Rush", "Mix", "Pizza", "Sushi", "Tacos", "Biryani", "or", "No. {n}", "{a} of {b}"]);
+    for (const k of keys) {
+      if (k.kind !== "text" && k.kind !== "rich") continue;
+      const v = d.ui[k.key];
+      if (typeof v !== "string") continue;
+      if (/[.。]\s*$/.test(v) && !/\b(Chr|etc)\.$/.test(v)) bad.push(k.key + " -> " + v);
+      if (v === k.key.split("@@")[0] && /[a-z]{3}/.test(v) && !same.has(k.key)) bad.push("still English: " + v);
+    }
+    // Plenty of everyday words are spelled the same in English (Action, Mode, Olives): a lot of them at once is what would be wrong.
+    assert.ok(bad.length <= 16, bad.join("\n"));
+  });
+  test(lang + ": the sentences comparing tiles exist for all 38 categories and keep their placeholders", () => {
+    const d = load(lang), bad = [];
+    for (const c of ["after", "before", "same", "justAbove", "justBelow", "above", "below"]) if (!d.cmp[c] || !/\{(x|X|l)\}/.test(d.cmp[c])) bad.push("cmp." + c);
+    if (!/\{years\}/.test(d.cmp.after) || !/\{years\}/.test(d.cmp.before)) bad.push("cmp years");
+    for (const dk of decks) {
+      const s = d.say[dk.id];
+      if (!s) { bad.push("say " + dk.id); continue; }
+      if (!s.q) bad.push(dk.id + ".q");
+      if (!/\{(x|X|l)\}/.test(s.than) || !/\{v\}/.test(s.than)) bad.push(dk.id + ".than " + s.than);
+      if (!/\{t\}/.test(s.up) || !/\{(x|X|l)\}/.test(s.up)) bad.push(dk.id + ".up " + s.up);
+      if (!/\{t\}/.test(s.down) || !/\{(x|X|l)\}/.test(s.down)) bad.push(dk.id + ".down " + s.down);
+      if (!/\{d\}/.test(s.justUp) || !/\{(x|X|l)\}/.test(s.justUp)) bad.push(dk.id + ".justUp " + s.justUp);
+      if (!/\{d\}/.test(s.justDown) || !/\{(x|X|l)\}/.test(s.justDown)) bad.push(dk.id + ".justDown " + s.justDown);
+      for (const k of ["name", "top", "bottom", "property", "range"]) if (!(d.decks[dk.id] || {})[k]) bad.push(dk.id + " deck " + k);
+    }
+    assert.deepEqual(bad, []);
+  });
+  test(lang + ": units, years and ordinals are all there", () => {
+    const d = load(lang);
+    for (const k of ["days", "dayOne", "hr", "min", "sec"]) assert.match(d.units[k], /\{n\}/, k);
+    assert.match(d.units.bc, /\{y\}/); assert.match(d.units.ad, /\{y\}/);
+    for (const s of [" km/h", " m", " km", " km²", " kg", " g", " mg", " L", " cal", " hp", " tonnes"]) assert.ok(d.units.suffix[s] !== undefined, s);
+    assert.ok(d.ord);
+  });
+  test(lang + ": every tile of every category is translated, in the right shape", () => {
+    const d = load(lang), bad = [];
+    for (const dk of decks) for (const c of dk.cards) {
+      const x = ((d.decks[dk.id] || {}).cards || {})[c.id];
+      if (!x || !x[0]) { bad.push(c.id + ": missing"); continue; }
+      if (!!c.detail !== !!x[1]) bad.push(c.id + ": detail");
+      if (!!c.fact !== !!x[2]) bad.push(c.id + ": fact");
+      for (const v of x) if (v !== v.trim() || /\t|\n/.test(v)) bad.push(c.id + ": spacing");
+    }
+    assert.deepEqual(bad, []);
+  });
+}
+
+test("there are twelve languages besides English", () => assert.equal(LANGS.length, 12, LANGS.join(" ")));

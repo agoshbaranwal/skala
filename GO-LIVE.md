@@ -19,6 +19,8 @@ To put a change live: commit, push `main`, then from the main folder `npx vercel
 
 This is the order, and who does each step.
 
+**Round 6 (9 Nov 2026):** the database also carries playing with friends (`supabase/migrations/20261109000000_rooms.sql`). Without it, "With a friend" offers only Pass the phone; with it, the invite link appears by itself. Signing in stays off until he decides: it needs `window.TRIVIW_SIGNIN = true` in the build's `config.js` as well as the steps in section 2.
+
 ## 1. The database (Supabase, free plan)
 
 - **Agosh:** sign in once. On the Mac: `npx supabase login` opens the browser; approve it.
