@@ -50,6 +50,8 @@ Every automated check had passed. Looking at the live screens found what they co
 
 **The sweep:** 13 languages at 6 screen widths (320 to 1280) over about 25 screens each, looking for words cut in two, cut-off text, buttons covered or pushed off screen, and text on text. At the end: no word cut in two, no button spilling, nothing off screen. What it still lists is the mode bar passing over headings while scrolling, and tiles caught mid-slide.
 
+The sweep is kept: `python3 test/sweep.py 0 en es ...`, and `python3 test/fitlangs.py` for the names.
+
 **Every name, measured on the real tile and tray in every language:** at 390 wide and up, none is cut. At 320 to 360, between 0 and 15 of the 2,319 tiles per language (very long film titles) end in "…"; tapping the tile shows the whole name.
 
 ## Checks at ship (9 Nov 2026)
@@ -62,7 +64,7 @@ Every automated check had passed. Looking at the live screens found what they co
 | `python3 test/play.py` (real play-throughs, 15 minutes) | 2,239 of 2,239 |
 | Fresh readers, one per language, looking at 29 real screens | 13 languages; what they found is fixed |
 | Dark theme, looked at by eye | all 29 screens, in English |
-| Live site, phone and computer | LIVE_RESULT |
+| Live site, phone and computer | 104 of 104 |
 
 ## Not checked
 
