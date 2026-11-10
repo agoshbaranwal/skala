@@ -25,7 +25,7 @@ A deck is one category in one JSON file, `decks/<id>.json`. Look at `decks/found
   the number is really there. Prefer the most direct, stable page.
 - **known**: how familiar it is to an average adult anywhere in the world, not only to
   Americans or the British. 1 = almost everyone has heard of it; 2 = many have; 3 = few have.
-- **fact**: shown AFTER the answer, at most 110 characters: one true thing that makes a person
+- **fact**: shown AFTER the answer, at most 80 characters and no full stop at the end (test/copy.test.mjs holds this): one true thing that makes a person
   say "really?". It may include numbers. It must be supported by the source page; if it comes
   from a different page, add that page as `factSource`. It must not just repeat the detail.
 - **id**: `<deck id>-<n>`, numbered in any order.
@@ -58,3 +58,16 @@ A deck is one category in one JSON file, `decks/<id>.json`. Look at `decks/found
 ```bash
 node scripts/check-decks.mjs decks/<id>.json --facts
 ```
+
+## His rulings, 10 Nov 2026
+
+- **Extremely relevant categories may break the worldwide rule.** "If you need to add categories that are extremely
+  relevant, you can do it without compromising with the worldwide rule": an IPL or Bollywood category may be mostly
+  Indian, a K-pop one mostly Korean. Rate `known` for the fans the category is for, and say so in your report.
+- **Themes can be smaller.** A theme (Marvel films only, IPL batters only) needs at least 20 tiles instead of 45. Mark the
+  deck `"theme": true`; the rating minimums scale with it (at least a third rated 1, a quarter rated 3).
+- **Packs.** A deck can belong to fan packs: `"packs": ["cricket"]` (cricket, bollywood, football, kpop). A pack shows as
+  its own tab on the home, and its link can be shared where those fans gather.
+- **Commercial use.** Triviw may earn money later, so use only sources whose numbers we may use commercially. Wikipedia
+  and official pages are fine (a number is a fact); never IMDb ratings, MyAnimeList scores or other data sold or licensed
+  "for non-commercial use only", and never another quiz's questions.

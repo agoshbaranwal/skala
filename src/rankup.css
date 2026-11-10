@@ -95,22 +95,23 @@
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   line-height: 1.3;
 }
-/* Rush: hot and quick, and well clear of coral, which only ever means wrong. */
+/* Rush: hot and quick. His ruling, 10 Nov 2026: the colours each mode had when the whole app first took the mode's
+ * colour (Round 5, before that round's review moved Rush off crimson): "Previous ones were way better". */
 .ru[data-mode="rush"] {
-  --ru-page: #BE1277; --ru-page-deep: #9A0D60; --ru-page-lip: #73094A; --ru-accent: #B0106E; --ru-on-page-2: rgba(255, 255, 255, 0.94);
-  --ru-tint: #FFEBF5; --ru-tint-line: #F7D6E8; --ru-card-lip: #EFC3DC; --ru-card-muted: #6E5563;
-  --ru-ramp: #FFCFE4, #FFE3F0, #FFF8FB, #FFF6DE, #FFEBB3;
-  --ru-road: #CF3A8C; --ru-road-dash: #ED9CCB; --ru-hill1: #AC0F6B; --ru-hill2: #9A0D60;
-  --ru-leaf: #C92D85; --ru-leaf2: #D5468F; --ru-trunk: #7F0A52;
+  --ru-page: #C81E4B; --ru-page-deep: #A5153B; --ru-page-lip: #7F0E2C; --ru-accent: #BE1845; --ru-on-page-2: rgba(255, 255, 255, 0.94);
+  --ru-tint: #FFECF0; --ru-tint-line: #F8D8E0; --ru-card-lip: #F0C6D1; --ru-card-muted: #6E5560;
+  --ru-ramp: #FFBFCF, #FFDCE4, #FFF6F8, #FFF6DE, #FFEBB3;
+  --ru-road: #DA3C65; --ru-road-dash: #F19DB3; --ru-hill1: #B81A44; --ru-hill2: #A5153B;
+  --ru-leaf: #D63561; --ru-leaf2: #E04A73; --ru-trunk: #8A1031;
   --ru-hit: rgba(255, 255, 255, 0.8); --ru-hit2: rgba(255, 255, 255, 0.26);
 }
-/* Higher: clear air, going up. */
+/* Classic (the two-card game, once Higher): clear air, going up. Round 5's first teal, his ruling as above. */
 .ru[data-mode="tot"] {
-  --ru-page: #0A6E7D; --ru-page-deep: #065865; --ru-page-lip: #03424D; --ru-accent: #07707F; --ru-lift: rgba(255, 255, 255, 0.12); --ru-on-page-2: rgba(255, 255, 255, 0.92);
+  --ru-page: #0B7A8A; --ru-page-deep: #066271; --ru-page-lip: #044A56; --ru-accent: #07707F; --ru-lift: rgba(2, 38, 46, 0.2); --ru-on-page-2: rgba(255, 255, 255, 0.95); /* this teal is lighter than the one it replaces: its chips are tinted deeper, not lighter, so white text on them stays easy to read */
   --ru-tint: #E0F5F7; --ru-tint-line: #CBE9ED; --ru-card-lip: #B9DEE4; --ru-card-muted: #4E666D;
   --ru-ramp: #A9E6EE, #CFF1F5, #F4FCFD, #FFF6DE, #FFEBB3;
-  --ru-road: #1F8493; --ru-road-dash: #8CCAD4; --ru-hill1: #096371; --ru-hill2: #065865;
-  --ru-leaf: #1B7F8E; --ru-leaf2: #2D8F9E; --ru-trunk: #044652;
+  --ru-road: #21909F; --ru-road-dash: #8FD0DA; --ru-hill1: #096F7E; --ru-hill2: #066271;
+  --ru-leaf: #1D8B9A; --ru-leaf2: #2F9BAA; --ru-trunk: #054F5C;
 }
 /* Dark: only when a player picks it. The world goes quiet and keeps its hue. */
 .ru[data-theme="dark"] {
@@ -129,9 +130,9 @@
   --ru-fade: rgba(5, 3, 12, 0.6);
 }
 .ru[data-theme="dark"][data-mode="rush"] {
-  --ru-page: #2E0F22; --ru-page-deep: #230A19; --ru-page-lip: #14050E; --ru-accent: #FF9DCB;
-  --ru-tint: #4C1F38; --ru-tint-line: #5A2744; --ru-card-lip: #1A0911; --ru-surface: #3B1830; --ru-card-muted: #DCC3D0;
-  --ru-road: #4A1A36; --ru-road-dash: #874364; --ru-hill1: #280D1E; --ru-hill2: #230A19; --ru-leaf: #451930; --ru-leaf2: #53213A; --ru-trunk: #16060F;
+  --ru-page: #33101C; --ru-page-deep: #260B14; --ru-page-lip: #16060C; --ru-accent: #FF9DB5;
+  --ru-tint: #4F2130; --ru-tint-line: #5C2839; --ru-card-lip: #1C0A11; --ru-surface: #3F1A26; --ru-card-muted: #DCC3C9;
+  --ru-road: #4C1B2B; --ru-road-dash: #8A4359; --ru-hill1: #2B0D17; --ru-hill2: #260B14; --ru-leaf: #471A28; --ru-leaf2: #552231; --ru-trunk: #180609;
 }
 .ru[data-theme="dark"][data-mode="tot"] {
   --ru-page: #0B2B33; --ru-page-deep: #072026; --ru-page-lip: #03121A; --ru-accent: #7FDCE8;
@@ -326,8 +327,11 @@ html.ru-wipe::view-transition-new(root) { z-index: 3; }
 .ru-playhead h2 { margin: 0; font-weight: 800; font-size: 22px; letter-spacing: -0.5px; }
 /* The small switch: out of sight until the big one has scrolled away, then it stays on top. */
 .ru-waybar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; height: 0; margin: 0 -16px; }
-.ru-waymini { position: absolute; left: 0; right: 0; top: calc(0px - env(safe-area-inset-top, 0px)); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: calc(7px + env(safe-area-inset-top, 0px)) 16px 8px; border-radius: 0 0 20px 20px; background: var(--ru-page-deep); box-shadow: 0 6px 18px rgba(10, 6, 30, 0.28); transform: translateY(calc(-100% - 16px)); visibility: hidden; transition: transform 200ms cubic-bezier(.2, .8, .2, 1), visibility 200ms; }
-.ru-waybar[data-show="true"] .ru-waymini { transform: none; visibility: visible; }
+.ru-waymini { position: absolute; left: 0; right: 0; top: calc(0px - env(safe-area-inset-top, 0px)); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: calc(7px + env(safe-area-inset-top, 0px)) 16px 8px; border-radius: 0 0 20px 20px; background: var(--ru-page-deep); box-shadow: 0 6px 18px rgba(10, 6, 30, 0.28); transform: translateY(calc(-100% - 16px)); opacity: 0; visibility: hidden;
+  /* Hiding (his note, 10 Nov 2026: "as I scroll up, it slightly moves up before disappearing"): it fades where it is, and
+   * only once it is gone does it go back up out of sight, ready to slide down next time. */
+  transition: opacity 140ms ease-out, visibility 0s linear 140ms, transform 0s linear 140ms; }
+.ru-waybar[data-show="true"] .ru-waymini { transform: none; opacity: 1; visibility: visible; transition: transform 200ms cubic-bezier(.2, .8, .2, 1), opacity 120ms ease-out, visibility 0s; }
 .ru-wm { --am: #FFFFFF; --aa: #FFD23F; --ad: rgba(10, 6, 30, 0.3); display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 38px; padding: 0 2px; border: 0; border-radius: 12px; background: transparent; color: var(--ru-on-page-2); font-weight: 800; font-size: 13.5px; cursor: pointer; }
 .ru-wm[aria-pressed="true"] { --am: var(--ru-page); --ad: rgba(10, 6, 30, 0.14); background: #FFFFFF; color: #17122B; }
 .ru-findbtn { width: 44px; height: 44px; }
@@ -355,22 +359,17 @@ html.ru-wipe::view-transition-new(root) { z-index: 3; }
 
 /* A category is a collectible card: a white frame, its own colours and drawing in a window, its name below.
  * The white frame is what keeps them from blending into each other or into the world behind (his note, 9 Nov 2026). */
-.ru-cat { --ad: rgba(10, 6, 30, 0.2); position: relative; flex: 0 0 calc((100cqw - 52px) / 3); scroll-snap-align: start; display: flex; flex-direction: column; align-items: stretch; height: 142px; padding: 6px 6px 0; border: 0; border-radius: 21px; background: var(--ru-surface); color: var(--ru-cat-ink); text-align: center; box-shadow: 0 5px 0 rgba(10, 6, 30, 0.26); cursor: pointer; transition: transform 70ms, box-shadow 70ms; }
+.ru-cat { --ad: rgba(10, 6, 30, 0.2); position: relative; flex: 0 0 calc((100cqw - 56px) / 3.4); scroll-snap-align: start; display: flex; flex-direction: column; align-items: stretch; height: 120px; padding: 6px 6px 0; border: 0; border-radius: 21px; background: var(--ru-surface); color: var(--ru-cat-ink); text-align: center; box-shadow: 0 5px 0 rgba(10, 6, 30, 0.26); cursor: pointer; transition: transform 70ms, box-shadow 70ms; }
 .ru-cat:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(10, 6, 30, 0.26); }
-.ru-win { position: relative; flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 16px; background: var(--cc, var(--ru-page-deep)); }
+/* His note, 10 Nov 2026 ("they need to look polished ... even if they are minimal"): one icon on the category's colour, a soft
+ * light from the top, no patterns behind. Smaller cards, with the next one peeking so a row reads as one to scroll. */
+.ru-win { position: relative; flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 16px; background: radial-gradient(130% 100% at 25% 0%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 58%), var(--cc, var(--ru-page-deep)); }
 .ru-win > .ru-art { position: relative; z-index: 1; filter: drop-shadow(0 2px 0 rgba(10, 6, 30, 0.14)); }
-.ru-win::before { content: ""; position: absolute; inset: 0; opacity: 0.16; pointer-events: none; }
-.ru-win[data-p="rays"]::before { background: repeating-conic-gradient(from 8deg at 50% 62%, #FFFFFF 0 13deg, transparent 13deg 30deg); }
-.ru-win[data-p="dots"]::before { background: radial-gradient(circle, #FFFFFF 2.6px, transparent 3px) 0 0 / 15px 15px; }
-.ru-win[data-p="stripes"]::before { background: repeating-linear-gradient(-55deg, #FFFFFF 0 7px, transparent 7px 18px); }
-.ru-win[data-p="waves"]::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='18' viewBox='0 0 44 18'%3E%3Cpath d='M0 9c5.500 0 5.500-6 11-6s5.500 6 11 6 5.500 6 11 6 5.500-6 11-6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E") 0 0 / 44px 18px; }
-.ru-win[data-p="stars"]::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46' fill='%23fff'%3E%3Cpath d='M9 4l1.200 3.300L13.500 8.500l-3.300 1.200L9 13l-1.200-3.300L4.500 8.500l3.300-1.200zM33 20l1 2.700 2.700 1-2.700 1-1 2.700-1-2.700-2.700-1 2.700-1zM16 32l.8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8z'/%3E%3C/svg%3E") 0 0 / 46px 46px; opacity: 0.4; }
-.ru-win[data-p="grid"]::before { background: linear-gradient(#FFFFFF 2px, transparent 2px) 0 0 / 16px 16px, linear-gradient(90deg, #FFFFFF 2px, transparent 2px) 0 0 / 16px 16px; }
-.ru-win[data-p="checks"]::before { background: conic-gradient(#FFFFFF 25%, transparent 0 50%, #FFFFFF 0 75%, transparent 0) 0 0 / 26px 26px; }
-.ru-win[data-p="bubbles"]::before { background: radial-gradient(circle at 25% 30%, transparent 5px, #FFFFFF 5.500px 7px, transparent 7.500px) 0 0 / 34px 34px, radial-gradient(circle at 70% 75%, #FFFFFF 3px, transparent 3.500px) 0 0 / 34px 34px; }
-.ru-win[data-p="zig"]::before { background: linear-gradient(135deg, #FFFFFF 25%, transparent 25%) -11px 0 / 22px 22px, linear-gradient(225deg, #FFFFFF 25%, transparent 25%) -11px 0 / 22px 22px, linear-gradient(315deg, #FFFFFF 25%, transparent 25%) 0 0 / 22px 22px, linear-gradient(45deg, #FFFFFF 25%, transparent 25%) 0 0 / 22px 22px; opacity: 0.1; }
+.ru-win::before { content: none; }
 .ru-cat-name { flex: none; height: 41px; display: flex; align-items: center; justify-content: center; padding: 0 2px; font-weight: 800; font-size: 14px; line-height: 1.08; hyphens: manual; word-break: normal; overflow-wrap: normal; }
 .ru-cat-name[data-long] { font-size: 12.5px; line-height: 1.05; }
+.ru-cat.tall .ru-cat-name { height: 52px; } /* a name that needs four short lines, in a long-word language */
+html[lang="ko"] .ru-cat-name { word-break: keep-all; } /* Korean wraps between words, never inside one */
 /* Every category at once: the world's own card. */
 .ru-mix .ru-win { background: var(--ru-page-deep); }
 .ru-mix { --am: #FFFFFF; --aa: #FFD23F; }
@@ -583,11 +582,12 @@ div.ru-row { cursor: default; }
   .ru-playhead h2 { font-size: 28px; }
   .ru-region-name { font-size: 19px; }
   .ru-waybar { margin: 0 -36px; }
-  .ru-shelf { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
-  .ru-cat { height: 176px; padding: 7px 7px 0; border-radius: 24px; }
+  .ru-shelf { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 12px; }
+  .ru-cat { height: 146px; padding: 7px 7px 0; border-radius: 22px; }
   .ru-win { border-radius: 18px; }
-  .ru-cat .ru-art svg { width: 84px; height: 84px; }
-  .ru-cat-name, .ru-cat-name[data-long] { font-size: 15.5px; line-height: 1.1; height: 46px; }
+  .ru-cat .ru-art svg { width: 72px; height: 72px; }
+  .ru-cat-name, .ru-cat-name[data-long] { font-size: 14.5px; line-height: 1.1; height: 42px; }
+  .ru-cat.tall .ru-cat-name { height: 54px; }
 }
 @container rankup (min-width: 1120px) {
   .ru-streakpage .ru-page-in { max-width: 1040px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 24px; align-items: start; }
@@ -949,7 +949,7 @@ div.ru-row { cursor: default; }
   .ru-today h2 { font-size: 18px; }
   .ru-today .sub { font-size: 13px; }
   .ru-today .ru-btn-primary { padding: 0 14px; }
-  .ru-cat { flex-basis: 108px; height: 132px; }
+  .ru-cat { flex-basis: 96px; height: 116px; }
   .ru-tab { min-width: 70px; }
   .ru-carry { flex-wrap: wrap; }
   .ru-carry .ru-btn-primary { width: 100%; }
@@ -981,6 +981,6 @@ div.ru-row { cursor: default; }
 /* A computer has room for every tab: they wrap instead of swiping. A short phone screen (Safari with its bars) keeps
  * today's trivia in sight by making the row under the tabs a little shorter. */
 @container rankup (min-width: 900px) { .ru-subjtabs { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0 0 12px; } }
-@media (max-height: 700px) { .ru-subjects { margin-top: 10px; } .ru-subjtab { height: 34px; } .ru-subjrow .ru-cat { height: 112px; } .ru-subjrow { padding-bottom: 8px; } }
+@media (max-height: 700px) { .ru-subjects { margin-top: 10px; } .ru-subjtab { height: 34px; } .ru-subjrow .ru-cat { height: 104px; } .ru-subjrow { padding-bottom: 8px; } }
 /* Narrow phones: the tabs keep to the page's 12px edge (this must come after the tabs' own rules to win). */
 @container rankup (max-width: 359px) { .ru-subjtabs { margin: 0 -12px; padding: 0 12px 10px; } .ru-subjtab { padding: 0 13px; font-size: 14px; } }

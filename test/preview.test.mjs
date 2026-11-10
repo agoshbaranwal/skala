@@ -21,7 +21,7 @@ test("a challenge link says the score and the category", async () => {
   const r = await hit("/go?c=" + code([7, "normal", [["height", 60, "1.2.3"]]]));
   assert.equal(r.code, 200);
   assert.match(r.body, /<title>Can you beat 7\?<\/title>/);
-  assert.match(r.body, /og:description" content="Height trivia · Classic"/);
+  assert.match(r.body, /og:description" content="Height trivia"/);
   assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/og\/beat-7\.jpg"/);
   assert.match(r.body, /<base href="\/">/);
 });
@@ -31,8 +31,8 @@ test("an invite to play together says what you'd play, who sent it and the mode,
   assert.match(r.body, /<title>Let's try our hand at Height trivia<\/title>/);
   assert.match(r.body, /og:description" content="Asha invited you · Rush"/);
   assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/api\/og\?m=rush&amp;cat=height&amp;n=Asha&amp;v=1"/);
-  assert.match((await hit("/go?room=abc234&m=classic&cat=all")).body, /<title>Let's try our hand at World Tour trivia<\/title>[\s\S]*og:description" content="Classic"/);
-  assert.match((await hit("/go?room=abc234&m=tot&cat=all&n=Asha")).body, /<title>Let's try our hand at mixed trivia<\/title>[\s\S]*Asha invited you · Higher/);
+  assert.match((await hit("/go?room=abc234&m=classic&cat=all")).body, /<title>Let's try our hand at World Tour trivia<\/title>[\s\S]*og:description" content="Trivia"/);
+  assert.match((await hit("/go?room=abc234&m=tot&cat=all&n=Asha")).body, /<title>Let's try our hand at mixed trivia<\/title>[\s\S]*Asha invited you · Classic/);
 });
 test("a link shared from another language speaks that language, with a picture that has no words", async () => {
   const W = require("../api/i18n.json"), de = W.de;
@@ -42,14 +42,14 @@ test("a link shared from another language speaks that language, with a picture t
   assert.ok(r.body.includes(esc(de.ui["Let's try our hand at {game} trivia"].replace("{game}", de.decks.height))), "title");
   assert.ok(r.body.includes(esc(de.ui["{name} invited you"].replace("{name}", "Asha"))), "who");
   assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/api\/og\?[^"]*hl=de/);
-  assert.match((await hit("/go?room=abc234&m=classic&cat=height&n=Asha&hl=xx")).body, /Asha invited you · Classic/);
+  assert.match((await hit("/go?room=abc234&m=classic&cat=height&n=Asha&hl=xx")).body, /Asha invited you · Trivia/);
 });
-test("today's link, Know me with a name, Settle it, Rush and Higher", async () => {
+test("today's link, Know me with a name, Settle it, Rush and Classic (once Higher)", async () => {
   assert.match((await hit("/go?p=today")).body, /Today's trivia/);
   assert.match((await hit("/go?k=foods&o=01234&n=Asha")).body, /How well do you know Asha\?/);
   assert.match((await hit("/go?debate=abc")).body, /Settle it/);
   assert.match((await hit("/go?rush=123&s=31&cat=boxoffice")).body, /Can you beat 31\?[\s\S]*Box office trivia · Rush/);
-  assert.match((await hit("/go?tot=123&s=4&cat=all")).body, /Can you beat 4\?[\s\S]*Mixed trivia · Higher/);
+  assert.match((await hit("/go?tot=123&s=4&cat=all")).body, /Can you beat 4\?[\s\S]*Mixed trivia · Classic/);
 });
 test("a name in a link can't inject anything", async () => {
   const r = await hit("/go?k=foods&o=01234&n=" + encodeURIComponent('"><script>x</script>'));

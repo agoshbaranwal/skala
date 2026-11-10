@@ -15,13 +15,13 @@
  *   const f = Triviw.Flame.create({ size: 200, state: "lit", tier: 2 });
  *   host.append(f.el);
  *   f.set("risk");           // lit, dozing, risk, frozen, broken
- *   await f.extend();        // +1 day: it gathers, leaps and dances                       4.2 s
- *   await f.milestone(tier); // a milestone: two leaps, a gold wash, a fountain of sparks  6.4-8 s
- *   await f.freeze();        // frost climbs the fire and stops it mid-move                5.0 s
- *   await f.thaw();          // the ember beats, the ice cracks, it bursts out             4.2 s
+ *   await f.extend();        // +1 day: it gathers, surges up and dances (never a jump)     4.2 s
+ *   await f.milestone(tier); // a milestone: two surges, a gold wash, a fountain of sparks 6.4-8 s
+ *   await f.freeze();        // the cold spreads from its heart and stops it mid-move      5.0 s
+ *   await f.thaw();          // the ember beats, a few cracks open, it bursts out          4.2 s
  *   await f.breakDown();     // it falters, tries twice, goes out; smoke; a grey coal      5.4 s
  *   await f.relight();       // a spark on the coal, hiccups, a new flame                  3.8 s
- *   f.tap();                 // it leaps at your finger
+ *   f.tap();                 // it reaches up at your finger
  *   f.destroy();
  *   Triviw.Flame.icon(state, size, tier)          // a still drawing for small places
  *   await Triviw.Flame.paint(ctx, cx, baseY, h, state, tier)  // on a canvas (the share card)
@@ -101,14 +101,15 @@
     curl: (u, g, o) => { o.curl += bump(u) * g.a * g.dir; },
     swirl: (u, g, o) => { o.wave += bump(u) * g.a; o.h += bump(u) * 0.06; },
     shimmy: (u, g, o) => { o.lean += bump(u) * g.a * Math.sin(u * g.d * TAU * 2.8); o.wave += bump(u) * 0.3; },
+    // His note, 10 Nov 2026: "I don't want it to jump. It can do any other kind of movement but no jumps." What was a hop is
+    // a surge: it gathers low, stretches tall from where it stands and settles back. Its foot never leaves the ground.
     hop: (u, g, o) => {
-      const air = bump(seg(0.18, 0.82, u)), crouch = bump(seg(0, 0.36, u)), land = bump(seg(0.64, 1, u));
-      const fly = bump(seg(0.12, 0.52, u)) + bump(seg(0.48, 0.88, u)); // long on the way up and on the way down, itself at the top
-      o.y += g.a * air;
+      const crouch = bump(seg(0, 0.36, u)), land = bump(seg(0.64, 1, u));
+      const fly = bump(seg(0.12, 0.52, u)) + bump(seg(0.48, 0.88, u));
       o.x += g.dir * g.s * bump(u);
-      o.h += -0.16 * crouch - 0.16 * land + 0.16 * fly;
-      o.w += 0.1 * crouch + 0.12 * land - 0.07 * fly;
-      o.wave += 0.5 * land;
+      o.h += -0.16 * crouch - 0.12 * land + (0.16 + 0.22 * Math.min(g.a, 1.25)) * fly;
+      o.w += 0.1 * crouch + 0.1 * land - 0.09 * fly;
+      o.wave += 0.5 * land + 0.35 * fly; // what the leap's flight gave in liveliness, now in the body: it ripples as it stretches
       o.lean += swing(seg(0.15, 0.95, u)) * g.dir * 0.22;
     }
   };
@@ -184,11 +185,13 @@
     o = o || {};
     const M = { X: (u) => cx + u * U, Y: (v) => gy - v * U, U: U }, lw = o.icon ? Math.max(1.2, U * 0.16) : U * 0.095;
     const hot = f.pal, ice = f.ice, frost = f.frost;
-    // Frost climbs from the feet: below the line it's ice, above it the fire.
+    // His note, 10 Nov 2026: it freezes "from the inside out rather than down to up". The cold starts at the fire's heart
+    // and spreads out to its skin: inside the ring it's ice, outside it the fire.
+    const heart = { X: M.X(spine(f.P, 0.32)), Y: M.Y(f.P.y + CAP + 0.32 * LEN * f.P.H) }, reach = U * (CAP + LEN * f.P.H) * 0.92;
     const paint = (k) => {
       if (frost <= 0.001) return hot[k];
       if (frost >= 0.999) return ice[k];
-      const g = x.createLinearGradient(0, M.Y(f.P.y), 0, M.Y(f.P.y + CAP + LEN * f.P.H)), a = clamp(frost - 0.05, 0, 1), b = clamp(frost + 0.05, 0, 1);
+      const g = x.createRadialGradient(heart.X, heart.Y, 0, heart.X, heart.Y, reach), a = clamp(frost - 0.06, 0, 1), b = clamp(frost + 0.06, 0, 1);
       g.addColorStop(0, ice[k]); g.addColorStop(a, ice[k]); g.addColorStop(b, hot[k]); g.addColorStop(1, hot[k]);
       return g;
     };
@@ -196,6 +199,7 @@
       const sh = clamp(1 - f.P.y * 0.3, 0.3, 1);
       x.fillStyle = "rgba(10,4,30," + 0.34 * sh + ")"; x.beginPath(); x.ellipse(cx + f.P.x * U, gy + U * 0.1, U * 1.02 * f.P.W * sh, U * 0.13 * sh, 0, 0, TAU); x.fill();
     }
+    if (frost > 0.98 && !o.icon && f.cold !== undefined) drawCold(x, f, M);
     const body = pathOf(M, outline(f.P, 1, 0, 0));
     const wisps = (f.wisps || []).map((d) => wispPath(M, d, 1));
     x.lineJoin = "round"; x.lineCap = "round"; x.strokeStyle = paint("line"); x.lineWidth = lw * 2;
@@ -217,6 +221,28 @@
     }
     if (frost > 0.02 && !o.icon) drawFrost(x, f, M, body);
   }
+  /* His note, 10 Nov 2026: "Once it freezes there should be some slight animation of cold air ... Minimal, should look good and
+   * polished." Cold air sinks: a few faint strands slide off the foot of the ice and spread along the ground, fading as they go.
+   * All of it is behind the fire and below its middle, never over it (his older rule: no overlay on the frozen fire). */
+  function drawCold(x, f, M) {
+    const P = f.P, U = M.U, t = f.cold, base = W0 * P.W;
+    x.save();
+    // Soft puffs of cold fog roll off the foot of the ice on both sides, spread along the ground and fade: no lines, no edges.
+    for (let i = 0; i < 10; i++) {
+      const u = ((t / 4.8) + i / 10) % 1, side = i % 2 ? 1 : -1, k = Math.pow(bump(u), 0.8), lane = (i >> 1) % 3;
+      if (k < 0.02) continue;
+      const fx = P.x + side * (base * 0.35 + (0.25 + 1.0 * u) * (0.75 + 0.2 * lane)), fy = 0.05 + 0.1 * Math.sin(Math.PI * u) * (0.7 + 0.3 * lane);
+      const r = U * (0.3 + 0.38 * u), cxp = M.X(fx), cyp = M.Y(fy);
+      const g = x.createRadialGradient(cxp, cyp, 0, cxp, cyp, r * 2.2);
+      g.addColorStop(0, "rgba(206,234,255," + 0.15 * k + ")"); g.addColorStop(0.55, "rgba(206,234,255," + 0.06 * k + ")"); g.addColorStop(1, "rgba(206,234,255,0)");
+      x.fillStyle = g; x.beginPath(); x.ellipse(cxp, cyp, r * 2.2, r * 0.75, 0, 0, TAU); x.fill();
+    }
+    const breathe = 0.5 + 0.5 * Math.sin(t * 1.6), cxp = M.X(P.x), cyp = M.Y(0.04), rr = U * base * (1.25 + 0.08 * breathe);
+    const g = x.createRadialGradient(cxp, cyp, 0, cxp, cyp, rr);
+    g.addColorStop(0, "rgba(226,243,255," + (0.12 + 0.05 * breathe) + ")"); g.addColorStop(1, "rgba(226,243,255,0)");
+    x.fillStyle = g; x.beginPath(); x.ellipse(cxp, cyp, rr, rr * 0.3, 0, 0, TAU); x.fill(); // the cold pooling under it
+    x.restore();
+  }
   // What makes it read as frozen solid: light running along the flow, cracks when it thaws. All of it inside the fire's own shape.
   function drawFrost(x, f, M, body) {
     const P = f.P, U = M.U;
@@ -236,12 +262,41 @@
     if (f.sheen > -8) { // light sliding up the ice
       const k = clamp(f.sheen, 0, 1); line(clamp(k - 0.13, 0, 1), clamp(k + 0.13, 0, 1), -0.05, 0.11, 0.5 * bump(k));
     }
-    if (f.crack > 0.01) {
-      x.strokeStyle = "rgba(255,255,255,.95)"; x.lineWidth = Math.max(1.2, U * 0.04); x.lineJoin = "round";
-      const cc = M.X(spine(P, 0.3)), cy = M.Y(P.y + CAP + 0.3 * LEN * P.H), n = Math.round(4 + f.crack * 6), reach = f.crack * U * 1.5;
-      for (let i = 0; i < n; i++) { const a = (i / n) * TAU + 0.5, b = a + 0.45; x.beginPath(); x.moveTo(cc, cy); x.quadraticCurveTo(cc + Math.cos(a) * reach * 0.5, cy + Math.sin(a) * reach * 0.5, cc + Math.cos(b) * reach, cy + Math.sin(b) * reach); x.stroke(); }
+    // His note, 10 Nov 2026: the cracks "should appear uneven ... Only a few cracks here and there rather than coming from the
+    // centre". Each heartbeat opens one or two more, each its own jagged line in its own place, growing out from where it starts.
+    if (f.crack > 0.01 && f.cracks) {
+      x.lineJoin = "round"; x.lineCap = "round";
+      const at = (v, off) => [M.X(spine(P, v) + off * prof(v) * W0 * P.W), M.Y(P.y + CAP + v * LEN * P.H)];
+      f.cracks.forEach((c) => {
+        const grow = clamp((f.crack - c.from) / 0.22, 0, 1);
+        if (grow <= 0) return;
+        const pts = c.pts.map(([v, off]) => at(v, off)), n = (pts.length - 1) * grow;
+        x.beginPath(); x.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i <= Math.ceil(n); i++) { const k = Math.min(1, n - (i - 1)), a = pts[i - 1], b = pts[i]; x.lineTo(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k); }
+        // A crack in ice: a dark line with light catching its edge, so it shows on the pale heart and the deep blue alike.
+        x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = Math.max(2, U * (c.w + 0.03)); x.stroke();
+        x.strokeStyle = "rgba(18,52,104,.9)"; x.lineWidth = Math.max(1.1, U * c.w); x.stroke();
+      });
     }
     x.restore();
+  }
+
+  // Cracks for one thaw: four or five jagged lines in different parts of the ice, of different lengths, a few with a branch.
+  // Points are [height up the fire 0-1, side -1 to 1]; "from" is how far into the thaw each one opens.
+  function makeCracks() {
+    const n = 4 + (Math.random() < 0.5 ? 1 : 0), out = [];
+    const spots = [[0.18, -0.45], [0.3, 0.42], [0.5, -0.2], [0.62, 0.3], [0.4, 0.05], [0.72, -0.15]].sort(() => Math.random() - 0.5).slice(0, n);
+    spots.forEach(([v0, o0], i) => {
+      const pts = [[v0, o0]], steps = 2 + Math.floor(Math.random() * 3);
+      let v = v0, o = o0, dir = rnd(0, TAU);
+      for (let k = 0; k < steps; k++) {
+        dir += rnd(-0.9, 0.9); const len = rnd(0.05, 0.13);
+        v = clamp(v + Math.sin(dir) * len, 0.06, 0.86); o = clamp(o + Math.cos(dir) * len * 2.2, -0.82, 0.82); pts.push([v, o]);
+      }
+      out.push({ pts: pts, w: rnd(0.04, 0.06), from: [0.04, 0.36, 0.38, 0.7, 0.72, 0.9][i] || 0.9 });
+      if (Math.random() < 0.35) { const [bv, bo] = pts[1]; out.push({ branch: true, pts: [[bv, bo], [clamp(bv + rnd(-0.08, 0.08), 0.06, 0.86), clamp(bo + rnd(-0.25, 0.25), -0.82, 0.82)]], w: 0.034, from: Math.min(0.95, out[out.length - 1].from + 0.12) }); }
+    });
+    return out;
   }
 
   // One clock for every live flame on the page.
@@ -364,7 +419,7 @@
     return this.play("milestone", 6.4 + (this.tierNext || 0) * 0.4, "lit");
   };
   Flame.prototype.freeze = function () { return this.play("freeze", 5, "frozen"); };
-  Flame.prototype.thaw = function () { return this.play("thaw", 4.2, "lit"); };
+  Flame.prototype.thaw = function () { this.cracks = makeCracks(); return this.play("thaw", 4.2, "lit"); };
   Flame.prototype.breakDown = function () { return this.play("break", 5.4, "broken"); };
   Flame.prototype.relight = function () { return this.play("relight", 3.8, "lit"); };
   Flame.prototype.tap = function () {
@@ -462,6 +517,7 @@
     p.glow = Math.max(0, p.glow - dt * 0.9);
     p.crack = ov.crack !== undefined ? ov.crack : towards(p.crack, 0, 6, dt);
     p.shiver = towards(p.shiver, ov.shiver || 0, 8, dt);
+    this.cold = (this.cold || 0) + dt;
     this.t += dt * p.tempo;
     this.H.t = a("h", m.h * (inFire ? tr.h : 1));
     this.W.t = a("w", m.w * (inFire ? tr.w : 1));
@@ -495,7 +551,7 @@
     const sh = p.shiver > 0.002 ? Math.sin(performance.now() * 0.05) * p.shiver * 0.012 : 0;
     const k = Math.min(1, E + 0.3), lean = (q) => soft(this.lean.x + q.lean, 0.72) * k, curl = (q, at) => soft(q.curl + Math.sin(at * 1.05 + this.s1) * 0.32 * E, 0.8);
     return {
-      T: t, y: Math.max(0, o.y), x: soft(o.x, 0.42) + sh, tx: soft(b.x, 0.42) + sh, H: H, W: W * Math.sqrt(clamp(this.H.x / Math.max(H, 0.1), 0.7, 1.12)),
+      T: t, y: 0, x: soft(o.x, 0.42) + sh, tx: soft(b.x, 0.42) + sh, H: H, W: W * Math.sqrt(clamp(this.H.x / Math.max(H, 0.1), 0.7, 1.12)),
       lean: lean(o), tl: lean(b), curl: curl(o, t), tc: curl(b, t - TRAIL),
       a1: 0.15 * E * wave * Math.min(H, 1.2), a2: 0.085 * E * wave * Math.min(H, 1.2), s1: this.s1, s2: this.s2,
       rip: 0.022 + 0.03 * E * wave, licks: this.licks, lickK: clamp(E, 0, 1.2) * Math.min(1, H * 1.1)
@@ -506,7 +562,7 @@
     const P = this.P || this.pose(this.t), p = this.p, tempo = Math.max(p.tempo, 0.05);
     const lag = LAYERS.map((l, j) => this.pose(this.t - (0.05 + j * 0.05) * Math.min(1.4, tempo)));
     lag.forEach((q) => { const dx = P.x - q.x; q.x += dx; q.tx += dx; q.y = P.y; });
-    return { P: P, lag: lag, wisps: this.wisps, ash: p.ash, ember: p.ember, frost: p.frost, sheen: p.sheen, crack: p.crack };
+    return { P: P, lag: lag, wisps: this.wisps, ash: p.ash, ember: p.ember, frost: p.frost, sheen: p.sheen, crack: p.crack, cracks: this.cracks, cold: this.cold };
   };
   Flame.prototype.tipPoint = function () { const q = outline(this.P || this.pose(this.t), 1, 0, 0); return q.pts[q.tip].slice(); };
   Flame.prototype.outlinePoints = function () { return outline(this.P || this.pose(this.t), 1, 0, 0); };
@@ -589,7 +645,7 @@
         // Three heartbeats from inside; each one spreads the cracks.
         const beats = [0.28, 0.76, 1.22]; let e = 0.14;
         beats.forEach((b, i) => { const x = t - b; if (x >= 0) e = Math.max(e, (0.42 + i * 0.26) * Math.exp(-x * 5)); });
-        ov.ember = Math.min(1, Math.max(e, 0.16 + 0.14 * beats.filter((b) => t > b).length)); ov.frost = 1; ov.tempo = 0; ov.tempoRate = 40; ov.energy = 0.9; ov.crack = beats.filter((b) => t > b).length / 3 * ease(seg(0, 0.2, t));
+        ov.ember = Math.min(1, Math.max(e, 0.16 + 0.14 * beats.filter((b) => t > b).length)); ov.frost = 1; ov.tempo = 0; ov.tempoRate = 40; ov.energy = 0.9; ov.crack = beats.reduce((c, b) => c + ease(seg(b, b + 0.2, t)), 0) / 3; // each beat opens its cracks, growing
         ov.shiver = t > 0.9 ? 0.6 : 0;
       }
       if (this.once("shatter", 1.5)) { p.glow = 0.3; this.burst("shard", 20); this.burst("spark", 6, { speed: 4.4 }); this.burst("drip", 10); leap(1.1, 1.1); this.add("swirl", { a: 1, d: 1.3 }); }

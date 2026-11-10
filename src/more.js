@@ -121,9 +121,17 @@
     return h("div", { class: "ru-info ru-xinfo" }, h("div", { class: "ru-bar" },
       h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": tx("Exit"), title: tx("Exit"), onclick: () => { if (this.roomQuit) this.roomQuit(); this.goBack(); } }, icon(T._.CROSS, 22, "currentColor", 3)),
       h("div", { class: "ru-titlebox" }, deckId ? h("span", { class: "ru-gameart", "aria-hidden": "true" }, T._.win(deckId, 62)) : null, h("h2", { class: "ru-title", text: title }),
-        lvl ? h("span", { class: "ru-title-level", role: "img", "aria-label": tx("Difficulty: {level}", { level: LEVEL_NAMES[lvl] }), title: LEVEL_NAMES[lvl] }, T._.levelBars(lvl), h("span", { text: LEVEL_NAMES[lvl] })) : null),
-      this.helpButtons(() => this.higherHelp()),
-      right || null));
+        null),
+      this.helpButtons(() => this.higherHelp())));
+  };
+  /* His note, 10 Nov 2026: "the top line is too crowded ... shift some elements from the top line to a second strip just
+   * below the top". The top keeps Exit, the category and the buttons; the strip under it has the difficulty, your best
+   * and the count. */
+  App.prototype.xStrip = function (lvl, best, right) {
+    return h("div", { class: "ru-xstrip" },
+      lvl ? h("span", { class: "lvl", role: "img", "aria-label": tx("Difficulty: {level}", { level: LEVEL_NAMES[lvl] }) }, T._.levelBars(lvl), h("span", { text: LEVEL_NAMES[lvl] })) : null,
+      best ? h("span", { class: "best", text: tx("best {n}", { n: best }) }) : null,
+      right || null);
   };
   App.prototype.higherHelp = function () {
     const wide = this.el.clientWidth >= 900;
@@ -382,7 +390,8 @@
       const A = card(a, b), B = card(b, a);
       // Classic's own header (his rule: similar games look the same); the two cards are the difference.
       const box = this.xScreen("tot", [
-        this.xHead(deck0 ? deck0.name : deck.name, lvl, h("div", { class: "ru-streak" }, rich("{n} in a row", { n: h("b", { text: String(streak) }) })), deck.id),
+        this.xHead(deck0 ? deck0.name : deck.name, lvl, null, deck.id),
+        this.xStrip(lvl, best0, h("div", { class: "ru-streak" }, rich("{n} in a row", { n: h("b", { text: String(streak) }) }))),
         // Film mode only (hidden otherwise): the score big at the top and the address at the bottom of the screen.
         h("div", { class: "ru-filmscore", "aria-hidden": "true" }, rich("{n} in a row", { n: h("b", { text: String(streak) }) })),
         o.room && this.roomStrip ? this.roomStrip() : null,
@@ -425,7 +434,7 @@
       if (this.gameDone) this.gameDone("tot");
       const words = beatLine(streak, given) || (newBest && best0 ? tx("New best, up from {n}", { n: best0 }) : Math.max(best0, streak) ? tx("Your best is {n}", { n: Math.max(best0, streak) }) : "");
       const where = deck0 ? deck0.name : tx("Mix");
-      const text = this.o.title + " · " + tx("Higher") + " · " + where + "\n" + tx("{n} in a row", { n: streak });
+      const text = this.o.title + " · " + tx("Classic") + " · " + where + "\n" + tx("{n} in a row", { n: streak });
       const link = this.linkWith({ tot: seed, s: streak, cat: scope, lvl: lvl });
       this.el.dataset.state = "tot-end";
       // The pair that ended it, with both numbers: the answer stays in sight on the panel.
@@ -562,8 +571,12 @@
       return h("span", { class: "dg roll" }, h("span", { class: "was", text: old === " " ? "" : old }), h("span", { class: "now", text: d }));
     }));
   }
-  // The last seven days, today at the right: played, frozen, or not. Days played one after
-  // another join into one bar, so a full week reads as one.
+  /* The last seven days, today at the right (his note, 10 Nov 2026: the row "does not look good or polished"; the pattern
+   * apps like Duolingo use): the day's letter above a round mark, a tick for a day played, a snowflake for a day a freeze
+   * kept, an empty ring for a day missed, and days kept one after another sitting in one soft band. */
+  const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 7.8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const FLAKE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M4.6 7.75l14.8 8.5M4.6 16.25l14.8-8.5M9.6 4.8 12 7.2l2.4-2.4M9.6 19.2 12 16.8l2.4 2.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const weekMark = (kind) => { const i = h("i", { "aria-hidden": "true" }); if (kind !== "none") i.innerHTML = kind === "frozen" ? FLAKE : TICK; return i; };
   App.prototype.weekRow = function (fresh) {
     const s = this.streak(), today = dayNo(localDay()), played = new Set(s.played || []), frozen = new Set(s.frozen || []);
     const kindOf = (back) => { const day = dayOf(today - back); return played.has(day) && !(fresh && back === 0) ? "played" : frozen.has(day) ? "frozen" : "none"; };
@@ -572,7 +585,7 @@
       const prev = back < 6 ? (fresh && back + 1 === 0 ? "played" : kindOf(back + 1)) : "none", next = back > 0 ? (fresh && back - 1 === 0 ? "played" : kindOf(back - 1)) : "none";
       return h("span", { class: "d", "data-kind": kind, "data-today": String(back === 0), "data-fresh": String(!!fresh && back === 0),
         "data-joinl": String(kind !== "none" && prev !== "none"), "data-joinr": String(kind !== "none" && next !== "none") },
-        h("i", { "aria-hidden": "true" }), h("small", { text: I.weekday(new Date(Date.UTC(1970, 0, 1 + today - back)).getUTCDay()) }));
+        h("small", { text: I.weekday(new Date(Date.UTC(1970, 0, 1 + today - back)).getUTCDay()) }), weekMark(kind));
     }));
   };
 
@@ -901,7 +914,7 @@
       // Not the trivia: two party games for a group, so the page says so before anything else.
       h("button", { class: "ru-fcard c-together", type: "button", "data-act": "together", onclick: () => this.together() },
         h("span", { class: "art", "aria-hidden": "true" }, icon(PATH.friends, 84, "currentColor", 1.9)),
-        h("span", { class: "tx" }, h("b", { text: tx("Play together") }), h("small", { text: [tx("Classic"), tx("Rush"), tx("Higher")].join(", ") })),
+        h("span", { class: "tx" }, h("b", { text: tx("Play together") }), h("small", { text: [tx("Trivia"), tx("Rush"), tx("Classic")].join(", ") })),
         h("span", { class: "go", "aria-hidden": "true" }, tx("Start"), icon(PATH.next, 16, "currentColor", 2.8))),
       this.myRooms ? this.myRooms() : null,
       this.friendsList ? this.friendsList() : null,
@@ -1509,9 +1522,9 @@
 
   // ---- links that open on something ---------------------------------------------------------
 
-  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl", "go", "from", "room", "m", "hl", "r"];
+  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl", "go", "from", "room", "m", "hl", "r", "pack"];
   App.prototype.linkKind = function (q) {
-    return q.get("p") === "today" ? "daily" : q.get("room") ? "room" : q.get("debate") ? "debate" : q.get("k") ? "knowme" : q.get("rush") ? "rush" : q.get("tot") ? "tot" : q.get("c") ? "challenge" : null;
+    return q.get("p") === "today" ? "daily" : q.get("room") ? "room" : q.get("debate") ? "debate" : q.get("k") ? "knowme" : q.get("rush") ? "rush" : q.get("tot") ? "tot" : q.get("c") ? "challenge" : q.get("pack") ? "pack" : null;
   };
   App.prototype.openLink = function () {
     if (!root.location || !root.URLSearchParams) return;
@@ -1526,6 +1539,14 @@
     if (go === "streak") { this.streakPage("home"); return; }
     if (go === "learned") { this.notebook(); return; }
     if (go === "friends" && this.friends) { this.friends(); return; }
+    // A fan pack's link (?pack=cricket): the home, on that pack's tab, scrolled to it.
+    const pack = q.get("pack");
+    if (pack && this.packs && this.packs().some((x) => x.id === pack)) {
+      this.st.set("subject", "pack:" + pack);
+      this.home();
+      requestAnimationFrame(() => { const t = this.el.querySelector(".ru-subjects"); if (t) t.scrollIntoView({ block: "start" }); });
+      return;
+    }
     if (q.get("p") === "today") {
       const day = E.utcDay(), deck = this.dailyDeck(day);
       if (!this.st.get("daily:" + day, null)) this.start(deck, true);

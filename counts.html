@@ -45,7 +45,7 @@
   const fromHash = new URLSearchParams(location.hash.slice(1)).get("key");
   if (fromHash) { keyIn.value = fromHash; history.replaceState(null, "", location.pathname); }
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
-  const NAMES = { daily: "Today's trivia", classic: "Classic", tour: "World Tour", challenge: "A friend's challenge", practice: "Practice", rush: "Rush", tot: "This or that",
+  const NAMES = { daily: "Today's trivia", classic: "Trivia", tour: "World Tour", challenge: "A friend's challenge", pack: "A fan pack's link", practice: "Practice", rush: "Rush", tot: "Classic",
     knowme: "Know me", "knowme-score": "Know me score", "settle-make": "Settle it, started", "settle-rank": "Settle it, ranked from a link", "settle-table": "Settle it, passed the phone",
     debate: "Settle it", "settle-debate": "Settle it, the debate", "settle-result": "Settle it, the news", "settle-final": "Settle it, the final order",
     nudge: "Nudge a friend", room: "Invite to play together", streak: "Streak", pass: "Pass the phone" };
@@ -95,7 +95,9 @@
     };
     const decks = rows("Categories, games finished", c.byDeck, ["Category", "Games", "Average score", "Average tiles"], (d) => [names[d.deck] || d.deck, d.games, d.avgScore, d.avgTiles]);
     const firsts = rows("A new player's first game", c.firstGames, ["Category", "Players", "Average score"], (d) => [names[d.deck] || d.deck, d.players, d.avgScore]);
-    out.replaceChildren(tiles, fresh, table("Games started, by kind", c.plays), table("Shares, by what was sent", c.shares), table("Visits a share brought, by what was sent", c.sharesBrought),
+    // A link you post yourself with its own code (triviw.vercel.app/?r=linkedin): what it brought.
+    const sources = rows("Visits by link code (your own links, like ?r=linkedin)", c.bySource, ["Code", "Visits", "New players"], (d) => [d.code, d.visits, d.newPlayers]);
+    out.replaceChildren(tiles, fresh, sources, table("Games started, by kind", c.plays), table("Shares, by what was sent", c.shares), table("Visits a share brought, by what was sent", c.sharesBrought),
       table("Visits from shared links, by kind", c.fromLinks), decks, firsts, days);
   }
   document.getElementById("f").addEventListener("submit", (e) => { e.preventDefault(); show(); });

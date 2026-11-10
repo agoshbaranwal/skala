@@ -132,7 +132,8 @@ def fresh(c, url=BASE, dev=None, keep=None, extra=None):
     """A phone of its own: nothing remembered but what's given here."""
     c.goto("about:blank", settle=0.05)
     c.goto(BASE + "config.js", settle=0.05)
-    c.eval("localStorage.clear(); localStorage.setItem('rankup:rankup:hintsSeen', 'true'); return 1")
+    # A test's device has seen the hints and been asked about the download (round10 and nudge test the ask, with dlAsked: None).
+    c.eval("localStorage.clear(); localStorage.setItem('rankup:rankup:hintsSeen', 'true'); localStorage.setItem('rankup:rankup:dlAsked', '\"later\"'); return 1")
     if dev: c.eval("localStorage.setItem('rankup:rankup:dev', %s); return 1" % json.dumps(json.dumps(dev)))
     for k, v in (extra or {}).items():
         c.eval("localStorage.setItem(%s, %s); return 1" % (json.dumps("rankup:rankup:" + k), json.dumps(json.dumps(v))))
@@ -150,10 +151,10 @@ def tap(c, selector, wait=0.15, what=None):
     c.eval("const e = document.querySelector(%s); if (e) e.scrollIntoView({block: 'center'}); return 1" % json.dumps(selector)); time.sleep(0.1)
     at = c.eval("""const e = document.querySelector(%s); if (!e) return null; const r = e.getBoundingClientRect();
       const x = r.left + r.width / 2, y = r.top + r.height / 2, hit = document.elementFromPoint(x, y);
-      return [x, y, !!hit && !!hit.closest(%s)]""" % (json.dumps(selector), json.dumps(selector)))
+      return [x, y, !!hit && !!hit.closest(%s), hit ? (hit.className && hit.className.baseVal !== undefined ? hit.className.baseVal : hit.className) + '|' + (hit.closest('[class]') || hit).className : null]""" % (json.dumps(selector), json.dumps(selector)))
     if not at:
         check(False, (what or selector) + ": not on the page"); return False
-    check(at[2], (what or selector) + " is what's at its place on screen")
+    check(at[2], (what or selector) + " is what's at its place on screen" + ("" if at[2] else " (covered by %s)" % at[3]))
     mouse(c, "mouseMoved", at[0], at[1], 0); mouse(c, "mousePressed", at[0], at[1]); mouse(c, "mouseReleased", at[0], at[1], 0)
     time.sleep(wait)
     return True
@@ -265,7 +266,7 @@ def ways():
     with phone() as c:
         fresh(c)
         opts = c.eval("return [...document.querySelectorAll('.ru-way')].map(b => b.textContent.trim())")
-        check(opts == ["Classic", "Rush", "Higher"], "three ways to play, side by side %s" % opts)
+        check(opts == ["Trivia", "Rush", "Classic"], "three ways to play, side by side, by his names of 10 Nov 2026 %s" % opts)
         check(c.eval("return document.querySelector('.ru-way[aria-checked=true]').dataset.way") == "classic", "Classic is chosen at first")
         check("Three mistakes" in text_of(c, ".ru-herobig"), "the big line is Classic's rule")
         check(text_of(c, ".ru-mix .ru-cat-name") == "World Tour", "every category at once, in Classic, is the World Tour")
@@ -762,7 +763,8 @@ def counts():
     names = sql("select count(*) from events where concat(kind, dev, mode, what) ~* '(asha|ravi|meena|kabir|kiran|example\\.com|@)'")
     check(names == "0", "no names or email addresses in the counts")
     check(sql("select count(*) from events where kind = 'open' and n is not null and n <> 1") == "0", "a visit stores no number, except 1 on a device's first visit")
-    check(sql("select count(*) from events where kind in ('play', 'share') and n is not null") == "0", "a game started or a share stores no number")
+    # (Settle it's games carry how many items the debate has; that number is meant.)
+    check(sql("select count(*) from events where (kind = 'share' or (kind = 'play' and mode not like 'settle%')) and n is not null") == "0", "a game started or a share stores no number")
     check(sql("select count(*) from events where kind = 'open' and n = 1 and dev = 'counts01'") == "1", "a device's first visit is marked once")
     with Chrome(1280, 900) as c:
         c.goto(BASE + "counts.html", settle=0.5)
@@ -1090,24 +1092,20 @@ def streak2():
         check("7 days makes it a habit" in moment_words(c), "the first day says what to aim for")
 
 def nudge():
-    """Once, from day 2 of a streak, the home offers to put the game on the home screen; on an iPhone it
-    says Safari's steps; Not now ends it for good; never on day 1."""
-    import datetime as dt
-    today = dt.date.today(); d = lambda k: (today - dt.timedelta(days=k)).isoformat()
+    """Since his Round 10 note, the download is asked once in the game's own sheet (round10 holds when). On an iPhone, Download
+    shows Safari's two steps and Got it closes it for good; the old card on the home is gone."""
     iphone = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
     with phone() as c:
         c.send("Emulation.setUserAgentOverride", userAgent=iphone)
-        fresh(c, extra={"streak": {"n": 1, "last": d(1), "best": 1, "freezes": 0, "played": [d(1)], "frozen": []}})
-        check(not c.eval("return !!document.querySelector('.ru-nudge')"), "on day 1 of a streak, no home screen card")
-        fresh(c, extra={"streak": {"n": 3, "last": d(1), "best": 3, "freezes": 0, "played": [d(k) for k in range(1, 4)], "frozen": []}})
-        check(c.eval("return !!document.querySelector('.ru-nudge')"), "from day 2, the home offers the home screen")
+        fresh(c, extra={"stats": {"games": 2, "tiles": 16, "right": 10, "since": "2026-11-09"}, "dlAsked": None}); time.sleep(1.5)
+        check(c.eval("return !!document.querySelector('.ru-dlask')") and not c.eval("return !!document.querySelector('.ru-nudge')"), "the ask comes as a sheet, and the old home card is gone")
         shot(c, "final-nudge")
-        tap(c, "[data-act=nudge-add]", what="Add")
-        check("Add to Home Screen" in text_of(c, ".ru-nudge"), "on an iPhone, Add says Safari's two steps")
-        tap(c, "[data-act=nudge-no]", what="Not now")
-        check(not c.eval("return !!document.querySelector('.ru-nudge')"), "Not now takes it away")
-        c.goto(BASE, settle=0.6); wait_state(c, "home")
-        check(not c.eval("return !!document.querySelector('.ru-nudge')"), "and it doesn't come back")
+        tap(c, "[data-act=dl-yes]", wait=0.4, what="Download")
+        check("Add to Home Screen" in text_of(c, ".ru-dlask"), "on an iPhone, Download says Safari's two steps")
+        tap(c, "[data-act=dl-ok]", wait=0.4, what="Got it")
+        check(not c.eval("return !!document.querySelector('.ru-dlask')") and store(c, "dlAsked") == "steps", "Got it closes it")
+        c.goto(BASE, settle=1.4); wait_state(c, "home")
+        check(not c.eval("return !!document.querySelector('.ru-dlask')"), "and it doesn't come back")
 
 def gone():
     """Stars are gone; the first game has no tutorial; the reminder switch is offered; the Rush
@@ -1222,8 +1220,9 @@ def fire():
         check(fz[3] < fz[0] * 1.4 and fz[2] < fz[0] * 1.5, "no box round the frozen fire: it covers what the fire covers (%d lit, %d frozen)" % (fz[0], fz[3]))
         check(fz[4] == 0, "and nothing crosses in front of it (%d clouds)" % fz[4])
         check(fz[5] is True and fz[6] == "frozen", "frozen means frozen: it holds its exact shape, caught mid-move")
-        t = c.eval(STEP + "const f = mk('lit', 1); run(f, 1.5); f.moves = []; f.gesture = () => {}; f.tap(); let y = 0, sp = 0; for (let k = 0; k < 24; k++) { f.step(1 / 30); y = Math.max(y, f.P.y); sp = Math.max(sp, f.parts.filter((q) => q.k === 'spark').length); } f.destroy(); return [y, sp]")
-        check(t[0] > 0.3 and t[1] > 0, "a tap: it leaps at your finger and throws sparks %s" % t)
+        # Since 10 Nov 2026 (his note: "I don't want it to jump"): a tap makes it reach up from where it stands, never leave the ground.
+        t = c.eval(STEP + "const f = mk('lit', 1); run(f, 1.5); f.moves = []; f.gesture = () => {}; const h0 = f.P.H; f.tap(); let y = 0, h = 0, sp = 0; for (let k = 0; k < 24; k++) { f.step(1 / 30); y = Math.max(y, f.P.y); h = Math.max(h, f.P.H); sp = Math.max(sp, f.parts.filter((q) => q.k === 'spark').length); } f.destroy(); return [y, +(h / h0).toFixed(2), sp]")
+        check(t[0] == 0 and t[1] > 1.1 and t[2] > 0, "a tap: it reaches up at your finger and throws sparks, its foot on the ground %s" % t)
         peak = c.eval(STEP + "const f = mk('lit', 1); run(f, 0.5); f.milestone(4); let top = 0; for (let i = 0; i < 8 * 30; i++) { f.step(1 / 30); top = Math.max(top, f.tipPoint()[1]); } f.destroy(); return top")
         check(peak < 4.7, "even the biggest milestone's leap stays inside its picture (%.2f of 4.78)" % peak)
         for fn, start, end, secs in (("extend()", "dozing", "lit", 4.3), ("milestone(3)", "lit", "lit", 7.8), ("freeze()", "lit", "frozen", 5.1), ("thaw()", "frozen", "lit", 4.3), ("breakDown()", "lit", "broken", 5.5), ("relight()", "broken", "lit", 3.9)):
@@ -1240,31 +1239,31 @@ def fire():
         check(pa[0] is True and pa[1] > 8000, "the share card gets the same fire %s" % pa)
 
 def subjects():
-    """His pick C, 10 Nov 2026: "Subject tabs, but make sure that choosing other categories is easy as well". Tabs under
-    Play, For you first; a tab shows its subject's categories; the full list below keeps every category by subject."""
+    """His pick C, 10 Nov 2026: "Subject tabs, but make sure that choosing other categories is easy as well", and since his
+    Round 10 note no For you: Sport first, the four fan packs beside it, then each subject; a tab shows its categories with
+    every category at once first and the easiest next; the full list below keeps every category by subject."""
     with phone() as c:
         fresh(c)
         tabs = c.eval("return [...document.querySelectorAll('.ru-subjtab')].map(b => [b.dataset.subject, b.getAttribute('aria-selected')])")
-        check(tabs and tabs[0] == ["foryou", "true"] and [t for t, _ in tabs[1:]] == ["Sport", "Film and TV", "Music", "Games", "Celebrities", "World", "History", "Nature and science", "Food and drink", "Everyday things"], "subject tabs under Play, For you chosen first %s" % [t for t, _ in tabs])
+        keys = [t for t, _ in tabs]
+        check(tabs and tabs[0] == ["Sport", "true"] and keys[1:5] == ["pack:cricket", "pack:football", "pack:bollywood", "pack:kpop"] and keys[5:] == ["Film and TV", "Music", "Games", "Celebrities", "World", "History", "Nature and science", "Food and drink", "Everyday things"], "subject tabs under Play: Sport chosen first, the packs, then each subject %s" % keys)
         pos = c.eval("const p = document.querySelector('.ru-heroplay').getBoundingClientRect(), t = document.querySelector('.ru-subjtabs').getBoundingClientRect(), r = document.querySelector('.ru-subjrow .ru-cat').getBoundingClientRect(); return [p.bottom, t.top, r.top, r.bottom, innerHeight]")
         check(pos[0] <= pos[1] < pos[2] and pos[3] <= pos[4], "the tabs sit under Play and their first row of categories is on the first screen %s" % pos)
-        first = c.eval("return [...document.querySelectorAll('.ru-subjrow .ru-cat')].map(b => b.dataset.deck || b.dataset.act)")
-        check(first[0] == "mix" and "boxoffice" in first and "melting" not in first and "water" not in first, "For you starts with every category at once and familiar ones, none of the hard five %s" % first)
-        tap(c, ".ru-subjtab[data-subject=Sport]", what="Sport")
-        sport = c.eval("return [...document.querySelectorAll('.ru-subjrow .ru-cat')].map(b => b.dataset.deck)")
-        want = [d for d in ("transfers", "cricketruns", "olympics", "nbapoints", "tennisprize", "f1points", "stadiums") if c.eval("return !!document.querySelector('.ru-region .ru-cat[data-deck=%s]')" % d)]
-        check(sport == want and len(sport) >= 4, "Sport shows the sport categories, football first %s" % sport)
-        check(c.eval("return document.querySelector('.ru-subjtab[data-subject=Sport]').getAttribute('aria-selected')") == "true", "and is the tab that looks chosen")
-        tap(c, ".ru-subjrow .ru-cat", what="the first sport"); check(wait_state(c, "ready", 5), "a category in the row starts a game")
+        sport = c.eval("return [...document.querySelectorAll('.ru-subjrow .ru-cat')].map(b => b.dataset.deck || b.dataset.act)")
+        group = c.eval("return [...document.querySelectorAll('.ru-region[data-group=Sport] .ru-cat[data-deck]')].map(b => b.dataset.deck)")
+        check(sport[0] == "mix" and sport[1:] == group and sport[1] == "transfers" and len(group) >= 10, "Sport: every category at once, then its categories, easiest first %s" % sport[:5])
+        tap(c, ".ru-subjtab[data-subject='Film and TV']", what="Film and TV")
+        check(c.eval("return [...document.querySelectorAll('.ru-subjtab')].find(b => b.dataset.subject === 'Film and TV').getAttribute('aria-selected')") == "true", "a tap chooses a tab")
+        tap(c, ".ru-subjrow .ru-cat[data-deck]", what="the first film category"); check(wait_state(c, "ready", 5), "a category in the row starts a game")
         c.goto(BASE, settle=0.6); wait_state(c, "home")
-        check(c.eval("return document.querySelector('.ru-subjrow').dataset.subject") == "Sport", "the tab chosen is still chosen next time")
+        check(c.eval("return document.querySelector('.ru-subjrow').dataset.subject") == "Film and TV", "the tab chosen is still chosen next time")
         every = c.eval("const g = {}; document.querySelectorAll('.ru-region .ru-cat[data-deck]').forEach(b => { g[b.dataset.deck] = b.dataset.group; }); return g")
-        check(len(every) == c.eval("return Triviw && 1") * len(every) and len(every) >= 38, "the full list below still has every category (%d)" % len(every))
+        check(len(every) >= 61, "the full list below still has every category (%d)" % len(every))
         tabs_all = set()
-        for t in [t for t, _ in tabs[1:]]:
+        for t in keys:
             tap(c, ".ru-subjtab[data-subject='%s']" % t, wait=0.05)
-            tabs_all |= set(c.eval("return [...document.querySelectorAll('.ru-subjrow .ru-cat')].map(b => b.dataset.deck)"))
-        check(tabs_all == set(every), "every category is in exactly one subject tab (%d of %d)" % (len(tabs_all), len(every)))
+            tabs_all |= set(c.eval("return [...document.querySelectorAll('.ru-subjrow .ru-cat[data-deck]')].map(b => b.dataset.deck)"))
+        check(tabs_all == set(every), "every category is in a tab (%d of %d)" % (len(tabs_all), len(every)))
         check(c.eval("return getComputedStyle(document.querySelector('.ru-subjtabs')).overflowX") == "auto", "the tabs swipe sideways on a phone")
 
 def rush_run():
@@ -1432,7 +1431,7 @@ def gear():
         tap(c, "[data-act=gear]"); time.sleep(0.25)
         check(c.eval("return document.querySelectorAll('.ru-sheet .ru-seg').length") == 2, "Higher can change difficulty")
         tap(c, ".ru-sheet .ru-seg [data-v=hard]", what="Hard in Higher"); wait_state(c, "tot"); time.sleep(0.4)
-        check(store(c, "level") == "hard" and c.eval("return document.querySelector('.ru-title-level').getAttribute('aria-label')") == "Difficulty: Hard", "and restarts at it")
+        check(store(c, "level") == "hard" and c.eval("return document.querySelector('.ru-x-tot .ru-xstrip .lvl').getAttribute('aria-label')") == "Difficulty: Hard", "and restarts at it (shown in the strip under Classic's top line)")
         # Today's trivia and a friend's Higher: difficulty isn't yours to change.
         fresh(c); c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_state(c, "ready")
         tap(c, "[data-act=gear]"); time.sleep(0.25)
@@ -1975,7 +1974,141 @@ def round9():
         check(all(w in page for w in ("New players", "Visits a share brought", "Categories, games finished", "A new player's first game")), "the counts page shows new players, what shares brought, and each category")
         shot(c, "r9-counts")
 
-PARTS = {"round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
+def round10():
+    """Round 10 (10 Nov 2026, his list before the LinkedIn launch): a fire that never jumps, freezes from the inside out with
+    cold air under it and thaws with a few uneven cracks; a loading screen with the name; a download ask on a first visit and
+    in Settings; a mode bar that fades without sliding; a polished week; Round 5's first mode colours; the modes named Trivia,
+    Rush and Classic; one icon per category on a smaller card; no For you, the easiest first, the fan packs beside Sport;
+    Classic's top line with a strip under it."""
+    # 7 and 6: the names and the colours.
+    with phone() as c:
+        fresh(c)
+        names = c.eval("return [...document.querySelectorAll('.ru-way')].map(b => [b.dataset.way, b.innerText.trim()])")
+        check(names == [["classic", "Trivia"], ["rush", "Rush"], ["tot", "Classic"]], "the three ways are Trivia, Rush and Classic %s" % names)
+        page = lambda: c.eval("return getComputedStyle(document.querySelector('.ru')).getPropertyValue('--ru-page').trim().toUpperCase()")
+        cols = {}
+        for w in ("classic", "rush", "tot"):
+            c.eval("document.querySelector('.ru-way[data-way=%s]').click(); return 1" % w); time.sleep(0.5); cols[w] = page()
+        check(cols == {"classic": "#4B2FD0", "rush": "#C81E4B", "tot": "#0B7A8A"}, "the colours each mode first had (Round 5, before its review) %s" % cols)
+        check("Higher" not in text_of(c), "no screen says Higher")
+    # 10 and Stage 2: no For you; Sport first, the four packs beside it; every row starts with every category at once, the easiest next.
+    with phone() as c:
+        fresh(c)
+        tabs = c.eval("return [...document.querySelectorAll('.ru-subjtab')].map(t => t.dataset.subject)")
+        check(tabs[:5] == ["Sport", "pack:cricket", "pack:football", "pack:bollywood", "pack:kpop"] and "foryou" not in tabs and "For you" not in text_of(c, ".ru-subjects"), "no For you; Sport first, then Cricket, Football, Bollywood and K-pop %s" % tabs[:6])
+        row = c.eval("return [...document.querySelectorAll('.ru-subjrow .ru-cat')].map(b => b.dataset.deck || b.dataset.act)")
+        check(row[:3] == ["mix", "transfers", "worldcupgoals"], "Sport's row: every category at once, then the easiest (%s)" % row[:4])
+        c.eval("document.querySelector('.ru-subjtab[data-subject=\"pack:cricket\"]').click(); return 1"); time.sleep(0.3)
+        crick = c.eval("return [...document.querySelectorAll('.ru-subjrow .ru-cat[data-deck]')].map(b => b.dataset.deck)")
+        check(sorted(crick) == ["cricketgrounds", "cricketruns", "iplauction", "iplruns"], "the Cricket pack %s" % crick)
+        film = c.eval("return [...document.querySelectorAll('.ru-region[data-group=\"Film and TV\"] .ru-cat')].map(b => b.dataset.deck)")
+        check(film[0] == "boxoffice", "in the full list too, the easiest comes first (%s)" % film[:3])
+        fresh(c, url=BASE + "?pack=kpop"); time.sleep(0.6)
+        check(c.eval("return document.querySelector('.ru-subjrow').dataset.subject") == "pack:kpop" and "pack" not in c.eval("return location.search"), "a ?pack= link opens on that pack, and the address is tidied")
+        # 8: one icon per category, on a plain window, the cards smaller than before.
+        icons = c.eval("const I = window.TriviwIcons || {}; return [Object.keys(I).length, [...document.querySelectorAll('.ru-cat[data-deck]')].filter(b => !b.querySelector('.ru-win svg g.m')).map(b => b.dataset.deck)]")
+        check(icons[0] >= 63 and not icons[1], "every category card shows its icon (%d icons; without: %s)" % (icons[0], icons[1][:5]))
+        card = c.eval("const b = document.querySelector('.ru-subjrow .ru-cat[data-deck]'), w = b.querySelector('.ru-win'), r = b.getBoundingClientRect(); return [Math.round(r.height), getComputedStyle(w, '::before').content, Math.round(w.querySelector('svg g').getBoundingClientRect().width / w.getBoundingClientRect().width * 100)]")
+        check(card[0] <= 121 and card[1] in ("none", "normal") and card[2] <= 70, "a smaller card (%dpx tall), no pattern behind, the icon %d%% of its window" % (card[0], card[2]))
+    # 2: the loading screen has the name and the drifting tiles, still for less motion.
+    with phone() as c:
+        c.send("Network.enable"); c.send("Network.setBlockedURLs", urls=["*rankup.js*"])
+        c.goto(BASE, settle=1.2)
+        boot = c.eval("const b = document.querySelector('.ru-boot'); return b ? [b.innerText.trim(), b.querySelectorAll('i').length, getComputedStyle(b.querySelector('i')).animationName] : null")
+        check(boot and boot[0] == "Triviw" and boot[1] >= 6 and boot[2] == "ru-bootdrift", "while it loads: the mark, the name and tiles drifting up %s" % boot)
+        c.send("Network.setBlockedURLs", urls=[])
+    # The loading screen's own animations never share a name with the game's (a clash once sent the end panel spinning away).
+    page_kf = set(re.findall(r"@keyframes ([\w-]+)", open(os.path.join(REPO, "index.html")).read()))
+    game_kf = set(re.findall(r"@keyframes ([\w-]+)", open(os.path.join(REPO, "dist", "rankup.css")).read()))
+    check(not (page_kf & game_kf), "the loading screen's animations have their own names %s" % sorted(page_kf & game_kf))
+    # 3: the download ask: never before a first game, once after it, Not now points to Settings, Settings has it first.
+    with phone() as c:
+        fresh(c, extra={"stats": {"games": 0, "tiles": 0, "right": 0, "since": "2026-11-10"}, "seen": None, "dlAsked": None})
+        time.sleep(1.4)
+        check(not c.eval("return !!document.querySelector('.ru-dlask')"), "no download ask before a first game")
+        fresh(c, extra={"stats": {"games": 1, "tiles": 8, "right": 5, "since": "2026-11-10"}, "dlAsked": None})
+        time.sleep(1.5)
+        check(c.eval("return !!document.querySelector('.ru-dlask')") and text_of(c, "#ru-dl-title") == "Get the Triviw app", "after a first game, the home asks once: Get the Triviw app")
+        shot(c, "r10-download")
+        tap(c, "[data-act=dl-no]", wait=0.5, what="Not now")
+        check(not c.eval("return !!document.querySelector('.ru-dlask')") and text_of(c, ".ru-toast") == "You can download it any time in Settings" and store(c, "dlAsked") == "later", "Not now: it says it's in Settings, and remembers")
+        c.goto(BASE, settle=1.6)
+        check(not c.eval("return !!document.querySelector('.ru-dlask')"), "and never asks again")
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); time.sleep(0.3)
+        c.eval("document.querySelector('[data-act=settings]').click(); return 1"); time.sleep(0.4)
+        first = c.eval("const l = document.querySelector('.ru-label'); return [l ? l.innerText.trim() : null, !!document.querySelector('.ru-dlcard')]")
+        check(first == ["App", True] and "Download the app" in text_of(c, ".ru-dlcard"), "Settings starts with Download the app %s" % first)
+        check(not c.eval("return !!document.querySelector('.ru-nudge')"), "the old home-screen card is gone")
+    with Chrome(390, 844, mobile=True) as c:
+        c.send("Emulation.setUserAgentOverride", userAgent="Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [LinkedInApp]/9.30")
+        fresh(c, extra={"stats": {"games": 1, "tiles": 8, "right": 5, "since": "2026-11-10"}, "dlAsked": None}); time.sleep(1.5)
+        check(not c.eval("return !!document.querySelector('.ru-dlask')"), "inside LinkedIn's own browser, which can't install, it doesn't ask")
+    # 4: the mode bar fades where it is, never sliding up as it goes.
+    with phone() as c:
+        fresh(c)
+        c.eval("window.scrollTo(0, 900); return 1"); time.sleep(0.5)
+        shown = c.eval("const m = document.querySelector('.ru-waymini'); return [document.querySelector('.ru-waybar').dataset.show, Math.round(m.getBoundingClientRect().top)]")
+        tops = c.eval("""return new Promise((done) => { const m = document.querySelector('.ru-waymini'), out = []; window.scrollTo(0, 0); const t0 = performance.now();
+          const tick = () => { const cs = getComputedStyle(m); out.push([Math.round(m.getBoundingClientRect().top), +(+cs.opacity).toFixed(2), cs.visibility]); if (performance.now() - t0 < 400) requestAnimationFrame(tick); else done(out); }; requestAnimationFrame(tick); })""")
+        seen = [t for t, o, v in tops if v == "visible" and o > 0.02]
+        check(shown[0] == "true" and seen and max(seen) - min(seen) <= 1 and tops[-1][1] < 0.05, "scrolling back up, the bar fades in place: it never moves up while it shows %s" % tops[:6])
+    # 5: the week: the day's letter above its mark; a tick, a snowflake, an empty ring; days in a row share a band.
+    with phone() as c:
+        import datetime as _dt
+        t = _dt.date.today(); d = lambda k: (t - _dt.timedelta(days=k)).isoformat()
+        fresh(c, url=BASE + "?go=streak", extra={"streak": {"n": 4, "last": d(0), "best": 9, "freezes": 1, "played": [d(0), d(1), d(3), d(4)], "frozen": [d(2)]}})
+        time.sleep(1.2)
+        wk = c.eval("""const ds = [...document.querySelector('.ru-week').querySelectorAll('.d')]; return ds.map(e => [e.dataset.kind, e.firstElementChild.tagName, !!e.querySelector('i svg'), e.dataset.joinl === 'true' || e.dataset.joinr === 'true'])""")
+        kinds = [k for k, *_ in wk]
+        check(kinds == ["none", "none", "played", "played", "frozen", "played", "played"], "the last seven days, today at the right %s" % kinds)
+        check(all(tag == "SMALL" for _, tag, _, _ in wk) and all(svg == (k != "none") for k, _, svg, _ in wk), "each day's letter sits above its mark; a mark for every day kept, an empty ring for a day missed")
+        check([j for *_, j in wk][2:] == [True] * 5 and not wk[0][3], "the five days kept in a row share one band")
+        shot(c, "r10-week")
+    # 11: Classic's top line keeps Exit, the category and its buttons; the strip under it has the difficulty, the best and the count.
+    with phone() as c:
+        fresh(c, extra={"tot:best:normal:calories": 7})
+        play_way(c, "tot", "calories"); wait_state(c, "tot"); time.sleep(0.4)
+        top = c.eval("const i = document.querySelector('.ru-x-tot .ru-xinfo'); return [!!i.querySelector('.ru-streak'), !!i.querySelector('.ru-title-level')]")
+        strip = text_of(c, ".ru-x-tot .ru-xstrip").replace("\n", " ")
+        check(top == [False, False] and "Medium" in strip and "best 7" in strip and "0 in a row" in strip, "the top line is lighter; the strip under it: %s" % strip)
+        h = c.eval("return Math.round(document.querySelector('.ru-x-pick').getBoundingClientRect().height)")
+        check(h <= 240, "the two cards are smaller (%dpx tall on a 390 x 844 phone)" % h)
+        shot(c, "r10-classic")
+    # 1: the fire never jumps, freezes from the heart out, has cold air under it once frozen, and thaws with a few uneven cracks.
+    with Chrome(390, 844, mobile=True, gpu=True) as c:
+        c.resize(390, 844, mobile=True, dpr=1)
+        fresh(c)
+        mk = """const mk = (st) => { const f = Triviw.Flame.create({ size: 200, state: st, tier: 1, manual: true, dpr: 1 }); document.body.append(f.el); return f; };
+          const run = (f, s) => { for (let i = 0; i < s * 30; i++) f.step(1 / 30); f.render(); };"""
+        ground = c.eval(mk + """const f = mk('lit'); let top = 0; const watch = (s) => { for (let i = 0; i < s * 30; i++) { f.step(1 / 30); top = Math.max(top, f.P.y); } };
+          watch(20); f.extend(); watch(4.4); f.milestone(4); watch(8.2); f.tap(); watch(1.2); f.thaw(); watch(4.4); f.relight(); watch(4); f.destroy(); return top""")
+        check(ground == 0, "the fire never leaves the ground: idle, a new day, a milestone, a tap, a thaw (highest %.3f)" % ground)
+        inout = c.eval(mk + """const f = mk('lit'); run(f, 1); f.freeze(); run(f, 1.2); const x = f.cv.getContext('2d'), P = f.P, U = f.U, cx = f.S / 2, gy = f.ground;
+          const at = (v, off) => { const d = x.getImageData(Math.round(cx + (P.x + off * 0.6) * U), Math.round(gy - (0.5 + v * 2 * P.H) * U), 1, 1).data; return [d[0], d[2]]; };
+          const heart = at(0.32, 0), edge = at(0.62, -0.5); f.destroy(); return [heart, edge]""")
+        check(inout[0][1] > inout[0][0] and inout[1][0] > inout[1][1], "mid-freeze, its heart is already ice while its edge is still fire (heart %s, edge %s)" % tuple(inout))
+        cold = c.eval(mk + """const air = (f) => { const x = f.cv.getContext('2d'), w = f.cv.width, d = x.getImageData(0, Math.round(f.ground - f.U * 0.3), w, Math.round(f.U * 0.35)).data; let n = 0;
+            for (let i = 0; i < d.length; i += 4) { const px = (i / 4) % w; if (Math.abs(px - w / 2) > f.U * 1.15 && d[i + 3] > 6 && d[i + 2] >= d[i]) n++; } return n; };
+          const a = mk('lit'); run(a, 2); const lit = air(a); a.destroy(); const b = mk('frozen'); run(b, 2); const frozen = air(b); b.destroy(); return [lit, frozen]""")
+        check(cold[0] == 0 and cold[1] > 40, "once frozen, a little cold air lies at its foot, beside it, never on it (%d lit, %d frozen)" % tuple(cold))
+        cracks = c.eval(mk + """const f = mk('frozen'); run(f, 1); f.thaw(); const main = f.cracks.filter(c => !c.branch), n = main.length, starts = main.map(c => c.pts[0]), lens = main.map(c => c.pts.length);
+          let near = 0; for (let i = 0; i < starts.length; i++) for (let j = i + 1; j < starts.length; j++) if (Math.hypot(starts[i][0] - starts[j][0], starts[i][1] - starts[j][1]) < 0.05) near++;
+          run(f, 1.3); const open = f.p.crack; f.destroy(); return [n, near, new Set(lens).size, +open.toFixed(2)]""")
+        check(4 <= cracks[0] <= 5 and cracks[2] >= 2 and cracks[3] > 0.6, "thawing: a few cracks (%d, besides a branch or two), of uneven lengths, opening beat by beat (%.2f open)" % (cracks[0], cracks[3]))
+        check(cracks[1] <= 2, "in different places, not all from one centre (%d starts together)" % cracks[1])
+    # Stage 2: the crore, in English and in German.
+    with phone() as c:
+        fresh(c)
+        money = c.eval("return [window.RankUpEngine.format(1852.44, {kind: 'crore', sig: 4}), window.RankUpEngine.format(27, {kind: 'crore', sig: 3})]")
+        check(money == ["₹1,852 crore", "₹27 crore"], "Indian money reads the Indian way in English %s" % money)
+    # For his launch post: a link with its own code (?r=linkedin) shows up on the counts page with the visits and new players it brought.
+    with phone() as c:
+        fresh(c, url=BASE + "?r=launchpost", dev="srcpost1"); time.sleep(0.8)
+    st, out = rpc("counts", {"secret": COUNTS_KEY, "days": 7})
+    got = [x for x in (out or {}).get("bySource", []) if x.get("code") == "launchpost"] if st == 200 else []
+    check(got and got[0]["visits"] >= 1 and got[0]["newPlayers"] >= 1, "a post's own link code is counted: visits and new players %s" % got)
+
+PARTS = {"round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
@@ -2007,7 +2140,12 @@ FAULTS = [
     ("a tap does nothing", JS, 'this.add("hop", { a: rnd(0.8, 1.05), d: 0.95, dir: coin(), s: rnd(0.1, 0.3) });', "", "fire"),
     ("the fire flattens into a puddle", JS, "(o.h < 0 ? soft(o.h, 0.26) : soft(o.h, 0.42))", "o.h * 2.6", "fire"),
     ("tongues stand left and right like a campfire", JS, "this.licks.push({ side: live ? live.side : side,", "this.licks.push({ side: coin(),", "fire"),
-    ("the fire moves by kicks again", JS, "o.y += g.a * air;", "o.y += g.a * (u > 0.2 && u < 0.8 ? 1 : 0);", "fire"),
+    ("the fire moves by kicks again", JS, "o.h += -0.16 * crouch - 0.12 * land + (0.16 + 0.22 * Math.min(g.a, 1.25)) * fly;", "o.h += (u > 0.2 && u < 0.8 ? 0.4 : 0);", "fire"),
+    ("the fire jumps again", JS, "      T: t, y: 0, x:", "      T: t, y: 0.4 * bump((t % 2.5) / 2.5), x:", "round10"),
+    ("the freeze climbs from the feet again", JS, "const g = x.createRadialGradient(heart.X, heart.Y, 0, heart.X, heart.Y, reach)", "const g = x.createLinearGradient(0, M.Y(f.P.y), 0, M.Y(f.P.y + CAP + LEN * f.P.H))", "round10"),
+    ("the old For you tab is back", JS, "const tabs = sport.map((g) => ({ key: g.name, label: tx(g.name), decks: g.decks }))", "const tabs = [{ key: \"foryou\", label: tx(\"For you\"), decks: this.decks.slice(0, 9) }].concat(sport.map((g) => ({ key: g.name, label: tx(g.name), decks: g.decks })))", "round10"),
+    ("the download is asked before any game", JS, "return (this.st.get(\"stats\", {}).games || 0) >= 1 ||", "return true ||", "round10"),
+    ("the mode bar slides up as it hides", CSS, "transform: translateY(calc(-100% - 16px)); opacity: 0; visibility: hidden;", "transform: translateY(calc(-100% - 16px)); visibility: hidden; transition: transform 200ms cubic-bezier(.2, .8, .2, 1), visibility 200ms !important;", "round10"),
     ("the outline goes back to straight lines", JS, "W0 = 0.86, EDGE = 56,", "W0 = 0.86, EDGE = 7,", "fire"),
     ("a box round the frozen fire", JS, "if (frost > 0.02 && !o.icon) drawFrost(x, f, M, body);", 'if (frost > 0.02 && !o.icon) { x.fillStyle = "#9ad"; x.fillRect(cx - U * 2.4, gy - U * 4.2, U * 4.8, U * 4.6); drawFrost(x, f, M, body); }', "fire"),
     ("cold clouds drift over the ice", JS, 'if (this.nextSheen <= 0) { p.sheen = 0;', 'this.burst("vapor", 1); if (this.nextSheen <= 0) { p.sheen = 0;', "fire"),

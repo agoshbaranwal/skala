@@ -1,0 +1,736 @@
+{
+  "id": "bollywoodviews",
+  "name": "Bollywood songs on YouTube",
+  "group": "Music",
+  "packs": [
+    "bollywood"
+  ],
+  "property": "Views",
+  "top": "Most viewed",
+  "bottom": "Least viewed",
+  "format": {
+    "sig": 3
+  },
+  "cards": [
+    {
+      "id": "bollywoodviews-1",
+      "label": "Rowdy Baby",
+      "detail": "Maari 2, 2018 (Tamil)",
+      "value": 1764858305,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "YouTube's most-watched Indian video of 2019",
+      "factSource": "https://en.wikipedia.org/wiki/Rowdy_Baby"
+    },
+    {
+      "id": "bollywoodviews-2",
+      "label": "Dilbar",
+      "detail": "Satyameva Jayate, 2018",
+      "value": 1611123508,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "A remake of an Alka Yagnik song from the 1999 film Sirf Tum",
+      "factSource": "https://en.wikipedia.org/wiki/Dilbar_(song)"
+    },
+    {
+      "id": "bollywoodviews-3",
+      "label": "Bum Bum Bole",
+      "detail": "Taare Zameen Par, 2007",
+      "value": 1599714308,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "From Aamir Khan's first film as a director",
+      "factSource": "https://en.wikipedia.org/wiki/Taare_Zameen_Par"
+    },
+    {
+      "id": "bollywoodviews-4",
+      "label": "Tujh Mein Rab Dikhta Hai",
+      "detail": "Rab Ne Bana Di Jodi, 2008",
+      "value": 1548306740,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "Its film was Anushka Sharma's debut",
+      "factSource": "https://en.wikipedia.org/wiki/Rab_Ne_Bana_Di_Jodi"
+    },
+    {
+      "id": "bollywoodviews-5",
+      "label": "Bom Diggy Diggy",
+      "detail": "Sonu Ke Titu Ki Sweety, 2018",
+      "value": 1461309902,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Zack Knight remade his own song, and its chorus is in Bengali",
+      "factSource": "https://en.wikipedia.org/wiki/Bom_Diggy"
+    },
+    {
+      "id": "bollywoodviews-6",
+      "label": "Cham Cham",
+      "detail": "Baaghi, 2016",
+      "value": 1451062707,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Its film started a series that reached Baaghi 4 in 2025",
+      "factSource": "https://en.wikipedia.org/wiki/Baaghi_(2016_film)"
+    },
+    {
+      "id": "bollywoodviews-7",
+      "label": "Tum Hi Aana",
+      "detail": "Marjaavaan, 2019",
+      "value": 1395420282,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "It reached number one on the UK's Official Asian Music Chart",
+      "factSource": "https://en.wikipedia.org/wiki/Tum_Hi_Aana"
+    },
+    {
+      "id": "bollywoodviews-8",
+      "label": "Abhi Toh Party Shuru Hui Hai",
+      "detail": "Khoobsurat, 2014",
+      "value": 1332958157,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Its film is loosely based on the 1980 film Khoobsurat",
+      "factSource": "https://en.wikipedia.org/wiki/Khoobsurat_(2014_film)"
+    },
+    {
+      "id": "bollywoodviews-9",
+      "label": "Khairiyat",
+      "detail": "Chhichhore, 2019",
+      "value": 1297046119,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Its film won the National Film Award for Best Hindi Feature",
+      "factSource": "https://en.wikipedia.org/wiki/Chhichhore"
+    },
+    {
+      "id": "bollywoodviews-10",
+      "label": "Jhoome Jo Pathaan",
+      "detail": "Pathaan, 2023",
+      "value": 1287035250,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "The hook step by Shah Rukh Khan and Deepika went viral",
+      "factSource": "https://en.wikipedia.org/wiki/Jhoome_Jo_Pathaan"
+    },
+    {
+      "id": "bollywoodviews-11",
+      "label": "Galti Se Mistake",
+      "detail": "Jagga Jasoos, 2017",
+      "value": 1195663401,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Its film won four Filmfare Awards, all of them for its music",
+      "factSource": "https://en.wikipedia.org/wiki/Jagga_Jasoos"
+    },
+    {
+      "id": "bollywoodviews-12",
+      "label": "O Saki Saki",
+      "detail": "Batla House, 2019",
+      "value": 1154415575,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "A new version of a song from the 2004 film Musafir",
+      "factSource": "https://en.wikipedia.org/wiki/Batla_House"
+    },
+    {
+      "id": "bollywoodviews-13",
+      "label": "Aaj Ki Raat",
+      "detail": "Stree 2, 2024",
+      "value": 1085335732,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "Two separate uploads of it have each passed a billion views"
+    },
+    {
+      "id": "bollywoodviews-14",
+      "label": "Bole Chudiyan",
+      "detail": "Kabhi Khushi Kabhie Gham, 2001",
+      "value": 1079989912,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "Its film was shot in India, the UK and Egypt",
+      "factSource": "https://en.wikipedia.org/wiki/Kabhi_Khushi_Kabhie_Gham"
+    },
+    {
+      "id": "bollywoodviews-15",
+      "label": "Papa Mere Papa",
+      "detail": "Main Aisa Hi Hoon, 2005",
+      "value": 1065222260,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 3,
+      "fact": "Its film is a remake of the American drama I Am Sam",
+      "factSource": "https://en.wikipedia.org/wiki/Main_Aisa_Hi_Hoon"
+    },
+    {
+      "id": "bollywoodviews-16",
+      "label": "Badri Ki Dulhania",
+      "detail": "Badrinath Ki Dulhania, 2017",
+      "value": 1029515866,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Its film came out over the Holi weekend",
+      "factSource": "https://en.wikipedia.org/wiki/Badrinath_Ki_Dulhania"
+    },
+    {
+      "id": "bollywoodviews-17",
+      "label": "Swag Se Swagat",
+      "detail": "Tiger Zinda Hai, 2017",
+      "value": 999191640,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "Its film cost 130 crore, one of the priciest Hindi films then",
+      "factSource": "https://en.wikipedia.org/wiki/Tiger_Zinda_Hai"
+    },
+    {
+      "id": "bollywoodviews-18",
+      "label": "Jeene Laga Hoon",
+      "detail": "Ramaiya Vastavaiya, 2013",
+      "value": 991396495,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 3,
+      "fact": "Its film remakes the director's own Telugu film",
+      "factSource": "https://en.wikipedia.org/wiki/Ramaiya_Vastavaiya"
+    },
+    {
+      "id": "bollywoodviews-19",
+      "label": "Raataan Lambiyan",
+      "detail": "Shershaah, 2021",
+      "value": 977956245,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "Its film became Amazon's most-watched Indian film in India",
+      "factSource": "https://en.wikipedia.org/wiki/Shershaah"
+    },
+    {
+      "id": "bollywoodviews-20",
+      "label": "Butta Bomma",
+      "detail": "Ala Vaikunthapurramuloo, 2020 (Telugu)",
+      "value": 954980077,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Its video was filmed at Annapurna Studios",
+      "factSource": "https://en.wikipedia.org/wiki/Butta_Bomma"
+    },
+    {
+      "id": "bollywoodviews-21",
+      "label": "Tera Fitoor",
+      "detail": "Genius, 2018",
+      "value": 928208608,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 3,
+      "fact": "Its film launched director Anil Sharma's son Utkarsh as a lead",
+      "factSource": "https://en.wikipedia.org/wiki/Genius_(2018_Hindi_film)"
+    },
+    {
+      "id": "bollywoodviews-22",
+      "label": "Gali Gali",
+      "detail": "KGF: Chapter 1, 2018",
+      "value": 922160805,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "A second upload of it has also passed 440 million views"
+    },
+    {
+      "id": "bollywoodviews-23",
+      "label": "Besharam Rang",
+      "detail": "Pathaan, 2023",
+      "value": 853859602,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "It has Spanish verses, written by Vishal Dadlani",
+      "factSource": "https://en.wikipedia.org/wiki/Besharam_Rang"
+    },
+    {
+      "id": "bollywoodviews-24",
+      "label": "Kurchi Madathapetti",
+      "detail": "Guntur Kaaram, 2024 (Telugu)",
+      "value": 841647120,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 3,
+      "fact": "It spent 38 weeks in a row on Billboard's India Songs chart",
+      "factSource": "https://en.wikipedia.org/wiki/Kurchi_Madathapetti"
+    },
+    {
+      "id": "bollywoodviews-25",
+      "label": "Kaun Tujhe",
+      "detail": "M.S. Dhoni: The Untold Story, 2016",
+      "value": 838457153,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Sung by Palak Muchhal and composed by Amaal Mallik",
+      "factSource": "https://en.wikipedia.org/wiki/Kaun_Tujhe"
+    },
+    {
+      "id": "bollywoodviews-26",
+      "label": "Arabic Kuthu",
+      "detail": "Beast, 2022 (Tamil)",
+      "value": 832029836,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "Actor Sivakarthikeyan wrote the lyrics",
+      "factSource": "https://en.wikipedia.org/wiki/Arabic_Kuthu"
+    },
+    {
+      "id": "bollywoodviews-27",
+      "label": "Muqabla",
+      "detail": "Street Dancer 3D, 2020",
+      "value": 803547489,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Its film began life as a sequel to Disney's ABCD 2",
+      "factSource": "https://en.wikipedia.org/wiki/Street_Dancer_3D"
+    },
+    {
+      "id": "bollywoodviews-28",
+      "label": "Chand Sifarish",
+      "detail": "Fanaa, 2006",
+      "value": 795330945,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "It won awards at both the IIFAs and the Filmfares",
+      "factSource": "https://en.wikipedia.org/wiki/Chand_Sifarish"
+    },
+    {
+      "id": "bollywoodviews-29",
+      "label": "Kusu Kusu",
+      "detail": "Satyameva Jayate 2, 2021",
+      "value": 781653562,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 3,
+      "fact": "Its film also remakes the 2019 Punjabi song Lehanga",
+      "factSource": "https://en.wikipedia.org/wiki/Satyameva_Jayate_2"
+    },
+    {
+      "id": "bollywoodviews-30",
+      "label": "Saiyaara",
+      "detail": "Saiyaara, 2025",
+      "value": 780937289,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "A vinyl edition of the album was unveiled at Wembley Stadium",
+      "factSource": "https://en.wikipedia.org/wiki/Saiyaara_(soundtrack)"
+    },
+    {
+      "id": "bollywoodviews-31",
+      "label": "Saami Saami",
+      "detail": "Pushpa: The Rise, 2021",
+      "value": 775812216,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "The Telugu original is sung by Mounika Yadav",
+      "factSource": "https://en.wikipedia.org/wiki/Saami_Saami"
+    },
+    {
+      "id": "bollywoodviews-32",
+      "label": "Naacho Naacho",
+      "detail": "RRR, 2022",
+      "value": 761972826,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "The Hindi version of Naatu Naatu, India's first Oscar-winning song",
+      "factSource": "https://en.wikipedia.org/wiki/Naatu_Naatu"
+    },
+    {
+      "id": "bollywoodviews-33",
+      "label": "Chammak Challo",
+      "detail": "Ra.One, 2011",
+      "value": 756748406,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "Akon's first song with Indian artists",
+      "factSource": "https://en.wikipedia.org/wiki/Chammak_Challo"
+    },
+    {
+      "id": "bollywoodviews-34",
+      "label": "Ae Dil Hai Mushkil",
+      "detail": "Ae Dil Hai Mushkil, 2016",
+      "value": 754780993,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Pritam won the Filmfare award for Best Music Director for the album",
+      "factSource": "https://en.wikipedia.org/wiki/Ae_Dil_Hai_Mushkil_(soundtrack)"
+    },
+    {
+      "id": "bollywoodviews-35",
+      "label": "Nashe Si Chadh Gayi",
+      "detail": "Befikre, 2016",
+      "value": 738294728,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "It has French vocals by Caralisa Monteiro",
+      "factSource": "https://en.wikipedia.org/wiki/Nashe_Si_Chadh_Gayi"
+    },
+    {
+      "id": "bollywoodviews-36",
+      "label": "Kaun Hain Voh",
+      "detail": "Baahubali: The Beginning, 2015",
+      "value": 729670492,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 3,
+      "fact": "Its film was shot in both Telugu and Tamil",
+      "factSource": "https://en.wikipedia.org/wiki/Baahubali:_The_Beginning"
+    },
+    {
+      "id": "bollywoodviews-37",
+      "label": "Afghan Jalebi",
+      "detail": "Phantom, 2015",
+      "value": 725326284,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 3,
+      "fact": "About a tenth of its film was shot in Lebanon",
+      "factSource": "https://en.wikipedia.org/wiki/Phantom_(2015_film)"
+    },
+    {
+      "id": "bollywoodviews-38",
+      "label": "Gallan Goodiyaan",
+      "detail": "Dil Dhadakne Do, 2015",
+      "value": 713212080,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Farhan Akhtar wrote the dialogue of its film",
+      "factSource": "https://en.wikipedia.org/wiki/Dil_Dhadakne_Do"
+    },
+    {
+      "id": "bollywoodviews-39",
+      "label": "The Medley",
+      "detail": "Mujhse Dosti Karoge!, 2002",
+      "value": 705171093,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 3,
+      "fact": "Its film is the only one pairing Hrithik Roshan and Rani Mukerji",
+      "factSource": "https://en.wikipedia.org/wiki/Mujhse_Dosti_Karoge!"
+    },
+    {
+      "id": "bollywoodviews-40",
+      "label": "Tere Naam",
+      "detail": "Tere Naam, 2003",
+      "value": 708544367,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Its film was Bhumika Chawla's first Hindi film",
+      "factSource": "https://en.wikipedia.org/wiki/Tere_Naam"
+    },
+    {
+      "id": "bollywoodviews-41",
+      "label": "Main Tera Boyfriend",
+      "detail": "Raabta, 2017",
+      "value": 698478251,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 3,
+      "fact": "Its film was Dinesh Vijan's first as a director",
+      "factSource": "https://en.wikipedia.org/wiki/Raabta_(film)"
+    },
+    {
+      "id": "bollywoodviews-42",
+      "label": "Gerua",
+      "detail": "Dilwale, 2015",
+      "value": 693961371,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "It is on lists of the most expensive music videos ever made",
+      "factSource": "https://en.wikipedia.org/wiki/Gerua"
+    },
+    {
+      "id": "bollywoodviews-43",
+      "label": "Aashiq Banaya Aapne",
+      "detail": "Aashiq Banaya Aapne, 2005",
+      "value": 685867428,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 3,
+      "fact": "Its film was Tanushree Dutta's debut",
+      "factSource": "https://en.wikipedia.org/wiki/Aashiq_Banaya_Aapne"
+    },
+    {
+      "id": "bollywoodviews-44",
+      "label": "Kajra Re",
+      "detail": "Bunty Aur Babli, 2005",
+      "value": 683931546,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "Written by Gulzar, sung by Alisha Chinai, Shankar Mahadevan and Javed Ali",
+      "factSource": "https://en.wikipedia.org/wiki/Kajra_Re"
+    },
+    {
+      "id": "bollywoodviews-45",
+      "label": "Ishq Sufiyana",
+      "detail": "The Dirty Picture, 2011",
+      "value": 682981650,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 3,
+      "fact": "Vidya Balan won the National Award for Best Actress for its film",
+      "factSource": "https://en.wikipedia.org/wiki/The_Dirty_Picture"
+    },
+    {
+      "id": "bollywoodviews-46",
+      "label": "Kamli",
+      "detail": "Dhoom 3, 2013",
+      "value": 680770646,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 3,
+      "fact": "Dhoom 3 was the first Hindi film released in IMAX",
+      "factSource": "https://en.wikipedia.org/wiki/Dhoom_3"
+    },
+    {
+      "id": "bollywoodviews-47",
+      "label": "Aankhein Khuli",
+      "detail": "Mohabbatein, 2000",
+      "value": 679576936,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Its film was shot mostly in the United Kingdom",
+      "factSource": "https://en.wikipedia.org/wiki/Mohabbatein"
+    },
+    {
+      "id": "bollywoodviews-48",
+      "label": "Chaleya",
+      "detail": "Jawan, 2023",
+      "value": 676103879,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "It debuted at number one on Billboard's India Songs chart",
+      "factSource": "https://en.wikipedia.org/wiki/Chaleya"
+    },
+    {
+      "id": "bollywoodviews-49",
+      "label": "Dil Ke Badle Sanam",
+      "detail": "Kyon Ki, 2005",
+      "value": 673974207,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 3,
+      "fact": "Its film remakes Priyadarshan's own Malayalam film Thalavattam",
+      "factSource": "https://en.wikipedia.org/wiki/Kyon_Ki"
+    },
+    {
+      "id": "bollywoodviews-50",
+      "label": "Laal Pari",
+      "detail": "Housefull 5, 2025",
+      "value": 666187538,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 3,
+      "fact": "Its film came out in two versions, Housefull 5A and 5B",
+      "factSource": "https://en.wikipedia.org/wiki/Housefull_4"
+    },
+    {
+      "id": "bollywoodviews-51",
+      "label": "Jitni Dafa",
+      "detail": "Parmanu, 2018",
+      "value": 660674124,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 3,
+      "fact": "Large parts of its film were shot in Pokhran",
+      "factSource": "https://en.wikipedia.org/wiki/Parmanu:_The_Story_of_Pokhran"
+    },
+    {
+      "id": "bollywoodviews-52",
+      "label": "Main Yahaan Hoon",
+      "detail": "Veer-Zaara, 2004",
+      "value": 654532952,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Its film's songs were built on old tunes by Madan Mohan",
+      "factSource": "https://en.wikipedia.org/wiki/Veer-Zaara"
+    },
+    {
+      "id": "bollywoodviews-53",
+      "label": "Bekhayali",
+      "detail": "Kabir Singh, 2019",
+      "value": 647166877,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "Its film remakes the director's own Telugu film Arjun Reddy",
+      "factSource": "https://en.wikipedia.org/wiki/Kabir_Singh"
+    },
+    {
+      "id": "bollywoodviews-54",
+      "label": "Patola",
+      "detail": "Blackmail, 2018",
+      "value": 639213505,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 3,
+      "fact": "During filming, its film was reported to be renamed Raita",
+      "factSource": "https://en.wikipedia.org/wiki/Blackmail_(2018_film)"
+    },
+    {
+      "id": "bollywoodviews-55",
+      "label": "Apna Bana Le",
+      "detail": "Bhediya, 2022",
+      "value": 636631713,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Its film draws on Arunachal folklore about a werewolf",
+      "factSource": "https://en.wikipedia.org/wiki/Bhediya"
+    },
+    {
+      "id": "bollywoodviews-56",
+      "label": "Kabira",
+      "detail": "Yeh Jawaani Hai Deewani, 2013",
+      "value": 633545041,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Sung by Rekha Bhardwaj and Tochi Raina",
+      "factSource": "https://en.wikipedia.org/wiki/Kabira_(song)"
+    },
+    {
+      "id": "bollywoodviews-57",
+      "label": "Main Agar Saamne",
+      "detail": "Raaz, 2002",
+      "value": 632233225,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 3,
+      "fact": "Its film began the Raaz film series",
+      "factSource": "https://en.wikipedia.org/wiki/Raaz_(2002_film)"
+    },
+    {
+      "id": "bollywoodviews-58",
+      "label": "Saajanji Ghar Aaye",
+      "detail": "Kuch Kuch Hota Hai, 1998",
+      "value": 624317443,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Its film's album was the best-selling Bollywood album of 1998",
+      "factSource": "https://en.wikipedia.org/wiki/Kuch_Kuch_Hota_Hai"
+    },
+    {
+      "id": "bollywoodviews-59",
+      "label": "Kesariya",
+      "detail": "Brahmastra: Part One, 2022",
+      "value": 623160355,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "The first Indian song to pass 500 million streams on Spotify",
+      "factSource": "https://en.wikipedia.org/wiki/Kesariya_(song)"
+    },
+    {
+      "id": "bollywoodviews-60",
+      "label": "Why This Kolaveri Di",
+      "detail": "3, 2012 (Tamil)",
+      "value": 619798412,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "Dhanush wrote and sang it, and it went viral across Asia",
+      "factSource": "https://en.wikipedia.org/wiki/Why_This_Kolaveri_Di"
+    },
+    {
+      "id": "bollywoodviews-61",
+      "label": "Tauba Tauba",
+      "detail": "Bad Newz, 2024",
+      "value": 609904459,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "Karan Aujla wrote and sang it, and appears in it with Vicky Kaushal",
+      "factSource": "https://en.wikipedia.org/wiki/Tauba_Tauba_(song)"
+    },
+    {
+      "id": "bollywoodviews-62",
+      "label": "Vaathi Coming",
+      "detail": "Master, 2021 (Tamil)",
+      "value": 602967975,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "It came out as a single in March 2020, the year before its film",
+      "factSource": "https://en.wikipedia.org/wiki/Vaathi_Coming"
+    },
+    {
+      "id": "bollywoodviews-63",
+      "label": "Lungi Dance",
+      "detail": "Chennai Express, 2013",
+      "value": 597608870,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "Yo Yo Honey Singh made it as a tribute to Rajinikanth",
+      "factSource": "https://en.wikipedia.org/wiki/Lungi_Dance"
+    },
+    {
+      "id": "bollywoodviews-64",
+      "label": "Deewani Mastani",
+      "detail": "Bajirao Mastani, 2015",
+      "value": 589185204,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "Composed by the film's director, Sanjay Leela Bhansali",
+      "factSource": "https://en.wikipedia.org/wiki/Deewani_Mastani"
+    },
+    {
+      "id": "bollywoodviews-65",
+      "label": "Kun Faya Kun",
+      "detail": "Rockstar, 2011",
+      "value": 538438768,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "Its film's album is often called the best of its decade",
+      "factSource": "https://en.wikipedia.org/wiki/Rockstar_(2011_film)"
+    },
+    {
+      "id": "bollywoodviews-66",
+      "label": "Chikni Chameli",
+      "detail": "Agneepath, 2012",
+      "value": 525402670,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "A remake of the Marathi song Kombadi Palali",
+      "factSource": "https://en.wikipedia.org/wiki/Chikni_Chameli"
+    },
+    {
+      "id": "bollywoodviews-67",
+      "label": "Ghungroo",
+      "detail": "War, 2019",
+      "value": 512468368,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Its hook step by Hrithik Roshan caught on",
+      "factSource": "https://en.wikipedia.org/wiki/Ghungroo_(song)"
+    },
+    {
+      "id": "bollywoodviews-68",
+      "label": "Tum Hi Ho",
+      "detail": "Aashiqui 2, 2013",
+      "value": 510479251,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "It topped MTV India's Top 20 for seven weeks",
+      "factSource": "https://en.wikipedia.org/wiki/Tum_Hi_Ho"
+    },
+    {
+      "id": "bollywoodviews-69",
+      "label": "Sandese Aate Hai",
+      "detail": "Border, 1997",
+      "value": 483964373,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "Javed Akhtar won a Filmfare Award for its words",
+      "factSource": "https://en.wikipedia.org/wiki/Sandese_Aate_Hai"
+    },
+    {
+      "id": "bollywoodviews-70",
+      "label": "Mehndi Laga Ke Rakhna",
+      "detail": "Dilwale Dulhania Le Jayenge, 1995",
+      "value": 478505224,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "Sung by Lata Mangeshkar and Udit Narayan",
+      "factSource": "https://en.wikipedia.org/wiki/Mehndi_Laga_Ke_Rakhna"
+    },
+    {
+      "id": "bollywoodviews-71",
+      "label": "Sheila Ki Jawani",
+      "detail": "Tees Maar Khan, 2010",
+      "value": 468731541,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 1,
+      "fact": "Farah Khan choreographed it and won a Filmfare award",
+      "factSource": "https://en.wikipedia.org/wiki/Sheila_Ki_Jawani"
+    },
+    {
+      "id": "bollywoodviews-72",
+      "label": "Kaavaalaa",
+      "detail": "Jailer, 2023 (Tamil)",
+      "value": 435909788,
+      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "known": 2,
+      "fact": "Sung by Shilpa Rao, it was the lead single from Rajinikanth's Jailer",
+      "factSource": "https://en.wikipedia.org/wiki/Kaavaalaa"
+    }
+  ],
+  "since": "2026-11-11",
+  "daily": false
+}

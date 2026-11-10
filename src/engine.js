@@ -69,7 +69,7 @@
     return sign + trim(s, sig) + " sec";
   }
 
-  /* fmt: { kind: "number" | "year" | "duration" | "mass" | "distance",
+  /* fmt: { kind: "number" | "year" | "duration" | "mass" | "distance" | "crore",
    *        prefix, suffix, sig (3), compactFrom (1000; Infinity = never),
    *        base ("seconds" | "minutes", for duration), one (suffix for exactly 1) } */
   let local = null; // set by src/i18n.js when the player's language isn't English
@@ -92,6 +92,8 @@
       case "distance":
         if (Math.abs(v) < 1) return plain(v * 1000, sig) + " m";
         return compact(v, sig, f.compactFrom || 1e6) + " km";
+      case "crore": // Indian money in crore of rupees (10 million each), the way Indian papers write it: "₹1,852 crore"
+        return "\u20B9" + compact(v, sig, Infinity) + " crore";
       default: {
         if (v === 1 && f.one) return (f.prefix || "") + "1" + f.one;
         const from = f.compactFrom === undefined ? 1000 : f.compactFrom === null ? Infinity : f.compactFrom;
@@ -416,7 +418,8 @@
    * that has already been. Before either field existed this drew from every deck sorted by id, so every
    * day up to 10 Nov 2026 comes out exactly as it did. */
   function dailyDeck(decks, day) {
-    const pool = decks.filter((d) => (!d.since || d.since <= day) && (!d.dailyUntil || day <= d.dailyUntil)).sort((a, b) => (a.id < b.id ? -1 : 1));
+    // A fan pack's categories (IPL, Bollywood, K-pop) are for their fans, never everyone's Today's trivia: "daily": false.
+    const pool = decks.filter((d) => d.daily !== false && (!d.since || d.since <= day) && (!d.dailyUntil || day <= d.dailyUntil)).sort((a, b) => (a.id < b.id ? -1 : 1));
     return pool[Math.floor(rng(hash("rankup:" + day))() * pool.length)];
   }
 

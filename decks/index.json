@@ -263,6 +263,108 @@
    "name": "Weight",
    "group": "Everyday things",
    "file": "weight.json"
+  },
+  {
+   "id": "bollywoodstars",
+   "name": "Bollywood stars on Instagram",
+   "group": "Celebrities",
+   "file": "bollywoodstars.json"
+  },
+  {
+   "id": "bollywoodviews",
+   "name": "Bollywood songs on YouTube",
+   "group": "Music",
+   "file": "bollywoodviews.json"
+  },
+  {
+   "id": "bollywoodyears",
+   "name": "Bollywood films by year",
+   "group": "Film and TV",
+   "file": "bollywoodyears.json"
+  },
+  {
+   "id": "indiabox",
+   "name": "Indian box office",
+   "group": "Film and TV",
+   "file": "indiabox.json"
+  },
+  {
+   "id": "clubfollowers",
+   "name": "Football clubs on Instagram",
+   "group": "Sport",
+   "file": "clubfollowers.json"
+  },
+  {
+   "id": "clubsfounded",
+   "name": "Football clubs by year founded",
+   "group": "Sport",
+   "file": "clubsfounded.json"
+  },
+  {
+   "id": "worldcupgoals",
+   "name": "World Cup goals",
+   "group": "Sport",
+   "file": "worldcupgoals.json"
+  },
+  {
+   "id": "pokemon",
+   "name": "Pokémon strength",
+   "group": "Games",
+   "file": "pokemon.json"
+  },
+  {
+   "id": "cricketgrounds",
+   "name": "Cricket grounds",
+   "group": "Sport",
+   "file": "cricketgrounds.json"
+  },
+  {
+   "id": "iplruns",
+   "name": "IPL runs",
+   "group": "Sport",
+   "file": "iplruns.json"
+  },
+  {
+   "id": "iplauction",
+   "name": "IPL auction prices",
+   "group": "Sport",
+   "file": "iplauction.json"
+  },
+  {
+   "id": "kpopviews",
+   "name": "K-pop music videos",
+   "group": "Music",
+   "file": "kpopviews.json"
+  },
+  {
+   "id": "kpopfollowers",
+   "name": "K-pop stars on Instagram",
+   "group": "Celebrities",
+   "file": "kpopfollowers.json"
+  },
+  {
+   "id": "kpopdebut",
+   "name": "K-pop debut years",
+   "group": "Music",
+   "file": "kpopdebut.json"
+  },
+  {
+   "id": "tours",
+   "name": "Concert tours",
+   "group": "Music",
+   "file": "tours.json"
+  },
+  {
+   "id": "ytsubs",
+   "name": "YouTube subscribers",
+   "group": "Celebrities",
+   "file": "ytsubs.json"
+  },
+  {
+   "id": "mvviews",
+   "name": "Music videos on YouTube",
+   "group": "Music",
+   "file": "mvviews.json"
   }
  ]
 }

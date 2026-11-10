@@ -179,16 +179,23 @@ button.ru-item { cursor: pointer; }
 .ru-xinfo .ru-gameart .ru-win { border-radius: 9px; }
 .ru-xinfo .ru-gameart .ru-win::before { display: none; }
 .ru-xinfo .ru-gameart svg { width: 26px; height: 26px; }
-/* Higher: the two tiles fill the screen, head to head, with the "or" where they meet. */
-.ru-x-tot .ru-x-pair { flex: 1; min-height: 0; justify-content: stretch; gap: 0; padding: 4px 0 6px; }
+/* The strip under Classic's top line (his note, 10 Nov 2026): the difficulty, your best, the count. */
+.ru-xstrip { display: flex; align-items: center; gap: 12px; min-height: 36px; margin: -4px 0 0; padding: 0 12px; border-radius: 14px; background: var(--ru-lift); color: var(--ru-on-page); font-weight: 700; font-size: 14px; }
+.ru-xstrip .lvl { display: inline-flex; align-items: center; gap: 6px; }
+.ru-xstrip .best { color: var(--ru-on-page-2); }
+.ru-xstrip .ru-streak { display: block; margin-left: auto; font-size: 14px; white-space: nowrap; }
+.ru-xstrip .ru-streak b { font-size: 19px; }
+.ru[data-film="true"] .ru-x-tot .ru-xstrip { display: none; }
+/* Classic (once Higher): two cards head to head, with the "or" where they meet, a little smaller than the screen (his note). */
+.ru-x-tot .ru-x-pair { flex: 1; min-height: 0; justify-content: center; gap: 0; padding: 4px 0 6px; }
 /* Two white tiles, equal until you choose; the answer lands in mint and coral. */
-.ru-x-tot .ru-x-pick { --c: #FFFFFF; --c-ink: #17122B; --lip: var(--ru-page-lip); flex: 1 1 0; min-height: 140px; max-height: 320px; border-radius: 28px; background: var(--c); color: var(--c-ink); box-shadow: 0 7px 0 var(--lip); transition: transform 70ms, box-shadow 70ms, background-color 200ms; }
+.ru-x-tot .ru-x-pick { --c: #FFFFFF; --c-ink: #17122B; --lip: var(--ru-page-lip); flex: 0 1 236px; min-height: 128px; max-height: 236px; border-radius: 28px; background: var(--c); color: var(--c-ink); box-shadow: 0 7px 0 var(--lip); transition: transform 70ms, box-shadow 70ms, background-color 200ms; }
 .ru[data-theme="dark"] .ru-x-tot .ru-x-pick { --c: var(--ru-surface); --c-ink: var(--ru-card-ink); }
 .ru-x-tot .ru-x-pick:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 2px 0 var(--lip); }
 .ru-x-tot .ru-x-pick small { color: inherit; opacity: 0.8; }
-.ru-x-tot .ru-x-pick b { font-size: clamp(28px, 8.8cqw, 40px); letter-spacing: -0.8px; text-wrap: balance; }
-.ru-x-tot .ru-x-pick small { font-size: 15.5px; }
-.ru-x-tot .ru-x-pick .val { font-size: 48px; letter-spacing: -1.6px; min-height: 0; line-height: 1.06; }
+.ru-x-tot .ru-x-pick b { font-size: clamp(25px, 7.6cqw, 34px); letter-spacing: -0.7px; text-wrap: balance; }
+.ru-x-tot .ru-x-pick small { font-size: 15px; }
+.ru-x-tot .ru-x-pick .val { font-size: 42px; letter-spacing: -1.4px; min-height: 0; line-height: 1.06; }
 .ru-x-tot .ru-x-pick.shown .val { animation: ru-val-in 300ms cubic-bezier(.2, 1.7, .4, 1) both; }
 @keyframes ru-val-in { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
 .ru-x-tot .ru-x-pick.win b, .ru-x-tot .ru-x-pick.lose b { color: #17122B; }
@@ -211,11 +218,12 @@ button.ru-item { cursor: pointer; }
 /* Higher on a computer: the two tiles side by side, as big as the window allows. Keys 1 and 2 pick. */
 @container rankup (min-width: 900px) {
   .ru-x.ru-x-tot > * { max-width: 1040px; }
-  .ru-x-tot .ru-x-pair { flex-direction: row; align-items: stretch; flex: 0 1 460px; margin-top: 12px; padding: 4px 0 12px; }
-  .ru-x-tot .ru-x-pick { max-height: none; padding: 28px; gap: 8px; }
-  .ru-x-tot .ru-x-pick b { font-size: 40px; }
-  .ru-x-tot .ru-x-pick small { font-size: 18px; }
-  .ru-x-tot .ru-x-pick .val { font-size: 64px; }
+  .ru-x-tot .ru-x-pair { flex-direction: row; align-items: stretch; flex: 0 1 340px; max-width: 880px; margin-top: 12px; padding: 4px 0 12px; }
+  .ru-x-tot .ru-x-pick { flex: 1 1 0; max-height: none; padding: 24px; gap: 8px; }
+  .ru-x-tot .ru-x-pick b { font-size: 34px; }
+  .ru-x-tot .ru-x-pick small { font-size: 17px; }
+  .ru-x-tot .ru-x-pick .val { font-size: 54px; }
+  .ru-x-tot .ru-xstrip { max-width: 1040px; margin-top: 4px; min-height: 40px; font-size: 15px; }
   .ru-x-tot .ru-x-or { align-self: center; width: 68px; height: 68px; margin: 0 -14px; font-size: 21px; }
   .ru-x-tot .ru-x-q h1 { font-size: 46px; }
 }
@@ -228,7 +236,7 @@ button.ru-item { cursor: pointer; }
   .ru-fcard em { font-size: 16px; }
   .ru-x-tot { padding-top: 26px; }
   .ru-x-tot .ru-xinfo { margin: 0 auto; width: 100%; max-width: 1040px; }
-  .ru-x-tot .ru-x-pair { flex: 1 1 auto; max-height: 560px; }
+  .ru-x-tot .ru-x-pair { flex: 0 1 340px; max-height: 380px; margin-top: auto; margin-bottom: auto; }
   .ru-xinfo .ru-bar { display: flex; align-items: center; gap: 14px; }
   .ru-xinfo .ru-titlebox { flex-direction: row; align-items: center; gap: 12px; }
   .ru-xinfo .ru-title, .ru-xinfo .ru-title.two { font-size: 26px; letter-spacing: -0.5px; -webkit-line-clamp: 1; line-clamp: 1; white-space: nowrap; }
@@ -346,7 +354,9 @@ button.ru-item { cursor: pointer; }
 .ru-langrow[aria-checked="true"] { color: var(--ru-accent); font-weight: 800; }
 .ru-langset .now { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 14.5px; color: var(--ru-muted); }
 html[lang="de"] .ru, html[lang="nl"] .ru, html[lang="ru"] .ru, html[lang="tr"] .ru, html[lang="id"] .ru, html[lang^="pt"] .ru, html[lang="fr"] .ru, html[lang="es"] .ru, html[lang="it"] .ru { overflow-wrap: break-word; }
-html[lang="de"] .ru-cat-name, html[lang="nl"] .ru-cat-name, html[lang="ru"] .ru-cat-name, html[lang="tr"] .ru-cat-name, html[lang^="pt"] .ru-cat-name, html[lang="fr"] .ru-cat-name, html[lang="es"] .ru-cat-name, html[lang="it"] .ru-cat-name, html[lang="id"] .ru-cat-name { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 7 4 4; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; }
+/* Since Round 10's smaller cards: a category's name is never split by a hyphen; it gets smaller, or a taller strip, to fit whole
+ * (fitCatNames in ui.js), in every language. */
+.ru-cat-name { -webkit-hyphens: manual; hyphens: manual; }
 html[lang="ko"] .ru { word-break: keep-all; overflow-wrap: break-word; }
 html[lang="ja"] .ru { line-break: strict; word-break: auto-phrase; overflow-wrap: break-word; }
 html[lang^="zh"] .ru { line-break: strict; overflow-wrap: break-word; }
@@ -485,3 +495,24 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 }
 
 .ru-standline b { font-weight: 800; color: var(--ru-card-ink); }
+
+/* The download ask (his note, 10 Nov 2026): the game's own sheet, its mark, one big Download, Not now under it. */
+.ru-dlask { align-items: center; text-align: center; }
+.ru-dlicon { display: grid; place-items: center; width: 76px; height: 76px; margin-top: 4px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 5px 0 rgba(10, 6, 30, 0.22), 0 0 0 1px rgba(10, 6, 30, 0.06); }
+.ru-dlicon svg { width: 56px; height: 56px; }
+.ru-dlask h2 { margin: 4px 0 0; font-weight: 800; font-size: 26px; letter-spacing: -0.6px; line-height: 1.1; }
+.ru-dlbody { display: flex; flex-direction: column; align-items: stretch; gap: 6px; align-self: stretch; margin-top: 6px; }
+.ru-dlsteps { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ru-dlsteps .ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--ru-tint); color: var(--ru-accent); }
+.ru-dlsteps p { margin: 0; font-weight: 600; font-size: 16px; line-height: 1.35; }
+.ru-dlsteps .ru-btn { align-self: stretch; }
+/* In Settings: first on the page, with the mark and its own Download. */
+.ru-dlrow { gap: 12px; }
+.ru-dlmark { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 2px 0 rgba(10, 6, 30, 0.2), 0 0 0 1px rgba(10, 6, 30, 0.07); }
+.ru-dlmark svg { width: 32px; height: 32px; }
+.ru-btn.ru-dlgo { flex: none; width: auto; min-height: 38px; padding: 0 16px; font-size: 15px; pointer-events: none; }
+/* A short line that goes by itself. */
+.ru-toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); z-index: 40; max-width: min(92%, 420px); padding: 12px 18px; border-radius: 16px; background: #17122B; color: #FFFFFF; font-weight: 700; font-size: 15px; line-height: 1.3; text-align: center; box-shadow: 0 8px 24px rgba(10, 6, 30, 0.3); transform: translateX(-50%); animation: ru-toast-in 220ms cubic-bezier(.2, .8, .2, 1) both; transition: opacity 300ms; }
+.ru-toast.out { opacity: 0; }
+@keyframes ru-toast-in { from { opacity: 0; transform: translate(-50%, 12px); } }
+.ru[data-motion="reduce"] .ru-toast { animation: none; }

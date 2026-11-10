@@ -53,7 +53,7 @@ for (const lang of LANGS) {
   });
   test(lang + ": no line is left with a full stop or left in English by accident", () => {
     const d = load(lang), bad = [];
-    const same = new Set(["Triviw", "OK", "Rush", "Mix", "Pizza", "Sushi", "Tacos", "Biryani", "or", "No. {n}", "{a} of {b}"]);
+    const same = new Set(["Triviw", "OK", "Rush", "Mix", "Pizza", "Sushi", "Tacos", "Biryani", "or", "No. {n}", "{a} of {b}", "K-pop", "Bollywood", "Cricket", "Trivia"]);
     for (const k of keys) {
       if (k.kind !== "text" && k.kind !== "rich") continue;
       const v = d.ui[k.key];

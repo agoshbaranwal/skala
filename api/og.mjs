@@ -31,8 +31,8 @@ async function moreFont(code, text, hl) {
   } catch (e) { return []; }
 }
 // The world of each mode: the same colours the whole app wears in it.
-const WORLD = { classic: "#4B2FD0", rush: "#BE1277", tot: "#0A6E7D" };
-const MODE = { classic: "Classic", rush: "Rush", tot: "Higher" };
+const WORLD = { classic: "#4B2FD0", rush: "#C81E4B", tot: "#0B7A8A" };
+const MODE = { classic: "Trivia", rush: "Rush", tot: "Classic" }; // his names, 10 Nov 2026
 const fill = (s, p) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m));
 
 const el = (style, ...children) => ({ type: "div", props: { style: Object.assign({ display: "flex" }, style), children: children.flat().filter((c) => c !== null && c !== undefined && c !== false) } });
@@ -58,7 +58,7 @@ export function picture(q) {
   return el({ position: "relative", width: 1200, height: 630, background: world, fontFamily: "Rubik" },
     el({ position: "absolute", left: 64, top: 56, alignItems: "center", gap: 20, height: 96, padding: "0 38px 0 14px", borderRadius: 48, background: "#FFFFFF", color: "#17122B", fontSize: 40 },
       art ? el({ width: 70, height: 70, borderRadius: 20, alignItems: "center", justifyContent: "center", background: art.bg }, img(art.svg, 54)) : null,
-      el({}, what), el({ color: "#8A84A0" }, "·"), el({}, t(MODE[mode]))),
+      el({}, what), mode === "classic" ? null : el({ color: "#8A84A0" }, "·"), mode === "classic" ? null : el({}, t(MODE[mode]))),
     el({ position: "absolute", left: 64, top: 206, flexDirection: "column", gap: 22 },
       row(host, { bg: "#FFD23F", ink: "#17122B", text: host.slice(0, 1).toUpperCase() }, empty, world),
       row(t("You"), { bg: "#FFFFFF", ink: world, text: "?" }, empty, world)),

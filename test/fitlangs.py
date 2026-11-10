@@ -57,4 +57,4 @@ for lang in LANGS:
             c.eval("document.querySelector('.ru-region:not(.ru-quickrow) .ru-cat[data-deck=price]').click(); return 1"); time.sleep(.9)
             r = c.eval(JS)
             row.append((w, len(r["overL"]), len(r["overN"]), len(r["spillN"]), len(r["overV"]), r["smallest"]))
-            print(lang, w, "tile-names-cut", len(r["overL"]), "| tray-names-cut", len(r["overN"]), "| tray-spill", len(r["spillN"]), "| numbers-cut", len(r["overV"]), "| smallest", r["smallest"], "|", r["overL"][:3], r["overN"][:3], r["spillN"][:2], flush=True)
+            print(lang, w, "tile-names-cut", len(r["overL"]), "| tray-names-cut", len(r["overN"]), "| tray-spill", len(r["spillN"]), "| numbers-cut", len(r["overV"]), "| smallest", r["smallest"], "|", r["overL"][:12], r["overN"][:12], r["spillN"][:2], flush=True)

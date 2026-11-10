@@ -91,6 +91,7 @@
     dice: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.5 8.5h.01M15.5 15.5h.01M12 12h.01M15.5 8.5h.01M8.5 15.5h.01",
     route: "M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6",
     grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+    share: "M12 3.5v11M8 7.5l4-4 4 4M5.5 11.5v7.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-7.5", // the share button iPhones show
     friends: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14a6.5 6.5 0 0 1 3 6"
   };
   const MEDAL_ICON = "M8 3h8l-2.5 5h-3zM12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z";
@@ -522,8 +523,7 @@
       this.subjects(),
       this.carryCard(),
       this.streakStrip ? this.streakStrip() : null,
-      !wide && this.o.daily ? this.todayCard() : null,
-      this.installNudge()
+      !wide && this.o.daily ? this.todayCard() : null
     ];
     // On a first visit a computer's right column leads with today's trivia: there is no streak yet.
     const s0 = this.streak ? this.streak() : { n: 0 }, panel = this.streakPanel ? this.streakPanel() : null, today = this.o.daily && wide ? this.todayCard() : null;
@@ -535,10 +535,28 @@
         this.categories())
     ]);
     this.watchHero();
+    this.fitCatNames();
     if (this.afterHome) this.afterHome();
     if (this.st.get("starter", false) && !this.st.get("picked", null) && !(this.st.get("stats", {}).games || 0) && !this.via) setTimeout(() => { if (this.el.dataset.state === "home" && !this.st.get("picked", null)) this.firstPick(); }, 350);
+    else if (this.askDownloadNow()) setTimeout(() => { if (this.el.dataset.state === "home" && !this.el.querySelector(".ru-overlay")) this.downloadAsk(); }, 900);
   };
 
+  // A category's name that needs more room than its (smaller since Round 10) card: a little smaller, never cut, in any language.
+  // Run again once the fonts are in (a name measured in the stand-in font can grow when the real one arrives); a name too long
+  // even at the smallest size gets a taller name strip on its card, the window a little shorter, rather than a cut.
+  App.prototype.fitCatNames = function () {
+    const over = (n) => n.scrollHeight > n.clientHeight + 1 || n.scrollWidth > n.clientWidth + 1;
+    const run = () => this.el.querySelectorAll(".ru-cat-name").forEach((n) => {
+      const card = n.closest(".ru-cat");
+      if (card) card.classList.remove("tall");
+      n.style.fontSize = "";
+      if (!over(n)) return;
+      fitName(n, 10.5);
+      if (over(n) && card) { card.classList.add("tall"); fitName(n, 10.5); }
+    });
+    requestAnimationFrame(run);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(run));
+  };
   // The small switch slides in only once the big one has scrolled away: never both on one screen.
   App.prototype.watchHero = function () {
     if (this.heroWatch) this.heroWatch.disconnect();
@@ -583,19 +601,33 @@
     this.start(list[Math.floor(Math.random() * list.length)], false);
   };
 
+  /* His note, 10 Nov 2026: "The most common or easy to rank categories most accessible rest down". Within every subject the
+   * categories most people can place without knowing a number come first; the rest follow by how many tiles are well known. */
+  const EASY = ["boxoffice", "height", "calories", "speed", "population", "followers", "transfers", "price", "gamesales", "streams",
+    "mvviews", "ytsubs", "worldcupgoals", "cricketruns", "area", "weight", "birthdays", "films", "songs", "distance", "animalweight",
+    "temperature", "space", "olympics", "nbapoints", "tours", "albumsales", "networth", "elevation", "rivers", "duration"];
+  const easeOf = (d) => { const i = EASY.indexOf(d.id); if (i >= 0) return i; const n = (d.cards || []).length || 1; return 100 + Math.round(100 * (1 - (d.cards || []).filter((c) => c.known === 1).length / n)); };
+  const byEase = (list) => list.slice().sort((a, b) => easeOf(a) - easeOf(b));
   App.prototype.groups = function () {
     const order = (this.o.groupOrder || GROUP_ORDER).slice();
     this.decks.forEach((d) => { const g = d.group || "More"; if (order.indexOf(g) < 0) order.push(g); });
-    return order.map((g, i) => ({ name: g, i: i, decks: this.decks.filter((d) => (d.group || "More") === g) })).filter((g) => g.decks.length);
+    return order.map((g, i) => ({ name: g, i: i, decks: byEase(this.decks.filter((d) => (d.group || "More") === g)) })).filter((g) => g.decks.length);
+  };
+  /* The fan packs (his picks, 10 Nov 2026: "Cricket, Bollywood, Football, K-pop"): each its own tab next to Sport, and a
+   * link (?pack=cricket) that opens on it, to share where those fans gather. */
+  const PACK_NAMES = { cricket: "Cricket", football: "Football", bollywood: "Bollywood", kpop: "K-pop" }; // i18n-keys
+  App.prototype.packs = function () {
+    return Object.keys(PACK_NAMES).map((id) => [id, PACK_NAMES[id]]).map(([id, name]) => ({ id: id, name: name, decks: byEase(this.decks.filter((d) => (d.packs || []).indexOf(id) >= 0)) })).filter((p) => p.decks.length);
   };
 
   // ---- the one game, three ways to play -----------------------------------------------------
 
-  // "tot" is the old inside name of Higher (his "this or that"); its saved bests keep the name.
+  // Inside names stay so saved bests carry over (his names, 10 Nov 2026: "Trivia, Rush and Classic"): "classic" is
+  // the board game, now called Trivia; "tot" is the two-card game (his "this or that", then Higher), now called Classic.
   const WAYS = {
-    classic: { art: "classic", get name() { return tx("Classic"); }, get top() { return tx("Put things in order"); }, get line() { return tx("Three mistakes and you're out"); } },
+    classic: { art: "classic", get name() { return tx("Trivia"); }, get top() { return tx("Put things in order"); }, get line() { return tx("Three mistakes and you're out"); } },
     rush: { art: "rush", get name() { return tx("Rush"); }, get top() { return tx("Put things in order"); }, get line() { return tx("How many in 60 seconds?"); } },
-    tot: { art: "higher", get name() { return tx("Higher"); }, get top() { return tx("Two things at a time"); }, get line() { return tx("Pick the higher one till you miss"); } }
+    tot: { art: "higher", get name() { return tx("Classic"); }, get top() { return tx("Two things at a time"); }, get line() { return tx("Pick the higher one till you miss"); } }
   };
   App.prototype.way = function () { const w = this.st.get("way", "classic"); return WAYS[w] ? w : "classic"; };
   /* The whole app wears the world of the mode: the page, its cards, the game's board, the phone's top bar. */
@@ -690,7 +722,7 @@
     const w = this.way();
     // A new player's first games come from categories most people can reason about (the subject they picked first).
     if (this.isStarter()) {
-      const recent = this.st.get("recent", []).slice(0, 2), ids = FIRST[this.st.get("picked", "")] || FOR_YOU.slice(0, 6);
+      const recent = this.st.get("recent", []).slice(0, 2), ids = FIRST[this.st.get("picked", "")] || EASY.slice(0, 6);
       const pool = ids.map((id) => this.decks.find((d) => d.id === id)).filter((d) => d && recent.indexOf(d.id) < 0);
       const dk = pool[0] || this.decks.find((d) => d.id === ids[0]);
       if (dk) { this.playCategory(dk, from); return; }
@@ -801,16 +833,9 @@
     return sec;
   };
 
-  /* Subject tabs under Play (his pick C, 10 Nov 2026: "Subject tabs, but make sure that choosing other categories
-   * is easy as well"): For you, then a tab per subject; the row under them is that subject's categories, and the
-   * full list below keeps every category, grouped the same way, with search. The tab chosen is remembered. */
-  const FOR_YOU = ["boxoffice", "followers", "transfers", "streams", "cricketruns", "population", "calories", "speed", "gamesales", "height"];
-  App.prototype.forYou = function () {
-    const recent = this.st.get("recent", []).map((id) => this.decks.find((d) => d.id === id)).filter(Boolean);
-    const picks = [];
-    recent.concat(FOR_YOU.map((id) => this.decks.find((d) => d.id === id))).forEach((d) => { if (d && picks.length < 9 && picks.indexOf(d) < 0) picks.push(d); });
-    return picks;
-  };
+  /* Subject tabs under Play (his pick C, 10 Nov 2026: "Subject tabs, but make sure that choosing other categories is easy as
+   * well"), and since his Round 10 note no For you ("Just keep it simple, easy to discover categories"): Sport first, the four
+   * fan packs beside it, then every other subject. Each row starts with every category at once, then the easiest first. */
   App.prototype.mixCard = function (w, level) {
     const mixBest = this.bestIn(w, level, "all");
     return h("button", { class: "ru-cat ru-mix", type: "button", "data-act": "mix", "data-way": w, "data-find": "mix world tour all",
@@ -819,24 +844,30 @@
       h("span", { class: "ru-cat-name", text: w === "classic" ? tx("World Tour") : tx("Mix") }));
   };
   App.prototype.subjects = function () {
-    const w = this.way(), level = this.level(), groups = this.groups();
-    let cur = this.st.get("subject", "foryou");
-    if (cur !== "foryou" && !groups.some((g) => g.name === cur)) cur = "foryou";
+    const w = this.way(), level = this.level(), groups = this.groups(), packs = this.packs();
+    const sport = groups.filter((g) => g.name === "Sport"), rest = groups.filter((g) => g.name !== "Sport");
+    const tabs = sport.map((g) => ({ key: g.name, label: tx(g.name), decks: g.decks }))
+      .concat(packs.map((p) => ({ key: "pack:" + p.id, label: tx(p.name), decks: p.decks })))
+      .concat(rest.map((g) => ({ key: g.name, label: tx(g.name), decks: g.decks })));
+    if (!tabs.length) return null;
+    let cur = this.st.get("subject", null);
+    if (!tabs.some((t) => t.key === cur)) cur = tabs[0].key;
+    const groupOf = (dk) => groups.find((x) => x.decks.indexOf(dk) >= 0) || groups[0];
     const row = h("div", { class: "ru-shelf ru-subjrow", role: "tabpanel" });
     const fill = (key) => {
-      const g = groups.find((x) => x.name === key);
-      row.replaceChildren.apply(row, g ? g.decks.map((dk) => this.catButton(dk, level, g, w)) : [this.mixCard(w, level)].concat(this.forYou().map((dk) => this.catButton(dk, level, groups.find((x) => x.decks.indexOf(dk) >= 0) || groups[0], w, true))));
-      row.dataset.subject = key;
+      const t = tabs.find((x) => x.key === key) || tabs[0];
+      row.replaceChildren.apply(row, [this.mixCard(w, level)].concat(t.decks.map((dk) => this.catButton(dk, level, groupOf(dk), w))));
+      row.dataset.subject = t.key;
       row.scrollLeft = 0;
+      if (row.isConnected) this.fitCatNames();
     };
-    const tabs = [["foryou", tx("For you")]].concat(groups.map((g) => [g.name, tx(g.name)]));
-    const bar = h("div", { class: "ru-subjtabs", role: "tablist", "aria-label": tx("Subjects") }, tabs.map(([k, label]) => h("button", {
-      class: "ru-subjtab", type: "button", role: "tab", "aria-selected": String(k === cur), "data-subject": k, text: label,
+    const bar = h("div", { class: "ru-subjtabs", role: "tablist", "aria-label": tx("Subjects") }, tabs.map((t) => h("button", {
+      class: "ru-subjtab", type: "button", role: "tab", "aria-selected": String(t.key === cur), "data-subject": t.key, text: t.label,
       onclick: (e) => {
-        if (k === cur) return;
-        cur = k; this.st.set("subject", k);
-        bar.querySelectorAll(".ru-subjtab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.subject === k)));
-        fill(k); this.tick();
+        if (t.key === cur) return;
+        cur = t.key; this.st.set("subject", t.key);
+        bar.querySelectorAll(".ru-subjtab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.subject === t.key)));
+        fill(t.key); this.tick();
         e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
       } })));
     fill(cur);
@@ -853,7 +884,12 @@
     "Everyday things": "everyday things money price" };
   const DECK_WORDS = { transfers: "football soccer transfer", cricketruns: "cricket ipl", olympics: "olympic olympics medal gold", nbapoints: "basketball nba",
     tennisprize: "tennis", f1points: "formula one f1 racing cars", stadiums: "football soccer stadium", boxoffice: "marvel hollywood box office", followers: "instagram",
-    streams: "spotify", gamesales: "playstation nintendo xbox", population: "people" };
+    streams: "spotify", gamesales: "playstation nintendo xbox", population: "people",
+    iplruns: "cricket ipl t20", iplauction: "cricket ipl auction t20", cricketgrounds: "cricket stadium ground", worldcupgoals: "football soccer world cup fifa",
+    clubfollowers: "football soccer club instagram", clubsfounded: "football soccer club", bollywoodstars: "bollywood hindi india indian instagram",
+    bollywoodviews: "bollywood hindi india indian youtube song", bollywoodyears: "bollywood hindi india indian film movie", indiabox: "bollywood india indian box office",
+    kpopviews: "kpop k-pop korea korean youtube", kpopfollowers: "kpop k-pop korea korean instagram", kpopdebut: "kpop k-pop korea korean band",
+    mvviews: "youtube music video", ytsubs: "youtube youtuber", tours: "concert tour music", pokemon: "pokemon nintendo game" };
   App.prototype.findWords = function (dk, group) {
     return [dk.name, dk.property || "", tx(group.name), WORDS[group.name] || "", DECK_WORDS[dk.id] || "", (dk.cards || []).map((c) => c.label).join(" ")].join(" ").toLowerCase();
   };
@@ -886,7 +922,7 @@
     w = w || this.way();
     const best = this.bestIn(w, level, dk.id), medal = w === "classic" ? MEDALS.find(([n]) => best >= n) : null;
     return h("button", { class: "ru-cat", type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": this.findWords(dk, group),
-      "aria-label": dk.name + (dk.top && dk.bottom ? ": " + rangeOf(dk) : "") + (best ? ", " + (w === "rush" ? tx("best {n} right in Rush", { n: best }) : w === "tot" ? tx("best {n} in a row in Higher", { n: best }) : tx("best {n} in a row", { n: best })) + (medal ? ", " + medalName(medal[1]) : "") : ""),
+      "aria-label": dk.name + (dk.top && dk.bottom ? ": " + rangeOf(dk) : "") + (best ? ", " + (w === "rush" ? tx("best {n} right in Rush", { n: best }) : w === "tot" ? tx("best {n} in a row in Classic", { n: best }) : tx("best {n} in a row", { n: best })) + (medal ? ", " + medalName(medal[1]) : "") : ""),
       "data-quick": quick ? "true" : null, onclick: (e) => this.playCategory(dk, e.currentTarget) },
       win(dk.id, 64),
       h("span", { class: "ru-cat-name", "data-long": dk.name.length > (I.lang === "en" ? 17 : 13) ? "true" : null, text: dk.name }),
@@ -934,7 +970,17 @@
     albumsales: { q: "Which sold more?", than: "Sold more than", the: "sales" }, gamesales: { q: "Which sold more?", than: "Sold more than", the: "sales" }, followers: { q: "Who has more followers?", than: "More followers than", the: "followers" },
     streams: { q: "Which has more streams?", than: "More streams than", the: "streams" }, population: { q: "Which has more people?", than: "More people than", the: "people" }, stadiums: { q: "Which is bigger?", than: "Bigger than", more: "bigger" },
     caffeine: { q: "Which has more caffeine?", than: "More caffeine than", the: "caffeine" }, calories: { q: "Which has more calories?", than: "More calories than", the: "calories" }, duration: { q: "Which lasts longer?", than: "Lasts longer than", more: "longer" },
-    preptime: { q: "Which takes longer?", than: "Takes longer than", more: "longer" }, sugar: { q: "Which has more sugar?", than: "More sugar than", the: "sugar" }, water: { q: "Which uses more water?", than: "Uses more water than", the: "water" }
+    preptime: { q: "Which takes longer?", than: "Takes longer than", more: "longer" }, sugar: { q: "Which has more sugar?", than: "More sugar than", the: "sugar" }, water: { q: "Which uses more water?", than: "Uses more water than", the: "water" },
+    // Round 9, Stage 2: the fan packs and the new worldwide categories.
+    worldcupgoals: { q: "Which scored more goals?", than: "More goals than", the: "goals" }, clubfollowers: { q: "Which has more followers?", than: "More followers than", the: "followers" },
+    clubsfounded: { q: "Which is newer?", than: "Newer than" }, cricketgrounds: { q: "Which is bigger?", than: "Bigger than", more: "bigger" },
+    iplruns: { q: "Who scored more runs?", than: "More runs than", the: "runs" }, iplauction: { q: "Who cost more?", than: "Cost more than", the: "price" },
+    bollywoodstars: { q: "Who has more followers?", than: "More followers than", the: "followers" }, bollywoodviews: { q: "Which has more views?", than: "More views than", the: "views" },
+    bollywoodyears: { q: "Which is newer?", than: "Newer than" }, indiabox: { q: "Which made more?", than: "Earned more than", the: "box office" },
+    kpopviews: { q: "Which has more views?", than: "More views than", the: "views" }, kpopfollowers: { q: "Who has more followers?", than: "More followers than", the: "followers" },
+    kpopdebut: { q: "Who debuted later?", than: "Debuted later than" }, mvviews: { q: "Which has more views?", than: "More views than", the: "views" },
+    tours: { q: "Which tour made more?", than: "Earned more than", the: "gross" }, ytsubs: { q: "Which has more subscribers?", than: "More subscribers than", the: "subscribers" },
+    pokemon: { q: "Which is stronger?", than: "Stronger than", more: "stronger" }
   };
   // By subject, people-first (his pick, 10 Nov 2026: subject tabs under Play, the full list below grouped the same way).
   const GROUP_ORDER = ["Sport", "Film and TV", "Music", "Games", "Celebrities", "World", "History", "Nature and science", "Food and drink", "Everyday things"]; // i18n-keys
@@ -1006,8 +1052,8 @@
       h("div", { class: "ru-ystats" }, stat(s.games, tnw(s.games, "game played", "games played")), stat(s.tiles, tnw(s.tiles, "tile placed", "tiles placed")), stat(pct, tx("placed right"))),
       h("div", { class: "ru-yhead" }, h("h2", { text: tx("Bests and medals") }), levels),
       h("section", { class: "ru-card ru-bests", "aria-label": tx("Your bests at {level}", { level: LEVEL_NAMES[lv] }) },
-        best(tx("Classic"), this.bestFor(lv), tx("in a row")), best(tx("World Tour"), this.tourBest(lv), tx("tiles right")),
-        best(tx("Rush"), bestOf("rush:best:"), tx("in 60 seconds")), best(tx("Higher"), bestOf("tot:best:"), tx("in a row"))),
+        best(tx("Trivia"), this.bestFor(lv), tx("in a row")), best(tx("World Tour"), this.tourBest(lv), tx("tiles right")),
+        best(tx("Rush"), bestOf("rush:best:"), tx("in 60 seconds")), best(tx("Classic"), bestOf("tot:best:"), tx("in a row"))),
       h("section", { class: "ru-card ru-medalcase", "aria-label": tx("Medals at {level}", { level: LEVEL_NAMES[lv] }) },
         h("div", { class: "hd" },
           h("p", null, rich("{count} categories with a medal", { count: h("b", { text: tx("{a} of {b}", { a: won.gold + won.silver + won.bronze, b: this.decks.length }) }) })),
@@ -1061,6 +1107,7 @@
     const dark = this.el.dataset.theme === "dark", less = !!this.reduce, facts = this.st.get("facts", true) !== false;
     this.page("settings", null, [
       pageHead(tx("Settings"), back),
+      this.o.install ? this.installCard(from) : null,
       label(tx("Game")),
       h("div", { class: "ru-card ru-setcard" }, this.soundControl(() => redraw("sound"))),
       h("div", { class: "ru-card ru-rows" },
@@ -1075,7 +1122,6 @@
         row("about", tx("About and sources"), tx("Where the numbers come from"), () => this.about()),
         this.o.reportEmail ? row("feedback", tx("Send feedback"), null, () => this.sendFeedback()) : null,
         h("a", { class: "ru-row", href: "https://triviw.vercel.app/privacy.html", target: "_blank", rel: "noopener", "data-act": "privacy" }, h("span", { class: "tx" }, h("b", { text: tx("Privacy policy") })), icon(PATH.next, 18, "currentColor", 2.4))),
-      this.o.install ? this.installCard(from) : null,
       this.accountRows ? this.accountRows(from) : null,
       label(tx("Your progress")),
       h("div", { class: "ru-card ru-rows" },
@@ -1084,45 +1130,84 @@
     ]);
   };
 
-  /* Once, from the second day of a streak: put the game on the home screen. Players who install a
-   * web game come back more; the Settings row is too far to find. Chrome and Edge install at once;
-   * on an iPhone or iPad it says Safari's two steps. "Not now" ends it for good. */
-  App.prototype.installNudge = function () {
-    if (!this.o.install || this.st.get("installNudge", "") || !root.isSecureContext || !("serviceWorker" in navigator)) return null;
+  /* How this browser can put the game on a home screen: "prompt" (Chrome, Edge, Android: one tap), "ios" (Safari's Share,
+   * then Add to Home Screen), "menu" (the browser's own menu), "inapp" (LinkedIn's, Facebook's or Instagram's own browser,
+   * which can't: open it in a real browser first), "no" (installed already, the iPhone app, or a browser that can't). */
+  App.prototype.installHow = function () {
+    const ua = navigator.userAgent || "";
     const standalone = (root.matchMedia && root.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
-    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    const s = this.streak ? this.streak() : { n: 0 };
-    if (standalone || (!installEvent && !ios) || (s.n || 0) < 2) return null;
-    const card = h("section", { class: "ru-nudge", "aria-label": tx("Add to your home screen") });
-    const steps = h("p", { class: "steps", hidden: true, text: tx("In Safari, tap Share, then Add to Home Screen") });
-    const done = (why) => { this.st.set("installNudge", why); card.remove(); };
-    card.append(
-      h("span", { class: "mk", "aria-hidden": "true" }, bars()),
-      h("span", { class: "tx" }, h("b", { text: tx("Put {title} on your home screen", { title: this.o.title }) }), h("small", { text: tx("Works offline") }), steps),
-      h("span", { class: "bt" },
-        h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "nudge-add", text: tx("Add"), onclick: async () => {
-          if (ios) { steps.hidden = false; this.st.set("installNudge", "shown"); }
-          else if (installEvent) { const ev = installEvent; installEvent = null; try { ev.prompt(); const r = await ev.userChoice; done(r && r.outcome === "accepted" ? "done" : "later"); } catch (e) { done("later"); } }
-        } }),
-        h("button", { class: "ru-plain", type: "button", "data-act": "nudge-no", "aria-label": tx("Not now"), onclick: () => done("no") }, icon(CROSS, 18, "currentColor", 2.8))));
-    return card;
+    if (!this.o.install || standalone || (root.TriviwNative && root.TriviwNative.on) || !root.isSecureContext || !("serviceWorker" in navigator)) return "no";
+    if (/LinkedInApp|FBAN|FBAV|Instagram|Line\/|MicroMessenger|Snapchat/i.test(ua)) return "inapp";
+    if (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "ios";
+    if (installEvent) return "prompt";
+    if (/Firefox/.test(ua) && !/Android/.test(ua)) return "no";
+    return "menu";
+  };
+  /* His note, 10 Nov 2026: "once anyone opens the website for the first time, ask them if they want to download. Keep the
+   * dialogue box consistent with the branding ... if they say they don't want to download, just tell them that they can do it
+   * later via settings". Asked once, on the first calm home screen: never before a first game (a shared link goes straight
+   * into it), never in a browser that can't install. */
+  App.prototype.askDownloadNow = function () {
+    if (this.st.get("dlAsked", null) || this.st.get("installNudge", "") === "done") return false;
+    const how = this.installHow();
+    if (how === "no" || how === "inapp") return false;
+    const seen = this.st.get("seen", null), d = new Date();
+    const today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    return (this.st.get("stats", {}).games || 0) >= 1 || (!!seen && seen !== today); // a first game played, or a later day's visit
+  };
+  App.prototype.downloadAsk = function () {
+    const how = this.installHow();
+    this.st.set("dlAsked", "shown");
+    let close;
+    const settle = () => { if (this.st.get("dlAsked", null) === "shown") { this.st.set("dlAsked", "later"); this.toast(tx("You can download it any time in Settings")); } };
+    const later = () => close();
+    const steps = (words) => h("div", { class: "ru-dlsteps" },
+      h("span", { class: "ic", "aria-hidden": "true" }, icon(PATH.share, 22, "currentColor", 2.4)), h("p", { text: words }),
+      h("button", { class: "ru-btn", type: "button", "data-act": "dl-ok", text: tx("Got it"), onclick: () => { this.st.set("dlAsked", "steps"); close(); } }));
+    const body = h("div", { class: "ru-dlbody" });
+    const go = async () => {
+      if (how === "prompt" && installEvent) {
+        const ev = installEvent; installEvent = null;
+        try { ev.prompt(); const r = await ev.userChoice; if (r && r.outcome === "accepted") { this.st.set("dlAsked", "done"); this.st.set("installNudge", "done"); close(); return; } } catch (e) { /* closed */ }
+        close();
+      } else refill(body, steps(how === "ios" ? tx("In Safari, tap Share, then Add to Home Screen") : tx("In your browser's menu, choose Install")));
+    };
+    refill(body,
+      h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "dl-yes", text: tx("Download"), onclick: go }),
+      h("button", { class: "ru-link ru-sheetalt", type: "button", "data-act": "dl-no", text: tx("Not now"), onclick: later }));
+    const panel = h("section", { class: "ru-sheet ru-dlask", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-dl-title" },
+      h("div", { class: "grab", "aria-hidden": "true" }),
+      h("span", { class: "ru-dlicon", "aria-hidden": "true" }, bars()),
+      h("h2", { id: "ru-dl-title", text: tx("Get the {title} app", { title: this.o.title }) }),
+      h("p", { class: "ru-fp-sub", text: tx("Play in one tap, even offline") }),
+      body);
+    close = this.overlay(panel, settle, false);
+  };
+  // A short line at the bottom of the screen that goes by itself.
+  App.prototype.toast = function (text) {
+    const old = this.el.querySelector(".ru-toast"); if (old) old.remove();
+    const t = h("div", { class: "ru-toast", role: "status", text: text });
+    this.el.append(t);
+    setTimeout(() => t.classList.add("out"), 3200);
+    setTimeout(() => t.remove(), 3600);
   };
 
-  // Installing puts the game on the home screen and lets it open with no connection.
+  // Settings: downloading the app, first on the page (his note: "Put the option to download in settings").
   App.prototype.installCard = function (from) {
-    const standalone = (root.matchMedia && root.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
-    if (standalone || !root.isSecureContext || !("serviceWorker" in navigator)) return null;
-    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    const info = (words, sub) => h("div", { class: "ru-row" }, h("span", { class: "tx" }, h("b", { text: words }), h("small", { text: sub })));
+    const how = this.installHow();
+    if (how === "no") return null;
+    const info = (words, sub) => h("div", { class: "ru-row ru-dlrow" }, h("span", { class: "ru-dlmark", "aria-hidden": "true" }, bars()), h("span", { class: "tx" }, h("b", { text: words }), h("small", { text: sub })));
     let body;
-    if (installEvent) {
-      body = h("button", { class: "ru-row", type: "button", "data-act": "install",
-        onclick: async () => { const ev = installEvent; installEvent = null; try { ev.prompt(); await ev.userChoice; } catch (e) { /* closed */ } this.settings(from); } },
-        h("span", { class: "tx" }, h("b", { text: tx("Install {title}", { title: this.o.title }) }), h("small", { text: tx("Works offline") })),
-        icon(PATH.next, 18, "currentColor", 2.4));
-    } else if (ios) body = info(tx("Add to your home screen"), tx("In Safari, tap Share, then Add to Home Screen"));
-    else body = info(tx("Add to your home screen"), tx("In your browser's menu, choose Install"));
-    return [label(tx("App")), h("div", { class: "ru-card ru-rows" }, body)];
+    if (how === "prompt") {
+      body = h("button", { class: "ru-row ru-dlrow", type: "button", "data-act": "install",
+        onclick: async () => { const ev = installEvent; installEvent = null; try { ev.prompt(); const r = await ev.userChoice; if (r && r.outcome === "accepted") this.st.set("installNudge", "done"); } catch (e) { /* closed */ } this.settings(from); } },
+        h("span", { class: "ru-dlmark", "aria-hidden": "true" }, bars()),
+        h("span", { class: "tx" }, h("b", { text: tx("Download the app") }), h("small", { text: tx("Play in one tap, even offline") })),
+        h("span", { class: "ru-btn ru-btn-primary ru-dlgo", text: tx("Download") }));
+    } else if (how === "ios") body = info(tx("Download the app"), tx("In Safari, tap Share, then Add to Home Screen"));
+    else if (how === "inapp") body = info(tx("Download the app"), tx("Open this page in your browser to download the app"));
+    else body = info(tx("Download the app"), tx("In your browser's menu, choose Install"));
+    return [label(tx("App")), h("div", { class: "ru-card ru-rows ru-dlcard" }, body)];
   };
 
   App.prototype.about = function () {
@@ -2643,7 +2728,7 @@
   };
 
   // A game with friends, shared: every player's tower of answers side by side, in the colours of the mode played.
-  const WORLD_INK = { classic: "#4B2FD0", rush: "#BE1277", tot: "#0A6E7D" };
+  const WORLD_INK = { classic: "#4B2FD0", rush: "#C81E4B", tot: "#0B7A8A" };
   function drawLanes(canvas, data) {
     const W = canvas.width = 1080, H = canvas.height = 1920, x = canvas.getContext("2d");
     const font = (w, px) => w + " " + px + 'px Rubik, system-ui, sans-serif';

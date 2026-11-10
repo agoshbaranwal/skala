@@ -638,5 +638,8 @@
    "known": 1,
    "fact": "The first bowler to be ranked No. 1 in all three formats"
   }
+ ],
+ "packs": [
+  "cricket"
  ]
 }

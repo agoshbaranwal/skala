@@ -1,0 +1,674 @@
+{
+  "id": "ytsubs",
+  "name": "YouTube subscribers",
+  "group": "Celebrities",
+  "property": "Subscribers",
+  "top": "Most subscribed",
+  "bottom": "Least subscribed",
+  "format": {
+    "sig": 3
+  },
+  "cards": [
+    {
+      "id": "ytsubs-1",
+      "label": "MrBeast",
+      "detail": "American YouTuber of huge challenge videos",
+      "value": 526000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 1,
+      "fact": "Co-founded Team Trees, a fundraiser that has raised more than $24 million",
+      "factSource": "https://en.wikipedia.org/wiki/MrBeast"
+    },
+    {
+      "id": "ytsubs-2",
+      "label": "T-Series",
+      "detail": "Indian music label and film studio",
+      "value": 316000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 2,
+      "fact": "Its 1990 soundtrack for Aashiqui sold 20 million copies, an Indian record",
+      "factSource": "https://en.wikipedia.org/wiki/T-Series_(company)"
+    },
+    {
+      "id": "ytsubs-3",
+      "label": "Cocomelon",
+      "detail": "Animated nursery rhymes for small children",
+      "value": 203000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 2,
+      "fact": "Candle Media bought it in 2021 for $3 billion",
+      "factSource": "https://en.wikipedia.org/wiki/Cocomelon"
+    },
+    {
+      "id": "ytsubs-4",
+      "label": "Sony TV",
+      "detail": "Indian Hindi-language TV channel",
+      "value": 190000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 3,
+      "fact": "Went on air in 1995 and is owned by a division of Sony Pictures",
+      "factSource": "https://en.wikipedia.org/wiki/Sony_Entertainment_Television"
+    },
+    {
+      "id": "ytsubs-5",
+      "label": "Vlad and Niki",
+      "detail": "Young brothers who film play and toy videos",
+      "value": 151000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 3,
+      "fact": "Their family runs 21 YouTube channels in 18 languages",
+      "factSource": "https://en.wikipedia.org/wiki/Vlad_and_Niki"
+    },
+    {
+      "id": "ytsubs-6",
+      "label": "Alejo Igoa",
+      "detail": "Argentine YouTuber",
+      "value": 125000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 3,
+      "fact": "His 2026 live shows in Buenos Aires drew over 70,000 people across 7 nights",
+      "factSource": "https://en.wikipedia.org/wiki/Alejo_Igoa"
+    },
+    {
+      "id": "ytsubs-7",
+      "label": "WWE",
+      "detail": "American pro wrestling company",
+      "value": 114000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 1,
+      "fact": "Admitted in 1989 that its matches are scripted, to avoid sports regulators",
+      "factSource": "https://en.wikipedia.org/wiki/WWE"
+    },
+    {
+      "id": "ytsubs-8",
+      "label": "PewDiePie",
+      "detail": "Swedish gaming YouTuber",
+      "value": 109000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 1,
+      "fact": "Became the most-subscribed channel on YouTube in August 2013",
+      "factSource": "https://en.wikipedia.org/wiki/PewDiePie"
+    },
+    {
+      "id": "ytsubs-9",
+      "label": "Blackpink",
+      "detail": "South Korean girl group",
+      "value": 102000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 1,
+      "fact": "Ddu-Du Ddu-Du was the first video by a Korean group to pass 2 billion views",
+      "factSource": "https://en.wikipedia.org/wiki/Blackpink"
+    },
+    {
+      "id": "ytsubs-10",
+      "label": "BANGTANTV (BTS)",
+      "detail": "Channel of the South Korean boy band BTS",
+      "value": 86400000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 1,
+      "fact": "BTS stands for Bangtan Sonyeondan, meaning Bulletproof Boy Scouts",
+      "factSource": "https://en.wikipedia.org/wiki/BTS"
+    },
+    {
+      "id": "ytsubs-11",
+      "label": "Mark Rober",
+      "detail": "American science YouTuber and engineer",
+      "value": 86000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 2,
+      "fact": "Spent seven of his nine years at NASA working on the Curiosity rover",
+      "factSource": "https://en.wikipedia.org/wiki/Mark_Rober"
+    },
+    {
+      "id": "ytsubs-12",
+      "label": "Pinkfong",
+      "detail": "Korean kids' brand behind Baby Shark",
+      "value": 85400000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 2,
+      "fact": "Its Baby Shark Dance is YouTube's most-viewed video, with over 17 billion views",
+      "factSource": "https://en.wikipedia.org/wiki/Pinkfong"
+    },
+    {
+      "id": "ytsubs-13",
+      "label": "Cristiano Ronaldo",
+      "detail": "Portuguese football star's own channel",
+      "value": 83700000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 1,
+      "fact": "Opened in 2024, it was the fastest channel ever to hit a million subscribers",
+      "factSource": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+    },
+    {
+      "id": "ytsubs-14",
+      "label": "5-Minute Crafts",
+      "detail": "Do-it-yourself tips and life hacks",
+      "value": 80500000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 2,
+      "fact": "It is also the fifth most-followed page on Facebook",
+      "factSource": "https://en.wikipedia.org/wiki/5-Minute_Crafts"
+    },
+    {
+      "id": "ytsubs-15",
+      "label": "Justin Bieber",
+      "detail": "Canadian pop singer",
+      "value": 79600000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 1,
+      "fact": "First artist to hold the top three spots of the UK singles chart at once",
+      "factSource": "https://en.wikipedia.org/wiki/Justin_Bieber"
+    },
+    {
+      "id": "ytsubs-16",
+      "label": "Issei",
+      "detail": "Japanese comedy creator on YouTube and TikTok",
+      "value": 75600000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 3,
+      "fact": "Named in Forbes Japan's 30 Under 30 list in 2025",
+      "factSource": "https://en.wikipedia.org/wiki/Issei_(internet_personality)"
+    },
+    {
+      "id": "ytsubs-17",
+      "label": "Har Pal Geo",
+      "detail": "Pakistani Urdu-language TV entertainment channel",
+      "value": 74500000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 3,
+      "fact": "The channel's regular broadcasts began on 1 October 2002",
+      "factSource": "https://en.wikipedia.org/wiki/Geo_Entertainment"
+    },
+    {
+      "id": "ytsubs-18",
+      "label": "KondZilla",
+      "detail": "Brazilian director of funk music videos",
+      "value": 68200000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 3,
+      "fact": "He also created and directed the Netflix drama Sintonia",
+      "factSource": "https://en.wikipedia.org/wiki/KondZilla"
+    },
+    {
+      "id": "ytsubs-19",
+      "label": "Eminem",
+      "detail": "American rapper",
+      "value": 67500000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 1,
+      "fact": "The Eminem Show is the best-selling hip-hop album of all time",
+      "factSource": "https://en.wikipedia.org/wiki/Eminem"
+    },
+    {
+      "id": "ytsubs-20",
+      "label": "Taylor Swift",
+      "detail": "American singer-songwriter",
+      "value": 63500000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 1,
+      "fact": "The highest-grossing live music artist and the wealthiest female musician",
+      "factSource": "https://en.wikipedia.org/wiki/Taylor_Swift"
+    },
+    {
+      "id": "ytsubs-21",
+      "label": "Dude Perfect",
+      "detail": "Texan trick-shot and sports comedy group",
+      "value": 62900000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 2,
+      "fact": "The five members met as roommates at Texas A&M University",
+      "factSource": "https://en.wikipedia.org/wiki/Dude_Perfect"
+    },
+    {
+      "id": "ytsubs-22",
+      "label": "IShowSpeed",
+      "detail": "American live streamer",
+      "value": 62300000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 2,
+      "fact": "Began touring the world in 2024, livestreaming from country after country",
+      "factSource": "https://en.wikipedia.org/wiki/IShowSpeed"
+    },
+    {
+      "id": "ytsubs-23",
+      "label": "Masha and the Bear",
+      "detail": "Russian-language channel of the kids' cartoon",
+      "value": 60700000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 2,
+      "fact": "One episode, Recipe for Disaster, has over 4.6 billion views",
+      "factSource": "https://en.wikipedia.org/wiki/Masha_and_the_Bear"
+    },
+    {
+      "id": "ytsubs-24",
+      "label": "Ed Sheeran",
+      "detail": "English singer-songwriter",
+      "value": 59300000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 1,
+      "fact": "His album Divide was the world's best-selling album of 2017",
+      "factSource": "https://en.wikipedia.org/wiki/Ed_Sheeran"
+    },
+    {
+      "id": "ytsubs-25",
+      "label": "Billie Eilish",
+      "detail": "American singer-songwriter",
+      "value": 58700000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 1,
+      "fact": "Has twice won the Oscar for Best Original Song",
+      "factSource": "https://en.wikipedia.org/wiki/Billie_Eilish"
+    },
+    {
+      "id": "ytsubs-26",
+      "label": "Ariana Grande",
+      "detail": "American singer and actress",
+      "value": 58300000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 1,
+      "fact": "Played Cat Valentine in the Nickelodeon series Victorious",
+      "factSource": "https://en.wikipedia.org/wiki/Ariana_Grande"
+    },
+    {
+      "id": "ytsubs-27",
+      "label": "JuegaGerman",
+      "detail": "Chilean YouTuber's gaming channel",
+      "value": 56900000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 3,
+      "fact": "In 2024 it became the first Hispanic channel to pass 50 million subscribers",
+      "factSource": "https://en.wikipedia.org/wiki/Germ%C3%A1n_Garmendia"
+    },
+    {
+      "id": "ytsubs-28",
+      "label": "ABS-CBN Entertainment",
+      "detail": "Philippine TV network's entertainment arm",
+      "value": 55400000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 3,
+      "fact": "Has sold over 50,000 hours of its shows, mostly dramas, to over 50 countries",
+      "factSource": "https://en.wikipedia.org/wiki/ABS-CBN_Studios"
+    },
+    {
+      "id": "ytsubs-29",
+      "label": "Jess No Limit",
+      "detail": "Indonesian gaming YouTuber",
+      "value": 54600000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 3,
+      "fact": "Holds Guinness records for the most-subscribed Indonesian-language channel",
+      "factSource": "https://en.wikipedia.org/wiki/Jess_No_Limit"
+    },
+    {
+      "id": "ytsubs-30",
+      "label": "Shakira",
+      "detail": "Colombian singer",
+      "value": 54500000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 1,
+      "fact": "Laundry Service sold over 13 million copies, a record for a female Latin artist",
+      "factSource": "https://en.wikipedia.org/wiki/Shakira"
+    },
+    {
+      "id": "ytsubs-31",
+      "label": "Bad Bunny",
+      "detail": "Puerto Rican rapper and singer",
+      "value": 53400000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-subscribed_YouTube_channels&oldid=1384687171",
+      "known": 1,
+      "fact": "El Último Tour Del Mundo was the first all-Spanish album to top the US chart",
+      "factSource": "https://en.wikipedia.org/wiki/Bad_Bunny"
+    },
+    {
+      "id": "ytsubs-32",
+      "label": "Kimberly Loaiza",
+      "detail": "Mexican singer and YouTuber",
+      "value": 47600000,
+      "source": "https://web.archive.org/web/20261015022933/https://www.youtube.com/@KimberlyLoaiza",
+      "known": 3,
+      "fact": "In 2020 she was the seventh most-followed person on TikTok",
+      "factSource": "https://en.wikipedia.org/wiki/Kimberly_Loaiza"
+    },
+    {
+      "id": "ytsubs-33",
+      "label": "Katy Perry",
+      "detail": "American pop singer",
+      "value": 47400000,
+      "source": "https://web.archive.org/web/20261020152411/https://www.youtube.com/@KatyPerry",
+      "known": 1,
+      "fact": "Teenage Dream is the only album by a woman with five US number-one singles",
+      "factSource": "https://en.wikipedia.org/wiki/Katy_Perry"
+    },
+    {
+      "id": "ytsubs-34",
+      "label": "Rihanna",
+      "detail": "Barbadian singer and businesswoman",
+      "value": 46500000,
+      "source": "https://web.archive.org/web/20261006144834/https://www.youtube.com/@rihanna",
+      "known": 1,
+      "fact": "Umbrella, Take a Bow and Disturbia were all US number ones",
+      "factSource": "https://en.wikipedia.org/wiki/Rihanna"
+    },
+    {
+      "id": "ytsubs-35",
+      "label": "Bruno Mars",
+      "detail": "American singer-songwriter",
+      "value": 44600000,
+      "source": "https://web.archive.org/web/20261024120108/https://www.youtube.com/@brunomars",
+      "known": 1,
+      "fact": "As a child in Hawaii he was known for impersonating Elvis Presley",
+      "factSource": "https://en.wikipedia.org/wiki/Bruno_Mars"
+    },
+    {
+      "id": "ytsubs-36",
+      "label": "Michael Jackson",
+      "detail": "The King of Pop's official channel",
+      "value": 41600000,
+      "source": "https://web.archive.org/web/20261015005625/https://www.youtube.com/@MichaelJackson",
+      "known": 1,
+      "fact": "Made his public debut at six, singing lead in the Jackson 5",
+      "factSource": "https://en.wikipedia.org/wiki/Michael_Jackson"
+    },
+    {
+      "id": "ytsubs-37",
+      "label": "Mr Bean",
+      "detail": "Rowan Atkinson's almost silent comic character",
+      "value": 36100000,
+      "source": "https://web.archive.org/web/20261101100844/https://www.youtube.com/@MrBean",
+      "known": 1,
+      "fact": "The original TV series had only 14 episodes, from 1990 to 1995",
+      "factSource": "https://en.wikipedia.org/wiki/Mr._Bean"
+    },
+    {
+      "id": "ytsubs-38",
+      "label": "FIFA",
+      "detail": "World football's governing body",
+      "value": 36000000,
+      "source": "https://web.archive.org/web/20261031144113/https://www.youtube.com/@fifa",
+      "known": 1,
+      "fact": "Founded in 1904 by eight European associations, it now has 211 members",
+      "factSource": "https://en.wikipedia.org/wiki/FIFA"
+    },
+    {
+      "id": "ytsubs-39",
+      "label": "Selena Gomez",
+      "detail": "American actress and singer",
+      "value": 35800000,
+      "source": "https://web.archive.org/web/20261020124636/https://www.youtube.com/@selenagomez",
+      "known": 1,
+      "fact": "Played Alex Russo in the Disney Channel sitcom Wizards of Waverly Place",
+      "factSource": "https://en.wikipedia.org/wiki/Selena_Gomez"
+    },
+    {
+      "id": "ytsubs-40",
+      "label": "Netflix",
+      "detail": "Streaming service for films and series",
+      "value": 33800000,
+      "source": "https://web.archive.org/web/20261101050201/https://www.youtube.com/@Netflix",
+      "known": 1,
+      "fact": "Began as a DVD-by-mail rental service; streaming arrived in 2007",
+      "factSource": "https://en.wikipedia.org/wiki/Netflix"
+    },
+    {
+      "id": "ytsubs-41",
+      "label": "Adele",
+      "detail": "English singer",
+      "value": 33500000,
+      "source": "https://web.archive.org/web/20261023092212/https://www.youtube.com/@adele",
+      "known": 1,
+      "fact": "Her album 21 is the best-selling album of the 21st century",
+      "factSource": "https://en.wikipedia.org/wiki/Adele"
+    },
+    {
+      "id": "ytsubs-42",
+      "label": "Lady Gaga",
+      "detail": "American singer and actress",
+      "value": 30900000,
+      "source": "https://web.archive.org/web/20261020101811/https://www.youtube.com/@LadyGaga",
+      "known": 1,
+      "fact": "Born This Way sold 1.1 million copies in the US in its first week",
+      "factSource": "https://en.wikipedia.org/wiki/Lady_Gaga"
+    },
+    {
+      "id": "ytsubs-43",
+      "label": "Coldplay",
+      "detail": "British rock band",
+      "value": 28700000,
+      "source": "https://web.archive.org/web/20261101112306/https://www.youtube.com/@coldplay",
+      "known": 1,
+      "fact": "First called Big Fat Noises, then Starfish, before settling on Coldplay",
+      "factSource": "https://en.wikipedia.org/wiki/Coldplay"
+    },
+    {
+      "id": "ytsubs-44",
+      "label": "FC Barcelona",
+      "detail": "Spanish football club",
+      "value": 27800000,
+      "source": "https://web.archive.org/web/20261101070221/https://www.youtube.com/@FCBarcelona",
+      "known": 1,
+      "fact": "Its motto is Més que un club, Catalan for More than a club",
+      "factSource": "https://en.wikipedia.org/wiki/FC_Barcelona"
+    },
+    {
+      "id": "ytsubs-45",
+      "label": "Dua Lipa",
+      "detail": "English pop singer",
+      "value": 25500000,
+      "source": "https://web.archive.org/web/20261101022036/https://www.youtube.com/@dualipa",
+      "known": 1,
+      "fact": "One Kiss, with Calvin Harris, was the UK's best-selling song of 2018",
+      "factSource": "https://en.wikipedia.org/wiki/Dua_Lipa"
+    },
+    {
+      "id": "ytsubs-46",
+      "label": "Real Madrid",
+      "detail": "Spanish football club",
+      "value": 21500000,
+      "source": "https://web.archive.org/web/20261031122159/https://www.youtube.com/@realmadrid",
+      "known": 1,
+      "fact": "In 2024 it became the first football club to earn €1 billion in revenue",
+      "factSource": "https://en.wikipedia.org/wiki/Real_Madrid_CF"
+    },
+    {
+      "id": "ytsubs-47",
+      "label": "NASA",
+      "detail": "US space agency",
+      "value": 15100000,
+      "source": "https://web.archive.org/web/20261101201611/https://www.youtube.com/@NASA",
+      "known": 1,
+      "fact": "Runs ten field centres across the United States",
+      "factSource": "https://en.wikipedia.org/wiki/NASA"
+    },
+    {
+      "id": "ytsubs-48",
+      "label": "Madonna",
+      "detail": "American singer, the Queen of Pop",
+      "value": 8380000,
+      "source": "https://web.archive.org/web/20261026195657/https://www.youtube.com/@madonna",
+      "known": 1,
+      "fact": "Moved to New York in 1978 to dance, then played drums in a rock band",
+      "factSource": "https://en.wikipedia.org/wiki/Madonna"
+    },
+    {
+      "id": "ytsubs-49",
+      "label": "Burna Boy",
+      "detail": "Nigerian Afrobeats singer",
+      "value": 7480000,
+      "source": "https://web.archive.org/web/20261020144929/https://www.youtube.com/@BurnaBoy",
+      "known": 2,
+      "fact": "His album Twice as Tall won the Grammy for Best World Music Album",
+      "factSource": "https://en.wikipedia.org/wiki/Burna_Boy"
+    },
+    {
+      "id": "ytsubs-50",
+      "label": "Zach King",
+      "detail": "American maker of magic-trick videos",
+      "value": 43600000,
+      "source": "https://en.wikipedia.org/w/index.php?title=Zach_King&oldid=1384662185",
+      "known": 2,
+      "fact": "First found fame on Vine in 2013 with six-second magic videos",
+      "factSource": "https://en.wikipedia.org/wiki/Zach_King"
+    },
+    {
+      "id": "ytsubs-51",
+      "label": "Markiplier",
+      "detail": "American gaming YouTuber",
+      "value": 39000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=Markiplier&oldid=1383314883",
+      "known": 2,
+      "fact": "Rose to fame playing indie horror games such as Five Nights at Freddy's",
+      "factSource": "https://en.wikipedia.org/wiki/Markiplier"
+    },
+    {
+      "id": "ytsubs-52",
+      "label": "Li Ziqi",
+      "detail": "Chinese maker of rural food and craft videos",
+      "value": 32700000,
+      "source": "https://en.wikipedia.org/w/index.php?title=Li_Ziqi_(vlogger)&oldid=1373987917",
+      "known": 2,
+      "fact": "Holds the Guinness record for the most-subscribed Chinese-language channel",
+      "factSource": "https://en.wikipedia.org/wiki/Li_Ziqi_(vlogger)"
+    },
+    {
+      "id": "ytsubs-53",
+      "label": "BB Ki Vines",
+      "detail": "Indian comedy channel of Bhuvan Bam",
+      "value": 26500000,
+      "source": "https://en.wikipedia.org/w/index.php?title=Bhuvan_Bam&oldid=1380579607",
+      "known": 3,
+      "fact": "He plays almost every role in his sketches, filmed on a phone's front camera",
+      "factSource": "https://en.wikipedia.org/wiki/Bhuvan_Bam"
+    },
+    {
+      "id": "ytsubs-54",
+      "label": "Kurzgesagt",
+      "detail": "German studio of animated science videos",
+      "value": 25600000,
+      "source": "https://en.wikipedia.org/w/index.php?title=Kurzgesagt&oldid=1380173759",
+      "known": 2,
+      "fact": "Its name is German for In a nutshell; Steve Taylor narrates the videos",
+      "factSource": "https://en.wikipedia.org/wiki/Kurzgesagt"
+    },
+    {
+      "id": "ytsubs-55",
+      "label": "How Ridiculous",
+      "detail": "Australian trick-shot channel from Perth",
+      "value": 24000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=How_Ridiculous&oldid=1373718230",
+      "known": 3,
+      "fact": "Drops things from about 45 metres up, from bowling balls to a small plane",
+      "factSource": "https://en.wikipedia.org/wiki/How_Ridiculous"
+    },
+    {
+      "id": "ytsubs-56",
+      "label": "HikakinTV",
+      "detail": "Japanese YouTuber and beatboxer",
+      "value": 19800000,
+      "source": "https://en.wikipedia.org/w/index.php?title=Hikakin&oldid=1383315206",
+      "known": 3,
+      "fact": "His 2010 Super Mario Beatbox drew over a million views in a week",
+      "factSource": "https://en.wikipedia.org/wiki/Hikakin"
+    },
+    {
+      "id": "ytsubs-57",
+      "label": "Lofi Girl",
+      "detail": "French 24/7 lo-fi music livestream",
+      "value": 15800000,
+      "source": "https://en.wikipedia.org/w/index.php?title=Lofi_Girl&oldid=1382508084",
+      "known": 2,
+      "fact": "The animated girl studying in her room is officially named Jade",
+      "factSource": "https://en.wikipedia.org/wiki/Lofi_Girl"
+    },
+    {
+      "id": "ytsubs-58",
+      "label": "Gims",
+      "detail": "Congolese-born French rapper",
+      "value": 14300000,
+      "source": "https://en.wikipedia.org/w/index.php?title=Gims&oldid=1382893088",
+      "known": 3,
+      "fact": "His first solo album, Subliminal, sold over a million copies",
+      "factSource": "https://en.wikipedia.org/wiki/Gims"
+    },
+    {
+      "id": "ytsubs-59",
+      "label": "Nas Daily",
+      "detail": "Travel vlogger Nuseir Yassin",
+      "value": 14000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=Nas_Daily&oldid=1382680752",
+      "known": 3,
+      "fact": "Also runs Nas Academy, which trains people to become content creators",
+      "factSource": "https://en.wikipedia.org/wiki/Nas_Daily"
+    },
+    {
+      "id": "ytsubs-60",
+      "label": "Khaby Lame",
+      "detail": "Senegal-born Italian comedian",
+      "value": 12600000,
+      "source": "https://en.wikipedia.org/w/index.php?title=Khaby_Lame&oldid=1369376840",
+      "known": 2,
+      "fact": "Was a judge on Italia's Got Talent in 2023",
+      "factSource": "https://en.wikipedia.org/wiki/Khaby_Lame"
+    },
+    {
+      "id": "ytsubs-61",
+      "label": "Mark Angel Comedy",
+      "detail": "Nigerian comedy sketches",
+      "value": 9610000,
+      "source": "https://en.wikipedia.org/w/index.php?title=Mark_Angel_(comedian)&oldid=1374416989",
+      "known": 3,
+      "fact": "The first African comedy channel to reach one million subscribers",
+      "factSource": "https://en.wikipedia.org/wiki/Mark_Angel_(comedian)"
+    },
+    {
+      "id": "ytsubs-62",
+      "label": "Khan Academy",
+      "detail": "Free online lessons from a US nonprofit",
+      "value": 9490000,
+      "source": "https://en.wikipedia.org/w/index.php?title=Khan_Academy&oldid=1383860517",
+      "known": 2,
+      "fact": "Founded by Sal Khan in 2008, it is funded mainly by donations",
+      "factSource": "https://en.wikipedia.org/wiki/Khan_Academy"
+    },
+    {
+      "id": "ytsubs-63",
+      "label": "Troye Sivan",
+      "detail": "Australian singer and actor",
+      "value": 8220000,
+      "source": "https://en.wikipedia.org/w/index.php?title=Troye_Sivan&oldid=1381719424",
+      "known": 3,
+      "fact": "His EP TRXYE reached number five on the US album chart",
+      "factSource": "https://en.wikipedia.org/wiki/Troye_Sivan"
+    },
+    {
+      "id": "ytsubs-65",
+      "label": "Faouzia",
+      "detail": "Moroccan-Canadian singer",
+      "value": 3020000,
+      "source": "https://en.wikipedia.org/w/index.php?title=Faouzia&oldid=1384780488",
+      "known": 3,
+      "fact": "Born in Casablanca, she moved to Canada with her family as a child",
+      "factSource": "https://en.wikipedia.org/wiki/Faouzia"
+    },
+    {
+      "id": "ytsubs-66",
+      "label": "Da7ee7",
+      "detail": "Egyptian comic science show",
+      "value": 2460000,
+      "source": "https://en.wikipedia.org/w/index.php?title=Ahmed_El-Ghandour&oldid=1360175663",
+      "known": 3,
+      "fact": "Its host studied biology in Cairo and education at the University of Hong Kong",
+      "factSource": "https://en.wikipedia.org/wiki/Ahmed_El-Ghandour"
+    },
+    {
+      "id": "ytsubs-67",
+      "label": "Wode Maya",
+      "detail": "Ghanaian travel vlogger",
+      "value": 1950000,
+      "source": "https://en.wikipedia.org/w/index.php?title=Wode_Maya&oldid=1374257075",
+      "known": 3,
+      "fact": "His name is Chinese for Oh my God; he trained as an aeronautical engineer",
+      "factSource": "https://en.wikipedia.org/wiki/Wode_Maya"
+    }
+  ],
+  "since": "2026-11-11"
+}

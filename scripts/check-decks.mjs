@@ -10,7 +10,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const E = require("../src/engine.js");
-const MIN_CARDS = 45, MIN_EASY = 18, MIN_MEDIUM = 35, MIN_OBSCURE = 15, MAX_FACT = 110;
+const MAX_FACT = 80;
 const argv = process.argv.slice(2);
 const NEED_FACTS = argv.includes("--facts");
 
@@ -22,6 +22,9 @@ function problemsIn(deck) {
   const cards = deck.cards || [];
   // Every card is rated, and each level has enough to play: see the design notes.
   const rated = (n) => cards.filter((c) => c.known === n).length;
+  // A theme (his ruling, 10 Nov 2026) may be small: 20 tiles at least, with each level's share scaled to its size.
+  const T = deck.theme === true, n = cards.length;
+  const MIN_CARDS = T ? 20 : 45, MIN_EASY = T ? Math.max(8, Math.ceil(n / 3)) : 18, MIN_MEDIUM = T ? Math.ceil(n * 0.6) : 35, MIN_OBSCURE = T ? Math.max(5, Math.ceil(n / 4)) : 15;
   for (const c of cards) if (![1, 2, 3].includes(c.known)) problems.push(c.id + " (" + c.label + "): needs a rating, known: 1, 2 or 3");
   if (rated(1) < MIN_EASY) problems.push("only " + rated(1) + " well-known cards for Easy (at least " + MIN_EASY + ")");
   if (rated(1) + rated(2) < MIN_MEDIUM) problems.push("only " + (rated(1) + rated(2)) + " cards for Medium (at least " + MIN_MEDIUM + ")");

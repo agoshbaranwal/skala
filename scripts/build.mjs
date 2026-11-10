@@ -10,12 +10,12 @@ const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(1) + " KB (" + (zlib.gzi
 const banner = "/*! Triviw — put things in order. (c) Agosh Baranwal. */\n";
 
 // Each language is one file, fetched only by players who use it: the words of the game and every tile (i18n/<code>.json).
-const PREVIEW_WORDS = ["World Tour", "Rush", "Higher", "Classic", "You", "{game} trivia", "Mixed trivia", "Let's try our hand at {game} trivia", "Let's try our hand at mixed trivia", "{name} invited you", "Today's trivia", "Eight tiles today, can you get them all?", "Can you beat {n}?", "How well do you know {name}?", "Know me", "See if friends can guess your favourites", "Settle it", "Everyone ranks it, see who's the odd one out"];
+const PREVIEW_WORDS = ["World Tour", "Rush", "Trivia", "Classic", "Cricket", "Football", "Bollywood", "K-pop", "You", "{game} trivia", "Mixed trivia", "Let's try our hand at {game} trivia", "Let's try our hand at mixed trivia", "{name} invited you", "Today's trivia", "Eight tiles today, can you get them all?", "Can you beat {n}?", "How well do you know {name}?", "Know me", "See if friends can guess your favourites", "Settle it", "Everyone ranks it, see who's the odd one out"];
 const langs = fs.existsSync("i18n") ? fs.readdirSync("i18n").filter((f) => /^[a-z]{2}\.json$/.test(f)) : [];
 const langFiles = Object.fromEntries(langs.map((f) => [f.slice(0, 2), JSON.stringify(JSON.parse(fs.readFileSync("i18n/" + f, "utf8")))]));
 const langStamp = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);
 
-const js = banner + ["src/engine.js", "src/native.js", "src/art.js", "src/i18n.js", "src/ui.js", "src/flame.js", "src/more.js", "src/friends.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n")
+const js = banner + ["src/engine.js", "src/native.js", "src/icons.js", "src/art.js", "src/i18n.js", "src/ui.js", "src/flame.js", "src/more.js", "src/friends.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n")
   .replace('"__LANG_STAMPS__"', JSON.stringify(Object.fromEntries(Object.entries(langFiles).map(([c, t]) => [c, langStamp(t)]))));
 const css = banner + ["src/rankup.css", "src/more.css", "src/flame.css"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
 
@@ -25,7 +25,7 @@ const allDecks = index.decks.map((d) => JSON.parse(fs.readFileSync("decks/" + d.
 const decks = JSON.stringify({ decks: allDecks });
 // The picture on a shared link draws each category's own drawing in its own colours (api/og.mjs).
 {
-  const box = {}; vm.runInNewContext(fs.readFileSync("src/art.js", "utf8"), box);
+  const box = {}; vm.runInNewContext(fs.readFileSync("src/icons.js", "utf8") + "\n" + fs.readFileSync("src/art.js", "utf8"), box);
   const A = box.TriviwArt, ink = (c) => { const m = /rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)/.exec(c); return m ? '"#' + [m[1], m[2], m[3]].map((v) => (+v).toString(16).padStart(2, "0")).join("") + '" ' : '"' + c + '" '; };
   const op = (c, kind) => { const m = /rgba\([^)]*,\s*([\d.]+)\)/.exec(c); return m ? " " + kind + '-opacity="' + m[1] + '"' : ""; };
   const out = {};
@@ -48,7 +48,8 @@ fs.writeFileSync("api/names.json", JSON.stringify(Object.fromEntries(allDecks.ma
 // A guard: on 4 Nov 2026 a bad text replacement inflated the stylesheet to
 // 35 MB and the build shipped it. Refuse anything far past the real sizes, before writing.
 // What a phone downloads is the gzipped size: that is the budget that matters (raw has a loose cap).
-for (const [name, text, max, maxGz] of [["rankup.js", js, 480 * 1024, 145 * 1024], ["rankup.css", css, 145 * 1024, 30 * 1024], ["decks.json", decks, 2 * 1024 * 1024, 400 * 1024]]) {
+for (const [name, text, max, maxGz] of [["rankup.js", js, 520 * 1024, 155 * 1024], // 520 KB since Round 10: the category icons (src/icons.js, 28 KB)
+   ["rankup.css", css, 145 * 1024, 30 * 1024], ["decks.json", decks, 2 * 1024 * 1024, 400 * 1024]]) {
   if (Buffer.byteLength(text) > max) { console.error("build refused: dist/" + name + " is " + (Buffer.byteLength(text) / 1024).toFixed(0) + " KB, over " + max / 1024 + " KB"); process.exit(1); }
   const gz = zlib.gzipSync(text).length;
   if (gz > maxGz) { console.error("build refused: dist/" + name + " is " + (gz / 1024).toFixed(0) + " KB gzipped, over " + maxGz / 1024 + " KB"); process.exit(1); }

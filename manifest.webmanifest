@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Triviw",
   "short_name": "Triviw",
-  "description": "A daily trivia game: put things in order by price, speed, height, year and more. A new one every day, 38 categories, three ways to play, and a streak to keep.",
+  "description": "A daily trivia game: put things in order by price, speed, height, year and more. A new one every day, 61 categories, three ways to play, and a streak to keep.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/?from=app",

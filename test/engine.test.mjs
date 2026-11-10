@@ -392,7 +392,9 @@ test("today's category: past days never change, new decks count from their day, 
   const hard = ["melting", "water", "space", "horsepower", "depth"], seen = new Set();
   for (let t = Date.parse("2026-11-11T00:00:00Z"); t <= Date.parse("2028-12-31T00:00:00Z"); t += 86400000) { const id = E.dailyDeck(decks, day(t)).id; assert.ok(!hard.includes(id), day(t) + " " + id); seen.add(id); }
   decks.filter((d) => d.since).forEach((d) => assert.ok(d.since >= "2026-11-11", d.id + " was added after the first daily days, so its since must be later"));
-  assert.ok(seen.size >= decks.length - hard.length - 2, "over two years nearly every other deck has its day (" + seen.size + ")");
+  const daily = decks.filter((d) => d.daily !== false);
+  assert.ok(seen.size >= daily.length - hard.length - 2, "over two years nearly every other deck has its day (" + seen.size + ")");
+  decks.filter((d) => d.daily === false).forEach((d) => assert.ok(!seen.has(d.id), d.id + " is a fan pack's category: never everyone's Today's trivia"));
   const fake = decks.concat([{ id: "aaa", since: "2030-01-01", cards: [] }]);
   assert.equal(E.dailyDeck(fake, "2029-05-05").id, E.dailyDeck(decks, "2029-05-05").id, "a deck added later changes nothing before its day");
 });

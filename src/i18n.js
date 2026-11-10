@@ -212,6 +212,8 @@
       case "distance":
         if (Math.abs(v) < 1) return plain(v * 1000, sig) + (u.suffix[" m"] || " m");
         return compact(v, sig, f.compactFrom || 1e6) + (u.suffix[" km"] || " km");
+      case "crore": // outside English a crore means nothing: the same rupees, written the language's own way
+        return money(v * 1e7, sig, 1e6, "INR");
       default: {
         const from = f.compactFrom === undefined ? 1000 : f.compactFrom === null ? Infinity : f.compactFrom;
         if (CURRENCY[f.prefix]) return money(v, sig, from, CURRENCY[f.prefix]);

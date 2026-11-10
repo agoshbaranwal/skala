@@ -119,6 +119,7 @@ def fresh(c, url=BASE, clear=True, hints=False):
     if clear:
         c.eval("localStorage.clear(); return 1")
         if not hints: c.eval("localStorage.setItem('rankup:rankup:hintsSeen','true'); return 1")
+        c.eval("localStorage.setItem('rankup:rankup:dlAsked', '\"later\"'); return 1")  # asked about the download already (final.py round10 tests the ask)
         # Played today already, so the day's streak moment doesn't cover what these players tap.
         c.eval("""const d = new Date(), p = (n) => (n < 10 ? '0' : '') + n, t = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
           localStorage.setItem('rankup:rankup:streak', JSON.stringify({ n: 1, last: t, best: 1, freezes: 0, played: [t], frozen: [] })); return 1""")
@@ -365,7 +366,7 @@ def phone_home_hints():
         extra = c.eval("return [...document.querySelectorAll('.ru-today *')].filter(e => e.children.length === 0 && e.textContent.trim() && !e.closest('.ru-cal')).map(e => e.textContent.trim())")
         check(len(extra) == 3, f"today's box holds only its name, one line and Play {extra}")
         ways = c.eval("return [...document.querySelectorAll('.ru-way')].map(b => b.textContent.trim())")
-        check(ways == ["Classic", "Rush", "Higher"], f"three ways to play the one game, side by side {ways}")
+        check(ways == ["Trivia", "Rush", "Classic"], f"three ways to play the one game, side by side, by his names of 10 Nov 2026 {ways}")
         first = c.eval("""const bar = document.querySelector('.ru-tabs').getBoundingClientRect().top;
           return ['[data-play=daily]', '.ru-ways', '.ru-herobig', '.ru-heroplay'].map(q => document.querySelector(q).getBoundingClientRect().bottom <= bar)""")
         check(all(first), f"today's Play, the three modes, the rule and Play all show without scrolling {first}")
@@ -713,8 +714,9 @@ def phone_hub():
         c.eval("document.querySelector('[data-act=home]').click(); return 1"); wait_ready(c)
         medal = c.eval("const m=document.querySelector('.ru-region:not(.ru-quickrow) [data-deck=height] .ru-medal'); return m && [m.dataset.m, m.textContent]")
         check(medal is not None and medal[0] == "bronze" and int(medal[1]) >= 5, f"the Height card shows its bronze medal ({medal})")
-        recent = c.eval("return [...document.querySelectorAll('.ru-subjrow[data-subject=foryou] .ru-cat')].map(b => b.dataset.deck || b.dataset.act)")
-        check(recent[:2] == ["mix", "height"], f"For you leads with every category at once, then the one played last {recent}")
+        # Since Round 10 there is no For you (his note): each subject's row leads with every category at once, the easiest next.
+        row = c.eval("return [...document.querySelectorAll('.ru-subjrow .ru-cat')].map(b => b.dataset.deck || b.dataset.act)")
+        check(row[:1] == ["mix"], f"the row under the tabs leads with every category at once {row[:3]}")
         c.eval("document.querySelector('.ru-region:not(.ru-quickrow) [data-deck=height]').scrollIntoView({block: 'center'}); return 1"); time.sleep(0.3)
         shot(c, "phone-hub-medal.png"); contrast(c, "categories with a medal")
         pill = c.eval("return (document.querySelector('.ru-streakpill')||{}).textContent || ''")

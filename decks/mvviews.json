@@ -1,0 +1,744 @@
+{
+  "id": "mvviews",
+  "name": "Music videos on YouTube",
+  "group": "Music",
+  "property": "Views",
+  "top": "Most viewed",
+  "bottom": "Least viewed",
+  "format": {
+    "sig": 3
+  },
+  "cards": [
+    {
+      "id": "mvviews-1",
+      "label": "Baby Shark Dance",
+      "detail": "Pinkfong, 2016",
+      "value": 17280000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-viewed_YouTube_videos&oldid=1383147502",
+      "known": 1,
+      "fact": "In 2022 it became the first YouTube video to reach 10 billion views",
+      "factSource": "https://en.wikipedia.org/wiki/Baby_Shark"
+    },
+    {
+      "id": "mvviews-2",
+      "label": "Despacito",
+      "detail": "Luis Fonsi and Daddy Yankee, 2017",
+      "value": 9110000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-viewed_YouTube_videos&oldid=1383147502",
+      "known": 1,
+      "fact": "Its title means Slowly; it topped the charts in 47 countries",
+      "factSource": "https://en.wikipedia.org/wiki/Despacito"
+    },
+    {
+      "id": "mvviews-3",
+      "label": "See You Again",
+      "detail": "Wiz Khalifa and Charlie Puth, 2015",
+      "value": 7080000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-viewed_YouTube_videos&oldid=1383147502",
+      "known": 1,
+      "fact": "Written for the film Furious 7, it spent 12 weeks at number one in the US",
+      "factSource": "https://en.wikipedia.org/wiki/See_You_Again"
+    },
+    {
+      "id": "mvviews-4",
+      "label": "Shape of You",
+      "detail": "Ed Sheeran, 2017",
+      "value": 6790000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-viewed_YouTube_videos&oldid=1383147502",
+      "known": 1,
+      "fact": "It borrows from TLC's No Scrubs, so that song's writers share the credit",
+      "factSource": "https://en.wikipedia.org/wiki/Shape_of_You"
+    },
+    {
+      "id": "mvviews-5",
+      "label": "Axel F",
+      "detail": "Crazy Frog, 2005",
+      "value": 6140000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-viewed_YouTube_videos&oldid=1383147502",
+      "known": 2,
+      "fact": "A dance cover of the theme from the 1984 film Beverly Hills Cop",
+      "factSource": "https://en.wikipedia.org/wiki/Axel_F_(Crazy_Frog_recording)"
+    },
+    {
+      "id": "mvviews-6",
+      "label": "Gangnam Style",
+      "detail": "Psy, 2012",
+      "value": 6050000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-viewed_YouTube_videos&oldid=1383147502",
+      "known": 1,
+      "fact": "The title refers to the flashy, newly rich lifestyle of Seoul's Gangnam",
+      "factSource": "https://en.wikipedia.org/wiki/Gangnam_Style"
+    },
+    {
+      "id": "mvviews-7",
+      "label": "Uptown Funk",
+      "detail": "Mark Ronson and Bruno Mars, 2014",
+      "value": 5890000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-viewed_YouTube_videos&oldid=1383147502",
+      "known": 1,
+      "fact": "It grew out of a jam Bruno Mars and his band had been playing on tour",
+      "factSource": "https://en.wikipedia.org/wiki/Uptown_Funk"
+    },
+    {
+      "id": "mvviews-8",
+      "label": "Shree Hanuman Chalisa",
+      "detail": "Hindu devotional song from T-Series, 2011",
+      "value": 5670000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-viewed_YouTube_videos&oldid=1383147502",
+      "known": 3,
+      "fact": "The Hindu hymn of 40 verses was written by Tulsidas",
+      "factSource": "https://en.wikipedia.org/wiki/Hanuman_Chalisa"
+    },
+    {
+      "id": "mvviews-9",
+      "label": "Dame Tu Cosita",
+      "detail": "El Chombo and Cutty Ranks, 2018",
+      "value": 5600000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-viewed_YouTube_videos&oldid=1383147502",
+      "known": 3,
+      "fact": "First recorded in 1997, it was only released as a single in 2018",
+      "factSource": "https://en.wikipedia.org/wiki/Dame_Tu_Cosita"
+    },
+    {
+      "id": "mvviews-10",
+      "label": "Waka Waka (This Time for Africa)",
+      "detail": "Shakira, 2010",
+      "value": 4730000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-viewed_YouTube_videos&oldid=1383147502",
+      "known": 1,
+      "fact": "Official song of the 2010 World Cup in South Africa",
+      "factSource": "https://en.wikipedia.org/wiki/Waka_Waka_(This_Time_for_Africa)"
+    },
+    {
+      "id": "mvviews-11",
+      "label": "Counting Stars",
+      "detail": "OneRepublic, 2013",
+      "value": 4400000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-viewed_YouTube_videos&oldid=1383147502",
+      "known": 2,
+      "fact": "The video shows the band playing underneath a church service",
+      "factSource": "https://en.wikipedia.org/wiki/Counting_Stars"
+    },
+    {
+      "id": "mvviews-12",
+      "label": "Sugar",
+      "detail": "Maroon 5, 2015",
+      "value": 4370000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-viewed_YouTube_videos&oldid=1383147502",
+      "known": 2,
+      "fact": "In the video, Maroon 5 surprise couples by crashing real weddings",
+      "factSource": "https://en.wikipedia.org/wiki/Sugar_(Maroon_5_song)"
+    },
+    {
+      "id": "mvviews-13",
+      "label": "Roar",
+      "detail": "Katy Perry, 2013",
+      "value": 4300000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-viewed_YouTube_videos&oldid=1383147502",
+      "known": 1,
+      "fact": "The fifth-best-selling single in the world in 2013",
+      "factSource": "https://en.wikipedia.org/wiki/Roar_(song)"
+    },
+    {
+      "id": "mvviews-14",
+      "label": "Perfect",
+      "detail": "Ed Sheeran, 2017",
+      "value": 4140000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-viewed_YouTube_videos&oldid=1383147502",
+      "known": 1,
+      "fact": "A duet version with Beyoncé took it to number one in the UK",
+      "factSource": "https://en.wikipedia.org/wiki/Perfect_(Ed_Sheeran_song)"
+    },
+    {
+      "id": "mvviews-15",
+      "label": "Sorry",
+      "detail": "Justin Bieber, 2015",
+      "value": 4090000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-viewed_YouTube_videos&oldid=1383147502",
+      "known": 2,
+      "fact": "Bieber has said the song was about Selena Gomez",
+      "factSource": "https://en.wikipedia.org/wiki/Sorry_(Justin_Bieber_song)"
+    },
+    {
+      "id": "mvviews-16",
+      "label": "Let Her Go",
+      "detail": "Passenger, 2012",
+      "value": 4040000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-viewed_YouTube_videos&oldid=1383147502",
+      "known": 2,
+      "fact": "The English singer recorded it in Sydney with Australian musicians",
+      "factSource": "https://en.wikipedia.org/wiki/Let_Her_Go"
+    },
+    {
+      "id": "mvviews-17",
+      "label": "Girls Like You",
+      "detail": "Maroon 5 and Cardi B, 2018",
+      "value": 4000000000,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-viewed_YouTube_videos&oldid=1383147502",
+      "known": 2,
+      "fact": "Spent seven weeks at number one on the US Billboard Hot 100",
+      "factSource": "https://en.wikipedia.org/wiki/Girls_Like_You"
+    },
+    {
+      "id": "mvviews-18",
+      "label": "Faded",
+      "detail": "Alan Walker, 2015",
+      "value": 3940000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "A rework of his earlier track Fade, it topped Norway's chart for 14 weeks",
+      "factSource": "https://en.wikipedia.org/wiki/Faded_(Alan_Walker_song)"
+    },
+    {
+      "id": "mvviews-19",
+      "label": "Lean On",
+      "detail": "Major Lazer and DJ Snake with MØ, 2015",
+      "value": 3890000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "Its video was filmed in India, in the state of Maharashtra",
+      "factSource": "https://en.wikipedia.org/wiki/Lean_On"
+    },
+    {
+      "id": "mvviews-20",
+      "label": "The Gummy Bear Song",
+      "detail": "Gummibär, 2007",
+      "value": 3870000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 3,
+      "fact": "First released in Hungary, where it topped the ringtone chart for 8 months",
+      "factSource": "https://en.wikipedia.org/wiki/I'm_a_Gummy_Bear"
+    },
+    {
+      "id": "mvviews-21",
+      "label": "Bailando",
+      "detail": "Enrique Iglesias, 2014",
+      "value": 3800000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "Spent 41 weeks at number one on Billboard's Hot Latin Songs chart",
+      "factSource": "https://en.wikipedia.org/wiki/Bailando_(Enrique_Iglesias_song)"
+    },
+    {
+      "id": "mvviews-22",
+      "label": "Blank Space",
+      "detail": "Taylor Swift, 2014",
+      "value": 3770000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 1,
+      "fact": "Inspired by media gossip about Taylor Swift's love life",
+      "factSource": "https://en.wikipedia.org/wiki/Blank_Space"
+    },
+    {
+      "id": "mvviews-23",
+      "label": "Let It Go",
+      "detail": "Idina Menzel, from Frozen, 2013",
+      "value": 3630000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 1,
+      "fact": "Written by married songwriters Robert Lopez and Kristen Anderson-Lopez",
+      "factSource": "https://en.wikipedia.org/wiki/Let_It_Go"
+    },
+    {
+      "id": "mvviews-24",
+      "label": "Mi Gente",
+      "detail": "J Balvin and Willy William, 2017",
+      "value": 3620000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "A remake of Willy William's Voodoo Song, which went viral on Facebook",
+      "factSource": "https://en.wikipedia.org/wiki/Mi_Gente"
+    },
+    {
+      "id": "mvviews-25",
+      "label": "Baby",
+      "detail": "Justin Bieber and Ludacris, 2010",
+      "value": 3560000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 1,
+      "fact": "Christina Milian co-wrote it with Bieber, Ludacris and two producers",
+      "factSource": "https://en.wikipedia.org/wiki/Baby_(Justin_Bieber_song)"
+    },
+    {
+      "id": "mvviews-26",
+      "label": "We Don't Talk Anymore",
+      "detail": "Charlie Puth and Selena Gomez, 2016",
+      "value": 3490000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "Reached number one in Italy, Lebanon and Romania",
+      "factSource": "https://en.wikipedia.org/wiki/We_Don't_Talk_Anymore_(Charlie_Puth_song)"
+    },
+    {
+      "id": "mvviews-27",
+      "label": "Closer",
+      "detail": "The Chainsmokers and Halsey, 2016",
+      "value": 3370000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "Chainsmokers member Andrew Taggart had never sung lead on a song before",
+      "factSource": "https://en.wikipedia.org/wiki/Closer_(The_Chainsmokers_song)"
+    },
+    {
+      "id": "mvviews-28",
+      "label": "New Rules",
+      "detail": "Dua Lipa, 2017",
+      "value": 3260000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "Offered to Dua Lipa after other artists had turned it down",
+      "factSource": "https://en.wikipedia.org/wiki/New_Rules"
+    },
+    {
+      "id": "mvviews-29",
+      "label": "Hello",
+      "detail": "Adele, 2015",
+      "value": 3250000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 1,
+      "fact": "Written with Greg Kurstin, it was Adele's second UK number one",
+      "factSource": "https://en.wikipedia.org/wiki/Hello_(Adele_song)"
+    },
+    {
+      "id": "mvviews-30",
+      "label": "Stressed Out",
+      "detail": "Twenty One Pilots, 2015",
+      "value": 3190000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 3,
+      "fact": "The video shows the duo riding tricycles at drummer Josh Dun's home",
+      "factSource": "https://en.wikipedia.org/wiki/Stressed_Out"
+    },
+    {
+      "id": "mvviews-31",
+      "label": "The Lazy Song",
+      "detail": "Bruno Mars, 2011",
+      "value": 3180000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "Written on a day when Mars and his co-writers didn't feel like working",
+      "factSource": "https://en.wikipedia.org/wiki/The_Lazy_Song"
+    },
+    {
+      "id": "mvviews-32",
+      "label": "Rockabye",
+      "detail": "Clean Bandit with Sean Paul and Anne-Marie, 2016",
+      "value": 3170000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 3,
+      "fact": "Nods to the lullaby Rock-a-bye Baby; it was the UK's 2016 Christmas number one",
+      "factSource": "https://en.wikipedia.org/wiki/Rockabye_(song)"
+    },
+    {
+      "id": "mvviews-33",
+      "label": "Chantaje",
+      "detail": "Shakira and Maluma, 2016",
+      "value": 3150000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "The title is Spanish for Blackmail; the video was filmed in Barcelona",
+      "factSource": "https://en.wikipedia.org/wiki/Chantaje"
+    },
+    {
+      "id": "mvviews-34",
+      "label": "Con Calma",
+      "detail": "Daddy Yankee and Snow, 2019",
+      "value": 3140000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "A reworking of Snow's old hit Informer, with Snow himself on it",
+      "factSource": "https://en.wikipedia.org/wiki/Con_Calma"
+    },
+    {
+      "id": "mvviews-35",
+      "label": "Calma (Remix)",
+      "detail": "Pedro Capó and Farruko, 2018",
+      "value": 3110000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 3,
+      "fact": "Topped the charts in Italy and in 14 Latin American countries",
+      "factSource": "https://en.wikipedia.org/wiki/Calma_(song)"
+    },
+    {
+      "id": "mvviews-36",
+      "label": "Love the Way You Lie",
+      "detail": "Eminem and Rihanna, 2010",
+      "value": 3090000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 1,
+      "fact": "Skylar Grey wrote and recorded the first demo with producer Alex da Kid",
+      "factSource": "https://en.wikipedia.org/wiki/Love_the_Way_You_Lie"
+    },
+    {
+      "id": "mvviews-37",
+      "label": "Work from Home",
+      "detail": "Fifth Harmony and Ty Dolla Sign, 2016",
+      "value": 3060000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 3,
+      "fact": "Singer Daniel Bedingfield was one of its seven writers",
+      "factSource": "https://en.wikipedia.org/wiki/Work_from_Home_(song)"
+    },
+    {
+      "id": "mvviews-38",
+      "label": "Believer",
+      "detail": "Imagine Dragons, 2017",
+      "value": 2960000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 1,
+      "fact": "The video has singer Dan Reynolds boxing the actor Dolph Lundgren",
+      "factSource": "https://en.wikipedia.org/wiki/Believer_(Imagine_Dragons_song)"
+    },
+    {
+      "id": "mvviews-39",
+      "label": "Chandelier",
+      "detail": "Sia, 2014",
+      "value": 2910000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "Sia wrote it with Jesse Shatkin; it reached the top 5 in 20 countries",
+      "factSource": "https://en.wikipedia.org/wiki/Chandelier_(song)"
+    },
+    {
+      "id": "mvviews-40",
+      "label": "Rolling in the Deep",
+      "detail": "Adele, 2010",
+      "value": 2820000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 1,
+      "fact": "Adele called it a dark blues-y gospel disco tune",
+      "factSource": "https://en.wikipedia.org/wiki/Rolling_in_the_Deep"
+    },
+    {
+      "id": "mvviews-41",
+      "label": "Criminal",
+      "detail": "Natti Natasha and Ozuna, 2017",
+      "value": 2810000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 3,
+      "fact": "The most-watched music video by a female singer in 2017",
+      "factSource": "https://en.wikipedia.org/wiki/Criminal_(Natti_Natasha_and_Ozuna_song)"
+    },
+    {
+      "id": "mvviews-42",
+      "label": "A Thousand Years",
+      "detail": "Christina Perri, 2011",
+      "value": 2780000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "Written for the Twilight film Breaking Dawn, Part 1",
+      "factSource": "https://en.wikipedia.org/wiki/A_Thousand_Years"
+    },
+    {
+      "id": "mvviews-43",
+      "label": "Starboy",
+      "detail": "The Weeknd and Daft Punk, 2016",
+      "value": 2730000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "The French duo Daft Punk never had another US number one",
+      "factSource": "https://en.wikipedia.org/wiki/Starboy_(song)"
+    },
+    {
+      "id": "mvviews-44",
+      "label": "All About That Bass",
+      "detail": "Meghan Trainor, 2014",
+      "value": 2700000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "Meghan Trainor's debut single, written to promote body positivity",
+      "factSource": "https://en.wikipedia.org/wiki/All_About_That_Bass"
+    },
+    {
+      "id": "mvviews-45",
+      "label": "Alone",
+      "detail": "Marshmello, 2016",
+      "value": 2690000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 3,
+      "fact": "Climbed to a new US chart peak in 2019 after a concert inside Fortnite",
+      "factSource": "https://en.wikipedia.org/wiki/Alone_(Marshmello_song)"
+    },
+    {
+      "id": "mvviews-46",
+      "label": "Numb",
+      "detail": "Linkin Park, 2003",
+      "value": 2670000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 1,
+      "fact": "A remix with Jay-Z, Numb/Encore, won a Grammy",
+      "factSource": "https://en.wikipedia.org/wiki/Numb_(Linkin_Park_song)"
+    },
+    {
+      "id": "mvviews-47",
+      "label": "All of Me",
+      "detail": "John Legend, 2013",
+      "value": 2660000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "Dedicated to John Legend's wife, Chrissy Teigen",
+      "factSource": "https://en.wikipedia.org/wiki/All_of_Me_(John_Legend_song)"
+    },
+    {
+      "id": "mvviews-48",
+      "label": "Rude",
+      "detail": "Magic!, 2013",
+      "value": 2650000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 3,
+      "fact": "About a man whose girlfriend's father won't let him marry her",
+      "factSource": "https://en.wikipedia.org/wiki/Rude_(song)"
+    },
+    {
+      "id": "mvviews-49",
+      "label": "Mayores",
+      "detail": "Becky G and Bad Bunny, 2017",
+      "value": 2640000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 3,
+      "fact": "Topped the charts in Spain and in ten Latin American countries",
+      "factSource": "https://en.wikipedia.org/wiki/Mayores"
+    },
+    {
+      "id": "mvviews-50",
+      "label": "Somebody That I Used to Know",
+      "detail": "Gotye and Kimbra, 2011",
+      "value": 2620000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "Gotye wrote and recorded it at his parents' house in Victoria, Australia",
+      "factSource": "https://en.wikipedia.org/wiki/Somebody_That_I_Used_to_Know"
+    },
+    {
+      "id": "mvviews-51",
+      "label": "Te Boté (Remix)",
+      "detail": "Nio García, Casper Mágico, Bad Bunny and more, 2018",
+      "value": 2590000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 3,
+      "fact": "The title is Spanish for I Dumped You",
+      "factSource": "https://en.wikipedia.org/wiki/Te_Bot%C3%A9"
+    },
+    {
+      "id": "mvviews-52",
+      "label": "Party Rock Anthem",
+      "detail": "LMFAO, 2011",
+      "value": 2540000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "The best-selling single of all time in Australia",
+      "factSource": "https://en.wikipedia.org/wiki/Party_Rock_Anthem"
+    },
+    {
+      "id": "mvviews-53",
+      "label": "Wake Me Up",
+      "detail": "Avicii and Aloe Blacc, 2013",
+      "value": 2510000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "Its first live play, at a Miami dance festival, angered some fans",
+      "factSource": "https://en.wikipedia.org/wiki/Wake_Me_Up_(Avicii_song)"
+    },
+    {
+      "id": "mvviews-54",
+      "label": "Someone Like You",
+      "detail": "Adele, 2011",
+      "value": 2470000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 1,
+      "fact": "Only a piano, played by co-writer Dan Wilson, backs Adele's voice",
+      "factSource": "https://en.wikipedia.org/wiki/Someone_like_You_(Adele_song)"
+    },
+    {
+      "id": "mvviews-55",
+      "label": "November Rain",
+      "detail": "Guns N' Roses, 1992",
+      "value": 2410000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "At almost nine minutes, the longest song in the US top ten at the time",
+      "factSource": "https://en.wikipedia.org/wiki/November_Rain"
+    },
+    {
+      "id": "mvviews-56",
+      "label": "APT.",
+      "detail": "Rosé and Bruno Mars, 2024",
+      "value": 2390000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 1,
+      "fact": "Its chorus comes from the chant of a Korean drinking game",
+      "factSource": "https://en.wikipedia.org/wiki/APT._(song)"
+    },
+    {
+      "id": "mvviews-57",
+      "label": "Nunca Es Suficiente",
+      "detail": "Los Ángeles Azules and Natalia Lafourcade, 2018",
+      "value": 2380000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 3,
+      "fact": "First a 2015 pop song; the hit video is a 2018 cumbia version",
+      "factSource": "https://en.wikipedia.org/wiki/Nunca_Es_Suficiente"
+    },
+    {
+      "id": "mvviews-58",
+      "label": "Take On Me",
+      "detail": "a-ha, 1985",
+      "value": 2370000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 1,
+      "fact": "It flopped twice in the UK before a 1985 release reached number two",
+      "factSource": "https://en.wikipedia.org/wiki/Take_On_Me"
+    },
+    {
+      "id": "mvviews-59",
+      "label": "X (Equis)",
+      "detail": "Nicky Jam and J Balvin, 2018",
+      "value": 2330000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 3,
+      "fact": "Topped the charts in Spain, Italy and Portugal",
+      "factSource": "https://en.wikipedia.org/wiki/X_(Nicky_Jam_and_J_Balvin_song)"
+    },
+    {
+      "id": "mvviews-60",
+      "label": "Dance Monkey",
+      "detail": "Tones and I, 2019",
+      "value": 2280000000,
+      "source": "https://de.wikipedia.org/w/index.php?title=Liste_der_meistaufgerufenen_YouTube-Videos&oldid=271010680",
+      "known": 2,
+      "fact": "Spent a record 24 weeks at number one in Australia",
+      "factSource": "https://en.wikipedia.org/wiki/Dance_Monkey"
+    },
+    {
+      "id": "mvviews-61",
+      "label": "Kill This Love",
+      "detail": "Blackpink, 2019",
+      "value": 2249745001,
+      "source": "https://web.archive.org/web/20261101004122/https://www.youtube.com/watch?v=2S24-y0Ij3Y",
+      "known": 2,
+      "fact": "The first top-50 hit in the US and the UK by a female K-pop act",
+      "factSource": "https://en.wikipedia.org/wiki/Kill_This_Love"
+    },
+    {
+      "id": "mvviews-62",
+      "label": "Dynamite",
+      "detail": "BTS, 2020",
+      "value": 2159652618,
+      "source": "https://web.archive.org/web/20261031202124/https://www.youtube.com/watch?v=gdZLi9oWNZg",
+      "known": 1,
+      "fact": "BTS's first song recorded fully in English",
+      "factSource": "https://en.wikipedia.org/wiki/Dynamite_(BTS_song)"
+    },
+    {
+      "id": "mvviews-63",
+      "label": "Bohemian Rhapsody",
+      "detail": "Queen, 1975",
+      "value": 2111846209,
+      "source": "https://web.archive.org/web/20261029025441/https://www.youtube.com/watch?v=fJ9rUzIMcZQ",
+      "known": 1,
+      "fact": "Freddie Mercury called it a mock opera, built from three songs he wrote",
+      "factSource": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody"
+    },
+    {
+      "id": "mvviews-64",
+      "label": "Bad Romance",
+      "detail": "Lady Gaga, 2009",
+      "value": 2091725786,
+      "source": "https://web.archive.org/web/20261029155349/https://www.youtube.com/watch?v=qrO4YZeyl0I",
+      "known": 1,
+      "fact": "Gaga premiered it at Alexander McQueen's Paris Fashion Week show",
+      "factSource": "https://en.wikipedia.org/wiki/Bad_Romance"
+    },
+    {
+      "id": "mvviews-65",
+      "label": "Zombie",
+      "detail": "The Cranberries, 1994",
+      "value": 1898481510,
+      "source": "https://web.archive.org/web/20261012180213/https://www.youtube.com/watch?v=6Ejga4kJUts",
+      "known": 2,
+      "fact": "Topped the charts in Australia, Belgium, Denmark, France and Germany",
+      "factSource": "https://en.wikipedia.org/wiki/Zombie_(The_Cranberries_song)"
+    },
+    {
+      "id": "mvviews-66",
+      "label": "Never Gonna Give You Up",
+      "detail": "Rick Astley, 1987",
+      "value": 1835622026,
+      "source": "https://web.archive.org/web/20261110054216/https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "known": 1,
+      "fact": "The UK's best-selling single of 1987, with five weeks at number one",
+      "factSource": "https://en.wikipedia.org/wiki/Never_Gonna_Give_You_Up"
+    },
+    {
+      "id": "mvviews-67",
+      "label": "Danza Kuduro",
+      "detail": "Don Omar and Lucenzo, 2010",
+      "value": 1749567806,
+      "source": "https://web.archive.org/web/20261029082540/https://www.youtube.com/watch?v=7zp1TbLFPp8",
+      "known": 2,
+      "fact": "A remake plays at the end of the 2011 film Fast Five",
+      "factSource": "https://en.wikipedia.org/wiki/Danza_Kuduro"
+    },
+    {
+      "id": "mvviews-68",
+      "label": "Africa",
+      "detail": "Toto, 1982",
+      "value": 1310341531,
+      "source": "https://web.archive.org/web/20261102030114/https://www.youtube.com/watch?v=FTQbiNvZqaY",
+      "known": 2,
+      "fact": "Rolling Stone ranks it 452nd of the 500 greatest songs of all time",
+      "factSource": "https://en.wikipedia.org/wiki/Africa_(song)"
+    },
+    {
+      "id": "mvviews-69",
+      "label": "Thriller",
+      "detail": "Michael Jackson, 1983",
+      "value": 1217048153,
+      "source": "https://web.archive.org/web/20261107173720/https://www.youtube.com/watch?v=sOnqjkJTMaA",
+      "known": 1,
+      "fact": "It includes a spoken poem by the horror actor Vincent Price",
+      "factSource": "https://en.wikipedia.org/wiki/Thriller_(song)"
+    },
+    {
+      "id": "mvviews-70",
+      "label": "Single Ladies (Put a Ring on It)",
+      "detail": "Beyoncé, 2008",
+      "value": 1076462463,
+      "source": "https://web.archive.org/web/20261107231257/https://www.youtube.com/watch?v=4m1EFMoRFvY",
+      "known": 1,
+      "fact": "Won three Grammy Awards in 2010, including Song of the Year",
+      "factSource": "https://en.wikipedia.org/wiki/Single_Ladies_(Put_a_Ring_on_It)"
+    },
+    {
+      "id": "mvviews-71",
+      "label": "Lemon",
+      "detail": "Kenshi Yonezu, 2018",
+      "value": 999060741,
+      "source": "https://web.archive.org/web/20261030012314/https://www.youtube.com/watch?v=SX_ViT4Ra7k",
+      "known": 3,
+      "fact": "Theme of the TV drama Unnatural; it sold over 3 million downloads in Japan",
+      "factSource": "https://en.wikipedia.org/wiki/Lemon_(Kenshi_Yonezu_song)"
+    },
+    {
+      "id": "mvviews-72",
+      "label": "Jerusalema",
+      "detail": "Master KG and Nomcebo, 2019",
+      "value": 730259387,
+      "source": "https://web.archive.org/web/20261019080826/https://www.youtube.com/watch?v=fCZVL_8D048",
+      "known": 2,
+      "fact": "Sung in Zulu, it went viral with the #JerusalemaDanceChallenge",
+      "factSource": "https://en.wikipedia.org/wiki/Jerusalema"
+    },
+    {
+      "id": "mvviews-73",
+      "label": "Why This Kolaveri Di",
+      "detail": "Dhanush, Tamil film song, 2011",
+      "value": 609443498,
+      "source": "https://web.archive.org/web/20260908154639/https://www.youtube.com/watch?v=YR12Z8f1Dh8",
+      "known": 3,
+      "fact": "Its quirky Tanglish lyrics made it an internet hit across Asia",
+      "factSource": "https://en.wikipedia.org/wiki/Why_This_Kolaveri_Di"
+    }
+  ],
+  "since": "2026-11-11"
+}

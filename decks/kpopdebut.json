@@ -1,0 +1,326 @@
+{
+  "id": "kpopdebut",
+  "name": "K-pop debut years",
+  "group": "Music",
+  "packs": [
+    "kpop"
+  ],
+  "theme": true,
+  "property": "Debuted",
+  "top": "Newest",
+  "bottom": "Oldest",
+  "format": {
+    "kind": "year"
+  },
+  "cards": [
+    {
+      "id": "kpopdebut-1",
+      "label": "Seo Taiji and Boys",
+      "detail": "Trio that brought rap into Korean pop",
+      "value": 1992,
+      "source": "https://en.wikipedia.org/wiki/Seo_Taiji_and_Boys",
+      "known": 2,
+      "fact": "Got the lowest score from the judges on the TV show where they first sang"
+    },
+    {
+      "id": "kpopdebut-2",
+      "label": "Deux",
+      "detail": "Duo among the first to bring hip-hop to Korea",
+      "value": 1993,
+      "source": "https://en.wikipedia.org/wiki/Deux_(band)",
+      "known": 3,
+      "fact": "The duo lives on today as a virtual band"
+    },
+    {
+      "id": "kpopdebut-3",
+      "label": "J.Y. Park",
+      "detail": "Singer who founded JYP Entertainment",
+      "value": 1994,
+      "source": "https://en.wikipedia.org/wiki/J._Y._Park",
+      "known": 2,
+      "fact": "With Nobody, he became the first Korean songwriter to reach the Hot 100"
+    },
+    {
+      "id": "kpopdebut-4",
+      "label": "Turbo",
+      "detail": "Kim Jong-kook's dance duo",
+      "value": 1995,
+      "source": "https://en.wikipedia.org/wiki/Turbo_(South_Korean_band)",
+      "known": 3,
+      "fact": "Their first album was called 280 km/h Speed"
+    },
+    {
+      "id": "kpopdebut-5",
+      "label": "H.O.T.",
+      "detail": "SM boy band behind Candy",
+      "value": 1996,
+      "source": "https://en.wikipedia.org/wiki/H.O.T.",
+      "known": 2,
+      "fact": "The name stands for Highfive of Teenagers"
+    },
+    {
+      "id": "kpopdebut-6",
+      "label": "S.E.S.",
+      "detail": "SM girl trio behind I'm Your Girl",
+      "value": 1997,
+      "source": "https://en.wikipedia.org/wiki/S.E.S._(group)",
+      "known": 2,
+      "fact": "The name is made of its members: Sea, Eugene and Shoo"
+    },
+    {
+      "id": "kpopdebut-7",
+      "label": "Shinhwa",
+      "detail": "Boy band whose name means myth or legend",
+      "value": 1998,
+      "source": "https://en.wikipedia.org/wiki/Shinhwa",
+      "known": 2,
+      "fact": "The longest-running boy band in K-pop history"
+    },
+    {
+      "id": "kpopdebut-8",
+      "label": "g.o.d",
+      "detail": "Boy band known for To Mother",
+      "value": 1999,
+      "source": "https://en.wikipedia.org/wiki/G.o.d",
+      "known": 3,
+      "fact": "Often called the nation's idol in South Korea"
+    },
+    {
+      "id": "kpopdebut-9",
+      "label": "BoA",
+      "detail": "SM solo star who broke through in Japan",
+      "value": 2000,
+      "source": "https://en.wikipedia.org/wiki/BoA",
+      "known": 1,
+      "fact": "She released her first album at the age of thirteen"
+    },
+    {
+      "id": "kpopdebut-10",
+      "label": "PSY",
+      "detail": "Singer of Gangnam Style",
+      "value": 2001,
+      "source": "https://en.wikipedia.org/wiki/Psy",
+      "known": 1,
+      "fact": "His Gangnam Style was the first YouTube video to reach a billion views"
+    },
+    {
+      "id": "kpopdebut-11",
+      "label": "Rain",
+      "detail": "Singer and star of the drama Full House",
+      "value": 2002,
+      "source": "https://en.wikipedia.org/wiki/Rain_(entertainer)",
+      "known": 2,
+      "fact": "His first album was titled Bad Guy"
+    },
+    {
+      "id": "kpopdebut-12",
+      "label": "Se7en",
+      "detail": "YG solo singer behind Come Back to Me",
+      "value": 2003,
+      "source": "https://en.wikipedia.org/wiki/Seven_(South_Korean_singer)",
+      "known": 3,
+      "fact": "Trained in singing and dancing for four years before his debut"
+    },
+    {
+      "id": "kpopdebut-13",
+      "label": "Lee Seung-gi",
+      "detail": "Ballad singer and drama actor",
+      "value": 2004,
+      "source": "https://en.wikipedia.org/wiki/Lee_Seung-gi",
+      "known": 3,
+      "fact": "Scouted by the singer Lee Sun-hee, he debuted at the age of 17"
+    },
+    {
+      "id": "kpopdebut-14",
+      "label": "Super Junior",
+      "detail": "SM boy band behind Sorry, Sorry",
+      "value": 2005,
+      "source": "https://en.wikipedia.org/wiki/Super_Junior",
+      "known": 1,
+      "fact": "The best-selling K-pop act for four years in a row"
+    },
+    {
+      "id": "kpopdebut-15",
+      "label": "BigBang",
+      "detail": "YG boy band with G-Dragon and Taeyang",
+      "value": 2006,
+      "source": "https://en.wikipedia.org/wiki/BigBang_(South_Korean_band)",
+      "known": 1,
+      "fact": "Debuted at a concert for YG Family's 10th anniversary"
+    },
+    {
+      "id": "kpopdebut-16",
+      "label": "Girls' Generation",
+      "detail": "SM girl group behind Gee",
+      "value": 2007,
+      "source": "https://en.wikipedia.org/wiki/Girls'_Generation",
+      "known": 1,
+      "fact": "Their first single was Into the New World"
+    },
+    {
+      "id": "kpopdebut-17",
+      "label": "SHINee",
+      "detail": "SM boy band behind Ring Ding Dong",
+      "value": 2008,
+      "source": "https://en.wikipedia.org/wiki/Shinee",
+      "known": 1,
+      "fact": "Their first single Replay is called Noona, You're So Pretty in Korean",
+      "factSource": "https://en.wikipedia.org/wiki/Replay_(Shinee_song)"
+    },
+    {
+      "id": "kpopdebut-18",
+      "label": "2NE1",
+      "detail": "YG girl group behind I Am the Best",
+      "value": 2009,
+      "source": "https://en.wikipedia.org/wiki/2NE1",
+      "known": 1,
+      "fact": "First introduced on the song Lollipop with BigBang"
+    },
+    {
+      "id": "kpopdebut-19",
+      "label": "Miss A",
+      "detail": "JYP girl group with Suzy",
+      "value": 2010,
+      "source": "https://en.wikipedia.org/wiki/Miss_A",
+      "known": 3,
+      "fact": "Their first song was the first debut single ever to top the Gaon chart"
+    },
+    {
+      "id": "kpopdebut-20",
+      "label": "Apink",
+      "detail": "Girl group behind NoNoNo",
+      "value": 2011,
+      "source": "https://en.wikipedia.org/wiki/Apink",
+      "known": 3,
+      "fact": "Their first EP was called Seven Springs of Apink"
+    },
+    {
+      "id": "kpopdebut-21",
+      "label": "EXO",
+      "detail": "SM boy band behind Growl",
+      "value": 2012,
+      "source": "https://en.wikipedia.org/wiki/Exo",
+      "known": 1,
+      "fact": "Formed as two sub-groups to sing in both Korean and Mandarin"
+    },
+    {
+      "id": "kpopdebut-22",
+      "label": "BTS",
+      "detail": "Boy band behind Dynamite",
+      "value": 2013,
+      "source": "https://en.wikipedia.org/wiki/BTS",
+      "known": 1,
+      "fact": "Their first single album, 2 Cool 4 Skool, did not sell well at the time"
+    },
+    {
+      "id": "kpopdebut-23",
+      "label": "Red Velvet",
+      "detail": "SM girl group behind Psycho",
+      "value": 2014,
+      "source": "https://en.wikipedia.org/wiki/Red_Velvet_(group)",
+      "known": 1,
+      "fact": "Their first single was Happiness, sung by four members"
+    },
+    {
+      "id": "kpopdebut-24",
+      "label": "Twice",
+      "detail": "JYP girl group behind TT",
+      "value": 2015,
+      "source": "https://en.wikipedia.org/wiki/Twice",
+      "known": 1,
+      "fact": "The group was put together on the TV show Sixteen"
+    },
+    {
+      "id": "kpopdebut-25",
+      "label": "Blackpink",
+      "detail": "YG girl group of Jisoo, Jennie, Rosé and Lisa",
+      "value": 2016,
+      "source": "https://en.wikipedia.org/wiki/Blackpink",
+      "known": 1,
+      "fact": "YG first planned them as a group of at least seven members"
+    },
+    {
+      "id": "kpopdebut-26",
+      "label": "Wanna One",
+      "detail": "Boy band formed on the TV show Produce 101",
+      "value": 2017,
+      "source": "https://en.wikipedia.org/wiki/Wanna_One",
+      "known": 2,
+      "fact": "Debuted with a show at Seoul's Gocheok Sky Dome"
+    },
+    {
+      "id": "kpopdebut-27",
+      "label": "Stray Kids",
+      "detail": "JYP boy band behind God's Menu",
+      "value": 2018,
+      "source": "https://en.wikipedia.org/wiki/Stray_Kids",
+      "known": 1,
+      "fact": "Put out an unofficial first EP, Mixtape, before their real debut"
+    },
+    {
+      "id": "kpopdebut-28",
+      "label": "Itzy",
+      "detail": "JYP girl group behind Wannabe",
+      "value": 2019,
+      "source": "https://en.wikipedia.org/wiki/Itzy",
+      "known": 1,
+      "fact": "Their first single was the best-performing girl group song of its year"
+    },
+    {
+      "id": "kpopdebut-29",
+      "label": "aespa",
+      "detail": "SM girl group behind Next Level",
+      "value": 2020,
+      "source": "https://en.wikipedia.org/wiki/Aespa",
+      "known": 1,
+      "fact": "Their first video, Black Mamba, set a 24-hour record for a group debut"
+    },
+    {
+      "id": "kpopdebut-30",
+      "label": "IVE",
+      "detail": "Starship girl group behind Love Dive",
+      "value": 2021,
+      "source": "https://en.wikipedia.org/wiki/Ive_(group)",
+      "known": 1,
+      "fact": "Starship's first new girl group since WJSN"
+    },
+    {
+      "id": "kpopdebut-31",
+      "label": "NewJeans",
+      "detail": "Girl group behind Hype Boy",
+      "value": 2022,
+      "source": "https://en.wikipedia.org/wiki/NewJeans",
+      "known": 1,
+      "fact": "Their first EP sold over a million, a record for a K-pop girl group debut"
+    },
+    {
+      "id": "kpopdebut-32",
+      "label": "Zerobaseone",
+      "detail": "Boy band formed on the TV show Boys Planet",
+      "value": 2023,
+      "source": "https://en.wikipedia.org/wiki/Zerobaseone",
+      "known": 3,
+      "fact": "Their first EP sold over two million copies"
+    },
+    {
+      "id": "kpopdebut-33",
+      "label": "ILLIT",
+      "detail": "Hybe girl group picked on the TV show R U Next?",
+      "value": 2024,
+      "source": "https://en.wikipedia.org/wiki/Illit",
+      "known": 2,
+      "fact": "Their first single Magnetic topped South Korea's Circle Digital Chart"
+    },
+    {
+      "id": "kpopdebut-34",
+      "label": "Hearts2Hearts",
+      "detail": "SM girl group of eight",
+      "value": 2025,
+      "source": "https://en.wikipedia.org/wiki/Hearts2Hearts",
+      "known": 3,
+      "fact": "Their debut was pushed back twice before it finally happened"
+    }
+  ],
+  "since": "2026-11-11",
+  "daily": false
+}
