@@ -1,7 +1,7 @@
 {
  "id": "elevation",
  "name": "Height above sea",
- "group": "Big and small",
+ "group": "World",
  "property": "Above sea level",
  "top": "Highest",
  "bottom": "Lowest",

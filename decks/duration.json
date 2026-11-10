@@ -1,7 +1,7 @@
 {
  "id": "duration",
  "name": "How long it lasts",
- "group": "Food and time",
+ "group": "Everyday things",
  "property": "Lasts",
  "top": "Longest",
  "bottom": "Shortest",

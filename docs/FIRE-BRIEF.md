@@ -55,3 +55,26 @@ remember how flubber movie had this green goo with no face but a lot of activity
 What that means in `src/flame.js`: one heavy body with one point; no tongues at rest; fingers of fire that climb one side at
 a time; blobs thrown off that fall back and are swallowed; hops, whips, stretches, splats, curls, shimmies, chosen at random
 and never the same twice running. It may squash, but never into a puddle (`fire` in test/final.py holds all of this).
+
+## 10 Nov 2026: smooth, elegant, frozen for real
+
+His notes on the first flat fire: "On freezing there should absolutely be no border and overlay on it. Freeze should be a
+proper freeze. That the fire (which we talked about is a character) has actually frozen." "The outline of the fire is made
+of too much straight lines. It should have smooth curves." "The shape should always be elegant in each frame ... I need the
+frames to instantly show that the fire is a part of a larger animation." "I want the animation to be completely smooth."
+"The fire does not need have confetti or stars. Just what adds to the character of an actual fire entity. Same for the
+frozen."
+
+What that means in `src/flame.js` now:
+- Nothing is ever kicked. Every move is a curve that starts and ends at rest, the moves add up, and the pose is a plain
+  function of time. (The goo fire moved by kicking speeds: its tip jerked in 28% of frames, worst 0.77 units a frame.)
+- One outline of 130-odd points drawn as one curve, a true point only at the tip. Licks are waves travelling up that edge,
+  never separate shapes. The top trails a moment behind the bottom, so every frame shows where it has just been.
+- Frozen is the fire itself turned to ice, caught mid-move: same shape, ice colours, light running along it. No box, no
+  overlay, nothing drawn in front of it, and its shape does not change once the ice has set.
+- What comes off it is what comes off a fire: a few sparks that arc up, embers, a little flame breaking off the tip, smoke
+  when it goes out, pieces of ice and drips when it thaws. No confetti, no stars.
+
+Held by `fire` in test/final.py: worst change of speed and of acceleration, outline points and sharpest bend, peaks per
+frame, the kinds of things that come off it and how many sparks at once, the frozen area against the lit one, nothing in
+front of the ice, and the ice holding its exact shape. Ten planted bugs, each caught.

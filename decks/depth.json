@@ -1,10 +1,11 @@
 {
  "id": "depth",
  "name": "Depth",
- "group": "Big and small",
+ "group": "Nature and science",
  "property": "Depth",
  "top": "Deepest",
  "bottom": "Shallowest",
+ "dailyUntil": "2026-11-10",
  "format": {
   "suffix": " m",
   "compactFrom": null

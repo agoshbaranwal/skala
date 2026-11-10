@@ -1,7 +1,7 @@
 {
  "id": "networth",
  "name": "Net worth",
- "group": "Money",
+ "group": "Celebrities",
  "property": "Worth",
  "top": "Richest",
  "bottom": "Least rich",
@@ -23,10 +23,11 @@
   {
    "id": "networth-2",
    "label": "Reese Witherspoon",
-   "detail": "American actor and film producer",
+   "detail": "American actress, star of Legally Blonde",
    "value": 440000000,
    "source": "https://www.forbes.com/profile/reese-witherspoon/",
-   "known": 2
+   "known": 2,
+   "fact": "Sold most of her film company, Hello Sunshine, in 2021 at a $900 million value"
   },
   {
    "id": "networth-3",
@@ -34,7 +35,8 @@
    "detail": "American singer and actor",
    "value": 510000000,
    "source": "https://www.forbes.com/profile/barbra-streisand/",
-   "known": 2
+   "known": 3,
+   "fact": "The only act in history with a number-one album in six decades in a row"
   },
   {
    "id": "networth-4",
@@ -102,7 +104,8 @@
    "detail": "Portuguese footballer",
    "value": 1200000000,
    "source": "https://www.forbes.com/profile/cristiano-ronaldo/",
-   "known": 1
+   "known": 1,
+   "fact": "The first active athlete to earn over $2 billion in his career, before taxes"
   },
   {
    "id": "networth-11",
@@ -130,7 +133,8 @@
    "detail": "Basketball legend turned business investor",
    "value": 1600000000,
    "source": "https://www.forbes.com/profile/magic-johnson/",
-   "known": 2
+   "known": 2,
+   "fact": "Earned only about $40 million as a player; his fortune came from business deals"
   },
   {
    "id": "networth-14",
@@ -158,7 +162,8 @@
    "detail": "Co-founder of Snapchat",
    "value": 2200000000,
    "source": "https://www.forbes.com/profile/evan-spiegel/",
-   "known": 3
+   "known": 3,
+   "fact": "Became the world's youngest billionaire in 2015, at the age of 24"
   },
   {
    "id": "networth-17",
@@ -166,7 +171,8 @@
    "detail": "British founder of the Virgin group",
    "value": 2800000000,
    "source": "https://www.forbes.com/profile/richard-branson/",
-   "known": 2
+   "known": 2,
+   "fact": "Bought his own Caribbean island, Necker, for $180,000 in 1978"
   },
   {
    "id": "networth-18",
@@ -184,7 +190,8 @@
    "detail": "Head of ChatGPT maker OpenAI",
    "value": 3400000000,
    "source": "https://www.forbes.com/profile/sam-altman/",
-   "known": 2
+   "known": 2,
+   "fact": "Owns no shares in OpenAI; his wealth comes from bets such as Reddit and Stripe"
   },
   {
    "id": "networth-20",
@@ -199,10 +206,11 @@
   {
    "id": "networth-21",
    "label": "Miuccia Prada",
-   "detail": "Italian head of the Prada fashion house",
+   "detail": "Italian designer behind the Prada fashion house",
    "value": 4800000000,
    "source": "https://www.forbes.com/profile/miuccia-prada/",
-   "known": 3
+   "known": 3,
+   "fact": "Prada was founded in 1913 by her grandfather; she also created the Miu Miu label"
   },
   {
    "id": "networth-22",
@@ -210,7 +218,8 @@
    "detail": "American creator of Star Wars",
    "value": 5200000000,
    "source": "https://www.forbes.com/profile/george-lucas/",
-   "known": 2
+   "known": 2,
+   "fact": "Sold Lucasfilm, and with it Star Wars, to Disney in 2012 for $4.1 billion"
   },
   {
    "id": "networth-23",
@@ -218,7 +227,8 @@
    "detail": "American investor, ex-Shark Tank star",
    "value": 6000000000,
    "source": "https://www.forbes.com/profile/mark-cuban/",
-   "known": 2
+   "known": 3,
+   "fact": "Was once fired from a software shop for closing a sale instead of cleaning up"
   },
   {
    "id": "networth-24",
@@ -233,18 +243,11 @@
   {
    "id": "networth-25",
    "label": "Melanie Perkins",
-   "detail": "Australian co-founder of Canva",
+   "detail": "Australian co-founder of design app Canva",
    "value": 7600000000,
    "source": "https://www.forbes.com/profile/melanie-perkins/",
-   "known": 3
-  },
-  {
-   "id": "networth-26",
-   "label": "Marc Benioff",
-   "detail": "American founder of Salesforce",
-   "value": 8000000000,
-   "source": "https://www.forbes.com/profile/marc-benioff/",
-   "known": 3
+   "known": 3,
+   "fact": "Investors doubted Canva at first because it was based in Sydney, Australia"
   },
   {
    "id": "networth-27",
@@ -252,7 +255,8 @@
    "detail": "Indian founder and chairman of Wipro",
    "value": 8700000000,
    "source": "https://www.forbes.com/profile/azim-premji/",
-   "known": 3
+   "known": 3,
+   "fact": "Left Stanford in 1966 to run the family cooking oil firm, then took it into IT"
   },
   {
    "id": "networth-28",
@@ -260,7 +264,8 @@
    "detail": "Co-founder of Airbnb",
    "value": 9500000000,
    "source": "https://www.forbes.com/profile/brian-chesky/",
-   "known": 3
+   "known": 3,
+   "fact": "In 2022 he began living full time in Airbnb homes, moving every few weeks"
   },
   {
    "id": "networth-29",
@@ -268,15 +273,8 @@
    "detail": "Swedish co-founder of Spotify",
    "value": 9900000000,
    "source": "https://www.forbes.com/profile/daniel-ek/",
-   "known": 3
-  },
-  {
-   "id": "networth-30",
-   "label": "Tobi Lütke",
-   "detail": "German-born founder of Canadian firm Shopify",
-   "value": 10700000000,
-   "source": "https://www.forbes.com/profile/tobi-lutke/",
-   "known": 3
+   "known": 3,
+   "fact": "Founded Spotify in Sweden in 2006; the app itself only launched in 2008"
   },
   {
    "id": "networth-31",
@@ -284,7 +282,8 @@
    "detail": "American fashion designer",
    "value": 14100000000,
    "source": "https://www.forbes.com/profile/ralph-lauren/",
-   "known": 2
+   "known": 2,
+   "fact": "Born Ralph Lifshitz, his first big break was an order for 1,200 ties"
   },
   {
    "id": "networth-32",
@@ -292,15 +291,8 @@
    "detail": "British inventor of the bagless vacuum",
    "value": 15000000000,
    "source": "https://www.forbes.com/profile/james-dyson/",
-   "known": 2
-  },
-  {
-   "id": "networth-33",
-   "label": "Johann Rupert",
-   "detail": "South African owner of Cartier's parent",
-   "value": 16100000000,
-   "source": "https://www.forbes.com/profile/johann-rupert/",
-   "known": 3
+   "known": 2,
+   "fact": "Has no engineering degree; he went to art school in London"
   },
   {
    "id": "networth-34",
@@ -308,15 +300,17 @@
    "detail": "Ukrainian-born co-founder of WhatsApp",
    "value": 17100000000,
    "source": "https://www.forbes.com/profile/jan-koum/",
-   "known": 3
+   "known": 3,
+   "fact": "Spent nearly nine years at Yahoo, then sold WhatsApp to Facebook for $22 billion"
   },
   {
    "id": "networth-35",
    "label": "Jorge Paulo Lemann",
-   "detail": "Brazilian investor behind brewer AB InBev",
+   "detail": "Brazilian investor behind Budweiser's brewer",
    "value": 19800000000,
    "source": "https://www.forbes.com/profile/jorge-paulo-lemann/",
-   "known": 3
+   "known": 3,
+   "fact": "His firm backs Burger King's owner and paid almost $10 billion for Skechers"
   },
   {
    "id": "networth-36",
@@ -324,15 +318,8 @@
    "detail": "Swedish chairman of clothing chain H&M",
    "value": 24200000000,
    "source": "https://www.forbes.com/profile/stefan-persson/",
-   "known": 3
-  },
-  {
-   "id": "networth-37",
-   "label": "Gina Rinehart",
-   "detail": "Australian mining magnate",
-   "value": 25500000000,
-   "source": "https://www.forbes.com/profile/gina-rinehart/",
-   "known": 3
+   "known": 3,
+   "fact": "H&M was founded by his father, Erling, in 1947; he owns almost half of it"
   },
   {
    "id": "networth-38",
@@ -340,7 +327,8 @@
    "detail": "South Korean chairman of Samsung Electronics",
    "value": 27000000000,
    "source": "https://www.forbes.com/profile/jay-y-lee/",
-   "known": 3
+   "known": 3,
+   "fact": "His family is paying 12 trillion won, about $8.5 billion, in inheritance tax"
   },
   {
    "id": "networth-39",
@@ -358,7 +346,8 @@
    "detail": "American co-founder of Nike",
    "value": 31100000000,
    "source": "https://www.forbes.com/profile/phil-knight/",
-   "known": 2
+   "known": 2,
+   "fact": "He and his old track coach each put up $500 to start the company in 1964"
   },
   {
    "id": "networth-41",
@@ -366,7 +355,8 @@
    "detail": "Brazilian-born Facebook co-founder",
    "value": 35900000000,
    "source": "https://www.forbes.com/profile/eduardo-saverin/",
-   "known": 2
+   "known": 2,
+   "fact": "Gave up his US citizenship before Facebook went public; he lives in Singapore"
   },
   {
    "id": "networth-42",
@@ -374,7 +364,8 @@
    "detail": "French co-owner of Chanel",
    "value": 39400000000,
    "source": "https://www.forbes.com/profile/alain-wertheimer/",
-   "known": 3
+   "known": 3,
+   "fact": "His grandfather founded Chanel together with Coco Chanel herself"
   },
   {
    "id": "networth-43",
@@ -382,7 +373,8 @@
    "detail": "Hong Kong tycoon behind CK Hutchison",
    "value": 47000000000,
    "source": "https://www.forbes.com/profile/li-ka-shing/",
-   "known": 2
+   "known": 2,
+   "fact": "Nicknamed Superman, he started a plastics firm in 1950, at 21, with $6,500"
   },
   {
    "id": "networth-44",
@@ -390,23 +382,26 @@
    "detail": "Italian head of Nutella maker Ferrero",
    "value": 48800000000,
    "source": "https://www.forbes.com/profile/giovanni-ferrero/",
-   "known": 3
+   "known": 3,
+   "fact": "Besides Nutella, his family firm makes Kinder and Tic Tac, and now Corn Flakes"
   },
   {
    "id": "networth-45",
    "label": "Masayoshi Son",
-   "detail": "Japanese founder of SoftBank",
+   "detail": "Japanese tech investor, founder of SoftBank",
    "value": 51500000000,
    "source": "https://www.forbes.com/profile/masayoshi-son/",
-   "known": 2
+   "known": 2,
+   "fact": "His SoftBank funds have invested in over 400 firms, including India's Swiggy"
   },
   {
    "id": "networth-46",
    "label": "Ma Huateng",
-   "detail": "Chinese founder of Tencent",
+   "detail": "Chinese founder of Tencent, maker of WeChat",
    "value": 53800000000,
    "source": "https://www.forbes.com/profile/ma-huateng/",
-   "known": 3
+   "known": 3,
+   "fact": "Also known as Pony Ma; his app WeChat has over 1.4 billion monthly users"
   },
   {
    "id": "networth-47",
@@ -414,7 +409,8 @@
    "detail": "Japanese founder of Uniqlo",
    "value": 61800000000,
    "source": "https://www.forbes.com/profile/tadashi-yanai/",
-   "known": 3
+   "known": 3,
+   "fact": "Aims to make Uniqlo's owner the world's largest clothing retailer"
   },
   {
    "id": "networth-48",
@@ -422,7 +418,8 @@
    "detail": "Chinese founder of TikTok owner ByteDance",
    "value": 69300000000,
    "source": "https://www.forbes.com/profile/zhang-yiming/",
-   "known": 3
+   "known": 3,
+   "fact": "His firm ByteDance also makes China's most popular AI assistant app, Doubao"
   },
   {
    "id": "networth-49",
@@ -430,7 +427,8 @@
    "detail": "Indian chairman of Reliance Industries",
    "value": 99700000000,
    "source": "https://www.forbes.com/profile/mukesh-ambani/",
-   "known": 2
+   "known": 2,
+   "fact": "Reliance began in 1966 as a small textile maker, founded by his father"
   },
   {
    "id": "networth-50",
@@ -448,7 +446,8 @@
    "detail": "Mexican telecoms tycoon",
    "value": 125000000000,
    "source": "https://www.forbes.com/profile/carlos-slim-helu/",
-   "known": 2
+   "known": 2,
+   "fact": "His Soumaya Museum of art in Mexico City was designed by his son-in-law"
   },
   {
    "id": "networth-52",
@@ -456,7 +455,8 @@
    "detail": "American Walmart heiress and art patron",
    "value": 134000000000,
    "source": "https://www.forbes.com/profile/alice-walton/",
-   "known": 2
+   "known": 2,
+   "fact": "Opened a major museum of American art in her hometown, Bentonville, Arkansas"
   },
   {
    "id": "networth-53",
@@ -464,7 +464,9 @@
    "detail": "American investor behind Berkshire Hathaway",
    "value": 149000000000,
    "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires",
-   "known": 1
+   "known": 1,
+   "fact": "Bought his first shares at 11 and filed his first tax return at 13",
+   "factSource": "https://www.forbes.com/profile/warren-buffett/"
   },
   {
    "id": "networth-54",
@@ -472,7 +474,9 @@
    "detail": "Co-founder and CEO of chip maker Nvidia",
    "value": 154000000000,
    "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires",
-   "known": 2
+   "known": 2,
+   "fact": "Born in Taiwan, he co-founded Nvidia in 1993 and has run it ever since",
+   "factSource": "https://www.forbes.com/profile/jensen-huang/"
   },
   {
    "id": "networth-55",
@@ -480,7 +484,9 @@
    "detail": "French head of luxury group LVMH",
    "value": 171000000000,
    "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires",
-   "known": 2
+   "known": 2,
+   "fact": "Got his start in 1984 by putting $15 million into buying Christian Dior",
+   "factSource": "https://www.forbes.com/profile/bernard-arnault/"
   },
   {
    "id": "networth-56",
@@ -488,7 +494,9 @@
    "detail": "American co-founder of Oracle",
    "value": 190000000000,
    "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires",
-   "known": 2
+   "known": 2,
+   "fact": "Bought nearly all of the Hawaiian island of Lanai for $300 million in 2012",
+   "factSource": "https://www.forbes.com/profile/larry-ellison/"
   },
   {
    "id": "networth-57",
@@ -496,7 +504,9 @@
    "detail": "American founder of Facebook",
    "value": 222000000000,
    "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires",
-   "known": 1
+   "known": 1,
+   "fact": "Started Facebook at 19, so students could match names to classmates' photos",
+   "factSource": "https://www.forbes.com/profile/mark-zuckerberg/"
   },
   {
    "id": "networth-58",
@@ -504,7 +514,9 @@
    "detail": "Moscow-born co-founder of Google",
    "value": 237000000000,
    "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires",
-   "known": 2
+   "known": 2,
+   "fact": "Moved to the US from Russia at age 6, and met Larry Page at Stanford",
+   "factSource": "https://www.forbes.com/profile/sergey-brin/"
   },
   {
    "id": "networth-59",
@@ -512,7 +524,9 @@
    "detail": "American co-founder of Google",
    "value": 257000000000,
    "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires",
-   "known": 2
+   "known": 2,
+   "fact": "Invented PageRank, the formula behind Google Search, with Sergey Brin",
+   "factSource": "https://www.forbes.com/profile/larry-page/"
   },
   {
    "id": "networth-60",
@@ -520,7 +534,64 @@
    "detail": "CEO of Tesla and SpaceX",
    "value": 839000000000,
    "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires",
-   "known": 1
+   "known": 1,
+   "fact": "Has co-founded seven companies, including Tesla, SpaceX and xAI",
+   "factSource": "https://www.forbes.com/profile/elon-musk/"
+  },
+  {
+   "id": "networth-61",
+   "label": "Jeff Bezos",
+   "detail": "American founder of Amazon",
+   "value": 224000000000,
+   "source": "https://en.wikipedia.org/w/index.php?title=The_World%27s_Billionaires&oldid=1381835018",
+   "known": 1,
+   "fact": "Started Amazon in 1994, working out of his garage in Seattle",
+   "factSource": "https://www.forbes.com/profile/jeff-bezos/"
+  },
+  {
+   "id": "networth-62",
+   "label": "Michael Dell",
+   "detail": "American founder of Dell computers",
+   "value": 141000000000,
+   "source": "https://www.forbes.com/profile/michael-dell/",
+   "known": 2,
+   "fact": "In 2025 he and his wife pledged $6.25 billion for 25 million US children"
+  },
+  {
+   "id": "networth-63",
+   "label": "Lei Jun",
+   "detail": "Chinese founder of phone maker Xiaomi",
+   "value": 27900000000,
+   "source": "https://www.forbes.com/profile/lei-jun/",
+   "known": 3,
+   "fact": "Calls Xiaomi's move into electric cars his last big start-up project"
+  },
+  {
+   "id": "networth-64",
+   "label": "Aliko Dangote",
+   "detail": "Nigerian cement and oil tycoon",
+   "value": 28500000000,
+   "source": "https://www.forbes.com/profile/aliko-dangote/",
+   "known": 3,
+   "fact": "Africa's richest person; his cement company works in 10 African countries"
+  },
+  {
+   "id": "networth-65",
+   "label": "Bang Si-hyuk",
+   "detail": "Korean founder of HYBE, the label behind BTS",
+   "value": 1700000000,
+   "source": "https://www.forbes.com/profile/bang-si-hyuk/",
+   "known": 3,
+   "fact": "Wrote songs for another big K-pop agency, JYP, before starting his own"
+  },
+  {
+   "id": "networth-66",
+   "label": "Colin Huang",
+   "detail": "Chinese founder of Pinduoduo, owner of Temu",
+   "value": 36600000000,
+   "source": "https://www.forbes.com/profile/colin-zheng-huang/",
+   "known": 3,
+   "fact": "Interned at Microsoft and worked at Google before he founded his own firms"
   }
  ]
 }

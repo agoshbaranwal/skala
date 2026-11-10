@@ -2,6 +2,7 @@
 // stylesheet, and bundles every deck into one file. No bundler, no
 // dependencies: dist/ is what gets embedded.
 import fs from "node:fs";
+import vm from "node:vm";
 import zlib from "node:zlib";
 import { createHash } from "node:crypto";
 
@@ -9,7 +10,7 @@ const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(1) + " KB (" + (zlib.gzi
 const banner = "/*! Triviw — put things in order. (c) Agosh Baranwal. */\n";
 
 // Each language is one file, fetched only by players who use it: the words of the game and every tile (i18n/<code>.json).
-const PREVIEW_WORDS = ["World Tour", "Rush", "Higher", "Classic", "{name} invited you to play", "Same tiles for everyone", "Today's trivia", "Eight tiles today, can you get them all?", "Can you beat {n}?", "The same tiles", "How well do you know {name}?", "Know me", "See if friends can guess your favourites", "Settle it", "Everyone ranks it, see who's the odd one out"];
+const PREVIEW_WORDS = ["World Tour", "Rush", "Higher", "Classic", "You", "{game} trivia", "Mixed trivia", "Let's try our hand at {game} trivia", "Let's try our hand at mixed trivia", "{name} invited you", "Today's trivia", "Eight tiles today, can you get them all?", "Can you beat {n}?", "How well do you know {name}?", "Know me", "See if friends can guess your favourites", "Settle it", "Everyone ranks it, see who's the odd one out"];
 const langs = fs.existsSync("i18n") ? fs.readdirSync("i18n").filter((f) => /^[a-z]{2}\.json$/.test(f)) : [];
 const langFiles = Object.fromEntries(langs.map((f) => [f.slice(0, 2), JSON.stringify(JSON.parse(fs.readFileSync("i18n/" + f, "utf8")))]));
 const langStamp = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);
@@ -22,6 +23,20 @@ const css = banner + ["src/rankup.css", "src/more.css", "src/flame.css"].map((f)
 const index = JSON.parse(fs.readFileSync("decks/index.json", "utf8"));
 const allDecks = index.decks.map((d) => JSON.parse(fs.readFileSync("decks/" + d.file, "utf8")));
 const decks = JSON.stringify({ decks: allDecks });
+// The picture on a shared link draws each category's own drawing in its own colours (api/og.mjs).
+{
+  const box = {}; vm.runInNewContext(fs.readFileSync("src/art.js", "utf8"), box);
+  const A = box.TriviwArt, ink = (c) => { const m = /rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)/.exec(c); return m ? '"#' + [m[1], m[2], m[3]].map((v) => (+v).toString(16).padStart(2, "0")).join("") + '" ' : '"' + c + '" '; };
+  const op = (c, kind) => { const m = /rgba\([^)]*,\s*([\d.]+)\)/.exec(c); return m ? " " + kind + '-opacity="' + m[1] + '"' : ""; };
+  const out = {};
+  for (const id of Object.keys(A.paths)) {
+    const k = A.skins[id] || ["#3B22B0", "#FFFFFF", "#FFD23F", "dots"], am = k[1], aa = k[2], ad = k[4] || "rgba(23, 18, 43, 0.2)", ai = k[5] || "#17122B";
+    const fill = (c) => "fill=" + ink(c) + op(c, "fill"), line = (c, w, dash) => 'fill="none" stroke=' + ink(c) + op(c, "stroke") + ' stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : "");
+    const C = { m: fill(am), d: fill(ad), a: fill(aa), i: fill(ai), ms: line(am, 4), ms2: line(am, 5.5), ms3: line("rgba(255, 255, 255, 0.26)", 2), ms4: line(ad, 6), ds: line(ad, 3.5), ds2: line(ai, 3), as: line(aa, 3.5), as2: line(aa, 4.5), is: line(ai, 3.5), is2: line(ai, 5), id: line(ai, 3, "1 7"), dd: line(am, 4, "1 9") };
+    out[id] = { bg: k[0], svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' + A.paths[id].replace(/class="([a-z0-9]+)"/g, (m, c) => C[c] || m) + "</svg>" };
+  }
+  fs.writeFileSync("api/art.json", JSON.stringify(out) + "\n");
+}
 // The link-preview function names the category from this (api/preview.js).
 // And the words a link preview needs in each language.
 fs.writeFileSync("api/i18n.json", JSON.stringify(Object.fromEntries(langs.map((f) => {

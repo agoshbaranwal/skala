@@ -1,7 +1,7 @@
 {
  "id": "streams",
  "name": "Spotify streams",
- "group": "Pop culture",
+ "group": "Music",
  "property": "Streams",
  "top": "Most streamed",
  "bottom": "Least streamed",
@@ -35,7 +35,9 @@
    "detail": "The Weeknd and Daft Punk, 2016",
    "value": 4850000000,
    "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
-   "known": 2
+   "known": 2,
+   "fact": "Daft Punk's only US number one, and the Weeknd's third",
+   "factSource": "https://en.wikipedia.org/wiki/Starboy_(song)"
   },
   {
    "id": "streams-4",
@@ -43,7 +45,9 @@
    "detail": "Drake with Wizkid and Kyla, 2016",
    "value": 4550000000,
    "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
-   "known": 2
+   "known": 2,
+   "fact": "A dancehall and afrobeats song built on a 2008 UK funky track, Do You Mind",
+   "factSource": "https://en.wikipedia.org/wiki/One_Dance"
   },
   {
    "id": "streams-5",
@@ -51,7 +55,9 @@
    "detail": "Coldplay, 2000",
    "value": 4070000000,
    "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
-   "known": 1
+   "known": 1,
+   "fact": "Coldplay's first top-five hit in the UK, from their debut album Parachutes",
+   "factSource": "https://en.wikipedia.org/wiki/Yellow_(Coldplay_song)"
   },
   {
    "id": "streams-6",
@@ -69,7 +75,9 @@
    "detail": "The Killers, 2003",
    "value": 3580000000,
    "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
-   "known": 2
+   "known": 2,
+   "fact": "One of the very first songs the Killers ever wrote",
+   "factSource": "https://en.wikipedia.org/wiki/Mr._Brightside"
   },
   {
    "id": "streams-8",
@@ -117,7 +125,9 @@
    "detail": "Don Omar and Lucenzo, 2010",
    "value": 2830000000,
    "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
-   "known": 2
+   "known": 2,
+   "fact": "A remake plays at the end of the 2011 film Fast Five",
+   "factSource": "https://en.wikipedia.org/wiki/Danza_Kuduro"
   },
   {
    "id": "streams-13",
@@ -135,7 +145,9 @@
    "detail": "Earth, Wind & Fire, 1978",
    "value": 2480000000,
    "source": "https://kworb.net/spotify/songs.html",
-   "known": 2
+   "known": 2,
+   "fact": "Was added to the US Library of Congress's National Recording Registry",
+   "factSource": "https://en.wikipedia.org/wiki/September_(song)"
   },
   {
    "id": "streams-15",
@@ -143,7 +155,9 @@
    "detail": "BTS, 2020",
    "value": 2380000000,
    "source": "https://kworb.net/spotify/artist/3Nrfpe0tUJi4K4DXYWgMUX_songs.html",
-   "known": 1
+   "known": 1,
+   "fact": "BTS's first song recorded fully in English",
+   "factSource": "https://en.wikipedia.org/wiki/Dynamite_(BTS_song)"
   },
   {
    "id": "streams-16",
@@ -161,7 +175,9 @@
    "detail": "Britney Spears, 2003",
    "value": 2100000000,
    "source": "https://kworb.net/spotify/songs.html",
-   "known": 1
+   "known": 1,
+   "fact": "Its strings are sampled from a 1981 Bollywood song, Tere Mere Beech Mein",
+   "factSource": "https://en.wikipedia.org/wiki/Toxic_(song)"
   },
   {
    "id": "streams-18",
@@ -169,7 +185,9 @@
    "detail": "Rema, Nigerian Afrobeats, 2022",
    "value": 1980000000,
    "source": "https://kworb.net/spotify/songs.html",
-   "known": 2
+   "known": 2,
+   "fact": "A remix with Selena Gomez reached number three on the US Billboard Hot 100",
+   "factSource": "https://en.wikipedia.org/wiki/Calm_Down_(Rema_song)"
   },
   {
    "id": "streams-19",
@@ -177,7 +195,9 @@
    "detail": "Ben E. King, 1961",
    "value": 1850000000,
    "source": "https://kworb.net/spotify/songs.html",
-   "known": 1
+   "known": 1,
+   "fact": "There are over 500 recorded versions, including one by boxer Muhammad Ali",
+   "factSource": "https://en.wikipedia.org/wiki/Stand_by_Me_(Ben_E._King_song)"
   },
   {
    "id": "streams-20",
@@ -185,7 +205,9 @@
    "detail": "Metallica, 1991",
    "value": 1770000000,
    "source": "https://kworb.net/spotify/songs.html",
-   "known": 2
+   "known": 2,
+   "fact": "A power ballad by a heavy metal band, it reached number six in the UK",
+   "factSource": "https://en.wikipedia.org/wiki/Nothing_Else_Matters"
   },
   {
    "id": "streams-21",
@@ -203,7 +225,9 @@
    "detail": "Bob Marley and the Wailers, 1977",
    "value": 1480000000,
    "source": "https://kworb.net/spotify/artist/2QsynagSdAqZj3U9HgDzjD_songs.html",
-   "known": 2
+   "known": 2,
+   "fact": "Many people think it's called Don't Worry About a Thing, after its chorus",
+   "factSource": "https://en.wikipedia.org/wiki/Three_Little_Birds"
   },
   {
    "id": "streams-23",
@@ -221,7 +245,9 @@
    "detail": "Michael Jackson, 1988",
    "value": 1360000000,
    "source": "https://kworb.net/spotify/songs.html",
-   "known": 2
+   "known": 2,
+   "fact": "Its video shows Jackson's seemingly impossible anti-gravity lean",
+   "factSource": "https://en.wikipedia.org/wiki/Smooth_Criminal"
   },
   {
    "id": "streams-25",
@@ -229,7 +255,9 @@
    "detail": "ABBA, 1979",
    "value": 1290000000,
    "source": "https://kworb.net/spotify/songs.html",
-   "known": 2
+   "known": 2,
+   "fact": "Recorded in August 1979 to promote ABBA's tour; Agnetha Fältskog sings lead",
+   "factSource": "https://en.wikipedia.org/wiki/Gimme!_Gimme!_Gimme!_(A_Man_After_Midnight)"
   },
   {
    "id": "streams-26",
@@ -247,15 +275,19 @@
    "detail": "Michael Jackson, 1982",
    "value": 1120000000,
    "source": "https://kworb.net/spotify/songs.html",
-   "known": 1
+   "known": 1,
+   "fact": "Horror film actor Vincent Price performs a spoken poem on it",
+   "factSource": "https://en.wikipedia.org/wiki/Thriller_(song)"
   },
   {
    "id": "streams-28",
    "label": "Alors on danse",
-   "detail": "Stromae, 2009",
+   "detail": "Belgian singer Stromae, 2009",
    "value": 1050000000,
    "source": "https://kworb.net/spotify/artist/5j4HeCoUlzhfWtjAfM1acR_songs.html",
-   "known": 3
+   "known": 3,
+   "fact": "French for And so we dance, it topped the European Hot 100 singles chart",
+   "factSource": "https://en.wikipedia.org/wiki/Alors_on_danse"
   },
   {
    "id": "streams-29",
@@ -263,7 +295,9 @@
    "detail": "The Beatles, 1970",
    "value": 1010000000,
    "source": "https://kworb.net/spotify/songs.html",
-   "known": 1
+   "known": 1,
+   "fact": "The Beatles' last single before Paul McCartney announced he was leaving",
+   "factSource": "https://en.wikipedia.org/wiki/Let_It_Be_(song)"
   },
   {
    "id": "streams-30",
@@ -271,7 +305,9 @@
    "detail": "Prince, 1984",
    "value": 970000000,
    "source": "https://kworb.net/spotify/songs.html",
-   "known": 2
+   "known": 2,
+   "fact": "The title song of the 1984 film Purple Rain, which starred Prince himself",
+   "factSource": "https://en.wikipedia.org/wiki/Purple_Rain_(song)"
   },
   {
    "id": "streams-31",
@@ -279,15 +315,19 @@
    "detail": "John Lennon, 1971",
    "value": 930000000,
    "source": "https://kworb.net/spotify/songs.html",
-   "known": 1
+   "known": 1,
+   "fact": "Yoko Ono was finally credited as its co-writer in 2017",
+   "factSource": "https://en.wikipedia.org/wiki/Imagine_(John_Lennon_song)"
   },
   {
    "id": "streams-32",
    "label": "Du hast",
-   "detail": "Rammstein, 1997",
+   "detail": "German metal band Rammstein, 1997",
    "value": 890000000,
    "source": "https://kworb.net/spotify/artist/6wWVKhxIU2cEi0K81v7HvP_songs.html",
-   "known": 3
+   "known": 3,
+   "fact": "Its title plays on du hasst, you hate, and du hast, you have",
+   "factSource": "https://en.wikipedia.org/wiki/Du_hast"
   },
   {
    "id": "streams-33",
@@ -295,7 +335,9 @@
    "detail": "The Righteous Brothers, 1965",
    "value": 850000000,
    "source": "https://kworb.net/spotify/songs.html",
-   "known": 2
+   "known": 2,
+   "fact": "Over 1,500 recordings of it have been made, by more than 670 singers",
+   "factSource": "https://en.wikipedia.org/wiki/Unchained_Melody"
   },
   {
    "id": "streams-34",
@@ -303,7 +345,9 @@
    "detail": "Aretha Franklin, 1967",
    "value": 820000000,
    "source": "https://kworb.net/spotify/artist/7nwUJBm0HE4ZxD3f5cy5ok_songs.html",
-   "known": 2
+   "known": 2,
+   "fact": "First a hit for Otis Redding in 1965; Aretha Franklin reworked it in 1967",
+   "factSource": "https://en.wikipedia.org/wiki/Respect_(song)"
   },
   {
    "id": "streams-35",
@@ -331,7 +375,9 @@
    "detail": "Nina Simone, 1965",
    "value": 650000000,
    "source": "https://kworb.net/spotify/artist/7G1GBhoKtEPnP86X2PvEYO_songs.html",
-   "known": 2
+   "known": 2,
+   "fact": "Written for a stage musical, it was first sung in 1964 by Cy Grant",
+   "factSource": "https://en.wikipedia.org/wiki/Feeling_Good"
   },
   {
    "id": "streams-38",
@@ -339,7 +385,9 @@
    "detail": "Santana featuring Rob Thomas, 1999",
    "value": 620000000,
    "source": "https://kworb.net/spotify/artist/6GI52t8N5F02MxU0g5U69P_songs.html",
-   "known": 2
+   "known": 2,
+   "fact": "The last US number one of the 1990s and the first of the 2000s",
+   "factSource": "https://en.wikipedia.org/wiki/Smooth_(Santana_song)"
   },
   {
    "id": "streams-39",
@@ -347,7 +395,9 @@
    "detail": "Arijit Singh, Bollywood film song, 2013",
    "value": 590000000,
    "source": "https://kworb.net/spotify/artist/4YRxDV8wJFPHPTeXepOstw_songs.html",
-   "known": 3
+   "known": 3,
+   "fact": "From the film Aashiqui 2; its title means You are the one",
+   "factSource": "https://en.wikipedia.org/wiki/Tum_Hi_Ho"
   },
   {
    "id": "streams-40",
@@ -355,7 +405,9 @@
    "detail": "Bob Dylan, 1965",
    "value": 490000000,
    "source": "https://kworb.net/spotify/artist/74ASZWbe4lXaubB36ztrGX_songs.html",
-   "known": 2
+   "known": 2,
+   "fact": "Its famous organ riff was made up on the spot by a rookie, Al Kooper",
+   "factSource": "https://en.wikipedia.org/wiki/Like_a_Rolling_Stone"
   },
   {
    "id": "streams-41",
@@ -363,15 +415,9 @@
    "detail": "Jeff Buckley, 1994",
    "value": 460000000,
    "source": "https://kworb.net/spotify/artist/3nnQpaTvKb5jCQabZefACI_songs.html",
-   "known": 2
-  },
-  {
-   "id": "streams-42",
-   "label": "Bang Bang Bang",
-   "detail": "Big Bang, 2015",
-   "value": 440000000,
-   "source": "https://kworb.net/spotify/artist/4Kxlr1PRlDKEB0ekOCyHgX_songs.html",
-   "known": 3
+   "known": 2,
+   "fact": "Written by Leonard Cohen; it took off after a version was used in Shrek",
+   "factSource": "https://en.wikipedia.org/wiki/Hallelujah_(Leonard_Cohen_song)"
   },
   {
    "id": "streams-43",
@@ -379,23 +425,29 @@
    "detail": "Louis Armstrong's version, 1950",
    "value": 410000000,
    "source": "https://kworb.net/spotify/artist/19eLuQmk9aCobbVDHc6eek_songs.html",
-   "known": 2
+   "known": 2,
+   "fact": "Édith Piaf's signature song; in 1950 seven versions of it hit the US charts",
+   "factSource": "https://en.wikipedia.org/wiki/La_Vie_en_rose"
   },
   {
    "id": "streams-44",
    "label": "La Vida Es un Carnaval",
-   "detail": "Celia Cruz, 1998",
+   "detail": "Cuban salsa singer Celia Cruz, 1998",
    "value": 360000000,
    "source": "https://kworb.net/spotify/artist/2weA6hhVqTIN2gSn9PUB9U_songs.html",
-   "known": 3
+   "known": 3,
+   "fact": "Its title means Life Is a Carnival, and it features in the film Amores perros",
+   "factSource": "https://en.wikipedia.org/wiki/La_Vida_Es_Un_Carnaval"
   },
   {
    "id": "streams-45",
    "label": "River Flows in You",
-   "detail": "Yiruma, solo piano, 2001",
+   "detail": "Korean pianist Yiruma, solo piano, 2001",
    "value": 340000000,
    "source": "https://kworb.net/spotify/artist/0fauHpmSHwodVYIjTqOGHz_songs.html",
-   "known": 3
+   "known": 3,
+   "fact": "Took off after fans linked it with Bella's Lullaby from the film Twilight",
+   "factSource": "https://en.wikipedia.org/wiki/First_Love_(Yiruma_album)"
   },
   {
    "id": "streams-46",
@@ -403,7 +455,9 @@
    "detail": "Bob Dylan, 1963",
    "value": 300000000,
    "source": "https://kworb.net/spotify/artist/74ASZWbe4lXaubB36ztrGX_songs.html",
-   "known": 2
+   "known": 2,
+   "fact": "Did not chart when first released, but joined the Grammy Hall of Fame in 1994",
+   "factSource": "https://en.wikipedia.org/wiki/Blowin%27_in_the_Wind"
   },
   {
    "id": "streams-47",
@@ -411,7 +465,9 @@
    "detail": "Gipsy Kings' version, 1989",
    "value": 280000000,
    "source": "https://kworb.net/spotify/artist/3jc496ljiyrS3ECrD7QiqL_songs.html",
-   "known": 3
+   "known": 3,
+   "fact": "Its real title is Nel blu, dipinto di blu, and it won Italy's Sanremo festival",
+   "factSource": "https://en.wikipedia.org/wiki/Nel_blu,_dipinto_di_blu"
   },
   {
    "id": "streams-48",
@@ -419,23 +475,19 @@
    "detail": "Andrea Bocelli, 1995",
    "value": 250000000,
    "source": "https://kworb.net/spotify/artist/3EA9hVIzKfFiQI0Kikz2wo_songs.html",
-   "known": 3
+   "known": 3,
+   "fact": "A partly English version, Time to Say Goodbye, became an even bigger hit",
+   "factSource": "https://en.wikipedia.org/wiki/Con_te_partir%C3%B2"
   },
   {
    "id": "streams-49",
    "label": "Şımarık (Kiss Kiss)",
-   "detail": "Tarkan, 1997",
+   "detail": "Turkish pop star Tarkan, 1997",
    "value": 200000000,
    "source": "https://kworb.net/spotify/artist/2yMN0IP20GOaN6q0p0zL5k_songs.html",
-   "known": 3
-  },
-  {
-   "id": "streams-50",
-   "label": "La bohème",
-   "detail": "Charles Aznavour, 1965",
-   "value": 190000000,
-   "source": "https://kworb.net/spotify/artist/2hgP9Ap2tc10R5jrQaEpMT_songs.html",
-   "known": 3
+   "known": 3,
+   "fact": "Its name means Spoiled; an English cover of it was called Kiss Kiss",
+   "factSource": "https://en.wikipedia.org/wiki/%C5%9E%C4%B1mar%C4%B1k"
   },
   {
    "id": "streams-51",
@@ -443,23 +495,29 @@
    "detail": "Joe Hisaishi, Howl's Moving Castle, 2004",
    "value": 170000000,
    "source": "https://kworb.net/spotify/artist/7nzSoJISlVJsn7O0yTeMOB_songs.html",
-   "known": 3
+   "known": 3,
+   "fact": "Its score was by Miyazaki's usual composer, played by the New Japan Philharmonic",
+   "factSource": "https://en.wikipedia.org/wiki/Music_of_Howl%27s_Moving_Castle"
   },
   {
    "id": "streams-52",
    "label": "Tamally Maak",
-   "detail": "Amr Diab, 2000",
+   "detail": "Egyptian pop star Amr Diab, 2000",
    "value": 130000000,
    "source": "https://kworb.net/spotify/artist/5abSRg0xN1NV3gLbuvX24M_songs.html",
-   "known": 3
+   "known": 3,
+   "fact": "Rolling Stone named it the best Arabic pop song of the 21st century",
+   "factSource": "https://en.wikipedia.org/wiki/Tamally_Maak"
   },
   {
    "id": "streams-53",
    "label": "So What",
-   "detail": "Miles Davis, 1959",
+   "detail": "Jazz trumpeter Miles Davis, 1959",
    "value": 120000000,
    "source": "https://kworb.net/spotify/artist/0kbYTNQb4Pb1rPbbaF0pT4_songs.html",
-   "known": 3
+   "known": 3,
+   "fact": "Opens the album Kind of Blue, and is a famous example of modal jazz",
+   "factSource": "https://en.wikipedia.org/wiki/So_What_(Miles_Davis_composition)"
   },
   {
    "id": "streams-54",
@@ -467,23 +525,119 @@
    "detail": "Luciano Pavarotti singing Verdi",
    "value": 100000000,
    "source": "https://kworb.net/spotify/artist/0Y8KmFkKOgJybpVobn1onU_songs.html",
-   "known": 3
-  },
-  {
-   "id": "streams-55",
-   "label": "Into the New World",
-   "detail": "Girls' Generation, 2007",
-   "value": 90000000,
-   "source": "https://kworb.net/spotify/artist/0Sadg1vgvaPqGTOjxu0N6c_songs.html",
-   "known": 3
+   "known": 3,
+   "fact": "Was rehearsed in secret before the opera's premiere because it was so catchy",
+   "factSource": "https://en.wikipedia.org/wiki/La_donna_%C3%A8_mobile"
   },
   {
    "id": "streams-56",
    "label": "Pata Pata",
-   "detail": "Miriam Makeba, 1967",
+   "detail": "South African singer Miriam Makeba, 1967",
    "value": 60000000,
    "source": "https://kworb.net/spotify/artist/18RkLKfeoUgZflWv9os25W_songs.html",
-   "known": 3
+   "known": 3,
+   "fact": "Seen as Makeba's signature hit; her best-known recording was made in the US",
+   "factSource": "https://en.wikipedia.org/wiki/Pata_Pata"
+  },
+  {
+   "id": "streams-57",
+   "label": "Someone You Loved",
+   "detail": "Lewis Capaldi, 2018",
+   "value": 4492000000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Spotify_streaming_records&oldid=1384672377",
+   "known": 2,
+   "fact": "Seven weeks at UK number one, and the UK's best-selling single of 2019",
+   "factSource": "https://en.wikipedia.org/wiki/Someone_You_Loved"
+  },
+  {
+   "id": "streams-58",
+   "label": "Perfect",
+   "detail": "Ed Sheeran, 2017",
+   "value": 4178000000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Spotify_streaming_records&oldid=1384672377",
+   "known": 2,
+   "fact": "Also came out as duets, one with Beyoncé and one with Andrea Bocelli",
+   "factSource": "https://en.wikipedia.org/wiki/Perfect_(Ed_Sheeran_song)"
+  },
+  {
+   "id": "streams-59",
+   "label": "Billie Jean",
+   "detail": "Michael Jackson, 1983",
+   "value": 3363000000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Spotify_streaming_records&oldid=1384672377",
+   "known": 1,
+   "fact": "Jackson's fastest-rising number one since his days in the Jackson 5",
+   "factSource": "https://en.wikipedia.org/wiki/Billie_Jean"
+  },
+  {
+   "id": "streams-60",
+   "label": "Seven",
+   "detail": "Jung Kook of BTS with Latto, 2023",
+   "value": 3138000000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Spotify_streaming_records&oldid=1384672377",
+   "known": 2,
+   "fact": "Topped the charts in India, Malaysia and Singapore, and went to US number one",
+   "factSource": "https://en.wikipedia.org/wiki/Seven_(Jung_Kook_song)"
+  },
+  {
+   "id": "streams-61",
+   "label": "Hips Don't Lie",
+   "detail": "Shakira with Wyclef Jean, 2006",
+   "value": 2760000000,
+   "source": "https://kworb.net/spotify/artist/0EmeFodog0BfCgMzAIvKQp_songs.html",
+   "known": 1,
+   "fact": "A reworking of Wyclef Jean's 2004 track Dance Like This",
+   "factSource": "https://en.wikipedia.org/wiki/Hips_Don%27t_Lie"
+  },
+  {
+   "id": "streams-62",
+   "label": "Dancing Queen",
+   "detail": "ABBA, 1976",
+   "value": 2170000000,
+   "source": "https://kworb.net/spotify/songs.html",
+   "known": 1,
+   "fact": "ABBA's only US number one; it also topped the charts in 15 other countries",
+   "factSource": "https://en.wikipedia.org/wiki/Dancing_Queen"
+  },
+  {
+   "id": "streams-63",
+   "label": "Gasolina",
+   "detail": "Daddy Yankee, 2004",
+   "value": 1590000000,
+   "source": "https://kworb.net/spotify/songs.html",
+   "known": 2,
+   "fact": "A singer called Glory sings its famous line, dame más gasolina, without credit",
+   "factSource": "https://en.wikipedia.org/wiki/Gasolina"
+  },
+  {
+   "id": "streams-64",
+   "label": "Mambo No. 5",
+   "detail": "Lou Bega, 1999",
+   "value": 922000000,
+   "source": "https://kworb.net/spotify/songs.html",
+   "known": 2,
+   "fact": "Samples a 1949 instrumental by Cuban musician Dámaso Pérez Prado",
+   "factSource": "https://en.wikipedia.org/wiki/Mambo_No._5"
+  },
+  {
+   "id": "streams-65",
+   "label": "Kesariya",
+   "detail": "Pritam and Arijit Singh, Bollywood film song, 2022",
+   "value": 725000000,
+   "source": "https://kworb.net/spotify/songs.html",
+   "known": 3,
+   "fact": "In 2024 it became the first Indian song to pass 500 million Spotify streams",
+   "factSource": "https://en.wikipedia.org/wiki/Kesariya_(song)"
+  },
+  {
+   "id": "streams-66",
+   "label": "Jerusalema",
+   "detail": "Master KG with Nomcebo, South Africa, 2019",
+   "value": 533000000,
+   "source": "https://kworb.net/spotify/artist/523y9KSneKh6APd1hKxLuF_songs.html",
+   "known": 3,
+   "fact": "Sung in Zulu, it went global in 2020 thanks to a viral dance challenge",
+   "factSource": "https://en.wikipedia.org/wiki/Jerusalema"
   }
  ]
 }

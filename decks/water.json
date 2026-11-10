@@ -1,10 +1,11 @@
 {
  "id": "water",
  "name": "Water footprint",
- "group": "Food and time",
+ "group": "Food and drink",
  "property": "Water used",
  "top": "Most water",
  "bottom": "Least water",
+ "dailyUntil": "2026-11-10",
  "format": {
   "suffix": " L",
   "sig": 3,

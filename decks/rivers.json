@@ -1,7 +1,7 @@
 {
  "id": "rivers",
  "name": "River length",
- "group": "Nature and science",
+ "group": "World",
  "property": "Length",
  "top": "Longest",
  "bottom": "Shortest",

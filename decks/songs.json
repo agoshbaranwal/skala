@@ -1,7 +1,7 @@
 {
  "id": "songs",
  "name": "Hit songs by year",
- "group": "History and dates",
+ "group": "Music",
  "property": "Released",
  "top": "Newest",
  "bottom": "Oldest",

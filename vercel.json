@@ -52,5 +52,11 @@
       "source": "/go",
       "destination": "/api/preview"
     }
-  ]
+  ],
+  "functions": {
+    "api/og.mjs": {
+      "includeFiles": "{api/_fonts/**,api/art.json,api/names.json,api/i18n.json,node_modules/harfbuzzjs/hb.wasm,node_modules/@resvg/resvg-wasm/index_bg.wasm}",
+      "maxDuration": 15
+    }
+  }
 }

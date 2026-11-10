@@ -1,7 +1,7 @@
 {
  "id": "videogames",
  "name": "Video games by year",
- "group": "History and dates",
+ "group": "Games",
  "property": "Released",
  "top": "Newest",
  "bottom": "Oldest",

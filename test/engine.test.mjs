@@ -382,3 +382,17 @@ test("a game can start with fewer hearts, and never more than the level gives", 
   assert.equal(E.place(g, wrong).over, true);
   assert.equal(g.outcome, "lives");
 });
+
+// Adding a category must never change a day that has been (decks carry "since"; retired ones "dailyUntil").
+test("today's category: past days never change, new decks count from their day, retired ones stop", () => {
+  const OLD = ["albumsales", "animalweight", "area", "birthdays", "books", "boxoffice", "caffeine", "calories", "depth", "distance", "duration", "elevation", "films", "followers", "founded", "gamesales", "height", "horsepower", "inventions", "landmarks", "lifespan", "melting", "networth", "population", "pregnancy", "preptime", "price", "rivers", "songs", "space", "speed", "stadiums", "streams", "sugar", "temperature", "videogames", "water", "weight"];
+  const old = (day) => { const e = OLD.slice().sort(); return e[Math.floor(E.rng(E.hash("rankup:" + day))() * e.length)]; };
+  const day = (t) => new Date(t).toISOString().slice(0, 10);
+  for (let t = Date.parse("2026-06-01T00:00:00Z"); t <= Date.parse("2026-11-10T00:00:00Z"); t += 86400000) assert.equal(E.dailyDeck(decks, day(t)).id, old(day(t)), day(t));
+  const hard = ["melting", "water", "space", "horsepower", "depth"], seen = new Set();
+  for (let t = Date.parse("2026-11-11T00:00:00Z"); t <= Date.parse("2028-12-31T00:00:00Z"); t += 86400000) { const id = E.dailyDeck(decks, day(t)).id; assert.ok(!hard.includes(id), day(t) + " " + id); seen.add(id); }
+  decks.filter((d) => d.since).forEach((d) => assert.ok(d.since >= "2026-11-11", d.id + " was added after the first daily days, so its since must be later"));
+  assert.ok(seen.size >= decks.length - hard.length - 2, "over two years nearly every other deck has its day (" + seen.size + ")");
+  const fake = decks.concat([{ id: "aaa", since: "2030-01-01", cards: [] }]);
+  assert.equal(E.dailyDeck(fake, "2029-05-05").id, E.dailyDeck(decks, "2029-05-05").id, "a deck added later changes nothing before its day");
+});

@@ -1,7 +1,7 @@
 {
  "id": "area",
  "name": "Area",
- "group": "Big and small",
+ "group": "World",
  "property": "Area",
  "top": "Largest",
  "bottom": "Smallest",

@@ -14,3 +14,6 @@ node_modules/
 
 # The Supabase command line keeps its working notes here
 supabase/.temp/
+
+# Translators' working files (scripts/i18n-todo.mjs): only i18n/<lang>.json is the truth
+i18n/todo/

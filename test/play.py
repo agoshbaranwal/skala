@@ -285,7 +285,7 @@ OFF_SCREEN_JS = """
   const W = innerWidth;
   // The region buttons are a row you swipe sideways: the row itself must be on screen.
   return [...document.querySelectorAll('.ru button, .ru a, .ru [role=button]')].filter(b => {
-    const row = b.closest('.ru-filters, .ru-shelf'), r = (row || b).getBoundingClientRect(), cs = getComputedStyle(b);
+    const row = b.closest('.ru-filters, .ru-shelf, .ru-subjtabs'), r = (row || b).getBoundingClientRect(), cs = getComputedStyle(b);
     return b.getBoundingClientRect().width && cs.visibility !== 'hidden' && (r.left < -1 || r.right > W + 1);
   }).map(b => (b.textContent || b.getAttribute('aria-label') || '').trim().slice(0, 24) + ' [' + Math.round(b.getBoundingClientRect().left) + '..' + Math.round(b.getBoundingClientRect().right) + ']');
 """
@@ -655,7 +655,7 @@ def phone_hub():
         touch_on(c); fresh(c)
         cards = c.eval(CARDS_JS)
         check(len(cards) == len(DECKS) and {d for d, _ in cards} == set(DECKS), f"every category is a card on the home ({len(cards)} of {len(DECKS)})")
-        want = ["Money", "Big and small", "Nature and science", "History and dates", "Pop culture", "World", "Food and time"]
+        want = ["Sport", "Film and TV", "Music", "Games", "Celebrities", "World", "History", "Nature and science", "Food and drink", "Everyday things"]
         order = []
         for _, g in cards:
             if not order or order[-1] != g: order.append(g)
@@ -713,8 +713,8 @@ def phone_hub():
         c.eval("document.querySelector('[data-act=home]').click(); return 1"); wait_ready(c)
         medal = c.eval("const m=document.querySelector('.ru-region:not(.ru-quickrow) [data-deck=height] .ru-medal'); return m && [m.dataset.m, m.textContent]")
         check(medal is not None and medal[0] == "bronze" and int(medal[1]) >= 5, f"the Height card shows its bronze medal ({medal})")
-        recent = c.eval("return [...document.querySelectorAll('.ru-quickrow .ru-cat')].map(b => b.dataset.deck || b.dataset.act)")
-        check(recent[:2] == ["mix", "height"], f"Quick start leads with every category at once, then the one played last {recent}")
+        recent = c.eval("return [...document.querySelectorAll('.ru-subjrow[data-subject=foryou] .ru-cat')].map(b => b.dataset.deck || b.dataset.act)")
+        check(recent[:2] == ["mix", "height"], f"For you leads with every category at once, then the one played last {recent}")
         c.eval("document.querySelector('.ru-region:not(.ru-quickrow) [data-deck=height]').scrollIntoView({block: 'center'}); return 1"); time.sleep(0.3)
         shot(c, "phone-hub-medal.png"); contrast(c, "categories with a medal")
         pill = c.eval("return (document.querySelector('.ru-streakpill')||{}).textContent || ''")
@@ -810,7 +810,7 @@ def phone_pages():
         key(c, "Escape"); time.sleep(0.1)
         tap(c, "[data-act=about]")
         about = c.eval("return (document.querySelector('.ru-about')||{}).textContent || ''")
-        check("Wikipedia" in about and "38 categories" in about and "report it" in about, f"About says where the numbers come from ({about[:60]!r})")
+        check("Wikipedia" in about and f"{len(DECKS)} categories" in about and "report it" in about, f"About says where the numbers come from ({about[:60]!r})")
         contrast(c, "about")
         tap(c, ".ru-about [data-act=close]")
         check(not c.eval("return !!document.querySelector('.ru-about')"), "Close shuts About")
@@ -838,9 +838,11 @@ def phone_archive():
         # Worked out here, independently: which category each day's puzzle is.
         expect = c.eval("""const E = window.RankUpEngine;
           return fetch('dist/decks.json').then(r => r.json()).then(all => {
-            const ds = all.decks.slice().sort((a, b) => a.id < b.id ? -1 : 1), out = [];
+            const out = [];
             for (let t = Date.parse(E.utcDay() + 'T00:00:00Z') - 864e5; t >= Date.parse('2026-11-01T00:00:00Z'); t -= 864e5) {
               const day = new Date(t).toISOString().slice(0, 10);
+              // A category counts from the day it was added ("since") and leaves on "dailyUntil": past days never change.
+              const ds = all.decks.filter(d => (!d.since || d.since <= day) && (!d.dailyUntil || day <= d.dailyUntil)).sort((a, b) => a.id < b.id ? -1 : 1);
               out.push([day, ds[Math.floor(E.rng(E.hash('rankup:' + day))() * ds.length)].name]); }
             return out; })""")
         check([r[:2] for r in rows] == expect, f"one row per day since the first, newest first, each with its own category ({len(rows)} rows)")

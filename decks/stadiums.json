@@ -1,10 +1,11 @@
 {
  "id": "stadiums",
  "name": "Stadium capacity",
- "group": "World",
+ "group": "Sport",
  "property": "Seats",
  "top": "Biggest",
  "bottom": "Smallest",
+ "rank": 7,
  "format": {
   "compactFrom": null
  },

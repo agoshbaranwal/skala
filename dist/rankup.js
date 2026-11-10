@@ -412,9 +412,18 @@
     return best && best.card;
   }
 
+  /* Today's category. A deck counts only from the day it was added ("since"), and a deck taken out of
+   * Today's trivia keeps its past days ("dailyUntil"): adding or retiring a category never changes a day
+   * that has already been. Before either field existed this drew from every deck sorted by id, so every
+   * day up to 10 Nov 2026 comes out exactly as it did. */
+  function dailyDeck(decks, day) {
+    const pool = decks.filter((d) => (!d.since || d.since <= day) && (!d.dailyUntil || day <= d.dailyUntil)).sort((a, b) => (a.id < b.id ? -1 : 1));
+    return pool[Math.floor(rng(hash("rankup:" + day))() * pool.length)];
+  }
+
   const api = {
     LIVES, LEVELS, MIN_CARDS,
-    format, setLocale, rng, hash, utcDay, dayNumber, msToNextDay,
+    format, setLocale, rng, hash, utcDay, dayNumber, dailyDeck, msToNextDay,
     checkDeck, createGame, place, skip, hint, closestCall, slotsFor
   };
   root.RankUpEngine = api;
@@ -504,6 +513,12 @@
 (function (root) {
   "use strict";
   const A = {
+    olympics: '<path class="a" d="M17 3h11l7 19H24z"/><path class="d" d="M47 3H36l-7 19h11z"/><circle class="m" cx="32" cy="41" r="19"/><circle class="d" cx="32" cy="41" r="13.500"/><circle class="m" cx="32" cy="41" r="10.500"/><path class="i" d="M29.500 36.300l5-3.300h2.600v16h-4.100V38.100l-2.500 1.500z"/>',
+    transfers: '<circle class="m" cx="26" cy="39" r="20"/><path class="i" d="M26 31l7.600 5.500-2.900 8.900h-9.400l-2.900-8.900z"/><path class="is" d="M26 31v-11M33.600 36.500l10-3.300M30.700 45.400l6.200 8.500M21.300 45.400l-6.200 8.500M18.400 36.500l-10-3.300"/><path class="as2" d="M34 9c11-2 20 4 22 14"/><path class="a" d="M49 21l7.500 9.500 6.500-10z"/>',
+    cricketruns: '<path class="m" d="M20 15l7-7 28 31c2.300 2.400 2.200 6-.2 8.300l-1.600 1.500c-2.400 2.300-6.100 2.100-8.300-.4z"/><path class="d" d="M20 15l7-7 5 5.600-7 7z"/><path class="is2" d="M9 5l13 13"/><circle class="a" cx="47" cy="16" r="9"/><path class="ms3" d="M41.500 10.500c4.500 2.800 8 6.700 11 11.500"/>',
+    nbapoints: '<circle class="m" cx="32" cy="33" r="25"/><path class="is" d="M7 33h50M32 8v50M14.500 15c8.500 9 8.500 27 0 36M49.500 15c-8.500 9-8.500 27 0 36"/>',
+    tennisprize: '<ellipse class="ms2" cx="25" cy="23" rx="15" ry="18"/><path class="ms3" d="M12 16h26M11 23h28M12 30h26M19 7v32M25 5v36M31 7v32"/><path class="m" d="M22 40h6l2.500 20h-11z"/><circle class="a" cx="48" cy="47" r="10"/><path class="ds" d="M40 42c4.500 2 6.500 6.500 5.500 12M56.500 41.500c-4.500 1.500-6.500 5-6 10"/>',
+    f1points: '<path class="is2" d="M11 5v55"/><path class="m" d="M13 8c10-4 19 4 29 0s13-2 16 0v27c-3-2-6-4-16 0s-19-4-29 0z"/><path class="i" d="M13 8c3-1 7-1 10 0v9c-3-1-7-1-10 0zM33 9c3 .5 6 .3 9-.8v9c-3 1.100-6 1.300-9 .8zM23 17c3.500 1 6.800 1.200 10 1v8.700c-3.200.3-6.500 0-10-1zM42 17.200c4-1.300 8-2.100 16-.2v9c-8-1.800-12-1-16 .2zM13 26c3-1 7-1 10 0v8.400c-3-1-7-1-10 0zM33 26.700c3 .4 6 .1 9-.9v8.800c-3 1-6 1.300-9 .8z"/>',
     boxoffice: '<path class="d" d="M12 22c-5-9 6-16 12-10 2-9 16-9 18 0 6-6 17 1 12 10z"/><circle class="m" cx="19" cy="19" r="8"/><circle class="m" cx="32" cy="14" r="9"/><circle class="m" cx="45" cy="19" r="8"/><path class="m" d="M13 25h38l-5 32a3 3 0 0 1-3 2.600H21a3 3 0 0 1-3-2.600z"/><path class="a" d="M21 25h7l1.600 34.600h-6.400zM36 25h7l-3.200 34.600h-6.400z"/>',
     networth: '<path class="m" d="M23 22C14 28 8 38 8 46c0 10 9 13 24 13s24-3 24-13c0-8-6-18-15-24z"/><path class="a" d="M23 23h18l5-14c-5-4-9 2-14 0s-9-4-14 0z"/><rect class="i" x="22" y="20" width="20" height="4.500" rx="2.250"/><path class="as2" d="M39 36c-2-3-13-3-14 2-1 6 15 4 14 10-1 5-12 5-15 1M32 31v24"/>',
     price: '<path class="m" d="M6 30L28 8c1-1 2.400-1.500 3.800-1.500H52c3 0 5.500 2.500 5.500 5.500v20.200c0 1.400-.5 2.800-1.500 3.800L34 58c-2.300 2.300-6 2.300-8.200 0L6 38.200c-2.300-2.300-2.300-6 0-8.200z"/><circle class="a" cx="45" cy="19" r="6"/><path class="ds" d="M20 33l13 13M27 26l13 13"/>',
@@ -562,6 +577,13 @@
    * [window, main, accent, pattern, shade?, ink?]. Chosen against the subject: gold and green for money, deep navy
    * for the sea, a sky for what's tall. Used everywhere a category appears. */
   const SK = {
+    // Sport (10 Nov 2026): the medal, the ball and arrow of a transfer, bat and ball, the basketball, racket and ball, the chequered flag.
+    olympics: ["#0B6FD6", "#FFD23F", "#FFFFFF", "rays"],
+    transfers: ["#3A1C71", "#FFFFFF", "#FFD23F", "stripes"],
+    cricketruns: ["#00796B", "#FFE0A3", "#E53935", "grid"],
+    nbapoints: ["#1D2B5E", "#FF8A2B", "#FFFFFF", "checks"],
+    tennisprize: ["#C8562B", "#FFFFFF", "#DFFF4F", "grid"],
+    f1points: ["#D50000", "#FFFFFF", "#17122B", "stripes"],
     boxoffice: ["#1F2A44", "#FFF8EC", "#E53935", "rays"],
     networth: ["#0E9F6E", "#FFF4D6", "#F5B301", "dots"],
     price: ["#EC2E8C", "#FFFFFF", "#FFD23F", "stripes"],
@@ -605,7 +627,7 @@
     const k = SK[id] || ["#3B22B0", "#FFFFFF", "#FFD23F", "dots"];
     return { p: k[3], css: "--cc:" + k[0] + ";--am:" + k[1] + ";--aa:" + k[2] + (k[4] ? ";--ad:" + k[4] : "") + (k[5] ? ";--ai:" + k[5] : "") };
   }
-  root.TriviwArt = { art: art, has: (id) => !!A[id], skin: skin, skins: SK };
+  root.TriviwArt = { art: art, has: (id) => !!A[id], skin: skin, skins: SK, paths: A };
 })(typeof window !== "undefined" ? window : globalThis);
 
 /* Triviw — languages (his note, 9 Nov 2026). English lives in the code, as the text itself; every other language is a
@@ -634,7 +656,7 @@
     { code: "ko", name: "한국어", flag: "kr" },
     { code: "zh", name: "简体中文", flag: "cn" }
   ];
-  const STAMPS = {"de":"0d0f81c62d","es":"9afefe464b","fr":"3ec8b73f7f","id":"5bb8b179ad","it":"dec975f006","ja":"2a72434fa7","ko":"3d22dbebdb","nl":"a3366dbcdc","pt":"4e6feb394e","ru":"ce9a04566b","tr":"87d5345731","zh":"bc780a8d16"};
+  const STAMPS = {"de":"e5bfc0d1c7","es":"0d00770ec3","fr":"5d5052d9a3","id":"3784f3ca2f","it":"f3fa604844","ja":"d1b4927535","ko":"0af1956d57","nl":"7b96a46037","pt":"268be6de55","ru":"477b490034","tr":"abc3045a23","zh":"df4dcfaf44"};
   const fill = (s, p) => (p ? String(s).replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m)) : String(s));
   // Russian typography: a one-letter word never ends a line, and "12-дневную" never breaks at its hyphen.
   const polish = (s) => (I.lang === "ru" ? String(s).replace(/(^|[\s(])([вкоусиаВКОУСИА])\s/g, "$1$2\u00A0").replace(/(\d)-(?=[а-яё])/g, "$1\u2011") : s);
@@ -757,7 +779,7 @@
       let s = fill(line, p);
       const L = I.lang;
       if (L === "es") s = s.replace(/\bde el /g, "del ").replace(/\ba el /g, "al ").replace(/\bDe el /g, "Del ").replace(/\bA el /g, "Al ");
-      else if (L === "fr") s = s.replace(/\bde le /g, "du ").replace(/\bde les /g, "des ").replace(/\bà le /g, "au ").replace(/\bà les /g, "aux ").replace(/\bde (du|des|de la|de l') ?/g, (m, a) => a + (a.endsWith("'") ? "" : " ")).replace(/\bque ([aeiouàâéèêëîïôöùûü])/gi, "qu'$1").replace(/\bde ([aeiouàâéèêëîïôöùûüAEIOU])/g, "d'$1");
+      else if (L === "fr") s = s.replace(/\bde le /g, "du ").replace(/\bde les /g, "des ").replace(/\bà le /g, "au ").replace(/\bà les /g, "aux ").replace(/\bde (du|des|de la|de l') ?/g, (m, a) => a + (a.endsWith("'") ? "" : " ")).replace(/\bque ([aeiouàáâäéèêëíîïóôöúùûüAEIOUÀÁÂÄÉÈÊËÍÎÏÓÔÖÚÙÛÜ])/g, "qu'$1").replace(/\bde ([aeiouàáâäéèêëíîïóôöúùûüAEIOUÀÁÂÄÉÈÊËÍÎÏÓÔÖÚÙÛÜ])/g, "d'$1"); // accented capitals too: qu'Ángel, d'Ölürüm Sana
       else if (L === "it") s = s.replace(/\bdi il /g, "del ").replace(/\bdi lo /g, "dello ").replace(/\bdi la /g, "della ").replace(/\bdi l'/g, "dell'").replace(/\bdi i /g, "dei ").replace(/\bdi gli /g, "degli ").replace(/\bdi le /g, "delle ").replace(/\ba il /g, "al ").replace(/\ba lo /g, "allo ").replace(/\ba la /g, "alla ").replace(/\ba l'/g, "all'").replace(/\ba i /g, "ai ").replace(/\ba gli /g, "agli ").replace(/\ba le /g, "alle ");
       else if (L === "pt") s = s.replace(/\bde o /g, "do ").replace(/\bde a /g, "da ").replace(/\bde os /g, "dos ").replace(/\bde as /g, "das ").replace(/\ba o /g, "ao ").replace(/\ba a /g, "à ").replace(/\bque o /g, "que o ");
       return s;
@@ -776,15 +798,17 @@
     if (Math.abs(v) < Math.max(from, fullBelow())) return plain(v, sig);
     return new Intl.NumberFormat(I.lang, { notation: "compact", compactDisplay: "short", maximumSignificantDigits: sig }).format(v);
   }
-  function money(v, sig, from) {
-    // Japan, Korea and China write dollars after the number: 50億ドル, 1.5만 달러, 1760万美元.
-    const words = I.data.units.money;
+  // A deck's money sign, and the currency it means: dollars, and since Round 8 euros (football transfer fees).
+  const CURRENCY = { "$": "USD", "€": "EUR", "£": "GBP" };
+  function money(v, sig, from, cur) {
+    // Japan, Korea and China write dollars after the number: 50億ドル, 1.5만 달러, 1760万美元. Other currencies keep their sign.
+    const words = (cur || "USD") === "USD" ? I.data.units.money : null;
     if (words) {
       const body = Math.abs(v) >= Math.max(from, fullBelow()) ? new Intl.NumberFormat(I.lang, { notation: "compact", compactDisplay: "short", maximumSignificantDigits: sig }).format(v)
         : Number.isInteger(v) || Math.abs(v) >= 1000 ? plain(v, sig) : v.toLocaleString(I.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       return fill(words, { n: body });
     }
-    const base = { style: "currency", currency: "USD", currencyDisplay: I.lang === "pt" ? "symbol" : "narrowSymbol" };
+    const base = { style: "currency", currency: cur || "USD", currencyDisplay: I.lang === "pt" && (cur || "USD") === "USD" ? "symbol" : "narrowSymbol" };
     if (Math.abs(v) >= Math.max(from, fullBelow())) return new Intl.NumberFormat(I.lang, Object.assign(base, { notation: "compact", compactDisplay: "short", maximumSignificantDigits: sig })).format(v);
     if (Math.abs(v) >= 1000) return new Intl.NumberFormat(I.lang, Object.assign(base, { maximumSignificantDigits: sig })).format(v);
     if (Number.isInteger(v)) return new Intl.NumberFormat(I.lang, Object.assign(base, { maximumFractionDigits: 0 })).format(v);
@@ -822,7 +846,7 @@
         return compact(v, sig, f.compactFrom || 1e6) + (u.suffix[" km"] || " km");
       default: {
         const from = f.compactFrom === undefined ? 1000 : f.compactFrom === null ? Infinity : f.compactFrom;
-        if (f.prefix === "$") return money(v, sig, from);
+        if (CURRENCY[f.prefix]) return money(v, sig, from, CURRENCY[f.prefix]);
         if (f.suffix === " years") return I.tn(v, "year", "years");
         if (f.suffix === " days") return I.tn(v, "day", "days");
         const body = compact(v, sig, from);
@@ -1263,10 +1287,7 @@
 
   // ---- home ----------------------------------------------------------------
 
-  App.prototype.dailyDeck = function (day) {
-    const eligible = this.decks.slice().sort((a, b) => (a.id < b.id ? -1 : 1));
-    return eligible[Math.floor(E.rng(E.hash("rankup:" + day))() * eligible.length)];
-  };
+  App.prototype.dailyDeck = function (day) { return E.dailyDeck(this.decks, day); };
 
   App.prototype.daysInRow = function () {
     if (this.streak) return this.streak().n;
@@ -1359,6 +1380,7 @@
         this.levelControl(),
         h("div", { class: "ru-top-end" }, h("button", { class: "ru-lang", type: "button", "data-act": "language", "aria-label": tx("Language"), title: tx("Language"), onclick: () => this.langSheet() }, flag(I.flagOf(I.lang), 28)), this.streakPill ? this.streakPill() : null)),
       this.heroCard(),
+      this.subjects(),
       this.carryCard(),
       this.streakStrip ? this.streakStrip() : null,
       !wide && this.o.daily ? this.todayCard() : null,
@@ -1598,28 +1620,59 @@
       art(WAYS[k].art, 22), h("span", { text: WAYS[k].name }))));
     const sec = h("section", { class: "ru-play", "aria-label": tx("Categories"), "data-way": w },
       h("div", { class: "ru-waybar", "data-show": "false" }, mini),
-      h("div", { class: "ru-playhead" }, h("h2", { text: tx("Or pick a category") }), findBtn),
+      h("div", { class: "ru-playhead" }, h("h2", { text: tx("All categories") }), findBtn),
       find, grid.el);
     if (f.q) grid.filter(f.q);
     return sec;
   };
 
-  App.prototype.categoryGrid = function (w, level) {
-    const groups = this.groups();
+  /* Subject tabs under Play (his pick C, 10 Nov 2026: "Subject tabs, but make sure that choosing other categories
+   * is easy as well"): For you, then a tab per subject; the row under them is that subject's categories, and the
+   * full list below keeps every category, grouped the same way, with search. The tab chosen is remembered. */
+  const FOR_YOU = ["boxoffice", "followers", "transfers", "streams", "cricketruns", "population", "calories", "speed", "gamesales", "height"];
+  App.prototype.forYou = function () {
     const recent = this.st.get("recent", []).map((id) => this.decks.find((d) => d.id === id)).filter(Boolean);
-    const cards = [], sections = [];
+    const picks = [];
+    recent.concat(FOR_YOU.map((id) => this.decks.find((d) => d.id === id))).forEach((d) => { if (d && picks.length < 9 && picks.indexOf(d) < 0) picks.push(d); });
+    return picks;
+  };
+  App.prototype.mixCard = function (w, level) {
     const mixBest = this.bestIn(w, level, "all");
-    const mix = h("button", { class: "ru-cat ru-mix", type: "button", "data-act": "mix", "data-way": w, "data-find": "mix world tour all",
+    return h("button", { class: "ru-cat ru-mix", type: "button", "data-act": "mix", "data-way": w, "data-find": "mix world tour all",
       "aria-label": (w === "classic" ? tx("World Tour: eight categories in one run") : tx("Mix: a new category each turn")) + (mixBest ? ", " + tx("best {n}", { n: mixBest }) : ""), onclick: () => this.playMix() },
       h("span", { class: "ru-win" }, art(w === "classic" ? "tour" : "mix", 64)),
       h("span", { class: "ru-cat-name", text: w === "classic" ? tx("World Tour") : tx("Mix") }));
-    const TRY = ["height", "speed", "population", "calories", "price", "lifespan", "films", "followers"];
-    const fresh = TRY.map((id) => this.decks.find((d) => d.id === id)).filter(Boolean);
-    const picks = [];
-    recent.concat(fresh).forEach((d) => { if (d && picks.length < 7 && picks.indexOf(d) < 0) picks.push(d); });
-    const quick = h("section", { class: "ru-region ru-quickrow", "aria-label": recent.length ? tx("Yours") : tx("Start here") },
-      h("div", { class: "ru-region-head" }, h("h3", { class: "ru-region-name", text: recent.length ? tx("Jump back in") : tx("Start here") })),
-      h("div", { class: "ru-shelf" }, mix, picks.map((dk) => this.catButton(dk, level, groups.find((g) => g.decks.indexOf(dk) >= 0) || groups[0], w, true))));
+  };
+  App.prototype.subjects = function () {
+    const w = this.way(), level = this.level(), groups = this.groups();
+    let cur = this.st.get("subject", "foryou");
+    if (cur !== "foryou" && !groups.some((g) => g.name === cur)) cur = "foryou";
+    const row = h("div", { class: "ru-shelf ru-subjrow", role: "tabpanel" });
+    const fill = (key) => {
+      const g = groups.find((x) => x.name === key);
+      row.replaceChildren.apply(row, g ? g.decks.map((dk) => this.catButton(dk, level, g, w)) : [this.mixCard(w, level)].concat(this.forYou().map((dk) => this.catButton(dk, level, groups.find((x) => x.decks.indexOf(dk) >= 0) || groups[0], w, true))));
+      row.dataset.subject = key;
+      row.scrollLeft = 0;
+    };
+    const tabs = [["foryou", tx("For you")]].concat(groups.map((g) => [g.name, tx(g.name)]));
+    const bar = h("div", { class: "ru-subjtabs", role: "tablist", "aria-label": tx("Subjects") }, tabs.map(([k, label]) => h("button", {
+      class: "ru-subjtab", type: "button", role: "tab", "aria-selected": String(k === cur), "data-subject": k, text: label,
+      onclick: (e) => {
+        if (k === cur) return;
+        cur = k; this.st.set("subject", k);
+        bar.querySelectorAll(".ru-subjtab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.subject === k)));
+        fill(k); this.tick();
+        e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+      } })));
+    fill(cur);
+    const sec = h("section", { class: "ru-subjects", "aria-label": tx("Categories") }, bar, row);
+    requestAnimationFrame(() => { const on = bar.querySelector('[aria-selected="true"]'); if (on && on.offsetLeft > bar.clientWidth - 60) bar.scrollLeft = on.offsetLeft - 16; });
+    return sec;
+  };
+
+  App.prototype.categoryGrid = function (w, level) {
+    const groups = this.groups();
+    const cards = [], sections = [];
     const regions = groups.map((g) => {
       const row = h("div", { class: "ru-shelf" }, g.decks.map((dk) => { const b = this.catButton(dk, level, g, w); cards.push(b); return b; }));
       const sec = h("section", { class: "ru-region", "data-group": g.name, "aria-label": tx(g.name) }, h("div", { class: "ru-region-head" }, h("h3", { class: "ru-region-name", text: tx(g.name) })), row);
@@ -1627,12 +1680,11 @@
       return sec;
     });
     const empty = h("p", { class: "ru-empty", role: "status" });
-    const el = h("div", { class: "ru-regions" }, quick, regions, empty);
+    const el = h("div", { class: "ru-regions" }, regions, empty);
     const filter = (q) => {
       q = (q || "").trim().toLowerCase();
       let shown = 0;
       el.classList.toggle("searching", !!q);
-      quick.hidden = !!q;
       cards.forEach((b) => { const ok = !q || b.dataset.find.indexOf(q) >= 0; b.hidden = !ok; if (ok) shown++; });
       sections.forEach((sec) => { sec.hidden = !sec.querySelector(".ru-cat:not([hidden])"); });
       empty.textContent = shown ? "" : tx("No category matches “{q}”", { q: q });
@@ -1680,6 +1732,9 @@
   /* How each category talks: the question Higher asks, and how one tile compares with another
    * ("19 times taller than the Temple of Heaven", or "5 times the calories of a banana"). */
   const SAY = {
+    olympics: { q: "Which won more medals?", than: "More medals than", the: "medals" }, transfers: { q: "Which cost more?", than: "Cost more than", the: "fee" },
+    cricketruns: { q: "Who scored more runs?", than: "More runs than", the: "runs" }, nbapoints: { q: "Who scored more points?", than: "More points than", the: "points" },
+    tennisprize: { q: "Who earned more?", than: "Earned more than", the: "prize money" }, f1points: { q: "Who scored more points?", than: "More points than", the: "points" },
     boxoffice: { q: "Which made more?", than: "Earned more than", the: "box office" }, networth: { q: "Who is richer?", than: "Richer than", more: "richer" }, price: { q: "Which costs more?", than: "Pricier than", more: "pricier" },
     area: { q: "Which is larger?", than: "Larger than", more: "larger" }, depth: { q: "Which is deeper?", than: "Deeper than", more: "deeper" }, distance: { q: "Which is farther?", than: "Farther than", more: "farther" },
     elevation: { q: "Which is higher up?", than: "Higher than", more: "higher" }, height: { q: "Which is taller?", than: "Taller than", more: "taller" }, weight: { q: "Which is heavier?", than: "Heavier than", more: "heavier" },
@@ -1693,7 +1748,8 @@
     caffeine: { q: "Which has more caffeine?", than: "More caffeine than", the: "caffeine" }, calories: { q: "Which has more calories?", than: "More calories than", the: "calories" }, duration: { q: "Which lasts longer?", than: "Lasts longer than", more: "longer" },
     preptime: { q: "Which takes longer?", than: "Takes longer than", more: "longer" }, sugar: { q: "Which has more sugar?", than: "More sugar than", the: "sugar" }, water: { q: "Which uses more water?", than: "Uses more water than", the: "water" }
   };
-  const GROUP_ORDER = ["Money", "Big and small", "Nature and science", "History and dates", "Pop culture", "World", "Food and time"]; // i18n-keys
+  // By subject, people-first (his pick, 10 Nov 2026: subject tabs under Play, the full list below grouped the same way).
+  const GROUP_ORDER = ["Sport", "Film and TV", "Music", "Games", "Celebrities", "World", "History", "Nature and science", "Food and drink", "Everyday things"]; // i18n-keys
   const MEDALS = [[15, "gold"], [10, "silver"], [5, "bronze"]];
   const medalName = (m) => (m === "gold" ? tx("gold medal") : m === "silver" ? tx("silver medal") : tx("bronze medal"));
   // "Tallest to shortest": a language's own words for the whole range when its file has them.
@@ -1933,7 +1989,6 @@
     }
     this.page("archive", null, [
       pageHead(tx("Past trivia"), from === "you" ? () => this.you() : () => this.home()),
-      h("p", { class: "ru-sub", text: tx("A new one every day, the same for everyone") }),
       h("div", { class: "ru-card ru-rows" }, rows)
     ]);
   };
@@ -2212,7 +2267,7 @@
       h("div", { class: "ru-trip", "aria-hidden": "true" }, t.stops.map((_, i) => h("i", { "data-s": i < t.at ? "done" : i === t.at ? "now" : "next" }))),
       h("h3", { id: "ru-stop-title", text: t.at ? tx("Next stop: {deck}", { deck: deck.name }) : tx("First stop: {deck}", { deck: deck.name }) }),
       // The board's own sign says which end is top; the card says only what the board can't.
-      t.at === 0 ? h("p", { text: tx("Your hearts carry over") }) : clean && this.tourHealed ? h("p", { text: tx("Clean stop, one heart back") }) : null,
+      t.at > 0 && clean && this.tourHealed ? h("p", { text: tx("Clean stop, one heart back") }) : null,
       go);
     const close = this.overlay(card, null, true);
     go.addEventListener("click", () => { close(); if (this.hand && !this.pointer) this.hand.focus({ preventScroll: true }); });
@@ -2273,7 +2328,7 @@
     const card = h("section", { class: "ru-stopcard", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-chal-title" },
       h("span", { class: "ru-chip", text: tx("A friend challenged you") }),
       h("h3", { id: "ru-chal-title", text: tx("Can you beat {n}?", { n: c.score }) }),
-      h("p", { text: (tourLink ? tx("World Tour") : c.stops[0].deck.name) + " · " + LEVEL_NAMES[c.level] + " · " + tx("The same tiles") }),
+      h("p", { text: (tourLink ? tx("World Tour") : c.stops[0].deck.name) + " · " + LEVEL_NAMES[c.level] }),
       yes, no);
     const close = this.overlay(card, null, true);
     no.addEventListener("click", () => close());
@@ -3186,7 +3241,7 @@
     this.el.dataset.state = "over";
     // Nothing is left to place: the tray empties, so no faded tile stays under "Next tile".
     if (this.tray) this.tray.replaceChildren();
-    if (this.room && this.roomOver) { this.roomOver({ score: tour ? tour.right : g.score, tiles: tour ? tour.marks.length : g.placements.length, board: true }); return; }
+    if (this.room && this.roomOver) { this.roomOver({ score: tour ? tour.right : g.score, tiles: tour ? tour.marks.length : g.placements.length, marks: tour ? tour.marks.slice() : g.placements.map((p) => p.correct), board: true }); return; }
     const score = tour ? tour.right : g.score;
     const list = tour ? tour.marks : g.placements.map((p) => p.correct);
     const misses = tour ? tour.misses : this.misses;
@@ -3364,12 +3419,44 @@
     const base = this.shareLink();
     let link = "";
     if (base) { const u = new URL(base, location.href); u.searchParams.set("c", this.challengeCode(score, this.lvl, stops)); if (I.lang !== "en") u.searchParams.set("hl", I.lang); link = u.href; }
-    return { heading: this.o.title, name: name, big: String(score), score: tx("{n} right", { n: score }), marks: list, link: link, ask: tx("Can you beat me on the same tiles?"), askShort: tx("Can you beat me?"),
+    return { heading: this.o.title, name: name, big: String(score), score: tx("{n} right", { n: score }), marks: list, link: link, ask: tx("Can you beat me?"), askShort: tx("Can you beat me?"),
       text: this.o.title + ": " + name + "\n" + tx("{n} right", { n: score }) + " " + tickRow(list) };
   };
 
+  // A game with friends, shared: every player's tower of answers side by side, in the colours of the mode played.
+  const WORLD_INK = { classic: "#4B2FD0", rush: "#BE1277", tot: "#0A6E7D" };
+  function drawLanes(canvas, data) {
+    const W = canvas.width = 1080, H = canvas.height = 1920, x = canvas.getContext("2d");
+    const font = (w, px) => w + " " + px + 'px Rubik, system-ui, sans-serif';
+    const box = (l, t, w, hh, r, fill) => { r = Math.min(r, w / 2, hh / 2); x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + hh, r); x.arcTo(l + w, t + hh, l, t + hh, r); x.arcTo(l, t + hh, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); x.fillStyle = fill; x.fill(); };
+    const world = WORLD_INK[data.world] || WORLD_INK.classic;
+    x.fillStyle = world; x.fillRect(0, 0, W, H);
+    const u = 96 / 96, mx = 362, my = 120;
+    box(mx, my, 96 * u, 96 * u, 22 * u, "#FFFFFF"); box(mx + 16 * u, my + 18 * u, 64 * u, 22 * u, 8 * u, world); box(mx + 37 * u, my + 45 * u, 22 * u, 34 * u, 8 * u, "#FFD23F");
+    x.fillStyle = "#FFFFFF"; x.textBaseline = "alphabetic"; x.textAlign = "left"; x.font = font(800, 84); x.fillText("Triviw", mx + 122, my + 80);
+    x.textAlign = "center"; x.font = font(800, 108); x.fillText(data.heading, W / 2, 390, W - 120);
+    x.globalAlpha = 0.86; x.font = font(700, 50); x.fillText(data.name, W / 2, 470, W - 120); x.globalAlpha = 1;
+    const lanes = data.lanes.slice(0, 6), n = lanes.length, gap = n > 4 ? 26 : 44, cw = Math.min(220, (W - 160 - gap * (n - 1)) / n), most = Math.max(1, ...lanes.map((l) => l.tiles.length));
+    const room = 760, step = Math.min(78, room / most), tile = Math.max(6, step - Math.min(10, step * 0.16)), left = (W - (n * cw + (n - 1) * gap)) / 2;
+    // The towers sit in the middle of the space between the title and the question, however tall they are.
+    const base = 1500 - (940 - (most * step + 110)) / 2;
+    lanes.forEach((l, i) => {
+      const cx = left + i * (cw + gap);
+      l.tiles.forEach((t, k) => {
+        const top = base - (k + 1) * step + (step - tile);
+        box(cx, top, cw, tile, Math.min(18, tile * 0.3), t.ok ? t.col : "rgba(10, 6, 30, 0.42)");
+        if (!t.ok && tile >= 22) { x.strokeStyle = "rgba(255, 255, 255, 0.7)"; x.lineWidth = Math.max(3, tile * 0.09); x.lineCap = "round"; const m = cx + cw / 2, c = top + tile / 2, r = tile * 0.2; x.beginPath(); x.moveTo(m - r, c - r); x.lineTo(m + r, c + r); x.moveTo(m + r, c - r); x.lineTo(m - r, c + r); x.stroke(); }
+      });
+      x.fillStyle = "#FFFFFF"; x.font = font(800, n > 4 ? 64 : 84); x.fillText(String(l.score), cx + cw / 2, base - l.tiles.length * step - 26);
+      x.font = font(800, n > 4 ? 36 : 46); x.fillText(l.name, cx + cw / 2, base + 70, cw + gap - 8);
+    });
+    x.font = font(800, 84); x.fillText(data.askShort || data.ask, W / 2, 1700, W - 120);
+    x.fillStyle = "#FFD23F"; x.font = font(800, 60); x.fillText("triviw.vercel.app", W / 2, 1800);
+  }
+
   // The share picture, tall enough for a story, drawn in the game's own look.
   function drawShare(canvas, data) {
+    if (data.lanes) { drawLanes(canvas, data); return; }
     const W = canvas.width = 1080, H = canvas.height = 1920, x = canvas.getContext("2d");
     const font = (w, px) => w + " " + px + 'px Rubik, system-ui, sans-serif';
     const box = (l, t, w, hh, r, fill) => { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + hh, r); x.arcTo(l + w, t + hh, l, t + hh, r); x.arcTo(l, t + hh, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); x.fillStyle = fill; x.fill(); };
@@ -3680,26 +3767,30 @@
   };
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
-/* Triviw — the streak fire, drawn flat on an ordinary canvas. His brief, 9 Nov 2026: "plain and bold but with more
- * weight to its body and darker shade and slightly bolder outline. The 2 curves on left and right make it look like a
- * campfire thing. I want it to look like it is a fire owned by a wizard. Very active, a lot of excitement and energy
- * to it, a lot of movement but no face ... how flubber had this goo with no face but a lot of activity and character".
+/* Triviw — the streak fire, drawn flat on an ordinary canvas.
  *
- * So: one heavy body with one tip, on springs. It has no side tongues at rest. It is never still: it hops and lands
- * with a splat, whips its tip, stretches and snaps back, curls like a flourish, shimmies, shoots out fingers of fire
- * that run up its sides, and throws blobs that fall back and are swallowed. Where its outline touches something of
- * its own it merges, like goo. Its character is all in the timing; it has no face.
+ * His brief, 9-10 Nov 2026: a fire owned by a wizard, heavy, deep colours, a bold outline, no face, very active, with the
+ * character Flubber had ("no face but a lot of activity and character to it"). Then, on the first go at that: "the outline
+ * is made of too much straight lines ... smooth curves ... the shape should always be elegant in each frame ... a lot of
+ * frames make the fire look like a doodle ... I need the frames to instantly show that the fire is a part of a larger
+ * animation ... completely smooth ... clunky". No confetti or stars: only what adds to the character of a real fire.
+ * Frozen means the fire itself is frozen: no box round it, no overlay.
+ *
+ * Why the first go was clunky (measured): it moved by kicking velocities, so 28% of frames were a visible jerk. Here nothing
+ * is ever kicked. Every move is a curve that starts and ends at rest, the moves are added together, and the whole pose is a
+ * plain function of time. Why it looked like a doodle: tongues were separate shapes stuck on. Here there is one outline,
+ * drawn as one flowing curve; a lick is a wave that travels up that curve and the colours inside follow it a moment later.
  *
  *   const f = Triviw.Flame.create({ size: 200, state: "lit", tier: 2 });
  *   host.append(f.el);
  *   f.set("risk");           // lit, dozing, risk, frozen, broken
- *   await f.extend();        // +1 day: it gathers, leaps, splats, dances                 4.2 s
- *   await f.milestone(tier); // a milestone: two leaps, a gold wash, a fountain           6.4-8 s
- *   await f.freeze();        // a chill, ice climbs, it is caught mid-move                5.0 s
- *   await f.thaw();          // the ember beats, the ice cracks, shards, it bursts out    4.2 s
- *   await f.breakDown();     // it falters, tries twice, goes out; smoke; a grey coal     5.4 s
- *   await f.relight();       // a spark on the coal, hiccups, a new flame                 3.8 s
- *   f.tap();                 // it jumps and throws off blobs
+ *   await f.extend();        // +1 day: it gathers, leaps and dances                       4.2 s
+ *   await f.milestone(tier); // a milestone: two leaps, a gold wash, a fountain of sparks  6.4-8 s
+ *   await f.freeze();        // frost climbs the fire and stops it mid-move                5.0 s
+ *   await f.thaw();          // the ember beats, the ice cracks, it bursts out             4.2 s
+ *   await f.breakDown();     // it falters, tries twice, goes out; smoke; a grey coal      5.4 s
+ *   await f.relight();       // a spark on the coal, hiccups, a new flame                  3.8 s
+ *   f.tap();                 // it leaps at your finger
  *   f.destroy();
  *   Triviw.Flame.icon(state, size, tier)          // a still drawing for small places
  *   await Triviw.Flame.paint(ctx, cx, baseY, h, state, tier)  // on a canvas (the share card)
@@ -3719,28 +3810,34 @@
   const coin = () => (Math.random() < 0.5 ? -1 : 1);
   const TAU = Math.PI * 2;
   const towards = (x, t, rate, dt) => x + (t - x) * (1 - Math.exp(-rate * dt));
+  const soft = (x, limit) => limit * Math.tanh(x / limit);
   const sp = (x) => ({ x: x, v: 0, t: x });
-  function spring(s, k, c, dt) { // solved implicitly: stable however long the frame
-    const n = Math.max(1, Math.ceil(dt / 0.012)), h = dt / n;
+  // Moves toward a target with a little give. Only targets ever change, never speeds, so nothing can jerk.
+  function spring(s, k, c, dt) {
+    const n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n;
     for (let i = 0; i < n; i++) { s.v = (s.v - h * k * (s.x - s.t)) / (1 + h * c); s.x += s.v * h; }
   }
+  // The shapes every move is made of: each starts and ends perfectly still.
+  const bump = (t) => { const s = Math.sin(Math.PI * clamp(t, 0, 1)); return s * s * s; };
+  const swing = (t) => Math.sin(TAU * clamp(t, 0, 1)) * bump(t);
 
   // ---- colours: deep and bold; every state is a mix of these ------------------------------
   const COL = {
-    hot:  { line: [43, 11, 51], out: [193, 18, 47], mid: [232, 67, 26], inn: [255, 138, 18], cor: [255, 197, 46], top: [255, 233, 138] },
-    gold: { line: [74, 27, 10], out: [214, 104, 10], mid: [250, 156, 20], inn: [255, 203, 52], cor: [255, 234, 146], top: [255, 250, 214] },
-    dim:  { line: [38, 14, 40], out: [120, 40, 46], mid: [164, 76, 36], inn: [206, 130, 52], cor: [230, 184, 98], top: [244, 220, 160] },
-    ice:  { line: [16, 44, 92], out: [70, 138, 214], mid: [130, 196, 244], inn: [196, 232, 252], cor: [236, 249, 255], top: [255, 255, 255] },
-    ash:  { line: [21, 16, 31], out: [62, 54, 76], mid: [62, 54, 76], inn: [70, 62, 84], cor: [78, 70, 92], top: [120, 112, 136] }
+    hot:  { line: [43, 11, 51], out: [193, 18, 47], mid: [232, 67, 26], inn: [255, 138, 18], cor: [255, 197, 46] },
+    gold: { line: [74, 27, 10], out: [214, 104, 10], mid: [250, 156, 20], inn: [255, 203, 52], cor: [255, 234, 146] },
+    dim:  { line: [38, 14, 40], out: [120, 40, 46], mid: [164, 76, 36], inn: [206, 130, 52], cor: [230, 184, 98] },
+    ice:  { line: [14, 40, 92], out: [58, 124, 206], mid: [112, 180, 238], inn: [176, 222, 250], cor: [232, 247, 255] },
+    ash:  { line: [21, 16, 31], out: [62, 54, 76], mid: [62, 54, 76], inn: [70, 62, 84], cor: [78, 70, 92] }
   };
   const KEYS = Object.keys(COL.hot);
   const rgb = (c) => "rgb(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + ")";
-  function palette(p) {
+  function palette(p, frozen) {
     const o = {};
     KEYS.forEach((k) => {
       let c = COL.hot[k].slice();
-      [["dim", p.dim], ["gold", p.gold], ["ice", clamp(p.ice, 0, 1)], ["ash", p.ash]].forEach(([n, a]) => { if (a > 0) c = c.map((v, i) => lerp(v, COL[n][k][i], clamp(a, 0, 1))); });
-      if (p.flash > 0 && k !== "line") c = c.map((v) => lerp(v, 255, clamp(p.flash, 0, 0.3)));
+      [["dim", p.dim], ["gold", p.gold], ["ash", p.ash]].forEach(([n, a]) => { if (a > 0) c = c.map((v, i) => lerp(v, COL[n][k][i], clamp(a, 0, 1))); });
+      if (p.glow > 0 && k !== "line") c = c.map((v) => lerp(v, 255, clamp(p.glow, 0, 0.3)));
+      if (frozen) c = COL.ice[k].slice();
       o[k] = rgb(c);
     });
     return o;
@@ -3748,136 +3845,170 @@
 
   // ---- what each mood aims for --------------------------------------------------------------
   const MOOD = {
-    lit:    { h: 1,    w: 1,    energy: 1,    tempo: 1,    ice: 0,   ash: 0, ember: 0,    dim: 0 },
-    dozing: { h: 0.62, w: 0.9,  energy: 0.2,  tempo: 0.42, ice: 0,   ash: 0, ember: 0,    dim: 0.72 },
-    risk:   { h: 0.76, w: 0.9,  energy: 1.25, tempo: 1.55, ice: 0,   ash: 0, ember: 0,    dim: 0.14 },
-    frozen: { h: 1.02, w: 0.94, energy: 0,    tempo: 0,    ice: 1.4, ash: 0, ember: 0.1,  dim: 0 },
-    broken: { h: 0.3,  w: 0.6,  energy: 0.1,  tempo: 0.5,  ice: 0,   ash: 1, ember: 0.34, dim: 0 }
+    lit:    { h: 1,    w: 1,    energy: 1,    tempo: 1,    frost: 0, ash: 0, ember: 0,    dim: 0 },
+    dozing: { h: 0.74, w: 0.86, energy: 0.4,  tempo: 0.6,  frost: 0, ash: 0, ember: 0,    dim: 0.68 },
+    risk:   { h: 0.76, w: 0.92, energy: 1.1,  tempo: 1.5,  frost: 0, ash: 0, ember: 0,    dim: 0.14 },
+    frozen: { h: 1,    w: 1,    energy: 0.9,  tempo: 0,    frost: 1, ash: 0, ember: 0.08, dim: 0 },
+    broken: { h: 0.3,  w: 0.62, energy: 0.08, tempo: 0.5,  frost: 0, ash: 1, ember: 0.34, dim: 0 }
   };
   // The fire grows with the streak (a week, a month, a hundred days, a year).
   const TIER = [
-    { h: 0.92, w: 0.96, gold: 0,    aura: 0,   stars: 0.7 },
-    { h: 1,    w: 1,    gold: 0,    aura: 0,   stars: 1 },
-    { h: 1.08, w: 1.04, gold: 0.18, aura: 0,   stars: 1.7 },
-    { h: 1.14, w: 1.07, gold: 0.82, aura: 0,   stars: 2.4 },
-    { h: 1.2,  w: 1.1,  gold: 1,    aura: 0.9, stars: 3.2 }
+    { h: 0.92, w: 0.96, gold: 0,    embers: 0.7 },
+    { h: 1,    w: 1,    gold: 0,    embers: 1 },
+    { h: 1.08, w: 1.04, gold: 0.18, embers: 1.5 },
+    { h: 1.14, w: 1.07, gold: 0.82, embers: 2 },
+    { h: 1.2,  w: 1.1,  gold: 1,    embers: 2.8 }
   ];
   const tierOf = (n) => (n >= 365 ? 4 : n >= 100 ? 3 : n >= 30 ? 2 : n >= 7 ? 1 : 0);
 
-  // ---- the shape: one fat body that comes to one point ----------------------------------------
-  const CAP = 0.32, LEN = 2.16, W0 = 0.84, SPN = 6, GRAV = 15;
-  const prof = (s) => Math.pow(1 - s, 1.42) * (1 + 2.55 * s);
-  const LAYERS = [{ c: "mid", s: 0.76, lift: 0.08, rip: 0.8, ph: 1.4, lag: 0 }, { c: "inn", s: 0.52, lift: 0.11, rip: 0.6, ph: 2.9, lag: 1 }, { c: "cor", s: 0.28, lift: 0.14, rip: 0.4, ph: 4.2, lag: 2 }];
-  function spineX(nodes, s) {
-    const k = clamp(s, 0, 0.9999) * SPN, i = Math.floor(k), a = i === 0 ? 0 : nodes[i - 1], b = nodes[i], f = k - i;
-    return lerp(a, b, f * f * (3 - 2 * f));
-  }
-  function bodyPath(M, f, scale, lift, rip, ph, nodes, H, W) {
-    const p = new Path2D(), n = 15, L = LEN * H * scale, w0 = W0 * W * scale, cap = CAP * scale, y0 = f.y + lift, x0 = f.xo, R = [], Lf = [];
-    for (let i = 0; i <= n; i++) {
-      const s = i / n, a = Math.pow(Math.sin(Math.PI * Math.min(s, 0.999)), 0.7), q = s * s * s * s;
-      const cx = x0 + spineX(nodes, s * scale) + f.curl * q * 0.95 * scale * scale, y = y0 + cap + s * L - Math.abs(f.curl) * q * 0.4 * scale, w = prof(s) * w0;
-      const r1 = rip * a * (Math.sin(s * 9 - f.T * 8.3 + ph) * 0.6 + Math.sin(s * 15 - f.T * 12.1 + ph * 1.7) * 0.4);
-      const r2 = rip * a * (Math.sin(s * 8 - f.T * 7.3 + ph + 2.1) * 0.6 + Math.sin(s * 14 - f.T * 11.3 + ph * 1.3 + 1) * 0.4);
-      R.push([cx + w + r1, y]); Lf.push([cx - w - r2, y]);
+  // ---- the moves: what it can do. Each adds to the pose as a curve in time. ----------------
+  const MOVE = {
+    rise: (u, g, o) => { const b = bump(u) * g.a; o.h += b; o.w -= b * 0.42; o.wave += b * 0.5; },
+    dive: (u, g, o) => { const b = -swing(u) * g.a; o.h += b; o.w -= b * 0.5; },              // down, then up
+    sway: (u, g, o) => { o.lean += swing(u) * g.a * g.dir; o.wave += bump(u) * 0.35; },
+    bend: (u, g, o) => { const b = bump(u) * g.a * g.dir; o.lean += b; o.curl -= b * 0.55; },
+    curl: (u, g, o) => { o.curl += bump(u) * g.a * g.dir; },
+    swirl: (u, g, o) => { o.wave += bump(u) * g.a; o.h += bump(u) * 0.06; },
+    shimmy: (u, g, o) => { o.lean += bump(u) * g.a * Math.sin(u * g.d * TAU * 2.8); o.wave += bump(u) * 0.3; },
+    hop: (u, g, o) => {
+      const air = bump(seg(0.18, 0.82, u)), crouch = bump(seg(0, 0.36, u)), land = bump(seg(0.64, 1, u));
+      const fly = bump(seg(0.12, 0.52, u)) + bump(seg(0.48, 0.88, u)); // long on the way up and on the way down, itself at the top
+      o.y += g.a * air;
+      o.x += g.dir * g.s * bump(u);
+      o.h += -0.16 * crouch - 0.16 * land + 0.16 * fly;
+      o.w += 0.1 * crouch + 0.12 * land - 0.07 * fly;
+      o.wave += 0.5 * land;
+      o.lean += swing(seg(0.15, 0.95, u)) * g.dir * 0.22;
     }
-    const X = M.X, Y = M.Y, bw = R[0][0] - x0, bl = x0 - Lf[0][0];
-    p.moveTo(X(x0), Y(y0));
-    p.bezierCurveTo(X(x0 + bw * 0.72), Y(y0 - cap * 0.03), X(R[0][0] + 0.02), Y(y0 + cap * 0.3), X(R[0][0]), Y(R[0][1]));
-    const side = (A) => { for (let i = 1; i < n - 1; i++) p.quadraticCurveTo(X(A[i][0]), Y(A[i][1]), X((A[i][0] + A[i + 1][0]) / 2), Y((A[i][1] + A[i + 1][1]) / 2)); };
-    side(R);
-    p.quadraticCurveTo(X(R[n - 1][0]), Y(R[n - 1][1]), X(R[n][0]), Y(R[n][1])); // the tip is a point
-    const back = Lf.slice().reverse();
-    p.quadraticCurveTo(X(back[1][0]), Y(back[1][1]), X((back[1][0] + back[2][0]) / 2), Y((back[1][1] + back[2][1]) / 2));
-    for (let i = 2; i < n; i++) p.quadraticCurveTo(X(back[i][0]), Y(back[i][1]), X((back[i][0] + back[i + 1][0]) / 2), Y((back[i][1] + back[i + 1][1]) / 2));
-    p.quadraticCurveTo(X(Lf[0][0]), Y(Lf[0][1]), X(Lf[0][0]), Y(Lf[0][1]));
-    p.bezierCurveTo(X(Lf[0][0] - 0.02), Y(y0 + cap * 0.3), X(x0 - bl * 0.72), Y(y0 - cap * 0.03), X(x0), Y(y0));
+  };
+
+  // ---- the shape: one body that comes to one point ----------------------------------------
+  const CAP = 0.5, LEN = 2, W0 = 0.86, EDGE = 56, TRAIL = 0.13;
+  // Heavy low down, then a long concave taper: where the elegance is.
+  const prof = (v) => Math.pow(1 - v, 1.35) * (1 + 1.1 * v + 1.4 * v * v);
+  // The foot leads and the tip follows a moment behind, so every frame shows where it has just been.
+  function spine(P, v) {
+    const q = v * v;
+    return lerp(P.x, P.tx, q) + lerp(P.lean, P.tl, v) * q + lerp(P.curl, P.tc, v) * q * q
+      + P.a1 * Math.pow(v, 1.6) * Math.sin(TAU * (0.75 * v - 0.85 * P.T) + P.s1)
+      + P.a2 * Math.pow(v, 2.4) * Math.sin(TAU * (1.45 * v - 1.4 * P.T) + P.s2);
+  }
+  // A lick: a wave that swells on one edge, climbs, and thins out.
+  function lick(P, side, v) {
+    let e = 0;
+    for (const l of P.licks) {
+      if (l.side !== side) continue;
+      const u = (P.T - l.t0) / l.d;
+      if (u <= 0 || u >= 1) continue;
+      const c = l.c0 + l.rise * ease(u), d = (v - c) / l.w;
+      e += l.a * bump(u) * Math.exp(-d * d);
+    }
+    return e * P.lickK;
+  }
+  const smoothEnd = (v) => ease(seg(0.08, 0.3, v)) * (1 - ease(seg(0.8, 0.98, v)));
+  function outline(P, scale, lift, ph) {
+    const cap = CAP * scale, w0 = W0 * P.W * scale, L = LEN * P.H * scale, y0 = P.y + lift, pts = [], A = P.rip, baseX = P.x * lerp(scale, 1, 0.55);
+    const edge = (side, v) => {
+      const env = Math.sin(Math.PI * Math.min(v, 0.999)), sv = v * (0.55 + 0.45 * scale);
+      const r = A * env * scale * (Math.sin(TAU * (1.05 * v - 0.9 * P.T) + ph + side * 1.3) * 0.75 + Math.sin(TAU * (1.9 * v - 1.35 * P.T) + ph * 1.7 + side * 2.1) * 0.25);
+      const e = lick(P, side, sv) * scale * smoothEnd(v), ang = 0.72;
+      return [spine(P, sv) * lerp(scale, 1, 0.55) + side * (prof(v) * w0 + r + e * Math.sin(ang)), y0 + cap + v * L + e * Math.cos(ang) * 0.9];
+    };
+    const arc = 10;
+    for (let i = 0; i <= arc; i++) { const a = -Math.PI / 2 + (i / arc) * (Math.PI / 2); pts.push([baseX + Math.cos(a) * w0, y0 + cap + Math.sin(a) * cap]); }
+    for (let i = 1; i <= EDGE; i++) pts.push(edge(1, i / EDGE));
+    const tip = pts.length - 1;
+    for (let i = EDGE - 1; i >= 0; i--) pts.push(edge(-1, i / EDGE));
+    for (let i = arc - 1; i >= 0; i--) { const a = -Math.PI / 2 + (i / arc) * (Math.PI / 2); pts.push([baseX - Math.cos(a) * w0, y0 + cap + Math.sin(a) * cap]); }
+    return { pts: pts, tip: tip };
+  }
+  // One flowing curve through every point, with a true point only at the tip.
+  function pathOf(M, o) {
+    const p = new Path2D(), q = o.pts, X = M.X, Y = M.Y, n = q.length;
+    p.moveTo(X((q[n - 1][0] + q[0][0]) / 2), Y((q[n - 1][1] + q[0][1]) / 2));
+    for (let i = 0; i < n; i++) {
+      const a = q[i], b = q[(i + 1) % n];
+      if (i === o.tip) { p.lineTo(X(a[0]), Y(a[1])); p.lineTo(X((a[0] + b[0]) / 2), Y((a[1] + b[1]) / 2)); continue; }
+      p.quadraticCurveTo(X(a[0]), Y(a[1]), X((a[0] + b[0]) / 2), Y((a[1] + b[1]) / 2));
+    }
     p.closePath();
     return p;
   }
-  // Where a finger of fire stands on the body, and where its tip is.
-  function fingerAt(f, t) {
-    const L = LEN * f.H, w = prof(t.s) * W0 * f.W, bx = f.xo + spineX(f.nodes, t.s) + t.side * w * 0.86, by = f.y + CAP + t.s * L;
-    const ang = t.side * t.ang + f.lean * 0.55 + Math.sin(f.T * 6.5 + t.wob) * 0.16;
-    return { bx: bx, by: by, ang: ang, tx: bx + Math.sin(ang) * t.len.x, ty: by + Math.cos(ang) * t.len.x };
-  }
-  function fingerPath(M, f, t, k) {
-    const len = t.len.x * k;
-    if (len < 0.04) return null;
-    const a = fingerAt(f, t), X = M.X, Y = M.Y, b = (0.13 + t.len.x * 0.2) * (0.55 + k * 0.45), s = Math.sin(a.ang), c = Math.cos(a.ang), tx = a.bx + s * len, ty = a.by + c * len;
-    const ax = a.bx - t.side * 0.16, p = new Path2D();
-    p.moveTo(X(ax), Y(a.by - b));
-    p.bezierCurveTo(X(ax + t.side * (b * 1.3 + len * 0.22)), Y(a.by - b + len * 0.14), X(tx + t.side * len * 0.08 - s * len * 0.12), Y(ty - c * len * 0.56), X(tx), Y(ty));
-    p.bezierCurveTo(X(tx - t.side * len * 0.14 - s * len * 0.1), Y(ty - c * len * 0.36), X(ax + t.side * b * 0.5), Y(a.by + b + len * 0.1), X(ax), Y(a.by + b));
-    p.closePath();
-    return p;
-  }
-  // A blob of goo: round in front, drawn to a point behind it as it flies.
-  function blobPath(M, d, k) {
-    const p = new Path2D(), v = Math.hypot(d.vx, d.vy), ang = Math.atan2(d.vx, d.vy), r = d.r * k * Math.min(1, d.scale) * M.U, x0 = M.X(d.x), y0 = M.Y(d.y), ca = Math.cos(ang), sa = Math.sin(ang), tail = 1.5 + clamp(v * 0.14, 0, 1);
-    const P = (u, w) => [x0 + u * ca + w * sa, y0 + u * sa - w * ca], B = (a, b, c) => p.bezierCurveTo(a[0], a[1], b[0], b[1], c[0], c[1]), tip = P(0, -tail * r);
+  // The little flame that breaks off the tip: a teardrop stretched along its way.
+  function wispPath(M, d, k) {
+    const p = new Path2D(), v = Math.hypot(d.vx, d.vy), ang = Math.atan2(d.vx, d.vy), r = d.r * k * d.scale * M.U, x0 = M.X(d.x), y0 = M.Y(d.y), ca = Math.cos(ang), sa = Math.sin(ang), nose = 2 + clamp(v * 0.5, 0, 1.2);
+    const P = (u, w) => [x0 + u * ca + w * sa, y0 + u * sa - w * ca], B = (a, b, c) => p.bezierCurveTo(a[0], a[1], b[0], b[1], c[0], c[1]), tip = P(0, nose * r);
     p.moveTo(tip[0], tip[1]);
-    B(P(r * 0.5, -r * tail * 0.66), P(r * 1.05, -r * 0.5), P(r * 1.02, r * 0.05));
-    B(P(r, r * 0.78), P(r * 0.5, r * 1.08), P(0, r * 1.08));
-    B(P(-r * 0.5, r * 1.08), P(-r, r * 0.78), P(-r * 1.02, r * 0.05));
-    B(P(-r * 1.05, -r * 0.5), P(-r * 0.5, -r * tail * 0.66), tip);
+    B(P(-r * 0.3, nose * r * 0.55), P(-r * 1.05, r * 0.5), P(-r, -r * 0.1));
+    B(P(-r * 0.95, -r * 0.8), P(-r * 0.45, -r * 1.05), P(0, -r * 1.05));
+    B(P(r * 0.45, -r * 1.05), P(r * 0.95, -r * 0.8), P(r, -r * 0.1));
+    B(P(r * 1.05, r * 0.5), P(r * 0.3, nose * r * 0.55), tip);
     p.closePath();
     return p;
   }
 
-  // The whole fire at one moment. `f` is a snapshot; nothing here changes anything.
+  // The fire at one moment. `f` is a snapshot; nothing here changes anything.
+  const LAYERS = [{ c: "mid", s: 0.76, lift: 0.07, ph: 1.4, lag: 0 }, { c: "inn", s: 0.53, lift: 0.1, ph: 2.9, lag: 1 }, { c: "cor", s: 0.29, lift: 0.13, ph: 4.2, lag: 2 }];
   function drawFire(x, f, cx, gy, U, o) {
     o = o || {};
-    const M = { X: (u) => cx + u * U, Y: (v) => gy - v * U, U: U }, pal = f.pal, lw = o.icon ? Math.max(1.2, U * 0.16) : U * 0.095;
+    const M = { X: (u) => cx + u * U, Y: (v) => gy - v * U, U: U }, lw = o.icon ? Math.max(1.2, U * 0.16) : U * 0.095;
+    const hot = f.pal, ice = f.ice, frost = f.frost;
+    // Frost climbs from the feet: below the line it's ice, above it the fire.
+    const paint = (k) => {
+      if (frost <= 0.001) return hot[k];
+      if (frost >= 0.999) return ice[k];
+      const g = x.createLinearGradient(0, M.Y(f.P.y), 0, M.Y(f.P.y + CAP + LEN * f.P.H)), a = clamp(frost - 0.05, 0, 1), b = clamp(frost + 0.05, 0, 1);
+      g.addColorStop(0, ice[k]); g.addColorStop(a, ice[k]); g.addColorStop(b, hot[k]); g.addColorStop(1, hot[k]);
+      return g;
+    };
     if (!o.icon) {
-      const sh = clamp(1 - f.y * 0.28, 0.25, 1);
-      x.fillStyle = "rgba(10,4,30," + 0.34 * sh + ")"; x.beginPath(); x.ellipse(cx + f.xo * U, gy + U * 0.1, U * 1.0 * f.W * sh, U * 0.13 * sh, 0, 0, TAU); x.fill();
+      const sh = clamp(1 - f.P.y * 0.3, 0.3, 1);
+      x.fillStyle = "rgba(10,4,30," + 0.34 * sh + ")"; x.beginPath(); x.ellipse(cx + f.P.x * U, gy + U * 0.1, U * 1.02 * f.P.W * sh, U * 0.13 * sh, 0, 0, TAU); x.fill();
     }
-    const body = bodyPath(M, f, 1, 0, f.rip, 0, f.nodes, f.H, f.W), shapes = [body];
-    (f.fingers || []).forEach((t) => { const q = fingerPath(M, f, t, 1); if (q) shapes.push(q); });
-    const blobs = (f.blobs || []).map((d) => blobPath(M, d, 1));
-    x.lineJoin = "round"; x.lineCap = "round"; x.strokeStyle = pal.line; x.lineWidth = lw * 2;
-    if (!o.icon) { x.save(); x.translate(0, U * 0.05); shapes.forEach((p) => x.stroke(p)); x.restore(); } // the same chunky edge the game's buttons have
-    shapes.forEach((p) => x.stroke(p));
-    x.lineWidth = lw * 1.5; blobs.forEach((p) => x.stroke(p));
-    x.fillStyle = pal.out; shapes.forEach((p) => x.fill(p)); blobs.forEach((p) => x.fill(p));
-    x.fillStyle = pal.mid;
-    (f.fingers || []).forEach((t) => { const q = fingerPath(M, f, t, 0.56); if (q) x.fill(q); });
-    x.fillStyle = pal.top; x.globalAlpha = 0.7;
-    (f.blobs || []).forEach((d) => { const r = d.r * Math.min(1, d.scale) * U; x.beginPath(); x.arc(M.X(d.x) - r * 0.32, M.Y(d.y) - r * 0.3, r * 0.24, 0, TAU); x.fill(); });
-    x.globalAlpha = 1;
-    if (f.ash < 0.92) LAYERS.forEach((l) => { x.fillStyle = pal[l.c]; x.fill(bodyPath(M, f, l.s, l.lift, f.rip * l.rip, l.ph, f.lag[l.lag], f.lagH[l.lag], f.lagW[l.lag])); });
-    if (f.ember > 0.02) {
+    const body = pathOf(M, outline(f.P, 1, 0, 0));
+    const wisps = (f.wisps || []).map((d) => wispPath(M, d, 1));
+    x.lineJoin = "round"; x.lineCap = "round"; x.strokeStyle = paint("line"); x.lineWidth = lw * 2;
+    if (!o.icon) { x.save(); x.translate(0, U * 0.05); x.stroke(body); x.restore(); }
+    x.stroke(body);
+    wisps.forEach((p, i) => { x.lineWidth = lw * 1.3 * clamp(f.wisps[i].scale * 1.5, 0, 1); x.stroke(p); });
+    x.fillStyle = paint("out"); x.fill(body);
+    x.fillStyle = paint("inn"); wisps.forEach((p) => x.fill(p));
+    if (f.ash < 0.92) LAYERS.forEach((l, j) => {
+      x.fillStyle = paint(l.c);
+      x.fill(pathOf(M, outline(f.lag[j], l.s, l.lift, l.ph)));
+    });
+    if (f.ember > 0.02) { // a warm heart, seen through ash or ice
       x.save(); x.globalAlpha = clamp(f.ember * 1.4, 0, 1);
-      x.fillStyle = "#FF6A24"; x.fill(bodyPath(M, f, 0.62, 0.06, 0, 0, f.nodes, Math.max(f.H, 0.3) * 0.72, f.W * 0.9));
-      x.fillStyle = "#FFC24A"; x.fill(bodyPath(M, f, 0.32, 0.1, 0, 0, f.nodes, Math.max(f.H, 0.3) * 0.72, f.W * 0.9));
+      const P = Object.assign({}, f.P, { licks: [], rip: 0, H: Math.max(f.P.H, 0.34) * 0.72, W: f.P.W * 0.9 });
+      x.fillStyle = "#FF6A24"; x.fill(pathOf(M, outline(P, 0.58, 0.06, 0)));
+      x.fillStyle = "#FFC24A"; x.fill(pathOf(M, outline(P, 0.3, 0.1, 0)));
       x.restore();
     }
-    if (!o.icon && f.ash < 0.5 && f.H > 0.45) { // a slick of light that slides on the body, like wet goo
-      const s0 = 0.2 + Math.sin(f.T * 2.3) * 0.05, pts = [];
-      for (let i = 0; i <= 6; i++) { const s = s0 + (i / 6) * 0.2; pts.push([f.xo + spineX(f.nodes, s) - prof(s) * W0 * f.W * 0.72, f.y + CAP + s * LEN * f.H]); }
-      x.save(); x.strokeStyle = pal.top; x.globalAlpha = 0.42; x.lineWidth = U * 0.075; x.beginPath(); x.moveTo(M.X(pts[0][0]), M.Y(pts[0][1])); pts.forEach((q) => x.lineTo(M.X(q[0]), M.Y(q[1]))); x.stroke(); x.restore();
-    }
-    if (f.ice > 0.01) drawIce(x, f, M);
+    if (frost > 0.02 && !o.icon) drawFrost(x, f, M, body);
   }
-  function drawIce(x, f, M) {
-    // The block is cut to fit whatever pose the ice caught.
-    let lo = 1e9, hi = -1e9;
-    for (let i = 0; i <= 12; i++) { const k = i / 12, c = f.xo + spineX(f.nodes, k) + f.curl * k * k * k * k * 0.95, wd = prof(k) * W0 * f.W; lo = Math.min(lo, c - wd); hi = Math.max(hi, c + wd); }
-    const U = M.U, q = clamp(f.ice, 0, 1), W = Math.max(2.3, hi - lo + 0.5), H = CAP + LEN * f.H + 0.34, l = M.X((hi + lo) / 2 - W / 2), w = W * U, full = H * U, h = full * q, top = M.Y(0) - h + U * 0.04, r = U * 0.24;
+  // What makes it read as frozen solid: light running along the flow, cracks when it thaws. All of it inside the fire's own shape.
+  function drawFrost(x, f, M, body) {
+    const P = f.P, U = M.U;
     x.save();
-    const rad = Math.min(r, h / 2);
-    x.beginPath(); x.moveTo(l + rad, top); x.arcTo(l + w, top, l + w, top + h, rad); x.arcTo(l + w, top + h, l, top + h, rad); x.arcTo(l, top + h, l, top, rad); x.arcTo(l, top, l + w, top, rad); x.closePath(); x.fillStyle = "rgba(164,224,255,.46)"; x.fill();
-    x.lineWidth = Math.max(1.6, U * 0.055); x.strokeStyle = "rgba(255,255,255,.95)"; x.stroke();
-    x.clip();
-    x.fillStyle = "rgba(255,255,255,.5)";
-    x.beginPath(); x.moveTo(l + w * 0.1, top + full * 0.46); x.lineTo(l + w * 0.42, top + r * 0.6); x.lineTo(l + w * 0.6, top + r * 0.6); x.lineTo(l + w * 0.1, top + full * 0.68); x.closePath(); x.fill();
-    x.beginPath(); x.moveTo(l + w * 0.93, top + full * 0.3); x.lineTo(l + w * 0.84, top + full * 0.34); x.lineTo(l + w * 0.68, top + full * 0.74); x.lineTo(l + w * 0.76, top + full * 0.72); x.closePath(); x.fill();
-    if (f.glint > -8) { const g = l + w / 2 + f.glint * U; x.fillStyle = "rgba(255,255,255,.65)"; x.beginPath(); x.moveTo(g - U * 0.3, top + h); x.lineTo(g - U * 0.05, top + h); x.lineTo(g + U * 0.75, top); x.lineTo(g + U * 0.5, top); x.closePath(); x.fill(); }
+    x.clip(body);
+    const line = (from, to, off, w, a) => {
+      x.beginPath();
+      for (let i = 0; i <= 18; i++) {
+        const v = lerp(from, to, i / 18), px = spine(P, v) + off * prof(v) * W0 * P.W, py = P.y + CAP + v * LEN * P.H;
+        if (i) x.lineTo(M.X(px), M.Y(py)); else x.moveTo(M.X(px), M.Y(py));
+      }
+      x.lineWidth = w * U; x.strokeStyle = "rgba(255,255,255," + a * clamp(f.frost * 2 - 1, 0, 1) + ")"; x.lineCap = "round"; x.stroke();
+    };
+    line(0.1, 0.62, -0.62, 0.075, 0.75);
+    line(0.3, 0.8, -0.3, 0.04, 0.55);
+    line(0.14, 0.42, 0.56, 0.05, 0.4);
+    if (f.sheen > -8) { // light sliding up the ice
+      const k = clamp(f.sheen, 0, 1); line(clamp(k - 0.13, 0, 1), clamp(k + 0.13, 0, 1), -0.05, 0.11, 0.5 * bump(k));
+    }
     if (f.crack > 0.01) {
-      x.strokeStyle = "rgba(255,255,255,.92)"; x.lineWidth = Math.max(1.2, U * 0.04); x.lineJoin = "miter";
-      const cc = l + w / 2, cy = top + full * 0.56, n = Math.round(4 + f.crack * 6), reach = f.crack * U * 1.3;
-      for (let i = 0; i < n; i++) { const a = (i / n) * TAU + 0.5, b = a + 0.5; x.beginPath(); x.moveTo(cc, cy); x.lineTo(cc + Math.cos(a) * reach * 0.55, cy + Math.sin(a) * reach * 0.55); x.lineTo(cc + Math.cos(b) * reach, cy + Math.sin(b) * reach); x.stroke(); }
+      x.strokeStyle = "rgba(255,255,255,.95)"; x.lineWidth = Math.max(1.2, U * 0.04); x.lineJoin = "round";
+      const cc = M.X(spine(P, 0.3)), cy = M.Y(P.y + CAP + 0.3 * LEN * P.H), n = Math.round(4 + f.crack * 6), reach = f.crack * U * 1.5;
+      for (let i = 0; i < n; i++) { const a = (i / n) * TAU + 0.5, b = a + 0.45; x.beginPath(); x.moveTo(cc, cy); x.quadraticCurveTo(cc + Math.cos(a) * reach * 0.5, cy + Math.sin(a) * reach * 0.5, cc + Math.cos(b) * reach, cy + Math.sin(b) * reach); x.stroke(); }
     }
     x.restore();
   }
@@ -3903,7 +4034,7 @@
     opts = opts || {};
     const size = opts.size || 160;
     this.size = size;
-    this.U = size / 2.55;
+    this.U = size / 2.6;
     this.state = MOOD[opts.state] ? opts.state : "lit";
     this.tier = clamp(opts.tier | 0, 0, 4);
     this.manual = !!opts.manual;
@@ -3927,25 +4058,16 @@
 
     const m = MOOD[this.state], tr = TIER[this.tier], lit = this.state === "lit";
     this.t = Math.random() * 40;
-    this.seed = rnd(2, 12);
+    this.s1 = rnd(0, TAU); this.s2 = rnd(0, TAU);
     this.H = sp(m.h * (lit ? tr.h : 1));
     this.W = sp(m.w * (lit ? tr.w : 1));
-    this.lean = sp(0);
-    this.curl = sp(0);
-    this.hx = sp(0);
-    this.y = 0; this.vy = 0; this.airborne = false;
-    this.nodes = Array.from({ length: SPN }, () => ({ x: 0, v: 0 }));
-    this.lag = LAYERS.map(() => new Array(SPN).fill(0));
-    this.lagH = LAYERS.map(() => this.H.x);
-    this.lagW = LAYERS.map(() => this.W.x);
-    this.rip = 0.05;
-    this.p = { energy: m.energy, tempo: m.tempo, ice: m.ice, ash: m.ash, ember: m.ember, dim: m.dim, gold: lit ? tr.gold : 0, aura: lit ? tr.aura : 0, flash: 0, glint: -9, crack: 0 };
-    this.fingers = []; this.blobs = []; this.parts = []; this.q = [];
+    this.lean = sp(this.state === "frozen" ? rnd(0.18, 0.34) * coin() : 0);
+    this.moves = []; this.licks = []; this.wisps = []; this.parts = [];
+    this.p = { energy: m.energy, tempo: m.tempo, frost: m.frost, ash: m.ash, ember: m.ember, dim: m.dim, gold: lit ? tr.gold : 0, glow: 0, sheen: -9, crack: 0, shiver: 0 };
     this.scene = null;
     this.ov = {};
-    this.shiver = 0; this.shT = 0;
-    this.nextG = rnd(0.2, 0.7); this.nextF = rnd(0.05, 0.3); this.nextGlint = rnd(1.2, 2.6);
-    this.acc = { star: 0, ember: 0, smoke: 0, snow: 0, s: 0 };
+    this.nextMove = rnd(0.2, 0.6); this.nextLick = rnd(0.05, 0.3); this.nextWisp = 0.3; this.nextSheen = rnd(1.2, 2.6);
+    this.acc = { ember: 0, smoke: 0, vapor: 0, s: 0 };
     this.still = !!opts.still || !!(root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches);
     try { this.render(); } catch (e) { /* the next frame tries again */ }
     if (this.still) return;
@@ -3960,7 +4082,7 @@
     this.onMove = (e) => {
       const r = this.el.getBoundingClientRect();
       const dx = (e.clientX - (r.left + r.width / 2)) / Math.max(r.width, 1), dy = (e.clientY - (r.top + r.height / 2)) / Math.max(r.height, 1);
-      this.push = -clamp(dx, -1, 1) * clamp(1.5 - Math.hypot(dx, dy), 0, 1) * 0.5;
+      this.lean.t = -clamp(dx, -1, 1) * clamp(1.5 - Math.hypot(dx, dy), 0, 1) * 0.42;
     };
     if (root.matchMedia && root.matchMedia("(pointer: fine)").matches) root.addEventListener("pointermove", this.onMove, { passive: true });
   }
@@ -3973,8 +4095,7 @@
     if (this.still) {
       const m = MOOD[state], tr = TIER[this.tier], lit = state === "lit", p = this.p;
       this.H.x = this.H.t = m.h * (lit ? tr.h : 1); this.W.x = this.W.t = m.w * (lit ? tr.w : 1);
-      this.lagH = LAYERS.map(() => this.H.x); this.lagW = LAYERS.map(() => this.W.x);
-      p.ice = m.ice; p.ash = m.ash; p.ember = m.ember; p.dim = m.dim; p.gold = lit ? tr.gold : 0; p.aura = lit ? tr.aura : 0;
+      p.frost = m.frost; p.ash = m.ash; p.ember = m.ember; p.dim = m.dim; p.gold = lit ? tr.gold : 0;
       try { this.render(); } catch (e) { /* nothing to show */ }
     }
   };
@@ -4018,16 +4139,17 @@
   Flame.prototype.tap = function () {
     if (this.still || this.dead) return;
     wake();
-    if (this.state === "frozen") { this.p.ember = Math.min(0.7, this.p.ember + 0.34); this.p.glint = -1.2; this.shiver = 0.6; this.burst("snow", 5); return; }
-    if (this.state === "broken") { this.p.ember = Math.min(1, this.p.ember + 0.5); this.burst("star", 3, { y: 0.3 }); return; }
-    // It jumps at your finger and comes apart a little.
-    this.leap(rnd(4.6, 5.6), coin() * rnd(0.15, 0.4));
-    this.throwBlobs(3, 2.6);
-    this.burst("star", 7);
-    this.p.flash = 0.2;
+    if (this.state === "frozen") { this.p.ember = Math.min(0.6, this.p.ember + 0.3); this.p.sheen = 0; return; }
+    if (this.state === "broken") { this.p.ember = Math.min(1, this.p.ember + 0.5); this.burst("spark", 5, { y: 0.4 }); return; }
+    // It leaps at your finger.
+    this.add("hop", { a: rnd(0.8, 1.05), d: 0.95, dir: coin(), s: rnd(0.1, 0.3) });
+    this.add("swirl", { a: 0.7, d: 1.1 });
+    this.addLick({ a: 0.75, side: coin() });
+    this.after(0.25, () => this.burst("spark", 9));
+    this.p.glow = 0.18;
   };
-  // A streak freeze earned: a breath of frost round the fire.
-  Flame.prototype.kiss = function () { if (!this.still && !this.dead) { this.burst("snow", 14); this.ring("#9CD6FF", 0.8, 1.5); } };
+  // A streak freeze earned: a breath of cold round the fire.
+  Flame.prototype.kiss = function () { if (!this.still && !this.dead) this.burst("vapor", 14); };
   Flame.prototype.destroy = function () {
     this.dead = true;
     LIVE.delete(this);
@@ -4036,221 +4158,156 @@
     if (this.scene && this.scene.resolve) this.scene.resolve();
   };
 
-  // ---- what it can do -------------------------------------------------------------------------
-  Flame.prototype.after = function (sec, fn) { this.q.push({ at: sec, fn: fn }); };
-  Flame.prototype.leap = function (v, side) { // a crouch, then up
-    if (this.airborne || this.crouching) return;
-    this.crouching = true;
-    this.H.v -= 5.5; this.W.v += 3.4; this.rip = Math.max(this.rip, 0.1);
-    this.after(0.09, () => {
-      this.crouching = false; this.airborne = true; this.vy = v; this.y = 0.001;
-      this.hx.t = clamp(this.hx.t + (side || 0), -0.4, 0.4); this.H.v += v * 1.5; this.W.v -= v * 0.7;
-      this.lean.v += (side || 0) * -2.6;
-      this.burst("ember", 4);
-    });
-  };
-  Flame.prototype.land = function (speed) {
-    const k = clamp(speed / 7, 0.2, 1.4);
-    this.H.v -= 9 * k; this.W.v += 6 * k; this.rip = Math.max(this.rip, 0.1 + 0.16 * k);
-    this.hx.t *= 0.45;
-    this.lean.v += coin() * 3 * k;
-    if (k > 0.42) this.throwBlobs(Math.round(1 + k * 2), 1.9 + k * 0.9, true);
-    this.burst("ember", Math.round(3 + k * 5), { ground: true });
-  };
-  Flame.prototype.whip = function (dir, amt) { this.lean.v += dir * amt; this.nodes.forEach((n, i) => { n.v -= dir * amt * (0.15 + i * 0.1); }); this.rip = Math.max(this.rip, 0.11); };
-  Flame.prototype.stretch = function (a) { this.H.v += a; this.W.v -= a * 0.55; this.rip = Math.max(this.rip, 0.09); };
-  Flame.prototype.addFinger = function (o) {
-    if (this.fingers.length >= (o && o.len ? 4 : 2)) return;
+  // ---- what it does -------------------------------------------------------------------------
+  Flame.prototype.add = function (k, o) { this.moves.push(Object.assign({ k: k, t0: this.t, d: 1, a: 1, dir: 1, s: 0 }, o)); };
+  Flame.prototype.after = function (sec, fn) { (this.q = this.q || []).push({ at: sec, fn: fn }); };
+  Flame.prototype.addLick = function (o) {
     o = o || {};
-    const side = o.side || (this.fingers.length ? this.fingers[0].side : (Math.abs(this.lean.x) > 0.04 ? Math.sign(this.lean.x) : coin())), tall = o.len || rnd(0.26, 0.66);
-    this.fingers.push({ side: side, s: o.s !== undefined ? o.s : rnd(0.22, 0.62), vs: rnd(0.18, 0.5), ang: o.ang || rnd(0.2, 0.68), wob: rnd(0, 6), len: { x: 0, v: rnd(2, 6), t: tall }, age: 0, hold: o.hold || rnd(0.14, 0.42), spit: o.spit !== undefined ? o.spit : Math.random() < 0.34 });
+    if (this.licks.filter((l) => this.t < l.t0 + l.d).length >= 2) return;
+    // One side at a time: a pair standing left and right looks like a campfire.
+    const live = this.licks.find((l) => this.t < l.t0 + l.d), lean = this.lean.x;
+    const side = o.side || (live ? live.side : (this.lastSide ? -this.lastSide : (lean ? Math.sign(lean) : coin())));
+    this.lastSide = side;
+    this.licks.push({ side: live ? live.side : side, t0: this.t, d: o.d || rnd(0.75, 1.15), c0: rnd(0.34, 0.5), rise: rnd(0.28, 0.4), w: rnd(0.16, 0.22), a: o.a || rnd(0.2, 0.36) });
   };
-  Flame.prototype.throwBlobs = function (n, v, fromTop) {
-    for (let i = 0; i < n && this.blobs.length < 16; i++) {
-      const a = rnd(-1.15, 1.15), s = rnd(0.82, 1.15), L = LEN * this.H.x;
-      this.blobs.push({ x: this.hx.x + Math.sin(a) * 0.5, y: this.y + CAP + (fromTop ? rnd(0.5, 0.9) : rnd(0.7, 1)) * L, vx: Math.sin(a) * v * 0.8 + this.hx.v * 0.2, vy: Math.cos(a) * v * s, r: rnd(0.1, 0.2), scale: 0.1, age: 0, life: rnd(1.5, 2.4), float: Math.random() < 0.18, armed: 0.28 });
-    }
-  };
-  Flame.prototype.spawn = function (o) { if (this.parts.length < 180) this.parts.push(Object.assign({ age: 0, life: 1, x: 0, y: 0, vx: 0, vy: 0, g: 0, r: 0.03, drag: 0, rot: 0, spin: 0 }, o)); };
-  const STARCOL = ["#FFE36B", "#FFF3B8", "#FFB23E", "#FF8AD0", "#C9B4FF"];
+  Flame.prototype.spawn = function (o) { if (this.parts.length < 150) this.parts.push(Object.assign({ age: 0, life: 1, x: 0, y: 0, vx: 0, vy: 0, g: 0, r: 0.03, drag: 0, rot: 0, spin: 0 }, o)); };
   Flame.prototype.burst = function (kind, n, a) {
     a = a || {};
-    const H = this.H.x * LEN + CAP;
+    const P = this.P || {}, H = (P.H || this.H.x) * LEN + CAP, base = P.x || 0, y0 = P.y || 0;
     for (let i = 0; i < n; i++) {
-      if (kind === "star") {
-        const ang = rnd(-1.5, 1.5), v = rnd(1.2, a.speed || 3.4);
-        this.spawn({ k: "star", col: STARCOL[(Math.random() * STARCOL.length) | 0], x: this.hx.x + rnd(-0.5, 0.5), y: this.y + (a.y !== undefined ? a.y : H * rnd(0.3, 0.92)), vx: Math.sin(ang) * v, vy: Math.cos(ang) * v, g: -2.2, drag: 1, r: rnd(0.07, 0.15), life: rnd(0.6, 1.25), rot: rnd(0, 3), spin: rnd(-7, 7), wob: rnd(0, 6) });
-      } else if (kind === "ember") {
-        const ang = rnd(-1.3, 1.3), v = rnd(0.8, 2.2);
-        this.spawn({ k: "dot", col: Math.random() < 0.5 ? "#FF8A12" : "#FFC52E", x: this.hx.x + rnd(-0.7, 0.7), y: a.ground ? rnd(0.02, 0.2) : this.y + H * rnd(0.2, 0.8), vx: Math.sin(ang) * v, vy: Math.cos(ang) * v, g: -3, r: rnd(0.025, 0.05), life: rnd(0.35, 0.7) });
-      } else if (kind === "suck") {
-        const ang = rnd(0, TAU), R = rnd(1.2, 2);
-        this.spawn({ k: "mote", col: STARCOL[(Math.random() * 3) | 0], x0: Math.cos(ang) * R, y0: 1.1 + Math.sin(ang) * R, r: rnd(0.03, 0.06), life: rnd(0.3, 0.5) });
-      } else if (kind === "snow") {
-        this.spawn({ k: "snow", x: rnd(-1.15, 1.15), y: H + rnd(-0.6, 0.6), vx: rnd(-0.2, 0.2), vy: rnd(-0.55, -0.2), r: rnd(0.03, 0.06), life: rnd(1.1, 2.1), rot: rnd(0, 3), spin: rnd(-1, 1) });
+      if (kind === "spark") { // a hot fleck thrown off, drawn as a short streak along its way
+        const ang = rnd(-0.6, 0.6), v = rnd(1.8, a.speed || 4);
+        this.spawn({ k: "spark", col: Math.random() < 0.5 ? "#FFC52E" : "#FF9A1F", x: base + rnd(-0.5, 0.5), y: y0 + (a.y !== undefined ? a.y : H * rnd(0.45, 0.95)), vx: Math.sin(ang) * v, vy: Math.cos(ang) * v, g: -3.2, drag: 0.9, r: rnd(0.02, 0.038), life: rnd(0.45, 0.95) });
+      } else if (kind === "ember") { // drifts up on the heat, swaying
+        this.spawn({ k: "ember", col: Math.random() < 0.55 ? "#FF8A12" : "#FFC52E", x: base + rnd(-0.6, 0.6), y: y0 + H * rnd(0.25, 0.8), vx: rnd(-0.2, 0.2), vy: rnd(0.85, 1.5), r: rnd(0.022, 0.044), life: rnd(0.8, 1.6), wob: rnd(0, 6) });
+      } else if (kind === "gather") { // embers drawn in before a leap
+        const ang = rnd(0, TAU), R = rnd(1.1, 1.8);
+        this.spawn({ k: "gather", col: Math.random() < 0.5 ? "#FF9A1F" : "#FFC52E", x0: Math.cos(ang) * R, y0: 0.9 + Math.sin(ang) * R, r: rnd(0.025, 0.045), life: rnd(0.3, 0.5) });
+      } else if (kind === "vapor") { // cold breath, sinking and spreading
+        this.spawn({ k: "vapor", x: rnd(-1, 1), y: rnd(0.1, H * 0.7), vx: rnd(-0.16, 0.16), vy: rnd(-0.22, -0.04), r: rnd(0.16, 0.3), grow: 0.22, life: rnd(1.4, 2.4) });
       } else if (kind === "shard") {
-        const ang = rnd(0, TAU), v = rnd(2, 5.4), s = rnd(0.06, 0.2), pts = [[s * rnd(1.4, 2.2), 0], [-s * rnd(0.2, 0.6), s * rnd(0.34, 0.6)], [-s * rnd(0.7, 1.2), -s * rnd(0.1, 0.4)]];
-        this.spawn({ k: "shard", x: rnd(-0.8, 0.8), y: rnd(0.1, H), vx: Math.cos(ang) * v, vy: Math.sin(ang) * v * 0.8 + 1.1, g: -7, drag: 0.15, life: rnd(0.8, 1.4), rot: rnd(0, 6), spin: rnd(-10, 10), pts: pts });
+        const ang = rnd(0, TAU), v = rnd(2, 4.6), s = rnd(0.1, 0.24), pts = [[s * rnd(1.4, 2.2), 0], [-s * rnd(0.2, 0.6), s * rnd(0.34, 0.6)], [-s * rnd(0.7, 1.2), -s * rnd(0.1, 0.4)]];
+        this.spawn({ k: "shard", x: rnd(-0.8, 0.8), y: rnd(0.1, H), vx: Math.cos(ang) * v, vy: Math.sin(ang) * v * 0.8 + 1.1, g: -7, drag: 0.15, life: rnd(0.8, 1.4), rot: rnd(0, 6), spin: rnd(-9, 9), pts: pts });
       } else if (kind === "drip") {
         this.spawn({ k: "drip", x: rnd(-0.7, 0.7), y: rnd(0.3, H * 0.9), vx: rnd(-0.15, 0.15), vy: rnd(-0.3, 0.2), g: -7.5, r: rnd(0.035, 0.065), life: rnd(0.45, 0.9) });
-      } else if (kind === "confetti") {
-        const ang = rnd(-1.4, 1.4), v = rnd(2.2, 6), cs = ["#FF5A5F", "#FFD23F", "#7C63FF", "#3FDD9B", "#FF8FC0", "#39A7FF"];
-        this.spawn({ k: "conf", col: cs[(Math.random() * cs.length) | 0], x: rnd(-0.4, 0.4), y: H * 0.85, vx: Math.sin(ang) * v, vy: Math.cos(ang) * v, g: -4.6, drag: 1.1, r: rnd(0.05, 0.1), life: rnd(1.5, 2.6), rot: rnd(0, 6), spin: rnd(-11, 11) });
       }
     }
   };
-  Flame.prototype.ring = function (col, life, max) { this.spawn({ k: "ring", col: col, r: 0.3, max: max || 2.2, life: life || 0.8, y: 1.05 }); };
-  Flame.prototype.puff = function (big) { this.spawn({ k: "smoke", x: rnd(-0.05, 0.05), y: this.H.x * LEN + CAP, vx: rnd(-0.08, 0.08), vy: rnd(0.7, 1.05), r: big ? rnd(0.2, 0.3) : rnd(0.12, 0.2), grow: 0.26, life: rnd(1.5, 2.5) }); };
+  Flame.prototype.puff = function (big) { this.spawn({ k: "smoke", x: rnd(-0.05, 0.05), y: this.H.x * LEN + CAP, vx: rnd(-0.08, 0.08), vy: rnd(0.7, 1.05), r: big ? rnd(0.14, 0.22) : rnd(0.09, 0.15), grow: 0.2, life: rnd(1.5, 2.5) }); };
 
-  // A piece of its character: picked at random, never the same twice in a row.
-  const MOVES = [["hop", 5], ["whip", 5], ["reach", 3], ["splat", 2], ["curl", 3], ["shimmy", 2], ["sneak", 1], ["spit", 2]];
+  // A piece of its character: chosen at random, never the same twice running.
+  const REPERTOIRE = [["hop", 4], ["dive", 3], ["sway", 4], ["bend", 3], ["curl", 3], ["swirl", 3], ["shimmy", 1]];
   Flame.prototype.gesture = function (nervous) {
-    let total = 0, k;
-    const moves = MOVES.filter((m) => m[0] !== this.lastMove && (!nervous || !(m[0] === "hop" || m[0] === "sneak")));
-    moves.forEach((m) => { total += m[1]; });
-    let r = Math.random() * total;
+    const moves = REPERTOIRE.filter((m) => m[0] !== this.lastMove && (!nervous || m[0] !== "hop"));
+    let r = Math.random() * moves.reduce((s, m) => s + m[1], 0), k = "sway";
     for (const m of moves) { r -= m[1]; if (r <= 0) { k = m[0]; break; } }
-    k = k || "whip"; this.lastMove = k;
+    this.lastMove = k;
     const d = coin();
-    if (k === "hop") this.leap(rnd(3.4, 5.6), d * rnd(0.15, 0.4));
-    else if (k === "whip") this.whip(d, rnd(5.2, 9.5));
-    else if (k === "reach") { this.stretch(rnd(5, 8.5)); this.burst("star", 2); }
-    else if (k === "splat") { this.H.v -= rnd(7, 10); this.W.v += 5; this.rip = 0.22; }
-    else if (k === "curl") { this.curl.v += d * rnd(9, 13); this.after(0.3, () => this.burst("star", 3)); }
-    else if (k === "shimmy") this.shimmy = 0.5;
-    else if (k === "sneak") { this.lean.t = d * 0.55; this.H.v -= 3; this.after(0.34, () => { this.lean.t = 0; this.whip(-d, 12); this.stretch(6); }); }
-    else if (k === "spit") { this.addFinger({ len: rnd(0.8, 1.15), spit: true, s: rnd(0.3, 0.6), hold: 0.12 }); this.throwBlobs(1, 3); }
+    if (k === "hop") this.add("hop", { a: rnd(0.45, 0.95), d: rnd(0.85, 1.15), dir: d, s: rnd(0.08, 0.3) });
+    else if (k === "dive") this.add("dive", { a: rnd(0.3, 0.46), d: rnd(0.8, 1.15) });
+    else if (k === "sway") this.add("sway", { a: rnd(0.3, 0.55), d: rnd(0.9, 1.3), dir: d });
+    else if (k === "bend") this.add("bend", { a: rnd(0.26, 0.46), d: rnd(0.9, 1.3), dir: d });
+    else if (k === "curl") this.add("curl", { a: rnd(0.4, 0.75), d: rnd(0.9, 1.3), dir: d });
+    else if (k === "swirl") this.add("swirl", { a: rnd(0.6, 1), d: rnd(1, 1.4) });
+    else this.add("shimmy", { a: rnd(0.12, 0.22), d: 0.8 });
   };
 
   // ---- each frame -----------------------------------------------------------------------------
   Flame.prototype.step = function (dt) {
-    const m = MOOD[this.state], tr = TIER[this.tier], lit = this.state === "lit", p = this.p;
-    const ov = (this.ov = {});
-    this.shiver = Math.max(0, this.shiver - dt * 0.8);
-    this.q = this.q.filter((j) => { j.at -= dt; if (j.at <= 0) { j.fn(); return false; } return true; });
+    const p = this.p, ov = (this.ov = {});
+    if (this.q) this.q = this.q.filter((j) => { j.at -= dt; if (j.at <= 0) { j.fn(); return false; } return true; });
     if (this.scene) this.runScene(dt);
+    const m = MOOD[this.state], tr = TIER[this.tier], lit = this.state === "lit"; // read after the scene: its last frame may change the mood
     const a = (k, base) => (ov[k] !== undefined ? ov[k] : base);
     const inFire = !this.scene ? lit : ov.lit !== undefined ? ov.lit : false;
-    // What it aims for.
-    p.ice = ov.ice !== undefined ? ov.ice : towards(p.ice, m.ice, 4, dt);
+    p.frost = ov.frost !== undefined ? ov.frost : towards(p.frost, m.frost, 4, dt);
     p.ash = ov.ash !== undefined ? ov.ash : towards(p.ash, m.ash, 3, dt);
     p.dim = ov.dim !== undefined ? ov.dim : towards(p.dim, inFire ? 0 : m.dim, 6, dt);
     p.gold = ov.gold !== undefined ? ov.gold : towards(p.gold, inFire ? tr.gold : 0, 2.2, dt);
-    p.aura = ov.aura !== undefined ? ov.aura : towards(p.aura, inFire ? tr.aura : 0, 2.2, dt);
     p.ember = ov.ember !== undefined ? ov.ember : towards(p.ember, m.ember, 5, dt);
-    p.energy = towards(p.energy, a("energy", m.energy), 5, dt);
-    p.tempo = towards(p.tempo, a("tempo", m.tempo), ov.tempoRate || 5, dt);
-    p.flash = Math.max(0, p.flash - dt * 1.3);
+    if (p.tempo > 0.02) p.energy = towards(p.energy, a("energy", m.energy), 4, dt); // ice holds exactly the shape it caught
+    p.tempo = towards(p.tempo, a("tempo", m.tempo), ov.tempoRate || 4, dt);
+    if (p.tempo < 0.004 && a("tempo", m.tempo) === 0) p.tempo = 0;
+    p.glow = Math.max(0, p.glow - dt * 0.9);
     p.crack = ov.crack !== undefined ? ov.crack : towards(p.crack, 0, 6, dt);
-    const live = clamp(1 - p.ice, 0, 1); // ice stops everything
-    const d2 = dt * live;
+    p.shiver = towards(p.shiver, ov.shiver || 0, 8, dt);
     this.t += dt * p.tempo;
-    const clock = this.t;
     this.H.t = a("h", m.h * (inFire ? tr.h : 1));
     this.W.t = a("w", m.w * (inFire ? tr.w : 1));
-    spring(this.H, ov.hk || 120, ov.hc || 8, d2);
-    spring(this.W, 100, 9, d2);
-    this.curl.t = Math.sin(this.t * 1.05 + this.seed) * 0.4 * p.energy;
-    spring(this.curl, 60, 5.5, d2);
-    this.rip = towards(this.rip, 0.018 + 0.05 * p.energy, 3.2, d2);
-    // In the air, and landing.
-    if (this.airborne) {
-      this.vy -= GRAV * dt; this.y += this.vy * dt;
-      if (this.y <= 0) { const s = -this.vy; this.y = 0; this.vy = 0; this.airborne = false; this.land(s); }
-    }
-    spring(this.hx, 26, 5, d2);
-    if (!this.airborne) this.hx.t = towards(this.hx.t, 0, 0.9, d2);
-    // The spine: each part chases the one below it, so a move runs up the body and ends in a flick.
-    spring(this.lean, 24, 3.6, d2);
-    const wind = (Math.sin(clock * 3.1 + this.seed) * 0.65 + Math.sin(clock * 7.3 + this.seed * 2) * 0.35) * 0.16 * p.energy;
-    const lean = this.lean.x + (this.push || 0) + a("lean", 0);
-    if (this.shimmy > 0) { this.shimmy -= dt; this.lean.v += Math.sin(this.shimmy * 62) * 30 * dt; this.rip = Math.max(this.rip, 0.16); }
-    let prev = lean * 0.18;
-    this.shT += dt;
-    this.nodes.forEach((n, i) => {
-      const f = (i + 1) / SPN, target = prev * 0.94 + (lean * f * f * 1.25 + wind * f) / (1 + i * 0.3);
-      n.v += ((target - n.x) * (150 - i * 22) - n.v * (11.5 - i * 1.25)) * d2;
-      n.x += n.v * d2;
-      if (this.shiver) n.x += Math.sin(this.shT * (61 + i * 13)) * this.shiver * 0.03 * f;
-      prev = n.x;
-    });
-    // The colours inside slosh after the body, like liquid in something shaken.
-    LAYERS.forEach((l, j) => {
-      const r = [15, 10, 7][j];
-      this.nodes.forEach((n, i) => { this.lag[j][i] = towards(this.lag[j][i], n.x, r * live + 0.001, dt); });
-      this.lagH[j] = towards(this.lagH[j], this.H.x, r * 1.3 * live + 0.001, dt);
-      this.lagW[j] = towards(this.lagW[j], this.W.x, r * 1.3 * live + 0.001, dt);
-    });
-    // Fingers run up the sides; some throw a blob off their tip.
-    this.fingers = this.fingers.filter((t) => {
-      t.age += d2; t.s = clamp(t.s + t.vs * d2, 0.08, 0.82);
-      if (t.age > t.hold && t.len.t > 0) {
-        if (t.spit && t.len.x > 0.3) { const q = fingerAt(this.snap(), t); this.blobs.push({ x: q.tx, y: q.ty, vx: Math.sin(q.ang) * rnd(1.8, 3), vy: Math.cos(q.ang) * rnd(2.2, 3.6), r: rnd(0.09, 0.16), scale: 0.6, age: 0, life: rnd(1.3, 2.1), float: Math.random() < 0.3, armed: 0.3 }); }
-        t.len.t = 0;
-      }
-      spring(t.len, 150, 11, d2);
-      return !(t.len.t === 0 && t.len.x < 0.05);
-    });
-    // Blobs arc away and are swallowed when they come back.
-    const f0 = this.snap();
-    this.blobs = this.blobs.filter((d) => {
-      d.age += dt; d.scale = Math.min(1, d.scale + dt * 8);
-      d.armed -= dt;
-      d.vy -= (d.float ? -1.1 : 6.4) * dt; d.x += d.vx * dt; d.y += d.vy * dt;
-      if (d.float) { d.vx *= 1 - dt; d.r *= 1 - dt * 1.4; if (d.r < 0.02) return false; }
-      if (d.y <= 0.06 && !d.float) { if (Math.abs(d.vy) > 1.6) { d.vy = -d.vy * 0.5; d.y = 0.07; this.burst("ember", 1, { ground: true }); } else return false; }
-      if (d.armed <= 0 && !d.float) {
-        const s = clamp((d.y - this.y - CAP) / (LEN * this.H.x), 0, 1), half = prof(s) * W0 * this.W.x;
-        if (d.y >= this.y && Math.abs(d.x - f0.xo - spineX(f0.nodes, s)) < half * 0.94) { this.rip = Math.max(this.rip, 0.13); this.H.v += 1.1; this.lean.v += (d.x - f0.xo) * 2.4; return false; }
-        d.vx += (this.hx.x - d.x) * dt * 3.2; // pulled home
-      }
-      return d.age < d.life;
-    });
+    if (p.tempo > 0.02) { spring(this.H, 90, 11, dt); spring(this.W, 80, 11, dt); spring(this.lean, 26, 9, dt); } // ice stops everything
+    // Finished moves and licks fall away.
+    this.moves = this.moves.filter((g) => this.t < g.t0 + g.d + 0.4);
+    this.licks = this.licks.filter((l) => this.t < l.t0 + l.d + 0.4);
+    this.P = this.pose(this.t);
+    // The little flames that have broken away.
+    this.wisps = this.wisps.filter((d) => { d.age += dt; const u = d.age / d.life; d.scale = bump(Math.pow(Math.min(1, u), 0.6)); d.vx *= 1 - dt * 0.9; d.vx += Math.sin(d.age * 7 + d.wob) * dt * 0.9; d.vy += dt * 0.5; d.x += d.vx * dt; d.y += d.vy * dt; return u < 1; });
     if (!this.scene) this.idle(dt);
     else if (ov.lively) this.idle(dt, true);
-    // Particles.
     this.parts.forEach((q) => {
       q.age += dt;
       q.vy += q.g * dt; if (q.drag) { const r = 1 - q.drag * dt; q.vx *= r; q.vy *= r; }
       q.x += q.vx * dt; q.y += q.vy * dt; q.rot += q.spin * dt;
-      if (q.k === "star") q.x += Math.sin(q.age * 11 + q.wob) * 0.9 * dt;
-      if (q.k === "smoke") { q.r += (q.grow || 0) * dt; q.x += Math.sin(q.y * 3.2 + this.t * 1.6) * 0.3 * dt; }
+      if (q.k === "ember") q.x += Math.sin(q.age * 5 + q.wob) * 0.42 * dt;
+      if (q.k === "smoke" || q.k === "vapor") { q.r += (q.grow || 0) * dt; if (q.k === "smoke") q.x += Math.sin(q.y * 3.2 + this.t * 1.6) * 0.3 * dt; }
     });
     this.parts = this.parts.filter((q) => q.age < q.life);
   };
-  // A plain picture of where everything is, for drawing and for working things out.
-  Flame.prototype.snap = function () {
-    const stretch = this.airborne ? clamp(this.vy * 0.05, -0.14, 0.34) : 0, H = Math.max(0.12, this.H.t * 0.58, this.H.x * (1 + stretch)), vol = Math.sqrt(clamp(this.H.t / Math.max(H, 0.1), 0.55, 1.7));
-    return { T: this.t, y: this.y, xo: this.hx.x, H: H, W: clamp(this.W.x * vol, 0.3, this.W.t * 1.3), nodes: this.nodes.map((n) => n.x), curl: this.curl.x, lean: this.lean.x, rip: this.rip, lag: this.lag, lagH: this.lagH, lagW: this.lagW.map((w) => w * vol), fingers: this.fingers, blobs: this.blobs, ash: this.p.ash, ember: this.p.ember, ice: this.p.ice, glint: this.p.glint, crack: this.p.crack };
+  // Where everything is at time t: a plain sum of smooth curves.
+  Flame.prototype.sum = function (t) {
+    const o = { h: 0, w: 0, lean: 0, curl: 0, y: 0, x: 0, wave: 0 };
+    for (const g of this.moves) { const u = (t - g.t0) / g.d; if (u > 0 && u < 1) MOVE[g.k](u, g, o); }
+    return o;
   };
+  Flame.prototype.pose = function (t) {
+    const o = this.sum(t), b = this.sum(t - TRAIL), p = this.p, E = p.energy;
+    const H = this.H.x * (1 + (o.h < 0 ? soft(o.h, 0.26) : soft(o.h, 0.42))), W = this.W.x * (1 + soft(o.w, 0.2)), wave = 1 + soft(o.wave, 1.1);
+    const sh = p.shiver > 0.002 ? Math.sin(performance.now() * 0.05) * p.shiver * 0.012 : 0;
+    const k = Math.min(1, E + 0.3), lean = (q) => soft(this.lean.x + q.lean, 0.72) * k, curl = (q, at) => soft(q.curl + Math.sin(at * 1.05 + this.s1) * 0.32 * E, 0.8);
+    return {
+      T: t, y: Math.max(0, o.y), x: soft(o.x, 0.42) + sh, tx: soft(b.x, 0.42) + sh, H: H, W: W * Math.sqrt(clamp(this.H.x / Math.max(H, 0.1), 0.7, 1.12)),
+      lean: lean(o), tl: lean(b), curl: curl(o, t), tc: curl(b, t - TRAIL),
+      a1: 0.15 * E * wave * Math.min(H, 1.2), a2: 0.085 * E * wave * Math.min(H, 1.2), s1: this.s1, s2: this.s2,
+      rip: 0.022 + 0.03 * E * wave, licks: this.licks, lickK: clamp(E, 0, 1.2) * Math.min(1, H * 1.1)
+    };
+  };
+  // A plain picture of the moment, for drawing and for working things out.
+  Flame.prototype.snap = function () {
+    const P = this.P || this.pose(this.t), p = this.p, tempo = Math.max(p.tempo, 0.05);
+    const lag = LAYERS.map((l, j) => this.pose(this.t - (0.05 + j * 0.05) * Math.min(1.4, tempo)));
+    lag.forEach((q) => { const dx = P.x - q.x; q.x += dx; q.tx += dx; q.y = P.y; });
+    return { P: P, lag: lag, wisps: this.wisps, ash: p.ash, ember: p.ember, frost: p.frost, sheen: p.sheen, crack: p.crack };
+  };
+  Flame.prototype.tipPoint = function () { const q = outline(this.P || this.pose(this.t), 1, 0, 0); return q.pts[q.tip].slice(); };
+  Flame.prototype.outlinePoints = function () { return outline(this.P || this.pose(this.t), 1, 0, 0); };
 
   Flame.prototype.idle = function (dt, inScene) {
     const st = inScene ? "lit" : this.state, p = this.p, tr = TIER[this.tier];
-    this.nextG -= dt; this.nextF -= dt; this.nextGlint -= dt;
+    this.nextMove -= dt; this.nextLick -= dt; this.nextWisp -= dt; this.nextSheen -= dt;
     if (st === "lit" || st === "risk") {
       const nervous = st === "risk";
-      if (this.nextF <= 0) { this.addFinger(nervous ? { len: rnd(0.22, 0.5) } : undefined); this.nextF = rnd(0.14, 0.46); }
-      if (this.nextG <= 0) { this.gesture(nervous); this.nextG = (nervous ? rnd(0.3, 0.75) : rnd(0.42, 1.2)); }
-      this.acc.star += dt * 2 * tr.stars * (nervous ? 0.4 : 1);
-      while (this.acc.star > 1) { this.acc.star -= 1; this.burst("star", 1, { speed: 2.4 }); }
-      this.acc.ember += dt * 5;
+      if (this.nextLick <= 0) { this.addLick(nervous ? { a: rnd(0.2, 0.36) } : undefined); this.nextLick = rnd(0.38, 0.85); }
+      if (this.nextMove <= 0) { this.gesture(nervous); this.nextMove = nervous ? rnd(0.35, 0.7) : rnd(0.38, 0.8); }
+      this.acc.ember += dt * 3 * tr.embers * (nervous ? 0.5 : 1);
       while (this.acc.ember > 1) { this.acc.ember -= 1; this.burst("ember", 1); }
+      if (this.nextWisp <= 0) { // a little flame breaks off the tip
+        const tip = this.tipPoint();
+        this.wisps.push({ x: tip[0], y: tip[1] - 0.02, vx: this.P.lean * 0.5 + rnd(-0.16, 0.16), vy: rnd(1.4, 2), r: rnd(0.05, 0.085), scale: 0, age: 0, life: rnd(0.6, 0.95), wob: rnd(0, 6) });
+        this.nextWisp = rnd(0.5, 1.2);
+      }
     } else if (st === "dozing") {
-      // Asleep and heavy: slow breaths, and now and then a twitch.
-      this.H.v += Math.sin(this.t * 2.4) * 0.5 * dt * 6;
-      if (this.nextG <= 0) { if (Math.random() < 0.5) this.whip(coin(), 1.8); else this.addFinger({ len: rnd(0.14, 0.3), spit: false, hold: 0.4 }); this.nextG = rnd(1.2, 3); }
+      // Heavy and half asleep: slow breaths, and now and then a stir.
+      if (this.nextMove <= 0) { this.add(Math.random() < 0.6 ? "sway" : "bend", { a: rnd(0.14, 0.24), d: rnd(1.8, 2.6), dir: coin() }); this.nextMove = rnd(1.4, 2.6); }
+      if (this.nextLick <= 0) { this.addLick({ a: rnd(0.14, 0.22), d: rnd(1.5, 2.1) }); this.nextLick = rnd(1.6, 3); }
     } else if (st === "frozen") {
-      if (this.nextGlint <= 0) { p.glint = -1.4; this.nextGlint = rnd(2.8, 5.2); }
-      this.acc.snow += dt * 1.6;
-      while (this.acc.snow > 1) { this.acc.snow -= 1; this.burst("snow", 1); }
-      p.ember = 0.1 + Math.pow(Math.max(0, Math.sin(this.t * 0 + performance.now() / 570)), 22) * 0.2;
+      if (this.nextSheen <= 0) { p.sheen = 0; this.nextSheen = rnd(2.8, 5.2); }
+      p.ember = 0.06 + Math.pow(Math.max(0, Math.sin(performance.now() / 570)), 22) * 0.2;
     } else if (st === "broken") {
       this.acc.smoke += dt * 2.2;
       while (this.acc.smoke > 1) { this.acc.smoke -= 1; if (Math.sin(this.t * 1.6) > -0.2) this.puff(); }
       p.ember = 0.26 + Math.sin(this.t * 3) * 0.1;
-      if (this.nextG <= 0) { this.H.v += 2.2; this.burst("ember", 2, { ground: true }); this.nextG = rnd(1.4, 3.2); } // it still tries
+      if (this.nextMove <= 0) { this.add("rise", { a: 0.4, d: 0.9 }); this.burst("spark", 2, { y: 0.4, speed: 2 }); this.nextMove = rnd(1.4, 3.2); } // it still tries
     }
-    if (p.glint > -8) { p.glint += dt * 2.4; if (p.glint > 2.2) p.glint = -9; }
+    if (p.sheen > -8) { p.sheen += dt * 0.7; if (p.sheen > 1.2) p.sheen = -9; }
   };
 
   Flame.prototype.runScene = function (dt) {
@@ -4259,84 +4316,81 @@
     const t = s.t;
     if (this.once("__end", s.dur)) { const r = s.resolve; r(); return; }
     const k = s.kind, tr = TIER[this.tier];
+    const leap = (a, d, dir, sp2) => this.add("hop", { a: a, d: d, dir: dir || 0, s: sp2 || 0 });
     if (k === "extend") {
-      if (t < 0.5) { // it gathers itself, shaking
-        ov.h = lerp(0.72, 0.5, ease(t / 0.5)); ov.w = 1.18; ov.energy = 0.3; ov.dim = lerp(0.72, 0.2, t / 0.5); ov.lit = false; this.shiver = 0.5 + t;
-        if (this.every("s", 0.02, dt)) this.burst("suck", 1);
-      } else ov.lit = true;
-      if (this.once("launch", 0.5)) { p.flash = 0.3; this.vy = 6.8; this.y = 0.001; this.airborne = true; this.H.v += 13; this.burst("star", 22, { speed: 5 }); this.ring("#FFB21E", 0.9); this.throwBlobs(6, 4.4); }
-      if (t >= 0.5 && t < 1.25) { ov.h = 1.36; ov.w = 0.86; ov.energy = 1.4; ov.tempo = 1.4; }
-      if (this.once("d1", 1.6)) this.leap(4.8, -0.4);
-      if (this.once("d2", 2.25)) this.leap(5.2, 0.5);
-      if (this.once("d3", 2.95)) { this.curl.v += 13; this.burst("star", 8); }
-      if (t >= 1.25) { ov.lively = true; ov.energy = 1.25; ov.tempo = 1.2; }
+      if (t < 0.5) { ov.h = lerp(0.72, 0.52, ease(t / 0.5)); ov.w = 1.14; ov.energy = 0.3; ov.dim = lerp(0.72, 0.2, t / 0.5); ov.lit = false; ov.shiver = 0.5 + t * 1.2; if (this.every("s", 0.02, dt)) this.burst("gather", 1); }
+      else ov.lit = true;
+      if (this.once("launch", 0.46)) { leap(1.25, 1.15); this.add("swirl", { a: 1, d: 1.3 }); }
+      if (this.once("sparks", 0.72)) { p.glow = 0.26; this.burst("spark", 11, { speed: 4.8 }); this.burst("ember", 12); }
+      if (t >= 0.5 && t < 1.3) { ov.h = 1.28; ov.w = 0.92; ov.energy = 1.3; ov.tempo = 1.3; }
+      if (this.once("d1", 1.7)) leap(0.72, 0.95, -1, 0.34);
+      if (this.once("d2", 2.4)) leap(0.82, 0.95, 1, 0.38);
+      if (this.once("d3", 3.05)) this.add("curl", { a: 0.8, d: 1.1, dir: coin() });
+      if (t >= 1.3) { ov.lively = true; ov.energy = 1.15; ov.tempo = 1.15; }
     } else if (k === "milestone") {
       const lv = this.tierNext || 0, end = s.dur;
       ov.lit = true;
-      if (t < 0.7) { ov.h = lerp(0.96, 0.54, ease(t / 0.7)); ov.w = 1.16; ov.energy = 0.3; this.shiver = 0.4 + t * 0.6; if (this.every("s", 0.012, dt)) this.burst("suck", 2); }
-      if (this.once("l1", 0.7)) { p.flash = 0.3; this.vy = 6.8; this.y = 0.001; this.airborne = true; this.H.v += 12; this.burst("star", 28, { speed: 5 }); this.ring("#FFB21E", 1); this.throwBlobs(5, 4.4); }
-      if (t >= 0.7 && t < 1.2) { ov.h = 1.36; ov.w = 0.86; ov.energy = 1.4; ov.tempo = 1.45; ov.gold = 0.5; }
-      if (t >= 1.2 && t < 1.85) { ov.h = lerp(1.2, 0.56, ease(seg(1.2, 1.85, t))); ov.w = 1.14; ov.gold = lerp(0.5, 0.75, seg(1.2, 1.85, t)); ov.energy = 0.5; this.shiver = 0.5; if (t > 1.5 && this.every("s", 0.012, dt)) this.burst("suck", 2); }
-      if (this.once("l2", 1.85)) { p.flash = 0.3; this.vy = 7.6; this.y = 0.001; this.airborne = true; this.H.v += 16; this.burst("star", 46 + lv * 12, { speed: 6.2 }); this.burst("confetti", 34 + lv * 10); this.ring("#FFD23F", 1.2, 2.6); this.ring("#FFFFFF", 0.7, 1.9); this.throwBlobs(9, 5.2); }
-      if (t >= 1.85 && t < 2.5) { ov.h = 1.5; ov.w = 0.88; ov.energy = 1.5; ov.gold = 1; ov.tempo = 1.5; ov.aura = lv >= 4 ? 1 : 0; }
-      if (t >= 2.5 && t < end - 1.2) {
-        ov.h = 1.32 + Math.sin(t * 4.2) * 0.05; ov.w = 1.02; ov.gold = 1; ov.tempo = 1.3; ov.energy = 1.4; ov.aura = lv >= 4 ? 1 : 0; ov.lively = true;
-        if (this.every("c", 0.09, dt)) this.burst("star", 3, { speed: 5.4 });
-      }
-      if (this.once("l3", 3.6) && lv >= 2) { this.burst("confetti", 20 + lv * 8); this.ring("#FFD23F", 1, 2.2); this.leap(5.4, 0); }
-      if (t >= end - 1.2) { const q = seg(end - 1.2, end, t); ov.gold = lerp(1, TIER[lv].gold, q); ov.aura = lerp(lv >= 4 ? 1 : 0, TIER[lv].aura, q); ov.h = lerp(1.32, TIER[lv].h, ease(q)); ov.lively = true; ov.energy = 1.1; }
+      if (t < 0.7) { ov.h = lerp(0.96, 0.54, ease(t / 0.7)); ov.w = 1.14; ov.energy = 0.3; ov.shiver = 0.4 + t * 0.6; if (this.every("s", 0.012, dt)) this.burst("gather", 2); }
+      if (this.once("l1", 0.62)) { leap(1.15, 1.1); this.add("swirl", { a: 1, d: 1.2 }); }
+      if (this.once("f1", 0.9)) { p.glow = 0.26; this.burst("spark", 12, { speed: 4.8 }); }
+      if (t >= 0.7 && t < 1.25) { ov.h = 1.28; ov.w = 0.92; ov.energy = 1.3; ov.tempo = 1.35; ov.gold = 0.5; }
+      if (t >= 1.25 && t < 1.85) { ov.h = lerp(1.15, 0.56, ease(seg(1.25, 1.85, t))); ov.w = 1.12; ov.gold = lerp(0.5, 0.75, seg(1.25, 1.85, t)); ov.energy = 0.5; ov.shiver = 0.5; if (t > 1.5 && this.every("s", 0.012, dt)) this.burst("gather", 2); }
+      if (this.once("l2", 1.78)) { leap(1.2, 1.25); this.add("swirl", { a: 1.2, d: 1.5 }); }
+      if (this.once("f2", 2.08)) { p.glow = 0.3; this.burst("spark", 20 + lv * 3, { speed: 5.6 }); this.burst("ember", 26); }
+      if (t >= 1.85 && t < 2.6) { ov.h = 1.3; ov.w = 0.94; ov.energy = 1.4; ov.gold = 1; ov.tempo = 1.4; }
+      if (t >= 2.6 && t < end - 1.2) { ov.h = 1.28 + Math.sin(t * 4.2) * 0.04; ov.w = 1.02; ov.gold = 1; ov.tempo = 1.25; ov.energy = 1.3; ov.lively = true; if (this.every("c", 0.16, dt)) this.burst("spark", 1, { speed: 4.6 }); }
+      if (this.once("l3", 3.6) && lv >= 2) { leap(0.9, 1, coin(), 0.3); this.burst("ember", 18); }
+      if (t >= end - 1.2) { const q = seg(end - 1.2, end, t); ov.gold = lerp(1, TIER[lv].gold, q); ov.h = lerp(1.28, TIER[lv].h, ease(q)); ov.lively = true; ov.energy = 1.05; }
       if (t >= end - 0.05 && this.tierNext !== undefined) this.tier = this.tierNext;
     } else if (k === "freeze") {
-      if (t < 0.9) { // it feels it coming and panics
-        ov.lit = true; ov.energy = 1.3; ov.tempo = lerp(1, 1.6, t / 0.9); ov.lively = true; ov.ice = 0; ov.ember = 0; this.shiver = seg(0.15, 0.9, t) * 1.2;
-        if (this.every("s", 0.11, dt)) this.burst("snow", 2);
-      } else {
+      if (t < 0.9) { ov.lit = true; ov.energy = 1.25; ov.tempo = lerp(1, 1.5, t / 0.9); ov.lively = true; ov.frost = 0; ov.ember = 0; ov.shiver = seg(0.15, 0.9, t) * 1.1; }
+      else {
+        // Frost climbs from the feet; the higher it gets the slower the fire goes, until it stops mid-move.
         const q = seg(0.9, 3.4, t);
-        ov.ice = lerp(0, 1.14, Math.pow(q, 0.82)); ov.tempo = 1.1 * (1 - ease(seg(0.25, 0.96, q))); ov.tempoRate = 30; ov.energy = 1 - q; ov.h = 1.12; ov.w = 0.92; ov.ember = 0.12;
-        this.shiver = (1 - q) * 0.8;
-        if (this.every("s", 0.2, dt) && q < 1) this.burst("snow", 2);
+        ov.frost = Math.pow(q, 0.82); ov.tempo = 1.1 * (1 - ease(seg(0.3, 0.98, q))); ov.tempoRate = 30; ov.energy = 1.05; ov.h = 1.08; ov.w = 1; ov.ember = 0.1; ov.lit = true; ov.shiver = (1 - q) * 0.6;
       }
-      if (this.once("last", 1.5)) { this.whip(coin(), 9); this.stretch(8); } // caught in the middle of one last move
-      if (this.once("tink", 3.4)) { p.glint = -1.3; this.burst("snow", 10); this.ring("#9CD6FF", 0.9, 2); }
-      if (t >= 3.4) { ov.ice = lerp(1.14, 1.4, seg(3.4, 4, t)); ov.tempo = 0; ov.tempoRate = 30; ov.energy = 0; ov.ember = 0.12 + Math.pow(Math.max(0, Math.sin((t - 3.9) * 3)), 8) * 0.4; }
-      if (p.glint > -8) { p.glint += dt * 2.4; if (p.glint > 2.2) p.glint = -9; }
+      if (this.once("last", 1.3)) { this.add("sway", { a: 0.55, d: 1.7, dir: coin() }); this.add("rise", { a: 0.2, d: 1.8 }); this.addLick({ a: 0.7, d: 1.8 }); } // caught in the middle of one last move
+      if (this.once("set", 3.4)) p.sheen = 0;
+      if (t >= 3.4) { ov.frost = 1; ov.tempo = 0; ov.tempoRate = 30; ov.energy = 1.05; ov.ember = 0.08 + Math.pow(Math.max(0, Math.sin((t - 3.9) * 3)), 8) * 0.34; }
+      if (p.sheen > -8) { p.sheen += dt * 0.7; if (p.sheen > 1.2) p.sheen = -9; }
     } else if (k === "thaw") {
       if (t < 1.5) {
-        // Three heartbeats from inside; each one shakes the ice and spreads the cracks.
+        // Three heartbeats from inside; each one spreads the cracks.
         const beats = [0.28, 0.76, 1.22]; let e = 0.14;
         beats.forEach((b, i) => { const x = t - b; if (x >= 0) e = Math.max(e, (0.42 + i * 0.26) * Math.exp(-x * 5)); });
-        ov.ember = Math.min(1, Math.max(e, 0.16 + 0.14 * beats.filter((b) => t > b).length)); ov.ice = 1.4; ov.tempo = 0; ov.tempoRate = 40; ov.energy = 0; ov.crack = beats.filter((b) => t > b).length / 3;
-        beats.forEach((b, i) => { if (this.once("beat" + i, b)) { this.burst("snow", 3 + i * 2); this.shiver = 0.4 + i * 0.2; } });
+        ov.ember = Math.min(1, Math.max(e, 0.16 + 0.14 * beats.filter((b) => t > b).length)); ov.frost = 1; ov.tempo = 0; ov.tempoRate = 40; ov.energy = 0.9; ov.crack = beats.filter((b) => t > b).length / 3 * ease(seg(0, 0.2, t));
+        ov.shiver = t > 0.9 ? 0.6 : 0;
       }
-      if (this.once("shatter", 1.5)) { p.flash = 0.3; this.burst("shard", 46); this.burst("snow", 8); this.burst("star", 22, { speed: 5.6 }); this.ring("#9CD6FF", 0.9, 2.5); this.ring("#FFB21E", 0.8, 2); this.burst("drip", 10); this.y = 0.001; this.vy = 6; this.airborne = true; this.H.v += 8; this.throwBlobs(5, 4); }
+      if (this.once("shatter", 1.5)) { p.glow = 0.3; this.burst("shard", 20); this.burst("spark", 6, { speed: 4.4 }); this.burst("drip", 10); leap(1.1, 1.1); this.add("swirl", { a: 1, d: 1.3 }); }
       if (t >= 1.5) {
         const q = seg(1.5, 4.2, t);
-        ov.lit = true; ov.ice = 0; ov.ember = 0; ov.tempo = lerp(1.5, 1, q); ov.tempoRate = 16; ov.energy = 1.3; ov.lively = t > 2;
-        ov.h = t < 1.9 ? 1.36 : lerp(1.2, tr.h, ease(q));
-        if (this.once("shake", 2.1)) this.shimmy = 0.7; // shakes itself dry
+        ov.lit = true; ov.frost = 1 - ease(seg(1.5, 1.75, t)); ov.ember = 0; ov.tempo = lerp(1.4, 1, q); ov.tempoRate = 16; ov.energy = 1.2; ov.lively = t > 2;
+        ov.h = t < 1.9 ? 1.26 : lerp(1.15, tr.h, ease(q));
+        if (this.once("shake", 2.5)) this.add("shimmy", { a: 0.26, d: 0.9 }); // shakes itself dry
         if (t < 3 && this.every("d", 0.12, dt)) this.burst("drip", 2);
       }
     } else if (k === "break") {
       const tryAt = (a, b, from, to) => lerp(from, to, ease(seg(a, b, t)));
-      ov.ice = 0; ov.tempo = t < 3.4 ? 1.3 : 0.5;
-      if (t < 0.6) { ov.h = tryAt(0, 0.6, 1, 0.5); ov.w = 0.95; ov.energy = 0.9; ov.lit = true; ov.dim = 0.2; }
-      else if (t < 1.1) { ov.h = tryAt(0.6, 1.1, 0.5, 0.92); ov.w = 0.86; ov.energy = 1.1; ov.dim = 0.25; }
-      else if (t < 1.8) { ov.h = tryAt(1.1, 1.8, 0.92, 0.36); ov.w = 0.78; ov.ash = seg(1.2, 1.8, t) * 0.3; ov.dim = 0.45; ov.energy = 0.6; }
-      else if (t < 2.3) { ov.h = tryAt(1.8, 2.3, 0.36, 0.62); ov.w = 0.7; ov.ash = 0.3; ov.dim = 0.55; ov.energy = 0.7; }
-      else if (t < 3.4) { ov.h = tryAt(2.3, 3.4, 0.62, 0.24); ov.w = 0.64; ov.ash = lerp(0.3, 1, seg(2.3, 3.4, t)); ov.ember = 0.8; ov.energy = 0.3; }
-      else { ov.h = 0.3; ov.w = 0.6; ov.ash = 1; ov.ember = lerp(0.9, 0.3, seg(3.4, 5.4, t)); ov.energy = 0.1; }
-      if (this.once("t1", 0.62)) { this.stretch(9); this.burst("ember", 8); }
-      if (this.once("t2", 1.82)) { this.stretch(7); this.burst("ember", 5); this.whip(coin(), 5); }
-      if (this.once("out", 3.4)) { this.puff(true); this.burst("ember", 3, { ground: true }); }
-      if (t > 3.4 && this.every("p", 0.11, dt)) this.puff(t < 4.4);
+      ov.tempo = t < 3.4 ? 1.2 : 0.5;
+      if (t < 0.6) { ov.h = tryAt(0, 0.6, 1, 0.52); ov.w = 0.96; ov.energy = 0.9; ov.lit = true; ov.dim = 0.2; }
+      else if (t < 1.1) { ov.h = tryAt(0.6, 1.1, 0.52, 0.92); ov.w = 0.9; ov.energy = 1; ov.dim = 0.25; }
+      else if (t < 1.8) { ov.h = tryAt(1.1, 1.8, 0.92, 0.38); ov.w = 0.82; ov.ash = seg(1.2, 1.8, t) * 0.3; ov.dim = 0.45; ov.energy = 0.6; }
+      else if (t < 2.3) { ov.h = tryAt(1.8, 2.3, 0.38, 0.62); ov.w = 0.76; ov.ash = 0.3; ov.dim = 0.55; ov.energy = 0.65; }
+      else if (t < 3.4) { ov.h = tryAt(2.3, 3.4, 0.62, 0.26); ov.w = 0.68; ov.ash = lerp(0.3, 1, seg(2.3, 3.4, t)); ov.ember = 0.8; ov.energy = 0.3; }
+      else { ov.h = 0.3; ov.w = 0.62; ov.ash = 1; ov.ember = lerp(0.9, 0.3, seg(3.4, 5.4, t)); ov.energy = 0.08; }
+      if (this.once("t1", 0.62)) this.burst("spark", 7, { speed: 2.6 });
+      if (this.once("t2", 1.82)) this.burst("spark", 5, { speed: 2.2 });
+      if (this.once("out", 3.4)) this.puff(true);
+      if (t > 3.4 && this.every("p", 0.24, dt)) this.puff(t < 4.2);
     } else if (k === "relight") {
-      if (t < 0.9) { ov.h = 0.3; ov.w = 0.6; ov.ash = 1; ov.tempo = 0.5; ov.energy = 0.1; ov.ember = 0.3 + 0.7 * ease(t / 0.9) * (0.7 + 0.3 * Math.sin(t * 22)); }
-      if (this.once("catch", 0.9)) { this.burst("star", 10, { y: 0.4 }); this.H.v += 5; }
-      if (t >= 0.9 && t < 1.5) { const q = seg(0.9, 1.5, t); ov.ash = lerp(0.9, 0.1, q); ov.h = lerp(0.3, 0.56, q); ov.w = 0.72; ov.ember = lerp(0.9, 0, q); ov.tempo = 1.3; ov.energy = 0.7; ov.dim = 0.3; }
-      if (t >= 1.5 && t < 2.3) { ov.ash = 0; ov.lit = true; const q = seg(1.5, 2.3, t); ov.h = 0.56 + q * 0.34 + Math.sin(q * 11) * 0.05; ov.tempo = 1.3; ov.w = lerp(0.76, 0.96, q); ov.ember = 0; ov.energy = 1; }
-      if (this.once("hop1", 1.7)) this.leap(4.6, 0.3);
-      if (this.once("up", 2.3)) { p.flash = 0.3; this.y = 0.001; this.vy = 6.2; this.airborne = true; this.H.v += 11; this.burst("star", 20, { speed: 4.8 }); this.ring("#FFB21E", 0.9); this.throwBlobs(4, 3.8); }
-      if (t >= 2.3) { const q = seg(2.3, 3.8, t); ov.lit = true; ov.ash = 0; ov.ember = 0; ov.h = lerp(1.3, tr.h, ease(q)); ov.w = lerp(0.9, tr.w, ease(q)); ov.tempo = lerp(1.3, 1, q); ov.energy = 1.2; ov.lively = true; }
+      if (t < 0.9) { ov.h = 0.3; ov.w = 0.62; ov.ash = 1; ov.tempo = 0.5; ov.energy = 0.1; ov.ember = 0.3 + 0.7 * ease(t / 0.9) * (0.7 + 0.3 * Math.sin(t * 22)); }
+      if (this.once("catch", 0.9)) this.burst("spark", 10, { y: 0.4, speed: 3 });
+      if (t >= 0.9 && t < 1.5) { const q = seg(0.9, 1.5, t); ov.ash = lerp(0.9, 0.1, q); ov.h = lerp(0.3, 0.56, q); ov.w = 0.76; ov.ember = lerp(0.9, 0, q); ov.tempo = 1.25; ov.energy = 0.7; ov.dim = 0.3; }
+      if (t >= 1.5 && t < 2.3) { ov.ash = 0; ov.lit = true; const q = seg(1.5, 2.3, t); ov.h = 0.56 + q * 0.34; ov.tempo = 1.25; ov.w = lerp(0.8, 0.98, q); ov.ember = 0; ov.energy = 1; }
+      if (this.once("hop1", 1.6)) leap(0.6, 0.9, 1, 0.22);
+      if (this.once("up", 2.18)) { leap(1.15, 1.1); this.add("swirl", { a: 1, d: 1.2 }); }
+      if (this.once("sp", 2.4)) { p.glow = 0.24; this.burst("spark", 10, { speed: 4.6 }); this.burst("ember", 10); }
+      if (t >= 2.3) { const q = seg(2.3, 3.8, t); ov.lit = true; ov.ash = 0; ov.ember = 0; ov.h = lerp(1.24, tr.h, ease(q)); ov.w = lerp(0.94, tr.w, ease(q)); ov.tempo = lerp(1.25, 1, q); ov.energy = 1.1; ov.lively = true; }
     }
   };
 
@@ -4348,48 +4402,33 @@
     const x = this.x, f = this.snap(), cx = this.S / 2;
     x.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     x.clearRect(0, 0, this.S, this.S);
-    f.pal = palette(this.p);
-    if (this.p.aura > 0.05) this.drawAura(x, f, cx);
+    f.pal = palette(this.p); f.ice = palette(this.p, true);
+    if (this.parts.length) this.drawParts(x, cx, true);
     drawFire(x, f, cx, this.ground, this.U);
-    if (this.parts.length) this.drawParts(x, cx);
+    if (this.parts.length) this.drawParts(x, cx, false);
   };
-  Flame.prototype.drawAura = function (x, f, cx) {
-    const U = this.U, a = this.p.aura, gy = this.ground, t = performance.now() / 1000;
-    for (let i = 0; i < 5; i++) {
-      const ang = t * 1.5 + (i / 5) * TAU, rx = U * 1.35, ry = U * 0.44, px = cx + Math.cos(ang) * rx, py = gy - U * 1.2 + Math.sin(ang) * ry;
-      x.fillStyle = STARCOL[i % STARCOL.length]; x.globalAlpha = a * (0.55 + 0.45 * Math.sin(ang)); star(x, px, py, U * 0.13, ang); x.fill();
-    }
-    x.globalAlpha = 1;
-  };
-  function star(x, X, Y, R, rot) {
-    x.beginPath();
-    for (let i = 0; i < 8; i++) { const a = rot + (i / 8) * TAU, r = i % 2 ? R * 0.34 : R; const px = X + Math.cos(a) * r, py = Y + Math.sin(a) * r; if (i) x.lineTo(px, py); else x.moveTo(px, py); }
-    x.closePath();
-  }
-  Flame.prototype.drawParts = function (x, cx) {
+  Flame.prototype.drawParts = function (x, cx, behind) {
     const U = this.U, gy = this.ground, X = (u) => cx + u * U, Y = (v) => gy - v * U;
     this.parts.forEach((q) => {
+      if ((q.k === "vapor") !== behind) return;
       const k = q.age / q.life, f = 1 - k;
-      if (q.k === "star") { x.globalAlpha = Math.min(1, f * 2.4); x.fillStyle = q.col; star(x, X(q.x), Y(q.y), q.r * U * (0.55 + 0.45 * f), q.rot); x.fill(); }
-      else if (q.k === "dot") { x.globalAlpha = Math.min(1, f * 2.2); x.fillStyle = q.col; x.beginPath(); x.arc(X(q.x), Y(q.y), q.r * U * (0.5 + f * 0.5), 0, TAU); x.fill(); }
-      else if (q.k === "mote") { const c = 1 - Math.pow(1 - k, 3); x.globalAlpha = Math.min(1, k * 4) * (1 - k * k); x.fillStyle = q.col; x.beginPath(); x.arc(X(lerp(q.x0, 0, c)), Y(lerp(q.y0, 0.7, c)), q.r * U, 0, TAU); x.fill(); }
-      else if (q.k === "smoke") { const r = q.r * U; x.globalAlpha = Math.min(1, f * 1.5) * 0.75; x.fillStyle = "#CFC9E2"; x.beginPath(); x.arc(X(q.x), Y(q.y), r, 0, TAU); x.arc(X(q.x) + r * 0.78, Y(q.y) + r * 0.22, r * 0.7, 0, TAU); x.arc(X(q.x) - r * 0.78, Y(q.y) + r * 0.26, r * 0.66, 0, TAU); x.fill(); }
-      else if (q.k === "snow") { x.globalAlpha = Math.min(1, f * 2) * Math.min(1, k * 6); x.fillStyle = "#FFFFFF"; x.beginPath(); x.arc(X(q.x), Y(q.y), q.r * U, 0, TAU); x.fill(); }
+      if (q.k === "spark") { const r = q.r * U * (0.5 + f * 0.5), v = Math.hypot(q.vx, q.vy) || 1, len = clamp(v * 0.05, 0.03, 0.2) * U, dx = (q.vx / v) * len, dy = -(q.vy / v) * len; x.globalAlpha = Math.min(1, f * 2.4); x.strokeStyle = q.col; x.lineWidth = r * 1.5; x.lineCap = "round"; x.beginPath(); x.moveTo(X(q.x), Y(q.y)); x.lineTo(X(q.x) - dx, Y(q.y) - dy); x.stroke(); }
+      else if (q.k === "ember") { x.globalAlpha = Math.min(1, f * 2.2) * Math.min(1, k * 8); x.fillStyle = q.col; x.beginPath(); x.arc(X(q.x), Y(q.y), q.r * U * (0.5 + f * 0.5), 0, TAU); x.fill(); }
+      else if (q.k === "gather") { const c = 1 - Math.pow(1 - k, 3); x.globalAlpha = Math.min(1, k * 4) * (1 - k * k); x.fillStyle = q.col; x.beginPath(); x.arc(X(lerp(q.x0, 0, c)), Y(lerp(q.y0, 0.7, c)), q.r * U, 0, TAU); x.fill(); }
+      else if (q.k === "smoke") { const r = q.r * U; x.globalAlpha = Math.min(1, f * 1.5) * Math.min(1, k * 5) * 0.75; x.fillStyle = "#CFC9E2"; x.beginPath(); x.arc(X(q.x), Y(q.y), r, 0, TAU); x.arc(X(q.x) + r * 0.78, Y(q.y) + r * 0.22, r * 0.7, 0, TAU); x.arc(X(q.x) - r * 0.78, Y(q.y) + r * 0.26, r * 0.66, 0, TAU); x.fill(); }
+      else if (q.k === "vapor") { const r = q.r * U; x.globalAlpha = bump(k) * 0.3; x.fillStyle = "#D4ECFF"; x.beginPath(); x.ellipse(X(q.x), Y(q.y), r * 1.4, r * 0.62, 0, 0, TAU); x.fill(); }
       else if (q.k === "shard") { x.save(); x.globalAlpha = Math.min(1, f * 3); x.translate(X(q.x), Y(q.y)); x.rotate(q.rot); x.beginPath(); q.pts.forEach((pt, i) => { if (i) x.lineTo(pt[0] * U, pt[1] * U); else x.moveTo(pt[0] * U, pt[1] * U); }); x.closePath(); x.fillStyle = "#CFEBFF"; x.fill(); x.lineWidth = Math.max(1, U * 0.03); x.strokeStyle = "#5FA8E8"; x.stroke(); x.restore(); }
       else if (q.k === "drip") { x.globalAlpha = Math.min(1, f * 3); x.fillStyle = "#7CC4F4"; const r = q.r * U; x.beginPath(); x.ellipse(X(q.x), Y(q.y), r * 0.8, r * 1.3, 0, 0, TAU); x.fill(); }
-      else if (q.k === "conf") { x.save(); x.globalAlpha = Math.min(1, f * 3); x.translate(X(q.x), Y(q.y)); x.rotate(q.rot); x.scale(1, Math.abs(Math.cos(q.rot * 1.7)) * 0.8 + 0.25); x.fillStyle = q.col; const r = q.r * U; x.fillRect(-r, -r * 0.55, r * 2, r * 1.1); x.restore(); }
-      else if (q.k === "ring") { const r = lerp(q.r, q.max, 1 - Math.pow(f, 2.2)); x.strokeStyle = q.col; x.globalAlpha = Math.min(0.75, f * 0.95); x.lineWidth = Math.max(2, U * 0.075 * (0.4 + f)); x.beginPath(); x.ellipse(X(0), Y(q.y), r * U, r * U * 0.9, 0, 0, TAU); x.stroke(); }
     });
     x.globalAlpha = 1;
   };
 
   // ---- pictures for small places, and for the share card --------------------------------------
   function restPose(state, tier) {
-    const st = MOOD[state] ? state : "lit", m = MOOD[st], tr = TIER[tier || 0], lit = st === "lit";
-    const H = m.h * (lit ? tr.h : 1), W = m.w * (lit ? tr.w : 1), nodes = st === "lit" ? [0.01, 0.03, 0.06, 0.11, 0.18, 0.26] : new Array(SPN).fill(0), flat = LAYERS.map(() => nodes);
-    const f = { T: 12.4, y: 0, xo: 0, H: H, W: W, nodes: nodes, curl: st === "lit" ? 0.14 : 0, lean: 0, rip: 0, lag: flat, lagH: LAYERS.map(() => H), lagW: LAYERS.map(() => W), fingers: [], blobs: [], ash: m.ash, ember: m.ember, ice: m.ice, glint: -9, crack: 0 };
-    f.pal = palette({ dim: m.dim, gold: lit ? tr.gold : 0, ice: m.ice, ash: m.ash, flash: 0 });
-    return f;
+    const st = MOOD[state] ? state : "lit", m = MOOD[st], tr = TIER[tier || 0], lit = st === "lit", E = lit ? 1 : 0.4;
+    const P = { T: 12.4, y: 0, x: 0, tx: 0, tl: lit ? 0.12 : 0.04, tc: lit ? 0.22 : 0.08, H: m.h * (lit ? tr.h : 1), W: m.w * (lit ? tr.w : 1), lean: lit ? 0.12 : 0.04, curl: lit ? 0.22 : 0.08, a1: 0.11 * E, a2: 0.05 * E, s1: 1.1, s2: 2.6, rip: 0.02, licks: [], lickK: 0 };
+    const p = { dim: m.dim, gold: lit ? tr.gold : 0, ash: m.ash, glow: 0 };
+    return { P: P, lag: LAYERS.map(() => P), wisps: [], ash: m.ash, ember: m.ember, frost: m.frost, sheen: -9, crack: 0, pal: palette(p), ice: palette(p, true) };
   }
   function icon(state, size, tier) {
     const box = document.createElement("span"), w = Math.round(size * 0.84), hh = Math.round(size);
@@ -4403,7 +4442,7 @@
     const x = c.getContext("2d");
     if (x) {
       x.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const f = restPose(state, tier), U = hh / (Math.max(f.H, 1) * LEN + CAP + 0.34);
+      const f = restPose(state, tier), U = hh / (Math.max(f.P.H, 1) * LEN + CAP + 0.36);
       drawFire(x, f, w / 2, hh - U * 0.2, U, { icon: true });
     }
     box.appendChild(c);
@@ -4412,7 +4451,7 @@
   async function paint(ctx, cx, baseY, h, state, tier) {
     const f = restPose(state || "lit", tier || 0);
     ctx.save();
-    drawFire(ctx, f, cx, baseY, h / 2.55);
+    drawFire(ctx, f, cx, baseY, h / 2.6);
     ctx.restore();
     return true;
   }
@@ -4549,7 +4588,7 @@
     const got = h("button", { class: "ru-btn", type: "button", text: tx("Got it"), onclick: () => close() });
     const card = h("div", { class: "ru-hints-card", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-hints-title" },
       h("h2", { id: "ru-hints-title", text: tx("How to play") }),
-      h("ol", null, step(1, wide ? tx("Click the higher one") : tx("Tap the higher one")), step(2, tx("They get closer as you go")), step(3, tx("One wrong and the run ends"))),
+      h("ol", null, step(1, wide ? tx("Click the higher one") : tx("Tap the higher one")), step(2, tx("One wrong and the run ends"))),
       wide ? h("p", { class: "ru-keys", text: tx("Keys: 1 or 2, or the arrows") }) : null,
       got);
     const close = this.overlay(card, null, false);
@@ -4730,7 +4769,7 @@
     this.phase = "busy";
     if (this.tray) this.tray.replaceChildren();
     this.dismissFact();
-    if (this.room && this.roomOver) { this.roomOver({ score: r.right, tiles: r.tiles, board: true }); return; }
+    if (this.room && this.roomOver) { this.roomOver({ score: r.right, tiles: r.tiles, marks: r.marks.slice(), board: true }); return; }
     const newBest = r.right > r.best0;
     if (newBest) this.st.set("rush:best:" + r.lvl + ":" + r.scope, r.right);
     if (newBest || (r.given !== null && r.right > r.given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
@@ -4745,7 +4784,7 @@
     const miss = r.misses.slice().sort((a, b) => b.places - a.places)[0];
     this.endPanel({ title: tx("{n} right", { n: r.right }), sub: tx("In {s} seconds", { s: RUSH_TIME }) + (words ? " · " + words : ""), marks: r.marks, art: art, lesson: miss ? this.missLesson(miss) : null,
       again: () => this.rush({ deck: r.deck0, level: r.lvl }),
-      share: [r.given !== null ? tx("Challenge back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me on the same tiles?"), link, e.currentTarget, "rush")], mode: "rush" });
+      share: [r.given !== null ? tx("Challenge back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "rush")], mode: "rush" });
     this.say(inTime + ", " + words);
   };
 
@@ -4822,7 +4861,7 @@
       if (!ok) el.classList.add("lose");
       if (ok) this.sfx("right"); else this.sfx("wrong");
       marks.push(ok);
-      if (o.room) { o.room.live = ok ? streak + 1 : streak; o.room.liveTiles = marks.length; if (this.roomTouched) this.roomTouched(); }
+      if (o.room) { o.room.live = ok ? streak + 1 : streak; o.room.liveTiles = marks.length; o.room.liveMarks = marks; if (this.roomTouched) this.roomTouched(); }
       if (!ok) lastMiss = { deck: this.xDeck, picked: c, higher: other };
       this.countTile(ok, marks.length === 1);
       buzz(ok ? 18 : [30, 40, 30]);
@@ -4832,7 +4871,7 @@
     // Classic's own end panel over the last pair.
     const end = () => {
       this.stopX();
-      if (o.room && this.roomOver) { this.el.dataset.state = "tot-end"; this.roomOver({ score: streak, tiles: marks.length, board: false }); return; }
+      if (o.room && this.roomOver) { this.el.dataset.state = "tot-end"; this.roomOver({ score: streak, tiles: marks.length, marks: marks.slice(), board: false }); return; }
       const newBest = streak > best0;
       if (newBest) this.st.set("tot:best:" + lvl + ":" + scope, streak);
       this.note("end", "tot", scope, streak);
@@ -4855,7 +4894,7 @@
       }
       this.endPanel({ title: tx("{n} in a row", { n: streak }), sub: words, marks: marks, lesson: lesson, art: newBest || (given !== null && streak > given) ? "trophy" : streak >= 5 ? "medal" : "flag",
         again: () => this.tot({ deck: deck0, level: lvl }),
-        share: [given !== null ? tx("Challenge back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me on the same pairs?"), link, e.currentTarget, "tot")], mode: "tot" });
+        share: [given !== null ? tx("Challenge back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "tot")], mode: "tot" });
       this.say(tx("{n} in a row", { n: streak }) + ", " + words);
     };
     this.stopX();
@@ -5308,7 +5347,7 @@
   App.prototype.friends = function () {
     const card = (act, cls, name, sub, how, fn) => h("button", { class: "ru-fcard " + cls, type: "button", "data-act": act, onclick: fn },
       h("span", { class: "art", "aria-hidden": "true" }, root.TriviwArt.art(act, 96)),
-      h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: sub }), h("em", { text: how })),
+      h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: sub }), how ? h("em", { text: how }) : null),
       h("span", { class: "go", "aria-hidden": "true" }, tx("Start"), icon(PATH.next, 16, "currentColor", 2.8)));
     const mine = this.myDebates();
     this.page("friends", "friends", [
@@ -5316,21 +5355,19 @@
       // Not the trivia: two party games for a group, so the page says so before anything else.
       h("button", { class: "ru-fcard c-together", type: "button", "data-act": "together", onclick: () => this.together() },
         h("span", { class: "art", "aria-hidden": "true" }, icon(PATH.friends, 84, "currentColor", 1.9)),
-        h("span", { class: "tx" }, h("b", { text: tx("Play together") }), h("small", { text: tx("Classic, Rush or Higher, same tiles for everyone") }), h("em", { text: this.cloud ? tx("Send a link or pass your phone around") : tx("Pass your phone around") })),
+        h("span", { class: "tx" }, h("b", { text: tx("Play together") }), h("small", { text: [tx("Classic"), tx("Rush"), tx("Higher")].join(", ") })),
         h("span", { class: "go", "aria-hidden": "true" }, tx("Start"), icon(PATH.next, 16, "currentColor", 2.8))),
       this.myRooms ? this.myRooms() : null,
-      h("p", { class: "ru-sub ru-fintro", text: tx("Two party games for your group") }),
       h("div", { class: "ru-fcards" },
-        card("settle", "c-settle", tx("Settle it"), tx("Everyone ranks it, see who's the odd one out"),
-          this.cloud ? tx("Send a link or pass your phone around") : tx("Pass your phone around"), () => this.settle()),
-        card("knowme", "c-knowme", tx("Know me"), tx("See if friends can guess your favourites"), tx("Send them a link"), () => this.knowMe())),
+        card("settle", "c-settle", tx("Settle it"), tx("Everyone ranks it, see who's the odd one out"), null, () => this.settle()),
+        card("knowme", "c-knowme", tx("Know me"), tx("See if friends can guess your favourites"), null, () => this.knowMe())),
       mine
     ]);
   };
   const back = (app) => () => app.friends();
   App.prototype.myName = function () { return this.st.get("fname", ""); };
   App.prototype.nameBox = function (placeholder, label_) {
-    const el = h("input", { class: "ru-in", type: "text", maxlength: "20", placeholder: placeholder || tx("Your first name"), "aria-label": label_ || tx("Your first name, shown to the group"), autocomplete: "given-name", autocapitalize: "words" });
+    const el = h("input", { class: "ru-in", type: "text", maxlength: "20", placeholder: placeholder || tx("Your first name"), "aria-label": label_ || tx("Your first name"), autocomplete: "given-name", autocapitalize: "words" });
     el.value = this.myName();
     return el;
   };
@@ -5372,7 +5409,7 @@
    * your name after the list, then Next, lit once all are ranked, so you can look your order over. */
   App.prototype.knowMe = function (listId) {
     const list = findList(listId) || LISTS[0];
-    const name = this.nameBox(tx("Your first name (optional)"), tx("Your first name, shown to your friends"));
+    const name = this.nameBox(tx("Your first name (optional)"), tx("Your first name"));
     const err = h("p", { class: "ru-err", role: "status" });
     let picked = null;
     const hint = h("p", { class: "ru-small ru-kmhint", role: "status" });
@@ -5674,7 +5711,7 @@
       h("h2", { class: "ru-x-h", text: d.q }),
       ranker(d.items, (o) => { picked = o; err.textContent = ""; }, null, true),
       d.own ? null : h("button", { class: "ru-link", type: "button", "data-act": "change-list", text: tx("Change the list"), onclick: () => this.settleWrite({ q: d.q, items: d.items.slice() }) }),
-      label(tx("Your name, so the group knows who's who")), name,
+      label(tx("Your first name")), name,
       err,
       h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "done", text: tx("Done"), onclick: async (e) => {
         const n = name.value.trim().slice(0, 20);
@@ -5705,7 +5742,7 @@
       again ? null : h("div", { class: "ru-x-banner", text: d.count > 1 ? tx("{name} started this, {n} have ranked", { name: d.n, n: d.count }) : tx("{name} started this", { name: d.n }) }),
       h("h2", { class: "ru-x-h", text: d.q }),
       ranker(d.items, (o) => { picked = o; err.textContent = ""; }, mix, true),
-      label(tx("Your name, so the group knows who's who")), name,
+      label(tx("Your first name")), name,
       err,
       h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "done", text: again ? tx("Save my order") : tx("Done: see the group's order"), onclick: async (e) => {
         const n = name.value.trim().slice(0, 20);
@@ -5871,7 +5908,6 @@
     this.page("settle-table", "friends", [
       pageHead(tx("Pass the phone"), () => this.settleResult(code, d)),
       h("h2", { class: "ru-x-h", text: tx("Who's next?") }),
-      h("p", { class: "ru-sub", text: tx("Everyone ranks on this phone") }),
       h("div", { class: "ru-addrow" }, name, h("button", { class: "ru-btn", type: "button", "data-act": "start-turn", text: tx("Start"), onclick: go })),
       err,
       done.length ? h("p", { class: "ru-small", text: tx("Ranked on this phone: {names}", { names: names(done) }) }) : null,
@@ -6268,12 +6304,12 @@
     return d ? d.name : deck;
   };
   const deckArt = (mode, deck) => win(deck === "all" ? (mode === "classic" ? "tour" : "mix") : deck, 52);
-  App.prototype.roomLine = function (mode, level) { return [WAYS[mode].name, LEVEL_NAMES[level], tx("Same tiles for everyone")].join(" · "); };
+  App.prototype.roomLine = function (mode, level) { return [WAYS[mode].name, LEVEL_NAMES[level]].join(" · "); };
   App.prototype.gameCardEl = function (v) {
     return h("div", { class: "ru-gamecard" }, deckArt(v.mode, v.deck), h("div", { class: "tx" }, h("b", { text: this.roomDeckName(v.mode, v.deck) }), h("small", { text: this.roomLine(v.mode, v.level) })));
   };
   App.prototype.roomLink = function (code, mode, deck, name) { return this.linkWith({ room: code, m: mode, cat: deck, n: name }); };
-  App.prototype.inviteText = function (mode, deck) { return tx("Play {game} with me on {title}", { game: this.roomDeckName(mode, deck), title: this.o.title }); };
+  App.prototype.inviteText = function (mode, deck) { return deck === "all" && mode !== "classic" ? tx("Let's try our hand at mixed trivia") : tx("Let's try our hand at {game} trivia", { game: this.roomDeckName(mode, deck) }); };
   const shareCopies = () => !((root.TriviwNative && root.TriviwNative.on) || (navigator.share && root.matchMedia && root.matchMedia("(pointer: coarse)").matches));
 
   // ---- starting one: the sheet behind "With a friend" ------------------------------------------------
@@ -6324,7 +6360,7 @@
     };
     const draw = (focus) => {
       if (c.picking) { refill(panel, pickList()); return; }
-      const nameBox = h("input", { class: "ru-in", type: "text", maxlength: "20", placeholder: tx("Your first name"), "aria-label": tx("Your first name, shown to your friends"), autocomplete: "given-name", autocapitalize: "words", oninput: (e) => { c.name = e.target.value; } });
+      const nameBox = h("input", { class: "ru-in", type: "text", maxlength: "20", placeholder: tx("Your first name"), "aria-label": tx("Your first name"), autocomplete: "given-name", autocapitalize: "words", oninput: (e) => { c.name = e.target.value; } });
       nameBox.value = c.name;
       const passBoxes = c.names.map((n, i) => {
         const b = h("input", { class: "ru-in", type: "text", maxlength: "20", placeholder: tx("Player {n}", { n: i + 1 }), "aria-label": tx("Player {n}", { n: i + 1 }), autocapitalize: "words", oninput: (e) => { c.names[i] = e.target.value; } });
@@ -6396,7 +6432,7 @@
     const err = h("p", { class: "ru-err", role: "status" });
     const inviteBtn = () => h("button", { class: "ru-btn", type: "button", "data-act": "invite-more", text: o.sent && shareCopies() ? tx("Link copied") : tx("Invite more friends"),
       onclick: (e) => this.shareText(this.inviteText(v.mode, v.deck), this.roomLink(v.code, v.mode, v.deck, me ? me.name : v.host), e.currentTarget, "room") });
-    const nameBox = !v.joined ? this.nameBox(tx("Your first name"), tx("Your first name, shown to your friends")) : null;
+    const nameBox = !v.joined ? this.nameBox(tx("Your first name"), tx("Your first name")) : null;
     if (nameBox) nameBox.classList.add("ru-in-card");
     const join = async (btn) => {
       const name = nameBox.value.trim().slice(0, 20);
@@ -6500,20 +6536,23 @@
     else if (!deck) this.startTour({ room: r, level: r.level, seed: r.seed });
     else this.start(deck, false, { mode: "room", level: r.level, rand: E.rng(r.seed), room: r });
   };
+  // Where you are: the score, how many tiles you've placed, and every answer so far, right or wrong, in order.
+  const bits = (m) => (m || []).map((ok) => (ok ? "1" : "0")).join("").slice(0, 500);
   App.prototype.roomNow = function () {
     const r = this.room;
-    if (r.mode === "rush") return this.rushRun ? [this.rushRun.right, this.rushRun.tiles] : [0, 0];
-    if (r.mode === "tot") return [r.live || 0, r.liveTiles || 0];
+    if (r.mode === "rush") return this.rushRun ? [this.rushRun.right, this.rushRun.tiles, bits(this.rushRun.marks)] : [0, 0, ""];
+    if (r.mode === "tot") return [r.live || 0, r.liveTiles || 0, bits(r.liveMarks)];
     const g = this.g;
-    if (!g) return [0, 0];
-    if (this.mode === "tour") return [this.tour.right + g.score, this.tour.marks.length + g.placements.length];
-    return [g.score, g.placements.length];
+    if (!g) return [0, 0, ""];
+    const now = g.placements.map((p) => p.correct);
+    if (this.mode === "tour") return [this.tour.right + g.score, this.tour.marks.length + g.placements.length, bits(this.tour.marks.concat(now))];
+    return [g.score, g.placements.length, bits(now)];
   };
   App.prototype.roomSend = async function (state) {
     const r = this.room;
     if (!r || r.local) return null;
-    const [score, tiles] = this.roomNow();
-    const res = await this.cloud.rpc("room_update", { code: r.code, dev: this.dev(), state: state, score: score, tiles: tiles });
+    const [score, tiles, path] = this.roomNow();
+    const res = await this.cloud.rpc("room_update", { code: r.code, dev: this.dev(), state: state, score: score, tiles: tiles, path: path });
     if (res.ok && this.room === r) { r.view = res.data; this.roomDrawChips(); }
     return res;
   };
@@ -6524,13 +6563,24 @@
     this.roomDrawChips();
     return this.roomChips;
   };
+  /* His pick, 10 Nov 2026: "Tiles climbing. The tiles should correspond to the right or wrong answers given."
+   * Every answer is a tile: a right one in the next of the climbing colours, a wrong one dark with a cross.
+   * During a game each player has a lane along the top (you, then up to three others, leaders first). */
+  const CLIMB = ["#FFD23F", "#FFB02E", "#FF8A3D", "#FF6A5A", "#EE5AA0", "#B66DF0", "#6F8CFF", "#3FC1F2"];
+  const tilesOf = (path) => { let up = 0; return String(path || "").split("").map((b) => (b === "1" ? { ok: true, col: CLIMB[up++ % CLIMB.length] } : { ok: false })); };
+  const tileEl = (t) => h("i", { class: "t" + (t.ok ? "" : " no"), style: t.ok ? "background:" + t.col : null });
+  const LANE_TILES = 12;
   App.prototype.roomDrawChips = function () {
     const r = this.room, box = this.roomChips;
     if (!r || !box || !r.view) return;
-    const [mine] = this.roomNow();
-    const all = r.view.players.map((p, i) => ({ p: p, i: i, score: p.me ? mine : p.score }));
+    const [mine, , path] = this.roomNow();
+    const all = r.view.players.map((p, i) => ({ p: p, i: i, score: p.me ? mine : p.score, path: p.me ? path : p.path || "" }));
     const me = all.filter((x) => x.p.me), rest = all.filter((x) => !x.p.me).sort((a, b) => b.score - a.score);
-    box.replaceChildren.apply(box, me.concat(rest).map((x) => h("span", { class: "ru-chipp" + (x.p.me ? " me" : ""), "data-state": x.p.state }, avatar(x.p.name, x.i), h("span", { class: "n", text: x.p.me ? tx("You") : x.p.name }), h("b", { text: String(x.score) }))));
+    const shown = me.concat(rest).slice(0, 4), more = all.length - shown.length;
+    box.replaceChildren.apply(box, shown.map((x) => h("div", { class: "ru-chipp ru-lane" + (x.p.me ? " me" : ""), "data-state": x.p.state },
+      avatar(x.p.name, x.i), h("span", { class: "n", text: x.p.me ? tx("You") : x.p.name }),
+      h("span", { class: "tl", "aria-hidden": "true" }, tilesOf(x.path).slice(-LANE_TILES).map(tileEl)),
+      h("b", { text: String(x.score) }))).concat(more > 0 ? [h("span", { class: "ru-lanemore", text: tx("+{n} more", { n: more }) })] : []));
   };
   App.prototype.roomTouched = function () { if (this.room && !this.room.local) this.roomDrawChips(); };
 
@@ -6554,6 +6604,27 @@
     });
     return h("div", { class: "ru-players ru-results" }, rows);
   };
+  /* The end: each player's answers stacked into a tower, first answer at the bottom, the tallest is the most right. */
+  App.prototype.roomStacks = function (v) {
+    const list = ranked(v), most = Math.max(1, ...list.map((p) => String(p.path || "").length)), unit = Math.max(3, Math.min(22, Math.floor(190 / most) - 3));
+    return h("div", { class: "ru-stacks", "data-n": String(list.length), role: "img", "aria-label": list.map((p) => (p.me ? tx("You") : p.name) + " " + p.score).join(", ") },
+      list.map((p) => h("div", { class: "col" + (p.me ? " me" : ""), "data-state": p.state },
+        h("b", { class: "sc", text: String(p.score) }),
+        h("span", { class: "tw", style: "--u:" + unit + "px" }, tilesOf(p.path).map(tileEl)),
+        avatar(p.name, p.i),
+        h("span", { class: "n", text: p.me ? tx("You") : p.name }),
+        p.state === "done" ? null : h("small", { text: finished(p) ? tx("Left") : tx("Still playing") }))));
+  };
+  // The picture to share at the end: the towers, who won, and what it was.
+  App.prototype.roomShare = function (v, btn, link) {
+    const list = ranked(v), top = list.filter((p) => p.state === "done");
+    const sub = this.roomTrivia(v.mode, v.deck) + " · " + WAYS[v.mode].name;
+    this.share({ kind: "room", lanes: list.map((p) => ({ name: p.me ? tx("You") : p.name, score: p.score, path: p.path || "", tiles: tilesOf(p.path) })), world: v.mode,
+      heading: this.resultTitle(v, top.length ? top[0].score : 0), name: sub, link: link, ask: tx("Can you beat us?"), askShort: tx("Can you beat us?"),
+      text: this.resultTitle(v, 0) + "\n" + sub + "\n" + list.map((p) => (p.me ? tx("You") : p.name) + " " + p.score).join(", ") }, btn);
+  };
+  // "Box office trivia", "World Tour trivia", "Mixed trivia": what was played, the way the invite says it.
+  App.prototype.roomTrivia = function (mode, deck) { return deck === "all" && mode !== "classic" ? tx("Mixed trivia") : tx("{game} trivia", { game: this.roomDeckName(mode, deck) }); };
   App.prototype.resultTitle = function (v, mine) {
     const list = ranked(v), allIn = list.every(finished), done = list.filter((p) => p.state === "done");
     if (!allIn || done.length < 2) return scoreWords(mine, v.mode);
@@ -6566,10 +6637,13 @@
     const button = (cls, text, act, fn) => h("button", { class: "ru-btn" + cls, type: "button", text: text, "data-act": act, onclick: fn });
     const me = v.players.find((p) => p.me);
     const again = v.next ? tx("Join the rematch") : tx("Rematch");
+    const link = this.roomLink(v.code, v.mode, v.deck, me ? me.name : v.host);
     return h("div", { class: "ru-actions" },
-      button(" ru-btn-primary", again, "rematch", (e) => this.roomRematch(v, e.currentTarget)),
       h("div", { class: "ru-actions-row" },
-        button("", tx("Invite more"), "invite-more", (e) => this.shareText(this.inviteText(v.mode, v.deck), this.roomLink(v.code, v.mode, v.deck, me ? me.name : v.host), e.currentTarget, "room")),
+        button(" ru-btn-primary", again, "rematch", (e) => this.roomRematch(v, e.currentTarget)),
+        button("", tx("Share"), "room-share", (e) => this.roomShare(v, e.currentTarget, link))),
+      h("div", { class: "ru-actions-row" },
+        button("", tx("Invite more"), "invite-more", (e) => this.shareText(this.inviteText(v.mode, v.deck), link, e.currentTarget, "room")),
         board ? button("", tx("See path"), "path", () => this.seePath(this.roomDim)) : null,
         button("", tx("Home"), "home", () => this.home())));
   };
@@ -6588,10 +6662,11 @@
     this.note("end", "room", r.mode, res.score);
     const v = r.view;
     const me = v.players.find((p) => p.me);
-    if (me) Object.assign(me, { state: "done", score: res.score, tiles: res.tiles, idle: 0 });
+    const path = bits(res.marks);
+    if (me) Object.assign(me, { state: "done", score: res.score, tiles: res.tiles, path: path, idle: 0 });
     this.roomResultsPanel(v, res.score, res.board);
     if (this.gameDone) this.gameDone("room");
-    this.cloud.rpc("room_update", { code: r.code, dev: this.dev(), state: "done", score: res.score, tiles: res.tiles }).then((u) => { if (u.ok && this.room === r) this.roomResultsDraw(u.data, res.score, res.board); });
+    this.cloud.rpc("room_update", { code: r.code, dev: this.dev(), state: "done", score: res.score, tiles: res.tiles, path: path }).then((u) => { if (u.ok && this.room === r) this.roomResultsDraw(u.data, res.score, res.board); });
     let tries = 0;
     this.roomEvery(2500, async () => {
       if (++tries > 240) { this.stopRoomPoll(); return; } // ten minutes is long enough to watch a list
@@ -6614,7 +6689,7 @@
     refill(panel,
       h("div", { class: "ru-end-head" }, h("div", null, h("h2", { id: "ru-end-title", text: this.resultTitle(v, mine) }), h("p", { class: "ru-end-sub", text: this.roomDeckName(v.mode, v.deck) + " · " + WAYS[v.mode].name + " · " + LEVEL_NAMES[v.level] }))),
       v.next ? h("div", { class: "ru-x-banner ru-invited", text: tx("{name} wants a rematch", { name: v.next_host || v.host }) }) : null,
-      this.resultList(v),
+      v.players.length <= 6 ? this.roomStacks(v) : this.resultList(v),
       this.resultButtons(v, board));
   };
   App.prototype.roomResultsDraw = function (v, mine, board) {
@@ -6687,7 +6762,7 @@
         h("div", { class: "ru-turn" },
           avatar(p.name, r.at, "big"),
           h("h2", { text: tx("{name}'s turn", { name: p.name }) }),
-          h("p", { text: prev ? tx("{name} got {score}, same tiles for you", { name: prev.name, score: scoreWords(prev.score, r.mode) }) : tx("Same tiles for everyone") })),
+          prev ? h("p", { text: tx("{name} got {score}", { name: prev.name, score: scoreWords(prev.score, r.mode) }) }) : null),
         h("div", { class: "ru-players" }, r.players.map((x, i) => h("div", { class: "row" }, avatar(x.name, i), h("span", { class: "n", text: x.name }), h("span", { class: "s", text: status(x, i) })))),
         h("div", { class: "ru-roomend" }, h("button", { class: "ru-btn ru-btn-primary ru-roomgo", type: "button", "data-act": "turn-start", text: tx("Start"), onclick: () => this.playRoom(r) })))
     ]);
@@ -6696,17 +6771,18 @@
     const r = this.room;
     r.players[r.at].score = res.score;
     r.players[r.at].tiles = res.tiles;
+    r.players[r.at].path = bits(res.marks);
     r.at++;
     if (r.at < r.players.length) { this.passTurn(); return; }
-    const v = { mode: r.mode, deck: r.deck, level: r.level, players: r.players.map((p) => ({ name: p.name, state: "done", score: p.score, tiles: p.tiles, idle: 0, me: false })) };
+    const v = { mode: r.mode, deck: r.deck, level: r.level, players: r.players.map((p) => ({ name: p.name, state: "done", score: p.score, tiles: p.tiles, path: p.path || "", idle: 0, me: false })) };
     const list = ranked(v), top = list[0].score, leaders = list.filter((p) => p.score === top);
     const title = leaders.length > 1 ? tx("A tie for first") : tx("{name} won", { name: leaders[0].name });
     this.celebrate(); this.sfx("best");
-    const again = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "rematch", text: tx("Rematch"), onclick: () => { r.seed = newSeed(); r.at = 0; r.players.forEach((p) => { p.score = null; p.tiles = 0; }); this.clearLayers(); this.passTurn(); } });
+    const again = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "rematch", text: tx("Rematch"), onclick: () => { r.seed = newSeed(); r.at = 0; r.players.forEach((p) => { p.score = null; p.tiles = 0; p.path = ""; }); this.clearLayers(); this.passTurn(); } });
     const panel = h("section", { class: "ru-panel ru-roompanel", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-end-title" },
       h("div", { class: "ru-end-head" }, h("div", null, h("h2", { id: "ru-end-title", text: title }), h("p", { class: "ru-end-sub", text: this.roomDeckName(r.mode, r.deck) + " · " + WAYS[r.mode].name + " · " + LEVEL_NAMES[r.level] }))),
-      this.resultList(v),
-      h("div", { class: "ru-actions" }, again, h("button", { class: "ru-btn", type: "button", "data-act": "home", text: tx("Home"), onclick: () => this.home() })));
+      v.players.length <= 6 ? this.roomStacks(v) : this.resultList(v),
+      h("div", { class: "ru-actions" }, h("div", { class: "ru-actions-row" }, again, h("button", { class: "ru-btn", type: "button", "data-act": "room-share", text: tx("Share"), onclick: (e) => this.roomShare(v, e.currentTarget, "") })), h("button", { class: "ru-btn", type: "button", "data-act": "home", text: tx("Home"), onclick: () => this.home() })));
     this.overlay(panel, () => this.home(), true);
     again.focus({ preventScroll: true });
     this.say(title);

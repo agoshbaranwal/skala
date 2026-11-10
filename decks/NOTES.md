@@ -139,3 +139,23 @@ sizes vary by country. Espresso and drip coffee are disputed.
 so the path mixes bases on purpose. Rice and Cotton T-shirt come from a PDF the checker can't read.
 
 **Sugar.** USDA's 2018 data, so branded products are as of then. Fruit uses USDA's generic portions.
+
+## Round 8 (10 Nov 2026): sport, and the celebrity decks made guessable
+
+- **Sport is new**: transfers, cricketruns, olympics, nbapoints, tennisprize, f1points. Each carries `"since": "2026-11-11"`
+  (Today's trivia draws it only from then, so no past day changes) and a `rank` that puts football first in the Sport tab.
+- **Numbers that move**: active players' totals (cricket runs, NBA points, tennis prize money, F1 points) are read from dated
+  page versions and stay as read. The NBA deck needs refreshing during the season: Curry was 168 points below Olajuwon on
+  8 Nov 2026 and will pass him within weeks; next to cross are Embiid/Ginóbili, Siakam/Divac, Jokić/Isiah Thomas,
+  Durant/Kobe. F1 active totals are as of the 2026 São Paulo GP.
+- **F1** uses the points as officially counted (before 1991 only a driver's best results counted), and shows half points
+  (`sig: 5`). **Olympics** counts each current team's own row only (Germany excludes East and West Germany; former Soviet
+  republics count from independence); Russia and Belarus are left out. **Transfers** are fees as reported at the time, in
+  euros, not adjusted; Zidane's €77.5M is 5.4% above one other page and was kept as a world record.
+- **Cricket**'s retired totals come from an archived ESPNcricinfo table checked against each player's page; Root's and
+  Smith's T20I runs were added from the national T20I lists.
+- **Celebrity review** (followers, networth, birthdays, albumsales, streams): obscure names that gave no foothold were
+  swapped for ones people know, details now help place each tile, and every tile has a fact. Kept with a note: the Titanic
+  soundtrack (27M on the list, over 32M in its own article), Utada's First Love (18M worldwide, not the 8.7M Japan
+  figure), Map of the Soul: 7 (South Korea sales, like the deck's other K-pop albums). 17 follower cards still rest on
+  Wikidata alone and should be re-sourced; six new stream counts come from live kworb pages read 9-10 Nov 2026.

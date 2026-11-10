@@ -1,7 +1,7 @@
 {
  "id": "landmarks",
  "name": "Landmarks by year",
- "group": "History and dates",
+ "group": "History",
  "property": "Finished",
  "top": "Newest",
  "bottom": "Oldest",

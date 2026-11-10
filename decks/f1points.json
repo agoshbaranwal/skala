@@ -1,0 +1,663 @@
+{
+ "id": "f1points",
+ "name": "Formula 1 points",
+ "group": "Sport",
+ "property": "Career points",
+ "top": "Most points",
+ "bottom": "Fewest points",
+ "rank": 6,
+ "since": "2026-11-11",
+ "format": {"compactFrom": null, "sig": 5},
+ "cards": [
+  {
+   "id": "f1points-1",
+   "label": "Lewis Hamilton",
+   "detail": "British driver, McLaren, Mercedes and Ferrari",
+   "value": 5279.5,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 1,
+   "fact": "As a boy he came second in Britain's radio-controlled car championship",
+   "factSource": "https://en.wikipedia.org/wiki/Lewis_Hamilton"
+  },
+  {
+   "id": "f1points-2",
+   "label": "Max Verstappen",
+   "detail": "Dutch driver, Red Bull",
+   "value": 3723.5,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 1,
+   "fact": "Won his first race for Red Bull aged 18, the youngest Grand Prix winner ever",
+   "factSource": "https://en.wikipedia.org/wiki/Max_Verstappen"
+  },
+  {
+   "id": "f1points-3",
+   "label": "Sebastian Vettel",
+   "detail": "German driver, Red Bull and Ferrari",
+   "value": 3098,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 1,
+   "fact": "Gave every car he raced a girl's name, such as Kinky Kylie and Hungry Heidi",
+   "factSource": "https://en.wikipedia.org/wiki/Sebastian_Vettel"
+  },
+  {
+   "id": "f1points-4",
+   "label": "Fernando Alonso",
+   "detail": "Spanish driver, Renault, Ferrari and Aston Martin",
+   "value": 2400,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 1,
+   "fact": "Has also won the Le Mans 24 Hours twice and the Daytona 24 Hours once",
+   "factSource": "https://en.wikipedia.org/wiki/Fernando_Alonso"
+  },
+  {
+   "id": "f1points-5",
+   "label": "Charles Leclerc",
+   "detail": "Driver from Monaco, Ferrari",
+   "value": 1921,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 1,
+   "fact": "Won at home in Monaco in 2024, the first local driver to do it in 93 years",
+   "factSource": "https://en.wikipedia.org/wiki/Charles_Leclerc"
+  },
+  {
+   "id": "f1points-6",
+   "label": "Kimi Räikkönen",
+   "detail": "Finnish driver, McLaren and Ferrari",
+   "value": 1873,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 1,
+   "fact": "Won 13 of his 23 Formula Renault races, then jumped straight up to F1",
+   "factSource": "https://en.wikipedia.org/wiki/Kimi_R%C3%A4ikk%C3%B6nen"
+  },
+  {
+   "id": "f1points-7",
+   "label": "Valtteri Bottas",
+   "detail": "Finnish driver, Williams, Mercedes and Cadillac",
+   "value": 1797,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 2,
+   "fact": "Co-owns a coffee roastery in Finland and launched his own gin, called Oath",
+   "factSource": "https://en.wikipedia.org/wiki/Valtteri_Bottas"
+  },
+  {
+   "id": "f1points-8",
+   "label": "Lando Norris",
+   "detail": "British driver, McLaren",
+   "value": 1676,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 1,
+   "fact": "Became the youngest karting world champion in his class, in 2014",
+   "factSource": "https://en.wikipedia.org/wiki/Lando_Norris"
+  },
+  {
+   "id": "f1points-9",
+   "label": "Sergio Pérez",
+   "detail": "Mexican driver, Red Bull and Cadillac",
+   "value": 1638,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 1,
+   "fact": "As a young racer far from home, he lived in his team manager's restaurant",
+   "factSource": "https://en.wikipedia.org/wiki/Sergio_P%C3%A9rez"
+  },
+  {
+   "id": "f1points-10",
+   "label": "Nico Rosberg",
+   "detail": "German driver, Williams and Mercedes",
+   "value": 1594.5,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 2,
+   "fact": "Retired from F1 just five days after winning the world title",
+   "factSource": "https://en.wikipedia.org/wiki/Nico_Rosberg"
+  },
+  {
+   "id": "f1points-11",
+   "label": "Michael Schumacher",
+   "detail": "German driver, Benetton and Ferrari",
+   "value": 1566,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 1,
+   "fact": "Stood on the podium at every single race of the 2002 season",
+   "factSource": "https://en.wikipedia.org/wiki/Michael_Schumacher"
+  },
+  {
+   "id": "f1points-12",
+   "label": "Carlos Sainz",
+   "detail": "Spanish driver, Ferrari and Williams",
+   "value": 1343.5,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 2,
+   "fact": "Owns a burger restaurant in Madrid called Boogie Burger",
+   "factSource": "https://en.wikipedia.org/wiki/Carlos_Sainz_Jr."
+  },
+  {
+   "id": "f1points-13",
+   "label": "Daniel Ricciardo",
+   "detail": "Australian driver, Red Bull and McLaren",
+   "value": 1329,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 1,
+   "fact": "Celebrated podiums by drinking champagne out of his racing boot, the shoey",
+   "factSource": "https://en.wikipedia.org/wiki/Daniel_Ricciardo"
+  },
+  {
+   "id": "f1points-14",
+   "label": "George Russell",
+   "detail": "British driver, Williams and Mercedes",
+   "value": 1295,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 2,
+   "fact": "Made a PowerPoint to convince Mercedes to sign him as a junior driver",
+   "factSource": "https://en.wikipedia.org/wiki/George_Russell_(racing_driver)"
+  },
+  {
+   "id": "f1points-15",
+   "label": "Jenson Button",
+   "detail": "British driver, Brawn and McLaren",
+   "value": 1235,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 1,
+   "fact": "Was named after a Danish friend his father raced against in rallycross",
+   "factSource": "https://en.wikipedia.org/wiki/Jenson_Button"
+  },
+  {
+   "id": "f1points-16",
+   "label": "Felipe Massa",
+   "detail": "Brazilian driver, Ferrari and Williams",
+   "value": 1167,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 2,
+   "fact": "Was president of the world karting commission from 2017 to 2022",
+   "factSource": "https://en.wikipedia.org/wiki/Felipe_Massa"
+  },
+  {
+   "id": "f1points-17",
+   "label": "Mark Webber",
+   "detail": "Australian driver, Jaguar and Red Bull",
+   "value": 1047.5,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 2,
+   "fact": "Was a ball boy for the Canberra Raiders rugby league team at 13",
+   "factSource": "https://en.wikipedia.org/wiki/Mark_Webber_(racing_driver)"
+  },
+  {
+   "id": "f1points-18",
+   "label": "Oscar Piastri",
+   "detail": "Australian driver, McLaren",
+   "value": 951,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 2,
+   "fact": "The only driver to win Formula Renault, F3 and F2 titles in back-to-back seasons",
+   "factSource": "https://en.wikipedia.org/wiki/Oscar_Piastri"
+  },
+  {
+   "id": "f1points-19",
+   "label": "Alain Prost",
+   "detail": "French driver, McLaren and Williams",
+   "value": 768.5,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 1,
+   "fact": "Thought about becoming a gym instructor or a footballer before karting at 14",
+   "factSource": "https://en.wikipedia.org/wiki/Alain_Prost"
+  },
+  {
+   "id": "f1points-20",
+   "label": "Rubens Barrichello",
+   "detail": "Brazilian driver, Ferrari and Brawn",
+   "value": 658,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 2,
+   "fact": "Swapped helmet designs with his friend Tony Kanaan for the 2006 Indy 500",
+   "factSource": "https://en.wikipedia.org/wiki/Rubens_Barrichello"
+  },
+  {
+   "id": "f1points-21",
+   "label": "Nico Hülkenberg",
+   "detail": "German driver, Force India, Haas and Audi",
+   "value": 636,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 3,
+   "fact": "His old manager nicknamed him The Hulk for how he changed behind the wheel",
+   "factSource": "https://en.wikipedia.org/wiki/Nico_H%C3%BClkenberg"
+  },
+  {
+   "id": "f1points-22",
+   "label": "Ayrton Senna",
+   "detail": "Brazilian driver, McLaren",
+   "value": 610,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 1,
+   "fact": "From 1986 on, he drove a lap waving Brazil's flag after every win",
+   "factSource": "https://en.wikipedia.org/wiki/Ayrton_Senna"
+  },
+  {
+   "id": "f1points-23",
+   "label": "Kimi Antonelli",
+   "detail": "Italian driver, Mercedes",
+   "value": 540,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 2,
+   "fact": "First drove a racing Lamborghini at nine, with his father working the pedals",
+   "factSource": "https://en.wikipedia.org/wiki/Andrea_Kimi_Antonelli"
+  },
+  {
+   "id": "f1points-24",
+   "label": "David Coulthard",
+   "detail": "Scottish driver, Williams and McLaren",
+   "value": 535,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 2,
+   "fact": "Was offered a presenting job on Top Gear and turned it down",
+   "factSource": "https://en.wikipedia.org/wiki/David_Coulthard"
+  },
+  {
+   "id": "f1points-25",
+   "label": "Pierre Gasly",
+   "detail": "French driver, AlphaTauri and Alpine",
+   "value": 500,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 3,
+   "fact": "His win at Monza in 2020 made him the first French Grand Prix winner since 1996",
+   "factSource": "https://en.wikipedia.org/wiki/Pierre_Gasly"
+  },
+  {
+   "id": "f1points-26",
+   "label": "Esteban Ocon",
+   "detail": "French driver, Alpine and Haas",
+   "value": 490,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 3,
+   "fact": "His parents sold their home to pay for his karting and lived in a caravan",
+   "factSource": "https://en.wikipedia.org/wiki/Esteban_Ocon"
+  },
+  {
+   "id": "f1points-27",
+   "label": "Nelson Piquet",
+   "detail": "Brazilian driver, Brabham and Williams",
+   "value": 481.5,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 2,
+   "fact": "Raced karts as Piket, a misspelling of his mother's name, to hide it from Dad",
+   "factSource": "https://en.wikipedia.org/wiki/Nelson_Piquet"
+  },
+  {
+   "id": "f1points-28",
+   "label": "Nigel Mansell",
+   "detail": "English driver, Williams and Ferrari",
+   "value": 480,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 1,
+   "fact": "Spent 11 years as a volunteer police officer on the Isle of Man",
+   "factSource": "https://en.wikipedia.org/wiki/Nigel_Mansell"
+  },
+  {
+   "id": "f1points-29",
+   "label": "Niki Lauda",
+   "detail": "Austrian driver, Ferrari and McLaren",
+   "value": 420.5,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 1,
+   "fact": "Gave his trophies to his local garage in return for having his car washed",
+   "factSource": "https://en.wikipedia.org/wiki/Niki_Lauda"
+  },
+  {
+   "id": "f1points-30",
+   "label": "Mika Häkkinen",
+   "detail": "Finnish driver, McLaren",
+   "value": 420,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 1,
+   "fact": "Michael Schumacher said he was the rival he most enjoyed racing against",
+   "factSource": "https://en.wikipedia.org/wiki/Mika_H%C3%A4kkinen"
+  },
+  {
+   "id": "f1points-31",
+   "label": "Damon Hill",
+   "detail": "English driver, Williams",
+   "value": 360,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 2,
+   "fact": "Once worked as a motorcycle courier, and turns up on a Def Leppard album",
+   "factSource": "https://en.wikipedia.org/wiki/Damon_Hill"
+  },
+  {
+   "id": "f1points-32",
+   "label": "Jackie Stewart",
+   "detail": "Scottish driver, Matra and Tyrrell",
+   "value": 359,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 1,
+   "fact": "Just missed the 1960 Olympics, finishing third in Britain's trap shooting trials",
+   "factSource": "https://en.wikipedia.org/wiki/Jackie_Stewart"
+  },
+  {
+   "id": "f1points-33",
+   "label": "Lance Stroll",
+   "detail": "Canadian driver, Williams and Aston Martin",
+   "value": 325,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 3,
+   "fact": "The youngest driver ever to start an F1 race from the front row",
+   "factSource": "https://en.wikipedia.org/wiki/Lance_Stroll"
+  },
+  {
+   "id": "f1points-34",
+   "label": "Alex Albon",
+   "detail": "Thai driver, Red Bull and Williams",
+   "value": 318,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 3,
+   "fact": "His family keeps at least twelve cats, a dog and two horses",
+   "factSource": "https://en.wikipedia.org/wiki/Alexander_Albon"
+  },
+  {
+   "id": "f1points-35",
+   "label": "Juan Pablo Montoya",
+   "detail": "Colombian driver, Williams and McLaren",
+   "value": 307,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 2,
+   "fact": "Won the Indianapolis 500 at his first try in 2000, and again in 2015",
+   "factSource": "https://en.wikipedia.org/wiki/Juan_Pablo_Montoya"
+  },
+  {
+   "id": "f1points-36",
+   "label": "Carlos Reutemann",
+   "detail": "Argentine driver, Ferrari and Williams",
+   "value": 298,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "After racing he became governor of Santa Fe province and a national senator",
+   "factSource": "https://en.wikipedia.org/wiki/Carlos_Reutemann"
+  },
+  {
+   "id": "f1points-37",
+   "label": "Emerson Fittipaldi",
+   "detail": "Brazilian driver, Lotus and McLaren",
+   "value": 281,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 2,
+   "fact": "Drank orange juice, not the traditional milk, after winning the 1993 Indy 500",
+   "factSource": "https://en.wikipedia.org/wiki/Emerson_Fittipaldi"
+  },
+  {
+   "id": "f1points-38",
+   "label": "Robert Kubica",
+   "detail": "Polish driver, BMW Sauber and Williams",
+   "value": 274,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "Poland's only F1 driver so far, he won the Le Mans 24 Hours outright in 2025",
+   "factSource": "https://en.wikipedia.org/wiki/Robert_Kubica"
+  },
+  {
+   "id": "f1points-39",
+   "label": "Graham Hill",
+   "detail": "English driver, BRM and Lotus",
+   "value": 270,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "Did not pass his driving test until he was 24, then won Monaco five times",
+   "factSource": "https://en.wikipedia.org/wiki/Graham_Hill"
+  },
+  {
+   "id": "f1points-40",
+   "label": "Jim Clark",
+   "detail": "Scottish driver, Lotus",
+   "value": 255,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 2,
+   "fact": "The only driver to win the Indy 500 and the F1 title in the same year",
+   "factSource": "https://en.wikipedia.org/wiki/Jim_Clark"
+  },
+  {
+   "id": "f1points-41",
+   "label": "Jack Brabham",
+   "detail": "Australian driver, Cooper and Brabham",
+   "value": 253,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 2,
+   "fact": "The only driver to win the world title in a car bearing his own name",
+   "factSource": "https://en.wikipedia.org/wiki/Jack_Brabham"
+  },
+  {
+   "id": "f1points-42",
+   "label": "Denny Hulme",
+   "detail": "New Zealand driver, Brabham and McLaren",
+   "value": 248,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "Liked to race barefoot, for a better feel of the throttle",
+   "factSource": "https://en.wikipedia.org/wiki/Denny_Hulme"
+  },
+  {
+   "id": "f1points-43",
+   "label": "Jody Scheckter",
+   "detail": "South African driver, Tyrrell and Ferrari",
+   "value": 246,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "Went into organic farming after racing, at Laverstoke Park in England",
+   "factSource": "https://en.wikipedia.org/wiki/Jody_Scheckter"
+  },
+  {
+   "id": "f1points-44",
+   "label": "Juan Manuel Fangio",
+   "detail": "Argentine driver, Alfa Romeo and Mercedes",
+   "value": 245,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 1,
+   "fact": "The only driver to win world titles with four different teams",
+   "factSource": "https://en.wikipedia.org/wiki/Juan_Manuel_Fangio"
+  },
+  {
+   "id": "f1points-45",
+   "label": "Jacques Villeneuve",
+   "detail": "Canadian driver, Williams",
+   "value": 235,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 2,
+   "fact": "Won the Indy 500 and the IndyCar title before he ever raced in F1",
+   "factSource": "https://en.wikipedia.org/wiki/Jacques_Villeneuve"
+  },
+  {
+   "id": "f1points-46",
+   "label": "Alan Jones",
+   "detail": "Australian driver, Williams",
+   "value": 199,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "Like his father Stan before him, he won the Australian Grand Prix",
+   "factSource": "https://en.wikipedia.org/wiki/Alan_Jones_(racing_driver)"
+  },
+  {
+   "id": "f1points-47",
+   "label": "Bruce McLaren",
+   "detail": "New Zealand driver who founded his own team",
+   "value": 188.5,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 2,
+   "fact": "Left engineering to race; his student card reportedly read: went motor racing",
+   "factSource": "https://en.wikipedia.org/wiki/Bruce_McLaren"
+  },
+  {
+   "id": "f1points-48",
+   "label": "Mario Andretti",
+   "detail": "Italian-born American driver, Lotus",
+   "value": 180,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 1,
+   "fact": "Won the Daytona 500, the Indy 500 and the F1 world title",
+   "factSource": "https://en.wikipedia.org/wiki/Mario_Andretti"
+  },
+  {
+   "id": "f1points-49",
+   "label": "James Hunt",
+   "detail": "English driver, Hesketh and McLaren",
+   "value": 179,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 1,
+   "fact": "Won the 1976 title by a single point, in his first season at McLaren",
+   "factSource": "https://en.wikipedia.org/wiki/James_Hunt"
+  },
+  {
+   "id": "f1points-50",
+   "label": "Isack Hadjar",
+   "detail": "French driver of Algerian roots, Red Bull",
+   "value": 173,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 3,
+   "fact": "Was named after the physicist Isaac Newton",
+   "factSource": "https://en.wikipedia.org/wiki/Isack_Hadjar"
+  },
+  {
+   "id": "f1points-51",
+   "label": "Keke Rosberg",
+   "detail": "Finnish driver, Williams",
+   "value": 159.5,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "Won the 1982 world title with just one race win all season",
+   "factSource": "https://en.wikipedia.org/wiki/Keke_Rosberg"
+  },
+  {
+   "id": "f1points-52",
+   "label": "Dan Gurney",
+   "detail": "American driver, Brabham and Eagle",
+   "value": 133,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "Started the podium habit of spraying champagne, at Le Mans in 1967",
+   "factSource": "https://en.wikipedia.org/wiki/Dan_Gurney"
+  },
+  {
+   "id": "f1points-53",
+   "label": "Kamui Kobayashi",
+   "detail": "Japanese driver, Toyota and Sauber",
+   "value": 125,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "Set the Le Mans lap record and later became boss of Toyota's endurance team",
+   "factSource": "https://en.wikipedia.org/wiki/Kamui_Kobayashi"
+  },
+  {
+   "id": "f1points-54",
+   "label": "Gilles Villeneuve",
+   "detail": "Canadian driver, Ferrari",
+   "value": 101,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 2,
+   "fact": "Began by racing snowmobiles, and won a world snowmobile title in 1974",
+   "factSource": "https://en.wikipedia.org/wiki/Gilles_Villeneuve"
+  },
+  {
+   "id": "f1points-55",
+   "label": "Phil Hill",
+   "detail": "American driver, Ferrari",
+   "value": 94,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "Still the only American-born driver to win the F1 world title",
+   "factSource": "https://en.wikipedia.org/wiki/Phil_Hill"
+  },
+  {
+   "id": "f1points-56",
+   "label": "Pastor Maldonado",
+   "detail": "Venezuelan driver, Williams and Lotus",
+   "value": 76,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "Began BMX racing at four and won a national championship",
+   "factSource": "https://en.wikipedia.org/wiki/Pastor_Maldonado"
+  },
+  {
+   "id": "f1points-57",
+   "label": "Pedro Rodríguez",
+   "detail": "Mexican driver, BRM and Ferrari",
+   "value": 71,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "Always travelled with a Mexican flag and a record of his national anthem",
+   "factSource": "https://en.wikipedia.org/wiki/Pedro_Rodr%C3%ADguez_(racing_driver)"
+  },
+  {
+   "id": "f1points-58",
+   "label": "Takuma Sato",
+   "detail": "Japanese driver, BAR and Super Aguri",
+   "value": 44,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "Only began karting at 19, yet went on to win the Indy 500 twice",
+   "factSource": "https://en.wikipedia.org/wiki/Takuma_Sato"
+  },
+  {
+   "id": "f1points-59",
+   "label": "Gabriel Bortoleto",
+   "detail": "Brazilian driver, Sauber and Audi",
+   "value": 33,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 3,
+   "fact": "Is managed by a company owned by Fernando Alonso",
+   "factSource": "https://en.wikipedia.org/wiki/Gabriel_Bortoleto"
+  },
+  {
+   "id": "f1points-60",
+   "label": "Franco Colapinto",
+   "detail": "Argentine driver, Williams and Alpine",
+   "value": 32,
+   "source": "https://en.wikipedia.org/w/index.php?title=Template:F1stat&oldid=1384617048&action=raw",
+   "known": 3,
+   "fact": "Moved to Italy on his own at 14 to chase a racing career",
+   "factSource": "https://en.wikipedia.org/wiki/Franco_Colapinto"
+  },
+  {
+   "id": "f1points-61",
+   "label": "Tony Maggs",
+   "detail": "South African driver, Cooper",
+   "value": 26,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "The first South African ever to take part in an F1 Grand Prix",
+   "factSource": "https://en.wikipedia.org/wiki/Tony_Maggs"
+  },
+  {
+   "id": "f1points-62",
+   "label": "Zhou Guanyu",
+   "detail": "Chinese driver, Alfa Romeo and Sauber",
+   "value": 16,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "Chose number 24 in honour of his sporting hero, Kobe Bryant",
+   "factSource": "https://en.wikipedia.org/wiki/Zhou_Guanyu"
+  },
+  {
+   "id": "f1points-63",
+   "label": "Mick Schumacher",
+   "detail": "German driver, Haas, son of a champion",
+   "value": 12,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "Was named after Mick Doohan, a five-time motorcycle world champion",
+   "factSource": "https://en.wikipedia.org/wiki/Mick_Schumacher"
+  },
+  {
+   "id": "f1points-64",
+   "label": "Aguri Suzuki",
+   "detail": "Japanese driver, Larrousse and Footwork",
+   "value": 8,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "Took Asia's first ever F1 podium, at Suzuka in 1990, and later ran his own team",
+   "factSource": "https://en.wikipedia.org/wiki/Aguri_Suzuki"
+  },
+  {
+   "id": "f1points-65",
+   "label": "Narain Karthikeyan",
+   "detail": "Indian driver, Jordan and HRT",
+   "value": 5,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Formula_One_drivers&oldid=1384665525",
+   "known": 3,
+   "fact": "Became India's first Formula One race driver, in 2005",
+   "factSource": "https://en.wikipedia.org/wiki/Narain_Karthikeyan"
+  }
+ ]
+}

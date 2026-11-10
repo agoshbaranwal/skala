@@ -64,3 +64,13 @@ test("every fact on a tile is short and has no full stop at the end", () => {
   }
   assert.deepEqual(bad, []);
 });
+
+// His note, 10 Nov 2026, on "Same tiles for everyone": "Such sentences are obvious, stating it just ruins the flow ...
+// A user going to play shouldn't care about the working." And "Come and play with me" sounded like Pennywise.
+test("no line tells players how the game works, and no invite says come and play with me", () => {
+  const bad = [], RX = /same tiles|same pairs|same for everyone|same eight|same list|come and play with me/i;
+  for (const f of FILES.concat(["api/preview.js", "api/og.mjs"])) strings(read(f)).forEach((s) => { if (RX.test(s.text)) bad.push(f + ":" + s.line + " " + s.text); });
+  Object.keys(JSON.parse(read("i18n/keys.json"))).forEach((k) => { if (RX.test(k)) bad.push("i18n key: " + k); });
+  for (const line of read("tools/make-og.py").split("\n")) if (RX.test(line)) bad.push("make-og.py: " + line.trim());
+  assert.deepEqual(bad, []);
+});

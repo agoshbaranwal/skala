@@ -1,10 +1,11 @@
 {
  "id": "horsepower",
  "name": "Horsepower",
- "group": "Nature and science",
+ "group": "Everyday things",
  "property": "Power",
  "top": "Most powerful",
  "bottom": "Least powerful",
+ "dailyUntil": "2026-11-10",
  "format": {
   "suffix": " hp",
   "compactFrom": 1000000

@@ -402,3 +402,35 @@ html:not([lang="en"]) .ru-case-item .nm { hyphens: auto; overflow-wrap: anywhere
   html:not([lang="en"]) .ru-today .ru-cal { display: none; }
 }
 html:not([lang="en"]) .ru-bubble { hyphens: auto; }
+
+/* Playing with friends: a lane of tiles per player along the top of the game, one tile per answer (his pick C,
+ * 10 Nov 2026: "Tiles climbing. The tiles should correspond to the right or wrong answers given"). */
+.ru-scores { flex-direction: column; gap: 4px; overflow: visible; }
+.ru-chipp.ru-lane { width: 100%; height: 28px; gap: 7px; padding: 0 10px 0 2px; font-size: 13.5px; }
+.ru-lane .ru-av { width: 24px; height: 24px; font-size: 12px; }
+.ru-chipp.ru-lane .n { flex: none; width: 58px; max-width: none; }
+.ru-lane .tl { flex: 1 1 auto; min-width: 0; display: flex; gap: 3px; overflow: hidden; }
+.ru-lane .t, .ru-stacks .t { position: relative; flex: none; display: block; }
+.ru-lane .t { width: 15px; height: 15px; border-radius: 4px; }
+.ru-lane .t.no { background: rgba(10, 6, 30, 0.4); }
+.ru-lane.me .t.no { background: #3A3352; }
+.ru-lane .t.no::before, .ru-lane .t.no::after, .ru-stacks .t.no::before, .ru-stacks .t.no::after { content: ""; position: absolute; left: 50%; top: 50%; width: 56%; max-width: 16px; height: 2px; border-radius: 1px; background: rgba(255, 255, 255, 0.75); transform: translate(-50%, -50%) rotate(45deg); }
+.ru-lane .t.no::after, .ru-stacks .t.no::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.ru-chipp.ru-lane b { flex: none; min-width: 20px; text-align: right; font-size: 15.5px; }
+.ru-lanemore { align-self: flex-start; padding: 0 8px; font-weight: 800; font-size: 13px; color: var(--ru-on-page-2, rgba(255, 255, 255, 0.85)); }
+@container rankup (min-width: 900px) { .ru-scores { flex-wrap: nowrap; padding-top: 6px; } }
+
+/* The end: every player's answers stacked into a tower, first at the bottom. */
+.ru-stacks { display: flex; justify-content: center; align-items: flex-end; gap: 30px; min-height: 236px; margin: 12px 0 8px; }
+.ru-stacks[data-n="3"], .ru-stacks[data-n="4"] { gap: 16px; }
+.ru-stacks[data-n="5"], .ru-stacks[data-n="6"] { gap: 8px; }
+.ru-stacks .col { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 92px; min-width: 0; }
+.ru-stacks[data-n="4"] .col, .ru-stacks[data-n="5"] .col, .ru-stacks[data-n="6"] .col { width: 56px; }
+.ru-stacks .sc { font-size: 34px; line-height: 1; font-weight: 800; }
+.ru-stacks .tw { display: flex; flex-direction: column-reverse; gap: 3px; width: 100%; }
+.ru-stacks .t { width: 100%; height: var(--u, 20px); border-radius: min(7px, calc(var(--u, 20px) / 3)); }
+.ru-stacks .t.no { background: #CFCADF; }
+.ru-stacks .ru-av { width: 34px; height: 34px; font-size: 15px; }
+.ru-stacks .n { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; font-size: 15px; }
+.ru-stacks small { font-weight: 700; font-size: 12px; opacity: 0.7; text-align: center; }
+.ru[data-theme="dark"] .ru-stacks .t.no { background: rgba(255, 255, 255, 0.2); }

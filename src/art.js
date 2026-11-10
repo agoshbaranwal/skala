@@ -4,6 +4,12 @@
 (function (root) {
   "use strict";
   const A = {
+    olympics: '<path class="a" d="M17 3h11l7 19H24z"/><path class="d" d="M47 3H36l-7 19h11z"/><circle class="m" cx="32" cy="41" r="19"/><circle class="d" cx="32" cy="41" r="13.500"/><circle class="m" cx="32" cy="41" r="10.500"/><path class="i" d="M29.500 36.300l5-3.300h2.600v16h-4.100V38.100l-2.500 1.500z"/>',
+    transfers: '<circle class="m" cx="26" cy="39" r="20"/><path class="i" d="M26 31l7.600 5.500-2.900 8.900h-9.400l-2.900-8.900z"/><path class="is" d="M26 31v-11M33.600 36.500l10-3.300M30.700 45.400l6.200 8.500M21.300 45.400l-6.200 8.500M18.400 36.500l-10-3.300"/><path class="as2" d="M34 9c11-2 20 4 22 14"/><path class="a" d="M49 21l7.500 9.500 6.500-10z"/>',
+    cricketruns: '<path class="m" d="M20 15l7-7 28 31c2.300 2.400 2.200 6-.2 8.300l-1.600 1.500c-2.400 2.300-6.100 2.100-8.300-.4z"/><path class="d" d="M20 15l7-7 5 5.600-7 7z"/><path class="is2" d="M9 5l13 13"/><circle class="a" cx="47" cy="16" r="9"/><path class="ms3" d="M41.500 10.500c4.500 2.800 8 6.700 11 11.500"/>',
+    nbapoints: '<circle class="m" cx="32" cy="33" r="25"/><path class="is" d="M7 33h50M32 8v50M14.500 15c8.500 9 8.500 27 0 36M49.500 15c-8.500 9-8.500 27 0 36"/>',
+    tennisprize: '<ellipse class="ms2" cx="25" cy="23" rx="15" ry="18"/><path class="ms3" d="M12 16h26M11 23h28M12 30h26M19 7v32M25 5v36M31 7v32"/><path class="m" d="M22 40h6l2.500 20h-11z"/><circle class="a" cx="48" cy="47" r="10"/><path class="ds" d="M40 42c4.500 2 6.500 6.500 5.500 12M56.500 41.500c-4.500 1.500-6.500 5-6 10"/>',
+    f1points: '<path class="is2" d="M11 5v55"/><path class="m" d="M13 8c10-4 19 4 29 0s13-2 16 0v27c-3-2-6-4-16 0s-19-4-29 0z"/><path class="i" d="M13 8c3-1 7-1 10 0v9c-3-1-7-1-10 0zM33 9c3 .5 6 .3 9-.8v9c-3 1.100-6 1.300-9 .8zM23 17c3.500 1 6.800 1.200 10 1v8.700c-3.200.3-6.500 0-10-1zM42 17.200c4-1.300 8-2.100 16-.2v9c-8-1.800-12-1-16 .2zM13 26c3-1 7-1 10 0v8.400c-3-1-7-1-10 0zM33 26.700c3 .4 6 .1 9-.9v8.800c-3 1-6 1.300-9 .8z"/>',
     boxoffice: '<path class="d" d="M12 22c-5-9 6-16 12-10 2-9 16-9 18 0 6-6 17 1 12 10z"/><circle class="m" cx="19" cy="19" r="8"/><circle class="m" cx="32" cy="14" r="9"/><circle class="m" cx="45" cy="19" r="8"/><path class="m" d="M13 25h38l-5 32a3 3 0 0 1-3 2.600H21a3 3 0 0 1-3-2.600z"/><path class="a" d="M21 25h7l1.600 34.600h-6.400zM36 25h7l-3.200 34.600h-6.400z"/>',
     networth: '<path class="m" d="M23 22C14 28 8 38 8 46c0 10 9 13 24 13s24-3 24-13c0-8-6-18-15-24z"/><path class="a" d="M23 23h18l5-14c-5-4-9 2-14 0s-9-4-14 0z"/><rect class="i" x="22" y="20" width="20" height="4.500" rx="2.250"/><path class="as2" d="M39 36c-2-3-13-3-14 2-1 6 15 4 14 10-1 5-12 5-15 1M32 31v24"/>',
     price: '<path class="m" d="M6 30L28 8c1-1 2.400-1.500 3.800-1.500H52c3 0 5.500 2.500 5.500 5.500v20.200c0 1.400-.5 2.800-1.500 3.800L34 58c-2.300 2.300-6 2.300-8.200 0L6 38.200c-2.300-2.300-2.300-6 0-8.200z"/><circle class="a" cx="45" cy="19" r="6"/><path class="ds" d="M20 33l13 13M27 26l13 13"/>',
@@ -62,6 +68,13 @@
    * [window, main, accent, pattern, shade?, ink?]. Chosen against the subject: gold and green for money, deep navy
    * for the sea, a sky for what's tall. Used everywhere a category appears. */
   const SK = {
+    // Sport (10 Nov 2026): the medal, the ball and arrow of a transfer, bat and ball, the basketball, racket and ball, the chequered flag.
+    olympics: ["#0B6FD6", "#FFD23F", "#FFFFFF", "rays"],
+    transfers: ["#3A1C71", "#FFFFFF", "#FFD23F", "stripes"],
+    cricketruns: ["#00796B", "#FFE0A3", "#E53935", "grid"],
+    nbapoints: ["#1D2B5E", "#FF8A2B", "#FFFFFF", "checks"],
+    tennisprize: ["#C8562B", "#FFFFFF", "#DFFF4F", "grid"],
+    f1points: ["#D50000", "#FFFFFF", "#17122B", "stripes"],
     boxoffice: ["#1F2A44", "#FFF8EC", "#E53935", "rays"],
     networth: ["#0E9F6E", "#FFF4D6", "#F5B301", "dots"],
     price: ["#EC2E8C", "#FFFFFF", "#FFD23F", "stripes"],
@@ -105,5 +118,5 @@
     const k = SK[id] || ["#3B22B0", "#FFFFFF", "#FFD23F", "dots"];
     return { p: k[3], css: "--cc:" + k[0] + ";--am:" + k[1] + ";--aa:" + k[2] + (k[4] ? ";--ad:" + k[4] : "") + (k[5] ? ";--ai:" + k[5] : "") };
   }
-  root.TriviwArt = { art: art, has: (id) => !!A[id], skin: skin, skins: SK };
+  root.TriviwArt = { art: art, has: (id) => !!A[id], skin: skin, skins: SK, paths: A };
 })(typeof window !== "undefined" ? window : globalThis);

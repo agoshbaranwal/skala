@@ -5,6 +5,7 @@
  "property": "Width",
  "top": "Biggest",
  "bottom": "Smallest",
+ "dailyUntil": "2026-11-10",
  "format": {
   "kind": "distance",
   "sig": 3

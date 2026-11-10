@@ -21,31 +21,35 @@ test("a challenge link says the score and the category", async () => {
   const r = await hit("/go?c=" + code([7, "normal", [["height", 60, "1.2.3"]]]));
   assert.equal(r.code, 200);
   assert.match(r.body, /<title>Can you beat 7\?<\/title>/);
-  assert.match(r.body, /og:description" content="A friend got 7 right on Height\. Same tiles for you\."/);
+  assert.match(r.body, /og:description" content="Height trivia · Classic"/);
   assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/og\/beat-7\.jpg"/);
   assert.match(r.body, /<base href="\/">/);
 });
-test("an invite to play together names who sent it and what it is", async () => {
+// His pick, 10 Nov 2026: "Try our hand at Box Office Trivia. 'Trivia' word has to be there."
+test("an invite to play together says what you'd play, who sent it and the mode, with a picture of the two of you", async () => {
   const r = await hit("/go?room=abc234&m=rush&cat=height&n=Asha");
-  assert.match(r.body, /<title>Asha invited you to play<\/title>/);
-  assert.match(r.body, /og:description" content="Height in Rush\. Same tiles for everyone\."/);
-  assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/og\/room\.jpg"/);
-  assert.match((await hit("/go?room=abc234&m=classic&cat=all")).body, /World Tour in Classic/);
+  assert.match(r.body, /<title>Let's try our hand at Height trivia<\/title>/);
+  assert.match(r.body, /og:description" content="Asha invited you · Rush"/);
+  assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/api\/og\?m=rush&amp;cat=height&amp;n=Asha&amp;v=1"/);
+  assert.match((await hit("/go?room=abc234&m=classic&cat=all")).body, /<title>Let's try our hand at World Tour trivia<\/title>[\s\S]*og:description" content="Classic"/);
+  assert.match((await hit("/go?room=abc234&m=tot&cat=all&n=Asha")).body, /<title>Let's try our hand at mixed trivia<\/title>[\s\S]*Asha invited you · Higher/);
 });
 test("a link shared from another language speaks that language, with a picture that has no words", async () => {
   const W = require("../api/i18n.json"), de = W.de;
   if (!de) return; // before the languages are built
   const r = await hit("/go?room=abc234&m=classic&cat=height&n=Asha&hl=de");
-  assert.ok(r.body.includes(de.ui["{name} invited you to play"].replace("{name}", "Asha").replace(/&/g, "&amp;")), "title");
-  assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/og\/neutral\.jpg"/);
-  assert.match((await hit("/go?room=abc234&m=classic&cat=height&n=Asha&hl=xx")).body, /Asha invited you to play/);
+  const esc = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  assert.ok(r.body.includes(esc(de.ui["Let's try our hand at {game} trivia"].replace("{game}", de.decks.height))), "title");
+  assert.ok(r.body.includes(esc(de.ui["{name} invited you"].replace("{name}", "Asha"))), "who");
+  assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/api\/og\?[^"]*hl=de/);
+  assert.match((await hit("/go?room=abc234&m=classic&cat=height&n=Asha&hl=xx")).body, /Asha invited you · Classic/);
 });
 test("today's link, Know me with a name, Settle it, Rush and Higher", async () => {
-  assert.match((await hit("/go?p=today")).body, /Today's Triviw/);
+  assert.match((await hit("/go?p=today")).body, /Today's trivia/);
   assert.match((await hit("/go?k=foods&o=01234&n=Asha")).body, /How well do you know Asha\?/);
   assert.match((await hit("/go?debate=abc")).body, /Settle it/);
-  assert.match((await hit("/go?rush=123&s=31")).body, /beat 30|beat-30|Can you beat 31 in 60 seconds/);
-  assert.match((await hit("/go?tot=123&s=4")).body, /Can you beat 4 in a row\?/);
+  assert.match((await hit("/go?rush=123&s=31&cat=boxoffice")).body, /Can you beat 31\?[\s\S]*Box office trivia · Rush/);
+  assert.match((await hit("/go?tot=123&s=4&cat=all")).body, /Can you beat 4\?[\s\S]*Mixed trivia · Higher/);
 });
 test("a name in a link can't inject anything", async () => {
   const r = await hit("/go?k=foods&o=01234&n=" + encodeURIComponent('"><script>x</script>'));
@@ -62,4 +66,19 @@ test("an unknown or broken link still opens the game, and a failure sends the pl
   const b = await hit("/go?p=today", false);
   assert.equal(b.code, 302);
   assert.equal(b.headers.Location, "/?p=today");
+});
+
+// His note, 10 Nov 2026: "Same tiles for everyone is a completely unnecessary thing to say ... Remove it from everywhere."
+test("no preview explains how the game works", async () => {
+  const links = ["/go?room=a&m=rush&cat=height&n=Asha", "/go?p=today", "/go?c=" + code([7, "normal", [["height", 60, "1.2.3"]]]), "/go?k=foods&o=0&n=Asha", "/go?debate=a", "/go?rush=1&s=3&cat=height", "/go?tot=1&s=3&cat=all"];
+  for (const l of links) for (const hl of ["", "&hl=de", "&hl=hi"]) assert.doesNotMatch((await hit(l + hl)).body, /same tiles|same pairs|same for everyone|same list|come and play/i, l + hl);
+});
+test("the picture on an invite is drawn: a 1200 by 630 PNG, with a name in any script", async () => {
+  const { render } = await import("../api/og.mjs");
+  for (const q of ["m=rush&cat=boxoffice&n=Asha", "m=classic&cat=all&n=%E0%A4%85%E0%A4%A8%E0%A4%BF%E0%A4%B2", "m=tot&cat=nothing"]) {
+    const b = await render(new URLSearchParams(q));
+    assert.equal(b.subarray(1, 4).toString(), "PNG", q);
+    assert.equal(b.readUInt32BE(16), 1200, q); assert.equal(b.readUInt32BE(20), 630, q);
+    assert.ok(b.length > 15000, q + " has something in it (" + b.length + " bytes)");
+  }
 });

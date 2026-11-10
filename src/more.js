@@ -119,7 +119,7 @@
     const got = h("button", { class: "ru-btn", type: "button", text: tx("Got it"), onclick: () => close() });
     const card = h("div", { class: "ru-hints-card", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-hints-title" },
       h("h2", { id: "ru-hints-title", text: tx("How to play") }),
-      h("ol", null, step(1, wide ? tx("Click the higher one") : tx("Tap the higher one")), step(2, tx("They get closer as you go")), step(3, tx("One wrong and the run ends"))),
+      h("ol", null, step(1, wide ? tx("Click the higher one") : tx("Tap the higher one")), step(2, tx("One wrong and the run ends"))),
       wide ? h("p", { class: "ru-keys", text: tx("Keys: 1 or 2, or the arrows") }) : null,
       got);
     const close = this.overlay(card, null, false);
@@ -300,7 +300,7 @@
     this.phase = "busy";
     if (this.tray) this.tray.replaceChildren();
     this.dismissFact();
-    if (this.room && this.roomOver) { this.roomOver({ score: r.right, tiles: r.tiles, board: true }); return; }
+    if (this.room && this.roomOver) { this.roomOver({ score: r.right, tiles: r.tiles, marks: r.marks.slice(), board: true }); return; }
     const newBest = r.right > r.best0;
     if (newBest) this.st.set("rush:best:" + r.lvl + ":" + r.scope, r.right);
     if (newBest || (r.given !== null && r.right > r.given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
@@ -315,7 +315,7 @@
     const miss = r.misses.slice().sort((a, b) => b.places - a.places)[0];
     this.endPanel({ title: tx("{n} right", { n: r.right }), sub: tx("In {s} seconds", { s: RUSH_TIME }) + (words ? " · " + words : ""), marks: r.marks, art: art, lesson: miss ? this.missLesson(miss) : null,
       again: () => this.rush({ deck: r.deck0, level: r.lvl }),
-      share: [r.given !== null ? tx("Challenge back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me on the same tiles?"), link, e.currentTarget, "rush")], mode: "rush" });
+      share: [r.given !== null ? tx("Challenge back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "rush")], mode: "rush" });
     this.say(inTime + ", " + words);
   };
 
@@ -392,7 +392,7 @@
       if (!ok) el.classList.add("lose");
       if (ok) this.sfx("right"); else this.sfx("wrong");
       marks.push(ok);
-      if (o.room) { o.room.live = ok ? streak + 1 : streak; o.room.liveTiles = marks.length; if (this.roomTouched) this.roomTouched(); }
+      if (o.room) { o.room.live = ok ? streak + 1 : streak; o.room.liveTiles = marks.length; o.room.liveMarks = marks; if (this.roomTouched) this.roomTouched(); }
       if (!ok) lastMiss = { deck: this.xDeck, picked: c, higher: other };
       this.countTile(ok, marks.length === 1);
       buzz(ok ? 18 : [30, 40, 30]);
@@ -402,7 +402,7 @@
     // Classic's own end panel over the last pair.
     const end = () => {
       this.stopX();
-      if (o.room && this.roomOver) { this.el.dataset.state = "tot-end"; this.roomOver({ score: streak, tiles: marks.length, board: false }); return; }
+      if (o.room && this.roomOver) { this.el.dataset.state = "tot-end"; this.roomOver({ score: streak, tiles: marks.length, marks: marks.slice(), board: false }); return; }
       const newBest = streak > best0;
       if (newBest) this.st.set("tot:best:" + lvl + ":" + scope, streak);
       this.note("end", "tot", scope, streak);
@@ -425,7 +425,7 @@
       }
       this.endPanel({ title: tx("{n} in a row", { n: streak }), sub: words, marks: marks, lesson: lesson, art: newBest || (given !== null && streak > given) ? "trophy" : streak >= 5 ? "medal" : "flag",
         again: () => this.tot({ deck: deck0, level: lvl }),
-        share: [given !== null ? tx("Challenge back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me on the same pairs?"), link, e.currentTarget, "tot")], mode: "tot" });
+        share: [given !== null ? tx("Challenge back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "tot")], mode: "tot" });
       this.say(tx("{n} in a row", { n: streak }) + ", " + words);
     };
     this.stopX();
@@ -878,7 +878,7 @@
   App.prototype.friends = function () {
     const card = (act, cls, name, sub, how, fn) => h("button", { class: "ru-fcard " + cls, type: "button", "data-act": act, onclick: fn },
       h("span", { class: "art", "aria-hidden": "true" }, root.TriviwArt.art(act, 96)),
-      h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: sub }), h("em", { text: how })),
+      h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: sub }), how ? h("em", { text: how }) : null),
       h("span", { class: "go", "aria-hidden": "true" }, tx("Start"), icon(PATH.next, 16, "currentColor", 2.8)));
     const mine = this.myDebates();
     this.page("friends", "friends", [
@@ -886,21 +886,19 @@
       // Not the trivia: two party games for a group, so the page says so before anything else.
       h("button", { class: "ru-fcard c-together", type: "button", "data-act": "together", onclick: () => this.together() },
         h("span", { class: "art", "aria-hidden": "true" }, icon(PATH.friends, 84, "currentColor", 1.9)),
-        h("span", { class: "tx" }, h("b", { text: tx("Play together") }), h("small", { text: tx("Classic, Rush or Higher, same tiles for everyone") }), h("em", { text: this.cloud ? tx("Send a link or pass your phone around") : tx("Pass your phone around") })),
+        h("span", { class: "tx" }, h("b", { text: tx("Play together") }), h("small", { text: [tx("Classic"), tx("Rush"), tx("Higher")].join(", ") })),
         h("span", { class: "go", "aria-hidden": "true" }, tx("Start"), icon(PATH.next, 16, "currentColor", 2.8))),
       this.myRooms ? this.myRooms() : null,
-      h("p", { class: "ru-sub ru-fintro", text: tx("Two party games for your group") }),
       h("div", { class: "ru-fcards" },
-        card("settle", "c-settle", tx("Settle it"), tx("Everyone ranks it, see who's the odd one out"),
-          this.cloud ? tx("Send a link or pass your phone around") : tx("Pass your phone around"), () => this.settle()),
-        card("knowme", "c-knowme", tx("Know me"), tx("See if friends can guess your favourites"), tx("Send them a link"), () => this.knowMe())),
+        card("settle", "c-settle", tx("Settle it"), tx("Everyone ranks it, see who's the odd one out"), null, () => this.settle()),
+        card("knowme", "c-knowme", tx("Know me"), tx("See if friends can guess your favourites"), null, () => this.knowMe())),
       mine
     ]);
   };
   const back = (app) => () => app.friends();
   App.prototype.myName = function () { return this.st.get("fname", ""); };
   App.prototype.nameBox = function (placeholder, label_) {
-    const el = h("input", { class: "ru-in", type: "text", maxlength: "20", placeholder: placeholder || tx("Your first name"), "aria-label": label_ || tx("Your first name, shown to the group"), autocomplete: "given-name", autocapitalize: "words" });
+    const el = h("input", { class: "ru-in", type: "text", maxlength: "20", placeholder: placeholder || tx("Your first name"), "aria-label": label_ || tx("Your first name"), autocomplete: "given-name", autocapitalize: "words" });
     el.value = this.myName();
     return el;
   };
@@ -942,7 +940,7 @@
    * your name after the list, then Next, lit once all are ranked, so you can look your order over. */
   App.prototype.knowMe = function (listId) {
     const list = findList(listId) || LISTS[0];
-    const name = this.nameBox(tx("Your first name (optional)"), tx("Your first name, shown to your friends"));
+    const name = this.nameBox(tx("Your first name (optional)"), tx("Your first name"));
     const err = h("p", { class: "ru-err", role: "status" });
     let picked = null;
     const hint = h("p", { class: "ru-small ru-kmhint", role: "status" });
@@ -1244,7 +1242,7 @@
       h("h2", { class: "ru-x-h", text: d.q }),
       ranker(d.items, (o) => { picked = o; err.textContent = ""; }, null, true),
       d.own ? null : h("button", { class: "ru-link", type: "button", "data-act": "change-list", text: tx("Change the list"), onclick: () => this.settleWrite({ q: d.q, items: d.items.slice() }) }),
-      label(tx("Your name, so the group knows who's who")), name,
+      label(tx("Your first name")), name,
       err,
       h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "done", text: tx("Done"), onclick: async (e) => {
         const n = name.value.trim().slice(0, 20);
@@ -1275,7 +1273,7 @@
       again ? null : h("div", { class: "ru-x-banner", text: d.count > 1 ? tx("{name} started this, {n} have ranked", { name: d.n, n: d.count }) : tx("{name} started this", { name: d.n }) }),
       h("h2", { class: "ru-x-h", text: d.q }),
       ranker(d.items, (o) => { picked = o; err.textContent = ""; }, mix, true),
-      label(tx("Your name, so the group knows who's who")), name,
+      label(tx("Your first name")), name,
       err,
       h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "done", text: again ? tx("Save my order") : tx("Done: see the group's order"), onclick: async (e) => {
         const n = name.value.trim().slice(0, 20);
@@ -1441,7 +1439,6 @@
     this.page("settle-table", "friends", [
       pageHead(tx("Pass the phone"), () => this.settleResult(code, d)),
       h("h2", { class: "ru-x-h", text: tx("Who's next?") }),
-      h("p", { class: "ru-sub", text: tx("Everyone ranks on this phone") }),
       h("div", { class: "ru-addrow" }, name, h("button", { class: "ru-btn", type: "button", "data-act": "start-turn", text: tx("Start"), onclick: go })),
       err,
       done.length ? h("p", { class: "ru-small", text: tx("Ranked on this phone: {names}", { names: names(done) }) }) : null,

@@ -10,50 +10,42 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const num = (v) => (v !== null && /^\d{1,6}$/.test(v) ? +v : null);
 
 const fill = (s, p) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m));
-// The same previews in the language the link was shared from; the picture carries no words then.
-function describeIn(L, q, origin) {
-  const image = origin + "/og/neutral.jpg", n = (q.get("n") || "").trim().slice(0, 20), t = L.ui, s = num(q.get("s"));
-  const place = (cat) => (cat === "all" ? t["World Tour"] : L.decks[cat] || "");
-  if (q.get("room")) { const m = { rush: t.Rush, tot: t.Higher }[q.get("m")] || t.Classic; return { title: n ? fill(t["{name} invited you to play"], { name: n }) : "Triviw", desc: [place(q.get("cat")), m, t["Same tiles for everyone"]].filter(Boolean).join(" · "), image }; }
-  if (q.get("p") === "today") return { title: t["Today's trivia"], desc: t["Eight tiles today, can you get them all?"], image };
-  if (q.get("c")) {
-    try {
-      const [score, , stops] = JSON.parse(Buffer.from(q.get("c").replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8"));
-      if (Number.isInteger(score)) return { title: fill(t["Can you beat {n}?"], { n: score }), desc: [stops.length > 1 ? t["World Tour"] : L.decks[stops[0][0]], t["The same tiles"]].filter(Boolean).join(" · "), image };
-    } catch (e) { /* the plain preview */ }
-  }
-  if (q.get("k")) return { title: n ? fill(t["How well do you know {name}?"], { name: n }) : t["Know me"], desc: t["See if friends can guess your favourites"], image };
-  if (q.get("debate")) return { title: t["Settle it"], desc: t["Everyone ranks it, see who's the odd one out"], image };
-  if (q.get("rush") && s !== null) return { title: fill(t["Can you beat {n}?"], { n: s }), desc: t.Rush + " · " + t["The same tiles"], image };
-  if (q.get("tot") && s !== null) return { title: fill(t["Can you beat {n}?"], { n: s }), desc: t.Higher + " · " + t["The same tiles"], image };
-  return null;
+const MODES = { classic: "Classic", rush: "Rush", tot: "Higher" };
+const modeOf = (m) => (MODES[m] ? m : "classic");
+// His rule, 10 Nov 2026: a preview names what you'd play, the category and the mode, and "trivia" is always in it
+// ("Just Box Office does not make sense"). Nothing explains how the game works.
+function words(L) {
+  const t = (k) => (L ? L.ui[k] || k : k);
+  const deckName = (cat, mode) => (cat === "all" ? (mode === "classic" ? t("World Tour") : null) : (L && L.decks[cat]) || NAMES[cat] || null);
+  const trivia = (cat, mode) => { const d = deckName(cat || "all", mode); return d ? fill(t("{game} trivia"), { game: d }) : t("Mixed trivia"); };
+  const tag = (cat, mode) => trivia(cat, mode) + " · " + t(MODES[mode]);
+  return { t, deckName, trivia, tag };
 }
+// The picture for an invite is drawn per link (api/og.mjs): the sender's name, the category, the mode's colour.
+const picFor = (origin, q, mode) => origin + "/api/og?" + new URLSearchParams(Object.fromEntries([["m", mode], ["cat", q.get("cat") || "all"], ["n", (q.get("n") || "").trim().slice(0, 20)], ["hl", q.get("hl") || ""], ["v", "1"]].filter(([, v]) => v))).toString();
 
 function describe(q, origin) {
-  if (WORDS[q.get("hl")]) return describeIn(WORDS[q.get("hl")], q, origin);
-  const pic = (f) => origin + "/og/" + f;
-  const beat = (n) => pic(n > 0 ? "beat-" + Math.min(n, 30) + ".jpg" : "today.jpg");
+  const L = WORDS[q.get("hl")] || null, w = words(L), t = w.t, pic = (f) => origin + "/og/" + f;
+  const beat = (n) => (L ? pic("neutral.jpg") : pic(n > 0 ? "beat-" + Math.min(n, 30) + ".jpg" : "today.jpg"));
   if (q.get("room")) {
-    const n = (q.get("n") || "").trim().slice(0, 20), cat = q.get("cat"), mode = { rush: "Rush", tot: "Higher" }[q.get("m")] || "Classic";
-    const where = cat === "all" ? (mode === "Classic" ? "World Tour" : "Mix") : NAMES[cat] || "";
-    return { title: n ? n + " invited you to play" : "Play with me on Triviw", desc: (where ? where + " in " + mode + ". " : "") + "Same tiles for everyone.", image: pic("room.jpg") };
+    const n = (q.get("n") || "").trim().slice(0, 20), mode = modeOf(q.get("m")), cat = q.get("cat") || "all", d = w.deckName(cat, mode);
+    return { title: d ? fill(t("Let's try our hand at {game} trivia"), { game: d }) : t("Let's try our hand at mixed trivia"), desc: (n ? fill(t("{name} invited you"), { name: n }) + " · " : "") + t(MODES[mode]), image: picFor(origin, q, mode) };
   }
-  if (q.get("p") === "today") return { title: "Today's Triviw", desc: "Eight things to put in order, the same for everyone", image: pic("today.jpg") };
+  if (q.get("p") === "today") return { title: t("Today's trivia"), desc: t("Eight tiles today, can you get them all?"), image: L ? pic("neutral.jpg") : pic("today.jpg") };
   if (q.get("c")) {
     try {
       const [score, , stops] = JSON.parse(Buffer.from(q.get("c").replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8"));
-      const where = stops.length > 1 ? "the World Tour" : NAMES[stops[0][0]] || "Triviw";
-      if (Number.isInteger(score)) return { title: "Can you beat " + score + "?", desc: "A friend got " + score + " right on " + where + ". Same tiles for you.", image: beat(score) };
+      if (Number.isInteger(score)) return { title: fill(t("Can you beat {n}?"), { n: score }), desc: w.tag(stops.length > 1 ? "all" : stops[0][0], "classic"), image: beat(score) };
     } catch (e) { /* an old or broken link: the plain preview */ }
   }
   if (q.get("k")) {
     const n = (q.get("n") || "").trim().slice(0, 20);
-    return { title: n ? "How well do you know " + n + "?" : "How well do you know me?", desc: "Put these in the order " + (n || "I") + " would. Then see your score.", image: pic("knowme.jpg") };
+    return { title: n ? fill(t("How well do you know {name}?"), { name: n }) : t("Know me"), desc: t("See if friends can guess your favourites"), image: L ? pic("neutral.jpg") : pic("knowme.jpg") };
   }
-  if (q.get("debate")) return { title: "Settle it: help the group decide", desc: "Everyone ranks the same list. See the group's order and the odd one out.", image: pic("settle.jpg") };
+  if (q.get("debate")) return { title: t("Settle it"), desc: t("Everyone ranks it, see who's the odd one out"), image: L ? pic("neutral.jpg") : pic("settle.jpg") };
   const s = num(q.get("s"));
-  if (q.get("rush") && s !== null) return { title: "Can you beat " + s + " in 60 seconds?", desc: "A friend placed " + s + " right in a Triviw Rush. Same tiles for you.", image: beat(s) };
-  if (q.get("tot") && s !== null) return { title: "Can you beat " + s + " in a row?", desc: "A friend got " + s + " in a row in Triviw's Higher. Same pairs for you.", image: beat(s) };
+  if (q.get("rush") && s !== null) return { title: fill(t("Can you beat {n}?"), { n: s }), desc: w.tag(q.get("cat"), "rush"), image: beat(s) };
+  if (q.get("tot") && s !== null) return { title: fill(t("Can you beat {n}?"), { n: s }), desc: w.tag(q.get("cat"), "tot"), image: beat(s) };
   return null;
 }
 

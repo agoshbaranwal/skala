@@ -58,7 +58,7 @@
   add("moods", "Frozen", () => { bg("ice"); make("frozen"); say.textContent = "Caught mid-move by a freeze. The ember still beats inside."; });
   add("moods", "Gone out", () => { bg("ash"); make("broken"); say.textContent = "A grey coal, a thread of smoke."; });
   [["1-6 days", 0], ["A week", 1], ["A month", 2], ["100 days", 3], ["A year", 4]].forEach(([w, t]) => add("tiers", w, () => { tier = t; bg(t >= 3 ? "gold" : "fire"); make("lit", t); say.textContent = w + "."; }));
-  add("moments", "A new day", () => { bg("fire"); make("dozing").extend(); say.textContent = "Gathers, leaps, splats, dances (4 s)."; });
+  add("moments", "A new day", () => { bg("fire"); make("dozing").extend(); say.textContent = "Gathers, leaps, dances (4 s)."; });
   [["Milestone: a week", 1], ["Milestone: a month", 2], ["Milestone: 100 days", 3], ["Milestone: a year", 4]].forEach(([w, t]) => add("moments", w, () => { bg("gold"); make("lit", Math.max(0, t - 1)).milestone(t); say.textContent = "Two launches, gold, confetti (" + (6.4 + t * 0.4).toFixed(1) + " s)."; }));
   add("moments", "Freeze used", () => { bg("ice"); make("lit").freeze(); say.textContent = "A chill, ice climbs, it's caught mid-move (5 s)."; });
   add("moments", "Thaw", () => { bg("ice"); make("frozen").thaw().then(() => bg("fire")); setTimeout(() => bg("fire"), 1500); say.textContent = "Three heartbeats, cracks, shards, it bursts out (4 s)."; });

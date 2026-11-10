@@ -284,7 +284,7 @@ def ways():
         c.goto(BASE, settle=0.6); wait_state(c, "home")
         check(c.eval("return document.querySelector('.ru-way[aria-checked=true]').dataset.way") == "tot", "the way chosen is still chosen next time")
         check(not c.eval("return !!document.querySelector('.ru-tab[data-tab=cats]')"), "no Categories tab: the categories are on the home")
-        c.eval("document.querySelector(\".ru-region[data-group='Food and time']\").scrollIntoView(); return 1"); time.sleep(0.3)
+        c.eval("document.querySelector(\".ru-region[data-group='Food and drink']\").scrollIntoView(); return 1"); time.sleep(0.3)
         r = c.eval("const r = document.querySelector('.ru-waymini').getBoundingClientRect(); return [r.top, r.bottom]")
         check(r[0] >= -1 and r[1] < 140, "the way chosen stays in sight while the categories scroll %s" % r)
 
@@ -1149,8 +1149,8 @@ def reminders():
     check("permission denied" in out.stderr, "the public role can't read the reminders table")
 
 def fire():
-    """The fire itself (his brief, 9 Nov 2026): flat, heavy, dark, a bold outline, one body, no face, no pair of side
-    tongues; very active, like goo with a mind of its own, and always a fire. Each mood draws in its own colours; every
+    """The fire itself (his briefs, 9-10 Nov 2026): flat, heavy, dark, a bold outline, one body drawn as one curve, no face, no
+    pair of side tongues; very active, completely smooth, and always a fire. Each mood draws in its own colours; every
     scene plays to its end and leaves the flame in the right mood; nothing logs an error."""
     with Chrome(390, 844, mobile=True, gpu=True) as c:
         c.resize(390, 844, mobile=True, dpr=1)
@@ -1179,22 +1179,45 @@ def fire():
         check(moved[0] > moved[1] * 0.16, "idle, it is very active: on average %d of %d outline samples change every 0.7 s" % (moved[0], moved[1]))
         check(moved[2] > moved[1] * 0.04, "and it never goes still: at least %d changed in the calmest 0.7 s" % moved[2])
         # His note: "the 2 curves on left and right make it look like a campfire thing"; and the older one: it must still look like a fire.
-        idle = c.eval(STEP + """const f = mk('lit', 1); run(f, 1); let both = 0, n = 0, fingers = 0, minH = 9, minRatio = 9, maxY = 0, maxX = 0, moves = {};
+        idle = c.eval(STEP + """const f = mk('lit', 1); run(f, 1); let both = 0, n = 0, licks = 0, minH = 9, minRatio = 9, maxY = 0, maxX = 0, moves = {};
           const g = f.gesture.bind(f); f.gesture = (x) => { g(x); moves[f.lastMove] = (moves[f.lastMove] || 0) + 1; };
-          for (let i = 0; i < 40 * 30; i++) { f.step(1 / 30); n++; const L = f.fingers.some((t) => t.side < 0 && t.len.x > 0.1), R = f.fingers.some((t) => t.side > 0 && t.len.x > 0.1); if (L && R) both++; if (L || R) fingers++; const q = f.snap(); minH = Math.min(minH, q.H / f.H.t); minRatio = Math.min(minRatio, q.H / q.W); maxY = Math.max(maxY, q.y); maxX = Math.max(maxX, Math.abs(q.xo)); }
-          f.destroy(); return [both, n, fingers, minH, minRatio, maxY, maxX, Object.keys(moves).length]""")
+          for (let i = 0; i < 40 * 30; i++) { f.step(1 / 30); n++; const live = f.licks.filter((l) => f.t > l.t0 && f.t < l.t0 + l.d), L = live.some((l) => l.side < 0), R = live.some((l) => l.side > 0); if (L && R) both++; if (live.length) licks++; minH = Math.min(minH, f.P.H / f.H.x); const q = f.outlinePoints().pts, xs = q.map((p) => p[0]), ys = q.map((p) => p[1]); minRatio = Math.min(minRatio, (Math.max(...ys) - Math.min(...ys)) / (Math.max(...xs) - Math.min(...xs))); maxY = Math.max(maxY, f.P.y); maxX = Math.max(maxX, Math.abs(f.P.x)); }
+          f.destroy(); return [both, n, licks, minH, minRatio, maxY, maxX, Object.keys(moves).length]""")
         check(idle[0] < idle[1] * 0.04, "never a pair of tongues left and right: both sides in %d of %d frames" % (idle[0], idle[1]))
-        check(idle[2] > idle[1] * 0.25, "while it does keep throwing fingers of fire (%d of %d frames)" % (idle[2], idle[1]))
+        check(idle[2] > idle[1] * 0.25, "while waves of fire keep climbing its side (%d of %d frames)" % (idle[2], idle[1]))
         check(idle[3] >= 0.55, "it squashes but never flattens into a puddle (lowest %.2f of its height)" % idle[3])
-        check(idle[4] > 0.4, "and it is always taller than a blob (height to width %.2f at the lowest)" % idle[4])
+        check(idle[4] > 0.95, "and it is always taller than it is wide (height to width %.2f at the lowest)" % idle[4])
         check(idle[5] < 1.25 and idle[6] < 0.5, "it stays in its frame (highest hop %.2f, furthest to the side %.2f)" % (idle[5], idle[6]))
         check(idle[7] >= 6, "it has a repertoire: %d different moves in 40 seconds" % idle[7])
-        t = c.eval(STEP + "const f = mk('lit', 1); run(f, 1.5); while (f.airborne || f.crouching) f.step(1 / 30); f.tap(); let y = 0; for (let k = 0; k < 18; k++) { f.step(1 / 30); y = Math.max(y, f.y); } const b = f.blobs.length, p = f.parts.length; f.destroy(); return [y, b, p]")
-        check(t[0] > 0.3 and t[1] > 0 and t[2] > 0, "a tap: it jumps, throws off blobs and sparks %s" % t)
-        swallow = c.eval(STEP + "const f = mk('lit', 1); run(f, 1); f.blobs = []; f.addFinger = () => {}; f.gesture = () => {}; f.throwBlobs(5, 2); const n0 = f.blobs.length; let i = 0; for (; i < 75 && f.blobs.length; i++) f.step(1 / 30); const left = f.blobs.length; f.destroy(); return [n0, left, i]")
-        check(swallow[0] == 5 and swallow[1] == 0, "blobs it throws come back and are swallowed or burn out %s" % swallow)
-        peak = c.eval(STEP + "const f = mk('lit', 1); run(f, 0.5); f.milestone(4); let top = 0; for (let i = 0; i < 8 * 30; i++) { f.step(1 / 30); top = Math.max(top, f.y); } f.destroy(); return top")
-        check(peak < 2.2, "even the biggest milestone's leap stays on the screen (%.2f)" % peak)
+        # His notes, 10 Nov 2026: "completely smooth ... clunky", and the measurement behind them: the tip's speed must never jump between frames.
+        smooth = c.eval(STEP + """const f = mk('lit', 1); run(f, 1); const p = []; for (let i = 0; i < 60 * 24; i++) { f.step(1 / 60); p.push(f.tipPoint()); }
+          let a = 0, j = 0; for (let i = 3; i < p.length; i++) { const d = (k) => p[i][k] - 2 * p[i - 1][k] + p[i - 2][k], e = (k) => p[i][k] - 3 * p[i - 1][k] + 3 * p[i - 2][k] - p[i - 3][k]; a = Math.max(a, Math.hypot(d(0), d(1))); j = Math.max(j, Math.hypot(e(0), e(1))); }
+          f.destroy(); return [a, j]""")
+        check(smooth[0] < 0.1 and smooth[1] < 0.05, "the tip never jerks: worst change of speed %.3f, of acceleration %.3f (it was 0.77 when the fire moved by kicks)" % tuple(smooth))
+        # "the outline is made of too much straight lines ... smooth curves"; "the shape should always be elegant in each frame ... look like a doodle".
+        curve = c.eval(STEP + """const f = mk('lit', 1); run(f, 1); let fewest = 1e9, turn = 0, tips = 0, n = 0, over = 0;
+          for (let i = 0; i < 20 * 30; i++) { f.step(1 / 30); const o = f.outlinePoints(), q = o.pts, m = q.length; fewest = Math.min(fewest, m); let local = 0; n++;
+            for (let k = 1; k < m - 1; k++) { if (Math.abs(k - o.tip) < 2) continue; const ax = q[k][0] - q[k - 1][0], ay = q[k][1] - q[k - 1][1], bx = q[k + 1][0] - q[k][0], by = q[k + 1][1] - q[k][1]; const t = Math.abs(Math.atan2(ax * by - ay * bx, ax * bx + ay * by)) * 57.3; if (Math.hypot(ax, ay) > 1e-3 && Math.hypot(bx, by) > 1e-3) turn = Math.max(turn, t); if (k > 12 && q[k][1] > q[k - 6 < 0 ? 0 : k - 6][1] + 0.02 && q[k][1] > q[Math.min(m - 1, k + 6)][1] + 0.02 && q[k][1] >= q[k - 1][1] && q[k][1] > q[k + 1][1]) local++; }
+            tips = Math.max(tips, local); if (local > 2) over++; }
+          f.destroy(); return [fewest, turn, tips, over, n]""")
+        check(curve[0] >= 120, "the outline is one long curve (%d points at the fewest)" % curve[0])
+        check(curve[1] < 32, "with no corner anywhere but its tip (sharpest bend %.0f degrees)" % curve[1])
+        check(curve[3] < curve[4] * 0.02, "and one body, not a doodle of fingers: more than two peaks in %d of %d frames" % (curve[3], curve[4]))
+        # "the fire does not need have confetti or stars. Just what adds to the character of an actual fire entity. Same for the frozen."
+        bits = c.eval(STEP + """const f = mk('lit', 1); run(f, 0.5); const kinds = {}; let most = 0; const watch = (s) => { for (let i = 0; i < s * 30; i++) { f.step(1 / 30); f.parts.forEach((q) => { kinds[q.k] = 1; }); most = Math.max(most, f.parts.filter((q) => q.k === 'spark').length); } };
+          f.extend(); watch(4.3); f.milestone(4); watch(8); f.freeze(); watch(5.2); f.thaw(); watch(4.3); f.breakDown(); watch(5.5); f.relight(); watch(4); f.destroy(); return [Object.keys(kinds).sort(), most]""")
+        check(all(k in ("drip", "ember", "gather", "shard", "smoke", "spark") for k in bits[0]), "only what belongs to a fire or ice comes off it %s" % bits[0])
+        check(bits[1] <= 40, "a few sparks, never confetti (most at once: %d)" % bits[1])
+        # "On freezing there should absolutely be no border and overlay on it ... the fire ... has actually frozen."
+        fz = c.eval(STEP + """const area = (f) => { f.render(); return silhouette(f).reduce((x, y) => x + y, 0); }; const a = mk('lit', 1); run(a, 1); let lit = area(a), lo = lit, hi = lit; const f = a; f.freeze(); let vapor = 0; for (let i = 0; i < 5.2 * 30; i++) { f.step(1 / 30); vapor += f.parts.filter((q) => q.k === 'vapor').length; if (i % 5 === 0) { const s = area(f); lo = Math.min(lo, s); hi = Math.max(hi, s); } }
+          const s0 = JSON.stringify(f.outlinePoints().pts), rest = area(f); for (let i = 0; i < 90; i++) { f.step(1 / 30); vapor += f.parts.filter((q) => q.k === 'vapor').length; } const s1 = JSON.stringify(f.outlinePoints().pts); f.destroy(); return [lit, lo, hi, rest, vapor, s0 === s1, f.state]""")
+        check(fz[3] < fz[0] * 1.4 and fz[2] < fz[0] * 1.5, "no box round the frozen fire: it covers what the fire covers (%d lit, %d frozen)" % (fz[0], fz[3]))
+        check(fz[4] == 0, "and nothing crosses in front of it (%d clouds)" % fz[4])
+        check(fz[5] is True and fz[6] == "frozen", "frozen means frozen: it holds its exact shape, caught mid-move")
+        t = c.eval(STEP + "const f = mk('lit', 1); run(f, 1.5); f.moves = []; f.gesture = () => {}; f.tap(); let y = 0, sp = 0; for (let k = 0; k < 24; k++) { f.step(1 / 30); y = Math.max(y, f.P.y); sp = Math.max(sp, f.parts.filter((q) => q.k === 'spark').length); } f.destroy(); return [y, sp]")
+        check(t[0] > 0.3 and t[1] > 0, "a tap: it leaps at your finger and throws sparks %s" % t)
+        peak = c.eval(STEP + "const f = mk('lit', 1); run(f, 0.5); f.milestone(4); let top = 0; for (let i = 0; i < 8 * 30; i++) { f.step(1 / 30); top = Math.max(top, f.tipPoint()[1]); } f.destroy(); return top")
+        check(peak < 4.7, "even the biggest milestone's leap stays inside its picture (%.2f of 4.78)" % peak)
         for fn, start, end, secs in (("extend()", "dozing", "lit", 4.3), ("milestone(3)", "lit", "lit", 7.8), ("freeze()", "lit", "frozen", 5.1), ("thaw()", "frozen", "lit", 4.3), ("breakDown()", "lit", "broken", 5.5), ("relight()", "broken", "lit", 3.9)):
             r = c.eval(STEP + "const f = mk('%s', 1); run(f, 0.5); let done = false; const p = f.%s; p.then(() => { done = true; }); const dur = f.scene ? f.scene.dur : 0; run(f, %s); return new Promise((res) => setTimeout(() => { const st = f.state, sc = !!f.scene; f.destroy(); res([dur, st, sc, done]); }, 60))" % (start, fn, secs))
             check(r[0] >= 3.7 and r[1] == end and not r[2] and r[3], "%s runs %.1f s and ends %s %s" % (fn, r[0], end, r))
@@ -1207,6 +1230,34 @@ def fire():
         check(r[0] and r[1] == "lit" and r[2], "asked for less motion, a still drawing stands in and moments still resolve %s" % r)
         pa = c.eval("return (async () => { const k = document.createElement('canvas'); k.width = 300; k.height = 300; const x = k.getContext('2d'); const ok = await Triviw.Flame.paint(x, 150, 280, 240, 'lit', 2); const d = x.getImageData(0, 0, 300, 300).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 128) n++; return [ok, n]; })()")
         check(pa[0] is True and pa[1] > 8000, "the share card gets the same fire %s" % pa)
+
+def subjects():
+    """His pick C, 10 Nov 2026: "Subject tabs, but make sure that choosing other categories is easy as well". Tabs under
+    Play, For you first; a tab shows its subject's categories; the full list below keeps every category by subject."""
+    with phone() as c:
+        fresh(c)
+        tabs = c.eval("return [...document.querySelectorAll('.ru-subjtab')].map(b => [b.dataset.subject, b.getAttribute('aria-selected')])")
+        check(tabs and tabs[0] == ["foryou", "true"] and [t for t, _ in tabs[1:]] == ["Sport", "Film and TV", "Music", "Games", "Celebrities", "World", "History", "Nature and science", "Food and drink", "Everyday things"], "subject tabs under Play, For you chosen first %s" % [t for t, _ in tabs])
+        pos = c.eval("const p = document.querySelector('.ru-heroplay').getBoundingClientRect(), t = document.querySelector('.ru-subjtabs').getBoundingClientRect(), r = document.querySelector('.ru-subjrow .ru-cat').getBoundingClientRect(); return [p.bottom, t.top, r.top, r.bottom, innerHeight]")
+        check(pos[0] <= pos[1] < pos[2] and pos[3] <= pos[4], "the tabs sit under Play and their first row of categories is on the first screen %s" % pos)
+        first = c.eval("return [...document.querySelectorAll('.ru-subjrow .ru-cat')].map(b => b.dataset.deck || b.dataset.act)")
+        check(first[0] == "mix" and "boxoffice" in first and "melting" not in first and "water" not in first, "For you starts with every category at once and familiar ones, none of the hard five %s" % first)
+        tap(c, ".ru-subjtab[data-subject=Sport]", what="Sport")
+        sport = c.eval("return [...document.querySelectorAll('.ru-subjrow .ru-cat')].map(b => b.dataset.deck)")
+        want = [d for d in ("transfers", "cricketruns", "olympics", "nbapoints", "tennisprize", "f1points", "stadiums") if c.eval("return !!document.querySelector('.ru-region .ru-cat[data-deck=%s]')" % d)]
+        check(sport == want and len(sport) >= 4, "Sport shows the sport categories, football first %s" % sport)
+        check(c.eval("return document.querySelector('.ru-subjtab[data-subject=Sport]').getAttribute('aria-selected')") == "true", "and is the tab that looks chosen")
+        tap(c, ".ru-subjrow .ru-cat", what="the first sport"); check(wait_state(c, "ready", 5), "a category in the row starts a game")
+        c.goto(BASE, settle=0.6); wait_state(c, "home")
+        check(c.eval("return document.querySelector('.ru-subjrow').dataset.subject") == "Sport", "the tab chosen is still chosen next time")
+        every = c.eval("const g = {}; document.querySelectorAll('.ru-region .ru-cat[data-deck]').forEach(b => { g[b.dataset.deck] = b.dataset.group; }); return g")
+        check(len(every) == c.eval("return Triviw && 1") * len(every) and len(every) >= 38, "the full list below still has every category (%d)" % len(every))
+        tabs_all = set()
+        for t in [t for t, _ in tabs[1:]]:
+            tap(c, ".ru-subjtab[data-subject='%s']" % t, wait=0.05)
+            tabs_all |= set(c.eval("return [...document.querySelectorAll('.ru-subjrow .ru-cat')].map(b => b.dataset.deck)"))
+        check(tabs_all == set(every), "every category is in exactly one subject tab (%d of %d)" % (len(tabs_all), len(every)))
+        check(c.eval("return getComputedStyle(document.querySelector('.ru-subjtabs')).overflowX") == "auto", "the tabs swipe sideways on a phone")
 
 def rush_run():
     """His pick, 9 Nov 2026: in Rush, every 3 right in a row adds 2 seconds."""
@@ -1447,6 +1498,9 @@ def rooms():
         t0 = time.time()
         while time.time() - t0 < 6 and not chip_has(b, "Asha", "2"): time.sleep(0.2)
         check(chip_has(b, "Asha", "2"), "Asha's score reaches Rahul's game as she plays")
+        # His pick C, 10 Nov 2026: each answer is a tile, and the friend's tiles climb in your own game.
+        lane = b.eval("const l = [...document.querySelectorAll('.ru-lane')].find(x => x.querySelector('.n').textContent === 'Asha'); return l ? [l.querySelectorAll('.t').length, l.querySelectorAll('.t.no').length] : null")
+        check(lane == [2, 0], "and her two right answers show as two coloured tiles in her lane %s" % lane)
         place(b, True, 1.7); ba, bb = board(a), board(b)
         check(ba["hand"] != None, "the games go on")
         # Asha finishes first: three wrong tiles.
@@ -1455,19 +1509,20 @@ def rooms():
             place(a, False, 1.9)
         check(wait_state(a, "over", 5), "Asha's game ends")
         moment_away(a)
-        check("Still playing" in text_of(a, ".ru-results"), "Rahul shows as still playing on Asha's list")
+        check("Still playing" in text_of(a, ".ru-stacks"), "Rahul shows as still playing on Asha's list")
         for i in range(4):
             if ru_state(b) == "over": break
             place(b, False, 1.9)
         check(wait_state(b, "over", 5), "Rahul's game ends")
         moment_away(b)
         t0 = time.time()
-        while time.time() - t0 < 8 and "Still playing" in text_of(a, ".ru-results"): time.sleep(0.2)
-        check("Still playing" not in text_of(a, ".ru-results"), "Asha's list fills in by itself")
+        while time.time() - t0 < 8 and "Still playing" in text_of(a, ".ru-stacks"): time.sleep(0.2)
+        check("Still playing" not in text_of(a, ".ru-stacks"), "Asha's list fills in by itself")
         ta, tb = text_of(a, "#ru-end-title"), text_of(b, "#ru-end-title")
         check(ta == "You won" and tb == "Asha won", "both phones agree who won (%s / %s)" % (ta, tb))
-        rows = a.eval("return [...document.querySelectorAll('.ru-results .row')].map(r => r.querySelector('.n').textContent + ':' + r.querySelector('.s').textContent)")
-        check(rows and rows[0].startswith("You:2"), "the list is in order, best first %s" % rows)
+        rows = a.eval("return [...document.querySelectorAll('.ru-stacks .col')].map(c => [c.querySelector('.n').textContent, +c.querySelector('.sc').textContent, c.querySelectorAll('.t').length - c.querySelectorAll('.t.no').length, c.querySelectorAll('.t.no').length])")
+        check(rows and rows[0][:2] == ["You", 2] and rows[1][0] == "Rahul", "the towers are in order, best first %s" % rows)
+        check(rows and rows[0][2] == 2 and rows[0][3] == 3 and rows[1][3] == 3 and rows[1][2] == rows[1][1], "and every answer is a tile, right ones coloured, the three wrong ones dark %s" % rows)
         # Rematch: new tiles, same group.
         tap(a, "[data-act=rematch]", what="Rematch"); wait_state(a, "room"); time.sleep(0.5)
         t0 = time.time()
@@ -1481,7 +1536,7 @@ def rooms():
         c_exit = tap(b, "[data-act=exit]", what="Exit"); wait_state(b, "home")
         place(a, False, 1.9); place(a, False, 1.9); place(a, False, 1.9)
         wait_state(a, "over", 5); moment_away(a, 1.0); time.sleep(3)
-        check("Left" in text_of(a, ".ru-results"), "someone who leaves shows as Left")
+        check("Left" in text_of(a, ".ru-stacks"), "someone who leaves shows as Left")
         check(text_of(a, "#ru-end-title") == "You won" or "right" in text_of(a, "#ru-end-title"), "and the game still ends")
         a.eval("document.querySelector('[data-act=home]').click(); return 1"); wait_state(a, "home")
         # Rush: same tiles, round after round.
@@ -1732,7 +1787,7 @@ def names_fit():
     finally:
         _cdp.INIT_SCRIPT = was
 
-PARTS = {"rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
+PARTS = {"subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
@@ -1759,11 +1814,16 @@ FAULTS = [
     ("the second win-back game says nothing", JS, "if (s.repair && s.repair.games > 0) { clearTimeout", "if (false) { clearTimeout", "streak3"),
     ("the day never turns over with the game open", JS, "if (d === this.dayNow) return;", "return;", "streak3"),
     ("a one-day streak ending makes a scene", JS, "if (s.n >= 2) s.notice =", "s.notice =", "streak3"),
-    ("the fire stays lit when frozen", JS, 'frozen: { h: 1.02, w: 0.94, energy: 0,    tempo: 0,    ice: 1.4,', 'frozen: { h: 1.02, w: 0.94, energy: 0,    tempo: 0,    ice: 0,', "fire"),
-    ("the idle fire goes quiet", JS, 'if (this.nextG <= 0) { this.gesture(nervous);', 'if (false) { this.gesture(nervous);', "fire"),
-    ("a tap does nothing", JS, "this.leap(rnd(4.6, 5.6), coin() * rnd(0.15, 0.4));", "", "fire"),
-    ("the fire flattens into a puddle", JS, "H = Math.max(0.12, this.H.t * 0.58, this.H.x * (1 + stretch))", "H = Math.max(0.12, this.H.x * (1 + stretch))", "fire"),
-    ("tongues stand left and right like a campfire", JS, "const side = o.side || (this.fingers.length ? this.fingers[0].side : (Math.abs(this.lean.x) > 0.04 ? Math.sign(this.lean.x) : coin()))", "const side = o.side || coin()", "fire"),
+    ("the fire stays lit when frozen", JS, 'frozen: { h: 1,    w: 1,    energy: 0.9,  tempo: 0,    frost: 1,', 'frozen: { h: 1,    w: 1,    energy: 0.9,  tempo: 0,    frost: 0,', "fire"),
+    ("the idle fire goes quiet", JS, 'if (this.nextMove <= 0) { this.gesture(nervous);', 'if (false) { this.gesture(nervous);', "fire"),
+    ("a tap does nothing", JS, 'this.add("hop", { a: rnd(0.8, 1.05), d: 0.95, dir: coin(), s: rnd(0.1, 0.3) });', "", "fire"),
+    ("the fire flattens into a puddle", JS, "(o.h < 0 ? soft(o.h, 0.26) : soft(o.h, 0.42))", "o.h * 2.6", "fire"),
+    ("tongues stand left and right like a campfire", JS, "this.licks.push({ side: live ? live.side : side,", "this.licks.push({ side: coin(),", "fire"),
+    ("the fire moves by kicks again", JS, "o.y += g.a * air;", "o.y += g.a * (u > 0.2 && u < 0.8 ? 1 : 0);", "fire"),
+    ("the outline goes back to straight lines", JS, "W0 = 0.86, EDGE = 56,", "W0 = 0.86, EDGE = 7,", "fire"),
+    ("a box round the frozen fire", JS, "if (frost > 0.02 && !o.icon) drawFrost(x, f, M, body);", 'if (frost > 0.02 && !o.icon) { x.fillStyle = "#9ad"; x.fillRect(cx - U * 2.4, gy - U * 4.2, U * 4.8, U * 4.6); drawFrost(x, f, M, body); }', "fire"),
+    ("cold clouds drift over the ice", JS, 'if (this.nextSheen <= 0) { p.sheen = 0;', 'this.burst("vapor", 1); if (this.nextSheen <= 0) { p.sheen = 0;', "fire"),
+    ("the sparks turn into confetti", JS, 'this.burst("spark", 11, { speed: 4.8 });', 'this.burst("spark", 90, { speed: 4.8 });', "fire"),
     ("three in a row earns nothing", JS, "r.left += RUSH_BONUS * 1000;", "r.left += 0;", "rush_run"),
     ("a wrong tile doesn't break the run", JS, "r.run = 0;\n      this.rushDots();", "this.rushDots();", "rush_run"),
     ("a game ignores the mode's colour", JS, 'this.skin(this.mode === "rush" ? "rush" : "classic");', "", "worlds_quick"),

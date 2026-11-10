@@ -1,58 +1,160 @@
 {
  "decks": [
   {
+   "id": "transfers",
+   "name": "Football transfer fees",
+   "group": "Sport",
+   "file": "transfers.json"
+  },
+  {
+   "id": "cricketruns",
+   "name": "Cricket runs",
+   "group": "Sport",
+   "file": "cricketruns.json"
+  },
+  {
+   "id": "olympics",
+   "name": "Olympic medals",
+   "group": "Sport",
+   "file": "olympics.json"
+  },
+  {
+   "id": "nbapoints",
+   "name": "NBA points",
+   "group": "Sport",
+   "file": "nbapoints.json"
+  },
+  {
+   "id": "tennisprize",
+   "name": "Tennis prize money",
+   "group": "Sport",
+   "file": "tennisprize.json"
+  },
+  {
+   "id": "f1points",
+   "name": "Formula 1 points",
+   "group": "Sport",
+   "file": "f1points.json"
+  },
+  {
+   "id": "stadiums",
+   "name": "Stadium capacity",
+   "group": "Sport",
+   "file": "stadiums.json"
+  },
+  {
    "id": "boxoffice",
    "name": "Box office",
-   "group": "Money",
+   "group": "Film and TV",
    "file": "boxoffice.json"
+  },
+  {
+   "id": "films",
+   "name": "Films by year",
+   "group": "Film and TV",
+   "file": "films.json"
+  },
+  {
+   "id": "albumsales",
+   "name": "Album sales",
+   "group": "Music",
+   "file": "albumsales.json"
+  },
+  {
+   "id": "songs",
+   "name": "Hit songs by year",
+   "group": "Music",
+   "file": "songs.json"
+  },
+  {
+   "id": "streams",
+   "name": "Spotify streams",
+   "group": "Music",
+   "file": "streams.json"
+  },
+  {
+   "id": "gamesales",
+   "name": "Game sales",
+   "group": "Games",
+   "file": "gamesales.json"
+  },
+  {
+   "id": "videogames",
+   "name": "Video games by year",
+   "group": "Games",
+   "file": "videogames.json"
+  },
+  {
+   "id": "birthdays",
+   "name": "Birth years",
+   "group": "Celebrities",
+   "file": "birthdays.json"
+  },
+  {
+   "id": "followers",
+   "name": "Instagram followers",
+   "group": "Celebrities",
+   "file": "followers.json"
   },
   {
    "id": "networth",
    "name": "Net worth",
-   "group": "Money",
+   "group": "Celebrities",
    "file": "networth.json"
-  },
-  {
-   "id": "price",
-   "name": "Price",
-   "group": "Money",
-   "file": "price.json"
   },
   {
    "id": "area",
    "name": "Area",
-   "group": "Big and small",
+   "group": "World",
    "file": "area.json"
-  },
-  {
-   "id": "depth",
-   "name": "Depth",
-   "group": "Big and small",
-   "file": "depth.json"
-  },
-  {
-   "id": "distance",
-   "name": "Distance",
-   "group": "Big and small",
-   "file": "distance.json"
-  },
-  {
-   "id": "elevation",
-   "name": "Elevation",
-   "group": "Big and small",
-   "file": "elevation.json"
   },
   {
    "id": "height",
    "name": "Height",
-   "group": "Big and small",
+   "group": "World",
    "file": "height.json"
   },
   {
-   "id": "weight",
-   "name": "Weight",
-   "group": "Big and small",
-   "file": "weight.json"
+   "id": "elevation",
+   "name": "Height above sea",
+   "group": "World",
+   "file": "elevation.json"
+  },
+  {
+   "id": "population",
+   "name": "Population",
+   "group": "World",
+   "file": "population.json"
+  },
+  {
+   "id": "rivers",
+   "name": "River length",
+   "group": "World",
+   "file": "rivers.json"
+  },
+  {
+   "id": "books",
+   "name": "Books by year",
+   "group": "History",
+   "file": "books.json"
+  },
+  {
+   "id": "inventions",
+   "name": "Inventions by year",
+   "group": "History",
+   "file": "inventions.json"
+  },
+  {
+   "id": "landmarks",
+   "name": "Landmarks by year",
+   "group": "History",
+   "file": "landmarks.json"
+  },
+  {
+   "id": "founded",
+   "name": "Year founded",
+   "group": "History",
+   "file": "founded.json"
   },
   {
    "id": "animalweight",
@@ -61,10 +163,10 @@
    "file": "animalweight.json"
   },
   {
-   "id": "horsepower",
-   "name": "Horsepower",
+   "id": "depth",
+   "name": "Depth",
    "group": "Nature and science",
-   "file": "horsepower.json"
+   "file": "depth.json"
   },
   {
    "id": "lifespan",
@@ -85,14 +187,8 @@
    "file": "pregnancy.json"
   },
   {
-   "id": "rivers",
-   "name": "Rivers",
-   "group": "Nature and science",
-   "file": "rivers.json"
-  },
-  {
    "id": "space",
-   "name": "Size in space",
+   "name": "Size of planets and stars",
    "group": "Nature and science",
    "file": "space.json"
   },
@@ -109,124 +205,64 @@
    "file": "temperature.json"
   },
   {
-   "id": "books",
-   "name": "Books",
-   "group": "History and dates",
-   "file": "books.json"
-  },
-  {
-   "id": "birthdays",
-   "name": "Famous birthdays",
-   "group": "History and dates",
-   "file": "birthdays.json"
-  },
-  {
-   "id": "films",
-   "name": "Films",
-   "group": "History and dates",
-   "file": "films.json"
-  },
-  {
-   "id": "songs",
-   "name": "Hit songs",
-   "group": "History and dates",
-   "file": "songs.json"
-  },
-  {
-   "id": "inventions",
-   "name": "Inventions",
-   "group": "History and dates",
-   "file": "inventions.json"
-  },
-  {
-   "id": "landmarks",
-   "name": "Landmarks built",
-   "group": "History and dates",
-   "file": "landmarks.json"
-  },
-  {
-   "id": "videogames",
-   "name": "Video games",
-   "group": "History and dates",
-   "file": "videogames.json"
-  },
-  {
-   "id": "albumsales",
-   "name": "Album sales",
-   "group": "Pop culture",
-   "file": "albumsales.json"
-  },
-  {
-   "id": "gamesales",
-   "name": "Game sales",
-   "group": "Pop culture",
-   "file": "gamesales.json"
-  },
-  {
-   "id": "followers",
-   "name": "Instagram followers",
-   "group": "Pop culture",
-   "file": "followers.json"
-  },
-  {
-   "id": "streams",
-   "name": "Spotify streams",
-   "group": "Pop culture",
-   "file": "streams.json"
-  },
-  {
-   "id": "population",
-   "name": "Population",
-   "group": "World",
-   "file": "population.json"
-  },
-  {
-   "id": "stadiums",
-   "name": "Stadium capacity",
-   "group": "World",
-   "file": "stadiums.json"
-  },
-  {
-   "id": "founded",
-   "name": "Year founded",
-   "group": "World",
-   "file": "founded.json"
-  },
-  {
    "id": "caffeine",
    "name": "Caffeine",
-   "group": "Food and time",
+   "group": "Food and drink",
    "file": "caffeine.json"
   },
   {
    "id": "calories",
    "name": "Calories",
-   "group": "Food and time",
+   "group": "Food and drink",
    "file": "calories.json"
-  },
-  {
-   "id": "duration",
-   "name": "Duration",
-   "group": "Food and time",
-   "file": "duration.json"
-  },
-  {
-   "id": "preptime",
-   "name": "Prep time",
-   "group": "Food and time",
-   "file": "preptime.json"
   },
   {
    "id": "sugar",
    "name": "Sugar",
-   "group": "Food and time",
+   "group": "Food and drink",
    "file": "sugar.json"
   },
   {
+   "id": "preptime",
+   "name": "Time to make",
+   "group": "Food and drink",
+   "file": "preptime.json"
+  },
+  {
    "id": "water",
-   "name": "Water to make it",
-   "group": "Food and time",
+   "name": "Water footprint",
+   "group": "Food and drink",
    "file": "water.json"
+  },
+  {
+   "id": "horsepower",
+   "name": "Horsepower",
+   "group": "Everyday things",
+   "file": "horsepower.json"
+  },
+  {
+   "id": "duration",
+   "name": "How long it lasts",
+   "group": "Everyday things",
+   "file": "duration.json"
+  },
+  {
+   "id": "distance",
+   "name": "Length and distance",
+   "group": "Everyday things",
+   "file": "distance.json"
+  },
+  {
+   "id": "price",
+   "name": "Price",
+   "group": "Everyday things",
+   "file": "price.json"
+  },
+  {
+   "id": "weight",
+   "name": "Weight",
+   "group": "Everyday things",
+   "file": "weight.json"
   }
  ]
 }

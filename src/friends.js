@@ -33,12 +33,12 @@
     return d ? d.name : deck;
   };
   const deckArt = (mode, deck) => win(deck === "all" ? (mode === "classic" ? "tour" : "mix") : deck, 52);
-  App.prototype.roomLine = function (mode, level) { return [WAYS[mode].name, LEVEL_NAMES[level], tx("Same tiles for everyone")].join(" · "); };
+  App.prototype.roomLine = function (mode, level) { return [WAYS[mode].name, LEVEL_NAMES[level]].join(" · "); };
   App.prototype.gameCardEl = function (v) {
     return h("div", { class: "ru-gamecard" }, deckArt(v.mode, v.deck), h("div", { class: "tx" }, h("b", { text: this.roomDeckName(v.mode, v.deck) }), h("small", { text: this.roomLine(v.mode, v.level) })));
   };
   App.prototype.roomLink = function (code, mode, deck, name) { return this.linkWith({ room: code, m: mode, cat: deck, n: name }); };
-  App.prototype.inviteText = function (mode, deck) { return tx("Play {game} with me on {title}", { game: this.roomDeckName(mode, deck), title: this.o.title }); };
+  App.prototype.inviteText = function (mode, deck) { return deck === "all" && mode !== "classic" ? tx("Let's try our hand at mixed trivia") : tx("Let's try our hand at {game} trivia", { game: this.roomDeckName(mode, deck) }); };
   const shareCopies = () => !((root.TriviwNative && root.TriviwNative.on) || (navigator.share && root.matchMedia && root.matchMedia("(pointer: coarse)").matches));
 
   // ---- starting one: the sheet behind "With a friend" ------------------------------------------------
@@ -89,7 +89,7 @@
     };
     const draw = (focus) => {
       if (c.picking) { refill(panel, pickList()); return; }
-      const nameBox = h("input", { class: "ru-in", type: "text", maxlength: "20", placeholder: tx("Your first name"), "aria-label": tx("Your first name, shown to your friends"), autocomplete: "given-name", autocapitalize: "words", oninput: (e) => { c.name = e.target.value; } });
+      const nameBox = h("input", { class: "ru-in", type: "text", maxlength: "20", placeholder: tx("Your first name"), "aria-label": tx("Your first name"), autocomplete: "given-name", autocapitalize: "words", oninput: (e) => { c.name = e.target.value; } });
       nameBox.value = c.name;
       const passBoxes = c.names.map((n, i) => {
         const b = h("input", { class: "ru-in", type: "text", maxlength: "20", placeholder: tx("Player {n}", { n: i + 1 }), "aria-label": tx("Player {n}", { n: i + 1 }), autocapitalize: "words", oninput: (e) => { c.names[i] = e.target.value; } });
@@ -161,7 +161,7 @@
     const err = h("p", { class: "ru-err", role: "status" });
     const inviteBtn = () => h("button", { class: "ru-btn", type: "button", "data-act": "invite-more", text: o.sent && shareCopies() ? tx("Link copied") : tx("Invite more friends"),
       onclick: (e) => this.shareText(this.inviteText(v.mode, v.deck), this.roomLink(v.code, v.mode, v.deck, me ? me.name : v.host), e.currentTarget, "room") });
-    const nameBox = !v.joined ? this.nameBox(tx("Your first name"), tx("Your first name, shown to your friends")) : null;
+    const nameBox = !v.joined ? this.nameBox(tx("Your first name"), tx("Your first name")) : null;
     if (nameBox) nameBox.classList.add("ru-in-card");
     const join = async (btn) => {
       const name = nameBox.value.trim().slice(0, 20);
@@ -265,20 +265,23 @@
     else if (!deck) this.startTour({ room: r, level: r.level, seed: r.seed });
     else this.start(deck, false, { mode: "room", level: r.level, rand: E.rng(r.seed), room: r });
   };
+  // Where you are: the score, how many tiles you've placed, and every answer so far, right or wrong, in order.
+  const bits = (m) => (m || []).map((ok) => (ok ? "1" : "0")).join("").slice(0, 500);
   App.prototype.roomNow = function () {
     const r = this.room;
-    if (r.mode === "rush") return this.rushRun ? [this.rushRun.right, this.rushRun.tiles] : [0, 0];
-    if (r.mode === "tot") return [r.live || 0, r.liveTiles || 0];
+    if (r.mode === "rush") return this.rushRun ? [this.rushRun.right, this.rushRun.tiles, bits(this.rushRun.marks)] : [0, 0, ""];
+    if (r.mode === "tot") return [r.live || 0, r.liveTiles || 0, bits(r.liveMarks)];
     const g = this.g;
-    if (!g) return [0, 0];
-    if (this.mode === "tour") return [this.tour.right + g.score, this.tour.marks.length + g.placements.length];
-    return [g.score, g.placements.length];
+    if (!g) return [0, 0, ""];
+    const now = g.placements.map((p) => p.correct);
+    if (this.mode === "tour") return [this.tour.right + g.score, this.tour.marks.length + g.placements.length, bits(this.tour.marks.concat(now))];
+    return [g.score, g.placements.length, bits(now)];
   };
   App.prototype.roomSend = async function (state) {
     const r = this.room;
     if (!r || r.local) return null;
-    const [score, tiles] = this.roomNow();
-    const res = await this.cloud.rpc("room_update", { code: r.code, dev: this.dev(), state: state, score: score, tiles: tiles });
+    const [score, tiles, path] = this.roomNow();
+    const res = await this.cloud.rpc("room_update", { code: r.code, dev: this.dev(), state: state, score: score, tiles: tiles, path: path });
     if (res.ok && this.room === r) { r.view = res.data; this.roomDrawChips(); }
     return res;
   };
@@ -289,13 +292,24 @@
     this.roomDrawChips();
     return this.roomChips;
   };
+  /* His pick, 10 Nov 2026: "Tiles climbing. The tiles should correspond to the right or wrong answers given."
+   * Every answer is a tile: a right one in the next of the climbing colours, a wrong one dark with a cross.
+   * During a game each player has a lane along the top (you, then up to three others, leaders first). */
+  const CLIMB = ["#FFD23F", "#FFB02E", "#FF8A3D", "#FF6A5A", "#EE5AA0", "#B66DF0", "#6F8CFF", "#3FC1F2"];
+  const tilesOf = (path) => { let up = 0; return String(path || "").split("").map((b) => (b === "1" ? { ok: true, col: CLIMB[up++ % CLIMB.length] } : { ok: false })); };
+  const tileEl = (t) => h("i", { class: "t" + (t.ok ? "" : " no"), style: t.ok ? "background:" + t.col : null });
+  const LANE_TILES = 12;
   App.prototype.roomDrawChips = function () {
     const r = this.room, box = this.roomChips;
     if (!r || !box || !r.view) return;
-    const [mine] = this.roomNow();
-    const all = r.view.players.map((p, i) => ({ p: p, i: i, score: p.me ? mine : p.score }));
+    const [mine, , path] = this.roomNow();
+    const all = r.view.players.map((p, i) => ({ p: p, i: i, score: p.me ? mine : p.score, path: p.me ? path : p.path || "" }));
     const me = all.filter((x) => x.p.me), rest = all.filter((x) => !x.p.me).sort((a, b) => b.score - a.score);
-    box.replaceChildren.apply(box, me.concat(rest).map((x) => h("span", { class: "ru-chipp" + (x.p.me ? " me" : ""), "data-state": x.p.state }, avatar(x.p.name, x.i), h("span", { class: "n", text: x.p.me ? tx("You") : x.p.name }), h("b", { text: String(x.score) }))));
+    const shown = me.concat(rest).slice(0, 4), more = all.length - shown.length;
+    box.replaceChildren.apply(box, shown.map((x) => h("div", { class: "ru-chipp ru-lane" + (x.p.me ? " me" : ""), "data-state": x.p.state },
+      avatar(x.p.name, x.i), h("span", { class: "n", text: x.p.me ? tx("You") : x.p.name }),
+      h("span", { class: "tl", "aria-hidden": "true" }, tilesOf(x.path).slice(-LANE_TILES).map(tileEl)),
+      h("b", { text: String(x.score) }))).concat(more > 0 ? [h("span", { class: "ru-lanemore", text: tx("+{n} more", { n: more }) })] : []));
   };
   App.prototype.roomTouched = function () { if (this.room && !this.room.local) this.roomDrawChips(); };
 
@@ -319,6 +333,27 @@
     });
     return h("div", { class: "ru-players ru-results" }, rows);
   };
+  /* The end: each player's answers stacked into a tower, first answer at the bottom, the tallest is the most right. */
+  App.prototype.roomStacks = function (v) {
+    const list = ranked(v), most = Math.max(1, ...list.map((p) => String(p.path || "").length)), unit = Math.max(3, Math.min(22, Math.floor(190 / most) - 3));
+    return h("div", { class: "ru-stacks", "data-n": String(list.length), role: "img", "aria-label": list.map((p) => (p.me ? tx("You") : p.name) + " " + p.score).join(", ") },
+      list.map((p) => h("div", { class: "col" + (p.me ? " me" : ""), "data-state": p.state },
+        h("b", { class: "sc", text: String(p.score) }),
+        h("span", { class: "tw", style: "--u:" + unit + "px" }, tilesOf(p.path).map(tileEl)),
+        avatar(p.name, p.i),
+        h("span", { class: "n", text: p.me ? tx("You") : p.name }),
+        p.state === "done" ? null : h("small", { text: finished(p) ? tx("Left") : tx("Still playing") }))));
+  };
+  // The picture to share at the end: the towers, who won, and what it was.
+  App.prototype.roomShare = function (v, btn, link) {
+    const list = ranked(v), top = list.filter((p) => p.state === "done");
+    const sub = this.roomTrivia(v.mode, v.deck) + " · " + WAYS[v.mode].name;
+    this.share({ kind: "room", lanes: list.map((p) => ({ name: p.me ? tx("You") : p.name, score: p.score, path: p.path || "", tiles: tilesOf(p.path) })), world: v.mode,
+      heading: this.resultTitle(v, top.length ? top[0].score : 0), name: sub, link: link, ask: tx("Can you beat us?"), askShort: tx("Can you beat us?"),
+      text: this.resultTitle(v, 0) + "\n" + sub + "\n" + list.map((p) => (p.me ? tx("You") : p.name) + " " + p.score).join(", ") }, btn);
+  };
+  // "Box office trivia", "World Tour trivia", "Mixed trivia": what was played, the way the invite says it.
+  App.prototype.roomTrivia = function (mode, deck) { return deck === "all" && mode !== "classic" ? tx("Mixed trivia") : tx("{game} trivia", { game: this.roomDeckName(mode, deck) }); };
   App.prototype.resultTitle = function (v, mine) {
     const list = ranked(v), allIn = list.every(finished), done = list.filter((p) => p.state === "done");
     if (!allIn || done.length < 2) return scoreWords(mine, v.mode);
@@ -331,10 +366,13 @@
     const button = (cls, text, act, fn) => h("button", { class: "ru-btn" + cls, type: "button", text: text, "data-act": act, onclick: fn });
     const me = v.players.find((p) => p.me);
     const again = v.next ? tx("Join the rematch") : tx("Rematch");
+    const link = this.roomLink(v.code, v.mode, v.deck, me ? me.name : v.host);
     return h("div", { class: "ru-actions" },
-      button(" ru-btn-primary", again, "rematch", (e) => this.roomRematch(v, e.currentTarget)),
       h("div", { class: "ru-actions-row" },
-        button("", tx("Invite more"), "invite-more", (e) => this.shareText(this.inviteText(v.mode, v.deck), this.roomLink(v.code, v.mode, v.deck, me ? me.name : v.host), e.currentTarget, "room")),
+        button(" ru-btn-primary", again, "rematch", (e) => this.roomRematch(v, e.currentTarget)),
+        button("", tx("Share"), "room-share", (e) => this.roomShare(v, e.currentTarget, link))),
+      h("div", { class: "ru-actions-row" },
+        button("", tx("Invite more"), "invite-more", (e) => this.shareText(this.inviteText(v.mode, v.deck), link, e.currentTarget, "room")),
         board ? button("", tx("See path"), "path", () => this.seePath(this.roomDim)) : null,
         button("", tx("Home"), "home", () => this.home())));
   };
@@ -353,10 +391,11 @@
     this.note("end", "room", r.mode, res.score);
     const v = r.view;
     const me = v.players.find((p) => p.me);
-    if (me) Object.assign(me, { state: "done", score: res.score, tiles: res.tiles, idle: 0 });
+    const path = bits(res.marks);
+    if (me) Object.assign(me, { state: "done", score: res.score, tiles: res.tiles, path: path, idle: 0 });
     this.roomResultsPanel(v, res.score, res.board);
     if (this.gameDone) this.gameDone("room");
-    this.cloud.rpc("room_update", { code: r.code, dev: this.dev(), state: "done", score: res.score, tiles: res.tiles }).then((u) => { if (u.ok && this.room === r) this.roomResultsDraw(u.data, res.score, res.board); });
+    this.cloud.rpc("room_update", { code: r.code, dev: this.dev(), state: "done", score: res.score, tiles: res.tiles, path: path }).then((u) => { if (u.ok && this.room === r) this.roomResultsDraw(u.data, res.score, res.board); });
     let tries = 0;
     this.roomEvery(2500, async () => {
       if (++tries > 240) { this.stopRoomPoll(); return; } // ten minutes is long enough to watch a list
@@ -379,7 +418,7 @@
     refill(panel,
       h("div", { class: "ru-end-head" }, h("div", null, h("h2", { id: "ru-end-title", text: this.resultTitle(v, mine) }), h("p", { class: "ru-end-sub", text: this.roomDeckName(v.mode, v.deck) + " · " + WAYS[v.mode].name + " · " + LEVEL_NAMES[v.level] }))),
       v.next ? h("div", { class: "ru-x-banner ru-invited", text: tx("{name} wants a rematch", { name: v.next_host || v.host }) }) : null,
-      this.resultList(v),
+      v.players.length <= 6 ? this.roomStacks(v) : this.resultList(v),
       this.resultButtons(v, board));
   };
   App.prototype.roomResultsDraw = function (v, mine, board) {
@@ -452,7 +491,7 @@
         h("div", { class: "ru-turn" },
           avatar(p.name, r.at, "big"),
           h("h2", { text: tx("{name}'s turn", { name: p.name }) }),
-          h("p", { text: prev ? tx("{name} got {score}, same tiles for you", { name: prev.name, score: scoreWords(prev.score, r.mode) }) : tx("Same tiles for everyone") })),
+          prev ? h("p", { text: tx("{name} got {score}", { name: prev.name, score: scoreWords(prev.score, r.mode) }) }) : null),
         h("div", { class: "ru-players" }, r.players.map((x, i) => h("div", { class: "row" }, avatar(x.name, i), h("span", { class: "n", text: x.name }), h("span", { class: "s", text: status(x, i) })))),
         h("div", { class: "ru-roomend" }, h("button", { class: "ru-btn ru-btn-primary ru-roomgo", type: "button", "data-act": "turn-start", text: tx("Start"), onclick: () => this.playRoom(r) })))
     ]);
@@ -461,17 +500,18 @@
     const r = this.room;
     r.players[r.at].score = res.score;
     r.players[r.at].tiles = res.tiles;
+    r.players[r.at].path = bits(res.marks);
     r.at++;
     if (r.at < r.players.length) { this.passTurn(); return; }
-    const v = { mode: r.mode, deck: r.deck, level: r.level, players: r.players.map((p) => ({ name: p.name, state: "done", score: p.score, tiles: p.tiles, idle: 0, me: false })) };
+    const v = { mode: r.mode, deck: r.deck, level: r.level, players: r.players.map((p) => ({ name: p.name, state: "done", score: p.score, tiles: p.tiles, path: p.path || "", idle: 0, me: false })) };
     const list = ranked(v), top = list[0].score, leaders = list.filter((p) => p.score === top);
     const title = leaders.length > 1 ? tx("A tie for first") : tx("{name} won", { name: leaders[0].name });
     this.celebrate(); this.sfx("best");
-    const again = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "rematch", text: tx("Rematch"), onclick: () => { r.seed = newSeed(); r.at = 0; r.players.forEach((p) => { p.score = null; p.tiles = 0; }); this.clearLayers(); this.passTurn(); } });
+    const again = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "rematch", text: tx("Rematch"), onclick: () => { r.seed = newSeed(); r.at = 0; r.players.forEach((p) => { p.score = null; p.tiles = 0; p.path = ""; }); this.clearLayers(); this.passTurn(); } });
     const panel = h("section", { class: "ru-panel ru-roompanel", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-end-title" },
       h("div", { class: "ru-end-head" }, h("div", null, h("h2", { id: "ru-end-title", text: title }), h("p", { class: "ru-end-sub", text: this.roomDeckName(r.mode, r.deck) + " · " + WAYS[r.mode].name + " · " + LEVEL_NAMES[r.level] }))),
-      this.resultList(v),
-      h("div", { class: "ru-actions" }, again, h("button", { class: "ru-btn", type: "button", "data-act": "home", text: tx("Home"), onclick: () => this.home() })));
+      v.players.length <= 6 ? this.roomStacks(v) : this.resultList(v),
+      h("div", { class: "ru-actions" }, h("div", { class: "ru-actions-row" }, again, h("button", { class: "ru-btn", type: "button", "data-act": "room-share", text: tx("Share"), onclick: (e) => this.roomShare(v, e.currentTarget, "") })), h("button", { class: "ru-btn", type: "button", "data-act": "home", text: tx("Home"), onclick: () => this.home() })));
     this.overlay(panel, () => this.home(), true);
     again.focus({ preventScroll: true });
     this.say(title);

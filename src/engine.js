@@ -411,9 +411,18 @@
     return best && best.card;
   }
 
+  /* Today's category. A deck counts only from the day it was added ("since"), and a deck taken out of
+   * Today's trivia keeps its past days ("dailyUntil"): adding or retiring a category never changes a day
+   * that has already been. Before either field existed this drew from every deck sorted by id, so every
+   * day up to 10 Nov 2026 comes out exactly as it did. */
+  function dailyDeck(decks, day) {
+    const pool = decks.filter((d) => (!d.since || d.since <= day) && (!d.dailyUntil || day <= d.dailyUntil)).sort((a, b) => (a.id < b.id ? -1 : 1));
+    return pool[Math.floor(rng(hash("rankup:" + day))() * pool.length)];
+  }
+
   const api = {
     LIVES, LEVELS, MIN_CARDS,
-    format, setLocale, rng, hash, utcDay, dayNumber, msToNextDay,
+    format, setLocale, rng, hash, utcDay, dayNumber, dailyDeck, msToNextDay,
     checkDeck, createGame, place, skip, hint, closestCall, slotsFor
   };
   root.RankUpEngine = api;

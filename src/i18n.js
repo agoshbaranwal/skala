@@ -147,7 +147,7 @@
       let s = fill(line, p);
       const L = I.lang;
       if (L === "es") s = s.replace(/\bde el /g, "del ").replace(/\ba el /g, "al ").replace(/\bDe el /g, "Del ").replace(/\bA el /g, "Al ");
-      else if (L === "fr") s = s.replace(/\bde le /g, "du ").replace(/\bde les /g, "des ").replace(/\bà le /g, "au ").replace(/\bà les /g, "aux ").replace(/\bde (du|des|de la|de l') ?/g, (m, a) => a + (a.endsWith("'") ? "" : " ")).replace(/\bque ([aeiouàâéèêëîïôöùûü])/gi, "qu'$1").replace(/\bde ([aeiouàâéèêëîïôöùûüAEIOU])/g, "d'$1");
+      else if (L === "fr") s = s.replace(/\bde le /g, "du ").replace(/\bde les /g, "des ").replace(/\bà le /g, "au ").replace(/\bà les /g, "aux ").replace(/\bde (du|des|de la|de l') ?/g, (m, a) => a + (a.endsWith("'") ? "" : " ")).replace(/\bque ([aeiouàáâäéèêëíîïóôöúùûüAEIOUÀÁÂÄÉÈÊËÍÎÏÓÔÖÚÙÛÜ])/g, "qu'$1").replace(/\bde ([aeiouàáâäéèêëíîïóôöúùûüAEIOUÀÁÂÄÉÈÊËÍÎÏÓÔÖÚÙÛÜ])/g, "d'$1"); // accented capitals too: qu'Ángel, d'Ölürüm Sana
       else if (L === "it") s = s.replace(/\bdi il /g, "del ").replace(/\bdi lo /g, "dello ").replace(/\bdi la /g, "della ").replace(/\bdi l'/g, "dell'").replace(/\bdi i /g, "dei ").replace(/\bdi gli /g, "degli ").replace(/\bdi le /g, "delle ").replace(/\ba il /g, "al ").replace(/\ba lo /g, "allo ").replace(/\ba la /g, "alla ").replace(/\ba l'/g, "all'").replace(/\ba i /g, "ai ").replace(/\ba gli /g, "agli ").replace(/\ba le /g, "alle ");
       else if (L === "pt") s = s.replace(/\bde o /g, "do ").replace(/\bde a /g, "da ").replace(/\bde os /g, "dos ").replace(/\bde as /g, "das ").replace(/\ba o /g, "ao ").replace(/\ba a /g, "à ").replace(/\bque o /g, "que o ");
       return s;
@@ -166,15 +166,17 @@
     if (Math.abs(v) < Math.max(from, fullBelow())) return plain(v, sig);
     return new Intl.NumberFormat(I.lang, { notation: "compact", compactDisplay: "short", maximumSignificantDigits: sig }).format(v);
   }
-  function money(v, sig, from) {
-    // Japan, Korea and China write dollars after the number: 50億ドル, 1.5만 달러, 1760万美元.
-    const words = I.data.units.money;
+  // A deck's money sign, and the currency it means: dollars, and since Round 8 euros (football transfer fees).
+  const CURRENCY = { "$": "USD", "€": "EUR", "£": "GBP" };
+  function money(v, sig, from, cur) {
+    // Japan, Korea and China write dollars after the number: 50億ドル, 1.5만 달러, 1760万美元. Other currencies keep their sign.
+    const words = (cur || "USD") === "USD" ? I.data.units.money : null;
     if (words) {
       const body = Math.abs(v) >= Math.max(from, fullBelow()) ? new Intl.NumberFormat(I.lang, { notation: "compact", compactDisplay: "short", maximumSignificantDigits: sig }).format(v)
         : Number.isInteger(v) || Math.abs(v) >= 1000 ? plain(v, sig) : v.toLocaleString(I.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       return fill(words, { n: body });
     }
-    const base = { style: "currency", currency: "USD", currencyDisplay: I.lang === "pt" ? "symbol" : "narrowSymbol" };
+    const base = { style: "currency", currency: cur || "USD", currencyDisplay: I.lang === "pt" && (cur || "USD") === "USD" ? "symbol" : "narrowSymbol" };
     if (Math.abs(v) >= Math.max(from, fullBelow())) return new Intl.NumberFormat(I.lang, Object.assign(base, { notation: "compact", compactDisplay: "short", maximumSignificantDigits: sig })).format(v);
     if (Math.abs(v) >= 1000) return new Intl.NumberFormat(I.lang, Object.assign(base, { maximumSignificantDigits: sig })).format(v);
     if (Number.isInteger(v)) return new Intl.NumberFormat(I.lang, Object.assign(base, { maximumFractionDigits: 0 })).format(v);
@@ -212,7 +214,7 @@
         return compact(v, sig, f.compactFrom || 1e6) + (u.suffix[" km"] || " km");
       default: {
         const from = f.compactFrom === undefined ? 1000 : f.compactFrom === null ? Infinity : f.compactFrom;
-        if (f.prefix === "$") return money(v, sig, from);
+        if (CURRENCY[f.prefix]) return money(v, sig, from, CURRENCY[f.prefix]);
         if (f.suffix === " years") return I.tn(v, "year", "years");
         if (f.suffix === " days") return I.tn(v, "day", "days");
         const body = compact(v, sig, from);

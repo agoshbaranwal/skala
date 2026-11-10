@@ -1,7 +1,7 @@
 {
  "id": "inventions",
  "name": "Inventions by year",
- "group": "History and dates",
+ "group": "History",
  "property": "Invented",
  "top": "Newest",
  "bottom": "Oldest",

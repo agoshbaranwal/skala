@@ -426,10 +426,7 @@
 
   // ---- home ----------------------------------------------------------------
 
-  App.prototype.dailyDeck = function (day) {
-    const eligible = this.decks.slice().sort((a, b) => (a.id < b.id ? -1 : 1));
-    return eligible[Math.floor(E.rng(E.hash("rankup:" + day))() * eligible.length)];
-  };
+  App.prototype.dailyDeck = function (day) { return E.dailyDeck(this.decks, day); };
 
   App.prototype.daysInRow = function () {
     if (this.streak) return this.streak().n;
@@ -522,6 +519,7 @@
         this.levelControl(),
         h("div", { class: "ru-top-end" }, h("button", { class: "ru-lang", type: "button", "data-act": "language", "aria-label": tx("Language"), title: tx("Language"), onclick: () => this.langSheet() }, flag(I.flagOf(I.lang), 28)), this.streakPill ? this.streakPill() : null)),
       this.heroCard(),
+      this.subjects(),
       this.carryCard(),
       this.streakStrip ? this.streakStrip() : null,
       !wide && this.o.daily ? this.todayCard() : null,
@@ -761,28 +759,59 @@
       art(WAYS[k].art, 22), h("span", { text: WAYS[k].name }))));
     const sec = h("section", { class: "ru-play", "aria-label": tx("Categories"), "data-way": w },
       h("div", { class: "ru-waybar", "data-show": "false" }, mini),
-      h("div", { class: "ru-playhead" }, h("h2", { text: tx("Or pick a category") }), findBtn),
+      h("div", { class: "ru-playhead" }, h("h2", { text: tx("All categories") }), findBtn),
       find, grid.el);
     if (f.q) grid.filter(f.q);
     return sec;
   };
 
-  App.prototype.categoryGrid = function (w, level) {
-    const groups = this.groups();
+  /* Subject tabs under Play (his pick C, 10 Nov 2026: "Subject tabs, but make sure that choosing other categories
+   * is easy as well"): For you, then a tab per subject; the row under them is that subject's categories, and the
+   * full list below keeps every category, grouped the same way, with search. The tab chosen is remembered. */
+  const FOR_YOU = ["boxoffice", "followers", "transfers", "streams", "cricketruns", "population", "calories", "speed", "gamesales", "height"];
+  App.prototype.forYou = function () {
     const recent = this.st.get("recent", []).map((id) => this.decks.find((d) => d.id === id)).filter(Boolean);
-    const cards = [], sections = [];
+    const picks = [];
+    recent.concat(FOR_YOU.map((id) => this.decks.find((d) => d.id === id))).forEach((d) => { if (d && picks.length < 9 && picks.indexOf(d) < 0) picks.push(d); });
+    return picks;
+  };
+  App.prototype.mixCard = function (w, level) {
     const mixBest = this.bestIn(w, level, "all");
-    const mix = h("button", { class: "ru-cat ru-mix", type: "button", "data-act": "mix", "data-way": w, "data-find": "mix world tour all",
+    return h("button", { class: "ru-cat ru-mix", type: "button", "data-act": "mix", "data-way": w, "data-find": "mix world tour all",
       "aria-label": (w === "classic" ? tx("World Tour: eight categories in one run") : tx("Mix: a new category each turn")) + (mixBest ? ", " + tx("best {n}", { n: mixBest }) : ""), onclick: () => this.playMix() },
       h("span", { class: "ru-win" }, art(w === "classic" ? "tour" : "mix", 64)),
       h("span", { class: "ru-cat-name", text: w === "classic" ? tx("World Tour") : tx("Mix") }));
-    const TRY = ["height", "speed", "population", "calories", "price", "lifespan", "films", "followers"];
-    const fresh = TRY.map((id) => this.decks.find((d) => d.id === id)).filter(Boolean);
-    const picks = [];
-    recent.concat(fresh).forEach((d) => { if (d && picks.length < 7 && picks.indexOf(d) < 0) picks.push(d); });
-    const quick = h("section", { class: "ru-region ru-quickrow", "aria-label": recent.length ? tx("Yours") : tx("Start here") },
-      h("div", { class: "ru-region-head" }, h("h3", { class: "ru-region-name", text: recent.length ? tx("Jump back in") : tx("Start here") })),
-      h("div", { class: "ru-shelf" }, mix, picks.map((dk) => this.catButton(dk, level, groups.find((g) => g.decks.indexOf(dk) >= 0) || groups[0], w, true))));
+  };
+  App.prototype.subjects = function () {
+    const w = this.way(), level = this.level(), groups = this.groups();
+    let cur = this.st.get("subject", "foryou");
+    if (cur !== "foryou" && !groups.some((g) => g.name === cur)) cur = "foryou";
+    const row = h("div", { class: "ru-shelf ru-subjrow", role: "tabpanel" });
+    const fill = (key) => {
+      const g = groups.find((x) => x.name === key);
+      row.replaceChildren.apply(row, g ? g.decks.map((dk) => this.catButton(dk, level, g, w)) : [this.mixCard(w, level)].concat(this.forYou().map((dk) => this.catButton(dk, level, groups.find((x) => x.decks.indexOf(dk) >= 0) || groups[0], w, true))));
+      row.dataset.subject = key;
+      row.scrollLeft = 0;
+    };
+    const tabs = [["foryou", tx("For you")]].concat(groups.map((g) => [g.name, tx(g.name)]));
+    const bar = h("div", { class: "ru-subjtabs", role: "tablist", "aria-label": tx("Subjects") }, tabs.map(([k, label]) => h("button", {
+      class: "ru-subjtab", type: "button", role: "tab", "aria-selected": String(k === cur), "data-subject": k, text: label,
+      onclick: (e) => {
+        if (k === cur) return;
+        cur = k; this.st.set("subject", k);
+        bar.querySelectorAll(".ru-subjtab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.subject === k)));
+        fill(k); this.tick();
+        e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+      } })));
+    fill(cur);
+    const sec = h("section", { class: "ru-subjects", "aria-label": tx("Categories") }, bar, row);
+    requestAnimationFrame(() => { const on = bar.querySelector('[aria-selected="true"]'); if (on && on.offsetLeft > bar.clientWidth - 60) bar.scrollLeft = on.offsetLeft - 16; });
+    return sec;
+  };
+
+  App.prototype.categoryGrid = function (w, level) {
+    const groups = this.groups();
+    const cards = [], sections = [];
     const regions = groups.map((g) => {
       const row = h("div", { class: "ru-shelf" }, g.decks.map((dk) => { const b = this.catButton(dk, level, g, w); cards.push(b); return b; }));
       const sec = h("section", { class: "ru-region", "data-group": g.name, "aria-label": tx(g.name) }, h("div", { class: "ru-region-head" }, h("h3", { class: "ru-region-name", text: tx(g.name) })), row);
@@ -790,12 +819,11 @@
       return sec;
     });
     const empty = h("p", { class: "ru-empty", role: "status" });
-    const el = h("div", { class: "ru-regions" }, quick, regions, empty);
+    const el = h("div", { class: "ru-regions" }, regions, empty);
     const filter = (q) => {
       q = (q || "").trim().toLowerCase();
       let shown = 0;
       el.classList.toggle("searching", !!q);
-      quick.hidden = !!q;
       cards.forEach((b) => { const ok = !q || b.dataset.find.indexOf(q) >= 0; b.hidden = !ok; if (ok) shown++; });
       sections.forEach((sec) => { sec.hidden = !sec.querySelector(".ru-cat:not([hidden])"); });
       empty.textContent = shown ? "" : tx("No category matches “{q}”", { q: q });
@@ -843,6 +871,9 @@
   /* How each category talks: the question Higher asks, and how one tile compares with another
    * ("19 times taller than the Temple of Heaven", or "5 times the calories of a banana"). */
   const SAY = {
+    olympics: { q: "Which won more medals?", than: "More medals than", the: "medals" }, transfers: { q: "Which cost more?", than: "Cost more than", the: "fee" },
+    cricketruns: { q: "Who scored more runs?", than: "More runs than", the: "runs" }, nbapoints: { q: "Who scored more points?", than: "More points than", the: "points" },
+    tennisprize: { q: "Who earned more?", than: "Earned more than", the: "prize money" }, f1points: { q: "Who scored more points?", than: "More points than", the: "points" },
     boxoffice: { q: "Which made more?", than: "Earned more than", the: "box office" }, networth: { q: "Who is richer?", than: "Richer than", more: "richer" }, price: { q: "Which costs more?", than: "Pricier than", more: "pricier" },
     area: { q: "Which is larger?", than: "Larger than", more: "larger" }, depth: { q: "Which is deeper?", than: "Deeper than", more: "deeper" }, distance: { q: "Which is farther?", than: "Farther than", more: "farther" },
     elevation: { q: "Which is higher up?", than: "Higher than", more: "higher" }, height: { q: "Which is taller?", than: "Taller than", more: "taller" }, weight: { q: "Which is heavier?", than: "Heavier than", more: "heavier" },
@@ -856,7 +887,8 @@
     caffeine: { q: "Which has more caffeine?", than: "More caffeine than", the: "caffeine" }, calories: { q: "Which has more calories?", than: "More calories than", the: "calories" }, duration: { q: "Which lasts longer?", than: "Lasts longer than", more: "longer" },
     preptime: { q: "Which takes longer?", than: "Takes longer than", more: "longer" }, sugar: { q: "Which has more sugar?", than: "More sugar than", the: "sugar" }, water: { q: "Which uses more water?", than: "Uses more water than", the: "water" }
   };
-  const GROUP_ORDER = ["Money", "Big and small", "Nature and science", "History and dates", "Pop culture", "World", "Food and time"]; // i18n-keys
+  // By subject, people-first (his pick, 10 Nov 2026: subject tabs under Play, the full list below grouped the same way).
+  const GROUP_ORDER = ["Sport", "Film and TV", "Music", "Games", "Celebrities", "World", "History", "Nature and science", "Food and drink", "Everyday things"]; // i18n-keys
   const MEDALS = [[15, "gold"], [10, "silver"], [5, "bronze"]];
   const medalName = (m) => (m === "gold" ? tx("gold medal") : m === "silver" ? tx("silver medal") : tx("bronze medal"));
   // "Tallest to shortest": a language's own words for the whole range when its file has them.
@@ -1096,7 +1128,6 @@
     }
     this.page("archive", null, [
       pageHead(tx("Past trivia"), from === "you" ? () => this.you() : () => this.home()),
-      h("p", { class: "ru-sub", text: tx("A new one every day, the same for everyone") }),
       h("div", { class: "ru-card ru-rows" }, rows)
     ]);
   };
@@ -1375,7 +1406,7 @@
       h("div", { class: "ru-trip", "aria-hidden": "true" }, t.stops.map((_, i) => h("i", { "data-s": i < t.at ? "done" : i === t.at ? "now" : "next" }))),
       h("h3", { id: "ru-stop-title", text: t.at ? tx("Next stop: {deck}", { deck: deck.name }) : tx("First stop: {deck}", { deck: deck.name }) }),
       // The board's own sign says which end is top; the card says only what the board can't.
-      t.at === 0 ? h("p", { text: tx("Your hearts carry over") }) : clean && this.tourHealed ? h("p", { text: tx("Clean stop, one heart back") }) : null,
+      t.at > 0 && clean && this.tourHealed ? h("p", { text: tx("Clean stop, one heart back") }) : null,
       go);
     const close = this.overlay(card, null, true);
     go.addEventListener("click", () => { close(); if (this.hand && !this.pointer) this.hand.focus({ preventScroll: true }); });
@@ -1436,7 +1467,7 @@
     const card = h("section", { class: "ru-stopcard", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-chal-title" },
       h("span", { class: "ru-chip", text: tx("A friend challenged you") }),
       h("h3", { id: "ru-chal-title", text: tx("Can you beat {n}?", { n: c.score }) }),
-      h("p", { text: (tourLink ? tx("World Tour") : c.stops[0].deck.name) + " · " + LEVEL_NAMES[c.level] + " · " + tx("The same tiles") }),
+      h("p", { text: (tourLink ? tx("World Tour") : c.stops[0].deck.name) + " · " + LEVEL_NAMES[c.level] }),
       yes, no);
     const close = this.overlay(card, null, true);
     no.addEventListener("click", () => close());
@@ -2349,7 +2380,7 @@
     this.el.dataset.state = "over";
     // Nothing is left to place: the tray empties, so no faded tile stays under "Next tile".
     if (this.tray) this.tray.replaceChildren();
-    if (this.room && this.roomOver) { this.roomOver({ score: tour ? tour.right : g.score, tiles: tour ? tour.marks.length : g.placements.length, board: true }); return; }
+    if (this.room && this.roomOver) { this.roomOver({ score: tour ? tour.right : g.score, tiles: tour ? tour.marks.length : g.placements.length, marks: tour ? tour.marks.slice() : g.placements.map((p) => p.correct), board: true }); return; }
     const score = tour ? tour.right : g.score;
     const list = tour ? tour.marks : g.placements.map((p) => p.correct);
     const misses = tour ? tour.misses : this.misses;
@@ -2527,12 +2558,44 @@
     const base = this.shareLink();
     let link = "";
     if (base) { const u = new URL(base, location.href); u.searchParams.set("c", this.challengeCode(score, this.lvl, stops)); if (I.lang !== "en") u.searchParams.set("hl", I.lang); link = u.href; }
-    return { heading: this.o.title, name: name, big: String(score), score: tx("{n} right", { n: score }), marks: list, link: link, ask: tx("Can you beat me on the same tiles?"), askShort: tx("Can you beat me?"),
+    return { heading: this.o.title, name: name, big: String(score), score: tx("{n} right", { n: score }), marks: list, link: link, ask: tx("Can you beat me?"), askShort: tx("Can you beat me?"),
       text: this.o.title + ": " + name + "\n" + tx("{n} right", { n: score }) + " " + tickRow(list) };
   };
 
+  // A game with friends, shared: every player's tower of answers side by side, in the colours of the mode played.
+  const WORLD_INK = { classic: "#4B2FD0", rush: "#BE1277", tot: "#0A6E7D" };
+  function drawLanes(canvas, data) {
+    const W = canvas.width = 1080, H = canvas.height = 1920, x = canvas.getContext("2d");
+    const font = (w, px) => w + " " + px + 'px Rubik, system-ui, sans-serif';
+    const box = (l, t, w, hh, r, fill) => { r = Math.min(r, w / 2, hh / 2); x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + hh, r); x.arcTo(l + w, t + hh, l, t + hh, r); x.arcTo(l, t + hh, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); x.fillStyle = fill; x.fill(); };
+    const world = WORLD_INK[data.world] || WORLD_INK.classic;
+    x.fillStyle = world; x.fillRect(0, 0, W, H);
+    const u = 96 / 96, mx = 362, my = 120;
+    box(mx, my, 96 * u, 96 * u, 22 * u, "#FFFFFF"); box(mx + 16 * u, my + 18 * u, 64 * u, 22 * u, 8 * u, world); box(mx + 37 * u, my + 45 * u, 22 * u, 34 * u, 8 * u, "#FFD23F");
+    x.fillStyle = "#FFFFFF"; x.textBaseline = "alphabetic"; x.textAlign = "left"; x.font = font(800, 84); x.fillText("Triviw", mx + 122, my + 80);
+    x.textAlign = "center"; x.font = font(800, 108); x.fillText(data.heading, W / 2, 390, W - 120);
+    x.globalAlpha = 0.86; x.font = font(700, 50); x.fillText(data.name, W / 2, 470, W - 120); x.globalAlpha = 1;
+    const lanes = data.lanes.slice(0, 6), n = lanes.length, gap = n > 4 ? 26 : 44, cw = Math.min(220, (W - 160 - gap * (n - 1)) / n), most = Math.max(1, ...lanes.map((l) => l.tiles.length));
+    const room = 760, step = Math.min(78, room / most), tile = Math.max(6, step - Math.min(10, step * 0.16)), left = (W - (n * cw + (n - 1) * gap)) / 2;
+    // The towers sit in the middle of the space between the title and the question, however tall they are.
+    const base = 1500 - (940 - (most * step + 110)) / 2;
+    lanes.forEach((l, i) => {
+      const cx = left + i * (cw + gap);
+      l.tiles.forEach((t, k) => {
+        const top = base - (k + 1) * step + (step - tile);
+        box(cx, top, cw, tile, Math.min(18, tile * 0.3), t.ok ? t.col : "rgba(10, 6, 30, 0.42)");
+        if (!t.ok && tile >= 22) { x.strokeStyle = "rgba(255, 255, 255, 0.7)"; x.lineWidth = Math.max(3, tile * 0.09); x.lineCap = "round"; const m = cx + cw / 2, c = top + tile / 2, r = tile * 0.2; x.beginPath(); x.moveTo(m - r, c - r); x.lineTo(m + r, c + r); x.moveTo(m + r, c - r); x.lineTo(m - r, c + r); x.stroke(); }
+      });
+      x.fillStyle = "#FFFFFF"; x.font = font(800, n > 4 ? 64 : 84); x.fillText(String(l.score), cx + cw / 2, base - l.tiles.length * step - 26);
+      x.font = font(800, n > 4 ? 36 : 46); x.fillText(l.name, cx + cw / 2, base + 70, cw + gap - 8);
+    });
+    x.font = font(800, 84); x.fillText(data.askShort || data.ask, W / 2, 1700, W - 120);
+    x.fillStyle = "#FFD23F"; x.font = font(800, 60); x.fillText("triviw.vercel.app", W / 2, 1800);
+  }
+
   // The share picture, tall enough for a story, drawn in the game's own look.
   function drawShare(canvas, data) {
+    if (data.lanes) { drawLanes(canvas, data); return; }
     const W = canvas.width = 1080, H = canvas.height = 1920, x = canvas.getContext("2d");
     const font = (w, px) => w + " " + px + 'px Rubik, system-ui, sans-serif';
     const box = (l, t, w, hh, r, fill) => { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + hh, r); x.arcTo(l + w, t + hh, l, t + hh, r); x.arcTo(l, t + hh, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); x.fillStyle = fill; x.fill(); };

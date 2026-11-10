@@ -968,3 +968,19 @@ div.ru-row { cursor: default; }
   .ru-detail h3 { font-size: 24px; }
   .ru-detail .big { font-size: 40px; }
 }
+
+/* Subject tabs under Play (his pick C, 10 Nov 2026), and the row of that subject's categories under them. */
+.ru-subjects { display: flex; flex-direction: column; margin: 14px 0 6px; }
+.ru-subjtabs { display: flex; gap: 7px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.ru-subjtabs::-webkit-scrollbar { display: none; }
+.ru-subjtab { flex: none; height: 38px; padding: 0 15px; border: 0; border-radius: 999px; background: var(--ru-lift, rgba(255, 255, 255, 0.16)); color: var(--ru-on-page, #FFFFFF); font: inherit; font-weight: 800; font-size: 15px; white-space: nowrap; cursor: pointer; }
+.ru-subjtab[aria-selected="true"] { background: #FFFFFF; color: #17122B; box-shadow: 0 3px 0 var(--ru-page-lip, rgba(10, 6, 30, 0.3)); }
+.ru-subjtab:active { transform: translateY(2px); }
+.ru-subjrow { padding-top: 2px; }
+@media (hover: hover) { .ru-subjtab:not([aria-selected="true"]):hover { background: var(--ru-lift-2, rgba(255, 255, 255, 0.24)); } }
+/* A computer has room for every tab: they wrap instead of swiping. A short phone screen (Safari with its bars) keeps
+ * today's trivia in sight by making the row under the tabs a little shorter. */
+@container rankup (min-width: 900px) { .ru-subjtabs { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0 0 12px; } }
+@media (max-height: 700px) { .ru-subjects { margin-top: 10px; } .ru-subjtab { height: 34px; } .ru-subjrow .ru-cat { height: 112px; } .ru-subjrow { padding-bottom: 8px; } }
+/* Narrow phones: the tabs keep to the page's 12px edge (this must come after the tabs' own rules to win). */
+@container rankup (max-width: 359px) { .ru-subjtabs { margin: 0 -12px; padding: 0 12px 10px; } .ru-subjtab { padding: 0 13px; font-size: 14px; } }

@@ -1,7 +1,7 @@
 {
  "id": "boxoffice",
  "name": "Box office",
- "group": "Money",
+ "group": "Film and TV",
  "property": "Box office",
  "top": "Highest-grossing",
  "bottom": "Lowest-grossing",

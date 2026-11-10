@@ -1,7 +1,7 @@
 {
  "id": "birthdays",
  "name": "Birth years",
- "group": "History and dates",
+ "group": "Celebrities",
  "property": "Born",
  "top": "Youngest",
  "bottom": "Oldest",
@@ -87,7 +87,7 @@
    "detail": "English author of Oliver Twist and A Christmas Carol",
    "value": 1812,
    "source": "https://en.wikipedia.org/wiki/Charles_Dickens",
-   "known": 3,
+   "known": 2,
    "fact": "His pet raven Grip inspired a talking raven in one of his novels"
   },
   {
@@ -226,21 +226,13 @@
    "fact": "His film The Hidden Fortress influenced Star Wars"
   },
   {
-   "id": "birthdays-25",
-   "label": "Naguib Mahfouz",
-   "detail": "Egyptian novelist who won the Nobel Prize in Literature",
-   "value": 1911,
-   "source": "https://en.wikipedia.org/wiki/Naguib_Mahfouz",
-   "known": 3,
-   "fact": "He wrote 35 novels and over 350 short stories in 70 years"
-  },
-  {
    "id": "birthdays-26",
    "label": "Rosa Parks",
    "detail": "American activist who refused to give up a bus seat",
    "value": 1913,
    "source": "https://en.wikipedia.org/wiki/Rosa_Parks",
-   "known": 2
+   "known": 2,
+   "fact": "The first Black American honoured with a statue in the National Statuary Hall"
   },
   {
    "id": "birthdays-27",
@@ -299,7 +291,7 @@
   {
    "id": "birthdays-33",
    "label": "Neil Armstrong",
-   "detail": "American pilot and astronaut from Ohio",
+   "detail": "American astronaut, first person to walk on the Moon",
    "value": 1930,
    "source": "https://en.wikipedia.org/wiki/Neil_Armstrong",
    "known": 1,
@@ -315,18 +307,9 @@
    "fact": "As a schoolboy he fell for rugby, and it stayed with him"
   },
   {
-   "id": "birthdays-35",
-   "label": "Miriam Makeba",
-   "detail": "South African singer known as Mama Africa",
-   "value": 1932,
-   "source": "https://en.wikipedia.org/wiki/Miriam_Makeba",
-   "known": 3,
-   "fact": "Lovely Lies was the first South African record in the US charts"
-  },
-  {
    "id": "birthdays-36",
    "label": "Yuri Gagarin",
-   "detail": "Cosmonaut who orbited the Earth",
+   "detail": "Soviet cosmonaut, the first person in space",
    "value": 1934,
    "source": "https://en.wikipedia.org/wiki/Yuri_Gagarin",
    "known": 2,
@@ -446,7 +429,7 @@
    "detail": "Founder of the Chinese online giant Alibaba",
    "value": 1964,
    "source": "https://en.wikipedia.org/wiki/Jack_Ma",
-   "known": 3,
+   "known": 2,
    "fact": "A pen pal who couldn't say his name called him Jack"
   },
   {
@@ -628,6 +611,69 @@
    "source": "https://en.wikipedia.org/wiki/Greta_Thunberg",
    "known": 2,
    "fact": "Tintin, her middle name, is also a comic strip reporter"
+  },
+  {
+   "id": "birthdays-70",
+   "label": "Napoleon Bonaparte",
+   "detail": "French general who crowned himself emperor",
+   "value": 1769,
+   "source": "https://en.wikipedia.org/wiki/Napoleon",
+   "known": 1,
+   "fact": "Born on Corsica as Napoleone di Buonaparte, to a family of Italian origin"
+  },
+  {
+   "id": "birthdays-71",
+   "label": "Bob Marley",
+   "detail": "Jamaican reggae singer of One Love",
+   "value": 1945,
+   "source": "https://en.wikipedia.org/wiki/Bob_Marley",
+   "known": 1,
+   "fact": "Started out in 1963 in a group called the Teenagers, which became the Wailers"
+  },
+  {
+   "id": "birthdays-72",
+   "label": "Elon Musk",
+   "detail": "Head of Tesla and SpaceX",
+   "value": 1971,
+   "source": "https://en.wikipedia.org/wiki/Elon_Musk",
+   "known": 1,
+   "fact": "Born in Pretoria, South Africa, he moved to Canada in 1989"
+  },
+  {
+   "id": "birthdays-73",
+   "label": "Zinedine Zidane",
+   "detail": "French football great with Algerian parents",
+   "value": 1972,
+   "source": "https://en.wikipedia.org/wiki/Zinedine_Zidane",
+   "known": 2,
+   "fact": "Joined Real Madrid in 2001 for €77.5 million, a world-record fee for eight years"
+  },
+  {
+   "id": "birthdays-74",
+   "label": "Rajinikanth",
+   "detail": "Tamil film superstar",
+   "value": 1950,
+   "source": "https://en.wikipedia.org/wiki/Rajinikanth",
+   "known": 3,
+   "fact": "Born Shivaji Rao Gaikwad, he has appeared in 170 films over five decades"
+  },
+  {
+   "id": "birthdays-75",
+   "label": "Kofi Annan",
+   "detail": "Ghanaian head of the United Nations",
+   "value": 1938,
+   "source": "https://en.wikipedia.org/wiki/Kofi_Annan",
+   "known": 3,
+   "fact": "The first UN chief chosen from its own staff; shared the 2001 Nobel Peace Prize"
+  },
+  {
+   "id": "birthdays-76",
+   "label": "Ban Ki-moon",
+   "detail": "South Korean head of the United Nations",
+   "value": 1944,
+   "source": "https://en.wikipedia.org/wiki/Ban_Ki-moon",
+   "known": 3,
+   "fact": "A long shot for UN chief, he won over the Security Council by visiting them all"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "id": "founded",
  "name": "Year founded",
- "group": "World",
+ "group": "History",
  "property": "Founded",
  "top": "Newest",
  "bottom": "Oldest",

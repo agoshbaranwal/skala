@@ -5,6 +5,7 @@
  "property": "Melts at",
  "top": "Highest",
  "bottom": "Lowest",
+ "dailyUntil": "2026-11-10",
  "format": {
   "suffix": " °C",
   "sig": 4,
