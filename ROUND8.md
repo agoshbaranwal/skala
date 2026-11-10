@@ -19,9 +19,19 @@ His note, what it became, and how each is held in place.
 - Up to six players get towers at the end; a bigger room keeps the ranked list.
 - In a game, the lanes show you and up to three others, leaders first, with "+N more".
 
-## Checks at ship
+## Checks at ship (10 Nov 2026)
 
-(filled in at ship)
+| Check | Result |
+|---|---|
+| `npm test` | 107 of 107, all 44 decks fit to play |
+| `python3 test/final.py` (every part) | 1,151 of 1,151, then `passphone rooms subjects fire` again after the last change: 146 of 146 |
+| `python3 test/final.py faults` | 62 of 62 planted bugs caught, ten of them in the fire |
+| `python3 test/play.py` | 2,239 of 2,239 (the first run caught the tabs scrolling the page 4 px sideways at 320 px; fixed) |
+| `test/sweep.py`, all 13 languages, six widths | nothing new beyond the known noise (screen-reader text, a number caught mid-roll); long words hyphenated on 320 px tiles as before |
+| `test/fitlangs.py` | the new labels fit; the long film and book titles cut at 320 px are from before this round |
+| Fire, measured | worst jolt in a frame 0.77 → 0.04; ten planted fire bugs caught |
+| Translations | 12 languages: 18 lines, 399 sport tiles, 201 celebrity tiles, 96 shortened facts; each language read by a second reader (about 50 to 120 corrections each) |
+| Live site | the earlier full check ALL GOOD; Round 8 on live: subject tabs, Sport tab, the invite's words, the invite picture (Latin, Hindi and Chinese names), two phones in a live room (lanes, towers, both agree who won), no errors |
 
 ## Not checked
 
