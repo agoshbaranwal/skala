@@ -126,6 +126,12 @@
     shareUrl: location.hostname === "triviw.vercel.app" || !/^https?:$/.test(location.protocol) || (window.TriviwNative && TriviwNative.on) ? "https://triviw.vercel.app/go" : undefined
   });
   if (window.TriviwNative && TriviwNative.on) TriviwNative.restore("rankup:rankup:").then(startTriviw); else startTriviw();
+  // Vercel Web Analytics (his ask, 11 Nov 2026): page views, the site that sent people, countries, devices; no cookies.
+  // Only on the live site: the iPhone app and this Mac's test servers have no such route.
+  if (location.hostname === "triviw.vercel.app") {
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    const va = document.createElement("script"); va.defer = true; va.src = "/_vercel/insights/script.js"; document.head.appendChild(va);
+  }
   // The offline copy, so the game can be installed and played with no connection.
   // Browsers allow it only on https (or on this computer).
   if ("serviceWorker" in navigator && window.isSecureContext) {
