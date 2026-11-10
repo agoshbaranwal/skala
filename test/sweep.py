@@ -7,6 +7,16 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO + "/tools")
 import cdp as _cdp
 _cdp.INIT_SCRIPT = "try { delete Document.prototype.startViewTransition; } catch (e) {}"
+# Round 9's screens need answers from the server that a fresh database can't give (many players today, friends with a
+# record): the page gets fixed answers for those two calls, the longest lines each language has to fit.
+_cdp.INIT_SCRIPT += r"""; { const f = window.fetch, J = (v) => Promise.resolve(new Response(JSON.stringify(v), { status: 200, headers: { 'content-type': 'application/json' } }));
+  window.fetch = (u, o) => {
+    const s = String(u);
+    if (s.includes('/rpc/daily_standing')) return J(window.__standMode === 'good' ? { players: 50, below: 49, atOrBelow: 49, most: 3, spread: {} } : { players: 50, below: 0, atOrBelow: 40, most: 2, spread: {} });
+    if (s.includes('/rpc/friends_today')) return J([{ name: 'Christopher', key: 'k1', won: 12, lost: 10, played: true, codes: [] }, { name: 'Alexandra', key: 'k2', won: 3, lost: 5, played: false, codes: [] }, { name: 'Asha', key: 'k3', won: 0, lost: 1, played: false, codes: [] }]);
+    return f(u, o);
+  }; }"""
+ONLY = os.environ.get("SWEEP_ONLY", "")  # "round9": only Round 9's screens
 from cdp import Chrome
 HERE = REPO + "/test/out"; os.makedirs(HERE + "/sw", exist_ok=True)
 off = int(sys.argv[1]); LANGS = sys.argv[2:] or "en es pt fr de it nl ru tr id ja ko zh".split()
@@ -85,6 +95,9 @@ def boot(c, lang, extra=None, url=None):
     t0 = time.time()
     while time.time() - t0 < 10 and c.eval("const r=document.querySelector('.ru');return !r||r.dataset.state==='loading'"): time.sleep(.05)
     c.eval("return document.fonts.ready.then(() => 1)"); time.sleep(.35)
+def need(c, sel, name):
+    """A screen the sweep is meant to look at must be on the page, or its clean result means nothing."""
+    if not c.eval("return !!document.querySelector(%s)" % json.dumps(sel)): print("  MISSING", name, "(" + sel + ")", flush=True)
 def click(c, sel, wait=.3):
     r = c.eval("const e=document.querySelector(%s);if(!e)return false;e.click();return true" % json.dumps(sel))
     time.sleep(wait); return r
@@ -98,35 +111,46 @@ for lang in LANGS:
             def scan(name):
                 try: items = c.eval(DETECT)
                 except Exception as e: items = [["detector-failed", name, repr(e)[:100]]]
-                if items:
-                    found.setdefault("%d/%s" % (w, name), []).extend(items)
-                    c.shot("%s/sw/%s-%d-%s.png" % (HERE, lang, w, name))
-            boot(c, lang); scan("home")
-            click(c, ".ru-way[data-way=rush]", .3); scan("home-rush")
-            click(c, ".ru-way[data-way=tot]", .3); scan("home-tot")
-            click(c, ".ru-way[data-way=classic]", .3)
-            c.eval("window.scrollTo(0, 500); return 1"); time.sleep(.15); scan("home-below"); c.eval("window.scrollTo(0,0);return 1")
-            click(c, ".ru-lvlbtn", .25); scan("level"); click(c, ".ru-lvlbtn", .15)
-            click(c, "[data-act=language]", .35); scan("language"); click(c, "[data-act=close]", .25)
-            click(c, ".ru-herofriend", .35); scan("invite-sheet")
-            click(c, "[data-act=switch]", .25); scan("pass-sheet"); click(c, "[data-act=close]", .25)
-            # A started today and a carried game: the home's Continue buttons.
-            click(c, "[data-play=daily]", .6); gap(c, 1); click(c, "[data-act=exit]", .5)
-            click(c, ".ru-region:not(.ru-quickrow) .ru-cat[data-deck=height]", .7); scan("game"); gap(c, 2); scan("game-bubble")
-            click(c, "[data-act=gear]", .35); scan("gear"); click(c, ".ru-sheet .ru-seg [data-v=hard]", .15); scan("gear-warn"); click(c, "[data-act=close]", .25)
-            click(c, ".ru-help:not(.ru-gear)", .3); scan("help"); c.eval("const b=document.querySelector('.ru-hints-card button');if(b)b.click();return 1"); time.sleep(.2)
-            click(c, "[data-act=exit]", .5); time.sleep(.2); scan("home-continue")
-            boot(c, lang, {"way": "rush"}); click(c, ".ru-region:not(.ru-quickrow) .ru-cat[data-deck=price]", .6); gap(c, 2); scan("rush-game")
-            boot(c, lang, {"way": "tot"}); click(c, ".ru-region:not(.ru-quickrow) .ru-cat[data-deck=calories]", .6); scan("higher-game")
-            boot(c, lang); click(c, ".ru-region:not(.ru-quickrow) .ru-cat[data-deck=weight]", .6)
-            for i in range(4):
-                if c.eval("return document.querySelector('.ru').dataset.state") == "over": break
-                gap(c, 1, first=True)
-            time.sleep(1.2); scan("moment"); c.eval("const m=document.querySelector('[data-act=moment-continue]');if(m)m.click();return 1"); time.sleep(.5); scan("end")
-            boot(c, lang); click(c, ".ru-tab[data-tab=friends]", .25); scan("friends")
-            click(c, ".ru-tab[data-tab=you]", .25); scan("you"); click(c, "[data-act=settings]", .25); scan("settings")
-            boot(c, lang); click(c, ".ru-tab[data-tab=learned]", .25); scan("learned")
-            boot(c, lang); click(c, ".ru-streakpill", .35); scan("streak")
-            boot(c, lang); click(c, ".ru-herofriend", .3); click(c, "[data-act=send-invite]", 1.0); scan("room")
+                if items: found.setdefault("%d/%s" % (w, name), []).extend(items)
+                if items or os.environ.get("SWEEP_SHOTS"): c.shot("%s/sw/%s-%d-%s.png" % (HERE, lang, w, name))  # SWEEP_SHOTS=1: every screen
+            if ONLY != "round9":
+                boot(c, lang); scan("home")
+                click(c, ".ru-way[data-way=rush]", .3); scan("home-rush")
+                click(c, ".ru-way[data-way=tot]", .3); scan("home-tot")
+                click(c, ".ru-way[data-way=classic]", .3)
+                c.eval("window.scrollTo(0, 500); return 1"); time.sleep(.15); scan("home-below"); c.eval("window.scrollTo(0,0);return 1")
+                click(c, ".ru-lvlbtn", .25); scan("level"); click(c, ".ru-lvlbtn", .15)
+                click(c, "[data-act=language]", .35); scan("language"); click(c, "[data-act=close]", .25)
+                click(c, ".ru-herofriend", .35); scan("invite-sheet")
+                click(c, "[data-act=switch]", .25); scan("pass-sheet"); click(c, "[data-act=close]", .25)
+                # A started today and a carried game: the home's Continue buttons.
+                click(c, "[data-play=daily]", .6); gap(c, 1); click(c, "[data-act=exit]", .5)
+                click(c, ".ru-region:not(.ru-quickrow) .ru-cat[data-deck=height]", .7); scan("game"); gap(c, 2); scan("game-bubble")
+                click(c, "[data-act=gear]", .35); scan("gear"); click(c, ".ru-sheet .ru-seg [data-v=hard]", .15); scan("gear-warn"); click(c, "[data-act=close]", .25)
+                click(c, ".ru-help:not(.ru-gear)", .3); scan("help"); c.eval("const b=document.querySelector('.ru-hints-card button');if(b)b.click();return 1"); time.sleep(.2)
+                click(c, "[data-act=exit]", .5); time.sleep(.2); scan("home-continue")
+                boot(c, lang, {"way": "rush"}); click(c, ".ru-region:not(.ru-quickrow) .ru-cat[data-deck=price]", .6); gap(c, 2); scan("rush-game")
+                boot(c, lang, {"way": "tot"}); click(c, ".ru-region:not(.ru-quickrow) .ru-cat[data-deck=calories]", .6); scan("higher-game")
+                boot(c, lang); click(c, ".ru-region:not(.ru-quickrow) .ru-cat[data-deck=weight]", .6)
+                for i in range(4):
+                    if c.eval("return document.querySelector('.ru').dataset.state") == "over": break
+                    gap(c, 1, first=True)
+                time.sleep(1.2); scan("moment"); c.eval("const m=document.querySelector('[data-act=moment-continue]');if(m)m.click();return 1"); time.sleep(.5); scan("end")
+                boot(c, lang); click(c, ".ru-tab[data-tab=friends]", .25); scan("friends")
+                click(c, ".ru-tab[data-tab=you]", .25); scan("you"); click(c, "[data-act=settings]", .25); scan("settings")
+                boot(c, lang); click(c, ".ru-tab[data-tab=learned]", .25); scan("learned")
+                boot(c, lang); click(c, ".ru-streakpill", .35); scan("streak")
+                boot(c, lang); click(c, ".ru-herofriend", .3); click(c, "[data-act=send-invite]", 1.0); scan("room")
+            # Round 9: the first visit's question, today's comparison (a good day and a hard one), the friends list, film mode.
+            boot(c, lang, {"starter": True, "stats": {"games": 0, "tiles": 0, "right": 0, "since": "2026-11-10"}, "recent": []}); time.sleep(.6); need(c, ".ru-fpskip", "first-pick"); scan("first-pick")
+            for mode in ("hard", "good"):
+                boot(c, lang); c.eval("window.__standMode = %s; return 1" % json.dumps(mode)); click(c, "[data-play=daily]", .7)
+                for i in range(8):
+                    if c.eval("return document.querySelector('.ru').dataset.state") == "over": break
+                    gap(c, 1, first=True)
+                time.sleep(1.2); c.eval("const m=document.querySelector('[data-act=moment-continue]');if(m)m.click();return 1"); time.sleep(1.0)
+                need(c, ".ru-stand.hard .ru-standline" if mode == "hard" else ".ru-stand .ru-standchip", "daily-end-" + mode); scan("daily-end-" + mode)
+            boot(c, lang); click(c, ".ru-tab[data-tab=friends]", 1.0); need(c, ".ru-friendlist:not([hidden]) .ru-poke", "friends-list"); scan("friends-list")
+            boot(c, lang, {"way": "tot", "film": True}); click(c, ".ru-region:not(.ru-quickrow) .ru-cat[data-deck=calories]", .7); need(c, ".ru[data-film=true] .ru-filmurl", "higher-film"); scan("higher-film")
     json.dump(found, open("%s/sw/%s.json" % (HERE, lang), "w"), ensure_ascii=False, indent=0)
     print(lang, sum(len(v) for v in found.values()), "findings", "%.0fs" % (time.time() - t0), flush=True)

@@ -656,7 +656,7 @@
     { code: "ko", name: "한국어", flag: "kr" },
     { code: "zh", name: "简体中文", flag: "cn" }
   ];
-  const STAMPS = {"de":"e5bfc0d1c7","es":"0d00770ec3","fr":"5d5052d9a3","id":"3784f3ca2f","it":"f3fa604844","ja":"d1b4927535","ko":"0af1956d57","nl":"7b96a46037","pt":"268be6de55","ru":"477b490034","tr":"abc3045a23","zh":"df4dcfaf44"};
+  const STAMPS = {"de":"c735956d49","es":"e119966010","fr":"7d502f50e4","id":"10e66ad28d","it":"7de3d0b261","ja":"3c09fb1537","ko":"ca2bf313a8","nl":"6989739cf0","pt":"81569d95ac","ru":"6d7f98223e","tr":"8b0ac26e16","zh":"750530610d"};
   const fill = (s, p) => (p ? String(s).replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m)) : String(s));
   // Russian typography: a one-letter word never ends a line, and "12-дневную" never breaks at its hyphen.
   const polish = (s) => (I.lang === "ru" ? String(s).replace(/(^|[\s(])([вкоусиаВКОУСИА])\s/g, "$1$2\u00A0").replace(/(\d)-(?=[а-яё])/g, "$1\u2011") : s);
@@ -1397,6 +1397,7 @@
     ]);
     this.watchHero();
     if (this.afterHome) this.afterHome();
+    if (this.st.get("starter", false) && !this.st.get("picked", null) && !(this.st.get("stats", {}).games || 0) && !this.via) setTimeout(() => { if (this.el.dataset.state === "home" && !this.st.get("picked", null)) this.firstPick(); }, 350);
   };
 
   // The small switch slides in only once the big one has scrolled away: never both on one screen.
@@ -1420,9 +1421,13 @@
     if (this.from === "streakpage" && this.streakPage) this.streakPage(); else this.home();
   };
 
+  /* Round 9 (his yes to the research): a brand-new player's first 3 games are on Easy, then Medium, unless they choose
+   * a difficulty themselves. "starter" marks a device that had never played when this arrived; nobody else changes. */
+  App.prototype.isStarter = function () { return !!this.st.get("starter", false) && (this.st.get("stats", {}).games || 0) < 3; };
   App.prototype.level = function () {
-    const l = this.st.get("level", "normal");
-    return E.LEVELS[l] ? l : "normal";
+    const l = this.st.get("level", null);
+    if (E.LEVELS[l]) return l;
+    return this.isStarter() ? "easy" : "normal";
   };
 
   // Best streaks are kept per level; Medium keeps the one saved before levels existed.
@@ -1544,10 +1549,41 @@
   // The big Play: the way chosen, on something you haven't just played.
   App.prototype.playAny = function (from) {
     const w = this.way();
+    // A new player's first games come from categories most people can reason about (the subject they picked first).
+    if (this.isStarter()) {
+      const recent = this.st.get("recent", []).slice(0, 2), ids = FIRST[this.st.get("picked", "")] || FOR_YOU.slice(0, 6);
+      const pool = ids.map((id) => this.decks.find((d) => d.id === id)).filter((d) => d && recent.indexOf(d.id) < 0);
+      const dk = pool[0] || this.decks.find((d) => d.id === ids[0]);
+      if (dk) { this.playCategory(dk, from); return; }
+    }
     if (w === "rush" && this.rush) { this.zoom(from, () => this.rush({})); return; }
     if (w === "tot" && this.tot) { this.zoom(from, () => this.tot({})); return; }
     const recent = this.st.get("recent", []).slice(0, 6), fresh = this.decks.filter((d) => recent.indexOf(d.id) < 0), list = fresh.length ? fresh : this.decks;
     this.playCategory(list[Math.floor(Math.random() * list.length)], from);
+  };
+  /* His pick B, 10 Nov 2026: on a first visit only, "What do you like?" with six subjects and "Not now". A tap starts a
+   * game in that subject's most familiar category; the first games stay in it. */
+  const FIRST = { "Sport": ["transfers", "cricketruns", "olympics"], "Film and TV": ["boxoffice", "films"], "Music": ["streams", "songs", "albumsales"],
+    "Games": ["gamesales", "videogames"], "Celebrities": ["followers", "networth", "birthdays"], "World": ["population", "height", "area"] };
+  App.prototype.firstPick = function () {
+    const groups = this.groups(), subjects = Object.keys(FIRST).filter((s) => groups.some((g) => g.name === s) && this.decks.some((d) => d.id === FIRST[s][0]));
+    if (!subjects.length) return;
+    let close;
+    const pick = (s, btn) => {
+      this.st.set("picked", s); this.st.set("subject", s);
+      close();
+      const dk = this.decks.find((d) => d.id === FIRST[s][0]);
+      if (dk) this.playCategory(dk, btn);
+    };
+    const panel = h("section", { class: "ru-sheet ru-firstpick", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-fp-title" },
+      h("div", { class: "grab", "aria-hidden": "true" }),
+      h("h2", { id: "ru-fp-title", text: tx("What do you like?") }),
+      h("p", { class: "ru-fp-sub", text: tx("Tap one to start") }),
+      h("div", { class: "ru-fpgrid" }, subjects.map((s) => h("button", { class: "ru-cat", type: "button", "data-subject": s, onclick: (e) => pick(s, e.currentTarget) },
+        win(FIRST[s][0], 64), h("span", { class: "ru-cat-name", text: tx(s) })))),
+      h("button", { class: "ru-link ru-sheetalt ru-fpskip", type: "button", "data-act": "not-now", text: tx("Not now"), onclick: () => { this.st.set("picked", "none"); close(); } }));
+    close = this.overlay(panel, () => { if (!this.st.get("picked", null)) this.st.set("picked", "none"); }, false);
+    requestAnimationFrame(() => panel.querySelectorAll(".ru-cat-name").forEach((n) => fitName(n, 11)));
   };
   App.prototype.bestOfWay = function (w, level) {
     if (w === "rush" || w === "tot") return this.bestIn(w, level, "all");
@@ -1670,6 +1706,19 @@
     return sec;
   };
 
+  /* What a search can find a category by: its name and what it measures, its subject, words people type for it ("football",
+   * "movies"), and the names on its tiles, so "Messi" or "Marvel" finds the categories they're in. */
+  const WORDS = { Sport: "sport sports", "Film and TV": "film films movie movies cinema tv television bollywood", Music: "music song songs singer album",
+    Games: "game games video gaming", Celebrities: "celebrity celebrities famous people star stars", World: "world country countries city cities place places",
+    History: "history old dates year years", "Nature and science": "nature science animal animals space planet", "Food and drink": "food drink drinks eat",
+    "Everyday things": "everyday things money price" };
+  const DECK_WORDS = { transfers: "football soccer transfer", cricketruns: "cricket ipl", olympics: "olympic olympics medal gold", nbapoints: "basketball nba",
+    tennisprize: "tennis", f1points: "formula one f1 racing cars", stadiums: "football soccer stadium", boxoffice: "marvel hollywood box office", followers: "instagram",
+    streams: "spotify", gamesales: "playstation nintendo xbox", population: "people" };
+  App.prototype.findWords = function (dk, group) {
+    return [dk.name, dk.property || "", tx(group.name), WORDS[group.name] || "", DECK_WORDS[dk.id] || "", (dk.cards || []).map((c) => c.label).join(" ")].join(" ").toLowerCase();
+  };
+
   App.prototype.categoryGrid = function (w, level) {
     const groups = this.groups();
     const cards = [], sections = [];
@@ -1697,7 +1746,7 @@
   App.prototype.catButton = function (dk, level, group, w, quick) {
     w = w || this.way();
     const best = this.bestIn(w, level, dk.id), medal = w === "classic" ? MEDALS.find(([n]) => best >= n) : null;
-    return h("button", { class: "ru-cat", type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": (dk.name + " " + (dk.property || "")).toLowerCase(),
+    return h("button", { class: "ru-cat", type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": this.findWords(dk, group),
       "aria-label": dk.name + (dk.top && dk.bottom ? ": " + rangeOf(dk) : "") + (best ? ", " + (w === "rush" ? tx("best {n} right in Rush", { n: best }) : w === "tot" ? tx("best {n} in a row in Higher", { n: best }) : tx("best {n} in a row", { n: best })) + (medal ? ", " + medalName(medal[1]) : "") : ""),
       "data-quick": quick ? "true" : null, onclick: (e) => this.playCategory(dk, e.currentTarget) },
       win(dk.id, 64),
@@ -3299,7 +3348,8 @@
     }
     // What the buttons do depends on what you just played.
     const button = (cls, text, act, fn) => h("button", { class: "ru-btn" + cls, type: "button", text: text, "data-act": act, onclick: fn });
-    const shareBtn = (cls, text) => { const data = this.shareFor(score, list); return button(cls, text, "share", (e) => this.share(data, e.currentTarget)); };
+    // Today's result is built again at the tap: how it compares with everyone else's arrives a moment after the end.
+    const shareBtn = (cls, text) => { const data = this.shareFor(score, list); return button(cls, text, "share", (e) => this.share(mode === "daily" ? this.shareFor(score, list) : data, e.currentTarget)); };
     const main = mode === "daily" ? shareBtn(" ru-btn-primary", tx("Share"))
       : mode === "practice" ? button(" ru-btn-primary", tx("Back to Learned"), "notebook-back", () => this.notebook())
       : given ? shareBtn(" ru-btn-primary", tx("Challenge back"))
@@ -3323,11 +3373,14 @@
           button("", tx("See path"), "path", () => this.seePath(dim)),
           button("", tx("Home"), "home", () => this.home()))),
       this.endExtras ? this.endExtras(mode) : null);
-    if (this.note) this.note("end", mode, null, score);
+    // Which category the game ended in and how many tiles were placed; today's puzzle also says which day it was.
+    if (this.note) this.note("end", mode, mode === "daily" && !this.daily.past ? this.daily.day : null, mode === "daily" ? g.score : score,
+      { deck: tour ? (tour.stops[Math.max(0, tour.at - 1)] || deck).id : deck.id, tiles: tour ? tour.marks.length : g.placements.length });
     this.overlay(panel, () => this.home(), true);
     const dim = panel.parentElement;
     if (this.gameDone) this.gameDone(mode);
     this.say(title);
+    if (mode === "daily" && !this.daily.past && this.cloud) this.dailyStanding(panel, g.score);
   };
 
   // The tile missed by the most, with its number and fact: the surprise is the reason to play.
@@ -3404,10 +3457,37 @@
   const squares = (marks, offs) => marks.map((ok, i) => (ok ? "\u{1F7E9}" : offs && offs[i] === 1 ? "\u{1F7E8}" : "\u{1F7E5}")).join("");
   const tickRow = (list) => squares(list);
   // A link to today's puzzle opens straight into it (his pick, 8 Nov 2026).
+  /* His pick B, 10 Nov 2026: how today went against everyone else who played it. "Top 30% today" and "Better than 72% of
+   * today's players"; on a bad day, the comfort that many found it hard too. Only with at least 5 other players. */
+  App.prototype.dailyStanding = async function (panel, score) {
+    const day = this.daily.day, r = await this.cloud.rpc("daily_standing", { day: day, score: score, dev: this.dev() });
+    if (!r.ok || !r.data || !panel.isConnected) return;
+    const d = r.data, n = d.players;
+    if (!n || n < 5) return;
+    const better = Math.round((100 * d.below) / n), above = n - d.atOrBelow, band = [1, 5, 10, 20, 30, 40, 50].find((b) => b >= Math.ceil((100 * (above + 1)) / (n + 1)));
+    const company = Math.round((100 * d.atOrBelow) / n);
+    let box = null, label = null, line = null;
+    if (better >= 40) {
+      label = band ? tx("Top {n}% today", { n: band }) : null;
+      line = tx("Better than {n}% of today's players", { n: better });
+      box = h("div", { class: "ru-stand" }, label ? h("span", { class: "ru-standchip", text: label }) : null,
+        h("p", { class: "ru-standline" }, rich("Better than {n}% of today's players", { n: h("b", { text: String(better) }) })));
+    } else if (company >= 30) {
+      line = tx("A hard one: {n}% of today's players got {score} or fewer", { n: company, score: score });
+      box = h("div", { class: "ru-stand hard" }, h("p", { class: "ru-standline" }, rich("A hard one: {n}% of today's players got {score} or fewer", { n: h("b", { text: String(company) }), score: String(score) })));
+    }
+    if (!box) return;
+    this.standing = { day: day, no: this.daily.no, label: label, line: line };
+    this.st.set("standing", this.standing); // so Share on the home screen carries it later today too
+    const after = panel.querySelector(".ru-marks") || panel.querySelector(".ru-end-head");
+    if (after) after.after(box);
+  };
   App.prototype.dailyShare = function (no, deck, r) {
+    const saved = this.standing || this.st.get("standing", null), stand = saved && saved.no === no ? saved : null;
     const base = this.shareLink(), what = deck.top && deck.bottom ? rangeOf(deck) : deck.name, heading = this.o.title + " " + tx("No. {n}", { n: no });
     return { kind: "daily", link: base ? base + "?p=today" + (I.lang !== "en" ? "&hl=" + I.lang : "") : "", heading: heading, name: what, big: r.score + "/" + r.length, score: tx("{a} of {b}", { a: r.score, b: r.length }), marks: r.marks, offs: r.offs || null,
-      ask: tx("Can you beat it?"), text: heading + ": " + what + "\n" + r.score + "/" + r.length + " " + squares(r.marks, r.offs) };
+      ask: tx("Can you beat it?"), standing: stand ? stand.label || stand.line : null,
+      text: heading + ": " + what + "\n" + r.score + "/" + r.length + " " + squares(r.marks, r.offs) + (stand ? "\n" + (stand.label || stand.line) : "") };
   };
   // What a finished game shares. Anything but a daily carries its own tiles, so the
   // link gives a friend the same game.
@@ -3488,13 +3568,28 @@
       box(left + (i % 8) * (size + gap), top + r * (size + gap), size, size, 18, col);
     });
     void per;
+    // How today went beside everyone else: a label as the same yellow pill as the end screen; a sentence on up to two lines.
+    if (data.standing) {
+      const said = String(data.standing); x.textAlign = "center"; x.font = font(800, 50);
+      if (x.measureText(said).width <= cw - 200) {
+        const pw = x.measureText(said).width + 84; box((W - pw) / 2, cy + 924, pw, 88, 44, "#FFF1C2");
+        x.fillStyle = "#7A5500"; x.fillText(said, W / 2, cy + 986);
+      } else {
+        x.font = font(700, 42); x.fillStyle = "#5C5677";
+        const sep = /\s/.test(said) ? " " : "", ws = sep ? said.split(" ") : Array.from(said), out = []; let ln = ""; // Japanese and Chinese break anywhere
+        ws.forEach((w) => { const t = ln ? ln + sep + w : w; if (x.measureText(t).width > cw - 120 && ln) { out.push(ln); ln = w; } else ln = t; });
+        out.push(ln);
+        out.slice(0, 2).forEach((l, i) => x.fillText(l, W / 2, cy + 962 + i * 52, cw - 80));
+      }
+    }
     x.textAlign = "center"; x.fillStyle = "#FFFFFF"; x.font = font(800, 84); x.fillText(data.askShort || data.ask || tx("Can you beat me?"), W / 2, 1590);
     x.fillStyle = "#FFD23F"; x.font = font(800, 60); x.fillText("triviw.vercel.app", W / 2, 1690);
   }
 
   App.prototype.share = async function (data, btn) {
-    if (this.note) this.note("share", null, data.kind || this.mode);
-    const old = btn.textContent, link = data.link !== undefined ? data.link : this.shareLink();
+    const [link, ref] = this.tagLink(data.link !== undefined ? data.link : this.shareLink());
+    if (this.note) this.note("share", null, data.kind || this.mode, null, { ref: ref });
+    const old = btn.textContent;
     const text = data.text + (link ? "\n" + (data.ask || tx("Can you beat me?")) + " " + link : "");
     const copied = async () => { await navigator.clipboard.writeText(text); btn.textContent = tx("Copied"); setTimeout(() => { btn.textContent = old; }, 2000); };
     if (root.TriviwNative && root.TriviwNative.on) {
@@ -3635,6 +3730,7 @@
           canVibrate() ? sw("vibrate", tx("Vibration"), vibrateOn, () => { this.setVibrate(!vibrateOn); draw("vibrate"); }) : null,
           sw("facts", tx("Show the fact after each tile"), facts, () => { this.st.set("facts", !facts); if (facts) this.dismissFact(); draw("facts"); }),
           sw("motion", tx("Less motion"), less, () => { this.setMotion(!less); draw("motion"); }),
+          this.el.dataset.state === "tot" ? sw("film", tx("Film mode"), this.st.get("film", false) === true, () => { this.setFilm(this.st.get("film", false) !== true); draw("film"); }) : null,
           sw("theme", tx("Dark theme"), dark, () => { this.setTheme(!dark); draw("theme"); }),
           this.langSheet ? this.langRow() : null,
           this.o.reportEmail ? h("button", { class: "ru-row", type: "button", "data-act": "feedback", onclick: () => this.sendFeedback() }, h("span", { class: "tx" }, h("b", { text: tx("Send feedback") })), icon(PATH.next, 18, "currentColor", 2.4)) : null));
@@ -4524,8 +4620,9 @@
   }
 
   // The phone's share sheet where there is one, else the words are copied.
-  App.prototype.shareText = async function (text, link, btn, kind) {
-    this.note("share", null, kind || this.mode);
+  App.prototype.shareText = async function (text, link0, btn, kind) {
+    const [link, ref] = this.tagLink(link0);
+    this.note("share", null, kind || this.mode, null, { ref: ref });
     const all = text + (link ? "\n" + link : ""), old = btn ? btn.textContent : "";
     const show = (words) => { if (!btn) return; btn.textContent = words; setTimeout(() => { btn.textContent = old; }, 2000); };
     if (root.TriviwNative && root.TriviwNative.on) { try { await root.TriviwNative.share(text, link); return; } catch (e) { if (e && /cancel/i.test(e.message || "")) return; } }
@@ -4574,6 +4671,17 @@
     return box;
   };
   // Classic's game header: Exit, the name and level, and what's counting on the right.
+  /* His pick A, 10 Nov 2026: Higher made easy to film. A clean upright screen: the score big at the top, the two cards,
+   * the web address at the bottom, the buttons faint. Turned on and off in Higher's settings. */
+  // The address people type to find the game, as it reads on a screen: "triviw.vercel.app" (or the new name, once moved).
+  // No https://, and no /go (the live site's shared links pass through it).
+  const siteName = (link) => {
+    try { const u = new URL(link || "https://triviw.vercel.app/"); return u.host + u.pathname.replace(/\/(go|index\.html)?$/, ""); }
+    catch (e) { return "triviw.vercel.app"; }
+  };
+  T.siteName = siteName;
+  App.prototype.siteName = function () { return siteName(this.shareLink()); };
+  App.prototype.setFilm = function (on) { this.st.set("film", !!on); this.el.dataset.film = String(!!on); };
   App.prototype.xHead = function (title, lvl, right, deckId) {
     return h("div", { class: "ru-info ru-xinfo" }, h("div", { class: "ru-bar" },
       h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": tx("Exit"), title: tx("Exit"), onclick: () => { if (this.roomQuit) this.roomQuit(); this.goBack(); } }, icon(T._.CROSS, 22, "currentColor", 3)),
@@ -4773,7 +4881,7 @@
     const newBest = r.right > r.best0;
     if (newBest) this.st.set("rush:best:" + r.lvl + ":" + r.scope, r.right);
     if (newBest || (r.given !== null && r.right > r.given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
-    this.note("end", "rush", r.scope, r.right);
+    this.note("end", "rush", r.scope, r.right, { deck: r.scope && r.scope !== "all" ? r.scope : null, tiles: r.tiles });
     if (this.gameDone) this.gameDone("rush");
     const words = beatLine(r.right, r.given) || (newBest && r.best0 ? tx("New best, up from {n}", { n: r.best0 }) : Math.max(r.best0, r.right) ? tx("Your best is {n}", { n: Math.max(r.best0, r.right) }) : "");
     const where = r.deck0 ? r.deck0.name : tx("Mix");
@@ -4840,10 +4948,13 @@
       // Classic's own header (his rule: similar games look the same); the two cards are the difference.
       const box = this.xScreen("tot", [
         this.xHead(deck0 ? deck0.name : deck.name, lvl, h("div", { class: "ru-streak" }, rich("{n} in a row", { n: h("b", { text: String(streak) }) })), deck.id),
+        // Film mode only (hidden otherwise): the score big at the top and the address at the bottom of the screen.
+        h("div", { class: "ru-filmscore", "aria-hidden": "true" }, rich("{n} in a row", { n: h("b", { text: String(streak) }) })),
         o.room && this.roomStrip ? this.roomStrip() : null,
         given !== null && !streak ? h("div", { class: "ru-x-banner", text: tx("Your friend got {n} in a row", { n: given }) }) : null,
         h("div", { class: "ru-x-q" }, h("h1", { text: T._.sayLines(deck.id).q || (deck.top || tx("Higher")) + "?" })),
-        h("div", { class: "ru-x-pair" }, A, h("span", { class: "ru-x-or", text: tx("or") }), B)
+        h("div", { class: "ru-x-pair" }, A, h("span", { class: "ru-x-or", text: tx("or") }), B),
+        h("p", { class: "ru-filmurl", "aria-hidden": "true", text: this.siteName() })
       ], drawn);
       if (!this.xKeys) { this.xKeys = (e) => { if (this.el.dataset.state !== "tot" || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return; const first = e.key === "1" || e.key === "ArrowLeft" || e.key === "ArrowUp", second = e.key === "2" || e.key === "ArrowRight" || e.key === "ArrowDown"; if (!first && !second) return; const picks = this.el.querySelectorAll(".ru-x-pick"); if (picks.length === 2 && !picks[0].disabled) { e.preventDefault(); picks[first ? 0 : 1].click(); } }; document.addEventListener("keydown", this.xKeys); }
       this.xDeck = deck;
@@ -4874,7 +4985,7 @@
       if (o.room && this.roomOver) { this.el.dataset.state = "tot-end"; this.roomOver({ score: streak, tiles: marks.length, marks: marks.slice(), board: false }); return; }
       const newBest = streak > best0;
       if (newBest) this.st.set("tot:best:" + lvl + ":" + scope, streak);
-      this.note("end", "tot", scope, streak);
+      this.note("end", "tot", scope, streak, { deck: scope && scope !== "all" ? scope : null, tiles: marks.length });
       if (newBest || (given !== null && streak > given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
       if (this.gameDone) this.gameDone("tot");
       const words = beatLine(streak, given) || (newBest && best0 ? tx("New best, up from {n}", { n: best0 }) : Math.max(best0, streak) ? tx("Your best is {n}", { n: Math.max(best0, streak) }) : "");
@@ -5358,6 +5469,7 @@
         h("span", { class: "tx" }, h("b", { text: tx("Play together") }), h("small", { text: [tx("Classic"), tx("Rush"), tx("Higher")].join(", ") })),
         h("span", { class: "go", "aria-hidden": "true" }, tx("Start"), icon(PATH.next, 16, "currentColor", 2.8))),
       this.myRooms ? this.myRooms() : null,
+      this.friendsList ? this.friendsList() : null,
       h("div", { class: "ru-fcards" },
         card("settle", "c-settle", tx("Settle it"), tx("Everyone ranks it, see who's the odd one out"), null, () => this.settle()),
         card("knowme", "c-knowme", tx("Know me"), tx("See if friends can guess your favourites"), null, () => this.knowMe())),
@@ -5962,7 +6074,7 @@
 
   // ---- links that open on something ---------------------------------------------------------
 
-  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl", "go", "from", "room", "m", "hl"];
+  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl", "go", "from", "room", "m", "hl", "r"];
   App.prototype.linkKind = function (q) {
     return q.get("p") === "today" ? "daily" : q.get("room") ? "room" : q.get("debate") ? "debate" : q.get("k") ? "knowme" : q.get("rush") ? "rush" : q.get("tot") ? "tot" : q.get("c") ? "challenge" : null;
   };
@@ -6131,6 +6243,7 @@
     const cfg = this.o.cloud || root.TRIVIW_CLOUD || null;
     this.cloud = cfg && cfg.url && cfg.key ? new Cloud(cfg, this.st) : null;
     this.via = root.URLSearchParams && root.location ? this.linkKind(new URLSearchParams(location.search)) : null;
+    { const r = root.URLSearchParams && root.location ? new URLSearchParams(location.search).get("r") : null; this.viaRef = r && /^[a-z0-9]{4,12}$/.test(r) ? r : null; }
     // The day turns over with the game open: the fire, today's puzzle and the week turn over with it.
     this.dayNow = localDay();
     const turnover = () => {
@@ -6157,20 +6270,40 @@
     };
     document.addEventListener("visibilitychange", () => { if (document.hidden && this.pushWait) this.pushProgress(); });
     if (this.cloud.session()) this.pullProgress().then((changed) => { if (changed && this.el.dataset.state === "home") this.home(); if (changed && this.el.dataset.state === "you") this.you(); });
-    this.note("open", null, this.via);
+    // A first visit says so (n = 1), and a visit from a shared link says which share (ref).
+    const first = !this.st.get("seen", null);
+    if (first) this.st.set("seen", localDay());
+    // A device that had never played when Round 9 arrived: its first games start easier (see isStarter in ui.js).
+    if (first && !this.st.get("hintsSeen", false) && !(this.st.get("stats", {}).games || 0) && !this.st.get("recent", []).length) this.st.set("starter", true);
+    this.el.dataset.film = String(this.st.get("film", false) === true);
+    this.note("open", null, this.via, first ? 1 : null, { ref: this.viaRef });
     if (this.st.get("reminder", false) && canPush() && Notification.permission === "granted") this.reminderSave(false).catch(() => {});
     if (this.after) { const go = this.after; this.after = null; setTimeout(go, 0); }
   };
 
   // One anonymous count: what happened, never who. Nothing at all without the server.
-  App.prototype.note = function (kind, mode, what, n) {
+  App.prototype.note = function (kind, mode, what, n, more) {
     if (!this.cloud) return;
-    this.cloud.rpc("count_event", { kind: kind, dev: this.dev(), mode: mode || null, what: what || null, n: typeof n === "number" ? n : null });
+    const m = more || {};
+    this.cloud.rpc("count_event", { kind: kind, dev: this.dev(), mode: mode || null, what: what || null, n: typeof n === "number" ? n : null,
+      ref: m.ref || null, deck: m.deck || null, tiles: typeof m.tiles === "number" ? m.tiles : null });
+  };
+  /* Round 9: each link that leaves the game carries a short random code (r), so a visit can be traced to the share that
+   * brought it and the counts can say which kinds of share bring new players. No name, no device: just the share. */
+  App.prototype.tagLink = function (link) {
+    if (!link) return [link, null];
+    try {
+      const u = new URL(link), a = new Uint32Array(6);
+      if (root.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else a.forEach((_, i) => { a[i] = Math.floor(Math.random() * 4294967295); });
+      const ref = Array.from(a, (x) => "abcdefghjkmnpqrstuvwxyz23456789"[x % 31]).join("");
+      u.searchParams.set("r", ref);
+      return [u.href, ref];
+    } catch (e) { return [link, null]; }
   };
 
   App.prototype.privacyText = function () {
     return this.cloud
-      ? [this.signInOn() ? tx("Your scores stay on this device unless you sign in") : tx("Your scores stay on this device"), tx("Plays and shares are counted with no names"), tx("In a game with friends, your first name and score are shared with them and deleted after 7 days")]
+      ? [this.signInOn() ? tx("Your scores stay on this device unless you sign in") : tx("Your scores stay on this device"), tx("Plays and shares are counted with no names"), tx("Friends you have played with can see if you played today's trivia"), tx("In a game with friends, your first name and score are shared with them and deleted after 7 days")]
       : [tx("Your scores stay on this device")];
   };
 
@@ -6584,6 +6717,43 @@
   };
   App.prototype.roomTouched = function () { if (this.room && !this.room.local) this.roomDrawChips(); };
 
+  /* His pick B, 10 Nov 2026: the people you've played with, your record against each, and whether they've played today's
+   * trivia, with Nudge to send them today's link. The list comes from the rooms you've been in (friends_today). */
+  App.prototype.friendsToday = async function (fresh) {
+    if (!this.cloud) return [];
+    const day = E.utcDay();
+    if (!fresh && this.friendsCache && this.friendsCache.day === day && Date.now() - this.friendsCache.at < 30000) return this.friendsCache.list;
+    const r = await this.cloud.rpc("friends_today", { dev: this.dev(), day: day });
+    const list = r.ok && Array.isArray(r.data) ? r.data : [];
+    this.friendsCache = { day: day, at: Date.now(), list: list };
+    return list;
+  };
+  const recordText = (f) => f.name + " " + f.lost + " \u00b7 " + tx("You") + " " + f.won;
+  App.prototype.friendsList = function () {
+    const box = h("section", { class: "ru-friendlist", "aria-label": tx("Your friends"), hidden: true });
+    this.friendsToday(true).then((list) => {
+      if (!list.length || !box.isConnected) return;
+      const rows = list.slice(0, 12).map((f, i) => h("div", { class: "row", "data-friend": f.key },
+        avatar(f.name, i), h("span", { class: "tx" }, h("b", { text: f.name }), f.won + f.lost ? h("small", { text: recordText(f) }) : null),
+        f.played ? h("span", { class: "ru-played", text: tx("Played today") })
+          : h("button", { class: "ru-btn ru-btn-primary ru-poke", type: "button", "data-act": "nudge", text: tx("Nudge"), onclick: (e) => this.shareText(tx("Your turn: today's trivia"), this.linkWith({ p: "today" }), e.currentTarget, "nudge") })));
+      refill(box, h("div", { class: "ru-players" }, h("h2", { class: "ru-friends-h", text: tx("Your friends") }), rows));
+      box.hidden = false;
+    });
+    return box;
+  };
+  // The record between the two of you, on the end screen of a game for two, once you've both finished.
+  App.prototype.fillRecord = function (panel, v) {
+    const slot = panel.querySelector(".ru-record");
+    if (!slot || v.players.length !== 2 || !allFinished(v) || !this.cloud) return;
+    this.friendsToday(true).then((list) => {
+      const f = list.find((x) => (x.codes || []).indexOf(v.code) >= 0);
+      if (!f || !slot.isConnected || !(f.won + f.lost)) return;
+      slot.textContent = recordText(f);
+      slot.hidden = false;
+    });
+  };
+
   // ---- the end of a game: everyone in one list -------------------------------------------------------
 
   function ranked(v) {
@@ -6659,7 +6829,7 @@
     if (!r) return;
     this.stopRoomPoll();
     if (r.local) { this.passDone(res); return; }
-    this.note("end", "room", r.mode, res.score);
+    this.note("end", "room", r.mode, res.score, { deck: r.deck !== "all" ? r.deck : null, tiles: res.tiles });
     const v = r.view;
     const me = v.players.find((p) => p.me);
     const path = bits(res.marks);
@@ -6689,8 +6859,10 @@
     refill(panel,
       h("div", { class: "ru-end-head" }, h("div", null, h("h2", { id: "ru-end-title", text: this.resultTitle(v, mine) }), h("p", { class: "ru-end-sub", text: this.roomDeckName(v.mode, v.deck) + " · " + WAYS[v.mode].name + " · " + LEVEL_NAMES[v.level] }))),
       v.next ? h("div", { class: "ru-x-banner ru-invited", text: tx("{name} wants a rematch", { name: v.next_host || v.host }) }) : null,
+      v.players.length === 2 && !v.local && v.code ? h("p", { class: "ru-record", hidden: true }) : null,
       v.players.length <= 6 ? this.roomStacks(v) : this.resultList(v),
       this.resultButtons(v, board));
+    this.fillRecord(panel, v);
   };
   App.prototype.roomResultsDraw = function (v, mine, board) {
     if (!this.roomPanel || !this.roomPanel.isConnected) return;

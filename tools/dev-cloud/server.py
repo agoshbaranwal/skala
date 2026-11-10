@@ -82,7 +82,11 @@ def load_args():
                       from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public';""")
     for line in out.splitlines():
         name, many, argn, argt = line.split("|")
-        ARGS[name] = list(zip(argn.split(","), argt.split(","))) if argn else []
+        # A function can have an older and a newer version (count_event, room_update): know every argument either takes,
+        # so a call names exactly the ones it was given and Postgres picks the version that fits.
+        args = list(zip(argn.split(","), argt.split(","))) if argn else []
+        have = ARGS.get(name, [])
+        ARGS[name] = have + [a for a in args if a[0] not in [h[0] for h in have]]
         SETS[name] = many == "t"
 
 

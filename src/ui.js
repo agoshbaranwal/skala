@@ -536,6 +536,7 @@
     ]);
     this.watchHero();
     if (this.afterHome) this.afterHome();
+    if (this.st.get("starter", false) && !this.st.get("picked", null) && !(this.st.get("stats", {}).games || 0) && !this.via) setTimeout(() => { if (this.el.dataset.state === "home" && !this.st.get("picked", null)) this.firstPick(); }, 350);
   };
 
   // The small switch slides in only once the big one has scrolled away: never both on one screen.
@@ -559,9 +560,13 @@
     if (this.from === "streakpage" && this.streakPage) this.streakPage(); else this.home();
   };
 
+  /* Round 9 (his yes to the research): a brand-new player's first 3 games are on Easy, then Medium, unless they choose
+   * a difficulty themselves. "starter" marks a device that had never played when this arrived; nobody else changes. */
+  App.prototype.isStarter = function () { return !!this.st.get("starter", false) && (this.st.get("stats", {}).games || 0) < 3; };
   App.prototype.level = function () {
-    const l = this.st.get("level", "normal");
-    return E.LEVELS[l] ? l : "normal";
+    const l = this.st.get("level", null);
+    if (E.LEVELS[l]) return l;
+    return this.isStarter() ? "easy" : "normal";
   };
 
   // Best streaks are kept per level; Medium keeps the one saved before levels existed.
@@ -683,10 +688,41 @@
   // The big Play: the way chosen, on something you haven't just played.
   App.prototype.playAny = function (from) {
     const w = this.way();
+    // A new player's first games come from categories most people can reason about (the subject they picked first).
+    if (this.isStarter()) {
+      const recent = this.st.get("recent", []).slice(0, 2), ids = FIRST[this.st.get("picked", "")] || FOR_YOU.slice(0, 6);
+      const pool = ids.map((id) => this.decks.find((d) => d.id === id)).filter((d) => d && recent.indexOf(d.id) < 0);
+      const dk = pool[0] || this.decks.find((d) => d.id === ids[0]);
+      if (dk) { this.playCategory(dk, from); return; }
+    }
     if (w === "rush" && this.rush) { this.zoom(from, () => this.rush({})); return; }
     if (w === "tot" && this.tot) { this.zoom(from, () => this.tot({})); return; }
     const recent = this.st.get("recent", []).slice(0, 6), fresh = this.decks.filter((d) => recent.indexOf(d.id) < 0), list = fresh.length ? fresh : this.decks;
     this.playCategory(list[Math.floor(Math.random() * list.length)], from);
+  };
+  /* His pick B, 10 Nov 2026: on a first visit only, "What do you like?" with six subjects and "Not now". A tap starts a
+   * game in that subject's most familiar category; the first games stay in it. */
+  const FIRST = { "Sport": ["transfers", "cricketruns", "olympics"], "Film and TV": ["boxoffice", "films"], "Music": ["streams", "songs", "albumsales"],
+    "Games": ["gamesales", "videogames"], "Celebrities": ["followers", "networth", "birthdays"], "World": ["population", "height", "area"] };
+  App.prototype.firstPick = function () {
+    const groups = this.groups(), subjects = Object.keys(FIRST).filter((s) => groups.some((g) => g.name === s) && this.decks.some((d) => d.id === FIRST[s][0]));
+    if (!subjects.length) return;
+    let close;
+    const pick = (s, btn) => {
+      this.st.set("picked", s); this.st.set("subject", s);
+      close();
+      const dk = this.decks.find((d) => d.id === FIRST[s][0]);
+      if (dk) this.playCategory(dk, btn);
+    };
+    const panel = h("section", { class: "ru-sheet ru-firstpick", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-fp-title" },
+      h("div", { class: "grab", "aria-hidden": "true" }),
+      h("h2", { id: "ru-fp-title", text: tx("What do you like?") }),
+      h("p", { class: "ru-fp-sub", text: tx("Tap one to start") }),
+      h("div", { class: "ru-fpgrid" }, subjects.map((s) => h("button", { class: "ru-cat", type: "button", "data-subject": s, onclick: (e) => pick(s, e.currentTarget) },
+        win(FIRST[s][0], 64), h("span", { class: "ru-cat-name", text: tx(s) })))),
+      h("button", { class: "ru-link ru-sheetalt ru-fpskip", type: "button", "data-act": "not-now", text: tx("Not now"), onclick: () => { this.st.set("picked", "none"); close(); } }));
+    close = this.overlay(panel, () => { if (!this.st.get("picked", null)) this.st.set("picked", "none"); }, false);
+    requestAnimationFrame(() => panel.querySelectorAll(".ru-cat-name").forEach((n) => fitName(n, 11)));
   };
   App.prototype.bestOfWay = function (w, level) {
     if (w === "rush" || w === "tot") return this.bestIn(w, level, "all");
@@ -809,6 +845,19 @@
     return sec;
   };
 
+  /* What a search can find a category by: its name and what it measures, its subject, words people type for it ("football",
+   * "movies"), and the names on its tiles, so "Messi" or "Marvel" finds the categories they're in. */
+  const WORDS = { Sport: "sport sports", "Film and TV": "film films movie movies cinema tv television bollywood", Music: "music song songs singer album",
+    Games: "game games video gaming", Celebrities: "celebrity celebrities famous people star stars", World: "world country countries city cities place places",
+    History: "history old dates year years", "Nature and science": "nature science animal animals space planet", "Food and drink": "food drink drinks eat",
+    "Everyday things": "everyday things money price" };
+  const DECK_WORDS = { transfers: "football soccer transfer", cricketruns: "cricket ipl", olympics: "olympic olympics medal gold", nbapoints: "basketball nba",
+    tennisprize: "tennis", f1points: "formula one f1 racing cars", stadiums: "football soccer stadium", boxoffice: "marvel hollywood box office", followers: "instagram",
+    streams: "spotify", gamesales: "playstation nintendo xbox", population: "people" };
+  App.prototype.findWords = function (dk, group) {
+    return [dk.name, dk.property || "", tx(group.name), WORDS[group.name] || "", DECK_WORDS[dk.id] || "", (dk.cards || []).map((c) => c.label).join(" ")].join(" ").toLowerCase();
+  };
+
   App.prototype.categoryGrid = function (w, level) {
     const groups = this.groups();
     const cards = [], sections = [];
@@ -836,7 +885,7 @@
   App.prototype.catButton = function (dk, level, group, w, quick) {
     w = w || this.way();
     const best = this.bestIn(w, level, dk.id), medal = w === "classic" ? MEDALS.find(([n]) => best >= n) : null;
-    return h("button", { class: "ru-cat", type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": (dk.name + " " + (dk.property || "")).toLowerCase(),
+    return h("button", { class: "ru-cat", type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": this.findWords(dk, group),
       "aria-label": dk.name + (dk.top && dk.bottom ? ": " + rangeOf(dk) : "") + (best ? ", " + (w === "rush" ? tx("best {n} right in Rush", { n: best }) : w === "tot" ? tx("best {n} in a row in Higher", { n: best }) : tx("best {n} in a row", { n: best })) + (medal ? ", " + medalName(medal[1]) : "") : ""),
       "data-quick": quick ? "true" : null, onclick: (e) => this.playCategory(dk, e.currentTarget) },
       win(dk.id, 64),
@@ -2438,7 +2487,8 @@
     }
     // What the buttons do depends on what you just played.
     const button = (cls, text, act, fn) => h("button", { class: "ru-btn" + cls, type: "button", text: text, "data-act": act, onclick: fn });
-    const shareBtn = (cls, text) => { const data = this.shareFor(score, list); return button(cls, text, "share", (e) => this.share(data, e.currentTarget)); };
+    // Today's result is built again at the tap: how it compares with everyone else's arrives a moment after the end.
+    const shareBtn = (cls, text) => { const data = this.shareFor(score, list); return button(cls, text, "share", (e) => this.share(mode === "daily" ? this.shareFor(score, list) : data, e.currentTarget)); };
     const main = mode === "daily" ? shareBtn(" ru-btn-primary", tx("Share"))
       : mode === "practice" ? button(" ru-btn-primary", tx("Back to Learned"), "notebook-back", () => this.notebook())
       : given ? shareBtn(" ru-btn-primary", tx("Challenge back"))
@@ -2462,11 +2512,14 @@
           button("", tx("See path"), "path", () => this.seePath(dim)),
           button("", tx("Home"), "home", () => this.home()))),
       this.endExtras ? this.endExtras(mode) : null);
-    if (this.note) this.note("end", mode, null, score);
+    // Which category the game ended in and how many tiles were placed; today's puzzle also says which day it was.
+    if (this.note) this.note("end", mode, mode === "daily" && !this.daily.past ? this.daily.day : null, mode === "daily" ? g.score : score,
+      { deck: tour ? (tour.stops[Math.max(0, tour.at - 1)] || deck).id : deck.id, tiles: tour ? tour.marks.length : g.placements.length });
     this.overlay(panel, () => this.home(), true);
     const dim = panel.parentElement;
     if (this.gameDone) this.gameDone(mode);
     this.say(title);
+    if (mode === "daily" && !this.daily.past && this.cloud) this.dailyStanding(panel, g.score);
   };
 
   // The tile missed by the most, with its number and fact: the surprise is the reason to play.
@@ -2543,10 +2596,37 @@
   const squares = (marks, offs) => marks.map((ok, i) => (ok ? "\u{1F7E9}" : offs && offs[i] === 1 ? "\u{1F7E8}" : "\u{1F7E5}")).join("");
   const tickRow = (list) => squares(list);
   // A link to today's puzzle opens straight into it (his pick, 8 Nov 2026).
+  /* His pick B, 10 Nov 2026: how today went against everyone else who played it. "Top 30% today" and "Better than 72% of
+   * today's players"; on a bad day, the comfort that many found it hard too. Only with at least 5 other players. */
+  App.prototype.dailyStanding = async function (panel, score) {
+    const day = this.daily.day, r = await this.cloud.rpc("daily_standing", { day: day, score: score, dev: this.dev() });
+    if (!r.ok || !r.data || !panel.isConnected) return;
+    const d = r.data, n = d.players;
+    if (!n || n < 5) return;
+    const better = Math.round((100 * d.below) / n), above = n - d.atOrBelow, band = [1, 5, 10, 20, 30, 40, 50].find((b) => b >= Math.ceil((100 * (above + 1)) / (n + 1)));
+    const company = Math.round((100 * d.atOrBelow) / n);
+    let box = null, label = null, line = null;
+    if (better >= 40) {
+      label = band ? tx("Top {n}% today", { n: band }) : null;
+      line = tx("Better than {n}% of today's players", { n: better });
+      box = h("div", { class: "ru-stand" }, label ? h("span", { class: "ru-standchip", text: label }) : null,
+        h("p", { class: "ru-standline" }, rich("Better than {n}% of today's players", { n: h("b", { text: String(better) }) })));
+    } else if (company >= 30) {
+      line = tx("A hard one: {n}% of today's players got {score} or fewer", { n: company, score: score });
+      box = h("div", { class: "ru-stand hard" }, h("p", { class: "ru-standline" }, rich("A hard one: {n}% of today's players got {score} or fewer", { n: h("b", { text: String(company) }), score: String(score) })));
+    }
+    if (!box) return;
+    this.standing = { day: day, no: this.daily.no, label: label, line: line };
+    this.st.set("standing", this.standing); // so Share on the home screen carries it later today too
+    const after = panel.querySelector(".ru-marks") || panel.querySelector(".ru-end-head");
+    if (after) after.after(box);
+  };
   App.prototype.dailyShare = function (no, deck, r) {
+    const saved = this.standing || this.st.get("standing", null), stand = saved && saved.no === no ? saved : null;
     const base = this.shareLink(), what = deck.top && deck.bottom ? rangeOf(deck) : deck.name, heading = this.o.title + " " + tx("No. {n}", { n: no });
     return { kind: "daily", link: base ? base + "?p=today" + (I.lang !== "en" ? "&hl=" + I.lang : "") : "", heading: heading, name: what, big: r.score + "/" + r.length, score: tx("{a} of {b}", { a: r.score, b: r.length }), marks: r.marks, offs: r.offs || null,
-      ask: tx("Can you beat it?"), text: heading + ": " + what + "\n" + r.score + "/" + r.length + " " + squares(r.marks, r.offs) };
+      ask: tx("Can you beat it?"), standing: stand ? stand.label || stand.line : null,
+      text: heading + ": " + what + "\n" + r.score + "/" + r.length + " " + squares(r.marks, r.offs) + (stand ? "\n" + (stand.label || stand.line) : "") };
   };
   // What a finished game shares. Anything but a daily carries its own tiles, so the
   // link gives a friend the same game.
@@ -2627,13 +2707,28 @@
       box(left + (i % 8) * (size + gap), top + r * (size + gap), size, size, 18, col);
     });
     void per;
+    // How today went beside everyone else: a label as the same yellow pill as the end screen; a sentence on up to two lines.
+    if (data.standing) {
+      const said = String(data.standing); x.textAlign = "center"; x.font = font(800, 50);
+      if (x.measureText(said).width <= cw - 200) {
+        const pw = x.measureText(said).width + 84; box((W - pw) / 2, cy + 924, pw, 88, 44, "#FFF1C2");
+        x.fillStyle = "#7A5500"; x.fillText(said, W / 2, cy + 986);
+      } else {
+        x.font = font(700, 42); x.fillStyle = "#5C5677";
+        const sep = /\s/.test(said) ? " " : "", ws = sep ? said.split(" ") : Array.from(said), out = []; let ln = ""; // Japanese and Chinese break anywhere
+        ws.forEach((w) => { const t = ln ? ln + sep + w : w; if (x.measureText(t).width > cw - 120 && ln) { out.push(ln); ln = w; } else ln = t; });
+        out.push(ln);
+        out.slice(0, 2).forEach((l, i) => x.fillText(l, W / 2, cy + 962 + i * 52, cw - 80));
+      }
+    }
     x.textAlign = "center"; x.fillStyle = "#FFFFFF"; x.font = font(800, 84); x.fillText(data.askShort || data.ask || tx("Can you beat me?"), W / 2, 1590);
     x.fillStyle = "#FFD23F"; x.font = font(800, 60); x.fillText("triviw.vercel.app", W / 2, 1690);
   }
 
   App.prototype.share = async function (data, btn) {
-    if (this.note) this.note("share", null, data.kind || this.mode);
-    const old = btn.textContent, link = data.link !== undefined ? data.link : this.shareLink();
+    const [link, ref] = this.tagLink(data.link !== undefined ? data.link : this.shareLink());
+    if (this.note) this.note("share", null, data.kind || this.mode, null, { ref: ref });
+    const old = btn.textContent;
     const text = data.text + (link ? "\n" + (data.ask || tx("Can you beat me?")) + " " + link : "");
     const copied = async () => { await navigator.clipboard.writeText(text); btn.textContent = tx("Copied"); setTimeout(() => { btn.textContent = old; }, 2000); };
     if (root.TriviwNative && root.TriviwNative.on) {
@@ -2774,6 +2869,7 @@
           canVibrate() ? sw("vibrate", tx("Vibration"), vibrateOn, () => { this.setVibrate(!vibrateOn); draw("vibrate"); }) : null,
           sw("facts", tx("Show the fact after each tile"), facts, () => { this.st.set("facts", !facts); if (facts) this.dismissFact(); draw("facts"); }),
           sw("motion", tx("Less motion"), less, () => { this.setMotion(!less); draw("motion"); }),
+          this.el.dataset.state === "tot" ? sw("film", tx("Film mode"), this.st.get("film", false) === true, () => { this.setFilm(this.st.get("film", false) !== true); draw("film"); }) : null,
           sw("theme", tx("Dark theme"), dark, () => { this.setTheme(!dark); draw("theme"); }),
           this.langSheet ? this.langRow() : null,
           this.o.reportEmail ? h("button", { class: "ru-row", type: "button", "data-act": "feedback", onclick: () => this.sendFeedback() }, h("span", { class: "tx" }, h("b", { text: tx("Send feedback") })), icon(PATH.next, 18, "currentColor", 2.4)) : null));

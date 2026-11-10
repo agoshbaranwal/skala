@@ -434,3 +434,54 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-stacks .n { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; font-size: 15px; }
 .ru-stacks small { font-weight: 700; font-size: 12px; opacity: 0.7; text-align: center; }
 .ru[data-theme="dark"] .ru-stacks .t.no { background: rgba(255, 255, 255, 0.2); }
+
+/* Round 9 (10 Nov 2026) ------------------------------------------------------------------------------ */
+/* Today's trivia beside everyone else's (his pick B): a label and one line under the squares. */
+.ru-stand { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 2px 0 4px; text-align: center; }
+.ru-standchip { display: inline-flex; align-items: center; min-height: 34px; padding: 0 15px; border-radius: 999px; background: #FFF1C2; color: #7A5500; font-weight: 800; font-size: 16px; letter-spacing: -0.2px; }
+.ru-standline { margin: 0; max-width: 34ch; font-weight: 600; font-size: 15px; line-height: 1.35; color: var(--ru-card-muted); text-wrap: balance; }
+.ru-stand.hard .ru-standline { color: var(--ru-card-ink); font-weight: 700; }
+
+/* The first visit (his pick B): what do you like? Six subjects, three to a row. */
+.ru-firstpick h2 { margin: 6px 0 0; text-align: center; font-weight: 800; font-size: 26px; letter-spacing: -0.6px; line-height: 1.1; }
+.ru-fp-sub { margin: -6px 0 0; text-align: center; font-weight: 500; font-size: 15px; color: var(--ru-muted); }
+.ru-fpgrid { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ru-fpgrid .ru-cat { flex: none; width: auto; min-width: 0; }
+/* A subject's name is never broken mid-word: it gets smaller to fit its card instead (fitName, in firstPick). */
+.ru-firstpick .ru-fpgrid .ru-cat-name { margin: 0 -4px; padding: 0; -webkit-hyphens: manual; hyphens: manual; } /* the card's whole width */
+
+/* Friends (his pick B): who you've played with, your record, and who has played today. */
+.ru-friendlist { margin: 4px 0 0; }
+.ru-friends-h { margin: 0; padding: 14px 0 8px; font-weight: 800; font-size: 19px; letter-spacing: -0.3px; line-height: 1.2; }
+/* A name and record are never cut to fit the button: on a narrow phone the button moves under them, to the right. */
+.ru-friendlist .row { min-height: 64px; flex-wrap: wrap; row-gap: 6px; padding: 8px 0; }
+.ru-friendlist .tx { flex: 1 1 auto; min-width: auto; max-width: calc(100% - 49px); display: flex; flex-direction: column; gap: 1px; }
+.ru-friendlist .ru-played, .ru-friendlist .ru-poke { margin-left: auto; }
+.ru-friendlist .tx b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; font-size: 17px; }
+.ru-friendlist .tx small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 13.5px; color: var(--ru-card-muted); }
+.ru-played { flex: none; display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: #E2F6E9; color: #17643A; font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+.ru-btn.ru-poke { flex: none; width: auto; min-height: 40px; padding: 0 16px; font-size: 15px; }
+.ru-record { align-self: center; width: fit-content; margin: 0 auto; padding: 7px 16px; border-radius: 999px; background: var(--ru-soft); text-align: center; font-weight: 800; font-size: 18px; letter-spacing: -0.3px; color: var(--ru-card-ink); font-variant-numeric: tabular-nums; }
+
+/* Film mode (his pick A): Higher as a clean upright screen to record. The score big at the top, the two cards,
+ * the address at the bottom; the header stays, faint, so Exit is still there. */
+.ru-filmscore, .ru-filmurl { display: none; }
+.ru[data-film="true"] .ru-x-tot .ru-filmscore { display: block; margin: -6px auto 2px; text-align: center; color: var(--ru-ink); font-weight: 800; font-size: 18px; line-height: 1.1; }
+.ru[data-film="true"] .ru-x-tot .ru-filmscore b { display: block; font-size: 84px; line-height: 0.95; letter-spacing: -3px; font-variant-numeric: tabular-nums; }
+.ru[data-film="true"] .ru-x-tot .ru-xinfo { opacity: 0.3; transition: opacity 160ms ease; }
+.ru[data-film="true"] .ru-x-tot .ru-xinfo:hover, .ru[data-film="true"] .ru-x-tot .ru-xinfo:focus-within { opacity: 1; }
+.ru[data-film="true"] .ru-x-tot .ru-xinfo .ru-streak { visibility: hidden; }
+.ru[data-film="true"] .ru-x-tot .ru-x-q h1 { font-size: 22px; letter-spacing: -0.4px; }
+.ru[data-film="true"] .ru-x-tot .ru-filmurl { display: block; margin: 0 auto; padding: 4px 0 2px; text-align: center; color: #FFD23F; font-weight: 800; font-size: 20px; letter-spacing: -0.2px; }
+@container rankup (min-width: 900px) {
+  /* Upright on a computer too: the phone's shape, in the middle of the window. */
+  .ru[data-film="true"] .ru-x.ru-x-tot > * { max-width: 480px; }
+  .ru[data-film="true"] .ru-x-tot .ru-title-level { display: none; } /* as on a phone: the narrow header keeps room for the name */
+  .ru[data-film="true"] .ru-x-tot .ru-x-pair { flex-direction: column; flex: 1; margin-top: 0; padding: 0; }
+  .ru[data-film="true"] .ru-x-tot .ru-x-pick b { font-size: 30px; }
+  .ru[data-film="true"] .ru-x-tot .ru-x-pick .val { font-size: 44px; }
+  .ru[data-film="true"] .ru-x-tot .ru-x-or { margin: -12px 0; width: 52px; height: 52px; font-size: 17px; }
+  .ru[data-film="true"] .ru-x-tot .ru-x-q h1 { font-size: 24px; }
+}
+
+.ru-standline b { font-weight: 800; color: var(--ru-card-ink); }

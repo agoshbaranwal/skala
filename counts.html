@@ -47,7 +47,8 @@
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
   const NAMES = { daily: "Today's trivia", classic: "Classic", tour: "World Tour", challenge: "A friend's challenge", practice: "Practice", rush: "Rush", tot: "This or that",
     knowme: "Know me", "knowme-score": "Know me score", "settle-make": "Settle it, started", "settle-rank": "Settle it, ranked from a link", "settle-table": "Settle it, passed the phone",
-    debate: "Settle it", "settle-debate": "Settle it, the debate", "settle-result": "Settle it, the news", "settle-final": "Settle it, the final order" };
+    debate: "Settle it", "settle-debate": "Settle it, the debate", "settle-result": "Settle it, the news", "settle-final": "Settle it, the final order",
+    nudge: "Nudge a friend", room: "Invite to play together", streak: "Streak", pass: "Pass the phone" };
   const nice = (k) => NAMES[k] || k;
   const table = (title, obj) => {
     const keys = Object.keys(obj || {}).sort((a, b) => obj[b] - obj[a]);
@@ -74,7 +75,28 @@
     t.append(head);
     (c.byDay || []).forEach((d) => { const tr = el("tr"); [d.day, d.devices, d.plays, d.shares, d.linkOpens].forEach((x) => tr.append(el("td", String(x)))); t.append(tr); });
     w.append(t); days.append(w);
-    out.replaceChildren(tiles, table("Games started, by kind", c.plays), table("Shares, by what was sent", c.shares), table("Visits from shared links, by kind", c.fromLinks), days);
+    // Round 9 (10 Nov 2026): how new players get on, which shares bring people, and what each category does.
+    const names = await fetch("dist/decks.json").then((x) => x.json()).then((x) => Object.fromEntries((x.decks || x).map((d) => [d.id, d.name]))).catch(() => ({}));
+    const pct = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "not yet");
+    const np = c.newPlayers || {}, fresh = el("div"), ft = el("div", undefined, "tiles");
+    fresh.append(el("h2", "New players"));
+    [[np.count || 0, "new players"], [pct(np.secondGame || 0, np.count || 0), "played a second game"],
+     [pct(np.nextDay || 0, np.eligibleNextDay || 0), "came back the next day (of " + (np.eligibleNextDay || 0) + ")"],
+     [pct(np.week || 0, np.eligibleWeek || 0), "came back a week later (of " + (np.eligibleWeek || 0) + ")"]]
+      .forEach(([n, words]) => { const t = el("div", undefined, "tile"); t.append(el("b", String(n)), el("span", words)); ft.append(t); });
+    fresh.append(ft);
+    const rows = (title, list, heads, cells) => {
+      const box = el("div"); box.append(el("h2", title));
+      if (!list || !list.length) { box.append(el("p", "None yet.")); return box; }
+      const t = el("table"), head = el("tr"), w = el("div", undefined, "wrap");
+      heads.forEach((x) => head.append(el("th", x))); t.append(head);
+      list.forEach((d) => { const tr = el("tr"); cells(d).forEach((x) => tr.append(el("td", String(x === null || x === undefined ? "" : x)))); t.append(tr); });
+      w.append(t); box.append(w); return box;
+    };
+    const decks = rows("Categories, games finished", c.byDeck, ["Category", "Games", "Average score", "Average tiles"], (d) => [names[d.deck] || d.deck, d.games, d.avgScore, d.avgTiles]);
+    const firsts = rows("A new player's first game", c.firstGames, ["Category", "Players", "Average score"], (d) => [names[d.deck] || d.deck, d.players, d.avgScore]);
+    out.replaceChildren(tiles, fresh, table("Games started, by kind", c.plays), table("Shares, by what was sent", c.shares), table("Visits a share brought, by what was sent", c.sharesBrought),
+      table("Visits from shared links, by kind", c.fromLinks), decks, firsts, days);
   }
   document.getElementById("f").addEventListener("submit", (e) => { e.preventDefault(); show(); });
   if (keyIn.value) show();

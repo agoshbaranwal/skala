@@ -661,14 +661,18 @@ def sign_in_by_email(c, email):
 def account():
     """Signing in is optional; progress follows you; two devices merge safely; the token
     renews; Google; sign out; delete my account; the nudge after the first daily.
-    Signing in is switched off on the site for now (testing phase); everything behind the switch stays checked."""
+    His pick, 10 Nov 2026: signing in is turned on for the site (never required); the iPhone app still doesn't ask."""
     with phone() as c:
         fresh(c); tap(c, ".ru-tab[data-tab=you]"); wait_state(c, "you")
-        check(not c.eval("return !!document.querySelector('.ru-account')"), "with the switch off, nobody is asked to sign in")
+        check(c.eval("return !!document.querySelector('.ru-account')"), "the site offers signing in on You, with no switch set by hand")
     was = _cdp.INIT_SCRIPT
-    _cdp.INIT_SCRIPT = (was or "") + "; window.TRIVIW_SIGNIN = true;"
-    try: account_on()
+    _cdp.INIT_SCRIPT = (was or "") + "; window.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'ios', Plugins: {} };"
+    try:
+        with phone() as c:
+            fresh(c); c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
+            check(not c.eval("return !!document.querySelector('.ru-account')"), "the iPhone app never asks anyone to sign in")
     finally: _cdp.INIT_SCRIPT = was
+    account_on()
 
 def account_on():
     email = "agosh.test@example.com"
@@ -757,7 +761,9 @@ def counts():
     check("counts01" in devs and all(re.fullmatch(r"[a-z0-9]{8}", d) for d in devs), "each count carries only a device's random code")
     names = sql("select count(*) from events where concat(kind, dev, mode, what) ~* '(asha|ravi|meena|kabir|kiran|example\\.com|@)'")
     check(names == "0", "no names or email addresses in the counts")
-    check(sql("select count(*) from events where kind = 'open' and n is not null") == "0", "a count with no number stores no number")
+    check(sql("select count(*) from events where kind = 'open' and n is not null and n <> 1") == "0", "a visit stores no number, except 1 on a device's first visit")
+    check(sql("select count(*) from events where kind in ('play', 'share') and n is not null") == "0", "a game started or a share stores no number")
+    check(sql("select count(*) from events where kind = 'open' and n = 1 and dev = 'counts01'") == "1", "a device's first visit is marked once")
     with Chrome(1280, 900) as c:
         c.goto(BASE + "counts.html", settle=0.5)
         type_in(c, "#key", "wrong")
@@ -1108,6 +1114,8 @@ def gone():
     timer shows tenths; the new category names say what's compared."""
     with phone() as c:
         c.goto(BASE + "config.js", settle=0.05); c.eval("localStorage.clear(); return 1"); c.goto(BASE, settle=1.2)
+        check(c.eval("return !!document.querySelector('.ru-fpskip')"), "a brand-new player is first asked what they like")
+        tap(c, ".ru-fpskip", wait=0.5, what="Not now")
         play_way(c, "classic", "price"); wait_state(c, "ready"); time.sleep(0.6)
         check(not c.eval("return !!document.querySelector('.ru-hints, .ru-hint, .ru-tool, .ru-stars')"), "the first game has no tutorial, and no star buttons")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.3)
@@ -1520,6 +1528,9 @@ def rooms():
         check("Still playing" not in text_of(a, ".ru-stacks"), "Asha's list fills in by itself")
         ta, tb = text_of(a, "#ru-end-title"), text_of(b, "#ru-end-title")
         check(ta == "You won" and tb == "Asha won", "both phones agree who won (%s / %s)" % (ta, tb))
+        t0 = time.time()
+        while time.time() - t0 < 5 and not text_of(a, ".ru-record"): time.sleep(0.2)
+        check(text_of(a, ".ru-record") == "Rahul 0 \u00b7 You 1" and text_of(b, ".ru-record") == "Asha 1 \u00b7 You 0", "a game for two shows the record between you (%s / %s)" % (text_of(a, ".ru-record"), text_of(b, ".ru-record")))
         rows = a.eval("return [...document.querySelectorAll('.ru-stacks .col')].map(c => [c.querySelector('.n').textContent, +c.querySelector('.sc').textContent, c.querySelectorAll('.t').length - c.querySelectorAll('.t.no').length, c.querySelectorAll('.t.no').length])")
         check(rows and rows[0][:2] == ["You", 2] and rows[1][0] == "Rahul", "the towers are in order, best first %s" % rows)
         check(rows and rows[0][2] == 2 and rows[0][3] == 3 and rows[1][3] == 3 and rows[1][2] == rows[1][1], "and every answer is a tile, right ones coloured, the three wrong ones dark %s" % rows)
@@ -1787,7 +1798,184 @@ def names_fit():
     finally:
         _cdp.INIT_SCRIPT = was
 
-PARTS = {"subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
+def round9():
+    """Round 9 (10 Nov 2026, his picks): a first visit asks what you like and starts on Easy; today's result beside
+    everyone else's; friends with your record, who has played today, and Nudge; film mode; search by everyday words;
+    a code on every shared link, so the counts can tell which shares bring people; the counts page shows it all."""
+    NEW = "localStorage.clear(); return 1"
+    def first_visit(c, url=BASE):
+        c.goto("about:blank", settle=0.05); c.goto(BASE + "config.js", settle=0.05); c.eval(NEW)
+        c.goto(url, settle=0.1); t0 = time.time()
+        while time.time() - t0 < 8 and ru_state(c) in (None, "loading"): time.sleep(0.06)
+        time.sleep(0.9)
+    sheet = lambda c: c.eval("return !!document.querySelector('.ru-firstpick')")
+    # The first visit: six subjects; a pick starts that subject's first category, on Easy.
+    with phone() as c:
+        first_visit(c)
+        subj = c.eval("return [...document.querySelectorAll('.ru-firstpick [data-subject]')].map(b => b.dataset.subject)")
+        check(text_of(c, "#ru-fp-title") == "What do you like?" and len(subj) == 6, "a first visit asks what you like, with six subjects %s" % subj)
+        check(store(c, "starter") is True, "and the device is marked as new")
+        shot(c, "r9-firstpick")
+        tap(c, ".ru-firstpick [data-subject='Sport']", what="Sport"); wait_state(c, "ready"); time.sleep(0.3)
+        check(text_of(c, ".ru-title") == DECKS["transfers"]["name"], "Sport starts %s (%s)" % (DECKS["transfers"]["name"], text_of(c, ".ru-title")))
+        check(c.eval("return document.querySelector('.ru-title-level').getAttribute('aria-label')") == "Difficulty: Easy", "on Easy")
+        check(store(c, "picked") == "Sport" and store(c, "level") is None, "the pick is kept; no difficulty is fixed for later")
+        c.eval("localStorage.setItem('rankup:rankup:stats', JSON.stringify({games: 3, tiles: 20, right: 12})); return 1")
+        c.goto(BASE, settle=0.3); wait_state(c, "home")
+        check(c.eval("return document.querySelector('.ru-lvlbtn').getAttribute('aria-label')") == "Difficulty: Medium", "after three games the game is on Medium")
+        check(not sheet(c), "and the question never comes back")
+    # Subject names in long-word languages, on a small phone: smaller to fit their card, never broken mid-word.
+    with Chrome(320, 640, mobile=True) as c:
+        c.resize(320, 640, mobile=True, dpr=2)
+        for lang in ("ru", "nl", "de"):
+            c.goto("about:blank", settle=0.05); c.goto(BASE + "config.js", settle=0.05)
+            c.eval("localStorage.clear(); localStorage.setItem('rankup:rankup:lang', '\"%s\"'); return 1" % lang)
+            c.goto(BASE, settle=0.1); t0 = time.time()
+            while time.time() - t0 < 8 and not sheet(c): time.sleep(0.1)
+            time.sleep(0.5)
+            bad = c.eval("""return [...document.querySelectorAll('.ru-fpgrid .ru-cat-name')].filter(n => n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 1
+              || getComputedStyle(n).hyphens === 'auto').map(n => [n.textContent, n.scrollWidth, n.clientWidth, n.scrollHeight, n.clientHeight, getComputedStyle(n).hyphens, n.style.fontSize])""")
+            check(sheet(c) and bad == [], "in %s on a 320 phone every subject's name fits its card, whole %s" % (lang, bad))
+    with phone() as c:
+        first_visit(c)
+        tap(c, ".ru-firstpick [data-act=not-now]", what="Not now"); time.sleep(0.4)
+        check(not sheet(c) and store(c, "picked") == "none" and ru_state(c) == "home", "Not now closes it and stays home")
+        c.goto(BASE, settle=0.3); wait_state(c, "home"); time.sleep(0.8)
+        check(not sheet(c), "Not now is remembered")
+        first_visit(c, BASE + "?p=today")
+        check(ru_state(c) == "ready" and not sheet(c), "someone who came by a link goes straight into the game, unasked")
+        fresh(c); time.sleep(0.8)
+        check(not sheet(c) and store(c, "starter") is None, "someone who has played before is never asked, and isn't new")
+    # Today's result beside everyone else's.
+    with phone() as c:
+        fresh(c); day = c.eval("return RankUpEngine.utcDay()")
+    sql("delete from events where kind = 'end' and mode = 'daily'")
+    sql("insert into events (kind, dev, mode, what, n) select 'end', 'std' || lpad(g::text, 5, '0'), 'daily', '%s', case when g <= 10 then 0 else 4 end from generate_series(1, 20) g" % day)
+    sql("insert into events (kind, dev, mode, what, n, at) values ('end', 'std00011', 'daily', '%s', 8, now() - interval '1 hour')" % day)
+    sql("insert into events (kind, dev, mode, what, n, at) values ('end', 'stdold01', 'daily', '%s', 8, now() - interval '5 days')" % day)
+    st, d = rpc("daily_standing", {"day": day, "score": 5, "dev": "std00002"})
+    check(st == 200 and d["players"] == 19 and d["below"] == 19 and d["most"] == 4, "each other device counts once by its latest result; your own and old ones don't (%s)" % d)
+    def play_daily(c, right):
+        wait_state(c, "ready")
+        for _ in range(12):
+            if ru_state(c) == "over": break
+            place(c, right, 0.9)
+        return wait_state(c, "over", 4)
+    for right, want in ((True, ("Top 5% today", "Better than 100% of today's players")), (False, ("A hard one: 48% of today's players got 0 or fewer",))):
+        with phone() as c:
+            fresh(c, url=BASE + "?p=today", dev="stand00" + ("1" if right else "2"))
+            check(play_daily(c, right), "today's puzzle played to the end, every tile %s" % ("right" if right else "wrong")); time.sleep(1.4)
+            line = text_of(c, ".ru-stand")
+            check(all(w in line for w in want), "the end says how it compares (%s)" % line.replace("\n", " / "))
+            moment_away(c); shot(c, "r9-standing-" + ("good" if right else "hard"))
+            catch(c); tap(c, ".ru-panel [data-act=share]", what="Share"); msg = sent(c) or ""
+            check(want[0] in msg, "and the shared text carries it (%s)" % msg.replace("\n", " / "))
+            if right:
+                c.goto(BASE, settle=0.4); wait_state(c, "home")
+                catch(c); tap(c, "[data-act=daily-share]", what="Share on the home screen"); msg = sent(c) or ""
+                check(want[0] in msg, "Share on the home screen carries it later too (%s)" % msg.replace("\n", " / "))
+    sql("delete from events where kind = 'end' and mode = 'daily' and dev not in ('std00001', 'std00002', 'std00003')")
+    with phone() as c:
+        fresh(c, url=BASE + "?p=today", dev="stand003"); play_daily(c, True); time.sleep(1.4)
+        check(not c.eval("return !!document.querySelector('.ru-stand')"), "with fewer than five others, no comparison is shown")
+    # Friends: who you've played with, your record, who has played today, and Nudge.
+    me, asha, ravi = "frme0001", "frfa0001", "frfb0001"  # device codes carry no names (the counts check looks)
+    sql("""insert into rooms (code, mode, deck, level, seed, host_dev, host_name, started, created_at) values
+      ('r9aaa2','classic','boxoffice','normal',11,'%(a)s','Asha',true, now() - interval '2 days'),
+      ('r9aaa3','rush','transfers','normal',12,'%(m)s','Kiran',true, now() - interval '1 day'),
+      ('r9aaa4','classic','songs','normal',13,'%(r)s','Ravi',true, now() - interval '3 hours'),
+      ('r9aaa5','classic','songs','normal',14,'%(r)s','Ravi',true, now() - interval '70 days')""" % {"a": asha, "m": me, "r": ravi})
+    sql("""insert into room_players (code, dev, name, state, score, tiles, path, joined_at, updated_at) values
+      ('r9aaa2','%(a)s','Asha','done',7,8,'', now() - interval '2 days', now() - interval '2 days'),
+      ('r9aaa2','%(m)s','Kiran','done',5,8,'', now() - interval '2 days', now() - interval '2 days'),
+      ('r9aaa3','%(a)s','Asha','done',9,9,'', now() - interval '1 day', now() - interval '1 day'),
+      ('r9aaa3','%(m)s','Kiran','done',12,12,'', now() - interval '1 day', now() - interval '1 day'),
+      ('r9aaa4','%(r)s','Ravi','done',4,8,'', now() - interval '3 hours', now() - interval '3 hours'),
+      ('r9aaa4','%(m)s','Kiran','done',6,8,'', now() - interval '3 hours', now() - interval '3 hours'),
+      ('r9aaa5','%(r)s','Ravi','done',9,8,'', now() - interval '70 days', now() - interval '70 days'),
+      ('r9aaa5','%(m)s','Kiran','done',1,8,'', now() - interval '70 days', now() - interval '70 days')""" % {"a": asha, "m": me, "r": ravi})
+    sql("insert into events (kind, dev, mode, what, n) values ('end', '%s', 'daily', '%s', 6)" % (asha, day))
+    st, f = rpc("friends_today", {"dev": me, "day": day})
+    check(st == 200 and not any(asha in json.dumps(x) or ravi in json.dumps(x) for x in f), "a friend's own device code is never handed out")
+    with phone() as c:
+        fresh(c, dev=me); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(1.2)
+        rows = c.eval("return [...document.querySelectorAll('.ru-friendlist .row')].map(r => [r.querySelector('b').textContent, (r.querySelector('small') || {}).textContent || '', !!r.querySelector('.ru-played'), !!r.querySelector('[data-act=nudge]')])")
+        check(rows == [["Ravi", "Ravi 0 · You 1", False, True], ["Asha", "Asha 1 · You 1", True, False]],
+              "Your friends: newest first, each with your record; Played today, or Nudge (a room older than 60 days doesn't count) %s" % rows)
+        check(c.eval("return document.documentElement.scrollWidth") <= 390, "the list is no wider than the phone")
+        shot(c, "r9-friends")
+        catch(c); tap(c, ".ru-friendlist [data-act=nudge]", what="Nudge"); msg = sent(c) or ""
+        ref = re.search(r"[?&]r=([a-z0-9]{6,12})", msg)
+        check("Your turn: today's trivia" in msg and "p=today" in msg and bool(ref), "Nudge sends today's link, with a code of its own (%s)" % msg.replace("\n", " / "))
+        fresh(c, dev="frnone01"); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(1.0)
+        check(not c.eval("const f = document.querySelector('.ru-friendlist'); return !!f && !f.hidden"), "someone with no rooms yet sees no empty list")
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
+    # A shared link's code: a new player who opens it is counted against the kind of share that brought them.
+    if ref:
+        st, cn = rpc("counts", {"secret": COUNTS_KEY, "days": 30}); brought = (cn.get("sharesBrought", {}) if st == 200 else {}).get("nudge", 0)
+        with phone() as c:
+            first_visit(c, msg.split()[-1] if msg.split()[-1].startswith("http") else re.search(r"https?://\S+", msg).group(0)); time.sleep(0.6)
+        got = sql("select ref || ':' || coalesce(n::text, '') from events where kind = 'open' and ref = '%s'" % ref.group(1))
+        check(got == ref.group(1) + ":1", "opening it is counted once, as a first visit, with the link's code (%s)" % got)
+        st, cn = rpc("counts", {"secret": COUNTS_KEY, "days": 30})
+        check(st == 200 and cn.get("sharesBrought", {}).get("nudge", 0) == brought + 1, "the counts say the nudge brought one new player (%s)" % (cn.get("sharesBrought") if st == 200 else st))
+        check(st == 200 and any(x["deck"] for x in cn.get("byDeck", [])) and "eligibleNextDay" in cn.get("newPlayers", {}) and isinstance(cn.get("firstGames"), list),
+              "and they hold each category's games, how new players get on, and their first games")
+    # Film mode: Higher as a clean screen to record.
+    with phone() as c:
+        fresh(c); play_way(c, "tot", "height"); wait_state(c, "tot"); time.sleep(0.4)
+        shown = lambda: c.eval("return ['.ru-filmscore', '.ru-filmurl'].map(s => getComputedStyle(document.querySelector(s)).display !== 'none')")
+        check(shown() == [False, False], "Higher looks as before until film mode is on")
+        tap(c, "[data-act=gear]", what="the gear"); time.sleep(0.3)
+        tap(c, ".ru-sheet [data-act=film]", what="Film mode"); time.sleep(0.3)
+        check(store(c, "film") is True and c.eval("return document.querySelector('.ru').dataset.film") == "true", "Film mode switches on from Higher's settings")
+        c.eval("document.querySelector('[data-act=close]') && document.querySelector('[data-act=close]').click(); return 1"); time.sleep(0.3)
+        check(shown() == [True, True], "the big score and the address show")
+        check(text_of(c, ".ru-filmscore b") == "0" and text_of(c, ".ru-filmurl") == "127.0.0.1:%d" % GAME, "the score, and the address people type (%s)" % text_of(c, ".ru-filmurl"))
+        names_ = c.eval("return ['https://triviw.vercel.app/go', 'https://triviw.vercel.app/', 'https://example.org/play/index.html'].map(Triviw.siteName)")
+        check(names_ == ["triviw.vercel.app", "triviw.vercel.app", "example.org/play"], "the live site's address shows without /go (%s)" % names_)
+        big = c.eval("return parseFloat(getComputedStyle(document.querySelector('.ru-filmscore b')).fontSize)")
+        check(big >= 64, "the score is big enough to read in a video (%spx)" % big)
+        shot(c, "r9-film")
+        c.resize(320, 640, mobile=True, dpr=2); time.sleep(0.4)
+        check(c.eval("return document.documentElement.scrollWidth") <= 320, "film mode fits a small phone")
+        c.resize(390, 844, mobile=True, dpr=2); time.sleep(0.3)
+        tap(c, "[data-act=exit]", what="Exit, faint but there"); wait_state(c, "home")
+        play_way(c, "classic", "height"); wait_state(c, "ready")
+        check(not c.eval("return !!document.querySelector('.ru-filmurl')"), "film mode touches only Higher")
+    with Chrome(1280, 900) as c:
+        fresh(c, extra={"film": True}); play_way(c, "tot", "height"); wait_state(c, "tot"); time.sleep(0.4)
+        w = c.eval("return document.querySelector('.ru-x-pair').getBoundingClientRect().width")
+        check(w <= 480 and c.eval("return getComputedStyle(document.querySelector('.ru-x-pair')).flexDirection") == "column", "on a computer film mode stays upright (%spx wide)" % w)
+        mids = c.eval("return ['.ru-filmscore', '.ru-x-pair', '.ru-filmurl', '.ru-xinfo'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return Math.round(r.left + r.width / 2); })")
+        check(max(mids) - min(mids) <= 2, "the score, the cards, the address and the header line up in one column (%s)" % mids)
+        cut = c.eval("const t = document.querySelector('.ru-x-tot .ru-title'); return t.scrollWidth > t.clientWidth + 1")
+        check(not cut, "the category's name isn't cut in the narrow header")
+    # Search by the words people type.
+    with phone() as c:
+        fresh(c)
+        tap(c, "[data-act=search]", what="Search")
+        def found(q):
+            type_in(c, ".ru-search-in", q); time.sleep(0.2)
+            return c.eval("return [...document.querySelectorAll('.ru-regions .ru-cat[data-deck]')].filter(b => !b.hidden && b.offsetParent).map(b => b.dataset.deck)")
+        for q, deck in (("cricket", "cricketruns"), ("movies", "boxoffice"), ("ronaldo", "transfers"), ("spotify", "streams"), ("basketball", "nbapoints")):
+            if deck in DECKS:
+                got = found(q)
+                check(deck in got, "searching “%s” finds %s %s" % (q, deck, got[:6]))
+    # The privacy note says what friends can see.
+    with phone() as c:
+        fresh(c); c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
+        c.eval("document.querySelector('[data-act=settings]').click(); return 1"); wait_state(c, "settings")
+        c.eval("const a = document.querySelector('[data-act=about]'); if (a) a.click(); return 1"); time.sleep(0.3)
+        check("Friends you have played with can see if you played today's trivia" in text_of(c, ".ru-about"), "About says friends can see if you played today")
+    # The counts page shows the new numbers.
+    with Chrome(1280, 900) as c:
+        c.goto(BASE + "counts.html#key=" + COUNTS_KEY, settle=1.5)
+        page = text_of(c)
+        check(all(w in page for w in ("New players", "Visits a share brought", "Categories, games finished", "A new player's first game")), "the counts page shows new players, what shares brought, and each category")
+        shot(c, "r9-counts")
+
+PARTS = {"round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "tot": tot, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
@@ -1854,9 +2042,20 @@ FAULTS = [
     ("today's box cuts a word in two again", CSS, 'html:not([lang="en"]) .ru-today .ru-btn-primary { padding: 0 13px; font-size: 16px; }', 'html:not([lang="en"]) .ru-today .ru-btn-primary { padding: 0 34px; font-size: 19px; }', "langs_wide"),
     ("a long name is cut on the road's tiles", JS, 'if (entry.card.label.length > 15) fitName(it.el.querySelector(".l"), MIN_LABEL_PX);', "", "names_fit"),
     ("a long name is cut in the tray", JS, 'if (nm) { fitName(nm, MIN_HAND_PX);', 'if (nm) {', "names_fit"),
-    ("a count with no number is stored as 100000", "sqlfn", ("create or replace function public.count_event", "case when n is null then null else greatest(-1, least(n, 100000)) end", "20261109000001_count_event_n.sql"), "greatest(-1, least(n, 100000))", "counts"),
+    ("a count with no number is stored as 100000", "sqlfn", ("create or replace function public.count_event", "case when n is null then null else greatest(-1, least(n, 100000)) end", "20261110000001_measure.sql"), "greatest(-1, least(n, 100000))", "counts"),
     ("a first game that is today's trivia shows no fire", JS, "doneNow = gap === 0;", "doneNow = false;", "streak"),
-    ("nothing counted", JS, "if (!this.cloud) return;\n    this.cloud.rpc(\"count_event\"", "return;\n    this.cloud.rpc(\"count_event\"", "counts"),
+    ("nothing counted", JS, "if (!this.cloud) return;\n    const m = more || {};", "return;\n    const m = more || {};", "counts"),
+    # Round 9 (10 Nov 2026)
+    ("today's comparison shows with too few players", JS, "if (!n || n < 5) return;", "if (!n) return;", "round9"),
+    ("today's comparison counts your own result", "sqlfn", ("create or replace function public.daily_standing", " and e.dev <> v_dev", "20261110000001_measure.sql"), "", "round9"),
+    ("the record counts rooms older than 60 days", "sqlfn", ("create or replace function public.friends_today", " and a.joined_at > now() - interval '60 days'", "20261110000001_measure.sql"), "", "round9"),
+    ("a shared link carries no code", JS, 'u.searchParams.set("r", ref);', "", "round9"),
+    ("the film switch does nothing", JS, 'this.st.set("film", !!on); this.el.dataset.film = String(!!on);', 'this.st.set("film", !!on);', "round9"),
+    ("the film score sits apart from the cards", CSS, '.ru-filmscore { display: block; margin: -6px auto 2px;', '.ru-filmscore { display: block; margin: -6px 0 2px;', "round9"),
+    ("the film address keeps /go", JS, 'u.pathname.replace(/\\/(go|index\\.html)?$/, "")', 'u.pathname.replace(/\\/(index\\.html)?$/, "")', "round9"),
+    ("a new player isn't marked as new", JS, 'this.st.set("starter", true);', "", "round9"),
+    ("a new player's first games aren't easy", JS, 'return this.isStarter() ? "easy" : "normal";', 'return "normal";', "round9"),
+    ("the shared text drops the comparison", JS, '(stand ? "\\n" + (stand.label || stand.line) : "")', '("")', "round9"),
 ]
 
 def run_parts(names_):
@@ -1875,7 +2074,8 @@ def faults():
     caught = []
     for what, where, old, new, part in FAULTS:
         global FAIL, PASS
-        if os.environ.get("FAULT") and os.environ["FAULT"] not in what: continue
+        # FAULT=words picks faults by name; several with |, and part=round9 picks every fault a part checks.
+        if os.environ.get("FAULT") and not any(w in what or w == "part=" + str(part) for w in os.environ["FAULT"].split("|")): continue
         FAIL, PASS = [], []
         restore = None
         stop_server(); start_server()

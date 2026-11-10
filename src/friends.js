@@ -313,6 +313,43 @@
   };
   App.prototype.roomTouched = function () { if (this.room && !this.room.local) this.roomDrawChips(); };
 
+  /* His pick B, 10 Nov 2026: the people you've played with, your record against each, and whether they've played today's
+   * trivia, with Nudge to send them today's link. The list comes from the rooms you've been in (friends_today). */
+  App.prototype.friendsToday = async function (fresh) {
+    if (!this.cloud) return [];
+    const day = E.utcDay();
+    if (!fresh && this.friendsCache && this.friendsCache.day === day && Date.now() - this.friendsCache.at < 30000) return this.friendsCache.list;
+    const r = await this.cloud.rpc("friends_today", { dev: this.dev(), day: day });
+    const list = r.ok && Array.isArray(r.data) ? r.data : [];
+    this.friendsCache = { day: day, at: Date.now(), list: list };
+    return list;
+  };
+  const recordText = (f) => f.name + " " + f.lost + " \u00b7 " + tx("You") + " " + f.won;
+  App.prototype.friendsList = function () {
+    const box = h("section", { class: "ru-friendlist", "aria-label": tx("Your friends"), hidden: true });
+    this.friendsToday(true).then((list) => {
+      if (!list.length || !box.isConnected) return;
+      const rows = list.slice(0, 12).map((f, i) => h("div", { class: "row", "data-friend": f.key },
+        avatar(f.name, i), h("span", { class: "tx" }, h("b", { text: f.name }), f.won + f.lost ? h("small", { text: recordText(f) }) : null),
+        f.played ? h("span", { class: "ru-played", text: tx("Played today") })
+          : h("button", { class: "ru-btn ru-btn-primary ru-poke", type: "button", "data-act": "nudge", text: tx("Nudge"), onclick: (e) => this.shareText(tx("Your turn: today's trivia"), this.linkWith({ p: "today" }), e.currentTarget, "nudge") })));
+      refill(box, h("div", { class: "ru-players" }, h("h2", { class: "ru-friends-h", text: tx("Your friends") }), rows));
+      box.hidden = false;
+    });
+    return box;
+  };
+  // The record between the two of you, on the end screen of a game for two, once you've both finished.
+  App.prototype.fillRecord = function (panel, v) {
+    const slot = panel.querySelector(".ru-record");
+    if (!slot || v.players.length !== 2 || !allFinished(v) || !this.cloud) return;
+    this.friendsToday(true).then((list) => {
+      const f = list.find((x) => (x.codes || []).indexOf(v.code) >= 0);
+      if (!f || !slot.isConnected || !(f.won + f.lost)) return;
+      slot.textContent = recordText(f);
+      slot.hidden = false;
+    });
+  };
+
   // ---- the end of a game: everyone in one list -------------------------------------------------------
 
   function ranked(v) {
@@ -388,7 +425,7 @@
     if (!r) return;
     this.stopRoomPoll();
     if (r.local) { this.passDone(res); return; }
-    this.note("end", "room", r.mode, res.score);
+    this.note("end", "room", r.mode, res.score, { deck: r.deck !== "all" ? r.deck : null, tiles: res.tiles });
     const v = r.view;
     const me = v.players.find((p) => p.me);
     const path = bits(res.marks);
@@ -418,8 +455,10 @@
     refill(panel,
       h("div", { class: "ru-end-head" }, h("div", null, h("h2", { id: "ru-end-title", text: this.resultTitle(v, mine) }), h("p", { class: "ru-end-sub", text: this.roomDeckName(v.mode, v.deck) + " · " + WAYS[v.mode].name + " · " + LEVEL_NAMES[v.level] }))),
       v.next ? h("div", { class: "ru-x-banner ru-invited", text: tx("{name} wants a rematch", { name: v.next_host || v.host }) }) : null,
+      v.players.length === 2 && !v.local && v.code ? h("p", { class: "ru-record", hidden: true }) : null,
       v.players.length <= 6 ? this.roomStacks(v) : this.resultList(v),
       this.resultButtons(v, board));
+    this.fillRecord(panel, v);
   };
   App.prototype.roomResultsDraw = function (v, mine, board) {
     if (!this.roomPanel || !this.roomPanel.isConnected) return;

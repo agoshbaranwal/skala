@@ -55,8 +55,9 @@
   }
 
   // The phone's share sheet where there is one, else the words are copied.
-  App.prototype.shareText = async function (text, link, btn, kind) {
-    this.note("share", null, kind || this.mode);
+  App.prototype.shareText = async function (text, link0, btn, kind) {
+    const [link, ref] = this.tagLink(link0);
+    this.note("share", null, kind || this.mode, null, { ref: ref });
     const all = text + (link ? "\n" + link : ""), old = btn ? btn.textContent : "";
     const show = (words) => { if (!btn) return; btn.textContent = words; setTimeout(() => { btn.textContent = old; }, 2000); };
     if (root.TriviwNative && root.TriviwNative.on) { try { await root.TriviwNative.share(text, link); return; } catch (e) { if (e && /cancel/i.test(e.message || "")) return; } }
@@ -105,6 +106,17 @@
     return box;
   };
   // Classic's game header: Exit, the name and level, and what's counting on the right.
+  /* His pick A, 10 Nov 2026: Higher made easy to film. A clean upright screen: the score big at the top, the two cards,
+   * the web address at the bottom, the buttons faint. Turned on and off in Higher's settings. */
+  // The address people type to find the game, as it reads on a screen: "triviw.vercel.app" (or the new name, once moved).
+  // No https://, and no /go (the live site's shared links pass through it).
+  const siteName = (link) => {
+    try { const u = new URL(link || "https://triviw.vercel.app/"); return u.host + u.pathname.replace(/\/(go|index\.html)?$/, ""); }
+    catch (e) { return "triviw.vercel.app"; }
+  };
+  T.siteName = siteName;
+  App.prototype.siteName = function () { return siteName(this.shareLink()); };
+  App.prototype.setFilm = function (on) { this.st.set("film", !!on); this.el.dataset.film = String(!!on); };
   App.prototype.xHead = function (title, lvl, right, deckId) {
     return h("div", { class: "ru-info ru-xinfo" }, h("div", { class: "ru-bar" },
       h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": tx("Exit"), title: tx("Exit"), onclick: () => { if (this.roomQuit) this.roomQuit(); this.goBack(); } }, icon(T._.CROSS, 22, "currentColor", 3)),
@@ -304,7 +316,7 @@
     const newBest = r.right > r.best0;
     if (newBest) this.st.set("rush:best:" + r.lvl + ":" + r.scope, r.right);
     if (newBest || (r.given !== null && r.right > r.given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
-    this.note("end", "rush", r.scope, r.right);
+    this.note("end", "rush", r.scope, r.right, { deck: r.scope && r.scope !== "all" ? r.scope : null, tiles: r.tiles });
     if (this.gameDone) this.gameDone("rush");
     const words = beatLine(r.right, r.given) || (newBest && r.best0 ? tx("New best, up from {n}", { n: r.best0 }) : Math.max(r.best0, r.right) ? tx("Your best is {n}", { n: Math.max(r.best0, r.right) }) : "");
     const where = r.deck0 ? r.deck0.name : tx("Mix");
@@ -371,10 +383,13 @@
       // Classic's own header (his rule: similar games look the same); the two cards are the difference.
       const box = this.xScreen("tot", [
         this.xHead(deck0 ? deck0.name : deck.name, lvl, h("div", { class: "ru-streak" }, rich("{n} in a row", { n: h("b", { text: String(streak) }) })), deck.id),
+        // Film mode only (hidden otherwise): the score big at the top and the address at the bottom of the screen.
+        h("div", { class: "ru-filmscore", "aria-hidden": "true" }, rich("{n} in a row", { n: h("b", { text: String(streak) }) })),
         o.room && this.roomStrip ? this.roomStrip() : null,
         given !== null && !streak ? h("div", { class: "ru-x-banner", text: tx("Your friend got {n} in a row", { n: given }) }) : null,
         h("div", { class: "ru-x-q" }, h("h1", { text: T._.sayLines(deck.id).q || (deck.top || tx("Higher")) + "?" })),
-        h("div", { class: "ru-x-pair" }, A, h("span", { class: "ru-x-or", text: tx("or") }), B)
+        h("div", { class: "ru-x-pair" }, A, h("span", { class: "ru-x-or", text: tx("or") }), B),
+        h("p", { class: "ru-filmurl", "aria-hidden": "true", text: this.siteName() })
       ], drawn);
       if (!this.xKeys) { this.xKeys = (e) => { if (this.el.dataset.state !== "tot" || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return; const first = e.key === "1" || e.key === "ArrowLeft" || e.key === "ArrowUp", second = e.key === "2" || e.key === "ArrowRight" || e.key === "ArrowDown"; if (!first && !second) return; const picks = this.el.querySelectorAll(".ru-x-pick"); if (picks.length === 2 && !picks[0].disabled) { e.preventDefault(); picks[first ? 0 : 1].click(); } }; document.addEventListener("keydown", this.xKeys); }
       this.xDeck = deck;
@@ -405,7 +420,7 @@
       if (o.room && this.roomOver) { this.el.dataset.state = "tot-end"; this.roomOver({ score: streak, tiles: marks.length, marks: marks.slice(), board: false }); return; }
       const newBest = streak > best0;
       if (newBest) this.st.set("tot:best:" + lvl + ":" + scope, streak);
-      this.note("end", "tot", scope, streak);
+      this.note("end", "tot", scope, streak, { deck: scope && scope !== "all" ? scope : null, tiles: marks.length });
       if (newBest || (given !== null && streak > given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
       if (this.gameDone) this.gameDone("tot");
       const words = beatLine(streak, given) || (newBest && best0 ? tx("New best, up from {n}", { n: best0 }) : Math.max(best0, streak) ? tx("Your best is {n}", { n: Math.max(best0, streak) }) : "");
@@ -889,6 +904,7 @@
         h("span", { class: "tx" }, h("b", { text: tx("Play together") }), h("small", { text: [tx("Classic"), tx("Rush"), tx("Higher")].join(", ") })),
         h("span", { class: "go", "aria-hidden": "true" }, tx("Start"), icon(PATH.next, 16, "currentColor", 2.8))),
       this.myRooms ? this.myRooms() : null,
+      this.friendsList ? this.friendsList() : null,
       h("div", { class: "ru-fcards" },
         card("settle", "c-settle", tx("Settle it"), tx("Everyone ranks it, see who's the odd one out"), null, () => this.settle()),
         card("knowme", "c-knowme", tx("Know me"), tx("See if friends can guess your favourites"), null, () => this.knowMe())),
@@ -1493,7 +1509,7 @@
 
   // ---- links that open on something ---------------------------------------------------------
 
-  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl", "go", "from", "room", "m", "hl"];
+  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl", "go", "from", "room", "m", "hl", "r"];
   App.prototype.linkKind = function (q) {
     return q.get("p") === "today" ? "daily" : q.get("room") ? "room" : q.get("debate") ? "debate" : q.get("k") ? "knowme" : q.get("rush") ? "rush" : q.get("tot") ? "tot" : q.get("c") ? "challenge" : null;
   };
@@ -1662,6 +1678,7 @@
     const cfg = this.o.cloud || root.TRIVIW_CLOUD || null;
     this.cloud = cfg && cfg.url && cfg.key ? new Cloud(cfg, this.st) : null;
     this.via = root.URLSearchParams && root.location ? this.linkKind(new URLSearchParams(location.search)) : null;
+    { const r = root.URLSearchParams && root.location ? new URLSearchParams(location.search).get("r") : null; this.viaRef = r && /^[a-z0-9]{4,12}$/.test(r) ? r : null; }
     // The day turns over with the game open: the fire, today's puzzle and the week turn over with it.
     this.dayNow = localDay();
     const turnover = () => {
@@ -1688,20 +1705,40 @@
     };
     document.addEventListener("visibilitychange", () => { if (document.hidden && this.pushWait) this.pushProgress(); });
     if (this.cloud.session()) this.pullProgress().then((changed) => { if (changed && this.el.dataset.state === "home") this.home(); if (changed && this.el.dataset.state === "you") this.you(); });
-    this.note("open", null, this.via);
+    // A first visit says so (n = 1), and a visit from a shared link says which share (ref).
+    const first = !this.st.get("seen", null);
+    if (first) this.st.set("seen", localDay());
+    // A device that had never played when Round 9 arrived: its first games start easier (see isStarter in ui.js).
+    if (first && !this.st.get("hintsSeen", false) && !(this.st.get("stats", {}).games || 0) && !this.st.get("recent", []).length) this.st.set("starter", true);
+    this.el.dataset.film = String(this.st.get("film", false) === true);
+    this.note("open", null, this.via, first ? 1 : null, { ref: this.viaRef });
     if (this.st.get("reminder", false) && canPush() && Notification.permission === "granted") this.reminderSave(false).catch(() => {});
     if (this.after) { const go = this.after; this.after = null; setTimeout(go, 0); }
   };
 
   // One anonymous count: what happened, never who. Nothing at all without the server.
-  App.prototype.note = function (kind, mode, what, n) {
+  App.prototype.note = function (kind, mode, what, n, more) {
     if (!this.cloud) return;
-    this.cloud.rpc("count_event", { kind: kind, dev: this.dev(), mode: mode || null, what: what || null, n: typeof n === "number" ? n : null });
+    const m = more || {};
+    this.cloud.rpc("count_event", { kind: kind, dev: this.dev(), mode: mode || null, what: what || null, n: typeof n === "number" ? n : null,
+      ref: m.ref || null, deck: m.deck || null, tiles: typeof m.tiles === "number" ? m.tiles : null });
+  };
+  /* Round 9: each link that leaves the game carries a short random code (r), so a visit can be traced to the share that
+   * brought it and the counts can say which kinds of share bring new players. No name, no device: just the share. */
+  App.prototype.tagLink = function (link) {
+    if (!link) return [link, null];
+    try {
+      const u = new URL(link), a = new Uint32Array(6);
+      if (root.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else a.forEach((_, i) => { a[i] = Math.floor(Math.random() * 4294967295); });
+      const ref = Array.from(a, (x) => "abcdefghjkmnpqrstuvwxyz23456789"[x % 31]).join("");
+      u.searchParams.set("r", ref);
+      return [u.href, ref];
+    } catch (e) { return [link, null]; }
   };
 
   App.prototype.privacyText = function () {
     return this.cloud
-      ? [this.signInOn() ? tx("Your scores stay on this device unless you sign in") : tx("Your scores stay on this device"), tx("Plays and shares are counted with no names"), tx("In a game with friends, your first name and score are shared with them and deleted after 7 days")]
+      ? [this.signInOn() ? tx("Your scores stay on this device unless you sign in") : tx("Your scores stay on this device"), tx("Plays and shares are counted with no names"), tx("Friends you have played with can see if you played today's trivia"), tx("In a game with friends, your first name and score are shared with them and deleted after 7 days")]
       : [tx("Your scores stay on this device")];
   };
 
