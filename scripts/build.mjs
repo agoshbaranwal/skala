@@ -85,17 +85,24 @@ for (const [c, t] of Object.entries(langFiles)) fs.writeFileSync("dist/lang/" + 
 // an old copy fetches the new one (a phone played a two-rounds-old game on 7 Nov 2026).
 const stamp = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);
 const assets = { css: "dist/rankup.css?v=" + stamp(css), js: "dist/rankup.js?v=" + stamp(js), decks: "dist/decks.json?v=" + stamp(decks) };
-const page = fs.readFileSync("index.html", "utf8")
+const page0 = fs.readFileSync("index.html", "utf8")
   .replace(/dist\/rankup\.css(\?v=\w+)?/g, assets.css)
   .replace(/dist\/rankup\.js(\?v=\w+)?/g, assets.js)
-  .replace(/dist\/decks\.json(\?v=\w+)?/g, assets.decks);
+  .replace(/dist\/decks\.json(\?v=\w+)?/g, assets.decks)
+  .replace(/<meta name="triviw-version" content="\w*">/, '<meta name="triviw-version" content="">');
+// The version of everything a player gets (the page, the game, its styles, categories and settings), written into the page,
+// so an open page can ask the site whether a newer one is out (11 Nov 2026: an Android kept an old version), and used as
+// the offline copy's name.
+const version = stamp(page0 + css + js + decks + config);
+const page = page0.replace('<meta name="triviw-version" content="">', '<meta name="triviw-version" content="' + version + '">');
+if (!page.includes(version)) { console.error("build refused: index.html has no <meta name=\"triviw-version\"> to fill"); process.exit(1); }
 fs.writeFileSync("index.html", page);
 
 // The offline copy: this version's files, saved when the game is first opened.
 const icons = ["icons/icon-192.png", "icons/icon-512.png", "icons/apple-180.png", "icons/favicon-32.png"].concat(fs.existsSync("fire") ? fs.readdirSync("fire").filter((f) => f.endsWith(".webp")).map((f) => "fire/" + f) : [], fs.existsSync("fonts") ? fs.readdirSync("fonts").filter((f) => f.endsWith(".woff2")).map((f) => "fonts/" + f) : []);
 const files = ["./", "config.js", assets.css, assets.js, assets.decks, "manifest.webmanifest"].concat(icons);
 const sw = fs.readFileSync("src/sw.js", "utf8")
-  .replace("__VERSION__", stamp(page + css + js + decks + config))
+  .replace("__VERSION__", version)
   .replace("__FILES__", JSON.stringify(files));
 fs.writeFileSync("sw.js", sw);
 

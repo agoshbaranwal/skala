@@ -4,11 +4,13 @@
  * The game's own files always come from the network first, so a new version is
  * never held back (a phone kept a two-rounds-old game on 7 Nov 2026). The saved
  * copy is used only with no connection, or after 4 seconds without an answer. */
-const CACHE = "rankup-45e701cf87";
+const CACHE = "rankup-8ba2aeeafc";
 const FILES = ["./","config.js","dist/rankup.css?v=5586c45e20","dist/rankup.js?v=fb0e01d696","dist/decks.json?v=5d3326bceb","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fonts/rubik-cyrillic-wght-normal.woff2","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
 
+// Never all or nothing (11 Nov 2026: an Android kept an old version): on a poor connection one file that fails to save
+// must not keep a phone on the old copy. What fails is fetched again when the game asks for it.
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) => c.add(f).catch(() => null)))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -40,6 +42,8 @@ self.addEventListener("fetch", (e) => {
     fetch(req).then((res) => {
       clearTimeout(slow);
       if (res.ok && res.type === "basic") { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+      // The saved copy already answered a slow page: now that the network has, tell the page, so it can move to the newer one.
+      if (done && req.mode === "navigate" && res.ok) self.clients.matchAll({ type: "window" }).then((list) => list.forEach((cl) => cl.postMessage({ kind: "fresh" })));
       answer(res);
     }).catch(() => {
       clearTimeout(slow);

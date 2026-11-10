@@ -7,6 +7,7 @@
 <meta name="description" content="A daily trivia game: put things in order by price, speed, height, year and more. A new one every day, 61 categories, three ways to play (Trivia, Rush and Classic), and a streak to keep.">
 <link rel="canonical" href="https://triviw.vercel.app/">
 <meta name="theme-color" content="#4B2FD0">
+<meta name="triviw-version" content="8ba2aeeafc">
 <meta name="color-scheme" content="light">
 <meta name="application-name" content="Triviw">
 <meta property="og:site_name" content="Triviw">
@@ -135,25 +136,34 @@
   // The offline copy, so the game can be installed and played with no connection.
   // Browsers allow it only on https (or on this computer).
   if ("serviceWorker" in navigator && window.isSecureContext) {
-    // A phone keeps a home-screen app or a tab paused with the old page loaded (he saw the old version on 11 Nov 2026):
-    // each time the game comes back on screen it asks for a newer version, and when one takes over it reloads into it,
-    // but only on a calm screen, never in the middle of a game or on a result.
-    const hadOld = !!navigator.serviceWorker.controller;
+    /* Never stuck on an old version (11 Nov 2026: his Android showed one until he cleared it; a phone also keeps a paused
+     * home-screen app or tab on the old page). A few seconds after opening, and each time the game comes back on screen, the
+     * page asks the site which version is current; when it is newer than the one on screen, it reloads into it, but only on a
+     * calm screen, never in the middle of a game or on a result, and never more than three times in ten minutes. */
+    const mine = (document.querySelector('meta[name="triviw-version"]') || {}).content || "";
     let newer = false;
     const calm = () => { const r = document.querySelector(".ru"); return !r || ["home", "you", "settings", "streakpage", "friends", "archive", "notes", "loading", "error"].indexOf(r.dataset.state) >= 0; };
-    const swap = () => { if (newer && calm() && !document.querySelector(".ru-overlay")) { newer = false; location.reload(); } };
-    const mine = (document.querySelector('script[src*="rankup.js?v="]') || {}).src || "";
-    navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (!hadOld) return; // a first visit: nothing older on screen
-      fetch("./", { cache: "no-store" }).then((r) => r.text()).then((t) => {
-        const m = /dist\/rankup\.js\?v=\w+/.exec(t);
-        if (m && mine.indexOf(m[0]) < 0) { newer = true; swap(); } // only when the page on screen really is older
+    const swap = () => {
+      if (!newer || !calm() || document.querySelector(".ru-overlay")) return;
+      let recent = [];
+      try { recent = JSON.parse(sessionStorage.getItem("triviw:swaps") || "[]").filter((t) => Date.now() - t < 600000); } catch (e) { /* no storage */ }
+      if (recent.length >= 3) return;
+      try { sessionStorage.setItem("triviw:swaps", JSON.stringify(recent.concat([Date.now()]))); } catch (e) { /* no storage */ }
+      newer = false; location.reload();
+    };
+    const check = () => fetch("./", { cache: "no-store" }).then((r) => r.text()).then((t) => {
+      const m = /<meta name="triviw-version" content="(\w+)">/.exec(t);
+      if (m && mine && m[1] !== mine) { newer = true; swap(); }
+    }).catch(() => {});
+    navigator.serviceWorker.addEventListener("controllerchange", check);
+    navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.kind === "fresh") check(); });
+    setInterval(swap, 1500);
+    addEventListener("load", () => {
+      setTimeout(check, 3000);
+      navigator.serviceWorker.register("sw.js").then((reg) => {
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) { reg.update().catch(() => {}); check(); } });
       }).catch(() => {});
     });
-    setInterval(swap, 1500);
-    addEventListener("load", () => navigator.serviceWorker.register("sw.js").then((reg) => {
-      document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
-    }).catch(() => {}));
   }
 </script>
 </body>

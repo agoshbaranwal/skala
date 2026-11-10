@@ -136,3 +136,15 @@ Pictures for the launch: docs/launch/before/, after/, before-after.png, fire-fre
 version, and when one takes over it reloads into it, only on a calm screen (home, You, Settings, the streak, Friends),
 never mid-game or on a result, and only when the page on screen really is older. Held by `python3 test/update.py`
 (two versions served locally: home moves on, a game waits, nothing newer means no reload).
+
+**11 Nov 2026, later: his Android kept the old version (Classic, Rush, Higher) in every way he opened it, even through
+reset.html, until he cleared the cache; his brother's iPhone updated.** The offline copy answers from the saved copy when
+the site doesn't answer within 4 seconds, so a phone whose requests were failing kept the old page. Changed: the page now
+carries the build's fingerprint (`<meta name="triviw-version">`, also the offline copy's name) and asks the site for the
+current one a few seconds after opening and whenever it comes back on screen, then moves to it on a calm screen (never
+mid-game, never more than three reloads in ten minutes); a late answer replaces the saved copy and tells the page; a new
+offline copy saves even when one file fails. `python3 test/update.py` serves Round 9 (what his Android had) and this
+version from this Mac: a phone on Round 9 shows the newest on its next open (ordinary connection, a failed file) or its
+second (a page slower than 4 seconds, with or without a failed file); a page left open moves on when it comes back, waits
+out a game, and stays put with nothing newer. What it can't cover: a phone that still runs a version from before this
+check only moves on when the site answers it in time; reset.html remains for a stuck one.

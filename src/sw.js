@@ -7,8 +7,10 @@
 const CACHE = "rankup-__VERSION__";
 const FILES = __FILES__;
 
+// Never all or nothing (11 Nov 2026: an Android kept an old version): on a poor connection one file that fails to save
+// must not keep a phone on the old copy. What fails is fetched again when the game asks for it.
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((f) => c.add(f).catch(() => null)))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -40,6 +42,8 @@ self.addEventListener("fetch", (e) => {
     fetch(req).then((res) => {
       clearTimeout(slow);
       if (res.ok && res.type === "basic") { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+      // The saved copy already answered a slow page: now that the network has, tell the page, so it can move to the newer one.
+      if (done && req.mode === "navigate" && res.ok) self.clients.matchAll({ type: "window" }).then((list) => list.forEach((cl) => cl.postMessage({ kind: "fresh" })));
       answer(res);
     }).catch(() => {
       clearTimeout(slow);
