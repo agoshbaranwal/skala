@@ -130,3 +130,9 @@ fonts, offline, 13 languages, Rush, pass the phone), two phones in a room throug
 features and Round 10's (the names, the first colours, the packs beside Sport, every icon, 61 categories, ?pack=cricket,
 the download ask, the loading screen, the Cricket trivia preview): all passing. iPhone project synced.
 Pictures for the launch: docs/launch/before/, after/, before-after.png, fire-freeze-before-after.png.
+
+**11 Nov 2026: his phone showed the old version.** The live site was new; his phone kept a page loaded from before
+(a home-screen app or a tab is paused, not reloaded). Now each time the game comes back on screen it asks for a newer
+version, and when one takes over it reloads into it, only on a calm screen (home, You, Settings, the streak, Friends),
+never mid-game or on a result, and only when the page on screen really is older. Held by `python3 test/update.py`
+(two versions served locally: home moves on, a game waits, nothing newer means no reload).
