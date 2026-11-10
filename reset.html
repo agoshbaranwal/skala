@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Triviw</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #4B2FD0; }
+  body { display: grid; place-items: center; color: #FFFFFF; font: 700 18px/1.4 system-ui, -apple-system, sans-serif; text-align: center; }
+</style>
+</head>
+<body>
+<p>Getting the latest version</p>
+<script>
+  // A phone that keeps showing an old Triviw (11 Nov 2026): this page forgets the saved offline copy and opens the latest.
+  // It keeps everything the player has (streak, progress, settings): only the saved copy of the game's files goes.
+  (async () => {
+    try { if (navigator.serviceWorker) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); } catch (e) { /* none */ }
+    try { if (window.caches) for (const k of await caches.keys()) if (k.indexOf("rankup-") === 0) await caches.delete(k); } catch (e) { /* none */ }
+    location.replace("/");
+  })();
+</script>
+</body>
+</html>
