@@ -124,3 +124,9 @@ will be paid); The Kiffness (flagged by the data check).
 **Not checked:** a real phone (the loading screen, the download sheet on a real iPhone and Android, the fire's cold air
 on a phone's graphics); a real install from the download ask (headless Chrome only); LinkedIn's own browser (its user
 agent was imitated); the new categories' facts beyond the data checks and the 12 second readers.
+
+**Live (10 Nov 2026, after deploy dae8bdd, migration 20261110000002 applied):** the site's general check (loads clean,
+fonts, offline, 13 languages, Rush, pass the phone), two phones in a room through the live database, Round 9's
+features and Round 10's (the names, the first colours, the packs beside Sport, every icon, 61 categories, ?pack=cricket,
+the download ask, the loading screen, the Cricket trivia preview): all passing. iPhone project synced.
+Pictures for the launch: docs/launch/before/, after/, before-after.png, fire-freeze-before-after.png.
