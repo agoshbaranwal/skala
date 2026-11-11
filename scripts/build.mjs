@@ -98,7 +98,7 @@ const page0 = fs.readFileSync("index.html", "utf8")
 // The version of everything a player gets (the page, the game, its styles, categories and settings), written into the page,
 // so an open page can ask the site whether a newer one is out (11 Nov 2026: an Android kept an old version), and used as
 // the offline copy's name.
-const version = stamp(page0 + css + js + decks + configAll);
+const version = stamp(page0 + css + js + decks + configAll + fs.readFileSync("manifest.webmanifest", "utf8")); // a changed manifest is a new version too (11 Nov 2026)
 const page = page0.replace('<meta name="triviw-version" content="">', '<meta name="triviw-version" content="' + version + '">');
 if (!page.includes(version)) { console.error("build refused: index.html has no <meta name=\"triviw-version\"> to fill"); process.exit(1); }
 fs.writeFileSync("index.html", page);
