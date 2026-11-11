@@ -42,6 +42,16 @@
 - **No full planted-faults run**: every one of the 68 file faults still finds its target and none of the code they
   guard changed; the parts touched were run (below).
 
+## Found on the live numbers, and fixed
+
+- The share loop said "0 visits from them" and "1 new player": a new player counted a friend's link with no share code
+  (a room link, or a challenge from before codes), the visits didn't. Both now use the same rule
+  (migration 20261111000001).
+- A viral factor of 0.02 was labelled "Some spread". Now: "Not spreading yet" under 0.1, "A little spread" to 0.4,
+  "Spreading" to 1, "Growing by itself" from 1.
+- The charts skipped quiet days; every day from the first with activity to today is drawn now.
+- Two of the "came over from the old address" in the live numbers are my own checks of the move.
+
 ## Checks
 
 | Check | Result |
@@ -50,4 +60,5 @@
 | `python3 test/move.py` | all good: played (message once, then never), visited, nothing saved, played on both, an old analytics link |
 | `python3 test/final.py counts round9 names streak streak2 links rush ways database` | 284 passed, 1 failed: a check that still expected the old address in the link preview; corrected, `names` 20 of 20 |
 | `python3 test/update.py` | all good |
+| `python3 test/final.py counts` after the fixes | 16 of 16 |
 | The dashboard's numbers on a scratch database with planted events (7 players, a chain A → B → C, a ?r=linkedin visit, a returning device, a moved one) | every number as planted: 2 brought by friends, 1 by his link, 2 straight; longest chain 2; 3 hours from a share to its first new player |

@@ -179,7 +179,7 @@
     const sp = c.spread || {}, np = c.newPlayers || {}, players = sp.players || c.devices || 0;
     const newAll = np.count || 0, games = sum(c.plays), shares = sp.shareCount || sum(c.shares);
     const k = players ? (sp.newFriend || 0) / players : 0;
-    const verdict = !players ? "" : k >= 1 ? "Spreading by itself" : k >= 0.5 ? "Spreading, not yet by itself" : k > 0 ? "Some spread" : "Not spreading yet";
+    const verdict = !players ? "" : k >= 1 ? "Growing by itself" : k >= 0.4 ? "Spreading" : k >= 0.1 ? "A little spread" : "Not spreading yet";
     const kTile = tile(players ? k.toFixed(2) : "–", "Viral factor", "New players each player brought in through shares. Above 1, it grows by itself.", true);
     if (verdict) kTile.append(el("span", { class: "verdict", text: verdict }));
 
@@ -209,7 +209,14 @@
 
     // 3. Where new players came from, a day at a time.
     const SER = [{ key: "friend", name: "A friend's share", color: "#2a78d6" }, { key: "link", name: "Your own links", color: "#eb6834" }, { key: "direct", name: "Straight to the site", color: "#1baf7a" }];
-    const nbd = c.newByDay || [], tot = { friend: sp.newFriend || 0, link: sp.newLink || 0, direct: sp.newDirect || 0 };
+    // Every day from the first with any activity to today, quiet days included, so gaps show as gaps.
+    const fill = (rows, blank) => {
+      if (!rows.length) return rows;
+      const byDay = Object.fromEntries(rows.map((d) => [d.day, d])), out = [], day = new Date(rows[0].day + "T00:00:00Z"), end = new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z");
+      for (; day <= end; day.setUTCDate(day.getUTCDate() + 1)) { const k = day.toISOString().slice(0, 10); out.push(byDay[k] || Object.assign({ day: k }, blank)); }
+      return out;
+    };
+    const nbd = fill(c.newByDay || [], { friend: 0, link: 0, direct: 0, players: 0 }), tot = { friend: sp.newFriend || 0, link: sp.newLink || 0, direct: sp.newDirect || 0 };
     const where = [el("h2", { text: "Where new players came from" }),
       el("div", { class: "card" }, legend(SER, tot), nbd.length ? chart(nbd, SER) : el("p", { text: "Nothing yet." })),
       fold("Each day", table(["Day", "A friend's share", "Your own links", "Straight to the site", "Players"], nbd.slice().reverse().map((d) => [d.day, d.friend, d.link, d.direct, d.players]), true))];
@@ -239,7 +246,7 @@
       fold("A new player's first game", table(["Category", "Players", "Average score"], (c.firstGames || []).map((d) => [names[d.deck] || d.deck, d.players, d.avgScore]), true))];
 
     // 8. Players a day.
-    const days = (c.byDay || []).slice().reverse();
+    const days = fill((c.byDay || []).slice().reverse(), { devices: 0, plays: 0, shares: 0, linkOpens: 0 });
     const daily = [el("h2", { text: "Players a day" }),
       el("div", { class: "card" }, days.length ? chart(days.map((d) => ({ day: d.day, devices: d.devices })), [{ key: "devices", name: "Players", color: "#6250d6" }]) : el("p", { text: "Nothing yet." })),
       fold("Each day", table(["Day", "Players", "Games", "Shares", "Visits from links"], (c.byDay || []).map((d) => [d.day, d.devices, d.plays, d.shares, d.linkOpens]), true))];
