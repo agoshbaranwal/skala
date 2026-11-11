@@ -47,8 +47,10 @@
     const recent = this.st.get("recent", []).map((id) => this.decks.find((d) => d.id === id)).filter(Boolean);
     return (recent[0] || this.decks[Math.floor(Math.random() * this.decks.length)]).id;
   };
-  App.prototype.together = function () {
-    const c = { mode: this.way(), deck: this.pickDeckFor(), level: this.level(), pass: !this.cloud, picking: false, name: this.myName(), names: [this.myName(), ""], err: "" };
+  // `o`: what the category sheet had chosen (a mode, a category), else the last ones played.
+  App.prototype.together = function (o) {
+    o = o || {};
+    const c = { mode: o.mode || this.way(), deck: o.deck || this.pickDeckFor(), level: this.level(), pass: !this.cloud, picking: false, name: this.myName(), names: [this.myName(), ""], err: "" };
     let close;
     const panel = h("section", { class: "ru-sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-tg-title" });
     const head = (title, back) => h("div", { class: "hd" },

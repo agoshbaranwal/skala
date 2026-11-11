@@ -25,8 +25,8 @@
    "value": 5.6,
    "known": 1,
    "source": "https://www.caffeineinformer.com/caffeine-content/coffee-decaf-brewed",
-   "fact": "A regular 240 ml cup of drip coffee has around 95 mg",
-   "factSource": "https://en.wikipedia.org/wiki/Espresso",
+   "fact": "Its inventor got the idea from coffee beans that had been soaked in seawater",
+   "factSource": "https://en.wikipedia.org/wiki/Decaffeination",
    "as": "decaf coffee"
   },
   {
@@ -36,8 +36,8 @@
    "value": 6,
    "known": 1,
    "source": "https://www.caffeineinformer.com/caffeine-content/kit-kat",
-   "fact": "A can of Coca-Cola has about six times as much, 34 mg",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/coca-cola-classic",
+   "fact": "In Japan its name sounds like 'kitto katsu', roughly meaning 'surely win'",
+   "factSource": "https://en.wikipedia.org/wiki/Kit_Kat",
    "as": "a Kit Kat bar"
   },
   {
@@ -47,8 +47,9 @@
    "value": 20,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Caffeine",
-   "fact": "Dark chocolate has over four times as much per 100 g, 86 mg",
-   "as": "milk chocolate"
+   "fact": "Swiss maker Daniel Peter cracked it with help from his neighbour, Henri Nestlé",
+   "as": "milk chocolate",
+   "factSource": "https://en.wikipedia.org/wiki/Daniel_Peter"
   },
   {
    "id": "caffeine-5",
@@ -68,8 +69,8 @@
    "value": 23,
    "known": 2,
    "source": "https://www.caffeineinformer.com/caffeine-content/nestea-iced-tea",
-   "fact": "A bigger bottle than a Coca-Cola can, but less than its 34 mg",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/coca-cola-classic"
+   "fact": "It began in 1948 as an instant tea powder, made the same way as Nescafé",
+   "factSource": "https://en.wikipedia.org/wiki/Nestea"
   },
   {
    "id": "caffeine-7",
@@ -78,8 +79,8 @@
    "value": 25,
    "known": 1,
    "source": "https://www.caffeineinformer.com/caffeine-content/lipton-iced-tea",
-   "fact": "Bigger than a 12 oz Coca-Cola can, with less than its 34 mg",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/coca-cola-classic"
+   "fact": "Iced tea took off after it was served at the 1904 World's Fair in St. Louis",
+   "factSource": "https://en.wikipedia.org/wiki/Iced_tea"
   },
   {
    "id": "caffeine-8",
@@ -88,8 +89,8 @@
    "value": 28,
    "known": 3,
    "source": "https://www.caffeineinformer.com/caffeine-content/white-tea",
-   "fact": "Oolong tea in the same size cup has 37 mg",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/oolong-tea",
+   "fact": "It's named after the fine silvery-white hairs on the tea plant's young buds",
+   "factSource": "https://en.wikipedia.org/wiki/White_tea",
    "as": "white tea"
   },
   {
@@ -99,7 +100,8 @@
    "value": 30,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Caffeine",
-   "fact": "The same table lists Coca-Cola at 34 mg for a 355 ml can"
+   "fact": "Guarana, the fruit it's made from, looks like an eye when split open",
+   "factSource": "https://en.wikipedia.org/wiki/Guarana"
   },
   {
    "id": "caffeine-10",
@@ -118,8 +120,7 @@
    "value": 34,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Coca-Cola",
-   "fact": "Diet Coke has a third more caffeine in the same size can, 46 mg",
-   "factSource": "https://en.wikipedia.org/wiki/Diet_Coke"
+   "fact": "The inventor's bookkeeper came up with its name and its curly script logo"
   },
   {
    "id": "caffeine-12",
@@ -128,8 +129,8 @@
    "value": 37,
    "known": 2,
    "source": "https://www.caffeineinformer.com/caffeine-content/oolong-tea",
-   "fact": "Black tea in the same size cup has 47 mg",
-   "factSource": "https://en.wikipedia.org/wiki/Black_tea",
+   "fact": "Its Chinese name means 'black dragon', perhaps for its dark, curly leaves",
+   "factSource": "https://en.wikipedia.org/wiki/Oolong",
    "as": "oolong tea"
   },
   {
@@ -139,8 +140,7 @@
    "value": 38,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Pepsi",
-   "fact": "Coca-Cola's can of the same size has 34 mg",
-   "factSource": "https://en.wikipedia.org/wiki/Coca-Cola"
+   "fact": "It began in 1893 as 'Brad's Drink', mixed at a North Carolina drugstore"
   },
   {
    "id": "caffeine-14",
@@ -149,8 +149,8 @@
    "value": 42,
    "known": 1,
    "source": "https://www.caffeineinformer.com/caffeine-content/dr-pepper",
-   "fact": "More than Pepsi at 38 mg or Coca-Cola at 34 mg in the same can",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/pepsi-cola"
+   "fact": "In the 1960s it was pitched as a winter drink, served hot with a slice of lemon",
+   "factSource": "https://en.wikipedia.org/wiki/Dr_Pepper"
   },
   {
    "id": "caffeine-15",
@@ -159,8 +159,8 @@
    "value": 45,
    "known": 3,
    "source": "https://www.caffeineinformer.com/caffeine-content/starbucks-refreshers",
-   "fact": "A 16 oz Grande brewed coffee from there has 310 mg",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/starbucks-grande-coffee",
+   "fact": "It was launched in 2012 with caffeine from unroasted green coffee beans",
+   "factSource": "https://investor.starbucks.com/news/financial-releases/news-details/2012/Starbucks-Announces-Beverage-Innovation-Using-Green-Coffee-Extract-with-Starbucks-Refreshers-Beverage-Platform/default.aspx",
    "as": "a Starbucks Refresher"
   },
   {
@@ -170,7 +170,7 @@
    "value": 46,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Diet_Coke",
-   "fact": "A third more than regular Coca-Cola, whose can has 34 mg"
+   "fact": "In 1982 it became the first new drink since 1886 to carry the Coca-Cola name"
   },
   {
    "id": "caffeine-17",
@@ -179,8 +179,7 @@
    "value": 47,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Black_tea",
-   "fact": "More than a can of Coca-Cola, which has 34 mg",
-   "factSource": "https://en.wikipedia.org/wiki/Coca-Cola",
+   "fact": "In China it's called 'red tea', after the colour of its leaves",
    "as": "black tea"
   },
   {
@@ -219,8 +218,8 @@
    "value": 55,
    "known": 1,
    "source": "https://www.caffeineinformer.com/caffeine-content/lipton-tea",
-   "fact": "Lipton's iced tea in a 20 oz bottle has only 25 mg",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/lipton-iced-tea"
+   "fact": "Glasgow grocer Thomas Lipton bought his own tea gardens in Ceylon in 1890",
+   "factSource": "https://en.wikipedia.org/wiki/Lipton"
   },
   {
    "id": "caffeine-22",
@@ -229,8 +228,8 @@
    "value": 57,
    "known": 1,
    "source": "https://www.caffeineinformer.com/caffeine-content/coffee-instant",
-   "fact": "A 240 ml cup of drip coffee has around 95 mg",
-   "factSource": "https://en.wikipedia.org/wiki/Espresso",
+   "fact": "The first freeze-dried instant coffee came out in 1963, from Maxwell House",
+   "factSource": "https://en.wikipedia.org/wiki/Instant_coffee",
    "as": "instant coffee"
   },
   {
@@ -251,8 +250,8 @@
    "value": 64,
    "known": 1,
    "source": "https://www.caffeineinformer.com/caffeine-content/matcha-green-tea",
-   "fact": "Regular brewed green tea in the same size cup has 18 mg",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/green-tea",
+   "fact": "Its bushes are shaded for 2 to 3 weeks before picking, making leaves greener",
+   "factSource": "https://en.wikipedia.org/wiki/Matcha",
    "as": "matcha"
   },
   {
@@ -262,7 +261,7 @@
    "value": 65,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Espresso",
-   "fact": "A 240 ml cup of drip coffee has more, about 95 mg",
+   "fact": "The foamy crema on top came with Achille Gaggia's lever machine of 1947",
    "as": "espresso"
   },
   {
@@ -282,8 +281,9 @@
    "value": 85,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Caffeine",
-   "fact": "A 6 ounce cup of coffee typically holds 50 to 175 mg",
-   "as": "yerba mate"
+   "fact": "It's passed round in one gourd, and saying 'thanks' means you've had enough",
+   "as": "yerba mate",
+   "factSource": "https://en.wikipedia.org/wiki/Mate_(drink)"
   },
   {
    "id": "caffeine-28",
@@ -292,8 +292,9 @@
    "value": 86,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Caffeine",
-   "fact": "Plain milk chocolate has about 20 mg per 100 g",
-   "as": "dark chocolate"
+   "fact": "Cocoa pods grow straight out of the tree's trunk, not from the tips of branches",
+   "as": "dark chocolate",
+   "factSource": "https://en.wikipedia.org/wiki/Cocoa_bean"
   },
   {
    "id": "caffeine-29",
@@ -302,8 +303,9 @@
    "value": 95,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Espresso",
-   "fact": "A single 30 ml espresso shot holds roughly 65 mg",
-   "as": "drip coffee"
+   "fact": "The paper filter began with blotting paper torn from a German boy's notebook",
+   "as": "drip coffee",
+   "factSource": "https://en.wikipedia.org/wiki/Melitta_Bentz"
   },
   {
    "id": "caffeine-30",
@@ -312,8 +314,7 @@
    "value": 96,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Coca-Cola_Zero_Sugar",
-   "fact": "About 34 mg per 355 ml can, the same as Coca-Cola",
-   "factSource": "https://en.wikipedia.org/wiki/Coca-Cola"
+   "fact": "Its black can started in Australia and was later used everywhere"
   },
   {
    "id": "caffeine-31",
@@ -322,8 +323,9 @@
    "value": 100,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Caffeine",
-   "fact": "NoDoz tablets sold in shops hold the same amount",
-   "as": "a caffeine pill"
+   "fact": "Goethe handed a chemist some coffee beans, and he soon found caffeine in them",
+   "as": "a caffeine pill",
+   "factSource": "https://en.wikipedia.org/wiki/Friedlieb_Ferdinand_Runge"
   },
   {
    "id": "caffeine-32",
@@ -342,8 +344,8 @@
    "value": 133,
    "known": 2,
    "source": "https://www.caffeineinformer.com/caffeine-content/mcdonalds-iced-coffee",
-   "fact": "Their latte has 142 mg in a bigger 16 oz cup",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/mcdonalds-latte"
+   "fact": "McDonald's McCafé coffee brand began in Melbourne, Australia, in 1993",
+   "factSource": "https://en.wikipedia.org/wiki/McCaf%C3%A9"
   },
   {
    "id": "caffeine-34",
@@ -362,7 +364,8 @@
    "value": 160,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Monster_Energy",
-   "fact": "Java Monster Vanilla and Mocha go up to 300 mg a can"
+   "fact": "Its maker began in the 1930s, a family selling juice to California film studios",
+   "factSource": "https://en.wikipedia.org/wiki/Monster_Beverage"
   },
   {
    "id": "caffeine-36",
@@ -371,8 +374,8 @@
    "value": 166,
    "known": 2,
    "source": "https://www.caffeineinformer.com/caffeine-content/dunkin-donuts-latte",
-   "fact": "Plain brewed coffee there, same 14 oz size, has 210 mg",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/dunkin-donuts-coffee",
+   "fact": "The chain began in 1948 as the Open Kettle, a shop in Quincy, Massachusetts",
+   "factSource": "https://en.wikipedia.org/wiki/Dunkin%27",
    "as": "a Dunkin' latte"
   },
   {
@@ -382,8 +385,8 @@
    "value": 189,
    "known": 3,
    "source": "https://www.caffeineinformer.com/caffeine-content/panera-bread-coffee",
-   "fact": "A 16 oz Grande from Starbucks has 310 mg",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/starbucks-grande-coffee"
+   "fact": "It began in 1987 as the St. Louis Bread Company, in Kirkwood, Missouri",
+   "factSource": "https://en.wikipedia.org/wiki/Panera_Bread"
   },
   {
    "id": "caffeine-38",
@@ -400,8 +403,8 @@
    "value": 205,
    "known": 2,
    "source": "https://www.caffeineinformer.com/caffeine-content/starbucks-cold-brew",
-   "fact": "Their nitro cold brew in the same size has 280 mg",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/starbucks-nitro-cold-brew"
+   "fact": "Starbucks steeps it in cool water for 20 hours, never heating it",
+   "factSource": "https://starbucks.co.nz/cold-brew"
   },
   {
    "id": "caffeine-40",
@@ -410,8 +413,8 @@
    "value": 210,
    "known": 2,
    "source": "https://www.caffeineinformer.com/caffeine-content/dunkin-donuts-coffee",
-   "fact": "Its iced coffee has 294 mg in a 24 oz cup",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/dunkin-iced-coffee"
+   "fact": "Coffee, not doughnuts, is the chain's most profitable product",
+   "factSource": "https://en.wikipedia.org/wiki/Dunkin%27"
   },
   {
    "id": "caffeine-41",
@@ -440,8 +443,8 @@
    "value": 280,
    "known": 3,
    "source": "https://www.caffeineinformer.com/caffeine-content/starbucks-nitro-cold-brew",
-   "fact": "Their regular cold brew in the same size has 205 mg",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/starbucks-cold-brew"
+   "fact": "Nitrogen is mixed in as it pours from the tap, filling it with tiny bubbles",
+   "factSource": "https://www.starbucks.com/coffee/nitro/"
   },
   {
    "id": "caffeine-44",
@@ -450,8 +453,8 @@
    "value": 294,
    "known": 2,
    "source": "https://www.caffeineinformer.com/caffeine-content/dunkin-iced-coffee",
-   "fact": "Its hot coffee, in a 14 oz cup, has 210 mg",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/dunkin-donuts-coffee"
+   "fact": "The chain dropped 'Donuts' from its name in 2019 to lead with its drinks",
+   "factSource": "https://en.wikipedia.org/wiki/Dunkin%27"
   },
   {
    "id": "caffeine-45",
@@ -460,8 +463,8 @@
    "value": 300,
    "known": 2,
    "source": "https://www.caffeineinformer.com/caffeine-content/bang-energy-drink",
-   "fact": "Reign Total Body Fuel also lists 300 mg per 16 oz can",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/reign-energy-drink"
+   "fact": "In 2023 its maker was bought by Monster, which makes a rival energy drink",
+   "factSource": "https://en.wikipedia.org/wiki/Bang_Energy"
   },
   {
    "id": "caffeine-46",
@@ -480,8 +483,8 @@
    "value": 310,
    "known": 1,
    "source": "https://www.caffeineinformer.com/caffeine-content/starbucks-grande-coffee",
-   "fact": "Their nitro cold brew in this size has 280 mg",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/starbucks-nitro-cold-brew"
+   "fact": "Starbucks is named after Starbuck, the chief mate in the novel Moby-Dick",
+   "factSource": "https://en.wikipedia.org/wiki/Starbucks"
   },
   {
    "id": "caffeine-48",
@@ -498,8 +501,7 @@
    "value": 2,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Hot_chocolate",
-   "fact": "Dark chocolate has over 40 times as much per 100 g, 86 mg",
-   "factSource": "https://en.wikipedia.org/wiki/Caffeine",
+   "fact": "The Maya drank it cold, pouring it between cup and pot to build a thick foam",
    "as": "hot chocolate"
   },
   {
@@ -509,8 +511,7 @@
    "value": 2.44,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Chocolate_milk",
-   "fact": "Less than half the caffeine of a cup of decaf, 5.6 mg",
-   "factSource": "https://www.caffeineinformer.com/caffeine-content/coffee-decaf-brewed",
+   "fact": "Botanist Hans Sloane found Jamaica's cocoa drink nasty until he added milk",
    "as": "chocolate milk"
   },
   {
@@ -539,9 +540,7 @@
    "detail": "A 473 ml can",
    "value": 240,
    "known": 3,
-   "source": "https://www.caffeineinformer.com/caffeine-content/rockstar-pure-zero",
-   "fact": "Monster's 16 oz can has 160 mg",
-   "factSource": "https://en.wikipedia.org/wiki/Monster_Energy"
+   "source": "https://www.caffeineinformer.com/caffeine-content/rockstar-pure-zero"
   }
  ]
 }

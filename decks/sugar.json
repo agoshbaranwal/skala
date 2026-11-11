@@ -219,8 +219,8 @@
    "value": 5.8,
    "known": 1,
    "source": "https://fdc.nal.usda.gov/food-details/170393/nutrients",
-   "fact": "A cup of chopped raw onion holds a little more, 6.8 g",
-   "factSource": "https://fdc.nal.usda.gov/food-details/170000/nutrients",
+   "fact": "The first carrots were purple or yellow; Dutch growers bred today's orange kind",
+   "factSource": "https://en.wikipedia.org/wiki/Carrot",
    "as": "raw carrots"
   },
   {
@@ -344,8 +344,8 @@
    "value": 13.2,
    "known": 1,
    "source": "https://fdc.nal.usda.gov/food-details/168835/nutrients",
-   "fact": "About 3 teaspoons of table sugar at 4.2 g each",
-   "factSource": "https://fdc.nal.usda.gov/food-details/169655/nutrients",
+   "fact": "A Vassar student said she made fudge a campus hit in 1888 with a 30 lb batch",
+   "factSource": "https://en.wikipedia.org/wiki/Fudge",
    "as": "chocolate fudge sauce"
   },
   {
@@ -375,8 +375,8 @@
    "value": 11.5,
    "known": 1,
    "source": "https://fdc.nal.usda.gov/food-details/174991/nutrients",
-   "fact": "About 2.5 teaspoons of table sugar at 4.2 g each",
-   "factSource": "https://fdc.nal.usda.gov/food-details/169655/nutrients",
+   "fact": "A 16-year-old on a trading ship claimed he invented the ring doughnut in 1847",
+   "factSource": "https://en.wikipedia.org/wiki/Doughnut",
    "as": "a frosted doughnut"
   },
   {
@@ -397,8 +397,8 @@
    "value": 16.4,
    "known": 1,
    "source": "https://fdc.nal.usda.gov/food-details/167927/nutrients",
-   "fact": "About 4 teaspoons of table sugar at 4.2 g each",
-   "factSource": "https://fdc.nal.usda.gov/food-details/169655/nutrients",
+   "fact": "The first Pop-Tarts had no icing; frosted ones only came out in 1967",
+   "factSource": "https://en.wikipedia.org/wiki/Pop-Tarts",
    "as": "a frosted toaster pastry"
   },
   {
@@ -428,8 +428,8 @@
    "value": 20,
    "known": 1,
    "source": "https://fdc.nal.usda.gov/food-details/168000/nutrients",
-   "fact": "About 5 teaspoons of table sugar at 4.2 g each",
-   "factSource": "https://fdc.nal.usda.gov/food-details/169655/nutrients",
+   "fact": "Nutella began in 1946 as a solid block, with hazelnuts stretching scarce cocoa",
+   "factSource": "https://en.wikipedia.org/wiki/Nutella",
    "as": "chocolate hazelnut spread"
   },
   {
@@ -632,8 +632,8 @@
    "value": 32.3,
    "known": 1,
    "source": "https://fdc.nal.usda.gov/food-details/169898/nutrients",
-   "fact": "About 7.5 teaspoons of table sugar at 4.2 g each",
-   "factSource": "https://fdc.nal.usda.gov/food-details/169655/nutrients",
+   "fact": "The Danone yogurt brand is named after its founder's son, Daniel",
+   "factSource": "https://en.wikipedia.org/wiki/Danone",
    "as": "fruit yogurt"
   },
   {
@@ -662,8 +662,8 @@
    "value": 34.3,
    "known": 1,
    "source": "https://fdc.nal.usda.gov/food-details/169590/nutrients",
-   "fact": "About 8 teaspoons of table sugar at 4.2 g each",
-   "factSource": "https://fdc.nal.usda.gov/food-details/169655/nutrients"
+   "fact": "In Britain it was called Opal Fruits from 1959 until 1998",
+   "factSource": "https://en.wikipedia.org/wiki/Starburst_(confectionery)"
   },
   {
    "id": "sugar-64",
@@ -778,8 +778,8 @@
    "value": 11,
    "known": 3,
    "source": "https://fdc.nal.usda.gov/food-details/170281/nutrients",
-   "fact": "About 2.5 teaspoons of table sugar at 4.2 g each",
-   "factSource": "https://fdc.nal.usda.gov/food-details/169655/nutrients",
+   "fact": "Its name is Arabic for 'Indian date', but the tree first grew in Africa",
+   "factSource": "https://en.wikipedia.org/wiki/Tamarind",
    "as": "tamarind candy"
   },
   {
@@ -819,9 +819,7 @@
    "detail": "A Latin American rice-flour cookie",
    "value": 9.2,
    "known": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/167938/nutrients",
-   "fact": "About 2 teaspoons of table sugar at 4.2 g each",
-   "factSource": "https://fdc.nal.usda.gov/food-details/169655/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/167938/nutrients"
   },
   {
    "id": "sugar-80",
@@ -829,9 +827,7 @@
    "detail": "A 42 g bar of milk chocolate",
    "value": 22.7,
    "known": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/167984/nutrients",
-   "fact": "About 5.5 teaspoons of table sugar at 4.2 g each",
-   "factSource": "https://fdc.nal.usda.gov/food-details/169655/nutrients"
+   "source": "https://fdc.nal.usda.gov/food-details/167984/nutrients"
   },
   {
    "id": "sugar-81",
@@ -850,8 +846,8 @@
    "value": 1.7,
    "known": 3,
    "source": "https://fdc.nal.usda.gov/food-details/169087/nutrients",
-   "fact": "A cup of fresh lychees holds about 29 g",
-   "factSource": "https://fdc.nal.usda.gov/food-details/169086/nutrients",
+   "fact": "A Tang emperor had lychees brought to the capital at great cost for his consort",
+   "factSource": "https://en.wikipedia.org/wiki/Lychee",
    "as": "a dried lychee"
   },
   {
@@ -871,8 +867,8 @@
    "value": 7.3,
    "known": 1,
    "source": "https://fdc.nal.usda.gov/food-details/174990/nutrients",
-   "fact": "About 1.5 teaspoons of table sugar at 4.2 g each",
-   "factSource": "https://fdc.nal.usda.gov/food-details/169655/nutrients",
+   "fact": "The short spelling 'donut' first showed up in print in a book from 1900",
+   "factSource": "https://en.wikipedia.org/wiki/Doughnut",
    "as": "a plain cake doughnut"
   },
   {
@@ -893,8 +889,8 @@
    "value": 71.4,
    "known": 1,
    "source": "https://fdc.nal.usda.gov/food-details/173304/nutrients",
-   "fact": "About 17 teaspoons of table sugar at 4.2 g each",
-   "factSource": "https://fdc.nal.usda.gov/food-details/169655/nutrients",
+   "fact": "Its spoon has a hole in the handle so it can clip onto the mixer",
+   "factSource": "https://en.wikipedia.org/wiki/McFlurry",
    "as": "a McFlurry with Oreo"
   },
   {

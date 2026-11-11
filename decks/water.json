@@ -29,8 +29,9 @@
    "value": 4325,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "Under a third of what a kilo of beef takes, 15,415 L",
-   "as": "chicken meat"
+   "fact": "Chickens descend from the red junglefowl, a wild bird of Southeast Asia",
+   "as": "chicken meat",
+   "factSource": "https://en.wikipedia.org/wiki/Chicken"
   },
   {
    "id": "water-3",
@@ -39,8 +40,9 @@
    "value": 5988,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "About 40% of the water a kilo of beef takes",
-   "as": "pork"
+   "fact": "Pigs were tamed twice, separately, in the Near East and in China",
+   "as": "pork",
+   "factSource": "https://en.wikipedia.org/wiki/Domestic_pig"
   },
   {
    "id": "water-4",
@@ -69,8 +71,9 @@
    "value": 1021,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "About 3.5 times the water a kilo of potatoes takes",
-   "as": "cow's milk"
+   "fact": "Pasteurising was first used to stop wine and beer going sour, not milk",
+   "as": "cow's milk",
+   "factSource": "https://en.wikipedia.org/wiki/Pasteurization"
   },
   {
    "id": "water-7",
@@ -79,8 +82,9 @@
    "value": 1608,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "Dry pasta needs a little more per kilo, 1,849",
-   "as": "wheat bread"
+   "fact": "Sliced bread first went on sale in 1928, in Chillicothe, Missouri",
+   "as": "wheat bread",
+   "factSource": "https://en.wikipedia.org/wiki/Sliced_bread"
   },
   {
    "id": "water-8",
@@ -100,8 +104,9 @@
    "value": 287,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "Fresh tomatoes need even less, 214 per kilo",
-   "as": "a potato"
+   "fact": "In 1995 small potatoes were grown in orbit, aboard the Space Shuttle Columbia",
+   "as": "a potato",
+   "factSource": "https://webharvest.gov/peth04/20041015164551/http://www1.nasa.gov/missions/science/spacespuds.html"
   },
   {
    "id": "water-10",
@@ -119,8 +124,9 @@
    "value": 822,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "Only a little more than a kilo of bananas, 790 L",
-   "as": "an apple"
+   "fact": "The apple's wild ancestor still grows in the mountains of southern Kazakhstan",
+   "as": "an apple",
+   "factSource": "https://en.wikipedia.org/wiki/Apple"
   },
   {
    "id": "water-12",
@@ -138,8 +144,9 @@
    "value": 560,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "Less water per kilo than apples, 822 L, or bananas, 790 L",
-   "as": "an orange"
+   "fact": "The colour orange was named after the fruit, not the other way round",
+   "as": "an orange",
+   "factSource": "https://en.wikipedia.org/wiki/Orange_(fruit)"
   },
   {
    "id": "water-14",
@@ -148,8 +155,9 @@
    "value": 17196,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "Takes more water per kilo than beef, 15,415 L",
-   "as": "chocolate"
+   "fact": "Cocoa beans were once used as money across Mexico and Central America",
+   "as": "chocolate",
+   "factSource": "https://en.wikipedia.org/wiki/Cocoa_bean"
   },
   {
    "id": "water-15",
@@ -250,8 +258,9 @@
    "value": 1849,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "A little more per kilo than bread, 1,608 L",
-   "as": "dry pasta"
+   "fact": "There are about 310 pasta shapes, known by more than 1,300 names",
+   "as": "dry pasta",
+   "factSource": "https://en.wikipedia.org/wiki/Pasta"
   },
   {
    "id": "water-25",
@@ -291,8 +300,9 @@
    "value": 353,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "Pumpkin comes out at exactly the same figure",
-   "as": "a cucumber"
+   "fact": "Emperor Tiberius ate one daily, grown in beds on wheels rolled into the sun",
+   "as": "a cucumber",
+   "factSource": "https://en.wikipedia.org/wiki/Cucumber"
   },
   {
    "id": "water-29",
@@ -301,8 +311,9 @@
    "value": 1222,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "Wheat bread takes 1,608 per kilo",
-   "as": "maize"
+   "fact": "All maize comes from teosinte, a wild plant tamed in Mexico 9,000 years ago",
+   "as": "maize",
+   "factSource": "https://en.wikipedia.org/wiki/Maize"
   },
   {
    "id": "water-30",
@@ -311,8 +322,9 @@
    "value": 5553,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "Almost twice what a kilo of cheese needs, 3,178 L",
-   "as": "butter"
+   "fact": "In Ireland, people once buried butter in peat bogs, probably to keep it fresh",
+   "as": "butter",
+   "factSource": "https://en.wikipedia.org/wiki/Bog_butter"
   },
   {
    "id": "water-31",
@@ -321,8 +333,9 @@
    "value": 16194,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "More than a kilo of beef, 15,415 L",
-   "as": "almonds"
+   "fact": "It's not a true nut but the seed of a fruit, a close cousin of the peach",
+   "as": "almonds",
+   "factSource": "https://en.wikipedia.org/wiki/Almond"
   },
   {
    "id": "water-32",
@@ -331,8 +344,9 @@
    "value": 14430,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "Olives themselves take 4,400 per kilo in another table",
-   "as": "olive oil"
+   "fact": "Ancient Greeks rubbed olive oil on their skin when exercising in the gym",
+   "as": "olive oil",
+   "factSource": "https://en.wikipedia.org/wiki/Olive_oil"
   },
   {
    "id": "water-33",
@@ -341,8 +355,9 @@
    "value": 17093,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "More than a kilo of beef, 15,415 L",
-   "as": "leather"
+   "fact": "A 5,500-year-old leather shoe was found almost perfect in an Armenian cave",
+   "as": "leather",
+   "factSource": "https://en.wikipedia.org/wiki/Areni-1_shoe"
   },
   {
    "id": "water-34",
@@ -360,8 +375,9 @@
    "value": 1800,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "Over twice what a kilo of apples takes, 822 L",
-   "as": "a mango or guava"
+   "fact": "In Hindi, Tamil and Punjabi, the paisley pattern is named after the mango",
+   "as": "a mango or guava",
+   "factSource": "https://en.wikipedia.org/wiki/Paisley_(design)"
   },
   {
    "id": "water-36",
@@ -399,8 +415,9 @@
    "value": 1789,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Virtual_water",
-   "fact": "Cotton seed in the same table takes about twice, 3,644 L",
-   "as": "soybeans"
+   "fact": "Ford used soybean oil in car paint and in the fluid for shock absorbers",
+   "as": "soybeans",
+   "factSource": "https://en.wikipedia.org/wiki/Soybean"
   },
   {
    "id": "water-40",
@@ -409,8 +426,9 @@
    "value": 1334,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Virtual_water",
-   "fact": "Barley in the same table takes a little more, 1,388 L",
-   "as": "wheat"
+   "fact": "Wheat grows on more land than any other food crop",
+   "as": "wheat",
+   "factSource": "https://en.wikipedia.org/wiki/Wheat"
   },
   {
    "id": "water-41",
@@ -419,8 +437,9 @@
    "value": 935,
    "known": 2,
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
-   "fact": "Sugar from cane takes 1,500 per kilo",
-   "as": "sugar beet sugar"
+   "fact": "The world's first beet sugar factory opened in 1801, in what's now Poland",
+   "as": "sugar beet sugar",
+   "factSource": "https://en.wikipedia.org/wiki/Sugar_beet"
   },
   {
    "id": "water-42",
@@ -449,8 +468,9 @@
    "value": 2277,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "Fresh mangoes take less per kilo, 1,800",
-   "as": "dates"
+   "fact": "A date palm called Methuselah grew from a seed about 2,000 years old",
+   "as": "dates",
+   "factSource": "https://en.wikipedia.org/wiki/Date_palm"
   },
   {
    "id": "water-45",
@@ -459,8 +479,9 @@
    "value": 2782,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "More than a kilo of dry pasta needs, 1,849 L",
-   "as": "peanuts in shell"
+   "fact": "Its pods grow underground: after flowering, a stalk pushes down into the soil",
+   "as": "peanuts in shell",
+   "factSource": "https://en.wikipedia.org/wiki/Peanut"
   },
   {
    "id": "water-46",
@@ -496,8 +517,9 @@
    "value": 4275,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
-   "fact": "Fresh tomatoes take only 214 per kilo",
-   "as": "dried tomatoes"
+   "fact": "Italians used to dry them in the summer sun on their tiled rooftops",
+   "as": "dried tomatoes",
+   "factSource": "https://en.wikipedia.org/wiki/Sun-dried_tomato"
   },
   {
    "id": "water-50",
@@ -524,8 +546,9 @@
    "value": 1388,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/Virtual_water",
-   "fact": "Wheat in the same table takes 1,334",
-   "as": "barley"
+   "fact": "An English law of 1300 set the inch as three dry, round grains of barley",
+   "as": "barley",
+   "factSource": "https://en.wikipedia.org/wiki/Barleycorn_(unit)"
   },
   {
    "id": "water-53",
@@ -580,8 +603,9 @@
    "value": 2600,
    "known": 3,
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
-   "fact": "Ethanol from sugar cane needs 2,500 per litre in the same table",
-   "as": "maize ethanol"
+   "fact": "The Ford Model T was built for petrol but could also run on ethanol",
+   "as": "maize ethanol",
+   "factSource": "https://en.wikipedia.org/wiki/Ford_Model_T"
   },
   {
    "id": "water-59",

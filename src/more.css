@@ -129,13 +129,12 @@ button.ru-item { cursor: pointer; }
 .ru-bubble[data-side="left"]::after { right: -5px; }
 .ru-bubble .chip { display: inline-block; white-space: nowrap; border-radius: 999px; padding: 1px 8px; font-weight: 800; font-size: 11.5px; background: #DDF8EC; color: #0F6B43; }
 .ru-bubble[data-ok="false"] .chip { background: #FFE5E1; color: #A3271A; }
-.ru-bubble b { display: block; margin-top: 4px; font-weight: 800; font-size: 13px; }
-.ru-bubble .fa { display: block; margin-top: 2px; color: var(--ru-muted); font-weight: 500; }
+.ru-bubble .fa { display: block; margin-top: 4px; font-weight: 500; }
+.ru-bubble .fa:first-child { margin-top: 0; }
 @container rankup (max-width: 359px) { .ru-bubble { font-size: 11.5px; padding: 7px 9px 8px; } }
 @container rankup (min-width: 900px) {
   .ru-bubble { font-size: 14.5px; padding: 11px 13px 12px; border-radius: 16px; }
   .ru-bubble .chip { font-size: 13px; padding: 2px 9px; }
-  .ru-bubble b { font-size: 15px; }
   /* Rush's clock across the top of the path; the top sign steps down under it. */
   .ru-boardwrap:has(> .ru-rushbar) { flex-direction: column; }
   .ru-boardwrap > .ru-rushbar { flex: none; margin: 16px 20px 2px; z-index: 5; }
@@ -273,11 +272,6 @@ button.ru-item { cursor: pointer; }
 }
 
 /* ---- playing with a friend ---- */
-.ru-herorow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 128px); gap: 8px; margin-bottom: 7px; }
-.ru-herorow .ru-heroplay { margin: 0; }
-.ru-herofriend { min-height: 64px; flex-direction: column; gap: 3px; padding: 4px 8px; font-size: 14.5px; line-height: 1.08; border-radius: 20px; box-shadow: 0 7px 0 var(--ru-page-lip); white-space: normal; text-align: center; }
-.ru-herofriend:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--ru-page-lip); }
-.ru-herofriend svg { flex: none; }
 .c-together { width: 100%; min-height: 168px; margin-bottom: 4px; }
 .c-together .art { color: var(--ru-page); }
 .ru-sheetgo { flex: none; min-height: 58px; font-size: 20px; margin-top: 2px; }
@@ -361,7 +355,7 @@ html[lang="ko"] .ru { word-break: keep-all; overflow-wrap: break-word; }
 html[lang="ja"] .ru { line-break: strict; word-break: auto-phrase; overflow-wrap: break-word; }
 html[lang^="zh"] .ru { line-break: strict; overflow-wrap: break-word; }
 html:not([lang="en"]) .ru { text-wrap: pretty; }
-html:not([lang="en"]) .ru-herobig, html:not([lang="en"]) .ru-x-q h1, html:not([lang="en"]) .ru-turn h2 { text-wrap: balance; }
+html:not([lang="en"]) .ru-x-q h1, html:not([lang="en"]) .ru-turn h2 { text-wrap: balance; }
 html[lang="ja"] .ru { --ru-font: "Rubik", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif; }
 html[lang="ko"] .ru { --ru-font: "Rubik", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; }
 html[lang^="zh"] .ru { --ru-font: "Rubik", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; }
@@ -371,13 +365,11 @@ html[lang^="zh"] .ru { --ru-font: "Rubik", "PingFang SC", "Noto Sans SC", "Micro
   .ru-hometop .ru-top-end { gap: 6px; }
   .ru-hometop .ru-brand { font-size: 20px; gap: 6px; }
   .ru-hometop .ru-brand-mark { width: 26px; height: 26px; }
-  .ru-lvlbtn .chev { display: none; }
-  .ru-lvlbtn { padding: 0 12px; gap: 6px; }
   .ru-lang { width: 36px; height: 36px; }
 }
 @container rankup (max-width: 349px) { .ru-hometop .ru-brand .nm { display: none; } }
 @container rankup (min-width: 900px) { .ru-scores { flex-wrap: wrap; overflow: visible; padding-top: 8px; } }
-html[lang="ja"] .ru-herobig, html[lang="ja"] .ru-herotop, html[lang="ja"] .ru-x-q h1, html[lang="ja"] .ru-turn h2, html[lang="ja"] .ru-end-sub, html[lang="ja"] #ru-end-title { word-break: auto-phrase; }
+html[lang="ja"] .ru-x-q h1, html[lang="ja"] .ru-turn h2, html[lang="ja"] .ru-end-sub, html[lang="ja"] #ru-end-title { word-break: auto-phrase; }
 
 /* Other languages run longer: a button's words may take two lines, a name in the tray two lines (then its description one). */
 html:not([lang="en"]) .ru-actions-row .ru-btn { line-height: 1.08; padding: 2px 5px; overflow-wrap: anywhere; }
@@ -387,7 +379,6 @@ html:not([lang="en"]) .ru-hand-name { -webkit-line-clamp: 2; line-clamp: 2; }
 .ru-mtrack .stop em { white-space: nowrap; }
 html:not([lang="en"]) .ru-actions-row .ru-btn { font-size: 13px; }
 /* Only the phone's drop-down: from 900 up the same element is the row of three in the top bar. */
-@container rankup (max-width: 899.98px) { html:not([lang="en"]) .ru-lvlpop { width: 240px; margin-left: -120px; } }
 html:not([lang="en"]) .ru-seg button svg { display: none; }
 html:not([lang="en"]) .ru-bubble .chip { white-space: normal; }
 
@@ -453,12 +444,8 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-stand.hard .ru-standline { color: var(--ru-card-ink); font-weight: 700; }
 
 /* The first visit (his pick B): what do you like? Six subjects, three to a row. */
-.ru-firstpick h2 { margin: 6px 0 0; text-align: center; font-weight: 800; font-size: 26px; letter-spacing: -0.6px; line-height: 1.1; }
 .ru-fp-sub { margin: -6px 0 0; text-align: center; font-weight: 500; font-size: 15px; color: var(--ru-muted); }
-.ru-fpgrid { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.ru-fpgrid .ru-cat { flex: none; width: auto; min-width: 0; }
 /* A subject's name is never broken mid-word: it gets smaller to fit its card instead (fitName, in firstPick). */
-.ru-firstpick .ru-fpgrid .ru-cat-name { margin: 0 -4px; padding: 0; -webkit-hyphens: manual; hyphens: manual; } /* the card's whole width */
 
 /* Friends (his pick B): who you've played with, your record, and who has played today. */
 .ru-friendlist { margin: 4px 0 0; }
@@ -516,3 +503,101 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-toast.out { opacity: 0; }
 @keyframes ru-toast-in { from { opacity: 0; transform: translate(-50%, 12px); } }
 .ru[data-motion="reduce"] .ru-toast { animation: none; }
+
+/* ---- THE HOME (his picks, 11 Nov 2026) ----------------------------------------------------------------------------
+ * White, with the posters' colours: the date, what the game is, today's trivia as a peek at its tiles, four topics as
+ * posters, then a short list. Every card on it starts a game. Dark only through the game's own switch. */
+.ru { --ru-home-bg: #FFFFFF; --ru-hline: #ECE8F6; }
+.ru[data-theme="dark"] { --ru-home-bg: #120E24; --ru-hline: #2E2650; }
+.ru[data-state="home"] {
+  --ru-bg: var(--ru-home-bg); --ru-on-page: #17122B; --ru-on-page-2: #5B5675; --ru-ink: #17122B; --ru-muted: #5B5675; --ru-link: #4B2FD0;
+  --ru-lift: #F2EFFB; --ru-lift-2: #E7E2F8; --ru-page-deep: var(--ru-home-bg);
+}
+.ru[data-theme="dark"][data-state="home"] { --ru-on-page: #F3F0FF; --ru-on-page-2: #BDB6D6; --ru-ink: #F3F0FF; --ru-muted: #BDB6D6; --ru-link: #B3A5FF; --ru-lift: #231C40; --ru-lift-2: #2E2650; }
+.ru[data-state="home"] .ru-logo .bg { fill: #4B2FD0; }
+.ru[data-state="home"] .ru-logo .tp { fill: #FFFFFF; }
+.ru[data-state="home"] .ru-streakpill { background: var(--ru-lift); box-shadow: none; }
+.ru[data-state="home"] .ru-tabs { border-top: 1.5px solid var(--ru-hline); }
+.ru[data-state="home"] .ru-tab[aria-current="page"] { background: var(--ru-lift); color: #4B2FD0; }
+.ru[data-theme="dark"][data-state="home"] .ru-tab[aria-current="page"] { color: #F3F0FF; }
+.ru[data-state="home"] .ru-carry { box-shadow: 0 0 0 1.5px var(--ru-hline), 0 8px 22px rgba(75, 47, 208, 0.12); }
+.ru-homecol { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 640px; margin: 0 auto; }
+.ru-home-date { margin: 2px 0 -10px; font-weight: 600; font-size: 14px; color: var(--ru-muted); }
+.ru-home-title { margin: 0; font-weight: 900; font-size: clamp(30px, 9.2cqw, 40px); line-height: 1; letter-spacing: -1.2px; text-wrap: balance; }
+
+/* Today's trivia: its first tiles waiting on the path, then its name and Play. */
+.ru-today { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; border-radius: 24px; box-shadow: 0 0 0 1.5px var(--ru-hline), 0 10px 28px rgba(75, 47, 208, 0.16); }
+.ru-tpeek { position: relative; height: 122px; background: radial-gradient(120% 120% at 0% 0%, #6247E6, #4B2FD0 60%); }
+.ru-tpeek::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 5px; margin-left: -2.5px; background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.42) 0 9px, transparent 9px 17px); }
+.ru-tpeek .tl { position: absolute; max-width: 48%; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 13px 0 9px; border-radius: 13px; color: #17122B; font-weight: 800; font-size: 15px; box-shadow: 0 4px 0 rgba(10, 6, 30, 0.22); }
+.ru-tpeek .tl b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ru-tpeek .tl i { flex: none; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 7px; background: rgba(23, 18, 43, 0.09); display: grid; place-items: center; font-style: normal; font-size: 12.5px; }
+.ru-tpeek .tl[data-i="0"] { left: 9%; top: 12px; background: #FFEBB3; }
+.ru-tpeek .tl[data-i="1"] { right: 8%; top: 42px; background: #F7F5FF; }
+.ru-tpeek .tl[data-i="2"] { left: 14%; top: 72px; background: #BFB2FF; }
+.ru-today .low { display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 18px; }
+.ru-today.done .ru-tpeek { background: radial-gradient(120% 120% at 0% 0%, #3FD08F, #12915A 60%); }
+
+/* The topics: a poster each, its picture breaking out of the corner. */
+.ru-posters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ru-posters[hidden] { display: none; }
+.ru-poster { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 1px; min-width: 0; height: 116px; padding: 12px 14px 13px; border: 0; border-radius: 24px; background: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 60%), var(--c); color: #FFFFFF; font: inherit; text-align: left; box-shadow: 0 5px 0 var(--lip); cursor: pointer; transition: transform 90ms, box-shadow 90ms; }
+.ru-poster:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--lip); }
+.ru-poster:focus-visible { outline: 3px solid var(--ru-focus); outline-offset: 3px; }
+.ru-poster .art { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; } /* the picture breaks out of the corner, clipped here */
+.ru-poster .pic { position: absolute; right: -20px; top: -24px; width: 96px; height: 96px; color: rgba(255, 255, 255, 0.92); transform: rotate(-14deg); filter: drop-shadow(0 5px 0 rgba(10, 6, 30, 0.12)); pointer-events: none; }
+.ru-poster .nm { position: relative; max-width: 100%; font-weight: 800; font-size: 22px; line-height: 1.05; letter-spacing: -0.4px; overflow-wrap: break-word; text-shadow: 0 1px 2px rgba(10, 6, 30, 0.2); }
+.ru-poster .ln { position: relative; max-width: 100%; font-weight: 600; font-size: 12.5px; line-height: 1.25; opacity: 0.94; text-shadow: 0 1px 2px rgba(10, 6, 30, 0.2); }
+.ru-posters.all .ru-poster { height: 104px; }
+@media (hover: hover) { .ru-poster:hover { filter: brightness(1.05); } }
+@container rankup (min-width: 600px) {
+  .ru-posters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ru-poster { height: 150px; }
+  .ru-posters.all { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  .ru-posters.all .ru-poster { height: 128px; }
+}
+
+/* The short list at the end of the home: more topics, and playing with a friend. */
+.ru-hlist { display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: var(--ru-surface); box-shadow: 0 0 0 1.5px var(--ru-hline); }
+.ru-hrow { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 16px; border: 0; background: transparent; color: var(--ru-card-ink); font: inherit; font-weight: 700; font-size: 16px; text-align: left; cursor: pointer; }
+.ru-hrow + .ru-hrow { border-top: 1.5px solid var(--ru-hline); }
+.ru-hrow > svg:first-child { flex: none; color: var(--ru-accent); }
+.ru[data-state="home"] .ru-hrow > svg:first-child { color: #4B2FD0; }
+.ru[data-theme="dark"][data-state="home"] .ru-hrow > svg:first-child { color: #B3A5FF; }
+.ru-hrow > span { flex: 1; min-width: 0; }
+.ru-hrow > svg:last-child { flex: none; color: var(--ru-card-muted); opacity: 0.7; }
+@media (hover: hover) { .ru-hrow:hover { background: var(--ru-lift); } }
+.ru-mixrow { flex: none; border-radius: 18px; background: var(--ru-surface); box-shadow: 0 4px 0 var(--ru-page-lip); }
+.ru-mixrow[hidden] { display: none; }
+
+/* A topic's page and the page of every topic. */
+.ru-page[data-page="topic"] .ru-page-in, .ru-page[data-page="topics"] .ru-page-in { max-width: 760px; }
+.ru-tgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-top: 6px; }
+.ru-tgrid .ru-cat { flex: none; width: auto; min-width: 0; }
+@container rankup (min-width: 600px) { .ru-tgrid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
+
+/* The sheet: how to play, how hard, Play. */
+.ru-psheet { gap: 10px; }
+.ru-psheet .hd { justify-content: flex-start; gap: 12px; }
+.ru-psheet .hd .ru-win { flex: none; width: 54px; height: 54px; border-radius: 16px; }
+.ru-psheet .hd .t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ru-psheet .hd h3 { font-size: 22px; overflow-wrap: break-word; }
+.ru-psheet .hd .sub { font-weight: 600; font-size: 14px; color: var(--ru-muted); }
+.ru-pslabel { flex: none; margin: 4px 2px -4px; font-weight: 700; font-size: 13.5px; color: var(--ru-muted); }
+.ru-psways { flex: none; display: flex; flex-direction: column; gap: 8px; }
+.ru-psway { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 12px; border: 2px solid var(--ru-hair); border-radius: 16px; background: var(--ru-surface); color: var(--ru-ink); font: inherit; text-align: left; cursor: pointer; }
+.ru-psway[aria-checked="true"] { border-color: var(--ru-card-ink); }
+.ru-psway .pic { --am: var(--ru-accent); --aa: #FFD23F; --ad: rgba(10, 6, 30, 0.14); flex: none; width: 44px; height: 44px; border-radius: 13px; background: var(--ru-soft); display: grid; place-items: center; }
+.ru-psway .tx { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ru-psway b { font-weight: 800; font-size: 17px; }
+.ru-psway small { font-weight: 500; font-size: 13.5px; line-height: 1.2; color: var(--ru-muted); }
+.ru-pslvls { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 16px; background: var(--ru-soft); }
+.ru-pslvl { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; min-height: 54px; padding: 4px; border: 0; border-radius: 12px; background: transparent; color: var(--ru-ink); font: inherit; text-align: center; cursor: pointer; }
+.ru-pslvl b { font-weight: 800; font-size: 15.5px; }
+.ru-pslvl b, .ru-pslvl small { display: block; max-width: 100%; }
+.ru-pslvl small { font-weight: 500; font-size: 12px; line-height: 1.15; color: var(--ru-muted); }
+.ru-pslvl[aria-checked="true"] { background: var(--ru-accent); color: #FFFFFF; }
+.ru-pslvl[aria-checked="true"] small { color: inherit; opacity: 0.88; }
+.ru[data-theme="dark"] .ru-pslvl[aria-checked="true"] { color: #17122B; }
+.ru-psplay { flex: none; width: 100%; min-height: 58px; margin-top: 6px; font-size: 21px; }
+.ru-psheet .ru-sheetalt { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; }

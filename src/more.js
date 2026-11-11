@@ -332,8 +332,8 @@
     const text = this.o.title + " · " + tx("Rush") + " · " + where + "\n" + inTime + "\n" + tickRow(r.marks.slice(0, 30));
     const link = this.linkWith({ rush: r.seed, s: r.right, cat: r.scope, lvl: r.lvl });
     const art = newBest || (r.given !== null && r.right > r.given) ? "trophy" : r.right >= 5 ? "medal" : "flag";
-    const miss = r.misses.slice().sort((a, b) => b.places - a.places)[0];
-    this.endPanel({ title: tx("{n} right", { n: r.right }), sub: tx("In {s} seconds", { s: RUSH_TIME }) + (words ? " · " + words : ""), marks: r.marks, art: art, lesson: miss ? this.missLesson(miss) : null,
+    const lesson = this.factLesson(r.misses.slice().sort((a, b) => b.places - a.places).map((m) => m.card).concat(this.g ? this.g.line.map((e) => e.card) : []));
+    this.endPanel({ title: tx("{n} right", { n: r.right }), sub: tx("In {s} seconds", { s: RUSH_TIME }) + (words ? " · " + words : ""), marks: r.marks, art: art, lesson: lesson,
       again: () => this.rush({ deck: r.deck0, level: r.lvl }),
       share: [r.given !== null ? tx("Challenge back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "rush")], mode: "rush" });
     this.say(inTime + ", " + words);
@@ -347,6 +347,7 @@
   App.prototype.tot = function (o) {
     o = o || {};
     const deck0 = o.deck || null, lvl = E.LEVELS[o.level] ? o.level : this.level();
+    this.playLvl = lvl; // its screens wear this difficulty's colour
     if (!o.room && this.dropRoom) this.dropRoom();
     const seed = o.seed || newSeed(), scope = deck0 ? deck0.id : "all", given = o.beat === undefined ? null : o.beat;
     const rand = E.rng(seed), best0 = this.st.get("tot:best:" + lvl + ":" + scope, 0);
@@ -437,16 +438,8 @@
       const text = this.o.title + " · " + tx("Classic") + " · " + where + "\n" + tx("{n} in a row", { n: streak });
       const link = this.linkWith({ tot: seed, s: streak, cat: scope, lvl: lvl });
       this.el.dataset.state = "tot-end";
-      // The pair that ended it, with both numbers: the answer stays in sight on the panel.
-      let lesson = null;
-      if (lastMiss) {
-        const fmt = (c) => E.format(c.value, lastMiss.deck.format), hi = lastMiss.higher, lo = lastMiss.picked;
-        lesson = h("div", { class: "ru-got ok" },
-          h("span", { class: "lb", text: tx("The answer") }),
-          h("span", { class: "nm" }, I.colon(hi.label), h("b", { text: fmt(hi) })),
-          h("p", { text: I.join(T._.sayLines(lastMiss.deck.id).than, { x: lo.as || lo.label, X: I.capital(lo.as || lo.label), l: lo.label, v: fmt(lo) }) }),
-          hi.fact || hi.detail ? h("p", { text: hi.fact || hi.detail }) : null);
-      }
+      // The pair that ended it: a fact about one of them, when either has one (both numbers are on the cards above it).
+      const lesson = lastMiss ? this.factLesson([lastMiss.higher, lastMiss.picked]) : null;
       this.endPanel({ title: tx("{n} in a row", { n: streak }), sub: words, marks: marks, lesson: lesson, art: newBest || (given !== null && streak > given) ? "trophy" : streak >= 5 ? "medal" : "flag",
         again: () => this.tot({ deck: deck0, level: lvl }),
         share: [given !== null ? tx("Challenge back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "tot")], mode: "tot" });
@@ -1539,14 +1532,9 @@
     if (go === "streak") { this.streakPage("home"); return; }
     if (go === "learned") { this.notebook(); return; }
     if (go === "friends" && this.friends) { this.friends(); return; }
-    // A fan pack's link (?pack=cricket): the home, on that pack's tab, scrolled to it.
+    // A fan pack's link (?pack=cricket): that pack's page, its categories.
     const pack = q.get("pack");
-    if (pack && this.packs && this.packs().some((x) => x.id === pack)) {
-      this.st.set("subject", "pack:" + pack);
-      this.home();
-      requestAnimationFrame(() => { const t = this.el.querySelector(".ru-subjects"); if (t) t.scrollIntoView({ block: "start" }); });
-      return;
-    }
+    if (pack && this.packs && this.packs().some((x) => x.id === pack)) { this.topic("pack:" + pack); return; }
     if (q.get("p") === "today") {
       const day = E.utcDay(), deck = this.dailyDeck(day);
       if (!this.st.get("daily:" + day, null)) this.start(deck, true);

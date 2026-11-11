@@ -95,7 +95,7 @@ with Chrome(390, 844, mobile=True) as c:
     wait(lambda: c.eval("return !!navigator.serviceWorker.controller"))
     bump("next1"); c.eval("document.dispatchEvent(new Event('visibilitychange')); return 1")
     say("a page left open on the home screen moves to the next version when it comes back", wait(lambda: stamp(c) == "next1" and home(c), 15), stamp(c))
-    c.eval("document.querySelector('.ru-region:not(.ru-quickrow) .ru-cat[data-deck=height]').click(); return 1"); time.sleep(1.2)
+    c.eval("document.querySelector('[data-act=topics]').click(); document.querySelector('.ru-regions .ru-cat[data-deck=height]').click(); document.querySelector('.ru-psplay').click(); return 1"); time.sleep(1.2)
     st0 = c.eval("return document.querySelector('.ru').dataset.state")
     bump("next2"); c.eval("document.dispatchEvent(new Event('visibilitychange')); return 1"); time.sleep(6)
     say("mid-game it doesn't reload", stamp(c) == "next1" and c.eval("return document.querySelector('.ru').dataset.state") == st0, (st0, stamp(c)))
