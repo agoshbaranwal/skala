@@ -68,6 +68,13 @@
   .note { font-size: 13.5px; }
   a { color: var(--vio); font-weight: 700; }
   .foot { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .summary { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink); background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 16px; }
+  .summary b { font-weight: 800; }
+  .stamp { margin: -6px 0 0; font-size: 13px; color: var(--mut); }
+  .mine { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .mine b { display: block; font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+  button.ghost { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); min-height: 42px; }
+  button.link { background: none; box-shadow: none; padding: 0; min-height: 0; color: var(--vio); font-weight: 700; font-size: inherit; text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -77,7 +84,8 @@
     <h1>Analytics dashboard<small>Skala</small></h1>
   </header>
   <p class="lead">Anonymous: what was played and shared, never who. A player is one phone or computer, known only by a random code made on it.</p>
-  <form id="f"><input id="key" type="password" autocomplete="off" placeholder="Your analytics key" aria-label="Your analytics key"><select id="days" aria-label="How far back"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select><button>Show</button></form>
+  <form id="f"><input id="key" type="password" autocomplete="off" placeholder="Your analytics key" aria-label="Your analytics key"><select id="days" aria-label="How far back"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="3650">Since the start</option></select><button>Show</button></form>
+  <p class="stamp" id="stamp"></p>
   <p id="msg" role="status"></p>
   <div id="out" style="display:flex;flex-direction:column;gap:14px"></div>
 </main>
@@ -85,13 +93,13 @@
 <script>
 (function () {
   const cfg = window.TRIVIW_CLOUD, out = document.getElementById("out"), msg = document.getElementById("msg");
-  const keyIn = document.getElementById("key"), daysIn = document.getElementById("days");
+  const keyIn = document.getElementById("key"), daysIn = document.getElementById("days"), stamp = document.getElementById("stamp");
   const fromHash = new URLSearchParams(location.hash.slice(1)).get("key");
   if (fromHash) { keyIn.value = fromHash; history.replaceState(null, "", location.pathname); }
   const site = (window.SKALA_HOME || "https://playskala.vercel.app/").replace(/^https?:\/\//, "").replace(/\/$/, "");
   const el = (tag, attrs, ...kids) => {
     const e = document.createElement(tag);
-    Object.entries(attrs || {}).forEach(([k, v]) => { if (k === "text") e.textContent = v; else if (v !== null && v !== undefined) e.setAttribute(k, v); });
+    Object.entries(attrs || {}).forEach(([k, v]) => { if (k === "text") e.textContent = v; else if (typeof v === "function") e.addEventListener(k.replace(/^on/, ""), v); else if (v !== null && v !== undefined) e.setAttribute(k, v); });
     kids.flat().forEach((k) => { if (k !== null && k !== undefined && k !== false) e.append(k instanceof Node ? k : String(k)); });
     return e;
   };
@@ -166,32 +174,50 @@
   }
   const legend = (series, totals) => el("div", { class: "legend" }, series.map((s) => el("span", null, el("i", { style: "background:" + s.color }), s.name + " · " + totals[s.key])));
 
+  // Days are India time (the database cuts them there since 11 Nov 2026); "today" is India's today.
+  const todayIST = () => { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } };
+  const call = (fn, body) => fetch(cfg.url.replace(/\/+$/, "") + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: cfg.key, Authorization: "Bearer " + cfg.key, "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
+  const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* not kept */ } } };
+  // This browser's own random code, the one the game counts it by (none if it never opened the game here).
+  const myDev = () => { try { return JSON.parse(localStorage.getItem("rankup:rankup:dev") || "null"); } catch (e) { return null; } };
+
   async function show() {
     msg.textContent = ""; msg.className = "";
     if (!cfg) { msg.textContent = "This copy of the game has no server set up."; return; }
     msg.textContent = "Loading…";
-    const r = await fetch(cfg.url.replace(/\/+$/, "") + "/rest/v1/rpc/counts", { method: "POST", headers: { apikey: cfg.key, Authorization: "Bearer " + cfg.key, "Content-Type": "application/json" },
-      body: JSON.stringify({ secret: keyIn.value, days: +daysIn.value }) }).catch(() => null);
+    const r = await call("counts", { secret: keyIn.value, days: +daysIn.value });
     if (!r || !r.ok) { msg.textContent = r ? "That key isn't right." : "Couldn't reach the server."; msg.className = "err"; out.replaceChildren(); return; }
+    store.set("skala:analytics-key", keyIn.value); // kept on this device only, so the dashboard opens straight away next time
     const c = await r.json();
     msg.textContent = "";
     const names = await fetch("dist/decks.json").then((x) => x.json()).then((x) => Object.fromEntries((x.decks || x).map((d) => [d.id, d.name]))).catch(() => ({}));
-    const sp = c.spread || {}, np = c.newPlayers || {}, players = sp.players || c.devices || 0;
-    const newAll = np.count || 0, games = sum(c.plays), shares = sp.shareCount || sum(c.shares);
-    const k = players ? (sp.newFriend || 0) / players : 0;
+    const sp = c.spread || {}, np = c.newPlayers || {};
+    // A player is a device that started a game; a visitor only opened the page (since 11 Nov 2026: before, every visitor was called a player).
+    const players = c.players !== undefined ? c.players : sp.players || 0, visitors = c.visitors !== undefined ? c.visitors : c.devices || 0;
+    const newAll = np.count || 0, games = c.gamesStarted !== undefined ? c.gamesStarted : sum(c.plays), finished = c.gamesFinished || 0, shares = sp.shareCount || sum(c.shares);
+    const k = players ? (sp.friendPlayed || 0) / players : 0;
     const verdict = !players ? "" : k >= 1 ? "Growing by itself" : k >= 0.4 ? "Spreading" : k >= 0.1 ? "A little spread" : "Not spreading yet";
-    const kTile = tile(players ? k.toFixed(2) : "–", "Viral factor", "New players each player brought in through shares. Above 1, it grows by itself.", true);
+    const kTile = tile(players ? k.toFixed(2) : "–", "Viral factor", "New players brought in by shares, for each player. Above 1, it grows by itself.", true);
     if (verdict) kTile.append(el("span", { class: "verdict", text: verdict }));
+    const span = daysIn.value === "3650" ? "Since the start" : "In the last " + daysIn.value + " days";
+    const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
+
+    // 0. The period in one sentence.
+    const head = [el("p", { class: "summary" }, span + ", ", el("b", { text: plural(players, "player", "players") }), " started ", el("b", { text: plural(games, "game", "games") }),
+      " and finished " + finished + "; " + plural(newAll, "player was", "players were") + " new, " + (sp.newPlayersFriend || 0) + " of them from a friend's share.")];
 
     // 1. At a glance.
     const glance = [el("h2", { text: "At a glance" }),
-      tiles(tile(players, "Players", (sp.returning || 0) + " of them had played before this period"), tile(newAll, "New players", "Played for the first time in this period"),
-            tile(games, "Games played"), tile(shares, "Shares sent", "Links and pictures sent from the game"), kTile)];
+      tiles(tile(players, "Players", "Phones or computers that started a game · " + (sp.returning || 0) + " had played before"),
+            tile(newAll, "New players", "Started their first game in this period"),
+            tile(games, "Games started", finished + " played to the end"),
+            tile(visitors, "Visitors", "Opened the game, whether they played or not"),
+            tile(shares, "Shares sent", "Links and pictures that went out (a closed share sheet doesn't count)"), kTile)];
 
     // 2. Is it spreading? The loop a share goes through, then what drives it.
     const loop = el("div", { class: "loop" },
       [[shares, "Shares sent", ""], [sp.shareVisits || 0, "Visits from them", ratio(sp.shareVisits || 0, shares) + " per share"],
-       [sp.newFriend || 0, "New players", pct(sp.newFriend || 0, sp.shareVisits || 0) + " of visits"],
+       [sp.newFriend || 0, "New visitors", pct(sp.newFriend || 0, sp.shareVisits || 0) + " of visits"],
        [sp.friendPlayed || 0, "Played a game", pct(sp.friendPlayed || 0, sp.newFriend || 0) + " of them"],
        [sp.friendShared || 0, "Shared it on", pct(sp.friendShared || 0, sp.newFriend || 0) + " of them"]]
         .map(([n, label, small]) => el("div", { class: "step" }, el("b", { text: String(n) }), el("span", { text: label }), small ? el("small", { text: small }) : null)));
@@ -201,9 +227,9 @@
       el("div", { class: "card" }, loop),
       tiles(tile(pct(sp.sharers || 0, players), "Players who shared", (sp.sharers || 0) + " of " + players),
             tile(ratio(shares, players, 2), "Shares per player"),
-            tile(ratio(sp.newFriend || 0, shares, 2), "New players per share", "Shares per player × new players per share = the viral factor"),
-            tile(sp.hoursToFirst === null || sp.hoursToFirst === undefined ? "–" : sp.hoursToFirst < 1 ? Math.max(1, Math.round(sp.hoursToFirst * 60)) + " min" : sp.hoursToFirst + " h", "Share to first new player", "Typical time (median) before a share brings someone"),
-            tile(sp.longestChain || 0, "Longest chain", "A brought B, B brought C: that's 2. Anything above 1 means friends of friends are arriving"),
+            tile(ratio(sp.friendPlayed || 0, shares, 2), "New players per share", "Shares per player × new players per share = the viral factor"),
+            tile(sp.hoursToFirst === null || sp.hoursToFirst === undefined ? "–" : sp.hoursToFirst < 1 ? Math.max(1, Math.round(sp.hoursToFirst * 60)) + " min" : sp.hoursToFirst + " h", "Share to first visit", "Typical time (median) before a share brings someone"),
+            tile(sp.longestChain || 0, "Longest chain", "A brought B, B brought C: that's 2. Above 1, friends of friends are playing"),
             tile(sp.secondHand || 0, "Friends of friends", "Players brought by someone who was brought by a share"))];
     if (moved) spread.push(el("p", { class: "note", text: moved + " came over from the old address, triviw.vercel.app, with their progress (" + ((sp.moved || {}).played || 0) + " had played)." }));
 
@@ -212,25 +238,25 @@
     // Every day from the first with any activity to today, quiet days included, so gaps show as gaps.
     const fill = (rows, blank) => {
       if (!rows.length) return rows;
-      const byDay = Object.fromEntries(rows.map((d) => [d.day, d])), out = [], day = new Date(rows[0].day + "T00:00:00Z"), end = new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z");
+      const byDay = Object.fromEntries(rows.map((d) => [d.day, d])), out = [], day = new Date(rows[0].day + "T00:00:00Z"), end = new Date(todayIST() + "T00:00:00Z");
       for (; day <= end; day.setUTCDate(day.getUTCDate() + 1)) { const k = day.toISOString().slice(0, 10); out.push(byDay[k] || Object.assign({ day: k }, blank)); }
       return out;
     };
-    const nbd = fill(c.newByDay || [], { friend: 0, link: 0, direct: 0, players: 0 }), tot = { friend: sp.newFriend || 0, link: sp.newLink || 0, direct: sp.newDirect || 0 };
+    const nbd = fill(c.newByDay || [], { friend: 0, link: 0, direct: 0, players: 0 }), tot = { friend: sp.newPlayersFriend || 0, link: sp.newPlayersLink || 0, direct: sp.newPlayersDirect || 0 };
     const where = [el("h2", { text: "Where new players came from" }),
       el("div", { class: "card" }, legend(SER, tot), nbd.length ? chart(nbd, SER) : el("p", { text: "Nothing yet." })),
-      fold("Each day", table(["Day", "A friend's share", "Your own links", "Straight to the site", "Players"], nbd.slice().reverse().map((d) => [d.day, d.friend, d.link, d.direct, d.players]), true))];
+      fold("Each day", table(["Day", "A friend's share", "Your own links", "Straight to the site", "Players that day"], nbd.slice().reverse().map((d) => [d.day, d.friend, d.link, d.direct, d.players]), true))];
 
     // 4. What spreads best.
     const kinds = (c.shareKinds || []).map((s) => [nice(s.kind), s.shares, s.visits, s.newPlayers, ratio(s.newPlayers, s.shares, 2)]);
     const best = [el("h2", { text: "What spreads best" }),
-      el("p", { class: "note", text: "Each thing people can send from the game: how often it was sent, the visits it brought, and the new players it brought." }),
+      el("p", { class: "note", text: "Each thing people can send from the game: how often it went out, the visits it brought, and the new players it brought." }),
       table(["What was sent", "Shares", "Visits", "New players", "New per share"], kinds, true)];
 
     // 5. His own links.
     const own = [el("h2", { text: "Your own links" }),
       el("p", { class: "note", text: "Add ?r= and a word to a link you post, like " + site + "/?r=linkedin, and it shows up here." }),
-      table(["Link code", "Visits", "New players", "Played a game"], (c.bySource || []).map((s) => [s.code, s.visits, s.newPlayers, s.played === undefined ? "" : s.played]), true)];
+      table(["Link code", "Visits", "New visitors", "Played a game"], (c.bySource || []).map((s) => [s.code, s.visits, s.newVisitors !== undefined ? s.newVisitors : s.newPlayers, s.played === undefined ? "" : s.played]), true)];
 
     // 6. Do they come back?
     const back = [el("h2", { text: "Do new players come back?" }),
@@ -246,24 +272,38 @@
       fold("A new player's first game", table(["Category", "Players", "Average score"], (c.firstGames || []).map((d) => [names[d.deck] || d.deck, d.players, d.avgScore]), true))];
 
     // 8. Players a day.
-    const days = fill((c.byDay || []).slice().reverse(), { devices: 0, plays: 0, shares: 0, linkOpens: 0 });
+    const days = fill((c.byDay || []).slice().reverse(), { visitors: 0, players: 0, plays: 0, shares: 0, linkOpens: 0 });
     const daily = [el("h2", { text: "Players a day" }),
-      el("div", { class: "card" }, days.length ? chart(days.map((d) => ({ day: d.day, devices: d.devices })), [{ key: "devices", name: "Players", color: "#6250d6" }]) : el("p", { text: "Nothing yet." })),
-      fold("Each day", table(["Day", "Players", "Games", "Shares", "Visits from links"], (c.byDay || []).map((d) => [d.day, d.devices, d.plays, d.shares, d.linkOpens]), true))];
+      el("div", { class: "card" }, days.length ? chart(days.map((d) => ({ day: d.day, players: d.players !== undefined ? d.players : d.devices })), [{ key: "players", name: "Players", color: "#6250d6" }]) : el("p", { text: "Nothing yet." })),
+      fold("Each day", table(["Day", "Players", "Visitors", "Games", "Shares", "Visits from links"], (c.byDay || []).map((d) => [d.day, d.players !== undefined ? d.players : "", d.visitors !== undefined ? d.visitors : d.devices, d.plays, d.shares, d.linkOpens]), true))];
 
-    // 9. The rest, and where the rest lives.
+    // 9. Settle it, accounts, and this device.
+    const me = myDev(), mine = el("div", { class: "card mine" });
+    const drawMine = async (set) => {
+      if (!me) { mine.replaceChildren(el("p", { class: "note", text: "This browser hasn't opened the game, so it isn't counted anyway." })); return; }
+      const rr = await call("exclude_device", set === undefined ? { secret: keyIn.value, dev: me } : { secret: keyIn.value, dev: me, exclude: set });
+      const left = rr && rr.ok ? await rr.json() : null;
+      mine.replaceChildren(el("div", null, el("b", { text: left ? "This device isn't counted" : "This device is counted" }),
+          el("p", { class: "note", text: left ? "Your own games here are left out of every number above." : "Leave your own phone or computer out, so the numbers are other people only." })),
+        el("button", { type: "button", class: "ghost", "data-act": "mine", text: left ? "Count it again" : "Don't count this device", onclick: async () => { await drawMine(!left); show(); } }));
+    };
+    drawMine();
     const rest = [el("h2", { text: "Settle it and accounts" }),
       tiles(tile(c.debates || 0, "Debates started", "All time"), tile(c.debatePeople || 0, "People per debate", "On average"), tile(c.accounts || 0, "Signed-in players", "All time")),
+      el("h2", { text: "Your devices" }), mine,
       el("div", { class: "foot" },
+        el("p", { class: "note", text: "Days are India time. Automated browsers (my checks after each release, bots) and devices you leave out aren't counted: " + (c.excluded || 0) + " so far." }),
         el("p", { class: "note" }, "Which websites and countries visits come from (LinkedIn, WhatsApp, search): ", el("a", { href: "https://vercel.com/agoshbaranwals-projects/skala/analytics", target: "_blank", rel: "noopener", text: "Vercel Analytics" }), "."),
-        el("p", { class: "note", text: "The game's address: " + site + ". Numbers count from 9 November 2026, when the server went on." }))];
-    out.replaceChildren(...glance, ...spread, ...where, ...best, ...own, ...back, ...play, ...daily, ...rest);
+        el("p", { class: "note" }, "The game's address: " + site + ". Numbers count from 9 November 2026. ", el("button", { type: "button", class: "link", "data-act": "forget", text: "Forget the key on this device", onclick: () => { store.set("skala:analytics-key", null); keyIn.value = ""; out.replaceChildren(); msg.textContent = "Forgotten on this device."; } })))];
+    stamp.textContent = "Updated " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    out.replaceChildren(...head, ...glance, ...spread, ...where, ...best, ...own, ...back, ...play, ...daily, ...rest);
   }
   // A turned phone or a resized window draws the charts again at the new width.
   let lastW = innerWidth, redraw = 0;
   addEventListener("resize", () => { if (Math.abs(innerWidth - lastW) < 40 || !out.children.length) return; lastW = innerWidth; clearTimeout(redraw); redraw = setTimeout(show, 300); });
   document.getElementById("f").addEventListener("submit", (e) => { e.preventDefault(); show(); });
   daysIn.addEventListener("change", () => { if (keyIn.value) show(); });
+  if (!keyIn.value) keyIn.value = store.get("skala:analytics-key") || "";
   if (keyIn.value) show();
 })();
 </script>

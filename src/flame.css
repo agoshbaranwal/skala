@@ -124,7 +124,7 @@
 .ru-streakhero[data-state="frozen"] { background: var(--ru-stage-ice); --ru-stage-lip: #0A2A5A; }
 .ru-streakhero[data-state="broken"] { background: var(--ru-stage-ash); --ru-stage-lip: #0F0D14; }
 .ru-streakhero > * { position: relative; }
-.ru-streakhero .fl { height: 190px; display: flex; align-items: flex-end; justify-content: center; cursor: pointer; border-radius: 16px; }
+.ru-streakhero .fl { height: 128px; display: flex; align-items: flex-end; justify-content: center; cursor: pointer; border-radius: 16px; }
 .ru-streakhero .fl:focus-visible { outline: 3px solid var(--ru-focus); outline-offset: 4px; }
 .ru-streakhero .num { display: flex; align-items: baseline; gap: 8px; }
 .ru-streakhero .num b { font-weight: 800; font-size: 72px; line-height: 1; letter-spacing: -3px; font-variant-numeric: tabular-nums; }

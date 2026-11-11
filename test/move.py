@@ -9,7 +9,8 @@ again plain.
   2. Visited but never played: straight to the same link on the new address, the device's code along, no message.
   3. Nothing saved at all: straight to the same link on the new address, no message.
   4. Played on both: the better streak and the better bests.
-  5. An old analytics link on the old address opens the dashboard on the new one, key and all."""
+  5. An old analytics link on the old address opens the dashboard on the new one, key and all.
+  6. An app installed from the old address stays there, as an app."""
 import os, sys, time, json, subprocess, threading, http.server, socketserver, functools
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "tools"))
@@ -90,6 +91,15 @@ try:
         c.goto(OLD + "counts.html#key=abc", settle=0.3)
         say("an old analytics link on the old address opens the dashboard on the new one, key and all",
             wait(c, lambda: c.eval("return location.host") == NEWHOST and c.eval("return location.pathname") == "/analytics.html") and c.eval("return document.getElementById('key').value") == "abc")
+    # 6. An app installed from the old address stays there (his note, 11 Nov 2026: "When I am opening my installed app, I
+    #    see the web version"): sent to another address, a phone shows it as a web page with a browser bar.
+    with Chrome(390, 844, mobile=True) as c:
+        c.send("Page.enable")
+        c.send("Page.addScriptToEvaluateOnNewDocument", source="const __mm = window.matchMedia.bind(window); window.matchMedia = (q) => /display-mode: standalone/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } : __mm(q);")
+        seed(c, OLD, {"streak": {"n": 4, "last": None, "best": 4, "freezes": 0, "played": [], "frozen": []}, "stats": {"games": 6, "tiles": 40, "right": 30}, "dlAsked": "later"})
+        c.goto(OLD + "?from=app", settle=1.5)
+        say("an app installed from the old address opens as itself, with its progress, and stays there",
+            wait(c, lambda: state(c) == "home") and c.eval("return location.host").startswith("127.0.0.1") and (get(c, "streak") or {}).get("n") == 4)
 finally:
     build()
     srv.shutdown()

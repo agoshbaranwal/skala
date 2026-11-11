@@ -81,6 +81,8 @@ const moveFrom = process.env.SKALA_MOVE_FROM || envFile.SKALA_MOVE_FROM || "";
 const configAll = config + (skalaHome ? "window.SKALA_HOME = " + JSON.stringify(skalaHome) + ";\n" : "") + (moveFrom ? "window.SKALA_MOVE_FROM = " + JSON.stringify(moveFrom.split(",").map((s) => s.trim()).filter(Boolean)) + ";\n" : "");
 fs.writeFileSync("config.js", configAll);
 fs.mkdirSync("dist", { recursive: true });
+// The game's script must parse: a slip here (a name declared twice) left the page blank while every unit test passed.
+try { new (await import("node:vm")).Script(js, { filename: "dist/rankup.js" }); } catch (e) { console.error("build refused: dist/rankup.js does not parse: " + e.message); process.exit(1); }
 fs.writeFileSync("dist/rankup.js", js);
 fs.writeFileSync("dist/rankup.css", css);
 fs.writeFileSync("dist/decks.json", decks + "\n");

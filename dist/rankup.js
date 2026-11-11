@@ -707,7 +707,7 @@
     { code: "ko", name: "한국어", flag: "kr" },
     { code: "zh", name: "简体中文", flag: "cn" }
   ];
-  const STAMPS = {"de":"ad2cd0ca43","es":"533ac769c2","fr":"2bc5ff461d","id":"5c9af90af7","it":"6346be08f1","ja":"dbfaa7ba02","ko":"7b61415615","nl":"05456ac6b5","pt":"3a3a369aaa","ru":"65fee58b59","tr":"b9fe756dc3","zh":"eaf1ceb23e"};
+  const STAMPS = {"de":"705ffc1e4b","es":"ff79068b2f","fr":"2d5f4779c3","id":"1920b09c89","it":"631e8ffc5a","ja":"1038435f73","ko":"18165bd401","nl":"7a402438bb","pt":"bad1319b11","ru":"42f3dc8e88","tr":"8240df492e","zh":"d5a71dd46e"};
   const fill = (s, p) => (p ? String(s).replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m)) : String(s));
   // Russian typography: a one-letter word never ends a line, and "12-дневную" never breaks at its hyphen.
   const polish = (s) => (I.lang === "ru" ? String(s).replace(/(^|[\s(])([вкоусиаВКОУСИА])\s/g, "$1$2\u00A0").replace(/(\d)-(?=[а-яё])/g, "$1\u2011") : s);
@@ -1808,9 +1808,13 @@
     const moves = this.st.get("dailyMoves:" + day + ":" + deck.id, []), going = !result && Array.isArray(moves) && moves.length > 0;
     const peek = h("div", { class: "ru-tpeek", "aria-hidden": "true" }, this.dailyPeek(day, deck).map((c, i) => h("span", { class: "tl", "data-i": String(i) },
       h("i", { text: result ? E.format(c.value, deck.format) : "?" }), h("b", { text: c.label }))));
-    const sub = result ? tx("{a} of {b}", { a: result.score, b: result.length }) : going ? tx("{a} of {b} placed", { a: moves.length, b: this.o.dailyLength }) : deck.top && deck.bottom ? rangeOf(deck) : deck.name;
+    // His note, 11 Nov 2026: "3 of 8 below Population. No need to write it. I don't see a button to play the todays puzzle
+    // game. Just the share button is there." Done, the card says what the puzzle is and offers it again, Share beside.
+    const sub = going ? tx("{a} of {b} placed", { a: moves.length, b: this.o.dailyLength }) : deck.top && deck.bottom ? rangeOf(deck) : deck.name;
     const btn = result
-      ? h("button", { class: "ru-btn ru-btn-primary", type: "button", text: tx("Share"), "data-act": "daily-share", onclick: (e) => this.share(this.dailyShare(no, shown || deck, result), e.currentTarget) })
+      ? h("div", { class: "ru-todaybtns" },
+          h("button", { class: "ru-btn ru-todayshare", type: "button", "data-act": "daily-share", "aria-label": tx("Share"), title: tx("Share"), onclick: (e) => this.share(this.dailyShare(no, shown || deck, result), e.currentTarget) }, icon(PATH.share, 20, "currentColor", 2.4)),
+          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-play": "daily-again", text: tx("Play"), "aria-label": tx("Play today's puzzle again"), onclick: () => this.start(deck, true, { again: true }) }))
       : h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-play": "daily", text: going ? tx("Continue") : tx("Play"), "aria-label": going ? tx("Continue today's puzzle: {deck}", { deck: deck.name }) : tx("Play today's puzzle: {deck}", { deck: deck.name }), onclick: (e) => this.zoom(e.currentTarget.closest(".ru-today"), () => this.start(deck, true)) });
     return h("section", { class: "ru-today" + (result ? " done" : ""), "aria-label": tx("Today's puzzle") }, peek,
       h("div", { class: "low" }, h("div", { class: "tx" }, h("h3", { text: (shown || deck).name }), h("span", { class: "sub", text: sub })), h("div", { class: "act" }, btn)));
@@ -1953,7 +1957,7 @@
           h("div", { class: "keys", "aria-hidden": "true" }, ["gold", "silver", "bronze"].map((k) => h("span", { class: "k", "data-m": k }, h("i"), String(won[k]))))),
         items.length ? h("div", { class: "ru-case" }, items) : null,
         h("p", { class: "ru-small", text: tx("Bronze at {a} in a row, silver at {b}, gold at {c}", { a: MEDALS[2][0], b: MEDALS[1][0], c: MEDALS[0][0] }) }),
-        h("button", { class: "ru-btn ru-seeall", type: "button", "data-act": "medals", text: tx("See all {n}", { n: this.decks.length }), onclick: () => this.medals() })),
+        h("button", { class: "ru-btn ru-btn-friend ru-seeall", type: "button", "data-act": "medals", text: tx("See all categories"), onclick: () => this.medals() })),
       // His note, 11 Nov 2026: "0 daily puzzles played, 0 perfect" read as a sentence that meant nothing; "3 tiles learned, 3 to
       // practise" went. Past puzzles is a plain row: its name, how many you've played, an arrow.
       h("button", { class: "ru-card ru-navrow", type: "button", "data-act": "archive", onclick: () => this.archive("you") },
@@ -2237,7 +2241,7 @@
     const today = E.utcDay(), day = daily && o.day ? o.day : today;
     this.deck = deck;
     this.mode = daily ? "daily" : o.mode || "classic";
-    this.daily = daily ? { day: day, no: E.dayNumber(day, this.o.epoch), past: day !== today } : null;
+    this.daily = daily ? { day: day, no: E.dayNumber(day, this.o.epoch), past: day !== today, again: !!o.again } : null;
     this.lvl = daily ? "normal" : this.mode === "practice" ? "hard" : o.level || this.level();
     if (this.mode === "classic") {
       this.st.set("last", { deck: deck.id, level: this.lvl });
@@ -2248,7 +2252,7 @@
     const fresh = (this.mode === "classic" || this.mode === "tour") && !o.room;
     const resumed = !!(o.replay || o.resumed);
     if (fresh && !resumed) this.bumpPlays(deck.id);
-    if (this.note && !resumed && !o.quiet) this.note("play", this.mode, deck.id);
+    if (this.note && !resumed && !o.quiet) this.note("play", this.daily && this.daily.again ? "replay" : this.mode, deck.id);
     this.moves = [];
     this.stopLives = o.lives || 0;
     this.g = E.createGame(deck, daily
@@ -2321,7 +2325,7 @@
     }
     this.noteMove(res);
     this.count(res);
-    if (this.mode === "daily") {
+    if (this.mode === "daily" && !this.daily.again) {
       const key = "dailyMoves:" + this.daily.day + ":" + this.deck.id, moves = this.st.get(key, []);
       this.st.set(key, (Array.isArray(moves) ? moves : []).concat([j]));
     } else if (this.mode === "classic") {
@@ -2628,7 +2632,9 @@
     const d = this.deck;
     this.pageNow = { state: "game", tab: null }; // the page after a game slides in, as from a page opened
     // A game wears its difficulty's world; today's puzzle and practice wear Medium's.
-    this.playLvl = this.mode === "daily" || this.mode === "practice" ? "normal" : this.lvl;
+    // Today's puzzle and practice have tiles of their own, but wear the difficulty you chose, like every other screen
+    // (his note, 11 Nov 2026: "the whole UI/UX should change accordingly").
+    this.playLvl = this.mode === "daily" || this.mode === "practice" ? this.level() : this.lvl;
     this.skin("classic");
     if (this.armBack) this.armBack();
     if (this.el.dataset.paged !== undefined) { delete this.el.dataset.paged; if (this.el.dataset.scroll === "page") root.scrollTo(0, 0); }
@@ -3561,7 +3567,8 @@
         mk: tour ? tour.marks.slice() : mode === "daily" ? list.slice() : undefined, tl: tour ? undefined : g.line.map((e) => [e.card.id, e.start ? 2 : e.correct ? 1 : 0]) });
     }
     let result = null;
-    if (mode === "daily") {
+    const again = mode === "daily" && this.daily.again;
+    if (mode === "daily" && !again) {
       result = { score: g.score, length: this.o.dailyLength, marks: list, deck: deck.id, offs: g.placements.map((p) => Math.abs(p.finalIndex - p.dropIndex)) };
       this.st.set("daily:" + this.daily.day, result);
       this.st.del("dailyMoves:" + this.daily.day + ":" + deck.id);
@@ -3603,7 +3610,8 @@
     const button = (cls, text, act, fn) => h("button", { class: "ru-btn" + cls, type: "button", text: text, "data-act": act, onclick: fn });
     // Today's result is built again at the tap: how it compares with everyone else's arrives a moment after the end.
     const shareBtn = (cls, text) => { const data = this.shareFor(score, list); return button(cls, text, "share", (e) => this.share(mode === "daily" ? this.shareFor(score, list) : data, e.currentTarget)); };
-    const main = mode === "daily" ? shareBtn(" ru-btn-primary", tx("Share"))
+    const main = again ? button(" ru-btn-primary", tx("Play again"), "again", () => this.start(deck, true, { day: this.daily.day, again: true }))
+      : mode === "daily" ? shareBtn(" ru-btn-primary", tx("Share"))
       : mode === "practice" ? button(" ru-btn-primary", tx("Back to History"), "notebook-back", () => this.notebook("practise"))
       : given ? shareBtn(" ru-btn-primary", tx("Challenge back"))
       : tour ? button(" ru-btn-primary", tx("Play again"), "again", () => this.startTour())
@@ -3627,13 +3635,13 @@
           button("", tx("Home"), "home", () => this.home()))),
       this.endExtras ? this.endExtras(mode) : null);
     // Which category the game ended in and how many tiles were placed; today's puzzle also says which day it was.
-    if (this.note) this.note("end", mode, mode === "daily" && !this.daily.past ? this.daily.day : null, mode === "daily" ? g.score : score,
+    if (this.note) this.note("end", again ? "replay" : mode, mode === "daily" && !this.daily.past && !again ? this.daily.day : null, mode === "daily" ? g.score : score,
       { deck: tour ? (tour.stops[Math.max(0, tour.at - 1)] || deck).id : deck.id, tiles: tour ? tour.marks.length : g.placements.length });
     this.overlay(panel, () => this.home(), true);
     const dim = panel.parentElement;
     if (this.gameDone) this.gameDone(mode);
     this.say(title);
-    if (mode === "daily" && !this.daily.past && this.cloud) this.dailyStanding(panel, g.score);
+    if (mode === "daily" && !this.daily.past && !again && this.cloud) this.dailyStanding(panel, g.score);
   };
 
   // The first of these tiles that has a fact, as a small box on the end panel: its name, then the fact. Nothing when none has one.
@@ -3834,15 +3842,17 @@
 
   App.prototype.share = async function (data, btn) {
     const [link, ref] = this.tagLink(data.link !== undefined ? data.link : this.shareLink());
-    if (this.note) this.note("share", null, data.kind || this.mode, null, { ref: ref });
+    // Counted once it goes: shared, or copied; a share sheet closed unsent counts nothing (11 Nov 2026).
+    const went = () => { if (this.note) this.note("share", null, data.kind || this.mode, null, { ref: ref }); };
     const old = btn.textContent;
     const text = data.text + (link ? "\n" + (data.ask || tx("Can you beat me?")) + " " + link : "");
-    const copied = async () => { await navigator.clipboard.writeText(text); btn.textContent = tx("Copied"); setTimeout(() => { btn.textContent = old; }, 2000); };
+    const copied = async () => { await navigator.clipboard.writeText(text); went(); btn.textContent = tx("Copied"); setTimeout(() => { btn.textContent = old; }, 2000); };
     if (root.TriviwNative && root.TriviwNative.on) {
       try {
         let dataUrl = null;
         try { if (document.fonts && document.fonts.load) await document.fonts.load("800 62px Rubik"); const cv = document.createElement("canvas"); drawShare(cv, data); dataUrl = cv.toDataURL("image/png"); } catch (e) { /* words alone */ }
         await root.TriviwNative.share(data.text + (data.ask ? "\n" + data.ask : ""), link, dataUrl);
+        went();
         return;
       } catch (e) { if (e && /cancel/i.test(e.message || "")) return; }
     }
@@ -3858,6 +3868,7 @@
           if (file && navigator.canShare && navigator.canShare({ files: [file] })) files = [file];
         } catch (err) { /* share the words alone */ }
         await navigator.share(files ? { text: text, files: files } : { text: text });
+        went();
       } else await copied();
     } catch (err) {
       // Closing the share sheet is fine; a sheet that can't open still shouldn't leave the button dead.
@@ -4921,14 +4932,17 @@
   // The phone's share sheet where there is one, else the words are copied.
   App.prototype.shareText = async function (text, link0, btn, kind) {
     const [link, ref] = this.tagLink(link0);
-    this.note("share", null, kind || this.mode, null, { ref: ref });
+    // Counted once it goes: shared, or copied. A share sheet closed unsent counts nothing (his analytics, 11 Nov 2026).
+    const went = () => this.note("share", null, kind || this.mode, null, { ref: ref });
     const all = text + (link ? "\n" + link : ""), old = btn ? btn.textContent : "";
     const show = (words) => { if (!btn) return; btn.textContent = words; setTimeout(() => { btn.textContent = old; }, 2000); };
-    if (root.TriviwNative && root.TriviwNative.on) { try { await root.TriviwNative.share(text, link); return; } catch (e) { if (e && /cancel/i.test(e.message || "")) return; } }
+    if (root.TriviwNative && root.TriviwNative.on) { try { await root.TriviwNative.share(text, link); went(); return; } catch (e) { if (e && /cancel/i.test(e.message || "")) return; } }
     try {
-      if (navigator.share && root.matchMedia && root.matchMedia("(pointer: coarse)").matches) { await navigator.share({ text: all }); return; }
+      if (navigator.share && root.matchMedia && root.matchMedia("(pointer: coarse)").matches) { await navigator.share({ text: all }); went(); return; }
     } catch (e) { if (e && e.name === "AbortError") return; }
-    show((await copyText(all)) ? tx("Copied") : tx("Couldn't copy"));
+    const copied = await copyText(all);
+    if (copied) went();
+    show(copied ? tx("Copied") : tx("Couldn't copy"));
   };
 
   App.prototype.linkWith = function (params) {
@@ -5221,9 +5235,12 @@
   // see one device, not a new player). Not the long lists of tiles already seen.
   const carried = (k) => !/^(seen:|dailyMoves:|recent$)/.test(k);
   const played = (st) => { const s = st.get("stats", {}), k = st.get("streak", null); return (s.games || 0) > 0 || !!(k && (k.n || k.best)); };
+  // An app installed from the old address belongs to that address: sent elsewhere, the phone shows the new one as a web
+  // page in a browser bar (his note, 11 Nov 2026). So an installed app stays where it is, with its own progress.
+  const asApp = () => { try { return !!((root.matchMedia && (root.matchMedia("(display-mode: standalone)").matches || root.matchMedia("(display-mode: minimal-ui)").matches)) || (root.navigator && root.navigator.standalone)); } catch (e) { return false; } };
   T.moveTarget = function () {
     const home = root.SKALA_HOME, from = root.SKALA_MOVE_FROM || MOVE_FROM;
-    if (!home || !root.location || from.indexOf(location.hostname) < 0) return null;
+    if (!home || !root.location || from.indexOf(location.hostname) < 0 || asApp()) return null;
     try { const to = new URL(home); return to.host === location.host ? null : to; } catch (e) { return null; }
   };
   App.prototype.moveOut = function () {
@@ -5476,10 +5493,10 @@
         x.font = "800 260px Rubik, system-ui, sans-serif"; x.fillText(String(n), 540, 1420);
         x.font = "800 88px Rubik, system-ui, sans-serif"; x.fillText(tnw(n, "day streak", "day streak"), 540, 1540);
         x.fillStyle = "#FFD23F"; x.font = "800 60px Rubik, system-ui, sans-serif"; x.fillText(this.siteName(), 540, 1740);
-        if (inApp) { await root.TriviwNative.share(text, link, c.toDataURL("image/png"), "streak.png"); return; }
+        if (inApp) { await root.TriviwNative.share(text, link, c.toDataURL("image/png"), "streak.png"); this.note("share", null, "streak"); return; }
         const blob = await new Promise((res) => c.toBlob(res, "image/png"));
         const file = blob && new File([blob], "streak.png", { type: "image/png" });
-        if (file && navigator.canShare({ files: [file] })) { this.note("share", null, "streak"); await navigator.share({ files: [file], text: text + (link ? "\n" + link : "") }); return; }
+        if (file && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: text + (link ? "\n" + link : "") }); this.note("share", null, "streak"); return; }
       }
     } catch (e) { if (e && (e.name === "AbortError" || /cancel/i.test(e.message || ""))) return; }
     this.shareText(text, link, btn, "streak");
@@ -5512,10 +5529,10 @@
           x.fillStyle = "#5C5677"; x.font = "700 44px Rubik, system-ui, sans-serif"; x.fillText(words, 140, top + 182);
         });
         x.fillStyle = "#FFD23F"; x.textAlign = "center"; x.font = "800 52px Rubik, system-ui, sans-serif"; x.fillText(this.siteName(), 540, 1300);
-        if (inApp) { await root.TriviwNative.share(text, link, c.toDataURL("image/png"), "week.png"); return; }
+        if (inApp) { await root.TriviwNative.share(text, link, c.toDataURL("image/png"), "week.png"); this.note("share", null, "week"); return; }
         const blob = await new Promise((res) => c.toBlob(res, "image/png"));
         const file = blob && new File([blob], "week.png", { type: "image/png" });
-        if (file && navigator.canShare({ files: [file] })) { this.note("share", null, "week"); await navigator.share({ files: [file], text: text + (link ? "\n" + link : "") }); return; }
+        if (file && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: text + (link ? "\n" + link : "") }); this.note("share", null, "week"); return; }
       }
     } catch (e) { if (e && (e.name === "AbortError" || /cancel/i.test(e.message || ""))) return; }
     this.shareText(text, link, btn, "week");
@@ -5613,7 +5630,8 @@
     this.streakFrom = from;
     const s = this.streak(), state = this.flameState(), back = from === "you" ? () => this.you() : () => this.home();
     if (this.streakFlame) { this.streakFlame.destroy(); this.streakFlame = null; }
-    const flame = T.Flame.create({ size: 190, state: state, tier: T.Flame.tierOf(s.n), still: this.reduce });
+    // His note, 11 Nov 2026: "Make the fire smaller on the streak page" (190 to 124).
+    const flame = T.Flame.create({ size: 124, state: state, tier: T.Flame.tierOf(s.n), still: this.reduce });
     this.streakFlame = flame;
     const nextM = nextMilestone(s.n), prevM = MILESTONES.filter((x) => x <= s.n).pop() || 0;
     const toGo = nextM - s.n, pct = Math.round((100 * (s.n - prevM)) / Math.max(1, nextM - prevM));
@@ -6258,7 +6276,7 @@
         const canvas = drawCard(d, this.o.title);
         const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
         const file = blob && new File([blob], "settle-it.png", { type: "image/png" });
-        if (file && navigator.canShare({ files: [file] })) { this.note("share", null, "settle-final"); await navigator.share({ files: [file], text: words + "\n" + link }); return; }
+        if (file && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: words + "\n" + link }); this.note("share", null, "settle-final"); return; }
       }
     } catch (e) { if (e && e.name === "AbortError") return; }
     this.shareText(words, link, btn, "settle-final");

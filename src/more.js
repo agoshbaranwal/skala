@@ -57,14 +57,17 @@
   // The phone's share sheet where there is one, else the words are copied.
   App.prototype.shareText = async function (text, link0, btn, kind) {
     const [link, ref] = this.tagLink(link0);
-    this.note("share", null, kind || this.mode, null, { ref: ref });
+    // Counted once it goes: shared, or copied. A share sheet closed unsent counts nothing (his analytics, 11 Nov 2026).
+    const went = () => this.note("share", null, kind || this.mode, null, { ref: ref });
     const all = text + (link ? "\n" + link : ""), old = btn ? btn.textContent : "";
     const show = (words) => { if (!btn) return; btn.textContent = words; setTimeout(() => { btn.textContent = old; }, 2000); };
-    if (root.TriviwNative && root.TriviwNative.on) { try { await root.TriviwNative.share(text, link); return; } catch (e) { if (e && /cancel/i.test(e.message || "")) return; } }
+    if (root.TriviwNative && root.TriviwNative.on) { try { await root.TriviwNative.share(text, link); went(); return; } catch (e) { if (e && /cancel/i.test(e.message || "")) return; } }
     try {
-      if (navigator.share && root.matchMedia && root.matchMedia("(pointer: coarse)").matches) { await navigator.share({ text: all }); return; }
+      if (navigator.share && root.matchMedia && root.matchMedia("(pointer: coarse)").matches) { await navigator.share({ text: all }); went(); return; }
     } catch (e) { if (e && e.name === "AbortError") return; }
-    show((await copyText(all)) ? tx("Copied") : tx("Couldn't copy"));
+    const copied = await copyText(all);
+    if (copied) went();
+    show(copied ? tx("Copied") : tx("Couldn't copy"));
   };
 
   App.prototype.linkWith = function (params) {
@@ -357,9 +360,12 @@
   // see one device, not a new player). Not the long lists of tiles already seen.
   const carried = (k) => !/^(seen:|dailyMoves:|recent$)/.test(k);
   const played = (st) => { const s = st.get("stats", {}), k = st.get("streak", null); return (s.games || 0) > 0 || !!(k && (k.n || k.best)); };
+  // An app installed from the old address belongs to that address: sent elsewhere, the phone shows the new one as a web
+  // page in a browser bar (his note, 11 Nov 2026). So an installed app stays where it is, with its own progress.
+  const asApp = () => { try { return !!((root.matchMedia && (root.matchMedia("(display-mode: standalone)").matches || root.matchMedia("(display-mode: minimal-ui)").matches)) || (root.navigator && root.navigator.standalone)); } catch (e) { return false; } };
   T.moveTarget = function () {
     const home = root.SKALA_HOME, from = root.SKALA_MOVE_FROM || MOVE_FROM;
-    if (!home || !root.location || from.indexOf(location.hostname) < 0) return null;
+    if (!home || !root.location || from.indexOf(location.hostname) < 0 || asApp()) return null;
     try { const to = new URL(home); return to.host === location.host ? null : to; } catch (e) { return null; }
   };
   App.prototype.moveOut = function () {
@@ -612,10 +618,10 @@
         x.font = "800 260px Rubik, system-ui, sans-serif"; x.fillText(String(n), 540, 1420);
         x.font = "800 88px Rubik, system-ui, sans-serif"; x.fillText(tnw(n, "day streak", "day streak"), 540, 1540);
         x.fillStyle = "#FFD23F"; x.font = "800 60px Rubik, system-ui, sans-serif"; x.fillText(this.siteName(), 540, 1740);
-        if (inApp) { await root.TriviwNative.share(text, link, c.toDataURL("image/png"), "streak.png"); return; }
+        if (inApp) { await root.TriviwNative.share(text, link, c.toDataURL("image/png"), "streak.png"); this.note("share", null, "streak"); return; }
         const blob = await new Promise((res) => c.toBlob(res, "image/png"));
         const file = blob && new File([blob], "streak.png", { type: "image/png" });
-        if (file && navigator.canShare({ files: [file] })) { this.note("share", null, "streak"); await navigator.share({ files: [file], text: text + (link ? "\n" + link : "") }); return; }
+        if (file && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: text + (link ? "\n" + link : "") }); this.note("share", null, "streak"); return; }
       }
     } catch (e) { if (e && (e.name === "AbortError" || /cancel/i.test(e.message || ""))) return; }
     this.shareText(text, link, btn, "streak");
@@ -648,10 +654,10 @@
           x.fillStyle = "#5C5677"; x.font = "700 44px Rubik, system-ui, sans-serif"; x.fillText(words, 140, top + 182);
         });
         x.fillStyle = "#FFD23F"; x.textAlign = "center"; x.font = "800 52px Rubik, system-ui, sans-serif"; x.fillText(this.siteName(), 540, 1300);
-        if (inApp) { await root.TriviwNative.share(text, link, c.toDataURL("image/png"), "week.png"); return; }
+        if (inApp) { await root.TriviwNative.share(text, link, c.toDataURL("image/png"), "week.png"); this.note("share", null, "week"); return; }
         const blob = await new Promise((res) => c.toBlob(res, "image/png"));
         const file = blob && new File([blob], "week.png", { type: "image/png" });
-        if (file && navigator.canShare({ files: [file] })) { this.note("share", null, "week"); await navigator.share({ files: [file], text: text + (link ? "\n" + link : "") }); return; }
+        if (file && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: text + (link ? "\n" + link : "") }); this.note("share", null, "week"); return; }
       }
     } catch (e) { if (e && (e.name === "AbortError" || /cancel/i.test(e.message || ""))) return; }
     this.shareText(text, link, btn, "week");
@@ -749,7 +755,8 @@
     this.streakFrom = from;
     const s = this.streak(), state = this.flameState(), back = from === "you" ? () => this.you() : () => this.home();
     if (this.streakFlame) { this.streakFlame.destroy(); this.streakFlame = null; }
-    const flame = T.Flame.create({ size: 190, state: state, tier: T.Flame.tierOf(s.n), still: this.reduce });
+    // His note, 11 Nov 2026: "Make the fire smaller on the streak page" (190 to 124).
+    const flame = T.Flame.create({ size: 124, state: state, tier: T.Flame.tierOf(s.n), still: this.reduce });
     this.streakFlame = flame;
     const nextM = nextMilestone(s.n), prevM = MILESTONES.filter((x) => x <= s.n).pop() || 0;
     const toGo = nextM - s.n, pct = Math.round((100 * (s.n - prevM)) / Math.max(1, nextM - prevM));
@@ -1394,7 +1401,7 @@
         const canvas = drawCard(d, this.o.title);
         const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
         const file = blob && new File([blob], "settle-it.png", { type: "image/png" });
-        if (file && navigator.canShare({ files: [file] })) { this.note("share", null, "settle-final"); await navigator.share({ files: [file], text: words + "\n" + link }); return; }
+        if (file && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: words + "\n" + link }); this.note("share", null, "settle-final"); return; }
       }
     } catch (e) { if (e && e.name === "AbortError") return; }
     this.shareText(words, link, btn, "settle-final");

@@ -228,7 +228,7 @@ def names():
     with phone() as c:
         fresh(c)
         check(c.eval("return document.title").startswith("Skala"), "the page's title says Skala")
-        check(text_of(c, ".ru-brand").strip() == "Skala", "the header says Skala")
+        check(text_of(c, ".ru-brand .nm").strip() == "Skala", "the header says Skala")
         fills = c.eval("return [...document.querySelectorAll('.ru-brand-mark rect')].map(r => getComputedStyle(r).fill)")
         check(fills == ["rgb(75, 47, 208)", "rgb(255, 255, 255)", "rgb(255, 255, 255)", "rgb(255, 210, 63)"], "on the white home the mark is three stacked tiles on purple, two white and the widest yellow %s" % fills)
         widths = c.eval("return [...document.querySelectorAll('.ru-brand-mark rect')].slice(1).map(r => +r.getAttribute('width'))")
@@ -810,6 +810,11 @@ def counts():
         c.eval("document.querySelector('.ru-x-pick').click(); return 1"); time.sleep(1.4)
         c.eval("window.__t += 70000; return 1"); wait_state(c, "tot-end", 4)
         moment_away(c)
+        # A share sheet closed unsent counts nothing (11 Nov 2026: shares were counted at the tap).
+        before = sql("select count(*) from events where kind = 'share'")
+        c.eval("window.matchMedia = (q) => ({ matches: /coarse/.test(q), addEventListener() {}, removeEventListener() {} }); navigator.share = () => Promise.reject(Object.assign(new Error('closed'), { name: 'AbortError' })); return 1")
+        tap(c, ".ru-panel [data-act=send]", what="Challenge, then close the share sheet"); time.sleep(0.6)
+        check(sql("select count(*) from events where kind = 'share'") == before, "a share sheet closed unsent counts no share")
         catch(c); tap(c, ".ru-panel [data-act=send]", what="Challenge"); time.sleep(0.5)
     got = counted()
     core = ["open::daily", "play:daily:", "play:rush:all", "end:rush:all", "share::rush"]
@@ -839,7 +844,23 @@ def counts():
         shares = c.eval("const t = [...document.querySelectorAll('.tile')].find((x) => x.querySelector('span') && x.querySelector('span').textContent === 'Shares sent'); return t ? +t.querySelector('b').textContent : -1")
         check(shares >= 1, "the challenge just sent is among the shares (%s)" % shares)
         check(c.eval("return !!document.querySelector('.chart svg path')"), "new players a day are drawn")
+        # His note, 11 Nov 2026: "make sure that I have the number of unique devices that played the game accurate".
+        tilev = lambda label: c.eval("const t = [...document.querySelectorAll('.tile')].find((x) => x.querySelector('span') && x.querySelector('span').textContent === %s); return t ? +t.querySelector('b').textContent : -1" % json.dumps(label))
+        players_db = int(sql("select count(distinct dev) from events e where kind = 'play' and at > now() - interval '30 days' and not exists (select 1 from private.excluded_devices x where x.dev = e.dev)"))
+        visitors_db = int(sql("select count(distinct dev) from events e where at > now() - interval '30 days' and not exists (select 1 from private.excluded_devices x where x.dev = e.dev)"))
+        check(tilev("Players") == players_db and tilev("Visitors") == visitors_db and players_db <= visitors_db, "Players are devices that started a game (%s), Visitors every device that opened it (%s)" % (players_db, visitors_db))
+        check("player" in text_of(c, ".summary") and "started" in text_of(c, ".summary"), "the period in one sentence on top")
         shot(c, "final-counts")
+        # The owner's own device, left out and counted again, from the dashboard.
+        c.goto(BASE, settle=1.0); c.goto(BASE + "analytics.html#key=" + COUNTS_KEY, settle=1.8)
+        me = c.eval("return JSON.parse(localStorage.getItem('rankup:rankup:dev') || 'null')")
+        check(bool(me) and "This device is counted" in text_of(c, ".mine"), "the dashboard knows this device and counts it")
+        tap(c, ".mine [data-act=mine]", what="Don't count this device"); time.sleep(1.2)
+        check("isn't counted" in text_of(c, ".mine") and sql("select count(*) from private.excluded_devices where dev = '%s'" % me) == "1", "Don't count this device leaves it out")
+        tap(c, ".mine [data-act=mine]", what="Count it again"); time.sleep(1.2)
+        check("This device is counted" in text_of(c, ".mine") and sql("select count(*) from private.excluded_devices where dev = '%s'" % me) == "0", "and Count it again brings it back")
+        c.goto(BASE + "analytics.html", settle=1.5)
+        check("Players" in text_of(c), "the key is remembered on this device: the dashboard opens straight away")
 
 def coach():
     """His note, 11 Nov 2026: "instead of question mark in game, make it a short and easy to follow tutorial that does not
@@ -900,7 +921,7 @@ def coach():
         check(rows == ["Classic 16", "Rush 19"], "You's bests are Classic and Rush, no World Tour %s" % rows)
         items = c.eval("return [...document.querySelectorAll('.ru-medalcase .ru-case-item')].map(b => b.dataset.deck + ':' + b.dataset.m)")
         check(items == ["height:gold", "calories:silver", "speed:silver", "price:bronze", "caffeine:bronze", "films:bronze"], "the medal case is six at most, the best first %s" % items)
-        check(text_of(c, "[data-act=medals]") == "See all %d" % len(DECKS), "  and See all %d opens the rest" % len(DECKS))
+        check(text_of(c, "[data-act=medals]") == "See all categories", "  and See all categories opens the rest (his wording, 11 Nov 2026)")
         h = c.eval("return document.documentElement.scrollHeight")
         check(h < 1600, "You is short now (%spx tall on a phone; it was 3,638)" % h)
         tap(c, "[data-act=medals]", what="See all"); wait_state(c, "medals")
@@ -1530,8 +1551,8 @@ def streak3():
 
 def worlds_quick():
     """The difficulty is the colour of the whole app (his ruling, 11 Nov 2026: Easy teal, Medium purple, Hard crimson):
-    every page but the white home wears the one chosen, a game wears its own, today's trivia is Medium; every category
-    has its own colours."""
+    every page wears the one chosen (the white home in its links, tab and today's peek), a game wears its own; since 11 Nov
+    2026 ("the whole UI/UX should change accordingly") today's puzzle wears the one chosen too; every category has its own colours."""
     with phone() as c:
         fresh(c)
         colour = lambda: c.eval("return getComputedStyle(document.querySelector('.ru')).backgroundColor")
@@ -1545,10 +1566,12 @@ def worlds_quick():
         check(colour() == "rgb(200, 30, 75)", "and You wears the difficulty chosen (%s)" % colour())
         c.eval("document.querySelector('.ru-tab[data-tab=play]').click(); return 1"); time.sleep(0.2)
         c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_state(c, "ready")
-        check(c.eval("return document.querySelector('.ru').dataset.world") == "normal", "today's puzzle is Medium, in Medium's purple")
+        check(c.eval("return document.querySelector('.ru').dataset.world") == "hard" and colour() == "rgb(200, 30, 75)", "today's puzzle wears the difficulty chosen too (%s)" % colour())
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
+        home = c.eval("return [getComputedStyle(document.querySelector('.ru-tab[aria-current=page]')).color, getComputedStyle(document.querySelector('.ru-tpeek')).backgroundImage.includes('200, 30, 75'), getComputedStyle(document.querySelector('.ru-hrow > svg')).color]")
+        check(home[0] == "rgb(200, 30, 75)" and home[1] and home[2] == "rgb(200, 30, 75)", "the white home's tab, today's peek and its icons wear it as well %s" % home)
         items = c.eval("return [...document.querySelectorAll('.ru-today .low *')].filter(e => e.children.length === 0 && e.textContent.trim()).map(e => e.textContent.trim())")
-        check(len(items) == 3 and items[0] == "Today's puzzle", "today's box is its name, one line and Play %s" % items)
+        check(len(items) == 3 and items[0] and items[0] != "Today's puzzle", "today's box is the day's category, one line and Play %s" % items)
         c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.2)
         cc = c.eval("return [...document.querySelectorAll('.ru-regions .ru-win')].map(w => getComputedStyle(w).backgroundColor)")
         check(len(set(cc)) == len(cc) >= 38, "every category wears its own colours (%d of %d)" % (len(set(cc)), len(cc)))
@@ -2338,7 +2361,9 @@ FAULTS = [
     ("the sparks turn into confetti", JS, 'this.burst("spark", 11, { speed: 4.8 });', 'this.burst("spark", 90, { speed: 4.8 });', "fire"),
     ("three in a row earns nothing", JS, "left += RUSH_BONUS * 1000; flash(", "left += 0; flash(", "rush"),
     ("a wrong pick doesn't break the run", JS, "run = 0; left -= RUSH_PENALTY * 1000;", "left -= RUSH_PENALTY * 1000;", "rush_run"),
-    ("a game ignores its own difficulty's colour", JS, 'this.playLvl = this.mode === "daily" || this.mode === "practice" ? "normal" : this.lvl;', "this.playLvl = null;", "worlds_quick"),
+    ("today's puzzle ignores the difficulty chosen", JS, 'this.playLvl = this.mode === "daily" || this.mode === "practice" ? this.level() : this.lvl;', 'this.playLvl = this.mode === "daily" || this.mode === "practice" ? "normal" : this.lvl;', "worlds_quick"),
+    ("the home's tab stays purple at any difficulty", CSS, '.ru[data-state="home"] .ru-tab[aria-current="page"] { background: var(--ru-lift); color: var(--ru-page); }', '.ru[data-state="home"] .ru-tab[aria-current="page"] { background: var(--ru-lift); color: #4B2FD0; }', "worlds_quick"),
+    ("a closed share sheet still counts a share", JS, 'await navigator.share({ text: all }); went(); return; }', 'went(); await navigator.share({ text: all }); return; }', "counts"),
     ("Hard has no colour of its own", CSS, '.ru[data-world="hard"] {', '.ru[data-world="never"] {', "worlds_quick"),
     ("a topic opens every category", JS, 'h("div", { class: "ru-tgrid", "data-topic": key }, t.decks.map(', 'h("div", { class: "ru-tgrid", "data-topic": key }, this.decks.map(', "ways"),
     ("today's tiles show their numbers before you play", JS, 'h("i", { text: result ? E.format(c.value, deck.format) : "?" })', 'h("i", { text: E.format(c.value, deck.format) })', "ways"),

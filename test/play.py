@@ -1527,8 +1527,14 @@ def daily():
                 check(k == 8, f"a perfect daily is 8 placements ({k})")
                 check("8 of 8" in c.eval("return document.querySelector('#ru-end-title').textContent"), "a perfect daily scores 8 of 8")
                 c.eval("document.querySelector('[data-act=home]').click(); return 1"); wait_ready(c)
-                check(c.eval("return !document.querySelector('[data-play=daily]')"), "the daily can't be replayed the same day")
-                check("8 of 8" in c.eval("return document.querySelector('.ru-today .sub').textContent"), "home shows today's result")
+                # His note, 11 Nov 2026: no "3 of 8" under the category, and a way to play it again (the day's result stays).
+                check(not c.eval("return !!document.querySelector('[data-play=daily]')") and c.eval("return !!document.querySelector('[data-play=daily-again]') && !!document.querySelector('[data-act=daily-share]')"), "done for today: Play it again, Share beside it")
+                check(" of 8" not in c.eval("return document.querySelector('.ru-today .sub').textContent"), "and no score under the category")
+                kept = c.eval("const k = Object.keys(localStorage).find(k => /:daily:\\d/.test(k)); return k ? localStorage.getItem(k) : null")
+                c.eval("document.querySelector('[data-play=daily-again]').click(); return 1"); wait_ready(c)
+                check(c.eval("return document.querySelector('.ru').dataset.state") == "ready", "Play starts today's tiles again")
+                c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
+                check(c.eval("const k = Object.keys(localStorage).find(k => /:daily:\\d/.test(k)); return k ? localStorage.getItem(k) : null") == kept, "and today's result is still the first try")
                 shot(c, "phone-home-daily-done.png")
                 # The busiest top of the home: today done and a game left midway, under Safari's bars: Continue and
                 # today's Share both show on the first screen.
@@ -1585,10 +1591,10 @@ def worlds():
                 contrast(c, f"two-card game {what}")
                 c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.2)
         check(len(set(seen.values())) == 6, f"three worlds, light and dark, are all different colours {seen}")
-        # Today's trivia is Medium, whatever difficulty is chosen.
+        # His note, 11 Nov 2026: "once the difficulty is set to something, the whole UI/UX should change accordingly".
         set_level(c, "hard")
         c.eval("document.querySelector('[data-play=daily]').click(); return 1"); time.sleep(0.5)
-        check(c.eval("return document.querySelector('.ru').dataset.world") == "normal", "Today's puzzle is in Medium's world even with Hard chosen")
+        check(c.eval("return document.querySelector('.ru').dataset.world") == "hard", "Today's puzzle wears the difficulty chosen (Hard)")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.2)
         # Tapping a difficulty turns the whole page.
         open_sheet(c, "speed")
