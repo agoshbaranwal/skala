@@ -1,6 +1,6 @@
 {
   "packageId": "com.agoshbaranwal.skala",
-  "host": "triviw.vercel.app",
+  "host": "playskala.vercel.app",
   "name": "Skala: Put Things in Order",
   "launcherName": "Skala",
   "display": "standalone",
@@ -14,9 +14,9 @@
   "backgroundColor": "#4B2FD0",
   "enableNotifications": true,
   "startUrl": "/?from=app",
-  "iconUrl": "https://triviw.vercel.app/icons/icon-512.png",
-  "maskableIconUrl": "https://triviw.vercel.app/icons/maskable-512.png",
-  "monochromeIconUrl": "https://triviw.vercel.app/icons/monochrome-512.png",
+  "iconUrl": "https://playskala.vercel.app/icons/icon-512.png",
+  "maskableIconUrl": "https://playskala.vercel.app/icons/maskable-512.png",
+  "monochromeIconUrl": "https://playskala.vercel.app/icons/monochrome-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "./android.keystore",
@@ -29,17 +29,17 @@
       "name": "Today's trivia",
       "shortName": "Today",
       "url": "/?p=today",
-      "chosenIconUrl": "https://triviw.vercel.app/icons/shortcut-today.png"
+      "chosenIconUrl": "https://playskala.vercel.app/icons/shortcut-today.png"
     },
     {
       "name": "Your streak",
       "shortName": "Streak",
       "url": "/?go=streak",
-      "chosenIconUrl": "https://triviw.vercel.app/icons/shortcut-streak.png"
+      "chosenIconUrl": "https://playskala.vercel.app/icons/shortcut-streak.png"
     }
   ],
   "generatorApp": "bubblewrap-cli",
-  "webManifestUrl": "https://triviw.vercel.app/manifest.webmanifest",
+  "webManifestUrl": "https://playskala.vercel.app/manifest.webmanifest",
   "fallbackType": "customtabs",
   "features": {},
   "alphaDependencies": {
@@ -48,7 +48,7 @@
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
-  "fullScopeUrl": "https://triviw.vercel.app/",
+  "fullScopeUrl": "https://playskala.vercel.app/",
   "minSdkVersion": 21,
   "fingerprints": [],
   "additionalTrustedOrigins": [],

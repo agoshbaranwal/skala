@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Skala analytics dashboard</title>
+<link rel="icon" href="icons/favicon-32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+  /* Round 13 (11 Nov 2026), his words: "call it analytics dashboard. Make it more informative and include things I need to
+   * understand its virality etc. Keep it simple in design." Light only (his rule: no device setting picks a theme). */
+  :root { --bg: #F5F4F9; --ink: #17122B; --mut: #5C5677; --card: #FFFFFF; --soft: #EEEBF6; --vio: #4B2FD0; --yel: #FFD23F;
+          --friend: #2a78d6; --link: #eb6834; --direct: #1baf7a; --bar: #6250d6;
+          --shadow: 0 1px 2px rgba(23,18,43,.08), 0 4px 14px rgba(23,18,43,.06); color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Rubik, system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-left)) 56px; display: flex; flex-direction: column; gap: 14px; }
+  header { display: flex; align-items: center; gap: 12px; }
+  header svg { width: 44px; height: 44px; flex: none; }
+  h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -.6px; line-height: 1.1; }
+  h1 small { display: block; font-size: 14px; font-weight: 500; color: var(--mut); letter-spacing: 0; }
+  h2 { margin: 18px 0 0; font-size: 20px; font-weight: 800; letter-spacing: -.3px; }
+  p { margin: 0; color: var(--mut); line-height: 1.45; }
+  .lead { font-size: 15px; }
+  form { display: flex; gap: 8px; flex-wrap: wrap; }
+  input, button, select { font: inherit; font-size: 16px; min-height: 46px; border-radius: 12px; border: 0; box-shadow: var(--shadow); padding: 0 12px; }
+  input { flex: 1 1 180px; min-width: 0; background: var(--card); color: var(--ink); }
+  select { background: var(--card); color: var(--ink); }
+  button { background: var(--ink); color: #fff; font-weight: 700; cursor: pointer; }
+  .err { color: #B3261E; font-weight: 700; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .tiles.three { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 640px) { .tiles.three { grid-template-columns: 1fr 1fr; } }
+  .tile { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 14px; display: flex; flex-direction: column; gap: 2px; }
+  .tile b { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .tile span { font-size: 14.5px; font-weight: 700; }
+  .tile small { font-size: 13px; color: var(--mut); line-height: 1.35; margin-top: 2px; }
+  .tile.key { background: var(--vio); color: #fff; }
+  @media (max-width: 640px) { .tile.key { grid-column: 1 / -1; } }
+  .tile.key small { color: rgba(255,255,255,.82); }
+  .verdict { margin-top: 4px; font-size: 13px; font-weight: 700; align-self: flex-start; border-radius: 99px; padding: 2px 9px; background: var(--yel); color: var(--ink); }
+  .card { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 14px; }
+  /* The share loop: five steps in a row (a column on a phone). */
+  .loop { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .step { background: var(--soft); border-radius: 14px; padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; position: relative; }
+  .step b { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .step span { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+  .step small { font-size: 12.5px; color: var(--mut); }
+  @media (max-width: 640px) { .loop { grid-template-columns: 1fr 1fr; } .step:last-child { grid-column: 1 / -1; } }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--soft); font-size: 14.5px; }
+  th { font-weight: 700; color: var(--mut); font-size: 13px; }
+  td.n, th.n { text-align: right; }
+  .wrap { overflow-x: auto; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); }
+  details { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); }
+  details summary { cursor: pointer; padding: 12px 14px; font-weight: 700; list-style-position: inside; }
+  details .wrap { box-shadow: none; border-radius: 0 0 18px 18px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 8px; font-size: 14px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart .axis { fill: var(--mut); font-size: 11px; font-family: Rubik, system-ui, sans-serif; }
+  .chart .grid { stroke: var(--soft); stroke-width: 1; }
+  .chart .hit { fill: transparent; cursor: default; }
+  .chart g.on path { opacity: .8; }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; border-radius: 10px; padding: 7px 10px; font-size: 13px; line-height: 1.4; white-space: nowrap; transform: translate(-50%, -100%); display: none; z-index: 2; }
+  .note { font-size: 13.5px; }
+  a { color: var(--vio); font-weight: 700; }
+  .foot { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#4B2FD0"/><rect x="30" y="16" width="36" height="17" rx="7" fill="#fff"/><rect x="22" y="39" width="52" height="17" rx="7" fill="#fff"/><rect x="14" y="62" width="68" height="17" rx="7" fill="#FFD23F"/></svg>
+    <h1>Analytics dashboard<small>Skala</small></h1>
+  </header>
+  <p class="lead">Anonymous: what was played and shared, never who. A player is one phone or computer, known only by a random code made on it.</p>
+  <form id="f"><input id="key" type="password" autocomplete="off" placeholder="Your analytics key" aria-label="Your analytics key"><select id="days" aria-label="How far back"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select><button>Show</button></form>
+  <p id="msg" role="status"></p>
+  <div id="out" style="display:flex;flex-direction:column;gap:14px"></div>
+</main>
+<script src="config.js"></script>
+<script>
+(function () {
+  const cfg = window.TRIVIW_CLOUD, out = document.getElementById("out"), msg = document.getElementById("msg");
+  const keyIn = document.getElementById("key"), daysIn = document.getElementById("days");
+  const fromHash = new URLSearchParams(location.hash.slice(1)).get("key");
+  if (fromHash) { keyIn.value = fromHash; history.replaceState(null, "", location.pathname); }
+  const site = (window.SKALA_HOME || "https://playskala.vercel.app/").replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const el = (tag, attrs, ...kids) => {
+    const e = document.createElement(tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => { if (k === "text") e.textContent = v; else if (v !== null && v !== undefined) e.setAttribute(k, v); });
+    kids.flat().forEach((k) => { if (k !== null && k !== undefined && k !== false) e.append(k instanceof Node ? k : String(k)); });
+    return e;
+  };
+  const svgEl = (tag, attrs) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
+  const sum = (o) => Object.values(o || {}).reduce((a, b) => a + b, 0);
+  const pct = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "–");
+  const ratio = (a, b, d) => (b ? (a / b).toFixed(d === undefined ? 1 : d) : "–");
+  // What each kind of game, share and link was called. Modes since 11 Nov 2026: classic is the path, rush the two cards
+  // against a clock. Before then "rush" was the path against a clock and "tot" the two cards without one.
+  const NAMES = { daily: "Today's puzzle", classic: "Classic", tour: "World Tour", challenge: "A friend's challenge", pack: "A fan pack's link", practice: "Practice", rush: "Rush", tot: "Two cards, no clock (until 11 Nov)",
+    knowme: "Know me", "knowme-score": "Know me score", "settle-make": "Settle it, started", "settle-rank": "Settle it, ranked from a link", "settle-table": "Settle it, passed the phone",
+    debate: "Settle it", "settle-debate": "Settle it, the debate", "settle-result": "Settle it, the news", "settle-final": "Settle it, the final order",
+    nudge: "Nudge a friend", room: "Invite to play together", streak: "Streak picture", pass: "Pass the phone" };
+  const nice = (k) => NAMES[k] || k;
+  const tile = (n, label, small, key) => el("div", { class: "tile" + (key ? " key" : "") }, el("b", { text: String(n) }), el("span", { text: label }), small ? el("small", { text: small }) : null);
+  const tiles = (...ts) => el("div", { class: "tiles" + (ts.length % 3 === 0 ? " three" : "") }, ts);
+  const table = (heads, rows, numeric) => {
+    if (!rows.length) return el("p", { text: "Nothing yet." });
+    const t = el("table", null, el("tr", null, heads.map((x, i) => el("th", { class: i && numeric ? "n" : null, text: x }))));
+    rows.forEach((r) => t.append(el("tr", null, r.map((x, i) => el("td", { class: i && numeric ? "n" : null, text: x === null || x === undefined ? "" : String(x) })))));
+    return el("div", { class: "wrap" }, t);
+  };
+  const fold = (title, inner) => el("details", null, el("summary", { text: title }), inner);
+
+  /* A bar chart of days: one stack per day (the series in a fixed order, a 2px gap between segments, the top rounded),
+   * a tooltip per day, a recessive grid. Colours by what a series is, never by its size. */
+  function chart(days, series) {
+    // Drawn at the page's real width, so the axis text stays 11px on a phone.
+    const W = Math.round(Math.max(260, Math.min(832, out.clientWidth - 28))), H = 190, top = 10, bottom = 22, left = 28, plotH = H - top - bottom;
+    const totals = days.map((d) => series.reduce((a, s) => a + (d[s.key] || 0), 0));
+    const max = Math.max(1, ...totals), step = max <= 5 ? 1 : Math.ceil(max / 4);
+    const yMax = Math.ceil(max / step) * step, y = (v) => top + plotH - (v / yMax) * plotH;
+    const svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": series.map((x) => x.name).join(", ") + ", a day" });
+    for (let v = 0; v <= yMax; v += step) {
+      svg.append(svgEl("line", { class: "grid", x1: left, x2: W, y1: y(v), y2: y(v) }));
+      const t = svgEl("text", { class: "axis", x: left - 6, y: y(v) + 4, "text-anchor": "end" }); t.textContent = v; svg.append(t);
+    }
+    const n = Math.max(days.length, 1), slot = (W - left) / n, bw = Math.max(3, Math.min(34, slot * 0.66));
+    const box = el("div", { class: "chart" }), tip = el("div", { class: "tip" });
+    days.forEach((d, i) => {
+      const cx = left + slot * i + slot / 2, g = svgEl("g", {});
+      let base = 0;
+      const parts = series.filter((s) => d[s.key] > 0);
+      parts.forEach((s, j) => {
+        const v = d[s.key], y0 = y(base), y1 = y(base + v), gap = j < parts.length - 1 ? 2 : 0;
+        const hgt = Math.max(1, y0 - y1 - gap), last = j === parts.length - 1, r = last ? Math.min(4, hgt / 2, bw / 2) : 0;
+        // Only the top segment is rounded, and only at the top.
+        const x0 = cx - bw / 2, yt = y1 + gap, path = last
+          ? "M" + x0 + "," + y0 + "V" + (y1 + r) + "Q" + x0 + "," + y1 + " " + (x0 + r) + "," + y1 + "H" + (x0 + bw - r) + "Q" + (x0 + bw) + "," + y1 + " " + (x0 + bw) + "," + (y1 + r) + "V" + y0 + "Z"
+          : "M" + x0 + "," + y0 + "V" + yt + "H" + (x0 + bw) + "V" + y0 + "Z";
+        g.append(svgEl("path", { d: path, fill: s.color }));
+        base += v;
+      });
+      const hit = svgEl("rect", { class: "hit", x: left + slot * i, y: top, width: slot, height: plotH });
+      const show = () => {
+        tip.replaceChildren(el("b", { text: d.day }), ...series.map((s) => el("div", { text: s.name + ": " + (d[s.key] || 0) })));
+        tip.style.display = "block"; tip.style.left = (cx / W) * 100 + "%"; tip.style.top = (y(totals[i]) / H) * 100 + "%";
+        g.classList.add("on");
+      };
+      const hide = () => { tip.style.display = "none"; g.classList.remove("on"); };
+      hit.addEventListener("mouseenter", show); hit.addEventListener("mouseleave", hide);
+      hit.addEventListener("touchstart", show, { passive: true });
+      svg.append(g, hit);
+    });
+    // First and last day under the axis; every day in the table below.
+    [[0, "start"], [days.length - 1, "end"]].forEach(([i, a]) => {
+      if (!days[i] || (i === days.length - 1 && i === 0 && a === "end")) return;
+      const t = svgEl("text", { class: "axis", x: a === "start" ? left : W, y: H - 4, "text-anchor": a }); t.textContent = days[i].day.slice(5).replace("-", "/"); svg.append(t);
+    });
+    box.append(svg, tip);
+    return box;
+  }
+  const legend = (series, totals) => el("div", { class: "legend" }, series.map((s) => el("span", null, el("i", { style: "background:" + s.color }), s.name + " · " + totals[s.key])));
+
+  async function show() {
+    msg.textContent = ""; msg.className = "";
+    if (!cfg) { msg.textContent = "This copy of the game has no server set up."; return; }
+    msg.textContent = "Loading…";
+    const r = await fetch(cfg.url.replace(/\/+$/, "") + "/rest/v1/rpc/counts", { method: "POST", headers: { apikey: cfg.key, Authorization: "Bearer " + cfg.key, "Content-Type": "application/json" },
+      body: JSON.stringify({ secret: keyIn.value, days: +daysIn.value }) }).catch(() => null);
+    if (!r || !r.ok) { msg.textContent = r ? "That key isn't right." : "Couldn't reach the server."; msg.className = "err"; out.replaceChildren(); return; }
+    const c = await r.json();
+    msg.textContent = "";
+    const names = await fetch("dist/decks.json").then((x) => x.json()).then((x) => Object.fromEntries((x.decks || x).map((d) => [d.id, d.name]))).catch(() => ({}));
+    const sp = c.spread || {}, np = c.newPlayers || {}, players = sp.players || c.devices || 0;
+    const newAll = np.count || 0, games = sum(c.plays), shares = sp.shareCount || sum(c.shares);
+    const k = players ? (sp.newFriend || 0) / players : 0;
+    const verdict = !players ? "" : k >= 1 ? "Spreading by itself" : k >= 0.5 ? "Spreading, not yet by itself" : k > 0 ? "Some spread" : "Not spreading yet";
+    const kTile = tile(players ? k.toFixed(2) : "–", "Viral factor", "New players each player brought in through shares. Above 1, it grows by itself.", true);
+    if (verdict) kTile.append(el("span", { class: "verdict", text: verdict }));
+
+    // 1. At a glance.
+    const glance = [el("h2", { text: "At a glance" }),
+      tiles(tile(players, "Players", (sp.returning || 0) + " of them had played before this period"), tile(newAll, "New players", "Played for the first time in this period"),
+            tile(games, "Games played"), tile(shares, "Shares sent", "Links and pictures sent from the game"), kTile)];
+
+    // 2. Is it spreading? The loop a share goes through, then what drives it.
+    const loop = el("div", { class: "loop" },
+      [[shares, "Shares sent", ""], [sp.shareVisits || 0, "Visits from them", ratio(sp.shareVisits || 0, shares) + " per share"],
+       [sp.newFriend || 0, "New players", pct(sp.newFriend || 0, sp.shareVisits || 0) + " of visits"],
+       [sp.friendPlayed || 0, "Played a game", pct(sp.friendPlayed || 0, sp.newFriend || 0) + " of them"],
+       [sp.friendShared || 0, "Shared it on", pct(sp.friendShared || 0, sp.newFriend || 0) + " of them"]]
+        .map(([n, label, small]) => el("div", { class: "step" }, el("b", { text: String(n) }), el("span", { text: label }), small ? el("small", { text: small }) : null)));
+    const moved = sum(sp.moved);
+    const spread = [el("h2", { text: "Is it spreading?" }),
+      el("p", { class: "note", text: "What happens to a share: someone sends a link, friends open it, some of them start playing, and some of those share it on. The last step is what makes it grow." }),
+      el("div", { class: "card" }, loop),
+      tiles(tile(pct(sp.sharers || 0, players), "Players who shared", (sp.sharers || 0) + " of " + players),
+            tile(ratio(shares, players, 2), "Shares per player"),
+            tile(ratio(sp.newFriend || 0, shares, 2), "New players per share", "Shares per player × new players per share = the viral factor"),
+            tile(sp.hoursToFirst === null || sp.hoursToFirst === undefined ? "–" : sp.hoursToFirst < 1 ? Math.max(1, Math.round(sp.hoursToFirst * 60)) + " min" : sp.hoursToFirst + " h", "Share to first new player", "Typical time (median) before a share brings someone"),
+            tile(sp.longestChain || 0, "Longest chain", "A brought B, B brought C: that's 2. Anything above 1 means friends of friends are arriving"),
+            tile(sp.secondHand || 0, "Friends of friends", "Players brought by someone who was brought by a share"))];
+    if (moved) spread.push(el("p", { class: "note", text: moved + " came over from the old address, triviw.vercel.app, with their progress (" + ((sp.moved || {}).played || 0) + " had played)." }));
+
+    // 3. Where new players came from, a day at a time.
+    const SER = [{ key: "friend", name: "A friend's share", color: "#2a78d6" }, { key: "link", name: "Your own links", color: "#eb6834" }, { key: "direct", name: "Straight to the site", color: "#1baf7a" }];
+    const nbd = c.newByDay || [], tot = { friend: sp.newFriend || 0, link: sp.newLink || 0, direct: sp.newDirect || 0 };
+    const where = [el("h2", { text: "Where new players came from" }),
+      el("div", { class: "card" }, legend(SER, tot), nbd.length ? chart(nbd, SER) : el("p", { text: "Nothing yet." })),
+      fold("Each day", table(["Day", "A friend's share", "Your own links", "Straight to the site", "Players"], nbd.slice().reverse().map((d) => [d.day, d.friend, d.link, d.direct, d.players]), true))];
+
+    // 4. What spreads best.
+    const kinds = (c.shareKinds || []).map((s) => [nice(s.kind), s.shares, s.visits, s.newPlayers, ratio(s.newPlayers, s.shares, 2)]);
+    const best = [el("h2", { text: "What spreads best" }),
+      el("p", { class: "note", text: "Each thing people can send from the game: how often it was sent, the visits it brought, and the new players it brought." }),
+      table(["What was sent", "Shares", "Visits", "New players", "New per share"], kinds, true)];
+
+    // 5. His own links.
+    const own = [el("h2", { text: "Your own links" }),
+      el("p", { class: "note", text: "Add ?r= and a word to a link you post, like " + site + "/?r=linkedin, and it shows up here." }),
+      table(["Link code", "Visits", "New players", "Played a game"], (c.bySource || []).map((s) => [s.code, s.visits, s.newPlayers, s.played === undefined ? "" : s.played]), true)];
+
+    // 6. Do they come back?
+    const back = [el("h2", { text: "Do new players come back?" }),
+      tiles(tile(pct(np.secondGame || 0, newAll), "Played a second game", (np.secondGame || 0) + " of " + newAll),
+            tile(pct(np.nextDay || 0, np.eligibleNextDay || 0), "Came back the next day", "Of " + (np.eligibleNextDay || 0) + " who started more than a day ago"),
+            tile(pct(np.week || 0, np.eligibleWeek || 0), "Came back a week later", "Of " + (np.eligibleWeek || 0) + " who started more than a week ago"))];
+
+    // 7. What people play.
+    const sortObj = (o) => Object.keys(o || {}).sort((a, b) => o[b] - o[a]).map((x) => [nice(x), o[x]]);
+    const play = [el("h2", { text: "What people play" }),
+      table(["Games started", "Games"], sortObj(c.plays), true),
+      fold("Categories: games finished and the average score", table(["Category", "Games", "Average score", "Average tiles"], (c.byDeck || []).map((d) => [names[d.deck] || d.deck, d.games, d.avgScore, d.avgTiles]), true)),
+      fold("A new player's first game", table(["Category", "Players", "Average score"], (c.firstGames || []).map((d) => [names[d.deck] || d.deck, d.players, d.avgScore]), true))];
+
+    // 8. Players a day.
+    const days = (c.byDay || []).slice().reverse();
+    const daily = [el("h2", { text: "Players a day" }),
+      el("div", { class: "card" }, days.length ? chart(days.map((d) => ({ day: d.day, devices: d.devices })), [{ key: "devices", name: "Players", color: "#6250d6" }]) : el("p", { text: "Nothing yet." })),
+      fold("Each day", table(["Day", "Players", "Games", "Shares", "Visits from links"], (c.byDay || []).map((d) => [d.day, d.devices, d.plays, d.shares, d.linkOpens]), true))];
+
+    // 9. The rest, and where the rest lives.
+    const rest = [el("h2", { text: "Settle it and accounts" }),
+      tiles(tile(c.debates || 0, "Debates started", "All time"), tile(c.debatePeople || 0, "People per debate", "On average"), tile(c.accounts || 0, "Signed-in players", "All time")),
+      el("div", { class: "foot" },
+        el("p", { class: "note" }, "Which websites and countries visits come from (LinkedIn, WhatsApp, search): ", el("a", { href: "https://vercel.com/agoshbaranwals-projects/skala/analytics", target: "_blank", rel: "noopener", text: "Vercel Analytics" }), "."),
+        el("p", { class: "note", text: "The game's address: " + site + ". Numbers count from 9 November 2026, when the server went on." }))];
+    out.replaceChildren(...glance, ...spread, ...where, ...best, ...own, ...back, ...play, ...daily, ...rest);
+  }
+  // A turned phone or a resized window draws the charts again at the new width.
+  let lastW = innerWidth, redraw = 0;
+  addEventListener("resize", () => { if (Math.abs(innerWidth - lastW) < 40 || !out.children.length) return; lastW = innerWidth; clearTimeout(redraw); redraw = setTimeout(show, 300); });
+  document.getElementById("f").addEventListener("submit", (e) => { e.preventDefault(); show(); });
+  daysIn.addEventListener("change", () => { if (keyIn.value) show(); });
+  if (keyIn.value) show();
+})();
+</script>
+</body>
+</html>

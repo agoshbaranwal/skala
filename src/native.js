@@ -1,4 +1,4 @@
-/* Triviw — when the game runs inside its iPhone/iPad app. Load before ui.js. On the web this file
+/* Skala — when the game runs inside its iPhone/iPad app. Load before ui.js. On the web this file
  * does nothing. Inside the app it gives the game what a web page can't have for sure:
  *   - progress kept in the phone's own storage (iOS may clear a web view's storage when space is short)
  *   - a real tap in the hand (iPhones have no web vibration)
@@ -42,7 +42,7 @@
       if (!on || !P.Share) return false;
       let files;
       if (dataUrl && P.Filesystem) {
-        const f = await P.Filesystem.writeFile({ path: name || "triviw.png", data: dataUrl.split(",")[1], directory: "CACHE" });
+        const f = await P.Filesystem.writeFile({ path: name || "skala.png", data: dataUrl.split(",")[1], directory: "CACHE" });
         files = [f.uri];
       }
       await P.Share.share(Object.assign({ text: text }, url ? { url: url } : {}, files ? { files: files } : {}));

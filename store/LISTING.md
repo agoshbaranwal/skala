@@ -1,43 +1,45 @@
-# Triviw: store listing (Google Play, App Store, Microsoft Store)
+# Skala: store listing (Google Play, App Store, Microsoft Store)
 
-Written 9 Nov 2026 to paste into each store. Standard words, no claims we can't back.
+Written 9 Nov 2026 to paste into each store; rewritten 11 Nov 2026 for the new name, Skala, and the two ways to play.
+Standard words, no claims we can't back, and no "trivia" (his ruling, 11 Nov: the game isn't trivia).
 
 ## Names
-- **App name (30 characters max on both stores):** Triviw: Put Things in Order
-- **Short name / launcher name:** Triviw
-- **Subtitle (App Store, 30 max):** Daily trivia, in order
-- **Short description (Play, 80 max):** Put things in order by price, speed, height and year. A new one every day
+- **App name (30 characters max on both stores):** Skala: Put Things in Order
+- **Short name / launcher name:** Skala
+- **Subtitle (App Store, 30 max):** A daily puzzle, in order
+- **Short description (Play, 80 max):** Put things in order by price, speed, height and year. A new puzzle every day
 
 ## Full description (Play 4,000 max; App Store 4,000 max)
 Which costs more, a Stradivarius or a Boeing? Which is taller, the Eiffel Tower or the Golden Gate Bridge?
 Which came first, the bicycle or the telephone?
 
-Triviw is a trivia game where you put things in order. Each tile hides a number: a price, a speed, a height,
-a year. Place it on the path where you think it belongs, then watch the number roll up. Get it right and the
-path grows. Get it wrong and it slides to where it really goes, with the fact that makes it interesting.
+Skala is a game where you put things in order. You don't need to know the answers: each tile hides a number, a
+price, a speed, a height, a year, and you work out where it goes from what you already know. Place it on the path,
+then watch the number roll up. Get it right and the path grows. Get it wrong and it slides to where it really goes,
+with the fact that makes it interesting.
 
 EVERY DAY
-- Today's trivia: 8 tiles, the same for everyone. Share your result without giving the answers away.
+- Today's puzzle: 8 tiles, the same for everyone. Share your result without giving the answers away.
 - A streak of days. Play any game to keep it. Earn a streak freeze every 7 days, and if a streak ends after a
   day or two away, finish 3 games to bring it back.
 
-THREE WAYS TO PLAY
-- Classic: place each tile in the right spot. Three mistakes and you are out.
-- Rush: 60 seconds. As many as you can.
-- Higher: two tiles. Pick the higher one. One miss ends it.
-- World Tour: eight categories in one run, your hearts carried from stop to stop.
+TWO WAYS TO PLAY
+- Classic: place each tile in the right spot. Three mistakes and you're out.
+- Rush: two at a time, pick the higher one. How many in 60 seconds?
+- World Tour: every category in one Classic run, your hearts carried from stop to stop.
 
-38 CATEGORIES
-Money, big and small, nature and science, history and dates, pop culture, the world, food and time: box office,
-net worth, price, area, depth, horsepower, lifespan, melting point, books, films and hit songs by year, birth
-years, album sales, Spotify streams, population, stadium capacity, calories, caffeine and more. Easy, Medium and
-Hard, with bronze, silver and gold medals in every category.
+60 CATEGORIES
+Movies, sports, food and music, money, nature and science, history, the world, games and famous people: box office,
+transfer fees, calories, caffeine, Spotify streams, net worth, price, height, population, stadium capacity and more,
+plus fan packs for cricket, football, Bollywood and K-pop. Easy, Medium and Hard, with bronze, silver and gold medals
+in every category.
 
 LEARN AS YOU GO
 Every tile has its real number, its source and a fact. Tiles you miss come back in later games, and the
 notebook keeps the ones you've learned.
 
 WITH FRIENDS
+- Play together: send a link and play the same tiles at the same time, or pass the phone.
 - Challenge a friend to the same tiles you played.
 - Know me: put things in your own order and see how well your friends know you.
 - Settle it: everyone ranks the same list, and you see the group's order and the odd one out.
@@ -45,7 +47,7 @@ WITH FRIENDS
 No ads. No account needed. Plays offline.
 
 ## Category and rating
-- **Category:** Games › Trivia (Play: Trivia; App Store primary: Games, secondary: Education; subcategory Trivia)
+- **Category:** Games › Puzzle (Play: Puzzle; App Store primary: Games, secondary: Education; subcategory Puzzle)
 - **Content rating answers (IARC / Apple):** no violence, no sexual content, no gambling or simulated gambling,
   no user-generated content shown to strangers (Settle it lists are seen only by people with the link), no
   location sharing, no purchases. Expected: PEGI 3 / ESRB Everyone / Apple 4+.
@@ -59,10 +61,10 @@ Matches privacy.html. With the server on:
 - **Not collected:** location, contacts, photos, audio, financial info, health, browsing history.
 - **Encrypted in transit:** yes (https). **Deletion:** in Settings (Reset progress, Delete my account).
 With no server (the first live version), nothing leaves the device.
-- **Privacy policy URL:** https://triviw.vercel.app/privacy.html
+- **Privacy policy URL:** https://playskala.vercel.app/privacy.html
 
 ## Keywords (App Store, 100 characters)
-trivia,quiz,daily puzzle,order,higher or lower,timeline,facts,brain,streak,general knowledge
+ranking,daily puzzle,order,higher or lower,timeline,facts,quiz,brain,streak,general knowledge
 
 ## Screenshots
 `shots/` holds the store-size captures made by `tools/store-shots.py` (phone 1080x1920, desktop 1920x1080).

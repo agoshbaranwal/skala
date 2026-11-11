@@ -1,13 +1,15 @@
-"""python3 test/move.py -- the move from triviw.vercel.app to Skala's own address (11 Nov 2026, his words: "triviw.vercel.app
-must keep working and send people to the new address, with a one-tap move of their streak and records").
+"""python3 test/move.py -- the move from triviw.vercel.app to Skala's own address, playskala.vercel.app (11 Nov 2026).
+His words: "triviw.vercel.app must keep working and send people to the new address", then the same evening: no one cares
+about the streak line yet; show "Triviw is now Skala" only to people who played before, else nothing.
 Two addresses on this Mac stand in for the two: 127.0.0.1 is the old one, localhost the new (each keeps its own saved
 progress, as two web addresses do). The site is built for the test with SKALA_HOME and SKALA_MOVE_FROM, then built
 again plain.
-  1. With a streak on the old address: one card, "Triviw is now Skala"; one tap carries the streak, the bests and the
-     notebook to the new address, and the address is tidied.
-  2. Not now: the old address keeps working, and asks again another day.
-  3. With nothing to carry: a link to the old address goes straight to the same link on the new one.
-  4. Played on both: the move keeps the better streak and the better bests."""
+  1. Played on the old address: straight to the new one, no card and no tap; the streak, bests, notebook and the
+     device's code come along; the address is tidied; "Triviw is now Skala" shows once, and not on the next visit.
+  2. Visited but never played: straight to the same link on the new address, the device's code along, no message.
+  3. Nothing saved at all: straight to the same link on the new address, no message.
+  4. Played on both: the better streak and the better bests.
+  5. An old analytics link on the old address opens the dashboard on the new one, key and all."""
 import os, sys, time, json, subprocess, threading, http.server, socketserver, functools
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "tools"))
@@ -42,44 +44,52 @@ def seed(c, base, items):
     c.eval("localStorage.clear(); sessionStorage.clear(); " + "".join("localStorage.setItem(%s, %s);" % (json.dumps("rankup:rankup:" + k), json.dumps(json.dumps(v))) for k, v in items.items()) + " return 1")
 def get(c, k): return c.eval("const v = localStorage.getItem(%s); return v === null ? null : JSON.parse(v)" % json.dumps("rankup:rankup:" + k))
 
+def toast(c): return c.eval("const t = document.querySelector('.ru-toast'); return t ? t.textContent : ''")
+NEWHOST = "localhost:%d" % port
 try:
     build({"SKALA_HOME": NEW, "SKALA_MOVE_FROM": "127.0.0.1"})
     with Chrome(390, 844, mobile=True) as c:
         streak = {"n": 12, "last": None, "best": 15, "freezes": 1, "played": [], "frozen": []}
         seed(c, NEW, {})  # the new address: nothing yet
-        seed(c, OLD, {"streak": streak, "stats": {"games": 30, "tiles": 300, "right": 250}, "best:normal": 9, "rush2:best:normal:height": 21,
+        seed(c, OLD, {"streak": streak, "stats": {"games": 30, "tiles": 300, "right": 250}, "best:normal": 9, "rush2:best:normal:height": 21, "dev": "abcd1234",
                       "notes": {"height-3": {"d": "height", "m": 2, "at": 0, "ok": False}}, "seen:height:normal": ["height-1"] * 50, "dlAsked": "later"})
-        c.goto(OLD, settle=1.2)
-        say("the old address shows one card: Triviw is now Skala", wait(c, lambda: state(c) == "move") and "Triviw is now Skala" in c.eval("return document.body.innerText"))
-        say("  it names the streak that comes along", "12-day streak" in c.eval("return document.body.innerText"))
-        c.shot(os.path.join(REPO, "test", "out", "move-card.png"))
-        c.eval("document.querySelector('[data-act=move]').click(); return 1")
-        say("one tap goes to the new address", wait(c, lambda: c.eval("return location.host") == "localhost:%d" % port and state(c) == "home"))
-        say("  and the address is tidied (nothing after a #)", c.eval("return location.hash") == "")
+        c.goto(OLD, settle=0.3)
+        landed = wait(c, lambda: c.eval("return location.host") == NEWHOST and state(c) == "home")
+        say("played on the old address: straight to the new one, nothing to tap", landed)
+        say("  it says Triviw is now Skala", wait(c, lambda: toast(c) == "Triviw is now Skala", 4), toast(c))
+        c.shot(os.path.join(REPO, "test", "out", "move-toast.png"))
+        say("  the address is tidied (nothing after a #)", c.eval("return location.hash") == "")
         say("  the streak came along", (get(c, "streak") or {}).get("n") == 12)
         say("  the bests came along", get(c, "best:normal") == 9 and get(c, "rush2:best:normal:height") == 21)
         say("  the notebook came along", "height-3" in (get(c, "notes") or {}))
+        say("  the device's own code came along (the analytics see one player, not a new one)", get(c, "dev") == "abcd1234")
         say("  the long list of tiles already seen stayed behind", get(c, "seen:height:normal") is None)
-        # 2. Not now.
-        seed(c, OLD, {"streak": streak, "stats": {"games": 30, "tiles": 300, "right": 250}, "dlAsked": "later"})
-        c.goto(OLD, settle=1.2); wait(c, lambda: state(c) == "move")
-        c.eval("document.querySelector('[data-act=move-later]').click(); return 1")
-        say("Not now: the old address keeps working", wait(c, lambda: state(c) == "home") and c.eval("return location.host").startswith("127.0.0.1"))
-        c.goto(OLD + "?go=learned", settle=1.2)
-        say("  and doesn't ask again in the same visit", wait(c, lambda: state(c) in ("notes", "learned")) is not None and state(c) != "move")
-        # 3. Nothing to carry: straight to the same link on the new address.
+        c.goto(NEW, settle=1.5)
+        say("  the next visit says nothing", wait(c, lambda: state(c) == "home") and toast(c) == "")
+        # 2. Visited, never played.
+        seed(c, NEW, {})
+        seed(c, OLD, {"dev": "vvvv1111", "seen": "2026-11-10", "dlAsked": "later"})
+        c.goto(OLD + "?p=today", settle=0.3)
+        say("visited, never played: straight to the same link on the new address (today's puzzle)", wait(c, lambda: c.eval("return location.host") == NEWHOST and state(c) == "ready"))
+        say("  with its device code, and no message", get(c, "dev") == "vvvv1111" and toast(c) == "")
+        # 3. Nothing saved at all.
+        seed(c, NEW, {})
         seed(c, OLD, {})
-        c.goto(OLD + "?p=today", settle=1.5)
-        say("with nothing to carry, a link to the old address opens the same link on the new one (today's puzzle)", wait(c, lambda: c.eval("return location.host") == "localhost:%d" % port and state(c) == "ready" and c.eval("return !!document.querySelector('.ru-game')")))
+        c.goto(OLD + "?p=today", settle=0.3)
+        say("nothing saved: straight to the same link on the new address", wait(c, lambda: c.eval("return location.host") == NEWHOST and state(c) == "ready" and c.eval("return !!document.querySelector('.ru-game')")))
+        time.sleep(1); say("  and no message", toast(c) == "")
         # 4. Played on both: the better of each.
         seed(c, NEW, {"streak": {"n": 3, "last": None, "best": 20, "freezes": 0, "played": [], "frozen": []}, "stats": {"games": 5, "tiles": 40, "right": 30}, "best:normal": 14, "dlAsked": "later"})
         seed(c, OLD, {"streak": streak, "stats": {"games": 30, "tiles": 300, "right": 250}, "best:normal": 9, "best:hard": 4, "dlAsked": "later"})
-        c.goto(OLD, settle=1.2); wait(c, lambda: state(c) == "move")
-        c.eval("document.querySelector('[data-act=move]').click(); return 1")
-        wait(c, lambda: c.eval("return location.host") == "localhost:%d" % port and state(c) == "home")
+        c.goto(OLD, settle=0.3)
+        wait(c, lambda: c.eval("return location.host") == NEWHOST and state(c) == "home")
         s = get(c, "streak") or {}
         say("played on both: the longer streak wins, the best streak is kept", s.get("n") == 12 and s.get("best") == 20, s)
         say("  each best is the better of the two, and one only the old address had arrives", get(c, "best:normal") == 14 and get(c, "best:hard") == 4)
+        # 5. The old analytics link.
+        c.goto(OLD + "counts.html#key=abc", settle=0.3)
+        say("an old analytics link on the old address opens the dashboard on the new one, key and all",
+            wait(c, lambda: c.eval("return location.host") == NEWHOST and c.eval("return location.pathname") == "/analytics.html") and c.eval("return document.getElementById('key').value") == "abc")
 finally:
     build()
     srv.shutdown()

@@ -1,11 +1,11 @@
-/* Triviw's offline copy. scripts/build.mjs makes sw.js from this file, with the
+/* Skala's offline copy. scripts/build.mjs makes sw.js from this file, with the
  * version and the list of files filled in: edit this one, not sw.js.
  *
  * The game's own files always come from the network first, so a new version is
  * never held back (a phone kept a two-rounds-old game on 7 Nov 2026). The saved
  * copy is used only with no connection, or after 4 seconds without an answer. */
-const CACHE = "rankup-29b1bde297";
-const FILES = ["./","config.js","dist/rankup.css?v=525d883f93","dist/rankup.js?v=2ed936b44a","dist/decks.json?v=a2544db275","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fonts/rubik-cyrillic-wght-normal.woff2","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
+const CACHE = "rankup-4f97888866";
+const FILES = ["./","config.js","dist/rankup.css?v=9729e52dba","dist/rankup.js?v=77ea6b80f3","dist/decks.json?v=a2544db275","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fonts/rubik-cyrillic-wght-normal.woff2","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
 
 // Never all or nothing (11 Nov 2026: an Android kept an old version): on a poor connection one file that fails to save
 // must not keep a phone on the old copy. What fails is fetched again when the game asks for it.

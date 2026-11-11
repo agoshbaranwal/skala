@@ -1,4 +1,4 @@
-/* Triviw — playing the game with friends (his note, 9 Nov 2026: "the existing game modes ... play them with a friend.
+/* Skala — playing the game with friends (his note, 9 Nov 2026: "the existing game modes ... play them with a friend.
  * They could send an invite link for the game and play"). Load after more.js.
  *
  *   A room is one game: a mode, a category, a difficulty and a seed. The seed deals the same tiles to everyone, so
@@ -9,7 +9,7 @@
 (function (root) {
   "use strict";
   const T = root.Triviw, E = root.RankUpEngine;
-  if (!T || !T._) throw new Error("Triviw: load more.js before friends.js");
+  if (!T || !T._) throw new Error("Skala: load more.js before friends.js");
   const { App, h, icon, PATH, CROSS, TICK, LEVEL_NAMES, WAYS, segment, setting, win, pageHead, refill, tx, rich } = T._;
 
   const newSeed = () => 1 + Math.floor(Math.random() * 2147483646);

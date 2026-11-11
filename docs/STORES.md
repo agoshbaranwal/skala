@@ -13,16 +13,17 @@ each store. Everything that can be made without his paid accounts is made and in
 | The Android app's settings (Trusted Web Activity) | `android/twa-manifest.json` |
 | Store pictures: iPhone 6.9" and 6.3", iPad 13", Android phone, Google Play feature graphic | `store/screens/` |
 | Store text, rating and data-safety answers | `store/LISTING.md` |
-| Privacy policy (a link inside the app too: Settings) | https://triviw.vercel.app/privacy.html |
+| Privacy policy (a link inside the app too: Settings) | https://playskala.vercel.app/privacy.html |
 | Install from the browser: Chrome and Edge one click; Safari Add to Home Screen; icons, splash screens, shortcuts, offline | done, live |
 
 Not built or run here: this Mac has no Xcode and no Android SDK, so the two app projects have never been compiled or
 opened on a device. The first build is where anything wrong would show.
 
-## Before any store: a domain of his own (recommended, not required)
-The Android app and players' saved progress are tied to the web address. Moving off `triviw.vercel.app` later means a
-new listing and players starting again. If he buys one: add it in Vercel, then change the address in `index.html`,
-`robots.txt`, `sitemap.xml`, `privacy.html`, `api/preview.js` users, `android/twa-manifest.json` before packaging.
+## Before any store: the web address
+Since 11 Nov 2026 the game lives at `playskala.vercel.app` (triviw.vercel.app sends people there with their progress).
+The Android app and players' saved progress are tied to the web address, so package the Android app for the address
+it will keep. His plan (11 Nov 2026): buy skala.game or playskala.com only if the LinkedIn launch takes off; until then
+playskala.vercel.app is the address. The steps for that day are in DOMAIN.md.
 
 ## Google Play (Android)
 Rules that matter (support.google.com/googleplay/android-developer): target API 36 (Bubblewrap sets it); a new personal

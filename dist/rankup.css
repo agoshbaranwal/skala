@@ -1,5 +1,5 @@
 /*! Skala — put things in order. (c) Agosh Baranwal. */
-/* Triviw's look. Everything is scoped to .ru.
+/* Skala's look. Everything is scoped to .ru.
  *
  * THE THREE WORLDS (his pick, 9 Nov 2026: "the whole ui of the whole app should change once the mode
  * changes"; since 11 Nov 2026 the difficulty: Easy teal, Medium purple, Hard crimson). The difficulty you choose is
@@ -881,7 +881,7 @@ div.ru-row { cursor: default; }
  * today's trivia in sight by making the row under the tabs a little shorter. */
 /* Narrow phones: the tabs keep to the page's 12px edge (this must come after the tabs' own rules to win). */
 
-/* Triviw — the rest of the game: How to play, Rush, This or that, Friends (Settle it,
+/* Skala — the rest of the game: How to play, Rush, This or that, Friends (Settle it,
  * Know me) and signing in. Built from the game's own --ru-* colours, so the dark theme
  * (only when a player picks it) follows by itself. */
 
@@ -1485,15 +1485,8 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-psplay { flex: none; width: 100%; min-height: 58px; margin-top: 6px; font-size: 21px; }
 .ru-psheet .ru-sheetalt { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; }
 
-/* The move to Skala's own address: one card on the old one. */
-.ru-move { min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; max-width: 420px; margin: 0 auto; text-align: center; }
-.ru-move .ru-brand-mark.big { width: 88px; height: 88px; }
-.ru-move h1 { margin: 6px 0 0; font-weight: 900; font-size: 32px; letter-spacing: -0.8px; line-height: 1.05; }
-.ru-move p { margin: 0; font-size: 17px; line-height: 1.35; color: var(--ru-on-page-2); }
-.ru-move .ru-btn-primary { width: 100%; min-height: 58px; font-size: 19px; margin-top: 8px; }
-.ru-move .ru-link { color: var(--ru-on-page); }
 
-/* Triviw — the streak: the jelly fire's frame, and every screen that shows the streak. */
+/* Skala — the streak: the jelly fire's frame, and every screen that shows the streak. */
 .ru-flame { display: inline-block; position: relative; flex: none; line-height: 0; vertical-align: middle; }
 .ru-fire-cv { position: absolute; display: block; pointer-events: none; }
 /* A small fire still breathes. */

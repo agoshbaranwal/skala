@@ -1,7 +1,8 @@
 # Skala
 
 (First called RankUp, then Triviw on 8 Nov 2026, then Skala on 11 Nov 2026: ROUND12.md. Saved progress keeps its old
-internal name, so nobody loses theirs.)
+internal name, so nobody loses theirs.) Live at https://playskala.vercel.app (Vercel project `skala`, private repo
+`agoshbaranwal/skala`); triviw.vercel.app moves people there with their progress.
 
 Put things in order. Each tile hides a number (a price, a speed, a height...);
 place it on the winding path where you think it belongs, highest at the top.
@@ -53,7 +54,7 @@ emails land at http://<this Mac>:5195/dev/mailbox instead of an inbox. Going onl
 <script>
   Triviw.mount(document.getElementById("game"), {   // RankUp.mount still works
     decksUrl: "decks/index.json",  // or decks: [deckObject, ...]
-    title: "Triviw",                // shown on the home screen and in shared results
+    title: "Skala",                 // shown on the home screen and in shared results
     cloud: { url, key },            // the Supabase project; leave out to play without the server
     storage: "rankup",              // keeps scores and settings apart per site
     shareUrl: "https://...",        // the link in shared results; defaults to this page
@@ -83,7 +84,7 @@ The game is light by default; dark only when the player picks it.
 | `src/more.css` | the look of what `more.js` adds, from the same colours. |
 | `supabase/migrations/` | the database: tables closed to everyone, and the only functions the game may call. |
 | `tools/dev-cloud/` | the Mac's stand-in for Supabase (standard library only), for playing and testing before it exists. |
-| `counts.html` | the private counts page; it needs the counts key. |
+| `analytics.html` | the private analytics dashboard (how many play, where they come from, how the game spreads); it needs the analytics key. `counts.html` sends old links there. |
 | `src/sw.js` | the offline copy for the standalone page; the build makes `sw.js` from it. |
 | `dist/` | what a site loads: `npm run build` joins the two scripts into `rankup.js`. |
 | `site/` | made by the build: only what players get. This is what goes online (`vercel.json`). |

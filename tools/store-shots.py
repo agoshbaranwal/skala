@@ -31,11 +31,11 @@ def capture(c, size):
     c.eval("document.querySelector('[data-act=streak],[data-act=streak-panel]').click(); return 1"); time.sleep(3.2)
     c.shot(raw(size, "streak"))
     F.fresh(c, extra=lived); time.sleep(0.6)
-    F.play_way(c, "tot", "speed"); F.wait_state(c, "tot"); time.sleep(0.5)
+    F.play_way(c, "rush", "speed"); F.wait_state(c, "tot"); time.sleep(0.5)
     c.eval("document.querySelector('.ru-x-pick').click(); return 1"); time.sleep(0.55); c.shot(raw(size, "higher"))
     F.fresh(c, extra=lived); time.sleep(0.6)
     c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); time.sleep(0.5); c.shot(raw(size, "friends"))
-CARDS = [("home", "Put things in order"), ("game", "Tallest, oldest, priciest"), ("higher", "Three ways to play"), ("streak", "A fire that grows every day"), ("friends", "Settle it with friends")]
+CARDS = [("home", "Put things in order"), ("game", "Tallest, oldest, priciest"), ("higher", "Beat the clock in Rush"), ("streak", "A fire that grows every day"), ("friends", "Settle it with friends")]
 PAGE = """<!doctype html><meta charset=utf8><style>
 @font-face { font-family: Rubik; font-weight: 300 900; src: url("file://%s/fonts/rubik-latin-wght-normal.woff2"); }
 html,body{margin:0} body{width:%dpx;height:%dpx;overflow:hidden;position:relative;font-family:Rubik;background:linear-gradient(170deg,#5B41E0 0%%,#4B2FD0 58%%,#3B22B0 100%%)}

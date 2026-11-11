@@ -233,7 +233,7 @@ def names():
         check(fills == ["rgb(75, 47, 208)", "rgb(255, 255, 255)", "rgb(255, 255, 255)", "rgb(255, 210, 63)"], "on the white home the mark is three stacked tiles on purple, two white and the widest yellow %s" % fills)
         widths = c.eval("return [...document.querySelectorAll('.ru-brand-mark rect')].slice(1).map(r => +r.getAttribute('width'))")
         check(widths == sorted(widths) and len(set(widths)) == 3, "each tile wider than the one above %s" % widths)
-        check("triviw.vercel.app/og.png" in c.eval("return document.querySelector('meta[property=\"og:image\"]').content"), "the link preview points at the new address")
+        check(c.eval("return document.querySelector('meta[property=\"og:image\"]').content") == "https://playskala.vercel.app/og.png" and c.eval("return document.querySelector('link[rel=canonical]').href") == "https://playskala.vercel.app/", "the link preview and the page's own address point at Skala's address, playskala.vercel.app")
         man = json.loads(urllib.request.urlopen(BASE + "manifest.webmanifest").read())
         check(man["name"] == "Skala" and man["short_name"] == "Skala", "the app's installed name is Skala")
         im = Image.open(os.path.join(REPO, "icons", "icon-192.png")).convert("RGB")
@@ -814,13 +814,21 @@ def counts():
     check(sql("select count(*) from events where (kind = 'share' or (kind = 'play' and mode not like 'settle%')) and n is not null") == "0", "a game started or a share stores no number")
     check(sql("select count(*) from events where kind = 'open' and n = 1 and dev = 'counts01'") == "1", "a device's first visit is marked once")
     with Chrome(1280, 900) as c:
-        c.goto(BASE + "counts.html", settle=0.5)
+        c.goto(BASE + "analytics.html", settle=0.5)
         type_in(c, "#key", "wrong")
         c.eval("document.querySelector('#f button').click(); return 1"); time.sleep(0.6)
-        check("That key isn't right" in text_of(c, "#msg"), "the counts page refuses a wrong key")
+        check("That key isn't right" in text_of(c, "#msg"), "the analytics dashboard refuses a wrong key")
         c.goto("about:blank", settle=0.1)
-        c.goto(BASE + "counts.html#key=" + COUNTS_KEY, settle=1.2)
-        check("visits from a shared link" in text_of(c) and "#key" not in c.eval("return location.href"), "with the key, the numbers show and the key leaves the address")
+        # His words, 11 Nov 2026: "call it analytics dashboard". An old counts link, key and all, lands there.
+        c.goto(BASE + "counts.html#key=" + COUNTS_KEY, settle=1.8)
+        page = text_of(c)
+        check(c.eval("return location.pathname").endswith("/analytics.html") and "Analytics dashboard" in page and "#key" not in c.eval("return location.href"),
+              "an old counts link opens the analytics dashboard, and the key leaves the address")
+        check(all(w in page for w in ("Viral factor", "Is it spreading?", "Where new players came from", "What spreads best", "Do new players come back?")),
+              "the dashboard says how the game spreads, where new players come from and whether they come back")
+        shares = c.eval("const t = [...document.querySelectorAll('.tile')].find((x) => x.querySelector('span') && x.querySelector('span').textContent === 'Shares sent'); return t ? +t.querySelector('b').textContent : -1")
+        check(shares >= 1, "the challenge just sent is among the shares (%s)" % shares)
+        check(c.eval("return !!document.querySelector('.chart svg path')"), "new players a day are drawn")
         shot(c, "final-counts")
 
 def every_count():
@@ -1958,8 +1966,8 @@ def round9():
         c.eval("document.querySelector('[data-act=close]') && document.querySelector('[data-act=close]').click(); return 1"); time.sleep(0.3)
         check(shown() == [True, True], "the big score and the address show")
         check(text_of(c, ".ru-filmscore b") == "0" and text_of(c, ".ru-filmurl") == "127.0.0.1:%d" % GAME, "the score, and the address people type (%s)" % text_of(c, ".ru-filmurl"))
-        names_ = c.eval("return ['https://triviw.vercel.app/go', 'https://triviw.vercel.app/', 'https://example.org/play/index.html'].map(Triviw.siteName)")
-        check(names_ == ["triviw.vercel.app", "triviw.vercel.app", "example.org/play"], "the live site's address shows without /go (%s)" % names_)
+        names_ = c.eval("return ['https://playskala.vercel.app/go', 'https://playskala.vercel.app/', 'https://example.org/play/index.html'].map(Triviw.siteName)")
+        check(names_ == ["playskala.vercel.app", "playskala.vercel.app", "example.org/play"], "the live site's address shows without /go (%s)" % names_)
         big = c.eval("return parseFloat(getComputedStyle(document.querySelector('.ru-filmscore b')).fontSize)")
         check(big >= 64, "the score is big enough to read in a video (%spx)" % big)
         shot(c, "r9-film")
@@ -1994,11 +2002,11 @@ def round9():
         c.eval("document.querySelector('[data-act=settings]').click(); return 1"); wait_state(c, "settings")
         c.eval("const a = document.querySelector('[data-act=about]'); if (a) a.click(); return 1"); time.sleep(0.3)
         check("Friends you've played with can see if you played today's puzzle" in text_of(c, ".ru-about"), "About says friends can see if you played today")
-    # The counts page shows the new numbers.
+    # The analytics dashboard shows the new numbers.
     with Chrome(1280, 900) as c:
-        c.goto(BASE + "counts.html#key=" + COUNTS_KEY, settle=1.5)
+        c.goto(BASE + "analytics.html#key=" + COUNTS_KEY, settle=1.5)
         page = text_of(c)
-        check(all(w in page for w in ("New players", "Visits a share brought", "Categories, games finished", "A new player's first game")), "the counts page shows new players, what shares brought, and each category")
+        check(all(w in page for w in ("New players", "What spreads best", "Categories: games finished", "A new player's first game")), "the analytics dashboard shows new players, what shares brought, and each category")
         shot(c, "r9-counts")
 
 def round10():

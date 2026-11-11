@@ -136,7 +136,7 @@ script and one stylesheet** that mount into any element.
 | Server | `supabase/migrations/*.sql` | the database: every table closed (row-level security, no policies); only functions the game may call, each checking what it's given. |
 | Stand-in | `tools/dev-cloud/` | the same calls over the Mac's Postgres, standard library only: play and test everything before Supabase exists. |
 | Build | `scripts/build.mjs` | joins the scripts, bundles every deck into one file, refuses a file that is suspiciously large or a stylesheet whose braces don't balance; stamps each file's address with its content, writes `sw.js` (the offline copy) from `src/sw.js`, and puts only what players get into `site/`, which is what goes online, so the scripts, tests and notes stay private. |
-| Offline | `src/sw.js`, `manifest.webmanifest`, `icons/` | the service worker, the install manifest and the app icons (`scripts/make-icons.py`). |
+| Offline | `src/sw.js`, `manifest.webmanifest`, `icons/` | the service worker, the install manifest and the app icons (`tools/make-assets.py`). |
 | Decks | `decks/*.json` | one category per file, listed in `decks/index.json`. |
 
 A deck: `{ id, name, group, property, top, bottom, format, cards: [{ id, label,

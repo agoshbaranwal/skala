@@ -1,4 +1,4 @@
-/* Triviw — the streak fire, drawn flat on an ordinary canvas.
+/* Skala — the streak fire, drawn flat on an ordinary canvas.
  *
  * His brief, 9-10 Nov 2026: a fire owned by a wizard, heavy, deep colours, a bold outline, no face, very active, with the
  * character Flubber had ("no face but a lot of activity and character to it"). Then, on the first go at that: "the outline
@@ -31,7 +31,7 @@
 (function (root) {
   "use strict";
   const T = root.Triviw;
-  if (!T) throw new Error("Triviw: load ui.js before flame.js");
+  if (!T) throw new Error("Skala: load ui.js before flame.js");
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => a + (b - a) * t;

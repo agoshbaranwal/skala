@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://triviw.vercel.app/sitemap.xml
+Sitemap: https://playskala.vercel.app/sitemap.xml

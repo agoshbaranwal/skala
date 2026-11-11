@@ -19,7 +19,7 @@
 (function (root) {
   "use strict";
   const E = root.RankUpEngine;
-  if (!E) throw new Error("Triviw: load engine.js before ui.js");
+  if (!E) throw new Error("Skala: load engine.js before ui.js");
   const art = root.TriviwArt.art;
   const I = root.TriviwI18n, tx = I.t, tn = I.tn, tnw = I.tnw, rich = I.rich;
 
@@ -139,7 +139,7 @@
   /* The mark (his pick, 11 Nov 2026, with the name Skala): three tiles stacked in order, each wider than the one above,
    * the widest yellow. [x, y, width, height, radius, ink] on a 96 square with corners of 22: "tp" takes the world's
    * colour (white on violet where the square is violet), "st" is always yellow. The icons, the loading screen and the
-   * share pictures draw the same numbers (scripts/make-icons.py, index.html). */
+   * share pictures draw the same numbers (tools/make-assets.py, index.html). */
   const MARK = [[30, 16, 36, 17, 7, "tp"], [22, 39, 52, 17, 7, "tp"], [14, 62, 68, 17, 7, "st"]];
   function bars() {
     return s.apply(null, ["svg", { class: "ru-logo", viewBox: "0 0 96 96", "aria-hidden": "true" }, s("rect", { class: "bg", width: 96, height: 96, rx: 22 })]
@@ -238,6 +238,9 @@
     this.o = Object.assign({ title: "Skala", storage: "rankup", daily: true, dailyLength: 8, epoch: "2026-11-01", theme: "light", install: false, reportEmail: "" }, opts || {});
     this.st = store(this.o.storage);
     if (this.moveIn) this.moveIn(); // progress carried over from the old address, before anything reads it
+    // The old address, once the new one is known: straight to the new one with this device's progress (more.js, moveOut).
+    // The page's own loading mark stays on screen meanwhile.
+    if (this.moveOut && this.moveOut()) return;
     brand.name = this.o.title;
     brand.site = () => (this.siteName ? this.siteName() : location.host);
     vibrateOn = this.st.get("vibrate", true) !== false;
@@ -337,7 +340,7 @@
             const i = next++, d = list[i];
             if (d.cards) { got[i] = d; continue; }
             try { got[i] = await get(new URL(d.file, base)); }
-            catch (err) { console.warn("Triviw: couldn't load " + d.file, err); }
+            catch (err) { console.warn("Skala: couldn't load " + d.file, err); }
           }
         };
         await Promise.all([worker(), worker(), worker(), worker()]);
@@ -345,13 +348,11 @@
       }
       this.decks = (decks || []).filter((d) => {
         const p = E.checkDeck(d);
-        if (p.length) console.warn("Triviw: skipping deck " + (d && d.id) + ": " + p.join("; "));
+        if (p.length) console.warn("Skala: skipping deck " + (d && d.id) + ": " + p.join("; "));
         return !p.length;
       });
       if (!this.decks.length) throw new Error("no playable decks");
       I.applyDecks(this.decks);
-      // The old address, once the new one is known: it hands over (more.js, moveOut) before anything else shows.
-      if (this.moveOut && this.moveOut(() => this.begin())) return;
       this.begin();
     } catch (err) {
       console.error("Skala:", err);
@@ -1076,7 +1077,7 @@
         row("rules", tx("How to play"), null, () => this.showHints(true)),
         row("about", tx("About and sources"), tx("Where the numbers come from"), () => this.about()),
         this.o.reportEmail ? row("feedback", tx("Send feedback"), null, () => this.sendFeedback()) : null,
-        h("a", { class: "ru-row", href: (this.o.home || "https://triviw.vercel.app/") + "privacy.html", target: "_blank", rel: "noopener", "data-act": "privacy" }, h("span", { class: "tx" }, h("b", { text: tx("Privacy policy") })), icon(PATH.next, 18, "currentColor", 2.4))),
+        h("a", { class: "ru-row", href: (this.o.home || root.SKALA_HOME || "https://playskala.vercel.app/").replace(/\/?$/, "/") + "privacy.html", target: "_blank", rel: "noopener", "data-act": "privacy" }, h("span", { class: "tx" }, h("b", { text: tx("Privacy policy") })), icon(PATH.next, 18, "currentColor", 2.4))),
       this.accountRows ? this.accountRows(from) : null,
       label(tx("Your progress")),
       h("div", { class: "ru-card ru-rows" },
@@ -1139,12 +1140,12 @@
     close = this.overlay(panel, settle, false);
   };
   // A short line at the bottom of the screen that goes by itself.
-  App.prototype.toast = function (text) {
+  App.prototype.toast = function (text, ms) {
     const old = this.el.querySelector(".ru-toast"); if (old) old.remove();
-    const t = h("div", { class: "ru-toast", role: "status", text: text });
+    const t = h("div", { class: "ru-toast", role: "status", text: text }), stay = ms || 3200;
     this.el.append(t);
-    setTimeout(() => t.classList.add("out"), 3200);
-    setTimeout(() => t.remove(), 3600);
+    setTimeout(() => t.classList.add("out"), stay);
+    setTimeout(() => t.remove(), stay + 400);
   };
 
   // Settings: downloading the app, first on the page (his note: "Put the option to download in settings").
@@ -2740,7 +2741,7 @@
           const canvas = document.createElement("canvas");
           drawShare(canvas, data);
           const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
-          const file = blob && new File([blob], "triviw.png", { type: "image/png" });
+          const file = blob && new File([blob], "skala.png", { type: "image/png" });
           if (file && navigator.canShare && navigator.canShare({ files: [file] })) files = [file];
         } catch (err) { /* share the words alone */ }
         await navigator.share(files ? { text: text, files: files } : { text: text });
@@ -2971,7 +2972,7 @@
   root.RankUp = root.Triviw = {
     version: VERSION,
     // For src/more.js (the extra ways to play, Friends, saved progress): the app and its helpers.
-    _: { refill: refill, WAYS: WAYS, wayName: wayName, tx: tx, tn: tn, tnw: tnw, rich: rich, sayLines: sayLines, rangeOf: rangeOf, segment: segment, setting: setting, SAY: SAY, App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars,
+    _: { refill: refill, WAYS: WAYS, wayName: wayName, tx: tx, tn: tn, tnw: tnw, rich: rich, sayLines: sayLines, rangeOf: rangeOf, segment: segment, setting: setting, SAY: SAY, App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars, drawMark: drawMark,
       PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars, endArt: endArt, MEDALS: MEDALS, hoursLeftFn: hoursLeft, win: win },
     fitText: fitText,
     fitName: fitName,

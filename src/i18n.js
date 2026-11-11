@@ -1,4 +1,4 @@
-/* Triviw — languages (his note, 9 Nov 2026). English lives in the code, as the text itself; every other language is a
+/* Skala — languages (his note, 9 Nov 2026). English lives in the code, as the text itself; every other language is a
  * file, dist/lang/<code>.json, fetched once when that language is the player's. The game opens in the phone's language
  * when there's a file for it, else in English; a choice made in the game wins after that.
  *
@@ -109,7 +109,7 @@
           I.lang = code;
           I.rules = new Intl.PluralRules(code);
           if (root.RankUpEngine) root.RankUpEngine.setLocale(I.format);
-        } catch (e) { console.warn("Triviw: this language didn't load, using English", e); I.data = null; I.lang = "en"; }
+        } catch (e) { console.warn("Skala: this language didn't load, using English", e); I.data = null; I.lang = "en"; }
       }
       if (root.document) {
         document.documentElement.lang = I.lang === "zh" ? "zh-Hans" : I.lang === "pt" ? "pt-BR" : I.lang;

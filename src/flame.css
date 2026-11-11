@@ -1,4 +1,4 @@
-/* Triviw — the streak: the jelly fire's frame, and every screen that shows the streak. */
+/* Skala — the streak: the jelly fire's frame, and every screen that shows the streak. */
 .ru-flame { display: inline-block; position: relative; flex: none; line-height: 0; vertical-align: middle; }
 .ru-fire-cv { position: absolute; display: block; pointer-events: none; }
 /* A small fire still breathes. */

@@ -1,4 +1,4 @@
-/* Triviw — the drawings: one bold picture per category and per way to play (his ruling: a category
+/* Skala — the drawings: one bold picture per category and per way to play (his ruling: a category
  * card is a name and one big drawing). Drawn by hand for this game, 64 x 64, in four inks the card
  * sets: m main, d shade, a accent, i ink; with s on the end for a line instead of a fill. */
 (function (root) {

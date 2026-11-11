@@ -1,9 +1,10 @@
 # The live project's settings that live in this repo. `npx supabase config push` applies them.
-project_id = "triviw"
+project_id = "skala"
 
 [auth]
-site_url = "https://triviw.vercel.app"
-additional_redirect_urls = ["https://triviw.vercel.app"]
+site_url = "https://playskala.vercel.app"
+# The old address stays allowed: links sent before the move (11 Nov 2026) still land.
+additional_redirect_urls = ["https://playskala.vercel.app", "https://triviw.vercel.app"]
 
 [functions.remind]
 # The reminder job checks its own secret (REMIND_SECRET), so it doesn't take a sign-in token.

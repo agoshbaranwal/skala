@@ -1,4 +1,4 @@
-/* Triviw's offline copy. scripts/build.mjs makes sw.js from this file, with the
+/* Skala's offline copy. scripts/build.mjs makes sw.js from this file, with the
  * version and the list of files filled in: edit this one, not sw.js.
  *
  * The game's own files always come from the network first, so a new version is

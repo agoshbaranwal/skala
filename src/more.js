@@ -1,4 +1,4 @@
-/* Triviw — the rest of the game (his final decisions, 8 Nov 2026). Load after ui.js.
+/* Skala — the rest of the game (his final decisions, 8 Nov 2026). Load after ui.js.
  *
  *   Three ways to play the one game (the home picks one; a category tap starts it at once):
  *   Classic (in ui.js), Rush: 60 seconds to place as many as you can, a wrong one costs 3
@@ -16,7 +16,7 @@
 (function (root) {
   "use strict";
   const T = root.Triviw, E = root.RankUpEngine;
-  if (!T || !T._) throw new Error("Triviw: load ui.js before more.js");
+  if (!T || !T._) throw new Error("Skala: load ui.js before more.js");
   const { App, h, icon, plural, label, pageHead, PATH, LEVEL_NAMES, LEVEL_TEXT, buzz, tx, tnw, rich, refill } = T._;
   const I = root.TriviwI18n;
 
@@ -108,11 +108,12 @@
   // Classic's game header: Exit, the name and level, and what's counting on the right.
   /* His pick A, 10 Nov 2026: Higher made easy to film. A clean upright screen: the score big at the top, the two cards,
    * the web address at the bottom, the buttons faint. Turned on and off in Higher's settings. */
-  // The address people type to find the game, as it reads on a screen: "triviw.vercel.app" (or the new name, once moved).
-  // No https://, and no /go (the live site's shared links pass through it).
+  // The address people type to find the game, as it reads on a screen: "playskala.vercel.app" (Skala's own address since
+  // 11 Nov 2026). No https://, and no /go (the live site's shared links pass through it).
+  const SITE = "https://playskala.vercel.app/";
   const siteName = (link) => {
-    try { const u = new URL(link || "https://triviw.vercel.app/"); return u.host + u.pathname.replace(/\/(go|index\.html)?$/, ""); }
-    catch (e) { return "triviw.vercel.app"; }
+    try { const u = new URL(link || root.SKALA_HOME || SITE); return u.host + u.pathname.replace(/\/(go|index\.html)?$/, ""); }
+    catch (e) { return new URL(SITE).host; }
   };
   T.siteName = siteName;
   App.prototype.siteName = function () { return siteName(this.shareLink()); };
@@ -337,38 +338,31 @@
 
   // ---- the move to Skala's own address -------------------------------------------------------
 
-  /* His words, 11 Nov 2026: "triviw.vercel.app must keep working and send people to the new address, with a one-tap move
-   * of their streak and records (progress is saved per address)". Progress lives with an address, so it travels in the
-   * link: the old address packs it after a # (never sent to any server), the new one unpacks it and tidies the address.
-   * A device with nothing to carry goes straight there, its link intact. Off until the build knows the new address
-   * (SKALA_HOME, written into config.js); the old addresses are in MOVE_FROM. */
+  /* His words, 11 Nov 2026: "triviw.vercel.app must keep working and send people to the new address ... (progress is saved
+   * per address)". And later the same day: no one cares about the streak line yet; show "Triviw is now Skala" only to
+   * people who played before, else nothing. So the old address asks nothing: it packs what this device saved after a #
+   * (never sent to any server) and goes straight to the same link on the new address, which unpacks it, tidies the
+   * address, and tells only someone who had played that the game has a new name. Off until the build knows the new
+   * address (SKALA_HOME, written into config.js); the old addresses are in MOVE_FROM. */
   const MOVE_FROM = ["triviw.vercel.app"];
   const b64 = (s) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   const unb64 = (s) => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
-  // What a person would miss: streak, records, medals, notebook, settings. Not the long lists of tiles already seen.
+  // What a person would miss: streak, records, medals, notebook, settings, and the device's own random code (so the counts
+  // see one device, not a new player). Not the long lists of tiles already seen.
   const carried = (k) => !/^(seen:|dailyMoves:|recent$)/.test(k);
   const played = (st) => { const s = st.get("stats", {}), k = st.get("streak", null); return (s.games || 0) > 0 || !!(k && (k.n || k.best)); };
-  App.prototype.moveOut = function (stay) {
+  T.moveTarget = function () {
     const home = root.SKALA_HOME, from = root.SKALA_MOVE_FROM || MOVE_FROM;
-    if (!home || from.indexOf(location.hostname) < 0) return false;
-    let to;
-    try { to = new URL(home); } catch (e) { return false; }
-    if (to.host === location.host) return false;
-    const go = (data) => location.replace(to.origin + "/" + location.search + (data ? "#move=" + data : ""));
-    if (!played(this.st)) { go(""); return true; }
-    try { if (sessionStorage.getItem("skala:stay")) return false; } catch (e) { /* no session storage: ask */ }
+    if (!home || !root.location || from.indexOf(location.hostname) < 0) return null;
+    try { const to = new URL(home); return to.host === location.host ? null : to; } catch (e) { return null; }
+  };
+  App.prototype.moveOut = function () {
+    const to = T.moveTarget();
+    if (!to) return false;
     const data = {};
     this.st.keys("").forEach((k) => { if (carried(k)) data[k] = this.st.get(k, null); });
-    const packed = b64(JSON.stringify({ v: 1, d: data }));
-    const s = this.st.get("streak", {}) || {};
-    this.page("move", null, [
-      h("div", { class: "ru-move" },
-        h("span", { class: "ru-brand-mark big" }, T._.bars()),
-        h("h1", { text: tx("Triviw is now Skala") }),
-        h("p", { text: s.n ? tx("Same game, new name: your {n}-day streak and your records come with you", { n: s.n }) : tx("Same game, new name: your records come with you") }),
-        h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "move", text: tx("Go to {site}", { site: to.host }), onclick: () => { this.note("move", null, null); go(packed); } }),
-        h("button", { class: "ru-link", type: "button", "data-act": "move-later", text: tx("Not now"), onclick: () => { try { sessionStorage.setItem("skala:stay", "1"); } catch (e) { /* nothing to remember it in */ } stay(); } }))
-    ]);
+    const packed = Object.keys(data).length ? b64(JSON.stringify({ v: 1, d: data })) : "";
+    location.replace(to.origin + "/" + location.search + (packed ? "#move=" + packed : ""));
     return true;
   };
   App.prototype.moveIn = function () {
@@ -387,7 +381,9 @@
       if (/(^|:)best(:|$)|^best/.test(k) && typeof v === "number") this.st.set(k, Math.max(num(mine), v));
       else if (k === "streak" && v && (v.n || 0) > (mine.n || 0)) this.st.set(k, Object.assign({}, v, { best: Math.max(v.best || 0, mine.best || 0) }));
     });
-    this.moved = true;
+    // Only someone who had played hears about the new name; a visitor who never played just carries on.
+    const had = { get: (k, d) => (p.d[k] === undefined || p.d[k] === null ? d : p.d[k]) };
+    this.moved = played(had) ? "played" : "visited";
   };
 
   // ---- the streak: days you played (his picks, 8 Nov 2026; finished 9 Nov) --------------------
@@ -603,13 +599,13 @@
         x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
         const box = (l, t, w, hh, r, fill) => { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + hh, r); x.arcTo(l + w, t + hh, l, t + hh, r); x.arcTo(l, t + hh, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); x.fillStyle = fill; x.fill(); };
         const u = 112 / 96, mx = 330, my = 150;
-        box(mx, my, 96 * u, 96 * u, 22 * u, "#4B2FD0"); box(mx + 16 * u, my + 18 * u, 64 * u, 22 * u, 8 * u, "#FFFFFF"); box(mx + 37 * u, my + 45 * u, 22 * u, 34 * u, 8 * u, "#FFD23F");
+        T._.drawMark(box, mx, my, u, "#4B2FD0", "#FFFFFF"); // the Ordo mark, as everywhere
         x.fillStyle = "#FFFFFF"; x.textAlign = "left"; x.font = "800 96px Rubik, system-ui, sans-serif"; x.fillText(this.o.title, mx + 136, my + 92);
         await T.Flame.paint(x, 540, 1130, 760, "lit", T.Flame.tierOf(n));
         x.fillStyle = "#FFFFFF"; x.textAlign = "center";
         x.font = "800 260px Rubik, system-ui, sans-serif"; x.fillText(String(n), 540, 1420);
         x.font = "800 88px Rubik, system-ui, sans-serif"; x.fillText(tnw(n, "day streak", "day streak"), 540, 1540);
-        x.fillStyle = "#FFD23F"; x.font = "800 60px Rubik, system-ui, sans-serif"; x.fillText("triviw.vercel.app", 540, 1740);
+        x.fillStyle = "#FFD23F"; x.font = "800 60px Rubik, system-ui, sans-serif"; x.fillText(this.siteName(), 540, 1740);
         if (inApp) { await root.TriviwNative.share(text, link, c.toDataURL("image/png"), "streak.png"); return; }
         const blob = await new Promise((res) => c.toBlob(res, "image/png"));
         const file = blob && new File([blob], "streak.png", { type: "image/png" });
@@ -1644,6 +1640,8 @@
     root.addEventListener("focus", turnover);
     setInterval(turnover, 30000);
     if (root.TriviwNative && root.TriviwNative.on) { root.TriviwNative.ready(); root.TriviwNative.bar(true); this.nativeRemind(); }
+    // Arrived from the old address (moveIn): counted, and someone who had played there is told the new name, once.
+    if (this.moved) { this.note("move", null, this.moved); if (this.moved === "played") setTimeout(() => this.toast(tx("Triviw is now Skala"), 5000), 700); this.moved = null; }
     if (!this.cloud) return;
     const came = this.cloud.takeTokens();
     if (came === "in") { this.note("signin"); this.after = () => { this.you(); this.say(tx("Signed in, your progress is saved")); }; }

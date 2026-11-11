@@ -15,7 +15,7 @@ Deno.serve(async (req: Request) => {
   let sent = 0, gone = 0;
   for (const d of Array.isArray(due) ? due : []) {
     try {
-      const r = await sendEmpty(d.endpoint, await vapidAuth(d.endpoint, "https://triviw.vercel.app", pub, priv));
+      const r = await sendEmpty(d.endpoint, await vapidAuth(d.endpoint, "https://playskala.vercel.app", pub, priv));
       if (r.status === 404 || r.status === 410) { await rpc("gone_reminder", { secret, dev: d.dev }); gone++; }
       else if (r.ok) sent++;
     } catch (_) { /* one bad address doesn't stop the rest */ }

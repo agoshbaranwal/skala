@@ -1,5 +1,12 @@
 # Going online
 
+**Since 11 Nov 2026 (Round 13): the game is Skala at https://playskala.vercel.app.** The Vercel project is `skala`, the
+GitHub repo `agoshbaranwal/skala` (old links to agoshbaranwal/triviw redirect), Supabase's Auth site address
+playskala.vercel.app (triviw.vercel.app still allowed). triviw.vercel.app stays on the project and moves people over
+with their progress. The analytics dashboard: `https://playskala.vercel.app/analytics.html#key=<the analytics key>`
+(the key is `TRIVIW_COUNTS_KEY` in `.env.local`). The Supabase project itself is still named `triviw` on its dashboard:
+its command-line tool can't rename it. Everything below is the history, with the old names.
+
 Triviw goes online only on his word (his rule, 8 Nov 2026). **His word came on 9 Nov 2026:** "Don't stop
 until each and everything above is done, tested, pushed and made live." Everything is on free plans.
 

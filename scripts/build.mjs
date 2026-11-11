@@ -119,7 +119,7 @@ const extra = ["robots.txt", "sitemap.xml", "privacy.html", "fire.html", "reset.
   .concat(fs.existsSync("og") ? fs.readdirSync("og").filter((f) => f.endsWith(".jpg")).map((f) => "og/" + f) : [])
   .concat(fs.existsSync("shots") ? fs.readdirSync("shots").filter((f) => f.endsWith(".png")).map((f) => "shots/" + f) : [])
   .concat(fs.existsSync(".well-known") ? fs.readdirSync(".well-known").map((f) => ".well-known/" + f) : []);
-for (const f of new Set(["index.html", "config.js", "counts.html", "sw.js", "manifest.webmanifest", "og.png", "dist/rankup.js", "dist/rankup.css", "dist/decks.json"].concat(Object.keys(langFiles).map((c) => "dist/lang/" + c + ".json"), icons, extra))) {
+for (const f of new Set(["index.html", "config.js", "analytics.html", "counts.html", "sw.js", "manifest.webmanifest", "og.png", "dist/rankup.js", "dist/rankup.css", "dist/decks.json"].concat(Object.keys(langFiles).map((c) => "dist/lang/" + c + ".json"), icons, extra))) {
   fs.mkdirSync("site/" + f.split("/").slice(0, -1).join("/"), { recursive: true });
   fs.copyFileSync(f, "site/" + f);
 }
