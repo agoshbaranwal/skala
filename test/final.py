@@ -471,9 +471,9 @@ def rush_run():
         check(c.eval(dots) == 1, "the next right one starts the dots again")
         pick(False); time.sleep(0.6)
         check(c.eval(dots) == 0, "a wrong one empties them")
-        c.eval("document.querySelector('.ru-help:not(.ru-gear)').click(); return 1"); time.sleep(0.2)
+        c.eval("document.querySelector('[data-act=gear]').click(); document.querySelector('.ru-sheet [data-act=rules]').click(); return 1"); time.sleep(0.3)
         h = text_of(c, ".ru-hints-card")
-        check("costs 5 seconds" in h and "adds 2 seconds" in h, "How to play says what a wrong pick costs and what a run earns")
+        check("costs 5 seconds" in h and "adds 2 seconds" in h, "How to play (in the gear) says what a wrong pick costs and what a run earns")
 
 def rank_by_taps(c, order, auto_last=True):
     """Taps items in this order (item numbers); the last one fills itself in where it does."""
@@ -834,6 +834,75 @@ def counts():
         check(c.eval("return !!document.querySelector('.chart svg path')"), "new players a day are drawn")
         shot(c, "final-counts")
 
+def coach():
+    """His note, 11 Nov 2026: "instead of question mark in game, make it a short and easy to follow tutorial that does not
+    hinder the gameplay experience and does not make the user lose focus or run away"; the medals section short; no World
+    Tour score, as there are only Classic and Rush."""
+    say = "const s = document.querySelector('.ru-coach .say'); return s && !s.closest('.ru-coach').classList.contains('out') ? s.textContent : ''"
+    clock = lambda c: c.eval("return document.querySelector('.ru-rushbar .t').textContent")
+    with phone() as c:
+        fresh(c)
+        play_way(c, "classic", "height"); wait_state(c, "ready"); time.sleep(1.2)
+        check(c.eval(say).startswith("Pull the tile up"), "a first Classic game shows how in one line above the tile (%r)" % c.eval(say))
+        check(not c.eval("return !!document.querySelector('.ru-overlay, .ru-hints-card, .ru-help:not(.ru-gear)')"), "  with no box to close and no question mark")
+        check(c.eval("return !!document.querySelector('.ru-coach .finger')"), "  and a finger that pulls the tile up")
+        check(c.eval("return getComputedStyle(document.querySelector('.ru-coach')).pointerEvents") == "none", "  it never takes a touch from the game")
+        y = c.eval("const s = document.querySelector('.ru-coach .say').getBoundingClientRect(), g = document.querySelector('.ru-sign.down').getBoundingClientRect(), gaps = [...document.querySelectorAll('.ru-gap')].map(x => x.getBoundingClientRect()); return [s.bottom <= g.top + 1, gaps.every(r => r.bottom < s.top || r.top > s.bottom)]")
+        check(y == [True, True], "  it covers neither the end's name nor a + (%s)" % y)
+        place(c, False, 1.4)
+        check(store(c, "coach:classic") is True, "the first move marks it learned")
+        check(c.eval(say) == "A wrong tile costs a heart", "a first wrong tile says what it cost (%r)" % c.eval(say))
+        time.sleep(3)
+        check(c.eval(say) == "", "  and goes by itself")
+        place(c, False, 1.4)
+        check(c.eval(say) == "", "a second wrong tile says nothing")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
+        play_way(c, "classic", "price"); wait_state(c, "ready"); time.sleep(1.2)
+        check(c.eval(say) == "", "the next game teaches nothing: once is enough")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
+        # A touch anywhere takes the line away even before a move.
+        fresh(c); play_way(c, "classic", "height"); wait_state(c, "ready"); time.sleep(1.2)
+        tap(c, ".ru-board", what="the path"); time.sleep(0.5)
+        check(c.eval(say) == "" and store(c, "coach:classic") is None, "a touch on the game takes the line away; it comes back next game until a move is made")
+        # Rush.
+        fresh(c); play_way(c, "rush", "speed"); wait_state(c, "tot"); time.sleep(0.4)
+        rules = text_of(c, ".ru-x-rules")
+        check("costs 5 seconds" in rules and "adds 2 seconds" in rules, "a first Rush says its rules under the question (%r)" % rules)
+        y = c.eval("return [document.querySelector('.ru-x-rules').getBoundingClientRect().bottom, document.querySelector('.ru-x-pick').getBoundingClientRect().top]")
+        check(y[0] <= y[1], "  above the cards, not on them %s" % y)
+        check(clock(c) == "60.0", "  while the clock waits")
+        c.eval("document.querySelector('.ru-x-pick').click(); return 1"); time.sleep(0.3)
+        check(store(c, "coach:rush") is True and c.eval("const r = document.querySelector('.ru-x-rules'); return !r || r.classList.contains('out')"), "the first tap takes them away")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
+        play_way(c, "rush", "speed"); wait_state(c, "tot"); time.sleep(0.4)
+        check(not c.eval("return !!document.querySelector('.ru-x-rules')"), "the next Rush starts straight away")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
+        # Someone who played before this arrived already knows Classic; Rush is new to them.
+        fresh(c, extra={"stats": {"games": 12, "tiles": 90, "right": 60}})
+        play_way(c, "classic", "height"); wait_state(c, "ready"); time.sleep(1.2)
+        check(c.eval(say) == "", "a player from before knows Classic: no line")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
+        play_way(c, "rush", "speed"); wait_state(c, "tot"); time.sleep(0.4)
+        check(c.eval("return !!document.querySelector('.ru-x-rules')"), "  but Rush is new to them, so its rules show")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
+        # You: Classic and Rush, a short medal case, every medal one tap away.
+        fresh(c, extra={"stats": {"games": 80, "tiles": 900, "right": 700}, "best:normal:height": 16, "best:normal:speed": 11, "best:normal:films": 6, "best:normal:price": 9,
+                        "best:normal:boxoffice": 3, "best:normal:calories": 12, "best:normal:caffeine": 7, "best:normal": 16, "rush2:best:normal:height": 19, "tour:best:normal": 22})
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
+        rows = c.eval("return [...document.querySelectorAll('.ru-bests .row')].map(r => r.querySelector('.nm b').textContent + ' ' + r.querySelector('.v').textContent)")
+        check(rows == ["Classic 16", "Rush 19"], "You's bests are Classic and Rush, no World Tour %s" % rows)
+        items = c.eval("return [...document.querySelectorAll('.ru-medalcase .ru-case-item')].map(b => b.dataset.deck + ':' + b.dataset.m)")
+        check(items == ["height:gold", "calories:silver", "speed:silver", "price:bronze", "caffeine:bronze", "films:bronze"], "the medal case is six at most, the best first %s" % items)
+        check(text_of(c, "[data-act=medals]") == "See all %d" % len(DECKS), "  and See all %d opens the rest" % len(DECKS))
+        h = c.eval("return document.documentElement.scrollHeight")
+        check(h < 1600, "You is short now (%spx tall on a phone; it was 3,638)" % h)
+        tap(c, "[data-act=medals]", what="See all"); wait_state(c, "medals")
+        check(c.eval("return document.querySelectorAll('.ru-case-item').length") == len(DECKS) and text_of(c, ".ru-page-title") == "Medals at Medium", "every category, with its medal, on a page of its own")
+        tap(c, ".ru-minilevels [data-level=easy]", what="Easy"); time.sleep(0.2)
+        check(ru_state(c) == "medals" and text_of(c, ".ru-page-title") == "Medals at Easy", "  at any difficulty")
+        c.eval("history.back(); return 1"); time.sleep(0.4)
+        check(ru_state(c) == "you", "Back returns to You")
+
 def every_count():
     """After every part has run: every kind of play, share and visit from a link was counted."""
     got = counted()
@@ -1183,7 +1252,7 @@ def gone():
         c.goto(BASE + "config.js", settle=0.05); c.eval("localStorage.clear(); return 1"); c.goto(BASE, settle=1.2)
         check(not c.eval("return !!document.querySelector('.ru-overlay')"), "a brand-new player is asked nothing first (11 Nov 2026)")
         play_way(c, "classic", "price"); wait_state(c, "ready"); time.sleep(0.6)
-        check(not c.eval("return !!document.querySelector('.ru-hints, .ru-hint, .ru-tool, .ru-stars')"), "the first game has no tutorial, and no star buttons")
+        check(not c.eval("return !!document.querySelector('.ru-hints, .ru-hint, .ru-tool, .ru-stars, .ru-overlay')"), "the first game has no box to read or close, and no star buttons")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.3)
         c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); time.sleep(0.3)
         c.eval("document.querySelector('[data-act=settings]').click(); return 1"); time.sleep(0.3)
@@ -1413,7 +1482,7 @@ def gear():
     with phone() as c:
         fresh(c)
         play_way(c, "classic", "height"); wait_state(c, "ready")
-        check(c.eval("const g = document.querySelector('.ru-gear'), q = document.querySelector('.ru-help:not(.ru-gear)'); return !!g && q.nextElementSibling === g"), "the gear sits right after the question mark")
+        check(c.eval("return !!document.querySelector('.ru-gear') && !document.querySelector('.ru-help:not(.ru-gear)')"), "the game's header has the gear and no question mark (11 Nov 2026: the first game teaches itself)")
         tap(c, "[data-act=gear]", what="the gear"); time.sleep(0.3)
         check(c.eval("return !!document.querySelector('.ru-sheet')"), "the gear opens the settings over the game")
         seg = c.eval("return [...document.querySelectorAll('.ru-sheet .ru-seg')].map(s => [...s.children].map(b => b.textContent.trim() + (b.getAttribute('aria-checked') === 'true' ? '*' : '')))")
@@ -1466,8 +1535,8 @@ def gear():
         # Rush: the same two buttons, its own rules.
         fresh(c); play_way(c, "rush", "price"); wait_state(c, "tot")
         check(c.eval("return !!document.querySelector('.ru-xinfo .ru-gear')"), "Rush has the gear too")
-        tap(c, ".ru-xinfo .ru-help:not(.ru-gear)", what="Rush's question mark"); time.sleep(0.2)
-        check("higher one" in text_of(c, ".ru-hints-card") and "5 seconds" in text_of(c, ".ru-hints-card"), "and its own rules")
+        tap(c, "[data-act=gear]", what="Rush's gear"); time.sleep(0.25); tap(c, ".ru-sheet [data-act=rules]", what="How to play"); time.sleep(0.25)
+        check("higher one" in text_of(c, ".ru-hints-card") and "5 seconds" in text_of(c, ".ru-hints-card"), "and its own rules, from How to play in the gear")
         c.eval("document.querySelector('.ru-hints-card button').click(); return 1"); time.sleep(0.15)
         tap(c, "[data-act=gear]"); time.sleep(0.25)
         check(c.eval("return document.querySelectorAll('.ru-sheet .ru-seg').length") == 2, "Rush can change difficulty")
@@ -2137,13 +2206,18 @@ def round10():
     got = [x for x in (out or {}).get("bySource", []) if x.get("code") == "launchpost"] if st == 200 else []
     check(got and got[0]["visits"] >= 1 and got[0]["newPlayers"] >= 1, "a post's own link code is counted: visits and new players %s" % got)
 
-PARTS = {"round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "every_count": every_count}
+PARTS = {"round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
 JS = os.path.join(REPO, "dist", "rankup.js")
 CSS = os.path.join(REPO, "dist", "rankup.css")
 FAULTS = [
+    ("the medal case lists every category again", JS, "const items = played.slice(0, CASE_SHORT)", "const items = played.slice(0, 999)", "coach"),
+    ("World Tour's score is back on You", JS, 'best(tx("Classic"), this.bestFor(lv), tx("in a row")), best(tx("Rush")', 'best(tx("Classic"), this.bestFor(lv), tx("in a row")), best(tx("World Tour"), this.tourBest(lv), tx("tiles right")), best(tx("Rush")', "coach"),
+    ("the first game teaches nothing", JS, "if (!this.moves.length) this.coachClassic();", "", "coach"),
+    ("the line takes touches from the game", CSS, ".ru-coach { position: absolute; inset: 0; pointer-events: none;", ".ru-coach { position: absolute; inset: 0; pointer-events: auto;", "coach"),
+    ("Rush's rules stay after the first tap", JS, 'if (r) r.classList.add("out");', "", "coach"),
     ("orders shown before ranking", "sql", "create or replace function private.debate_view_t(p_code text, p_dev text) returns jsonb language sql as $$ select 1::text::jsonb $$;",
      None, "settle"),
     ("Rush costs no time for a wrong tile", JS, "left -= RUSH_PENALTY * 1000;", "left -= 0;", "rush"),

@@ -24,9 +24,8 @@ EVERY DAY
   day or two away, finish 3 games to bring it back.
 
 TWO WAYS TO PLAY
-- Classic: place each tile in the right spot. Three mistakes and you're out.
+- Classic: place each tile in the right spot. Three mistakes and you're out. One category, or all of them in one run.
 - Rush: two at a time, pick the higher one. How many in 60 seconds?
-- World Tour: every category in one Classic run, your hearts carried from stop to stop.
 
 60 CATEGORIES
 Movies, sports, food and music, money, nature and science, history, the world, games and famous people: box office,

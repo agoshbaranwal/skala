@@ -132,7 +132,7 @@ for lang in LANGS:
                 click(c, "[data-play=daily]", .6); gap(c, 1); click(c, "[data-act=exit]", .5)
                 go(c, "height"); scan("game"); gap(c, 2); scan("game-bubble")
                 click(c, "[data-act=gear]", .35); scan("gear"); click(c, ".ru-sheet .ru-seg [data-v=hard]", .15); scan("gear-warn"); click(c, "[data-act=close]", .25)
-                click(c, ".ru-help:not(.ru-gear)", .3); scan("help"); c.eval("const b=document.querySelector('.ru-hints-card button');if(b)b.click();return 1"); time.sleep(.2)
+                click(c, "[data-act=gear]", .35); click(c, ".ru-sheet [data-act=rules]", .3); scan("help"); c.eval("const b=document.querySelector('.ru-hints-card button');if(b)b.click();return 1"); time.sleep(.2)
                 click(c, "[data-act=exit]", .5); time.sleep(.2); scan("home-continue")
                 boot(c, lang); go(c, "price", "rush", .6); gap(c, 2); scan("rush-game")
                 boot(c, lang); go(c, "calories", "rush", .6); scan("higher-game")

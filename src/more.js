@@ -190,6 +190,7 @@
    * category and get closer as the run grows; a miss starts them far apart again. How far apart is counted in places,
    * not by how big the numbers are, so years and temperatures work too. A seed gives a friend the same pairs. */
   App.prototype.tot = function (o) {
+    if (this.coachInit) this.coachInit();
     o = o || {};
     const deck0 = o.deck || null, lvl = E.LEVELS[o.level] ? o.level : this.level();
     this.playLvl = lvl; // its screens wear this difficulty's colour
@@ -261,7 +262,9 @@
         h("div", { class: "ru-filmscore", "aria-hidden": "true" }, rich("{n} right", { n: h("b", { text: String(right) }) })),
         o.room && this.roomStrip ? this.roomStrip() : null,
         given !== null && !marks.length ? h("div", { class: "ru-x-banner", text: tx("Your friend got {n}", { n: given }) }) : null,
-        h("div", { class: "ru-x-q" }, h("h1", { text: T._.sayLines(deck.id).q || (deck.top || tx("Higher")) + "?" })),
+        h("div", { class: "ru-x-q" }, h("h1", { text: T._.sayLines(deck.id).q || (deck.top || tx("Higher")) + "?" }),
+          // A first Rush: its rules, under the question, until the first tap (the clock waits for it). Once.
+          !firstDone && this.coachDue("rush") ? h("p", { class: "ru-x-rules", "aria-live": "polite" }, h("span", { text: tx("A wrong one costs 5 seconds") }), h("span", { text: tx("3 right in a row adds 2 seconds") })) : null),
         h("div", { class: "ru-x-pair" }, A, h("span", { class: "ru-x-or", text: tx("or") }), B),
         h("p", { class: "ru-filmurl", "aria-hidden": "true", text: this.siteName() })
       ], drawn);
@@ -276,6 +279,7 @@
       busy = true;
       if (!firstDone) {
         firstDone = true; this.note("play", "rush", scope);
+        if (this.coachDue("rush")) { this.coachSeen("rush"); const r = this.el.querySelector(".ru-x-rules"); if (r) r.classList.add("out"); }
         clearInterval(this.xTimer); this.xTimer = setInterval(() => { if (this.xRun !== token) return; draw(); if (since && timeLeft() <= 0 && !busy) end(); }, 50);
       } else { left -= performance.now() - since; }
       since = 0; // stopped while the answer shows

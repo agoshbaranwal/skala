@@ -305,6 +305,7 @@
       if (this.closeOverlay) { this.closeOverlay(); this.armBack(); return; }
       const st = this.el.dataset.state;
       if (st === "home") return;
+      if (st === "medals") { this.you(); this.armBack(); return; } // every medal: back to You, where it opened
       if (["learned", "notes", "friends", "you"].indexOf(st) < 0 && this.goBack && this.el.dataset.paged === undefined) { this.goBack(); return; }
       this.home();
     });
@@ -978,44 +979,61 @@
   };
 
   // You: what you have done, in numbers. Counting started with this page.
-  /* You (round 3): the streak first; three numbers; your bests at a level; then the medal case,
-   * every category with its medal at that level (a tap plays it in Classic), so what's left to win
-   * is in plain sight; the daily puzzles and the notebook. */
+  /* You (round 3): the streak first; three numbers; your bests at a level; then the medal case, the daily puzzles and
+   * the notebook. His note, 11 Nov 2026: "make sure that the medals section is short" and "There is a 'world tour' score
+   * section. it should be removed as there are only 2 sections - rush and classic". So the bests are Classic and Rush,
+   * and the case shows six categories at most, the best you've done first; See all opens every category on a page of
+   * its own (a tap on one plays it in Classic). */
+  const CASE_SHORT = 6;
+  App.prototype.medalOf = function (lv, id) { const b = this.deckBest(lv, id), m = MEDALS.find(([n]) => b >= n); return { best: b, m: m ? m[1] : null }; };
+  App.prototype.caseItem = function (lv, d) {
+    const x = this.medalOf(lv, d.id);
+    return h("button", { class: "ru-case-item", type: "button", "data-m": x.m || "none", "data-deck": d.id,
+      "aria-label": d.name + ", " + (x.best ? tx("best {n} in a row", { n: x.best }) : tx("not played yet")) + (x.m ? ", " + medalName(x.m) : ""),
+      onclick: () => { this.st.set("way", "classic"); this.playCategory(d); } },
+      win(d.id, 44),
+      h("span", { class: "nm", text: d.name }),
+      x.m ? h("span", { class: "md", "aria-hidden": "true" }, icon(MEDAL_ICON, 15, "currentColor", 2.4), x.best ? h("i", { text: String(x.best) }) : null) : (x.best ? h("span", { class: "md plain", "aria-hidden": "true" }, h("i", { text: String(x.best) })) : null));
+  };
+  App.prototype.levelSwitch = function (lv, redraw) {
+    return h("div", { class: "ru-minilevels", role: "radiogroup", "aria-label": tx("Difficulty for bests and medals") }, Object.keys(E.LEVELS).map((l) => h("button", {
+      type: "button", role: "radio", "aria-checked": String(l === lv), "data-level": l, text: LEVEL_NAMES[l], onclick: () => { this.youLevel = l; redraw(); } })));
+  };
+  // Every category with its medal at a level: what's left to win, in plain sight.
+  App.prototype.medals = function () {
+    const lv = E.LEVELS[this.youLevel] ? this.youLevel : this.level(), items = [];
+    this.groups().forEach((g) => g.decks.forEach((d) => items.push(this.caseItem(lv, d))));
+    this.page("medals", "you", [
+      pageHead(tx("Medals at {level}", { level: LEVEL_NAMES[lv] }), () => this.you()),
+      h("div", { class: "ru-yhead" }, this.levelSwitch(lv, () => this.medals())),
+      h("section", { class: "ru-card ru-medalcase" }, h("div", { class: "ru-case" }, items),
+        h("p", { class: "ru-small", text: tx("Bronze at {a} in a row, silver at {b}, gold at {c}", { a: MEDALS[2][0], b: MEDALS[1][0], c: MEDALS[0][0] }) }))]);
+  };
   App.prototype.you = function () {
     const s = this.statsNow(), lv = E.LEVELS[this.youLevel] ? this.youLevel : this.level();
-    const medalOf = (id) => { const b = this.deckBest(lv, id), m = MEDALS.find(([n]) => b >= n); return { best: b, m: m ? m[1] : null }; };
-    const won = { gold: 0, silver: 0, bronze: 0 };
-    this.decks.forEach((d) => { const m = medalOf(d.id).m; if (m) won[m]++; });
+    const won = { gold: 0, silver: 0, bronze: 0 }, rank = { gold: 3, silver: 2, bronze: 1 };
+    const played = this.decks.map((d) => ({ d: d, x: this.medalOf(lv, d.id) })).filter((o) => o.x.best > 0);
+    played.forEach((o) => { if (o.x.m) won[o.x.m]++; });
+    played.sort((a, b) => (rank[b.x.m] || 0) - (rank[a.x.m] || 0) || b.x.best - a.x.best);
     const bestOf = (prefix) => Math.max(0, ...this.st.keys(prefix + lv + ":").map((k) => +this.st.get(k, 0) || 0));
     const stat = (n, words) => h("div", { class: "ru-ystat" }, h("b", { text: String(n) }), h("span", { text: words }));
-    const levels = h("div", { class: "ru-minilevels", role: "radiogroup", "aria-label": tx("Difficulty for bests and medals") }, Object.keys(E.LEVELS).map((l) => h("button", {
-      type: "button", role: "radio", "aria-checked": String(l === lv), "data-level": l, text: LEVEL_NAMES[l], onclick: () => { this.youLevel = l; this.you(); } })));
     const best = (name, v, sub) => h("div", { class: "row" }, h("span", { class: "nm" }, h("b", { text: name }), sub ? h("small", { text: sub }) : null), h("b", { class: "v", text: v ? String(v) : "–" }));
-    const items = [];
-    this.groups().forEach((g) => g.decks.forEach((d) => {
-      const x = medalOf(d.id);
-      items.push(h("button", { class: "ru-case-item", type: "button", "data-m": x.m || "none", "data-deck": d.id,
-        "aria-label": d.name + ", " + (x.best ? tx("best {n} in a row", { n: x.best }) : tx("not played yet")) + (x.m ? ", " + medalName(x.m) : ""),
-        onclick: () => { this.st.set("way", "classic"); this.playCategory(d); } },
-        win(d.id, 44),
-        h("span", { class: "nm", text: d.name }),
-        x.m ? h("span", { class: "md", "aria-hidden": "true" }, icon(MEDAL_ICON, 15, "currentColor", 2.4), x.best ? h("i", { text: String(x.best) }) : null) : (x.best ? h("span", { class: "md plain", "aria-hidden": "true" }, h("i", { text: String(x.best) })) : null)));
-    }));
+    const items = played.slice(0, CASE_SHORT).map((o) => this.caseItem(lv, o.d));
     const waiting = this.notesWaiting().length, pct = s.tiles ? I.pct(Math.round((100 * s.right) / s.tiles)) : "–";
     this.page("you", "you", [
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: tx("You@@tab") }), roundButton("settings", tx("Settings"), PATH.gear, () => this.settings("you"))),
       this.streakCard ? this.streakCard() : null,
       h("div", { class: "ru-ystats" }, stat(s.games, tnw(s.games, "game played", "games played")), stat(s.tiles, tnw(s.tiles, "tile placed", "tiles placed")), stat(pct, tx("placed right"))),
-      h("div", { class: "ru-yhead" }, h("h2", { text: tx("Bests and medals") }), levels),
+      h("div", { class: "ru-yhead" }, h("h2", { text: tx("Bests and medals") }), this.levelSwitch(lv, () => this.you())),
       h("section", { class: "ru-card ru-bests", "aria-label": tx("Your bests at {level}", { level: LEVEL_NAMES[lv] }) },
-        best(tx("Classic"), this.bestFor(lv), tx("in a row")), best(tx("World Tour"), this.tourBest(lv), tx("tiles right")),
-        best(tx("Rush"), bestOf("rush2:best:"), tx("in 60 seconds"))),
+        best(tx("Classic"), this.bestFor(lv), tx("in a row")), best(tx("Rush"), bestOf("rush2:best:"), tx("in 60 seconds"))),
       h("section", { class: "ru-card ru-medalcase", "aria-label": tx("Medals at {level}", { level: LEVEL_NAMES[lv] }) },
         h("div", { class: "hd" },
           h("p", null, rich("{count} categories with a medal", { count: h("b", { text: tx("{a} of {b}", { a: won.gold + won.silver + won.bronze, b: this.decks.length }) }) })),
           h("div", { class: "keys", "aria-hidden": "true" }, ["gold", "silver", "bronze"].map((k) => h("span", { class: "k", "data-m": k }, h("i"), String(won[k]))))),
-        h("div", { class: "ru-case" }, items),
-        h("p", { class: "ru-small", text: tx("Bronze at {a} in a row, silver at {b}, gold at {c}", { a: MEDALS[2][0], b: MEDALS[1][0], c: MEDALS[0][0] }) })),
+        items.length ? h("div", { class: "ru-case" }, items) : null,
+        h("p", { class: "ru-small", text: tx("Bronze at {a} in a row, silver at {b}, gold at {c}", { a: MEDALS[2][0], b: MEDALS[1][0], c: MEDALS[0][0] }) }),
+        h("button", { class: "ru-btn ru-seeall", type: "button", "data-act": "medals", text: tx("See all {n}", { n: this.decks.length }), onclick: () => this.medals() })),
       h("div", { class: "ru-card ru-rowcard" },
         h("p", null, rich("{a} daily puzzles played, {b} perfect", { a: h("b", { text: String(s.dailies) }), b: h("b", { text: String(s.perfect) }) })),
         h("button", { class: "ru-btn", type: "button", "data-act": "archive", text: tx("Past puzzles"), onclick: () => this.archive("you") })),
@@ -1377,6 +1395,12 @@
       this.misses.push({ card: res.card, deck: this.deck, lower: lower && lower.card, upper: upper && upper.card, places: Math.abs(res.finalIndex - j), low: res.finalIndex > j });
     }
     if (quiet) return res;
+    this.coachOff();
+    if (this.coachDue("classic")) this.coachSeen("classic");
+    if (!res.correct && this.coachDue("heart") && g.lives > 0) {
+      this.coachSeen("heart");
+      setTimeout(() => this.coachLine(tx("{wrong} costs a heart", { wrong: tx("A wrong tile") }), false, 2600), 900);
+    }
     this.noteMove(res);
     this.count(res);
     if (this.mode === "daily") {
@@ -2010,6 +2034,53 @@
     if (this.badge) this.positionBadge();
   };
 
+  // ---- the first game teaches itself ---------------------------------------------
+
+  /* His note, 11 Nov 2026: "instead of question mark in game, make it a short and easy to follow tutorial that does not
+   * hinder the gameplay experience and does not make the user lose focus or run away". So nothing to read first and
+   * nothing to close: on a first Classic game a finger pulls the tile up while one line says how, until the first move;
+   * the first wrong tile says it cost a heart; Rush's rules sit under its question until the first tap (its clock waits
+   * for that tap). Each shows once. Playing is the way out; the rules stay in the gear. */
+  App.prototype.coachDue = function (k) { return this.st.get("coach:" + k, false) !== true; };
+  App.prototype.coachSeen = function (k) { this.st.set("coach:" + k, true); };
+  // Someone who played before this arrived already knows Classic; Rush is new for everyone who hasn't played it.
+  App.prototype.coachInit = function () {
+    if (this.st.get("coach:init", false)) return;
+    if ((this.st.get("stats", {}).games || 0) > 0) { this.coachSeen("classic"); this.coachSeen("heart"); }
+    if (this.st.keys("rush2:best:").length) this.coachSeen("rush");
+    this.st.set("coach:init", true);
+  };
+  App.prototype.coachOff = function () { const c = this.game && this.game.querySelector(".ru-coach"); if (c) { c.classList.add("out"); setTimeout(() => c.remove(), 260); } };
+  // A line where the eyes already are: just above the tile in your hand.
+  App.prototype.coachLine = function (words, finger, ms) {
+    if (!this.game || !this.tray) return null;
+    this.game.querySelectorAll(".ru-coach").forEach((n) => n.remove());
+    const g = this.game.getBoundingClientRect(), t = this.tray.getBoundingClientRect(), hd = this.hand ? this.hand.getBoundingClientRect() : t;
+    // On a phone the tile waits at the bottom: the line sits above it. On a computer it waits at the top, beside the
+    // path: the line goes under it.
+    const below = t.top - g.top < 160;
+    const at = below ? "left:" + Math.round(hd.left - g.left + hd.width / 2) + "px;top:" + Math.round(hd.bottom - g.top + 14) + "px;max-width:" + Math.round(Math.max(220, hd.width)) + "px"
+      : "left:" + Math.round(t.left - g.left + t.width / 2) + "px;top:" + Math.round(t.top - g.top) + "px";
+    const box = h("div", { class: "ru-coach", "aria-hidden": "true" }, h("p", { class: "say" + (below ? " below" : ""), style: at }, words),
+      finger ? h("span", { class: "finger", style: "left:" + Math.round(t.left - g.left + t.width / 2) + "px;top:" + Math.round(t.top - g.top + t.height / 2) + "px" }) : null);
+    this.game.append(box);
+    if (ms) setTimeout(() => { if (box.isConnected) { box.classList.add("out"); setTimeout(() => box.remove(), 260); } }, ms);
+    return box;
+  };
+  App.prototype.coachClassic = function () {
+    this.coachInit();
+    if (!this.coachDue("classic") || !this.g || !this.g.hand) return;
+    const wide = this.el.clientWidth >= 900, strong = (x) => h("b", { text: x });
+    const words = wide ? rich("{drag} to where it belongs, or click a +", { drag: strong(tx("Drag the tile")) }) : rich("{pull} and let go where it belongs, or tap a +", { pull: strong(tx("Pull the tile up")) });
+    // After the board has its size, so the line knows where the tile is.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!this.g || !this.g.hand || this.moves.length || this.el.dataset.state !== "ready") return;
+      const box = this.coachLine(words, !wide && !this.reduce);
+      // A touch anywhere on the game takes it away (the move itself marks it learned).
+      if (box) this.game.addEventListener("pointerdown", () => this.coachOff(), { once: true, capture: true });
+    }));
+  };
+
   // ---- the tile in your hand -----------------------------------------------------
 
   App.prototype.renderHand = function (arrive) {
@@ -2029,6 +2100,7 @@
     if (nm) { fitName(nm, MIN_HAND_PX); if (I.lang !== "en" && nm.getBoundingClientRect().height > parseFloat(getComputedStyle(nm).fontSize) * 1.5) nm.parentElement.dataset.two = ""; }
     hand.addEventListener("keydown", (e) => this.handKeys(e));
     this.updateStatus();
+    if (!this.moves.length) this.coachClassic(); // a first game's first tile: show how (once)
   };
 
 
@@ -2800,10 +2872,11 @@
   // ---- settings inside a game: the gear beside the question mark (his note, 9 Nov 2026) ------------
 
   const SPEAKER_OFF = "M4 9.5v5h3.500L12 19V5L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5";
-  // The question mark and the gear, wherever a game has a header.
+  /* The gear, wherever a game has a header. His note, 11 Nov 2026: "instead of question mark in game, make it a short and
+   * easy to follow tutorial" (coach, below), so the question mark went; this game's rules are a row in the gear. */
   App.prototype.helpButtons = function (help) {
+    this.helpNow = help;
     return [
-      h("button", { class: "ru-plain ru-help", type: "button", "aria-label": tx("How to play"), title: tx("How to play"), text: "?", onclick: help }),
       h("button", { class: "ru-plain ru-help ru-gear", type: "button", "data-act": "gear", "aria-label": tx("Settings"), title: tx("Settings"), onclick: () => this.gameSettings() }, icon(PATH.gear, 19, "currentColor", 2.1))
     ];
   };
@@ -2860,6 +2933,7 @@
         ]) : null,
         this.soundControl(() => draw("sound")),
         h("div", { class: "ru-rows" },
+          this.helpNow ? h("button", { class: "ru-row", type: "button", "data-act": "rules", onclick: () => { close(); this.helpNow(); } }, h("span", { class: "tx" }, h("b", { text: tx("How to play") })), icon(PATH.next, 18, "currentColor", 2.4)) : null,
           canVibrate() ? sw("vibrate", tx("Vibration"), vibrateOn, () => { this.setVibrate(!vibrateOn); draw("vibrate"); }) : null,
           sw("facts", tx("Show the fact after each tile"), facts, () => { this.st.set("facts", !facts); if (facts) this.dismissFact(); draw("facts"); }),
           sw("motion", tx("Less motion"), less, () => { this.setMotion(!less); draw("motion"); }),
