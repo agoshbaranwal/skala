@@ -1,4 +1,6 @@
-# Triviw in the app stores: what is ready, and what only Agosh can do
+# Skala in the app stores: what is ready, and what only Agosh can do
+
+(Renamed from Triviw on 11 Nov 2026, before any store upload: app id `com.agoshbaranwal.skala`, name Skala.)
 
 Researched 9 Nov 2026 against the stores' own pages (requirements below). One code base: the web app, wrapped for
 each store. Everything that can be made without his paid accounts is made and in the repo.
@@ -6,7 +8,7 @@ each store. Everything that can be made without his paid accounts is made and in
 ## Ready now
 | Piece | Where |
 |---|---|
-| The iPhone and iPad app project (Xcode, app id `com.agoshbaranwal.triviw`, icon, launch screen, privacy file, plugins) | `ios/` |
+| The iPhone and iPad app project (Xcode, app id `com.agoshbaranwal.skala`, icon, launch screen, privacy file, plugins) | `ios/` |
 | Things that make it a real app, not a website (Apple's rule 4.2): the game's files inside the app, works with no connection, phone-storage progress, real haptics, the phone's share sheet, an evening reminder set on the phone | `src/native.js`, plugins in `package.json` |
 | The Android app's settings (Trusted Web Activity) | `android/twa-manifest.json` |
 | Store pictures: iPhone 6.9" and 6.3", iPad 13", Android phone, Google Play feature graphic | `store/screens/` |
@@ -51,12 +53,12 @@ in the app (done); privacy file (done); age rating questionnaire; screenshots at
 5. In App Store Connect: listing from `store/LISTING.md`, pictures from `store/screens/iphone-*.jpg` and `ipad-*.jpg`,
    privacy answers ("Data not collected" while there is no database), age rating, then submit. In the notes for the
    reviewer, paste:
-   > Triviw is a trivia game. All game content ships inside the app and it plays with no connection. Native features:
+   > Skala is a puzzle game: put things in order by a number. All game content ships inside the app and it plays with no connection. Native features:
    > progress stored on the device, haptics on every placement, the system share sheet for results with a generated
    > image, and a local evening reminder for the daily streak (Settings > Reminders). No account is needed.
 
 No Mac with Xcode? Codemagic (500 free minutes a month) builds it in the cloud from the repo.
 
 ## Microsoft Store (Windows, free)
-Register at https://storedeveloper.microsoft.com, reserve "Triviw", then https://www.pwabuilder.com > the site address >
+Register at https://storedeveloper.microsoft.com, reserve "Skala", then https://www.pwabuilder.com > the site address >
 Package for stores > Windows, and upload what it makes.

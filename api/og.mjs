@@ -1,5 +1,5 @@
 // The picture on an invite to play together (his pick, 10 Nov 2026: "Tiles climbing"): the category's own
-// drawing and "<category> trivia · <mode>" at the top, then the person who sent it and "You", each with a row
+// drawing and "<category> puzzle · <mode>" at the top, then the person who sent it and "You", each with a row
 // of empty tiles waiting to fill. Drawn per link because it carries a name; everything comes from the link.
 import fs from "node:fs";
 import path from "node:path";
@@ -31,8 +31,9 @@ async function moreFont(code, text, hl) {
   } catch (e) { return []; }
 }
 // The world of each mode: the same colours the whole app wears in it.
-const WORLD = { classic: "#4B2FD0", rush: "#C81E4B", tot: "#0B7A8A" };
-const MODE = { classic: "Trivia", rush: "Rush", tot: "Classic" }; // his names, 10 Nov 2026
+// Since 11 Nov 2026 the colour follows the difficulty, not the mode; an invite wears Medium's purple, the game's own.
+const WORLD = { classic: "#4B2FD0", rush: "#4B2FD0", tot: "#4B2FD0" };
+const MODE = { classic: "Classic", rush: "Rush", tot: "Rush" }; // his names, 11 Nov 2026
 const fill = (s, p) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m));
 
 const el = (style, ...children) => ({ type: "div", props: { style: Object.assign({ display: "flex" }, style), children: children.flat().filter((c) => c !== null && c !== undefined && c !== false) } });
@@ -51,9 +52,9 @@ export function picture(q) {
   const L = WORDS[q.get("hl")] || null, t = (k) => (L && L.ui[k]) || k;
   const mode = MODE[q.get("m")] ? q.get("m") : "classic", cat = q.get("cat") || "all", world = WORLD[mode];
   const deck = cat === "all" ? (mode === "classic" ? t("World Tour") : null) : (L && L.decks[cat]) || NAMES[cat] || null;
-  const what = deck ? fill(t("{game} trivia"), { game: deck }) : t("Mixed trivia");
+  const what = deck ? fill(t("{game} puzzle"), { game: deck }) : t("Mixed puzzle");
   const art = ART[cat === "all" ? (mode === "classic" ? "tour" : "mix") : cat] || ART.mix;
-  const host = (q.get("n") || "").trim().slice(0, 20) || "Triviw";
+  const host = (q.get("n") || "").trim().slice(0, 20) || "Skala";
   const empty = new Array(8).fill(null);
   return el({ position: "relative", width: 1200, height: 630, background: world, fontFamily: "Rubik" },
     el({ position: "absolute", left: 64, top: 56, alignItems: "center", gap: 20, height: 96, padding: "0 38px 0 14px", borderRadius: 48, background: "#FFFFFF", color: "#17122B", fontSize: 40 },
@@ -63,8 +64,10 @@ export function picture(q) {
       row(host, { bg: "#FFD23F", ink: "#17122B", text: host.slice(0, 1).toUpperCase() }, empty, world),
       row(t("You"), { bg: "#FFFFFF", ink: world, text: "?" }, empty, world)),
     el({ position: "absolute", right: 64, bottom: 50, alignItems: "center", gap: 14, color: "#FFFFFF", fontSize: 38 },
-      el({ width: 44, height: 44, borderRadius: 12, background: "#FFFFFF", alignItems: "flex-end", justifyContent: "center", paddingBottom: 7 }, el({ width: 14, height: 18, borderRadius: 4, background: "#FFD23F" })),
-      el({}, "Triviw")));
+      // The mark: three tiles stacked in order, the widest yellow (src/ui.js MARK).
+      el({ width: 44, height: 44, borderRadius: 11, background: "#FFFFFF", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 3 },
+        el({ width: 17, height: 8, borderRadius: 3, background: world }), el({ width: 24, height: 8, borderRadius: 3, background: world }), el({ width: 32, height: 8, borderRadius: 3, background: "#FFD23F" })),
+      el({}, "Skala")));
 }
 
 export async function render(q) {
@@ -74,7 +77,7 @@ export async function render(q) {
 }
 
 export default async function handler(req, res) {
-  const url = new URL(req.url, "https://" + (req.headers.host || "triviw.vercel.app"));
+  const url = new URL(req.url, "https://" + (req.headers.host || "skala.game"));
   try {
     const buf = await render(url.searchParams);
     res.setHeader("Content-Type", "image/png");

@@ -33,12 +33,12 @@
     return d ? d.name : deck;
   };
   const deckArt = (mode, deck) => win(deck === "all" ? (mode === "classic" ? "tour" : "mix") : deck, 52);
-  App.prototype.roomLine = function (mode, level) { return [WAYS[mode].name, LEVEL_NAMES[level]].join(" · "); };
+  App.prototype.roomLine = function (mode, level) { return [T._.wayName(mode), LEVEL_NAMES[level]].join(" · "); };
   App.prototype.gameCardEl = function (v) {
     return h("div", { class: "ru-gamecard" }, deckArt(v.mode, v.deck), h("div", { class: "tx" }, h("b", { text: this.roomDeckName(v.mode, v.deck) }), h("small", { text: this.roomLine(v.mode, v.level) })));
   };
   App.prototype.roomLink = function (code, mode, deck, name) { return this.linkWith({ room: code, m: mode, cat: deck, n: name }); };
-  App.prototype.inviteText = function (mode, deck) { return deck === "all" && mode !== "classic" ? tx("Let's try our hand at mixed trivia") : tx("Let's try our hand at {game} trivia", { game: this.roomDeckName(mode, deck) }); };
+  App.prototype.inviteText = function (mode, deck) { return deck === "all" && mode !== "classic" ? tx("Mixed puzzle: who gets more right?") : tx("{game} puzzle: who gets more right?", { game: this.roomDeckName(mode, deck) }); };
   const shareCopies = () => !((root.TriviwNative && root.TriviwNative.on) || (navigator.share && root.matchMedia && root.matchMedia("(pointer: coarse)").matches));
 
   // ---- starting one: the sheet behind "With a friend" ------------------------------------------------
@@ -262,8 +262,8 @@
   // The same call for a room and for a turn on one phone: the seed deals the same tiles to everyone.
   App.prototype.playRoom = function (r) {
     const deck = r.deck === "all" ? null : this.decks.find((d) => d.id === r.deck);
-    if (r.mode === "rush") this.rush({ seed: r.seed, deck: deck, level: r.level, room: r });
-    else if (r.mode === "tot") this.tot({ seed: r.seed, deck: deck, level: r.level, room: r });
+    // Rush is the two cards against a clock (11 Nov 2026); a room made before then for the two-card game plays it too.
+    if (r.mode === "rush" || r.mode === "tot") this.tot({ seed: r.seed, deck: deck, level: r.level, room: r });
     else if (!deck) this.startTour({ room: r, level: r.level, seed: r.seed });
     else this.start(deck, false, { mode: "room", level: r.level, rand: E.rng(r.seed), room: r });
   };
@@ -271,8 +271,7 @@
   const bits = (m) => (m || []).map((ok) => (ok ? "1" : "0")).join("").slice(0, 500);
   App.prototype.roomNow = function () {
     const r = this.room;
-    if (r.mode === "rush") return this.rushRun ? [this.rushRun.right, this.rushRun.tiles, bits(this.rushRun.marks)] : [0, 0, ""];
-    if (r.mode === "tot") return [r.live || 0, r.liveTiles || 0, bits(r.liveMarks)];
+    if (r.mode === "rush" || r.mode === "tot") return [r.live || 0, r.liveTiles || 0, bits(r.liveMarks)];
     const g = this.g;
     if (!g) return [0, 0, ""];
     const now = g.placements.map((p) => p.correct);
@@ -316,7 +315,7 @@
   App.prototype.roomTouched = function () { if (this.room && !this.room.local) this.roomDrawChips(); };
 
   /* His pick B, 10 Nov 2026: the people you've played with, your record against each, and whether they've played today's
-   * trivia, with Nudge to send them today's link. The list comes from the rooms you've been in (friends_today). */
+   * puzzle, with Nudge to send them today's link. The list comes from the rooms you've been in (friends_today). */
   App.prototype.friendsToday = async function (fresh) {
     if (!this.cloud) return [];
     const day = E.utcDay();
@@ -334,7 +333,7 @@
       const rows = list.slice(0, 12).map((f, i) => h("div", { class: "row", "data-friend": f.key },
         avatar(f.name, i), h("span", { class: "tx" }, h("b", { text: f.name }), f.won + f.lost ? h("small", { text: recordText(f) }) : null),
         f.played ? h("span", { class: "ru-played", text: tx("Played today") })
-          : h("button", { class: "ru-btn ru-btn-primary ru-poke", type: "button", "data-act": "nudge", text: tx("Nudge"), onclick: (e) => this.shareText(tx("Your turn: today's trivia"), this.linkWith({ p: "today" }), e.currentTarget, "nudge") })));
+          : h("button", { class: "ru-btn ru-btn-primary ru-poke", type: "button", "data-act": "nudge", text: tx("Nudge"), onclick: (e) => this.shareText(tx("Your turn: today's puzzle"), this.linkWith({ p: "today" }), e.currentTarget, "nudge") })));
       refill(box, h("div", { class: "ru-players" }, h("h2", { class: "ru-friends-h", text: tx("Your friends") }), rows));
       box.hidden = false;
     });
@@ -386,13 +385,13 @@
   // The picture to share at the end: the towers, who won, and what it was.
   App.prototype.roomShare = function (v, btn, link) {
     const list = ranked(v), top = list.filter((p) => p.state === "done");
-    const sub = this.roomTrivia(v.mode, v.deck) + " · " + WAYS[v.mode].name;
+    const sub = this.roomTrivia(v.mode, v.deck) + " · " + T._.wayName(v.mode);
     this.share({ kind: "room", lanes: list.map((p) => ({ name: p.me ? tx("You") : p.name, score: p.score, path: p.path || "", tiles: tilesOf(p.path) })), world: v.mode,
       heading: this.resultTitle(v, top.length ? top[0].score : 0), name: sub, link: link, ask: tx("Can you beat us?"), askShort: tx("Can you beat us?"),
       text: this.resultTitle(v, 0) + "\n" + sub + "\n" + list.map((p) => (p.me ? tx("You") : p.name) + " " + p.score).join(", ") }, btn);
   };
-  // "Box office trivia", "World Tour trivia", "Mixed trivia": what was played, the way the invite says it.
-  App.prototype.roomTrivia = function (mode, deck) { return deck === "all" && mode !== "classic" ? tx("Mixed trivia") : tx("{game} trivia", { game: this.roomDeckName(mode, deck) }); };
+  // "Box office puzzle", "World Tour puzzle", "Mixed puzzle": what was played, the way the invite says it.
+  App.prototype.roomTrivia = function (mode, deck) { return deck === "all" && mode !== "classic" ? tx("Mixed puzzle") : tx("{game} puzzle", { game: this.roomDeckName(mode, deck) }); };
   App.prototype.resultTitle = function (v, mine) {
     const list = ranked(v), allIn = list.every(finished), done = list.filter((p) => p.state === "done");
     if (!allIn || done.length < 2) return scoreWords(mine, v.mode);
@@ -455,7 +454,7 @@
   };
   App.prototype.roomResultsFill = function (panel, v, mine, board) {
     refill(panel,
-      h("div", { class: "ru-end-head" }, h("div", null, h("h2", { id: "ru-end-title", text: this.resultTitle(v, mine) }), h("p", { class: "ru-end-sub", text: this.roomDeckName(v.mode, v.deck) + " · " + WAYS[v.mode].name + " · " + LEVEL_NAMES[v.level] }))),
+      h("div", { class: "ru-end-head" }, h("div", null, h("h2", { id: "ru-end-title", text: this.resultTitle(v, mine) }), h("p", { class: "ru-end-sub", text: this.roomDeckName(v.mode, v.deck) + " · " + T._.wayName(v.mode) + " · " + LEVEL_NAMES[v.level] }))),
       v.next ? h("div", { class: "ru-x-banner ru-invited", text: tx("{name} wants a rematch", { name: v.next_host || v.host }) }) : null,
       v.players.length === 2 && !v.local && v.code ? h("p", { class: "ru-record", hidden: true }) : null,
       v.players.length <= 6 ? this.roomStacks(v) : this.resultList(v),
@@ -480,7 +479,7 @@
       refill(body,
         h("div", { class: "ru-card ru-roomcardwrap" },
           h("h2", { class: "ru-roomtitle", text: this.resultTitle(x, me ? me.score : 0) }),
-          h("p", { class: "ru-small", text: this.roomDeckName(x.mode, x.deck) + " · " + WAYS[x.mode].name + " · " + LEVEL_NAMES[x.level] }),
+          h("p", { class: "ru-small", text: this.roomDeckName(x.mode, x.deck) + " · " + T._.wayName(x.mode) + " · " + LEVEL_NAMES[x.level] }),
           x.next ? h("div", { class: "ru-x-banner ru-invited", text: tx("{name} wants a rematch", { name: x.next_host || x.host }) }) : null,
           this.resultList(x),
           this.resultButtons(x, false)));
@@ -511,7 +510,7 @@
     return h("section", { class: "ru-myrooms", "aria-label": tx("Your games") },
       h("h2", { class: "ru-label", text: tx("Your games") }),
       h("div", { class: "ru-card ru-rows" }, list.map((x) => h("button", { class: "ru-row", type: "button", "data-room": x.c, onclick: () => this.openRoom(x.c) },
-        h("span", { class: "tx" }, h("b", { text: this.roomDeckName(x.m, x.d) }), h("small", { text: WAYS[x.m].name })), icon(PATH.next, 18, "currentColor", 2.4)))));
+        h("span", { class: "tx" }, h("b", { text: this.roomDeckName(x.m, x.d) }), h("small", { text: T._.wayName(x.m) })), icon(PATH.next, 18, "currentColor", 2.4)))));
   };
 
   // ---- pass the phone: the same game on one phone, no internet needed --------------------------------
@@ -550,7 +549,7 @@
     this.celebrate(); this.sfx("best");
     const again = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "rematch", text: tx("Rematch"), onclick: () => { r.seed = newSeed(); r.at = 0; r.players.forEach((p) => { p.score = null; p.tiles = 0; p.path = ""; }); this.clearLayers(); this.passTurn(); } });
     const panel = h("section", { class: "ru-panel ru-roompanel", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-end-title" },
-      h("div", { class: "ru-end-head" }, h("div", null, h("h2", { id: "ru-end-title", text: title }), h("p", { class: "ru-end-sub", text: this.roomDeckName(r.mode, r.deck) + " · " + WAYS[r.mode].name + " · " + LEVEL_NAMES[r.level] }))),
+      h("div", { class: "ru-end-head" }, h("div", null, h("h2", { id: "ru-end-title", text: title }), h("p", { class: "ru-end-sub", text: this.roomDeckName(r.mode, r.deck) + " · " + T._.wayName(r.mode) + " · " + LEVEL_NAMES[r.level] }))),
       v.players.length <= 6 ? this.roomStacks(v) : this.resultList(v),
       h("div", { class: "ru-actions" }, h("div", { class: "ru-actions-row" }, again, h("button", { class: "ru-btn", type: "button", "data-act": "room-share", text: tx("Share"), onclick: (e) => this.roomShare(v, e.currentTarget, "") })), h("button", { class: "ru-btn", type: "button", "data-act": "home", text: tx("Home"), onclick: () => this.home() })));
     this.overlay(panel, () => this.home(), true);

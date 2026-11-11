@@ -10,17 +10,18 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const num = (v) => (v !== null && /^\d{1,6}$/.test(v) ? +v : null);
 
 const fill = (s, p) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m));
-const MODES = { classic: "Trivia", rush: "Rush", tot: "Classic" }; // his names, 10 Nov 2026
+const MODES = { classic: "Classic", rush: "Rush", tot: "Rush" }; // his names, 11 Nov 2026 (a two-card link from before then opens Rush)
 const modeOf = (m) => (MODES[m] ? m : "classic");
-// His rule, 10 Nov 2026: a preview names what you'd play, the category and the mode, and "trivia" is always in it
-// ("Just Box Office does not make sense"). Nothing explains how the game works.
+// His rules: a preview names what you'd play, the category and the mode ("Just Box Office does not make sense", 10 Nov
+// 2026), as a puzzle, never "trivia" (11 Nov 2026: "this game isn't a trivia ... Just write Box office puzzle").
+// Nothing explains how the game works.
 function words(L) {
   const t = (k) => (L ? L.ui[k] || k : k);
   const deckName = (cat, mode) => (cat === "all" ? (mode === "classic" ? t("World Tour") : null) : (L && L.decks[cat]) || NAMES[cat] || null);
-  const trivia = (cat, mode) => { const d = deckName(cat || "all", mode); return d ? fill(t("{game} trivia"), { game: d }) : t("Mixed trivia"); };
-  // "Height trivia · Rush"; for the main way, Trivia, the mode would only repeat the word: "Height trivia".
-  const tag = (cat, mode) => trivia(cat, mode) + (mode === "classic" ? "" : " · " + t(MODES[mode]));
-  return { t, deckName, trivia, tag };
+  const puzzle = (cat, mode) => { const d = deckName(cat || "all", mode); return d ? fill(t("{game} puzzle"), { game: d }) : t("Mixed puzzle"); };
+  // "Height puzzle · Rush"; for the main way, Classic, the mode would only repeat it: "Height puzzle".
+  const tag = (cat, mode) => puzzle(cat, mode) + (mode === "classic" ? "" : " · " + t(MODES[mode]));
+  return { t, deckName, puzzle, tag };
 }
 // The picture for an invite is drawn per link (api/og.mjs): the sender's name, the category, the mode's colour.
 const picFor = (origin, q, mode) => origin + "/api/og?" + new URLSearchParams(Object.fromEntries([["m", mode], ["cat", q.get("cat") || "all"], ["n", (q.get("n") || "").trim().slice(0, 20)], ["hl", q.get("hl") || ""], ["v", "1"]].filter(([, v]) => v))).toString();
@@ -30,9 +31,9 @@ function describe(q, origin) {
   const beat = (n) => (L ? pic("neutral.jpg") : pic(n > 0 ? "beat-" + Math.min(n, 30) + ".jpg" : "today.jpg"));
   if (q.get("room")) {
     const n = (q.get("n") || "").trim().slice(0, 20), mode = modeOf(q.get("m")), cat = q.get("cat") || "all", d = w.deckName(cat, mode);
-    return { title: d ? fill(t("Let's try our hand at {game} trivia"), { game: d }) : t("Let's try our hand at mixed trivia"), desc: (n ? fill(t("{name} invited you"), { name: n }) + " · " : "") + t(MODES[mode]), image: picFor(origin, q, mode) };
+    return { title: d ? fill(t("{game} puzzle: who gets more right?"), { game: d }) : t("Mixed puzzle: who gets more right?"), desc: (n ? fill(t("{name} invited you"), { name: n }) + " · " : "") + t(MODES[mode]), image: picFor(origin, q, mode) };
   }
-  if (q.get("p") === "today") return { title: t("Today's trivia"), desc: t("Eight tiles today, can you get them all?"), image: L ? pic("neutral.jpg") : pic("today.jpg") };
+  if (q.get("p") === "today") return { title: t("Today's puzzle"), desc: t("Eight tiles today, can you get them all?"), image: L ? pic("neutral.jpg") : pic("today.jpg") };
   if (q.get("c")) {
     try {
       const [score, , stops] = JSON.parse(Buffer.from(q.get("c").replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8"));
@@ -44,12 +45,12 @@ function describe(q, origin) {
     return { title: n ? fill(t("How well do you know {name}?"), { name: n }) : t("Know me"), desc: t("See if friends can guess your favourites"), image: L ? pic("neutral.jpg") : pic("knowme.jpg") };
   }
   if (q.get("debate")) return { title: t("Settle it"), desc: t("Everyone ranks it, see who's the odd one out"), image: L ? pic("neutral.jpg") : pic("settle.jpg") };
-  // A fan pack's link (Round 10): "Cricket trivia", with the pack's first category's picture.
+  // A fan pack's link (Round 10): "Cricket puzzle", with the pack's first category's picture.
   const PACK = { cricket: ["Cricket", "cricketruns"], football: ["Football", "transfers"], bollywood: ["Bollywood", "indiabox"], kpop: ["K-pop", "kpopviews"] };
-  if (PACK[q.get("pack")]) { const [name, cat] = PACK[q.get("pack")]; return { title: fill(t("{game} trivia"), { game: t(name) }), desc: t("Today's trivia"), image: picFor(origin, new URLSearchParams({ cat: cat }), "classic") }; }
+  if (PACK[q.get("pack")]) { const [name, cat] = PACK[q.get("pack")]; return { title: fill(t("{game} puzzle"), { game: t(name) }), desc: t("Today's puzzle"), image: picFor(origin, new URLSearchParams({ cat: cat }), "classic") }; }
   const s = num(q.get("s"));
   if (q.get("rush") && s !== null) return { title: fill(t("Can you beat {n}?"), { n: s }), desc: w.tag(q.get("cat"), "rush"), image: beat(s) };
-  if (q.get("tot") && s !== null) return { title: fill(t("Can you beat {n}?"), { n: s }), desc: w.tag(q.get("cat"), "tot"), image: beat(s) };
+  if (q.get("tot") && s !== null) return { title: t("Rush"), desc: w.tag(q.get("cat"), "rush"), image: pic("neutral.jpg") }; // an old two-card score isn't one to beat in Rush
   return null;
 }
 

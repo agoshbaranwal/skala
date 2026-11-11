@@ -25,7 +25,7 @@ test("every line the game shows was found, none written in English outside the s
       const t = line.trim();
       if (t.startsWith("*") || t.startsWith("//")) return;
       // A literal in a place that puts words on the screen must go through tx/rich: anything else slipped past.
-      for (const m of line.matchAll(/(?:\btext: |"aria-label": |\bplaceholder: |\btitle: )"([^"\\]*[A-Za-z]{2}[^"\\]*)"/g)) if (m[1] !== "Triviw") bad.push(f + ":" + (n + 1) + " " + m[1]);
+      for (const m of line.matchAll(/(?:\btext: |"aria-label": |\bplaceholder: |\btitle: )"([^"\\]*[A-Za-z]{2}[^"\\]*)"/g)) if (m[1] !== "Triviw" && m[1] !== "Skala") bad.push(f + ":" + (n + 1) + " " + m[1]);
       for (const m of line.matchAll(/\bthis\.say\("([^"]+)"/g)) bad.push(f + ":" + (n + 1) + " " + m[1]);
     });
   }
@@ -53,7 +53,7 @@ for (const lang of LANGS) {
   });
   test(lang + ": no line is left with a full stop or left in English by accident", () => {
     const d = load(lang), bad = [];
-    const same = new Set(["Triviw", "OK", "Rush", "Mix", "Pizza", "Sushi", "Tacos", "Biryani", "or", "No. {n}", "{a} of {b}", "K-pop", "Bollywood", "Cricket", "Trivia"]);
+    const same = new Set(["Triviw", "Skala", "OK", "Rush", "Mix", "Pizza", "Sushi", "Tacos", "Biryani", "or", "No. {n}", "{a} of {b}", "K-pop", "Bollywood", "Cricket", "Trivia"]);
     for (const k of keys) {
       if (k.kind !== "text" && k.kind !== "rich") continue;
       const v = d.ui[k.key];

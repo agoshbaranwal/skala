@@ -414,11 +414,11 @@
   }
 
   /* Today's category. A deck counts only from the day it was added ("since"), and a deck taken out of
-   * Today's trivia keeps its past days ("dailyUntil"): adding or retiring a category never changes a day
+   * Today's puzzle keeps its past days ("dailyUntil"): adding or retiring a category never changes a day
    * that has already been. Before either field existed this drew from every deck sorted by id, so every
    * day up to 10 Nov 2026 comes out exactly as it did. */
   function dailyDeck(decks, day) {
-    // A fan pack's categories (IPL, Bollywood, K-pop) are for their fans, never everyone's Today's trivia: "daily": false.
+    // A fan pack's categories (IPL, Bollywood, K-pop) are for their fans, never everyone's Today's puzzle: "daily": false.
     const pool = decks.filter((d) => d.daily !== false && (!d.since || d.since <= day) && (!d.dailyUntil || day <= d.dailyUntil)).sort((a, b) => (a.id < b.id ? -1 : 1));
     return pool[Math.floor(rng(hash("rankup:" + day))() * pool.length)];
   }

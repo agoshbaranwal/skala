@@ -114,7 +114,7 @@
       if (root.document) {
         document.documentElement.lang = I.lang === "zh" ? "zh-Hans" : I.lang === "pt" ? "pt-BR" : I.lang;
         document.documentElement.dataset.lang = I.lang;
-        if (I.lang !== "en") document.title = "Triviw: " + I.t("Put things in order");
+        if (I.lang !== "en") document.title = "Skala: " + I.t("Put things in order");
       }
     },
     // The player's language laid over the decks: names, lines, facts. Ids never change, so links work across languages.

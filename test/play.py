@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automatic players for Triviw (first called RankUp), in headless Chrome over DevTools (no tab anywhere).
+"""Automatic players for Skala (first called RankUp, then Triviw), in headless Chrome over DevTools (no tab anywhere).
 
 They play real games with real input (taps, mouse drags, finger drags, keys),
 on a phone and on a desktop, and check every move against the true values in
@@ -374,7 +374,7 @@ def phone_home_hints():
         # The home (his picks, 11 Nov 2026): what the game is, today's trivia with its tiles, four topics, a short list.
         said = c.eval("return document.querySelector('.ru-today .sub').textContent")
         head = c.eval("return document.querySelector('.ru-today h2').textContent")
-        check(head == "Today's trivia" and " to " in said, f"today's box says Today's trivia and one small line ({head!r}, {said!r})")
+        check(head == "Today's puzzle" and " to " in said, f"today's box says Today's puzzle and one small line ({head!r}, {said!r})")
         extra = c.eval("return [...document.querySelectorAll('.ru-today .low *')].filter(e => e.children.length === 0 && e.textContent.trim()).map(e => e.textContent.trim())")
         check(len(extra) == 3, f"under its tiles, today's box holds only its name, one line and Play {extra}")
         topics = c.eval("return [...document.querySelectorAll('.ru-homecol .ru-poster .nm')].map(b => b.textContent.trim())")
@@ -828,7 +828,7 @@ def phone_archive():
         touch_on(c); fresh(c)
         tap(c, ".ru-tab[data-tab=you]"); time.sleep(0.2)
         tap(c, "[data-act=archive]")
-        check(ru_state(c) == "archive", "Past trivia opens from You")
+        check(ru_state(c) == "archive", "Past puzzles opens from You")
         rows = c.eval("return [...document.querySelectorAll('.ru-arow')].map(r => [r.dataset.day, r.querySelector('.tx b').textContent, r.querySelector('.no').textContent])")
         # Worked out here, independently: which category each day's puzzle is.
         expect = c.eval("""const E = window.RankUpEngine;
@@ -855,7 +855,7 @@ def phone_archive():
             place_right(c); k += 1
         time.sleep(0.6)
         check(k == 8 and "8 of 8" in c.eval("return document.querySelector('#ru-end-title').textContent"), f"a past puzzle is 8 tiles ({k})")
-        check(not c.eval("return !!document.querySelector('.ru-next')") and c.eval("return !!document.querySelector('.ru-panel [data-act=archive]')"), "its end offers Past trivia, not a countdown to the next one")
+        check(not c.eval("return !!document.querySelector('.ru-next')") and c.eval("return !!document.querySelector('.ru-panel [data-act=archive]')"), "its end offers Past puzzles, not a countdown to the next one")
         check(c.eval("return localStorage.getItem('rankup:rankup:dailyDays')") is None, "a past day doesn't count towards days in a row")
         tap(c, ".ru-panel [data-act=archive]")
         done = c.eval("const r = document.querySelector(" + json.dumps(f".ru-arow[data-day='{day}']") + "); return [r.classList.contains('done'), r.textContent]")
@@ -1567,7 +1567,7 @@ def worlds():
                 contrast(c, f"game {what}")
                 shot(c, f"world-{lvl}-{theme}-game.png")
                 c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.2)
-                start(c, "speed", "tot")
+                start(c, "speed", "rush")
                 white = c.eval("return [...document.querySelectorAll('.ru-x-pick')].map(b => getComputedStyle(b).backgroundColor)")
                 check(len(set(white)) == 1 and c.eval(page_colour) == colour, f"{what}: the two-card game too, its two tiles alike until you choose {white}")
                 contrast(c, f"two-card game {what}")
@@ -1576,7 +1576,7 @@ def worlds():
         # Today's trivia is Medium, whatever difficulty is chosen.
         set_level(c, "hard")
         c.eval("document.querySelector('[data-play=daily]').click(); return 1"); time.sleep(0.5)
-        check(c.eval("return document.querySelector('.ru').dataset.world") == "normal", "Today's trivia is in Medium's world even with Hard chosen")
+        check(c.eval("return document.querySelector('.ru').dataset.world") == "normal", "Today's puzzle is in Medium's world even with Hard chosen")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.2)
         # Tapping a difficulty turns the whole page.
         open_sheet(c, "speed")

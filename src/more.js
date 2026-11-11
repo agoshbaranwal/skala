@@ -28,7 +28,7 @@
     knowme: "M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z",
     mail: "M3 6h18v12H3zM3 7l9 6 9-6"
   };
-  const RUSH_TIME = 60, RUSH_PENALTY = 3, RUSH_PER = 5, RUSH_RUN = 3, RUSH_BONUS = 2;
+  const RUSH_TIME = 60, RUSH_PENALTY = 5, RUSH_RUN = 3, RUSH_BONUS = 2;
   const KNOWN_MAX = { easy: 1, normal: 2, hard: 3 };
 
   // ---- small helpers -------------------------------------------------------------
@@ -86,10 +86,10 @@
   // A screen of its own, like the board: no tab bar. Its timers stop when you leave it.
   App.prototype.stopX = function () { clearInterval(this.xTimer); this.xTimer = 0; clearTimeout(this.xWait); this.xWait = 0; this.xRun = null; };
   const baseLeave = App.prototype.leave, baseStart = App.prototype.start;
-  App.prototype.leave = function () { this.stopX(); if (this.rushRun && !this.rushRun.ended) this.rushRun.ended = true; baseLeave.call(this); };
+  App.prototype.leave = function () { this.stopX(); baseLeave.call(this); };
   App.prototype.start = function (deck, daily, opts) {
-    if (!(opts && opts.mode === "rush")) { this.stopX(); this.rushRun = null; }
-    if (!(opts && (opts.room || opts.mode === "rush" || opts.mode === "tour")) && this.dropRoom) this.dropRoom();
+    this.stopX();
+    if (!(opts && (opts.room || opts.mode === "tour")) && this.dropRoom) this.dropRoom();
     return baseStart.apply(this, arguments);
   };
   // `again`: the same screen drawn anew (its clock keeps running).
@@ -139,7 +139,7 @@
     const got = h("button", { class: "ru-btn", type: "button", text: tx("Got it"), onclick: () => close() });
     const card = h("div", { class: "ru-hints-card", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-hints-title" },
       h("h2", { id: "ru-hints-title", text: tx("How to play") }),
-      h("ol", null, step(1, wide ? tx("Click the higher one") : tx("Tap the higher one")), step(2, tx("One wrong and the run ends"))),
+      h("ol", null, step(1, wide ? tx("Click the higher one") : tx("Tap the higher one")), step(2, tx("A wrong one costs 5 seconds")), step(3, tx("3 right in a row adds 2 seconds"))),
       wide ? h("p", { class: "ru-keys", text: tx("Keys: 1 or 2, or the arrows") }) : null,
       got);
     const close = this.overlay(card, null, false);
@@ -178,179 +178,23 @@
     return score > given ? tx("You beat your friend's {n}!", { n: given }) : score === given ? tx("A tie with your friend on {n}", { n: given }) : tx("Your friend got {n}", { n: given });
   }
 
-  // ---- Rush: the Classic board against a clock --------------------------------------
+  // A tile placed in a friends' room: the others see it.
+  App.prototype.onPlaced = function () { if (this.roomTouched) this.roomTouched(); };
 
-  /* 60 seconds from your first touch; a wrong tile costs 3; every 3 right in a row adds 2 (his pick, 9 Nov 2026:
-   * about half a tile for an average player, in nearly every game, and no runaway games). Rounds of 5 tiles on the same
-   * road as Classic (his rule: similar games look the same), a new category each round in
-   * a Mix. The timer is a thick bar that drains, in tenths of a second (his pick B);
-   * under 10 seconds it turns red and pulses, under 5 it ticks. A seed gives a friend the
-   * same tiles. */
-  App.prototype.rush = function (o) {
-    o = o || {};
-    const deck0 = o.deck || null, lvl = E.LEVELS[o.level] ? o.level : this.level();
-    const seed = o.seed || newSeed(), scope = deck0 ? deck0.id : "all", rand = E.rng(seed);
-    if (!o.room && this.dropRoom) this.dropRoom();
-    this.stopX();
-    this.rushRun = {
-      seed: seed, rand: rand, deck0: deck0, order: deck0 ? null : shuffle(this.decks, rand), k: 0, lvl: lvl, scope: scope,
-      given: o.beat === undefined ? null : o.beat, right: 0, tiles: 0, marks: [], misses: [], left: RUSH_TIME * 1000, started: 0, run: 0,
-      used: [], round: 0, over: false, ended: false, best0: this.st.get("rush:best:" + lvl + ":" + scope, 0)
-    };
-    this.rushRound();
-  };
-  App.prototype.rushRound = function () {
-    const r = this.rushRun;
-    if (!r || r.ended) return;
-    if (r.over) { this.rushEnd(); return; }
-    r.round++;
-    const deck = r.deck0 || r.order[r.k++ % r.order.length];
-    this.start(deck, false, { mode: "rush", level: r.lvl, length: RUSH_PER, rand: r.rand, avoid: r.deck0 ? r.used.slice() : [], quiet: true });
-  };
-  App.prototype.gameExtras = function (info) {
-    if (this.mode !== "rush" || !this.rushRun) return;
-    const left = this.rushLeft();
-    this.rushEl = h("div", { class: "ru-rushbar", role: "timer", "aria-label": tx("Time left"), "data-low": String(left < 10000) },
-      h("i", { style: "width:" + Math.min(100, 100 * left / (RUSH_TIME * 1000)).toFixed(2) + "%" }), h("span", { class: "t", text: I.dec1(Math.floor(left / 100) / 10) }),
-      // How far along the run of right tiles is: the third dot pays out.
-      h("span", { class: "pips", "aria-hidden": "true" }, Array.from({ length: RUSH_RUN }, (_, i) => h("b", { "data-on": String(i < this.rushRun.run % RUSH_RUN) }))));
-    info.append(this.rushEl);
-  };
-  /* In Rush with friends every player must get the same tiles in the same order, so tiles already dealt to you are never
-   * left out by what you've seen before. That's already so: `avoid` only holds this run's own tiles. */
-  App.prototype.rushLeft = function () {
-    const r = this.rushRun;
-    return r.started ? Math.max(0, r.left - (performance.now() - r.started)) : r.left;
-  };
-  App.prototype.rushDraw = function () {
-    const r = this.rushRun, el = this.rushEl;
-    if (!r || !el || !el.isConnected) return;
-    const ms = this.rushLeft(), sec = Math.ceil(ms / 1000);
-    // By name: a "−3 s" chip can be the bar's last child for a moment.
-    el.querySelector("i").style.width = Math.min(100, 100 * ms / (RUSH_TIME * 1000)).toFixed(2) + "%";
-    el.querySelector(".t").textContent = I.dec1(Math.floor(ms / 100) / 10);
-    el.dataset.low = String(ms < 10000);
-    // The last five seconds tick (the sound only when the player has sound on).
-    if (r.started && ms > 0 && sec <= 5 && sec !== r.lastTick) { r.lastTick = sec; this.sfx("hurry"); buzz(8); }
-  };
-  App.prototype.onLift = function () {
-    const r = this.mode === "rush" && this.rushRun;
-    if (!r || r.started) return;
-    r.started = performance.now();
-    this.note("play", "rush", r.scope);
-    clearInterval(this.xTimer);
-    this.xTimer = setInterval(() => this.rushTick(), 50);
-  };
-  App.prototype.rushTick = function () {
-    const r = this.rushRun;
-    if (!r || r.ended || this.mode !== "rush") { clearInterval(this.xTimer); this.xTimer = 0; return; }
-    this.rushDraw();
-    if (this.rushLeft() <= 0 && !r.over) {
-      r.over = true;
-      if (this.phase === "idle" && this.el.dataset.state === "ready") this.rushEnd();
-    }
-  };
-  App.prototype.onPlaced = function (res) {
-    const r = this.mode === "rush" && this.rushRun;
-    if (!r) { if (this.roomTouched) this.roomTouched(); return; }
-    r.tiles++;
-    r.marks.push(res.correct);
-    r.used.push(res.card.id);
-    if (!res.correct && this.misses && this.misses.length) r.misses.push(this.misses[this.misses.length - 1]);
-    if (res.correct) {
-      r.right++;
-      r.run++;
-      if (r.run % RUSH_RUN === 0) this.rushEarn(); else this.rushDots();
-    } else {
-      r.run = 0;
-      this.rushDots();
-      r.left -= RUSH_PENALTY * 1000;
-      if (this.rushEl) {
-        const m = h("span", { class: "ru-minus", text: tx("−{n} s", { n: RUSH_PENALTY }), "aria-hidden": "true" });
-        this.rushEl.append(m);
-        setTimeout(() => m.remove(), 900);
-      }
-      this.rushDraw();
-    }
-    if (this.roomTouched) this.roomTouched();
-  };
-  App.prototype.rushDots = function (n) {
-    const r = this.rushRun, el = this.rushEl;
-    if (!r || !el) return;
-    const on = n === undefined ? r.run % RUSH_RUN : n;
-    el.querySelectorAll(".pips b").forEach((b, i) => { b.dataset.on = String(i < on); });
-  };
-  // A full run of right tiles: time back, shown on the bar and said out loud. A tile placed as the clock hits zero can still save the game.
-  App.prototype.rushEarn = function () {
-    const r = this.rushRun, el = this.rushEl;
-    r.left += RUSH_BONUS * 1000;
-    if (r.over && this.rushLeft() > 0) r.over = false;
-    this.rushDraw();
-    this.rushDots(RUSH_RUN);
-    if (this.soundOn && this.soundOn()) { this.tone(880, 90, 0.05, "triangle"); this.tone(1318, 150, 0.05, "triangle", null, 0.08); }
-    buzz([12, 30, 18]);
-    if (el) {
-      const plus = h("span", { class: "ru-plus", text: tx("+{n} s", { n: RUSH_BONUS }), "aria-hidden": "true" });
-      el.append(plus); el.classList.add("gain");
-      setTimeout(() => plus.remove(), 900);
-      setTimeout(() => { el.classList.remove("gain"); this.rushDots(); }, 460);
-    }
-    this.say(tx("+{n} s", { n: RUSH_BONUS }));
-  };
-  App.prototype.bubbleExtra = function (ok) {
-    const r = this.mode === "rush" && this.rushRun;
-    if (!r) return null;
-    if (!ok) return tx("−{n} s", { n: RUSH_PENALTY }).replace(" ", "\u00A0");
-    return r.run && r.run % RUSH_RUN === 0 ? tx("+{n} s", { n: RUSH_BONUS }).replace(" ", "\u00A0") : null;
-  };
-  // A drag let go off the path after the clock ran out: nothing else would end the game.
-  App.prototype.afterPutBack = function () { if (this.mode === "rush" && this.rushRun && this.rushRun.over && !this.rushRun.ended && this.phase === "idle") this.rushEnd(); };
-  App.prototype.interrupt = function () {
-    const r = this.mode === "rush" && this.rushRun;
-    if (r && r.over) { this.rushEnd(); return true; }
-    return false;
-  };
-  App.prototype.rushEnd = function () {
-    const r = this.rushRun;
-    if (!r || r.ended) return;
-    r.ended = true;
-    clearInterval(this.xTimer); this.xTimer = 0;
-    if (this.rushEl) { this.rushEl.querySelector("i").style.width = "0%"; this.rushEl.querySelector(".t").textContent = I.dec1(0); }
-    this.el.dataset.state = "over";
-    this.phase = "busy";
-    if (this.tray) this.tray.replaceChildren();
-    this.dismissFact();
-    if (this.room && this.roomOver) { this.roomOver({ score: r.right, tiles: r.tiles, marks: r.marks.slice(), board: true }); return; }
-    const newBest = r.right > r.best0;
-    if (newBest) this.st.set("rush:best:" + r.lvl + ":" + r.scope, r.right);
-    if (newBest || (r.given !== null && r.right > r.given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
-    this.note("end", "rush", r.scope, r.right, { deck: r.scope && r.scope !== "all" ? r.scope : null, tiles: r.tiles });
-    if (this.gameDone) this.gameDone("rush");
-    const words = beatLine(r.right, r.given) || (newBest && r.best0 ? tx("New best, up from {n}", { n: r.best0 }) : Math.max(r.best0, r.right) ? tx("Your best is {n}", { n: Math.max(r.best0, r.right) }) : "");
-    const where = r.deck0 ? r.deck0.name : tx("Mix");
-    const inTime = tx("{n} right in {s} seconds", { n: r.right, s: RUSH_TIME });
-    const text = this.o.title + " · " + tx("Rush") + " · " + where + "\n" + inTime + "\n" + tickRow(r.marks.slice(0, 30));
-    const link = this.linkWith({ rush: r.seed, s: r.right, cat: r.scope, lvl: r.lvl });
-    const art = newBest || (r.given !== null && r.right > r.given) ? "trophy" : r.right >= 5 ? "medal" : "flag";
-    const lesson = this.factLesson(r.misses.slice().sort((a, b) => b.places - a.places).map((m) => m.card).concat(this.g ? this.g.line.map((e) => e.card) : []));
-    this.endPanel({ title: tx("{n} right", { n: r.right }), sub: tx("In {s} seconds", { s: RUSH_TIME }) + (words ? " · " + words : ""), marks: r.marks, art: art, lesson: lesson,
-      again: () => this.rush({ deck: r.deck0, level: r.lvl }),
-      share: [r.given !== null ? tx("Challenge back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "rush")], mode: "rush" });
-    this.say(inTime + ", " + words);
-  };
+  // ---- Rush (his words, 11 Nov 2026: "Only two modes. Classic and Rush ... this third mode with timer will be rush") ----
 
-  // ---- Higher (his "this or that") --------------------------------------------------------
-
-  /* Two things; tap the one that's higher. One wrong and the run ends. Pairs start far
-   * apart in their category and get closer as you go; how far apart is counted in
-   * places, not by how big the numbers are, so years and temperatures work too. */
+  /* Two things: tap the higher one, as many as you can in 60 seconds. The clock starts at your first tap and stops while
+   * an answer shows, so seeing it never costs time. A wrong pick costs 5 seconds (at 3, tapping fast at random scored as
+   * well as thinking, in a simulation of both); every 3 right in a row gives 2 back. Pairs start far apart in their
+   * category and get closer as the run grows; a miss starts them far apart again. How far apart is counted in places,
+   * not by how big the numbers are, so years and temperatures work too. A seed gives a friend the same pairs. */
   App.prototype.tot = function (o) {
     o = o || {};
     const deck0 = o.deck || null, lvl = E.LEVELS[o.level] ? o.level : this.level();
     this.playLvl = lvl; // its screens wear this difficulty's colour
     if (!o.room && this.dropRoom) this.dropRoom();
-    const seed = o.seed || newSeed(), scope = deck0 ? deck0.id : "all", given = o.beat === undefined ? null : o.beat;
-    const rand = E.rng(seed), best0 = this.st.get("tot:best:" + lvl + ":" + scope, 0);
+    const seed = o.seed || newSeed(), scope = deck0 ? deck0.id : "all", given = o.beat === undefined || o.beat === null ? null : o.beat;
+    const rand = E.rng(seed), best0 = this.st.get("rush2:best:" + lvl + ":" + scope, 0);
     const pools = new Map();
     const poolOf = (d) => {
       if (pools.has(d.id)) return pools.get(d.id);
@@ -363,12 +207,14 @@
     // How far apart, as a share of the category's places: 40%, then 25%, 15%, 8%, next door.
     const apart = (n) => [0.4, 0.4, 0.4, 0.25, 0.25, 0.25, 0.25, 0.15, 0.15, 0.15, 0.15, 0.15, 0.08][n] || 0.03;
     const start = lvl === "easy" ? 0 : lvl === "normal" ? 3 : 7;
-    let streak = 0, busy = false, firstDone = false, drawn = false, lastMiss = null;
-    const marks = [], run = {}, seen = new Set();
+    let right = 0, run = 0, busy = false, firstDone = false, drawn = false, lastMiss = null, done = false;
+    let left = RUSH_TIME * 1000, since = 0, lastTick = 0, bar = null;
+    const marks = [], token = {}, seen = new Set();
+    const timeLeft = () => Math.max(0, left - (since ? performance.now() - since : 0));
     const pair = () => {
       for (let tries = 0; tries < 60; tries++) {
         const deck = deck0 || this.decks[Math.floor(rand() * this.decks.length)];
-        const p = poolOf(deck), want = Math.max(1, Math.round(apart(start + streak) * p.length));
+        const p = poolOf(deck), want = Math.max(1, Math.round(apart(start + run) * p.length));
         const i = Math.floor(rand() * p.length);
         const lo = Math.max(0, i - want * 2), hi = Math.min(p.length - 1, i + want * 2);
         const near = [];
@@ -382,21 +228,38 @@
       seen.clear();
       return pair();
     };
+    // The clock: a thick bar that drains in tenths (his pick B, 9 Nov 2026), red under 10 seconds, ticking under 5; three
+    // dots count the run, the third pays out.
+    const clock = () => h("div", { class: "ru-rushbar", role: "timer", "aria-label": tx("Time left"), "data-low": String(timeLeft() < 10000) },
+      h("i", { style: "width:" + Math.min(100, 100 * timeLeft() / (RUSH_TIME * 1000)).toFixed(2) + "%" }), h("span", { class: "t", text: I.dec1(Math.floor(timeLeft() / 100) / 10) }),
+      h("span", { class: "pips", "aria-hidden": "true" }, Array.from({ length: RUSH_RUN }, (_, i) => h("b", { "data-on": String(i < run % RUSH_RUN) }))));
+    const draw = () => {
+      if (!bar || !bar.isConnected) return;
+      const ms = timeLeft(), sec = Math.ceil(ms / 1000);
+      bar.querySelector("i").style.width = Math.min(100, 100 * ms / (RUSH_TIME * 1000)).toFixed(2) + "%";
+      bar.querySelector(".t").textContent = I.dec1(Math.floor(ms / 100) / 10);
+      bar.dataset.low = String(ms < 10000);
+      bar.querySelectorAll(".pips b").forEach((b, i) => { b.dataset.on = String(i < run % RUSH_RUN); });
+      if (since && ms > 0 && sec <= 5 && sec !== lastTick) { lastTick = sec; this.sfx("hurry"); buzz(8); }
+    };
+    const flash = (cls, words) => { if (!bar) return; const m = h("span", { class: cls, text: words, "aria-hidden": "true" }); bar.append(m); setTimeout(() => m.remove(), 900); };
     const show = () => {
-      if (this.xRun !== run) return;
+      if (this.xRun !== token) return;
       const { deck, a, b } = pair();
       const fmt = (c) => E.format(c.value, deck.format);
-      const card = (c, other) => h("button", { class: "ru-x-pick", type: "button", "data-card": c.id, onclick: (e) => choose(c, other, e.currentTarget) },
+      const card = (c, other) => h("button", { class: "ru-x-pick", type: "button", "data-card": c.id, onclick: (e) => pickOne(c, other, e.currentTarget, A, B) },
         h("b", { text: c.label }), c.detail ? h("small", { text: c.detail }) : null, h("span", { class: "val", "data-v": fmt(c) }));
       const A = card(a, b), B = card(b, a);
-      // Classic's own header (his rule: similar games look the same); the two cards are the difference.
-      const box = this.xScreen("tot", [
+      bar = clock();
+      // Classic's header and strip (his rule: similar games look the same); the clock and the two cards are the difference.
+      this.xScreen("tot", [
         this.xHead(deck0 ? deck0.name : deck.name, lvl, null, deck.id),
-        this.xStrip(lvl, best0, h("div", { class: "ru-streak" }, rich("{n} in a row", { n: h("b", { text: String(streak) }) }))),
+        this.xStrip(lvl, best0, h("div", { class: "ru-streak" }, rich("{n} right", { n: h("b", { text: String(right) }) }))),
+        bar,
         // Film mode only (hidden otherwise): the score big at the top and the address at the bottom of the screen.
-        h("div", { class: "ru-filmscore", "aria-hidden": "true" }, rich("{n} in a row", { n: h("b", { text: String(streak) }) })),
+        h("div", { class: "ru-filmscore", "aria-hidden": "true" }, rich("{n} right", { n: h("b", { text: String(right) }) })),
         o.room && this.roomStrip ? this.roomStrip() : null,
-        given !== null && !streak ? h("div", { class: "ru-x-banner", text: tx("Your friend got {n} in a row", { n: given }) }) : null,
+        given !== null && !marks.length ? h("div", { class: "ru-x-banner", text: tx("Your friend got {n}", { n: given }) }) : null,
         h("div", { class: "ru-x-q" }, h("h1", { text: T._.sayLines(deck.id).q || (deck.top || tx("Higher")) + "?" })),
         h("div", { class: "ru-x-pair" }, A, h("span", { class: "ru-x-or", text: tx("or") }), B),
         h("p", { class: "ru-filmurl", "aria-hidden": "true", text: this.siteName() })
@@ -404,51 +267,127 @@
       if (!this.xKeys) { this.xKeys = (e) => { if (this.el.dataset.state !== "tot" || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return; const first = e.key === "1" || e.key === "ArrowLeft" || e.key === "ArrowUp", second = e.key === "2" || e.key === "ArrowRight" || e.key === "ArrowDown"; if (!first && !second) return; const picks = this.el.querySelectorAll(".ru-x-pick"); if (picks.length === 2 && !picks[0].disabled) { e.preventDefault(); picks[first ? 0 : 1].click(); } }; document.addEventListener("keydown", this.xKeys); }
       this.xDeck = deck;
       drawn = true;
-      this.xRun = run;
-      function choose(c, other, el) { pickOne(c, other, el, A, B); }
+      this.xRun = token;
+      if (firstDone) since = performance.now(); // the clock runs again
     };
     const pickOne = (c, other, el, A, B) => {
-      if (busy || this.xRun !== run) return;
+      if (busy || done || this.xRun !== token) return;
       busy = true;
-      if (!firstDone) { firstDone = true; this.note("play", "tot", scope); }
+      if (!firstDone) {
+        firstDone = true; this.note("play", "rush", scope);
+        clearInterval(this.xTimer); this.xTimer = setInterval(() => { if (this.xRun !== token) return; draw(); if (since && timeLeft() <= 0 && !busy) end(); }, 50);
+      } else { left -= performance.now() - since; }
+      since = 0; // stopped while the answer shows
       const ok = c.value > other.value;
       [A, B].forEach((x) => { const v = x.querySelector(".val"); v.textContent = v.dataset.v; x.disabled = true; x.classList.add("shown"); });
       (ok ? el : el === A ? B : A).classList.add("win");
       if (!ok) el.classList.add("lose");
-      if (ok) this.sfx("right"); else this.sfx("wrong");
       marks.push(ok);
-      if (o.room) { o.room.live = ok ? streak + 1 : streak; o.room.liveTiles = marks.length; o.room.liveMarks = marks; if (this.roomTouched) this.roomTouched(); }
-      if (!ok) lastMiss = { deck: this.xDeck, picked: c, higher: other };
+      if (ok) {
+        right++; run++;
+        if (run % RUSH_RUN === 0) {
+          left += RUSH_BONUS * 1000; flash("ru-plus", tx("+{n} s", { n: RUSH_BONUS }));
+          if (this.soundOn && this.soundOn()) { this.tone(880, 90, 0.05, "triangle"); this.tone(1318, 150, 0.05, "triangle", null, 0.08); }
+          buzz([12, 30, 18]); this.say(tx("+{n} s", { n: RUSH_BONUS }));
+        } else { this.sfx("right"); buzz(18); }
+      } else {
+        run = 0; left -= RUSH_PENALTY * 1000; flash("ru-minus", tx("−{n} s", { n: RUSH_PENALTY }));
+        lastMiss = { deck: this.xDeck, picked: c, higher: other };
+        this.sfx("wrong"); buzz([30, 40, 30]);
+      }
+      draw();
+      const strong = this.el.querySelector(".ru-xstrip .ru-streak b"), film = this.el.querySelector(".ru-filmscore b");
+      if (strong) strong.textContent = String(right);
+      if (film) film.textContent = String(right);
+      if (o.room) { o.room.live = right; o.room.liveTiles = marks.length; o.room.liveMarks = marks; if (this.roomTouched) this.roomTouched(); }
       this.countTile(ok, marks.length === 1);
-      buzz(ok ? 18 : [30, 40, 30]);
       this.say(ok ? tx("Right") : tx("Wrong, {x} is higher", { x: other.label }));
-      this.xWait = setTimeout(() => { busy = false; if (this.xRun !== run) return; if (ok) { streak++; show(); } else end(); }, ok ? 650 : 1700);
+      this.xWait = setTimeout(() => { busy = false; if (this.xRun !== token) return; if (left <= 0) end(); else show(); }, ok ? 450 : 1100);
     };
-    // Classic's own end panel over the last pair.
     const end = () => {
+      if (done) return;
+      done = true;
+      left = 0; since = 0; draw();
       this.stopX();
-      if (o.room && this.roomOver) { this.el.dataset.state = "tot-end"; this.roomOver({ score: streak, tiles: marks.length, marks: marks.slice(), board: false }); return; }
-      const newBest = streak > best0;
-      if (newBest) this.st.set("tot:best:" + lvl + ":" + scope, streak);
-      this.note("end", "tot", scope, streak, { deck: scope && scope !== "all" ? scope : null, tiles: marks.length });
-      if (newBest || (given !== null && streak > given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
-      if (this.gameDone) this.gameDone("tot");
-      const words = beatLine(streak, given) || (newBest && best0 ? tx("New best, up from {n}", { n: best0 }) : Math.max(best0, streak) ? tx("Your best is {n}", { n: Math.max(best0, streak) }) : "");
-      const where = deck0 ? deck0.name : tx("Mix");
-      const text = this.o.title + " · " + tx("Classic") + " · " + where + "\n" + tx("{n} in a row", { n: streak });
-      const link = this.linkWith({ tot: seed, s: streak, cat: scope, lvl: lvl });
       this.el.dataset.state = "tot-end";
-      // The pair that ended it: a fact about one of them, when either has one (both numbers are on the cards above it).
+      if (o.room && this.roomOver) { this.roomOver({ score: right, tiles: marks.length, marks: marks.slice(), board: false }); return; }
+      const newBest = right > best0;
+      if (newBest) this.st.set("rush2:best:" + lvl + ":" + scope, right);
+      this.note("end", "rush", scope, right, { deck: scope && scope !== "all" ? scope : null, tiles: marks.length });
+      if (newBest || (given !== null && right > given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
+      if (this.gameDone) this.gameDone("rush");
+      const words = beatLine(right, given) || (newBest && best0 ? tx("New best, up from {n}", { n: best0 }) : Math.max(best0, right) ? tx("Your best is {n}", { n: Math.max(best0, right) }) : "");
+      const where = deck0 ? deck0.name : tx("Mix");
+      const inTime = tx("{n} right in {s} seconds", { n: right, s: RUSH_TIME });
+      const text = this.o.title + " · " + tx("Rush") + " · " + where + "\n" + inTime + "\n" + tickRow(marks.slice(0, 30));
+      const link = this.linkWith({ rush: seed, s: right, cat: scope, lvl: lvl });
+      // The pair that ended a run: a fact about one of them, when either has one (both numbers are on the cards above it).
       const lesson = lastMiss ? this.factLesson([lastMiss.higher, lastMiss.picked]) : null;
-      this.endPanel({ title: tx("{n} in a row", { n: streak }), sub: words, marks: marks, lesson: lesson, art: newBest || (given !== null && streak > given) ? "trophy" : streak >= 5 ? "medal" : "flag",
+      this.endPanel({ title: tx("{n} right", { n: right }), sub: tx("In {s} seconds", { s: RUSH_TIME }) + (words ? " · " + words : ""), marks: marks, lesson: lesson,
+        art: newBest || (given !== null && right > given) ? "trophy" : right >= 10 ? "medal" : "flag",
         again: () => this.tot({ deck: deck0, level: lvl }),
-        share: [given !== null ? tx("Challenge back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "tot")], mode: "tot" });
-      this.say(tx("{n} in a row", { n: streak }) + ", " + words);
+        share: [given !== null ? tx("Challenge back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "rush")], mode: "rush" });
+      this.say(inTime + (words ? ", " + words : ""));
     };
     this.stopX();
-    this.xRun = run;
+    this.xRun = token;
     this.xCtl = given === null && !o.room ? { level: lvl, placed: () => marks.length, again: (l) => { this.st.set("level", l); this.tot({ deck: deck0, level: l }); } } : null;
     show();
+  };
+
+  // ---- the move to Skala's own address -------------------------------------------------------
+
+  /* His words, 11 Nov 2026: "triviw.vercel.app must keep working and send people to the new address, with a one-tap move
+   * of their streak and records (progress is saved per address)". Progress lives with an address, so it travels in the
+   * link: the old address packs it after a # (never sent to any server), the new one unpacks it and tidies the address.
+   * A device with nothing to carry goes straight there, its link intact. Off until the build knows the new address
+   * (SKALA_HOME, written into config.js); the old addresses are in MOVE_FROM. */
+  const MOVE_FROM = ["triviw.vercel.app"];
+  const b64 = (s) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const unb64 = (s) => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
+  // What a person would miss: streak, records, medals, notebook, settings. Not the long lists of tiles already seen.
+  const carried = (k) => !/^(seen:|dailyMoves:|recent$)/.test(k);
+  const played = (st) => { const s = st.get("stats", {}), k = st.get("streak", null); return (s.games || 0) > 0 || !!(k && (k.n || k.best)); };
+  App.prototype.moveOut = function (stay) {
+    const home = root.SKALA_HOME, from = root.SKALA_MOVE_FROM || MOVE_FROM;
+    if (!home || from.indexOf(location.hostname) < 0) return false;
+    let to;
+    try { to = new URL(home); } catch (e) { return false; }
+    if (to.host === location.host) return false;
+    const go = (data) => location.replace(to.origin + "/" + location.search + (data ? "#move=" + data : ""));
+    if (!played(this.st)) { go(""); return true; }
+    try { if (sessionStorage.getItem("skala:stay")) return false; } catch (e) { /* no session storage: ask */ }
+    const data = {};
+    this.st.keys("").forEach((k) => { if (carried(k)) data[k] = this.st.get(k, null); });
+    const packed = b64(JSON.stringify({ v: 1, d: data }));
+    const s = this.st.get("streak", {}) || {};
+    this.page("move", null, [
+      h("div", { class: "ru-move" },
+        h("span", { class: "ru-brand-mark big" }, T._.bars()),
+        h("h1", { text: tx("Triviw is now Skala") }),
+        h("p", { text: s.n ? tx("Same game, new name: your {n}-day streak and your records come with you", { n: s.n }) : tx("Same game, new name: your records come with you") }),
+        h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "move", text: tx("Go to {site}", { site: to.host }), onclick: () => { this.note("move", null, null); go(packed); } }),
+        h("button", { class: "ru-link", type: "button", "data-act": "move-later", text: tx("Not now"), onclick: () => { try { sessionStorage.setItem("skala:stay", "1"); } catch (e) { /* nothing to remember it in */ } stay(); } }))
+    ]);
+    return true;
+  };
+  App.prototype.moveIn = function () {
+    const m = /[#&]move=([A-Za-z0-9_-]+)/.exec(root.location ? location.hash : "");
+    if (!m) return;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* the address stays as it was */ }
+    let p;
+    try { p = JSON.parse(unb64(m[1])); } catch (e) { return; }
+    if (!p || p.v !== 1 || !p.d || typeof p.d !== "object") return;
+    const fresh = !played(this.st), num = (v) => (typeof v === "number" ? v : 0);
+    Object.keys(p.d).forEach((k) => {
+      if (!carried(k)) return;
+      const v = p.d[k], mine = this.st.get(k, null);
+      if (fresh || mine === null) { this.st.set(k, v); return; }
+      // Played here already: the better of the two, never less than either.
+      if (/(^|:)best(:|$)|^best/.test(k) && typeof v === "number") this.st.set(k, Math.max(num(mine), v));
+      else if (k === "streak" && v && (v.n || 0) > (mine.n || 0)) this.st.set(k, Object.assign({}, v, { best: Math.max(v.best || 0, mine.best || 0) }));
+    });
+    this.moved = true;
   };
 
   // ---- the streak: days you played (his picks, 8 Nov 2026; finished 9 Nov) --------------------
@@ -552,7 +491,7 @@
   };
   // The offline script reads this to word the evening reminder ("your 12-day streak").
   App.prototype.syncStreak = function (s) {
-    try { if (root.caches) caches.open("triviw-meta").then((c) => c.put("/__streak", new Response(JSON.stringify({ n: s.n, last: s.last, best: s.best || 0, words: { streak: [tx("Your {n}-day streak is waiting", { n: "%n" }), tx("One game makes it {n}", { n: "%m" }), tx("A quick game keeps your {n}-day streak going", { n: "%n" })], start: [tx("Today's trivia is waiting"), tx("One quick game today?"), tx("Eight tiles today, can you get them all?")] } }), { headers: { "Content-Type": "application/json" } }))).catch(() => {}); } catch (e) { /* no cache here */ }
+    try { if (root.caches) caches.open("triviw-meta").then((c) => c.put("/__streak", new Response(JSON.stringify({ n: s.n, last: s.last, best: s.best || 0, words: { streak: [tx("Your {n}-day streak is waiting", { n: "%n" }), tx("One game makes it {n}", { n: "%m" }), tx("A quick game keeps your {n}-day streak going", { n: "%n" })], start: [tx("Today's puzzle is waiting"), tx("One quick game today?"), tx("Eight tiles today, can you get them all?")] } }), { headers: { "Content-Type": "application/json" } }))).catch(() => {}); } catch (e) { /* no cache here */ }
   };
 
   // The number, digit by digit, like an odometer: changed digits roll up.
@@ -849,19 +788,19 @@
   App.prototype.nativeRemind = function () {
     if (!Native || !Native.canRemind || !this.st.get("reminder", false)) return;
     const s = this.streak();
-    Native.remindSet(this.playedToday(), s.n > 0 ? tx("Your {n}-day streak is waiting", { n: s.n }) : tx("Today's trivia is waiting"));
+    Native.remindSet(this.playedToday(), s.n > 0 ? tx("Your {n}-day streak is waiting", { n: s.n }) : tx("Today's puzzle is waiting"));
   };
   App.prototype.reminderRow = function (redraw) {
     if (Native && Native.canRemind) {
       const on = !!this.st.get("reminder", false);
       return h("button", { class: "ru-row ru-switch", type: "button", role: "switch", "aria-checked": String(on), "data-act": "reminder",
-        onclick: async (e) => { const b = e.currentTarget; b.disabled = true; if (on) { this.st.set("reminder", false); await Native.remindOff(); } else if (await Native.remindAsk()) { this.st.set("reminder", true); this.nativeRemind(); } else this.say(tx("Turn on notifications for Triviw in your phone's settings")); b.disabled = false; redraw(); } },
+        onclick: async (e) => { const b = e.currentTarget; b.disabled = true; if (on) { this.st.set("reminder", false); await Native.remindOff(); } else if (await Native.remindAsk()) { this.st.set("reminder", true); this.nativeRemind(); } else this.say(tx("Turn on notifications for Skala in your phone's settings")); b.disabled = false; redraw(); } },
         h("span", { class: "tx" }, h("b", { text: tx("Evening reminder") }), h("small", { text: tx("Around 8 pm, if you haven't played that day") })), h("span", { class: "knob", "aria-hidden": "true" }));
     }
     if (!this.cloud || !this.cloud.vapid) return null;
     if (!canPush()) {
       if (!isIOS() || installed()) return null;
-      return h("div", { class: "ru-row", "data-act": "reminder-info" }, h("span", { class: "tx" }, h("b", { text: tx("Evening reminder") }), h("small", { text: tx("Add Triviw to your home screen first") })));
+      return h("div", { class: "ru-row", "data-act": "reminder-info" }, h("span", { class: "tx" }, h("b", { text: tx("Evening reminder") }), h("small", { text: tx("Add Skala to your home screen first") })));
     }
     const on = !!this.st.get("reminder", false) && Notification.permission === "granted";
     return h("button", { class: "ru-row ru-switch", type: "button", role: "switch", "aria-checked": String(on), "data-act": "reminder",
@@ -881,7 +820,7 @@
   App.prototype.reminderOn = async function () {
     try {
       const perm = await Notification.requestPermission();
-      if (perm !== "granted") { this.say(tx("Turn on notifications for Triviw in your phone's settings")); return false; }
+      if (perm !== "granted") { this.say(tx("Turn on notifications for Skala in your phone's settings")); return false; }
       const ok = await this.reminderSave(true);
       if (ok) { this.st.set("reminder", true); this.say(tx("Evening reminder on")); }
       return ok;
@@ -904,10 +843,10 @@
     const mine = this.myDebates();
     this.page("friends", "friends", [
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: tx("Friends") })),
-      // Not the trivia: two party games for a group, so the page says so before anything else.
+      // Not the main game: two party games for a group, so the page says so before anything else.
       h("button", { class: "ru-fcard c-together", type: "button", "data-act": "together", onclick: () => this.together() },
         h("span", { class: "art", "aria-hidden": "true" }, icon(PATH.friends, 84, "currentColor", 1.9)),
-        h("span", { class: "tx" }, h("b", { text: tx("Play together") }), h("small", { text: [tx("Trivia"), tx("Rush"), tx("Classic")].join(", ") })),
+        h("span", { class: "tx" }, h("b", { text: tx("Play together") }), h("small", { text: [tx("Classic"), tx("Rush")].join(", ") })),
         h("span", { class: "go", "aria-hidden": "true" }, tx("Start"), icon(PATH.next, 16, "currentColor", 2.8))),
       this.myRooms ? this.myRooms() : null,
       this.friendsList ? this.friendsList() : null,
@@ -987,7 +926,7 @@
   App.prototype.knowMeReady = function (list, order, name) {
     this.note("play", "knowme", list.id);
     const link = this.linkWith(Object.assign({ k: list.id, o: order.join("") }, name ? { n: name } : {}));
-    const text = tx("How well do you know me? Put my {what} in order", { what: list.what });
+    const text = tx("How well do you know me? Rank my {what}", { what: list.what });
     this.page("knowme-ready", "friends", [
       pageHead(tx("Know me"), back(this)),
       h("h2", { class: "ru-x-h", text: tx("Your {what}", { what: list.what }) }),
@@ -1006,7 +945,7 @@
     this.page("knowme-guess", "friends", [
       pageHead(tx("Know me"), back(this)),
       h("div", { class: "ru-x-banner", text: name ? tx("How well do you know {name}?", { name: name }) : tx("How well do you know your friend?") }),
-      h("h2", { class: "ru-x-h", text: name ? tx("Put {name}'s {what} in order", { name: name, what: list.what }) : tx("Put their {what} in order", { what: list.what }) }),
+      h("h2", { class: "ru-x-h", text: name ? tx("Rank {name}'s {what}", { name: name, what: list.what }) : tx("Rank their {what}", { what: list.what }) }),
       ranker(list.items, (order) => { picked = order; done.disabled = !order; hint.textContent = order ? tx("Pick one again to change it") : allOf(); }, null, true),
       hint,
       done
@@ -1549,8 +1488,11 @@
       else this.knowMe();
       return;
     }
-    if (q.get("rush") && num("rush")) { this.rush({ seed: num("rush"), beat: num("s"), deck: deckOf(q.get("cat")), level: lvl }); return; }
-    if (q.get("tot") && num("tot")) { this.tot({ seed: num("tot"), beat: num("s"), deck: deckOf(q.get("cat")), level: lvl }); }
+    // Rush links: right answers in 60 seconds, the same pairs from the same seed. A link from before 11 Nov 2026's Rush
+    // (the board against a clock) counted the same thing, so its score stays one to beat; the old untimed two-card
+    // game's (tot=) counted a run, so it opens Rush with no score to beat.
+    if (q.get("rush") && num("rush")) { this.tot({ seed: num("rush"), beat: num("s"), deck: deckOf(q.get("cat")), level: lvl }); return; }
+    if (q.get("tot") && num("tot")) { this.tot({ seed: num("tot"), deck: deckOf(q.get("cat")), level: lvl }); }
   };
 
   // ---- the server: Supabase's calls, from the browser, with nothing to install --------------
@@ -1747,7 +1689,7 @@
 
   App.prototype.privacyText = function () {
     return this.cloud
-      ? [this.signInOn() ? tx("Your scores stay on this device unless you sign in") : tx("Your scores stay on this device"), tx("Plays and shares are counted with no names"), tx("Friends you have played with can see if you played today's trivia"), tx("In a game with friends, your first name and score are shared with them and deleted after 7 days")]
+      ? [this.signInOn() ? tx("Your scores stay on this device unless you sign in") : tx("Your scores stay on this device"), tx("Plays and shares are counted with no names"), tx("Friends you've played with can see if you played today's puzzle"), tx("In a game with friends, your first name and score are shared with them and deleted after 7 days")]
       : [tx("Your scores stay on this device")];
   };
 

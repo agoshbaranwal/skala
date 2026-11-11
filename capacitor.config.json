@@ -1,12 +1,12 @@
 {
-  "appId": "com.agoshbaranwal.triviw",
-  "appName": "Triviw",
+  "appId": "com.agoshbaranwal.skala",
+  "appName": "Skala",
   "webDir": "site",
   "backgroundColor": "#4B2FD0",
   "ios": {
     "contentInset": "never",
     "backgroundColor": "#4B2FD0",
-    "scheme": "Triviw",
+    "scheme": "Skala",
     "limitsNavigationsToAppBoundDomains": false
   },
   "plugins": {

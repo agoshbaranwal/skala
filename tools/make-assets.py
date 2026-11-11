@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Every icon and splash screen the stores and browsers ask for, drawn from the mark (logo C:
-a white bar over a yellow stem on violet). Run after changing the mark:  python3 tools/make-assets.py
+"""Every icon and splash screen the stores and browsers ask for, drawn from Skala's mark (his pick, 11 Nov 2026: three
+tiles stacked in order, each wider than the one above, the widest yellow; white on violet). Run after changing the mark:
+python3 tools/make-assets.py
 
   icons/icon-192.png, icon-512.png        purpose "any": the rounded mark on a clear corner
-  icons/maskable-192.png, maskable-512.png full-bleed violet, the T inside Android's safe circle
-  icons/monochrome-512.png                 the T alone, white on clear (Android's themed icons)
+  icons/maskable-192.png, maskable-512.png full-bleed violet, the mark inside Android's safe circle
+  icons/monochrome-512.png                 the mark alone, white on clear (Android's themed icons)
   icons/apple-180.png                      full-bleed: iOS rounds the corners itself
   icons/favicon-32.png                     for browsers without SVG favicons
   icons/shortcut-*.png                     the home screen's long-press shortcuts
@@ -20,12 +21,15 @@ SS = 4  # draw big, shrink smooth
 def rr(d, box, r, fill):
     d.rounded_rectangle(box, radius=r, fill=fill)
 
+# The mark's tiles on a 96 square: x, y, width, height, radius, and whether it is the yellow one (src/ui.js MARK).
+MARK = [(30, 16, 36, 17, 7, False), (22, 39, 52, 17, 7, False), (14, 62, 68, 17, 7, True)]
+
 def tee(d, cx, cy, s, bar=WHITE, stem=SUN):
-    """The T of the mark, centred on (cx, cy), s = size of the 96-unit mark."""
+    """The mark's three tiles, centred on (cx, cy), s = size of the 96-unit mark."""
     u = s / 96
-    ox, oy = cx - 48 * u, cy - 48.5 * u
-    rr(d, (ox + 16 * u, oy + 18 * u, ox + 80 * u, oy + 40 * u), 8 * u, bar)
-    rr(d, (ox + 37 * u, oy + 45 * u, ox + 59 * u, oy + 79 * u), 8 * u, stem)
+    ox, oy = cx - 48 * u, cy - 47.5 * u
+    for x, y, w, h, r, sun in MARK:
+        rr(d, (ox + x * u, oy + y * u, ox + (x + w) * u, oy + (y + h) * u), r * u, stem if sun else bar)
 
 def canvas(w, h, bg=(0, 0, 0, 0)):
     im = Image.new("RGBA", (w * SS, h * SS), bg)

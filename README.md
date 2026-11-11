@@ -1,6 +1,7 @@
-# Triviw
+# Skala
 
-(First called RankUp; renamed on 8 Nov 2026. Saved progress keeps its old internal name, so nobody loses theirs.)
+(First called RankUp, then Triviw on 8 Nov 2026, then Skala on 11 Nov 2026: ROUND12.md. Saved progress keeps its old
+internal name, so nobody loses theirs.)
 
 Put things in order. Each tile hides a number (a price, a speed, a height...);
 place it on the winding path where you think it belongs, highest at the top.
@@ -9,7 +10,7 @@ hops to where it belongs and costs a heart. Easy deals well-known things, Medium
 obscure things with numbers right next to each other; medals for streaks in every
 category; a daily puzzle that is the same for everyone.
 
-It also teaches: each reveal compares the tile with its neighbour and gives a fact, tiles you miss
+It also teaches: each reveal gives the tile's fact (no comparisons since Round 11), tiles you miss
 wait in a notebook and come back later. World Tour changes category every 5 tiles. Every 5 in a row
 earns a star, spent to skip a tile or get a hint. One link challenges a friend to the same tiles.
 A game left midway carries on where it was; every past daily puzzle can be played; You shows your

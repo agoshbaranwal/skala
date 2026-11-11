@@ -7,10 +7,10 @@ import zlib from "node:zlib";
 import { createHash } from "node:crypto";
 
 const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(1) + " KB (" + (zlib.gzipSync(s).length / 1024).toFixed(1) + " KB gzipped)";
-const banner = "/*! Triviw — put things in order. (c) Agosh Baranwal. */\n";
+const banner = "/*! Skala — put things in order. (c) Agosh Baranwal. */\n";
 
 // Each language is one file, fetched only by players who use it: the words of the game and every tile (i18n/<code>.json).
-const PREVIEW_WORDS = ["World Tour", "Rush", "Trivia", "Classic", "Cricket", "Football", "Bollywood", "K-pop", "You", "{game} trivia", "Mixed trivia", "Let's try our hand at {game} trivia", "Let's try our hand at mixed trivia", "{name} invited you", "Today's trivia", "Eight tiles today, can you get them all?", "Can you beat {n}?", "How well do you know {name}?", "Know me", "See if friends can guess your favourites", "Settle it", "Everyone ranks it, see who's the odd one out"];
+const PREVIEW_WORDS = ["World Tour", "Rush", "Classic", "Cricket", "Football", "Bollywood", "K-pop", "You", "{game} puzzle", "Mixed puzzle", "{game} puzzle: who gets more right?", "Mixed puzzle: who gets more right?", "{name} invited you", "Today's puzzle", "Eight tiles today, can you get them all?", "Can you beat {n}?", "How well do you know {name}?", "Know me", "See if friends can guess your favourites", "Settle it", "Everyone ranks it, see who's the odd one out"];
 const langs = fs.existsSync("i18n") ? fs.readdirSync("i18n").filter((f) => /^[a-z]{2}\.json$/.test(f)) : [];
 const langFiles = Object.fromEntries(langs.map((f) => [f.slice(0, 2), JSON.stringify(JSON.parse(fs.readFileSync("i18n/" + f, "utf8")))]));
 const langStamp = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);
@@ -73,7 +73,12 @@ const cloudUrl = process.env.TRIVIW_SUPABASE_URL || envFile.TRIVIW_SUPABASE_URL 
 const cloudKey = process.env.TRIVIW_SUPABASE_ANON_KEY || envFile.TRIVIW_SUPABASE_ANON_KEY || "";
 const vapid = process.env.TRIVIW_VAPID_PUBLIC || envFile.TRIVIW_VAPID_PUBLIC || "";
 const config = "window.TRIVIW_CLOUD = " + (cloudUrl && cloudKey ? JSON.stringify(Object.assign({ url: cloudUrl, key: cloudKey }, vapid ? { vapid: vapid } : {})) : "null") + ";\n";
-fs.writeFileSync("config.js", config);
+// Skala's own address (11 Nov 2026): once set, triviw.vercel.app hands people over to it with their progress (src/more.js,
+// moveOut). SKALA_MOVE_FROM (comma-separated hosts) is only for testing the handover on this Mac.
+const skalaHome = process.env.SKALA_HOME || envFile.SKALA_HOME || "";
+const moveFrom = process.env.SKALA_MOVE_FROM || envFile.SKALA_MOVE_FROM || "";
+const configAll = config + (skalaHome ? "window.SKALA_HOME = " + JSON.stringify(skalaHome) + ";\n" : "") + (moveFrom ? "window.SKALA_MOVE_FROM = " + JSON.stringify(moveFrom.split(",").map((s) => s.trim()).filter(Boolean)) + ";\n" : "");
+fs.writeFileSync("config.js", configAll);
 fs.mkdirSync("dist", { recursive: true });
 fs.writeFileSync("dist/rankup.js", js);
 fs.writeFileSync("dist/rankup.css", css);
@@ -93,7 +98,7 @@ const page0 = fs.readFileSync("index.html", "utf8")
 // The version of everything a player gets (the page, the game, its styles, categories and settings), written into the page,
 // so an open page can ask the site whether a newer one is out (11 Nov 2026: an Android kept an old version), and used as
 // the offline copy's name.
-const version = stamp(page0 + css + js + decks + config);
+const version = stamp(page0 + css + js + decks + configAll);
 const page = page0.replace('<meta name="triviw-version" content="">', '<meta name="triviw-version" content="' + version + '">');
 if (!page.includes(version)) { console.error("build refused: index.html has no <meta name=\"triviw-version\"> to fill"); process.exit(1); }
 fs.writeFileSync("index.html", page);

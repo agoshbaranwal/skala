@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Triviw",
-  "short_name": "Triviw",
+  "name": "Skala",
+  "short_name": "Skala",
   "description": "A daily trivia game: put things in order by price, speed, height, year and more. A new one every day, 61 categories, three ways to play, and a streak to keep.",
   "lang": "en",
   "dir": "ltr",
@@ -30,6 +30,6 @@
     { "src": "/shots/phone-home.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Today's trivia and every category on the home" },
     { "src": "/shots/phone-game.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Put the tile where it belongs on the path" },
     { "src": "/shots/phone-streak.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Keep your streak going, one game a day" },
-    { "src": "/shots/desktop-home.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Triviw on a computer" }
+    { "src": "/shots/desktop-home.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Skala on a computer" }
   ]
 }

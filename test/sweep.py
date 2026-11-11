@@ -135,7 +135,7 @@ for lang in LANGS:
                 click(c, ".ru-help:not(.ru-gear)", .3); scan("help"); c.eval("const b=document.querySelector('.ru-hints-card button');if(b)b.click();return 1"); time.sleep(.2)
                 click(c, "[data-act=exit]", .5); time.sleep(.2); scan("home-continue")
                 boot(c, lang); go(c, "price", "rush", .6); gap(c, 2); scan("rush-game")
-                boot(c, lang); go(c, "calories", "tot", .6); scan("higher-game")
+                boot(c, lang); go(c, "calories", "rush", .6); scan("higher-game")
                 boot(c, lang); go(c, "weight", "classic", .6)
                 for i in range(4):
                     if c.eval("return document.querySelector('.ru').dataset.state") == "over": break
@@ -156,6 +156,6 @@ for lang in LANGS:
                 time.sleep(1.2); c.eval("const m=document.querySelector('[data-act=moment-continue]');if(m)m.click();return 1"); time.sleep(1.0)
                 need(c, ".ru-stand.hard .ru-standline" if mode == "hard" else ".ru-stand .ru-standchip", "daily-end-" + mode); scan("daily-end-" + mode)
             boot(c, lang); click(c, ".ru-tab[data-tab=friends]", 1.0); need(c, ".ru-friendlist:not([hidden]) .ru-poke", "friends-list"); scan("friends-list")
-            boot(c, lang, {"film": True}); go(c, "calories", "tot"); need(c, ".ru[data-film=true] .ru-filmurl", "higher-film"); scan("higher-film")
+            boot(c, lang, {"film": True}); go(c, "calories", "rush"); need(c, ".ru[data-film=true] .ru-filmurl", "higher-film"); scan("higher-film")
     json.dump(found, open("%s/sw/%s.json" % (HERE, lang), "w"), ensure_ascii=False, indent=0)
     print(lang, sum(len(v) for v in found.values()), "findings", "%.0fs" % (time.time() - t0), flush=True)

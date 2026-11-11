@@ -7,8 +7,8 @@ sys.path.insert(0, HERE)
 from cdp import Chrome
 from PIL import Image
 OUT = os.path.join(ROOT, "og"); os.makedirs(OUT, exist_ok=True)
-SHOTS = [("today", "Today's trivia", "Eight tiles today, can you get them all?"), ("settle", "Settle it", "Rank it together, find the odd one out"), ("knowme", "How well do you know me?", "Put these in my order")]
-SHOTS += [("room", "Let's try our hand at trivia", ""), ("neutral", "Triviw", "")]
+SHOTS = [("today", "Today's puzzle", "Eight tiles today, can you get them all?"), ("settle", "Settle it", "Rank it together, find the odd one out"), ("knowme", "How well do you know me?", "Rank these my way")]
+SHOTS += [("room", "Mixed puzzle: who gets more right?", ""), ("neutral", "Skala", "")]
 SHOTS += [("beat-%d" % n, "Can you beat %d?" % n, "") for n in range(1, 31)]
 with Chrome(1200, 630) as c:
     c.resize(1200, 630, dpr=1)

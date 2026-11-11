@@ -4,8 +4,8 @@
  * The game's own files always come from the network first, so a new version is
  * never held back (a phone kept a two-rounds-old game on 7 Nov 2026). The saved
  * copy is used only with no connection, or after 4 seconds without an answer. */
-const CACHE = "rankup-bc34d409e3";
-const FILES = ["./","config.js","dist/rankup.css?v=36a6b7a40e","dist/rankup.js?v=ff614a4ae0","dist/decks.json?v=a2544db275","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fonts/rubik-cyrillic-wght-normal.woff2","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
+const CACHE = "rankup-29b1bde297";
+const FILES = ["./","config.js","dist/rankup.css?v=525d883f93","dist/rankup.js?v=2ed936b44a","dist/decks.json?v=a2544db275","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fonts/rubik-cyrillic-wght-normal.woff2","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
 
 // Never all or nothing (11 Nov 2026: an Android kept an old version): on a poor connection one file that fails to save
 // must not keep a phone on the old copy. What fails is fetched again when the game asks for it.
@@ -58,13 +58,13 @@ self.addEventListener("fetch", (e) => {
 // same one every evening (Duolingo's finding), and nothing guilts.
 const REMIND = {
   streak: ["Your %n-day streak is waiting", "One game makes it %m", "A quick game keeps your %n-day streak going"],
-  start: ["Today's trivia is waiting", "One quick game today?", "Eight tiles today, can you get them all?"]
+  start: ["Today's puzzle is waiting", "One quick game today?", "Eight tiles today, can you get them all?"]
 };
 self.addEventListener("push", (e) => {
   e.waitUntil(caches.open("triviw-meta").then((c) => c.match("/__streak")).then((r) => (r ? r.json() : null)).catch(() => null).then((s) => {
     const n = (s && s.n) || 0, words = (s && s.words) || REMIND, pool = n >= 3 ? words.streak : words.start;
     const body = pool[Math.floor(Math.random() * pool.length)].replace("%n", n).replace("%m", n + 1);
-    return self.registration.showNotification("Triviw", { body: body, icon: "icons/icon-192.png", badge: "icons/monochrome-512.png", tag: "streak", renotify: false, data: { url: "./?p=today" } });
+    return self.registration.showNotification("Skala", { body: body, icon: "icons/icon-192.png", badge: "icons/monochrome-512.png", tag: "streak", renotify: false, data: { url: "./?p=today" } });
   }));
 });
 self.addEventListener("notificationclick", (e) => {

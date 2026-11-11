@@ -1,8 +1,8 @@
 {
-  "packageId": "com.agoshbaranwal.triviw",
+  "packageId": "com.agoshbaranwal.skala",
   "host": "triviw.vercel.app",
-  "name": "Triviw: Put Things in Order",
-  "launcherName": "Triviw",
+  "name": "Skala: Put Things in Order",
+  "launcherName": "Skala",
   "display": "standalone",
   "orientation": "portrait",
   "themeColor": "#4B2FD0",

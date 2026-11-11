@@ -1,9 +1,9 @@
-/* Triviw — the screens. Needs engine.js loaded first (RankUpEngine; the engine kept
+/* Skala (once Triviw) — the screens. Needs engine.js loaded first (RankUpEngine; the engine kept
  * its first name inside, players never see it).
  *
  *   Triviw.mount(element, {      (RankUp.mount still works)
  *     decks: [deckObject, ...]   or  decksUrl: "decks/index.json",
- *     title: "Triviw",           // name on the home screen and in shared results
+ *     title: "Skala",            // name on the home screen and in shared results
  *     storage: "rankup",         // keeps scores and settings apart per site
  *     theme: "light",            // first visit only; the player's choice wins after that
  *     daily: true, dailyLength: 8,
@@ -136,12 +136,20 @@
   function icon(d, size, stroke, width) {
     return s("svg", { viewBox: "0 0 24 24", width: size, height: size, fill: "none", stroke: stroke || "#1B1530", "stroke-width": width || 2.4, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }, s("path", { d: d }));
   }
-  // The mark (his pick C, 8 Nov 2026): a T made of two tiles. It takes its colours from the world (src/rankup.css .ru-logo).
+  /* The mark (his pick, 11 Nov 2026, with the name Skala): three tiles stacked in order, each wider than the one above,
+   * the widest yellow. [x, y, width, height, radius, ink] on a 96 square with corners of 22: "tp" takes the world's
+   * colour (white on violet where the square is violet), "st" is always yellow. The icons, the loading screen and the
+   * share pictures draw the same numbers (scripts/make-icons.py, index.html). */
+  const MARK = [[30, 16, 36, 17, 7, "tp"], [22, 39, 52, 17, 7, "tp"], [14, 62, 68, 17, 7, "st"]];
   function bars() {
-    return s("svg", { class: "ru-logo", viewBox: "0 0 96 96", "aria-hidden": "true" },
-      s("rect", { class: "bg", width: 96, height: 96, rx: 22 }),
-      s("rect", { class: "tp", x: 16, y: 18, width: 64, height: 22, rx: 8 }),
-      s("rect", { class: "st", x: 37, y: 45, width: 22, height: 34, rx: 8 }));
+    return s.apply(null, ["svg", { class: "ru-logo", viewBox: "0 0 96 96", "aria-hidden": "true" }, s("rect", { class: "bg", width: 96, height: 96, rx: 22 })]
+      .concat(MARK.map(([x, y, w, hh, r, k]) => s("rect", { class: k, x: x, y: y, width: w, height: hh, rx: r }))));
+  }
+  // The name and the address on the share pictures: the game's own (set at mount), never written out twice.
+  const brand = { name: "Skala", site: () => location.host };
+  function drawMark(box, mx, my, u, bg, ink) {
+    box(mx, my, 96 * u, 96 * u, 22 * u, bg);
+    MARK.forEach(([x, y, w, hh, r, k]) => box(mx + x * u, my + y * u, w * u, hh * u, r * u, k === "st" ? "#FFD23F" : ink));
   }
   // A category's window: its own colours and pattern, its drawing. The same card everywhere it appears.
   function win(id, size) {
@@ -217,10 +225,21 @@
 
   // ---- the app -----------------------------------------------------------
 
+  // The first screen: saved progress and counts (more.js), the home, then whatever the link asked for.
+  function begin() {
+    if (this.ready) this.ready();
+    this.home();
+    this.openChallenge();
+    if (this.openLink) this.openLink(); // a link to today's puzzle, a debate, a friend's score
+  }
+
   function App(el, opts) {
     this.el = el;
-    this.o = Object.assign({ title: "Triviw", storage: "rankup", daily: true, dailyLength: 8, epoch: "2026-11-01", theme: "light", install: false, reportEmail: "" }, opts || {});
+    this.o = Object.assign({ title: "Skala", storage: "rankup", daily: true, dailyLength: 8, epoch: "2026-11-01", theme: "light", install: false, reportEmail: "" }, opts || {});
     this.st = store(this.o.storage);
+    if (this.moveIn) this.moveIn(); // progress carried over from the old address, before anything reads it
+    brand.name = this.o.title;
+    brand.site = () => (this.siteName ? this.siteName() : location.host);
     vibrateOn = this.st.get("vibrate", true) !== false;
     // Less motion: the player's own choice in Settings, else the site's, else the device's.
     const mq = root.matchMedia ? root.matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -268,6 +287,7 @@
 
   /* The back button (Android's, a browser's, a swipe): it steps back through the game instead of
    * leaving it. A pop-up closes; a game or an inner page goes home; only at home does it leave. */
+  App.prototype.begin = begin;
   App.prototype.wireBack = function () {
     if (!root.history || !history.pushState || !root.addEventListener) return;
     try { history.replaceState({ ru: "root" }, ""); } catch (e) { return; }
@@ -330,12 +350,11 @@
       });
       if (!this.decks.length) throw new Error("no playable decks");
       I.applyDecks(this.decks);
-      if (this.ready) this.ready(); // the parts added by more.js: saved progress, counts
-      this.home();
-      this.openChallenge();
-      if (this.openLink) this.openLink(); // a link to today's puzzle, a debate, a friend's score
+      // The old address, once the new one is known: it hands over (more.js, moveOut) before anything else shows.
+      if (this.moveOut && this.moveOut(() => this.begin())) return;
+      this.begin();
     } catch (err) {
-      console.error("Triviw:", err);
+      console.error("Skala:", err);
       this.el.dataset.state = "error";
       this.screen.replaceChildren(h("div", { class: "ru-error" },
         h("p", { text: tx("The cards didn't load") }),
@@ -507,7 +526,7 @@
 
 
   /* Home (his picks, 11 Nov 2026). "Every card is a game": one kind of button, so a newcomer has nothing to compare. The
-   * date, what the game is, today's trivia with a peek at its first tiles, four topics everyone knows as posters, then
+   * date, what the game is, today's puzzle with a peek at its first tiles, four topics everyone knows as posters, then
    * more topics and playing with a friend. A white page with the posters' colours (his pick: Clean white's layout with
    * the Posters' colours). A topic opens its categories; a category opens a sheet for how to play and how hard. */
   // Each colour is the brightest that keeps white text readable (4.5:1, test/play.py measures it).
@@ -555,7 +574,11 @@
   };
   // A long word ("Erscheinungsjahre") gets a little smaller rather than broken in two, in every language; again once the fonts are in.
   App.prototype.fitPosters = function () {
-    const run = () => this.el.querySelectorAll(".ru-poster").forEach((p) => { const n = p.querySelector(".nm"), l = p.querySelector(".ln"); if (n) fitName(n, 15); if (l) fitName(l, 10); });
+    const run = () => {
+      this.el.querySelectorAll(".ru-poster").forEach((p) => { const n = p.querySelector(".nm"), l = p.querySelector(".ln"); if (n) fitName(n, 15); if (l) fitName(l, 10); });
+      this.el.querySelectorAll(".ru-today h2").forEach((n) => fitName(n, 15)); // "Головоломка дня" on a 320 phone
+    };
+    run(); // at once (a busy phone's next frame can be late), then again as the page settles and once the fonts are in
     requestAnimationFrame(run);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(run));
   };
@@ -631,9 +654,12 @@
     const lvls = h("div", { class: "ru-pslvls", role: "radiogroup", "aria-label": tx("Difficulty") });
     const drawWays = () => ways.replaceChildren.apply(ways, Object.keys(WAYS).map((k) => h("button", { class: "ru-psway", type: "button", role: "radio", "aria-checked": String(k === way), "data-way": k,
       onclick: () => { way = k; drawWays(); this.tick(); } }, h("span", { class: "pic" }, art(WAYS[k].art, 30)), h("span", { class: "tx" }, h("b", { text: WAYS[k].name }), h("small", { text: WAYS[k].line })))));
-    const drawLvls = () => lvls.replaceChildren.apply(lvls, Object.keys(E.LEVELS).map((l) => h("button", { class: "ru-pslvl", type: "button", role: "radio", "aria-checked": String(l === lvl), "data-level": l,
+    const drawLvls = () => {
+      lvls.replaceChildren.apply(lvls, Object.keys(E.LEVELS).map((l) => h("button", { class: "ru-pslvl", type: "button", role: "radio", "aria-checked": String(l === lvl), "data-level": l,
       onclick: (e) => { if (l === lvl) return; lvl = l; this.st.set("level", l); drawLvls(); this.recolour(e.currentTarget); this.say(tx("Difficulty: {level}", { level: LEVEL_NAMES[l] })); } },
       h("b", { text: LEVEL_NAMES[l] }), h("small", { text: LEVEL_TEXT[l] }))));
+      if (lvls.isConnected) lvls.querySelectorAll("b, small").forEach((n) => fitName(n, 9.5)); // redrawn after a tap: fitted again
+    };
     drawWays(); drawLvls();
     const go = (e) => {
       this.st.set("way", way);
@@ -648,7 +674,9 @@
       this.together ? h("button", { class: "ru-link ru-sheetalt", type: "button", "data-act": "together", onclick: () => { close(); this.together({ mode: way, deck: dk ? dk.id : null }); } }, icon(PATH.friends, 18, "currentColor", 2.3), h("span", { text: tx("Play with a friend") })) : null);
     close = this.overlay(panel, null, false);
     // A long word ("Малоизвестные" on a 320 phone) gets a little smaller, never cut.
-    requestAnimationFrame(() => panel.querySelectorAll(".ru-pslvl b, .ru-pslvl small").forEach((n) => fitName(n, 9.5)));
+    const fitLevels = () => panel.querySelectorAll(".ru-pslvl b, .ru-pslvl small").forEach((n) => fitName(n, 9.5));
+    fitLevels(); requestAnimationFrame(fitLevels);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLevels);
     const play = panel.querySelector(".ru-psplay");
     if (play) play.focus({ preventScroll: true });
   };
@@ -735,17 +763,19 @@
 
   // ---- the one game, three ways to play -----------------------------------------------------
 
-  // Inside names stay so saved bests carry over (his names, 10 Nov 2026: "Trivia, Rush and Classic"): "classic" is
-  // the board game, now called Trivia; "tot" is the two-card game (his "this or that", then Higher), now called Classic.
+  /* Two ways to play (his words, 11 Nov 2026: "Only two modes. Classic and Rush. Rush is not a timed classic. Rather this
+   * third mode with timer will be rush"): "classic" is the path, three mistakes and you're out; "rush" is the two cards
+   * against a clock (its screen keeps the inside name "tot"). The timed path and the untimed two cards are gone; a way
+   * saved before then ("tot") is Rush now. */
   const WAYS = {
-    classic: { art: "classic", get name() { return tx("Trivia"); }, get top() { return tx("Put things in order"); }, get line() { return tx("Three mistakes and you're out"); } },
-    rush: { art: "rush", get name() { return tx("Rush"); }, get top() { return tx("Put things in order"); }, get line() { return tx("How many in 60 seconds?"); } },
-    tot: { art: "higher", get name() { return tx("Classic"); }, get top() { return tx("Two things at a time"); }, get line() { return tx("Pick the higher one till you miss"); } }
+    classic: { art: "classic", get name() { return tx("Classic"); }, get line() { return tx("Three mistakes and you're out"); } },
+    rush: { art: "rush", get name() { return tx("Rush"); }, get line() { return tx("How many in 60 seconds?"); } }
   };
-  App.prototype.way = function () { const w = this.st.get("way", "classic"); return WAYS[w] ? w : "classic"; };
+  const wayName = (w) => (WAYS[w === "tot" ? "rush" : w] || WAYS.classic).name;
+  App.prototype.way = function () { const w = this.st.get("way", "classic"); return w === "tot" ? "rush" : WAYS[w] ? w : "classic"; };
   /* The whole app wears the world of the difficulty (his ruling, 11 Nov 2026: the colour that followed the mode follows the
    * difficulty now): Easy teal, Medium purple, Hard crimson, the three colours he picked in Round 10. A game wears its own
-   * difficulty (today's trivia is Medium); a page wears the one chosen. The home is white. `w` is still the mode: some
+   * difficulty (today's puzzle is Medium); a page wears the one chosen. The home is white. `w` is still the mode: some
    * screens differ by mode, never in colour. */
   App.prototype.skin = function (w) {
     const el = this.el;
@@ -779,22 +809,18 @@
     this.st.set("recent", [dk.id].concat(this.st.get("recent", []).filter((id) => id !== dk.id)).slice(0, 8));
     const w = this.way();
     this.zoom(from, () => {
-      if (w === "rush" && this.rush) this.rush({ deck: dk });
-      else if (w === "tot" && this.tot) this.tot({ deck: dk });
+      if (w === "rush" && this.tot) this.tot({ deck: dk });
       else this.start(dk, false);
     });
   };
-  // Every category at once: in Classic that is the World Tour, else a new category each turn.
+  // Every category at once: in Classic that is the World Tour, in Rush a new category each pair.
   App.prototype.playMix = function () {
     if (this.el.dataset.state === "home") this.homeY = root.scrollY;
-    const w = this.way();
-    if (w === "rush" && this.rush) this.rush({});
-    else if (w === "tot" && this.tot) this.tot({});
-    else this.startTour();
+    if (this.way() === "rush" && this.tot) this.tot({}); else this.startTour();
   };
+  // Rush's bests start again on 11 Nov 2026 ("rush2"): the old Rush was the path against a clock, a different game.
   App.prototype.bestIn = function (w, level, scope) {
-    if (w === "rush") return this.st.get("rush:best:" + level + ":" + scope, 0);
-    if (w === "tot") return this.st.get("tot:best:" + level + ":" + scope, 0);
+    if (w === "rush") return this.st.get("rush2:best:" + level + ":" + scope, 0);
     return scope === "all" ? this.tourBest(level) : this.deckBest(level, scope);
   };
 
@@ -845,14 +871,14 @@
     w = w || this.way();
     const best = this.bestIn(w, level, dk.id), medal = w === "classic" ? MEDALS.find(([n]) => best >= n) : null;
     return h("button", { class: "ru-cat", type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": this.findWords(dk, group),
-      "aria-label": dk.name + (dk.top && dk.bottom ? ": " + rangeOf(dk) : "") + (best ? ", " + (w === "rush" ? tx("best {n} right in Rush", { n: best }) : w === "tot" ? tx("best {n} in a row in Classic", { n: best }) : tx("best {n} in a row", { n: best })) + (medal ? ", " + medalName(medal[1]) : "") : ""),
+      "aria-label": dk.name + (dk.top && dk.bottom ? ": " + rangeOf(dk) : "") + (best ? ", " + (w === "rush" ? tx("best {n} right in Rush", { n: best }) : tx("best {n} in a row", { n: best })) + (medal ? ", " + medalName(medal[1]) : "") : ""),
       "data-quick": quick ? "true" : null, onclick: (e) => this.playSheet(dk, e.currentTarget) },
       win(dk.id, 64),
       h("span", { class: "ru-cat-name", "data-long": dk.name.length > (I.lang === "en" ? 17 : 13) ? "true" : null, text: dk.name }),
       medal ? h("span", { class: "ru-medal", "data-m": medal[1], text: String(best) }) : null);
   };
 
-  /* Today's trivia (his pick, 11 Nov 2026): a peek at the puzzle itself, its first three tiles waiting on the path with
+  /* Today's puzzle (his pick, 11 Nov 2026): a peek at the puzzle itself, its first three tiles waiting on the path with
    * their numbers hidden, then its name, what it orders, and Play. Once played: the numbers, your score, Share. */
   App.prototype.todayCard = function () {
     const day = E.utcDay(), deck = this.dailyDeck(day), no = E.dayNumber(day, this.o.epoch);
@@ -863,9 +889,9 @@
     const sub = result ? tx("{a} of {b}", { a: result.score, b: result.length }) : going ? tx("{a} of {b} placed", { a: moves.length, b: this.o.dailyLength }) : deck.top && deck.bottom ? rangeOf(deck) : deck.name;
     const btn = result
       ? h("button", { class: "ru-btn ru-btn-primary", type: "button", text: tx("Share"), "data-act": "daily-share", onclick: (e) => this.share(this.dailyShare(no, shown || deck, result), e.currentTarget) })
-      : h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-play": "daily", text: going ? tx("Continue") : tx("Play"), "aria-label": going ? tx("Continue today's trivia: {deck}", { deck: deck.name }) : tx("Play today's trivia: {deck}", { deck: deck.name }), onclick: (e) => this.zoom(e.currentTarget.closest(".ru-today"), () => this.start(deck, true)) });
-    return h("section", { class: "ru-today" + (result ? " done" : ""), "aria-label": tx("Today's trivia") }, peek,
-      h("div", { class: "low" }, h("div", { class: "tx" }, h("h2", { text: tx("Today's trivia") }), h("span", { class: "sub", text: sub })), h("div", { class: "act" }, btn)));
+      : h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-play": "daily", text: going ? tx("Continue") : tx("Play"), "aria-label": going ? tx("Continue today's puzzle: {deck}", { deck: deck.name }) : tx("Play today's puzzle: {deck}", { deck: deck.name }), onclick: (e) => this.zoom(e.currentTarget.closest(".ru-today"), () => this.start(deck, true)) });
+    return h("section", { class: "ru-today" + (result ? " done" : ""), "aria-label": tx("Today's puzzle") }, peek,
+      h("div", { class: "low" }, h("div", { class: "tx" }, h("h2", { text: tx("Today's puzzle") }), h("span", { class: "sub", text: sub })), h("div", { class: "act" }, btn)));
   };
   // The first three tiles of a day's puzzle, dealt exactly as the game deals them.
   App.prototype.dailyPeek = function (day, deck) {
@@ -931,7 +957,7 @@
     s.tiles = (s.tiles || 0) + 1;
     if (res.correct) s.right = (s.right || 0) + 1;
     // A game counts once, at its first tile; a World Tour is one game, not eight.
-    if (g.placements.length === 1 && !(this.mode === "tour" && this.tour.at > 0) && !(this.mode === "rush" && this.rushRun && this.rushRun.round > 1)) s.games = (s.games || 0) + 1;
+    if (g.placements.length === 1 && !(this.mode === "tour" && this.tour.at > 0)) s.games = (s.games || 0) + 1;
     if (!s.since) s.since = E.utcDay();
     this.st.set("stats", s);
   };
@@ -981,8 +1007,8 @@
       h("div", { class: "ru-ystats" }, stat(s.games, tnw(s.games, "game played", "games played")), stat(s.tiles, tnw(s.tiles, "tile placed", "tiles placed")), stat(pct, tx("placed right"))),
       h("div", { class: "ru-yhead" }, h("h2", { text: tx("Bests and medals") }), levels),
       h("section", { class: "ru-card ru-bests", "aria-label": tx("Your bests at {level}", { level: LEVEL_NAMES[lv] }) },
-        best(tx("Trivia"), this.bestFor(lv), tx("in a row")), best(tx("World Tour"), this.tourBest(lv), tx("tiles right")),
-        best(tx("Rush"), bestOf("rush:best:"), tx("in 60 seconds")), best(tx("Classic"), bestOf("tot:best:"), tx("in a row"))),
+        best(tx("Classic"), this.bestFor(lv), tx("in a row")), best(tx("World Tour"), this.tourBest(lv), tx("tiles right")),
+        best(tx("Rush"), bestOf("rush2:best:"), tx("in 60 seconds"))),
       h("section", { class: "ru-card ru-medalcase", "aria-label": tx("Medals at {level}", { level: LEVEL_NAMES[lv] }) },
         h("div", { class: "hd" },
           h("p", null, rich("{count} categories with a medal", { count: h("b", { text: tx("{a} of {b}", { a: won.gold + won.silver + won.bronze, b: this.decks.length }) }) })),
@@ -990,8 +1016,8 @@
         h("div", { class: "ru-case" }, items),
         h("p", { class: "ru-small", text: tx("Bronze at {a} in a row, silver at {b}, gold at {c}", { a: MEDALS[2][0], b: MEDALS[1][0], c: MEDALS[0][0] }) })),
       h("div", { class: "ru-card ru-rowcard" },
-        h("p", null, rich("{a} daily trivia played, {b} perfect", { a: h("b", { text: String(s.dailies) }), b: h("b", { text: String(s.perfect) }) })),
-        h("button", { class: "ru-btn", type: "button", "data-act": "archive", text: tx("Past trivia"), onclick: () => this.archive("you") })),
+        h("p", null, rich("{a} daily puzzles played, {b} perfect", { a: h("b", { text: String(s.dailies) }), b: h("b", { text: String(s.perfect) }) })),
+        h("button", { class: "ru-btn", type: "button", "data-act": "archive", text: tx("Past puzzles"), onclick: () => this.archive("you") })),
       h("div", { class: "ru-card ru-rowcard" },
         h("p", null, rich("{a} learned, {b} to practise", { a: h("b", { text: plural(s.learned, "tile", "tiles") }), b: h("b", { text: String(waiting) }) })),
         h("button", { class: "ru-btn", type: "button", "data-act": "to-notebook", text: tx("See them"), onclick: () => this.notebook() })),
@@ -1050,7 +1076,7 @@
         row("rules", tx("How to play"), null, () => this.showHints(true)),
         row("about", tx("About and sources"), tx("Where the numbers come from"), () => this.about()),
         this.o.reportEmail ? row("feedback", tx("Send feedback"), null, () => this.sendFeedback()) : null,
-        h("a", { class: "ru-row", href: "https://triviw.vercel.app/privacy.html", target: "_blank", rel: "noopener", "data-act": "privacy" }, h("span", { class: "tx" }, h("b", { text: tx("Privacy policy") })), icon(PATH.next, 18, "currentColor", 2.4))),
+        h("a", { class: "ru-row", href: (this.o.home || "https://triviw.vercel.app/") + "privacy.html", target: "_blank", rel: "noopener", "data-act": "privacy" }, h("span", { class: "tx" }, h("b", { text: tx("Privacy policy") })), icon(PATH.next, 18, "currentColor", 2.4))),
       this.accountRows ? this.accountRows(from) : null,
       label(tx("Your progress")),
       h("div", { class: "ru-card ru-rows" },
@@ -1190,7 +1216,7 @@
         : h("button", { class: "ru-arow", type: "button", "data-day": day, onclick: () => this.start(deck, true, { day: day }) }, inner, h("span", { class: "go", text: going ? tx("Continue") : tx("Play") })));
     }
     this.page("archive", null, [
-      pageHead(tx("Past trivia"), from === "you" ? () => this.you() : () => this.home()),
+      pageHead(tx("Past puzzles"), from === "you" ? () => this.you() : () => this.home()),
       h("div", { class: "ru-card ru-rows" }, rows)
     ]);
   };
@@ -1543,14 +1569,14 @@
   App.prototype.buildGame = function () {
     const d = this.deck;
     this.pageNow = { state: "game", tab: null }; // the page after a game slides in, as from a page opened
-    // A game wears its difficulty's world; today's trivia and practice wear Medium's.
+    // A game wears its difficulty's world; today's puzzle and practice wear Medium's.
     this.playLvl = this.mode === "daily" || this.mode === "practice" ? "normal" : this.lvl;
-    this.skin(this.mode === "rush" ? "rush" : "classic");
+    this.skin("classic");
     if (this.armBack) this.armBack();
     if (this.el.dataset.paged !== undefined) { delete this.el.dataset.paged; if (this.el.dataset.scroll === "page") root.scrollTo(0, 0); }
     this.hearts = Array.from({ length: this.g.maxLives }, () => h("span", { class: "ru-heart", "data-on": "true" },
       s("svg", { viewBox: "0 0 28 26", "aria-hidden": "true" }, s("path", { class: "gone", d: HEART }), s("path", { class: "full", d: HEART }))));
-    this.heartBox = h("div", { class: "ru-hearts", role: "img", hidden: this.mode === "rush" }, this.hearts);
+    this.heartBox = h("div", { class: "ru-hearts", role: "img" }, this.hearts);
     this.streakEl = h("div", { class: "ru-streak" });
     this.statStreak = h("b");
     this.statBest = h("b");
@@ -1564,7 +1590,7 @@
         this.helpButtons(() => this.showHints()),
         this.heartBox, this.streakEl),
       h("div", { class: "ru-sidestats" },
-        h("div", { class: "ru-stat" }, h("span", { text: this.mode === "daily" || this.mode === "practice" ? tx("Placed") : this.mode === "tour" || this.mode === "rush" || this.mode === "room" ? tx("Right") : tx("In a row") }), this.statStreak),
+        h("div", { class: "ru-stat" }, h("span", { text: this.mode === "daily" || this.mode === "practice" ? tx("Placed") : this.mode === "tour" || this.mode === "room" ? tx("Right") : tx("In a row") }), this.statStreak),
         this.mode === "classic" ? h("div", { class: "ru-stat" }, h("span", { text: tx("Best") }), this.statBest) : null));
     if (this.gameExtras) this.gameExtras(info);
     this.track = h("div", { class: "ru-track" });
@@ -1607,9 +1633,6 @@
       const total = this.mode === "daily" ? this.o.dailyLength : g.length;
       this.streakEl.replaceChildren(h("b", { text: tx("{a} of {b}", { a: g.placements.length, b: total }) }));
       this.statStreak.textContent = tx("{a} of {b}", { a: g.placements.length, b: total });
-    } else if (this.mode === "rush") {
-      refill(this.streakEl, rich("{n} right", { n: h("b", { text: String(this.rushRun ? this.rushRun.right : 0) }) }));
-      this.statStreak.textContent = String(this.rushRun ? this.rushRun.right : 0);
     } else if (this.mode === "room") {
       refill(this.streakEl, rich("{n} right", { n: h("b", { text: String(g.score) }) }));
       this.statStreak.textContent = String(g.score);
@@ -2026,7 +2049,7 @@
     // the seconds a tile just won or cost. No "too high", no "3 times the streams of".
     const extra = this.bubbleExtra ? this.bubbleExtra(correct) : null;
     // Rush is against the clock: no long reading there.
-    const text = card.fact && this.mode !== "rush" ? card.fact : "";
+    const text = card.fact || "";
     if (!text && !extra) return;
     const fact = text ? h("span", { class: "fa", text: text }) : null;
     const el = h("div", { class: "ru-bubble", "data-for": card.id, "data-ok": String(!!correct), role: "status", "aria-label": [extra, text].filter(Boolean).join(". ") },
@@ -2261,8 +2284,7 @@
     const lower = g.line[j - 1];
     const holdEl = this.holdEl, hold = this.hold;
     // Rush moves quicker: the clock is running.
-    const sp = this.mode === "rush" ? 0.5 : 1;
-    if (this.mode === "rush") g.lives = g.maxLives;
+    const sp = 1;
     // A tap sends the tile flying there first; a drag already has it in place.
     this.phase = "busy";
     this.el.dataset.state = "busy";
@@ -2486,7 +2508,7 @@
       h("div", { class: "ru-actions" }, main,
         h("div", { class: "ru-actions-row" },
           mode === "classic" || (tour && !given) ? shareBtn("", tx("Challenge")) : null,
-          mode === "daily" && this.daily.past ? button("", tx("Past trivia"), "archive", () => this.archive()) : null,
+          mode === "daily" && this.daily.past ? button("", tx("Past puzzles"), "archive", () => this.archive()) : null,
           button("", tx("See path"), "path", () => this.seePath(dim)),
           button("", tx("Home"), "home", () => this.home()))),
       this.endExtras ? this.endExtras(mode) : null);
@@ -2624,8 +2646,8 @@
     const world = WORLD_INK[data.world] || WORLD_INK.classic;
     x.fillStyle = world; x.fillRect(0, 0, W, H);
     const u = 96 / 96, mx = 362, my = 120;
-    box(mx, my, 96 * u, 96 * u, 22 * u, "#FFFFFF"); box(mx + 16 * u, my + 18 * u, 64 * u, 22 * u, 8 * u, world); box(mx + 37 * u, my + 45 * u, 22 * u, 34 * u, 8 * u, "#FFD23F");
-    x.fillStyle = "#FFFFFF"; x.textBaseline = "alphabetic"; x.textAlign = "left"; x.font = font(800, 84); x.fillText("Triviw", mx + 122, my + 80);
+    drawMark(box, mx, my, u, "#FFFFFF", world);
+    x.fillStyle = "#FFFFFF"; x.textBaseline = "alphabetic"; x.textAlign = "left"; x.font = font(800, 84); x.fillText(brand.name, mx + 122, my + 80);
     x.textAlign = "center"; x.font = font(800, 108); x.fillText(data.heading, W / 2, 390, W - 120);
     x.globalAlpha = 0.86; x.font = font(700, 50); x.fillText(data.name, W / 2, 470, W - 120); x.globalAlpha = 1;
     const lanes = data.lanes.slice(0, 6), n = lanes.length, gap = n > 4 ? 26 : 44, cw = Math.min(220, (W - 160 - gap * (n - 1)) / n), most = Math.max(1, ...lanes.map((l) => l.tiles.length));
@@ -2643,7 +2665,7 @@
       x.font = font(800, n > 4 ? 36 : 46); x.fillText(l.name, cx + cw / 2, base + 70, cw + gap - 8);
     });
     x.font = font(800, 84); x.fillText(data.askShort || data.ask, W / 2, 1700, W - 120);
-    x.fillStyle = "#FFD23F"; x.font = font(800, 60); x.fillText("triviw.vercel.app", W / 2, 1800);
+    x.fillStyle = "#FFD23F"; x.font = font(800, 60); x.fillText(brand.site(), W / 2, 1800);
   }
 
   // The share picture, tall enough for a story, drawn in the game's own look.
@@ -2656,16 +2678,14 @@
     x.fillStyle = g; x.fillRect(0, 0, W, H);
     x.save(); x.globalAlpha = 0.07; x.translate(880, 180); x.rotate(-0.25); box(-220, -70, 440, 150, 42, "#FFFFFF"); x.restore();
     x.save(); x.globalAlpha = 0.12; x.translate(150, 1760); x.rotate(-0.25); box(-210, -70, 420, 150, 42, "#FFD23F"); x.restore();
-    // The mark (his pick C) and the name.
+    // The mark and the name.
     const u = 112 / 96, mx = 330, my = 150;
-    box(mx, my, 96 * u, 96 * u, 22 * u, "#FFFFFF");
-    box(mx + 16 * u, my + 18 * u, 64 * u, 22 * u, 8 * u, "#4B2FD0");
-    box(mx + 37 * u, my + 45 * u, 22 * u, 34 * u, 8 * u, "#FFD23F");
-    x.fillStyle = "#FFFFFF"; x.textBaseline = "alphabetic"; x.textAlign = "left"; x.font = font(800, 96); x.fillText("Triviw", mx + 136, my + 92);
+    drawMark(box, mx, my, u, "#FFFFFF", "#4B2FD0");
+    x.fillStyle = "#FFFFFF"; x.textBaseline = "alphabetic"; x.textAlign = "left"; x.font = font(800, 96); x.fillText(brand.name, mx + 136, my + 92);
     // The card: lip, then face.
     const cx = 80, cy = 380, cw = 920, ch = 1040;
     box(cx, cy + 18, cw, ch, 72, "#2A1788"); box(cx, cy, cw, ch, 72, "#FFFFFF");
-    x.textAlign = "center"; x.fillStyle = "#5C5677"; x.font = font(700, 52); x.fillText(data.heading.replace(/^Triviw ?/, "") || tx("My score"), W / 2, cy + 112);
+    x.textAlign = "center"; x.fillStyle = "#5C5677"; x.font = font(700, 52); x.fillText(data.heading.replace(new RegExp("^" + brand.name + " ?"), "") || tx("My score"), W / 2, cy + 112);
     x.fillStyle = "#17122B"; x.font = font(800, 76);
     const words = String(data.name).split(" "), lines = []; let line = "";
     words.forEach((w) => { const t = line ? line + " " + w : w; if (x.measureText(t).width > cw - 120) { lines.push(line); line = w; } else line = t; });
@@ -2695,7 +2715,7 @@
       }
     }
     x.textAlign = "center"; x.fillStyle = "#FFFFFF"; x.font = font(800, 84); x.fillText(data.askShort || data.ask || tx("Can you beat me?"), W / 2, 1590);
-    x.fillStyle = "#FFD23F"; x.font = font(800, 60); x.fillText("triviw.vercel.app", W / 2, 1690);
+    x.fillStyle = "#FFD23F"; x.font = font(800, 60); x.fillText(brand.site(), W / 2, 1690);
   }
 
   App.prototype.share = async function (data, btn) {
@@ -2805,7 +2825,7 @@
     return setting(tx("Sound"), null, segment(tx("Sound"), [[0, tx("Off@@volume"), () => icon(SPEAKER_OFF, 17, "currentColor", 2.4)], [1, tx("Low@@volume")], [2, tx("Medium@@volume")], [3, tx("High@@volume")]], this.volume(), (v) => { this.setVolume(v); if (v) this.sfx("right"); redraw(); }));
   };
   /* What can be changed about the game in front of you. Difficulty only where the game is yours to change: not Rush
-   * (his note), not a game with friends, today's trivia or practice. Changing it needs a new game, so with tiles
+   * (his note), not a game with friends, today's puzzle or practice. Changing it needs a new game, so with tiles
    * already placed it asks first. */
   App.prototype.levelCtl = function () {
     if (this.room) return null;
@@ -2938,9 +2958,8 @@
       h("ol", null,
         step(1, wide ? rich("{drag} to where it belongs, or click a +", { drag: strong(tx("Drag the tile")) }) : rich("{pull} and let go where it belongs, or tap a +", { pull: strong(tx("Pull the tile up")) })),
         step(2, rich("{top} goes at the top", { top: strong(top) })),
-        step(3, this.mode === "rush" ? rich("{wrong} costs 3 seconds", { wrong: strong(tx("A wrong tile")) }) : rich("{wrong} costs a heart", { wrong: strong(tx("A wrong tile")) })),
-        this.mode === "rush" ? step(4, rich("{run} adds 2 seconds", { run: strong(tx("{n} in a row", { n: 3 })) })) : null,
-        step(this.mode === "rush" ? 5 : 4, wide ? rich("{tap} on the path to read about it", { tap: strong(tx("Click a tile")) }) : rich("{tap} on the path to read about it", { tap: strong(tx("Tap a tile")) }))),
+        step(3, rich("{wrong} costs a heart", { wrong: strong(tx("A wrong tile")) })),
+        step(4, wide ? rich("{tap} on the path to read about it", { tap: strong(tx("Click a tile")) }) : rich("{tap} on the path to read about it", { tap: strong(tx("Tap a tile")) }))),
       wide ? h("p", { class: "ru-keys", text: tx("Keys: arrows to choose a space, Enter to place it") }) : null,
       got);
     const close = this.overlay(card, null, false);
@@ -2952,7 +2971,7 @@
   root.RankUp = root.Triviw = {
     version: VERSION,
     // For src/more.js (the extra ways to play, Friends, saved progress): the app and its helpers.
-    _: { refill: refill, WAYS: WAYS, tx: tx, tn: tn, tnw: tnw, rich: rich, sayLines: sayLines, rangeOf: rangeOf, segment: segment, setting: setting, SAY: SAY, App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars,
+    _: { refill: refill, WAYS: WAYS, wayName: wayName, tx: tx, tn: tn, tnw: tnw, rich: rich, sayLines: sayLines, rangeOf: rangeOf, segment: segment, setting: setting, SAY: SAY, App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars,
       PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars, endArt: endArt, MEDALS: MEDALS, hoursLeftFn: hoursLeft, win: win },
     fitText: fitText,
     fitName: fitName,

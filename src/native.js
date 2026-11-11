@@ -60,7 +60,7 @@
         await P.LocalNotifications.cancel({ notifications: [{ id: 2026 }] });
         const at = new Date(); at.setHours(20, 0, 0, 0);
         if (playedToday || at.getTime() <= Date.now()) at.setDate(at.getDate() + 1);
-        await P.LocalNotifications.schedule({ notifications: [{ id: 2026, title: "Triviw", body: body, schedule: { at: at, allowWhileIdle: true } }] });
+        await P.LocalNotifications.schedule({ notifications: [{ id: 2026, title: "Skala", body: body, schedule: { at: at, allowWhileIdle: true } }] });
       } catch (e) { /* the reminder is a nicety */ }
     },
     remindOff: async function () { if (N.canRemind) { try { await P.LocalNotifications.cancel({ notifications: [{ id: 2026 }] }); } catch (e) { /* gone */ } } },
