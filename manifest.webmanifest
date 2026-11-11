@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Skala",
   "short_name": "Skala",
-  "description": "A daily trivia game: put things in order by price, speed, height, year and more. A new one every day, 61 categories, three ways to play, and a streak to keep.",
+  "description": "A daily puzzle: put things in order by price, speed, height, year and more. A new one every day, 61 categories, two ways to play, and a streak to keep.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/?from=app",
@@ -23,11 +23,11 @@
     { "src": "/icons/monochrome-512.png", "sizes": "512x512", "type": "image/png", "purpose": "monochrome" }
   ],
   "shortcuts": [
-    { "name": "Today's trivia", "short_name": "Today", "url": "/?p=today", "icons": [{ "src": "/icons/shortcut-today.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Today's puzzle", "short_name": "Today", "url": "/?p=today", "icons": [{ "src": "/icons/shortcut-today.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "Your streak", "short_name": "Streak", "url": "/?go=streak", "icons": [{ "src": "/icons/shortcut-streak.png", "sizes": "192x192", "type": "image/png" }] }
   ],
   "screenshots": [
-    { "src": "/shots/phone-home.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Today's trivia and every category on the home" },
+    { "src": "/shots/phone-home.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Today's puzzle and the topics on the home" },
     { "src": "/shots/phone-game.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Put the tile where it belongs on the path" },
     { "src": "/shots/phone-streak.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Keep your streak going, one game a day" },
     { "src": "/shots/desktop-home.png", "sizes": "1920x1080", "type": "image/png", "form_factor": "wide", "label": "Skala on a computer" }

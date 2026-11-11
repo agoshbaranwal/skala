@@ -50,6 +50,8 @@
 - A viral factor of 0.02 was labelled "Some spread". Now: "Not spreading yet" under 0.1, "A little spread" to 0.4,
   "Spreading" to 1, "Growing by itself" from 1.
 - The charts skipped quiet days; every day from the first with activity to today is drawn now.
+- **A Round 12 miss:** the install manifest still said "A daily trivia game ... three ways to play", and the icon's
+  long-press shortcut said "Today's trivia". Fixed; `names` now reads the manifest too (shown to fail on the old text).
 - Two of the "came over from the old address" in the live numbers are my own checks of the move.
 
 ## Checks
@@ -61,4 +63,5 @@
 | `python3 test/final.py counts round9 names streak streak2 links rush ways database` | 284 passed, 1 failed: a check that still expected the old address in the link preview; corrected, `names` 20 of 20 |
 | `python3 test/update.py` | all good |
 | `python3 test/final.py counts` after the fixes | 16 of 16 |
+| `python3 test/final.py names` with the manifest check | 21 of 21; with the old manifest put back, it fails on all three lines |
 | The dashboard's numbers on a scratch database with planted events (7 players, a chain A → B → C, a ?r=linkedin visit, a returning device, a moved one) | every number as planted: 2 brought by friends, 1 by his link, 2 straight; longest chain 2; 3 hours from a share to its first new player |

@@ -236,6 +236,9 @@ def names():
         check(c.eval("return document.querySelector('meta[property=\"og:image\"]').content") == "https://playskala.vercel.app/og.png" and c.eval("return document.querySelector('link[rel=canonical]').href") == "https://playskala.vercel.app/", "the link preview and the page's own address point at Skala's address, playskala.vercel.app")
         man = json.loads(urllib.request.urlopen(BASE + "manifest.webmanifest").read())
         check(man["name"] == "Skala" and man["short_name"] == "Skala", "the app's installed name is Skala")
+        # 11 Nov 2026: the install dialog's description and the icon's long-press shortcut still said "trivia" after Round 12.
+        said = [t for t in [man.get("description", "")] + [x.get("name", "") for x in man.get("shortcuts", [])] + [x.get("label", "") for x in man.get("screenshots", [])] if re.search(r"(?i)trivia|triviw|three ways", t)]
+        check(not said, "the install dialog, its pictures' labels and the icon's shortcuts never say trivia, Triviw or three ways %s" % said)
         im = Image.open(os.path.join(REPO, "icons", "icon-192.png")).convert("RGB")
         check(im.getpixel((20, 100)) == (75, 47, 208) and min(im.getpixel((96, 48))) > 240 and min(im.getpixel((96, 94))) > 240 and im.getpixel((96, 140))[2] < 120,
               "the app icon is the new mark: violet, two white tiles, the yellow one at the bottom")
