@@ -111,7 +111,6 @@ button.ru-item { cursor: pointer; }
 .ru-account.in .ru-btn { align-self: flex-start; background: var(--ru-soft); box-shadow: none; }
 .ru-signin { display: flex; flex-direction: column; gap: 8px; }
 .ru-signin .ru-google { width: 100%; }
-.ru-or { margin: 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--ru-muted); }
 .ru-row-danger b { color: #B3261E; }
 .ru[data-theme="dark"] .ru-row-danger b { color: #FF9C91; }
 .ru-savenote { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; font-weight: 500; font-size: 14px; color: var(--ru-muted); }
@@ -599,7 +598,6 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-pslvl[aria-checked="true"] small { color: inherit; opacity: 0.88; }
 .ru[data-theme="dark"] .ru-pslvl[aria-checked="true"] { color: #17122B; }
 .ru-psplay { flex: none; width: 100%; min-height: 58px; margin-top: 6px; font-size: 21px; }
-.ru-psheet .ru-sheetalt { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; }
 
 
 /* The first game teaches itself (11 Nov 2026, coach in ui.js): one line just above the tile in your hand, a finger that
@@ -621,3 +619,62 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-x-rules.out { opacity: 0; }
 /* You: the medal case's way to every category. */
 .ru-medalcase .ru-seeall { align-self: stretch; }
+
+/* Round 15 (11 Nov 2026). The home: the name's line under the name; Topics heads the posters. */
+.ru-brand-tx { display: flex; flex-direction: column; min-width: 0; line-height: 1; }
+.ru-brand-tx .tag { margin-top: 3px; font-weight: 600; font-size: 12px; letter-spacing: 0; color: var(--ru-muted); white-space: nowrap; }
+@container rankup (max-width: 349px) { .ru-hometop .ru-brand .ru-brand-tx { display: none; } }
+.ru-home-sec { margin: 6px 0 -4px; font-weight: 900; font-size: 21px; letter-spacing: -0.5px; }
+/* Play with a friend: a button of its own, outlined, under Play; Pass the phone beside Send invite. */
+.ru-btn-friend { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; background: var(--ru-surface); color: var(--ru-ink); font-weight: 800; font-size: 16px; box-shadow: inset 0 0 0 2px var(--ru-ink), 0 4px 0 var(--ru-card-lip); }
+.ru-sheetgos { display: flex; gap: 10px; align-items: stretch; }
+.ru-sheetgos .ru-sheetgo { flex: 1 1 0; min-width: 0; padding: 0 10px; font-size: clamp(16px, 5cqw, 20px); line-height: 1.1; white-space: normal; overflow-wrap: break-word; }
+.ru-sheetgos .ru-passbtn { flex: 0 1 auto; max-width: 46%; min-height: 58px; padding: 0 12px; font-size: 14px; line-height: 1.15; white-space: normal; text-align: left; }
+.ru-sheetgos .ru-passbtn svg { flex: none; }
+/* You: Past puzzles as a plain row. */
+.ru-navrow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 0 14px 0 16px; border: 0; font: inherit; text-align: left; cursor: pointer; }
+.ru-navrow > b { flex: 1; min-width: 0; font-weight: 800; font-size: 16px; }
+.ru-navrow .n { font-weight: 600; font-size: 14px; color: var(--ru-muted); white-space: nowrap; }
+/* History: this week, then games by day. */
+.ru-hweek { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; }
+.ru-hweek .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ru-hweek h2 { margin: 0; font-weight: 800; font-size: 17px; }
+.ru-hweek .ru-weekshare { min-height: 36px; padding: 0 12px; gap: 6px; font-size: 14px; background: var(--ru-soft); box-shadow: none; }
+.ru-hweek .sts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ru-hweek .st { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ru-hweek .st b { font-weight: 900; font-size: 24px; letter-spacing: -0.5px; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ru-hweek .st.top b { font-size: 16px; line-height: 1.15; padding-top: 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.ru-hweek .st span { font-weight: 600; font-size: 12.5px; color: var(--ru-muted); }
+.ru-hday { display: flex; flex-direction: column; gap: 8px; }
+.ru-hday h3 { margin: 6px 2px 0; font-weight: 800; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ru-on-page-2); }
+.ru-hgame { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 16px; background: var(--ru-surface); color: var(--ru-ink); font: inherit; text-align: left; cursor: pointer; box-shadow: 0 3px 0 var(--ru-page-lip); }
+.ru-hgame .ru-win { flex: none; }
+.ru-hgame .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ru-hgame .tx b { font-weight: 800; font-size: 15px; line-height: 1.15; overflow-wrap: anywhere; }
+.ru-hgame .tx small { font-weight: 500; font-size: 12.5px; color: var(--ru-muted); }
+.ru-hgame .res { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.ru-hgame .res > b { font-weight: 900; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ru-hbadge { font-weight: 800; font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: #FFD23F; color: #17122B; white-space: nowrap; }
+.ru-hbadge.md[data-m="silver"] { background: #D5D0E6; }
+.ru-hbadge.md[data-m="bronze"] { background: #E9A273; }
+.ru-hsum { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; }
+.ru-hsum .a { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ru-hsum .a b { font-weight: 900; font-size: 26px; letter-spacing: -0.6px; }
+.ru-hsum .a small { font-weight: 500; font-size: 13px; color: var(--ru-muted); }
+.ru-hmarks { display: flex; justify-content: center; padding: 4px 0; }
+.ru-hpath, .ru-hpairs { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.ru-hsign { align-self: center; padding: 3px 12px; border-radius: 999px; background: #FFFFFF; color: #17122B; font-weight: 800; font-size: 13px; }
+.ru-htile, .ru-hpair { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 16px; background: var(--ru-surface); color: var(--ru-ink); box-shadow: 0 3px 0 var(--ru-page-lip); }
+.ru-htile.given { opacity: 0.78; }
+.ru-htile .tx, .ru-hpair .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ru-htile .tx b { font-weight: 900; font-size: 17px; font-variant-numeric: tabular-nums; }
+.ru-htile .tx small { font-weight: 600; font-size: 13.5px; overflow-wrap: anywhere; }
+.ru-hpair .tx { flex-direction: row; gap: 10px; }
+.ru-hpair .one { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; opacity: 0.7; }
+.ru-hpair .one.hi { opacity: 1; }
+.ru-hpair .one b { font-weight: 800; font-size: 14px; line-height: 1.15; overflow-wrap: anywhere; }
+.ru-hpair .one small { font-weight: 600; font-size: 12.5px; color: var(--ru-muted); }
+.ru-htile .mk, .ru-hpair .mk { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #FFFFFF; }
+.mk.ok { background: #1E9E61; }
+.mk.no { background: #D93A45; }
+.ru-hagain { margin-top: 6px; }

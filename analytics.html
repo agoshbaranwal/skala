@@ -104,7 +104,7 @@
   const NAMES = { daily: "Today's puzzle", classic: "Classic", tour: "World Tour", challenge: "A friend's challenge", pack: "A fan pack's link", practice: "Practice", rush: "Rush", tot: "Two cards, no clock (until 11 Nov)",
     knowme: "Know me", "knowme-score": "Know me score", "settle-make": "Settle it, started", "settle-rank": "Settle it, ranked from a link", "settle-table": "Settle it, passed the phone",
     debate: "Settle it", "settle-debate": "Settle it, the debate", "settle-result": "Settle it, the news", "settle-final": "Settle it, the final order",
-    nudge: "Nudge a friend", room: "Invite to play together", streak: "Streak picture", pass: "Pass the phone" };
+    nudge: "Nudge a friend", room: "Invite to play together", streak: "Streak picture", week: "Your week picture", pass: "Pass the phone" };
   const nice = (k) => NAMES[k] || k;
   const tile = (n, label, small, key) => el("div", { class: "tile" + (key ? " key" : "") }, el("b", { text: String(n) }), el("span", { text: label }), small ? el("small", { text: small }) : null);
   const tiles = (...ts) => el("div", { class: "tiles" + (ts.length % 3 === 0 ? " three" : "") }, ts);

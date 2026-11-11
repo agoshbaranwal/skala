@@ -211,7 +211,7 @@
     const start = lvl === "easy" ? 0 : lvl === "normal" ? 3 : 7;
     let right = 0, run = 0, busy = false, firstDone = false, drawn = false, lastMiss = null, done = false;
     let left = RUSH_TIME * 1000, since = 0, lastTick = 0, bar = null;
-    const marks = [], token = {}, seen = new Set();
+    const marks = [], pairs = [], token = {}, seen = new Set();
     const timeLeft = () => Math.max(0, left - (since ? performance.now() - since : 0));
     const pair = () => {
       for (let tries = 0; tries < 60; tries++) {
@@ -284,6 +284,7 @@
       } else { left -= performance.now() - since; }
       since = 0; // stopped while the answer shows
       const ok = c.value > other.value;
+      pairs.push([c.id, other.id, ok ? 1 : 0]); // for History: what was picked, against what
       [A, B].forEach((x) => { const v = x.querySelector(".val"); v.textContent = v.dataset.v; x.disabled = true; x.classList.add("shown"); });
       (ok ? el : el === A ? B : A).classList.add("win");
       if (!ok) el.classList.add("lose");
@@ -315,6 +316,7 @@
       left = 0; since = 0; draw();
       this.stopX();
       this.el.dataset.state = "tot-end";
+      if (this.histAdd) this.histAdd({ m: "rush", d: scope || "all", l: lvl, s: right, n: marks.length, r: right, b: !o.room && right > best0 ? 1 : 0, f: o.room ? 1 : 0, pr: pairs.slice(0, 80) });
       if (o.room && this.roomOver) { this.roomOver({ score: right, tiles: marks.length, marks: marks.slice(), board: false }); return; }
       const newBest = right > best0;
       if (newBest) this.st.set("rush2:best:" + lvl + ":" + scope, right);
@@ -617,6 +619,42 @@
       }
     } catch (e) { if (e && (e.name === "AbortError" || /cancel/i.test(e.message || ""))) return; }
     this.shareText(text, link, btn, "streak");
+  };
+
+  /* Your week, as a picture (his pick, 11 Nov 2026: "Your week"): the three numbers from History on the game's violet,
+   * the mark and the address. Where a picture can't be shared, the words go instead. */
+  App.prototype.shareWeek = async function (w, btn) {
+    const pct = w.pct === null ? "–" : I.pct(w.pct);
+    const text = tx("My week on {name}: {games}, {pct} placed right", { name: this.o.title, games: plural(w.games, "game", "games"), pct: pct });
+    const link = this.shareLink();
+    try {
+      const inApp = root.TriviwNative && root.TriviwNative.on;
+      if (inApp || (navigator.share && navigator.canShare)) {
+        if (document.fonts && document.fonts.load) await document.fonts.load("800 120px Rubik");
+        const c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+        const x = c.getContext("2d");
+        const bg = x.createLinearGradient(0, 0, 0, 1350); bg.addColorStop(0, "#5B41E0"); bg.addColorStop(1, "#3B22B0");
+        x.fillStyle = bg; x.fillRect(0, 0, 1080, 1350);
+        const box = (l, t, ww, hh, r, fill) => { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + ww, t, l + ww, t + hh, r); x.arcTo(l + ww, t + hh, l, t + hh, r); x.arcTo(l, t + hh, l, t, r); x.arcTo(l, t, l + ww, t, r); x.closePath(); x.fillStyle = fill; x.fill(); };
+        const u = 96 / 96;
+        T._.drawMark(box, 90, 90, u, "#FFFFFF", "#4B2FD0");
+        x.fillStyle = "#FFFFFF"; x.textAlign = "left"; x.font = "800 64px Rubik, system-ui, sans-serif"; x.fillText(this.o.title, 210, 160);
+        x.font = "900 120px Rubik, system-ui, sans-serif"; x.fillText(tx("My week"), 90, 380);
+        const fit = (t, size, max) => { let f = size; do { x.font = "900 " + f + "px Rubik, system-ui, sans-serif"; f -= 4; } while (x.measureText(t).width > max && f > 40); };
+        [[String(w.games), tnw(w.games, "game played", "games played")], [pct, tx("placed right")], [w.top ? w.top.name : "–", tx("most played")]].forEach(([v, words], i) => {
+          const top = 470 + i * 260;
+          box(90, top, 900, 220, 44, "#FFFFFF");
+          x.fillStyle = "#17122B"; x.textAlign = "left"; fit(v, 104, 820); x.fillText(v, 140, top + 122);
+          x.fillStyle = "#5C5677"; x.font = "700 44px Rubik, system-ui, sans-serif"; x.fillText(words, 140, top + 182);
+        });
+        x.fillStyle = "#FFD23F"; x.textAlign = "center"; x.font = "800 52px Rubik, system-ui, sans-serif"; x.fillText(this.siteName(), 540, 1300);
+        if (inApp) { await root.TriviwNative.share(text, link, c.toDataURL("image/png"), "week.png"); return; }
+        const blob = await new Promise((res) => c.toBlob(res, "image/png"));
+        const file = blob && new File([blob], "week.png", { type: "image/png" });
+        if (file && navigator.canShare({ files: [file] })) { this.note("share", null, "week"); await navigator.share({ files: [file], text: text + (link ? "\n" + link : "") }); return; }
+      }
+    } catch (e) { if (e && (e.name === "AbortError" || /cancel/i.test(e.message || ""))) return; }
+    this.shareText(text, link, btn, "week");
   };
 
   // How the fire looks now: lit once today's game is done; dozing before; at risk in the
@@ -1710,9 +1748,9 @@
       if (r === "sent") { box.replaceChildren(h("p", { class: "ru-ok", role: "status", text: tx("Check your email, we sent a link to {email}", { email: v }) })); if (onSent) onSent(); return; }
       err.textContent = r === "busy" ? tx("Too many emails, try again in a minute") : r === "offline" ? offline() : tx("Couldn't send the email, check the address");
     } });
+    // His note, 11 Nov 2026: "When I click on sign in via google it shows an error. Remove this option. Just entering email
+    // is fine." (Google's sign-in was never set up on the live server.)
     const box = h("div", { class: "ru-signin" },
-      h("button", { class: "ru-btn ru-btn-primary ru-google", type: "button", "data-act": "google", text: tx("Continue with Google"), onclick: () => this.cloud.google() }),
-      h("p", { class: "ru-or", text: tx("or") }),
       h("div", { class: "ru-addrow" }, email, send),
       err);
     return box;

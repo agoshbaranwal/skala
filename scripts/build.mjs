@@ -17,7 +17,8 @@ const langStamp = (text) => createHash("sha1").update(text).digest("hex").slice(
 
 const js = banner + ["src/engine.js", "src/native.js", "src/icons.js", "src/art.js", "src/i18n.js", "src/ui.js", "src/flame.js", "src/more.js", "src/friends.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n")
   .replace('"__LANG_STAMPS__"', JSON.stringify(Object.fromEntries(Object.entries(langFiles).map(([c, t]) => [c, langStamp(t)]))));
-const css = banner + ["src/rankup.css", "src/more.css", "src/flame.css"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
+// The stylesheet ships without its notes (11 Nov 2026: they were a fifth of it); the notes stay in src/.
+const css = banner + ["src/rankup.css", "src/more.css", "src/flame.css"].map((f) => fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n{2,}/g, "\n")).join("\n");
 
 // Every deck in one file, so a page needs one request instead of one per deck.
 const index = JSON.parse(fs.readFileSync("decks/index.json", "utf8"));

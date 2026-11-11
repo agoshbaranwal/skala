@@ -100,7 +100,7 @@
       });
       refill(panel,
         h("div", { class: "grab", "aria-hidden": "true" }),
-        head(tx("Play with friends")),
+        head(tx("Play with friends"), o.back ? () => { close(); o.back(); } : null),
         setting(tx("Mode"), null, segment(tx("Mode"), Object.keys(WAYS).map((k) => [k, WAYS[k].name]), c.mode, (m) => { c.mode = m; draw("seg"); })),
         setting(tx("Category"), null, h("button", { class: "ru-pickrow on", type: "button", "data-act": "pick", onclick: () => { c.picking = true; draw(); } }, deckArt(c.mode, c.deck), h("span", { class: "nm", text: this.roomDeckName(c.mode, c.deck) }), h("span", { class: "ch", text: tx("Change") }))),
         setting(tx("Difficulty"), null, segment(tx("Difficulty"), Object.keys(E.LEVELS).map((l) => [l, LEVEL_NAMES[l]]), c.level, (l) => { c.level = l; draw("seg"); })),
@@ -109,10 +109,13 @@
               c.names.length < MOST ? h("button", { class: "ru-link", type: "button", "data-act": "add-player", text: tx("Add a player"), onclick: () => { c.names.push(""); draw("add"); const all = panel.querySelectorAll(".ru-passnames input"); all[all.length - 1].focus(); } }) : null])
           : setting(tx("Your first name"), null, nameBox),
         c.err ? h("p", { class: "ru-err", role: "status", text: c.err }) : null,
+        // His note, 11 Nov 2026: passing the phone matters less than sending an invite, so it is a smaller button beside it.
         c.pass
           ? h("button", { class: "ru-btn ru-btn-primary ru-sheetgo", type: "button", "data-act": "pass-start", text: tx("Start"), onclick: startPass })
-          : h("button", { class: "ru-btn ru-btn-primary ru-sheetgo", type: "button", "data-act": "send-invite", text: tx("Send invite"), onclick: send }),
-        this.cloud ? h("button", { class: "ru-link ru-sheetalt", type: "button", "data-act": "switch", text: c.pass ? tx("Or send an invite") : tx("Or pass this phone around"), onclick: () => { c.pass = !c.pass; c.err = ""; draw(); } }) : null);
+          : h("div", { class: "ru-sheetgos" },
+              h("button", { class: "ru-btn ru-btn-primary ru-sheetgo", type: "button", "data-act": "send-invite", text: tx("Send invite"), onclick: send }),
+              h("button", { class: "ru-btn ru-btn-friend ru-passbtn", type: "button", "data-act": "switch", onclick: () => { c.pass = true; c.err = ""; draw(); } }, icon(PATH.phone, 18, "currentColor", 2.3), h("span", { text: tx("Pass the phone") }))),
+        this.cloud && c.pass ? h("button", { class: "ru-link ru-sheetalt", type: "button", "data-act": "switch", text: tx("Or send an invite"), onclick: () => { c.pass = false; c.err = ""; draw(); } }) : null);
       if (focus === "seg" && !this.pointer) { const b = panel.querySelector('[role="radio"][aria-checked="true"]'); if (b) b.focus({ preventScroll: true }); }
       if (focus === "pick" && !this.pointer) { const b = panel.querySelector('[data-act="pick"]'); if (b) b.focus({ preventScroll: true }); }
     };

@@ -143,7 +143,7 @@
 /* Everything that is a card: its words go back to ink, its links and focus to the world's colour. */
 .ru-card, .ru-panel, .ru-detail, .ru-hints-card, .ru-stopcard, .ru-btn, .ru-round, .ru-chip, .ru-nudge, .ru-today, .ru-carry,
 .ru-search, .ru-ystats, .ru-statbox, .ru-nrow, .ru-plain, .ru-sign, .ru-x-pick, .ru-in, .ru-item, .ru-gr, .ru-allorders, .ru-bubble, .ru-sheet,
-.ru-streakpill, .ru-sstat, .ru-cat, .ru-case-item, .ru-tile, .ru-err, .ru-fcard, .ru-deb, .ru-sstrip {
+.ru-streakpill, .ru-sstat, .ru-cat, .ru-case-item, .ru-tile, .ru-err, .ru-fcard, .ru-deb, .ru-sstrip, .ru-hgame, .ru-htile, .ru-hpair {
   --ru-ink: var(--ru-card-ink); --ru-muted: var(--ru-card-muted); --ru-link: var(--ru-accent); --ru-focus: var(--ru-accent); --ru-lip: var(--ru-card-lip);
 }
 /* A button with no card under it, standing on the world. */
@@ -400,10 +400,6 @@ html[lang="ko"] .ru-cat-name { word-break: keep-all; } /* Korean wraps between w
 /* you: numbers (kept for the old stat boxes elsewhere) */
 .ru-card { border-radius: 20px; background: var(--ru-surface); color: var(--ru-ink); box-shadow: 0 4px 0 var(--ru-page-lip); padding: 4px 16px; margin-bottom: 4px; }
 .ru-card > .ru-small { padding: 0 0 12px; }
-.ru-rowcard { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 16px; }
-.ru-rowcard p { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.35; }
-.ru-rowcard b { font-weight: 800; }
-.ru-rowcard .ru-btn { flex: none; background: var(--ru-soft); box-shadow: none; min-height: 42px; padding: 0 16px; font-size: 14.5px; }
 
 /* settings and past puzzles: rows in a card */
 .ru-rows { padding: 2px 0; }

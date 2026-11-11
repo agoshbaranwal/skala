@@ -290,8 +290,11 @@ def ways():
     with phone() as c:
         fresh(c)
         check(bg(c) == "rgb(255, 255, 255)", "the home is white (%s)" % bg(c))
-        check(text_of(c, ".ru-home-title") == "Put things in order", "the home says what the game is")
+        # His pick A, 11 Nov 2026: "Put things in order" is the name's line, small, under the name; "Today's puzzle" heads its card.
+        check(text_of(c, ".ru-brand .tag") == "Put things in order", "the name's line sits under the name")
+        check(text_of(c, ".ru-home-title") == "Today's puzzle" and c.eval("const t = document.querySelector('.ru-home-title'); return t.nextElementSibling && t.nextElementSibling.classList.contains('ru-today')"), "Today's puzzle heads the card right under it")
         check(bool(text_of(c, ".ru-home-date").strip()), "and today's date above it")
+        check(text_of(c, ".ru-home-sec") == "Topics" and c.eval("return document.querySelector('.ru-home-sec').nextElementSibling.classList.contains('ru-posters')"), "Topics heads the posters")
         posters = c.eval("return [...document.querySelectorAll('.ru-homecol .ru-poster')].map(b => [b.dataset.topic, b.querySelector('.nm').textContent, (b.querySelector('.ln')||{}).textContent])")
         check([p[1] for p in posters] == ["Movies", "Sports", "Food", "Music"] and all(p[2] for p in posters), "four topics everyone knows, each with what's in it %s" % posters)
         check(len(c.eval("return [...document.querySelectorAll('.ru-tpeek .tl')].map(e => e.textContent)")) == 3, "today's puzzle shows its first three tiles")
@@ -771,7 +774,11 @@ def account_on():
         # Google (the stand-in's page takes Google's place on this Mac).
         c.goto(API + "/dev/google?" + urllib.parse.urlencode({"email": "g.player@example.com", "redirect_to": BASE}), settle=1)
         wait_state(c, "you")
-        check("Signed in as g.player@example.com" in text_of(c, ".ru-account"), "Continue with Google signs you in")
+        check("Signed in as g.player@example.com" in text_of(c, ".ru-account"), "a sign-in link from the server signs you in")
+        c.eval("document.querySelector('[data-act=signout]') && document.querySelector('[data-act=signout]').click(); return 1"); time.sleep(0.5)
+        check(not c.eval("return !!document.querySelector('[data-act=google], .ru-google')") and c.eval("return !!document.querySelector('[data-act=email-send]')"), "signing in asks for an email only (his note, 11 Nov 2026: Google showed an error)")
+        c.goto(API + "/dev/google?" + urllib.parse.urlencode({"email": "g.player@example.com", "redirect_to": BASE}), settle=1)
+        wait_state(c, "you")
         # Delete my account.
         c.eval("document.querySelector('[data-act=settings]').click(); return 1"); wait_state(c, "settings")
         check(c.eval("return !!document.querySelector('[data-act=delete-account]')"), "Settings has Delete my account when signed in")
@@ -902,6 +909,77 @@ def coach():
         check(ru_state(c) == "medals" and text_of(c, ".ru-page-title") == "Medals at Easy", "  at any difficulty")
         c.eval("history.back(); return 1"); time.sleep(0.4)
         check(ru_state(c) == "you", "Back returns to You")
+
+def history():
+    """His picks, 11 Nov 2026: Learned becomes History, "two tabs best. But add to it the strip of this week stats", and
+    "Your week". Every finished game goes in, newest first, by day; a tap shows its tiles. You loses the sentence about
+    daily puzzles and the tiles-learned row; a category's Play with a friend can go back to Play."""
+    with phone() as c:
+        fresh(c, extra={"dlAsked": "later"})
+        c.eval("document.querySelector('.ru-tab[data-tab=learned]').click(); return 1"); wait_state(c, "notes")
+        check(text_of(c, ".ru-page-title") == "History" and text_of(c, ".ru-tab[data-tab=learned]").strip().startswith("History"), "the tab and its page are called History")
+        check(text_of(c, ".ru-ntabs").split("\n")[:2] == ["Games", "To practise (0)"], "two tabs: Games and To practise (%r)" % text_of(c, ".ru-ntabs"))
+        check("Nothing here yet" in text_of(c) and "This week" in text_of(c, ".ru-hweek"), "a new player: this week's strip, and nothing played yet")
+        # A Classic game to its end.
+        play_way(c, "classic", "height"); wait_state(c, "ready")
+        place(c, True, 1.0); place(c, True, 1.0)
+        for _ in range(4):
+            if ru_state(c) != "ready": break
+            place(c, False, 1.0)
+        wait_state(c, "over", 4)
+        h = store(c, "history") or []
+        check(len(h) == 1 and h[0]["m"] == "classic" and h[0]["d"] == "height" and h[0]["s"] == 2 and h[0]["n"] == 5 and h[0]["r"] == 2, "the finished game is kept: Classic, Height, 2 right of 5 placed (%s)" % {k: h[0].get(k) for k in ("m", "d", "s", "n", "r")} if h else h)
+        # A Rush game to its end.
+        c.goto(BASE, settle=0.8); c.eval(FREEZE)
+        play_way(c, "rush", "speed"); wait_state(c, "tot")
+        for i in range(3):
+            c.eval("const p = document.querySelectorAll('.ru-x-pick'); if (p.length === 2 && !p[0].disabled) p[0].click(); return 1"); time.sleep(1.3)
+        c.eval("window.__t += 70000; return 1"); wait_state(c, "tot-end", 4)
+        h = store(c, "history") or []
+        check(len(h) == 2 and h[0]["m"] == "rush" and len(h[0].get("pr", [])) == 3 and h[0]["n"] == 3, "and a Rush, with its three pairs, newest first")
+        c.goto(BASE, settle=0.8)
+        c.eval("document.querySelector('.ru-tab[data-tab=learned]').click(); return 1"); wait_state(c, "notes")
+        rows = c.eval("return [...document.querySelectorAll('.ru-hgame')].map(b => [b.dataset.mode, b.querySelector('.tx b').textContent, b.querySelector('.tx small').textContent, b.querySelector('.res b').textContent])")
+        check([r[0] for r in rows] == ["rush", "classic"] and rows[1][1] == "Height" and rows[1][2].startswith("Classic · ") and rows[1][3] == "2 right", "History lists both, newest first, with the category, the way, the difficulty and the score %s" % rows)
+        check(c.eval("return document.querySelector('.ru-hday h3').textContent") == "Today", "under Today")
+        week = c.eval("return [...document.querySelectorAll('.ru-hweek .st')].map(s => s.querySelector('b').textContent + ' ' + s.querySelector('span').textContent)")
+        check(week[0] == "2 games played" and week[1].endswith("placed right") and week[2].endswith("most played"), "this week: games, how many placed right, the most played category %s" % week)
+        shot(c, "final-history")
+        # A game opened: its tiles, highest first, each marked.
+        tap(c, ".ru-hgame[data-mode=classic]", what="the Height game"); wait_state(c, "histgame")
+        vals = c.eval("return [...document.querySelectorAll('.ru-htile')].map(t => t.dataset.id)")
+        marks_ = c.eval("return [...document.querySelectorAll('.ru-htile .mk')].map(m => m.classList.contains('ok'))")
+        check(len(vals) == 6 and marks_.count(True) == 2 and marks_.count(False) == 3, "a Classic game shows its six tiles: the one it started with, two right, three wrong (%s)" % marks_)
+        heights = c.eval("return [...document.querySelectorAll('.ru-htile .tx b')].map(b => parseFloat(b.textContent.replace(/[^0-9.]/g, '')))")
+        check(heights == sorted(heights, reverse=True), "highest first, as the path stands %s" % heights)
+        check(text_of(c, ".ru-hsign") == "Tallest", "under the category's own top end")
+        c.eval("history.back(); return 1"); time.sleep(0.4)
+        check(ru_state(c) == "notes", "Back returns to History")
+        tap(c, ".ru-hgame[data-mode=rush]", what="the Rush game"); wait_state(c, "histgame")
+        check(c.eval("return document.querySelectorAll('.ru-hpair').length") == 3, "a Rush shows its three pairs")
+        c.eval("history.back(); return 1"); time.sleep(0.4)
+        # Your week, shared (no share sheet here: the words are copied).
+        catch(c); tap(c, "[data-act=week-share]", what="Share this week")
+        got = sent(c) or ""
+        check(got.startswith("My week on Skala: 2 games, ") and "placed right" in got, "Share this week sends the week in words where there's no share sheet (%r)" % got[:80])
+        # A device from before History: its daily puzzles come in.
+        fresh(c, extra={"dlAsked": "later", "daily:2026-11-09": {"score": 6, "length": 8, "marks": [True] * 6 + [False] * 2, "deck": "height"}})
+        c.eval("document.querySelector('.ru-tab[data-tab=learned]').click(); return 1"); wait_state(c, "notes")
+        r = c.eval("const b = document.querySelector('.ru-hgame'); return b ? [b.dataset.mode, b.querySelector('.res b').textContent, b.querySelectorAll('.res .ru-marks i, .res i').length] : null")
+        check(r and r[0] == "daily" and r[1] == "6 of 8", "a daily puzzle played before History arrived is in it (%s)" % r)
+        # You: no sentence about daily puzzles, no tiles-learned row; Past puzzles is a plain row.
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
+        you = text_of(c)
+        check("perfect" not in you and "learned" not in you and "to practise" not in you, "You has no 'daily puzzles played, perfect' and no 'tiles learned, to practise'")
+        check(text_of(c, "[data-act=archive] b") == "Past puzzles" and text_of(c, "[data-act=archive] .n") == "1 played", "Past puzzles is a row with how many you've played (%r)" % text_of(c, "[data-act=archive] .n"))
+        # A category's Play with a friend, and back to Play.
+        tap(c, ".ru-tab[data-tab=play]"); wait_state(c, "home")
+        tap(c, ".ru-poster[data-topic='Film and TV']", what="Movies"); time.sleep(0.3); tap(c, ".ru-tgrid .ru-cat[data-deck=boxoffice]", what="Box office"); time.sleep(0.4)
+        check(c.eval("const b = document.querySelector('.ru-psheet [data-act=together]'); return !!b && b.classList.contains('ru-btn') && b.previousElementSibling === document.querySelector('.ru-psplay')"), "Play with a friend is a button of its own, under Play")
+        tap(c, ".ru-psheet [data-act=together]", what="Play with a friend"); time.sleep(0.4)
+        check(c.eval("const s = document.querySelector('[data-act=send-invite]'), p = document.querySelector('.ru-passbtn'); return !!s && !!p && s.parentElement === p.parentElement && p.getBoundingClientRect().width < s.getBoundingClientRect().width"), "Pass the phone is a smaller button beside Send invite")
+        tap(c, ".ru-sheet [data-act=back]", what="Back"); time.sleep(0.4)
+        check(c.eval("return !!document.querySelector('.ru-psheet .ru-psplay')"), "the back arrow returns to Play")
 
 def every_count():
     """After every part has run: every kind of play, share and visit from a link was counted."""
@@ -1691,7 +1769,7 @@ def passphone():
     """Pass the phone: the same game on one phone, each person in turn, no server."""
     with phone() as c:
         fresh(c, extra={"fname": "Asha", "recent": ["height"]})
-        tap(c, ".ru-hlist [data-act=together]"); time.sleep(0.3); tap(c, "[data-act=switch]", what="Or pass this phone around"); time.sleep(0.2)
+        tap(c, ".ru-hlist [data-act=together]"); time.sleep(0.3); tap(c, "[data-act=switch]", what="Pass the phone"); time.sleep(0.2)
         check(c.eval("return document.querySelectorAll('.ru-passnames input').length") == 2, "two names to start with")
         check(c.eval("return document.querySelector('.ru-passnames input').value") == "Asha", "yours is filled in")
         tap(c, "[data-act=pass-start]", what="Start, one name short"); time.sleep(0.15)
@@ -1763,7 +1841,7 @@ def langs():
             fresh(c, extra={"lang": code, "streak": {"n": 128, "last": None, "best": 130, "freezes": 1, "played": [], "frozen": []}, "installNudge": "done"})
             check(wait_state(c, "home", 8), code + ": the game opens")
             check(c.eval("return document.documentElement.dataset.lang") == code, code + ": the page says which language it's in")
-            check(text_of(c, ".ru-home-title") == data["ui"]["Put things in order"] and text_of(c, ".ru-poster .nm") == data["ui"]["Movies"], code + ": the words are that language's")
+            check(text_of(c, ".ru-home-title") == data["ui"]["Today's puzzle"] and text_of(c, ".ru-poster .nm") == data["ui"]["Movies"], code + ": the words are that language's")
             clean(c, "home", code)
             check(c.eval("return document.documentElement.scrollWidth") <= 360, code + ": the home is no wider than a phone")
             right = c.eval("return Math.round(document.querySelector('.ru-streakpill').getBoundingClientRect().right)")
@@ -2206,13 +2284,18 @@ def round10():
     got = [x for x in (out or {}).get("bySource", []) if x.get("code") == "launchpost"] if st == 200 else []
     check(got and got[0]["visits"] >= 1 and got[0]["newPlayers"] >= 1, "a post's own link code is counted: visits and new players %s" % got)
 
-PARTS = {"round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "every_count": every_count}
+PARTS = {"round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
 JS = os.path.join(REPO, "dist", "rankup.js")
 CSS = os.path.join(REPO, "dist", "rankup.css")
 FAULTS = [
+    ("the tab is called Learned again", JS, 'tab("learned", tx("History@@tab"), PATH.history,', 'tab("learned", tx("Learned"), PATH.book,', "history"),
+    ("History keeps no games", JS, 'try { this.st.set("history", [Object.assign({ t: Date.now() }, x)].concat(this.history()).slice(0, HIST_MAX)); }', 'try { }', "history"),
+    ("the friend sheet has no way back to Play", JS, 'head(tx("Play with friends"), o.back ? () => { close(); o.back(); } : null)', 'head(tx("Play with friends"))', "history"),
+    ("the home's heading is Put things in order again", JS, 'h("h2", { class: "ru-home-title", text: tx("Today\'s puzzle") })', 'h("h2", { class: "ru-home-title", text: tx("Put things in order") })', "ways"),
+    ("Google's sign-in button is back", JS, 'h("div", { class: "ru-addrow" }, email, send),', 'h("button", { class: "ru-btn ru-google", type: "button", "data-act": "google", text: tx("Continue with Google") }), h("div", { class: "ru-addrow" }, email, send),', "account"),
     ("the medal case lists every category again", JS, "const items = played.slice(0, CASE_SHORT)", "const items = played.slice(0, 999)", "coach"),
     ("World Tour's score is back on You", JS, 'best(tx("Classic"), this.bestFor(lv), tx("in a row")), best(tx("Rush")', 'best(tx("Classic"), this.bestFor(lv), tx("in a row")), best(tx("World Tour"), this.tourBest(lv), tx("tiles right")), best(tx("Rush")', "coach"),
     ("the first game teaches nothing", JS, "if (!this.moves.length) this.coachClassic();", "", "coach"),

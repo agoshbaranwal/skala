@@ -34,8 +34,8 @@ plus fan packs for cricket, football, Bollywood and K-pop. Easy, Medium and Hard
 in every category.
 
 LEARN AS YOU GO
-Every tile has its real number, its source and a fact. Tiles you miss come back in later games, and the
-notebook keeps the ones you've learned.
+Every tile has its real number, its source and a fact. History keeps every game you play and your week in
+numbers; the tiles you miss wait in To practise and come back in later games.
 
 WITH FRIENDS
 - Play together: send a link and play the same tiles at the same time, or pass the phone.
