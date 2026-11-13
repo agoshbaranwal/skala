@@ -73,6 +73,8 @@ shrunk build. The offline bug above was the speed work's one real breakage, foun
 | Today's card with no connection on a new day, in German | opens with three blank tiles, then draws them; Play works once the tiles are in |
 | Planted mistakes | **His call (14 Nov): after 89 of the 113 had run, only this round's new ones among the rest.** All 7 new or changed ones had already run: 7 of 7 caught. Of the 89 run, 88 caught. The one miss, "Rush's rules stay after the first tap", was the check going blind, not the game: it looked 0.3 s after the tap, and since this round's shorter pause the next pair (drawn without the line) arrives at 0.25 s. It now reads at the tap itself; run alone, it is caught |
 
+| **Live** (0b11215, 14 Nov just after midnight): the database change applied, the site deployed, both addresses serve it | an English phone, a German phone and a computer, fresh: today's Play opens with Rush on top and ticked; Rush starts; the rules say 3 right adds 3 seconds; the next pair 0.26 s after a right answer and 0.71 s after a wrong one (measured over 7 and 3 picks); "+3 s" flashes; the console clean. Today's card with its own file blocked: the tiles come from the full list and today's Classic starts; with every tile blocked: three "?" tiles, no error. The dashboard reads "of 10" and "Event calls", and the live count has the event calls (0 so far). My checks wrote nothing to the live database |
+
 ## Not checked
 
 - The 24 older planted mistakes after the stopping point (friends' rooms, languages, names that fit, round 9's items, the
