@@ -707,7 +707,7 @@
     { code: "ko", name: "한국어", flag: "kr" },
     { code: "zh", name: "简体中文", flag: "cn" }
   ];
-  const STAMPS = {"de":"7ab83cbf70","es":"c737ca5220","fr":"d33ded88f2","id":"872a59e2ab","it":"dbdcac9346","ja":"f4ffa607ef","ko":"e65e6c7c4b","nl":"567d9ee4e9","pt":"bb6eb5364a","ru":"87b7a3943e","tr":"88ad457bf2","zh":"6833413d83"};
+  const STAMPS = {"de":"64888d6c2f","es":"d4242a95b2","fr":"befc322a68","id":"ab4055ef20","it":"cf6564be1e","ja":"141924dc63","ko":"53bcabb30e","nl":"d82b58270b","pt":"5403cd0e03","ru":"b43ecfe11e","tr":"b61578138e","zh":"cc3af2462e"};
   const fill = (s, p) => (p ? String(s).replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m)) : String(s));
   // Russian typography: a one-letter word never ends a line, and "12-дневную" never breaks at its hyphen.
   const polish = (s) => (I.lang === "ru" ? String(s).replace(/(^|[\s(])([вкоусиаВКОУСИА])\s/g, "$1$2\u00A0").replace(/(\d)-(?=[а-яё])/g, "$1\u2011") : s);
@@ -6477,7 +6477,7 @@
       try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
       if (r.ok) return { ok: true, data: data };
       const msg = data && data.message ? String(data.message) : "";
-      return { ok: false, error: /taken/.test(msg) ? "taken" : /gone/.test(msg) ? "gone" : /full/.test(msg) ? "full" : /signed out|JWT/.test(msg) ? "signed out" : /^no$/.test(msg) ? "no" : "bad" };
+      return { ok: false, error: /taken/.test(msg) ? "taken" : /gone/.test(msg) ? "gone" : /full/.test(msg) ? "full" : /^closed$/.test(msg) ? "closed" : /^locked$/.test(msg) ? "locked" : /signed out|JWT/.test(msg) ? "signed out" : /^no$/.test(msg) ? "no" : "bad" };
     } catch (e) { return { ok: false, error: "offline" }; }
   };
   // Where a sign-in comes back to: this page, without any link it was opened with.
@@ -7389,10 +7389,13 @@
       pageHead(tx("Blind rank"), () => this.friends()),
       h("div", { class: "ru-x-center" }, h("div", { class: "ru-x-big", text: tx("{a} of {b}", { a: right, b: BLIND }) }), h("p", { class: "ru-sub", text: vs || tx("in the right place") })),
       squares(ok),
-      h("section", { class: "ru-hpath" },
+      // Your five in the order you put them (mockup B): each one right, or where it really goes.
+      h("section", { class: "ru-hpath ru-blindmine" },
         deck.top ? h("span", { class: "ru-hsign", text: deck.top }) : null,
-        truth.map((c, i) => h("div", { class: "ru-htile", "data-id": c.id }, h("span", { class: "tx" }, h("b", { text: E.format(c.value, deck.format) }), h("small", { text: c.label })),
-          h("span", { class: "mk" + (ok[i] ? " ok" : " no"), role: "img", "aria-label": ok[i] ? tx("Right") : tx("Wrong") }, icon(ok[i] ? TICK : CROSS, 16, "currentColor", 3)))),
+        slots.map((c, i) => h("div", { class: "ru-htile", "data-id": c.id, "data-slot": String(i) }, h("span", { class: "no", text: String(i + 1) }),
+          h("span", { class: "tx" }, h("b", { text: c.label }),
+            h("span", { class: "ru-reallyline" }, h("small", { text: E.format(c.value, deck.format) }),
+              h("span", { class: "ru-really" + (ok[i] ? " ok" : ""), text: ok[i] ? tx("Right@@one in the right place") : tx("Really number {n}", { n: truth.indexOf(c) + 1 }) }))))),
         deck.bottom ? h("span", { class: "ru-hsign", text: deck.bottom }) : null),
       h("div", { class: "ru-x-buttons" },
         h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "blind-share", text: o.beat !== undefined ? tx("Challenge back") : tx("Challenge friends"), onclick: (e) => this.shareText(text, link, e.currentTarget, "blind") }),
@@ -7554,18 +7557,21 @@
 
   const CALL_MIN = 3, CALL_MAX = 6;
   App.prototype.callMake = function (draft) {
-    const d = draft || { q: "", items: ["", "", "", ""] };
+    const d = draft || { q: "", items: ["", "", "", ""], closes: "" };
     const err = h("p", { class: "ru-err", role: "status" });
     const q = h("input", { class: "ru-in", type: "text", maxlength: "80", placeholder: tx("Who will top the league this season?"), "aria-label": tx("Your question") });
     q.value = d.q;
     const boxes = d.items.map((v, i) => { const b = h("input", { class: "ru-in", type: "text", maxlength: "30", placeholder: tx("Option {n}", { n: i + 1 }), "aria-label": tx("Option {n}", { n: i + 1 }) }); b.value = v; return b; });
-    const read = () => ({ q: q.value.trim(), items: boxes.map((b) => b.value.trim()) });
+    const closes = h("input", { class: "ru-in", type: "datetime-local", "aria-label": tx("Calls close (optional)"), "data-act": "call-closes" });
+    closes.value = d.closes || "";
+    const read = () => ({ q: q.value.trim(), items: boxes.map((b) => b.value.trim()), closes: closes.value });
     const next = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "call-next", text: tx("Next: your call"), onclick: () => {
       const x = read(), items = x.items.filter(Boolean);
       if (!x.q) { err.textContent = tx("Write your question"); q.focus(); return; }
       if (items.length < CALL_MIN) { err.textContent = tx("Add at least {n} options", { n: CALL_MIN }); return; }
       if (new Set(items.map((s) => s.toLowerCase())).size !== items.length) { err.textContent = tx("Each option only once"); return; }
-      this.callMyOrder({ q: x.q, items: items });
+      if (x.closes && !(new Date(x.closes).getTime() > Date.now())) { err.textContent = tx("Pick a time still to come"); closes.focus(); return; }
+      this.callMyOrder({ q: x.q, items: items, closes: x.closes });
     } });
     this.page("call-make", "friends", [
       pageHead(tx("Call it"), () => this.friends()),
@@ -7573,6 +7579,7 @@
       q,
       h("div", { class: "ru-callopts" }, boxes),
       boxes.length < CALL_MAX ? h("button", { class: "ru-link", type: "button", "data-act": "call-add", text: tx("Add an option"), onclick: () => { const x = read(); x.items.push(""); this.callMake(x); } }) : null,
+      h("label", { class: "ru-calllock" }, h("span", { text: tx("Calls close (optional)") }), closes),
       err, next
     ]);
   };
@@ -7585,7 +7592,7 @@
       if (!n) { err.textContent = tx("Type your first name"); name.focus(); return; }
       this.st.set("fname", n);
       make.disabled = true;
-      const r = this.cloud ? await this.cloud.rpc("create_call", { q: x.q, items: x.items, dev: this.dev(), name: n, ord: picked }) : { ok: false };
+      const r = this.cloud ? await this.cloud.rpc("create_call", { q: x.q, items: x.items, dev: this.dev(), name: n, ord: picked, closes: x.closes ? new Date(x.closes).toISOString() : null }) : { ok: false };
       make.disabled = false;
       if (!r.ok) { err.textContent = offline(); return; }
       keep(this.st, "calls", { code: r.data.code, q: r.data.q });
@@ -7593,7 +7600,7 @@
       this.callShow(r.data);
     } });
     this.page("call-make", "friends", [
-      pageHead(tx("Call it"), () => this.callMake({ q: x.q, items: x.items.concat(Array(Math.max(0, 4 - x.items.length)).fill("")) })),
+      pageHead(tx("Call it"), () => this.callMake({ q: x.q, items: x.items.concat(Array(Math.max(0, 4 - x.items.length)).fill("")), closes: x.closes })),
       h("h2", { class: "ru-x-h", text: x.q }),
       h("p", { class: "ru-sub", text: tx("Your call: tap them in the order you think it ends") }),
       ranker(x.items, (order) => { picked = order; make.disabled = !order; }, null, true),
@@ -7604,6 +7611,13 @@
     const r = this.cloud ? await this.cloud.rpc("get_call", { code: code, dev: this.dev() }) : { ok: false, error: "offline" };
     if (!r.ok) { this.friends(); this.say(r.error === "gone" ? tx("This call has ended") : offline()); return; }
     this.callShow(r.data);
+  };
+  // "Calls close 15 Nov, 18:00" in the player's language, or "Calls closed ..." once past.
+  const lockNote = (d) => {
+    if (!d.closes || d.settled) return null;
+    let when = "";
+    try { when = new Date(d.closes).toLocaleString(document.documentElement.dataset.lang || undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { when = String(d.closes).slice(0, 16).replace("T", " "); }
+    return h("p", { class: "ru-small ru-calllocknote", text: d.open === false ? tx("Calls closed {when}", { when: when }) : tx("Calls close {when}", { when: when }) });
   };
   App.prototype.callShow = function (d) {
     const link = this.linkWith({ call: d.code, q: d.q, n: d.maker }), text = tx("Call it: {q}", { q: d.q }) + "\n" + tx("Lock your order before it's decided");
@@ -7624,9 +7638,14 @@
         h("p", { class: "ru-small", text: tx("Called by {names}", { names: d.names.map((x) => x.me ? tx("you") : x.name).join(", ") }) }),
         h("div", { class: "ru-x-buttons" }, send,
           d.mine ? h("button", { class: "ru-btn", type: "button", "data-act": "call-result", text: tx("Enter the result"), onclick: () => this.callResult(d) })
-            : h("button", { class: "ru-btn", type: "button", "data-act": "call-change", text: tx("Change my call"), onclick: () => this.callPick(d) }))];
+            : d.open === false ? null : h("button", { class: "ru-btn", type: "button", "data-act": "call-change", text: tx("Change my call"), onclick: () => this.callPick(d) }))];
+    } else if (d.open === false) {
+      // Calls have closed and this friend never called it: who did, and their own call next time.
+      body = [
+        h("p", { class: "ru-small", text: tx("Called by {names}", { names: d.names.map((x) => x.name).join(", ") }) }),
+        h("div", { class: "ru-x-buttons" }, h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "call-new", text: tx("Make a new call"), onclick: () => this.callMake() }))];
     } else return this.callPick(d);
-    this.page("callit", "friends", [pageHead(tx("Call it"), () => this.friends()), h("h2", { class: "ru-x-h ru-callq", text: d.q }), body]);
+    this.page("callit", "friends", [pageHead(tx("Call it"), () => this.friends()), h("h2", { class: "ru-x-h ru-callq", text: d.q }), lockNote(d), body]);
   };
   App.prototype.callPick = function (d) {
     const name = this.nameBox(), err = h("p", { class: "ru-err", role: "status" });
@@ -7639,7 +7658,7 @@
       lock.disabled = true;
       const r = await this.cloud.rpc("pick_call", { code: d.code, dev: this.dev(), name: n, ord: picked });
       lock.disabled = false;
-      if (!r.ok) { err.textContent = r.error === "closed" ? tx("It's already decided") : offline(); return; }
+      if (!r.ok) { err.textContent = r.error === "closed" ? tx("It's already decided") : r.error === "locked" ? tx("Calls have closed") : offline(); return; }
       keep(this.st, "calls", { code: d.code, q: d.q });
       this.note("play", "call", null);
       this.callShow(r.data);
@@ -7648,6 +7667,7 @@
       pageHead(tx("Call it"), () => this.friends()),
       h("div", { class: "ru-x-banner", text: tx("{name} asks", { name: d.maker }) }),
       h("h2", { class: "ru-x-h ru-callq", text: d.q }),
+      lockNote(d),
       h("p", { class: "ru-sub", text: tx("Your call: tap them in the order you think it ends") }),
       ranker(d.items, (order) => { picked = order; lock.disabled = !order; }, null, true),
       name, err, lock

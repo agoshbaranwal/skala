@@ -1048,6 +1048,11 @@ def friendgames():
         truth = sorted(dealt, key=lambda l: -by_label[l])
         right = sum(1 for i in range(5) if placed[i] == truth[i])
         check(text_of(a, ".ru-x-big") == "%d of 5" % right, "Blind rank scores the slots against the real heights (%s, expected %d)" % (text_of(a, ".ru-x-big"), right))
+        # Mockup B (his pick): your five in your order, each "Right" or where it really goes.
+        rows = a.eval("return [...document.querySelectorAll('.ru-blindmine .ru-htile')].map(t => [t.querySelector('.tx b').textContent, t.querySelector('.ru-really').textContent])")
+        want = [[placed[i], "Right" if placed[i] == truth[i] else "Really number %d" % (truth.index(placed[i]) + 1)] for i in range(5)]
+        check(rows == want, "the end shows your five in your order, each right or where it really goes %s" % rows)
+        shot(a, "final-blind-end")
         h = (store(a, "history") or [{}])[0]
         check(h.get("m") == "blind" and h.get("s") == right and h.get("of") == 5, "the game goes into History")
         catch(a); tap(a, "[data-act=blind-share]", what="Challenge friends")
@@ -1140,6 +1145,37 @@ def friendgames():
         check(table == ["Ravi 9 of 9 points", "You 5 of 9 points"], "everyone scored: 3 for the exact place, 1 for one off %s" % table)
         st_, d = rpc("pick_call", {"code": cc, "dev": "partyfr2", "name": "Late", "ord": [0, 1, 2]})
         check(st_ >= 400, "no calls after the result (%s)" % st_)
+        # Mockup D: "Locks when the season starts". The maker can set when calls close (Round 18).
+        local_in = lambda days: "const d = new Date(Date.now() + %f * 864e5); const e = document.querySelector('[data-act=call-closes]'); e.value = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); e.dispatchEvent(new Event('input', {bubbles: true})); return e.value" % days
+        a.goto(BASE, settle=0.8); a.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(a, "friends")
+        tap(a, "[data-act=call]", what="Call it"); wait_state(a, "call-make")
+        type_in(a, "input.ru-in", "Who wins the cup?")
+        for k, o in enumerate(["India", "Australia", "England"]): type_in(a, ".ru-callopts input:nth-child(%d)" % (k + 1), o)
+        a.eval(local_in(-1)); tap(a, "[data-act=call-next]", what="Next, with a time already past")
+        check(ru_state(a) == "call-make" and "still to come" in text_of(a, ".ru-err"), "a closing time already past is refused (%s)" % text_of(a, ".ru-err"))
+        a.eval(local_in(2)); tap(a, "[data-act=call-next]", what="Next: your call")
+        for i in (0, 1): tapn(a, i); time.sleep(0.1)
+        tap(a, "[data-act=call-make]", what="Lock my call"); wait_state(a, "callit", 4)
+        lc = (store(a, "calls") or [{}])[0].get("code")
+        st_, d = rpc("get_call", {"code": lc, "dev": "partyfr1"})
+        check(st_ == 200 and d.get("closes") and d.get("open") is True and "Calls close" in text_of(a, ".ru-calllocknote"), "the call keeps its closing time, and says it (%s)" % text_of(a, ".ru-calllocknote"))
+        shot(a, "final-call-lock")
+        # Closed: the server takes no calls, and a friend who never called is told so (the maker can still enter the result).
+        sql("update calls set closes_at = now() - interval '1 minute' where code = '%s'" % lc)
+        st_, d = rpc("pick_call", {"code": lc, "dev": "partyfr3", "name": "Late", "ord": [0, 1, 2]})
+        check(st_ >= 400 and "locked" in json.dumps(d), "after the closing time the server takes no calls (%s %s)" % (st_, d))
+        b.goto(BASE + "?call=" + lc, settle=1.5); wait_state(b, "callit")
+        check(not b.eval("return !!document.querySelector('[data-act=call-lock]')") and "Calls closed" in text_of(b, ".ru-calllocknote"),
+              "a friend who opens it after it closed is told so, with nothing to lock")
+        st_, d = rpc("settle_call", {"code": lc, "dev": "partymk1", "result": [2, 0, 1]})
+        check(st_ == 200 and d.get("settled"), "the maker still enters the result after calls close (%s)" % st_)
+        # Decided while a friend was picking: the friend is told it's decided, not that the connection failed.
+        st_, d = rpc("create_call", {"q": "Who scores first?", "items": ["Asha", "Ravi", "Meena"], "dev": "partymk2", "name": "Asha", "ord": [0, 1, 2]})
+        b.goto(BASE + "?call=" + d["code"], settle=1.5); wait_state(b, "callit")
+        for i in (1, 0): tapn(b, i); time.sleep(0.1)
+        rpc("settle_call", {"code": d["code"], "dev": "partymk2", "result": [0, 1, 2]})
+        tap(b, "[data-act=call-lock]", what="Lock my call, too late"); time.sleep(0.8)
+        check("already decided" in text_of(b, ".ru-err"), "decided while you were picking: it says so (%r)" % text_of(b, ".ru-err"))
         # Old links still open what they opened.
         st_, d = rpc("create_debate", {"q": "Best snack", "items": ["Samosa", "Momos", "Pakora"], "dev": "oldlink1", "name": "Old", "ord": [0, 1, 2]})
         b.goto(BASE + "?debate=" + d["code"], settle=1.5)
@@ -2101,6 +2137,33 @@ BROKEN_WORDS = r"""return (() => {
   }
   return out;
 })()"""
+def arrive(c, url, timeout=12):
+    """Open url and wait until the NEW page is up: goto only waits a fixed time, and on a busy machine the next step
+    landed on the page before (13 Nov 2026: a click meant for Home went to the old page's rail)."""
+    try: c.eval("window.__stale = 1; return 1")
+    except Exception: pass
+    c.send("Page.navigate", url=url)
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        try:
+            if c.eval("const r = document.querySelector('.ru'); return !window.__stale && document.readyState === 'complete' && !!(r && r.dataset.state)"): return True
+        except Exception: pass
+        time.sleep(0.1)
+    raise RuntimeError("%s didn't open" % url)
+
+def press(c, sel, timeout=6):
+    """Click once it's there: a busy machine draws a page late. Says which button never came."""
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        if c.eval("const e = document.querySelector(%s); if (!e) return false; e.click(); return true" % json.dumps(sel)): return True
+        time.sleep(0.1)
+    seen = c.eval("""const r = document.querySelector('.ru'), p = document.querySelector('.ru-page');
+      return {url: location.href, state: r && r.dataset.state, page: p && p.className, lang: document.documentElement.dataset.lang, w: innerWidth,
+        acts: [...document.querySelectorAll('[data-act]')].map(e => e.dataset.act).slice(0, 25), text: (p ? p.innerText : document.body.innerText).slice(0, 300)}""")
+    try: c.shot(os.path.join(OUT, "press-missing.png"))
+    except Exception: pass
+    raise RuntimeError("no %s on the page: %s" % (sel, json.dumps(seen, ensure_ascii=False)))
+
 def langs_party():
     """Round 18: the friend games' screens (Blind rank, its opinions, How well do you know me, Call it) in all thirteen
     languages, on a 320 and a 390 phone and a computer: nothing left in English or unfilled, nothing cut off, no word
@@ -2128,52 +2191,59 @@ def langs_party():
                           "" if not (left or holes or cut or broken or wide > width) else " %s" % {"english": left[:4], "blanks": holes[:3], "cut": cut[:4], "broken": broken[:4], "width": wide}))
                     if width == 320: shot(c, "party-%s-%s" % (code, re.sub(r"\W+", "-", where)))
                 fresh(c, extra={"lang": code, "installNudge": "done", "dlAsked": "later", "fname": "Asha"}); wait_state(c, "home", 8)
-                c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(0.2); look("Friends")
+                press(c, ".ru-tab[data-tab=friends]"); wait_state(c, "friends"); time.sleep(0.2); look("Friends")
                 # Blind rank, facts.
-                c.eval("document.querySelector('[data-act=blind]').click(); return 1"); wait_state(c, "blind"); time.sleep(0.15); look("Blind rank facts")
-                c.eval("document.querySelector('.ru-pickrow[data-deck=population]').click(); return 1"); wait_state(c, "blind-play")
+                press(c, "[data-act=blind]"); wait_state(c, "blind"); time.sleep(0.15); look("Blind rank facts")
+                press(c, ".ru-pickrow[data-deck=population]"); wait_state(c, "blind-play")
                 for slot in (4, 0, 2): c.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.15)
                 look("Blind rank facts playing")
                 for slot in (1, 3): c.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.15)
                 wait_state(c, "blind-end"); time.sleep(0.2); look("Blind rank facts end")
                 # Blind rank, opinions: the longest list name.
-                c.goto(BASE, settle=0.6); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
-                c.eval("document.querySelector('[data-act=blind]').click(); return 1"); wait_state(c, "blind")
-                c.eval("document.querySelector('.ru-blindkind [data-kind=taste]').click(); return 1"); time.sleep(0.15); look("Blind rank opinions")
-                c.eval("document.querySelector('.ru-tasterow[data-taste=weekend]').click(); return 1"); wait_state(c, "blind-play")
+                arrive(c, BASE); press(c, ".ru-tab[data-tab=friends]"); wait_state(c, "friends")
+                press(c, "[data-act=blind]"); wait_state(c, "blind")
+                press(c, ".ru-blindkind [data-kind=taste]"); time.sleep(0.15); look("Blind rank opinions")
+                press(c, ".ru-tasterow[data-taste=weekend]"); wait_state(c, "blind-play")
                 for slot in (2, 0, 4): c.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.15)
                 look("opinions playing")
                 for slot in (1, 3): c.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.15)
                 wait_state(c, "blind-end"); time.sleep(0.2); look("opinions alone")
-                catch(c); c.eval("document.querySelector('[data-act=taste-share]').click(); return 1")
+                catch(c); press(c, "[data-act=taste-share]")
                 link = (sent(c) or "").split("\n")[-1]
                 m = re.search(r"[?&]o=(\d{5})", link)
                 if m:
-                    c.goto(local(link.replace("o=" + m.group(1), "o=" + m.group(1)[::-1]).replace("n=Asha", "n=Meena")), settle=1.0); wait_state(c, "blind-end"); time.sleep(0.2); look("opinions compared")
+                    arrive(c, local(link.replace("o=" + m.group(1), "o=" + m.group(1)[::-1]).replace("n=Asha", "n=Meena"))); wait_state(c, "blind-end"); time.sleep(0.2); look("opinions compared")
                 else: check(False, code + ": the opinions link carries the order (%s)" % link)
                 # How well do you know me.
-                c.goto(BASE, settle=0.6); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
-                c.eval("document.querySelector('[data-act=quiz]').click(); return 1"); wait_state(c, "quiz-make"); time.sleep(0.15); look("quiz make")
+                arrive(c, BASE); press(c, ".ru-tab[data-tab=friends]"); wait_state(c, "friends")
+                press(c, "[data-act=quiz]"); wait_state(c, "quiz-make"); time.sleep(0.15); look("quiz make")
                 for i in (1, 0, 2, 3): tapn(c, i); time.sleep(0.08)
-                c.eval("document.querySelector('[data-act=quiz-make]').click(); return 1"); wait_state(c, "quiz", 5); time.sleep(0.2); look("quiz made")
+                press(c, "[data-act=quiz-make]"); wait_state(c, "quiz", 5); time.sleep(0.2); look("quiz made")
                 st_, q = rpc("create_quiz", {"list": "weekend", "ord": [3, 1, 0, 2, 4], "dev": "qmk%s%d" % (code, width % 100), "name": "Meena"})
-                c.goto(BASE + "?quiz=" + q["code"], settle=1.2); wait_state(c, "quiz-answer"); look("quiz answering")
+                arrive(c, BASE + "?quiz=" + q["code"]); wait_state(c, "quiz-answer"); look("quiz answering")
                 for i in (0, 1, 2, 3): tapn(c, i); time.sleep(0.08)
-                c.eval("document.querySelector('[data-act=quiz-done]').click(); return 1"); wait_state(c, "quiz", 5); time.sleep(0.2); look("quiz score")
+                press(c, "[data-act=quiz-done]"); wait_state(c, "quiz", 5); time.sleep(0.2); look("quiz score")
                 # Call it.
-                c.goto(BASE, settle=0.6); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
-                c.eval("document.querySelector('[data-act=call]').click(); return 1"); wait_state(c, "call-make"); time.sleep(0.15); look("call make")
+                arrive(c, BASE); press(c, ".ru-tab[data-tab=friends]"); wait_state(c, "friends")
+                press(c, "[data-act=call]"); wait_state(c, "call-make"); time.sleep(0.15); look("call make")
                 type_in(c, "input.ru-in", "Who wins the cup this year?")
                 for k, o in enumerate(["India", "Australia", "England"]): type_in(c, ".ru-callopts input:nth-child(%d)" % (k + 1), o)
-                c.eval("document.querySelector('[data-act=call-next]').click(); return 1"); time.sleep(0.2); look("call your order")
+                c.eval("const d = new Date(Date.now() + 2 * 864e5); const e = document.querySelector('[data-act=call-closes]'); e.value = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); return 1")
+                look("call make with a closing time")
+                press(c, "[data-act=call-next]"); time.sleep(0.2); look("call your order")
                 for i in (0, 1): tapn(c, i); time.sleep(0.08)
-                c.eval("document.querySelector('[data-act=call-make]').click(); return 1"); wait_state(c, "callit", 5); time.sleep(0.2); look("call locked")
+                press(c, "[data-act=call-make]"); wait_state(c, "callit", 5); time.sleep(0.2); look("call locked")
                 st_, d = rpc("create_call", {"q": "Who tops the league this season?", "items": ["Arsenal", "Manchester City", "Liverpool", "Chelsea"], "dev": "cmk%s%d" % (code, width % 100), "name": "Meena", "ord": [0, 1, 2, 3]})
-                c.goto(BASE + "?call=" + d["code"], settle=1.2); wait_state(c, "callit"); time.sleep(0.15); look("call a friend's")
+                arrive(c, BASE + "?call=" + d["code"]); wait_state(c, "callit"); time.sleep(0.15); look("call a friend's")
                 for i in (1, 0, 2): tapn(c, i); time.sleep(0.08)
-                c.eval("document.querySelector('[data-act=call-lock]').click(); return 1"); time.sleep(0.8); look("call friend locked")
+                press(c, "[data-act=call-lock]"); time.sleep(0.8); look("call friend locked")
                 rpc("settle_call", {"code": d["code"], "dev": "cmk%s%d" % (code, width % 100), "result": [1, 0, 3, 2]})
-                c.goto(BASE + "?call=" + d["code"], settle=1.2); wait_state(c, "callit"); time.sleep(0.2); look("call results")
+                arrive(c, BASE + "?call=" + d["code"]); wait_state(c, "callit"); time.sleep(0.2); look("call results")
+                # A call whose closing time has passed, opened by a friend who never called it.
+                import datetime as _dt
+                st_, d = rpc("create_call", {"q": "Who tops the league this season?", "items": ["Arsenal", "Manchester City", "Liverpool"], "dev": "clk%s%d" % (code, width % 100), "name": "Meena", "ord": [0, 1, 2],
+                                             "closes": (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(minutes=1)).isoformat()})
+                arrive(c, BASE + "?call=" + d["code"]); wait_state(c, "callit"); time.sleep(0.2); look("call closed")
             finally:
                 c.close()
 
@@ -2536,6 +2606,8 @@ JS = os.path.join(REPO, "dist", "rankup.js")
 CSS = os.path.join(REPO, "dist", "rankup.css")
 FAULTS = [
     ("Blind rank scores every slot right", JS, "const truth = slots.slice().sort((a, b) => b.value - a.value)", "const truth = slots.slice()", "friendgames"),
+    ("Blind rank's end shows the true order again, not yours", JS, 'slots.map((c, i) => h("div", { class: "ru-htile", "data-id": c.id, "data-slot": String(i) }', 'truth.map((c, i) => h("div", { class: "ru-htile", "data-id": c.id, "data-slot": String(i) }', "friendgames"),
+    ("a call takes calls after its closing time", "sqlfn", ("create or replace function public.pick_call", "if c.closes_at is not null and now() >= c.closes_at then raise exception 'locked' using errcode = '22023'; end if;", "20261113000001_call_lock.sql"), "", "friendgames"),
     ("Blind rank opinions compare your order with itself", JS, "same = theirs ? mine.map((x, k) => x === theirs[k]) : null", "same = theirs ? mine.map((x, k) => x === mine[k]) : null", "friendgames"),
     ("a friend's opinions link plays your five again instead of comparing", JS, "if (mine && theirs && mine.join(\"\") !== theirs.join(\"\")) this.tasteEnd(", "if (false) this.tasteEnd(", "friendgames"),
     ("the dashboard writes null where a line is left out", os.path.join(REPO, "analytics.html"), '"." })].filter(Boolean);', '"." })];', "counts"),

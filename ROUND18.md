@@ -60,3 +60,23 @@ Devices, not people: a phone's browser and the same phone's installed app are tw
 | Planted faults (friendgames and counts parts; all 93 targets present) | 8 of 8 caught, 3 of them new: opinions compared with your own order, a friend's link replaying instead of comparing, the dashboard showing Settle it |
 | `python3 test/play.py` | 2,199 of 2,200; the one was the stale check above, fixed: `phone_archive` 17 of 17 |
 | Translations | 15 lines in 12 languages; the second reader changed lines in 9 (natural idiom, the game's own words, Russian sentences that keep a name in its plain form, polite Japanese) |
+
+## Then he asked: "You sure everything from the prompt is addressed properly? And there is no loss in work due to my interruption about finishing work?"
+
+Checked against the transcript and the live site, not from memory.
+
+| What was checked | Found |
+|---|---|
+| The work in progress when he said "quickly wrap up and push what is done" (11 Nov) | A German and Russian check of the new screens at 320. Its findings: the Blind rank header was cut (fixed in this round); the chips row on How well do you know me is the usual sideways row; the rest were the streak fire mid-animation. Nothing was lost; nothing else was in progress |
+| The live check right after that release printed "a missing quiz code: 500" | The server answers "gone" with a server-error code; the game reads the word, so a dead link says "This quiz has ended" (checked on the game) |
+| Every item of his Round 16 message | Each held by a test that passed today: the old address (`move.py`), the installed app (`move.py` case 6), the fire, today's puzzle Play (`play.py`), See all categories (`coach`), the difficulty (`worlds_quick`, `play.py` worlds) |
+| The difficulty on the new screens (Friends, Blind rank and its opinions, quiz, Call it) at Easy, Medium and Hard | Every screen wears the colour chosen |
+| The friend games against the mockups he picked | Two parts were missing, now built (below) |
+
+| From his picked mockup | What was missing | Now | Held by |
+|---|---|---|---|
+| D, Call it: "Locks when the season starts" | No closing time: friends could still lock a call after the event, until the maker entered the result | The maker can set when calls close (optional). The call says "Calls close 15 Nov, 18:00"; after it, the server takes no calls, a friend who never called sees it closed, and the maker still enters the result once | `friendgames`, `langs_party`, faults |
+| B, Blind rank's result: your five, each "right" or "really 4th" | The end showed the true order with ticks, so you couldn't see where you had put each one | Your five in your order, each "Right" or "Really number 4", with its number | `friendgames`, faults |
+| (found) Call it: decided while a friend was picking | The friend's lock said "Couldn't connect, try again" | "It's already decided" | `friendgames` |
+
+Migration: `supabase/migrations/20261113000001_call_lock.sql`.

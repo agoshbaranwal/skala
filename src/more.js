@@ -1601,7 +1601,7 @@
       try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
       if (r.ok) return { ok: true, data: data };
       const msg = data && data.message ? String(data.message) : "";
-      return { ok: false, error: /taken/.test(msg) ? "taken" : /gone/.test(msg) ? "gone" : /full/.test(msg) ? "full" : /signed out|JWT/.test(msg) ? "signed out" : /^no$/.test(msg) ? "no" : "bad" };
+      return { ok: false, error: /taken/.test(msg) ? "taken" : /gone/.test(msg) ? "gone" : /full/.test(msg) ? "full" : /^closed$/.test(msg) ? "closed" : /^locked$/.test(msg) ? "locked" : /signed out|JWT/.test(msg) ? "signed out" : /^no$/.test(msg) ? "no" : "bad" };
     } catch (e) { return { ok: false, error: "offline" }; }
   };
   // Where a sign-in comes back to: this page, without any link it was opened with.

@@ -727,3 +727,15 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-tastemark { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--ru-soft); color: var(--ru-accent); }
 .ru-tasterow .nm { display: flex; flex-direction: column; gap: 1px; }
 .ru-tasterow .nm small { font-weight: 600; font-size: 13px; color: var(--ru-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Blind rank's end, your order (mockup B): each one "Right" or where it really goes. */
+.ru-blindmine .ru-htile .no { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--ru-soft); font-weight: 900; font-size: 14px; }
+.ru-blindmine .ru-htile .tx b { font-size: 16px; }
+/* The name has the row's whole width (a long country name broke in two beside the tag at 320): its number and the tag
+   share the line under it. */
+.ru-reallyline { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.ru-really { flex: none; padding: 3px 9px; border-radius: 999px; background: #FDE8E9; color: #B4233F; font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+.ru-really.ok { background: #E4F6EC; color: #157A4A; }
+/* Call it: when calls close (optional). */
+.ru-calllock { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px; }
+.ru-calllocknote { margin: -4px 0 0; opacity: 0.85; }
