@@ -287,7 +287,7 @@
             tile(cl.made || 0, "Calls made", (cl.perCall || 0) + " friends called each, on average"),
             tile(cl.picks || 0, "Friends' calls", (cl.settled || 0) + " of the calls made are decided")),
       (c.days || 30) > 60 ? el("p", { class: "note", text: "Quizzes are deleted after 60 days and calls after 120, so these count the ones still kept." }) : null,
-      el("p", { class: "note", text: "Signed-in players, all time: " + (c.accounts || 0) + "." })];
+      el("p", { class: "note", text: "Signed-in players, all time: " + (c.accounts || 0) + "." })].filter(Boolean);
     const me = myDev(), mine = el("div", { class: "card mine" });
     const drawMine = async (set) => {
       if (!me) { mine.replaceChildren(el("p", { class: "note", text: "This browser hasn't opened the game, so it isn't counted anyway." })); return; }

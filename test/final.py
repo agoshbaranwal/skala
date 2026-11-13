@@ -860,6 +860,9 @@ def counts():
         visitors_db = int(sql("select count(distinct dev) from events e where at > now() - interval '30 days' and not exists (select 1 from private.excluded_devices x where x.dev = e.dev)"))
         check(tilev("Players") == players_db and tilev("Visitors") == visitors_db and players_db <= visitors_db, "Players are devices that started a game (%s), Visitors every device that opened it (%s)" % (players_db, visitors_db))
         check("player" in text_of(c, ".summary") and "started" in text_of(c, ".summary"), "the period in one sentence on top")
+        # Seen on the live dashboard, 13 Nov 2026: a line left out on short periods showed as the word "null".
+        stray = re.findall(r"\bnull\b|\bundefined\b|\bNaN\b", text_of(c, "#out") or text_of(c))
+        check(not stray, "no stray null, undefined or NaN anywhere on the dashboard %s" % stray[:3])
         heads = c.eval("return [...document.querySelectorAll('h2')].map(x => x.textContent)")
         check("Friend games" in heads and not any("Settle it" in x for x in heads), "the dashboard has the friend games in place of Settle it %s" % heads)
         made = int(sql("select count(*) from quizzes q where created_at > now() - interval '30 days' and not exists (select 1 from private.excluded_devices x where x.dev = q.maker_dev)"))
@@ -2535,6 +2538,7 @@ FAULTS = [
     ("Blind rank scores every slot right", JS, "const truth = slots.slice().sort((a, b) => b.value - a.value)", "const truth = slots.slice()", "friendgames"),
     ("Blind rank opinions compare your order with itself", JS, "same = theirs ? mine.map((x, k) => x === theirs[k]) : null", "same = theirs ? mine.map((x, k) => x === mine[k]) : null", "friendgames"),
     ("a friend's opinions link plays your five again instead of comparing", JS, "if (mine && theirs && mine.join(\"\") !== theirs.join(\"\")) this.tasteEnd(", "if (false) this.tasteEnd(", "friendgames"),
+    ("the dashboard writes null where a line is left out", os.path.join(REPO, "analytics.html"), '"." })].filter(Boolean);', '"." })];', "counts"),
     ("the dashboard shows Settle it again", os.path.join(REPO, "analytics.html"), 'const party = [el("h2", { text: "Friend games" }),', 'const party = [el("h2", { text: "Settle it and accounts" }),', "counts"),
     ("Settle it is back on the Friends tab", JS, 'card("blind", "c-blind", tx("Blind rank"),', 'card("settle", "c-settle", tx("Blind rank"),', "friendgames"),
     ("the tab is called Learned again", JS, 'tab("learned", tx("History@@tab"), PATH.history,', 'tab("learned", tx("Learned"), PATH.book,', "history"),
