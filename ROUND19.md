@@ -90,3 +90,15 @@ His answers (mockups: https://claude.ai/artifact/JC194Su94Bx5qNnP9VvHzD):
 | `coach`, `links`, `history` with the new first request | 115 / 0 |
 | Planted mistakes, run alone | 103 of 107 caught on the first run; the 4 misses were the tests' gaps (above), fixed: 107 of 107 |
 | Speed, locally on a slow phone network (1.6 Mbit/s, 150 ms), files not compressed | home 3.5 s in English, 3.7 s in German; a game opens 14 to 38 ms after Play |
+| **Live** (1962d27, 13 Nov night): the database change applied, the site deployed, both addresses serve it | a phone and a computer, English and German: today's card D, the Classic / Rush sheet with three levels, Rush starts, an event with no names, Rubik loaded, the console clean, no failed file |
+| **Live speed**, same slow phone network, fresh phone, 3 runs each | English: home **3.0 s → 1.8 s**, **484 → 202 KB**. German: **4.1 s → 2.3 s**, **679 → 233 KB**. A game opens about 20 ms after Play |
+
+**Short of my own target:** the plan aimed at under 150 KB for the first screen in English; it is 202 KB. The game's script
+is 120 KB of it (the whole game in one file; the fonts 35 KB, the styles 29 KB). Under 150 needs the script split, so the
+friend games and the other screens load after the home. Not done this round.
+
+## Not checked
+
+- A real iPhone or Android phone: every check ran in Chrome with a phone's size and touch. The iPhone project is synced
+  (`npx cap sync ios`), not built.
+- The events' results: none is due yet (films close 18 Dec, Premier League 1 Jan, IPL 20 Mar).
