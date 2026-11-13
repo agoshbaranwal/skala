@@ -20,7 +20,7 @@ const FORMS = { es: ["one", "many", "other"], fr: ["one", "many", "other"], it: 
 test("every line the game shows was found, none written in English outside the system", () => {
   assert.ok(keys.length > 500, keys.length + " lines");
   const bad = [];
-  for (const f of ["src/ui.js", "src/more.js", "src/friends.js"]) {
+  for (const f of ["src/ui.js", "src/more.js", "src/friends.js", "src/party.js"]) {
     fs.readFileSync(f, "utf8").split("\n").forEach((line, n) => {
       const t = line.trim();
       if (t.startsWith("*") || t.startsWith("//")) return;

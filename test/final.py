@@ -254,9 +254,11 @@ def names():
         play_way(c, "classic", "height"); time.sleep(0.3); read("classic")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.2)
         c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); time.sleep(0.2)
-        c.eval("document.querySelector('[data-act=settle]').click(); return 1"); time.sleep(0.2); read("settle it")
+        c.eval("document.querySelector('[data-act=blind]').click(); return 1"); time.sleep(0.2); read("blind rank")
         c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); time.sleep(0.2)
-        c.eval("document.querySelector('[data-act=knowme]').click(); return 1"); time.sleep(0.2); read("know me")
+        c.eval("document.querySelector('[data-act=quiz]').click(); return 1"); time.sleep(0.2); read("how well do you know me")
+        c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); time.sleep(0.2)
+        c.eval("document.querySelector('[data-act=call]').click(); return 1"); time.sleep(0.2); read("call it")
         c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); time.sleep(0.2)
         c.eval("document.querySelector('[data-act=settings]').click(); return 1"); time.sleep(0.2); read("settings")
         check("Skala 1.2.0" in text_of(c), "Settings shows the version: Skala 1.2.0")
@@ -492,7 +494,7 @@ def settle():
         fresh(c, dev="settlea1")
         c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
         shot(c, "final-friends")
-        tap(c, "[data-act=settle]", what="Settle it"); wait_state(c, "settle")
+        c.goto(BASE + "?go=settle", settle=1.2); wait_state(c, "settle")  # left the Friends tab on 11 Nov 2026; opens from its route
         check(c.eval("return document.querySelectorAll('.ru-deb').length") == 16, "16 ready debates")
         tap(c, "[data-act=write]", what="Write your own"); wait_state(c, "settle-write")
         type_in(c, ".ru-settle-write .ru-in", "Where shall we eat tonight?")
@@ -578,7 +580,8 @@ def settle():
         fresh(c, dev="settlea1", extra={"debates": [code]})
         c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
         time.sleep(0.8)
-        check("Where shall we eat tonight?" in text_of(c, ".ru-mine") and "5 people ranked" in text_of(c, ".ru-mine"), "Your debates lists it with how many ranked")
+        # Settle it left the Friends tab (his pick, 11 Nov 2026): its list of debates went with it; the link still opens it.
+        check(not c.eval("return !!document.querySelector('.ru-mine')"), "the Friends tab no longer lists Settle it debates")
         # A code that isn't there, and one past 30 days.
         fresh(c, url=BASE + "?debate=zzzzz", dev="settlee5")
         t0 = time.time()
@@ -609,8 +612,7 @@ def settle_alone():
         items = ["Beach", "Mountains", "City break", "Road trip"]
         with phone() as c:
             c.goto(base, settle=0.3); c.eval("localStorage.clear(); return 1"); c.goto(base, settle=0.4); wait_state(c, "home")
-            c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
-            tap(c, "[data-act=settle]", what="Settle it"); wait_state(c, "settle")
+            c.goto(base + "?go=settle", settle=1.2); wait_state(c, "settle")  # left the Friends tab on 11 Nov 2026; opens from its route
             tap(c, "[data-act=write]", what="Write your own"); wait_state(c, "settle-write")
             type_in(c, ".ru-settle-write .ru-in", "Where should we go?")
             type_in(c, ".ru-settle-write .ru-addrow .ru-in", ", ".join(items) + ",")
@@ -642,7 +644,7 @@ def knowme():
     with phone() as c:
         fresh(c, dev="knowme01")
         c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
-        tap(c, "[data-act=knowme]", what="Know me"); wait_state(c, "knowme")
+        c.goto(BASE + "?go=knowme", settle=1.2); wait_state(c, "knowme")  # left the Friends tab on 11 Nov 2026; opens from its route
         type_in(c, ".ru-knowme .ru-in", "Asha")
         check(c.eval("return document.querySelector('[data-act=knowme-next]').disabled") is True, "Done waits until all five are in order")
         rank_by_taps(c, [2, 0, 4, 1, 3])
@@ -1001,6 +1003,93 @@ def history():
         check(c.eval("const s = document.querySelector('[data-act=send-invite]'), p = document.querySelector('.ru-passbtn'); return !!s && !!p && s.parentElement === p.parentElement && p.getBoundingClientRect().width < s.getBoundingClientRect().width"), "Pass the phone is a smaller button beside Send invite")
         tap(c, ".ru-sheet [data-act=back]", what="Back"); time.sleep(0.4)
         check(c.eval("return !!document.querySelector('.ru-psheet .ru-psplay')"), "the back arrow returns to Play")
+
+def friendgames():
+    """His picks, 11 Nov 2026 (Round 17, https://claude.ai/artifact/SvfdSY8HA5NWvMyu8HNQGU): Blind rank, How well do you
+    know me, Call it, in place of Settle it and Know me (whose links still open). Nobody sees another's order before
+    playing; a placed tile can't move; the maker alone enters how a call ended, once."""
+    tapn = lambda c, i: c.eval("document.querySelectorAll('.ru-items .ru-item')[%d].click(); return 1" % i)
+    with phone() as a, phone() as b:
+        fresh(a, dev="partymk1", extra={"fname": "Agosh", "dlAsked": "later"}); fresh(b, dev="partyfr1", extra={"dlAsked": "later"})
+        a.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(a, "friends")
+        cards = a.eval("return [...document.querySelectorAll('.ru-fcard')].map(x => x.dataset.act)")
+        check(cards == ["together", "blind", "quiz", "call"], "the Friends tab: Play together, Blind rank, How well do you know me, Call it; no Settle it or Know me %s" % cards)
+        # Blind rank.
+        tap(a, "[data-act=blind]", what="Blind rank"); wait_state(a, "blind")
+        tap(a, ".ru-pickrow[data-deck=height]", what="Height"); wait_state(a, "blind-play")
+        dealt, placed = [], {}
+        for slot in (4, 0, 2, 1, 3):
+            label = a.eval("return document.querySelector('.ru-blindnow b').textContent")
+            dealt.append(label); placed[slot] = label
+            if slot == 4:
+                check(a.eval("return document.querySelectorAll('button.ru-blindslot').length") == 5, "five empty slots, nothing placed yet")
+            a.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.25)
+            if slot == 4:
+                check(a.eval("return !document.querySelector('button.ru-blindslot[data-slot=\"4\"]')") and a.eval("return document.querySelector('.ru-blindslot[data-slot=\"4\"]').textContent").endswith(label), "a placed tile stays put: its slot is no longer a button")
+        wait_state(a, "blind-end")
+        by_label = {c["label"]: c["value"] for _, c in CARD.values() if _ == "height"}
+        truth = sorted(dealt, key=lambda l: -by_label[l])
+        right = sum(1 for i in range(5) if placed[i] == truth[i])
+        check(text_of(a, ".ru-x-big") == "%d of 5" % right, "Blind rank scores the slots against the real heights (%s, expected %d)" % (text_of(a, ".ru-x-big"), right))
+        h = (store(a, "history") or [{}])[0]
+        check(h.get("m") == "blind" and h.get("s") == right and h.get("of") == 5, "the game goes into History")
+        catch(a); tap(a, "[data-act=blind-share]", what="Challenge friends")
+        link = (sent(a) or "").split("\n")[-1]
+        check("blind=" in link and "cat=height" in link and ("s=%d" % right) in link, "the challenge link carries the same five and the score (%s)" % link)
+        b.goto(link.replace("https://playskala.vercel.app/go", BASE).replace("/go?", "/?"), settle=1.5); wait_state(b, "blind-play")
+        check("got %d of 5" % right in text_of(b, ".ru-x-banner") and "Agosh" in text_of(b, ".ru-x-banner"), "a friend's link says the score to beat (%r)" % text_of(b, ".ru-x-banner"))
+        check(b.eval("return document.querySelector('.ru-blindnow b').textContent") == dealt[0], "and deals the same first tile")
+        # How well do you know me.
+        a.goto(BASE, settle=0.8); a.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(a, "friends")
+        tap(a, "[data-act=quiz]", what="How well do you know me"); wait_state(a, "quiz-make")
+        for i in (1, 0, 2, 3): tapn(a, i); time.sleep(0.1)
+        tap(a, "[data-act=quiz-make]", what="Make my quiz"); wait_state(a, "quiz", 4)
+        code = (store(a, "quizzes") or [{}])[0].get("code")
+        check(bool(code) and "No one yet" in text_of(a), "the quiz is made, under a code, with an empty board (%s)" % code)
+        st_, q = rpc("get_quiz", {"code": code, "dev": "partyfr1"})
+        check(st_ == 200 and q["ord"] is None and q["board"] is None and q["answered"] is False, "before ranking it, a friend sees neither the order nor the board")
+        st_, q = rpc("answer_quiz", {"code": code, "dev": "partymk1", "name": "Agosh", "ord": [1, 0, 2, 3, 4]})
+        check(st_ >= 400, "the maker can't answer their own quiz (%s)" % st_)
+        b.goto(BASE + "?quiz=" + code, settle=1.5); wait_state(b, "quiz-answer")
+        check("Agosh" in text_of(b, ".ru-x-banner"), "the link asks how well you know Agosh")
+        for i in (0, 1, 2, 3): tapn(b, i); time.sleep(0.1)
+        type_in(b, "input.ru-in", "Ravi")
+        tap(b, "[data-act=quiz-done]", what="Done: see my score"); wait_state(b, "quiz", 4)
+        check(text_of(b, ".ru-x-big") == "3 of 5" and "Ravi" not in text_of(b, ".ru-board-list") and "You" in text_of(b, ".ru-board-list"), "the friend's score (3 of 5: the last three in place) and the board, with them as You")
+        a.goto(BASE + "?quiz=" + code, settle=1.5); wait_state(a, "quiz")
+        check("Ravi" in text_of(a, ".ru-board-list") and "3 of 5" in text_of(a, ".ru-board-list"), "the maker's board shows Ravi, 3 of 5")
+        # Call it.
+        a.goto(BASE, settle=0.8); a.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(a, "friends")
+        tap(a, "[data-act=call]", what="Call it"); wait_state(a, "call-make")
+        type_in(a, "input.ru-in", "Who tops the league?")
+        for k, o in enumerate(["Arsenal", "City", "Liverpool"]): type_in(a, ".ru-callopts input:nth-child(%d)" % (k + 1), o)
+        tap(a, "[data-act=call-next]", what="Next: your call")
+        for i in (0, 1): tapn(a, i); time.sleep(0.1)
+        tap(a, "[data-act=call-make]", what="Lock my call"); wait_state(a, "callit", 4)
+        cc = (store(a, "calls") or [{}])[0].get("code")
+        st_, d = rpc("get_call", {"code": cc, "dev": "partyfr1"})
+        check(st_ == 200 and d["table"] is None and d["myOrd"] is None and [x["name"] for x in d["names"]] == ["Agosh"], "before the result, a friend sees who has called it, never their order")
+        b.goto(BASE + "?call=" + cc, settle=1.5); wait_state(b, "callit")
+        for i in (1, 0): tapn(b, i); time.sleep(0.1)
+        type_in(b, "input.ru-in", "Ravi")
+        tap(b, "[data-act=call-lock]", what="Lock my call"); time.sleep(0.8)
+        check("Your call" in text_of(b) and "Called by Agosh, you" in text_of(b), "the friend's call is locked, and they see who else has called it")
+        st_, d = rpc("settle_call", {"code": cc, "dev": "partyfr1", "result": [1, 0, 2]})
+        check(st_ >= 400, "only the maker can enter how it ended (%s)" % st_)
+        a.goto(BASE + "?call=" + cc, settle=1.5); wait_state(a, "callit")
+        tap(a, "[data-act=call-result]", what="Enter the result")
+        for i in (1, 0): tapn(a, i); time.sleep(0.1)
+        tap(a, "[data-act=call-settle]", what="This is how it ended"); time.sleep(0.8)
+        table = a.eval("return [...document.querySelectorAll('.ru-board-list li')].map(l => l.querySelector('b').textContent + ' ' + l.querySelector('.sc').textContent)")
+        check(table == ["Ravi 9 of 9 points", "You 5 of 9 points"], "everyone scored: 3 for the exact place, 1 for one off %s" % table)
+        st_, d = rpc("pick_call", {"code": cc, "dev": "partyfr2", "name": "Late", "ord": [0, 1, 2]})
+        check(st_ >= 400, "no calls after the result (%s)" % st_)
+        # Old links still open what they opened.
+        st_, d = rpc("create_debate", {"q": "Best snack", "items": ["Samosa", "Momos", "Pakora"], "dev": "oldlink1", "name": "Old", "ord": [0, 1, 2]})
+        b.goto(BASE + "?debate=" + d["code"], settle=1.5)
+        check(ru_state(b).startswith("settle"), "an old Settle it link still opens (%s)" % ru_state(b))
+        b.goto(BASE + "?k=food&o=10234&n=Old", settle=1.5)
+        check(ru_state(b) == "knowme-guess", "and so does an old Know me link (%s)" % ru_state(b))
 
 def every_count():
     """After every part has run: every kind of play, share and visit from a link was counted."""
@@ -2307,13 +2396,15 @@ def round10():
     got = [x for x in (out or {}).get("bySource", []) if x.get("code") == "launchpost"] if st == 200 else []
     check(got and got[0]["visits"] >= 1 and got[0]["newPlayers"] >= 1, "a post's own link code is counted: visits and new players %s" % got)
 
-PARTS = {"round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "every_count": every_count}
+PARTS = {"round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
 JS = os.path.join(REPO, "dist", "rankup.js")
 CSS = os.path.join(REPO, "dist", "rankup.css")
 FAULTS = [
+    ("Blind rank scores every slot right", JS, "const truth = slots.slice().sort((a, b) => b.value - a.value)", "const truth = slots.slice()", "friendgames"),
+    ("Settle it is back on the Friends tab", JS, 'card("blind", "c-blind", tx("Blind rank"),', 'card("settle", "c-settle", tx("Blind rank"),', "friendgames"),
     ("the tab is called Learned again", JS, 'tab("learned", tx("History@@tab"), PATH.history,', 'tab("learned", tx("Learned"), PATH.book,', "history"),
     ("History keeps no games", JS, 'try { this.st.set("history", [Object.assign({ t: Date.now() }, x)].concat(this.history()).slice(0, HIST_MAX)); }', 'try { }', "history"),
     ("the friend sheet has no way back to Play", JS, 'head(tx("Play with friends"), o.back ? () => { close(); o.back(); } : null)', 'head(tx("Play with friends"))', "history"),

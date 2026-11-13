@@ -7,7 +7,7 @@
 <meta name="description" content="Put things in order by price, speed, height, year and more. A new puzzle every day, 61 categories, two ways to play (Classic and Rush), and a streak to keep.">
 <link rel="canonical" href="https://playskala.vercel.app/">
 <meta name="theme-color" content="#4B2FD0">
-<meta name="triviw-version" content="ea25563626">
+<meta name="triviw-version" content="9a8b3fb4b2">
 <meta name="color-scheme" content="light">
 <meta name="application-name" content="Skala">
 <meta property="og:site_name" content="Skala">
@@ -65,13 +65,13 @@
 </script>
 <link rel="preload" href="fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="dist/decks.json?v=a2544db275" as="fetch" crossorigin>
-<link rel="preload" href="dist/rankup.js?v=25c39f2c3f" as="script">
+<link rel="preload" href="dist/rankup.js?v=bec641ad58" as="script">
 <style>
   @font-face { font-family: "Rubik"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("fonts/rubik-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   @font-face { font-family: "Rubik"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("fonts/rubik-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
   @font-face { font-family: "Rubik"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("fonts/rubik-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 </style>
-<link rel="stylesheet" href="dist/rankup.css?v=c6db530871">
+<link rel="stylesheet" href="dist/rankup.css?v=fb21801d01">
 <style>
   html, body { margin: 0; min-height: 100%; }
   html { background: #4B2FD0; }
@@ -111,7 +111,7 @@
 <main id="game" aria-label="Skala"><div class="ru-boot" role="img" aria-label="Skala is loading"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="mark"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#FFFFFF"/><rect x="30" y="16" width="36" height="17" rx="7" style="fill:var(--boot,#4B2FD0)"/><rect x="22" y="39" width="52" height="17" rx="7" style="fill:var(--boot,#4B2FD0)"/><rect x="14" y="62" width="68" height="17" rx="7" fill="#FFD23F"/></svg><b aria-hidden="true">Skala</b></div></div></main>
 <noscript><p style="font-family:system-ui;padding:24px">Skala needs JavaScript to play.</p></noscript>
 <script src="config.js"></script>
-<script src="dist/rankup.js?v=25c39f2c3f"></script>
+<script src="dist/rankup.js?v=bec641ad58"></script>
 <script>
   // A shared link lands on /go; the game itself lives at the top of the site.
   if (location.pathname === "/go" && history.replaceState) history.replaceState(null, "", "/" + location.search);
@@ -143,7 +143,7 @@
      * calm screen, never in the middle of a game or on a result, and never more than three times in ten minutes. */
     const mine = (document.querySelector('meta[name="triviw-version"]') || {}).content || "";
     let newer = false;
-    const calm = () => { const r = document.querySelector(".ru"); return !r || ["home", "topic", "topics", "you", "medals", "settings", "streakpage", "friends", "archive", "notes", "loading", "error"].indexOf(r.dataset.state) >= 0; };
+    const calm = () => { const r = document.querySelector(".ru"); return !r || ["home", "topic", "topics", "you", "medals", "blind", "settings", "streakpage", "friends", "archive", "notes", "loading", "error"].indexOf(r.dataset.state) >= 0; };
     const swap = () => {
       if (!newer || !calm() || document.querySelector(".ru-overlay")) return;
       let recent = [];

@@ -15,7 +15,7 @@ const langs = fs.existsSync("i18n") ? fs.readdirSync("i18n").filter((f) => /^[a-
 const langFiles = Object.fromEntries(langs.map((f) => [f.slice(0, 2), JSON.stringify(JSON.parse(fs.readFileSync("i18n/" + f, "utf8")))]));
 const langStamp = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);
 
-const js = banner + ["src/engine.js", "src/native.js", "src/icons.js", "src/art.js", "src/i18n.js", "src/ui.js", "src/flame.js", "src/more.js", "src/friends.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n")
+const js = banner + ["src/engine.js", "src/native.js", "src/icons.js", "src/art.js", "src/i18n.js", "src/ui.js", "src/flame.js", "src/more.js", "src/friends.js", "src/party.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n")
   .replace('"__LANG_STAMPS__"', JSON.stringify(Object.fromEntries(Object.entries(langFiles).map(([c, t]) => [c, langStamp(t)]))));
 // The stylesheet ships without its notes (11 Nov 2026: they were a fifth of it); the notes stay in src/.
 const css = banner + ["src/rankup.css", "src/more.css", "src/flame.css"].map((f) => fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n{2,}/g, "\n")).join("\n");
@@ -49,7 +49,7 @@ fs.writeFileSync("api/names.json", JSON.stringify(Object.fromEntries(allDecks.ma
 // A guard: on 4 Nov 2026 a bad text replacement inflated the stylesheet to
 // 35 MB and the build shipped it. Refuse anything far past the real sizes, before writing.
 // What a phone downloads is the gzipped size: that is the budget that matters (raw has a loose cap).
-for (const [name, text, max, maxGz] of [["rankup.js", js, 520 * 1024, 155 * 1024], // 520 KB since Round 10: the category icons (src/icons.js, 28 KB)
+for (const [name, text, max, maxGz] of [["rankup.js", js, 570 * 1024, 170 * 1024], // 520 KB since Round 10 (the category icons); 570/170 since Round 17: three friend games (src/party.js)
    ["rankup.css", css, 145 * 1024, 30 * 1024], ["decks.json", decks, 2 * 1024 * 1024, 400 * 1024]]) {
   if (Buffer.byteLength(text) > max) { console.error("build refused: dist/" + name + " is " + (Buffer.byteLength(text) / 1024).toFixed(0) + " KB, over " + max / 1024 + " KB"); process.exit(1); }
   const gz = zlib.gzipSync(text).length;

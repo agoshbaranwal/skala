@@ -707,7 +707,7 @@
     { code: "ko", name: "한국어", flag: "kr" },
     { code: "zh", name: "简体中文", flag: "cn" }
   ];
-  const STAMPS = {"de":"705ffc1e4b","es":"ff79068b2f","fr":"2d5f4779c3","id":"1920b09c89","it":"631e8ffc5a","ja":"1038435f73","ko":"18165bd401","nl":"7a402438bb","pt":"bad1319b11","ru":"42f3dc8e88","tr":"8240df492e","zh":"d5a71dd46e"};
+  const STAMPS = {"de":"b41aa54e01","es":"f029b36c68","fr":"d8815cea2c","id":"44d1e46d2d","it":"7d4436d21d","ja":"a78efaf8ed","ko":"9de9b1c1a2","nl":"c6919a9633","pt":"1d2505e022","ru":"413ebf8434","tr":"c372c54e66","zh":"6f47780004"};
   const fill = (s, p) => (p ? String(s).replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m)) : String(s));
   // Russian typography: a one-letter word never ends a line, and "12-дневную" never breaks at its hyphen.
   const polish = (s) => (I.lang === "ru" ? String(s).replace(/(^|[\s(])([вкоусиаВКОУСИА])\s/g, "$1$2\u00A0").replace(/(\d)-(?=[а-яё])/g, "$1\u2011") : s);
@@ -2411,6 +2411,7 @@
     const parts = [];
     if (x.m === "daily") parts.push(x.day ? tx("No. {n}", { n: E.dayNumber(x.day, this.o.epoch) }) : tx("Today's puzzle"));
     else if (x.m === "practice") parts.push(tx("Practice@@mode"));
+    else if (x.m === "blind") { parts.push(tx("Blind rank")); if (LEVEL_NAMES[x.l]) parts.push(LEVEL_NAMES[x.l]); }
     else { parts.push(x.m === "rush" ? tx("Rush") : tx("Classic")); if (LEVEL_NAMES[x.l]) parts.push(LEVEL_NAMES[x.l]); }
     if (x.f) parts.push(tx("With friends@@history"));
     parts.push(timeOf(x.t));
@@ -2420,7 +2421,7 @@
     return x.mk ? x.mk : x.tl ? x.tl.filter((p) => p[1] !== 2).map((p) => !!p[1]) : x.pr ? x.pr.map((p) => !!p[2]) : [];
   };
   App.prototype.histResult = function (x) {
-    return x.m === "daily" || x.m === "practice" ? tx("{a} of {b}", { a: x.s, b: x.of || x.n }) : tx("{n} right", { n: x.s });
+    return x.m === "daily" || x.m === "practice" || x.m === "blind" ? tx("{a} of {b}", { a: x.s, b: x.of || x.n }) : tx("{n} right", { n: x.s });
   };
   App.prototype.histRow = function (x, i) {
     const dk = this.decks.find((d) => d.id === x.d);
@@ -5757,10 +5758,9 @@
 
   App.prototype.friends = function () {
     const card = (act, cls, name, sub, how, fn) => h("button", { class: "ru-fcard " + cls, type: "button", "data-act": act, onclick: fn },
-      h("span", { class: "art", "aria-hidden": "true" }, root.TriviwArt.art(act, 96)),
+      h("span", { class: "art", "aria-hidden": "true" }, root.TriviwArt.art({ blind: "higher", quiz: "knowme", call: "settle" }[act] || act, 96)),
       h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: sub }), how ? h("em", { text: how }) : null),
       h("span", { class: "go", "aria-hidden": "true" }, tx("Start"), icon(PATH.next, 16, "currentColor", 2.8)));
-    const mine = this.myDebates();
     this.page("friends", "friends", [
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: tx("Friends") })),
       // Not the main game: two party games for a group, so the page says so before anything else.
@@ -5770,11 +5770,17 @@
         h("span", { class: "go", "aria-hidden": "true" }, tx("Start"), icon(PATH.next, 16, "currentColor", 2.8))),
       this.myRooms ? this.myRooms() : null,
       this.friendsList ? this.friendsList() : null,
+      // His picks, 11 Nov 2026 (Round 17): Blind rank, How well do you know me, Call it, in place of Settle it and Know me,
+      // whose old links still open.
       h("div", { class: "ru-fcards" },
-        card("settle", "c-settle", tx("Settle it"), tx("Everyone ranks it, see who's the odd one out"), null, () => this.settle()),
-        card("knowme", "c-knowme", tx("Know me"), tx("See if friends can guess your favourites"), null, () => this.knowMe())),
-      mine
+        card("blind", "c-blind", tx("Blind rank"), tx("Five come one at a time, no going back"), null, () => this.blind()),
+        this.cloud ? card("quiz", "c-knowme", tx("How well do you know me?"), tx("Friends guess your order, see who knows you best"), null, () => this.quizMake()) : null,
+        this.cloud ? card("call", "c-settle", tx("Call it"), tx("Predict how something ends, score when it's decided"), null, () => this.callMake()) : null),
+      this.partyMine ? this.partyMine() : null
     ]);
+    // A long name ("Blind rangschikken" beside the drawing on a computer) gets a little smaller rather than broken.
+    const fit = () => this.el.querySelectorAll(".ru-fcard .tx b").forEach((n) => T.fitName(n, 15));
+    fit(); requestAnimationFrame(fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(fit));
   };
   const back = (app) => () => app.friends();
   App.prototype.myName = function () { return this.st.get("fname", ""); };
@@ -5816,6 +5822,7 @@
     { id: "drink", get name() { return tx("Drinks"); }, get what() { return tx("favourite drinks"); }, get items() { return [tx("Coffee"), tx("Tea"), tx("Juice"), tx("Fizzy drinks"), tx("Water")]; } }
   ];
   const findList = (id) => LISTS.find((l) => l.id === id);
+  Object.assign(T._, { ranker: ranker, LISTS: LISTS, findList: findList, squares: squares, tickRow: tickRow }); // for src/party.js
 
   /* Know me (round 3: a visible next step): tap them in your order (the last one fills itself in),
    * your name after the list, then Next, lit once all are ranked, so you can look your order over. */
@@ -6391,6 +6398,9 @@
     if (go === "streak") { this.streakPage("home"); return; }
     if (go === "learned") { this.notebook(); return; }
     if (go === "friends" && this.friends) { this.friends(); return; }
+    // Settle it and Know me left the Friends tab on 11 Nov 2026 (Round 17); their links still open, and so do these.
+    if (go === "settle") { this.settle(); return; }
+    if (go === "knowme") { this.knowMe(); return; }
     // A fan pack's link (?pack=cricket): that pack's page, its categories.
     const pack = q.get("pack");
     if (pack && this.packs && this.packs().some((x) => x.id === pack)) { this.topic("pack:" + pack); return; }
@@ -7273,4 +7283,333 @@
     if (this.gameDone) this.gameDone("room"); // the phone's streak: its moment waits until everyone has played
   };
 
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+/* Skala — the friend games (Round 17, his picks of 11 Nov 2026 from https://claude.ai/artifact/SvfdSY8HA5NWvMyu8HNQGU,
+ * in place of Settle it and Know me): Blind rank, How well do you know me, Call it. Load after friends.js.
+ *  - Blind rank: five tiles of a category come one at a time; each goes into a slot from 1 to 5 before the next shows,
+ *    and can't be moved. Scored against the real numbers. The link deals a friend the same five, with your score.
+ *  - How well do you know me: you put a list in your order; friends rank it from your link; under the link stays a
+ *    board of who knows you best (supabase/migrations/20261111000003_friend_games.sql).
+ *  - Call it: a question about something still to happen and its options; friends lock their order; the maker enters
+ *    the real order once it's decided, and everyone is scored: 3 points for the exact place, 1 for one place off. */
+(function (root) {
+  const T = root.Triviw, E = root.RankUpEngine;
+  if (!T || !T._ || !T._.ranker) throw new Error("Skala: load more.js before party.js");
+  const { App, h, icon, PATH, CROSS, TICK, LEVEL_NAMES, pageHead, tx, rich, win, plural, ranker, findList, LISTS, squares, tickRow } = T._;
+  const art = (id, size) => root.TriviwArt.art(id, size);
+  const BLIND = 5;
+  const newSeed = () => 1 + Math.floor(Math.random() * 2147483000);
+  const keep = (st, key, item, most) => st.set(key, [item].concat(st.get(key, []).filter((x) => x.code !== item.code)).slice(0, most || 12));
+  const offline = () => tx("Couldn't connect, try again");
+
+  // ---- Blind rank ----------------------------------------------------------------------------------------------------
+
+  // Five tiles of a category, dealt the way the game deals them (distinct numbers, fit for the level), from a seed.
+  App.prototype.blindDeal = function (deck, seed, lvl) {
+    const g = E.createGame(deck, { rand: E.rng(seed), length: BLIND, level: lvl || "normal" });
+    const out = [g.line[0].card];
+    while (g.hand && out.length < BLIND) { const c = g.hand; out.push(c); E.place(g, g.line.filter((e) => e.card.value < c.value).length); }
+    return out.slice(0, BLIND);
+  };
+  // Pick a category, every one of them, by topic.
+  App.prototype.blind = function () {
+    const topics = this.topicList ? this.topicList() : [];
+    const nameOf = (g) => { const t = topics.find((x) => x.key === g); return t ? t.name : g; };
+    const row = (d) => h("button", { class: "ru-pickrow", type: "button", "data-deck": d.id, onclick: () => this.blindPlay({ deck: d }) }, win(d.id, 40), h("span", { class: "nm", text: d.name }));
+    this.page("blind", "friends", [
+      pageHead(tx("Blind rank"), () => this.friends()),
+      h("p", { class: "ru-sub", text: tx("Five come one at a time, no going back") }),
+      this.groups().map((g) => h("section", { class: "ru-blindgroup", "aria-label": nameOf(g.name) }, h("h3", { text: nameOf(g.name) }), h("div", { class: "ru-picklist" }, g.decks.map(row))))
+    ]);
+  };
+  // o: { deck, seed?, lvl?, beat?, by? } (beat and by: a friend's score and name, from their link).
+  App.prototype.blindPlay = function (o) {
+    const deck = o.deck, lvl = o.lvl || this.level(), seed = o.seed || newSeed();
+    const five = this.blindDeal(deck, seed, lvl), slots = Array(BLIND).fill(null);
+    let at = 0;
+    this.note("play", "blind", deck.id);
+    const draw = () => {
+      const c = five[at];
+      this.page("blind-play", null, [
+        h("div", { class: "ru-x-head ru-blindhead" },
+          h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": tx("Exit"), title: tx("Exit"), onclick: () => this.friends() }, icon(CROSS, 22, "currentColor", 3)),
+          win(deck.id, 40), h("h2", { class: "ru-title", text: deck.name }), h("span", { class: "ru-blindcount", text: tx("{a} of {b}", { a: at + 1, b: BLIND }) })),
+        o.beat !== undefined ? h("div", { class: "ru-x-banner", text: o.by ? tx("{name} got {n} of 5, your turn", { name: o.by, n: o.beat }) : tx("Your friend got {n} of 5, your turn", { n: o.beat }) }) : null,
+        h("div", { class: "ru-blindnow", "aria-live": "polite" }, h("small", { text: tx("Where does this go?") }), h("b", { text: c.label }), c.detail ? h("span", { text: c.detail }) : null),
+        h("div", { class: "ru-blindslots", role: "group", "aria-label": tx("Slots") },
+          deck.top ? h("span", { class: "ru-hsign", text: deck.top }) : null,
+          slots.map((s, i) => s ? h("div", { class: "ru-blindslot full", "data-slot": String(i) }, h("span", { class: "n", text: String(i + 1) }), h("span", { class: "nm", text: s.label }))
+            : h("button", { class: "ru-blindslot", type: "button", "data-slot": String(i), "aria-label": tx("Put it at number {n}", { n: i + 1 }), onclick: () => place(i) }, h("span", { class: "n", text: String(i + 1) }), h("span", { class: "nm", text: tx("Put it here") }))),
+          deck.bottom ? h("span", { class: "ru-hsign", text: deck.bottom }) : null)
+      ]);
+    };
+    const place = (i) => {
+      if (slots[i]) return;
+      slots[i] = five[at]; at++;
+      this.tick && this.tick();
+      if (at < BLIND) draw(); else this.blindEnd(o, deck, lvl, seed, slots);
+    };
+    draw();
+  };
+  App.prototype.blindEnd = function (o, deck, lvl, seed, slots) {
+    const truth = slots.slice().sort((a, b) => b.value - a.value), ok = slots.map((c, i) => c === truth[i]), right = ok.filter(Boolean).length;
+    this.note("end", "blind", deck.id, right, { deck: deck.id, tiles: BLIND });
+    if (this.histAdd) this.histAdd({ m: "blind", d: deck.id, l: lvl, s: right, n: BLIND, r: right, of: BLIND, tl: truth.map((c) => [c.id, slots.indexOf(c) === truth.indexOf(c) ? 1 : 0]) });
+    if (this.gameDone) this.gameDone("blind");
+    const name = this.myName(), link = this.linkWith(Object.assign({ blind: seed, cat: deck.id, lvl: lvl, s: right }, name ? { n: name } : {}));
+    const text = tx("Blind rank, {name}: {a} of 5", { name: deck.name, a: right }) + "\n" + tickRow(ok) + "\n" + tx("Can you beat me?");
+    const vs = o.beat !== undefined ? (right > o.beat ? tx("You beat {name}'s {n}", { name: o.by || tx("your friend"), n: o.beat }) : right === o.beat ? tx("You tied with {name} on {n}", { name: o.by || tx("your friend"), n: o.beat }) : tx("{name} got {n}", { name: o.by || tx("Your friend"), n: o.beat })) : null;
+    this.page("blind-end", null, [
+      pageHead(tx("Blind rank"), () => this.friends()),
+      h("div", { class: "ru-x-center" }, h("div", { class: "ru-x-big", text: tx("{a} of {b}", { a: right, b: BLIND }) }), h("p", { class: "ru-sub", text: vs || tx("in the right place") })),
+      squares(ok),
+      h("section", { class: "ru-hpath" },
+        deck.top ? h("span", { class: "ru-hsign", text: deck.top }) : null,
+        truth.map((c, i) => h("div", { class: "ru-htile", "data-id": c.id }, h("span", { class: "tx" }, h("b", { text: E.format(c.value, deck.format) }), h("small", { text: c.label })),
+          h("span", { class: "mk" + (ok[i] ? " ok" : " no"), role: "img", "aria-label": ok[i] ? tx("Right") : tx("Wrong") }, icon(ok[i] ? TICK : CROSS, 16, "currentColor", 3)))),
+        deck.bottom ? h("span", { class: "ru-hsign", text: deck.bottom }) : null),
+      h("div", { class: "ru-x-buttons" },
+        h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "blind-share", text: o.beat !== undefined ? tx("Challenge back") : tx("Challenge friends"), onclick: (e) => this.shareText(text, link, e.currentTarget, "blind") }),
+        h("button", { class: "ru-btn", type: "button", "data-act": "blind-again", text: tx("Play again"), onclick: () => this.blindPlay({ deck: deck, lvl: lvl }) }))
+    ]);
+    this.fitHistory && this.fitHistory();
+  };
+
+  // ---- How well do you know me ---------------------------------------------------------------------------------------
+
+  App.prototype.quizMake = function (listId) {
+    const list = findList(listId) || LISTS[0];
+    const name = this.nameBox();
+    const err = h("p", { class: "ru-err", role: "status" });
+    let picked = null;
+    const make = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "quiz-make", text: tx("Make my quiz"), disabled: true, onclick: async () => {
+      const n = name.value.trim().slice(0, 20);
+      if (!picked) { err.textContent = tx("Pick all {n} first", { n: list.items.length }); return; }
+      if (!n) { err.textContent = tx("Type your first name"); name.focus(); return; }
+      this.st.set("fname", n);
+      make.disabled = true;
+      const r = this.cloud ? await this.cloud.rpc("create_quiz", { list: list.id, ord: picked, dev: this.dev(), name: n }) : { ok: false };
+      make.disabled = false;
+      if (!r.ok) { err.textContent = offline(); return; }
+      keep(this.st, "quizzes", { code: r.data.code, list: list.id });
+      this.note("play", "quiz", list.id);
+      this.quizShow(r.data);
+    } });
+    this.page("quiz-make", "friends", [
+      pageHead(tx("How well do you know me?"), () => this.friends()),
+      h("p", { class: "ru-sub", text: tx("Put them in your order, favourite first") }),
+      h("div", { class: "ru-filters ru-lists", role: "group", "aria-label": tx("Lists") }, LISTS.map((l) => h("button", { type: "button", "aria-pressed": String(l.id === list.id), text: l.name, "data-list": l.id, onclick: () => this.quizMake(l.id) }))),
+      ranker(list.items, (order) => { picked = order; make.disabled = !order; err.textContent = ""; }, null, true),
+      name, err, make
+    ]);
+  };
+  // A quiz: what the maker sees, or someone who has ranked it (the board of who knows them best), or a first visit.
+  App.prototype.openQuiz = async function (code) {
+    const r = this.cloud ? await this.cloud.rpc("get_quiz", { code: code, dev: this.dev() }) : { ok: false, error: "offline" };
+    if (!r.ok) { this.friends(); this.say(r.error === "gone" ? tx("This quiz has ended") : offline()); return; }
+    if (r.data.mine || r.data.answered) this.quizShow(r.data); else this.quizAnswer(r.data);
+  };
+  App.prototype.quizBoard = function (d) {
+    const list = findList(d.list), of = list ? list.items.length : 5;
+    if (!d.board || !d.board.length) return h("p", { class: "ru-nempty", text: tx("No one yet: send it to your friends") });
+    return h("ol", { class: "ru-board-list", "aria-label": tx("Who knows {name} best", { name: d.maker }) },
+      d.board.map((b, i) => h("li", { class: b.me ? "me" : null }, h("span", { class: "n", text: String(i + 1) }), h("b", { text: b.me ? tx("You") : b.name }), h("span", { class: "sc", text: tx("{a} of {b}", { a: b.score, b: of }) }))));
+  };
+  App.prototype.quizShow = function (d) {
+    const list = findList(d.list);
+    if (!list) { this.friends(); return; }
+    const link = this.linkWith({ quiz: d.code }), text = tx("How well do you know me? Rank my {what}", { what: list.what });
+    const me = d.mine, mineOrd = d.mineOrd || null, ord = d.ord || [];
+    const right = mineOrd ? mineOrd.filter((x, k) => x === ord[k]).length : 0;
+    this.page("quiz", "friends", [
+      pageHead(tx("How well do you know me?"), () => this.friends()),
+      me ? null : h("div", { class: "ru-x-center" }, h("div", { class: "ru-x-big", text: tx("{a} of {b}", { a: right, b: ord.length }) }), h("p", { class: "ru-sub", text: right >= 4 ? tx("You know {name} well", { name: d.maker }) : right >= 2 ? tx("Not bad") : tx("Time to get to know {name} better", { name: d.maker }) })),
+      me ? null : squares(mineOrd.map((x, k) => x === ord[k])),
+      h("h2", { class: "ru-x-h", text: me ? tx("Your {what}", { what: list.what }) : tx("{name}'s order:", { name: d.maker }) }),
+      h("div", { class: "ru-items" }, ord.map((i, k) => h("div", { class: "ru-item" + (me ? "" : mineOrd[k] === i ? " ok" : " miss"), "data-rank": String(k + 1) }, h("span", { class: "no", text: String(k + 1) }), h("span", { class: "nm", text: list.items[i] })))),
+      h("h2", { class: "ru-x-h", text: tx("Who knows {name} best", { name: me ? tx("you") : d.maker }) }),
+      this.quizBoard(d),
+      h("div", { class: "ru-x-buttons" },
+        me ? h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "quiz-send", text: tx("Send to friends"), onclick: (e) => this.shareText(text, link, e.currentTarget, "quiz") })
+          : h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "quiz-own", text: tx("Make your own"), onclick: () => this.quizMake(d.list) }),
+        me ? h("button", { class: "ru-btn", type: "button", "data-act": "quiz-new", text: tx("Make another"), onclick: () => this.quizMake(d.list) }) : null)
+    ]);
+  };
+  App.prototype.quizAnswer = function (d) {
+    const list = findList(d.list);
+    if (!list) { this.friends(); return; }
+    const name = this.nameBox(), err = h("p", { class: "ru-err", role: "status" });
+    let picked = null;
+    const done = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "quiz-done", text: tx("Done: see my score"), disabled: true, onclick: async () => {
+      const n = name.value.trim().slice(0, 20);
+      if (!picked) return;
+      if (!n) { err.textContent = tx("Type your first name"); name.focus(); return; }
+      this.st.set("fname", n);
+      done.disabled = true;
+      const r = await this.cloud.rpc("answer_quiz", { code: d.code, dev: this.dev(), name: n, ord: picked });
+      done.disabled = false;
+      if (!r.ok) { err.textContent = offline(); return; }
+      this.note("end", "quiz", d.list, (r.data.mineOrd || []).filter((x, k) => x === r.data.ord[k]).length);
+      if (this.gameDone) this.gameDone("quiz");
+      this.quizShow(r.data);
+    } });
+    this.page("quiz-answer", "friends", [
+      pageHead(tx("How well do you know me?"), () => this.friends()),
+      h("div", { class: "ru-x-banner", text: tx("How well do you know {name}?", { name: d.maker }) }),
+      h("h2", { class: "ru-x-h", text: tx("Rank {name}'s {what}", { name: d.maker, what: list.what }) }),
+      ranker(list.items, (order) => { picked = order; done.disabled = !order; }, null, true),
+      name, err, done
+    ]);
+  };
+
+  // ---- Call it -------------------------------------------------------------------------------------------------------
+
+  const CALL_MIN = 3, CALL_MAX = 6;
+  App.prototype.callMake = function (draft) {
+    const d = draft || { q: "", items: ["", "", "", ""] };
+    const err = h("p", { class: "ru-err", role: "status" });
+    const q = h("input", { class: "ru-in", type: "text", maxlength: "80", placeholder: tx("Who will top the league this season?"), "aria-label": tx("Your question") });
+    q.value = d.q;
+    const boxes = d.items.map((v, i) => { const b = h("input", { class: "ru-in", type: "text", maxlength: "30", placeholder: tx("Option {n}", { n: i + 1 }), "aria-label": tx("Option {n}", { n: i + 1 }) }); b.value = v; return b; });
+    const read = () => ({ q: q.value.trim(), items: boxes.map((b) => b.value.trim()) });
+    const next = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "call-next", text: tx("Next: your call"), onclick: () => {
+      const x = read(), items = x.items.filter(Boolean);
+      if (!x.q) { err.textContent = tx("Write your question"); q.focus(); return; }
+      if (items.length < CALL_MIN) { err.textContent = tx("Add at least {n} options", { n: CALL_MIN }); return; }
+      if (new Set(items.map((s) => s.toLowerCase())).size !== items.length) { err.textContent = tx("Each option only once"); return; }
+      this.callMyOrder({ q: x.q, items: items });
+    } });
+    this.page("call-make", "friends", [
+      pageHead(tx("Call it"), () => this.friends()),
+      h("p", { class: "ru-sub", text: tx("Ask about something still to happen, and list the options") }),
+      q,
+      h("div", { class: "ru-callopts" }, boxes),
+      boxes.length < CALL_MAX ? h("button", { class: "ru-link", type: "button", "data-act": "call-add", text: tx("Add an option"), onclick: () => { const x = read(); x.items.push(""); this.callMake(x); } }) : null,
+      err, next
+    ]);
+  };
+  App.prototype.callMyOrder = function (x) {
+    const name = this.nameBox(), err = h("p", { class: "ru-err", role: "status" });
+    let picked = null;
+    const make = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "call-make", text: tx("Lock my call"), disabled: true, onclick: async () => {
+      const n = name.value.trim().slice(0, 20);
+      if (!picked) return;
+      if (!n) { err.textContent = tx("Type your first name"); name.focus(); return; }
+      this.st.set("fname", n);
+      make.disabled = true;
+      const r = this.cloud ? await this.cloud.rpc("create_call", { q: x.q, items: x.items, dev: this.dev(), name: n, ord: picked }) : { ok: false };
+      make.disabled = false;
+      if (!r.ok) { err.textContent = offline(); return; }
+      keep(this.st, "calls", { code: r.data.code, q: r.data.q });
+      this.note("play", "call", null);
+      this.callShow(r.data);
+    } });
+    this.page("call-make", "friends", [
+      pageHead(tx("Call it"), () => this.callMake({ q: x.q, items: x.items.concat(Array(Math.max(0, 4 - x.items.length)).fill("")) })),
+      h("h2", { class: "ru-x-h", text: x.q }),
+      h("p", { class: "ru-sub", text: tx("Your call: tap them in the order you think it ends") }),
+      ranker(x.items, (order) => { picked = order; make.disabled = !order; }, null, true),
+      name, err, make
+    ]);
+  };
+  App.prototype.openCall = async function (code) {
+    const r = this.cloud ? await this.cloud.rpc("get_call", { code: code, dev: this.dev() }) : { ok: false, error: "offline" };
+    if (!r.ok) { this.friends(); this.say(r.error === "gone" ? tx("This call has ended") : offline()); return; }
+    this.callShow(r.data);
+  };
+  App.prototype.callShow = function (d) {
+    const link = this.linkWith({ call: d.code }), text = tx("Call it: {q}", { q: d.q }) + "\n" + tx("Lock your order before it's decided");
+    const items = d.items, order = (o) => h("div", { class: "ru-items" }, o.map((i, k) => h("div", { class: "ru-item", "data-rank": String(k + 1) }, h("span", { class: "no", text: String(k + 1) }), h("span", { class: "nm", text: items[i] }))));
+    const send = h("button", { class: "ru-btn" + (d.settled ? "" : " ru-btn-primary"), type: "button", "data-act": "call-send", text: d.settled ? tx("Send the results") : tx("Send to friends"), onclick: (e) => this.shareText(d.settled ? text.split("\n")[0] : text, link, e.currentTarget, "call") });
+    let body;
+    if (d.settled) {
+      const mine = (d.table || []).find((t) => t.me);
+      body = [
+        h("p", { class: "ru-sub", text: tx("How it ended") }), order(d.result),
+        h("h2", { class: "ru-x-h", text: tx("Who called it best") }),
+        h("ol", { class: "ru-board-list" }, (d.table || []).map((t, i) => h("li", { class: t.me ? "me" : null }, h("span", { class: "n", text: String(i + 1) }), h("b", { text: t.me ? tx("You") : t.name }), h("span", { class: "sc", text: tx("{a} of {b} points", { a: t.points, b: d.most }) })))),
+        mine ? null : null,
+        h("div", { class: "ru-x-buttons" }, send, h("button", { class: "ru-btn", type: "button", "data-act": "call-new", text: tx("Make a new call"), onclick: () => this.callMake() }))];
+    } else if (d.myOrd) {
+      body = [
+        h("p", { class: "ru-sub", text: tx("Your call") }), order(d.myOrd),
+        h("p", { class: "ru-small", text: tx("Called by {names}", { names: d.names.map((x) => x.me ? tx("you") : x.name).join(", ") }) }),
+        h("div", { class: "ru-x-buttons" }, send,
+          d.mine ? h("button", { class: "ru-btn", type: "button", "data-act": "call-result", text: tx("Enter the result"), onclick: () => this.callResult(d) })
+            : h("button", { class: "ru-btn", type: "button", "data-act": "call-change", text: tx("Change my call"), onclick: () => this.callPick(d) }))];
+    } else return this.callPick(d);
+    this.page("callit", "friends", [pageHead(tx("Call it"), () => this.friends()), h("h2", { class: "ru-x-h ru-callq", text: d.q }), body]);
+  };
+  App.prototype.callPick = function (d) {
+    const name = this.nameBox(), err = h("p", { class: "ru-err", role: "status" });
+    let picked = null;
+    const lock = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "call-lock", text: tx("Lock my call"), disabled: true, onclick: async () => {
+      const n = name.value.trim().slice(0, 20);
+      if (!picked) return;
+      if (!n) { err.textContent = tx("Type your first name"); name.focus(); return; }
+      this.st.set("fname", n);
+      lock.disabled = true;
+      const r = await this.cloud.rpc("pick_call", { code: d.code, dev: this.dev(), name: n, ord: picked });
+      lock.disabled = false;
+      if (!r.ok) { err.textContent = r.error === "closed" ? tx("It's already decided") : offline(); return; }
+      keep(this.st, "calls", { code: d.code, q: d.q });
+      this.note("play", "call", null);
+      this.callShow(r.data);
+    } });
+    this.page("callit", "friends", [
+      pageHead(tx("Call it"), () => this.friends()),
+      h("div", { class: "ru-x-banner", text: tx("{name} asks", { name: d.maker }) }),
+      h("h2", { class: "ru-x-h ru-callq", text: d.q }),
+      h("p", { class: "ru-sub", text: tx("Your call: tap them in the order you think it ends") }),
+      ranker(d.items, (order) => { picked = order; lock.disabled = !order; }, null, true),
+      name, err, lock
+    ]);
+  };
+  App.prototype.callResult = function (d) {
+    const err = h("p", { class: "ru-err", role: "status" });
+    let picked = null;
+    const save = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "call-settle", text: tx("This is how it ended"), disabled: true, onclick: async () => {
+      if (!picked) return;
+      save.disabled = true;
+      const r = await this.cloud.rpc("settle_call", { code: d.code, dev: this.dev(), result: picked });
+      save.disabled = false;
+      if (!r.ok) { err.textContent = offline(); return; }
+      this.note("end", "call", null, d.items.length);
+      this.callShow(r.data);
+    } });
+    this.page("callit", "friends", [
+      pageHead(tx("Enter the result"), () => this.callShow(d)),
+      h("h2", { class: "ru-x-h ru-callq", text: d.q }),
+      h("p", { class: "ru-sub", text: tx("Tap them in the order it ended: everyone is scored, and it can't be changed") }),
+      ranker(d.items, (order) => { picked = order; save.disabled = !order; }, null, true),
+      err, save
+    ]);
+  };
+
+  // ---- the Friends tab's lists, the links -----------------------------------------------------------------------------
+
+  App.prototype.partyMine = function () {
+    const quizzes = this.st.get("quizzes", []), calls = this.st.get("calls", []);
+    const rows = [];
+    quizzes.forEach((x) => { const l = findList(x.list); if (l) rows.push(h("button", { class: "ru-row", type: "button", "data-quiz": x.code, onclick: () => this.openQuiz(x.code) }, h("span", { class: "tx" }, h("b", { text: tx("Your {what}", { what: l.what }) }), h("small", { text: tx("How well do you know me?") })), icon(PATH.next, 18, "currentColor", 2.4))); });
+    calls.forEach((x) => rows.push(h("button", { class: "ru-row", type: "button", "data-call": x.code, onclick: () => this.openCall(x.code) }, h("span", { class: "tx" }, h("b", { text: x.q }), h("small", { text: tx("Call it") })), icon(PATH.next, 18, "currentColor", 2.4))));
+    return rows.length ? h("section", { class: "ru-card ru-rows ru-partymine", "aria-label": tx("Your games") }, h("h2", { text: tx("Your games") }), rows) : null;
+  };
+  const baseKind = App.prototype.linkKind;
+  App.prototype.linkKind = function (q) { return q.get("blind") ? "blind" : q.get("quiz") ? "quiz" : q.get("call") ? "call" : baseKind.call(this, q); };
+  const baseOpen = App.prototype.openLink;
+  App.prototype.openLink = function () {
+    if (!root.location || !root.URLSearchParams) return baseOpen.call(this);
+    const q = new URLSearchParams(location.search), seed = +(q.get("blind") || 0), quiz = q.get("quiz"), call = q.get("call");
+    if (!seed && !quiz && !call) return baseOpen.call(this);
+    if (root.history && history.replaceState) { const u = new URL(location.href); ["blind", "quiz", "call", "cat", "lvl", "s", "n", "r", "hl"].forEach((k) => u.searchParams.delete(k)); history.replaceState(null, "", u); }
+    if (quiz && /^[a-z0-9]{4,12}$/.test(quiz)) { this.openQuiz(quiz); return; }
+    if (call && /^[a-z0-9]{4,12}$/.test(call)) { this.openCall(call); return; }
+    const deck = this.decks.find((d) => d.id === q.get("cat"));
+    if (seed && deck) {
+      const s = q.get("s"), lvl = E.LEVELS[q.get("lvl")] ? q.get("lvl") : "normal";
+      this.blindPlay({ deck: deck, seed: seed, lvl: lvl, beat: s !== null && /^\d$/.test(s) ? +s : undefined, by: (q.get("n") || "").trim().slice(0, 20) || undefined });
+    }
+  };
 })(typeof globalThis !== "undefined" ? globalThis : this);

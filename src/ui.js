@@ -1497,6 +1497,7 @@
     const parts = [];
     if (x.m === "daily") parts.push(x.day ? tx("No. {n}", { n: E.dayNumber(x.day, this.o.epoch) }) : tx("Today's puzzle"));
     else if (x.m === "practice") parts.push(tx("Practice@@mode"));
+    else if (x.m === "blind") { parts.push(tx("Blind rank")); if (LEVEL_NAMES[x.l]) parts.push(LEVEL_NAMES[x.l]); }
     else { parts.push(x.m === "rush" ? tx("Rush") : tx("Classic")); if (LEVEL_NAMES[x.l]) parts.push(LEVEL_NAMES[x.l]); }
     if (x.f) parts.push(tx("With friends@@history"));
     parts.push(timeOf(x.t));
@@ -1506,7 +1507,7 @@
     return x.mk ? x.mk : x.tl ? x.tl.filter((p) => p[1] !== 2).map((p) => !!p[1]) : x.pr ? x.pr.map((p) => !!p[2]) : [];
   };
   App.prototype.histResult = function (x) {
-    return x.m === "daily" || x.m === "practice" ? tx("{a} of {b}", { a: x.s, b: x.of || x.n }) : tx("{n} right", { n: x.s });
+    return x.m === "daily" || x.m === "practice" || x.m === "blind" ? tx("{a} of {b}", { a: x.s, b: x.of || x.n }) : tx("{n} right", { n: x.s });
   };
   App.prototype.histRow = function (x, i) {
     const dk = this.decks.find((d) => d.id === x.d);

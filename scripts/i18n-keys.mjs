@@ -2,7 +2,7 @@
 // Used to brief translators and, in test/i18n.test.mjs, to prove nothing was missed.
 import fs from "node:fs";
 
-const FILES = ["src/ui.js", "src/more.js", "src/friends.js", "src/i18n.js"];
+const FILES = ["src/ui.js", "src/more.js", "src/friends.js", "src/party.js", "src/i18n.js"];
 const STR = '"((?:[^"\\\\]|\\\\.)*)"';
 const un = (s) => JSON.parse('"' + s + '"');
 

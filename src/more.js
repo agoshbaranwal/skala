@@ -882,10 +882,9 @@
 
   App.prototype.friends = function () {
     const card = (act, cls, name, sub, how, fn) => h("button", { class: "ru-fcard " + cls, type: "button", "data-act": act, onclick: fn },
-      h("span", { class: "art", "aria-hidden": "true" }, root.TriviwArt.art(act, 96)),
+      h("span", { class: "art", "aria-hidden": "true" }, root.TriviwArt.art({ blind: "higher", quiz: "knowme", call: "settle" }[act] || act, 96)),
       h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: sub }), how ? h("em", { text: how }) : null),
       h("span", { class: "go", "aria-hidden": "true" }, tx("Start"), icon(PATH.next, 16, "currentColor", 2.8)));
-    const mine = this.myDebates();
     this.page("friends", "friends", [
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: tx("Friends") })),
       // Not the main game: two party games for a group, so the page says so before anything else.
@@ -895,11 +894,17 @@
         h("span", { class: "go", "aria-hidden": "true" }, tx("Start"), icon(PATH.next, 16, "currentColor", 2.8))),
       this.myRooms ? this.myRooms() : null,
       this.friendsList ? this.friendsList() : null,
+      // His picks, 11 Nov 2026 (Round 17): Blind rank, How well do you know me, Call it, in place of Settle it and Know me,
+      // whose old links still open.
       h("div", { class: "ru-fcards" },
-        card("settle", "c-settle", tx("Settle it"), tx("Everyone ranks it, see who's the odd one out"), null, () => this.settle()),
-        card("knowme", "c-knowme", tx("Know me"), tx("See if friends can guess your favourites"), null, () => this.knowMe())),
-      mine
+        card("blind", "c-blind", tx("Blind rank"), tx("Five come one at a time, no going back"), null, () => this.blind()),
+        this.cloud ? card("quiz", "c-knowme", tx("How well do you know me?"), tx("Friends guess your order, see who knows you best"), null, () => this.quizMake()) : null,
+        this.cloud ? card("call", "c-settle", tx("Call it"), tx("Predict how something ends, score when it's decided"), null, () => this.callMake()) : null),
+      this.partyMine ? this.partyMine() : null
     ]);
+    // A long name ("Blind rangschikken" beside the drawing on a computer) gets a little smaller rather than broken.
+    const fit = () => this.el.querySelectorAll(".ru-fcard .tx b").forEach((n) => T.fitName(n, 15));
+    fit(); requestAnimationFrame(fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(fit));
   };
   const back = (app) => () => app.friends();
   App.prototype.myName = function () { return this.st.get("fname", ""); };
@@ -941,6 +946,7 @@
     { id: "drink", get name() { return tx("Drinks"); }, get what() { return tx("favourite drinks"); }, get items() { return [tx("Coffee"), tx("Tea"), tx("Juice"), tx("Fizzy drinks"), tx("Water")]; } }
   ];
   const findList = (id) => LISTS.find((l) => l.id === id);
+  Object.assign(T._, { ranker: ranker, LISTS: LISTS, findList: findList, squares: squares, tickRow: tickRow }); // for src/party.js
 
   /* Know me (round 3: a visible next step): tap them in your order (the last one fills itself in),
    * your name after the list, then Next, lit once all are ranked, so you can look your order over. */
@@ -1516,6 +1522,9 @@
     if (go === "streak") { this.streakPage("home"); return; }
     if (go === "learned") { this.notebook(); return; }
     if (go === "friends" && this.friends) { this.friends(); return; }
+    // Settle it and Know me left the Friends tab on 11 Nov 2026 (Round 17); their links still open, and so do these.
+    if (go === "settle") { this.settle(); return; }
+    if (go === "knowme") { this.knowMe(); return; }
     // A fan pack's link (?pack=cricket): that pack's page, its categories.
     const pack = q.get("pack");
     if (pack && this.packs && this.packs().some((x) => x.id === pack)) { this.topic("pack:" + pack); return; }

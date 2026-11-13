@@ -685,3 +685,32 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 /* Today's puzzle, done: Play it again, Share beside it (11 Nov 2026). */
 .ru-todaybtns { display: flex; align-items: center; gap: 8px; }
 .ru-today .ru-todayshare { min-height: 48px; min-width: 48px; padding: 0 12px; display: inline-grid; place-items: center; background: var(--ru-soft); color: var(--ru-ink); box-shadow: none; font-size: 14px; }
+
+/* Round 17 (11 Nov 2026): the friend games. Blind rank: the tile in play on top, five slots under it. */
+.ru-blindgroup { display: flex; flex-direction: column; gap: 8px; }
+.ru-blindgroup h3 { margin: 8px 2px 0; font-weight: 800; font-size: 17px; }
+.ru-blindhead { display: flex; align-items: center; gap: 10px; }
+.ru-blindhead .ru-title { flex: 1; min-width: 0; margin: 0; font-weight: 800; font-size: 19px; }
+.ru-blindcount { flex: none; font-weight: 800; font-size: 14px; padding: 4px 10px; border-radius: 999px; background: var(--ru-lift); color: var(--ru-on-page); }
+.ru-blindnow { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 14px; border-radius: 20px; background: #FFD23F; color: #17122B; text-align: center; box-shadow: 0 5px 0 rgba(10, 6, 30, 0.22); }
+.ru-blindnow small { font-weight: 700; font-size: 13px; opacity: 0.75; }
+.ru-blindnow b { font-weight: 900; font-size: 24px; line-height: 1.1; letter-spacing: -0.4px; overflow-wrap: anywhere; }
+.ru-blindnow span { font-weight: 600; font-size: 13.5px; }
+.ru-blindslots { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.ru-blindslots .ru-hsign { align-self: center; }
+.ru-blindslot { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 14px; border-radius: 16px; border: 2px dashed var(--ru-on-page-2); background: transparent; color: var(--ru-on-page); font: inherit; font-weight: 700; font-size: 15px; text-align: left; cursor: pointer; }
+.ru-blindslot .n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--ru-lift); font-weight: 900; flex: none; }
+.ru-blindslot.full { border: 0; background: var(--ru-surface); color: var(--ru-card-ink, #17122B); box-shadow: 0 3px 0 var(--ru-page-lip); cursor: default; }
+.ru-blindslot.full .n { background: var(--ru-soft); }
+.ru-blindslot:not(.full):active { transform: translateY(1px); }
+/* Who knows you best; who called it best. */
+.ru-board-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ru-board-list li { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 16px; background: var(--ru-surface); color: var(--ru-card-ink, #17122B); box-shadow: 0 3px 0 var(--ru-page-lip); }
+.ru-board-list li.me { box-shadow: inset 0 0 0 2px #FFD23F, 0 3px 0 var(--ru-page-lip); }
+.ru-board-list .n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--ru-soft); font-weight: 900; font-size: 13px; flex: none; }
+.ru-board-list b { flex: 1; min-width: 0; font-weight: 800; overflow-wrap: anywhere; }
+.ru-board-list .sc { flex: none; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ru-callopts { display: flex; flex-direction: column; gap: 8px; }
+.ru-callq { text-wrap: balance; }
+.ru-partymine h2 { margin: 12px 0 4px; font-weight: 800; font-size: 17px; }
+.ru-blindhead .ru-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
