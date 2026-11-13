@@ -1,6 +1,6 @@
 {
  "id": "cricketruns",
- "name": "Cricket runs",
+ "name": "International cricket runs",
  "group": "Sport",
  "property": "International runs",
  "top": "Most runs",
@@ -641,5 +641,6 @@
  ],
  "packs": [
   "cricket"
- ]
+ ],
+ "scope": "All formats: Test, ODI and T20"
 }

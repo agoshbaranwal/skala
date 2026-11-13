@@ -43,7 +43,7 @@ if (!process.argv.includes("--merge")) {
       if (only.length && !only.includes(deck.id)) continue;
       const have = d.decks[deck.id], cards = {};
       for (const c of deck.cards) if (!have || !have.cards || !have.cards[c.id] || redo.has(c.id)) cards[c.id] = { label: c.label, detail: c.detail || "", fact: c.fact || "", as: c.as || c.label };
-      if (!have || Object.keys(cards).length) out.decks[deck.id] = Object.assign(have ? {} : { name: deck.name, top: deck.top, bottom: deck.bottom, property: deck.property, range: deck.top + " to " + deck.bottom.toLowerCase() }, { cards: cards });
+      if (!have || Object.keys(cards).length) out.decks[deck.id] = Object.assign(have ? {} : { name: deck.name, top: deck.top, bottom: deck.bottom, property: deck.property, range: deck.top + " to " + deck.bottom.toLowerCase() }, have || !deck.scope ? {} : { scope: deck.scope }, { cards: cards });
       if (!d.say[deck.id]) out.say[deck.id] = english(deck.id);
     }
     const n = Object.keys(out.ui).length + Object.values(out.decks).reduce((s, x) => s + Object.keys(x.cards).length, 0) + Object.keys(out.say).length;
@@ -69,7 +69,7 @@ if (!process.argv.includes("--merge")) {
       const deck = decks.find((e) => e.id === id);
       if (!deck) { bad.push("no category " + id); continue; }
       const have = d.decks[id] || (d.decks[id] = { cards: {} });
-      ["name", "top", "bottom", "property", "range"].forEach((k) => { if (x[k]) have[k] = x[k]; });
+      ["name", "top", "bottom", "property", "range", "scope"].forEach((k) => { if (x[k]) have[k] = x[k]; });
       have.cards = have.cards || {};
       for (const [cid, v] of Object.entries(x.cards || {})) {
         const card = deck.cards.find((c) => c.id === cid);

@@ -66,6 +66,14 @@
   .chart g.on path { opacity: .8; }
   .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; border-radius: 10px; padding: 7px 10px; font-size: 13px; line-height: 1.4; white-space: nowrap; transform: translate(-50%, -100%); display: none; z-index: 2; }
   .note { font-size: 13.5px; }
+  .events { display: flex; flex-direction: column; gap: 14px; }
+  .ev { display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--soft); }
+  .ev:last-child { border-bottom: 0; padding-bottom: 0; }
+  .evhead { display: flex; flex-direction: column; gap: 2px; }
+  .evhead small { color: var(--mut); }
+  .evpicks { display: flex; flex-wrap: wrap; gap: 6px; }
+  .evopt { border: 1.5px solid var(--soft); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; }
+  .evopt.on { background: var(--vio); border-color: var(--vio); color: #fff; }
   a { color: var(--vio); font-weight: 700; }
   .foot { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
   .summary { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink); background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 16px; }
@@ -112,7 +120,7 @@
   const NAMES = { daily: "Today's puzzle", classic: "Classic", tour: "World Tour", challenge: "A friend's challenge", pack: "A fan pack's link", practice: "Practice", rush: "Rush", tot: "Two cards, no clock (until 11 Nov)",
     knowme: "Know me", "knowme-score": "Know me score", "settle-make": "Settle it, started", "settle-rank": "Settle it, ranked from a link", "settle-table": "Settle it, passed the phone",
     debate: "Settle it", "settle-debate": "Settle it, the debate", "settle-result": "Settle it, the news", "settle-final": "Settle it, the final order",
-    nudge: "Nudge a friend", room: "Invite to play together", streak: "Streak picture", week: "Your week picture", pass: "Pass the phone", blind: "Blind rank", taste: "Blind rank, opinions", quiz: "How well do you know me", call: "Call it", replay: "Today's puzzle again" };
+    nudge: "Nudge a friend", room: "Invite to play together", streak: "Streak picture", week: "Your week picture", pass: "Pass the phone", blind: "Blind rank", taste: "Blind rank, opinions", quiz: "How well do you know me", "quiz-score": "A friend's quiz score, sent back", call: "Call it", "daily-rush": "Today's puzzle in Rush", replay: "Today's puzzle again" };
   const nice = (k) => NAMES[k] || k;
   const tile = (n, label, small, key) => el("div", { class: "tile" + (key ? " key" : "") }, el("b", { text: String(n) }), el("span", { text: label }), small ? el("small", { text: small }) : null);
   const tiles = (...ts) => el("div", { class: "tiles" + (ts.length % 3 === 0 ? " three" : "") }, ts);
@@ -298,13 +306,39 @@
         el("button", { type: "button", class: "ghost", "data-act": "mine", text: left ? "Count it again" : "Don't count this device", onclick: async () => { await drawMine(!left); show(); } }));
     };
     drawMine();
+    // 10. Call it's ready-made events (Round 19): once one is decided, its result is entered here, once, for everyone.
+    const evBox = el("div", { class: "card events" }, el("p", { class: "note", text: "Loading…" }));
+    const events = [el("h2", { text: "Call it events" }), el("p", { class: "note", text: "When an event is decided, tap its options in the order it ended, then save. Everyone's calls are scored at once." }), evBox];
+    (async () => {
+      const rr = await call("get_events", { dev: "" });
+      const list = rr && rr.ok ? await rr.json() : null;
+      if (!Array.isArray(list)) { evBox.replaceChildren(el("p", { class: "note", text: "Couldn't load the events." })); return; }
+      evBox.replaceChildren(...list.map((e) => {
+        const when = e.closes ? new Date(e.closes).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+        const head = el("div", { class: "evhead" }, el("b", { text: e.q }), el("small", { text: (e.settled ? "Decided" : e.open ? "Calls close " + when : "Calls closed " + when) + " · " + e.count + (e.count === 1 ? " call" : " calls") }));
+        if (e.settled) return el("div", { class: "ev", "data-ev": e.code }, head, el("p", { class: "note", text: "Result: " + (e.result || []).map((i, k) => (k + 1) + ". " + e.items[i]).join("  ") }));
+        const order = [], picks = el("div", { class: "evpicks" }), save = el("button", { type: "button", class: "ghost", "data-act": "ev-save", text: "Save the result", disabled: "" });
+        const draw = () => {
+          picks.replaceChildren(...e.items.map((it, i) => el("button", { type: "button", class: "evopt" + (order.indexOf(i) >= 0 ? " on" : ""), "data-i": String(i), text: (order.indexOf(i) >= 0 ? order.indexOf(i) + 1 + ". " : "") + it,
+            onclick: () => { const k = order.indexOf(i); if (k >= 0) order.splice(k); else order.push(i); draw(); } })));
+          if (order.length === e.items.length) save.removeAttribute("disabled"); else save.setAttribute("disabled", "");
+        };
+        save.addEventListener("click", async () => {
+          save.setAttribute("disabled", ""); save.textContent = "Saving…";
+          const res = await call("settle_event", { secret: keyIn.value, code: e.code, result: order });
+          if (res && res.ok) show(); else { save.textContent = "Couldn't save, try again"; save.removeAttribute("disabled"); }
+        });
+        draw();
+        return el("div", { class: "ev", "data-ev": e.code }, head, picks, save);
+      }));
+    })();
     const rest = [el("h2", { text: "Your devices" }), mine,
       el("div", { class: "foot" },
         el("p", { class: "note", text: "Days are India time. Automated browsers (my checks after each release, bots) and devices you leave out aren't counted: " + (c.excluded || 0) + " so far." }),
         el("p", { class: "note" }, "Which websites and countries visits come from (LinkedIn, WhatsApp, search): ", el("a", { href: "https://vercel.com/agoshbaranwals-projects/skala/analytics", target: "_blank", rel: "noopener", text: "Vercel Analytics" }), "."),
         el("p", { class: "note" }, "The game's address: " + site + ". Numbers count from 9 November 2026. ", el("button", { type: "button", class: "link", "data-act": "forget", text: "Forget the key on this device", onclick: () => { store.set("skala:analytics-key", null); keyIn.value = ""; out.replaceChildren(); msg.textContent = "Forgotten on this device."; } })))];
     stamp.textContent = "Updated " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-    out.replaceChildren(...head, ...glance, ...spread, ...where, ...best, ...own, ...back, ...play, ...party, ...daily, ...rest);
+    out.replaceChildren(...head, ...glance, ...spread, ...where, ...best, ...own, ...back, ...play, ...party, ...events, ...daily, ...rest);
   }
   // A turned phone or a resized window draws the charts again at the new width.
   let lastW = innerWidth, redraw = 0;

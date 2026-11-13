@@ -35,6 +35,7 @@ from cdp import Chrome  # noqa: E402
 import cdp as _cdp
 # The grow-into-the-game transition makes a tap land a frame later; the checks read the game at once.
 _cdp.INIT_SCRIPT = "try { delete Document.prototype.startViewTransition; } catch (e) {}"
+_cdp.TIMEZONE = "Asia/Kolkata"  # a phone in India (Bollywood pack, crore), whatever this machine's own time zone
 from websocket import WebSocketConnectionClosedException as WSClosed  # noqa: E402
 
 QUICK = "quick" in sys.argv
@@ -126,7 +127,7 @@ def fresh(c, url=BASE, clear=True, hints=False):
         c.eval("localStorage.setItem('rankup:rankup:dlAsked', '\"later\"'); return 1")  # asked about the download already (final.py round10 tests the ask)
         # Played today already, so the day's streak moment doesn't cover what these players tap.
         c.eval("""const d = new Date(), p = (n) => (n < 10 ? '0' : '') + n, t = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
-          localStorage.setItem('rankup:rankup:streak', JSON.stringify({ n: 1, last: t, best: 1, freezes: 0, played: [t], frozen: [] })); return 1""")
+          localStorage.setItem('rankup:rankup:streak', JSON.stringify({ n: 1, last: t, best: 1, freezes: 0, played: [t], frozen: [], fz2: 1 })); return 1""")
         c.goto(url, settle=0.2)
     t0 = time.time()
     while time.time() - t0 < 8 and c.eval("const r=document.querySelector('.ru'); return r && r.dataset.state") != "home":
@@ -372,12 +373,13 @@ def phone_home_hints():
         no_sideways(c, "phone home"); contrast(c, "phone home light"); shot(c, "phone-home.png")
         play_on_screen(c, "phone home")
         # The home (his picks, 11 Nov 2026): what the game is, today's trivia with its tiles, four topics, a short list.
-        said = c.eval("return document.querySelector('.ru-today .sub').textContent")
+        said = c.eval("return [...document.querySelectorAll('.ru-today .ru-tends > span')].map(e => e.textContent)")
         head = c.eval("return document.querySelector('.ru-home-title').textContent")
         name = c.eval("return document.querySelector('.ru-today h3').textContent")
-        check(head == "Today's puzzle" and name and " to " in said, f"Today's puzzle heads the box, which says the day's category and one small line ({head!r}, {name!r}, {said!r})")
-        extra = c.eval("return [...document.querySelectorAll('.ru-today .low *')].filter(e => e.children.length === 0 && e.textContent.trim()).map(e => e.textContent.trim())")
-        check(len(extra) == 3, f"under its tiles, today's box holds only its name, one line and Play {extra}")
+        # His pick D, 13 Nov 2026: a hand of three tiles, the category and its two ends, Play.
+        check(head == "Today's puzzle" and name and len(said) == 2 and all(said), f"Today's puzzle heads the box, which says the day's category and its two ends ({head!r}, {name!r}, {said!r})")
+        extra = c.eval("return [...document.querySelectorAll('.ru-today .tx *, .ru-today .act *')].filter(e => e.children.length === 0 && e.textContent.trim()).map(e => e.textContent.trim())")
+        check(len(extra) == 4 and c.eval("return document.querySelectorAll('.ru-tfan .tc').length") == 3, f"under its three tiles, today's box holds only its name, its two ends and Play {extra}")
         topics = c.eval("return [...document.querySelectorAll('.ru-homecol .ru-poster .nm')].map(b => b.textContent.trim())")
         check(topics == ["Movies", "Sports", "Food", "Music"], f"four topics everyone knows {topics}")
         first = c.eval("""const bar = document.querySelector('.ru-tabs').getBoundingClientRect().top;
@@ -399,7 +401,8 @@ def phone_home_hints():
         check(c.eval("return !document.querySelector('.ru-hint') && !document.querySelector('.ru-ghost') && !document.querySelector('.ru-help:not(.ru-gear)')"), "the first game has no hint box and no question mark")
         time.sleep(1.2)
         say = c.eval("const s = document.querySelector('.ru-coach .say'); return s ? s.textContent : ''")
-        check(say.startswith("Pull the tile up"), f"the first game shows how, in one line above the tile ({say!r})")
+        # 13 Nov 2026: a hand carries the tile to a +, no words.
+        check(say == "" and c.eval("return !!document.querySelector('.ru-coachhand')"), f"the first game shows how with a hand, no words ({say!r})")
         check(c.eval("return getComputedStyle(document.querySelector('.ru-coach')).pointerEvents") == "none", "  and every touch goes straight through to the game")
         contrast(c, "first game"); time.sleep(0.4); shot(c, "phone-hints.png")
         c.eval("document.querySelector('[data-act=gear]').click(); return 1"); time.sleep(0.3)
@@ -776,8 +779,8 @@ def phone_pages():
         check(boxes[:3] == ["1 game played", "4 tiles placed", "50% placed right"], f"You counts the game as it was played {boxes}")
         best = c.eval("return [document.querySelector('.ru-minilevels [aria-checked=true]').textContent, document.querySelector('.ru-bests .row .v').textContent]")
         check(best == ["Medium", "2"], f"the best in a row is shown at the level chosen ({best!r})")
-        case = c.eval("return [document.querySelectorAll('.ru-case-item').length, document.querySelector('.ru-case-item[data-deck=price] .md i') && document.querySelector('.ru-case-item[data-deck=price] .md i').textContent]")
-        check(case[0] == 1 and case[1] == "2", f"the medal case is short: only what you've played, with Price's best ({case})")
+        case = c.eval("return [...document.querySelectorAll('.ru-medalbox .ru-micon')].map(b => b.dataset.deck + ':' + b.dataset.m)")
+        check(len(case) == 5 and case[0] == "price:none" and all(x.endswith(":new") for x in case[1:]), f"the medal box: one row of icons, what you've played first ({case})")
         tap(c, "[data-act=medals]"); time.sleep(0.3)
         check(ru_state(c) == "medals" and c.eval("return document.querySelectorAll('.ru-case-item').length") == len(DECKS), "See all opens every category")
         c.eval("history.back(); return 1"); time.sleep(0.3)
@@ -1029,7 +1032,7 @@ def phone_levels():
         pick_level(c, "hard")
         c.goto(BASE, settle=0.8); wait_ready(c)
         check(level_now(c) == "hard", "the level is remembered after a reload")
-        to_home(c); c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
+        to_home(c); c.eval("document.querySelector('[data-play=daily]').click(); const p = document.querySelector('.ru-psheet'); if (p) { p.querySelector('.ru-psway[data-way=classic]').click(); const n = p.querySelector('.ru-pslvl[data-level=normal]'); if (n && n.getAttribute('aria-checked') !== 'true') n.click(); p.querySelector('.ru-psplay').click(); } return 1"); wait_ready(c)
         first = state(c)
         check(all(KNOWN[t["id"]] <= 2 for t in first["line"]) and KNOWN[first["hand"]] <= 2, "the daily deals Medium's cards even when the player has chosen Hard")
 
@@ -1148,7 +1151,7 @@ def phone_learning():
         # The bubble beside a tile holds only the tile's fact (11 Nov 2026: no "too high", no "3 times the price of"),
         # and a tile with no fact gets no bubble.
         seen = {"fact": False, "none": False}
-        for _ in range(9):
+        for _ in range(24):  # 14 of Price's 60 tiles have a fact: 9 tries missed them about one time in eleven
             hand = state(c)["hand"]; place_right(c)
             text = c.eval("const b = document.querySelector('.ru-bubble'); return b && !b.classList.contains('out') ? b.textContent : null")
             if FACT.get(hand) and not seen["fact"]:
@@ -1494,7 +1497,7 @@ def daily():
                   return fetch('dist/decks.json').then(r => r.json()).then(all => { for (const d of all.decks)
                   localStorage.setItem('rankup:rankup:seen:' + d.id + ':normal', JSON.stringify(d.cards.map(x => x.id))); return 1; })""")
             deck = c.eval("return document.querySelector('.ru-today .sub').textContent")
-            to_home(c); c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
+            to_home(c); c.eval("document.querySelector('[data-play=daily]').click(); const p = document.querySelector('.ru-psheet'); if (p) { p.querySelector('.ru-psway[data-way=classic]').click(); const n = p.querySelector('.ru-pslvl[data-level=normal]'); if (n && n.getAttribute('aria-checked') !== 'true') n.click(); p.querySelector('.ru-psplay').click(); } return 1"); wait_ready(c)
             first = state(c)["line"][0]["id"]
             seq = [first]
             k = 0
@@ -1511,7 +1514,7 @@ def daily():
                 c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
                 btn = c.eval("return document.querySelector('[data-play=daily]').textContent")
                 check(btn == "Continue", f"a daily left midway says Continue ({btn!r})")
-                to_home(c); c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_ready(c)
+                to_home(c); c.eval("document.querySelector('[data-play=daily]').click(); const p = document.querySelector('.ru-psheet'); if (p) { p.querySelector('.ru-psway[data-way=classic]').click(); const n = p.querySelector('.ru-pslvl[data-level=normal]'); if (n && n.getAttribute('aria-checked') !== 'true') n.click(); p.querySelector('.ru-psplay').click(); } return 1"); wait_ready(c)
                 after = state(c)
                 check([t_["id"] for t_ in after["line"]] == [t_["id"] for t_ in before["line"]] and after["hand"] == before["hand"] and after["hearts"] == before["hearts"], "coming back to the daily: same tiles, same next tile, same hearts")
             while True:
@@ -1532,8 +1535,8 @@ def daily():
                 check(not c.eval("return !!document.querySelector('[data-play=daily]')") and c.eval("return !!document.querySelector('[data-play=daily-again]') && !!document.querySelector('[data-act=daily-share]')"), "done for today: Play it again, Share beside it")
                 check(" of 8" not in c.eval("return document.querySelector('.ru-today .sub').textContent"), "and no score under the category")
                 kept = c.eval("const k = Object.keys(localStorage).find(k => /:daily:\\d/.test(k)); return k ? localStorage.getItem(k) : null")
-                c.eval("document.querySelector('[data-play=daily-again]').click(); return 1"); wait_ready(c)
-                check(c.eval("return document.querySelector('.ru').dataset.state") == "ready", "Play starts today's tiles again")
+                c.eval("document.querySelector('[data-play=daily-again]').click(); const p = document.querySelector('.ru-psheet'); p.querySelector('.ru-psway[data-way=classic]').click(); p.querySelector('.ru-psplay').click(); return 1"); wait_ready(c)
+                check(c.eval("return document.querySelector('.ru').dataset.state") == "ready", "Play starts today's tiles again (through the choice of mode and difficulty)")
                 c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
                 check(c.eval("const k = Object.keys(localStorage).find(k => /:daily:\\d/.test(k)); return k ? localStorage.getItem(k) : null") == kept, "and today's result is still the first try")
                 shot(c, "phone-home-daily-done.png")
@@ -1594,7 +1597,7 @@ def worlds():
         check(len(set(seen.values())) == 6, f"three worlds, light and dark, are all different colours {seen}")
         # His note, 11 Nov 2026: "once the difficulty is set to something, the whole UI/UX should change accordingly".
         set_level(c, "hard")
-        c.eval("document.querySelector('[data-play=daily]').click(); return 1"); time.sleep(0.5)
+        c.eval("document.querySelector('[data-play=daily]').click(); const p = document.querySelector('.ru-psheet'); if (p) { p.querySelector('.ru-psway[data-way=classic]').click(); p.querySelector('.ru-psplay').click(); } return 1"); time.sleep(0.5)
         check(c.eval("return document.querySelector('.ru').dataset.world") == "hard", "Today's puzzle wears the difficulty chosen (Hard)")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.2)
         # Tapping a difficulty turns the whole page.

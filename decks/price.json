@@ -207,7 +207,7 @@
   {
    "id": "price-22",
    "label": "BYD Seagull",
-   "detail": "A small Chinese electric car, base model",
+   "detail": "A small Chinese electric car, base price in China",
    "value": 10300,
    "source": "https://electrek.co/2026/05/11/byd-upgrades-cheapest-ev-with-lidar-still-starts-at-13k/",
    "known": 3,
@@ -285,7 +285,7 @@
   {
    "id": "price-30",
    "label": "Met Gala ticket",
-   "detail": "One seat at New York's fashion ball",
+   "detail": "One seat at New York's fashion ball, in 2026",
    "value": 100000,
    "source": "https://en.wikipedia.org/wiki/Met_Gala",
    "known": 3,
@@ -392,7 +392,7 @@
   {
    "id": "price-42",
    "label": "Gulfstream private jet",
-   "detail": "A long-range private jet in 2023",
+   "detail": "The G650, a long-range jet, list price in 2023",
    "value": 68500000,
    "source": "https://en.wikipedia.org/wiki/Gulfstream_G650/G700/G800",
    "known": 2,

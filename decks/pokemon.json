@@ -1,10 +1,10 @@
 {
   "id": "pokemon",
-  "name": "Pokémon strength",
+  "name": "Pokémon base stats",
   "group": "Games",
   "property": "Base stats",
-  "top": "Strongest",
-  "bottom": "Weakest",
+  "top": "Highest base stats",
+  "bottom": "Lowest base stats",
   "format": {
     "compactFrom": null
   },

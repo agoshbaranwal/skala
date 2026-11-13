@@ -147,7 +147,7 @@
   {
    "id": "videogames-16",
    "label": "SimCity",
-   "detail": "Build and run an imaginary city as its mayor",
+   "detail": "The original: build and run an imaginary city as mayor",
    "value": 1989,
    "known": 3,
    "source": "https://en.wikipedia.org/wiki/SimCity_(1989_video_game)",
@@ -183,7 +183,7 @@
   {
    "id": "videogames-20",
    "label": "Doom",
-   "detail": "Fight demons from a first-person view on a space base",
+   "detail": "The original: fight demons first-person on a space base",
    "value": 1993,
    "known": 2,
    "source": "https://en.wikipedia.org/wiki/Doom_(1993_video_game)",
@@ -327,7 +327,7 @@
   {
    "id": "videogames-36",
    "label": "Minecraft",
-   "detail": "Build and survive in a world made of blocks",
+   "detail": "Its first public version: build and survive in blocks",
    "value": 2009,
    "known": 1,
    "source": "https://en.wikipedia.org/wiki/Minecraft",

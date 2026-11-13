@@ -231,8 +231,8 @@
   function begin() {
     if (this.ready) this.ready();
     this.home();
-    this.openChallenge();
-    if (this.openLink) this.openLink(); // a link to today's puzzle, a debate, a friend's score
+    // A link to today's puzzle, a debate, a friend's score: once every tile is here (Round 19 loads them behind the home).
+    this.whenCards(() => { this.openChallenge(); if (this.openLink) this.openLink(); });
   }
 
   function App(el, opts) {
@@ -286,6 +286,9 @@
         else this.layoutBoard(false);
       }).observe(el);
     }
+    // Who has already played is settled once, at the first opening (13 Nov 2026: settled at the first Classic game instead,
+    // a newcomer whose first game was Rush or a friend's game never saw Classic's first-tile hint).
+    this.coachInit();
     this.wireBack();
     this.load();
   }
@@ -293,6 +296,19 @@
   /* The back button (Android's, a browser's, a swipe): it steps back through the game instead of
    * leaving it. A pop-up closes; a game or an inner page goes home; only at home does it leave. */
   App.prototype.begin = begin;
+  // Runs fn once every category's tiles are here; until then a thin bar runs along the top (a moment, on a slow phone).
+  App.prototype.whenCards = function (fn) {
+    if (this.cardsAll !== false) return fn();
+    if (this.cardsFailed && this.fetchCards) this.fetchCards();
+    this.el.dataset.waiting = "";
+    // Taps while waiting: only the last thing asked for opens, once.
+    this.cardsNext = fn;
+    const p = this.cardsReady;
+    if (this.cardsWait === p) return;
+    this.cardsWait = p;
+    p.then(() => { delete this.el.dataset.waiting; const f = this.cardsNext; this.cardsNext = null; if (f) f(); },
+      () => { delete this.el.dataset.waiting; this.cardsWait = null; this.cardsNext = null; this.say(tx("Couldn't connect, try again")); });
+  };
   App.prototype.wireBack = function () {
     if (!root.history || !history.pushState || !root.addEventListener) return;
     try { history.replaceState({ ru: "root" }, ""); } catch (e) { return; }
@@ -321,6 +337,53 @@
 
   App.prototype.load = async function () {
     try {
+      // Round 19 (13 Nov 2026: "Optimise the whole app to load faster"): the first screen comes from the categories' list (no
+      // tiles) and today's category alone, in the player's language; every tile, and its words, comes in behind. A game,
+      // a link or the tiles' search wait for that, a moment at most.
+      if (!this.o.decks && this.o.metaUrl && this.o.decksUrl && root.fetch) {
+        const base = document.baseURI;
+        const get = async (url) => {
+          for (let i = 0; ; i++) {
+            try { const r = await fetch(url); if (!r.ok) throw new Error(r.status + " " + url); return await r.json(); }
+            catch (err) { if (i >= 2) throw err; await wait(300 * (i + 1) * (i + 1)); }
+          }
+        };
+        const shown = (d) => !(d.packs || []).some((p) => INDIA_ONLY.indexOf(p) >= 0) || inIndia();
+        E.indianMoney = inIndia(); // crore in India, millions and billions of rupees elsewhere
+        const meta = (await Promise.all([I.init(this.st, base), get(new URL(this.o.metaUrl, base))]))[1];
+        this.decks = (meta.decks || []).filter(shown).map((d) => Object.assign({ cards: [] }, d));
+        if (!this.decks.length) throw new Error("no playable decks");
+        const today = this.dailyDeck(E.utcDay()), ver = new URL(this.o.decksUrl, base).search;
+        const first = await Promise.all([get(new URL("dist/decks/" + today.id + ".json" + ver, base)).catch(() => null), I.loadDeckCards(today.id).catch(() => null)]);
+        const firstOk = !!(first[0] && !E.checkDeck(first[0]).length);
+        if (firstOk) today.cards = first[0].cards;
+        I.applyDecks(this.decks);
+        this.cardsAll = false;
+        const fetchAll = () => Promise.all([get(new URL(this.o.decksUrl, base)), I.loadCards().catch(() => null)]).then(([all]) => {
+          const byId = new Map((all.decks || []).map((d) => [d.id, d]));
+          this.decks = this.decks.filter((d) => {
+            const f = byId.get(d.id), p = f ? E.checkDeck(f) : ["missing"];
+            if (p.length) { console.warn("Skala: skipping deck " + d.id + ": " + p.join("; ")); return false; }
+            if (!(d === today && d.cards.length)) d.cards = f.cards;
+            return true;
+          });
+          I.applyDecks(this.decks);
+          this.cardMap = null;
+          this.cardsAll = true;
+          // Today's tiles didn't come first (a dropped request): the home draws them now that every tile is here.
+          if (!firstOk && this.el.dataset.state === "home") this.home();
+        });
+        // A dropped connection: the next game asked for tries again (whenCards), rather than failing for good.
+        this.fetchCards = () => {
+          this.cardsFailed = false;
+          this.cardsReady = fetchAll();
+          this.cardsReady.catch((err) => { this.cardsFailed = true; console.error("Skala: the tiles didn't load", err); });
+          return this.cardsReady;
+        };
+        this.fetchCards();
+        this.begin();
+        return;
+      }
       await I.init(this.st, document.baseURI);
       let decks = this.o.decks;
       if (!decks && this.o.decksUrl) {
@@ -354,7 +417,10 @@
         const p = E.checkDeck(d);
         if (p.length) console.warn("Skala: skipping deck " + (d && d.id) + ": " + p.join("; "));
         return !p.length;
-      });
+      // India-only categories (13 Nov 2026: "Remove from the app any India specific references ... foreigners wouldn't care
+      // about SRK"): the Bollywood pack stays for players in India and is left out everywhere else.
+      }).filter((d) => !(d.packs || []).some((p) => INDIA_ONLY.indexOf(p) >= 0) || inIndia());
+      E.indianMoney = inIndia(); // crore in India, millions and billions of rupees elsewhere
       if (!this.decks.length) throw new Error("no playable decks");
       I.applyDecks(this.decks);
       this.begin();
@@ -452,6 +518,12 @@
   // ---- home ----------------------------------------------------------------
 
   App.prototype.dailyDeck = function (day) { return E.dailyDeck(this.decks, day); };
+  // A player in India: the phone's time zone, or a language set for India (en-IN, hi-IN).
+  const INDIA_ONLY = ["bollywood"];
+  function inIndia() {
+    try { if (/^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || "")) return true; } catch (e) { /* no time zone: the languages decide */ }
+    return ((root.navigator && navigator.languages) || []).some((l) => /-IN$/i.test(l));
+  }
 
   App.prototype.daysInRow = function () {
     if (this.streak) return this.streak().n;
@@ -555,19 +627,19 @@
   const WIDE = 1120;
   App.prototype.home = function () {
     this.homeWide = (this.el.clientWidth || 400) >= WIDE;
-    const topics = this.topicList(), four = HOME_TOPICS.map((k) => topics.find((t) => t.key === k)).filter(Boolean);
+    const topics = this.topicList(), four = this.homeTopics().map((k) => topics.find((t) => t.key === k)).filter(Boolean);
     const row = (act, d, text, go) => h("button", { class: "ru-hrow", type: "button", "data-act": act, onclick: go },
       icon(d, 22, "currentColor", 2.3), h("span", { text: text }), icon(PATH.next, 16, "currentColor", 2.6));
     this.page("home", "play", [
       h("div", { class: "ru-homecol" },
         h("header", { class: "ru-top ru-hometop" },
-          h("h1", { class: "ru-brand" }, h("span", { class: "ru-brand-mark" }, bars()), h("span", { class: "ru-brand-tx" }, h("span", { class: "nm", text: this.o.title }), h("small", { class: "tag", text: tx("Put things in order") }))),
-          h("div", { class: "ru-top-end" }, h("button", { class: "ru-lang", type: "button", "data-act": "language", "aria-label": tx("Language"), title: tx("Language"), onclick: () => this.langSheet() }, flag(I.flagOf(I.lang), 28)), this.streakPill ? this.streakPill() : null)),
+          h("h1", { class: "ru-brand" }, h("span", { class: "ru-brand-mark" }, bars()), h("span", { class: "ru-brand-tx" }, h("span", { class: "nm", text: this.o.title }))),
+          h("div", { class: "ru-top-end" }, h("button", { class: "ru-lang", type: "button", "data-act": "language", "aria-label": tx("Language"), title: tx("Language"), onclick: () => this.langSheet() }, flag(I.flagOf(I.lang), 28)),
+            this.themeButton(), this.streakPill ? this.streakPill() : null)),
         // His pick A, 11 Nov 2026: "Put things in order" as the page's heading read as if it belonged to nothing. It is the
         // name's line now (above), "Today's puzzle" heads its card, and the posters have their own heading.
         this.carryCard(),
         this.streakStrip ? this.streakStrip() : null,
-        this.o.daily ? h("p", { class: "ru-home-date", text: dateLine() }) : null,
         this.o.daily ? h("h2", { class: "ru-home-title", text: tx("Today's puzzle") }) : null,
         this.o.daily ? this.todayCard() : null,
         h("h2", { class: "ru-home-sec", text: tx("Topics") }),
@@ -580,6 +652,25 @@
     if (this.afterHome) this.afterHome();
     if (this.askDownloadNow()) setTimeout(() => { if (this.el.dataset.state === "home" && !this.el.querySelector(".ru-overlay")) this.downloadAsk(); }, 900);
   };
+  // The light/dark switch beside the flag (13 Nov 2026). Light is the default; dark only when someone picks it.
+  const MOON = "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z";
+  const SUN = "M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6";
+  App.prototype.themeButton = function () {
+    const dark = this.el.dataset.theme === "dark", label = dark ? tx("Light theme") : tx("Dark theme");
+    return h("button", { class: "ru-lang ru-themebtn", type: "button", "data-act": "theme", "aria-label": label, title: label,
+      onclick: () => { this.setTheme(!dark); if (this.el.dataset.state === "home") this.home(); else { const b = this.el.querySelector(".ru-themebtn"); if (b) b.replaceWith(this.themeButton()); } } },
+      icon(dark ? SUN : MOON, 20, "currentColor", 2.4));
+  };
+  // The home's four posters: the topics you play most, once you've played a few games; Movies, Sports, Food, Music before.
+  App.prototype.homeTopics = function () {
+    const groups = this.groups(), count = {};
+    (this.st.get("history", []) || []).forEach((x) => { const g = x && x.d && groups.find((gr) => gr.decks.some((d) => d.id === x.d)); if (g) count[g.name] = (count[g.name] || 0) + 1; });
+    const played = Object.keys(count).reduce((a, k) => a + count[k], 0);
+    if (played < 3) return HOME_TOPICS;
+    const at = (k) => { const i = HOME_TOPICS.indexOf(k); return i < 0 ? 99 : i; }; // a tie keeps the usual order
+    const liked = Object.keys(count).sort((a, b) => count[b] - count[a] || at(a) - at(b)).slice(0, 4);
+    return liked.concat(HOME_TOPICS.filter((k) => liked.indexOf(k) < 0)).slice(0, 4);
+  };
   // A long word ("Erscheinungsjahre") gets a little smaller rather than broken in two, in every language; again once the fonts are in.
   App.prototype.fitPosters = function () {
     const run = () => {
@@ -590,10 +681,6 @@
     requestAnimationFrame(run);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(run));
   };
-  // "Tuesday 11 November", in the player's language.
-  function dateLine() {
-    try { return new Intl.DateTimeFormat(I.lang === "en" ? "en-GB" : I.lang, { weekday: "long", day: "numeric", month: "long" }).format(new Date()); } catch (e) { return ""; }
-  }
 
   // Every topic: the subjects, then the four fan packs. The four on the home keep their short names everywhere.
   App.prototype.topicList = function () {
@@ -652,11 +739,13 @@
    * difficulty, and Play. Trivia and the level you last played are already chosen; a new player's first games are on
    * Easy. The difficulty is the colour of everything now (his ruling: the colour that followed the mode follows the
    * difficulty): choosing one spreads its colour from the button you pressed. `dk` null: a mix of every category. */
-  App.prototype.playSheet = function (dk, from) {
+  // so: { daily, go(way, level) } for today's puzzle (13 Nov 2026: "once someone clicks on Play, they should be able to choose
+  // the difficulty and the mode for today's puzzle").
+  App.prototype.playSheet = function (dk, from, so) {
     let way = this.way(), lvl = this.level(), close;
     const head = h("div", { class: "hd" },
       dk ? win(dk.id, 44) : h("span", { class: "ru-win" }, art("mix", 44)),
-      h("div", { class: "t" }, h("h3", { id: "ru-ps-title", text: dk ? dk.name : tx("Mix of every topic") }), dk && dk.top && dk.bottom ? h("span", { class: "sub", text: rangeOf(dk) }) : null),
+      h("div", { class: "t" }, so && so.daily ? h("small", { class: "ru-pskicker", text: tx("Today's puzzle") }) : null, h("h3", { id: "ru-ps-title", text: dk ? dk.name : tx("Mix of every topic") }), dk && dk.top && dk.bottom ? h("span", { class: "sub", text: rangeOf(dk) }) : null, dk && dk.scope ? h("span", { class: "sub ru-scope", text: dk.scope }) : null),
       h("button", { class: "ru-plain x", type: "button", "data-act": "close", "aria-label": tx("Close"), onclick: () => close() }, icon(CROSS, 20, "currentColor", 3)));
     const ways = h("div", { class: "ru-psways", role: "radiogroup", "aria-label": tx("How to play") });
     const lvls = h("div", { class: "ru-pslvls", role: "radiogroup", "aria-label": tx("Difficulty") });
@@ -672,14 +761,14 @@
     const go = (e) => {
       this.st.set("way", way);
       close();
-      if (dk) this.playCategory(dk, e && e.currentTarget); else this.playMix();
+      if (so && so.go) so.go(way, lvl); else if (dk) this.playCategory(dk, e && e.currentTarget); else this.playMix();
     };
     const panel = h("section", { class: "ru-sheet ru-psheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-ps-title" },
       h("div", { class: "grab", "aria-hidden": "true" }), head,
       h("p", { class: "ru-pslabel", text: tx("How to play") }), ways,
       h("p", { class: "ru-pslabel", text: tx("Difficulty") }), lvls,
       h("button", { class: "ru-btn ru-btn-primary ru-psplay", type: "button", "data-act": "play", text: tx("Play"), onclick: go }),
-      this.together ? h("button", { class: "ru-btn ru-btn-friend", type: "button", "data-act": "together", onclick: () => { close(); this.together({ mode: way, deck: dk ? dk.id : null, back: () => this.playSheet(dk, from) }); } }, icon(PATH.friends, 20, "currentColor", 2.3), h("span", { text: tx("Play with a friend") })) : null);
+      this.together && !(so && so.daily) ? h("button", { class: "ru-btn ru-btn-friend", type: "button", "data-act": "together", onclick: () => { close(); this.together({ mode: way, deck: dk ? dk.id : null, back: () => this.playSheet(dk, from) }); } }, icon(PATH.friends, 20, "currentColor", 2.3), h("span", { text: tx("Play with a friend") })) : null);
     close = this.overlay(panel, null, false);
     // A long word ("Малоизвестные" on a 320 phone) gets a little smaller, never cut.
     const fitLevels = () => panel.querySelectorAll(".ru-pslvl b, .ru-pslvl small").forEach((n) => fitName(n, 9.5));
@@ -755,7 +844,7 @@
   const EASY = ["boxoffice", "height", "calories", "speed", "population", "followers", "transfers", "price", "gamesales", "streams",
     "mvviews", "ytsubs", "worldcupgoals", "cricketruns", "area", "weight", "birthdays", "films", "songs", "distance", "animalweight",
     "temperature", "space", "olympics", "nbapoints", "tours", "albumsales", "networth", "elevation", "rivers", "duration"];
-  const easeOf = (d) => { const i = EASY.indexOf(d.id); if (i >= 0) return i; const n = (d.cards || []).length || 1; return 100 + Math.round(100 * (1 - (d.cards || []).filter((c) => c.known === 1).length / n)); };
+  const easeOf = (d) => { const i = EASY.indexOf(d.id); if (i >= 0) return i; const n = d.count || (d.cards || []).length || 1; const k = d.known1 !== undefined ? d.known1 : (d.cards || []).filter((c) => c.known === 1).length; return 100 + Math.round(100 * (1 - k / n)); };
   const byEase = (list) => list.slice().sort((a, b) => easeOf(a) - easeOf(b));
   App.prototype.groups = function () {
     const order = (this.o.groupOrder || GROUP_ORDER).slice();
@@ -888,22 +977,73 @@
 
   /* Today's puzzle (his pick, 11 Nov 2026): a peek at the puzzle itself, its first three tiles waiting on the path with
    * their numbers hidden, then its name, what it orders, and Play. Once played: the numbers, your score, Share. */
+  /* Today's puzzle, his pick D of 13 Nov 2026 ("hand of cards ... make it shorter so that the topics are easily visible"):
+   * three of the day's tiles fanned like cards, the category and its two ends, Play. Play opens the choice every category
+   * has (Classic or Rush, the difficulty). The first game finished in today's category is the day's result. */
   App.prototype.todayCard = function () {
     const day = E.utcDay(), deck = this.dailyDeck(day), no = E.dayNumber(day, this.o.epoch);
-    const result = this.st.get("daily:" + day, null), shown = result && this.decks.find((d) => d.id === result.deck);
-    const moves = this.st.get("dailyMoves:" + day + ":" + deck.id, []), going = !result && Array.isArray(moves) && moves.length > 0;
-    const peek = h("div", { class: "ru-tpeek", "aria-hidden": "true" }, this.dailyPeek(day, deck).map((c, i) => h("span", { class: "tl", "data-i": String(i) },
-      h("i", { text: result ? E.format(c.value, deck.format) : "?" }), h("b", { text: c.label }))));
-    // His note, 11 Nov 2026: "3 of 8 below Population. No need to write it. I don't see a button to play the todays puzzle
-    // game. Just the share button is there." Done, the card says what the puzzle is and offers it again, Share beside.
-    const sub = going ? tx("{a} of {b} placed", { a: moves.length, b: this.o.dailyLength }) : deck.top && deck.bottom ? rangeOf(deck) : deck.name;
+    const result = this.st.get("daily:" + day, null), shown = (result && this.decks.find((d) => d.id === result.deck)) || deck;
+    const going = !result && this.dailyGoing(day, deck);
+    const peek = this.dailyPeek(day, deck), open = result && result.mode !== "rush";
+    const fan = h("div", { class: "ru-tfan", "aria-hidden": "true" }, peek.map((c, i) => h("span", { class: "tc", "data-i": String(i) },
+      h("i", { text: open ? E.format(c.value, deck.format) : "?" }), h("b", { text: c.label }))));
+    const ends = shown.top && shown.bottom ? h("span", { class: "sub ru-tends" }, h("span", { class: "hi", text: shown.top }),
+      icon("M3 12h17M15 6.5l5.5 5.5-5.5 5.5", 16, "currentColor", 2.6), h("span", { text: shown.bottom })) : h("span", { class: "sub", text: shown.name });
+    const score = result ? (result.mode === "rush" ? tx("{n} right", { n: result.score }) : tx("{a} of {b}", { a: result.score, b: result.length })) : null;
     const btn = result
       ? h("div", { class: "ru-todaybtns" },
-          h("button", { class: "ru-btn ru-todayshare", type: "button", "data-act": "daily-share", "aria-label": tx("Share"), title: tx("Share"), onclick: (e) => this.share(this.dailyShare(no, shown || deck, result), e.currentTarget) }, icon(PATH.share, 20, "currentColor", 2.4)),
-          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-play": "daily-again", text: tx("Play"), "aria-label": tx("Play today's puzzle again"), onclick: () => this.start(deck, true, { again: true }) }))
-      : h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-play": "daily", text: going ? tx("Continue") : tx("Play"), "aria-label": going ? tx("Continue today's puzzle: {deck}", { deck: deck.name }) : tx("Play today's puzzle: {deck}", { deck: deck.name }), onclick: (e) => this.zoom(e.currentTarget.closest(".ru-today"), () => this.start(deck, true)) });
-    return h("section", { class: "ru-today" + (result ? " done" : ""), "aria-label": tx("Today's puzzle") }, peek,
-      h("div", { class: "low" }, h("div", { class: "tx" }, h("h3", { text: (shown || deck).name }), h("span", { class: "sub", text: sub })), h("div", { class: "act" }, btn)));
+          h("button", { class: "ru-btn ru-todayshare", type: "button", "data-act": "daily-share", "aria-label": tx("Share"), title: tx("Share"), onclick: (e) => this.share(this.dailyShare(no, shown, result), e.currentTarget) }, icon(PATH.share, 20, "currentColor", 2.4)),
+          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-play": "daily-again", text: tx("Play"), "aria-label": tx("Play today's puzzle again"), onclick: () => this.dailySheet(true) }))
+      : h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-play": "daily", text: going ? tx("Continue") : tx("Play"),
+          "aria-label": going ? tx("Continue today's puzzle: {deck}", { deck: deck.name }) : tx("Play today's puzzle: {deck}", { deck: deck.name }),
+          onclick: () => (going ? this.start(deck, true, { level: going }) : this.dailySheet(false)) });
+    return h("section", { class: "ru-today ru-tcard" + (result ? " done" : ""), "aria-label": tx("Today's puzzle") }, fan,
+      h("div", { class: "tx" }, h("h3", { text: shown.name }), going ? h("span", { class: "sub", text: tx("{a} of {b} placed", { a: (this.st.get(this.dailyMovesKey(day, deck, going), []) || []).length, b: this.o.dailyLength }) }) : ends),
+      score ? h("p", { class: "ru-tscore", text: score }) : null,
+      h("div", { class: "act" }, btn));
+  };
+  // Where a Classic today's puzzle left midway keeps its moves: Medium as it always did, other difficulties apart.
+  /* "Keep going" under today's result: today's category the other way (Rush after Classic, Classic after Rush), then two
+   * more categories: the topics you play most first, the same two all day. */
+  App.prototype.keepGoing = function (played, deck) {
+    const other = played === "rush" ? "classic" : "rush", day = E.utcDay(), groups = this.groups(), liked = this.homeTopics();
+    const pool = this.decks.filter((d) => d.daily !== false && d.id !== deck.id);
+    const rank = (d) => { const g = groups.find((x) => x.decks.indexOf(d) >= 0), i = g ? liked.indexOf(g.name) : -1; return i < 0 ? 9 : i; };
+    const r = E.rng(E.hash("keep:" + day)), picks = pool.map((d) => ({ d: d, k: rank(d) + r() })).sort((a, b) => a.k - b.k).map((x) => x.d);
+    const two = [];
+    picks.forEach((d) => { if (two.length < 2 && !two.some((x) => groups.find((g) => g.decks.indexOf(x) >= 0) === groups.find((g) => g.decks.indexOf(d) >= 0))) two.push(d); });
+    const lvl = this.lvl || this.level();
+    return h("section", { class: "ru-keepgo", "aria-label": tx("Keep going") }, h("h3", { text: tx("Keep going") }),
+      h("button", { class: "ru-kgbig", type: "button", "data-act": "keep-" + other, "data-way": other,
+        onclick: () => { this.st.set("way", other); if (other === "rush" && this.tot) this.tot({ deck: deck, level: lvl }); else this.start(deck, false, { level: lvl }); } },
+        h("span", { class: "pic", "aria-hidden": "true" }, art(WAYS[other].art, 34)),
+        h("span", { class: "tx" }, h("b", { text: wayName(other) }), h("small", { text: deck.name })), icon(PATH.next, 18, "currentColor", 2.6)),
+      h("div", { class: "ru-kgrow" }, two.map((d) => h("button", { class: "ru-kgcat", type: "button", "data-deck": d.id, onclick: () => this.playSheet(d) },
+        win(d.id, 40), h("b", { text: d.name })))));
+  };
+  // Days in a row count today's puzzles played on their own day.
+  App.prototype.dailyDayDone = function (day) {
+    const d = this.st.get("dailyDays", { n: 0, last: null });
+    if (d.last === day) return;
+    const gap = d.last ? Math.round((Date.parse(day + "T00:00:00Z") - Date.parse(d.last + "T00:00:00Z")) / 86400000) : 99;
+    const n = gap === 1 ? d.n + 1 : 1;
+    this.st.set("dailyDays", { n: n, last: day, best: Math.max(d.best || 0, d.n || 0, n) });
+  };
+  App.prototype.dailyMovesKey = function (day, deck, lvl) { return "dailyMoves:" + day + ":" + deck.id + (lvl && lvl !== "normal" ? ":" + lvl : ""); };
+  // A Classic today's puzzle left midway: the difficulty it was being played at, or null.
+  App.prototype.dailyGoing = function (day, deck) {
+    const lvl = this.st.get("dailyLvl:" + day, "normal"), m = this.st.get(this.dailyMovesKey(day, deck, lvl), []);
+    return Array.isArray(m) && m.length ? lvl : null;
+  };
+  // Play on today's puzzle: the same choice as any category, then the day's own tiles in that mode and difficulty.
+  App.prototype.dailySheet = function (again) {
+    const day = E.utcDay(), deck = this.dailyDeck(day);
+    this.playSheet(deck, null, { daily: true, go: (way, lvl) => this.playDaily(way, lvl, again) });
+  };
+  App.prototype.playDaily = function (way, lvl, again) {
+    const day = E.utcDay(), deck = this.dailyDeck(day), done = !!this.st.get("daily:" + day, null);
+    if (way === "rush" && this.tot) this.tot({ deck: deck, level: lvl, seed: E.hash("rankup:" + day + ":" + deck.id + ":rush:" + lvl), daily: day, again: !!again || done });
+    else this.start(deck, true, { level: lvl, again: !!again || done });
   };
   // The first three tiles of a day's puzzle, dealt exactly as the game deals them.
   App.prototype.dailyPeek = function (day, deck) {
@@ -1019,6 +1159,32 @@
       h("section", { class: "ru-card ru-medalcase" }, h("div", { class: "ru-case" }, items),
         h("p", { class: "ru-small", text: tx("Bronze at {a} in a row, silver at {b}, gold at {c}", { a: MEDALS[2][0], b: MEDALS[1][0], c: MEDALS[0][0] }) }))]);
   };
+  // The name to greet: one typed in a friend game, else the start of the email signed in with ("asha.k@" -> "Asha").
+  App.prototype.hiName = function () {
+    const n = (this.myName ? this.myName() : this.st.get("fname", "")) || "";
+    if (n.trim()) return n.trim().split(/\s+/)[0].slice(0, 16);
+    const sess = this.cloud && this.cloud.session ? this.cloud.session() : null, mail = sess && sess.email ? String(sess.email) : "";
+    const m = /^([A-Za-z\u00C0-\u024F]{2,12})(?:[._\-+\d]|@)/.exec(mail);
+    return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() : "";
+  };
+  App.prototype.medalBox = function (lv, won, played) {
+    const rule = h("p", { class: "ru-small ru-mrule", id: "ru-mrule", hidden: true, text: tx("Bronze at {a} in a row, silver at {b}, gold at {c}", { a: MEDALS[2][0], b: MEDALS[1][0], c: MEDALS[0][0] }) });
+    const q = h("button", { class: "ru-qbtn", type: "button", "data-act": "medal-rules", "aria-label": tx("How medals work"), "aria-expanded": "false", "aria-controls": "ru-mrule", text: "?",
+      onclick: (e) => { rule.hidden = !rule.hidden; e.currentTarget.setAttribute("aria-expanded", String(!rule.hidden)); } });
+    // One row of icons: the categories with a medal first, then the ones played, then a few to try.
+    const seen = played.map((o) => o.d), rest = this.decks.filter((d) => seen.indexOf(d) < 0 && d.daily !== false);
+    const row = seen.concat(rest).slice(0, 5).map((d) => {
+      const x = this.medalOf(lv, d.id);
+      return h("button", { class: "ru-micon", type: "button", "data-m": x.m || (x.best ? "none" : "new"), "data-deck": d.id,
+        "aria-label": d.name + ", " + (x.best ? tx("best {n} in a row", { n: x.best }) : tx("not played yet")) + (x.m ? ", " + medalName(x.m) : ""),
+        onclick: () => { this.st.set("way", "classic"); this.playCategory(d); } }, win(d.id, 46));
+    });
+    return h("section", { class: "ru-card ru-medalcase ru-medalbox", "aria-label": tx("Medals at {level}", { level: LEVEL_NAMES[lv] }) },
+      h("div", { class: "ru-mtop" }, ["gold", "silver", "bronze"].map((k) => h("div", { class: "ru-coin", "data-m": k, role: "img", "aria-label": medalName(k) + ": " + won[k] }, h("b", { text: String(won[k]) }))), q),
+      rule,
+      h("div", { class: "ru-mrow" }, row),
+      h("button", { class: "ru-btn ru-btn-friend ru-seeall", type: "button", "data-act": "medals", text: tx("See all categories"), onclick: () => this.medals() }));
+  };
   App.prototype.you = function () {
     const s = this.statsNow(), lv = E.LEVELS[this.youLevel] ? this.youLevel : this.level();
     const won = { gold: 0, silver: 0, bronze: 0 }, rank = { gold: 3, silver: 2, bronze: 1 };
@@ -1028,29 +1194,21 @@
     const bestOf = (prefix) => Math.max(0, ...this.st.keys(prefix + lv + ":").map((k) => +this.st.get(k, 0) || 0));
     const stat = (n, words) => h("div", { class: "ru-ystat" }, h("b", { text: String(n) }), h("span", { text: words }));
     const best = (name, v, sub) => h("div", { class: "row" }, h("span", { class: "nm" }, h("b", { text: name }), sub ? h("small", { text: sub }) : null), h("b", { class: "v", text: v ? String(v) : "–" }));
-    const items = played.slice(0, CASE_SHORT).map((o) => this.caseItem(lv, o.d));
     const pct = s.tiles ? I.pct(Math.round((100 * s.right) / s.tiles)) : "–";
     this.page("you", "you", [
-      h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: tx("You@@tab") }), roundButton("settings", tx("Settings"), PATH.gear, () => this.settings("you"))),
+      h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: this.hiName() ? tx("Hi {name}", { name: this.hiName() }) + " \u{1F44B}" : tx("You@@tab") }), roundButton("settings", tx("Settings"), PATH.gear, () => this.settings("you"))),
       this.streakCard ? this.streakCard() : null,
       h("div", { class: "ru-ystats" }, stat(s.games, tnw(s.games, "game played", "games played")), stat(s.tiles, tnw(s.tiles, "tile placed", "tiles placed")), stat(pct, tx("placed right"))),
       h("div", { class: "ru-yhead" }, h("h2", { text: tx("Bests and medals") }), this.levelSwitch(lv, () => this.you())),
       h("section", { class: "ru-card ru-bests", "aria-label": tx("Your bests at {level}", { level: LEVEL_NAMES[lv] }) },
         best(tx("Classic"), this.bestFor(lv), tx("in a row")), best(tx("Rush"), bestOf("rush2:best:"), tx("in 60 seconds"))),
-      h("section", { class: "ru-card ru-medalcase", "aria-label": tx("Medals at {level}", { level: LEVEL_NAMES[lv] }) },
-        h("div", { class: "hd" },
-          h("p", null, rich("{count} categories with a medal", { count: h("b", { text: tx("{a} of {b}", { a: won.gold + won.silver + won.bronze, b: this.decks.length }) }) })),
-          h("div", { class: "keys", "aria-hidden": "true" }, ["gold", "silver", "bronze"].map((k) => h("span", { class: "k", "data-m": k }, h("i"), String(won[k]))))),
-        items.length ? h("div", { class: "ru-case" }, items) : null,
-        h("p", { class: "ru-small", text: tx("Bronze at {a} in a row, silver at {b}, gold at {c}", { a: MEDALS[2][0], b: MEDALS[1][0], c: MEDALS[0][0] }) }),
-        h("button", { class: "ru-btn ru-btn-friend ru-seeall", type: "button", "data-act": "medals", text: tx("See all categories"), onclick: () => this.medals() })),
+      this.medalBox(lv, won, played),
       // His note, 11 Nov 2026: "0 daily puzzles played, 0 perfect" read as a sentence that meant nothing; "3 tiles learned, 3 to
       // practise" went. Past puzzles is a plain row: its name, how many you've played, an arrow.
       h("button", { class: "ru-card ru-navrow", type: "button", "data-act": "archive", onclick: () => this.archive("you") },
         icon(PATH.history, 22, "currentColor", 2.3), h("b", { text: tx("Past puzzles") }), h("span", { class: "n", text: tx("{n} played", { n: s.dailies }) }), icon(PATH.next, 18, "currentColor", 2.6)),
       // Signing in is optional: it comes after the player's own progress, not before it.
-      this.accountCard ? this.accountCard() : null,
-      s.since ? h("p", { class: "ru-small ru-since", text: tx("Counted since {date}", { date: I.date(new Date(s.since + "T12:00:00Z"), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) }) }) : null
+      this.accountCard ? this.accountCard() : null
     ]);
   };
 
@@ -1193,7 +1351,7 @@
   };
 
   App.prototype.about = function () {
-    const tiles = this.decks.reduce((n, d) => n + d.cards.length, 0);
+    const tiles = this.decks.reduce((n, d) => n + (d.count || d.cards.length), 0);
     const ok = h("button", { class: "ru-btn", type: "button", text: tx("Close"), "data-act": "close" });
     const card = h("section", { class: "ru-stopcard ru-about", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-about-title" },
       h("h3", { id: "ru-about-title", text: tx("About {title}", { title: this.o.title }) }),
@@ -1233,13 +1391,13 @@
     const rows = [];
     for (let t = Date.parse(today + "T00:00:00Z") - 86400000; t >= first; t -= 86400000) {
       const day = new Date(t).toISOString().slice(0, 10), deck = this.dailyDeck(day), no = E.dayNumber(day, this.o.epoch);
-      const r = this.st.get("daily:" + day, null), moves = this.st.get("dailyMoves:" + day + ":" + deck.id, []);
+      const r = this.st.get("daily:" + day, null), moves = this.st.get(this.dailyMovesKey(day, deck, "normal"), []);
       const going = !r && Array.isArray(moves) && moves.length > 0;
       const when = day === today ? tx("Today") : I.date(new Date(day + "T12:00:00Z"), { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
       const name = ((r && this.decks.find((d) => d.id === r.deck)) || deck).name;
       const inner = [h("span", { class: "no", text: tx("No. {n}", { n: no }) }), h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: when }))];
       rows.push(r
-        ? h("div", { class: "ru-arow done", "data-day": day }, inner, h("span", { class: "res" }, h("b", { text: tx("{a} of {b}", { a: r.score, b: r.length }) }), marks(r.marks)))
+        ? h("div", { class: "ru-arow done", "data-day": day }, inner, h("span", { class: "res" }, h("b", { text: r.mode === "rush" ? tx("{n} right", { n: r.score }) : tx("{a} of {b}", { a: r.score, b: r.length }) }), marks(r.marks || [])))
         : h("button", { class: "ru-arow", type: "button", "data-day": day, onclick: () => this.start(deck, true, { day: day }) }, inner, h("span", { class: "go", text: going ? tx("Continue") : tx("Play") })));
     }
     this.page("archive", null, [
@@ -1320,6 +1478,8 @@
    * "tour" (a stop on a World Tour), "challenge" (a friend's tiles) or "practice"
    * (tiles from the notebook). Only classic games give medals. */
   App.prototype.start = function (deck, daily, opts) {
+    // A category whose tiles are already here (today's, which come first) starts at once; any other waits for its tiles.
+    if (this.cardsAll === false && !(deck && deck.cards && deck.cards.length)) { this.whenCards(() => this.start(deck, daily, opts)); return; }
     const o = opts || {};
     this.clearLayers();
     this.stopLoop();
@@ -1327,8 +1487,10 @@
     const today = E.utcDay(), day = daily && o.day ? o.day : today;
     this.deck = deck;
     this.mode = daily ? "daily" : o.mode || "classic";
-    this.daily = daily ? { day: day, no: E.dayNumber(day, this.o.epoch), past: day !== today, again: !!o.again } : null;
-    this.lvl = daily ? "normal" : this.mode === "practice" ? "hard" : o.level || this.level();
+    // Today's result is the first game finished in today's category (13 Nov 2026): once there is one, another is a replay.
+    this.daily = daily ? { day: day, no: E.dayNumber(day, this.o.epoch), past: day !== today, again: !!o.again || (day === today && !!this.st.get("daily:" + day, null)) } : null;
+    this.lvl = daily ? (E.LEVELS[o.level] && day === today ? o.level : "normal") : this.mode === "practice" ? "hard" : o.level || this.level();
+    if (daily && !this.daily.again) this.st.set("dailyLvl:" + day, this.lvl);
     if (this.mode === "classic") {
       this.st.set("last", { deck: deck.id, level: this.lvl });
       this.st.set("recent", [deck.id].concat(this.st.get("recent", []).filter((id) => id !== deck.id)).slice(0, 8));
@@ -1342,7 +1504,7 @@
     this.moves = [];
     this.stopLives = o.lives || 0;
     this.g = E.createGame(deck, daily
-      ? { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id)), length: this.o.dailyLength, level: "normal" }
+      ? { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id + (this.lvl === "normal" ? "" : ":" + this.lvl))), length: this.o.dailyLength, level: this.lvl }
       : {
         rand: o.rand || Math.random, level: this.lvl, length: o.length, lives: o.lives, order: o.order,
         avoid: o.avoid || (fresh ? this.st.get("seen:" + deck.id + ":" + this.lvl, []) : []),
@@ -1355,7 +1517,7 @@
     // A daily left midway picks up where it was: same seed, same moves, so it
     // can't be restarted knowing the answers.
     if (daily) {
-      const moves = this.st.get("dailyMoves:" + day + ":" + deck.id, []);
+      const moves = this.daily.again ? [] : this.st.get(this.dailyMovesKey(day, deck, this.lvl), []);
       if (Array.isArray(moves)) moves.forEach((j) => { if (!this.g.over && Number.isInteger(j) && j >= 0 && j <= this.g.line.length) this.applyMove(j, true); });
     }
     // A game carried on: the same tiles, put in the same places.
@@ -1405,14 +1567,11 @@
     if (quiet) return res;
     this.coachOff();
     if (this.coachDue("classic")) this.coachSeen("classic");
-    if (!res.correct && this.coachDue("heart") && g.lives > 0) {
-      this.coachSeen("heart");
-      setTimeout(() => this.coachLine(tx("{wrong} costs a heart", { wrong: tx("A wrong tile") }), false, 2600), 900);
-    }
+    // (A wrong tile's heart needs no line: the hearts above show it. 13 Nov 2026.)
     this.noteMove(res);
     this.count(res);
     if (this.mode === "daily" && !this.daily.again) {
-      const key = "dailyMoves:" + this.daily.day + ":" + this.deck.id, moves = this.st.get(key, []);
+      const key = this.dailyMovesKey(this.daily.day, this.deck, this.lvl), moves = this.st.get(key, []);
       this.st.set(key, (Array.isArray(moves) ? moves : []).concat([j]));
     } else if (this.mode === "classic") {
       const deck = this.deck.id, lvl = this.lvl;
@@ -1524,6 +1683,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(run));
   };
   App.prototype.notebook = function (tab) {
+    if (this.cardsAll === false) { this.whenCards(() => this.notebook(tab)); return; }
     const which = tab === "practise" ? "practise" : "games";
     const notes = this.st.get("notes", {}), waiting = Object.keys(notes).filter((k) => !notes[k].ok);
     const w = this.weekNow(), list = this.history();
@@ -1749,8 +1909,9 @@
      * passing under one used to leave "st water" peeking out. The path fades under them. */
     this.board = h("div", { class: "ru-board", role: "group", "aria-label": tx("{name}, {top} at the top", { name: d.name, top: d.top || tx("Highest") }), "data-top": "true", "data-end": "true", onscroll: () => this.boardEdges() }, this.track);
     this.wrap = h("div", { class: "ru-boardwrap" }, this.board,
-      h("span", { class: "ru-sign up", text: d.top || tx("Highest") }),
-      h("span", { class: "ru-sign down", text: d.bottom || tx("Lowest") }));
+      // His note, 13 Nov 2026: "it takes 2 seconds for people to see the lines most expensive vs cheap": bigger, with an arrow.
+      h("span", { class: "ru-sign up" }, h("i", { class: "ar", "aria-hidden": "true" }, icon("M12 19V5M6 11l6-6 6 6", 15, "currentColor", 3.2)), h("span", { class: "w", text: d.top || tx("Highest") })),
+      h("span", { class: "ru-sign down" }, h("i", { class: "ar", "aria-hidden": "true" }, icon("M12 5v14M6 13l6 6 6-6", 15, "currentColor", 3.2)), h("span", { class: "w", text: d.bottom || tx("Lowest") })));
     // On a computer Rush's clock goes across the top of the path, where the eyes are.
     if (this.el.clientWidth >= 900) { const rb = info.querySelector(".ru-rushbar"); if (rb) this.wrap.prepend(rb); }
     this.tray = h("div", { class: "ru-tray" });
@@ -2176,7 +2337,7 @@
     if (this.st.keys("rush2:best:").length) this.coachSeen("rush");
     this.st.set("coach:init", true);
   };
-  App.prototype.coachOff = function () { const c = this.game && this.game.querySelector(".ru-coach"); if (c) { c.classList.add("out"); setTimeout(() => c.remove(), 260); } };
+  App.prototype.coachOff = function () { const c = this.game && this.game.querySelector(".ru-coach"); if (c) { c.dispatchEvent(new Event("ru-gone")); c.classList.add("out"); setTimeout(() => c.remove(), 260); } };
   // A line where the eyes already are: just above the tile in your hand.
   App.prototype.coachLine = function (words, finger, ms) {
     if (!this.game || !this.tray) return null;
@@ -2193,18 +2354,45 @@
     if (ms) setTimeout(() => { if (box.isConnected) { box.classList.add("out"); setTimeout(() => box.remove(), 260); } }, ms);
     return box;
   };
+  /* A first game's first tile (his note, 13 Nov 2026): "until a user clicks plus or drags and drops the first tile, a subtle
+   * animation where a hand is dragging the tile upwards ... subtle yet elegant and polished". No words. A hand presses the
+   * tile and carries a faint copy of it to the nearest +, lets go, fades, and starts again; aimed afresh each time, so a
+   * scrolled board or a turned phone still points true. A touch pauses it for a moment instead of ending it (before,
+   * any touch anywhere, even a scroll, took the hint away for good); the first move ends it, once per device. */
+  const HAND = "M16 4a4 4 0 0 1 8 0v18l2-1a4 4 0 0 1 5 2l1 2 2-1a4 4 0 0 1 5 3v12c0 7-5 12-12 12h-4c-5 0-8-2-11-6L5 33a4 4 0 0 1 6-5l5 5z";
   App.prototype.coachClassic = function () {
-    this.coachInit();
     if (!this.coachDue("classic") || !this.g || !this.g.hand) return;
-    const wide = this.el.clientWidth >= 900, strong = (x) => h("b", { text: x });
-    const words = wide ? rich("{drag} to where it belongs, or click a +", { drag: strong(tx("Drag the tile")) }) : rich("{pull} and let go where it belongs, or tap a +", { pull: strong(tx("Pull the tile up")) });
-    // After the board has its size, so the line knows where the tile is.
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (!this.g || !this.g.hand || this.moves.length || this.el.dataset.state !== "ready") return;
-      const box = this.coachLine(words, !wide && !this.reduce);
-      // A touch anywhere on the game takes it away (the move itself marks it learned).
-      if (box) this.game.addEventListener("pointerdown", () => this.coachOff(), { once: true, capture: true });
-    }));
+    const game = this.game;
+    const aim = (box) => {
+      if (!this.hand || !box.isConnected) return false;
+      const g = game.getBoundingClientRect(), t = this.hand.getBoundingClientRect(), w = this.wrap ? this.wrap.getBoundingClientRect() : g;
+      const gaps = [...game.querySelectorAll(".ru-gap")].map((x) => x.getBoundingClientRect()).filter((r) => r.width && r.top >= w.top - 2 && r.bottom <= w.bottom + 2);
+      if (!gaps.length) return false;
+      const hx = t.left + t.width / 2, hy = t.top + t.height / 2;
+      const to = gaps.sort((p, q) => Math.hypot(p.left + p.width / 2 - hx, p.top + p.height / 2 - hy) - Math.hypot(q.left + q.width / 2 - hx, q.top + q.height / 2 - hy))[0];
+      box.style.setProperty("--x", Math.round(hx - g.left) + "px"); box.style.setProperty("--y", Math.round(hy - g.top) + "px");
+      box.style.setProperty("--dx", Math.round(to.left + to.width / 2 - hx) + "px"); box.style.setProperty("--dy", Math.round(to.top + to.height / 2 - hy) + "px");
+      box.style.setProperty("--tw", Math.round(Math.min(t.width, 220)) + "px"); box.style.setProperty("--th", Math.round(t.height) + "px");
+      const ghost = box.querySelector(".ghost");
+      if (ghost) ghost.textContent = this.hand.querySelector(".ru-hand-name") ? this.hand.querySelector(".ru-hand-name").textContent : "";
+      return true;
+    };
+    // Once the tile has landed in the tray (it slides in), so the hand measures from where it rests.
+    setTimeout(() => {
+      if (!this.g || !this.g.hand || this.moves.length || this.el.dataset.state !== "ready" || game !== this.game || game.querySelector(".ru-coachhand")) return;
+      game.querySelectorAll(".ru-coach").forEach((n) => n.remove());
+      const hand = s("svg", { class: "hand", viewBox: "0 0 44 52", "aria-hidden": "true" });
+      hand.innerHTML = '<path d="' + HAND + '"/>';
+      const box = h("div", { class: "ru-coach ru-coachhand", "aria-hidden": "true" }, h("div", { class: "ghost" }), hand);
+      game.append(box);
+      if (!aim(box)) { box.remove(); return; }
+      // Each loop aims again; a touch pauses it, and it comes back after a few quiet seconds if nothing was placed.
+      hand.addEventListener("animationiteration", () => aim(box));
+      let quiet = 0;
+      const pause = () => { box.classList.add("paused"); clearTimeout(quiet); quiet = setTimeout(() => { if (box.isConnected && !this.moves.length) { aim(box); box.classList.remove("paused"); } }, 3200); };
+      game.addEventListener("pointerdown", pause, { capture: true });
+      box.addEventListener("ru-gone", () => { game.removeEventListener("pointerdown", pause, { capture: true }); clearTimeout(quiet); });
+    }, this.reduce ? 60 : 650);
   };
 
   // ---- the tile in your hand -----------------------------------------------------
@@ -2656,16 +2844,10 @@
     let result = null;
     const again = mode === "daily" && this.daily.again;
     if (mode === "daily" && !again) {
-      result = { score: g.score, length: this.o.dailyLength, marks: list, deck: deck.id, offs: g.placements.map((p) => Math.abs(p.finalIndex - p.dropIndex)) };
+      result = { score: g.score, length: this.o.dailyLength, marks: list, deck: deck.id, offs: g.placements.map((p) => Math.abs(p.finalIndex - p.dropIndex)), mode: "classic", level: this.lvl };
       this.st.set("daily:" + this.daily.day, result);
-      this.st.del("dailyMoves:" + this.daily.day + ":" + deck.id);
-      // Days in a row count puzzles played on their own day.
-      const d = this.st.get("dailyDays", { n: 0, last: null });
-      if (!this.daily.past && d.last !== this.daily.day) {
-        const gap = d.last ? Math.round((Date.parse(this.daily.day + "T00:00:00Z") - Date.parse(d.last + "T00:00:00Z")) / 86400000) : 99;
-        const n = gap === 1 ? d.n + 1 : 1;
-        this.st.set("dailyDays", { n: n, last: this.daily.day, best: Math.max(d.best || 0, d.n || 0, n) });
-      }
+      this.st.del(this.dailyMovesKey(this.daily.day, deck, this.lvl));
+      if (!this.daily.past) this.dailyDayDone(this.daily.day);
     }
     // The game is finished, so there is nothing left to carry on.
     if (mode === "classic" || (tour && !given)) this.st.del("carry");
@@ -2697,7 +2879,7 @@
     const button = (cls, text, act, fn) => h("button", { class: "ru-btn" + cls, type: "button", text: text, "data-act": act, onclick: fn });
     // Today's result is built again at the tap: how it compares with everyone else's arrives a moment after the end.
     const shareBtn = (cls, text) => { const data = this.shareFor(score, list); return button(cls, text, "share", (e) => this.share(mode === "daily" ? this.shareFor(score, list) : data, e.currentTarget)); };
-    const main = again ? button(" ru-btn-primary", tx("Play again"), "again", () => this.start(deck, true, { day: this.daily.day, again: true }))
+    const main = again ? button(" ru-btn-primary", tx("Play again"), "again", () => this.start(deck, true, { day: this.daily.day, again: true, level: this.lvl }))
       : mode === "daily" ? shareBtn(" ru-btn-primary", tx("Share"))
       : mode === "practice" ? button(" ru-btn-primary", tx("Back to History"), "notebook-back", () => this.notebook("practise"))
       : given ? shareBtn(" ru-btn-primary", tx("Challenge back"))
@@ -2720,6 +2902,7 @@
           mode === "daily" && this.daily.past ? button("", tx("Past puzzles"), "archive", () => this.archive()) : null,
           button("", tx("See path"), "path", () => this.seePath(dim)),
           button("", tx("Home"), "home", () => this.home()))),
+      mode === "daily" && !this.daily.past ? this.keepGoing("classic", deck) : null,
       this.endExtras ? this.endExtras(mode) : null);
     // Which category the game ended in and how many tiles were placed; today's puzzle also says which day it was.
     if (this.note) this.note("end", again ? "replay" : mode, mode === "daily" && !this.daily.past && !again ? this.daily.day : null, mode === "daily" ? g.score : score,
@@ -2826,17 +3009,23 @@
     if (after) after.after(box);
   };
   App.prototype.dailyShare = function (no, deck, r) {
-    const saved = this.standing || this.st.get("standing", null), stand = saved && saved.no === no ? saved : null;
-    const base = this.shareLink(), what = deck.top && deck.bottom ? rangeOf(deck) : deck.name, heading = this.o.title + " " + tx("No. {n}", { n: no });
-    return { kind: "daily", link: base ? base + "?p=today" + (I.lang !== "en" ? "&hl=" + I.lang : "") : "", heading: heading, name: what, big: r.score + "/" + r.length, score: tx("{a} of {b}", { a: r.score, b: r.length }), marks: r.marks, offs: r.offs || null,
+    // How it was played, when it wasn't the usual Classic at Medium (13 Nov 2026: the mode and difficulty are a choice).
+    const rush = r.mode === "rush", usual = !rush && (!r.level || r.level === "normal");
+    const how = usual ? "" : " · " + wayName(rush ? "rush" : "classic") + " · " + LEVEL_NAMES[r.level || "normal"];
+    const saved = this.standing || this.st.get("standing", null), stand = usual && saved && saved.no === no ? saved : null;
+    const base = this.shareLink(), what = (deck.top && deck.bottom ? rangeOf(deck) : deck.name) + how, heading = this.o.title + " " + tx("No. {n}", { n: no });
+    const big = rush ? String(r.score) : r.score + "/" + r.length, said = rush ? tx("{n} right", { n: r.score }) : tx("{a} of {b}", { a: r.score, b: r.length });
+    const row = rush ? squares((r.marks || []).slice(0, 30)) : squares(r.marks, r.offs);
+    return { kind: "daily", link: base ? base + "?p=today" + (I.lang !== "en" ? "&hl=" + I.lang : "") : "", heading: heading, name: what, big: big, score: said, marks: r.marks, offs: r.offs || null,
       ask: tx("Can you beat it?"), standing: stand ? stand.label || stand.line : null,
-      text: heading + ": " + what + "\n" + r.score + "/" + r.length + " " + squares(r.marks, r.offs) + (stand ? "\n" + (stand.label || stand.line) : "") };
+      text: heading + ": " + what + "\n" + big + " " + row + (stand ? "\n" + (stand.label || stand.line) : "") };
   };
+
   // What a finished game shares. Anything but a daily carries its own tiles, so the
   // link gives a friend the same game.
   App.prototype.shareFor = function (score, list) {
     const tour = this.mode === "tour" ? this.tour : null, g = this.g, deck = this.deck;
-    if (this.mode === "daily") return this.dailyShare(this.daily.no, deck, { score: g.score, length: this.o.dailyLength, marks: list, offs: g.placements.map((p) => Math.abs(p.finalIndex - p.dropIndex)) });
+    if (this.mode === "daily") return this.dailyShare(this.daily.no, deck, { score: g.score, length: this.o.dailyLength, marks: list, offs: g.placements.map((p) => Math.abs(p.finalIndex - p.dropIndex)), mode: "classic", level: this.lvl });
     const name = tour ? tx("World Tour") : deck.name;
     const stops = tour ? tour.played : [{ deck: deck, order: g.dealt.slice() }];
     const base = this.shareLink();

@@ -1,6 +1,6 @@
 {
  "id": "preptime",
- "name": "Time to make",
+ "name": "Total time to make",
  "group": "Food and drink",
  "property": "Takes",
  "top": "Longest",
@@ -400,7 +400,7 @@
   {
    "id": "preptime-42",
    "label": "Zongzi",
-   "detail": "Chinese sticky rice parcels in bamboo leaves",
+   "detail": "Sticky rice parcels in bamboo leaves, soaked overnight",
    "value": 960,
    "source": "https://thewoksoflife.com/sticky-rice-dumpling-shanghai-pork-zongzi/",
    "known": 3,
@@ -420,7 +420,7 @@
   {
    "id": "preptime-44",
    "label": "Pernil",
-   "detail": "Puerto Rican roast pork shoulder",
+   "detail": "Puerto Rican roast pork shoulder, marinated overnight",
    "value": 1365,
    "source": "https://www.foodnetwork.com/recipes/pernil-al-horno-5458015",
    "known": 3,
@@ -440,7 +440,7 @@
   {
    "id": "preptime-46",
    "label": "Feijoada",
-   "detail": "Brazilian black bean and pork stew",
+   "detail": "Brazilian black bean and pork stew, beans soaked overnight",
    "value": 1620,
    "source": "https://www.foodnetwork.com/recipes/tyler-florence/brazilian-feijoada-recipe-1941525",
    "known": 3,
@@ -581,5 +581,6 @@
    "known": 3,
    "as": "umeboshi"
   }
- ]
+ ],
+ "scope": "Waiting time included"
 }

@@ -5,6 +5,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import zlib from "node:zlib";
 import { createHash } from "node:crypto";
+import { transformSync } from "esbuild";
 
 const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(1) + " KB (" + (zlib.gzipSync(s).length / 1024).toFixed(1) + " KB gzipped)";
 const banner = "/*! Skala — put things in order. (c) Agosh Baranwal. */\n";
@@ -15,15 +16,24 @@ const langs = fs.existsSync("i18n") ? fs.readdirSync("i18n").filter((f) => /^[a-
 const langFiles = Object.fromEntries(langs.map((f) => [f.slice(0, 2), JSON.stringify(JSON.parse(fs.readFileSync("i18n/" + f, "utf8")))]));
 const langStamp = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);
 
-const js = banner + ["src/engine.js", "src/native.js", "src/icons.js", "src/art.js", "src/i18n.js", "src/ui.js", "src/flame.js", "src/more.js", "src/friends.js", "src/party.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n")
+const jsSource = banner + ["src/engine.js", "src/native.js", "src/icons.js", "src/art.js", "src/i18n.js", "src/ui.js", "src/flame.js", "src/more.js", "src/friends.js", "src/party.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n")
   .replace('"__LANG_STAMPS__"', JSON.stringify(Object.fromEntries(Object.entries(langFiles).map(([c, t]) => [c, langStamp(t)]))));
 // The stylesheet ships without its notes (11 Nov 2026: they were a fifth of it); the notes stay in src/.
-const css = banner + ["src/rankup.css", "src/more.css", "src/flame.css"].map((f) => fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n{2,}/g, "\n")).join("\n");
+const cssSource = banner + ["src/rankup.css", "src/more.css", "src/flame.css"].map((f) => fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n{2,}/g, "\n")).join("\n");
+// Round 19 (13 Nov 2026: "Optimise the whole app to load faster"): both ship minified. The script must parse first: a
+// slip there (a name declared twice) left the page blank while every unit test passed. SKALA_PLAIN=1 builds them as written.
+try { new vm.Script(jsSource, { filename: "dist/rankup.js" }); } catch (e) { console.error("build refused: dist/rankup.js does not parse: " + e.message); process.exit(1); }
+const plain = process.env.SKALA_PLAIN === "1";
+const js = plain ? jsSource : transformSync(jsSource, { loader: "js", minify: true, target: "es2020", legalComments: "inline" }).code;
+const css = plain ? cssSource : transformSync(cssSource, { loader: "css", minify: true, legalComments: "inline" }).code;
 
 // Every deck in one file, so a page needs one request instead of one per deck.
 const index = JSON.parse(fs.readFileSync("decks/index.json", "utf8"));
 const allDecks = index.decks.map((d) => JSON.parse(fs.readFileSync("decks/" + d.file, "utf8")));
 const decks = JSON.stringify({ decks: allDecks });
+// The first screen needs the categories' names and today's tiles, not 3,700 tiles (Round 19): a list without tiles, and one
+// file per category; the full file comes in behind it.
+const deckMeta = JSON.stringify({ decks: allDecks.map((d) => { const m = Object.assign({}, d); delete m.cards; m.count = d.cards.length; m.known1 = d.cards.filter((c) => c.known === 1).length; return m; }) });
 // The picture on a shared link draws each category's own drawing in its own colours (api/og.mjs).
 {
   const box = {}; vm.runInNewContext(fs.readFileSync("src/icons.js", "utf8") + "\n" + fs.readFileSync("src/art.js", "utf8"), box);
@@ -50,7 +60,7 @@ fs.writeFileSync("api/names.json", JSON.stringify(Object.fromEntries(allDecks.ma
 // 35 MB and the build shipped it. Refuse anything far past the real sizes, before writing.
 // What a phone downloads is the gzipped size: that is the budget that matters (raw has a loose cap).
 for (const [name, text, max, maxGz] of [["rankup.js", js, 570 * 1024, 170 * 1024], // 520 KB since Round 10 (the category icons); 570/170 since Round 17: three friend games (src/party.js)
-   ["rankup.css", css, 145 * 1024, 30 * 1024], ["decks.json", decks, 2 * 1024 * 1024, 400 * 1024]]) {
+   ["rankup.css", css, 140 * 1024, 30 * 1024] /* minified since Round 19 */, ["decks.json", decks, 2 * 1024 * 1024, 400 * 1024]]) {
   if (Buffer.byteLength(text) > max) { console.error("build refused: dist/" + name + " is " + (Buffer.byteLength(text) / 1024).toFixed(0) + " KB, over " + max / 1024 + " KB"); process.exit(1); }
   const gz = zlib.gzipSync(text).length;
   if (gz > maxGz) { console.error("build refused: dist/" + name + " is " + (gz / 1024).toFixed(0) + " KB gzipped, over " + maxGz / 1024 + " KB"); process.exit(1); }
@@ -81,22 +91,38 @@ const moveFrom = process.env.SKALA_MOVE_FROM || envFile.SKALA_MOVE_FROM || "";
 const configAll = config + (skalaHome ? "window.SKALA_HOME = " + JSON.stringify(skalaHome) + ";\n" : "") + (moveFrom ? "window.SKALA_MOVE_FROM = " + JSON.stringify(moveFrom.split(",").map((s) => s.trim()).filter(Boolean)) + ";\n" : "");
 fs.writeFileSync("config.js", configAll);
 fs.mkdirSync("dist", { recursive: true });
-// The game's script must parse: a slip here (a name declared twice) left the page blank while every unit test passed.
-try { new (await import("node:vm")).Script(js, { filename: "dist/rankup.js" }); } catch (e) { console.error("build refused: dist/rankup.js does not parse: " + e.message); process.exit(1); }
+// And the minified script must parse too.
+try { new vm.Script(js, { filename: "dist/rankup.js" }); } catch (e) { console.error("build refused: the minified dist/rankup.js does not parse: " + e.message); process.exit(1); }
 fs.writeFileSync("dist/rankup.js", js);
 fs.writeFileSync("dist/rankup.css", css);
 fs.writeFileSync("dist/decks.json", decks + "\n");
 fs.rmSync("dist/lang", { recursive: true, force: true });
 fs.mkdirSync("dist/lang", { recursive: true });
-for (const [c, t] of Object.entries(langFiles)) fs.writeFileSync("dist/lang/" + c + ".json", t);
+// A language: its words first (the screens' lines, the sentences, the categories' names), the tiles behind (Round 19).
+fs.writeFileSync("dist/decks-meta.json", deckMeta + "\n");
+fs.rmSync("dist/decks", { recursive: true, force: true });
+fs.mkdirSync("dist/decks", { recursive: true });
+for (const d of allDecks) fs.writeFileSync("dist/decks/" + d.id + ".json", JSON.stringify(d));
+for (const [c, t] of Object.entries(langFiles)) {
+  const d = JSON.parse(t), core = Object.assign({}, d, { decks: {} }), cards = { decks: {} };
+  fs.mkdirSync("dist/lang/" + c, { recursive: true });
+  for (const [id, x] of Object.entries(d.decks || {})) {
+    const head = Object.assign({}, x); delete head.cards;
+    core.decks[id] = head; cards.decks[id] = { cards: x.cards || {} };
+    fs.writeFileSync("dist/lang/" + c + "/" + id + ".json", JSON.stringify({ cards: x.cards || {} }));
+  }
+  fs.writeFileSync("dist/lang/" + c + ".json", JSON.stringify(core));
+  fs.writeFileSync("dist/lang/" + c + ".cards.json", JSON.stringify(cards));
+}
 // Stamp the addresses in index.html with each file's content, so a browser that kept
 // an old copy fetches the new one (a phone played a two-rounds-old game on 7 Nov 2026).
 const stamp = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);
-const assets = { css: "dist/rankup.css?v=" + stamp(css), js: "dist/rankup.js?v=" + stamp(js), decks: "dist/decks.json?v=" + stamp(decks) };
+const assets = { css: "dist/rankup.css?v=" + stamp(css), js: "dist/rankup.js?v=" + stamp(js), decks: "dist/decks.json?v=" + stamp(decks), meta: "dist/decks-meta.json?v=" + stamp(deckMeta) };
 const page0 = fs.readFileSync("index.html", "utf8")
   .replace(/dist\/rankup\.css(\?v=\w+)?/g, assets.css)
   .replace(/dist\/rankup\.js(\?v=\w+)?/g, assets.js)
   .replace(/dist\/decks\.json(\?v=\w+)?/g, assets.decks)
+  .replace(/dist\/decks-meta\.json(\?v=\w+)?/g, assets.meta)
   .replace(/<meta name="triviw-version" content="\w*">/, '<meta name="triviw-version" content="">');
 // The version of everything a player gets (the page, the game, its styles, categories and settings), written into the page,
 // so an open page can ask the site whether a newer one is out (11 Nov 2026: an Android kept an old version), and used as
@@ -108,7 +134,7 @@ fs.writeFileSync("index.html", page);
 
 // The offline copy: this version's files, saved when the game is first opened.
 const icons = ["icons/icon-192.png", "icons/icon-512.png", "icons/apple-180.png", "icons/favicon-32.png"].concat(fs.existsSync("fire") ? fs.readdirSync("fire").filter((f) => f.endsWith(".webp")).map((f) => "fire/" + f) : [], fs.existsSync("fonts") ? fs.readdirSync("fonts").filter((f) => f.endsWith(".woff2")).map((f) => "fonts/" + f) : []);
-const files = ["./", "config.js", assets.css, assets.js, assets.decks, "manifest.webmanifest"].concat(icons);
+const files = ["./", "config.js", assets.css, assets.js, assets.meta, assets.decks, "manifest.webmanifest"].concat(icons);
 const sw = fs.readFileSync("src/sw.js", "utf8")
   .replace("__VERSION__", version)
   .replace("__FILES__", JSON.stringify(files));
@@ -122,7 +148,8 @@ const extra = ["robots.txt", "sitemap.xml", "privacy.html", "fire.html", "reset.
   .concat(fs.existsSync("og") ? fs.readdirSync("og").filter((f) => f.endsWith(".jpg")).map((f) => "og/" + f) : [])
   .concat(fs.existsSync("shots") ? fs.readdirSync("shots").filter((f) => f.endsWith(".png")).map((f) => "shots/" + f) : [])
   .concat(fs.existsSync(".well-known") ? fs.readdirSync(".well-known").map((f) => ".well-known/" + f) : []);
-for (const f of new Set(["index.html", "config.js", "analytics.html", "counts.html", "sw.js", "manifest.webmanifest", "og.png", "dist/rankup.js", "dist/rankup.css", "dist/decks.json"].concat(Object.keys(langFiles).map((c) => "dist/lang/" + c + ".json"), icons, extra))) {
+for (const f of new Set(["index.html", "config.js", "analytics.html", "counts.html", "sw.js", "manifest.webmanifest", "og.png", "dist/rankup.js", "dist/rankup.css", "dist/decks.json", "dist/decks-meta.json"].concat(allDecks.map((d) => "dist/decks/" + d.id + ".json"),
+  Object.keys(langFiles).flatMap((c) => ["dist/lang/" + c + ".cards.json"].concat(fs.readdirSync("dist/lang/" + c).map((f) => "dist/lang/" + c + "/" + f))), Object.keys(langFiles).map((c) => "dist/lang/" + c + ".json"), icons, extra))) {
   fs.mkdirSync("site/" + f.split("/").slice(0, -1).join("/"), { recursive: true });
   fs.copyFileSync(f, "site/" + f);
 }

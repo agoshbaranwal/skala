@@ -1,6 +1,6 @@
 {
  "id": "lifespan",
- "name": "Lifespan",
+ "name": "Lifespan, oldest known",
  "group": "Nature and science",
  "property": "Lives up to",
  "top": "Longest-lived",
@@ -83,7 +83,7 @@
    "id": "lifespan-8",
    "label": "Guinea pig",
    "detail": "Pet rodent first kept in the Andes",
-   "value": 8,
+   "value": 14.9,
    "source": "https://en.wikipedia.org/wiki/Guinea_pig",
    "known": 1,
    "fact": "Its front teeth never stop growing, so it keeps chewing",
@@ -184,7 +184,7 @@
    "id": "lifespan-19",
    "label": "Chinchilla",
    "detail": "Soft-furred Andean rodent, kept as a pet",
-   "value": 20,
+   "value": 29.6,
    "source": "https://en.wikipedia.org/wiki/Chinchilla",
    "known": 2,
    "as": "a chinchilla"

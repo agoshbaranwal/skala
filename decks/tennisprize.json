@@ -1,10 +1,10 @@
 {
  "id": "tennisprize",
- "name": "Tennis prize money",
+ "name": "Tennis career prize money",
  "group": "Sport",
  "property": "Career prize money",
- "top": "Most earned",
- "bottom": "Least earned",
+ "top": "Most prize money",
+ "bottom": "Least prize money",
  "rank": 5,
  "since": "2026-11-11",
  "format": {

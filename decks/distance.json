@@ -3,8 +3,8 @@
  "name": "Length and distance",
  "group": "Everyday things",
  "property": "Distance",
- "top": "Farthest",
- "bottom": "Nearest",
+ "top": "Longest",
+ "bottom": "Shortest",
  "format": {
   "kind": "distance",
   "sig": 3
@@ -125,7 +125,7 @@
   {
    "id": "distance-13",
    "label": "Akashi Kaikyō Bridge",
-   "detail": "Japan's giant suspension bridge",
+   "detail": "Japan's giant suspension bridge, end to end",
    "value": 3.911,
    "source": "https://en.wikipedia.org/wiki/Akashi_Kaiky%C5%8D_Bridge",
    "known": 3,

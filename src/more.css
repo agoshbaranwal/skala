@@ -389,9 +389,6 @@ html:not([lang="en"]) .ru-case-item .nm { hyphens: auto; overflow-wrap: anywhere
   .ru-hand-name, html:not([lang="en"]) .ru-hand-name { -webkit-line-clamp: 3; line-clamp: 3; }
   .ru-hand-detail { -webkit-line-clamp: 4; line-clamp: 4; }
 }
-@container rankup (max-width: 405px) {
-  html:not([lang="en"]) .ru-today .ru-btn-primary { padding: 0 13px; font-size: 16px; }
-}
 @container rankup (max-width: 379px) {
   html:not([lang="en"]) .ru-actions-row .ru-btn { font-size: 12px; padding: 2px 3px; }
   html:not([lang="en"]) .ru-today h2 { font-size: 18px; }
@@ -739,3 +736,135 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 /* Call it: when calls close (optional). */
 .ru-calllock { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px; }
 .ru-calllocknote { margin: -4px 0 0; opacity: 0.85; }
+
+/* Round 19 (13 Nov 2026). Today's puzzle, his pick D: a hand of three of the day's cards on the world's deep colour, the
+   category and its two ends, Play. Kept short so the topics show under it on a phone's first screen. */
+.ru-home-title { font-size: clamp(26px, 7.6cqw, 32px); }
+.ru-today.ru-tcard { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 12px 14px 14px; overflow: visible; border-radius: 24px; color: #FFFFFF;
+  background: color-mix(in srgb, var(--ru-page) 64%, #0B0620); box-shadow: 0 6px 0 color-mix(in srgb, var(--ru-page) 36%, #000000); }
+.ru-tfan { position: relative; height: 96px; }
+.ru-tfan .tc { position: absolute; left: 50%; top: 12px; width: 31%; max-width: 116px; height: 80px; box-sizing: border-box; padding: 8px 9px; border-radius: 14px;
+  background: #FFFFFF; color: #17122B; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28); transform: translateX(-50%); }
+.ru-tfan .tc[data-i="0"] { left: 19.5%; transform: translateX(-50%) rotate(-9deg); }
+.ru-tfan .tc[data-i="1"] { z-index: 2; top: 2px; background: #FFD23F; }
+.ru-tfan .tc[data-i="2"] { left: 80.5%; transform: translateX(-50%) rotate(9deg); }
+.ru-tfan .tc i { align-self: flex-start; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 6px; background: rgba(23, 18, 43, 0.09); display: grid; place-items: center;
+  font-style: normal; font-weight: 900; font-size: 11.5px; }
+.ru-tfan .tc b { font-weight: 800; font-size: 12.5px; line-height: 1.12; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; overflow-wrap: break-word; hyphens: auto; }
+.ru-tcard .tx { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; min-width: 0; }
+.ru-tcard h3 { margin: 0; font-weight: 900; font-size: 22px; line-height: 1.08; letter-spacing: -0.4px; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+.ru-tcard .sub { color: rgba(255, 255, 255, 0.88); font-weight: 800; font-size: 14.5px; line-height: 1.25; }
+.ru-tends { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px 7px; }
+.ru-tends .hi { color: #FFD23F; }
+.ru-tends svg { flex: none; opacity: 0.75; }
+.ru-tscore { margin: 0; text-align: center; font-weight: 900; font-size: 15px; color: #FFD23F; }
+.ru-tcard .act { display: flex; margin-top: 2px; }
+.ru-tcard .act > .ru-btn-primary, .ru-tcard .ru-todaybtns { flex: 1; }
+.ru-tcard .ru-btn-primary { width: 100%; min-height: 48px; font-size: 18px; }
+.ru-tcard .ru-todaybtns .ru-btn-primary { flex: 1; }
+.ru-tcard .ru-todayshare { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+/* The light/dark switch beside the flag. */
+.ru-themebtn { color: inherit; }
+/* The sheet says it's today's puzzle above the category's name. */
+.ru-pskicker { display: block; font-weight: 800; font-size: 12px; letter-spacing: 0.3px; text-transform: uppercase; color: var(--ru-accent); }
+/* Keep going, under today's result: the other way to play it, then two more categories. */
+.ru-keepgo { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1.5px solid rgba(23, 18, 43, 0.1); }
+.ru-keepgo h3 { margin: 0; font-weight: 900; font-size: 18px; }
+.ru-kgbig { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border: 0; border-radius: 18px; background: #17122B; color: #FFFFFF; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 4px 0 #000000; }
+.ru-kgbig .pic { flex: none; width: 46px; height: 46px; border-radius: 14px; background: #FFD23F; display: grid; place-items: center; color: #17122B; }
+.ru-kgbig .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ru-kgbig b { font-weight: 900; font-size: 18px; }
+.ru-kgbig small { font-weight: 600; font-size: 13.5px; opacity: 0.8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ru-kgbig > svg { flex: none; color: #FFD23F; }
+.ru-kgrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ru-kgcat { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; border: 0; border-radius: 18px; background: var(--ru-soft); color: var(--ru-ink); font: inherit; text-align: left; cursor: pointer; }
+.ru-kgcat b { font-weight: 800; font-size: 15px; line-height: 1.15; overflow-wrap: break-word; hyphens: auto; }
+/* The two ends of the path (13 Nov 2026): bigger, an arrow in a chip, so they're read before the first move. */
+.ru-sign { height: auto; display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px 5px 6px; border-radius: 14px; font-weight: 900; font-size: 15px; line-height: 20px; box-shadow: 0 4px 0 var(--ru-page-lip), 0 6px 14px rgba(10, 6, 30, 0.18); }
+.ru-sign .ar { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; background: var(--ru-soft); color: var(--ru-ink); font-style: normal; }
+.ru-sign.up .ar { background: #FFD23F; color: #17122B; }
+.ru-sign .w { white-space: nowrap; }
+@container rankup (min-width: 900px) { .ru-sign { font-size: 16px; padding: 6px 15px 6px 7px; } }
+/* The first tile's hand (13 Nov 2026): it presses the tile, carries a faint copy to the nearest +, lets go and fades.
+   --x/--y: the tile's middle; --dx/--dy: from there to the +. A touch pauses it (.paused). */
+.ru-coachhand { --x: 50%; --y: 80%; --dx: 0px; --dy: -200px; transition: opacity 260ms; }
+.ru-coachhand.paused { opacity: 0; }
+.ru-coachhand .hand { position: absolute; left: var(--x); top: var(--y); width: 42px; height: 50px; margin: -6px 0 0 -14px; fill: #FFFFFF; stroke: #17122B; stroke-width: 2.6px; stroke-linejoin: round;
+  filter: drop-shadow(0 4px 6px rgba(10, 6, 30, 0.35)); animation: ru-hand 3.2s cubic-bezier(.45, .05, .3, 1) infinite; }
+.ru-coachhand .ghost { position: absolute; left: var(--x); top: var(--y); width: var(--tw); min-height: var(--th); margin: calc(var(--th) / -2) 0 0 calc(var(--tw) / -2); box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; padding: 8px 12px; border-radius: 18px; background: #FFD23F; color: #17122B; font-weight: 900; font-size: 15px; text-align: center;
+  box-shadow: 0 8px 20px rgba(10, 6, 30, 0.25); opacity: 0; animation: ru-hand-ghost 3.2s cubic-bezier(.45, .05, .3, 1) infinite; }
+@keyframes ru-hand { 0% { transform: translate(0, 0) scale(1); opacity: 0; } 8% { opacity: 1; } 16% { transform: translate(0, 0) scale(0.88); }
+  60% { transform: translate(var(--dx), var(--dy)) scale(0.88); opacity: 1; } 70% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 1; } 84% { opacity: 0; }
+  100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+@keyframes ru-hand-ghost { 0%, 16% { transform: translate(0, 0) scale(1); opacity: 0; } 22% { opacity: 0.88; } 60% { transform: translate(var(--dx), var(--dy)) scale(0.62); opacity: 0.88; }
+  72% { opacity: 0; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.62); opacity: 0; } }
+/* Less motion: the hand rests on the tile and the + it would go to glows; nothing travels. */
+.ru[data-motion="reduce"] .ru-coachhand .hand { animation: ru-hand-still 2.4s ease-in-out infinite; }
+.ru[data-motion="reduce"] .ru-coachhand .ghost { display: none; }
+@keyframes ru-hand-still { 0%, 100% { transform: scale(1); opacity: 0.95; } 50% { transform: scale(0.9); opacity: 0.75; } }
+/* A small round ? that opens a rule (freezes, medals). */
+.ru-qbtn { flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: var(--ru-soft); color: var(--ru-ink); font: inherit; font-weight: 900; font-size: 14px; cursor: pointer; }
+.ru-qbtn[aria-expanded="true"] { background: var(--ru-ink); color: var(--ru-surface); }
+/* The streak page's freezes: the two ice slots, the ?, the count. */
+.ru-sfreeze .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ru-sfreeze > b { display: block; margin-top: 6px; font-weight: 900; font-size: 16px; }
+.ru-srules { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; }
+.ru-srules p { margin: 0; font-weight: 600; font-size: 14.5px; line-height: 1.35; }
+.ru-srules[hidden] { display: none; }
+/* You's streak row: the freezes waiting, as a chip. */
+.ru-fzchip { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: #E2F2FB; color: #12699C; font-weight: 900; font-size: 15px; }
+/* The medal box (his pick A without the shelf, 13 Nov 2026): three medals as round coins with a lip, the game's own
+   button shape; one row of category icons; See all categories. */
+.ru-medalbox { display: flex; flex-direction: column; gap: 16px; padding: 18px 16px 16px; }
+.ru-mtop { display: flex; align-items: center; justify-content: center; gap: 18px; position: relative; }
+.ru-mtop .ru-qbtn { position: absolute; right: 0; top: 0; }
+.ru-coin { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.32), 0 5px 0 var(--lip); background: var(--c); }
+.ru-coin b { font-weight: 900; font-size: 23px; color: var(--ink); }
+.ru-coin[data-m="gold"] { --c: #F5B301; --lip: #B98600; --ink: #4A3200; }
+.ru-coin[data-m="silver"] { --c: #B8C2CF; --lip: #8793A3; --ink: #24303D; }
+.ru-coin[data-m="bronze"] { --c: #C9783B; --lip: #965424; --ink: #FFFFFF; }
+.ru-mrule { margin: -6px 0 0; text-align: center; }
+.ru-mrule[hidden] { display: none; }
+.ru-mrow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; justify-items: center; }
+.ru-micon { width: 100%; max-width: 60px; aspect-ratio: 1; padding: 0; border: 0; border-radius: 16px; background: transparent; display: grid; place-items: center; cursor: pointer; position: relative; }
+.ru-micon .ru-win { width: 100%; height: 100%; border-radius: 16px; }
+.ru-micon[data-m="gold"] { box-shadow: 0 0 0 3px #F5B301; }
+.ru-micon[data-m="silver"] { box-shadow: 0 0 0 3px #B8C2CF; }
+.ru-micon[data-m="bronze"] { box-shadow: 0 0 0 3px #C9783B; }
+.ru-micon[data-m="new"] { opacity: 0.45; }
+/* Friend games, Round 19: the moment it hurt, the board under a Blind rank link, near misses, the events, Your games. */
+.ru-agony { margin: 6px auto 0; display: inline-block; padding: 6px 14px; border-radius: 999px; background: #FFD23F; color: #17122B; font-weight: 800; font-size: 14px; line-height: 1.3; text-align: center; }
+.ru-blindboard:empty { display: none; }
+.ru-blindboard { display: flex; flex-direction: column; gap: 8px; }
+.ru-item.near { background: #FFF4D1; }
+.ru-events { display: flex; flex-direction: column; gap: 12px; }
+.ru-events[aria-busy="true"] { min-height: 120px; }
+.ru-event { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%; padding: 14px 16px; border: 0; border-radius: 20px; background: var(--ru-surface); color: var(--ru-ink);
+  font: inherit; text-align: left; cursor: pointer; box-shadow: 0 4px 0 var(--ru-page-lip); }
+.ru-event .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ru-event .chip { padding: 3px 10px; border-radius: 999px; background: var(--ru-soft); font-weight: 800; font-size: 12.5px; }
+.ru-event .chip[data-topic="football"] { background: #128557; color: #FFFFFF; }
+.ru-event .chip[data-topic="cricket"] { background: #0B7A8A; color: #FFFFFF; }
+.ru-event .chip[data-topic="films"] { background: #E42132; color: #FFFFFF; }
+.ru-event .ru-calllocknote { margin: 0; font-weight: 800; font-size: 13px; color: var(--ru-muted); opacity: 1; }
+.ru-event > b { font-weight: 900; font-size: 18px; line-height: 1.15; }
+.ru-event .go { display: flex; align-items: center; gap: 4px; font-weight: 800; font-size: 14.5px; color: var(--ru-accent); }
+.ru-event.done { opacity: 0.85; }
+.ru-allcalls { display: flex; flex-direction: column; gap: 8px; }
+.ru-allcalls .sc.ord { font-weight: 600; font-size: 12.5px; white-space: normal; text-align: right; }
+.ru-row.hot { background: #FFF4D1; }
+/* Round 19: while the tiles come in behind the home, a tapped game waits a moment under a thin running bar. */
+.ru[data-waiting]::before { content: ""; position: fixed; left: 0; top: 0; z-index: 99; height: 3px; width: 40%; background: #FFD23F; animation: ru-wait 0.9s ease-in-out infinite; }
+@keyframes ru-wait { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+
+/* What a category counts, under its direction on the play sheet (13 Nov 2026: "only essential details"). */
+.ru-psheet .hd .sub.ru-scope { font-size: 13px; font-weight: 700; color: var(--ru-ink); opacity: 0.72; }
+/* Call it events: the crowd's order, your points and your place (never strangers' names). */
+.ru-crowd { display: flex; flex-direction: column; gap: 8px; }
+.ru-callmine .ru-x-big { font-size: clamp(30px, 9cqw, 40px); }
+/* At 320 wide (Round 19 checks): a name keeps its width and the call wraps beside it; a friend-game button with a long name
+   or language ("Tell Meena my score" in Portuguese) takes two lines rather than being cut. */
+.ru-allcalls li b { flex: 0 0 auto; max-width: 45%; overflow-wrap: break-word; }
+.ru-allcalls .sc.ord { flex: 1 1 0; min-width: 0; }
+.ru-x-buttons .ru-btn { white-space: normal; text-align: center; line-height: 1.15; padding-block: 8px; text-wrap: balance; }

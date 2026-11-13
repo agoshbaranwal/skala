@@ -1,6 +1,6 @@
 {
   "id": "worldcupgoals",
-  "name": "World Cup goals",
+  "name": "Men's World Cup goals",
   "group": "Sport",
   "packs": [
     "football"
@@ -419,5 +419,6 @@
       "factSource": "https://en.wikipedia.org/wiki/China_at_the_FIFA_World_Cup"
     }
   ],
-  "since": "2026-11-11"
+  "since": "2026-11-11",
+  "scope": "Every tournament so far"
 }

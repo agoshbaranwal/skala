@@ -1,13 +1,16 @@
 {
  "id": "f1points",
- "name": "Formula 1 points",
+ "name": "F1 career points",
  "group": "Sport",
  "property": "Career points",
  "top": "Most points",
  "bottom": "Fewest points",
  "rank": 6,
  "since": "2026-11-11",
- "format": {"compactFrom": null, "sig": 5},
+ "format": {
+  "compactFrom": null,
+  "sig": 5
+ },
  "cards": [
   {
    "id": "f1points-1",

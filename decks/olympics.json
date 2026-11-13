@@ -1,6 +1,6 @@
 {
  "id": "olympics",
- "name": "Olympic medals",
+ "name": "All-time Olympic medals",
  "group": "Sport",
  "property": "Medals",
  "top": "Most medals",
@@ -711,5 +711,6 @@
    "fact": "Its first ever medal was a gold: Thea LaFond's triple jump win in 2024",
    "factSource": "https://en.wikipedia.org/wiki/Dominica_at_the_Olympics"
   }
- ]
+ ],
+ "scope": "Summer and Winter Games together"
 }

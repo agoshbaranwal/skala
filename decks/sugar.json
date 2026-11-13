@@ -173,7 +173,7 @@
   {
    "id": "sugar-16",
    "label": "Coconut water",
-   "detail": "One cup",
+   "detail": "A 240 ml glass",
    "value": 6.3,
    "known": 1,
    "source": "https://fdc.nal.usda.gov/food-details/170174/nutrients",
@@ -456,7 +456,7 @@
   {
    "id": "sugar-43",
    "label": "Orange juice",
-   "detail": "A cup of fresh juice",
+   "detail": "A 240 ml glass, freshly squeezed",
    "value": 20.8,
    "known": 1,
    "source": "https://fdc.nal.usda.gov/food-details/169098/nutrients",
@@ -521,7 +521,7 @@
   {
    "id": "sugar-49",
    "label": "Apple juice",
-   "detail": "One cup, no sugar added",
+   "detail": "A 240 ml glass, no sugar added",
    "value": 23.9,
    "known": 1,
    "source": "https://fdc.nal.usda.gov/food-details/167771/nutrients",
@@ -530,7 +530,7 @@
   {
    "id": "sugar-50",
    "label": "Hot chocolate",
-   "detail": "One cup, homemade with milk",
+   "detail": "A 240 ml cup, homemade with milk",
    "value": 24.1,
    "known": 1,
    "source": "https://fdc.nal.usda.gov/food-details/171277/nutrients",
@@ -726,7 +726,7 @@
   {
    "id": "sugar-70",
    "label": "Arroz con leche",
-   "detail": "A serving of Latin American rice pudding",
+   "detail": "A restaurant serving (283 g) of Latin rice pudding",
    "value": 43.2,
    "known": 2,
    "source": "https://fdc.nal.usda.gov/food-details/168063/nutrients",
@@ -863,7 +863,7 @@
   {
    "id": "sugar-84",
    "label": "Plain cake doughnut",
-   "detail": "A plain cake doughnut",
+   "detail": "One 40 g doughnut, no glaze",
    "value": 7.3,
    "known": 1,
    "source": "https://fdc.nal.usda.gov/food-details/174990/nutrients",

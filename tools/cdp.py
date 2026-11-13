@@ -25,6 +25,8 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 # A script to run at the start of every page of every browser this module opens (tests use it).
 INIT_SCRIPT = None
+# A time zone every browser this module opens is in (tests set it, so a check never depends on this machine's clock).
+TIMEZONE = None
 
 # Every browser this module opens, so a crash, a Ctrl-C or a plain `return` can never leave one
 # resident. A leaked headless Chrome is ~11 processes and well over a gigabyte, and it does not
@@ -89,6 +91,7 @@ class Chrome:
         self.send("Page.enable"); self.send("Runtime.enable"); self.send("Log.enable")
         self.send("Runtime.evaluate", expression="1")   # warm
         if INIT_SCRIPT: self.send("Page.addScriptToEvaluateOnNewDocument", source=INIT_SCRIPT)
+        if TIMEZONE: self.send("Emulation.setTimezoneOverride", timezoneId=TIMEZONE)
         # Headless clamps --window-size to a 500px minimum, so a phone-width request silently
         # renders at 500 and every "mobile" screenshot is a lie. Always drive the width through
         # the device-metrics override, which has no floor.

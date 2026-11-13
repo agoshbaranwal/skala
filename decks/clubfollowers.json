@@ -7,8 +7,8 @@
   ],
   "theme": true,
   "property": "Followers",
-  "top": "Most followed",
-  "bottom": "Least followed",
+  "top": "Most followers",
+  "bottom": "Fewest followers",
   "format": {
     "sig": 3
   },

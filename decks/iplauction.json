@@ -7,8 +7,8 @@
   ],
   "theme": true,
   "property": "Sold for",
-  "top": "Most expensive",
-  "bottom": "Cheapest",
+  "top": "Highest price",
+  "bottom": "Lowest price",
   "format": {
     "kind": "crore",
     "sig": 3

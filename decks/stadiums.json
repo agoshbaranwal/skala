@@ -3,8 +3,8 @@
  "name": "Stadium capacity",
  "group": "Sport",
  "property": "Seats",
- "top": "Biggest",
- "bottom": "Smallest",
+ "top": "Most seats",
+ "bottom": "Fewest seats",
  "rank": 7,
  "format": {
   "compactFrom": null

@@ -98,6 +98,7 @@
       return /-in$/.test(l) ? "in" : /-us$/.test(l) ? "us" : "gb";
     },
     async init(st, base) {
+      I.base = base;
       const saved = st.get("lang", null);
       const code = saved && LANGS.some((x) => x.code === saved) ? saved : I.device();
       if (code !== "en") {
@@ -117,13 +118,30 @@
         if (I.lang !== "en") document.title = "Skala: " + I.t("Put things in order");
       }
     },
+    /* A language's tiles come apart from its words (Round 19, for a faster first screen): one category's when it's needed
+     * first (today's), then all of them behind. Each is merged into the words file's categories. */
+    async loadDeckCards(id) { return I.mergeCards(await I.getCards(I.lang + "/" + id + ".json"), id); },
+    async loadCards() { return I.mergeCards(await I.getCards(I.lang + ".cards.json")); },
+    async getCards(path) {
+      if (I.lang === "en" || !I.data) return null;
+      const v = STAMPS && typeof STAMPS === "object" ? STAMPS[I.lang] : "";
+      const r = await fetch(new URL("dist/lang/" + path + (v ? "?v=" + v : ""), I.base));
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json();
+    },
+    mergeCards(got, id) {
+      if (!got || !I.data) return;
+      I.data.decks = I.data.decks || {};
+      const put = (k, cards) => { I.data.decks[k] = Object.assign({}, I.data.decks[k] || {}, { cards: cards || {} }); };
+      if (id) put(id, got.cards); else Object.keys(got.decks || {}).forEach((k) => put(k, got.decks[k].cards));
+    },
     // The player's language laid over the decks: names, lines, facts. Ids never change, so links work across languages.
     applyDecks(decks) {
       if (!I.data || !I.data.decks) return;
       decks.forEach((d) => {
         const o = I.data.decks[d.id];
         if (!o) return;
-        ["name", "top", "bottom", "property", "range"].forEach((k) => { if (o[k]) d[k] = o[k]; });
+        ["name", "top", "bottom", "property", "range", "scope"].forEach((k) => { if (o[k]) d[k] = o[k]; });
         const c = o.cards || {};
         d.cards.forEach((card) => {
           const x = c[card.id];

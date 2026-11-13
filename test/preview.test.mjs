@@ -48,7 +48,7 @@ test("today's link, Know me with a name, Settle it, Rush, and an old two-card li
   assert.match((await hit("/go?p=today")).body, /Today's puzzle/);
   assert.match((await hit("/go?k=foods&o=01234&n=Asha")).body, /How well do you know Asha\?/);
   assert.match((await hit("/go?debate=abc")).body, /Settle it/);
-  assert.match((await hit("/go?rush=123&s=31&cat=boxoffice")).body, /Can you beat 31\?[\s\S]*Box office puzzle · Rush/);
+  assert.match((await hit("/go?rush=123&s=31&cat=boxoffice")).body, /Can you beat 31\?[\s\S]*Worldwide box office puzzle · Rush/);
   // Before 11 Nov 2026 the two cards had no clock: that score isn't one to beat in Rush.
   assert.match((await hit("/go?tot=123&s=4&cat=all")).body, /<title>Rush<\/title>[\s\S]*Mixed puzzle · Rush/);
 });

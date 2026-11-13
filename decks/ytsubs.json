@@ -3,8 +3,8 @@
   "name": "YouTube subscribers",
   "group": "Celebrities",
   "property": "Subscribers",
-  "top": "Most subscribed",
-  "bottom": "Least subscribed",
+  "top": "Most subscribers",
+  "bottom": "Fewest subscribers",
   "format": {
     "sig": 3
   },

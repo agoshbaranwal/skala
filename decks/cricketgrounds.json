@@ -7,8 +7,8 @@
   ],
   "theme": true,
   "property": "Seats",
-  "top": "Biggest",
-  "bottom": "Smallest",
+  "top": "Most seats",
+  "bottom": "Fewest seats",
   "format": {
     "compactFrom": null
   },
@@ -142,7 +142,7 @@
     {
       "id": "cricketgrounds-15",
       "label": "Eden Park",
-      "detail": "Auckland's national stadium, for rugby and cricket",
+      "detail": "Auckland's national stadium, seats in cricket layout",
       "value": 42000,
       "source": "https://en.wikipedia.org/w/index.php?title=Eden_Park&oldid=1382823201",
       "known": 2,

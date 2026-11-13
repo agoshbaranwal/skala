@@ -3,8 +3,8 @@
  "name": "Album sales",
  "group": "Music",
  "property": "Copies sold",
- "top": "Best-selling",
- "bottom": "Least-selling",
+ "top": "Most sold",
+ "bottom": "Fewest sold",
  "format": {
   "sig": 3
  },
@@ -371,7 +371,7 @@
   {
    "id": "albumsales-42",
    "label": "Born Pink",
-   "detail": "Blackpink, 2022, with Shut Down",
+   "detail": "Blackpink, 2022, sales in South Korea only",
    "value": 3066220,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_South_Korea",
    "known": 1,
@@ -431,7 +431,7 @@
   {
    "id": "albumsales-50",
    "label": "Wings",
-   "detail": "BTS, 2016",
+   "detail": "BTS, 2016, sales in South Korea only",
    "value": 1528355,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_South_Korea",
    "known": 2,
@@ -501,7 +501,7 @@
   {
    "id": "albumsales-58",
    "label": "Map of the Soul: 7",
-   "detail": "BTS, 2020, with the song On",
+   "detail": "BTS, 2020, with the song On, sales in South Korea only",
    "value": 5136682,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums_in_South_Korea&oldid=1383790680",
    "known": 2,

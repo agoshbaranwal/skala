@@ -3,8 +3,8 @@
  "name": "Size of planets and stars",
  "group": "Nature and science",
  "property": "Width",
- "top": "Biggest",
- "bottom": "Smallest",
+ "top": "Widest",
+ "bottom": "Narrowest",
  "dailyUntil": "2026-11-10",
  "format": {
   "kind": "distance",

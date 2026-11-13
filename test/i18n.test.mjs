@@ -77,7 +77,7 @@ for (const lang of LANGS) {
       if (!/\{t\}/.test(s.down) || !/\{(x|X|l)\}/.test(s.down)) bad.push(dk.id + ".down " + s.down);
       if (!/\{d\}/.test(s.justUp) || !/\{(x|X|l)\}/.test(s.justUp)) bad.push(dk.id + ".justUp " + s.justUp);
       if (!/\{d\}/.test(s.justDown) || !/\{(x|X|l)\}/.test(s.justDown)) bad.push(dk.id + ".justDown " + s.justDown);
-      for (const k of ["name", "top", "bottom", "property", "range"]) if (!(d.decks[dk.id] || {})[k]) bad.push(dk.id + " deck " + k);
+      for (const k of ["name", "top", "bottom", "property", "range"].concat(dk.scope ? ["scope"] : [])) if (!(d.decks[dk.id] || {})[k]) bad.push(dk.id + " deck " + k);
     }
     assert.deepEqual(bad, []);
   });

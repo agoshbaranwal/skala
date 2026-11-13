@@ -7,8 +7,8 @@
   ],
   "theme": true,
   "property": "Debuted",
-  "top": "Newest",
-  "bottom": "Oldest",
+  "top": "Latest debut",
+  "bottom": "Earliest debut",
   "format": {
     "kind": "year"
   },

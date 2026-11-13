@@ -8,31 +8,31 @@
   },
   {
    "id": "cricketruns",
-   "name": "Cricket runs",
+   "name": "International cricket runs",
    "group": "Sport",
    "file": "cricketruns.json"
   },
   {
    "id": "olympics",
-   "name": "Olympic medals",
+   "name": "All-time Olympic medals",
    "group": "Sport",
    "file": "olympics.json"
   },
   {
    "id": "nbapoints",
-   "name": "NBA points",
+   "name": "NBA career points",
    "group": "Sport",
    "file": "nbapoints.json"
   },
   {
    "id": "tennisprize",
-   "name": "Tennis prize money",
+   "name": "Tennis career prize money",
    "group": "Sport",
    "file": "tennisprize.json"
   },
   {
    "id": "f1points",
-   "name": "Formula 1 points",
+   "name": "F1 career points",
    "group": "Sport",
    "file": "f1points.json"
   },
@@ -44,7 +44,7 @@
   },
   {
    "id": "boxoffice",
-   "name": "Box office",
+   "name": "Worldwide box office",
    "group": "Film and TV",
    "file": "boxoffice.json"
   },
@@ -170,7 +170,7 @@
   },
   {
    "id": "lifespan",
-   "name": "Lifespan",
+   "name": "Lifespan, oldest known",
    "group": "Nature and science",
    "file": "lifespan.json"
   },
@@ -224,7 +224,7 @@
   },
   {
    "id": "preptime",
-   "name": "Time to make",
+   "name": "Total time to make",
    "group": "Food and drink",
    "file": "preptime.json"
   },
@@ -284,7 +284,7 @@
   },
   {
    "id": "indiabox",
-   "name": "Indian box office",
+   "name": "Indian box office, worldwide",
    "group": "Film and TV",
    "file": "indiabox.json"
   },
@@ -302,13 +302,13 @@
   },
   {
    "id": "worldcupgoals",
-   "name": "World Cup goals",
+   "name": "Men's World Cup goals",
    "group": "Sport",
    "file": "worldcupgoals.json"
   },
   {
    "id": "pokemon",
-   "name": "Pokémon strength",
+   "name": "Pokémon base stats",
    "group": "Games",
    "file": "pokemon.json"
   },

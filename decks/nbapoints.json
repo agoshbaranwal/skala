@@ -1,6 +1,6 @@
 {
  "id": "nbapoints",
- "name": "NBA points",
+ "name": "NBA career points",
  "group": "Sport",
  "property": "Career points",
  "top": "Most points",
@@ -647,5 +647,6 @@
    "fact": "First player of Indian descent in an NBA game, playing the last 16.1 seconds",
    "factSource": "https://en.wikipedia.org/w/index.php?title=Sim_Bhullar&oldid=1368996606"
   }
- ]
+ ],
+ "scope": "Regular season only"
 }

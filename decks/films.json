@@ -48,7 +48,7 @@
   {
    "id": "films-5",
    "label": "King Kong",
-   "detail": "A giant ape is taken from his island to New York",
+   "detail": "The original film: a giant ape taken from his island to NYC",
    "value": 1933,
    "source": "https://en.wikipedia.org/wiki/King_Kong_(1933_film)",
    "known": 2,
@@ -147,7 +147,7 @@
   {
    "id": "films-16",
    "label": "Ben-Hur",
-   "detail": "A prince turned slave stages a famous chariot race",
+   "detail": "Charlton Heston as a prince turned slave, in a chariot race",
    "value": 1959,
    "source": "https://en.wikipedia.org/wiki/Ben-Hur_(1959_film)",
    "known": 2,
@@ -165,7 +165,7 @@
   {
    "id": "films-18",
    "label": "101 Dalmatians",
-   "detail": "Spotted puppies escape a villain who wants their coats",
+   "detail": "Disney cartoon: spotted puppies escape a fur-loving villain",
    "value": 1961,
    "source": "https://en.wikipedia.org/wiki/One_Hundred_and_One_Dalmatians_(film)",
    "known": 2,
@@ -300,7 +300,7 @@
   {
    "id": "films-33",
    "label": "Ghostbusters",
-   "detail": "Four friends start a ghost-catching business",
+   "detail": "Bill Murray and friends start a ghost-catching business",
    "value": 1984,
    "source": "https://en.wikipedia.org/wiki/Ghostbusters",
    "known": 2,
@@ -372,7 +372,7 @@
   {
    "id": "films-41",
    "label": "Aladdin",
-   "detail": "A street thief finds a lamp and a genie",
+   "detail": "Disney's cartoon: a street thief finds a lamp and a genie",
    "value": 1992,
    "source": "https://en.wikipedia.org/wiki/Aladdin_(1992_Disney_film)",
    "known": 1,
@@ -390,7 +390,7 @@
   {
    "id": "films-43",
    "label": "The Lion King",
-   "detail": "A young lion prince is exiled from his homeland",
+   "detail": "Disney's hand-drawn film of an exiled young lion prince",
    "value": 1994,
    "source": "https://en.wikipedia.org/wiki/The_Lion_King",
    "known": 1,
@@ -624,7 +624,7 @@
   {
    "id": "films-69",
    "label": "Dune",
-   "detail": "Noble heir on a desert planet of giant sandworms",
+   "detail": "Denis Villeneuve's take on the desert planet of sandworms",
    "value": 2021,
    "source": "https://en.wikipedia.org/wiki/Dune_(2021_film)",
    "known": 2,

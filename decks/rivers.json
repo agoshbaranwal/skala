@@ -56,7 +56,7 @@
   },
   {
    "id": "rivers-5",
-   "label": "Yenisei",
+   "label": "Yenisei–Angara–Selenga",
    "detail": "Siberian river flowing north to the Arctic",
    "value": 5539,
    "source": "https://en.wikipedia.org/wiki/List_of_rivers_by_length",
@@ -78,7 +78,7 @@
   },
   {
    "id": "rivers-7",
-   "label": "Ob",
+   "label": "Ob–Irtysh",
    "detail": "Siberian river flowing to the Arctic Ocean",
    "value": 5410,
    "source": "https://en.wikipedia.org/wiki/List_of_rivers_by_length",
@@ -109,7 +109,7 @@
   },
   {
    "id": "rivers-10",
-   "label": "Amur",
+   "label": "Amur–Argun",
    "detail": "Part of the border between Russia and China",
    "value": 4444,
    "source": "https://en.wikipedia.org/wiki/List_of_rivers_by_length",
@@ -219,7 +219,7 @@
   },
   {
    "id": "rivers-20",
-   "label": "Colorado",
+   "label": "Colorado–Green",
    "detail": "Carved the Grand Canyon in the western US",
    "value": 2945,
    "source": "https://en.wikipedia.org/wiki/List_of_rivers_by_length",
@@ -263,7 +263,7 @@
   },
   {
    "id": "rivers-24",
-   "label": "Ganges",
+   "label": "Ganges–Hooghly",
    "detail": "India's sacred river, to the Bay of Bengal",
    "value": 2704,
    "source": "https://en.wikipedia.org/wiki/List_of_rivers_by_length",

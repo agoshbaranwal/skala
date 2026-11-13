@@ -7,6 +7,7 @@ holes = lambda s: sorted(re.findall(r"\{\w+\}", s or ""))
 problems = []
 for part in ("", ".b"):
     todo_f, done_f = f"{REPO}/i18n/todo/{lang}{part}.json", f"{REPO}/i18n/todo/{lang}{part}.done.json"
+    if not os.path.exists(todo_f): continue  # no part B this round
     if not os.path.exists(done_f): problems.append(f"missing {done_f}"); continue
     todo, done = json.load(open(todo_f)), json.load(open(done_f))
     for k, v in todo.get("ui", {}).items():
@@ -18,6 +19,10 @@ for part in ("", ".b"):
         if not dd: problems.append(f"deck missing: {did}"); continue
         for f in ("name", "top", "bottom", "property", "range"):
             if f in dk and not (dd.get(f) or "").strip(): problems.append(f"{did}.{f} missing")
+        # A category line whose English changed (Round 19): "changed" lists them, each needs a new line.
+        for f in dk.get("changed", {}):
+            if not (dd.get(f) or "").strip(): problems.append(f"{did}.{f} missing (changed)")
+            elif f == "scope" and (dd[f].rstrip().endswith((".", "。"))): problems.append(f"{did}.scope ends with a full stop")
         for cid, c in dk.get("cards", {}).items():
             v = (dd.get("cards") or {}).get(cid)
             if not isinstance(v, list) or not (3 <= len(v) <= 4): problems.append(f"{cid}: needs [label, detail, fact, as]"); continue

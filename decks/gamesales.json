@@ -3,8 +3,8 @@
  "name": "Game sales",
  "group": "Games",
  "property": "Copies sold",
- "top": "Best-selling",
- "bottom": "Least-selling",
+ "top": "Most sold",
+ "bottom": "Fewest sold",
  "format": {
   "sig": 3
  },

@@ -129,7 +129,7 @@
   {
    "id": "area-15",
    "label": "Hong Kong",
-   "detail": "Special region on China's south coast",
+   "detail": "Special region on China's south coast, land only",
    "value": 1114,
    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
    "known": 1

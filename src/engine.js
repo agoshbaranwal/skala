@@ -92,7 +92,9 @@
       case "distance":
         if (Math.abs(v) < 1) return plain(v * 1000, sig) + " m";
         return compact(v, sig, f.compactFrom || 1e6) + " km";
-      case "crore": // Indian money in crore of rupees (10 million each), the way Indian papers write it: "₹1,852 crore"
+      case "crore": // Indian money in crore of rupees (10 million each), the way Indian papers write it: "₹1,852 crore";
+        // outside India (api.indianMoney false) the same rupees in millions and billions: "₹18.5B" (13 Nov 2026)
+        if (api.indianMoney === false) return "\u20B9" + compact(v * 1e7, sig, 1e6);
         return "\u20B9" + compact(v, sig, Infinity) + " crore";
       default: {
         if (v === 1 && f.one) return (f.prefix || "") + "1" + f.one;

@@ -4,7 +4,6 @@
  *   A room is one game: a mode, a category, a difficulty and a seed. The seed deals the same tiles to everyone, so
  *   friends can play at the same moment and watch each other's scores, or later and land on the same results list.
  *   The server (supabase/migrations/20261109000000_rooms.sql) keeps first names and scores for 7 days, nothing else.
- *   Pass the phone is the same game on one phone with no server at all.
  * Names typed by players are only ever set with textContent. */
 (function (root) {
   "use strict";
@@ -50,7 +49,7 @@
   // `o`: what the category sheet had chosen (a mode, a category), else the last ones played.
   App.prototype.together = function (o) {
     o = o || {};
-    const c = { mode: o.mode || this.way(), deck: o.deck || this.pickDeckFor(), level: this.level(), pass: !this.cloud, picking: false, name: this.myName(), names: [this.myName(), ""], err: "" };
+    const c = { mode: o.mode || this.way(), deck: o.deck || this.pickDeckFor(), level: this.level(), picking: false, name: this.myName(), err: "" };
     let close;
     const panel = h("section", { class: "ru-sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-tg-title" });
     const head = (title, back) => h("div", { class: "hd" },
@@ -71,14 +70,6 @@
         c.err = tx("Couldn't connect, try again"); draw();
       });
     };
-    const startPass = () => {
-      const names = [];
-      c.names.forEach((x) => { const n = x.trim().slice(0, 20); if (n && !names.some((y) => y.toLowerCase() === n.toLowerCase())) names.push(n); });
-      if (names.length < 2) { c.err = tx("Add at least two names"); draw(); return; }
-      this.st.set("fname", names[0]);
-      close();
-      this.passStart(c.mode, c.deck, c.level, names);
-    };
     const pickList = () => {
       const row = (id, name, art, onpick) => h("button", { class: "ru-pickrow", type: "button", "data-deck": id, "aria-pressed": String(id === c.deck), onclick: onpick }, art, h("span", { class: "nm", text: name }), id === c.deck ? icon(TICK, 20, "currentColor", 3.2) : null);
       const choose = (id) => () => { c.deck = id; c.picking = false; draw("pick"); };
@@ -93,29 +84,15 @@
       if (c.picking) { refill(panel, pickList()); return; }
       const nameBox = h("input", { class: "ru-in", type: "text", maxlength: "20", placeholder: tx("Your first name"), "aria-label": tx("Your first name"), autocomplete: "given-name", autocapitalize: "words", oninput: (e) => { c.name = e.target.value; } });
       nameBox.value = c.name;
-      const passBoxes = c.names.map((n, i) => {
-        const b = h("input", { class: "ru-in", type: "text", maxlength: "20", placeholder: tx("Player {n}", { n: i + 1 }), "aria-label": tx("Player {n}", { n: i + 1 }), autocapitalize: "words", oninput: (e) => { c.names[i] = e.target.value; } });
-        b.value = n;
-        return b;
-      });
       refill(panel,
         h("div", { class: "grab", "aria-hidden": "true" }),
         head(tx("Play with friends"), o.back ? () => { close(); o.back(); } : null),
         setting(tx("Mode"), null, segment(tx("Mode"), Object.keys(WAYS).map((k) => [k, WAYS[k].name]), c.mode, (m) => { c.mode = m; draw("seg"); })),
         setting(tx("Category"), null, h("button", { class: "ru-pickrow on", type: "button", "data-act": "pick", onclick: () => { c.picking = true; draw(); } }, deckArt(c.mode, c.deck), h("span", { class: "nm", text: this.roomDeckName(c.mode, c.deck) }), h("span", { class: "ch", text: tx("Change") }))),
         setting(tx("Difficulty"), null, segment(tx("Difficulty"), Object.keys(E.LEVELS).map((l) => [l, LEVEL_NAMES[l]]), c.level, (l) => { c.level = l; draw("seg"); })),
-        c.pass
-          ? setting(tx("Players"), null, [h("div", { class: "ru-passnames" }, passBoxes),
-              c.names.length < MOST ? h("button", { class: "ru-link", type: "button", "data-act": "add-player", text: tx("Add a player"), onclick: () => { c.names.push(""); draw("add"); const all = panel.querySelectorAll(".ru-passnames input"); all[all.length - 1].focus(); } }) : null])
-          : setting(tx("Your first name"), null, nameBox),
+        setting(tx("Your first name"), null, nameBox),
         c.err ? h("p", { class: "ru-err", role: "status", text: c.err }) : null,
-        // His note, 11 Nov 2026: passing the phone matters less than sending an invite, so it is a smaller button beside it.
-        c.pass
-          ? h("button", { class: "ru-btn ru-btn-primary ru-sheetgo", type: "button", "data-act": "pass-start", text: tx("Start"), onclick: startPass })
-          : h("div", { class: "ru-sheetgos" },
-              h("button", { class: "ru-btn ru-btn-primary ru-sheetgo", type: "button", "data-act": "send-invite", text: tx("Send invite"), onclick: send }),
-              h("button", { class: "ru-btn ru-btn-friend ru-passbtn", type: "button", "data-act": "switch", onclick: () => { c.pass = true; c.err = ""; draw(); } }, icon(PATH.phone, 18, "currentColor", 2.3), h("span", { text: tx("Pass the phone") }))),
-        this.cloud && c.pass ? h("button", { class: "ru-link ru-sheetalt", type: "button", "data-act": "switch", text: tx("Or send an invite"), onclick: () => { c.pass = false; c.err = ""; draw(); } }) : null);
+        h("button", { class: "ru-btn ru-btn-primary ru-sheetgo", type: "button", "data-act": "send-invite", text: tx("Send invite"), onclick: send }));
       if (focus === "seg" && !this.pointer) { const b = panel.querySelector('[role="radio"][aria-checked="true"]'); if (b) b.focus({ preventScroll: true }); }
       if (focus === "pick" && !this.pointer) { const b = panel.querySelector('[data-act="pick"]'); if (b) b.focus({ preventScroll: true }); }
     };
@@ -129,7 +106,7 @@
   App.prototype.dropRoom = function () { this.stopRoomPoll(); this.room = null; this.roomChips = null; this.roomList = null; };
   const basePage = App.prototype.page;
   App.prototype.page = function (state) {
-    if (state !== "room" && state !== "passturn") this.dropRoom();
+    if (state !== "room") this.dropRoom();
     return basePage.apply(this, arguments);
   };
   App.prototype.roomEvery = function (ms, fn) {
@@ -428,7 +405,6 @@
     const r = this.room;
     if (!r) return;
     this.stopRoomPoll();
-    if (r.local) { this.passDone(res); return; }
     this.note("end", "room", r.mode, res.score, { deck: r.deck !== "all" ? r.deck : null, tiles: res.tiles });
     const v = r.view;
     const me = v.players.find((p) => p.me);
@@ -514,51 +490,6 @@
       h("h2", { class: "ru-label", text: tx("Your games") }),
       h("div", { class: "ru-card ru-rows" }, list.map((x) => h("button", { class: "ru-row", type: "button", "data-room": x.c, onclick: () => this.openRoom(x.c) },
         h("span", { class: "tx" }, h("b", { text: this.roomDeckName(x.m, x.d) }), h("small", { text: T._.wayName(x.m) })), icon(PATH.next, 18, "currentColor", 2.4)))));
-  };
-
-  // ---- pass the phone: the same game on one phone, no internet needed --------------------------------
-
-  App.prototype.passStart = function (mode, deck, level, names) {
-    this.note("play", "pass", mode);
-    this.room = { local: true, mode: mode, deck: deck, level: level, seed: newSeed(), at: 0, players: names.map((n) => ({ name: n, score: null, tiles: 0 })) };
-    this.passTurn();
-  };
-  App.prototype.passTurn = function () {
-    const r = this.room, p = r.players[r.at], prev = r.players[r.at - 1];
-    const status = (x, i) => (x.score !== null ? scoreWords(x.score, r.mode) : i === r.at ? tx("Next") : tx("Waiting"));
-    this.page("passturn", null, [
-      h("div", { class: "ru-roomwrap ru-passwrap" },
-        h("header", { class: "ru-top ru-subtop" },
-          h("button", { class: "ru-round", type: "button", "data-act": "pass-quit", "aria-label": tx("Exit"), onclick: () => this.home() }, icon(CROSS, 20, "currentColor", 3)),
-          h("h1", { class: "ru-page-title", text: tx("Pass the phone") })),
-        h("div", { class: "ru-turn" },
-          avatar(p.name, r.at, "big"),
-          h("h2", { text: tx("{name}'s turn", { name: p.name }) }),
-          prev ? h("p", { text: tx("{name} got {score}", { name: prev.name, score: scoreWords(prev.score, r.mode) }) }) : null),
-        h("div", { class: "ru-players" }, r.players.map((x, i) => h("div", { class: "row" }, avatar(x.name, i), h("span", { class: "n", text: x.name }), h("span", { class: "s", text: status(x, i) })))),
-        h("div", { class: "ru-roomend" }, h("button", { class: "ru-btn ru-btn-primary ru-roomgo", type: "button", "data-act": "turn-start", text: tx("Start"), onclick: () => this.playRoom(r) })))
-    ]);
-  };
-  App.prototype.passDone = function (res) {
-    const r = this.room;
-    r.players[r.at].score = res.score;
-    r.players[r.at].tiles = res.tiles;
-    r.players[r.at].path = bits(res.marks);
-    r.at++;
-    if (r.at < r.players.length) { this.passTurn(); return; }
-    const v = { mode: r.mode, deck: r.deck, level: r.level, players: r.players.map((p) => ({ name: p.name, state: "done", score: p.score, tiles: p.tiles, path: p.path || "", idle: 0, me: false })) };
-    const list = ranked(v), top = list[0].score, leaders = list.filter((p) => p.score === top);
-    const title = leaders.length > 1 ? tx("A tie for first") : tx("{name} won", { name: leaders[0].name });
-    this.celebrate(); this.sfx("best");
-    const again = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "rematch", text: tx("Rematch"), onclick: () => { r.seed = newSeed(); r.at = 0; r.players.forEach((p) => { p.score = null; p.tiles = 0; p.path = ""; }); this.clearLayers(); this.passTurn(); } });
-    const panel = h("section", { class: "ru-panel ru-roompanel", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-end-title" },
-      h("div", { class: "ru-end-head" }, h("div", null, h("h2", { id: "ru-end-title", text: title }), h("p", { class: "ru-end-sub", text: this.roomDeckName(r.mode, r.deck) + " · " + T._.wayName(r.mode) + " · " + LEVEL_NAMES[r.level] }))),
-      v.players.length <= 6 ? this.roomStacks(v) : this.resultList(v),
-      h("div", { class: "ru-actions" }, h("div", { class: "ru-actions-row" }, again, h("button", { class: "ru-btn", type: "button", "data-act": "room-share", text: tx("Share"), onclick: (e) => this.roomShare(v, e.currentTarget, "") })), h("button", { class: "ru-btn", type: "button", "data-act": "home", text: tx("Home"), onclick: () => this.home() })));
-    this.overlay(panel, () => this.home(), true);
-    again.focus({ preventScroll: true });
-    this.say(title);
-    if (this.gameDone) this.gameDone("room"); // the phone's streak: its moment waits until everyone has played
   };
 
 })(typeof globalThis !== "undefined" ? globalThis : this);

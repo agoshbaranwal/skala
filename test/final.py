@@ -21,6 +21,9 @@ from cdp import Chrome  # noqa: E402
 import cdp as _cdp
 # The grow-into-the-game transition makes a tap land a frame later; the checks read the game at once.
 _cdp.INIT_SCRIPT = "try { delete Document.prototype.startViewTransition; } catch (e) {}"
+# Players in India see the Bollywood pack and crore (Round 19); the checks run as a phone in India unless a part says
+# otherwise, so they never depend on this machine's own time zone.
+_cdp.TIMEZONE = "Asia/Kolkata"
 
 OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
@@ -137,6 +140,9 @@ def fresh(c, url=BASE, dev=None, keep=None, extra=None):
     if dev: c.eval("localStorage.setItem('rankup:rankup:dev', %s); return 1" % json.dumps(json.dumps(dev)))
     for k, v in (extra or {}).items():
         c.eval("localStorage.setItem(%s, %s); return 1" % (json.dumps("rankup:rankup:" + k), json.dumps(json.dumps(v))))
+    # A seeded streak keeps the freezes it was given (Round 19 tops everyone up to 2 once; this one already was).
+    if extra and isinstance(extra.get("streak"), dict) and "fz2" not in extra["streak"]:
+        c.eval("localStorage.setItem('rankup:rankup:streak', %s); return 1" % json.dumps(json.dumps(dict(extra["streak"], fz2=1))))
     c.goto(url, settle=0.1)
     t0 = time.time()
     while time.time() - t0 < 8 and not c.eval("const r = document.querySelector('.ru'); return !!r && r.dataset.state !== 'loading'"):
@@ -292,15 +298,17 @@ def ways():
     with phone() as c:
         fresh(c)
         check(bg(c) == "rgb(255, 255, 255)", "the home is white (%s)" % bg(c))
-        # His pick A, 11 Nov 2026: "Put things in order" is the name's line, small, under the name; "Today's puzzle" heads its card.
-        check(text_of(c, ".ru-brand .tag") == "Put things in order", "the name's line sits under the name")
+        # His note, 13 Nov 2026: "Put things in order needs to be removed" and the date "seems out of place": show, not write.
+        check(not c.eval("return !!document.querySelector('.ru-brand .tag, .ru-home-date')") and "Put things in order" not in text_of(c, ".ru-homecol"), "no line under the name, no date: the game shows what it is")
+        check(c.eval("const t = document.querySelector('.ru-themebtn'), l = document.querySelector('.ru-lang'); return !!t && t.previousElementSibling === l"), "the light/dark switch sits beside the language flag")
         check(text_of(c, ".ru-home-title") == "Today's puzzle" and c.eval("const t = document.querySelector('.ru-home-title'); return t.nextElementSibling && t.nextElementSibling.classList.contains('ru-today')"), "Today's puzzle heads the card right under it")
-        check(bool(text_of(c, ".ru-home-date").strip()), "and today's date above it")
         check(text_of(c, ".ru-home-sec") == "Topics" and c.eval("return document.querySelector('.ru-home-sec').nextElementSibling.classList.contains('ru-posters')"), "Topics heads the posters")
         posters = c.eval("return [...document.querySelectorAll('.ru-homecol .ru-poster')].map(b => [b.dataset.topic, b.querySelector('.nm').textContent, (b.querySelector('.ln')||{}).textContent])")
         check([p[1] for p in posters] == ["Movies", "Sports", "Food", "Music"] and all(p[2] for p in posters), "four topics everyone knows, each with what's in it %s" % posters)
-        check(len(c.eval("return [...document.querySelectorAll('.ru-tpeek .tl')].map(e => e.textContent)")) == 3, "today's puzzle shows its first three tiles")
-        check(c.eval("return [...document.querySelectorAll('.ru-tpeek .tl i')].every(e => e.textContent === '?')"), "with their numbers hidden")
+        check(len(c.eval("return [...document.querySelectorAll('.ru-tfan .tc')].map(e => e.textContent)")) == 3, "today's puzzle shows its first three tiles, fanned like cards (his pick D)")
+        check(c.eval("return [...document.querySelectorAll('.ru-tfan .tc i')].every(e => e.textContent === '?')"), "with their numbers hidden")
+        # Short, so the topics show on a phone's first screen (his words: "make it shorter so that the topics are easily visible").
+        check(c.eval("return document.querySelector('.ru-homecol .ru-poster').getBoundingClientRect().top < innerHeight - 80"), "the topics show under today's puzzle without scrolling")
         check(c.eval("return !!document.querySelector('[data-act=topics]') && !!document.querySelector('.ru-hlist [data-act=together]')"), "More topics and Play with a friend close the home")
         check(not c.eval("return !!document.querySelector('.ru-way, .ru-lvl, .ru-subjtab, .ru-regions, .ru-heroplay')"), "no modes, no difficulty, no tabs, no rows of categories on the home")
         taps = c.eval("return [...document.querySelectorAll('.ru-page button, .ru-tabs button')].filter(b => b.offsetParent && b.getBoundingClientRect().top < innerHeight).length")
@@ -495,7 +503,8 @@ def settle():
         c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
         shot(c, "final-friends")
         c.goto(BASE + "?go=settle", settle=1.2); wait_state(c, "settle")  # left the Friends tab on 11 Nov 2026; opens from its route
-        check(c.eval("return document.querySelectorAll('.ru-deb').length") == 16, "16 ready debates")
+        # 13 Nov 2026: the seven Indian lists went ("foreigners wouldn't care about SRK"), six funnier ones came: 15.
+        check(c.eval("return document.querySelectorAll('.ru-deb').length") == 15, "15 ready debates (%s)" % c.eval("return document.querySelectorAll('.ru-deb').length"))
         tap(c, "[data-act=write]", what="Write your own"); wait_state(c, "settle-write")
         type_in(c, ".ru-settle-write .ru-in", "Where shall we eat tonight?")
         type_in(c, ".ru-settle-write .ru-addrow .ru-in", ", ".join(items) + ",")
@@ -564,18 +573,8 @@ def settle():
         catch(c); tap(c, "[data-act=final]", what="Share the final order")
         final = sent(c) or ""
         check(all(("%d %s" % (k + 1, it)) in final for k, it in enumerate(want["group"])), "the final order gives the whole order")
-        # Pass the phone.
-        tap(c, "[data-act=table]", what="Pass the phone"); wait_state(c, "settle-table")
-        type_in(c, ".ru-settle-table .ru-in", "Meena")
-        tap(c, "[data-act=start-turn]", what="Start")
-        check("Meena has ranked already" in text_of(c, ".ru-err"), "at the table, a name that has ranked is refused")
-        type_in(c, ".ru-settle-table .ru-in", "Kiran")
-        tap(c, "[data-act=start-turn]", what="Start"); wait_state(c, "settle-turn")
-        rank_by_taps(c, [0, 1, 2, 3])
-        tap(c, "[data-act=done]", what="Done"); wait_state(c, "settle-thanks")
-        check("Thanks, Kiran" in text_of(c), "a turn ends with thanks")
-        tap(c, "[data-act=table-done]", what="Everyone's done"); wait_state(c, "settle-result")
-        check("5 people ranked" in text_of(c), "the person at the table counts")
+        # Pass the phone went (13 Nov 2026: "no one passes the phone around ... from everywhere").
+        check(not c.eval("return !!document.querySelector('[data-act=table]')") and "Pass the phone" not in text_of(c), "no Pass the phone on the result")
         # Your debates, on the phone that started it.
         fresh(c, dev="settlea1", extra={"debates": [code]})
         c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
@@ -622,20 +621,10 @@ def settle_alone():
             tap(c, "[data-act=done]", what="Done"); wait_state(c, "settle-result")
             moment_away(c)
             check(ru_state(c) == "settle-result" and "Couldn't reach" not in text_of(c), "with no server, Done still saves the debate and shows it")
-            check(not c.eval("return !!document.querySelector('[data-act=send]')") and c.eval("return !!document.querySelector('[data-act=table].ru-btn-primary')"), "no Send to the group; Pass the phone is the way")
-            tap(c, "[data-act=table]", what="Pass the phone"); wait_state(c, "settle-table")
-            type_in(c, ".ru-settle-table .ru-in", "Ravi")
-            tap(c, "[data-act=start-turn]", what="Start"); wait_state(c, "settle-turn")
-            want = c.eval("return [...document.querySelectorAll('.ru-item')].map(b => b.querySelector('.nm').textContent)")
-            order = [want.index(x) for x in reversed(items)]
-            rank_by_taps(c, order)
-            tap(c, "[data-act=done]", what="Done"); wait_state(c, "settle-thanks")
-            tap(c, "[data-act=table-done]", what="Everyone's done"); wait_state(c, "settle-result")
-            txt = text_of(c)
-            check("2 people ranked" in txt and "Ravi and you ranked it" in txt, "the result counts both people who ranked on this phone %r" % txt[:120])
+            check(not c.eval("return !!document.querySelector('[data-act=send], [data-act=table]')") and "Pass the phone" not in text_of(c), "no Send to the group (no other phone could open it) and no Pass the phone")
             shot(c, "final-settle-alone")
             got = store(c, "localDebates") or {}
-            check(len(got) == 1 and len(list(got.values())[0]["ranks"]) == 2, "the debate lives on this phone, with both orders")
+            check(len(got) == 1 and len(list(got.values())[0]["ranks"]) == 1, "the debate lives on this phone")
     finally:
         srv.kill(); srv.wait()
 
@@ -886,31 +875,46 @@ def coach():
     hinder the gameplay experience and does not make the user lose focus or run away"; the medals section short; no World
     Tour score, as there are only Classic and Rush."""
     say = "const s = document.querySelector('.ru-coach .say'); return s && !s.closest('.ru-coach').classList.contains('out') ? s.textContent : ''"
+    # Round 19 (13 Nov 2026): "a subtle animation where there is a hand/glove which is dragging the tile upwards", no words.
+    hand = "const b = document.querySelector('.ru-coachhand'); return !!b && !b.classList.contains('out') && !b.classList.contains('paused')"
+    aim = """const b = document.querySelector('.ru-coachhand'), t = document.querySelector('.ru-hand').getBoundingClientRect(), g = document.querySelector('.ru-game').getBoundingClientRect();
+      const x = t.left + t.width / 2 + parseFloat(b.style.getPropertyValue('--dx')), y = t.top + t.height / 2 + parseFloat(b.style.getPropertyValue('--dy'));
+      const gaps = [...document.querySelectorAll('.ru-gap')].map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left + r.width / 2, r.top + r.height / 2]);
+      const d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]), me = [t.left + t.width / 2, t.top + t.height / 2];
+      const near = gaps.slice().sort((p, q) => d(p, me) - d(q, me))[0];
+      return near ? d(near, [x, y]) : -1"""
     clock = lambda c: c.eval("return document.querySelector('.ru-rushbar .t').textContent")
     with phone() as c:
         fresh(c)
-        play_way(c, "classic", "height"); wait_state(c, "ready"); time.sleep(1.2)
-        check(c.eval(say).startswith("Pull the tile up"), "a first Classic game shows how in one line above the tile (%r)" % c.eval(say))
-        check(not c.eval("return !!document.querySelector('.ru-overlay, .ru-hints-card, .ru-help:not(.ru-gear)')"), "  with no box to close and no question mark")
-        check(c.eval("return !!document.querySelector('.ru-coach .finger')"), "  and a finger that pulls the tile up")
+        play_way(c, "classic", "height"); wait_state(c, "ready"); time.sleep(1.3)
+        check(c.eval(hand), "a first Classic game shows a hand carrying the tile to a +")
+        check(c.eval(say) == "" and not c.eval("return !!document.querySelector('.ru-overlay, .ru-hints-card, .ru-help:not(.ru-gear)')"), "  with no words, no box to close, no question mark")
         check(c.eval("return getComputedStyle(document.querySelector('.ru-coach')).pointerEvents") == "none", "  it never takes a touch from the game")
-        y = c.eval("const s = document.querySelector('.ru-coach .say').getBoundingClientRect(), g = document.querySelector('.ru-sign.down').getBoundingClientRect(), gaps = [...document.querySelectorAll('.ru-gap')].map(x => x.getBoundingClientRect()); return [s.bottom <= g.top + 1, gaps.every(r => r.bottom < s.top || r.top > s.bottom)]")
-        check(y == [True, True], "  it covers neither the end's name nor a + (%s)" % y)
-        place(c, False, 1.4)
-        check(store(c, "coach:classic") is True, "the first move marks it learned")
-        check(c.eval(say) == "A wrong tile costs a heart", "a first wrong tile says what it cost (%r)" % c.eval(say))
-        time.sleep(3)
-        check(c.eval(say) == "", "  and goes by itself")
-        place(c, False, 1.4)
-        check(c.eval(say) == "", "a second wrong tile says nothing")
-        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
-        play_way(c, "classic", "price"); wait_state(c, "ready"); time.sleep(1.2)
-        check(c.eval(say) == "", "the next game teaches nothing: once is enough")
-        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
-        # A touch anywhere takes the line away even before a move.
-        fresh(c); play_way(c, "classic", "height"); wait_state(c, "ready"); time.sleep(1.2)
+        miss = c.eval(aim)
+        check(0 <= miss <= 3, "  it goes to the nearest + (%s px off)" % miss)
         tap(c, ".ru-board", what="the path"); time.sleep(0.5)
-        check(c.eval(say) == "" and store(c, "coach:classic") is None, "a touch on the game takes the line away; it comes back next game until a move is made")
+        check(not c.eval(hand) and store(c, "coach:classic") is None, "a stray touch only pauses it")
+        time.sleep(3.4)
+        check(c.eval(hand), "  and it comes back when nothing was placed")
+        place(c, False, 1.4)
+        check(store(c, "coach:classic") is True and not c.eval("return !!document.querySelector('.ru-coachhand:not(.out)')"), "the first move ends it, once and for all")
+        time.sleep(1.2)
+        check(c.eval(say) == "", "a wrong tile says nothing: the hearts show it")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
+        play_way(c, "classic", "price"); wait_state(c, "ready"); time.sleep(1.3)
+        check(not c.eval("return !!document.querySelector('.ru-coachhand')"), "the next game teaches nothing: once is enough")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
+        # The bug of 13 Nov 2026: a newcomer whose first game was Rush never saw Classic's hint (counted as having played).
+        fresh(c); play_way(c, "rush", "speed"); wait_state(c, "tot"); time.sleep(0.4)
+        c.eval("document.querySelector('.ru-x-pick').click(); return 1"); time.sleep(0.8)
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
+        play_way(c, "classic", "height"); wait_state(c, "ready"); time.sleep(1.3)
+        check(c.eval(hand), "a newcomer whose first game was Rush still gets Classic's hand")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
+        # Today's puzzle as a first game, and on a computer.
+        fresh(c); c.eval("document.querySelector('[data-play=daily]').click(); const p = document.querySelector('.ru-psheet'); if (p) { p.querySelector('.ru-psway[data-way=classic]').click(); p.querySelector('.ru-psplay').click(); } return 1")
+        wait_state(c, "ready"); time.sleep(1.3)
+        check(c.eval(hand), "today's puzzle as a first game shows the hand too")
         # Rush.
         fresh(c); play_way(c, "rush", "speed"); wait_state(c, "tot"); time.sleep(0.4)
         rules = text_of(c, ".ru-x-rules")
@@ -927,7 +931,7 @@ def coach():
         # Someone who played before this arrived already knows Classic; Rush is new to them.
         fresh(c, extra={"stats": {"games": 12, "tiles": 90, "right": 60}})
         play_way(c, "classic", "height"); wait_state(c, "ready"); time.sleep(1.2)
-        check(c.eval(say) == "", "a player from before knows Classic: no line")
+        check(not c.eval("return !!document.querySelector('.ru-coachhand')"), "a player from before knows Classic: no hand")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
         play_way(c, "rush", "speed"); wait_state(c, "tot"); time.sleep(0.4)
         check(c.eval("return !!document.querySelector('.ru-x-rules')"), "  but Rush is new to them, so its rules show")
@@ -938,8 +942,13 @@ def coach():
         c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
         rows = c.eval("return [...document.querySelectorAll('.ru-bests .row')].map(r => r.querySelector('.nm b').textContent + ' ' + r.querySelector('.v').textContent)")
         check(rows == ["Classic 16", "Rush 19"], "You's bests are Classic and Rush, no World Tour %s" % rows)
-        items = c.eval("return [...document.querySelectorAll('.ru-medalcase .ru-case-item')].map(b => b.dataset.deck + ':' + b.dataset.m)")
-        check(items == ["height:gold", "calories:silver", "speed:silver", "price:bronze", "caffeine:bronze", "films:bronze"], "the medal case is six at most, the best first %s" % items)
+        items = c.eval("return [...document.querySelectorAll('.ru-medalbox .ru-micon')].map(b => b.dataset.deck + ':' + b.dataset.m)")
+        check(items == ["height:gold", "calories:silver", "speed:silver", "price:bronze", "caffeine:bronze"], "one row of five category icons, medals first %s" % items)
+        coins = c.eval("return [...document.querySelectorAll('.ru-coin')].map(b => b.dataset.m + ':' + b.textContent)")
+        check(coins == ["gold:1", "silver:2", "bronze:3"], "three medals with your counts %s" % coins)
+        check(c.eval("return document.querySelector('#ru-mrule').hidden") is True, "  the rule waits behind a ?")
+        tap(c, "[data-act=medal-rules]", what="the ?"); time.sleep(0.2)
+        check("Bronze at 5" in text_of(c, "#ru-mrule"), "  and the ? shows it")
         check(text_of(c, "[data-act=medals]") == "See all categories", "  and See all categories opens the rest (his wording, 11 Nov 2026)")
         h = c.eval("return document.documentElement.scrollHeight")
         check(h < 1600, "You is short now (%spx tall on a phone; it was 3,638)" % h)
@@ -1017,7 +1026,8 @@ def history():
         tap(c, ".ru-poster[data-topic='Film and TV']", what="Movies"); time.sleep(0.3); tap(c, ".ru-tgrid .ru-cat[data-deck=boxoffice]", what="Box office"); time.sleep(0.4)
         check(c.eval("const b = document.querySelector('.ru-psheet [data-act=together]'); return !!b && b.classList.contains('ru-btn') && b.previousElementSibling === document.querySelector('.ru-psplay')"), "Play with a friend is a button of its own, under Play")
         tap(c, ".ru-psheet [data-act=together]", what="Play with a friend"); time.sleep(0.4)
-        check(c.eval("const s = document.querySelector('[data-act=send-invite]'), p = document.querySelector('.ru-passbtn'); return !!s && !!p && s.parentElement === p.parentElement && p.getBoundingClientRect().width < s.getBoundingClientRect().width"), "Pass the phone is a smaller button beside Send invite")
+        # His words, 13 Nov 2026: "no one passes the phone around ... Remove this option ... from everywhere".
+        check(c.eval("return !!document.querySelector('[data-act=send-invite]') && !document.querySelector('.ru-passbtn, [data-act=pass-start]') && !document.body.innerText.includes('Pass the phone')"), "Send invite, and no Pass the phone")
         tap(c, ".ru-sheet [data-act=back]", what="Back"); time.sleep(0.4)
         check(c.eval("return !!document.querySelector('.ru-psheet .ru-psplay')"), "the back arrow returns to Play")
 
@@ -1116,12 +1126,14 @@ def friendgames():
         for i in (0, 1, 2, 3): tapn(b, i); time.sleep(0.1)
         type_in(b, "input.ru-in", "Ravi")
         tap(b, "[data-act=quiz-done]", what="Done: see my score"); wait_state(b, "quiz", 4)
-        check(text_of(b, ".ru-x-big") == "3 of 5" and "Ravi" not in text_of(b, ".ru-board-list") and "You" in text_of(b, ".ru-board-list"), "the friend's score (3 of 5: the last three in place) and the board, with them as You")
+        check(text_of(b, ".ru-x-big") == "8 of 10" and "Ravi" not in text_of(b, ".ru-board-list") and "You" in text_of(b, ".ru-board-list"), "the friend's score by closeness (8 of 10: two neighbours swapped) and the board, with them as You")
         a.goto(BASE + "?quiz=" + code, settle=1.5); wait_state(a, "quiz")
-        check("Ravi" in text_of(a, ".ru-board-list") and "3 of 5" in text_of(a, ".ru-board-list"), "the maker's board shows Ravi, 3 of 5")
+        check("Ravi" in text_of(a, ".ru-board-list") and "8 of 10" in text_of(a, ".ru-board-list"), "the maker's board shows Ravi, 8 of 10")
         # Call it.
         a.goto(BASE, settle=0.8); a.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(a, "friends")
-        tap(a, "[data-act=call]", what="Call it"); wait_state(a, "call-make")
+        tap(a, "[data-act=call]", what="Call it"); wait_state(a, "call-home"); time.sleep(0.6)
+        check(a.eval("return [...document.querySelectorAll('.ru-event')].map(e => e.dataset.call)") == ["films2026", "epl2027", "ipl2027"], "Call it opens on the ready-made events, the soonest to close first")
+        tap(a, "[data-act=call-own]", what="Make your own call"); wait_state(a, "call-make")
         type_in(a, "input.ru-in", "Who tops the league?")
         for k, o in enumerate(["Arsenal", "City", "Liverpool"]): type_in(a, ".ru-callopts input:nth-child(%d)" % (k + 1), o)
         tap(a, "[data-act=call-next]", what="Next: your call")
@@ -1148,7 +1160,9 @@ def friendgames():
         # Mockup D: "Locks when the season starts". The maker can set when calls close (Round 18).
         local_in = lambda days: "const d = new Date(Date.now() + %f * 864e5); const e = document.querySelector('[data-act=call-closes]'); e.value = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); e.dispatchEvent(new Event('input', {bubbles: true})); return e.value" % days
         a.goto(BASE, settle=0.8); a.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(a, "friends")
-        tap(a, "[data-act=call]", what="Call it"); wait_state(a, "call-make")
+        tap(a, "[data-act=call]", what="Call it"); wait_state(a, "call-home"); time.sleep(0.6)
+        check(a.eval("return [...document.querySelectorAll('.ru-event')].map(e => e.dataset.call)") == ["films2026", "epl2027", "ipl2027"], "Call it opens on the ready-made events, the soonest to close first")
+        tap(a, "[data-act=call-own]", what="Make your own call"); wait_state(a, "call-make")
         type_in(a, "input.ru-in", "Who wins the cup?")
         for k, o in enumerate(["India", "Australia", "England"]): type_in(a, ".ru-callopts input:nth-child(%d)" % (k + 1), o)
         a.eval(local_in(-1)); tap(a, "[data-act=call-next]", what="Next, with a time already past")
@@ -1385,7 +1399,7 @@ def streak():
         c.eval("document.querySelector('.ru-panel [data-act=home]').click(); return 1"); wait_state(c, "home")
         check(c.eval("return document.querySelector('.ru-streakpill').dataset.state") == "lit", "after playing, the home's fire is lit")
         # A new player whose very first game is today's trivia gets the fire too (found on the live site, 9 Nov 2026).
-        fresh(c); c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_state(c, "ready"); time.sleep(0.3)
+        fresh(c); c.eval("document.querySelector('[data-play=daily]').click(); const p = document.querySelector('.ru-psheet'); if (p) { p.querySelector('.ru-psway[data-way=classic]').click(); const n = p.querySelector('.ru-pslvl[data-level=normal]'); if (n && n.getAttribute('aria-checked') !== 'true') n.click(); p.querySelector('.ru-psplay').click(); } return 1"); wait_state(c, "ready"); time.sleep(0.3)
         for i in range(10):
             if ru_state(c) == "over": break
             place(c, True, 1.4)
@@ -1746,13 +1760,13 @@ def worlds_quick():
         c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); time.sleep(0.2)
         check(colour() == "rgb(200, 30, 75)", "and You wears the difficulty chosen (%s)" % colour())
         c.eval("document.querySelector('.ru-tab[data-tab=play]').click(); return 1"); time.sleep(0.2)
-        c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_state(c, "ready")
+        c.eval("document.querySelector('[data-play=daily]').click(); const p = document.querySelector('.ru-psheet'); if (p) { p.querySelector('.ru-psway[data-way=classic]').click(); p.querySelector('.ru-psplay').click(); } return 1"); wait_state(c, "ready")
         check(c.eval("return document.querySelector('.ru').dataset.world") == "hard" and colour() == "rgb(200, 30, 75)", "today's puzzle wears the difficulty chosen too (%s)" % colour())
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
-        home = c.eval("return [getComputedStyle(document.querySelector('.ru-tab[aria-current=page]')).color, getComputedStyle(document.querySelector('.ru-tpeek')).backgroundImage.includes('200, 30, 75'), getComputedStyle(document.querySelector('.ru-hrow > svg')).color]")
-        check(home[0] == "rgb(200, 30, 75)" and home[1] and home[2] == "rgb(200, 30, 75)", "the white home's tab, today's peek and its icons wear it as well %s" % home)
-        items = c.eval("return [...document.querySelectorAll('.ru-today .low *')].filter(e => e.children.length === 0 && e.textContent.trim()).map(e => e.textContent.trim())")
-        check(len(items) == 3 and items[0] and items[0] != "Today's puzzle", "today's box is the day's category, one line and Play %s" % items)
+        home = c.eval("const b = getComputedStyle(document.querySelector('.ru-tcard')).backgroundColor.match(/[\\d.]+/g).map(Number).slice(-3); return [getComputedStyle(document.querySelector('.ru-tab[aria-current=page]')).color, b[0] > b[2] * 1.5, getComputedStyle(document.querySelector('.ru-hrow svg')).color]")
+        check(home[0] == "rgb(200, 30, 75)" and home[1] and home[2] == "rgb(200, 30, 75)", "the white home's tab, today's card and its icons wear it as well %s" % home)
+        items = c.eval("return [...document.querySelectorAll('.ru-today .tx *, .ru-today .act *')].filter(e => e.children.length === 0 && e.textContent.trim()).map(e => e.textContent.trim())")
+        check(len(items) == 4 and items[0] and items[0] != "Today's puzzle", "today's box is the day's category, its two ends and Play %s" % items)
         c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.2)
         cc = c.eval("return [...document.querySelectorAll('.ru-regions .ru-win')].map(w => getComputedStyle(w).backgroundColor)")
         check(len(set(cc)) == len(cc) >= 38, "every category wears its own colours (%d of %d)" % (len(set(cc)), len(cc)))
@@ -1825,7 +1839,7 @@ def gear():
         tap(c, ".ru-sheet .ru-seg [data-v=hard]", what="Hard in Rush"); wait_state(c, "tot"); time.sleep(0.4)
         check(store(c, "level") == "hard" and c.eval("return document.querySelector('.ru-x-tot .ru-xstrip .lvl').getAttribute('aria-label')") == "Difficulty: Hard", "and restarts at it (shown in the strip under Classic's top line)")
         # Today's puzzle and a friend's Rush: difficulty isn't yours to change.
-        fresh(c); c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_state(c, "ready")
+        fresh(c); c.eval("document.querySelector('[data-play=daily]').click(); const p = document.querySelector('.ru-psheet'); if (p) { p.querySelector('.ru-psway[data-way=classic]').click(); const n = p.querySelector('.ru-pslvl[data-level=normal]'); if (n && n.getAttribute('aria-checked') !== 'true') n.click(); p.querySelector('.ru-psplay').click(); } return 1"); wait_state(c, "ready")
         tap(c, "[data-act=gear]"); time.sleep(0.25)
         check(c.eval("return document.querySelectorAll('.ru-sheet .ru-seg').length") == 1, "today's puzzle has no difficulty to change")
         fresh(c, url=BASE + "?rush=4242&s=3&cat=price&lvl=normal"); wait_state(c, "tot")
@@ -1970,37 +1984,18 @@ def c_count(c): return c.eval("return document.querySelectorAll('.ru-scores .ru-
 def chip_has(c, name, n): return c.eval("return [...document.querySelectorAll('.ru-chipp')].some(x => x.querySelector('.n').textContent === %s && x.querySelector('b').textContent === %s)" % (json.dumps(name), json.dumps(n)))
 
 def passphone():
-    """Pass the phone: the same game on one phone, each person in turn, no server."""
+    """His words, 13 Nov 2026: "In practical scenarios, no one passes the phone around. Absolutely no one ... Remove this
+    option of passing the phone around from everywhere in the whole application." Play together sends an invite only."""
     with phone() as c:
-        fresh(c, extra={"fname": "Asha", "recent": ["height"]})
-        tap(c, ".ru-hlist [data-act=together]"); time.sleep(0.3); tap(c, "[data-act=switch]", what="Pass the phone"); time.sleep(0.2)
-        check(c.eval("return document.querySelectorAll('.ru-passnames input').length") == 2, "two names to start with")
-        check(c.eval("return document.querySelector('.ru-passnames input').value") == "Asha", "yours is filled in")
-        tap(c, "[data-act=pass-start]", what="Start, one name short"); time.sleep(0.15)
-        check("at least two" in text_of(c, ".ru-err"), "it needs two players")
-        c.eval("const i = document.querySelectorAll('.ru-passnames input')[1]; i.focus(); return 1"); c.send("Input.insertText", text="Rahul"); time.sleep(0.1)
-        tap(c, "[data-act=pass-start]", what="Start"); wait_state(c, "passturn"); time.sleep(0.2)
-        check("Asha's turn" in text_of(c, ".ru-turn"), "Asha goes first")
-        tap(c, "[data-act=turn-start]", what="Asha's Start"); wait_state(c, "ready"); time.sleep(0.4)
-        first = board(c)
-        for i in range(4):
-            if ru_state(c) == "passturn": break
-            place(c, False, 1.9)
-        check(wait_state(c, "passturn", 5), "after Asha's game, the phone is passed")
-        check("Rahul's turn" in text_of(c, ".ru-turn"), "it's Rahul's turn")
-        tap(c, "[data-act=turn-start]", what="Rahul's Start"); wait_state(c, "ready"); time.sleep(0.4)
-        second = board(c)
-        check(first["hand"] == second["hand"] and first["line"] == second["line"], "Rahul gets the tiles Asha got (%s)" % first["hand"])
-        place(c, True, 1.7)
-        for i in range(5):
-            if c.eval("return !!document.querySelector('.ru-roompanel')"): break
-            place(c, False, 1.9)
-        moment_away(c, 1.2)
-        check(c.eval("return !!document.querySelector('.ru-roompanel')"), "after the last turn, everyone's scores")
-        check(text_of(c, "#ru-end-title") == "Rahul won", "and the winner (%s)" % text_of(c, "#ru-end-title"))
-        tap(c, "[data-act=rematch]", what="Rematch"); wait_state(c, "passturn"); time.sleep(0.2)
-        check("Asha's turn" in text_of(c, ".ru-turn"), "a rematch starts again with the first player")
-
+        fresh(c, extra={"fname": "Asha"})
+        c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
+        tap(c, "[data-act=together]", what="Play together"); time.sleep(0.4)
+        check(c.eval("return !!document.querySelector('[data-act=send-invite]')"), "Play together sends an invite")
+        check(c.eval("return !document.querySelector('.ru-passbtn, [data-act=pass-start], .ru-passnames, [data-act=switch]')") and "Pass the phone" not in text_of(c) and "Add a player" not in text_of(c),
+              "and offers no Pass the phone, no players' names")
+    code = "".join(open(os.path.join(REPO, "src", f)).read() for f in os.listdir(os.path.join(REPO, "src")) if f.endswith(".js"))
+    live = [m.group(0) for m in re.finditer(r'tx\("[^"]*[Pp]ass the phone[^"]*"\)|passStart|passTurn|settleTable|settleTurn', code)]
+    check(not live, "nothing left in the game's code that passes the phone %s" % live[:3])
 def room_rules():
     """What the database itself must refuse, whatever a phone sends."""
     made = rpc("create_room", {"code": "abc234", "mode": "classic", "deck": "height", "level": "normal", "seed": 5, "dev": "phone1", "name": "Asha"})
@@ -2028,7 +2023,7 @@ def langs():
     allowed = {"Rush", "Skala", "Sushi", "Pizza", "Tacos", "Biryani", "Mix", "Classic"}
     # The text on screen that shouldn't be: an English line, a placeholder left in, an empty value.
     SCAN = """return [...document.querySelectorAll('.ru *')].filter(e => !e.children.length && e.textContent.trim() && !e.closest('[lang],.ru-sr,svg')).map(e => e.textContent.trim())"""
-    OVER = """const bad = []; for (const s of arguments_) document.querySelectorAll(s).forEach(e => { if (e.scrollWidth > e.clientWidth + 1) bad.push(s + ':' + e.textContent.trim().slice(0, 24)); }); return bad""".replace("arguments_", json.dumps([".ru-poster .nm", ".ru-hrow span", ".ru-tab span:not(.ru-note-count)", ".ru-home-title", ".ru-today h2", ".ru-today .sub", ".ru-today .ru-btn"]))
+    OVER = """const bad = []; for (const s of arguments_) document.querySelectorAll(s).forEach(e => { if (e.scrollWidth > e.clientWidth + 1) bad.push(s + ':' + e.textContent.trim().slice(0, 24)); }); return bad""".replace("arguments_", json.dumps([".ru-poster .nm", ".ru-hrow span", ".ru-tab span:not(.ru-note-count)", ".ru-home-title", ".ru-today h3", ".ru-today .sub", ".ru-today .ru-btn"]))
     def clean(c, where, code):
         texts = c.eval(SCAN)
         left = [t for t in texts if t in english and t not in allowed]
@@ -2225,7 +2220,8 @@ def langs_party():
                 press(c, "[data-act=quiz-done]"); wait_state(c, "quiz", 5); time.sleep(0.2); look("quiz score")
                 # Call it.
                 arrive(c, BASE); press(c, ".ru-tab[data-tab=friends]"); wait_state(c, "friends")
-                press(c, "[data-act=call]"); wait_state(c, "call-make"); time.sleep(0.15); look("call make")
+                press(c, "[data-act=call]"); wait_state(c, "call-home"); time.sleep(0.8); look("call events")
+                press(c, "[data-act=call-own]"); wait_state(c, "call-make"); time.sleep(0.15); look("call make")
                 type_in(c, "input.ru-in", "Who wins the cup this year?")
                 for k, o in enumerate(["India", "Australia", "England"]): type_in(c, ".ru-callopts input:nth-child(%d)" % (k + 1), o)
                 c.eval("const d = new Date(Date.now() + 2 * 864e5); const e = document.querySelector('[data-act=call-closes]'); e.value = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); return 1")
@@ -2264,7 +2260,7 @@ def langs_wide():
             c = Chrome(width, height, mobile=False)
             try:
                 c.resize(width, height, dpr=2); fresh(c, extra={"lang": code, "installNudge": "done", "streak": {"n": 128, "last": None, "best": 130, "freezes": 1, "played": [], "frozen": []}}); wait_state(c, "home", 8)
-                c.eval("document.querySelector('[data-play=daily]').click(); return 1"); wait_state(c, "ready"); time.sleep(0.4)
+                c.eval("document.querySelector('[data-play=daily]').click(); const p = document.querySelector('.ru-psheet'); if (p) { p.querySelector('.ru-psway[data-way=classic]').click(); const n = p.querySelector('.ru-pslvl[data-level=normal]'); if (n && n.getAttribute('aria-checked') !== 'true') n.click(); p.querySelector('.ru-psplay').click(); } return 1"); wait_state(c, "ready"); time.sleep(0.4)
                 place(c, True, 1.6)
                 c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home"); time.sleep(0.35)
                 check("" != text_of(c, ".ru-today .ru-btn-primary"), code + ": today's box shows Continue at %d wide" % width)
@@ -2410,13 +2406,14 @@ def round9():
         c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
     # A shared link's code: a new player who opens it is counted against the kind of share that brought them.
     if ref:
-        st, cn = rpc("counts", {"secret": COUNTS_KEY, "days": 30}); brought = (cn.get("sharesBrought", {}) if st == 200 else {}).get("nudge", 0)
+        nudged = lambda cn: sum(k.get("visits", 0) for k in (cn or {}).get("shareKinds", []) if k.get("kind") == "nudge")
+        st, cn = rpc("counts", {"secret": COUNTS_KEY, "days": 30}); brought = nudged(cn) if st == 200 else 0
         with phone() as c:
             first_visit(c, msg.split()[-1] if msg.split()[-1].startswith("http") else re.search(r"https?://\S+", msg).group(0)); time.sleep(0.6)
         got = sql("select ref || ':' || coalesce(n::text, '') from events where kind = 'open' and ref = '%s'" % ref.group(1))
         check(got == ref.group(1) + ":1", "opening it is counted once, as a first visit, with the link's code (%s)" % got)
         st, cn = rpc("counts", {"secret": COUNTS_KEY, "days": 30})
-        check(st == 200 and cn.get("sharesBrought", {}).get("nudge", 0) == brought + 1, "the counts say the nudge brought one new player (%s)" % (cn.get("sharesBrought") if st == 200 else st))
+        check(st == 200 and nudged(cn) == brought + 1, "the counts say the nudge brought one visit (%s)" % (cn.get("shareKinds") if st == 200 else st))
         check(st == 200 and any(x["deck"] for x in cn.get("byDeck", [])) and "eligibleNextDay" in cn.get("newPlayers", {}) and isinstance(cn.get("firstGames"), list),
               "and they hold each category's games, how new players get on, and their first games")
     # Film mode: Rush as a clean screen to record.
@@ -2596,15 +2593,384 @@ def round10():
         fresh(c, url=BASE + "?r=launchpost", dev="srcpost1"); time.sleep(0.8)
     st, out = rpc("counts", {"secret": COUNTS_KEY, "days": 7})
     got = [x for x in (out or {}).get("bySource", []) if x.get("code") == "launchpost"] if st == 200 else []
-    check(got and got[0]["visits"] >= 1 and got[0]["newPlayers"] >= 1, "a post's own link code is counted: visits and new players %s" % got)
+    check(got and got[0]["visits"] >= 1 and got[0]["newVisitors"] >= 1, "a post's own link code is counted: visits and new visitors %s" % got)
 
-PARTS = {"langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "every_count": every_count}
+def round19():
+    """His note of 13 Nov 2026 (Round 19), point by point, where no other part checks it: today's puzzle in Rush and at a
+    difficulty (its result, share line and Past puzzles), Keep going, the topics you like, freezes, Hi <name>, the line
+    "Counted since" gone, the Bollywood pack and crore only in India, Blind rank's board and the tile that had nowhere to go,
+    the biggest disagreement in Opinions, How well do you know me's Tell button, Call it's ready-made events (the crowd,
+    your place, never a stranger's name; the result entered once from the dashboard), the reminder to enter a result, the
+    first screen before every tile is in, and the hand on a first game from every way in."""
+    hand = "const b = document.querySelector('.ru-coachhand'); return !!b && !b.classList.contains('out') && !b.classList.contains('paused')"
+    tapn = lambda c, i: c.eval("document.querySelectorAll('.ru-items .ru-item')[%d].click(); return 1" % i)
+    local = lambda l: l.replace("https://playskala.vercel.app/go", BASE).replace("/go?", "/?")
+    def pick(c, higher=True):
+        a, b = tot_cards(c)
+        hi, lo = (a, b) if CARD[a][1]["value"] > CARD[b][1]["value"] else (b, a)
+        c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % (hi if higher else lo)); time.sleep(0.8)
+    def to_friends(c):
+        c.goto(BASE, settle=0.8); wait_state(c, "home"); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
+    # ---- 1. Today's puzzle in Rush at Hard (his words: "they should be able to choose the difficulty and the mode") ----
+    with phone() as c:
+        fresh(c, dev="r19day01"); c.eval(FREEZE)
+        today = c.eval("return RankUpEngine.utcDay()")
+        name = text_of(c, ".ru-today h3")
+        tap(c, "[data-play=daily]", what="today's Play"); time.sleep(0.3)
+        check(ru_state(c) == "home" and text_of(c, ".ru-psheet .ru-pskicker").lower() == "today's puzzle" and text_of(c, ".ru-psheet #ru-ps-title") == name,
+              "today's Play opens the choice of Classic or Rush and a difficulty, for today's category (%r)" % text_of(c, ".ru-psheet .ru-pskicker"))
+        tap(c, ".ru-psheet .ru-psway[data-way=rush]", what="Rush"); tap(c, ".ru-psheet .ru-pslvl[data-level=hard]", what="Hard"); time.sleep(0.4)
+        tap(c, ".ru-psplay", what="Play"); wait_state(c, "tot"); time.sleep(0.3)
+        did = CARD[tot_cards(c)[0]][0]
+        check(DECKS[did]["name"] == name and all(CARD[i][0] == did for i in tot_cards(c)), "  Rush deals today's category (%s)" % did)
+        for _ in range(3): pick(c, True)
+        c.eval("window.__t += 70000; return 1"); wait_state(c, "tot-end", 5); time.sleep(0.5)
+        moment_away(c)  # the day's first game: the streak moment comes first
+        r = store(c, "daily:" + today) or {}
+        check(r.get("mode") == "rush" and r.get("level") == "hard" and r.get("score") == 3, "  the first finished game is today's result, with its mode and difficulty %s" % r)
+        kg = c.eval("return [...document.querySelectorAll('.ru-keepgo .ru-kgbig')].map(b => b.dataset.act + '|' + b.querySelector('small').textContent)")
+        cats = c.eval("return [...document.querySelectorAll('.ru-keepgo .ru-kgcat')].map(b => b.dataset.deck)")
+        groups = [DECKS[x].get("group") for x in cats if x in DECKS]
+        check(kg == ["keep-classic|" + name] and len(cats) == 2 and did not in cats and len(set(groups)) == 2,
+              "after today's Rush, Keep going offers Classic in the same category and two other categories, from two topics %s %s" % (kg, cats))
+        shot(c, "final-r19-keepgo-rush")
+        tap(c, ".ru-kgbig[data-act=keep-classic]", what="Keep going: Classic"); wait_state(c, "ready"); time.sleep(0.4)
+        check(text_of(c, ".ru-title") == name and "Hard" in text_of(c, ".ru-title-level"), "  which opens Classic in today's category, at the difficulty just played")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home"); time.sleep(0.3)
+        check(text_of(c, ".ru-tscore") == "3 right" and c.eval("return !!document.querySelector('[data-play=daily-again]') && !document.querySelector('[data-play=daily]')"),
+              "the home shows today's result as Rush scores it (%r), and Play again" % text_of(c, ".ru-tscore"))
+        catch(c); tap(c, "[data-act=daily-share]", what="Share today's result"); msg = sent(c) or ""
+        check("· Rush · Hard" in msg and DECKS[did]["top"] in msg and "\n3 " in msg, "the share line names Rush and Hard, today's two ends and the score (%r)" % msg.replace("\n", " / "))
+        # Past puzzles (from yesterday back): a day played as Rush reads as Rush scores it.
+        yday = c.eval("return RankUpEngine.utcDay(new Date(Date.now() - 864e5))")
+        put(c, "daily:" + yday, {"score": 7, "length": None, "marks": [True] * 7 + [False], "deck": did, "mode": "rush", "level": "normal"})
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
+        tap(c, "[data-act=archive]", what="Past puzzles"); wait_state(c, "archive")
+        row = text_of(c, ".ru-arow.done[data-day='%s']" % yday)
+        check("7 right" in row, "Past puzzles shows a day played as Rush as 7 right (%r)" % row.replace("\n", " "))
+        # Today's puzzle in Classic: Keep going offers Rush.
+        fresh(c, dev="r19day02")
+        c.eval("document.querySelector('[data-play=daily]').click(); const p = document.querySelector('.ru-psheet'); p.querySelector('.ru-psway[data-way=classic]').click(); p.querySelector('.ru-pslvl[data-level=normal]').click(); p.querySelector('.ru-psplay').click(); return 1")
+        wait_state(c, "ready"); finish_daily(c); time.sleep(0.8); moment_away(c)
+        kg = c.eval("return [...document.querySelectorAll('.ru-keepgo .ru-kgbig')].map(b => b.dataset.act)")
+        check(kg == ["keep-rush"] and c.eval("return document.querySelectorAll('.ru-keepgo .ru-kgcat').length") == 2, "after today's Classic, Keep going offers Rush and two categories %s" % kg)
+        shot(c, "final-r19-keepgo-classic")
+        other = c.eval("return document.querySelector('.ru-keepgo .ru-kgcat').dataset.deck")
+        tap(c, ".ru-keepgo .ru-kgcat", what="another category"); time.sleep(0.4)
+        check(text_of(c, ".ru-psheet #ru-ps-title") == DECKS[other]["name"], "  a category there opens its play sheet")
+        c.eval("document.querySelector('.ru-psheet [data-act=close]').click(); return 1"); time.sleep(0.3)
+        tap(c, ".ru-kgbig[data-act=keep-rush]", what="Keep going: Rush"); wait_state(c, "tot")
+        check(all(CARD[i][0] == did for i in tot_cards(c)), "  and Rush there is today's category")
+        # ---- the topics you like (his words: "They are also prompted to play a few topics that they like") ----
+        g = DECKS["rivers"]["group"]
+        game = lambda d: {"m": "classic", "d": d, "l": "normal", "s": 4, "n": 6, "at": int(time.time() * 1000)}
+        fresh(c, extra={"history": [game("rivers"), game("rivers")]})
+        posters = c.eval("return [...document.querySelectorAll('.ru-poster')].map(p => p.dataset.topic)")
+        check(posters[:4] == HOME_TOPICS, "two games in: the four usual topics %s" % posters[:4])
+        g2 = DECKS["gamesales"]["group"]
+        fresh(c, extra={"history": [game("rivers"), game("rivers"), game("rivers"), game("gamesales")]})
+        posters = c.eval("return [...document.querySelectorAll('.ru-poster')].map(p => p.dataset.topic)")
+        check(g != g2 and posters[:4] == [g, g2] + [x for x in HOME_TOPICS if x not in (g, g2)][:2],
+              "after a few games the home's posters are your most-played topics first %s" % posters[:4])
+        # ---- the scope of a category, under its two ends on the play sheet ----
+        to_home(c); tap(c, "[data-act=topics]", what="More topics"); time.sleep(0.3)
+        c.eval("document.querySelector('.ru-regions .ru-cat[data-deck=olympics]').click(); return 1"); time.sleep(0.4)
+        subs = c.eval("return [...document.querySelectorAll('.ru-psheet .hd .sub')].map(e => e.textContent)")
+        check(subs == ["Most medals to fewest medals", "Summer and Winter Games together"], "the play sheet says the two ends, then what is counted %s" % subs)
+    # ---- 2. Freezes (his words: "show the streak freeze count ... every user starts with 2") ----
+    with phone() as c:
+        fresh(c, dev="r19fz001")
+        c.eval("const b = document.querySelector('[data-act=streak], [data-act=streak-strip], [data-act=streak-panel]'); b.click(); return 1"); wait_state(c, "streakpage")
+        check(text_of(c, ".ru-sfreeze b") == "2 of 2 freezes", "a new player starts with 2 freezes, shown beside the longest streak (%r)" % text_of(c, ".ru-sfreeze b"))
+        page = text_of(c, ".ru")
+        check("Play one game a day" not in page and c.eval("return document.querySelector('#ru-srules').hidden") is True, "  no line stating the obvious; the rules wait behind a ?")
+        tap(c, "[data-act=freeze-rules]", what="the ? beside the freezes"); time.sleep(0.2)
+        check(c.eval("return !document.querySelector('#ru-srules').hidden") and "Every 7 days" in text_of(c, "#ru-srules") and c.eval("return document.querySelector('[data-act=freeze-rules]').getAttribute('aria-expanded')") == "true",
+              "  and the ? shows them")
+        shot(c, "final-r19-freezes")
+        # Players from before: topped up to 2, once.
+        old = {"n": 3, "last": None, "best": 5, "freezes": 0, "played": [], "frozen": []}
+        put(c, "streak", old); c.goto(BASE, settle=1.0); wait_state(c, "home")
+        s = store(c, "streak") or {}
+        check(s.get("freezes") == 2 and s.get("fz2") == 1, "a player from before Round 19 is topped up to 2 freezes %s" % {k: s.get(k) for k in ("freezes", "fz2")})
+        put(c, "streak", dict(old, fz2=1)); c.goto(BASE, settle=1.0); wait_state(c, "home")
+        check((store(c, "streak") or {}).get("freezes") == 0, "  once: a freeze used after that stays used")
+        put(c, "streak", dict(old, freezes=2, fz2=1)); c.goto(BASE, settle=1.0); wait_state(c, "home")
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
+        check(text_of(c, ".ru-streakrow .ru-fzchip") == "2", "You's streak row shows the freezes too (%r)" % text_of(c, ".ru-streakrow .ru-fzchip"))
+    # ---- 3. You: Hi <name>, no "Counted since" ----
+    with phone() as c:
+        fresh(c, dev="r19you01")
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
+        check(text_of(c, ".ru-page-title") == "You" and "Counted since" not in text_of(c, ".ru"), "with no name known, You is titled You; no Counted since line")
+        fresh(c, dev="r19you02", extra={"fname": "Agosh Baranwal"})
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
+        check(text_of(c, ".ru-page-title") == "Hi Agosh \U0001F44B", "a name typed in a friend game: Hi Agosh 👋 (%r)" % text_of(c, ".ru-page-title"))
+        fresh(c, dev="r19you03")
+        if sign_in_by_email(c, "asha.k@example.com"):
+            c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you"); time.sleep(0.3)
+            check(text_of(c, ".ru-page-title") == "Hi Asha \U0001F44B", "signed in with no name typed: the name from the email (%r)" % text_of(c, ".ru-page-title"))
+    # ---- 4. Outside India: no Bollywood pack, rupees in millions; today's puzzle the same everywhere ----
+    _cdp.TIMEZONE = "Europe/London"
+    try:
+        with phone() as c:
+            fresh(c, dev="r19uk001")
+            check(c.eval("return Intl.DateTimeFormat().resolvedOptions().timeZone") == "Europe/London", "  (a phone in London)")
+            uk_today = text_of(c, ".ru-today h3")
+            tap(c, "[data-act=topics]", what="More topics"); time.sleep(0.3)
+            packs = c.eval("return [...document.querySelectorAll('[data-pack], [data-topic]')].map(e => e.dataset.pack || e.dataset.topic)")
+            india = c.eval("return [...document.querySelectorAll('.ru-regions .ru-cat')].map(e => e.dataset.deck).filter(d => /^bollywood|^indiabox$/.test(d))")
+            check(not any("bollywood" in (p or "") for p in packs) and india == [], "outside India there is no Bollywood pack or category %s" % india)
+            money = c.eval("return [RankUpEngine.format(1852.44, {kind: 'crore', sig: 4}), RankUpEngine.format(27, {kind: 'crore', sig: 3})]")
+            check(all(m.startswith("₹") and "crore" not in m for m in money), "and rupee crore read as millions and billions %s" % money)
+            same = c.eval("""return fetch('dist/decks-meta.json').then(r => r.json()).then(m => { const E = RankUpEngine;
+              const shown = m.decks.filter(d => !(d.packs || []).includes('bollywood')); let diff = 0;
+              for (let i = 0; i < 400; i++) { const day = E.utcDay(new Date(Date.now() + i * 864e5)); if (E.dailyDeck(m.decks, day).id !== E.dailyDeck(shown, day).id) diff++; }
+              return diff; })""")
+            check(same == 0, "today's puzzle is the same category in and outside India, every day for 400 days (%s differ)" % same)
+    finally:
+        _cdp.TIMEZONE = "Asia/Kolkata"
+    with phone() as c:
+        fresh(c, dev="r19in001")
+        check(text_of(c, ".ru-today h3") == uk_today, "  (and today's is the same name in India: %r)" % uk_today)
+        tap(c, "[data-act=topics]", what="More topics"); time.sleep(0.3)
+        check(c.eval("return document.querySelectorAll('.ru-regions .ru-cat[data-deck^=bollywood]').length") >= 1, "in India the Bollywood categories are there")
+        check(c.eval("return RankUpEngine.format(27, {kind: 'crore', sig: 3})") == "₹27 crore", "  and crore stays crore")
+    # ---- 5. Friend games ----
+    with phone() as a, phone() as b:
+        fresh(a, dev="r19fr001", extra={"fname": "Agosh"}); fresh(b, dev="r19fr002", extra={"fname": "Ravi"})
+        # Blind rank: the tile that had nowhere to go, the board, Your games.
+        to_friends(a); tap(a, "[data-act=blind]", what="Blind rank"); wait_state(a, "blind")
+        tap(a, ".ru-pickrow[data-deck=height]", what="Height"); wait_state(a, "blind-play")
+        dealt = []
+        for slot in range(5):
+            dealt.append(a.eval("return document.querySelector('.ru-blindnow b').textContent"))
+            a.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.25)
+        wait_state(a, "blind-end"); time.sleep(1.0); moment_away(a)
+        val = {c_["label"]: c_["value"] for d_, c_ in CARD.values() if d_ == "height"}
+        truth = sorted(dealt, key=lambda l: -val[l])
+        right = sum(1 for i in range(5) if dealt[i] == truth[i])
+        agony = next((l for k, l in enumerate(dealt) if truth.index(l) < k), None)
+        check(text_of(a, ".ru-agony") == ("%s had nowhere to go" % agony if agony else ""), "the end names the tile whose place was already taken (%r, expected %r)" % (text_of(a, ".ru-agony"), agony))
+        bo = lambda c: c.eval("return [...document.querySelectorAll('.ru-blindboard li')].map(l => l.querySelector('b').textContent + ' ' + l.querySelector('.sc').textContent)")
+        check(bo(a) == ["You %d of 5" % right], "a board under the five: you, so far %s" % bo(a))
+        catch(a); tap(a, "[data-act=blind-share]", what="Challenge friends"); link = local((sent(a) or "").split("\n")[-1])
+        b.goto(link, settle=1.5); wait_state(b, "blind-play")
+        bdealt = []
+        for slot in (4, 3, 2, 1, 0):
+            bdealt.append(b.eval("return document.querySelector('.ru-blindnow b').textContent"))
+            b.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.25)
+        wait_state(b, "blind-end"); time.sleep(1.0); moment_away(b)
+        bplaced = {4 - k: l for k, l in enumerate(bdealt)}
+        bright = sum(1 for i in range(5) if bplaced[i] == truth[i])
+        rows = [("You", bright), ("Agosh", right)]
+        rows.sort(key=lambda x: -x[1])  # best first; a tie keeps the earlier player first
+        if bright == right: rows = [("Agosh", right), ("You", bright)]
+        check(bo(b) == ["%s %d of 5" % r for r in rows], "a friend's board: everyone who played the same five, best first %s" % bo(b))
+        key = (store(b, "blinds") or [{}])[0].get("code")
+        b.goto(link, settle=1.5); wait_state(b, "blind-play")
+        # The second try scores differently from the first (every tile right, or every tile wrong if the first was perfect),
+        # so a board that took the second try would show it.
+        for _ in range(5):
+            l = b.eval("return document.querySelector('.ru-blindnow b').textContent")
+            slot = truth.index(l) if bright < 5 else (truth.index(l) + 1) % 5
+            b.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.25)
+        wait_state(b, "blind-end"); time.sleep(0.8); moment_away(b, 1.0)
+        st_, got = rpc("get_blind", {"key": key, "dev": "r19fr002"})
+        mine = [x for x in (got or []) if x.get("me")]
+        check(st_ == 200 and len(got) == 2 and mine and mine[0]["score"] == bright, "a second try doesn't count: a device's first play stays on the board (%s)" % got)
+        to_friends(a)
+        check(a.eval("return !!document.querySelector('.ru-partymine [data-blind]')"), "Your games lists the Blind rank you sent")
+        tap(a, ".ru-partymine [data-blind]", what="that Blind rank"); wait_state(a, "blind-board"); time.sleep(0.8)
+        check(any(r.startswith("Ravi") for r in bo(a)) and len(bo(a)) == 2, "  and opens its board, with Ravi on it %s" % bo(a))
+        # Opinions: the biggest disagreement first.
+        to_friends(a); tap(a, "[data-act=blind]", what="Blind rank"); wait_state(a, "blind")
+        tap(a, ".ru-blindkind [data-kind=taste]", what="Opinions"); tap(a, ".ru-tasterow[data-taste=food]", what="Your favourite foods"); wait_state(a, "blind-play")
+        apos, tdealt = {}, []
+        for slot in (0, 1, 2, 3, 4):
+            l = a.eval("return document.querySelector('.ru-blindnow b').textContent"); tdealt.append(l); apos[l] = slot + 1
+            a.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.25)
+        wait_state(a, "blind-end"); moment_away(a, 1.0); catch(a); tap(a, "[data-act=taste-share]", what="Compare with friends"); tlink = local((sent(a) or "").split("\n")[-1])
+        b.goto(tlink, settle=1.5); wait_state(b, "blind-play")
+        bpos = {}
+        for slot in (4, 1, 2, 3, 0):
+            l = b.eval("return document.querySelector('.ru-blindnow b').textContent"); bpos[l] = slot + 1
+            b.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.25)
+        wait_state(b, "blind-end"); time.sleep(0.4); moment_away(b, 1.0)
+        border = sorted(bpos, key=lambda l: bpos[l])
+        worst = max(border, key=lambda l: abs(bpos[l] - apos[l]))  # max() keeps the first of a tie, as the page does
+        want = "%s: you put it number %d, Agosh put it number %d" % (worst, bpos[worst], apos[worst])
+        check(text_of(b, ".ru-agony") == want, "comparing opinions starts with the biggest disagreement (%r, expected %r)" % (text_of(b, ".ru-agony"), want))
+        shot(b, "final-r19-taste-gap")
+        # How well do you know me: warm line, Tell <name> my score first.
+        to_friends(a); tap(a, "[data-act=quiz]", what="How well do you know me"); wait_state(a, "quiz-make")
+        for i in (1, 0, 2, 3): tapn(a, i); time.sleep(0.1)
+        tap(a, "[data-act=quiz-make]", what="Make my quiz"); wait_state(a, "quiz", 4)
+        code = (store(a, "quizzes") or [{}])[0].get("code")
+        b.goto(BASE + "?quiz=" + code, settle=1.5); wait_state(b, "quiz-answer")
+        for i in (0, 1, 2, 3): tapn(b, i); time.sleep(0.1)
+        tap(b, "[data-act=quiz-done]", what="Done: see my score"); wait_state(b, "quiz", 4); time.sleep(0.3)
+        check(text_of(b, ".ru-x-big") == "8 of 10" and text_of(b, ".ru-x-center .ru-sub") == "Basically Agosh's twin", "8 of 10 reads warm: %r" % text_of(b, ".ru-x-center .ru-sub"))
+        btns = b.eval("return [...document.querySelectorAll('.ru-x-buttons .ru-btn')].map(x => x.dataset.act + (x.classList.contains('ru-btn-primary') ? '*' : ''))")
+        check(btns == ["quiz-tell*", "quiz-own"] and text_of(b, "[data-act=quiz-tell]") == "Tell Agosh my score", "the friend's first button tells Agosh the score %s" % btns)
+        catch(b); tap(b, "[data-act=quiz-tell]", what="Tell Agosh my score"); told = sent(b) or ""
+        check("I got 8 of 10 on Agosh's" in told and "quiz=" + code in told, "  with the score and the link (%r)" % told.replace("\n", " / "))
+        # Call it, ready-made events: never a stranger's name; the crowd once calls close; your place after the result.
+        to_friends(a); tap(a, "[data-act=call]", what="Call it"); wait_state(a, "call-home"); time.sleep(0.8)
+        tap(a, ".ru-event[data-call=epl2027]", what="the Premier League event"); wait_state(a, "callit"); time.sleep(0.3)
+        check(not a.eval("return !!document.querySelector('.ru-x-banner')") and "Premier League 2026–27" in text_of(a, ".ru-callq"), "an event asks its own question, with no one's name on it")
+        for i in (0, 1, 2, 3): tapn(a, i); time.sleep(0.1)
+        tap(a, "[data-act=call-lock]", what="Lock my call"); time.sleep(1.0)
+        check("Your call" in text_of(a) and "Called by" not in text_of(a), "  once called: your call, and no list of who else called it")
+        b.goto(BASE + "?call=epl2027", settle=1.5); wait_state(b, "callit")
+        for i in (1, 0, 3, 2): tapn(b, i); time.sleep(0.1)
+        tap(b, "[data-act=call-lock]", what="Ravi locks his call"); time.sleep(1.0)
+        check("Agosh" not in text_of(b, ".ru") and not b.eval("return !!document.querySelector('.ru-crowd')"), "a stranger never sees Agosh's name or call; no crowd before calls close")
+        # The server itself never sends an event's names or anyone else's call (the screen hiding them is not enough).
+        st_, ev = rpc("get_call", {"code": "epl2027", "dev": "r19fr002"})
+        check(st_ == 200 and ev.get("names") == [] and ev.get("calls") is None and ev.get("count") == 2, "  the server sends no names and no one else's call for an event (%s)" % {k: (ev or {}).get(k) for k in ("names", "calls", "count")})
+        a_ord = [0, 1, 2, 3, 4]; b_ord = [1, 0, 3, 2, 4]
+        sql("update calls set closes_at = now() - interval '1 minute' where code = 'epl2027'")
+        b.goto(BASE + "?call=epl2027", settle=1.5); wait_state(b, "callit"); time.sleep(0.4)
+        items = DECK_EVENTS["epl2027"]
+        avg = {i: (a_ord.index(i) + b_ord.index(i)) / 2 for i in range(5)}
+        crowd = [items[i] for i in sorted(range(5), key=lambda i: (avg[i], i))]
+        got = b.eval("return [...document.querySelectorAll('.ru-crowd .ru-item .nm')].map(e => e.textContent)")
+        check(got == crowd and "Agosh" not in text_of(b, ".ru"), "once calls close: the crowd's order (each by its average place), still no names %s" % got)
+        st_, ev = rpc("get_call", {"code": "epl2027", "dev": "r19fr002"})
+        check(st_ == 200 and ev.get("names") == [] and ev.get("calls") is None and ev.get("crowd") == sorted(range(5), key=lambda i: (avg[i], i)),
+              "  and the server sends the crowd's order, still no names or calls (%s)" % {k: (ev or {}).get(k) for k in ("names", "calls", "crowd")})
+        shot(b, "final-r19-event-crowd")
+        st_, bad = rpc("settle_event", {"secret": "wrong", "code": "epl2027", "result": [0, 1, 2, 3, 4]})
+        check(st_ >= 400, "an event's result needs the dashboard's key (%s)" % st_)
+    result = [1, 0, 2, 3, 4]
+    with Chrome(1280, 900) as d:
+        d.goto(BASE + "analytics.html#key=" + COUNTS_KEY, settle=2.5)
+        evs = d.eval("return [...document.querySelectorAll('.ev')].map(e => e.dataset.ev)")
+        check(sorted(evs) == ["epl2027", "films2026", "ipl2027"], "the dashboard lists the events %s" % evs)
+        for i in result: d.eval("document.querySelector('.ev[data-ev=epl2027] .evopt[data-i=\"%d\"]').click(); return 1" % i); time.sleep(0.1)
+        d.eval("document.querySelector('.ev[data-ev=epl2027] [data-act=ev-save]').click(); return 1"); time.sleep(2.0)
+        st_, ev = rpc("get_call", {"code": "epl2027", "dev": "r19fr001"})
+        check(st_ == 200 and ev.get("settled") and ev.get("result") == result, "the result entered once on the dashboard settles the event (%s)" % (ev or {}).get("result"))
+        check("Result: 1. Manchester City" in d.eval("return document.querySelector('.ev[data-ev=epl2027]').innerText"), "  and the dashboard shows it decided")
+    pts = lambda o: sum(3 if o.index(i) == result.index(i) else 1 if abs(o.index(i) - result.index(i)) == 1 else 0 for i in range(5))
+    with phone() as a:
+        fresh(a, dev="r19fr001", extra={"fname": "Agosh"})
+        a.goto(BASE + "?call=epl2027", settle=1.5); wait_state(a, "callit"); time.sleep(0.4)
+        pa, pb = pts(a_ord), pts(b_ord)
+        place_ = 1 + (1 if pb > pa else 0)
+        check(text_of(a, ".ru-callmine .ru-x-big") == "%d of 15 points" % pa and text_of(a, ".ru-callmine .ru-sub") == "Number %d of 2 players" % place_,
+              "after the result: your points and your place among everyone (%r, %r)" % (text_of(a, ".ru-callmine .ru-x-big"), text_of(a, ".ru-callmine .ru-sub")))
+        check("Ravi" not in text_of(a, ".ru") and not a.eval("return !!document.querySelector('.ru-board-list')"), "  and still no stranger's name or table")
+        st_, ev = rpc("get_call", {"code": "epl2027", "dev": "r19fr001"})
+        tb = (ev or {}).get("table") or []
+        check(st_ == 200 and len(tb) == 1 and tb[0].get("me") and tb[0].get("points") == pa and ev.get("names") == [] and ev.get("rank") == place_,
+              "  the server's table for an event holds only your own row (%s)" % tb)
+        shot(a, "final-r19-event-result")
+        # Put the event back as it ships, for the parts that run after this one.
+        sql("delete from call_picks where code = 'epl2027'; update calls set result = null, settled_at = null, closes_at = '2027-01-01T00:00:00Z' where code = 'epl2027'")
+        # Your own call: when its closing time passes, Friends asks you to enter the result.
+        to_friends(a); tap(a, "[data-act=call]", what="Call it"); wait_state(a, "call-home"); time.sleep(0.5)
+        tap(a, "[data-act=call-own]", what="Make your own call"); wait_state(a, "call-make")
+        type_in(a, "input.ru-in", "Who wins the cup?")
+        for k, o in enumerate(["India", "Australia", "England"]): type_in(a, ".ru-callopts input:nth-child(%d)" % (k + 1), o)
+        a.eval("const d = new Date(Date.now() + 2 * 864e5); const e = document.querySelector('[data-act=call-closes]'); e.value = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); e.dispatchEvent(new Event('input', {bubbles: true})); return 1")
+        tap(a, "[data-act=call-next]", what="Next: your call")
+        for i in (0, 1): tapn(a, i); time.sleep(0.1)
+        tap(a, "[data-act=call-make]", what="Lock my call"); wait_state(a, "callit", 4)
+        to_friends(a)
+        check(not a.eval("return !!document.querySelector('.ru-partymine [data-due]')"), "before its closing time, no reminder")
+        calls = store(a, "calls") or []
+        cc = calls[0]["code"]; calls[0]["closes"] = "2026-01-01T00:00:00.000Z"; put(a, "calls", calls)
+        sql("update calls set closes_at = now() - interval '1 minute' where code = '%s'" % cc)
+        to_friends(a)
+        first = a.eval("const r = document.querySelector('.ru-partymine .ru-row'); return r ? [r.dataset.due || '', r.classList.contains('hot'), r.innerText] : null")
+        check(first and first[0] == "true" and first[1] and "Enter the result" in first[2], "once it has closed, Your games puts Enter the result first %s" % first)
+        tap(a, ".ru-partymine [data-due]", what="Enter the result"); wait_state(a, "callit"); time.sleep(0.5)
+        check(a.eval("return !!document.querySelector('[data-act=call-result]')"), "  which opens the call, ready for the result")
+    # ---- 6. The first screen before every tile is in (point 15: "load faster without compromising quality") ----
+    with phone() as c:
+        c.send("Network.enable"); c.send("Network.setBlockedURLs", urls=["*dist/decks.json*", "*.cards.json*"])
+        fresh(c, dev="r19slow1")
+        fan = c.eval("return [...document.querySelectorAll('.ru-tfan .tc b')].map(b => b.textContent)")
+        check(ru_state(c) == "home" and len(fan) == 3 and all(fan) and c.eval("return document.querySelectorAll('.ru-poster').length") >= 4,
+              "with every category's tiles still to come, the home is whole: today's three tiles and the topics %s" % fan)
+        c.eval("document.querySelector('[data-play=daily]').click(); const p = document.querySelector('.ru-psheet'); p.querySelector('.ru-psway[data-way=classic]').click(); p.querySelector('.ru-psplay').click(); return 1")
+        check(wait_state(c, "ready", 4), "  and today's puzzle starts at once: its own tiles came first")
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
+        c.eval(go_js("speed")); time.sleep(0.3)
+        waiting = c.eval("return document.querySelector('.ru').dataset.waiting !== undefined")
+        time.sleep(4.0)
+        check(waiting and ru_state(c) != "ready" and c.eval("return document.querySelector('.ru').dataset.waiting === undefined"),
+              "another category waits for its tiles (a thin bar), and a failed download stops waiting rather than hanging")
+        c.send("Network.setBlockedURLs", urls=[])
+        c.eval(go_js("speed")); ok = wait_state(c, "ready", 6)
+        check(ok and CARD[board(c)["hand"]][0] == "speed", "  the next tap tries again, and the game starts once the tiles are in")
+        # Another language: the home's words and today's tiles come first; every other tile's words later.
+        c.send("Network.setBlockedURLs", urls=["*dist/decks.json*", "*.cards.json*"])
+        fresh(c, dev="r19slow2", extra={"lang": "de"})
+        tid = c.eval("return fetch('dist/decks-meta.json').then(r => r.json()).then(m => RankUpEngine.dailyDeck(m.decks, RankUpEngine.utcDay()).id)")
+        de = json.load(open(os.path.join(REPO, "i18n", "de.json")))["decks"].get(tid, {}).get("cards", {})
+        fan = c.eval("return [...document.querySelectorAll('.ru-tfan .tc b')].map(b => b.textContent)")
+        check(c.eval("return document.documentElement.lang") == "de" and fan and all(f in {v[0] for v in de.values()} for f in fan),
+              "in German, today's tiles are in German before any other tile's words have come %s" % fan)
+        c.send("Network.setBlockedURLs", urls=[])
+    # ---- 7. The hand on a first game, from every way in (point 7: "the tutorial sometimes not showing at the first open") ----
+    with phone() as a, phone() as b:
+        fresh(a, dev="r19ch001"); play_way(a, "classic", "height"); wait_state(a, "ready")
+        for _ in range(12):
+            if ru_state(a) == "over": break
+            place(a, False, 0.9)
+        wait_state(a, "over", 4); time.sleep(0.8); moment_away(a)
+        catch(a); tap(a, "[data-act=share]", what="Challenge"); link = local((sent(a) or "").split()[-1])
+        fresh(b, dev="r19ch002", url=link); t0 = time.time()
+        while time.time() - t0 < 6 and not b.eval("return !!document.querySelector('[data-act=accept]')"): time.sleep(0.1)
+        b.eval("document.querySelector('[data-act=accept]').click(); return 1"); wait_state(b, "ready"); time.sleep(1.4)
+        check(b.eval(hand), "a first game from a friend's challenge shows the hand")
+        fresh(a, dev="r19rm001"); fresh(b, dev="r19rm002")
+        code = _room(a, "classic", "height"); _join(b, "Ravi", code)
+        if _both_start(a, b, "ready"):
+            time.sleep(1.4)
+            check(b.eval(hand), "a first game in Play together shows the hand")
+    with Chrome(1280, 860) as c:
+        fresh(c, dev="r19pc001"); play_way(c, "classic", "height"); wait_state(c, "ready"); time.sleep(1.4)
+        check(c.eval(hand), "a first game on a computer shows the hand")
+        shot(c, "final-r19-hand-computer")
+    was = _cdp.INIT_SCRIPT
+    _cdp.INIT_SCRIPT = (was or "") + "; const __mm = window.matchMedia.bind(window); window.matchMedia = (q) => /display-mode: standalone/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } : __mm(q);"
+    try:
+        with phone() as c:
+            fresh(c, dev="r19app01")
+            check(c.eval("return matchMedia('(display-mode: standalone)').matches"), "  (the installed app)")
+            play_way(c, "classic", "height"); wait_state(c, "ready"); time.sleep(1.4)
+            check(c.eval(hand), "a first game in the installed app shows the hand")
+    finally: _cdp.INIT_SCRIPT = was
+
+# The ready-made events' options (supabase/migrations/20261113000002_round19_friend_games.sql).
+DECK_EVENTS = {"epl2027": ["Arsenal", "Manchester City", "Liverpool", "Chelsea", "Brighton"]}
+
+
+PARTS = {"round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
 JS = os.path.join(REPO, "dist", "rankup.js")
 CSS = os.path.join(REPO, "dist", "rankup.css")
 FAULTS = [
+    # Round 19 (13 Nov 2026).
+    ("an event lists every stranger who called it", "sqlfn", ("create or replace function private.call_view", "'names', case when c.kind = 'event' then '[]'::jsonb else", "20261113000002_round19_friend_games.sql"), "'names', case when false then '[]'::jsonb else", "round19"),
+    ("an event shows everyone's table, names and all", "sqlfn", ("create or replace function private.call_view", "and (c.kind <> 'event' or p.dev = p_dev)", "20261113000002_round19_friend_games.sql"), "", "round19"),
+    ("an event shows everyone's calls once calls close", "sqlfn", ("create or replace function private.call_view", "'calls', case when c.kind <> 'event' and c.result is null", "20261113000002_round19_friend_games.sql"), "'calls', case when c.result is null", "round19"),
+    ("a second Blind rank try replaces the first on the board", "sqlfn", ("create or replace function public.play_blind", "on conflict do nothing", "20261113000002_round19_friend_games.sql"), "on conflict (key, dev) do update set score = excluded.score", "round19"),
+    ("Keep going is gone after today's Classic", JS, 'mode === "daily" && !this.daily.past ? this.keepGoing("classic", deck) : null,', "null,", "round19"),
+    ("Keep going is gone after today's Rush", JS, 'o.keep && this.keepGoing ? this.keepGoing("rush", o.keep) : null,', "null,", "round19"),
+    ("today's Play skips the choice of mode and difficulty", JS, "onclick: () => (going ? this.start(deck, true, { level: going }) : this.dailySheet(false)) });", "onclick: () => this.start(deck, true) });", "round19"),
+    ("new players start with no freezes", JS, "s = { n: 0, last: null, best: 0, freezes: FREEZE_MAX,", "s = { n: 0, last: null, best: 0, freezes: 0,", "round19"),
+    ("the Bollywood pack shows outside India", JS, 'const INDIA_ONLY = ["bollywood"];', "const INDIA_ONLY = [];", "round19"),
+    ("a game waits for every tile, even today's", JS, "if (this.cardsAll === false && !(deck && deck.cards && deck.cards.length)) {", "if (this.cardsAll === false) {", "round19"),
+    ("the home's topics never follow what you play", JS, "if (played < 3) return HOME_TOPICS;", "return HOME_TOPICS;", "round19"),
+    ("the tile that had nowhere to go is the wrong one", JS, "const t = truth.indexOf(c); return dealt.slice(0, k).some(", "const t = truth.indexOf(c); return dealt.slice(0, k + 1).some(", "round19"),
+    ("a category's note replaces its two ends again", JS, "function rangeOf(d) { return d.range || ", "function rangeOf(d) { return d.scope || d.range || ", "round19"),
     ("Blind rank scores every slot right", JS, "const truth = slots.slice().sort((a, b) => b.value - a.value)", "const truth = slots.slice()", "friendgames"),
     ("Blind rank's end shows the true order again, not yours", JS, 'slots.map((c, i) => h("div", { class: "ru-htile", "data-id": c.id, "data-slot": String(i) }', 'truth.map((c, i) => h("div", { class: "ru-htile", "data-id": c.id, "data-slot": String(i) }', "friendgames"),
     ("a call takes calls after its closing time", "sqlfn", ("create or replace function public.pick_call", "if c.closes_at is not null and now() >= c.closes_at then raise exception 'locked' using errcode = '22023'; end if;", "20261113000001_call_lock.sql"), "", "friendgames"),
@@ -2618,7 +2984,7 @@ FAULTS = [
     ("the friend sheet has no way back to Play", JS, 'head(tx("Play with friends"), o.back ? () => { close(); o.back(); } : null)', 'head(tx("Play with friends"))', "history"),
     ("the home's heading is Put things in order again", JS, 'h("h2", { class: "ru-home-title", text: tx("Today\'s puzzle") })', 'h("h2", { class: "ru-home-title", text: tx("Put things in order") })', "ways"),
     ("Google's sign-in button is back", JS, 'h("div", { class: "ru-addrow" }, email, send),', 'h("button", { class: "ru-btn ru-google", type: "button", "data-act": "google", text: tx("Continue with Google") }), h("div", { class: "ru-addrow" }, email, send),', "account"),
-    ("the medal case lists every category again", JS, "const items = played.slice(0, CASE_SHORT)", "const items = played.slice(0, 999)", "coach"),
+    ("the medal box shows more than one row of icons", JS, "const row = seen.concat(rest).slice(0, 5).map(", "const row = seen.concat(rest).slice(0, 12).map(", "coach"),
     ("World Tour's score is back on You", JS, 'best(tx("Classic"), this.bestFor(lv), tx("in a row")), best(tx("Rush")', 'best(tx("Classic"), this.bestFor(lv), tx("in a row")), best(tx("World Tour"), this.tourBest(lv), tx("tiles right")), best(tx("Rush")', "coach"),
     ("the first game teaches nothing", JS, "if (!this.moves.length) this.coachClassic();", "", "coach"),
     ("the line takes touches from the game", CSS, ".ru-coach { position: absolute; inset: 0; pointer-events: none;", ".ru-coach { position: absolute; inset: 0; pointer-events: auto;", "coach"),
@@ -2665,7 +3031,7 @@ FAULTS = [
     ("a closed share sheet still counts a share", JS, 'await navigator.share({ text: all }); went(); return; }', 'went(); await navigator.share({ text: all }); return; }', "counts"),
     ("Hard has no colour of its own", CSS, '.ru[data-world="hard"] {', '.ru[data-world="never"] {', "worlds_quick"),
     ("a topic opens every category", JS, 'h("div", { class: "ru-tgrid", "data-topic": key }, t.decks.map(', 'h("div", { class: "ru-tgrid", "data-topic": key }, this.decks.map(', "ways"),
-    ("today's tiles show their numbers before you play", JS, 'h("i", { text: result ? E.format(c.value, deck.format) : "?" })', 'h("i", { text: E.format(c.value, deck.format) })', "ways"),
+    ("today's tiles show their numbers before you play", JS, 'h("i", { text: open ? E.format(c.value, deck.format) : "?" })', 'h("i", { text: E.format(c.value, deck.format) })', "ways"),
     ("every category goes the same colour", JS, '"--cc:" + k[0]', '"--cc:#3B22B0"', "worlds_quick"),
     ("a moment never ends", JS, 'if (this.once("__end", s.dur)) { const r = s.resolve; r(); return; }', '', "fire"),
     ("results share as ticks again", JS, 'ok ? "\\u{1F7E9}"', 'ok ? "x"', "streak3"),
@@ -2680,13 +3046,13 @@ FAULTS = [
     ("Rush with friends deals different pairs", JS, 'const seed = o.seed || newSeed(), scope = deck0 ? deck0.id : "all", given', 'const seed = newSeed(), scope = deck0 ? deck0.id : "all", given', "rooms"),
     ("a finished game can still change its score", "sqlfn", ("create or replace function public.room_update", "score = case when p.state = 'done' then p.score else greatest(p.score, room_update.score) end", "20261109000000_rooms.sql"), "score = room_update.score", "room_rules"),
     ("two players can have one name", "sqlfn", ("create or replace function public.join_room", "raise exception 'taken' using errcode = '23505';", "20261109000000_rooms.sql"), "null;", "room_rules"),
-    ("pass the phone deals each player new tiles", JS, "r.players[r.at].tiles = res.tiles;", "r.players[r.at].tiles = res.tiles; r.seed++;", "passphone"),
     ("a tile stays in English", JS, "card.label = polish(x[0] || card.label);", "", "langs"),
     ("numbers keep English formatting", JS, "if (root.RankUpEngine) root.RankUpEngine.setLocale(I.format);", "", "langs"),
     ("the phone's language is ignored", JS, "const code = saved && LANGS.some((x) => x.code === saved) ? saved : I.device();", 'const code = saved && LANGS.some((x) => x.code === saved) ? saved : "en";', "langs"),
     ("the difficulty no longer colours the app", JS, "el.dataset.world = this.playLvl || this.level();", "el.dataset.world = \"normal\";", "ways"),
     ("a long word on a poster is broken in two", JS, 'if (n) fitName(n, 15); if (l) fitName(l, 10);', '', "round9"),
-    ("today's box cuts a word in two again", CSS, 'html:not([lang="en"]) .ru-today .ru-btn-primary { padding: 0 13px; font-size: 16px; }', 'html:not([lang="en"]) .ru-today .ru-btn-primary { padding: 0 34px; font-size: 19px; }', "langs_wide"),
+    # (Round 19: "today's box cuts a word in two again" retired with the box it guarded. Today's card D stretches its button
+    # across the card: the planted 19 px text and 34 px padding broke nothing in any language at 320 or 360 wide.)
     ("a long name is cut on the road's tiles", JS, 'if (entry.card.label.length > 15) fitName(it.el.querySelector(".l"), MIN_LABEL_PX);', "", "names_fit"),
     ("a long name is cut in the tray", JS, 'if (nm) { fitName(nm, MIN_HAND_PX);', 'if (nm) {', "names_fit"),
     ("a count with no number is stored as 100000", "sqlfn", ("create or replace function public.count_event", "case when n is null then null else greatest(-1, least(n, 100000)) end", "20261110000001_measure.sql"), "greatest(-1, least(n, 100000))", "counts"),
@@ -2748,6 +3114,17 @@ def faults():
             fn = src[start_:src.index("end $$;", start_) + len("end $$;")]
             fn = fn.replace("raise exception 'taken' using errcode = '23505';", "null;")
             out = sql(fn)
+        elif where in (JS, CSS):
+            # Since Round 19 the game ships minified: a fault goes into its source file and the game is built again, so what
+            # is tested is what ships. (Never run this beside another suite: it rebuilds the files they read.)
+            kind = ".js" if where == JS else ".css"
+            srcs = [os.path.join(REPO, "src", f) for f in sorted(os.listdir(os.path.join(REPO, "src"))) if f.endswith(kind)]
+            src = next((f for f in srcs if old in open(f).read()), None)
+            if not src:
+                check(False, "fault '%s' could not be planted" % what); caught.append((what, False)); continue
+            restore = [(src, open(src).read())]
+            open(src, "w").write(restore[0][1].replace(old, new, 1))
+            subprocess.run(["node", "scripts/build.mjs"], cwd=REPO, stdout=subprocess.DEVNULL, check=True)
         else:
             text = open(where).read()
             if old not in text:
@@ -2761,6 +3138,7 @@ def faults():
         finally:
             if restore:
                 for c, was_text in restore: open(c, "w").write(was_text)
+                if where in (JS, CSS): subprocess.run(["node", "scripts/build.mjs"], cwd=REPO, stdout=subprocess.DEVNULL, check=True)
         caught.append((what, len(FAIL) > 0))
         print("   planted: %s -> %s" % (what, "CAUGHT (%d checks failed)" % len(FAIL) if FAIL else "NOT CAUGHT"))
     stop_server()

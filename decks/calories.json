@@ -241,7 +241,7 @@
   {
    "id": "calories-25",
    "label": "Guacamole",
-   "detail": "One serving of the Mexican avocado dip",
+   "detail": "A fifth of a bowl made with two avocados",
    "value": 130,
    "source": "https://www.recipetineats.com/best-ever-authentic-guacamole/",
    "known": 2,
@@ -258,7 +258,7 @@
   {
    "id": "calories-27",
    "label": "Whole milk",
-   "detail": "One cup",
+   "detail": "A 240 ml glass",
    "value": 149,
    "source": "https://fdc.nal.usda.gov/food-details/171265/nutrients",
    "known": 1,
@@ -364,7 +364,7 @@
   {
    "id": "calories-38",
    "label": "Mapo tofu",
-   "detail": "One serving of the spicy Sichuan dish",
+   "detail": "One serving of the spicy Sichuan dish, no rice",
    "value": 335,
    "source": "https://thewoksoflife.com/ma-po-tofu-real-deal/",
    "known": 3,
@@ -373,7 +373,7 @@
   {
    "id": "calories-39",
    "label": "Baklava",
-   "detail": "One piece of the honeyed nut pastry",
+   "detail": "One 80 g piece of the honeyed nut pastry",
    "value": 352,
    "source": "https://fdc.nal.usda.gov/food-details/2708044/nutrients",
    "known": 2,
@@ -390,7 +390,7 @@
   {
    "id": "calories-41",
    "label": "Butter chicken",
-   "detail": "One serving of the Indian curry",
+   "detail": "A 310 g serving of the Indian curry, no rice or naan",
    "value": 402,
    "source": "https://www.recipetineats.com/butter-chicken/",
    "known": 2,
