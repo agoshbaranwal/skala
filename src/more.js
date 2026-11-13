@@ -1025,24 +1025,32 @@
 
   const MIN = 3, MAX = 6;
   const READY = [
-    { india: true, q: "Best SRK film", items: ["Dilwale Dulhania Le Jayenge", "Kuch Kuch Hota Hai", "Swades", "Chak De! India", "Kal Ho Naa Ho"] },
-    { india: true, q: "Best mango", items: ["Alphonso", "Dasheri", "Langra", "Kesar", "Chausa"] },
-    { india: true, q: "Best street food", items: ["Pani puri", "Vada pav", "Momos", "Chole bhature", "Pav bhaji"] },
-    { india: true, q: "Best Indian sweet", items: ["Gulab jamun", "Rasgulla", "Jalebi", "Kaju katli", "Rasmalai"] },
-    { india: true, q: "Best biryani", items: ["Hyderabadi", "Lucknowi", "Kolkata", "Malabar", "Ambur"] },
-    { india: true, q: "Best India captain", items: ["MS Dhoni", "Virat Kohli", "Sourav Ganguly", "Rohit Sharma", "Kapil Dev"] },
-    { india: true, q: "Best tea-time snack", items: ["Samosa", "Pakora", "Biscuits", "Mathri", "Bread pakora"] },
-    { get q() { return tx("Best Friends character"); }, items: ["Rachel", "Monica", "Phoebe", "Joey", "Chandler", "Ross"] },
-    { get q() { return tx("Best season"); }, get items() { return [tx("Summer")].concat(I.lang === "en" ? ["Monsoon"] : [], [tx("Winter"), tx("Spring"), tx("Autumn")]); } },
-    { get q() { return tx("Best way to travel"); }, get items() { return [tx("Train"), tx("Flight"), tx("Road trip"), tx("Bus"), tx("Bike")]; } },
-    { get q() { return tx("Best pizza topping"); }, get items() { return [I.lang === "en" ? "Paneer" : tx("Extra cheese"), tx("Mushroom"), tx("Pepperoni"), tx("Olives"), tx("Pineapple")]; } },
-    { get q() { return tx("Worst chore"); }, get items() { return [tx("Washing dishes"), tx("Laundry"), tx("Ironing"), tx("Cleaning the bathroom"), tx("Making the bed")]; } },
-    { get q() { return tx("Best ice cream flavour"); }, get items() { return [tx("Chocolate"), tx("Vanilla"), tx("Strawberry"), tx("Pistachio"), tx("Mint")]; } },
-    { get q() { return tx("Best day of the week"); }, get items() { return [tx("Friday"), tx("Saturday"), tx("Sunday"), tx("Monday")]; } },
-    { get q() { return tx("Best kind of film"); }, get items() { return [tx("Comedy"), tx("Action"), tx("Horror"), tx("Romance"), tx("Thriller")]; } },
-    { get q() { return tx("Best breakfast"); }, get items() { return [tx("Eggs"), tx("Pancakes"), tx("Cereal"), tx("Toast"), tx("Fruit")]; } }
+    { id: "srk", india: true, q: "Best SRK film", items: ["Dilwale Dulhania Le Jayenge", "Kuch Kuch Hota Hai", "Swades", "Chak De! India", "Kal Ho Naa Ho"] },
+    { id: "mango", india: true, q: "Best mango", items: ["Alphonso", "Dasheri", "Langra", "Kesar", "Chausa"] },
+    { id: "street", india: true, q: "Best street food", items: ["Pani puri", "Vada pav", "Momos", "Chole bhature", "Pav bhaji"] },
+    { id: "sweet", india: true, q: "Best Indian sweet", items: ["Gulab jamun", "Rasgulla", "Jalebi", "Kaju katli", "Rasmalai"] },
+    { id: "biryani", india: true, q: "Best biryani", items: ["Hyderabadi", "Lucknowi", "Kolkata", "Malabar", "Ambur"] },
+    { id: "captain", india: true, q: "Best India captain", items: ["MS Dhoni", "Virat Kohli", "Sourav Ganguly", "Rohit Sharma", "Kapil Dev"] },
+    { id: "teatime", india: true, q: "Best tea-time snack", items: ["Samosa", "Pakora", "Biscuits", "Mathri", "Bread pakora"] },
+    { id: "friends", get q() { return tx("Best Friends character"); }, items: ["Rachel", "Monica", "Phoebe", "Joey", "Chandler", "Ross"] },
+    { id: "season", get q() { return tx("Best season"); }, get items() { return [tx("Summer")].concat(I.lang === "en" ? ["Monsoon"] : [], [tx("Winter"), tx("Spring"), tx("Autumn")]); } },
+    { id: "travel", get q() { return tx("Best way to travel"); }, get items() { return [tx("Train"), tx("Flight"), tx("Road trip"), tx("Bus"), tx("Bike")]; } },
+    { id: "pizza", get q() { return tx("Best pizza topping"); }, get items() { return [I.lang === "en" ? "Paneer" : tx("Extra cheese"), tx("Mushroom"), tx("Pepperoni"), tx("Olives"), tx("Pineapple")]; } },
+    { id: "chore", get q() { return tx("Worst chore"); }, get items() { return [tx("Washing dishes"), tx("Laundry"), tx("Ironing"), tx("Cleaning the bathroom"), tx("Making the bed")]; } },
+    { id: "icecream", get q() { return tx("Best ice cream flavour"); }, get items() { return [tx("Chocolate"), tx("Vanilla"), tx("Strawberry"), tx("Pistachio"), tx("Mint")]; } },
+    { id: "day", get q() { return tx("Best day of the week"); }, get items() { return [tx("Friday"), tx("Saturday"), tx("Sunday"), tx("Monday")]; } },
+    { id: "film", get q() { return tx("Best kind of film"); }, get items() { return [tx("Comedy"), tx("Action"), tx("Horror"), tx("Romance"), tx("Thriller")]; } },
+    { id: "breakfast", get q() { return tx("Best breakfast"); }, get items() { return [tx("Eggs"), tx("Pancakes"), tx("Cereal"), tx("Toast"), tx("Fruit")]; } }
   ];
   const readyLists = () => READY.filter((r) => !r.india || I.lang === "en");
+  /* Blind rank's opinions half (Round 18, his pick B: "opinions (5 snacks) are compared with your friends'"): the lists
+   * people rank by taste. A link carries a list's id and item numbers, so only lists whose items are the same in every
+   * language (seasons and pizza toppings change with it), with five things or more. all: the Indian lists in any language,
+   * for a link from someone playing in English. */
+  const tastes = (all) => LISTS.map((l) => ({ id: l.id, get title() { return tx("Your {what}", { what: l.what }); }, get items() { return l.items; } }))
+    .concat(READY.filter((r) => r.id !== "season" && r.id !== "pizza" && (all || !r.india || I.lang === "en")).map((r) => ({ id: r.id, get title() { return r.q; }, get items() { return r.items; } })))
+    .filter((t) => t.items.length >= 5);
+  T._.tastes = tastes; // for src/party.js
   const ideas = () => [tx("Where shall we eat tonight?"), tx("Which film tonight?"), tx("Where should we go on the trip?"), I.lang === "en" ? "Best biryani place in town" : tx("Best pizza place in town")];
   const offline = () => tx("Couldn't connect, try again");
 

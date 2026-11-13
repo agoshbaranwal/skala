@@ -112,7 +112,7 @@
   const NAMES = { daily: "Today's puzzle", classic: "Classic", tour: "World Tour", challenge: "A friend's challenge", pack: "A fan pack's link", practice: "Practice", rush: "Rush", tot: "Two cards, no clock (until 11 Nov)",
     knowme: "Know me", "knowme-score": "Know me score", "settle-make": "Settle it, started", "settle-rank": "Settle it, ranked from a link", "settle-table": "Settle it, passed the phone",
     debate: "Settle it", "settle-debate": "Settle it, the debate", "settle-result": "Settle it, the news", "settle-final": "Settle it, the final order",
-    nudge: "Nudge a friend", room: "Invite to play together", streak: "Streak picture", week: "Your week picture", pass: "Pass the phone", blind: "Blind rank", quiz: "How well do you know me", call: "Call it", replay: "Today's puzzle again" };
+    nudge: "Nudge a friend", room: "Invite to play together", streak: "Streak picture", week: "Your week picture", pass: "Pass the phone", blind: "Blind rank", taste: "Blind rank, opinions", quiz: "How well do you know me", call: "Call it", replay: "Today's puzzle again" };
   const nice = (k) => NAMES[k] || k;
   const tile = (n, label, small, key) => el("div", { class: "tile" + (key ? " key" : "") }, el("b", { text: String(n) }), el("span", { text: label }), small ? el("small", { text: small }) : null);
   const tiles = (...ts) => el("div", { class: "tiles" + (ts.length % 3 === 0 ? " three" : "") }, ts);
@@ -261,8 +261,8 @@
     // 6. Do they come back?
     const back = [el("h2", { text: "Do new players come back?" }),
       tiles(tile(pct(np.secondGame || 0, newAll), "Played a second game", (np.secondGame || 0) + " of " + newAll),
-            tile(pct(np.nextDay || 0, np.eligibleNextDay || 0), "Came back the next day", "Of " + (np.eligibleNextDay || 0) + " who started more than a day ago"),
-            tile(pct(np.week || 0, np.eligibleWeek || 0), "Came back a week later", "Of " + (np.eligibleWeek || 0) + " who started more than a week ago"))];
+            tile(pct(np.nextDay || 0, np.eligibleNextDay || 0), "Came back the next day", "Of " + (np.eligibleNextDay || 0) + " who started 2 days ago or more"),
+            tile(pct(np.week || 0, np.eligibleWeek || 0), "Came back a week later", "Of " + (np.eligibleWeek || 0) + " who started 9 days ago or more"))];
 
     // 7. What people play.
     const sortObj = (o) => Object.keys(o || {}).sort((a, b) => o[b] - o[a]).map((x) => [nice(x), o[x]]);
@@ -277,7 +277,17 @@
       el("div", { class: "card" }, days.length ? chart(days.map((d) => ({ day: d.day, players: d.players !== undefined ? d.players : d.devices })), [{ key: "players", name: "Players", color: "#6250d6" }]) : el("p", { text: "Nothing yet." })),
       fold("Each day", table(["Day", "Players", "Visitors", "Games", "Shares", "Visits from links"], (c.byDay || []).map((d) => [d.day, d.players !== undefined ? d.players : "", d.visitors !== undefined ? d.visitors : d.devices, d.plays, d.shares, d.linkOpens]), true))];
 
-    // 9. Settle it, accounts, and this device.
+    // 9. The friend games (Round 17: Blind rank, How well do you know me, Call it, in place of Settle it), and this device.
+    const fg = c.friendGames || {}, bl = fg.blind || {}, ta = fg.taste || {}, qz = fg.quiz || {}, cl = fg.call || {};
+    const party = [el("h2", { text: "Friend games" }),
+      tiles(tile((bl.games || 0) + (ta.games || 0), "Blind rank games", (ta.games || 0) + " of them opinions"),
+            tile((bl.shares || 0) + (ta.shares || 0), "Blind rank links sent", ((bl.opened || 0) + (ta.opened || 0)) + " visits from them"),
+            tile(qz.made || 0, "Quizzes made", (qz.perQuiz || 0) + " friends answered each, on average"),
+            tile(qz.answers || 0, "Quiz answers", "Average score " + (qz.avgScore || 0) + " of 5"),
+            tile(cl.made || 0, "Calls made", (cl.perCall || 0) + " friends called each, on average"),
+            tile(cl.picks || 0, "Friends' calls", (cl.settled || 0) + " of the calls made are decided")),
+      (c.days || 30) > 60 ? el("p", { class: "note", text: "Quizzes are deleted after 60 days and calls after 120, so these count the ones still kept." }) : null,
+      el("p", { class: "note", text: "Signed-in players, all time: " + (c.accounts || 0) + "." })];
     const me = myDev(), mine = el("div", { class: "card mine" });
     const drawMine = async (set) => {
       if (!me) { mine.replaceChildren(el("p", { class: "note", text: "This browser hasn't opened the game, so it isn't counted anyway." })); return; }
@@ -288,15 +298,13 @@
         el("button", { type: "button", class: "ghost", "data-act": "mine", text: left ? "Count it again" : "Don't count this device", onclick: async () => { await drawMine(!left); show(); } }));
     };
     drawMine();
-    const rest = [el("h2", { text: "Settle it and accounts" }),
-      tiles(tile(c.debates || 0, "Debates started", "All time"), tile(c.debatePeople || 0, "People per debate", "On average"), tile(c.accounts || 0, "Signed-in players", "All time")),
-      el("h2", { text: "Your devices" }), mine,
+    const rest = [el("h2", { text: "Your devices" }), mine,
       el("div", { class: "foot" },
         el("p", { class: "note", text: "Days are India time. Automated browsers (my checks after each release, bots) and devices you leave out aren't counted: " + (c.excluded || 0) + " so far." }),
         el("p", { class: "note" }, "Which websites and countries visits come from (LinkedIn, WhatsApp, search): ", el("a", { href: "https://vercel.com/agoshbaranwals-projects/skala/analytics", target: "_blank", rel: "noopener", text: "Vercel Analytics" }), "."),
         el("p", { class: "note" }, "The game's address: " + site + ". Numbers count from 9 November 2026. ", el("button", { type: "button", class: "link", "data-act": "forget", text: "Forget the key on this device", onclick: () => { store.set("skala:analytics-key", null); keyIn.value = ""; out.replaceChildren(); msg.textContent = "Forgotten on this device."; } })))];
     stamp.textContent = "Updated " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-    out.replaceChildren(...head, ...glance, ...spread, ...where, ...best, ...own, ...back, ...play, ...daily, ...rest);
+    out.replaceChildren(...head, ...glance, ...spread, ...where, ...best, ...own, ...back, ...play, ...party, ...daily, ...rest);
   }
   // A turned phone or a resized window draws the charts again at the new width.
   let lastW = innerWidth, redraw = 0;

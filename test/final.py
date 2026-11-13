@@ -24,7 +24,7 @@ _cdp.INIT_SCRIPT = "try { delete Document.prototype.startViewTransition; } catch
 
 OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
-DB = "triviw_test"
+DB = os.environ.get("TEST_DB", "triviw_test")  # a second run side by side needs its own
 COUNTS_KEY = "test-counts-key-8nov"
 
 def free_port():
@@ -830,6 +830,14 @@ def counts():
     # (Settle it's games carry how many items the debate has; that number is meant.)
     check(sql("select count(*) from events where (kind = 'share' or (kind = 'play' and mode not like 'settle%')) and n is not null") == "0", "a game started or a share stores no number")
     check(sql("select count(*) from events where kind = 'open' and n = 1 and dev = 'counts01'") == "1", "a device's first visit is marked once")
+    # Round 18 audit: a player still inside their next-day window (20 hours to 2 days) isn't one who didn't come back.
+    sql("insert into events (kind, dev, mode, at) values ('play', 'retn0001', 'classic', now() - interval '36 hours'), ('play', 'retn0002', 'classic', now() - interval '3 days'), ('open', 'retn0002', null, now() - interval '50 hours')")
+    st_, cc = rpc("counts", {"secret": COUNTS_KEY, "days": 30})
+    firsts = "(select dev, min(at) f from events e where kind = 'play' and not exists (select 1 from private.excluded_devices x where x.dev = e.dev) group by dev) x where f >= now() - interval '30 days'"
+    want = int(sql("select count(*) from %s and f < now() - interval '2 days'" % firsts))
+    back = int(sql("select count(*) from %s and f < now() - interval '2 days' and exists (select 1 from events e where e.dev = x.dev and e.at >= x.f + interval '20 hours' and e.at < x.f + interval '2 days')" % firsts))
+    check(st_ == 200 and cc["newPlayers"]["eligibleNextDay"] == want and cc["newPlayers"]["nextDay"] == back and want >= 1 and back >= 1,
+          "came back the next day: only players whose window has closed are counted (%s of %s; expected %s of %s)" % (cc["newPlayers"].get("nextDay"), cc["newPlayers"].get("eligibleNextDay"), back, want))
     with Chrome(1280, 900) as c:
         c.goto(BASE + "analytics.html", settle=0.5)
         type_in(c, "#key", "wrong")
@@ -852,6 +860,12 @@ def counts():
         visitors_db = int(sql("select count(distinct dev) from events e where at > now() - interval '30 days' and not exists (select 1 from private.excluded_devices x where x.dev = e.dev)"))
         check(tilev("Players") == players_db and tilev("Visitors") == visitors_db and players_db <= visitors_db, "Players are devices that started a game (%s), Visitors every device that opened it (%s)" % (players_db, visitors_db))
         check("player" in text_of(c, ".summary") and "started" in text_of(c, ".summary"), "the period in one sentence on top")
+        heads = c.eval("return [...document.querySelectorAll('h2')].map(x => x.textContent)")
+        check("Friend games" in heads and not any("Settle it" in x for x in heads), "the dashboard has the friend games in place of Settle it %s" % heads)
+        made = int(sql("select count(*) from quizzes q where created_at > now() - interval '30 days' and not exists (select 1 from private.excluded_devices x where x.dev = q.maker_dev)"))
+        calls_ = int(sql("select count(*) from calls q where created_at > now() - interval '30 days' and not exists (select 1 from private.excluded_devices x where x.dev = q.maker_dev)"))
+        blind_ = int(sql("select count(*) from events e where kind = 'play' and mode in ('blind', 'taste') and at > now() - interval '30 days' and not exists (select 1 from private.excluded_devices x where x.dev = e.dev)"))
+        check(tilev("Quizzes made") == made and tilev("Calls made") == calls_ and tilev("Blind rank games") == blind_, "quizzes, calls and Blind rank games match the database (%s, %s, %s)" % (made, calls_, blind_))
         shot(c, "final-counts")
         # The owner's own device, left out and counted again, from the dashboard.
         c.goto(BASE, settle=1.0); c.goto(BASE + "analytics.html#key=" + COUNTS_KEY, settle=1.8)
@@ -1039,6 +1053,45 @@ def friendgames():
         b.goto(link.replace("https://playskala.vercel.app/go", BASE).replace("/go?", "/?"), settle=1.5); wait_state(b, "blind-play")
         check("got %d of 5" % right in text_of(b, ".ru-x-banner") and "Agosh" in text_of(b, ".ru-x-banner"), "a friend's link says the score to beat (%r)" % text_of(b, ".ru-x-banner"))
         check(b.eval("return document.querySelector('.ru-blindnow b').textContent") == dealt[0], "and deals the same first tile")
+        # Blind rank, opinions (Round 18, his pick B: "opinions (5 snacks) are compared with your friends'").
+        a.goto(BASE, settle=0.8); a.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(a, "friends")
+        tap(a, "[data-act=blind]", what="Blind rank"); wait_state(a, "blind")
+        check(a.eval("return document.querySelector('.ru-blindkind [data-kind=facts]').getAttribute('aria-pressed')") == "true", "Blind rank opens on Facts")
+        tap(a, ".ru-blindkind [data-kind=taste]", what="Opinions")
+        check(a.eval("return document.querySelectorAll('.ru-tasterow').length") >= 12 and not a.eval("return !!document.querySelector('.ru-pickrow[data-deck]')"),
+              "Opinions lists things to rank by taste, in place of the categories (%s)" % a.eval("return document.querySelectorAll('.ru-tasterow').length"))
+        shot(a, "final-taste-pick")
+        tap(a, ".ru-tasterow[data-taste=food]", what="Your favourite foods"); wait_state(a, "blind-play")
+        tdealt, mine = [], {}
+        for slot in (2, 0, 4, 1, 3):
+            label = a.eval("return document.querySelector('.ru-blindnow b').textContent")
+            tdealt.append(label); mine[slot] = label
+            a.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.25)
+        wait_state(a, "blind-end")
+        shown = a.eval("return [...document.querySelectorAll('.ru-tasteorder .ru-item .nm')].map(x => x.firstChild.textContent)")
+        check(shown == [mine[i] for i in range(5)] and not a.eval("return !!document.querySelector('.ru-x-big')"), "alone, the end shows your order and no score: a taste isn't right or wrong %s" % shown)
+        shot(a, "final-taste-alone")
+        catch(a); tap(a, "[data-act=taste-share]", what="Compare with friends")
+        tlink = (sent(a) or "").split("\n")[-1]
+        check("taste=food" in tlink and "n=Agosh" in tlink and re.search(r"[?&]o=\d{5}", tlink), "the link carries the list, your order and your name (%s)" % tlink)
+        local = lambda l: l.replace("https://playskala.vercel.app/go", BASE).replace("/go?", "/?")
+        put(b, "fname", "Ravi")
+        b.goto(local(tlink), settle=1.5); wait_state(b, "blind-play")
+        check("Agosh" in text_of(b, ".ru-x-banner") and b.eval("return document.querySelector('.ru-blindnow b').textContent") == tdealt[0], "a friend's link asks if they agree with Agosh, and deals the same first one")
+        for slot in (2, 1, 4, 0, 3):
+            b.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.25)
+        wait_state(b, "blind-end")
+        # Agosh: slots 2, 0, 4, 1, 3; Ravi: 2, 1, 4, 0, 3. The same place for the 1st, 3rd and 5th dealt: 3 of 5.
+        check(text_of(b, ".ru-x-big") == "3 of 5" and "Agosh" in text_of(b, ".ru-x-center"), "the friend sees how many are in the same place as Agosh's (%s)" % text_of(b, ".ru-x-big"))
+        check(b.eval("return [...document.querySelectorAll('.ru-tasteorder .ru-item.miss small')].map(x => x.textContent)") == ["Agosh put %s" % mine[0], "Agosh put %s" % mine[1]],
+              "and where they differ, what Agosh put there")
+        shot(b, "final-taste-compare")
+        catch(b); tap(b, "[data-act=taste-share]", what="Send yours back")
+        back = (sent(b) or "").split("\n")[-1]
+        check("n=Ravi" in back and "3 of 5" in (sent(b) or ""), "Send yours back carries Ravi's order and the 3 of 5 (%s)" % back)
+        a.goto(local(back), settle=1.5); wait_state(a, "blind-end")
+        check(text_of(a, ".ru-x-big") == "3 of 5" and "Ravi" in text_of(a, ".ru-x-center"), "Agosh, who has played these five, sees the comparison straight away")
+        b.eval("localStorage.removeItem('rankup:rankup:fname'); return 1")
         # How well do you know me.
         a.goto(BASE, settle=0.8); a.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(a, "friends")
         tap(a, "[data-act=quiz]", what="How well do you know me"); wait_state(a, "quiz-make")
@@ -1095,7 +1148,7 @@ def every_count():
     """After every part has run: every kind of play, share and visit from a link was counted."""
     got = counted()
     want = ["open::daily", "open::debate", "open::knowme", "open::rush", "open::tot", "play:rush:height", "play:rush:founded", "play:settle-make:own",
-            "play:settle-rank:", "play:knowme:food", "end:rush:founded", "end:knowme:food", "share::rush", "share::knowme", "share::settle-debate", "share::settle-final", "share::daily", "signin::", "play:daily:"]
+            "play:settle-rank:", "play:knowme:food", "end:rush:founded", "end:knowme:food", "share::rush", "share::knowme", "share::settle-debate", "share::settle-final", "share::daily", "signin::", "play:daily:", "play:blind:height", "share::blind", "open::blind", "play:taste:food", "end:taste:food", "share::taste", "open::taste", "play:quiz:", "end:quiz:", "open::quiz", "play:call:", "open::call"]
     missing = [w for w in want if not any(g.startswith(w) for g in got)]
     check(not missing, "every kind of play, share and visit from a link is counted %s" % missing)
     names = sql("select count(*) from events where concat(kind, dev, mode, what) ~* '(asha|ravi|meena|kabir|kiran|example\\.com|@)'")
@@ -2045,6 +2098,82 @@ BROKEN_WORDS = r"""return (() => {
   }
   return out;
 })()"""
+def langs_party():
+    """Round 18: the friend games' screens (Blind rank, its opinions, How well do you know me, Call it) in all thirteen
+    languages, on a 320 and a 390 phone and a computer: nothing left in English or unfilled, nothing cut off, no word
+    broken in two, nothing wider than the screen."""
+    english = {k["key"].split("@@")[0] for k in json.load(open(os.path.join(REPO, "i18n", "keys.json"))) if k["kind"] in ("text", "rich") and re.search(r"[a-z]{3}", k["key"]) and "{" not in k["key"]}
+    allowed = {"Rush", "Skala", "Sushi", "Pizza", "Tacos", "Biryani", "Mix", "Classic", "Coffee"}
+    SCAN = """return [...document.querySelectorAll('.ru *')].filter(e => !e.children.length && e.textContent.trim() && !e.closest('[lang],.ru-sr,svg')).map(e => e.textContent.trim())"""
+    # A line cut off: wider than its box (an intended "…" preview of a list's first things aside).
+    CUT = """return [...document.querySelectorAll('.ru *')].filter(e => !e.closest('svg,.ru-sr,.ru-tasterow small') && e.textContent.trim() && getComputedStyle(e).display !== 'inline'
+      && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 2 && getComputedStyle(e).overflowY === 'hidden')).map(e => e.className + ':' + e.textContent.trim().slice(0, 28))"""
+    local = lambda l: l.replace("https://playskala.vercel.app/go", BASE).replace("/go?", "/?")
+    tapn = lambda c, i: c.eval("document.querySelectorAll('.ru-items .ru-item')[%d].click(); return 1" % i)
+    for code in [x for x in ["en"] + LANG_CODES if not os.environ.get("PARTY_LANGS") or x in os.environ["PARTY_LANGS"].split()]:
+        for width, height in ((320, 640), (390, 844), (1280, 860)):
+            c = Chrome(width, height, mobile=False)
+            try:
+                c.resize(width, height, dpr=1 if width > 500 else 2)
+                def look(where):
+                    texts = c.eval(SCAN)
+                    left = [t for t in texts if t in english and t not in allowed] if code != "en" else []
+                    holes = [t for t in texts if re.search(r"\{\w+\}|undefined|\bnull\b|NaN", t)]
+                    cut, broken, wide = c.eval(CUT), c.eval(BROKEN_WORDS), c.eval("return document.documentElement.scrollWidth")
+                    check(not left and not holes and not cut and not broken and wide <= width,
+                          "%s at %d, %s: all in the language, filled, nothing cut, no word broken, fits%s" % (code, width, where,
+                          "" if not (left or holes or cut or broken or wide > width) else " %s" % {"english": left[:4], "blanks": holes[:3], "cut": cut[:4], "broken": broken[:4], "width": wide}))
+                    if width == 320: shot(c, "party-%s-%s" % (code, re.sub(r"\W+", "-", where)))
+                fresh(c, extra={"lang": code, "installNudge": "done", "dlAsked": "later", "fname": "Asha"}); wait_state(c, "home", 8)
+                c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(0.2); look("Friends")
+                # Blind rank, facts.
+                c.eval("document.querySelector('[data-act=blind]').click(); return 1"); wait_state(c, "blind"); time.sleep(0.15); look("Blind rank facts")
+                c.eval("document.querySelector('.ru-pickrow[data-deck=population]').click(); return 1"); wait_state(c, "blind-play")
+                for slot in (4, 0, 2): c.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.15)
+                look("Blind rank facts playing")
+                for slot in (1, 3): c.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.15)
+                wait_state(c, "blind-end"); time.sleep(0.2); look("Blind rank facts end")
+                # Blind rank, opinions: the longest list name.
+                c.goto(BASE, settle=0.6); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
+                c.eval("document.querySelector('[data-act=blind]').click(); return 1"); wait_state(c, "blind")
+                c.eval("document.querySelector('.ru-blindkind [data-kind=taste]').click(); return 1"); time.sleep(0.15); look("Blind rank opinions")
+                c.eval("document.querySelector('.ru-tasterow[data-taste=weekend]').click(); return 1"); wait_state(c, "blind-play")
+                for slot in (2, 0, 4): c.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.15)
+                look("opinions playing")
+                for slot in (1, 3): c.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.15)
+                wait_state(c, "blind-end"); time.sleep(0.2); look("opinions alone")
+                catch(c); c.eval("document.querySelector('[data-act=taste-share]').click(); return 1")
+                link = (sent(c) or "").split("\n")[-1]
+                m = re.search(r"[?&]o=(\d{5})", link)
+                if m:
+                    c.goto(local(link.replace("o=" + m.group(1), "o=" + m.group(1)[::-1]).replace("n=Asha", "n=Meena")), settle=1.0); wait_state(c, "blind-end"); time.sleep(0.2); look("opinions compared")
+                else: check(False, code + ": the opinions link carries the order (%s)" % link)
+                # How well do you know me.
+                c.goto(BASE, settle=0.6); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
+                c.eval("document.querySelector('[data-act=quiz]').click(); return 1"); wait_state(c, "quiz-make"); time.sleep(0.15); look("quiz make")
+                for i in (1, 0, 2, 3): tapn(c, i); time.sleep(0.08)
+                c.eval("document.querySelector('[data-act=quiz-make]').click(); return 1"); wait_state(c, "quiz", 5); time.sleep(0.2); look("quiz made")
+                st_, q = rpc("create_quiz", {"list": "weekend", "ord": [3, 1, 0, 2, 4], "dev": "qmk%s%d" % (code, width % 100), "name": "Meena"})
+                c.goto(BASE + "?quiz=" + q["code"], settle=1.2); wait_state(c, "quiz-answer"); look("quiz answering")
+                for i in (0, 1, 2, 3): tapn(c, i); time.sleep(0.08)
+                c.eval("document.querySelector('[data-act=quiz-done]').click(); return 1"); wait_state(c, "quiz", 5); time.sleep(0.2); look("quiz score")
+                # Call it.
+                c.goto(BASE, settle=0.6); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
+                c.eval("document.querySelector('[data-act=call]').click(); return 1"); wait_state(c, "call-make"); time.sleep(0.15); look("call make")
+                type_in(c, "input.ru-in", "Who wins the cup this year?")
+                for k, o in enumerate(["India", "Australia", "England"]): type_in(c, ".ru-callopts input:nth-child(%d)" % (k + 1), o)
+                c.eval("document.querySelector('[data-act=call-next]').click(); return 1"); time.sleep(0.2); look("call your order")
+                for i in (0, 1): tapn(c, i); time.sleep(0.08)
+                c.eval("document.querySelector('[data-act=call-make]').click(); return 1"); wait_state(c, "callit", 5); time.sleep(0.2); look("call locked")
+                st_, d = rpc("create_call", {"q": "Who tops the league this season?", "items": ["Arsenal", "Manchester City", "Liverpool", "Chelsea"], "dev": "cmk%s%d" % (code, width % 100), "name": "Meena", "ord": [0, 1, 2, 3]})
+                c.goto(BASE + "?call=" + d["code"], settle=1.2); wait_state(c, "callit"); time.sleep(0.15); look("call a friend's")
+                for i in (1, 0, 2): tapn(c, i); time.sleep(0.08)
+                c.eval("document.querySelector('[data-act=call-lock]').click(); return 1"); time.sleep(0.8); look("call friend locked")
+                rpc("settle_call", {"code": d["code"], "dev": "cmk%s%d" % (code, width % 100), "result": [1, 0, 3, 2]})
+                c.goto(BASE + "?call=" + d["code"], settle=1.2); wait_state(c, "callit"); time.sleep(0.2); look("call results")
+            finally:
+                c.close()
+
 def langs_wide():
     """Found by looking at the live site on 9 Nov 2026: Today's box broke a Russian word in two. The home's words fit a
     computer's page in every language."""
@@ -2396,7 +2525,7 @@ def round10():
     got = [x for x in (out or {}).get("bySource", []) if x.get("code") == "launchpost"] if st == 200 else []
     check(got and got[0]["visits"] >= 1 and got[0]["newPlayers"] >= 1, "a post's own link code is counted: visits and new players %s" % got)
 
-PARTS = {"round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "every_count": every_count}
+PARTS = {"langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
@@ -2404,6 +2533,9 @@ JS = os.path.join(REPO, "dist", "rankup.js")
 CSS = os.path.join(REPO, "dist", "rankup.css")
 FAULTS = [
     ("Blind rank scores every slot right", JS, "const truth = slots.slice().sort((a, b) => b.value - a.value)", "const truth = slots.slice()", "friendgames"),
+    ("Blind rank opinions compare your order with itself", JS, "same = theirs ? mine.map((x, k) => x === theirs[k]) : null", "same = theirs ? mine.map((x, k) => x === mine[k]) : null", "friendgames"),
+    ("a friend's opinions link plays your five again instead of comparing", JS, "if (mine && theirs && mine.join(\"\") !== theirs.join(\"\")) this.tasteEnd(", "if (false) this.tasteEnd(", "friendgames"),
+    ("the dashboard shows Settle it again", os.path.join(REPO, "analytics.html"), 'const party = [el("h2", { text: "Friend games" }),', 'const party = [el("h2", { text: "Settle it and accounts" }),', "counts"),
     ("Settle it is back on the Friends tab", JS, 'card("blind", "c-blind", tx("Blind rank"),', 'card("settle", "c-settle", tx("Blind rank"),', "friendgames"),
     ("the tab is called Learned again", JS, 'tab("learned", tx("History@@tab"), PATH.history,', 'tab("learned", tx("Learned"), PATH.book,', "history"),
     ("History keeps no games", JS, 'try { this.st.set("history", [Object.assign({ t: Date.now() }, x)].concat(this.history()).slice(0, HIST_MAX)); }', 'try { }', "history"),

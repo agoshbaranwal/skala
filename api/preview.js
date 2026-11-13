@@ -40,6 +40,18 @@ function describe(q, origin) {
       if (Number.isInteger(score)) return { title: fill(t("Can you beat {n}?"), { n: score }), desc: w.tag(stops.length > 1 ? "all" : stops[0][0], "classic"), image: beat(score) };
     } catch (e) { /* an old or broken link: the plain preview */ }
   }
+  // The friend games (Round 17; previews since Round 18): Blind rank with a score to beat, its opinions half, a quiz, a call.
+  const who = (q.get("n") || "").trim().slice(0, 20);
+  if (q.get("blind")) {
+    const s = num(q.get("s"));
+    return { title: s !== null && s <= 5 ? fill(t("Blind rank: can you beat {n} of 5?"), { n: s }) : t("Blind rank"), desc: (who ? fill(t("{name} invited you"), { name: who }) + " · " : "") + w.puzzle(q.get("cat"), "classic"), image: picFor(origin, q, "classic") };
+  }
+  if (q.get("taste")) return { title: who ? fill(t("Do you agree with {name}?"), { name: who }) : t("Blind rank"), desc: t("Blind rank"), image: L ? pic("neutral.jpg") : pic("knowme.jpg") };
+  if (q.get("quiz")) return { title: who ? fill(t("How well do you know {name}?"), { name: who }) : t("How well do you know me?"), desc: t("See if friends can guess your favourites"), image: L ? pic("neutral.jpg") : pic("knowme.jpg") };
+  if (q.get("call")) {
+    const cq = (q.get("q") || "").trim().slice(0, 80);
+    return { title: cq ? fill(t("Call it: {q}"), { q: cq }) : t("Call it"), desc: (who ? fill(t("{name} invited you"), { name: who }) + " · " : "") + t("Lock your order before it's decided"), image: L ? pic("neutral.jpg") : pic("settle.jpg") };
+  }
   if (q.get("k")) {
     const n = (q.get("n") || "").trim().slice(0, 20);
     return { title: n ? fill(t("How well do you know {name}?"), { name: n }) : t("Know me"), desc: t("See if friends can guess your favourites"), image: L ? pic("neutral.jpg") : pic("knowme.jpg") };

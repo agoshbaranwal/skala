@@ -848,7 +848,8 @@ def phone_archive():
             for (let t = Date.parse(E.utcDay() + 'T00:00:00Z') - 864e5; t >= Date.parse('2026-11-01T00:00:00Z'); t -= 864e5) {
               const day = new Date(t).toISOString().slice(0, 10);
               // A category counts from the day it was added ("since") and leaves on "dailyUntil": past days never change.
-              const ds = all.decks.filter(d => (!d.since || d.since <= day) && (!d.dailyUntil || day <= d.dailyUntil)).sort((a, b) => a.id < b.id ? -1 : 1);
+              // A fan pack's categories ("daily": false) are never everyone's puzzle (engine.js dailyDeck).
+              const ds = all.decks.filter(d => d.daily !== false && (!d.since || d.since <= day) && (!d.dailyUntil || day <= d.dailyUntil)).sort((a, b) => a.id < b.id ? -1 : 1);
               out.push([day, ds[Math.floor(E.rng(E.hash('rankup:' + day))() * ds.length)].name]); }
             return out; })""")
         check([r[:2] for r in rows] == expect, f"one row per day since the first, newest first, each with its own category ({len(rows)} rows)")

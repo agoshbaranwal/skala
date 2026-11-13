@@ -713,4 +713,17 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-callopts { display: flex; flex-direction: column; gap: 8px; }
 .ru-callq { text-wrap: balance; }
 .ru-partymine h2 { margin: 12px 0 4px; font-weight: 800; font-size: 17px; }
-.ru-blindhead .ru-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ru-blindhead .ru-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; white-space: normal; text-overflow: clip; line-height: 1.15; }
+/* A narrow phone: the name has the room, the small picture beside it goes (Round 18: "Population" was cut to "Popul…" at 320). */
+/* On a phone the name has the room and the small picture beside it goes (Round 18: "Population" was cut to "Popul…" at
+   320, and "Einwohnerzahl" broke in two at 390). A word too long for the row is clipped, never broken. */
+.ru-blindhead .ru-title { overflow-wrap: normal; word-break: normal; }
+@media (max-width: 440px) { .ru-blindhead .ru-win { display: none; } .ru-blindhead .ru-title { font-size: 17px; } }
+.ru-blindgap { flex: 1; }
+.ru-blindtitle { margin: -4px 0 0; text-wrap: balance; }
+
+/* Blind rank, Facts or Opinions (Round 18). An opinions row has no category picture: a heart in the same place. */
+.ru-blindkind { margin-bottom: 2px; }
+.ru-tastemark { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--ru-soft); color: var(--ru-accent); }
+.ru-tasterow .nm { display: flex; flex-direction: column; gap: 1px; }
+.ru-tasterow .nm small { font-weight: 600; font-size: 13px; color: var(--ru-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

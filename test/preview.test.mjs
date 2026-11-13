@@ -52,6 +52,20 @@ test("today's link, Know me with a name, Settle it, Rush, and an old two-card li
   // Before 11 Nov 2026 the two cards had no clock: that score isn't one to beat in Rush.
   assert.match((await hit("/go?tot=123&s=4&cat=all")).body, /<title>Rush<\/title>[\s\S]*Mixed puzzle · Rush/);
 });
+// Round 18: the friend games' links named nothing in a chat (Blind rank, its opinions half, a quiz, a call).
+test("Blind rank, its opinions, a quiz and a call each say what they are, with who sent it", async () => {
+  const b = (await hit("/go?blind=123&cat=height&lvl=normal&s=3&n=Asha")).body;
+  assert.match(b, /<title>Blind rank: can you beat 3 of 5\?<\/title>/);
+  assert.match(b, /og:description" content="Asha invited you · Height puzzle"/);
+  assert.match(b, /og:image" content="https:\/\/triviw\.vercel\.app\/api\/og\?m=classic&amp;cat=height&amp;n=Asha/);
+  assert.match((await hit("/go?blind=123&cat=height&s=99")).body, /<title>Blind rank<\/title>/);
+  assert.match((await hit("/go?taste=food&d=77&o=01234&n=Asha")).body, /<title>Do you agree with Asha\?<\/title>[\s\S]*og:description" content="Blind rank"/);
+  assert.match((await hit("/go?quiz=abcd23&n=Asha")).body, /<title>How well do you know Asha\?<\/title>/);
+  assert.match((await hit("/go?quiz=abcd23")).body, /<title>How well do you know me\?<\/title>/);
+  const c = (await hit("/go?call=abcd23&q=" + encodeURIComponent("Who tops the league?") + "&n=Asha")).body;
+  assert.match(c, /<title>Call it: Who tops the league\?<\/title>[\s\S]*og:description" content="Asha invited you · Lock your order before it&#39;s decided"|<title>Call it: Who tops the league\?<\/title>[\s\S]*Asha invited you · Lock your order before it's decided/);
+  assert.match((await hit("/go?call=abcd23&q=" + encodeURIComponent('"><script>x</script>'))).body, /Call it: &quot;&gt;&lt;script&gt;/);
+});
 test("a name in a link can't inject anything", async () => {
   const r = await hit("/go?k=foods&o=01234&n=" + encodeURIComponent('"><script>x</script>'));
   assert.ok(!r.body.includes("<script>x"), "escaped");
@@ -71,7 +85,7 @@ test("an unknown or broken link still opens the game, and a failure sends the pl
 
 // His note, 10 Nov 2026: "Same tiles for everyone is a completely unnecessary thing to say ... Remove it from everywhere."
 test("no preview explains how the game works", async () => {
-  const links = ["/go?room=a&m=rush&cat=height&n=Asha", "/go?p=today", "/go?c=" + code([7, "normal", [["height", 60, "1.2.3"]]]), "/go?k=foods&o=0&n=Asha", "/go?debate=a", "/go?rush=1&s=3&cat=height", "/go?tot=1&s=3&cat=all"];
+  const links = ["/go?room=a&m=rush&cat=height&n=Asha", "/go?p=today", "/go?c=" + code([7, "normal", [["height", 60, "1.2.3"]]]), "/go?k=foods&o=0&n=Asha", "/go?debate=a", "/go?rush=1&s=3&cat=height", "/go?tot=1&s=3&cat=all", "/go?blind=1&cat=height&s=2&n=Asha", "/go?taste=food&d=1&o=01234&n=Asha", "/go?quiz=abcd&n=Asha", "/go?call=abcd&q=Who&n=Asha"];
   for (const l of links) for (const hl of ["", "&hl=de", "&hl=hi"]) assert.doesNotMatch((await hit(l + hl)).body, /same tiles|same pairs|same for everyone|same list|come and play/i, l + hl);
 });
 test("the picture on an invite is drawn: a 1200 by 630 PNG, with a name in any script", async () => {

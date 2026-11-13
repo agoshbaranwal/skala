@@ -10,7 +10,7 @@ const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(1) + " KB (" + (zlib.gzi
 const banner = "/*! Skala — put things in order. (c) Agosh Baranwal. */\n";
 
 // Each language is one file, fetched only by players who use it: the words of the game and every tile (i18n/<code>.json).
-const PREVIEW_WORDS = ["World Tour", "Rush", "Classic", "Cricket", "Football", "Bollywood", "K-pop", "You", "{game} puzzle", "Mixed puzzle", "{game} puzzle: who gets more right?", "Mixed puzzle: who gets more right?", "{name} invited you", "Today's puzzle", "Eight tiles today, can you get them all?", "Can you beat {n}?", "How well do you know {name}?", "Know me", "See if friends can guess your favourites", "Settle it", "Everyone ranks it, see who's the odd one out"];
+const PREVIEW_WORDS = ["World Tour", "Rush", "Classic", "Cricket", "Football", "Bollywood", "K-pop", "You", "{game} puzzle", "Mixed puzzle", "{game} puzzle: who gets more right?", "Mixed puzzle: who gets more right?", "{name} invited you", "Today's puzzle", "Eight tiles today, can you get them all?", "Can you beat {n}?", "How well do you know {name}?", "Know me", "See if friends can guess your favourites", "Settle it", "Everyone ranks it, see who's the odd one out", "Blind rank", "Blind rank: can you beat {n} of 5?", "Do you agree with {name}?", "How well do you know me?", "Call it", "Call it: {q}", "Lock your order before it's decided"];
 const langs = fs.existsSync("i18n") ? fs.readdirSync("i18n").filter((f) => /^[a-z]{2}\.json$/.test(f)) : [];
 const langFiles = Object.fromEntries(langs.map((f) => [f.slice(0, 2), JSON.stringify(JSON.parse(fs.readFileSync("i18n/" + f, "utf8")))]));
 const langStamp = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);

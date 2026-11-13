@@ -707,7 +707,7 @@
     { code: "ko", name: "한국어", flag: "kr" },
     { code: "zh", name: "简体中文", flag: "cn" }
   ];
-  const STAMPS = {"de":"b41aa54e01","es":"f029b36c68","fr":"d8815cea2c","id":"44d1e46d2d","it":"7d4436d21d","ja":"a78efaf8ed","ko":"9de9b1c1a2","nl":"c6919a9633","pt":"1d2505e022","ru":"413ebf8434","tr":"c372c54e66","zh":"6f47780004"};
+  const STAMPS = {"de":"7ab83cbf70","es":"c737ca5220","fr":"d33ded88f2","id":"872a59e2ab","it":"dbdcac9346","ja":"f4ffa607ef","ko":"e65e6c7c4b","nl":"567d9ee4e9","pt":"bb6eb5364a","ru":"87b7a3943e","tr":"88ad457bf2","zh":"6833413d83"};
   const fill = (s, p) => (p ? String(s).replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m)) : String(s));
   // Russian typography: a one-letter word never ends a line, and "12-дневную" never breaks at its hyphen.
   const polish = (s) => (I.lang === "ru" ? String(s).replace(/(^|[\s(])([вкоусиаВКОУСИА])\s/g, "$1$2\u00A0").replace(/(\d)-(?=[а-яё])/g, "$1\u2011") : s);
@@ -5901,24 +5901,32 @@
 
   const MIN = 3, MAX = 6;
   const READY = [
-    { india: true, q: "Best SRK film", items: ["Dilwale Dulhania Le Jayenge", "Kuch Kuch Hota Hai", "Swades", "Chak De! India", "Kal Ho Naa Ho"] },
-    { india: true, q: "Best mango", items: ["Alphonso", "Dasheri", "Langra", "Kesar", "Chausa"] },
-    { india: true, q: "Best street food", items: ["Pani puri", "Vada pav", "Momos", "Chole bhature", "Pav bhaji"] },
-    { india: true, q: "Best Indian sweet", items: ["Gulab jamun", "Rasgulla", "Jalebi", "Kaju katli", "Rasmalai"] },
-    { india: true, q: "Best biryani", items: ["Hyderabadi", "Lucknowi", "Kolkata", "Malabar", "Ambur"] },
-    { india: true, q: "Best India captain", items: ["MS Dhoni", "Virat Kohli", "Sourav Ganguly", "Rohit Sharma", "Kapil Dev"] },
-    { india: true, q: "Best tea-time snack", items: ["Samosa", "Pakora", "Biscuits", "Mathri", "Bread pakora"] },
-    { get q() { return tx("Best Friends character"); }, items: ["Rachel", "Monica", "Phoebe", "Joey", "Chandler", "Ross"] },
-    { get q() { return tx("Best season"); }, get items() { return [tx("Summer")].concat(I.lang === "en" ? ["Monsoon"] : [], [tx("Winter"), tx("Spring"), tx("Autumn")]); } },
-    { get q() { return tx("Best way to travel"); }, get items() { return [tx("Train"), tx("Flight"), tx("Road trip"), tx("Bus"), tx("Bike")]; } },
-    { get q() { return tx("Best pizza topping"); }, get items() { return [I.lang === "en" ? "Paneer" : tx("Extra cheese"), tx("Mushroom"), tx("Pepperoni"), tx("Olives"), tx("Pineapple")]; } },
-    { get q() { return tx("Worst chore"); }, get items() { return [tx("Washing dishes"), tx("Laundry"), tx("Ironing"), tx("Cleaning the bathroom"), tx("Making the bed")]; } },
-    { get q() { return tx("Best ice cream flavour"); }, get items() { return [tx("Chocolate"), tx("Vanilla"), tx("Strawberry"), tx("Pistachio"), tx("Mint")]; } },
-    { get q() { return tx("Best day of the week"); }, get items() { return [tx("Friday"), tx("Saturday"), tx("Sunday"), tx("Monday")]; } },
-    { get q() { return tx("Best kind of film"); }, get items() { return [tx("Comedy"), tx("Action"), tx("Horror"), tx("Romance"), tx("Thriller")]; } },
-    { get q() { return tx("Best breakfast"); }, get items() { return [tx("Eggs"), tx("Pancakes"), tx("Cereal"), tx("Toast"), tx("Fruit")]; } }
+    { id: "srk", india: true, q: "Best SRK film", items: ["Dilwale Dulhania Le Jayenge", "Kuch Kuch Hota Hai", "Swades", "Chak De! India", "Kal Ho Naa Ho"] },
+    { id: "mango", india: true, q: "Best mango", items: ["Alphonso", "Dasheri", "Langra", "Kesar", "Chausa"] },
+    { id: "street", india: true, q: "Best street food", items: ["Pani puri", "Vada pav", "Momos", "Chole bhature", "Pav bhaji"] },
+    { id: "sweet", india: true, q: "Best Indian sweet", items: ["Gulab jamun", "Rasgulla", "Jalebi", "Kaju katli", "Rasmalai"] },
+    { id: "biryani", india: true, q: "Best biryani", items: ["Hyderabadi", "Lucknowi", "Kolkata", "Malabar", "Ambur"] },
+    { id: "captain", india: true, q: "Best India captain", items: ["MS Dhoni", "Virat Kohli", "Sourav Ganguly", "Rohit Sharma", "Kapil Dev"] },
+    { id: "teatime", india: true, q: "Best tea-time snack", items: ["Samosa", "Pakora", "Biscuits", "Mathri", "Bread pakora"] },
+    { id: "friends", get q() { return tx("Best Friends character"); }, items: ["Rachel", "Monica", "Phoebe", "Joey", "Chandler", "Ross"] },
+    { id: "season", get q() { return tx("Best season"); }, get items() { return [tx("Summer")].concat(I.lang === "en" ? ["Monsoon"] : [], [tx("Winter"), tx("Spring"), tx("Autumn")]); } },
+    { id: "travel", get q() { return tx("Best way to travel"); }, get items() { return [tx("Train"), tx("Flight"), tx("Road trip"), tx("Bus"), tx("Bike")]; } },
+    { id: "pizza", get q() { return tx("Best pizza topping"); }, get items() { return [I.lang === "en" ? "Paneer" : tx("Extra cheese"), tx("Mushroom"), tx("Pepperoni"), tx("Olives"), tx("Pineapple")]; } },
+    { id: "chore", get q() { return tx("Worst chore"); }, get items() { return [tx("Washing dishes"), tx("Laundry"), tx("Ironing"), tx("Cleaning the bathroom"), tx("Making the bed")]; } },
+    { id: "icecream", get q() { return tx("Best ice cream flavour"); }, get items() { return [tx("Chocolate"), tx("Vanilla"), tx("Strawberry"), tx("Pistachio"), tx("Mint")]; } },
+    { id: "day", get q() { return tx("Best day of the week"); }, get items() { return [tx("Friday"), tx("Saturday"), tx("Sunday"), tx("Monday")]; } },
+    { id: "film", get q() { return tx("Best kind of film"); }, get items() { return [tx("Comedy"), tx("Action"), tx("Horror"), tx("Romance"), tx("Thriller")]; } },
+    { id: "breakfast", get q() { return tx("Best breakfast"); }, get items() { return [tx("Eggs"), tx("Pancakes"), tx("Cereal"), tx("Toast"), tx("Fruit")]; } }
   ];
   const readyLists = () => READY.filter((r) => !r.india || I.lang === "en");
+  /* Blind rank's opinions half (Round 18, his pick B: "opinions (5 snacks) are compared with your friends'"): the lists
+   * people rank by taste. A link carries a list's id and item numbers, so only lists whose items are the same in every
+   * language (seasons and pizza toppings change with it), with five things or more. all: the Indian lists in any language,
+   * for a link from someone playing in English. */
+  const tastes = (all) => LISTS.map((l) => ({ id: l.id, get title() { return tx("Your {what}", { what: l.what }); }, get items() { return l.items; } }))
+    .concat(READY.filter((r) => r.id !== "season" && r.id !== "pizza" && (all || !r.india || I.lang === "en")).map((r) => ({ id: r.id, get title() { return r.q; }, get items() { return r.items; } })))
+    .filter((t) => t.items.length >= 5);
+  T._.tastes = tastes; // for src/party.js
   const ideas = () => [tx("Where shall we eat tonight?"), tx("Which film tonight?"), tx("Where should we go on the trip?"), I.lang === "en" ? "Best biryani place in town" : tx("Best pizza place in town")];
   const offline = () => tx("Couldn't connect, try again");
 
@@ -7289,6 +7297,8 @@
  * in place of Settle it and Know me): Blind rank, How well do you know me, Call it. Load after friends.js.
  *  - Blind rank: five tiles of a category come one at a time; each goes into a slot from 1 to 5 before the next shows,
  *    and can't be moved. Scored against the real numbers. The link deals a friend the same five, with your score.
+ *    Its opinions half (Round 18): five things from a list (foods, snacks, films) placed by taste; the link carries your
+ *    order, and a friend who places the same five sees how many are in the same place as yours.
  *  - How well do you know me: you put a list in your order; friends rank it from your link; under the link stays a
  *    board of who knows you best (supabase/migrations/20261111000003_friend_games.sql).
  *  - Call it: a question about something still to happen and its options; friends lock their order; the maker enters
@@ -7299,6 +7309,7 @@
   const { App, h, icon, PATH, CROSS, TICK, LEVEL_NAMES, pageHead, tx, rich, win, plural, ranker, findList, LISTS, squares, tickRow } = T._;
   const art = (id, size) => root.TriviwArt.art(id, size);
   const BLIND = 5;
+  const HEART = "M12 20s-7.5-4.6-7.5-10.1A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z";
   const newSeed = () => 1 + Math.floor(Math.random() * 2147483000);
   const keep = (st, key, item, most) => st.set(key, [item].concat(st.get(key, []).filter((x) => x.code !== item.code)).slice(0, most || 12));
   const offline = () => tx("Couldn't connect, try again");
@@ -7313,14 +7324,37 @@
     return out.slice(0, BLIND);
   };
   // Pick a category, every one of them, by topic.
-  App.prototype.blind = function () {
-    const topics = this.topicList ? this.topicList() : [];
+  App.prototype.blind = function (kind) {
+    const topics = this.topicList ? this.topicList() : [], taste = kind === "taste";
     const nameOf = (g) => { const t = topics.find((x) => x.key === g); return t ? t.name : g; };
     const row = (d) => h("button", { class: "ru-pickrow", type: "button", "data-deck": d.id, onclick: () => this.blindPlay({ deck: d }) }, win(d.id, 40), h("span", { class: "nm", text: d.name }));
+    const tasteRow = (t) => h("button", { class: "ru-pickrow ru-tasterow", type: "button", "data-taste": t.id, onclick: () => this.tastePlay({ list: t }) },
+      h("span", { class: "ru-tastemark", "aria-hidden": "true" }, icon(HEART, 22, "currentColor", 2.4)),
+      h("span", { class: "nm" }, t.title, h("small", { text: t.items.slice(0, 3).join(", ") + "…" })));
+    const kindBtn = (k, label) => h("button", { type: "button", "aria-pressed": String((k === "taste") === taste), "data-kind": k, text: label, onclick: () => this.blind(k) });
     this.page("blind", "friends", [
       pageHead(tx("Blind rank"), () => this.friends()),
       h("p", { class: "ru-sub", text: tx("Five come one at a time, no going back") }),
-      this.groups().map((g) => h("section", { class: "ru-blindgroup", "aria-label": nameOf(g.name) }, h("h3", { text: nameOf(g.name) }), h("div", { class: "ru-picklist" }, g.decks.map(row))))
+      h("div", { class: "ru-filters ru-blindkind", role: "group", "aria-label": tx("Blind rank") }, kindBtn("facts", tx("Facts")), kindBtn("taste", tx("Opinions"))),
+      taste ? h("section", { class: "ru-blindgroup", "aria-label": tx("Opinions") }, h("div", { class: "ru-picklist" }, T._.tastes().map(tasteRow)))
+        : this.groups().map((g) => h("section", { class: "ru-blindgroup", "aria-label": nameOf(g.name) }, h("h3", { text: nameOf(g.name) }), h("div", { class: "ru-picklist" }, g.decks.map(row))))
+    ]);
+  };
+  // The screen both halves play on: what's in hand, and the five slots (a placed one is no longer a button).
+  App.prototype.blindScreen = function (x) {
+    this.page("blind-play", null, [
+      // A category's name sits in the row; an opinions list's (a whole phrase in some languages) gets a line of its own.
+      h("div", { class: "ru-x-head ru-blindhead" + (x.art ? "" : " own") },
+        h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": tx("Exit"), title: tx("Exit"), onclick: () => this.friends() }, icon(CROSS, 22, "currentColor", 3)),
+        x.art || null, x.art ? h("h2", { class: "ru-title", text: x.title }) : h("span", { class: "ru-blindgap" }), h("span", { class: "ru-blindcount", text: tx("{a} of {b}", { a: x.at + 1, b: BLIND }) })),
+      x.art ? null : h("h2", { class: "ru-x-h ru-blindtitle", text: x.title }),
+      x.banner ? h("div", { class: "ru-x-banner", text: x.banner }) : null,
+      h("div", { class: "ru-blindnow", "aria-live": "polite" }, h("small", { text: tx("Where does this go?") }), h("b", { text: x.label }), x.detail ? h("span", { text: x.detail }) : null),
+      h("div", { class: "ru-blindslots", role: "group", "aria-label": tx("Slots") },
+        x.top ? h("span", { class: "ru-hsign", text: x.top }) : null,
+        x.slots.map((s, i) => s !== null ? h("div", { class: "ru-blindslot full", "data-slot": String(i) }, h("span", { class: "n", text: String(i + 1) }), h("span", { class: "nm", text: s }))
+          : h("button", { class: "ru-blindslot", type: "button", "data-slot": String(i), "aria-label": tx("Put it at number {n}", { n: i + 1 }), onclick: () => x.place(i) }, h("span", { class: "n", text: String(i + 1) }), h("span", { class: "nm", text: tx("Put it here") }))),
+        x.bottom ? h("span", { class: "ru-hsign", text: x.bottom }) : null)
     ]);
   };
   // o: { deck, seed?, lvl?, beat?, by? } (beat and by: a friend's score and name, from their link).
@@ -7331,18 +7365,9 @@
     this.note("play", "blind", deck.id);
     const draw = () => {
       const c = five[at];
-      this.page("blind-play", null, [
-        h("div", { class: "ru-x-head ru-blindhead" },
-          h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": tx("Exit"), title: tx("Exit"), onclick: () => this.friends() }, icon(CROSS, 22, "currentColor", 3)),
-          win(deck.id, 40), h("h2", { class: "ru-title", text: deck.name }), h("span", { class: "ru-blindcount", text: tx("{a} of {b}", { a: at + 1, b: BLIND }) })),
-        o.beat !== undefined ? h("div", { class: "ru-x-banner", text: o.by ? tx("{name} got {n} of 5, your turn", { name: o.by, n: o.beat }) : tx("Your friend got {n} of 5, your turn", { n: o.beat }) }) : null,
-        h("div", { class: "ru-blindnow", "aria-live": "polite" }, h("small", { text: tx("Where does this go?") }), h("b", { text: c.label }), c.detail ? h("span", { text: c.detail }) : null),
-        h("div", { class: "ru-blindslots", role: "group", "aria-label": tx("Slots") },
-          deck.top ? h("span", { class: "ru-hsign", text: deck.top }) : null,
-          slots.map((s, i) => s ? h("div", { class: "ru-blindslot full", "data-slot": String(i) }, h("span", { class: "n", text: String(i + 1) }), h("span", { class: "nm", text: s.label }))
-            : h("button", { class: "ru-blindslot", type: "button", "data-slot": String(i), "aria-label": tx("Put it at number {n}", { n: i + 1 }), onclick: () => place(i) }, h("span", { class: "n", text: String(i + 1) }), h("span", { class: "nm", text: tx("Put it here") }))),
-          deck.bottom ? h("span", { class: "ru-hsign", text: deck.bottom }) : null)
-      ]);
+      this.blindScreen({ art: win(deck.id, 40), title: deck.name, at: at, label: c.label, detail: c.detail, top: deck.top, bottom: deck.bottom, place: place,
+        banner: o.beat !== undefined ? (o.by ? tx("{name} got {n} of 5, your turn", { name: o.by, n: o.beat }) : tx("Your friend got {n} of 5, your turn", { n: o.beat })) : null,
+        slots: slots.map((s) => (s ? s.label : null)) });
     };
     const place = (i) => {
       if (slots[i]) return;
@@ -7374,6 +7399,68 @@
         h("button", { class: "ru-btn", type: "button", "data-act": "blind-again", text: tx("Play again"), onclick: () => this.blindPlay({ deck: deck, lvl: lvl }) }))
     ]);
     this.fitHistory && this.fitHistory();
+  };
+
+  // ---- Blind rank, opinions --------------------------------------------------------------------------------------------
+
+  // Five of a list's things, in the order they come, from a seed (a link deals a friend the same five, the same way).
+  const tasteDeal = (list, seed) => {
+    const r = E.rng(seed), idx = list.items.map((_, i) => i);
+    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)), t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+    return idx.slice(0, BLIND);
+  };
+  const tasteKey = (list, seed) => list.id + ":" + seed;
+  // o: { list, seed?, theirs?, by? } (theirs and by: a friend's order and name, from their link).
+  App.prototype.tastePlay = function (o) {
+    const list = o.list, seed = o.seed || newSeed(), five = tasteDeal(list, seed), slots = Array(BLIND).fill(null);
+    let at = 0;
+    this.note("play", "taste", list.id);
+    const place = (i) => {
+      if (slots[i] !== null) return;
+      slots[i] = five[at]; at++;
+      this.tick && this.tick();
+      if (at < BLIND) draw(); else this.tasteEnd(o, list, seed, slots, true);
+    };
+    const draw = () => this.blindScreen({ title: list.title, at: at, label: list.items[five[at]], place: place,
+      banner: o.theirs ? (o.by ? tx("Do you agree with {name}?", { name: o.by }) : tx("Do you agree with your friend?")) : null,
+      slots: slots.map((s) => (s === null ? null : list.items[s])) });
+    draw();
+  };
+  // mine: the item numbers in your order. fresh: just played (saved and counted); otherwise opened again from a link.
+  App.prototype.tasteEnd = function (o, list, seed, mine, fresh) {
+    if (fresh) {
+      this.st.set("tastes", [{ k: tasteKey(list, seed), o: mine }].concat(this.st.get("tastes", []).filter((x) => x.k !== tasteKey(list, seed))).slice(0, 30));
+      if (this.gameDone) this.gameDone("taste");
+    }
+    const name = this.myName(), link = this.linkWith(Object.assign({ taste: list.id, d: seed, o: mine.join("") }, name ? { n: name } : {}));
+    const theirs = o.theirs, by = o.by, same = theirs ? mine.map((x, k) => x === theirs[k]) : null, agree = same ? same.filter(Boolean).length : 0;
+    if (fresh) this.note("end", "taste", list.id, theirs ? agree : null);
+    const text = tx("Blind rank: {name}", { name: list.title }) + "\n" + (theirs ? tickRow(same) + "\n" + tx("We agree on {a} of 5", { a: agree }) : tx("Do you agree with me?"));
+    const row = (x, k) => h("div", { class: "ru-item" + (same ? (same[k] ? " ok" : " miss") : ""), "data-rank": String(k + 1) }, h("span", { class: "no", text: String(k + 1) }),
+      h("span", { class: "nm" }, list.items[x], same && !same[k] ? h("small", { text: by ? tx("{name} put {x}", { name: by, x: list.items[theirs[k]] }) : tx("Your friend put {x}", { x: list.items[theirs[k]] }) }) : null));
+    this.page("blind-end", null, [
+      pageHead(tx("Blind rank"), () => this.friends()),
+      theirs ? h("div", { class: "ru-x-center" }, h("div", { class: "ru-x-big", text: tx("{a} of {b}", { a: agree, b: BLIND }) }),
+        h("p", { class: "ru-sub", text: by ? tx("in the same place as {name}", { name: by }) : tx("in the same place as your friend") })) : null,
+      theirs ? squares(same) : null,
+      h("h2", { class: "ru-x-h", text: list.title }),
+      h("div", { class: "ru-items ru-tasteorder" }, mine.map(row)),
+      h("div", { class: "ru-x-buttons" },
+        h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "taste-share", text: theirs ? tx("Send yours back") : tx("Compare with friends"), onclick: (e) => this.shareText(text, link, e.currentTarget, "taste") }),
+        theirs ? h("button", { class: "ru-btn", type: "button", "data-act": "taste-more", text: tx("Play another"), onclick: () => this.blind("taste") })
+          : h("button", { class: "ru-btn", type: "button", "data-act": "taste-again", text: tx("Play again"), onclick: () => this.tastePlay({ list: list }) }))
+    ]);
+  };
+  // A friend's opinions link: play the same five blind, or, if you already have, see how you compare straight away.
+  App.prototype.openTaste = function (q) {
+    const list = T._.tastes(true).find((t) => t.id === q.get("taste")), seed = +(q.get("d") || 0);
+    if (!list || !(seed > 0)) { this.friends(); return; }
+    const deal = tasteDeal(list, seed), o = (q.get("o") || "").split("").map(Number), by = (q.get("n") || "").trim().slice(0, 20) || undefined;
+    const theirs = o.length === BLIND && o.slice().sort().join() === deal.slice().sort().join() ? o : null;
+    const had = this.st.get("tastes", []).find((x) => x.k === tasteKey(list, seed)), mine = had && had.o;
+    if (mine && theirs && mine.join("") !== theirs.join("")) this.tasteEnd({ theirs: theirs, by: by }, list, seed, mine, false);
+    else if (mine) this.tasteEnd({}, list, seed, mine, false);
+    else this.tastePlay({ list: list, seed: seed, theirs: theirs, by: by });
   };
 
   // ---- How well do you know me ---------------------------------------------------------------------------------------
@@ -7419,7 +7506,7 @@
   App.prototype.quizShow = function (d) {
     const list = findList(d.list);
     if (!list) { this.friends(); return; }
-    const link = this.linkWith({ quiz: d.code }), text = tx("How well do you know me? Rank my {what}", { what: list.what });
+    const link = this.linkWith({ quiz: d.code, n: d.maker }), text = tx("How well do you know me? Rank my {what}", { what: list.what });
     const me = d.mine, mineOrd = d.mineOrd || null, ord = d.ord || [];
     const right = mineOrd ? mineOrd.filter((x, k) => x === ord[k]).length : 0;
     this.page("quiz", "friends", [
@@ -7519,7 +7606,7 @@
     this.callShow(r.data);
   };
   App.prototype.callShow = function (d) {
-    const link = this.linkWith({ call: d.code }), text = tx("Call it: {q}", { q: d.q }) + "\n" + tx("Lock your order before it's decided");
+    const link = this.linkWith({ call: d.code, q: d.q, n: d.maker }), text = tx("Call it: {q}", { q: d.q }) + "\n" + tx("Lock your order before it's decided");
     const items = d.items, order = (o) => h("div", { class: "ru-items" }, o.map((i, k) => h("div", { class: "ru-item", "data-rank": String(k + 1) }, h("span", { class: "no", text: String(k + 1) }), h("span", { class: "nm", text: items[i] }))));
     const send = h("button", { class: "ru-btn" + (d.settled ? "" : " ru-btn-primary"), type: "button", "data-act": "call-send", text: d.settled ? tx("Send the results") : tx("Send to friends"), onclick: (e) => this.shareText(d.settled ? text.split("\n")[0] : text, link, e.currentTarget, "call") });
     let body;
@@ -7597,13 +7684,14 @@
     return rows.length ? h("section", { class: "ru-card ru-rows ru-partymine", "aria-label": tx("Your games") }, h("h2", { text: tx("Your games") }), rows) : null;
   };
   const baseKind = App.prototype.linkKind;
-  App.prototype.linkKind = function (q) { return q.get("blind") ? "blind" : q.get("quiz") ? "quiz" : q.get("call") ? "call" : baseKind.call(this, q); };
+  App.prototype.linkKind = function (q) { return q.get("blind") ? "blind" : q.get("taste") ? "taste" : q.get("quiz") ? "quiz" : q.get("call") ? "call" : baseKind.call(this, q); };
   const baseOpen = App.prototype.openLink;
   App.prototype.openLink = function () {
     if (!root.location || !root.URLSearchParams) return baseOpen.call(this);
-    const q = new URLSearchParams(location.search), seed = +(q.get("blind") || 0), quiz = q.get("quiz"), call = q.get("call");
-    if (!seed && !quiz && !call) return baseOpen.call(this);
-    if (root.history && history.replaceState) { const u = new URL(location.href); ["blind", "quiz", "call", "cat", "lvl", "s", "n", "r", "hl"].forEach((k) => u.searchParams.delete(k)); history.replaceState(null, "", u); }
+    const q = new URLSearchParams(location.search), seed = +(q.get("blind") || 0), quiz = q.get("quiz"), call = q.get("call"), taste = q.get("taste");
+    if (!seed && !quiz && !call && !taste) return baseOpen.call(this);
+    if (root.history && history.replaceState) { const u = new URL(location.href); ["blind", "taste", "d", "o", "q", "quiz", "call", "cat", "lvl", "s", "n", "r", "hl"].forEach((k) => u.searchParams.delete(k)); history.replaceState(null, "", u); }
+    if (taste) { this.openTaste(q); return; }
     if (quiz && /^[a-z0-9]{4,12}$/.test(quiz)) { this.openQuiz(quiz); return; }
     if (call && /^[a-z0-9]{4,12}$/.test(call)) { this.openCall(call); return; }
     const deck = this.decks.find((d) => d.id === q.get("cat"));
