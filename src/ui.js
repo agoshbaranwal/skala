@@ -864,12 +864,14 @@
    * third mode with timer will be rush"): "classic" is the path, three mistakes and you're out; "rush" is the two cards
    * against a clock (its screen keeps the inside name "tot"). The timed path and the untimed two cards are gone; a way
    * saved before then ("tot") is Rush now. */
+  // Rush first, and a player who has never picked one starts on Rush (his picks, 13 Nov 2026: "Shift rush to top and
+  // classic lower when selecting"; Rush ticked for someone new). After that, the way they last picked.
   const WAYS = {
-    classic: { art: "classic", get name() { return tx("Classic"); }, get line() { return tx("Three mistakes and you're out"); } },
-    rush: { art: "rush", get name() { return tx("Rush"); }, get line() { return tx("How many in 60 seconds?"); } }
+    rush: { art: "rush", get name() { return tx("Rush"); }, get line() { return tx("How many in 60 seconds?"); } },
+    classic: { art: "classic", get name() { return tx("Classic"); }, get line() { return tx("Three mistakes and you're out"); } }
   };
   const wayName = (w) => (WAYS[w === "tot" ? "rush" : w] || WAYS.classic).name;
-  App.prototype.way = function () { const w = this.st.get("way", "classic"); return w === "tot" ? "rush" : WAYS[w] ? w : "classic"; };
+  App.prototype.way = function () { const w = this.st.get("way", "rush"); return w === "tot" ? "rush" : WAYS[w] ? w : "rush"; };
   /* The whole app wears the world of the difficulty (his ruling, 11 Nov 2026: the colour that followed the mode follows the
    * difficulty now): Easy teal, Medium purple, Hard crimson, the three colours he picked in Round 10. A game wears its own
    * difficulty (today's puzzle is Medium); a page wears the one chosen. The home is white. `w` is still the mode: some
@@ -985,8 +987,10 @@
     const result = this.st.get("daily:" + day, null), shown = (result && this.decks.find((d) => d.id === result.deck)) || deck;
     const going = !result && this.dailyGoing(day, deck);
     const peek = this.dailyPeek(day, deck), open = result && result.mode !== "rush";
-    const fan = h("div", { class: "ru-tfan", "aria-hidden": "true" }, peek.map((c, i) => h("span", { class: "tc", "data-i": String(i) },
-      h("i", { text: open ? E.format(c.value, deck.format) : "?" }), h("b", { text: c.label }))));
+    // Today's tiles not here yet (a dropped request, or offline on a new day): three blank tiles hold the card's shape until
+    // every tile has come in and the home is drawn again (found 13 Nov 2026: the card broke the whole game instead).
+    const fan = h("div", { class: "ru-tfan", "aria-hidden": "true" }, (peek.length === 3 ? peek : [null, null, null]).map((c, i) => h("span", { class: "tc", "data-i": String(i) },
+      h("i", { text: c && open ? E.format(c.value, deck.format) : "?" }), h("b", { text: c ? c.label : "" }))));
     const ends = shown.top && shown.bottom ? h("span", { class: "sub ru-tends" }, h("span", { class: "hi", text: shown.top }),
       icon("M3 12h17M15 6.5l5.5 5.5-5.5 5.5", 16, "currentColor", 2.6), h("span", { text: shown.bottom })) : h("span", { class: "sub", text: shown.name });
     const score = result ? (result.mode === "rush" ? tx("{n} right", { n: result.score }) : tx("{a} of {b}", { a: result.score, b: result.length })) : null;
@@ -1047,11 +1051,12 @@
   };
   // The first three tiles of a day's puzzle, dealt exactly as the game deals them.
   App.prototype.dailyPeek = function (day, deck) {
+    if (!(deck && deck.cards && deck.cards.length)) return [];
     try {
       const g = E.createGame(deck, { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id)), length: this.o.dailyLength, level: "normal" });
       const out = [g.line[0].card];
       if (g.hand) { out.push(g.hand); E.place(g, g.line.filter((e) => e.card.value < g.hand.value).length); if (g.hand) out.push(g.hand); }
-      return out;
+      return out.every(Boolean) ? out : [];
     } catch (e) { return []; }
   };
 

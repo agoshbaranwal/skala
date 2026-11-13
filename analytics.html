@@ -291,9 +291,10 @@
       tiles(tile((bl.games || 0) + (ta.games || 0), "Blind rank games", (ta.games || 0) + " of them opinions"),
             tile((bl.shares || 0) + (ta.shares || 0), "Blind rank links sent", ((bl.opened || 0) + (ta.opened || 0)) + " visits from them"),
             tile(qz.made || 0, "Quizzes made", (qz.perQuiz || 0) + " friends answered each, on average"),
-            tile(qz.answers || 0, "Quiz answers", "Average score " + (qz.avgScore || 0) + " of 5"),
+            tile(qz.answers || 0, "Quiz answers", "Average score " + (qz.avgScore || 0) + " of 10"),
             tile(cl.made || 0, "Calls made", (cl.perCall || 0) + " friends called each, on average"),
-            tile(cl.picks || 0, "Friends' calls", (cl.settled || 0) + " of the calls made are decided")),
+            tile(cl.picks || 0, "Friends' calls", (cl.settled || 0) + " of the calls made are decided"),
+            tile(cl.eventPicks || 0, "Event calls", "Calls on the ready-made events, by " + plural(cl.eventPlayers || 0, "player", "players"))),
       (c.days || 30) > 60 ? el("p", { class: "note", text: "Quizzes are deleted after 60 days and calls after 120, so these count the ones still kept." }) : null,
       el("p", { class: "note", text: "Signed-in players, all time: " + (c.accounts || 0) + "." })].filter(Boolean);
     const me = myDev(), mine = el("div", { class: "card mine" });

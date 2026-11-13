@@ -28,7 +28,7 @@
     knowme: "M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z",
     mail: "M3 6h18v12H3zM3 7l9 6 9-6"
   };
-  const RUSH_TIME = 60, RUSH_PENALTY = 5, RUSH_RUN = 3, RUSH_BONUS = 2;
+  const RUSH_TIME = 60, RUSH_PENALTY = 5, RUSH_RUN = 3, RUSH_BONUS = 3; // +3 s for 3 right in a row since 13 Nov 2026 (his pick; +2 before)
   const KNOWN_MAX = { easy: 1, normal: 2, hard: 3 };
 
   // ---- small helpers -------------------------------------------------------------
@@ -143,7 +143,7 @@
     const got = h("button", { class: "ru-btn", type: "button", text: tx("Got it"), onclick: () => close() });
     const card = h("div", { class: "ru-hints-card", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-hints-title" },
       h("h2", { id: "ru-hints-title", text: tx("How to play") }),
-      h("ol", null, step(1, wide ? tx("Click the higher one") : tx("Tap the higher one")), step(2, tx("A wrong one costs 5 seconds")), step(3, tx("3 right in a row adds 2 seconds"))),
+      h("ol", null, step(1, wide ? tx("Click the higher one") : tx("Tap the higher one")), step(2, tx("A wrong one costs 5 seconds")), step(3, tx("3 right in a row adds 3 seconds"))),
       wide ? h("p", { class: "ru-keys", text: tx("Keys: 1 or 2, or the arrows") }) : null,
       got);
     const close = this.overlay(card, null, false);
@@ -268,7 +268,7 @@
         given !== null && !marks.length ? h("div", { class: "ru-x-banner", text: tx("Your friend got {n}", { n: given }) }) : null,
         h("div", { class: "ru-x-q" }, h("h1", { text: T._.sayLines(deck.id).q || (deck.top || tx("Higher")) + "?" }),
           // A first Rush: its rules, under the question, until the first tap (the clock waits for it). Once.
-          !firstDone && this.coachDue("rush") ? h("p", { class: "ru-x-rules", "aria-live": "polite" }, h("span", { text: tx("A wrong one costs 5 seconds") }), h("span", { text: tx("3 right in a row adds 2 seconds") })) : null),
+          !firstDone && this.coachDue("rush") ? h("p", { class: "ru-x-rules", "aria-live": "polite" }, h("span", { text: tx("A wrong one costs 5 seconds") }), h("span", { text: tx("3 right in a row adds 3 seconds") })) : null),
         h("div", { class: "ru-x-pair" }, A, h("span", { class: "ru-x-or", text: tx("or") }), B),
         h("p", { class: "ru-filmurl", "aria-hidden": "true", text: this.siteName() })
       ], drawn);
@@ -312,7 +312,7 @@
       if (o.room) { o.room.live = right; o.room.liveTiles = marks.length; o.room.liveMarks = marks; if (this.roomTouched) this.roomTouched(); }
       this.countTile(ok, marks.length === 1);
       this.say(ok ? tx("Right") : tx("Wrong, {x} is higher", { x: other.label }));
-      this.xWait = setTimeout(() => { busy = false; if (this.xRun !== token) return; if (left <= 0) end(); else show(); }, ok ? 450 : 1100);
+      this.xWait = setTimeout(() => { busy = false; if (this.xRun !== token) return; if (left <= 0) end(); else show(); }, ok ? 250 : 700); // the pause before the next pair (his pick A, 13 Nov 2026; was 450 and 1100 ms)
     };
     const end = () => {
       if (done) return;
