@@ -80,3 +80,20 @@ Checked against the transcript and the live site, not from memory.
 | (found) Call it: decided while a friend was picking | The friend's lock said "Couldn't connect, try again" | "It's already decided" | `friendgames` |
 
 Migration: `supabase/migrations/20261113000001_call_lock.sql`.
+
+### Checks for this pass
+
+| Check | Result |
+|---|---|
+| `npm test` | 108 of 108 |
+| `python3 test/final.py langs_party` | 780 of 780 (13 languages, 320, 390 and 1280 wide, now with the closing time and a closed call). Found first: in German, Dutch and Russian at 320 the result's tag squeezed long country names until they broke ("Argentinien"); the tag moved under the name |
+| `python3 test/final.py friendgames counts history coach names` | 211 of 211 |
+| Planted faults (friendgames, counts) | 11 of 11 caught, 2 new: the result shows the true order again; a call takes calls after its closing time |
+| `python3 test/play.py` | 2,200 of 2,200 |
+| `python3 test/move.py` | all good (the installed app, the old address, old analytics links) |
+| Translations | 7 lines in 12 languages; the second reader changed 15 (labels no longer end on a bare "until", shorter tags) |
+
+A lesson on the checks themselves: three runs of the language test failed with a missing Friends card. The cause was the
+planted-fault run alongside it: it plants each fault in the built game file that the other run was reading, and one
+fault renames that card. Never run the fault run beside another suite. The language test now also waits for each page
+and button, and says what was on screen if one never comes.
