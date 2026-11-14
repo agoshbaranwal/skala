@@ -34,6 +34,8 @@
 | "New best" was stamped on every game that set a record at the time it was played, so it piled up | Best is worked out from the list: only the record holder |
 | The tiles to practise showed their answers (value) on every row | Names only, as on the board; the fact on a tap |
 
+| The Android app, tried on an Android 15 emulator for the first time | It was built with no server in it (a build on this Mac leaves the server out for the tests): no Know me, no Call it, no counts. `npm run android` / `ios` now build with the live server (`scripts/app-build.mjs`). Also there: the tab bar sat under Android's navigation bar: before Chrome 129 (Android's WebView 124 on that phone) a size container held anything fixed to the screen, so the game now checks for that quirk and, on a phone-width screen, drops the container; and every safe-area inset reads Capacitor's value too |
+
 ## Translations
 
 7 lines (All, Solo, "with {names}", "{name}'s {what}", "No games with friends yet", Your bests, Earlier) in 12 languages,

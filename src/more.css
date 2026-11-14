@@ -9,7 +9,7 @@
 
 
 /* A screen of its own: Rush and This or that */
-.ru-x { height: 100%; overflow-y: auto; max-width: 540px; margin: 0 auto; padding: calc(10px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 12px; }
+.ru-x { height: 100%; overflow-y: auto; max-width: 540px; margin: 0 auto; padding: calc(10px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px))) 16px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); display: flex; flex-direction: column; gap: 12px; }
 .ru[data-scroll="page"] .ru-x { height: 100vh; height: 100dvh; }
 
 .ru-x-banner { background: var(--ru-sun); color: #17122B; border-radius: 18px; padding: 12px 14px; font-weight: 700; font-size: 15px; line-height: 1.3; }
@@ -155,7 +155,7 @@ button.ru-item { cursor: pointer; }
 .ru[data-motion="reduce"] .ru-rushbar .t, .ru[data-motion="reduce"] .ru-minus, .ru[data-motion="reduce"] .ru-plus, .ru[data-motion="reduce"] .ru-rushbar.gain .pips { animation: none; }
 
 /* This or that wears its category's board colour, like Classic, under Classic's own header. */
-.ru-x-tot { padding-top: calc(4px + env(safe-area-inset-top, 0px)); }
+.ru-x-tot { padding-top: calc(4px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px))); }
 /* Higher's header: the category's sticker beside its name, here and on a computer. */
 .ru-xinfo .ru-gameart { display: flex; flex: none; width: 36px; height: 36px; padding: 2px; border-radius: 11px; background: var(--ru-surface); box-shadow: 0 2px 0 rgba(10, 6, 30, 0.3); }
 .ru-xinfo .ru-gameart .ru-win { border-radius: 9px; }
@@ -223,7 +223,7 @@ button.ru-item { cursor: pointer; }
 }
 
 /* ---- the sheet that comes up from the bottom: settings inside a game, playing with a friend, the language list ---- */
-.ru-sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 94%; overflow-y: auto; background: var(--ru-surface); color: var(--ru-ink); border-radius: 28px 28px 0 0; padding: 8px 16px calc(20px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -10px 40px rgba(10, 6, 30, 0.3); animation: ru-sheet-up 240ms cubic-bezier(.2, .9, .3, 1) both; }
+.ru-sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 94%; overflow-y: auto; background: var(--ru-surface); color: var(--ru-ink); border-radius: 28px 28px 0 0; padding: 8px 16px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -10px 40px rgba(10, 6, 30, 0.3); animation: ru-sheet-up 240ms cubic-bezier(.2, .9, .3, 1) both; }
 @keyframes ru-sheet-up { from { transform: translateY(44px); opacity: 0; } to { transform: none; opacity: 1; } }
 .ru[data-motion="reduce"] .ru-sheet { animation: none; }
 .ru-sheet .grab { flex: none; align-self: center; width: 44px; height: 5px; border-radius: 3px; background: var(--ru-hair); }
@@ -474,7 +474,7 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-dlmark svg { width: 32px; height: 32px; }
 .ru-btn.ru-dlgo { flex: none; width: auto; min-height: 38px; padding: 0 16px; font-size: 15px; pointer-events: none; }
 /* A short line that goes by itself. */
-.ru-toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); z-index: 40; max-width: min(92%, 420px); padding: 12px 18px; border-radius: 16px; background: #17122B; color: #FFFFFF; font-weight: 700; font-size: 15px; line-height: 1.3; text-align: center; box-shadow: 0 8px 24px rgba(10, 6, 30, 0.3); transform: translateX(-50%); animation: ru-toast-in 220ms cubic-bezier(.2, .8, .2, 1) both; transition: opacity 300ms; }
+.ru-toast { position: fixed; left: 50%; bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); z-index: 40; max-width: min(92%, 420px); padding: 12px 18px; border-radius: 16px; background: #17122B; color: #FFFFFF; font-weight: 700; font-size: 15px; line-height: 1.3; text-align: center; box-shadow: 0 8px 24px rgba(10, 6, 30, 0.3); transform: translateX(-50%); animation: ru-toast-in 220ms cubic-bezier(.2, .8, .2, 1) both; transition: opacity 300ms; }
 .ru-toast.out { opacity: 0; }
 @keyframes ru-toast-in { from { opacity: 0; transform: translate(-50%, 12px); } }
 .ru[data-motion="reduce"] .ru-toast { animation: none; }
@@ -958,7 +958,7 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-tfriends .avs .ru-av:last-child { margin-right: 0; }
 /* Cookies (Round 21, his pick: small, at the bottom, plain, few words): a card above the tabs, only where the tabs are, so it
    never covers a game; two equal buttons. */
-.ru-consent { display: none; position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); max-width: 420px; margin: 0 auto; padding: 12px 14px; border-radius: 16px; background: var(--ru-surface); color: var(--ru-card-ink); box-shadow: var(--ru-shadow-up); }
+.ru-consent { display: none; position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(76px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); max-width: 420px; margin: 0 auto; padding: 12px 14px; border-radius: 16px; background: var(--ru-surface); color: var(--ru-card-ink); box-shadow: var(--ru-shadow-up); }
 .ru:has(.ru-tabs) .ru-consent { display: block; }
 .ru:has(.ru-overlay) .ru-consent, .ru:has(.ru-sheet) .ru-consent, .ru:has(.ru-moment) .ru-consent { display: none; } /* one thing at a time */
 .ru-consent p { margin: 0 0 10px; font-weight: 600; font-size: 14.5px; line-height: 1.4; }

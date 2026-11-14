@@ -50,7 +50,7 @@
 /* A freeze waiting: a little ice cube. */
 
 /* The moment after the day's first game, and the notices when you come back. */
-.ru-moment { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: calc(16px + env(safe-area-inset-top, 0px)) 24px calc(20px + env(safe-area-inset-bottom, 0px)); color: #FFFFFF; background: var(--ru-stage); animation: ru-moment-in 260ms ease both; overflow: hidden; cursor: pointer; }
+.ru-moment { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: calc(16px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px))) 24px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); color: #FFFFFF; background: var(--ru-stage); animation: ru-moment-in 260ms ease both; overflow: hidden; cursor: pointer; }
 .ru-moment.big { background: var(--ru-stage-gold); }
 .ru-moment.frozen, .ru-moment.thawed { background: var(--ru-stage-ice); }
 .ru-moment.lost { background: var(--ru-stage-ash); }

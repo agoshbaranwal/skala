@@ -256,6 +256,21 @@
     el.dataset.state = "loading";
     this.skin(this.way());
     if (this.o.page) el.dataset.scroll = "page";
+    /* Round 22, found on Android 15's own WebView (Chrome 124): before Chrome 129 (and in some older Safaris) a size
+     * container held everything "fixed to the screen" inside it, so on a long page the tab bar sat at the bottom of the
+     * page, below the screen. Where a browser still does that, and on a phone-width screen (where the wide layouts never
+     * apply and the container's width is the screen's), the game drops the container: cqw then measures the screen. */
+    try {
+      if (root.document && root.innerWidth < 640) {
+        const box = document.createElement("div"), pin = document.createElement("div");
+        box.style.cssText = "container-type:inline-size;position:absolute;left:0;top:60px;width:10px;height:10px;visibility:hidden";
+        pin.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px";
+        box.append(pin); document.body.append(box);
+        const held = Math.abs(pin.getBoundingClientRect().top - box.getBoundingClientRect().top) < 1;
+        box.remove();
+        if (held) el.style.containerType = "normal";
+      }
+    } catch (e) { /* a browser that can't measure: leave it */ }
     const boot = el.querySelector(".ru-boot"); // the page's own loading mark stays until the first screen
     el.textContent = "";
     this.live = h("div", { class: "ru-sr", "aria-live": "polite" });

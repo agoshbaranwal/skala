@@ -45,7 +45,11 @@ account-deletion page (all in `store/LISTING.md`; deletion page: https://playska
    ~/Game/rankup, never in git. **Built on this Mac** (Java 21 in ~/Library/Java, the Android SDK in ~/Library/Android/sdk; the upload key in
    `android/skala-upload.jks`, its passwords in `android/keystore.properties`, both never in git; keep a copy of both
    somewhere safe: every update must be signed with this key): `npm run android` writes
-   `android/app/build/outputs/bundle/release/app-release.aab`.
+   `android/app/build/outputs/bundle/release/app-release.aab`. Since Round 22 `npm run android` / `ios` go through
+   `scripts/app-build.mjs`, which puts the LIVE server in the app (a plain build on this Mac leaves it out for the tests),
+   then restores the local build. Tried on an Android 15 emulator (14 Nov 2026): opens, plays, back gesture, Friends with
+   all three games and Call it's live events, History; found and fixed there: the tab bar under Android's navigation bar
+   (an old-WebView quirk with the size container, plus Capacitor's --safe-area-inset-* now read beside env()).
 3. **Agosh, in Play Console:** Create app (Skala, Game, Free) > Testing > Closed testing > upload the .aab; add 12
    testers (their Google accounts) and send them the opt-in link; they keep it installed for 14 days.
 4. Play Console > Setup > App signing: copy the **SHA-256** of the app signing key. Then

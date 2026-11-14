@@ -9,10 +9,10 @@
     "decks": "node scripts/check-decks.mjs",
     "test": "node --test test/engine.test.mjs test/remind.test.mjs test/preview.test.mjs test/copy.test.mjs test/i18n.test.mjs && node scripts/check-decks.mjs",
     "play": "python3 test/play.py",
-    "ios": "node scripts/build.mjs && npx cap sync ios && npx cap open ios",
-    "android": "node scripts/build.mjs && npx cap sync android && cd android && ./gradlew bundleRelease",
+    "ios": "node scripts/app-build.mjs ios",
+    "android": "node scripts/app-build.mjs android",
     "store-shots": "python3 tools/store-shots.py",
-    "android:apk": "node scripts/build.mjs && npx cap sync android && cd android && ./gradlew assembleDebug"
+    "android:apk": "node scripts/app-build.mjs android:apk"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.6.0",

@@ -142,6 +142,8 @@
   --ru-tint: #1D4852; --ru-tint-line: #24555F; --ru-card-lip: #06181D; --ru-surface: #163A44; --ru-card-muted: #B9D3D9;
   --ru-road: #154550; --ru-road-dash: #3F7E8B; --ru-hill1: #09252C; --ru-hill2: #072026; --ru-leaf: #133F49; --ru-leaf2: #1A4D58; --ru-trunk: #03141A;
 }
+/* Safe areas (Round 22, the Android app): Android 15 draws apps under its bars; Capacitor passes their sizes as
+   --safe-area-inset-* while the WebView's own env() gives 0 there, so every inset reads both and takes the larger. */
 /* Everything that is a card: its words go back to ink, its links and focus to the world's colour. */
 .ru-card, .ru-panel, .ru-detail, .ru-hints-card, .ru-stopcard, .ru-btn, .ru-round, .ru-chip, .ru-nudge, .ru-today, .ru-carry,
 .ru-search, .ru-ystats, .ru-statbox, .ru-nrow, .ru-plain, .ru-sign, .ru-x-pick, .ru-in, .ru-item, .ru-gr, .ru-allorders, .ru-bubble, .ru-sheet,
@@ -196,7 +198,7 @@
 .ru-error { padding: 40px 20px; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; }
 
 /* ---- pages: home, learned, you, settings, past puzzles ---------------------- */
-.ru-page { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 28px; }
+.ru-page { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: calc(14px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px))) 16px 28px; }
 /* When the game is the whole web page (mount option page: true), its pages grow
  * and the page itself scrolls; the game screen keeps exactly the screen's height.
  * The tab bar and anything laid over a page are fixed to the screen. */
@@ -236,7 +238,7 @@
 .ru-small .ru-link { min-height: 0; padding: 0; font-size: 13.5px; }
 
 /* The home: the page is the hero. The rule of the mode is the biggest thing on it. */
-.ru-home.ru-page { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
+.ru-home.ru-page { padding-top: calc(10px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px))); }
 .ru-hometop { position: relative; z-index: 12; min-height: 46px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .ru-hometop .ru-brand, .ru-hometop .ru-top-end { flex: none; }
 
@@ -335,7 +337,7 @@ html[lang="ko"] .ru-cat-name { word-break: keep-all; } /* Korean wraps between w
 }
 
 /* the tab bar */
-.ru-tabs { position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: space-around; gap: 2px; padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--ru-page-deep); }
+.ru-tabs { position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: space-around; gap: 2px; padding: 6px 6px calc(8px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); background: var(--ru-page-deep); }
 .ru-tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 80px; min-height: 50px; padding: 4px 10px; border: 0; border-radius: 16px; background: transparent; color: var(--ru-on-page-2); font-weight: 700; font-size: 12.5px; cursor: pointer; }
 .ru-tab[aria-current="page"] { background: #FFFFFF; color: #17122B; }
 .ru[data-theme="dark"] .ru-tab[aria-current="page"] { color: #17122B; }
@@ -503,7 +505,7 @@ div.ru-row { cursor: default; }
 
 /* ---- the game ---------------------------------------------------------- */
 .ru-game { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "info" "board" "tray"; overflow: hidden; }
-.ru-info { grid-area: info; padding: calc(4px + env(safe-area-inset-top, 0px)) 12px 2px 8px; }
+.ru-info { grid-area: info; padding: calc(4px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px))) 12px 2px 8px; }
 .ru-bar { display: flex; align-items: center; gap: 6px; height: 48px; }
 .ru-info .ru-plain { background: var(--ru-surface); box-shadow: 0 3px 0 var(--ru-page-lip); width: 38px; height: 38px; }
 .ru-titlebox { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; }
@@ -618,7 +620,7 @@ div.ru-row { cursor: default; }
 }
 
 .ru-tray {
-  grid-area: tray; position: relative; z-index: 6; height: calc(112px + env(safe-area-inset-bottom, 0px)); padding: 14px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  grid-area: tray; position: relative; z-index: 6; height: calc(112px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); padding: 14px 16px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
   background: var(--ru-page-deep); border-radius: 24px 24px 0 0;
   touch-action: none; cursor: grab;
