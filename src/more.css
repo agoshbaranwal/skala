@@ -956,3 +956,12 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-tfriends .avs { display: flex; }
 .ru-tfriends .ru-av { width: 26px; height: 26px; font-size: 12px; margin-right: -7px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--ru-page) 64%, #0B0620); }
 .ru-tfriends .avs .ru-av:last-child { margin-right: 0; }
+/* Cookies (Round 21, his pick: small, at the bottom, plain, few words): a card above the tabs, only where the tabs are, so it
+   never covers a game; two equal buttons. */
+.ru-consent { display: none; position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); max-width: 420px; margin: 0 auto; padding: 12px 14px; border-radius: 16px; background: var(--ru-surface); color: var(--ru-card-ink); box-shadow: var(--ru-shadow-up); }
+.ru:has(.ru-tabs) .ru-consent { display: block; }
+.ru:has(.ru-overlay) .ru-consent, .ru:has(.ru-sheet) .ru-consent, .ru:has(.ru-moment) .ru-consent { display: none; } /* one thing at a time */
+.ru-consent p { margin: 0 0 10px; font-weight: 600; font-size: 14.5px; line-height: 1.4; }
+.ru-consent a { color: var(--ru-card-muted); font-weight: 600; text-decoration: underline; white-space: nowrap; }
+.ru-consent .bt { display: flex; gap: 8px; }
+.ru-consent button { flex: 1; min-height: 42px; border: 0; border-radius: 12px; background: var(--ru-soft); color: var(--ru-card-ink); font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; }

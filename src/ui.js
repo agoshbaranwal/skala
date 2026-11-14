@@ -661,7 +661,7 @@
     ]);
     this.fitPosters();
     if (this.afterHome) this.afterHome();
-    if (this.askDownloadNow()) setTimeout(() => { if (this.el.dataset.state === "home" && !this.el.querySelector(".ru-overlay")) this.downloadAsk(); }, 900);
+    if (this.askDownloadNow()) setTimeout(() => { if (this.el.dataset.state === "home" && !this.el.querySelector(".ru-overlay") && !this.el.querySelector(".ru-consent")) this.downloadAsk(); }, 900);
   };
   // The light/dark switch beside the flag (13 Nov 2026). Light is the default; dark only when someone picks it.
   // His pick A (14 Nov 2026): solid shapes, like the flag and the fire beside it, not a thin outline.
@@ -1286,7 +1286,9 @@
         canVibrate() ? sw("vibrate", tx("Vibration"), null, vibrateOn, () => { this.setVibrate(!vibrateOn); redraw("vibrate"); }) : null,
         sw("facts", tx("Show the fact after each tile"), null, facts, () => { this.st.set("facts", !facts); redraw("facts"); }),
         sw("theme", tx("Dark theme"), null, dark, () => { this.setTheme(!dark); redraw("theme"); }),
-        sw("motion", tx("Less motion"), tx("Tiles jump into place instead of gliding"), less, () => { this.setMotion(!less); redraw("motion"); })),
+        sw("motion", tx("Less motion"), tx("Tiles jump into place instead of gliding"), less, () => { this.setMotion(!less); redraw("motion"); }),
+        // Round 21: the same choice as the cookie card in the UK and Europe, for everyone.
+        this.counting ? sw("cookies", tx("Cookies"), null, this.counting(), () => { const on = this.counting(); this.setCookies(!on); redraw("cookies"); }) : null),
       this.langSheet ? h("div", { class: "ru-card ru-rows" }, this.langRow()) : null,
       label(tx("Help")),
       h("div", { class: "ru-card ru-rows" },

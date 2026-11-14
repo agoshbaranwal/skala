@@ -1709,14 +1709,64 @@
     // A device that had never played when Round 9 arrived: its first games start easier (see isStarter in ui.js).
     if (first && !this.st.get("hintsSeen", false) && !(this.st.get("stats", {}).games || 0) && !this.st.get("recent", []).length) this.st.set("starter", true);
     this.el.dataset.film = String(this.st.get("film", false) === true);
+    this.openFirst = first;
+    this.consentStart();
     this.note("open", null, this.via, first ? 1 : null, { ref: this.viaRef });
     if (this.st.get("reminder", false) && canPush() && Notification.permission === "granted") this.reminderSave(false).catch(() => {});
     if (this.after) { const go = this.after; this.after = null; setTimeout(go, 0); }
   };
 
-  // One anonymous count: what happened, never who. Nothing at all without the server.
+  /* Cookies (Round 21, his pick, 14 Nov 2026: "Keep as it is. Add consent for UK and Europe", then "a small pop up ... at the
+   * bottom ... extremely generic ... as few words as possible"): players in the UK, the EU, Norway, Iceland, Liechtenstein
+   * and Switzerland are asked once, with a small plain card above the tabs ("We use cookies to improve the game", Reject and
+   * Accept, the same size), and nothing is counted for them, not even a visit, until they accept. Anyone can change it in
+   * Settings (Cookies). The place is read from the phone's time zone at once and from the connection's country (api/where,
+   * nothing stored), so a phone set to another zone is still asked. Friend games work either way: they need the code. */
+  const CONSENT_TZ = /^(Europe\/(London|Dublin|Belfast|Guernsey|Jersey|Isle_of_Man|Gibraltar|Lisbon|Madrid|Paris|Brussels|Amsterdam|Luxembourg|Berlin|Busingen|Zurich|Vaduz|Vienna|Rome|Vatican|San_Marino|Malta|Ljubljana|Zagreb|Budapest|Bratislava|Prague|Warsaw|Copenhagen|Stockholm|Oslo|Helsinki|Mariehamn|Tallinn|Riga|Vilnius|Bucharest|Sofia|Athens|Nicosia|Monaco|Andorra)|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Arctic\/Longyearbyen|Asia\/(Nicosia|Famagusta))$/;
+  App.prototype.consentArea = function () {
+    if (this.consentHere === undefined) { let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { /* no time zone */ } this.consentHere = CONSENT_TZ.test(tz); }
+    return this.consentHere;
+  };
+  // Counting is on unless the switch says no; in the UK and Europe, only once they've said yes.
+  App.prototype.counting = function () { const c = this.st.get("cookies", null); return c === null ? !this.consentArea() : c === true; };
+  // Vercel's count of visits (page views, countries, devices; no cookies of its own), on the live site only, once counting is on.
+  App.prototype.loadVisits = function () {
+    if (this.visitsOn || !root.document || !root.location) return;
+    const live = /(^|\.)vercel\.app$/.test(location.hostname) || (root.SKALA_HOME && location.host === new URL(root.SKALA_HOME).host);
+    if (!live) return;
+    this.visitsOn = true;
+    root.va = root.va || function () { (root.vaq = root.vaq || []).push(arguments); };
+    const s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s);
+  };
+  App.prototype.setCookies = function (yes) {
+    const was = this.counting();
+    this.st.set("cookies", !!yes);
+    const box = this.el.querySelector(".ru-consent"); if (box) box.remove();
+    if (yes) { this.loadVisits(); if (!was) this.note("open", null, this.via, this.openFirst ? 1 : null, { ref: this.viaRef }); }
+  };
+  App.prototype.consentAsk = function () {
+    if (this.st.get("cookies", null) !== null || !this.consentArea() || this.el.querySelector(".ru-consent")) return;
+    const privacy = (this.o.home || root.SKALA_HOME || "https://playskala.vercel.app/").replace(/\/?$/, "/") + "privacy.html";
+    this.el.append(h("div", { class: "ru-consent", role: "dialog", "aria-label": tx("Cookies") },
+      h("p", null, tx("We use cookies to improve the game"), " ", h("a", { href: privacy, target: "_blank", rel: "noopener", text: tx("Privacy") })),
+      h("div", { class: "bt" },
+        h("button", { type: "button", "data-act": "cookies-no", text: tx("Reject"), onclick: () => this.setCookies(false) }),
+        h("button", { type: "button", "data-act": "cookies-yes", text: tx("Accept"), onclick: () => this.setCookies(true) }))));
+  };
+  App.prototype.consentStart = function () {
+    if (this.counting()) this.loadVisits();
+    this.consentAsk();
+    // The connection's country, for a phone whose time zone doesn't say (a traveller, a phone set to another zone).
+    if (this.st.get("cookies", null) !== null || this.consentArea() || !root.fetch) return;
+    const home = this.o.home || root.SKALA_HOME || (root.location && /^https?:$/.test(location.protocol) ? location.origin + "/" : "");
+    if (!home) return;
+    fetch(home.replace(/\/?$/, "/") + "api/where", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d && d.ask === true) { this.consentHere = true; this.consentAsk(); } }).catch(() => { /* offline: the time zone stands */ });
+  };
+
+  // One anonymous count: what happened, never who. Nothing at all without the server, or without the player's yes.
   App.prototype.note = function (kind, mode, what, n, more) {
-    if (!this.cloud) return;
+    if (!this.cloud || !this.counting()) return;
     const m = more || {};
     this.cloud.rpc("count_event", { kind: kind, dev: this.dev(), mode: mode || null, what: what || null, n: typeof n === "number" ? n : null,
       ref: m.ref || null, deck: m.deck || null, tiles: typeof m.tiles === "number" ? m.tiles : null });

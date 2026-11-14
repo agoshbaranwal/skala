@@ -66,3 +66,14 @@ Your file again: `i18n/todo/<lang>.json` → `i18n/todo/<lang>.done.json`, check
   me quiz: "Can you guess Asha's favourite foods?". {what} is already translated elsewhere ("favourite foods",
   "favourite pets"...): it comes in as your language's words, often with its own article or case, so write the line so
   that it reads naturally with those (check `i18n/<lang>.json` for "favourite foods" to see what will be put in).
+
+## Third batch (14 Nov 2026, night): the cookie card, 5 short lines
+
+A small plain card at the bottom of the screen, shown once to players in the UK and Europe, and a switch in Settings. He
+asked for it to be "extremely generic ... as few words as possible": use exactly the words the big apps and websites in
+your language use on their cookie banners (the standard wording people see every day), not a translation that sounds new.
+- "We use cookies to improve the game": the one line on the card (no full stop). Short, the usual banner wording.
+- "Privacy": a small link at the end of that line, to the privacy page (the usual one-word link on banners).
+- "Reject" and "Accept": the two buttons, the same size. The words your language's cookie banners use for these two
+  buttons (e.g. German banners: "Ablehnen" / "Akzeptieren"; French: "Refuser" / "Accepter").
+- "Cookies": the name of the switch in Settings that turns counting on or off (the usual word for cookies in your language).

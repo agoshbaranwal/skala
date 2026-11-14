@@ -38,7 +38,11 @@ production, then about a week's review; data safety form, content rating, target
 account-deletion page (all in `store/LISTING.md`; deletion page: https://playskala.vercel.app/delete.html).
 
 1. **Agosh:** make a Play Console account (once, $25, ID check, an Android phone): https://play.google.com/console
-2. **Built on this Mac** (Java 21 in ~/Library/Java, the Android SDK in ~/Library/Android/sdk; the upload key in
+2. **Done 14 Nov 2026** (his yes: the SDK licence accepted, the upload key made; the first bundle built, versionCode 1,
+   13 MB, signed with the upload key, certificate SHA-256
+   `92:2B:FD:B0:5A:3F:5C:E5:8B:C5:B7:FB:12:9D:89:49:56:B2:BE:C4:E9:81:25:B2:41:02:1B:AC:2B:74:DA:DA`, a public
+   fingerprint, not a secret). The key and its password file are in `android/` of both this worktree and
+   ~/Game/rankup, never in git. **Built on this Mac** (Java 21 in ~/Library/Java, the Android SDK in ~/Library/Android/sdk; the upload key in
    `android/skala-upload.jks`, its passwords in `android/keystore.properties`, both never in git; keep a copy of both
    somewhere safe: every update must be signed with this key): `npm run android` writes
    `android/app/build/outputs/bundle/release/app-release.aab`.

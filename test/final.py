@@ -3040,6 +3040,37 @@ def round21():
     for page, want in (("privacy.html", "13 and over"), ("delete.html", "Delete my account")):
         body = urllib.request.urlopen(BASE + page).read().decode()
         check(want in body, "%s says %r" % (page, want))
+    # ---- 7. Cookies in the UK and Europe (his picks: "Keep as it is. Add consent for UK and Europe"; a small plain card at the
+    # bottom, as few words as possible) ----
+    evs = lambda dev: int(sql("select count(*) from events where dev = '%s'" % dev) or 0)
+    with phone() as c:
+        c.send("Emulation.setTimezoneOverride", timezoneId="Europe/Berlin")
+        fresh(c, dev="r21eu001"); time.sleep(1.0)
+        card = c.eval("const e = document.querySelector('.ru-consent'); if (!e) return null; const r = e.getBoundingClientRect(), t = document.querySelector('.ru-tabs').getBoundingClientRect(); return [e.innerText, getComputedStyle(e).display, r.bottom <= t.top + 1, [...e.querySelectorAll('button')].map(b => Math.round(b.getBoundingClientRect().width))]")
+        check(card and card[1] == "block" and "We use cookies to improve the game" in card[0] and card[2], "in Berlin: a small card above the tabs, 'We use cookies to improve the game' %r" % (card,))
+        check(card and len(card[3]) == 2 and abs(card[3][0] - card[3][1]) <= 1 and "Reject" in card[0] and "Accept" in card[0], "  Reject and Accept, the same size %s" % (card[3] if card else None))
+        check(len(c.eval("return [...document.querySelectorAll('.ru-consent p, .ru-consent button')].map(e => e.innerText).join(' ')").split()) <= 10, "  ten words at most")
+        check(evs("r21eu001") == 0 and not c.eval("return !!document.querySelector('script[src*=\"_vercel/insights\"]')"), "  nothing counted before an answer, not even the visit")
+        c.eval(go_js("height", way="classic")); wait_state(c, "ready"); time.sleep(0.6)
+        check(c.eval("const e = document.querySelector('.ru-consent'); return !e || getComputedStyle(e).display === 'none'"), "  never over a game: hidden while one is played")
+        place(c, True, 0.9); c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.6); to_home(c); time.sleep(0.4)
+        shot(c, "r21-cookies-card")
+        tap(c, "[data-act=cookies-no]", what="Reject"); time.sleep(0.4)
+        check(not c.eval("return !!document.querySelector('.ru-consent')") and store(c, "cookies") is False, "Reject: the card goes, and the answer is kept")
+        c.goto(BASE, settle=1.0); time.sleep(0.6)
+        check(not c.eval("return !!document.querySelector('.ru-consent')") and evs("r21eu001") == 0, "  it never asks again, and nothing is counted after a no")
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you"); c.eval("document.querySelector('[data-act=settings]').click(); return 1"); time.sleep(0.8)
+        check(c.eval("const s = document.querySelector('[data-act=cookies]'); return s ? s.getAttribute('aria-checked') : null") == "false", "Settings has a Cookies switch, off after a no")
+        tap(c, "[data-act=cookies]", what="Cookies on"); time.sleep(1.2)
+        check(c.eval("return document.querySelector('[data-act=cookies]').getAttribute('aria-checked')") == "true" and evs("r21eu001") >= 1, "  turned on, counting starts (%d)" % evs("r21eu001"))
+    with phone() as c:
+        c.send("Emulation.setTimezoneOverride", timezoneId="Europe/Paris")
+        fresh(c, dev="r21eu002"); time.sleep(0.8)
+        tap(c, "[data-act=cookies-yes]", what="Accept"); time.sleep(1.0)
+        check(not c.eval("return !!document.querySelector('.ru-consent')") and evs("r21eu002") >= 1, "Accept: the card goes and this visit is counted (%d)" % evs("r21eu002"))
+    with phone() as c:
+        fresh(c, dev="r21in001"); time.sleep(1.0)
+        check(not c.eval("return !!document.querySelector('.ru-consent')") and evs("r21in001") >= 1, "in India: no card, counted as before (%d)" % evs("r21in001"))
     # ---- 6. Call it, audited (his words: "the 'Call it' section logic should be sound ... It should be highly playable") ----
     # The server's rules first.
     st_, far = rpc("create_call", {"q": "Who wins the 2027 World Cup?", "items": ["India", "Australia", "England"], "dev": "r21cfar1", "name": "Asha", "ord": [0, 1, 2],
@@ -3267,7 +3298,7 @@ FAULTS = [
     ("a long name is cut in the tray", JS, 'if (nm) { fitName(nm, MIN_HAND_PX);', 'if (nm) {', "names_fit"),
     ("a count with no number is stored as 100000", "sqlfn", ("create or replace function public.count_event", "case when n is null then null else greatest(-1, least(n, 100000)) end", "20261110000001_measure.sql"), "greatest(-1, least(n, 100000))", "counts"),
     ("a first game that is today's trivia shows no fire", JS, "doneNow = gap === 0;", "doneNow = false;", "streak"),
-    ("nothing counted", JS, "if (!this.cloud) return;\n    const m = more || {};", "return;\n    const m = more || {};", "counts"),
+    ("nothing counted", JS, "if (!this.cloud || !this.counting()) return;\n    const m = more || {};", "return;\n    const m = more || {};", "counts"),
     # Round 9 (10 Nov 2026)
     ("today's comparison shows with too few players", JS, "if (!n || n < 5) return;", "if (!n) return;", "round9"),
     ("today's comparison counts your own result", "sqlfn", ("create or replace function public.daily_standing", " and e.dev <> v_dev", "20261110000001_measure.sql"), "", "round9"),
@@ -3292,6 +3323,11 @@ FAULTS = [
     ("event days are forgotten", JS, '    return ev || pool[Math.floor(rng(hash("rankup:" + day))() * pool.length)];', '    return pool[Math.floor(rng(hash("rankup:" + day))() * pool.length)];', "round21"),
     ("the save card offers Google before Google is set up", JS, "if (!this.cloud || (!this.cloud.session() && !this.googleOn())) return null;", "if (!this.cloud) return null;", "round21"),
     ("a stranger sees who is in a room", "sqlfn", ("create or replace function public.friends_now", "join friends f using (dev)", "20261114000000_round21_presence.sql"), "", "round21"),
+    # Cookies in the UK and Europe (Round 21).
+    ("plays are counted before the cookie answer", JS, "if (!this.cloud || !this.counting()) return;", "if (!this.cloud) return;", "round21"),
+    ("the cookie card asks everyone", JS, "if (this.st.get(\"cookies\", null) !== null || !this.consentArea() || this.el.querySelector(\".ru-consent\")) return;", "if (this.st.get(\"cookies\", null) !== null || this.el.querySelector(\".ru-consent\")) return;", "round21"),
+    ("the cookie card covers the game", CSS, ".ru:has(.ru-tabs) .ru-consent { display: block; }", ".ru-consent { display: block; }", "round21"),
+    ("Reject is smaller than Accept", CSS, ".ru-consent button { flex: 1;", ".ru-consent button[data-act=cookies-no] { font-size: 11px; } .ru-consent button { flex: 0 0 auto; padding: 0 10px;", "round21"),
     # Call it, audited (Round 21).
     ("a call that closes far ahead is deleted before it closes", "sqlfn", ("create or replace function public.create_call", "greatest(x.created_at, coalesce(x.closes_at, x.created_at), coalesce(x.settled_at, x.created_at))", "20261114000003_callit_upgrade.sql"), "x.created_at", "round21"),
     ("a call's result can be changed forever", "sqlfn", ("create or replace function public.settle_call", "if c.result is not null and (c.settled_at is null or c.settled_at <= now() - interval '24 hours') then raise exception 'closed' using errcode = '22023'; end if;", "20261114000003_callit_upgrade.sql"), "", "round21"),

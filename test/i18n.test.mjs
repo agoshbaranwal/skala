@@ -60,7 +60,9 @@ for (const lang of LANGS) {
     const d = load(lang), bad = [];
     const same = new Set(["Triviw", "Skala", "OK", "Rush", "Mix", "Pizza", "Sushi", "Tacos", "Biryani", "or", "No. {n}", "{a} of {b}", "K-pop", "Bollywood", "Cricket", "Trivia",
       // Round 21: the same word in many languages (French "Excellent", "Source"; Dutch "Perfect"; "Spam" everywhere).
-      "Spam", "Source", "Excellent", "Perfect"]);
+      "Spam", "Source", "Excellent", "Perfect",
+      // and the cookie card: "Cookies" (German, Spanish, French, Dutch, Portuguese), "Privacy" (Italian, Dutch).
+      "Cookies", "Privacy"]);
     for (const k of keys) {
       if (k.kind !== "text" && k.kind !== "rich") continue;
       const v = d.ui[k.key];
