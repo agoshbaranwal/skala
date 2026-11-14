@@ -25,7 +25,7 @@ EVERY DAY
   ends after a day or two away, finish 3 games to bring it back.
 
 TWO WAYS TO PLAY
-- Classic: drag and drop the tiles into order. Three mistakes and the game ends.
+- Classic: drag and drop them into order.
 - Rush: two at a time, pick the higher one. How many in 60 seconds?
 
 61 CATEGORIES
@@ -35,8 +35,8 @@ plus fan packs for cricket, football and K-pop. Easy, Medium and Hard, with bron
 category.
 
 LEARN AS YOU GO
-Every tile has its real number and a fact. History keeps every game you play; the tiles you miss wait in To practise
-and come back in later games.
+Every tile has its real number and a fact. History keeps every game you play, alone or with friends, with your bests;
+the tiles you miss wait in To practise, grouped by the game you missed them in.
 
 WITH FRIENDS
 - Play together: send a link and play live with friends. Highest score wins.
@@ -44,7 +44,7 @@ WITH FRIENDS
 - Call it: make your prediction for the league table or the box office. Find out which friend was right.
 - Challenge a friend to the same tiles you played.
 
-No ads. No account needed. Plays offline. Sign in with Google to keep your progress on every phone.
+No ads. No account needed. Plays offline.
 
 ## Category and rating
 - **Category:** Games › Puzzle (Play: Puzzle; App Store primary: Games, secondary: Education; subcategory Puzzle)
@@ -58,15 +58,15 @@ No ads. No account needed. Plays offline. Sign in with Google to keep your progr
 - **Ads:** none. **In-app purchases:** none.
 
 ## Data safety (Play) and App Privacy (Apple)
-Matches privacy.html (14 Nov 2026). Nothing is sold or shared with third parties for their own use; Supabase
+Matches privacy.html (14 Nov 2026). Corrected the same night for the Android app as built: no sign-in in the app. Nothing is sold or shared with third parties for their own use; Supabase
 (database) and Vercel (hosting) are service providers, so nothing counts as "shared".
 - **Device or other IDs:** collected (a random code made on the device), for analytics and app functionality
   (friend games, records); not linked to a real identity; not used for ads or tracking.
 - **App activity / app interactions:** collected (plays, finishes, shares), for analytics.
 - **Name:** collected, optional (the first name typed in a friend game), for app functionality; shown to the
   people in that game.
-- **Email address, User IDs:** collected, optional (only with Google sign-in, or an email sign-in from before), for
-  account management (syncing progress); deletable in the app.
+- **Email address, User IDs:** not collected by the Android app (it has no sign-in; Continue with Google is on the
+  website only, once it is set up).
 - **Other user-generated content:** collected, optional (a friend's Call it question and options, a Know me
   order), for app functionality.
 - **Approximate location:** the website's Vercel Web Analytics reads a country from the visit; the app sends none.

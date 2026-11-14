@@ -35,7 +35,8 @@ def capture(c, size):
     c.eval("document.querySelector('.ru-x-pick').click(); return 1"); time.sleep(0.55); c.shot(raw(size, "higher"))
     F.fresh(c, extra=lived); time.sleep(0.6)
     c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); time.sleep(0.5); c.shot(raw(size, "friends"))
-CARDS = [("home", "Put things in order"), ("game", "Tallest, oldest, priciest"), ("higher", "Beat the clock in Rush"), ("streak", "A fire that grows every day"), ("friends", "Settle it with friends")]
+# Round 22 (14 Nov 2026): Settle it is gone; the Friends page is the games table.
+CARDS = [("home", "Put things in order"), ("game", "Tallest, oldest, priciest"), ("higher", "Beat the clock in Rush"), ("streak", "A fire that grows every day"), ("friends", "Play with friends")]
 PAGE = """<!doctype html><meta charset=utf8><style>
 @font-face { font-family: Rubik; font-weight: 300 900; src: url("file://%s/fonts/rubik-latin-wght-normal.woff2"); }
 html,body{margin:0} body{width:%dpx;height:%dpx;overflow:hidden;position:relative;font-family:Rubik;background:linear-gradient(170deg,#5B41E0 0%%,#4B2FD0 58%%,#3B22B0 100%%)}
@@ -70,11 +71,11 @@ try:
         path = os.path.join(RAW, "_f.html")
         open(path, "w").write("""<!doctype html><meta charset=utf8><style>@font-face{font-family:Rubik;font-weight:300 900;src:url("file://%s/fonts/rubik-latin-wght-normal.woff2")}
 html,body{margin:0}body{width:1024px;height:500px;overflow:hidden;position:relative;font-family:Rubik;color:#fff;background:linear-gradient(165deg,#5B41E0,#3B22B0)}
-h1{position:absolute;left:56px;top:150px;margin:0;font-weight:800;font-size:92px;line-height:1;letter-spacing:-3px;width:600px}
+h1{position:absolute;left:56px;top:150px;margin:0;font-weight:800;font-size:92px;line-height:1;letter-spacing:-3px;width:480px}
 .t{position:absolute;width:290px;height:106px;border-radius:26px;background:#fff;color:#17122B;box-shadow:0 10px 0 rgba(23,18,43,.22);padding:16px 24px;box-sizing:border-box;right:44px}
 .t b{display:block;font-weight:800;font-size:40px;line-height:1.05;letter-spacing:-1px}.t span{font-weight:600;font-size:22px;opacity:.78}
 .a{top:44px;background:#FFD23F;transform:rotate(3deg)}.b{top:192px;right:110px;transform:rotate(-3deg)}.c{top:340px;background:#E6E1FF;transform:rotate(2deg)}</style>
-<h1>Put things in order</h1><div class="t a"><b>330 m</b><span>Eiffel Tower</span></div><div class="t b"><b>96 m</b><span>Big Ben</span></div><div class="t c"><b>?</b><span>Your turn</span></div>""" % ROOT)
+<h1>Put things in order</h1><div class="t a"><b>828 m</b><span>Burj Khalifa</span></div><div class="t b"><b>330 m</b><span>Eiffel Tower</span></div><div class="t c"><b>?</b><span>Big Ben</span></div>""" % ROOT)
         c.resize(1024, 500, dpr=1); c.goto("file://" + path, settle=0.5); time.sleep(0.2)
         data = c.send("Page.captureScreenshot", format="jpeg", quality=92)
         open(os.path.join(OUT, "google-play-feature-1024x500.jpg"), "wb").write(base64.b64decode(data["data"]))
