@@ -3150,6 +3150,116 @@ def round21():
         stk = c.eval("const s = document.querySelector('[data-box=callit] .ru-gstk'); return s && !s.hidden ? s.textContent : null")
         check(stk != "Results are in", "  once you've looked, it stops saying so (%r)" % stk)
 
+def round22():
+    """Round 22 (14 Nov 2026), his words on History: "In history you should also show games played with friends. And an
+    option to only show those games or just single player games. Another is that I see new best on a lot of cards. It should
+    only be on one card. Also, Practice area isn't well managed, Group the tiles under one game." His picks: the All / Solo /
+    With friends chips, Best on the one game that holds each record, practise by game (3b), and Your bests."""
+    now = int(time.time() * 1000); H = 3600 * 1000
+    hc = [c["id"] for c in DECKS["height"]["cards"]]; pc = [c["id"] for c in DECKS["price"]["cards"]]
+    def rows(c): return c.eval("return [...document.querySelectorAll('.ru-hgame')].map(b => [b.dataset.mode, b.querySelector('.tx b').textContent, (b.querySelector('.res > b') || {}).textContent || '', (b.querySelector('.ru-hbadge') || {}).textContent || '', b.classList.contains('friend')])")
+    def to_hist(c): c.eval("document.querySelector('.ru-tab[data-tab=learned]').click(); return 1"); wait_state(c, "notes"); time.sleep(0.6)
+    # ---- 1. Best on one card per record; the chips; practise by game; Your bests ----
+    hist = [
+        {"t": now - 1 * H, "m": "classic", "d": "height", "l": "normal", "s": 9, "n": 12, "r": 10, "b": 1, "tl": [[hc[0], 2]] + [[i, 1] for i in hc[1:9]] + [[hc[20], 0], [hc[21], 0]]},
+        {"t": now - 2 * H, "m": "rush", "d": "price", "l": "normal", "s": 14, "n": 17, "r": 14, "f": 1, "rc": "zzzz99", "w": ["Asha", "Ravi"], "ro": "me"},
+        {"t": now - 3 * H, "m": "classic", "d": "height", "l": "normal", "s": 6, "n": 9, "r": 7, "b": 1},
+        {"t": now - 4 * H, "m": "daily", "d": "price", "l": "normal", "s": 6, "n": 8, "r": 6, "of": 8, "day": "2026-11-14", "tl": [[pc[0], 2]] + [[i, 1] for i in pc[1:6]] + [[pc[20], 0]]},
+        {"t": now - 5 * H, "m": "classic", "d": "height", "l": "hard", "s": 4, "n": 7, "r": 5, "b": 1},
+        {"t": now - 6 * H, "m": "rush", "d": "price", "l": "normal", "s": 11, "n": 14, "r": 11, "b": 1},
+        {"t": now - 7 * H, "m": "classic", "d": "height", "l": "normal", "s": 4, "n": 7, "r": 5, "b": 1},
+    ]
+    notes = {hc[20]: {"d": "height", "m": 1, "ok": False, "at": 0}, hc[21]: {"d": "height", "m": 2, "ok": False, "at": 0}, pc[20]: {"d": "price", "m": 1, "ok": False, "at": 0},
+             DECKS["boxoffice"]["cards"][20]["id"]: {"d": "boxoffice", "m": 1, "ok": False, "at": 0}}
+    with phone() as c:
+        fresh(c, dev="r22his01", extra={"history": hist, "notes": notes, "best:normal:height": 7, "best:hard:height": 3, "rush2:best:normal:price": 11, "tour:best:normal": 12})
+        to_hist(c)
+        r = rows(c)
+        best = [(x[0], x[1], x[3]) for x in r if x[3] == "Best"]
+        check(sorted(best) == sorted([("classic", "Height", "Best"), ("classic", "Height", "Best"), ("rush", "Price", "Best")]) and r[0][3] == "Best" and r[2][3] == "" and r[6][3] == "",
+              "Best on one card per record: the newest record in Height Classic Medium, in Height Hard and in Price Rush; the older ones lose it %s" % [x[3] for x in r])
+        check(not any("New best" in x[3] for x in r), "  and 'New best' is gone from the list")
+        tap(c, ".ru-hgame[data-hist='2']", what="an older Height game"); wait_state(c, "histgame")
+        check(not c.eval("return !!document.querySelector('.ru-hsum .ru-hbadge')"), "  an old record's own page has no badge")
+        c.eval("history.back(); return 1"); wait_state(c, "notes"); time.sleep(0.4)
+        tap(c, ".ru-hgame[data-hist='0']", what="the record Height game"); wait_state(c, "histgame")
+        check(text_of(c, ".ru-hsum .ru-hbadge") == "Best", "  the record's page says Best")
+        c.eval("history.back(); return 1"); wait_state(c, "notes"); time.sleep(0.4)
+        chips = c.eval("return [...document.querySelectorAll('.ru-hfilter button')].map(b => [b.dataset.hfilter, b.textContent, b.getAttribute('aria-pressed')])")
+        check(chips == [["all", "All", "true"], ["solo", "Solo", "false"], ["friends", "With friends", "false"]], "three chips, All / Solo / With friends, All first %s" % chips)
+        tap(c, "[data-hfilter=friends]", what="With friends"); time.sleep(0.4)
+        r = rows(c)
+        check(len(r) == 1 and r[0][4] and r[0][2] == "You won" and "with Asha, Ravi" in c.eval("return document.querySelector('.ru-hgame .tx small').textContent"), "With friends: only the game with friends, who it was with and who won %s" % r)
+        tap(c, "[data-hfilter=solo]", what="Solo"); time.sleep(0.4)
+        r = rows(c)
+        check(len(r) == 6 and not any(x[4] for x in r), "Solo: the six games played alone (%d)" % len(r))
+        c.goto(BASE, settle=0.6); to_hist(c)
+        check(c.eval("return document.querySelector('[data-hfilter=solo]').getAttribute('aria-pressed')") == "true", "  the choice is remembered")
+        bests = c.eval("return [...document.querySelectorAll('.ru-bestcard')].map(b => [b.dataset.best, b.querySelector('.v').textContent])")
+        check(bests == [["classic:height:normal", "7 in a row"], ["rush:price:normal", "11 right"], ["classic:height:hard", "3 in a row"], ["tour:all:normal", "12 right"]],
+              "Your bests: one card per record, the most recently played first (Price Rush was played 2 hours ago with friends), with its number %s" % bests)
+        tap(c, ".ru-bestcard[data-best='rush:price:normal']", what="the Price Rush best"); wait_state(c, "tot", 5)
+        check(c.eval("return document.querySelector('.ru-xinfo, .ru-info') ? document.body.innerText.includes('Price') : false"), "  a tap plays it again: Rush, Price")
+        c.goto(BASE, settle=0.6); to_hist(c)
+        tap(c, "[data-ntab=practise]", what="To practise"); time.sleep(0.6)
+        cards = c.eval("return [...document.querySelectorAll('.ru-pgame')].map(g => [g.querySelector('.tx b').textContent, g.querySelector('.tx small').textContent, [...g.querySelectorAll('.ru-ptile')].map(t => t.dataset.note), g.querySelector('[data-practise]').textContent])")
+        check(len(cards) == 3 and cards[0][0] == "Height" and sorted(cards[0][2]) == sorted([hc[20], hc[21]]) and cards[0][3] == "Practise 2" and cards[0][1].startswith("Today · Classic"),
+              "To practise: one card per game, newest first: Height's two tiles under the game they were missed in %s" % [x[:2] for x in cards])
+        check(cards[1][0] == "Price" and cards[1][2] == [pc[20]] and "No. " in cards[1][1], "  Price's tile under today's puzzle")
+        check(cards[2][0] == "Worldwide box office" and cards[2][1] == "Earlier", "  and a tile missed before History kept its game: Earlier, by category")
+        check(not c.eval("return [...document.querySelectorAll('.ru-ptile')].some(t => /[0-9]/.test(t.textContent) && /\\$|m$|km/.test(t.textContent))"), "  tiles by name only, no answers")
+        tap(c, ".ru-ptile[data-note='%s']" % hc[20], what="a tile"); time.sleep(0.4)
+        check(c.eval("return !!document.querySelector('.ru-detail')"), "  a tap on a tile shows its fact")
+        c.eval("document.querySelector('.ru').dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true})); return 1"); time.sleep(0.4)
+        tap(c, ".ru-pgame [data-practise=height]", what="Practise 2"); wait_state(c, "ready", 5)
+        check(sorted(c.eval("return [...document.querySelectorAll('.ru-tile')].map(t => t.dataset.id)") + [c.eval("return (document.querySelector('.ru-hand') || {dataset: {}}).dataset.id")]).count(hc[20]) + sorted(c.eval("return [...document.querySelectorAll('.ru-tile')].map(t => t.dataset.id)") + [c.eval("return (document.querySelector('.ru-hand') || {dataset: {}}).dataset.id")]).count(hc[21]) >= 1, "  Practise plays that game's tiles")
+        shot(c, "r22-history-practise")
+    # ---- 2. Games with friends get into History by playing them: Know me, Call it, Play together ----
+    with phone() as c:
+        st_, qz = rpc("create_quiz", {"list": "food", "ord": [0, 1, 2, 3, 4], "dev": "r22mk001", "name": "Asha"})
+        st_, cl = rpc("create_call", {"q": "Who scores first?", "items": ["Asha", "Ravi", "Kiran"], "dev": "r22mk002", "name": "Meena", "ord": [0, 1, 2]})
+        fresh(c, dev="r22fr001", extra={"fname": "Ravi"})
+        c.goto(BASE + "?quiz=" + qz["code"], settle=1.5); wait_state(c, "quiz-answer")
+        for i in (0, 1, 2, 3): c.eval("document.querySelectorAll('.ru-items .ru-item')[%d].click(); return 1" % i); time.sleep(0.1)  # the last one places itself
+        tap(c, "[data-act=quiz-done]", what="Done: see my score"); wait_state(c, "quiz", 4); time.sleep(0.4)
+        h = store(c, "history") or []
+        q = [x for x in h if x.get("m") == "quiz"]
+        check(len(q) == 1 and q[0]["nm"] == "Asha" and q[0]["li"] == "food" and q[0]["of"] == 10, "answering Asha's quiz puts it in History: whose, which list, out of 10 %s" % q)
+        c.goto(BASE + "?call=" + cl["code"], settle=1.5); wait_state(c, "callit")
+        for i in (2, 0): c.eval("document.querySelectorAll('.ru-items .ru-item')[%d].click(); return 1" % i); time.sleep(0.1)
+        tap(c, "[data-act=call-lock]", what="Lock my call"); time.sleep(1.0)
+        h = store(c, "history") or []
+        check(len([x for x in h if x.get("m") == "call" and x.get("cc") == cl["code"]]) == 1, "locking a call puts it in History")
+        tap(c, "[data-act=call-change]", what="Change my call"); time.sleep(0.6)
+        for i in (0, 1): c.eval("document.querySelectorAll('.ru-items .ru-item')[%d].click(); return 1" % i); time.sleep(0.1)
+        tap(c, "[data-act=call-lock]", what="Lock it again"); time.sleep(1.0)
+        check(len([x for x in (store(c, "history") or []) if x.get("m") == "call"]) == 1, "  changing it keeps one line, not two")
+        rpc("settle_call", {"code": cl["code"], "dev": "r22mk002", "result": [0, 1, 2]})
+        c.goto(BASE, settle=0.8); to_hist(c); time.sleep(1.2)
+        r = rows(c)
+        check([x[2] for x in r if x[0] == "call"] == ["Results are in"], "decided since: its History line says Results are in %s" % r)
+        check([x[1] for x in r if x[0] == "quiz"] == ["Asha's favourite foods"] and [x[2] for x in r if x[0] == "quiz"][0].endswith("of 10"), "  the quiz line: Asha's favourite foods and the score")
+        tap(c, ".ru-hgame[data-mode=call]", what="the call in History"); wait_state(c, "callit"); time.sleep(0.6)
+        c.goto(BASE, settle=0.8); to_hist(c)
+        check([x[2] for x in rows(c) if x[0] == "call"] == ["9 of 9 points"], "  opened: its points are in History %s" % [x[2] for x in rows(c) if x[0] == "call"])
+        tap(c, ".ru-hgame[data-mode=quiz]", what="the quiz in History"); wait_state(c, "quiz")
+        check(True, "  a quiz line opens the quiz")
+        shot(c, "r22-history-friends")
+    with phone() as a:
+        fresh(a, dev="r22rm001", extra={"fname": "Agosh"})
+        code = _room(a, "classic", "height", name="Agosh")
+        rpc("join_room", {"code": code, "dev": "r22rm002", "name": "Ravi"})
+        time.sleep(1.0)
+        tap(a, "[data-act=room-start]", what="Start"); wait_state(a, "ready", 9)
+        rpc("room_update", {"code": code, "dev": "r22rm002", "state": "done", "score": 0, "tiles": 3})
+        place(a, True, 0.9)
+        for _ in range(4):
+            if ru_state(a) != "ready": break
+            place(a, False, 0.9)
+        time.sleep(4.0)
+        h = [x for x in (store(a, "history") or []) if x.get("rc") == code]
+        check(len(h) == 1 and h[0].get("f") == 1 and h[0].get("w") == ["Ravi"] and h[0].get("ro") == "me", "a game with Ravi goes in History with his name, and who won once both finished %s" % h)
+
 # Every word on every screen can be read (Round 21: the ready-made events' questions were white on a white card on the live
 # site for a day and a half, and no check looked). Each visible piece of text is compared with what is actually behind it:
 # the nearest box with a solid background, its first colour if a gradient. Large text may be 3 to 1, the rest 4.5 to 1.
@@ -3192,7 +3302,7 @@ def contrast():
             c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); time.sleep(0.6)
             c.eval("document.querySelector('[data-act=to-streak]').click(); return 1"); time.sleep(1.2); look(theme + " streak page")
 
-PARTS = {"round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "round21": round21, "contrast": contrast, "every_count": every_count}
+PARTS = {"round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "round21": round21, "round22": round22, "contrast": contrast, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
@@ -3323,6 +3433,16 @@ FAULTS = [
     ("event days are forgotten", JS, '    return ev || pool[Math.floor(rng(hash("rankup:" + day))() * pool.length)];', '    return pool[Math.floor(rng(hash("rankup:" + day))() * pool.length)];', "round21"),
     ("the save card offers Google before Google is set up", JS, "if (!this.cloud || (!this.cloud.session() && !this.googleOn())) return null;", "if (!this.cloud) return null;", "round21"),
     ("a stranger sees who is in a room", "sqlfn", ("create or replace function public.friends_now", "join friends f using (dev)", "20261114000000_round21_presence.sql"), "", "round21"),
+    # History (Round 22).
+    ("Best shows on every record ever set", JS, "if (!seen[k]) { seen[k] = 1; out.add(bestKey(x)); }", "out.add(bestKey(x));", "round22"),
+    ("the With friends chip shows every game", JS, 'f === "friends" ? isFriendGame(x) : !isFriendGame(x)', 'f === "friends" ? true : !isFriendGame(x)', "round22"),
+    ("a quiz you answered stays out of History", JS, 'if (this.histPatch) this.histPatch((x) => x.m === "quiz" && x.qc === d.code,', 'if (false) this.histPatch((x) => x.m === "quiz" && x.qc === d.code,', "round22"),
+    ("a changed call adds a second line", JS, 'this.histPatch((y) => y.m === "call" && y.cc === d.code, { m: "call", cc: d.code, q: qOf(d)', 'this.histPatch((y) => false, { m: "call", cc: d.code, q: qOf(d)', "round22"),
+    ("a decided call's points never reach History", JS, "if (pts && this.histPatch) this.histPatch(", "if (false) this.histPatch(", "round22"),
+    ("practise groups by category again, not by game", JS, "if (!x.tl || !left.size) return;", "return;", "round22"),
+    ("practise shows the answers", JS, 'text: c.label, onclick: () => this.showDetail({ card: c }, g.dk)', 'text: c.label + ": " + E.format(c.value, g.dk.format), onclick: () => this.showDetail({ card: c }, g.dk)', "round22"),
+    ("a room's winner never reaches History", JS, "    this.histPatch((x) => x.rc === v.code, fields);", "", "round22"),
+    ("Your bests forgets Rush", JS, 'this.st.keys("rush2:best:").forEach(', '[].forEach(', "round22"),
     # Cookies in the UK and Europe (Round 21).
     ("plays are counted before the cookie answer", JS, "if (!this.cloud || !this.counting()) return;", "if (!this.cloud) return;", "round21"),
     ("the cookie card asks everyone", JS, "if (this.st.get(\"cookies\", null) !== null || !this.consentArea() || this.el.querySelector(\".ru-consent\")) return;", "if (this.st.get(\"cookies\", null) !== null || this.el.querySelector(\".ru-consent\")) return;", "round21"),
@@ -3338,7 +3458,7 @@ FAULTS = [
     ("a result you've opened still says Results are in", JS, "    if (d.settled) seen(this.st, d.code);", "", "round21"),
     ("the results message forgets who called it best", JS, 'best ? tx("{name} called it best"', 'false ? tx("{name} called it best"', "round21"),
     ("today's link no longer names its category", JS, '(deck.id ? tail2 : "")', '""', "round21"),
-    ("the events' questions are white on white again", CSS, '.ru-htile, .ru-hpair, .ru-event {', '.ru-htile, .ru-hpair {', "contrast"),
+    ("the events' questions are white on white again", CSS, '.ru-hpair, .ru-event, .ru-bestcard, .ru-pgame {', '.ru-hpair, .ru-bestcard, .ru-pgame {', "contrast"),
     ("the fire has no side tongues", JS, '    if (k < 0.02) return [];\n    return TONGUE.map((g) => {', '    if (k < 2) return [];\n    return TONGUE.map((g) => {', "fire"),
     ("the fire's dark outline is back", JS, 'x.strokeStyle = f.ash > 0.6 ? "rgba(255,255,255,0.55)" : "#FFFFFF";', 'x.strokeStyle = "rgb(43,11,51)";', "fire"),
     ("the frozen fire shows no count", JS, 'T.Flame.icon("frozen", size, 1).el, h("em", { text: "\\u00d7" + n }));', 'T.Flame.icon("frozen", size, 1).el, h("em", { text: "" }));', "streak"),

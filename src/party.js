@@ -33,6 +33,8 @@
       make.disabled = false;
       if (!r.ok) { err.textContent = offline(); return; }
       keep(this.st, "quizzes", { code: r.data.code, list: list.id });
+      // Round 22: your own quiz goes in History, with friends.
+      if (this.histPatch) this.histPatch((x) => x.m === "myquiz" && x.qc === r.data.code, { m: "myquiz", qc: r.data.code, li: list.id, f: 1 }, true);
       this.note("play", "quiz", list.id);
       this.quizShow(r.data);
     } });
@@ -99,6 +101,8 @@
       done.disabled = false;
       if (!r.ok) { err.textContent = offline(); return; }
       this.note("end", "quiz", d.list, closeness(r.data.mineOrd || [], r.data.ord || []));
+      // Round 22: a friend's quiz you answered goes in History: whose, which list, how close (answering again updates it).
+      if (this.histPatch) this.histPatch((x) => x.m === "quiz" && x.qc === d.code, { m: "quiz", qc: d.code, nm: d.maker, li: d.list, s: closeness(r.data.mineOrd || [], r.data.ord || []), of: r.data.most || (r.data.ord || []).length * 2, f: 1 }, true);
       if (this.gameDone) this.gameDone("quiz");
       this.quizShow(r.data);
     } });
@@ -164,6 +168,7 @@
   // A line only the link preview shows (api/preview.js), listed here so it is translated with the rest:
   const PREVIEW_ONLY = ["Can you guess {name}'s {what}?"]; // i18n-keys
   void PREVIEW_ONLY;
+  T._.eventQ = (code) => (EVENT_Q[code] ? EVENT_Q[code]() : null); // for History (Round 22)
   const qOf = (d) => (d.kind === "event" && EVENT_Q[d.code] ? EVENT_Q[d.code]() : d.q);
   App.prototype.callHome = async function () {
     const events = h("div", { class: "ru-events", "aria-busy": "true" });
@@ -223,6 +228,7 @@
       make.disabled = false;
       if (!r.ok) { err.textContent = offline(); return; }
       keep(this.st, "calls", { code: r.data.code, q: r.data.q, mine: true, closes: r.data.closes || null });
+      if (this.histPatch) this.histPatch((y) => y.m === "call" && y.cc === r.data.code, { m: "call", cc: r.data.code, q: r.data.q, f: 1 }, true); // Round 22
       this.note("play", "call", null);
       this.callShow(r.data);
     } });
@@ -277,6 +283,7 @@
       best ? tx("{name} called it best", { name: best.name }) : ev && d.rank && d.count ? tx("Number {r} of {n} players", { r: d.rank, n: d.count }) : null].filter(Boolean).join("\n");
     const send = h("button", { class: "ru-btn" + (d.settled ? "" : " ru-btn-primary"), type: "button", "data-act": "call-send", text: d.settled ? tx("Send the results") : tx("Send to friends"), onclick: (e) => this.shareText(d.settled ? result : text, link, e.currentTarget, "call") });
     if (d.settled) seen(this.st, d.code);
+    if (pts && this.histPatch) this.histPatch((y) => y.m === "call" && y.cc === d.code, { pts: total, most: d.most }); // Round 22: History shows the points
     let body;
     if (d.settled) {
       const mine = (d.table || []).find((t) => t.me);
@@ -326,6 +333,7 @@
       lock.disabled = false;
       if (!r.ok) { err.textContent = r.error === "closed" ? tx("It's already decided") : r.error === "locked" ? tx("Calls have closed") : offline(); return; }
       keep(this.st, "calls", Object.assign({}, (this.st.get("calls", []).find((x) => x.code === d.code) || {}), { code: d.code, q: d.q }));
+      if (this.histPatch) this.histPatch((y) => y.m === "call" && y.cc === d.code, { m: "call", cc: d.code, q: qOf(d), ev: d.kind === "event" ? 1 : undefined, f: 1 }, true); // Round 22
       this.note("play", "call", null);
       this.callShow(r.data);
     } });

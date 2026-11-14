@@ -1183,7 +1183,7 @@ def phone_learning():
         row = c.eval(f"return (document.querySelector('[data-note=\\\"{missed}\\\"]')||{{}}).textContent || ''")
         check(row and "You put it" not in row, f"the notebook lists the missed tile, without how you placed it ({row!r})")
         no_sideways(c, "notebook"); contrast(c, "notebook"); shot(c, "phone-notebook.png")
-        c.eval("document.querySelector('.ru-nrow').click(); return 1"); time.sleep(0.2)
+        c.eval("document.querySelector('.ru-ptile').click(); return 1"); time.sleep(0.2)
         check(c.eval("return !!document.querySelector('.ru-detail')"), "a notebook tile opens its details")
         key(c, "Escape"); time.sleep(0.1)
         # Practise it: one tile, right, and it moves to Got it.

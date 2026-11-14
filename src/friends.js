@@ -527,7 +527,19 @@
     if (allFinished(v) && leaders[0] && leaders[0].me && leaders.length > 1) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
     this.say(this.resultTitle(v, mine));
   };
+  // Round 22: History's line for this game learns who played and, once everyone has finished, who won.
+  App.prototype.roomToHistory = function (v) {
+    if (!v || !v.code || !this.histPatch) return;
+    const others = v.players.filter((p) => !p.me).map((p) => p.name).slice(0, 5), done = v.players.filter((p) => p.state === "done");
+    const fields = { w: others };
+    if (allFinished(v) && done.length > 1) {
+      const top = Math.max(...done.map((p) => p.score)), leaders = done.filter((p) => p.score === top);
+      fields.ro = leaders.length > 1 ? (leaders.some((p) => p.me) ? "tie" : leaders[0].name) : leaders[0].me ? "me" : leaders[0].name;
+    }
+    this.histPatch((x) => x.rc === v.code, fields);
+  };
   App.prototype.roomResultsFill = function (panel, v, mine, board) {
+    this.roomToHistory(v);
     refill(panel,
       h("div", { class: "ru-end-head" }, h("div", null, h("h2", { id: "ru-end-title", text: this.resultTitle(v, mine) }), h("p", { class: "ru-end-sub", text: this.roomDeckName(v.mode, v.deck) + " · " + T._.wayName(v.mode) + " · " + LEVEL_NAMES[v.level] }))),
       v.next ? h("div", { class: "ru-x-banner ru-invited", text: tx("{name} wants a rematch", { name: v.next_host || v.host }) }) : null,
@@ -551,6 +563,7 @@
     const me = v.players.find((p) => p.me);
     const body = h("div", { class: "ru-roomresults" });
     const fill = (x) => {
+      this.roomToHistory(x);
       refill(body,
         h("div", { class: "ru-card ru-roomcardwrap" },
           h("h2", { class: "ru-roomtitle", text: this.resultTitle(x, me ? me.score : 0) }),

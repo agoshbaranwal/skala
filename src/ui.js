@@ -1681,6 +1681,14 @@
   App.prototype.histAdd = function (x) {
     try { this.st.set("history", [Object.assign({ t: Date.now() }, x)].concat(this.history()).slice(0, HIST_MAX)); } catch (e) { /* nothing to keep it in */ }
   };
+  // Round 22: a game with friends that goes on after it ends (a call decided later, a room whose others finish later)
+  // updates its own line instead of adding another.
+  App.prototype.histPatch = function (match, x, add) {
+    try {
+      const list = this.history(), i = list.findIndex(match);
+      if (i >= 0) { list[i] = Object.assign({}, list[i], x); this.st.set("history", list); } else if (add) this.histAdd(x);
+    } catch (e) { /* nothing to keep it in */ }
+  };
   App.prototype.history = function () {
     let list = this.st.get("history", null);
     if (!Array.isArray(list)) {
@@ -1701,7 +1709,7 @@
   // This week, Monday to now, on this device.
   App.prototype.weekNow = function () {
     const now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7)).getTime();
-    const games = this.history().filter((x) => x.t >= mon), by = {};
+    const games = this.history().filter((x) => x.t >= mon && x.m !== "myquiz"), by = {}; // making a quiz isn't a game played
     const tiles = games.reduce((a, x) => a + (x.n || 0), 0), right = games.reduce((a, x) => a + (x.r || 0), 0);
     games.forEach((x) => { if (x.d && x.d !== "all") by[x.d] = (by[x.d] || 0) + 1; });
     const top = Object.keys(by).sort((a, b) => by[b] - by[a])[0];
@@ -1710,13 +1718,25 @@
   const pad2h = (n) => (n < 10 ? "0" : "") + n;
   const dayOfT = (t) => { const d = new Date(t); return d.getFullYear() + "-" + pad2h(d.getMonth() + 1) + "-" + pad2h(d.getDate()); };
   const timeOf = (t) => { try { return new Date(t).toLocaleTimeString(I.lang === "en" ? "en-GB" : I.lang, { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } };
+  // Round 22: games with friends in History (his words, 14 Nov 2026: "In history you should also show games played with
+  // friends"): Play together (x.f, with x.w the others' names and x.ro how it ended), a friend's Know me you answered
+  // (quiz), your own (myquiz) and Call it (call).
+  const FRIEND_M = { quiz: 1, myquiz: 1, call: 1 };
+  const isFriendGame = (x) => !!(x.f || FRIEND_M[x.m]);
+  const later = () => (root.Triviw && root.Triviw._) || {}; // what more.js and party.js add (findList, LID, eventQ)
   App.prototype.histName = function (x) {
     const dk = this.decks.find((d) => d.id === x.d);
+    if (x.m === "quiz") { const l = later().findList && later().findList(x.li); return l && x.nm ? tx("{name}'s {what}", { name: x.nm, what: l.what }) : tx("Know me"); }
+    if (x.m === "myquiz") { const l = later().findList && later().findList(x.li); return l ? tx("Your {what}", { what: l.what }) : tx("Know me"); }
+    if (x.m === "call") return (x.ev && later().eventQ && later().eventQ(x.cc)) || x.q || tx("Call it"); // an event's question in today's language
     if (x.m === "tour") return tx("World Tour");
     return dk ? dk.name : x.d === "all" ? tx("Mix") : x.d || "";
   };
   App.prototype.histSub = function (x) {
     const parts = [];
+    if (x.m === "quiz" || x.m === "myquiz") { parts.push(tx("Know me")); parts.push(timeOf(x.t)); return parts.join(" · "); }
+    if (x.m === "call") { parts.push(tx("Call it")); parts.push(timeOf(x.t)); return parts.join(" · "); }
+    if (x.f && x.w && x.w.length) { parts.push(x.m === "rush" ? tx("Rush") : tx("Classic")); parts.push(tx("with {names}", { names: x.w.slice(0, 3).join(", ") })); parts.push(timeOf(x.t)); return parts.join(" · "); }
     if (x.m === "daily") parts.push(x.day ? tx("No. {n}", { n: E.dayNumber(x.day, this.o.epoch) }) : tx("Today's puzzle"));
     else if (x.m === "practice") parts.push(tx("Practice@@mode"));
     else if (x.m === "blind") { parts.push(tx("Blind rank")); if (LEVEL_NAMES[x.l]) parts.push(LEVEL_NAMES[x.l]); }
@@ -1729,15 +1749,42 @@
     return x.mk ? x.mk : x.tl ? x.tl.filter((p) => p[1] !== 2).map((p) => !!p[1]) : x.pr ? x.pr.map((p) => !!p[2]) : [];
   };
   App.prototype.histResult = function (x) {
+    if (x.m === "quiz") return tx("{a} of {b}", { a: x.s, b: x.of });
+    if (x.m === "myquiz") return "";
+    if (x.m === "call") return x.pts !== undefined ? tx("{a} of {b} points", { a: x.pts, b: x.most }) : "";
+    // A game with friends, once everyone has finished: who won.
+    if (x.ro) return x.ro === "me" ? tx("You won") : x.ro === "tie" ? tx("A tie for first") : tx("{name} won", { name: x.ro });
     return x.m === "daily" || x.m === "practice" || x.m === "blind" ? tx("{a} of {b}", { a: x.s, b: x.of || x.n }) : tx("{n} right", { n: x.s });
   };
-  App.prototype.histRow = function (x, i) {
+  /* "Best" (Round 22, his pick: "I see new best on a lot of cards. It should only be on one card"): only on the game that
+   * holds your record for its category, way and difficulty. Each game that set a record was marked when it did (b); the
+   * newest of those for each record is the one that holds it now. Games with friends never set one. */
+  const bestKey = (x) => x.m + "|" + x.d + "|" + x.l + "|" + x.t;
+  App.prototype.bestHolders = function () {
+    const seen = {}, out = new Set();
+    this.history().forEach((x) => { if (!x.b || isFriendGame(x)) return; const k = x.m + "|" + x.d + "|" + x.l; if (!seen[k]) { seen[k] = 1; out.add(bestKey(x)); } });
+    return out;
+  };
+  // Play it again: the same category, way and difficulty (from a game in History, or a best).
+  App.prototype.histAgain = function (x) {
     const dk = this.decks.find((d) => d.id === x.d);
-    return h("button", { class: "ru-hgame", type: "button", "data-hist": String(i), "data-mode": x.m, onclick: () => this.histGame(x) },
-      win(dk ? dk.id : x.m === "tour" ? "tour" : "mix", 38),
+    if ((x.m === "classic" || x.m === "tour") && (dk || x.d === "all")) return () => { this.st.set("way", "classic"); if (LEVEL_NAMES[x.l]) this.st.set("level", x.l); if (dk) this.playCategory(dk); else this.playMix(); };
+    if (x.m === "rush") return () => { if (LEVEL_NAMES[x.l]) this.st.set("level", x.l); this.tot({ deck: dk || null, level: x.l }); };
+    return null;
+  };
+  // A friend game's picture: its box's own drawing on its colour (src/more.js LID), as on the Friends page.
+  const friendPic = (key, colour) => { const p = h("span", { class: "ru-win ru-fpic", style: "background:" + colour, "aria-hidden": "true" }); if (later().LID) p.innerHTML = '<svg viewBox="0 0 120 120" width="100%" height="100%">' + later().LID[key] + "</svg>"; return p; };
+  App.prototype.histRow = function (x, i, holders) {
+    const dk = this.decks.find((d) => d.id === x.d);
+    const open = x.m === "quiz" || x.m === "myquiz" ? () => this.openQuiz && this.openQuiz(x.qc) : x.m === "call" ? () => this.openCall && this.openCall(x.cc) : () => this.histGame(x);
+    const pic = x.m === "quiz" || x.m === "myquiz" ? friendPic("knowme", "#D6247A") : x.m === "call" ? friendPic("callit", "#12844D") : win(dk ? dk.id : x.m === "tour" ? "tour" : "mix", 38);
+    const res = this.histResult(x), best = holders && holders.has(bestKey(x));
+    return h("button", { class: "ru-hgame" + (isFriendGame(x) ? " friend" : ""), type: "button", "data-hist": String(i), "data-mode": x.m, "data-code": x.qc || x.cc || x.rc || null, onclick: open },
+      pic,
       h("span", { class: "tx" }, h("b", { text: this.histName(x) }), h("small", { text: this.histSub(x) })),
-      h("span", { class: "res" }, h("b", { text: this.histResult(x) }),
-        x.b ? h("span", { class: "ru-hbadge", text: tx("New best") }) : x.md ? h("span", { class: "ru-hbadge md", "data-m": x.md, text: medalName(x.md) }) : null));
+      h("span", { class: "res" }, res ? h("b", { text: res }) : icon(PATH.next, 18, "currentColor", 2.4),
+        x.ro ? h("small", { text: tx("{n} right", { n: x.s }) }) : null,
+        best ? h("span", { class: "ru-hbadge", text: tx("Best") }) : x.md ? h("span", { class: "ru-hbadge md", "data-m": x.md, text: medalName(x.md) }) : null));
   };
   // A long name ("Fußball-Ablösesumme" on a 320 phone) gets a little smaller rather than broken; again as the page settles.
   App.prototype.fitHistory = function () {
@@ -1745,47 +1792,103 @@
     run(); requestAnimationFrame(run);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(run));
   };
+  /* Your bests (Round 22, his pick): under This week, one small card per record, newest played first; a tap plays it again.
+   * Read from the bests the game keeps (Classic: most in a row per category and difficulty; Rush: most right; World Tour). */
+  App.prototype.bestsList = function () {
+    const last = {}, out = [];
+    this.history().forEach((x) => { const k = (x.m === "daily" ? "classic" : x.m) + "|" + x.d + "|" + x.l; if (!last[k]) last[k] = x.t; });
+    const add = (m, d, l, n) => { if (!(n > 0) || !LEVEL_NAMES[l] || (d !== "all" && !this.decks.some((x) => x.id === d))) return; out.push({ m: m, d: d, l: l, n: n, t: last[m + "|" + d + "|" + l] || 0 }); };
+    this.st.keys("best:").forEach((k) => { const p = k.split(":"); if (p.length === 3) add("classic", p[2], p[1], +this.st.get(k, 0)); });
+    this.st.keys("rush2:best:").forEach((k) => { const p = k.split(":"); if (p.length === 4) add("rush", p[3], p[2], +this.st.get(k, 0)); });
+    this.st.keys("tour:best:").forEach((k) => { const p = k.split(":"); if (p.length === 3) add("tour", "all", p[2], +this.st.get(k, 0)); });
+    return out.sort((a, b) => b.t - a.t || b.n - a.n).slice(0, 12);
+  };
+  App.prototype.bestsStrip = function () {
+    const list = this.bestsList();
+    if (!list.length) return null;
+    return h("section", { class: "ru-bests", "aria-label": tx("Your bests") }, h("h2", { text: tx("Your bests") }),
+      h("div", { class: "row" }, list.map((b) => {
+        const dk = this.decks.find((d) => d.id === b.d), go = this.histAgain(b);
+        return h("button", { class: "ru-bestcard", type: "button", "data-best": b.m + ":" + b.d + ":" + b.l, onclick: go || null },
+          win(dk ? dk.id : b.m === "tour" ? "tour" : "mix", 30),
+          h("b", { class: "v", text: b.m === "classic" ? tx("{n} in a row", { n: b.n }) : tx("{n} right", { n: b.n }) }),
+          h("span", { class: "nm", text: b.m === "tour" ? tx("World Tour") : dk ? dk.name : tx("Mix") }),
+          h("small", { text: (b.m === "rush" ? tx("Rush") : tx("Classic")) + " \u00b7 " + LEVEL_NAMES[b.l] }));
+      })));
+  };
   App.prototype.notebook = function (tab) {
     if (this.cardsAll === false) { this.whenCards(() => this.notebook(tab)); return; }
     const which = tab === "practise" ? "practise" : "games";
     const notes = this.st.get("notes", {}), waiting = Object.keys(notes).filter((k) => !notes[k].ok);
-    const w = this.weekNow(), list = this.history();
+    const w = this.weekNow(), all = this.history();
     const stat = (v, words, cls) => h("div", { class: "st" + (cls ? " " + cls : "") }, h("b", { text: String(v) }), h("span", { text: words }));
     const week = h("section", { class: "ru-card ru-hweek", "aria-label": tx("This week") },
       h("div", { class: "hd" }, h("h2", { text: tx("This week") }),
         w.games ? h("button", { class: "ru-btn ru-weekshare", type: "button", "data-act": "week-share", onclick: (e) => this.shareWeek(w, e.currentTarget) }, icon(PATH.share || PATH.next, 16, "currentColor", 2.4), h("span", { text: tx("Share") })) : null),
       h("div", { class: "sts" }, stat(w.games, tnw(w.games, "game played", "games played")), stat(w.pct === null ? "–" : I.pct(w.pct), tx("placed right")), stat(w.top ? w.top.name : "–", tx("most played"), "top")));
-    let body;
+    const today = dayOfT(Date.now()), yest = dayOfT(Date.now() - 86400000);
+    const dayName = (t) => { const k = dayOfT(t); return k === today ? tx("Today") : k === yest ? tx("Yesterday") : I.date(new Date(k + "T12:00:00Z"), { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }); };
+    let body, chips = null;
     if (which === "games") {
-      if (!list.length) body = h("section", { class: "ru-card ru-nfirst" }, h("span", { class: "art", "aria-hidden": "true" }, art("books", 76)), h("h2", { text: tx("Nothing here yet") }),
-        h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "notes-play", text: tx("Play a game"), onclick: () => (this.playNow ? this.playNow() : this.home()) }));
+      // All, Solo, With friends (his pick, Round 22); the choice is remembered.
+      const f = ["all", "solo", "friends"].indexOf(this.st.get("histFilter", "all")) >= 0 ? this.st.get("histFilter", "all") : "all";
+      const list = all.filter((x) => (f === "all" ? true : f === "friends" ? isFriendGame(x) : !isFriendGame(x)));
+      const chip = (k, words) => h("button", { type: "button", "data-hfilter": k, "aria-pressed": String(f === k), text: words, onclick: () => { this.st.set("histFilter", k); this.notebook("games"); } });
+      chips = all.length ? h("div", { class: "ru-hfilter", role: "group", "aria-label": tx("Games@@history") }, chip("all", tx("All@@history")), chip("solo", tx("Solo")), chip("friends", tx("With friends@@history"))) : null;
+      if (!list.length) body = f === "friends" && all.length
+        ? h("section", { class: "ru-card ru-nfirst" }, h("h2", { text: tx("No games with friends yet") }),
+          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "notes-friends", text: tx("Play with a friend"), onclick: () => (this.friends ? this.friends() : this.home()) }))
+        : h("section", { class: "ru-card ru-nfirst" }, h("span", { class: "art", "aria-hidden": "true" }, art("books", 76)), h("h2", { text: tx("Nothing here yet") }),
+          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "notes-play", text: tx("Play a game"), onclick: () => (this.playNow ? this.playNow() : this.home()) }));
       else {
-        const today = dayOfT(Date.now()), yest = dayOfT(Date.now() - 86400000), groups = [];
-        list.forEach((x, i) => { const k = dayOfT(x.t); let g = groups[groups.length - 1]; if (!g || g.k !== k) groups.push(g = { k: k, rows: [] }); g.rows.push(this.histRow(x, i)); });
-        body = groups.map((g) => h("section", { class: "ru-hday", "aria-label": g.k },
-          h("h3", { text: g.k === today ? tx("Today") : g.k === yest ? tx("Yesterday") : I.date(new Date(g.k + "T12:00:00Z"), { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }) }), g.rows));
+        const holders = this.bestHolders(), groups = [];
+        list.forEach((x) => { const k = dayOfT(x.t); let g = groups[groups.length - 1]; if (!g || g.k !== k) groups.push(g = { k: k, t: x.t, rows: [] }); g.rows.push(this.histRow(x, all.indexOf(x), holders)); });
+        body = groups.map((g) => h("section", { class: "ru-hday", "aria-label": g.k }, h("h3", { text: dayName(g.t) }), g.rows));
+        this.histCallsFresh(list);
       }
     } else {
-      const row = (deck, card, note) => h("button", { class: "ru-nrow", type: "button", "data-note": card.id, onclick: () => this.showDetail({ card: card }, deck) },
-        h("span", { class: "t" }, I.colon(card.label), h("b", { text: E.format(card.value, deck.format) })),
-        card.fact || card.detail ? h("span", { class: "p", text: card.fact || card.detail }) : null,
-        note.m > 1 ? h("span", { class: "w", text: tx("Missed {n} times", { n: note.m }) }) : null);
-      const byDeck = this.decks.map((d) => ({ d: d, cards: waiting.map((k) => d.cards.find((c) => c.id === k)).filter(Boolean) })).filter((x) => x.cards.length);
-      body = byDeck.length ? byDeck.map(({ d, cards }) => h("section", { class: "ru-ngroup", "aria-label": d.name },
-          h("div", { class: "ru-nhead" }, h("h3", { text: d.name }),
-            h("button", { class: "ru-btn ru-btn-primary ru-practise", type: "button", "data-practise": d.id, text: tx("Practise {n}", { n: cards.length }), onclick: () => this.practise(d, cards) })),
-          cards.map((c) => row(d, c, notes[c.id]))))
+      /* To practise (Round 22, his pick 3b: "Practice area isn't well managed, Group the tiles under one game"): one card for
+       * each game you missed tiles in, newest first, the tiles by name only (the answers stay for the game), one Practise
+       * button; a tap on a tile shows its fact. Tiles missed before History kept the game come last, one card per category. */
+      const left = new Set(waiting), cardOf = (dk, id) => dk.cards.find((c) => c.id === id), groups = [];
+      all.forEach((x) => {
+        if (!x.tl || !left.size) return;
+        const dk = this.decks.find((d) => d.id === x.d);
+        if (!dk) return;
+        const cards = x.tl.filter((p) => p[1] === 0 && left.has(p[0])).map((p) => { left.delete(p[0]); return cardOf(dk, p[0]); }).filter(Boolean);
+        if (cards.length) groups.push({ dk: dk, cards: cards, when: dayName(x.t) + " \u00b7 " + (x.m === "daily" ? (x.day ? tx("No. {n}", { n: E.dayNumber(x.day, this.o.epoch) }) : tx("Today's puzzle")) : x.m === "practice" ? tx("Practice@@mode") : tx("Classic")) + " \u00b7 " + timeOf(x.t), key: String(x.t) });
+      });
+      const rest = {};
+      left.forEach((id) => { const dk = notes[id] && this.decks.find((d) => d.id === notes[id].d), c = dk && cardOf(dk, id); if (c) (rest[dk.id] = rest[dk.id] || { dk: dk, cards: [], when: tx("Earlier"), key: "earlier-" + dk.id }).cards.push(c); });
+      Object.keys(rest).forEach((k) => groups.push(rest[k]));
+      body = groups.length ? groups.map((g) => h("section", { class: "ru-card ru-pgame", "data-pgame": g.key, "aria-label": g.dk.name },
+          h("div", { class: "hd" }, win(g.dk.id, 34), h("span", { class: "tx" }, h("b", { text: g.dk.name }), h("small", { text: g.when })),
+            h("button", { class: "ru-btn ru-btn-primary ru-practise", type: "button", "data-practise": g.dk.id, text: tx("Practise {n}", { n: g.cards.length }), onclick: () => this.practise(g.dk, g.cards) })),
+          h("div", { class: "ru-ptiles" }, g.cards.map((c) => h("button", { class: "ru-ptile", type: "button", "data-note": c.id, text: c.label, onclick: () => this.showDetail({ card: c }, g.dk) })))))
         : h("p", { class: "ru-nempty", text: tx("Nothing to practise") });
     }
     this.page("notes", "learned", [
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: tx("History@@tab") })),
       week,
+      this.bestsStrip(),
       h("div", { class: "ru-ntabs", role: "tablist" },
         h("button", { type: "button", role: "tab", "aria-selected": String(which === "games"), "data-ntab": "games", text: tx("Games@@history"), onclick: () => this.notebook("games") }),
         h("button", { type: "button", role: "tab", "aria-selected": String(which === "practise"), "data-ntab": "practise", text: tx("To practise ({n})", { n: waiting.length }), onclick: () => this.notebook("practise") })),
+      chips,
       body
     ]);
     this.fitHistory();
+  };
+  // A call in History that has been decided since you last looked says so (one request for all of them).
+  App.prototype.histCallsFresh = function (list) {
+    if (!list.some((x) => x.m === "call" && x.pts === undefined) || !this.callStatus) return;
+    this.callStatus().then((stat) => {
+      if (this.el.dataset.state !== "notes") return;
+      (this.unseenResults ? this.unseenResults(stat) : []).forEach((x) => {
+        const row = this.el.querySelector('.ru-hgame[data-mode=call][data-code="' + x.code + '"] .res');
+        if (row) refill(row, h("b", { class: "fresh", text: tx("Results are in") }));
+      });
+    });
   };
   // One game from History: how it went, and its tiles in their true order (a Rush, its pairs).
   App.prototype.histGame = function (x) {
@@ -1808,13 +1911,12 @@
           mark(!!p[2]));
       }));
     }
-    const again = x.m === "classic" && (dk || x.d === "all") ? () => { this.st.set("way", "classic"); if (LEVEL_NAMES[x.l]) this.st.set("level", x.l); if (dk) this.playCategory(dk); else this.playMix(); }
-      : x.m === "rush" ? () => { if (LEVEL_NAMES[x.l]) this.st.set("level", x.l); this.tot({ deck: dk || null, level: x.l }); } : null;
+    const again = x.m === "classic" || x.m === "rush" ? this.histAgain(x) : null, holds = this.bestHolders().has(bestKey(x));
     this.page("histgame", "learned", [
       pageHead(this.histName(x), () => this.notebook("games")),
       h("section", { class: "ru-card ru-hsum" },
         h("div", { class: "a" }, h("b", { text: this.histResult(x) }), h("small", { text: this.histSub(x) })),
-        x.b ? h("span", { class: "ru-hbadge", text: tx("New best") }) : x.md ? h("span", { class: "ru-hbadge md", "data-m": x.md, text: medalName(x.md) }) : null),
+        holds ? h("span", { class: "ru-hbadge", text: tx("Best") }) : x.md ? h("span", { class: "ru-hbadge md", "data-m": x.md, text: medalName(x.md) }) : null),
       x.mk || (!x.tl && !x.pr) ? h("div", { class: "ru-hmarks" }, marks(this.histMarks(x))) : null,
       tiles,
       again ? h("button", { class: "ru-btn ru-btn-primary ru-hagain", type: "button", "data-act": "hist-again", text: tx("Play again"), onclick: again }) : null
@@ -2885,6 +2987,11 @@
     this.el.dataset.state = "over";
     // Nothing is left to place: the tray empties, so no faded tile stays under "Next tile".
     if (this.tray) this.tray.replaceChildren();
+    // Round 22: a game with friends goes in History too (a Classic one never did: this returned first). Its room's code lets
+    // the end screen add who played and who won (src/friends.js roomToHistory).
+    if (this.room && this.roomOver && (tour || (g && deck))) this.histAdd({ m: tour ? "tour" : "classic", d: tour ? "all" : deck.id, l: tour ? tour.level : this.lvl, s: tour ? tour.right : g.score,
+      n: tour ? tour.marks.length : g.placements.length, r: tour ? tour.marks.filter(Boolean).length : g.placements.filter((p) => p.correct).length, f: 1, rc: this.room.code,
+      mk: tour ? tour.marks.slice() : undefined, tl: tour ? undefined : g.line.map((e) => [e.card.id, e.start ? 2 : e.correct ? 1 : 0]) });
     if (this.room && this.roomOver) { this.roomOver({ score: tour ? tour.right : g.score, tiles: tour ? tour.marks.length : g.placements.length, marks: tour ? tour.marks.slice() : g.placements.map((p) => p.correct), board: true }); return; }
     const score = tour ? tour.right : g.score;
     const list = tour ? tour.marks : g.placements.map((p) => p.correct);
@@ -2901,7 +3008,7 @@
       this.histAdd({ m: mode === "challenge" || mode === "room" ? "classic" : mode, d: tour ? "all" : deck.id, l: tour ? tour.level : this.lvl, s: score,
         n: tour ? tour.marks.length : placed.length, r: tour ? tour.marks.filter(Boolean).length : placed.filter((p) => p.correct).length,
         of: mode === "daily" ? this.o.dailyLength : mode === "practice" ? g.length : undefined, day: mode === "daily" ? this.daily.day : undefined,
-        b: newBest || (tour && !tour.given && score > tour.startedBest && score > 0) ? 1 : 0, md: newMedal || undefined, f: this.room || mode === "room" ? 1 : 0,
+        b: newBest || (tour && !tour.given && score > tour.startedBest && score > 0) ? 1 : 0, md: newMedal || undefined, f: this.room || mode === "room" ? 1 : 0, rc: this.room ? this.room.code : undefined,
         mk: tour ? tour.marks.slice() : mode === "daily" ? list.slice() : undefined, tl: tour ? undefined : g.line.map((e) => [e.card.id, e.start ? 2 : e.correct ? 1 : 0]) });
     }
     let result = null;

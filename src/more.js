@@ -321,7 +321,7 @@
       left = 0; since = 0; draw();
       this.stopX();
       this.el.dataset.state = "tot-end";
-      if (this.histAdd) this.histAdd({ m: "rush", d: scope || "all", l: lvl, s: right, n: marks.length, r: right, b: !o.room && right > best0 ? 1 : 0, f: o.room ? 1 : 0, pr: pairs.slice(0, 80) });
+      if (this.histAdd) this.histAdd({ m: "rush", d: scope || "all", l: lvl, s: right, n: marks.length, r: right, b: !o.room && right > best0 ? 1 : 0, f: o.room ? 1 : 0, rc: o.room && this.room ? this.room.code : undefined, pr: pairs.slice(0, 80) });
       if (o.room && this.roomOver) { this.roomOver({ score: right, tiles: marks.length, marks: marks.slice(), board: false }); return; }
       const newBest = right > best0;
       if (newBest) this.st.set("rush2:best:" + lvl + ":" + scope, right);
@@ -925,6 +925,7 @@
       + '<rect x="41" y="52" width="11" height="16" rx="3" fill="#4B2FD0"/><rect x="54.5" y="40" width="11" height="28" rx="3" fill="#FFD23F"/><rect x="68" y="47" width="11" height="21" rx="3" fill="#4B2FD0"/>'
       + '<path d="M39 34c4-7 11-11 19-12" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>'
   };
+  T._.LID = LID; // History's rows for Know me and Call it wear their box's drawing (Round 22)
   App.prototype.friends = function () {
     const box = (key, cls, name, line, fn, wide) => {
       const art = h("span", { class: "gart", "aria-hidden": "true" });

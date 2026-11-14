@@ -77,3 +77,17 @@ your language use on their cookie banners (the standard wording people see every
 - "Reject" and "Accept": the two buttons, the same size. The words your language's cookie banners use for these two
   buttons (e.g. German banners: "Ablehnen" / "Akzeptieren"; French: "Refuser" / "Accepter").
 - "Cookies": the name of the switch in Settings that turns counting on or off (the usual word for cookies in your language).
+
+## Round 22 (14 Nov 2026, night): History, 7 lines
+
+History is the tab with every game you played. New in it:
+- "All@@history", "Solo": two of three small filter chips above the list: All games / Solo (games played alone) / With
+  friends (that one exists already as "With friends@@history"). Short, one word each where possible.
+- "with {names}": in a game's line under its name, e.g. "Rush · with Asha, Ravi · 09:42" ({names} is a list of first
+  names joined by commas).
+- "{name}'s {what}": the title of a friend's Know me quiz you answered, e.g. "Asha's favourite foods". {what} is the
+  list's existing translation ("favourite foods", "favourite pets"...), already in your file; make it read right with all
+  six and any first name (as in the earlier "Can you guess {name}'s {what}?" line: a form that never breaks on a name).
+- "No games with friends yet": what the list says when the With friends chip shows nothing.
+- "Your bests": the heading over a sideways row of small cards, one per personal record ("7 in a row · Height").
+- "Earlier": on a card of tiles to practise that were missed in a game no longer listed (instead of "Today · Classic").
