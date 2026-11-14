@@ -158,8 +158,6 @@
 .ru-mile .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #FF5A36, #FFB21E); min-width: 12px; }
 .ru-streakinfo .ru-small { margin: 0; padding: 0; }
 .ru-streakcal { padding: 14px 16px 16px; }
-.ru-howstreak { display: flex; flex-direction: column; gap: 6px; padding: 2px 4px 8px; }
-.ru-howstreak p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ru-muted); }
 /* You: one row to the streak page. */
 .ru-streakrow { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border: 0; text-align: left; color: var(--ru-ink); cursor: pointer; font: inherit; }
 .ru-streakrow .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }

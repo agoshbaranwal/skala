@@ -161,10 +161,11 @@
       h("div", { class: "ru-actions" },
         button(" ru-btn-primary", tx("Play again"), "again", o.again),
         o.other && this.otherMode ? this.otherMode(o.mode, o.other, o.level) : null,
-        h("div", { class: "ru-actions-row" }, o.share ? button("", o.share[0], "send", o.share[1]) : null, button("", tx("Home"), "home", () => this.home()))),
+        h("div", { class: "ru-actions-row" }, o.share ? button("", o.share[0], "send", o.share[1]) : null, o.review ? button("", tx("Review"), "review", o.review) : null, button("", tx("Home"), "home", () => this.home()))),
       o.keep && this.keepGoing ? this.keepGoing("rush", o.keep) : null,
       this.endExtras ? this.endExtras(o.mode) : null);
     this.overlay(panel, () => this.goBack(), true);
+    if (this.fitButtons) this.fitButtons(panel);
     return panel;
   };
 
@@ -347,7 +348,8 @@
         again: () => this.tot(o.daily ? { deck: deck0, level: lvl, seed: seed, daily: o.daily, again: true } : { deck: deck0, level: lvl }),
         share: daily ? [tx("Share"), (e) => this.share(this.dailyShare(E.dayNumber(o.daily, this.o.epoch), deck0, daily), e.currentTarget)]
           : [given !== null ? tx("Challenge back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "rush")],
-        mode: "rush", keep: o.daily && deck0 ? deck0 : null, other: !o.daily && !o.room && given === null && deck0 ? deck0 : null, level: lvl });
+        mode: "rush", keep: o.daily && deck0 ? deck0 : null, other: !o.daily && !o.room && given === null && deck0 ? deck0 : null, level: lvl,
+        review: () => this.review(this.history()[0], "end") }); // Round 23
       if (deck0 && this.markTried) this.markTried(deck0.id, "rush");
       this.say(inTime + (words ? ", " + words : ""));
     };
@@ -915,10 +917,12 @@
       + '<rect x="46" y="27" width="28" height="12" rx="5" fill="#FFFFFF"/><rect x="39" y="43" width="42" height="12" rx="5" fill="#FFFFFF"/><rect x="33" y="59" width="54" height="12" rx="5" fill="#FFD23F"/></g>'
       + '<g stroke="#FFFFFF" stroke-width="6"><circle cx="22" cy="88" r="15" fill="#FF7A6B"/><circle cx="99" cy="89" r="14" fill="#1FCB7A"/></g>'
       + '<g fill="#FFFFFF"><circle cx="22" cy="84" r="5"/><path d="M13.5 97a8.5 8.5 0 0 1 17 0z"/><circle cx="99" cy="85" r="4.6"/><path d="M91 97.5a8 8 0 0 1 16 0z"/></g>',
-    knowme: '<path transform="translate(0 7)" d="M60 104S14 78 14 44c0-17 13-28 27-28 9 0 15 5 19 12 4-7 10-12 19-12 14 0 27 11 27 28 0 34-46 60-46 60z" fill="#8E0F4B"/>'
-      + '<path d="M60 104S14 78 14 44c0-17 13-28 27-28 9 0 15 5 19 12 4-7 10-12 19-12 14 0 27 11 27 28 0 34-46 60-46 60z" fill="#FFD23F" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>'
-      + '<path d="M47 46c0-9 6-14 13-14s13 5 13 12c0 10-12 10-12 20" fill="none" stroke="#17122B" stroke-width="7.5" stroke-linecap="round"/><circle cx="61" cy="78" r="5" fill="#17122B"/>'
-      + '<path d="M28 40c2-7 7-11 13-12" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".7"/>',
+    // Round 23 (his words: "Two hearts, no smiling or faces on any hearts"): a yellow heart and a white one, overlapping.
+    knowme: '<g fill="#8E0F4B"><path transform="translate(2 19) scale(3.4)" d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/><path transform="translate(40 37) scale(3)" d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></g>'
+      + '<path transform="translate(2 13) scale(3.4)" d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="#FFD23F" stroke="#FFFFFF" stroke-width="1.9" stroke-linejoin="round"/>'
+      + '<path transform="translate(40 31) scale(3)" d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>'
+      + '<path transform="translate(40 31) scale(3)" d="M7.6 9.2c.3-1.3 1.3-2.1 2.5-2.2" fill="none" stroke="#F4B7D2" stroke-width="1.1" stroke-linecap="round"/>'
+      + '<path transform="translate(2 13) scale(3.4)" d="M7.4 9.4c.3-1.3 1.3-2.1 2.5-2.2" fill="none" stroke="#FFF3C4" stroke-width="1" stroke-linecap="round"/>',
     callit: '<g transform="translate(0 7)" fill="#07502D"><circle cx="60" cy="50" r="36"/><path d="M30 92h60l-7 16H37z"/></g>'
       + '<path d="M30 92h60l-7 16H37z" fill="#FFD23F" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/><path d="M40 86h40v8H40z" fill="#C79400"/>'
       + '<circle cx="60" cy="50" r="36" fill="#C9ECFF" stroke="#FFFFFF" stroke-width="7"/><circle cx="60" cy="50" r="28" fill="#9ED8FA"/>'

@@ -13,7 +13,7 @@ const banner = "/*! Skala — put things in order. (c) Agosh Baranwal. */\n";
 // Each language is one file, fetched only by players who use it: the words of the game and every tile (i18n/<code>.json).
 // Since Round 21 the link pictures speak the link's language too (api/og.mjs card()), and Call it's line is his pick.
 // (Plain JSON inside the brackets: scripts/i18n-todo.mjs reads this list.)
-const PREVIEW_WORDS = ["World Tour", "Rush", "Classic", "Cricket", "Football", "Bollywood", "K-pop", "You", "{game} puzzle", "Mixed puzzle", "{game} puzzle: who gets more right?", "Mixed puzzle: who gets more right?", "{name} invited you", "Today's puzzle", "Eight tiles today, can you get them all?", "Can you beat {n}?", "How well do you know {name}?", "Know me", "See if friends can guess your favourites", "Settle it", "Everyone ranks it, see who's the odd one out", "Blind rank", "Blind rank: can you beat {n} of 5?", "Do you agree with {name}?", "How well do you know me?", "Call it", "Call it: {q}", "Lock your order before it's decided",
+const PREVIEW_WORDS = ["World Tour", "Rush", "Classic", "Rank", "Cricket", "Football", "Bollywood", "K-pop", "You", "{game} puzzle", "Mixed puzzle", "{game} puzzle: who gets more right?", "Mixed puzzle: who gets more right?", "{name} invited you", "Today's puzzle", "Eight tiles today, can you get them all?", "Can you beat {n}?", "How well do you know {name}?", "Know me", "See if friends can guess your favourites", "Settle it", "Everyone ranks it, see who's the odd one out", "Blind rank", "Blind rank: can you beat {n} of 5?", "Do you agree with {name}?", "How well do you know me?", "Call it", "Call it: {q}", "Lock your order before it's decided",
   "Put things in order", "Can you beat it?", "Can you beat me?", "{a} of {b}", "{n} right", "Make your prediction. Find out which friend was right", "Can you guess {name}'s {what}?",
   "favourite foods", "favourite kinds of holiday", "favourite ways to spend a weekend", "favourite superpowers", "favourite pets", "favourite drinks",
   "Pizza", "Biryani", "Sushi", "Beach", "Mountains", "City break", "Sleeping in", "A party", "Sport", "Flying", "Being invisible", "Reading minds", "Dog", "Cat", "Fish", "Coffee", "Tea", "Juice"];
@@ -64,8 +64,11 @@ fs.writeFileSync("api/names.json", JSON.stringify(Object.fromEntries(allDecks.ma
 // A guard: on 4 Nov 2026 a bad text replacement inflated the stylesheet to
 // 35 MB and the build shipped it. Refuse anything far past the real sizes, before writing.
 // What a phone downloads is the gzipped size: that is the budget that matters (raw has a loose cap).
-for (const [name, text, max, maxGz] of [["rankup.js", js, 570 * 1024, 170 * 1024], // 520 KB since Round 10 (the category icons); 570/170 since Round 17: three friend games (src/party.js)
+// A planted mistake (test/final.py faults) may add a few bytes to a file at its limit: 2 KB of slack for that build only.
+const slack = process.env.FAULT_BUILD ? 2048 : 0;
+for (const [name, text, max0, maxGz0] of [["rankup.js", js, 570 * 1024, 170 * 1024], // 520 KB since Round 10 (the category icons); 570/170 since Round 17: three friend games (src/party.js)
    ["rankup.css", css, 140 * 1024, 30 * 1024] /* minified since Round 19 */, ["decks.json", decks, 2 * 1024 * 1024, 400 * 1024]]) {
+  const max = max0 + slack, maxGz = maxGz0 + slack;
   if (Buffer.byteLength(text) > max) { console.error("build refused: dist/" + name + " is " + (Buffer.byteLength(text) / 1024).toFixed(0) + " KB, over " + max / 1024 + " KB"); process.exit(1); }
   const gz = zlib.gzipSync(text).length;
   if (gz > maxGz) { console.error("build refused: dist/" + name + " is " + (gz / 1024).toFixed(0) + " KB gzipped, over " + maxGz / 1024 + " KB"); process.exit(1); }

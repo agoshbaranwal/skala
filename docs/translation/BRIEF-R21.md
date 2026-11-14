@@ -91,3 +91,16 @@ History is the tab with every game you played. New in it:
 - "No games with friends yet": what the list says when the With friends chip shows nothing.
 - "Your bests": the heading over a sideways row of small cards, one per personal record ("7 in a row · Height").
 - "Earlier": on a card of tiles to practise that were missed in a game no longer listed (instead of "Today · Classic").
+
+## Round 23 (14 Nov 2026, night): Rank, and Review
+
+- "Rank": the new name of the game mode that was "Classic" (drag and drop the tiles into order). It sits beside "Rush"
+  everywhere (the choice of mode, History, results, link previews). One short word, a verb or noun meaning "put in
+  order / rank", in the same style as your language's word for "Rush" (see "Rush" and "Classic" in your file). It
+  must fit a button beside "Rush" on a 320 px phone.
+- "Review": a button after a game ("Review") and the title of the page that lists every answer of that game. The word
+  big apps use for looking back over your answers.
+- "Missed": a heading over a number (how many answers were wrong) and a filter chip beside "All". Short.
+- "Best run": a heading over a number: the most right answers in a row in that game. Short.
+- "Starting tile": under the one tile the game placed for you at the start (not your answer).
+- "place off|places off": under a tile you put in the wrong place: "2 places off" (the number is added before it; plural).

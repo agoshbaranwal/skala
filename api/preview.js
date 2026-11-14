@@ -10,7 +10,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const num = (v) => (v !== null && /^\d{1,6}$/.test(v) ? +v : null);
 
 const fill = (s, p) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m));
-const MODES = { classic: "Classic", rush: "Rush", tot: "Rush" }; // his names, 11 Nov 2026 (a two-card link from before then opens Rush)
+const MODES = { classic: "Rank", rush: "Rush", tot: "Rush" }; // his names, 11 Nov 2026 (a two-card link from before then opens Rush)
 const modeOf = (m) => (MODES[m] ? m : "classic");
 // His rules: a preview names what you'd play, the category and the mode ("Just Box Office does not make sense", 10 Nov
 // 2026), as a puzzle, never "trivia" (11 Nov 2026: "this game isn't a trivia ... Just write Box office puzzle").

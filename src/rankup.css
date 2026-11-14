@@ -146,8 +146,8 @@
    --safe-area-inset-* while the WebView's own env() gives 0 there, so every inset reads both and takes the larger. */
 /* Everything that is a card: its words go back to ink, its links and focus to the world's colour. */
 .ru-card, .ru-panel, .ru-detail, .ru-hints-card, .ru-stopcard, .ru-btn, .ru-round, .ru-chip, .ru-nudge, .ru-today, .ru-carry,
-.ru-search, .ru-ystats, .ru-statbox, .ru-nrow, .ru-plain, .ru-sign, .ru-x-pick, .ru-in, .ru-item, .ru-gr, .ru-allorders, .ru-bubble, .ru-sheet,
-.ru-streakpill, .ru-sstat, .ru-cat, .ru-case-item, .ru-tile, .ru-err, .ru-deb, .ru-sstrip, .ru-hgame, .ru-htile, .ru-hpair, .ru-event, .ru-bestcard, .ru-pgame {
+.ru-search, .ru-ystats, .ru-statbox, .ru-plain, .ru-sign, .ru-x-pick, .ru-in, .ru-item, .ru-gr, .ru-allorders, .ru-bubble, .ru-sheet,
+.ru-streakpill, .ru-sstat, .ru-cat, .ru-case-item, .ru-tile, .ru-err, .ru-deb, .ru-sstrip, .ru-hgame, .ru-rvrow, .ru-event, .ru-bestcard, .ru-pgame {
   --ru-ink: var(--ru-card-ink); --ru-muted: var(--ru-card-muted); --ru-link: var(--ru-accent); --ru-focus: var(--ru-accent); --ru-lip: var(--ru-card-lip);
 }
 /* A button with no card under it, standing on the world. */
@@ -156,7 +156,7 @@
 .ru-hints-card .ru-btn:not(.ru-btn-primary) { background: var(--ru-soft); }
 .ru :where(button, [role="button"], a) { touch-action: manipulation; } /* low priority: the tile in hand keeps touch-action: none */
 .ru-game, .ru-x, .ru-cat, .ru-today, .ru-tabs, .ru-moment, .ru-case-item, .ru-streakpill, .ru-sstrip, .ru-spanel { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.ru-detail, .ru-detail *, .ru-nrow, .ru-panel .ru-got { -webkit-user-select: text; user-select: text; }
+.ru-detail, .ru-detail *, .ru-panel .ru-got { -webkit-user-select: text; user-select: text; }
 .ru *, .ru *::before, .ru *::after { box-sizing: border-box; }
 :where(.ru) button, :where(.ru) input, :where(.ru) textarea { font: inherit; color: inherit; }
 .ru :focus-visible { outline: 3px solid var(--ru-focus); outline-offset: 3px; }
@@ -400,7 +400,6 @@ html[lang="ko"] .ru-cat-name { word-break: keep-all; } /* Korean wraps between w
 .ru-case-item[data-m="silver"] .md svg { background: #D5D0E6; }
 .ru-case-item[data-m="gold"] .md svg { background: #FFD23F; }
 .ru-case-item:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ru-card-lip); }
-.ru-since { text-align: center; margin-top: 4px; }
 /* you: numbers (kept for the old stat boxes elsewhere) */
 .ru-card { border-radius: 20px; background: var(--ru-surface); color: var(--ru-ink); box-shadow: 0 4px 0 var(--ru-page-lip); padding: 4px 16px; margin-bottom: 4px; }
 .ru-card > .ru-small { padding: 0 0 12px; }
@@ -438,14 +437,7 @@ div.ru-row { cursor: default; }
 .ru-ntabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; padding: 4px; border-radius: 999px; background: var(--ru-page-deep); }
 .ru-ntabs button { min-height: 40px; border: 0; border-radius: 999px; background: transparent; color: var(--ru-on-page-2); font-weight: 700; font-size: 14px; cursor: pointer; }
 .ru-ntabs button[aria-selected="true"] { background: #FFFFFF; color: #17122B; }
-.ru-ngroup { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
-.ru-nhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
-.ru-nhead h3 { margin: 0; font-weight: 800; font-size: 18px; letter-spacing: -0.3px; }
 .ru-practise.ru-btn-primary { min-height: 40px; padding: 0 16px; font-size: 14px; }
-.ru-nrow { display: flex; flex-direction: column; gap: 3px; width: 100%; padding: 12px 14px; border: 0; border-radius: 16px; background: var(--ru-surface); color: var(--ru-ink); box-shadow: 0 3px 0 var(--ru-page-lip); text-align: left; cursor: pointer; }
-.ru-nrow .t { font-weight: 800; font-size: 15.5px; line-height: 1.2; }
-.ru-nrow .p { font-weight: 500; font-size: 14px; line-height: 1.32; }
-.ru-nrow .w { font-weight: 600; font-size: 12.5px; color: var(--ru-muted); }
 .ru-notes .ru-page-in:has(.ru-nfirst) { min-height: calc(100vh - 150px); min-height: calc(100dvh - 150px); }
 .ru-notes .ru-nfirst { margin-top: auto; margin-bottom: auto; }
 .ru-nfirst { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 30px 20px 26px; text-align: center; }
@@ -780,8 +772,6 @@ div.ru-row { cursor: default; }
 .ru-tag { position: absolute; left: 12px; top: -11px; z-index: 1; background: #FFD23F; color: #17122B; border-radius: 999px; padding: 1px 9px; font-weight: 800; font-size: 11px; line-height: 17px; white-space: nowrap; box-shadow: 0 1px 3px rgba(23, 18, 43, 0.2); }
 @container rankup (min-width: 900px) {
   .ru-tray-row { flex-direction: column; align-items: stretch; max-width: 300px; }
-  .ru-stars { font-size: 16px; }
-  .ru-bar .ru-stars { grid-column: 1 / -1; grid-row: 4; }
 }
 
 /* ---- motion -------------------------------------------------------------- */
@@ -827,7 +817,6 @@ div.ru-row { cursor: default; }
   .ru-tab { min-width: 70px; }
   .ru-carry { flex-wrap: wrap; }
   .ru-carry .ru-btn-primary { width: 100%; }
-  .ru-rowcard { flex-wrap: wrap; }
   .ru-panel { left: 8px; right: 8px; bottom: 8px; padding: 16px 13px 13px; gap: 10px; }
   .ru-panel h2 { font-size: 28px; }
   .ru-end-art { width: 46px; height: 52px; }

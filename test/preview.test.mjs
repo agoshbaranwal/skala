@@ -31,7 +31,7 @@ test("an invite to play together says what you'd play, who sent it and the mode,
   assert.match(r.body, /<title>Height puzzle: who gets more right\?<\/title>/);
   assert.match(r.body, /og:description" content="Asha invited you · Rush"/);
   assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/api\/og\?m=rush&amp;cat=height&amp;n=Asha&amp;v=1"/);
-  assert.match((await hit("/go?room=abc234&m=classic&cat=all")).body, /<title>World Tour puzzle: who gets more right\?<\/title>[\s\S]*og:description" content="Classic"/);
+  assert.match((await hit("/go?room=abc234&m=classic&cat=all")).body, /<title>World Tour puzzle: who gets more right\?<\/title>[\s\S]*og:description" content="Rank"/);
   assert.match((await hit("/go?room=abc234&m=tot&cat=all&n=Asha")).body, /<title>Mixed puzzle: who gets more right\?<\/title>[\s\S]*Asha invited you · Rush/);
 });
 test("a link shared from another language speaks that language, with a picture that has no words", async () => {
@@ -42,7 +42,7 @@ test("a link shared from another language speaks that language, with a picture t
   assert.ok(r.body.includes(esc(de.ui["{game} puzzle: who gets more right?"].replace("{game}", de.decks.height))), "title");
   assert.ok(r.body.includes(esc(de.ui["{name} invited you"].replace("{name}", "Asha"))), "who");
   assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/api\/og\?[^"]*hl=de/);
-  assert.match((await hit("/go?room=abc234&m=classic&cat=height&n=Asha&hl=xx")).body, /Asha invited you · Classic/);
+  assert.match((await hit("/go?room=abc234&m=classic&cat=height&n=Asha&hl=xx")).body, /Asha invited you · Rank/);
 });
 // Round 21, his words: "When I share this app on WhatsApp ... the preview is not nice ... make sure that the preview looks
 // good, is relevant, and is easily comprehensible": today's link names the category and the sender's score.

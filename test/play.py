@@ -476,15 +476,8 @@ def phone_details_end():
         got = c.eval("return (document.querySelector('.ru-got')||{}).textContent || ''")
         facts = [f for f in FACT.values() if f]
         check(not re.search(r"missed this one|too low|too high|closest call", got) and (not got or any(got.endswith(f) for f in facts)), f"the end panel's box holds a tile's name and its fact, nothing about how you placed it ({got!r})")
-        # See path: the panel steps aside, the tiles can be read, and it comes back.
-        c.eval("document.querySelector('[data-act=path]').click(); return 1"); time.sleep(0.2)
-        check(c.eval("return getComputedStyle(document.querySelector('.ru-overlay')).display") == "none", "See path moves the panel aside")
-        shot(c, "phone-path.png")
-        c.eval("document.querySelector('.ru-tile').click(); return 1"); time.sleep(0.2)
-        check(c.eval("return !!document.querySelector('.ru-detail')"), "after the game, tiles still show their details")
-        key(c, "Escape"); time.sleep(0.1)
-        c.eval("document.querySelector('[data-act=back]').click(); return 1"); time.sleep(0.1)
-        check(c.eval("return getComputedStyle(document.querySelector('.ru-panel').parentElement).display") != "none", "Back to results brings the panel back")
+        # Round 23: Review takes See path's place on the end of a Rank game (checked opening from History below).
+        check(c.eval("return !!document.querySelector('.ru-panel [data-act=review]') && !document.querySelector('.ru-panel [data-act=path]')"), "the end has Review, in place of See path")
         # Share: the words carry a way in, and the picture draws.
         c.eval("""window.__shared = null; navigator.canShare = () => true; navigator.share = async (d) => { window.__shared = { text: d.text, files: (d.files || []).length }; };
           document.querySelector('[data-act=share]').click(); return 1"""); time.sleep(0.5)
@@ -506,6 +499,13 @@ def phone_details_end():
         check(not c.eval("return !!document.querySelector('.ru-panel')") and state(c)["hearts"] == 3, "Play again starts a fresh game")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
         check(c.eval("return document.querySelector('.ru').dataset.state") == "home" and not c.eval("return !!document.querySelector('.ru-overlay')"), "Exit goes back to the home it was opened from, nothing left on top")
+        # Review, from History: every tile of the game just played, and a tap on one shows its fact.
+        tap(c, "[data-tab=learned]"); time.sleep(0.4)
+        c.eval("document.querySelector('.ru-hgame[data-mode=classic]').click(); return 1"); time.sleep(0.6)
+        check(c.eval("return document.querySelector('.ru').dataset.state") == "review" and c.eval("return document.querySelectorAll('.ru-rvrow.tile').length") >= 4, "a game in History opens its Review, with every tile")
+        no_sideways(c, "review"); contrast(c, "review"); shot(c, "phone-review.png")
+        c.eval("const r = [...document.querySelectorAll('.ru-rvrow')].find(r => r.querySelector('.more')); if (r) r.click(); return 1"); time.sleep(0.2)
+        check(c.eval("const o = document.querySelector('.ru-rvrow.open .more'); return !!o && getComputedStyle(o).display !== 'none'"), "a tap on a tile in Review shows its fact")
 
 def phone_long_path():
     """A long path: the whole of it comes on screen while dragging, and every space is within reach."""
@@ -1338,7 +1338,7 @@ def phone_tour():
         tap_at(c, "[data-tab=you]")
         best = c.eval("return [...document.querySelectorAll('.ru-bests .row')].map(r => r.textContent)")
         names_ = c.eval("return [...document.querySelectorAll('.ru-bests .row .nm b')].map(b => b.textContent)")
-        check(names_ == ["Classic", "Rush"], f"You shows two bests, Classic and Rush, no World Tour (his note, 11 Nov 2026) ({names_!r})")
+        check(names_ == ["Rank", "Rush"], f"You shows two bests, Rank (was Classic) and Rush, no World Tour (his note, 11 Nov 2026) ({names_!r})")
         tap_at(c, "[data-tab=play]")
         # A friend takes on the same tour.
         c.goto(link, settle=0.5); t0 = time.time()

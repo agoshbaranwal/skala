@@ -49,7 +49,8 @@
   // `o`: what the category sheet had chosen (a mode, a category), else the last ones played.
   App.prototype.together = function (o) {
     o = o || {};
-    const c = { mode: o.mode || this.way(), deck: o.deck || this.pickDeckFor(), level: this.level(), picking: false, name: this.myName(), err: "" };
+    // Rush first, always (Round 23).
+    const c = { mode: o.mode || "rush", deck: o.deck || this.pickDeckFor(), level: this.level(), picking: false, name: this.myName(), err: "" };
     let close;
     const panel = h("section", { class: "ru-sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-tg-title" });
     const head = (title, back) => h("div", { class: "hd" },

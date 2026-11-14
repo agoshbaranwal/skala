@@ -85,8 +85,6 @@ button.ru-item { cursor: pointer; }
 .ru-allorders { background: var(--ru-surface); border-radius: 16px; box-shadow: var(--ru-shadow); padding: 4px 14px; }
 .ru-allorders summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
 .ru-allorders .each { padding: 6px 0 10px; font-size: 14.5px; line-height: 1.4; border-top: 1px solid var(--ru-hair); }
-.ru-thanks { padding: 24px 0; }
-.ru-thanks .tick { width: 72px; height: 72px; border-radius: 50%; background: var(--ru-mint); color: #17122B; display: flex; align-items: center; justify-content: center; }
 .ru-mine { display: flex; flex-direction: column; gap: 8px; }
 
 /* Signing in (optional) */
@@ -95,7 +93,6 @@ button.ru-item { cursor: pointer; }
 .ru-account-h { margin: 0; font-weight: 800; font-size: 20px; letter-spacing: -0.3px; }
 .ru-account.in .ru-btn { align-self: flex-start; background: var(--ru-soft); box-shadow: none; }
 .ru-signin { display: flex; flex-direction: column; gap: 8px; }
-.ru-signin .ru-google { width: 100%; }
 .ru-row-danger b { color: #B3261E; }
 .ru[data-theme="dark"] .ru-row-danger b { color: #FF9C91; }
 .ru-savenote { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; font-weight: 500; font-size: 14px; color: var(--ru-muted); }
@@ -254,7 +251,6 @@ button.ru-item { cursor: pointer; }
 .c-together .art { color: var(--ru-page); }
 .ru-sheetgo { flex: none; min-height: 58px; font-size: 20px; margin-top: 2px; }
 .ru-sheetalt { flex: none; align-self: center; }
-.ru-passnames { display: flex; flex-direction: column; gap: 6px; }
 .ru-sheet .ru-in { background: var(--ru-soft); box-shadow: none; }
 .ru-pickrow { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 12px 6px 7px; border: 0; border-radius: 16px; background: transparent; color: var(--ru-ink); font: inherit; font-weight: 800; font-size: 16px; text-align: left; cursor: pointer; }
 .ru-pickrow.on { background: var(--ru-soft); }
@@ -299,9 +295,6 @@ button.ru-item { cursor: pointer; }
 .ru-chipp .n { max-width: 86px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ru-chipp b { font-size: 17px; font-weight: 800; margin-left: 2px; }
 .ru-chipp[data-state="left"], .ru-chipp[data-state="done"] { opacity: 0.72; }
-.ru-turn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; color: var(--ru-on-page); min-height: 240px; }
-.ru-turn h2 { margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.05; overflow-wrap: anywhere; }
-.ru-turn p { margin: 0; font-size: 18px; font-weight: 600; color: var(--ru-on-page-2); }
 .ru-roompanel { gap: 12px; }
 .ru-roomcardwrap { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
 .ru-roomtitle { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -1px; line-height: 1.05; }
@@ -333,7 +326,7 @@ html[lang="ko"] .ru { word-break: keep-all; overflow-wrap: break-word; }
 html[lang="ja"] .ru { line-break: strict; word-break: auto-phrase; overflow-wrap: break-word; }
 html[lang^="zh"] .ru { line-break: strict; overflow-wrap: break-word; }
 html:not([lang="en"]) .ru { text-wrap: pretty; }
-html:not([lang="en"]) .ru-x-q h1, html:not([lang="en"]) .ru-turn h2 { text-wrap: balance; }
+html:not([lang="en"]) .ru-x-q h1 { text-wrap: balance; }
 html[lang="ja"] .ru { --ru-font: "Rubik", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif; }
 html[lang="ko"] .ru { --ru-font: "Rubik", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; }
 html[lang^="zh"] .ru { --ru-font: "Rubik", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; }
@@ -347,7 +340,7 @@ html[lang^="zh"] .ru { --ru-font: "Rubik", "PingFang SC", "Noto Sans SC", "Micro
 }
 @container rankup (max-width: 349px) { .ru-hometop .ru-brand .nm { display: none; } }
 @container rankup (min-width: 900px) { .ru-scores { flex-wrap: wrap; overflow: visible; padding-top: 8px; } }
-html[lang="ja"] .ru-x-q h1, html[lang="ja"] .ru-turn h2, html[lang="ja"] .ru-end-sub, html[lang="ja"] #ru-end-title { word-break: auto-phrase; }
+html[lang="ja"] .ru-x-q h1, html[lang="ja"] .ru-end-sub, html[lang="ja"] #ru-end-title { word-break: auto-phrase; }
 
 /* Other languages run longer: a button's words may take two lines, a name in the tray two lines (then its description one). */
 html:not([lang="en"]) .ru-actions-row .ru-btn { line-height: 1.08; padding: 2px 5px; overflow-wrap: anywhere; }
@@ -500,21 +493,11 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru[data-theme="dark"][data-state="home"] .ru-tab[aria-current="page"] { color: #F3F0FF; }
 .ru[data-state="home"] .ru-carry { box-shadow: 0 0 0 1.5px var(--ru-hline), 0 8px 22px rgba(75, 47, 208, 0.12); }
 .ru-homecol { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 640px; margin: 0 auto; }
-.ru-home-date { margin: 2px 0 -10px; font-weight: 600; font-size: 14px; color: var(--ru-muted); }
 .ru-home-title { margin: 0; font-weight: 900; font-size: clamp(30px, 9.2cqw, 40px); line-height: 1; letter-spacing: -1.2px; text-wrap: balance; }
 
 /* Today's trivia: its first tiles waiting on the path, then its name and Play. */
 .ru-today { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; border-radius: 24px; box-shadow: 0 0 0 1.5px var(--ru-hline), 0 10px 28px rgba(75, 47, 208, 0.16); }
-.ru-tpeek { position: relative; height: 122px; background: radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--ru-page) 84%, #FFFFFF), var(--ru-page) 60%); }
-.ru-tpeek::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 5px; margin-left: -2.5px; background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.42) 0 9px, transparent 9px 17px); }
-.ru-tpeek .tl { position: absolute; max-width: 48%; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 13px 0 9px; border-radius: 13px; color: #17122B; font-weight: 800; font-size: 15px; box-shadow: 0 4px 0 rgba(10, 6, 30, 0.22); }
-.ru-tpeek .tl b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ru-tpeek .tl i { flex: none; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 7px; background: rgba(23, 18, 43, 0.09); display: grid; place-items: center; font-style: normal; font-size: 12.5px; }
-.ru-tpeek .tl[data-i="0"] { left: 9%; top: 12px; background: #FFEBB3; }
-.ru-tpeek .tl[data-i="1"] { right: 8%; top: 42px; background: #F7F5FF; }
-.ru-tpeek .tl[data-i="2"] { left: 14%; top: 72px; background: #BFB2FF; }
 .ru-today .low { display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 18px; }
-.ru-today.done .ru-tpeek { background: radial-gradient(120% 120% at 0% 0%, #3FD08F, #12915A 60%); }
 
 /* The topics: a poster each, its picture breaking out of the corner. */
 .ru-posters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -613,24 +596,24 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-home-sec { margin: 6px 0 -4px; font-weight: 900; font-size: 21px; letter-spacing: -0.5px; }
 /* Play with a friend: a button of its own, outlined, under Play; Pass the phone beside Send invite. */
 .ru-btn-friend { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; background: var(--ru-surface); color: var(--ru-ink); font-weight: 800; font-size: 16px; box-shadow: inset 0 0 0 2px var(--ru-ink), 0 4px 0 var(--ru-card-lip); }
-.ru-sheetgos { display: flex; gap: 10px; align-items: stretch; }
-.ru-sheetgos .ru-sheetgo { flex: 1 1 0; min-width: 0; padding: 0 10px; font-size: clamp(16px, 5cqw, 20px); line-height: 1.1; white-space: normal; overflow-wrap: break-word; }
-.ru-sheetgos .ru-passbtn { flex: 0 1 auto; max-width: 46%; min-height: 58px; padding: 0 12px; font-size: 14px; line-height: 1.15; white-space: normal; text-align: left; }
-.ru-sheetgos .ru-passbtn svg { flex: none; }
 /* You: Past puzzles as a plain row. */
 .ru-navrow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 0 14px 0 16px; border: 0; font: inherit; text-align: left; cursor: pointer; }
 .ru-navrow > b { flex: 1; min-width: 0; font-weight: 800; font-size: 16px; }
 .ru-navrow .n { font-weight: 600; font-size: 14px; color: var(--ru-muted); white-space: nowrap; }
 /* History: this week, then games by day. */
-.ru-hweek { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; }
-.ru-hweek .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.ru-hweek h2 { margin: 0; font-weight: 800; font-size: 17px; }
-.ru-hweek .ru-weekshare { min-height: 36px; padding: 0 12px; gap: 6px; font-size: 14px; background: var(--ru-soft); box-shadow: none; }
-.ru-hweek .sts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.ru-hweek .st { display: flex; flex-direction: column; justify-content: space-between; gap: 2px; min-width: 0; } /* the three labels on one line, whatever is above them (Round 21) */
-.ru-hweek .st b { font-weight: 900; font-size: 24px; letter-spacing: -0.5px; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.ru-hweek .st.top b { font-size: 16px; line-height: 1.15; padding-top: 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
-.ru-hweek .st span { font-weight: 600; font-size: 12.5px; color: var(--ru-muted); }
+/* History's top, Round 23 (his pick C, "one line each"): two slim lines, each with a real heading. */
+.ru-hline { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin: 0; padding: 9px 10px 9px 16px; border: 0; border-radius: 18px; text-align: left; font: inherit; }
+.ru-hline .k { flex: none; font-weight: 900; font-size: 15px; letter-spacing: -0.2px; color: var(--ru-card-ink); }
+.ru-hweek .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ru-hweek .v { font-weight: 700; font-size: 14px; color: var(--ru-card-muted); font-variant-numeric: tabular-nums; }
+.ru-hweek .ru-weekshare { flex: none; min-height: 36px; padding: 0 12px; gap: 6px; font-size: 14px; background: var(--ru-soft); box-shadow: none; }
+.ru-hbests { cursor: pointer; }
+.ru-hbests .pills { flex: 1; min-width: 0; display: flex; gap: 8px; overflow: hidden; }
+.ru-hbests .pill { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: 999px; background: var(--ru-soft); }
+.ru-hbests .pill .ru-win { flex: none; width: 26px; height: 26px; border-radius: 8px; }
+.ru-hbests .pill b { font-weight: 900; font-size: 15px; color: var(--ru-card-ink); font-variant-numeric: tabular-nums; }
+.ru-hbests > svg { flex: none; color: var(--ru-card-muted); }
+.ru-bestlist { display: flex; flex-direction: column; gap: 8px; }
 .ru-hday { display: flex; flex-direction: column; gap: 8px; }
 .ru-hday h3 { margin: 6px 2px 0; font-weight: 800; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ru-on-page-2); }
 .ru-hgame { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 16px; background: var(--ru-surface); color: var(--ru-ink); font: inherit; text-align: left; cursor: pointer; box-shadow: 0 3px 0 var(--ru-page-lip); }
@@ -643,27 +626,9 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-hbadge { font-weight: 800; font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: #FFD23F; color: #17122B; white-space: nowrap; }
 .ru-hbadge.md[data-m="silver"] { background: #D5D0E6; }
 .ru-hbadge.md[data-m="bronze"] { background: #E9A273; }
-.ru-hsum { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; }
-.ru-hsum .a { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ru-hsum .a b { font-weight: 900; font-size: 26px; letter-spacing: -0.6px; }
-.ru-hsum .a small { font-weight: 500; font-size: 13px; color: var(--ru-muted); }
 .ru-hmarks { display: flex; justify-content: center; padding: 4px 0; }
-.ru-hpath, .ru-hpairs { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
-.ru-hsign { align-self: center; padding: 3px 12px; border-radius: 999px; background: #FFFFFF; color: #17122B; font-weight: 800; font-size: 13px; }
-.ru-htile, .ru-hpair { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 16px; background: var(--ru-surface); color: var(--ru-ink); box-shadow: 0 3px 0 var(--ru-page-lip); }
-.ru-htile.given { opacity: 0.78; }
-.ru-htile .tx, .ru-hpair .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.ru-htile .tx b { font-weight: 900; font-size: 17px; font-variant-numeric: tabular-nums; }
-.ru-htile .tx small { font-weight: 600; font-size: 13.5px; overflow-wrap: anywhere; }
-.ru-hpair .tx { flex-direction: row; gap: 10px; }
-.ru-hpair .one { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; opacity: 0.7; }
-.ru-hpair .one.hi { opacity: 1; }
-.ru-hpair .one b { font-weight: 800; font-size: 14px; line-height: 1.15; overflow-wrap: anywhere; }
-.ru-hpair .one small { font-weight: 600; font-size: 12.5px; color: var(--ru-muted); }
-.ru-htile .mk, .ru-hpair .mk { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #FFFFFF; }
 .mk.ok { background: #1E9E61; }
 .mk.no { background: #D93A45; }
-.ru-hagain { margin-top: 6px; }
 
 /* Today's puzzle, done: Play it again, Share beside it (11 Nov 2026). */
 .ru-todaybtns { display: flex; align-items: center; gap: 8px; }
@@ -689,9 +654,6 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 /* Blind rank's end, your order (mockup B): each one "Right" or where it really goes. */
 /* The name has the row's whole width (a long country name broke in two beside the tag at 320): its number and the tag
    share the line under it. */
-.ru-reallyline { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
-.ru-really { flex: none; padding: 3px 9px; border-radius: 999px; background: #FDE8E9; color: #B4233F; font-weight: 800; font-size: 12.5px; white-space: nowrap; }
-.ru-really.ok { background: #E4F6EC; color: #157A4A; }
 /* Call it: when calls close (optional). */
 .ru-calllock { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px; }
 .ru-calllocknote { margin: -4px 0 0; opacity: 0.85; }
@@ -796,7 +758,6 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-micon[data-m="bronze"] { box-shadow: 0 0 0 3px #C9783B; }
 .ru-micon[data-m="new"] { opacity: 0.45; }
 /* Friend games, Round 19: the moment it hurt, the board under a Blind rank link, near misses, the events, Your games. */
-.ru-agony { margin: 6px auto 0; display: inline-block; padding: 6px 14px; border-radius: 999px; background: #FFD23F; color: #17122B; font-weight: 800; font-size: 14px; line-height: 1.3; text-align: center; }
 .ru-item.near { background: #FFF4D1; color: #17122B; } .ru-item.near .no { background: #FFD23F; color: #17122B; }
 /* Call it, once decided (Round 21): your call, each row with the points it won. */
 .ru-item .pts { margin-left: auto; flex: none; padding: 3px 8px; border-radius: 999px; background: rgba(23, 18, 43, 0.08); color: #17122B; font-weight: 800; font-size: 14px; text-align: center; }
@@ -842,7 +803,9 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.07), 0 6px 0 color-mix(in srgb, var(--ru-page) 45%, #000000); }
 .ru-gbox-w { position: relative; min-width: 0; }
 .ru-gbox-w.wide { grid-column: 1 / -1; }
-.ru-gbox-w:nth-child(2) { --r: -1.4deg; } .ru-gbox-w:nth-child(3) { --r: 1.2deg; } .ru-gbox-w.wide { --r: -0.6deg; }
+.ru-gbox-w:nth-child(2) { --r: -0.7deg; } .ru-gbox-w:nth-child(3) { --r: 0.6deg; } .ru-gbox-w.wide { --r: -0.3deg; }
+.ru-gbox-w:not(.wide) { display: flex; } .ru-gbox-w:not(.wide) > .ru-gbox { height: 100%; } /* the two tall boxes end level */
+.ru-ftable:has(.ru-gbox-w:not(.wide) > .ru-gstk:not([hidden])) .ru-gbox-w:not(.wide) > .ru-gbox { padding-top: 30px; } /* a sticker never sits on a drawing; both boxes move together */
 .ru-gbox { --side: color-mix(in srgb, var(--g) 62%, #000000); position: relative; width: 100%; min-height: 196px; display: flex; flex-direction: column; justify-content: flex-end;
   padding: 0 14px 16px; border: 0; border-radius: 24px; text-align: left; font: inherit; cursor: pointer; color: var(--gi); -webkit-tap-highlight-color: transparent;
   background: linear-gradient(180deg, color-mix(in srgb, var(--g) 91%, #FFFFFF) 0%, var(--g) 34%, var(--g) 100%);
@@ -851,20 +814,22 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-gbox::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 7px; height: 3px; border-radius: 3px; background: rgba(0, 0, 0, 0.1); }
 .ru-gbox:active { transform: rotate(var(--r, 0deg)) translateY(6px); box-shadow: 0 4px 0 var(--side), 0 6px 10px rgba(8, 3, 30, 0.3); }
 .ru-gbox:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 4px; }
-.ru-gbox .gart { position: absolute; top: -26px; right: 8px; width: 112px; height: 112px; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.12)); transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+/* Round 23 (his pick B, "the boxes ... are too crowded ... check content alignment"): the drawing sits inside each box as a
+   small tile, the same corner in both tall boxes, and the words line up at the bottom; stickers ride the top-right edge. */
+.ru-gbox .gart { position: relative; flex: none; width: 68px; height: 68px; padding: 6px; box-sizing: border-box; border-radius: 20px; background: rgba(255, 255, 255, 0.2); filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.1)); transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
 .ru-gbox:active .gart { transform: translateY(-4px) rotate(-4deg); }
 .ru-gbox .gname { position: relative; display: flex; flex-direction: column; gap: 3px; }
-.ru-gbox .gname b { font-weight: 900; font-size: 23px; line-height: 1.02; letter-spacing: -0.5px; }
-.ru-gbox .gname small { font-weight: 700; font-size: 13.5px; line-height: 1.25; opacity: 0.88; text-wrap: pretty; }
-.ru-gbox.g-together { --g: #FFD23F; --gi: #17122B; --side: #C79400; min-height: 150px; padding-right: 140px; }
-.ru-gbox.g-together .gart { top: 50%; right: 14px; width: 118px; height: 118px; margin-top: -64px; }
-.ru-gbox.g-together .gname b { font-size: 27px; }
+.ru-gbox .gname b { font-weight: 900; font-size: 21px; line-height: 1.05; letter-spacing: -0.4px; }
+.ru-gbox .gname small { font-weight: 700; font-size: 13px; line-height: 1.3; opacity: 0.9; text-wrap: pretty; }
+.ru-gbox.g-together { --g: #FFD23F; --gi: #17122B; --side: #C79400; min-height: 0; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 16px 20px; }
+.ru-gbox.g-together .gart { width: 84px; height: 84px; padding: 4px; background: rgba(23, 18, 43, 0.08); }
+.ru-gbox.g-together .gname { flex: 1; min-width: 0; } .ru-gbox.g-together .gname b { font-size: 24px; }
 .ru-gbox.g-knowme { --g: #D6247A; --gi: #FFFFFF; --side: #8E0F4B; }
 .ru-gbox.g-callit { --g: #12844D; --gi: #FFFFFF; --side: #075230; }
-.ru-gbox-w:not(.wide) .gart { left: 50%; right: auto; margin-left: -56px; }
-.ru-gbox-w:not(.wide) .ru-gbox { padding-top: 96px; }
+.ru-gbox-w:not(.wide) .ru-gbox { min-height: 184px; justify-content: flex-start; gap: 14px; padding: 16px 14px 20px; }
+
 /* the sticker: only something live (a friend waiting, answers in, calls closing) */
-.ru-gstk { position: absolute; z-index: 2; top: -13px; left: 12px; max-width: calc(100% + 8px); padding: 6px 11px; border: 0; border-radius: 11px; background: #FFFFFF; color: #17122B;
+.ru-gstk { position: absolute; z-index: 2; top: -13px; right: 10px; left: auto; max-width: calc(100% - 20px); padding: 6px 11px; border: 0; border-radius: 11px; background: #FFFFFF; color: #17122B;
   font: 800 13px/1.15 var(--ru-font); transform: rotate(-3.5deg); box-shadow: 0 3px 0 rgba(8, 3, 30, 0.28); }
 /* A long sticker ("Fecha em 18 de dez.", 320 wide) wraps onto a second line rather than being cut. */
 .ru-gbox-w:nth-child(3) .ru-gstk { transform: rotate(3deg); }
@@ -889,11 +854,11 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-fact { margin-top: 2px; min-height: 30px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ru-tint); color: var(--ru-accent); font: 900 13px var(--ru-font); cursor: pointer; }
 .ru-fact.join { background: #1FCB7A; color: #FFFFFF; box-shadow: 0 3px 0 #0B8A4F; }
 @container rankup (max-width: 360px) {
-  .ru-gbox.g-together { padding-right: 118px; } .ru-gbox.g-together .gart { width: 100px; height: 100px; margin-top: -54px; }
-  .ru-gbox .gname b { font-size: 21px; } .ru-gbox.g-together .gname b { font-size: 24px; }
-  .ru-gbox-w:not(.wide) .gart { width: 96px; height: 96px; margin-left: -48px; } .ru-gbox-w:not(.wide) .ru-gbox { padding-top: 84px; }
+  .ru-gbox .gname b { font-size: 19px; } .ru-gbox.g-together .gname b { font-size: 22px; }
+  .ru-gbox .gart { width: 58px; height: 58px; } .ru-gbox.g-together .gart { width: 72px; height: 72px; }
 }
-@container rankup (min-width: 700px) { .ru-ftable { grid-template-columns: 1.3fr 1fr 1fr; } .ru-gbox-w.wide { grid-column: auto; } .ru-gbox.g-together { min-height: 196px; padding-right: 14px; padding-top: 104px; } .ru-gbox.g-together .gart { top: -26px; left: 50%; right: auto; margin: 0 0 0 -59px; } }
+
+@container rankup (min-width: 700px) { .ru-ftable { grid-template-columns: 1.3fr 1fr 1fr; } .ru-gbox-w.wide { grid-column: auto; } .ru-gbox.g-together { min-height: 184px; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 16px 14px 20px; } .ru-gbox.g-together .gart { width: 68px; height: 68px; } }
 .ru-gbox-w.hot .ru-gbox { animation: ru-boxnudge 3.4s ease-in-out infinite; }
 @keyframes ru-boxnudge { 0%, 78%, 100% { transform: rotate(var(--r, 0deg)); } 82% { transform: rotate(calc(var(--r, 0deg) - 1.8deg)) translateY(-3px); } 87% { transform: rotate(calc(var(--r, 0deg) + 1.6deg)) translateY(-2px); } 92% { transform: rotate(calc(var(--r, 0deg) - 0.8deg)); } }
 .ru[data-motion="reduce"] .ru-gbox, .ru[data-motion="reduce"] .ru-gbox .gart { transition: none; animation: none; }
@@ -974,14 +939,12 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-hgame .res > small { font-weight: 600; font-size: 12px; color: var(--ru-muted); white-space: nowrap; }
 .ru-hgame .res > b.fresh { color: #12844D; font-size: 13.5px; }
 .ru-hgame .res > svg { color: var(--ru-muted); }
-.ru-bests { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.ru-bests h2 { margin: 4px 2px 0; font-weight: 800; font-size: 17px; color: var(--ru-on-page); }
-.ru-bests .row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 2px 8px; margin: 0 -2px; scrollbar-width: none; }
-.ru-bests .row::-webkit-scrollbar { display: none; }
-.ru-bestcard { flex: 0 0 auto; scroll-snap-align: start; width: 132px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 12px 11px; border: 0; border-radius: 16px; background: var(--ru-surface); color: var(--ru-ink); box-shadow: 0 3px 0 var(--ru-page-lip); font: inherit; text-align: left; cursor: pointer; }
-.ru-bestcard .v { margin-top: 4px; font-weight: 900; font-size: 17px; letter-spacing: -0.3px; line-height: 1.1; }
-.ru-bestcard .nm { font-weight: 700; font-size: 13.5px; line-height: 1.2; overflow-wrap: anywhere; }
-.ru-bestcard small { font-weight: 500; font-size: 12px; color: var(--ru-muted); }
+.ru-bestcard { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px 10px 10px; border: 0; border-radius: 16px; background: var(--ru-surface); color: var(--ru-ink); box-shadow: 0 3px 0 var(--ru-page-lip); font: inherit; text-align: left; cursor: pointer; }
+.ru-bestcard .ru-win { flex: none; }
+.ru-bestcard .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ru-bestcard .nm { font-weight: 800; font-size: 15px; line-height: 1.15; overflow-wrap: anywhere; }
+.ru-bestcard small { font-weight: 500; font-size: 12.5px; color: var(--ru-muted); }
+.ru-bestcard .v { flex: none; font-weight: 900; font-size: 16px; font-variant-numeric: tabular-nums; }
 .ru-pgame { display: flex; flex-direction: column; gap: 10px; padding: 12px 12px 14px; }
 .ru-pgame .hd { display: flex; align-items: center; gap: 10px; }
 .ru-pgame .hd .ru-win { flex: none; }
@@ -990,5 +953,62 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-pgame .hd .tx small { font-weight: 500; font-size: 12.5px; color: var(--ru-muted); }
 .ru-ptiles { display: flex; flex-wrap: wrap; gap: 6px; }
 .ru-ptile { max-width: 100%; min-height: 34px; padding: 6px 11px; border: 0; border-radius: 10px; background: var(--ru-soft); color: var(--ru-card-ink); font: inherit; font-weight: 700; font-size: 13.5px; line-height: 1.2; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
-.ru-bestcard .ru-win { flex: none; width: 34px; height: 34px; border-radius: 10px; }
 .ru-hgame.friend .res { max-width: 44%; } .ru-hgame.friend .res > b { white-space: normal; text-align: right; font-size: 15px; line-height: 1.15; overflow-wrap: anywhere; }
+/* Review, Round 23 (his pick: every answer in a list, "with way better design"). */
+.ru-rvhead { display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 16px; }
+.ru-rvhead .top { display: flex; align-items: center; gap: 12px; }
+.ru-rvhead .top .ru-win { flex: none; }
+.ru-rvhead .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ru-rvhead .tx b { font-weight: 900; font-size: 18px; line-height: 1.15; overflow-wrap: anywhere; }
+.ru-rvhead .tx small { font-weight: 600; font-size: 12.5px; color: var(--ru-muted); }
+.ru-rvhead .sc { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.ru-rvhead .sc > b { font-weight: 900; font-size: 21px; letter-spacing: -0.4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ru-rvhead .ru-hmarks { justify-content: flex-start; padding: 0; }
+.ru-rvhead .sts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ru-rvhead .st { display: flex; flex-direction: column; justify-content: space-between; gap: 1px; padding: 8px 10px; border-radius: 12px; background: var(--ru-soft); } /* a heading on two lines keeps the numbers level */
+.ru-rvhead .st small { font-weight: 800; font-size: 12px; color: var(--ru-card-ink); }
+.ru-rvhead .st b { font-weight: 900; font-size: 20px; color: var(--ru-card-ink); font-variant-numeric: tabular-nums; }
+.ru-rvfilter button { display: inline-flex; align-items: center; gap: 7px; }
+.ru-rvfilter button b { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); font-weight: 900; font-size: 12px; text-align: center; }
+.ru-rvfilter button[aria-pressed="true"] b { background: rgba(23, 18, 43, 0.12); }
+.ru-rvsign { margin: 0 4px; font-weight: 800; font-size: 13px; color: var(--ru-on-page-2); }
+.ru-rvlist { display: flex; flex-direction: column; gap: 8px; }
+.ru-rvrow { display: grid; grid-template-columns: 30px minmax(0, 1fr) 24px; align-items: center; column-gap: 10px; width: 100%; padding: 10px 12px 10px 10px; border: 0; border-radius: 16px; background: var(--ru-surface); color: var(--ru-ink); box-shadow: 0 3px 0 var(--ru-page-lip); font: inherit; text-align: left; cursor: pointer; }
+.ru-rvrow .n { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; background: var(--ru-soft); color: var(--ru-card-muted); }
+.ru-rvrow.ok .n { background: #D3F5E3; color: #0E6B3F; } .ru-rvrow.no .n { background: #FFE1DE; color: #A1271C; } .ru-rvrow.near .n { background: #FFF1C2; color: #7A5500; } .ru-rvrow.start .n { background: #E6E1FF; color: #4B2FD0; }
+.ru-rvrow .mk { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFFFFF; }
+.ru-rvrow.ok .mk { background: #1E9E61; } .ru-rvrow.no .mk { background: #E5484D; } .ru-rvrow.near .mk { background: #C98A00; }
+.ru-rvrow .cmp { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.ru-rvrow .ln, .ru-rvrow .one { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; }
+.ru-rvrow .nm { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; }
+.ru-rvrow .ln b { font-weight: 700; font-size: 14px; line-height: 1.2; color: var(--ru-card-muted); overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+.ru-rvrow .ln.hi b { font-weight: 800; color: var(--ru-card-ink); }
+.ru-rvrow .v { flex: none; font-weight: 800; font-size: 14px; color: var(--ru-card-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ru-rvrow .ln.hi .v { font-weight: 900; color: #0E7A47; }
+.ru[data-theme="dark"] .ru-rvrow .ln.hi .v { color: #5BE0A0; }
+.ru-rvrow .one b { font-weight: 800; font-size: 15px; line-height: 1.2; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+.ru-rvrow .one small { width: 100%; font-weight: 700; font-size: 12px; color: var(--ru-card-muted); }
+.ru-rvrow .one .v { font-weight: 900; font-size: 15px; color: var(--ru-card-ink); }
+.ru-rvrow i.you { font-style: normal; font-weight: 900; font-size: 10.5px; line-height: 1.6; padding: 0 7px; border-radius: 999px; background: var(--ru-accent); color: #FFFFFF; }
+.ru-rvrow .more { grid-column: 2 / -1; display: none; flex-direction: column; gap: 6px; margin-top: 9px; padding-top: 9px; border-top: 1.5px dashed var(--ru-hair); font-weight: 500; font-size: 13.5px; line-height: 1.35; color: var(--ru-card-ink); }
+.ru-rvrow.open .more { display: flex; } .ru-rvrow .more p { margin: 0; }
+.ru-rvbar { position: sticky; z-index: 5; bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); display: flex; gap: 10px; margin-top: 2px; }
+.ru:has(.ru-tabs) .ru-rvbar { bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); }
+.ru-rvbar .ru-btn { flex: 1; min-height: 52px; box-shadow: 0 4px 0 var(--ru-lip), 0 8px 18px rgba(10, 6, 30, 0.3); }
+/* Friends, Round 23 (his words: "make sure that the Friends section is well spaced. It just has 3 blocks, shouldn't be filled
+   with empty spaces in either phone or pc"): on its own the table fills the screen down to the tabs and the boxes grow
+   with it (the drawing on top, the words at the bottom, the two tall boxes' names level); with friends or games below it,
+   it stays its own size. On a computer the three boxes stand side by side, tall, filling the width and the height. */
+@container rankup (max-width: 699px) {
+  .ru-friends .ru-page-in:not(:has(.ru-frow, .ru-partymine)) .ru-ftable { min-height: calc(100dvh - 190px - max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)) - max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); grid-template-rows: auto 1fr; }
+  .ru-friends .ru-page-in:not(:has(.ru-frow, .ru-partymine)) .ru-gbox-w:not(.wide) .gart { width: min(116px, 100%); height: auto; aspect-ratio: 1; border-radius: 30px; margin: auto; }
+  .ru-friends .ru-page-in:not(:has(.ru-frow, .ru-partymine)) .ru-gbox-w:not(.wide) .gname small { min-height: 5.2em; }
+}
+@container rankup (min-width: 700px) {
+  .ru-page[data-page="friends"] .ru-page-in { max-width: 1040px; }
+  .ru-friends .ru-ftable { min-height: min(470px, calc(100dvh - 160px)); grid-template-rows: 1fr; gap: 24px; padding: 34px 24px 30px; }
+  .ru-friends .ru-gbox.g-together .gname { flex: none; }
+  .ru-friends .ru-gbox-w { display: flex; } .ru-friends .ru-gbox-w > .ru-gbox { height: 100%; padding: 24px 22px 28px; }
+  .ru-friends .ru-gbox .gart { width: min(136px, 100%); height: auto; aspect-ratio: 1; border-radius: 34px; margin: auto; }
+  .ru-friends .ru-gbox .gname b { font-size: 30px; } .ru-friends .ru-gbox .gname small { font-size: 16px; min-height: 3.9em; }
+}

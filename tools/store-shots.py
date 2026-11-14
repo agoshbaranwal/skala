@@ -27,16 +27,25 @@ def capture(c, size):
     F.play_way(c, "classic", "height"); F.wait_state(c, "ready")
     for _ in range(4): F.place(c, True, 1.15)
     time.sleep(1.2); c.shot(raw(size, "game"))
+    # Round 23: Review, after the same game ends (two misses at the end, so it shows a tick, a cross and the real order).
+    for _ in range(4):
+        if F.ru_state(c) != "ready": break
+        F.place(c, False, 1.0)
+    F.wait_state(c, "over", 4); time.sleep(1.0); F.moment_away(c, 3); time.sleep(0.5)
+    c.eval("document.querySelector('.ru-panel [data-act=review]').click(); return 1"); F.wait_state(c, "review"); time.sleep(0.8)
+    c.shot(raw(size, "review"))
     F.fresh(c, extra=lived); time.sleep(0.6)
     c.eval("document.querySelector('[data-act=streak],[data-act=streak-panel]').click(); return 1"); time.sleep(3.2)
     c.shot(raw(size, "streak"))
     F.fresh(c, extra=lived); time.sleep(0.6)
     F.play_way(c, "rush", "speed"); F.wait_state(c, "tot"); time.sleep(0.5)
-    c.eval("document.querySelector('.ru-x-pick').click(); return 1"); time.sleep(0.55); c.shot(raw(size, "higher"))
+    a, b = F.tot_cards(c); hi = a if F.CARD[a][1]["value"] > F.CARD[b][1]["value"] else b  # a right pick: "1 right", no -5 s
+    c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % hi); time.sleep(0.12); c.shot(raw(size, "higher"))
     F.fresh(c, extra=lived); time.sleep(0.6)
     c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); time.sleep(0.5); c.shot(raw(size, "friends"))
 # Round 22 (14 Nov 2026): Settle it is gone; the Friends page is the games table.
-CARDS = [("home", "Put things in order"), ("game", "Tallest, oldest, priciest"), ("higher", "Beat the clock in Rush"), ("streak", "A fire that grows every day"), ("friends", "Play with friends")]
+# Round 23: Rush is the main way to play, so it comes second; Review is new.
+CARDS = [("home", "Put things in order"), ("higher", "Beat the clock in Rush"), ("game", "Tallest, oldest, priciest"), ("review", "See every answer"), ("streak", "A fire that grows every day"), ("friends", "Play with friends")]
 PAGE = """<!doctype html><meta charset=utf8><style>
 @font-face { font-family: Rubik; font-weight: 300 900; src: url("file://%s/fonts/rubik-latin-wght-normal.woff2"); }
 html,body{margin:0} body{width:%dpx;height:%dpx;overflow:hidden;position:relative;font-family:Rubik;background:linear-gradient(170deg,#5B41E0 0%%,#4B2FD0 58%%,#3B22B0 100%%)}

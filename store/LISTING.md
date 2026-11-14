@@ -19,14 +19,14 @@ then watch the number roll up. Get it right and the path grows. Get it wrong and
 with the fact that makes it interesting.
 
 EVERY DAY
-- Today's puzzle: the same category for everyone, in Classic or Rush, at Easy, Medium or Hard. Share your result
+- Today's puzzle: the same category for everyone, in Rush or Rank, at Easy, Medium or Hard. Share your result
   without giving the answers away.
 - A streak of days. Play any game to keep it. You start with 2 streak freezes and earn one every 7 days; if a streak
   ends after a day or two away, finish 3 games to bring it back.
 
 TWO WAYS TO PLAY
-- Classic: drag and drop them into order.
 - Rush: two at a time, pick the higher one. How many in 60 seconds?
+- Rank: drag and drop them into order.
 
 61 CATEGORIES
 Movies, sports, food and music, money, nature and science, history, the world, games and famous people: box office,
@@ -35,8 +35,8 @@ plus fan packs for cricket, football and K-pop. Easy, Medium and Hard, with bron
 category.
 
 LEARN AS YOU GO
-Every tile has its real number and a fact. History keeps every game you play, alone or with friends, with your bests;
-the tiles you miss wait in To practise, grouped by the game you missed them in.
+Every tile has its real number and a fact. After every game, Review shows each answer with the real numbers. History
+keeps every game you play, alone or with friends, with your bests; the tiles you miss wait in To practise.
 
 WITH FRIENDS
 - Play together: send a link and play live with friends. Highest score wins.

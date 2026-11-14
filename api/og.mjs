@@ -37,7 +37,7 @@ async function moreFont(code, text, hl) {
 // The world of each mode: the same colours the whole app wears in it.
 // Since 11 Nov 2026 the colour follows the difficulty, not the mode; an invite wears Medium's purple, the game's own.
 const WORLD = { classic: "#4B2FD0", rush: "#4B2FD0", tot: "#4B2FD0" };
-const MODE = { classic: "Classic", rush: "Rush", tot: "Rush" }; // his names, 11 Nov 2026
+const MODE = { classic: "Rank", rush: "Rush", tot: "Rush" }; // his names, 11 Nov 2026
 const fill = (s, p) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m));
 
 const el = (style, ...children) => ({ type: "div", props: { style: Object.assign({ display: "flex" }, style), children: children.flat().filter((c) => c !== null && c !== undefined && c !== false) } });
