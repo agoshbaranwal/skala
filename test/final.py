@@ -3357,7 +3357,23 @@ def round23():
         check(len(g2[1]) >= 1 and all(g2[1]), "  and the sticker still off its drawing %s" % g2[1])
         heart = c.eval("return document.querySelector('[data-box=knowme] .gart svg').innerHTML")
         check(heart.count('fill="#FFD23F"') == 1 and heart.count('fill="#FFFFFF"') >= 1 and "<circle" not in heart, "  Know me's drawing: two hearts, a yellow and a white, no face")
+        HEAD = "const p = document.querySelector('.ru-partymine'); return Math.round(p.querySelector('h2').getBoundingClientRect().left - p.getBoundingClientRect().left)"
+        check(c.eval(HEAD) >= 12, "  Your games' heading in line with its rows, off the card's edge (%spx)" % c.eval(HEAD))
         shot(c, "r23-friends")
+    # ---- 6. Friends on a computer (relayed, his words: "shouldn't be filled with empty spaces in either phone or pc") ----
+    with Chrome(1440, 900) as c:
+        fresh(c, dev="r23frpc1"); wait_state(c, "home"); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(2.0)
+        PC = """const t = document.querySelector('.ru-ftable').getBoundingClientRect();
+            const bs = [...document.querySelectorAll('.ru-gbox-w > .ru-gbox')].map((b) => { const r = b.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height), Math.round(r.width)]; });
+            return [Math.round(innerHeight - t.bottom), bs, document.documentElement.scrollWidth <= innerWidth];"""
+        p = c.eval(PC)
+        check(0 <= p[0] <= 80 and len(p[1]) == 3 and max(b[0] for b in p[1]) - min(b[0] for b in p[1]) <= 2 and max(b[1] for b in p[1]) - min(b[1] for b in p[1]) <= 2 and p[2],
+              "on a computer, alone: three boxes side by side, one height, down to the bottom of the screen (%spx left) %s" % (p[0], p[1]))
+        shot(c, "r23-friends-pc")
+        put(c, "calls", [{"code": "epl2027", "q": "Premier League"}])
+        c.goto(BASE, settle=0.8); wait_state(c, "home"); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(2.0)
+        p2 = c.eval(PC)
+        check(c.eval("return !!document.querySelector('.ru-partymine')") and p2[0] > 120 and c.eval(HEAD) >= 12, "  with Your games below: the boxes keep their own size, so the list shows (%spx left), its heading in line" % p2[0])
 
 # Every word on every screen can be read (Round 21: the ready-made events' questions were white on a white card on the live
 # site for a day and a half, and no check looked). Each visible piece of text is compared with what is actually behind it:
@@ -3540,6 +3556,8 @@ FAULTS = [
     ("Review's rows never open", JS, 'const open = el.classList.toggle("open");', 'const open = false;', "round23"),
     ("Review marks the wrong pick", JS, 'return { pair: true, i: i, ok: !!p[2], hi: hi, lo: lo, pick: p[2] ? hi : lo };', 'return { pair: true, i: i, ok: !!p[2], hi: hi, lo: lo, pick: p[2] ? lo : hi };', "round23"),
     ("a missed tile forgets how far off it was", JS, '.concat(p && !p.correct ? [Math.abs(p.finalIndex - p.dropIndex)] : []); }) });\n    }', '; }) });\n    }', "round23"),
+    ("Friends on a computer stops halfway down again", CSS, ".ru-friends .ru-page-in:not(:has(.ru-frow, .ru-partymine)) .ru-ftable { min-height: min(760px, 100dvh - 130px); }", ".ru-friends .ru-page-in:not(:has(.ru-frow, .ru-partymine)) .ru-ftable { min-height: min(470px, 100dvh - 160px); }", "round23"),
+    ("Your games' heading touches the card's edge", CSS, ".ru-partymine h2 { margin: 14px 16px 8px;", ".ru-partymine h2 { margin: 12px 0 4px;", "round23"),
     ("the two tall Friends boxes end at different heights", CSS, ".ru-gbox-w:not(.wide) { display: flex; } .ru-gbox-w:not(.wide) > .ru-gbox { height: 100%; }", ".ru-gbox-w:not(.wide) { display: block; }", "round23"),
     ("a sticker sits on a drawing again", CSS, ".ru-ftable:has(.ru-gbox-w:not(.wide) > .ru-gstk:not([hidden])) .ru-gbox-w:not(.wide) > .ru-gbox { padding-top: 30px; }", ".ru-gbox-w { --unused: 0; }", "round23"),
     # History (Round 22).

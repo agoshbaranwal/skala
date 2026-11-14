@@ -44,7 +44,6 @@
 .ru-in:disabled { opacity: 0.6; }
 .ru-err { margin: 0; padding: 9px 13px; border-radius: 13px; background: #FFFFFF; color: #B3261E; font-weight: 700; font-size: 14.5px; line-height: 1.3; }
 .ru-err:empty { display: none; }
-.ru-ok { margin: 0; font-weight: 700; font-size: 15px; line-height: 1.4; }
 .ru-items { display: flex; flex-direction: column; gap: 8px; }
 .ru-item { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 14px; border: 0; border-radius: 16px; background: var(--ru-surface); color: var(--ru-ink); box-shadow: var(--ru-shadow); font-weight: 700; font-size: 17px; text-align: left; }
 button.ru-item { cursor: pointer; }
@@ -644,7 +643,7 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-board-list .sc { flex: none; font-weight: 800; font-variant-numeric: tabular-nums; }
 .ru-callopts { display: flex; flex-direction: column; gap: 8px; }
 .ru-callq { text-wrap: balance; }
-.ru-partymine h2 { margin: 12px 0 4px; font-weight: 800; font-size: 17px; }
+.ru-partymine h2 { margin: 14px 16px 8px; font-weight: 800; font-size: 17px; }
 /* A narrow phone: the name has the room, the small picture beside it goes (Round 18: "Population" was cut to "Popul…" at 320). */
 /* On a phone the name has the room and the small picture beside it goes (Round 18: "Population" was cut to "Popul…" at
    320, and "Einwohnerzahl" broke in two at 390). A word too long for the row is clipped, never broken. */
@@ -998,7 +997,7 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 /* Friends, Round 23 (his words: "make sure that the Friends section is well spaced. It just has 3 blocks, shouldn't be filled
    with empty spaces in either phone or pc"): on its own the table fills the screen down to the tabs and the boxes grow
    with it (the drawing on top, the words at the bottom, the two tall boxes' names level); with friends or games below it,
-   it stays its own size. On a computer the three boxes stand side by side, tall, filling the width and the height. */
+   it stays its own size. On a computer the three boxes stand side by side, filling the width and, on their own, the height. */
 @container rankup (max-width: 699px) {
   .ru-friends .ru-page-in:not(:has(.ru-frow, .ru-partymine)) .ru-ftable { min-height: calc(100dvh - 190px - max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)) - max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); grid-template-rows: auto 1fr; }
   .ru-friends .ru-page-in:not(:has(.ru-frow, .ru-partymine)) .ru-gbox-w:not(.wide) .gart { width: min(116px, 100%); height: auto; aspect-ratio: 1; border-radius: 30px; margin: auto; }
@@ -1007,8 +1006,9 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 @container rankup (min-width: 700px) {
   .ru-page[data-page="friends"] .ru-page-in { max-width: 1040px; }
   .ru-friends .ru-ftable { min-height: min(470px, calc(100dvh - 160px)); grid-template-rows: 1fr; gap: 24px; padding: 34px 24px 30px; }
+  .ru-friends .ru-page-in:not(:has(.ru-frow, .ru-partymine)) .ru-ftable { min-height: min(760px, 100dvh - 130px); } /* alone: down to the bottom, as on a phone */
   .ru-friends .ru-gbox.g-together .gname { flex: none; }
   .ru-friends .ru-gbox-w { display: flex; } .ru-friends .ru-gbox-w > .ru-gbox { height: 100%; padding: 24px 22px 28px; }
-  .ru-friends .ru-gbox .gart { width: min(136px, 100%); height: auto; aspect-ratio: 1; border-radius: 34px; margin: auto; }
+  .ru-friends .ru-gbox .gart { width: min(max(136px, 22vh), 190px, 100%); height: auto; aspect-ratio: 1; border-radius: 34px; margin: auto; }
   .ru-friends .ru-gbox .gname b { font-size: 30px; } .ru-friends .ru-gbox .gname small { font-size: 16px; min-height: 3.9em; }
 }

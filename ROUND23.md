@@ -43,7 +43,7 @@
 | The heart | Two hearts, a yellow and a white, overlapping, no faces, in the sticker style; also on Know me's lines in History | `round23` |
 | Review (the list, designed properly) | After every Rush and Rank game a **Review** button (on Rank it replaces See path), and every game in History opens straight into it. On top: the category, mode, difficulty and time, the result, the squares, and three headed numbers, Right, Missed, Best run. Then All / Missed. Rush: every pair as two lines, the higher on top with its number in green, "You" on your pick, a tick or cross. Rank: every tile in its true order between the category's two ends, the starting tile marked, a miss saying how far off it was ("2 places off", kept from this round on), a tick, cross or a yellow mark for one off. A tap on an answer opens its facts. At the bottom, always in reach: Practise the missed tiles (Rank) and Play again. Back returns where it came from | `round23`, `history`, `round22`, faults |
 
-| Later the same night (relayed): "This right here should be the final app ... make sure that the Friends section is well spaced. It just has 3 blocks, shouldn't be filled with empty spaces in either phone or pc" | Phone: on its own the table now fills the screen down to the tabs; the two tall boxes grow, each drawing larger and centred in the space above its name and line (names level in both). With friends or games below, it keeps its own size. Computer: the page widens to 1,040 px and the three boxes stand side by side, each with its drawing centred over its words. Drawings never wider than their box (German at 320 px) | `round23`, `langs_party`, look |
+| Later the same night (relayed): "This right here should be the final app ... make sure that the Friends section is well spaced. It just has 3 blocks, shouldn't be filled with empty spaces in either phone or pc" | Phone: on its own the table now fills the screen down to the tabs; the two tall boxes grow, each drawing larger and centred in the space above its name and line (names level in both). With friends or games below, it keeps its own size. Computer: the page widens to 1,040 px and the three boxes stand side by side, each with its drawing centred over its words; on their own they reach down to the bottom of the screen too (checked on the live site at 1440 × 900: they stopped at 470 px and left the bottom third empty), the drawings growing with the screen. Drawings never wider than their box (German at 320 px) | `round23`, `langs_party`, look |
 
 ## Found and fixed on the way
 
@@ -53,6 +53,7 @@
 | The stylesheet at its 140 KB limit | 40 rules no screen used any more removed (the old History game page, Pass the phone, older pages): 138.8 KB, under the limit without raising it |
 | On a 320 px phone in German, "Herausfordern" (Challenge) touched its button's edges once Review joined the row | The end screens' small buttons shrink a long word a little (as History's names already did) |
 | The full planted-mistake run stopped two thirds in: one planted mistake made the stylesheet a few bytes too big to build, and the run crashed with that mistake still in the source | Put back by hand; a planted build now gets 2 KB of room, and a build that fails puts the source back and is reported, never counted as caught |
+| On the live site, Your games' heading sat against its card's left edge, out of line with its rows (phone and computer) | In line with the rows |
 | Three planted mistakes went unnoticed once Friends filled the screen: a new player starting on Rank (only the colours and the streak screen's Play still followed the old setting), the tall boxes ending at different heights, a sticker on a drawing | Checked again where they show: a new player's game wears Rush; Friends with Your games below and one box's line longer, as in a long language |
 
 ## Translations
@@ -73,6 +74,7 @@ Sırala), three "Best run" words clashed with the daily streak's word (Indonesia
 | `play.py` | 2,207 / 0 (Review checked opening from History, its rows and a fact on tap) |
 | `npm test` | 110 / 0 |
 | Planted mistakes, the full set (his "release" rule) | **153 of 153 caught**, every one planted once; the run that crashed was finished and its 3 misses fixed (see above) |
+| After the computer fill and the heading fix | 2 new planted mistakes; every one `round23`, `langs_party` and `contrast` checks: **16 of 16 caught** (155 in all). `round23` 40 / 0; `langs_party` + `langs_wide` + `contrast` + `friendgames` + `names_fit` + `round23` 749 / 0; `play.py` 2,209 / 0; `npm test` 110 / 0 |
 | Looked at | the sheets, both end screens, Review (Rush and Rank, light and dark, German at 320), History's top, Friends on a phone, at 320 in German and on a computer |
 
 ## The store
