@@ -1,0 +1,1426 @@
+<title>Skala Round 21 choices</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* Layout: one long board of labelled choices, each option drawn in Skala's own style, phone-sized where it is a screen. */
+:root {
+  --page: #F4F2FB; --ink: #17122B; --muted: #5C5677; --card: #FFFFFF; --hair: #E2DCF8; --violet: #4B2FD0; --violet-deep: #3B22B0;
+  --violet-lip: #2A1788; --sun: #FFD23F; --sun-lip: #C79400; --tint: #EFEBFF; --card-lip: #D6CFF2; --ice: #DDF1FF; --ice-ink: #1D5E99;
+  --font: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 500 15px/1.45 var(--font); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-weight: 900; font-size: clamp(28px, 5vw, 44px); letter-spacing: -0.02em; margin: 0 0 6px; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 64ch; margin: 0 0 18px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; }
+.toc a { text-decoration: none; color: var(--violet); background: var(--tint); font-weight: 700; font-size: 13.5px; padding: 6px 12px; border-radius: 999px; }
+section.q { margin: 0 0 44px; }
+.qh { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 4px; }
+.qh .n { font-weight: 900; color: var(--violet); font-size: 15px; }
+.qh h2 { margin: 0; font-weight: 900; font-size: 24px; letter-spacing: -0.01em; text-wrap: balance; }
+.why { color: var(--muted); max-width: 72ch; margin: 0 0 16px; }
+.opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.opts.wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.opt { background: var(--card); border-radius: 22px; padding: 14px 14px 16px; box-shadow: 0 4px 0 var(--card-lip); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.opt .tag { display: flex; align-items: center; gap: 8px; }
+.opt .tag b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--violet); color: #fff; font-weight: 900; }
+.opt .tag.now b { background: #8E89A6; }
+.opt .tag span { font-weight: 800; font-size: 16px; }
+.opt p { margin: 0; color: var(--muted); font-size: 13.5px; }
+.opt p strong { color: var(--ink); }
+.note { font-size: 12.5px; color: #8A5300; background: #FFF4D6; border-radius: 10px; padding: 6px 10px; }
+.seg { display: inline-flex; background: var(--tint); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; font: 700 12.5px var(--font); color: var(--violet); padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--violet); color: #fff; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+/* the fire stage, as it would look in the app */
+.stage { position: relative; border-radius: 20px; overflow: hidden; display: grid; place-items: center; height: 230px; background: #FFFFFF; box-shadow: inset 0 0 0 2px var(--hair); }
+.stage.dark { background: radial-gradient(120% 90% at 50% 34%, #6A2A1E 0%, #3A1630 52%, #1E0E2C 100%); box-shadow: none; }
+.stage.violet { background: var(--violet); box-shadow: none; }
+.stage canvas { width: 180px; height: 210px; display: block; }
+.stage .num { position: absolute; left: 14px; bottom: 10px; font-weight: 900; font-size: 15px; }
+.stage.dark .num, .stage.violet .num { color: #fff; }
+.chiprow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 4px; height: 38px; padding: 0 12px 0 8px; border-radius: 999px; background: var(--tint); font-weight: 900; font-size: 16px; }
+.chip canvas { width: 24px; height: 28px; }
+.mini { font-size: 12px; color: var(--muted); }
+/* phone frames for screen mockups */
+.phone { width: 100%; max-width: 330px; margin: 0 auto; border-radius: 30px; border: 8px solid #17122B; background: var(--violet); overflow: hidden; position: relative; }
+.phone .scr { height: 560px; overflow: hidden; position: relative; }
+/* the game's own fire frame (src/flame.css) */
+.ru-flame { display: inline-block; position: relative; flex: none; line-height: 0; vertical-align: middle; }
+.ru-fire-cv { position: absolute; display: block; pointer-events: none; }
+[data-now] { display: grid; place-items: center; height: 200px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="wrap">
+<h1>Skala, Round 21: your picks</h1>
+<p class="lede">Every design you asked for, drawn in the app's own style and moving where it moves. Each option has a letter; the questions in the chat use the same letters.</p>
+<nav class="toc"><a href="#fire">1 Fire</a><a href="#freeze">2 Freezes</a><a href="#friends">3 Friends page</a><a href="#theme">4 Light/dark</a><a href="#words">5 One-liners</a><a href="#modes">6 Try both modes</a><a href="#images">7 Call it pictures</a></nav>
+<section class="q" id="fire">
+  <div class="qh"><span class="n">1</span><h2>The fire</h2></div>
+  <p class="why">All three new fires move like a real fire: the top flickers faster than the base, side tongues grow, lean out and thin away, small flames break off the tip and rise, and the core stays calm. They use the app's own colours with no dark outline, and the streak card turns white like every other card. Every move stays smooth, with no jumps (your Round 8 and 10 rules). One rule changes in all three: since Round 8 the fire has had one point at the tip, and a real fire has a main tip and side tongues. Tap "Frozen" to see each one as ice.</p>
+  <div class="opts">
+    <div class="opt" data-fire-card="now">
+      <div class="tag now"><b>0</b><span>Now</span></div>
+      <div class="stage dark" data-stage><div data-now></div><span class="num">12 day streak</span></div>
+      <div class="seg" role="group" aria-label="State"><button type="button" aria-pressed="true" data-st="lit">Lit</button><button type="button" aria-pressed="false" data-st="ice">Frozen</button></div>
+      <p>Today's fire: one heavy body, a dark outline, a dark brown card behind it.</p>
+    </div>
+    <div class="opt" data-fire-card="A">
+      <div class="tag"><b>A</b><span>Real flame, flat</span></div>
+      <div class="stage" data-stage><canvas width="360" height="420" data-fire="A"></canvas><span class="num">12 day streak</span></div>
+      <div class="seg" role="group" aria-label="State"><button type="button" aria-pressed="true" data-st="lit">Lit</button><button type="button" aria-pressed="false" data-st="ice">Frozen</button><button type="button" aria-pressed="false" data-bg="violet">On purple</button></div>
+      <div class="chiprow"><span class="chip"><canvas width="48" height="56" data-fire="A" data-small></canvas>12</span><span class="mini">in the top bar</span></div>
+      <p><strong>The cleanest.</strong> Four flat colours from red to pale yellow, like the fire emoji people already know, drawn in the app's flat style.</p>
+    </div>
+    <div class="opt" data-fire-card="B">
+      <div class="tag"><b>B</b><span>Chunky and round</span></div>
+      <div class="stage" data-stage><canvas width="360" height="420" data-fire="B"></canvas><span class="num">12 day streak</span></div>
+      <div class="seg" role="group" aria-label="State"><button type="button" aria-pressed="true" data-st="lit">Lit</button><button type="button" aria-pressed="false" data-st="ice">Frozen</button><button type="button" aria-pressed="false" data-bg="violet">On purple</button></div>
+      <div class="chiprow"><span class="chip"><canvas width="48" height="56" data-fire="B" data-small></canvas>12</span><span class="mini">in the top bar</span></div>
+      <p><strong>The most "Skala".</strong> Rounded tips, a fat belly and the same thick shadow under it as every button and card in the app. Three colours.</p>
+    </div>
+    <div class="opt" data-fire-card="C">
+      <div class="tag"><b>C</b><span>Sticker</span></div>
+      <div class="stage violet" data-stage><canvas width="360" height="420" data-fire="C"></canvas><span class="num">12 day streak</span></div>
+      <div class="seg" role="group" aria-label="State"><button type="button" aria-pressed="true" data-st="lit">Lit</button><button type="button" aria-pressed="false" data-st="ice">Frozen</button><button type="button" aria-pressed="true" data-bg="violet">On purple</button></div>
+      <div class="chiprow"><span class="chip"><canvas width="48" height="56" data-fire="C" data-small></canvas>12</span><span class="mini">in the top bar</span></div>
+      <p><strong>The boldest.</strong> A white rim, a shine and the thick shadow, like the pictures on the topic posters. Stands out on the purple pages.</p>
+    </div>
+  </div>
+</section>
+<section class="q" id="freeze">
+  <div class="qh"><span class="n">2</span><h2>Streak freezes</h2></div>
+  <p class="why">From the research (Duolingo, Snapchat, Brilliant, Monopoly GO, Finch, Apple and others): the freeze that explains itself is the streak's own flame turned to ice, shown as slots shaped like that flame. People already know the flame means "my streak", and blue ice means "kept as it was", so together they read as "your streak, frozen" with no words. Shields, batteries and hourglasses all needed explaining. In every option, a day a freeze covered shows as a pale-blue day with a white snowflake, and the name is "Streak freeze".</p>
+  <div class="opts wide">
+    <div class="opt">
+      <div class="tag now"><b>0</b><span>Now</span></div>
+      <div class="frz"><div class="stat"><b>20 days</b><small>Longest streak</small></div><div class="stat"><div class="cubes"><i></i><i></i></div><b>2 of 2 freezes</b></div></div>
+      <div class="yrow"><span class="fl"><canvas width="36" height="42" data-slot="fire" style="width:18px;height:21px"></canvas></span><b>12-day streak</b><span class="snow">✻ 2</span></div>
+      <p>Two small blue squares, and a snowflake chip on You.</p>
+    </div>
+    <div class="opt">
+      <div class="tag"><b>A</b><span>Frozen flames as slots</span></div>
+      <div class="frz"><div class="stat"><b>20 days</b><small>Longest streak</small></div><div class="stat"><div class="slots"><canvas width="64" height="76" data-slot="ice"></canvas><canvas width="64" height="76" data-slot="empty"></canvas></div><b>1 of 2</b><small>Streak freezes</small></div></div>
+      <div class="yrow"><span class="fl"><canvas width="36" height="42" data-slot="fire" style="width:18px;height:21px"></canvas></span><b>12-day streak</b><span class="iceflag"><canvas width="32" height="38" data-slot="ice"></canvas>1</span></div>
+      <div class="wk"><span class="d done">M</span><span class="d done">T</span><span class="d frozen">W</span><span class="d done">T</span><span class="d done">F</span><span class="d">S</span><span class="d">S</span></div>
+      <p><strong>The research's pick.</strong> Each freeze you hold is an ice-blue flame; a used one leaves an empty flame shape. Shown here with one used.</p>
+    </div>
+    <div class="opt">
+      <div class="tag"><b>B</b><span>One frozen flame and a count</span></div>
+      <div class="frz"><div class="stat"><b>20 days</b><small>Longest streak</small></div><div class="stat big"><span class="medal"><canvas width="96" height="112" data-slot="ice"></canvas><em>×2</em></span><small>Streak freezes</small></div></div>
+      <div class="yrow"><span class="fl"><canvas width="36" height="42" data-slot="fire" style="width:18px;height:21px"></canvas></span><b>12-day streak</b><span class="iceflag"><canvas width="32" height="38" data-slot="ice"></canvas>×2</span></div>
+      <div class="wk"><span class="d done">M</span><span class="d done">T</span><span class="d frozen">W</span><span class="d done">T</span><span class="d done">F</span><span class="d">S</span><span class="d">S</span></div>
+      <p>One bigger frozen flame with a number on it. Simpler, but "×2" is easier to miss than two shapes.</p>
+    </div>
+    <div class="opt">
+      <div class="tag"><b>C</b><span>Snowflake with the words</span></div>
+      <div class="frz"><div class="stat"><b>20 days</b><small>Longest streak</small></div><div class="stat"><span class="pill">❄ 2 streak freezes</span><small>&nbsp;</small></div></div>
+      <div class="yrow"><span class="fl"><canvas width="36" height="42" data-slot="fire" style="width:18px;height:21px"></canvas></span><b>12-day streak</b><span class="pill sm">❄ 2 freezes</span></div>
+      <div class="wk"><span class="d done">M</span><span class="d done">T</span><span class="d frozen">W</span><span class="d done">T</span><span class="d done">F</span><span class="d">S</span><span class="d">S</span></div>
+      <p>No new drawing: today's snowflake, in a blue pill with the words "streak freezes". Clear because it says it, not because it shows it.</p>
+    </div>
+  </div>
+</section>
+<style>
+.frz { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: var(--violet); border-radius: 18px; padding: 12px; }
+.frz .stat { background: #fff; border-radius: 16px; box-shadow: 0 4px 0 var(--violet-lip); padding: 12px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 108px; }
+.frz .stat b { font-weight: 900; font-size: 20px; }
+.frz .stat small { color: var(--muted); font-weight: 700; font-size: 12.5px; }
+.frz .cubes { display: flex; gap: 6px; margin-bottom: auto; }
+.frz .cubes i { width: 18px; height: 18px; border-radius: 5px; background: #8FD0FF; box-shadow: inset 0 0 0 2px #4FA8E8; }
+.frz .slots { display: flex; gap: 4px; margin-bottom: auto; }
+.frz .slots canvas { width: 32px; height: 38px; }
+.frz .stat.big { align-items: flex-start; }
+.medal { position: relative; display: inline-block; margin-bottom: auto; }
+.medal canvas { width: 48px; height: 56px; display: block; }
+.medal em { position: absolute; right: -14px; bottom: 2px; font-style: normal; background: #1D5E99; color: #fff; font-weight: 900; font-size: 13px; border-radius: 999px; padding: 1px 7px; border: 2px solid #fff; }
+.yrow { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 16px; box-shadow: inset 0 0 0 2px var(--hair); padding: 10px 12px; }
+.yrow b { flex: 1; font-weight: 900; }
+.yrow .snow { background: var(--ice); color: #2F7DD1; font-weight: 900; border-radius: 999px; padding: 3px 10px; }
+.iceflag { display: inline-flex; align-items: center; gap: 2px; background: var(--ice); color: var(--ice-ink); font-weight: 900; border-radius: 999px; padding: 2px 10px 2px 6px; }
+.iceflag canvas { width: 16px; height: 19px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; background: var(--ice); color: var(--ice-ink); font-weight: 900; font-size: 14px; border-radius: 999px; padding: 6px 12px; margin-bottom: auto; }
+.pill.sm { font-size: 12.5px; padding: 3px 10px; margin: 0; }
+.wk { display: flex; justify-content: space-between; background: #fff; border-radius: 16px; box-shadow: inset 0 0 0 2px var(--hair); padding: 10px; }
+.wk .d { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 12px; color: #8E89A6; box-shadow: inset 0 0 0 2px #E2DCF8; }
+.wk .d.done { background: #FF8A1F; color: #fff; box-shadow: none; }
+.wk .d.frozen { background: #CFE9FF; color: transparent; box-shadow: none; position: relative; }
+.wk .d.frozen::after { content: "❄"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 17px; text-shadow: 0 0 0 #fff; background: #7FC4F5; border-radius: 50%; }
+</style>
+<section class="q" id="friends">
+  <div class="qh"><span class="n">3</span><h2>The Friends page</h2></div>
+  <p class="why">Four new layouts, none of them the home's posters or hand of cards. From the research: what makes a friends page feel like a game is live information on it (who is waiting, what closes when), not decoration, and most players start with no friends in the app, so each layout has to look full with nobody on it. The mockups show a player with two friends; the line under each says what a new player sees.</p>
+  <div class="opts">
+    <div class="opt">
+      <div class="tag"><b>A</b><span>The games table</span></div>
+      <div class="phone"><div class="scr fa">
+        <div class="ph">Friends</div>
+        <div class="room"><div class="lid"><span class="faces"><i style="background:#FF7A6B">R</i><i style="background:#3DDC97">S</i><i class="add">+</i></span><b>Play together</b><small>Live game, best score wins</small></div><span class="sticker">Riya is in a room</span></div>
+        <div class="table">
+          <div class="box" style="--c:#FF8A1F;--l:#C25E00"><span class="ico"><svg viewBox="0 0 32 32" width="30" height="30"><rect x="5" y="3" width="17" height="24" rx="4" fill="#fff" opacity=".55" transform="rotate(-10 13 15)"/><rect x="10" y="5" width="17" height="24" rx="4" fill="#fff"/><text x="18.5" y="22" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="14" fill="var(--c)">?</text></svg></span><b>Blind rank</b><span class="sticker">Sam: 4 of 5</span></div>
+          <div class="box" style="--c:#E8338B;--l:#A8155E"><span class="ico"><svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 28S3 20 3 11a7 7 0 0 1 13-3.5A7 7 0 0 1 29 11c0 9-13 17-13 17z" fill="#fff"/></svg></span><b>Know me</b><span class="sticker">2 answered</span></div>
+          <div class="box wide" style="--c:#128557;--l:#0A5C3B"><span class="ico"><svg viewBox="0 0 32 32" width="30" height="30"><rect x="6" y="3" width="3.4" height="27" rx="1.7" fill="#fff"/><path d="M9 4h17l-4 6 4 6H9z" fill="#fff"/></svg></span><b>Call it</b><span class="sticker">Premier League: closes in 3 days</span></div>
+        </div>
+      </div></div>
+      <p><strong>Each game is a box on a table</strong>, with its own colour and a live sticker on the lid. Friends' faces sit on the box they're playing. <em>New player:</em> the table is full anyway; the stickers show the ready-made events ("Premier League: closes in 3 days").</p>
+    </div>
+    <div class="opt">
+      <div class="tag"><b>B</b><span>The lobby</span></div>
+      <div class="phone"><div class="scr fb">
+        <div class="ph">Friends</div>
+        <div class="stage2">
+          <div class="seat"><i style="background:#FF7A6B">R</i><b>Riya</b><small class="live">In a room</small></div>
+          <div class="seat"><i style="background:#3DDC97">S</i><b>Sam</b><small>Played today</small></div>
+          <div class="seat empty"><i>+</i><b>Invite</b><small>&nbsp;</small></div>
+        </div>
+        <div class="bigbtn">Open a room</div>
+        <div class="row4"><span>Blind rank</span><span>Know me</span><span class="w">Call it</span></div>
+        <div class="feed"><b>Waiting for you</b><div class="it">Sam sent a Blind rank <em>Play</em></div><div class="it">Riya answered your quiz: 8 of 10</div></div>
+      </div></div>
+      <p><strong>Your friends stand on a stage</strong> with what each is doing; one big button opens a room for all of them; the games sit under it. <em>New player:</em> three empty seats with a +, which can feel lonely.</p>
+    </div>
+    <div class="opt">
+      <div class="tag"><b>C</b><span>Tickets</span></div>
+      <div class="phone"><div class="scr fc2">
+        <div class="ph">Friends</div>
+        <div class="tk" style="--c:#FFD23F;--i:#17122B"><div class="main"><small>LIVE GAME</small><b>Play together</b><span>Race on the same tiles</span></div><div class="stub">ADMIT<br>FRIENDS</div></div>
+        <div class="tk" style="--c:#FF8A1F;--i:#fff"><div class="main"><small>5 THINGS, BLIND</small><b>Blind rank</b><span>Beat my order</span></div><div class="stub">SEND</div></div>
+        <div class="tk" style="--c:#E8338B;--i:#fff"><div class="main"><small>QUIZ ABOUT YOU</small><b>Know me</b><span>Score out of 10</span></div><div class="stub">SEND</div></div>
+        <div class="tk" style="--c:#128557;--i:#fff"><div class="main"><small>PREMIER LEAGUE · CLOSES 1 JAN</small><b>Call it</b><span>Who finishes top?</span></div><div class="stub">CALL<br>IT</div></div>
+        <div class="pocket"><b>Your pocket</b><div class="it">From Sam: Blind rank <em>Open</em></div></div>
+      </div></div>
+      <p><strong>Every game is an invitation ticket</strong> you tear off and send (the share sheet opens with the ticket as the picture). Tickets sent to you wait in your pocket. <em>New player:</em> the tickets are the page.</p>
+    </div>
+    <div class="opt">
+      <div class="tag"><b>D</b><span>Rivalries</span></div>
+      <div class="phone"><div class="scr fd">
+        <div class="ph">Friends</div>
+        <div class="strip">Today: 2 of 2 friends played</div>
+        <div class="plate"><div class="vs"><span class="me"><i style="background:#FFD23F;color:#17122B">A</i>You</span><b>4 – 3</b><span class="th">Riya<i style="background:#FF7A6B">R</i></span></div><small>Riya beat your Rush: 14</small><div class="mv">Your move: Rematch</div></div>
+        <div class="plate"><div class="vs"><span class="me"><i style="background:#FFD23F;color:#17122B">A</i>You</span><b>2 – 2</b><span class="th">Sam<i style="background:#3DDC97">S</i></span></div><small>Sam sent a Blind rank</small><div class="mv">Your move: Blind rank</div></div>
+        <div class="plate ghost"><div class="vs"><span class="me"><i style="background:#FFD23F;color:#17122B">A</i>You</span><b>0 – 0</b><span class="th">?<i class="q">?</i></span></div><div class="mv">Find a rival</div></div>
+      </div></div>
+      <p><strong>A scoreboard against each friend</strong>, your move first. Strongest once people have friends on it. <em>New player:</em> one plate, "Find a rival", which needs the games shown somewhere else too.</p>
+    </div>
+  </div>
+</section>
+<style>
+.phone .ph { color: #fff; font-weight: 900; font-size: 24px; padding: 18px 16px 10px; letter-spacing: -0.01em; }
+.scr i { font-style: normal; }
+.faces { display: flex; }
+.faces i, .seat i, .vs i { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-weight: 900; font-size: 13px; border: 2px solid #fff; margin-right: -6px; }
+.faces i.add { background: #EFEBFF; color: #4B2FD0; }
+.sticker { display: inline-block; background: #FFD23F; color: #17122B; font-weight: 800; font-size: 11px; padding: 3px 8px; border-radius: 8px; transform: rotate(-3deg); box-shadow: 0 2px 0 #C79400; }
+/* A */
+.fa .room { margin: 0 14px 12px; background: #FFD23F; border-radius: 20px; box-shadow: 0 6px 0 #C79400; padding: 14px; position: relative; }
+.fa .room .lid b { display: block; font-weight: 900; font-size: 22px; margin-top: 8px; }
+.fa .room .lid small { font-weight: 700; color: #5A4300; }
+.fa .room > .sticker { position: absolute; right: 10px; top: 12px; background: #fff; box-shadow: 0 2px 0 #D6CFF2; }
+.fa .table { margin: 0 14px; background: #3B22B0; border-radius: 22px; padding: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fa .box { background: var(--c); border-radius: 16px; box-shadow: 0 7px 0 var(--l); color: #fff; padding: 12px 10px 10px; min-height: 118px; display: flex; flex-direction: column; gap: 4px; position: relative; }
+.fa .box .ico { font-size: 30px; line-height: 1; }
+.fa .box b { font-weight: 900; font-size: 16px; }
+.fa .box .sticker { align-self: flex-start; margin-top: auto; }
+.fa .box.wide { grid-column: span 2; min-height: 96px; }
+.fb .row4 span.w { grid-column: span 2; }
+/* B */
+.fb .stage2 { margin: 0 14px; background: radial-gradient(120% 100% at 50% 100%, #6A4BF0, #3B22B0); border-radius: 22px 22px 60px 60px; padding: 18px 8px 22px; display: flex; justify-content: space-around; }
+.fb .seat { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; }
+.fb .seat i { width: 56px; height: 56px; font-size: 24px; margin: 0; border-width: 3px; box-shadow: 0 5px 0 rgba(0,0,0,.25); }
+.fb .seat.empty i { background: transparent; border: 3px dashed rgba(255,255,255,.6); box-shadow: none; }
+.fb .seat b { font-weight: 800; font-size: 14px; }
+.fb .seat small { font-size: 11px; font-weight: 700; opacity: .85; }
+.fb .seat small.live::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #3DDC97; margin-right: 4px; }
+.fb .bigbtn { margin: 14px 14px 12px; background: #FFD23F; box-shadow: 0 5px 0 #C79400; border-radius: 999px; text-align: center; font-weight: 900; font-size: 18px; padding: 12px; }
+.fb .row4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 14px; }
+.fb .row4 span { background: #fff; border-radius: 14px; box-shadow: 0 4px 0 #2A1788; padding: 10px; font-weight: 800; font-size: 13.5px; }
+.feed { margin: 12px 14px 0; background: #fff; border-radius: 16px; padding: 10px 12px; font-size: 12.5px; }
+.feed b { font-weight: 900; font-size: 13px; }
+.feed .it, .pocket .it { padding: 6px 0; border-top: 1px solid #E2DCF8; font-weight: 600; display: flex; justify-content: space-between; gap: 6px; }
+.feed .it:first-of-type { border-top: 0; }
+.feed em, .pocket em { font-style: normal; font-weight: 900; color: #4B2FD0; }
+/* C */
+.fc2 .tk { margin: 0 14px 10px; display: flex; background: var(--c); color: var(--i); border-radius: 14px; box-shadow: 0 5px 0 rgba(0,0,0,.22); position: relative; }
+.fc2 .tk .main { flex: 1; padding: 10px 12px; min-width: 0; }
+.fc2 .tk small { font-weight: 800; font-size: 9.5px; letter-spacing: .08em; opacity: .8; }
+.fc2 .tk b { display: block; font-weight: 900; font-size: 19px; line-height: 1.1; }
+.fc2 .tk span { font-weight: 700; font-size: 12px; opacity: .9; }
+.fc2 .tk .stub { width: 66px; border-left: 3px dashed rgba(255,255,255,.7); display: grid; place-items: center; text-align: center; font-weight: 900; font-size: 11px; letter-spacing: .06em; }
+.fc2 .tk::before, .fc2 .tk::after { content: ""; position: absolute; right: 57px; width: 16px; height: 16px; border-radius: 50%; background: #4B2FD0; }
+.fc2 .tk::before { top: -8px; } .fc2 .tk::after { bottom: -8px; }
+.pocket { margin: 8px 14px 0; background: rgba(255,255,255,.14); color: #fff; border-radius: 14px; padding: 10px 12px; font-size: 12.5px; }
+.pocket .it { border-color: rgba(255,255,255,.2); }
+.pocket em { color: #FFD23F; }
+/* D */
+.fd .strip { margin: 0 14px 10px; background: rgba(255,255,255,.14); color: #fff; border-radius: 999px; padding: 7px 12px; font-weight: 800; font-size: 13px; }
+.fd .plate { margin: 0 14px 12px; background: #fff; border-radius: 20px; box-shadow: 0 5px 0 #2A1788; padding: 12px; }
+.fd .vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; font-weight: 800; font-size: 12.5px; }
+.fd .vs .th { justify-content: flex-end; }
+.fd .vs span { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.fd .vs i { margin: 0; width: 32px; height: 32px; border: 0; font-size: 15px; }
+.fd .vs i.q { background: #E2DCF8; color: #4B2FD0; }
+.fd .vs b { font-weight: 900; font-size: 26px; letter-spacing: -0.02em; white-space: nowrap; }
+.fd .plate small { display: block; margin: 6px 0 8px; color: #5C5677; font-weight: 600; font-size: 12px; text-align: center; }
+.fd .mv { background: #FFD23F; box-shadow: 0 3px 0 #C79400; border-radius: 999px; text-align: center; font-weight: 900; font-size: 14px; padding: 7px; }
+.fd .plate.ghost { opacity: .85; }
+.fd .plate.ghost .mv { background: #EFEBFF; box-shadow: 0 3px 0 #D6CFF2; color: #4B2FD0; margin-top: 8px; }
+</style>
+<section class="q" id="theme">
+  <div class="qh"><span class="n">4</span><h2>The light and dark button</h2></div>
+  <p class="why">Today it is a thin outline moon, while everything around it (the flag, the fire, the buttons) is bold and filled. Tap each one to switch it.</p>
+  <div class="opts">
+    <div class="opt"><div class="tag now"><b>0</b><span>Now</span></div><div class="tb" data-tb="now"></div><p>Thin outline moon in a pale circle.</p></div>
+    <div class="opt"><div class="tag"><b>A</b><span>Filled, same circle</span></div><div class="tb" data-tb="A"></div><p>A solid moon (and a solid yellow sun in dark mode), in a white circle with the same shadow as the flag. The smallest change.</p></div>
+    <div class="opt"><div class="tag"><b>B</b><span>A switch</span></div><div class="tb" data-tb="B"></div><p>A chunky switch: the knob slides from a yellow sun to a moon. Says "this flips" at a glance; takes a little more room.</p></div>
+    <div class="opt"><div class="tag"><b>C</b><span>Into Settings</span></div><div class="tb" data-tb="C"></div><p>No button in the top bar; "Dark theme" becomes a switch in Settings. The calmest top bar.</p><p class="note">This undoes your Round 19 ask to put it beside the flag.</p></div>
+  </div>
+</section>
+<style>
+.tb { border-radius: 18px; padding: 12px; background: #FFFFFF; box-shadow: inset 0 0 0 2px var(--hair); display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; }
+.tb.dk { background: #17122B; box-shadow: none; }
+.tb .brand { display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 17px; }
+.tb.dk .brand { color: #fff; }
+.tb .end { display: flex; align-items: center; gap: 6px; }
+.tb .c { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); }
+.tb.dk .c { background: rgba(255,255,255,0.14); }
+.tb .c.white { background: #fff; box-shadow: 0 3px 0 var(--card-lip); }
+.tb.dk .c.white { background: #2A2440; box-shadow: 0 3px 0 #0A0715; }
+.tb .fl { display: inline-flex; align-items: center; height: 34px; padding: 0 9px 0 7px; border-radius: 999px; background: var(--tint); font-weight: 900; font-size: 14px; gap: 2px; }
+.tb.dk .fl { background: rgba(255,255,255,0.14); color: #fff; }
+.tb .sw { width: 54px; height: 32px; border-radius: 999px; background: var(--tint); box-shadow: 0 3px 0 var(--card-lip); position: relative; }
+.tb.dk .sw { background: #3B22B0; box-shadow: 0 3px 0 #1A0D5E; }
+.tb .sw i { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; display: grid; place-items: center; transition: left 220ms cubic-bezier(.3,1.4,.5,1); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.tb.dk .sw i { left: 25px; background: #17122B; }
+</style>
+<section class="q" id="words">
+  <div class="qh"><span class="n">5</span><h2>The friend games' one-liners, and Classic's</h2></div>
+  <p class="why">Each game gets four completely different lines. Tap a line to see it on the card. The question after this page asks for your pick for each.</p>
+  <div class="opts wide" id="wordcards"></div>
+</section>
+<style>
+.fc { background: #fff; border-radius: 22px; box-shadow: 0 5px 0 #2A1788; padding: 16px 16px 14px; display: flex; gap: 10px; }
+.fcwrap { background: var(--violet); border-radius: 20px; padding: 14px; }
+.fc .tx { flex: 1; min-width: 0; }
+.fc b { display: block; font-weight: 900; font-size: 22px; line-height: 1.1; letter-spacing: -0.01em; }
+.fc small { display: block; color: #5C5677; font-weight: 600; font-size: 14px; margin-top: 4px; min-height: 2.6em; }
+.fc .go { display: inline-block; margin-top: 10px; background: var(--sun); box-shadow: 0 3px 0 var(--sun-lip); border-radius: 999px; padding: 6px 14px; font-weight: 900; font-size: 14px; }
+.lines { display: flex; flex-direction: column; gap: 6px; }
+.lines button { text-align: left; border: 0; border-radius: 12px; background: var(--tint); padding: 8px 10px; font: 600 13.5px var(--font); color: var(--ink); cursor: pointer; display: flex; gap: 8px; }
+.lines button b { color: var(--violet); font-weight: 900; }
+.lines button[aria-pressed="true"] { background: var(--violet); color: #fff; }
+.lines button[aria-pressed="true"] b { color: var(--sun); }
+.lines button.cur { background: #ECEAF2; color: #6E6987; }
+</style>
+<section class="q" id="modes">
+  <div class="qh"><span class="n">6</span><h2>Getting people to try both modes</h2></div>
+  <p class="why">From the research: no public test proves one way works, but the games that tried forcing a second mode (Fortnite's 2024 quests, Hearthstone's quest targets) had players push back until they let any mode count. What works without annoying people: one easy step at the moment someone has just finished, and a small first-time reward. Skala's streak already counts either mode. Only one idea here makes it absolutely certain (H), and it is the pushiest. Pick any mix.</p>
+  <div class="opts">
+    <div class="opt"><div class="tag"><b>A</b><span>The other mode, one tap</span></div>
+      <div class="endp"><div class="big">3 right</div><div class="btnY">Play again</div><div class="btnO"><span class="tm">⏱</span> Rush · Price · 60 s</div><div class="sm"><span>Challenge</span><span>Home</span></div></div>
+      <p>Under "Play again" after every game, one button for the same category in the other mode. After Rush it says "Classic · Price".</p></div>
+    <div class="opt"><div class="tag"><b>B</b><span>A real Rush pair, right there</span></div>
+      <div class="endp"><div class="big">3 right</div><div class="btnY">Play again</div><div class="teaser"><small>Which costs more?</small><div class="pair"><span>Peloton exercise bike</span><i>or</i><span>Galápagos park fee</span></div></div></div>
+      <p>The Classic end screen shows one Rush question from the same category. Tapping an answer is the first answer of a Rush game. No words needed.</p></div>
+    <div class="opt"><div class="tag"><b>C</b><span>First-try gift</span></div>
+      <div class="sheetm"><div class="way on"><b>Classic</b><small>Three mistakes and you're out</small></div><div class="way"><b>Rush</b><small>How many in 60 seconds?</small><span class="gift">❄ First game: +1 freeze</span></div></div>
+      <p>The first game you ever finish in the mode you haven't played gives a streak freeze (if you have fewer than 2). Shown once, on the sheet.</p></div>
+    <div class="opt"><div class="tag"><b>D</b><span>"New" on the sheet</span></div>
+      <div class="sheetm"><div class="way on"><b>Classic</b><small>Three mistakes and you're out</small></div><div class="way"><b>Rush</b><small>How many in 60 seconds?</small><span class="new">New</span></div></div>
+      <p>In each category, the mode you haven't played there yet carries a small "New" tag. It goes away once you play it.</p></div>
+    <div class="opt"><div class="tag"><b>E</b><span>Two marks on today</span></div>
+      <div class="week"><span class="d">M</span><span class="d">T</span><span class="d">W</span><span class="d">T</span><span class="d">F</span><span class="d done">S<i></i></span><span class="d done two">S<i></i><i></i></span></div>
+      <p>The week row marks a day with one dot, and a second dot when you played both modes that day. Never needed for the streak, never explained.</p></div>
+    <div class="opt"><div class="tag"><b>F</b><span>A friend in the other mode</span></div>
+      <div class="endp"><div class="big">3 right</div><div class="btnY">Play again</div><div class="fr"><i>R</i><span><b>Riya</b> got 14 in Rush</span><em>Beat her</em></div></div>
+      <p>When a friend played the same category in the other mode, their score shows on your end screen. The pull comes from a person. Only once friends exist.</p></div>
+    <div class="opt"><div class="tag"><b>G</b><span>Today flips after one</span></div>
+      <p>Once today's puzzle is done in Rush, today's Play opens with Classic ticked, and the other way round.</p>
+      <p class="note">Changes your Round 20 rule ("after that, the way they last picked").</p></div>
+    <div class="opt"><div class="tag"><b>H</b><span>A Rush warm-up</span></div>
+      <p>The first Classic game in each category starts with a 15-second Rush warm-up from the same category. The only way to be absolutely sure everyone tries both.</p>
+      <p class="note">The pushiest: it adds a step before the game they chose.</p></div>
+  </div>
+</section>
+<style>
+.endp { background: #fff; border-radius: 18px; box-shadow: inset 0 0 0 2px var(--hair); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.endp .big { text-align: center; font-weight: 900; font-size: 26px; }
+.btnY { background: var(--sun); box-shadow: 0 3px 0 var(--sun-lip); border-radius: 999px; text-align: center; font-weight: 900; padding: 8px; }
+.btnO { background: #17122B; color: #fff; border-radius: 999px; text-align: center; font-weight: 800; padding: 8px; font-size: 14px; }
+.btnO .tm { color: var(--sun); }
+.endp .sm { display: flex; gap: 6px; } .endp .sm span { flex: 1; background: var(--tint); border-radius: 999px; text-align: center; font-weight: 800; font-size: 13px; padding: 6px; }
+.teaser { background: var(--violet); border-radius: 14px; padding: 10px; color: #fff; text-align: center; }
+.teaser small { font-weight: 800; font-size: 13px; }
+.teaser .pair { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.teaser .pair span { flex: 1; background: #fff; color: #17122B; border-radius: 10px; padding: 10px 4px; font-weight: 800; font-size: 13px; box-shadow: 0 3px 0 #2A1788; }
+.teaser .pair i { font-style: normal; font-weight: 900; font-size: 12px; }
+.sheetm { display: flex; flex-direction: column; gap: 8px; }
+.sheetm .way { border-radius: 14px; box-shadow: inset 0 0 0 2px var(--hair); padding: 10px 12px; position: relative; }
+.sheetm .way.on { box-shadow: inset 0 0 0 3px #17122B; }
+.sheetm .way b { display: block; font-weight: 900; } .sheetm .way small { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+.sheetm .gift { display: inline-block; margin-top: 6px; background: var(--ice); color: var(--ice-ink); font-weight: 800; font-size: 12px; border-radius: 8px; padding: 3px 8px; }
+.sheetm .new { position: absolute; right: 10px; top: 10px; background: #FF4F3A; color: #fff; font-weight: 900; font-size: 11px; border-radius: 999px; padding: 2px 8px; }
+.week { display: flex; gap: 6px; background: #2A1E4E; border-radius: 16px; padding: 10px; justify-content: space-between; }
+.week .d { width: 32px; height: 48px; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font-weight: 800; font-size: 12px; }
+.week .d::after { content: ""; width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); }
+.week .d.done::after { background: #FF8A1F; border-color: #FF8A1F; }
+.week .d i { display: none; }
+.week .d.done { position: relative; }
+.week .d.done i { display: block; position: absolute; bottom: -6px; width: 6px; height: 6px; border-radius: 50%; background: #FFD23F; }
+.week .d.two i:first-of-type { left: 7px; } .week .d.two i:last-of-type { right: 7px; }
+.fr { display: flex; align-items: center; gap: 8px; background: var(--tint); border-radius: 14px; padding: 8px 10px; font-size: 13px; font-weight: 600; }
+.fr i { font-style: normal; width: 28px; height: 28px; border-radius: 50%; background: #FF7A6B; color: #fff; font-weight: 900; display: grid; place-items: center; }
+.fr span { flex: 1; } .fr em { font-style: normal; font-weight: 900; color: var(--violet); }
+</style>
+<section class="q" id="images">
+  <div class="qh"><span class="n">7</span><h2>Pictures on Call it</h2></div>
+  <p class="why">From the research: Google Play's policy names professional sports team logos as a common copyright violation, film posters belong to the studios, and one complaint from an owner is enough to pull an app. What is safe: real photos with a free licence from Wikimedia Commons, credited (every Premier League club and IPL team has one of its home ground), the club's name and colours, and for films a free photo of the lead actor. Calls that friends make up themselves get a coloured tile with the option's first letters, since a picture fetched from the web could be anything. The photos below are the real ones.</p>
+  <div class="opts wide">
+    <div class="opt"><div class="tag"><b>A</b><span>Real photos, free licence</span></div>
+      <div class="cl">
+        <div class="ci"><img alt="Emirates Stadium" src="data:image/jpeg;base64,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"><span class="band" style="--a:#EF0107;--b:#FFFFFF"></span><b>Arsenal</b><small>ARS</small></div>
+        <div class="ci"><img alt="Anfield" src="data:image/jpeg;base64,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"><span class="band" style="--a:#C8102E;--b:#00B2A9"></span><b>Liverpool</b><small>LIV</small></div>
+        <div class="ci"><img alt="Wankhede Stadium" src="data:image/jpeg;base64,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"><span class="band" style="--a:#004BA0;--b:#D1AB3E"></span><b>Mumbai Indians</b><small>MI</small></div>
+        <div class="ci"><img alt="M. Chinnaswamy Stadium" src="data:image/jpeg;base64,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"><span class="band" style="--a:#EC1C24;--b:#2B2A29"></span><b>Royal Challengers Bengaluru</b><small>RCB</small></div>
+      </div>
+      <p class="cred">Photos: Arne Müseler / arne-mueseler.com (CC BY-SA 3.0 DE); G patkar (CC BY-SA 3.0); Aniket Suryavanshi (CC BY 2.0). One tap on a photo shows its credit; a Credits page lists them all.</p>
+      <p><strong>The research's pick.</strong> Home grounds for clubs and teams, a credited photo of the lead actor for films. Your own calls: coloured tiles with first letters.</p></div>
+    <div class="opt"><div class="tag"><b>B</b><span>Crests and posters</span></div>
+      <div class="cl">
+        <div class="ci logo"><span class="crest">crest</span><b>Arsenal</b><small>ARS</small></div>
+        <div class="ci logo"><span class="crest">crest</span><b>Liverpool</b><small>LIV</small></div>
+        <div class="ci logo"><span class="crest" style="background:#004BA0">logo</span><b>Mumbai Indians</b><small>MI</small></div>
+        <div class="ci logo"><span class="crest poster">poster</span><b>Dune: Part Three</b><small>Film</small></div>
+      </div>
+      <p>What fans recognise fastest: the clubs' crests, the teams' logos and the film posters.</p>
+      <p class="note">Not licensed. Google Play lists sports team logos as a common violation; a single complaint can remove the app.</p></div>
+    <div class="opt"><div class="tag"><b>C</b><span>Colours, no photos</span></div>
+      <div class="cl">
+        <div class="ci mono" style="--a:#EF0107;--b:#9C0005"><span class="m">ARS</span><b>Arsenal</b></div>
+        <div class="ci mono" style="--a:#C8102E;--b:#00B2A9"><span class="m">LIV</span><b>Liverpool</b></div>
+        <div class="ci mono" style="--a:#004BA0;--b:#D1AB3E"><span class="m">MI</span><b>Mumbai Indians</b></div>
+        <div class="ci mono" style="--a:#E8590C;--b:#3A1E00"><span class="m">D3</span><b>Dune: Part Three</b></div>
+      </div>
+      <p>Each team in its own colours with a short code, films as title cards. No rights questions, but no real photos.</p></div>
+  </div>
+</section>
+<style>
+.cl { display: flex; flex-direction: column; gap: 8px; background: var(--violet); border-radius: 18px; padding: 10px; }
+.ci { display: grid; grid-template-columns: 76px 6px 1fr auto; align-items: center; gap: 0 10px; background: #fff; border-radius: 14px; padding: 6px; box-shadow: 0 3px 0 var(--violet-lip); min-height: 64px; }
+.ci img { width: 76px; height: 57px; object-fit: cover; border-radius: 10px; display: block; }
+.ci .band { width: 6px; height: 46px; border-radius: 3px; background: linear-gradient(var(--a) 50%, var(--b) 50%); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.ci b { font-weight: 900; font-size: 14.5px; line-height: 1.15; min-width: 0; }
+.ci small { font-weight: 900; font-size: 11.5px; color: var(--muted); padding-right: 6px; }
+.ci.logo { grid-template-columns: 76px 1fr auto; }
+.ci .crest { width: 76px; height: 57px; border-radius: 10px; background: #C8102E; color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.ci .crest.poster { background: #3A2A12; }
+.ci.mono { grid-template-columns: 76px 1fr; }
+.ci.mono .m { width: 76px; height: 57px; border-radius: 10px; background: linear-gradient(135deg, var(--a) 60%, var(--b) 60%); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 18px; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.cred { font-size: 11.5px !important; }
+</style>
+
+</div>
+<script>window.Triviw = {};</script>
+<script>/* Skala — the streak fire, drawn flat on an ordinary canvas.
+ *
+ * His brief, 9-10 Nov 2026: a fire owned by a wizard, heavy, deep colours, a bold outline, no face, very active, with the
+ * character Flubber had ("no face but a lot of activity and character to it"). Then, on the first go at that: "the outline
+ * is made of too much straight lines ... smooth curves ... the shape should always be elegant in each frame ... a lot of
+ * frames make the fire look like a doodle ... I need the frames to instantly show that the fire is a part of a larger
+ * animation ... completely smooth ... clunky". No confetti or stars: only what adds to the character of a real fire.
+ * Frozen means the fire itself is frozen: no box round it, no overlay.
+ *
+ * Why the first go was clunky (measured): it moved by kicking velocities, so 28% of frames were a visible jerk. Here nothing
+ * is ever kicked. Every move is a curve that starts and ends at rest, the moves are added together, and the whole pose is a
+ * plain function of time. Why it looked like a doodle: tongues were separate shapes stuck on. Here there is one outline,
+ * drawn as one flowing curve; a lick is a wave that travels up that curve and the colours inside follow it a moment later.
+ *
+ *   const f = Triviw.Flame.create({ size: 200, state: "lit", tier: 2 });
+ *   host.append(f.el);
+ *   f.set("risk");           // lit, dozing, risk, frozen, broken
+ *   await f.extend();        // +1 day: it gathers, surges up and dances (never a jump)     4.2 s
+ *   await f.milestone(tier); // a milestone: two surges, a gold wash, a fountain of sparks 6.4-8 s
+ *   await f.freeze();        // the cold spreads from its heart and stops it mid-move      5.0 s
+ *   await f.thaw();          // the ember beats, a few cracks open, it bursts out          4.2 s
+ *   await f.breakDown();     // it falters, tries twice, goes out; smoke; a grey coal      5.4 s
+ *   await f.relight();       // a spark on the coal, hiccups, a new flame                  3.8 s
+ *   f.tap();                 // it reaches up at your finger
+ *   f.destroy();
+ *   Triviw.Flame.icon(state, size, tier)          // a still drawing for small places
+ *   await Triviw.Flame.paint(ctx, cx, baseY, h, state, tier)  // on a canvas (the share card)
+ *   Triviw.Flame.tierOf(days)                     // 0-4: the fire grows with the streak
+ *
+ * Moments resolve on a timer too, so a page that draws no frames never waits on them. */
+(function (root) {
+  "use strict";
+  const T = root.Triviw;
+  if (!T) throw new Error("Skala: load ui.js before flame.js");
+
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const seg = (a, b, t) => clamp((t - a) / (b - a), 0, 1);
+  const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const coin = () => (Math.random() < 0.5 ? -1 : 1);
+  const TAU = Math.PI * 2;
+  const towards = (x, t, rate, dt) => x + (t - x) * (1 - Math.exp(-rate * dt));
+  const soft = (x, limit) => limit * Math.tanh(x / limit);
+  const sp = (x) => ({ x: x, v: 0, t: x });
+  // Moves toward a target with a little give. Only targets ever change, never speeds, so nothing can jerk.
+  function spring(s, k, c, dt) {
+    const n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n;
+    for (let i = 0; i < n; i++) { s.v = (s.v - h * k * (s.x - s.t)) / (1 + h * c); s.x += s.v * h; }
+  }
+  // The shapes every move is made of: each starts and ends perfectly still.
+  const bump = (t) => { const s = Math.sin(Math.PI * clamp(t, 0, 1)); return s * s * s; };
+  const swing = (t) => Math.sin(TAU * clamp(t, 0, 1)) * bump(t);
+
+  // ---- colours: deep and bold; every state is a mix of these ------------------------------
+  const COL = {
+    hot:  { line: [43, 11, 51], out: [193, 18, 47], mid: [232, 67, 26], inn: [255, 138, 18], cor: [255, 197, 46] },
+    gold: { line: [74, 27, 10], out: [214, 104, 10], mid: [250, 156, 20], inn: [255, 203, 52], cor: [255, 234, 146] },
+    dim:  { line: [38, 14, 40], out: [120, 40, 46], mid: [164, 76, 36], inn: [206, 130, 52], cor: [230, 184, 98] },
+    ice:  { line: [14, 40, 92], out: [58, 124, 206], mid: [112, 180, 238], inn: [176, 222, 250], cor: [232, 247, 255] },
+    ash:  { line: [21, 16, 31], out: [62, 54, 76], mid: [62, 54, 76], inn: [70, 62, 84], cor: [78, 70, 92] }
+  };
+  const KEYS = Object.keys(COL.hot);
+  const rgb = (c) => "rgb(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + ")";
+  function palette(p, frozen) {
+    const o = {};
+    KEYS.forEach((k) => {
+      let c = COL.hot[k].slice();
+      [["dim", p.dim], ["gold", p.gold], ["ash", p.ash]].forEach(([n, a]) => { if (a > 0) c = c.map((v, i) => lerp(v, COL[n][k][i], clamp(a, 0, 1))); });
+      if (p.glow > 0 && k !== "line") c = c.map((v) => lerp(v, 255, clamp(p.glow, 0, 0.3)));
+      if (frozen) c = COL.ice[k].slice();
+      o[k] = rgb(c);
+    });
+    return o;
+  }
+
+  // ---- what each mood aims for --------------------------------------------------------------
+  const MOOD = {
+    lit:    { h: 1,    w: 1,    energy: 1,    tempo: 1,    frost: 0, ash: 0, ember: 0,    dim: 0 },
+    dozing: { h: 0.74, w: 0.86, energy: 0.4,  tempo: 0.6,  frost: 0, ash: 0, ember: 0,    dim: 0.68 },
+    risk:   { h: 0.76, w: 0.92, energy: 1.1,  tempo: 1.5,  frost: 0, ash: 0, ember: 0,    dim: 0.14 },
+    frozen: { h: 1,    w: 1,    energy: 0.9,  tempo: 0,    frost: 1, ash: 0, ember: 0.08, dim: 0 },
+    broken: { h: 0.3,  w: 0.62, energy: 0.08, tempo: 0.5,  frost: 0, ash: 1, ember: 0.34, dim: 0 }
+  };
+  // The fire grows with the streak (a week, a month, a hundred days, a year).
+  const TIER = [
+    { h: 0.92, w: 0.96, gold: 0,    embers: 0.7 },
+    { h: 1,    w: 1,    gold: 0,    embers: 1 },
+    { h: 1.08, w: 1.04, gold: 0.18, embers: 1.5 },
+    { h: 1.14, w: 1.07, gold: 0.82, embers: 2 },
+    { h: 1.2,  w: 1.1,  gold: 1,    embers: 2.8 }
+  ];
+  const tierOf = (n) => (n >= 365 ? 4 : n >= 100 ? 3 : n >= 30 ? 2 : n >= 7 ? 1 : 0);
+
+  // ---- the moves: what it can do. Each adds to the pose as a curve in time. ----------------
+  const MOVE = {
+    rise: (u, g, o) => { const b = bump(u) * g.a; o.h += b; o.w -= b * 0.42; o.wave += b * 0.5; },
+    dive: (u, g, o) => { const b = -swing(u) * g.a; o.h += b; o.w -= b * 0.5; },              // down, then up
+    sway: (u, g, o) => { o.lean += swing(u) * g.a * g.dir; o.wave += bump(u) * 0.35; },
+    bend: (u, g, o) => { const b = bump(u) * g.a * g.dir; o.lean += b; o.curl -= b * 0.55; },
+    curl: (u, g, o) => { o.curl += bump(u) * g.a * g.dir; },
+    swirl: (u, g, o) => { o.wave += bump(u) * g.a; o.h += bump(u) * 0.06; },
+    shimmy: (u, g, o) => { o.lean += bump(u) * g.a * Math.sin(u * g.d * TAU * 2.8); o.wave += bump(u) * 0.3; },
+    // His note, 10 Nov 2026: "I don't want it to jump. It can do any other kind of movement but no jumps." What was a hop is
+    // a surge: it gathers low, stretches tall from where it stands and settles back. Its foot never leaves the ground.
+    hop: (u, g, o) => {
+      const crouch = bump(seg(0, 0.36, u)), land = bump(seg(0.64, 1, u));
+      const fly = bump(seg(0.12, 0.52, u)) + bump(seg(0.48, 0.88, u));
+      o.x += g.dir * g.s * bump(u);
+      o.h += -0.16 * crouch - 0.12 * land + (0.16 + 0.22 * Math.min(g.a, 1.25)) * fly;
+      o.w += 0.1 * crouch + 0.1 * land - 0.09 * fly;
+      o.wave += 0.5 * land + 0.35 * fly; // what the leap's flight gave in liveliness, now in the body: it ripples as it stretches
+      o.lean += swing(seg(0.15, 0.95, u)) * g.dir * 0.22;
+    }
+  };
+
+  // ---- the shape: one body that comes to one point ----------------------------------------
+  const CAP = 0.5, LEN = 2, W0 = 0.86, EDGE = 56, TRAIL = 0.13;
+  // Heavy low down, then a long concave taper: where the elegance is.
+  const prof = (v) => Math.pow(1 - v, 1.35) * (1 + 1.1 * v + 1.4 * v * v);
+  // The foot leads and the tip follows a moment behind, so every frame shows where it has just been.
+  function spine(P, v) {
+    const q = v * v;
+    return lerp(P.x, P.tx, q) + lerp(P.lean, P.tl, v) * q + lerp(P.curl, P.tc, v) * q * q
+      + P.a1 * Math.pow(v, 1.6) * Math.sin(TAU * (0.75 * v - 0.85 * P.T) + P.s1)
+      + P.a2 * Math.pow(v, 2.4) * Math.sin(TAU * (1.45 * v - 1.4 * P.T) + P.s2);
+  }
+  // A lick: a wave that swells on one edge, climbs, and thins out.
+  function lick(P, side, v) {
+    let e = 0;
+    for (const l of P.licks) {
+      if (l.side !== side) continue;
+      const u = (P.T - l.t0) / l.d;
+      if (u <= 0 || u >= 1) continue;
+      const c = l.c0 + l.rise * ease(u), d = (v - c) / l.w;
+      e += l.a * bump(u) * Math.exp(-d * d);
+    }
+    return e * P.lickK;
+  }
+  const smoothEnd = (v) => ease(seg(0.08, 0.3, v)) * (1 - ease(seg(0.8, 0.98, v)));
+  function outline(P, scale, lift, ph) {
+    const cap = CAP * scale, w0 = W0 * P.W * scale, L = LEN * P.H * scale, y0 = P.y + lift, pts = [], A = P.rip, baseX = P.x * lerp(scale, 1, 0.55);
+    const edge = (side, v) => {
+      const env = Math.sin(Math.PI * Math.min(v, 0.999)), sv = v * (0.55 + 0.45 * scale);
+      const r = A * env * scale * (Math.sin(TAU * (1.05 * v - 0.9 * P.T) + ph + side * 1.3) * 0.75 + Math.sin(TAU * (1.9 * v - 1.35 * P.T) + ph * 1.7 + side * 2.1) * 0.25);
+      const e = lick(P, side, sv) * scale * smoothEnd(v), ang = 0.72;
+      return [spine(P, sv) * lerp(scale, 1, 0.55) + side * (prof(v) * w0 + r + e * Math.sin(ang)), y0 + cap + v * L + e * Math.cos(ang) * 0.9];
+    };
+    const arc = 10;
+    for (let i = 0; i <= arc; i++) { const a = -Math.PI / 2 + (i / arc) * (Math.PI / 2); pts.push([baseX + Math.cos(a) * w0, y0 + cap + Math.sin(a) * cap]); }
+    for (let i = 1; i <= EDGE; i++) pts.push(edge(1, i / EDGE));
+    const tip = pts.length - 1;
+    for (let i = EDGE - 1; i >= 0; i--) pts.push(edge(-1, i / EDGE));
+    for (let i = arc - 1; i >= 0; i--) { const a = -Math.PI / 2 + (i / arc) * (Math.PI / 2); pts.push([baseX - Math.cos(a) * w0, y0 + cap + Math.sin(a) * cap]); }
+    return { pts: pts, tip: tip };
+  }
+  // One flowing curve through every point, with a true point only at the tip.
+  function pathOf(M, o) {
+    const p = new Path2D(), q = o.pts, X = M.X, Y = M.Y, n = q.length;
+    p.moveTo(X((q[n - 1][0] + q[0][0]) / 2), Y((q[n - 1][1] + q[0][1]) / 2));
+    for (let i = 0; i < n; i++) {
+      const a = q[i], b = q[(i + 1) % n];
+      if (i === o.tip) { p.lineTo(X(a[0]), Y(a[1])); p.lineTo(X((a[0] + b[0]) / 2), Y((a[1] + b[1]) / 2)); continue; }
+      p.quadraticCurveTo(X(a[0]), Y(a[1]), X((a[0] + b[0]) / 2), Y((a[1] + b[1]) / 2));
+    }
+    p.closePath();
+    return p;
+  }
+  // The little flame that breaks off the tip: a teardrop stretched along its way.
+  function wispPath(M, d, k) {
+    const p = new Path2D(), v = Math.hypot(d.vx, d.vy), ang = Math.atan2(d.vx, d.vy), r = d.r * k * d.scale * M.U, x0 = M.X(d.x), y0 = M.Y(d.y), ca = Math.cos(ang), sa = Math.sin(ang), nose = 2 + clamp(v * 0.5, 0, 1.2);
+    const P = (u, w) => [x0 + u * ca + w * sa, y0 + u * sa - w * ca], B = (a, b, c) => p.bezierCurveTo(a[0], a[1], b[0], b[1], c[0], c[1]), tip = P(0, nose * r);
+    p.moveTo(tip[0], tip[1]);
+    B(P(-r * 0.3, nose * r * 0.55), P(-r * 1.05, r * 0.5), P(-r, -r * 0.1));
+    B(P(-r * 0.95, -r * 0.8), P(-r * 0.45, -r * 1.05), P(0, -r * 1.05));
+    B(P(r * 0.45, -r * 1.05), P(r * 0.95, -r * 0.8), P(r, -r * 0.1));
+    B(P(r * 1.05, r * 0.5), P(r * 0.3, nose * r * 0.55), tip);
+    p.closePath();
+    return p;
+  }
+
+  // The fire at one moment. `f` is a snapshot; nothing here changes anything.
+  const LAYERS = [{ c: "mid", s: 0.76, lift: 0.07, ph: 1.4, lag: 0 }, { c: "inn", s: 0.53, lift: 0.1, ph: 2.9, lag: 1 }, { c: "cor", s: 0.29, lift: 0.13, ph: 4.2, lag: 2 }];
+  function drawFire(x, f, cx, gy, U, o) {
+    o = o || {};
+    const M = { X: (u) => cx + u * U, Y: (v) => gy - v * U, U: U }, lw = o.icon ? Math.max(1.2, U * 0.16) : U * 0.095;
+    const hot = f.pal, ice = f.ice, frost = f.frost;
+    // His note, 10 Nov 2026: it freezes "from the inside out rather than down to up". The cold starts at the fire's heart
+    // and spreads out to its skin: inside the ring it's ice, outside it the fire.
+    const heart = { X: M.X(spine(f.P, 0.32)), Y: M.Y(f.P.y + CAP + 0.32 * LEN * f.P.H) }, reach = U * (CAP + LEN * f.P.H) * 0.92;
+    const paint = (k) => {
+      if (frost <= 0.001) return hot[k];
+      if (frost >= 0.999) return ice[k];
+      const g = x.createRadialGradient(heart.X, heart.Y, 0, heart.X, heart.Y, reach), a = clamp(frost - 0.06, 0, 1), b = clamp(frost + 0.06, 0, 1);
+      g.addColorStop(0, ice[k]); g.addColorStop(a, ice[k]); g.addColorStop(b, hot[k]); g.addColorStop(1, hot[k]);
+      return g;
+    };
+    if (!o.icon) {
+      const sh = clamp(1 - f.P.y * 0.3, 0.3, 1);
+      x.fillStyle = "rgba(10,4,30," + 0.34 * sh + ")"; x.beginPath(); x.ellipse(cx + f.P.x * U, gy + U * 0.1, U * 1.02 * f.P.W * sh, U * 0.13 * sh, 0, 0, TAU); x.fill();
+    }
+    if (frost > 0.98 && !o.icon && f.cold !== undefined) drawCold(x, f, M);
+    const body = pathOf(M, outline(f.P, 1, 0, 0));
+    const wisps = (f.wisps || []).map((d) => wispPath(M, d, 1));
+    x.lineJoin = "round"; x.lineCap = "round"; x.strokeStyle = paint("line"); x.lineWidth = lw * 2;
+    if (!o.icon) { x.save(); x.translate(0, U * 0.05); x.stroke(body); x.restore(); }
+    x.stroke(body);
+    wisps.forEach((p, i) => { x.lineWidth = lw * 1.3 * clamp(f.wisps[i].scale * 1.5, 0, 1); x.stroke(p); });
+    x.fillStyle = paint("out"); x.fill(body);
+    x.fillStyle = paint("inn"); wisps.forEach((p) => x.fill(p));
+    if (f.ash < 0.92) LAYERS.forEach((l, j) => {
+      x.fillStyle = paint(l.c);
+      x.fill(pathOf(M, outline(f.lag[j], l.s, l.lift, l.ph)));
+    });
+    if (f.ember > 0.02) { // a warm heart, seen through ash or ice
+      x.save(); x.globalAlpha = clamp(f.ember * 1.4, 0, 1);
+      const P = Object.assign({}, f.P, { licks: [], rip: 0, H: Math.max(f.P.H, 0.34) * 0.72, W: f.P.W * 0.9 });
+      x.fillStyle = "#FF6A24"; x.fill(pathOf(M, outline(P, 0.58, 0.06, 0)));
+      x.fillStyle = "#FFC24A"; x.fill(pathOf(M, outline(P, 0.3, 0.1, 0)));
+      x.restore();
+    }
+    if (frost > 0.02 && !o.icon) drawFrost(x, f, M, body);
+  }
+  /* His note, 10 Nov 2026: "Once it freezes there should be some slight animation of cold air ... Minimal, should look good and
+   * polished." Cold air sinks: a few faint strands slide off the foot of the ice and spread along the ground, fading as they go.
+   * All of it is behind the fire and below its middle, never over it (his older rule: no overlay on the frozen fire). */
+  function drawCold(x, f, M) {
+    const P = f.P, U = M.U, t = f.cold, base = W0 * P.W;
+    x.save();
+    // Soft puffs of cold fog roll off the foot of the ice on both sides, spread along the ground and fade: no lines, no edges.
+    for (let i = 0; i < 10; i++) {
+      const u = ((t / 4.8) + i / 10) % 1, side = i % 2 ? 1 : -1, k = Math.pow(bump(u), 0.8), lane = (i >> 1) % 3;
+      if (k < 0.02) continue;
+      const fx = P.x + side * (base * 0.35 + (0.25 + 1.0 * u) * (0.75 + 0.2 * lane)), fy = 0.05 + 0.1 * Math.sin(Math.PI * u) * (0.7 + 0.3 * lane);
+      const r = U * (0.3 + 0.38 * u), cxp = M.X(fx), cyp = M.Y(fy);
+      const g = x.createRadialGradient(cxp, cyp, 0, cxp, cyp, r * 2.2);
+      g.addColorStop(0, "rgba(206,234,255," + 0.15 * k + ")"); g.addColorStop(0.55, "rgba(206,234,255," + 0.06 * k + ")"); g.addColorStop(1, "rgba(206,234,255,0)");
+      x.fillStyle = g; x.beginPath(); x.ellipse(cxp, cyp, r * 2.2, r * 0.75, 0, 0, TAU); x.fill();
+    }
+    const breathe = 0.5 + 0.5 * Math.sin(t * 1.6), cxp = M.X(P.x), cyp = M.Y(0.04), rr = U * base * (1.25 + 0.08 * breathe);
+    const g = x.createRadialGradient(cxp, cyp, 0, cxp, cyp, rr);
+    g.addColorStop(0, "rgba(226,243,255," + (0.12 + 0.05 * breathe) + ")"); g.addColorStop(1, "rgba(226,243,255,0)");
+    x.fillStyle = g; x.beginPath(); x.ellipse(cxp, cyp, rr, rr * 0.3, 0, 0, TAU); x.fill(); // the cold pooling under it
+    x.restore();
+  }
+  // What makes it read as frozen solid: light running along the flow, cracks when it thaws. All of it inside the fire's own shape.
+  function drawFrost(x, f, M, body) {
+    const P = f.P, U = M.U;
+    x.save();
+    x.clip(body);
+    const line = (from, to, off, w, a) => {
+      x.beginPath();
+      for (let i = 0; i <= 18; i++) {
+        const v = lerp(from, to, i / 18), px = spine(P, v) + off * prof(v) * W0 * P.W, py = P.y + CAP + v * LEN * P.H;
+        if (i) x.lineTo(M.X(px), M.Y(py)); else x.moveTo(M.X(px), M.Y(py));
+      }
+      x.lineWidth = w * U; x.strokeStyle = "rgba(255,255,255," + a * clamp(f.frost * 2 - 1, 0, 1) + ")"; x.lineCap = "round"; x.stroke();
+    };
+    line(0.1, 0.62, -0.62, 0.075, 0.75);
+    line(0.3, 0.8, -0.3, 0.04, 0.55);
+    line(0.14, 0.42, 0.56, 0.05, 0.4);
+    if (f.sheen > -8) { // light sliding up the ice
+      const k = clamp(f.sheen, 0, 1); line(clamp(k - 0.13, 0, 1), clamp(k + 0.13, 0, 1), -0.05, 0.11, 0.5 * bump(k));
+    }
+    // His note, 10 Nov 2026: the cracks "should appear uneven ... Only a few cracks here and there rather than coming from the
+    // centre". Each heartbeat opens one or two more, each its own jagged line in its own place, growing out from where it starts.
+    if (f.crack > 0.01 && f.cracks) {
+      x.lineJoin = "round"; x.lineCap = "round";
+      const at = (v, off) => [M.X(spine(P, v) + off * prof(v) * W0 * P.W), M.Y(P.y + CAP + v * LEN * P.H)];
+      f.cracks.forEach((c) => {
+        const grow = clamp((f.crack - c.from) / 0.22, 0, 1);
+        if (grow <= 0) return;
+        const pts = c.pts.map(([v, off]) => at(v, off)), n = (pts.length - 1) * grow;
+        x.beginPath(); x.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i <= Math.ceil(n); i++) { const k = Math.min(1, n - (i - 1)), a = pts[i - 1], b = pts[i]; x.lineTo(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k); }
+        // A crack in ice: a dark line with light catching its edge, so it shows on the pale heart and the deep blue alike.
+        x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = Math.max(2, U * (c.w + 0.03)); x.stroke();
+        x.strokeStyle = "rgba(18,52,104,.9)"; x.lineWidth = Math.max(1.1, U * c.w); x.stroke();
+      });
+    }
+    x.restore();
+  }
+
+  // Cracks for one thaw: four or five jagged lines in different parts of the ice, of different lengths, a few with a branch.
+  // Points are [height up the fire 0-1, side -1 to 1]; "from" is how far into the thaw each one opens.
+  function makeCracks() {
+    const n = 4 + (Math.random() < 0.5 ? 1 : 0), out = [];
+    const spots = [[0.18, -0.45], [0.3, 0.42], [0.5, -0.2], [0.62, 0.3], [0.4, 0.05], [0.72, -0.15]].sort(() => Math.random() - 0.5).slice(0, n);
+    spots.forEach(([v0, o0], i) => {
+      const pts = [[v0, o0]], steps = 2 + Math.floor(Math.random() * 3);
+      let v = v0, o = o0, dir = rnd(0, TAU);
+      for (let k = 0; k < steps; k++) {
+        dir += rnd(-0.9, 0.9); const len = rnd(0.05, 0.13);
+        v = clamp(v + Math.sin(dir) * len, 0.06, 0.86); o = clamp(o + Math.cos(dir) * len * 2.2, -0.82, 0.82); pts.push([v, o]);
+      }
+      out.push({ pts: pts, w: rnd(0.04, 0.06), from: [0.04, 0.36, 0.38, 0.7, 0.72, 0.9][i] || 0.9 });
+      if (Math.random() < 0.35) { const [bv, bo] = pts[1]; out.push({ branch: true, pts: [[bv, bo], [clamp(bv + rnd(-0.08, 0.08), 0.06, 0.86), clamp(bo + rnd(-0.25, 0.25), -0.82, 0.82)]], w: 0.034, from: Math.min(0.95, out[out.length - 1].from + 0.12) }); }
+    });
+    return out;
+  }
+
+  // One clock for every live flame on the page.
+  const LIVE = new Set();
+  let raf = 0, last = 0;
+  function loop(now) {
+    raf = 0;
+    const dt = clamp((now - last) / 1000, 0, 0.05);
+    last = now;
+    LIVE.forEach((f) => {
+      if (!f.el.isConnected) { if (f.seenOnPage) f.destroy(); return; }
+      f.seenOnPage = true;
+      if (dt > 0 && !f.manual) { try { f.step(dt); if (f.onScreen !== false) f.render(); } catch (e) { if (!f.failed) { f.failed = true; console.error(e); } } }
+    });
+    if (LIVE.size) raf = requestAnimationFrame(loop);
+  }
+  function wake() { if (!raf && LIVE.size) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+
+  // ---- the flame --------------------------------------------------------------------------
+  function Flame(opts) {
+    opts = opts || {};
+    const size = opts.size || 160;
+    this.size = size;
+    this.U = size / 2.6;
+    this.state = MOOD[opts.state] ? opts.state : "lit";
+    this.tier = clamp(opts.tier | 0, 0, 4);
+    this.manual = !!opts.manual;
+    this.dpr = Math.min(opts.dpr || root.devicePixelRatio || 1, 2);
+    this.el = document.createElement("span");
+    this.el.className = "ru-flame ru-fire";
+    this.el.dataset.state = this.state;
+    this.el.style.width = Math.round(size * 0.84) + "px";
+    this.el.style.height = Math.round(size) + "px";
+    this.el.setAttribute("aria-hidden", "true");
+    const cv = document.createElement("canvas");
+    cv.className = "ru-fire-cv";
+    this.S = Math.round(size * 2.3);
+    this.ground = this.S * 0.8;
+    cv.style.width = this.S + "px"; cv.style.height = this.S + "px";
+    cv.style.left = "calc(50% - " + this.S / 2 + "px)";
+    cv.style.bottom = -Math.round(this.S * 0.2) + "px";
+    this.cv = cv;
+    this.x = cv.getContext("2d");
+    this.el.appendChild(cv);
+
+    const m = MOOD[this.state], tr = TIER[this.tier], lit = this.state === "lit";
+    this.t = Math.random() * 40;
+    this.s1 = rnd(0, TAU); this.s2 = rnd(0, TAU);
+    this.H = sp(m.h * (lit ? tr.h : 1));
+    this.W = sp(m.w * (lit ? tr.w : 1));
+    this.lean = sp(this.state === "frozen" ? rnd(0.18, 0.34) * coin() : 0);
+    this.moves = []; this.licks = []; this.wisps = []; this.parts = [];
+    this.p = { energy: m.energy, tempo: m.tempo, frost: m.frost, ash: m.ash, ember: m.ember, dim: m.dim, gold: lit ? tr.gold : 0, glow: 0, sheen: -9, crack: 0, shiver: 0 };
+    this.scene = null;
+    this.ov = {};
+    this.nextMove = rnd(0.2, 0.6); this.nextLick = rnd(0.05, 0.3); this.nextWisp = 0.3; this.nextSheen = rnd(1.2, 2.6);
+    this.acc = { ember: 0, smoke: 0, vapor: 0, s: 0 };
+    this.still = !!opts.still || !!(root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    try { this.render(); } catch (e) { /* the next frame tries again */ }
+    if (this.still) return;
+    if (!this.manual) {
+      LIVE.add(this); wake();
+      if (root.IntersectionObserver) {
+        this.io = new IntersectionObserver((e) => { this.onScreen = e[e.length - 1].isIntersecting; });
+        this.io.observe(this.el);
+      }
+    }
+    // It shies away from a pointer that comes close.
+    this.onMove = (e) => {
+      const r = this.el.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / Math.max(r.width, 1), dy = (e.clientY - (r.top + r.height / 2)) / Math.max(r.height, 1);
+      this.lean.t = -clamp(dx, -1, 1) * clamp(1.5 - Math.hypot(dx, dy), 0, 1) * 0.42;
+    };
+    if (root.matchMedia && root.matchMedia("(pointer: fine)").matches) root.addEventListener("pointermove", this.onMove, { passive: true });
+  }
+
+  Flame.prototype.set = function (state, tier) {
+    if (!MOOD[state]) return;
+    this.state = state;
+    if (tier !== undefined) this.tier = clamp(tier | 0, 0, 4);
+    this.el.dataset.state = state;
+    if (this.still) {
+      const m = MOOD[state], tr = TIER[this.tier], lit = state === "lit", p = this.p;
+      this.H.x = this.H.t = m.h * (lit ? tr.h : 1); this.W.x = this.W.t = m.w * (lit ? tr.w : 1);
+      p.frost = m.frost; p.ash = m.ash; p.ember = m.ember; p.dim = m.dim; p.gold = lit ? tr.gold : 0;
+      try { this.render(); } catch (e) { /* nothing to show */ }
+    }
+  };
+
+  // A scene: a timeline, resolved by the clock or, if no frames come, by a timer.
+  Flame.prototype.play = function (kind, dur, to) {
+    if (this.scene && this.scene.resolve) this.scene.resolve();
+    this.scene = null;
+    return new Promise((resolve) => {
+      if (this.still || this.dead) { this.set(to); setTimeout(resolve, this.dead ? 0 : 450); return; }
+      let done = false;
+      const finish = () => { if (done) return; done = true; if (this.scene && this.scene.kind === kind) { this.scene = null; this.set(to); } resolve(); };
+      this.scene = { kind: kind, t: 0, dur: dur, fired: {}, to: to, resolve: finish };
+      setTimeout(finish, dur * 1000 + 200);
+      wake();
+    });
+  };
+  Flame.prototype.once = function (name, at) {
+    const s = this.scene;
+    if (!s || s.fired[name] || s.t < at) return false;
+    s.fired[name] = true;
+    return true;
+  };
+  Flame.prototype.every = function (name, gap, dt) {
+    const f = this.scene.fired;
+    f[name] = (f[name] || 0) + dt;
+    if (f[name] < gap) return false;
+    f[name] = 0;
+    return true;
+  };
+  Flame.prototype.extend = function () { this.set("lit"); return this.play("extend", 4.2, "lit"); };
+  Flame.prototype.milestone = function (tier) {
+    if (tier !== undefined) this.tierNext = clamp(tier | 0, 0, 4);
+    this.set("lit");
+    return this.play("milestone", 6.4 + (this.tierNext || 0) * 0.4, "lit");
+  };
+  Flame.prototype.freeze = function () { return this.play("freeze", 5, "frozen"); };
+  Flame.prototype.thaw = function () { this.cracks = makeCracks(); return this.play("thaw", 4.2, "lit"); };
+  Flame.prototype.breakDown = function () { return this.play("break", 5.4, "broken"); };
+  Flame.prototype.relight = function () { return this.play("relight", 3.8, "lit"); };
+  Flame.prototype.tap = function () {
+    if (this.still || this.dead) return;
+    wake();
+    if (this.state === "frozen") { this.p.ember = Math.min(0.6, this.p.ember + 0.3); this.p.sheen = 0; return; }
+    if (this.state === "broken") { this.p.ember = Math.min(1, this.p.ember + 0.5); this.burst("spark", 5, { y: 0.4 }); return; }
+    // It leaps at your finger.
+    this.add("hop", { a: rnd(0.8, 1.05), d: 0.95, dir: coin(), s: rnd(0.1, 0.3) });
+    this.add("swirl", { a: 0.7, d: 1.1 });
+    this.addLick({ a: 0.75, side: coin() });
+    this.after(0.25, () => this.burst("spark", 9));
+    this.p.glow = 0.18;
+  };
+  // A streak freeze earned: a breath of cold round the fire.
+  Flame.prototype.kiss = function () { if (!this.still && !this.dead) this.burst("vapor", 14); };
+  Flame.prototype.destroy = function () {
+    this.dead = true;
+    LIVE.delete(this);
+    if (this.io) this.io.disconnect();
+    if (this.onMove) root.removeEventListener("pointermove", this.onMove);
+    if (this.scene && this.scene.resolve) this.scene.resolve();
+  };
+
+  // ---- what it does -------------------------------------------------------------------------
+  Flame.prototype.add = function (k, o) { this.moves.push(Object.assign({ k: k, t0: this.t, d: 1, a: 1, dir: 1, s: 0 }, o)); };
+  Flame.prototype.after = function (sec, fn) { (this.q = this.q || []).push({ at: sec, fn: fn }); };
+  Flame.prototype.addLick = function (o) {
+    o = o || {};
+    if (this.licks.filter((l) => this.t < l.t0 + l.d).length >= 2) return;
+    // One side at a time: a pair standing left and right looks like a campfire.
+    const live = this.licks.find((l) => this.t < l.t0 + l.d), lean = this.lean.x;
+    const side = o.side || (live ? live.side : (this.lastSide ? -this.lastSide : (lean ? Math.sign(lean) : coin())));
+    this.lastSide = side;
+    this.licks.push({ side: live ? live.side : side, t0: this.t, d: o.d || rnd(0.75, 1.15), c0: rnd(0.34, 0.5), rise: rnd(0.28, 0.4), w: rnd(0.16, 0.22), a: o.a || rnd(0.2, 0.36) });
+  };
+  Flame.prototype.spawn = function (o) { if (this.parts.length < 150) this.parts.push(Object.assign({ age: 0, life: 1, x: 0, y: 0, vx: 0, vy: 0, g: 0, r: 0.03, drag: 0, rot: 0, spin: 0 }, o)); };
+  Flame.prototype.burst = function (kind, n, a) {
+    a = a || {};
+    const P = this.P || {}, H = (P.H || this.H.x) * LEN + CAP, base = P.x || 0, y0 = P.y || 0;
+    for (let i = 0; i < n; i++) {
+      if (kind === "spark") { // a hot fleck thrown off, drawn as a short streak along its way
+        const ang = rnd(-0.6, 0.6), v = rnd(1.8, a.speed || 4);
+        this.spawn({ k: "spark", col: Math.random() < 0.5 ? "#FFC52E" : "#FF9A1F", x: base + rnd(-0.5, 0.5), y: y0 + (a.y !== undefined ? a.y : H * rnd(0.45, 0.95)), vx: Math.sin(ang) * v, vy: Math.cos(ang) * v, g: -3.2, drag: 0.9, r: rnd(0.02, 0.038), life: rnd(0.45, 0.95) });
+      } else if (kind === "ember") { // drifts up on the heat, swaying
+        this.spawn({ k: "ember", col: Math.random() < 0.55 ? "#FF8A12" : "#FFC52E", x: base + rnd(-0.6, 0.6), y: y0 + H * rnd(0.25, 0.8), vx: rnd(-0.2, 0.2), vy: rnd(0.85, 1.5), r: rnd(0.022, 0.044), life: rnd(0.8, 1.6), wob: rnd(0, 6) });
+      } else if (kind === "gather") { // embers drawn in before a leap
+        const ang = rnd(0, TAU), R = rnd(1.1, 1.8);
+        this.spawn({ k: "gather", col: Math.random() < 0.5 ? "#FF9A1F" : "#FFC52E", x0: Math.cos(ang) * R, y0: 0.9 + Math.sin(ang) * R, r: rnd(0.025, 0.045), life: rnd(0.3, 0.5) });
+      } else if (kind === "vapor") { // cold breath, sinking and spreading
+        this.spawn({ k: "vapor", x: rnd(-1, 1), y: rnd(0.1, H * 0.7), vx: rnd(-0.16, 0.16), vy: rnd(-0.22, -0.04), r: rnd(0.16, 0.3), grow: 0.22, life: rnd(1.4, 2.4) });
+      } else if (kind === "shard") {
+        const ang = rnd(0, TAU), v = rnd(2, 4.6), s = rnd(0.1, 0.24), pts = [[s * rnd(1.4, 2.2), 0], [-s * rnd(0.2, 0.6), s * rnd(0.34, 0.6)], [-s * rnd(0.7, 1.2), -s * rnd(0.1, 0.4)]];
+        this.spawn({ k: "shard", x: rnd(-0.8, 0.8), y: rnd(0.1, H), vx: Math.cos(ang) * v, vy: Math.sin(ang) * v * 0.8 + 1.1, g: -7, drag: 0.15, life: rnd(0.8, 1.4), rot: rnd(0, 6), spin: rnd(-9, 9), pts: pts });
+      } else if (kind === "drip") {
+        this.spawn({ k: "drip", x: rnd(-0.7, 0.7), y: rnd(0.3, H * 0.9), vx: rnd(-0.15, 0.15), vy: rnd(-0.3, 0.2), g: -7.5, r: rnd(0.035, 0.065), life: rnd(0.45, 0.9) });
+      }
+    }
+  };
+  Flame.prototype.puff = function (big) { this.spawn({ k: "smoke", x: rnd(-0.05, 0.05), y: this.H.x * LEN + CAP, vx: rnd(-0.08, 0.08), vy: rnd(0.7, 1.05), r: big ? rnd(0.14, 0.22) : rnd(0.09, 0.15), grow: 0.2, life: rnd(1.5, 2.5) }); };
+
+  // A piece of its character: chosen at random, never the same twice running.
+  const REPERTOIRE = [["hop", 4], ["dive", 3], ["sway", 4], ["bend", 3], ["curl", 3], ["swirl", 3], ["shimmy", 1]];
+  Flame.prototype.gesture = function (nervous) {
+    const moves = REPERTOIRE.filter((m) => m[0] !== this.lastMove && (!nervous || m[0] !== "hop"));
+    let r = Math.random() * moves.reduce((s, m) => s + m[1], 0), k = "sway";
+    for (const m of moves) { r -= m[1]; if (r <= 0) { k = m[0]; break; } }
+    this.lastMove = k;
+    const d = coin();
+    if (k === "hop") this.add("hop", { a: rnd(0.45, 0.95), d: rnd(0.85, 1.15), dir: d, s: rnd(0.08, 0.3) });
+    else if (k === "dive") this.add("dive", { a: rnd(0.3, 0.46), d: rnd(0.8, 1.15) });
+    else if (k === "sway") this.add("sway", { a: rnd(0.3, 0.55), d: rnd(0.9, 1.3), dir: d });
+    else if (k === "bend") this.add("bend", { a: rnd(0.26, 0.46), d: rnd(0.9, 1.3), dir: d });
+    else if (k === "curl") this.add("curl", { a: rnd(0.4, 0.75), d: rnd(0.9, 1.3), dir: d });
+    else if (k === "swirl") this.add("swirl", { a: rnd(0.6, 1), d: rnd(1, 1.4) });
+    else this.add("shimmy", { a: rnd(0.12, 0.22), d: 0.8 });
+  };
+
+  // ---- each frame -----------------------------------------------------------------------------
+  Flame.prototype.step = function (dt) {
+    const p = this.p, ov = (this.ov = {});
+    if (this.q) this.q = this.q.filter((j) => { j.at -= dt; if (j.at <= 0) { j.fn(); return false; } return true; });
+    if (this.scene) this.runScene(dt);
+    const m = MOOD[this.state], tr = TIER[this.tier], lit = this.state === "lit"; // read after the scene: its last frame may change the mood
+    const a = (k, base) => (ov[k] !== undefined ? ov[k] : base);
+    const inFire = !this.scene ? lit : ov.lit !== undefined ? ov.lit : false;
+    p.frost = ov.frost !== undefined ? ov.frost : towards(p.frost, m.frost, 4, dt);
+    p.ash = ov.ash !== undefined ? ov.ash : towards(p.ash, m.ash, 3, dt);
+    p.dim = ov.dim !== undefined ? ov.dim : towards(p.dim, inFire ? 0 : m.dim, 6, dt);
+    p.gold = ov.gold !== undefined ? ov.gold : towards(p.gold, inFire ? tr.gold : 0, 2.2, dt);
+    p.ember = ov.ember !== undefined ? ov.ember : towards(p.ember, m.ember, 5, dt);
+    if (p.tempo > 0.02) p.energy = towards(p.energy, a("energy", m.energy), 4, dt); // ice holds exactly the shape it caught
+    p.tempo = towards(p.tempo, a("tempo", m.tempo), ov.tempoRate || 4, dt);
+    if (p.tempo < 0.004 && a("tempo", m.tempo) === 0) p.tempo = 0;
+    p.glow = Math.max(0, p.glow - dt * 0.9);
+    p.crack = ov.crack !== undefined ? ov.crack : towards(p.crack, 0, 6, dt);
+    p.shiver = towards(p.shiver, ov.shiver || 0, 8, dt);
+    this.cold = (this.cold || 0) + dt;
+    this.t += dt * p.tempo;
+    this.H.t = a("h", m.h * (inFire ? tr.h : 1));
+    this.W.t = a("w", m.w * (inFire ? tr.w : 1));
+    if (p.tempo > 0.02) { spring(this.H, 90, 11, dt); spring(this.W, 80, 11, dt); spring(this.lean, 26, 9, dt); } // ice stops everything
+    // Finished moves and licks fall away.
+    this.moves = this.moves.filter((g) => this.t < g.t0 + g.d + 0.4);
+    this.licks = this.licks.filter((l) => this.t < l.t0 + l.d + 0.4);
+    this.P = this.pose(this.t);
+    // The little flames that have broken away.
+    this.wisps = this.wisps.filter((d) => { d.age += dt; const u = d.age / d.life; d.scale = bump(Math.pow(Math.min(1, u), 0.6)); d.vx *= 1 - dt * 0.9; d.vx += Math.sin(d.age * 7 + d.wob) * dt * 0.9; d.vy += dt * 0.5; d.x += d.vx * dt; d.y += d.vy * dt; return u < 1; });
+    if (!this.scene) this.idle(dt);
+    else if (ov.lively) this.idle(dt, true);
+    this.parts.forEach((q) => {
+      q.age += dt;
+      q.vy += q.g * dt; if (q.drag) { const r = 1 - q.drag * dt; q.vx *= r; q.vy *= r; }
+      q.x += q.vx * dt; q.y += q.vy * dt; q.rot += q.spin * dt;
+      if (q.k === "ember") q.x += Math.sin(q.age * 5 + q.wob) * 0.42 * dt;
+      if (q.k === "smoke" || q.k === "vapor") { q.r += (q.grow || 0) * dt; if (q.k === "smoke") q.x += Math.sin(q.y * 3.2 + this.t * 1.6) * 0.3 * dt; }
+    });
+    this.parts = this.parts.filter((q) => q.age < q.life);
+  };
+  // Where everything is at time t: a plain sum of smooth curves.
+  Flame.prototype.sum = function (t) {
+    const o = { h: 0, w: 0, lean: 0, curl: 0, y: 0, x: 0, wave: 0 };
+    for (const g of this.moves) { const u = (t - g.t0) / g.d; if (u > 0 && u < 1) MOVE[g.k](u, g, o); }
+    return o;
+  };
+  Flame.prototype.pose = function (t) {
+    const o = this.sum(t), b = this.sum(t - TRAIL), p = this.p, E = p.energy;
+    const H = this.H.x * (1 + (o.h < 0 ? soft(o.h, 0.26) : soft(o.h, 0.42))), W = this.W.x * (1 + soft(o.w, 0.2)), wave = 1 + soft(o.wave, 1.1);
+    const sh = p.shiver > 0.002 ? Math.sin(performance.now() * 0.05) * p.shiver * 0.012 : 0;
+    const k = Math.min(1, E + 0.3), lean = (q) => soft(this.lean.x + q.lean, 0.72) * k, curl = (q, at) => soft(q.curl + Math.sin(at * 1.05 + this.s1) * 0.32 * E, 0.8);
+    return {
+      T: t, y: 0, x: soft(o.x, 0.42) + sh, tx: soft(b.x, 0.42) + sh, H: H, W: W * Math.sqrt(clamp(this.H.x / Math.max(H, 0.1), 0.7, 1.12)),
+      lean: lean(o), tl: lean(b), curl: curl(o, t), tc: curl(b, t - TRAIL),
+      a1: 0.15 * E * wave * Math.min(H, 1.2), a2: 0.085 * E * wave * Math.min(H, 1.2), s1: this.s1, s2: this.s2,
+      rip: 0.022 + 0.03 * E * wave, licks: this.licks, lickK: clamp(E, 0, 1.2) * Math.min(1, H * 1.1)
+    };
+  };
+  // A plain picture of the moment, for drawing and for working things out.
+  Flame.prototype.snap = function () {
+    const P = this.P || this.pose(this.t), p = this.p, tempo = Math.max(p.tempo, 0.05);
+    const lag = LAYERS.map((l, j) => this.pose(this.t - (0.05 + j * 0.05) * Math.min(1.4, tempo)));
+    lag.forEach((q) => { const dx = P.x - q.x; q.x += dx; q.tx += dx; q.y = P.y; });
+    return { P: P, lag: lag, wisps: this.wisps, ash: p.ash, ember: p.ember, frost: p.frost, sheen: p.sheen, crack: p.crack, cracks: this.cracks, cold: this.cold };
+  };
+  Flame.prototype.tipPoint = function () { const q = outline(this.P || this.pose(this.t), 1, 0, 0); return q.pts[q.tip].slice(); };
+  Flame.prototype.outlinePoints = function () { return outline(this.P || this.pose(this.t), 1, 0, 0); };
+
+  Flame.prototype.idle = function (dt, inScene) {
+    const st = inScene ? "lit" : this.state, p = this.p, tr = TIER[this.tier];
+    this.nextMove -= dt; this.nextLick -= dt; this.nextWisp -= dt; this.nextSheen -= dt;
+    if (st === "lit" || st === "risk") {
+      const nervous = st === "risk";
+      if (this.nextLick <= 0) { this.addLick(nervous ? { a: rnd(0.2, 0.36) } : undefined); this.nextLick = rnd(0.38, 0.85); }
+      if (this.nextMove <= 0) { this.gesture(nervous); this.nextMove = nervous ? rnd(0.35, 0.7) : rnd(0.38, 0.8); }
+      this.acc.ember += dt * 3 * tr.embers * (nervous ? 0.5 : 1);
+      while (this.acc.ember > 1) { this.acc.ember -= 1; this.burst("ember", 1); }
+      if (this.nextWisp <= 0) { // a little flame breaks off the tip
+        const tip = this.tipPoint();
+        this.wisps.push({ x: tip[0], y: tip[1] - 0.02, vx: this.P.lean * 0.5 + rnd(-0.16, 0.16), vy: rnd(1.4, 2), r: rnd(0.05, 0.085), scale: 0, age: 0, life: rnd(0.6, 0.95), wob: rnd(0, 6) });
+        this.nextWisp = rnd(0.5, 1.2);
+      }
+    } else if (st === "dozing") {
+      // Heavy and half asleep: slow breaths, and now and then a stir.
+      if (this.nextMove <= 0) { this.add(Math.random() < 0.6 ? "sway" : "bend", { a: rnd(0.14, 0.24), d: rnd(1.8, 2.6), dir: coin() }); this.nextMove = rnd(1.4, 2.6); }
+      if (this.nextLick <= 0) { this.addLick({ a: rnd(0.14, 0.22), d: rnd(1.5, 2.1) }); this.nextLick = rnd(1.6, 3); }
+    } else if (st === "frozen") {
+      if (this.nextSheen <= 0) { p.sheen = 0; this.nextSheen = rnd(2.8, 5.2); }
+      p.ember = 0.06 + Math.pow(Math.max(0, Math.sin(performance.now() / 570)), 22) * 0.2;
+    } else if (st === "broken") {
+      this.acc.smoke += dt * 2.2;
+      while (this.acc.smoke > 1) { this.acc.smoke -= 1; if (Math.sin(this.t * 1.6) > -0.2) this.puff(); }
+      p.ember = 0.26 + Math.sin(this.t * 3) * 0.1;
+      if (this.nextMove <= 0) { this.add("rise", { a: 0.4, d: 0.9 }); this.burst("spark", 2, { y: 0.4, speed: 2 }); this.nextMove = rnd(1.4, 3.2); } // it still tries
+    }
+    if (p.sheen > -8) { p.sheen += dt * 0.7; if (p.sheen > 1.2) p.sheen = -9; }
+  };
+
+  Flame.prototype.runScene = function (dt) {
+    const s = this.scene, ov = this.ov, p = this.p;
+    s.t += dt;
+    const t = s.t;
+    if (this.once("__end", s.dur)) { const r = s.resolve; r(); return; }
+    const k = s.kind, tr = TIER[this.tier];
+    const leap = (a, d, dir, sp2) => this.add("hop", { a: a, d: d, dir: dir || 0, s: sp2 || 0 });
+    if (k === "extend") {
+      if (t < 0.5) { ov.h = lerp(0.72, 0.52, ease(t / 0.5)); ov.w = 1.14; ov.energy = 0.3; ov.dim = lerp(0.72, 0.2, t / 0.5); ov.lit = false; ov.shiver = 0.5 + t * 1.2; if (this.every("s", 0.02, dt)) this.burst("gather", 1); }
+      else ov.lit = true;
+      if (this.once("launch", 0.46)) { leap(1.25, 1.15); this.add("swirl", { a: 1, d: 1.3 }); }
+      if (this.once("sparks", 0.72)) { p.glow = 0.26; this.burst("spark", 11, { speed: 4.8 }); this.burst("ember", 12); }
+      if (t >= 0.5 && t < 1.3) { ov.h = 1.28; ov.w = 0.92; ov.energy = 1.3; ov.tempo = 1.3; }
+      if (this.once("d1", 1.7)) leap(0.72, 0.95, -1, 0.34);
+      if (this.once("d2", 2.4)) leap(0.82, 0.95, 1, 0.38);
+      if (this.once("d3", 3.05)) this.add("curl", { a: 0.8, d: 1.1, dir: coin() });
+      if (t >= 1.3) { ov.lively = true; ov.energy = 1.15; ov.tempo = 1.15; }
+    } else if (k === "milestone") {
+      const lv = this.tierNext || 0, end = s.dur;
+      ov.lit = true;
+      if (t < 0.7) { ov.h = lerp(0.96, 0.54, ease(t / 0.7)); ov.w = 1.14; ov.energy = 0.3; ov.shiver = 0.4 + t * 0.6; if (this.every("s", 0.012, dt)) this.burst("gather", 2); }
+      if (this.once("l1", 0.62)) { leap(1.15, 1.1); this.add("swirl", { a: 1, d: 1.2 }); }
+      if (this.once("f1", 0.9)) { p.glow = 0.26; this.burst("spark", 12, { speed: 4.8 }); }
+      if (t >= 0.7 && t < 1.25) { ov.h = 1.28; ov.w = 0.92; ov.energy = 1.3; ov.tempo = 1.35; ov.gold = 0.5; }
+      if (t >= 1.25 && t < 1.85) { ov.h = lerp(1.15, 0.56, ease(seg(1.25, 1.85, t))); ov.w = 1.12; ov.gold = lerp(0.5, 0.75, seg(1.25, 1.85, t)); ov.energy = 0.5; ov.shiver = 0.5; if (t > 1.5 && this.every("s", 0.012, dt)) this.burst("gather", 2); }
+      if (this.once("l2", 1.78)) { leap(1.2, 1.25); this.add("swirl", { a: 1.2, d: 1.5 }); }
+      if (this.once("f2", 2.08)) { p.glow = 0.3; this.burst("spark", 20 + lv * 3, { speed: 5.6 }); this.burst("ember", 26); }
+      if (t >= 1.85 && t < 2.6) { ov.h = 1.3; ov.w = 0.94; ov.energy = 1.4; ov.gold = 1; ov.tempo = 1.4; }
+      if (t >= 2.6 && t < end - 1.2) { ov.h = 1.28 + Math.sin(t * 4.2) * 0.04; ov.w = 1.02; ov.gold = 1; ov.tempo = 1.25; ov.energy = 1.3; ov.lively = true; if (this.every("c", 0.16, dt)) this.burst("spark", 1, { speed: 4.6 }); }
+      if (this.once("l3", 3.6) && lv >= 2) { leap(0.9, 1, coin(), 0.3); this.burst("ember", 18); }
+      if (t >= end - 1.2) { const q = seg(end - 1.2, end, t); ov.gold = lerp(1, TIER[lv].gold, q); ov.h = lerp(1.28, TIER[lv].h, ease(q)); ov.lively = true; ov.energy = 1.05; }
+      if (t >= end - 0.05 && this.tierNext !== undefined) this.tier = this.tierNext;
+    } else if (k === "freeze") {
+      if (t < 0.9) { ov.lit = true; ov.energy = 1.25; ov.tempo = lerp(1, 1.5, t / 0.9); ov.lively = true; ov.frost = 0; ov.ember = 0; ov.shiver = seg(0.15, 0.9, t) * 1.1; }
+      else {
+        // Frost climbs from the feet; the higher it gets the slower the fire goes, until it stops mid-move.
+        const q = seg(0.9, 3.4, t);
+        ov.frost = Math.pow(q, 0.82); ov.tempo = 1.1 * (1 - ease(seg(0.3, 0.98, q))); ov.tempoRate = 30; ov.energy = 1.05; ov.h = 1.08; ov.w = 1; ov.ember = 0.1; ov.lit = true; ov.shiver = (1 - q) * 0.6;
+      }
+      if (this.once("last", 1.3)) { this.add("sway", { a: 0.55, d: 1.7, dir: coin() }); this.add("rise", { a: 0.2, d: 1.8 }); this.addLick({ a: 0.7, d: 1.8 }); } // caught in the middle of one last move
+      if (this.once("set", 3.4)) p.sheen = 0;
+      if (t >= 3.4) { ov.frost = 1; ov.tempo = 0; ov.tempoRate = 30; ov.energy = 1.05; ov.ember = 0.08 + Math.pow(Math.max(0, Math.sin((t - 3.9) * 3)), 8) * 0.34; }
+      if (p.sheen > -8) { p.sheen += dt * 0.7; if (p.sheen > 1.2) p.sheen = -9; }
+    } else if (k === "thaw") {
+      if (t < 1.5) {
+        // Three heartbeats from inside; each one spreads the cracks.
+        const beats = [0.28, 0.76, 1.22]; let e = 0.14;
+        beats.forEach((b, i) => { const x = t - b; if (x >= 0) e = Math.max(e, (0.42 + i * 0.26) * Math.exp(-x * 5)); });
+        ov.ember = Math.min(1, Math.max(e, 0.16 + 0.14 * beats.filter((b) => t > b).length)); ov.frost = 1; ov.tempo = 0; ov.tempoRate = 40; ov.energy = 0.9; ov.crack = beats.reduce((c, b) => c + ease(seg(b, b + 0.2, t)), 0) / 3; // each beat opens its cracks, growing
+        ov.shiver = t > 0.9 ? 0.6 : 0;
+      }
+      if (this.once("shatter", 1.5)) { p.glow = 0.3; this.burst("shard", 20); this.burst("spark", 6, { speed: 4.4 }); this.burst("drip", 10); leap(1.1, 1.1); this.add("swirl", { a: 1, d: 1.3 }); }
+      if (t >= 1.5) {
+        const q = seg(1.5, 4.2, t);
+        ov.lit = true; ov.frost = 1 - ease(seg(1.5, 1.75, t)); ov.ember = 0; ov.tempo = lerp(1.4, 1, q); ov.tempoRate = 16; ov.energy = 1.2; ov.lively = t > 2;
+        ov.h = t < 1.9 ? 1.26 : lerp(1.15, tr.h, ease(q));
+        if (this.once("shake", 2.5)) this.add("shimmy", { a: 0.26, d: 0.9 }); // shakes itself dry
+        if (t < 3 && this.every("d", 0.12, dt)) this.burst("drip", 2);
+      }
+    } else if (k === "break") {
+      const tryAt = (a, b, from, to) => lerp(from, to, ease(seg(a, b, t)));
+      ov.tempo = t < 3.4 ? 1.2 : 0.5;
+      if (t < 0.6) { ov.h = tryAt(0, 0.6, 1, 0.52); ov.w = 0.96; ov.energy = 0.9; ov.lit = true; ov.dim = 0.2; }
+      else if (t < 1.1) { ov.h = tryAt(0.6, 1.1, 0.52, 0.92); ov.w = 0.9; ov.energy = 1; ov.dim = 0.25; }
+      else if (t < 1.8) { ov.h = tryAt(1.1, 1.8, 0.92, 0.38); ov.w = 0.82; ov.ash = seg(1.2, 1.8, t) * 0.3; ov.dim = 0.45; ov.energy = 0.6; }
+      else if (t < 2.3) { ov.h = tryAt(1.8, 2.3, 0.38, 0.62); ov.w = 0.76; ov.ash = 0.3; ov.dim = 0.55; ov.energy = 0.65; }
+      else if (t < 3.4) { ov.h = tryAt(2.3, 3.4, 0.62, 0.26); ov.w = 0.68; ov.ash = lerp(0.3, 1, seg(2.3, 3.4, t)); ov.ember = 0.8; ov.energy = 0.3; }
+      else { ov.h = 0.3; ov.w = 0.62; ov.ash = 1; ov.ember = lerp(0.9, 0.3, seg(3.4, 5.4, t)); ov.energy = 0.08; }
+      if (this.once("t1", 0.62)) this.burst("spark", 7, { speed: 2.6 });
+      if (this.once("t2", 1.82)) this.burst("spark", 5, { speed: 2.2 });
+      if (this.once("out", 3.4)) this.puff(true);
+      if (t > 3.4 && this.every("p", 0.24, dt)) this.puff(t < 4.2);
+    } else if (k === "relight") {
+      if (t < 0.9) { ov.h = 0.3; ov.w = 0.62; ov.ash = 1; ov.tempo = 0.5; ov.energy = 0.1; ov.ember = 0.3 + 0.7 * ease(t / 0.9) * (0.7 + 0.3 * Math.sin(t * 22)); }
+      if (this.once("catch", 0.9)) this.burst("spark", 10, { y: 0.4, speed: 3 });
+      if (t >= 0.9 && t < 1.5) { const q = seg(0.9, 1.5, t); ov.ash = lerp(0.9, 0.1, q); ov.h = lerp(0.3, 0.56, q); ov.w = 0.76; ov.ember = lerp(0.9, 0, q); ov.tempo = 1.25; ov.energy = 0.7; ov.dim = 0.3; }
+      if (t >= 1.5 && t < 2.3) { ov.ash = 0; ov.lit = true; const q = seg(1.5, 2.3, t); ov.h = 0.56 + q * 0.34; ov.tempo = 1.25; ov.w = lerp(0.8, 0.98, q); ov.ember = 0; ov.energy = 1; }
+      if (this.once("hop1", 1.6)) leap(0.6, 0.9, 1, 0.22);
+      if (this.once("up", 2.18)) { leap(1.15, 1.1); this.add("swirl", { a: 1, d: 1.2 }); }
+      if (this.once("sp", 2.4)) { p.glow = 0.24; this.burst("spark", 10, { speed: 4.6 }); this.burst("ember", 10); }
+      if (t >= 2.3) { const q = seg(2.3, 3.8, t); ov.lit = true; ov.ash = 0; ov.ember = 0; ov.h = lerp(1.24, tr.h, ease(q)); ov.w = lerp(0.94, tr.w, ease(q)); ov.tempo = lerp(1.25, 1, q); ov.energy = 1.1; ov.lively = true; }
+    }
+  };
+
+  // Draws the frame.
+  Flame.prototype.render = function () {
+    if (this.dead) return;
+    const cv = this.cv, full = Math.round(this.S * this.dpr);
+    if (cv.width !== full) { cv.width = full; cv.height = full; }
+    const x = this.x, f = this.snap(), cx = this.S / 2;
+    x.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    x.clearRect(0, 0, this.S, this.S);
+    f.pal = palette(this.p); f.ice = palette(this.p, true);
+    if (this.parts.length) this.drawParts(x, cx, true);
+    drawFire(x, f, cx, this.ground, this.U);
+    if (this.parts.length) this.drawParts(x, cx, false);
+  };
+  Flame.prototype.drawParts = function (x, cx, behind) {
+    const U = this.U, gy = this.ground, X = (u) => cx + u * U, Y = (v) => gy - v * U;
+    this.parts.forEach((q) => {
+      if ((q.k === "vapor") !== behind) return;
+      const k = q.age / q.life, f = 1 - k;
+      if (q.k === "spark") { const r = q.r * U * (0.5 + f * 0.5), v = Math.hypot(q.vx, q.vy) || 1, len = clamp(v * 0.05, 0.03, 0.2) * U, dx = (q.vx / v) * len, dy = -(q.vy / v) * len; x.globalAlpha = Math.min(1, f * 2.4); x.strokeStyle = q.col; x.lineWidth = r * 1.5; x.lineCap = "round"; x.beginPath(); x.moveTo(X(q.x), Y(q.y)); x.lineTo(X(q.x) - dx, Y(q.y) - dy); x.stroke(); }
+      else if (q.k === "ember") { x.globalAlpha = Math.min(1, f * 2.2) * Math.min(1, k * 8); x.fillStyle = q.col; x.beginPath(); x.arc(X(q.x), Y(q.y), q.r * U * (0.5 + f * 0.5), 0, TAU); x.fill(); }
+      else if (q.k === "gather") { const c = 1 - Math.pow(1 - k, 3); x.globalAlpha = Math.min(1, k * 4) * (1 - k * k); x.fillStyle = q.col; x.beginPath(); x.arc(X(lerp(q.x0, 0, c)), Y(lerp(q.y0, 0.7, c)), q.r * U, 0, TAU); x.fill(); }
+      else if (q.k === "smoke") { const r = q.r * U; x.globalAlpha = Math.min(1, f * 1.5) * Math.min(1, k * 5) * 0.75; x.fillStyle = "#CFC9E2"; x.beginPath(); x.arc(X(q.x), Y(q.y), r, 0, TAU); x.arc(X(q.x) + r * 0.78, Y(q.y) + r * 0.22, r * 0.7, 0, TAU); x.arc(X(q.x) - r * 0.78, Y(q.y) + r * 0.26, r * 0.66, 0, TAU); x.fill(); }
+      else if (q.k === "vapor") { const r = q.r * U; x.globalAlpha = bump(k) * 0.3; x.fillStyle = "#D4ECFF"; x.beginPath(); x.ellipse(X(q.x), Y(q.y), r * 1.4, r * 0.62, 0, 0, TAU); x.fill(); }
+      else if (q.k === "shard") { x.save(); x.globalAlpha = Math.min(1, f * 3); x.translate(X(q.x), Y(q.y)); x.rotate(q.rot); x.beginPath(); q.pts.forEach((pt, i) => { if (i) x.lineTo(pt[0] * U, pt[1] * U); else x.moveTo(pt[0] * U, pt[1] * U); }); x.closePath(); x.fillStyle = "#CFEBFF"; x.fill(); x.lineWidth = Math.max(1, U * 0.03); x.strokeStyle = "#5FA8E8"; x.stroke(); x.restore(); }
+      else if (q.k === "drip") { x.globalAlpha = Math.min(1, f * 3); x.fillStyle = "#7CC4F4"; const r = q.r * U; x.beginPath(); x.ellipse(X(q.x), Y(q.y), r * 0.8, r * 1.3, 0, 0, TAU); x.fill(); }
+    });
+    x.globalAlpha = 1;
+  };
+
+  // ---- pictures for small places, and for the share card --------------------------------------
+  function restPose(state, tier) {
+    const st = MOOD[state] ? state : "lit", m = MOOD[st], tr = TIER[tier || 0], lit = st === "lit", E = lit ? 1 : 0.4;
+    const P = { T: 12.4, y: 0, x: 0, tx: 0, tl: lit ? 0.12 : 0.04, tc: lit ? 0.22 : 0.08, H: m.h * (lit ? tr.h : 1), W: m.w * (lit ? tr.w : 1), lean: lit ? 0.12 : 0.04, curl: lit ? 0.22 : 0.08, a1: 0.11 * E, a2: 0.05 * E, s1: 1.1, s2: 2.6, rip: 0.02, licks: [], lickK: 0 };
+    const p = { dim: m.dim, gold: lit ? tr.gold : 0, ash: m.ash, glow: 0 };
+    return { P: P, lag: LAYERS.map(() => P), wisps: [], ash: m.ash, ember: m.ember, frost: m.frost, sheen: -9, crack: 0, pal: palette(p), ice: palette(p, true) };
+  }
+  function icon(state, size, tier) {
+    const box = document.createElement("span"), w = Math.round(size * 0.84), hh = Math.round(size);
+    box.className = "ru-flame ru-flame-ico";
+    box.dataset.state = state;
+    box.style.width = w + "px";
+    box.style.height = hh + "px";
+    box.setAttribute("aria-hidden", "true");
+    const c = document.createElement("canvas"), dpr = Math.min(root.devicePixelRatio || 1, 2);
+    c.width = Math.ceil(w * dpr); c.height = Math.ceil(hh * dpr); c.style.width = w + "px"; c.style.height = hh + "px"; c.style.display = "block";
+    const x = c.getContext("2d");
+    if (x) {
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const f = restPose(state, tier), U = hh / (Math.max(f.P.H, 1) * LEN + CAP + 0.36);
+      drawFire(x, f, w / 2, hh - U * 0.2, U, { icon: true });
+    }
+    box.appendChild(c);
+    return { el: box, set: () => {}, tap: () => {}, destroy: () => {} };
+  }
+  async function paint(ctx, cx, baseY, h, state, tier) {
+    const f = restPose(state || "lit", tier || 0);
+    ctx.save();
+    drawFire(ctx, f, cx, baseY, h / 2.6);
+    ctx.restore();
+    return true;
+  }
+
+  T.Flame = {
+    create: (o) => new Flame(o),
+    icon: icon,
+    paint: paint,
+    tierOf: tierOf,
+    available: () => true,
+    // When the number should roll and the week should fill, per moment (ms from the start).
+    BEATS: { extend: [600, 1050], first: [600, 1050], milestone: [1950, 2450], thaw: [1700, 2300], relight: [2350, 2750], freeze: [3400, 3400] }
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>// Fire prototypes for Round 21's choice: three flat fires that move like a real one (tongues lick upward and break off,
+// the top moves faster than the base, the core stays steady), in the app's own colours, no dark outline.
+// Everything is a smooth function of time (quintic value noise and travelling waves): no jumps, no kicks.
+(function (root) {
+  "use strict";
+  const TAU = Math.PI * 2;
+  const hash = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const quint = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+  // Smooth 1D value noise in -1..1, continuous in value, speed and acceleration.
+  const noise = (x, s) => { const i = Math.floor(x), f = x - i; return (hash(i, s) * (1 - quint(f)) + hash(i + 1, s) * quint(f)) * 2 - 1; };
+  const fbm = (x, s) => noise(x, s) * 0.62 + noise(x * 2.13, s + 7) * 0.28 + noise(x * 4.7, s + 13) * 0.1;
+
+  const PAL = {
+    fire: ["#FF4F3A", "#FF8A1F", "#FFC93C", "#FFF1C2"],
+    ice: ["#7FC4F5", "#A9DBFF", "#D3EEFF", "#F4FBFF"]
+  };
+
+  // The width of the flame at height y (0 base .. 1 tip), before any motion: round foot, full belly, long taper.
+  const profile = (y) => {
+    if (y < 0) return 0;
+    const foot = Math.sqrt(Math.max(0, 1 - Math.pow((0.24 - Math.min(y, 0.24)) / 0.24, 2)));
+    const taper = Math.pow(Math.max(0, 1 - y), 1.15) * (1 + 0.55 * Math.sin(Math.PI * Math.min(1, y / 0.62)) * (1 - y));
+    return foot * taper;
+  };
+
+  // One flame body: its outline as left and right edges, sampled every few pixels, drawn as one smooth curve.
+  function body(t, s, o) {
+    const N = 48, L = [], R = [];
+    const H = o.h * (1 + 0.075 * fbm(t * 1.0, s + 1) + 0.03 * fbm(t * 3.4, s + 2));          // a slow heave (~1 s) with quick detail
+    const sway = 0.08 * fbm(t * 0.55, s + 3) + (o.lean || 0);                                               // slow lean
+    for (let k = 0; k <= N; k++) {
+      const y = k / N;
+      // A lick is a bulge that travels up one edge: sin(w t - k y). Each edge has its own, so they never mirror.
+      const up = (f, lam, ph) => Math.sin(TAU * (f * t - lam * y) + ph);
+      const amp = o.lick * Math.pow(y, 1.1);
+      const wl = profile(y) * (1 + amp * (0.5 * up(1 / 1.08, 1.5, s) + 0.32 * up(1 / 0.61, 2.4, s + 1.7)));
+      const wr = profile(y) * (1 + amp * (0.5 * up(1 / 0.83, 1.4, s + 2.9) + 0.32 * up(1 / 0.61, 2.2, s + 4.1)));
+      const dx = (sway * y * y + 0.05 * Math.pow(y, 1.6) * fbm(t * 2.4 - y * 1.3, s + 5)) * o.h; // the top trails the base
+      const w = o.w * 0.5;
+      L.push([o.cx + dx - wl * w, o.by - y * H]);
+      R.push([o.cx + dx + wr * w, o.by - y * H]);
+    }
+    return { L: L, R: R, tip: R[N] };
+  }
+  function trace(ctx, pts) {
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2; ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my); }
+    ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
+  }
+  function outline(b, round) {
+    if (!round) return b.L.slice().concat(b.R.slice().reverse());
+    // a soft tip: stop short of the point and round over it
+    const n = b.L.length, cut = Math.round(n * 0.8), L = b.L.slice(0, cut), R = b.R.slice(0, cut), a = L[cut - 1], c = R[cut - 1], tip = b.R[n - 1];
+    const mid = [(a[0] + c[0]) / 2 + (tip[0] - (a[0] + c[0]) / 2) * 0.35, Math.min(a[1], c[1]) - (a[1] - tip[1]) * 0.42];
+    return L.concat([mid]).concat(R.slice().reverse());
+  }
+  function fillBody(ctx, b, round) { const pts = outline(b, round); trace(ctx, pts.concat([pts[0]])); ctx.closePath(); ctx.fill(); }
+  function strokeBody(ctx, b, round) { const pts = outline(b, round); trace(ctx, pts.concat([pts[0]])); ctx.closePath(); ctx.stroke(); }
+
+  // A small flame that breaks off the tip, rises faster than the body, narrows and fades (a real fire does this every
+  // half second or so).
+  function wisps(t, s, o) {
+    const out = [], period = 0.5, life = 0.55;
+    for (let j = 0; j < 2; j++) {
+      const k = Math.floor(t / period) - j, age = (t - k * period) / life;
+      if (age < 0 || age > 1) continue;
+      const side = k % 2 ? 1 : -1, r = hash(k, s + 9);
+      const grow = age < 0.35 ? 0.5 + 0.5 * (age / 0.35) : 1 - (age - 0.35) / 0.65; // 48% -> 100% -> 0
+      const x = o.cx + side * o.w * (0.05 + 0.06 * r) + side * age * o.w * 0.06;
+      const y = o.by - o.h * (0.82 + age * 0.34);
+      out.push({ x: x, y: y, size: o.w * 0.15 * Math.max(0, grow), a: 1, turn: side * 0.35 * Math.sin(Math.PI * age) });
+    }
+    return out;
+  }
+  function drop(ctx, x, y, size) { // a tiny teardrop, point up
+    ctx.beginPath(); ctx.moveTo(x, y - size * 1.5);
+    ctx.bezierCurveTo(x + size * 0.9, y - size * 0.5, x + size, y + size * 0.6, x, y + size);
+    ctx.bezierCurveTo(x - size, y + size * 0.6, x - size * 0.9, y - size * 0.5, x, y - size * 1.5); ctx.fill();
+  }
+
+  // The fire is a main flame and two side tongues of the same colour, so they fill as one silhouette. Each tongue lives
+  // its own life: it grows, leans out, thins and lets go of its tip, on its own clock (a real fire never repeats).
+  function parts(t, s, o) {
+    const tongue = (side, k) => {
+      const per = 1.7 + k * 0.45, ph = t / per + hash(k, s) * 3, cyc = ph - Math.floor(ph);
+      // grows for most of its life, then thins away (smooth at both ends)
+      const life = Math.sin(Math.PI * cyc), hgt = 0.42 + 0.3 * life + 0.08 * fbm(t * 2.2 + k, s + k);
+      return { dx: side * (0.19 + 0.05 * life) * o.w, h: o.h * hgt, w: o.w * (0.46 - 0.1 * cyc), lean: side * 0.1 * life, seed: s + 17 * k };
+    };
+    return [{ dx: 0, h: o.h, w: o.w, lean: 0, seed: s }, tongue(-1, 1), tongue(1, 2)];
+  }
+  function layerBodies(t, s, o, scale, lift, lag) {
+    const ps = parts(t - lag, s, o), use = scale >= 0.6 ? ps : ps.slice(0, 1); // a fire's core is calm: tongues only outside
+    return use.map((p, i) => body(t - lag, p.seed, {
+      cx: o.cx + p.dx * (0.6 + 0.4 * scale), by: o.by - o.h * lift, h: p.h * scale * (i ? 0.97 : 1), w: p.w * (0.3 + 0.7 * scale),
+      lick: o.lick * (1 - (1 - scale) * 0.6), lean: p.lean }));
+  }
+  const LAYERS = [[1, 0, 0], [0.76, 0.03, 0.1], [0.52, 0.055, 0.2], [0.28, 0.07, 0.28]];
+  function drawFire(ctx, t, o) {
+    const pal = o.pal || PAL[o.ice ? "ice" : "fire"], s = o.seed || 1, round = !!o.round;
+    if (!o.ice) for (const w of wisps(t, s, o)) { ctx.save(); ctx.translate(w.x, w.y); ctx.rotate(w.turn); ctx.fillStyle = pal[0]; drop(ctx, 0, 0, w.size); ctx.fillStyle = pal[1]; drop(ctx, 0, w.size * 0.35, w.size * 0.5); ctx.restore(); }
+    ctx.globalAlpha = 1;
+    if (o.lip) { ctx.save(); ctx.translate(0, o.h * 0.045); ctx.fillStyle = o.ice ? "#4E8FC4" : "#C2331F"; layerBodies(t, s, o, 1, 0, 0).forEach((b) => fillBody(ctx, b, round)); ctx.restore(); }
+    if (o.rim) { ctx.save(); ctx.lineJoin = "round"; ctx.lineWidth = o.h * 0.075; ctx.strokeStyle = "#FFFFFF"; layerBodies(t, s, o, 1, 0, 0).forEach((b) => { strokeBody(ctx, b, round); }); ctx.restore(); }
+    (o.layers || LAYERS).forEach((L, i) => { ctx.fillStyle = pal[i]; layerBodies(t, s, o, L[0], L[1], L[2]).forEach((b) => fillBody(ctx, b, round)); });
+    if (o.shine) { // a highlight on the belly, like the shine on the app's tiles
+      const b = layerBodies(t, s, o, 1, 0, 0)[0];
+      ctx.save(); ctx.globalAlpha = 0.5; ctx.strokeStyle = "#FFFFFF"; ctx.lineCap = "round"; ctx.lineWidth = o.h * 0.04;
+      const p = b.L[12], q = b.L[21]; ctx.beginPath(); ctx.moveTo(p[0] + o.w * 0.12, p[1]); ctx.quadraticCurveTo(q[0] + o.w * 0.09, q[1] + o.h * 0.02, q[0] + o.w * 0.16, q[1] - o.h * 0.05); ctx.stroke(); ctx.restore();
+    }
+  }
+  const drawFlat = (ctx, t, o) => drawFire(ctx, t, o);
+  const drawSoft = (ctx, t, o) => drawFire(ctx, t, Object.assign({ lip: true, layers: [[1, 0, 0], [0.66, 0.05, 0.14], [0.36, 0.08, 0.26]] }, o, { w: o.w * 1.18, h: o.h * 0.92, lick: o.lick * 0.8 }));
+  const drawSticker = (ctx, t, o) => drawFire(ctx, t, Object.assign({ rim: true, lip: true, shine: true }, o));
+  const drawPills = drawSoft;
+
+  root.FireProto = { drawFlat: drawFlat, drawSoft: drawSoft, drawPills: drawPills, drawSticker: drawSticker, drawFire: drawFire, PAL: PAL };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>window.__extra = function () {
+  // still frames of the new fire for the freeze slots: ice (a freeze you hold), empty (a used one), fire (the streak)
+  const EMPTY = ["#CFC6EE", "#DDD6F6", "#EAE6FA", "#F5F3FD"];
+  document.querySelectorAll("canvas[data-slot]").forEach((cv) => {
+    const ctx = cv.getContext("2d"), W = cv.width, H = cv.height, k = cv.dataset.slot;
+    FireProto.drawFlat(ctx, 2.35, { cx: W / 2, by: H * 0.95, h: H * 0.8, w: W * 0.74, lick: 0.4, seed: 1, ice: k === "ice", pal: k === "empty" ? EMPTY : null });
+  });
+};
+</script>
+<script>(function () {
+  "use strict";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // ---- 1. The fire --------------------------------------------------------------------------------------------------
+  const STYLE = { A: "drawFlat", B: "drawSoft", C: "drawSticker" };
+  const cards = [...document.querySelectorAll("[data-fire-card]")];
+  const cardState = new Map(cards.map((c) => [c, { ice: false }]));
+  const canvases = [...document.querySelectorAll("canvas[data-fire]")];
+  function frame(now) {
+    const t = reduce ? 3.2 : now / 1000;
+    canvases.forEach((cv) => {
+      const card = cv.closest("[data-fire-card]"), st = cardState.get(card) || { ice: false };
+      const ctx = cv.getContext("2d"), small = cv.hasAttribute("data-small");
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+      const W = cv.width, H = cv.height;
+      const o = small ? { cx: W / 2, by: H * 0.94, h: H * 0.8, w: W * 0.72, lick: 0.45 } : { cx: W / 2, by: H * 0.9, h: H * 0.66, w: W * 0.5, lick: 0.55 };
+      o.ice = st.ice; o.seed = { A: 1, B: 2, C: 3 }[cv.dataset.fire];
+      // frozen: caught mid-move, the shape holds still
+      FireProto[STYLE[cv.dataset.fire]](ctx, st.ice ? (st.iceAt || t) : t, o);
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  cards.forEach((card) => {
+    card.querySelectorAll("[data-st]").forEach((b) => b.addEventListener("click", () => {
+      const st = cardState.get(card); st.ice = b.dataset.st === "ice"; st.iceAt = performance.now() / 1000;
+      card.querySelectorAll("[data-st]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      if (card.dataset.fireCard === "now" && card._flame) card._flame.set(st.ice ? "frozen" : "lit");
+    }));
+    const bg = card.querySelector("[data-bg]");
+    if (bg) bg.addEventListener("click", () => {
+      const stage = card.querySelector("[data-stage]"), on = !stage.classList.contains("violet");
+      stage.classList.toggle("violet", on); bg.setAttribute("aria-pressed", String(on));
+    });
+  });
+  // Today's real fire, from the game's own code
+  const nowCard = document.querySelector('[data-fire-card="now"]');
+  try {
+    const f = Triviw.Flame.create({ size: 150, state: "lit", tier: 2, still: reduce });
+    nowCard.querySelector("[data-now]").append(f.el); nowCard._flame = f;
+  } catch (e) { nowCard.querySelector("[data-now]").textContent = "(today's fire)"; }
+
+  // ---- 4. The light/dark button -------------------------------------------------------------------------------------
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = (d, opts) => `<svg viewBox="0 0 24 24" width="${opts.s || 20}" height="${opts.s || 20}" aria-hidden="true">${d}</svg>`;
+  const MOON_LINE = `<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const SUN_LINE = `<path d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>`;
+  const MOON_FILL = (c) => `<path d="M14.6 2.6A9.6 9.6 0 1 0 21.4 15.2 7.4 7.4 0 0 1 14.6 2.6z" fill="${c}"/>`;
+  const SUN_FILL = (c) => `<circle cx="12" cy="12" r="5.2" fill="${c}"/>` + [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<rect x="10.9" y="1" width="2.2" height="4.4" rx="1.1" fill="${c}" transform="rotate(${a} 12 12)"/>`).join("");
+  const FLAME = `<svg viewBox="0 0 20 24" width="15" height="18" aria-hidden="true"><path d="M10 1c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.6-4.8 3-6 0 2 1 3 2 3 0-3 0-6 1-9z" fill="#FF5A1F"/><path d="M10 11c.6 2 3 3 3 5.5a3 3 0 0 1-6 0c0-1.6 1.2-2.6 1.6-3.4.4 1 1 1.3 1.4 1.3z" fill="#FFC93C"/></svg>`;
+  const FLAG = `<svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><defs><clipPath id="fc"><circle cx="17" cy="17" r="13"/></clipPath></defs><circle cx="17" cy="17" r="15" fill="#fff"/><g clip-path="url(#fc)"><rect x="2" y="2" width="30" height="30" fill="#012169"/><path d="M2 2l30 30M32 2L2 32" stroke="#fff" stroke-width="6"/><path d="M2 2l30 30M32 2L2 32" stroke="#C8102E" stroke-width="2.2"/><path d="M17 2v30M2 17h30" stroke="#fff" stroke-width="9"/><path d="M17 2v30M2 17h30" stroke="#C8102E" stroke-width="5"/></g></svg>`;
+  const MARK = `<svg viewBox="0 0 96 96" width="24" height="24" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#4B2FD0"/><rect x="30" y="16" width="36" height="17" rx="7" fill="#fff"/><rect x="22" y="39" width="52" height="17" rx="7" fill="#fff"/><rect x="14" y="62" width="68" height="17" rx="7" fill="#FFD23F"/></svg>`;
+  function drawTb(el, kind, dark) {
+    el.classList.toggle("dk", dark);
+    const ink = dark ? "#FFFFFF" : "#17122B";
+    let btn = "";
+    if (kind === "now") btn = `<span class="c" style="color:${ink}">${svg(dark ? SUN_LINE : MOON_LINE, {})}</span>`;
+    if (kind === "A") btn = `<span class="c white">${svg(dark ? SUN_FILL("#FFD23F") : MOON_FILL("#4B2FD0"), { s: 21 })}</span>`;
+    if (kind === "B") btn = `<span class="sw"><i>${svg(dark ? MOON_FILL("#FFD23F") : SUN_FILL("#F5A300"), { s: 17 })}</i></span>`;
+    el.innerHTML = `<span class="brand">${MARK}Skala</span><span class="end"><span class="c" style="padding:0">${FLAG}</span>${btn}<span class="fl">${FLAME}12</span></span>`;
+    if (kind === "C") el.title = "";
+  }
+  document.querySelectorAll(".tb").forEach((el) => {
+    let dark = false; const kind = el.dataset.tb;
+    drawTb(el, kind, dark);
+    if (kind !== "C") { el.setAttribute("role", "button"); el.tabIndex = 0; el.setAttribute("aria-label", "Switch the theme");
+      const go = () => { dark = !dark; drawTb(el, kind, dark); };
+      el.addEventListener("click", go); el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); }
+  });
+
+  // ---- 5. The one-liners --------------------------------------------------------------------------------------------
+  const GAMES = [
+    { name: "Play together", now: "Classic, Rush", lines: [
+      "Everyone plays the same game at the same time",
+      "Race your friends live, each on your own phone",
+      "Start a game, send the link, friends jump in",
+      "Play live with friends. Highest score wins"] },
+    { name: "Blind rank", now: "Five come one at a time, no going back", lines: [
+      "Rank 5 things without seeing what comes next",
+      "Each one gets a spot before the next appears",
+      "Five surprises, one by one. Where does each go?",
+      "Guess the order blind, then dare friends to beat you"] },
+    { name: "How well do you know me?", now: "Friends guess your order, see who knows you best", lines: [
+      "Rank your favourites. See which friend guesses your order",
+      "A quiz about you. Friends get a score out of 10",
+      "Your favourite foods, places, pets: can friends guess?",
+      "Find out which friend knows you best"] },
+    { name: "Call it", now: "Predict how something ends, score when it's decided", lines: [
+      "Predict the final order. Points when the results are in",
+      "Who'll finish top? Lock your guess, see who was right",
+      "Predict league tables and the box office with friends",
+      "Guess how it ends. Find out who called it"] },
+    { name: "Classic", now: "Three mistakes and you're out", lines: [
+      "Drag each tile into the right order",
+      "Drag and drop them into order",
+      "Put the tiles in order, one at a time",
+      "Drag the tiles into order. Three mistakes and it's over"] }
+  ];
+  const host = document.getElementById("wordcards");
+  GAMES.forEach((g) => {
+    const box = document.createElement("div"); box.className = "opt";
+    box.innerHTML = `<div class="fcwrap"><div class="fc"><div class="tx"><b></b><small></small><span class="go">Start</span></div></div></div><div class="lines" role="group" aria-label="${g.name}"></div>`;
+    box.querySelector("b").textContent = g.name;
+    const small = box.querySelector("small"), lines = box.querySelector(".lines");
+    const add = (label, text, cur) => { const b = document.createElement("button"); b.type = "button"; b.className = cur ? "cur" : ""; b.innerHTML = `<b></b><span></span>`; b.querySelector("b").textContent = label; b.querySelector("span").textContent = text;
+      b.setAttribute("aria-pressed", "false"); b.addEventListener("click", () => { small.textContent = text; lines.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }); lines.append(b); return b; };
+    const first = add("Now", g.now, true);
+    g.lines.forEach((l, i) => add("ABCD"[i], l));
+    first.click();
+    host.append(box);
+  });
+  window.__extra && window.__extra();
+})();
+</script>

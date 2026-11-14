@@ -17,3 +17,10 @@ supabase/.temp/
 
 # Translators' working files (scripts/i18n-todo.mjs): only i18n/<lang>.json is the truth
 i18n/todo/
+
+# The Android upload key and its passwords (Round 21): never in git.
+android/keystore.properties
+*.jks
+*.keystore
+*.aab
+*.apk

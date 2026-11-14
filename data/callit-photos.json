@@ -1,0 +1,615 @@
+{
+ "about": "Photos on Call it's tiles (Round 21, 14 Nov 2026, his pick A: free-licence photos only, never crests, logos or posters). Every photo is from Wikimedia Commons under the licence named here, cropped and resized; the in-app Credits page is made from this file, and npm test fails if any photo lacks its author, licence or source.",
+ "photos": [
+  {
+   "name": "Arsenal",
+   "img": "img/callit/arsenal.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:London_Emirates_Stadium_arsenal.jpg",
+   "file": "File:London Emirates Stadium arsenal.jpg",
+   "author": "Arne Müseler / www.arne-mueseler.com",
+   "licence": "CC BY-SA 3.0 de",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "ARS",
+   "colours": [
+    "#EF0107",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "name": "Aston Villa",
+   "img": "img/callit/aston-villa.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Birmingham_aston_villa_park_stadium.jpg",
+   "file": "File:Birmingham aston villa park stadium.jpg",
+   "author": "Arne Müseler / www.arne-mueseler.com",
+   "licence": "CC BY-SA 3.0 de",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "AVL",
+   "colours": [
+    "#670E36",
+    "#95BFE5"
+   ]
+  },
+  {
+   "name": "Bournemouth",
+   "img": "img/callit/bournemouth.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Deancourt_14092013_vblackpool.jpg",
+   "file": "File:Deancourt 14092013 vblackpool.jpg",
+   "author": "Matthew Jackson",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "BOU",
+   "colours": [
+    "#DA291C",
+    "#111111"
+   ]
+  },
+  {
+   "name": "Brentford",
+   "img": "img/callit/brentford.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Brentford_Community_Stadium_2020.jpg",
+   "file": "File:Brentford Community Stadium 2020.jpg",
+   "author": "AndyScott",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "BRE",
+   "colours": [
+    "#E30613",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "name": "Brighton & Hove Albion",
+   "img": "img/callit/brighton-hove-albion.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Amex_Community_Stadium.jpg",
+   "file": "File:Amex Community Stadium.jpg",
+   "author": "Barbara van Cleve",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "BHA",
+   "colours": [
+    "#0057B8",
+    "#FFFFFF"
+   ],
+   "aka": [
+    "Brighton"
+   ]
+  },
+  {
+   "name": "Chelsea",
+   "img": "img/callit/chelsea.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:London_Stamford_Bridge.jpg",
+   "file": "File:London Stamford Bridge.jpg",
+   "author": "Arne Müseler / www.arne-mueseler.com",
+   "licence": "CC BY-SA 3.0 de",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "CHE",
+   "colours": [
+    "#034694",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "name": "Coventry City",
+   "img": "img/callit/coventry-city.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Coventry_Derby_October_2021_-_2.jpg",
+   "file": "File:Coventry Derby October 2021 - 2.jpg",
+   "author": "Amakuru",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "COV",
+   "colours": [
+    "#59CBE8",
+    "#FFFFFF"
+   ],
+   "aka": [
+    "Coventry"
+   ]
+  },
+  {
+   "name": "Crystal Palace",
+   "img": "img/callit/crystal-palace.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:2023_09_09_arne_mueseler_17_18_07_00743-Verbessert-RR_(53283239217).jpg",
+   "file": "File:2023 09 09 arne mueseler 17 18 07 00743-Verbessert-RR (53283239217).jpg",
+   "author": "Arne Müseler / www.arne-mueseler.com",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "CRY",
+   "colours": [
+    "#1B458F",
+    "#C4122E"
+   ]
+  },
+  {
+   "name": "Everton",
+   "img": "img/callit/everton.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Hill_Dickinson_Stadium,_Liverpool_Waterfront_-_geograph.org.uk_-_8170881.jpg",
+   "file": "File:Hill Dickinson Stadium, Liverpool Waterfront - geograph.org.uk - 8170881.jpg",
+   "author": "Hill Dickinson Stadium, Liverpool Waterfront by David Dixon",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "EVE",
+   "colours": [
+    "#003399",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "name": "Fulham",
+   "img": "img/callit/fulham.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Craven_Cottage_(Fulham).jpg",
+   "file": "File:Craven Cottage (Fulham).jpg",
+   "author": "Quintin Soloviev",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "FUL",
+   "colours": [
+    "#FFFFFF",
+    "#111111"
+   ]
+  },
+  {
+   "name": "Hull City",
+   "img": "img/callit/hull-city.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:MKM_Stadium_North_Stand_View.jpg",
+   "file": "File:MKM Stadium North Stand View.jpg",
+   "author": "NONONSENSEDEFENDING",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "HUL",
+   "colours": [
+    "#F5A12D",
+    "#111111"
+   ],
+   "aka": [
+    "Hull"
+   ]
+  },
+  {
+   "name": "Ipswich Town",
+   "img": "img/callit/ipswich-town.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Portman_Road_aerial_(cropped).jpg",
+   "file": "File:Portman Road aerial (cropped).jpg",
+   "author": "John Fielding from Norwich, UK",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "IPS",
+   "colours": [
+    "#0044A9",
+    "#FFFFFF"
+   ],
+   "aka": [
+    "Ipswich"
+   ]
+  },
+  {
+   "name": "Leeds United",
+   "img": "img/callit/leeds-united.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Leeds_United_-_31559864360.jpg",
+   "file": "File:Leeds United - 31559864360.jpg",
+   "author": "chillilogic.com",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "LEE",
+   "colours": [
+    "#FFFFFF",
+    "#1D428A"
+   ],
+   "aka": [
+    "Leeds"
+   ]
+  },
+  {
+   "name": "Liverpool",
+   "img": "img/callit/liverpool.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Liverpool_anfield_road_stadium.jpg",
+   "file": "File:Liverpool anfield road stadium.jpg",
+   "author": "Arne Müseler / www.arne-mueseler.com",
+   "licence": "CC BY-SA 3.0 de",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "LIV",
+   "colours": [
+    "#C8102E",
+    "#00B2A9"
+   ]
+  },
+  {
+   "name": "Manchester City",
+   "img": "img/callit/manchester-city.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:City_of_Manchester_Stadium_2023_cropped.jpg",
+   "file": "File:City of Manchester Stadium 2023 cropped.jpg",
+   "author": "Arne Müseler / www.arne-mueseler.com",
+   "licence": "CC BY-SA 3.0 de",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "MCI",
+   "colours": [
+    "#6CABDD",
+    "#1C2C5B"
+   ],
+   "aka": [
+    "Man City"
+   ]
+  },
+  {
+   "name": "Manchester United",
+   "img": "img/callit/manchester-united.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:2023_07_31_arne_mueseler_00060-Verbessert-RR_(53106651455).jpg",
+   "file": "File:2023 07 31 arne mueseler 00060-Verbessert-RR (53106651455).jpg",
+   "author": "Arne Müseler / www.arne-mueseler.com",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "MUN",
+   "colours": [
+    "#DA291C",
+    "#FBE122"
+   ],
+   "aka": [
+    "Man United",
+    "Man Utd"
+   ]
+  },
+  {
+   "name": "Newcastle United",
+   "img": "img/callit/newcastle-united.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Newcastle_st-james-park_stadium.jpg",
+   "file": "File:Newcastle st-james-park stadium.jpg",
+   "author": "Arne Müseler / www.arne-mueseler.com",
+   "licence": "CC BY-SA 3.0 de",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "NEW",
+   "colours": [
+    "#241F20",
+    "#FFFFFF"
+   ],
+   "aka": [
+    "Newcastle"
+   ]
+  },
+  {
+   "name": "Nottingham Forest",
+   "img": "img/callit/nottingham-forest.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:CityGroundFromAboveTrentBridgeCricketGround.jpg",
+   "file": "File:CityGroundFromAboveTrentBridgeCricketGround.jpg",
+   "author": "Stadisimo",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "NFO",
+   "colours": [
+    "#DD0000",
+    "#FFFFFF"
+   ],
+   "aka": [
+    "Nott'm Forest",
+    "Forest"
+   ]
+  },
+  {
+   "name": "Sunderland",
+   "img": "img/callit/sunderland.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Sunderland_stadium_of_light.jpg",
+   "file": "File:Sunderland stadium of light.jpg",
+   "author": "Arne Müseler / www.arne-mueseler.com",
+   "licence": "CC BY-SA 3.0 de",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "SUN",
+   "colours": [
+    "#EB172B",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "name": "Tottenham Hotspur",
+   "img": "img/callit/tottenham-hotspur.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:London_Tottenham_Hotspur_Stadium.jpg",
+   "file": "File:London Tottenham Hotspur Stadium.jpg",
+   "author": "Arne Müseler / www.arne-mueseler.com",
+   "licence": "CC BY-SA 3.0 de",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "TOT",
+   "colours": [
+    "#132257",
+    "#FFFFFF"
+   ],
+   "aka": [
+    "Tottenham",
+    "Spurs"
+   ]
+  },
+  {
+   "name": "Chennai Super Kings",
+   "img": "img/callit/chennai-super-kings.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:M._A._Chidambaram_Stadium-_Chepauk_Stadium.jpg",
+   "file": "File:M. A. Chidambaram Stadium- Chepauk Stadium.jpg",
+   "author": "Lokeswaran Kaliyappan",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "CSK",
+   "colours": [
+    "#FDB913",
+    "#0081E9"
+   ],
+   "aka": [
+    "CSK"
+   ]
+  },
+  {
+   "name": "Delhi Capitals",
+   "img": "img/callit/delhi-capitals.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Arun_Jaitley_Stadium_during_World_Cup_2023.jpg",
+   "file": "File:Arun Jaitley Stadium during World Cup 2023.jpg",
+   "author": "Paramgoel",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "DC",
+   "colours": [
+    "#17479E",
+    "#EF1B23"
+   ],
+   "aka": [
+    "DC"
+   ]
+  },
+  {
+   "name": "Gujarat Titans",
+   "img": "img/callit/gujarat-titans.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Narendra_Modi_Stadium_view_from_the_gallery.jpg",
+   "file": "File:Narendra Modi Stadium view from the gallery.jpg",
+   "author": "A Cricket Premi",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "GT",
+   "colours": [
+    "#1B2133",
+    "#DBBE6E"
+   ],
+   "aka": [
+    "GT"
+   ]
+  },
+  {
+   "name": "Kolkata Knight Riders",
+   "img": "img/callit/kolkata-knight-riders.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:%E0%A6%87%E0%A6%A1%E0%A7%87%E0%A6%A8_%E0%A6%97%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%A8%E0%A7%87_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6_%E0%A6%93_%E0%A6%AA%E0%A6%BE%E0%A6%95%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0_%E0%A6%96%E0%A7%87%E0%A6%B2%E0%A6%BE_%E0%A7%AB.jpg",
+   "file": "File:ইডেন গার্ডেনে বাংলাদেশ ও পাকিস্তানের খেলা ৫.jpg",
+   "author": "শরদিন্দু ভট্টাচার্য্য",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "KKR",
+   "colours": [
+    "#3A225D",
+    "#F2C21C"
+   ],
+   "aka": [
+    "KKR"
+   ]
+  },
+  {
+   "name": "Lucknow Super Giants",
+   "img": "img/callit/lucknow-super-giants.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Ekana_cricket_stadium_.jpg",
+   "file": "File:Ekana cricket stadium .jpg",
+   "author": "Escpl",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "LSG",
+   "colours": [
+    "#2A63AF",
+    "#F58220"
+   ],
+   "aka": [
+    "LSG"
+   ]
+  },
+  {
+   "name": "Mumbai Indians",
+   "img": "img/callit/mumbai-indians.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Wankhede_ICC_WCF.jpg",
+   "file": "File:Wankhede ICC WCF.jpg",
+   "author": "G patkar",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "MI",
+   "colours": [
+    "#004BA0",
+    "#D1AB3E"
+   ],
+   "aka": [
+    "MI"
+   ]
+  },
+  {
+   "name": "Punjab Kings",
+   "img": "img/callit/punjab-kings.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:HPCA_Stadium_Dharamsala.jpg",
+   "file": "File:HPCA Stadium Dharamsala.jpg",
+   "author": "BibhasCD",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "PBKS",
+   "colours": [
+    "#DD1F2D",
+    "#A7A9AC"
+   ],
+   "aka": [
+    "PBKS"
+   ]
+  },
+  {
+   "name": "Rajasthan Royals",
+   "img": "img/callit/rajasthan-royals.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Barsapara_Cricket_Stadium_match_under_floodlights.jpg",
+   "file": "File:Barsapara Cricket Stadium match under floodlights.jpg",
+   "author": "Javs1233",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "RR",
+   "colours": [
+    "#EA1A85",
+    "#254AA5"
+   ],
+   "aka": [
+    "RR"
+   ]
+  },
+  {
+   "name": "Royal Challengers Bengaluru",
+   "img": "img/callit/royal-challengers-bengaluru.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Chinnaswamy_Stadium.jpg",
+   "file": "File:Chinnaswamy Stadium.jpg",
+   "author": "Aniket Suryavanshi from Solapur, India",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "RCB",
+   "colours": [
+    "#EC1C24",
+    "#2B2A29"
+   ],
+   "aka": [
+    "RCB",
+    "Royal Challengers Bangalore"
+   ]
+  },
+  {
+   "name": "Sunrisers Hyderabad",
+   "img": "img/callit/sunrisers-hyderabad.webp",
+   "what": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Uppal_stadium_Rajiv_Gandhi_International_Cricket_Stadium.jpg",
+   "file": "File:Uppal stadium Rajiv Gandhi International Cricket Stadium.jpg",
+   "author": "Phanidharvaranasi",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14",
+   "code": "SRH",
+   "colours": [
+    "#FF822A",
+    "#111111"
+   ],
+   "aka": [
+    "SRH"
+   ]
+  },
+  {
+   "name": "Avengers: Doomsday",
+   "img": "img/callit/avengers-doomsday.webp",
+   "what": "Robert Downey Jr.",
+   "source": "https://commons.wikimedia.org/wiki/File:RobertDowneyJr-byPhilipRomano7_(cropped).jpg",
+   "file": "File:RobertDowneyJr-byPhilipRomano7 (cropped).jpg",
+   "author": "PhilipRomano",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14"
+  },
+  {
+   "name": "Dune: Part Three",
+   "img": "img/callit/dune-part-three.webp",
+   "what": "Timothée Chalamet",
+   "source": "https://commons.wikimedia.org/wiki/File:Timoth%C3%A9e_Chalamet-63482_(cropped).jpg",
+   "file": "File:Timothée Chalamet-63482 (cropped).jpg",
+   "author": "Harald Krichel / WikiPortraits",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14"
+  },
+  {
+   "name": "The Hunger Games: Sunrise on the Reaping",
+   "img": "img/callit/the-hunger-games-sunrise-on-the-reaping.webp",
+   "what": "Ralph Fiennes",
+   "source": "https://commons.wikimedia.org/wiki/File:ConclaveBFILFF101024_(16_of_44)_(54062064271)_(cropped).jpg",
+   "file": "File:ConclaveBFILFF101024 (16 of 44) (54062064271) (cropped).jpg",
+   "author": "Raph_PH",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "changes": "cropped and resized",
+   "checked": "2026-11-14"
+  }
+ ]
+}

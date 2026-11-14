@@ -9,7 +9,7 @@
   "use strict";
   const T = root.Triviw, E = root.RankUpEngine;
   if (!T || !T._) throw new Error("Skala: load more.js before friends.js");
-  const { App, h, icon, PATH, CROSS, TICK, LEVEL_NAMES, WAYS, segment, setting, win, pageHead, refill, tx, rich } = T._;
+  const { App, h, icon, PATH, CROSS, TICK, LEVEL_NAMES, WAYS, segment, setting, win, pageHead, refill, tx, rich, plural } = T._;
 
   const newSeed = () => 1 + Math.floor(Math.random() * 2147483646);
   const LETTERS = "abcdefghjkmnpqrstuvwxyz23456789"; // no 0/o, 1/l/i: easy to read out
@@ -178,7 +178,8 @@
         list,
         nameBox,
         err,
-        h("div", { class: "ru-roomend" }, actions))
+        h("div", { class: "ru-roomend" }, actions),
+        this.reportLink ? this.reportLink("room", v.code) : null)
     ]);
     const before = JSON.stringify(v);
     let last = before;
@@ -303,6 +304,7 @@
     const r = await this.cloud.rpc("friends_today", { dev: this.dev(), day: day });
     const list = r.ok && Array.isArray(r.data) ? r.data : [];
     this.friendsCache = { day: day, at: Date.now(), list: list };
+    if (r.ok) this.st.set("hadFriends", list.length > 0);
     return list;
   };
   const recordText = (f) => f.name + " " + f.lost + " \u00b7 " + tx("You") + " " + f.won;
@@ -318,6 +320,100 @@
       box.hidden = false;
     });
     return box;
+  };
+  /* Round 21 (14 Nov 2026, his pick "Show it, with Join"): which friends are in a room right now. A friend waiting in a
+   * room that hasn't started can be joined; one playing shows as playing. Asked again every 8 seconds while the Friends
+   * page is open (supabase/migrations/20261114000000_round21_presence.sql). */
+  App.prototype.friendsNow = async function () {
+    if (!this.cloud) return [];
+    const r = await this.cloud.rpc("friends_now", { dev: this.dev() });
+    return r.ok && Array.isArray(r.data) ? r.data : [];
+  };
+  /* Round 21, from the research (LinkedIn's games spread on one line, "N connections played today"): on today's card, how
+   * many of your friends played today, their faces, a tap to the Friends page. Only for players who have friends here, so
+   * nobody else's home asks the server for it. */
+  App.prototype.friendsPlayed = function () {
+    if (!this.cloud || !this.st.get("hadFriends", false)) return null;
+    const box = h("button", { class: "ru-tfriends", type: "button", "data-act": "friends-played", hidden: true, onclick: () => this.friends() });
+    this.friendsToday().then((list) => {
+      const played = list.filter((f) => f.played);
+      if (!played.length || !box.isConnected) return;
+      refill(box, h("span", { class: "avs" }, played.slice(0, 3).map((f, i) => avatar(f.name, i))),
+        h("span", { text: played.length === 1 ? tx("{name} played today", { name: played[0].name }) : plural(played.length, "friend played today", "friends played today") }));
+      box.hidden = false;
+    });
+    return box;
+  };
+  // The people you play with, under the games table: each with what they're doing now, and one thing to do about it.
+  App.prototype.friendsRow = function () {
+    const box = h("section", { class: "ru-fpeople", "aria-label": tx("Your friends"), hidden: true });
+    const draw = (list, now) => {
+      if (!box.isConnected && box.dataset.drawn) return;
+      const here = new Map(now.map((x) => [x.key, x]));
+      // Friends in a room come first, then those who played today, then the rest.
+      const rank = (f) => (here.has(f.key) ? (here.get(f.key).state === "waiting" ? 0 : 1) : f.played ? 2 : 3);
+      const people = list.slice(0, 16).sort((a, b) => rank(a) - rank(b));
+      now.forEach((x) => { if (!list.some((f) => f.key === x.key)) people.unshift({ key: x.key, name: x.name, won: 0, lost: 0 }); });
+      if (!people.length) { box.hidden = true; return; }
+      const chips = people.map((f, i) => {
+        const n = here.get(f.key), rec = f.won + f.lost ? tx("You won {a} of {b}", { a: f.won, b: f.won + f.lost }) : "";
+        const act = n && n.state === "waiting" && n.code
+          ? h("button", { class: "ru-fact join", type: "button", "data-act": "join-friend", text: tx("Join"), onclick: () => this.openRoom(n.code) })
+          : n ? h("span", { class: "ru-fstate live", text: tx("Playing now") })
+            : f.played ? h("span", { class: "ru-fstate done", text: tx("Played today") })
+              : h("button", { class: "ru-fact", type: "button", "data-act": "nudge", text: tx("Nudge"), onclick: (e) => this.shareText(tx("Your turn: today's puzzle"), this.linkWith({ p: "today" }), e.currentTarget, "nudge") });
+        return h("div", { class: "ru-fchip" + (n ? " here" : ""), "data-friend": f.key }, h("span", { class: "av" }, avatar(f.name, i), n ? h("i", { class: "dot", "aria-hidden": "true" }) : null),
+          h("b", { text: f.name }), rec ? h("small", { text: rec }) : null, act);
+      });
+      refill(box, h("h2", { class: "ru-label", text: tx("Your friends") }), h("div", { class: "ru-frow" }, chips));
+      box.hidden = false; box.dataset.drawn = "1";
+    };
+    const load = async () => {
+      const [list, now] = await Promise.all([this.friendsToday(true), this.friendsNow()]);
+      this.nowCache = now;
+      draw(list, now);
+      if (this.boxStickers) this.boxStickers(now);
+    };
+    load();
+    clearInterval(this.fPoll);
+    this.fPoll = setInterval(() => { if (this.el.dataset.state !== "friends" || !box.isConnected) { clearInterval(this.fPoll); return; } load(); }, 8000);
+    return box;
+  };
+  // The stickers on the game boxes: only ever something live, and nothing when there's nothing to say.
+  App.prototype.boxStickers = async function (now) {
+    const stick = (key, text, fn, live) => {
+      const old = this.el.querySelector('[data-box="' + key + '"] .ru-gstk');
+      if (!old) return;
+      const el = h(fn ? "button" : "span", Object.assign({ class: "ru-gstk" + (live ? " live" : "") + (fn ? " tap" : ""), text: text }, fn ? { type: "button", onclick: fn, "data-act": "sticker-" + key } : {}));
+      if (!text) el.hidden = true;
+      old.replaceWith(el);
+      const w = el.closest(".ru-gbox-w"); if (w) w.classList.toggle("hot", !!(text && live));
+    };
+    if (now) {
+      const w = now.find((x) => x.state === "waiting" && x.code), p = now.find((x) => x.state === "playing");
+      if (w) stick("together", tx("Join {name}", { name: w.name }), () => this.openRoom(w.code), true);
+      else if (p) stick("together", tx("{name} is playing", { name: p.name }), null, true);
+      else stick("together", "");
+      return;
+    }
+    if (!this.cloud) return;
+    const quiz = (this.st.get("quizzes", [])[0] || {}).code;
+    const [q, ev, mine] = await Promise.all([quiz ? this.cloud.rpc("get_quiz", { code: quiz, dev: this.dev() }) : Promise.resolve(null), this.cloud.rpc("get_events", { dev: this.dev() }),
+      this.callStatus ? this.callStatus() : Promise.resolve([])]);
+    if (this.el.dataset.state !== "friends") return;
+    if (q && q.ok && q.data && q.data.mine && q.data.count > 0) stick("knowme", plural(q.data.count, "friend answered", "friends answered"));
+    // A result you haven't opened yet, a friends' call or an event (Round 21): the sticker, and the row in Your games.
+    const fresh = this.unseenResults ? this.unseenResults(mine) : [];
+    fresh.forEach((x) => { const row = this.el.querySelector('.ru-partymine [data-call="' + x.code + '"]'); if (row && !row.dataset.due) { row.classList.add("hot"); const sm = row.querySelector("small"); if (sm) sm.textContent = tx("Results are in"); } });
+    if (fresh.length) stick("callit", tx("Results are in"));
+    else if (ev && ev.ok && Array.isArray(ev.data)) {
+      const open = ev.data.filter((d) => d.open !== false && !d.settled && d.closes).sort((a, b) => Date.parse(a.closes) - Date.parse(b.closes))[0];
+      if (open) {
+        let when = "";
+        try { when = new Date(open.closes).toLocaleDateString(document.documentElement.dataset.lang || undefined, { day: "numeric", month: "short" }); } catch (e) { when = open.closes.slice(0, 10); }
+        stick("callit", tx("Closes {when}", { when: when }));
+      }
+    }
   };
   // The record between the two of you, on the end screen of a game for two, once you've both finished.
   App.prototype.fillRecord = function (panel, v) {

@@ -19,48 +19,62 @@ then watch the number roll up. Get it right and the path grows. Get it wrong and
 with the fact that makes it interesting.
 
 EVERY DAY
-- Today's puzzle: 8 tiles, the same for everyone. Share your result without giving the answers away.
-- A streak of days. Play any game to keep it. Earn a streak freeze every 7 days, and if a streak ends after a
-  day or two away, finish 3 games to bring it back.
+- Today's puzzle: the same category for everyone, in Classic or Rush, at Easy, Medium or Hard. Share your result
+  without giving the answers away.
+- A streak of days. Play any game to keep it. You start with 2 streak freezes and earn one every 7 days; if a streak
+  ends after a day or two away, finish 3 games to bring it back.
 
 TWO WAYS TO PLAY
-- Classic: place each tile in the right spot. Three mistakes and you're out. One category, or all of them in one run.
+- Classic: drag and drop the tiles into order. Three mistakes and the game ends.
 - Rush: two at a time, pick the higher one. How many in 60 seconds?
 
-60 CATEGORIES
+61 CATEGORIES
 Movies, sports, food and music, money, nature and science, history, the world, games and famous people: box office,
 transfer fees, calories, caffeine, Spotify streams, net worth, price, height, population, stadium capacity and more,
-plus fan packs for cricket, football, Bollywood and K-pop. Easy, Medium and Hard, with bronze, silver and gold medals
-in every category.
+plus fan packs for cricket, football and K-pop. Easy, Medium and Hard, with bronze, silver and gold medals in every
+category.
 
 LEARN AS YOU GO
-Every tile has its real number, its source and a fact. History keeps every game you play and your week in
-numbers; the tiles you miss wait in To practise and come back in later games.
+Every tile has its real number and a fact. History keeps every game you play; the tiles you miss wait in To practise
+and come back in later games.
 
 WITH FRIENDS
-- Play together: send a link and play the same tiles at the same time, or pass the phone.
+- Play together: send a link and play live with friends. Highest score wins.
+- Know me: put your favourites in order. Find out which friend knows you best.
+- Call it: make your prediction for the league table or the box office. Find out which friend was right.
 - Challenge a friend to the same tiles you played.
-- Know me: put things in your own order and see how well your friends know you.
-- Settle it: everyone ranks the same list, and you see the group's order and the odd one out.
 
-No ads. No account needed. Plays offline.
+No ads. No account needed. Plays offline. Sign in with Google to keep your progress on every phone.
 
 ## Category and rating
 - **Category:** Games › Puzzle (Play: Puzzle; App Store primary: Games, secondary: Education; subcategory Puzzle)
-- **Content rating answers (IARC / Apple):** no violence, no sexual content, no gambling or simulated gambling,
-  no user-generated content shown to strangers (Settle it lists are seen only by people with the link), no
-  location sharing, no purchases. Expected: PEGI 3 / ESRB Everyone / Apple 4+.
+- **Target audience (Play):** 13 to 15, 16 to 17, 18 and over (not children: keeps the Families policy out; the
+  privacy page says 13 and over).
+- **Content rating answers (IARC / Apple):** no violence, no sexual content, no gambling or simulated gambling, no
+  purchases, no location sharing. **Users interact:** yes (first names and scores in friend games, friends' own
+  Call it questions and options), between people who share a link, not strangers; every such page has a Report link,
+  and reports reach the dashboard. Some tiles name alcoholic drinks (prices, calories): answer "references to
+  alcohol" if asked. Expected: PEGI 3 or 7 / ESRB Everyone / Apple 9+ (user interaction).
 - **Ads:** none. **In-app purchases:** none.
 
 ## Data safety (Play) and App Privacy (Apple)
-Matches privacy.html. With the server on:
-- **Collected, optional:** email address (only if the player signs in), to sync progress; deletable in Settings.
-- **Collected:** app interactions (plays, finishes, shares) with a random device code, for analytics; not linked
-  to identity; not used for tracking or ads.
-- **Not collected:** location, contacts, photos, audio, financial info, health, browsing history.
-- **Encrypted in transit:** yes (https). **Deletion:** in Settings (Reset progress, Delete my account).
-With no server (the first live version), nothing leaves the device.
+Matches privacy.html (14 Nov 2026). Nothing is sold or shared with third parties for their own use; Supabase
+(database) and Vercel (hosting) are service providers, so nothing counts as "shared".
+- **Device or other IDs:** collected (a random code made on the device), for analytics and app functionality
+  (friend games, records); not linked to a real identity; not used for ads or tracking.
+- **App activity / app interactions:** collected (plays, finishes, shares), for analytics.
+- **Name:** collected, optional (the first name typed in a friend game), for app functionality; shown to the
+  people in that game.
+- **Email address, User IDs:** collected, optional (only with Google sign-in, or an email sign-in from before), for
+  account management (syncing progress); deletable in the app.
+- **Other user-generated content:** collected, optional (a friend's Call it question and options, a Know me
+  order), for app functionality.
+- **Approximate location:** the website's Vercel Web Analytics reads a country from the visit; the app sends none.
+- **Not collected:** precise location, contacts, photos, audio, files, calendar, financial info, health, messages,
+  web browsing history.
+- **Encrypted in transit:** yes (https). **Deletion:** in the app (Settings: Delete my account, Reset progress) and on the web: https://playskala.vercel.app/delete.html
 - **Privacy policy URL:** https://playskala.vercel.app/privacy.html
+- **Account deletion URL (Play):** https://playskala.vercel.app/delete.html
 
 ## Keywords (App Store, 100 characters)
 ranking,daily puzzle,order,higher or lower,timeline,facts,quiz,brain,streak,general knowledge

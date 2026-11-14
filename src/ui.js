@@ -263,6 +263,17 @@
     if (boot) this.screen.append(boot);
     el.append(this.screen, this.live);
     el.addEventListener("keydown", (e) => { this.pointer = false; if (e.key === "Escape" && this.closeOverlay) { e.preventDefault(); this.closeOverlay(); } });
+    // Android's back button (Round 21): a sheet closes first, then a page goes back, and on the home the app steps aside.
+    if (root.TriviwNative && root.TriviwNative.onBack) {
+      root.TriviwNative.onBack(() => {
+        if (this.closeOverlay && this.el.querySelector(".ru-overlay, .ru-sheet, .ru-panel, .ru-stopcard")) { this.closeOverlay(); return true; }
+        const back = this.el.querySelector(".ru-subtop [data-act=back], [data-act=exit]");
+        if (back && this.el.dataset.state !== "home") { back.click(); return true; }
+        if (this.el.dataset.state !== "home") { this.home(); return true; }
+        return false;
+      });
+      if (root.TriviwNative.onLink) root.TriviwNative.onLink();
+    }
     el.addEventListener("pointerdown", () => { this.pointer = true; }, true);
     // A drag listens to the whole window, not only the tray: a release can land
     // anywhere, or never arrive at all (the browser lost the pointer, the window lost
@@ -653,13 +664,21 @@
     if (this.askDownloadNow()) setTimeout(() => { if (this.el.dataset.state === "home" && !this.el.querySelector(".ru-overlay")) this.downloadAsk(); }, 900);
   };
   // The light/dark switch beside the flag (13 Nov 2026). Light is the default; dark only when someone picks it.
-  const MOON = "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z";
-  const SUN = "M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6";
+  // His pick A (14 Nov 2026): solid shapes, like the flag and the fire beside it, not a thin outline.
+  const MOON = "M14.6 2.6A9.6 9.6 0 1 0 21.4 15.2 7.4 7.4 0 0 1 14.6 2.6z";
+  const SUN_RAYS = [0, 45, 90, 135, 180, 225, 270, 315];
+  const themeIcon = (dark) => {
+    const svg = s("svg", { viewBox: "0 0 24 24", width: 21, height: 21, "aria-hidden": "true", class: "ru-themeico" });
+    const kids = dark ? [s("circle", { cx: 12, cy: 12, r: 5.2, fill: "#FFD23F" })].concat(SUN_RAYS.map((a) => s("rect", { x: 10.9, y: 1, width: 2.2, height: 4.4, rx: 1.1, fill: "#FFD23F", transform: "rotate(" + a + " 12 12)" })))
+      : [s("path", { d: MOON, fill: "currentColor" })];
+    kids.forEach((k) => svg.appendChild(k));
+    return svg;
+  };
   App.prototype.themeButton = function () {
     const dark = this.el.dataset.theme === "dark", label = dark ? tx("Light theme") : tx("Dark theme");
     return h("button", { class: "ru-lang ru-themebtn", type: "button", "data-act": "theme", "aria-label": label, title: label,
       onclick: () => { this.setTheme(!dark); if (this.el.dataset.state === "home") this.home(); else { const b = this.el.querySelector(".ru-themebtn"); if (b) b.replaceWith(this.themeButton()); } } },
-      icon(dark ? SUN : MOON, 20, "currentColor", 2.4));
+      themeIcon(dark));
   };
   // The home's four posters: the topics you play most, once you've played a few games; Movies, Sports, Food, Music before.
   App.prototype.homeTopics = function () {
@@ -742,7 +761,9 @@
   // so: { daily, go(way, level) } for today's puzzle (13 Nov 2026: "once someone clicks on Play, they should be able to choose
   // the difficulty and the mode for today's puzzle").
   App.prototype.playSheet = function (dk, from, so) {
-    let way = this.way(), lvl = this.level(), close;
+    let way = so && so.way && WAYS[so.way] ? so.way : this.way(), lvl = this.level(), close;
+    // His pick D (14 Nov 2026): in a category where you've played one mode, the other carries "New" until you play it.
+    const tried = dk ? this.tried(dk.id) : {}, fresh = (k) => dk && Object.keys(tried).length === 1 && !tried[k];
     const head = h("div", { class: "hd" },
       dk ? win(dk.id, 44) : h("span", { class: "ru-win" }, art("mix", 44)),
       h("div", { class: "t" }, so && so.daily ? h("small", { class: "ru-pskicker", text: tx("Today's puzzle") }) : null, h("h3", { id: "ru-ps-title", text: dk ? dk.name : tx("Mix of every topic") }), dk && dk.top && dk.bottom ? h("span", { class: "sub", text: rangeOf(dk) }) : null, dk && dk.scope ? h("span", { class: "sub ru-scope", text: dk.scope }) : null),
@@ -750,7 +771,8 @@
     const ways = h("div", { class: "ru-psways", role: "radiogroup", "aria-label": tx("How to play") });
     const lvls = h("div", { class: "ru-pslvls", role: "radiogroup", "aria-label": tx("Difficulty") });
     const drawWays = () => ways.replaceChildren.apply(ways, Object.keys(WAYS).map((k) => h("button", { class: "ru-psway", type: "button", role: "radio", "aria-checked": String(k === way), "data-way": k,
-      onclick: () => { way = k; drawWays(); this.tick(); } }, h("span", { class: "pic" }, art(WAYS[k].art, 30)), h("span", { class: "tx" }, h("b", { text: WAYS[k].name }), h("small", { text: WAYS[k].line })))));
+      onclick: () => { way = k; drawWays(); this.tick(); } }, h("span", { class: "pic" }, art(WAYS[k].art, 30)), h("span", { class: "tx" }, h("b", { text: WAYS[k].name }), h("small", { text: WAYS[k].line })),
+      fresh(k) ? h("span", { class: "ru-newtag", text: tx("New") }) : null)));
     const drawLvls = () => {
       lvls.replaceChildren.apply(lvls, Object.keys(E.LEVELS).map((l) => h("button", { class: "ru-pslvl", type: "button", role: "radio", "aria-checked": String(l === lvl), "data-level": l,
       onclick: (e) => { if (l === lvl) return; lvl = l; this.st.set("level", l); drawLvls(); this.recolour(e.currentTarget); this.say(tx("Difficulty: {level}", { level: LEVEL_NAMES[l] })); } },
@@ -765,7 +787,7 @@
     };
     const panel = h("section", { class: "ru-sheet ru-psheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-ps-title" },
       h("div", { class: "grab", "aria-hidden": "true" }), head,
-      h("p", { class: "ru-pslabel", text: tx("How to play") }), ways,
+      h("p", { class: "ru-pslabel", text: tx("Mode") }), ways,
       h("p", { class: "ru-pslabel", text: tx("Difficulty") }), lvls,
       h("button", { class: "ru-btn ru-btn-primary ru-psplay", type: "button", "data-act": "play", text: tx("Play"), onclick: go }),
       this.together && !(so && so.daily) ? h("button", { class: "ru-btn ru-btn-friend", type: "button", "data-act": "together", onclick: () => { close(); this.together({ mode: way, deck: dk ? dk.id : null, back: () => this.playSheet(dk, from) }); } }, icon(PATH.friends, 20, "currentColor", 2.3), h("span", { text: tx("Play with a friend") })) : null);
@@ -868,7 +890,7 @@
   // classic lower when selecting"; Rush ticked for someone new). After that, the way they last picked.
   const WAYS = {
     rush: { art: "rush", get name() { return tx("Rush"); }, get line() { return tx("How many in 60 seconds?"); } },
-    classic: { art: "classic", get name() { return tx("Classic"); }, get line() { return tx("Three mistakes and you're out"); } }
+    classic: { art: "classic", get name() { return tx("Classic"); }, get line() { return tx("Drag and drop them into order"); } } // his pick B, 14 Nov 2026
   };
   const wayName = (w) => (WAYS[w === "tot" ? "rush" : w] || WAYS.classic).name;
   App.prototype.way = function () { const w = this.st.get("way", "rush"); return w === "tot" ? "rush" : WAYS[w] ? w : "rush"; };
@@ -1002,9 +1024,11 @@
           "aria-label": going ? tx("Continue today's puzzle: {deck}", { deck: deck.name }) : tx("Play today's puzzle: {deck}", { deck: deck.name }),
           onclick: () => (going ? this.start(deck, true, { level: going }) : this.dailySheet(false)) });
     return h("section", { class: "ru-today ru-tcard" + (result ? " done" : ""), "aria-label": tx("Today's puzzle") }, fan,
-      h("div", { class: "tx" }, h("h3", { text: shown.name }), going ? h("span", { class: "sub", text: tx("{a} of {b} placed", { a: (this.st.get(this.dailyMovesKey(day, deck, going), []) || []).length, b: this.o.dailyLength }) }) : ends),
+      // His note, 14 Nov 2026, on the unfinished game: no "tiles placed" lines (players remember, or open it and see).
+      h("div", { class: "tx" }, h("h3", { text: shown.name }), ends),
       score ? h("p", { class: "ru-tscore", text: score }) : null,
-      h("div", { class: "act" }, btn));
+      h("div", { class: "act" }, btn),
+      this.friendsPlayed ? this.friendsPlayed() : null);
   };
   // Where a Classic today's puzzle left midway keeps its moves: Medium as it always did, other difficulties apart.
   /* "Keep going" under today's result: today's category the other way (Rush after Classic, Classic after Rush), then two
@@ -1042,7 +1066,10 @@
   // Play on today's puzzle: the same choice as any category, then the day's own tiles in that mode and difficulty.
   App.prototype.dailySheet = function (again) {
     const day = E.utcDay(), deck = this.dailyDeck(day);
-    this.playSheet(deck, null, { daily: true, go: (way, lvl) => this.playDaily(way, lvl, again) });
+    // His pick G (14 Nov 2026): once today's puzzle is done in one mode, its Play opens on the other (every other sheet keeps
+    // the way last picked, Round 20).
+    const done = this.st.get("daily:" + day, null), other = done ? (done.mode === "rush" ? "classic" : "rush") : null;
+    this.playSheet(deck, null, { daily: true, way: other, go: (way, lvl) => this.playDaily(way, lvl, again) });
   };
   App.prototype.playDaily = function (way, lvl, again) {
     const day = E.utcDay(), deck = this.dailyDeck(day), done = !!this.st.get("daily:" + day, null);
@@ -1185,7 +1212,7 @@
         onclick: () => { this.st.set("way", "classic"); this.playCategory(d); } }, win(d.id, 46));
     });
     return h("section", { class: "ru-card ru-medalcase ru-medalbox", "aria-label": tx("Medals at {level}", { level: LEVEL_NAMES[lv] }) },
-      h("div", { class: "ru-mtop" }, ["gold", "silver", "bronze"].map((k) => h("div", { class: "ru-coin", "data-m": k, role: "img", "aria-label": medalName(k) + ": " + won[k] }, h("b", { text: String(won[k]) }))), q),
+      h("div", { class: "ru-mtop" }, ["gold", "silver", "bronze"].map((k) => h("div", { class: "ru-coin", "data-m": k, "data-none": String(!won[k]), role: "img", "aria-label": medalName(k) + ": " + won[k] }, h("b", { text: String(won[k]) }))), q),
       rule,
       h("div", { class: "ru-mrow" }, row),
       h("button", { class: "ru-btn ru-btn-friend ru-seeall", type: "button", "data-act": "medals", text: tx("See all categories"), onclick: () => this.medals() }));
@@ -1448,10 +1475,9 @@
     if (!c) return null;
     const tour = c.mode === "tour";
     const words = tour ? tx("World Tour, stop {a} of {b}", { a: c.at + 1, b: c.stops.length }) : c.deckObj.name;
-    const sofar = tour ? tx("{tiles} right", { tiles: plural(c.right + c.score, "tile", "tiles") }) : tx("{tiles} placed", { tiles: plural(c.moves.length, "tile", "tiles") });
+    // His note, 14 Nov 2026: no "1 tile placed, 1 heart left" here ("players will either remember or can just open and know").
     return h("section", { class: "ru-carry", "aria-label": tx("Your unfinished game") },
-      h("div", { class: "tx" }, h("span", { class: "k", text: tx("Your game") }), h("b", { text: words }),
-        h("small", { text: sofar + " · " + tx("{hearts} left", { hearts: plural(c.lives, "heart", "hearts") }) })),
+      h("div", { class: "tx" }, h("span", { class: "k", text: tx("Your game") }), h("b", { text: words })),
       h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "carry", text: tx("Continue"), onclick: () => this.resume() }));
   };
 
@@ -1620,6 +1646,36 @@
    * name of Learned Tab to History", and "Your week"). This week's numbers on top with a picture to share; then Games,
    * every game by day, newest first (a tap shows its tiles), and To practise, the tiles you missed. */
   const HIST_MAX = 120;
+  // Which ways you've played in each category (his pick D, 14 Nov 2026): { height: { classic: 1, rush: 1 } }. The first
+  // time, filled in from History, so a player from before doesn't see "New" on a mode they've already played.
+  App.prototype.tried = function (id) {
+    let t = this.st.get("tried", null);
+    if (!t || typeof t !== "object") {
+      t = {};
+      this.history().forEach((x) => { const w = x.m === "rush" ? "rush" : x.m === "classic" || x.m === "daily" ? "classic" : null; if (w && x.d && x.d !== "all") (t[x.d] = t[x.d] || {})[w] = 1; });
+      this.st.set("tried", t);
+    }
+    return id ? t[id] || {} : t;
+  };
+  App.prototype.markTried = function (id, way) {
+    if (!id || id === "all" || !WAYS[way]) return;
+    const t = this.tried();
+    if ((t[id] || {})[way]) return;
+    (t[id] = t[id] || {})[way] = 1;
+    this.st.set("tried", t);
+  };
+  /* His pick A (14 Nov 2026), "make sure that you improve the design": under Play again at the end of every game in a
+   * category, the same category in the other mode, one tap away, in that mode's own colours. */
+  App.prototype.otherMode = function (played, deck, lvl) {
+    if (!deck || deck.id === "all") return null;
+    const other = played === "rush" ? "classic" : "rush", fresh = !this.tried(deck.id)[other];
+    return h("button", { class: "ru-othermode", type: "button", "data-act": "other-mode", "data-way": other,
+      onclick: () => { this.st.set("way", other); if (other === "rush" && this.tot) this.tot({ deck: deck, level: lvl }); else this.start(deck, false, { level: lvl }); } },
+      h("span", { class: "pic", "aria-hidden": "true" }, art(WAYS[other].art, 34)),
+      h("span", { class: "tx" }, h("b", null, wayName(other), h("span", { class: "on", text: " \u00b7 " + deck.name })), h("small", { text: WAYS[other].line })),
+      fresh ? h("span", { class: "ru-newtag", text: tx("New") }) : null,
+      h("span", { class: "go", "aria-hidden": "true" }, icon(PATH.next, 18, "currentColor", 3)));
+  };
   App.prototype.histAdd = function (x) {
     try { this.st.set("history", [Object.assign({ t: Date.now() }, x)].concat(this.history()).slice(0, HIST_MAX)); } catch (e) { /* nothing to keep it in */ }
   };
@@ -2902,6 +2958,7 @@
       mode === "classic" ? this.medalTrack(deck, best) : null,
       lesson,
       h("div", { class: "ru-actions" }, main,
+        mode === "classic" && !tour && !given ? this.otherMode("classic", deck, this.lvl) : null,
         h("div", { class: "ru-actions-row" },
           mode === "classic" || (tour && !given) ? shareBtn("", tx("Challenge")) : null,
           mode === "daily" && this.daily.past ? button("", tx("Past puzzles"), "archive", () => this.archive()) : null,
@@ -2912,6 +2969,7 @@
     // Which category the game ended in and how many tiles were placed; today's puzzle also says which day it was.
     if (this.note) this.note("end", again ? "replay" : mode, mode === "daily" && !this.daily.past && !again ? this.daily.day : null, mode === "daily" ? g.score : score,
       { deck: tour ? (tour.stops[Math.max(0, tour.at - 1)] || deck).id : deck.id, tiles: tour ? tour.marks.length : g.placements.length });
+    if (mode === "classic" || mode === "daily") this.markTried(deck.id, "classic");
     this.overlay(panel, () => this.home(), true);
     const dim = panel.parentElement;
     if (this.gameDone) this.gameDone(mode);
@@ -3020,10 +3078,20 @@
     const saved = this.standing || this.st.get("standing", null), stand = usual && saved && saved.no === no ? saved : null;
     const base = this.shareLink(), what = (deck.top && deck.bottom ? rangeOf(deck) : deck.name) + how, heading = this.o.title + " " + tx("No. {n}", { n: no });
     const big = rush ? String(r.score) : r.score + "/" + r.length, said = rush ? tx("{n} right", { n: r.score }) : tx("{a} of {b}", { a: r.score, b: r.length });
-    const row = rush ? squares((r.marks || []).slice(0, 30)) : squares(r.marks, r.offs);
-    return { kind: "daily", link: base ? base + "?p=today" + (I.lang !== "en" ? "&hl=" + I.lang : "") : "", heading: heading, name: what, big: big, score: said, marks: r.marks, offs: r.offs || null,
+    // Round 21, from the research on what people post (Costcodle, Bracket City, Wikitrivia: a rank named plainly; Connections:
+    // the streak; long rows of squares read aloud one by one): a word for the top scores only, the streak, and a Rush row of
+    // at most 10 squares with the best run beside it.
+    let run = 0, bestRun = 0; (r.marks || []).forEach((ok) => { run = ok ? run + 1 : 0; bestRun = Math.max(bestRun, run); });
+    const row = rush ? squares((r.marks || []).slice(0, 10)) : squares(r.marks, r.offs);
+    const word = !rush && r.length && r.score === r.length ? tx("Perfect") : !rush && r.length >= 8 && r.score === r.length - 1 ? tx("Excellent") : "";
+    const streakN = this.streak ? (this.streak().n || 0) : 0;
+    const tail = [word, rush && bestRun >= 3 ? tx("Best run: {n} in a row", { n: bestRun }) : "", stand ? stand.label || stand.line : "", streakN >= 2 ? "\ud83d\udd25 " + tx("{n}-day streak", { n: streakN }) : ""].filter(Boolean);
+    // Round 21: the link carries the category and the score, so its preview reads "Box office puzzle · Today's puzzle ·
+    // 7 of 8 · Can you beat it?" with the category's picture (api/preview.js); the game itself only reads p=today.
+    const tail2 = "&cat=" + encodeURIComponent(deck.id) + "&s=" + r.score + (rush ? "&m=rush" : r.length && r.length !== 8 ? "&of=" + r.length : "");
+    return { kind: "daily", link: base ? base + "?p=today" + (deck.id ? tail2 : "") + (I.lang !== "en" ? "&hl=" + I.lang : "") : "", heading: heading, name: what, big: big, score: said, marks: r.marks, offs: r.offs || null,
       ask: tx("Can you beat it?"), standing: stand ? stand.label || stand.line : null,
-      text: heading + ": " + what + "\n" + big + " " + row + (stand ? "\n" + (stand.label || stand.line) : "") };
+      text: heading + ": " + what + "\n" + big + " " + row + (tail.length ? "\n" + tail.join(" \u00b7 ") : "") };
   };
 
   // What a finished game shares. Anything but a daily carries its own tiles, so the

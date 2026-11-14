@@ -10,8 +10,9 @@
     "test": "node --test test/engine.test.mjs test/remind.test.mjs test/preview.test.mjs test/copy.test.mjs test/i18n.test.mjs && node scripts/check-decks.mjs",
     "play": "python3 test/play.py",
     "ios": "node scripts/build.mjs && npx cap sync ios && npx cap open ios",
-    "android": "cd android && npx @bubblewrap/cli@latest build",
-    "store-shots": "python3 tools/store-shots.py"
+    "android": "node scripts/build.mjs && npx cap sync android && cd android && ./gradlew bundleRelease",
+    "store-shots": "python3 tools/store-shots.py",
+    "android:apk": "node scripts/build.mjs && npx cap sync android && cd android && ./gradlew assembleDebug"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.6.0",
@@ -27,6 +28,8 @@
     "esbuild": "^0.24.2"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/app": "^8.1.2",
     "@resvg/resvg-wasm": "2.6.2",
     "satori": "0.63.2"
   }

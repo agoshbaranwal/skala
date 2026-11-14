@@ -277,7 +277,7 @@ three ways to drag and a Today/New of every page sat in `lab/` while this was de
   the site the number comes from.
 - **Sharing:** a picture of your path and score (drawn on a canvas, `RankUp.drawShare`)
   with a link to the game; `index.html` carries a link preview (`og.png`, made by
-  `scripts/make-og.py`).
+  `scripts/make-og.mjs`, with the same drawing code as every link's picture, `api/og.mjs`).
 
 ## 4. Stages
 

@@ -419,10 +419,18 @@
    * Today's puzzle keeps its past days ("dailyUntil"): adding or retiring a category never changes a day
    * that has already been. Before either field existed this drew from every deck sorted by id, so every
    * day up to 10 Nov 2026 comes out exactly as it did. */
+  /* Event days (Round 21, from the research: puzzles that spread were posted where fans already were, on the day of their
+   * event). On these dates today's puzzle is the category the day is about, for everyone. Only dates still to come are ever
+   * added, so a day already played never changes. One line per date: "YYYY-MM-DD": "category id". */
+  const EVENT_DAYS = {
+    "2026-12-25": "boxoffice",   // Christmas: the films everyone is watching
+    "2026-12-26": "cricketruns"  // the Boxing Day Test
+  };
   function dailyDeck(decks, day) {
     // A fan pack's categories (IPL, Bollywood, K-pop) are for their fans, never everyone's Today's puzzle: "daily": false.
     const pool = decks.filter((d) => d.daily !== false && (!d.since || d.since <= day) && (!d.dailyUntil || day <= d.dailyUntil)).sort((a, b) => (a.id < b.id ? -1 : 1));
-    return pool[Math.floor(rng(hash("rankup:" + day))() * pool.length)];
+    const ev = EVENT_DAYS[day] && pool.find((d) => d.id === EVENT_DAYS[day]);
+    return ev || pool[Math.floor(rng(hash("rankup:" + day))() * pool.length)];
   }
 
   const api = {

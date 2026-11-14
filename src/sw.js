@@ -41,6 +41,9 @@ self.addEventListener("fetch", (e) => {
     const slow = setTimeout(() => saved().then(answer), 4000);
     fetch(req).then((res) => {
       clearTimeout(slow);
+      // The server failing (a 5xx, or the host paused: Round 21's launch check) is no answer: the saved copy answers if
+      // there is one, so solo play goes on (friend games say they can't connect).
+      if (res.status >= 500) return saved().then((hit) => answer(hit || res));
       if (res.ok && res.type === "basic") { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
       // The saved copy already answered a slow page: now that the network has, tell the page, so it can move to the newer one.
       if (done && req.mode === "navigate" && res.ok) self.clients.matchAll({ type: "window" }).then((list) => list.forEach((cl) => cl.postMessage({ kind: "fresh" })));

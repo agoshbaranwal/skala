@@ -25,21 +25,31 @@ The Android app and players' saved progress are tied to the web address, so pack
 it will keep. His plan (11 Nov 2026): buy skala.game or playskala.com only if the LinkedIn launch takes off; until then
 playskala.vercel.app is the address. The steps for that day are in DOMAIN.md.
 
-## Google Play (Android)
-Rules that matter (support.google.com/googleplay/android-developer): target API 36 (Bubblewrap sets it); a new personal
-account needs a closed test with **12 testers for 14 days in a row** before it can apply for production, then about a
-week's review; data safety form, content rating and privacy policy even when collecting nothing.
+## Google Play (Android): a Capacitor app (Round 21, 14 Nov 2026)
+His brief: "full functionality ... easy to maintain, upgrade, and expand in case there are a lot of users ... future-proof".
+So the Android app is the same kind as the iPhone app: the game's files inside the app (opens instantly, plays with no
+connection, costs the website nothing per player), real notifications, haptics and the share sheet, the back button,
+and Skala links opening the app. The project is `android/` (made by `npx cap add android`; Skala's icons, splash,
+notification icon and link filter are in it). The old web-wrapper settings are kept in `docs/twa-manifest.json`.
 
-1. Make a Play Console account (once, $25, ID check and an Android phone): https://play.google.com/console
-2. In Terminal, in this folder: `npm run android`. The first run offers to install Java and the Android SDK (say yes),
-   asks you to accept the SDK licence, and asks for two passwords for the signing key it creates
-   (`android/android.keystore`). Keep that file and the passwords safe and out of git.
-3. It writes `app-release-bundle.aab`. In Play Console: Create app > Testing > Closed testing > upload it; add 12 testers.
-4. Play Console > Setup > App signing: copy the **SHA-256**. Then `node scripts/assetlinks.mjs <that SHA-256>
-   <your upload key's SHA-256>` (the second from `npx @bubblewrap/cli fingerprint list` in `android/`), commit and push.
-   That file is what removes the browser bar.
-5. Listing from `store/LISTING.md`; pictures from `store/screens/android-phone-*.jpg` and
-   `google-play-feature-1024x500.jpg`; icon `icons/icon-512.png`. After 14 days, apply for production.
+Rules that matter (support.google.com/googleplay/android-developer, read 14 Nov 2026): target API 36 (the project targets
+36); a new personal account needs a closed test with **12 testers for 14 days in a row** before it can apply for
+production, then about a week's review; data safety form, content rating, target audience 13+, privacy policy and an
+account-deletion page (all in `store/LISTING.md`; deletion page: https://playskala.vercel.app/delete.html).
+
+1. **Agosh:** make a Play Console account (once, $25, ID check, an Android phone): https://play.google.com/console
+2. **Built on this Mac** (Java 21 in ~/Library/Java, the Android SDK in ~/Library/Android/sdk; the upload key in
+   `android/skala-upload.jks`, its passwords in `android/keystore.properties`, both never in git; keep a copy of both
+   somewhere safe: every update must be signed with this key): `npm run android` writes
+   `android/app/build/outputs/bundle/release/app-release.aab`.
+3. **Agosh, in Play Console:** Create app (Skala, Game, Free) > Testing > Closed testing > upload the .aab; add 12
+   testers (their Google accounts) and send them the opt-in link; they keep it installed for 14 days.
+4. Play Console > Setup > App signing: copy the **SHA-256** of the app signing key. Then
+   `node scripts/assetlinks.mjs <that SHA-256> <the upload key's SHA-256>`, deploy: that file lets Skala links open the app.
+5. Listing from `store/LISTING.md`; pictures from `store/screens/`; icon `icons/icon-512.png`; feature graphic
+   `store/screens/google-play-feature-1024x500.jpg`. After 14 days, apply for production.
+
+Every later update: raise `versionCode` in `android/app/build.gradle`, `npm run android`, upload to the same track.
 
 ## Apple App Store (iPhone, iPad, and Macs with Apple chips)
 Rules that matter (developer.apple.com): built with Xcode 26 or later; the game inside the app (done); the sign-in rule

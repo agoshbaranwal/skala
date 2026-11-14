@@ -1,0 +1,68 @@
+# Translating Skala's Round 21 lines (14 Nov 2026)
+
+Skala is a free game: put things in order by a hidden number (price, height, year...). Two modes, Classic and Rush;
+a daily puzzle; friend games. This batch is 48 new lines from Round 21. Read `docs/translation/BRIEF.md` first: its
+rules are the rules (standard words a mass-market app in your language uses, no explaining, the same tone as the
+lines already in `i18n/<lang>.json`, placeholders kept, plural forms your language's own).
+
+Your file: `i18n/todo/<lang>.json` (the English beside each line). Write `i18n/todo/<lang>.done.json` with the same
+shape, your language's words in place of the English. Check with `python3 tools/check-translation.py <lang>` until it
+prints `ok`. Never run the merge; never edit any other file.
+
+## Where each line appears
+
+**The Friends page** (the friend games are drawn as game boxes on a table; each box has a short line and sometimes a
+sticker with something live):
+- "Friend games": the table's label, for screen readers.
+- "Play live with friends. Highest score wins": under "Play together" (a live game in a room). Two short sentences,
+  his own choice: keep them two short sentences.
+- "Find out which friend knows you best": under "Know me" (a quiz: friends guess your order of favourites).
+- "Make your prediction. Find out which friend was right": under "Call it" (friends predict the order of real results,
+  e.g. a league table). Two short sentences, his choice.
+- "Join {name}": a sticker button: a friend is waiting in a game room, tap to join. {name} is a first name.
+- "{name} is playing": a sticker: a friend is in a game right now.
+- "Closes {when}": a sticker on Call it: when calls close ({when} is a short date like "18 Dec").
+- "Results are in": a sticker on Call it: an event you called has its result.
+- "friend answered|friends answered": a sticker on Know me: "{n} friends answered" your quiz (plural; the number is
+  added before it).
+- Under the table, chips for each friend: "Join" (button), "Playing now", "You won {a} of {b}" (your record against
+  that friend: you won {a} of the {b} games you played together).
+- "friend played today|friends played today" and "{name} played today": a line on today's puzzle card: how many of
+  your friends played today's puzzle.
+
+**Call it's photos** (real photos of stadiums and actors, from Wikimedia Commons):
+- "Photos: Wikimedia Commons · Credits": a small link under a list with photos.
+- "Photo credits": the title of the page that names every photographer.
+- "Every photo is from Wikimedia Commons, used under the licence shown, cropped and resized": under that title.
+- "Source": a link to the photo's page.
+
+**Saving your progress**: the progress-code lines of the first batch were taken out the same day (he chose Continue with
+Google only); they are no longer shown.
+
+**Reporting** something another player typed (a name, a question):
+- "Report" (a quiet link), "Report this" (title), reasons "Offensive", "Spam", "Something else" exists already,
+  "Thanks, we'll look at it" (toast).
+
+**Elsewhere**
+- "Drag and drop them into order": the line under "Classic" on the choice of mode (Classic: drag tiles into order).
+- "New": a small tag on the mode you haven't played yet in that category.
+- "Streak freezes": the label under the frozen-fire picture of how many streak freezes you hold; "streak freeze|streak
+  freezes" is its plural for screen readers ("2 streak freezes"). Use the word your language's apps use for a
+  "streak freeze" (Duolingo's word in your language, if it has one).
+- "Perfect", "Excellent": a word in the shared result for a top score (8 of 8, 7 of 8). Standard, short.
+- "This game is no longer available": shown when someone opens an old link to a game that was removed.
+
+## Second batch (14 Nov 2026, evening): 5 lines from the Call it audit and the link previews
+
+Your file again: `i18n/todo/<lang>.json` → `i18n/todo/<lang>.done.json`, checked with `python3 tools/check-translation.py <lang>`.
+- "{name} called it best": in the message a player sends after a call is decided (e.g. "Riya called it best"), under
+  the points line. {name} is a first name.
+- "Fix the result": a quiet link under a decided call, only for the person who made it, for 24 hours: to correct the
+  order they entered.
+- "Tap them in the order it ended: everyone is scored": the line above the list when the maker enters how it ended.
+- "player has called it|players have called it": under an event (e.g. "Premier League: who finishes highest?"), "12
+  players have called it" (plural; the number is added before it). Use your language's plural forms.
+- "Can you guess {name}'s {what}?": shown only in a link preview in a chat app (WhatsApp), when someone shares their Know
+  me quiz: "Can you guess Asha's favourite foods?". {what} is already translated elsewhere ("favourite foods",
+  "favourite pets"...): it comes in as your language's words, often with its own article or case, so write the line so
+  that it reads naturally with those (check `i18n/<lang>.json` for "favourite foods" to see what will be put in).

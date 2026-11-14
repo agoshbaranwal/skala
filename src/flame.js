@@ -7,6 +7,12 @@
  * animation ... completely smooth ... clunky". No confetti or stars: only what adds to the character of a real fire.
  * Frozen means the fire itself is frozen: no box round it, no overlay.
  *
+ * 14 Nov 2026 (Round 21), his note "today the fire seems wobbly ... give it characteristics of an actual fire ... the fire
+ * design (texture, colours, lines) aren't going along with the rest of the app", and his pick C of three drawn options: a
+ * sticker fire. No dark outline: a white rim, a shine, and the thick shadow every button and card in the app stands on;
+ * red tips to a pale core; side tongues that grow, lean out and thin away on their own clocks; a little flame breaking off
+ * the tip about every half second, one side then the other. Everything below about moving stays as it was.
+ *
  * Why the first go was clunky (measured): it moved by kicking velocities, so 28% of frames were a visible jerk. Here nothing
  * is ever kicked. Every move is a curve that starts and ends at rest, the moves are added together, and the whole pose is a
  * plain function of time. Why it looked like a doodle: tongues were separate shapes stuck on. Here there is one outline,
@@ -42,6 +48,10 @@
   const TAU = Math.PI * 2;
   const towards = (x, t, rate, dt) => x + (t - x) * (1 - Math.exp(-rate * dt));
   const soft = (x, limit) => limit * Math.tanh(x / limit);
+  // A cap with no corner (Round 21): the same as Math.min(x, m) well below m, rounding into m over about s. A hard cap put a
+  // corner in the motion every time a surge carried the height past it, and the tip jolted (the "never jerks" check).
+  const smin = (x, m, s) => m - s * Math.log1p(Math.exp((m - x) / s));
+  const smax = (x, m, s) => -smin(-x, -m, s);
   const sp = (x) => ({ x: x, v: 0, t: x });
   // Moves toward a target with a little give. Only targets ever change, never speeds, so nothing can jerk.
   function spring(s, k, c, dt) {
@@ -52,13 +62,15 @@
   const bump = (t) => { const s = Math.sin(Math.PI * clamp(t, 0, 1)); return s * s * s; };
   const swing = (t) => Math.sin(TAU * clamp(t, 0, 1)) * bump(t);
 
-  // ---- colours: deep and bold; every state is a mix of these ------------------------------
+  // ---- colours (his pick C, 14 Nov 2026, the sticker fire): red tips, an orange body, a yellow heart and a pale core, as
+  // a real fire runs from cool tips to a hot centre. No dark outline: a white rim, and "line" is the thick shadow under it,
+  // the same shadow every button and card in the app stands on. Every state is a mix of these.
   const COL = {
-    hot:  { line: [43, 11, 51], out: [193, 18, 47], mid: [232, 67, 26], inn: [255, 138, 18], cor: [255, 197, 46] },
-    gold: { line: [74, 27, 10], out: [214, 104, 10], mid: [250, 156, 20], inn: [255, 203, 52], cor: [255, 234, 146] },
-    dim:  { line: [38, 14, 40], out: [120, 40, 46], mid: [164, 76, 36], inn: [206, 130, 52], cor: [230, 184, 98] },
-    ice:  { line: [14, 40, 92], out: [58, 124, 206], mid: [112, 180, 238], inn: [176, 222, 250], cor: [232, 247, 255] },
-    ash:  { line: [21, 16, 31], out: [62, 54, 76], mid: [62, 54, 76], inn: [70, 62, 84], cor: [78, 70, 92] }
+    hot:  { line: [194, 51, 31], out: [255, 79, 58], mid: [255, 138, 31], inn: [255, 201, 60], cor: [255, 241, 194] },
+    gold: { line: [176, 92, 0], out: [255, 128, 20], mid: [255, 178, 30], inn: [255, 220, 84], cor: [255, 248, 210] },
+    dim:  { line: [138, 58, 52], out: [206, 98, 84], mid: [218, 140, 86], inn: [230, 184, 120], cor: [242, 222, 186] },
+    ice:  { line: [40, 98, 164], out: [104, 176, 236], mid: [160, 214, 252], inn: [206, 236, 255], cor: [242, 250, 255] },
+    ash:  { line: [34, 28, 46], out: [88, 80, 104], mid: [88, 80, 104], inn: [100, 92, 116], cor: [112, 104, 128] }
   };
   const KEYS = Object.keys(COL.hot);
   const rgb = (c) => "rgb(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + ")";
@@ -106,7 +118,7 @@
     hop: (u, g, o) => {
       const crouch = bump(seg(0, 0.36, u)), land = bump(seg(0.64, 1, u));
       const fly = bump(seg(0.12, 0.52, u)) + bump(seg(0.48, 0.88, u));
-      o.x += g.dir * g.s * bump(u);
+      o.x += g.dir * g.s * bump(u) * 0.25; // 14 Nov 2026: the foot stays put (a fire doesn't slide); only a hint of it
       o.h += -0.16 * crouch - 0.12 * land + (0.16 + 0.22 * Math.min(g.a, 1.25)) * fly;
       o.w += 0.1 * crouch + 0.1 * land - 0.09 * fly;
       o.wave += 0.5 * land + 0.35 * fly; // what the leap's flight gave in liveliness, now in the body: it ripples as it stretches
@@ -179,11 +191,30 @@
     return p;
   }
 
+  /* A real fire (his pick C, 14 Nov 2026, and the research behind it: Google's animated fire, Pixar's "cusps and curves",
+   * 2D effects guides): beside the main body a tongue on each side lives its own life on its own clock. It grows, leans
+   * out and thins away, and the two clocks never line up, so the fire never visibly repeats. They grow with the fire's
+   * energy (none on a coal, small on a dozing fire), keep their points (a rounded tip reads as goo), and stop dead with
+   * the rest of it when it freezes, because they follow the fire's own time. The main body keeps the one long curve and
+   * the one point it has had since Round 8. */
+  const TONGUE = [{ side: -1, per: 1.73, ph: 0.37 }, { side: 1, per: 2.21, ph: 0.81 }];
+  function tongues(P) {
+    const k = clamp(((P.E === undefined ? 1 : P.E) - 0.15) / 0.7, 0, 1);
+    if (k < 0.02) return [];
+    return TONGUE.map((g) => {
+      const c = P.T / g.per + g.ph, life = bump(c - Math.floor(c)), dx = g.side * (0.34 + 0.1 * life) * W0 * P.W;
+      return Object.assign({}, P, {
+        x: P.x + dx, tx: P.tx + dx, H: P.H * (0.5 + 0.3 * life) * k, W: P.W * (0.46 + 0.06 * life),
+        lean: P.lean + g.side * 0.26 * life, tl: P.tl + g.side * 0.2 * life, curl: P.curl * 0.5 + g.side * 0.16 * life, tc: P.tc * 0.5,
+        s1: P.s1 + 1.9 * g.side, s2: P.s2 + 2.7, a1: P.a1 * 0.7, a2: P.a2 * 1.1, licks: [], lickK: 0, rip: P.rip * 1.3
+      });
+    });
+  }
   // The fire at one moment. `f` is a snapshot; nothing here changes anything.
   const LAYERS = [{ c: "mid", s: 0.76, lift: 0.07, ph: 1.4, lag: 0 }, { c: "inn", s: 0.53, lift: 0.1, ph: 2.9, lag: 1 }, { c: "cor", s: 0.29, lift: 0.13, ph: 4.2, lag: 2 }];
   function drawFire(x, f, cx, gy, U, o) {
     o = o || {};
-    const M = { X: (u) => cx + u * U, Y: (v) => gy - v * U, U: U }, lw = o.icon ? Math.max(1.2, U * 0.16) : U * 0.095;
+    const M = { X: (u) => cx + u * U, Y: (v) => gy - v * U, U: U }, lw = o.icon ? Math.max(1, U * 0.12) : U * 0.095;
     const hot = f.pal, ice = f.ice, frost = f.frost;
     // His note, 10 Nov 2026: it freezes "from the inside out rather than down to up". The cold starts at the fire's heart
     // and spreads out to its skin: inside the ring it's ice, outside it the fire.
@@ -197,20 +228,26 @@
     };
     if (!o.icon) {
       const sh = clamp(1 - f.P.y * 0.3, 0.3, 1);
-      x.fillStyle = "rgba(10,4,30," + 0.34 * sh + ")"; x.beginPath(); x.ellipse(cx + f.P.x * U, gy + U * 0.1, U * 1.02 * f.P.W * sh, U * 0.13 * sh, 0, 0, TAU); x.fill();
+      x.fillStyle = "rgba(10,4,30," + 0.2 * sh + ")"; x.beginPath(); x.ellipse(cx + f.P.x * U, gy + U * 0.14, U * 1.02 * f.P.W * sh, U * 0.12 * sh, 0, 0, TAU); x.fill();
     }
     if (frost > 0.98 && !o.icon && f.cold !== undefined) drawCold(x, f, M);
-    const body = pathOf(M, outline(f.P, 1, 0, 0));
+    const side = f.ash < 0.92 ? tongues(f.P) : [];
+    const body = pathOf(M, outline(f.P, 1, 0, 0)), all = new Path2D();
+    all.addPath(body); side.forEach((q) => all.addPath(pathOf(M, outline(q, 1, 0, 0))));
     const wisps = (f.wisps || []).map((d) => wispPath(M, d, 1));
-    x.lineJoin = "round"; x.lineCap = "round"; x.strokeStyle = paint("line"); x.lineWidth = lw * 2;
-    if (!o.icon) { x.save(); x.translate(0, U * 0.05); x.stroke(body); x.restore(); }
-    x.stroke(body);
-    wisps.forEach((p, i) => { x.lineWidth = lw * 1.3 * clamp(f.wisps[i].scale * 1.5, 0, 1); x.stroke(p); });
-    x.fillStyle = paint("out"); x.fill(body);
-    x.fillStyle = paint("inn"); wisps.forEach((p) => x.fill(p));
+    x.lineJoin = "round"; x.lineCap = "round";
+    // The thick shadow under it, as under every button and card in the app; then a white rim; then the fire.
+    x.save(); x.translate(0, U * (o.icon ? 0.12 : 0.08)); x.fillStyle = paint("line"); x.fill(all); wisps.forEach((p) => x.fill(p)); x.restore();
+    x.strokeStyle = f.ash > 0.6 ? "rgba(255,255,255,0.55)" : "#FFFFFF"; x.lineWidth = lw * (o.icon ? 1.7 : 2.3);
+    x.stroke(all);
+    wisps.forEach((p, i) => { x.lineWidth = lw * 1.5 * clamp(f.wisps[i].scale * 1.5, 0, 1); x.stroke(p); });
+    x.fillStyle = paint("out"); x.fill(all);
+    wisps.forEach((p) => x.fill(p));
     if (f.ash < 0.92) LAYERS.forEach((l, j) => {
       x.fillStyle = paint(l.c);
       x.fill(pathOf(M, outline(f.lag[j], l.s, l.lift, l.ph)));
+      // The tongues carry the fire's middle colour up into them; its heart and core stay calm in the main body.
+      if (j === 0) tongues(f.lag[0]).forEach((q) => x.fill(pathOf(M, outline(q, l.s * 0.92, l.lift, l.ph))));
     });
     if (f.ember > 0.02) { // a warm heart, seen through ash or ice
       x.save(); x.globalAlpha = clamp(f.ember * 1.4, 0, 1);
@@ -219,7 +256,13 @@
       x.fillStyle = "#FFC24A"; x.fill(pathOf(M, outline(P, 0.3, 0.1, 0)));
       x.restore();
     }
-    if (frost > 0.02 && !o.icon) drawFrost(x, f, M, body);
+    // A shine on its belly, like the light on the app's tiles (not on ice, which has its own light, nor on a coal).
+    if (!o.icon && frost < 0.4 && f.ash < 0.5) {
+      const P = f.P, at = (v) => [M.X(spine(P, v) - 0.56 * prof(v) * W0 * P.W), M.Y(P.y + CAP + v * LEN * P.H)];
+      x.save(); x.globalAlpha = 0.5 * (1 - frost * 2.5); x.strokeStyle = "#FFFFFF"; x.lineWidth = U * 0.085;
+      x.beginPath(); for (let i = 0; i <= 10; i++) { const q = at(0.12 + 0.26 * (i / 10)); if (i) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); } x.stroke(); x.restore();
+    }
+    if (frost > 0.02 && !o.icon) drawFrost(x, f, M, all);
   }
   /* His note, 10 Nov 2026: "Once it freezes there should be some slight animation of cold air ... Minimal, should look good and
    * polished." Cold air sinks: a few faint strands slide off the foot of the ice and spread along the ground, fading as they go.
@@ -484,7 +527,10 @@
   // A piece of its character: chosen at random, never the same twice running.
   const REPERTOIRE = [["hop", 4], ["dive", 3], ["sway", 4], ["bend", 3], ["curl", 3], ["swirl", 3], ["shimmy", 1]];
   Flame.prototype.gesture = function (nervous) {
-    const moves = REPERTOIRE.filter((m) => m[0] !== this.lastMove && (!nervous || m[0] !== "hop"));
+    // A surge and a dive both work the height: never one on top of the other (Round 21: stacked, the tip changed pace in a
+    // jolt, the one roughness left in the "never jerks" measure). Each still comes, one after the other.
+    const busy = this.moves.filter((g) => { const u = (this.t - g.t0) / g.d; return u > 0 && u < 1 && (g.k === "hop" || g.k === "dive"); }).length > 0;
+    const moves = REPERTOIRE.filter((m) => m[0] !== this.lastMove && (!nervous || m[0] !== "hop") && !(busy && (m[0] === "hop" || m[0] === "dive")));
     let r = Math.random() * moves.reduce((s, m) => s + m[1], 0), k = "sway";
     for (const m of moves) { r -= m[1]; if (r <= 0) { k = m[0]; break; } }
     this.lastMove = k;
@@ -545,16 +591,17 @@
     for (const g of this.moves) { const u = (t - g.t0) / g.d; if (u > 0 && u < 1) MOVE[g.k](u, g, o); }
     return o;
   };
+  // The height is softer going down than up, blended (Round 21: it switched sharply at 0, a corner in the motion).
   Flame.prototype.pose = function (t) {
     const o = this.sum(t), b = this.sum(t - TRAIL), p = this.p, E = p.energy;
-    const H = this.H.x * (1 + (o.h < 0 ? soft(o.h, 0.26) : soft(o.h, 0.42))), W = this.W.x * (1 + soft(o.w, 0.2)), wave = 1 + soft(o.wave, 1.1);
+    const H = this.H.x * (1 + soft(o.h, 0.34 + 0.08 * Math.tanh(o.h / 0.06))), W = this.W.x * (1 + soft(o.w, 0.2)), wave = 1 + soft(o.wave, 1.1);
     const sh = p.shiver > 0.002 ? Math.sin(performance.now() * 0.05) * p.shiver * 0.012 : 0;
     const k = Math.min(1, E + 0.3), lean = (q) => soft(this.lean.x + q.lean, 0.72) * k, curl = (q, at) => soft(q.curl + Math.sin(at * 1.05 + this.s1) * 0.32 * E, 0.8);
     return {
-      T: t, y: 0, x: soft(o.x, 0.42) + sh, tx: soft(b.x, 0.42) + sh, H: H, W: W * Math.sqrt(clamp(this.H.x / Math.max(H, 0.1), 0.7, 1.12)),
+      T: t, y: 0, x: soft(o.x, 0.42) + sh, tx: soft(b.x, 0.42) + sh, H: H, W: W * Math.sqrt(smin(smax(this.H.x / Math.max(H, 0.1), 0.7, 0.03), 1.12, 0.03)),
       lean: lean(o), tl: lean(b), curl: curl(o, t), tc: curl(b, t - TRAIL),
-      a1: 0.15 * E * wave * Math.min(H, 1.2), a2: 0.085 * E * wave * Math.min(H, 1.2), s1: this.s1, s2: this.s2,
-      rip: 0.022 + 0.03 * E * wave, licks: this.licks, lickK: clamp(E, 0, 1.2) * Math.min(1, H * 1.1)
+      a1: 0.15 * E * wave * smin(H, 1.2, 0.06), a2: 0.085 * E * wave * smin(H, 1.2, 0.06), s1: this.s1, s2: this.s2,
+      rip: 0.022 + 0.03 * E * wave, licks: this.licks, lickK: clamp(E, 0, 1.2) * smin(H * 1.1, 1, 0.05), E: E
     };
   };
   // A plain picture of the moment, for drawing and for working things out.
@@ -566,6 +613,8 @@
   };
   Flame.prototype.tipPoint = function () { const q = outline(this.P || this.pose(this.t), 1, 0, 0); return q.pts[q.tip].slice(); };
   Flame.prototype.outlinePoints = function () { return outline(this.P || this.pose(this.t), 1, 0, 0); };
+  // The side tongues' heights now (for the checks: test/final.py "fire").
+  Flame.prototype.tongueHeights = function () { return (this.p.ash < 0.92 ? tongues(this.P || this.pose(this.t)) : []).map((q) => +q.H.toFixed(4)); };
 
   Flame.prototype.idle = function (dt, inScene) {
     const st = inScene ? "lit" : this.state, p = this.p, tr = TIER[this.tier];
@@ -578,8 +627,9 @@
       while (this.acc.ember > 1) { this.acc.ember -= 1; this.burst("ember", 1); }
       if (this.nextWisp <= 0) { // a little flame breaks off the tip
         const tip = this.tipPoint();
-        this.wisps.push({ x: tip[0], y: tip[1] - 0.02, vx: this.P.lean * 0.5 + rnd(-0.16, 0.16), vy: rnd(1.4, 2), r: rnd(0.05, 0.085), scale: 0, age: 0, life: rnd(0.6, 0.95), wob: rnd(0, 6) });
-        this.nextWisp = rnd(0.5, 1.2);
+        this.wispSide = -(this.wispSide || 1);
+        this.wisps.push({ x: tip[0], y: tip[1] - 0.02, vx: this.P.lean * 0.5 + this.wispSide * rnd(0.08, 0.2), vy: rnd(1.4, 2), r: rnd(0.05, 0.085), scale: 0, age: 0, life: rnd(0.5, 0.65), wob: rnd(0, 6) });
+        this.nextWisp = rnd(0.42, 0.62);
       }
     } else if (st === "dozing") {
       // Heavy and half asleep: slow breaths, and now and then a stir.
@@ -713,7 +763,7 @@
   // ---- pictures for small places, and for the share card --------------------------------------
   function restPose(state, tier) {
     const st = MOOD[state] ? state : "lit", m = MOOD[st], tr = TIER[tier || 0], lit = st === "lit", E = lit ? 1 : 0.4;
-    const P = { T: 12.4, y: 0, x: 0, tx: 0, tl: lit ? 0.12 : 0.04, tc: lit ? 0.22 : 0.08, H: m.h * (lit ? tr.h : 1), W: m.w * (lit ? tr.w : 1), lean: lit ? 0.12 : 0.04, curl: lit ? 0.22 : 0.08, a1: 0.11 * E, a2: 0.05 * E, s1: 1.1, s2: 2.6, rip: 0.02, licks: [], lickK: 0 };
+    const P = { E: st === "broken" ? 0.08 : lit ? 1 : st === "frozen" ? 0.9 : 0.4, T: 12.4, y: 0, x: 0, tx: 0, tl: lit ? 0.12 : 0.04, tc: lit ? 0.22 : 0.08, H: m.h * (lit ? tr.h : 1), W: m.w * (lit ? tr.w : 1), lean: lit ? 0.12 : 0.04, curl: lit ? 0.22 : 0.08, a1: 0.11 * E, a2: 0.05 * E, s1: 1.1, s2: 2.6, rip: 0.02, licks: [], lickK: 0 };
     const p = { dim: m.dim, gold: lit ? tr.gold : 0, ash: m.ash, glow: 0 };
     return { P: P, lag: LAYERS.map(() => P), wisps: [], ash: m.ash, ember: m.ember, frost: m.frost, sheen: -9, crack: 0, pal: palette(p), ice: palette(p, true) };
   }

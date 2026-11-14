@@ -1,58 +1,54 @@
-# Launch kit: your friends' group chat
+# Launch kit (Round 21, 14 Nov 2026): going wide
 
-Your pick (10 Nov 2026): start with one group chat of friends. Here is what to send and when.
-Everything below uses buttons already in the game, so each share carries its own tracking code
-and the counts page shows what brought people in.
+From the research (research_notes/Round 21/viral_2026.md): no case was found of a LinkedIn post alone making a game
+spread. LinkedIn brings the first few hundred people; the spread came from group chats, Reddit and fan communities,
+daily-game directories and creators. So: LinkedIn is the first ring, not the engine.
 
-## Day 1, in the evening (8 to 10 pm, when the chat is busy)
+## Links, one per place (the dashboard shows each one's visits, new visitors and players)
 
-1. Play **Today's trivia** yourself first.
-2. On the result, tap **Share** and pick the group. The message looks like this:
+| Where | Link |
+|---|---|
+| LinkedIn post | https://playskala.vercel.app/?r=linkedin |
+| WhatsApp groups | https://playskala.vercel.app/?r=whatsapp |
+| Reddit (each community its own) | https://playskala.vercel.app/?r=redditcric, ?r=redditfoot, ?r=redditbolly |
+| Daily-game lists | https://playskala.vercel.app/?r=directory |
+| Creators | https://playskala.vercel.app/?r=creator01 (02, 03...) |
 
-   > Triviw No. 11: Fastest to slowest
-   > 6/8 🟩🟩🟩🟥🟩🟩🟨🟩
-   > Top 30% today
-   > Can you beat it? triviw.vercel.app/?p=today
+Dashboard: https://playskala.vercel.app/analytics.html, section "Your own links" (Link code, Visits, New
+visitors, Played a game).
 
-3. Add one line of your own under it, in your own words. For example:
-   *"Made this trivia game. Beat my score."*
+## The LinkedIn post
 
-Keep it to that. No explaining how it works: the link opens straight into the same puzzle.
+- **A short vertical video of a Rush run**, recorded on your phone with **Film mode** on (gear, Film mode: the web
+  address sits at the bottom of the screen). Rush moves fast and reads at a glance.
+- **Type the address into the text** (playskala.vercel.app/?r=linkedin); don't attach the link as a card. The link
+  preview card is what costs reach (about 35% less in a study of 865,980 posts); a typed address in a video post costs
+  about 1%.
+- **Your own story in two or three lines**: why you made it. Then one plain challenge: "Today's is Price. I got 6/8."
+- **Wednesday or Thursday, 3 to 5 pm** India time; answer every comment for the first 15 minutes; no "comment your
+  score" or "tag a friend" (LinkedIn holds those back); at most 2 to 3 posts a week after.
 
-## Day 1, later that night
+## The same week
 
-- If two or three people played, tap **With a friend** on the home screen, pick a category
-  everyone knows (Box office or Football transfer fees), and send the invite to the group:
-  *"Box office trivia, 5 minutes, who's in?"*
-- Everyone plays the same tiles at the same time and watches each other's tiles climb.
-  The end shows a tower for each player, and **Share** sends a picture of the towers.
+1. **Group chats:** today's result with **Share** in 3 to 5 groups, one line of your own under it.
+2. **Fan communities:** one post each where cricket, football and Bollywood fans are, on the day of a real event
+   (follow each forum's rules; never the same post twice). Christmas Day's puzzle is the box office and Boxing Day's
+   is cricket, set for that.
+3. **Daily-game lists:** submit Skala to the sites that list daily puzzle games.
+4. **Creators** who play daily games on video, and Indian quiz and cricket creators: a link of their own each.
+5. **Press only once there's a number** ("X people in Y languages, Z% came back"), after two weeks.
 
-## Days 2 to 7
+## What to look at (dashboard, 7 days)
 
-- Post your **Today's trivia** result once a day, same time, with **Share**. One post a day,
-  never more.
-- On the **Friends** tab, anyone you've played with shows **Played today**, or a **Nudge**
-  button. Nudge sends just that person today's link. Use it for one or two people a day, not everyone.
-- Once in the week, start a Higher game, tap the gear, turn on **Film mode**, and record a run as a
-  story or status. The web address sits at the bottom of the screen, so anyone watching can find it.
-
-## What to look at (counts page)
-
-Open the counts page with your key, 7 days:
-
-| Number | What it tells you | Good sign (my rough guide) |
-|---|---|---|
-| New players | how many people the group brought | more than the people in the chat |
-| Played a second game | whether the first game hooked them | above 40% |
-| Came back the next day | whether it became a habit | above 25% |
-| Visits a share brought, by what was sent | which button brings people: today's result, an invite, a nudge | the one to use more |
-| A new player's first game | which categories new people start on, and how they score | an average score of 4 or more |
-
-After two or three weeks of these numbers we decide the two trivia questions you held back
-(close counts, and help when stuck), and then the domain.
+| Number | Good sign |
+|---|---|
+| Shares per player | above 0.2 (it was 4 shares from 20 players on 13 Nov) |
+| New players per share | above 0.3 |
+| Came back the next day | above 25% |
+| Visits by link code | the place to put more time |
 
 ## Don't
 
-- Don't post more than once a day in the group.
-- Don't nudge the same person two days running.
-- Don't send it to a second group until the first group's "came back the next day" is known.
+- Don't post daily on LinkedIn; don't buy ads (the research found paid ads did nothing for a daily game).
+- Don't put the link as a preview card.
+- Don't explain the rules in the post: the game shows itself.

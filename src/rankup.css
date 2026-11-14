@@ -63,11 +63,13 @@
   --ru-cta-ink: #17122B;
   --ru-cta-lip: #C79400;
   /* The dark room the fire stands on: fire needs one. Only the fire's own moments use it. */
-  --ru-stage: radial-gradient(120% 90% at 50% 34%, #6A2A1E 0%, #3A1630 52%, #1E0E2C 100%);
-  --ru-stage-lip: #120820;
-  --ru-stage-gold: radial-gradient(120% 90% at 50% 34%, #9A5A0E 0%, #4F1E5E 56%, #23104A 100%);
-  --ru-stage-ice: radial-gradient(120% 90% at 50% 34%, #2A6FBF 0%, #14457F 56%, #0B2650 100%);
-  --ru-stage-ash: radial-gradient(120% 90% at 50% 34%, #4A4656 0%, #2A2733 56%, #17151E 100%);
+  /* The fire's card (Round 21, his note: the fire "isn't going along with the rest of the app"): the deep violet of today's
+   * puzzle card, a soft light behind the fire; no more dark brown. Ice and ash keep their own colour for those moods. */
+  --ru-stage: radial-gradient(110% 80% at 50% 30%, #5A3CE0 0%, #33209E 58%, #281884 100%);
+  --ru-stage-lip: #1B0F63;
+  --ru-stage-gold: radial-gradient(110% 80% at 50% 30%, #7B4FE6 0%, #3B22B0 58%, #2A1788 100%);
+  --ru-stage-ice: radial-gradient(110% 80% at 50% 30%, #4C9BE8 0%, #2470C2 58%, #1A5799 100%);
+  --ru-stage-ash: radial-gradient(110% 80% at 50% 30%, #6A6580 0%, #4A4660 58%, #36334A 100%);
   --ru-sun: #FFD23F;
   --ru-mint: #3DDC97;
   --ru-coral: #FF7A6B;
@@ -143,7 +145,7 @@
 /* Everything that is a card: its words go back to ink, its links and focus to the world's colour. */
 .ru-card, .ru-panel, .ru-detail, .ru-hints-card, .ru-stopcard, .ru-btn, .ru-round, .ru-chip, .ru-nudge, .ru-today, .ru-carry,
 .ru-search, .ru-ystats, .ru-statbox, .ru-nrow, .ru-plain, .ru-sign, .ru-x-pick, .ru-in, .ru-item, .ru-gr, .ru-allorders, .ru-bubble, .ru-sheet,
-.ru-streakpill, .ru-sstat, .ru-cat, .ru-case-item, .ru-tile, .ru-err, .ru-fcard, .ru-deb, .ru-sstrip, .ru-hgame, .ru-htile, .ru-hpair {
+.ru-streakpill, .ru-sstat, .ru-cat, .ru-case-item, .ru-tile, .ru-err, .ru-deb, .ru-sstrip, .ru-hgame, .ru-htile, .ru-hpair, .ru-event {
   --ru-ink: var(--ru-card-ink); --ru-muted: var(--ru-card-muted); --ru-link: var(--ru-accent); --ru-focus: var(--ru-accent); --ru-lip: var(--ru-card-lip);
 }
 /* A button with no card under it, standing on the world. */

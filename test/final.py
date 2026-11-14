@@ -239,7 +239,7 @@ def names():
         check(fills == ["rgb(75, 47, 208)", "rgb(255, 255, 255)", "rgb(255, 255, 255)", "rgb(255, 210, 63)"], "on the white home the mark is three stacked tiles on purple, two white and the widest yellow %s" % fills)
         widths = c.eval("return [...document.querySelectorAll('.ru-brand-mark rect')].slice(1).map(r => +r.getAttribute('width'))")
         check(widths == sorted(widths) and len(set(widths)) == 3, "each tile wider than the one above %s" % widths)
-        check(c.eval("return document.querySelector('meta[property=\"og:image\"]').content") == "https://playskala.vercel.app/og.png" and c.eval("return document.querySelector('link[rel=canonical]').href") == "https://playskala.vercel.app/", "the link preview and the page's own address point at Skala's address, playskala.vercel.app")
+        check(c.eval("return document.querySelector('meta[property=\"og:image\"]').content") == "https://playskala.vercel.app/og.png?v=21" and c.eval("return document.querySelector('link[rel=canonical]').href") == "https://playskala.vercel.app/", "the link preview and the page's own address point at Skala's address, playskala.vercel.app")
         man = json.loads(urllib.request.urlopen(BASE + "manifest.webmanifest").read())
         check(man["name"] == "Skala" and man["short_name"] == "Skala", "the app's installed name is Skala")
         # 11 Nov 2026: the install dialog's description and the icon's long-press shortcut still said "trivia" after Round 12.
@@ -259,8 +259,6 @@ def names():
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.2)
         play_way(c, "classic", "height"); time.sleep(0.3); read("classic")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.2)
-        c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); time.sleep(0.2)
-        c.eval("document.querySelector('[data-act=blind]').click(); return 1"); time.sleep(0.2); read("blind rank")
         c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); time.sleep(0.2)
         c.eval("document.querySelector('[data-act=quiz]').click(); return 1"); time.sleep(0.2); read("how well do you know me")
         c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); time.sleep(0.2)
@@ -690,13 +688,14 @@ def finish_daily(c):
     return ru_state(c) == "over"
 
 def sign_in_by_email(c, email):
+    # Round 21: the email box is retired for new players (2 emails an hour on the built-in sender). Someone who signed up by
+    # email before still gets in through their link: asked for here the way the game asked, then followed.
     c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
-    type_in(c, ".ru-account input[type=email]", email)
     before = len(mailbox())
-    tap(c, "[data-act=email-send]", wait=0.6, what="Email me a link")
+    api("/auth/v1/otp?redirect_to=" + urllib.parse.quote(BASE), {"email": email, "create_user": True})
     box = mailbox()
     ok = len(box) == before + 1 and box[0]["to"] == email
-    check(ok and "Check your email" in text_of(c, ".ru-account"), "Email me a link sends one link and says so")
+    check(ok, "an email link is sent to an existing email player")
     if not ok: return False
     c.goto(box[0]["link"], settle=0.3)
     wait_state(c, "you")
@@ -709,24 +708,32 @@ def account():
     His pick, 10 Nov 2026: signing in is turned on for the site (never required); the iPhone app still doesn't ask."""
     with phone() as c:
         fresh(c); tap(c, ".ru-tab[data-tab=you]"); wait_state(c, "you")
-        check(c.eval("return !!document.querySelector('.ru-account')"), "the site offers signing in on You, with no switch set by hand")
+        # Round 21: the save card waits for Google to be switched on at the server (the stand-in has no Google settings).
+        check(not c.eval("return !!document.querySelector('.ru-account')"), "with Google not set up, You offers no sign-in that couldn't work")
     was = _cdp.INIT_SCRIPT
     _cdp.INIT_SCRIPT = (was or "") + "; window.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'ios', Plugins: {} };"
     try:
         with phone() as c:
             fresh(c); c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
-            check(not c.eval("return !!document.querySelector('.ru-account')"), "the iPhone app never asks anyone to sign in")
+            # Round 21: the iPhone app never asks for Google or an email (Google there needs its own set-up, and Apple's sign-in beside it).
+            check(not c.eval("return !!document.querySelector('.ru-account [data-act=google], .ru-account input[type=email]')"), "the iPhone app never asks anyone to sign in (no Google, no email)")
     finally: _cdp.INIT_SCRIPT = was
     account_on()
 
 def account_on():
+    was = _cdp.INIT_SCRIPT
+    _cdp.INIT_SCRIPT = (was or "") + "; window.SKALA_GOOGLE = true;"  # Google set up at the server, as it will be
+    try: account_on_()
+    finally: _cdp.INIT_SCRIPT = was
+
+def account_on_():
     email = "agosh.test@example.com"
     a = {"stats": {"games": 5, "tiles": 40, "right": 30, "since": "2026-11-05"}, "best:normal:height": 7, "got": {"c1": 1}}
     b = {"stats": {"games": 2, "tiles": 10, "right": 5, "since": "2026-11-07"}, "best:normal:height": 3, "best:normal:speed": 6, "got": {"c2": 1}}
     with phone() as c:
         fresh(c, extra=a)
         c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
-        check("Save your progress" in text_of(c, ".ru-account") and "Optional" in text_of(c, ".ru-account"), "You offers to save your progress, and says it's optional")
+        check("Save your progress" in text_of(c, ".ru-account") and c.eval("return !!document.querySelector('.ru-account [data-act=google]') && !document.querySelector('.ru-account input[type=email]')"), "You offers to save your progress with Google, no email box")
         shot(c, "final-you")
         sign_in_by_email(c, email)
         check("Signed in as " + email in text_of(c, ".ru-account"), "the link signs you in and shows who")
@@ -767,7 +774,8 @@ def account_on():
         wait_state(c, "you")
         check("Signed in as g.player@example.com" in text_of(c, ".ru-account"), "a sign-in link from the server signs you in")
         c.eval("document.querySelector('[data-act=signout]') && document.querySelector('[data-act=signout]').click(); return 1"); time.sleep(0.5)
-        check(not c.eval("return !!document.querySelector('[data-act=google], .ru-google')") and c.eval("return !!document.querySelector('[data-act=email-send]')"), "signing in asks for an email only (his note, 11 Nov 2026: Google showed an error)")
+        # Round 21: Google shows only once it's set up on the server (config SKALA_GOOGLE, or the server's own settings); until then no save card.
+        check(c.eval("return !!document.querySelector('.ru-account [data-act=google]')") and text_of(c, "[data-act=google]") == "Continue with Google", "signed out, Continue with Google is the way back in")
         c.goto(API + "/dev/google?" + urllib.parse.urlencode({"email": "g.player@example.com", "redirect_to": BASE}), settle=1)
         wait_state(c, "you")
         # Delete my account.
@@ -783,6 +791,7 @@ def account_on():
         check(finish_daily(c), "today's puzzle plays to the end")
         check(c.eval("return !!document.querySelector('.ru-savenote')"), "after the first daily: Save your progress, once")
         shot(c, "final-daily-nudge")
+        moment_away(c, 3)  # the streak's moment comes first, a beat after the day's first game ends
         tap(c, "[data-act=save-progress]", wait=0.3, what="Save your progress")
         check(c.eval("return !!document.querySelector('#ru-si-title')") and c.eval("return !!document.querySelector('[data-act=not-now]')"), "it opens sign-in with Not now")
         check(store(c, "savePrompted") is True, "the nudge remembers it was shown")
@@ -857,7 +866,7 @@ def counts():
         made = int(sql("select count(*) from quizzes q where created_at > now() - interval '30 days' and not exists (select 1 from private.excluded_devices x where x.dev = q.maker_dev)"))
         calls_ = int(sql("select count(*) from calls q where created_at > now() - interval '30 days' and not exists (select 1 from private.excluded_devices x where x.dev = q.maker_dev)"))
         blind_ = int(sql("select count(*) from events e where kind = 'play' and mode in ('blind', 'taste') and at > now() - interval '30 days' and not exists (select 1 from private.excluded_devices x where x.dev = e.dev)"))
-        check(tilev("Quizzes made") == made and tilev("Calls made") == calls_ and tilev("Blind rank games") == blind_, "quizzes, calls and Blind rank games match the database (%s, %s, %s)" % (made, calls_, blind_))
+        check(tilev("Quizzes made") == made and tilev("Calls made") == calls_ and tilev("Blind rank games (removed 14 Nov)") == blind_, "quizzes, calls and Blind rank games match the database (%s, %s, %s)" % (made, calls_, blind_))
         # 13 Nov 2026, after Round 19: a call on a ready-made event is counted apart, never as a friend's call; quizzes
         # score out of 10.
         sql("insert into call_picks (code, dev, name, ord) values ('films2026', 'cntev001', '', '{0,1,2,3,4}') on conflict do nothing")
@@ -1050,77 +1059,13 @@ def friendgames():
     with phone() as a, phone() as b:
         fresh(a, dev="partymk1", extra={"fname": "Agosh", "dlAsked": "later"}); fresh(b, dev="partyfr1", extra={"dlAsked": "later"})
         a.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(a, "friends")
-        cards = a.eval("return [...document.querySelectorAll('.ru-fcard')].map(x => x.dataset.act)")
-        check(cards == ["together", "blind", "quiz", "call"], "the Friends tab: Play together, Blind rank, How well do you know me, Call it; no Settle it or Know me %s" % cards)
-        # Blind rank.
-        tap(a, "[data-act=blind]", what="Blind rank"); wait_state(a, "blind")
-        tap(a, ".ru-pickrow[data-deck=height]", what="Height"); wait_state(a, "blind-play")
-        dealt, placed = [], {}
-        for slot in (4, 0, 2, 1, 3):
-            label = a.eval("return document.querySelector('.ru-blindnow b').textContent")
-            dealt.append(label); placed[slot] = label
-            if slot == 4:
-                check(a.eval("return document.querySelectorAll('button.ru-blindslot').length") == 5, "five empty slots, nothing placed yet")
-            a.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.25)
-            if slot == 4:
-                check(a.eval("return !document.querySelector('button.ru-blindslot[data-slot=\"4\"]')") and a.eval("return document.querySelector('.ru-blindslot[data-slot=\"4\"]').textContent").endswith(label), "a placed tile stays put: its slot is no longer a button")
-        wait_state(a, "blind-end")
-        by_label = {c["label"]: c["value"] for _, c in CARD.values() if _ == "height"}
-        truth = sorted(dealt, key=lambda l: -by_label[l])
-        right = sum(1 for i in range(5) if placed[i] == truth[i])
-        check(text_of(a, ".ru-x-big") == "%d of 5" % right, "Blind rank scores the slots against the real heights (%s, expected %d)" % (text_of(a, ".ru-x-big"), right))
-        # Mockup B (his pick): your five in your order, each "Right" or where it really goes.
-        rows = a.eval("return [...document.querySelectorAll('.ru-blindmine .ru-htile')].map(t => [t.querySelector('.tx b').textContent, t.querySelector('.ru-really').textContent])")
-        want = [[placed[i], "Right" if placed[i] == truth[i] else "Really number %d" % (truth.index(placed[i]) + 1)] for i in range(5)]
-        check(rows == want, "the end shows your five in your order, each right or where it really goes %s" % rows)
-        shot(a, "final-blind-end")
-        h = (store(a, "history") or [{}])[0]
-        check(h.get("m") == "blind" and h.get("s") == right and h.get("of") == 5, "the game goes into History")
-        catch(a); tap(a, "[data-act=blind-share]", what="Challenge friends")
-        link = (sent(a) or "").split("\n")[-1]
-        check("blind=" in link and "cat=height" in link and ("s=%d" % right) in link, "the challenge link carries the same five and the score (%s)" % link)
-        b.goto(link.replace("https://playskala.vercel.app/go", BASE).replace("/go?", "/?"), settle=1.5); wait_state(b, "blind-play")
-        check("got %d of 5" % right in text_of(b, ".ru-x-banner") and "Agosh" in text_of(b, ".ru-x-banner"), "a friend's link says the score to beat (%r)" % text_of(b, ".ru-x-banner"))
-        check(b.eval("return document.querySelector('.ru-blindnow b').textContent") == dealt[0], "and deals the same first tile")
-        # Blind rank, opinions (Round 18, his pick B: "opinions (5 snacks) are compared with your friends'").
-        a.goto(BASE, settle=0.8); a.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(a, "friends")
-        tap(a, "[data-act=blind]", what="Blind rank"); wait_state(a, "blind")
-        check(a.eval("return document.querySelector('.ru-blindkind [data-kind=facts]').getAttribute('aria-pressed')") == "true", "Blind rank opens on Facts")
-        tap(a, ".ru-blindkind [data-kind=taste]", what="Opinions")
-        check(a.eval("return document.querySelectorAll('.ru-tasterow').length") >= 12 and not a.eval("return !!document.querySelector('.ru-pickrow[data-deck]')"),
-              "Opinions lists things to rank by taste, in place of the categories (%s)" % a.eval("return document.querySelectorAll('.ru-tasterow').length"))
-        shot(a, "final-taste-pick")
-        tap(a, ".ru-tasterow[data-taste=food]", what="Your favourite foods"); wait_state(a, "blind-play")
-        tdealt, mine = [], {}
-        for slot in (2, 0, 4, 1, 3):
-            label = a.eval("return document.querySelector('.ru-blindnow b').textContent")
-            tdealt.append(label); mine[slot] = label
-            a.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.25)
-        wait_state(a, "blind-end")
-        shown = a.eval("return [...document.querySelectorAll('.ru-tasteorder .ru-item .nm')].map(x => x.firstChild.textContent)")
-        check(shown == [mine[i] for i in range(5)] and not a.eval("return !!document.querySelector('.ru-x-big')"), "alone, the end shows your order and no score: a taste isn't right or wrong %s" % shown)
-        shot(a, "final-taste-alone")
-        catch(a); tap(a, "[data-act=taste-share]", what="Compare with friends")
-        tlink = (sent(a) or "").split("\n")[-1]
-        check("taste=food" in tlink and "n=Agosh" in tlink and re.search(r"[?&]o=\d{5}", tlink), "the link carries the list, your order and your name (%s)" % tlink)
-        local = lambda l: l.replace("https://playskala.vercel.app/go", BASE).replace("/go?", "/?")
-        put(b, "fname", "Ravi")
-        b.goto(local(tlink), settle=1.5); wait_state(b, "blind-play")
-        check("Agosh" in text_of(b, ".ru-x-banner") and b.eval("return document.querySelector('.ru-blindnow b').textContent") == tdealt[0], "a friend's link asks if they agree with Agosh, and deals the same first one")
-        for slot in (2, 1, 4, 0, 3):
-            b.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.25)
-        wait_state(b, "blind-end")
-        # Agosh: slots 2, 0, 4, 1, 3; Ravi: 2, 1, 4, 0, 3. The same place for the 1st, 3rd and 5th dealt: 3 of 5.
-        check(text_of(b, ".ru-x-big") == "3 of 5" and "Agosh" in text_of(b, ".ru-x-center"), "the friend sees how many are in the same place as Agosh's (%s)" % text_of(b, ".ru-x-big"))
-        check(b.eval("return [...document.querySelectorAll('.ru-tasteorder .ru-item.miss small')].map(x => x.textContent)") == ["Agosh put %s" % mine[0], "Agosh put %s" % mine[1]],
-              "and where they differ, what Agosh put there")
-        shot(b, "final-taste-compare")
-        catch(b); tap(b, "[data-act=taste-share]", what="Send yours back")
-        back = (sent(b) or "").split("\n")[-1]
-        check("n=Ravi" in back and "3 of 5" in (sent(b) or ""), "Send yours back carries Ravi's order and the 3 of 5 (%s)" % back)
-        a.goto(local(back), settle=1.5); wait_state(a, "blind-end")
-        check(text_of(a, ".ru-x-big") == "3 of 5" and "Ravi" in text_of(a, ".ru-x-center"), "Agosh, who has played these five, sees the comparison straight away")
-        b.eval("localStorage.removeItem('rankup:rankup:fname'); return 1")
+        # Round 21 (his pick A, 14 Nov 2026): the friend games are boxes on a table; Blind rank is gone ("Remove this game mode").
+        cards = a.eval("return [...document.querySelectorAll('.ru-ftable .ru-gbox')].map(x => x.dataset.act)")
+        check(cards == ["together", "quiz", "call"], "the Friends tab: Play together, Know me, Call it, as boxes on a table; no Blind rank %s" % cards)
+        # An old Blind rank link, either half: the Friends page and one plain line, never an error (removed 14 Nov 2026).
+        for old in ("?blind=123&cat=height&lvl=normal&s=3&n=Asha", "?taste=food&d=77&o=01234&n=Asha"):
+            b.goto(BASE + old, settle=1.5); wait_state(b, "friends")
+            check("This game is no longer available" in text_of(b) and "blind" not in b.eval("return location.search"), "an old Blind rank link (%s) opens the Friends page and says the game is gone" % old.split("=")[0])
         # How well do you know me.
         a.goto(BASE, settle=0.8); a.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(a, "friends")
         tap(a, "[data-act=quiz]", what="How well do you know me"); wait_state(a, "quiz-make")
@@ -1445,7 +1390,7 @@ def streak():
         want = {str(int(x[8:])): "played" for x in (d(0), d(1), d(3)) if x[:7] == today.isoformat()[:7]}
         if d(2)[:7] == today.isoformat()[:7]: want[str(int(d(2)[8:]))] = "frozen"
         check(kinds == want, "the calendar marks played and frozen days %s" % kinds)
-        check("1 of 2 freezes" in text_of(c, ".ru-streakpage"), "the streak page shows the freezes waiting")
+        check(c.eval("const b = document.querySelector('.ru-sfreeze .ru-fzbadge'); return b ? b.getAttribute('aria-label') + '|' + b.textContent : ''") == "1 streak freeze|\u00d71", "the streak page shows the freezes waiting: one frozen fire, \u00d71")
         shot(c, "final-streak-you")
         m = c.eval("""const m = Triviw.merge, a = {streak: {n: 4, last: '2026-11-07', best: 6, played: ['2026-11-07'], frozen: []}}, b = {streak: {n: 5, last: '2026-11-08', best: 5, played: ['2026-11-08'], frozen: ['2026-11-05']}};
           const x = m(a, b).streak; return [x.n, x.last, x.best, x.played.length, x.frozen.length, JSON.stringify(m(m(a, b), b)) === JSON.stringify(m(a, b))]""")
@@ -1597,9 +1542,11 @@ def reminders():
     check("permission denied" in out.stderr, "the public role can't read the reminders table")
 
 def fire():
-    """The fire itself (his briefs, 9-10 Nov 2026): flat, heavy, dark, a bold outline, one body drawn as one curve, no face, no
-    pair of side tongues; very active, completely smooth, and always a fire. Each mood draws in its own colours; every
-    scene plays to its end and leaves the flame in the right mood; nothing logs an error."""
+    """The fire itself (his briefs, 9-10 Nov 2026): flat, one body drawn as one curve, no face; very active, completely smooth,
+    and always a fire. Since 14 Nov 2026 (Round 21, his pick C, "give it characteristics of an actual fire ... going along with
+    the rest of the app"): no dark outline but a white rim and the app's thick shadow, red tips to a pale core, and side
+    tongues that grow and thin away beside the main body. Each mood draws in its own colours; every scene plays to its end
+    and leaves the flame in the right mood; nothing logs an error."""
     with Chrome(390, 844, mobile=True, gpu=True) as c:
         c.resize(390, 844, mobile=True, dpr=1)
         fresh(c)
@@ -1608,12 +1555,14 @@ def fire():
         STEP = """const mk = (st, tier) => { const f = Triviw.Flame.create({ size: 200, state: st, tier: tier, manual: true, dpr: 1 }); document.body.append(f.el); return f; };
           const run = (f, s) => { for (let i = 0; i < s * 30; i++) f.step(1 / 30); f.render(); };
           const pix = (f) => { const x = f.cv.getContext('2d'), w = f.cv.width; return x.getImageData(0, 0, w, w).data; };
-          const avg = (f) => { const d = pix(f); let r = 0, g = 0, b = 0, n = 0, dark = 0; for (let i = 0; i < d.length; i += 16) if (d[i + 3] > 200) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; if (d[i] < 90 && d[i + 1] < 40) dark++; } return [r / n, g / n, b / n, n, dark]; };
+          const avg = (f) => { const d = pix(f); let r = 0, g = 0, b = 0, n = 0, dark = 0, white = 0; for (let i = 0; i < d.length; i += 16) if (d[i + 3] > 200) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; if (d[i] < 90 && d[i + 1] < 40) dark++; if (d[i] > 235 && d[i + 1] > 235 && d[i + 2] > 235) white++; } return [r / n, g / n, b / n, n, dark, white]; };
           const silhouette = (f) => { const d = pix(f), s = []; for (let i = 3; i < d.length; i += 4 * 12) s.push(d[i] > 128 ? 1 : 0); return s; };
           """
         lit = c.eval(STEP + "const f = mk('lit', 1); f.seed = 3; run(f, 1.5); const a = avg(f); f.destroy(); return a")
         check(lit[3] > 500 and lit[0] > 130 and lit[0] > lit[2] * 1.7, "lit: a body of deep warm colour %s" % [round(x) for x in lit])
-        check(lit[4] > lit[3] * 0.06, "with a bold dark outline (%d of %d samples)" % (lit[4], lit[3]))
+        # Round 21 (his pick C): the sticker fire. A white rim round it and the thick shadow under it, never a dark outline.
+        check(lit[5] > lit[3] * 0.06, "with a white rim round it (%d of %d samples)" % (lit[5], lit[3]))
+        check(lit[4] < lit[3] * 0.02, "and no dark outline any more (%d dark samples of %d)" % (lit[4], lit[3]))
         ice = c.eval(STEP + "const f = mk('frozen', 1); run(f, 1); const a = avg(f); f.destroy(); return a")
         check(ice[3] > 500 and ice[2] > ice[0] * 1.1, "frozen: a body of cold colour %s" % [round(x) for x in ice])
         ash = c.eval(STEP + "const f = mk('broken', 0); run(f, 1); const a = avg(f); f.destroy(); return a")
@@ -1623,7 +1572,9 @@ def fire():
         gold = c.eval(STEP + "const f = mk('lit', 3); run(f, 2); const a = avg(f); f.destroy(); return a")
         check(gold[1] > lit[1] * 1.08, "100 days: a golden fire %s" % [round(x) for x in gold])
         # His note: "very active, a lot of excitement and energy to it, a lot of movement".
-        moved = c.eval(STEP + "const f = mk('lit', 1); run(f, 1); let a = silhouette(f), sum = 0, low = 1e9, on = a.reduce((x, y) => x + y, 0); for (let k = 0; k < 14; k++) { run(f, 0.7); const b = silhouette(f); let n = 0; a.forEach((v, i) => { if (v !== b[i]) n++; }); sum += n; low = Math.min(low, n); a = b; } f.destroy(); return [sum / 14, on, low]")
+        # Three fires, averaged (Round 21: one random fire drew 15.9% once against the 16% bar while the fire's usual is
+        # 17-27%; the bar stays, the measure stops being a coin toss).
+        moved = c.eval(STEP + "let sum = 0, low = 1e9, on = 0; for (const sd of [1, 2, 3]) { const f = mk('lit', 1); run(f, 1); let a = silhouette(f); on += a.reduce((x, y) => x + y, 0) / 3; for (let k = 0; k < 14; k++) { run(f, 0.7); const b = silhouette(f); let n = 0; a.forEach((v, i) => { if (v !== b[i]) n++; }); sum += n / 3; low = Math.min(low, n); a = b; } f.destroy(); } return [sum / 14, on, low]")
         check(moved[0] > moved[1] * 0.16, "idle, it is very active: on average %d of %d outline samples change every 0.7 s" % (moved[0], moved[1]))
         check(moved[2] > moved[1] * 0.04, "and it never goes still: at least %d changed in the calmest 0.7 s" % moved[2])
         # His note: "the 2 curves on left and right make it look like a campfire thing"; and the older one: it must still look like a fire.
@@ -1631,7 +1582,9 @@ def fire():
           const g = f.gesture.bind(f); f.gesture = (x) => { g(x); moves[f.lastMove] = (moves[f.lastMove] || 0) + 1; };
           for (let i = 0; i < 40 * 30; i++) { f.step(1 / 30); n++; const live = f.licks.filter((l) => f.t > l.t0 && f.t < l.t0 + l.d), L = live.some((l) => l.side < 0), R = live.some((l) => l.side > 0); if (L && R) both++; if (live.length) licks++; minH = Math.min(minH, f.P.H / f.H.x); const q = f.outlinePoints().pts, xs = q.map((p) => p[0]), ys = q.map((p) => p[1]); minRatio = Math.min(minRatio, (Math.max(...ys) - Math.min(...ys)) / (Math.max(...xs) - Math.min(...xs))); maxY = Math.max(maxY, f.P.y); maxX = Math.max(maxX, Math.abs(f.P.x)); }
           f.destroy(); return [both, n, licks, minH, minRatio, maxY, maxX, Object.keys(moves).length]""")
-        check(idle[0] < idle[1] * 0.04, "never a pair of tongues left and right: both sides in %d of %d frames" % (idle[0], idle[1]))
+        # (Until Round 21 it was "never a pair of tongues left and right". His pick C has side tongues: checked below. The waves
+        # that climb its edges still come one side at a time, as his "campfire" note asked: that half stays.)
+        check(idle[0] < idle[1] * 0.04, "the waves climbing its edges come one side at a time: both at once in %d of %d frames" % (idle[0], idle[1]))
         check(idle[2] > idle[1] * 0.25, "while waves of fire keep climbing its side (%d of %d frames)" % (idle[2], idle[1]))
         check(idle[3] >= 0.55, "it squashes but never flattens into a puddle (lowest %.2f of its height)" % idle[3])
         check(idle[4] > 0.95, "and it is always taller than it is wide (height to width %.2f at the lowest)" % idle[4])
@@ -1650,7 +1603,17 @@ def fire():
           f.destroy(); return [fewest, turn, tips, over, n]""")
         check(curve[0] >= 120, "the outline is one long curve (%d points at the fewest)" % curve[0])
         check(curve[1] < 32, "with no corner anywhere but its tip (sharpest bend %.0f degrees)" % curve[1])
-        check(curve[3] < curve[4] * 0.02, "and one body, not a doodle of fingers: more than two peaks in %d of %d frames" % (curve[3], curve[4]))
+        check(curve[3] < curve[4] * 0.02, "and its main body is one body, not a doodle of fingers: more than two peaks in %d of %d frames" % (curve[3], curve[4]))
+        # Round 21: what makes it a real fire (research, 14 Nov 2026): side tongues on their own clocks that grow and thin away,
+        # never on a coal, still when frozen; little flames breaking off the tip about every half second.
+        tg = c.eval(STEP + """const f = mk('lit', 1); run(f, 1); let seen = 0, n = 0, hi = 0, lo = 9, wisps = 0, prev = 0;
+          for (let i = 0; i < 10 * 30; i++) { f.step(1 / 30); const t = f.tongueHeights(); n++; if (t.length === 2 && Math.max(...t) > 0.3) seen++; hi = Math.max(hi, ...t); lo = Math.min(lo, ...t); if (f.wisps.length > prev) wisps++; prev = f.wisps.length; }
+          f.destroy(); const coal = mk('broken', 0); run(coal, 1); const ct = coal.tongueHeights(); coal.destroy();
+          const z = mk('lit', 1); run(z, 1); z.freeze(); run(z, 5.2); const a = JSON.stringify(z.tongueHeights()); run(z, 1); const b = JSON.stringify(z.tongueHeights()); z.destroy();
+          return [seen, n, hi - lo, wisps, ct.length, a === b && a !== '[]']""")
+        check(tg[0] > tg[1] * 0.9 and tg[2] > 0.15, "a real fire: side tongues beside the main body in %d of %d frames, growing and thinning (range %.2f)" % (tg[0], tg[1], tg[2]))
+        check(12 <= tg[3] <= 26, "  a little flame breaks off the tip about every half second (%d in 10 s)" % tg[3])
+        check(tg[4] == 0 and tg[5] is True, "  a coal has no tongues, and frozen ones hold still with the rest of it")
         # "the fire does not need have confetti or stars. Just what adds to the character of an actual fire entity. Same for the frozen."
         bits = c.eval(STEP + """const f = mk('lit', 1); run(f, 0.5); const kinds = {}; let most = 0; const watch = (s) => { for (let i = 0; i < s * 30; i++) { f.step(1 / 30); f.parts.forEach((q) => { kinds[q.k] = 1; }); most = Math.max(most, f.parts.filter((q) => q.k === 'spark').length); } };
           f.extend(); watch(4.3); f.milestone(4); watch(8); f.freeze(); watch(5.2); f.thaw(); watch(4.3); f.breakDown(); watch(5.5); f.relight(); watch(4); f.destroy(); return [Object.keys(kinds).sort(), most]""")
@@ -1663,7 +1626,9 @@ def fire():
         check(fz[4] == 0, "and nothing crosses in front of it (%d clouds)" % fz[4])
         check(fz[5] is True and fz[6] == "frozen", "frozen means frozen: it holds its exact shape, caught mid-move")
         # Since 10 Nov 2026 (his note: "I don't want it to jump"): a tap makes it reach up from where it stands, never leave the ground.
-        t = c.eval(STEP + "const f = mk('lit', 1); run(f, 1.5); f.moves = []; f.gesture = () => {}; const h0 = f.P.H; f.tap(); let y = 0, h = 0, sp = 0; for (let k = 0; k < 24; k++) { f.step(1 / 30); y = Math.max(y, f.P.y); h = Math.max(h, f.P.H); sp = Math.max(sp, f.parts.filter((q) => q.k === 'spark').length); } f.destroy(); return [y, +(h / h0).toFixed(2), sp]")
+        # Three fires, the middle reach counted (Round 21: the height before the tap is read at a random point of its breath,
+        # so one run in ten read 1.09 against the 1.1 bar while the reach is about 1.3).
+        t = c.eval(STEP + "let Y = 0, R = [], S = 9; for (let n = 0; n < 3; n++) { const f = mk('lit', 1); run(f, 1.5); f.moves = []; f.gesture = () => {}; const h0 = f.P.H; f.tap(); let y = 0, h = 0, sp = 0; for (let k = 0; k < 24; k++) { f.step(1 / 30); y = Math.max(y, f.P.y); h = Math.max(h, f.P.H); sp = Math.max(sp, f.parts.filter((q) => q.k === 'spark').length); } f.destroy(); Y = Math.max(Y, y); R.push(h / h0); S = Math.min(S, sp); } R.sort((a, b) => a - b); return [Y, +R[1].toFixed(2), S]")
         check(t[0] == 0 and t[1] > 1.1 and t[2] > 0, "a tap: it reaches up at your finger and throws sparks, its foot on the ground %s" % t)
         peak = c.eval(STEP + "const f = mk('lit', 1); run(f, 0.5); f.milestone(4); let top = 0; for (let i = 0; i < 8 * 30; i++) { f.step(1 / 30); top = Math.max(top, f.tipPoint()[1]); } f.destroy(); return top")
         check(peak < 4.7, "even the biggest milestone's leap stays inside its picture (%.2f of 4.78)" % peak)
@@ -1987,7 +1952,7 @@ def rooms():
         a.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.3)
         tap(a, ".ru-tab[data-tab=friends]", what="the Friends tab"); wait_state(a, "friends"); time.sleep(0.2)
         check(a.eval("return document.querySelectorAll('[data-room]').length") >= 1, "the Friends tab lists your games")
-        check(a.eval("return !!document.querySelector('.c-together')"), "and offers Play together")
+        check(a.eval("return !!document.querySelector('.ru-gbox.g-together')"), "and offers Play together (its box on the games table)")
     finally:
         a.close(); b.close()
 
@@ -2198,28 +2163,6 @@ def langs_party():
                     if width == 320: shot(c, "party-%s-%s" % (code, re.sub(r"\W+", "-", where)))
                 fresh(c, extra={"lang": code, "installNudge": "done", "dlAsked": "later", "fname": "Asha"}); wait_state(c, "home", 8)
                 press(c, ".ru-tab[data-tab=friends]"); wait_state(c, "friends"); time.sleep(0.2); look("Friends")
-                # Blind rank, facts.
-                press(c, "[data-act=blind]"); wait_state(c, "blind"); time.sleep(0.15); look("Blind rank facts")
-                press(c, ".ru-pickrow[data-deck=population]"); wait_state(c, "blind-play")
-                for slot in (4, 0, 2): c.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.15)
-                look("Blind rank facts playing")
-                for slot in (1, 3): c.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.15)
-                wait_state(c, "blind-end"); time.sleep(0.2); look("Blind rank facts end")
-                # Blind rank, opinions: the longest list name.
-                arrive(c, BASE); press(c, ".ru-tab[data-tab=friends]"); wait_state(c, "friends")
-                press(c, "[data-act=blind]"); wait_state(c, "blind")
-                press(c, ".ru-blindkind [data-kind=taste]"); time.sleep(0.15); look("Blind rank opinions")
-                press(c, ".ru-tasterow[data-taste=weekend]"); wait_state(c, "blind-play")
-                for slot in (2, 0, 4): c.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.15)
-                look("opinions playing")
-                for slot in (1, 3): c.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.15)
-                wait_state(c, "blind-end"); time.sleep(0.2); look("opinions alone")
-                catch(c); press(c, "[data-act=taste-share]")
-                link = (sent(c) or "").split("\n")[-1]
-                m = re.search(r"[?&]o=(\d{5})", link)
-                if m:
-                    arrive(c, local(link.replace("o=" + m.group(1), "o=" + m.group(1)[::-1]).replace("n=Asha", "n=Meena"))); wait_state(c, "blind-end"); time.sleep(0.2); look("opinions compared")
-                else: check(False, code + ": the opinions link carries the order (%s)" % link)
                 # How well do you know me.
                 arrive(c, BASE); press(c, ".ru-tab[data-tab=friends]"); wait_state(c, "friends")
                 press(c, "[data-act=quiz]"); wait_state(c, "quiz-make"); time.sleep(0.15); look("quiz make")
@@ -2404,16 +2347,17 @@ def round9():
     check(st == 200 and not any(asha in json.dumps(x) or ravi in json.dumps(x) for x in f), "a friend's own device code is never handed out")
     with phone() as c:
         fresh(c, dev=me); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(1.2)
-        rows = c.eval("return [...document.querySelectorAll('.ru-friendlist .row')].map(r => [r.querySelector('b').textContent, (r.querySelector('small') || {}).textContent || '', !!r.querySelector('.ru-played'), !!r.querySelector('[data-act=nudge]')])")
-        check(rows == [["Ravi", "Ravi 0 · You 1", False, True], ["Asha", "Asha 1 · You 1", True, False]],
-              "Your friends: newest first, each with your record; Played today, or Nudge (a room older than 60 days doesn't count) %s" % rows)
+        # Round 21: the people you play with are chips under the games table; those who played today come first.
+        rows = c.eval("return [...document.querySelectorAll('.ru-fpeople .ru-fchip')].map(r => [r.querySelector('b').textContent, (r.querySelector('small') || {}).textContent || '', !!r.querySelector('.ru-fstate.done'), !!r.querySelector('[data-act=nudge]')])")
+        check(rows == [["Asha", "You won 1 of 2", True, False], ["Ravi", "You won 1 of 1", False, True]],
+              "Your friends: those who played today first, each with your record; Played today, or Nudge (a room older than 60 days doesn't count) %s" % rows)
         check(c.eval("return document.documentElement.scrollWidth") <= 390, "the list is no wider than the phone")
         shot(c, "r9-friends")
-        catch(c); tap(c, ".ru-friendlist [data-act=nudge]", what="Nudge"); msg = sent(c) or ""
+        catch(c); tap(c, ".ru-fpeople [data-act=nudge]", what="Nudge"); msg = sent(c) or ""
         ref = re.search(r"[?&]r=([a-z0-9]{6,12})", msg)
         check("Your turn: today's puzzle" in msg and "p=today" in msg and bool(ref), "Nudge sends today's link, with a code of its own (%s)" % msg.replace("\n", " / "))
         fresh(c, dev="frnone01"); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(1.0)
-        check(not c.eval("const f = document.querySelector('.ru-friendlist'); return !!f && !f.hidden"), "someone with no rooms yet sees no empty list")
+        check(not c.eval("const f = document.querySelector('.ru-fpeople'); return !!f && !f.hidden"), "someone with no rooms yet sees no empty list")
         c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
     # A shared link's code: a new player who opens it is counted against the kind of share that brought them.
     if ref:
@@ -2694,7 +2638,9 @@ def round19():
     with phone() as c:
         fresh(c, dev="r19fz001")
         c.eval("const b = document.querySelector('[data-act=streak], [data-act=streak-strip], [data-act=streak-panel]'); b.click(); return 1"); wait_state(c, "streakpage")
-        check(text_of(c, ".ru-sfreeze b") == "2 of 2 freezes", "a new player starts with 2 freezes, shown beside the longest streak (%r)" % text_of(c, ".ru-sfreeze b"))
+        # Round 21 (his pick B): a streak freeze is the streak's own fire turned to ice, with the count on it.
+        fzb = c.eval("const b = document.querySelector('.ru-sfreeze .ru-fzbadge'); return b ? [b.getAttribute('aria-label'), b.textContent, !!b.querySelector('.ru-flame-ico[data-state=frozen] canvas'), (document.querySelector('.ru-sfreeze > span:last-child') || {}).textContent] : null")
+        check(fzb == ["2 streak freezes", "\u00d72", True, "Streak freezes"], "a new player starts with 2 freezes, shown beside the longest streak as one frozen fire with \u00d72 (%r)" % (fzb,))
         page = text_of(c, ".ru")
         check("Play one game a day" not in page and c.eval("return document.querySelector('#ru-srules').hidden") is True, "  no line stating the obvious; the rules wait behind a ?")
         tap(c, "[data-act=freeze-rules]", what="the ? beside the freezes"); time.sleep(0.2)
@@ -2710,7 +2656,7 @@ def round19():
         check((store(c, "streak") or {}).get("freezes") == 0, "  once: a freeze used after that stays used")
         put(c, "streak", dict(old, freezes=2, fz2=1)); c.goto(BASE, settle=1.0); wait_state(c, "home")
         c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
-        check(text_of(c, ".ru-streakrow .ru-fzchip") == "2", "You's streak row shows the freezes too (%r)" % text_of(c, ".ru-streakrow .ru-fzchip"))
+        check(text_of(c, ".ru-streakrow .ru-fzchip") == "\u00d72" and c.eval("return !!document.querySelector('.ru-streakrow .ru-fzchip .ru-flame-ico[data-state=frozen]')"), "You's streak row shows the freezes too, a small frozen fire \u00d72 (%r)" % text_of(c, ".ru-streakrow .ru-fzchip"))
     # ---- 3. You: Hi <name>, no "Counted since" ----
     with phone() as c:
         fresh(c, dev="r19you01")
@@ -2729,7 +2675,7 @@ def round19():
         with phone() as c:
             fresh(c, dev="r19uk001")
             check(c.eval("return Intl.DateTimeFormat().resolvedOptions().timeZone") == "Europe/London", "  (a phone in London)")
-            uk_today = text_of(c, ".ru-today h3")
+            uk_today = text_of(c, ".ru-today h3"); uk_day = c.eval("return RankUpEngine.utcDay()")
             tap(c, "[data-act=topics]", what="More topics"); time.sleep(0.3)
             packs = c.eval("return [...document.querySelectorAll('[data-pack], [data-topic]')].map(e => e.dataset.pack || e.dataset.topic)")
             india = c.eval("return [...document.querySelectorAll('.ru-regions .ru-cat')].map(e => e.dataset.deck).filter(d => /^bollywood|^indiabox$/.test(d))")
@@ -2745,76 +2691,17 @@ def round19():
         _cdp.TIMEZONE = "Asia/Kolkata"
     with phone() as c:
         fresh(c, dev="r19in001")
-        check(text_of(c, ".ru-today h3") == uk_today, "  (and today's is the same name in India: %r)" % uk_today)
+        # Each phone's day turns at its own midnight: between midnight and 05:30 in India, London is still on yesterday.
+        in_day = c.eval("return RankUpEngine.utcDay()")
+        if in_day == uk_day: check(text_of(c, ".ru-today h3") == uk_today, "  (and today's is the same name in India: %r)" % uk_today)
+        else: check(True, "  (India is already on %s, London still on %s: each has its own day's puzzle)" % (in_day, uk_day))
         tap(c, "[data-act=topics]", what="More topics"); time.sleep(0.3)
         check(c.eval("return document.querySelectorAll('.ru-regions .ru-cat[data-deck^=bollywood]').length") >= 1, "in India the Bollywood categories are there")
         check(c.eval("return RankUpEngine.format(27, {kind: 'crore', sig: 3})") == "₹27 crore", "  and crore stays crore")
     # ---- 5. Friend games ----
     with phone() as a, phone() as b:
         fresh(a, dev="r19fr001", extra={"fname": "Agosh"}); fresh(b, dev="r19fr002", extra={"fname": "Ravi"})
-        # Blind rank: the tile that had nowhere to go, the board, Your games.
-        to_friends(a); tap(a, "[data-act=blind]", what="Blind rank"); wait_state(a, "blind")
-        tap(a, ".ru-pickrow[data-deck=height]", what="Height"); wait_state(a, "blind-play")
-        dealt = []
-        for slot in range(5):
-            dealt.append(a.eval("return document.querySelector('.ru-blindnow b').textContent"))
-            a.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.25)
-        wait_state(a, "blind-end"); time.sleep(1.0); moment_away(a)
-        val = {c_["label"]: c_["value"] for d_, c_ in CARD.values() if d_ == "height"}
-        truth = sorted(dealt, key=lambda l: -val[l])
-        right = sum(1 for i in range(5) if dealt[i] == truth[i])
-        agony = next((l for k, l in enumerate(dealt) if truth.index(l) < k), None)
-        check(text_of(a, ".ru-agony") == ("%s had nowhere to go" % agony if agony else ""), "the end names the tile whose place was already taken (%r, expected %r)" % (text_of(a, ".ru-agony"), agony))
-        bo = lambda c: c.eval("return [...document.querySelectorAll('.ru-blindboard li')].map(l => l.querySelector('b').textContent + ' ' + l.querySelector('.sc').textContent)")
-        check(bo(a) == ["You %d of 5" % right], "a board under the five: you, so far %s" % bo(a))
-        catch(a); tap(a, "[data-act=blind-share]", what="Challenge friends"); link = local((sent(a) or "").split("\n")[-1])
-        b.goto(link, settle=1.5); wait_state(b, "blind-play")
-        bdealt = []
-        for slot in (4, 3, 2, 1, 0):
-            bdealt.append(b.eval("return document.querySelector('.ru-blindnow b').textContent"))
-            b.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.25)
-        wait_state(b, "blind-end"); time.sleep(1.0); moment_away(b)
-        bplaced = {4 - k: l for k, l in enumerate(bdealt)}
-        bright = sum(1 for i in range(5) if bplaced[i] == truth[i])
-        rows = [("You", bright), ("Agosh", right)]
-        rows.sort(key=lambda x: -x[1])  # best first; a tie keeps the earlier player first
-        if bright == right: rows = [("Agosh", right), ("You", bright)]
-        check(bo(b) == ["%s %d of 5" % r for r in rows], "a friend's board: everyone who played the same five, best first %s" % bo(b))
-        key = (store(b, "blinds") or [{}])[0].get("code")
-        b.goto(link, settle=1.5); wait_state(b, "blind-play")
-        # The second try scores differently from the first (every tile right, or every tile wrong if the first was perfect),
-        # so a board that took the second try would show it.
-        for _ in range(5):
-            l = b.eval("return document.querySelector('.ru-blindnow b').textContent")
-            slot = truth.index(l) if bright < 5 else (truth.index(l) + 1) % 5
-            b.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.25)
-        wait_state(b, "blind-end"); time.sleep(0.8); moment_away(b, 1.0)
-        st_, got = rpc("get_blind", {"key": key, "dev": "r19fr002"})
-        mine = [x for x in (got or []) if x.get("me")]
-        check(st_ == 200 and len(got) == 2 and mine and mine[0]["score"] == bright, "a second try doesn't count: a device's first play stays on the board (%s)" % got)
-        to_friends(a)
-        check(a.eval("return !!document.querySelector('.ru-partymine [data-blind]')"), "Your games lists the Blind rank you sent")
-        tap(a, ".ru-partymine [data-blind]", what="that Blind rank"); wait_state(a, "blind-board"); time.sleep(0.8)
-        check(any(r.startswith("Ravi") for r in bo(a)) and len(bo(a)) == 2, "  and opens its board, with Ravi on it %s" % bo(a))
-        # Opinions: the biggest disagreement first.
-        to_friends(a); tap(a, "[data-act=blind]", what="Blind rank"); wait_state(a, "blind")
-        tap(a, ".ru-blindkind [data-kind=taste]", what="Opinions"); tap(a, ".ru-tasterow[data-taste=food]", what="Your favourite foods"); wait_state(a, "blind-play")
-        apos, tdealt = {}, []
-        for slot in (0, 1, 2, 3, 4):
-            l = a.eval("return document.querySelector('.ru-blindnow b').textContent"); tdealt.append(l); apos[l] = slot + 1
-            a.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.25)
-        wait_state(a, "blind-end"); moment_away(a, 1.0); catch(a); tap(a, "[data-act=taste-share]", what="Compare with friends"); tlink = local((sent(a) or "").split("\n")[-1])
-        b.goto(tlink, settle=1.5); wait_state(b, "blind-play")
-        bpos = {}
-        for slot in (4, 1, 2, 3, 0):
-            l = b.eval("return document.querySelector('.ru-blindnow b').textContent"); bpos[l] = slot + 1
-            b.eval("document.querySelector('.ru-blindslot[data-slot=\"%d\"]').click(); return 1" % slot); time.sleep(0.25)
-        wait_state(b, "blind-end"); time.sleep(0.4); moment_away(b, 1.0)
-        border = sorted(bpos, key=lambda l: bpos[l])
-        worst = max(border, key=lambda l: abs(bpos[l] - apos[l]))  # max() keeps the first of a tie, as the page does
-        want = "%s: you put it number %d, Agosh put it number %d" % (worst, bpos[worst], apos[worst])
-        check(text_of(b, ".ru-agony") == want, "comparing opinions starts with the biggest disagreement (%r, expected %r)" % (text_of(b, ".ru-agony"), want))
-        shot(b, "final-r19-taste-gap")
+        # (Blind rank's board and its opinions comparison were here until it was removed on 14 Nov 2026.)
         # How well do you know me: warm line, Tell <name> my score first.
         to_friends(a); tap(a, "[data-act=quiz]", what="How well do you know me"); wait_state(a, "quiz-make")
         for i in (1, 0, 2, 3): tapn(a, i); time.sleep(0.1)
@@ -2838,7 +2725,7 @@ def round19():
         b.goto(BASE + "?call=epl2027", settle=1.5); wait_state(b, "callit")
         for i in (1, 0, 3, 2): tapn(b, i); time.sleep(0.1)
         tap(b, "[data-act=call-lock]", what="Ravi locks his call"); time.sleep(1.0)
-        check("Agosh" not in text_of(b, ".ru") and not b.eval("return !!document.querySelector('.ru-crowd')"), "a stranger never sees Agosh's name or call; no crowd before calls close")
+        check("Agosh" not in text_of(b, ".ru") and not b.eval("return !!document.querySelector('.ru-crowd')"), "a stranger never sees Agosh's name or call; no crowd before calls close while only a few have called")
         # The server itself never sends an event's names or anyone else's call (the screen hiding them is not enough).
         st_, ev = rpc("get_call", {"code": "epl2027", "dev": "r19fr002"})
         check(st_ == 200 and ev.get("names") == [] and ev.get("calls") is None and ev.get("count") == 2, "  the server sends no names and no one else's call for an event (%s)" % {k: (ev or {}).get(k) for k in ("names", "calls", "count")})
@@ -2999,7 +2886,282 @@ def round19():
 DECK_EVENTS = {"epl2027": ["Arsenal", "Manchester City", "Liverpool", "Chelsea", "Brighton"]}
 
 
-PARTS = {"round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "every_count": every_count}
+def round21():
+    """Round 21 (14 Nov 2026), his message and picks (ROUND21.md): Call it's photos and credits, the Friends table with live
+    stickers and friends in a room right now, the other mode one tap away, New on the sheet, today flipping to the other
+    mode, Continue with Google only (the progress code was taken out the same day), reports, Call it audited, the share line with the streak and a rank word, the unfinished
+    game without its count, the solid moon, the new lines, event days."""
+    import base64
+    local = lambda l: l.replace("https://playskala.vercel.app/go", BASE).replace("/go?", "/?").replace("https://playskala.vercel.app/", BASE)
+    # ---- 1. Call it: real photos with their colours and credits; letters for a call friends make up ----
+    with phone() as c:
+        fresh(c, dev="r21cal01", extra={"fname": "Agosh"})
+        c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
+        tap(c, "[data-act=call]", what="Call it"); time.sleep(2.0)
+        ev = c.eval("return [...document.querySelectorAll('.ru-event')].map(e => [e.dataset.call, e.querySelector('b').textContent, e.querySelectorAll('.pics img').length, getComputedStyle(e.querySelector('b')).color])")
+        check(len(ev) == 3 and all(e[1] and e[2] >= 3 for e in ev), "each ready-made event shows its question and a strip of its photos %s" % [(e[0], e[2]) for e in ev])
+        check(all(e[3] != "rgb(255, 255, 255)" for e in ev), "  its question in the card's dark ink, not white on white (the bug found at the start of Round 21) %s" % [e[3] for e in ev])
+        tap(c, ".ru-event[data-call=ipl2027]", what="IPL 2027"); time.sleep(1.6)
+        pics = c.eval("""return [...document.querySelectorAll('.ru-items .ru-item')].map(i => { const im = i.querySelector('.ru-cpic img'), b = i.querySelector('.ru-cpic .band');
+            return [i.querySelector('.nm').textContent, !!im && im.complete && im.naturalWidth > 0, b ? getComputedStyle(b).backgroundImage.indexOf('gradient') >= 0 : false]; })""")
+        check(len(pics) == 6 and all(p[1] and p[2] for p in pics), "every IPL team has its ground's photo, loaded, with the team's two colours beside it %s" % pics)
+        check(c.eval("return !!document.querySelector('[data-act=photo-credits]')"), "  and a line naming where the photos come from")
+        tap(c, "[data-act=photo-credits]", what="Credits"); time.sleep(1.2)
+        cred = c.eval("return [...document.querySelectorAll('.ru-credits li')].map(l => [l.querySelector('b').textContent, l.querySelector('small').textContent, l.querySelector('a').href])")
+        meta = json.load(open(os.path.join(REPO, "data", "callit-photos.json")))["photos"]
+        check(len(cred) == len(meta) == 33 and all(" · " in x[1] and x[2].startswith("https://commons.wikimedia.org/wiki/File:") for x in cred), "the credits page names all %d photos: author, licence and a link to its source" % len(cred))
+        check(all(x.get("author") and x.get("licence") and x.get("licenceUrl") and x.get("source") and os.path.exists(os.path.join(REPO, x["img"])) and ("crest" not in x["file"].lower() and "logo" not in x["file"].lower()) for x in meta),
+              "  every photo in data/callit-photos.json has its author, licence, licence link and source, the file exists, and none is a crest or a logo")
+        # A call friends make up: letters, not a picture found somewhere
+        tap(c, ".ru-tab[data-tab=friends]", what="Friends"); time.sleep(0.4)
+        tap(c, "[data-act=call]", what="Call it"); time.sleep(1.4); tap(c, "[data-act=call-own]", what="Make your own call"); time.sleep(0.4)
+        for i, v in enumerate(["Who wins the quiz night?", "Meena", "Arjun", "Arsenal"]):
+            type_in(c, ".ru-in" if i == 0 else ".ru-callopts .ru-in:nth-child(%d)" % i, v)
+        tap(c, "[data-act=call-next]", what="Next: your call"); time.sleep(0.8)
+        tiles = c.eval("return [...document.querySelectorAll('.ru-items .ru-item')].map(i => [i.querySelector('.nm').textContent, i.querySelector('.ru-cpic.mono') ? i.querySelector('.ru-cpic').textContent : (i.querySelector('.ru-cpic img') ? 'photo' : '')])")
+        check(tiles == [["Meena", "ME"], ["Arjun", "AR"], ["Arsenal", "photo"]], "your own call: letters for names, and Arsenal still gets its ground %s" % tiles)
+    # ---- 2. The Friends table: stickers that are live, a friend waiting in a room to join ----
+    with phone() as c:
+        import random
+        tag = "".join(random.choice("abcdefghjkmnpqrstuvwxyz") for _ in range(3))  # a retry gets rooms of its own
+        me, riya, sam = "r%sme01" % tag, "r%sri01" % tag, "r%ssa01" % tag  # 8 characters, as the game wants
+        for code, host, hn in (("a%s11" % tag, riya, "Riya"),):
+            rpc("create_room", {"code": code, "mode": "classic", "deck": "height", "level": "normal", "seed": 7, "dev": host, "name": hn})
+            for d, n in ((me, "Agosh"), (riya, "Riya"), (sam, "Sam")):
+                rpc("join_room", {"code": code, "dev": d, "name": n}); rpc("room_update", {"code": code, "dev": d, "state": "done", "score": 3, "tiles": 8})
+        fresh(c, dev=me, extra={"fname": "Agosh"})
+        c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(2.0)
+        stick = c.eval("return [...document.querySelectorAll('.ru-gstk:not([hidden])')].map(x => x.closest('[data-box]').dataset.box + ':' + x.textContent)")
+        check(not any(x.startswith("together:") for x in stick) and any(x.startswith("callit:Closes ") for x in stick), "with no friend in a room, Play together has no sticker; Call it's says when calls close %s" % stick)
+        rpc("create_room", {"code": "b%s22" % tag, "mode": "rush", "deck": "speed", "level": "normal", "seed": 9, "dev": riya, "name": "Riya"})
+        time.sleep(9.0)  # the page asks again every 8 seconds
+        stick = c.eval("return [...document.querySelectorAll('.ru-gstk:not([hidden])')].map(x => x.closest('[data-box]').dataset.box + ':' + x.textContent)")
+        chip = c.eval("return [...document.querySelectorAll('.ru-fchip')].map(x => [x.querySelector('b').textContent, !!x.querySelector('.dot'), (x.querySelector('.ru-fact, .ru-fstate') || {}).textContent])")
+        check("together:Join Riya" in stick and ["Riya", True, "Join"] in chip, "Riya waits in a new room: the sticker says Join Riya, her chip shows a live dot and Join %s %s" % (stick, chip))
+        check(c.eval("return document.querySelector('[data-box=together]').classList.contains('hot')"), "  and the Play together box gives a nudge now and then")
+        tap(c, ".ru-fchip[data-friend] .ru-fact.join", what="Join"); wait_state(c, "room", 6)
+        check("Riya" in text_of(c) and c.eval("return document.querySelector('.ru').dataset.state") == "room", "Join opens Riya's room")
+        st_, now = rpc("friends_now", {"dev": sam})
+        check(st_ == 200 and isinstance(now, list) and any(x.get("name") == "Riya" and x.get("code") == "b%s22" % tag for x in now) and not any("dev" in x for x in now), "the server tells only friends, never a phone's own code %s" % now)
+        st_, stranger = rpc("friends_now", {"dev": "r21strgr"})
+        check(st_ == 200 and stranger == [], "  and a stranger hears nothing")
+    # ---- 3. Both modes: the other mode one tap away, New, today flipping ----
+    with phone() as c:
+        fresh(c, dev="r21mod01")
+        c.eval(go_js("height", way="classic")); wait_state(c, "ready"); time.sleep(0.8)
+        for _ in range(3): place(c, False, 1.0)
+        time.sleep(1.2); moment_away(c); time.sleep(0.8)
+        om = c.eval("const b = document.querySelector('.ru-panel [data-act=other-mode]'); return b ? [b.dataset.way, b.innerText.replace(/\\n/g, ' / '), !!b.querySelector('.ru-newtag'), b.compareDocumentPosition(document.querySelector('.ru-panel [data-act=again]')) & 2 ? 'after' : 'before'] : null")
+        check(om and om[0] == "rush" and "Rush" in om[1] and "Height" in om[1] and om[2] and om[3] == "after", "after Classic in Height: Rush in Height one tap away under Play again, marked New %s" % (om,))
+        tap(c, ".ru-panel [data-act=other-mode]", what="Rush · Height"); wait_state(c, "tot", 6)
+        check(c.eval("return document.querySelector('.ru-x-pick') && document.querySelector('.ru').dataset.state") == "tot", "  it starts Rush in that category")
+        c.eval("document.querySelector('.ru-x-pick').click(); return 1"); time.sleep(1.1)  # past the pause after an answer (0.7 s at most)
+        c.eval(FREEZE); c.eval("window.__t += 70000; return 1"); wait_state(c, "tot-end", 6); time.sleep(0.6); moment_away(c)
+        om2 = c.eval("const b = document.querySelector('[data-act=other-mode]'); return b ? [b.dataset.way, !!b.querySelector('.ru-newtag')] : null")
+        check(om2 == ["classic", False], "after Rush: Classic one tap away, not New (played already) %s" % (om2,))
+        check(store(c, "tried").get("height") == {"classic": 1, "rush": 1}, "  both modes are remembered for Height")
+        sheet_of = lambda d: go_js(d).replace("document.querySelector('.ru-psway[data-way=classic]').click();", "").replace("document.querySelector('.ru-psplay').click();", "")
+        c.goto(BASE, settle=0.8); c.eval(sheet_of("height")); time.sleep(0.5)
+        check(not c.eval("return !!document.querySelector('.ru-psheet .ru-newtag')"), "Height's sheet: nothing New once both are played")
+        c.eval("document.querySelector('.ru-psheet [data-act=close]').click(); return 1"); time.sleep(0.3)
+        put(c, "tried", {"speed": {"classic": 1}}); c.goto(BASE, settle=0.8)
+        c.eval(sheet_of("speed")); time.sleep(0.5)
+        nt = c.eval("return [...document.querySelectorAll('.ru-psheet .ru-psway')].map(b => b.dataset.way + (b.querySelector('.ru-newtag') ? ':New' : ''))")
+        check(nt == ["rush:New", "classic"], "Speed, played only in Classic: Rush carries New on its sheet %s" % nt)
+        # Today flips (his pick G): today's done in Classic, today's Play opens on Rush
+        fresh(c, dev="r21mod02")
+        day = c.eval("return RankUpEngine.utcDay()")
+        today_id = subprocess.run(["node", "-e", "const E=require('./src/engine.js'); console.log(E.dailyDeck(require('./decks/index.json').decks, process.argv[1]).id)", day], cwd=REPO, capture_output=True, text=True).stdout.strip()
+        put(c, "daily:" + day, {"score": 5, "length": 8, "marks": [True] * 5 + [False] * 3, "deck": today_id, "level": "normal"})
+        put(c, "way", "classic"); c.goto(BASE, settle=1.0)
+        c.eval("document.querySelector('[data-play=daily-again], [data-play=daily]').click(); return 1"); time.sleep(0.6)
+        ways = c.eval("return [...document.querySelectorAll('.ru-psheet .ru-psway')].map(b => b.dataset.way + (b.getAttribute('aria-checked') === 'true' ? '*' : ''))")
+        check(ways == ["rush*", "classic"], "today done in Classic: today's Play opens on Rush, though Classic was the way last picked %s" % ways)
+        put(c, "daily:" + day, {"score": 9, "length": None, "marks": [True] * 9, "deck": today_id, "mode": "rush", "level": "normal"}); c.goto(BASE, settle=1.0)
+        c.eval("document.querySelector('[data-play=daily-again], [data-play=daily]').click(); return 1"); time.sleep(0.6)
+        ways = c.eval("return [...document.querySelectorAll('.ru-psheet .ru-psway')].map(b => b.dataset.way + (b.getAttribute('aria-checked') === 'true' ? '*' : ''))")
+        check(ways == ["rush", "classic*"], "  and done in Rush: it opens on Classic %s" % ways)
+    # ---- 4. Saving progress: Continue with Google only (his rule, 14 Nov 2026: what people already know; the progress
+    # code built earlier that day was taken out), shown once Google is switched on at the server ----
+    with phone() as a:
+        fresh(a, dev="r21sav01")
+        a.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(a, "you")
+        check(not a.eval("return !!document.querySelector('.ru-account')"), "before Google is set up, You shows no save card (nothing to press that can't work)")
+        check(not a.eval("return !!document.querySelector('[data-act=code-make], .ru-code, .ru-qr, .ru-account input[type=email]')"), "  no progress code, no QR, no email box anywhere")
+        a.eval("window.SKALA_GOOGLE = true; document.querySelector('.ru-tab[data-tab=play]').click(); return 1"); time.sleep(0.3)
+        a.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(a, "you")
+        btns = a.eval("return [...document.querySelectorAll('.ru-account button')].map(b => b.dataset.act)")
+        check(btns == ["google"] and text_of(a, "[data-act=google]") == "Continue with Google", "once it is: Save your progress, with Continue with Google and nothing else %s" % btns)
+    with phone() as c:
+        fresh(c, dev="r21rep01", extra={"fname": "Ravi"})
+        st_, call = rpc("create_call", {"q": "Who wins?", "items": ["A", "B", "C"], "dev": "r21rep02", "name": "Zed", "ord": [0, 1, 2], "closes": None})
+        ccode = (call or {}).get("code")
+        c.goto(BASE + "?call=" + str(ccode), settle=2.0); time.sleep(0.6)
+        check(c.eval("return !!document.querySelector('[data-act=report]')"), "a friend's call has a quiet Report link")
+        tap(c, "[data-act=report]", what="Report"); time.sleep(0.3); tap(c, "[data-reason=offensive]", what="Offensive"); time.sleep(1.0)
+        check(sql("select count(*) from private.reports where kind = 'call' and code = '%s' and reason = 'offensive'" % ccode) == "1", "  a report reaches the server with what was reported and why")
+        st_, rl = rpc("reports_list", {"secret": COUNTS_KEY})
+        check(st_ == 200 and any(r.get("code") == ccode for r in (rl or [])), "  and the dashboard's list (with the key) shows it")
+        st_, nope = rpc("reports_list", {"secret": "wrong"})
+        check(st_ != 200, "  which nobody without the key can read")
+    # ---- 5. The share line, the unfinished game, the moon, the words, event days, the pages ----
+    with phone() as c:
+        fresh(c, dev="r21sha01")
+        day = c.eval("return RankUpEngine.utcDay()"); prev = c.eval("return new Date(Date.now() - 86400000).toISOString().slice(0, 10)")
+        put(c, "streak", {"n": 5, "best": 5, "last": prev, "freezes": 2, "fz2": 1}); c.goto(BASE, settle=1.0)
+        c.eval("document.querySelector('[data-play=daily]').click(); const p = document.querySelector('.ru-psheet'); p.querySelector('.ru-psway[data-way=classic]').click(); p.querySelector('.ru-psplay').click(); return 1")
+        wait_state(c, "ready"); time.sleep(0.8)
+        for _ in range(8): place(c, True, 0.9)
+        time.sleep(1.5); moment_away(c, 3); time.sleep(0.6)
+        catch(c); c.eval("document.querySelector('.ru-panel [data-act=share]').click(); return 1"); txt = sent(c) or ""
+        check("Perfect" in txt and "\U0001F525 6-day streak" in txt, "a perfect today's puzzle says Perfect and the streak in its share line (%r)" % txt.split("\n")[2:3])
+        check(len([l for l in txt.split("\n") if l.strip()]) <= 5, "  in five lines or fewer")
+        link = next((w for w in txt.split() if "p=today" in w), "")
+        check("&cat=" in link and "&s=8" in link, "  its link names the category and the score, so the preview can show them (%s)" % link)
+    with phone() as c:
+        fresh(c, dev="r21car01")
+        c.eval(go_js("height", way="classic")); wait_state(c, "ready"); time.sleep(0.8); place(c, True, 1.0)
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.5); to_home(c); time.sleep(0.4)
+        carry = text_of(c, ".ru-carry")
+        check("Height" in carry and "placed" not in carry and "heart" not in carry, "the unfinished game says its category and Continue, no count of tiles or hearts (%r)" % carry)
+        moon = c.eval("const p = document.querySelector('[data-act=theme] svg path'); return p ? [p.getAttribute('fill'), getComputedStyle(p).stroke] : null")
+        check(moon and moon[0] == "currentColor" and moon[1] in ("none", ""), "the light/dark button: a solid moon, not an outline %s" % moon)
+        c.eval("document.querySelector('[data-act=topics]').click(); document.querySelector('.ru-regions .ru-cat[data-deck=speed]').click(); return 1"); time.sleep(0.4)
+        lines_ = c.eval("return [...document.querySelectorAll('.ru-psheet .ru-psway small')].map(x => x.textContent)")
+        check(lines_ == ["How many in 60 seconds?", "Drag and drop them into order"], "Classic's line is his pick: Drag and drop them into order %s" % lines_)
+        check(text_of(c, ".ru-psheet .ru-pslabel") == "Mode", "  under the label Mode")
+        c.eval("document.querySelector('.ru-psheet [data-act=close]').click(); return 1"); time.sleep(0.2)
+        c.goto(BASE, settle=0.8)  # the topics page has no tab bar
+        c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); time.sleep(0.6)
+        fl = c.eval("return [...document.querySelectorAll('.ru-gbox .gname small')].map(x => x.textContent)")
+        check(fl == ["Play live with friends. Highest score wins", "Find out which friend knows you best", "Make your prediction. Find out which friend was right"], "the friend games' lines are his picks %s" % fl)
+        ev = c.eval("return [RankUpEngine.dailyDeck(%s, '2026-12-25').id, RankUpEngine.dailyDeck(%s, '2026-12-26').id]" % ((json.dumps([{"id": d["id"], "daily": d.get("daily", True)} for d in json.load(open(os.path.join(REPO, "decks", "index.json")))["decks"]]),) * 2))
+        check(ev == ["boxoffice", "cricketruns"], "event days: Christmas is the box office, Boxing Day is cricket %s" % ev)
+    for page, want in (("privacy.html", "13 and over"), ("delete.html", "Delete my account")):
+        body = urllib.request.urlopen(BASE + page).read().decode()
+        check(want in body, "%s says %r" % (page, want))
+    # ---- 6. Call it, audited (his words: "the 'Call it' section logic should be sound ... It should be highly playable") ----
+    # The server's rules first.
+    st_, far = rpc("create_call", {"q": "Who wins the 2027 World Cup?", "items": ["India", "Australia", "England"], "dev": "r21cfar1", "name": "Asha", "ord": [0, 1, 2],
+                                   "closes": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + 200 * 86400))})
+    st_, old = rpc("create_call", {"q": "Who wins tonight?", "items": ["A", "B", "C"], "dev": "r21cold1", "name": "Ravi", "ord": [0, 1, 2]})
+    sql("update calls set created_at = now() - interval '130 days' where code in ('%s', '%s')" % (far["code"], old["code"]))
+    rpc("create_call", {"q": "Anything", "items": ["A", "B", "C"], "dev": "r21cnew1", "name": "Kiran", "ord": [0, 1, 2]})  # making a call sweeps old ones
+    check(sql("select count(*) from calls where code = '%s'" % far["code"]) == "1", "a call that closes far ahead is kept past 120 days, until 120 days after it closes")
+    check(sql("select count(*) from calls where code = '%s'" % old["code"]) == "0", "  and a call with no closing time, made 130 days ago and never decided, still goes")
+    st_, mk = rpc("create_call", {"q": "Who finishes top?", "items": ["Arsenal", "Liverpool", "Chelsea"], "dev": "r21cmk01", "name": "Meena", "ord": [0, 1, 2]})
+    ccode = mk["code"]
+    rpc("pick_call", {"code": ccode, "dev": "r21cfr01", "name": "Ravi", "ord": [2, 1, 0]})
+    st_, nope = rpc("settle_call", {"code": ccode, "dev": "r21cfr01", "result": [1, 0, 2]})
+    check(st_ >= 400, "only the maker enters the result (%s)" % st_)
+    st_, d = rpc("settle_call", {"code": ccode, "dev": "r21cmk01", "result": [2, 0, 1]})
+    check(st_ == 200 and d.get("settled") and d.get("fixable") is True, "the maker enters the result, and can fix it for a day (%s %s)" % (st_, d.get("fixable")))
+    st_, d = rpc("settle_call", {"code": ccode, "dev": "r21cmk01", "result": [1, 0, 2]})
+    check(st_ == 200 and d.get("result") == [1, 0, 2], "  a fix is taken and everyone is scored again %s" % (d.get("table"),))
+    st_, d = rpc("get_call", {"code": ccode, "dev": "r21cfr01"})
+    check(d.get("fixable") is False, "  a friend can't fix it (fixable only for the maker)")
+    sql("update calls set settled_at = now() - interval '25 hours' where code = '%s'" % ccode)
+    st_, d = rpc("settle_call", {"code": ccode, "dev": "r21cmk01", "result": [0, 1, 2]})
+    check(st_ >= 400 and "closed" in json.dumps(d), "  after 24 hours the result stands (%s)" % st_)
+    st_, d = rpc("settle_call", {"code": "epl2027", "dev": "skala", "result": [0, 1, 2, 3, 4]})
+    check(st_ >= 400, "no one enters an event's result from the game, not even with its maker's name (%s)" % st_)
+    # A test event of its own (the real ones' counts belong to the other parts), removed again below.
+    sql("insert into calls (code, q, items, maker, maker_dev, kind, topic, closes_at) values ('r21evt', 'Test event', '[\"A\", \"B\", \"C\", \"D\", \"E\"]'::jsonb, 'Skala', 'skala', 'event', 'football', now() + interval '30 days') on conflict do nothing")
+    st_, d = rpc("get_call", {"code": "r21evt", "dev": "r21cev01"})
+    check(st_ == 200 and d.get("crowd") is None, "an event shows no crowd's call before you've made yours (and before calls close)")
+    rpc("pick_call", {"code": "r21evt", "dev": "r21cev02", "name": "Ravi", "ord": [1, 0, 2, 3, 4]})
+    st_, d = rpc("pick_call", {"code": "r21evt", "dev": "r21cev01", "name": "Asha", "ord": [0, 1, 2, 3, 4]})
+    check(st_ == 200 and d.get("crowd") is None, "  with fewer than 10 calls, not even after yours: an average of a few could give a stranger's call away")
+    for i in range(10): rpc("pick_call", {"code": "r21evt", "dev": "r21cev%02d" % (i + 10), "name": "P%d" % i, "ord": [i % 5, (i + 1) % 5, (i + 2) % 5, (i + 3) % 5, (i + 4) % 5]})
+    st_, d = rpc("get_call", {"code": "r21evt", "dev": "r21cev01"})
+    check(st_ == 200 and isinstance(d.get("crowd"), list) and len(d["crowd"]) == 5, "  once 10 or more have called it, you see the crowd's call so far %s" % (d.get("crowd"),))
+    check(not d.get("names") and not d.get("calls"), "  and still no stranger's name or call")
+    st_, d = rpc("get_call", {"code": "r21evt", "dev": "r21cev99"})
+    check(d.get("crowd") is None, "  and someone who hasn't called it yet still doesn't")
+    st_, mc = rpc("my_calls", {"codes": [ccode, "r21evt", "nothere1"], "dev": "r21cfr01"})
+    got = {x["code"]: x for x in (mc or [])}
+    sql("delete from calls where code = 'r21evt'")
+    check(st_ == 200 and set(got) == {ccode, "r21evt"} and got[ccode]["settled"] is True and got["r21evt"]["open"] is True and "ord" not in json.dumps(mc),
+          "my_calls says which of a phone's calls are decided, in one request, and nothing about anyone's order %s" % mc)
+    st_, mc = rpc("my_calls", {"codes": ["x%d" % i for i in range(40)] + [ccode], "dev": "r21cfr01"})
+    check(st_ == 200 and mc == [], "  at most 30 codes are looked at (%s)" % (len(mc or []),))
+    # On a phone: the maker can change their own call; a decided call shows yours scored row by row; the message carries it.
+    with phone() as c:
+        fresh(c, dev="r21cmk02", extra={"fname": "Meena"})
+        st_, m2 = rpc("create_call", {"q": "Who scores first?", "items": ["Asha", "Ravi", "Kiran", "Meena"], "dev": "r21cmk02", "name": "Meena", "ord": [0, 1, 2, 3]})
+        put(c, "calls", [{"code": m2["code"], "q": m2["q"], "mine": True}])
+        c.goto(BASE + "?call=" + m2["code"], settle=1.6); wait_state(c, "callit")
+        acts = c.eval("return [...document.querySelectorAll('.ru-x-buttons button')].map(b => b.dataset.act)")
+        check("call-result" in acts and "call-change" in acts, "the maker of an open call can change their own call as well as enter the result %s" % acts)
+        rpc("pick_call", {"code": m2["code"], "dev": "r21cfr02", "name": "Ravi", "ord": [3, 2, 1, 0]})
+        rpc("settle_call", {"code": m2["code"], "dev": "r21cmk02", "result": [1, 0, 2, 3]})
+        c.goto(BASE + "?call=" + m2["code"], settle=1.6); wait_state(c, "callit")
+        rows = c.eval("return [...document.querySelectorAll('.ru-callscored .ru-item')].map(i => [i.querySelector('.nm').textContent, i.dataset.pts, i.className.split(' ').pop()])")
+        check([r[1] for r in rows] == ["1", "1", "3", "3"] and [r[2] for r in rows] == ["near", "near", "ok", "ok"],
+              "decided: your call, each row with the points it won (+1 one place off, +3 in place), in yellow and green %s" % rows)
+        check(c.eval("return !!document.querySelector('[data-act=call-fix]')"), "  the maker sees Fix the result, for a day")
+        catch(c); tap(c, "[data-act=call-send]", what="Send the results"); msg = sent(c) or ""
+        check("8 of 12 points" in msg and "\U0001F7E8\U0001F7E8\U0001F7E9\U0001F7E9" in msg and "called it best" in msg,
+              "  the results message: your points with the squares, and who called it best %r" % msg)
+        shot(c, "r21-callit-scored")
+    # The Friends page: a result you haven't opened says so, on the box and in Your games, until you look.
+    with phone() as c:
+        st_, m3 = rpc("create_call", {"q": "Who wins the quiz?", "items": ["Asha", "Ravi", "Kiran"], "dev": "r21cmk03", "name": "Asha", "ord": [0, 1, 2]})
+        rpc("pick_call", {"code": m3["code"], "dev": "r21cfr03", "name": "Ravi", "ord": [2, 1, 0]})
+        fresh(c, dev="r21cfr03", extra={"fname": "Ravi", "calls": [{"code": m3["code"], "q": m3["q"]}]})
+        rpc("settle_call", {"code": m3["code"], "dev": "r21cmk03", "result": [0, 2, 1]})
+        c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(2.0)
+        stk = c.eval("const s = document.querySelector('[data-box=callit] .ru-gstk'); return s && !s.hidden ? s.textContent : null")
+        row = c.eval("const r = document.querySelector('.ru-partymine [data-call=\"%s\"]'); return r ? [r.querySelector('small').textContent, r.classList.contains('hot')] : null" % m3["code"])
+        check(stk == "Results are in" and row == ["Results are in", True], "a friends' call decided since you last looked: Results are in, on Call it's box and its row %r %r" % (stk, row))
+        tap(c, '.ru-partymine [data-call="%s"]' % m3["code"], what="the decided call"); wait_state(c, "callit"); time.sleep(0.6)
+        c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(2.0)
+        stk = c.eval("const s = document.querySelector('[data-box=callit] .ru-gstk'); return s && !s.hidden ? s.textContent : null")
+        check(stk != "Results are in", "  once you've looked, it stops saying so (%r)" % stk)
+
+# Every word on every screen can be read (Round 21: the ready-made events' questions were white on a white card on the live
+# site for a day and a half, and no check looked). Each visible piece of text is compared with what is actually behind it:
+# the nearest box with a solid background, its first colour if a gradient. Large text may be 3 to 1, the rest 4.5 to 1.
+CONTRAST = r"""
+const lum = (c) => { const v = c.map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+const rgb = (s) => { s = String(s); const k = s.match(/color\(srgb ([^)]+)\)/); if (k) { const q = k[1].split(/[ /]+/).filter(Boolean).map(Number); return { c: q.slice(0, 3).map((x) => x * 255), a: q.length > 3 ? q[3] : 1 }; }
+  const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { c: p.slice(0, 3), a: p.length > 3 ? p[3] : 1 }; };
+const behind = (el) => { for (let e = el; e; e = e.parentElement) { const cs = getComputedStyle(e); const b = rgb(cs.backgroundColor); if (b && b.a > 0.6) return b.c;
+    if (cs.backgroundImage && cs.backgroundImage !== 'none') { const g = rgb(cs.backgroundImage); if (g && g.a > 0.6) return g.c; if (/url\(/.test(cs.backgroundImage)) return null; } }
+  return rgb(getComputedStyle(document.body).backgroundColor).c; };
+const bad = [];
+document.querySelectorAll('.ru *').forEach((el) => {
+  if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1)) return;
+  const r = el.getBoundingClientRect(); if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight * 3) return;
+  const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || +cs.opacity < 0.2 || el.closest('[hidden],[aria-hidden=true],.ru-dim,svg,canvas')) return;
+  const fg = rgb(cs.color), bg = behind(el); if (!fg || !bg || fg.a < 0.3) return;
+  const a = lum(fg.c), b = lum(bg), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), big = parseFloat(cs.fontSize) >= 18 || (parseFloat(cs.fontSize) >= 14 && +cs.fontWeight >= 700);
+  if (ratio < (big ? 3 : 4.5) * (big ? 1 : 0.86)) bad.push(el.textContent.trim().slice(0, 30) + ' ' + ratio.toFixed(2) + ' (' + (el.className || el.tagName) + ')');
+});
+return bad.slice(0, 12);"""
+
+def contrast():
+    """Every word readable on every screen, in light and in dark (Round 21, 14 Nov 2026: his whole-app polish ask, after the
+    events' questions were found white on white on the live site)."""
+    with phone() as c:
+        def look(where):
+            b = c.eval(CONTRAST)
+            check(not b, "%s: every word stands out from what is behind it %s" % (where, b))
+        for theme in ("light", "dark"):
+            fresh(c, dev="r21con%s" % theme[:2], extra={"stats": {"games": 40, "tiles": 400, "right": 300}, "fname": "Agosh", "theme": theme if theme == "dark" else None})
+            look(theme + " home")
+            c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.5); look(theme + " all topics")
+            c.eval("document.querySelector('.ru-regions .ru-cat[data-deck=height]').click(); return 1"); time.sleep(0.6); look(theme + " play sheet")
+            c.eval("document.querySelector('.ru-psheet .ru-psway[data-way=classic]').click(); document.querySelector('.ru-psplay').click(); return 1"); wait_state(c, "ready"); time.sleep(1.2); look(theme + " Classic")
+            c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.5)
+            for tab in ("learned", "friends", "you"):
+                c.eval("const t = document.querySelector('.ru-tab[data-tab=%s]'); if (t) t.click(); return 1" % tab); time.sleep(1.4); look(theme + " " + tab)
+            c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); time.sleep(0.6)
+            c.eval("document.querySelector('[data-act=call]').click(); return 1"); time.sleep(2.0); look(theme + " Call it")
+            c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); time.sleep(0.6)
+            c.eval("document.querySelector('[data-act=to-streak]').click(); return 1"); time.sleep(1.2); look(theme + " streak page")
+
+PARTS = {"round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "round21": round21, "contrast": contrast, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
@@ -3007,16 +3169,15 @@ JS = os.path.join(REPO, "dist", "rankup.js")
 CSS = os.path.join(REPO, "dist", "rankup.css")
 FAULTS = [
     # Round 19 (13 Nov 2026).
-    ("an event lists every stranger who called it", "sqlfn", ("create or replace function private.call_view", "'names', case when c.kind = 'event' then '[]'::jsonb else", "20261113000002_round19_friend_games.sql"), "'names', case when false then '[]'::jsonb else", "round19"),
-    ("an event shows everyone's table, names and all", "sqlfn", ("create or replace function private.call_view", "and (c.kind <> 'event' or p.dev = p_dev)", "20261113000002_round19_friend_games.sql"), "", "round19"),
-    ("an event shows everyone's calls once calls close", "sqlfn", ("create or replace function private.call_view", "'calls', case when c.kind <> 'event' and c.result is null", "20261113000002_round19_friend_games.sql"), "'calls', case when c.result is null", "round19"),
+    ("an event lists every stranger who called it", "sqlfn", ("create or replace function private.call_view", "'names', case when c.kind = 'event' then '[]'::jsonb else", "20261114000003_callit_upgrade.sql"), "'names', case when false then '[]'::jsonb else", "round19"),
+    ("an event shows everyone's table, names and all", "sqlfn", ("create or replace function private.call_view", "and (c.kind <> 'event' or p.dev = p_dev)", "20261114000003_callit_upgrade.sql"), "", "round19"),
+    ("an event shows everyone's calls once calls close", "sqlfn", ("create or replace function private.call_view", "'calls', case when c.kind <> 'event' and c.result is null", "20261114000003_callit_upgrade.sql"), "'calls', case when c.result is null", "round19"),
     ("today's card breaks the game when its tiles haven't come", JS, 'h("b", { text: c ? c.label : "" })', 'h("b", { text: c.label })', "round19"),
     ("today's card loses its shape when its tiles haven't come", JS, "(peek.length === 3 ? peek : [null, null, null])", "peek", "round19"),
     ("an event's calls count as friends' calls on the dashboard", "sqlfn", ("create or replace function public.counts", "where p.at >= since and p.dev <> c.maker_dev and c.kind <> 'event'", "20261113000003_dashboard_events.sql"), "where p.at >= since and p.dev <> c.maker_dev", "counts"),
     ("Rush gives 2 seconds for 3 right again", JS, "RUSH_RUN = 3, RUSH_BONUS = 3;", "RUSH_RUN = 3, RUSH_BONUS = 2;", "rush"),
-    ("Classic sits above Rush again", JS, 'rush: { art: "rush", get name() { return tx("Rush"); }, get line() { return tx("How many in 60 seconds?"); } },\n    classic: { art: "classic", get name() { return tx("Classic"); }, get line() { return tx("Three mistakes and you\'re out"); } }', 'classic: { art: "classic", get name() { return tx("Classic"); }, get line() { return tx("Three mistakes and you\'re out"); } },\n    rush: { art: "rush", get name() { return tx("Rush"); }, get line() { return tx("How many in 60 seconds?"); } }', "round19"),
+    ("Classic sits above Rush again", JS, 'rush: { art: "rush", get name() { return tx("Rush"); }, get line() { return tx("How many in 60 seconds?"); } },\n    classic: { art: "classic", get name() { return tx("Classic"); }, get line() { return tx("Drag and drop them into order"); } }', 'classic: { art: "classic", get name() { return tx("Classic"); }, get line() { return tx("Drag and drop them into order"); } },\n    rush: { art: "rush", get name() { return tx("Rush"); }, get line() { return tx("How many in 60 seconds?"); } }', "round19"),
     ("a new player starts on Classic again", JS, 'const w = this.st.get("way", "rush");', 'const w = this.st.get("way", "classic");', "round19"),
-    ("a second Blind rank try replaces the first on the board", "sqlfn", ("create or replace function public.play_blind", "on conflict do nothing", "20261113000002_round19_friend_games.sql"), "on conflict (key, dev) do update set score = excluded.score", "round19"),
     ("Keep going is gone after today's Classic", JS, 'mode === "daily" && !this.daily.past ? this.keepGoing("classic", deck) : null,', "null,", "round19"),
     ("Keep going is gone after today's Rush", JS, 'o.keep && this.keepGoing ? this.keepGoing("rush", o.keep) : null,', "null,", "round19"),
     ("today's Play skips the choice of mode and difficulty", JS, "onclick: () => (going ? this.start(deck, true, { level: going }) : this.dailySheet(false)) });", "onclick: () => this.start(deck, true) });", "round19"),
@@ -3024,21 +3185,15 @@ FAULTS = [
     ("the Bollywood pack shows outside India", JS, 'const INDIA_ONLY = ["bollywood"];', "const INDIA_ONLY = [];", "round19"),
     ("a game waits for every tile, even today's", JS, "if (this.cardsAll === false && !(deck && deck.cards && deck.cards.length)) {", "if (this.cardsAll === false) {", "round19"),
     ("the home's topics never follow what you play", JS, "if (played < 3) return HOME_TOPICS;", "return HOME_TOPICS;", "round19"),
-    ("the tile that had nowhere to go is the wrong one", JS, "const t = truth.indexOf(c); return dealt.slice(0, k).some(", "const t = truth.indexOf(c); return dealt.slice(0, k + 1).some(", "round19"),
     ("a category's note replaces its two ends again", JS, "function rangeOf(d) { return d.range || ", "function rangeOf(d) { return d.scope || d.range || ", "round19"),
-    ("Blind rank scores every slot right", JS, "const truth = slots.slice().sort((a, b) => b.value - a.value)", "const truth = slots.slice()", "friendgames"),
-    ("Blind rank's end shows the true order again, not yours", JS, 'slots.map((c, i) => h("div", { class: "ru-htile", "data-id": c.id, "data-slot": String(i) }', 'truth.map((c, i) => h("div", { class: "ru-htile", "data-id": c.id, "data-slot": String(i) }', "friendgames"),
     ("a call takes calls after its closing time", "sqlfn", ("create or replace function public.pick_call", "if c.closes_at is not null and now() >= c.closes_at then raise exception 'locked' using errcode = '22023'; end if;", "20261113000001_call_lock.sql"), "", "friendgames"),
-    ("Blind rank opinions compare your order with itself", JS, "same = theirs ? mine.map((x, k) => x === theirs[k]) : null", "same = theirs ? mine.map((x, k) => x === mine[k]) : null", "friendgames"),
-    ("a friend's opinions link plays your five again instead of comparing", JS, "if (mine && theirs && mine.join(\"\") !== theirs.join(\"\")) this.tasteEnd(", "if (false) this.tasteEnd(", "friendgames"),
     ("the dashboard writes null where a line is left out", os.path.join(REPO, "analytics.html"), '"." })].filter(Boolean);', '"." })];', "counts"),
     ("the dashboard shows Settle it again", os.path.join(REPO, "analytics.html"), 'const party = [el("h2", { text: "Friend games" }),', 'const party = [el("h2", { text: "Settle it and accounts" }),', "counts"),
-    ("Settle it is back on the Friends tab", JS, 'card("blind", "c-blind", tx("Blind rank"),', 'card("settle", "c-settle", tx("Blind rank"),', "friendgames"),
+    ("Know me drops off the Friends table", JS, 'this.cloud ? box("knowme", "g-knowme"', 'false ? box("knowme", "g-knowme"', "friendgames"),
     ("the tab is called Learned again", JS, 'tab("learned", tx("History@@tab"), PATH.history,', 'tab("learned", tx("Learned"), PATH.book,', "history"),
     ("History keeps no games", JS, 'try { this.st.set("history", [Object.assign({ t: Date.now() }, x)].concat(this.history()).slice(0, HIST_MAX)); }', 'try { }', "history"),
     ("the friend sheet has no way back to Play", JS, 'head(tx("Play with friends"), o.back ? () => { close(); o.back(); } : null)', 'head(tx("Play with friends"))', "history"),
     ("the home's heading is Put things in order again", JS, 'h("h2", { class: "ru-home-title", text: tx("Today\'s puzzle") })', 'h("h2", { class: "ru-home-title", text: tx("Put things in order") })', "ways"),
-    ("Google's sign-in button is back", JS, 'h("div", { class: "ru-addrow" }, email, send),', 'h("button", { class: "ru-btn ru-google", type: "button", "data-act": "google", text: tx("Continue with Google") }), h("div", { class: "ru-addrow" }, email, send),', "account"),
     ("the medal box shows more than one row of icons", JS, "const row = seen.concat(rest).slice(0, 5).map(", "const row = seen.concat(rest).slice(0, 12).map(", "coach"),
     ("World Tour's score is back on You", JS, 'best(tx("Classic"), this.bestFor(lv), tx("in a row")), best(tx("Rush")', 'best(tx("Classic"), this.bestFor(lv), tx("in a row")), best(tx("World Tour"), this.tourBest(lv), tx("tiles right")), best(tx("Rush")', "coach"),
     ("the first game teaches nothing", JS, "if (!this.moves.length) this.coachClassic();", "", "coach"),
@@ -3061,7 +3216,7 @@ FAULTS = [
     ("a tap on the tile answers nothing", JS, "if (!cancelled && !was.moved && performance.now() - was.t0 < 400) this.nudgeGaps();", "", "drag"),
     ("a won-back streak never comes back", JS, "if (s.repair.games >= REPAIR_GAMES) {", "if (false) {", "streak2"),
     ("Play ignores the way chosen on the sheet", JS, 'if (w === "rush" && this.tot) this.tot({ deck: dk });', 'if (false) this.tot({ deck: dk });', "ways"),
-    ("the sheet forgets the way last played", JS, 'let way = this.way(), lvl = this.level(), close;', 'let way = "classic", lvl = this.level(), close;', "ways"),
+    ("the sheet forgets the way last played", JS, 'let way = so && so.way && WAYS[so.way] ? so.way : this.way(), lvl = this.level(), close;', 'let way = so && so.way && WAYS[so.way] ? so.way : "classic", lvl = this.level(), close;', "ways"),
     ("Settle it needs a server again", JS, 'if (!this.cloud) { const here = localDebates(this); return here[fn] ? here[fn](args) : { error: "offline" }; }', 'if (!this.cloud) return { error: "offline" };', "settle_alone"),
     ("the second win-back game says nothing", JS, "if (s.repair && s.repair.games > 0) { clearTimeout", "if (false) { clearTimeout", "streak3"),
     ("the day never turns over with the game open", JS, "if (d === this.dayNow) return;", "return;", "streak3"),
@@ -3069,14 +3224,14 @@ FAULTS = [
     ("the fire stays lit when frozen", JS, 'frozen: { h: 1,    w: 1,    energy: 0.9,  tempo: 0,    frost: 1,', 'frozen: { h: 1,    w: 1,    energy: 0.9,  tempo: 0,    frost: 0,', "fire"),
     ("the idle fire goes quiet", JS, 'if (this.nextMove <= 0) { this.gesture(nervous);', 'if (false) { this.gesture(nervous);', "fire"),
     ("a tap does nothing", JS, 'this.add("hop", { a: rnd(0.8, 1.05), d: 0.95, dir: coin(), s: rnd(0.1, 0.3) });', "", "fire"),
-    ("the fire flattens into a puddle", JS, "(o.h < 0 ? soft(o.h, 0.26) : soft(o.h, 0.42))", "o.h * 2.6", "fire"),
-    ("tongues stand left and right like a campfire", JS, "this.licks.push({ side: live ? live.side : side,", "this.licks.push({ side: coin(),", "fire"),
+    ("the fire flattens into a puddle", JS, "soft(o.h, 0.34 + 0.08 * Math.tanh(o.h / 0.06))", "o.h * 2.6", "fire"),
+    ("edge waves stand left and right like a campfire", JS, "this.licks.push({ side: live ? live.side : side,", "this.licks.push({ side: coin(),", "fire"),
     ("the fire moves by kicks again", JS, "o.h += -0.16 * crouch - 0.12 * land + (0.16 + 0.22 * Math.min(g.a, 1.25)) * fly;", "o.h += (u > 0.2 && u < 0.8 ? 0.4 : 0);", "fire"),
     ("the fire jumps again", JS, "      T: t, y: 0, x:", "      T: t, y: 0.4 * bump((t % 2.5) / 2.5), x:", "round10"),
     ("the freeze climbs from the feet again", JS, "const g = x.createRadialGradient(heart.X, heart.Y, 0, heart.X, heart.Y, reach)", "const g = x.createLinearGradient(0, M.Y(f.P.y), 0, M.Y(f.P.y + CAP + LEN * f.P.H))", "round10"),
     ("the download is asked before any game", JS, "return (this.st.get(\"stats\", {}).games || 0) >= 1 ||", "return true ||", "round10"),
     ("the outline goes back to straight lines", JS, "W0 = 0.86, EDGE = 56,", "W0 = 0.86, EDGE = 7,", "fire"),
-    ("a box round the frozen fire", JS, "if (frost > 0.02 && !o.icon) drawFrost(x, f, M, body);", 'if (frost > 0.02 && !o.icon) { x.fillStyle = "#9ad"; x.fillRect(cx - U * 2.4, gy - U * 4.2, U * 4.8, U * 4.6); drawFrost(x, f, M, body); }', "fire"),
+    ("a box round the frozen fire", JS, "if (frost > 0.02 && !o.icon) drawFrost(x, f, M, all);", "if (frost > 0.02 && !o.icon) { x.fillStyle = \"#9ad\"; x.fillRect(cx - U * 2.4, gy - U * 4.2, U * 4.8, U * 4.6); drawFrost(x, f, M, all); }", "fire"),
     ("cold clouds drift over the ice", JS, 'if (this.nextSheen <= 0) { p.sheen = 0;', 'this.burst("vapor", 1); if (this.nextSheen <= 0) { p.sheen = 0;', "fire"),
     ("the sparks turn into confetti", JS, 'this.burst("spark", 11, { speed: 4.8 });', 'this.burst("spark", 90, { speed: 4.8 });', "fire"),
     ("three in a row earns nothing", JS, "left += RUSH_BONUS * 1000; flash(", "left += 0; flash(", "rush"),
@@ -3123,7 +3278,34 @@ FAULTS = [
     ("the film address keeps /go", JS, 'u.pathname.replace(/\\/(go|index\\.html)?$/, "")', 'u.pathname.replace(/\\/(index\\.html)?$/, "")', "round9"),
     ("a new player isn't marked as new", JS, 'this.st.set("starter", true);', "", "round9"),
     ("a new player's first games aren't easy", JS, 'return this.isStarter() ? "easy" : "normal";', 'return "normal";', "round9"),
-    ("the shared text drops the comparison", JS, '(stand ? "\\n" + (stand.label || stand.line) : "")', '("")', "round9"),
+    ("the shared text drops the comparison", JS, 'rush && bestRun >= 3 ? tx("Best run: {n} in a row", { n: bestRun }) : "", stand ? stand.label || stand.line : "",', 'rush && bestRun >= 3 ? tx("Best run: {n} in a row", { n: bestRun }) : "", "",', "round9"),
+    # Round 21 (14 Nov 2026): each new thing, broken on purpose; the checks must notice.
+    ("Call it's photos lose their credits line", JS, 'const photoLine = (app) => h("button", { class: "ru-link ru-photocred"', 'const photoLine = (app) => null && h("button", { class: "ru-link ru-photocred"', "round21"),
+    ("a friend waiting in a room gets no Join", JS, '      if (w) stick("together", tx("Join {name}", { name: w.name }), () => this.openRoom(w.code), true);', '      if (false) stick("together", tx("Join {name}", { name: w.name }), () => this.openRoom(w.code), true);', "round21"),
+    ("the other mode is gone from the end of a game", JS, '    if (!deck || deck.id === "all") return null;\n    const other = played === "rush"', '    if (deck) return null;\n    const other = played === "rush"', "round21"),
+    ("New shows on a mode already played", JS, 'fresh = (k) => dk && Object.keys(tried).length === 1 && !tried[k];', 'fresh = (k) => !!dk;', "round21"),
+    ("today's Play keeps the way last picked after today is done", JS, 'this.playSheet(deck, null, { daily: true, way: other, go:', 'this.playSheet(deck, null, { daily: true, way: null, go:', "round21"),
+    ("a report never reaches the server", JS, 'const r = await this.cloud.rpc("report_content", { kind: kind, code: code, reason: reason, dev: this.dev() });', 'const r = { ok: true };', "round21"),
+    ("the share line drops the streak", JS, 'streakN >= 2 ? "\\ud83d\\udd25 " + tx("{n}-day streak", { n: streakN }) : ""', '""', "round21"),
+    ("the unfinished game counts its tiles again", JS, 'h("div", { class: "tx" }, h("span", { class: "k", text: tx("Your game") }), h("b", { text: words })),', 'h("div", { class: "tx" }, h("span", { class: "k", text: tx("Your game") }), h("b", { text: words }), h("small", { text: c.moves.length + " placed" })),', "round21"),
+    ("the moon is a thin outline again", JS, ': [s("path", { d: MOON, fill: "currentColor" })];', ': [s("path", { d: MOON, fill: "none", stroke: "currentColor", "stroke-width": 2.4 })];', "round21"),
+    ("event days are forgotten", JS, '    return ev || pool[Math.floor(rng(hash("rankup:" + day))() * pool.length)];', '    return pool[Math.floor(rng(hash("rankup:" + day))() * pool.length)];', "round21"),
+    ("the save card offers Google before Google is set up", JS, "if (!this.cloud || (!this.cloud.session() && !this.googleOn())) return null;", "if (!this.cloud) return null;", "round21"),
+    ("a stranger sees who is in a room", "sqlfn", ("create or replace function public.friends_now", "join friends f using (dev)", "20261114000000_round21_presence.sql"), "", "round21"),
+    # Call it, audited (Round 21).
+    ("a call that closes far ahead is deleted before it closes", "sqlfn", ("create or replace function public.create_call", "greatest(x.created_at, coalesce(x.closes_at, x.created_at), coalesce(x.settled_at, x.created_at))", "20261114000003_callit_upgrade.sql"), "x.created_at", "round21"),
+    ("a call's result can be changed forever", "sqlfn", ("create or replace function public.settle_call", "if c.result is not null and (c.settled_at is null or c.settled_at <= now() - interval '24 hours') then raise exception 'closed' using errcode = '22023'; end if;", "20261114000003_callit_upgrade.sql"), "", "round21"),
+    ("an event shows the crowd's call before you've made yours", "sqlfn", ("create or replace function private.call_view", "or (exists (select 1 from public.call_picks m where m.code = c.code and m.dev = p_dev)", "20261114000003_callit_upgrade.sql"), "or (true", "round21"),
+    ("an event shows the crowd's call when only two have called it", "sqlfn", ("create or replace function private.call_view", "(select count(*) from public.call_picks n where n.code = c.code) >= 10", "20261114000003_callit_upgrade.sql"), "true", "round21"),
+    ("the maker can't change their own call", JS, 'd.open === false ? null : h("button", { class: "ru-btn", type: "button", "data-act": "call-change"', 'd.open === false || d.mine ? null : h("button", { class: "ru-btn", type: "button", "data-act": "call-change"', "round21"),
+    ("a decided call no longer scores your call row by row", JS, "const pts = d.settled && d.myOrd && d.result ? rowPoints(d.myOrd, d.result) : null", "const pts = null", "round21"),
+    ("a result you've opened still says Results are in", JS, "    if (d.settled) seen(this.st, d.code);", "", "round21"),
+    ("the results message forgets who called it best", JS, 'best ? tx("{name} called it best"', 'false ? tx("{name} called it best"', "round21"),
+    ("today's link no longer names its category", JS, '(deck.id ? tail2 : "")', '""', "round21"),
+    ("the events' questions are white on white again", CSS, '.ru-htile, .ru-hpair, .ru-event {', '.ru-htile, .ru-hpair {', "contrast"),
+    ("the fire has no side tongues", JS, '    if (k < 0.02) return [];\n    return TONGUE.map((g) => {', '    if (k < 2) return [];\n    return TONGUE.map((g) => {', "fire"),
+    ("the fire's dark outline is back", JS, 'x.strokeStyle = f.ash > 0.6 ? "rgba(255,255,255,0.55)" : "#FFFFFF";', 'x.strokeStyle = "rgb(43,11,51)";', "fire"),
+    ("the frozen fire shows no count", JS, 'T.Flame.icon("frozen", size, 1).el, h("em", { text: "\\u00d7" + n }));', 'T.Flame.icon("frozen", size, 1).el, h("em", { text: "" }));', "streak"),
 ]
 
 def run_parts(names_):

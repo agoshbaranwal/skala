@@ -17,7 +17,14 @@
       "launchFadeOutDuration": 200
     },
     "LocalNotifications": {
-      "iconColor": "#4B2FD0"
+      "iconColor": "#4B2FD0",
+      "smallIcon": "ic_stat_skala"
     }
+  },
+  "android": {
+    "backgroundColor": "#4B2FD0",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
   }
 }

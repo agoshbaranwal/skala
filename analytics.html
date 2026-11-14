@@ -288,7 +288,7 @@
     // 9. The friend games (Round 17: Blind rank, How well do you know me, Call it, in place of Settle it), and this device.
     const fg = c.friendGames || {}, bl = fg.blind || {}, ta = fg.taste || {}, qz = fg.quiz || {}, cl = fg.call || {};
     const party = [el("h2", { text: "Friend games" }),
-      tiles(tile((bl.games || 0) + (ta.games || 0), "Blind rank games", (ta.games || 0) + " of them opinions"),
+      tiles(tile((bl.games || 0) + (ta.games || 0), "Blind rank games (removed 14 Nov)", (ta.games || 0) + " of them opinions"),
             tile((bl.shares || 0) + (ta.shares || 0), "Blind rank links sent", ((bl.opened || 0) + (ta.opened || 0)) + " visits from them"),
             tile(qz.made || 0, "Quizzes made", (qz.perQuiz || 0) + " friends answered each, on average"),
             tile(qz.answers || 0, "Quiz answers", "Average score " + (qz.avgScore || 0) + " of 10"),
@@ -339,7 +339,18 @@
         el("p", { class: "note" }, "Which websites and countries visits come from (LinkedIn, WhatsApp, search): ", el("a", { href: "https://vercel.com/agoshbaranwals-projects/skala/analytics", target: "_blank", rel: "noopener", text: "Vercel Analytics" }), "."),
         el("p", { class: "note" }, "The game's address: " + site + ". Numbers count from 9 November 2026. ", el("button", { type: "button", class: "link", "data-act": "forget", text: "Forget the key on this device", onclick: () => { store.set("skala:analytics-key", null); keyIn.value = ""; out.replaceChildren(); msg.textContent = "Forgotten on this device."; } })))];
     stamp.textContent = "Updated " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-    out.replaceChildren(...head, ...glance, ...spread, ...where, ...best, ...own, ...back, ...play, ...party, ...events, ...daily, ...rest);
+    // 11. Reports (Round 21): what players reported from the game (a name, a call, a quiz), newest first.
+    const repBox = el("div", { class: "card" }, el("p", { class: "note", text: "Loading…" }));
+    const reports = [el("h2", { text: "Reports" }), el("p", { class: "note", text: "Things players reported from the game: a name in a game, a friend's call or a quiz. Each line is one game; the number is how many phones reported it." }), repBox];
+    (async () => {
+      const rr = await call("reports_list", { secret: keyIn.value });
+      const list = rr && rr.ok ? await rr.json() : null;
+      if (!Array.isArray(list)) { repBox.replaceChildren(el("p", { class: "note", text: "Couldn't load the reports." })); return; }
+      if (!list.length) { repBox.replaceChildren(el("p", { class: "note", text: "Nothing reported." })); return; }
+      const kinds = { room: "A Play together game", call: "A friend's call", quiz: "A Know me quiz", name: "A name" };
+      repBox.replaceChildren(...list.map((r) => el("p", { class: "note", text: (kinds[r.kind] || r.kind) + " " + r.code + " · " + r.reason + " · " + r.n + (r.n === 1 ? " report" : " reports") + " · " + new Date(r.last).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) })));
+    })();
+    out.replaceChildren(...head, ...glance, ...spread, ...where, ...best, ...own, ...back, ...play, ...party, ...events, ...reports, ...daily, ...rest);
   }
   // A turned phone or a resized window draws the charts again at the new width.
   let lastW = innerWidth, redraw = 0;

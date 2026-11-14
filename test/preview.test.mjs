@@ -22,7 +22,7 @@ test("a challenge link says the score and the category", async () => {
   assert.equal(r.code, 200);
   assert.match(r.body, /<title>Can you beat 7\?<\/title>/);
   assert.match(r.body, /og:description" content="Height puzzle"/);
-  assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/og\/beat-7\.jpg"/);
+  assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/api\/og\?k=beat&amp;cat=height&amp;s=7"/);
   assert.match(r.body, /<base href="\/">/);
 });
 // His words, 11 Nov 2026: "this game isn't a trivia ... Just write Box office puzzle or something similar".
@@ -44,6 +44,16 @@ test("a link shared from another language speaks that language, with a picture t
   assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/api\/og\?[^"]*hl=de/);
   assert.match((await hit("/go?room=abc234&m=classic&cat=height&n=Asha&hl=xx")).body, /Asha invited you · Classic/);
 });
+// Round 21, his words: "When I share this app on WhatsApp ... the preview is not nice ... make sure that the preview looks
+// good, is relevant, and is easily comprehensible": today's link names the category and the sender's score.
+test("today's link names the category and the score, with the category's picture", async () => {
+  const r = (await hit("/go?p=today&cat=boxoffice&s=7")).body;
+  assert.match(r, /<title>Worldwide box office puzzle<\/title>/);
+  assert.match(r, /og:description" content="Today&#39;s puzzle · 7 of 8 · Can you beat it\?"|og:description" content="Today's puzzle · 7 of 8 · Can you beat it\?"/);
+  assert.match(r, /og:image" content="https:\/\/triviw\.vercel\.app\/api\/og\?k=today&amp;cat=boxoffice&amp;s=7"/);
+  assert.match((await hit("/go?p=today&cat=height&s=14&m=rush")).body, /<title>Height puzzle · Rush<\/title>[\s\S]*14 right · Can you beat it\?/);
+  assert.match((await hit("/go?p=today&cat=nothing&s=7")).body, /<title>Today&#39;s puzzle<\/title>|<title>Today's puzzle<\/title>/);
+});
 test("today's link, Know me with a name, Settle it, Rush, and an old two-card link", async () => {
   assert.match((await hit("/go?p=today")).body, /Today's puzzle/);
   assert.match((await hit("/go?k=foods&o=01234&n=Asha")).body, /How well do you know Asha\?/);
@@ -53,17 +63,22 @@ test("today's link, Know me with a name, Settle it, Rush, and an old two-card li
   assert.match((await hit("/go?tot=123&s=4&cat=all")).body, /<title>Rush<\/title>[\s\S]*Mixed puzzle · Rush/);
 });
 // Round 18: the friend games' links named nothing in a chat (Blind rank, its opinions half, a quiz, a call).
-test("Blind rank, its opinions, a quiz and a call each say what they are, with who sent it", async () => {
-  const b = (await hit("/go?blind=123&cat=height&lvl=normal&s=3&n=Asha")).body;
-  assert.match(b, /<title>Blind rank: can you beat 3 of 5\?<\/title>/);
-  assert.match(b, /og:description" content="Asha invited you · Height puzzle"/);
-  assert.match(b, /og:image" content="https:\/\/triviw\.vercel\.app\/api\/og\?m=classic&amp;cat=height&amp;n=Asha/);
-  assert.match((await hit("/go?blind=123&cat=height&s=99")).body, /<title>Blind rank<\/title>/);
-  assert.match((await hit("/go?taste=food&d=77&o=01234&n=Asha")).body, /<title>Do you agree with Asha\?<\/title>[\s\S]*og:description" content="Blind rank"/);
+test("a quiz and a call each say what they are, with who sent it; an old Blind rank link gets the plain preview", async () => {
+  // Blind rank was removed on 14 Nov 2026 (his word): its old links open the Friends page, so their preview is Skala's own.
+  assert.match((await hit("/go?blind=123&cat=height&lvl=normal&s=3&n=Asha")).body, /<title>Skala<\/title>/);
+  assert.doesNotMatch((await hit("/go?taste=food&d=77&o=01234&n=Asha")).body, /Blind rank/);
   assert.match((await hit("/go?quiz=abcd23&n=Asha")).body, /<title>How well do you know Asha\?<\/title>/);
+  // Round 21: whose favourites, which list, in the words of the one who gets the link.
+  const qz = (await hit("/go?quiz=abcd23&n=Asha&w=food")).body;
+  assert.match(qz, /og:description" content="Can you guess Asha&#39;s favourite foods\?"|og:description" content="Can you guess Asha's favourite foods\?"/);
+  assert.match(qz, /og:image" content="[^"]*\/api\/og\?k=quiz&amp;w=food&amp;n=Asha"/);
   assert.match((await hit("/go?quiz=abcd23")).body, /<title>How well do you know me\?<\/title>/);
   const c = (await hit("/go?call=abcd23&q=" + encodeURIComponent("Who tops the league?") + "&n=Asha")).body;
-  assert.match(c, /<title>Call it: Who tops the league\?<\/title>[\s\S]*og:description" content="Asha invited you · Lock your order before it&#39;s decided"|<title>Call it: Who tops the league\?<\/title>[\s\S]*Asha invited you · Lock your order before it's decided/);
+  // His line for Call it (Round 21), and a picture with the question on it.
+  assert.match(c, /<title>Call it: Who tops the league\?<\/title>[\s\S]*og:description" content="Asha invited you · Make your prediction. Find out which friend was right"/);
+  assert.match(c, /og:image" content="https:\/\/triviw\.vercel\.app\/api\/og\?k=call&amp;q=Who\+tops\+the\+league%3F&amp;n=Asha"/);
+  // A ready-made event: its teams on the picture.
+  assert.match((await hit("/go?call=epl2027&q=" + encodeURIComponent("Premier League 2026–27: who finishes highest?") + "&n=Asha")).body, /og:image" content="[^"]*k=call&amp;ev=epl2027&amp;q=Premier/);
   assert.match((await hit("/go?call=abcd23&q=" + encodeURIComponent('"><script>x</script>'))).body, /Call it: &quot;&gt;&lt;script&gt;/);
 });
 test("a name in a link can't inject anything", async () => {
@@ -90,7 +105,8 @@ test("no preview explains how the game works", async () => {
 });
 test("the picture on an invite is drawn: a 1200 by 630 PNG, with a name in any script", async () => {
   const { render } = await import("../api/og.mjs");
-  for (const q of ["m=rush&cat=boxoffice&n=Asha", "m=classic&cat=all&n=%E0%A4%85%E0%A4%A8%E0%A4%BF%E0%A4%B2", "m=tot&cat=nothing"]) {
+  for (const q of ["m=rush&cat=boxoffice&n=Asha", "m=classic&cat=all&n=%E0%A4%85%E0%A4%A8%E0%A4%BF%E0%A4%B2", "m=tot&cat=nothing",
+    "k=home", "k=today&cat=boxoffice&s=7", "k=today", "k=beat&cat=height&s=3&m=rush", "k=call&q=Who%20wins%3F&n=Asha", "k=call&ev=ipl2027&q=IPL", "k=quiz&w=pet&n=Asha&hl=de", "k=quiz"]) {
     const b = await render(new URLSearchParams(q));
     assert.equal(b.subarray(1, 4).toString(), "PNG", q);
     assert.equal(b.readUInt32BE(16), 1200, q); assert.equal(b.readUInt32BE(20), 630, q);

@@ -4,8 +4,8 @@
  * The game's own files always come from the network first, so a new version is
  * never held back (a phone kept a two-rounds-old game on 7 Nov 2026). The saved
  * copy is used only with no connection, or after 4 seconds without an answer. */
-const CACHE = "rankup-037636dc9b";
-const FILES = ["./","config.js","dist/rankup.css?v=8b735c242c","dist/rankup.js?v=65500a9f1b","dist/decks-meta.json?v=c25a23176a","dist/decks.json?v=de7c6a730a","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fonts/rubik-cyrillic-wght-normal.woff2","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
+const CACHE = "rankup-c4a02382cc";
+const FILES = ["./","config.js","dist/rankup.css?v=0ba36bc27b","dist/rankup.js?v=4762bf9e54","dist/decks-meta.json?v=c25a23176a","dist/decks.json?v=de7c6a730a","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fonts/rubik-cyrillic-wght-normal.woff2","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
 
 // Never all or nothing (11 Nov 2026: an Android kept an old version): on a poor connection one file that fails to save
 // must not keep a phone on the old copy. What fails is fetched again when the game asks for it.
@@ -41,6 +41,9 @@ self.addEventListener("fetch", (e) => {
     const slow = setTimeout(() => saved().then(answer), 4000);
     fetch(req).then((res) => {
       clearTimeout(slow);
+      // The server failing (a 5xx, or the host paused: Round 21's launch check) is no answer: the saved copy answers if
+      // there is one, so solo play goes on (friend games say they can't connect).
+      if (res.status >= 500) return saved().then((hit) => answer(hit || res));
       if (res.ok && res.type === "basic") { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
       // The saved copy already answered a slow page: now that the network has, tell the page, so it can move to the newer one.
       if (done && req.mode === "navigate" && res.ok) self.clients.matchAll({ type: "window" }).then((list) => list.forEach((cl) => cl.postMessage({ kind: "fresh" })));

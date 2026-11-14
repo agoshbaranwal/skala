@@ -10,8 +10,15 @@ for part in ("", ".b"):
     if not os.path.exists(todo_f): continue  # no part B this round
     if not os.path.exists(done_f): problems.append(f"missing {done_f}"); continue
     todo, done = json.load(open(todo_f)), json.load(open(done_f))
+    forms = todo.get("pluralForms") or ["one", "other"]
     for k, v in todo.get("ui", {}).items():
         got = (done.get("ui") or {}).get(k)
+        if v.get("kind") in ("plural", "plural-word"):
+            # A count's words (Round 21): one string per form of the language, each with {n} (plural) or without (plural-word).
+            if not isinstance(got, dict) or any(not (got.get(f) or "").strip() for f in forms): problems.append(f"ui plural forms {forms} missing: {k}")
+            elif v["kind"] == "plural" and any("{n}" not in got[f] for f in forms): problems.append(f"ui plural needs {{n}} in every form: {k}")
+            elif set(got) - set(forms): problems.append(f"ui plural has extra forms: {k}")
+            continue
         if not isinstance(got, str) or not got.strip(): problems.append(f"ui missing: {k}")
         elif holes(got) != holes(v["en"]): problems.append(f"ui placeholders: {k} -> {got}")
     for did, dk in todo.get("decks", {}).items():

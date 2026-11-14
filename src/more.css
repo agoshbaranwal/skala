@@ -38,22 +38,7 @@
 
 /* Friends and its games */
 .ru-x-h { margin: 0; font-weight: 800; font-size: 26px; letter-spacing: -0.7px; line-height: 1.1; text-wrap: balance; }
-.ru-fcards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-@container rankup (min-width: 640px) { .ru-fcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.ru-fcard { display: flex; align-items: flex-start; gap: 14px; min-height: 112px; padding: 18px; border: 0; border-radius: 24px; background: var(--ru-surface); color: var(--ru-ink); box-shadow: var(--ru-shadow); text-align: left; cursor: pointer; }
-.ru-fcard:active { transform: scale(0.99); }
-.ru-fcard .art { flex: none; width: 52px; height: 52px; border-radius: 16px; background: rgba(255, 255, 255, 0.75); display: flex; align-items: center; justify-content: center; }
-.ru-fcard .tx { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.ru-fcard b { font-weight: 800; font-size: 21px; letter-spacing: -0.4px; }
-.ru-fcard small { font-weight: 500; font-size: 14.5px; line-height: 1.35; color: var(--ru-muted); }
 /* Round 3: taller cards with a big drawing in the corner (like the category cards), how friends take part, and Start. */
-.ru-fcard { position: relative; overflow: hidden; flex-direction: column; justify-content: flex-start; min-height: 216px; padding: 22px 20px 20px; box-shadow: 0 6px 0 var(--ru-page-lip); transition: transform 70ms, box-shadow 70ms; }
-.ru-fcard:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ru-page-lip); }
-.ru-fcard .art { position: absolute; right: 14px; top: 14px; width: auto; height: auto; border-radius: 0; background: transparent; --am: var(--ru-page); --ad: var(--ru-tint); --aa: #FFD23F; }
-.ru-fcard .tx { position: relative; max-width: calc(100% - 96px); margin-bottom: 14px; }
-.ru-fcard b { font-size: 25px; }
-.ru-fcard em { margin-top: 4px; font-style: normal; font-weight: 700; font-size: 13.5px; color: var(--ru-muted); }
-.ru-fcard .go { position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; margin-top: auto; padding: 9px 14px 9px 16px; border-radius: 14px; background: var(--ru-cta); color: var(--ru-cta-ink); font-weight: 800; font-size: 15px; box-shadow: 0 3px 0 var(--ru-cta-lip); }
 .ru-in { width: 100%; min-width: 0; height: 50px; border: 0; border-radius: 14px; padding: 0 14px; background: var(--ru-surface); color: var(--ru-ink); box-shadow: var(--ru-shadow); font: inherit; font-size: 16px; }
 .ru-in::placeholder { color: var(--ru-muted); }
 .ru-in:disabled { opacity: 0.6; }
@@ -226,11 +211,6 @@ button.ru-item { cursor: pointer; }
 }
 
 @container rankup (min-width: 900px) {
-  .ru-fcard { min-height: 300px; padding: 28px; }
-  .ru-fcard b { font-size: 34px; }
-  html:not([lang="en"]) .ru-fcard b { font-size: 27px; }
-  .ru-fcard small { font-size: 18px; }
-  .ru-fcard em { font-size: 16px; }
   .ru-x-tot { padding-top: 26px; }
   .ru-x-tot .ru-xinfo { margin: 0 auto; width: 100%; max-width: 1040px; }
   .ru-x-tot .ru-x-pair { flex: 0 1 340px; max-height: 380px; margin-top: auto; margin-bottom: auto; }
@@ -547,6 +527,12 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-poster .nm { position: relative; max-width: 100%; font-weight: 800; font-size: 22px; line-height: 1.05; letter-spacing: -0.4px; overflow-wrap: break-word; text-shadow: 0 1px 2px rgba(10, 6, 30, 0.2); }
 .ru-poster .ln { position: relative; max-width: 100%; font-weight: 600; font-size: 12.5px; line-height: 1.25; opacity: 0.94; text-shadow: 0 1px 2px rgba(10, 6, 30, 0.2); }
 .ru-posters.all .ru-poster { height: 104px; }
+/* Round 21 polish: on All topics a two-line name ("Nature and science", "Everyday things") ran under the picture in the
+   corner; the picture there is smaller and higher, and two-line names balance. A one-word name keeps the full width, so
+   "Películas" is never cut. */
+.ru-poster .nm { text-wrap: balance; }
+.ru-posters.all .ru-poster .pic { width: 74px; height: 74px; right: -12px; top: -16px; }
+.ru-posters.all .ru-poster .nm { font-size: 20px; }
 @media (hover: hover) { .ru-poster:hover { filter: brightness(1.05); } }
 @container rankup (min-width: 600px) {
   .ru-posters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -641,7 +627,7 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-hweek h2 { margin: 0; font-weight: 800; font-size: 17px; }
 .ru-hweek .ru-weekshare { min-height: 36px; padding: 0 12px; gap: 6px; font-size: 14px; background: var(--ru-soft); box-shadow: none; }
 .ru-hweek .sts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.ru-hweek .st { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ru-hweek .st { display: flex; flex-direction: column; justify-content: space-between; gap: 2px; min-width: 0; } /* the three labels on one line, whatever is above them (Round 21) */
 .ru-hweek .st b { font-weight: 900; font-size: 24px; letter-spacing: -0.5px; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .ru-hweek .st.top b { font-size: 16px; line-height: 1.15; padding-top: 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .ru-hweek .st span { font-weight: 600; font-size: 12.5px; color: var(--ru-muted); }
@@ -684,22 +670,6 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-today .ru-todayshare { min-height: 48px; min-width: 48px; padding: 0 12px; display: inline-grid; place-items: center; background: var(--ru-soft); color: var(--ru-ink); box-shadow: none; font-size: 14px; }
 
 /* Round 17 (11 Nov 2026): the friend games. Blind rank: the tile in play on top, five slots under it. */
-.ru-blindgroup { display: flex; flex-direction: column; gap: 8px; }
-.ru-blindgroup h3 { margin: 8px 2px 0; font-weight: 800; font-size: 17px; }
-.ru-blindhead { display: flex; align-items: center; gap: 10px; }
-.ru-blindhead .ru-title { flex: 1; min-width: 0; margin: 0; font-weight: 800; font-size: 19px; }
-.ru-blindcount { flex: none; font-weight: 800; font-size: 14px; padding: 4px 10px; border-radius: 999px; background: var(--ru-lift); color: var(--ru-on-page); }
-.ru-blindnow { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 14px; border-radius: 20px; background: #FFD23F; color: #17122B; text-align: center; box-shadow: 0 5px 0 rgba(10, 6, 30, 0.22); }
-.ru-blindnow small { font-weight: 700; font-size: 13px; opacity: 0.75; }
-.ru-blindnow b { font-weight: 900; font-size: 24px; line-height: 1.1; letter-spacing: -0.4px; overflow-wrap: anywhere; }
-.ru-blindnow span { font-weight: 600; font-size: 13.5px; }
-.ru-blindslots { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
-.ru-blindslots .ru-hsign { align-self: center; }
-.ru-blindslot { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 14px; border-radius: 16px; border: 2px dashed var(--ru-on-page-2); background: transparent; color: var(--ru-on-page); font: inherit; font-weight: 700; font-size: 15px; text-align: left; cursor: pointer; }
-.ru-blindslot .n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--ru-lift); font-weight: 900; flex: none; }
-.ru-blindslot.full { border: 0; background: var(--ru-surface); color: var(--ru-card-ink, #17122B); box-shadow: 0 3px 0 var(--ru-page-lip); cursor: default; }
-.ru-blindslot.full .n { background: var(--ru-soft); }
-.ru-blindslot:not(.full):active { transform: translateY(1px); }
 /* Who knows you best; who called it best. */
 .ru-board-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .ru-board-list li { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 16px; background: var(--ru-surface); color: var(--ru-card-ink, #17122B); box-shadow: 0 3px 0 var(--ru-page-lip); }
@@ -710,24 +680,13 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-callopts { display: flex; flex-direction: column; gap: 8px; }
 .ru-callq { text-wrap: balance; }
 .ru-partymine h2 { margin: 12px 0 4px; font-weight: 800; font-size: 17px; }
-.ru-blindhead .ru-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; white-space: normal; text-overflow: clip; line-height: 1.15; }
 /* A narrow phone: the name has the room, the small picture beside it goes (Round 18: "Population" was cut to "Popul…" at 320). */
 /* On a phone the name has the room and the small picture beside it goes (Round 18: "Population" was cut to "Popul…" at
    320, and "Einwohnerzahl" broke in two at 390). A word too long for the row is clipped, never broken. */
-.ru-blindhead .ru-title { overflow-wrap: normal; word-break: normal; }
-@media (max-width: 440px) { .ru-blindhead .ru-win { display: none; } .ru-blindhead .ru-title { font-size: 17px; } }
-.ru-blindgap { flex: 1; }
-.ru-blindtitle { margin: -4px 0 0; text-wrap: balance; }
 
 /* Blind rank, Facts or Opinions (Round 18). An opinions row has no category picture: a heart in the same place. */
-.ru-blindkind { margin-bottom: 2px; }
-.ru-tastemark { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--ru-soft); color: var(--ru-accent); }
-.ru-tasterow .nm { display: flex; flex-direction: column; gap: 1px; }
-.ru-tasterow .nm small { font-weight: 600; font-size: 13px; color: var(--ru-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Blind rank's end, your order (mockup B): each one "Right" or where it really goes. */
-.ru-blindmine .ru-htile .no { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--ru-soft); font-weight: 900; font-size: 14px; }
-.ru-blindmine .ru-htile .tx b { font-size: 16px; }
 /* The name has the row's whole width (a long country name broke in two beside the tag at 320): its number and the tag
    share the line under it. */
 .ru-reallyline { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
@@ -764,7 +723,7 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-tcard .ru-todaybtns .ru-btn-primary { flex: 1; }
 .ru-tcard .ru-todayshare { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
 /* The light/dark switch beside the flag. */
-.ru-themebtn { color: inherit; }
+.ru-themebtn { color: var(--ru-accent); }
 /* The sheet says it's today's puzzle above the category's name. */
 .ru-pskicker { display: block; font-weight: 800; font-size: 12px; letter-spacing: 0.3px; text-transform: uppercase; color: var(--ru-accent); }
 /* Keep going, under today's result: the other way to play it, then two more categories. */
@@ -808,12 +767,13 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-qbtn[aria-expanded="true"] { background: var(--ru-ink); color: var(--ru-surface); }
 /* The streak page's freezes: the two ice slots, the ?, the count. */
 .ru-sfreeze .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.ru-sfreeze > b { display: block; margin-top: 6px; font-weight: 900; font-size: 16px; }
+.ru-sfreeze > span:last-child { font-weight: 700; font-size: 13.5px; color: var(--ru-muted); }
 .ru-srules { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; }
 .ru-srules p { margin: 0; font-weight: 600; font-size: 14.5px; line-height: 1.35; }
 .ru-srules[hidden] { display: none; }
 /* You's streak row: the freezes waiting, as a chip. */
-.ru-fzchip { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: #E2F2FB; color: #12699C; font-weight: 900; font-size: 15px; }
+.ru-fzbadge.ru-fzchip { align-items: center; gap: 2px; padding: 3px 9px 3px 6px; border-radius: 999px; background: #E2F2FB; }
+.ru-fzbadge.ru-fzchip em { position: static; padding: 0; background: none; color: #12699C; box-shadow: none; font-size: 15px; }
 /* The medal box (his pick A without the shelf, 13 Nov 2026): three medals as round coins with a lip, the game's own
    button shape; one row of category icons; See all categories. */
 .ru-medalbox { display: flex; flex-direction: column; gap: 16px; padding: 18px 16px 16px; }
@@ -821,6 +781,8 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-mtop .ru-qbtn { position: absolute; right: 0; top: 0; }
 .ru-coin { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.32), 0 5px 0 var(--lip); background: var(--c); }
 .ru-coin b { font-weight: 900; font-size: 23px; color: var(--ink); }
+/* Round 21 polish: a medal not won yet is a faded coin, not a bright "0". */
+.ru-coin[data-none="true"] { opacity: 0.42; filter: saturate(0.6); }
 .ru-coin[data-m="gold"] { --c: #F5B301; --lip: #B98600; --ink: #4A3200; }
 .ru-coin[data-m="silver"] { --c: #B8C2CF; --lip: #8793A3; --ink: #24303D; }
 .ru-coin[data-m="bronze"] { --c: #C9783B; --lip: #965424; --ink: #FFFFFF; }
@@ -835,9 +797,11 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-micon[data-m="new"] { opacity: 0.45; }
 /* Friend games, Round 19: the moment it hurt, the board under a Blind rank link, near misses, the events, Your games. */
 .ru-agony { margin: 6px auto 0; display: inline-block; padding: 6px 14px; border-radius: 999px; background: #FFD23F; color: #17122B; font-weight: 800; font-size: 14px; line-height: 1.3; text-align: center; }
-.ru-blindboard:empty { display: none; }
-.ru-blindboard { display: flex; flex-direction: column; gap: 8px; }
-.ru-item.near { background: #FFF4D1; }
+.ru-item.near { background: #FFF4D1; color: #17122B; } .ru-item.near .no { background: #FFD23F; color: #17122B; }
+/* Call it, once decided (Round 21): your call, each row with the points it won. */
+.ru-item .pts { margin-left: auto; flex: none; padding: 3px 8px; border-radius: 999px; background: rgba(23, 18, 43, 0.08); color: #17122B; font-weight: 800; font-size: 14px; text-align: center; }
+.ru-callscored .ru-item { gap: 8px; padding: 8px 10px; } .ru-callscored .ru-cpic { width: 48px; height: 36px; }
+.ru-item.miss .pts { color: #4A4560; }
 .ru-events { display: flex; flex-direction: column; gap: 12px; }
 .ru-events[aria-busy="true"] { min-height: 120px; }
 .ru-event { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%; padding: 14px 16px; border: 0; border-radius: 20px; background: var(--ru-surface); color: var(--ru-ink);
@@ -868,3 +832,127 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-allcalls li b { flex: 0 0 auto; max-width: 45%; overflow-wrap: break-word; }
 .ru-allcalls .sc.ord { flex: 1 1 0; min-width: 0; }
 .ru-x-buttons .ru-btn { white-space: normal; text-align: center; line-height: 1.15; padding-block: 8px; text-wrap: balance; }
+
+/* ---- The Friends page: the games table (Round 21, his pick A, 14 Nov 2026) ------------------------------------------
+   The friend games are boxes on a table: a lid in the game's own colour with its drawing breaking out of the top, a side
+   below the lid (the thick shadow), each set down a little crooked like a real box, and a sticker that only says
+   something live. The table is a deeper piece of the page. */
+.ru-ftable { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 14px; padding: 30px 14px 22px; border-radius: 30px;
+  background: radial-gradient(130% 90% at 50% 0%, color-mix(in srgb, var(--ru-page) 78%, #FFFFFF 6%) 0%, color-mix(in srgb, var(--ru-page) 70%, #0B0620) 78%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.07), 0 6px 0 color-mix(in srgb, var(--ru-page) 45%, #000000); }
+.ru-gbox-w { position: relative; min-width: 0; }
+.ru-gbox-w.wide { grid-column: 1 / -1; }
+.ru-gbox-w:nth-child(2) { --r: -1.4deg; } .ru-gbox-w:nth-child(3) { --r: 1.2deg; } .ru-gbox-w.wide { --r: -0.6deg; }
+.ru-gbox { --side: color-mix(in srgb, var(--g) 62%, #000000); position: relative; width: 100%; min-height: 196px; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 14px 16px; border: 0; border-radius: 24px; text-align: left; font: inherit; cursor: pointer; color: var(--gi); -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--g) 91%, #FFFFFF) 0%, var(--g) 34%, var(--g) 100%);
+  box-shadow: 0 10px 0 var(--side), 0 16px 22px rgba(8, 3, 30, 0.38); transform: rotate(var(--r, 0deg)); transition: transform 0.22s cubic-bezier(0.3, 1.5, 0.5, 1), box-shadow 0.22s; }
+/* where the lid meets the box's side */
+.ru-gbox::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 7px; height: 3px; border-radius: 3px; background: rgba(0, 0, 0, 0.1); }
+.ru-gbox:active { transform: rotate(var(--r, 0deg)) translateY(6px); box-shadow: 0 4px 0 var(--side), 0 6px 10px rgba(8, 3, 30, 0.3); }
+.ru-gbox:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 4px; }
+.ru-gbox .gart { position: absolute; top: -26px; right: 8px; width: 112px; height: 112px; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.12)); transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.ru-gbox:active .gart { transform: translateY(-4px) rotate(-4deg); }
+.ru-gbox .gname { position: relative; display: flex; flex-direction: column; gap: 3px; }
+.ru-gbox .gname b { font-weight: 900; font-size: 23px; line-height: 1.02; letter-spacing: -0.5px; }
+.ru-gbox .gname small { font-weight: 700; font-size: 13.5px; line-height: 1.25; opacity: 0.88; text-wrap: pretty; }
+.ru-gbox.g-together { --g: #FFD23F; --gi: #17122B; --side: #C79400; min-height: 150px; padding-right: 140px; }
+.ru-gbox.g-together .gart { top: 50%; right: 14px; width: 118px; height: 118px; margin-top: -64px; }
+.ru-gbox.g-together .gname b { font-size: 27px; }
+.ru-gbox.g-knowme { --g: #D6247A; --gi: #FFFFFF; --side: #8E0F4B; }
+.ru-gbox.g-callit { --g: #12844D; --gi: #FFFFFF; --side: #075230; }
+.ru-gbox-w:not(.wide) .gart { left: 50%; right: auto; margin-left: -56px; }
+.ru-gbox-w:not(.wide) .ru-gbox { padding-top: 96px; }
+/* the sticker: only something live (a friend waiting, answers in, calls closing) */
+.ru-gstk { position: absolute; z-index: 2; top: -13px; left: 12px; max-width: calc(100% + 8px); padding: 6px 11px; border: 0; border-radius: 11px; background: #FFFFFF; color: #17122B;
+  font: 800 13px/1.15 var(--ru-font); transform: rotate(-3.5deg); box-shadow: 0 3px 0 rgba(8, 3, 30, 0.28); }
+/* A long sticker ("Fecha em 18 de dez.", 320 wide) wraps onto a second line rather than being cut. */
+.ru-gbox-w:nth-child(3) .ru-gstk { transform: rotate(3deg); }
+.ru-gstk[hidden] { display: none; }
+.ru-gstk.live::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #1FCB7A; box-shadow: 0 0 0 3px rgba(31, 203, 122, 0.25); vertical-align: 1px; animation: ru-livedot 1.6s ease-in-out infinite; }
+.ru-gstk.tap { cursor: pointer; background: #17122B; color: #FFFFFF; box-shadow: 0 3px 0 #000000; }
+@keyframes ru-livedot { 50% { box-shadow: 0 0 0 6px rgba(31, 203, 122, 0); } }
+/* the people you play with, under the table */
+.ru-fpeople { margin-top: 6px; }
+.ru-fpeople[hidden] { display: none; }
+.ru-frow { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x proximity; scrollbar-width: none; }
+.ru-frow::-webkit-scrollbar { display: none; }
+.ru-fchip { flex: none; scroll-snap-align: start; width: 104px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px 10px; border-radius: 20px;
+  background: var(--ru-surface); color: var(--ru-card-ink); box-shadow: 0 5px 0 var(--ru-page-lip); text-align: center; }
+.ru-fchip .av { position: relative; }
+.ru-fchip .ru-av { width: 46px; height: 46px; font-size: 20px; }
+.ru-fchip .dot { position: absolute; right: -1px; bottom: 1px; width: 13px; height: 13px; border-radius: 50%; background: #1FCB7A; border: 2.5px solid var(--ru-surface); animation: ru-livedot 1.6s ease-in-out infinite; }
+.ru-fchip b { font-weight: 900; font-size: 14.5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ru-fchip small { font-weight: 700; font-size: 11.5px; color: var(--ru-card-muted); }
+.ru-fstate { font-weight: 800; font-size: 12px; color: var(--ru-card-muted); }
+.ru-fstate.live { color: #0E9A5A; } .ru-fstate.done { color: #0E9A5A; }
+.ru-fact { margin-top: 2px; min-height: 30px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ru-tint); color: var(--ru-accent); font: 900 13px var(--ru-font); cursor: pointer; }
+.ru-fact.join { background: #1FCB7A; color: #FFFFFF; box-shadow: 0 3px 0 #0B8A4F; }
+@container rankup (max-width: 360px) {
+  .ru-gbox.g-together { padding-right: 118px; } .ru-gbox.g-together .gart { width: 100px; height: 100px; margin-top: -54px; }
+  .ru-gbox .gname b { font-size: 21px; } .ru-gbox.g-together .gname b { font-size: 24px; }
+  .ru-gbox-w:not(.wide) .gart { width: 96px; height: 96px; margin-left: -48px; } .ru-gbox-w:not(.wide) .ru-gbox { padding-top: 84px; }
+}
+@container rankup (min-width: 700px) { .ru-ftable { grid-template-columns: 1.3fr 1fr 1fr; } .ru-gbox-w.wide { grid-column: auto; } .ru-gbox.g-together { min-height: 196px; padding-right: 14px; padding-top: 104px; } .ru-gbox.g-together .gart { top: -26px; left: 50%; right: auto; margin: 0 0 0 -59px; } }
+.ru-gbox-w.hot .ru-gbox { animation: ru-boxnudge 3.4s ease-in-out infinite; }
+@keyframes ru-boxnudge { 0%, 78%, 100% { transform: rotate(var(--r, 0deg)); } 82% { transform: rotate(calc(var(--r, 0deg) - 1.8deg)) translateY(-3px); } 87% { transform: rotate(calc(var(--r, 0deg) + 1.6deg)) translateY(-2px); } 92% { transform: rotate(calc(var(--r, 0deg) - 0.8deg)); } }
+.ru[data-motion="reduce"] .ru-gbox, .ru[data-motion="reduce"] .ru-gbox .gart { transition: none; animation: none; }
+.ru[data-motion="reduce"] .ru-gstk.live::before, .ru[data-motion="reduce"] .ru-fchip .dot { animation: none; }
+
+/* Call it's pictures (Round 21, his pick A): a free-licence photo of the club's ground, the actor, or a letters tile;
+   the team's two colours down the photo's edge. */
+.ru-cpic { position: relative; flex: none; width: 58px; height: 44px; border-radius: 11px; overflow: hidden; background: #DCD6F2; display: inline-grid; place-items: center; box-shadow: 0 0 0 2px #FFFFFF, 0 2px 0 rgba(23, 18, 43, 0.18); }
+.ru-cpic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ru-cpic .band { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(var(--a) 50%, var(--b) 50%); }
+.ru-cpic.mono { background: var(--a); color: #FFFFFF; font-weight: 900; font-size: 16px; letter-spacing: 0.5px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+.ru-item .ru-cpic { margin-right: 2px; }
+.ru-items .ru-item:has(.ru-cpic) { padding-top: 6px; padding-bottom: 6px; }
+.ru-event .pics { display: flex; gap: 0; margin: 2px 0 0; }
+.ru-event .pics .ru-cpic { width: 46px; height: 34px; border-radius: 9px; margin-left: -8px; box-shadow: 0 0 0 2.5px #FFFFFF; }
+.ru-event .pics .ru-cpic:first-child { margin-left: 0; }
+.ru-photocred { display: block; margin: 12px auto 0; font-size: 13px; }
+.ru-credits { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ru-credits li { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 16px; background: var(--ru-surface); color: var(--ru-card-ink); }
+.ru-credits img { flex: none; width: 64px; height: 48px; object-fit: cover; border-radius: 10px; }
+.ru-credits .tx { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ru-credits b { font-weight: 800; font-size: 14.5px; }
+.ru-credits small { font-weight: 600; font-size: 12.5px; color: var(--ru-card-muted); overflow-wrap: anywhere; }
+.ru-credits a { font-weight: 800; font-size: 12.5px; color: var(--ru-accent); }
+
+/* The other mode, one tap away (his pick A, 14 Nov 2026): a card in that mode's own colours under Play again. Rush is hot
+   and fast (orange to pink, its stopwatch ticking); Classic is the app's violet with its yellow tiles. */
+.ru-othermode { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 66px; margin-top: 10px; padding: 10px 12px 10px 10px; border: 0; border-radius: 20px;
+  text-align: left; font: inherit; cursor: pointer; color: #FFFFFF; overflow: hidden;
+  background: linear-gradient(120deg, #C2410C 0%, #BE185D 100%); box-shadow: 0 5px 0 #8A1240; }
+.ru-othermode[data-way="classic"] { background: linear-gradient(120deg, #6A4BF0 0%, #3B22B0 100%); box-shadow: 0 5px 0 #24117E; }
+.ru-othermode::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.08) 0 14px, transparent 14px 34px); pointer-events: none; }
+.ru-othermode:active { transform: translateY(4px); box-shadow: 0 1px 0 #8A1240; }
+.ru-othermode[data-way="classic"]:active { box-shadow: 0 1px 0 #24117E; }
+.ru-othermode .pic { position: relative; flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: #FFFFFF; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18); }
+.ru-othermode .pic .ru-art { --am: #FF6A1F; --aa: #FFD23F; --ad: #B83148; --ai: #17122B; }
+.ru-othermode[data-way="classic"] .pic .ru-art { --am: #4B2FD0; --aa: #FFD23F; --ad: #2A1788; --ai: #17122B; }
+.ru-othermode[data-way="rush"] .pic svg { animation: ru-tick 1.2s steps(2, end) infinite; transform-origin: 55% 56%; }
+@keyframes ru-tick { 50% { transform: rotate(6deg); } }
+.ru-othermode .tx { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ru-othermode .tx b { font-weight: 900; font-size: 18px; line-height: 1.15; }
+.ru-othermode .tx b .on { font-weight: 800; opacity: 0.92; }
+.ru-othermode .tx small { font-weight: 700; font-size: 13px; opacity: 0.92; }
+.ru-othermode .go { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.22); }
+.ru-newtag { flex: none; align-self: flex-start; margin-left: auto; padding: 3px 8px; border-radius: 999px; background: #E11D48; color: #FFFFFF; font-weight: 900; font-size: 11px; letter-spacing: 0.3px; text-transform: uppercase; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18); }
+.ru-othermode .ru-newtag { position: absolute; top: 8px; right: 56px; background: #FFFFFF; color: #BE123C; }
+.ru-psway { position: relative; }
+.ru-psway .ru-newtag { position: absolute; top: 8px; right: 10px; }
+.ru[data-motion="reduce"] .ru-othermode .pic svg { animation: none; }
+
+/* Saving your progress (Round 21): Continue with Google. */
+.ru-signin { display: flex; flex-direction: column; gap: 10px; }
+.ru-btn-google { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #FFFFFF; color: #1F1F1F; box-shadow: 0 0 0 1.5px #DADCE0, 0 3px 0 #C7C9CE; }
+.ru-btn-google .g { width: 20px; height: 20px; background: conic-gradient(from -45deg, #EA4335 0 25%, #FBBC05 0 50%, #34A853 0 75%, #4285F4 0); border-radius: 50%;
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 5px, #000 5.5px); mask: radial-gradient(circle at 50% 50%, transparent 0 5px, #000 5.5px); }
+
+.ru-report { display: block; margin: 18px auto 4px; font-size: 13px; opacity: 0.75; }
+.ru-tfriends { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 2px auto 0; padding: 4px 12px 4px 4px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #FFFFFF; font: 800 13.5px var(--ru-font); cursor: pointer; }
+.ru-tfriends[hidden] { display: none; }
+.ru-tfriends .avs { display: flex; }
+.ru-tfriends .ru-av { width: 26px; height: 26px; font-size: 12px; margin-right: -7px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--ru-page) 64%, #0B0620); }
+.ru-tfriends .avs .ru-av:last-child { margin-right: 0; }

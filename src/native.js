@@ -16,10 +16,25 @@
     return null;
   };
   const P = {};
-  if (on) ["Preferences", "Haptics", "Share", "Filesystem", "LocalNotifications", "SplashScreen", "StatusBar"].forEach((k) => { P[k] = plug(k); });
+  if (on) ["Preferences", "Haptics", "Share", "Filesystem", "LocalNotifications", "SplashScreen", "StatusBar", "App"].forEach((k) => { P[k] = plug(k); });
   const N = {
     on: on,
     platform: on && C.getPlatform ? C.getPlatform() : "web",
+    /* Android (Round 21, the Play Store app): the phone's own back button, and Skala links opening in the app.
+     *   onBack(fn): fn() returns true when the game went back a step; when it can't (on the home), the app goes to the
+     *   background, as Android apps do. A link (https://playskala.vercel.app/?...) opens the game at that link. */
+    onBack: function (fn) {
+      if (!on || !P.App || N.platform !== "android") return;
+      try { P.App.addListener("backButton", () => { if (!fn()) P.App.minimizeApp().catch(() => {}); }); } catch (e) { /* no back handling */ }
+    },
+    onLink: function () {
+      if (!on || !P.App) return;
+      try {
+        P.App.addListener("appUrlOpen", (e) => {
+          try { const u = new URL(e.url); if (u.search && u.search !== location.search) location.href = location.pathname + u.search; } catch (x) { /* not a link of ours */ }
+        });
+      } catch (e) { /* no links */ }
+    },
     // Everything the game wrote, kept in the phone's storage too; put back if the web view lost it.
     restore: async function (prefix) {
       if (!on || !P.Preferences) return;

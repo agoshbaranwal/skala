@@ -6,12 +6,17 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { extract } from "../scripts/i18n-keys.mjs";
+import { pending } from "../scripts/i18n-pending.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 process.chdir(ROOT);
 const LANGS = fs.readdirSync("i18n").filter((f) => /^[a-z]{2}\.json$/.test(f)).map((f) => f.slice(0, 2));
 const load = (l) => JSON.parse(fs.readFileSync("i18n/" + l + ".json", "utf8"));
 const keys = extract(".");
+// His rule (14 Nov 2026): lines written in English during a round wait in i18n/PENDING.md; until the batch they are
+// pending, not failures. A line missing and NOT on that list still fails (the list is made by scripts/i18n-pending.mjs).
+const PENDING = pending(".");
+const seenPending = new Set();
 const index = JSON.parse(fs.readFileSync("decks/index.json", "utf8"));
 const decks = index.decks.map((d) => JSON.parse(fs.readFileSync("decks/" + d.file, "utf8")));
 const holes = (s) => (String(s).match(/\{\w+\}/g) || []).sort();
@@ -25,7 +30,7 @@ test("every line the game shows was found, none written in English outside the s
       const t = line.trim();
       if (t.startsWith("*") || t.startsWith("//")) return;
       // A literal in a place that puts words on the screen must go through tx/rich: anything else slipped past.
-      for (const m of line.matchAll(/(?:\btext: |"aria-label": |\bplaceholder: |\btitle: )"([^"\\]*[A-Za-z]{2}[^"\\]*)"/g)) if (m[1] !== "Triviw" && m[1] !== "Skala") bad.push(f + ":" + (n + 1) + " " + m[1]);
+      for (const m of line.matchAll(/(?:\btext: |"aria-label": |\bplaceholder: |\btitle: )"([^"\\]*[A-Za-z]{2}[^"\\]*)"/g)) if (m[1] !== "Triviw" && m[1] !== "Skala" && m[1] !== "ABCD-EFGH-JKMN") bad.push(f + ":" + (n + 1) + " " + m[1]);
       for (const m of line.matchAll(/\bthis\.say\("([^"]+)"/g)) bad.push(f + ":" + (n + 1) + " " + m[1]);
     });
   }
@@ -37,7 +42,7 @@ for (const lang of LANGS) {
     const d = load(lang), miss = [], wrong = [];
     for (const k of keys) {
       const v = d.ui[k.key];
-      if (v === undefined || v === "") { miss.push(k.key); continue; }
+      if (v === undefined || v === "") { if (PENDING.has(k.key)) seenPending.add(k.key); else miss.push(k.key); continue; }
       if (k.kind === "plural" || k.kind === "plural-word") {
         if (typeof v !== "object") { wrong.push(k.key + ": not a plural"); continue; }
         for (const f of FORMS[lang]) if (!v[f]) wrong.push(k.key + ": no " + f);
@@ -53,7 +58,9 @@ for (const lang of LANGS) {
   });
   test(lang + ": no line is left with a full stop or left in English by accident", () => {
     const d = load(lang), bad = [];
-    const same = new Set(["Triviw", "Skala", "OK", "Rush", "Mix", "Pizza", "Sushi", "Tacos", "Biryani", "or", "No. {n}", "{a} of {b}", "K-pop", "Bollywood", "Cricket", "Trivia"]);
+    const same = new Set(["Triviw", "Skala", "OK", "Rush", "Mix", "Pizza", "Sushi", "Tacos", "Biryani", "or", "No. {n}", "{a} of {b}", "K-pop", "Bollywood", "Cricket", "Trivia",
+      // Round 21: the same word in many languages (French "Excellent", "Source"; Dutch "Perfect"; "Spam" everywhere).
+      "Spam", "Source", "Excellent", "Perfect"]);
     for (const k of keys) {
       if (k.kind !== "text" && k.kind !== "rich") continue;
       const v = d.ui[k.key];
@@ -102,3 +109,8 @@ for (const lang of LANGS) {
 }
 
 test("there are twelve languages besides English", () => assert.equal(LANGS.length, 12, LANGS.join(" ")));
+
+test("lines waiting for translation (i18n/PENDING.md)", () => {
+  if (seenPending.size) console.log("  pending: " + seenPending.size + " lines in English until the next translation batch" + (seenPending.size > 40 ? " (past 40: time for the batch)" : ""));
+  assert.ok(true);
+});

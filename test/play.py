@@ -892,7 +892,8 @@ def phone_carry():
         streak = c.eval("return document.querySelector('.ru-streak').textContent")
         c.goto(BASE, settle=0.6); wait_ready(c)   # the page is closed and opened again
         card = c.eval("return (document.querySelector('.ru-carry')||{}).textContent || ''")
-        check("Price" in card and "3 tiles placed" in card and "2 hearts left" in card, f"home offers the unfinished game ({card!r})")
+        # His note, 14 Nov 2026: the card says the category and Continue; no count of tiles or hearts.
+        check("Price" in card and "placed" not in card and "heart" not in card, f"home offers the unfinished game, its category and Continue only ({card!r})")
         contrast(c, "carry on card"); shot(c, "phone-carry.png")
         tap(c, "[data-act=carry]"); wait_ready(c)
         after = state(c)
@@ -919,7 +920,7 @@ def phone_carry():
         right = c.eval("return document.querySelector('.ru-streak').textContent")
         c.goto(BASE, settle=0.6); wait_ready(c)
         card = c.eval("return (document.querySelector('.ru-carry')||{}).textContent || ''")
-        check("World Tour, stop 2 of 8" in card and "6 tiles right" in card, f"home offers the unfinished tour ({card!r})")
+        check("World Tour, stop 2 of 8" in card and "right" not in card, f"home offers the unfinished tour, its stop and Continue only ({card!r})")
         tap(c, "[data-act=carry]"); wait_ready(c)
         after = state(c)
         check(tiles_now(c) == [t_["id"] for t_ in before["line"]] and after["hand"] == before["hand"] and after["hearts"] == before["hearts"],

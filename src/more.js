@@ -160,6 +160,7 @@
       o.lesson || null,
       h("div", { class: "ru-actions" },
         button(" ru-btn-primary", tx("Play again"), "again", o.again),
+        o.other && this.otherMode ? this.otherMode(o.mode, o.other, o.level) : null,
         h("div", { class: "ru-actions-row" }, o.share ? button("", o.share[0], "send", o.share[1]) : null, button("", tx("Home"), "home", () => this.home()))),
       o.keep && this.keepGoing ? this.keepGoing("rush", o.keep) : null,
       this.endExtras ? this.endExtras(o.mode) : null);
@@ -346,7 +347,8 @@
         again: () => this.tot(o.daily ? { deck: deck0, level: lvl, seed: seed, daily: o.daily, again: true } : { deck: deck0, level: lvl }),
         share: daily ? [tx("Share"), (e) => this.share(this.dailyShare(E.dayNumber(o.daily, this.o.epoch), deck0, daily), e.currentTarget)]
           : [given !== null ? tx("Challenge back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "rush")],
-        mode: "rush", keep: o.daily && deck0 ? deck0 : null });
+        mode: "rush", keep: o.daily && deck0 ? deck0 : null, other: !o.daily && !o.room && given === null && deck0 ? deck0 : null, level: lvl });
+      if (deck0 && this.markTried) this.markTried(deck0.id, "rush");
       this.say(inTime + (words ? ", " + words : ""));
     };
     this.stopX();
@@ -416,7 +418,6 @@
    * Days are the player's own calendar days; a clock that runs backwards breaks nothing.
    * "Streak" is days and the fire; tiles right one after another are "in a row". */
   const MILESTONES = [7, 30, 50, 100, 200, 365, 500, 1000], FREEZE_EVERY = 7, FREEZE_MAX = 2, REPAIR_GAMES = 3;
-  const SNOW = "M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2";
   const pad2 = (n) => (n < 10 ? "0" : "") + n;
   const localDay = (d) => { d = d || new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); };
   const dayNo = (x) => Math.round(Date.UTC(+x.slice(0, 4), +x.slice(5, 7) - 1, +x.slice(8, 10)) / 86400000);
@@ -529,6 +530,10 @@
    * kept, an empty ring for a day missed, and days kept one after another sitting in one soft band. */
   const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 7.8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const FLAKE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M4.6 7.75l14.8 8.5M4.6 16.25l14.8-8.5M9.6 4.8 12 7.2l2.4-2.4M9.6 19.2 12 16.8l2.4 2.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  /* A streak freeze (his pick B, 14 Nov 2026, from the research: the freeze that explains itself is the streak's own fire
+   * turned to ice): the frozen fire with how many you hold on it. Shown wherever freezes are counted. */
+  const freezeBadge = (n, size, cls) => h("span", { class: "ru-fzbadge" + (cls ? " " + cls : ""), role: "img", "aria-label": plural(n, "streak freeze", "streak freezes") },
+    T.Flame.icon("frozen", size, 1).el, h("em", { text: "\u00d7" + n }));
   const weekMark = (kind) => { const i = h("i", { "aria-hidden": "true" }); if (kind !== "none") i.innerHTML = kind === "frozen" ? FLAKE : TICK; return i; };
   App.prototype.weekRow = function (fresh) {
     const s = this.streak(), today = dayNo(localDay()), played = new Set(s.played || []), frozen = new Set(s.frozen || []);
@@ -577,7 +582,7 @@
         h("p", { class: "w", text: headline }),
         h("p", { class: "sub", text: momentWords(m, m.to) }),
         this.weekRow(true),
-        m.freeze ? h("p", { class: "fz" }, h("span", { class: "ice", "aria-hidden": "true" }), tx("You earned a streak freeze")) : null,
+        m.freeze ? h("p", { class: "fz" }, T.Flame.icon("frozen", 26, 1).el, tx("You earned a streak freeze")) : null,
         h("div", { class: "b" }, go, share)));
     this.el.append(layer);
     this.say(tx("{n} day streak", { n: m.to }) + ", " + momentWords(m, m.to) + (m.freeze ? ", " + tx("You earned a streak freeze") : ""));
@@ -774,7 +779,6 @@
     const nextM = nextMilestone(s.n), prevM = MILESTONES.filter((x) => x <= s.n).pop() || 0;
     const toGo = nextM - s.n, pct = Math.round((100 * (s.n - prevM)) / Math.max(1, nextM - prevM));
     const fz = s.freezes || 0;
-    const slots = h("span", { class: "slots", "aria-hidden": "true" }, [0, 1].map((i) => h("span", { class: "ice", "data-on": String(i < fz) })));
     const rules = h("section", { class: "ru-card ru-srules", id: "ru-srules", hidden: true },
       h("p", { text: tx("Every 7 days you earn a freeze for a day you miss") }),
       h("p", { text: tx("Lost it? Win 3 games the day you're back to get it back") }));
@@ -796,7 +800,7 @@
       // streak is. No need to state the obvious ... you can add a small question mark ... beside the streak freeze area").
       h("div", { class: "ru-sstats" },
         stat(plural(Math.max(s.best || 0, s.n), "day", "days"), tx("Longest streak")),
-        h("div", { class: "ru-sstat ru-sfreeze" }, h("div", { class: "row" }, slots, rulesBtn), h("b", { text: tx("{a} of {b} freezes", { a: fz, b: FREEZE_MAX }) }))),
+        h("div", { class: "ru-sstat ru-sfreeze", "data-left": String(fz) }, h("div", { class: "row" }, freezeBadge(fz, 46), rulesBtn), h("span", { text: tx("Streak freezes") }))),
       rules,
       h("section", { class: "ru-card ru-streakinfo" },
         h("div", { class: "ru-mile" },
@@ -813,7 +817,7 @@
       T.Flame.icon(state, 40).el,
       h("span", { class: "tx" }, h("b", { text: tx("{n}-day streak", { n: s.n }) }), this.streakLine() ? h("small", { text: this.streakLine() }) : null),
       // How many freezes are waiting (13 Nov 2026: "User should be able to see how many streak freeze they have").
-      h("span", { class: "ru-fzchip", role: "img", "aria-label": tx("{a} of {b} freezes", { a: s.freezes || 0, b: FREEZE_MAX }) }, icon(SNOW, 15, "currentColor", 2.6), String(s.freezes || 0)),
+      freezeBadge(s.freezes || 0, 22, "ru-fzchip"),
       icon(PATH.next, 18, "currentColor", 2.4));
   };
   App.prototype.calendar = function (ym) {
@@ -898,30 +902,51 @@
 
   // ---- Friends ----------------------------------------------------------------------------
 
+  /* The Friends page (Round 21, his pick A of four drawn layouts, 14 Nov 2026: "the games table ... but the design is still
+   * not looking good at all ... this page needs some major update"). The friend games are boxes on a table, each with its
+   * own colour, its own drawing on the lid, and a sticker that only ever says something live: a friend waiting in a room,
+   * how many answered your quiz, when the next calls close. The research behind it: what makes a friends page feel like a
+   * game is live information on it, not decoration, and most players start with no friends in the game, so the boxes
+   * carry the page on their own; the people you play with sit underneath (src/friends.js, friendsRow). */
+  // The lids' drawings, in the sticker style of the fire (a white rim, the thick shadow under it), 120 square.
+  const LID = {
+    together: '<g transform="translate(0 7)" fill="#9A7000"><rect x="27" y="14" width="66" height="66" rx="17" transform="rotate(-6 60 47)"/><circle cx="22" cy="88" r="15"/><circle cx="99" cy="89" r="14"/></g>'
+      + '<g transform="rotate(-6 60 47)"><rect x="27" y="14" width="66" height="66" rx="17" fill="#4B2FD0" stroke="#FFFFFF" stroke-width="7"/>'
+      + '<rect x="46" y="27" width="28" height="12" rx="5" fill="#FFFFFF"/><rect x="39" y="43" width="42" height="12" rx="5" fill="#FFFFFF"/><rect x="33" y="59" width="54" height="12" rx="5" fill="#FFD23F"/></g>'
+      + '<g stroke="#FFFFFF" stroke-width="6"><circle cx="22" cy="88" r="15" fill="#FF7A6B"/><circle cx="99" cy="89" r="14" fill="#1FCB7A"/></g>'
+      + '<g fill="#FFFFFF"><circle cx="22" cy="84" r="5"/><path d="M13.5 97a8.5 8.5 0 0 1 17 0z"/><circle cx="99" cy="85" r="4.6"/><path d="M91 97.5a8 8 0 0 1 16 0z"/></g>',
+    knowme: '<path transform="translate(0 7)" d="M60 104S14 78 14 44c0-17 13-28 27-28 9 0 15 5 19 12 4-7 10-12 19-12 14 0 27 11 27 28 0 34-46 60-46 60z" fill="#8E0F4B"/>'
+      + '<path d="M60 104S14 78 14 44c0-17 13-28 27-28 9 0 15 5 19 12 4-7 10-12 19-12 14 0 27 11 27 28 0 34-46 60-46 60z" fill="#FFD23F" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>'
+      + '<path d="M47 46c0-9 6-14 13-14s13 5 13 12c0 10-12 10-12 20" fill="none" stroke="#17122B" stroke-width="7.5" stroke-linecap="round"/><circle cx="61" cy="78" r="5" fill="#17122B"/>'
+      + '<path d="M28 40c2-7 7-11 13-12" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".7"/>',
+    callit: '<g transform="translate(0 7)" fill="#07502D"><circle cx="60" cy="50" r="36"/><path d="M30 92h60l-7 16H37z"/></g>'
+      + '<path d="M30 92h60l-7 16H37z" fill="#FFD23F" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/><path d="M40 86h40v8H40z" fill="#C79400"/>'
+      + '<circle cx="60" cy="50" r="36" fill="#C9ECFF" stroke="#FFFFFF" stroke-width="7"/><circle cx="60" cy="50" r="28" fill="#9ED8FA"/>'
+      + '<rect x="41" y="52" width="11" height="16" rx="3" fill="#4B2FD0"/><rect x="54.5" y="40" width="11" height="28" rx="3" fill="#FFD23F"/><rect x="68" y="47" width="11" height="21" rx="3" fill="#4B2FD0"/>'
+      + '<path d="M39 34c4-7 11-11 19-12" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>'
+  };
   App.prototype.friends = function () {
-    const card = (act, cls, name, sub, how, fn) => h("button", { class: "ru-fcard " + cls, type: "button", "data-act": act, onclick: fn },
-      h("span", { class: "art", "aria-hidden": "true" }, root.TriviwArt.art({ blind: "higher", quiz: "knowme", call: "settle" }[act] || act, 96)),
-      h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: sub }), how ? h("em", { text: how }) : null),
-      h("span", { class: "go", "aria-hidden": "true" }, tx("Start"), icon(PATH.next, 16, "currentColor", 2.8)));
+    const box = (key, cls, name, line, fn, wide) => {
+      const art = h("span", { class: "gart", "aria-hidden": "true" });
+      art.innerHTML = '<svg viewBox="0 0 120 120" width="100%" height="100%">' + LID[key] + "</svg>";
+      return h("div", { class: "ru-gbox-w" + (wide ? " wide" : ""), "data-box": key },
+        h("button", { class: "ru-gbox " + cls, type: "button", "data-act": key === "together" ? "together" : key === "knowme" ? "quiz" : "call", onclick: fn },
+          art, h("span", { class: "gname" }, h("b", { text: name }), h("small", { text: line }))),
+        h("span", { class: "ru-gstk", hidden: true }));
+    };
     this.page("friends", "friends", [
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: tx("Friends") })),
-      // Not the main game: two party games for a group, so the page says so before anything else.
-      h("button", { class: "ru-fcard c-together", type: "button", "data-act": "together", onclick: () => this.together() },
-        h("span", { class: "art", "aria-hidden": "true" }, icon(PATH.friends, 84, "currentColor", 1.9)),
-        h("span", { class: "tx" }, h("b", { text: tx("Play together") }), h("small", { text: [tx("Classic"), tx("Rush")].join(", ") })),
-        h("span", { class: "go", "aria-hidden": "true" }, tx("Start"), icon(PATH.next, 16, "currentColor", 2.8))),
+      h("section", { class: "ru-ftable", "aria-label": tx("Friend games") },
+        box("together", "g-together", tx("Play together"), tx("Play live with friends. Highest score wins"), () => this.together(), true),
+        this.cloud ? box("knowme", "g-knowme", tx("Know me"), tx("Find out which friend knows you best"), () => this.quizMake()) : null,
+        this.cloud ? box("callit", "g-callit", tx("Call it"), tx("Make your prediction. Find out which friend was right"), () => (this.callHome ? this.callHome() : this.callMake())) : null),
+      this.friendsRow ? this.friendsRow() : null,
       this.myRooms ? this.myRooms() : null,
-      this.friendsList ? this.friendsList() : null,
-      // His picks, 11 Nov 2026 (Round 17): Blind rank, How well do you know me, Call it, in place of Settle it and Know me,
-      // whose old links still open.
-      h("div", { class: "ru-fcards" },
-        card("blind", "c-blind", tx("Blind rank"), tx("Five come one at a time, no going back"), null, () => this.blind()),
-        this.cloud ? card("quiz", "c-knowme", tx("How well do you know me?"), tx("Friends guess your order, see who knows you best"), null, () => this.quizMake()) : null,
-        this.cloud ? card("call", "c-settle", tx("Call it"), tx("Predict how something ends, score when it's decided"), null, () => (this.callHome ? this.callHome() : this.callMake())) : null),
       this.partyMine ? this.partyMine() : null
     ]);
-    // A long name ("Blind rangschikken" beside the drawing on a computer) gets a little smaller rather than broken.
-    const fit = () => this.el.querySelectorAll(".ru-fcard .tx b").forEach((n) => T.fitName(n, 15));
+    if (this.boxStickers) this.boxStickers();
+    // A long name gets a little smaller rather than broken.
+    const fit = () => this.el.querySelectorAll(".ru-gbox .gname b").forEach((n) => T.fitName(n, 17));
     fit(); requestAnimationFrame(fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(fit));
   };
   const back = (app) => () => app.friends();
@@ -935,7 +960,7 @@
   /* Tap the items in order: the first tap is number 1, the last fills itself in; tap a
    * numbered one to take it back. done(order) gets the items' numbers, number 1 first
    * (null while not all are numbered). `shown` is the order they appear in. */
-  function ranker(items, done, shown, autoLast) {
+  function ranker(items, done, shown, autoLast, pic) { // pic(i): a picture for item i (Call it's photos, Round 21)
     const order = [], at = shown || items.map((_, i) => i);
     const box = h("div", { class: "ru-items" });
     const draw = () => box.replaceChildren.apply(box, at.map((i) => {
@@ -947,7 +972,7 @@
           draw(); done(order.length === items.length ? order.slice() : null);
           const again = box.querySelector('[data-item="' + i + '"]'); if (again) again.focus({ preventScroll: true });
         } },
-        h("span", { class: "no", text: k >= 0 ? String(k + 1) : "" }), h("span", { class: "nm", text: items[i] }));
+        h("span", { class: "no", text: k >= 0 ? String(k + 1) : "" }), pic ? pic(i) : null, h("span", { class: "nm", text: items[i] }));
     }));
     draw();
     return box;
@@ -1063,14 +1088,6 @@
     { id: "badtrip", get q() { return tx("Worst thing on a holiday"); }, get items() { return [tx("Rain every day"), tx("Lost luggage"), tx("Food poisoning"), tx("A missed flight"), tx("Sunburn")]; } }
   );
   const readyLists = () => READY.filter((r) => !r.india || I.lang === "en");
-  /* Blind rank's opinions half (Round 18, his pick B: "opinions (5 snacks) are compared with your friends'"): the lists
-   * people rank by taste. A link carries a list's id and item numbers, so only lists whose items are the same in every
-   * language (seasons and pizza toppings change with it), with five things or more. all: the Indian lists in any language,
-   * for a link from someone playing in English. */
-  const tastes = (all) => LISTS.map((l) => ({ id: l.id, get title() { return tx("Your {what}", { what: l.what }); }, get items() { return l.items; } }))
-    .concat(READY.filter((r) => r.id !== "season" && (all || !r.india || I.lang === "en")).map((r) => ({ id: r.id, get title() { return r.q; }, get items() { return r.items; } })))
-    .filter((t) => t.items.length >= 5);
-  T._.tastes = tastes; // for src/party.js
   const ideas = () => [tx("Where shall we eat tonight?"), tx("Which film tonight?"), tx("Where should we go on the trip?"), tx("Best pizza place in town")];
   const offline = () => tx("Couldn't connect, try again");
 
@@ -1479,7 +1496,7 @@
 
   // ---- links that open on something ---------------------------------------------------------
 
-  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl", "go", "from", "room", "m", "hl", "r", "pack"];
+  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl", "go", "from", "room", "m", "hl", "r", "pack", "of"];
   App.prototype.linkKind = function (q) {
     return q.get("p") === "today" ? "daily" : q.get("room") ? "room" : q.get("debate") ? "debate" : q.get("k") ? "knowme" : q.get("rush") ? "rush" : q.get("tot") ? "tot" : q.get("c") ? "challenge" : q.get("pack") ? "pack" : null;
   };
@@ -1680,11 +1697,11 @@
     if (came === "failed") this.after = () => { this.you(); this.say(tx("That sign-in link didn't work, ask for a new one")); };
     // Anything saved while signed in goes to the server a few seconds later, or as the page closes.
     this.st.changed = (k) => {
-      if (this.quiet || !synced(k) || !this.cloud.session()) return;
-      clearTimeout(this.pushWait);
-      this.pushWait = setTimeout(() => this.pushProgress(), 4000);
+      if (this.quiet || !synced(k)) return;
+      if (this.cloud.session()) { clearTimeout(this.pushWait); this.pushWait = setTimeout(() => this.pushProgress(), 4000); }
     };
     document.addEventListener("visibilitychange", () => { if (document.hidden && this.pushWait) this.pushProgress(); });
+    this.askGoogle();
     if (this.cloud.session()) this.pullProgress().then((changed) => { if (changed && this.el.dataset.state === "home") this.home(); if (changed && this.el.dataset.state === "you") this.you(); });
     // A first visit says so (n = 1), and a visit from a shared link says which share (ref).
     const first = !this.st.get("seen", null);
@@ -1725,32 +1742,30 @@
 
   // ---- signing in (optional, never a wall) ----------------------------------------------------
 
-  App.prototype.signInBox = function (onSent) {
-    const err = h("p", { class: "ru-err", role: "status" });
-    const email = h("input", { class: "ru-in", type: "email", inputmode: "email", autocomplete: "email", placeholder: tx("you@example.com"), "aria-label": tx("Your email"), enterkeyhint: "send",
-      onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); send.click(); } } });
-    const send = h("button", { class: "ru-btn", type: "button", "data-act": "email-send", text: tx("Email me a link"), onclick: async () => {
-      const v = email.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.textContent = tx("Type your email first"); email.focus(); return; }
-      send.disabled = true;
-      const r = await this.cloud.emailLink(v);
-      send.disabled = false;
-      if (r === "sent") { box.replaceChildren(h("p", { class: "ru-ok", role: "status", text: tx("Check your email, we sent a link to {email}", { email: v }) })); if (onSent) onSent(); return; }
-      err.textContent = r === "busy" ? tx("Too many emails, try again in a minute") : r === "offline" ? offline() : tx("Couldn't send the email, check the address");
-    } });
-    // His note, 11 Nov 2026: "When I click on sign in via google it shows an error. Remove this option. Just entering email
-    // is fine." (Google's sign-in was never set up on the live server.)
-    const box = h("div", { class: "ru-signin" },
-      h("div", { class: "ru-addrow" }, email, send),
-      err);
-    return box;
+  /* Saving your progress (Round 21, 14 Nov 2026). His rule: "do what works in real life, with what users are most used
+   * to": Continue with Google, nothing else (a progress code and its QR were built and taken out the same day: "I have
+   * never seen these"). The email link is retired for new players: the server's built-in sender allowed 2 emails an hour
+   * for the whole game. The save card shows once Google sign-in is switched on at the server (asked once a session,
+   * /auth/v1/settings) or by config; players already signed in by email stay signed in. */
+  App.prototype.googleOn = function () { return !!(this.cloud && (this.o.google || root.SKALA_GOOGLE || this.googleLive) && !(root.TriviwNative && root.TriviwNative.on)); };
+  App.prototype.askGoogle = function () {
+    if (!this.cloud || this.googleAsked) return;
+    this.googleAsked = true;
+    fetch(this.cloud.url + "/auth/v1/settings", { headers: { apikey: this.cloud.key } }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+      const on = !!(d && d.external && d.external.google);
+      if (on && !this.googleLive) { this.googleLive = true; if (this.el.dataset.state === "you" && !this.cloud.session()) this.you(); }
+    }).catch(() => {});
+  };
+  App.prototype.signInBox = function () {
+    return h("div", { class: "ru-signin" }, h("button", { class: "ru-btn ru-btn-google", type: "button", "data-act": "google", onclick: () => {
+      location.href = this.cloud.url + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(location.origin + location.pathname);
+    } }, h("span", { class: "g", "aria-hidden": "true" }), tx("Continue with Google")));
   };
 
   // The database is on for rooms and counts; signing in is its own switch, off until he decides (see BLUEPRINT).
   App.prototype.signInOn = function () { return !!(this.cloud && (this.o.signIn || root.TRIVIW_SIGNIN) && !(root.TriviwNative && root.TriviwNative.on)); };
   App.prototype.accountCard = function () {
-    // Inside the phone app an email link has no way back in yet: progress stays on the phone there.
-    if (!this.signInOn()) return null;
+    if (!this.cloud || (!this.cloud.session() && !this.googleOn())) return null;
     const s = this.cloud.session();
     if (s) {
       return h("section", { class: "ru-card ru-account in", "aria-label": tx("Your account") },
@@ -1759,21 +1774,38 @@
     }
     return h("section", { class: "ru-card ru-account", "aria-labelledby": "ru-save-title" },
       h("h2", { id: "ru-save-title", class: "ru-account-h", text: tx("Save your progress") }),
-      h("p", { class: "ru-small", text: tx("Optional: keep your streak and medals on every device") }),
+      h("p", { class: "ru-small", text: tx("Keep your streak and medals on every phone") }),
       this.signInBox());
   };
 
   App.prototype.accountRows = function (from) {
     const rem = this.reminderRow(() => this.settings(from));
     const out = rem ? [label(tx("Reminders")), h("div", { class: "ru-card ru-rows" }, rem)] : [];
-    if (!this.cloud || !this.cloud.session()) return out.length ? out : null;
     const row = (act, words, sub, fn, danger) => h("button", { class: "ru-row" + (danger ? " ru-row-danger" : ""), type: "button", "data-act": act, onclick: fn },
       h("span", { class: "tx" }, h("b", { text: words }), sub ? h("small", { text: sub }) : null), icon(PATH.next, 18, "currentColor", 2.4));
+    if (!this.cloud || !this.cloud.session()) return out.length ? out : null;
     return out.concat([label(tx("Account")), h("div", { class: "ru-card ru-rows" },
       row("signout", tx("Sign out"), this.cloud.session().email || null, async () => { await this.cloud.signOut(); this.settings(from); this.say(tx("Signed out")); }),
       row("delete-account", tx("Delete my account"), tx("This device keeps its progress"), () => this.confirmDeleteAccount(from), true))]);
   };
 
+  /* Reporting what someone typed (Round 21, Google Play's rule for things players write): a name in a game, a call's
+   * question and options, a quiz. One quiet link at the foot of the page; three reasons; it goes to the dashboard. */
+  App.prototype.reportLink = function (kind, code) {
+    if (!this.cloud || !code) return null;
+    return h("button", { class: "ru-link ru-report", type: "button", "data-act": "report", text: tx("Report"), onclick: () => {
+      const pick = (reason, words) => h("button", { class: "ru-btn", type: "button", "data-reason": reason, text: words, onclick: async (e) => {
+        e.currentTarget.disabled = true;
+        const r = await this.cloud.rpc("report_content", { kind: kind, code: code, reason: reason, dev: this.dev() });
+        close(); this.say(r.ok ? tx("Thanks, we'll look at it") : offline());
+      } });
+      const card = h("section", { class: "ru-stopcard", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-rep-title" },
+        h("h3", { id: "ru-rep-title", text: tx("Report this") }),
+        h("div", { class: "ru-actions" }, pick("offensive", tx("Offensive")), pick("spam", tx("Spam")), pick("other", tx("Something else")),
+          h("button", { class: "ru-btn ru-btn-plain", type: "button", text: tx("Cancel"), onclick: () => close() })));
+      const close = this.overlay(card, null, false);
+    } });
+  };
   App.prototype.confirmDeleteAccount = function (from) {
     const yes = h("button", { class: "ru-btn ru-btn-danger", type: "button", "data-act": "delete-yes", text: tx("Delete my account") });
     const no = h("button", { class: "ru-btn", type: "button", "data-act": "delete-no", text: tx("Cancel") });
@@ -1799,7 +1831,7 @@
 
   // After the first daily puzzle, once: the moment a streak is worth keeping.
   App.prototype.endExtras = function (mode) {
-    if (mode !== "daily" || !this.signInOn() || this.cloud.session() || this.st.get("savePrompted", false)) return null;
+    if (mode !== "daily" || !this.cloud || this.cloud.session() || !this.googleOn() || this.st.get("savePrompted", false)) return null;
     this.st.set("savePrompted", true);
     return h("div", { class: "ru-savenote" },
       h("span", { text: tx("Keep your streak on every device") }),
