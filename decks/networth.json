@@ -17,6 +17,11 @@
    "value": 350000000,
    "source": "https://www.forbes.com/profile/serena-williams/",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Only player with a Career Golden Slam in singles and doubles",
    "factSource": "https://en.wikipedia.org/wiki/Serena_Williams"
   },
@@ -27,6 +32,11 @@
    "value": 440000000,
    "source": "https://www.forbes.com/profile/reese-witherspoon/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Sold most of her film company, Hello Sunshine, in 2021 at a $900 million value"
   },
   {
@@ -36,6 +46,11 @@
    "value": 510000000,
    "source": "https://www.forbes.com/profile/barbra-streisand/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "The only act in history with a number-one album in six decades in a row"
   },
   {
@@ -45,6 +60,11 @@
    "value": 570000000,
    "source": "https://www.forbes.com/profile/celine-dion/",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "She made eight French albums as a teen before going worldwide",
    "factSource": "https://en.wikipedia.org/wiki/Celine_Dion"
   },
@@ -55,6 +75,11 @@
    "value": 670000000,
    "source": "https://www.forbes.com/profile/kylie-jenner/",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "She helped launch a clothing line at only 14",
    "factSource": "https://en.wikipedia.org/wiki/Kylie_Jenner"
   },
@@ -65,6 +90,11 @@
    "value": 700000000,
    "source": "https://www.forbes.com/profile/selena-gomez/",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "She started as a child actress on Barney & Friends",
    "factSource": "https://en.wikipedia.org/wiki/Selena_Gomez"
   },
@@ -75,6 +105,11 @@
    "value": 850000000,
    "source": "https://www.forbes.com/profile/madonna/",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "She played drums and guitar in rock bands first",
    "factSource": "https://en.wikipedia.org/wiki/Madonna"
   },
@@ -85,6 +120,11 @@
    "value": 1000000000,
    "source": "https://www.forbes.com/profile/rihanna/",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Her record sales are estimated at over 250 million",
    "factSource": "https://en.wikipedia.org/wiki/Rihanna"
   },
@@ -95,6 +135,11 @@
    "value": 1100000000,
    "source": "https://www.forbes.com/profile/lionel-messi/",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Played for Argentina 21 years and won eight Ballons d'Or",
    "factSource": "https://en.wikipedia.org/wiki/Lionel_Messi"
   },
@@ -105,6 +150,11 @@
    "value": 1200000000,
    "source": "https://www.forbes.com/profile/cristiano-ronaldo/",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The first active athlete to earn over $2 billion in his career, before taxes"
   },
   {
@@ -114,6 +164,11 @@
    "value": 1400000000,
    "source": "https://www.forbes.com/profile/lebron-james/",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Picked for the All-Star team a record 22 times",
    "factSource": "https://en.wikipedia.org/wiki/LeBron_James"
   },
@@ -124,6 +179,11 @@
    "value": 1500000000,
    "source": "https://www.forbes.com/profile/tiger-woods/",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "He won four majors in a row, the Tiger Slam",
    "factSource": "https://en.wikipedia.org/wiki/Tiger_Woods"
   },
@@ -134,6 +194,11 @@
    "value": 1600000000,
    "source": "https://www.forbes.com/profile/magic-johnson/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
    "fact": "Earned only about $40 million as a player; his fortune came from business deals"
   },
   {
@@ -143,6 +208,11 @@
    "value": 1900000000,
    "source": "https://www.forbes.com/profile/kim-kardashian/",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Skims, started in 2019, was valued over $4 billion by 2023",
    "factSource": "https://en.wikipedia.org/wiki/Kim_Kardashian"
   },
@@ -153,6 +223,11 @@
    "value": 2000000000,
    "source": "https://www.forbes.com/profile/taylor-swift/",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The highest-grossing live artist and wealthiest female musician",
    "factSource": "https://en.wikipedia.org/wiki/Taylor_Swift"
   },
@@ -163,6 +238,11 @@
    "value": 2200000000,
    "source": "https://www.forbes.com/profile/evan-spiegel/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Became the world's youngest billionaire in 2015, at the age of 24"
   },
   {
@@ -172,6 +252,11 @@
    "value": 2800000000,
    "source": "https://www.forbes.com/profile/richard-branson/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Bought his own Caribbean island, Necker, for $180,000 in 1978"
   },
   {
@@ -181,6 +266,11 @@
    "value": 3200000000,
    "source": "https://www.forbes.com/profile/oprah-winfrey/",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "She got a radio job while still in high school",
    "factSource": "https://en.wikipedia.org/wiki/Oprah_Winfrey"
   },
@@ -191,6 +281,11 @@
    "value": 3400000000,
    "source": "https://www.forbes.com/profile/sam-altman/",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Owns no shares in OpenAI; his wealth comes from bets such as Reddit and Stripe"
   },
   {
@@ -200,6 +295,11 @@
    "value": 4300000000,
    "source": "https://www.forbes.com/profile/michael-jordan/",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "He won a national college title as a freshman in 1982",
    "factSource": "https://en.wikipedia.org/wiki/Michael_Jordan"
   },
@@ -210,6 +310,11 @@
    "value": 4800000000,
    "source": "https://www.forbes.com/profile/miuccia-prada/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Prada was founded in 1913 by her grandfather; she also created the Miu Miu label"
   },
   {
@@ -219,6 +324,11 @@
    "value": 5200000000,
    "source": "https://www.forbes.com/profile/george-lucas/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Sold Lucasfilm, and with it Star Wars, to Disney in 2012 for $4.1 billion"
   },
   {
@@ -228,6 +338,11 @@
    "value": 6000000000,
    "source": "https://www.forbes.com/profile/mark-cuban/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "Was once fired from a software shop for closing a sale instead of cleaning up"
   },
   {
@@ -237,6 +352,11 @@
    "value": 7100000000,
    "source": "https://www.forbes.com/profile/steven-spielberg/",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "His films earned almost $11 billion, more than any director",
    "factSource": "https://en.wikipedia.org/wiki/Steven_Spielberg"
   },
@@ -247,6 +367,11 @@
    "value": 7600000000,
    "source": "https://www.forbes.com/profile/melanie-perkins/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Investors doubted Canva at first because it was based in Sydney, Australia"
   },
   {
@@ -256,6 +381,11 @@
    "value": 8700000000,
    "source": "https://www.forbes.com/profile/azim-premji/",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Left Stanford in 1966 to run the family cooking oil firm, then took it into IT"
   },
   {
@@ -265,6 +395,11 @@
    "value": 9500000000,
    "source": "https://www.forbes.com/profile/brian-chesky/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "In 2022 he began living full time in Airbnb homes, moving every few weeks"
   },
   {
@@ -274,6 +409,11 @@
    "value": 9900000000,
    "source": "https://www.forbes.com/profile/daniel-ek/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Founded Spotify in Sweden in 2006; the app itself only launched in 2008"
   },
   {
@@ -283,6 +423,11 @@
    "value": 14100000000,
    "source": "https://www.forbes.com/profile/ralph-lauren/",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Born Ralph Lifshitz, his first big break was an order for 1,200 ties"
   },
   {
@@ -292,6 +437,11 @@
    "value": 15000000000,
    "source": "https://www.forbes.com/profile/james-dyson/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Has no engineering degree; he went to art school in London"
   },
   {
@@ -301,6 +451,11 @@
    "value": 17100000000,
    "source": "https://www.forbes.com/profile/jan-koum/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Spent nearly nine years at Yahoo, then sold WhatsApp to Facebook for $22 billion"
   },
   {
@@ -310,6 +465,11 @@
    "value": 19800000000,
    "source": "https://www.forbes.com/profile/jorge-paulo-lemann/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "His firm backs Burger King's owner and paid almost $10 billion for Skechers"
   },
   {
@@ -319,6 +479,11 @@
    "value": 24200000000,
    "source": "https://www.forbes.com/profile/stefan-persson/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "H&M was founded by his father, Erling, in 1947; he owns almost half of it"
   },
   {
@@ -328,6 +493,11 @@
    "value": 27000000000,
    "source": "https://www.forbes.com/profile/jay-y-lee/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "His family is paying 12 trillion won, about $8.5 billion, in inheritance tax"
   },
   {
@@ -337,6 +507,11 @@
    "value": 29100000000,
    "source": "https://www.forbes.com/profile/jack-ma/",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "He took China's gaokao three times before his English degree",
    "factSource": "https://en.wikipedia.org/wiki/Jack_Ma"
   },
@@ -347,6 +522,11 @@
    "value": 31100000000,
    "source": "https://www.forbes.com/profile/phil-knight/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "He and his old track coach each put up $500 to start the company in 1964"
   },
   {
@@ -356,6 +536,11 @@
    "value": 35900000000,
    "source": "https://www.forbes.com/profile/eduardo-saverin/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Gave up his US citizenship before Facebook went public; he lives in Singapore"
   },
   {
@@ -365,6 +550,11 @@
    "value": 39400000000,
    "source": "https://www.forbes.com/profile/alain-wertheimer/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "His grandfather founded Chanel together with Coco Chanel herself"
   },
   {
@@ -374,6 +564,11 @@
    "value": 47000000000,
    "source": "https://www.forbes.com/profile/li-ka-shing/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Nicknamed Superman, he started a plastics firm in 1950, at 21, with $6,500"
   },
   {
@@ -383,6 +578,11 @@
    "value": 48800000000,
    "source": "https://www.forbes.com/profile/giovanni-ferrero/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "Besides Nutella, his family firm makes Kinder and Tic Tac, and now Corn Flakes"
   },
   {
@@ -392,6 +592,11 @@
    "value": 51500000000,
    "source": "https://www.forbes.com/profile/masayoshi-son/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "His SoftBank funds have invested in over 400 firms, including India's Swiggy"
   },
   {
@@ -401,6 +606,11 @@
    "value": 53800000000,
    "source": "https://www.forbes.com/profile/ma-huateng/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Also known as Pony Ma; his app WeChat has over 1.4 billion monthly users"
   },
   {
@@ -410,6 +620,11 @@
    "value": 61800000000,
    "source": "https://www.forbes.com/profile/tadashi-yanai/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Aims to make Uniqlo's owner the world's largest clothing retailer"
   },
   {
@@ -419,6 +634,11 @@
    "value": 69300000000,
    "source": "https://www.forbes.com/profile/zhang-yiming/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "His firm ByteDance also makes China's most popular AI assistant app, Doubao"
   },
   {
@@ -428,6 +648,11 @@
    "value": 99700000000,
    "source": "https://www.forbes.com/profile/mukesh-ambani/",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Reliance began in 1966 as a small textile maker, founded by his father"
   },
   {
@@ -437,6 +662,11 @@
    "value": 108000000000,
    "source": "https://www.forbes.com/profile/bill-gates/",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The world's youngest billionaire in 1987, at 31",
    "factSource": "https://en.wikipedia.org/wiki/Bill_Gates"
   },
@@ -447,6 +677,11 @@
    "value": 125000000000,
    "source": "https://www.forbes.com/profile/carlos-slim-helu/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "His Soumaya Museum of art in Mexico City was designed by his son-in-law"
   },
   {
@@ -456,6 +691,11 @@
    "value": 134000000000,
    "source": "https://www.forbes.com/profile/alice-walton/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "Opened a major museum of American art in her hometown, Bentonville, Arkansas"
   },
   {
@@ -465,6 +705,11 @@
    "value": 149000000000,
    "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Bought his first shares at 11 and filed his first tax return at 13",
    "factSource": "https://www.forbes.com/profile/warren-buffett/"
   },
@@ -475,6 +720,11 @@
    "value": 154000000000,
    "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "Born in Taiwan, he co-founded Nvidia in 1993 and has run it ever since",
    "factSource": "https://www.forbes.com/profile/jensen-huang/"
   },
@@ -485,6 +735,11 @@
    "value": 171000000000,
    "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "Got his start in 1984 by putting $15 million into buying Christian Dior",
    "factSource": "https://www.forbes.com/profile/bernard-arnault/"
   },
@@ -495,6 +750,11 @@
    "value": 190000000000,
    "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "Bought nearly all of the Hawaiian island of Lanai for $300 million in 2012",
    "factSource": "https://www.forbes.com/profile/larry-ellison/"
   },
@@ -505,6 +765,11 @@
    "value": 222000000000,
    "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Started Facebook at 19, so students could match names to classmates' photos",
    "factSource": "https://www.forbes.com/profile/mark-zuckerberg/"
   },
@@ -515,6 +780,11 @@
    "value": 237000000000,
    "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "Moved to the US from Russia at age 6, and met Larry Page at Stanford",
    "factSource": "https://www.forbes.com/profile/sergey-brin/"
   },
@@ -525,6 +795,11 @@
    "value": 257000000000,
    "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "Invented PageRank, the formula behind Google Search, with Sergey Brin",
    "factSource": "https://www.forbes.com/profile/larry-page/"
   },
@@ -535,6 +810,11 @@
    "value": 839000000000,
    "source": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Has co-founded seven companies, including Tesla, SpaceX and xAI",
    "factSource": "https://www.forbes.com/profile/elon-musk/"
   },
@@ -545,6 +825,11 @@
    "value": 224000000000,
    "source": "https://en.wikipedia.org/w/index.php?title=The_World%27s_Billionaires&oldid=1381835018",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Started Amazon in 1994, working out of his garage in Seattle",
    "factSource": "https://www.forbes.com/profile/jeff-bezos/"
   },
@@ -555,6 +840,11 @@
    "value": 141000000000,
    "source": "https://www.forbes.com/profile/michael-dell/",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "In 2025 he and his wife pledged $6.25 billion for 25 million US children"
   },
   {
@@ -564,6 +854,11 @@
    "value": 27900000000,
    "source": "https://www.forbes.com/profile/lei-jun/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Calls Xiaomi's move into electric cars his last big start-up project"
   },
   {
@@ -573,6 +868,11 @@
    "value": 28500000000,
    "source": "https://www.forbes.com/profile/aliko-dangote/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Africa's richest person; his cement company works in 10 African countries"
   },
   {
@@ -582,6 +882,11 @@
    "value": 1700000000,
    "source": "https://www.forbes.com/profile/bang-si-hyuk/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Wrote songs for another big K-pop agency, JYP, before starting his own"
   },
   {
@@ -591,6 +896,11 @@
    "value": 36600000000,
    "source": "https://www.forbes.com/profile/colin-zheng-huang/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Interned at Microsoft and worked at Google before he founded his own firms"
   }
  ],

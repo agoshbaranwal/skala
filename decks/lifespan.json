@@ -18,6 +18,11 @@
    "value": 1,
    "source": "https://en.wikipedia.org/wiki/Common_sunflower",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The tallest ever recorded stood 10.9 metres high",
    "as": "a common sunflower"
   },
@@ -28,6 +33,11 @@
    "value": 2,
    "source": "https://en.wikipedia.org/wiki/Carrot",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "a carrot"
   },
   {
@@ -37,6 +47,11 @@
    "value": 3,
    "source": "https://en.wikipedia.org/wiki/Brown_rat",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "NYC rats in different neighbourhoods slowly evolved distinct genes",
    "as": "a brown rat"
   },
@@ -47,6 +62,11 @@
    "value": 4,
    "source": "https://genomics.senescence.info/species/entry.php?species=Mus_musculus",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "You can tell it by the sharp notch in its upper front teeth",
    "factSource": "https://en.wikipedia.org/wiki/House_mouse",
    "as": "a house mouse"
@@ -58,6 +78,11 @@
    "value": 5,
    "source": "https://en.wikipedia.org/wiki/Giant_Pacific_octopus",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "a giant Pacific octopus"
   },
   {
@@ -67,6 +92,11 @@
    "value": 6,
    "source": "https://en.wikipedia.org/wiki/Lumbricus_terrestris",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "In German it's called the common rain worm",
    "as": "a common earthworm"
   },
@@ -77,6 +107,11 @@
    "value": 7,
    "source": "https://en.wikipedia.org/wiki/Lucanus_cervus",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "a stag beetle"
   },
   {
@@ -86,6 +121,11 @@
    "value": 14.9,
    "source": "https://en.wikipedia.org/wiki/Guinea_pig",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Its front teeth never stop growing, so it keeps chewing",
    "as": "a guinea pig"
   },
@@ -96,6 +136,11 @@
    "value": 9,
    "source": "https://en.wikipedia.org/wiki/Ruby-throated_hummingbird",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "a ruby-throated hummingbird"
   },
   {
@@ -105,6 +150,11 @@
    "value": 10,
    "source": "https://en.wikipedia.org/wiki/Capybara",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The name comes from a Tupi word meaning grass-eater",
    "as": "a capybara"
   },
@@ -115,6 +165,11 @@
    "value": 11,
    "source": "https://genomics.senescence.info/species/entry.php?species=Lepus_europaeus",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "as": "a European hare"
   },
   {
@@ -124,6 +179,11 @@
    "value": 12,
    "source": "https://genomics.senescence.info/species/entry.php?species=Erinaceus_europaeus",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "as": "a European hedgehog"
   },
   {
@@ -133,6 +193,11 @@
    "value": 13,
    "source": "https://genomics.senescence.info/species/entry.php?species=Sarcophilus_harrisii",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "as": "a Tasmanian devil"
   },
   {
@@ -142,6 +207,11 @@
    "value": 15,
    "source": "https://en.wikipedia.org/wiki/Axolotl",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "as": "an axolotl"
   },
   {
@@ -151,6 +221,11 @@
    "value": 16,
    "source": "https://genomics.senescence.info/species/entry.php?species=Hirundo_rustica",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "as": "a barn swallow"
   },
   {
@@ -160,6 +235,11 @@
    "value": 17,
    "source": "https://en.wikipedia.org/wiki/Periodical_cicadas",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "as": "a periodical cicada"
   },
   {
@@ -169,6 +249,11 @@
    "value": 18,
    "source": "https://genomics.senescence.info/species/entry.php?species=Lutra_lutra",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "as": "a Eurasian otter"
   },
   {
@@ -178,6 +263,11 @@
    "value": 19,
    "source": "https://genomics.senescence.info/species/entry.php?species=Erithacus_rubecula",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "as": "a European robin"
   },
   {
@@ -187,6 +277,11 @@
    "value": 29.6,
    "source": "https://en.wikipedia.org/wiki/Chinchilla",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "as": "a chinchilla"
   },
   {
@@ -196,6 +291,11 @@
    "value": 21,
    "source": "https://genomics.senescence.info/species/entry.php?species=Vulpes_vulpes",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Red foxes are often born in colours other than red",
    "factSource": "https://en.wikipedia.org/wiki/Red_fox",
    "as": "a red fox"
@@ -207,6 +307,11 @@
    "value": 22,
    "source": "https://genomics.senescence.info/species/entry.php?species=Phascolarctos_cinereus",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "They can sleep up to twenty hours a day",
    "factSource": "https://en.wikipedia.org/wiki/Koala",
    "as": "a koala"
@@ -218,6 +323,11 @@
    "value": 23,
    "source": "https://genomics.senescence.info/species/entry.php?species=Pavo_cristatus",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "an Indian peafowl"
   },
   {
@@ -227,6 +337,11 @@
    "value": 25,
    "source": "https://genomics.senescence.info/species/entry.php?species=Macropus_rufus",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "a red kangaroo"
   },
   {
@@ -236,6 +351,11 @@
    "value": 27,
    "source": "https://genomics.senescence.info/species/entry.php?species=Rana_temporaria",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "a common frog"
   },
   {
@@ -244,7 +364,12 @@
    "detail": "Queen of a common ant colony, in captivity",
    "value": 29,
    "source": "https://en.wikipedia.org/wiki/Lasius_niger",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "lifespan-26",
@@ -253,6 +378,11 @@
    "value": 32,
    "source": "https://genomics.senescence.info/species/entry.php?species=Cervus_elaphus",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "as": "a red deer"
   },
   {
@@ -262,6 +392,11 @@
    "value": 35,
    "source": "https://genomics.senescence.info/species/entry.php?species=Columba_livia",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Around 1,000 pigeon breeds all come from the wild rock dove",
    "factSource": "https://en.wikipedia.org/wiki/Rock_pigeon",
    "as": "a rock pigeon"
@@ -273,6 +408,11 @@
    "value": 37,
    "source": "https://en.wikipedia.org/wiki/Naked_mole-rat",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "a naked mole-rat"
   },
   {
@@ -282,6 +422,11 @@
    "value": 41,
    "source": "https://genomics.senescence.info/species/entry.php?species=Myotis_brandtii",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a Brandt's bat"
   },
   {
@@ -291,6 +436,11 @@
    "value": 44,
    "source": "https://genomics.senescence.info/species/entry.php?species=Ursus_maritimus",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It has black skin under white or yellowish fur",
    "factSource": "https://en.wikipedia.org/wiki/Polar_bear",
    "as": "a polar bear"
@@ -302,6 +452,11 @@
    "value": 47,
    "source": "https://genomics.senescence.info/species/entry.php?species=Cyprinus_carpio",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "as": "a common carp"
   },
   {
@@ -311,6 +466,11 @@
    "value": 50,
    "source": "https://genomics.senescence.info/species/entry.php?species=Tachyglossus_aculeatus",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a short-beaked echidna"
   },
   {
@@ -320,6 +480,11 @@
    "value": 57,
    "source": "https://genomics.senescence.info/species/entry.php?species=Equus_caballus",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Today's one-toed horse evolved from Eohippus, which had many toes",
    "factSource": "https://en.wikipedia.org/wiki/Horse",
    "as": "a horse"
@@ -331,6 +496,11 @@
    "value": 60,
    "source": "https://genomics.senescence.info/species/entry.php?species=Gorilla_gorilla",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It's huge, yet the eastern gorilla is even bigger",
    "factSource": "https://en.wikipedia.org/wiki/Western_gorilla",
    "as": "a western gorilla"
@@ -342,6 +512,11 @@
    "value": 65,
    "source": "https://genomics.senescence.info/species/entry.php?species=Loxodonta_africana",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Loxodonta refers to the lozenge shaped enamel on its molars",
    "factSource": "https://en.wikipedia.org/wiki/African_elephant",
    "as": "an African elephant"
@@ -353,6 +528,11 @@
    "value": 69,
    "source": "https://genomics.senescence.info/species/entry.php?species=Corvus_corax",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "as": "a common raven"
   },
   {
@@ -362,6 +542,11 @@
    "value": 74,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a Laysan albatross"
   },
   {
@@ -371,6 +556,11 @@
    "value": 79,
    "source": "https://genomics.senescence.info/species/entry.php?species=Vultur_gryphus",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "as": "an Andean condor"
   },
   {
@@ -380,6 +570,11 @@
    "value": 83,
    "source": "https://en.wikipedia.org/wiki/Greater_flamingo",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "They were once thought the same species as American flamingos",
    "as": "a greater flamingo"
   },
@@ -390,6 +585,11 @@
    "value": 90,
    "source": "https://genomics.senescence.info/species/entry.php?species=Orcinus_orca",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Hunting skills and calls pass down families, a kind of culture",
    "factSource": "https://en.wikipedia.org/wiki/Killer_whale",
    "as": "a killer whale"
@@ -401,6 +601,11 @@
    "value": 102,
    "source": "https://genomics.senescence.info/species/entry.php?species=Proteus_anguinus",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "an olm"
   },
   {
@@ -410,6 +615,11 @@
    "value": 110,
    "source": "https://genomics.senescence.info/species/entry.php?species=Balaenoptera_musculus",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The biggest animals ever eat almost nothing but krill",
    "factSource": "https://en.wikipedia.org/wiki/Blue_whale",
    "as": "a blue whale"
@@ -421,6 +631,11 @@
    "value": 122,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Homo sapiens means wise man",
    "factSource": "https://en.wikipedia.org/wiki/Human",
    "as": "a human"
@@ -432,6 +647,11 @@
    "value": 149,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "an orange roughy"
   },
   {
@@ -441,6 +661,11 @@
    "value": 175,
    "source": "https://en.wikipedia.org/wiki/Gal%C3%A1pagos_tortoise",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Spanish explorers named the islands after the word for tortoise",
    "as": "a Galápagos tortoise"
   },
@@ -451,6 +676,11 @@
    "value": 211,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a bowhead whale"
   },
   {
@@ -460,6 +690,11 @@
    "value": 300,
    "source": "https://en.wikipedia.org/wiki/Escarpia_laminata",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a deep-sea tube worm"
   },
   {
@@ -469,6 +704,11 @@
    "value": 392,
    "source": "https://genomics.senescence.info/species/entry.php?species=Somniosus_microcephalus",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "a Greenland shark"
   },
   {
@@ -478,6 +718,11 @@
    "value": 507,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "an ocean quahog"
   },
   {
@@ -487,6 +732,11 @@
    "value": 760,
    "source": "https://en.wikipedia.org/wiki/Pinus_sylvestris",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "a Scots pine"
   },
   {
@@ -496,6 +746,11 @@
    "value": 1000,
    "source": "https://en.wikipedia.org/wiki/Quercus_robur",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Pedunculate comes from the stalk that holds each acorn",
    "as": "an English oak"
   },
@@ -506,6 +761,11 @@
    "value": 1300,
    "source": "https://en.wikipedia.org/wiki/Araucaria_araucana",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "a monkey puzzle tree"
   },
   {
@@ -515,6 +775,11 @@
    "value": 1550,
    "source": "https://en.wikipedia.org/wiki/Cinachyra_antarctica",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "an Antarctic sponge"
   },
   {
@@ -524,6 +789,11 @@
    "value": 2000,
    "source": "https://en.wikipedia.org/wiki/Sequoia_sempervirens",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "as": "a coast redwood"
   },
   {
@@ -533,6 +803,11 @@
    "value": 2450,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "a baobab"
   },
   {
@@ -542,6 +817,11 @@
    "value": 2624,
    "source": "https://en.wikipedia.org/wiki/Taxodium_distichum",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "a bald cypress"
   },
   {
@@ -551,6 +831,11 @@
    "value": 3200,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "The wood is so brittle it mostly becomes fence posts and matchsticks",
    "factSource": "https://en.wikipedia.org/wiki/Giant_sequoia",
    "as": "a giant sequoia"
@@ -562,6 +847,11 @@
    "value": 3650,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "an alerce"
   },
   {
@@ -571,6 +861,11 @@
    "value": 4265,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "black coral"
   },
   {
@@ -580,6 +875,11 @@
    "value": 4850,
    "source": "https://en.wikipedia.org/wiki/Pinus_longaeva",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a Great Basin bristlecone pine"
   }
  ]

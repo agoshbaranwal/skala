@@ -35,6 +35,27 @@ const css = plain ? cssSource : transformSync(cssSource, { loader: "css", minify
 // Every deck in one file, so a page needs one request instead of one per deck.
 const index = JSON.parse(fs.readFileSync("decks/index.json", "utf8"));
 const allDecks = index.decks.map((d) => JSON.parse(fs.readFileSync("decks/" + d.file, "utf8")));
+// Round 25 (26 Nov 2026), a tester in Europe: "the content is not regionalised ... it expects the player to be knowledgeable
+// eg about every product or every sport in the whole world". Every card has kr {in, eu, us}: how familiar it is to a typical
+// adult in India, Europe and the US/Canada. Each region keeps the deck's own number of Easy, Medium and Hard cards, filled
+// with the cards that region knows best (so a deck made for one country's fans still deals a full game anywhere); "all"
+// ranks by the region that knows a card least, for the games two people share (today's puzzle, rooms, challenges).
+// Shipped as kn, four digits: in · eu · us · all. A deck's fam says, per region, how many of its cards are well known
+// there (in hundredths), for ordering a topic's categories.
+const REGIONS = ["in", "eu", "us"];
+for (const d of allDecks) {
+  if (!d.cards.some((c) => c.kr)) continue;
+  const kOf = (c) => c.known || 1;
+  const n1 = d.cards.filter((c) => kOf(c) === 1).length, n2 = d.cards.filter((c) => kOf(c) === 2).length;
+  const tiers = (score) => {
+    const order = d.cards.map((c, i) => ({ c: c, i: i, s: score(c) })).sort((a, b) => a.s - b.s || kOf(a.c) - kOf(b.c) || a.i - b.i);
+    const t = new Map(); order.forEach((x, j) => t.set(x.c, j < n1 ? 1 : j < n1 + n2 ? 2 : 3)); return t;
+  };
+  const per = REGIONS.map((r) => tiers((c) => (c.kr ? c.kr[r] : kOf(c))));
+  const all = tiers((c) => (c.kr ? Math.max(c.kr.in, c.kr.eu, c.kr.us) : kOf(c)));
+  d.fam = Object.fromEntries(REGIONS.map((r) => [r, Math.round((100 * d.cards.filter((c) => (c.kr ? c.kr[r] : kOf(c)) === 1).length) / d.cards.length)]));
+  d.cards.forEach((c) => { c.kn = per.map((t) => t.get(c)).join("") + all.get(c); delete c.kr; delete c.calc; });
+}
 const decks = JSON.stringify({ decks: allDecks });
 // The first screen needs the categories' names and today's tiles, not 3,700 tiles (Round 19): a list without tiles, and one
 // file per category; the full file comes in behind it.

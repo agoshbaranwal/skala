@@ -9,911 +9,1020 @@
   "suffix": " g",
   "compactFrom": null
  },
+ "scope": "Per 100 g or 100 ml",
  "cards": [
   {
-   "id": "sugar-1",
-   "label": "Table sugar",
-   "detail": "One level teaspoon, granulated",
-   "value": 4.2,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/169655/nutrients",
-   "fact": "Really sucrose, built from glucose and fructose",
-   "factSource": "https://en.wikipedia.org/wiki/Table_sugar",
-   "as": "table sugar"
-  },
-  {
-   "id": "sugar-2",
-   "label": "Diet cola",
-   "detail": "A 355 ml can",
+   "id": "sugar-v2-1",
+   "label": "Black coffee",
+   "detail": "Brewed from ground beans, nothing added",
    "value": 0,
    "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/171876/nutrients",
-   "fact": "The diet drink era began in 1949 with La Casera in Madrid",
-   "factSource": "https://en.wikipedia.org/wiki/Diet_cola",
-   "as": "diet cola"
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/171890/nutrients",
+   "calc": "USDA brewed coffee: 0 g per 100 g, so 0 per 100 ml",
+   "fact": "Until the late 1600s, most of the world's coffee came from Yemen",
+   "factSource": "https://en.wikipedia.org/wiki/Coffee",
+   "as": "black coffee"
   },
   {
-   "id": "sugar-3",
-   "label": "Cheerios",
-   "detail": "A 28 g serving of plain oat rings",
-   "value": 1.3,
+   "id": "sugar-v2-2",
+   "label": "Egg",
+   "detail": "A whole raw hen's egg",
+   "value": 0.37,
    "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/173884/nutrients",
-   "fact": "Renamed in 1945 after a rival complained about the word oats",
-   "factSource": "https://en.wikipedia.org/wiki/Cheerios"
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/171287/nutrients",
+   "calc": "0.37 g per 100 g of whole raw egg, USDA",
+   "fact": "Chickens were most likely tamed for their eggs, before 7500 BCE",
+   "factSource": "https://en.wikipedia.org/wiki/Eggs_as_food",
+   "as": "an egg"
   },
   {
-   "id": "sugar-4",
-   "label": "Corn flakes",
-   "detail": "A 28 g serving, about a cup",
-   "value": 2.2,
+   "id": "sugar-v2-3",
+   "label": "Soy sauce",
+   "detail": "Salty dark sauce brewed from soybeans and wheat",
+   "value": 0.4,
    "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/174648/nutrients",
-   "fact": "The first ones were made from wheat by Will Kellogg in 1894",
-   "factSource": "https://en.wikipedia.org/wiki/Corn_flakes",
-   "as": "corn flakes"
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/174277/nutrients",
+   "calc": "0.4 g per 100 g (shoyu), USDA",
+   "fact": "It took its present form in China about 2,200 years ago",
+   "factSource": "https://en.wikipedia.org/wiki/Soy_sauce",
+   "as": "soy sauce"
   },
   {
-   "id": "sugar-5",
-   "label": "Chewing gum",
-   "detail": "One stick",
-   "value": 2,
+   "id": "sugar-v2-4",
+   "label": "Tahini",
+   "detail": "Sesame seed paste, as used in hummus",
+   "value": 0.49,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170189/nutrients",
+   "calc": "0.49 g per 100 g, USDA",
+   "fact": "Its name comes from the Arabic verb 'to grind', like the Arabic word for flour",
+   "factSource": "https://en.wikipedia.org/wiki/Tahini",
+   "as": "tahini"
+  },
+  {
+   "id": "sugar-v2-5",
+   "label": "Avocado",
+   "detail": "Creamy green fruit with one big stone",
+   "value": 0.66,
    "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/168771/nutrients",
-   "fact": "A 5,000 year old birch tar gum with tooth marks, found in Finland",
-   "factSource": "https://en.wikipedia.org/wiki/Chewing_gum",
-   "as": "chewing gum"
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
+   "calc": "0.66 g per 100 g of flesh, USDA",
+   "fact": "Botanically a large berry with a single big seed",
+   "factSource": "https://en.wikipedia.org/wiki/Avocado",
+   "as": "an avocado"
   },
   {
-   "id": "sugar-6",
-   "label": "Ketchup",
-   "detail": "One tablespoon",
-   "value": 3.6,
+   "id": "sugar-v2-6",
+   "label": "Rolled oats",
+   "detail": "Dry oat flakes, as used for porridge",
+   "value": 0.99,
    "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/168556/nutrients",
-   "fact": "Before tomatoes, it used oysters, mussels, grapes and walnuts",
-   "factSource": "https://en.wikipedia.org/wiki/Ketchup",
-   "as": "ketchup"
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/173904/nutrients",
+   "calc": "0.99 g per 100 g, dry, USDA",
+   "fact": "Canada and Russia lead the world in growing oats",
+   "factSource": "https://en.wikipedia.org/wiki/Oat",
+   "as": "rolled oats"
   },
   {
-   "id": "sugar-7",
-   "label": "Hard candy",
-   "detail": "One boiled sweet",
-   "value": 3.8,
+   "id": "sugar-v2-7",
+   "label": "Kimchi",
+   "detail": "Korean spicy fermented cabbage",
+   "value": 1.06,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170392/nutrients",
+   "calc": "1.06 g per 100 g, USDA",
+   "fact": "There are hundreds of kinds, each built on a different vegetable",
+   "factSource": "https://en.wikipedia.org/wiki/Kimchi",
+   "as": "kimchi"
+  },
+  {
+   "id": "sugar-v2-8",
+   "label": "Cucumber",
+   "detail": "Crisp green salad vegetable, skin on",
+   "value": 1.67,
    "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/167990/nutrients",
-   "fact": "Sugar syrup boiled to 160 °C, hence Britain's boiled sweet",
-   "factSource": "https://en.wikipedia.org/wiki/Hard_candy",
-   "as": "hard candy"
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/168409/nutrients",
+   "calc": "1.67 g per 100 g, with peel, USDA",
+   "fact": "China grows more than three quarters of the world's cucumbers",
+   "factSource": "https://en.wikipedia.org/wiki/Cucumber",
+   "as": "cucumber"
   },
   {
-   "id": "sugar-8",
-   "label": "Dried fig",
-   "detail": "One dried fig",
-   "value": 4,
-   "known": 2,
-   "source": "https://fdc.nal.usda.gov/food-details/174665/nutrients",
-   "fact": "Turkey grows about a quarter of the world's figs",
-   "factSource": "https://en.wikipedia.org/wiki/Dried_fig",
-   "as": "a dried fig"
-  },
-  {
-   "id": "sugar-9",
-   "label": "Marshmallow",
-   "detail": "One regular marshmallow",
-   "value": 4.1,
+   "id": "sugar-v2-9",
+   "label": "Lemon",
+   "detail": "Sour yellow citrus fruit, peeled",
+   "value": 2.5,
    "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/167995/nutrients",
-   "fact": "Named after the marsh mallow, a weed of damp wetlands",
-   "factSource": "https://en.wikipedia.org/wiki/Marshmallow",
-   "as": "a marshmallow"
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/167746/nutrients",
+   "calc": "2.5 g per 100 g, without peel, USDA",
+   "fact": "India and Mexico together grow almost a third of the world's lemons",
+   "factSource": "https://en.wikipedia.org/wiki/Lemon",
+   "as": "a lemon"
   },
   {
-   "id": "sugar-10",
-   "label": "Hoisin sauce",
-   "detail": "One tablespoon",
-   "value": 4.4,
-   "known": 2,
-   "source": "https://fdc.nal.usda.gov/food-details/172886/nutrients",
-   "fact": "No seafood in it, though the name means seafood in Chinese",
-   "factSource": "https://en.wikipedia.org/wiki/Hoisin_sauce",
-   "as": "hoisin sauce"
-  },
-  {
-   "id": "sugar-11",
-   "label": "Brown sugar",
-   "detail": "One level teaspoon, unpacked",
-   "value": 2.9,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/168833/nutrients",
-   "fact": "Can be made by adding molasses back into white sugar",
-   "factSource": "https://en.wikipedia.org/wiki/Brown_sugar",
-   "as": "brown sugar"
-  },
-  {
-   "id": "sugar-12",
-   "label": "Kiwi",
-   "detail": "One kiwifruit, peeled",
-   "value": 6.2,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/168153/nutrients",
-   "as": "a kiwi"
-  },
-  {
-   "id": "sugar-13",
-   "label": "Strawberries",
-   "detail": "A cup of halved strawberries",
-   "value": 7.4,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/167762/nutrients",
-   "fact": "The tiny seeds are really little fruits, each holding a seed",
-   "factSource": "https://en.wikipedia.org/wiki/Strawberries",
-   "as": "strawberries"
-  },
-  {
-   "id": "sugar-14",
-   "label": "Whole milk",
-   "detail": "A cup (244 g) of whole milk",
-   "value": 12.3,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/171265/nutrients",
-   "as": "whole milk"
-  },
-  {
-   "id": "sugar-15",
-   "label": "Watermelon",
-   "detail": "A cup of diced watermelon",
-   "value": 9.4,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/167765/nutrients",
-   "fact": "First tamed in Sudan, and grown in Egypt by 2000 BCE",
-   "factSource": "https://en.wikipedia.org/wiki/Watermelon",
-   "as": "watermelon"
-  },
-  {
-   "id": "sugar-16",
+   "id": "sugar-v2-10",
    "label": "Coconut water",
-   "detail": "A 240 ml glass",
-   "value": 6.3,
-   "known": 1,
+   "detail": "Clear liquid from inside a young coconut",
+   "value": 2.65,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://fdc.nal.usda.gov/food-details/170174/nutrients",
+   "calc": "2.61 g per 100 g; a cup (236.6 ml) weighs 240 g, so 2.65 g per 100 ml",
    "fact": "In the Philippines, young green coconut water is buko juice",
    "factSource": "https://en.wikipedia.org/wiki/Coconut_water",
    "as": "coconut water"
   },
   {
-   "id": "sugar-17",
-   "label": "Pan dulce",
-   "detail": "A slice of Mexican sweet bread",
-   "value": 7.9,
+   "id": "sugar-v2-11",
+   "label": "Naan",
+   "detail": "Soft leavened flatbread, often from a tandoor",
+   "value": 3.55,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/171845/nutrients",
+   "calc": "3.55 g per 100 g, plain, shop-bought, USDA",
+   "fact": "A tandoor's walls can reach 480 °C, so a naan bakes in minutes",
+   "factSource": "https://en.wikipedia.org/wiki/Naan",
+   "as": "naan"
+  },
+  {
+   "id": "sugar-v2-12",
+   "label": "Kombucha",
+   "detail": "Fizzy fermented sweet tea",
+   "value": 4.18,
    "known": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/167935/nutrients",
-   "fact": "They trace back to wheat Spaniards brought in the 16th century",
-   "factSource": "https://en.wikipedia.org/wiki/Pan_dulce",
-   "as": "pan dulce"
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2710509/nutrients",
+   "calc": "3.99 g per 100 g; 1 fl oz (29.57 ml) weighs 31 g, so 4.18 g per 100 ml",
+   "fact": "Named in English after a Japanese kelp tea, an unrelated drink",
+   "factSource": "https://en.wikipedia.org/wiki/Kombucha",
+   "as": "kombucha"
   },
   {
-   "id": "sugar-18",
-   "label": "Caramel sweet",
-   "detail": "One piece",
-   "value": 6.6,
-   "known": 2,
-   "source": "https://fdc.nal.usda.gov/food-details/167974/nutrients",
-   "as": "a caramel sweet"
-  },
-  {
-   "id": "sugar-19",
-   "label": "Barbecue sauce",
-   "detail": "One tablespoon, Bull's-Eye original",
-   "value": 5.6,
-   "known": 2,
-   "source": "https://fdc.nal.usda.gov/food-details/171828/nutrients",
-   "fact": "Heinz sold the first big bottled barbecue sauce, in 1940",
-   "factSource": "https://en.wikipedia.org/wiki/Barbecue_sauce",
-   "as": "barbecue sauce"
-  },
-  {
-   "id": "sugar-20",
-   "label": "Raw carrots",
-   "detail": "A cup of carrot strips or slices",
-   "value": 5.8,
+   "id": "sugar-v2-13",
+   "label": "Almonds",
+   "detail": "Whole raw almonds",
+   "value": 4.35,
    "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/170393/nutrients",
-   "fact": "The first carrots were purple or yellow; Dutch growers bred today's orange kind",
-   "factSource": "https://en.wikipedia.org/wiki/Carrot",
-   "as": "raw carrots"
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170567/nutrients",
+   "calc": "4.35 g per 100 g, USDA",
+   "fact": "Not a true nut: it is a seed, and the almond is a close cousin of the peach",
+   "factSource": "https://en.wikipedia.org/wiki/Almond",
+   "as": "almonds"
   },
   {
-   "id": "sugar-21",
-   "label": "Raw onion",
-   "detail": "A cup of chopped onion",
-   "value": 6.8,
+   "id": "sugar-v2-14",
+   "label": "Plain yogurt",
+   "detail": "Unsweetened, made with whole milk",
+   "value": 4.66,
    "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/170000/nutrients",
-   "as": "raw onion"
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/171284/nutrients",
+   "calc": "4.66 g per 100 g, USDA",
+   "fact": "Its bacteria turn milk sugar into the acid that gives it its tang",
+   "factSource": "https://en.wikipedia.org/wiki/Yogurt",
+   "as": "plain yogurt"
   },
   {
-   "id": "sugar-22",
-   "label": "Medjool date",
-   "detail": "One pitted date",
-   "value": 16,
-   "known": 2,
-   "source": "https://fdc.nal.usda.gov/food-details/168191/nutrients",
-   "fact": "About a quarter of traded dates in the world are Medjool",
-   "factSource": "https://en.wikipedia.org/wiki/Medjool_date",
-   "as": "a Medjool date"
+   "id": "sugar-v2-15",
+   "label": "Strawberries",
+   "detail": "Fresh red berries",
+   "value": 4.89,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/167762/nutrients",
+   "calc": "4.89 g per 100 g, USDA",
+   "fact": "The tiny seeds are really little fruits, each holding a seed",
+   "factSource": "https://en.wikipedia.org/wiki/Strawberry",
+   "as": "strawberries"
   },
   {
-   "id": "sugar-23",
-   "label": "Dulce de leche",
-   "detail": "A tablespoon of milk caramel spread",
-   "value": 9.5,
+   "id": "sugar-v2-16",
+   "label": "Whole milk",
+   "detail": "Full-fat cow's milk",
+   "value": 5.21,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/171265/nutrients",
+   "calc": "5.05 g per 100 g; 1 fl oz (29.57 ml) weighs 30.5 g, so 5.21 g per 100 ml",
+   "fact": "More than six billion people drink milk or eat dairy foods",
+   "factSource": "https://en.wikipedia.org/wiki/Milk",
+   "as": "whole milk"
+  },
+  {
+   "id": "sugar-v2-17",
+   "label": "White bread",
+   "detail": "Soft sliced sandwich loaf",
+   "value": 5.67,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/174924/nutrients",
+   "calc": "5.67 g per 100 g, USDA",
+   "fact": "Until the mid-1800s white flour was mostly for the rich and for feast days",
+   "factSource": "https://en.wikipedia.org/wiki/White_bread",
+   "as": "white bread"
+  },
+  {
+   "id": "sugar-v2-18",
+   "label": "Watermelon",
+   "detail": "Juicy red flesh with black seeds",
+   "value": 6.2,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/167765/nutrients",
+   "calc": "6.2 g per 100 g, USDA",
+   "fact": "First tamed in Sudan, and grown in Egypt by 2000 BCE",
+   "factSource": "https://en.wikipedia.org/wiki/Watermelon",
+   "as": "watermelon"
+  },
+  {
+   "id": "sugar-v2-19",
+   "label": "Kefir",
+   "detail": "Tangy fermented milk drink",
+   "value": 7.13,
    "known": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/173461/nutrients",
-   "fact": "Also called leche quemada, which means burnt milk",
-   "factSource": "https://en.wikipedia.org/wiki/Dulce_de_leche",
-   "as": "dulce de leche"
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2705394/nutrients",
+   "calc": "6.91 g per 100 g; 1 fl oz (29.57 ml) weighs 30.5 g, so 7.13 g per 100 ml",
+   "fact": "Traces of it were found in Bronze Age graves 3,600 years old",
+   "factSource": "https://en.wikipedia.org/wiki/Kefir",
+   "as": "kefir"
   },
   {
-   "id": "sugar-24",
-   "label": "Raisins",
-   "detail": "A mini box of raisins",
-   "value": 9.1,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/168165/nutrients",
-   "fact": "Sultanas and currants are dried grapes too",
-   "factSource": "https://en.wikipedia.org/wiki/Raisin",
-   "as": "raisins"
-  },
-  {
-   "id": "sugar-25",
-   "label": "Fruit jam",
-   "detail": "One tablespoon",
-   "value": 9.7,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/169641/nutrients",
-   "as": "fruit jam"
-  },
-  {
-   "id": "sugar-26",
-   "label": "Pineapple",
-   "detail": "A cup of pineapple chunks",
-   "value": 13.7,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/168193/nutrients",
-   "fact": "In 17th century Europe they became a symbol of luxury",
-   "factSource": "https://en.wikipedia.org/wiki/Pineapple",
-   "as": "pineapple"
-  },
-  {
-   "id": "sugar-27",
-   "label": "Maple syrup",
-   "detail": "One tablespoon",
-   "value": 12.1,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/169661/nutrients",
-   "fact": "Trees turn stored starch to sugar that rises in early spring",
-   "factSource": "https://en.wikipedia.org/wiki/Maple_syrup",
-   "as": "maple syrup"
-  },
-  {
-   "id": "sugar-28",
-   "label": "Molasses",
-   "detail": "One tablespoon",
-   "value": 14.9,
-   "known": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/168820/nutrients",
-   "fact": "Also called black treacle, left over from refining sugar",
-   "factSource": "https://en.wikipedia.org/wiki/Molasses",
-   "as": "molasses"
-  },
-  {
-   "id": "sugar-29",
-   "label": "Gummy bears",
-   "detail": "Ten gummy bears",
-   "value": 13,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/167989/nutrients",
-   "fact": "The 1922 original was the Dancing Bear, inspired by trained bears",
-   "factSource": "https://en.wikipedia.org/wiki/Gummy_bear",
-   "as": "gummy bears"
-  },
-  {
-   "id": "sugar-30",
-   "label": "Frosted Flakes",
-   "detail": "A 31 g serving of sugar-coated cereal",
-   "value": 12.2,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/172990/nutrients",
-   "fact": "Started as Sugar Frosted Flakes in 1951, sugar dropped in 1983",
-   "factSource": "https://en.wikipedia.org/wiki/Frosted_Flakes"
-  },
-  {
-   "id": "sugar-31",
-   "label": "Granola",
-   "detail": "One serving, half a cup",
-   "value": 12.6,
+   "id": "sugar-v2-20",
+   "label": "Papaya",
+   "detail": "Orange tropical fruit with black seeds",
+   "value": 7.82,
    "known": 2,
-   "source": "https://fdc.nal.usda.gov/food-details/172975/nutrients",
-   "as": "granola"
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/169926/nutrients",
+   "calc": "7.82 g per 100 g, USDA",
+   "fact": "India grows more than a third of the world's papayas",
+   "factSource": "https://en.wikipedia.org/wiki/Papaya",
+   "as": "papaya"
   },
   {
-   "id": "sugar-32",
-   "label": "Chocolate fudge sauce",
-   "detail": "Two tablespoons",
-   "value": 13.2,
+   "id": "sugar-v2-21",
+   "label": "Peach",
+   "detail": "Fuzzy-skinned summer stone fruit",
+   "value": 8.39,
    "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/168835/nutrients",
-   "fact": "A Vassar student said she made fudge a campus hit in 1888 with a 30 lb batch",
-   "factSource": "https://en.wikipedia.org/wiki/Fudge",
-   "as": "chocolate fudge sauce"
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/169928/nutrients",
+   "calc": "8.39 g per 100 g, USDA",
+   "fact": "China grows about two thirds of the world's peaches",
+   "factSource": "https://en.wikipedia.org/wiki/Peach",
+   "as": "a peach"
   },
   {
-   "id": "sugar-33",
-   "label": "Vanilla ice cream",
-   "detail": "One serving, half a cup",
-   "value": 14,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/167575/nutrients",
-   "fact": "It tastes smoky in North America and Europe, anise like in Ireland",
-   "factSource": "https://en.wikipedia.org/wiki/Vanilla_ice_cream",
-   "as": "vanilla ice cream"
-  },
-  {
-   "id": "sugar-34",
-   "label": "Fruit leather",
-   "detail": "A pack of fruit roll",
-   "value": 15.5,
-   "known": 2,
-   "source": "https://fdc.nal.usda.gov/food-details/167540/nutrients",
-   "as": "fruit leather"
-  },
-  {
-   "id": "sugar-35",
-   "label": "Frosted doughnut",
-   "detail": "One medium chocolate-frosted doughnut",
-   "value": 11.5,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/174991/nutrients",
-   "fact": "A 16-year-old on a trading ship claimed he invented the ring doughnut in 1847",
-   "factSource": "https://en.wikipedia.org/wiki/Doughnut",
-   "as": "a frosted doughnut"
-  },
-  {
-   "id": "sugar-36",
-   "label": "Banana",
-   "detail": "One medium banana",
-   "value": 14.4,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/173944/nutrients",
-   "fact": "Botanically a berry, grown on a large treelike plant",
-   "factSource": "https://en.wikipedia.org/wiki/Banana",
-   "as": "a banana"
-  },
-  {
-   "id": "sugar-37",
-   "label": "Frosted toaster pastry",
-   "detail": "One frosted fruit toaster pastry",
-   "value": 16.4,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/167927/nutrients",
-   "fact": "The first Pop-Tarts had no icing; frosted ones only came out in 1967",
-   "factSource": "https://en.wikipedia.org/wiki/Pop-Tarts",
-   "as": "a frosted toaster pastry"
-  },
-  {
-   "id": "sugar-38",
-   "label": "Orange",
-   "detail": "One large orange, peeled",
-   "value": 17.2,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/169097/nutrients",
-   "as": "an orange"
-  },
-  {
-   "id": "sugar-39",
-   "label": "Apple pie",
-   "detail": "An eighth of a 9-inch apple pie",
-   "value": 19.6,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/175011/nutrients",
-   "fact": "Recipes were first recorded in England in the 14th century",
-   "factSource": "https://en.wikipedia.org/wiki/Apple_pie",
-   "as": "apple pie"
-  },
-  {
-   "id": "sugar-40",
-   "label": "Chocolate hazelnut spread",
-   "detail": "Two tablespoons (37 g)",
-   "value": 20,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/168000/nutrients",
-   "fact": "Nutella began in 1946 as a solid block, with hazelnuts stretching scarce cocoa",
-   "factSource": "https://en.wikipedia.org/wiki/Nutella",
-   "as": "chocolate hazelnut spread"
-  },
-  {
-   "id": "sugar-41",
-   "label": "Kit Kat",
-   "detail": "A 42 g wafer bar",
-   "value": 20.4,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/167992/nutrients",
-   "fact": "The four finger bar began as a factory worker's suggestion box idea",
-   "factSource": "https://en.wikipedia.org/wiki/KitKat"
-  },
-  {
-   "id": "sugar-42",
-   "label": "Chocolate brownie",
-   "detail": "One large square",
-   "value": 20.5,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/172713/nutrients",
-   "fact": "Without chocolate, with brown sugar and vanilla, it's a blondie",
-   "factSource": "https://en.wikipedia.org/wiki/Chocolate_brownie",
-   "as": "a chocolate brownie"
-  },
-  {
-   "id": "sugar-43",
+   "id": "sugar-v2-22",
    "label": "Orange juice",
-   "detail": "A 240 ml glass, freshly squeezed",
-   "value": 20.8,
+   "detail": "Freshly squeezed, nothing added",
+   "value": 8.81,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://fdc.nal.usda.gov/food-details/169098/nutrients",
+   "calc": "8.4 g per 100 g; 1 fl oz (29.57 ml) weighs 31 g, so 8.81 g per 100 ml",
    "fact": "In British English the pulp is called juicy bits",
    "factSource": "https://en.wikipedia.org/wiki/Orange_juice",
    "as": "orange juice"
   },
   {
-   "id": "sugar-44",
-   "label": "Reese's Peanut Butter Cups",
-   "detail": "A pack of two cups",
-   "value": 21.2,
+   "id": "sugar-v2-23",
+   "label": "Corn flakes",
+   "detail": "Plain toasted corn flakes, not frosted",
+   "value": 9.44,
    "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/168763/nutrients",
-   "fact": "First called Penny Cups, because one cost a cent",
-   "factSource": "https://en.wikipedia.org/wiki/Reese%27s_Peanut_Butter_Cups"
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2708453/nutrients",
+   "calc": "9.44 g per 100 g, USDA plain corn flakes",
+   "fact": "The first ones were made from wheat by Will Kellogg in 1894",
+   "factSource": "https://en.wikipedia.org/wiki/Corn_flakes",
+   "as": "corn flakes"
   },
   {
-   "id": "sugar-45",
+   "id": "sugar-v2-24",
+   "label": "Pineapple",
+   "detail": "Fresh fruit, peeled and cored",
+   "value": 9.85,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/169124/nutrients",
+   "calc": "9.85 g per 100 g, USDA",
+   "fact": "In 17th century Europe they became a symbol of luxury",
+   "factSource": "https://en.wikipedia.org/wiki/Pineapple",
+   "as": "pineapple"
+  },
+  {
+   "id": "sugar-v2-25",
+   "label": "Coca-Cola",
+   "detail": "The original full-sugar cola",
+   "value": 10.6,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://coca-cola.com/gb/en/brands/coca-cola-original-taste",
+   "calc": "10.6 g per 100 ml on the UK label",
+   "fact": "The name comes from two first ingredients, coca leaves and kola nuts",
+   "factSource": "https://en.wikipedia.org/wiki/Coca-Cola"
+  },
+  {
+   "id": "sugar-v2-26",
+   "label": "Red Bull",
+   "detail": "Energy drink in a slim blue and silver can",
+   "value": 11,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.redbull.com/gb-en/energydrink/products/red-bull-energy-drink-ingredients-list",
+   "calc": "11 g per 100 ml on the label",
+   "fact": "Over 100 billion cans sold since it launched in 1987",
+   "factSource": "https://en.wikipedia.org/wiki/Red_Bull"
+  },
+  {
+   "id": "sugar-v2-27",
+   "label": "Fuji apple",
+   "detail": "Sweet, crisp apple, eaten with the skin",
+   "value": 11.7,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/167793/nutrients",
+   "calc": "11.7 g per 100 g, with skin, USDA",
+   "fact": "Bred in Japan from two American apples, and named after the town Fujisaki",
+   "factSource": "https://en.wikipedia.org/wiki/Fuji_(apple)",
+   "as": "a Fuji apple"
+  },
+  {
+   "id": "sugar-v2-28",
+   "label": "Banana",
+   "detail": "Ripe yellow banana, peeled",
+   "value": 12.2,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/173944/nutrients",
+   "calc": "12.2 g per 100 g, USDA",
+   "fact": "Botanically a berry, grown on a large treelike plant",
+   "factSource": "https://en.wikipedia.org/wiki/Banana",
+   "as": "a banana"
+  },
+  {
+   "id": "sugar-v2-29",
    "label": "Persimmon",
-   "detail": "One Japanese persimmon",
-   "value": 21.1,
+   "detail": "Orange autumn fruit, also called kaki",
+   "value": 12.5,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://fdc.nal.usda.gov/food-details/169941/nutrients",
+   "calc": "12.5 g per 100 g (Japanese persimmon), USDA",
    "fact": "China grows about 80% of the world's persimmons",
    "factSource": "https://en.wikipedia.org/wiki/Persimmon",
    "as": "a persimmon"
   },
   {
-   "id": "sugar-46",
-   "label": "Apple",
-   "detail": "One medium Fuji apple",
-   "value": 22.4,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/167793/nutrients",
-   "fact": "Grew in Eurasia for thousands of years before reaching America",
-   "factSource": "https://en.wikipedia.org/wiki/Apple",
-   "as": "an apple"
-  },
-  {
-   "id": "sugar-47",
-   "label": "Cranberry sauce",
-   "detail": "One slice from a can",
-   "value": 18.1,
-   "known": 2,
-   "source": "https://fdc.nal.usda.gov/food-details/173961/nutrients",
-   "fact": "First paired with turkey in the first known American cookbook, 1796",
-   "factSource": "https://en.wikipedia.org/wiki/Cranberry_sauce",
-   "as": "cranberry sauce"
-  },
-  {
-   "id": "sugar-48",
-   "label": "Grapes",
-   "detail": "One cup of seedless grapes",
-   "value": 23.4,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/174683/nutrients",
-   "fact": "People began growing them around 8,000 years ago",
-   "factSource": "https://en.wikipedia.org/wiki/Grape",
-   "as": "grapes"
-  },
-  {
-   "id": "sugar-49",
-   "label": "Apple juice",
-   "detail": "A 240 ml glass, no sugar added",
-   "value": 23.9,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/167771/nutrients",
-   "as": "apple juice"
-  },
-  {
-   "id": "sugar-50",
-   "label": "Hot chocolate",
-   "detail": "A 240 ml cup, homemade with milk",
-   "value": 24.1,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/171277/nutrients",
-   "as": "hot chocolate"
-  },
-  {
-   "id": "sugar-51",
-   "label": "Red Bull",
-   "detail": "A 250 ml can",
-   "value": 26.4,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/173210/nutrients",
-   "fact": "Over 100 billion cans sold since it launched in 1987",
-   "factSource": "https://en.wikipedia.org/wiki/Red_Bull"
-  },
-  {
-   "id": "sugar-52",
-   "label": "Monster Energy",
-   "detail": "A 240 g serving of the drink",
-   "value": 26.2,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/171935/nutrients"
-  },
-  {
-   "id": "sugar-53",
-   "label": "Cinnamon roll",
-   "detail": "One large sweet roll with raisins",
-   "value": 26.3,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/175034/nutrients",
-   "fact": "Also goes by cinnamon snail, scroll, swirl and Danish",
-   "factSource": "https://en.wikipedia.org/wiki/Cinnamon_roll",
-   "as": "a cinnamon roll"
-  },
-  {
-   "id": "sugar-54",
-   "label": "Cheesecake",
-   "detail": "A sixth of a 17 oz cake",
-   "value": 17.4,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/172711/nutrients",
-   "fact": "Goes back to ancient Greece, modern form around the 18th century",
-   "factSource": "https://en.wikipedia.org/wiki/Cheesecake",
-   "as": "cheesecake"
-  },
-  {
-   "id": "sugar-55",
-   "label": "M&M's almond",
-   "detail": "A 37 g bag of almond M&M's",
-   "value": 18.2,
-   "known": 2,
-   "source": "https://fdc.nal.usda.gov/food-details/168108/nutrients"
-  },
-  {
-   "id": "sugar-56",
-   "label": "Lemonade",
-   "detail": "A 240 ml glass",
-   "value": 28,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/171884/nutrients",
-   "as": "lemonade"
-  },
-  {
-   "id": "sugar-57",
-   "label": "Snickers",
-   "detail": "A 57 g bar",
-   "value": 28.8,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/169589/nutrients",
-   "fact": "Named after the Mars family's favourite horse",
-   "factSource": "https://en.wikipedia.org/wiki/Snickers"
-  },
-  {
-   "id": "sugar-58",
-   "label": "Fruit snacks",
-   "detail": "A 44 g pack of fruit gummies",
-   "value": 30,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/170279/nutrients",
-   "fact": "First made in the 1970s as a high energy candy for backpackers",
-   "factSource": "https://en.wikipedia.org/wiki/Fruit_snack",
-   "as": "fruit snacks"
-  },
-  {
-   "id": "sugar-59",
-   "label": "Jackfruit",
-   "detail": "A cup of jackfruit slices",
-   "value": 31.5,
-   "known": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/174687/nutrients",
-   "fact": "The tree can grow up to 30 m tall",
-   "factSource": "https://en.wikipedia.org/wiki/Jackfruit",
-   "as": "jackfruit"
-  },
-  {
-   "id": "sugar-60",
-   "label": "Fruit yogurt",
-   "detail": "A 170 g pot, nonfat",
-   "value": 32.3,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/169898/nutrients",
-   "fact": "The Danone yogurt brand is named after its founder's son, Daniel",
-   "factSource": "https://en.wikipedia.org/wiki/Danone",
-   "as": "fruit yogurt"
-  },
-  {
-   "id": "sugar-61",
-   "label": "Ginger ale",
-   "detail": "A 355 ml can",
-   "value": 32.6,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/174846/nutrients",
-   "fact": "First made in Belfast in the 1850s, by an apothecary and surgeon",
-   "factSource": "https://en.wikipedia.org/wiki/Ginger_ale",
-   "as": "ginger ale"
-  },
-  {
-   "id": "sugar-62",
-   "label": "Sprite",
-   "detail": "A 355 ml can",
-   "value": 33.1,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/173206/nutrients"
-  },
-  {
-   "id": "sugar-63",
-   "label": "Starburst chews",
-   "detail": "A 59 g pack of fruit chews",
-   "value": 34.3,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/169590/nutrients",
-   "fact": "In Britain it was called Opal Fruits from 1959 until 1998",
-   "factSource": "https://en.wikipedia.org/wiki/Starburst_(confectionery)"
-  },
-  {
-   "id": "sugar-64",
-   "label": "Milky Way",
-   "detail": "A 58 g bar",
-   "value": 34.6,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/168756/nutrients"
-  },
-  {
-   "id": "sugar-65",
-   "label": "Frozen yogurt",
-   "detail": "A cup of chocolate frozen yogurt",
-   "value": 33.5,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/168104/nutrients",
-   "as": "frozen yogurt"
-  },
-  {
-   "id": "sugar-66",
-   "label": "Cola",
-   "detail": "A 355 ml can of regular cola",
-   "value": 36.8,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/174852/nutrients",
-   "fact": "Named after the kola nut, which gives it caffeine",
-   "factSource": "https://en.wikipedia.org/wiki/Cola",
-   "as": "cola"
-  },
-  {
-   "id": "sugar-67",
-   "label": "Pomegranate",
-   "detail": "One whole pomegranate",
-   "value": 38.5,
-   "known": 2,
-   "source": "https://fdc.nal.usda.gov/food-details/169134/nutrients",
-   "fact": "First grown by ancient Iranians about 5,000 years ago",
-   "factSource": "https://en.wikipedia.org/wiki/Pomegranate",
-   "as": "a pomegranate"
-  },
-  {
-   "id": "sugar-68",
-   "label": "Root beer",
-   "detail": "A 355 ml can",
-   "value": 39.2,
-   "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/171871/nutrients",
-   "fact": "Traditionally flavoured with root bark of the sassafras tree",
-   "factSource": "https://en.wikipedia.org/wiki/Root_beer",
-   "as": "root beer"
-  },
-  {
-   "id": "sugar-69",
-   "label": "3 Musketeers",
-   "detail": "A 60 g bar",
-   "value": 40.1,
-   "known": 2,
-   "source": "https://fdc.nal.usda.gov/food-details/168767/nutrients"
-  },
-  {
-   "id": "sugar-70",
-   "label": "Arroz con leche",
-   "detail": "A restaurant serving (283 g) of Latin rice pudding",
-   "value": 43.2,
-   "known": 2,
-   "source": "https://fdc.nal.usda.gov/food-details/168063/nutrients",
-   "as": "arroz con leche"
-  },
-  {
-   "id": "sugar-71",
+   "id": "sugar-v2-30",
    "label": "Mango",
-   "detail": "A whole mango, no skin or stone",
-   "value": 45.9,
+   "detail": "Ripe flesh of the tropical fruit",
+   "value": 13.7,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://fdc.nal.usda.gov/food-details/169910/nutrients",
+   "calc": "13.7 g per 100 g, USDA",
    "fact": "Some trees still give fruit after 300 years",
    "factSource": "https://en.wikipedia.org/wiki/Mango",
    "as": "a mango"
   },
   {
-   "id": "sugar-72",
-   "label": "Skittles",
-   "detail": "A 62 g bag",
-   "value": 47,
+   "id": "sugar-v2-31",
+   "label": "Maaza",
+   "detail": "Mango fruit drink from India",
+   "value": 14.9,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://coca-cola.com/in/en/brands/maaza/products-maaza",
+   "calc": "14.9 g per 100 ml on the Indian label",
+   "fact": "Launched in 1976 as a shelf-stable take on aamras, a mango drink",
+   "factSource": "https://en.wikipedia.org/wiki/Maaza"
+  },
+  {
+   "id": "sugar-v2-32",
+   "label": "Grapes",
+   "detail": "Fresh green or red seedless grapes",
+   "value": 15.5,
    "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/168843/nutrients"
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/174683/nutrients",
+   "calc": "15.5 g per 100 g, USDA",
+   "fact": "People began growing them around 8,000 years ago",
+   "factSource": "https://en.wikipedia.org/wiki/Grape",
+   "as": "grapes"
   },
   {
-   "id": "sugar-73",
-   "label": "Lychee",
-   "detail": "A cup of fresh lychees",
-   "value": 28.9,
-   "known": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/169086/nutrients",
-   "fact": "They smell flowery, often compared to roses",
-   "factSource": "https://en.wikipedia.org/wiki/Lychee",
-   "as": "lychee"
-  },
-  {
-   "id": "sugar-74",
-   "label": "Tamarind pulp",
-   "detail": "A cup of the sour fruit pulp",
-   "value": 46.6,
-   "known": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/167763/nutrients",
-   "as": "tamarind pulp"
-  },
-  {
-   "id": "sugar-75",
-   "label": "Tamarind candy",
-   "detail": "A 14 g serving",
-   "value": 11,
-   "known": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/170281/nutrients",
-   "fact": "Its name is Arabic for 'Indian date', but the tree first grew in Africa",
-   "factSource": "https://en.wikipedia.org/wiki/Tamarind",
-   "as": "tamarind candy"
-  },
-  {
-   "id": "sugar-76",
-   "label": "Guava pastry",
-   "detail": "One pastelito",
-   "value": 14.6,
-   "known": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/167528/nutrients",
-   "fact": "Brazil's guava paste began as a stand in for quince cheese",
-   "factSource": "https://en.wikipedia.org/wiki/Guava_paste",
-   "as": "a guava pastry"
-  },
-  {
-   "id": "sugar-77",
-   "label": "Butterfinger",
-   "detail": "A 60 g bar",
-   "value": 27.5,
-   "known": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/167565/nutrients",
-   "fact": "Named in a popularity contest after it was invented in 1923",
-   "factSource": "https://en.wikipedia.org/wiki/Butterfinger"
-  },
-  {
-   "id": "sugar-78",
-   "label": "Bit-O-Honey",
-   "detail": "A 40 g pack of six chews",
-   "value": 19.2,
-   "known": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/167564/nutrients",
-   "fact": "A honey taffy with almonds, once sold as a bar in six segments",
-   "factSource": "https://en.wikipedia.org/wiki/Bit-O-Honey"
-  },
-  {
-   "id": "sugar-79",
-   "label": "Salpora de arroz",
-   "detail": "A Latin American rice-flour cookie",
-   "value": 9.2,
-   "known": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/167938/nutrients"
-  },
-  {
-   "id": "sugar-80",
-   "label": "Symphony chocolate bar",
-   "detail": "A 42 g bar of milk chocolate",
-   "value": 22.7,
-   "known": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/167984/nutrients"
-  },
-  {
-   "id": "sugar-81",
-   "label": "Raisinets",
-   "detail": "A 45 g bag of chocolate-covered raisins",
-   "value": 26.6,
-   "known": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/169587/nutrients",
-   "fact": "The first brand of chocolate covered raisins, still popular",
-   "factSource": "https://en.wikipedia.org/wiki/Raisinets"
-  },
-  {
-   "id": "sugar-82",
-   "label": "Dried lychee",
-   "detail": "One dried lychee",
-   "value": 1.7,
-   "known": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/169087/nutrients",
-   "fact": "A Tang emperor had lychees brought to the capital at great cost for his consort",
-   "factSource": "https://en.wikipedia.org/wiki/Lychee",
-   "as": "a dried lychee"
-  },
-  {
-   "id": "sugar-83",
-   "label": "Toblerone",
-   "detail": "A 35 g bar",
-   "value": 19.5,
+   "id": "sugar-v2-33",
+   "label": "Fresh figs",
+   "detail": "Soft purple fruit packed with tiny seeds",
+   "value": 16.3,
    "known": 2,
-   "source": "https://fdc.nal.usda.gov/food-details/167947/nutrients",
-   "fact": "Tobler, a founder's name, plus torrone, Italian for nougat",
-   "factSource": "https://en.wikipedia.org/wiki/Toblerone"
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/173021/nutrients",
+   "calc": "16.3 g per 100 g, USDA",
+   "fact": "Probably the first plant humans ever cultivated, before wheat",
+   "factSource": "https://en.wikipedia.org/wiki/Common_fig",
+   "as": "fresh figs"
   },
   {
-   "id": "sugar-84",
-   "label": "Plain cake doughnut",
-   "detail": "One 40 g doughnut, no glaze",
-   "value": 7.3,
+   "id": "sugar-v2-34",
+   "label": "Jackfruit",
+   "detail": "Huge spiky tropical fruit, ripe flesh",
+   "value": 19.1,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/174687/nutrients",
+   "calc": "19.1 g per 100 g, USDA",
+   "fact": "The largest tree fruit, up to 50 kg and 90 cm long",
+   "factSource": "https://en.wikipedia.org/wiki/Jackfruit",
+   "as": "jackfruit"
+  },
+  {
+   "id": "sugar-v2-35",
+   "label": "Alpen muesli",
+   "detail": "Swiss-style oats, dried fruit and nuts",
+   "value": 20,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/169075/nutrients",
+   "calc": "20 g per 100 g, USDA entry for Alpen",
+   "fact": "Created by Weetabix in England in 1971",
+   "factSource": "https://en.wikipedia.org/wiki/Alpen_(food)"
+  },
+  {
+   "id": "sugar-v2-36",
+   "label": "Ketchup",
+   "detail": "Tomato sauce in the squeezy bottle",
+   "value": 21.3,
    "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/174990/nutrients",
-   "fact": "The short spelling 'donut' first showed up in print in a book from 1900",
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/168556/nutrients",
+   "calc": "21.3 g per 100 g, USDA",
+   "fact": "Early recipes used mushrooms, oysters, mussels, grapes or walnuts",
+   "factSource": "https://en.wikipedia.org/wiki/Ketchup",
+   "as": "ketchup"
+  },
+  {
+   "id": "sugar-v2-37",
+   "label": "Glazed doughnut",
+   "detail": "Ring doughnut with a sugar glaze",
+   "value": 22.8,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/172758/nutrients",
+   "calc": "22.8 g per 100 g, USDA",
+   "fact": "A 16-year-old on a trading ship claimed he invented the ring doughnut in 1847",
    "factSource": "https://en.wikipedia.org/wiki/Doughnut",
-   "as": "a plain cake doughnut"
+   "as": "a glazed doughnut"
   },
   {
-   "id": "sugar-85",
-   "label": "Chocolate cake",
-   "detail": "A twelfth of a frosted cake",
-   "value": 55.1,
+   "id": "sugar-v2-38",
+   "label": "Dark chocolate",
+   "detail": "A bar with 70 to 85% cocoa",
+   "value": 24,
    "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/174934/nutrients",
-   "fact": "A method found in 1828 made chocolate a cheap daily snack",
-   "factSource": "https://en.wikipedia.org/wiki/Chocolate_cake",
-   "as": "chocolate cake"
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170273/nutrients",
+   "calc": "24 g per 100 g, USDA",
+   "fact": "EU rules require at least 35% cocoa solids in dark chocolate",
+   "factSource": "https://en.wikipedia.org/wiki/Dark_chocolate",
+   "as": "dark chocolate"
   },
   {
-   "id": "sugar-86",
-   "label": "McFlurry with Oreo",
-   "detail": "A regular 337 g dessert",
-   "value": 71.4,
+   "id": "sugar-v2-39",
+   "label": "Vanilla ice cream cone",
+   "detail": "Ready-made cone from the freezer",
+   "value": 25,
    "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/173304/nutrients",
-   "fact": "Its spoon has a hole in the handle so it can clip onto the mixer",
-   "factSource": "https://en.wikipedia.org/wiki/McFlurry",
-   "as": "a McFlurry with Oreo"
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2705654/nutrients",
+   "calc": "25 g per 100 g, USDA prepackaged cone",
+   "fact": "The earliest sure record is in an English cookbook from 1888",
+   "factSource": "https://en.wikipedia.org/wiki/Ice_cream_cone",
+   "as": "a vanilla ice cream cone"
   },
   {
-   "id": "sugar-87",
-   "label": "Sweetened condensed milk",
-   "detail": "A cup (306 g)",
-   "value": 166,
+   "id": "sugar-v2-40",
+   "label": "Hoisin sauce",
+   "detail": "Sweet, dark Chinese sauce, as with Peking duck",
+   "value": 27.3,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/172886/nutrients",
+   "calc": "27.3 g per 100 g, USDA",
+   "fact": "No seafood in it, though the name means seafood in Chinese",
+   "factSource": "https://en.wikipedia.org/wiki/Hoisin_sauce",
+   "as": "hoisin sauce"
+  },
+  {
+   "id": "sugar-v2-41",
+   "label": "Blueberry muffin",
+   "detail": "Shop-bought muffin dotted with berries",
+   "value": 31.5,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/172765/nutrients",
+   "calc": "31.5 g per 100 g, USDA",
+   "fact": "The word first appears in print in 1703, spelled moofin",
+   "factSource": "https://en.wikipedia.org/wiki/Muffin",
+   "as": "a blueberry muffin"
+  },
+  {
+   "id": "sugar-v2-42",
+   "label": "Barbecue sauce",
+   "detail": "Sweet, smoky sauce for grilled meat",
+   "value": 35.3,
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/171828/nutrients",
+   "calc": "35.3 g per 100 g (Bull's-Eye Original), USDA",
+   "fact": "Heinz was the first major company to bottle it, in 1940",
+   "factSource": "https://en.wikipedia.org/wiki/Barbecue_sauce",
+   "as": "barbecue sauce"
+  },
+  {
+   "id": "sugar-v2-43",
+   "label": "Chocolate brownie",
+   "detail": "Dense, fudgy chocolate square",
+   "value": 36.6,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/172713/nutrients",
+   "calc": "36.6 g per 100 g, USDA",
+   "fact": "Without chocolate, with brown sugar and vanilla, it's a blondie",
+   "factSource": "https://en.wikipedia.org/wiki/Chocolate_brownie",
+   "as": "a chocolate brownie"
+  },
+  {
+   "id": "sugar-v2-44",
+   "label": "Gulab jamun",
+   "detail": "Fried milk-dough balls in sugar syrup",
+   "value": 39,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://patient.info/nutrition/foods/gulab-jamen-jambu-retail",
+   "calc": "39 g per 100 g, shop-bought; UK food tables (CoFID 2021)",
+   "fact": "Gulab is from Persian for flower and water, for its rose syrup",
+   "factSource": "https://en.wikipedia.org/wiki/Gulab_jamun",
+   "as": "gulab jamun"
+  },
+  {
+   "id": "sugar-v2-45",
+   "label": "Oreo",
+   "detail": "Chocolate sandwich cookie with white cream",
+   "value": 41.2,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.oreo.com/products/oreo-cookie",
+   "calc": "14 g per 34 g serving (3 cookies) on the US label",
+   "fact": "First made in New York in 1912, copying the Hydrox cookie of 1908",
+   "factSource": "https://en.wikipedia.org/wiki/Oreo"
+  },
+  {
+   "id": "sugar-v2-46",
+   "label": "Haribo Goldbears",
+   "detail": "Fruit gummy bears from Germany",
+   "value": 46,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://www.haribo.com/en-gb/preview/114066",
+   "calc": "46 g per 100 g on the UK label",
+   "fact": "The 1922 original was the Dancing Bear, inspired by trained bears",
+   "factSource": "https://en.wikipedia.org/wiki/Gummy_bear"
+  },
+  {
+   "id": "sugar-v2-47",
+   "label": "Fruit jam",
+   "detail": "Fruit preserve spread on toast",
+   "value": 48.5,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/169641/nutrients",
+   "calc": "48.5 g per 100 g, USDA",
+   "fact": "In the EU, 'extra jam' must be at least 45% fruit, plain jam 35%",
+   "factSource": "https://en.wikipedia.org/wiki/Fruit_preserves",
+   "as": "fruit jam"
+  },
+  {
+   "id": "sugar-v2-48",
+   "label": "Dulce de leche",
+   "detail": "Latin American milk caramel spread",
+   "value": 49.7,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/173461/nutrients",
+   "calc": "49.7 g per 100 g, USDA",
+   "fact": "Also called leche quemada, which means burnt milk",
+   "factSource": "https://en.wikipedia.org/wiki/Dulce_de_leche",
+   "as": "dulce de leche"
+  },
+  {
+   "id": "sugar-v2-49",
+   "label": "Milk chocolate",
+   "detail": "A plain bar, no nuts or filling",
+   "value": 51.5,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/167587/nutrients",
+   "calc": "51.5 g per 100 g, USDA",
+   "fact": "Swiss chocolatier Daniel Peter made it around 1875 with Nestlé's condensed milk",
+   "factSource": "https://en.wikipedia.org/wiki/Milk_chocolate",
+   "as": "milk chocolate"
+  },
+  {
+   "id": "sugar-v2-50",
+   "label": "Sweetened condensed milk",
+   "detail": "Thick, sweet milk from a can",
+   "value": 54.4,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://fdc.nal.usda.gov/food-details/171275/nutrients",
+   "calc": "54.4 g per 100 g, USDA",
    "fact": "In 1835 English engineer William Newton added sugar to preserve it",
    "factSource": "https://en.wikipedia.org/wiki/Sweetened_condensed_milk",
    "as": "sweetened condensed milk"
   },
   {
-   "id": "sugar-88",
-   "label": "Pancake syrup",
-   "detail": "A quarter cup with butter flavour",
-   "value": 52.7,
+   "id": "sugar-v2-51",
+   "label": "Nutella",
+   "detail": "Hazelnut and cocoa spread",
+   "value": 56.3,
    "known": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/167584/nutrients",
-   "fact": "Born in the late 19th century for city dwellers missing maple",
-   "factSource": "https://en.wikipedia.org/wiki/Pancake_syrup",
-   "as": "pancake syrup"
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.nutella.com/il/en/products/nutella",
+   "calc": "56.3 g per 100 g on the label",
+   "fact": "Sold first in 1946 as a solid block, it became spreadable in 1951",
+   "factSource": "https://en.wikipedia.org/wiki/Nutella"
+  },
+  {
+   "id": "sugar-v2-52",
+   "label": "Maple syrup",
+   "detail": "Pure syrup boiled down from maple sap",
+   "value": 60.5,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/169661/nutrients",
+   "calc": "60.5 g per 100 g, USDA",
+   "fact": "Trees turn stored starch to sugar that rises in early spring",
+   "factSource": "https://en.wikipedia.org/wiki/Maple_syrup",
+   "as": "maple syrup"
+  },
+  {
+   "id": "sugar-v2-53",
+   "label": "Hard candy",
+   "detail": "Boiled sweets such as lollipops and drops",
+   "value": 62.9,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/167990/nutrients",
+   "calc": "62.9 g per 100 g, USDA",
+   "fact": "Sugar syrup boiled to 160 °C, hence Britain's boiled sweet",
+   "factSource": "https://en.wikipedia.org/wiki/Hard_candy",
+   "as": "hard candy"
+  },
+  {
+   "id": "sugar-v2-54",
+   "label": "Raisins",
+   "detail": "Dried dark grapes",
+   "value": 65.2,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/168165/nutrients",
+   "calc": "65.2 g per 100 g, USDA",
+   "fact": "Sultanas and currants are dried grapes too",
+   "factSource": "https://en.wikipedia.org/wiki/Raisin",
+   "as": "raisins"
+  },
+  {
+   "id": "sugar-v2-55",
+   "label": "Turkish delight",
+   "detail": "Soft cubes of starch jelly dusted in sugar",
+   "value": 69,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://patient.info/nutrition/foods/turkish-delight-without-nuts",
+   "calc": "69 g per 100 g, without nuts; UK food tables (CoFID 2021)",
+   "fact": "In Narnia, the White Witch uses it to win Edmund over",
+   "factSource": "https://en.wikipedia.org/wiki/Turkish_delight",
+   "as": "Turkish delight"
+  },
+  {
+   "id": "sugar-v2-56",
+   "label": "Molasses",
+   "detail": "Thick, dark, bittersweet syrup",
+   "value": 74.7,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/168820/nutrients",
+   "calc": "74.7 g per 100 g, USDA",
+   "fact": "Also called black treacle, left over from refining sugar",
+   "factSource": "https://en.wikipedia.org/wiki/Molasses",
+   "as": "molasses"
+  },
+  {
+   "id": "sugar-v2-57",
+   "label": "Golden syrup",
+   "detail": "Pale amber syrup used in British baking",
+   "value": 79,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://patient.info/nutrition/foods/syrup-golden",
+   "calc": "79 g per 100 g; UK food tables (CoFID 2021)",
+   "fact": "Guinness names the Lyle's tin, sold since 1885, the oldest branding",
+   "factSource": "https://en.wikipedia.org/wiki/Golden_syrup",
+   "as": "golden syrup"
+  },
+  {
+   "id": "sugar-v2-58",
+   "label": "Honey",
+   "detail": "Made by bees from flower nectar",
+   "value": 82.1,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/169640/nutrients",
+   "calc": "82.1 g per 100 g, USDA",
+   "fact": "Stored well it never spoils; finds millennia old were still edible",
+   "factSource": "https://en.wikipedia.org/wiki/Honey",
+   "as": "honey"
+  },
+  {
+   "id": "sugar-v2-59",
+   "label": "Jaggery",
+   "detail": "Unrefined cane sugar, known in India as gur",
+   "value": 89,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://patient.info/nutrition/foods/jaggery",
+   "calc": "89 g per 100 g; UK food tables (CoFID, 1994 supplement)",
+   "fact": "Maharashtra is India's biggest maker and eater of jaggery",
+   "factSource": "https://en.wikipedia.org/wiki/Jaggery",
+   "as": "jaggery"
+  },
+  {
+   "id": "sugar-v2-60",
+   "label": "Table sugar",
+   "detail": "White granulated sugar",
+   "value": 99.8,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/169655/nutrients",
+   "calc": "99.8 g per 100 g, USDA",
+   "fact": "Really sucrose, built from glucose and fructose",
+   "factSource": "https://en.wikipedia.org/wiki/Table_sugar",
+   "as": "table sugar"
   }
  ]
 }

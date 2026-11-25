@@ -53,9 +53,17 @@ for d in json.load(open(os.path.join(REPO, "decks", "index.json")))["decks"]:
     for c in json.load(open(os.path.join(REPO, "decks", d["file"])))["cards"]:
         FACT[c["id"]] = c.get("fact")
 KNOWN = {}
+# Round 25: Easy, Medium and Hard deal by region, from the build's tiers (kn: in · eu · us · all). This phone is in India
+# (the time zone below), so a solo game deals India's tiers; today's puzzle deals the tiers known everywhere from 30 Nov
+# 2026 (before then, the worldwide ratings, so past days keep their tiles).
+import datetime as _dt
+_built = {c["id"]: c for d in json.load(open(os.path.join(REPO, "dist", "decks.json")))["decks"] for c in d["cards"]}
 for d in json.load(open(os.path.join(REPO, "decks", "index.json")))["decks"]:
     for c in json.load(open(os.path.join(REPO, "decks", d["file"])))["cards"]:
-        KNOWN[c["id"]] = c["known"]
+        kn = _built.get(c["id"], {}).get("kn")
+        KNOWN[c["id"]] = int(kn[0]) if kn else c["known"]
+_daily_all = _dt.date.today().isoformat() >= "2026-11-30"
+DAILY_KNOWN = {i: (int(c["kn"][3]) if _daily_all and c.get("kn") else c.get("known", 1)) for i, c in _built.items()}
 
 def free_port():
     s = socket.socket(); s.bind(("127.0.0.1", 0)); p = s.getsockname()[1]; s.close(); return p
@@ -381,7 +389,7 @@ def phone_home_hints():
         extra = c.eval("return [...document.querySelectorAll('.ru-today .tx *, .ru-today .act *')].filter(e => e.children.length === 0 && e.textContent.trim()).map(e => e.textContent.trim())")
         check(len(extra) == 4 and c.eval("return document.querySelectorAll('.ru-tfan .tc').length") == 3, f"under its three tiles, today's box holds only its name, its two ends and Play {extra}")
         topics = c.eval("return [...document.querySelectorAll('.ru-homecol .ru-poster .nm')].map(b => b.textContent.trim())")
-        check(topics == ["Movies", "Sports", "Food", "Music"], f"four topics everyone knows {topics}")
+        check(topics == ["Movies", "Sports", "Music", "Food"], f"four topics everyone knows: in India Movies, Sports, Music, Food (Round 25) {topics}")
         first = c.eval("""const bar = document.querySelector('.ru-tabs').getBoundingClientRect().top;
           return ['.ru-home-title', '[data-play=daily]', '.ru-homecol .ru-poster:last-child'].map(q => document.querySelector(q).getBoundingClientRect().bottom <= bar)""")
         check(all(first), f"what the game is, today's Play and the four topics all show without scrolling {first}")
@@ -1035,7 +1043,7 @@ def phone_levels():
         check(level_now(c) == "hard", "the level is remembered after a reload")
         to_home(c); c.eval("document.querySelector('[data-play=daily]').click(); const p = document.querySelector('.ru-psheet'); if (p) { p.querySelector('.ru-psway[data-way=classic]').click(); const n = p.querySelector('.ru-pslvl[data-level=normal]'); if (n && n.getAttribute('aria-checked') !== 'true') n.click(); p.querySelector('.ru-psplay').click(); } return 1"); wait_ready(c)
         first = state(c)
-        check(all(KNOWN[t["id"]] <= 2 for t in first["line"]) and KNOWN[first["hand"]] <= 2, "the daily deals Medium's cards even when the player has chosen Hard")
+        check(all(DAILY_KNOWN[t["id"]] <= 2 for t in first["line"]) and DAILY_KNOWN[first["hand"]] <= 2, "the daily deals Medium's cards even when the player has chosen Hard")
 
 FIT_JS = """
   const out = { overV: [], overL: [], smallest: 99, total: 0 };
@@ -1148,7 +1156,7 @@ def stars_of(c):
 def phone_learning():
     """The reveal line, the notebook, practice, and missed tiles coming back."""
     with phone_c() as c:
-        touch_on(c); fresh(c); start(c, "price")
+        touch_on(c); fresh(c); start(c, "boxoffice")  # Round 25: every Price tile has a fact now; Box office keeps tiles without one
         # The bubble beside a tile holds only the tile's fact (11 Nov 2026: no "too high", no "3 times the price of"),
         # and a tile with no fact gets no bubble.
         seen = {"fact": False, "none": False}

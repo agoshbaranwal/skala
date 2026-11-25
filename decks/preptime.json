@@ -18,6 +18,11 @@
    "value": 2,
    "source": "https://www.foodnetwork.com/recipes/mimosas-recipe-1960236",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "as": "a mimosa"
   },
   {
@@ -27,6 +32,11 @@
    "value": 3,
    "source": "https://www.recipetineats.com/mojito/",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "as": "a mojito"
   },
   {
@@ -35,7 +45,12 @@
    "detail": "Japanese raw egg stirred into hot rice",
    "value": 5,
    "source": "https://www.justonecookbook.com/tamago-kake-gohan/",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "preptime-4",
@@ -44,6 +59,11 @@
    "value": 7,
    "source": "https://www.justonecookbook.com/how-to-make-soft-boiled-egg-hanjuku-tamago/",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "a soft-boiled egg"
   },
   {
@@ -53,6 +73,11 @@
    "value": 8,
    "source": "https://www.indianhealthyrecipes.com/mango-lassi-recipe/",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "as": "a mango lassi"
   },
   {
@@ -62,6 +87,11 @@
    "value": 10,
    "source": "https://www.recipetineats.com/best-ever-authentic-guacamole/",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
    "as": "guacamole"
   },
   {
@@ -70,7 +100,12 @@
    "detail": "Finely ground coffee simmered in a small pot",
    "value": 12,
    "source": "https://www.foodnetwork.com/recipes/turkish-coffee-recipe-1969668",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "preptime-8",
@@ -79,6 +114,11 @@
    "value": 15,
    "source": "https://www.justonecookbook.com/miso-soup/",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Often part of a Japanese meal of one soup and three dishes",
    "factSource": "https://en.wikipedia.org/wiki/Miso_soup",
    "as": "miso soup"
@@ -90,6 +130,11 @@
    "value": 20,
    "source": "https://www.recipetineats.com/carbonara/",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "First in print in a 1939 newspaper from the Dutch East Indies",
    "factSource": "https://en.wikipedia.org/wiki/Spaghetti_carbonara",
    "as": "spaghetti carbonara"
@@ -101,6 +146,11 @@
    "value": 25,
    "source": "https://www.recipetineats.com/lemonade-scones/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "as": "scones"
   },
   {
@@ -110,6 +160,11 @@
    "value": 30,
    "source": "https://www.recipetineats.com/chicken-pad-thai/",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "A modern dish, invented in the mid 20th century",
    "factSource": "https://en.wikipedia.org/wiki/Pad_thai"
   },
@@ -120,6 +175,11 @@
    "value": 35,
    "source": "https://thewoksoflife.com/ma-po-tofu-real-deal/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "mapo tofu"
   },
   {
@@ -128,7 +188,12 @@
    "detail": "Chewy Brazilian cheese bread balls",
    "value": 40,
    "source": "https://www.foodnetwork.com/fnk/recipes/chewy-cheesy-brazilian-cheese-bread-8066904",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "preptime-14",
@@ -137,6 +202,11 @@
    "value": 45,
    "source": "https://www.foodnetwork.com/recipes/melissa-darabian/spanish-tortilla-recipe-2118520",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "a Spanish tortilla"
   },
   {
@@ -146,6 +216,11 @@
    "value": 50,
    "source": "https://www.foodnetwork.com/recipes/marc-murphy/shakshuka-8009855",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "as": "shakshuka"
   },
   {
@@ -155,6 +230,11 @@
    "value": 55,
    "source": "https://www.koreanbapsang.com/bibimbap/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "bibimbap"
   },
   {
@@ -164,6 +244,11 @@
    "value": 60,
    "source": "https://www.kawalingpinoy.com/chicken-adobo/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "chicken adobo"
   },
   {
@@ -173,6 +258,11 @@
    "value": 70,
    "source": "https://thewoksoflife.com/laksa/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "laksa"
   },
   {
@@ -182,6 +272,11 @@
    "value": 80,
    "source": "https://www.justonecookbook.com/gyoza/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "as": "gyoza"
   },
   {
@@ -191,6 +286,11 @@
    "value": 90,
    "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/fish-and-chips-recipe-3361513",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "One of the few UK foods never rationed in the wars",
    "factSource": "https://en.wikipedia.org/wiki/Fish_and_chips",
    "as": "fish and chips"
@@ -202,6 +302,11 @@
    "value": 100,
    "source": "https://www.recipetineats.com/pavlova-recipe/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "a pavlova"
   },
   {
@@ -211,6 +316,11 @@
    "value": 120,
    "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/the-best-potato-and-cheese-pierogi-19951953",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "as": "pierogi"
   },
   {
@@ -220,6 +330,11 @@
    "value": 140,
    "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/beef-moussaka-3362440",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "moussaka"
   },
   {
@@ -229,6 +344,11 @@
    "value": 150,
    "source": "https://www.africanbites.com/ghana-jollof-rice/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "jollof rice"
   },
   {
@@ -238,6 +358,11 @@
    "value": 166,
    "source": "https://www.giallozafferano.com/recipes/Tiramisu.html",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Means pick me up in Italian",
    "factSource": "https://en.wikipedia.org/wiki/Tiramisu",
    "as": "tiramisu"
@@ -249,6 +374,11 @@
    "value": 180,
    "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/mixed-nut-honey-baklava-recipe2-1928230",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "An old poem mentions two hundred trays, some with lentils",
    "factSource": "https://en.wikipedia.org/wiki/Baklava",
    "as": "baklava"
@@ -260,6 +390,11 @@
    "value": 200,
    "source": "https://www.recipetineats.com/beef-rendang/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "beef rendang"
   },
   {
@@ -269,6 +404,11 @@
    "value": 225,
    "source": "https://www.foodnetwork.com/recipes/ina-garten/moroccan-lamb-tagine-3363647",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "a lamb tagine"
   },
   {
@@ -278,6 +418,11 @@
    "value": 250,
    "source": "https://www.foodnetwork.com/recipes/nancy-fuller/beef-wellington-2383007",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Nobody knows why it has that name, maybe the Duke of Wellington",
    "factSource": "https://en.wikipedia.org/wiki/Beef_Wellington",
    "as": "a beef Wellington"
@@ -289,6 +434,11 @@
    "value": 270,
    "source": "https://www.kingarthurbaking.com/recipes/bakers-croissants-recipe",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Crescent breads date from the Renaissance, cakes maybe antiquity",
    "factSource": "https://en.wikipedia.org/wiki/Croissant",
    "as": "croissants"
@@ -300,6 +450,11 @@
    "value": 310,
    "source": "https://www.justonecookbook.com/easy-tonkotsu-ramen-recipe/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "as": "tonkotsu ramen"
   },
   {
@@ -309,6 +464,11 @@
    "value": 330,
    "source": "https://www.giallozafferano.com/recipes/Risotto-alla-milanese-con-zafferano.html",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "as": "risotto alla milanese"
   },
   {
@@ -318,6 +478,11 @@
    "value": 360,
    "source": "https://thewoksoflife.com/pho-vietnamese-noodle-soup/",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Vietnam has its own Day of Pho, on December 12",
    "factSource": "https://en.wikipedia.org/wiki/Pho",
    "as": "pho"
@@ -329,6 +494,11 @@
    "value": 405,
    "source": "https://www.giallozafferano.com/recipes/Pizza-Margherita.html",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Sometimes folded into four and wrapped in paper",
    "factSource": "https://en.wikipedia.org/wiki/Pizza_Margherita",
    "as": "a pizza Margherita"
@@ -340,6 +510,11 @@
    "value": 440,
    "source": "https://www.foodnetwork.com/recipes/ina-garten/tres-leches-cake-with-berries-1-6565515",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "a tres leches cake"
   },
   {
@@ -349,6 +524,11 @@
    "value": 490,
    "source": "https://www.recipetineats.com/homemade-beef-stock/",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
    "as": "beef stock"
   },
   {
@@ -358,6 +538,11 @@
    "value": 530,
    "source": "https://www.foodnetwork.com/recipes/ree-drummond/jerk-chicken-3329367",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "as": "jerk chicken"
   },
   {
@@ -367,6 +552,11 @@
    "value": 610,
    "source": "https://www.indianhealthyrecipes.com/dal-makhani-recipe/",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "as": "dal makhani"
   },
   {
@@ -375,7 +565,12 @@
    "detail": "Mexican sweet bread for the Day of the Dead",
    "value": 660,
    "source": "https://www.kingarthurbaking.com/recipes/pan-de-muerto-day-of-the-dead-bread-recipe",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "preptime-40",
@@ -384,6 +579,11 @@
    "value": 745,
    "source": "https://www.indianhealthyrecipes.com/dosa-recipe-dosa-batter/",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a dosa"
   },
   {
@@ -393,6 +593,11 @@
    "value": 840,
    "source": "https://www.theclevercarrot.com/2014/01/sourdough-bread-a-beginners-guide/",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "A sourdough from about 3700 BC was dug up in Switzerland",
    "factSource": "https://en.wikipedia.org/wiki/Sourdough_bread",
    "as": "sourdough bread"
@@ -404,6 +609,11 @@
    "value": 960,
    "source": "https://thewoksoflife.com/sticky-rice-dumpling-shanghai-pork-zongzi/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "zongzi"
   },
   {
@@ -413,6 +623,11 @@
    "value": 1190,
    "source": "https://www.kingarthurbaking.com/recipes/classic-baguettes-recipe",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "In 2022 baguette know how and culture joined UNESCO heritage lists",
    "factSource": "https://en.wikipedia.org/wiki/Baguette",
    "as": "a baguette"
@@ -424,6 +639,11 @@
    "value": 1365,
    "source": "https://www.foodnetwork.com/recipes/pernil-al-horno-5458015",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "pernil"
   },
   {
@@ -433,6 +653,11 @@
    "value": 1490,
    "source": "https://www.foodnetwork.com/recipes/tyler-florence/falafel-recipe-2102638",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Mostly fava beans in Egypt, but chickpeas in the Levant",
    "factSource": "https://en.wikipedia.org/wiki/Falafel",
    "as": "falafel"
@@ -444,6 +669,11 @@
    "value": 1620,
    "source": "https://www.foodnetwork.com/recipes/tyler-florence/brazilian-feijoada-recipe-1941525",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "feijoada"
   },
   {
@@ -452,7 +682,12 @@
    "detail": "Whole duck, air-dried for crisp skin",
    "value": 1800,
    "source": "https://thewoksoflife.com/chinese-roast-duck/",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "preptime-48",
@@ -461,6 +696,11 @@
    "value": 1920,
    "source": "https://www.koreanbapsang.com/baechu-kimchi-napa-cabbage-kimchi/",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Hundreds of types, and it goes with almost every Korean meal",
    "factSource": "https://en.wikipedia.org/wiki/Kimchi",
    "as": "kimchi"
@@ -472,6 +712,11 @@
    "value": 2895,
    "source": "https://www.foodnetwork.com/recipes/ina-garten/gravlax-with-mustard-sauce-recipe-1953595",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "gravlax"
   },
   {
@@ -481,6 +726,11 @@
    "value": 3450,
    "source": "https://www.foodnetwork.com/recipes/sunny-anderson/sunnys-easy-slow-cooker-sauerbraten-3895879",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "sauerbraten"
   },
   {
@@ -490,6 +740,11 @@
    "value": 4410,
    "source": "https://www.foodnetwork.com/recipes/injera-11367318",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "injera"
   },
   {
@@ -499,6 +754,11 @@
    "value": 6490,
    "source": "https://www.foodnetwork.com/recipes/giada-de-laurentiis/limoncello-7150898",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "as": "limoncello"
   },
   {
@@ -508,6 +768,11 @@
    "value": 7710,
    "source": "https://www.foodnetwork.com/fnk/recipes/primetime-pastrami-8049756",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
    "as": "pastrami"
   },
   {
@@ -517,6 +782,11 @@
    "value": 10425,
    "source": "https://www.americastestkitchen.com/recipes/15796-brown-sugar-black-pepper-homemade-bacon",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Comes from an old Germanic word meaning back meat",
    "factSource": "https://en.wikipedia.org/wiki/Bacon",
    "as": "bacon"
@@ -528,6 +798,11 @@
    "value": 14415,
    "source": "https://www.foodnetwork.com/recipes/alton-brown/dill-pickles-recipe-1950656",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Popular claim says it began with workers building the Great Wall",
    "factSource": "https://en.wikipedia.org/wiki/Dill_pickles",
    "as": "dill pickles"
@@ -539,6 +814,11 @@
    "value": 20195,
    "source": "https://www.foodnetwork.com/recipes/homemade-red-hot-sauce-3645026",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "hot sauce"
   },
   {
@@ -548,6 +828,11 @@
    "value": 30285,
    "source": "https://www.tasteofhome.com/recipes/homemade-sauerkraut/",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Sauerkraut did not originate in Germany",
    "factSource": "https://en.wikipedia.org/wiki/Sauerkraut",
    "as": "sauerkraut"
@@ -559,6 +844,11 @@
    "value": 35280,
    "source": "https://www.foodnetwork.com/recipes/alton-brown/mango-ginger-kombucha-9874063",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Shares its name with a Japanese seaweed tea, but unrelated",
    "factSource": "https://en.wikipedia.org/wiki/Kombucha",
    "as": "kombucha"
@@ -570,6 +860,11 @@
    "value": 40335,
    "source": "https://www.emerils.com/print/129502",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "as": "preserved lemons"
   },
   {
@@ -579,6 +874,11 @@
    "value": 49020,
    "source": "https://www.justonecookbook.com/how-to-make-umeboshi/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "umeboshi"
   }
  ],

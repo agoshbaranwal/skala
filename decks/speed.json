@@ -18,6 +18,11 @@
    "value": 0.0015,
    "source": "https://en.wikipedia.org/wiki/Dwarf_seahorse",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "a dwarf seahorse"
   },
   {
@@ -27,6 +32,11 @@
    "value": 0.0019,
    "source": "https://en.wikipedia.org/wiki/Sermeq_Kujalleq",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Jakobshavn Glacier"
   },
   {
@@ -36,6 +46,11 @@
    "value": 0.0099,
    "source": "https://en.wikipedia.org/wiki/Snail_racing",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "a racing snail"
   },
   {
@@ -45,6 +60,11 @@
    "value": 0.06,
    "source": "https://en.wikipedia.org/wiki/Sunflower_sea_star",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "a sunflower sea star"
   },
   {
@@ -54,6 +74,11 @@
    "value": 0.3,
    "source": "https://en.wikipedia.org/wiki/Gal%C3%A1pagos_tortoise",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "On dry islands they're smaller with saddleback shells, long necks",
    "as": "a Galápagos tortoise"
   },
@@ -64,6 +89,11 @@
    "value": 1.5,
    "source": "https://en.wikipedia.org/wiki/Mosquito",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "as": "a malaria mosquito"
   },
   {
@@ -73,6 +103,11 @@
    "value": 2.16,
    "source": "https://en.wikipedia.org/wiki/Sloth",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Extinct ground sloths once grew as big as elephants",
    "as": "a sloth"
   },
@@ -83,6 +118,11 @@
    "value": 3.08,
    "source": "https://en.wikipedia.org/wiki/Cataglyphis_bombycina",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a Saharan silver ant"
   },
   {
@@ -92,6 +132,11 @@
    "value": 5,
    "source": "https://en.wikipedia.org/wiki/Walking",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "You vault over each stiff leg like an upside down pendulum",
    "as": "a person walking"
   },
@@ -102,6 +147,11 @@
    "value": 8.62,
    "source": "https://en.wikipedia.org/wiki/World_record_progression_50_metres_freestyle",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "a sprint swimmer"
   },
   {
@@ -111,6 +161,11 @@
    "value": 9,
    "source": "https://en.wikipedia.org/wiki/Tiger_beetle",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a tiger beetle"
   },
   {
@@ -120,6 +175,11 @@
    "value": 16,
    "source": "https://en.wikipedia.org/wiki/Dragonfly",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Each eye has nearly 24,000 parts called ommatidia",
    "as": "a dragonfly"
   },
@@ -130,6 +190,11 @@
    "value": 25,
    "source": "https://en.wikipedia.org/wiki/Elephant",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Its big ears keep its temperature steady and help it communicate",
    "as": "an elephant"
   },
@@ -140,6 +205,11 @@
    "value": 28.8,
    "source": "https://en.wikipedia.org/wiki/Raindrop",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "a raindrop"
   },
   {
@@ -149,6 +219,11 @@
    "value": 36,
    "source": "https://en.wikipedia.org/wiki/Gentoo_penguin",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "a gentoo penguin"
   },
   {
@@ -158,6 +233,11 @@
    "value": 44.72,
    "source": "https://en.wikipedia.org/wiki/Footspeed",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Top sprinters can be 80% fast-twitch muscle"
   },
   {
@@ -167,6 +247,11 @@
    "value": 48,
    "source": "https://en.wikipedia.org/wiki/Blue_whale",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Scientists think a Chile group could be a fifth subspecies",
    "as": "a blue whale"
   },
@@ -177,6 +262,11 @@
    "value": 54,
    "source": "https://en.wikipedia.org/wiki/Bumblebee",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Their nests are small, sometimes with as few as 50 bees",
    "as": "a bumblebee"
   },
@@ -187,6 +277,11 @@
    "value": 60,
    "source": "https://en.wikipedia.org/wiki/Red_kangaroo",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Australians call adult males Big Reds",
    "as": "a red kangaroo"
   },
@@ -197,6 +292,11 @@
    "value": 70,
    "source": "https://en.wikipedia.org/wiki/Common_ostrich",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It can keep running at 55 km/h for a long time",
    "as": "an ostrich"
   },
@@ -207,6 +307,11 @@
    "value": 75.6,
    "source": "https://en.wikipedia.org/wiki/Guangzhou_CTF_Finance_Centre",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "the fastest lift"
   },
   {
@@ -216,6 +321,11 @@
    "value": 83,
    "source": "https://en.wikipedia.org/wiki/Hummingbird",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "as": "a hummingbird dive"
   },
   {
@@ -225,6 +335,11 @@
    "value": 88.5,
    "source": "https://en.wikipedia.org/wiki/Pronghorn",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "a pronghorn"
   },
   {
@@ -234,6 +349,11 @@
    "value": 104,
    "source": "https://en.wikipedia.org/wiki/Cheetah",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Black streaks on their faces look like tear tracks",
    "as": "a cheetah"
   },
@@ -244,6 +364,11 @@
    "value": 111.6,
    "source": "https://en.wikipedia.org/wiki/Common_swift",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "a common swift"
   },
   {
@@ -253,6 +378,11 @@
    "value": 121,
    "source": "https://en.wikipedia.org/wiki/Vestas_Sailrocket",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the fastest sailboat"
   },
   {
@@ -262,6 +392,11 @@
    "value": 161.3,
    "source": "https://en.wikipedia.org/wiki/Shoaib_Akhtar",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "as": "a cricket ball"
   },
   {
@@ -271,6 +406,11 @@
    "value": 184,
    "source": "https://en.wikipedia.org/wiki/Slapshot",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "as": "an ice hockey puck"
   },
   {
@@ -280,6 +420,11 @@
    "value": 200,
    "source": "https://en.wikipedia.org/wiki/Parachuting",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "First well documented jump was in 1797, from a balloon over Paris",
    "as": "a skydiver"
   },
@@ -289,7 +434,12 @@
    "detail": "Roller coaster in Abu Dhabi",
    "value": 240,
    "source": "https://en.wikipedia.org/wiki/Formula_Rossa",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "speed-31",
@@ -298,6 +448,11 @@
    "value": 263,
    "source": "https://en.wikipedia.org/wiki/Fastest_recorded_tennis_serves",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The fastest serve on record isn't official",
    "as": "a tennis serve"
   },
@@ -308,6 +463,11 @@
    "value": 320,
    "source": "https://en.wikipedia.org/wiki/E5_Series_Shinkansen",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It can tilt up to 1.5 degrees to take curves at high speed",
    "as": "a Shinkansen bullet train"
   },
@@ -318,6 +478,11 @@
    "value": 389,
    "source": "https://en.wikipedia.org/wiki/Peregrine_falcon",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The most widespread bird of prey, but missing from New Zealand",
    "as": "a peregrine falcon"
   },
@@ -328,6 +493,11 @@
    "value": 408,
    "source": "https://en.wikipedia.org/wiki/Cyclone_Olivia",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "the strongest wind gust"
   },
   {
@@ -337,6 +507,11 @@
    "value": 511,
    "source": "https://en.wikipedia.org/wiki/Water_speed_record",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the water speed record"
   },
   {
@@ -346,6 +521,11 @@
    "value": 565,
    "source": "https://en.wikipedia.org/wiki/Satwiksairaj_Rankireddy",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "as": "a badminton smash"
   },
   {
@@ -355,6 +535,11 @@
    "value": 603,
    "source": "https://en.wikipedia.org/wiki/SCMaglev",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "a Japanese maglev train"
   },
   {
@@ -364,6 +549,11 @@
    "value": 800,
    "source": "https://en.wikipedia.org/wiki/Tsunami",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It can first look like a rapidly rising tide, not a breaking wave",
    "as": "a tsunami"
   },
@@ -374,6 +564,11 @@
    "value": 903,
    "source": "https://en.wikipedia.org/wiki/Airbus_A380",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Certified for up to 853 passengers, but typically seats 525",
    "as": "an airliner cruising"
   },
@@ -384,6 +579,11 @@
    "value": 1235,
    "source": "https://en.wikipedia.org/wiki/Speed_of_sound",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Sound moves almost 15 times faster through iron than air",
    "as": "sound in air"
   },
@@ -394,6 +594,11 @@
    "value": 1358,
    "source": "https://en.wikipedia.org/wiki/Parachuting",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "as": "the Baumgartner skydive"
   },
   {
@@ -402,7 +607,12 @@
    "detail": "A point on the equator turning with the planet",
    "value": 1675,
    "source": "https://en.wikipedia.org/wiki/Earth%27s_rotation",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "speed-43",
@@ -411,6 +621,11 @@
    "value": 2150,
    "source": "https://en.wikipedia.org/wiki/Concorde",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Concorde seated just four across, with 92 to 128 passengers"
   },
   {
@@ -420,6 +635,11 @@
    "value": 3530,
    "source": "https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "the SR-71 Blackbird"
   },
   {
@@ -429,6 +649,11 @@
    "value": 3680,
    "source": "https://en.wikipedia.org/wiki/Moon",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "the Moon orbiting Earth"
   },
   {
@@ -438,6 +663,11 @@
    "value": 5330,
    "source": "https://en.wikipedia.org/wiki/Speed_of_sound",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "sound in water"
   },
   {
@@ -447,6 +677,11 @@
    "value": 7274,
    "source": "https://en.wikipedia.org/wiki/North_American_X-15",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the X-15 rocket plane"
   },
   {
@@ -456,6 +691,11 @@
    "value": 21300,
    "source": "https://en.wikipedia.org/wiki/Speed_of_sound",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "sound in steel"
   },
   {
@@ -465,6 +705,11 @@
    "value": 27600,
    "source": "https://en.wikipedia.org/wiki/International_Space_Station",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It circles Earth 15.5 times a day, once every 93 minutes",
    "as": "the International Space Station"
   },
@@ -474,7 +719,12 @@
    "detail": "Record speed for humans",
    "value": 39897,
    "source": "https://en.wikipedia.org/wiki/Apollo_10",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "speed-51",
@@ -482,7 +732,12 @@
    "detail": "Its average speed along its orbit",
    "value": 47000,
    "source": "https://en.wikipedia.org/wiki/Jupiter",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "speed-52",
@@ -490,7 +745,12 @@
    "detail": "Space probe now in interstellar space",
    "value": 61000,
    "source": "https://en.wikipedia.org/wiki/Voyager_1",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "speed-53",
@@ -498,7 +758,12 @@
    "detail": "Its average speed along its orbit",
    "value": 86700,
    "source": "https://en.wikipedia.org/wiki/Mars",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "speed-54",
@@ -506,7 +771,12 @@
    "detail": "Its average speed along its orbit",
    "value": 107000,
    "source": "https://en.wikipedia.org/wiki/Earth%27s_orbit",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "speed-55",
@@ -514,7 +784,12 @@
    "detail": "Its average speed along its orbit",
    "value": 170500,
    "source": "https://en.wikipedia.org/wiki/Mercury_(planet)",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "speed-56",
@@ -523,6 +798,11 @@
    "value": 252792,
    "source": "https://en.wikipedia.org/wiki/Helios_(spacecraft)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Helios probes"
   },
   {
@@ -531,7 +811,12 @@
    "detail": "The probe passing close to the Sun",
    "value": 690000,
    "source": "https://en.wikipedia.org/wiki/Parker_Solar_Probe",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "speed-58",
@@ -539,7 +824,12 @@
    "detail": "The solar system circling the Milky Way",
    "value": 903600,
    "source": "https://en.wikipedia.org/wiki/Sun",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "speed-59",
@@ -547,7 +837,12 @@
    "detail": "Our galaxy moving against the cosmic background",
    "value": 1990000,
    "source": "https://en.wikipedia.org/wiki/Milky_Way",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "speed-60",
@@ -556,6 +851,11 @@
    "value": 1080000000,
    "source": "https://en.wikipedia.org/wiki/Speed_of_light",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "A metre is defined by light's travel in a tiny slice of a second",
    "as": "light"
   }

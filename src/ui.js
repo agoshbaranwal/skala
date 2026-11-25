@@ -551,6 +551,21 @@
   // A player in India: the phone's time zone, or a language set for India (en-IN, hi-IN).
   const INDIA_ONLY = ["bollywood"];
   App.prototype.inIndia = function () { return inIndia(); }; // Call it's India-only events (Round 24)
+  /* Round 25 (26 Nov 2026), a tester in Europe: "add the localisation not only in terms of language, but also in terms of
+   * content". Where the player is, for which tiles are familiar and which topics come first: India, Europe or the US and
+   * Canada, by the phone's time zone (as Bollywood and the cookie card already do); anywhere else, the worldwide ratings. */
+  const US_TZ = /^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Juneau|Sitka|Nome|Adak|Metlakatla|Yakutat|Boise|Detroit|Menominee|Indiana|Kentucky|North_Dakota|Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Dawson|Yellowknife|Iqaluit|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Swift_Current|Creston|Fort_Nelson|Dawson_Creek|Atikokan|Thunder_Bay|Nipigon|Rainy_River)|Pacific\/Honolulu|US\/|Canada\/)/;
+  App.prototype.region = function () {
+    if (inIndia()) return "in";
+    let tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { /* no time zone: the worldwide ratings */ }
+    if (/^Europe\//.test(tz) || /^Atlantic\/(Canary|Madeira|Azores|Faroe|Reykjavik)$/.test(tz)) return "eu";
+    return US_TZ.test(tz) ? "us" : null;
+  };
+  // Games two people share (today's puzzle, rooms) deal the tiles known everywhere, so both get the same; today's puzzles
+  // before the regions came keep the tiles they had.
+  const REGION_FROM = "2026-11-30";
+  App.prototype.sharedRegion = function (day) { return !day || day >= REGION_FROM ? "all" : null; };
   function inIndia() {
     try { if (/^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || "")) return true; } catch (e) { /* no time zone: the languages decide */ }
     return ((root.navigator && navigator.languages) || []).some((l) => /-IN$/i.test(l));
@@ -645,16 +660,20 @@
     Music: { icon: "streams", c: "#196DF4", lip: "#0F4FB8", get name() { return tx("Music"); }, get line() { return tx("Streams, views, sales"); } },
     Games: { icon: "gamesales", c: "#7C3AED", lip: "#5B21B6" },
     Celebrities: { icon: "bollywoodstars", c: "#DD2273", lip: "#A3165A" },
-    World: { icon: "area", c: "#0D8090", lip: "#095C68" },
+    World: { icon: "area", c: "#0D8090", lip: "#095C68", get name() { return tx("World"); }, get line() { return tx("Tallest, biggest, most people"); } },
     History: { icon: "landmarks", c: "#A0662B", lip: "#7A4C1E" },
-    "Nature and science": { icon: "animalweight", c: "#4F56D6", lip: "#383FB0" },
+    "Nature and science": { icon: "animalweight", c: "#4F56D6", lip: "#383FB0", get name() { return tx("Science"); }, get line() { return tx("Speed, space, animals"); } },
     "Everyday things": { icon: "price", c: "#475569", lip: "#334155" },
     "pack:cricket": { icon: "cricketruns", c: "#15803D", lip: "#0F5F2D" },
     "pack:football": { icon: "worldcupgoals", c: "#1D4ED8", lip: "#1739A6" },
     "pack:bollywood": { icon: "bollywoodyears", c: "#DB2576", lip: "#A51C59" },
     "pack:kpop": { icon: "kpopdebut", c: "#9333EA", lip: "#6E22B3" }
   };
-  const HOME_TOPICS = ["Film and TV", "Sport", "Food and drink", "Music"];
+  /* Round 25, his pick A (26 Nov 2026): the four posters are picked for where you are. India: Movies, Sports, Music, Food;
+   * Europe, the US and everywhere else: World, Sports, Movies, Science (the tester: "some nice categories are a bit hidden
+   * and some less interesting ones are very prominent"). Round 11's four were Movies, Sports, Food, Music for everyone. */
+  const HOME_BY_REGION = { in: ["Film and TV", "Sport", "Music", "Food and drink"], other: ["World", "Sport", "Film and TV", "Nature and science"] };
+  const homeDefault = (app) => HOME_BY_REGION[app.region() === "in" ? "in" : "other"];
   const WIDE = 1120;
   App.prototype.home = function () {
     this.homeWide = (this.el.clientWidth || 400) >= WIDE;
@@ -705,10 +724,11 @@
     const groups = this.groups(), count = {};
     (this.st.get("history", []) || []).forEach((x) => { const g = x && x.d && groups.find((gr) => gr.decks.some((d) => d.id === x.d)); if (g) count[g.name] = (count[g.name] || 0) + 1; });
     const played = Object.keys(count).reduce((a, k) => a + count[k], 0);
-    if (played < 3) return HOME_TOPICS;
-    const at = (k) => { const i = HOME_TOPICS.indexOf(k); return i < 0 ? 99 : i; }; // a tie keeps the usual order
+    const HOME = homeDefault(this);
+    if (played < 3) return HOME;
+    const at = (k) => { const i = HOME.indexOf(k); return i < 0 ? 99 : i; }; // a tie keeps the usual order
     const liked = Object.keys(count).sort((a, b) => count[b] - count[a] || at(a) - at(b)).slice(0, 4);
-    return liked.concat(HOME_TOPICS.filter((k) => liked.indexOf(k) < 0)).slice(0, 4);
+    return liked.concat(HOME.filter((k) => liked.indexOf(k) < 0)).slice(0, 4);
   };
   // A long word ("Erscheinungsjahre") gets a little smaller rather than broken in two, in every language; again once the fonts are in.
   App.prototype.fitPosters = function () {
@@ -723,9 +743,9 @@
 
   // Every topic: the subjects, then the four fan packs. The four on the home keep their short names everywhere.
   App.prototype.topicList = function () {
-    const groups = this.groups().map((g) => ({ key: g.name, name: HOME_TOPICS.indexOf(g.name) >= 0 ? TOPICS[g.name].name : tx(g.name), decks: g.decks }));
+    const groups = this.groups().map((g) => ({ key: g.name, name: TOPICS[g.name] && TOPICS[g.name].name ? TOPICS[g.name].name : tx(g.name), decks: g.decks }));
     const packs = this.packs().map((p) => ({ key: "pack:" + p.id, name: tx(p.name), decks: p.decks }));
-    const first = HOME_TOPICS.map((k) => groups.find((g) => g.key === k)).filter(Boolean);
+    const first = homeDefault(this).map((k) => groups.find((g) => g.key === k)).filter(Boolean);
     return first.concat(groups.filter((g) => first.indexOf(g) < 0), packs);
   };
   // A topic's poster: its colour, its picture breaking out of the corner, its name; on the home, a line of what's in it.
@@ -890,11 +910,17 @@
     "mvviews", "ytsubs", "worldcupgoals", "cricketruns", "area", "weight", "birthdays", "films", "songs", "distance", "animalweight",
     "temperature", "space", "olympics", "nbapoints", "tours", "albumsales", "networth", "elevation", "rivers", "duration"];
   const easeOf = (d) => { const i = EASY.indexOf(d.id); if (i >= 0) return i; const n = d.count || (d.cards || []).length || 1; const k = d.known1 !== undefined ? d.known1 : (d.cards || []).filter((c) => c.known === 1).length; return 100 + Math.round(100 * (1 - k / n)); };
-  const byEase = (list) => list.slice().sort((a, b) => easeOf(a) - easeOf(b));
+  // Round 25: inside a topic, the categories your region knows well come first, those it barely knows last (a deck's fam:
+  // how many of its tiles are well known there, in hundredths); within a band, what your region knows MORE than the others
+  // do comes first (cricket in India, the NBA in the US, football clubs in Europe), then his 10 Nov order above.
+  const band = (d, r) => { const f = r && d.fam ? d.fam[r] : undefined; return f === undefined ? 1 : f >= 30 ? 0 : f >= 10 ? 1 : 2; };
+  const own = (d, r) => { if (!r || !d.fam || d.fam[r] === undefined) return 0; const o = ["in", "eu", "us"].filter((x) => x !== r); return d.fam[r] - (d.fam[o[0]] + d.fam[o[1]]) / 2; };
+  const byEase = (list, r) => list.slice().sort((a, b) => band(a, r) - band(b, r) || own(b, r) - own(a, r) || easeOf(a) - easeOf(b));
   App.prototype.groups = function () {
     const order = (this.o.groupOrder || GROUP_ORDER).slice();
     this.decks.forEach((d) => { const g = d.group || "More"; if (order.indexOf(g) < 0) order.push(g); });
-    return order.map((g, i) => ({ name: g, i: i, decks: byEase(this.decks.filter((d) => (d.group || "More") === g)) })).filter((g) => g.decks.length);
+    const r = this.region();
+    return order.map((g, i) => ({ name: g, i: i, decks: byEase(this.decks.filter((d) => (d.group || "More") === g), r) })).filter((g) => g.decks.length);
   };
   /* The fan packs (his picks, 10 Nov 2026: "Cricket, Bollywood, Football, K-pop"): each its own tab next to Sport, and a
    * link (?pack=cricket) that opens on it, to share where those fans gather. */
@@ -1103,7 +1129,7 @@
   App.prototype.dailyPeek = function (day, deck) {
     if (!(deck && deck.cards && deck.cards.length)) return [];
     try {
-      const g = E.createGame(deck, { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id)), length: this.o.dailyLength, level: "normal" });
+      const g = E.createGame(deck, { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id)), length: this.o.dailyLength, level: "normal", region: this.sharedRegion(day) });
       const out = [g.line[0].card];
       if (g.hand) { out.push(g.hand); E.place(g, g.line.filter((e) => e.card.value < g.hand.value).length); if (g.hand) out.push(g.hand); }
       return out.every(Boolean) ? out : [];
@@ -1560,9 +1586,9 @@
     this.moves = [];
     this.stopLives = o.lives || 0;
     this.g = E.createGame(deck, daily
-      ? { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id + (this.lvl === "normal" ? "" : ":" + this.lvl))), length: this.o.dailyLength, level: this.lvl }
+      ? { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id + (this.lvl === "normal" ? "" : ":" + this.lvl))), length: this.o.dailyLength, level: this.lvl, region: this.sharedRegion(day) }
       : {
-        rand: o.rand || Math.random, level: this.lvl, length: o.length, lives: o.lives, order: o.order,
+        rand: o.rand || Math.random, level: this.lvl, length: o.length, lives: o.lives, order: o.order, region: o.room || o.rand ? "all" : this.region(), // a seed means a shared game (a room, its World Tour stops)
         avoid: o.avoid || (fresh ? this.st.get("seen:" + deck.id + ":" + this.lvl, []) : []),
         due: fresh ? this.dueFor(deck.id) : []
       });
@@ -2012,9 +2038,12 @@
   // Eight categories, spread across the regions, no two alike.
   App.prototype.pickStops = function (rand) {
     const groups = {}, r = rand || Math.random;
-    this.decks.slice().sort((a, b) => (rand ? (a.id < b.id ? -1 : 1) : 0)).map((d) => [r(), d]).sort((a, b) => a[0] - b[0]).forEach(([, d]) => { (groups[d.group || "More"] = groups[d.group || "More"] || []).push(d); });
+    // A shared tour (a seed: a room) picks only from the categories everyone has: the India-only ones (Bollywood) aren't on
+    // a phone elsewhere, so a tour between India and Europe went to different stops (found in Round 25's room test).
+    const pool = rand ? this.decks.filter((d) => !(d.packs || []).some((p) => INDIA_ONLY.indexOf(p) >= 0)) : this.decks;
+    pool.slice().sort((a, b) => (rand ? (a.id < b.id ? -1 : 1) : 0)).map((d) => [r(), d]).sort((a, b) => a[0] - b[0]).forEach(([, d]) => { (groups[d.group || "More"] = groups[d.group || "More"] || []).push(d); });
     const names = Object.keys(groups).sort().map((n) => [r(), n]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), out = [];
-    for (let i = 0; out.length < Math.min(TOUR_STOPS, this.decks.length); i++) {
+    for (let i = 0; out.length < Math.min(TOUR_STOPS, pool.length); i++) {
       const list = groups[names[i % names.length]];
       if (list.length) out.push(list.pop());
     }

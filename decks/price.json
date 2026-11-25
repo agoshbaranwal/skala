@@ -11,57 +11,47 @@
  },
  "cards": [
   {
-   "id": "price-1",
-   "label": "US postage stamp",
-   "detail": "A US first-class letter stamp",
-   "value": 0.82,
-   "source": "https://pe.usps.com/text/dmm300/Notice123.htm",
+   "id": "price-v2-1",
+   "label": "iCloud+ 50 GB plan",
+   "detail": "Apple's smallest storage upgrade, US monthly price",
+   "value": 0.99,
    "known": 2,
-   "as": "a US postage stamp"
-  },
-  {
-   "id": "price-2",
-   "label": "Costco hot dog combo",
-   "detail": "Hot dog and a drink at the food court",
-   "value": 1.5,
-   "source": "https://www.wdbj7.com/2026/04/29/costcos-iconic-150-hot-dog-combo-debuts-new-change-first-time-decades/",
-   "known": 2,
-   "as": "a Costco hot dog combo"
-  },
-  {
-   "id": "price-3",
-   "label": "Powerball ticket",
-   "detail": "One basic play in the US lottery",
-   "value": 2,
-   "source": "https://en.wikipedia.org/wiki/Powerball",
-   "known": 2,
-   "as": "a Powerball ticket"
-  },
-  {
-   "id": "price-4",
-   "label": "New York subway ride",
-   "detail": "One ride at the base fare",
-   "value": 3,
-   "source": "https://en.wikipedia.org/wiki/New_York_City_Subway",
-   "known": 2,
-   "as": "a New York subway ride"
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://support.apple.com/en-us/108047",
+   "fact": "In India the same plan costs 75 rupees a month",
+   "as": "an iCloud+ 50 GB plan"
   },
   {
    "id": "price-5",
    "label": "Raspberry Pi Pico",
    "detail": "Tiny programmable computer board",
    "value": 4,
-   "source": "https://en.wikipedia.org/wiki/Raspberry_Pi",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Raspberry_Pi",
+   "fact": "Raspberry Pi is the best-selling British computer of all time",
    "as": "a Raspberry Pi Pico"
   },
   {
    "id": "price-6",
    "label": "Big Mac",
    "detail": "One burger at a US McDonald's",
-   "value": 6.12,
-   "source": "https://mashed.com/2192511/mcdonalds-big-mac-cost",
+   "value": 6.22,
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
    "fact": "Its creator said he just copied Big Boy's double-decker",
    "factSource": "https://en.wikipedia.org/wiki/Big_Mac",
    "as": "a Big Mac"
@@ -71,16 +61,29 @@
    "label": "Netflix with ads",
    "detail": "Cheapest US monthly plan",
    "value": 8.99,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://www.thewrap.com/industry-news/business/netflix-price-increase-2026",
-   "known": 1
+   "fact": "It started in 1998 by renting out DVDs by post",
+   "factSource": "https://en.wikipedia.org/wiki/Netflix"
   },
   {
    "id": "price-8",
    "label": "Cinema ticket",
    "detail": "Average in the US and Canada, in 2024",
    "value": 11.31,
-   "source": "https://www.worldatlas.com/society/how-much-are-movie-tickets-around-the-world.html",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.worldatlas.com/society/how-much-are-movie-tickets-around-the-world.html",
+   "fact": "In El Salvador a cinema ticket costs well under $1 on average",
    "as": "a cinema ticket"
   },
   {
@@ -88,8 +91,13 @@
    "label": "Spotify Premium",
    "detail": "Monthly plan for one person in the US",
    "value": 12.99,
-   "source": "https://en.wikipedia.org/wiki/Spotify",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Spotify",
    "fact": "Over 100 million songs, 8 million podcasts, 800,000 audiobooks"
   },
   {
@@ -97,26 +105,74 @@
    "label": "ChatGPT Plus",
    "detail": "OpenAI's popular monthly paid plan",
    "value": 20,
-   "source": "https://dupple.com/learn/chatgpt-plus-vs-pro",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://dupple.com/learn/chatgpt-plus-vs-pro",
    "fact": "It hit 100 million monthly users in two months",
    "factSource": "https://en.wikipedia.org/wiki/ChatGPT_Plus"
+  },
+  {
+   "id": "price-v2-2",
+   "label": "Olympics ticket in Los Angeles",
+   "detail": "The cheapest seat at the next Summer Games",
+   "value": 28,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://la28.org/en/newsroom/la28-announces-tickets-and-hospitality-packages-go-on-sale-for-olympic-games-in-2026-and-paralympic-games-in-2027.html",
+   "fact": "The first Games since 1948 to build nothing new and permanent",
+   "as": "an Olympics ticket in Los Angeles"
+  },
+  {
+   "id": "price-v2-3",
+   "label": "Angkor Wat day pass",
+   "detail": "One-day entry to Cambodia's great temple complex",
+   "value": 37,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.angkorenterprise.gov.kh/en/available-tickets",
+   "fact": "It was built as a Hindu temple and later became Buddhist",
+   "factSource": "https://en.wikipedia.org/wiki/Angkor_Wat",
+   "as": "an Angkor Wat day pass"
   },
   {
    "id": "price-11",
    "label": "Mario Kart World",
    "detail": "Racing game for Nintendo's newest console",
    "value": 79.99,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Mario_Kart_World",
-   "known": 2
+   "fact": "Up to 24 players can race at once, twice the old limit"
   },
   {
    "id": "price-12",
    "label": "Bhutan tourist fee",
    "detail": "Charged per night to most foreign visitors",
    "value": 100,
-   "source": "https://en.wikipedia.org/wiki/Tourism_in_Bhutan",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Tourism_in_Bhutan",
+   "fact": "Only 287 tourists visited Bhutan in 1974, its first open year",
    "as": "the Bhutan tourist fee"
   },
   {
@@ -124,8 +180,14 @@
    "label": "Galápagos park fee",
    "detail": "Entry for one adult foreign visitor",
    "value": 200,
-   "source": "https://galapagosconservation.org.uk/galapagos-national-park-entry-fee-increase-2024/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://galapagosconservation.org.uk/galapagos-national-park-entry-fee-increase-2024/",
+   "fact": "The fee doubled in 2024, its first rise since 1998",
    "as": "the Galápagos park fee"
   },
   {
@@ -133,8 +195,13 @@
    "label": "AirPods Pro",
    "detail": "Apple's noise-cancelling earbuds, new",
    "value": 249,
-   "source": "https://www.apple.com/shop/product/MFHP4LL/A/airpods-pro-3",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.apple.com/shop/product/MFHP4LL/A/airpods-pro-3",
    "fact": "The first AirPods that can track your heart rate",
    "factSource": "https://en.wikipedia.org/wiki/AirPods_Pro"
   },
@@ -143,8 +210,13 @@
    "label": "Nintendo Switch 2",
    "detail": "US list price of the console",
    "value": 499.99,
-   "source": "https://en.wikipedia.org/wiki/Nintendo_Switch_2",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Nintendo_Switch_2",
    "fact": "Its controllers can also work like a computer mouse"
   },
   {
@@ -152,16 +224,28 @@
    "label": "PlayStation 5",
    "detail": "The disc model at its US list price",
    "value": 649.99,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://www.notebookcheck.net/PS5-and-Xbox-hit-record-low-U-S-sales-amid-console-price-hikes-Switch-2-emerges-stronger.1330141.0.html",
-   "known": 1
+   "fact": "Sony had shipped 100 million of them by November 2026",
+   "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
   },
   {
    "id": "price-17",
    "label": "iPhone 18 Pro",
    "detail": "A new one with the base storage",
    "value": 1199,
-   "source": "https://www.apple.com/shop/buy-iphone/iphone-17",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.apple.com/shop/buy-iphone/iphone-17",
    "fact": "The first Pro shown without a regular model beside it",
    "factSource": "https://en.wikipedia.org/wiki/IPhone_18_Pro",
    "as": "an iPhone 18 Pro"
@@ -171,28 +255,31 @@
    "label": "MacBook Air",
    "detail": "Apple's thin laptop, base model",
    "value": 1299,
-   "source": "https://www.apple.com/shop/buy-mac/macbook-air",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.apple.com/shop/buy-mac/macbook-air",
    "fact": "Sold as the world's thinnest notebook, at just 19 mm",
    "factSource": "https://en.wikipedia.org/wiki/MacBook_Air",
    "as": "a MacBook Air"
-  },
-  {
-   "id": "price-19",
-   "label": "Peloton exercise bike",
-   "detail": "Indoor bike with a screen, new",
-   "value": 1695,
-   "source": "https://www.onepeloton.com/bike",
-   "known": 2,
-   "as": "a Peloton exercise bike"
   },
   {
    "id": "price-20",
    "label": "iPhone Duo",
    "detail": "Apple's folding phone, new",
    "value": 1999,
-   "source": "https://www.apple.com/shop/buy-iphone/iphone-17",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.apple.com/shop/buy-iphone/iphone-17",
+   "fact": "Opened up, its inner screen measures 7.6 inches",
+   "factSource": "https://en.wikipedia.org/wiki/IPhone_Duo",
    "as": "an iPhone Duo"
   },
   {
@@ -200,26 +287,59 @@
    "label": "Apple Vision Pro",
    "detail": "Mixed-reality headset, new",
    "value": 3699,
-   "source": "https://www.apple.com/shop/buy-vision/apple-vision-pro",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.apple.com/shop/buy-vision/apple-vision-pro",
+   "fact": "A screen on the front shows the wearer's eyes to people nearby",
+   "factSource": "https://en.wikipedia.org/wiki/Apple_Vision_Pro",
    "as": "an Apple Vision Pro"
+  },
+  {
+   "id": "price-v2-4",
+   "label": "World Cup final ticket",
+   "detail": "Best seat at the 2026 football final, launch price",
+   "value": 6730,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup",
+   "fact": "At the 2022 World Cup the top ticket cost about $1,607",
+   "as": "a World Cup final ticket"
   },
   {
    "id": "price-22",
    "label": "BYD Seagull",
    "detail": "A small Chinese electric car, base price in China",
    "value": 10300,
-   "source": "https://electrek.co/2026/05/11/byd-upgrades-cheapest-ev-with-lidar-still-starts-at-13k/",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://electrek.co/2026/05/11/byd-upgrades-cheapest-ev-with-lidar-still-starts-at-13k/",
+   "fact": "In Europe the same car is sold as the Dolphin Surf",
    "as": "a BYD Seagull"
   },
   {
    "id": "price-23",
    "label": "Rolex Submariner",
-   "detail": "A new Swiss diving watch",
+   "detail": "A Swiss diving watch, the model with a date",
    "value": 11350,
-   "source": "https://www.loupe.watch/watch-guides/rolex-price-increase-2026",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.loupe.watch/watch-guides/rolex-price-increase-2026",
    "fact": "The first watch waterproof down to 100 metres",
    "factSource": "https://en.wikipedia.org/wiki/Rolex_Submariner",
    "as": "a Rolex Submariner"
@@ -229,8 +349,14 @@
    "label": "Everest climbing permit",
    "detail": "Nepal's spring fee for one foreign climber",
    "value": 15000,
-   "source": "https://www.smithsonianmag.com/smart-news/the-price-to-climb-mount-everest-will-rise-to-15000-this-year-180985926/",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://kathmandupost.com/money/2026/05/06/everest-permits-steady-but-revenue-climbs-to-record",
+   "fact": "In 2026 a Sherpa guide set out for his record 32nd summit",
    "as": "an Everest climbing permit"
   },
   {
@@ -238,8 +364,14 @@
    "label": "Unitree G1 robot",
    "detail": "A new Chinese humanoid robot",
    "value": 16000,
-   "source": "https://en.wikipedia.org/wiki/Unitree_Robotics",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Unitree_Robotics",
+   "fact": "Its joints are driven by up to 43 separate motors",
    "as": "a Unitree G1 robot"
   },
   {
@@ -247,9 +379,14 @@
    "label": "Toyota Corolla",
    "detail": "A Japanese family car, base model",
    "value": 24620,
-   "source": "https://www.caranddriver.com/toyota/corolla",
    "known": 1,
-   "fact": "Corolla means small crown in Latin",
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.caranddriver.com/toyota/corolla",
+   "fact": "The best-selling car name of all time, ahead of the VW Beetle",
    "factSource": "https://en.wikipedia.org/wiki/Toyota_Corolla",
    "as": "a Toyota Corolla"
   },
@@ -258,56 +395,93 @@
    "label": "Tesla Model 3",
    "detail": "An American electric car, base model",
    "value": 38630,
-   "source": "https://www.caranddriver.com/tesla/model-3",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.caranddriver.com/tesla/model-3",
    "fact": "The first electric car to pass 1 million sales",
    "factSource": "https://en.wikipedia.org/wiki/Tesla_Model_3",
    "as": "a Tesla Model 3"
   },
   {
-   "id": "price-28",
-   "label": "Ford pickup truck",
-   "detail": "A base-model F-150",
-   "value": 40905,
-   "source": "https://www.caranddriver.com/ford/f-150",
+   "id": "price-v2-5",
+   "label": "Toyota Land Cruiser",
+   "detail": "A Japanese off-road SUV, base model",
+   "value": 59775,
    "known": 2,
-   "as": "a Ford pickup truck"
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.caranddriver.com/toyota/land-cruiser",
+   "fact": "Toyota's longest-running line of models, made since 1951",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Land_Cruiser",
+   "as": "a Toyota Land Cruiser"
   },
   {
    "id": "price-29",
    "label": "A year at Harvard",
-   "detail": "Tuition, housing and fees for one student",
+   "detail": "Tuition, housing, food and fees for one student",
    "value": 91634,
-   "source": "https://registrar.fas.harvard.edu/tuition-and-fees",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.thecrimson.com/article/2026/6/29/harvard-sticker-price-inflation/",
+   "fact": "Students from families earning under $200,000 pay no tuition",
    "as": "a year at Harvard"
-  },
-  {
-   "id": "price-30",
-   "label": "Met Gala ticket",
-   "detail": "One seat at New York's fashion ball, in 2026",
-   "value": 100000,
-   "source": "https://en.wikipedia.org/wiki/Met_Gala",
-   "known": 3,
-   "as": "a Met Gala ticket"
   },
   {
    "id": "price-31",
    "label": "Porsche sports car",
    "detail": "A German 911 Carrera, base model",
    "value": 137850,
-   "source": "https://www.caranddriver.com/porsche/911",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.caranddriver.com/porsche/911",
+   "fact": "It was first called the 901 until Peugeot objected",
+   "factSource": "https://en.wikipedia.org/wiki/Porsche_911",
    "as": "a Porsche sports car"
+  },
+  {
+   "id": "price-v2-6",
+   "label": "Ferrari sports car",
+   "detail": "An Italian Amalfi coupé, base model",
+   "value": 266810,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.caranddriver.com/ferrari/amalfi",
+   "fact": "Enzo Ferrari sold and raced Alfa Romeos before starting his firm",
+   "factSource": "https://en.wikipedia.org/wiki/Ferrari",
+   "as": "a Ferrari sports car"
   },
   {
    "id": "price-32",
    "label": "Rolls-Royce Phantom",
    "detail": "A new British luxury car, base model",
    "value": 555350,
-   "source": "https://www.caranddriver.com/rolls-royce/phantom",
    "known": 1,
-   "fact": "Each one was only started once the order was placed",
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.caranddriver.com/rolls-royce/phantom",
+   "fact": "The Phantom name dates from 1925, the longest-used car name",
    "factSource": "https://en.wikipedia.org/wiki/Rolls-Royce_Phantom",
    "as": "a Rolls-Royce Phantom"
   },
@@ -316,8 +490,14 @@
    "label": "Virgin Galactic seat",
    "detail": "One ticket to the edge of space",
    "value": 750000,
-   "source": "https://en.wikipedia.org/wiki/Virgin_Galactic",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Virgin_Galactic",
+   "fact": "Branson was the first company founder to fly to space on his own ship",
    "as": "a Virgin Galactic seat"
   },
   {
@@ -325,8 +505,15 @@
    "label": "Rimac Nevera",
    "detail": "A Croatian electric hypercar, base price",
    "value": 2200000,
-   "source": "https://evspecs.org/price/rimac/nevera",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://evspecs.org/price/rimac/nevera",
+   "fact": "In 2023 it set the Nürburgring lap record for production EVs",
+   "factSource": "https://en.wikipedia.org/wiki/Rimac_Nevera",
    "as": "a Rimac Nevera"
   },
   {
@@ -334,68 +521,131 @@
    "label": "Bugatti Tourbillon",
    "detail": "A French hypercar, limited run",
    "value": 4100000,
-   "source": "https://en.wikipedia.org/wiki/Bugatti_Tourbillon",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Bugatti_Tourbillon",
+   "fact": "It pairs a V16 engine with three electric motors",
    "as": "a Bugatti Tourbillon"
   },
   {
-   "id": "price-36",
-   "label": "Super Bowl advert",
-   "detail": "One half-minute slot on US TV",
-   "value": 8000000,
-   "source": "https://en.wikipedia.org/wiki/Super_Bowl_commercials",
-   "known": 2,
-   "as": "a Super Bowl advert"
-  },
-  {
-   "id": "price-37",
-   "label": "Mickey Mantle card",
-   "detail": "Rare baseball card sold at auction in 2022",
-   "value": 12600000,
-   "source": "https://en.wikipedia.org/wiki/Mickey_Mantle",
-   "known": 3,
-   "as": "a Mickey Mantle card"
+   "id": "price-v2-7",
+   "label": "Messi's World Cup shirts",
+   "detail": "Six he wore in 2022, sold together in 2023",
+   "value": 7800000,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://www.foxsports.com/articles/soccer/set-of-6-messi-world-cup-shirts-sells-for-78-million-at-auction-in-new-york",
+   "fact": "Part of the money was set aside for a children's hospital project in Barcelona"
   },
   {
    "id": "price-38",
    "label": "Stradivarius violin",
    "detail": "The Lady Blunt, sold at auction in 2011",
    "value": 15900000,
-   "source": "https://en.wikipedia.org/wiki/Lady_Blunt_Stradivarius",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Lady_Blunt_Stradivarius",
+   "fact": "It is named after Lady Anne Blunt, Lord Byron's granddaughter",
    "as": "a Stradivarius violin"
+  },
+  {
+   "id": "price-v2-8",
+   "label": "Magna Carta copy",
+   "detail": "A 1297 copy of England's famous charter, sold in 2007",
+   "value": 21300000,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Magna_Carta",
+   "fact": "Australia bought another 1297 copy in 1952 for just £12,500",
+   "as": "a Magna Carta copy"
   },
   {
    "id": "price-39",
    "label": "Love Is in the Bin",
    "detail": "Half-shredded Banksy, sold in 2021",
    "value": 25300000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Love_Is_in_the_Bin",
-   "known": 3
+   "fact": "Three years after its 2018 sale it fetched about 18 times more"
   },
   {
    "id": "price-40",
    "label": "Codex Leicester",
    "detail": "Leonardo notebook bought by Bill Gates in 1994",
    "value": 30800000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Codex_Leicester",
-   "known": 3
+   "fact": "Leonardo wrote it in mirror script, from right to left"
+  },
+  {
+   "id": "price-v2-9",
+   "label": "Golden Gate Bridge",
+   "detail": "San Francisco's famous bridge, cost to build",
+   "value": 35000000,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.goldengate.org/bridge/history-research/bridge-construction/construction/",
+   "fact": "The US Navy wanted it painted in black and yellow stripes",
+   "factSource": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+   "as": "the Golden Gate Bridge"
   },
   {
    "id": "price-41",
    "label": "Apex the stegosaurus",
    "detail": "Dinosaur fossil sold at auction in 2024",
    "value": 44600000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Apex_(dinosaur)",
-   "known": 3
+   "fact": "It is the largest Stegosaurus skeleton known"
   },
   {
    "id": "price-42",
    "label": "Gulfstream private jet",
    "detail": "The G650, a long-range jet, list price in 2023",
    "value": 68500000,
-   "source": "https://en.wikipedia.org/wiki/Gulfstream_G650/G700/G800",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Gulfstream_G650/G700/G800",
+   "fact": "Its long-range version flew Singapore to Tucson nonstop in 2019",
    "as": "a Gulfstream private jet"
   },
   {
@@ -403,8 +653,14 @@
    "label": "Falcon 9 launch",
    "detail": "One SpaceX rocket launch",
    "value": 74000000,
-   "source": "https://en.wikipedia.org/wiki/Falcon_9",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Falcon_9",
+   "fact": "A single booster has flown as many as 37 times",
    "as": "a Falcon 9 launch"
   },
   {
@@ -412,8 +668,13 @@
    "label": "Airbus airliner",
    "detail": "An A320neo at list price in 2018",
    "value": 110600000,
-   "source": "https://en.wikipedia.org/wiki/Airbus_A320neo_family",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Airbus_A320neo_family",
    "fact": "15% to 20% more fuel efficient than the jets before it",
    "as": "an Airbus airliner"
   },
@@ -422,8 +683,14 @@
    "label": "Mercedes Uhlenhaut Coupé",
    "detail": "Rare racing-based car, sold in 2022",
    "value": 142000000,
-   "source": "https://en.wikipedia.org/wiki/Mercedes-Benz_300_SLR",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Mercedes-Benz_300_SLR",
+   "fact": "In its day it was the fastest road car in the world",
    "as": "a Mercedes Uhlenhaut Coupé"
   },
   {
@@ -431,16 +698,28 @@
    "label": "Shot Sage Blue Marilyn",
    "detail": "Andy Warhol portrait, sold in 2022",
    "value": 195000000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Shot_Marilyns",
-   "known": 3
+   "fact": "Warhol let an artist shoot them, thinking she meant with a camera"
   },
   {
    "id": "price-47",
    "label": "Boeing Dreamliner",
    "detail": "A 787-9 at list price in 2019",
    "value": 292500000,
-   "source": "https://en.wikipedia.org/wiki/Boeing_787_Dreamliner",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Boeing_787_Dreamliner",
+   "fact": "The first airliner built mainly from composite materials",
    "as": "a Boeing Dreamliner"
   },
   {
@@ -448,8 +727,14 @@
    "label": "Bird's Nest stadium",
    "detail": "Beijing's Olympic stadium, cost to build",
    "value": 428000000,
-   "source": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
+   "fact": "It hosted both the 2008 Summer and the 2022 Winter Olympics",
    "as": "the Bird's Nest stadium"
   },
   {
@@ -457,16 +742,43 @@
    "label": "Salvator Mundi",
    "detail": "Leonardo da Vinci painting, sold in 2017",
    "value": 450300000,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
-   "known": 2
+   "fact": "In 1958 it sold for £45, credited to one of Leonardo's pupils",
+   "factSource": "https://en.wikipedia.org/wiki/Salvator_Mundi_(painting)"
+  },
+  {
+   "id": "price-v2-10",
+   "label": "Instagram",
+   "detail": "The photo app, bought by Facebook in 2012",
+   "value": 1000000000,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Instagram",
+   "fact": "It began as Burbn, an app for checking in at places"
   },
   {
    "id": "price-50",
    "label": "Grand Egyptian Museum",
    "detail": "Near the Giza pyramids, cost to build",
    "value": 1200000000,
-   "source": "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum",
+   "fact": "The world's largest museum devoted to a single civilisation",
    "as": "the Grand Egyptian Museum"
   },
   {
@@ -474,26 +786,29 @@
    "label": "Burj Khalifa",
    "detail": "Dubai skyscraper, cost to build",
    "value": 1500000000,
-   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
    "fact": "Some of its steel came from a demolished East Berlin building",
    "as": "the Burj Khalifa"
-  },
-  {
-   "id": "price-52",
-   "label": "Allegiant Stadium",
-   "detail": "Las Vegas football stadium, cost to build",
-   "value": 1900000000,
-   "source": "https://en.wikipedia.org/wiki/Allegiant_Stadium",
-   "known": 3
   },
   {
    "id": "price-53",
    "label": "Shanghai Tower",
    "detail": "China's tallest building, cost to build",
    "value": 2400000000,
-   "source": "https://en.wikipedia.org/wiki/Shanghai_Tower",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Shanghai_Tower",
+   "fact": "Its lifts were the world's fastest until 2017",
    "as": "the Shanghai Tower"
   },
   {
@@ -501,25 +816,28 @@
    "label": "Apple Park",
    "detail": "Apple's ring-shaped headquarters, cost to build",
    "value": 5000000000,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Apple_Park",
-   "known": 2
-  },
-  {
-   "id": "price-55",
-   "label": "Boston Celtics",
-   "detail": "Sale price of the NBA team in 2025",
-   "value": 6100000000,
-   "source": "https://en.wikipedia.org/wiki/Boston_Celtics",
-   "known": 3,
-   "as": "the Boston Celtics"
+   "fact": "The media nicknamed its ring-shaped building the spaceship"
   },
   {
    "id": "price-56",
    "label": "Large Hadron Collider",
    "detail": "The CERN particle accelerator, its budget",
    "value": 9000000000,
-   "source": "https://en.wikipedia.org/wiki/Large_Hadron_Collider",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Large_Hadron_Collider",
+   "fact": "Its ring tunnel is 27 km round and up to 175 m underground",
    "as": "the Large Hadron Collider"
   },
   {
@@ -527,8 +845,14 @@
    "label": "James Webb telescope",
    "detail": "NASA's space telescope, total cost",
    "value": 10000000000,
-   "source": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+   "fact": "Its main mirror is made of 18 gold-plated segments",
    "as": "the James Webb telescope"
   },
   {
@@ -536,8 +860,14 @@
    "label": "Hong Kong–Macau bridge",
    "detail": "Sea crossing in China, cost to build",
    "value": 18800000000,
-   "source": "https://en.wikipedia.org/wiki/Hong_Kong%E2%80%93Zhuhai%E2%80%93Macau_Bridge",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Hong_Kong%E2%80%93Zhuhai%E2%80%93Macau_Bridge",
+   "fact": "55 km of bridges, an undersea tunnel and four artificial islands",
    "as": "the Hong Kong–Macau bridge"
   },
   {
@@ -545,17 +875,42 @@
    "label": "Three Gorges Dam",
    "detail": "China's giant river dam, cost to build",
    "value": 31765000000,
-   "source": "https://en.wikipedia.org/wiki/Three_Gorges_Dam",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Three_Gorges_Dam",
+   "fact": "The world's largest power station by installed capacity",
    "as": "the Three Gorges Dam"
+  },
+  {
+   "id": "price-v2-11",
+   "label": "Twitter",
+   "detail": "The social network, bought by Elon Musk in 2022",
+   "value": 44000000000,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Acquisition_of_Twitter_by_Elon_Musk",
+   "fact": "The deal valued each share at $54.20"
   },
   {
    "id": "price-60",
    "label": "International Space Station",
    "detail": "Total cost of the orbiting lab, up to 2010",
    "value": 150000000000,
-   "source": "https://en.wikipedia.org/wiki/International_Space_Station",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/International_Space_Station",
    "fact": "It's as big as a full-sized football field",
    "as": "the International Space Station"
   }

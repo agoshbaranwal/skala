@@ -18,6 +18,11 @@
    "value": 1,
    "source": "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "as": "the Benz Patent-Motorwagen"
   },
   {
@@ -27,6 +32,11 @@
    "value": 3,
    "source": "https://www.autoevolution.com/moto/vespa-98-1946.html",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "as": "the original Vespa scooter"
   },
   {
@@ -36,6 +46,11 @@
    "value": 4,
    "source": "https://en.wikipedia.org/wiki/Peel_P50",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a Peel P50"
   },
   {
@@ -45,6 +60,11 @@
    "value": 8,
    "source": "https://en.wikipedia.org/wiki/Hero_Splendor",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a Hero Splendor"
   },
   {
@@ -54,6 +74,11 @@
    "value": 9,
    "source": "https://en.wikipedia.org/wiki/Citro%C3%ABn_2CV",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "a Citroën 2CV"
   },
   {
@@ -63,6 +88,11 @@
    "value": 12,
    "source": "https://en.wikipedia.org/wiki/Wright_Flyer",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Its wings were covered in the cotton used for women's underwear",
    "as": "the Wright Flyer"
   },
@@ -73,6 +103,11 @@
    "value": 16,
    "source": "https://en.wikipedia.org/wiki/Tata_Ace",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a Tata Ace"
   },
   {
@@ -82,6 +117,11 @@
    "value": 20,
    "source": "https://en.wikipedia.org/wiki/Ford_Model_T",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Mass production cut it from $780 in 1910 to $290 by 1924",
    "as": "a Ford Model T"
   },
@@ -92,6 +132,11 @@
    "value": 23,
    "source": "https://en.wikipedia.org/wiki/Ferguson_TE20",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a Ferguson TE20 tractor"
   },
   {
@@ -101,6 +146,11 @@
    "value": 26,
    "source": "https://en.wikipedia.org/wiki/Trabant",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "a Trabant"
   },
   {
@@ -110,6 +160,11 @@
    "value": 34,
    "source": "https://en.wikipedia.org/wiki/Mini",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "as": "the original Mini"
   },
   {
@@ -119,6 +174,11 @@
    "value": 37,
    "source": "https://en.wikipedia.org/wiki/Tata_Nano",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "It launched at just ₹100,000, aimed at motorcycle and scooter riders",
    "as": "a Tata Nano"
   },
@@ -129,6 +189,11 @@
    "value": 40,
    "source": "https://en.wikipedia.org/wiki/Ford_Model_A_(1927%E2%80%931931)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "a Ford Model A"
   },
   {
@@ -138,6 +203,11 @@
    "value": 47,
    "source": "https://en.wikipedia.org/wiki/Royal_Enfield_Interceptor_650",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a Royal Enfield Interceptor"
   },
   {
@@ -147,6 +217,11 @@
    "value": 50,
    "source": "https://en.wikipedia.org/wiki/Land_Rover_Series",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "as": "a Land Rover Series I"
   },
   {
@@ -156,6 +231,11 @@
    "value": 65,
    "source": "https://en.wikipedia.org/wiki/Piper_J-3_Cub",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "a Piper J-3 Cub"
   },
   {
@@ -165,6 +245,11 @@
    "value": 75,
    "source": "https://en.wikipedia.org/wiki/Citro%C3%ABn_DS",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "a Citroën DS"
   },
   {
@@ -174,6 +259,11 @@
    "value": 91,
    "source": "https://bmw-motorrad.co.uk/en/models/heritage/r18-2024.html",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "a BMW R 18"
   },
   {
@@ -183,6 +273,11 @@
    "value": 108,
    "source": "https://en.wikipedia.org/wiki/Volkswagen_Golf_Mk1",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Sold as the Rabbit in the US and the Caribe in Mexico",
    "as": "a Volkswagen Golf GTI"
   },
@@ -193,6 +288,11 @@
    "value": 115,
    "source": "https://en.wikipedia.org/wiki/Mazda_MX-5_(NA)",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "It became the best selling sports car in the world",
    "as": "a Mazda MX-5"
   },
@@ -203,6 +303,11 @@
    "value": 130,
    "source": "https://en.wikipedia.org/wiki/DMC_DeLorean",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Only about 9,000 were built, yet Back to the Future made it famous",
    "as": "a DeLorean DMC-12"
   },
@@ -213,6 +318,11 @@
    "value": 180,
    "source": "https://en.wikipedia.org/wiki/Cessna_172",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "a Cessna Skyhawk"
   },
   {
@@ -222,6 +332,11 @@
    "value": 201,
    "source": "https://en.wikipedia.org/wiki/BYD_Atto_3",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "a BYD Atto 3"
   },
   {
@@ -231,6 +346,11 @@
    "value": 223,
    "source": "https://en.wikipedia.org/wiki/Spirit_of_St._Louis",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "the Spirit of St. Louis"
   },
   {
@@ -240,6 +360,11 @@
    "value": 265,
    "source": "https://en.wikipedia.org/wiki/Jaguar_E-Type",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Enzo Ferrari supposedly called it the most beautiful car ever made",
    "as": "a Jaguar E-Type"
   },
@@ -250,6 +375,11 @@
    "value": 326,
    "source": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_H2",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "a Kawasaki Ninja H2R"
   },
   {
@@ -259,6 +389,11 @@
    "value": 370,
    "source": "https://en.wikipedia.org/wiki/Lamborghini_Countach",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "First shown in 1971 at Geneva as a concept called the LP500",
    "as": "a Lamborghini Countach"
   },
@@ -269,6 +404,11 @@
    "value": 400,
    "source": "https://en.wikipedia.org/wiki/Bell_206",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a Bell JetRanger"
   },
   {
@@ -278,6 +418,11 @@
    "value": 471,
    "source": "https://en.wikipedia.org/wiki/Ferrari_F40",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Nigel Mansell's sold for a record £1 million in 1990",
    "as": "a Ferrari F40"
   },
@@ -288,6 +433,11 @@
    "value": 562,
    "source": "https://en.wikipedia.org/wiki/Nissan_GT-R",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "One of the first production cars with launch control",
    "as": "a Nissan GT-R"
   },
@@ -298,6 +448,11 @@
    "value": 618,
    "source": "https://en.wikipedia.org/wiki/McLaren_F1",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The last series-built road car to win the Le Mans 24 Hours",
    "as": "a McLaren F1"
   },
@@ -308,6 +463,11 @@
    "value": 690,
    "source": "https://en.wikipedia.org/wiki/Lamborghini_Aventador",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "5,000 built by March 2016, Lamborghini's second best seller",
    "as": "a Lamborghini Aventador"
   },
@@ -318,6 +478,11 @@
    "value": 769,
    "source": "https://en.wikipedia.org/wiki/Volvo_FH",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3
+   },
    "as": "a Volvo FH16 truck"
   },
   {
@@ -327,6 +492,11 @@
    "value": 850,
    "source": "https://en.wikipedia.org/wiki/Caterpillar_D11",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "a Caterpillar D11"
   },
   {
@@ -336,6 +506,11 @@
    "value": 987,
    "source": "https://en.wikipedia.org/wiki/Bugatti_Veyron",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Top Gear named it car of the decade for the 2000s",
    "as": "a Bugatti Veyron"
   },
@@ -346,6 +521,11 @@
    "value": 1100,
    "source": "https://en.wikipedia.org/wiki/Big_Bud_747",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Big Bud tractor"
   },
   {
@@ -355,6 +535,11 @@
    "value": 1341,
    "source": "https://en.wikipedia.org/wiki/Koenigsegg_Agera",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a Koenigsegg One:1"
   },
   {
@@ -364,6 +549,11 @@
    "value": 1479,
    "source": "https://en.wikipedia.org/wiki/Bugatti_Chiron",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Named after Louis Chiron, a racing driver from Monaco",
    "as": "a Bugatti Chiron"
   },
@@ -374,6 +564,11 @@
    "value": 1888,
    "source": "https://en.wikipedia.org/wiki/Rimac_Nevera",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a Rimac Nevera"
   },
   {
@@ -382,7 +577,12 @@
    "detail": "The first ship driven by steam turbines",
    "value": 2100,
    "source": "https://en.wikipedia.org/wiki/Turbinia",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "horsepower-41",
@@ -391,6 +591,11 @@
    "value": 2400,
    "source": "https://en.wikipedia.org/wiki/Douglas_DC-3",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a Douglas DC-3"
   },
   {
@@ -400,6 +605,11 @@
    "value": 2600,
    "source": "https://en.wikipedia.org/wiki/Indian_locomotive_class_WDM-2",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "as": "an Indian WDM-2 locomotive"
   },
   {
@@ -409,6 +619,11 @@
    "value": 3200,
    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a Class 66 locomotive"
   },
   {
@@ -418,6 +633,11 @@
    "value": 4300,
    "source": "https://en.wikipedia.org/wiki/EMD_SD70_series",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "an EMD SD70ACe locomotive"
   },
   {
@@ -427,6 +647,11 @@
    "value": 4600,
    "source": "https://en.wikipedia.org/wiki/BelAZ_75710",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a BelAZ giant dump truck"
   },
   {
@@ -436,6 +661,11 @@
    "value": 5500,
    "source": "https://en.wikipedia.org/wiki/ATR_72",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "an ATR 72 airliner"
   },
   {
@@ -445,6 +675,11 @@
    "value": 6290,
    "source": "https://en.wikipedia.org/wiki/Union_Pacific_Big_Boy",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Union Pacific Big Boy"
   },
   {
@@ -454,6 +689,11 @@
    "value": 8600,
    "source": "https://en.wikipedia.org/wiki/Siemens_Vectron",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a Siemens Vectron"
   },
   {
@@ -463,6 +703,11 @@
    "value": 11000,
    "source": "https://en.wikipedia.org/wiki/Top_Fuel",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "a Top Fuel dragster"
   },
   {
@@ -472,6 +717,11 @@
    "value": 15000,
    "source": "https://en.wikipedia.org/wiki/Kuznetsov_NK-12",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a Kuznetsov NK-12 engine"
   },
   {
@@ -481,6 +731,11 @@
    "value": 16414,
    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_373",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "as": "the original Eurostar train"
   },
   {
@@ -490,6 +745,11 @@
    "value": 22800,
    "source": "https://en.wikipedia.org/wiki/Mil_Mi-26",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "a Mil Mi-26 helicopter"
   },
   {
@@ -499,6 +759,11 @@
    "value": 55000,
    "source": "https://en.wikipedia.org/wiki/Rocketdyne_F-1",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "a Saturn V F-1 turbopump"
   },
   {
@@ -507,7 +772,12 @@
    "detail": "Record-breaking Cunard liner, as launched",
    "value": 68000,
    "source": "https://en.wikipedia.org/wiki/RMS_Mauretania_(1906)",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "horsepower-55",
@@ -516,6 +786,11 @@
    "value": 80000,
    "source": "https://en.wikipedia.org/wiki/Arktika_(2016_icebreaker)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Arktika icebreaker"
   },
   {
@@ -524,7 +799,12 @@
    "detail": "Giant container ship's single main engine",
    "value": 107390,
    "source": "https://en.wikipedia.org/wiki/Emma_M%C3%A6rsk",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "horsepower-57",
@@ -533,6 +813,11 @@
    "value": 157000,
    "source": "https://en.wikipedia.org/wiki/Queen_Mary_2",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "An ocean liner needs 40% more steel than a standard cruise ship"
   },
   {
@@ -542,6 +827,11 @@
    "value": 240000,
    "source": "https://en.wikipedia.org/wiki/SS_United_States",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the SS United States"
   },
   {
@@ -551,6 +841,11 @@
    "value": 37000000,
    "source": "https://www.nasa.gov/news-release/nasa-2004-news-releases-21",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "They could be throttled from 67% to 109% in one-percent steps",
    "factSource": "https://en.wikipedia.org/wiki/Space_Shuttle_main_engines",
    "as": "the Space Shuttle main engines"

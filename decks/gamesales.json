@@ -15,7 +15,12 @@
    "detail": "Survive and build in a world of blocks, 2011",
    "value": 425000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "gamesales-2",
@@ -23,7 +28,12 @@
    "detail": "Heists and chaos in Los Santos, 2013",
    "value": 230000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "gamesales-3",
@@ -32,6 +42,11 @@
    "value": 87000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Over eight years to make, and one of the most expensive ever",
    "factSource": "https://en.wikipedia.org/wiki/Red_Dead_Redemption_2"
   },
@@ -42,6 +57,11 @@
    "value": 82900000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Free with the Wii in most places, but not Japan or Korea",
    "factSource": "https://en.wikipedia.org/wiki/Wii_Sports"
   },
@@ -52,6 +72,11 @@
    "value": 79990000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Some sections let you drive up walls and on ceilings",
    "factSource": "https://en.wikipedia.org/wiki/Mario_Kart_8"
   },
@@ -62,6 +87,11 @@
    "value": 75000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Began as mods by Brendan Greene, known online as PlayerUnknown",
    "factSource": "https://en.wikipedia.org/wiki/PUBG:_Battlegrounds"
   },
@@ -71,7 +101,12 @@
    "detail": "2D sandbox adventure, 2011",
    "value": 70000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-8",
@@ -80,6 +115,11 @@
    "value": 65000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Set in a fantasy world based on Slavic folklore",
    "factSource": "https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt"
   },
@@ -90,6 +130,11 @@
    "value": 58000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Bowser was still King Koopa and the princess was Toadstool",
    "factSource": "https://en.wikipedia.org/wiki/Super_Mario_Bros."
   },
@@ -100,6 +145,11 @@
    "value": 50290000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Development started in 2012, right after New Leaf came out",
    "factSource": "https://en.wikipedia.org/wiki/Animal_Crossing:_New_Horizons"
   },
@@ -110,6 +160,11 @@
    "value": 47440000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "First came out in Japan as Pocket Monsters Red and Green",
    "factSource": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow"
   },
@@ -119,7 +174,12 @@
    "detail": "A fitness game with a balance board, 2007",
    "value": 43800000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "gamesales-13",
@@ -128,6 +188,11 @@
    "value": 40000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Set a century before the Harry Potter books",
    "factSource": "https://en.wikipedia.org/wiki/Hogwarts_Legacy"
   },
@@ -138,6 +203,11 @@
    "value": 37380000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Online racing ended when Nintendo shut its service in May 2014",
    "factSource": "https://en.wikipedia.org/wiki/Mario_Kart_Wii"
   },
@@ -148,6 +218,11 @@
    "value": 35000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Game_Boy_video_games",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "About 220 versions on at least 70 platforms",
    "factSource": "https://en.wikipedia.org/wiki/Tetris"
   },
@@ -157,7 +232,12 @@
    "detail": "Motion-controlled sports sequel, 2009",
    "value": 33140000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "gamesales-17",
@@ -166,6 +246,11 @@
    "value": 30000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "You can cross its six main areas on a steed named Torrent",
    "factSource": "https://en.wikipedia.org/wiki/Elden_Ring"
   },
@@ -175,7 +260,12 @@
    "detail": "Chinese myth action game, 2024",
    "value": 28000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-19",
@@ -183,7 +273,12 @@
    "detail": "Military first-person shooter, 2011",
    "value": 26500000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   }
   },
   {
    "id": "gamesales-20",
@@ -191,7 +286,12 @@
    "detail": "Physics sandbox for PC, 2006",
    "value": 25560000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-21",
@@ -199,7 +299,12 @@
    "detail": "Truck-driving simulator from Czechia, 2012",
    "value": 22000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_PC_games",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-22",
@@ -207,7 +312,12 @@
    "detail": "Fantasy role-playing game from Belgium, 2023",
    "value": 20000000,
    "source": "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-23",
@@ -215,7 +325,12 @@
    "detail": "Monster-hunting action game, 2021",
    "value": 19300000,
    "source": "https://www.capcom.co.jp/ir/english/business/million.html",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-24",
@@ -223,7 +338,12 @@
    "detail": "A motion-controlled sports game, 2022",
    "value": 18320000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_Switch_video_games",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "gamesales-25",
@@ -231,7 +351,12 @@
    "detail": "Side-scrolling platformer, 2023",
    "value": 17440000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_Switch_video_games",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "gamesales-26",
@@ -239,7 +364,12 @@
    "detail": "Survival horror remake, 2023",
    "value": 16000000,
    "source": "https://www.capcom.co.jp/ir/english/business/million.html",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "gamesales-27",
@@ -248,6 +378,11 @@
    "value": 15300000,
    "source": "https://en.wikipedia.org/wiki/Final_Fantasy_VII",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Started on Super Nintendo, tried on Nintendo 64, then PlayStation"
   },
   {
@@ -256,7 +391,12 @@
    "detail": "Sci-fi first-person shooter, 2007",
    "value": 14500000,
    "source": "https://en.wikipedia.org/wiki/Halo_3",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "gamesales-29",
@@ -264,7 +404,12 @@
    "detail": "Paint-splatting team shooter, 2017",
    "value": 13600000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_Switch_video_games",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-30",
@@ -273,6 +418,11 @@
    "value": 11910000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_64_video_games",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Took twenty months, and the team began with the camera system",
    "factSource": "https://en.wikipedia.org/wiki/Super_Mario_64"
   },
@@ -282,7 +432,12 @@
    "detail": "Racing simulator, 1997",
    "value": 10850000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_PlayStation_video_games",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "gamesales-32",
@@ -290,7 +445,12 @@
    "detail": "Medieval role-playing game from Czechia, 2018",
    "value": 10000000,
    "source": "https://en.wikipedia.org/wiki/Kingdom_Come:_Deliverance",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-33",
@@ -298,7 +458,12 @@
    "detail": "Gothic action role-playing game, 2015",
    "value": 9300000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_PlayStation_4_video_games",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-34",
@@ -306,7 +471,12 @@
    "detail": "3D fighting game, 1997",
    "value": 8300000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_PlayStation_video_games",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-35",
@@ -314,7 +484,12 @@
    "detail": "Turn-based fantasy RPG from France, 2025",
    "value": 8000000,
    "source": "https://en.wikipedia.org/wiki/Clair_Obscur:_Expedition_33",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-36",
@@ -322,7 +497,12 @@
    "detail": "3D action-adventure, 1998",
    "value": 7600000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_64_video_games",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "gamesales-37",
@@ -330,7 +510,12 @@
    "detail": "One-on-one fighting game, 2023",
    "value": 7200000,
    "source": "https://www.capcom.co.jp/ir/english/business/million.html",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "gamesales-38",
@@ -339,6 +524,11 @@
    "value": 6820000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_PlayStation_video_games",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Started out as a character called Willy the Wombat",
    "factSource": "https://en.wikipedia.org/wiki/Crash_Bandicoot"
   },
@@ -348,7 +538,12 @@
    "detail": "Remade island adventure, 2019",
    "value": 6460000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_Switch_video_games",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "gamesales-40",
@@ -356,7 +551,12 @@
    "detail": "Cartoon-style run-and-gun, 2017",
    "value": 6000000,
    "source": "https://en.wikipedia.org/wiki/Cuphead",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-41",
@@ -364,7 +564,12 @@
    "detail": "Crossover fighting game, 1999",
    "value": 5550000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_64_video_games",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "gamesales-42",
@@ -372,7 +577,12 @@
    "detail": "Detective role-playing game from Estonia, 2019",
    "value": 5000000,
    "source": "https://en.wikipedia.org/wiki/Disco_Elysium",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-43",
@@ -380,7 +590,12 @@
    "detail": "Cute co-op platformer, 2018",
    "value": 4380000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_Switch_video_games",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "gamesales-44",
@@ -388,7 +603,12 @@
    "detail": "God game, 1989",
    "value": 4000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_PC_games",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-45",
@@ -396,7 +616,12 @@
    "detail": "3D platformer with a bear and bird, 1998",
    "value": 3650000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_64_video_games",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-46",
@@ -404,7 +629,12 @@
    "detail": "Factory-building strategy, 2016",
    "value": 3500000,
    "source": "https://en.wikipedia.org/wiki/Factorio",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-47",
@@ -412,7 +642,12 @@
    "detail": "Watercolour puzzle-platformer from Spain, 2018",
    "value": 3000000,
    "source": "https://en.wikipedia.org/wiki/Gris_(video_game)",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-48",
@@ -420,7 +655,12 @@
    "detail": "The Atari 2600 game of the film, 1982",
    "value": 2600000,
    "source": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial_(video_game)",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "gamesales-49",
@@ -428,7 +668,12 @@
    "detail": "God game for PC, 2001",
    "value": 2000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_PC_games",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-50",
@@ -436,7 +681,12 @@
    "detail": "Mountain-climbing platformer, 2018",
    "value": 1700000,
    "source": "https://en.wikipedia.org/wiki/Celeste_(video_game)",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-51",
@@ -444,7 +694,12 @@
    "detail": "Open-world Dreamcast adventure, 1999",
    "value": 1200000,
    "source": "https://en.wikipedia.org/wiki/Shenmue_(video_game)",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "gamesales-52",
@@ -452,7 +707,12 @@
    "detail": "Mischievous goose puzzle game, 2019",
    "value": 1000000,
    "source": "https://en.wikipedia.org/wiki/Untitled_Goose_Game",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   }
  ]
 }

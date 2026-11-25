@@ -16,7 +16,12 @@
    "detail": "2000 Mexican drama of three linked stories",
    "value": 20900000,
    "source": "https://en.wikipedia.org/wiki/Amores_perros",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "boxoffice-2",
@@ -24,7 +29,12 @@
    "detail": "1998 German race-against-time thriller",
    "value": 23700000,
    "source": "https://en.wikipedia.org/wiki/Run_Lola_Run",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "boxoffice-3",
@@ -32,7 +42,12 @@
    "detail": "2002 Brazilian crime drama in Rio",
    "value": 30600000,
    "source": "https://en.wikipedia.org/wiki/City_of_God_(2002_film)",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "boxoffice-4",
@@ -40,7 +55,12 @@
    "detail": "2004 British zombie comedy",
    "value": 38700000,
    "source": "https://en.wikipedia.org/wiki/Shaun_of_the_Dead",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-5",
@@ -48,7 +68,12 @@
    "detail": "1982 neo-noir sci-fi",
    "value": 41800000,
    "source": "https://en.wikipedia.org/wiki/Blade_Runner",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-6",
@@ -56,7 +81,12 @@
    "detail": "2004 offbeat teen comedy",
    "value": 46100000,
    "source": "https://en.wikipedia.org/wiki/Napoleon_Dynamite",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-7",
@@ -64,7 +94,12 @@
    "detail": "1988 Japanese cyberpunk anime",
    "value": 49000000,
    "source": "https://en.wikipedia.org/wiki/Akira_(1988_film)",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "boxoffice-8",
@@ -72,7 +107,12 @@
    "detail": "1985 teen detention drama",
    "value": 52100000,
    "source": "https://en.wikipedia.org/wiki/The_Breakfast_Club",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-9",
@@ -80,7 +120,12 @@
    "detail": "2016 coming-of-age drama",
    "value": 67000000,
    "source": "https://en.wikipedia.org/wiki/Moonlight_(2016_film)",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-10",
@@ -88,7 +133,12 @@
    "detail": "1986 teen comedy about skipping school",
    "value": 70700000,
    "source": "https://en.wikipedia.org/wiki/Ferris_Bueller's_Day_Off",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-11",
@@ -97,6 +147,11 @@
    "value": 73300000,
    "source": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Written in eight weeks, five years after buying the rights"
   },
   {
@@ -105,7 +160,12 @@
    "detail": "2011 neo-noir crime thriller",
    "value": 81400000,
    "source": "https://en.wikipedia.org/wiki/Drive_(2011_film)",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "boxoffice-13",
@@ -113,7 +173,12 @@
    "detail": "1995 Beverly Hills teen comedy",
    "value": 88000000,
    "source": "https://en.wikipedia.org/wiki/Clueless",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-14",
@@ -121,7 +186,12 @@
    "detail": "2002 British football comedy",
    "value": 92200000,
    "source": "https://en.wikipedia.org/wiki/Bend_It_Like_Beckham",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "boxoffice-15",
@@ -129,7 +199,12 @@
    "detail": "2016 South Korean zombie thriller",
    "value": 98500000,
    "source": "https://en.wikipedia.org/wiki/Train_to_Busan",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "boxoffice-16",
@@ -137,7 +212,12 @@
    "detail": "2004 Hong Kong martial arts comedy",
    "value": 104900000,
    "source": "https://en.wikipedia.org/wiki/Kung_Fu_Hustle",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "boxoffice-17",
@@ -145,7 +225,12 @@
    "detail": "2000 British drama about a boy ballet dancer",
    "value": 109300000,
    "source": "https://en.wikipedia.org/wiki/Billy_Elliot",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "boxoffice-18",
@@ -153,7 +238,12 @@
    "detail": "2023 Japanese monster film",
    "value": 116000000,
    "source": "https://en.wikipedia.org/wiki/Godzilla_Minus_One",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "boxoffice-19",
@@ -161,7 +251,12 @@
    "detail": "2011 French silent black-and-white film",
    "value": 133400000,
    "source": "https://en.wikipedia.org/wiki/The_Artist_(film)",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "boxoffice-20",
@@ -169,7 +264,12 @@
    "detail": "2022 multiverse action comedy",
    "value": 143400000,
    "source": "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-21",
@@ -177,7 +277,12 @@
    "detail": "2001 French romantic comedy set in Paris",
    "value": 174400000,
    "source": "https://en.wikipedia.org/wiki/Am%C3%A9lie",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "boxoffice-22",
@@ -185,7 +290,12 @@
    "detail": "2009 found-footage horror",
    "value": 194200000,
    "source": "https://en.wikipedia.org/wiki/Paranormal_Activity",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-23",
@@ -193,7 +303,12 @@
    "detail": "2008 Japanese animated fairy tale",
    "value": 205900000,
    "source": "https://en.wikipedia.org/wiki/Ponyo",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "boxoffice-24",
@@ -201,7 +316,12 @@
    "detail": "2000 Mandarin-language martial arts epic",
    "value": 214000000,
    "source": "https://en.wikipedia.org/wiki/Crouching_Tiger,_Hidden_Dragon",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-25",
@@ -210,6 +330,11 @@
    "value": 225000000,
    "source": "https://en.wikipedia.org/wiki/Rocky",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It cost $1 million and earned $225 million"
   },
   {
@@ -218,7 +343,12 @@
    "detail": "1999 found-footage horror",
    "value": 248600000,
    "source": "https://en.wikipedia.org/wiki/The_Blair_Witch_Project",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-27",
@@ -226,7 +356,12 @@
    "detail": "2019 South Korean dark comedy thriller",
    "value": 258100000,
    "source": "https://en.wikipedia.org/wiki/Parasite_(2019_film)",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-28",
@@ -234,7 +369,12 @@
    "detail": "2001 British romantic comedy",
    "value": 282000000,
    "source": "https://en.wikipedia.org/wiki/Bridget_Jones's_Diary_(film)",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-29",
@@ -243,6 +383,11 @@
    "value": 300000000,
    "source": "https://en.wikipedia.org/wiki/Superman_(1978_film)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The idea came in 1973, but getting DC to agree was hard"
   },
   {
@@ -251,7 +396,12 @@
    "detail": "2022 Japanese animated adventure",
    "value": 315000000,
    "source": "https://en.wikipedia.org/wiki/Suzume",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "boxoffice-31",
@@ -259,7 +409,12 @@
    "detail": "1986 Australian outback comedy",
    "value": 328000000,
    "source": "https://en.wikipedia.org/wiki/Crocodile_Dundee",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-32",
@@ -267,7 +422,12 @@
    "detail": "2016 Indian wrestling sports drama",
    "value": 340000000,
    "source": "https://en.wikipedia.org/wiki/List_of_highest-grossing_non-English_films",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "boxoffice-33",
@@ -275,7 +435,12 @@
    "detail": "1999 London romantic comedy",
    "value": 364000000,
    "source": "https://en.wikipedia.org/wiki/Notting_Hill_(film)",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-34",
@@ -283,7 +448,12 @@
    "detail": "2008 British drama set in Mumbai",
    "value": 378000000,
    "source": "https://en.wikipedia.org/wiki/Slumdog_Millionaire",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-35",
@@ -291,7 +461,12 @@
    "detail": "2001 Japanese animated fantasy",
    "value": 396000000,
    "source": "https://en.wikipedia.org/wiki/Spirited_Away",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-36",
@@ -299,7 +474,12 @@
    "detail": "2021 desert-planet sci-fi epic",
    "value": 411000000,
    "source": "https://en.wikipedia.org/wiki/Dune_(2021_film)",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-37",
@@ -307,7 +487,12 @@
    "detail": "2011 French buddy comedy-drama",
    "value": 426600000,
    "source": "https://en.wikipedia.org/wiki/The_Intouchables",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "boxoffice-38",
@@ -316,6 +501,11 @@
    "value": 476700000,
    "source": "https://en.wikipedia.org/wiki/Home_Alone",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "One studio shut it down over budget, another restarted it"
   },
   {
@@ -325,6 +515,11 @@
    "value": 495000000,
    "source": "https://en.wikipedia.org/wiki/Jaws_(film)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It cost $9 million and earned $495 million"
   },
   {
@@ -333,7 +528,12 @@
    "detail": "2016 musical romance in Los Angeles",
    "value": 540800000,
    "source": "https://en.wikipedia.org/wiki/La_La_Land",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-41",
@@ -342,6 +542,11 @@
    "value": 609000000,
    "source": "https://en.wikipedia.org/wiki/Life_of_Pi_(film)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "A boy and a tiger stuck on a lifeboat for 227 days"
   },
   {
@@ -351,6 +556,11 @@
    "value": 678000000,
    "source": "https://en.wikipedia.org/wiki/Forrest_Gump",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Effects put Tom Hanks into old archive footage"
   },
   {
@@ -360,6 +570,11 @@
    "value": 708200000,
    "source": "https://en.wikipedia.org/wiki/Mamma_Mia!_(film)",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Filmed on a Greek island, with a score by two ABBA members"
   },
   {
@@ -368,7 +583,12 @@
    "detail": "2024 musical fantasy",
    "value": 764000000,
    "source": "https://en.wikipedia.org/wiki/Wicked_(2024_film)",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   }
   },
   {
    "id": "boxoffice-45",
@@ -377,6 +597,11 @@
    "value": 797300000,
    "source": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Beat Star Wars as top earner, a record for eleven years"
   },
   {
@@ -385,7 +610,12 @@
    "detail": "2021 Chinese time-travel comedy-drama",
    "value": 841700000,
    "source": "https://en.wikipedia.org/wiki/Hi,_Mom_(2021_film)",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "boxoffice-47",
@@ -394,6 +624,11 @@
    "value": 940300000,
    "source": "https://en.wikipedia.org/wiki/Finding_Nemo",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Animators took a crash course in fish biology"
   },
   {
@@ -403,6 +638,11 @@
    "value": 983100000,
    "source": "https://en.wikipedia.org/wiki/Oppenheimer_(film)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Nolan's first film away from Warner Bros since Memento in 2000"
   },
   {
@@ -412,6 +652,11 @@
    "value": 1038000000,
    "source": "https://en.wikipedia.org/wiki/Lilo_&_Stitch_(2025_film)",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Chris Sanders, who made the original, voices Stitch again"
   },
   {
@@ -421,6 +666,11 @@
    "value": 1079000000,
    "source": "https://en.wikipedia.org/wiki/Joker_(2019_film)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Scorsese films inspired it, and he was first a producer"
   },
   {
@@ -430,6 +680,11 @@
    "value": 1149000000,
    "source": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "All three were shot at the same time in New Zealand"
   },
   {
@@ -439,6 +694,11 @@
    "value": 1280000000,
    "source": "https://en.wikipedia.org/wiki/Frozen_(2013_film)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Top animated earner until the Lion King remake in 2019"
   },
   {
@@ -448,6 +708,11 @@
    "value": 1380000000,
    "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Deathly_Hallows_%E2%80%93_Part_2",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The only Harry Potter film that came out in 3D"
   },
   {
@@ -457,6 +722,11 @@
    "value": 1448000000,
    "source": "https://en.wikipedia.org/wiki/Barbie_(film)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Fans turned its release with Oppenheimer into a double feature"
   },
   {
@@ -466,6 +736,11 @@
    "value": 1520000000,
    "source": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It has more than 2,200 visual effects shots"
   },
   {
@@ -475,6 +750,11 @@
    "value": 1671000000,
    "source": "https://en.wikipedia.org/wiki/Jurassic_World",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "A fourth Jurassic Park was planned for 2005 but stalled"
   },
   {
@@ -483,7 +763,12 @@
    "detail": "2025 Disney animated buddy-cop comedy",
    "value": 1870000000,
    "source": "https://en.wikipedia.org/wiki/Zootopia_2",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "boxoffice-58",
@@ -492,6 +777,11 @@
    "value": 2071000000,
    "source": "https://en.wikipedia.org/wiki/Star_Wars:_The_Force_Awakens",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Net budget of $536 million, second most expensive film ever"
   },
   {
@@ -501,6 +791,11 @@
    "value": 2264000000,
    "source": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The priciest film ever made then, at $200 million"
   },
   {
@@ -509,7 +804,12 @@
    "detail": "2009 American sci-fi epic on an alien moon",
    "value": 2923710708,
    "source": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   }
  ]
 }

@@ -16,6 +16,11 @@
    "value": 1516,
    "source": "https://en.wikipedia.org/wiki/Utopia_(book)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "More made up 'utopia' from Greek, and it means 'nowhere'"
   },
   {
@@ -25,6 +30,11 @@
    "value": 1532,
    "source": "https://en.wikipedia.org/wiki/The_Prince",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "It was only printed five years after Machiavelli died"
   },
   {
@@ -34,6 +44,11 @@
    "value": 1605,
    "source": "https://en.wikipedia.org/wiki/Don_Quixote",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Most of the first 400 copies were lost in a shipwreck"
   },
   {
@@ -43,6 +58,11 @@
    "value": 1678,
    "source": "https://en.wikipedia.org/wiki/The_Pilgrim%27s_Progress",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Bunyan began writing it in prison"
   },
   {
@@ -52,6 +72,11 @@
    "value": 1687,
    "source": "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Halley paid for the printing because the Royal Society had no money"
   },
   {
@@ -61,6 +86,11 @@
    "value": 1719,
    "source": "https://en.wikipedia.org/wiki/Robinson_Crusoe",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Crusoe was named as author, so many readers thought he was real"
   },
   {
@@ -70,6 +100,11 @@
    "value": 1726,
    "source": "https://en.wikipedia.org/wiki/Gulliver%27s_Travels",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "One poet said everyone read it, from cabinet council to nursery"
   },
   {
@@ -79,6 +114,11 @@
    "value": 1755,
    "source": "https://en.wikipedia.org/wiki/A_Dictionary_of_the_English_Language",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Johnson said he'd finish it in three years but needed seven"
   },
   {
@@ -88,6 +128,11 @@
    "value": 1776,
    "source": "https://en.wikipedia.org/wiki/The_Wealth_of_Nations",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The famous 'invisible hand' appears in it only once"
   },
   {
@@ -97,6 +142,11 @@
    "value": 1791,
    "source": "https://en.wikipedia.org/wiki/Dream_of_the_Red_Chamber",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Jia sounds like 'false' and Zhen sounds like 'real'"
   },
   {
@@ -106,6 +156,11 @@
    "value": 1812,
    "source": "https://en.wikipedia.org/wiki/Grimms%27_Fairy_Tales",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The cruel mother in the first edition became a stepmother later"
   },
   {
@@ -115,6 +170,11 @@
    "value": 1813,
    "source": "https://en.wikipedia.org/wiki/Pride_and_Prejudice",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Austen wrote it when she was only 20 or 21"
   },
   {
@@ -124,6 +184,11 @@
    "value": 1818,
    "source": "https://en.wikipedia.org/wiki/Frankenstein",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It began as a ghost story challenge among friends near Lake Geneva"
   },
   {
@@ -133,6 +198,11 @@
    "value": 1847,
    "source": "https://en.wikipedia.org/wiki/Jane_Eyre",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "It first came out under the pen name Currer Bell"
   },
   {
@@ -142,6 +212,11 @@
    "value": 1848,
    "source": "https://en.wikipedia.org/wiki/The_Communist_Manifesto",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "The first edition was a pamphlet of just 23 pages"
   },
   {
@@ -151,6 +226,11 @@
    "value": 1851,
    "source": "https://en.wikipedia.org/wiki/Moby-Dick",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It was out of print when Melville died, 40 years later"
   },
   {
@@ -160,6 +240,11 @@
    "value": 1852,
    "source": "https://en.wikipedia.org/wiki/Uncle_Tom%27s_Cabin",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "It sold 3,000 copies on day one and 300,000 in its first year"
   },
   {
@@ -169,6 +254,11 @@
    "value": 1857,
    "source": "https://en.wikipedia.org/wiki/Madame_Bovary",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "Eleanor Marx translated it into English in 1886"
   },
   {
@@ -178,6 +268,11 @@
    "value": 1859,
    "source": "https://en.wikipedia.org/wiki/On_the_Origin_of_Species",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Booksellers snapped up about 1,250 copies before it went on sale"
   },
   {
@@ -187,6 +282,11 @@
    "value": 1865,
    "source": "https://en.wikipedia.org/wiki/Alice%27s_Adventures_in_Wonderland",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It has never been out of print and exists in 174 languages"
   },
   {
@@ -196,6 +296,11 @@
    "value": 1866,
    "source": "https://en.wikipedia.org/wiki/Crime_and_Punishment",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "It first came out in twelve monthly parts in a magazine"
   },
   {
@@ -205,6 +310,11 @@
    "value": 1868,
    "source": "https://en.wikipedia.org/wiki/Little_Women",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Alcott wrote the first part in about ten weeks"
   },
   {
@@ -214,6 +324,11 @@
    "value": 1869,
    "source": "https://en.wikipedia.org/wiki/War_and_Peace",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "About 160 real people are named or mentioned in it"
   },
   {
@@ -223,6 +338,11 @@
    "value": 1870,
    "source": "https://en.wikipedia.org/wiki/Twenty_Thousand_Leagues_Under_the_Seas",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "The 20,000 leagues are distance travelled, not depth"
   },
   {
@@ -232,6 +352,11 @@
    "value": 1876,
    "source": "https://en.wikipedia.org/wiki/The_Adventures_of_Tom_Sawyer",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Twain claimed it was one of the first typewritten novels"
   },
   {
@@ -241,6 +366,11 @@
    "value": 1878,
    "source": "https://en.wikipedia.org/wiki/Anna_Karenina",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "By the end, Tolstoy had come to hate it"
   },
   {
@@ -250,6 +380,11 @@
    "value": 1880,
    "source": "https://en.wikipedia.org/wiki/Heidi",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "A TV film of it once cut off a live American football game"
   },
   {
@@ -259,6 +394,11 @@
    "value": 1883,
    "source": "https://en.wikipedia.org/wiki/Treasure_Island",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It began as a rainy day game of a treasure map for his stepson"
   },
   {
@@ -268,6 +408,11 @@
    "value": 1894,
    "source": "https://en.wikipedia.org/wiki/The_Jungle_Book",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Kipling lived in India for his first six years"
   },
   {
@@ -277,6 +422,11 @@
    "value": 1897,
    "source": "https://en.wikipedia.org/wiki/Dracula",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Stoker thought Dracula meant devil in Romanian, so he picked it"
   },
   {
@@ -286,6 +436,11 @@
    "value": 1900,
    "source": "https://en.wikipedia.org/wiki/The_Wonderful_Wizard_of_Oz",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "In the book the magic shoes are silver, not ruby"
   },
   {
@@ -295,6 +450,11 @@
    "value": 1903,
    "source": "https://en.wikipedia.org/wiki/The_Call_of_the_Wild",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "Buck is a 140 pound St Bernard and Scotch Shepherd mix"
   },
   {
@@ -304,6 +464,11 @@
    "value": 1908,
    "source": "https://en.wikipedia.org/wiki/Anne_of_Green_Gables",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "A school favourite in Japan, taught since 1952"
   },
   {
@@ -313,6 +478,11 @@
    "value": 1915,
    "source": "https://en.wikipedia.org/wiki/The_Metamorphosis",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Kafka insisted the insect never be drawn on the cover"
   },
   {
@@ -322,6 +492,11 @@
    "value": 1922,
    "source": "https://en.wikipedia.org/wiki/Ulysses_(novel)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "Its single day, 16 June, is now celebrated as Bloomsday"
   },
   {
@@ -331,6 +506,11 @@
    "value": 1923,
    "source": "https://en.wikipedia.org/wiki/The_Prophet_(book)",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Only about 1,159 of its first 2,000 copies sold in a year"
   },
   {
@@ -340,6 +520,11 @@
    "value": 1925,
    "source": "https://en.wikipedia.org/wiki/The_Great_Gatsby",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Fitzgerald once considered the title 'Trimalchio in West Egg'"
   },
   {
@@ -349,6 +534,11 @@
    "value": 1926,
    "source": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "'Winnie' came from a real London Zoo bear named after Winnipeg"
   },
   {
@@ -358,6 +548,11 @@
    "value": 1936,
    "source": "https://en.wikipedia.org/wiki/Godaan",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "The last novel Premchand completed"
   },
   {
@@ -367,6 +562,11 @@
    "value": 1937,
    "source": "https://en.wikipedia.org/wiki/The_Hobbit",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "He wrote the first line on a blank page marking exam papers"
   },
   {
@@ -376,6 +576,11 @@
    "value": 1943,
    "source": "https://en.wikipedia.org/wiki/The_Little_Prince",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "It has even been translated into Latin"
   },
   {
@@ -385,6 +590,11 @@
    "value": 1945,
    "source": "https://en.wikipedia.org/wiki/Pippi_Longstocking",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
    "fact": "Lindgren's daughter named Pippi for her bedtime stories"
   },
   {
@@ -394,6 +604,11 @@
    "value": 1949,
    "source": "https://en.wikipedia.org/wiki/Nineteen_Eighty-Four",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Orwell's working title was 'The Last Man in Europe'"
   },
   {
@@ -403,6 +618,11 @@
    "value": 1950,
    "source": "https://en.wikipedia.org/wiki/The_Lion,_the_Witch_and_the_Wardrobe",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Lewis dedicated it to his goddaughter Lucy Barfield"
   },
   {
@@ -412,6 +632,11 @@
    "value": 1951,
    "source": "https://en.wikipedia.org/wiki/The_Catcher_in_the_Rye",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "It still sells about one million copies every year"
   },
   {
@@ -421,6 +646,11 @@
    "value": 1952,
    "source": "https://en.wikipedia.org/wiki/Charlotte%27s_Web",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
    "fact": "Named the best selling children's paperback of all time"
   },
   {
@@ -430,6 +660,11 @@
    "value": 1954,
    "source": "https://en.wikipedia.org/wiki/Lord_of_the_Flies",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Golding wrote it because he found The Coral Island unrealistic"
   },
   {
@@ -439,6 +674,11 @@
    "value": 1957,
    "source": "https://en.wikipedia.org/wiki/The_Cat_in_the_Hat",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
    "fact": "The whole book uses just 236 different words"
   },
   {
@@ -448,6 +688,11 @@
    "value": 1958,
    "source": "https://en.wikipedia.org/wiki/Things_Fall_Apart",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "First hardback run was about 2,000, now in over fifty languages"
   },
   {
@@ -457,6 +702,11 @@
    "value": 1960,
    "source": "https://en.wikipedia.org/wiki/To_Kill_a_Mockingbird",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "It won the Pulitzer Prize the year after it came out"
   },
   {
@@ -466,6 +716,11 @@
    "value": 1962,
    "source": "https://en.wikipedia.org/wiki/Silent_Spring",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "It helped lead to the US Environmental Protection Agency"
   },
   {
@@ -475,6 +730,11 @@
    "value": 1967,
    "source": "https://en.wikipedia.org/wiki/One_Hundred_Years_of_Solitude",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "It has sold more than 50 million copies"
   },
   {
@@ -484,6 +744,11 @@
    "value": 1969,
    "source": "https://en.wikipedia.org/wiki/The_Very_Hungry_Caterpillar",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Carle made the holes with a hole punch from his studio"
   },
   {
@@ -493,6 +758,11 @@
    "value": 1979,
    "source": "https://en.wikipedia.org/wiki/The_Hitchhiker%27s_Guide_to_the_Galaxy_(novel)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "It started as a radio comedy before it became a novel"
   },
   {
@@ -502,6 +772,11 @@
    "value": 1981,
    "source": "https://en.wikipedia.org/wiki/Midnight%27s_Children",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "It won the Booker, then special Booker awards in 1993 and 2008"
   },
   {
@@ -511,6 +786,11 @@
    "value": 1985,
    "source": "https://en.wikipedia.org/wiki/Love_in_the_Time_of_Cholera",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "The author persuaded Shakira to write two songs for the film"
   },
   {
@@ -520,6 +800,11 @@
    "value": 1988,
    "source": "https://en.wikipedia.org/wiki/The_Alchemist_(novel)",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "It has been translated into more than 65 languages"
   },
   {
@@ -529,6 +814,11 @@
    "value": 1991,
    "source": "https://en.wikipedia.org/wiki/Sophie%27s_World",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "The Chinese edition cut a long run of passages about Marx"
   },
   {
@@ -538,6 +828,11 @@
    "value": 1997,
    "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "In the US it was published as Sorcerer's Stone"
   },
   {
@@ -547,6 +842,11 @@
    "value": 1999,
    "source": "https://en.wikipedia.org/wiki/The_Gruffalo",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "It was meant to be a tiger, but nothing rhymed with 'tiger'"
   },
   {
@@ -556,6 +856,11 @@
    "value": 2001,
    "source": "https://en.wikipedia.org/wiki/Life_of_Pi",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Pi is named after a swimming pool in Paris"
   },
   {
@@ -565,6 +870,11 @@
    "value": 2003,
    "source": "https://en.wikipedia.org/wiki/The_Da_Vinci_Code",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It reportedly sold 80 million copies by 2009"
   },
   {
@@ -574,6 +884,11 @@
    "value": 2007,
    "source": "https://en.wikipedia.org/wiki/Diary_of_a_Wimpy_Kid_(book)",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "It was read online 20 million times before it was printed"
   },
   {
@@ -583,6 +898,11 @@
    "value": 2008,
    "source": "https://en.wikipedia.org/wiki/The_Hunger_Games_(novel)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Collins says she hadn't heard of Battle Royale until she finished"
   },
   {
@@ -592,6 +912,11 @@
    "value": 2011,
    "source": "https://en.wikipedia.org/wiki/Sapiens:_A_Brief_History_of_Humankind",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "A self published version, 'From Animals Into Gods', came first"
   }
  ]

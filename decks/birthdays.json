@@ -16,6 +16,11 @@
    "value": 1452,
    "source": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Legend says his angel was so good the master gave up painting"
   },
   {
@@ -25,6 +30,11 @@
    "value": 1475,
    "source": "https://en.wikipedia.org/wiki/Michelangelo",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "He sculpted the Pietà and David before turning 30"
   },
   {
@@ -34,6 +44,11 @@
    "value": 1564,
    "source": "https://en.wikipedia.org/wiki/William_Shakespeare",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Only his baptism date is on record, 23 April is tradition"
   },
   {
@@ -43,6 +58,11 @@
    "value": 1685,
    "source": "https://en.wikipedia.org/wiki/Johann_Sebastian_Bach",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "His music returned to fashion after a Mendelssohn concert in 1829"
   },
   {
@@ -52,6 +72,11 @@
    "value": 1756,
    "source": "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "He was composing by age five, playing his pieces to his father"
   },
   {
@@ -61,6 +86,11 @@
    "value": 1770,
    "source": "https://en.wikipedia.org/wiki/Ludwig_van_Beethoven",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "He could add but not multiply, so he added repeatedly"
   },
   {
@@ -70,6 +100,11 @@
    "value": 1775,
    "source": "https://en.wikipedia.org/wiki/Jane_Austen",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "A future king kept a set of her novels at every home"
   },
   {
@@ -79,6 +114,11 @@
    "value": 1809,
    "source": "https://en.wikipedia.org/wiki/Charles_Darwin",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "As a student he learned taxidermy from a freed man from Demerara"
   },
   {
@@ -88,6 +128,11 @@
    "value": 1812,
    "source": "https://en.wikipedia.org/wiki/Charles_Dickens",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "His pet raven Grip inspired a talking raven in one of his novels"
   },
   {
@@ -97,6 +142,11 @@
    "value": 1815,
    "source": "https://en.wikipedia.org/wiki/Ada_Lovelace",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "At twelve she planned flying wings and a book called Flyology"
   },
   {
@@ -106,6 +156,11 @@
    "value": 1820,
    "source": "https://en.wikipedia.org/wiki/Florence_Nightingale",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "She once rescued a baby owl and carried it in her pocket"
   },
   {
@@ -115,6 +170,11 @@
    "value": 1847,
    "source": "https://en.wikipedia.org/wiki/Thomas_Edison",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "He registered 1,093 patents in the United States"
   },
   {
@@ -124,6 +184,11 @@
    "value": 1853,
    "source": "https://en.wikipedia.org/wiki/Vincent_van_Gogh",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "His brother kept every letter, giving us a record of his thoughts"
   },
   {
@@ -133,6 +198,11 @@
    "value": 1856,
    "source": "https://en.wikipedia.org/wiki/Nikola_Tesla",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "He did calculus in his head and teachers thought he cheated"
   },
   {
@@ -142,6 +212,11 @@
    "value": 1861,
    "source": "https://en.wikipedia.org/wiki/Rabindranath_Tagore",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "At sixteen he fooled experts with poems he credited to a lost poet"
   },
   {
@@ -151,6 +226,11 @@
    "value": 1867,
    "source": "https://en.wikipedia.org/wiki/Marie_Curie",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The only person to win Nobel Prizes in two different sciences"
   },
   {
@@ -160,6 +240,11 @@
    "value": 1869,
    "source": "https://en.wikipedia.org/wiki/Mahatma_Gandhi",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "His birthday is now the International Day of Nonviolence"
   },
   {
@@ -169,6 +254,11 @@
    "value": 1879,
    "source": "https://en.wikipedia.org/wiki/Albert_Einstein",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "As a teenager he found his own proof of the Pythagorean theorem"
   },
   {
@@ -178,6 +268,11 @@
    "value": 1881,
    "source": "https://en.wikipedia.org/wiki/Pablo_Picasso",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "His mother said his first words were piz piz, for pencil"
   },
   {
@@ -187,6 +282,11 @@
    "value": 1889,
    "source": "https://en.wikipedia.org/wiki/Charlie_Chaplin",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "He first took the stage at about five, standing in for his mother"
   },
   {
@@ -196,6 +296,11 @@
    "value": 1890,
    "source": "https://en.wikipedia.org/wiki/Agatha_Christie",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "She and her husband learned to surf standing up in Waikiki"
   },
   {
@@ -205,6 +310,11 @@
    "value": 1901,
    "source": "https://en.wikipedia.org/wiki/Walt_Disney",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "He once took a credit as Retlaw Yensid, his name backwards"
   },
   {
@@ -214,6 +324,11 @@
    "value": 1907,
    "source": "https://en.wikipedia.org/wiki/Frida_Kahlo",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "She claimed a later birth year to be a daughter of the revolution"
   },
   {
@@ -223,6 +338,11 @@
    "value": 1910,
    "source": "https://en.wikipedia.org/wiki/Akira_Kurosawa",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "His film The Hidden Fortress influenced Star Wars"
   },
   {
@@ -232,6 +352,11 @@
    "value": 1913,
    "source": "https://en.wikipedia.org/wiki/Rosa_Parks",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
    "fact": "The first Black American honoured with a statue in the National Statuary Hall"
   },
   {
@@ -241,6 +366,11 @@
    "value": 1918,
    "source": "https://en.wikipedia.org/wiki/Nelson_Mandela",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "He grew fond of gardening at high school"
   },
   {
@@ -250,6 +380,11 @@
    "value": 1920,
    "source": "https://en.wikipedia.org/wiki/Ravi_Shankar",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "His first name, shortened from Ravindra, means sun"
   },
   {
@@ -259,6 +394,11 @@
    "value": 1921,
    "source": "https://en.wikipedia.org/wiki/Satyajit_Ray",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "His first film had no script, only drawings and notes"
   },
   {
@@ -268,6 +408,11 @@
    "value": 1926,
    "source": "https://en.wikipedia.org/wiki/David_Attenborough",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "A boss once kept him off camera because his teeth seemed too big"
   },
   {
@@ -277,6 +422,11 @@
    "value": 1928,
    "source": "https://en.wikipedia.org/wiki/Gabriel_Garc%C3%ADa_M%C3%A1rquez",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "His grandfather showed him ice at a store and called it a miracle"
   },
   {
@@ -286,6 +436,11 @@
    "value": 1929,
    "source": "https://en.wikipedia.org/wiki/Lata_Mangeshkar",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "She always recorded barefoot, treating the studio like a temple"
   },
   {
@@ -295,6 +450,11 @@
    "value": 1930,
    "source": "https://en.wikipedia.org/wiki/Neil_Armstrong",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Before the Moon, he did the first docking of two spacecraft"
   },
   {
@@ -304,6 +464,11 @@
    "value": 1931,
    "source": "https://en.wikipedia.org/wiki/Desmond_Tutu",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "As a schoolboy he fell for rugby, and it stayed with him"
   },
   {
@@ -313,6 +478,11 @@
    "value": 1934,
    "source": "https://en.wikipedia.org/wiki/Yuri_Gagarin",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "He refused an umbrella in Manchester rain so crowds could see him"
   },
   {
@@ -322,6 +492,11 @@
    "value": 1935,
    "source": "https://en.wikipedia.org/wiki/14th_Dalai_Lama",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "His birthday is the Universal Day of Compassion"
   },
   {
@@ -331,6 +506,11 @@
    "value": 1940,
    "source": "https://en.wikipedia.org/wiki/Pel%C3%A9",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Named after Edison, but a certificate error changed the spelling"
   },
   {
@@ -340,6 +520,11 @@
    "value": 1941,
    "source": "https://en.wikipedia.org/wiki/Hayao_Miyazaki",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "An asteroid is named Totoro after his film"
   },
   {
@@ -349,6 +534,11 @@
    "value": 1942,
    "source": "https://en.wikipedia.org/wiki/Muhammad_Ali",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "He lit the Olympic torch in Atlanta and got a new gold medal"
   },
   {
@@ -358,6 +548,11 @@
    "value": 1943,
    "source": "https://en.wikipedia.org/wiki/Mick_Jagger",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Thousands of butterflies were released in memory of a bandmate"
   },
   {
@@ -367,6 +562,11 @@
    "value": 1946,
    "source": "https://en.wikipedia.org/wiki/Dolly_Parton",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "She bought back her family's old home farm and restored the cabin"
   },
   {
@@ -376,6 +576,11 @@
    "value": 1954,
    "source": "https://en.wikipedia.org/wiki/Jackie_Chan",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "His nickname came from a Jack he worked with on a Canberra site"
   },
   {
@@ -385,6 +590,11 @@
    "value": 1955,
    "source": "https://en.wikipedia.org/wiki/Bill_Gates",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "At Harvard he came up with a fast way to sort a stack of pancakes"
   },
   {
@@ -394,6 +604,11 @@
    "value": 1958,
    "source": "https://en.wikipedia.org/wiki/Madonna",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Her father paid her a quarter for every A on her reports"
   },
   {
@@ -403,6 +618,11 @@
    "value": 1960,
    "source": "https://en.wikipedia.org/wiki/Diego_Maradona",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "As a 12 year old ball boy he wowed crowds at half time"
   },
   {
@@ -412,6 +632,11 @@
    "value": 1961,
    "source": "https://en.wikipedia.org/wiki/Barack_Obama",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "He keeps a bowl of keepsakes from people he's met around the world"
   },
   {
@@ -421,6 +646,11 @@
    "value": 1963,
    "source": "https://en.wikipedia.org/wiki/Michael_Jordan",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "He was cut from varsity as a sophomore, then grew and returned"
   },
   {
@@ -430,6 +660,11 @@
    "value": 1964,
    "source": "https://en.wikipedia.org/wiki/Jack_Ma",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "A pen pal who couldn't say his name called him Jack"
   },
   {
@@ -439,6 +674,11 @@
    "value": 1965,
    "source": "https://en.wikipedia.org/wiki/Shah_Rukh_Khan",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "He reportedly acted for free to work with Kamal Haasan"
   },
   {
@@ -448,6 +688,11 @@
    "value": 1967,
    "source": "https://en.wikipedia.org/wiki/A._R._Rahman",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "He once arranged a watch ad jingle from a Mozart theme"
   },
   {
@@ -457,6 +702,11 @@
    "value": 1969,
    "source": "https://en.wikipedia.org/wiki/Jennifer_Lopez",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Her green dress led to the creation of Google Images"
   },
   {
@@ -466,6 +716,11 @@
    "value": 1973,
    "source": "https://en.wikipedia.org/wiki/Sachin_Tendulkar",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "At school he and a friend put on 664 not out together"
   },
   {
@@ -475,6 +730,11 @@
    "value": 1975,
    "source": "https://en.wikipedia.org/wiki/Tiger_Woods",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "At age three he shot 48 for nine holes"
   },
   {
@@ -484,6 +744,11 @@
    "value": 1977,
    "source": "https://en.wikipedia.org/wiki/Shakira",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Her school choir turned her down for a too strong vibrato"
   },
   {
@@ -493,6 +758,11 @@
    "value": 1980,
    "source": "https://en.wikipedia.org/wiki/Yao_Ming",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "He studied economics while playing in the NBA"
   },
   {
@@ -502,6 +772,11 @@
    "value": 1981,
    "source": "https://en.wikipedia.org/wiki/Serena_Williams",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The only player with three career Golden Slams"
   },
   {
@@ -511,6 +786,11 @@
    "value": 1982,
    "source": "https://en.wikipedia.org/wiki/Mary_Kom",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "After having twins she won a fourth straight world title"
   },
   {
@@ -520,6 +800,11 @@
    "value": 1984,
    "source": "https://en.wikipedia.org/wiki/LeBron_James",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "First high school underclassman on a Sports Illustrated cover"
   },
   {
@@ -529,6 +814,11 @@
    "value": 1985,
    "source": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Named by his father after a former US president he admired"
   },
   {
@@ -538,6 +828,11 @@
    "value": 1986,
    "source": "https://en.wikipedia.org/wiki/Usain_Bolt",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "He gave $50,000 to help children after a quake in China"
   },
   {
@@ -547,6 +842,11 @@
    "value": 1987,
    "source": "https://en.wikipedia.org/wiki/Lionel_Messi",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "His first Barcelona contract was written on a paper napkin"
   },
   {
@@ -556,6 +856,11 @@
    "value": 1988,
    "source": "https://en.wikipedia.org/wiki/Rihanna",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "At 11 she joined the Cadet Corps, drilled by a future singer"
   },
   {
@@ -565,6 +870,11 @@
    "value": 1989,
    "source": "https://en.wikipedia.org/wiki/Taylor_Swift",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "At 14 she was the youngest signed to her publisher"
   },
   {
@@ -574,6 +884,11 @@
    "value": 1992,
    "source": "https://en.wikipedia.org/wiki/Mohamed_Salah",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "A scout came for another child and signed him instead"
   },
   {
@@ -583,6 +898,11 @@
    "value": 1997,
    "source": "https://en.wikipedia.org/wiki/Malala_Yousafzai",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "At 11 she blogged for BBC Urdu as Gul Makai"
   },
   {
@@ -592,6 +912,11 @@
    "value": 1998,
    "source": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "He has scored 22 World Cup goals, more than anyone else"
   },
   {
@@ -601,6 +926,11 @@
    "value": 2001,
    "source": "https://en.wikipedia.org/wiki/Billie_Eilish",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The youngest two time Academy Award winner"
   },
   {
@@ -610,6 +940,11 @@
    "value": 2003,
    "source": "https://en.wikipedia.org/wiki/Greta_Thunberg",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Tintin, her middle name, is also a comic strip reporter"
   },
   {
@@ -619,6 +954,11 @@
    "value": 1769,
    "source": "https://en.wikipedia.org/wiki/Napoleon",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Born on Corsica as Napoleone di Buonaparte, to a family of Italian origin"
   },
   {
@@ -628,6 +968,11 @@
    "value": 1945,
    "source": "https://en.wikipedia.org/wiki/Bob_Marley",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Started out in 1963 in a group called the Teenagers, which became the Wailers"
   },
   {
@@ -637,6 +982,11 @@
    "value": 1971,
    "source": "https://en.wikipedia.org/wiki/Elon_Musk",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Born in Pretoria, South Africa, he moved to Canada in 1989"
   },
   {
@@ -646,6 +996,11 @@
    "value": 1972,
    "source": "https://en.wikipedia.org/wiki/Zinedine_Zidane",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
    "fact": "Joined Real Madrid in 2001 for €77.5 million, a world-record fee for eight years"
   },
   {
@@ -655,6 +1010,11 @@
    "value": 1950,
    "source": "https://en.wikipedia.org/wiki/Rajinikanth",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Born Shivaji Rao Gaikwad, he has appeared in 170 films over five decades"
   },
   {
@@ -664,6 +1024,11 @@
    "value": 1938,
    "source": "https://en.wikipedia.org/wiki/Kofi_Annan",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "The first UN chief chosen from its own staff; shared the 2001 Nobel Peace Prize"
   },
   {
@@ -673,6 +1038,11 @@
    "value": 1944,
    "source": "https://en.wikipedia.org/wiki/Ban_Ki-moon",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "A long shot for UN chief, he won over the Security Council by visiting them all"
   }
  ]

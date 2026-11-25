@@ -130,3 +130,18 @@ calls every Monday, and a leaderboard. Short, plain words, the ones prediction a
   "No results for you yet" / "No results for you yet this week"; "Your friends" (exists) over a list; if none: "Play with
   a friend to see them here" or "Your friends haven't been scored yet".
 - Topic chips on each call: "Tech", "Tennis", "Awards" (film awards nights): one short word, as a news app's section.
+
+## Round 25 (26 Nov 2026): four categories rebuilt, and the home's new posters
+
+A tester in Europe found the food categories unfair: amounts per bottle or per serving (a 30 ml espresso against a
+1-litre bottle) and products only Americans know. Caffeine, Sugar and Calories now count per 100 ml or per 100 g, and
+Price swapped its US-only items for things known everywhere. Translate every card (label, detail, fact, and "as"), as in
+earlier batches:
+- Labels: the name people in your country use. Brands keep their brand name (Coca-Cola, Red Bull, Nutella, Starbucks...);
+  generic foods and drinks in your language (espresso, green tea, white rice, olive oil). No size in a label.
+- Details: one short line saying what it is, never a serving size ("Clear lemon-lime soda from Coca-Cola").
+- The categories' "scope" line under their direction: "Per 100 ml" (Caffeine), "Per 100 g" (Calories), "Per 100 g or
+  100 ml" (Sugar): the way food labels in your country write it ("pro 100 ml", "por cada 100 g", "100 g あたり").
+- New interface lines: "Science" (a home poster for the topic Nature and science: the one everyday word), "World" exists;
+  their poster lines "Tallest, biggest, most people" (World) and "Speed, space, animals" (Science): short, like the
+  existing poster lines ("Box office, release years", "Transfers, goals, runs" in your file).

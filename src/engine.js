@@ -184,12 +184,21 @@
 
   // ---- a game ------------------------------------------------------------
 
+  // How familiar a card is where the player is (Round 25): "in", "eu", "us", or "all" for the games two people share (the
+  // build's kn: four digits, in · eu · us · all); anywhere else, its worldwide rating.
+  const REGION_AT = { in: 0, eu: 1, us: 2, all: 3 };
+  function knownIn(c, region) {
+    const i = region ? REGION_AT[region] : undefined;
+    return (i !== undefined && c.kn ? +c.kn[i] : 0) || c.known || 1;
+  }
+
   function createGame(deck, opts) {
     const o = opts || {};
     const level = LEVELS[o.level] ? o.level : "normal";
     const def = LEVELS[level];
+    const region = REGION_AT[o.region] !== undefined ? o.region : null;
     // A deck too small to split at this level is dealt whole.
-    const eligible = deck.cards.filter((c) => (c.known || 1) <= def.known);
+    const eligible = deck.cards.filter((c) => knownIn(c, region) <= def.known);
     const cards = eligible.length >= MIN_POOL ? eligible : deck.cards;
     const sorted = cards.slice().sort((a, b) => a.value - b.value || (a.id < b.id ? -1 : 1));
     const rank = new Map(sorted.map((c, i) => [c.id, i]));
@@ -207,6 +216,7 @@
       line: [], // { card, side, correct, start } in true order, lowest first
       hand: null,
       level: level,
+      region: region,
       spread: def.spread,
       mix: def.mix,
       lives: o.lives > 0 ? Math.min(o.lives, def.lives) : def.lives, // a World Tour carries its hearts between stops
@@ -260,7 +270,7 @@
       sum += g.mix[i][1];
       if (m < sum) { want = g.mix[i][0]; break; }
     }
-    const rated = unseen.filter((c) => (c.known || 1) === want);
+    const rated = unseen.filter((c) => knownIn(c, g.region) === want);
     const pool = rated.length ? rated : unseen;
     const N = g.sorted.length;
     const lineRanks = g.line.map((e) => g.rank.get(e.card.id));
@@ -436,7 +446,7 @@
   const api = {
     LIVES, LEVELS, MIN_CARDS,
     format, setLocale, rng, hash, utcDay, dayNumber, dailyDeck, msToNextDay,
-    checkDeck, createGame, place, skip, hint, closestCall, slotsFor
+    checkDeck, createGame, place, skip, hint, closestCall, slotsFor, knownIn
   };
   root.RankUpEngine = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

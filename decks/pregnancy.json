@@ -17,6 +17,11 @@
    "detail": "Pouched mammal that plays dead",
    "value": 12,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Didelphis_virginiana",
    "fact": "The northernmost marsupial, living up into southern Canada",
    "factSource": "https://en.wikipedia.org/wiki/Virginia_opossum",
@@ -28,6 +33,11 @@
    "detail": "Popular cheek-stuffing pet",
    "value": 16,
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Mesocricetus_auratus",
    "fact": "Arabic named them mister saddlebags for their huge cheek pouches",
    "factSource": "https://en.wikipedia.org/wiki/Golden_hamster",
@@ -39,6 +49,11 @@
    "detail": "Small rodent found in homes and fields",
    "value": 19,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Mus_musculus",
    "fact": "You can spot it by the sharp notch in its upper front teeth",
    "factSource": "https://en.wikipedia.org/wiki/House_mouse",
@@ -50,6 +65,11 @@
    "detail": "Common rat found in cities worldwide",
    "value": 21,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Rattus_norvegicus",
    "fact": "NYC rats in different neighbourhoods can evolve distinct genomes",
    "factSource": "https://en.wikipedia.org/wiki/Brown_rat",
@@ -61,6 +81,11 @@
    "detail": "Burrowing grass-eater with long ears",
    "value": 30,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Oryctolagus_cuniculus",
    "fact": "From Spain, Portugal and France, but taken to hundreds of places",
    "factSource": "https://en.wikipedia.org/wiki/European_rabbit",
@@ -72,6 +97,11 @@
    "detail": "Hopping giant of the Australian outback",
    "value": 33,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Macropus_rufus",
    "fact": "Largest living marsupial and Australia's biggest native land mammal",
    "factSource": "https://en.wikipedia.org/wiki/Red_kangaroo",
@@ -83,6 +113,11 @@
    "detail": "Bushy-tailed tree climber that buries nuts",
    "value": 38,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Sciurus_vulgaris",
    "fact": "In Ireland, 43% of red squirrels came from mainland Europe",
    "factSource": "https://en.wikipedia.org/wiki/Red_squirrel",
@@ -94,6 +129,11 @@
    "detail": "A playful pet cousin of the weasel",
    "value": 42,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Mustela_putorius",
    "fact": "It can have young with a wild polecat, a clue it's a tamed one",
    "factSource": "https://en.wikipedia.org/wiki/Ferret",
@@ -105,6 +145,11 @@
    "detail": "Rusty-coloured wild dog with a bushy tail",
    "value": 52,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Vulpes_vulpes",
    "fact": "Many red foxes aren't red, some are born in other colours",
    "factSource": "https://en.wikipedia.org/wiki/Red_fox",
@@ -116,6 +161,11 @@
    "detail": "Wild pack hunter that howls",
    "value": 62,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Canis_lupus",
    "fact": "A wolf can have fertile young with a coyote or golden jackal",
    "factSource": "https://en.wikipedia.org/wiki/Gray_wolf",
@@ -127,6 +177,11 @@
    "detail": "Masked night-time forager",
    "value": 63,
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Procyon_lotor",
    "fact": "It can remember how to solve a task for at least three years",
    "factSource": "https://en.wikipedia.org/wiki/Raccoon",
@@ -138,6 +193,11 @@
    "detail": "The pet that purrs and chases mice",
    "value": 65,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Felis_catus",
    "fact": "It can hear sounds too faint or too high for people",
    "factSource": "https://en.wikipedia.org/wiki/Domestic_cat",
@@ -149,6 +209,11 @@
    "detail": "Small pet rodent from the Andes",
    "value": 68,
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Cavia_porcellus",
    "fact": "Its front teeth never stop growing, so it keeps chewing",
    "factSource": "https://en.wikipedia.org/wiki/Guinea_pig",
@@ -160,6 +225,11 @@
    "detail": "Desert mongoose that stands upright on watch",
    "value": 77,
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Suricata_suricatta",
    "fact": "Meerkats that don't breed help look after the pups",
    "factSource": "https://en.wikipedia.org/wiki/Meerkat",
@@ -171,6 +241,11 @@
    "detail": "Spotted big cat that drags prey up trees",
    "value": 97,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Panthera_pardus",
    "fact": "They used to live all across Europe, long ago",
    "factSource": "https://en.wikipedia.org/wiki/Leopard",
@@ -182,6 +257,11 @@
    "detail": "Powerful spotted cat of the Americas",
    "value": 99,
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Panthera_onca",
    "fact": "The biggest cat in the Americas, third largest in the world",
    "factSource": "https://en.wikipedia.org/wiki/Jaguar",
@@ -193,6 +273,11 @@
    "detail": "Striped big cat of Asia",
    "value": 105,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Panthera_tigris",
    "fact": "Cubs stay with their mother for about two years",
    "factSource": "https://en.wikipedia.org/wiki/Tiger",
@@ -204,6 +289,11 @@
    "detail": "Maned big cat living in prides",
    "value": 109,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Panthera_leo",
    "fact": "The females are all relatives, but the adult male isn't",
    "factSource": "https://en.wikipedia.org/wiki/Lion",
@@ -215,6 +305,11 @@
    "detail": "Laughing scavenger of Africa",
    "value": 110,
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Crocuta_crocuta",
    "fact": "Cave hyenas roamed Eurasia for at least a million years",
    "factSource": "https://en.wikipedia.org/wiki/Spotted_hyena",
@@ -226,6 +321,11 @@
    "detail": "Soft-furred Andean rodent",
    "value": 111,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Chinchilla_lanigera",
    "fact": "The densest fur of any land mammal, 50 hairs per follicle",
    "factSource": "https://en.wikipedia.org/wiki/Chinchilla",
@@ -237,6 +337,11 @@
    "detail": "Farm animal that roots in mud",
    "value": 115,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Sus_scrofa",
    "fact": "Pigs were tamed twice, in the Near East and in China",
    "factSource": "https://en.wikipedia.org/wiki/Pig",
@@ -248,6 +353,11 @@
    "detail": "Fruit-eating bat of Africa and the Middle East",
    "value": 116,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Rousettus_aegyptiacus",
    "fact": "It's one of few fruit bats that use echolocation",
    "factSource": "https://en.wikipedia.org/wiki/Egyptian_fruit_bat",
@@ -259,6 +369,11 @@
    "detail": "Madagascar primate with a striped tail",
    "value": 135,
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Lemur_catta",
    "fact": "In their troops the females are in charge",
    "factSource": "https://en.wikipedia.org/wiki/Ring-tailed_lemur",
@@ -270,6 +385,11 @@
    "detail": "Small South American monkey with ear tufts",
    "value": 144,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Callithrix_jacchus",
    "fact": "The first New World monkey to have its whole genome read",
    "factSource": "https://en.wikipedia.org/wiki/Common_marmoset",
@@ -281,6 +401,11 @@
    "detail": "Large fruit bat",
    "value": 145,
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Pteropus_giganteus",
    "fact": "A huge bat that wakes at night to eat ripe mangoes",
    "factSource": "https://en.wikipedia.org/wiki/Indian_flying_fox",
@@ -292,6 +417,11 @@
    "detail": "Woolly farm animal",
    "value": 146,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Ovis_aries",
    "fact": "There are about 1.3 billion sheep in the world",
    "factSource": "https://en.wikipedia.org/wiki/Sheep",
@@ -303,6 +433,11 @@
    "detail": "South American water-loving rodent",
    "value": 150,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Hydrochoerus_hydrochaeris",
    "fact": "Groups are usually 10 to 20, but some hold as many as 100",
    "factSource": "https://en.wikipedia.org/wiki/Capybara",
@@ -314,6 +449,11 @@
    "detail": "Hardy farm animal that will chew anything",
    "value": 155,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Capra_hircus",
    "fact": "India has 150 million of the world's 1.1 billion goats",
    "factSource": "https://en.wikipedia.org/wiki/Goat",
@@ -325,6 +465,11 @@
    "detail": "Small, fast monkey of Central and South America",
    "value": 161,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Saimiri_sciureus",
    "fact": "Saimiri comes from Tupi words that mean small monkey",
    "factSource": "https://en.wikipedia.org/wiki/Squirrel_monkey",
@@ -336,6 +481,11 @@
    "detail": "Brown monkey common in South Asia",
    "value": 165,
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Macaca_mulatta",
    "fact": "It lives across a wider area than any primate except humans",
    "factSource": "https://en.wikipedia.org/wiki/Rhesus_macaque",
@@ -347,6 +497,11 @@
    "detail": "Antlered deer of the cold north",
    "value": 228,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Rangifer_tarandus",
    "fact": "Females can grow antlers too, unlike other deer",
    "factSource": "https://en.wikipedia.org/wiki/Reindeer",
@@ -358,6 +513,11 @@
    "detail": "Ape that uses sticks as tools",
    "value": 229,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Pan_troglodytes",
    "fact": "DNA shows it and bonobos are our closest living relatives",
    "factSource": "https://en.wikipedia.org/wiki/Chimpanzee",
@@ -369,6 +529,11 @@
    "detail": "Huge river-dwelling grazer",
    "value": 234,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Hippopotamus_amphibius",
    "fact": "Its closest living relatives are whales and dolphins",
    "factSource": "https://en.wikipedia.org/wiki/Hippopotamus",
@@ -380,6 +545,11 @@
    "detail": "Large deer of Europe and Asia",
    "value": 245,
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Cervus_elaphus",
    "fact": "The only living deer found in Africa",
    "factSource": "https://en.wikipedia.org/wiki/Red_deer",
@@ -391,6 +561,11 @@
    "detail": "Red-haired ape of Borneo and Sumatra",
    "value": 249,
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Pongo_pygmaeus",
    "fact": "The great apes that spend the most time up in trees",
    "factSource": "https://en.wikipedia.org/wiki/Orangutan",
@@ -402,6 +577,11 @@
    "detail": "Largest living primate, a gentle forest ape",
    "value": 256,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Gorilla_gorilla",
    "fact": "Only the eastern gorilla is bigger among living primates",
    "factSource": "https://en.wikipedia.org/wiki/Western_gorilla",
@@ -413,6 +593,11 @@
    "detail": "Shaggy grazer of the North American plains",
    "value": 274,
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Bison_bison",
    "fact": "They once roamed grassland from Alaska to the Gulf of Mexico",
    "factSource": "https://en.wikipedia.org/wiki/American_bison",
@@ -424,6 +609,11 @@
    "detail": "Dairy and beef animal",
    "value": 277,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Bos_taurus",
    "fact": "First tamed about 10,500 years ago, from wild aurochs",
    "factSource": "https://en.wikipedia.org/wiki/Cow",
@@ -435,6 +625,11 @@
    "detail": "The person reading this",
    "value": 280,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Homo_sapiens",
    "fact": "The most abundant and widespread of all primates",
    "factSource": "https://en.wikipedia.org/wiki/Human",
@@ -446,6 +641,11 @@
    "detail": "Horned farm animal of Asia",
    "value": 311,
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Bubalus_bubalis",
    "fact": "Already traded from the Indus Valley to Mesopotamia in 2500 BC",
    "factSource": "https://en.wikipedia.org/wiki/Water_buffalo",
@@ -457,6 +657,11 @@
    "detail": "Rideable grazer",
    "value": 337,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Equus_caballus",
    "fact": "It started as Eohippus, a small animal with several toes",
    "factSource": "https://en.wikipedia.org/wiki/Horse",
@@ -468,6 +673,11 @@
    "detail": "Whale famous for leaps and songs",
    "value": 342,
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Megaptera_novaeangliae",
    "fact": "A male's song can last from 4 to 33 minutes",
    "factSource": "https://en.wikipedia.org/wiki/Humpback_whale",
@@ -479,6 +689,11 @@
    "detail": "Woolly Andean animal",
    "value": 345,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Vicugna_pacos",
    "fact": "Shorter than llamas and bred mostly for wool",
    "factSource": "https://en.wikipedia.org/wiki/Alpaca",
@@ -490,6 +705,11 @@
    "detail": "The largest animal ever known",
    "value": 350,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Balaenoptera_musculus",
    "fact": "The biggest animal known ever to have existed",
    "factSource": "https://en.wikipedia.org/wiki/Blue_whale",
@@ -501,6 +721,11 @@
    "detail": "Hardy grey animal used to carry loads",
    "value": 359,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Equus_asinus",
    "fact": "Jack donkeys are often mated with mares to make mules",
    "factSource": "https://en.wikipedia.org/wiki/Donkey",
@@ -512,6 +737,11 @@
    "detail": "Smiling, clever sea mammal",
    "value": 365,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Tursiops_truncatus",
    "fact": "Its Latin name means blunt teeth, from one worn old animal",
    "factSource": "https://en.wikipedia.org/wiki/Bottlenose_dolphin",
@@ -523,6 +753,11 @@
    "detail": "Shy forest animal with a short snout",
    "value": 398,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Tapirus_terrestris",
    "fact": "The largest land mammal native to the Amazon",
    "factSource": "https://en.wikipedia.org/wiki/Lowland_tapir",
@@ -534,6 +769,11 @@
    "detail": "One-humped desert animal",
    "value": 405,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Camelus_dromedarius",
    "fact": "It can lose over 30% of its body water and still cope",
    "factSource": "https://en.wikipedia.org/wiki/Dromedary_camel",
@@ -545,6 +785,11 @@
    "detail": "Tallest animal on Earth",
    "value": 457,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Giraffa_camelopardalis",
    "fact": "The okapi is its closest living relative",
    "factSource": "https://en.wikipedia.org/wiki/Giraffe",
@@ -556,6 +801,11 @@
    "detail": "One-horned armoured grazer of South Asia",
    "value": 479,
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Rhinoceros_unicornis",
    "fact": "Its upper legs and shoulders are covered in warty bumps",
    "factSource": "https://en.wikipedia.org/wiki/Indian_rhinoceros",
@@ -567,6 +817,11 @@
    "detail": "Deep-diving whale with a huge head",
    "value": 502,
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Physeter_macrocephalus",
    "fact": "It can dive 2,250 metres, third deepest of any mammal",
    "factSource": "https://en.wikipedia.org/wiki/Sperm_whale",
@@ -578,6 +833,11 @@
    "detail": "The elephant with the smaller ears",
    "value": 644,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Elephas_maximus",
    "fact": "Highly intelligent and self aware, with a large brain",
    "factSource": "https://en.wikipedia.org/wiki/Asian_elephant",
@@ -589,6 +849,11 @@
    "detail": "The largest land animal",
    "value": 670,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://genomics.senescence.info/species/entry.php?species=Loxodonta_africana",
    "fact": "Its group name Loxodonta points to lozenge shaped molar enamel",
    "factSource": "https://en.wikipedia.org/wiki/African_elephant",

@@ -18,6 +18,11 @@
    "value": 2,
    "source": "https://en.wikipedia.org/wiki/Great_Bath,_Mohenjo-daro",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Great Bath of Mohenjo-daro"
   },
   {
@@ -26,7 +31,12 @@
    "detail": "Wide, shallow lake west of Shanghai, China",
    "value": 3,
    "source": "https://en.wikipedia.org/wiki/Lake_Tai",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-3",
@@ -34,7 +44,12 @@
    "detail": "Bird-rich volcanic lake in northern Iceland",
    "value": 5,
    "source": "https://en.wikipedia.org/wiki/M%C3%BDvatn",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-4",
@@ -42,7 +57,12 @@
    "detail": "Hungary's big summer-holiday lake",
    "value": 12,
    "source": "https://en.wikipedia.org/wiki/Lake_Balaton",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "depth-5",
@@ -50,7 +70,12 @@
    "detail": "Ethiopian lake where the Blue Nile begins",
    "value": 15,
    "source": "https://en.wikipedia.org/wiki/Lake_Tana",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-6",
@@ -58,7 +83,12 @@
    "detail": "Central America's largest lake",
    "value": 26,
    "source": "https://en.wikipedia.org/wiki/Lake_Nicaragua",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-7",
@@ -66,7 +96,12 @@
    "detail": "Stepwell lined with thousands of steps in Rajasthan",
    "value": 30,
    "source": "https://en.wikipedia.org/wiki/Chand_Baori",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-8",
@@ -74,7 +109,12 @@
    "detail": "Huge lake in the Canadian province of Manitoba",
    "value": 36,
    "source": "https://en.wikipedia.org/wiki/Lake_Winnipeg",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "depth-9",
@@ -82,7 +122,12 @@
    "detail": "Renaissance well in Italy with twin spiral ramps",
    "value": 53,
    "source": "https://en.wikipedia.org/wiki/Pozzo_di_San_Patrizio",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-10",
@@ -90,7 +135,12 @@
    "detail": "Indoor diving pool built like a sunken city",
    "value": 60,
    "source": "https://en.wikipedia.org/wiki/Deep_Dive_Dubai",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-11",
@@ -99,6 +149,11 @@
    "value": 64,
    "source": "https://en.wikipedia.org/wiki/Lake_Erie",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
    "fact": "The only Great Lake whose deepest point is above sea level"
   },
   {
@@ -108,6 +163,11 @@
    "value": 75,
    "source": "https://en.wikipedia.org/wiki/Channel_Tunnel",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Built for 200 km/h, but held to 160 km/h for safety",
    "as": "the Channel Tunnel"
   },
@@ -117,7 +177,12 @@
    "detail": "Ancient underground city in Cappadocia, Turkey",
    "value": 85,
    "source": "https://en.wikipedia.org/wiki/Derinkuyu_underground_city",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-14",
@@ -125,7 +190,12 @@
    "detail": "Dammed lake between Zambia and Zimbabwe",
    "value": 97,
    "source": "https://en.wikipedia.org/wiki/Lake_Kariba",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-15",
@@ -133,7 +203,12 @@
    "detail": "Jade-coloured desert lake in northern Kenya",
    "value": 109,
    "source": "https://en.wikipedia.org/wiki/Lake_Turkana",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-16",
@@ -142,6 +217,11 @@
    "value": 124,
    "source": "https://en.wikipedia.org/wiki/Great_Blue_Hole",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "Cousteau made it famous, calling it a top five dive site",
    "as": "the Great Blue Hole"
   },
@@ -152,6 +232,11 @@
    "value": 136,
    "source": "https://en.wikipedia.org/wiki/Lake_Zurich",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "An 1811 canal steered the Linth river away from it"
   },
   {
@@ -160,7 +245,12 @@
    "detail": "A women's no-limits freedive on one breath",
    "value": 160,
    "source": "https://en.wikipedia.org/wiki/Tanya_Streeter",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-19",
@@ -168,7 +258,12 @@
    "detail": "Undersea valley in the English Channel",
    "value": 180,
    "source": "https://en.wikipedia.org/wiki/Hurd%27s_Deep",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-20",
@@ -176,7 +271,12 @@
    "detail": "A freediving sinkhole in the Bahamas",
    "value": 202,
    "source": "https://en.wikipedia.org/wiki/Dean%27s_Blue_Hole",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-21",
@@ -185,6 +285,11 @@
    "value": 220,
    "source": "https://en.wikipedia.org/wiki/Congo_River",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "The only major river to cross the equator twice",
    "as": "the Congo River"
   },
@@ -195,6 +300,11 @@
    "value": 230,
    "source": "https://en.wikipedia.org/wiki/Loch_Ness",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It holds more water than any other lake in Great Britain"
   },
   {
@@ -204,6 +314,11 @@
    "value": 240,
    "source": "https://en.wikipedia.org/wiki/Seikan_Tunnel",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Seikan Tunnel"
   },
   {
@@ -212,7 +327,12 @@
    "detail": "Ancient lake between North Macedonia and Albania",
    "value": 288,
    "source": "https://en.wikipedia.org/wiki/Lake_Ohrid",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-25",
@@ -221,6 +341,11 @@
    "value": 310,
    "source": "https://en.wikipedia.org/wiki/Lake_Geneva",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Its old Latin name came from a Greek phrase meaning port's lake"
   },
   {
@@ -230,6 +355,11 @@
    "value": 327,
    "source": "https://en.wikipedia.org/wiki/Wieliczka_Salt_Mine",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "the Wieliczka Salt Mine"
   },
   {
@@ -239,6 +369,11 @@
    "value": 406,
    "source": "https://en.wikipedia.org/wiki/Lake_Superior",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Water spends 191 years here before it flows out"
   },
   {
@@ -248,6 +383,11 @@
    "value": 459,
    "source": "https://en.wikipedia.org/wiki/Baltic_Sea",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "The world's largest brackish water basin",
    "as": "the Baltic Sea"
   },
@@ -257,7 +397,12 @@
    "detail": "Supervolcano crater lake on Sumatra, Indonesia",
    "value": 505,
    "source": "https://en.wikipedia.org/wiki/Lake_Toba",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-30",
@@ -266,6 +411,11 @@
    "value": 549,
    "source": "https://en.wikipedia.org/wiki/Fish_River_Canyon",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Fish River Canyon"
   },
   {
@@ -275,6 +425,11 @@
    "value": 594,
    "source": "https://en.wikipedia.org/wiki/Crater_Lake",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "No rivers flow in or out, rain and snow keep it full"
   },
   {
@@ -284,6 +439,11 @@
    "value": 640,
    "source": "https://en.wikipedia.org/wiki/Udachnaya_pipe",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Udachnaya diamond mine"
   },
   {
@@ -293,6 +453,11 @@
    "value": 706,
    "source": "https://en.wikipedia.org/wiki/Lake_Malawi",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "More fish species than any lake, at least 700 cichlids"
   },
   {
@@ -302,6 +467,11 @@
    "value": 900,
    "source": "https://en.wikipedia.org/wiki/Strait_of_Gibraltar",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Ferries cross between two continents in as little as 35 minutes",
    "as": "the Strait of Gibraltar"
   },
@@ -311,7 +481,12 @@
    "detail": "Japanese neutrino detector inside a mine",
    "value": 1000,
    "source": "https://en.wikipedia.org/wiki/Super-Kamiokande",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-36",
@@ -320,6 +495,11 @@
    "value": 1210,
    "source": "https://en.wikipedia.org/wiki/Bingham_Canyon_Mine",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Bingham Canyon Mine"
   },
   {
@@ -328,7 +508,12 @@
    "detail": "Norway's longest fjord, below sea level",
    "value": 1308,
    "source": "https://en.wikipedia.org/wiki/Sognefjord",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-38",
@@ -337,6 +522,11 @@
    "value": 1470,
    "source": "https://en.wikipedia.org/wiki/Lake_Tanganyika",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "One of only twenty lakes over a million years old"
   },
   {
@@ -345,7 +535,12 @@
    "detail": "Cave system in the mountains of Oaxaca, Mexico",
    "value": 1560,
    "source": "https://en.wikipedia.org/wiki/Sistema_Huautla",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-40",
@@ -354,6 +549,11 @@
    "value": 1642,
    "source": "https://en.wikipedia.org/wiki/Lake_Baikal",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "It holds 22 to 23% of the world's fresh surface water"
   },
   {
@@ -363,6 +563,11 @@
    "value": 1857,
    "source": "https://en.wikipedia.org/wiki/Grand_Canyon",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Its rock layers show nearly two billion years of history",
    "as": "the Grand Canyon"
   },
@@ -372,7 +577,12 @@
    "detail": "Physics lab deep in a nickel mine in Ontario",
    "value": 2070,
    "source": "https://en.wikipedia.org/wiki/SNOLAB",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-43",
@@ -380,7 +590,12 @@
    "detail": "The deepest known cave, in the Caucasus mountains",
    "value": 2209,
    "source": "https://en.wikipedia.org/wiki/Veryovkina_Cave",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-44",
@@ -388,7 +603,12 @@
    "detail": "River gorge on the Idaho-Oregon border",
    "value": 2436,
    "source": "https://en.wikipedia.org/wiki/Hells_Canyon",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-45",
@@ -397,6 +617,11 @@
    "value": 3008,
    "source": "https://en.wikipedia.org/wiki/Endurance_(1912_ship)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "the wreck of the Endurance"
   },
   {
@@ -405,7 +630,12 @@
    "detail": "Peruvian canyon where Andean condors soar",
    "value": 3270,
    "source": "https://en.wikipedia.org/wiki/Colca_Canyon",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-47",
@@ -414,6 +644,11 @@
    "value": 3768,
    "source": "https://en.wikipedia.org/wiki/Lake_Vostok",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Vostok ice core"
   },
   {
@@ -423,6 +658,11 @@
    "value": 4198,
    "source": "https://en.wikipedia.org/wiki/Andaman_Sea",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Andaman Sea"
   },
   {
@@ -432,6 +672,11 @@
    "value": 4694,
    "source": "https://en.wikipedia.org/wiki/Bay_of_Bengal",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "Its coast has the world's largest mangrove forest, the Sundarbans",
    "as": "the Bay of Bengal"
   },
@@ -441,7 +686,12 @@
    "detail": "The deepest point of the Mediterranean Sea",
    "value": 5109,
    "source": "https://en.wikipedia.org/wiki/Calypso_Deep",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-51",
@@ -449,7 +699,12 @@
    "detail": "The deepest point of the Arctic Ocean",
    "value": 5550,
    "source": "https://en.wikipedia.org/wiki/Molloy_Deep",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "depth-52",
@@ -458,6 +713,11 @@
    "value": 6009,
    "source": "https://en.wikipedia.org/wiki/Yarlung_Tsangpo_Grand_Canyon",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Yarlung Tsangpo Grand Canyon"
   },
   {
@@ -467,6 +727,11 @@
    "value": 6500,
    "source": "https://en.wikipedia.org/wiki/DSV_Alvin",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Alvin submersible"
   },
   {
@@ -476,6 +741,11 @@
    "value": 7062,
    "source": "https://en.wikipedia.org/wiki/Jiaolong_(submersible)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Jiaolong submersible"
   },
   {
@@ -485,6 +755,11 @@
    "value": 7686,
    "source": "https://en.wikipedia.org/wiki/Cayman_Trough",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Cayman Trough"
   },
   {
@@ -494,6 +769,11 @@
    "value": 8376,
    "source": "https://en.wikipedia.org/wiki/Puerto_Rico_Trench",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Puerto Rico Trench"
   },
   {
@@ -503,6 +783,11 @@
    "value": 9600,
    "source": "https://en.wikipedia.org/wiki/Kuril%E2%80%93Kamchatka_Trench",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Kuril-Kamchatka Trench"
   },
   {
@@ -512,6 +797,11 @@
    "value": 10047,
    "source": "https://en.wikipedia.org/wiki/Kermadec_Trench",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Kermadec Trench"
   },
   {
@@ -521,6 +811,11 @@
    "value": 10935,
    "source": "https://en.wikipedia.org/wiki/Mariana_Trench",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Its bottom is over 2 km further down than Everest is up",
    "as": "the Mariana Trench"
   },
@@ -531,6 +826,11 @@
    "value": 12262,
    "source": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "For almost three decades it was the longest hole ever drilled",
    "as": "the Kola Superdeep Borehole"
   }

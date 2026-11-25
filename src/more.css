@@ -167,7 +167,7 @@ button.ru-item { cursor: pointer; }
 /* Classic (once Higher): two cards head to head, with the "or" where they meet, a little smaller than the screen (his note). */
 .ru-x-tot .ru-x-pair { flex: 1; min-height: 0; justify-content: center; gap: 0; padding: 4px 0 6px; }
 /* Two white tiles, equal until you choose; the answer lands in mint and coral. */
-.ru-x-tot .ru-x-pick { --c: #FFFFFF; --c-ink: #17122B; --lip: var(--ru-page-lip); flex: 0 1 236px; min-height: 128px; max-height: 236px; border-radius: 28px; background: var(--c); color: var(--c-ink); box-shadow: 0 7px 0 var(--lip); transition: transform 70ms, box-shadow 70ms, background-color 200ms; }
+.ru-x-tot .ru-x-pick { --c: #FFFFFF; --c-ink: #17122B; --lip: var(--ru-page-lip); flex: 0 1 236px; min-height: 128px; max-height: 236px; border-radius: 28px; background: var(--c); color: var(--c-ink); box-shadow: 0 7px 0 var(--lip); transition: transform 70ms, box-shadow 70ms; }
 .ru[data-theme="dark"] .ru-x-tot .ru-x-pick { --c: var(--ru-surface); --c-ink: var(--ru-card-ink); }
 .ru-x-tot .ru-x-pick:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 2px 0 var(--lip); }
 .ru-x-tot .ru-x-pick small { color: inherit; opacity: 0.8; }
@@ -179,6 +179,12 @@ button.ru-item { cursor: pointer; }
 .ru-x-tot .ru-x-pick.win b, .ru-x-tot .ru-x-pick.lose b { color: #17122B; }
 .ru-x-tot .ru-x-pick.win { --lip: #25B273; --c: var(--ru-mint); --c-ink: #17122B; }
 .ru-x-tot .ru-x-pick.lose { --lip: #D9503F; --c: var(--ru-coral); --c-ink: #17122B; }
+/* Round 26 (26 Nov 2026), his testers: the card "used to change colours (red or green) based on whether it is right or
+   wrong. That's not happening now." Since Round 20 the next pair comes 250 ms after a right answer, and the colour faded in
+   over 200 ms, so it was never really seen. Now it's there at once, with Rank's tick or cross on the card, popping in. */
+.ru-x-tot .ru-x-pick.win::after, .ru-x-tot .ru-x-pick.lose::after { right: 12px; top: 12px; width: 36px; height: 36px; background-size: 19px; animation: ru-x-pop 170ms cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes ru-x-pop { from { transform: scale(0.3); opacity: 0; } to { transform: none; opacity: 1; } }
+.ru[data-motion="reduce"] .ru-x-tot .ru-x-pick::after { animation: none; }
 .ru-x-tot .ru-x-or { position: relative; z-index: 2; flex: none; width: 48px; height: 48px; margin: -12px 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--ru-page-deep); color: #FFFFFF; font-size: 15px; box-shadow: 0 0 0 5px var(--ru-page); }
 .ru-x-tot .ru-xinfo { padding: 0; margin: 0 -4px 0 -8px; width: auto; max-width: none; }
 .ru-x { max-width: none; }

@@ -17,6 +17,11 @@
    "value": -440,
    "source": "https://en.wikipedia.org/wiki/Dead_Sea",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It's 9.6 times as salty as the ocean, so you float",
    "as": "the Dead Sea"
   },
@@ -27,6 +32,11 @@
    "value": -154,
    "source": "https://en.wikipedia.org/wiki/Turpan_Depression",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Turpan Depression"
   },
   {
@@ -36,6 +46,11 @@
    "value": -133,
    "source": "https://en.wikipedia.org/wiki/Qattara_Depression",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Qattara Depression"
   },
   {
@@ -44,7 +59,12 @@
    "detail": "Salt lake in Patagonia, Argentina",
    "value": -105,
    "source": "https://en.wikipedia.org/wiki/Laguna_del_Carb%C3%B3n",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "elevation-5",
@@ -52,7 +72,12 @@
    "detail": "Salt flat in Death Valley, California",
    "value": -86,
    "source": "https://en.wikipedia.org/wiki/Badwater_Basin",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "elevation-6",
@@ -61,6 +86,11 @@
    "value": -72,
    "source": "https://en.wikipedia.org/wiki/Salton_Sea",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "the Salton Sea"
   },
   {
@@ -69,7 +99,12 @@
    "detail": "Salt lake with crocodiles in the Dominican Republic",
    "value": -46,
    "source": "https://en.wikipedia.org/wiki/Lake_Enriquillo",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "elevation-8",
@@ -77,7 +112,12 @@
    "detail": "Capital of Azerbaijan, on the Caspian shore",
    "value": -28,
    "source": "https://en.wikipedia.org/wiki/Baku",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "elevation-9",
@@ -85,7 +125,12 @@
    "detail": "Outback salt lake in South Australia, its lowest point",
    "value": -15,
    "source": "https://en.wikipedia.org/wiki/Lake_Eyre",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "elevation-10",
@@ -93,7 +138,12 @@
    "detail": "Drained fjord in Denmark, now farmland",
    "value": -7,
    "source": "https://en.wikipedia.org/wiki/Lammefjord",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "elevation-11",
@@ -101,7 +151,12 @@
    "detail": "The Netherlands' main airport, on a drained lake",
    "value": -3,
    "source": "https://en.wikipedia.org/wiki/Amsterdam_Airport_Schiphol",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   }
   },
   {
    "id": "elevation-12",
@@ -110,6 +165,11 @@
    "value": 1,
    "source": "https://en.wikipedia.org/wiki/Venice",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Built on 126 islands and linked by 472 bridges"
   },
   {
@@ -118,7 +178,12 @@
    "detail": "Crowded island capital of the Maldives",
    "value": 2,
    "source": "https://en.wikipedia.org/wiki/Mal%C3%A9",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "elevation-14",
@@ -126,7 +191,12 @@
    "detail": "Singapore's main airport, beside the sea",
    "value": 7,
    "source": "https://en.wikipedia.org/wiki/Changi_Airport",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "elevation-15",
@@ -135,6 +205,11 @@
    "value": 14,
    "source": "https://en.wikipedia.org/wiki/Mumbai",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "It began as an archipelago of seven islands"
   },
   {
@@ -144,6 +219,11 @@
    "value": 19,
    "source": "https://en.wikipedia.org/wiki/Dubai_International_Airport",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Terminal 3 is the largest airport terminal in the world"
   },
   {
@@ -153,6 +233,11 @@
    "value": 23,
    "source": "https://en.wikipedia.org/wiki/Cairo",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The Giza pyramids are now inside the city"
   },
   {
@@ -162,6 +247,11 @@
    "value": 34,
    "source": "https://en.wikipedia.org/wiki/Berlin",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It's also a German state, the third smallest by area"
   },
   {
@@ -170,7 +260,12 @@
    "detail": "South Korea's capital, on the Han River",
    "value": 38,
    "source": "https://en.wikipedia.org/wiki/Seoul",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "elevation-20",
@@ -178,7 +273,12 @@
    "detail": "China's capital, on the edge of the North China Plain",
    "value": 44,
    "source": "https://en.wikipedia.org/wiki/Beijing",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "elevation-21",
@@ -187,6 +287,11 @@
    "value": 68,
    "source": "https://en.wikipedia.org/wiki/Royal_Observatory,_Greenwich",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "the Royal Observatory, Greenwich"
   },
   {
@@ -195,7 +300,12 @@
    "detail": "Germany's busiest airport",
    "value": 111,
    "source": "https://en.wikipedia.org/wiki/Frankfurt_Airport",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   }
   },
   {
    "id": "elevation-23",
@@ -203,7 +313,12 @@
    "detail": "Fortress in Scotland's capital, top of its rock",
    "value": 130,
    "source": "https://en.wikipedia.org/wiki/Edinburgh_Castle",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "elevation-24",
@@ -211,7 +326,12 @@
    "detail": "Capital of Croatia, below the Medvednica hills",
    "value": 158,
    "source": "https://en.wikipedia.org/wiki/Zagreb",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "elevation-25",
@@ -219,7 +339,12 @@
    "detail": "Glacial lake in northern Italy, its surface",
    "value": 198,
    "source": "https://en.wikipedia.org/wiki/Lake_Como",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "elevation-26",
@@ -228,6 +353,11 @@
    "value": 237,
    "source": "https://en.wikipedia.org/wiki/Indira_Gandhi_International_Airport",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "It began in World War Two as a British base, RAF Palam"
   },
   {
@@ -236,7 +366,12 @@
    "detail": "Lake on the Swiss-Italian border, its surface",
    "value": 271,
    "source": "https://en.wikipedia.org/wiki/Lake_Lugano",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "elevation-28",
@@ -244,7 +379,12 @@
    "detail": "Temple-filled city in northern Thailand",
    "value": 304,
    "source": "https://en.wikipedia.org/wiki/Chiang_Mai",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "elevation-29",
@@ -252,7 +392,12 @@
    "detail": "Václav Havel Airport, the Czech Republic's main hub",
    "value": 376,
    "source": "https://en.wikipedia.org/wiki/V%C3%A1clav_Havel_Airport_Prague",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   }
   },
   {
    "id": "elevation-30",
@@ -261,6 +406,11 @@
    "value": 408,
    "source": "https://en.wikipedia.org/wiki/Z%C3%BCrich",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "The Romans founded it and called it Turicum"
   },
   {
@@ -269,7 +419,12 @@
    "detail": "Siberia's great lake, its surface",
    "value": 456,
    "source": "https://en.wikipedia.org/wiki/Lake_Baikal",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "elevation-32",
@@ -277,7 +432,12 @@
    "detail": "Bavarian capital, home of Oktoberfest",
    "value": 520,
    "source": "https://en.wikipedia.org/wiki/Munich",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "elevation-33",
@@ -285,7 +445,12 @@
    "detail": "Austrian Alpine city, twice a Winter Olympics host",
    "value": 574,
    "source": "https://en.wikipedia.org/wiki/Innsbruck",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "elevation-34",
@@ -294,6 +459,11 @@
    "value": 660,
    "source": "https://en.wikipedia.org/wiki/Madrid",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The second largest city in the EU, after Berlin"
   },
   {
@@ -302,7 +472,12 @@
    "detail": "Brazil's largest city",
    "value": 760,
    "source": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   }
   },
   {
    "id": "elevation-36",
@@ -310,7 +485,12 @@
    "detail": "Brazilian city ringed by mountains",
    "value": 852,
    "source": "https://en.wikipedia.org/wiki/Belo_Horizonte",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "elevation-37",
@@ -318,7 +498,12 @@
    "detail": "Capital of Turkey, on the Anatolian plateau",
    "value": 938,
    "source": "https://en.wikipedia.org/wiki/Ankara",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "elevation-38",
@@ -326,7 +511,12 @@
    "detail": "Capital of Andorra, in the Pyrenees",
    "value": 1023,
    "source": "https://en.wikipedia.org/wiki/Andorra_la_Vella",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "elevation-39",
@@ -334,7 +524,12 @@
    "detail": "Uganda's capital, built on hills near Lake Victoria",
    "value": 1200,
    "source": "https://en.wikipedia.org/wiki/Kampala",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "elevation-40",
@@ -342,7 +537,12 @@
    "detail": "Capital of Zambia",
    "value": 1279,
    "source": "https://en.wikipedia.org/wiki/Lusaka",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "elevation-41",
@@ -351,6 +551,11 @@
    "value": 1400,
    "source": "https://en.wikipedia.org/wiki/Kathmandu",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "One of the oldest continuously inhabited places in the world"
   },
   {
@@ -359,7 +564,12 @@
    "detail": "Capital of Zimbabwe",
    "value": 1490,
    "source": "https://en.wikipedia.org/wiki/Harare",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "elevation-43",
@@ -367,7 +577,12 @@
    "detail": "Colorado's capital, at the foot of the Rockies",
    "value": 1610,
    "source": "https://en.wikipedia.org/wiki/Denver",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   }
   },
   {
    "id": "elevation-44",
@@ -375,7 +590,12 @@
    "detail": "Kenya's capital, beside a national park",
    "value": 1795,
    "source": "https://en.wikipedia.org/wiki/Nairobi",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "elevation-45",
@@ -383,7 +603,12 @@
    "detail": "Lake on the California-Nevada border, its surface",
    "value": 1897,
    "source": "https://en.wikipedia.org/wiki/Lake_Tahoe",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "elevation-46",
@@ -391,7 +616,12 @@
    "detail": "Indian hill town famous for its tea",
    "value": 2045,
    "source": "https://en.wikipedia.org/wiki/Darjeeling",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "elevation-47",
@@ -399,7 +629,12 @@
    "detail": "Mexico's capital, built on an old lake bed",
    "value": 2240,
    "source": "https://en.wikipedia.org/wiki/Mexico_City",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "elevation-48",
@@ -408,6 +643,11 @@
    "value": 2430,
    "source": "https://en.wikipedia.org/wiki/Machu_Picchu",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Built around 1450 and abandoned about a century later"
   },
   {
@@ -417,6 +657,11 @@
    "value": 2640,
    "source": "https://en.wikipedia.org/wiki/Bogot%C3%A1",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Its high plain was a lake until around 30,000 years ago"
   },
   {
@@ -425,7 +670,12 @@
    "detail": "Ecuador's capital, close to the equator",
    "value": 2850,
    "source": "https://en.wikipedia.org/wiki/Quito",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "elevation-51",
@@ -433,7 +683,12 @@
    "detail": "Bhutanese monastery clinging to a cliff",
    "value": 3120,
    "source": "https://en.wikipedia.org/wiki/Paro_Taktsang",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "elevation-52",
@@ -441,7 +696,12 @@
    "detail": "Swiss railway station in a glacier saddle",
    "value": 3454,
    "source": "https://en.wikipedia.org/wiki/Jungfraujoch_railway_station",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "elevation-53",
@@ -449,7 +709,12 @@
    "detail": "Bolivia's seat of government, in an Andean bowl",
    "value": 3650,
    "source": "https://en.wikipedia.org/wiki/La_Paz",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "elevation-54",
@@ -458,6 +723,11 @@
    "value": 3812,
    "source": "https://en.wikipedia.org/wiki/Lake_Titicaca",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Often called the highest navigable lake in the world"
   },
   {
@@ -466,7 +736,12 @@
    "detail": "Himalayan road pass in Himachal Pradesh, India",
    "value": 3978,
    "source": "https://en.wikipedia.org/wiki/Rohtang_Pass",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "elevation-56",
@@ -474,7 +749,12 @@
    "detail": "Fast-growing Bolivian city on the Altiplano",
    "value": 4150,
    "source": "https://en.wikipedia.org/wiki/El_Alto",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "elevation-57",
@@ -482,7 +762,12 @@
    "detail": "Mountain airport in Sichuan, China",
    "value": 4411,
    "source": "https://en.wikipedia.org/wiki/Daocheng_Yading_Airport",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "elevation-58",
@@ -490,7 +775,12 @@
    "detail": "Turquoise salt lake on the Tibetan Plateau",
    "value": 4718,
    "source": "https://en.wikipedia.org/wiki/Namtso",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "elevation-59",
@@ -499,6 +789,11 @@
    "value": 5059,
    "source": "https://en.wikipedia.org/wiki/Atacama_Large_Millimeter_Array",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the ALMA Observatory"
   },
   {
@@ -508,6 +803,11 @@
    "value": 5364,
    "source": "https://en.wikipedia.org/wiki/Everest_base_camps",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Porters bring supplies to south base camp, usually with yaks"
   }
  ]

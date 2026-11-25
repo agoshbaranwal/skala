@@ -17,6 +17,11 @@
    "value": 257325,
    "source": "https://en.wikipedia.org/wiki/Indianapolis_Motor_Speedway",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
    "fact": "The first track ever called a speedway"
   },
   {
@@ -25,7 +30,12 @@
    "detail": "Short NASCAR oval in the hills of Tennessee",
    "value": 146000,
    "source": "https://en.wikipedia.org/wiki/Bristol_Motor_Speedway",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-3",
@@ -33,7 +43,12 @@
    "detail": "Cricket ground in Ahmedabad, India",
    "value": 132000,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-4",
@@ -41,7 +56,12 @@
    "detail": "University American football ground, Ann Arbor",
    "value": 107601,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "stadiums-5",
@@ -50,6 +70,11 @@
    "value": 100024,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Hosts the AFL Grand Final, the world's second best attended final",
    "factSource": "https://en.wikipedia.org/wiki/Melbourne_Cricket_Ground"
   },
@@ -59,7 +84,12 @@
    "detail": "Johannesburg football ground, the Calabash",
    "value": 94736,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-7",
@@ -68,6 +98,11 @@
    "value": 90000,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "The biggest stadium in the UK, second in Europe to Camp Nou",
    "factSource": "https://en.wikipedia.org/wiki/Wembley_Stadium"
   },
@@ -77,7 +112,12 @@
    "detail": "River Plate's home ground in Buenos Aires",
    "value": 85018,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-9",
@@ -86,6 +126,11 @@
    "value": 80000,
    "source": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The Bird's Nest cost US$428 million to build"
   },
   {
@@ -94,7 +139,12 @@
    "detail": "Indonesia's national stadium in Jakarta",
    "value": 77193,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-11",
@@ -102,7 +152,12 @@
    "detail": "Rio de Janeiro's legendary football ground",
    "value": 73139,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-12",
@@ -110,7 +165,12 @@
    "detail": "Rome's stadium, shared by Roma and Lazio",
    "value": 70634,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-13",
@@ -118,7 +178,12 @@
    "detail": "Historic cricket ground in Kolkata",
    "value": 68000,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-14",
@@ -126,7 +191,12 @@
    "detail": "Football stadium just north of Tokyo",
    "value": 63700,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-15",
@@ -135,6 +205,11 @@
    "value": 61276,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "Everton played here first, then left after a dispute with the owner",
    "factSource": "https://en.wikipedia.org/wiki/Anfield"
   },
@@ -144,7 +219,12 @@
    "detail": "Boca Juniors' steep-sided ground, Buenos Aires",
    "value": 57200,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-17",
@@ -153,6 +233,11 @@
    "value": 55000,
    "source": "https://en.wikipedia.org/wiki/Philippine_Arena",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Philippine Arena"
   },
   {
@@ -161,7 +246,12 @@
    "detail": "Scotland's national football stadium, Glasgow",
    "value": 52054,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-19",
@@ -169,7 +259,12 @@
    "detail": "New Zealand's rugby ground in Auckland",
    "value": 50000,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-20",
@@ -177,7 +272,12 @@
    "detail": "Historic cricket ground in Sydney",
    "value": 48000,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-21",
@@ -186,6 +286,11 @@
    "value": 45600,
    "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "The roof is held up by slightly pressurized air inside",
    "factSource": "https://en.wikipedia.org/wiki/Tokyo_Dome",
    "as": "the Tokyo Dome"
@@ -196,7 +301,12 @@
    "detail": "Chicago Cubs' ivy-walled ballpark",
    "value": 41649,
    "source": "https://en.wikipedia.org/wiki/Wrigley_Field",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   }
   },
   {
    "id": "stadiums-23",
@@ -205,6 +315,11 @@
    "value": 37755,
    "source": "https://en.wikipedia.org/wiki/Fenway_Park",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
    "fact": "Hosted the World Series 11 times, and the Red Sox won six"
   },
   {
@@ -213,7 +328,12 @@
    "detail": "New Zealand ground nicknamed the Cake Tin",
    "value": 34500,
    "source": "https://en.wikipedia.org/wiki/Wellington_Regional_Stadium",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-25",
@@ -221,7 +341,12 @@
    "detail": "Mumbai's Test cricket ground by the sea",
    "value": 33100,
    "source": "https://en.wikipedia.org/wiki/Wankhede_Stadium",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-26",
@@ -230,6 +355,11 @@
    "value": 31100,
    "source": "https://en.wikipedia.org/wiki/Lord%27s",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "An early ground was lost to Regent's Canal, dug through the outfield"
   },
   {
@@ -239,6 +369,11 @@
    "value": 27500,
    "source": "https://en.wikipedia.org/wiki/The_Oval",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Oval"
   },
   {
@@ -247,7 +382,12 @@
    "detail": "Main court of the US Open tennis, New York",
    "value": 23771,
    "source": "https://en.wikipedia.org/wiki/Arthur_Ashe_Stadium",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "stadiums-29",
@@ -256,6 +396,11 @@
    "value": 20962,
    "source": "https://en.wikipedia.org/wiki/Bell_Centre",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Bell Centre"
   },
   {
@@ -264,7 +409,12 @@
    "detail": "New York arena, set up for basketball",
    "value": 20012,
    "source": "https://en.wikipedia.org/wiki/Madison_Square_Garden",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   }
   },
   {
    "id": "stadiums-31",
@@ -273,6 +423,11 @@
    "value": 17500,
    "source": "https://en.wikipedia.org/wiki/Hollywood_Bowl",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "Carved into a hollow first called Daisy Dell",
    "as": "the Hollywood Bowl"
   },
@@ -282,7 +437,12 @@
    "detail": "Monaco's football stadium",
    "value": 16360,
    "source": "https://en.wikipedia.org/wiki/Stade_Louis_II",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-33",
@@ -291,6 +451,11 @@
    "value": 14979,
    "source": "https://en.wikipedia.org/wiki/Centre_Court",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Only regularly used during the two weeks of Wimbledon"
   },
   {
@@ -300,6 +465,11 @@
    "value": 12500,
    "source": "https://en.wikipedia.org/wiki/Hong_Kong_Coliseum",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Hong Kong Coliseum"
   },
   {
@@ -308,7 +478,12 @@
    "detail": "Tokyo's sumo wrestling hall",
    "value": 11098,
    "source": "https://en.wikipedia.org/wiki/Ry%C5%8Dgoku_Kokugikan",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-36",
@@ -316,7 +491,12 @@
    "detail": "Second court of the French Open, Paris",
    "value": 10068,
    "source": "https://en.wikipedia.org/wiki/Court_Suzanne_Lenglen",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-37",
@@ -324,7 +504,12 @@
    "detail": "Concert venue set in red rock, Colorado",
    "value": 9525,
    "source": "https://en.wikipedia.org/wiki/Red_Rocks_Amphitheatre",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "stadiums-38",
@@ -332,7 +517,12 @@
    "detail": "Australian Open tennis arena, Melbourne",
    "value": 7500,
    "source": "https://en.wikipedia.org/wiki/Margaret_Court_Arena",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-39",
@@ -340,7 +530,12 @@
    "detail": "Art deco theatre in New York, home of the Rockettes",
    "value": 5960,
    "source": "https://en.wikipedia.org/wiki/Radio_City_Music_Hall",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "stadiums-40",
@@ -349,6 +544,11 @@
    "value": 5272,
    "source": "https://en.wikipedia.org/wiki/Royal_Albert_Hall",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "Puts on more than 390 shows a year in its main hall",
    "as": "the Royal Albert Hall"
   },
@@ -359,6 +559,11 @@
    "value": 4665,
    "source": "https://en.wikipedia.org/wiki/Fox_Theatre_(Atlanta)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Fox Theatre, Atlanta"
   },
   {
@@ -368,6 +573,11 @@
    "value": 3850,
    "source": "https://en.wikipedia.org/wiki/Metropolitan_Opera_House_(Lincoln_Center)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "the Metropolitan Opera House"
   },
   {
@@ -377,6 +587,11 @@
    "value": 3400,
    "source": "https://en.wikipedia.org/wiki/Dolby_Theatre",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "Designed specifically with the Oscar ceremonies in mind",
    "as": "the Dolby Theatre"
   },
@@ -387,6 +602,11 @@
    "value": 3000,
    "source": "https://en.wikipedia.org/wiki/Sejong_Center",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Sejong Center"
   },
   {
@@ -396,6 +616,11 @@
    "value": 2790,
    "source": "https://en.wikipedia.org/wiki/Carnegie_Hall",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Stern Auditorium, its biggest room, is five stories tall"
   },
   {
@@ -405,6 +630,11 @@
    "value": 2679,
    "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Opened 16 years after its architect won the design contest",
    "as": "the Sydney Opera House"
   },
@@ -414,7 +644,12 @@
    "detail": "Grand opera house in Buenos Aires",
    "value": 2487,
    "source": "https://en.wikipedia.org/wiki/Teatro_Col%C3%B3n",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-48",
@@ -423,6 +658,11 @@
    "value": 2286,
    "source": "https://en.wikipedia.org/wiki/London_Palladium",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the London Palladium"
   },
   {
@@ -431,7 +671,12 @@
    "detail": "Milan's world-famous opera house",
    "value": 2030,
    "source": "https://en.wikipedia.org/wiki/La_Scala",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-50",
@@ -440,6 +685,11 @@
    "value": 1925,
    "source": "https://en.wikipedia.org/wiki/Bayreuth_Festspielhaus",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Bayreuth Festspielhaus"
   },
   {
@@ -449,6 +699,11 @@
    "value": 1740,
    "source": "https://en.wikipedia.org/wiki/Bolshoi_Theatre",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Its front is on the Russian 100 ruble banknote",
    "as": "the Bolshoi Theatre"
   },
@@ -458,7 +713,12 @@
    "detail": "Mexico City's marble palace of the arts",
    "value": 1590,
    "source": "https://en.wikipedia.org/wiki/Palacio_de_Bellas_Artes",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-53",
@@ -467,6 +727,11 @@
    "value": 1500,
    "source": "https://en.wikipedia.org/wiki/Apollo_Theater",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "the Apollo Theater"
   },
   {
@@ -475,7 +740,12 @@
    "detail": "Palermo's opera house",
    "value": 1381,
    "source": "https://en.wikipedia.org/wiki/Teatro_Massimo",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-55",
@@ -484,6 +754,11 @@
    "value": 1200,
    "source": "https://en.wikipedia.org/wiki/Cairo_Opera_House",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Cairo Opera House"
   },
   {
@@ -493,6 +768,11 @@
    "value": 1100,
    "source": "https://en.wikipedia.org/wiki/Royal_Opera_House_Muscat",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Royal Opera House Muscat"
   },
   {
@@ -502,6 +782,11 @@
    "value": 980,
    "source": "https://en.wikipedia.org/wiki/Crucible_Theatre",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Crucible Theatre"
   },
   {
@@ -510,7 +795,12 @@
    "detail": "The Salle Richelieu theatre in Paris",
    "value": 862,
    "source": "https://en.wikipedia.org/wiki/Salle_Richelieu",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-59",
@@ -518,7 +808,12 @@
    "detail": "Opera house in Manaus, deep in the Amazon",
    "value": 701,
    "source": "https://en.wikipedia.org/wiki/Amazon_Theatre",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "stadiums-60",
@@ -526,7 +821,12 @@
    "detail": "London recital hall for chamber music",
    "value": 545,
    "source": "https://en.wikipedia.org/wiki/Wigmore_Hall",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   }
  ],
  "packs": [

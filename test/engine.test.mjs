@@ -398,3 +398,27 @@ test("today's category: past days never change, new decks count from their day, 
   const fake = decks.concat([{ id: "aaa", since: "2030-01-01", cards: [] }]);
   assert.equal(E.dailyDeck(fake, "2029-05-05").id, E.dailyDeck(decks, "2029-05-05").id, "a deck added later changes nothing before its day");
 });
+
+// Round 25: tiles by region. The build turns each card's kr {in, eu, us} into kn (in · eu · us · all digits); each region
+// keeps the deck's own counts of Easy, Medium and Hard, filled with what that region knows best.
+test("Round 25: a region deals the tiles it knows; shared games deal the same tiles anywhere", () => {
+  const built = JSON.parse(fs.readFileSync("dist/decks.json", "utf8")).decks;
+  const card = { id: "x", known: 2, kn: "1332" };
+  assert.equal(E.knownIn(card, "in"), 1); assert.equal(E.knownIn(card, "eu"), 3); assert.equal(E.knownIn(card, "all"), 2);
+  assert.equal(E.knownIn(card, null), 2); assert.equal(E.knownIn({ id: "y", known: 3 }, "eu"), 3); assert.equal(E.knownIn({ id: "z" }, "us"), 1);
+  for (const d of built) {
+    if (!d.cards.some((c) => c.kn)) continue;
+    for (const [i, r] of ["in", "eu", "us", "all"].entries()) {
+      // Every region has exactly as many Easy and Medium tiles as the deck itself.
+      for (const k of [1, 2]) assert.equal(d.cards.filter((c) => +c.kn[i] === k).length, d.cards.filter((c) => (c.known || 1) === k).length, d.id + " " + r + " " + k);
+      const g = E.createGame(d, { level: "easy", region: r, rand: E.rng(7) });
+      assert.ok([g.line[0].card].concat(g.hand ? [g.hand] : []).every((c) => +c.kn[i] === 1 || d.cards.filter((x) => +x.kn[i] === 1).length < 8), d.id + " " + r);
+    }
+    // The same seed deals the same tiles in a shared game, whoever plays it.
+    const a = E.createGame(d, { level: "normal", region: "all", rand: E.rng(42) }), b = E.createGame(d, { level: "normal", region: "all", rand: E.rng(42) });
+    assert.deepEqual([a.line[0].card.id, a.hand && a.hand.id], [b.line[0].card.id, b.hand && b.hand.id], d.id);
+  }
+  // A deck made for India's fans: India's Easy tiles are cricket's best known there; Europe still gets a full Easy deck.
+  const cr = built.find((d) => d.id === "cricketruns");
+  assert.ok(cr.fam.in > cr.fam.eu, "cricket is better known in India");
+});

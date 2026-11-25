@@ -203,10 +203,14 @@
     if (!o.room && this.dropRoom) this.dropRoom();
     const seed = o.seed || newSeed(), scope = deck0 ? deck0.id : "all", given = o.beat === undefined || o.beat === null ? null : o.beat;
     const rand = E.rng(seed), best0 = this.st.get("rush2:best:" + lvl + ":" + scope, 0);
+    // Round 25: alone, the tiles your region knows; today's Rush, a room or a friend's seed, the tiles known everywhere.
+    // A friend's challenge link names the region its pairs were dealt for (rg), so the friend gets the same pairs anywhere;
+    // a link from before Round 25 has none and was dealt on the worldwide ratings.
+    const region = o.daily ? this.sharedRegion(o.daily) : o.room ? "all" : o.seed ? (["in", "eu", "us", "all"].indexOf(o.rg) >= 0 ? o.rg : null) : this.region();
     const pools = new Map();
     const poolOf = (d) => {
       if (pools.has(d.id)) return pools.get(d.id);
-      let p = d.cards.filter((c) => (c.known || 1) <= KNOWN_MAX[lvl]);
+      let p = d.cards.filter((c) => E.knownIn(c, region) <= KNOWN_MAX[lvl]);
       if (p.length < 8) p = d.cards.slice();
       p = p.slice().sort((a, b) => a.value - b.value);
       pools.set(d.id, p);
@@ -340,7 +344,7 @@
       const where = deck0 ? deck0.name : tx("Mix");
       const inTime = tx("{n} right in {s} seconds", { n: right, s: RUSH_TIME });
       const text = this.o.title + " · " + tx("Rush") + " · " + where + "\n" + inTime + "\n" + tickRow(marks.slice(0, 30));
-      const link = this.linkWith({ rush: seed, s: right, cat: scope, lvl: lvl });
+      const link = this.linkWith({ rush: seed, s: right, cat: scope, lvl: lvl, rg: region || "w" });
       // The pair that ended a run: a fact about one of them, when either has one (both numbers are on the cards above it).
       const lesson = lastMiss ? this.factLesson([lastMiss.higher, lastMiss.picked]) : null;
       this.endPanel({ title: tx("{n} right", { n: right }), sub: tx("In {s} seconds", { s: RUSH_TIME }) + (words ? " · " + words : ""), marks: marks, lesson: lesson,
@@ -1541,7 +1545,7 @@
     // Rush links: right answers in 60 seconds, the same pairs from the same seed. A link from before 11 Nov 2026's Rush
     // (the board against a clock) counted the same thing, so its score stays one to beat; the old untimed two-card
     // game's (tot=) counted a run, so it opens Rush with no score to beat.
-    if (q.get("rush") && num("rush")) { this.tot({ seed: num("rush"), beat: num("s"), deck: deckOf(q.get("cat")), level: lvl }); return; }
+    if (q.get("rush") && num("rush")) { this.tot({ seed: num("rush"), beat: num("s"), deck: deckOf(q.get("cat")), level: lvl, rg: q.get("rg") }); return; }
     if (q.get("tot") && num("tot")) { this.tot({ seed: num("tot"), deck: deckOf(q.get("cat")), level: lvl }); }
   };
 

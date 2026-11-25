@@ -17,6 +17,11 @@
    "value": 0.05,
    "source": "https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "People use it as a loose unit for measuring volume",
    "as": "an Olympic swimming pool"
   },
@@ -27,6 +32,11 @@
    "value": 0.105,
    "source": "https://en.wikipedia.org/wiki/Football_pitch",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The whole ball must cross the touchline to be out",
    "as": "a football pitch"
   },
@@ -36,7 +46,12 @@
    "detail": "London's lifting bridge, end to end",
    "value": 0.29,
    "source": "https://en.wikipedia.org/wiki/Tower_Bridge",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   }
   },
   {
    "id": "distance-4",
@@ -45,6 +60,11 @@
    "value": 0.33,
    "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Locals call it the Iron Lady because it's wrought iron",
    "as": "the Eiffel Tower"
   },
@@ -55,6 +75,11 @@
    "value": 0.4,
    "source": "https://en.wikipedia.org/wiki/Running_track",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The Tartan track surface was first dreamed up for horse racing",
    "as": "a running track lap"
   },
@@ -65,6 +90,11 @@
    "value": 0.632,
    "source": "https://en.wikipedia.org/wiki/Shanghai_Tower",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Shanghai Tower"
   },
   {
@@ -74,6 +104,11 @@
    "value": 0.8298,
    "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It overtook Taipei 101, the tallest building since 2004",
    "as": "the Burj Khalifa"
   },
@@ -83,7 +118,12 @@
    "detail": "Total height of the Venezuelan waterfall",
    "value": 0.979,
    "source": "https://en.wikipedia.org/wiki/Angel_Falls",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "distance-9",
@@ -92,6 +132,11 @@
    "value": 1.149,
    "source": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "the Sydney Harbour Bridge"
   },
   {
@@ -101,6 +146,11 @@
    "value": 1.834,
    "source": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "as": "the Brooklyn Bridge"
   },
   {
@@ -110,6 +160,11 @@
    "value": 2.737,
    "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Engineers named it one of the Wonders of the Modern World",
    "as": "the Golden Gate Bridge"
   },
@@ -120,6 +175,11 @@
    "value": 3.337,
    "source": "https://en.wikipedia.org/wiki/Circuit_de_Monaco",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "the Circuit de Monaco"
   },
   {
@@ -129,6 +189,11 @@
    "value": 3.911,
    "source": "https://en.wikipedia.org/wiki/Akashi_Kaiky%C5%8D_Bridge",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Akashi Kaikyō Bridge"
   },
   {
@@ -137,7 +202,12 @@
    "detail": "Height of the highest peak in the Alps",
    "value": 4.807,
    "source": "https://en.wikipedia.org/wiki/Mont_Blanc",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   }
   },
   {
    "id": "distance-15",
@@ -146,6 +216,11 @@
    "value": 5.895,
    "source": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The world's highest free-standing mountain above sea level"
   },
   {
@@ -155,6 +230,11 @@
    "value": 7.845,
    "source": "https://en.wikipedia.org/wiki/%C3%98resund_Bridge",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Øresund Bridge"
   },
   {
@@ -163,7 +243,12 @@
    "detail": "Height above sea level",
    "value": 8.849,
    "source": "https://en.wikipedia.org/wiki/Mount_Everest",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "distance-18",
@@ -171,7 +256,12 @@
    "detail": "Ocean floor at the bottom of the Mariana Trench",
    "value": 10.935,
    "source": "https://en.wikipedia.org/wiki/Challenger_Deep",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "distance-19",
@@ -180,6 +270,11 @@
    "value": 13.626,
    "source": "https://en.wikipedia.org/wiki/Circuit_de_la_Sarthe",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "the Le Mans circuit"
   },
   {
@@ -188,7 +283,12 @@
    "detail": "One lap of Germany's 'Green Hell'",
    "value": 20.832,
    "source": "https://en.wikipedia.org/wiki/N%C3%BCrburgring",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "distance-21",
@@ -197,6 +297,11 @@
    "value": 33.2,
    "source": "https://en.wikipedia.org/wiki/Strait_of_Dover",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "the Strait of Dover"
   },
   {
@@ -206,6 +311,11 @@
    "value": 42.195,
    "source": "https://en.wikipedia.org/wiki/Marathon",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The marathon wasn't made standard until 1921",
    "as": "a marathon"
   },
@@ -216,6 +326,11 @@
    "value": 50.46,
    "source": "https://en.wikipedia.org/wiki/Channel_Tunnel",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Still the only fixed link from Great Britain to mainland Europe",
    "as": "the Channel Tunnel"
   },
@@ -226,6 +341,11 @@
    "value": 82,
    "source": "https://en.wikipedia.org/wiki/Panama_Canal",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Each ship uses an average of 200,000,000 litres of fresh water",
    "as": "the Panama Canal"
   },
@@ -236,6 +356,11 @@
    "value": 100,
    "source": "https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_line",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Kármán line"
   },
   {
@@ -244,7 +369,12 @@
    "detail": "Roman wall across northern England",
    "value": 117.5,
    "source": "https://en.wikipedia.org/wiki/Hadrian%27s_Wall",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "distance-27",
@@ -253,6 +383,11 @@
    "value": 164.8,
    "source": "https://en.wikipedia.org/wiki/Danyang%E2%80%93Kunshan_Grand_Bridge",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Danyang–Kunshan Grand Bridge"
   },
   {
@@ -262,6 +397,11 @@
    "value": 193.3,
    "source": "https://en.wikipedia.org/wiki/Suez_Canal",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "It cuts about 8,900 km off the trip from the Arabian Sea to London",
    "as": "the Suez Canal"
   },
@@ -272,6 +412,11 @@
    "value": 346,
    "source": "https://en.wikipedia.org/wiki/River_Thames",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "The tide makes it rise and fall about 7 m in London",
    "as": "the River Thames"
   },
@@ -282,6 +427,11 @@
    "value": 446,
    "source": "https://en.wikipedia.org/wiki/Grand_Canyon",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It drops to a depth of over a mile",
    "as": "the Grand Canyon"
   },
@@ -292,6 +442,11 @@
    "value": 515.4,
    "source": "https://en.wikipedia.org/wiki/T%C5%8Dkaid%C5%8D_Shinkansen",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "the Tokyo–Osaka bullet train"
   },
   {
@@ -301,6 +456,11 @@
    "value": 777,
    "source": "https://en.wikipedia.org/wiki/Seine",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "as": "the Seine"
   },
   {
@@ -310,6 +470,11 @@
    "value": 1230,
    "source": "https://en.wikipedia.org/wiki/Rhine",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "as": "the Rhine"
   },
   {
@@ -319,6 +484,11 @@
    "value": 1928,
    "source": "https://www.greatcirclemapper.net/en/great-circle-mapper/route/OMDB-VABB.html",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "as": "the Dubai to Mumbai flight"
   },
   {
@@ -328,6 +498,11 @@
    "value": 2164,
    "source": "https://www.greatcirclemapper.net/en/great-circle-mapper/route/YSSY-NZAA.html",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "the Sydney to Auckland flight"
   },
   {
@@ -337,6 +512,11 @@
    "value": 2525,
    "source": "https://en.wikipedia.org/wiki/Ganges",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "as": "the Ganges"
   },
   {
@@ -346,6 +526,11 @@
    "value": 2850,
    "source": "https://en.wikipedia.org/wiki/Danube",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "as": "the Danube"
   },
   {
@@ -355,6 +540,11 @@
    "value": 3474,
    "source": "https://en.wikipedia.org/wiki/Moon",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "the Moon's diameter"
   },
   {
@@ -364,6 +554,11 @@
    "value": 4180,
    "source": "https://en.wikipedia.org/wiki/Niger_River",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Niger River"
   },
   {
@@ -373,6 +568,11 @@
    "value": 5555,
    "source": "https://www.greatcirclemapper.net/en/great-circle-mapper/route/EGLL-KJFK.html",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "the London to New York flight"
   },
   {
@@ -382,6 +582,11 @@
    "value": 6650,
    "source": "https://en.wikipedia.org/wiki/List_of_rivers_by_length",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The Blue Nile adds over twice as much water as the White",
    "factSource": "https://en.wikipedia.org/wiki/Nile",
    "as": "the Nile"
@@ -393,6 +598,11 @@
    "value": 7821,
    "source": "https://en.wikipedia.org/wiki/Trans-Canada_Highway",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "the Trans-Canada Highway"
   },
   {
@@ -402,6 +612,11 @@
    "value": 9289,
    "source": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "the Trans-Siberian Railway"
   },
   {
@@ -411,6 +626,11 @@
    "value": 12756,
    "source": "https://en.wikipedia.org/wiki/Earth",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Oceans cover 70.8% of Earth's crust"
   },
   {
@@ -420,6 +640,11 @@
    "value": 15349,
    "source": "https://en.wikipedia.org/wiki/Longest_flights",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "the Singapore to New York flight"
   },
   {
@@ -429,6 +654,11 @@
    "value": 17016,
    "source": "https://www.greatcirclemapper.net/en/great-circle-mapper/route/EGLL-YSSY.html",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "the London to Sydney flight"
   },
   {
@@ -438,6 +668,11 @@
    "value": 21196,
    "source": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Its first walls date back to the 7th century BC",
    "as": "the Great Wall of China"
   },
@@ -448,6 +683,11 @@
    "value": 30000,
    "source": "https://en.wikipedia.org/wiki/Pan-American_Highway",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Pan-American Highway"
   },
   {
@@ -457,6 +697,11 @@
    "value": 35786,
    "source": "https://en.wikipedia.org/wiki/Geostationary_orbit",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "geostationary orbit"
   },
   {
@@ -465,7 +710,12 @@
    "detail": "Once all the way round the planet",
    "value": 40075,
    "source": "https://en.wikipedia.org/wiki/Earth",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "distance-51",
@@ -473,7 +723,12 @@
    "detail": "Width of the largest planet",
    "value": 142976,
    "source": "https://en.wikipedia.org/wiki/Jupiter",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "distance-52",
@@ -481,7 +736,12 @@
    "detail": "Average distance",
    "value": 384400,
    "source": "https://en.wikipedia.org/wiki/Moon",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "distance-53",
@@ -490,6 +750,11 @@
    "value": 1391400,
    "source": "https://en.wikipedia.org/wiki/Sun",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "the Sun's diameter"
   },
   {
@@ -498,7 +763,12 @@
    "detail": "Nearest it can come to Earth",
    "value": 38000000,
    "source": "https://www.universetoday.com/14152/venus-distance-from-earth/",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "distance-55",
@@ -506,7 +776,12 @@
    "detail": "Its record close pass by Earth in 2003",
    "value": 55760000,
    "source": "https://www.spider.seds.org/spider/Mars/mars2003.html",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "distance-56",
@@ -515,6 +790,11 @@
    "value": 149600000,
    "source": "https://en.wikipedia.org/wiki/Sun",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The Sun is around 109 times wider than Earth"
   },
   {
@@ -523,7 +803,12 @@
    "detail": "Average distance",
    "value": 778479000,
    "source": "https://en.wikipedia.org/wiki/Jupiter",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "distance-58",
@@ -531,7 +816,12 @@
    "detail": "Average distance",
    "value": 1433530000,
    "source": "https://en.wikipedia.org/wiki/Saturn",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "distance-59",
@@ -539,7 +829,12 @@
    "detail": "Average distance",
    "value": 4500000000,
    "source": "https://en.wikipedia.org/wiki/Neptune",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "distance-60",
@@ -547,7 +842,12 @@
    "detail": "Average distance of the dwarf planet",
    "value": 5906380000,
    "source": "https://en.wikipedia.org/wiki/Pluto",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   }
   }
  ]
 }

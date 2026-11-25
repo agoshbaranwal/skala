@@ -16,6 +16,11 @@
    "value": 593,
    "source": "https://en.wikipedia.org/wiki/Cocos_(Keeling)_Islands",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Cocos (Keeling) Islands"
   },
   {
@@ -24,7 +29,12 @@
    "detail": "World's smallest country, inside Rome",
    "value": 882,
    "source": "https://en.wikipedia.org/wiki/Vatican_City",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "population-3",
@@ -32,7 +42,12 @@
    "detail": "Self-governing island in the South Pacific",
    "value": 1681,
    "source": "https://en.wikipedia.org/wiki/Niue",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "population-4",
@@ -40,7 +55,12 @@
    "detail": "Australian island in the Pacific",
    "value": 2188,
    "source": "https://en.wikipedia.org/wiki/Norfolk_Island",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "population-5",
@@ -49,6 +69,11 @@
    "value": 3662,
    "source": "https://en.wikipedia.org/wiki/Falkland_Islands",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "the Falkland Islands"
   },
   {
@@ -57,7 +82,12 @@
    "detail": "Remote Atlantic island, Napoleon's last home",
    "value": 4439,
    "source": "https://en.wikipedia.org/wiki/Saint_Helena",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "population-7",
@@ -65,7 +95,12 @@
    "detail": "Pacific island nation of low-lying atolls",
    "value": 10643,
    "source": "https://en.wikipedia.org/wiki/Tuvalu",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "population-8",
@@ -74,6 +109,11 @@
    "value": 15040,
    "source": "https://en.wikipedia.org/wiki/Cook_Islands",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Cook Islands"
   },
   {
@@ -82,7 +122,12 @@
    "detail": "Tiny principality on the French Riviera",
    "value": 38857,
    "source": "https://en.wikipedia.org/wiki/Monaco",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   }
   },
   {
    "id": "population-10",
@@ -90,7 +135,12 @@
    "detail": "World's biggest island, linked to Denmark",
    "value": 56831,
    "source": "https://en.wikipedia.org/wiki/Greenland",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "population-11",
@@ -98,7 +148,12 @@
    "detail": "British island territory in the Atlantic",
    "value": 64055,
    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   }
   },
   {
    "id": "population-12",
@@ -107,6 +162,11 @@
    "value": 84975,
    "source": "https://en.wikipedia.org/wiki/Isle_of_Man",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Isle of Man"
   },
   {
@@ -115,7 +175,12 @@
    "detail": "Polynesian kingdom in the South Pacific",
    "value": 100179,
    "source": "https://en.wikipedia.org/wiki/Tonga",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "population-14",
@@ -124,6 +189,11 @@
    "value": 121355,
    "source": "https://en.wikipedia.org/wiki/Seychelles",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3
+   },
    "as": "the Seychelles"
   },
   {
@@ -132,7 +202,12 @@
    "detail": "Dutch Caribbean island off Venezuela",
    "value": 155826,
    "source": "https://en.wikipedia.org/wiki/Cura%C3%A7ao",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "population-16",
@@ -140,7 +215,12 @@
    "detail": "Island country in Polynesia",
    "value": 205557,
    "source": "https://en.wikipedia.org/wiki/Samoa",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "population-17",
@@ -148,7 +228,12 @@
    "detail": "Easternmost island of the Caribbean",
    "value": 269090,
    "source": "https://en.wikipedia.org/wiki/Barbados",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "population-18",
@@ -157,6 +242,11 @@
    "value": 389500,
    "source": "https://en.wikipedia.org/wiki/Demographics_of_Iceland",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Since settlement it mostly had 30,000 to 80,000 people"
   },
   {
@@ -165,7 +255,12 @@
    "detail": "Oil-rich sultanate on Borneo",
    "value": 458600,
    "source": "https://en.wikipedia.org/wiki/Brunei",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "population-20",
@@ -174,6 +269,11 @@
    "value": 515132,
    "source": "https://en.wikipedia.org/wiki/Maldives",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "as": "the Maldives"
   },
   {
@@ -182,7 +282,12 @@
    "detail": "Mediterranean island country",
    "value": 588254,
    "source": "https://en.wikipedia.org/wiki/Malta",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   }
   },
   {
    "id": "population-22",
@@ -190,7 +295,12 @@
    "detail": "Small country between France and Germany",
    "value": 643941,
    "source": "https://en.wikipedia.org/wiki/Luxembourg",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   }
   },
   {
    "id": "population-23",
@@ -198,7 +308,12 @@
    "detail": "Country on the Horn of Africa",
    "value": 1066809,
    "source": "https://en.wikipedia.org/wiki/Djibouti",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "population-24",
@@ -206,7 +321,12 @@
    "detail": "Island country east of Madagascar",
    "value": 1235260,
    "source": "https://en.wikipedia.org/wiki/Mauritius",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "population-25",
@@ -214,7 +334,12 @@
    "detail": "US island state in the Pacific",
    "value": 1432820,
    "source": "https://en.wikipedia.org/wiki/Hawaii",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "population-26",
@@ -222,7 +347,12 @@
    "detail": "Spice islands off the coast of Tanzania",
    "value": 1889773,
    "source": "https://en.wikipedia.org/wiki/Zanzibar",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "population-27",
@@ -231,6 +361,11 @@
    "value": 2102650,
    "source": "https://en.wikipedia.org/wiki/Paris",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Only the fourth biggest city in the European Union"
   },
   {
@@ -239,7 +374,12 @@
    "detail": "Caribbean island country, home of reggae",
    "value": 2774538,
    "source": "https://en.wikipedia.org/wiki/Jamaica",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "population-29",
@@ -247,7 +387,12 @@
    "detail": "Argentina's capital, the city itself",
    "value": 3121707,
    "source": "https://en.wikipedia.org/wiki/Buenos_Aires",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "population-30",
@@ -255,7 +400,12 @@
    "detail": "Vast country between Russia and China",
    "value": 3591120,
    "source": "https://en.wikipedia.org/wiki/Mongolia",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "population-31",
@@ -264,6 +414,11 @@
    "value": 3944751,
    "source": "https://en.wikipedia.org/wiki/Dubai",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "92% of people living there are expatriates"
   },
   {
@@ -272,7 +427,12 @@
    "detail": "Indonesian holiday island",
    "value": 4461260,
    "source": "https://en.wikipedia.org/wiki/Bali",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "population-33",
@@ -280,7 +440,12 @@
    "detail": "Island country in the South Pacific",
    "value": 4993923,
    "source": "https://en.wikipedia.org/wiki/New_Zealand",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "population-34",
@@ -288,7 +453,12 @@
    "detail": "Island nation off Malaysia's tip",
    "value": 6110200,
    "source": "https://en.wikipedia.org/wiki/Singapore",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "population-35",
@@ -296,7 +466,12 @@
    "detail": "Special administrative region of China",
    "value": 7498100,
    "source": "https://en.wikipedia.org/wiki/Hong_Kong",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "population-36",
@@ -305,6 +480,11 @@
    "value": 9801536,
    "source": "https://en.wikipedia.org/wiki/Cairo",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Part of the biggest urban area in Africa"
   },
   {
@@ -313,7 +493,12 @@
    "detail": "Brazil's biggest city, city limits only",
    "value": 11904961,
    "source": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   }
   },
   {
    "id": "population-38",
@@ -322,6 +507,11 @@
    "value": 14254039,
    "source": "https://en.wikipedia.org/wiki/Tokyo",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "33 million live in Greater Tokyo, the world's third biggest metro"
   },
   {
@@ -331,6 +521,11 @@
    "value": 15754053,
    "source": "https://en.wikipedia.org/wiki/Istanbul",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Sits on two continents, about two thirds live on the European side"
   },
   {
@@ -339,7 +534,12 @@
    "detail": "Island country south of India",
    "value": 21781800,
    "source": "https://en.wikipedia.org/wiki/Sri_Lanka",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "population-41",
@@ -348,6 +548,11 @@
    "value": 24874500,
    "source": "https://en.wikipedia.org/wiki/Shanghai",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Home to the world's busiest container port"
   },
   {
@@ -356,7 +561,12 @@
    "detail": "Country that is also a continent",
    "value": 27801023,
    "source": "https://en.wikipedia.org/wiki/Australia",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "population-43",
@@ -364,7 +574,12 @@
    "detail": "West African country on the Gulf of Guinea",
    "value": 30832019,
    "source": "https://en.wikipedia.org/wiki/Demographics_of_Ghana",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "population-44",
@@ -372,7 +587,12 @@
    "detail": "Andean country in South America",
    "value": 34157732,
    "source": "https://en.wikipedia.org/wiki/Peru",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "population-45",
@@ -380,7 +600,12 @@
    "detail": "Country north of the United States",
    "value": 41528680,
    "source": "https://www.cp24.com/news/canada/2025/03/19/statistics-canada-says-population-rose-to-41528680-at-jan-1-as-growth-slowed/",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "population-46",
@@ -388,7 +613,12 @@
    "detail": "South American country, land of tango",
    "value": 46044703,
    "source": "https://en.wikipedia.org/wiki/Argentina",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "population-47",
@@ -397,6 +627,11 @@
    "value": 51817499,
    "source": "https://en.wikipedia.org/wiki/Demographics_of_South_Korea",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Passed 50 million people for the first time in 2012"
   },
   {
@@ -405,7 +640,12 @@
    "detail": "Country at Africa's southern tip",
    "value": 62027503,
    "source": "https://en.wikipedia.org/wiki/South_Africa",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "population-49",
@@ -414,6 +654,11 @@
    "value": 69487000,
    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "the United Kingdom"
   },
   {
@@ -422,7 +667,12 @@
    "detail": "Central European country",
    "value": 83467117,
    "source": "https://en.wikipedia.org/wiki/Germany",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "population-51",
@@ -430,7 +680,12 @@
    "detail": "Japan's main island",
    "value": 102572815,
    "source": "https://en.wikipedia.org/wiki/Honshu",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "population-52",
@@ -439,6 +694,11 @@
    "value": 112729484,
    "source": "https://en.wikipedia.org/wiki/Philippines",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "as": "the Philippines"
   },
   {
@@ -448,6 +708,11 @@
    "value": 126146099,
    "source": "https://en.wikipedia.org/wiki/Japan",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "About 75% is mountainous, so people crowd eastern coastal plains"
   },
   {
@@ -456,7 +721,12 @@
    "detail": "Indonesian island, home of Jakarta",
    "value": 158079100,
    "source": "https://en.wikipedia.org/wiki/Java",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "population-55",
@@ -464,7 +734,12 @@
    "detail": "South Asian country on the Bay of Bengal",
    "value": 169828911,
    "source": "https://en.wikipedia.org/wiki/Bangladesh",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "population-56",
@@ -472,7 +747,12 @@
    "detail": "Largest country in South America",
    "value": 203080756,
    "source": "https://en.wikipedia.org/wiki/Brazil",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "population-57",
@@ -480,7 +760,12 @@
    "detail": "South Asian country, capital Islamabad",
    "value": 241499431,
    "source": "https://en.wikipedia.org/wiki/Pakistan",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "population-58",
@@ -488,7 +773,12 @@
    "detail": "World's biggest archipelago country",
    "value": 270203917,
    "source": "https://en.wikipedia.org/wiki/Indonesia",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "population-59",
@@ -497,6 +787,11 @@
    "value": 341784857,
    "source": "https://en.wikipedia.org/wiki/United_States",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "the United States"
   },
   {
@@ -506,6 +801,11 @@
    "value": 1404890000,
    "source": "https://en.wikipedia.org/wiki/China",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "About 17% of all people on Earth live there"
   }
  ]

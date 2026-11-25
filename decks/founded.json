@@ -15,7 +15,12 @@
    "detail": "Restaurant inside a Salzburg abbey",
    "value": 803,
    "source": "https://en.wikipedia.org/wiki/List_of_oldest_companies",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "founded-2",
@@ -24,6 +29,11 @@
    "value": 859,
    "source": "https://en.wikipedia.org/wiki/List_of_oldest_universities_in_continuous_operation",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the University of al-Qarawiyyin"
   },
   {
@@ -33,6 +43,11 @@
    "value": 886,
    "source": "https://en.wikipedia.org/wiki/List_of_oldest_companies",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "the Royal Mint"
   },
   {
@@ -41,7 +56,12 @@
    "detail": "Cairo's great centre of Islamic learning",
    "value": 970,
    "source": "https://en.wikipedia.org/wiki/Al-Azhar_University",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "founded-5",
@@ -50,6 +70,11 @@
    "value": 1040,
    "source": "https://en.wikipedia.org/wiki/List_of_oldest_companies",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Weihenstephan Brewery"
   },
   {
@@ -59,6 +84,11 @@
    "value": 1088,
    "source": "https://en.wikipedia.org/wiki/University_of_Bologna",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "the University of Bologna"
   },
   {
@@ -68,6 +98,11 @@
    "value": 1096,
    "source": "https://en.wikipedia.org/wiki/University_of_Oxford",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "the University of Oxford"
   },
   {
@@ -77,6 +112,11 @@
    "value": 1209,
    "source": "https://en.wikipedia.org/wiki/University_of_Cambridge",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Began when scholars left Oxford after a dispute with townspeople",
    "as": "the University of Cambridge"
   },
@@ -87,6 +127,11 @@
    "value": 1290,
    "source": "https://en.wikipedia.org/wiki/List_of_oldest_universities_in_continuous_operation",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the University of Coimbra"
   },
   {
@@ -95,7 +140,12 @@
    "detail": "University in Prague, Czechia",
    "value": 1348,
    "source": "https://en.wikipedia.org/wiki/List_of_oldest_universities_in_continuous_operation",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "founded-11",
@@ -103,7 +153,12 @@
    "detail": "Belgian beer brand from Leuven",
    "value": 1366,
    "source": "https://en.wikipedia.org/wiki/List_of_oldest_companies",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "founded-12",
@@ -111,7 +166,12 @@
    "detail": "University in a German castle town",
    "value": 1386,
    "source": "https://en.wikipedia.org/wiki/Heidelberg_University",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "founded-13",
@@ -119,7 +179,12 @@
    "detail": "Bank in the Tuscan city of Siena",
    "value": 1472,
    "source": "https://en.wikipedia.org/wiki/List_of_oldest_companies",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "founded-14",
@@ -128,6 +193,11 @@
    "value": 1506,
    "source": "https://en.wikipedia.org/wiki/Vatican_Museums",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "as": "the Vatican Museums"
   },
   {
@@ -137,6 +207,11 @@
    "value": 1551,
    "source": "https://en.wikipedia.org/wiki/National_University_of_San_Marcos",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the University of San Marcos"
   },
   {
@@ -145,7 +220,12 @@
    "detail": "University in the Dutch city of Leiden",
    "value": 1575,
    "source": "https://en.wikipedia.org/wiki/Leiden_University",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "founded-17",
@@ -153,7 +233,12 @@
    "detail": "Dublin university that holds the Book of Kells",
    "value": 1592,
    "source": "https://en.wikipedia.org/wiki/Trinity_College_Dublin",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "founded-18",
@@ -162,6 +247,11 @@
    "value": 1611,
    "source": "https://en.wikipedia.org/wiki/University_of_Santo_Tomas",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the University of Santo Tomas"
   },
   {
@@ -171,6 +261,11 @@
    "value": 1636,
    "source": "https://en.wikipedia.org/wiki/Harvard_University",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Its 1836 party used September 8, but the 1936 one used September 18"
   },
   {
@@ -180,6 +275,11 @@
    "value": 1670,
    "source": "https://en.wikipedia.org/wiki/Hudson%27s_Bay_Company",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "the Hudson's Bay Company"
   },
   {
@@ -189,6 +289,11 @@
    "value": 1694,
    "source": "https://en.wikipedia.org/wiki/Bank_of_England",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "as": "the Bank of England"
   },
   {
@@ -197,7 +302,12 @@
    "detail": "Champagne house in Épernay, France",
    "value": 1743,
    "source": "https://en.wikipedia.org/wiki/Mo%C3%ABt_%26_Chandon",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "founded-23",
@@ -206,6 +316,11 @@
    "value": 1753,
    "source": "https://en.wikipedia.org/wiki/British_Museum",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Holds eight million artefacts, the biggest collection in the world",
    "as": "the British Museum"
   },
@@ -216,6 +331,11 @@
    "value": 1759,
    "source": "https://en.wikipedia.org/wiki/Guinness_Brewery",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Arthur Guinness leased the brewery for £45 a year, for 9,000 years"
   },
   {
@@ -225,6 +345,11 @@
    "value": 1764,
    "source": "https://en.wikipedia.org/wiki/Hermitage_Museum",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "the Hermitage Museum"
   },
   {
@@ -234,6 +359,11 @@
    "value": 1793,
    "source": "https://en.wikipedia.org/wiki/Louvre",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Began as a fortress, bits of it still visible in the basement",
    "as": "the Louvre"
   },
@@ -243,7 +373,12 @@
    "detail": "French carmaker that began as a family mill",
    "value": 1810,
    "source": "https://en.wikipedia.org/wiki/Peugeot",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   }
   },
   {
    "id": "founded-28",
@@ -252,6 +387,11 @@
    "value": 1819,
    "source": "https://en.wikipedia.org/wiki/Museo_del_Prado",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "the Prado Museum"
   },
   {
@@ -261,6 +401,11 @@
    "value": 1829,
    "source": "https://en.wikipedia.org/wiki/University_of_Cape_Town",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the University of Cape Town"
   },
   {
@@ -270,6 +415,11 @@
    "value": 1851,
    "source": "https://en.wikipedia.org/wiki/The_New_York_Times",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "as": "the New York Times"
   },
   {
@@ -279,6 +429,11 @@
    "value": 1854,
    "source": "https://en.wikipedia.org/wiki/Louis_Vuitton",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Named the world's most valuable luxury brand six years in a row"
   },
   {
@@ -287,7 +442,12 @@
    "detail": "Amateur football club in Sheffield, England",
    "value": 1857,
    "source": "https://en.wikipedia.org/wiki/Sheffield_F.C.",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "founded-33",
@@ -296,6 +456,11 @@
    "value": 1863,
    "source": "https://en.wikipedia.org/wiki/International_Committee_of_the_Red_Cross",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Has won the Nobel Prize three times",
    "as": "the Red Cross"
   },
@@ -305,7 +470,12 @@
    "detail": "Indian business group based in Mumbai",
    "value": 1868,
    "source": "https://en.wikipedia.org/wiki/Tata_Group",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "founded-35",
@@ -314,6 +484,11 @@
    "value": 1877,
    "source": "https://en.wikipedia.org/wiki/University_of_Tokyo",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "the University of Tokyo"
   },
   {
@@ -323,6 +498,11 @@
    "value": 1886,
    "source": "https://en.wikipedia.org/wiki/The_Coca-Cola_Company",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The formula and brand sold in 1889 for just $2,300"
   },
   {
@@ -332,6 +512,11 @@
    "value": 1889,
    "source": "https://en.wikipedia.org/wiki/Nintendo",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Was called Nintendo Playing Card Company until 1963"
   },
   {
@@ -341,6 +526,11 @@
    "value": 1894,
    "source": "https://en.wikipedia.org/wiki/International_Olympic_Committee",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "the Olympic Committee (IOC)"
   },
   {
@@ -349,7 +539,12 @@
    "detail": "University in Beijing, China",
    "value": 1898,
    "source": "https://en.wikipedia.org/wiki/Peking_University",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "founded-40",
@@ -358,6 +553,11 @@
    "value": 1902,
    "source": "https://en.wikipedia.org/wiki/Real_Madrid_CF",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Real means Royal, and Alfonso XIII added it in 1920"
   },
   {
@@ -366,7 +566,12 @@
    "detail": "Buenos Aires football club",
    "value": 1905,
    "source": "https://en.wikipedia.org/wiki/Boca_Juniors",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "founded-42",
@@ -375,6 +580,11 @@
    "value": 1916,
    "source": "https://en.wikipedia.org/wiki/BMW",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Started life under another name, Rapp Motorenwerke"
   },
   {
@@ -383,7 +593,12 @@
    "detail": "Australia's national airline",
    "value": 1920,
    "source": "https://en.wikipedia.org/wiki/Qantas",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "founded-44",
@@ -391,7 +606,12 @@
    "detail": "Mexican lager often served with lime",
    "value": 1925,
    "source": "https://en.wikipedia.org/wiki/Corona_(beer)",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "founded-45",
@@ -400,6 +620,11 @@
    "value": 1932,
    "source": "https://en.wikipedia.org/wiki/The_Lego_Group",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Comes from the Danish leg godt, meaning play well"
   },
   {
@@ -409,6 +634,11 @@
    "value": 1937,
    "source": "https://en.wikipedia.org/wiki/Toyota",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Makes about 10 million vehicles a year, more than anyone"
   },
   {
@@ -418,6 +648,11 @@
    "value": 1943,
    "source": "https://en.wikipedia.org/wiki/IKEA",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Joins the founder's initials with his family farm and hometown"
   },
   {
@@ -427,6 +662,11 @@
    "value": 1949,
    "source": "https://en.wikipedia.org/wiki/Adidas",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Owns 8.33% of Bayern Munich"
   },
   {
@@ -435,7 +675,12 @@
    "detail": "The United States space agency",
    "value": 1958,
    "source": "https://en.wikipedia.org/wiki/NASA",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "founded-50",
@@ -444,6 +689,11 @@
    "value": 1963,
    "source": "https://en.wikipedia.org/wiki/Lamborghini",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Started his car company to take on Ferrari"
   },
   {
@@ -453,6 +703,11 @@
    "value": 1976,
    "source": "https://en.wikipedia.org/wiki/Apple_Inc.",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Called Apple Computer until 2007, when it moved beyond computers"
   },
   {
@@ -461,7 +716,12 @@
    "detail": "Indian IT services company",
    "value": 1981,
    "source": "https://en.wikipedia.org/wiki/Infosys",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "founded-53",
@@ -469,7 +729,12 @@
    "detail": "Canadian circus with no animals",
    "value": 1984,
    "source": "https://en.wikipedia.org/wiki/Cirque_du_Soleil",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "founded-54",
@@ -478,6 +743,11 @@
    "value": 1994,
    "source": "https://en.wikipedia.org/wiki/Amazon_(company)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Also owns Zoox, a self-driving car company"
   },
   {
@@ -486,7 +756,12 @@
    "detail": "Search engine company",
    "value": 1998,
    "source": "https://en.wikipedia.org/wiki/Google",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "founded-56",
@@ -495,6 +770,11 @@
    "value": 2001,
    "source": "https://en.wikipedia.org/wiki/Wikipedia",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Available in 348 languages"
   },
   {
@@ -503,7 +783,12 @@
    "detail": "Social network started by university students",
    "value": 2004,
    "source": "https://en.wikipedia.org/wiki/Facebook",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "founded-58",
@@ -511,7 +796,12 @@
    "detail": "Indian online shopping site",
    "value": 2007,
    "source": "https://en.wikipedia.org/wiki/Flipkart",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "founded-59",
@@ -519,7 +809,12 @@
    "detail": "Australian online design tool",
    "value": 2013,
    "source": "https://en.wikipedia.org/wiki/Canva",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "founded-60",
@@ -527,7 +822,12 @@
    "detail": "Football club in Florida, USA",
    "value": 2018,
    "source": "https://en.wikipedia.org/wiki/Inter_Miami_CF",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   }
   }
  ]
 }

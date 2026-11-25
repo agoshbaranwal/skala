@@ -17,6 +17,11 @@
    "value": 5,
    "source": "https://en.wikipedia.org/wiki/David_(Michelangelo)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Meant for a cathedral roofline, it ended up in a public square"
   },
   {
@@ -26,6 +31,11 @@
    "value": 9,
    "source": "https://en.wikipedia.org/wiki/Merlion",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Merlion"
   },
   {
@@ -35,6 +45,11 @@
    "value": 14,
    "source": "https://en.wikipedia.org/wiki/Parthenon",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "It also worked as the city treasury of Athens",
    "as": "the Parthenon"
   },
@@ -45,6 +60,11 @@
    "value": 20,
    "source": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Experts still disagree which pharaoh's face it shows",
    "as": "the Great Sphinx of Giza"
   },
@@ -55,6 +75,11 @@
    "value": 22,
    "source": "https://en.wikipedia.org/wiki/Louvre_Pyramid",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "as": "the Louvre Pyramid"
   },
   {
@@ -64,6 +89,11 @@
    "value": 26,
    "source": "https://en.wikipedia.org/wiki/Brandenburg_Gate",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "as": "the Brandenburg Gate"
   },
   {
@@ -73,6 +103,11 @@
    "value": 30,
    "source": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Made by people from Brazil, France, Poland and Romania"
   },
   {
@@ -82,6 +117,11 @@
    "value": 34,
    "source": "https://en.wikipedia.org/wiki/Tian_Tan_Buddha",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Tian Tan Buddha"
   },
   {
@@ -91,6 +131,11 @@
    "value": 38,
    "source": "https://en.wikipedia.org/wiki/Temple_of_Heaven",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Temple of Heaven"
   },
   {
@@ -100,6 +145,11 @@
    "value": 43,
    "source": "https://en.wikipedia.org/wiki/Pantheon,_Rome",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Its builder reused an older temple's date, so nobody is sure",
    "as": "the Pantheon"
   },
@@ -110,6 +160,11 @@
    "value": 48,
    "source": "https://en.wikipedia.org/wiki/Colosseum",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It could hold an estimated 50,000 to 80,000 people",
    "as": "the Colosseum"
   },
@@ -120,6 +175,11 @@
    "value": 51,
    "source": "https://en.wikipedia.org/wiki/Niagara_Falls",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Strongest flow in North America, seventh in the world"
   },
   {
@@ -129,6 +189,11 @@
    "value": 56,
    "source": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "One staircase has 296 steps, the north one has two fewer",
    "as": "the Leaning Tower of Pisa"
   },
@@ -138,7 +203,12 @@
    "detail": "Icelandic waterfall you can walk behind",
    "value": 60,
    "source": "https://en.wikipedia.org/wiki/Seljalandsfoss",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "height-15",
@@ -147,6 +217,11 @@
    "value": 65,
    "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It opened 16 years after its design was chosen",
    "as": "the Sydney Opera House"
   },
@@ -157,6 +232,11 @@
    "value": 73,
    "source": "https://en.wikipedia.org/wiki/Taj_Mahal",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It cost around US$827 million in 2015 money",
    "as": "the Taj Mahal"
   },
@@ -167,6 +247,11 @@
    "value": 84,
    "source": "https://en.wikipedia.org/wiki/General_Sherman_(tree)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "as": "the General Sherman tree"
   },
   {
@@ -176,6 +261,11 @@
    "value": 93,
    "source": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Eiffel Tower's Gustave Eiffel built its metal framework",
    "as": "the Statue of Liberty"
   },
@@ -186,6 +276,11 @@
    "value": 102,
    "source": "https://en.wikipedia.org/wiki/Atomium",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "the Atomium"
   },
   {
@@ -195,6 +290,11 @@
    "value": 108,
    "source": "https://en.wikipedia.org/wiki/Victoria_Falls",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Livingstone named it after Queen Victoria in 1855"
   },
   {
@@ -203,7 +303,12 @@
    "detail": "Californian coast redwood, the tallest known tree",
    "value": 116,
    "source": "https://en.wikipedia.org/wiki/Hyperion_(tree)",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "height-22",
@@ -212,6 +317,11 @@
    "value": 139,
    "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The tallest human-made structure for over 3,700 years",
    "as": "the Great Pyramid of Giza"
   },
@@ -221,7 +331,12 @@
    "detail": "Gothic church in Germany, to the tip of its steeple",
    "value": 162,
    "source": "https://en.wikipedia.org/wiki/Ulm_Minster",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "height-24",
@@ -229,7 +344,12 @@
    "detail": "Gaudí's basilica in Barcelona, to its tallest tower",
    "value": 173,
    "source": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   }
   },
   {
    "id": "height-25",
@@ -238,6 +358,11 @@
    "value": 182,
    "source": "https://en.wikipedia.org/wiki/Statue_of_Unity",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Statue of Unity"
   },
   {
@@ -247,6 +372,11 @@
    "value": 227,
    "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It crosses a strait only one mile wide",
    "as": "the Golden Gate Bridge"
   },
@@ -256,7 +386,12 @@
    "detail": "Monsoon waterfall on the Sharavati River, India",
    "value": 253,
    "source": "https://en.wikipedia.org/wiki/Jog_Falls",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "height-28",
@@ -265,6 +400,11 @@
    "value": 285,
    "source": "https://en.wikipedia.org/wiki/Grande_Dixence_Dam",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Grande Dixence Dam"
   },
   {
@@ -274,6 +414,11 @@
    "value": 310,
    "source": "https://en.wikipedia.org/wiki/The_Shard",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "as": "the Shard"
   },
   {
@@ -283,6 +428,11 @@
    "value": 330,
    "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The most visited paid-entry monument in the world",
    "as": "the Eiffel Tower"
   },
@@ -292,7 +442,12 @@
    "detail": "A sandstone rock above the Australian plain",
    "value": 348,
    "source": "https://en.wikipedia.org/wiki/Uluru",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   }
   },
   {
    "id": "height-32",
@@ -301,6 +456,11 @@
    "value": 381,
    "source": "https://en.wikipedia.org/wiki/Empire_State_Building",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The world's tallest building until 1970",
    "as": "the Empire State Building"
   },
@@ -311,6 +471,11 @@
    "value": 452,
    "source": "https://en.wikipedia.org/wiki/Petronas_Towers",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "the Petronas Towers"
   },
   {
@@ -320,6 +485,11 @@
    "value": 553,
    "source": "https://en.wikipedia.org/wiki/CN_Tower",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 2
+   },
    "as": "the CN Tower"
   },
   {
@@ -329,6 +499,11 @@
    "value": 604,
    "source": "https://en.wikipedia.org/wiki/Canton_Tower",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "the Canton Tower"
   },
   {
@@ -338,6 +513,11 @@
    "value": 634,
    "source": "https://en.wikipedia.org/wiki/Tokyo_Skytree",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "as": "the Tokyo Skytree"
   },
   {
@@ -346,7 +526,12 @@
    "detail": "A California waterfall, all its drops together",
    "value": 739,
    "source": "https://en.wikipedia.org/wiki/Yosemite_Falls",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "height-38",
@@ -355,6 +540,11 @@
    "value": 828,
    "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Named after a former president of the United Arab Emirates",
    "as": "the Burj Khalifa"
   },
@@ -364,7 +554,12 @@
    "detail": "Granite cliff in Yosemite, from base to summit",
    "value": 914,
    "source": "https://en.wikipedia.org/wiki/El_Capitan",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "height-40",
@@ -372,7 +567,12 @@
    "detail": "Venezuelan waterfall, the highest unbroken drop",
    "value": 979,
    "source": "https://en.wikipedia.org/wiki/Angel_Falls",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "height-41",
@@ -380,7 +580,12 @@
    "detail": "The flat-topped mountain above Cape Town",
    "value": 1085,
    "source": "https://en.wikipedia.org/wiki/Table_Mountain",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "height-42",
@@ -388,7 +593,12 @@
    "detail": "Volcano overlooking the Bay of Naples",
    "value": 1281,
    "source": "https://en.wikipedia.org/wiki/Mount_Vesuvius",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   }
   },
   {
    "id": "height-43",
@@ -396,7 +606,12 @@
    "detail": "The highest mountain in the British Isles",
    "value": 1345,
    "source": "https://en.wikipedia.org/wiki/Ben_Nevis",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "height-44",
@@ -404,7 +619,12 @@
    "detail": "Sacred mountain in Shandong, China, climbed by steps",
    "value": 1533,
    "source": "https://en.wikipedia.org/wiki/Mount_Tai",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "height-45",
@@ -412,7 +632,12 @@
    "detail": "Shield volcano on Jeju Island, South Korea",
    "value": 1947,
    "source": "https://en.wikipedia.org/wiki/Hallasan",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "height-46",
@@ -420,7 +645,12 @@
    "detail": "The highest mountain on mainland Australia",
    "value": 2228,
    "source": "https://en.wikipedia.org/wiki/Mount_Kosciuszko",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "height-47",
@@ -428,7 +658,12 @@
    "detail": "Near-perfect volcanic cone in New Zealand",
    "value": 2518,
    "source": "https://en.wikipedia.org/wiki/Mount_Taranaki",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "height-48",
@@ -436,7 +671,12 @@
    "detail": "Home of the gods in Greek myth",
    "value": 2918,
    "source": "https://en.wikipedia.org/wiki/Mount_Olympus",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   }
   },
   {
    "id": "height-49",
@@ -444,7 +684,12 @@
    "detail": "Vietnam's highest peak, reached by cable car",
    "value": 3147,
    "source": "https://en.wikipedia.org/wiki/Fansipan",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "height-50",
@@ -453,6 +698,11 @@
    "value": 3776,
    "source": "https://en.wikipedia.org/wiki/Mount_Fuji",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It's covered in snow for about five months a year"
   },
   {
@@ -461,7 +711,12 @@
    "detail": "Granite peak in Sabah, on the island of Borneo",
    "value": 4095,
    "source": "https://en.wikipedia.org/wiki/Mount_Kinabalu",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "height-52",
@@ -469,7 +724,12 @@
    "detail": "Pyramid-shaped peak on the Swiss-Italian border",
    "value": 4478,
    "source": "https://en.wikipedia.org/wiki/Matterhorn",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   }
   },
   {
    "id": "height-53",
@@ -477,7 +737,12 @@
    "detail": "The highest mountain in the Alps",
    "value": 4806,
    "source": "https://en.wikipedia.org/wiki/Mont_Blanc",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   }
   },
   {
    "id": "height-54",
@@ -485,7 +750,12 @@
    "detail": "Snow-capped volcano in eastern Turkey",
    "value": 5137,
    "source": "https://en.wikipedia.org/wiki/Mount_Ararat",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "height-55",
@@ -493,7 +763,12 @@
    "detail": "Twin-summit volcano in the Caucasus, Russia",
    "value": 5642,
    "source": "https://en.wikipedia.org/wiki/Mount_Elbrus",
-   "known": 3
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "height-56",
@@ -502,6 +777,11 @@
    "value": 5895,
    "source": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Its name may mean mountain of greatness or unclimbable"
   },
   {
@@ -510,7 +790,12 @@
    "detail": "Alaska's peak, the highest in North America",
    "value": 6190,
    "source": "https://en.wikipedia.org/wiki/Denali",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   }
   },
   {
    "id": "height-58",
@@ -518,7 +803,12 @@
    "detail": "Argentine peak, the highest outside Asia",
    "value": 6961,
    "source": "https://en.wikipedia.org/wiki/Aconcagua",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "height-59",
@@ -526,7 +816,12 @@
    "detail": "Himalayan massif in central Nepal",
    "value": 8091,
    "source": "https://en.wikipedia.org/wiki/Annapurna",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3
+   }
   },
   {
    "id": "height-60",
@@ -534,7 +829,12 @@
    "detail": "On the Nepal-China border, the world's highest",
    "value": 8849,
    "source": "https://en.wikipedia.org/wiki/Mount_Everest",
-   "known": 1
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   }
   }
  ]
 }

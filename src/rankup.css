@@ -581,8 +581,8 @@ div.ru-row { cursor: default; }
 .ru-tile.far::before { opacity: 1; }
 .ru-tile.far { box-shadow: none; }
 .ru-tile.near { box-shadow: 0 0 0 3px var(--ru-near), 0 4px 0 rgba(10, 6, 30, 0.3); }
-.ru-tile[data-c="coral"]::after, .ru-tile.right::after { content: ""; position: absolute; right: -8px; top: -8px; z-index: 3; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #FFFFFF; background: #FF7A6B center/13px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317122B' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); box-shadow: 0 1px 3px rgba(23, 18, 43, 0.3); }
-.ru-tile.right::after { background-color: #3DDC97; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317122B' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"); animation: ru-stamp 900ms ease both; }
+.ru-tile[data-c="coral"]::after, .ru-tile.right::after, .ru-x-tot .ru-x-pick.lose::after, .ru-x-tot .ru-x-pick.win::after { content: ""; position: absolute; right: -8px; top: -8px; z-index: 3; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #FFFFFF; background: #FF7A6B center/13px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317122B' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); box-shadow: 0 1px 3px rgba(23, 18, 43, 0.3); }
+.ru-tile.right::after, .ru-x-tot .ru-x-pick.win::after { background-color: #3DDC97; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317122B' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"); animation: ru-stamp 900ms ease both; }
 .ru-tile.right { animation: ru-ring 560ms ease-out both; }
 
 /* The tile in your hand: shaped like a tile, its number hidden. */

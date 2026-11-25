@@ -19,6 +19,11 @@
    "value": 3422,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "It has the highest melting point of any metal",
    "factSource": "https://en.wikipedia.org/wiki/Tungsten",
    "as": "tungsten"
@@ -30,6 +35,11 @@
    "value": 3186,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "The last stable element discovered, in 1925",
    "factSource": "https://en.wikipedia.org/wiki/Rhenium",
    "as": "rhenium"
@@ -41,6 +51,11 @@
    "value": 3033,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "The densest naturally occurring element",
    "factSource": "https://en.wikipedia.org/wiki/Osmium",
    "as": "osmium"
@@ -52,6 +67,11 @@
    "value": 3017,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "tantalum"
   },
   {
@@ -61,6 +81,11 @@
    "value": 2623,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Most goes into steel alloys to make them stronger",
    "factSource": "https://en.wikipedia.org/wiki/Molybdenum",
    "as": "molybdenum"
@@ -72,6 +97,11 @@
    "value": 2477,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "It's used in the superconducting magnets of MRI scanners",
    "factSource": "https://en.wikipedia.org/wiki/Niobium",
    "as": "niobium"
@@ -83,6 +113,11 @@
    "value": 2446,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Spark plug tips are often iridium because it lasts so long",
    "factSource": "https://en.wikipedia.org/wiki/Iridium",
    "as": "iridium"
@@ -94,6 +129,11 @@
    "value": 2076,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "It's added to glass to make it resist heat",
    "factSource": "https://en.wikipedia.org/wiki/Boron",
    "as": "boron"
@@ -105,6 +145,11 @@
    "value": 1907,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "It's what makes stainless steel resist rust",
    "factSource": "https://en.wikipedia.org/wiki/Chromium",
    "as": "chromium"
@@ -116,6 +161,11 @@
    "value": 1855,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Cubic zirconia, a diamond lookalike, is made from its oxide",
    "factSource": "https://en.wikipedia.org/wiki/Zirconium",
    "as": "zirconium"
@@ -127,6 +177,11 @@
    "value": 1768.3,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It's much rarer than gold",
    "factSource": "https://en.wikipedia.org/wiki/Platinum",
    "as": "platinum"
@@ -138,6 +193,11 @@
    "value": 1713,
    "source": "https://en.wikipedia.org/wiki/Silicon_dioxide",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The main ingredient of sand, quartz and glass",
    "factSource": "https://en.wikipedia.org/wiki/Silicon_dioxide",
    "as": "silica"
@@ -149,6 +209,11 @@
    "value": 1668,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "As strong as steel but much lighter",
    "factSource": "https://en.wikipedia.org/wiki/Titanium",
    "as": "titanium"
@@ -160,6 +225,11 @@
    "value": 1538,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Earth's core is mostly iron",
    "factSource": "https://en.wikipedia.org/wiki/Iron",
    "as": "iron"
@@ -171,6 +241,11 @@
    "value": 1495,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Its compounds give glass and ceramics a deep blue",
    "factSource": "https://en.wikipedia.org/wiki/Cobalt",
    "as": "cobalt"
@@ -182,6 +257,11 @@
    "value": 1455,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The US five-cent coin is called a nickel and is 25% nickel",
    "factSource": "https://en.wikipedia.org/wiki/Nickel",
    "as": "nickel"
@@ -193,6 +273,11 @@
    "value": 1414,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Computer chips are made from very pure silicon",
    "factSource": "https://en.wikipedia.org/wiki/Silicon",
    "as": "silicon"
@@ -204,6 +289,11 @@
    "value": 1246,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Most of it is used to make steel",
    "factSource": "https://en.wikipedia.org/wiki/Manganese",
    "as": "manganese"
@@ -215,6 +305,11 @@
    "value": 1132.2,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It fuels most nuclear power stations",
    "factSource": "https://en.wikipedia.org/wiki/Uranium",
    "as": "uranium"
@@ -226,6 +321,11 @@
    "value": 1084.62,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It's the standard wiring metal because it conducts so well",
    "factSource": "https://en.wikipedia.org/wiki/Copper",
    "as": "copper"
@@ -237,6 +337,11 @@
    "value": 1064.18,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It doesn't tarnish, so ancient gold still shines",
    "factSource": "https://en.wikipedia.org/wiki/Gold",
    "as": "gold"
@@ -248,6 +353,11 @@
    "value": 961.78,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The best electrical conductor of all the metals",
    "factSource": "https://en.wikipedia.org/wiki/Silver",
    "as": "silver"
@@ -259,6 +369,11 @@
    "value": 938.25,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Used in early transistors and still in fibre optics",
    "factSource": "https://en.wikipedia.org/wiki/Germanium",
    "as": "germanium"
@@ -270,6 +385,11 @@
    "value": 842,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "calcium"
   },
   {
@@ -279,6 +399,11 @@
    "value": 800.7,
    "source": "https://en.wikipedia.org/wiki/Sodium_chloride",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "About 250 million tonnes a year, much for chemicals and de-icing",
    "as": "table salt"
   },
@@ -289,6 +414,11 @@
    "value": 777,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "It gives fireworks a bright red colour",
    "factSource": "https://en.wikipedia.org/wiki/Strontium",
    "as": "strontium"
@@ -300,6 +430,11 @@
    "value": 727,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "You swallow a barium mix so your gut shows on X-rays",
    "factSource": "https://en.wikipedia.org/wiki/Barium",
    "as": "barium"
@@ -311,6 +446,11 @@
    "value": 650,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "as": "magnesium"
   },
   {
@@ -320,6 +460,11 @@
    "value": 639.4,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "First made in a laboratory in 1940",
    "factSource": "https://en.wikipedia.org/wiki/Plutonium",
    "as": "plutonium"
@@ -331,6 +476,11 @@
    "value": 630.63,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "antimony"
   },
   {
@@ -340,6 +490,11 @@
    "value": 419.53,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Coating steel with it, galvanising, protects against rust",
    "factSource": "https://en.wikipedia.org/wiki/Zinc",
    "as": "zinc"
@@ -351,6 +506,11 @@
    "value": 327.46,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Plumbing comes from plumbum, Latin for lead",
    "factSource": "https://en.wikipedia.org/wiki/Lead",
    "as": "lead"
@@ -362,6 +522,11 @@
    "value": 321.07,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "cadmium"
   },
   {
@@ -371,6 +536,11 @@
    "value": 271.5,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "bismuth"
   },
   {
@@ -380,6 +550,11 @@
    "value": 231.93,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Mixed with copper, it makes bronze",
    "factSource": "https://en.wikipedia.org/wiki/Tin",
    "as": "tin"
@@ -391,6 +566,11 @@
    "value": 217,
    "source": "https://en.wikipedia.org/wiki/Solder",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Most lead-free solders melt 50 to 200 degrees hotter than tin-lead",
    "factSource": "https://en.wikipedia.org/wiki/Solder",
    "as": "lead-free solder"
@@ -402,6 +582,11 @@
    "value": 183,
    "source": "https://en.wikipedia.org/wiki/Solder",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "This mix melts lower than any other tin-lead blend",
    "factSource": "https://en.wikipedia.org/wiki/Solder",
    "as": "tin-lead solder"
@@ -413,6 +598,11 @@
    "value": 180.5,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The lightest metal, and it powers rechargeable batteries",
    "factSource": "https://en.wikipedia.org/wiki/Lithium",
    "as": "lithium"
@@ -424,6 +614,11 @@
    "value": 156.6,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Touchscreens use a thin coating of indium tin oxide",
    "factSource": "https://en.wikipedia.org/wiki/Indium",
    "as": "indium"
@@ -435,6 +630,11 @@
    "value": 115.21,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Ancient people burned it as brimstone",
    "factSource": "https://en.wikipedia.org/wiki/Sulfur",
    "as": "sulfur"
@@ -446,6 +646,11 @@
    "value": 113.7,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "as": "iodine"
   },
   {
@@ -455,6 +660,11 @@
    "value": 97.794,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "sodium"
   },
   {
@@ -464,6 +674,11 @@
    "value": 63,
    "source": "https://en.wikipedia.org/wiki/Beeswax",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Bees make it to build the honeycomb",
    "factSource": "https://en.wikipedia.org/wiki/Beeswax",
    "as": "beeswax"
@@ -475,6 +690,11 @@
    "value": 63.5,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "It reacts so strongly with water the hydrogen can catch fire",
    "factSource": "https://en.wikipedia.org/wiki/Potassium",
    "as": "potassium"
@@ -486,6 +706,11 @@
    "value": 44.15,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The name means light-bringer, because white phosphorus glows",
    "factSource": "https://en.wikipedia.org/wiki/Phosphorus",
    "as": "phosphorus"
@@ -497,6 +722,11 @@
    "value": 39.3,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "It reacts with water and ignites the hydrogen it releases",
    "factSource": "https://en.wikipedia.org/wiki/Rubidium",
    "as": "rubidium"
@@ -508,6 +738,11 @@
    "value": 34.1,
    "source": "https://en.wikipedia.org/wiki/Cocoa_butter",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "It melts just below body heat, so chocolate melts in the mouth",
    "factSource": "https://en.wikipedia.org/wiki/Cocoa_butter",
    "as": "cocoa butter"
@@ -519,6 +754,11 @@
    "value": 29.7646,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "It melts in your hand because it melts below body heat",
    "factSource": "https://en.wikipedia.org/wiki/Gallium",
    "as": "gallium"
@@ -530,6 +770,11 @@
    "value": 28.5,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Atomic clocks using it define the length of a second",
    "factSource": "https://en.wikipedia.org/wiki/Caesium",
    "as": "caesium"
@@ -541,6 +786,11 @@
    "value": 25,
    "source": "https://en.wikipedia.org/wiki/Coconut_oil",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "A white solid when cool, a clear liquid when warm",
    "factSource": "https://en.wikipedia.org/wiki/Coconut_oil",
    "as": "coconut oil"
@@ -552,6 +802,11 @@
    "value": 0,
    "source": "https://en.wikipedia.org/wiki/Ice",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "At least nineteen forms, depending on temperature and pressure",
    "as": "ice"
   },
@@ -562,6 +817,11 @@
    "value": -7.3,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "One of only two elements that are liquid at room temperature",
    "factSource": "https://en.wikipedia.org/wiki/Bromine",
    "as": "bromine"
@@ -573,6 +833,11 @@
    "value": -38.83,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The only metal that is liquid at room temperature",
    "factSource": "https://en.wikipedia.org/wiki/Mercury_(element)",
    "as": "mercury"
@@ -584,6 +849,11 @@
    "value": -101.5,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It's added to pools and drinking water to kill germs",
    "factSource": "https://en.wikipedia.org/wiki/Chlorine",
    "as": "chlorine"
@@ -595,6 +865,11 @@
    "value": -111.75,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "xenon"
   },
   {
@@ -604,6 +879,11 @@
    "value": -157.37,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "krypton"
   },
   {
@@ -613,6 +893,11 @@
    "value": -189.34,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "as": "argon"
   },
   {
@@ -622,6 +907,11 @@
    "value": -210,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It makes up about 78% of Earth's air",
    "factSource": "https://en.wikipedia.org/wiki/Nitrogen",
    "as": "nitrogen"
@@ -633,6 +923,11 @@
    "value": -218.79,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "As a liquid, it's pale blue",
    "factSource": "https://en.wikipedia.org/wiki/Oxygen",
    "as": "oxygen"
@@ -644,6 +939,11 @@
    "value": -219.67,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Fluoride, from this element, is added to toothpaste",
    "factSource": "https://en.wikipedia.org/wiki/Fluorine",
    "as": "fluorine"
@@ -655,6 +955,11 @@
    "value": -248.59,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It glows reddish-orange when electricity passes through",
    "factSource": "https://en.wikipedia.org/wiki/Neon",
    "as": "neon"
@@ -666,6 +971,11 @@
    "value": -259.16,
    "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The most abundant element in the universe",
    "factSource": "https://en.wikipedia.org/wiki/Hydrogen",
    "as": "hydrogen"

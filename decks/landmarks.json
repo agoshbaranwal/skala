@@ -16,6 +16,11 @@
    "value": -438,
    "source": "https://en.wikipedia.org/wiki/Parthenon",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Carvings went on until 432 BC, after the building was done",
    "as": "the Parthenon"
   },
@@ -26,6 +31,11 @@
    "value": 80,
    "source": "https://en.wikipedia.org/wiki/Colosseum",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Its average crowd was about 65,000 people",
    "as": "the Colosseum"
   },
@@ -36,6 +46,11 @@
    "value": 851,
    "source": "https://en.wikipedia.org/wiki/Great_Mosque_of_Samarra",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Its spiral minaret inspired a 1976 chapel in Dallas",
    "as": "the Samarra Great Mosque"
   },
@@ -46,6 +61,11 @@
    "value": 537,
    "source": "https://en.wikipedia.org/wiki/Hagia_Sophia",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "It went up in only about five years and ten months"
   },
   {
@@ -55,6 +75,11 @@
    "value": 1653,
    "source": "https://en.wikipedia.org/wiki/Taj_Mahal",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "In 1942 it was hidden under scaffolding from air raids",
    "as": "the Taj Mahal"
   },
@@ -65,6 +90,11 @@
    "value": 1372,
    "source": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It took 199 years, with a long pause for the soil to settle",
    "as": "the Pisa tower"
   },
@@ -75,6 +105,11 @@
    "value": 1402,
    "source": "https://en.wikipedia.org/wiki/Charles_Bridge",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "It was started at a palindrome time on 9 July 1357",
    "as": "the Charles Bridge"
   },
@@ -85,6 +120,11 @@
    "value": 1420,
    "source": "https://en.wikipedia.org/wiki/Forbidden_City",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Surveys count about 8,886 bays, not 9,999 rooms",
    "as": "the Forbidden City"
   },
@@ -95,6 +135,11 @@
    "value": 1436,
    "source": "https://en.wikipedia.org/wiki/Florence_Cathedral",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "The first octagonal dome built without a wooden frame",
    "as": "the Florence Cathedral dome"
   },
@@ -105,6 +150,11 @@
    "value": 1561,
    "source": "https://en.wikipedia.org/wiki/Saint_Basil%27s_Cathedral",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "Tales say the builder was blinded but he built more"
   },
   {
@@ -114,6 +164,11 @@
    "value": 1591,
    "source": "https://en.wikipedia.org/wiki/Rialto_Bridge",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "An architect predicted it would fall into ruin",
    "as": "the Rialto Bridge"
   },
@@ -124,6 +179,11 @@
    "value": 1617,
    "source": "https://en.wikipedia.org/wiki/Sultan_Ahmed_Mosque",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "Named for the thousands of mostly blue tiles inside",
    "as": "the Blue Mosque"
   },
@@ -134,6 +194,11 @@
    "value": 1648,
    "source": "https://en.wikipedia.org/wiki/Red_Fort",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Its silver ceiling was melted down to pay for Delhi's defence",
    "as": "the Red Fort"
   },
@@ -144,6 +209,11 @@
    "value": 1710,
    "source": "https://en.wikipedia.org/wiki/St_Paul%27s_Cathedral",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "Its roof statues were added years after it was finished"
   },
   {
@@ -153,6 +223,11 @@
    "value": 1880,
    "source": "https://en.wikipedia.org/wiki/Cologne_Cathedral",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "Building took 632 years, starting in 1248"
   },
   {
@@ -162,6 +237,11 @@
    "value": 1883,
    "source": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Barnum led 21 elephants across it to show it was sturdy",
    "as": "the Brooklyn Bridge"
   },
@@ -172,6 +252,11 @@
    "value": 1859,
    "source": "https://en.wikipedia.org/wiki/Elizabeth_Tower",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Old pennies on the pendulum adjust Big Ben's clock",
    "as": "the Elizabeth Tower"
   },
@@ -182,6 +267,11 @@
    "value": 1886,
    "source": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Built in France, shipped in crates and put together again",
    "as": "the Statue of Liberty"
   },
@@ -192,6 +282,11 @@
    "value": 1889,
    "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Some of France's leading artists first criticised it",
    "as": "the Eiffel Tower"
   },
@@ -202,6 +297,11 @@
    "value": 1894,
    "source": "https://en.wikipedia.org/wiki/Tower_Bridge",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "A bus driver leapt the rising gap and got a £10 bonus"
   },
   {
@@ -211,6 +311,11 @@
    "value": 1905,
    "source": "https://en.wikipedia.org/wiki/Victoria_Falls_Bridge",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "It now has a 111 m bungee jump",
    "as": "the Victoria Falls Bridge"
   },
@@ -221,6 +326,11 @@
    "value": 1907,
    "source": "https://en.wikipedia.org/wiki/Great_Mosque_of_Djenn%C3%A9",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "The world's biggest adobe building, replastered every year",
    "as": "the Great Mosque of Djenné"
   },
@@ -231,6 +341,11 @@
    "value": 1869,
    "source": "https://en.wikipedia.org/wiki/Suez_Canal",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Fifteen ships stuck by a war stayed trapped for eight years",
    "as": "the Suez Canal"
   },
@@ -241,6 +356,11 @@
    "value": 1914,
    "source": "https://en.wikipedia.org/wiki/Panama_Canal",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The first crossing was a ship called Cristobal, two weeks early",
    "as": "the Panama Canal"
   },
@@ -251,6 +371,11 @@
    "value": 1921,
    "source": "https://en.wikipedia.org/wiki/Victoria_Memorial,_Kolkata",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "No monument to a monarch is bigger",
    "as": "the Victoria Memorial"
   },
@@ -261,6 +386,11 @@
    "value": 1924,
    "source": "https://en.wikipedia.org/wiki/Gateway_of_India",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "A visiting royal couple saw only a cardboard model",
    "as": "the Gateway of India"
   },
@@ -271,6 +401,11 @@
    "value": 1931,
    "source": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Its outer layers are soapstone over reinforced concrete"
   },
   {
@@ -280,6 +415,11 @@
    "value": 1932,
    "source": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "It's nicknamed the Coathanger for its arch shape",
    "as": "the Sydney Harbour Bridge"
   },
@@ -290,6 +430,11 @@
    "value": 1936,
    "source": "https://en.wikipedia.org/wiki/Hoover_Dam",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
    "fact": "It was finished more than two years early",
    "as": "the Hoover Dam"
   },
@@ -300,6 +445,11 @@
    "value": 1937,
    "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Its colour is officially called international orange",
    "as": "the Golden Gate Bridge"
   },
@@ -310,6 +460,11 @@
    "value": 1941,
    "source": "https://en.wikipedia.org/wiki/Mount_Rushmore",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Jefferson was meant to be on Washington's left but the rock was bad"
   },
   {
@@ -319,6 +474,11 @@
    "value": 1950,
    "source": "https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "The 1950 final reportedly drew the biggest football crowd ever",
    "as": "the Maracanã Stadium"
   },
@@ -329,6 +489,11 @@
    "value": 1958,
    "source": "https://en.wikipedia.org/wiki/Tokyo_Tower",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "A third of its steel came from damaged American tanks",
    "as": "the Tokyo Tower"
   },
@@ -339,6 +504,11 @@
    "value": 1961,
    "source": "https://en.wikipedia.org/wiki/Cairo_Tower",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "It was built from 1956 to 1961",
    "as": "the Cairo Tower"
   },
@@ -349,6 +519,11 @@
    "value": 1965,
    "source": "https://en.wikipedia.org/wiki/Gateway_Arch",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "It is 630 feet tall and 630 feet wide",
    "as": "the Gateway Arch"
   },
@@ -359,6 +534,11 @@
    "value": 1973,
    "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It opened ten years late and cost far more than planned",
    "as": "the Sydney Opera House"
   },
@@ -369,6 +549,11 @@
    "value": 1976,
    "source": "https://en.wikipedia.org/wiki/CN_Tower",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "It was the tallest free standing structure for 32 years",
    "as": "the CN Tower"
   },
@@ -379,6 +564,11 @@
    "value": 1986,
    "source": "https://en.wikipedia.org/wiki/Lotus_Temple",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Its 27 petals stand in three rings of nine",
    "as": "the Lotus Temple"
   },
@@ -389,6 +579,11 @@
    "value": 1989,
    "source": "https://en.wikipedia.org/wiki/Louvre_Pyramid",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Rumour says 666 panes, but the real count is 673",
    "as": "the Louvre Pyramid"
   },
@@ -399,6 +594,11 @@
    "value": 1993,
    "source": "https://en.wikipedia.org/wiki/Hassan_II_Mosque",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Part of it stands on land and part over the Atlantic",
    "as": "the Hassan II Mosque"
   },
@@ -409,6 +609,11 @@
    "value": 1994,
    "source": "https://en.wikipedia.org/wiki/Channel_Tunnel",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "The longest undersea tunnel section, about 37.9 km",
    "as": "the Channel Tunnel"
   },
@@ -419,6 +624,11 @@
    "value": 1996,
    "source": "https://en.wikipedia.org/wiki/Petronas_Towers",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "The site was moved about 61 metres to reach solid rock",
    "as": "the Petronas Towers"
   },
@@ -429,6 +639,11 @@
    "value": 1997,
    "source": "https://en.wikipedia.org/wiki/Guggenheim_Museum_Bilbao",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "Its titanium plates are only 0.4 mm thick",
    "as": "the Guggenheim Museum Bilbao"
   },
@@ -439,6 +654,11 @@
    "value": 1998,
    "source": "https://en.wikipedia.org/wiki/Akashi_Kaiky%C5%8D_Bridge",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "An earthquake made its main span 1 metre longer",
    "as": "the Akashi Kaikyō Bridge"
   },
@@ -449,6 +669,11 @@
    "value": 1999,
    "source": "https://en.wikipedia.org/wiki/Burj_Al_Arab",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "39% of its height is space people cannot use",
    "as": "the Burj Al Arab"
   },
@@ -458,7 +683,12 @@
    "detail": "Tall skyscraper in Taiwan's capital",
    "value": 2004,
    "source": "https://en.wikipedia.org/wiki/Taipei_101",
-   "known": 2
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   }
   },
   {
    "id": "landmarks-47",
@@ -467,6 +697,11 @@
    "value": 2007,
    "source": "https://en.wikipedia.org/wiki/Sheikh_Zayed_Grand_Mosque",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "A smaller copy stands in Surakarta, Indonesia",
    "as": "the Sheikh Zayed Grand Mosque"
   },
@@ -477,6 +712,11 @@
    "value": 2008,
    "source": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The Bird's Nest design came from studying Chinese ceramics",
    "as": "the Beijing National Stadium"
   },
@@ -487,6 +727,11 @@
    "value": 2010,
    "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "A big share of its height is a spire with little usable space",
    "as": "the Burj Khalifa"
   },
@@ -497,6 +742,11 @@
    "value": 2012,
    "source": "https://en.wikipedia.org/wiki/Tokyo_Skytree",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Its 634 m height reads as Musashi, an old name for the area",
    "as": "the Tokyo Skytree"
   },
@@ -507,6 +757,11 @@
    "value": 2018,
    "source": "https://en.wikipedia.org/wiki/Statue_of_Unity",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Its 182 m height matches seats in Gujarat's assembly",
    "as": "the Statue of Unity"
   }

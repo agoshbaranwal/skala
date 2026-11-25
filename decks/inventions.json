@@ -16,6 +16,11 @@
    "value": 105,
    "source": "https://en.wikipedia.org/wiki/Cai_Lun",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Only one of China's four great inventions has a known inventor",
    "as": "paper"
   },
@@ -26,6 +31,11 @@
    "value": 132,
    "source": "https://en.wikipedia.org/wiki/Zhang_Heng",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "It once signalled a quake nobody in the capital felt",
    "as": "a seismoscope"
   },
@@ -36,6 +46,11 @@
    "value": 1040,
    "source": "https://en.wikipedia.org/wiki/Movable_type",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "The oldest surviving metal type book is Korean, from 1377",
    "as": "clay movable type"
   },
@@ -46,6 +61,11 @@
    "value": 1377,
    "source": "https://en.wikipedia.org/wiki/Movable_type",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "A 2022 study suggests a 1239 book may be older",
    "as": "the Korean metal-type book"
   },
@@ -56,6 +76,11 @@
    "value": 1608,
    "source": "https://en.wikipedia.org/wiki/Telescope",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The word telescope was coined at a banquet in 1611",
    "as": "the telescope"
   },
@@ -66,6 +91,11 @@
    "value": 1642,
    "source": "https://en.wikipedia.org/wiki/Pascal%27s_calculator",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Pascal began it at 18 to help his tax official father",
    "as": "the Pascaline"
   },
@@ -76,6 +106,11 @@
    "value": 1656,
    "source": "https://en.wikipedia.org/wiki/Pendulum_clock",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It cut clock errors from 15 minutes a day to 15 seconds",
    "as": "the pendulum clock"
   },
@@ -86,6 +121,11 @@
    "value": 1712,
    "source": "https://en.wikipedia.org/wiki/Newcomen_atmospheric_engine",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Its boiler ran at no more than 1 to 2 psi",
    "as": "the Newcomen steam engine"
   },
@@ -96,6 +136,11 @@
    "value": 1749,
    "source": "https://en.wikipedia.org/wiki/Lightning_rod",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Franklin's first rod was not connected to the ground",
    "as": "the lightning rod"
   },
@@ -106,6 +151,11 @@
    "value": 1783,
    "source": "https://en.wikipedia.org/wiki/Montgolfier_brothers",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The first passengers were a sheep, a duck and a rooster",
    "as": "the hot air balloon"
   },
@@ -116,6 +166,11 @@
    "value": 1796,
    "source": "https://en.wikipedia.org/wiki/Edward_Jenner",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Vaccine comes from a Latin phrase meaning pustules of the cow",
    "as": "the smallpox vaccine"
   },
@@ -126,6 +181,11 @@
    "value": 1804,
    "source": "https://en.wikipedia.org/wiki/Richard_Trevithick",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It cracked the cast iron track, so horses took over again",
    "as": "the steam locomotive"
   },
@@ -136,6 +196,11 @@
    "value": 1816,
    "source": "https://en.wikipedia.org/wiki/Stethoscope",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Laennec's first one was a wooden tube like an ear trumpet",
    "as": "the stethoscope"
   },
@@ -146,6 +211,11 @@
    "value": 1817,
    "source": "https://en.wikipedia.org/wiki/Dandy_horse",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "It came after a year without a summer killed many horses",
    "as": "the draisine"
   },
@@ -156,6 +226,11 @@
    "value": 1836,
    "source": "https://en.wikipedia.org/wiki/Revolver",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Colt said the idea came from a ship's capstan ratchet",
    "as": "the revolver"
   },
@@ -166,6 +241,11 @@
    "value": 1837,
    "source": "https://en.wikipedia.org/wiki/Electrical_telegraph",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It can be called the first example of electrical engineering",
    "as": "the electric telegraph"
   },
@@ -176,6 +256,11 @@
    "value": 1840,
    "source": "https://en.wikipedia.org/wiki/Penny_Black",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Britain is the only country that leaves its name off stamps",
    "as": "the postage stamp"
   },
@@ -186,6 +271,11 @@
    "value": 1849,
    "source": "https://en.wikipedia.org/wiki/Safety_pin",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Walter Hunt sold the patent for $400, and the buyer made millions",
    "as": "the safety pin"
   },
@@ -196,6 +286,11 @@
    "value": 1854,
    "source": "https://en.wikipedia.org/wiki/Elisha_Otis",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The first one went into a New York City store in 1857",
    "as": "the passenger safety elevator"
   },
@@ -206,6 +301,11 @@
    "value": 1867,
    "source": "https://en.wikipedia.org/wiki/Dynamite",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The first safely handled explosive stronger than black powder",
    "as": "dynamite"
   },
@@ -216,6 +316,11 @@
    "value": 1876,
    "source": "https://en.wikipedia.org/wiki/Telephone",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The first clear sentence was Bell calling for Watson",
    "as": "the telephone"
   },
@@ -226,6 +331,11 @@
    "value": 1877,
    "source": "https://en.wikipedia.org/wiki/Phonograph",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Some early ones had earphones like a stethoscope",
    "as": "the phonograph"
   },
@@ -236,6 +346,11 @@
    "value": 1879,
    "source": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "A carbonised bamboo thread from Japan lasted over 1,200 hours",
    "as": "the light bulb"
   },
@@ -246,6 +361,11 @@
    "value": 1886,
    "source": "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Bertha Benz cleared a blocked fuel line with her hatpin",
    "as": "the Benz Motorwagen"
   },
@@ -256,6 +376,11 @@
    "value": 1888,
    "source": "https://en.wikipedia.org/wiki/Pneumatic_tire",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "He made it so his son's tricycle would not shake him",
    "as": "the pneumatic tyre"
   },
@@ -266,6 +391,11 @@
    "value": 1895,
    "source": "https://en.wikipedia.org/wiki/X-ray",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Röntgen won the very first Nobel Prize in Physics for it",
    "as": "the X-ray"
   },
@@ -276,6 +406,11 @@
    "value": 1897,
    "source": "https://en.wikipedia.org/wiki/Aspirin",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Bayer lost the US trademark, so aspirin became a common word",
    "as": "aspirin"
   },
@@ -286,6 +421,11 @@
    "value": 1901,
    "source": "https://en.wikipedia.org/wiki/Vacuum_cleaner",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "His first machine, Puffing Billy, went round on a horse cart",
    "as": "the powered vacuum cleaner"
   },
@@ -296,6 +436,11 @@
    "value": 1902,
    "source": "https://en.wikipedia.org/wiki/Air_conditioning",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Built to control humidity so printed colours stayed lined up",
    "as": "air conditioning"
   },
@@ -306,6 +451,11 @@
    "value": 1903,
    "source": "https://en.wikipedia.org/wiki/Wright_Flyer",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The first flight lasted 12 seconds",
    "as": "the aeroplane"
   },
@@ -316,6 +466,11 @@
    "value": 1907,
    "source": "https://en.wikipedia.org/wiki/Bakelite",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "In 1943 it was tested as a US penny during a metal shortage"
   },
   {
@@ -325,6 +480,11 @@
    "value": 1913,
    "source": "https://en.wikipedia.org/wiki/Zipper",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The name zipper came from a tyre company",
    "as": "the zip fastener"
   },
@@ -335,6 +495,11 @@
    "value": 1921,
    "source": "https://en.wikipedia.org/wiki/Insulin",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "as": "insulin"
   },
   {
@@ -344,6 +509,11 @@
    "value": 1928,
    "source": "https://en.wikipedia.org/wiki/Penicillin",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "90% of Americans who say they are allergic can tolerate it",
    "as": "penicillin"
   },
@@ -354,6 +524,11 @@
    "value": 1935,
    "source": "https://en.wikipedia.org/wiki/Nylon",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Its first product was a toothbrush, not stockings",
    "as": "nylon"
   },
@@ -364,6 +539,11 @@
    "value": 1938,
    "source": "https://en.wikipedia.org/wiki/Ballpoint_pen",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The very first ballpoint was too coarse for letters",
    "as": "the ballpoint pen"
   },
@@ -374,6 +554,11 @@
    "value": 1945,
    "source": "https://en.wikipedia.org/wiki/Microwave_oven",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "A candy bar melted in his pocket near a radar set",
    "as": "the microwave oven"
   },
@@ -384,6 +569,11 @@
    "value": 1947,
    "source": "https://en.wikipedia.org/wiki/Transistor",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Proposed in 1925, the first working one came in 1947",
    "as": "the transistor"
   },
@@ -394,6 +584,11 @@
    "value": 1948,
    "source": "https://en.wikipedia.org/wiki/Instant_film",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It came in speeds from ISO 40 up to ISO 20,000",
    "as": "instant film"
   },
@@ -404,6 +599,11 @@
    "value": 1952,
    "source": "https://en.wikipedia.org/wiki/Barcode",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Woodland first sketched it in beach sand using Morse code",
    "as": "the barcode"
   },
@@ -414,6 +614,11 @@
    "value": 1955,
    "source": "https://en.wikipedia.org/wiki/Polio_vaccine",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It was announced as effective in 1955 after a huge trial",
    "as": "the polio vaccine"
   },
@@ -424,6 +629,11 @@
    "value": 1958,
    "source": "https://en.wikipedia.org/wiki/Lego",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Six 2 by 4 bricks can join in 915,103,765 ways",
    "as": "the Lego brick"
   },
@@ -434,6 +644,11 @@
    "value": 1959,
    "source": "https://en.wikipedia.org/wiki/Hovercraft",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The idea came from a hairdryer and two tin cans",
    "as": "the hovercraft"
   },
@@ -444,6 +659,11 @@
    "value": 1960,
    "source": "https://en.wikipedia.org/wiki/Laser",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The first one gave red light, but only in short pulses",
    "as": "the laser"
   },
@@ -454,6 +674,11 @@
    "value": 1963,
    "source": "https://en.wikipedia.org/wiki/Compact_Cassette",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Philips licensed it for free so it would beat rivals",
    "as": "the compact cassette"
   },
@@ -464,6 +689,11 @@
    "value": 1964,
    "source": "https://en.wikipedia.org/wiki/Computer_mouse",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The patent ran out before mice caught on, so no royalties",
    "as": "the computer mouse"
   },
@@ -474,6 +704,11 @@
    "value": 1965,
    "source": "https://en.wikipedia.org/wiki/Kevlar",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "Weight for weight, it is five times stronger than steel"
   },
   {
@@ -483,6 +718,11 @@
    "value": 1967,
    "source": "https://en.wikipedia.org/wiki/Automated_teller_machine",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The inventor got the idea from a chocolate vending machine",
    "as": "the cash machine"
   },
@@ -493,6 +733,11 @@
    "value": 1971,
    "source": "https://en.wikipedia.org/wiki/Email",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The word did not appear in print until 1979",
    "as": "email"
   },
@@ -503,6 +748,11 @@
    "value": 1972,
    "source": "https://en.wikipedia.org/wiki/Pong",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Home Pong first sold only through Sears, at Christmas 1975"
   },
   {
@@ -512,6 +762,11 @@
    "value": 1973,
    "source": "https://en.wikipedia.org/wiki/Martin_Cooper_(inventor)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The first handheld call was made in Manhattan to a rival",
    "as": "the mobile phone call"
   },
@@ -522,6 +777,11 @@
    "value": 1974,
    "source": "https://en.wikipedia.org/wiki/Rubik%27s_Cube",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It has about 43 quintillion positions",
    "as": "the Rubik's Cube"
   },
@@ -532,6 +792,11 @@
    "value": 1975,
    "source": "https://en.wikipedia.org/wiki/Digital_camera",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Its sensor was a monochrome Fairchild CCD",
    "as": "the digital camera"
   },
@@ -542,6 +807,11 @@
    "value": 1979,
    "source": "https://en.wikipedia.org/wiki/Walkman",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Sony expected 5,000 sales a month and sold over 30,000 in two months",
    "as": "the Walkman"
   },
@@ -552,6 +822,11 @@
    "value": 1982,
    "source": "https://en.wikipedia.org/wiki/Compact_disc",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Its own engineer calls the Beethoven's Ninth story a myth",
    "as": "the compact disc"
   },
@@ -562,6 +837,11 @@
    "value": 1985,
    "source": "https://en.wikipedia.org/wiki/Tetris",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It has had about 220 versions on at least 70 platforms"
   },
   {
@@ -571,6 +851,11 @@
    "value": 1989,
    "source": "https://en.wikipedia.org/wiki/World_Wide_Web",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The www in addresses spread partly by accident at CERN",
    "as": "the World Wide Web"
   },
@@ -581,6 +866,11 @@
    "value": 1996,
    "source": "https://en.wikipedia.org/wiki/USB",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The first version could not use extension cables"
   },
   {
@@ -590,6 +880,11 @@
    "value": 1998,
    "source": "https://en.wikipedia.org/wiki/Google",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The name is a deliberate misspelling of a huge number"
   },
   {
@@ -599,6 +894,11 @@
    "value": 2005,
    "source": "https://en.wikipedia.org/wiki/YouTube",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The first video was filmed at the San Diego Zoo"
   },
   {
@@ -608,6 +908,11 @@
    "value": 2007,
    "source": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Apple built it in secret from 2005 until 2007",
    "as": "the iPhone"
   }

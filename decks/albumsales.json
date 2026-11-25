@@ -16,6 +16,11 @@
    "value": 70000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Spent a record 37 weeks at number one in the US, and features Paul McCartney",
    "factSource": "https://en.wikipedia.org/wiki/Thriller_(album)"
   },
@@ -26,6 +31,11 @@
    "value": 50000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Recorded over seven weeks in the Bahamas",
    "factSource": "https://en.wikipedia.org/wiki/Back_in_Black"
   },
@@ -36,6 +46,11 @@
    "value": 45000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Made at EMI Studios, now Abbey Road Studios",
    "factSource": "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon"
   },
@@ -46,6 +61,11 @@
    "value": 42000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The photo on its cover shows the Beverly Hills Hotel",
    "factSource": "https://en.wikipedia.org/wiki/Hotel_California_(album)"
   },
@@ -56,6 +76,11 @@
    "value": 40000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Recorded while band members were going through break-ups with one another",
    "factSource": "https://en.wikipedia.org/wiki/Rumours_(album)"
   },
@@ -66,6 +91,11 @@
    "value": 37000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "No title, just four symbols, one chosen by each member",
    "factSource": "https://en.wikipedia.org/wiki/Led_Zeppelin_IV"
   },
@@ -76,6 +106,11 @@
    "value": 35000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Jackson wrote and co-produced all but two of its songs",
    "factSource": "https://en.wikipedia.org/wiki/Bad_(album)"
   },
@@ -86,6 +121,11 @@
    "value": 33000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The title comes from a line in the song You Learn",
    "factSource": "https://en.wikipedia.org/wiki/Jagged_Little_Pill"
   },
@@ -96,6 +136,11 @@
    "value": 30000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The last album the Beatles recorded",
    "factSource": "https://en.wikipedia.org/wiki/Abbey_Road"
   },
@@ -106,6 +151,11 @@
    "value": 28000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The best-selling debut album by a female artist of all time",
    "factSource": "https://en.wikipedia.org/wiki/Come_Away_with_Me"
   },
@@ -116,6 +166,11 @@
    "value": 27000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The best-selling mainly orchestral soundtrack of all time",
    "factSource": "https://en.wikipedia.org/wiki/Titanic:_Music_from_the_Motion_Picture"
   },
@@ -126,6 +181,11 @@
    "value": 26000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The best-selling live album ever; it includes Tears in Heaven and Layla",
    "factSource": "https://en.wikipedia.org/wiki/Unplugged_(Eric_Clapton_album)"
   },
@@ -136,6 +196,11 @@
    "value": 25000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_India",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Its seven songs took four months to develop, and it won two Filmfare Awards",
    "factSource": "https://en.wikipedia.org/wiki/Dilwale_Dulhania_Le_Jayenge_(soundtrack)"
   },
@@ -146,6 +211,11 @@
    "value": 24000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Shipped 11 million copies in the US in 1999 alone, a record for one year",
    "factSource": "https://en.wikipedia.org/wiki/Millennium_(Backstreet_Boys_album)"
   },
@@ -156,6 +226,11 @@
    "value": 23000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Topped the charts in more than 17 countries; the hype was likened to Beatlemania",
    "factSource": "https://en.wikipedia.org/wiki/Spice_(album)"
   },
@@ -166,6 +241,11 @@
    "value": 22000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Sold a record 345,000 in week one, then 10 weeks at number one",
    "factSource": "https://en.wikipedia.org/wiki/Morning_Glory%3F"
   },
@@ -176,6 +256,11 @@
    "value": 21000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Madonna picked every song herself and chose Nile Rodgers to produce it",
    "factSource": "https://en.wikipedia.org/wiki/Like_a_Virgin_(album)"
   },
@@ -186,6 +271,11 @@
    "value": 20000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The best-selling Italian-language album of all time",
    "factSource": "https://en.wikipedia.org/wiki/Romanza"
   },
@@ -196,6 +286,11 @@
    "value": 17000000,
    "source": "https://en.wikipedia.org/wiki/No_Need_to_Argue",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The Irish band's best-selling album, darker in mood than their first",
    "factSource": "https://en.wikipedia.org/wiki/No_Need_to_Argue"
   },
@@ -206,6 +301,11 @@
    "value": 16000000,
    "source": "https://en.wikipedia.org/wiki/Graceland_(album)",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Born from a bootleg cassette of South African street music"
   },
   {
@@ -215,6 +315,11 @@
    "value": 15000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_of_the_21st_century",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Its first two singles both topped charts in several countries",
    "factSource": "https://en.wikipedia.org/wiki/The_Fame"
   },
@@ -225,6 +330,11 @@
    "value": 14000000,
    "source": "https://en.wikipedia.org/wiki/Aquarium_(Aqua_album)",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Barbie Girl, its third single, went to number one across Europe and Australia",
    "factSource": "https://en.wikipedia.org/wiki/Aquarium_(Aqua_album)"
   },
@@ -235,6 +345,11 @@
    "value": 13000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_of_the_21st_century",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Gloria Estefan urged her to sing in English, so Shakira learned it for the album",
    "factSource": "https://en.wikipedia.org/wiki/Laundry_Service"
   },
@@ -245,6 +360,11 @@
    "value": 12500000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_India",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "The film cost ₹90 million to make and earned over ₹718 million worldwide",
    "factSource": "https://en.wikipedia.org/wiki/Dil_To_Pagal_Hai"
   },
@@ -255,6 +375,11 @@
    "value": 11000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_of_the_21st_century",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Named after Bethlem, a London hospital long known as Bedlam",
    "factSource": "https://en.wikipedia.org/wiki/Back_to_Bedlam"
   },
@@ -265,6 +390,11 @@
    "value": 10000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_of_the_21st_century",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Has two versions of Let It Go, one by Idina Menzel and one by Demi Lovato",
    "factSource": "https://en.wikipedia.org/wiki/Frozen_(soundtrack)"
   },
@@ -275,6 +405,11 @@
    "value": 9000000,
    "source": "https://en.wikipedia.org/wiki/Elephunk",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Fergie joined the group as its singer while this album was being made",
    "factSource": "https://en.wikipedia.org/wiki/Elephunk"
   },
@@ -285,6 +420,11 @@
    "value": 8000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Latin_albums",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "Recorded in Havana in March 1996 and produced by American guitarist Ry Cooder",
    "factSource": "https://en.wikipedia.org/wiki/Buena_Vista_Social_Club_(album)"
   },
@@ -295,6 +435,11 @@
    "value": 7200000,
    "source": "https://en.wikipedia.org/wiki/Greatest_Works_of_Art",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "His first album since 2016, it draws on European art for inspiration",
    "factSource": "https://en.wikipedia.org/wiki/Greatest_Works_of_Art"
   },
@@ -305,6 +450,11 @@
    "value": 6900000,
    "source": "https://en.wikipedia.org/wiki/OK_Computer",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Mostly recorded in a rehearsal space and in a historic mansion in Bath",
    "factSource": "https://en.wikipedia.org/wiki/OK_Computer"
   },
@@ -315,6 +465,11 @@
    "value": 6000000,
    "source": "https://en.wikipedia.org/wiki/Fever_(Kylie_Minogue_album)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "Went to number one in Australia, Germany, Russia and the UK",
    "factSource": "https://en.wikipedia.org/wiki/Fever_(Kylie_Minogue_album)"
   },
@@ -325,6 +480,11 @@
    "value": 5000000,
    "source": "https://en.wikipedia.org/wiki/Pure_Heroine",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Lorde began writing songs on guitar at 13 or 14; this was her first album",
    "factSource": "https://en.wikipedia.org/wiki/Pure_Heroine"
   },
@@ -335,6 +495,11 @@
    "value": 4700000,
    "source": "https://en.wikipedia.org/wiki/Debut_(Bj%C3%B6rk_album)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "Björk's first album after her band, the Sugarcubes, split up",
    "factSource": "https://en.wikipedia.org/wiki/Debut_(Bj%C3%B6rk_album)"
   },
@@ -345,6 +510,11 @@
    "value": 4500000,
    "source": "https://en.wikipedia.org/wiki/%C3%96l%C3%BCr%C3%BCm_Sana_(album)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "Took a year and a half to record, and sold over 3 million copies in Turkey alone",
    "factSource": "https://en.wikipedia.org/wiki/%C3%96l%C3%BCr%C3%BCm_Sana_(album)"
   },
@@ -355,6 +525,11 @@
    "value": 4000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Latin_albums",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "Sung in Portuguese, Spanish and English, it topped the US Latin pop chart",
    "factSource": "https://en.wikipedia.org/wiki/Worldbeat_(album)"
   },
@@ -365,6 +540,11 @@
    "value": 3500000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Latin_albums",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Recorded in the coastal city of Puerto Vallarta, around the theme of water",
    "factSource": "https://en.wikipedia.org/wiki/Sue%C3%B1os_L%C3%ADquidos"
   },
@@ -375,6 +555,11 @@
    "value": 3066220,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_South_Korea",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Pink Venom topped the national charts of 10 countries",
    "factSource": "https://en.wikipedia.org/wiki/Born_Pink"
   },
@@ -385,6 +570,11 @@
    "value": 2600000,
    "source": "https://en.wikipedia.org/wiki/Hijas_del_Tomate",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "Its title means Daughters of the Tomato",
    "factSource": "https://en.wikipedia.org/wiki/Hijas_del_Tomate"
   },
@@ -395,6 +585,11 @@
    "value": 2500000,
    "source": "https://en.wikipedia.org/wiki/Voyage_(ABBA_album)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "fact": "ABBA's first album of new songs in forty years",
    "factSource": "https://en.wikipedia.org/wiki/Voyage_(ABBA_album)"
   },
@@ -405,6 +600,11 @@
    "value": 2200000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Latin_albums",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Includes five Spanish versions of songs from her first album",
    "factSource": "https://en.wikipedia.org/wiki/Mi_Reflejo"
   },
@@ -415,6 +615,11 @@
    "value": 2000000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Latin_albums",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Short for Yo Hago Lo Que Me Da La Gana; Spotify's most-streamed album of 2020",
    "factSource": "https://en.wikipedia.org/wiki/YHLQMDLG"
   },
@@ -425,6 +630,11 @@
    "value": 1900000,
    "source": "https://en.wikipedia.org/wiki/Blackstar_(album)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Came out on Bowie's 69th birthday, and was recorded in secret in New York",
    "factSource": "https://en.wikipedia.org/wiki/Blackstar_(album)"
   },
@@ -435,6 +645,11 @@
    "value": 1528355,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_South_Korea",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Inspired by Hermann Hesse's coming-of-age novel Demian",
    "factSource": "https://en.wikipedia.org/wiki/Wings_(BTS_album)"
   },
@@ -445,6 +660,11 @@
    "value": 1100000,
    "source": "https://en.wikipedia.org/wiki/Hounds_of_Love",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Its hit Running Up That Hill reached UK number one in 2022, long after 1985",
    "factSource": "https://en.wikipedia.org/wiki/Hounds_of_Love"
   },
@@ -455,6 +675,11 @@
    "value": 1000000,
    "source": "https://en.wikipedia.org/wiki/To_Pimp_a_Butterfly",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Draws on jazz, funk and soul, with guests including Snoop Dogg",
    "factSource": "https://en.wikipedia.org/wiki/To_Pimp_a_Butterfly"
   },
@@ -465,6 +690,11 @@
    "value": 31000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1384512293",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Named after Adele's age while she was making it",
    "factSource": "https://en.wikipedia.org/wiki/21_(Adele_album)"
   },
@@ -475,6 +705,11 @@
    "value": 32000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1384512293",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Made with 14 different producers, including Jim Steinman and David Foster",
    "factSource": "https://en.wikipedia.org/wiki/Falling_into_You"
   },
@@ -485,6 +720,11 @@
    "value": 44000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1384512293",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The first album ever certified Platinum in the US, an award introduced in 1976",
    "factSource": "https://en.wikipedia.org/wiki/Their_Greatest_Hits_(1971%E2%80%931975)"
   },
@@ -495,6 +735,11 @@
    "value": 12000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums_of_the_21st_century&oldid=1384693029",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Swift wrote most of it while she was on tour in 2007 and 2008",
    "factSource": "https://en.wikipedia.org/wiki/Fearless_(Taylor_Swift_album)"
   },
@@ -505,6 +750,11 @@
    "value": 5136682,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums_in_South_Korea&oldid=1383790680",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Sia sings on its song On, and Ed Sheeran co-wrote Make It Right",
    "factSource": "https://en.wikipedia.org/wiki/Map_of_the_Soul:_7"
   },
@@ -515,6 +765,11 @@
    "value": 18000000,
    "source": "https://en.wikipedia.org/w/index.php?title=First_Love_(Hikaru_Utada_album)&oldid=1384477246",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Utada made it at 14 to 15; it sold over two million copies in its first week"
   },
   {
@@ -524,6 +779,11 @@
    "value": 7000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_Latin_albums&oldid=1375127736",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "While making it she met producer Emilio Estefan, who became her manager",
    "factSource": "https://en.wikipedia.org/wiki/D%C3%B3nde_Est%C3%A1n_los_Ladrones%3F"
   },
@@ -534,6 +794,11 @@
    "value": 5200000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_Latin_albums&oldid=1375127736",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "Spent 58 weeks at number one on the US Latin albums chart",
    "factSource": "https://en.wikipedia.org/wiki/Mi_Tierra"
   }

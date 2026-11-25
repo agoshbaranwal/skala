@@ -4,566 +4,945 @@
  "group": "Food and drink",
  "property": "Calories",
  "top": "Most calories",
- "bottom": "Fewest calories",
+ "bottom": "Least calories",
  "format": {
-  "suffix": " cal",
+  "suffix": " kcal",
   "compactFrom": null
  },
+ "scope": "Per 100 g",
  "cards": [
   {
-   "id": "calories-1",
-   "label": "Iceberg lettuce leaf",
-   "detail": "One medium leaf, raw",
-   "value": 1,
-   "source": "https://fdc.nal.usda.gov/food-details/169248/nutrients",
+   "id": "calories-v2-1",
+   "label": "Diet cola",
+   "detail": "Sugar-free cola such as Coke Zero or Diet Coke",
+   "value": 0.3,
    "known": 1,
-   "as": "an iceberg lettuce leaf"
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.coca-cola.com/gb/en/brands/coca-cola-zero-sugar",
+   "calc": "0.3 kcal per 100 ml on the UK Coca-Cola Zero Sugar label",
+   "fact": "Regular Coca-Cola carries about 140 times as much energy",
+   "factSource": "https://coca-cola.com/gb/en/brands/coca-cola-original-taste"
   },
   {
-   "id": "calories-2",
+   "id": "calories-v2-2",
    "label": "Black coffee",
-   "detail": "One cup, brewed, nothing added",
-   "value": 2,
+   "detail": "Brewed from ground beans, nothing added",
+   "value": 1,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://fdc.nal.usda.gov/food-details/171890/nutrients",
-   "known": 1,
-   "as": "black coffee"
+   "calc": "USDA value per 100 g; brewed coffee weighs about 1 g per ml",
+   "fact": "One coffee berry in ten to twenty holds a single seed, not two",
+   "factSource": "https://en.wikipedia.org/wiki/Coffee"
   },
   {
-   "id": "calories-3",
-   "label": "Cherry tomato",
-   "detail": "One tomato, raw",
-   "value": 3,
-   "source": "https://fdc.nal.usda.gov/food-details/170457/nutrients",
-   "known": 1,
-   "fact": "Can be as small as a thumbtip or as big as a golf ball",
-   "factSource": "https://en.wikipedia.org/wiki/Cherry_tomato",
-   "as": "a cherry tomato"
-  },
-  {
-   "id": "calories-4",
-   "label": "Strawberry",
-   "detail": "One medium berry, raw",
-   "value": 4,
-   "source": "https://fdc.nal.usda.gov/food-details/167762/nutrients",
-   "known": 1,
-   "fact": "Each seed on the outside is really a fruit with a seed inside",
-   "factSource": "https://en.wikipedia.org/wiki/Strawberry",
-   "as": "a strawberry"
-  },
-  {
-   "id": "calories-5",
-   "label": "Black olive",
-   "detail": "One large olive, from a can",
-   "value": 5,
-   "source": "https://fdc.nal.usda.gov/food-details/169094/nutrients",
-   "known": 2,
-   "as": "a black olive"
-  },
-  {
-   "id": "calories-6",
-   "label": "Celery stalk",
-   "detail": "One medium stalk, raw",
-   "value": 6,
-   "source": "https://fdc.nal.usda.gov/food-details/169988/nutrients",
-   "known": 2,
-   "as": "a celery stalk"
-  },
-  {
-   "id": "calories-7",
-   "label": "Almond",
-   "detail": "One nut, raw",
-   "value": 7,
-   "source": "https://fdc.nal.usda.gov/food-details/170567/nutrients",
-   "known": 2,
-   "as": "an almond"
-  },
-  {
-   "id": "calories-8",
-   "label": "Sugar cube",
-   "detail": "One white cube",
+   "id": "calories-v2-3",
+   "label": "Espresso",
+   "detail": "Short, strong coffee pushed through under pressure",
    "value": 9,
-   "source": "https://fdc.nal.usda.gov/food-details/169655/nutrients",
-   "known": 1,
-   "fact": "Made because hard sugarloaves were hard to break into pieces",
-   "factSource": "https://en.wikipedia.org/wiki/Sugar_cube",
-   "as": "a sugar cube"
-  },
-  {
-   "id": "calories-9",
-   "label": "Soy sauce",
-   "detail": "One tablespoon, the tamari kind",
-   "value": 11,
-   "source": "https://fdc.nal.usda.gov/food-details/174278/nutrients",
    "known": 2,
-   "as": "soy sauce"
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/171891/nutrients",
+   "calc": "USDA value per 100 g, restaurant-made",
+   "fact": "A shot usually has less caffeine than a mug of filter coffee",
+   "factSource": "https://en.wikipedia.org/wiki/Espresso"
   },
   {
-   "id": "calories-10",
-   "label": "Egg white",
-   "detail": "The white of one large egg, raw",
-   "value": 17,
-   "source": "https://fdc.nal.usda.gov/food-details/172183/nutrients",
+   "id": "calories-v2-4",
+   "label": "Lettuce",
+   "detail": "Crisp iceberg leaves, raw",
+   "value": 14,
    "known": 2,
-   "as": "an egg white"
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/169248/nutrients",
+   "fact": "Iceberg lettuce is ready to pick about 60 days after planting",
+   "factSource": "https://en.wikipedia.org/wiki/Iceberg_lettuce"
   },
   {
-   "id": "calories-11",
-   "label": "Carrot",
-   "detail": "One medium, raw",
-   "value": 25,
-   "source": "https://fdc.nal.usda.gov/food-details/170393/nutrients",
+   "id": "calories-v2-5",
+   "label": "Cucumber",
+   "detail": "Long green fruit eaten raw, peel on",
+   "value": 15,
    "known": 1,
-   "fact": "Old kinds can be white, yellow, red, purple or black",
-   "factSource": "https://en.wikipedia.org/wiki/Carrot",
-   "as": "a carrot"
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/168409/nutrients",
+   "fact": "About 95% of a cucumber's weight is water",
+   "factSource": "https://en.wikipedia.org/wiki/Cucumber"
   },
   {
-   "id": "calories-12",
-   "label": "Plum",
-   "detail": "One fruit, raw",
+   "id": "calories-v2-6",
+   "label": "Irn-Bru",
+   "detail": "Bright orange Scottish soft drink",
+   "value": 19,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.agbarr.co.uk/our-brands/core-brands/irn-bru/",
+   "calc": "19 kcal per 100 ml, original recipe",
+   "fact": "Scotland's top-selling soft drink for over a century",
+   "factSource": "https://en.wikipedia.org/wiki/Irn-Bru"
+  },
+  {
+   "id": "calories-v2-7",
+   "label": "Tomato",
+   "detail": "Red, ripe and raw",
+   "value": 18,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170457/nutrients",
+   "fact": "One greenhouse plant at Disney gave more than 32,000 tomatoes",
+   "factSource": "https://en.wikipedia.org/wiki/Tomato"
+  },
+  {
+   "id": "calories-v2-8",
+   "label": "Rhubarb",
+   "detail": "Tart pink stalks baked into pies and crumbles",
+   "value": 21,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/167758/nutrients",
+   "fact": "Britain's first crop of the year is picked by candlelight",
+   "factSource": "https://en.wikipedia.org/wiki/Rhubarb"
+  },
+  {
+   "id": "calories-v2-9",
+   "label": "Spinach",
+   "detail": "Dark green leaves, raw",
+   "value": 23,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/168462/nutrients",
+   "fact": "The idea that it is unusually rich in iron is a myth",
+   "factSource": "https://en.wikipedia.org/wiki/Spinach"
+  },
+  {
+   "id": "calories-v2-10",
+   "label": "Watermelon",
+   "detail": "Juicy red flesh, no rind",
    "value": 30,
-   "source": "https://fdc.nal.usda.gov/food-details/169949/nutrients",
-   "known": 2,
-   "as": "a plum"
-  },
-  {
-   "id": "calories-13",
-   "label": "Clementine",
-   "detail": "One fruit, peeled",
-   "value": 35,
-   "source": "https://fdc.nal.usda.gov/food-details/168195/nutrients",
-   "known": 2,
-   "as": "a clementine"
-  },
-  {
-   "id": "calories-14",
-   "label": "Kiwi fruit",
-   "detail": "One green fruit, raw",
-   "value": 42,
-   "source": "https://fdc.nal.usda.gov/food-details/168153/nutrients",
-   "known": 2,
-   "as": "a kiwi fruit"
-  },
-  {
-   "id": "calories-15",
-   "label": "Jaffa Cake",
-   "detail": "One McVitie's cake",
-   "value": 46,
-   "source": "https://en.wikipedia.org/wiki/Jaffa_Cakes",
-   "known": 3,
-   "as": "a Jaffa Cake"
-  },
-  {
-   "id": "calories-16",
-   "label": "Miso soup",
-   "detail": "One small bowl with tofu, Japanese style",
-   "value": 57,
-   "source": "https://www.justonecookbook.com/homemade-miso-soup/",
-   "known": 2,
-   "as": "miso soup"
-  },
-  {
-   "id": "calories-17",
-   "label": "Orange",
-   "detail": "One medium fruit, peeled",
-   "value": 62,
-   "source": "https://fdc.nal.usda.gov/food-details/169097/nutrients",
    "known": 1,
-   "as": "an orange"
-  },
-  {
-   "id": "calories-18",
-   "label": "White bread",
-   "detail": "One slice from a sandwich loaf",
-   "value": 67,
-   "source": "https://fdc.nal.usda.gov/food-details/174924/nutrients",
-   "known": 1,
-   "as": "white bread"
-  },
-  {
-   "id": "calories-19",
-   "label": "Egg",
-   "detail": "One large, whole, raw",
-   "value": 72,
-   "source": "https://fdc.nal.usda.gov/food-details/171287/nutrients",
-   "known": 1,
-   "as": "an egg"
-  },
-  {
-   "id": "calories-20",
-   "label": "Falafel",
-   "detail": "One walnut-sized ball, fried",
-   "value": 76,
-   "source": "https://www.recipetineats.com/falafel/",
-   "known": 2,
-   "as": "a falafel"
-  },
-  {
-   "id": "calories-21",
-   "label": "Nutella",
-   "detail": "A small serving, fifteen grams",
-   "value": 80,
-   "source": "https://en.wikipedia.org/wiki/Nutella",
-   "known": 1,
-   "fact": "Its ancestor was a solid block, until a creamy version in 1951"
-  },
-  {
-   "id": "calories-22",
-   "label": "Apple",
-   "detail": "One medium, raw with skin",
-   "value": 95,
-   "source": "https://fdc.nal.usda.gov/food-details/171688/nutrients",
-   "known": 1,
-   "fact": "Its wild ancestor can still be found in Central Asia",
-   "factSource": "https://en.wikipedia.org/wiki/Apple",
-   "as": "an apple"
-  },
-  {
-   "id": "calories-23",
-   "label": "Banana",
-   "detail": "One medium, peeled",
-   "value": 105,
-   "source": "https://fdc.nal.usda.gov/food-details/173944/nutrients",
-   "known": 1,
-   "fact": "Botanically, it counts as a berry",
-   "factSource": "https://en.wikipedia.org/wiki/Banana",
-   "as": "a banana"
-  },
-  {
-   "id": "calories-24",
-   "label": "Olive oil",
-   "detail": "One tablespoon",
-   "value": 119,
-   "source": "https://fdc.nal.usda.gov/food-details/171413/nutrients",
-   "known": 2,
-   "as": "olive oil"
-  },
-  {
-   "id": "calories-25",
-   "label": "Guacamole",
-   "detail": "A fifth of a bowl made with two avocados",
-   "value": 130,
-   "source": "https://www.recipetineats.com/best-ever-authentic-guacamole/",
-   "known": 2,
-   "as": "guacamole"
-  },
-  {
-   "id": "calories-26",
-   "label": "Coca-Cola",
-   "detail": "One standard US can",
-   "value": 140,
-   "source": "https://en.wikipedia.org/wiki/Coca-Cola",
-   "known": 1
-  },
-  {
-   "id": "calories-27",
-   "label": "Whole milk",
-   "detail": "A 240 ml glass",
-   "value": 149,
-   "source": "https://fdc.nal.usda.gov/food-details/171265/nutrients",
-   "known": 1,
-   "as": "whole milk"
-  },
-  {
-   "id": "calories-28",
-   "label": "Baked potato",
-   "detail": "One medium with skin, nothing added",
-   "value": 161,
-   "source": "https://fdc.nal.usda.gov/food-details/170093/nutrients",
-   "known": 1,
-   "fact": "The Inca baked them in an underground pit called a huatia",
-   "factSource": "https://en.wikipedia.org/wiki/Baked_potato",
-   "as": "a baked potato"
-  },
-  {
-   "id": "calories-29",
-   "label": "Salmon fillet",
-   "detail": "One small cooked piece, three ounces",
-   "value": 175,
-   "source": "https://fdc.nal.usda.gov/food-details/175168/nutrients",
-   "known": 2,
-   "as": "a salmon fillet"
-  },
-  {
-   "id": "calories-30",
-   "label": "Krispy Kreme glazed doughnut",
-   "detail": "One Original Glazed from the chain",
-   "value": 190,
-   "source": "https://en.wikipedia.org/wiki/Krispy_Kreme",
-   "known": 2,
-   "as": "a Krispy Kreme glazed doughnut"
-  },
-  {
-   "id": "calories-31",
-   "label": "Mango",
-   "detail": "One whole fruit, flesh only",
-   "value": 202,
-   "source": "https://fdc.nal.usda.gov/food-details/169910/nutrients",
-   "known": 1,
-   "fact": "There are several hundred kinds around the world",
-   "factSource": "https://en.wikipedia.org/wiki/Mango",
-   "as": "a mango"
-  },
-  {
-   "id": "calories-32",
-   "label": "Croissant",
-   "detail": "One medium, made with butter",
-   "value": 231,
-   "source": "https://fdc.nal.usda.gov/food-details/174987/nutrients",
-   "known": 1,
-   "fact": "Inspired by an Austrian pastry called the kipferl",
-   "factSource": "https://en.wikipedia.org/wiki/Croissant",
-   "as": "a croissant"
-  },
-  {
-   "id": "calories-33",
-   "label": "Tamale",
-   "detail": "One Mexican tamale with beef or chicken",
-   "value": 244,
-   "source": "https://fdc.nal.usda.gov/food-details/2708571/nutrients",
-   "known": 3,
-   "as": "a tamale"
-  },
-  {
-   "id": "calories-34",
-   "label": "Mars bar",
-   "detail": "A regular bar, about two ounces",
-   "value": 260,
-   "source": "https://en.wikipedia.org/wiki/Mars_(chocolate_bar)",
-   "known": 1,
-   "fact": "First made in England in 1932, modelled on a Milky Way",
-   "as": "a Mars bar"
-  },
-  {
-   "id": "calories-35",
-   "label": "Cheese pizza slice",
-   "detail": "One slice, an eighth of a large chain pizza",
-   "value": 285,
-   "source": "https://fdc.nal.usda.gov/food-details/173292/nutrients",
-   "known": 1,
-   "as": "a cheese pizza slice"
-  },
-  {
-   "id": "calories-36",
-   "label": "Samosa",
-   "detail": "A regular samosa, the large Indian kind",
-   "value": 310,
-   "source": "https://fdc.nal.usda.gov/food-details/2708730/nutrients",
-   "known": 2,
-   "as": "a samosa"
-  },
-  {
-   "id": "calories-37",
-   "label": "Avocado",
-   "detail": "One whole fruit, flesh only",
-   "value": 322,
-   "source": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
-   "known": 1,
-   "as": "an avocado"
-  },
-  {
-   "id": "calories-38",
-   "label": "Mapo tofu",
-   "detail": "One serving of the spicy Sichuan dish, no rice",
-   "value": 335,
-   "source": "https://thewoksoflife.com/ma-po-tofu-real-deal/",
-   "known": 3,
-   "as": "mapo tofu"
-  },
-  {
-   "id": "calories-39",
-   "label": "Baklava",
-   "detail": "One 80 g piece of the honeyed nut pastry",
-   "value": 352,
-   "source": "https://fdc.nal.usda.gov/food-details/2708044/nutrients",
-   "known": 2,
-   "as": "baklava"
-  },
-  {
-   "id": "calories-40",
-   "label": "French onion soup",
-   "detail": "One bowl of the classic French soup",
-   "value": 386,
-   "source": "https://www.recipetineats.com/french-onion-soup/",
-   "known": 2
-  },
-  {
-   "id": "calories-41",
-   "label": "Butter chicken",
-   "detail": "A 310 g serving of the Indian curry, no rice or naan",
-   "value": 402,
-   "source": "https://www.recipetineats.com/butter-chicken/",
-   "known": 2,
-   "as": "butter chicken"
-  },
-  {
-   "id": "calories-42",
-   "label": "Moussaka",
-   "detail": "One serving of the Greek bake",
-   "value": 434,
-   "source": "https://www.recipetineats.com/moussaka/",
-   "known": 3,
-   "as": "moussaka"
-  },
-  {
-   "id": "calories-43",
-   "label": "Nasi goreng",
-   "detail": "One plate of Indonesian fried rice with egg",
-   "value": 453,
-   "source": "https://www.recipetineats.com/nasi-goreng-indonesian-fried-rice/",
-   "known": 3,
-   "as": "nasi goreng"
-  },
-  {
-   "id": "calories-44",
-   "label": "Pho",
-   "detail": "One bowl of Vietnamese beef noodle soup",
-   "value": 495,
-   "source": "https://thewoksoflife.com/pho-vietnamese-noodle-soup/",
-   "known": 2,
-   "as": "pho"
-  },
-  {
-   "id": "calories-45",
-   "label": "Tonkotsu ramen",
-   "detail": "One bowl of Japanese pork-broth noodles",
-   "value": 523,
-   "source": "https://www.justonecookbook.com/easy-tonkotsu-ramen-recipe/",
-   "known": 2,
-   "as": "tonkotsu ramen"
-  },
-  {
-   "id": "calories-46",
-   "label": "Big Mac",
-   "detail": "One burger from McDonald's, US menu",
-   "value": 580,
-   "source": "https://en.wikipedia.org/wiki/Big_Mac",
-   "known": 1,
-   "fact": "First sold near Pittsburgh in 1967",
-   "as": "a Big Mac"
-  },
-  {
-   "id": "calories-47",
-   "label": "Cottage pie",
-   "detail": "One serving of the British beef and mash bake",
-   "value": 611,
-   "source": "https://www.recipetineats.com/cottage-pie/",
-   "known": 3,
-   "as": "a cottage pie"
-  },
-  {
-   "id": "calories-48",
-   "label": "Pad Thai",
-   "detail": "One generous plate with chicken",
-   "value": 650,
-   "source": "https://www.recipetineats.com/chicken-pad-thai/",
-   "known": 2,
-   "as": "pad Thai"
-  },
-  {
-   "id": "calories-49",
-   "label": "Bibimbap",
-   "detail": "One Korean rice bowl",
-   "value": 689,
-   "source": "https://www.recipetineats.com/bibimbap/",
-   "known": 3,
-   "as": "bibimbap"
-  },
-  {
-   "id": "calories-50",
-   "label": "Chicken biryani",
-   "detail": "One serving of the one-pot Indian rice dish",
-   "value": 753,
-   "source": "https://www.indianhealthyrecipes.com/chicken-biryani-recipe/",
-   "known": 2,
-   "as": "chicken biryani"
-  },
-  {
-   "id": "calories-51",
-   "label": "Cinnabon Classic Roll",
-   "detail": "One frosted roll from the chain",
-   "value": 880,
-   "source": "https://www.cinnabon.com/-/media/cinnabon/nutrition/nutritional-guide-domestic-042025.pdf?v=1&d=20250630T084309Z",
-   "known": 3,
-   "as": "a Cinnabon Classic Roll"
-  },
-  {
-   "id": "calories-52",
-   "label": "Baconator",
-   "detail": "One double burger from Wendy's",
-   "value": 930,
-   "source": "https://en.wikipedia.org/wiki/Baconator",
-   "known": 3,
-   "as": "a Baconator"
-  },
-  {
-   "id": "calories-53",
-   "label": "Laksa",
-   "detail": "One large bowl of spicy coconut noodle soup",
-   "value": 979,
-   "source": "https://thewoksoflife.com/laksa/",
-   "known": 3,
-   "as": "laksa"
-  },
-  {
-   "id": "calories-54",
-   "label": "Five Guys regular fries",
-   "detail": "A regular order from the European menu",
-   "value": 1122,
-   "source": "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/nutritional-info/EURO%20Nutritional%20Information%20EN.pdf",
-   "known": 3
-  },
-  {
-   "id": "calories-55",
-   "label": "Whole watermelon",
-   "detail": "One large melon, no rind",
-   "value": 1355,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://fdc.nal.usda.gov/food-details/167765/nutrients",
+   "fact": "The record fruit, grown in Tennessee in 2013, weighed 159 kg",
+   "factSource": "https://en.wikipedia.org/wiki/Watermelon"
+  },
+  {
+   "id": "calories-v2-11",
+   "label": "Strawberries",
+   "detail": "Ripe red berries, raw",
+   "value": 32,
    "known": 1,
-   "as": "a whole watermelon"
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/167762/nutrients",
+   "fact": "Each seed on the outside is really a fruit with a seed inside",
+   "factSource": "https://en.wikipedia.org/wiki/Strawberry"
   },
   {
-   "id": "calories-56",
-   "label": "Five Guys large fries",
-   "detail": "A large order from the European menu",
-   "value": 1491,
-   "source": "https://www.fiveguys.com/-/media/public-site/files/allergen-ingredients-and-nutrition-info/nutritional-info/EURO%20Nutritional%20Information%20EN.pdf",
-   "known": 3
+   "id": "calories-v2-12",
+   "label": "Broccoli",
+   "detail": "Green florets, raw",
+   "value": 34,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170379/nutrients",
+   "fact": "Its Italian name means the flowering crest of a cabbage",
+   "factSource": "https://en.wikipedia.org/wiki/Broccoli"
   },
   {
-   "id": "calories-57",
-   "label": "Blooming onion",
-   "detail": "One whole deep-fried onion with dip",
-   "value": 1660,
-   "source": "https://en.wikipedia.org/wiki/Bloomin%27_Onion",
-   "known": 3,
-   "as": "a blooming onion"
-  },
-  {
-   "id": "calories-58",
-   "label": "Whole cheese pizza",
-   "detail": "One large chain pizza, all eight slices",
-   "value": 2269,
-   "source": "https://fdc.nal.usda.gov/food-details/173292/nutrients",
+   "id": "calories-v2-13",
+   "label": "Coca-Cola",
+   "detail": "The original cola",
+   "value": 42,
    "known": 1,
-   "as": "a whole cheese pizza"
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://coca-cola.com/gb/en/brands/coca-cola-original-taste",
+   "calc": "42 kcal per 100 ml on the UK label",
+   "fact": "Orange juice has a little more energy than the same amount of Coke",
+   "factSource": "https://fdc.nal.usda.gov/food-details/169098/nutrients"
   },
   {
-   "id": "calories-59",
-   "label": "Crispy Chicken Costoletta",
-   "detail": "One plate from The Cheesecake Factory",
-   "value": 2610,
-   "source": "https://en.wikipedia.org/wiki/The_Cheesecake_Factory",
+   "id": "calories-v2-14",
+   "label": "Orange juice",
+   "detail": "Squeezed from fresh oranges",
+   "value": 45,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/169098/nutrients",
+   "calc": "USDA value per 100 g; a little more per 100 ml",
+   "fact": "Florida made it the state's official drink in 1967",
+   "factSource": "https://en.wikipedia.org/wiki/Orange_juice"
+  },
+  {
+   "id": "calories-v2-15",
+   "label": "Apple",
+   "detail": "Raw, with the skin on",
+   "value": 52,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/171688/nutrients",
+   "fact": "Its wild ancestor can still be found in Central Asia",
+   "factSource": "https://en.wikipedia.org/wiki/Apple"
+  },
+  {
+   "id": "calories-v2-16",
+   "label": "Mango",
+   "detail": "Ripe flesh, raw",
+   "value": 60,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/169910/nutrients",
+   "fact": "There are several hundred kinds around the world",
+   "factSource": "https://en.wikipedia.org/wiki/Mango"
+  },
+  {
+   "id": "calories-v2-17",
+   "label": "Grapes",
+   "detail": "Seedless green or red grapes, raw",
+   "value": 69,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/174683/nutrients",
+   "fact": "About 71% of the world's grapes end up as wine",
+   "factSource": "https://en.wikipedia.org/wiki/Grape"
+  },
+  {
+   "id": "calories-v2-18",
+   "label": "Banana",
+   "detail": "Ripe and peeled",
+   "value": 89,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/173944/nutrients",
+   "fact": "Botanically, it counts as a berry",
+   "factSource": "https://en.wikipedia.org/wiki/Banana"
+  },
+  {
+   "id": "calories-v2-19",
+   "label": "Baked potato",
+   "detail": "Baked in its skin, nothing added",
+   "value": 93,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170093/nutrients",
+   "fact": "The Inca baked them in an underground pit called a huatia",
+   "factSource": "https://en.wikipedia.org/wiki/Baked_potato"
+  },
+  {
+   "id": "calories-v2-20",
+   "label": "Jackfruit",
+   "detail": "Huge spiky tropical fruit, ripe flesh",
+   "value": 95,
    "known": 3,
-   "as": "the Crispy Chicken Costoletta"
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/174687/nutrients",
+   "fact": "One of the largest tree fruits, it can weigh up to 50 kg",
+   "factSource": "https://en.wikipedia.org/wiki/Jackfruit"
   },
   {
-   "id": "calories-60",
-   "label": "Cheesecake Factory pasta",
-   "detail": "One plate of Bistro Shrimp Pasta",
-   "value": 3120,
-   "source": "https://en.wikipedia.org/wiki/The_Cheesecake_Factory",
-   "known": 3
+   "id": "calories-v2-21",
+   "label": "Couscous",
+   "detail": "Steamed semolina grains from North Africa, cooked",
+   "value": 112,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/169700/nutrients",
+   "fact": "Added to UNESCO's list of cultural heritage in 2020",
+   "factSource": "https://en.wikipedia.org/wiki/Couscous"
+  },
+  {
+   "id": "calories-v2-22",
+   "label": "Lentils",
+   "detail": "Boiled, as in a pot of dal",
+   "value": 116,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/172421/nutrients",
+   "fact": "Lentils found in a Greek cave date back to 11,000 BC",
+   "factSource": "https://en.wikipedia.org/wiki/Lentil"
+  },
+  {
+   "id": "calories-v2-23",
+   "label": "Edamame",
+   "detail": "Young green soybeans in the pod, cooked",
+   "value": 121,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/168411/nutrients",
+   "fact": "The Japanese name means stem beans, as they were sold on the stem",
+   "factSource": "https://en.wikipedia.org/wiki/Edamame"
+  },
+  {
+   "id": "calories-v2-24",
+   "label": "White rice",
+   "detail": "Long-grain, boiled",
+   "value": 130,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/168878/nutrients",
+   "fact": "One research gene bank keeps over 100,000 kinds of rice",
+   "factSource": "https://en.wikipedia.org/wiki/Rice"
+  },
+  {
+   "id": "calories-v2-25",
+   "label": "Egg",
+   "detail": "Whole hen's egg, raw",
+   "value": 143,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/171287/nutrients",
+   "fact": "Today's hens can lay more than 300 eggs a year",
+   "factSource": "https://en.wikipedia.org/wiki/Egg_as_food"
+  },
+  {
+   "id": "calories-v2-26",
+   "label": "Pasta",
+   "detail": "Boiled until tender, plain",
+   "value": 158,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/169737/nutrients",
+   "fact": "There are about 310 shapes, known by over 1,300 names",
+   "factSource": "https://en.wikipedia.org/wiki/Pasta"
+  },
+  {
+   "id": "calories-v2-27",
+   "label": "Chicken breast",
+   "detail": "Skinless meat, roasted",
+   "value": 165,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/171477/nutrients",
+   "fact": "The UN counted 19 billion chickens on Earth in 2011",
+   "factSource": "https://en.wikipedia.org/wiki/Chicken_as_food"
+  },
+  {
+   "id": "calories-v2-28",
+   "label": "Salmon",
+   "detail": "Atlantic fillet, farmed, cooked",
+   "value": 206,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/175168/nutrients",
+   "fact": "Norway produces more than half of the world's salmon",
+   "factSource": "https://en.wikipedia.org/wiki/Salmon_as_food"
+  },
+  {
+   "id": "calories-v2-29",
+   "label": "Hummus",
+   "detail": "Chickpea and sesame dip",
+   "value": 237,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/174289/nutrients",
+   "calc": "USDA value for shop-bought hummus",
+   "fact": "A record batch made near Beirut weighed about 10,450 kg",
+   "factSource": "https://en.wikipedia.org/wiki/Hummus"
+  },
+  {
+   "id": "calories-v2-30",
+   "label": "Whole wheat bread",
+   "detail": "Brown sandwich loaf, sliced",
+   "value": 252,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/172688/nutrients",
+   "fact": "Grains on the crust are often there for looks, not nutrition",
+   "factSource": "https://en.wikipedia.org/wiki/Whole_wheat_bread"
+  },
+  {
+   "id": "calories-v2-31",
+   "label": "Big Mac",
+   "detail": "McDonald's double beef burger",
+   "value": 257,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170720/nutrients",
+   "fact": "First sold near Pittsburgh in 1967",
+   "factSource": "https://en.wikipedia.org/wiki/Big_Mac"
+  },
+  {
+   "id": "calories-v2-32",
+   "label": "Marmite",
+   "detail": "Dark, salty British yeast spread",
+   "value": 260,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.onestop.co.uk/wp-content/uploads/Marmite-Yeast-Extract-250-g-368364.pdf",
+   "calc": "260 kcal per 100 g on the UK label",
+   "fact": "A doctor used it to treat a kind of anaemia among Bombay mill workers",
+   "factSource": "https://en.wikipedia.org/wiki/Marmite"
+  },
+  {
+   "id": "calories-v2-33",
+   "label": "Frozen margherita pizza",
+   "detail": "Tomato and cheese on a regular crust, baked",
+   "value": 268,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170317/nutrients",
+   "calc": "USDA frozen cheese pizza, cooked",
+   "fact": "Legend says the margherita was made for an Italian queen in 1889",
+   "factSource": "https://en.wikipedia.org/wiki/Pizza_Margherita"
+  },
+  {
+   "id": "calories-v2-34",
+   "label": "Dates",
+   "detail": "Soft, sweet Medjool dates",
+   "value": 277,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/168191/nutrients",
+   "fact": "A date seed once sprouted after being stored for 2,000 years",
+   "factSource": "https://en.wikipedia.org/wiki/Date_palm"
+  },
+  {
+   "id": "calories-v2-35",
+   "label": "Naan",
+   "detail": "Soft leavened flatbread from a clay oven",
+   "value": 291,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/171845/nutrients",
+   "fact": "Its name comes from the Persian word for any kind of bread",
+   "factSource": "https://en.wikipedia.org/wiki/Naan"
+  },
+  {
+   "id": "calories-v2-36",
+   "label": "Honey",
+   "detail": "Made by bees from flower nectar",
+   "value": 304,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/169640/nutrients",
+   "fact": "Honey dug up by archaeologists has proven edible after millennia",
+   "factSource": "https://en.wikipedia.org/wiki/Honey"
+  },
+  {
+   "id": "calories-v2-37",
+   "label": "Samosa",
+   "detail": "Fried pastry filled with spiced potato",
+   "value": 310,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2708730/nutrients",
+   "fact": "Sweet versions exist, some even filled with chocolate",
+   "factSource": "https://en.wikipedia.org/wiki/Samosa"
+  },
+  {
+   "id": "calories-v2-38",
+   "label": "Paneer",
+   "detail": "Fresh, firm Indian cheese",
+   "value": 321,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/1380344/nutrients",
+   "calc": "Branded label in FoodData Central; Amul lists 323",
+   "fact": "It keeps its shape in a hot curry because it does not melt",
+   "factSource": "https://en.wikipedia.org/wiki/Paneer"
+  },
+  {
+   "id": "calories-v2-39",
+   "label": "McDonald's fries",
+   "detail": "Thin fried potato sticks from McDonald's",
+   "value": 323,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170721/nutrients",
+   "fact": "Gram for gram, about three and a half times a plain baked potato",
+   "factSource": "https://fdc.nal.usda.gov/food-details/170093/nutrients"
+  },
+  {
+   "id": "calories-v2-40",
+   "label": "Weetabix",
+   "detail": "Whole wheat breakfast biscuits from the UK",
+   "value": 362,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://weetabix.co.uk/our-products/weetabix/weetabix/",
+   "fact": "Based on Australia's Weet-Bix and made in Britain since 1932",
+   "factSource": "https://en.wikipedia.org/wiki/Weetabix"
+  },
+  {
+   "id": "calories-v2-41",
+   "label": "Jaffa Cakes",
+   "detail": "Sponge, orange jelly and dark chocolate",
+   "value": 377,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.onestop.co.uk/wp-content/uploads/McVities-Jaffa-Cakes-10-The-Original-Cakes-393961.pdf",
+   "calc": "377 kcal per 100 g on the UK label",
+   "fact": "A UK tax tribunal ruled in 1991 that they are cakes, not biscuits",
+   "factSource": "https://en.wikipedia.org/wiki/Jaffa_Cakes"
+  },
+  {
+   "id": "calories-v2-42",
+   "label": "Sugar",
+   "detail": "White granulated table sugar",
+   "value": 387,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/169655/nutrients",
+   "fact": "It was first made from sugarcane in the Indian subcontinent",
+   "factSource": "https://en.wikipedia.org/wiki/Sugar"
+  },
+  {
+   "id": "calories-v2-43",
+   "label": "Croissant",
+   "detail": "Flaky French pastry made with butter",
+   "value": 406,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/174987/nutrients",
+   "fact": "Inspired by an Austrian pastry called the kipferl",
+   "factSource": "https://en.wikipedia.org/wiki/Croissant"
+  },
+  {
+   "id": "calories-v2-44",
+   "label": "Beef jerky",
+   "detail": "Dried, salted strips of beef",
+   "value": 410,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/167536/nutrients",
+   "fact": "The word comes from the Quechua ch'arki, dried salted meat",
+   "factSource": "https://en.wikipedia.org/wiki/Jerky"
+  },
+  {
+   "id": "calories-v2-45",
+   "label": "Graham crackers",
+   "detail": "Sweet whole wheat crackers used for s'mores",
+   "value": 430,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/174957/nutrients",
+   "fact": "Factories in the US have made them since 1898",
+   "factSource": "https://en.wikipedia.org/wiki/Graham_cracker"
+  },
+  {
+   "id": "calories-v2-46",
+   "label": "Parle-G",
+   "detail": "India's classic glucose biscuit",
+   "value": 454,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://groceries.morrisons.com/products/parle-g-biscuit/114037821",
+   "calc": "454 kcal per 100 g on the pack label",
+   "fact": "A 2011 survey named it the best-selling biscuit brand in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Parle-G"
+  },
+  {
+   "id": "calories-v2-47",
+   "label": "Oreo",
+   "detail": "Chocolate sandwich cookie with a cream filling",
+   "value": 474,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.onestop.co.uk/wp-content/uploads/Oreo-Original-Sandwich-Biscuits-154g-368891.pdf",
+   "calc": "474 kcal per 100 g on the UK label",
+   "fact": "The cream always sticks to one wafer, however you twist it",
+   "factSource": "https://en.wikipedia.org/wiki/Oreo"
+  },
+  {
+   "id": "calories-v2-48",
+   "label": "Chia seeds",
+   "detail": "Tiny dried seeds that swell when soaked",
+   "value": 486,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170554/nutrients",
+   "fact": "They can soak up to 12 times their own weight in liquid",
+   "factSource": "https://en.wikipedia.org/wiki/Chia_seed"
+  },
+  {
+   "id": "calories-v2-49",
+   "label": "KitKat",
+   "detail": "Chocolate-covered wafer fingers",
+   "value": 502,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.onestop.co.uk/wp-content/uploads/Kit-Kat-4-Finger-3-x-41.5g-124.5g-403645.pdf",
+   "calc": "502 kcal per 100 g on Nestlé's UK label",
+   "fact": "Japan has seen more than 300 flavours since 2000",
+   "factSource": "https://en.wikipedia.org/wiki/Kit_Kat"
+  },
+  {
+   "id": "calories-v2-50",
+   "label": "Reese's Peanut Butter Cups",
+   "detail": "Milk chocolate cups filled with peanut butter",
+   "value": 515,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/168763/nutrients",
+   "fact": "First sold as Penny Cups, because each one cost a cent",
+   "factSource": "https://en.wikipedia.org/wiki/Reese%27s_Peanut_Butter_Cups"
+  },
+  {
+   "id": "calories-v2-51",
+   "label": "Potato crisps",
+   "detail": "Thin fried potato slices, called chips in the US",
+   "value": 532,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/169677/nutrients",
+   "fact": "The earliest known recipe is in an English cookbook from 1817",
+   "factSource": "https://en.wikipedia.org/wiki/Potato_chip"
+  },
+  {
+   "id": "calories-v2-52",
+   "label": "Nutella",
+   "detail": "Hazelnut and cocoa spread",
+   "value": 539,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.onestop.co.uk/wp-content/uploads/NUTELLA-Hazelnut-Spread-with-Cocoa-350g-400358.pdf",
+   "calc": "539 kcal per 100 g on the UK label",
+   "fact": "The first jar left the factory in Alba, Italy, in 1964",
+   "factSource": "https://en.wikipedia.org/wiki/Nutella"
+  },
+  {
+   "id": "calories-v2-53",
+   "label": "Almonds",
+   "detail": "Whole raw nuts",
+   "value": 579,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170567/nutrients",
+   "fact": "California grows about 80% of the world's almonds",
+   "factSource": "https://en.wikipedia.org/wiki/Almond"
+  },
+  {
+   "id": "calories-v2-54",
+   "label": "Peanut butter",
+   "detail": "Ground roasted peanuts, chunky",
+   "value": 589,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/172469/nutrients",
+   "calc": "USDA chunky style, no salt added",
+   "fact": "A Canadian got the first patent for making it in 1884",
+   "factSource": "https://en.wikipedia.org/wiki/Peanut_butter"
+  },
+  {
+   "id": "calories-v2-55",
+   "label": "Tahini",
+   "detail": "Paste of ground roasted sesame seeds",
+   "value": 595,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170189/nutrients",
+   "fact": "Greek shops sell it ready-mixed with honey or cocoa",
+   "factSource": "https://en.wikipedia.org/wiki/Tahini"
+  },
+  {
+   "id": "calories-v2-56",
+   "label": "Dark chocolate",
+   "detail": "Bar with a high share of cocoa solids",
+   "value": 598,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170273/nutrients",
+   "calc": "USDA value for 70 to 85% cocoa solids",
+   "fact": "It keeps for about two years, longer than milk chocolate",
+   "factSource": "https://en.wikipedia.org/wiki/Dark_chocolate"
+  },
+  {
+   "id": "calories-v2-57",
+   "label": "Walnuts",
+   "detail": "Shelled nuts",
+   "value": 654,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170187/nutrients",
+   "fact": "China grows about 35% of the world's walnuts",
+   "factSource": "https://en.wikipedia.org/wiki/Walnut"
+  },
+  {
+   "id": "calories-v2-58",
+   "label": "Mayonnaise",
+   "detail": "Creamy sauce of oil, egg yolk and vinegar",
+   "value": 680,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/171009/nutrients",
+   "fact": "Chile is the world's third-biggest mayonnaise eater per person",
+   "factSource": "https://en.wikipedia.org/wiki/Mayonnaise"
+  },
+  {
+   "id": "calories-v2-59",
+   "label": "Butter",
+   "detail": "Salted, from cow's milk",
+   "value": 717,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/173410/nutrients",
+   "fact": "Butter buried in peat bogs could stay edible for years",
+   "factSource": "https://en.wikipedia.org/wiki/Butter"
+  },
+  {
+   "id": "calories-v2-60",
+   "label": "Ghee",
+   "detail": "Clarified butter, used across South Asia",
+   "value": 876,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/173412/nutrients",
+   "calc": "USDA lists it as butter oil, anhydrous",
+   "fact": "It can be heated to 250 °C before it starts to smoke",
+   "factSource": "https://en.wikipedia.org/wiki/Ghee"
+  },
+  {
+   "id": "calories-v2-61",
+   "label": "Olive oil",
+   "detail": "Pressed from olives",
+   "value": 884,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/171413/nutrients",
+   "fact": "Greeks use the most per person, about 24 litres a year",
+   "factSource": "https://en.wikipedia.org/wiki/Olive_oil"
   }
  ]
 }

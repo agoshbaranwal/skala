@@ -18,6 +18,11 @@
    "detail": "A kilo of it, from farm to shop",
    "value": 15415,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "Most of it is water used to grow the animal's feed",
    "as": "beef"
@@ -28,6 +33,11 @@
    "detail": "A kilo of it, from farm to shop",
    "value": 4325,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "Chickens descend from the red junglefowl, a wild bird of Southeast Asia",
    "as": "chicken meat",
@@ -39,6 +49,11 @@
    "detail": "A kilo of it, from farm to shop",
    "value": 5988,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "Pigs were tamed twice, separately, in the Near East and in China",
    "as": "pork",
@@ -50,6 +65,11 @@
    "detail": "A 60-gram egg",
    "value": 200,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "fact": "Southeast Asians began collecting chicken eggs around 1500 BCE",
    "factSource": "https://en.wikipedia.org/wiki/Hen%27s_egg",
@@ -61,6 +81,11 @@
    "detail": "A kilo of it",
    "value": 3178,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "as": "cheese"
   },
@@ -70,6 +95,11 @@
    "detail": "A kilo of milk",
    "value": 1021,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "Pasteurising was first used to stop wine and beer going sour, not milk",
    "as": "cow's milk",
@@ -81,6 +111,11 @@
    "detail": "A kilo of the loaf",
    "value": 1608,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "Sliced bread first went on sale in 1928, in Chillicothe, Missouri",
    "as": "wheat bread",
@@ -92,6 +127,11 @@
    "detail": "A kilo of it",
    "value": 3400,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "fact": "Africa domesticated its own rice about 3,000 years ago",
    "factSource": "https://en.wikipedia.org/wiki/Rice",
@@ -103,6 +143,11 @@
    "detail": "A kilo of it, raw",
    "value": 287,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "In 1995 small potatoes were grown in orbit, aboard the Space Shuttle Columbia",
    "as": "a potato",
@@ -114,6 +159,11 @@
    "detail": "A kilo of it, raw",
    "value": 214,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "as": "a fresh tomato"
   },
@@ -123,6 +173,11 @@
    "detail": "A kilo of it, raw",
    "value": 822,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "The apple's wild ancestor still grows in the mountains of southern Kazakhstan",
    "as": "an apple",
@@ -134,6 +189,11 @@
    "detail": "A kilo of it, raw",
    "value": 790,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "as": "a banana"
   },
@@ -143,6 +203,11 @@
    "detail": "A kilo of it, raw",
    "value": 560,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "The colour orange was named after the fruit, not the other way round",
    "as": "an orange",
@@ -154,6 +219,11 @@
    "detail": "A kilo of it",
    "value": 17196,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "Cocoa beans were once used as money across Mexico and Central America",
    "as": "chocolate",
@@ -165,6 +235,11 @@
    "detail": "A 125 ml cup, bean to cup",
    "value": 140,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "as": "a cup of coffee"
   },
@@ -174,6 +249,11 @@
    "detail": "A 250 ml cup",
    "value": 30,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "as": "a cup of tea"
   },
@@ -183,6 +263,11 @@
    "detail": "A 250 ml glass, from barley",
    "value": 75,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "fact": "Hops give most beer its bitterness and act as a preservative",
    "factSource": "https://en.wikipedia.org/wiki/Beer",
@@ -194,6 +279,11 @@
    "detail": "A 125 ml glass",
    "value": 120,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "fact": "Oldest evidence is from about 6000 BCE, in what is now Georgia",
    "factSource": "https://en.wikipedia.org/wiki/Wine",
@@ -205,6 +295,11 @@
    "detail": "An A4 sheet weighing 80 g",
    "value": 10,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "fact": "Before wood pulp, most paper was made from old cloth rags",
    "factSource": "https://en.wikipedia.org/wiki/Sheet_of_paper",
@@ -216,6 +311,11 @@
    "detail": "A shirt weighing 250 g",
    "value": 2700,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "as": "a cotton T-shirt"
   },
@@ -225,6 +325,11 @@
    "detail": "A pair, over their whole life",
    "value": 3479,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Jeans",
    "fact": "That count includes the many washes the owner gives them",
    "as": "blue jeans"
@@ -235,6 +340,11 @@
    "detail": "A burger with 150 g of beef",
    "value": 2500,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://www.ltrr.arizona.edu/~katie/kt/natsgc/Assignments/I-1%20Footprints%202010/Poster-A3-WaterFootprint-of-Products.pdf",
    "fact": "Named after Hamburg in Germany, though the link is argued over",
    "factSource": "https://en.wikipedia.org/wiki/Beef_burger",
@@ -246,6 +356,11 @@
    "detail": "A pizza weighing 725 g",
    "value": 1200,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "fact": "Its toppings were common in Naples between 1796 and 1810",
    "factSource": "https://en.wikipedia.org/wiki/Pizza_Margherita",
@@ -257,6 +372,11 @@
    "detail": "A kilo of it, uncooked",
    "value": 1849,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "There are about 310 pasta shapes, known by more than 1,300 names",
    "as": "dry pasta",
@@ -268,6 +388,11 @@
    "detail": "A kilo of it",
    "value": 130,
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "fact": "Ancient Egyptians turned it from a seed oil plant into a leafy crop",
    "factSource": "https://en.wikipedia.org/wiki/Lettuce",
@@ -279,6 +404,11 @@
    "detail": "A kilo of it, from sugar cane",
    "value": 1500,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "fact": "Lactose is the one sugar only found in milk, not plants",
    "factSource": "https://en.wikipedia.org/wiki/Sugar",
@@ -290,6 +420,11 @@
    "detail": "A kilo of it, raw",
    "value": 237,
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "as": "cabbage"
   },
@@ -299,6 +434,11 @@
    "detail": "A kilo of it, raw",
    "value": 353,
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "Emperor Tiberius ate one daily, grown in beds on wheels rolled into the sun",
    "as": "a cucumber",
@@ -310,6 +450,11 @@
    "detail": "A kilo of the grain",
    "value": 1222,
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "All maize comes from teosinte, a wild plant tamed in Mexico 9,000 years ago",
    "as": "maize",
@@ -321,6 +466,11 @@
    "detail": "A kilo of it",
    "value": 5553,
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "In Ireland, people once buried butter in peat bogs, probably to keep it fresh",
    "as": "butter",
@@ -332,6 +482,11 @@
    "detail": "A kilo of it, shelled",
    "value": 16194,
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "It's not a true nut but the seed of a fruit, a close cousin of the peach",
    "as": "almonds",
@@ -343,6 +498,11 @@
    "detail": "A kilo of it",
    "value": 14430,
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "Ancient Greeks rubbed olive oil on their skin when exercising in the gym",
    "as": "olive oil",
@@ -354,6 +514,11 @@
    "detail": "A kilo of cow leather",
    "value": 17093,
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "A 5,500-year-old leather shoe was found almost perfect in an Armenian cave",
    "as": "leather",
@@ -365,6 +530,11 @@
    "detail": "A kilo of it, raw",
    "value": 283,
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "as": "an avocado"
   },
@@ -374,6 +544,11 @@
    "detail": "A kilo of it, raw",
    "value": 1800,
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "In Hindi, Tamil and Punjabi, the paisley pattern is named after the mango",
    "as": "a mango or guava",
@@ -385,6 +560,11 @@
    "detail": "A kilo of it, raw",
    "value": 910,
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "as": "a peach or nectarine"
   },
@@ -394,6 +574,11 @@
    "detail": "A kilo of it",
    "value": 4000,
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "fact": "In South Asia goat meat is often called mutton, elsewhere sheep",
    "factSource": "https://en.wikipedia.org/wiki/Goat_meat",
@@ -405,6 +590,11 @@
    "detail": "A kilo of it",
    "value": 6000,
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "as": "lamb"
   },
@@ -414,6 +604,11 @@
    "detail": "A kilo of beans",
    "value": 1789,
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Virtual_water",
    "fact": "Ford used soybean oil in car paint and in the fluid for shock absorbers",
    "as": "soybeans",
@@ -425,6 +620,11 @@
    "detail": "A kilo of the grain",
    "value": 1334,
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Virtual_water",
    "fact": "Wheat grows on more land than any other food crop",
    "as": "wheat",
@@ -436,6 +636,11 @@
    "detail": "A kilo of the sugar",
    "value": 935,
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "fact": "The world's first beet sugar factory opened in 1801, in what's now Poland",
    "as": "sugar beet sugar",
@@ -447,6 +652,11 @@
    "detail": "A kilo of roasted beans",
    "value": 20682,
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Virtual_water",
    "as": "roasted coffee"
   },
@@ -456,6 +666,11 @@
    "detail": "A kilo of it",
    "value": 4400,
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "fact": "About 80% of picked olives go into oil, the rest are table olives",
    "factSource": "https://en.wikipedia.org/wiki/Olive",
@@ -467,6 +682,11 @@
    "detail": "A kilo of it",
    "value": 2277,
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "A date palm called Methuselah grew from a seed about 2,000 years old",
    "as": "dates",
@@ -478,6 +698,11 @@
    "detail": "A kilo of it, still in the shell",
    "value": 2782,
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "Its pods grow underground: after flowering, a stalk pushes down into the soil",
    "as": "peanuts in shell",
@@ -489,6 +714,11 @@
    "detail": "A kilo of it",
    "value": 2545,
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Virtual_water",
    "as": "a coconut"
   },
@@ -498,6 +728,11 @@
    "detail": "A kilo of it",
    "value": 126505,
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "as": "vanilla beans"
   },
@@ -507,6 +742,11 @@
    "detail": "A kilo of raw cotton lint",
    "value": 9114,
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "as": "cotton fibre"
   },
@@ -516,6 +756,11 @@
    "detail": "A kilo of it",
    "value": 4275,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Water_footprint",
    "fact": "Italians used to dry them in the summer sun on their tiled rooftops",
    "as": "dried tomatoes",
@@ -527,6 +772,11 @@
    "detail": "A kilo of the grain",
    "value": 2853,
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Virtual_water",
    "as": "sorghum"
   },
@@ -536,6 +786,11 @@
    "detail": "A kilo of the grain",
    "value": 4596,
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Virtual_water",
    "as": "millet"
   },
@@ -545,6 +800,11 @@
    "detail": "A kilo of the grain",
    "value": 1388,
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Virtual_water",
    "fact": "An English law of 1300 set the inch as three dry, round grains of barley",
    "as": "barley",
@@ -556,6 +816,11 @@
    "detail": "A kilo of it, husked not polished",
    "value": 2975,
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Virtual_water",
    "as": "brown rice"
   },
@@ -565,6 +830,11 @@
    "detail": "A kilo of paddy rice",
    "value": 2291,
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Virtual_water",
    "as": "rice in the husk"
   },
@@ -574,6 +844,11 @@
    "detail": "A kilo of it",
    "value": 3644,
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Virtual_water",
    "as": "cotton seed"
   },
@@ -583,6 +858,11 @@
    "detail": "A kilo of cane, before refining",
    "value": 175,
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Virtual_water",
    "as": "sugar cane stalks"
   },
@@ -592,6 +872,11 @@
    "detail": "A litre of fuel",
    "value": 14000,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "fact": "Fuels from plants can be far thirstier than a kilo of beef",
    "as": "soy biodiesel"
@@ -602,6 +887,11 @@
    "detail": "A litre of fuel",
    "value": 2600,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "fact": "The Ford Model T was built for petrol but could also run on ethanol",
    "as": "maize ethanol",
@@ -613,6 +903,11 @@
    "detail": "A litre of fuel",
    "value": 1400,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://ayhoekstra.nl/pubs/Hoekstra-2010-TheEnvironmentalist-01March-Issue93.pdf",
    "fact": "The least thirsty plant fuel in its table",
    "as": "sugar beet ethanol"

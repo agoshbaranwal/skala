@@ -15,6 +15,11 @@
    "detail": "A lab demo played on an oscilloscope screen",
    "value": 1958,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Tennis_for_Two",
    "fact": "An upgraded version let you try Moon or Jupiter gravity"
   },
@@ -24,6 +29,11 @@
    "detail": "Two spaceships duel around a star on a lab computer",
    "value": 1962,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Spacewar!",
    "fact": "A fellow student built an early gamepad to play it easier"
   },
@@ -33,6 +43,11 @@
    "detail": "Two paddles and a bouncing square ball",
    "value": 1972,
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Pong",
    "fact": "It began as a training exercise and surprised Atari's founders"
   },
@@ -42,6 +57,11 @@
    "detail": "Smash a wall of bricks with a bouncing ball",
    "value": 1976,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Breakout_(video_game)",
    "fact": "Wozniak did the circuitry and Jobs built the prototype"
   },
@@ -51,6 +71,11 @@
    "detail": "Shoot rows of descending aliens from the bottom",
    "value": 1978,
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Space_Invaders",
    "fact": "The aliens speed up because the computer has less to draw"
   },
@@ -60,6 +85,11 @@
    "detail": "A tiny ship blasts rocks drifting across a black screen",
    "value": 1979,
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Asteroids_(video_game)",
    "fact": "The home version was the first on its console to use bank switching"
   },
@@ -69,6 +99,11 @@
    "detail": "A yellow circle chased by four ghosts",
    "value": 1980,
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Pac-Man",
    "fact": "Puck Man was renamed so vandals could not turn P into F"
   },
@@ -78,6 +113,11 @@
    "detail": "A carpenter climbs ladders to rescue a captive",
    "value": 1981,
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Donkey_Kong_(1981_video_game)",
    "fact": "Jumpman was renamed after a landlord named Mario"
   },
@@ -87,6 +127,11 @@
    "detail": "Run, swing on vines and leap over crocodiles",
    "value": 1982,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Pitfall!",
    "fact": "Jack Black made his acting debut at 13 in an advert for it"
   },
@@ -96,6 +141,11 @@
    "detail": "Two plumbers fight pests in the sewers",
    "value": 1983,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Mario_Bros.",
    "fact": "They first fought turtles, giant flies and crabs in New York sewers"
   },
@@ -105,6 +155,11 @@
    "detail": "Aim a light gun at birds flying up from the grass",
    "value": 1984,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Duck_Hunt",
    "fact": "On console versions the dog that jumps up cannot be shot"
   },
@@ -114,6 +169,11 @@
    "detail": "A plumber runs and jumps to rescue a princess",
    "value": 1985,
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Super_Mario_Bros.",
    "fact": "Bowser began as King Koopa and the princess as Toadstool"
   },
@@ -123,6 +183,11 @@
    "detail": "A boy with a sword explores a huge overworld",
    "value": 1986,
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda_(video_game)",
    "fact": "The princess is named after the wife of novelist Scott Fitzgerald"
   },
@@ -132,6 +197,11 @@
    "detail": "A fantasy role-playing quest by Square",
    "value": 1987,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Final_Fantasy_(video_game)",
    "fact": "First called Fighting Fantasy, renamed to avoid a book series"
   },
@@ -141,6 +211,11 @@
    "detail": "Mario gets a raccoon tail and flies",
    "value": 1988,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Super_Mario_Bros._3",
    "fact": "A sealed copy sold for $156,000 in November 2020"
   },
@@ -150,6 +225,11 @@
    "detail": "The original: build and run an imaginary city as mayor",
    "value": 1989,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/SimCity_(1989_video_game)",
    "fact": "A newspaper had mayoral candidates play it and the best won"
   },
@@ -159,6 +239,11 @@
    "detail": "Mario rides a dinosaur called Yoshi",
    "value": 1990,
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Super_Mario_World",
    "fact": "One of two launch games for Japan's Super Famicom"
   },
@@ -168,6 +253,11 @@
    "detail": "A fast blue hedgehog collects golden rings",
    "value": 1991,
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_(1991_video_game)",
    "fact": "Yuji Naka hid developers' names in black text on black"
   },
@@ -177,6 +267,11 @@
    "detail": "Gory one-on-one fighting with digitised actors",
    "value": 1992,
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Mortal_Kombat_(1992_video_game)",
    "fact": "A pinball designer suggested the name after seeing Kombat"
   },
@@ -186,6 +281,11 @@
    "detail": "The original: fight demons first-person on a space base",
    "value": 1993,
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Doom_(1993_video_game)",
    "fact": "Giving away the first episode free sold Doom"
   },
@@ -195,6 +295,11 @@
    "detail": "A gorilla and his nephew swing through jungles",
    "value": 1994,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Donkey_Kong_Country",
    "fact": "It was unveiled without saying which console it was for"
   },
@@ -204,6 +309,11 @@
    "detail": "A role-playing quest through time with a young hero",
    "value": 1995,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Chrono_Trigger",
    "fact": "It began under the working title Maru Island"
   },
@@ -213,6 +323,11 @@
    "detail": "Catch and train pocket monsters on a handheld",
    "value": 1996,
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow",
    "fact": "A programmer added Mew as a prank, never meant to be found"
   },
@@ -222,6 +337,11 @@
    "detail": "Spiky-haired mercenary fights an energy company",
    "value": 1997,
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Final_Fantasy_VII",
    "fact": "It was first planned for the Super Nintendo"
   },
@@ -231,6 +351,11 @@
    "detail": "Link plays a musical instrument to travel in time",
    "value": 1998,
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Ocarina_of_Time",
    "fact": "The controller buttons echo the holes of an ocarina"
   },
@@ -240,6 +365,11 @@
    "detail": "Team shooter with terrorists against counter-terrorists",
    "value": 1999,
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Counter-Strike_(video_game)",
    "fact": "The first fan made game released commercially"
   },
@@ -249,6 +379,11 @@
    "detail": "Guide ordinary people through daily life at home",
    "value": 2000,
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/The_Sims_(video_game)",
    "fact": "Two women fell in love in the first demo, changing the design"
   },
@@ -258,6 +393,11 @@
    "detail": "Open-world crime story set in Liberty City",
    "value": 2001,
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_III",
    "fact": "Its silent hero was not named until a later sequel"
   },
@@ -267,6 +407,11 @@
    "detail": "Disney heroes meet a spiky-haired boy with a giant key",
    "value": 2002,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Kingdom_Hearts_(video_game)",
    "fact": "A website contest winner got an optional boss named after them"
   },
@@ -276,6 +421,11 @@
    "detail": "First-person shooter set across several armies",
    "value": 2003,
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Call_of_Duty_(video_game)",
    "fact": "In the studio it was nicknamed Medal of Honor Killer"
   },
@@ -285,6 +435,11 @@
    "detail": "Online fantasy world shared by millions of players",
    "value": 2004,
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/World_of_Warcraft",
    "fact": "A $10 pet raised over $1.7 million for Make-A-Wish"
   },
@@ -294,6 +449,11 @@
    "detail": "An angry Greek warrior fights gods with chained blades",
    "value": 2005,
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/God_of_War_(2005_video_game)",
    "fact": "Its working title was Dark Odyssey"
   },
@@ -303,6 +463,11 @@
    "detail": "Bowling and tennis played by swinging a controller",
    "value": 2006,
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Wii_Sports",
    "fact": "A computer boxer named Matt became a meme for being so tough"
   },
@@ -312,6 +477,11 @@
    "detail": "Puzzles solved by shooting linked holes in walls",
    "value": 2007,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Portal_(video_game)",
    "fact": "The cake recipe is hidden as lines of binary code"
   },
@@ -321,6 +491,11 @@
    "detail": "Kart racing with a steering wheel accessory",
    "value": 2008,
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Mario_Kart_Wii",
    "fact": "It was briefly called Mario Kart X"
   },
@@ -330,6 +505,11 @@
    "detail": "Its first public version: build and survive in blocks",
    "value": 2009,
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Minecraft",
    "fact": "Its spider screech is a pitched up fire hose recording"
   },
@@ -339,6 +519,11 @@
    "detail": "A cowboy hunts old gang members in the frontier",
    "value": 2010,
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Red_Dead_Redemption",
    "fact": "Developers brought in a stunt horse to model horse movement"
   },
@@ -348,6 +533,11 @@
    "detail": "A dragon-slaying hero explores a snowy fantasy land",
    "value": 2011,
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/The_Elder_Scrolls_V:_Skyrim",
    "fact": "Its theme was 30 voices layered to sound like 90"
   },
@@ -357,6 +547,11 @@
    "detail": "Match sweets in rows on a phone or tablet",
    "value": 2012,
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Candy_Crush_Saga",
    "fact": "Its maker expected only about six months of popularity"
   },
@@ -366,6 +561,11 @@
    "detail": "Three criminals share one huge sunny open world",
    "value": 2013,
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V",
    "fact": "Development and marketing cost an estimated US$265 million"
   },
@@ -375,6 +575,11 @@
    "detail": "Guide a princess through impossible stairways",
    "value": 2014,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Monument_Valley_(video_game)",
    "fact": "Made in just ten months"
   },
@@ -384,6 +589,11 @@
    "detail": "A monster hunter with white hair travels a large world",
    "value": 2015,
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt",
    "fact": "Pitched as a Skyrim with the feel of Game of Thrones"
   },
@@ -393,6 +603,11 @@
    "detail": "Catch creatures that appear on your real street map",
    "value": 2016,
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "source": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go",
    "fact": "Grew out of a Google Maps prank hiding Pokémon around the world"
   },
@@ -402,6 +617,11 @@
    "detail": "Link explores a vast open land and climbs anything",
    "value": 2017,
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild",
    "fact": "Inspired by Shadow of the Colossus and Skyrim"
   },
@@ -411,6 +631,11 @@
    "detail": "Find the impostor hiding among a spaceship crew",
    "value": 2018,
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Among_Us",
    "fact": "A nugget shaped like its crew sold at auction for US$99,997"
   },
@@ -420,6 +645,11 @@
    "detail": "Squad shooter where you drop in and last to the end",
    "value": 2019,
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Apex_Legends",
    "fact": "Secret until a halftime tease the day before launch"
   },
@@ -429,6 +659,11 @@
    "detail": "Build a life on a friendly island village",
    "value": 2020,
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Animal_Crossing:_New_Horizons",
    "fact": "Sold about five million digital copies in one month"
   },
@@ -438,6 +673,11 @@
    "detail": "A couple shrunk into toys, for two players",
    "value": 2021,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/It_Takes_Two_(video_game)",
    "fact": "A Friend's Pass lets a second player join without buying it"
   },
@@ -447,6 +687,11 @@
    "detail": "Tough fantasy adventure in a land of fallen kings",
    "value": 2022,
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Elden_Ring",
    "fact": "A steed named Torrent carries you across the six main areas"
   },
@@ -456,6 +701,11 @@
    "detail": "Study magic at a famous school of wizardry",
    "value": 2023,
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "source": "https://en.wikipedia.org/wiki/Hogwarts_Legacy",
    "fact": "The best-selling game of its year in the United States"
   },
@@ -465,6 +715,11 @@
    "detail": "Action adventure inspired by the Monkey King legend",
    "value": 2024,
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Black_Myth:_Wukong",
    "fact": "Sold 20 million in month one, a record for a game from a novel"
   },
@@ -474,6 +729,11 @@
    "detail": "A hornet-like heroine climbs a haunted kingdom",
    "value": 2025,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "source": "https://en.wikipedia.org/wiki/Hollow_Knight:_Silksong",
    "fact": "Started as extra content, then grew into a full sequel"
   }

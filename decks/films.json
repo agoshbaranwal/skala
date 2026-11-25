@@ -16,6 +16,11 @@
    "value": 1902,
    "source": "https://en.wikipedia.org/wiki/A_Trip_to_the_Moon",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Hand coloured prints thought lost turned up in 1993"
   },
   {
@@ -25,6 +30,11 @@
    "value": 1925,
    "source": "https://en.wikipedia.org/wiki/Battleship_Potemkin",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Red flag was hand tinted on 108 frames as red film looked black"
   },
   {
@@ -34,6 +44,11 @@
    "value": 1927,
    "source": "https://en.wikipedia.org/wiki/Metropolis_(1927_film)",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "25 missing minutes turned up in Buenos Aires in 2008"
   },
   {
@@ -43,6 +58,11 @@
    "value": 1931,
    "source": "https://en.wikipedia.org/wiki/City_Lights",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Albert Einstein was guest of honour at its premiere"
   },
   {
@@ -52,6 +72,11 @@
    "value": 1933,
    "source": "https://en.wikipedia.org/wiki/King_Kong_(1933_film)",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Kong's roar was lion and tiger recordings played backwards"
   },
   {
@@ -61,6 +86,11 @@
    "value": 1937,
    "source": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Both Eisenstein and Charlie Chaplin praised it"
   },
   {
@@ -70,6 +100,11 @@
    "value": 1939,
    "source": "https://en.wikipedia.org/wiki/The_Wizard_of_Oz_(1939_film)",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Over the Rainbow was nearly cut, then won the Oscar"
   },
   {
@@ -79,6 +114,11 @@
    "value": 1941,
    "source": "https://en.wikipedia.org/wiki/Citizen_Kane",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "Most of the main cast were in their first film"
   },
   {
@@ -88,6 +128,11 @@
    "value": 1942,
    "source": "https://en.wikipedia.org/wiki/Casablanca_(film)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Here's looking at you, kid was not in the script"
   },
   {
@@ -97,6 +142,11 @@
    "value": 1950,
    "source": "https://en.wikipedia.org/wiki/Rashomon",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "The crew tinted the rain black so it showed on camera"
   },
   {
@@ -106,6 +156,11 @@
    "value": 1953,
    "source": "https://en.wikipedia.org/wiki/Tokyo_Story",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Its plot was loosely borrowed from a film the director never saw"
   },
   {
@@ -115,6 +170,11 @@
    "value": 1954,
    "source": "https://en.wikipedia.org/wiki/Seven_Samurai",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "The director's wife gave birth to their daughter at the wrap party"
   },
   {
@@ -124,6 +184,11 @@
    "value": 1955,
    "source": "https://en.wikipedia.org/wiki/Pather_Panchali",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "A state loan for it was filed as roads improvement"
   },
   {
@@ -133,6 +198,11 @@
    "value": 1957,
    "source": "https://en.wikipedia.org/wiki/Mother_India",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "She was rescued from a set fire by the actor she later married"
   },
   {
@@ -142,6 +212,11 @@
    "value": 1958,
    "source": "https://en.wikipedia.org/wiki/Cairo_Station",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Egypt sent it to the Oscars but it was not accepted"
   },
   {
@@ -151,6 +226,11 @@
    "value": 1959,
    "source": "https://en.wikipedia.org/wiki/Ben-Hur_(1959_film)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "MGM's roaring lion was swapped for a quiet one at the start"
   },
   {
@@ -160,6 +240,11 @@
    "value": 1960,
    "source": "https://en.wikipedia.org/wiki/Psycho_(1960_film)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Its motel and house sit on a backlot on the studio tour"
   },
   {
@@ -169,6 +254,11 @@
    "value": 1961,
    "source": "https://en.wikipedia.org/wiki/One_Hundred_and_One_Dalmatians_(film)",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The author said the dog designs beat her book's pictures"
   },
   {
@@ -178,6 +268,11 @@
    "value": 1962,
    "source": "https://en.wikipedia.org/wiki/Lawrence_of_Arabia_(film)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "He added foam to his camel saddle and became Father of the Sponge"
   },
   {
@@ -187,6 +282,11 @@
    "value": 1965,
    "source": "https://en.wikipedia.org/wiki/The_Sound_of_Music_(film)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "The real Maria von Trapp has a brief cameo"
   },
   {
@@ -196,6 +296,11 @@
    "value": 1966,
    "source": "https://en.wikipedia.org/wiki/The_Good,_the_Bad_and_the_Ugly",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "A restaurant once displayed the poncho the star gave a friend"
   },
   {
@@ -205,6 +310,11 @@
    "value": 1967,
    "source": "https://en.wikipedia.org/wiki/The_Jungle_Book_(1967_film)",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The voice of Baloo nearly said no, then his style became the bear"
   },
   {
@@ -214,6 +324,11 @@
    "value": 1968,
    "source": "https://en.wikipedia.org/wiki/2001:_A_Space_Odyssey_(film)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "17 lost minutes were reported found in a salt mine in 2010"
   },
   {
@@ -223,6 +338,11 @@
    "value": 1972,
    "source": "https://en.wikipedia.org/wiki/The_Godfather",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The director's baby daughter Sofia plays the baptism baby"
   },
   {
@@ -232,6 +352,11 @@
    "value": 1973,
    "source": "https://en.wikipedia.org/wiki/Enter_the_Dragon",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Made for about $850,000, it made an estimated $400 million"
   },
   {
@@ -241,6 +366,11 @@
    "value": 1975,
    "source": "https://en.wikipedia.org/wiki/Sholay",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "A town it was shot in was once nicknamed after its director"
   },
   {
@@ -250,6 +380,11 @@
    "value": 1976,
    "source": "https://en.wikipedia.org/wiki/Rocky_(film)",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Made for about $1 million, it earned roughly $225 million"
   },
   {
@@ -259,6 +394,11 @@
    "value": 1977,
    "source": "https://en.wikipedia.org/wiki/Star_Wars_(film)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It opened in only a few theatres before spreading wide"
   },
   {
@@ -268,6 +408,11 @@
    "value": 1979,
    "source": "https://en.wikipedia.org/wiki/Alien_(film)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The director's sons wore small suits to make sets look huge"
   },
   {
@@ -277,6 +422,11 @@
    "value": 1980,
    "source": "https://en.wikipedia.org/wiki/The_Gods_Must_Be_Crazy",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "At the time it was South Africa's most successful film ever"
   },
   {
@@ -286,6 +436,11 @@
    "value": 1981,
    "source": "https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Polls showed little interest before it came out"
   },
   {
@@ -295,6 +450,11 @@
    "value": 1982,
    "source": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Some walking scenes used a boy born without legs"
   },
   {
@@ -304,6 +464,11 @@
    "value": 1984,
    "source": "https://en.wikipedia.org/wiki/Ghostbusters",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Sigourney Weaver won her part by barking and crawling"
   },
   {
@@ -313,6 +478,11 @@
    "value": 1985,
    "source": "https://en.wikipedia.org/wiki/Back_to_the_Future",
    "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The time machine was nearly a fridge, but kids might copy it"
   },
   {
@@ -322,6 +492,11 @@
    "value": 1986,
    "source": "https://en.wikipedia.org/wiki/Top_Gun",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "It inspired Japan's first female fighter pilot"
   },
   {
@@ -331,6 +506,11 @@
    "value": 1987,
    "source": "https://en.wikipedia.org/wiki/Yeelen",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "The first African film to win a prize at Cannes"
   },
   {
@@ -340,6 +520,11 @@
    "value": 1988,
    "source": "https://en.wikipedia.org/wiki/My_Neighbor_Totoro",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "A velvet worm species was named after Totoro in 2013"
   },
   {
@@ -349,6 +534,11 @@
    "value": 1989,
    "source": "https://en.wikipedia.org/wiki/Batman_(1989_film)",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Jack Nicholson took the Joker for top billing and a profit share"
   },
   {
@@ -358,6 +548,11 @@
    "value": 1990,
    "source": "https://en.wikipedia.org/wiki/Home_Alone",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "A Christmas Eve tradition on Polish TV with millions watching"
   },
   {
@@ -367,6 +562,11 @@
    "value": 1991,
    "source": "https://en.wikipedia.org/wiki/Terminator_2:_Judgment_Day",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Audiences gave it a rare A+, the best in its series"
   },
   {
@@ -376,6 +576,11 @@
    "value": 1992,
    "source": "https://en.wikipedia.org/wiki/Aladdin_(1992_Disney_film)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Robin Williams took about $75,000 union minimum for the Genie"
   },
   {
@@ -385,6 +590,11 @@
    "value": 1993,
    "source": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Spielberg filmed a real hurricane for the film's storm"
   },
   {
@@ -394,6 +604,11 @@
    "value": 1994,
    "source": "https://en.wikipedia.org/wiki/The_Lion_King",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Timon and Pumbaa were cast after actors clicked at auditions"
   },
   {
@@ -403,6 +618,11 @@
    "value": 1995,
    "source": "https://en.wikipedia.org/wiki/Dilwale_Dulhania_Le_Jayenge",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "A Mumbai cinema has shown it ever since it came out"
   },
   {
@@ -412,6 +632,11 @@
    "value": 1997,
    "source": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Kate Winslet sent the director a rose signed From Your Rose"
   },
   {
@@ -421,6 +646,11 @@
    "value": 1998,
    "source": "https://en.wikipedia.org/wiki/Kuch_Kuch_Hota_Hai",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "The director kept a secretly filmed rehearsal in the film"
   },
   {
@@ -430,6 +660,11 @@
    "value": 1999,
    "source": "https://en.wikipedia.org/wiki/The_Matrix",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Its green code designer jokes it came from sushi recipes"
   },
   {
@@ -439,6 +674,11 @@
    "value": 2000,
    "source": "https://en.wikipedia.org/wiki/Crouching_Tiger,_Hidden_Dragon",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The first film not in English to make over $100 million in the US"
   },
   {
@@ -448,6 +688,11 @@
    "value": 2001,
    "source": "https://en.wikipedia.org/wiki/Spirited_Away",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "It was inspired by five girls the director's family knew"
   },
   {
@@ -457,6 +702,11 @@
    "value": 2002,
    "source": "https://en.wikipedia.org/wiki/City_of_God_(2002_film)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Seu Jorge later played the 2012 Olympics closing ceremony"
   },
   {
@@ -466,6 +716,11 @@
    "value": 2003,
    "source": "https://en.wikipedia.org/wiki/Finding_Nemo",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "A Navajo version came out in 2016 to help teach the language"
   },
   {
@@ -475,6 +730,11 @@
    "value": 2004,
    "source": "https://en.wikipedia.org/wiki/Kung_Fu_Hustle",
    "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "She got the landlady role from a sarcastic look at a screen test"
   },
   {
@@ -484,6 +744,11 @@
    "value": 2005,
    "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe_(film)",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "A comedy rap sketch about seeing it helped launch a video site"
   },
   {
@@ -493,6 +758,11 @@
    "value": 2006,
    "source": "https://en.wikipedia.org/wiki/Pan%27s_Labyrinth",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
    "fact": "The director's taxi notebook came back two days later"
   },
   {
@@ -502,6 +772,11 @@
    "value": 2007,
    "source": "https://en.wikipedia.org/wiki/Ratatouille_(film)",
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "An animator jumped in a pool in a chef's uniform for research"
   },
   {
@@ -511,6 +786,11 @@
    "value": 2008,
    "source": "https://en.wikipedia.org/wiki/The_Dark_Knight_(film)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The actor mostly directed his villain's home video scenes"
   },
   {
@@ -520,6 +800,11 @@
    "value": 2009,
    "source": "https://en.wikipedia.org/wiki/Avatar_(2009_film)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The tall blue woman came from a dream his mother told him"
   },
   {
@@ -529,6 +814,11 @@
    "value": 2010,
    "source": "https://en.wikipedia.org/wiki/Inception",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "A hotel corridor was built to spin a full circle for the fight"
   },
   {
@@ -538,6 +828,11 @@
    "value": 2011,
    "source": "https://en.wikipedia.org/wiki/A_Separation",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "The first Iranian film to win best foreign language Oscar"
   },
   {
@@ -547,6 +842,11 @@
    "value": 2012,
    "source": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Shawarma sales reportedly rose in several US cities after it"
   },
   {
@@ -556,6 +856,11 @@
    "value": 2013,
    "source": "https://en.wikipedia.org/wiki/Frozen_(2013_film)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Frank Welker did Sven's grunts and wasn't credited"
   },
   {
@@ -565,6 +870,11 @@
    "value": 2014,
    "source": "https://en.wikipedia.org/wiki/Interstellar_(film)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "Its black hole visuals led to three research papers"
   },
   {
@@ -574,6 +884,11 @@
    "value": 2015,
    "source": "https://en.wikipedia.org/wiki/Baahubali:_The_Beginning",
    "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "It cost 170 crore rupees, the priciest Indian film of its day"
   },
   {
@@ -583,6 +898,11 @@
    "value": 2016,
    "source": "https://en.wikipedia.org/wiki/Your_Name",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Fans visit its real stair at a Tokyo shrine"
   },
   {
@@ -592,6 +912,11 @@
    "value": 2017,
    "source": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "Reportedly the first big budget film with an all Latino cast"
   },
   {
@@ -601,6 +926,11 @@
    "value": 2018,
    "source": "https://en.wikipedia.org/wiki/Black_Panther_(film)",
    "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Wakanda's language is based on Xhosa"
   },
   {
@@ -610,6 +940,11 @@
    "value": 2019,
    "source": "https://en.wikipedia.org/wiki/Parasite_(2019_film)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "The first film not in English to win Best Picture"
   },
   {
@@ -619,6 +954,11 @@
    "value": 2020,
    "source": "https://en.wikipedia.org/wiki/Soul_(2020_film)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
    "fact": "Its cowriter became Pixar's first Black codirector"
   },
   {
@@ -628,6 +968,11 @@
    "value": 2021,
    "source": "https://en.wikipedia.org/wiki/Dune_(2021_film)",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
    "fact": "One star admitted he pretended to have read the script first"
   },
   {
@@ -637,6 +982,11 @@
    "value": 2022,
    "source": "https://en.wikipedia.org/wiki/RRR_(film)",
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Naatu Naatu won an Oscar, a first for an Indian feature"
   },
   {
@@ -646,6 +996,11 @@
    "value": 2023,
    "source": "https://en.wikipedia.org/wiki/Barbie_(film)",
    "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
    "fact": "The star joked it would earn over a billion, and it did"
   },
   {
@@ -655,6 +1010,11 @@
    "value": 2024,
    "source": "https://en.wikipedia.org/wiki/Inside_Out_2",
    "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
    "fact": "Nine teenagers reviewed it, which added Nostalgia"
   },
   {
@@ -664,6 +1024,11 @@
    "value": 2025,
    "source": "https://en.wikipedia.org/wiki/Ne_Zha_2",
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
    "fact": "Its opening uses a Dong song listed by UNESCO"
   }
  ]
