@@ -186,6 +186,10 @@ def sent(c, timeout=3):
 def store(c, k): return c.eval("const v = localStorage.getItem(%s); return v === null ? null : JSON.parse(v)" % json.dumps("rankup:rankup:" + k))
 def put(c, k, v): c.eval("localStorage.setItem(%s, %s); return 1" % (json.dumps("rankup:rankup:" + k), json.dumps(json.dumps(v))))
 def shot(c, name): c.shot(os.path.join(OUT, name + ".png"))
+# Call it since Round 24: "Lock my call", then the step that makes it final, "Lock it in".
+def lock_in(c, sel, what="Lock my call"):
+    tap(c, sel, what=what); time.sleep(0.35)
+    tap(c, "[data-act=lock-yes]", what="Lock it in")
 
 def phone():
     c = Chrome(390, 844, mobile=True)
@@ -1088,20 +1092,22 @@ def friendgames():
         # Call it.
         a.goto(BASE, settle=0.8); a.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(a, "friends")
         tap(a, "[data-act=call]", what="Call it"); wait_state(a, "call-home"); time.sleep(0.6)
-        check(a.eval("return [...document.querySelectorAll('.ru-event')].map(e => e.dataset.call)") == ["films2026", "epl2027", "ipl2027"], "Call it opens on the ready-made events, the soonest to close first")
+        # The three standing events, in the order they close (other parts' test events may sit among them in a full run).
+        evs = [x for x in a.eval("return [...document.querySelectorAll('.ru-event:not(.past)')].map(e => e.dataset.call)") if x in ("films2026", "epl2027", "ipl2027")]
+        check(evs == ["films2026", "epl2027", "ipl2027"], "Call it opens on the ready-made events, the soonest to close first %s" % evs)
         tap(a, "[data-act=call-own]", what="Make your own call"); wait_state(a, "call-make")
         type_in(a, "input.ru-in", "Who tops the league?")
         for k, o in enumerate(["Arsenal", "City", "Liverpool"]): type_in(a, ".ru-callopts input:nth-child(%d)" % (k + 1), o)
         tap(a, "[data-act=call-next]", what="Next: your call")
         for i in (0, 1): tapn(a, i); time.sleep(0.1)
-        tap(a, "[data-act=call-make]", what="Lock my call"); wait_state(a, "callit", 4)
+        lock_in(a, "[data-act=call-make]", what="Lock my call"); wait_state(a, "callit", 4)
         cc = (store(a, "calls") or [{}])[0].get("code")
         st_, d = rpc("get_call", {"code": cc, "dev": "partyfr1"})
         check(st_ == 200 and d["table"] is None and d["myOrd"] is None and [x["name"] for x in d["names"]] == ["Agosh"], "before the result, a friend sees who has called it, never their order")
         b.goto(BASE + "?call=" + cc, settle=1.5); wait_state(b, "callit")
         for i in (1, 0): tapn(b, i); time.sleep(0.1)
         type_in(b, "input.ru-in", "Ravi")
-        tap(b, "[data-act=call-lock]", what="Lock my call"); time.sleep(0.8)
+        lock_in(b, "[data-act=call-lock]", what="Lock my call"); time.sleep(0.8)
         check("Your call" in text_of(b) and "Called by Agosh, you" in text_of(b), "the friend's call is locked, and they see who else has called it")
         st_, d = rpc("settle_call", {"code": cc, "dev": "partyfr1", "result": [1, 0, 2]})
         check(st_ >= 400, "only the maker can enter how it ended (%s)" % st_)
@@ -1117,7 +1123,9 @@ def friendgames():
         local_in = lambda days: "const d = new Date(Date.now() + %f * 864e5); const e = document.querySelector('[data-act=call-closes]'); e.value = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); e.dispatchEvent(new Event('input', {bubbles: true})); return e.value" % days
         a.goto(BASE, settle=0.8); a.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(a, "friends")
         tap(a, "[data-act=call]", what="Call it"); wait_state(a, "call-home"); time.sleep(0.6)
-        check(a.eval("return [...document.querySelectorAll('.ru-event')].map(e => e.dataset.call)") == ["films2026", "epl2027", "ipl2027"], "Call it opens on the ready-made events, the soonest to close first")
+        # The three standing events, in the order they close (other parts' test events may sit among them in a full run).
+        evs = [x for x in a.eval("return [...document.querySelectorAll('.ru-event:not(.past)')].map(e => e.dataset.call)") if x in ("films2026", "epl2027", "ipl2027")]
+        check(evs == ["films2026", "epl2027", "ipl2027"], "Call it opens on the ready-made events, the soonest to close first %s" % evs)
         tap(a, "[data-act=call-own]", what="Make your own call"); wait_state(a, "call-make")
         type_in(a, "input.ru-in", "Who wins the cup?")
         for k, o in enumerate(["India", "Australia", "England"]): type_in(a, ".ru-callopts input:nth-child(%d)" % (k + 1), o)
@@ -1125,10 +1133,10 @@ def friendgames():
         check(ru_state(a) == "call-make" and "still to come" in text_of(a, ".ru-err"), "a closing time already past is refused (%s)" % text_of(a, ".ru-err"))
         a.eval(local_in(2)); tap(a, "[data-act=call-next]", what="Next: your call")
         for i in (0, 1): tapn(a, i); time.sleep(0.1)
-        tap(a, "[data-act=call-make]", what="Lock my call"); wait_state(a, "callit", 4)
+        lock_in(a, "[data-act=call-make]", what="Lock my call"); wait_state(a, "callit", 4)
         lc = (store(a, "calls") or [{}])[0].get("code")
         st_, d = rpc("get_call", {"code": lc, "dev": "partyfr1"})
-        check(st_ == 200 and d.get("closes") and d.get("open") is True and "Calls close" in text_of(a, ".ru-calllocknote"), "the call keeps its closing time, and says it (%s)" % text_of(a, ".ru-calllocknote"))
+        check(st_ == 200 and d.get("closes") and d.get("open") is True and "Calls close in" in text_of(a, ".ru-ctimer"), "the call keeps its closing time, and counts down to it (%s)" % text_of(a, ".ru-ctimer"))
         shot(a, "final-call-lock")
         # Closed: the server takes no calls, and a friend who never called is told so (the maker can still enter the result).
         sql("update calls set closes_at = now() - interval '1 minute' where code = '%s'" % lc)
@@ -1144,7 +1152,7 @@ def friendgames():
         b.goto(BASE + "?call=" + d["code"], settle=1.5); wait_state(b, "callit")
         for i in (1, 0): tapn(b, i); time.sleep(0.1)
         rpc("settle_call", {"code": d["code"], "dev": "partymk2", "result": [0, 1, 2]})
-        tap(b, "[data-act=call-lock]", what="Lock my call, too late"); time.sleep(0.8)
+        lock_in(b, "[data-act=call-lock]", what="Lock my call, too late"); time.sleep(0.8)
         check("already decided" in text_of(b, ".ru-err"), "decided while you were picking: it says so (%r)" % text_of(b, ".ru-err"))
         # Old links still open what they opened.
         st_, d = rpc("create_debate", {"q": "Best snack", "items": ["Samosa", "Momos", "Pakora"], "dev": "oldlink1", "name": "Old", "ord": [0, 1, 2]})
@@ -1154,10 +1162,11 @@ def friendgames():
         check(ru_state(b) == "knowme-guess", "and so does an old Know me link (%s)" % ru_state(b))
 
 def every_count():
-    """After every part has run: every kind of play, share and visit from a link was counted."""
+    """After every part has run: every kind of play, share and visit from a link was counted. (Round 24: Blind rank, removed
+    14 Nov, and "taste", Know me's old name before "quiz", are no longer expected.)"""
     got = counted()
     want = ["open::daily", "open::debate", "open::knowme", "open::rush", "open::tot", "play:rush:height", "play:rush:founded", "play:settle-make:own",
-            "play:settle-rank:", "play:knowme:food", "end:rush:founded", "end:knowme:food", "share::rush", "share::knowme", "share::settle-debate", "share::settle-final", "share::daily", "signin::", "play:daily:", "play:blind:height", "share::blind", "open::blind", "play:taste:food", "end:taste:food", "share::taste", "open::taste", "play:quiz:", "end:quiz:", "open::quiz", "play:call:", "open::call"]
+            "play:settle-rank:", "play:knowme:food", "end:rush:founded", "end:knowme:food", "share::rush", "share::knowme", "share::settle-debate", "share::settle-final", "share::daily", "signin::", "play:daily:", "play:quiz:", "end:quiz:", "open::quiz", "play:call:", "open::call"]
     missing = [w for w in want if not any(g.startswith(w) for g in got)]
     check(not missing, "every kind of play, share and visit from a link is counted %s" % missing)
     names = sql("select count(*) from events where concat(kind, dev, mode, what) ~* '(asha|ravi|meena|kabir|kiran|example\\.com|@)'")
@@ -2175,6 +2184,20 @@ def langs_party():
                 # Call it.
                 arrive(c, BASE); press(c, ".ru-tab[data-tab=friends]"); wait_state(c, "friends")
                 press(c, "[data-act=call]"); wait_state(c, "call-home"); time.sleep(0.8); look("call events")
+                # Round 24: an event's live countdown, the lock-in step, a decided event's verdict, the leaderboard.
+                arrive(c, BASE + "?call=films2026"); wait_state(c, "callit"); time.sleep(0.3); look("call event with its countdown")
+                fq = "Which makes the most worldwide by 31 January 2027?"
+                tq = (json.load(open(os.path.join(REPO, "i18n", code + ".json")))["ui"].get(fq) if code != "en" else fq) or fq
+                evc = re.sub(r"[^a-z0-9]", "", ("lg%s%d" % (code, width)).lower())[:12]
+                rpc("save_event", {"secret": COUNTS_KEY, "ev": {"code": evc, "q": fq, "qx": {code: tq} if code != "en" else None, "items": ["Avengers: Doomsday", "Dune: Part Three", "The Hunger Games: Sunrise on the Reaping"],
+                    "topic": "films", "source": "boxofficemojo.com", "closes": "2099-01-01T00:00:00Z", "resultOn": "2099-01-02"}})
+                rpc("pick_call", {"code": evc, "dev": store(c, "dev"), "name": "Asha", "ord": [0, 1, 2]})
+                sql("update public.calls set closes_at = now() - interval '1 minute' where code = '%s'" % evc); rpc("settle_event", {"secret": COUNTS_KEY, "code": evc, "result": [1, 0, 2]})
+                arrive(c, BASE + "?call=" + evc); wait_state(c, "callit"); time.sleep(0.3); look("call event decided")
+                arrive(c, BASE); press(c, ".ru-tab[data-tab=friends]"); wait_state(c, "friends"); press(c, "[data-act=call]"); wait_state(c, "call-home"); time.sleep(0.8); look("call events with a past one")
+                press(c, "[data-act=call-board]"); wait_state(c, "call-board"); time.sleep(0.8); look("call leaderboard")
+                check(c.eval("return !!document.querySelector('.ru-boardme:not(.empty)')"), "%s at %d: the leaderboard shows the decided call's player (%s)" % (code, width, text_of(c, ".ru-boardme")))
+                press(c, ".ru-subtop [data-act=back]"); wait_state(c, "call-home")
                 press(c, "[data-act=call-own]"); wait_state(c, "call-make"); time.sleep(0.15); look("call make")
                 type_in(c, "input.ru-in", "Who wins the cup this year?")
                 for k, o in enumerate(["India", "Australia", "England"]): type_in(c, ".ru-callopts input:nth-child(%d)" % (k + 1), o)
@@ -2182,11 +2205,11 @@ def langs_party():
                 look("call make with a closing time")
                 press(c, "[data-act=call-next]"); time.sleep(0.2); look("call your order")
                 for i in (0, 1): tapn(c, i); time.sleep(0.08)
-                press(c, "[data-act=call-make]"); wait_state(c, "callit", 5); time.sleep(0.2); look("call locked")
+                press(c, "[data-act=call-make]"); time.sleep(0.35); look("call lock-in"); press(c, "[data-act=lock-yes]"); wait_state(c, "callit", 5); time.sleep(0.2); look("call locked")
                 st_, d = rpc("create_call", {"q": "Who tops the league this season?", "items": ["Arsenal", "Manchester City", "Liverpool", "Chelsea"], "dev": "cmk%s%d" % (code, width % 100), "name": "Meena", "ord": [0, 1, 2, 3]})
                 arrive(c, BASE + "?call=" + d["code"]); wait_state(c, "callit"); time.sleep(0.15); look("call a friend's")
                 for i in (1, 0, 2): tapn(c, i); time.sleep(0.08)
-                press(c, "[data-act=call-lock]"); time.sleep(0.8); look("call friend locked")
+                press(c, "[data-act=call-lock]"); time.sleep(0.35); press(c, "[data-act=lock-yes]"); time.sleep(0.8); look("call friend locked")
                 rpc("settle_call", {"code": d["code"], "dev": "cmk%s%d" % (code, width % 100), "result": [1, 0, 3, 2]})
                 arrive(c, BASE + "?call=" + d["code"]); wait_state(c, "callit"); time.sleep(0.2); look("call results")
                 # A call whose closing time has passed, opened by a friend who never called it.
@@ -2720,11 +2743,11 @@ def round19():
         tap(a, ".ru-event[data-call=epl2027]", what="the Premier League event"); wait_state(a, "callit"); time.sleep(0.3)
         check(not a.eval("return !!document.querySelector('.ru-x-banner')") and "Premier League 2026–27" in text_of(a, ".ru-callq"), "an event asks its own question, with no one's name on it")
         for i in (0, 1, 2, 3): tapn(a, i); time.sleep(0.1)
-        tap(a, "[data-act=call-lock]", what="Lock my call"); time.sleep(1.0)
+        lock_in(a, "[data-act=call-lock]", what="Lock my call"); time.sleep(1.0)
         check("Your call" in text_of(a) and "Called by" not in text_of(a), "  once called: your call, and no list of who else called it")
         b.goto(BASE + "?call=epl2027", settle=1.5); wait_state(b, "callit")
         for i in (1, 0, 3, 2): tapn(b, i); time.sleep(0.1)
-        tap(b, "[data-act=call-lock]", what="Ravi locks his call"); time.sleep(1.0)
+        lock_in(b, "[data-act=call-lock]", what="Ravi locks his call"); time.sleep(1.0)
         check("Agosh" not in text_of(b, ".ru") and not b.eval("return !!document.querySelector('.ru-crowd')"), "a stranger never sees Agosh's name or call; no crowd before calls close while only a few have called")
         # The server itself never sends an event's names or anyone else's call (the screen hiding them is not enough).
         st_, ev = rpc("get_call", {"code": "epl2027", "dev": "r19fr002"})
@@ -2759,8 +2782,8 @@ def round19():
         a.goto(BASE + "?call=epl2027", settle=1.5); wait_state(a, "callit"); time.sleep(0.4)
         pa, pb = pts(a_ord), pts(b_ord)
         place_ = 1 + (1 if pb > pa else 0)
-        check(text_of(a, ".ru-callmine .ru-x-big") == "%d of 15 points" % pa and text_of(a, ".ru-callmine .ru-sub") == "Number %d of 2 players" % place_,
-              "after the result: your points and your place among everyone (%r, %r)" % (text_of(a, ".ru-callmine .ru-x-big"), text_of(a, ".ru-callmine .ru-sub")))
+        check(text_of(a, ".ru-callres .ru-x-big") == "%d of 15 points" % pa and text_of(a, ".ru-callres small").endswith("Number %d of 2 players" % place_),
+              "after the result: your points and your place among everyone (%r, %r)" % (text_of(a, ".ru-callres .ru-x-big"), text_of(a, ".ru-callres small")))
         check("Ravi" not in text_of(a, ".ru") and not a.eval("return !!document.querySelector('.ru-board-list')"), "  and still no stranger's name or table")
         st_, ev = rpc("get_call", {"code": "epl2027", "dev": "r19fr001"})
         tb = (ev or {}).get("table") or []
@@ -2777,7 +2800,7 @@ def round19():
         a.eval("const d = new Date(Date.now() + 2 * 864e5); const e = document.querySelector('[data-act=call-closes]'); e.value = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); e.dispatchEvent(new Event('input', {bubbles: true})); return 1")
         tap(a, "[data-act=call-next]", what="Next: your call")
         for i in (0, 1): tapn(a, i); time.sleep(0.1)
-        tap(a, "[data-act=call-make]", what="Lock my call"); wait_state(a, "callit", 4)
+        lock_in(a, "[data-act=call-make]", what="Lock my call"); wait_state(a, "callit", 4)
         to_friends(a)
         check(not a.eval("return !!document.querySelector('.ru-partymine [data-due]')"), "before its closing time, no reminder")
         calls = store(a, "calls") or []
@@ -2898,7 +2921,9 @@ def round21():
         fresh(c, dev="r21cal01", extra={"fname": "Agosh"})
         c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
         tap(c, "[data-act=call]", what="Call it"); time.sleep(2.0)
-        ev = c.eval("return [...document.querySelectorAll('.ru-event')].map(e => [e.dataset.call, e.querySelector('b').textContent, e.querySelectorAll('.pics img').length, getComputedStyle(e.querySelector('b')).color])")
+        # The three standing events (since Round 24 decided ones sit under Past calls, without photos; other parts' test calls
+        # may be in a full run).
+        ev = [e for e in c.eval("return [...document.querySelectorAll('.ru-event:not(.past)')].map(e => [e.dataset.call, e.querySelector('b').textContent, e.querySelectorAll('.pics img').length, getComputedStyle(e.querySelector('b')).color])") if e[0] in ("films2026", "epl2027", "ipl2027")]
         check(len(ev) == 3 and all(e[1] and e[2] >= 3 for e in ev), "each ready-made event shows its question and a strip of its photos %s" % [(e[0], e[2]) for e in ev])
         check(all(e[3] != "rgb(255, 255, 255)" for e in ev), "  its question in the card's dark ink, not white on white (the bug found at the start of Round 21) %s" % [e[3] for e in ev])
         tap(c, ".ru-event[data-call=ipl2027]", what="IPL 2027"); time.sleep(1.6)
@@ -3123,7 +3148,7 @@ def round21():
         put(c, "calls", [{"code": m2["code"], "q": m2["q"], "mine": True}])
         c.goto(BASE + "?call=" + m2["code"], settle=1.6); wait_state(c, "callit")
         acts = c.eval("return [...document.querySelectorAll('.ru-x-buttons button')].map(b => b.dataset.act)")
-        check("call-result" in acts and "call-change" in acts, "the maker of an open call can change their own call as well as enter the result %s" % acts)
+        check("call-result" in acts and "call-change" not in acts, "the maker of an open call enters the result, and can't change their call: once made, it's final (Round 24) %s" % acts)
         rpc("pick_call", {"code": m2["code"], "dev": "r21cfr02", "name": "Ravi", "ord": [3, 2, 1, 0]})
         rpc("settle_call", {"code": m2["code"], "dev": "r21cmk02", "result": [1, 0, 2, 3]})
         c.goto(BASE + "?call=" + m2["code"], settle=1.6); wait_state(c, "callit")
@@ -3230,13 +3255,14 @@ def round22():
         check(len(q) == 1 and q[0]["nm"] == "Asha" and q[0]["li"] == "food" and q[0]["of"] == 10, "answering Asha's quiz puts it in History: whose, which list, out of 10 %s" % q)
         c.goto(BASE + "?call=" + cl["code"], settle=1.5); wait_state(c, "callit")
         for i in (2, 0): c.eval("document.querySelectorAll('.ru-items .ru-item')[%d].click(); return 1" % i); time.sleep(0.1)
-        tap(c, "[data-act=call-lock]", what="Lock my call"); time.sleep(1.0)
+        lock_in(c, "[data-act=call-lock]", what="Lock my call"); time.sleep(1.0)
         h = store(c, "history") or []
         check(len([x for x in h if x.get("m") == "call" and x.get("cc") == cl["code"]]) == 1, "locking a call puts it in History")
-        tap(c, "[data-act=call-change]", what="Change my call"); time.sleep(0.6)
-        for i in (0, 1): c.eval("document.querySelectorAll('.ru-items .ru-item')[%d].click(); return 1" % i); time.sleep(0.1)
-        tap(c, "[data-act=call-lock]", what="Lock it again"); time.sleep(1.0)
-        check(len([x for x in (store(c, "history") or []) if x.get("m") == "call"]) == 1, "  changing it keeps one line, not two")
+        # Round 24 (his rule): once made, a call is final: no Change, and the server refuses a second one from the same phone.
+        check(not c.eval("return !!document.querySelector('[data-act=call-change]')"), "  a locked call has no Change")
+        st_, d2 = rpc("pick_call", {"code": cl["code"], "dev": "r22fr001", "name": "Ravi", "ord": [0, 1, 2]})
+        check(st_ == 409 and "taken" in json.dumps(d2), "  and the server refuses a second call from the same phone (%s %s)" % (st_, d2))
+        check(len([x for x in (store(c, "history") or []) if x.get("m") == "call"]) == 1, "  one line in History")
         rpc("settle_call", {"code": cl["code"], "dev": "r22mk002", "result": [0, 1, 2]})
         c.goto(BASE, settle=0.8); to_hist(c); time.sleep(1.2)
         r = rows(c)
@@ -3244,7 +3270,7 @@ def round22():
         check([x[1] for x in r if x[0] == "quiz"] == ["Asha's favourite foods"] and [x[2] for x in r if x[0] == "quiz"][0].endswith("of 10"), "  the quiz line: Asha's favourite foods and the score")
         tap(c, ".ru-hgame[data-mode=call]", what="the call in History"); wait_state(c, "callit"); time.sleep(0.6)
         c.goto(BASE, settle=0.8); to_hist(c)
-        check([x[2] for x in rows(c) if x[0] == "call"] == ["9 of 9 points"], "  opened: its points are in History %s" % [x[2] for x in rows(c) if x[0] == "call"])
+        check([x[2] for x in rows(c) if x[0] == "call"] == ["2 of 9 points"], "  opened: its points are in History %s" % [x[2] for x in rows(c) if x[0] == "call"])
         tap(c, ".ru-hgame[data-mode=quiz]", what="the quiz in History"); wait_state(c, "quiz")
         check(True, "  a quiz line opens the quiz")
         shot(c, "r22-history-friends")
@@ -3375,6 +3401,113 @@ def round23():
         p2 = c.eval(PC)
         check(c.eval("return !!document.querySelector('.ru-partymine')") and p2[0] > 120 and c.eval(HEAD) >= 12, "  with Your games below: the boxes keep their own size, so the list shows (%spx left), its heading in line" % p2[0])
 
+def round24():
+    """Round 24 (25 Nov 2026), his words: "call it should show a timer. And it should renew weekly. And make a leaderboard of
+    people who called it right and how many. Make it such that once people make the call, they cant change it." His picks:
+    the leaderboard names friends only (everyone else is a place), a helper enters results and next week's calls, 3 a week."""
+    import datetime as dt
+    now = dt.datetime.now(dt.timezone.utc); iso = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
+    def ev(code, q, items, closes_h, opens_h=-1, topic="tech", **kw):
+        st_, d = rpc("save_event", {"secret": COUNTS_KEY, "ev": dict(code=code, q=q, items=items, topic=topic, closes=iso(now + dt.timedelta(hours=closes_h)), opens=iso(now + dt.timedelta(hours=opens_h)), **kw)})
+        check(st_ == 200, "the helper's save_event writes %s (%s)" % (code, st_))
+    ev("r24a", "Most valuable company on 31 December?", ["Nvidia", "Apple", "Microsoft", "Alphabet"], 16 * 24 + 1, source="companiesmarketcap.com", resultOn=(now + dt.timedelta(days=20)).date().isoformat(), qx={"de": "Wertvollstes Unternehmen am 31. Dezember?"})
+    ev("r24b", "Which film gets the most Golden Globe nominations?", ["The Odyssey", "Dune: Part Three", "Project Hail Mary"], 0.5, topic="awards", source="goldenglobes.com")
+    ev("r24c", "Next week's call", ["One", "Two", "Three"], 9 * 24, opens_h=5 * 24)
+    ev("r24d", "King's opening day: where does it land?", ["Dhurandhar 2", "Jawan", "King"], 6 * 24, topic="films", region="IN")
+    ev("r24e", "F1 2026: who finishes second?", ["Russell", "Hamilton", "Verstappen", "Leclerc"], 3, topic="sport", source="formula1.com", resultOn=(now + dt.timedelta(days=1)).date().isoformat())  # never before its closing day, at any hour
+    ev("r24f", "Who wins the darts?", ["Littler", "Humphries", "van Gerwen"], 3, topic="sport")
+    st_, d = rpc("save_event", {"secret": "wrong", "ev": {"code": "r24x", "q": "x", "items": ["a", "b", "c"], "topic": "tech", "closes": iso(now + dt.timedelta(days=1))}})
+    check(st_ == 403, "  and nobody without the dashboard's key can (%s)" % st_)
+    # The leaderboard's people: me, a friend (a room together), a stranger who called the same events.
+    sql("insert into public.rooms (code, mode, deck, level, seed, host_dev, host_name) values ('r24rm1', 'rush', 'height', 'normal', 1, 'r24me001', 'Me')")
+    sql("insert into public.room_players (code, dev, name) values ('r24rm1', 'r24me001', 'Me'), ('r24rm1', 'r24fr001', 'Asha')")
+    rpc("pick_call", {"code": "r24e", "dev": "r24fr001", "name": "Asha", "ord": [1, 0, 2, 3]})       # Hamilton first: not right
+    rpc("pick_call", {"code": "r24e", "dev": "r24st001", "name": "Strangerzed", "ord": [0, 1, 2, 3]})  # right
+    with phone() as c:
+        # ---- 1. The list: a timer on every call, the week, never a call before its Monday, India-only only in India ----
+        fresh(c, dev="r24me001", extra={"fname": "Me"})
+        c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(0.6)
+        c.eval("document.querySelector('[data-box=callit] .ru-gbox').click(); return 1"); wait_state(c, "call-home"); time.sleep(1.5)
+        cards = c.eval("return [...document.querySelectorAll('.ru-event')].map(e => [e.dataset.call, (e.querySelector('.ru-ctime') || {}).textContent || '', (e.querySelector('.ru-ctime') || {className: ''}).className])")
+        got = {x[0]: x for x in cards}
+        check("r24a" in got and got["r24a"][1] == "16 days left" and "r24b" in got and "min left" in got["r24b"][1] and "soon" in got["r24b"][2],
+              "every open call shows its time left: 16 days left, and in red under a day (%s, %s)" % (got.get("r24a"), got.get("r24b")))
+        check("r24c" not in got, "a call set for next Monday isn't there before then")
+        check("r24d" in got, "an India-only call shows in India")
+        wk = text_of(c, ".ru-callweek")
+        check(wk in ("New calls every Monday",) or (wk.startswith("Week ") and wk.endswith("new calls every Monday")), "the week line (%s)" % wk)
+        sql("update public.calls set opens_at = now() - interval '1 minute' where code = 'r24c'")
+        c.eval("document.querySelector('.ru-subtop [data-act=back]').click(); return 1"); wait_state(c, "friends"); time.sleep(0.4)
+        c.eval("document.querySelector('[data-box=callit] .ru-gbox').click(); return 1"); wait_state(c, "call-home"); time.sleep(1.5)
+        check(c.eval("return !!document.querySelector('.ru-event[data-call=r24c]')"), "  once its Monday comes, it's there: no new app needed")
+        # ---- 2. The live timer, and the lock-in step: Go back sends nothing; Lock it in is final ----
+        tap(c, ".ru-event[data-call=r24b]", what="the Golden Globes call"); wait_state(c, "callit"); time.sleep(0.4)
+        t1 = text_of(c, ".ru-ctimer b"); time.sleep(1.3); t2 = text_of(c, ".ru-ctimer b")
+        check(re.match(r"^\d+:\d\d$", t1 or "") and t1 != t2, "on the call's page the last hour counts down every second (%s, then %s)" % (t1, t2))
+        for i in (0, 1): c.eval("document.querySelectorAll('.ru-items .ru-item')[%d].click(); return 1" % i); time.sleep(0.1)
+        tap(c, "[data-act=call-lock]", what="Lock my call"); time.sleep(0.4)
+        ask = c.eval("const s = document.querySelector('.ru-lockask'); return s ? [s.querySelector('h2').textContent, [...s.querySelectorAll('li')].map(l => l.textContent), s.innerText] : null")
+        check(ask and ask[0] == "Lock in your call?" and ask[1] == ["The Odyssey", "Dune: Part Three", "Project Hail Mary"] and "can't change it" in ask[2], "Lock my call asks first, with the order to check %s" % (ask,))
+        tap(c, "[data-act=lock-no]", what="Go back"); time.sleep(0.4)
+        check(rpc("get_call", {"code": "r24b", "dev": "r24me001"})[1].get("myOrd") is None and ru_state(c) == "callit", "  Go back: nothing is sent, the call can still be changed")
+        lock_in(c, "[data-act=call-lock]"); time.sleep(1.0)
+        check(rpc("get_call", {"code": "r24b", "dev": "r24me001"})[1].get("myOrd") == [0, 1, 2], "  Lock it in: the call is made")
+        line = text_of(c, ".ru-lockedline")
+        check("Locked" in line and not c.eval("return !!document.querySelector('[data-act=call-change], [data-act=call-lock]')"), "  and it's final: it says Locked, no Change (%s)" % line)
+        st_, d = rpc("pick_call", {"code": "r24b", "dev": "r24me001", "name": "Me", "ord": [2, 1, 0]})
+        check(st_ == 409 and "taken" in json.dumps(d), "  the server refuses a second call from the same phone (%s)" % st_)
+        # A call made, then a result: called right or not, the points, the share of everyone, the source; a result fixed.
+        rpc("pick_call", {"code": "r24e", "dev": "r24me001", "name": "Me", "ord": [0, 2, 1, 3]})
+        sql("update public.calls set closes_at = now() - interval '1 minute' where code in ('r24e', 'r24f')")
+        st_, d = rpc("settle_event", {"secret": COUNTS_KEY, "code": "r24e", "result": [0, 1, 2, 3]})
+        check(st_ == 200 and d.get("rightPct") == 67, "the helper enters a result; 2 of 3 called it right (%s, %s)" % (st_, d.get("rightPct")))
+        st_, d = rpc("settle_event", {"secret": COUNTS_KEY, "code": "r24e", "result": [0, 2, 1, 3]})
+        check(st_ == 200, "  and can fix it the same day: everyone is scored again (%s)" % st_)
+        sql("update public.calls set settled_at = now() - interval '25 hours' where code = 'r24e'")
+        check(rpc("settle_event", {"secret": COUNTS_KEY, "code": "r24e", "result": [0, 1, 2, 3]})[0] != 200, "  but not after 24 hours")
+        sql("update public.calls set settled_at = now() where code = 'r24e'")
+        check(rpc("void_event", {"secret": COUNTS_KEY, "code": "r24f"})[0] == 200, "an event that can't be decided is called off")
+        c.goto(BASE + "?call=r24e", settle=1.5); wait_state(c, "callit"); time.sleep(0.6)
+        res = [text_of(c, ".ru-callres .k"), text_of(c, ".ru-callres .ru-x-big"), text_of(c, ".ru-callres small"), text_of(c, ".ru-callsrc")]
+        check(res[0] == "You called it right" and res[1] == "12 of 12 points" and "67% of players called it right" in res[2] and res[3].startswith("Source: formula1.com"),
+              "the result opens on its verdict: called it right, the points, how many of everyone did, the source %s" % res)
+        top = c.eval("const a = document.querySelector('.ru-callres').getBoundingClientRect(); return a.top < innerHeight * 0.5")
+        check(top, "  at the top of the page, in view")
+        shot(c, "r24-result")
+        c.goto(BASE + "?call=r24f", settle=1.5); wait_state(c, "callit"); time.sleep(0.5)
+        check("Called off" in text_of(c, ".ru-callres") and "Nobody scores" in text_of(c, ".ru-callres"), "a called-off call says so: nobody scores")
+        # ---- 3. The leaderboard: your place among everyone, friends by name, never a stranger's ----
+        c.goto(BASE, settle=0.8); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(0.5)
+        c.eval("document.querySelector('[data-box=callit] .ru-gbox').click(); return 1"); wait_state(c, "call-home"); time.sleep(1.5)
+        # Your place as the server works it out (in a run of every part, other parts' players are on the board too).
+        bd = rpc("call_board", {"dev": "r24me001", "scope": "all"})[1]; bw = rpc("call_board", {"dev": "r24me001", "scope": "week"})[1]
+        sub = text_of(c, ".ru-callboard small")
+        check(bd["me"]["rank"] == 1 and "You: 1 right" in sub and "Number 1 of %d players" % bd["of"] in sub, "the Leaderboard card: your right calls and your place (%s)" % sub)
+        past = c.eval("return [...document.querySelectorAll('.ru-event.past')].map(e => [e.dataset.call, e.querySelector('.go').textContent])")
+        check(["r24e", "You called it right · +12"] in past and ["r24f", "Nobody scores"] in past, "  Past calls: yours with its points, the called-off one %s" % past)
+        tap(c, "[data-act=call-board]", what="Leaderboard"); wait_state(c, "call-board"); time.sleep(1.0)
+        me = text_of(c, ".ru-boardme")
+        rows_ = c.eval("return [...document.querySelectorAll('.ru-board-list li')].map(l => [l.querySelector('b').textContent, l.querySelector('.sc').textContent])")
+        check("Number 1 of %d players" % bw["of"] in me and "1 right" in me, "this week: your place among everyone (%s)" % me)
+        check(rows_ == [["You", "1 right"], ["Asha", "0 right"]], "  your friend by name, ranked by right calls %s" % rows_)
+        check("Strangerzed" not in text_of(c, ".ru"), "  never a stranger's name")
+        tap(c, "[data-scope=all]", what="All time"); time.sleep(1.0)
+        check(c.eval("return document.querySelector('[data-scope=all]').getAttribute('aria-checked')") == "true" and "Number 1 of %d players" % bd["of"] in text_of(c, ".ru-boardme"), "  All time too")
+        shot(c, "r24-board")
+    # ---- 4. Outside India, an India-only call never shows ----
+    with phone() as c:
+        c.send("Emulation.setTimezoneOverride", timezoneId="America/New_York")
+        fresh(c, dev="r24us001")
+        c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(0.5)
+        c.eval("document.querySelector('[data-box=callit] .ru-gbox').click(); return 1"); wait_state(c, "call-home"); time.sleep(1.5)
+        check(not c.eval("return !!document.querySelector('.ru-event[data-call=r24d]')") and c.eval("return !!document.querySelector('.ru-event[data-call=r24a]')"), "outside India: the India-only call isn't there, the rest are")
+    # ---- 5. The dashboard: what the helper couldn't settle comes first, marked Needs you ----
+    rpc("flag_event", {"secret": COUNTS_KEY, "code": "r24a", "why": "Two sources disagree"})
+    with Chrome(1280, 900) as c:
+        c.goto("about:blank", settle=0.1); c.goto(BASE + "analytics.html#key=" + COUNTS_KEY, settle=2.5); time.sleep(1.5)
+        first = c.eval("const e = document.querySelector('.events .ev'); return e ? [e.dataset.ev, e.className, e.innerText] : null")
+        check(first and first[0] == "r24a" and "needs" in first[1] and "Needs you: Two sources disagree" in first[2], "the dashboard lists what needs you first %s" % (first[:2] if first else None,))
+
 # Every word on every screen can be read (Round 21: the ready-made events' questions were white on a white card on the live
 # site for a day and a half, and no check looked). Each visible piece of text is compared with what is actually behind it:
 # the nearest box with a solid background, its first colour if a gradient. Large text may be 3 to 1, the rest 4.5 to 1.
@@ -3399,6 +3532,11 @@ return bad.slice(0, 12);"""
 def contrast():
     """Every word readable on every screen, in light and in dark (Round 21, 14 Nov 2026: his whole-app polish ask, after the
     events' questions were found white on white on the live site)."""
+    import datetime as dt
+    now = dt.datetime.now(dt.timezone.utc); iso = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
+    for code, q, h_ in (("r24cn1", "Which film gets the most Golden Globe nominations?", 50), ("r24cn2", "F1 2026: who finishes second?", 50)):
+        rpc("save_event", {"secret": COUNTS_KEY, "ev": {"code": code, "q": q, "items": ["Russell", "Hamilton", "Verstappen"], "topic": "sport", "source": "formula1.com",
+            "closes": iso(now + dt.timedelta(hours=h_)), "opens": iso(now - dt.timedelta(hours=1))}})
     with phone() as c:
         def look(where):
             b = c.eval(CONTRAST)
@@ -3414,10 +3552,25 @@ def contrast():
                 c.eval("const t = document.querySelector('.ru-tab[data-tab=%s]'); if (t) t.click(); return 1" % tab); time.sleep(1.4); look(theme + " " + tab)
             c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); time.sleep(0.6)
             c.eval("document.querySelector('[data-act=call]').click(); return 1"); time.sleep(2.0); look(theme + " Call it")
+            # Round 24: a decided call's verdict, the leaderboard and the lock-in step (the verdict was white on white at first).
+            # A decided call in each theme (light first: white on white shows only there), and the leaderboard.
+            dev, code = "r21con%s" % theme[:2], "r24cd%s" % theme[:2]
+            rpc("save_event", {"secret": COUNTS_KEY, "ev": {"code": code, "q": "F1 2026: who finishes second?", "items": ["Russell", "Hamilton", "Verstappen"], "topic": "sport", "source": "formula1.com",
+                "closes": iso(now + dt.timedelta(hours=50)), "opens": iso(now - dt.timedelta(hours=1))}})
+            rpc("pick_call", {"code": code, "dev": dev, "name": "Agosh", "ord": [0, 1, 2]})
+            sql("update public.calls set closes_at = now() - interval '1 minute' where code = '%s'" % code); rpc("settle_event", {"secret": COUNTS_KEY, "code": code, "result": [0, 2, 1]})
+            c.goto(BASE + "?call=" + code, settle=1.5); time.sleep(0.6)
+            check(c.eval("return !!document.querySelector('.ru-callres .ru-x-big')"), "%s: the decided call shows its verdict card" % theme)
+            look(theme + " a decided call")
+            c.eval("document.querySelector('.ru-subtop [data-act=back]').click(); return 1"); time.sleep(1.6)
+            c.eval("document.querySelector('[data-act=call-board]').click(); return 1"); time.sleep(1.4); look(theme + " Call it leaderboard")
+            c.goto(BASE + "?call=r24cn1", settle=1.5); time.sleep(0.5); look(theme + " a call with its timer")
+            c.eval("[...document.querySelectorAll('.ru-items .ru-item')].slice(0, 2).forEach((i) => i.click()); const n = document.querySelector('.ru-page input.ru-in'); if (n && !n.value) n.value = 'Agosh'; document.querySelector('[data-act=call-lock]').click(); return 1"); time.sleep(0.6)
+            look(theme + " the lock-in step")
             c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); time.sleep(0.6)
             c.eval("document.querySelector('[data-act=to-streak]').click(); return 1"); time.sleep(1.2); look(theme + " streak page")
 
-PARTS = {"round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "round21": round21, "round22": round22, "round23": round23, "contrast": contrast, "every_count": every_count}
+PARTS = {"round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "round21": round21, "round22": round22, "round23": round23, "round24": round24, "contrast": contrast, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
@@ -3425,9 +3578,9 @@ JS = os.path.join(REPO, "dist", "rankup.js")
 CSS = os.path.join(REPO, "dist", "rankup.css")
 FAULTS = [
     # Round 19 (13 Nov 2026).
-    ("an event lists every stranger who called it", "sqlfn", ("create or replace function private.call_view", "'names', case when c.kind = 'event' then '[]'::jsonb else", "20261114000003_callit_upgrade.sql"), "'names', case when false then '[]'::jsonb else", "round19"),
-    ("an event shows everyone's table, names and all", "sqlfn", ("create or replace function private.call_view", "and (c.kind <> 'event' or p.dev = p_dev)", "20261114000003_callit_upgrade.sql"), "", "round19"),
-    ("an event shows everyone's calls once calls close", "sqlfn", ("create or replace function private.call_view", "'calls', case when c.kind <> 'event' and c.result is null", "20261114000003_callit_upgrade.sql"), "'calls', case when c.result is null", "round19"),
+    ("an event lists every stranger who called it", "sqlfn", ("create or replace function private.call_view", "'names', case when c.kind = 'event' then '[]'::jsonb else", "20261126000001_callit_weekly.sql"), "'names', case when false then '[]'::jsonb else", "round19"),
+    ("an event shows everyone's table, names and all", "sqlfn", ("create or replace function private.call_view", "and (c.kind <> 'event' or p.dev = p_dev)", "20261126000001_callit_weekly.sql"), "", "round19"),
+    ("an event shows everyone's calls once calls close", "sqlfn", ("create or replace function private.call_view", "'calls', case when c.kind <> 'event' and c.result is null", "20261126000001_callit_weekly.sql"), "'calls', case when c.result is null", "round19"),
     ("today's card breaks the game when its tiles haven't come", JS, 'h("b", { text: c ? c.label : "" })', 'h("b", { text: c.label })', "round19"),
     ("today's card loses its shape when its tiles haven't come", JS, "(peek.length === 3 ? peek : [null, null, null])", "peek", "round19"),
     ("an event's calls count as friends' calls on the dashboard", "sqlfn", ("create or replace function public.counts", "where p.at >= since and p.dev <> c.maker_dev and c.kind <> 'event'", "20261113000003_dashboard_events.sql"), "where p.at >= since and p.dev <> c.maker_dev", "counts"),
@@ -3442,7 +3595,7 @@ FAULTS = [
     ("a game waits for every tile, even today's", JS, "if (this.cardsAll === false && !(deck && deck.cards && deck.cards.length)) {", "if (this.cardsAll === false) {", "round19"),
     ("the home's topics never follow what you play", JS, "if (played < 3) return HOME_TOPICS;", "return HOME_TOPICS;", "round19"),
     ("a category's note replaces its two ends again", JS, "function rangeOf(d) { return d.range || ", "function rangeOf(d) { return d.scope || d.range || ", "round19"),
-    ("a call takes calls after its closing time", "sqlfn", ("create or replace function public.pick_call", "if c.closes_at is not null and now() >= c.closes_at then raise exception 'locked' using errcode = '22023'; end if;", "20261113000001_call_lock.sql"), "", "friendgames"),
+    ("a call takes calls after its closing time", "sqlfn", ("create or replace function public.pick_call", "if c.closes_at is not null and now() >= c.closes_at then raise exception 'locked' using errcode = '22023'; end if;", "20261126000001_callit_weekly.sql"), "", "friendgames"),
     ("the dashboard writes null where a line is left out", os.path.join(REPO, "analytics.html"), '"." })].filter(Boolean);', '"." })];', "counts"),
     ("the dashboard shows Settle it again", os.path.join(REPO, "analytics.html"), 'const party = [el("h2", { text: "Friend games" }),', 'const party = [el("h2", { text: "Settle it and accounts" }),', "counts"),
     ("Know me drops off the Friends table", JS, 'this.cloud ? box("knowme", "g-knowme"', 'false ? box("knowme", "g-knowme"', "friendgames"),
@@ -3575,17 +3728,31 @@ FAULTS = [
     ("the cookie card asks everyone", JS, "if (this.st.get(\"cookies\", null) !== null || !this.consentArea() || this.el.querySelector(\".ru-consent\")) return;", "if (this.st.get(\"cookies\", null) !== null || this.el.querySelector(\".ru-consent\")) return;", "round21"),
     ("the cookie card covers the game", CSS, ".ru:has(.ru-tabs) .ru-consent { display: block; }", ".ru-consent { display: block; }", "round21"),
     ("Reject is smaller than Accept", CSS, ".ru-consent button { flex: 1;", ".ru-consent button[data-act=cookies-no] { font-size: 11px; } .ru-consent button { flex: 0 0 auto; padding: 0 10px;", "round21"),
+    # Round 24 (25 Nov 2026): Call it every week: a timer, locked calls, weekly opening, India-only calls, the leaderboard.
+    ("a call can be changed after it's locked", "sqlfn", ("create or replace function public.pick_call", "if exists (select 1 from public.call_picks p where p.code = v_code and p.dev = v_dev) then raise exception 'taken' using errcode = '23505'; end if;\n  insert into public.call_picks (code, dev, name, ord) values (v_code, v_dev, v_name, v_ord);", "20261126000001_callit_weekly.sql"), "insert into public.call_picks as p (code, dev, name, ord) values (v_code, v_dev, v_name, v_ord) on conflict on constraint call_picks_pkey do update set ord = excluded.ord;", "round24"),
+    ("the lock-in step is skipped", JS, "App.prototype.lockAsk = function (names, yes) {", "App.prototype.lockAsk = function (names, yes) { return yes();", "round24"),
+    ("a call shows before its Monday", "sqlfn", ("create or replace function public.get_events", "and (c.opens_at is null or c.opens_at <= now())", "20261126000001_callit_weekly.sql"), "and true", "round24"),
+    ("an India-only call shows everywhere", "sqlfn", ("create or replace function public.get_events", "and (c.region is null or c.region = upper(private.clean($2, 4)))", "20261126000001_callit_weekly.sql"), "and true", "round24"),
+    ("the timer stands still", JS, "      setTimeout(tick, ms < 36e5 ? 1000 : 20000);", "", "round24"),
+    ("no time left on the list", JS, 'if (d.open && ms !== Infinity) return h("span", { class: "ru-ctime" + (ms < 864e5 ? " soon" : ""), text: leftShort(ms) });', "", "round24"),
+    ("the leaderboard names strangers", "sqlfn", ("create or replace function public.call_board", "where c.kind = 'own' and p.dev <> v_dev and p.at > now() - interval '120 days'", "20261126000001_callit_weekly.sql"), "where p.dev <> v_dev and p.at > now() - interval '120 days'", "round24"),
+    ("a right call is any call with points", "sqlfn", ("create or replace function public.call_board", "(p.ord[1] = c.result[1]) as ok", "20261126000001_callit_weekly.sql"), "(private.call_points(p.ord, c.result) > 0) as ok", "round24"),
+    ("a result can't be fixed the same day", "sqlfn", ("create or replace function public.settle_event", "if c.void or (c.result is not null and c.settled_at <= now() - interval '24 hours') then", "20261126000001_callit_weekly.sql"), "if c.void or c.result is not null then", "round24"),
+    ("the result hides how many called it right", JS, 'd.rightPct != null ? tx("{p}% of players called it right", { p: d.rightPct }) : null, d.rank ?', "null, d.rank ?", "round24"),
+    ("the result forgets its source", JS, 'd.source ? h("p", { class: "ru-small ru-callsrc"', 'false ? h("p", { class: "ru-small ru-callsrc"', "round24"),
+    ("the dashboard buries what needs you", os.path.join(REPO, "analytics.html"), "e.result ? (e.fixable ? 3 : 5) : e.needs ? 0 :", "e.result ? (e.fixable ? 3 : 5) : e.needs ? 9 :", "round24"),
+    ("the Call it result card is white on white", CSS, ".ru-pgame, .ru-callres {", ".ru-pgame {", "contrast"),
     # Call it, audited (Round 21).
     ("a call that closes far ahead is deleted before it closes", "sqlfn", ("create or replace function public.create_call", "greatest(x.created_at, coalesce(x.closes_at, x.created_at), coalesce(x.settled_at, x.created_at))", "20261114000003_callit_upgrade.sql"), "x.created_at", "round21"),
     ("a call's result can be changed forever", "sqlfn", ("create or replace function public.settle_call", "if c.result is not null and (c.settled_at is null or c.settled_at <= now() - interval '24 hours') then raise exception 'closed' using errcode = '22023'; end if;", "20261114000003_callit_upgrade.sql"), "", "round21"),
-    ("an event shows the crowd's call before you've made yours", "sqlfn", ("create or replace function private.call_view", "or (exists (select 1 from public.call_picks m where m.code = c.code and m.dev = p_dev)", "20261114000003_callit_upgrade.sql"), "or (true", "round21"),
-    ("an event shows the crowd's call when only two have called it", "sqlfn", ("create or replace function private.call_view", "(select count(*) from public.call_picks n where n.code = c.code) >= 10", "20261114000003_callit_upgrade.sql"), "true", "round21"),
-    ("the maker can't change their own call", JS, 'd.open === false ? null : h("button", { class: "ru-btn", type: "button", "data-act": "call-change"', 'd.open === false || d.mine ? null : h("button", { class: "ru-btn", type: "button", "data-act": "call-change"', "round21"),
+    ("an event shows the crowd's call before you've made yours", "sqlfn", ("create or replace function private.call_view", "or (exists (select 1 from public.call_picks m where m.code = c.code and m.dev = p_dev)", "20261126000001_callit_weekly.sql"), "or (true", "round21"),
+    ("an event shows the crowd's call when only two have called it", "sqlfn", ("create or replace function private.call_view", "(select count(*) from public.call_picks n where n.code = c.code) >= 10", "20261126000001_callit_weekly.sql"), "true", "round21"),
+    # (Round 24 retired "the maker can't change their own call": no one can change a call now; "a call can be changed after it's locked" holds the new rule.)
     ("a decided call no longer scores your call row by row", JS, "const pts = d.settled && d.myOrd && d.result ? rowPoints(d.myOrd, d.result) : null", "const pts = null", "round21"),
     ("a result you've opened still says Results are in", JS, "    if (d.settled) seen(this.st, d.code);", "", "round21"),
     ("the results message forgets who called it best", JS, 'best ? tx("{name} called it best"', 'false ? tx("{name} called it best"', "round21"),
     ("today's link no longer names its category", JS, '(deck.id ? tail2 : "")', '""', "round21"),
-    ("the events' questions are white on white again", CSS, '.ru-rvrow, .ru-event, .ru-bestcard, .ru-pgame {', '.ru-rvrow, .ru-bestcard, .ru-pgame {', "contrast"),
+    ("the events' questions are white on white again", CSS, '.ru-rvrow, .ru-event, .ru-bestcard, .ru-pgame, .ru-callres {', '.ru-rvrow, .ru-bestcard, .ru-pgame, .ru-callres {', "contrast"),
     ("the fire has no side tongues", JS, '    if (k < 0.02) return [];\n    return TONGUE.map((g) => {', '    if (k < 2) return [];\n    return TONGUE.map((g) => {', "fire"),
     ("the fire's dark outline is back", JS, 'x.strokeStyle = f.ash > 0.6 ? "rgba(255,255,255,0.55)" : "#FFFFFF";', 'x.strokeStyle = "rgb(43,11,51)";', "fire"),
     ("the frozen fire shows no count", JS, 'T.Flame.icon("frozen", size, 1).el, h("em", { text: "\\u00d7" + n }));', 'T.Flame.icon("frozen", size, 1).el, h("em", { text: "" }));', "streak"),

@@ -41,7 +41,7 @@ keeps every game you play, alone or with friends, with your bests; the tiles you
 WITH FRIENDS
 - Play together: send a link and play live with friends. Highest score wins.
 - Know me: put your favourites in order. Find out which friend knows you best.
-- Call it: make your prediction for the league table or the box office. Find out which friend was right.
+- Call it: new predictions every week on the biggest films, sport and tech. Lock in your call before the timer runs out, then see who called it right on the leaderboard.
 - Challenge a friend to the same tiles you played.
 
 No ads. No account needed. Plays offline.

@@ -775,6 +775,37 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-event > b { font-weight: 900; font-size: 18px; line-height: 1.15; }
 .ru-event .go { display: flex; align-items: center; gap: 4px; font-weight: 800; font-size: 14.5px; color: var(--ru-accent); }
 .ru-event.done { opacity: 0.85; }
+/* Round 24: Call it every week: the time left on every card (red under a day), the week line, the leaderboard card, past
+   calls smaller, the live timer on a call's page, the lock-in sheet, the result card, the leaderboard page. */
+.ru-ctime { flex: none; padding: 3px 9px; border-radius: 999px; background: var(--ru-soft); color: var(--ru-ink); font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+.ru-ctime.soon { background: #FFE1DE; color: #A3201B; }
+.ru-ctime.done, .ru-ctime.shut, .ru-ctime.off { background: transparent; padding-inline: 0; color: var(--ru-muted); }
+.ru-callweek { margin: -4px 0 0; }
+.ru-callboard { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 16px; border: 0; border-radius: 18px; background: #FFD23F; color: #17122B; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 4px 0 #C99A00; }
+.ru-callboard .tx { flex: 1; display: flex; flex-direction: column; min-width: 0; } .ru-callboard b { font-weight: 900; font-size: 17px; } .ru-callboard small { font-weight: 700; font-size: 13.5px; }
+.ru-event.past { padding: 11px 16px; gap: 5px; } .ru-event.past > b { font-size: 15.5px; }
+.ru-event .go.ok, .ru-event.locked .go { color: #0F7A4E; }
+.ru-pastcalls { margin: 10px 0 -2px; }
+.ru-event .chip[data-topic="tennis"] { background: #C2D82E; color: #17122B; } .ru-event .chip[data-topic="tech"] { background: #2366C2; color: #FFFFFF; }
+.ru-event .chip[data-topic="awards"] { background: #FFD23F; color: #17122B; } .ru-event .chip[data-topic="music"] { background: #C8197A; color: #FFFFFF; }
+.ru-event .chip[data-topic="games"] { background: #7C3AED; color: #FFFFFF; } .ru-event .chip[data-topic="sport"] { background: #C2410C; color: #FFFFFF; }
+.ru-ctimer { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 10px 14px; border-radius: 16px; background: var(--ru-page-deep); color: var(--ru-on-page); text-align: center; }
+.ru-ctimer span, .ru-ctimer small { font-weight: 700; font-size: 13px; opacity: 0.85; } .ru-ctimer b { font-weight: 900; font-size: 24px; font-variant-numeric: tabular-nums; }
+.ru-ctimer.soon b { color: #FFD23F; }
+.ru-lockorder { margin: 2px 0 0; padding: 10px 14px 10px 34px; border-radius: 14px; background: var(--ru-soft); font-weight: 800; font-size: 15px; line-height: 1.5; }
+.ru-lockask .ru-fp-sub { margin: 0; }
+.ru-lockedline { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.ru-callres { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px; border-radius: 18px; background: var(--ru-surface); color: var(--ru-ink); text-align: center; }
+.ru-callres .k { font-weight: 800; font-size: 14px; color: var(--ru-muted); } .ru-callres.ok .k { color: #0F7A4E; }
+.ru[data-theme="dark"] .ru-callres.ok .k, .ru[data-theme="dark"] .ru-event .go.ok, .ru[data-theme="dark"] .ru-event.locked .go { color: #5DD6A0; }
+.ru-callres small { font-weight: 700; font-size: 13px; color: var(--ru-muted); }
+.ru-callsrc { margin: -2px 0 0; text-align: center; }
+.ru-board { display: flex; flex-direction: column; gap: 12px; } .ru-board[aria-busy="true"] { min-height: 160px; }
+.ru-boardme { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px; border-radius: 20px; background: #FFD23F; color: #17122B; text-align: center; box-shadow: 0 4px 0 #C99A00; }
+.ru-boardme span, .ru-boardme small { font-weight: 700; font-size: 13.5px; } .ru-boardme b { font-weight: 900; font-size: 22px; }
+.ru-boardme.empty b { font-size: 17px; }
+.ru-boardseg { background: var(--ru-page-deep); } .ru-boardseg button { color: var(--ru-on-page); }
+.ru-boardseg button[aria-checked="true"] { background: #FFFFFF; color: #17122B; }
 .ru-allcalls { display: flex; flex-direction: column; gap: 8px; }
 .ru-allcalls .sc.ord { font-weight: 600; font-size: 12.5px; white-space: normal; text-align: right; }
 .ru-row.hot { background: #FFF4D1; }
@@ -874,6 +905,7 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-event .pics { display: flex; gap: 0; margin: 2px 0 0; }
 .ru-event .pics .ru-cpic { width: 46px; height: 34px; border-radius: 9px; margin-left: -8px; box-shadow: 0 0 0 2.5px #FFFFFF; }
 .ru-event .pics .ru-cpic:first-child { margin-left: 0; }
+.ru-event .pics .ru-cpic.mono { margin-left: 4px; } .ru-event .pics .ru-cpic.mono:first-child { margin-left: 0; } /* letters never half hidden (Round 24) */
 .ru-photocred { display: block; margin: 12px auto 0; font-size: 13px; }
 .ru-credits { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .ru-credits li { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 16px; background: var(--ru-surface); color: var(--ru-card-ink); }

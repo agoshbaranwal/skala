@@ -125,7 +125,8 @@
     ipl2027: () => tx("IPL 2027: who finishes highest in the league?"),
     films2026: () => tx("Which makes the most worldwide by 31 January 2027?")
   };
-  const TOPIC = { football: () => tx("Football"), cricket: () => tx("Cricket"), films: () => tx("Films") };
+  const TOPIC = { football: () => tx("Football"), cricket: () => tx("Cricket"), films: () => tx("Films"), tennis: () => tx("Tennis"),
+    tech: () => tx("Tech"), awards: () => tx("Awards"), music: () => tx("Music"), games: () => tx("Games"), sport: () => tx("Sport") };
   /* Pictures on Call it (Round 21, his pick A, 14 Nov 2026: "real life most relevant images ... free-licence photos").
    * Every club and team: a free-licence photo of its home ground, its two colours and its short code; every film: a free
    * photo of its lead actor. Never a crest, a logo or a poster (Google Play names team logos as a common violation).
@@ -169,24 +170,128 @@
   const PREVIEW_ONLY = ["Can you guess {name}'s {what}?"]; // i18n-keys
   void PREVIEW_ONLY;
   T._.eventQ = (code) => (EVENT_Q[code] ? EVENT_Q[code]() : null); // for History (Round 22)
-  const qOf = (d) => (d.kind === "event" && EVENT_Q[d.code] ? EVENT_Q[d.code]() : d.q);
+  // Round 24: a weekly event brings its question in every language from the server (qx), so a new week needs no new app.
+  const lang = () => (root.TriviwI18n && root.TriviwI18n.lang) || "en";
+  const qOf = (d) => (d.kind === "event" ? (d.qx && d.qx[lang()]) || (EVENT_Q[d.code] ? EVENT_Q[d.code]() : d.q) : d.q);
+
+  // ---- Round 24 (25 Nov 2026), his words: "call it should show a timer. And it should renew weekly. And make a
+  // leaderboard of people who called it right and how many. Make it such that once people make the call, they cant change
+  // it." The time left, as a card says it and live on the call's page; the week; the lock-in step; the leaderboard.
+  const msLeft = (d) => (d.closes ? Date.parse(d.closes) - Date.now() : Infinity);
+  const leftShort = (ms) => (ms >= 864e5 ? plural(Math.floor(ms / 864e5), "day left", "days left")
+    : ms >= 36e5 ? tx("{n} h left", { n: Math.floor(ms / 36e5) }) : tx("{n} min left", { n: Math.max(1, Math.ceil(ms / 6e4)) }));
+  const clock = (ms) => { const t = Math.max(0, Math.floor(ms / 1000)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+  // A date in the player's language: a result day ("2026-12-07") is a calendar day, read in UTC so it never slips a day.
+  const dateOf = (iso, time) => {
+    try { return new Date(iso).toLocaleString(lang() === "en" ? "en-GB" : lang(), time ? { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" } : { day: "numeric", month: "short", timeZone: "UTC" }); }
+    catch (e) { return String(iso).slice(0, 10); }
+  };
+  // Week 1 is the week of Monday 30 Nov 2026, the first of the weekly calls.
+  const weekNo = () => Math.floor((Date.now() - Date.UTC(2026, 10, 30)) / 6048e5) + 1;
+  const timerChip = (d) => {
+    if (d.void) return h("span", { class: "ru-ctime off", text: tx("Called off") });
+    if (d.settled) return h("span", { class: "ru-ctime done", text: tx("Decided") });
+    const ms = msLeft(d);
+    if (d.open && ms !== Infinity) return h("span", { class: "ru-ctime" + (ms < 864e5 ? " soon" : ""), text: leftShort(ms) });
+    if (!d.open && d.closes) return h("span", { class: "ru-ctime shut", text: d.resultOn ? tx("Result on {date}", { date: dateOf(d.resultOn) }) : tx("Calls have closed") });
+    return null;
+  };
+  // On the call's page: the time left, counting down; in the last hour, every second.
+  const liveTimer = (d) => {
+    if (!d.open || !d.closes) return lockNote(d);
+    const big = h("b"), box = h("div", { class: "ru-ctimer", role: "timer" }, h("span", { text: tx("Calls close in") }), big,
+      h("small", { text: tx("Closes {when}", { when: dateOf(d.closes, true) }) }));
+    const tick = () => {
+      if (box.dataset.on && !box.isConnected) return;
+      box.dataset.on = "1";
+      const ms = msLeft(d);
+      if (ms <= 0) { big.textContent = tx("Calls have closed"); box.classList.add("shut"); return; }
+      box.classList.toggle("soon", ms < 864e5);
+      big.textContent = ms >= 864e5 ? plural(Math.floor(ms / 864e5), "day", "days") + " " + tx("{n} h", { n: Math.floor((ms % 864e5) / 36e5) })
+        : ms >= 36e5 ? tx("{h} h {m} min", { h: Math.floor(ms / 36e5), m: Math.floor((ms % 36e5) / 6e4) }) : clock(ms);
+      setTimeout(tick, ms < 36e5 ? 1000 : 20000);
+    };
+    tick();
+    return box;
+  };
+  // "Lock it in": one step between a call and its being final, with the order to check (Superbru's two-step lock, the
+  // pattern prediction players know). Nothing is sent until "Lock it in".
+  App.prototype.lockAsk = function (names, yes) {
+    const go = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "lock-yes", text: tx("Lock it in") });
+    const back = h("button", { class: "ru-link ru-sheetalt", type: "button", "data-act": "lock-no", text: tx("Go back") });
+    const panel = h("section", { class: "ru-sheet ru-lockask", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-lock-title" },
+      h("div", { class: "grab", "aria-hidden": "true" }),
+      h("h2", { id: "ru-lock-title", text: tx("Lock in your call?") }),
+      h("ol", { class: "ru-lockorder" }, names.map((n) => h("li", { text: n }))),
+      h("p", { class: "ru-fp-sub", text: tx("You can't change it after this") }),
+      go, back);
+    const close = this.overlay(panel, null, false);
+    back.addEventListener("click", () => close());
+    go.addEventListener("click", () => { close(); yes(); });
+    go.focus({ preventScroll: true });
+  };
   App.prototype.callHome = async function () {
     const events = h("div", { class: "ru-events", "aria-busy": "true" });
-    const Pp = this.callPhotos();
+    const boardSub = h("small", { text: tx("See who called it right") });
+    const wk = weekNo();
     this.page("call-home", "friends", [
       pageHead(tx("Call it"), () => this.friends()),
+      h("p", { class: "ru-sub ru-callweek", text: wk > 0 ? tx("Week {n} · new calls every Monday", { n: wk }) : tx("New calls every Monday") }),
+      h("button", { class: "ru-callboard", type: "button", "data-act": "call-board", onclick: () => this.callBoard("week") },
+        h("span", { class: "tx" }, h("b", { text: tx("Leaderboard") }), boardSub), icon(PATH.next, 18, "currentColor", 2.6)),
       events,
       h("button", { class: "ru-btn ru-btn-friend", type: "button", "data-act": "call-own", text: tx("Make your own call"), onclick: () => this.callMake() })
     ]);
-    const r = this.cloud ? await this.cloud.rpc("get_events", { dev: this.dev() }) : { ok: false };
+    const Pp = this.callPhotos();
+    const [r, b] = this.cloud ? await Promise.all([this.cloud.rpc("get_events", { dev: this.dev(), region: this.inIndia && this.inIndia() ? "IN" : "" }),
+      this.cloud.rpc("call_board", { dev: this.dev(), scope: "all" })]) : [{ ok: false }, { ok: false }];
     const P = this.photosNow = await Pp;
     events.removeAttribute("aria-busy");
+    const me = b.ok && b.data && b.data.me;
+    if (me) boardSub.textContent = tx("You: {n} right", { n: me.right }) + " · " + tx("Number {r} of {n} players", { r: me.rank, n: b.data.of });
     if (!r.ok || !Array.isArray(r.data)) { events.replaceChildren(); return; }
-    events.replaceChildren(...r.data.map((d) => h("button", { class: "ru-event" + (d.settled ? " done" : ""), type: "button", "data-call": d.code, onclick: () => this.callShow(d) },
-      h("span", { class: "top" }, d.topic && TOPIC[d.topic] ? h("span", { class: "chip", "data-topic": d.topic, text: TOPIC[d.topic]() }) : null, lockNote(d, true)),
+    const past = (d) => d.settled || d.void;
+    const status = (d) => {
+      if (d.void) return tx("Nobody scores");
+      if (d.settled) {
+        const mine = (d.table || []).find((t) => t.me);
+        return mine ? (d.calledRight ? tx("You called it right") : tx("Not this time")) + " · +" + mine.points : tx("How it ended");
+      }
+      if (d.myOrd) return tx("Locked");
+      return d.open ? tx("Lock my call") : tx("Calls have closed");
+    };
+    const card = (d) => h("button", { class: "ru-event" + (past(d) ? " done past" : "") + (d.myOrd && !past(d) ? " locked" : ""), type: "button", "data-call": d.code, onclick: () => this.callShow(d) },
+      h("span", { class: "top" }, d.topic && TOPIC[d.topic] ? h("span", { class: "chip", "data-topic": d.topic, text: TOPIC[d.topic]() }) : null, timerChip(d)),
       h("b", { text: qOf(d) }),
-      Array.isArray(d.items) && d.items.length ? h("span", { class: "pics", "aria-hidden": "true" }, d.items.slice(0, 6).map((n) => callPic(P, n))) : null,
-      h("span", { class: "go" }, d.settled ? tx("How it ended") : d.myOrd ? tx("Your call") : d.open === false ? tx("Calls have closed") : tx("Lock my call"), icon(PATH.next, 16, "currentColor", 2.6)))));
+      !past(d) && Array.isArray(d.items) && d.items.length ? h("span", { class: "pics", "aria-hidden": "true" }, d.items.slice(0, 6).map((n) => callPic(P, n))) : null,
+      h("span", { class: "go" + (d.settled && d.calledRight ? " ok" : "") }, status(d), icon(PATH.next, 16, "currentColor", 2.6)));
+    const now = r.data.filter((d) => !past(d)), done = r.data.filter(past).slice(0, 8);
+    events.replaceChildren(...now.map(card), done.length ? h("h2", { class: "ru-label ru-pastcalls", text: tx("Past calls") }) : null, ...done.map(card));
+  };
+  // The leaderboard (his pick A, 25 Nov 2026): your place among everyone, your friends by name; never a stranger's name.
+  App.prototype.callBoard = async function (scope) {
+    const body = h("div", { class: "ru-board", "aria-busy": "true" });
+    const tab = (k, label) => h("button", { type: "button", role: "radio", "aria-checked": String(k === scope), "data-scope": k, onclick: () => (k === scope ? null : this.callBoard(k)) }, label);
+    this.page("call-board", "friends", [
+      pageHead(tx("Leaderboard"), () => this.callHome()),
+      h("div", { class: "ru-seg ru-boardseg", role: "radiogroup", "aria-label": tx("Leaderboard") }, tab("week", tx("This week")), tab("all", tx("All time"))),
+      body
+    ]);
+    const r = this.cloud ? await this.cloud.rpc("call_board", { dev: this.dev(), scope: scope }) : { ok: false };
+    body.removeAttribute("aria-busy");
+    if (!r.ok || !r.data) { body.replaceChildren(h("p", { class: "ru-sub", text: offline() })); return; }
+    const x = r.data, me = x.me;
+    const top = me ? Math.max(1, Math.ceil((100 * me.rank) / Math.max(1, x.of))) : null;
+    body.replaceChildren(
+      me ? h("div", { class: "ru-boardme" }, h("span", { text: tx("Your place among everyone") }), h("b", { text: tx("Number {r} of {n} players", { r: me.rank, n: x.of }) }),
+        h("small", { text: [tx("{n} right@@calls", { n: me.right }), tx("{n} points", { n: me.points }), x.of >= 20 && top <= 50 ? tx("Top {p}%", { p: top }) : null].filter(Boolean).join(" · ") }))
+        : h("div", { class: "ru-boardme empty" }, h("b", { text: scope === "week" ? tx("No results for you yet this week") : tx("No results for you yet") })),
+      h("h2", { class: "ru-label", text: tx("Your friends") }),
+      x.friends.filter((f) => !f.me).length
+        ? h("ol", { class: "ru-board-list" }, x.friends.map((f, i) => h("li", { class: f.me ? "me" : null }, h("span", { class: "n", text: String(i + 1) }),
+          h("b", { text: f.me ? tx("You") : f.name }), h("span", { class: "sc", text: tx("{n} right@@calls", { n: f.right }) }))))
+        : h("p", { class: "ru-small ru-boardnone", text: x.friendCount ? tx("Your friends haven't been scored yet") : tx("Play with a friend to see them here") })
+    );
   };
   App.prototype.callMake = function (draft) {
     const d = draft || { q: "", items: ["", "", "", ""], closes: "" };
@@ -218,10 +323,13 @@
     const P = this.photosNow = this.photosNow || await this.callPhotos();
     const name = this.nameBox(), err = h("p", { class: "ru-err", role: "status" });
     let picked = null;
-    const make = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "call-make", text: tx("Lock my call"), disabled: true, onclick: async () => {
+    const make = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "call-make", text: tx("Lock my call"), disabled: true, onclick: () => {
       const n = name.value.trim().slice(0, 20);
       if (!picked) return;
       if (!n) { err.textContent = tx("Type your first name"); name.focus(); return; }
+      this.lockAsk(picked.map((i) => x.items[i]), () => send(n));
+    } });
+    const send = async (n) => {
       this.st.set("fname", n);
       make.disabled = true;
       const r = this.cloud ? await this.cloud.rpc("create_call", { q: x.q, items: x.items, dev: this.dev(), name: n, ord: picked, closes: x.closes ? new Date(x.closes).toISOString() : null }) : { ok: false };
@@ -231,7 +339,7 @@
       if (this.histPatch) this.histPatch((y) => y.m === "call" && y.cc === r.data.code, { m: "call", cc: r.data.code, q: r.data.q, f: 1 }, true); // Round 22
       this.note("play", "call", null);
       this.callShow(r.data);
-    } });
+    };
     this.page("call-make", "friends", [
       pageHead(tx("Call it"), () => this.callMake({ q: x.q, items: x.items.concat(Array(Math.max(0, 4 - x.items.length)).fill("")), closes: x.closes })),
       h("h2", { class: "ru-x-h", text: x.q }),
@@ -285,14 +393,22 @@
     if (d.settled) seen(this.st, d.code);
     if (pts && this.histPatch) this.histPatch((y) => y.m === "call" && y.cc === d.code, { pts: total, most: d.most }); // Round 22: History shows the points
     let body;
-    if (d.settled) {
+    if (d.void) {
+      body = [h("div", { class: "ru-callres off" }, h("span", { class: "k", text: tx("Called off") }), h("small", { text: tx("Nobody scores") })),
+        d.myOrd ? h("p", { class: "ru-sub", text: tx("Your call") }) : null, d.myOrd ? order(d.myOrd) : null];
+    } else if (d.settled) {
       const mine = (d.table || []).find((t) => t.me);
       body = [
+        // Round 24: an event opens on its verdict (called right or not, the points, how many of everyone called it right and
+        // your place), then how it ended, its source and your call row by row.
+        ev && mine ? h("div", { class: "ru-callres" + (d.calledRight ? " ok" : "") }, h("span", { class: "k", text: d.calledRight ? tx("You called it right") : tx("Not this time") }),
+          h("div", { class: "ru-x-big", text: tx("{a} of {b} points", { a: mine.points, b: d.most }) }),
+          h("small", { text: [d.rightPct != null ? tx("{p}% of players called it right", { p: d.rightPct }) : null, d.rank ? tx("Number {r} of {n} players", { r: d.rank, n: d.count }) : null].filter(Boolean).join(" · ") })) : null,
         h("p", { class: "ru-sub", text: tx("How it ended") }), order(d.result),
+        d.source ? h("p", { class: "ru-small ru-callsrc", text: tx("Source: {source}", { source: d.source + (d.resultOn ? ", " + dateOf(d.resultOn) : "") }) }) : null,
         scored ? h("p", { class: "ru-sub", text: tx("Your call") }) : null, scored,
-        // An event: your points and your place among everyone who called it; a friends' call: the whole table.
-        ev ? (mine ? h("div", { class: "ru-x-center ru-callmine" }, h("div", { class: "ru-x-big", text: tx("{a} of {b} points", { a: mine.points, b: d.most }) }),
-          d.rank ? h("p", { class: "ru-sub", text: tx("Number {r} of {n} players", { r: d.rank, n: d.count }) }) : null) : null)
+        // A friends' call: the whole table.
+        ev ? null
           : [h("h2", { class: "ru-x-h", text: tx("Who called it best") }),
             h("ol", { class: "ru-board-list" }, (d.table || []).map((t, i) => h("li", { class: t.me ? "me" : null }, h("span", { class: "n", text: String(i + 1) }), h("b", { text: t.me ? tx("You") : t.name }), h("span", { class: "sc", text: tx("{a} of {b} points", { a: t.points, b: d.most }) }))))],
         ev ? crowd(d, P) : null,
@@ -300,22 +416,22 @@
         // A slip when entering the result can be put right for a day (the server holds the 24 hours).
         d.fixable ? h("button", { class: "ru-link", type: "button", "data-act": "call-fix", text: tx("Fix the result"), onclick: () => this.callResult(d) }) : null];
     } else if (d.myOrd) {
+      // Round 24: a call is final once it's made (his rule): it says so, with when the result comes.
       body = [
-        h("p", { class: "ru-sub", text: tx("Your call") }), order(d.myOrd),
+        h("p", { class: "ru-sub ru-lockedline" }, icon(PATH.lock, 15, "currentColor", 2.6), h("span", { text: tx("Your call") + " · " + tx("Locked") + (d.resultOn ? " · " + tx("Result on {date}", { date: dateOf(d.resultOn) }) : "") })),
+        order(d.myOrd),
         everyone(d, P),
         ev ? null : h("p", { class: "ru-small", text: tx("Called by {names}", { names: d.names.map((x) => x.me ? tx("you") : x.name).join(", ") }) }),
         ev && d.count >= 5 ? h("p", { class: "ru-small", "data-act": "call-count", text: plural(d.count, "player has called it", "players have called it") }) : null,
         h("div", { class: "ru-x-buttons" }, send,
-          d.mine ? h("button", { class: "ru-btn", type: "button", "data-act": "call-result", text: tx("Enter the result"), onclick: () => this.callResult(d) }) : null,
-          // The maker can change their own call while calls are open, like everyone else (it was missing before Round 21).
-          d.open === false ? null : h("button", { class: "ru-btn", type: "button", "data-act": "call-change", text: tx("Change my call"), onclick: () => this.callPick(d) }))];
+          d.mine ? h("button", { class: "ru-btn", type: "button", "data-act": "call-result", text: tx("Enter the result"), onclick: () => this.callResult(d) }) : null)];
     } else if (d.open === false) {
       // Calls have closed and this friend never called it: who did, and their own call next time.
       body = [
         everyone(d, P) || (ev ? null : h("p", { class: "ru-small", text: tx("Called by {names}", { names: d.names.map((x) => x.name).join(", ") }) })),
         h("div", { class: "ru-x-buttons" }, h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "call-new", text: tx("Make a new call"), onclick: () => this.callMake() }))];
     } else return this.callPick(d);
-    this.page("callit", "friends", [pageHead(tx("Call it"), () => (d.kind === "event" ? this.callHome() : this.friends())), h("h2", { class: "ru-x-h ru-callq", text: qOf(d) }), lockNote(d), body,
+    this.page("callit", "friends", [pageHead(tx("Call it"), () => (d.kind === "event" ? this.callHome() : this.friends())), h("h2", { class: "ru-x-h ru-callq", text: qOf(d) }), d.settled || d.void ? null : liveTimer(d), body,
       d.items.some((n) => P.map.has(String(n).toLowerCase())) ? photoLine(this) : null,
       d.kind === "event" || d.mine ? null : this.reportLink("call", d.code)]);
   };
@@ -323,25 +439,29 @@
     const P = this.photosNow = this.photosNow || await this.callPhotos();
     const name = this.nameBox(), err = h("p", { class: "ru-err", role: "status" });
     let picked = null;
-    const lock = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "call-lock", text: tx("Lock my call"), disabled: true, onclick: async () => {
+    const lock = h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "call-lock", text: tx("Lock my call"), disabled: true, onclick: () => {
       const n = name.value.trim().slice(0, 20);
       if (!picked) return;
       if (!n) { err.textContent = tx("Type your first name"); name.focus(); return; }
+      this.lockAsk(picked.map((i) => d.items[i]), () => send(n));
+    } });
+    const send = async (n) => {
       this.st.set("fname", n);
       lock.disabled = true;
       const r = await this.cloud.rpc("pick_call", { code: d.code, dev: this.dev(), name: n, ord: picked });
       lock.disabled = false;
+      if (!r.ok && r.error === "taken") { this.openCall(d.code); return; } // already called from this phone: show that call
       if (!r.ok) { err.textContent = r.error === "closed" ? tx("It's already decided") : r.error === "locked" ? tx("Calls have closed") : offline(); return; }
       keep(this.st, "calls", Object.assign({}, (this.st.get("calls", []).find((x) => x.code === d.code) || {}), { code: d.code, q: d.q }));
       if (this.histPatch) this.histPatch((y) => y.m === "call" && y.cc === d.code, { m: "call", cc: d.code, q: qOf(d), ev: d.kind === "event" ? 1 : undefined, f: 1 }, true); // Round 22
       this.note("play", "call", null);
       this.callShow(r.data);
-    } });
+    };
     this.page("callit", "friends", [
       pageHead(tx("Call it"), () => (d.kind === "event" ? this.callHome() : this.friends())),
       d.kind === "event" ? null : h("div", { class: "ru-x-banner", text: tx("{name} asks", { name: d.maker }) }),
       h("h2", { class: "ru-x-h ru-callq", text: qOf(d) }),
-      lockNote(d),
+      liveTimer(d),
       h("p", { class: "ru-sub", text: tx("Your call: tap them in the order you think it ends") }),
       ranker(d.items, (order) => { picked = order; lock.disabled = !order; }, null, true, (i) => callPic(P, d.items[i])),
       name, err, lock,

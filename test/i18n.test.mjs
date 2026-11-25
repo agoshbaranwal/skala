@@ -62,12 +62,14 @@ for (const lang of LANGS) {
       // Round 21: the same word in many languages (French "Excellent", "Source"; Dutch "Perfect"; "Spam" everywhere).
       "Spam", "Source", "Excellent", "Perfect",
       // and the cookie card: "Cookies" (German, Spanish, French, Dutch, Portuguese), "Privacy" (Italian, Dutch).
-      "Cookies", "Privacy"]);
+      "Cookies", "Privacy",
+      // Round 24: Call it's topics and times: "Tech" (German, Dutch), "Awards" (Dutch), French "{n} points" and "{h} h {m} min".
+      "Tech", "Awards", "Tennis", "{n} points", "{h} h {m} min"]);
     for (const k of keys) {
       if (k.kind !== "text" && k.kind !== "rich") continue;
       const v = d.ui[k.key];
       if (typeof v !== "string") continue;
-      if (/[.。]\s*$/.test(v) && !/\b(Chr|etc)\.$/.test(v)) bad.push(k.key + " -> " + v);
+      if (/[.。]\s*$/.test(v) && !/\b(Chr|etc|Std|Min)\.$/.test(v)) bad.push(k.key + " -> " + v); // an abbreviation's dot (German "Std.", "Min.") is not a full stop
       if (v === k.key.split("@@")[0] && /[a-z]{3}/.test(v) && !same.has(k.key)) bad.push("still English: " + v);
     }
     // Plenty of everyday words are spelled the same in English (Action, Mode, Olives): a lot of them at once is what would be wrong.

@@ -67,7 +67,7 @@ fs.writeFileSync("api/names.json", JSON.stringify(Object.fromEntries(allDecks.ma
 // A planted mistake (test/final.py faults) may add a few bytes to a file at its limit: 2 KB of slack for that build only.
 const slack = process.env.FAULT_BUILD ? 2048 : 0;
 for (const [name, text, max0, maxGz0] of [["rankup.js", js, 570 * 1024, 170 * 1024], // 520 KB since Round 10 (the category icons); 570/170 since Round 17: three friend games (src/party.js)
-   ["rankup.css", css, 140 * 1024, 30 * 1024] /* minified since Round 19 */, ["decks.json", decks, 2 * 1024 * 1024, 400 * 1024]]) {
+   ["rankup.css", css, 150 * 1024, 30 * 1024] /* minified since Round 19; raw 140 -> 150 KB in Round 24 (Call it every week): the gzip size, what a phone downloads, keeps its 30 KB */, ["decks.json", decks, 2 * 1024 * 1024, 400 * 1024]]) {
   const max = max0 + slack, maxGz = maxGz0 + slack;
   if (Buffer.byteLength(text) > max) { console.error("build refused: dist/" + name + " is " + (Buffer.byteLength(text) / 1024).toFixed(0) + " KB, over " + max / 1024 + " KB"); process.exit(1); }
   const gz = zlib.gzipSync(text).length;

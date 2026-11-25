@@ -82,6 +82,7 @@
   // Small drawings for the pages around the game.
   const PATH = {
     home: "M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z",
+    lock: "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3",
     book: "M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 19V5M9 8h7M9 12h5",
     user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
     gear: "M19.70 12.00L22.15 12.96L21.75 15.00L19.11 14.95L17.44 17.44L18.50 19.86L16.77 21.01L14.95 19.11L12.00 19.70L11.04 22.15L9.00 21.75L9.05 19.11L6.56 17.44L4.14 18.50L2.99 16.77L4.89 14.95L4.30 12.00L1.85 11.04L2.25 9.00L4.89 9.05L6.56 6.56L5.50 4.14L7.23 2.99L9.05 4.89L12.00 4.30L12.96 1.85L15.00 2.25L14.95 4.89L17.44 6.56L19.86 5.50L21.01 7.23L19.11 9.05ZM12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z",
@@ -549,6 +550,7 @@
   App.prototype.dailyDeck = function (day) { return E.dailyDeck(this.decks, day); };
   // A player in India: the phone's time zone, or a language set for India (en-IN, hi-IN).
   const INDIA_ONLY = ["bollywood"];
+  App.prototype.inIndia = function () { return inIndia(); }; // Call it's India-only events (Round 24)
   function inIndia() {
     try { if (/^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || "")) return true; } catch (e) { /* no time zone: the languages decide */ }
     return ((root.navigator && navigator.languages) || []).some((l) => /-IN$/i.test(l));

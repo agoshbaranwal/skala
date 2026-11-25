@@ -67,6 +67,7 @@
   .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; border-radius: 10px; padding: 7px 10px; font-size: 13px; line-height: 1.4; white-space: nowrap; transform: translate(-50%, -100%); display: none; z-index: 2; }
   .note { font-size: 13.5px; }
   .events { display: flex; flex-direction: column; gap: 14px; }
+  .ev.needs { outline: 2px solid #E5484D; outline-offset: 6px; border-radius: 6px; } .note.need { color: #A3201B; font-weight: 600; }
   .ev { display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--soft); }
   .ev:last-child { border-bottom: 0; padding-bottom: 0; }
   .evhead { display: flex; flex-direction: column; gap: 2px; }
@@ -307,18 +308,24 @@
         el("button", { type: "button", class: "ghost", "data-act": "mine", text: left ? "Count it again" : "Don't count this device", onclick: async () => { await drawMine(!left); show(); } }));
     };
     drawMine();
-    // 10. Call it's ready-made events (Round 19): once one is decided, its result is entered here, once, for everyone.
+    // 10. Call it's ready-made events (Round 19; Round 24: every week, entered by the helper on the Mac). What needs you
+    // comes first: a result the helper couldn't settle (sources disagree, the figure isn't final yet). A result can be put
+    // right for 24 hours; an event that can't be decided is called off (nobody scores).
     const evBox = el("div", { class: "card events" }, el("p", { class: "note", text: "Loading…" }));
-    const events = [el("h2", { text: "Call it events" }), el("p", { class: "note", text: "When an event is decided, tap its options in the order it ended, then save. Everyone's calls are scored at once." }), evBox];
+    const helperLine = el("p", { class: "note", "data-helper": "" });
+    const events = [el("h2", { text: "Call it events" }), el("p", { class: "note", text: "The helper on your Mac enters results and writes the coming weeks' calls, once a day. Anything it couldn't settle shows here first, marked Needs you: tap the options in the order it ended, then save." }), helperLine, evBox];
     (async () => {
-      const rr = await call("get_events", { dev: "" });
+      const [rr, hr] = await Promise.all([call("events_admin", { secret: keyIn.value }), call("helper_status", { secret: keyIn.value })]);
       const list = rr && rr.ok ? await rr.json() : null;
+      const hs = hr && hr.ok ? await hr.json() : null;
+      const ago = hs && hs.at ? Math.round((Date.now() - Date.parse(hs.at)) / 36e5) : null;
+      helperLine.textContent = hs && hs.at ? "Helper last ran " + new Date(hs.at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + (hs.note ? ": " + hs.note : "") + (ago > 50 ? " (more than two days ago: is the Mac asleep or off?)" : "") : "The helper hasn't run yet.";
       if (!Array.isArray(list)) { evBox.replaceChildren(el("p", { class: "note", text: "Couldn't load the events." })); return; }
-      evBox.replaceChildren(...list.map((e) => {
-        const when = e.closes ? new Date(e.closes).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
-        const head = el("div", { class: "evhead" }, el("b", { text: e.q }), el("small", { text: (e.settled ? "Decided" : e.open ? "Calls close " + when : "Calls closed " + when) + " · " + e.count + (e.count === 1 ? " call" : " calls") }));
-        if (e.settled) return el("div", { class: "ev", "data-ev": e.code }, head, el("p", { class: "note", text: "Result: " + (e.result || []).map((i, k) => (k + 1) + ". " + e.items[i]).join("  ") }));
-        const order = [], picks = el("div", { class: "evpicks" }), save = el("button", { type: "button", class: "ghost", "data-act": "ev-save", text: "Save the result", disabled: "" });
+      const day = (t, y) => (t ? new Date(t).toLocaleString("en-GB", y ? { day: "numeric", month: "short", year: "numeric" } : { day: "numeric", month: "short" }) : "");
+      const now = Date.now(), state = (e) => (e.void ? 4 : e.result ? (e.fixable ? 3 : 5) : e.needs ? 0 : e.closes && Date.parse(e.closes) <= now ? 1 : e.opens && Date.parse(e.opens) > now ? 6 : 2);
+      const label = ["Needs you", "Waiting for its result", "Open", "Decided (can be fixed today)", "Called off", "Decided", "Opens later"];
+      const picker = (e, verb) => {
+        const order = [], picks = el("div", { class: "evpicks" }), save = el("button", { type: "button", class: "ghost", "data-act": "ev-save", text: verb, disabled: "" });
         const draw = () => {
           picks.replaceChildren(...e.items.map((it, i) => el("button", { type: "button", class: "evopt" + (order.indexOf(i) >= 0 ? " on" : ""), "data-i": String(i), text: (order.indexOf(i) >= 0 ? order.indexOf(i) + 1 + ". " : "") + it,
             onclick: () => { const k = order.indexOf(i); if (k >= 0) order.splice(k); else order.push(i); draw(); } })));
@@ -330,7 +337,25 @@
           if (res && res.ok) show(); else { save.textContent = "Couldn't save, try again"; save.removeAttribute("disabled"); }
         });
         draw();
-        return el("div", { class: "ev", "data-ev": e.code }, head, picks, save);
+        return [picks, save];
+      };
+      const off = (e) => el("button", { type: "button", class: "link", "data-act": "ev-void", text: "Call it off (nobody scores)", onclick: async (ev) => {
+        if (!confirm("Call off \u201c" + e.q + "\u201d? Nobody scores, and it can't be undone.")) return;
+        ev.currentTarget.textContent = "Calling off…";
+        const res = await call("void_event", { secret: keyIn.value, code: e.code });
+        if (res && res.ok) show(); else ev.currentTarget.textContent = "Couldn't, try again";
+      } });
+      evBox.replaceChildren(...list.slice().sort((a, b) => state(a) - state(b)).map((e) => {
+        const st = state(e);
+        const meta = [label[st], e.region === "IN" ? "India only" : null, st === 6 ? "opens " + day(e.opens) : null, e.closes && !e.result && !e.void ? "calls close " + day(e.closes, true) : null,
+          e.resultOn ? "result " + day(e.resultOn) : null, e.source ? "source " + e.source : null, e.count + (e.count === 1 ? " call" : " calls")].filter(Boolean).join(" · ");
+        const head = el("div", { class: "evhead" }, el("b", { text: e.q }), el("small", { text: meta }));
+        const parts = [head];
+        if (e.needs) parts.push(el("p", { class: "note need", text: "Needs you: " + e.needs }));
+        if (e.result) parts.push(el("p", { class: "note", text: "Result: " + e.result.map((i, k) => (k + 1) + ". " + e.items[i]).join("  ") }));
+        if (st === 0 || st === 1 || st === 3) parts.push(...picker(e, st === 3 ? "Fix the result" : "Save the result"));
+        if (st <= 2) parts.push(off(e));
+        return el("div", { class: "ev" + (st === 0 ? " needs" : ""), "data-ev": e.code }, ...parts);
       }));
     })();
     const rest = [el("h2", { text: "Your devices" }), mine,

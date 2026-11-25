@@ -1,0 +1,279 @@
+{
+ "note": "Call it's weekly calls (Round 24). Written ahead by hand for weeks 1-3; from week 4 the helper (scripts/callit-helper.mjs) adds each week's three. Every result is a strict order from one named source: no knockouts or award counts (ties). q is English (max 80); qx holds the other 12 languages; times are UTC. Facts checked 26 Nov 2026 by a second researcher (release dates by market, chart weeks, purses, fixtures); game2026 was replaced (its order would be known before it closed).",
+ "calls": [
+  {
+   "code": "doomopen",
+   "week": 1,
+   "topic": "films",
+   "q": "Avengers: Doomsday's worldwide opening weekend: where does it land?",
+   "qx": {
+    "de": "Wo landet das weltweite Startwochenende von Avengers: Doomsday?",
+    "es": "¿En qué puesto queda el estreno mundial de Avengers: Doomsday?",
+    "fr": "Où se classe le premier week-end mondial d'Avengers : Doomsday ?",
+    "it": "Dove si piazza il weekend d'esordio mondiale di Avengers: Doomsday?",
+    "nl": "Waar eindigt het wereldwijde openingsweekend van Avengers: Doomsday?",
+    "pt": "Onde fica a estreia mundial de Vingadores: Doutor Destino?",
+    "ru": "Мировой старт фильма «Мстители: Судный день»: какое место займёт?",
+    "tr": "Avengers: Doomsday'in dünya geneli açılış hafta sonu kaçıncı sırada?",
+    "ja": "『アベンジャーズ/ドゥームズデイ』全世界オープニング興収の順位は？",
+    "ko": "'어벤져스: 둠스데이' 전 세계 개봉 첫 주말 흥행 순위는?",
+    "zh": "《复仇者联盟5：毁灭之日》全球首周末票房排第几？",
+    "id": "Akhir pekan pembukaan global Avengers: Doomsday di posisi berapa?"
+   },
+   "items": [
+    "Avengers: Endgame ($1.22B)",
+    "Avengers: Infinity War ($640M)",
+    "Spider-Man: No Way Home ($601M)",
+    "Avengers: Doomsday"
+   ],
+   "opens": "2026-11-30T00:00:00Z",
+   "closes": "2026-12-14T10:00:00Z",
+   "resultOn": "2026-12-22",
+   "source": "deadline.com (studio figures)"
+  },
+  {
+   "code": "mcap1231",
+   "week": 1,
+   "topic": "tech",
+   "q": "Company value on 31 December: which is highest?",
+   "qx": {
+    "de": "Börsenwert am 31. Dezember: Welches Unternehmen liegt vorn?",
+    "es": "Valor de mercado el 31 de diciembre: ¿qué empresa vale más?",
+    "fr": "Capitalisation au 31 décembre : quelle entreprise vaut le plus ?",
+    "it": "Capitalizzazione al 31 dicembre: quale azienda vale di più?",
+    "nl": "Beurswaarde op 31 december: welk bedrijf is het meest waard?",
+    "pt": "Valor de mercado em 31 de dezembro: qual empresa vale mais?",
+    "ru": "Капитализация на 31 декабря: какая компания дороже всех?",
+    "tr": "31 Aralık'ta piyasa değeri en yüksek şirket hangisi?",
+    "ja": "12月31日時点の時価総額1位は？",
+    "ko": "12월 31일 기준 시가총액 1위는?",
+    "zh": "截至12月31日，哪家公司市值最高？",
+    "id": "Kapitalisasi pasar per 31 Desember: mana yang tertinggi?"
+   },
+   "items": [
+    "Nvidia",
+    "Microsoft",
+    "Alphabet"
+   ],
+   "opens": "2026-11-30T00:00:00Z",
+   "closes": "2026-12-11T14:30:00Z",
+   "resultOn": "2027-01-01",
+   "source": "companiesmarketcap.com"
+  },
+  {
+   "code": "ipla27",
+   "week": 1,
+   "topic": "cricket",
+   "q": "IPL 2027 auction: which team spends the most?",
+   "qx": {
+    "de": "IPL-Auktion 2027: Welches Team gibt am meisten aus?",
+    "es": "Subasta de la IPL 2027: ¿qué equipo gasta más?",
+    "fr": "Enchères de l'IPL 2027 : quelle équipe dépense le plus ?",
+    "it": "Asta IPL 2027: quale squadra spende di più?",
+    "nl": "IPL-veiling 2027: welk team geeft het meest uit?",
+    "pt": "Leilão da IPL 2027: qual time gasta mais?",
+    "ru": "Аукцион IPL 2027: какая команда потратит больше всех?",
+    "tr": "IPL 2027 açık artırması: en çok hangi takım harcar?",
+    "ja": "IPL 2027 オークション：最も多く支出するチームは？",
+    "ko": "IPL 2027 경매: 가장 많이 쓰는 팀은?",
+    "zh": "IPL 2027拍卖：哪支球队花钱最多？",
+    "id": "Lelang IPL 2027: tim mana yang belanja paling banyak?"
+   },
+   "items": [
+    "Lucknow Super Giants",
+    "Kolkata Knight Riders",
+    "Sunrisers Hyderabad",
+    "Delhi Capitals",
+    "Mumbai Indians"
+   ],
+   "opens": "2026-11-30T00:00:00Z",
+   "closes": "2026-12-16T05:00:00Z",
+   "resultOn": "2026-12-16",
+   "source": "iplt20.com"
+  },
+  {
+   "code": "eplnyd27",
+   "week": 2,
+   "topic": "football",
+   "q": "Premier League table after 3 January: who's highest?",
+   "qx": {
+    "de": "Premier League nach dem 3. Januar: Wer steht am weitesten oben?",
+    "es": "Tabla de la Premier League tras el 3 de enero: ¿quién va más arriba?",
+    "fr": "Premier League après le 3 janvier : qui est le mieux classé ?",
+    "it": "Classifica di Premier League dopo il 3 gennaio: chi è più in alto?",
+    "nl": "Premier League-stand na 3 januari: wie staat het hoogst?",
+    "pt": "Premier League após 3 de janeiro: quem está mais bem colocado?",
+    "ru": "Таблица АПЛ после 3 января: кто выше всех?",
+    "tr": "3 Ocak sonrası Premier Lig sıralaması: kim en üstte?",
+    "ja": "プレミアリーグ 1月3日終了時点の順位：最上位は？",
+    "ko": "프리미어리그 1월 3일 이후 순위: 가장 높은 팀은?",
+    "zh": "1月3日赛后英超积分榜：谁排名最高？",
+    "id": "Klasemen Premier League setelah 3 Januari: siapa teratas?"
+   },
+   "items": [
+    "Arsenal",
+    "Brighton",
+    "Manchester City",
+    "Liverpool",
+    "Chelsea"
+   ],
+   "opens": "2026-12-07T00:00:00Z",
+   "closes": "2026-12-12T11:00:00Z",
+   "resultOn": "2027-01-04",
+   "source": "premierleague.com"
+  },
+  {
+   "code": "xmas100",
+   "week": 2,
+   "topic": "music",
+   "q": "Billboard Hot 100 at Christmas: which song is highest?",
+   "qx": {
+    "de": "Billboard Hot 100 zu Weihnachten: Welcher Song steht am höchsten?",
+    "es": "Billboard Hot 100 en Navidad: ¿qué canción va más arriba?",
+    "fr": "Billboard Hot 100 à Noël : quelle chanson est la mieux classée ?",
+    "it": "Billboard Hot 100 a Natale: quale canzone è più in alto?",
+    "nl": "Billboard Hot 100 met kerst: welk nummer staat het hoogst?",
+    "pt": "Billboard Hot 100 no Natal: qual música fica mais bem colocada?",
+    "ru": "Billboard Hot 100 на Рождество: какая песня выше всех?",
+    "tr": "Noel'de Billboard Hot 100: hangi şarkı en üstte?",
+    "ja": "クリスマスのBillboard Hot 100：最上位の曲は？",
+    "ko": "크리스마스 Billboard Hot 100: 가장 높은 곡은?",
+    "zh": "圣诞节Billboard Hot 100：哪首歌排名最高？",
+    "id": "Billboard Hot 100 saat Natal: lagu mana yang tertinggi?"
+   },
+   "items": [
+    "All I Want for Christmas Is You",
+    "Rockin' Around the Christmas Tree",
+    "Last Christmas",
+    "Jingle Bell Rock"
+   ],
+   "opens": "2026-12-07T00:00:00Z",
+   "closes": "2026-12-18T04:00:00Z",
+   "resultOn": "2026-12-29",
+   "source": "billboard.com"
+  },
+  {
+   "code": "uclphase",
+   "week": 2,
+   "topic": "football",
+   "q": "Champions League league phase: who finishes highest?",
+   "qx": {
+    "de": "Champions League, Ligaphase: Wer landet am weitesten oben?",
+    "es": "Champions League, fase liga: ¿quién termina más arriba?",
+    "fr": "Ligue des champions, phase de ligue : qui finira le mieux classé ?",
+    "it": "Champions League, fase campionato: chi finirà più in alto?",
+    "nl": "Champions League, competitiefase: wie eindigt het hoogst?",
+    "pt": "Champions League, fase de liga: quem termina mais bem colocado?",
+    "ru": "Лига чемпионов, общий этап: кто окажется выше всех?",
+    "tr": "Şampiyonlar Ligi lig aşaması: kim en üstte bitirir?",
+    "ja": "チャンピオンズリーグ リーグフェーズ：最上位になるのは？",
+    "ko": "챔피언스리그 리그 페이즈: 최종 순위가 가장 높은 팀은?",
+    "zh": "欧冠联赛阶段：谁排名最高？",
+    "id": "Fase liga Liga Champions: siapa finis teratas?"
+   },
+   "items": [
+    "Real Madrid",
+    "Paris Saint-Germain",
+    "Arsenal",
+    "Manchester City",
+    "Barcelona"
+   ],
+   "opens": "2026-12-07T00:00:00Z",
+   "closes": "2027-01-19T17:00:00Z",
+   "resultOn": "2027-01-28",
+   "source": "uefa.com"
+  },
+  {
+   "code": "kingday1",
+   "week": 3,
+   "topic": "films",
+   "region": "IN",
+   "q": "King's first day in India (24 Dec, no previews): where does it land?",
+   "qx": {
+    "de": "Starttag von King in Indien (24. Dez., ohne Previews): Wo landet er?",
+    "es": "Primer día de King en India (24 dic., sin preestrenos): ¿dónde queda?",
+    "fr": "King en Inde, 1er jour (24 déc., hors avant-premières) : quel rang ?",
+    "it": "King in India, primo giorno (24 dic., senza anteprime): dove si piazza?",
+    "nl": "Eerste dag van King in India (24 dec., zonder previews): welke plek?",
+    "pt": "Primeiro dia de King na Índia (24 dez., sem pré-estreias): onde fica?",
+    "ru": "Первый день «King» в Индии (24 дек., без предпоказов): где окажется?",
+    "tr": "King'in Hindistan'da ilk günü (24 Ara., ön gösterimler hariç): kaçıncı?",
+    "ja": "『King』インド公開初日（12月24日・先行上映除く）の順位は？",
+    "ko": "'King' 인도 개봉 첫날(12월 24일, 유료 시사회 제외) 순위는?",
+    "zh": "《King》印度首日票房（12月24日，不含点映）排第几？",
+    "id": "Hari pertama King di India (24 Des, tanpa paid preview): posisi berapa?"
+   },
+   "items": [
+    "Dhurandhar 2 (₹102.55 cr)",
+    "Jawan (₹75 cr)",
+    "Pathaan (₹57 cr)",
+    "King"
+   ],
+   "opens": "2026-12-14T00:00:00Z",
+   "closes": "2026-12-22T18:29:00Z",
+   "resultOn": "2026-12-26",
+   "source": "sacnilk.com"
+  },
+  {
+   "code": "xmaswknd",
+   "week": 3,
+   "topic": "films",
+   "q": "US box office, Christmas weekend (25-27 Dec): who's highest?",
+   "qx": {
+    "de": "US-Kinocharts am Weihnachtswochenende (25.–27. Dez.): Wer liegt vorn?",
+    "es": "Taquilla de EE. UU. en Navidad (25-27 dic.): ¿quién recauda más?",
+    "fr": "Box-office US, week-end de Noël (25-27 déc.) : qui fait le mieux ?",
+    "it": "Box office USA, weekend di Natale (25-27 dic.): chi incassa di più?",
+    "nl": "Kerstweekend in de VS (25-27 dec.): welke film brengt het meest op?",
+    "pt": "Bilheteria dos EUA no Natal (25-27 dez.): quem fatura mais?",
+    "ru": "Прокат США на Рождество (25–27 дек.): кто соберёт больше всех?",
+    "tr": "ABD gişesi, Noel hafta sonu (25-27 Aralık): zirvede hangi film?",
+    "ja": "全米興行収入 クリスマス週末（12月25〜27日）の1位は？",
+    "ko": "미국 박스오피스 크리스마스 주말(12월 25~27일) 1위는?",
+    "zh": "北美圣诞周末票房（12月25日至27日）：哪部最高？",
+    "id": "Box office AS akhir pekan Natal (25-27 Des): film mana teratas?"
+   },
+   "items": [
+    "Avengers: Doomsday",
+    "Dune: Part Three",
+    "Jumanji: Open World",
+    "The Angry Birds Movie 3"
+   ],
+   "opens": "2026-12-14T00:00:00Z",
+   "closes": "2026-12-24T20:00:00Z",
+   "resultOn": "2026-12-29",
+   "source": "boxofficemojo.com"
+  },
+  {
+   "code": "mcapfeb27",
+   "week": 3,
+   "topic": "tech",
+   "q": "Company value on 26 February: which is highest?",
+   "qx": {
+    "de": "Börsenwert am 26. Februar: Welches Unternehmen liegt vorn?",
+    "es": "Valor de mercado el 26 de febrero: ¿qué empresa vale más?",
+    "fr": "Capitalisation au 26 février : quelle entreprise vaut le plus ?",
+    "it": "Capitalizzazione al 26 febbraio: quale azienda vale di più?",
+    "nl": "Beurswaarde op 26 februari: welk bedrijf is het meest waard?",
+    "pt": "Valor de mercado em 26 de fevereiro: qual empresa vale mais?",
+    "ru": "Капитализация на 26 февраля: какая компания дороже всех?",
+    "tr": "26 Şubat'ta piyasa değeri en yüksek şirket hangisi?",
+    "ja": "2月26日時点の時価総額1位は？",
+    "ko": "2월 26일 기준 시가총액 1위는?",
+    "zh": "截至2月26日，哪家公司市值最高？",
+    "id": "Kapitalisasi pasar per 26 Februari: mana yang tertinggi?"
+   },
+   "items": [
+    "TSMC",
+    "SpaceX",
+    "Tesla",
+    "Meta",
+    "Broadcom"
+   ],
+   "opens": "2026-12-14T00:00:00Z",
+   "closes": "2027-01-04T14:30:00Z",
+   "resultOn": "2027-02-27",
+   "source": "companiesmarketcap.com"
+  }
+ ]
+}

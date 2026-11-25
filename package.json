@@ -12,7 +12,11 @@
     "ios": "node scripts/app-build.mjs ios",
     "android": "node scripts/app-build.mjs android",
     "store-shots": "python3 tools/store-shots.py",
-    "android:apk": "node scripts/app-build.mjs android:apk"
+    "android:apk": "node scripts/app-build.mjs android:apk",
+    "callit:install": "node scripts/callit-helper-install.mjs install",
+    "callit:status": "node scripts/callit-helper-install.mjs status",
+    "callit:stop": "node scripts/callit-helper-install.mjs stop",
+    "callit:run": "node scripts/callit-helper-install.mjs run"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.6.0",

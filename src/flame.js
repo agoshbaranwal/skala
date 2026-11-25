@@ -329,8 +329,11 @@
   function makeCracks() {
     const n = 4 + (Math.random() < 0.5 ? 1 : 0), out = [];
     const spots = [[0.18, -0.45], [0.3, 0.42], [0.5, -0.2], [0.62, 0.3], [0.4, 0.05], [0.72, -0.15]].sort(() => Math.random() - 0.5).slice(0, n);
+    // Lengths from a shuffled set that holds no value more than twice, so the cracks are never all one length (a fully random
+    // pick made them all alike about once in thirty thaws: Round 24's run of every check caught it).
+    const lens = [2, 3, 4, 2, 4].sort(() => Math.random() - 0.5);
     spots.forEach(([v0, o0], i) => {
-      const pts = [[v0, o0]], steps = 2 + Math.floor(Math.random() * 3);
+      const pts = [[v0, o0]], steps = lens[i];
       let v = v0, o = o0, dir = rnd(0, TAU);
       for (let k = 0; k < steps; k++) {
         dir += rnd(-0.9, 0.9); const len = rnd(0.05, 0.13);

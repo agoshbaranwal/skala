@@ -104,3 +104,29 @@ History is the tab with every game you played. New in it:
 - "Best run": a heading over a number: the most right answers in a row in that game. Short.
 - "Starting tile": under the one tile the game placed for you at the start (not your answer).
 - "place off|places off": under a tile you put in the wrong place: "2 places off" (the number is added before it; plural).
+
+## Round 24 (25 Nov 2026): Call it every week, 35 lines
+
+Call it is the friend game where players predict how something real will end (a box-office race, a league table, an
+awards night) by putting 3 to 6 options in order. New this round: a timer on every call, a call is final once made, new
+calls every Monday, and a leaderboard. Short, plain words, the ones prediction and sports apps use in your language.
+- Times left, on a small chip on each call: "{n} h left", "{n} min left", "day left|days left" (plural: "3 days left").
+  On the call's page a bigger countdown: "Calls close in" (a small heading) over e.g. "4 days 6 h" (made from the
+  existing "day|days" plus "{n} h") or "5 h 12 min" ("{h} h {m} min"); in the last hour it's just "42:17". Use your
+  language's usual short forms for hours and minutes (de "Std."/"Min."; fr "h"/"min").
+- "Result on {date}": under a call whose calls have closed ({date} like "7 Dec"). "Source: {source}": under the result,
+  {source} is a website name and a date ("formula1.com, 7 Dec").
+- The lock step: "Lock my call" (exists) opens a small sheet: "Lock in your call?" (its title), the order, "You can't
+  change it after this", and two buttons: "Lock it in" (confirms; short) and "Go back". "Locked": shown on a call once
+  made (also in "Your call · Locked · Result on 7 Dec").
+- "Called off": a call that couldn't be decided (cancelled); under it "Nobody scores".
+- Results: "You called it right" (your number 1 was the real number 1) or "Not this time"; "{p}% of players called it
+  right". "Past calls": the heading over decided calls.
+- The week: "Week {n} · new calls every Monday" (the line under the page title; before the first week "New calls every
+  Monday").
+- The leaderboard: "Leaderboard" (title and a yellow card's heading), under it "See who called it right" or "You: {n}
+  right" (number of right calls). On its page two tabs "This week" (exists) / "All time"; a big card "Your place among
+  everyone" over "Number 4 of 312 players" (exists) and "2 right · 19 points · Top 5%" ("{n} points", "Top {p}%").
+  "No results for you yet" / "No results for you yet this week"; "Your friends" (exists) over a list; if none: "Play with
+  a friend to see them here" or "Your friends haven't been scored yet".
+- Topic chips on each call: "Tech", "Tennis", "Awards" (film awards nights): one short word, as a news app's section.
