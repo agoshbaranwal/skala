@@ -406,7 +406,7 @@ def phone_home_hints():
         play_on_screen(c, "phone home in Safari (390 by 664)")
         shot(c, "phone-home-664.png")
         c.resize(390, 844, mobile=True); time.sleep(0.2)
-        start(c, "boxoffice")
+        start(c, "followers")
         check(c.eval("return !document.querySelector('.ru-hints-card')"), "no How to play box on the first game")
         # His rules: 8 Nov 2026, no tutorial a normal person doesn't need, and any hint goes with one tap; 11 Nov 2026,
         # "instead of question mark in game, make it a short and easy to follow tutorial that does not hinder the gameplay".
@@ -424,13 +424,13 @@ def phone_home_hints():
         c.eval("[...document.querySelectorAll('.ru-hints-card button')].find(b => b.textContent === 'Got it').click(); return 1"); time.sleep(0.1)
         check(not c.eval("return !!document.querySelector('.ru-hints-card')"), "Got it closes the rules")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
-        start(c, "boxoffice")
+        start(c, "followers")
         check(not c.eval("return !!document.querySelector('.ru-hint')"), "the hint is not shown again")
 
 def phone_tap():
     with phone_c() as c:
         touch_on(c); fresh(c)
-        play(c, "boxoffice", "tap", 10 if QUICK else 24, "phone", random.Random(7))
+        play(c, "followers", "tap", 10 if QUICK else 24, "phone", random.Random(7))
         shot(c, "phone-game.png"); contrast(c, "phone game light"); no_sideways(c, "phone game")
 
 def phone_touch():
@@ -522,7 +522,7 @@ def phone_details_end():
 def phone_long_path():
     """A long path: the whole of it comes on screen while dragging, and every space is within reach."""
     with phone_c() as c:
-        touch_on(c); fresh(c); start(c, "boxoffice")
+        touch_on(c); fresh(c); start(c, "followers")
         for _ in range(14):   # build a line taller than the screen, all right
             st = state(c)
             if not st["hand"]: break
@@ -574,7 +574,7 @@ def settle_hand(c):
 def phone_round2():
     """Round 2: the start fills the screen, let go anywhere, put back, difficulty, graphics."""
     with phone_c() as c:
-        touch_on(c); fresh(c); start(c, "boxoffice")
+        touch_on(c); fresh(c); start(c, "followers")
         geo = c.eval("""const b=document.querySelector('.ru-board').getBoundingClientRect(), t=document.querySelector('.ru-tile').getBoundingClientRect(),
           tr=document.querySelector('.ru-track'); return [b.top, b.height, t.top + t.height/2, tr.offsetHeight, document.querySelector('.ru-board').clientHeight]""")
         check(geo[3] >= geo[4] - 1, f"a short path fills the board (track {geo[3]} vs board {geo[4]})")
@@ -789,7 +789,7 @@ def phone_pages():
         tabs = c.eval("return [...document.querySelectorAll('.ru-tab')].map(t => t.textContent.trim())")
         check(tabs == ["Play", "History", "Friends", "You"], f"four tabs along the bottom (Learned is History, his note 11 Nov 2026) {tabs}")
         check(c.eval("return document.querySelector('.ru-tab[aria-current=page]').dataset.tab") == "play", "Play is the current tab at home")
-        start(c, "boxoffice")
+        start(c, "followers")
         place_right(c); place_right(c); place_wrong(c); place_wrong(c)
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
         tap(c, "[data-tab=you]")
@@ -799,7 +799,7 @@ def phone_pages():
         best = c.eval("return [document.querySelector('.ru-minilevels [aria-checked=true]').textContent, document.querySelector('.ru-bests .row .v').textContent]")
         check(best == ["Medium", "2"], f"the best in a row is shown at the level chosen ({best!r})")
         case = c.eval("return [...document.querySelectorAll('.ru-medalbox .ru-micon')].map(b => b.dataset.deck + ':' + b.dataset.m)")
-        check(len(case) == 5 and case[0] == "boxoffice:none" and all(x.endswith(":new") for x in case[1:]), f"the medal box: one row of icons, what you've played first ({case})")
+        check(len(case) == 5 and case[0] == "followers:none" and all(x.endswith(":new") for x in case[1:]), f"the medal box: one row of icons, what you've played first ({case})")
         tap(c, "[data-act=medals]"); time.sleep(0.3)
         check(ru_state(c) == "medals" and c.eval("return document.querySelectorAll('.ru-case-item').length") == len(SHOWN), "See all opens every category shown here")
         c.eval("history.back(); return 1"); time.sleep(0.3)
@@ -905,7 +905,7 @@ def phone_carry():
     with phone_c() as c:
         touch_on(c); fresh(c)
         check(not c.eval("return !!document.querySelector('.ru-carry')"), "no unfinished game to begin with")
-        start(c, "boxoffice")
+        start(c, "followers")
         place_right(c); place_wrong(c); place_right(c)
         before = state(c)
         streak = c.eval("return document.querySelector('.ru-streak').textContent")
@@ -960,7 +960,7 @@ def phone_report():
     """Report a mistake: say what's wrong, and the player's own email app opens with
     the report written. Nothing is sent by the game."""
     with phone_c() as c:
-        touch_on(c); fresh(c); start(c, "boxoffice")
+        touch_on(c); fresh(c); start(c, "followers")
         place_right(c); time.sleep(0.3)
         tile = state(c)["line"][-1]["id"]
         c.eval("document.querySelector(" + json.dumps('.ru-tile[data-id="' + tile + '"]') + ").click(); return 1"); time.sleep(0.3)
@@ -1015,7 +1015,7 @@ def offline():
             check(c.eval("const r = document.querySelector('.ru'); return r ? r.dataset.state : 'no game'") in ("home", "loading") and wait_ready(c) == "home", "with no connection the game still opens")
             to_catalog(c)
             check(len(c.eval(CARDS_JS)) == len(SHOWN), "every category shown here is there offline")
-            start(c, "boxoffice"); place_right(c)
+            start(c, "followers"); place_right(c)
             check(len(state(c)["line"]) == 2, "and a game plays offline")
             c.goto(f"http://127.0.0.1:{port}/?c=x", settle=1.2)
             check(c.eval("const r = document.querySelector('.ru'); return r ? r.dataset.state : 'no game'") == "home", "a link with something after the address opens offline too")
@@ -1081,7 +1081,7 @@ def fits():
     """Every number and name in every deck, measured on the real tile at each screen size."""
     for name, w, h, mob in (("phone 390", 390, 844, True), ("phone 320", 320, 640, True), ("desktop 1280", 1280, 800, False)):
         with Chrome(w, h, mobile=mob) as c:
-            fresh(c); start(c, "boxoffice"); time.sleep(0.5)
+            fresh(c); start(c, "followers"); time.sleep(0.5)
             r = c.eval(FIT_JS)
             print(f"  {name}: {r['total']} cards, smallest number {r['smallest']} px, names over two lines: {len(r['overL'])}")
             check(r["total"] > 1000, f"{name}: measured every card ({r['total']})")
@@ -1176,7 +1176,7 @@ def stars_of(c):
 def phone_learning():
     """The reveal line, the notebook, practice, and missed tiles coming back."""
     with phone_c() as c:
-        touch_on(c); fresh(c); start(c, "boxoffice")  # Round 25: every Price tile has a fact now; Box office keeps tiles without one
+        touch_on(c); fresh(c); start(c, "followers")  # Round 25: every Price tile has a fact now; Box office keeps tiles without one
         # The bubble beside a tile holds only the tile's fact (11 Nov 2026: no "too high", no "3 times the price of"),
         # and a tile with no fact gets no bubble.
         seen = {"fact": False, "none": False}
@@ -1202,7 +1202,7 @@ def phone_learning():
         check(seen["fact"] and seen["none"], f"placed a tile with a fact and one without (while one exists) {seen}")
         c.goto(BASE, settle=0.3); wait_ready(c)
         # Miss one: it goes in the notebook, and the home page says so.
-        fresh(c); start(c, "boxoffice")
+        fresh(c); start(c, "followers")
         for _ in range(2): place_right(c)
         st = state(c); missed = st["hand"]; place_wrong(c)
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
@@ -1234,9 +1234,9 @@ def phone_learning():
         tap(c, "[data-tab=play]")
         check(not c.eval("return !!document.querySelector('.ru-note-count')"), "nothing left to practise on the home page")
         # A missed tile comes back a couple of games later, with a tag.
-        c.eval(f"""localStorage.setItem('rankup:rankup:notes', JSON.stringify({{{json.dumps(missed)}: {{d:'boxoffice', m:1, at:0, ok:false, w:''}}}}));
-          localStorage.setItem('rankup:rankup:plays:boxoffice', '4'); return 1""")
-        c.goto(BASE, settle=0.4); wait_ready(c); start(c, "boxoffice")
+        c.eval(f"""localStorage.setItem('rankup:rankup:notes', JSON.stringify({{{json.dumps(missed)}: {{d:'followers', m:1, at:0, ok:false, w:''}}}}));
+          localStorage.setItem('rankup:rankup:plays:followers', '4'); return 1""")
+        c.goto(BASE, settle=0.4); wait_ready(c); start(c, "followers")
         tagged = False
         for _ in range(25):
             st = state(c)
@@ -1393,7 +1393,7 @@ def desktop_drag():
         fresh(c)
         no_sideways(c, "desktop home"); contrast(c, "desktop home"); shot(c, "desktop-home.png")
         play_on_screen(c, "desktop home")
-        play(c, "boxoffice", "drag", 8 if QUICK else 16, "desktop", random.Random(11))
+        play(c, "followers", "drag", 8 if QUICK else 16, "desktop", random.Random(11))
         shot(c, "desktop-game.png"); contrast(c, "desktop game"); no_sideways(c, "desktop game")
 
 def never_stuck():
@@ -1428,7 +1428,7 @@ def never_stuck():
         check(n == before + (1 if placed else 0), f"{what}: the tile {'lands' if placed else 'goes back'} ({before} -> {n} tiles)")
     for w, h in ((1000, 570), (1280, 800)):
         with Chrome(w, h) as c:
-            fresh(c); start(c, "boxoffice")
+            fresh(c); start(c, "followers")
             b, mx, my = ensure(c)
             # 1. The page loses hold of the pointer mid-drag; the button comes up over the path.
             n = c.eval(LINE); lift_to(c, mx, my)
@@ -1467,9 +1467,9 @@ def never_stuck():
             settled(c, n, True, f"{w}: let go with the tile's edge over the path")
             # 6. And the game still plays normally afterwards.
             c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
-            play(c, "boxoffice", "drag", 3, f"{w} after the stuck checks", random.Random(w))
+            play(c, "followers", "drag", 3, f"{w} after the stuck checks", random.Random(w))
     with phone_c() as c:
-        touch_on(c); fresh(c); start(c, "boxoffice")
+        touch_on(c); fresh(c); start(c, "followers")
         for what, interrupt in (("the window losing focus", "window.dispatchEvent(new Event('blur'))"),
                                 ("the page being hidden", "Object.defineProperty(document, 'hidden', {value: true, configurable: true}); document.dispatchEvent(new Event('visibilitychange')); delete document.hidden")):
             settle_hand(c)
@@ -1488,11 +1488,11 @@ def never_stuck():
         c.send("Input.dispatchTouchEvent", type="touchCancel", touchPoints=[])
         settled(c, n, False, "phone, a cancelled touch")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
-        play(c, "boxoffice", "touch", 3, "phone after the stuck checks", random.Random(9))
+        play(c, "followers", "touch", 3, "phone after the stuck checks", random.Random(9))
 
 def desktop_tap_keys():
     with Chrome(1280, 800) as c:
-        fresh(c); play(c, "boxoffice", "tap", 5 if QUICK else 10, "desktop", random.Random(13))
+        fresh(c); play(c, "followers", "tap", 5 if QUICK else 10, "desktop", random.Random(13))
         fresh(c); play(c, "depth", "keys", 5 if QUICK else 10, "desktop", random.Random(14))
 
 def themes():
@@ -1504,7 +1504,7 @@ def themes():
         c.goto(BASE, settle=0.6); wait_ready(c)
         check(c.eval("return document.querySelector('.ru').dataset.theme") == "dark", "Dark sticks after a reload")
         contrast(c, "home dark"); shot(c, "phone-home-dark.png")
-        play(c, "boxoffice", "tap", 6, "dark", random.Random(3))
+        play(c, "followers", "tap", 6, "dark", random.Random(3))
         contrast(c, "game dark"); shot(c, "phone-game-dark.png")
         c.eval("document.querySelector('.ru-tile').click(); return 1"); c.sleep(0.3); contrast(c, "details dark"); key(c, "Escape")
 
