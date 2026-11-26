@@ -1106,6 +1106,15 @@
     const k = root.TriviwArt.has(deckId) ? deckId : "mix", sk = root.TriviwArt.skin(k).css;
     return sk + (card && typeof card.pic === "string" && /^#[0-9a-f]{6}$/i.test(card.pic) && this.picsOn() ? ";--pc:" + card.pic : "");
   };
+  /* The top of an end panel (Round 27, Big Picture): the photo of the game's best thing, or its category's colour and
+   * drawing, with a small line naming the game ("RUSH · HEIGHT"). The score sits over its lower edge (the stylesheet). */
+  App.prototype.endPhoto = function (card, deckId, kicker) {
+    const img = card && deckId ? this.pic(card, deckId, "ru-endpic") : null, k = root.TriviwArt.has(deckId) ? deckId : "mix";
+    return h("div", { class: "ru-end-photo " + (img ? "has-pic" : "no-pic"), "aria-hidden": "true", style: this.picStyle(card, deckId) },
+      img || h("span", { class: "ru-end-artbig" }, art(k, 120)),
+      h("span", { class: "ru-end-kicker", text: (kicker || []).filter(Boolean).join(" \u00B7 ") }),
+      img && card ? h("span", { class: "ru-end-what", text: card.label }) : null);
+  };
   // A category's cover photo (Round 27, his yes to photos on category cards): the region's own pick, else the world's.
   App.prototype.coverOf = function (dk) {
     if (!dk || !dk.cv || !this.picsOn()) return null;
@@ -3328,7 +3337,10 @@
       : given ? shareBtn(" ru-btn-primary", tx("Challenge back"))
       : tour ? button(" ru-btn-primary", tx("Play again"), "again", () => this.startTour())
       : button(" ru-btn-primary", tx("Play again"), "again", () => this.start(deck, false));
+    // Big Picture (Round 27): the end opens on the photo of the top of your path (tour: its last stop's), the score over it.
+    const topCard = !tour && g && g.line && g.line.length ? g.line[g.line.length - 1].card : null;
     const panel = h("section", { class: "ru-panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-end-title" },
+      this.endPhoto(topCard, deck && deck.id, [mode === "daily" ? tx("Today's puzzle") : tour ? tx("World Tour") : tx("Rank"), deck && !tour ? deck.name : null]),
       h("div", { class: "ru-end-head" },
         h("div", { class: "ru-end-art", "data-art": art }, endArt(art)),
         h("div", null,

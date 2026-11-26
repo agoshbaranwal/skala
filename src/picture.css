@@ -11,7 +11,7 @@
   --ru-font: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ru-poster: "Anton", "Inter", "Noto Sans Devanagari", Impact, "Arial Narrow Bold", sans-serif;
   --ru-poster-w: 400;
-  --ru-page: #FFFFFF; --ru-page-deep: #F4F4F5; --ru-page-lip: #E4E4E7;
+  --ru-page: #FFFFFF; --ru-page-deep: #F4F4F5; --ru-page-lip: rgba(0, 0, 0, 0);
   --ru-accent: #5B3DF5;
   --ru-tint: #F4F4F5; --ru-tint-line: #E7E7EA; --ru-card-lip: transparent;
   --ru-ramp: #FFFFFF, #FFFFFF;
@@ -36,7 +36,7 @@
 }
 /* Dark: only when a player picks it. */
 .ru[data-theme="dark"], .ru[data-theme="dark"][data-world] {
-  --ru-page: #101012; --ru-page-deep: #18181B; --ru-page-lip: #000000;
+  --ru-page: #101012; --ru-page-deep: #18181B; --ru-page-lip: rgba(0, 0, 0, 0);
   --ru-accent: #A99BFF;
   --ru-tint: #1F1F23; --ru-tint-line: #2A2A2F;
   --ru-road: #2A2A2F; --ru-road-dash: #101012;
@@ -233,3 +233,22 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-cat.has-cover :is(.ru-medal, .ru-newtag) { z-index: 3; }
 .ru[data-state] .ru-hrow > svg:first-child { color: var(--ru-accent); }
 .ru .ru-cat.has-cover .ru-cat-name { justify-content: flex-start; align-items: flex-end; height: auto; min-height: 41px; }
+
+/* ---- The end of a game: the best thing's photo across the top, the score as big as a poster under it ---- */
+.ru .ru-panel { border-radius: 28px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3); }
+.ru .ru-panel:has(> .ru-end-photo) { padding-top: 0; }
+.ru .ru-end-photo { position: relative; flex: none; margin: 0 -16px; height: 178px; overflow: hidden; background: var(--pc, var(--cc, #3B22B0)); color: #FFFFFF; }
+.ru .ru-end-photo .ru-endpic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: 0; }
+.ru .ru-end-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.5)); }
+.ru .ru-end-photo.no-pic::after { background: linear-gradient(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0)); }
+.ru .ru-end-artbig { position: absolute; right: -10px; bottom: -18px; width: 150px; height: 150px; opacity: 0.35; }
+.ru .ru-end-artbig svg { width: 100%; height: 100%; }
+.ru .ru-end-kicker { position: absolute; left: 18px; top: 16px; z-index: 1; font-weight: 800; font-size: 12.5px; letter-spacing: 0.7px; text-transform: uppercase; }
+.ru .ru-end-what { position: absolute; left: 18px; bottom: 12px; z-index: 1; font-weight: 700; font-size: 13px; opacity: 0.92; }
+.ru .ru-panel:has(> .ru-end-photo) .ru-end-art { display: none; }
+.ru .ru-panel:has(> .ru-end-photo) .ru-end-head { margin-top: 2px; }
+.ru #ru-end-title { font-family: var(--ru-poster); font-weight: var(--ru-poster-w); text-transform: uppercase; letter-spacing: 0.5px; font-size: clamp(44px, 14cqw, 64px); line-height: 0.95; }
+.ru .ru-end-sub { color: var(--ru-on-page-2); font-weight: 600; }
+/* Flat cards everywhere: no lips under them. */
+.ru { --ru-hline: #E7E7EA; }
+.ru[data-theme="dark"] { --ru-hline: #2A2A2F; }

@@ -153,6 +153,7 @@
   App.prototype.endPanel = function (o) {
     const button = (cls, words, act, fn) => h("button", { class: "ru-btn" + cls, type: "button", text: words, "data-act": act, onclick: fn });
     const panel = h("section", { class: "ru-panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-end-title" },
+      o.photo ? this.endPhoto(o.photo.card, o.photo.deck, o.photo.kicker) : null,
       h("div", { class: "ru-end-head" },
         h("div", { class: "ru-end-art", "data-art": o.art }, T._.endArt(o.art)),
         h("div", null, h("h2", { id: "ru-end-title", text: o.title }), o.sub ? h("p", { class: "ru-end-sub", text: o.sub }) : null)),
@@ -394,7 +395,10 @@
       const link = this.linkWith({ rush: seed, s: right, cat: scope, lvl: lvl, rg: region || "w" });
       // The pair that ended a run: a fact about one of them, when either has one (both numbers are on the cards above it).
       const lesson = lastMiss ? this.factLesson([lastMiss.higher, lastMiss.picked]) : null;
+      const won = pairs.filter((p) => p[2]).map((p) => this.findCard(p[0])).filter(Boolean), seenLast = pairs.length ? this.findCard(pairs[pairs.length - 1][0]) : null;
+      const star = won.length ? won.reduce((a, b) => (b.c.pic && !a.c.pic ? b : a.c.pic && !b.c.pic ? a : (E.knownIn(b.c, region) < E.knownIn(a.c, region) ? b : a))) : seenLast;
       this.endPanel({ title: tx("{n} right", { n: right }), sub: sub, marks: marks, lesson: lesson, lead: good ? "share" : null,
+        photo: { card: star ? star.c : null, deck: star ? star.d.id : null, kicker: [o.daily ? tx("Today's puzzle") : tx("Rush"), deck0 ? deck0.name : tx("Mix")] },
         art: newBest || (given !== null && right > given) ? "trophy" : right >= 10 ? "medal" : "flag",
         again: () => this.tot(o.daily ? { deck: deck0, level: lvl, seed: seed, daily: o.daily, again: true } : { deck: deck0, level: lvl }),
         share: daily ? [tx("Share"), (e) => this.share(this.dailyShare(E.dayNumber(o.daily, this.o.epoch), deck0, daily), e.currentTarget)]

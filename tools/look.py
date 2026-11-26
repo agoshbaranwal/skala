@@ -55,7 +55,15 @@ try:
                 a, b = F.tot_cards(c); lo = a if F.CARD[a][1]["value"] < F.CARD[b][1]["value"] else b
                 c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % lo); time.sleep(0.1); shot(c, "rush-wrong")
                 if w == "rushend":
-                    c.eval("return 1"); time.sleep(62); shot(c, "rush-end")
+                    time.sleep(62); shot(c, "rush-end0")
+                    c.eval("const b = [...document.querySelectorAll('button')].find(x => /Continue/.test(x.textContent)); if (b) b.click(); return 1"); time.sleep(0.8); shot(c, "rush-end")
+            elif w == "rankend":
+                F.play_way(c, "classic", "height"); F.wait_state(c, "ready")
+                for _ in range(12):
+                    if c.eval("return document.querySelector('.ru').dataset.state") in ("over",): break
+                    F.place(c, False, 1.0)
+                time.sleep(1.5); shot(c, "rank-end0")
+                c.eval("const b = [...document.querySelectorAll('button')].find(x => /Continue/.test(x.textContent)); if (b) b.click(); return 1"); time.sleep(0.8); shot(c, "rank-end")
             elif w == "rank":
                 F.play_way(c, "classic", "height"); F.wait_state(c, "ready")
                 shot(c, "rank0")
