@@ -1,5 +1,5 @@
 # The live site, after a release (Round 26 on): each place gets its own categories and nobody else's; units and money the
-# local way; Rush in dark mode turns green or red at once; pictures (switched on by hand before 2 Dec) load from the site
+# local way; Rush in dark mode rings the card green or red at once; pictures (on for everyone since Round 27) load from the site
 # with their credits; the console stays clean. Headless, no tab.      python3 test/live.py
 # (Kept in the repo, not a scratch folder: Round 24's live checks were wiped with /private/tmp.)
 import sys, time, json, urllib.request
@@ -47,8 +47,10 @@ with Chrome(390, 844, mobile=True) as c:
     c.eval("document.querySelector('.ru-psway[data-way=rush]').click(); document.querySelector('.ru-psplay').click(); return 1"); time.sleep(2.5)
     pics = c.eval("return [...document.querySelectorAll('.ru-x-pick .ru-pic')].map(i => [i.src, i.naturalWidth])")
     check(pics and all(w > 0 for _, w in pics), "pictures load from the site %s" % [p[0][-30:] for p in (pics or [])])
-    r = c.eval("const el = document.querySelector('.ru-x-pick'); el.click(); const cs = getComputedStyle(el); return [el.className, cs.backgroundColor]")
-    check(("win" in r[0] and r[1] == "rgb(61, 220, 151)") or ("lose" in r[0] and r[1] == "rgb(255, 122, 107)"), "Rush in dark mode: green or red at once %s" % r)
+    # Round 27, Big Picture: the verdict is a ring round the photo card and a tick or cross on it (the card keeps its photo).
+    r = c.eval("const el = document.querySelector('.ru-x-pick'); el.click(); const cs = getComputedStyle(el), m = getComputedStyle(el, '::after'); return [el.className, cs.outlineColor + ' ' + cs.outlineWidth, m.content, m.backgroundColor]")
+    check((("win" in r[0] and r[1] == "rgb(18, 183, 106) 5px" and r[3] == "rgb(18, 183, 106)") or ("lose" in r[0] and r[1] == "rgb(229, 72, 77) 5px" and r[3] == "rgb(229, 72, 77)")) and r[2] not in ("none", "normal"),
+          "Rush in dark mode: a green or red ring at once, with its mark %s" % r)
     c.shot(OUT + "live26-rush-dark.png")
     check(not c.eval("return window.__e"), "  console clean %s" % c.eval("return window.__e"))
 cr = json.loads(urllib.request.urlopen(urllib.request.Request(URL + "dist/pics-credits.json", headers={"User-Agent": "skala-check"})).read())
