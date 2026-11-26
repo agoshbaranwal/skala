@@ -425,8 +425,10 @@ def rush():
         firsts = tot_cards(c)
         deck = DECKS["founded"]
         check(len(firsts) == 2 and all(CARD[i][0] == "founded" for i in firsts), "both cards come from the category")
-        pool = sorted([x for x in deck["cards"] if x.get("known", 1) <= 2], key=lambda x: x["value"])
-        if len(pool) < 8: pool = sorted(deck["cards"], key=lambda x: x["value"])
+        # The game deals by the region's own ratings (Round 25's kn: India's digit first), so the check counts places the same way.
+        built_ = {x["id"]: x for x in json.load(open(os.path.join(REPO, "dist", "decks.json")))["decks"]}["founded"]["cards"]
+        pool = sorted([x for x in built_ if int((x.get("kn") or "1")[0]) <= 2], key=lambda x: x["value"])
+        if len(pool) < 8: pool = sorted(built_, key=lambda x: x["value"])
         ids = [x["id"] for x in pool]
         d = abs(ids.index(firsts[0]) - ids.index(firsts[1])) if all(i in ids for i in firsts) else -1
         want = max(1, round(0.25 * len(pool)))
