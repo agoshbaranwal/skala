@@ -773,6 +773,12 @@
    "name": "Prices in South Korea",
    "group": "Everyday things",
    "file": "priceskr.json"
+  },
+  {
+   "id": "citiesjp",
+   "name": "Cities of Japan",
+   "group": "World",
+   "file": "citiesjp.json"
   }
  ]
 }

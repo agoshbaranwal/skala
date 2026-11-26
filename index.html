@@ -7,7 +7,7 @@
 <meta name="description" content="A trivia game where you put things in order by price, speed, height, year and more. A new puzzle every day, 50+ categories, six ways to play (Rush, Rank, Survival, Fastest Finger, Groups, Real or fake), and a streak to keep.">
 <link rel="canonical" href="https://playskala.vercel.app/">
 <meta name="theme-color" content="#FFFFFF">
-<meta name="triviw-version" content="be5b73781f">
+<meta name="triviw-version" content="d5a8bc01a3">
 <meta name="color-scheme" content="light">
 <meta name="application-name" content="Skala">
 <meta property="og:site_name" content="Skala">
@@ -65,7 +65,7 @@
 </script>
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="dist/decks-meta.json?v=53fc469151" as="fetch" crossorigin>
+<link rel="preload" href="dist/decks-meta.json?v=a53d13a8ce" as="fetch" crossorigin>
 <link rel="preload" href="dist/rankup.js?v=07cd119b5d" as="script">
 <style>
   @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -119,8 +119,8 @@
   // A shared link lands on /go; the game itself lives at the top of the site.
   if (location.pathname === "/go" && history.replaceState) history.replaceState(null, "", "/" + location.search);
   const startTriviw = () => Triviw.mount(document.getElementById("game"), {
-    decksUrl: "dist/decks.json?v=81c9292b54", title: "Skala", storage: "rankup", // saved progress keeps its first name
-    metaUrl: "dist/decks-meta.json?v=53fc469151",    // the categories without their tiles: the first screen needs only this (Round 19)
+    decksUrl: "dist/decks.json?v=18095c8e45", title: "Skala", storage: "rankup", // saved progress keeps its first name
+    metaUrl: "dist/decks-meta.json?v=a53d13a8ce",    // the categories without their tiles: the first screen needs only this (Round 19)
     cloud: window.TRIVIW_CLOUD,             // Settle it, signing in and the counts (config.js, made by the build)
     page: true,                             // the game is this whole page: its pages scroll as the page
     install: true,                          // this page can be added to a home screen
