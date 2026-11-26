@@ -411,3 +411,9 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
   .ru .ru-hand .ru-tshade { background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.72)); }
   .ru .ru-game { background: var(--ru-page-deep); }
 }
+/* Since the 320 px pictures (Round 27): Rush's cards grow into the room under the question, up to 460 px, as on his canvas. */
+@container rankup (max-width: 899px) {
+  .ru-x-tot .ru-x-pair { flex: 1 1 auto; max-height: 460px; min-height: 240px; margin-bottom: max(14px, env(safe-area-inset-bottom, 0px)); }
+  .ru-x-tot :is(.ru-x-pick, .ru-x-was) { aspect-ratio: auto; height: auto; }
+  .ru-x-tot .ru-x-q { margin-top: 10px; }
+}
