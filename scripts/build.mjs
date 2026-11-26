@@ -78,6 +78,7 @@ for (const d of allDecks) {
 }
 // Round 26: a card with a credited picture (tools/pics.py, data/pics/credits.json) says so (pic); the credits go out as a file
 // of their own, fetched only by the Picture credits page. A picture without a credit is never shipped.
+fs.mkdirSync("dist", { recursive: true }); // Round 27: Vercel builds from no dist/ at all (it stays out of the upload)
 const picCredits = fs.existsSync("data/pics/credits.json") ? JSON.parse(fs.readFileSync("data/pics/credits.json", "utf8")) : {};
 // Round 27: a picture someone asked us to remove goes on data/pics/hidden.json ({"card-id": "why, when"}) and ships no more.
 const picHidden = fs.existsSync("data/pics/hidden.json") ? JSON.parse(fs.readFileSync("data/pics/hidden.json", "utf8")) : {};

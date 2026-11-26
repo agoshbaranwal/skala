@@ -19,3 +19,6 @@ mockups/
 research_notes/
 reports/
 .github/
+# Round 27: the build makes dist/ afresh on Vercel, and translation work files never ship (keeps the upload well under 100 MB)
+dist/
+i18n/todo/

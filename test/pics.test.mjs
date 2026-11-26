@@ -10,7 +10,8 @@ const built = JSON.parse(fs.readFileSync("dist/decks.json", "utf8")).decks;
 const credits = fs.existsSync("data/pics/credits.json") ? JSON.parse(fs.readFileSync("data/pics/credits.json", "utf8")) : {};
 const shipped = JSON.parse(fs.readFileSync("dist/pics-credits.json", "utf8"));
 const NEVER = ["albumsales", "songs", "streams", "mvviews", "kpopviews", "kpopdebut", "tours", "films", "boxoffice", "bollywoodyears", "bollywoodviews",
-  "indiabox", "videogames", "gamesales", "pokemon", "books", "eurovision", "uclfinals", "tvuk", "tvde", "tvepisodes", "olympics", "worldcupgoals"];
+  "indiabox", "videogames", "gamesales", "pokemon", "books", "eurovision", "uclfinals", "tvuk", "tvde", "tvepisodes", "olympics", "worldcupgoals",
+  "tvus", "kdramas", "novelas", "telenovelas", "anime"]; // Round 27's shows: their pictures would be posters and stills
 const colours = fs.existsSync("data/pics/colours.json") ? JSON.parse(fs.readFileSync("data/pics/colours.json", "utf8")) : {};
 // A WebP's width and height from its header (lossy VP8, lossless VP8L or extended VP8X).
 const webpSize = (f) => {
