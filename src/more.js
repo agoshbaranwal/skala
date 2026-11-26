@@ -1074,18 +1074,24 @@
       art.innerHTML = '<svg viewBox="0 0 120 120" width="100%" height="100%">' + LID[key] + "</svg>";
       return h("div", { class: "ru-gbox-w" + (wide ? " wide" : ""), "data-box": key },
         h("button", { class: "ru-gbox " + cls, type: "button", "data-act": key === "together" ? "together" : key === "knowme" ? "quiz" : "call", onclick: fn },
-          art, h("span", { class: "gname" }, h("b", { text: name }), h("small", { text: line }))),
+          art, h("span", { class: "gname" }, h("b", { text: name }), line ? h("small", { text: line }) : null)),
         h("span", { class: "ru-gstk", hidden: true }));
     };
+    /* Round 28 (his note: "first 3 jumbled buttons. Then a friend section ... then a games section. Simply no harmony"):
+     * what needs you first (your turn: calls to make or settle, rooms waiting, games in progress), then the three ways to
+     * start a game as three equal tiles, then your friends as a list. Finished friend games live in History. */
+    const turn = [this.partyMine ? this.partyMine() : null, this.myRooms ? this.myRooms() : null].filter(Boolean);
     this.page("friends", "friends", [
-      h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: tx("Friends") })),
+      h("header", { class: "ru-top ru-ftop" }, h("h1", { class: "ru-page-title", text: tx("Friends") }),
+        h("button", { class: "ru-iconbtn", type: "button", "data-act": "add-friend", "aria-label": tx("Play with friends"), onclick: () => this.together() }, icon("M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M19 8v6M16 11h6", 20, "currentColor", 2))),
+      turn.length ? h("h2", { class: "ru-label ru-fturnh", text: tx("Your turn") }) : null,
+      turn.length ? h("section", { class: "ru-fturn", "aria-label": tx("Your turn") }, turn) : null,
+      h("h2", { class: "ru-label ru-fstart", text: tx("Start a game") }),
       h("section", { class: "ru-ftable", "aria-label": tx("Friend games") },
-        box("together", "g-together", tx("Play together"), tx("Play live with friends. Highest score wins"), () => this.together(), true),
-        this.cloud ? box("knowme", "g-knowme", tx("Know me"), tx("Find out which friend knows you best"), () => this.quizMake()) : null,
-        this.cloud ? box("callit", "g-callit", tx("Call it"), tx("Make your prediction. Find out which friend was right"), () => (this.callHome ? this.callHome() : this.callMake())) : null),
-      this.friendsRow ? this.friendsRow() : null,
-      this.myRooms ? this.myRooms() : null,
-      this.partyMine ? this.partyMine() : null
+        box("together", "g-together", tx("Play together"), "", () => this.together(), false),
+        this.cloud ? box("knowme", "g-knowme", tx("Know me"), "", () => this.quizMake()) : null,
+        this.cloud ? box("callit", "g-callit", tx("Call it"), "", () => (this.callHome ? this.callHome() : this.callMake())) : null),
+      this.friendsRow ? this.friendsRow() : null
     ]);
     if (this.boxStickers) this.boxStickers();
     // A long name gets a little smaller rather than broken.

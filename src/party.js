@@ -514,7 +514,7 @@
     quizzes.forEach((x) => { const l = findList(x.list); if (l) rows.push(row({ "data-quiz": x.code }, tx("Your {what}", { what: l.what }), tx("How well do you know me?"), () => this.openQuiz(x.code))); });
     calls.filter((x) => !(x.mine && !x.settled && x.closes && Date.parse(x.closes) <= now))
       .forEach((x) => rows.push(row({ "data-call": x.code }, EVENT_Q[x.code] ? EVENT_Q[x.code]() : x.q, tx("Call it"), () => this.openCall(x.code))));
-    return rows.length ? h("section", { class: "ru-card ru-rows ru-partymine", "aria-label": tx("Your games") }, h("h2", { text: tx("Your games") }), rows.slice(0, 12)) : null;
+    return rows.length ? h("section", { class: "ru-card ru-rows ru-partymine", "aria-label": tx("Your games") }, rows.slice(0, 12)) : null;
   };
   const baseKind = App.prototype.linkKind;
   App.prototype.linkKind = function (q) { return q.get("blind") ? "blind" : q.get("taste") ? "taste" : q.get("quiz") ? "quiz" : q.get("call") ? "call" : baseKind.call(this, q); };

@@ -553,3 +553,43 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-survmiss .fa { margin: 6px 0 0; font-size: 15px; line-height: 21px; font-weight: 500; color: #3F3F46; }
 .ru .ru-survmiss .ru-btn { width: 100%; margin-top: 12px; }
 .ru[data-theme="dark"] .ru-survmiss { background: #1C1C20; } .ru[data-theme="dark"] .ru-survmiss .fa { color: #D4D4D8; }
+
+/* ---- Round 28: Friends restructured (your turn · start a game · your friends), flat and aligned ---------------------- */
+.ru .ru-ftop { display: flex; align-items: center; justify-content: space-between; }
+.ru .ru-iconbtn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #F4F4F5; color: #111114; display: grid; place-items: center; flex: none; cursor: pointer; }
+.ru[data-theme="dark"] .ru-iconbtn { background: #232328; color: #F4F4F5; }
+.ru .ru-fturn { margin-top: 8px; }
+.ru .ru-fturn > section + section { margin-top: 8px; }
+.ru .ru-fturn .ru-card { margin: 0; }
+.ru .ru-fstart { margin-top: 24px; }
+.ru .ru-ftable { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0; background: none; box-shadow: none; border: 0; transform: none; }
+.ru .ru-ftable .ru-gbox-w, .ru .ru-ftable .ru-gbox-w.wide { grid-column: auto; --r: 0deg; transform: none; display: flex; }
+.ru .ru-ftable .ru-gbox { min-height: 0; height: 116px; padding: 12px; border-radius: 16px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 6px; box-shadow: none; transform: none; text-align: left; }
+.ru .ru-ftable .ru-gbox .gart { width: 40px; height: 40px; padding: 0; }
+.ru .ru-ftable .ru-gbox .gname b { font-weight: 800; font-size: 16px; line-height: 19px; letter-spacing: 0; }
+.ru .ru-ftable .ru-gstk { top: 8px; right: 8px; left: auto; transform: none; max-width: calc(100% - 64px); font-size: 11px; padding: 3px 8px; box-shadow: none; }
+.ru .ru-ftable .ru-gbox-w:has(.ru-gstk:not([hidden])) .ru-gbox { padding-top: 12px; }
+.ru .ru-fpeople { margin-top: 24px; }
+.ru .ru-fpeople .ru-frow { display: flex; flex-direction: column; gap: 0; overflow: visible; padding: 0; border: 1px solid #E7E7EA; border-radius: 16px; }
+.ru[data-theme="dark"] .ru-fpeople .ru-frow { border-color: #2E2E34; }
+.ru .ru-fpeople .ru-fchip { width: auto; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center; text-align: left; min-height: 64px; padding: 10px 12px; box-sizing: border-box; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.ru .ru-fpeople .ru-fchip + .ru-fchip { border-top: 1px solid #E7E7EA; }
+.ru[data-theme="dark"] .ru-fpeople .ru-fchip + .ru-fchip { border-top-color: #2E2E34; }
+.ru .ru-fpeople .ru-fchip .av { grid-row: 1 / span 2; }
+.ru .ru-fpeople .ru-fchip .ru-av { width: 40px; height: 40px; font-size: 16px; }
+.ru .ru-fpeople .ru-fchip b { grid-column: 2; font-size: 16px; font-weight: 600; text-align: left; }
+.ru .ru-fpeople .ru-fchip small { grid-column: 2; font-size: 13px; font-weight: 500; }
+.ru .ru-fpeople .ru-fchip > :last-child:not(small):not(b):not(.av) { grid-column: 3; grid-row: 1 / span 2; }
+.ru .ru-fturn .ru-card { border: 1px solid #E7E7EA; border-radius: 16px; box-shadow: none; background: none; overflow: hidden; }
+.ru[data-theme="dark"] .ru-fturn .ru-card { border-color: #2E2E34; }
+.ru .ru-fturn .ru-row { min-height: 64px; padding: 10px 12px 10px 16px; }
+.ru .ru-fturn .ru-row + .ru-row { border-top: 1px solid #E7E7EA; }
+.ru .ru-ftable .ru-gbox::before, .ru .ru-ftable .ru-gbox::after, .ru .ru-ftable .ru-gbox-w::before, .ru .ru-ftable .ru-gbox-w::after { display: none; content: none; }
+.ru .ru-ftable .ru-gstk { top: auto; bottom: 10px; left: 12px; right: auto; max-width: calc(100% - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: rgba(255, 255, 255, 0.24); color: #FFFFFF; }
+.ru .ru-ftable .ru-gbox-w:has(.ru-gstk:not([hidden])) .ru-gbox { padding-bottom: 36px; }
+.ru .ru-fturn { margin-top: 0; border: 1px solid #E7E7EA; border-radius: 16px; overflow: hidden; }
+.ru[data-theme="dark"] .ru-fturn { border-color: #2E2E34; }
+.ru .ru-fturn .ru-card { border: 0; border-radius: 0; }
+.ru .ru-fturn > section + section { margin-top: 0; border-top: 1px solid #E7E7EA; }
+.ru .ru-ftable .ru-gstk { display: none; }
+.ru .ru-fturnh { margin-top: 8px; }

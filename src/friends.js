@@ -599,7 +599,6 @@
     const list = this.st.get("rooms", []).filter((x) => x.at > week && (x.d === "all" || !!this.deckById(x.d)));
     if (!list.length) return null;
     return h("section", { class: "ru-myrooms", "aria-label": tx("Your games") },
-      h("h2", { class: "ru-label", text: tx("Your games") }),
       h("div", { class: "ru-card ru-rows" }, list.map((x) => h("button", { class: "ru-row", type: "button", "data-room": x.c, onclick: () => this.openRoom(x.c) },
         h("span", { class: "tx" }, h("b", { text: this.roomDeckName(x.m, x.d) }), h("small", { text: T._.wayName(x.m) })), icon(PATH.next, 18, "currentColor", 2.4)))));
   };
