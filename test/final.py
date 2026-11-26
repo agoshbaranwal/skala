@@ -2473,12 +2473,12 @@ def round10():
         fresh(c)
         c.eval(go_js("speed").split("document.querySelector('.ru-psway")[0] + " return 1"); time.sleep(0.3)
         names = c.eval("return [...document.querySelectorAll('.ru-psway')].map(b => [b.dataset.way, b.querySelector('b').innerText.trim()])")
-        check(names == [["rush", "Rush"], ["classic", "Rank"]], "two ways: Rush and Classic (his words, 11 Nov 2026; Rush on top since 13 Nov) %s" % names)
+        check(names[:2] == [["rush", "Rush"], ["classic", "Rank"]] and [n[0] for n in names[2:]] == ["survival", "fastest", "groups", "real"], "Rush on top, then Rank (his words, 11 and 13 Nov 2026), then Round 27's four ways to play alone %s" % names)
         page = lambda: c.eval("return getComputedStyle(document.querySelector('.ru')).getPropertyValue('--ru-page').trim().toUpperCase()")
         cols = {}
         for l in ("normal", "hard", "easy"):
             c.eval("document.querySelector('.ru-pslvl[data-level=%s]').click(); return 1" % l); time.sleep(0.6); cols[l] = page()
-        check(cols == {"normal": "#4B2FD0", "hard": "#C81E4B", "easy": "#0B7A8A"}, "Round 5's first colours, now Medium, Hard and Easy %s" % cols)
+        check(cols == {"normal": "#FFFFFF", "hard": "#FFFFFF", "easy": "#FFFFFF"}, "Round 27, Big Picture (his pick at STOP 2): the page is white at every difficulty %s" % cols)
         check("Higher" not in text_of(c), "no screen says Higher")
     # 10 and Stage 2: no For you; every topic and the four packs; each the easiest first.
     with phone() as c:
@@ -2504,7 +2504,7 @@ def round10():
         c.send("Network.enable"); c.send("Network.setBlockedURLs", urls=["*rankup.js*"])
         c.goto(BASE, settle=1.2)
         boot = c.eval("const b = document.querySelector('.ru-boot'); return b ? [b.innerText.trim(), b.querySelectorAll('i').length, getComputedStyle(b.querySelector('i')).animationName] : null")
-        check(boot and boot[0] == "Skala" and boot[1] >= 6 and boot[2] == "ru-bootdrift", "while it loads: the mark, the name and tiles drifting up %s" % boot)
+        check(boot and boot[0].lower() == "skala" and boot[1] >= 6 and boot[2] == "ru-bootdrift", "while it loads: the mark, the name (in poster capitals since Round 27) and tiles drifting up %s" % boot)
         c.send("Network.setBlockedURLs", urls=[])
     # The loading screen's own animations never share a name with the game's (a clash once sent the end panel spinning away).
     page_kf = set(re.findall(r"@keyframes ([\w-]+)", open(os.path.join(REPO, "index.html")).read()))

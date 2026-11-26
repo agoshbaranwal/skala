@@ -4,8 +4,8 @@
  * The game's own files always come from the network first, so a new version is
  * never held back (a phone kept a two-rounds-old game on 7 Nov 2026). The saved
  * copy is used only with no connection, or after 4 seconds without an answer. */
-const CACHE = "rankup-a849d46e15";
-const FILES = ["./","config.js","dist/rankup.css?v=7830e897d2","dist/rankup.js?v=fa0a684753","dist/decks-meta.json?v=cc759ec48f","dist/decks.json?v=0ef5f58889","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fonts/anton-latin-400-normal.woff2","fonts/anton-latin-ext-400-normal.woff2","fonts/inter-cyrillic-wght-normal.woff2","fonts/inter-latin-ext-wght-normal.woff2","fonts/inter-latin-wght-normal.woff2","fonts/rubik-cyrillic-wght-normal.woff2","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
+const CACHE = "rankup-dc12f8dd9c";
+const FILES = ["./","config.js","dist/rankup.css?v=7830e897d2","dist/rankup.js?v=4f1d5e908b","dist/decks-meta.json?v=cc759ec48f","dist/decks.json?v=0ef5f58889","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fonts/anton-latin-400-normal.woff2","fonts/anton-latin-ext-400-normal.woff2","fonts/inter-cyrillic-wght-normal.woff2","fonts/inter-latin-ext-wght-normal.woff2","fonts/inter-latin-wght-normal.woff2","fonts/rubik-cyrillic-wght-normal.woff2","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
 
 // Never all or nothing (11 Nov 2026: an Android kept an old version): on a poor connection one file that fails to save
 // must not keep a phone on the old copy. What fails is fetched again when the game asks for it.
