@@ -690,3 +690,16 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
   .ru .ru-notes .ru-page-in > .ru-top { grid-column: 1 / -1; }
   .ru .ru-notes .ru-page-in > .ru-hweek { grid-column: 2; grid-row: 2 / span 6; }
 }
+
+/* ---- Round 28: the end panel, compact (the score on the photo, one goal strip, the fact, the actions) --------------- */
+.ru .ru-panel.has-photo .ru-end-photo { height: 210px; }
+.ru .ru-end-tb.on-photo { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 2; color: #FFFFFF; }
+.ru .ru-end-tb.on-photo #ru-end-title { color: #FFFFFF; font-size: clamp(48px, 15cqw, 64px); line-height: 0.95; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35); }
+.ru .ru-end-tb.on-photo .ru-end-sub { color: #FFFFFF; opacity: 0.92; margin-top: 6px; font-size: 15px; font-weight: 600; }
+.ru .ru-panel.has-photo .ru-end-what { top: 16px; bottom: auto; left: auto; right: 18px; }
+.ru .ru-panel .ru-othermode { min-height: 48px; margin-top: 10px; padding: 8px 12px; box-shadow: none; }
+.ru .ru-panel .ru-othermode small { display: none; }
+.ru .ru-panel .ru-othermode .pic { width: 32px; height: 32px; }
+.ru .ru-panel .ru-othermode { background: #F4F4F5; color: #111114; }
+.ru .ru-panel .ru-othermode::before, .ru .ru-panel .ru-othermode::after { display: none; }
+.ru[data-theme="dark"] .ru-panel .ru-othermode { background: #232328; color: #F4F4F5; }

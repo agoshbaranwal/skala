@@ -152,21 +152,26 @@
   // Classic's end panel: a drawing, the score, a line, the marks, Play again, Challenge, Home.
   App.prototype.endPanel = function (o) {
     const button = (cls, words, act, fn) => h("button", { class: "ru-btn" + cls, type: "button", text: words, "data-act": act, onclick: fn });
-    const panel = h("section", { class: "ru-panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-end-title" },
-      o.photo ? this.endPhoto(o.photo.card, o.photo.deck, o.photo.kicker) : null,
-      h("div", { class: "ru-end-head" },
-        h("div", { class: "ru-end-art", "data-art": o.art }, T._.endArt(o.art)),
-        h("div", null, h("h2", { id: "ru-end-title", text: o.title }), o.sub ? h("p", { class: "ru-end-sub", text: o.sub }) : null)),
-      o.marks && o.marks.length ? T._.marks(o.marks.slice(0, 40)) : null,
-      o.track || null,
+    /* Round 28 (design review C4): the score sits on the photo (a tile without a photo never gets an empty coloured
+     * block: then the drawing and the score head the panel); one goal strip (the medal track, or a short row of marks:
+     * Rush's long row lives in Review and the share text); the fact; Play again; one row of three; the other way to play
+     * as a slim row. */
+    const titleBox = h("div", { class: "ru-end-tb" }, h("h2", { id: "ru-end-title", text: o.title }), o.sub ? h("p", { class: "ru-end-sub", text: o.sub }) : null);
+    const photo = o.photo && o.photo.card && o.photo.card.pic && this.picsOn() ? this.endPhoto(o.photo.card, o.photo.deck, o.photo.kicker) : null;
+    if (photo) { titleBox.classList.add("on-photo"); photo.removeAttribute("aria-hidden"); photo.append(titleBox); }
+    const goal = o.track || (o.marks && o.marks.length && o.marks.length <= 12 ? T._.marks(o.marks) : null);
+    const panel = h("section", { class: "ru-panel" + (photo ? " has-photo" : ""), role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-end-title" },
+      photo,
+      photo ? null : h("div", { class: "ru-end-head" }, h("div", { class: "ru-end-art", "data-art": o.art }, T._.endArt(o.art)), titleBox),
+      goal,
       o.lesson || null,
       // Round 26 (the research: people who did well share about three times as often): after a new best or beating a friend,
       // Challenge leads and Play again follows; after any other game, Play again leads.
       h("div", { class: "ru-actions" },
         o.lead === "share" && o.share ? button(" ru-btn-primary", o.share[0], "send", o.share[1]) : button(" ru-btn-primary", tx("Play again"), "again", o.again),
-        o.other && this.otherMode ? this.otherMode(o.mode, o.other, o.level) : null,
         h("div", { class: "ru-actions-row" }, o.lead === "share" && o.share ? button("", tx("Play again"), "again", o.again) : o.share ? button("", o.share[0], "send", o.share[1]) : null,
-          o.review ? button("", tx("Review"), "review", o.review) : null, button("", tx("Home"), "home", () => this.home()))),
+          o.review ? button("", tx("Review"), "review", o.review) : null, button("", tx("Home"), "home", () => this.home())),
+        o.other && this.otherMode ? this.otherMode(o.mode, o.other, o.level) : null),
       o.keep && this.keepGoing ? this.keepGoing("rush", o.keep) : null,
       this.endExtras ? this.endExtras(o.mode) : null);
     this.overlay(panel, () => this.goBack(), true);

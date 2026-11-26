@@ -665,7 +665,8 @@
       const first = asked.map((a) => this.findCard(a[0])).filter(Boolean);
       const star = first.find((f, i) => asked[i][1] && f.c.pic) || first.find((f) => f.c.pic) || first[0];
       const sub = [better && best0 ? tx("New best, up from {n}", { n: best0 }) : best0 ? tx("Your best is {n}", { n: Math.max(best0, right) }) : "", bestRun >= 3 ? tx("Best run {n}", { n: bestRun }) : ""].filter(Boolean).join(" · ");
-      this.endPanel({ title: tx("{a} of {b}", { a: right, b: QUIZ_N }), sub: sub,
+      const missedC = asked.filter((a) => !a[1]).map((a) => (this.findCard(a[0]) || {}).c).filter(Boolean);
+      this.endPanel({ title: tx("{a} of {b}", { a: right, b: QUIZ_N }), sub: sub, lesson: this.factLesson ? this.factLesson(missedC.concat(first.map((f) => f.c))) : null,
         marks: marks, lead: better && best0 ? "share" : null, art: right >= 8 ? "medal" : "flag",
         photo: { card: star ? star.c : null, deck: star ? star.d.id : null, kicker: [tx("Quiz"), where] },
         again: () => this.realGame({ deck: deck0, level: lvl }),
