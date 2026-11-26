@@ -873,7 +873,7 @@
       h("p", { class: "ru-pslabel", text: tx("Mode") }), ways,
       h("p", { class: "ru-pslabel", text: tx("Difficulty") }), lvls,
       h("button", { class: "ru-btn ru-btn-primary ru-psplay", type: "button", "data-act": "play", text: tx("Play"), onclick: go }),
-      this.together && !(so && so.daily) ? h("button", { class: "ru-btn ru-btn-friend", type: "button", "data-act": "together", onclick: () => { close(); this.together({ mode: way, deck: dk ? dk.id : null, back: () => this.playSheet(dk, from) }); } }, icon(PATH.friends, 20, "currentColor", 2.3), h("span", { text: tx("Play with a friend") })) : null);
+      this.together && !(so && so.daily) ? h("button", { class: "ru-btn ru-btn-friend", type: "button", "data-act": "together", onclick: () => { close(); this.together({ mode: way === "rush" || way === "classic" ? way : "rush", deck: dk ? dk.id : null, back: () => this.playSheet(dk, from) }); } }, icon(PATH.friends, 20, "currentColor", 2.3), h("span", { text: tx("Play with a friend") })) : null);
     close = this.overlay(panel, null, false);
     // A long word ("Малоизвестные" on a 320 phone) gets a little smaller, never cut.
     const fitLevels = () => panel.querySelectorAll(".ru-pslvl b, .ru-pslvl small").forEach((n) => fitName(n, 9.5));
@@ -2888,7 +2888,7 @@
     this.tray.append(h("div", { class: "ru-tray-title", text: tx("Next tile") }), h("div", { class: "ru-tray-row" }, hand));
     this.hand = hand;
     const nm = hand.querySelector(".ru-hand-name");
-    if (nm) { fitName(nm, MIN_HAND_PX); if (I.lang !== "en" && nm.getBoundingClientRect().height > parseFloat(getComputedStyle(nm).fontSize) * 1.5) nm.parentElement.dataset.two = ""; }
+    if (nm) { fitName(nm, MIN_HAND_PX); if (nm.getBoundingClientRect().height > parseFloat(getComputedStyle(nm).fontSize) * 1.5) nm.parentElement.dataset.two = ""; }
     hand.addEventListener("keydown", (e) => this.handKeys(e));
     this.updateStatus();
     if (!this.moves.length) this.coachClassic(); // a first game's first tile: show how (once)

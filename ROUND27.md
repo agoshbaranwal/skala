@@ -402,3 +402,12 @@ limit) and a notification on your turn; Party screen needs a TV page (`/tv`) tha
   six ways, the verdict as a ring, two rights to leave To practise, a fact on every tile).
 - **Deploy size:** the upload would be ~120 MB (pictures 57); `.vercelignore` now leaves out dist/ (the build makes it
   afresh: proved by building from nothing, the same game code) and i18n/todo/: ~70 MB.
+- **Simulations (every screen in all 14 languages at 7 widths, test/sweep.py; every tile name and number in every
+  language at 7 widths, test/fitlangs.py), and what they found, fixed:** the friend room offered all six ways (now Rush and
+  Rank only, his rule; a check holds it to two, and a planted mistake proves the check); tile numbers' tops cut by a tight
+  line height; German names hyphenated on Rush cards (a long word now gets smaller, never broken); the streak number's last
+  digit clipped and each digit's shadow drawn as a dark box (the digits clip only above and below now, one shadow for the
+  whole number); 24 long English names cut in the tray on a 320 phone since Big Picture's bigger type (English now takes
+  two lines there, as every other language does; the suite's small-phone exemption is gone). Read as noise, with the
+  reason: the tab bar over scrolled content, cards caught mid-slide (all-topics at 320 settles at 308 of 320), the fire's
+  drawing wider than its tap box. fitlangs.py now plays Height (Price isn't shown everywhere) and measures Hindi too.

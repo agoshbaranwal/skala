@@ -180,7 +180,9 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-hand > .ru-pic { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 0; object-fit: cover; z-index: 0; }
 .ru .ru-hand .ru-tshade { background: linear-gradient(90deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.25)); }
 .ru .ru-hand-text, .ru .ru-hand .ru-q, .ru .ru-hand .ru-tag { position: relative; z-index: 2; }
-.ru .ru-hand-name { font-size: 19px; color: #FFFFFF; }
+/* Round 27: at 19 px a long English name ("Mission: Impossible Ghost Protocol") no longer fits one line on a 320 phone; it
+ * takes two, as in every other language, and its description one (his rule: whole names). */
+.ru .ru-hand-name { font-size: 19px; color: #FFFFFF; -webkit-line-clamp: 2; line-clamp: 2; }
 .ru .ru-hand-detail { color: rgba(255, 255, 255, 0.9); }
 .ru .ru-hand .ru-q { color: #FFFFFF; font-family: var(--ru-num); font-weight: 400; font-size: 40px; }
 .ru .ru-hand.lifted { background: var(--ru-lift); box-shadow: none; }
@@ -441,3 +443,7 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 /* The fact's bubble on the ladder: tight enough to sit in the gap between two strips. */
 .ru .ru-bubble { padding: 7px 11px 8px; font-size: 12.5px; line-height: 1.3; }
 .ru .ru-bubble .fa { margin-top: 2px; }
+/* Poster figures need a little more line than 1: nothing clipped at the top or foot of a number. */
+.ru .ru-tile .v, .ru .ru-hold .v { line-height: 1.12; overflow: visible; }
+/* Rush card names: whole words, shrunk to fit if need be (more.js), never hyphenated. */
+.ru-x-tot :is(.ru-x-pick, .ru-x-was) b { overflow-wrap: normal; hyphens: manual; word-break: normal; }

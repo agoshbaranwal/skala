@@ -12,7 +12,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
 socketserver.ThreadingTCPServer.allow_reuse_address = True
 srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), Q); port = srv.server_address[1]; threading.Thread(target=srv.serve_forever, daemon=True).start()
 BASE = f"http://127.0.0.1:{port}/"
-LANGS = sys.argv[1:] or "en es pt fr de it nl ru tr id ja ko zh".split()
+LANGS = sys.argv[1:] or "en es pt fr de it nl ru tr id ja ko zh hi".split()
 JS = r"""
   const code = document.documentElement.dataset.lang;
   return Promise.all([fetch('dist/decks.json').then(r => r.json()), code === 'en' ? {decks: {}} : fetch('dist/lang/' + code + '.json').then(r => r.json())]).then(([all, L]) => {
@@ -54,7 +54,7 @@ for lang in LANGS:
             t0 = time.time()
             while time.time() - t0 < 10 and not c.eval("const r=document.querySelector('.ru');return !!r&&r.dataset.state==='home'"): time.sleep(.06)
             c.eval("return document.fonts.ready.then(() => 1)"); time.sleep(.3)
-            c.eval("document.querySelector('[data-act=topics]').click(); document.querySelector('.ru-regions .ru-cat[data-deck=price]').click(); document.querySelector('.ru-psway[data-way=classic]').click(); document.querySelector('.ru-psplay').click(); return 1"); time.sleep(.9)
+            c.eval("document.querySelector('[data-act=topics]').click(); document.querySelector('.ru-regions .ru-cat[data-deck=height]').click(); document.querySelector('.ru-psway[data-way=classic]').click(); document.querySelector('.ru-psplay').click(); return 1"); time.sleep(.9)
             r = c.eval(JS)
             row.append((w, len(r["overL"]), len(r["overN"]), len(r["spillN"]), len(r["overV"]), r["smallest"]))
             print(lang, w, "tile-names-cut", len(r["overL"]), "| tray-names-cut", len(r["overN"]), "| tray-spill", len(r["spillN"]), "| numbers-cut", len(r["overV"]), "| smallest", r["smallest"], "|", r["overL"][:12], r["overN"][:12], r["spillN"][:2], flush=True)

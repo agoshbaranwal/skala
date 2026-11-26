@@ -177,3 +177,9 @@
 .ru-cal2 .c[data-kind="frozen"] { background: #6FB6EE; color: #FFFFFF; font-weight: 800; }
 .ru-cal2 .c[data-today="true"] { box-shadow: 0 0 0 2px var(--ru-ink); }
 .ru[data-motion="reduce"] .ru-odo .dg, .ru[data-motion="reduce"] .ru-week .d i, .ru[data-motion="reduce"] .ru-moment, .ru[data-motion="reduce"] .ru-moment * { transition: none !important; animation: none !important; }
+/* Round 27 sweep: the number's tight letter-spacing makes each glyph wider than its digit box, and the box's clip cut the
+ * last digit's right edge and drew each digit's shadow as a dark rectangle. Clip only above and below (the roll needs
+ * that), and cast one shadow for the whole number from outside the clip. */
+.ru-odo .dg { overflow: visible; clip-path: inset(0 -0.5em); }
+.ru-moment .n:has(.ru-odo) { text-shadow: none; }
+.ru-moment .n .ru-odo { filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3)); }

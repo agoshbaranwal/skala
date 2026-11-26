@@ -2280,7 +2280,7 @@ def names_fit():
                 c.eval(go_js("height")); wait_state(c, "ready"); time.sleep(0.4)
                 check(c.eval("return document.querySelector('.ru-hand-name').textContent").startswith("Extraordinarily"), name + ": the long names are in the game")
                 r = c.eval("const n = document.querySelector('.ru-hand-name'), q = document.querySelector('.ru-q'); const g = document.createRange(); g.selectNodeContents(n); let right = 0; for (const b of g.getClientRects()) right = Math.max(right, b.right); return { cut: n.scrollHeight > n.clientHeight + 1, abs: getComputedStyle(q).position === 'absolute', right, q: q.getBoundingClientRect().left }")
-                if name != "small phone": check(not r["cut"], name + ": the whole name shows in the tray %s" % r)
+                check(not r["cut"], name + ": the whole name shows in the tray (two lines if need be, since Round 27 in English too) %s" % r)
                 if r["abs"]: check(r["right"] <= r["q"] + 1, name + ": and it stops short of the question mark %s" % r)
                 place(c, True, 1.6); place(c, True, 1.6)
                 bad = c.eval("return [...document.querySelectorAll('.ru-tile .l')].filter(l => l.scrollHeight > l.clientHeight + 1).length")
@@ -3342,7 +3342,7 @@ def round23():
         c.goto(BASE, settle=0.8); wait_state(c, "home")
         tap(c, ".ru-hlist [data-act=together]", what="Play with a friend"); time.sleep(0.4)
         seg = c.eval("return [...document.querySelectorAll('.ru-sheet [aria-label=Mode] [data-v]')].map(b => b.dataset.v + (b.getAttribute('aria-checked') === 'true' || b.getAttribute('aria-pressed') === 'true' || b.classList.contains('on') ? '*' : '') + ':' + b.textContent)")
-        check(seg and seg[0].startswith("rush*") and seg[1].endswith(":Rank"), "and Play with a friend opens on Rush, with Rank beside it %s" % seg)
+        check(seg and len(seg) == 2 and seg[0].startswith("rush*") and seg[1].endswith(":Rank"), "and Play with a friend opens on Rush, with Rank beside it, and only those two (his rule, 26 Nov: the new ways are for one player) %s" % seg)
         # ---- 2. A Rank game: its end has Review (no See path), and Review has every tile ----
         fresh(c, dev="r23rank1")
         c.eval(go_js("height", way="classic")); wait_state(c, "ready"); time.sleep(0.6)
@@ -4111,6 +4111,7 @@ JS = os.path.join(REPO, "dist", "rankup.js")
 CSS = os.path.join(REPO, "dist", "rankup.css")
 FAULTS = [
     # Round 27
+    ("the friend room offers every way to play", JS, '["rush", "classic"].map((k) => [k, WAYS[k].name])', 'Object.keys(WAYS).map((k) => [k, WAYS[k].name])', "round23"),
     ("Rush's cards stacked again", CSS, ".ru-x-tot .ru-x-pair { flex: 0 0 auto; flex-direction: row;", ".ru-x-tot .ru-x-pair { flex: 0 0 auto; flex-direction: column;", "round27_look"),
     ("the difficulty colours the page again", CSS, "\n.ru, .ru[data-world] {\n  --ru-font:", "\n.ru {\n  --ru-font:", "round27_look"),
     ("a photo fills half its card", CSS, ".ru-x-tot :is(.ru-x-pick, .ru-x-was) .ru-pic { position: absolute; inset: 0; width: 100%; height: 100%;", ".ru-x-tot :is(.ru-x-pick, .ru-x-was) .ru-pic { position: absolute; inset: 0; width: 100%; height: 50%;", "round27_look"),
