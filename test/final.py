@@ -1328,6 +1328,7 @@ def drag():
         check(abs(got["x"] - bx) < 14, "the strip keeps to the ladder's column while the finger moves (Round 27; %.0f vs the board's middle %.0f)" % (got["x"], bx))
         check(min(ty - 62, sy) - 4 <= got["y"] <= max(ty - 62, sy) + 4, "the tile sits between the finger and the slot (%.0f; finger %.0f, slot %.0f)" % (got["y"], ty - 62, sy))
         check(abs(got["y"] - sy) < abs((ty - 62) - sy) + 1, "over a slot, the tile leans into it")
+        check(abs(got["y"] - sy) >= 2 or abs((ty - 62) - sy) < 3, "  and it rides with the finger, never snapped onto the slot (%.0f, slot %.0f)" % (got["y"], sy))
         check(got["slot"] and got["slot"][0] > 100 and got["slot"][1] > 40, "a tile-sized slot opens where it will land %s" % got["slot"])
         check(abs(got["w"] / 1.06 - got["tw"]) < 3, "over the road, with a space open, it is a road tile (%.0f vs %.0f)" % (got["w"] / 1.06, got["tw"]))
         focus = int(got["focus"]) if got["focus"] not in (None, "") else None
@@ -4117,7 +4118,7 @@ FAULTS = [
     ("Fastest Finger locks with fewer than four", JS, "if (lock) lock.disabled = order.length < 4;", "if (lock) lock.disabled = false;", "round27_modes"),
     ("Groups forgives a wrong four", JS, "        mistakes++;", "        mistakes += 0;", "round27_modes"),
     ("Real or fake marks every number real", JS, '"data-real": x === q.c ? "1" : null', '"data-real": "1"', "round27_modes"),
-    ("the winner never stays", JS, 'stays = alone && lvl === "easy" && !surv;', "stays = false;", "round27_rush"),
+    ("the winner never stays", JS, 'stays = (alone && lvl === "easy" && !surv) || (!!o.ws && !o.daily && !o.room);', "stays = false;", "round27_rush"),
     ("no race against your best", JS, "if (ghost && ghost[right - 1] !== undefined) {", "if (false) {", "round27_rush"),
     ("no medal track in Rush", JS, "const track = alone && !surv && deck0 ? this.rushTrack(", "const track = false ? this.rushTrack(", "round27_rush"),
     ("a solo Rush isn't counted", JS, "if (alone && this.countGame) this.countGame(", "if (false) this.countGame(", "round27_rush"),
@@ -4136,7 +4137,7 @@ FAULTS = [
     ("today's card loses its shape when its tiles haven't come", JS, "(peek.length === 3 ? peek : [null, null, null])", "peek", "round19"),
     ("an event's calls count as friends' calls on the dashboard", "sqlfn", ("create or replace function public.counts", "where p.at >= since and p.dev <> c.maker_dev and c.kind <> 'event'", "20261113000003_dashboard_events.sql"), "where p.at >= since and p.dev <> c.maker_dev", "counts"),
     ("Rush gives 2 seconds for 3 right again", JS, "RUSH_RUN = 3, RUSH_BONUS = 3;", "RUSH_RUN = 3, RUSH_BONUS = 2;", "rush"),
-    ("Rank sits above Rush again", JS, "ways.replaceChildren.apply(ways, Object.keys(WAYS).map((k) =>", "ways.replaceChildren.apply(ways, Object.keys(WAYS).reverse().map((k) =>", "ways"),
+    ("Rank sits above Rush again", JS, 'const wayKeys = so && so.daily ? ["rush", "classic"] : Object.keys(WAYS);', 'const wayKeys = so && so.daily ? ["classic", "rush"] : Object.keys(WAYS).reverse();', "ways"),
     ("a new player starts on Classic again", JS, 'const w = this.st.get("way", "rush");', 'const w = this.st.get("way", "classic");', "round23"),
     ("Keep going is gone after today's Classic", JS, 'mode === "daily" && !this.daily.past ? this.keepGoing("classic", deck) : null,', "null,", "round19"),
     ("Keep going is gone after today's Rush", JS, 'o.keep && this.keepGoing ? this.keepGoing("rush", o.keep) : null,', "null,", "round19"),
@@ -4159,7 +4160,7 @@ FAULTS = [
     ("World Tour's score is back on You", JS, 'best(wayName("classic"), this.bestFor(lv), tx("in a row")), best(tx("Rush")', 'best(wayName("classic"), this.bestFor(lv), tx("in a row")), best(tx("World Tour"), this.tourBest(lv), tx("tiles right")), best(tx("Rush")', "coach"),
     ("the first game teaches nothing", JS, "if (!this.moves.length) this.coachClassic();", "", "coach"),
     ("the line takes touches from the game", CSS, ".ru-coach { position: absolute; inset: 0; pointer-events: none;", ".ru-coach { position: absolute; inset: 0; pointer-events: auto;", "coach"),
-    ("Rush's rules stay after the first tap", JS, 'if (r) r.classList.add("out");', "", "coach"),
+    ("Rush's rules stay after the first tap", JS, 'if (this.coachDue(ck)) { this.coachSeen(ck); const r = this.el.querySelector(".ru-x-rules"); if (r) r.classList.add("out"); }', 'if (this.coachDue(ck)) { this.coachSeen(ck); }', "coach"),
     ("orders shown before ranking", "sql", "create or replace function private.debate_view_t(p_code text, p_dev text) returns jsonb language sql as $$ select 1::text::jsonb $$;",
      None, "settle"),
     ("Rush costs no time for a wrong tile", JS, "left -= RUSH_PENALTY * 1000;", "left -= 0;", "rush"),
@@ -4195,7 +4196,7 @@ FAULTS = [
     ("cold clouds drift over the ice", JS, 'if (this.nextSheen <= 0) { p.sheen = 0;', 'this.burst("vapor", 1); if (this.nextSheen <= 0) { p.sheen = 0;', "fire"),
     ("the sparks turn into confetti", JS, 'this.burst("spark", 11, { speed: 4.8 });', 'this.burst("spark", 90, { speed: 4.8 });', "fire"),
     ("three in a row earns nothing", JS, "left += RUSH_BONUS * 1000; flash(", "left += 0; flash(", "rush"),
-    ("a wrong pick doesn't break the run", JS, "run = 0; left -= RUSH_PENALTY * 1000;", "left -= RUSH_PENALTY * 1000;", "rush_run"),
+    ("a wrong pick doesn't break the run", JS, "        run = 0;\n        if (surv) { lives--;", "        if (surv) { lives--;", "rush_run"),
     ("today's puzzle ignores the difficulty chosen", JS, 'this.playLvl = this.mode === "daily" || this.mode === "practice" ? this.level() : this.lvl;', 'this.playLvl = this.mode === "daily" || this.mode === "practice" ? "normal" : this.lvl;', "worlds_quick"),
     ("the home's tab stays purple at any difficulty", CSS, '.ru[data-state="home"] .ru-tab[aria-current="page"] { background: var(--ru-lift); color: var(--ru-page); }', '.ru[data-state="home"] .ru-tab[aria-current="page"] { background: var(--ru-lift); color: #4B2FD0; }', "worlds_quick"),
     ("a closed share sheet still counts a share", JS, 'await navigator.share({ text: all }); went(); return; }', 'went(); await navigator.share({ text: all }); return; }', "counts"),
@@ -4223,7 +4224,7 @@ FAULTS = [
     ("a long word on a poster is broken in two", JS, 'if (n) fitName(n, 15); if (l) fitName(l, 10);', '', "round9"),
     # (Round 19: "today's box cuts a word in two again" retired with the box it guarded. Today's card D stretches its button
     # across the card: the planted 19 px text and 34 px padding broke nothing in any language at 320 or 360 wide.)
-    ("a long name is cut on the road's tiles", JS, 'if (entry.card.label.length > 15) fitName(it.el.querySelector(".l"), MIN_LABEL_PX);', "", "names_fit"),
+    ("a long name is cut on the road's tiles", CSS, "font-weight: 800; font-size: 15px; line-height: 1.12; color: #FFFFFF; -webkit-line-clamp: 2; line-clamp: 2; }", "font-weight: 800; font-size: 15px; line-height: 1.12; color: #FFFFFF; -webkit-line-clamp: 1; line-clamp: 1; }", "names_fit"),  # Round 27: the ladder's strips
     ("a long name is cut in the tray", JS, 'if (nm) { fitName(nm, MIN_HAND_PX);', 'if (nm) {', "names_fit"),
     ("a count with no number is stored as 100000", "sqlfn", ("create or replace function public.count_event", "case when n is null then null else greatest(-1, least(n, 100000)) end", "20261110000001_measure.sql"), "greatest(-1, least(n, 100000))", "counts"),
     ("a first game that is today's trivia shows no fire", JS, "doneNow = gap === 0;", "doneNow = false;", "streak"),
@@ -4242,7 +4243,7 @@ FAULTS = [
     # Round 21 (14 Nov 2026): each new thing, broken on purpose; the checks must notice.
     ("Call it's photos lose their credits line", JS, 'const photoLine = (app) => h("button", { class: "ru-link ru-photocred"', 'const photoLine = (app) => null && h("button", { class: "ru-link ru-photocred"', "round21"),
     ("a friend waiting in a room gets no Join", JS, '      if (w) stick("together", tx("Join {name}", { name: w.name }), () => this.openRoom(w.code), true);', '      if (false) stick("together", tx("Join {name}", { name: w.name }), () => this.openRoom(w.code), true);', "round21"),
-    ("the other mode is gone from the end of a game", JS, '    if (!deck || deck.id === "all") return null;\n    const other = played === "rush"', '    if (deck) return null;\n    const other = played === "rush"', "round21"),
+    ("the other mode is gone from the end of a game", JS, '    if (!deck || deck.id === "all") return null;\n    // Round 27: after a new way to play', '    if (deck) return null;\n    // Round 27: after a new way to play', "round21"),
     ("a report never reaches the server", JS, 'const r = await this.cloud.rpc("report_content", { kind: kind, code: code, reason: reason, dev: this.dev() });', 'const r = { ok: true };', "round21"),
     ("the share line drops the streak", JS, 'streakN >= 2 ? "\\ud83d\\udd25 " + tx("{n}-day streak", { n: streakN }) : ""', '""', "round21"),
     ("the unfinished game counts its tiles again", JS, 'h("div", { class: "tx" }, h("span", { class: "k", text: tx("Your game") }), h("b", { text: words })),', 'h("div", { class: "tx" }, h("span", { class: "k", text: tx("Your game") }), h("b", { text: words }), h("small", { text: c.moves.length + " placed" })),', "round21"),
@@ -4252,7 +4253,7 @@ FAULTS = [
     ("a stranger sees who is in a room", "sqlfn", ("create or replace function public.friends_now", "join friends f using (dev)", "20261114000000_round21_presence.sql"), "", "round21"),
     # Round 23.
     ("the sheet opens on the way last picked, not Rush", JS, 'let way = "rush", lvl = this.level(), close;', 'let way = this.way(), lvl = this.level(), close;', "round23"),
-    ("Rank loses its New", JS, 'const fresh = (k) => k === "classic";', 'const fresh = (k) => false;', "round23"),
+    ("Rank loses its New", JS, 'const fresh = (k) => k === "classic" || (WAYS[k] && WAYS[k].fresh && WAYS[k].fresh());', 'const fresh = (k) => false;', "round23"),
     ("Play with a friend opens on the way last picked", JS, 'const c = { mode: o.mode || "rush",', 'const c = { mode: o.mode || this.way(),', "round23"),
     ("Rank is called Classic again", JS, 'get name() { return tx("Rank"); }', 'get name() { return tx("Classic"); }', "round23"),
     ("Review is gone from the Rank end", JS, '          button("", tx("Review"), "review", () => this.review(this.history()[0], "end")),', '          button("", tx("See path"), "path", () => this.seePath(dim)),', "round23"),
@@ -4297,17 +4298,17 @@ FAULTS = [
     ("the category's sheet loses its album", JS, "if (!n || !got) return null;", "return null;", "round26_game"),
     ("Challenge never leads after a new best", JS, 'lead: good ? "share" : null,', "lead: null,", "round26_game"),
     ("New never shows on a new category", JS, "return days >= 0 && days < 14 && !Object.keys(this.tried(dk.id)).length;", "return false;", "round26_game"),
-    ("colour-blind mode changes nothing", CSS, '.ru[data-cb="on"] { --ru-mint: #5AB0FF; --ru-coral: #FF9F1C; }', "", "round26_game"),
+    ("colour-blind mode changes nothing", CSS, '.ru[data-cb="on"], .ru[data-cb="on"][data-world] { --ru-mint: #5AB0FF; --ru-coral: #FF9F1C; --ru-right: #2F7FD1; --ru-wrong: #E07B00; }', "", "round26_game"),  # Round 27: Big Picture's own rule
     ("pictures show before 2 Dec", JS, "return p === null ? E.utcDay() >= PICS_FROM : p === true;", "return p === null ? true : p === true;", "round26_pics"),
     ("the credits forget to say the pictures are cropped", JS, 'h("p", { class: "ru-creditnote", text: tx("Every picture is cropped to a square and resized") }),', "", "round26_pics"),
     ("the credits give no way to ask for a removal", JS, 'this.o.reportEmail ? h("p", { class: "ru-creditnote" }, rich(', 'false ? h("p", { class: "ru-creditnote" }, rich(', "round26_pics"),
     ("the picture credits run off the screen", CSS, ".ru-credits li { display: flex; flex-wrap: wrap;", ".ru-credits li { white-space: nowrap; display: flex; flex-wrap: nowrap;", "round26_pics"),
     ("a picture's credit is missing", JS, "Object.keys(list).forEach((id) => { const hit =", "Object.keys(list).slice(1).forEach((id) => { const hit =", "round26_pics"),
-    ("dark mode hides Rush's verdict again", CSS, '.ru[data-theme="dark"] .ru-x-tot .ru-x-pick.win { --c: var(--ru-mint); --c-ink: #17122B; }', "", "round26"),
+    ("dark mode hides Rush's verdict again", CSS, '.ru[data-theme="dark"] .ru-x-tot .ru-x-pick { --c: var(--ru-photo); --c-ink: #FFFFFF; }', '.ru[data-theme="dark"] .ru-x-tot .ru-x-pick { --c: var(--ru-photo); --c-ink: #FFFFFF; outline: 0 solid transparent !important; }', "round26"),
     # Round 26: a Rush link keeps its region; Rush's answer colour, there at once.
     ("a Rush link deals by the opener's region", JS, 'o.seed ? (["in", "eu", "us", "all"].indexOf(o.rg) >= 0 ? o.rg : null) : this.region();', 'o.seed ? this.region() : this.region();', "round26"),
-    ("Rush's answer colour fades in again", CSS, "box-shadow: 0 7px 0 var(--lip); transition: transform 70ms, box-shadow 70ms; }", "box-shadow: 0 7px 0 var(--lip); transition: transform 70ms, box-shadow 70ms, background-color 200ms; }", "round26"),
-    ("Rush's card loses its tick and cross", CSS, ".ru-x-tot .ru-x-pick.lose::after, .ru-x-tot .ru-x-pick.win::after { content: \"\";", ".ru-x-tot .ru-x-nope::after { content: \"\";", "round26"),
+    ("Rush's answer colour fades in again", CSS, "outline: 0 solid transparent; outline-offset: -5px; transition: transform 90ms; }", "outline: 0 solid transparent; outline-offset: -5px; transition: transform 90ms, outline-color 300ms, outline-width 300ms; }", "round26"),
+    ("Rush's card loses its tick and cross", CSS, '.ru-x-tot :is(.ru-x-pick, .ru-x-was):is(.win, .lose)::after { content: "";', '.ru-x-tot :is(.ru-x-pick, .ru-x-was):is(.win, .lose)::after { content: none;', "round26"),
     # Round 25 (26 Nov 2026): tiles by region, each region's four posters, topics in the region's order.
     ("Easy ignores where you are", JS, "return (i !== undefined && c.kn ? +c.kn[i] : 0) || c.known || 1;", "return c.known || 1;", "round25"),
     ("a room deals each player their own region's tiles", JS, 'order: o.order, region: o.room || o.rand ? "all" : this.region(),', 'order: o.order, region: this.region(),', "rooms"),
@@ -4327,7 +4328,7 @@ FAULTS = [
     ("the result hides how many called it right", JS, 'd.rightPct != null ? tx("{p}% of players called it right", { p: d.rightPct }) : null, d.rank ?', "null, d.rank ?", "round24"),
     ("the result forgets its source", JS, 'd.source ? h("p", { class: "ru-small ru-callsrc"', 'false ? h("p", { class: "ru-small ru-callsrc"', "round24"),
     ("the dashboard buries what needs you", os.path.join(REPO, "analytics.html"), "e.result ? (e.fixable ? 3 : 5) : e.needs ? 0 :", "e.result ? (e.fixable ? 3 : 5) : e.needs ? 9 :", "round24"),
-    ("the Call it result card is white on white", CSS, ".ru-pgame, .ru-callres {", ".ru-pgame {", "contrast"),
+    # Retired in Round 27: on Big Picture's white pages a Call it result card with no rule of its own is ink on white (readable).
     # Call it, audited (Round 21).
     ("a call that closes far ahead is deleted before it closes", "sqlfn", ("create or replace function public.create_call", "greatest(x.created_at, coalesce(x.closes_at, x.created_at), coalesce(x.settled_at, x.created_at))", "20261114000003_callit_upgrade.sql"), "x.created_at", "round21"),
     ("a call's result can be changed forever", "sqlfn", ("create or replace function public.settle_call", "if c.result is not null and (c.settled_at is null or c.settled_at <= now() - interval '24 hours') then raise exception 'closed' using errcode = '22023'; end if;", "20261114000003_callit_upgrade.sql"), "", "round21"),
