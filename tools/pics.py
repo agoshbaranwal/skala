@@ -8,6 +8,8 @@ a logo, a poster, an album cover or a crest.
   python3 tools/pics.py fetch     download, crop to a square, 192 px WebP -> pics/<deck>/<card>.webp
   python3 tools/pics.py sheets    contact sheets for checking by eye -> .cache/pics/sheets/<deck>-<n>.png
   python3 tools/pics.py credits   data/pics/credits.json from what was fetched and not rejected (data/pics/rejected.json)
+  python3 tools/pics.py verify    before a release: re-read every credited picture's author and licence on Commons; fails
+                                  on a changed licence, a licence we may not use, or a file that is gone (Round 27)
 
 Requests carry a generic client name only (no personal data)."""
 import json, os, re, sys, time, urllib.parse, urllib.request, io, html
@@ -222,5 +224,22 @@ def credits():
     json.dump(out, open(os.path.join(DATA, "credits.json"), "w"), indent=1, ensure_ascii=False)
     print(len(out), "credited pictures")
 
+def verify():
+    cr = json.load(open(os.path.join(DATA, "credits.json")))
+    files = sorted({v["file"] for v in cr.values()})
+    now = {}
+    for i in range(0, len(files), 50):
+        now.update(credits_for(files[i:i + 50])); time.sleep(0.5)
+    bad = []
+    for cid, v in sorted(cr.items()):
+        n = now.get(v["file"]) or now.get(v["file"].replace("_", " "))
+        if not n or not n.get("licence"): bad.append((cid, "gone or no licence on Commons", v["file"])); continue
+        lic = n["licence"]
+        if re.search(r"fair use|non-free|NC|ND", lic) or re.match(r"GFDL", lic, re.I): bad.append((cid, "licence we may not use: " + lic, v["file"]))
+        elif lic != v["licence"]: bad.append((cid, "licence changed: %s -> %s" % (v["licence"], lic), v["file"]))
+    for b in bad: print("  ", *b)
+    print("%d pictures re-read on Commons, %d to look at" % (len(cr), len(bad)))
+    sys.exit(1 if bad else 0)
+
 if __name__ == "__main__":
-    {"find": find, "fetch": fetch, "sheets": sheets, "credits": credits}[sys.argv[1]]()
+    {"find": find, "fetch": fetch, "sheets": sheets, "credits": credits, "verify": verify}[sys.argv[1]]()

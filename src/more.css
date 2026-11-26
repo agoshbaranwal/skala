@@ -918,6 +918,8 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-event .pics .ru-cpic.mono { margin-left: 4px; } .ru-event .pics .ru-cpic.mono:first-child { margin-left: 0; } /* letters never half hidden (Round 24) */
 .ru-photocred { display: block; margin: 12px auto 0; font-size: 13px; }
 /* A section per category, its cards as rows; a long author wraps inside the row, never past the screen (Round 26). */
+.ru-creditnote { margin: 0 0 10px; color: var(--ru-muted); font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
+.ru-page .ru-creditnote a { color: inherit; text-decoration: underline; } /* the page itself is .ru-credits too: outrank its list's link colour */
 .ru-credits { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .ru-credits ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .ru-credits li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; padding: 10px 14px; border-radius: 16px; background: var(--ru-surface); color: var(--ru-card-ink); }

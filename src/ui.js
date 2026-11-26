@@ -1105,6 +1105,9 @@
     Object.keys(list).forEach((id) => { const hit = this.cardMap && this.cardMap.get(id) || this.findCard(id); if (hit) { if (!byDeck.has(hit.d)) byDeck.set(hit.d, []); byDeck.get(hit.d).push([hit.c, list[id]]); } });
     this.page("credits", null, [
       pageHead(tx("Picture credits"), back || (() => this.settings())),
+      // Round 27: the crop said once (the licences ask for changes to be marked), and where to ask for a removal.
+      h("p", { class: "ru-creditnote", text: tx("Every picture is cropped to a square and resized") }),
+      this.o.reportEmail ? h("p", { class: "ru-creditnote" }, rich("To ask for a picture to be removed or corrected, write to {email}", { email: h("a", { href: "mailto:" + this.o.reportEmail, text: this.o.reportEmail }) })) : null,
       h("div", { class: "ru-credits" }, [...byDeck.entries()].map(([d, rows]) => h("section", null, h("h2", { class: "ru-label", text: d.name }),
         h("ul", null, rows.map(([c, x]) => h("li", null, h("b", { text: c.label }), " ", h("a", { href: x.page, target: "_blank", rel: "noopener", text: x.author + ", " + x.licence }))))))) ]);
   };

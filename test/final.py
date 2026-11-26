@@ -3756,6 +3756,9 @@ def round26_pics():
         shipped = json.load(open(os.path.join(REPO, "dist", "pics-credits.json")))
         check(len(rows) == len(shipped) and all(r[1].startswith("https://commons.wikimedia.org/") and ", " in r[2] for r in rows),
               "Settings, Picture credits: every picture's author and licence, linked to its page (%d of %d)" % (len(rows), len(shipped)))
+        # Round 27: the licences ask for changes to be marked (every picture is cropped), and a way to ask for a removal
+        notes = c.eval("return [...document.querySelectorAll('.ru-creditnote')].map(p => p.textContent)")
+        check(any("cropped" in n for n in notes) and any("removed or corrected" in n and "@" in n for n in notes), "  and it says every picture is cropped, and where to ask for a removal %s" % notes)
         # The page fits the phone: no row runs past the screen's edge, and the page never scrolls sideways
         fit = c.eval("const w = innerWidth; return [document.documentElement.scrollWidth - w, [...document.querySelectorAll('.ru-credits li')].filter(li => { const r = li.getBoundingClientRect(); return r.left < 0 || r.right > w + 0.5; }).length]")
         check(fit[0] <= 0 and fit[1] == 0, "  and it fits the phone: no sideways scroll, no row past the edge %s" % fit)
@@ -4094,6 +4097,8 @@ FAULTS = [
     ("New never shows on a new category", JS, "return days >= 0 && days < 14 && !Object.keys(this.tried(dk.id)).length;", "return false;", "round26_game"),
     ("colour-blind mode changes nothing", CSS, '.ru[data-cb="on"] { --ru-mint: #5AB0FF; --ru-coral: #FF9F1C; }', "", "round26_game"),
     ("pictures show before 2 Dec", JS, "return p === null ? E.utcDay() >= PICS_FROM : p === true;", "return p === null ? true : p === true;", "round26_pics"),
+    ("the credits forget to say the pictures are cropped", JS, 'h("p", { class: "ru-creditnote", text: tx("Every picture is cropped to a square and resized") }),', "", "round26_pics"),
+    ("the credits give no way to ask for a removal", JS, 'this.o.reportEmail ? h("p", { class: "ru-creditnote" }, rich(', 'false ? h("p", { class: "ru-creditnote" }, rich(', "round26_pics"),
     ("the picture credits run off the screen", CSS, ".ru-credits li { display: flex; flex-wrap: wrap;", ".ru-credits li { white-space: nowrap; display: flex; flex-wrap: nowrap;", "round26_pics"),
     ("a picture's credit is missing", JS, "Object.keys(list).forEach((id) => { const hit =", "Object.keys(list).slice(1).forEach((id) => { const hit =", "round26_pics"),
     ("dark mode hides Rush's verdict again", CSS, '.ru[data-theme="dark"] .ru-x-tot .ru-x-pick.win { --c: var(--ru-mint); --c-ink: #17122B; }', "", "round26"),

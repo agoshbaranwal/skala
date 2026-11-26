@@ -53,6 +53,7 @@ WITH FRIENDS
 No ads. No account needed. Plays offline. A colour-blind mode, and feet and miles in the US.
 
 ## Category and rating
+- **Picture credits (for the listing or a reviewer):** https://playskala.vercel.app/credits.html
 - **Category:** Games › Trivia (Play: Trivia; App Store primary: Games, secondary: Education; subcategories Trivia and Puzzle)
 - **Target audience (Play):** 13 to 15, 16 to 17, 18 and over (not children: keeps the Families policy out; the
   privacy page says 13 and over).

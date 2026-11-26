@@ -1,11 +1,4 @@
 {
- "airports-1": {
-  "file": "London_-_Heathrow_(LHR_-_EGLL)_AN1572653.jpg",
-  "author": "Konstantin Von Wedelstaedt",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:London_-_Heathrow_(LHR_-_EGLL)_AN1572653.jpg"
- },
  "airports-10": {
   "file": "Dublin_-_aerial_-_2025-07-07_01.jpg",
   "author": "瑞丽江的河水",
@@ -440,13 +433,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_LC0119.jpg"
  },
- "animalweight-2": {
-  "file": "Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg",
-  "author": "Photo by and (c)2007 Derek Ramsey (Ram-Man)",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg"
- },
  "animalweight-20": {
   "file": "Ferret_2008.png",
   "author": "Alfredo Gutiérrez",
@@ -754,13 +740,6 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Water_buffalo_at_Rinca.jpg"
- },
- "animalweight-62": {
-  "file": "Giraffe_Mikumi_National_Park.jpg",
-  "author": "Muhammad Mahdi Karim Facebook The making of this document was supported by Wikimedia CH. (Submit your project!) For all ",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Giraffe_Mikumi_National_Park.jpg"
  },
  "animalweight-63": {
   "file": "Walrus_in_the_Russian_Arctic_National_Park,_Novaya_Zemlya_2015-2.jpg",
@@ -1483,13 +1462,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg"
  },
- "calories-v2-12": {
-  "file": "Broccoli_and_cross_section_edit.jpg",
-  "author": "Fir0002",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Broccoli_and_cross_section_edit.jpg"
- },
  "calories-v2-13": {
   "file": "Coca_Cola_Flasche_-_Original_Taste.jpg",
   "author": "DYVER",
@@ -1503,13 +1475,6 @@
   "licence": "CC0",
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Orangejuice.jpg"
- },
- "calories-v2-15": {
-  "file": "Pink_lady_and_cross_section.jpg",
-  "author": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Sigma 150mm f/2.8",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Pink_lady_and_cross_section.jpg"
  },
  "calories-v2-16": {
   "file": "Mangos_-_single_and_halved.jpg",
@@ -7349,13 +7314,6 @@
   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Delorean_DMC-12_side.jpg"
  },
- "horsepower-22": {
-  "file": "Cessna_172S_Skyhawk_SP,_Private_JP6817606.jpg",
-  "author": "Peter Bakema",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Cessna_172S_Skyhawk_SP,_Private_JP6817606.jpg"
- },
  "horsepower-23": {
   "file": "BYD_Atto_3_1X7A6491.jpg",
   "author": "Alexander Migl",
@@ -7937,13 +7895,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:MITSUBISHI_ELECTRIC_WINDOW_TYPE_AIR_CONDITIONER_OUTDOOR_UNIT.jpg"
  },
- "inventions-30": {
-  "file": "United_Airlines_Boeing_777-200_Meulemans.jpg",
-  "author": "Jules Meulemans",
-  "licence": "GFDL",
-  "licenceUrl": "http://www.gnu.org/copyleft/fdl.html",
-  "page": "https://commons.wikimedia.org/wiki/File:United_Airlines_Boeing_777-200_Meulemans.jpg"
- },
  "inventions-32": {
   "file": "Coil_plastic_and_metal_zippers.jpg",
   "author": "Woodbine9",
@@ -8013,13 +7964,6 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Rubiks_cube_solved.jpg"
- },
- "inventions-53": {
-  "file": "Canon_PowerShot_A95_-_front_and_back.jpg",
-  "author": "Fir0002 (composite version by Matt57)",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Canon_PowerShot_A95_-_front_and_back.jpg"
  },
  "inventions-6": {
   "file": "Pascaline-CnAM_823-1-IMG_1506-black.jpg",
@@ -8686,13 +8630,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Chhatrapati_shivaji_terminus,_esterno_01.jpg"
  },
- "landmarks-56": {
-  "file": "Mysore_Palace_Morning.jpg",
-  "author": "Muhammad Mahdi Karim",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Mysore_Palace_Morning.jpg"
- },
  "landmarks-57": {
   "file": "Howrah_bridge_at_night.jpg",
   "author": "Apoorva Karlekar",
@@ -8931,13 +8868,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Raj_Bhaban_1.jpg"
  },
- "landmarksin-2": {
-  "file": "Tomb_of_Humayun,_Delhi.jpg",
-  "author": "Muhammad Mahdi Karim",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Tomb_of_Humayun,_Delhi.jpg"
- },
  "landmarksin-20": {
   "file": "Shahid_Minar_Kolkata_Arnab_Dutta_2011.jpg",
   "author": "Arnab Dutta",
@@ -9021,13 +8951,6 @@
   "licence": "CC BY 2.5",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
   "page": "https://commons.wikimedia.org/wiki/File:NMR_train_at_Ketti_05-02-26_75.jpeg"
- },
- "landmarksin-32": {
-  "file": "Mysore_Palace_Morning.jpg",
-  "author": "Muhammad Mahdi Karim",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Mysore_Palace_Morning.jpg"
  },
  "landmarksin-33": {
   "file": "Ripon_Building_aerial_view.jpg",
@@ -9147,13 +9070,6 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Pitampura_TV_Tower,_Delhi,_India.jpg"
- },
- "landmarksin-5": {
-  "file": "I'timād-ud-Daulah,_Agra.jpg",
-  "author": "Muhammad Mahdi Karim",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:I%27tim%C4%81d-ud-Daulah,_Agra.jpg"
  },
  "landmarksin-50": {
   "file": "Sunset_beauty_of_2nd_Hugly_Bridge.jpg",
@@ -9281,13 +9197,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Jantar_Mantar,_New_Delhi_(Misra_Yantra).jpg"
  },
- "lifespan-1": {
-  "file": "Sunflower_sky_backdrop.jpg",
-  "author": "Fir0002",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Sunflower_sky_backdrop.jpg"
- },
  "lifespan-11": {
   "file": "European_hare_(_Lepus_europaeus).jpg",
   "author": "Nagusb",
@@ -9365,13 +9274,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Peacock_on_tree_(52077240794).jpg"
  },
- "lifespan-23": {
-  "file": "Red_kangaroo_-_melbourne_zoo.jpg",
-  "author": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Canon 70-200mm f/2.8 L",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Red_kangaroo_-_melbourne_zoo.jpg"
- },
  "lifespan-24": {
   "file": "European_Common_Frog_Rana_temporaria.jpg",
   "author": "Richard Bartz, Munich aka Makro Freak Image:MFB.jpg",
@@ -9406,13 +9308,6 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Polar_Bear_-_Alaska_(cropped).jpg"
- },
- "lifespan-32": {
-  "file": "Wild_shortbeak_echidna.jpg",
-  "author": "User:Fir0002",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Wild_shortbeak_echidna.jpg"
  },
  "lifespan-33": {
   "file": "Nokota_Horses_cropped.jpg",
@@ -9519,13 +9414,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Araucaria_en_Parque_Nacional_Conguillio.jpg"
  },
- "lifespan-55": {
-  "file": "Baobab_Adansonia_digitata.jpg",
-  "author": "Muhammad Mahdi Karim",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Baobab_Adansonia_digitata.jpg"
- },
  "lifespan-56": {
   "file": "Taxodium_distichum_NRCSMS01010.jpg",
   "author": "Unknown",
@@ -9574,13 +9462,6 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Gharial_(Gavialis_gangeticus)_male.jpg"
- },
- "lifespan-7": {
-  "file": "Golden_stag_beetle.jpg",
-  "author": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Sigma 150mm f/2.8 + Canon MT 24-EX",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Golden_stag_beetle.jpg"
  },
  "lifespan-71": {
   "file": "White_stork_(Ciconia_ciconia)_Białowieza.jpg",
@@ -9953,20 +9834,6 @@
   "licenceUrl": "http://artlibre.org/licence/lal/en",
   "page": "https://commons.wikimedia.org/wiki/File:Xenon_discharge_tube.jpg"
  },
- "melting-56": {
-  "file": "Krypton_discharge_tube.jpg",
-  "author": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Krypton_discharge_tube.jpg"
- },
- "melting-57": {
-  "file": "Argon_discharge_tube.jpg",
-  "author": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Argon_discharge_tube.jpg"
- },
  "melting-58": {
   "file": "Fluessiger_Stickstoff.jpg",
   "author": "Robin Müller",
@@ -9994,13 +9861,6 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Fluoro_liquido_a_-196%C2%B0C_1.jpg"
- },
- "melting-61": {
-  "file": "Neon_discharge_tube.jpg",
-  "author": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Neon_discharge_tube.jpg"
  },
  "melting-62": {
   "file": "Hydrogen_discharge_tube.jpg",
@@ -10765,13 +10625,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Camelus_dromedarius_in_Nuweiba.jpg"
  },
- "pregnancy-49": {
-  "file": "Giraffe_Mikumi_National_Park.jpg",
-  "author": "Muhammad Mahdi Karim Facebook The making of this document was supported by Wikimedia CH. (Submit your project!) For all ",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Giraffe_Mikumi_National_Park.jpg"
- },
  "pregnancy-5": {
   "file": "Oryctolagus_cuniculus_-_euqirneto_-_419737670_(cropped).jpeg",
   "author": "euqirneto",
@@ -10827,13 +10680,6 @@
   "licence": "Public domain",
   "licenceUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:White-tailed_deer.jpg"
- },
- "pregnancy-6": {
-  "file": "Red_kangaroo_-_melbourne_zoo.jpg",
-  "author": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Canon 70-200mm f/2.8 L",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Red_kangaroo_-_melbourne_zoo.jpg"
  },
  "pregnancy-7": {
   "file": "Squirrel_posing.jpg",
@@ -11682,20 +11528,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Hippocampus_zosterae_1.jpg"
  },
- "speed-11": {
-  "file": "Lophyra_sp_Tiger_beetle_edit1.jpg",
-  "author": "Muhammad Mahdi Karim",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Lophyra_sp_Tiger_beetle_edit1.jpg"
- },
- "speed-13": {
-  "file": "African_Bush_Elephant.jpg",
-  "author": "Muhammad Mahdi Karim Facebook The making of this document was supported by Wikimedia CH. (Submit your project!) For all ",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:African_Bush_Elephant.jpg"
- },
  "speed-14": {
   "file": "Water_drop_light_art_vijayanrajapuram_01.jpg",
   "author": "Vijayanrajapuram",
@@ -11716,13 +11548,6 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Bombus_lapidarius_-_Melilotus_officinalis_-_Tallinn.jpg"
- },
- "speed-19": {
-  "file": "Red_kangaroo_-_melbourne_zoo.jpg",
-  "author": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Canon 70-200mm f/2.8 L",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Red_kangaroo_-_melbourne_zoo.jpg"
  },
  "speed-2": {
   "file": "Jakobshavn_Calving_Front_(7166014512).jpg",
@@ -12774,26 +12599,12 @@
   "licenceUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
   "page": "https://commons.wikimedia.org/wiki/File:Glimpse_of_the_new_Parliament_Building,_in_New_Delhi.jpg"
  },
- "tallin-13": {
-  "file": "Mysore_Palace_Morning.jpg",
-  "author": "Muhammad Mahdi Karim",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Mysore_Palace_Morning.jpg"
- },
  "tallin-14": {
   "file": "Fort_St._George,_Chennai_2.jpg",
   "author": "L.vivian.richard at English Wikipedia",
   "licence": "Public domain",
   "licenceUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Fort_St._George,_Chennai_2.jpg"
- },
- "tallin-15": {
-  "file": "Tomb_of_Humayun,_Delhi.jpg",
-  "author": "Muhammad Mahdi Karim",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Tomb_of_Humayun,_Delhi.jpg"
  },
  "tallin-16": {
   "file": "Shahid_Minar_Kolkata_Arnab_Dutta_2011.jpg",
@@ -13509,13 +13320,6 @@
   "licenceUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:VegCorn.jpg"
  },
- "water-11": {
-  "file": "Pink_lady_and_cross_section.jpg",
-  "author": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Sigma 150mm f/2.8",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Pink_lady_and_cross_section.jpg"
- },
  "water-12": {
   "file": "Bananavarieties.jpg",
   "author": "TimothyPilgrim",
@@ -13698,13 +13502,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
   "page": "https://commons.wikimedia.org/wiki/File:Canola_Oil_(4107885913)_Cropped.jpg"
  },
- "water-91": {
-  "file": "Chickpea_BNC.jpg",
-  "author": "Prathyush Thomas",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Chickpea_BNC.jpg"
- },
  "water-93": {
   "file": "Koeh-146-no_text.jpg",
   "author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
@@ -13858,13 +13655,6 @@
   "licence": "Public domain",
   "licenceUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Perseverance-Selfie-at-Rochette-Horizontal-V2.gif"
- },
- "weight-35": {
-  "file": "Giraffe_Mikumi_National_Park.jpg",
-  "author": "Muhammad Mahdi Karim Facebook The making of this document was supported by Wikimedia CH. (Submit your project!) For all ",
-  "licence": "GFDL 1.2",
-  "licenceUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
-  "page": "https://commons.wikimedia.org/wiki/File:Giraffe_Mikumi_National_Park.jpg"
  },
  "weight-36": {
   "file": "Portrait_Hippopotamus_in_the_water.jpg",

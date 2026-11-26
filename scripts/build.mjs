@@ -74,12 +74,60 @@ for (const d of allDecks) {
 // Round 26: a card with a credited picture (tools/pics.py, data/pics/credits.json) says so (pic); the credits go out as a file
 // of their own, fetched only by the Picture credits page. A picture without a credit is never shipped.
 const picCredits = fs.existsSync("data/pics/credits.json") ? JSON.parse(fs.readFileSync("data/pics/credits.json", "utf8")) : {};
+// Round 27: a picture someone asked us to remove goes on data/pics/hidden.json ({"card-id": "why, when"}) and ships no more.
+const picHidden = fs.existsSync("data/pics/hidden.json") ? JSON.parse(fs.readFileSync("data/pics/hidden.json", "utf8")) : {};
 const picFiles = [];
 for (const d of allDecks) for (const c of d.cards) {
   const f = "pics/" + d.id + "/" + c.id + ".webp";
-  if (picCredits[c.id] && fs.existsSync(f)) { c.pic = 1; picFiles.push(f); }
+  if (picCredits[c.id] && !picHidden[c.id] && fs.existsSync(f)) { c.pic = 1; picFiles.push(f); }
 }
-fs.writeFileSync("dist/pics-credits.json", JSON.stringify(Object.fromEntries(Object.entries(picCredits).filter(([id]) => picFiles.some((f) => f.endsWith("/" + id + ".webp"))))));
+const picShipped = Object.fromEntries(Object.entries(picCredits).filter(([id]) => picFiles.some((f) => f.endsWith("/" + id + ".webp"))));
+fs.writeFileSync("dist/pics-credits.json", JSON.stringify(picShipped));
+// Round 27: the credits as a web page of their own (playskala.vercel.app/credits.html), for the stores and anyone outside the
+// game: every picture's author, licence and page, the crop said once, and where to ask for a removal.
+{
+  const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const sections = allDecks.map((d) => [d, d.cards.filter((c) => picShipped[c.id])]).filter(([, cs]) => cs.length).map(([d, cs]) =>
+    "  <h2>" + esc(d.name) + "</h2>\n  <ul>\n" + cs.map((c) => { const x = picShipped[c.id];
+      return "    <li><b>" + esc(c.label) + "</b>: <a href=\"" + esc(x.page) + "\">" + esc(x.author) + "</a>, " + (x.licenceUrl ? "<a href=\"" + esc(x.licenceUrl) + "\">" + esc(x.licence) + "</a>" : esc(x.licence)) + "</li>"; }).join("\n") + "\n  </ul>").join("\n");
+  fs.writeFileSync("credits.html", `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture credits · Skala</title>
+<meta name="description" content="The photos on Skala's cards: who took each one, and its licence.">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="canonical" href="https://playskala.vercel.app/credits.html">
+<style>
+  body { margin: 0; background: #F5F4F9; color: #17122B; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 36px max(20px, env(safe-area-inset-left, 0px)) 64px; }
+  h1 { font-size: 32px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.5px; }
+  h2 { font-size: 19px; margin: 32px 0 8px; }
+  p, li { color: #3B3554; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin: 0 0 4px; overflow-wrap: anywhere; }
+  a { color: #4A30C9; }
+  b { color: #17122B; }
+  .note { background: #FFFFFF; border: 1px solid #E4E0F2; border-radius: 16px; padding: 14px 18px; margin: 20px 0 8px; }
+  .foot { margin-top: 40px; padding-top: 18px; border-top: 1px solid #E4E0F2; color: #5C5677; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Picture credits</h1>
+  <p>The photos on Skala's cards come from Wikimedia Commons, under free licences. ${Object.keys(picShipped).length.toLocaleString("en")} photos, each listed below with its author and licence.</p>
+  <div class="note">
+    <p>Every picture is cropped to a square and resized.</p>
+    <p>To ask for a picture to be removed or corrected, write to <a href="mailto:agoshbaranwal@gmail.com">agoshbaranwal@gmail.com</a>.</p>
+  </div>
+${sections}
+  <p class="foot"><a href="/privacy.html">Privacy Policy</a> · <a href="/">Back to the game</a></p>
+</main>
+</body>
+</html>
+`);
+}
 const decks = JSON.stringify({ decks: allDecks });
 // The first screen needs the categories' names and today's tiles, not 3,700 tiles (Round 19): a list without tiles, and one
 // file per category; the full file comes in behind it.
@@ -196,7 +244,7 @@ fs.writeFileSync("sw.js", sw);
 
 // site/ holds only what players get, so the scripts, tests and notes stay private.
 fs.rmSync("site", { recursive: true, force: true });
-const extra = ["robots.txt", "sitemap.xml", "privacy.html", "delete.html", "fire.html", "reset.html"]
+const extra = ["robots.txt", "sitemap.xml", "privacy.html", "delete.html", "credits.html", "fire.html", "reset.html"]
   .concat(fs.readdirSync("icons").filter((f) => f.endsWith(".png")).map((f) => "icons/" + f))
   .concat(fs.existsSync("splash") ? fs.readdirSync("splash").filter((f) => f.endsWith(".png")).map((f) => "splash/" + f) : [])
   .concat(fs.existsSync("og") ? fs.readdirSync("og").filter((f) => f.endsWith(".jpg")).map((f) => "og/" + f) : [])

@@ -28,8 +28,9 @@ test("every picture on a card has its credit, and every credit its picture", () 
 test("every picture's licence allows reuse in a game that may earn money", () => {
   for (const [id, cr] of Object.entries(credits)) {
     // Free licences that allow reuse in a game that may earn money: public domain, CC0, CC BY and BY-SA (any version or
-    // port), CC SA, the GFDL, the Free Art Licence, India's Government Open Data Licence, "Attribution".
-    assert.match(cr.licence, /^(Public domain|PD|CC0|CC BY(-SA)? [0-9.]+|CC BY-SA|CC BY|CC SA [0-9.]+|GFDL|FAL|GODL-India|Copyrighted free use|Attribution|No restrictions)/i, id + ": " + cr.licence);
+    // port), CC SA, the Free Art Licence, India's Government Open Data Licence, "Attribution".
+    // (Round 27: the GFDL alone is no longer enough: it asks for its full text with each use. A picture needs another free licence.)
+    assert.match(cr.licence, /^(Public domain|PD|CC0|CC BY(-SA)? [0-9.]+|CC BY-SA|CC BY|CC SA [0-9.]+|FAL|GODL-India|Copyrighted free use|Attribution|No restrictions)/i, id + ": " + cr.licence);
     assert.doesNotMatch(cr.licence, /\bNC\b|\bND\b|non-?commercial|fair use|non-free/i, id + ": " + cr.licence);
   }
 });
@@ -44,4 +45,13 @@ test("pictures stay small: one size, a few kilobytes each", () => {
     const f = "pics/" + d.id + "/" + c.id + ".webp", size = fs.statSync(f).size;
     assert.ok(size < 30000, f + " is " + size + " bytes");
   }
+});
+
+test("a picture on the removal list never ships, and the public credits page lists every picture that does", () => {
+  const hidden = fs.existsSync("data/pics/hidden.json") ? JSON.parse(fs.readFileSync("data/pics/hidden.json", "utf8")) : {};
+  for (const id of Object.keys(hidden)) assert.ok(!shipped[id] && !built.some((d) => d.cards.some((c) => c.id === id && c.pic)), id + " is on the removal list but ships");
+  const page = fs.readFileSync("credits.html", "utf8");
+  assert.ok(page.includes("Every picture is cropped to a square and resized") && page.includes("removed or corrected"), "the page says the crop and the way to ask for a removal");
+  for (const cr of Object.values(shipped)) assert.ok(page.includes(cr.page.replace(/&/g, "&amp;").replace(/"/g, "&quot;")), "credits.html lacks " + cr.page);
+  assert.equal((page.match(/<li>/g) || []).length, Object.keys(shipped).length);
 });
