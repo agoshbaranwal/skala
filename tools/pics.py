@@ -653,6 +653,14 @@ COVERS = os.path.join(DATA, "covers.json")        # {"score": {card: 1..100}, "p
 # Round 28: the categories below get pictures too (each a stand-in; see "Kinds of card" above).
 KIND_OF_DECK = {"olympics": "country", "worldcupgoals": "country", "books": "book", "uclfinals": "final", "kpopdebut": "person"}
 PEOPLE.append("kpopdebut"); GROUPS.append("kpopdebut")  # the plan: K-pop debut's tiles ARE the acts
+# Round 28's new categories (27 Nov 2026): the people ones show the person or the band; Big Mac prices a country's landmark;
+# fast food chains a restaurant or the food (never the logo or the name); sugar, calories and caffeine the drink or the food
+# itself, which for a drink sold in a can or a bottle is the can or the bottle (the packaging IS the thing people know).
+KIND_OF_DECK["bigmac"] = "country"
+for _d in ("spotifyfollowers", "spotifylisteners", "bandsformed", "starsborn", "oscarsfirst"): PEOPLE.append(_d)
+for _d in ("spotifyfollowers", "spotifylisteners", "bandsformed"): GROUPS.append(_d)
+COMPANIES.append("chains")
+ALL[:] = DECKS + COMPANIES + CLUBS + PEOPLE
 ALL.extend(d for d in KIND_OF_DECK if d not in ALL)
 PEOPLE_MORE, GROUPS_MORE = PEOPLE, GROUPS
 # A country, a dependent territory or a constituent country (Wikidata P31): it shows a landmark, never its flag.
@@ -709,7 +717,13 @@ ADVERT = re.compile(r"advert|commercial|campaign|endorse|ambassador|photo ?call|
                     r"oppo|vivo|xiaomi|thinq|lotte|cj|innisfree|sulwhasoo)\b", re.I)
 META = "Artist|LicenseShortName|LicenseUrl|Restrictions|DateTimeOriginal|ImageDescription|Categories|Assessments"
 
-def round28_kind(did):
+CARD_KINDS = os.path.join(DATA, "kinds.json")  # Round 28: {card: kind} for a card unlike its category (a brand's account
+                                               # among people: Nike a company, Real Madrid a club, the World Cup a thing)
+_card_kinds = None
+def round28_kind(did, cid=None):
+    global _card_kinds
+    if _card_kinds is None: _card_kinds = load(CARD_KINDS, {})
+    if cid and cid in _card_kinds: return _card_kinds[cid]
     if did in KIND_OF_DECK: return KIND_OF_DECK[did]
     if did in PEOPLE_MORE: return "person"
     if did in CLUBS: return "club"
@@ -1013,7 +1027,7 @@ def more():
     # comes after the label
     titles = {}
     for did, c in todo:
-        cid, kind = c["id"], round28_kind(did)
+        cid, kind = c["id"], round28_kind(did, c["id"])
         o = over.get(c["id"])
         if o and o.startswith("File:"): titles[cid] = [o]; continue
         ts = [o] if o else []
@@ -1031,7 +1045,7 @@ def more():
     # A card's subject: the first of its pages that is the right kind of thing
     subject = {}
     for did, c in todo:
-        cid, kind = c["id"], round28_kind(did)
+        cid, kind = c["id"], round28_kind(did, c["id"])
         lp = pages.get(c["label"]) or {}
         if (kind == "country" or did in COUNTRY_DECKS) and not over.get(cid) and lp.get("qid") in marks:  # a country's card shows its landmark, whatever
             e = ents.get(lp["qid"])                                            # its source is ("Demographics of Iceland")
@@ -1053,7 +1067,7 @@ def more():
     for did, c in todo:
         s = subject.get(c["id"])
         if not s or "entity" not in s: continue
-        kind, e = round28_kind(did), s["entity"]
+        kind, e = round28_kind(did, c["id"]), s["entity"]
         if (kind == "country" or s["p31"] & COUNTRY_TYPES) and s["qid"] in marks: s["landmark"] = marks[s["qid"]]
         if kind == "club": more_q.update(claims(e, "P115", current=True)[:1])
         if kind == "company": more_q.update(claims(e, "P1056")[:6])
@@ -1085,7 +1099,7 @@ def more():
     from concurrent.futures import ThreadPoolExecutor
     def gather(item):
         did, c = item
-        cid, kind = c["id"], round28_kind(did)
+        cid, kind = c["id"], round28_kind(did, c["id"])
         s = subject.get(cid)
         if not s: return item, [], None
         pool = []  # (src, [names]) or (src, [infos])
@@ -1109,15 +1123,17 @@ def more():
             own = [x for p in props for x in claims(t, p)]
             if t is e and s.get("file"): own = [s["file"]] + own
             if own: pool.append(("P18", files_named(own[:6])))
-            # a company's own Commons category holds its events, staff, adverts and shop signs: only its products' are searched
-            cat = commons_cat(t) if not (kind == "company" and t is e) else None
+            # a company's own Commons category holds its events, staff, adverts and shop signs: until Round 28 only its products'
+            # were searched. Round 28 (his "fill all up"): a brand's own product or shop with its name on IS the brand, so its
+            # own category is searched too; its files must still name it (below) and every pick is looked at on a sheet.
+            cat = commons_cat(t)
             if cat:
                 fs = files_in_category(cat, 80 if kind == "person" else 50)
                 pool.append(("cat", fs))
                 if kind in ("person", "book") or len(fs) < 8:
                     subs = sorted(subcategories(cat), key=lambda x: (not re.search(r"portrait|20[12]\d|cropped", x, re.I), x), reverse=False)
                     for sc in subs[:4]: pool.append(("sub", files_in_category(sc, 30)))
-            if not (kind == "company" and t is e): pool.append(("depicts", files_depicting(t["id"], 30)))  # a company "depicted" is mostly its logo, staff or adverts
+            pool.append(("depicts", files_depicting(t["id"], 30)))  # a company "depicted" is often its logo, staff or adverts: the eye decides (Round 28)
         if kind == "book":
             for q in claims(e, "P50")[:1]:
                 a = ents.get(q)
@@ -1136,7 +1152,7 @@ def more():
             if used.get(did, {}).get(f) == cid: used[did].pop(f)
     def pick(result):
         (did, c), pool, s = result
-        cid, kind = c["id"], round28_kind(did)
+        cid, kind = c["id"], round28_kind(did, c["id"])
         label = (s or {}).get("landmark") or c["label"]
         # a person's file from their category or a search must name them (a category holds family and team-mates too:
         # Phil Knight's held his son's photo)

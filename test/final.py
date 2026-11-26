@@ -4168,6 +4168,20 @@ def round28():
         check(not clashes, "in each of 20 places, every category shown has a colour of its own %s" % clashes)
         words = c.eval("return window.TriviwI18n.t('Your {n}-day streak is waiting', { n: 12 })")
         check("12\u2011day" in words, "a number keeps its hyphenated word on one line (%r)" % words)
+    # A retired category (cut this round) keeps its past days: 19 Nov was Films, and it still opens and deals its tiles,
+    # fetched from its own file; it shows in no list.
+    with phone() as c:
+        fresh(c, extra={"cookies": False}); wait_state(c, "home"); time.sleep(1.5)
+        c.eval("document.querySelector('.ru-hlist [data-act=archive]').click(); return 1"); time.sleep(0.6)
+        row = c.eval("const r = document.querySelector('.ru-arow[data-day=\"2026-11-19\"] .tx b'); return r ? r.textContent : null")
+        check(row == "Films by year", "a past day on a retired category keeps its category (19 Nov: %r)" % row)
+        c.eval("const r = document.querySelector('.ru-arow[data-day=\"2026-11-19\"]'); if (r) r.click(); return 1"); time.sleep(2.0)
+        st = c.eval("const root = document.querySelector('.ru'); return [root.dataset.state, !!root.querySelector('.ru-hand'), (root.querySelector('.ru-hand') || {dataset: {}}).dataset.id || '']")
+        check(st[0] == "ready" and st[1] and st[2].startswith("films-"), "  and it opens and deals its own tiles %s" % st)
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.5); wait_state(c, "home")
+        c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.5)
+        shown = c.eval("return [...document.querySelectorAll('[data-deck]')].map(b => b.dataset.deck)")
+        check(shown and not {"films", "water", "boxoffice", "songs"} & set(shown), "  and no retired category is in All topics (%d shown)" % len(shown or []))
 
 PARTS = {"round28": round28, "round27_look": round27_look, "round27_modes": round27_modes, "round27_rush": round27_rush, "round27_more": round27_more, "round26_pics": round26_pics, "round26_game": round26_game, "round26_rush": round26_rush, "round26_places": round26_places, "round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "round21": round21, "round22": round22, "round23": round23, "round24": round24, "round25": round25, "round26": round26, "contrast": contrast, "every_count": every_count}
 
@@ -4186,6 +4200,8 @@ FAULTS = [
     ("History titles a call with its whole question", JS, 'return at > 2 && at < 40 ? q.slice(0, at).trim() : tx("Call it"); }', 'return q || tx("Call it"); }', "round28"),
     ("the logo's bars vanish off the home", CSS, ".ru-logo .bg { fill: #4B2FD0; } .ru-logo .tp { fill: #FFFFFF; }", ".ru-logo .bg { fill: #FFFFFF; } .ru-logo .tp { fill: #FFFFFF; }", "round28"),
     ("a first-timer gets no demo", JS, 'if (DEMO[w] && this.coachDue("demo:" + w) && !(o && o.again))', 'if (false)', "round28"),
+    ("the big file's arrival drops the retired categories (past days change)", JS, "if (d.gone && !byId.has(d.id)) return true;", "if (false) return true;", "round28"),
+    ("a retired category's past day opens with no tiles", JS, "return this.cardsAll === false || !!(deck && deck.gone && this.loadGone);", "return this.cardsAll === false;", "round28"),
     ("a number and its word break apart again", JS, 'const glue = (t) => t.replace(/(\\d)-(?=\\p{L})/gu, "$1\\u2011");', "const glue = (t) => t;", "round28"),
     # Round 27
     ("the friend room offers every way to play", JS, '["rush", "classic"].map((k) => [k, WAYS[k].name])', 'Object.keys(WAYS).map((k) => [k, WAYS[k].name])', "round23"),

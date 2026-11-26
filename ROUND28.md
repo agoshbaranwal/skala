@@ -224,3 +224,19 @@ appear at once (no count-up in Rush); count-ups only in Fastest Finger, Spot and
   picks, fixed). Phone suite: 2,096/2,103 before these fixes; the seven failures were this round's own changes (topic
   renamed, Past puzzles on the home, five bests, the way on Jump back in, Games gone, two colour clashes, a cut category
   in a test): all fixed and those parts rerun clean (424/424 after the colour fix).
+- **27 Nov, retired, not deleted:** cutting 31 categories outright changed every past day's puzzle (the engine test
+  caught it). They are back in the list as retired (`dailyUntil` 2026-11-27, `gone` 2026-11-28): every past day keeps its
+  category and still opens (checked: 19 Nov, Films, plays), but they show in no list, search or friend mix, and their
+  tiles left the file every phone downloads (639 -> 501 KB gzipped); a past day fetches the category's own file. 11-27
+  Nov are pinned to the live game's categories in a test. Books and Champions League finals were cut too (consistency
+  with his rule), with the pictures picked for them this round.
+- **27 Nov, pictures, my calls (his "fill all up"; recorded so he can overrule):**
+  - A brand's own card (brands of a country, founded, chains, a brand's account on followers/YouTube, a product on a
+    prices card) may show the brand's product, shop or plane with its name on it: that is the thing itself. A bare logo
+    or wordmark file never; a person's photo still never shows a brand (could read as an endorsement).
+  - A drink sold in a can or a bottle shows the can or the bottle (Sugar in a drink, Caffeine).
+  - A prices card with nothing to photograph (a stamp, a subscription, a fee, a licence) gets a stand-in of the thing it
+    buys, chosen by hand, the way a country's card shows its landmark: a stamp shows that country's postbox, petrol a
+    pump. Where no honest stand-in exists, the card is replaced by one that can be shown.
+  - The gap when this started: 1,316 tiles in living categories (560 marked "nothing to photograph", 462 "none found",
+    294 turned down, 193 of them for a brand name), plus the ten new categories (none yet).
