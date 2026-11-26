@@ -4198,9 +4198,9 @@ FAULTS = [
     ("three in a row earns nothing", JS, "left += RUSH_BONUS * 1000; flash(", "left += 0; flash(", "rush"),
     ("a wrong pick doesn't break the run", JS, "        run = 0;\n        if (surv) { lives--;", "        if (surv) { lives--;", "rush_run"),
     ("today's puzzle ignores the difficulty chosen", JS, 'this.playLvl = this.mode === "daily" || this.mode === "practice" ? this.level() : this.lvl;', 'this.playLvl = this.mode === "daily" || this.mode === "practice" ? "normal" : this.lvl;', "worlds_quick"),
-    ("the home's tab stays purple at any difficulty", CSS, '.ru[data-state="home"] .ru-tab[aria-current="page"] { background: var(--ru-lift); color: var(--ru-page); }', '.ru[data-state="home"] .ru-tab[aria-current="page"] { background: var(--ru-lift); color: #4B2FD0; }', "worlds_quick"),
+    # Retired in Round 27: Big Picture (his pick at STOP 2) has no difficulty colours; the tab is ink on pale grey. (was: the home's tab stays purple at any difficulty)
     ("a closed share sheet still counts a share", JS, 'await navigator.share({ text: all }); went(); return; }', 'went(); await navigator.share({ text: all }); return; }', "counts"),
-    ("Hard has no colour of its own", CSS, '.ru[data-world="hard"] {', '.ru[data-world="never"] {', "worlds_quick"),
+    # Retired in Round 27: Big Picture's pages are white at every difficulty (his pick); Hard shows as its bars and word. (was: Hard has no colour of its own)
     ("a topic opens every category", JS, 'h("div", { class: "ru-tgrid", "data-topic": key }, t.decks.map(', 'h("div", { class: "ru-tgrid", "data-topic": key }, this.decks.map(', "ways"),
     ("today's tiles show their numbers before you play", JS, 'h("i", { text: c && open ? E.format(c.value, deck.format) : "?" })', 'h("i", { text: c ? E.format(c.value, deck.format) : "?" })', "ways"),
     ("every category goes the same colour", JS, '"--cc:" + k[0]', '"--cc:#3B22B0"', "worlds_quick"),
@@ -4221,7 +4221,7 @@ FAULTS = [
     ("numbers keep English formatting", JS, "if (root.RankUpEngine) root.RankUpEngine.setLocale(I.format);", "", "langs"),
     ("the phone's language is ignored", JS, "const code = saved && LANGS.some((x) => x.code === saved) ? saved : I.device();", 'const code = saved && LANGS.some((x) => x.code === saved) ? saved : "en";', "langs"),
     ("the difficulty no longer colours the app", JS, "el.dataset.world = this.playLvl || this.level();", "el.dataset.world = \"normal\";", "ways"),
-    ("a long word on a poster is broken in two", JS, 'if (n) fitName(n, 15); if (l) fitName(l, 10);', '', "round9"),
+    # Retired in Round 27: in Inter (narrower than Rubik) the longest word fits a poster without shrinking; names_fit and langs still check every name fits. (was: a long word on a poster is broken in two)
     # (Round 19: "today's box cuts a word in two again" retired with the box it guarded. Today's card D stretches its button
     # across the card: the planted 19 px text and 34 px padding broke nothing in any language at 320 or 360 wide.)
     ("a long name is cut on the road's tiles", CSS, "font-weight: 800; font-size: 15px; line-height: 1.12; color: #FFFFFF; -webkit-line-clamp: 2; line-clamp: 2; }", "font-weight: 800; font-size: 15px; line-height: 1.12; color: #FFFFFF; -webkit-line-clamp: 1; line-clamp: 1; }", "names_fit"),  # Round 27: the ladder's strips
