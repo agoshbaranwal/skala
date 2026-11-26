@@ -60,7 +60,9 @@
     return out;
   }
   // Whether a category shows for these places (no "only": everywhere).
-  function showsFor(deck, places) { return !deck.only || !deck.only.length || deck.only.some((p) => places.indexOf(p) >= 0); }
+  // Round 28: a retired category ("gone": the day it left) is never shown, searched or dealt in a mix; it stays in the data
+  // only so that today's puzzle on the days before keeps the category it had (a day once played never changes).
+  function showsFor(deck, places) { return !deck.gone && (!deck.only || !deck.only.length || deck.only.some((p) => places.indexOf(p) >= 0)); }
 
   const api = { countryOf, countries, regionOf, placesOf, showsFor, EUROPE, CRICKET, LATAM };
   root.SkalaPlaces = api;

@@ -1,1044 +1,1046 @@
 {
-  "id": "indiabox",
-  "name": "Indian box office, worldwide",
-  "group": "Film and TV",
-  "property": "Worldwide gross",
-  "top": "Highest-grossing",
-  "bottom": "Lowest-grossing",
-  "format": {
-    "kind": "crore",
-    "sig": 4
+ "id": "indiabox",
+ "name": "Indian box office, worldwide",
+ "group": "Film and TV",
+ "property": "Worldwide gross",
+ "top": "Highest-grossing",
+ "bottom": "Lowest-grossing",
+ "format": {
+  "kind": "crore",
+  "sig": 4
+ },
+ "scope": "Worldwide, not adjusted for inflation",
+ "only": [
+  "in"
+ ],
+ "packs": [
+  "bollywood"
+ ],
+ "daily": false,
+ "since": "2026-11-11",
+ "gap": 0.05,
+ "cards": [
+  {
+   "id": "indiabox-1",
+   "label": "Dhurandhar: The Revenge",
+   "detail": "2026 Hindi spy thriller with Ranveer Singh",
+   "value": 1852.44,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "At 229 minutes, it is one of the longest Indian films ever made",
+   "factSource": "https://en.wikipedia.org/wiki/Dhurandhar:_The_Revenge"
   },
-  "scope": "Worldwide, not adjusted for inflation",
-  "only": [
-    "in"
-  ],
-  "packs": [
-    "bollywood"
-  ],
-  "daily": false,
-  "since": "2026-11-11",
-  "gap": 0.05,
-  "cards": [
-    {
-      "id": "indiabox-1",
-      "label": "Dhurandhar: The Revenge",
-      "detail": "2026 Hindi spy thriller with Ranveer Singh",
-      "value": 1852.44,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "At 229 minutes, it is one of the longest Indian films ever made",
-      "factSource": "https://en.wikipedia.org/wiki/Dhurandhar:_The_Revenge"
-    },
-    {
-      "id": "indiabox-2",
-      "label": "Baahubali 2: The Conclusion",
-      "detail": "2017 Telugu epic by S. S. Rajamouli",
-      "value": 1810.43,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its 250 crore budget made it the priciest Indian film of its day",
-      "factSource": "https://en.wikipedia.org/wiki/Baahubali_2:_The_Conclusion"
-    },
-    {
-      "id": "indiabox-3",
-      "label": "Pathaan",
-      "detail": "2023 Shah Rukh Khan spy thriller",
-      "value": 1050.3,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Filmed in eight countries, among them Afghanistan, Turkey and Russia",
-      "factSource": "https://en.wikipedia.org/wiki/Pathaan_(film)"
-    },
-    {
-      "id": "indiabox-4",
-      "label": "Animal",
-      "detail": "2023 Ranbir Kapoor action drama",
-      "value": 917.82,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its director also edited it, and it runs 3 hours 23 minutes",
-      "factSource": "https://en.wikipedia.org/wiki/Animal_(2023_Indian_film)"
-    },
-    {
-      "id": "indiabox-5",
-      "label": "Stree 2",
-      "detail": "2024 horror comedy with Shraddha Kapoor",
-      "value": 874.58,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its full title means The Woman 2: Terror of the Headless",
-      "factSource": "https://en.wikipedia.org/wiki/Stree_2"
-    },
-    {
-      "id": "indiabox-6",
-      "label": "Sanju",
-      "detail": "2018 biopic with Ranbir Kapoor",
-      "value": 586.85,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Named after the nickname Sanjay Dutt's mother Nargis gave him",
-      "factSource": "https://en.wikipedia.org/wiki/Sanju"
-    },
-    {
-      "id": "indiabox-7",
-      "label": "Saiyaara",
-      "detail": "2025 romance led by two newcomers",
-      "value": 579.23,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Loosely based on the 2004 Korean film A Moment to Remember",
-      "factSource": "https://en.wikipedia.org/wiki/Saiyaara_(film)"
-    },
-    {
-      "id": "indiabox-8",
-      "label": "Ponniyin Selvan: I",
-      "detail": "2022 Tamil epic by Mani Ratnam",
-      "value": 500,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "M. G. Ramachandran had tried to film the same novel in the late 1950s",
-      "factSource": "https://en.wikipedia.org/wiki/Ponniyin_Selvan:_I"
-    },
-    {
-      "id": "indiabox-9",
-      "label": "Dunki",
-      "detail": "2023 Shah Rukh Khan comedy-drama",
-      "value": 470.6,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "The title comes from donkey flight, a back-door route abroad",
-      "factSource": "https://en.wikipedia.org/wiki/Dunki_(film)"
-    },
-    {
-      "id": "indiabox-12",
-      "label": "Krrish 3",
-      "detail": "2013 Hrithik Roshan superhero film",
-      "value": 393.37,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Planned in 3D, but there was not enough time to convert it",
-      "factSource": "https://en.wikipedia.org/wiki/Krrish_3"
-    },
-    {
-      "id": "indiabox-13",
-      "label": "Drishyam 2",
-      "detail": "2022 Ajay Devgn crime thriller",
-      "value": 345,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "A remake of a Malayalam hit that came out only the year before",
-      "factSource": "https://en.wikipedia.org/wiki/Drishyam_2_(2022_film)"
-    },
-    {
-      "id": "indiabox-14",
-      "label": "Yeh Jawaani Hai Deewani",
-      "detail": "2013 Ranbir and Deepika romance",
-      "value": 319.6,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Shot in Himachal, Rajasthan, Kashmir, Mumbai and Paris",
-      "factSource": "https://en.wikipedia.org/wiki/Yeh_Jawaani_Hai_Deewani"
-    },
-    {
-      "id": "indiabox-15",
-      "label": "Golmaal Again",
-      "detail": "2017 Rohit Shetty ghost comedy",
-      "value": 310.98,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "It clashed with Secret Superstar at Diwali and still did well",
-      "factSource": "https://en.wikipedia.org/wiki/Golmaal_Again"
-    },
-    {
-      "id": "indiabox-16",
-      "label": "War 2",
-      "detail": "2025 spy film with Hrithik Roshan and NTR",
-      "value": 303.22,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "N. T. Rama Rao Jr. makes his Hindi film debut in it",
-      "factSource": "https://en.wikipedia.org/wiki/War_2_(film)"
-    },
-    {
-      "id": "indiabox-17",
-      "label": "Sooryavanshi",
-      "detail": "2021 Akshay Kumar cop action film",
-      "value": 294.91,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Ajay Devgn and Ranveer Singh turn up as Singham and Simmba",
-      "factSource": "https://en.wikipedia.org/wiki/Sooryavanshi"
-    },
-    {
-      "id": "indiabox-18",
-      "label": "Housefull 4",
-      "detail": "2019 Akshay Kumar reincarnation comedy",
-      "value": 280.27,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its producer called it the most expensive Indian comedy",
-      "factSource": "https://en.wikipedia.org/wiki/Housefull_4"
-    },
-    {
-      "id": "indiabox-20",
-      "label": "KGF: Chapter 1",
-      "detail": "2018 Kannada gangster film with Yash",
-      "value": 250,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Made for 80 crore, the costliest Kannada film of its time",
-      "factSource": "https://en.wikipedia.org/wiki/KGF:_Chapter_1"
-    },
-    {
-      "id": "indiabox-22",
-      "label": "Dabangg",
-      "detail": "2010 Salman Khan cop action comedy",
-      "value": 219.27,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Sonakshi Sinha's first film, and it won her Best Female Debut",
-      "factSource": "https://en.wikipedia.org/wiki/Dabangg"
-    },
-    {
-      "id": "indiabox-23",
-      "label": "Singham Returns",
-      "detail": "2014 Ajay Devgn cop sequel",
-      "value": 216,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Kareena Kapoor took over from Kajal Aggarwal as the heroine",
-      "factSource": "https://en.wikipedia.org/wiki/Singham_Returns"
-    },
-    {
-      "id": "indiabox-24",
-      "label": "Ghajini",
-      "detail": "2008 Aamir Khan revenge thriller",
-      "value": 194.58,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its success gave rise to the term 100 Crore Club",
-      "factSource": "https://en.wikipedia.org/wiki/Ghajini_(2008_film)"
-    },
-    {
-      "id": "indiabox-25",
-      "label": "Housefull 2",
-      "detail": "2012 Akshay Kumar ensemble comedy",
-      "value": 186,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "A remake of the Malayalam comedy Mattupetty Machan",
-      "factSource": "https://en.wikipedia.org/wiki/Housefull_2"
-    },
-    {
-      "id": "indiabox-26",
-      "label": "Stree",
-      "detail": "2018 horror comedy with Rajkummar Rao",
-      "value": 180.76,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Rajkummar Rao learned to sew to play a tailor",
-      "factSource": "https://en.wikipedia.org/wiki/Stree_(2018_film)"
-    },
-    {
-      "id": "indiabox-27",
-      "label": "Devdas",
-      "detail": "2002 Sanjay Leela Bhansali period romance",
-      "value": 168,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its sets alone cost about 20 crore rupees",
-      "factSource": "https://en.wikipedia.org/wiki/Devdas_(2002_Hindi_film)"
-    },
-    {
-      "id": "indiabox-28",
-      "label": "Om Shanti Om",
-      "detail": "2007 Farah Khan rebirth masala film",
-      "value": 152,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Deepika Padukone's first Hindi film",
-      "factSource": "https://en.wikipedia.org/wiki/Om_Shanti_Om"
-    },
-    {
-      "id": "indiabox-29",
-      "label": "James",
-      "detail": "2022 Kannada action film, Puneeth Rajkumar",
-      "value": 151,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Made 100 crore in four days, then the fastest Kannada film to do so",
-      "factSource": "https://en.wikipedia.org/wiki/James_(2022_film)"
-    },
-    {
-      "id": "indiabox-30",
-      "label": "Singham",
-      "detail": "2011 Ajay Devgn cop action film",
-      "value": 141.31,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "A remake of the 2010 Tamil hit Singam",
-      "factSource": "https://en.wikipedia.org/wiki/Singham"
-    },
-    {
-      "id": "indiabox-31",
-      "label": "Kabhi Khushi Kabhie Gham",
-      "detail": "2001 Karan Johar family drama",
-      "value": 136,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "The most expensive Indian film at the time",
-      "factSource": "https://en.wikipedia.org/wiki/Kabhi_Khushi_Kabhie_Gham"
-    },
-    {
-      "id": "indiabox-37",
-      "label": "Kaithi",
-      "detail": "2019 Tamil action thriller with Karthi",
-      "value": 105,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "It has no songs and mostly takes place in a single night",
-      "factSource": "https://en.wikipedia.org/wiki/Kaithi_(2019_film)"
-    },
-    {
-      "id": "indiabox-38",
-      "label": "Hum Aapke Hain Koun..!",
-      "detail": "1994 Salman and Madhuri wedding musical",
-      "value": 128,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "It has 14 songs, an unusually large number for the time",
-      "factSource": "https://en.wikipedia.org/wiki/Hum_Aapke_Hain_Koun..!"
-    },
-    {
-      "id": "indiabox-39",
-      "label": "Kuch Kuch Hota Hai",
-      "detail": "1998 Karan Johar college romance",
-      "value": 107,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Karan Johar's debut, shot in India, Mauritius and Scotland",
-      "factSource": "https://en.wikipedia.org/wiki/Kuch_Kuch_Hota_Hai"
-    },
-    {
-      "id": "indiabox-40",
-      "label": "Dilwale Dulhania Le Jayenge",
-      "detail": "1995 Shah Rukh Khan and Kajol romance",
-      "value": 103,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Won 10 Filmfare Awards, the most for one film at the time",
-      "factSource": "https://en.wikipedia.org/wiki/Dilwale_Dulhania_Le_Jayenge"
-    },
-    {
-      "id": "indiabox-41",
-      "label": "Disco Dancer",
-      "detail": "1982 Mithun Chakraborty dance film",
-      "value": 100.7,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "The highest-grossing foreign film ever in the Soviet Union",
-      "factSource": "https://en.wikipedia.org/wiki/Disco_Dancer"
-    },
-    {
-      "id": "indiabox-42",
-      "label": "Veer-Zaara",
-      "detail": "2004 Yash Chopra cross-border romance",
-      "value": 97.64,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its songs were built on old tunes by Madan Mohan",
-      "factSource": "https://en.wikipedia.org/wiki/Veer-Zaara"
-    },
-    {
-      "id": "indiabox-43",
-      "label": "Mohabbatein",
-      "detail": "2000 Yash Raj musical romance",
-      "value": 90.01,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Aditya Chopra wrote it before he made DDLJ",
-      "factSource": "https://en.wikipedia.org/wiki/Mohabbatein"
-    },
-    {
-      "id": "indiabox-44",
-      "label": "Kal Ho Naa Ho",
-      "detail": "2003 romantic drama set in New York",
-      "value": 86.09,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "The first film Nikhil Advani directed",
-      "factSource": "https://en.wikipedia.org/wiki/Kal_Ho_Naa_Ho"
-    },
-    {
-      "id": "indiabox-45",
-      "label": "Koi... Mil Gaya",
-      "detail": "2003 Hrithik Roshan film with an alien friend",
-      "value": 82.33,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Two American artists spent 4 crore on its visual effects",
-      "factSource": "https://en.wikipedia.org/wiki/Koi..._Mil_Gaya"
-    },
-    {
-      "id": "indiabox-46",
-      "label": "Hum Saath-Saath Hain",
-      "detail": "1999 Sooraj Barjatya family drama",
-      "value": 81.71,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Salman Khan's third film with Rajshri Productions",
-      "factSource": "https://en.wikipedia.org/wiki/Hum_Saath-Saath_Hain"
-    },
-    {
-      "id": "indiabox-47",
-      "label": "Golmaal Returns",
-      "detail": "2008 Rohit Shetty comedy sequel",
-      "value": 80,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "A remake of the 1989 Marathi film Pheka Pheki",
-      "factSource": "https://en.wikipedia.org/wiki/Golmaal_Returns"
-    },
-    {
-      "id": "indiabox-48",
-      "label": "Raja Hindustani",
-      "detail": "1996 Aamir Khan and Karisma Kapoor romance",
-      "value": 76,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Made for under 6 crore, it was the top earner of its year",
-      "factSource": "https://en.wikipedia.org/wiki/Raja_Hindustani"
-    },
-    {
-      "id": "indiabox-49",
-      "label": "Dil To Pagal Hai",
-      "detail": "1997 Yash Chopra dance romance",
-      "value": 71.87,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Won 8 Filmfare Awards and 3 National Film Awards",
-      "factSource": "https://en.wikipedia.org/wiki/Dil_To_Pagal_Hai"
-    },
-    {
-      "id": "indiabox-50",
-      "label": "Cirkus",
-      "detail": "2022 Ranveer Singh twins comedy",
-      "value": 61.47,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Based on Shakespeare's The Comedy of Errors",
-      "factSource": "https://en.wikipedia.org/wiki/Cirkus_(film)"
-    },
-    {
-      "id": "indiabox-51",
-      "label": "Sholay",
-      "detail": "1975 Ramesh Sippy action epic",
-      "value": 58,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "It ran for more than five years at Mumbai's Minerva cinema",
-      "factSource": "https://en.wikipedia.org/wiki/Sholay"
-    },
-    {
-      "id": "indiabox-52",
-      "label": "Dhoom",
-      "detail": "2004 Yash Raj motorbike heist thriller",
-      "value": 47.7,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Yash Raj's first action film since Yash Chopra's Vijay",
-      "factSource": "https://en.wikipedia.org/wiki/Dhoom"
-    },
-    {
-      "id": "indiabox-53",
-      "label": "Golmaal: Fun Unlimited",
-      "detail": "2006 Rohit Shetty buddy comedy",
-      "value": 46.73,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Loosely based on a Marathi play called Ghar Ghar",
-      "factSource": "https://en.wikipedia.org/wiki/Golmaal:_Fun_Unlimited"
-    },
-    {
-      "id": "indiabox-54",
-      "label": "Maine Pyar Kiya",
-      "detail": "1989 Sooraj Barjatya romance",
-      "value": 45,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Salman Khan's first lead role, opposite Bhagyashree",
-      "factSource": "https://en.wikipedia.org/wiki/Maine_Pyar_Kiya"
-    },
-    {
-      "id": "indiabox-55",
-      "label": "Caravan",
-      "detail": "1971 Asha Parekh road thriller",
-      "value": 35.3,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "It sold an estimated 300 million tickets in Asia, mostly in China",
-      "factSource": "https://en.wikipedia.org/wiki/Caravan_(1971_film)"
-    },
-    {
-      "id": "indiabox-56",
-      "label": "Bobby",
-      "detail": "1973 Raj Kapoor teen romance",
-      "value": 30,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "About 62.6 million people saw it in the Soviet Union",
-      "factSource": "https://en.wikipedia.org/wiki/Bobby_(1973_film)"
-    },
-    {
-      "id": "indiabox-57",
-      "label": "Muqaddar Ka Sikandar",
-      "detail": "1978 Amitabh Bachchan drama",
-      "value": 26,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Loosely inspired by the novel Devdas",
-      "factSource": "https://en.wikipedia.org/wiki/Muqaddar_Ka_Sikandar_(1978_film)"
-    },
-    {
-      "id": "indiabox-58",
-      "label": "Aankhen",
-      "detail": "1993 David Dhawan comedy with Govinda",
-      "value": 25.25,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Govinda, Kader Khan and Raj Babbar all play double roles",
-      "factSource": "https://en.wikipedia.org/wiki/Aankhen_(1993_film)"
-    },
-    {
-      "id": "indiabox-59",
-      "label": "Beta",
-      "detail": "1992 Anil Kapoor and Madhuri family drama",
-      "value": 23.5,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "A remake of the 1987 Tamil film Enga Chinna Rasa",
-      "factSource": "https://en.wikipedia.org/wiki/Beta_(film)"
-    },
-    {
-      "id": "indiabox-61",
-      "label": "Seeta Aur Geeta",
-      "detail": "1972 Hema Malini twins comedy",
-      "value": 19.53,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Hema Malini's only competitive Filmfare Best Actress award",
-      "factSource": "https://en.wikipedia.org/wiki/Seeta_Aur_Geeta"
-    },
-    {
-      "id": "indiabox-64",
-      "label": "Aradhana",
-      "detail": "1969 Rajesh Khanna and Sharmila Tagore romance",
-      "value": 17.85,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Remade in both Tamil and Telugu in 1974",
-      "factSource": "https://en.wikipedia.org/wiki/Aradhana_(1969_film)"
-    },
-    {
-      "id": "indiabox-65",
-      "label": "Mera Naam Joker",
-      "detail": "1970 Raj Kapoor circus drama",
-      "value": 16.81,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "It has two intervals, and parts were shot in Moscow",
-      "factSource": "https://en.wikipedia.org/wiki/Mera_Naam_Joker"
-    },
-    {
-      "id": "indiabox-68",
-      "label": "Amar Akbar Anthony",
-      "detail": "1977 Manmohan Desai masala comedy",
-      "value": 15.5,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Three lost brothers grow up as a cop, a qawwali singer and a bar owner",
-      "factSource": "https://en.wikipedia.org/wiki/Amar_Akbar_Anthony"
-    },
-    {
-      "id": "indiabox-69",
-      "label": "Karma",
-      "detail": "1986 Subhash Ghai action film",
-      "value": 14,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "The first time Dilip Kumar was paired with Nutan",
-      "factSource": "https://en.wikipedia.org/wiki/Karma_(1986_film)"
-    },
-    {
-      "id": "indiabox-70",
-      "label": "Mughal-e-Azam",
-      "detail": "1960 K. Asif historical epic",
-      "value": 11,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "The highest-grossing Indian film for the next 15 years",
-      "factSource": "https://en.wikipedia.org/wiki/Mughal-e-Azam"
-    },
-    {
-      "id": "indiabox-71",
-      "label": "Roti Kapada Aur Makaan",
-      "detail": "1974 Manoj Kumar social drama",
-      "value": 10.5,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "The title means food, cloth and shelter, the bare needs of life",
-      "factSource": "https://en.wikipedia.org/wiki/Roti_Kapada_Aur_Makaan"
-    },
-    {
-      "id": "indiabox-72",
-      "label": "Pather Panchali",
-      "detail": "1955 Bengali debut of Satyajit Ray",
-      "value": 10,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Made on a budget of as little as 70,000 rupees",
-      "factSource": "https://en.wikipedia.org/wiki/Pather_Panchali"
-    },
-    {
-      "id": "indiabox-73",
-      "label": "Mother India",
-      "detail": "1957 Mehboob Khan village epic with Nargis",
-      "value": 8,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "The first Indian film nominated for the foreign-language Oscar",
-      "factSource": "https://en.wikipedia.org/wiki/Mother_India"
-    },
-    {
-      "id": "indiabox-74",
-      "label": "Waqt",
-      "detail": "Yash Chopra family drama from the mid-sixties",
-      "value": 6,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "It revived the lost-and-found brothers story of 1943's Kismet",
-      "factSource": "https://en.wikipedia.org/wiki/Waqt_(1965_film)"
-    },
-    {
-      "id": "indiabox-75",
-      "label": "Madhumati",
-      "detail": "1958 Bimal Roy rebirth drama",
-      "value": 4,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its rebirth story inspired many later films, in India and abroad",
-      "factSource": "https://en.wikipedia.org/wiki/Madhumati"
-    },
-    {
-      "id": "indiabox-76",
-      "label": "Barsaat",
-      "detail": "1949 Raj Kapoor romance",
-      "value": 2,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "The first film ever shot in the Kashmir Valley",
-      "factSource": "https://en.wikipedia.org/wiki/Barsaat_(1949_film)"
-    },
-    {
-      "id": "indiabox-77",
-      "label": "Chandralekha",
-      "detail": "1948 Tamil and Hindi spectacle by S. S. Vasan",
-      "value": 1.55,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Five years in the making, it was India's costliest film then",
-      "factSource": "https://en.wikipedia.org/wiki/Chandralekha_(1948_film)"
-    },
-    {
-      "id": "indiabox-78",
-      "label": "Kismet",
-      "detail": "Ashok Kumar crime drama from the war years",
-      "value": 1,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Seen as the first all-India blockbuster",
-      "factSource": "https://en.wikipedia.org/wiki/Kismet_(1943_film)"
-    },
-    {
-      "id": "indiabox-79",
-      "label": "Jugnu",
-      "detail": "1947 college romance with Dilip Kumar",
-      "value": 0.5,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Dilip Kumar's first major hit",
-      "factSource": "https://en.wikipedia.org/wiki/Jugnu_(1947_film)"
-    },
-    {
-      "id": "indiabox-80",
-      "label": "Jawan",
-      "detail": "2023 Atlee action film with Shah Rukh Khan",
-      "value": 1148.32,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its music rights went for 36 crore rupees, a Hindi record",
-      "factSource": "https://en.wikipedia.org/wiki/Jawan_(film)"
-    },
-    {
-      "id": "indiabox-81",
-      "label": "PK",
-      "detail": "2014 Aamir Khan comedy about an alien",
-      "value": 769.89,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Aamir Khan wore green lenses and didn't blink when talking",
-      "factSource": "https://en.wikipedia.org/wiki/PK_(film)"
-    },
-    {
-      "id": "indiabox-82",
-      "label": "Gadar 2",
-      "detail": "2023 Sunny Deol sequel set in 1971",
-      "value": 691.08,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Some cinemas added after-midnight and early morning shows for it",
-      "factSource": "https://en.wikipedia.org/wiki/Gadar_2"
-    }
-  ]
+  {
+   "id": "indiabox-2",
+   "label": "Baahubali 2: The Conclusion",
+   "detail": "2017 Telugu epic by S. S. Rajamouli",
+   "value": 1810.43,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its 250 crore budget made it the priciest Indian film of its day",
+   "factSource": "https://en.wikipedia.org/wiki/Baahubali_2:_The_Conclusion"
+  },
+  {
+   "id": "indiabox-3",
+   "label": "Pathaan",
+   "detail": "2023 Shah Rukh Khan spy thriller",
+   "value": 1050.3,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Filmed in eight countries, among them Afghanistan, Turkey and Russia",
+   "factSource": "https://en.wikipedia.org/wiki/Pathaan_(film)"
+  },
+  {
+   "id": "indiabox-4",
+   "label": "Animal",
+   "detail": "2023 Ranbir Kapoor action drama",
+   "value": 917.82,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its director also edited it, and it runs 3 hours 23 minutes",
+   "factSource": "https://en.wikipedia.org/wiki/Animal_(2023_Indian_film)"
+  },
+  {
+   "id": "indiabox-5",
+   "label": "Stree 2",
+   "detail": "2024 horror comedy with Shraddha Kapoor",
+   "value": 874.58,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its full title means The Woman 2: Terror of the Headless",
+   "factSource": "https://en.wikipedia.org/wiki/Stree_2"
+  },
+  {
+   "id": "indiabox-6",
+   "label": "Sanju",
+   "detail": "2018 biopic with Ranbir Kapoor",
+   "value": 586.85,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Named after the nickname Sanjay Dutt's mother Nargis gave him",
+   "factSource": "https://en.wikipedia.org/wiki/Sanju"
+  },
+  {
+   "id": "indiabox-7",
+   "label": "Saiyaara",
+   "detail": "2025 romance led by two newcomers",
+   "value": 579.23,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Loosely based on the 2004 Korean film A Moment to Remember",
+   "factSource": "https://en.wikipedia.org/wiki/Saiyaara_(film)"
+  },
+  {
+   "id": "indiabox-8",
+   "label": "Ponniyin Selvan: I",
+   "detail": "2022 Tamil epic by Mani Ratnam",
+   "value": 500,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "M. G. Ramachandran had tried to film the same novel in the late 1950s",
+   "factSource": "https://en.wikipedia.org/wiki/Ponniyin_Selvan:_I"
+  },
+  {
+   "id": "indiabox-9",
+   "label": "Dunki",
+   "detail": "2023 Shah Rukh Khan comedy-drama",
+   "value": 470.6,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The title comes from donkey flight, a back-door route abroad",
+   "factSource": "https://en.wikipedia.org/wiki/Dunki_(film)"
+  },
+  {
+   "id": "indiabox-12",
+   "label": "Krrish 3",
+   "detail": "2013 Hrithik Roshan superhero film",
+   "value": 393.37,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Planned in 3D, but there was not enough time to convert it",
+   "factSource": "https://en.wikipedia.org/wiki/Krrish_3"
+  },
+  {
+   "id": "indiabox-13",
+   "label": "Drishyam 2",
+   "detail": "2022 Ajay Devgn crime thriller",
+   "value": 345,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "A remake of a Malayalam hit that came out only the year before",
+   "factSource": "https://en.wikipedia.org/wiki/Drishyam_2_(2022_film)"
+  },
+  {
+   "id": "indiabox-14",
+   "label": "Yeh Jawaani Hai Deewani",
+   "detail": "2013 Ranbir and Deepika romance",
+   "value": 319.6,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Shot in Himachal, Rajasthan, Kashmir, Mumbai and Paris",
+   "factSource": "https://en.wikipedia.org/wiki/Yeh_Jawaani_Hai_Deewani"
+  },
+  {
+   "id": "indiabox-15",
+   "label": "Golmaal Again",
+   "detail": "2017 Rohit Shetty ghost comedy",
+   "value": 310.98,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It clashed with Secret Superstar at Diwali and still did well",
+   "factSource": "https://en.wikipedia.org/wiki/Golmaal_Again"
+  },
+  {
+   "id": "indiabox-16",
+   "label": "War 2",
+   "detail": "2025 spy film with Hrithik Roshan and NTR",
+   "value": 303.22,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "N. T. Rama Rao Jr. makes his Hindi film debut in it",
+   "factSource": "https://en.wikipedia.org/wiki/War_2_(film)"
+  },
+  {
+   "id": "indiabox-17",
+   "label": "Sooryavanshi",
+   "detail": "2021 Akshay Kumar cop action film",
+   "value": 294.91,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Ajay Devgn and Ranveer Singh turn up as Singham and Simmba",
+   "factSource": "https://en.wikipedia.org/wiki/Sooryavanshi"
+  },
+  {
+   "id": "indiabox-18",
+   "label": "Housefull 4",
+   "detail": "2019 Akshay Kumar reincarnation comedy",
+   "value": 280.27,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its producer called it the most expensive Indian comedy",
+   "factSource": "https://en.wikipedia.org/wiki/Housefull_4"
+  },
+  {
+   "id": "indiabox-20",
+   "label": "KGF: Chapter 1",
+   "detail": "2018 Kannada gangster film with Yash",
+   "value": 250,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Made for 80 crore, the costliest Kannada film of its time",
+   "factSource": "https://en.wikipedia.org/wiki/KGF:_Chapter_1"
+  },
+  {
+   "id": "indiabox-22",
+   "label": "Dabangg",
+   "detail": "2010 Salman Khan cop action comedy",
+   "value": 219.27,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Sonakshi Sinha's first film, and it won her Best Female Debut",
+   "factSource": "https://en.wikipedia.org/wiki/Dabangg"
+  },
+  {
+   "id": "indiabox-23",
+   "label": "Singham Returns",
+   "detail": "2014 Ajay Devgn cop sequel",
+   "value": 216,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Kareena Kapoor took over from Kajal Aggarwal as the heroine",
+   "factSource": "https://en.wikipedia.org/wiki/Singham_Returns"
+  },
+  {
+   "id": "indiabox-24",
+   "label": "Ghajini",
+   "detail": "2008 Aamir Khan revenge thriller",
+   "value": 194.58,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its success gave rise to the term 100 Crore Club",
+   "factSource": "https://en.wikipedia.org/wiki/Ghajini_(2008_film)"
+  },
+  {
+   "id": "indiabox-25",
+   "label": "Housefull 2",
+   "detail": "2012 Akshay Kumar ensemble comedy",
+   "value": 186,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "A remake of the Malayalam comedy Mattupetty Machan",
+   "factSource": "https://en.wikipedia.org/wiki/Housefull_2"
+  },
+  {
+   "id": "indiabox-26",
+   "label": "Stree",
+   "detail": "2018 horror comedy with Rajkummar Rao",
+   "value": 180.76,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Rajkummar Rao learned to sew to play a tailor",
+   "factSource": "https://en.wikipedia.org/wiki/Stree_(2018_film)"
+  },
+  {
+   "id": "indiabox-27",
+   "label": "Devdas",
+   "detail": "2002 Sanjay Leela Bhansali period romance",
+   "value": 168,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its sets alone cost about 20 crore rupees",
+   "factSource": "https://en.wikipedia.org/wiki/Devdas_(2002_Hindi_film)"
+  },
+  {
+   "id": "indiabox-28",
+   "label": "Om Shanti Om",
+   "detail": "2007 Farah Khan rebirth masala film",
+   "value": 152,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Deepika Padukone's first Hindi film",
+   "factSource": "https://en.wikipedia.org/wiki/Om_Shanti_Om"
+  },
+  {
+   "id": "indiabox-29",
+   "label": "James",
+   "detail": "2022 Kannada action film, Puneeth Rajkumar",
+   "value": 151,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Made 100 crore in four days, then the fastest Kannada film to do so",
+   "factSource": "https://en.wikipedia.org/wiki/James_(2022_film)"
+  },
+  {
+   "id": "indiabox-30",
+   "label": "Singham",
+   "detail": "2011 Ajay Devgn cop action film",
+   "value": 141.31,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "A remake of the 2010 Tamil hit Singam",
+   "factSource": "https://en.wikipedia.org/wiki/Singham"
+  },
+  {
+   "id": "indiabox-31",
+   "label": "Kabhi Khushi Kabhie Gham",
+   "detail": "2001 Karan Johar family drama",
+   "value": 136,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The most expensive Indian film at the time",
+   "factSource": "https://en.wikipedia.org/wiki/Kabhi_Khushi_Kabhie_Gham"
+  },
+  {
+   "id": "indiabox-37",
+   "label": "Kaithi",
+   "detail": "2019 Tamil action thriller with Karthi",
+   "value": 105,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It has no songs and mostly takes place in a single night",
+   "factSource": "https://en.wikipedia.org/wiki/Kaithi_(2019_film)"
+  },
+  {
+   "id": "indiabox-38",
+   "label": "Hum Aapke Hain Koun..!",
+   "detail": "1994 Salman and Madhuri wedding musical",
+   "value": 128,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It has 14 songs, an unusually large number for the time",
+   "factSource": "https://en.wikipedia.org/wiki/Hum_Aapke_Hain_Koun..!"
+  },
+  {
+   "id": "indiabox-39",
+   "label": "Kuch Kuch Hota Hai",
+   "detail": "1998 Karan Johar college romance",
+   "value": 107,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Karan Johar's debut, shot in India, Mauritius and Scotland",
+   "factSource": "https://en.wikipedia.org/wiki/Kuch_Kuch_Hota_Hai"
+  },
+  {
+   "id": "indiabox-40",
+   "label": "Dilwale Dulhania Le Jayenge",
+   "detail": "1995 Shah Rukh Khan and Kajol romance",
+   "value": 103,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Won 10 Filmfare Awards, the most for one film at the time",
+   "factSource": "https://en.wikipedia.org/wiki/Dilwale_Dulhania_Le_Jayenge"
+  },
+  {
+   "id": "indiabox-41",
+   "label": "Disco Dancer",
+   "detail": "1982 Mithun Chakraborty dance film",
+   "value": 100.7,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The highest-grossing foreign film ever in the Soviet Union",
+   "factSource": "https://en.wikipedia.org/wiki/Disco_Dancer"
+  },
+  {
+   "id": "indiabox-42",
+   "label": "Veer-Zaara",
+   "detail": "2004 Yash Chopra cross-border romance",
+   "value": 97.64,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its songs were built on old tunes by Madan Mohan",
+   "factSource": "https://en.wikipedia.org/wiki/Veer-Zaara"
+  },
+  {
+   "id": "indiabox-43",
+   "label": "Mohabbatein",
+   "detail": "2000 Yash Raj musical romance",
+   "value": 90.01,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Aditya Chopra wrote it before he made DDLJ",
+   "factSource": "https://en.wikipedia.org/wiki/Mohabbatein"
+  },
+  {
+   "id": "indiabox-44",
+   "label": "Kal Ho Naa Ho",
+   "detail": "2003 romantic drama set in New York",
+   "value": 86.09,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The first film Nikhil Advani directed",
+   "factSource": "https://en.wikipedia.org/wiki/Kal_Ho_Naa_Ho"
+  },
+  {
+   "id": "indiabox-45",
+   "label": "Koi... Mil Gaya",
+   "detail": "2003 Hrithik Roshan film with an alien friend",
+   "value": 82.33,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Two American artists spent 4 crore on its visual effects",
+   "factSource": "https://en.wikipedia.org/wiki/Koi..._Mil_Gaya"
+  },
+  {
+   "id": "indiabox-46",
+   "label": "Hum Saath-Saath Hain",
+   "detail": "1999 Sooraj Barjatya family drama",
+   "value": 81.71,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Salman Khan's third film with Rajshri Productions",
+   "factSource": "https://en.wikipedia.org/wiki/Hum_Saath-Saath_Hain"
+  },
+  {
+   "id": "indiabox-47",
+   "label": "Golmaal Returns",
+   "detail": "2008 Rohit Shetty comedy sequel",
+   "value": 80,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "A remake of the 1989 Marathi film Pheka Pheki",
+   "factSource": "https://en.wikipedia.org/wiki/Golmaal_Returns"
+  },
+  {
+   "id": "indiabox-48",
+   "label": "Raja Hindustani",
+   "detail": "1996 Aamir Khan and Karisma Kapoor romance",
+   "value": 76,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Made for under 6 crore, it was the top earner of its year",
+   "factSource": "https://en.wikipedia.org/wiki/Raja_Hindustani"
+  },
+  {
+   "id": "indiabox-49",
+   "label": "Dil To Pagal Hai",
+   "detail": "1997 Yash Chopra dance romance",
+   "value": 71.87,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Won 8 Filmfare Awards and 3 National Film Awards",
+   "factSource": "https://en.wikipedia.org/wiki/Dil_To_Pagal_Hai"
+  },
+  {
+   "id": "indiabox-50",
+   "label": "Cirkus",
+   "detail": "2022 Ranveer Singh twins comedy",
+   "value": 61.47,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Based on Shakespeare's The Comedy of Errors",
+   "factSource": "https://en.wikipedia.org/wiki/Cirkus_(film)"
+  },
+  {
+   "id": "indiabox-51",
+   "label": "Sholay",
+   "detail": "1975 Ramesh Sippy action epic",
+   "value": 58,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It ran for more than five years at Mumbai's Minerva cinema",
+   "factSource": "https://en.wikipedia.org/wiki/Sholay"
+  },
+  {
+   "id": "indiabox-52",
+   "label": "Dhoom",
+   "detail": "2004 Yash Raj motorbike heist thriller",
+   "value": 47.7,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Yash Raj's first action film since Yash Chopra's Vijay",
+   "factSource": "https://en.wikipedia.org/wiki/Dhoom"
+  },
+  {
+   "id": "indiabox-53",
+   "label": "Golmaal: Fun Unlimited",
+   "detail": "2006 Rohit Shetty buddy comedy",
+   "value": 46.73,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Loosely based on a Marathi play called Ghar Ghar",
+   "factSource": "https://en.wikipedia.org/wiki/Golmaal:_Fun_Unlimited"
+  },
+  {
+   "id": "indiabox-54",
+   "label": "Maine Pyar Kiya",
+   "detail": "1989 Sooraj Barjatya romance",
+   "value": 45,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Salman Khan's first lead role, opposite Bhagyashree",
+   "factSource": "https://en.wikipedia.org/wiki/Maine_Pyar_Kiya"
+  },
+  {
+   "id": "indiabox-55",
+   "label": "Caravan",
+   "detail": "1971 Asha Parekh road thriller",
+   "value": 35.3,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It sold an estimated 300 million tickets in Asia, mostly in China",
+   "factSource": "https://en.wikipedia.org/wiki/Caravan_(1971_film)"
+  },
+  {
+   "id": "indiabox-56",
+   "label": "Bobby",
+   "detail": "1973 Raj Kapoor teen romance",
+   "value": 30,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "About 62.6 million people saw it in the Soviet Union",
+   "factSource": "https://en.wikipedia.org/wiki/Bobby_(1973_film)"
+  },
+  {
+   "id": "indiabox-57",
+   "label": "Muqaddar Ka Sikandar",
+   "detail": "1978 Amitabh Bachchan drama",
+   "value": 26,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Loosely inspired by the novel Devdas",
+   "factSource": "https://en.wikipedia.org/wiki/Muqaddar_Ka_Sikandar_(1978_film)"
+  },
+  {
+   "id": "indiabox-58",
+   "label": "Aankhen",
+   "detail": "1993 David Dhawan comedy with Govinda",
+   "value": 25.25,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Govinda, Kader Khan and Raj Babbar all play double roles",
+   "factSource": "https://en.wikipedia.org/wiki/Aankhen_(1993_film)"
+  },
+  {
+   "id": "indiabox-59",
+   "label": "Beta",
+   "detail": "1992 Anil Kapoor and Madhuri family drama",
+   "value": 23.5,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "A remake of the 1987 Tamil film Enga Chinna Rasa",
+   "factSource": "https://en.wikipedia.org/wiki/Beta_(film)"
+  },
+  {
+   "id": "indiabox-61",
+   "label": "Seeta Aur Geeta",
+   "detail": "1972 Hema Malini twins comedy",
+   "value": 19.53,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Hema Malini's only competitive Filmfare Best Actress award",
+   "factSource": "https://en.wikipedia.org/wiki/Seeta_Aur_Geeta"
+  },
+  {
+   "id": "indiabox-64",
+   "label": "Aradhana",
+   "detail": "1969 Rajesh Khanna and Sharmila Tagore romance",
+   "value": 17.85,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Remade in both Tamil and Telugu in 1974",
+   "factSource": "https://en.wikipedia.org/wiki/Aradhana_(1969_film)"
+  },
+  {
+   "id": "indiabox-65",
+   "label": "Mera Naam Joker",
+   "detail": "1970 Raj Kapoor circus drama",
+   "value": 16.81,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It has two intervals, and parts were shot in Moscow",
+   "factSource": "https://en.wikipedia.org/wiki/Mera_Naam_Joker"
+  },
+  {
+   "id": "indiabox-68",
+   "label": "Amar Akbar Anthony",
+   "detail": "1977 Manmohan Desai masala comedy",
+   "value": 15.5,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Three lost brothers grow up as a cop, a qawwali singer and a bar owner",
+   "factSource": "https://en.wikipedia.org/wiki/Amar_Akbar_Anthony"
+  },
+  {
+   "id": "indiabox-69",
+   "label": "Karma",
+   "detail": "1986 Subhash Ghai action film",
+   "value": 14,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The first time Dilip Kumar was paired with Nutan",
+   "factSource": "https://en.wikipedia.org/wiki/Karma_(1986_film)"
+  },
+  {
+   "id": "indiabox-70",
+   "label": "Mughal-e-Azam",
+   "detail": "1960 K. Asif historical epic",
+   "value": 11,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The highest-grossing Indian film for the next 15 years",
+   "factSource": "https://en.wikipedia.org/wiki/Mughal-e-Azam"
+  },
+  {
+   "id": "indiabox-71",
+   "label": "Roti Kapada Aur Makaan",
+   "detail": "1974 Manoj Kumar social drama",
+   "value": 10.5,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The title means food, cloth and shelter, the bare needs of life",
+   "factSource": "https://en.wikipedia.org/wiki/Roti_Kapada_Aur_Makaan"
+  },
+  {
+   "id": "indiabox-72",
+   "label": "Pather Panchali",
+   "detail": "1955 Bengali debut of Satyajit Ray",
+   "value": 10,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Made on a budget of as little as 70,000 rupees",
+   "factSource": "https://en.wikipedia.org/wiki/Pather_Panchali"
+  },
+  {
+   "id": "indiabox-73",
+   "label": "Mother India",
+   "detail": "1957 Mehboob Khan village epic with Nargis",
+   "value": 8,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The first Indian film nominated for the foreign-language Oscar",
+   "factSource": "https://en.wikipedia.org/wiki/Mother_India"
+  },
+  {
+   "id": "indiabox-74",
+   "label": "Waqt",
+   "detail": "Yash Chopra family drama from the mid-sixties",
+   "value": 6,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It revived the lost-and-found brothers story of 1943's Kismet",
+   "factSource": "https://en.wikipedia.org/wiki/Waqt_(1965_film)"
+  },
+  {
+   "id": "indiabox-75",
+   "label": "Madhumati",
+   "detail": "1958 Bimal Roy rebirth drama",
+   "value": 4,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its rebirth story inspired many later films, in India and abroad",
+   "factSource": "https://en.wikipedia.org/wiki/Madhumati"
+  },
+  {
+   "id": "indiabox-76",
+   "label": "Barsaat",
+   "detail": "1949 Raj Kapoor romance",
+   "value": 2,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The first film ever shot in the Kashmir Valley",
+   "factSource": "https://en.wikipedia.org/wiki/Barsaat_(1949_film)"
+  },
+  {
+   "id": "indiabox-77",
+   "label": "Chandralekha",
+   "detail": "1948 Tamil and Hindi spectacle by S. S. Vasan",
+   "value": 1.55,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Five years in the making, it was India's costliest film then",
+   "factSource": "https://en.wikipedia.org/wiki/Chandralekha_(1948_film)"
+  },
+  {
+   "id": "indiabox-78",
+   "label": "Kismet",
+   "detail": "Ashok Kumar crime drama from the war years",
+   "value": 1,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Seen as the first all-India blockbuster",
+   "factSource": "https://en.wikipedia.org/wiki/Kismet_(1943_film)"
+  },
+  {
+   "id": "indiabox-79",
+   "label": "Jugnu",
+   "detail": "1947 college romance with Dilip Kumar",
+   "value": 0.5,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Dilip Kumar's first major hit",
+   "factSource": "https://en.wikipedia.org/wiki/Jugnu_(1947_film)"
+  },
+  {
+   "id": "indiabox-80",
+   "label": "Jawan",
+   "detail": "2023 Atlee action film with Shah Rukh Khan",
+   "value": 1148.32,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its music rights went for 36 crore rupees, a Hindi record",
+   "factSource": "https://en.wikipedia.org/wiki/Jawan_(film)"
+  },
+  {
+   "id": "indiabox-81",
+   "label": "PK",
+   "detail": "2014 Aamir Khan comedy about an alien",
+   "value": 769.89,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Aamir Khan wore green lenses and didn't blink when talking",
+   "factSource": "https://en.wikipedia.org/wiki/PK_(film)"
+  },
+  {
+   "id": "indiabox-82",
+   "label": "Gadar 2",
+   "detail": "2023 Sunny Deol sequel set in 1971",
+   "value": 691.08,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Some cinemas added after-midnight and early morning shows for it",
+   "factSource": "https://en.wikipedia.org/wiki/Gadar_2"
+  }
+ ],
+ "dailyUntil": "2026-11-27",
+ "gone": "2026-11-28"
 }

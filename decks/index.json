@@ -91,12 +91,6 @@
    "file": "rivers.json"
   },
   {
-   "id": "books",
-   "name": "Books by year",
-   "group": "History",
-   "file": "books.json"
-  },
-  {
    "id": "inventions",
    "name": "Inventions by year",
    "group": "History",
@@ -251,12 +245,6 @@
    "name": "Football grounds of Europe",
    "group": "Sport",
    "file": "grounds.json"
-  },
-  {
-   "id": "uclfinals",
-   "name": "Champions League finals by year",
-   "group": "Sport",
-   "file": "uclfinals.json"
   },
   {
    "id": "citiesde",
@@ -647,6 +635,192 @@
    "name": "Fast food chains",
    "group": "Food and drink",
    "file": "chains.json"
+  },
+  {
+   "id": "water",
+   "name": "Water footprint",
+   "group": "Food and drink",
+   "file": "water.json"
+  },
+  {
+   "id": "preptime",
+   "name": "Total time to make",
+   "group": "Food and drink",
+   "file": "preptime.json"
+  },
+  {
+   "id": "melting",
+   "name": "Melting point",
+   "group": "Nature and science",
+   "file": "melting.json"
+  },
+  {
+   "id": "depth",
+   "name": "Depth",
+   "group": "Nature and science",
+   "file": "depth.json"
+  },
+  {
+   "id": "horsepower",
+   "name": "Horsepower",
+   "group": "Everyday things",
+   "file": "horsepower.json"
+  },
+  {
+   "id": "pokemon",
+   "name": "Pokémon base stats",
+   "group": "Games",
+   "file": "pokemon.json"
+  },
+  {
+   "id": "duration",
+   "name": "How long it lasts",
+   "group": "Everyday things",
+   "file": "duration.json"
+  },
+  {
+   "id": "films",
+   "name": "Films by year",
+   "group": "Film and TV",
+   "file": "films.json"
+  },
+  {
+   "id": "boxoffice",
+   "name": "Worldwide box office",
+   "group": "Film and TV",
+   "file": "boxoffice.json"
+  },
+  {
+   "id": "indiabox",
+   "name": "Indian box office, worldwide",
+   "group": "Film and TV",
+   "file": "indiabox.json"
+  },
+  {
+   "id": "bollywoodyears",
+   "name": "Indian films by year",
+   "group": "Film and TV",
+   "file": "bollywoodyears.json"
+  },
+  {
+   "id": "anime",
+   "name": "Anime by year first shown",
+   "group": "Film and TV",
+   "file": "anime.json"
+  },
+  {
+   "id": "tvuk",
+   "name": "British TV by year first shown",
+   "group": "Film and TV",
+   "file": "tvuk.json"
+  },
+  {
+   "id": "tvus",
+   "name": "US TV by year first shown",
+   "group": "Film and TV",
+   "file": "tvus.json"
+  },
+  {
+   "id": "tvde",
+   "name": "German TV by year first shown",
+   "group": "Film and TV",
+   "file": "tvde.json"
+  },
+  {
+   "id": "novelas",
+   "name": "Brazilian novelas by year first shown",
+   "group": "Film and TV",
+   "file": "novelas.json"
+  },
+  {
+   "id": "telenovelas",
+   "name": "Telenovelas by year first shown",
+   "group": "Film and TV",
+   "file": "telenovelas.json"
+  },
+  {
+   "id": "kdramas",
+   "name": "K-dramas by year first shown",
+   "group": "Film and TV",
+   "file": "kdramas.json"
+  },
+  {
+   "id": "tvepisodes",
+   "name": "TV shows by number of episodes",
+   "group": "Film and TV",
+   "file": "tvepisodes.json"
+  },
+  {
+   "id": "songs",
+   "name": "Hit songs by year",
+   "group": "Music",
+   "file": "songs.json"
+  },
+  {
+   "id": "streams",
+   "name": "Spotify streams",
+   "group": "Music",
+   "file": "streams.json"
+  },
+  {
+   "id": "mvviews",
+   "name": "Music videos on YouTube",
+   "group": "Music",
+   "file": "mvviews.json"
+  },
+  {
+   "id": "kpopviews",
+   "name": "K-pop music videos",
+   "group": "Music",
+   "file": "kpopviews.json"
+  },
+  {
+   "id": "bollywoodviews",
+   "name": "Bollywood songs on YouTube",
+   "group": "Music",
+   "file": "bollywoodviews.json"
+  },
+  {
+   "id": "albumsales",
+   "name": "Album sales",
+   "group": "Music",
+   "file": "albumsales.json"
+  },
+  {
+   "id": "tours",
+   "name": "Concert tours",
+   "group": "Music",
+   "file": "tours.json"
+  },
+  {
+   "id": "eurovision",
+   "name": "Eurovision winners by year",
+   "group": "Music",
+   "file": "eurovision.json"
+  },
+  {
+   "id": "videogames",
+   "name": "Video games by year",
+   "group": "Games",
+   "file": "videogames.json"
+  },
+  {
+   "id": "gamesales",
+   "name": "Game sales",
+   "group": "Games",
+   "file": "gamesales.json"
+  },
+  {
+   "id": "books",
+   "name": "Books by year",
+   "group": "History",
+   "file": "books.json"
+  },
+  {
+   "id": "uclfinals",
+   "name": "Champions League finals by year",
+   "group": "Sport",
+   "file": "uclfinals.json"
   }
  ]
 }

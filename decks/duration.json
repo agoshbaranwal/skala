@@ -1026,5 +1026,7 @@
    "calc": "2 hours 15 minutes",
    "as": "London to Paris by Eurostar"
   }
- ]
+ ],
+ "dailyUntil": "2026-11-27",
+ "gone": "2026-11-28"
 }

@@ -14,7 +14,7 @@
   "us",
   "w"
  ],
- "dailyUntil": "2026-12-02",
+ "dailyUntil": "2026-11-27",
  "gap": 0.03,
  "cards": [
   {
@@ -947,5 +947,6 @@
    "fact": "The best-selling Italian-language album of all time",
    "factSource": "https://en.wikipedia.org/wiki/Romanza"
   }
- ]
+ ],
+ "gone": "2026-11-28"
 }

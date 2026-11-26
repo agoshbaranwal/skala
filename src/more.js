@@ -215,7 +215,7 @@
    * category and get closer as the run grows; a miss starts them far apart again. How far apart is counted in places,
    * not by how big the numbers are, so years and temperatures work too. A seed gives a friend the same pairs. */
   App.prototype.tot = function (o) {
-    if (this.cardsAll === false && !(o && o.deck && o.deck.cards && o.deck.cards.length)) { this.whenCards(() => this.tot(o)); return; }
+    if (this.needCards(o && o.deck)) { this.whenCards(() => this.tot(o), o && o.deck); return; }
     o = o || {};
     const deck0 = o.deck || null, lvl = E.LEVELS[o.level] ? o.level : this.level();
     this.playLvl = lvl; // its screens wear this difficulty's colour

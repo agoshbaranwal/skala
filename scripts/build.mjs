@@ -163,7 +163,10 @@ ${sections}
 </html>
 `);
 }
-const decks = JSON.stringify({ decks: allDecks });
+// Round 28: a retired category ("gone") keeps its line in the list, so every past day keeps its category, and its own file,
+// so that day's puzzle (or a History game, or a friend's link) still opens; its tiles stay out of the file every phone downloads.
+const goneIds = new Set(allDecks.filter((d) => d.gone).map((d) => d.id));
+const decks = JSON.stringify({ decks: allDecks.filter((d) => !goneIds.has(d.id)) });
 // The first screen needs the categories' names and today's tiles, not 3,700 tiles (Round 19): a list without tiles, and one
 // file per category; the full file comes in behind it.
 const deckMeta = JSON.stringify({ decks: allDecks.map((d) => { const m = Object.assign({}, d); delete m.cards; m.count = d.cards.length; m.known1 = d.cards.filter((c) => c.known === 1).length; return m; }) });
@@ -245,7 +248,7 @@ for (const [c, t] of Object.entries(langFiles)) {
   fs.mkdirSync("dist/lang/" + c, { recursive: true });
   for (const [id, x] of Object.entries(d.decks || {})) {
     const head = Object.assign({}, x); delete head.cards;
-    core.decks[id] = head; cards.decks[id] = { cards: x.cards || {} };
+    core.decks[id] = head; if (!goneIds.has(id)) cards.decks[id] = { cards: x.cards || {} };
     fs.writeFileSync("dist/lang/" + c + "/" + id + ".json", JSON.stringify({ cards: x.cards || {} }));
   }
   fs.writeFileSync("dist/lang/" + c + ".json", JSON.stringify(core));
@@ -297,4 +300,4 @@ for (const f of new Set(["index.html", "config.js", "analytics.html", "counts.ht
 }
 console.log("dist/rankup.js  " + kb(js));
 console.log("dist/rankup.css " + kb(css));
-console.log("dist/decks.json " + kb(decks) + ", " + index.decks.length + " decks");
+console.log("dist/decks.json " + kb(decks) + ", " + (index.decks.length - goneIds.size) + " decks (and " + goneIds.size + " retired, each in its own file for past days)");

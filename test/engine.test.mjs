@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const E = require("../src/engine.js");
+const PL = require("../src/places.js");
 
 const index = JSON.parse(fs.readFileSync("decks/index.json", "utf8"));
 const decks = index.decks.map((d) => JSON.parse(fs.readFileSync("decks/" + d.file, "utf8")));
@@ -44,7 +45,27 @@ test("numbers read the way people write them", () => {
 test("Round 26: every built deck is fit to play in the game (the build drops kr: a check that needs it must not refuse a deck)", () => {
   const built = JSON.parse(fs.readFileSync("dist/decks.json", "utf8")).decks;
   for (const d of built) assert.deepEqual(E.checkDeck(d), [], d.id);
-  assert.equal(built.length, index.decks.length);
+  // Round 28: a retired category ("gone") is left out of the file every phone downloads, and kept in its own file (past days).
+  const gone = decks.filter((d) => d.gone);
+  assert.equal(built.length + gone.length, index.decks.length);
+  assert.ok(!built.some((d) => d.gone), "a retired category in the big file");
+  for (const d of gone) assert.deepEqual(E.checkDeck(JSON.parse(fs.readFileSync("dist/decks/" + d.id + ".json", "utf8"))), [], d.id);
+});
+
+test("Round 28: retiring a category never changes a day already played, and it never shows again", () => {
+  const meta = JSON.parse(fs.readFileSync("dist/decks-meta.json", "utf8")).decks;
+  const gone = meta.filter((d) => d.gone);
+  assert.ok(gone.length > 0);
+  for (const d of gone) {
+    assert.ok(d.dailyUntil && d.dailyUntil < d.gone, d.id + ": a retired category needs its last day before it goes");
+    assert.ok(!PL.showsFor(d, ["in", "eu", "us", "uk", "cricket"]), d.id + ": a retired category still shows");
+  }
+  // Every day from 11 Nov to the day before they went, as the live game had it (ad46629, Round 27); up to 10 Nov the test
+  // below holds every day.
+  const LIVE = ["population", "transfers", "cricketruns", "price", "rivers", "elevation", "worldcupgoals", "price", "films", "olympics", "population", "olympics", "inventions", "f1points", "area", "ytsubs", "population"];
+  LIVE.forEach((id, i) => { const day = new Date(Date.parse("2026-11-11T00:00:00Z") + i * 86400000).toISOString().slice(0, 10); assert.equal(E.dailyDeck(meta, day).id, id, day); });
+  // And from the day they go, today's puzzle never lands on one.
+  for (let t = Date.parse("2026-11-28T00:00:00Z"), n = 0; n < 400; n++, t += 86400000) assert.ok(!E.dailyDeck(meta, new Date(t).toISOString().slice(0, 10)).gone);
 });
 
 test("every shipped deck is fit to play", () => {

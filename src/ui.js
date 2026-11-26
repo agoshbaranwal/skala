@@ -327,7 +327,23 @@
    * leaving it. A pop-up closes; a game or an inner page goes home; only at home does it leave. */
   App.prototype.begin = begin;
   // Runs fn once every category's tiles are here; until then a thin bar runs along the top (a moment, on a slow phone).
-  App.prototype.whenCards = function (fn) {
+  // Whether a game in this category must wait for tiles: every category's until they're here, a retired one's until its own
+  // file is (no category given: every category's).
+  App.prototype.needCards = function (deck) {
+    if (deck && deck.cards && deck.cards.length) return false;
+    return this.cardsAll === false || !!(deck && deck.gone && this.loadGone);
+  };
+  App.prototype.whenCards = function (fn, deck) {
+    if (deck && deck.gone && this.loadGone && !(deck.cards && deck.cards.length)) {
+      this.el.dataset.waiting = "";
+      this.cardsNext = fn;
+      const p = this.loadGone(deck);
+      if (this.cardsWait === p) return;
+      this.cardsWait = p;
+      p.then(() => { delete this.el.dataset.waiting; this.cardsWait = null; const f = this.cardsNext; this.cardsNext = null; if (f) f(); },
+        () => { delete this.el.dataset.waiting; this.cardsWait = null; this.cardsNext = null; this.say(tx("Couldn't connect, try again")); });
+      return;
+    }
     if (this.cardsAll !== false) return fn();
     if (this.cardsFailed && this.fetchCards) this.fetchCards();
     this.el.dataset.waiting = "";
@@ -398,6 +414,9 @@
         const fetchAll = () => Promise.all([get(new URL(this.o.decksUrl, base)), I.loadCards().catch(() => null)]).then(([all]) => {
           const byId = new Map((all.decks || []).map((d) => [d.id, d]));
           this.allDecks = this.allDecks.filter((d) => {
+            // A retired category isn't in the big file: it stays in the list (past days keep their category) and its tiles come
+            // when a game asks for them (whenCards).
+            if (d.gone && !byId.has(d.id)) return true;
             const f = byId.get(d.id), p = f ? E.checkDeck(f) : ["missing"];
             if (p.length) { console.warn("Skala: skipping deck " + d.id + ": " + p.join("; ")); return false; }
             if (!(d === today && d.cards.length)) d.cards = f.cards;
@@ -410,6 +429,14 @@
           // Today's tiles didn't come first (a dropped request): the home draws them now that every tile is here.
           if (!firstOk && this.el.dataset.state === "home") this.home();
         });
+        // A retired category's tiles, from its own file: once, when a past day, a History game or a friend's link opens it.
+        this.loadGone = (d) => d.loading || (d.loading = Promise.all([get(new URL("dist/decks/" + d.id + ".json" + ver, base)), I.loadDeckCards(d.id).catch(() => null)]).then(([f]) => {
+          const p = E.checkDeck(f);
+          if (p.length) throw new Error(d.id + ": " + p.join("; "));
+          d.cards = f.cards;
+          I.applyDecks([d]);
+          this.cardMap = null;
+        }, (err) => { d.loading = null; throw err; }));
         // A dropped connection: the next game asked for tries again (whenCards), rather than failing for good.
         this.fetchCards = () => {
           this.cardsFailed = false;
@@ -572,7 +599,7 @@
   };
   App.prototype.sharedMix = function (rg) {
     const r = rg === "in" || rg === "eu" || rg === "us" ? rg : null, at = r === "in" ? ["in", "cricket"] : r ? [r] : [];
-    const list = (this.allDecks || this.decks).filter((d) => (!d.only || d.only.some((p) => at.indexOf(p) >= 0)) &&
+    const list = (this.allDecks || this.decks).filter((d) => !d.gone && (!d.only || d.only.some((p) => at.indexOf(p) >= 0)) &&
       !(d.fam && (r ? d.fam[r] !== undefined && d.fam[r] < KNOWS : Math.min(d.fam.in, d.fam.eu, d.fam.us) < KNOWS)));
     return list.length ? list : this.decks;
   };
@@ -1185,7 +1212,7 @@
       h("i", { class: "bar", "aria-hidden": "true" }, h("b", { style: "width:" + Math.round((100 * got) / n) + "%" })), icon(PATH.next, 16, "currentColor", 2.4));
   };
   App.prototype.album = function (dk, back) {
-    if (this.cardsAll === false && !(dk.cards && dk.cards.length)) { this.whenCards(() => this.album(this.deckById(dk.id) || dk, back)); return; }
+    if (this.needCards(dk)) { this.whenCards(() => this.album(this.deckById(dk.id) || dk, back), dk); return; }
     const got = this.albumOf(dk), cards = (dk.cards || []).filter((c) => got.has(c.id)).sort((a, b) => b.value - a.value), left = (dk.cards || []).length - cards.length;
     this.page("album", null, [
       pageHead(dk.name, back || (() => this.home())),
@@ -1759,7 +1786,7 @@
    * (tiles from the notebook). Only classic games give medals. */
   App.prototype.start = function (deck, daily, opts) {
     // A category whose tiles are already here (today's, which come first) starts at once; any other waits for its tiles.
-    if (this.cardsAll === false && !(deck && deck.cards && deck.cards.length)) { this.whenCards(() => this.start(deck, daily, opts)); return; }
+    if (this.needCards(deck)) { this.whenCards(() => this.start(deck, daily, opts), deck); return; }
     const o = opts || {};
     this.clearLayers();
     this.stopLoop();

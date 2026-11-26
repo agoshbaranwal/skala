@@ -226,7 +226,7 @@
    * on by itself, a missed one waits for Next so the four numbers can be read. Sets get closer as you go. */
   const FF_SETS = 5, FF_LIMIT = 10000, FF_WAIT = 2500;
   App.prototype.fastest = function (o) {
-    if (this.cardsAll === false && !(o && o.deck && o.deck.cards && o.deck.cards.length)) { this.whenCards(() => this.fastest(o)); return; }
+    if (this.needCards(o && o.deck)) { this.whenCards(() => this.fastest(o), o && o.deck); return; }
     o = o || {};
     const deck0 = o.deck || null, lvl = E.LEVELS[o.level] ? o.level : this.level(), scope = deck0 ? deck0.id : "all";
     const seed = o.seed || newSeed(), rand = E.rng(seed), region = o.seed ? (o.rg && o.rg !== "w" ? o.rg : null) : this.region();
@@ -387,7 +387,7 @@
     return out;
   };
   App.prototype.groupsGame = function (o) {
-    if (this.cardsAll === false && !(o && o.deck && o.deck.cards && o.deck.cards.length)) { this.whenCards(() => this.groupsGame(o)); return; }
+    if (this.needCards(o && o.deck)) { this.whenCards(() => this.groupsGame(o), o && o.deck); return; }
     o = o || {};
     const deck0 = o.deck || null, lvl = E.LEVELS[o.level] ? o.level : this.level(), scope = deck0 ? deck0.id : "all";
     const seed = o.seed || newSeed(), rand = E.rng(seed), region = o.seed ? (o.rg && o.rg !== "w" ? o.rg : null) : this.region();
@@ -529,7 +529,7 @@
   const QUIZ_N = 10, QUIZ_MS = 15000, READ_MS = 800, LOCK_MS = 500;
   WAYS.real = { art: "real", fresh: fresh, get name() { return tx("Quiz"); }, get line() { return tx("Ten questions, four answers"); } };
   App.prototype.realGame = function (o) {
-    if (this.cardsAll === false && !(o && o.deck && o.deck.cards && o.deck.cards.length)) { this.whenCards(() => this.realGame(o)); return; }
+    if (this.needCards(o && o.deck)) { this.whenCards(() => this.realGame(o), o && o.deck); return; }
     o = o || {};
     const deck0 = o.deck || null, lvl = E.LEVELS[o.level] ? o.level : this.level(), scope = deck0 ? deck0.id : "all";
     const seed = o.seed || newSeed(), rand = E.rng(seed), region = o.seed ? (o.rg && o.rg !== "w" ? o.rg : null) : this.region();
