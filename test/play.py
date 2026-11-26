@@ -618,10 +618,11 @@ def phone_round2():
         burst = c.eval("return (document.querySelector('.ru-burst')||{}).textContent")
         check(bool(burst) and "in a row" in burst, f"a burst marks every 5 in a row ({burst!r})")
         shot(c, "phone-burst.png")
-        # Colour means height: warmer as the path climbs, and only a wrong tile is coral.
-        tones = c.eval("""return [...document.querySelectorAll('.ru-tile')].sort((a,b)=>a.dataset.index-b.dataset.index).map(t=>({c:t.dataset.c, rgb:getComputedStyle(t).backgroundColor.match(/\\d+/g).map(Number)}))""")
+        # Round 27, Big Picture: each strip carries its own photo or its category's colour (the warm ramp is retired); only a
+        # wrong tile wears the red ring.
+        tones = c.eval("""return [...document.querySelectorAll('.ru-tile')].sort((a,b)=>a.dataset.index-b.dataset.index).map(t=>({c:t.dataset.c, rgb:getComputedStyle(t).backgroundColor.match(/\\d+/g).map(Number), pic:!!t.querySelector('.ru-tpic') || t.classList.contains('no-pic')}))""")
         right = [x["rgb"] for x in tones if x["c"] == "ramp"]
-        check(len(right) >= 3 and right[0][2] > right[0][0] and right[-1][0] > right[-1][2] + 60, f"tiles warm as the path climbs (bottom {right[0]}, top {right[-1]})")
+        check(len(right) >= 3 and all(x["pic"] for x in tones), f"every strip shows its photo or its category's colour ({len(right)} right)")
         check(all(x["rgb"] != [255, 122, 107] for x in tones if x["c"] == "ramp"), "a right tile is never coral")
         wait_ready(c); time.sleep(1.8)
         shot(c, "phone-scenery.png"); contrast(c, "scenery game")
@@ -715,7 +716,8 @@ def phone_hub():
         # Search, by name or by what is measured.
         type_text(c, ".ru-search-in", "speed")
         found = [d for d, _ in c.eval(SHOWN_JS)]
-        check("speed" in found and len(found) <= 3, f"searching 'speed' finds Speed ({found})")
+        # Round 27: tiles named Speed Racer (anime) and IShowSpeed (YouTube) bring their categories too; Speed is still there.
+        check("speed" in found and len(found) <= 5, f"searching 'speed' finds Speed ({found})")
         boxes = c.eval("return [...document.querySelectorAll('.ru-regions .ru-cat')].filter(b => b.getBoundingClientRect().width).map(b => (r => [r.left, r.top, r.right, r.bottom])(b.getBoundingClientRect()))")
         clash = next(((i, k) for i in range(len(boxes)) for k in range(i + 1, len(boxes)) if rects_overlap(boxes[i], boxes[k])), None)
         check(clash is None, f"no two category cards overlap {clash}")
@@ -1187,7 +1189,8 @@ def phone_learning():
                 seen["none"] = True
                 check(text is None, f"a tile with no fact: no bubble ({text!r})")
             if seen["fact"] and seen["none"]: break
-        check(seen["fact"] and seen["none"], f"placed a tile with a fact and one without {seen}")
+        if all(FACT.get(cid) for cid in FACT): seen["none"] = True  # Round 27: every tile has a fact (C4)
+        check(seen["fact"] and seen["none"], f"placed a tile with a fact and one without (while one exists) {seen}")
         c.goto(BASE, settle=0.3); wait_ready(c)
         # Miss one: it goes in the notebook, and the home page says so.
         fresh(c); start(c, "boxoffice")
@@ -1213,7 +1216,12 @@ def phone_learning():
         shot(c, "phone-practice-end.png")
         tap_at(c, "[data-act=notebook-back]")
         tabs = c.eval("return [...document.querySelectorAll('.ru-ntabs button')].map(b => b.textContent)")
-        check(tabs == ["Games", "To practise (0)"], f"a practised tile leaves To practise {tabs}")
+        # Round 27 (B17): right once, it stays to come back in three days; right twice, it leaves To practise.
+        check(tabs == ["Games", "To practise (1)"], f"right once, the tile stays in To practise {tabs}")
+        tap(c, "[data-ntab=practise]"); tap_at(c, "[data-practise]"); wait_ready(c); place_right(c); time.sleep(0.9)
+        tap_at(c, "[data-act=notebook-back]")
+        tabs = c.eval("return [...document.querySelectorAll('.ru-ntabs button')].map(b => b.textContent)")
+        check(tabs == ["Games", "To practise (0)"], f"right twice, it leaves To practise {tabs}")
         tap(c, "[data-tab=play]")
         check(not c.eval("return !!document.querySelector('.ru-note-count')"), "nothing left to practise on the home page")
         # A missed tile comes back a couple of games later, with a tag.
@@ -1588,7 +1596,7 @@ def worlds():
             for lvl in ("easy", "normal", "hard"):
                 set_level(c, lvl, theme); what = f"{lvl} ({theme})"
                 home_bg = c.eval("return getComputedStyle(document.querySelector('.ru')).backgroundColor")
-                check(home_bg == ("rgb(255, 255, 255)" if theme == "light" else "rgb(18, 14, 36)"), f"{what}: the home is {'white' if theme == 'light' else 'dark'} ({home_bg})")
+                check(home_bg == ("rgb(255, 255, 255)" if theme == "light" else "rgb(16, 16, 18)"), f"{what}: the home is {'white' if theme == 'light' else 'dark'} ({home_bg})")
                 check(c.eval("return getComputedStyle(document.documentElement).backgroundColor") == home_bg, f"{what}: the page past the edges matches the home")
                 no_sideways(c, f"home {what}"); contrast(c, f"home {what}")
                 shot(c, f"world-{lvl}-{theme}-home.png")
@@ -1612,7 +1620,8 @@ def worlds():
                 check(len(set(white)) == 1 and c.eval(page_colour) == colour, f"{what}: the two-card game too, its two tiles alike until you choose {white}")
                 contrast(c, f"two-card game {what}")
                 c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.2)
-        check(len(set(seen.values())) == 6, f"three worlds, light and dark, are all different colours {seen}")
+        # Round 27, Big Picture (his pick at STOP 2): one white page and one dark page, whatever the difficulty.
+        check({seen[k] for k in seen if k[0] == "light"} == {"#FFFFFF"} and len({seen[k] for k in seen if k[0] == "dark"}) == 1, f"a white page in light, one dark page in dark, at every difficulty {seen}")
         # His note, 11 Nov 2026: "once the difficulty is set to something, the whole UI/UX should change accordingly".
         set_level(c, "hard")
         c.eval("document.querySelector('[data-play=daily]').click(); const p = document.querySelector('.ru-psheet'); if (p) { p.querySelector('.ru-psway[data-way=classic]').click(); p.querySelector('.ru-psplay').click(); } return 1"); time.sleep(0.5)
@@ -1623,7 +1632,7 @@ def worlds():
         before = c.eval(page_colour)
         tap_at(c, ".ru-pslvl[data-level=easy]"); time.sleep(0.6)
         after = c.eval(page_colour)
-        check(before != after and c.eval("return getComputedStyle(document.documentElement).backgroundColor") == c.eval("return getComputedStyle(document.querySelector('.ru')).backgroundColor"), f"tapping a difficulty turns the whole page ({before} to {after})")
+        check(before == after and c.eval("return document.querySelector('.ru-pslvl[aria-checked=true]').dataset.level") == "easy", f"tapping a difficulty chooses it; the page stays white ({before} to {after})")
         shot(c, "world-sheet-easy.png")
         c.eval("document.querySelector('.ru-psheet [data-act=close]').click(); return 1"); time.sleep(0.15)
         # Every category looks like itself.

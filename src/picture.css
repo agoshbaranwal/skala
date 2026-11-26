@@ -428,3 +428,13 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru-x-tot :is(.ru-x-pick, .ru-x-was).no-pic { background: color-mix(in srgb, var(--cc, #3B22B0) 62%, #000000); }
 .ru .ru-tile, .ru .ru-hold, .ru .ru-hold.open, .ru .ru-hold[data-verdict], .ru .ru-tile[data-c="coral"], .ru .ru-hand, .ru .ru-mtile, .ru .ru-end-photo, .ru .ru-cat.has-cover { background-color: color-mix(in srgb, var(--pc, var(--cc, #3B22B0)) 58%, #000000); }
 .ru .ru-hand.lifted { background: var(--ru-lift); }
+/* A long ladder squeezed to fit during a drag: each strip's name and number at its top edge, where it shows. */
+.ru .ru-board[data-zip] .ru-tile { height: 28px; padding: 0 12px; align-items: center; border-radius: 10px; }
+.ru .ru-board[data-zip] .ru-tile .v { font-size: 17px; }
+.ru .ru-board[data-zip] .ru-tile .l { font-size: 12px; -webkit-line-clamp: 1; line-clamp: 1; }
+.ru .ru-board[data-zip] .ru-tile > :is(.ru-tpic, .ru-tshade), .ru .ru-board[data-zip] .ru-tile::before { border-radius: 10px; }
+/* A narrow phone: names a little smaller on the ladder, so none runs past two lines. */
+@container rankup (max-width: 359px) {
+  .ru .ru-tile .l, .ru .ru-hold .l { font-size: 13px; }
+  .ru .ru-tile .v, .ru .ru-hold .v { font-size: 23px; max-width: 46%; }
+}

@@ -2459,7 +2459,7 @@
       if (ids.length <= 1) return [];
       const floors = [], want = [];
       for (let k = 0; k < ids.length - 1; k++) {
-        const fl = line[ids[k]].side === line[ids[k + 1]].side ? 36 : 18;
+        const fl = this.bigPicture ? 30 : line[ids[k]].side === line[ids[k + 1]].side ? 36 : 18; // Round 27's ladder: slim pills 30 apart
         floors.push(fl);
         want.push(Math.max(fl, 84 - k * 20));
       }
@@ -2671,12 +2671,15 @@
       const near = choosing && j !== null && (i === j || i === j - 1);
       it.el.classList.toggle("near", near);
       it.el.classList.toggle("far", choosing && !near);
-      it.el.style.zIndex = near ? 28 : gathered ? 2 + Math.min(20, n - i) : "";
+      // On Round 27's ladder every strip shares one column: squeezed to fit, the lower strip lies on top, so each one's top
+      // (its name and number, moved up there) stays in view; no strip is lifted over another.
+      it.el.style.zIndex = this.bigPicture ? (gathered ? 2 + Math.min(40, n - i) : near ? 28 : "") : near ? 28 : gathered ? 2 + Math.min(20, n - i) : "";
     });
     this.gaps.forEach((gp) => {
       gp.el.classList.toggle("here", choosing && gp.j === j);
     });
     this.board.toggleAttribute("data-drag", choosing);
+    this.board.toggleAttribute("data-zip", gathered);
     if (this.hold && this.phase !== "busy") {
       // Keys still move the tile onto the road; a finger or mouse keeps it in hand.
       if (focusY !== null && this.phase === "keys") { this.hold.tx = this.bx + cx; this.hold.rungY = focusY; this.hold.onRung = true; }
@@ -3012,7 +3015,9 @@
       // The tile hangs on the pointer: it is on the path once its edge is over the
       // board, and back with the tray while it is wholly on the tray's side. A finger
       // back over the tray means "not this time", wherever the tile above it is.
-      if (tr.left >= br.right - 1 ? p.cx - (this.tileW + 6) / 2 > br.right : cy - 34 > br.bottom || (p.touch && p.cy > tr.top + 6)) return null;
+      // (Round 27: the held strip is as wide as the ladder and drawn a little larger while lifted: its real edge counts.)
+      const half = this.holdEl ? this.holdEl.getBoundingClientRect().width / 2 : (this.tileW + 6) / 2;
+      if (tr.left >= br.right - 1 ? p.cx - half > br.right : cy - 34 > br.bottom || (p.touch && p.cy > tr.top + 6)) return null;
       const yb = clamp(br.bottom - cy, 0, this.Hb);
       // Gathered: the road's height maps onto the spaces. For a finger, the bottom space starts
       // where the finger leaves the tray (lower than that, the tile can't go).
