@@ -25,24 +25,30 @@ EVERY DAY
 - A streak of days. Play any game to keep it. You start with 2 streak freezes and earn one every 7 days; if a streak
   ends after a day or two away, finish 3 games to bring it back.
 
-TWO WAYS TO PLAY
+SIX WAYS TO PLAY
 - Rush: two at a time, pick the higher one. How many in 60 seconds?
 - Rank: drag and drop them into order.
+- Survival: Rush without the clock. The third wrong answer ends it.
+- Fastest Finger: put four in order, as fast as you can.
+- Groups: sort sixteen into four groups.
+- Real or fake: one of four numbers is real. Spot it.
 
 50+ CATEGORIES, AND YOURS FIRST
 Movies, sports, food and music, money, nature and science, history, the world, games and famous people: box office,
-transfer fees, calories, caffeine, Spotify streams, net worth, price, height, population, stadium capacity and more,
+transfer fees, calories, caffeine, Spotify streams, net worth, price, height, population, venue capacity and more,
 plus fan packs for cricket, football and K-pop. Easy, Medium and Hard, with bronze, silver and gold medals in every
 category.
-Categories for where you are: in India, car and bike prices in rupees, Indian cities, hill stations and long-distance
-trains; in Europe, football grounds, Champions League finals and Eurovision; your own country's cities and prices in
-Germany, Spain, France, Italy and the Netherlands. Every tile is chosen from what people where you are know, and every
+Categories for where you are: in India, car and bike prices in rupees, Indian cities, airports, hill stations and
+long-distance trains; in Europe, football grounds, Champions League finals, Eurovision and mountains; your own country's
+cities, prices or brands in Germany, Spain, France, Italy, the Netherlands, the UK, Austria, Switzerland and Belgium, the
+US and Canada, Australia, Brazil, Mexico, Japan, South Korea and Indonesia. Every tile is chosen from what people where you are know, and every
 amount is on one footing (per 100 ml, one date, one currency). Pictures of the things themselves, and an album for
 every category that fills as you play.
 
 LEARN AS YOU GO
-Every tile has its real number and a fact. After every game, Review shows each answer with the real numbers. History
-keeps every game you play, alone or with friends, with your bests; the tiles you miss wait in To practise.
+Every tile has its real number and a fact, and songs have their official video. After every game, Review shows each answer with the real numbers. History
+keeps every game you play, alone or with friends, with your bests; the tiles you miss come back to practise a day,
+three days and a week later.
 
 WITH FRIENDS
 - Play together: send a link and play live with friends. Highest score wins.
