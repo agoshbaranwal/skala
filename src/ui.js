@@ -2882,7 +2882,7 @@
     const notes = this.st.get("notes", {}), missed = this.mode !== "practice" && notes[card.id] && !notes[card.id].ok;
     const hand = h("div", { class: "ru-hand" + (arrive ? " arrive" : "") + (this.picsOn() && card.pic ? " has-pic" : " no-pic"), style: this.picStyle(card, this.deck && this.deck.id), tabindex: "0", role: "button", "data-id": card.id,
       "aria-label": tx("Next tile: {x}", { x: card.label }) + ", " + (card.detail ? card.detail + ", " : "") + (missed ? tx("you missed this one before") + ", " : "") + tx("drag it onto the path, or use the arrow keys and Enter") },
-      missed ? h("span", { class: "ru-tag", text: tx("You missed this one before") }) : null,
+      missed ? h("span", { class: "ru-tag", text: tx("Missed before") }) : null,
       this.pic(card, this.deck && this.deck.id), h("span", { class: "ru-tshade", "aria-hidden": "true" }),
       h("div", { class: "ru-hand-text" }, h("div", { class: "ru-hand-name", text: card.label }), card.detail ? h("div", { class: "ru-hand-detail", text: card.detail }) : null),
       h("span", { class: "ru-q", text: "?" }));
@@ -3899,7 +3899,7 @@
         h("button", { class: "ru-link", type: "button", "data-act": "copy-report", text: tx("Copy the report"),
           onclick: async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(text()); b.textContent = tx("Copied"); } catch (err) { b.textContent = tx("Couldn't copy"); } } }));
     });
-    panel.replaceChildren(
+    refill(panel,
       h("button", { class: "ru-plain ru-detail-x", type: "button", "aria-label": tx("Close"), onclick: close }, icon(CROSS, 20, "currentColor", 3)),
       h("h3", { text: tx("Report a mistake") }),
       h("p", { class: "prop", text: card.label + ", " + E.format(card.value, deck.format) }),
@@ -3933,7 +3933,7 @@
   root.RankUp = root.Triviw = {
     version: VERSION,
     // For src/more.js (the extra ways to play, Friends, saved progress): the app and its helpers.
-    _: { refill: refill, WAYS: WAYS, wayName: wayName, tx: tx, tn: tn, tnw: tnw, rich: rich, sayLines: sayLines, rangeOf: rangeOf, segment: segment, setting: setting, SAY: SAY, App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars, drawMark: drawMark,
+    _: { refill: refill, roll: roll, WAYS: WAYS, wayName: wayName, tx: tx, tn: tn, tnw: tnw, rich: rich, sayLines: sayLines, rangeOf: rangeOf, segment: segment, setting: setting, SAY: SAY, App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars, drawMark: drawMark,
       PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars, endArt: endArt, MEDALS: MEDALS, hoursLeftFn: hoursLeft, win: win, art: art, HEART: HEART, RUSH_MEDALS: RUSH_MEDALS, medalName: medalName, artKey: (id) => (root.TriviwArt.has(id) ? id : "mix") },
     fitText: fitText,
     fitName: fitName,

@@ -32,6 +32,9 @@ LIVED = {"streak": {"n": 128, "last": None, "best": 130, "freezes": 1, "played":
 DETECT = r"""return (() => {
   const out = [], vw = document.documentElement.clientWidth, vh = innerHeight;
   if (document.documentElement.scrollWidth > vw + 1) out.push(['page-wide', '', document.documentElement.scrollWidth + ' > ' + vw]);
+  // Round 28: a program's empty value printed as words ("null" showed on Real or fake and Call it for a day).
+  { const w = document.createTreeWalker(document.querySelector('.ru') || document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) { const t = n.nodeValue.trim(); if (/^(null|undefined|NaN|\[object Object\])$/.test(t) || /\b(undefined|NaN)\b/.test(t)) out.push(['program-text', (n.parentElement && n.parentElement.className) || '', t.slice(0, 40)]); } }
   const sheet = [...document.querySelectorAll('.ru-sheet, .ru-hints-card, .ru-detail, .ru-panel, .ru-moment')].filter(e => e.getBoundingClientRect().width > 0).pop();
   const top = sheet || document.querySelector('.ru');
   const visible = (e) => { const b = e.getBoundingClientRect(); if (b.width < 1 || b.height < 1) return false; const s = getComputedStyle(e); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05; };

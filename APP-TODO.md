@@ -1,3 +1,5 @@
+> **Superseded on 27 Nov 2026 by LAUNCH.md** (one launch document). Kept for its history.
+
 # Triviw: everything left to get it into the App Store and Google Play
 
 Route chosen 9 Nov 2026: Capacitor for both iPhone and Android. Tick items off here as they're done.

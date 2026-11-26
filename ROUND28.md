@@ -1,0 +1,143 @@
+# Round 28: the polish round (his review of Round 27, 27 Nov 2026)
+
+## Read this first
+
+**His words (27 Nov 2026), the brief.** "In a lot of places, content is not well aligned. Do a complete sweep." "The new
+game styles have a lot of issues with playing ... Fastest Finger: the timer starts before a player can read the options
+... I don't see much playability in any of the game modes other than Rush and Rank." "Colours, spacings, alignments,
+placement of elements: they are not polished." "In History I see full sentences ... How the app looks and presents itself
+majorly shapes user experience." "You added the Your games section in Friends ... rethink the whole structure of the page
+... You have full autonomy to restructure or move things around." "I like the clarity and idea of the new theme ... But
+... it looks like a basic engineer made it with no input from a UI/UX designer." "When I click on today's challenge I see
+2 game modes ... other topics [show] all the new game modes. Why?" "The new games should at least have a quick visual
+animated tutorial." "Groups: on selecting there is not enough feedback." "Tons of places where there is no image ...
+whatever is fairly known has to have a decent photo." "No one cares about water footprint. In food couldn't you come up
+with better topics? Same for so many categories." "Recreate Real or fake ... the most standard trivia mode." "Think about
+not just that but all other similar cases." "Don't think about launch. We can launch a year later. Focus it to make the
+absolutely best app."
+
+**The rules this round is judged by** (memory: skala-designer-polish-bar): every mode as playable as Rush; no clock before
+reading; clear feedback on every tap; a first-time animated demo; the same ways to play everywhere; labels, not
+sentences; structured pages; one design system applied everywhere (phone and computer); a photo on everything;
+categories people know and care about. Each complaint is a category: find every instance, report the count.
+
+**How this round was diagnosed.** `tools/audit.py` photographs 71 screens on a phone and on a computer (a returning
+player, then a first-timer) plus 24 more with `audit.py more` (tile details, album, medals, Call it, Know me, the friend
+room, challenge links, dark, German, Europe's first visit). Then five independent reports, all in
+`research_notes/Round 28/`: `my_findings.md` (mine, 33 items), `design_review_pages.md` and `design_review_games.md` (two
+designer reviews of the screenshots), `modes_research.md` (how the best trivia games do it), `categories_review.md` (every
+category judged), `pictures_plan.md` (legal photos for every tile).
+
+---
+
+## Workstreams
+
+### A. One design system, refined (applies to every screen, phone and computer)
+From design_review_pages §A and design_review_games §C.
+1. **Type:** Inter for words in four styles (Title 28/32 800, Heading 20/24 700, Body 16/20 600, Meta 13/16 500 grey),
+   Anton for numbers and the one hero name per screen (64, 36, 24). Every proud number in Anton: streak, stats, bests,
+   scores, History results. Drop Rubik and weight 900; no text shadows; nothing under 13 px.
+2. **Spacing:** 4·8·12·16·24·32·48 only; one 16 px left edge on the phone (24 inside the computer column); heading to
+   content 12, between sections 32, inside sheets 24; list rows ≥56 (64 with a picture).
+3. **Surfaces:** four kinds only (surface card, hero, colour tile, picture tile); corners 12/16/24/round. Per the
+   direction he picks (decision D5), with or without soft depth.
+4. **Colour:** purple means selected/on/progress only; green right, red wrong, orange streak, gold/silver/bronze medals;
+   8 clearly different topic colours (packs take their parent's); no gradients in the interface.
+5. **Controls:** one primary pill (52), one secondary (grey), one icon button (40 grey circle), one segmented control,
+   one way to show "selected" per control type; option cards get a purple ring and a check.
+6. **Pictures:** one picture per category everywhere (grid, sheet, History, You, friend games); one icon set for the
+   interface; no emoji; the logo fixed on every page.
+7. **Photo tiles:** one scrim (0→65% black over the lower 55%), a hairline, units in lower case at 60% size, a number and
+   its unit never split, a designed fallback for any tile without a photo (never in hero spots).
+8. **Motion vocabulary:** press 0.97; selection lifts with a ring on an overlay above the photo; right = green ring and
+   check pop, number counts up; wrong = red ring, shake, the right one turns green at the same moment; life lost = the heart
+   cracks; sheets slide up.
+9. **Computer:** one content width (1040) beside a 240 sidebar with its border; Home, History and You in two columns;
+   category grids 6 across; games in Rank's three columns (rail · stage · what just happened); keyboard in every mode.
+
+### B. Gameplay (design_review_games §A-D, modes_research)
+1. **One game frame** for all modes: top bar · status row (level, score in Anton, best) · meter row (Rush's time, hearts,
+   or ten segments) · question slot (Anton, names the property; verdicts appear here on screen) · stage anchored to the
+   thumb zone · docked action. No instruction lines in the layout.
+2. **Fastest Finger:** read beat (question, then the four tiles deal in); the clock waits for the first tap or 2.5 s;
+   a 10 s limit per set; the fourth tap locks (no Lock button); a slower reveal with numbers counting up; "2 of 4 in
+   place"; Next only after a miss; sets get closer as you go. Tall tiles (~128 px) filling the screen.
+3. **Survival:** difficulty climbs with total right (never resets); "3 to beat your best"; hearts in the meter row that
+   crack; last-heart state; a miss holds with the fact; no "No clock".
+4. **Groups:** per decision D2 (recommended: printed bands with round-number limits, exactly four per band, tap the band
+   to submit, three hearts, Connections-grade selection feedback).
+5. **Real or fake → Quiz** per decision D1 (recommended: ten questions, three question types made from the tiles, a read
+   beat, then a 15 s clock, the KBC amber lock, an answer sheet with the fact and a docked Next).
+6. **Rush and Rank polish:** units, photo tiles first, fill the screen, "+3 s"/"−5 s" inside the bar, Rank's first screen
+   not empty, no label over the hand's name, the coach ghost never over text.
+7. **First-time demos** for Fastest Finger, Survival, Groups and Quiz: a sheet over the dimmed game with a mini replica
+   played by the ghost hand, at most three 2-4 word captions, one Play button that also skips; once per mode; replay from
+   the game's settings ("How to play").
+8. **The same ways to play everywhere:** today's puzzle offers every way (each dealt from the day's seed so everyone gets
+   the same game), as do a category, the mix and a friend's link.
+9. **Compact end panel:** score on the photo, one goal strip, the fact, Play again, Challenge · Review · Home, the other
+   mode as a slim row; verdict words on screen in every mode; fix "1 mistakes", Survival at 0, "null".
+
+### C. Structure and words (design_review_pages §B-C)
+1. **Home:** header (logo, streak); today's puzzle hero with the streak line inside; Jump back in (unfinished games);
+   Topics (8 tiles, See all); Past puzzles row. The flag and moon move to Settings; "Play with a friend" lives in Friends
+   and the setup sheet.
+2. **History:** title + Share; this week as three Anton numbers; Games | Practise; one row shape (picture · short title ·
+   "Mode · Difficulty · time" · score in Anton); Call it and Know me rows titled by their event or list, never the full
+   question; bests move to You.
+3. **Friends:** Your turn / In progress first (status rows); Start a game (three equal tiles, no tray, no tilt);
+   Your friends as list rows (head-to-head, played today, Challenge or Nudge); finished friend games live in History.
+4. **You:** avatar + name; streak card; stats in Anton; bests per mode; medals in words and photos; badges 4 across.
+5. **Settings:** grouped (Game, Look, Language and region, Reminders, Help, Account); language and theme live here.
+6. **Topic pages:** a header band (colour, drawing, count, "Play a mix"); one tile style; packs as their own section.
+7. **Setup sheet:** a 2×3 grid of ways with names and icons only (no rule sentences), no NEW on Rank, difficulty once.
+8. **Words:** labels not sentences; no lines that explain how the game works; NEW at most 2 per screen for 14 days and
+   never on a mode already played; no emoji; one name per thing (Film and TV, All topics, Play with friends, Practise).
+
+### D. Content (categories_review, pictures_plan)
+1. **Cut:** Water footprint, Total time to make, Melting point, Depth, Horsepower, Pokémon base stats, How long it lasts.
+2. **Fix:** Sugar → Sugar in a drink (teaspoons, each region's drinks); Caffeine by region; Calories → famous fast food
+   and labelled packs; price lists without stamps and fees; brand lists with everyday brands; K-dramas modern hits;
+   Indian TV episodes; temperature and lifespan trimmed; Birth years split (stars in Celebrities, history in History);
+   small repairs (citiesid, statesin, kpopdebut).
+3. **New (first wave):** Big Mac prices, Fast food chains by restaurants, Most watched on Netflix, Most followed on
+   Spotify, Goals for their country, When did it happen?, Most-spoken languages, How spicy?, Protein, Apps and websites by
+   launch year, Dog breeds by weight. Each with a checked source, 35+ tiles, facts, regions, photos.
+4. **Pictures:** a decent picture on every tile, by the legal stand-in per kind (decision D4), one cover rule (the most
+   recognisable tile, sharp, the subject filling the frame), and covers re-picked for every category.
+
+### E. Bugs found (fix first)
+"null" on Real or fake and on Call it's home; the logo on every computer page and the Settings icon; hyphen-broken words
+(streak banner in English and German, German Groups tiles); "You missed this one before" over the hand's name; the coach
+ghost over text; Survival's hearts on the computer; "1 mistakes"; units in capitals.
+
+### F. End of the round (his order)
+Translations of everything new (all 14 languages, second reader); planted mistakes for every new rule; the full suites
+and simulations (every screen × language × width, every name measured); the audit rerun and looked at; deploy to the live
+site so he can play it (launch itself waits, LAUNCH.md); the report with before/after pictures.
+
+---
+
+## Decisions for him (asked once, with mockups: research_notes/Round 28/mockups)
+- **D1 Quiz:** the standard trivia round (recommended) / true-or-false / keep "pick the real number" polished.
+- **D2 Groups:** printed bands (recommended) / drop Groups / keep tiers with better feedback.
+- **D4 Pictures where the thing itself can't be shown legally** (films, TV, songs, games): the performer's or actor's
+  photo (recommended) / a designed title card / cut those categories.
+- **D5 Refinement direction:** shown on Home, a game and Friends.
+
+## Build log (newest last)
+
+## His answers (27 Nov 2026, first batch; canvas https://claude.ai/artifact/K1bLbA8jeYw3GXCJUPjfri)
+- **D5 Look: not decided yet.** "I like both of them individually ... I need you to give more character to both, clean as
+  well as tactile ... Don't make it look so empty and boring ... build more templates and, in both these directions, give
+  much more character to it ... be creative, employ a very expert and much experienced designer ... full autonomy." So:
+  a second, richer design round for both directions (more screens), then he picks.
+- **D1 Quiz: A** (the standard round: ten questions, four answers, a 15 s clock after the answers show, three question
+  types, a fact after each; named Quiz).
+- **D2 Groups: redo it simpler.** "If the group game gives us a number of images and asks which of these buildings ...
+  are above 300 m, the player has to select them. If it is asked which of these celebrities are members of Blackpink, the
+  player has to select them, and that's pretty much it." Think as a game designer: timer? lives? descriptions? hints?
+  shuffle? the best animation and touch effect; research similar games; **a better name than Groups**.
+- **D4 Pictures: C, cut the film, TV and song categories that can't legally show the thing itself** (and anime, video
+  games, Pokémon). Film and TV and Music get rebuilt from categories whose tiles are people or places that can be
+  photographed (actors, singers, bands, venues).

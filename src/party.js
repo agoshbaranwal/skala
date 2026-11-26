@@ -266,7 +266,7 @@
       !past(d) && Array.isArray(d.items) && d.items.length ? h("span", { class: "pics", "aria-hidden": "true" }, d.items.slice(0, 6).map((n) => callPic(P, n))) : null,
       h("span", { class: "go" + (d.settled && d.calledRight ? " ok" : "") }, status(d), icon(PATH.next, 16, "currentColor", 2.6)));
     const now = r.data.filter((d) => !past(d)), done = r.data.filter(past).slice(0, 8);
-    events.replaceChildren(...now.map(card), done.length ? h("h2", { class: "ru-label ru-pastcalls", text: tx("Past calls") }) : null, ...done.map(card));
+    T._.refill(events, ...now.map(card), done.length ? h("h2", { class: "ru-label ru-pastcalls", text: tx("Past calls") }) : null, ...done.map(card));
   };
   // The leaderboard (his pick A, 25 Nov 2026): your place among everyone, your friends by name; never a stranger's name.
   App.prototype.callBoard = async function (scope) {
@@ -282,7 +282,7 @@
     if (!r.ok || !r.data) { body.replaceChildren(h("p", { class: "ru-sub", text: offline() })); return; }
     const x = r.data, me = x.me;
     const top = me ? Math.max(1, Math.ceil((100 * me.rank) / Math.max(1, x.of))) : null;
-    body.replaceChildren(
+    T._.refill(body,
       me ? h("div", { class: "ru-boardme" }, h("span", { text: tx("Your place among everyone") }), h("b", { text: tx("Number {r} of {n} players", { r: me.rank, n: x.of }) }),
         h("small", { text: [tx("{n} right@@calls", { n: me.right }), tx("{n} points", { n: me.points }), x.of >= 20 && top <= 50 ? tx("Top {p}%", { p: top }) : null].filter(Boolean).join(" · ") }))
         : h("div", { class: "ru-boardme empty" }, h("b", { text: scope === "week" ? tx("No results for you yet this week") : tx("No results for you yet") })),

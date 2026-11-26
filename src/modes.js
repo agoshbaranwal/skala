@@ -22,7 +22,6 @@
   WAYS.survival = { art: "survival", fresh: fresh, get name() { return tx("Survival"); }, get line() { return tx("No clock: the third wrong answer ends it"); } };
   WAYS.fastest = { art: "fastest", fresh: fresh, get name() { return tx("Fastest Finger"); }, get line() { return tx("Put four in order, fast"); } };
   WAYS.groups = { art: "groups", fresh: fresh, get name() { return tx("Groups"); }, get line() { return tx("Sort 16 into four groups"); } };
-  WAYS.real = { art: "real", fresh: fresh, get name() { return tx("Real or fake"); }, get line() { return tx("One of four numbers is real"); } };
 
   const newSeed = () => 1 + Math.floor(Math.random() * 2147483646);
   const shuffle = (list, rand) => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -75,7 +74,7 @@
     const rankGold = keys("best:").some((k) => /^best:(easy|normal|hard):/.test(k) && num(k) >= 15);
     const rushGold = ["easy", "normal", "hard"].some((l) => keys("rush2:best:" + l + ":").some((k) => num(k) >= T._.RUSH_MEDALS[l][0][0]));
     const friends = new Set(); (this.history() || []).forEach((x) => (x.w || []).forEach((n) => friends.add(n)));
-    const ff = keys("ff:best:").some((k) => (st.get(k, {}) || {}).s >= 10), grp = keys("grp:best:").some((k) => { const b = st.get(k, {}) || {}; return b.s === 4 && b.m === 0; });
+    const ff = keys("ff:best:").some((k) => (st.get(k, {}) || {}).s >= 5), grp = keys("grp:best:").some((k) => { const b = st.get(k, {}) || {}; return b.s === 4 && b.m === 0; });
     return [
       { id: "s7", mark: "7", name: tx("7-day streak"), got: bestStreak >= 7 },
       { id: "s30", mark: "30", name: tx("30-day streak"), got: bestStreak >= 30 },
@@ -84,7 +83,7 @@
       { id: "album", mark: "60/60", name: tx("A full album"), got: fullAlbum },
       { id: "gold", mark: "1st", name: tx("First gold in Rank"), got: rankGold, m: "gold" },
       { id: "rushgold", mark: "1st", name: tx("First gold in Rush"), got: rushGold, m: "gold" },
-      { id: "ff10", mark: "10/10", name: tx("All ten in Fastest Finger"), got: ff },
+      { id: "ff10", mark: "5/5", name: tx("Perfect Fastest Finger"), got: ff },
       { id: "groups", mark: "4/4", name: tx("Groups with no mistakes"), got: grp },
       { id: "friends", mark: "5", name: tx("Played with five friends"), got: friends.size >= 5 }
     ];
@@ -162,8 +161,12 @@
   };
   const coachLine = (app, k, words) => (app.coachDue(k) ? h("p", { class: "ru-x-rules ru-mcoach", "aria-live": "polite" }, h("span", { text: words })) : null);
 
-  /* ---- Fastest Finger -------------------------------------------------------------------------------------------- */
-  const FF_SETS = 10;
+  /* ---- Fastest Finger (Round 28: "the timer starts before a player can read the options", his note, 27 Nov 2026) -----
+   * Five sets. Each set: the question, then the four tiles deal in; the clock waits for the first tap, or 2.5 s after the
+   * tiles land (reading time), then a 10 s limit drains. Tap them in order; the fourth tap locks (no Lock button); tapping a
+   * numbered tile takes it back. The reveal slides them into the true order and counts each number up; a perfect set moves
+   * on by itself, a missed one waits for Next so the four numbers can be read. Sets get closer as you go. */
+  const FF_SETS = 5, FF_LIMIT = 10000, FF_WAIT = 2500;
   App.prototype.fastest = function (o) {
     if (this.cardsAll === false && !(o && o.deck && o.deck.cards && o.deck.cards.length)) { this.whenCards(() => this.fastest(o)); return; }
     o = o || {};
@@ -172,92 +175,114 @@
     this.playLvl = lvl;
     const bestKey = "ff:best:" + lvl + ":" + scope, best0 = this.st.get(bestKey, null);
     const seen = new Set(), sets = [], token = {};
-    let set = 0, order = [], four = null, deck = null, t0 = 0, total = 0, timer = 0, locked = false;
-    const stop = () => { clearInterval(timer); timer = 0; };
+    let set = 0, order = [], four = null, deck = null, t0 = 0, total = 0, timer = 0, waitT = 0, locked = false, started = false;
+    const stop = () => { clearInterval(timer); timer = 0; clearTimeout(waitT); waitT = 0; };
     this.stopX(); this.xRun = token;
+    const spanOf = (n) => Math.min(1, SPAN[lvl] * (n < 2 ? 1.5 : n < 4 ? 1 : 0.7));
     const deal = () => {
       for (let k = 0; k < 8; k++) {
         deck = this.modeDeck(deck0, rand);
-        const got = pickApart(deck, this.modePool(deck, lvl, region, 12), 4, rand, seen, SPAN[lvl]);
+        const got = pickApart(deck, this.modePool(deck, lvl, region, 12), 4, rand, seen, spanOf(set));
         if (got) { got.forEach((c) => seen.add(c.id)); return got; }
       }
       return null;
     };
+    const perfect = () => sets.filter((x) => x.ok).length;
+    const segs = () => h("div", { class: "ru-qzsegs ff", "aria-hidden": "true" }, Array.from({ length: FF_SETS }, (_, j) => h("i", { "data-s": j < sets.length ? (sets[j].ok ? "ok" : "no") : j === set ? "now" : "" })));
     const show = () => {
       if (this.xRun !== token) return;
       four = deal();
       if (!four) { end(); return; }
-      order = []; locked = false;
-      const right = sets.filter((x) => x.ok).length;
+      order = []; locked = false; started = false;
       const top = deck.top || tx("Highest");
-      const tiles = four.map((c) => this.modeTile(c, deck, "ru-fftile", { "data-n": "", onclick: () => tapTile(c) }));
-      const lock = h("button", { class: "ru-btn ru-btn-primary ru-fflock", type: "button", "data-act": "lock", text: tx("Lock it in"), disabled: true, onclick: () => lockIn() });
-      const clock = h("div", { class: "ru-ffclock", role: "timer", "aria-label": tx("Time") }, h("span", { class: "t", text: secs(0) }));
+      const tiles = four.map((c, k) => this.modeTile(c, deck, "ru-fftile", { "data-n": "", style: this.picStyle(c, deck.id) + ";--k:" + k, onclick: () => tapTile(c) }));
       this.xScreen("ff", [
         this.xHead(deck0 ? deck0.name : deck.name, lvl, null, deck.id),
-        this.xStrip(lvl, best0 ? best0.s : 0, h("div", { class: "ru-streak" }, rich("{n} right", { n: h("b", { text: String(right) }) }))),
-        h("div", { class: "ru-ffbar" }, h("span", { class: "ru-ffset", text: tx("Set {a} of {b}", { a: set + 1, b: FF_SETS }) }), clock),
-        h("div", { class: "ru-x-q" }, h("h1", { text: tx("{top} first", { top: top }) }),
-          set === 0 ? coachLine(this, "fastest", tx("Tap them in order, then lock it in")) : null),
-        h("div", { class: "ru-fflist", role: "list" }, tiles),
-        lock
+        this.xStrip(lvl, best0 ? best0.s : 0, h("div", { class: "ru-streak" }, rich("{n} perfect", { n: h("b", { text: String(perfect()) }) }))),
+        segs(),
+        h("div", { class: "ru-x-q ru-ffq" }, h("h1", { text: tx("{top} first", { top: top }) }), h("p", { class: "ru-ffverdict", "aria-live": "polite" })),
+        h("div", { class: "ru-qztime ru-fftime", "data-wait": "1", "aria-hidden": "true" }, h("i")),
+        h("div", { class: "ru-fflist deal", role: "list" }, tiles),
+        h("div", { class: "ru-ffnext" })
       ]);
-      this.xRun = token; // the screen's own leave() let go of the last one
-      t0 = performance.now();
-      stop(); timer = setInterval(() => { if (this.xRun !== token || locked) return; const t = this.el.querySelector(".ru-ffclock .t"); if (t) t.textContent = secs(performance.now() - t0); }, 100);
+      this.xRun = token;
+      // Reading time: the clock starts at the first tap, or by itself once the tiles have been on screen for 2.5 s.
+      waitT = setTimeout(() => startClock(), (this.reduce ? 0 : 700) + FF_WAIT);
       if (set === 0 && !o.again) this.note("play", "fastest", scope);
+    };
+    const startClock = () => {
+      if (started || locked || this.xRun !== token) return;
+      started = true; clearTimeout(waitT);
+      t0 = performance.now();
+      const bar = this.el.querySelector(".ru-fftime"); if (bar) delete bar.dataset.wait;
+      const fill = bar && bar.querySelector("i");
+      timer = setInterval(() => {
+        if (this.xRun !== token || locked) return;
+        const left = Math.max(0, 1 - (performance.now() - t0) / FF_LIMIT);
+        if (fill) { fill.style.width = (left * 100).toFixed(1) + "%"; bar.dataset.low = left < 0.3 ? "1" : ""; }
+        if (left <= 0) lockIn(true);
+      }, 100);
     };
     const paint = () => {
       this.el.querySelectorAll(".ru-fftile").forEach((b) => {
         const k = order.indexOf(b.dataset.card);
         b.dataset.n = k >= 0 ? String(k + 1) : "";
+        b.classList.toggle("on", k >= 0);
         b.setAttribute("aria-label", b.querySelector(".nm").textContent + (k >= 0 ? ", " + (k + 1) : ""));
       });
-      const lock = this.el.querySelector(".ru-fflock");
-      if (lock) lock.disabled = order.length < 4;
     };
     const tapTile = (c) => {
       if (locked || this.xRun !== token) return;
+      if (!started) startClock();
       const i = order.indexOf(c.id);
       if (i >= 0) order.splice(i, 1); else if (order.length < 4) order.push(c.id);
-      if (this.coachDue("fastest")) { this.coachSeen("fastest"); const r = this.el.querySelector(".ru-mcoach"); if (r) r.classList.add("out"); }
       this.tone(440 + order.length * 110, 60, 0.03, "sine"); buzz(8);
       paint();
+      if (order.length === 4) { locked = true; this.xWait = setTimeout(() => { locked = false; lockIn(false); }, 160); }
     };
-    const lockIn = () => {
-      if (locked || order.length < 4 || this.xRun !== token) return;
+    const lockIn = (timedOut) => {
+      if (this.xRun !== token || (locked && !timedOut && order.length < 4)) return;
       locked = true;
-      const ms = performance.now() - t0; stop();
+      const ms = started ? Math.min(FF_LIMIT, performance.now() - t0) : FF_LIMIT; stop();
       const truth = four.slice().sort((a, b) => b.value - a.value).map((c) => c.id);
-      const ok = truth.every((id, k) => order[k] === id);
+      const ok = !timedOut && truth.every((id, k) => order[k] === id);
+      const inPlace = truth.filter((id, k) => order[k] === id).length;
       sets.push({ ok: ok, ms: ms, ids: truth, picked: order.slice() });
       if (ok) { total += ms; this.albumAdd(deck.id, truth); }
-      // The tiles go to where they belong, each showing its number; a tile you had in the wrong place says so.
+      // The tiles slide to where they belong, each number counting up; a tile you had elsewhere says where you put it.
       const list = this.el.querySelector(".ru-fflist");
+      list.classList.remove("deal");
       const first = new Map([...list.children].map((b) => [b.dataset.card, b.getBoundingClientRect()]));
       truth.forEach((id) => { const b = list.querySelector('[data-card="' + id + '"]'); if (b) list.append(b); });
+      const fmt = (v) => E.format(v, deck.format);
       [...list.children].forEach((b, k) => {
-        const v = b.querySelector(".val"); v.textContent = v.dataset.v; b.classList.add("shown");
-        const mine = order.indexOf(b.dataset.card);
-        b.dataset.n = String(k + 1);
-        b.classList.add(mine === k ? "win" : "lose");
-        b.disabled = true;
+        const c = four.find((x) => x.id === b.dataset.card), mine = order.indexOf(b.dataset.card);
+        b.classList.remove("on"); b.classList.add("shown", mine === k ? "win" : "lose");
+        b.dataset.n = String(k + 1); b.disabled = true;
+        if (mine !== k && mine >= 0) b.append(h("small", { class: "you", text: tx("you {n}", { n: mine + 1 }) }));
+        const v = b.querySelector(".val");
+        if (v) { if (this.reduce || !T._.roll) v.textContent = v.dataset.v; else T._.roll(v, Math.max(1, c.value / 20), c.value, fmt, 420); }
         const was = first.get(b.dataset.card), now = b.getBoundingClientRect();
-        if (was && !this.reduce && b.animate) b.animate([{ transform: "translateY(" + (was.top - now.top) + "px)" }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1)" });
+        if (was && !this.reduce && b.animate) b.animate([{ transform: "translateY(" + (was.top - now.top) + "px)" }, { transform: "none" }], { duration: 380, delay: k * 60, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" });
       });
-      const t = this.el.querySelector(".ru-ffclock"); if (t) { t.classList.add(ok ? "ok" : "no"); t.querySelector(".t").textContent = secs(ms); }
-      const lock = this.el.querySelector(".ru-fflock"); if (lock) lock.remove();
+      const verdict = ok ? tx("Perfect · {s} s", { s: secs(ms) }) : timedOut ? tx("Time's up") : tx("{n} of 4 in place", { n: inPlace });
+      const vd = this.el.querySelector(".ru-ffverdict"); if (vd) { vd.textContent = verdict; vd.dataset.s = ok ? "ok" : "no"; vd.classList.add("in"); }
+      const sg = this.el.querySelectorAll(".ru-qzsegs i")[set]; if (sg) sg.dataset.s = ok ? "ok" : "no";
+      const sc = this.el.querySelector(".ru-xstrip .ru-streak b"); if (sc) { sc.textContent = String(perfect()); sc.classList.remove("bump"); void sc.offsetWidth; sc.classList.add("bump"); }
+      const bar = this.el.querySelector(".ru-fftime"); if (bar) bar.dataset.done = ok ? "ok" : "no";
       if (ok) { this.sfx("right", Math.min(set, 10)); buzz(18, "success"); } else { this.sfx("wrong"); buzz([30, 40, 30], "error"); }
       this.countTile(ok, set === 0);
-      this.say(ok ? tx("Right, in {s} seconds", { s: secs(ms) }) : tx("Wrong order"));
+      this.say(verdict);
       set++;
-      this.xWait = setTimeout(() => { if (this.xRun !== token) return; if (set >= FF_SETS) end(); else show(); }, ok ? 1100 : 2100);
+      const go = () => { if (this.xRun !== token) return; if (set >= FF_SETS) end(); else show(); };
+      if (ok) this.xWait = setTimeout(go, 1600);
+      else { const nx = this.el.querySelector(".ru-ffnext"); if (nx) { T._.refill(nx, h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "next", text: set >= FF_SETS ? tx("See how you did") : tx("Next"), onclick: go })); const b = nx.querySelector("button"); if (b) b.focus({ preventScroll: true }); } }
     };
     const end = () => {
       if (this.xRun !== token) return;
       stop(); this.stopX();
       this.el.dataset.state = "ff-end";
-      const right = sets.filter((x) => x.ok).length;
+      const right = perfect();
       const better = !best0 || right > best0.s || (right === best0.s && right > 0 && total < best0.t);
       if (better && sets.length) this.st.set(bestKey, { s: right, t: Math.round(total) });
       const tl = []; sets.forEach((x) => x.ids.forEach((id) => tl.push([id, x.ok ? 1 : 0, 0])));
@@ -267,15 +292,15 @@
       if (better && best0 && right) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
       if (this.gameDone) this.gameDone("fastest");
       if (deck0) this.markTried(deck0.id, "fastest");
-      const words = right ? tx("{s} seconds for the ones you got right", { s: secs(total) }) : "";
-      const sub = [better && best0 ? tx("New best") : best0 ? tx("Your best is {n}", { n: best0.s }) : "", words].filter(Boolean).join(" · ");
+      const words = right ? tx("in {s} s", { s: secs(total) }) : "";
+      const sub = [words, better && best0 ? tx("New best") : best0 ? tx("Your best is {n}", { n: best0.s }) : ""].filter(Boolean).join(" · ");
       const where = deck0 ? deck0.name : tx("Mix");
       const text = this.o.title + " · " + tx("Fastest Finger") + " · " + where + "\n" + (this.myName && this.myName() ? this.myName() + ": " : "") + tx("{a} of {b}", { a: right, b: FF_SETS }) + (right ? " · " + secs(total) + " s" : "") + "\n" + squares(sets.map((x) => x.ok));
       const link = this.linkWith({ ff: seed, s: right, cat: scope, lvl: lvl, rg: region || "w" });
-      const star = sets.filter((x) => x.ok).map((x) => this.findCard(x.ids[0])).filter(Boolean)[0] || (sets[0] && this.findCard(sets[0].ids[0]));
+      const star = sets.filter((x) => x.ok).map((x) => this.findCard(x.ids[0])).filter((f) => f && f.c.pic)[0] || (sets[0] && this.findCard(sets[0].ids[0]));
       const missed = sets.filter((x) => !x.ok).map((x) => x.ids.map((id) => this.findCard(id)).filter(Boolean).map((f) => f.c)).flat();
       this.endPanel({ title: tx("{a} of {b}", { a: right, b: FF_SETS }), sub: sub, marks: sets.map((x) => x.ok), lesson: this.factLesson(missed.concat(sets.flatMap((x) => x.ids.map((id) => (this.findCard(id) || {}).c)))),
-        lead: better && best0 ? "share" : null, art: better && best0 ? "trophy" : right >= 7 ? "medal" : "flag",
+        lead: better && best0 ? "share" : null, art: better && best0 ? "trophy" : right >= 4 ? "medal" : "flag",
         photo: { card: star ? star.c : null, deck: star ? star.d.id : null, kicker: [tx("Fastest Finger"), where] },
         again: () => this.fastest({ deck: deck0, level: lvl }),
         share: [tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "fastest")],
@@ -374,8 +399,18 @@
     draw();
   };
 
-  /* ---- Real or fake ---------------------------------------------------------------------------------------------- */
-  const REAL_N = 10;
+  /* ---- Quiz (Round 28: Real or fake redone as the standard trivia round, his pick A) --------------------------------
+   * Ten questions, four answers each, made from the category's own tiles. Three kinds, mixed:
+   *   number   a tile's photo and name; which of four numbers is its own (the other three are other tiles' numbers, so a
+   *            wrong pick still teaches: "604 m is the Canton Tower").
+   *   top      four tiles; which one is at the top ("Tallest?").
+   *   which    a number; which of four tiles it belongs to.
+   * A short reading beat first, then the answers appear and a 15 s clock runs (the clock never starts before the player
+   * can read: his note on Fastest Finger, 27 Nov 2026). The tapped answer holds in amber for half a second (the KBC lock),
+   * then turns green or red and the right one shows. The answer sheet gives the fact and a Next that never moves.
+   * Internally the way keeps its old key, "real" (links, History and counts stay valid). */
+  const QUIZ_N = 10, QUIZ_MS = 15000, READ_MS = 800, LOCK_MS = 500;
+  WAYS.real = { art: "real", fresh: fresh, get name() { return tx("Quiz"); }, get line() { return tx("Ten questions, four answers"); } };
   App.prototype.realGame = function (o) {
     if (this.cardsAll === false && !(o && o.deck && o.deck.cards && o.deck.cards.length)) { this.whenCards(() => this.realGame(o)); return; }
     o = o || {};
@@ -383,89 +418,138 @@
     const seed = o.seed || newSeed(), rand = E.rng(seed), region = o.seed ? (o.rg && o.rg !== "w" ? o.rg : null) : this.region();
     this.playLvl = lvl;
     const bestKey = "real:best:" + lvl + ":" + scope, best0 = this.st.get(bestKey, 0), token = {}, seen = new Set(), marks = [], asked = [], answers = [];
-    let k = 0, busy = false;
+    let k = 0, busy = false, run = 0, bestRun = 0, clock = 0, t0 = 0, qnow = null;
     this.stopX(); this.xRun = token;
     this.note("play", "real", scope);
-    // The other three numbers belong to other tiles of the same category: real numbers, only not this tile's. Easy: far
-    // from the real one; Hard: close (never a coin flip, never the same shown number).
-    const ask = () => {
-      for (let t = 0; t < 12; t++) {
-        const deck = this.modeDeck(deck0, rand), pool = this.modePool(deck, lvl, region, 12), all = deck.cards.slice().sort((a, b) => a.value - b.value);
-        const free = pool.filter((c) => !seen.has(c.id));
-        if (!free.length) continue;
-        const c = free[Math.floor(rand() * free.length)], i = all.indexOf(c), fmt = (x) => E.format(x.value, deck.format);
-        const reach = Math.max(3, Math.round(all.length * (lvl === "easy" ? 0.45 : lvl === "normal" ? 0.25 : 0.12)));
-        const near = shuffle(all.filter((x, j) => x !== c && Math.abs(j - i) <= reach && fmt(x) !== fmt(c) && !E.closeTo(deck, x, c)), rand);
-        const fakes = [];
-        for (const x of near) { if (fakes.length >= 3) break; if (fakes.every((f) => fmt(f) !== fmt(x))) fakes.push(x); }
-        if (fakes.length < 3) continue;
-        seen.add(c.id);
-        return { deck: deck, c: c, opts: shuffle([c].concat(fakes), rand) };
+    const fmtOf = (dk) => (x) => E.format(x.value, dk.format);
+    // Which kind for question k: the first three alternate the two easiest kinds, then all three; the last two are closer calls.
+    const kindOf = (n) => (n < 3 ? (n % 2 ? "top" : "number") : ["number", "top", "which"][Math.floor(rand() * 3)]);
+    const reachOf = (n) => (n >= QUIZ_N - 2 ? 0.6 : 1) * (lvl === "easy" ? 0.45 : lvl === "normal" ? 0.25 : 0.12);
+    const ask = (n) => {
+      for (let t = 0; t < 14; t++) {
+        const deck = this.modeDeck(deck0, rand), pool = this.modePool(deck, lvl, region, 12), fmt = fmtOf(deck);
+        const kind = kindOf(n);
+        if (kind === "number") {
+          const all = deck.cards.slice().sort((a, b) => a.value - b.value), free = pool.filter((c) => !seen.has(c.id));
+          if (!free.length) continue;
+          // Photo tiles first for the big picture (a question about a blank slab is no fun).
+          const withPic = free.filter((c) => c.pic), from = withPic.length ? withPic : free;
+          const c = from[Math.floor(rand() * from.length)], i = all.indexOf(c);
+          const reach = Math.max(3, Math.round(all.length * reachOf(n)));
+          const near = shuffle(all.filter((x, j) => x !== c && Math.abs(j - i) <= reach && fmt(x) !== fmt(c) && !E.closeTo(deck, x, c)), rand);
+          const fakes = [];
+          for (const x of near) { if (fakes.length >= 3) break; if (fakes.every((f) => fmt(f) !== fmt(x))) fakes.push(x); }
+          if (fakes.length < 3) continue;
+          seen.add(c.id);
+          return { kind: kind, deck: deck, c: c, opts: [c].concat(fakes).sort((a, b) => a.value - b.value) };
+        }
+        const four = pickApart(deck, pool, 4, rand, seen, n >= QUIZ_N - 2 ? SPAN.hard : SPAN[lvl]);
+        if (!four) continue;
+        four.forEach((c) => seen.add(c.id));
+        const c = kind === "top" ? four.slice().sort((a, b) => b.value - a.value)[0] : four[Math.floor(rand() * 4)];
+        return { kind: kind, deck: deck, c: c, opts: shuffle(four, rand) };
       }
       return null;
     };
+    const stopClock = () => { clearInterval(clock); clock = 0; };
+    const segs = () => h("div", { class: "ru-qzsegs", "aria-hidden": "true" }, Array.from({ length: QUIZ_N }, (_, j) => h("i", { "data-s": j < marks.length ? (marks[j] ? "ok" : "no") : j === k ? "now" : "" })));
     const show = () => {
       if (this.xRun !== token) return;
-      const q = ask();
+      const q = ask(k);
       if (!q) { end(); return; }
-      busy = false;
-      const fmt = (x) => E.format(x.value, q.deck.format);
-      const card = this.modeTile(q.c, q.deck, "ru-realcard", { tabindex: "-1", disabled: true });
-      const opts = q.opts.map((x, n) => h("button", { class: "ru-realopt", type: "button", "data-opt": String(n), "data-real": x === q.c ? "1" : null, text: fmt(x), onclick: (e) => pick(q, x, e.currentTarget) }));
+      qnow = q; busy = true;
+      const fmt = fmtOf(q.deck), right = marks.filter(Boolean).length;
+      const question = q.kind === "number" ? (q.deck.property || tx("Number")) + "?" : q.kind === "top" ? (q.deck.top || tx("Highest")) + "?" : tx("Which one: {v}?", { v: fmt(q.c) });
+      const hero = q.kind === "number" ? h("div", { class: "ru-qzhero", style: this.picStyle(q.c, q.deck.id) },
+        this.pic(q.c, q.deck.id, "ru-qzpic") || h("span", { class: "ru-mart", "aria-hidden": "true" }, art(T._.artKey(q.deck.id), 72)),
+        h("span", { class: "ru-mshade", "aria-hidden": "true" }), h("b", { class: "nm", text: q.c.label }), h("span", { class: "val", "data-v": fmt(q.c) })) : null;
+      const opt = (x, j) => q.kind === "number"
+        ? h("button", { class: "ru-qzopt num", type: "button", "data-opt": String(j), "data-right": x === q.c ? "1" : null, onclick: (e) => pick(x, e.currentTarget) },
+          h("span", { class: "v", text: fmt(x) }), h("small", { class: "who", text: x === q.c ? "" : x.label }))
+        : h("button", { class: "ru-qzopt row", type: "button", "data-opt": String(j), "data-right": x === q.c ? "1" : null, onclick: (e) => pick(x, e.currentTarget) },
+          h("span", { class: "th", style: this.picStyle(x, q.deck.id) }, this.pic(x, q.deck.id, "ru-qzth") || h("span", { class: "ru-mart", "aria-hidden": "true" }, art(T._.artKey(q.deck.id), 30))),
+          h("span", { class: "nm", text: x.label }), h("span", { class: "v", text: fmt(x) }));
       this.xScreen("real", [
         this.xHead(deck0 ? deck0.name : q.deck.name, lvl, null, q.deck.id),
-        this.xStrip(lvl, best0, h("div", { class: "ru-streak" }, rich("{n} right", { n: h("b", { text: String(marks.filter(Boolean).length) }) }))),
-        h("div", { class: "ru-ffbar" }, h("span", { class: "ru-ffset", text: tx("{a} of {b}", { a: k + 1, b: REAL_N }) })),
-        card,
-        h("div", { class: "ru-x-q" }, h("h1", { text: tx("Which is real?") }), k === 0 ? coachLine(this, "real", tx("Three of these belong to other things")) : null),
-        h("div", { class: "ru-realopts", role: "group" }, opts),
-        h("div", { class: "ru-realfact", "aria-live": "polite" })
+        this.xStrip(lvl, best0, h("div", { class: "ru-streak" }, rich("{n} right", { n: h("b", { text: String(right) }) }))),
+        segs(),
+        hero,
+        h("div", { class: "ru-x-q ru-qzq" }, h("h1", { text: question })),
+        h("div", { class: "ru-qztime", "aria-hidden": "true" }, h("i")),
+        h("div", { class: "ru-qzopts " + (q.kind === "number" ? "grid" : "list"), role: "group", "aria-label": question }, q.opts.map(opt)),
+        h("div", { class: "ru-qzsheet", "aria-live": "polite" })
       ]);
       this.xRun = token;
+      // The reading beat, then the answers and the clock.
+      this.xWait = setTimeout(() => {
+        if (this.xRun !== token) return;
+        const box = this.el.querySelector(".ru-qzopts"); if (box) box.classList.add("in");
+        busy = false; t0 = performance.now();
+        const bar = this.el.querySelector(".ru-qztime i");
+        stopClock();
+        clock = setInterval(() => {
+          if (this.xRun !== token) { stopClock(); return; }
+          const left = Math.max(0, 1 - (performance.now() - t0) / QUIZ_MS);
+          if (bar) { bar.style.width = (left * 100).toFixed(1) + "%"; bar.parentElement.dataset.low = left < 0.34 ? "1" : ""; }
+          if (left <= 0) { stopClock(); if (!busy) pick(null, null); }
+        }, 100);
+      }, this.reduce ? 0 : READ_MS);
+      if (k === 0 && !o.again) this.note("play", "real", scope);
     };
-    const pick = (q, x, el) => {
+    const pick = (x, el) => {
       if (busy || this.xRun !== token) return;
-      busy = true;
-      if (this.coachDue("real")) this.coachSeen("real");
-      const ok = x === q.c;
-      marks.push(ok); asked.push([q.c.id, ok ? 1 : 0, 0]); answers.push([q.c.id, ok ? "" : x.id, ok]);
-      if (ok) this.albumAdd(q.deck.id, [q.c.id]);
-      if (!o.seed) { if (ok) this.noteRight(q.c.id); else this.noteMiss(q.c.id, q.deck.id); } // what you missed comes back to practise
-      this.el.querySelectorAll(".ru-realopt").forEach((b) => { b.disabled = true; if (b.dataset.real) b.classList.add("win"); });
-      if (!ok) el.classList.add("lose");
-      const v = this.el.querySelector(".ru-realcard .val"); if (v) { v.textContent = v.dataset.v; this.el.querySelector(".ru-realcard").classList.add("shown", ok ? "win" : "lose"); }
-      // What the wrong number belonged to, and the tile's fact: the part you learn.
-      const fk = this.el.querySelector(".ru-realfact");
-      const owner = !ok ? q.deck.cards.find((c) => c === x) : null;
-      if (fk) fk.replaceChildren(
-        owner ? h("p", { class: "who", text: tx("{n} is {x}", { n: E.format(x.value, q.deck.format), x: owner.label }) }) : null,
-        q.c.fact ? h("p", { class: "fa", text: q.c.fact }) : null,
-        this.ytButton(q.c),
-        h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "next", text: k + 1 >= REAL_N ? tx("See how you did") : tx("Next"), onclick: () => next() }));
-      if (ok) { this.sfx("right", Math.min(marks.length, 10)); buzz(18, "success"); } else { this.sfx("wrong"); buzz([30, 40, 30], "error"); }
-      this.countTile(ok, k === 0);
-      this.say(ok ? tx("Right") : tx("Wrong, it's {x}", { x: E.format(q.c.value, q.deck.format) }));
-      const nx = fk && fk.querySelector("[data-act=next]"); if (nx) nx.focus({ preventScroll: true });
+      busy = true; stopClock();
+      const q = qnow, ok = x === q.c, ms = performance.now() - t0;
+      if (el) el.classList.add("lock");
+      this.tone(520, 70, 0.03, "sine");
+      this.xWait = setTimeout(() => {
+        if (this.xRun !== token) return;
+        marks.push(ok); asked.push([q.c.id, ok ? 1 : 0, 0]); answers.push([q.c.id, ok || !x ? "" : x.id, ok]);
+        run = ok ? run + 1 : 0; bestRun = Math.max(bestRun, run);
+        if (ok) this.albumAdd(q.deck.id, [q.c.id]);
+        if (!o.seed) { if (ok) this.noteRight(q.c.id); else this.noteMiss(q.c.id, q.deck.id); }
+        const fmt = fmtOf(q.deck);
+        this.el.querySelectorAll(".ru-qzopt").forEach((b) => { b.disabled = true; b.classList.add("shown"); if (b.dataset.right) b.classList.add("win"); });
+        if (el) { el.classList.remove("lock"); if (!ok) el.classList.add("lose"); }
+        const hero = this.el.querySelector(".ru-qzhero .val"); if (hero) { hero.textContent = hero.dataset.v; hero.parentElement.classList.add("shown"); }
+        const sc = this.el.querySelector(".ru-xstrip .ru-streak b"); if (sc) { sc.textContent = String(marks.filter(Boolean).length); sc.classList.remove("bump"); void sc.offsetWidth; sc.classList.add("bump"); }
+        const sg = this.el.querySelectorAll(".ru-qzsegs i")[k]; if (sg) sg.dataset.s = ok ? "ok" : "no";
+        const sheet = this.el.querySelector(".ru-qzsheet");
+        const head = ok ? tx("Right") : !x ? tx("Time's up · it's {x}", { x: q.kind === "number" ? fmt(q.c) : q.c.label }) : tx("It's {x}", { x: q.kind === "number" ? fmt(q.c) : q.c.label });
+        const owner = !ok && x && q.kind === "number" ? tx("{n} is {x}", { n: fmt(x), x: x.label }) : !ok && x ? tx("{x} is {n}", { x: x.label, n: fmt(x) }) : "";
+        if (sheet) T._.refill(sheet,
+          h("p", { class: "hd " + (ok ? "ok" : "no") }, h("span", { class: "mk", "aria-hidden": "true" }), h("b", { text: head }), ok && ms < 4000 ? h("small", { text: tx("{s} s", { s: secs(ms) }) }) : null),
+          owner ? h("p", { class: "who", text: owner }) : null,
+          q.c.fact ? h("p", { class: "fa", text: (q.kind === "number" ? "" : q.c.label + " · ") + q.c.fact }) : null,
+          this.ytButton(q.c),
+          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "next", text: k + 1 >= QUIZ_N ? tx("See how you did") : tx("Next"), onclick: () => next() }));
+        if (sheet) sheet.classList.add("open");
+        if (ok) { this.sfx("right", Math.min(run, 10)); buzz(18, "success"); } else { this.sfx("wrong"); buzz([30, 40, 30], "error"); }
+        this.countTile(ok, k === 0);
+        this.say(head);
+        const nx = sheet && sheet.querySelector("[data-act=next]"); if (nx) nx.focus({ preventScroll: true });
+      }, this.reduce ? 0 : LOCK_MS);
     };
-    const next = () => { if (this.xRun !== token) return; k++; if (k >= REAL_N) end(); else show(); };
+    const next = () => { if (this.xRun !== token) return; k++; if (k >= QUIZ_N) end(); else show(); };
     const end = () => {
       if (this.xRun !== token) return;
-      this.stopX(); this.el.dataset.state = "real-end";
+      stopClock(); this.stopX(); this.el.dataset.state = "real-end";
       const right = marks.filter(Boolean).length, better = right > best0;
       if (better) this.st.set(bestKey, right);
-      if (this.histAdd) this.histAdd({ m: "real", d: scope, l: lvl, s: right, n: marks.length, of: REAL_N, r: right, b: better && best0 ? 1 : 0, tl: asked.slice(0, 40) });
+      if (this.histAdd) this.histAdd({ m: "real", d: scope, l: lvl, s: right, n: marks.length, of: QUIZ_N, r: right, b: better && best0 ? 1 : 0, tl: asked.slice(0, 40) });
       this.note("end", "real", scope, right, { deck: deck0 ? deck0.id : null, tiles: marks.length });
       if (better && best0) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
       if (this.gameDone) this.gameDone("real");
       if (deck0) this.markTried(deck0.id, "real");
       const where = deck0 ? deck0.name : tx("Mix");
-      const text = this.o.title + " · " + tx("Real or fake") + " · " + where + "\n" + (this.myName && this.myName() ? this.myName() + ": " : "") + tx("{a} of {b}", { a: right, b: REAL_N }) + "\n" + squares(marks);
+      const text = this.o.title + " · " + tx("Quiz") + " · " + where + "\n" + (this.myName && this.myName() ? this.myName() + ": " : "") + tx("{a} of {b}", { a: right, b: QUIZ_N }) + "\n" + squares(marks);
       const link = this.linkWith({ real: seed, s: right, cat: scope, lvl: lvl, rg: region || "w" });
       const first = asked.map((a) => this.findCard(a[0])).filter(Boolean);
-      const star = first.find((f, i) => asked[i][1]) || first[0];
-      this.endPanel({ title: tx("{a} of {b}", { a: right, b: REAL_N }), sub: better && best0 ? tx("New best, up from {n}", { n: best0 }) : best0 ? tx("Your best is {n}", { n: Math.max(best0, right) }) : "",
+      const star = first.find((f, i) => asked[i][1] && f.c.pic) || first.find((f) => f.c.pic) || first[0];
+      const sub = [better && best0 ? tx("New best, up from {n}", { n: best0 }) : best0 ? tx("Your best is {n}", { n: Math.max(best0, right) }) : "", bestRun >= 3 ? tx("Best run {n}", { n: bestRun }) : ""].filter(Boolean).join(" · ");
+      this.endPanel({ title: tx("{a} of {b}", { a: right, b: QUIZ_N }), sub: sub,
         marks: marks, lead: better && best0 ? "share" : null, art: right >= 8 ? "medal" : "flag",
-        photo: { card: star ? star.c : null, deck: star ? star.d.id : null, kicker: [tx("Real or fake"), where] },
+        photo: { card: star ? star.c : null, deck: star ? star.d.id : null, kicker: [tx("Quiz"), where] },
         again: () => this.realGame({ deck: deck0, level: lvl }),
         share: [tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "real")],
         mode: "real", other: deck0, level: lvl, review: () => this.review(this.history()[0], "end") });

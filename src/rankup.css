@@ -243,7 +243,9 @@
 .ru-hometop .ru-brand, .ru-hometop .ru-top-end { flex: none; }
 
 /* The logo: white in the world's colour; on a card it turns around. */
-.ru-logo .bg { fill: #FFFFFF; } .ru-logo .tp { fill: var(--ru-page); } .ru-logo .st { fill: #FFD23F; }
+/* Round 28: the mark is always the purple tile with white bars (it was white-on-page-colour, and every page is white
+ * since Round 27, so off the home only the yellow bar showed). */
+.ru-logo .bg { fill: #4B2FD0; } .ru-logo .tp { fill: #FFFFFF; } .ru-logo .st { fill: #FFD23F; }
 
 /* Difficulty, between the logo and the streak. A pill that opens on a phone; all three in a row on a computer. */
 @keyframes ru-pop-open { from { opacity: 0; transform: translateY(-6px) scale(0.96); } to { opacity: 1; transform: none; } }

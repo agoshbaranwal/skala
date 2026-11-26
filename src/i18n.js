@@ -26,7 +26,10 @@
     { code: "zh", name: "简体中文", flag: "cn" }
   ];
   const STAMPS = "__LANG_STAMPS__";
-  const fill = (s, p) => (p ? String(s).replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m)) : String(s));
+  // Round 28: a number and the word joined to it by a hyphen ("12-day", "12-Tage-Serie") never break apart at the line's
+  // end (a non-breaking hyphen, which looks the same).
+  const glue = (t) => t.replace(/(\d)-(?=\p{L})/gu, "$1\u2011");
+  const fill = (s, p) => glue(p ? String(s).replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m)) : String(s));
   // Russian typography: a one-letter word never ends a line, and "12-дневную" never breaks at its hyphen.
   const polish = (s) => (I.lang === "ru" ? String(s).replace(/(^|[\s(])([вкоусиаВКОУСИА])\s/g, "$1$2\u00A0").replace(/(\d)-(?=[а-яё])/g, "$1\u2011") : s);
   const I = {
