@@ -107,6 +107,25 @@
     wickets: ["#065F46", "#FFE0A3", "#E53935", "grid"]
   };
   Object.keys(ICONS).forEach((k) => { A[k] = ICONS[k].replace('transform="scale(.25)"', 'transform="translate(12.16 12.16) scale(.155)"'); });
+  /* Round 27's categories: each takes its older sibling's drawing (a city, a price tag, a shop front, a screen, a ground,
+   * an island, a mountain, a plane, a rocket, a map) on a window colour of its own. [sibling, window colour] */
+  const LIKE = {
+    citiesau: ["citiesin", "#0E7490"], citiesbr: ["citiesin", "#15803D"], citiesca: ["citiesin", "#B91C1C"], citiesid: ["citiesin", "#C2410C"],
+    citiesjp: ["citiesin", "#BE123C"], citieskr: ["citiesin", "#1D4ED8"], citiesmx: ["citiesin", "#047857"], citiesus: ["citiesin", "#1E3A8A"],
+    pricesat: ["pricesgb", "#B91C1C"], pricesau: ["pricesgb", "#0E7490"], pricesbe: ["pricesgb", "#A16207"], pricesbr: ["pricesgb", "#15803D"],
+    pricesca: ["pricesgb", "#9F1239"], pricesch: ["pricesgb", "#DC2626"], pricesfr: ["pricesgb", "#1E40AF"], pricesid: ["pricesgb", "#C2410C"],
+    pricesit: ["pricesgb", "#166534"], pricesjp: ["pricesgb", "#BE123C"], priceskr: ["pricesgb", "#1D4ED8"], pricesmx: ["pricesgb", "#047857"], pricesnl: ["pricesgb", "#EA580C"],
+    brandses: ["brandsde", "#B91C1C"], brandsfr: ["brandsde", "#1E40AF"], brandsgb: ["brandsde", "#1E3A8A"], brandsid: ["brandsde", "#C2410C"],
+    brandsit: ["brandsde", "#166534"], brandsjp: ["brandsde", "#BE123C"], brandskr: ["brandsde", "#1D4ED8"], brandsnl: ["brandsde", "#EA580C"], brandsus: ["brandsde", "#1E3A8A"],
+    tvus: ["tvuk", "#1E3A8A"], kdramas: ["tvuk", "#9D174D"], novelas: ["tvuk", "#15803D"], telenovelas: ["tvuk", "#BE185D"], anime: ["tvuk", "#7C3AED"],
+    groundsau: ["grounds", "#0E7490"], groundslatam: ["grounds", "#047857"], clubsbr: ["clubsfounded", "#15803D"],
+    islandsid: ["islands", "#0E7490"], mountainseu: ["elevation", "#1D4ED8"], airportsin: ["airports", "#C2410C"], isro: ["space", "#1E1B4B"], statesin: ["area", "#C2410C"]
+  };
+  Object.keys(LIKE).forEach((k) => {
+    const [sib, col] = LIKE[k];
+    if (!A[k] && A[sib]) A[k] = A[sib];
+    if (!SK[k]) SK[k] = [col].concat((SK[sib] || ["#3B22B0", "#FFFFFF", "#FFD23F", "dots"]).slice(1));
+  });
   function skin(id) {
     const k = SK[id] || ["#3B22B0", "#FFFFFF", "#FFD23F", "dots"];
     return { p: k[3], css: "--cc:" + k[0] + ";--am:" + k[1] + ";--aa:" + k[2] + (k[4] ? ";--ad:" + k[4] : "") + (k[5] ? ";--ai:" + k[5] : "") };

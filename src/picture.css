@@ -417,3 +417,6 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
   .ru-x-tot :is(.ru-x-pick, .ru-x-was) { aspect-ratio: auto; height: auto; }
   .ru-x-tot .ru-x-q { margin-top: 10px; }
 }
+/* A photo fades in over its average colour once loaded (A3); at once for anyone who asks for less motion. */
+.ru .ru-pic { opacity: 0; transition: opacity 200ms ease; }
+.ru .ru-pic.in, .ru[data-motion="reduce"] .ru-pic { opacity: 1; }

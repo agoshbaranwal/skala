@@ -1101,6 +1101,9 @@
     const app = root.TriviwNative && root.TriviwNative.on;
     const img = h("img", { class: "ru-pic" + (cls ? " " + cls : ""), src: (app ? PICS_SITE : "") + "pics/" + deckId + "/" + card.id + ".webp", alt: "", decoding: "async", draggable: "false" });
     img.addEventListener("error", () => img.remove());
+    // Round 27 (A3): the photo fades in over its own average colour (the card behind it) once it has loaded.
+    const shown = () => img.classList.add("in");
+    if (img.complete && img.naturalWidth) shown(); else img.addEventListener("load", shown, { once: true });
     return img;
   };
   /* Big Picture (Round 27): what sits behind a card's photo, or stands in for it. The photo's own average colour (the
@@ -1125,6 +1128,8 @@
     const r = this.region(), id = (r && dk.cv[r]) || dk.cv.w, app = root.TriviwNative && root.TriviwNative.on;
     const img = h("img", { class: "ru-pic ru-cover", src: (app ? PICS_SITE : "") + "pics/" + dk.id + "/" + id + ".webp", alt: "", decoding: "async", loading: "lazy", draggable: "false" });
     img.addEventListener("error", () => { const c = img.closest(".has-cover"); if (c) c.classList.remove("has-cover"); img.remove(); });
+    const shown = () => img.classList.add("in");
+    if (img.complete && img.naturalWidth) shown(); else img.addEventListener("load", shown, { once: true });
     return img;
   };
   App.prototype.picCredits = async function (back) {
