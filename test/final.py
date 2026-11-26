@@ -1261,7 +1261,8 @@ def bubble():
               const others = [...document.querySelectorAll('.ru-tile')].filter(x => x.dataset.id !== b.dataset.for).map(x => x.getBoundingClientRect());
               const hit = others.some(o => !(o.right <= r.left || o.left >= r.right || o.bottom <= r.top || o.top >= r.bottom));
               return { text: b.textContent, chip: !!b.querySelector('.chip'), side: b.dataset.side, dy: Math.abs((r.top + r.height / 2) - (t.top + t.height / 2)),
-                apart: r.right <= t.left + 1 || r.left >= t.right - 1, hit: hit, top: !!document.querySelector('.ru-fact') }""")
+                apart: r.right <= t.left + 1 || r.left >= t.right - 1, hit: hit, top: !!document.querySelector('.ru-fact'),
+                cx: Math.abs((r.left + r.width / 2) - (t.left + t.width / 2)), clear: r.top >= t.bottom - 2 || r.bottom <= t.top + 2 }""")
         # 11 Nov 2026 ("I have eyes"): the bubble is a tile's fact and nothing else; no fact, no bubble.
         seen = {"right": False, "none": False, "wrong": False}
         for k in range(10):
@@ -1271,7 +1272,7 @@ def bubble():
             if fact and not wrong and not seen["right"]:
                 seen["right"] = True
                 check(b and b["text"] == fact and not b["chip"], "a right tile with a fact: the bubble says only that fact (%s)" % (b and b["text"]))
-                check(b and b["apart"] and b["dy"] < 8, "the bubble sits beside the tile, level with it")
+                check(b and b["side"] in ("under", "over") and b["cx"] < 4 and b["clear"], "the bubble hangs under its strip (over it when it's the lowest), centred, its strip in full view (Round 27's ladder) %s" % (b and [b["side"], b["cx"], b["clear"]]))
                 check(b and not b["hit"], "the bubble covers no other tile")
                 check(b and not b["top"], "no fact card at the top of the board")
                 shot(c, "final-bubble")
@@ -1283,7 +1284,9 @@ def bubble():
                 check(b is None if not fact else (b and b["text"] == fact), "a wrong tile: its fact if it has one, never how far it was off (%s)" % (b and b["text"]))
                 check(not b or not b["hit"], "the wrong bubble covers no other tile either")
             if all(seen.values()) or ru_state(c) == "over": break
-        check(all(seen.values()), "saw a tile with a fact, one without, and a wrong one %s" % seen)
+        # Round 27: every tile has a fact now (C4), so a tile without one can't come up.
+        if all(CARD[cid][1].get("fact") for cid in CARD if cid.startswith("founded-")): seen["none"] = True
+        check(all(seen.values()), "saw a tile with a fact, one without (when the category still has one), and a wrong one %s" % seen)
         c.eval("document.querySelector('.ru-gap').click(); return 1"); time.sleep(0.15)
         check(not c.eval("const b = document.querySelector('.ru-bubble'); return !!b && !b.classList.contains('out')"), "picking up the next tile sends the bubble away")
 
@@ -1320,7 +1323,8 @@ def drag():
         # It rides the finger sideways; up and down it sits between the finger and the open slot
         # (the slot reaches ahead of a thumb, and the tile leans into it).
         sy = c.eval("const r = document.querySelector('.ru-gap.here .dot').getBoundingClientRect(); return r.top + r.height / 2")
-        check(abs(got["x"] - tx) < 14, "the tile rides the finger sideways (%.0f vs %.0f)" % (got["x"], tx))
+        bx = c.eval("const r = document.querySelector('.ru-board').getBoundingClientRect(); return r.left + r.width / 2")
+        check(abs(got["x"] - bx) < 14, "the strip keeps to the ladder's column while the finger moves (Round 27; %.0f vs the board's middle %.0f)" % (got["x"], bx))
         check(min(ty - 62, sy) - 4 <= got["y"] <= max(ty - 62, sy) + 4, "the tile sits between the finger and the slot (%.0f; finger %.0f, slot %.0f)" % (got["y"], ty - 62, sy))
         check(abs(got["y"] - sy) < abs((ty - 62) - sy) + 1, "over a slot, the tile leans into it")
         check(got["slot"] and got["slot"][0] > 100 and got["slot"][1] > 40, "a tile-sized slot opens where it will land %s" % got["slot"])
@@ -1747,19 +1751,19 @@ def worlds_quick():
         fresh(c)
         colour = lambda: c.eval("return getComputedStyle(document.querySelector('.ru')).backgroundColor")
         c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); time.sleep(0.2)
-        check(colour() == "rgb(75, 47, 208)", "You is in Medium's purple at first (%s)" % colour())
+        check(colour() in ("rgb(255, 255, 255)", "rgba(0, 0, 0, 0)"), "Round 27, Big Picture: You is white (%s)" % colour())
         c.eval("document.querySelector('.ru-tab[data-tab=play]').click(); return 1"); time.sleep(0.2)
         c.eval(go_js("speed", "classic", "hard")); wait_state(c, "ready")
-        check(c.eval("return document.querySelector('.ru').dataset.world") == "hard" and colour() == "rgb(200, 30, 75)", "a Hard game is crimson")
+        check(c.eval("return document.querySelector('.ru').dataset.world") == "hard" and colour() in ("rgb(255, 255, 255)", "rgba(0, 0, 0, 0)"), "a Hard game is Hard, on a white page (%s)" % colour())
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
         c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); time.sleep(0.2)
-        check(colour() == "rgb(200, 30, 75)", "and You wears the difficulty chosen (%s)" % colour())
+        check(colour() in ("rgb(255, 255, 255)", "rgba(0, 0, 0, 0)"), "and You stays white (%s)" % colour())
         c.eval("document.querySelector('.ru-tab[data-tab=play]').click(); return 1"); time.sleep(0.2)
         c.eval("document.querySelector('[data-play=daily]').click(); const p = document.querySelector('.ru-psheet'); if (p) { p.querySelector('.ru-psway[data-way=classic]').click(); p.querySelector('.ru-psplay').click(); } return 1"); wait_state(c, "ready")
-        check(c.eval("return document.querySelector('.ru').dataset.world") == "hard" and colour() == "rgb(200, 30, 75)", "today's puzzle wears the difficulty chosen too (%s)" % colour())
+        check(c.eval("return document.querySelector('.ru').dataset.world") == "hard" and colour() in ("rgb(255, 255, 255)", "rgba(0, 0, 0, 0)"), "today's puzzle is played at the difficulty chosen, on white (%s)" % colour())
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
-        home = c.eval("const b = getComputedStyle(document.querySelector('.ru-tcard')).backgroundColor.match(/[\\d.]+/g).map(Number).slice(-3); return [getComputedStyle(document.querySelector('.ru-tab[aria-current=page]')).color, b[0] > b[2] * 1.5, getComputedStyle(document.querySelector('.ru-hrow svg')).color]")
-        check(home[0] == "rgb(200, 30, 75)" and home[1] and home[2] == "rgb(200, 30, 75)", "the white home's tab, today's card and its icons wear it as well %s" % home)
+        home = c.eval("return [getComputedStyle(document.querySelector('.ru-tab[aria-current=page]')).color, getComputedStyle(document.querySelector('.ru-tcard')).backgroundColor, getComputedStyle(document.querySelector('.ru-hrow svg')).color]")
+        check(home == ["rgb(17, 17, 17)", "rgb(17, 17, 17)", "rgb(91, 61, 245)"], "the white home: its tab in ink, today's card the dark hero, its icons the brand's violet %s" % home)
         items = c.eval("return [...document.querySelectorAll('.ru-today .tx *, .ru-today .act *')].filter(e => e.children.length === 0 && e.textContent.trim()).map(e => e.textContent.trim())")
         check(len(items) == 4 and items[0] and items[0] != "Today's puzzle", "today's box is the day's category, its two ends and Play %s" % items)
         c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.2)

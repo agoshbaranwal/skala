@@ -100,7 +100,7 @@
     islands: ["#0E7490", "#FEF3C7", "#FFD23F", "waves"], airports: ["#2563EB", "#FFFFFF", "#FFD23F", "dots"],
     citiesde: ["#374151", "#FFFFFF", "#FACC15", "grid"], citieses: ["#B91C1C", "#FFFFFF", "#FACC15", "grid"], citiesfr: ["#1E40AF", "#FFFFFF", "#EF4444", "grid"],
     citiesit: ["#15803D", "#FFFFFF", "#FCA5A5", "grid"], citiesnl: ["#C2410C", "#FFFFFF", "#BFDBFE", "grid"], citiesin: ["#C2410C", "#FFFFFF", "#BBF7D0", "grid"],
-    pricesde: ["#0E7490", "#FFFFFF", "#FFD23F", "stripes"], priceses: ["#9D174D", "#FFFFFF", "#FFD23F", "stripes"], pricesgb: ["#7C2D12", "#FFFFFF", "#FFD23F", "stripes"],
+    pricesde: ["#0F766E", "#FFFFFF", "#FFD23F", "stripes"], priceses: ["#9D174D", "#FFFFFF", "#FFD23F", "stripes"], pricesgb: ["#7C2D12", "#FFFFFF", "#FFD23F", "stripes"],
     pricein: ["#0F766E", "#FFFFFF", "#FFD23F", "stripes"], carbike: ["#991B1B", "#FFFFFF", "#FFD23F", "checks"], hillstations: ["#166534", "#FFFFFF", "#BBF7D0", "zig"],
     tallin: ["#6D28D9", "#FFFFFF", "#FFD23F", "grid"], landmarksin: ["#9A3412", "#FFF7ED", "#FFD23F", "zig"], brandsin: ["#1D4ED8", "#FFFFFF", "#FDBA74", "dots"],
     brandsde: ["#18181B", "#FFFFFF", "#EF4444", "dots"], tvepisodes: ["#7E22CE", "#FFFFFF", "#FDE047", "grid"], trains: ["#1E3A8A", "#FFFFFF", "#F59E0B", "stripes"],
@@ -112,14 +112,14 @@
   const LIKE = {
     citiesau: ["citiesin", "#0E7490"], citiesbr: ["citiesin", "#15803D"], citiesca: ["citiesin", "#B91C1C"], citiesid: ["citiesin", "#C2410C"],
     citiesjp: ["citiesin", "#BE123C"], citieskr: ["citiesin", "#1D4ED8"], citiesmx: ["citiesin", "#047857"], citiesus: ["citiesin", "#1E3A8A"],
-    pricesat: ["pricesgb", "#B91C1C"], pricesau: ["pricesgb", "#0E7490"], pricesbe: ["pricesgb", "#A16207"], pricesbr: ["pricesgb", "#15803D"],
-    pricesca: ["pricesgb", "#9F1239"], pricesch: ["pricesgb", "#DC2626"], pricesfr: ["pricesgb", "#1E40AF"], pricesid: ["pricesgb", "#C2410C"],
-    pricesit: ["pricesgb", "#166534"], pricesjp: ["pricesgb", "#BE123C"], priceskr: ["pricesgb", "#1D4ED8"], pricesmx: ["pricesgb", "#047857"], pricesnl: ["pricesgb", "#EA580C"],
-    brandses: ["brandsde", "#B91C1C"], brandsfr: ["brandsde", "#1E40AF"], brandsgb: ["brandsde", "#1E3A8A"], brandsid: ["brandsde", "#C2410C"],
-    brandsit: ["brandsde", "#166534"], brandsjp: ["brandsde", "#BE123C"], brandskr: ["brandsde", "#1D4ED8"], brandsnl: ["brandsde", "#EA580C"], brandsus: ["brandsde", "#1E3A8A"],
-    tvus: ["tvuk", "#1E3A8A"], kdramas: ["tvuk", "#9D174D"], novelas: ["tvuk", "#15803D"], telenovelas: ["tvuk", "#BE185D"], anime: ["tvuk", "#7C3AED"],
-    groundsau: ["grounds", "#0E7490"], groundslatam: ["grounds", "#047857"], clubsbr: ["clubsfounded", "#15803D"],
-    islandsid: ["islands", "#0E7490"], mountainseu: ["elevation", "#1D4ED8"], airportsin: ["airports", "#C2410C"], isro: ["space", "#1E1B4B"], statesin: ["area", "#C2410C"]
+    pricesat: ["pricesgb", "#B91C1C"], pricesau: ["pricesgb", "#B45309"], pricesbe: ["pricesgb", "#A16207"], pricesbr: ["pricesgb", "#CA8A04"],
+    pricesca: ["pricesgb", "#0F766E"], pricesch: ["pricesgb", "#DC2626"], pricesfr: ["pricesgb", "#0F766E"], pricesid: ["pricesgb", "#BE185D"],
+    pricesit: ["pricesgb", "#B45309"], pricesjp: ["pricesgb", "#4338CA"], priceskr: ["pricesgb", "#BE185D"], pricesmx: ["pricesgb", "#B91C1C"], pricesnl: ["pricesgb", "#B45309"],
+    brandses: ["brandsde", "#CA8A04"], brandsfr: ["brandsde", "#9F1239"], brandsgb: ["brandsde", "#0F766E"], brandsid: ["brandsde", "#0E7490"],
+    brandsit: ["brandsde", "#7C2D12"], brandsjp: ["brandsde", "#0F766E"], brandskr: ["brandsde", "#059669"], brandsnl: ["brandsde", "#6D28D9"], brandsus: ["brandsde", "#9A3412"],
+    tvus: ["tvuk", "#0369A1"], kdramas: ["tvuk", "#9D174D"], novelas: ["tvuk", "#DB2777"], telenovelas: ["tvuk", "#BE185D"], anime: ["tvuk", "#7C3AED"],
+    groundsau: ["grounds", "#15803D"], groundslatam: ["grounds", "#1E40AF"], clubsbr: ["clubsfounded", "#1E3A8A"],
+    islandsid: ["islands", "#0369A1"], mountainseu: ["elevation", "#1D4ED8"], airportsin: ["airports", "#0369A1"], isro: ["space", "#1E1B4B"], statesin: ["area", "#A21CAF"]
   };
   Object.keys(LIKE).forEach((k) => {
     const [sib, col] = LIKE[k];
