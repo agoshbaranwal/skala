@@ -155,3 +155,13 @@ site so he can play it (launch itself waits, LAUNCH.md); the report with before/
 - **Helpers running (27 Nov):** pictures (own worktree: fill kept categories, covers rule, pics.py lookups), Food decks
   (Big Mac, fast food chains, Sugar in a drink, Calories, Caffeine rebuilt), people decks for Film and TV and Music;
   research: the select-all game (renamed) and "character" for both looks.
+- **27 Nov, built (continued):** **Friends** restructured (Your turn: calls and recent friend games as one list; Start a
+  game: three equal flat tiles; Your friends: a list with head-to-head, played today, Challenge or Nudge; an add button in
+  the header). **History**: a call is named by its event (the part before the colon), never by its whole question; the
+  bests line moved to **You**, which now shows a best for every way to play; no emoji in the greeting. **Spot** replaces
+  Groups (key stays `groups`): five rounds, nine photos, "Which are over 2,000 m?", tap all that fit, Check, +1/-1, out of
+  20, a reveal that counts every number up (green, red, missed ring, dimmed). **First-time demos** (Fastest Finger,
+  Survival, Spot): a sheet over the game with a 6 s loop on real Height tiles, a ghost hand, two captions, one Play button;
+  once per way (`coach:demo:<way>`), replayed from How to play. Test suites mark demos as seen by default.
+- **Second design round:** a design helper is making both looks with much more character (6 screens each: Home, Rush,
+  End, Friends, Spot, Quiz) as R2-*.dc.html for the canvas; then he picks.

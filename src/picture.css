@@ -688,3 +688,12 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
   25% { transform: translate(50px, 168px); } 30% { transform: translate(50px, 174px); } 40% { transform: translate(150px, 232px); } 45% { transform: translate(150px, 238px); } 50%, 100% { opacity: 0; transform: translate(150px, 238px); } }
 .ru .ru-demo .ru-btn-primary { width: 100%; }
 @media (prefers-reduced-motion: reduce) { .ru .ru-demo *, .ru .ru-demo *::before, .ru .ru-demo *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; } }
+
+/* ---- Round 28: the home in its new order ---------------------------------------------------------------------------- */
+.ru .ru-home-sechead { display: flex; align-items: baseline; justify-content: space-between; }
+.ru .ru-seeall-link { border: 0; background: none; padding: 8px 0 8px 12px; font: inherit; font-size: 15px; font-weight: 700; color: #5B3DF5; cursor: pointer; }
+.ru[data-theme="dark"] .ru-seeall-link { color: #A99BFF; }
+.ru .ru-tstreak { margin: 12px 0 0; }
+.ru .ru-tstreak > * { background: rgba(255, 255, 255, 0.08) !important; color: #FFD9BF !important; border: 0 !important; box-shadow: none !important; margin: 0 !important; border-radius: 12px; }
+.ru .ru-tstreak > * * { color: inherit; }
+.ru .ru-carry .tx small { display: block; font-size: 13px; font-weight: 500; color: #5F5F66; margin-top: 2px; }

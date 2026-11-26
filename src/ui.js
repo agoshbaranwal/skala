@@ -722,18 +722,20 @@
         h("header", { class: "ru-top ru-hometop" },
           h("h1", { class: "ru-brand" }, h("span", { class: "ru-brand-mark" }, bars()), h("span", { class: "ru-brand-tx" }, h("span", { class: "nm", text: this.o.title }))),
           h("div", { class: "ru-top-end" }, h("button", { class: "ru-lang", type: "button", "data-act": "language", "aria-label": tx("Language"), title: tx("Language"), onclick: () => this.langSheet() }, flag(I.flagOf(I.lang), 28)),
-            this.themeButton(), this.streakPill ? this.streakPill() : null)),
+            this.streakPill ? this.streakPill() : null)),
         // His pick A, 11 Nov 2026: "Put things in order" as the page's heading read as if it belonged to nothing. It is the
         // name's line now (above), "Today's puzzle" heads its card, and the posters have their own heading.
-        this.carryCard(),
-        this.streakStrip ? this.streakStrip() : null,
+        // Round 28 (design review C1): today's puzzle first with the streak line inside it, then Jump back in, then the
+        // topics with See all in their heading, then past puzzles (moved from You). Play with a friend lives in Friends and
+        // on every category's sheet; the theme switch lives in Settings.
         this.o.daily ? h("h2", { class: "ru-home-title", text: tx("Today's puzzle") }) : null,
-        this.o.daily ? this.todayCard() : null,
-        h("h2", { class: "ru-home-sec", text: tx("Topics") }),
+        this.o.daily ? this.todayCard(this.streakStrip ? this.streakStrip() : null) : (this.streakStrip ? this.streakStrip() : null),
+        this.carryCard() ? h("h2", { class: "ru-home-sec", text: tx("Jump back in") }) : null,
+        this.carryCard(),
+        h("div", { class: "ru-home-sechead" }, h("h2", { class: "ru-home-sec", text: tx("Topics") }), h("button", { class: "ru-seeall-link", type: "button", "data-act": "topics", onclick: () => this.topics() }, tx("See all"))),
         h("div", { class: "ru-posters", role: "list", "aria-label": tx("Topics") }, four.map((t) => this.poster(t, true))),
         h("div", { class: "ru-hlist" },
-          row("topics", PATH.grid, tx("More topics"), () => this.topics()),
-          this.together ? row("together", PATH.friends, tx("Play with a friend"), () => this.together()) : null))
+          row("archive", PATH.history, tx("Past puzzles"), () => this.archive("home"))))
     ]);
     this.fitPosters();
     if (this.afterHome) this.afterHome();
@@ -1200,7 +1202,7 @@
   /* Today's puzzle, his pick D of 13 Nov 2026 ("hand of cards ... make it shorter so that the topics are easily visible"):
    * three of the day's tiles fanned like cards, the category and its two ends, Play. Play opens the choice every category
    * has (Classic or Rush, the difficulty). The first game finished in today's category is the day's result. */
-  App.prototype.todayCard = function () {
+  App.prototype.todayCard = function (streakLine) {
     const day = E.utcDay(), deck = this.dailyDeck(day), no = E.dayNumber(day, this.o.epoch);
     const result = this.st.get("daily:" + day, null), shown = (result && this.deckById(result.deck)) || deck;
     const going = !result && this.dailyGoing(day, deck);
@@ -1224,6 +1226,7 @@
       // His note, 14 Nov 2026, on the unfinished game: no "tiles placed" lines (players remember, or open it and see).
       h("div", { class: "tx" }, h("h3", { text: shown.name }), ends),
       score ? h("p", { class: "ru-tscore", text: score }) : null,
+      streakLine ? h("div", { class: "ru-tstreak" }, streakLine) : null,
       h("div", { class: "act" }, btn),
       this.friendsPlayed ? this.friendsPlayed() : null);
   };
@@ -1464,8 +1467,7 @@
       this.badgeBox ? this.badgeBox() : null,
       // His note, 11 Nov 2026: "0 daily puzzles played, 0 perfect" read as a sentence that meant nothing; "3 tiles learned, 3 to
       // practise" went. Past puzzles is a plain row: its name, how many you've played, an arrow.
-      h("button", { class: "ru-card ru-navrow", type: "button", "data-act": "archive", onclick: () => this.archive("you") },
-        icon(PATH.history, 22, "currentColor", 2.3), h("b", { text: tx("Past puzzles") }), h("span", { class: "n", text: tx("{n} played", { n: s.dailies }) }), icon(PATH.next, 18, "currentColor", 2.6)),
+      // Past puzzles moved to the home, beside today's puzzle (Round 28).
       // Signing in is optional: it comes after the player's own progress, not before it.
       this.accountCard ? this.accountCard() : null
     ]);
@@ -1713,7 +1715,7 @@
     const words = tour ? tx("World Tour, stop {a} of {b}", { a: c.at + 1, b: c.stops.length }) : c.deckObj.name;
     // His note, 14 Nov 2026: no "1 tile placed, 1 heart left" here ("players will either remember or can just open and know").
     return h("section", { class: "ru-carry", "aria-label": tx("Your unfinished game") },
-      h("div", { class: "tx" }, h("span", { class: "k", text: tx("Your game") }), h("b", { text: words })),
+      h("div", { class: "tx" }, h("b", { text: words }), c.mode && WAYS[c.mode] ? h("small", { text: WAYS[c.mode].name }) : null),
       h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "carry", text: tx("Continue"), onclick: () => this.resume() }));
   };
 
