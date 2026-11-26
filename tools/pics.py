@@ -52,10 +52,19 @@ DECKS = ["animalweight", "area", "caffeine", "calories", "sugar", "water", "prep
 OLD = list(DECKS)  # Round 26's categories: their cards keep the label-first lookup and their 500 px downloads
 DECKS += [  # Round 27, wave 1: photos of the thing (no subscription, fee, ticket or stamp: data/pics/titles.json)
          "duration", "price", "pricein", "pricesde", "priceses", "pricesgb"]
+DECKS += [  # Round 27's new categories: a photo of the city, the ground, the island, the mountain, the terminal, a landmark or
+            # landscape of the state (never a map), the rocket or spacecraft, the thing a price is for (no subscription, fee,
+            # ticket or stamp: null in data/pics/titles.json). Its TV categories (tvus, kdramas, novelas, telenovelas, anime)
+            # get none: posters and stills are not free.
+         "citiesau", "citiesbr", "citiesca", "citiesid", "citiesjp", "citieskr", "citiesmx", "citiesus",
+         "groundsau", "groundslatam", "islandsid", "mountainseu", "airportsin", "statesin", "isro",
+         "pricesat", "pricesau", "pricesbe", "pricesbr", "pricesca", "pricesch", "pricesfr", "pricesid", "pricesit", "pricesjp",
+         "priceskr", "pricesmx", "pricesnl"]
 # Round 27: companies and institutions show a building or a product (Wikidata's image P18; a club in the list, its ground)
-COMPANIES = ["founded", "brandsde", "brandsin"]
+COMPANIES = ["founded", "brandsde", "brandsin",
+             "brandses", "brandsfr", "brandsgb", "brandsid", "brandsit", "brandsjp", "brandskr", "brandsnl", "brandsus"]
 # Round 27: a football club shows its home ground (Wikidata P115, the venue's own page image), never its crest
-CLUBS = ["clubfollowers", "clubsfounded"]
+CLUBS = ["clubfollowers", "clubsfounded", "clubsbr"]
 # Round 27 (his yes): categories whose cards are people. Only a card whose page is a person (Wikidata P31 = human), or a
 # band in the categories that list bands, gets a photo; brand channels, teams and clubs get none.
 PEOPLE = ["birthdays", "bollywoodstars", "cricketruns", "wickets", "iplruns", "iplauction", "nbapoints", "networth", "tennisprize",
