@@ -2431,7 +2431,9 @@
    * as tiles arrive it closes up, and then the board scrolls. */
   App.prototype.baseLayout = function (n) {
     const Hb = this.Hb;
-    const p = n ? clamp((Hb - PAD_B - PAD_T) / n, P_MIN, P_MAX) : P_MIN;
+    // Round 27's ladder: strips at least 124 apart, so a fact's bubble fits the 56 px between two of them.
+    const pmin = this.bigPicture ? 124 : P_MIN, pmax = this.bigPicture ? 156 : P_MAX;
+    const p = n ? clamp((Hb - PAD_B - PAD_T) / n, pmin, pmax) : pmin;
     let H = PAD_B + n * p + PAD_T, o = 0;
     if (H < Hb) { o = (Hb - H) / 2; H = Hb; }
     const ty = [], gy = [];
@@ -2935,7 +2937,7 @@
   App.prototype.bubbleRoom = function () {
     const b = this.badge, it = b && this.items.get(b.dataset.for);
     if (!it) return 120;
-    if (this.bigPicture) return 130;
+    if (this.bigPicture) return Math.max(40, (this.base ? this.base.p : 124) - TILE_H - 6); // the gap to the next strip
     const left = it.tx < this.W / 2;
     let up = Infinity, down = Infinity;
     this.items.forEach((o) => {

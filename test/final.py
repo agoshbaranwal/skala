@@ -1405,7 +1405,9 @@ def streak():
         time.sleep(0.6)
         sl = store(c, "streak")
         check(sl["n"] == 0 and sl["best"] == 9, "more missed days than freezes ends it, keeping the best")
-        check("Your streak ended" in text_of(c, ".ru-moment"), "coming back, it says the streak ended")
+        # Round 27 (A7): a streak that can still come back leads with the way back; one that can't, says it ended.
+        mw = text_of(c, ".ru-moment")
+        check("Your streak ended" in mw or "streak back" in mw, "coming back, it says the streak ended, or how to bring it back (%r)" % mw[:60])
         # The calendar.
         fresh(c, extra={"streak": {"n": 3, "last": d(0), "best": 5, "freezes": 1, "played": [d(0), d(1), d(3)], "frozen": [d(2)]}})
         c.eval("document.querySelector('.ru-streakpill').click(); return 1"); wait_state(c, "streakpage")
@@ -1445,7 +1447,7 @@ def streak2():
         fresh(c, extra={"streak": {"n": 9, "last": d(2), "best": 9, "freezes": 0, "played": [d(k) for k in range(2, 11)], "frozen": []}})
         time.sleep(0.8)
         w = moment_words(c)
-        check("Your streak ended" in w and "bring it back" in w.lower(), "coming back after one missed day: it ended, and it can be won back %r" % w[:120])
+        check(w.startswith("Bring your") and "bring it back" in w.lower(), "coming back after one missed day: it leads with the way back, and it can be won back %r" % w[:120])
         s = store(c, "streak")
         check(s["n"] == 0 and s.get("repair", {}).get("n") == 9, "the old streak waits to be won back %s" % s.get("repair"))
         c.eval("document.querySelector('[data-act=moment-later]').click(); return 1"); time.sleep(0.4)
@@ -2092,7 +2094,7 @@ def langs():
             c.close()
     # The phone's own language decides on a first visit; English when there's no file for it.
     was = _cdp.INIT_SCRIPT
-    for said, want in (("de-DE", "de"), ("pt-PT", "pt"), ("zh-TW", "zh"), ("hi-IN", "en"), ("en-IN", "en")):
+    for said, want in (("de-DE", "de"), ("pt-PT", "pt"), ("zh-TW", "zh"), ("hi-IN", "hi"), ("en-IN", "en")):  # Round 27: Hindi
         _cdp.INIT_SCRIPT = (was or "") + "; Object.defineProperty(navigator, 'languages', { get: () => [%s] }); Object.defineProperty(navigator, 'language', { get: () => %s });" % (json.dumps(said), json.dumps(said))
         try:
             with phone() as c:
@@ -2107,7 +2109,7 @@ def langs():
     with phone() as c:
         fresh(c, extra={"lang": "ja"}); check(c.eval("return document.documentElement.dataset.lang") == "ja", "a language chosen in the game is kept")
         tap(c, "[data-act=language]", what="the flag"); time.sleep(0.25)
-        check(c.eval("return document.querySelectorAll('.ru-langrow').length") == 13, "thirteen languages to choose from")
+        check(c.eval("return document.querySelectorAll('.ru-langrow').length") == 14, "fourteen languages to choose from (Hindi since Round 27)")
         check(c.eval("return !document.querySelector('.ru-hometop').textContent.includes('English')"), "the top bar shows no language name, only the flag")
         c.eval("document.querySelector('.ru-langrow[data-lang=fr]').click();return 1"); time.sleep(1.2)
         t0 = time.time()
@@ -2558,7 +2560,9 @@ def round10():
         strip = text_of(c, ".ru-x-tot .ru-xstrip").replace("\n", " ")
         check(top == [False, False] and "Medium" in strip and "best 7" in strip and "0 right" in strip, "the top line is lighter; the strip under it: %s" % strip)
         h = c.eval("return Math.round(document.querySelector('.ru-x-pick').getBoundingClientRect().height)")
-        check(h <= 240, "the two cards are smaller (%dpx tall on a 390 x 844 phone)" % h)
+        # Round 27, Big Picture (his pick): the two photo cards side by side, as tall as 460 px, question and cards on screen.
+        pr = c.eval("const p = [...document.querySelectorAll('.ru-x-pick')].map(b => b.getBoundingClientRect()), q = document.querySelector('.ru-x-q h1').getBoundingClientRect(); return [Math.round(p[0].top - p[1].top), Math.round(q.top), Math.round(p[0].bottom), innerHeight]")
+        check(h <= 460 and pr[0] == 0 and pr[1] >= 0 and pr[2] <= pr[3], "the two cards side by side, at most 460 px tall, the question and both cards on screen (%dpx tall; %s)" % (h, pr))
         shot(c, "r10-classic")
     # 1: the fire never jumps, freezes from the heart out, has cold air under it once frozen, and thaws with a few uneven cracks.
     with Chrome(390, 844, mobile=True, gpu=True) as c:
@@ -3329,7 +3333,7 @@ def round23():
         fresh(c, dev="r23way01", extra={"way": "classic"})
         c.eval(sheet_of("height")); time.sleep(0.5)
         w = ways(c); names = c.eval("return [...document.querySelectorAll('.ru-psheet .ru-psway b')].map(b => b.textContent)")
-        check(w == ["rush*", "classic:New"] and names == ["Rush", "Rank"], "a category's sheet opens on Rush, though Classic was the way last picked; Rank carries New %s %s" % (w, names))
+        check(w[:2] == ["rush*", "classic:New"] and names[:2] == ["Rush", "Rank"] and len(w) == 6, "a category's sheet opens on Rush, though Classic was the way last picked; Rank carries New (then Round 27's four) %s %s" % (w, names))
         c.goto(BASE, settle=0.8); wait_state(c, "home")
         c.eval("document.querySelector('[data-play=daily]').click(); return 1"); time.sleep(0.5)
         check(ways(c) == ["rush*", "classic:New"], "today's sheet too %s" % ways(c))
