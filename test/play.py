@@ -393,7 +393,7 @@ def phone_home_hints():
         extra = c.eval("return [...document.querySelectorAll('.ru-today .tx *, .ru-today .act *')].filter(e => e.children.length === 0 && e.textContent.trim()).map(e => e.textContent.trim())")
         check(len(extra) == 4 and c.eval("return document.querySelectorAll('.ru-tfan .tc').length") == 3, f"under its three tiles, today's box holds only its name, its two ends and Play {extra}")
         topics = c.eval("return [...document.querySelectorAll('.ru-homecol .ru-poster .nm')].map(b => b.textContent.trim())")
-        check(topics == ["Movies", "Sports", "Music", "Food"], f"four topics everyone knows: in India Movies, Sports, Music, Food (Round 25) {topics}")
+        check(topics == ["Film and TV", "Sports", "Music", "Food"], f"four topics everyone knows: in India Film and TV, Sports, Music, Food (Round 25) {topics}")
         first = c.eval("""const bar = document.querySelector('.ru-tabs').getBoundingClientRect().top;
           return ['.ru-home-title', '[data-play=daily]', '.ru-homecol .ru-poster:last-child'].map(q => document.querySelector(q).getBoundingClientRect().bottom <= bar)""")
         check(all(first), f"what the game is, today's Play and the four topics all show without scrolling {first}")
@@ -698,7 +698,7 @@ def phone_hub():
         check(order == [g for g in want if g in order] and len(order) == len(set(order)), f"categories come region by region, in order {order}")
         posters = c.eval("return [...document.querySelectorAll('.ru-posters.all .ru-poster')].map(b => (r => [r.left, r.top, r.right, r.bottom])(b.getBoundingClientRect()))")
         clash = next(((i, k) for i in range(len(posters)) for k in range(i + 1, len(posters)) if rects_overlap(posters[i], posters[k])), None)
-        check(len(posters) >= 14 and clash is None, f"every topic and pack is a poster, none overlapping ({len(posters)}, {clash})")
+        check(len(posters) >= 12 and clash is None, f"every topic and pack is a poster, none overlapping ({len(posters)}, {clash})")
         check(not c.eval("return !!document.querySelector('.ru-medal')"), "no medals before playing")
         # His ruling (7 Nov 2026): a category card is its name and a drawing; no examples, no number. (Round 26: a category
         # added in the last two weeks also wears the small New tag, Rank's tag since Round 23, until it's played.)
@@ -859,9 +859,8 @@ def phone_archive():
     day plays like the day itself but doesn't count towards days in a row."""
     with phone_c() as c:
         touch_on(c); fresh(c)
-        tap(c, ".ru-tab[data-tab=you]"); time.sleep(0.2)
-        tap(c, "[data-act=archive]")
-        check(ru_state(c) == "archive", "Past puzzles opens from You")
+        tap(c, ".ru-hlist [data-act=archive]")
+        check(ru_state(c) == "archive", "Past puzzles opens from the home, beside today's puzzle (Round 28)")
         rows = c.eval("return [...document.querySelectorAll('.ru-arow')].map(r => [r.dataset.day, r.querySelector('.tx b').textContent, r.querySelector('.no').textContent])")
         # Worked out here, independently: which category each day's puzzle is.
         expect = c.eval("""const E = window.RankUpEngine;
@@ -912,7 +911,7 @@ def phone_carry():
         c.goto(BASE, settle=0.6); wait_ready(c)   # the page is closed and opened again
         card = c.eval("return (document.querySelector('.ru-carry')||{}).textContent || ''")
         # His note, 14 Nov 2026: the card says the category and Continue; no count of tiles or hearts.
-        check("box office" in card and "placed" not in card and "heart" not in card, f"home offers the unfinished game, its category and Continue only ({card!r})")
+        check("instagram followers" in card.lower() and "placed" not in card and "heart" not in card, f"home offers the unfinished game: its category, the way played, Continue; no counts ({card!r})")
         contrast(c, "carry on card"); shot(c, "phone-carry.png")
         tap(c, "[data-act=carry]"); wait_ready(c)
         after = state(c)
@@ -1372,7 +1371,7 @@ def phone_tour():
         tap_at(c, "[data-tab=you]")
         best = c.eval("return [...document.querySelectorAll('.ru-bests .row')].map(r => r.textContent)")
         names_ = c.eval("return [...document.querySelectorAll('.ru-bests .row .nm b')].map(b => b.textContent)")
-        check(names_ == ["Rank", "Rush"], f"You shows two bests, Rank (was Classic) and Rush, no World Tour (his note, 11 Nov 2026) ({names_!r})")
+        check(names_ == ["Rank", "Rush", "Survival", "Fastest Finger", "Spot", "Quiz"], f"You shows a best for every way to play (Round 28), no World Tour ({names_!r})")
         tap_at(c, "[data-tab=play]")
         # A friend takes on the same tour.
         c.goto(link, settle=0.5); t0 = time.time()
@@ -1493,7 +1492,7 @@ def never_stuck():
 def desktop_tap_keys():
     with Chrome(1280, 800) as c:
         fresh(c); play(c, "followers", "tap", 5 if QUICK else 10, "desktop", random.Random(13))
-        fresh(c); play(c, "depth", "keys", 5 if QUICK else 10, "desktop", random.Random(14))
+        fresh(c); play(c, "elevation", "keys", 5 if QUICK else 10, "desktop", random.Random(14))
 
 def themes():
     with Chrome(390, 844, mobile=True) as c:

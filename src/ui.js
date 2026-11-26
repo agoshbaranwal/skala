@@ -693,7 +693,7 @@
   const TOPICS = {
     "Film and TV": { icon: "boxoffice", c: "#E42132", lip: "#A8141F", get name() { return tx("Film and TV"); }, get line() { return tx("Stars, Oscars"); } },
     Sport: { icon: "transfers", c: "#128557", lip: "#0B5E3D", get name() { return tx("Sports"); }, get line() { return tx("Transfers, goals, runs"); } },
-    "Food and drink": { icon: "calories", c: "#BB5900", lip: "#853F00", get name() { return tx("Food"); }, get line() { return tx("Calories, sugar, caffeine"); } },
+    "Food and drink": { icon: "calories", c: "#BB5900", lip: "#853F00", get name() { return tx("Food"); }, get line() { return tx("Prices, chains, sugar"); } },
     Music: { icon: "streams", c: "#196DF4", lip: "#0F4FB8", get name() { return tx("Music"); }, get line() { return tx("Spotify, bands, K-pop"); } },
     Games: { icon: "gamesales", c: "#7C3AED", lip: "#5B21B6" },
     Celebrities: { icon: "bollywoodstars", c: "#DD2273", lip: "#A3165A" },
@@ -1323,7 +1323,10 @@
     bollywoodstars: { q: "Who has more followers?", than: "More followers than", the: "followers" }, bollywoodviews: { q: "Which has more views?", than: "More views than", the: "views" },
     bollywoodyears: { q: "Which is newer?", than: "Newer than" }, indiabox: { q: "Which made more?", than: "Earned more than", the: "box office" },
     kpopviews: { q: "Which has more views?", than: "More views than", the: "views" }, kpopfollowers: { q: "Who has more followers?", than: "More followers than", the: "followers" },
-    kpopdebut: { q: "Who debuted later?", than: "Debuted later than" }, mvviews: { q: "Which has more views?", than: "More views than", the: "views" },
+    kpopdebut: { q: "Who debuted later?", than: "Debuted later than" }, // Round 28's new categories:
+    bigmac: { q: "Where is it pricier?", than: "Pricier than", more: "pricier" }, chains: { q: "Which has more restaurants?", than: "More restaurants than", the: "restaurants" },
+    spotifyfollowers: { q: "Who has more followers?", than: "More followers than", the: "followers" }, spotifylisteners: { q: "Who has more listeners?", than: "More listeners than", the: "listeners" },
+    bandsformed: { q: "Which band is newer?", than: "Formed later than" }, starsborn: { q: "Who is younger?", than: "Younger than" }, oscarsfirst: { q: "Who won it later?", than: "Won it later than" }, mvviews: { q: "Which has more views?", than: "More views than", the: "views" },
     tours: { q: "Which tour made more?", than: "Earned more than", the: "gross" }, ytsubs: { q: "Which has more subscribers?", than: "More subscribers than", the: "subscribers" },
     pokemon: { q: "Which is stronger?", than: "Stronger than", more: "stronger" },
     // Round 26's categories for where you are; most ask what an older category asks (the same words, already translated).
@@ -1467,7 +1470,8 @@
           // Round 28: every way to play has its best here (History's bests line moved here too: records belong to You).
           WAYS.survival ? best(WAYS.survival.name, bestOf("surv:best:"), tx("right")) : null,
           WAYS.fastest ? best(WAYS.fastest.name, bestOf("ff:best:"), tx("perfect sets")) : null,
-          WAYS.real ? best(WAYS.real.name, bestOf("real:best:"), tx("of 10")) : null),
+          WAYS.groups ? best(WAYS.groups.name, bestOf("grp:best:"), tx("of 20")) : null,
+        WAYS.real ? best(WAYS.real.name, bestOf("real:best:"), tx("of 10")) : null),
         this.bestsStrip(),),
       h("div", { class: "ru-ycol" },
         this.medalBox(lv, won, played),

@@ -3589,15 +3589,16 @@ def round25():
                 st = place(c, True, 0.8); dealt.update(st["line"]); dealt.add(st["hand"])
     check(len(dealt) >= 8 and dealt <= eu_easy, "in Europe, Easy %s deals only tiles Europe knows well (%d dealt, %d not: %s; %d of its worldwide-easy tiles aren't)" %
           (deck["id"], len(dealt), len(dealt - eu_easy), sorted(dealt - eu_easy)[:4], gap(deck)))
-    # Per 100 ml: the category says so on its sheet; its tiles are drinks with no serving size.
+    # Round 28: Sugar, Calories and Caffeine count what's sold (a can, a cup, an item), and the sheet says so.
+    want = {"caffeine": "Milligrams in one cup, can or bottle as sold", "sugar": "Grams in one can, bottle or cup as sold, from its label",
+            "calories": "One item or pack as sold, from the chain's own figures"}
     with phone() as c:
         fresh(c); wait_state(c, "home")
-        c.eval("if (document.querySelector('.ru').dataset.state !== 'topics') document.querySelector('[data-act=topics]').click(); document.querySelector('.ru-regions .ru-cat[data-deck=caffeine]').click(); return 1"); time.sleep(0.6)
+        c.eval("if (document.querySelector('.ru').dataset.state !== 'topics') document.querySelector('[data-act=topics]').click(); document.querySelector('.ru-regions .ru-cat[data-deck=caffeine]').click(); return 1"); time.sleep(0.5)
         scope = text_of(c, ".ru-psheet .ru-scope")
-        check(scope == "Per 100 ml", "Caffeine's sheet: Per 100 ml (%s)" % scope)
-    for d, want in (("caffeine", "Per 100 ml"), ("sugar", "Per 100 g or 100 ml"), ("calories", "Per 100 g or 100 ml")):  # Calories holds drinks too since Round 26
-        x = built[d]; sizes = [c["label"] + " / " + c.get("detail", "") for c in x["cards"] if re.search(r"\b\d+(\.\d+)?\s?(ml|fl oz|oz|g|l|litres?)\b|\bone (cup|can|bottle|glass|serving|slice|tablespoon|teaspoon|bar|stick|shot)\b", (c["label"] + " " + c.get("detail", "")), re.I)]
-        check(x.get("scope") == want and not sizes, "%s: %s, and no tile names a serving size %s" % (d, want, sizes[:3]))
+        check(scope == want["caffeine"], "Caffeine's sheet says what one tile is (%s)" % scope)
+    for d, w in want.items():
+        check(built[d].get("scope") == w, "%s: %s" % (d, w))
     local = [c["label"] for c in built["price"]["cards"] if c["label"] in ("US postage stamp", "Costco hot dog combo", "Powerball ticket", "New York subway ride")]
     check(built["price"].get("only") == ["us", "w"], "price (US prices since Round 26) is shown only in the US, Canada and outside India and Europe %s" % built["price"].get("only"))
 
@@ -4154,6 +4155,17 @@ def round28():
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.5)
         c.eval(go_js("height", "groups", "easy")); time.sleep(0.8)
         check(not c.eval("return !!document.querySelector('.ru-demo')"), "  and the second time it doesn't show")
+        # Round 27's rule, now held by a check: in every place, no two categories shown share a colour.
+        clashes = {}
+        for cc in ["in", "gb", "de", "es", "fr", "it", "nl", "at", "ch", "be", "us", "ca", "au", "br", "mx", "jp", "kr", "id", "ar", "za"]:
+            fresh(c, extra={"cookies": False, "pics": False, "region": cc}); wait_state(c, "home")
+            c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.4)
+            rows = c.eval("return [...document.querySelectorAll('.ru-regions .ru-cat')].map(b => [b.dataset.deck, getComputedStyle(b.querySelector('.ru-win')).backgroundColor])")
+            seen = {}
+            for d, col in rows:
+                if col in seen and seen[col] != d: clashes.setdefault(cc, []).append((seen[col], d))
+                seen[col] = d
+        check(not clashes, "in each of 20 places, every category shown has a colour of its own %s" % clashes)
         words = c.eval("return window.TriviwI18n.t('Your {n}-day streak is waiting', { n: 12 })")
         check("12\u2011day" in words, "a number keeps its hyphenated word on one line (%r)" % words)
 

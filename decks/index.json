@@ -164,7 +164,7 @@
   },
   {
    "id": "sugar",
-   "name": "Sugar",
+   "name": "Sugar in a drink",
    "group": "Food and drink",
    "file": "sugar.json"
   },
@@ -635,6 +635,18 @@
    "name": "First Oscar win",
    "group": "Film and TV",
    "file": "oscarsfirst.json"
+  },
+  {
+   "id": "bigmac",
+   "name": "Big Mac prices",
+   "group": "Food and drink",
+   "file": "bigmac.json"
+  },
+  {
+   "id": "chains",
+   "name": "Fast food chains",
+   "group": "Food and drink",
+   "file": "chains.json"
   }
  ]
 }
