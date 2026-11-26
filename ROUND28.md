@@ -217,3 +217,10 @@ appear at once (no count-up in Rush); count-ups only in Fastest Finger, Spot and
   History's call titles, the demo once, glued numbers: 6 checks); 9 planted mistakes retired with reasons (their
   behaviour changed on purpose), 10 new ones added.
 - **Restyle helper running** (own worktree): A's pages + B's game pieces on every screen, phone and computer.
+- **27 Nov, Food merged:** Big Mac prices (The Economist, July 2026, MIT data) and Fast food chains (restaurants worldwide,
+  end of 2025) added; Sugar ("Sugar in a drink"), Calories and Caffeine rebuilt as sold (new card ids, so no old
+  translation lands on a new tile). 108 categories. Food's line "Prices, chains, sugar". Sentences and colours for all
+  seven new categories; **a new check holds Round 27's colour rule in 20 places** (it caught seven clashes from my first
+  picks, fixed). Phone suite: 2,096/2,103 before these fixes; the seven failures were this round's own changes (topic
+  renamed, Past puzzles on the home, five bests, the way on Jump back in, Games gone, two colour clashes, a cut category
+  in a test): all fixed and those parts rerun clean (424/424 after the colour fix).
