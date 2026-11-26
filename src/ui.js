@@ -845,7 +845,10 @@
      * (Round 21's pick G, today's Play opening on the other mode, and the remembered way are retired here), and Rank always
      * carries New (Round 21's pick D, New only on a mode not yet played, becomes this). */
     let way = "rush", lvl = this.level(), close;
-    const fresh = (k) => k === "classic" || (WAYS[k] && WAYS[k].fresh && WAYS[k].fresh());
+    // Round 28: New only on a way this player hasn't played yet (Rank's "always New" kept its purpose, drawing Rush players
+    // to Rank, but read as a mistake to anyone who had played it); the four new ways for their first two weeks.
+    const triedAny = (k) => Object.values(this.tried()).some((t) => t && t[k]) || this.history().some((x) => x.m === k || (k === "classic" && x.m === "daily"));
+    const fresh = (k) => !triedAny(k) && (k === "classic" || (WAYS[k] && WAYS[k].fresh && WAYS[k].fresh()));
     const head = h("div", { class: "hd" },
       dk ? win(dk.id, 44) : h("span", { class: "ru-win" }, art("mix", 44)),
       h("div", { class: "t" }, so && so.daily ? h("small", { class: "ru-pskicker", text: tx("Today's puzzle") }) : null, h("h3", { id: "ru-ps-title", text: dk ? dk.name : tx("Mix of every topic") }), dk && dk.top && dk.bottom ? h("span", { class: "sub", text: rangeOf(dk) }) : null, dk && dk.scope ? h("span", { class: "sub ru-scope", text: dk.scope }) : null),
@@ -856,7 +859,7 @@
     // Round 28 (his note: "When I click on today's challenge I see 2 game modes ... other topics [have] all"): every way, everywhere.
     const wayKeys = Object.keys(WAYS);
     const drawWays = () => ways.replaceChildren.apply(ways, wayKeys.map((k) => h("button", { class: "ru-psway", type: "button", role: "radio", "aria-checked": String(k === way), "data-way": k,
-      onclick: () => { way = k; drawWays(); this.tick(); } }, h("span", { class: "pic" }, art(WAYS[k].art, 30)), h("span", { class: "tx" }, h("b", { text: WAYS[k].name }), h("small", { text: WAYS[k].line })),
+      onclick: () => { way = k; drawWays(); this.tick(); } }, h("span", { class: "pic" }, art(WAYS[k].art, 30)), h("span", { class: "tx" }, h("b", { text: WAYS[k].name })),
       fresh(k) ? h("span", { class: "ru-newtag", text: tx("New") }) : null)));
     const drawLvls = () => {
       lvls.replaceChildren.apply(lvls, Object.keys(E.LEVELS).map((l) => h("button", { class: "ru-pslvl", type: "button", role: "radio", "aria-checked": String(l === lvl), "data-level": l,
