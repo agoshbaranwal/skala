@@ -1,0 +1,983 @@
+{
+ "id": "groundslatam",
+ "name": "Football grounds of Latin America",
+ "group": "Sport",
+ "property": "Capacity",
+ "top": "Biggest",
+ "bottom": "Smallest",
+ "format": {
+  "compactFrom": null
+ },
+ "scope": "League capacity, 2026 season",
+ "only": [
+  "latam"
+ ],
+ "packs": [
+  "football"
+ ],
+ "daily": false,
+ "added": "2026-11-27",
+ "gap": 0.03,
+ "cards": [
+  {
+   "id": "groundslatam-1",
+   "label": "Estadio Azteca",
+   "detail": "Home of Club América and Mexico's national team",
+   "value": 87523,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_MX_season",
+   "fact": "The only ground to have hosted three men's World Cups",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Azteca"
+  },
+  {
+   "id": "groundslatam-2",
+   "label": "El Monumental",
+   "detail": "River Plate's home ground in Buenos Aires",
+   "value": 83196,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Argentine_Primera_Divisi%C3%B3n",
+   "fact": "Laid end to end, its rows of seats would run for over 70 km",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Monumental_(Buenos_Aires)"
+  },
+  {
+   "id": "groundslatam-3",
+   "label": "Monumental de Lima",
+   "detail": "Universitario's home ground in Lima",
+   "value": 80093,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_1_(Peru)",
+   "fact": "The pitch sits 18 m below the street; from outside you see only the boxes",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Monumental_%22U%22"
+  },
+  {
+   "id": "groundslatam-4",
+   "label": "Monumental de Guayaquil",
+   "detail": "Barcelona SC's home ground in Ecuador",
+   "value": 57267,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_LigaPro_Serie_A",
+   "fact": "A gold plaque keeps Pelé's praise: one of the world's most beautiful grounds",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Monumental_Isidro_Romero_Carbo"
+  },
+  {
+   "id": "groundslatam-5",
+   "label": "Estadio Mario Kempes",
+   "detail": "Talleres' home ground in Córdoba",
+   "value": 57000,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Argentine_Primera_Divisi%C3%B3n",
+   "fact": "In a 2010–11 rebuild its pitch was sunk 4 m so fans could see better",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Mario_Alberto_Kempes"
+  },
+  {
+   "id": "groundslatam-6",
+   "label": "Estadio Jalisco",
+   "detail": "Atlas' home ground in Guadalajara",
+   "value": 55020,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_MX_season",
+   "fact": "Brazil made it their home base at both the 1970 and 1986 World Cups",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Jalisco"
+  },
+  {
+   "id": "groundslatam-7",
+   "label": "La Bombonera",
+   "detail": "Boca Juniors' home ground in Buenos Aires",
+   "value": 54000,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Argentine_Primera_Divisi%C3%B3n",
+   "fact": "Its nickname means 'the chocolate box', after its shape",
+   "factSource": "https://en.wikipedia.org/wiki/La_Bombonera"
+  },
+  {
+   "id": "groundslatam-8",
+   "label": "Estadio BBVA",
+   "detail": "CF Monterrey's home ground",
+   "value": 53500,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_MX_season",
+   "fact": "From the north-west stands, fans look out at the Cerro de la Silla",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_BBVA"
+  },
+  {
+   "id": "groundslatam-9",
+   "label": "Monumental de Maturín",
+   "detail": "Monagas' home ground in eastern Venezuela",
+   "value": 51796,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_FUTVE",
+   "fact": "Its press area has 44 radio booths and 8 TV studios",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Monumental_de_Matur%C3%ADn"
+  },
+  {
+   "id": "groundslatam-10",
+   "label": "Estadio Cuauhtémoc",
+   "detail": "Club Puebla's home ground",
+   "value": 51726,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_MX_season",
+   "fact": "Latin America's first stadium wrapped in a skin of ETFE plastic",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Cuauht%C3%A9moc"
+  },
+  {
+   "id": "groundslatam-11",
+   "label": "Estadio José Amalfitani",
+   "detail": "Vélez Sarsfield's ground in Buenos Aires",
+   "value": 49540,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Argentine_Primera_Divisi%C3%B3n",
+   "fact": "It was built on swampy ground beside the Maldonado stream",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Jos%C3%A9_Amalfitani"
+  },
+  {
+   "id": "groundslatam-12",
+   "label": "Estadio Tomás A. Ducó",
+   "detail": "Huracán's home ground in Buenos Aires",
+   "value": 48314,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Argentine_Primera_Divisi%C3%B3n",
+   "fact": "The first Argentine ground to appear in an Oscar-winning film",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Tom%C3%A1s_Adolfo_Duc%C3%B3"
+  },
+  {
+   "id": "groundslatam-13",
+   "label": "Estadio Ciudad de Lanús",
+   "detail": "Lanús' home ground, south of Buenos Aires",
+   "value": 47090,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Argentine_Primera_Divisi%C3%B3n",
+   "fact": "Its fans call it La Fortaleza, the fortress",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Ciudad_de_Lan%C3%BAs_%E2%80%93_N%C3%A9stor_D%C3%ADaz_P%C3%A9rez"
+  },
+  {
+   "id": "groundslatam-14",
+   "label": "Estadio Nacional de Chile",
+   "detail": "Universidad de Chile's home ground in Santiago",
+   "value": 46190,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_de_Primera",
+   "fact": "Chile took third place at the 1962 World Cup here, its best ever finish",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Nacional_Julio_Mart%C3%ADnez_Pr%C3%A1danos"
+  },
+  {
+   "id": "groundslatam-15",
+   "label": "Estadio Garcilaso",
+   "detail": "Cienciano's home ground in Cusco",
+   "value": 45056,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_1_(Peru)",
+   "fact": "Named after Inca Garcilaso de la Vega, a mestizo writer",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Inca_Garcilaso_de_la_Vega"
+  },
+  {
+   "id": "groundslatam-16",
+   "label": "La Nueva Olla",
+   "detail": "Cerro Porteño's home ground in Asunción",
+   "value": 45000,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Copa_de_Primera",
+   "fact": "A house whose owners wouldn't sell left one corner unfinished for 38 years",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_General_Pablo_Rojas"
+  },
+  {
+   "id": "groundslatam-17",
+   "label": "Estadio Atanasio Girardot",
+   "detail": "Home of Atlético Nacional and Medellín",
+   "value": 44863,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Categor%C3%ADa_Primera_A_season",
+   "fact": "It has its own stop, called Estadio, on line B of the Medellín Metro",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Atanasio_Girardot"
+  },
+  {
+   "id": "groundslatam-18",
+   "label": "Monumental David Arellano",
+   "detail": "Colo-Colo's home ground in Santiago",
+   "value": 43667,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_de_Primera",
+   "fact": "Colo-Colo won the 1991 Copa Libertadores final here, 3–0",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Monumental_David_Arellano"
+  },
+  {
+   "id": "groundslatam-19",
+   "label": "Metropolitano de Mérida",
+   "detail": "Estudiantes de Mérida's home in Venezuela",
+   "value": 42200,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_FUTVE",
+   "fact": "It went up in just 165 days for Venezuela's 2005 National Games",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Metropolitano_de_M%C3%A9rida"
+  },
+  {
+   "id": "groundslatam-20",
+   "label": "Estadio Hernando Siles",
+   "detail": "Home of Bolívar and The Strongest, La Paz",
+   "value": 42000,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_FBF_Divisi%C3%B3n_Profesional",
+   "fact": "At 3,582 m above the sea, it's one of the world's highest pro grounds",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Hernando_Siles"
+  },
+  {
+   "id": "groundslatam-21",
+   "label": "Estadio Universitario UANL",
+   "detail": "Tigres' home ground near Monterrey",
+   "value": 41886,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_MX_season",
+   "fact": "Queen played here on what was their only tour of Mexico",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Universitario_(UANL)"
+  },
+  {
+   "id": "groundslatam-22",
+   "label": "Estadio Rodrigo Paz Delgado",
+   "detail": "LDU Quito's home ground",
+   "value": 41575,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_LigaPro_Serie_A",
+   "fact": "It stands 2,734 m above sea level",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Rodrigo_Paz_Delgado"
+  },
+  {
+   "id": "groundslatam-23",
+   "label": "Campeón del Siglo",
+   "detail": "Peñarol's home ground near Montevideo",
+   "value": 40700,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_AUF_Uruguaya",
+   "fact": "A 1950s steam engine at the gate recalls the club's railway roots",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Campe%C3%B3n_del_Siglo"
+  },
+  {
+   "id": "groundslatam-24",
+   "label": "Estadio Virgen de Chapi",
+   "detail": "Melgar's home ground in Arequipa",
+   "value": 40370,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_1_(Peru)",
+   "fact": "A lottery helped pay for it; the prizes were flats beside the stadium",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Monumental_Virgen_de_Chapi"
+  },
+  {
+   "id": "groundslatam-25",
+   "label": "Estadio George Capwell",
+   "detail": "Emelec's home ground in Guayaquil",
+   "value": 40020,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_LigaPro_Serie_A",
+   "fact": "It opened in 1945 with a game of baseball, not football",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_George_Capwell"
+  },
+  {
+   "id": "groundslatam-26",
+   "label": "El Campín",
+   "detail": "Home of Millonarios and Santa Fe, Bogotá",
+   "value": 39512,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Categor%C3%ADa_Primera_A_season",
+   "fact": "Shakira has played more shows here than any other artist",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_El_Camp%C3%ADn"
+  },
+  {
+   "id": "groundslatam-27",
+   "label": "Estadio José Antonio Anzoátegui",
+   "detail": "Deportivo Anzoátegui's ground, Puerto La Cruz",
+   "value": 37485,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_FUTVE",
+   "fact": "It has its own gym and an auditorium for 200 people",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Jos%C3%A9_Antonio_Anzo%C3%A1tegui"
+  },
+  {
+   "id": "groundslatam-28",
+   "label": "Estadio Olímpico Atahualpa",
+   "detail": "Universidad Católica's home ground in Quito",
+   "value": 35258,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_LigaPro_Serie_A",
+   "fact": "Ecuador went unbeaten here in the 2006 and 2014 World Cup qualifiers",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Ol%C3%ADmpico_Atahualpa"
+  },
+  {
+   "id": "groundslatam-29",
+   "label": "Estadio José María Minella",
+   "detail": "Aldosivi's home ground in Mar del Plata",
+   "value": 35180,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Argentine_Primera_Divisi%C3%B3n",
+   "fact": "The southernmost ground ever to host a World Cup match",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Jos%C3%A9_Mar%C3%ADa_Minella"
+  },
+  {
+   "id": "groundslatam-30",
+   "label": "Estadio Corregidora",
+   "detail": "Querétaro's home ground",
+   "value": 34107,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_MX_season",
+   "fact": "It opened in 1985 and hosted World Cup games the very next year",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Corregidora"
+  },
+  {
+   "id": "groundslatam-31",
+   "label": "Gran Parque Central",
+   "detail": "Nacional's home ground in Montevideo",
+   "value": 34000,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_AUF_Uruguaya",
+   "fact": "Opened in 1900, it's the oldest stadium in the Americas still in use",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Gran_Parque_Central"
+  },
+  {
+   "id": "groundslatam-32",
+   "label": "Estadio Jesús Bermúdez",
+   "detail": "GV San José's home ground in Oruro",
+   "value": 33000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_FBF_Divisi%C3%B3n_Profesional",
+   "fact": "Named after the first goalkeeper of Bolivia's national team",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Jes%C3%BAs_Berm%C3%BAdez"
+  },
+  {
+   "id": "groundslatam-33",
+   "label": "Estadio General Santander",
+   "detail": "Cúcuta Deportivo's home ground",
+   "value": 32163,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Categor%C3%ADa_Primera_A_season",
+   "fact": "Locals know it by its nickname, the Fortín Motilón",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_General_Santander"
+  },
+  {
+   "id": "groundslatam-34",
+   "label": "Estadio Félix Capriles",
+   "detail": "Aurora's home ground in Cochabamba",
+   "value": 32000,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_FBF_Divisi%C3%B3n_Profesional",
+   "fact": "Bolivia won its first Copa América here, beating Brazil 5–4 in 1963",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_F%C3%A9lix_Capriles"
+  },
+  {
+   "id": "groundslatam-35",
+   "label": "Estadio Palogrande",
+   "detail": "Once Caldas' home ground in Manizales",
+   "value": 31611,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Categor%C3%ADa_Primera_A_season",
+   "fact": "The first Palogrande stood from 1936 until it was knocked down in 1993",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Palogrande"
+  },
+  {
+   "id": "groundslatam-36",
+   "label": "Estadio León",
+   "detail": "Club León's home ground",
+   "value": 31297,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_MX_season",
+   "fact": "It hosted England against West Germany in a 1970 World Cup quarter-final",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Le%C3%B3n"
+  },
+  {
+   "id": "groundslatam-37",
+   "label": "Estadio Ester Roa",
+   "detail": "Home ground of Concepción's two big clubs",
+   "value": 30448,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_de_Primera",
+   "fact": "It reopened in June 2015, just in time to host Copa América games",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Municipal_de_Concepci%C3%B3n"
+  },
+  {
+   "id": "groundslatam-38",
+   "label": "Estadio Manuel Murillo Toro",
+   "detail": "Deportes Tolima's home ground in Ibagué",
+   "value": 28100,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Categor%C3%ADa_Primera_A_season",
+   "fact": "Ronaldo played the very last match of his career here, in 2011",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Manuel_Murillo_Toro"
+  },
+  {
+   "id": "groundslatam-39",
+   "label": "Estadio José Dellagiovanna",
+   "detail": "Tigre's home ground in Victoria",
+   "value": 26282,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Argentine_Primera_Divisi%C3%B3n",
+   "fact": "Named after Tigre's first president, who was also a player and treasurer",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Jos%C3%A9_Dellagiovanna"
+  },
+  {
+   "id": "groundslatam-40",
+   "label": "Estadio Hidalgo",
+   "detail": "Pachuca's home ground",
+   "value": 25922,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_MX_season",
+   "fact": "Its nickname, El Huracán, comes from Pachuca's power at home",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Hidalgo"
+  },
+  {
+   "id": "groundslatam-41",
+   "label": "Estadio Diego Armando Maradona",
+   "detail": "Argentinos Juniors' ground in Buenos Aires",
+   "value": 25000,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Argentine_Primera_Divisi%C3%B3n",
+   "fact": "Lionel Messi made his debut for Argentina's under-20 side here",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Diego_Armando_Maradona"
+  },
+  {
+   "id": "groundslatam-42",
+   "label": "Estadio Olímpico de la UCV",
+   "detail": "University stadium in Caracas",
+   "value": 23940,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_FUTVE",
+   "fact": "It was a venue of the 1983 Pan American Games",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Ol%C3%ADmpico_de_la_UCV"
+  },
+  {
+   "id": "groundslatam-43",
+   "label": "Estadio Ricardo Saprissa",
+   "detail": "Saprissa's home ground in San José",
+   "value": 23112,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_FPD",
+   "fact": "The first ground to host a World Cup qualifier on artificial turf",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Ricardo_Saprissa_Aym%C3%A1"
+  },
+  {
+   "id": "groundslatam-44",
+   "label": "Estadio Domingo Burgueño",
+   "detail": "Deportivo Maldonado's home ground, Uruguay",
+   "value": 22000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_AUF_Uruguaya",
+   "fact": "It hosted games at the 1995 Copa América",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Domingo_Burgue%C3%B1o"
+  },
+  {
+   "id": "groundslatam-45",
+   "label": "Estadio 25 de Noviembre",
+   "detail": "Deportivo Moquegua's home ground, Peru",
+   "value": 21073,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_1_(Peru)",
+   "fact": "It was a venue of the 2011 South American Under-20 Championship",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_25_de_Noviembre"
+  },
+  {
+   "id": "groundslatam-46",
+   "label": "Estadio Jocay",
+   "detail": "Delfín's home ground in Manta, Ecuador",
+   "value": 21000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_LigaPro_Serie_A",
+   "fact": "The most westerly stadium in South America",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Jocay"
+  },
+  {
+   "id": "groundslatam-47",
+   "label": "Claro Arena",
+   "detail": "Universidad Católica's ground in Santiago",
+   "value": 20249,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_de_Primera",
+   "fact": "Roxette drew 45,000 people here in 1992, still the ground's record",
+   "factSource": "https://en.wikipedia.org/wiki/Claro_Arena"
+  },
+  {
+   "id": "groundslatam-48",
+   "label": "Estadio Huancayo",
+   "detail": "Sport Huancayo's ground in Peru's Andes",
+   "value": 20000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_1_(Peru)",
+   "fact": "It sits 3,259 m above sea level",
+   "factSource": "https://es.wikipedia.org/wiki/Estadio_Huancayo"
+  },
+  {
+   "id": "groundslatam-49",
+   "label": "Estadio Alejandro Morera Soto",
+   "detail": "Alajuelense's home ground in Alajuela",
+   "value": 18895,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_FPD",
+   "fact": "In 1949, every pupil at a local school gave a brick to help build it",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Alejandro_Morera_Soto"
+  },
+  {
+   "id": "groundslatam-50",
+   "label": "Estadio Miguel Grau",
+   "detail": "Sport Boys' home ground in Callao",
+   "value": 17000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_1_(Peru)",
+   "fact": "Its record crowd, 17,785 in 1999, beat its listed size",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Miguel_Grau_(Callao)"
+  },
+  {
+   "id": "groundslatam-51",
+   "label": "Estadio Bellavista",
+   "detail": "Shared by three clubs in Ambato, Ecuador",
+   "value": 16467,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_LigaPro_Serie_A",
+   "fact": "It hosted games at the 1993 Copa América",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Bellavista"
+  },
+  {
+   "id": "groundslatam-52",
+   "label": "Bello Horizonte – Rey Pelé",
+   "detail": "Llaneros' home ground in Villavicencio",
+   "value": 15000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Categor%C3%ADa_Primera_A_season",
+   "fact": "It was renamed for Pelé after FIFA's president suggested honouring him",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Bello_Horizonte"
+  },
+  {
+   "id": "groundslatam-53",
+   "label": "Estadio Charrúa",
+   "detail": "Football and rugby ground in Montevideo",
+   "value": 14000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_AUF_Uruguaya",
+   "fact": "One of three venues of the 2018 Women's Under-17 World Cup",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Charr%C3%BAa"
+  },
+  {
+   "id": "groundslatam-54",
+   "label": "Estadio Banco Guayaquil",
+   "detail": "Independiente del Valle's home near Quito",
+   "value": 12000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_LigaPro_Serie_A",
+   "fact": "It cost about US$12 million to build",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Banco_Guayaquil"
+  },
+  {
+   "id": "groundslatam-55",
+   "label": "Estadio Alberto Gallardo",
+   "detail": "Sporting Cristal's home ground in Lima",
+   "value": 11600,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_1_(Peru)",
+   "fact": "Its pitch was laid with grass brought over from the Netherlands",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Alberto_Gallardo"
+  },
+  {
+   "id": "groundslatam-56",
+   "label": "Estadio Armando Maestre",
+   "detail": "Alianza's home ground in Valledupar",
+   "value": 11000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Categor%C3%ADa_Primera_A_season",
+   "fact": "It hosted the 2015 South American Under-15 Championship",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Armando_Maestre_Pavajeau"
+  },
+  {
+   "id": "groundslatam-57",
+   "label": "Metropolitano de Techo",
+   "detail": "Internacional de Bogotá's home ground",
+   "value": 10000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Categor%C3%ADa_Primera_A_season",
+   "fact": "Four different clubs play their home games here",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Metropolitano_de_Techo"
+  },
+  {
+   "id": "groundslatam-58",
+   "label": "Parque Palermo",
+   "detail": "Central Español's ground in Montevideo",
+   "value": 6500,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Liga_AUF_Uruguaya",
+   "fact": "It sits inside Parque Batlle, close to the Estadio Centenario",
+   "factSource": "https://en.wikipedia.org/wiki/Parque_Palermo"
+  },
+  {
+   "id": "groundslatam-59",
+   "label": "Estadio Edgardo Baltodano",
+   "detail": "Ground in Liberia, Costa Rica",
+   "value": 5979,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_FPD",
+   "fact": "Its floodlight towers were bought second-hand from Saprissa",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Edgardo_Baltodano_Brice%C3%B1o"
+  },
+  {
+   "id": "groundslatam-60",
+   "label": "Estadio Guillermo Laza",
+   "detail": "Deportivo Riestra's ground in Buenos Aires",
+   "value": 3000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2026_Argentine_Primera_Divisi%C3%B3n",
+   "fact": "Riestra won 1–0 in their very first match here",
+   "factSource": "https://en.wikipedia.org/wiki/Estadio_Guillermo_Laza"
+  }
+ ]
+}

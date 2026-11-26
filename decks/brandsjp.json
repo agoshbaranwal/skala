@@ -1,0 +1,919 @@
+{
+ "id": "brandsjp",
+ "name": "Brands from Japan",
+ "group": "History",
+ "property": "Founded",
+ "top": "Newest",
+ "bottom": "Oldest",
+ "format": {
+  "kind": "year"
+ },
+ "scope": "The company's own founding year",
+ "only": [
+  "jp"
+ ],
+ "daily": false,
+ "added": "2026-11-27",
+ "cards": [
+  {
+   "id": "brandsjp-1",
+   "label": "Kongō Gumi",
+   "detail": "Osaka construction firm, expert in wooden buildings",
+   "value": 578,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Kong%C5%8D_Gumi",
+   "fact": "A 3-metre scroll traces the family firm through 40 generations"
+  },
+  {
+   "id": "brandsjp-2",
+   "label": "Yamasa",
+   "detail": "Maker of soy sauce and seasonings",
+   "value": 1645,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Yamasa",
+   "fact": "It also makes soy sauce at a factory in Salem, Oregon"
+  },
+  {
+   "id": "brandsjp-3",
+   "label": "Mitsukoshi",
+   "detail": "Tokyo department store chain",
+   "value": 1673,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Mitsukoshi",
+   "fact": "A Tokyo Metro station, Mitsukoshimae, is named after its store"
+  },
+  {
+   "id": "brandsjp-4",
+   "label": "Yamamotoyama",
+   "detail": "Tea and seaweed seller from Nihonbashi, Tokyo",
+   "value": 1690,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Yamamotoyama_(tea_company)",
+   "fact": "It pioneered the making of gyokuro green tea, back in 1835"
+  },
+  {
+   "id": "brandsjp-5",
+   "label": "Mizkan",
+   "detail": "Maker of rice vinegar and sauces",
+   "value": 1804,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Mizkan",
+   "fact": "In 2014 it bought the US pasta sauce brands Ragú and Bertolli"
+  },
+  {
+   "id": "brandsjp-6",
+   "label": "Takashimaya",
+   "detail": "Department store chain that began in Kyoto",
+   "value": 1831,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Takashimaya",
+   "fact": "Its first shop in Kyoto measured just 3.6 square metres"
+  },
+  {
+   "id": "brandsjp-7",
+   "label": "Shiseido",
+   "detail": "Tokyo maker of cosmetics and skincare",
+   "value": 1872,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Shiseido",
+   "fact": "Its pharmacy's soda fountain helped bring ice cream to Japan"
+  },
+  {
+   "id": "brandsjp-8",
+   "label": "Shimadzu",
+   "detail": "Kyoto maker of scientific and medical instruments",
+   "value": 1875,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Shimadzu_Corporation",
+   "fact": "When its engineer won a Nobel Prize, it named a lab after him"
+  },
+  {
+   "id": "brandsjp-9",
+   "label": "Seiko",
+   "detail": "Tokyo maker of watches and clocks",
+   "value": 1881,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Seiko",
+   "fact": "With Rolex, it's one of only two watchmakers making all its own parts"
+  },
+  {
+   "id": "brandsjp-10",
+   "label": "Yamaha",
+   "detail": "Hamamatsu maker of pianos and musical instruments",
+   "value": 1887,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Yamaha_Corporation",
+   "fact": "Its DX7 was the first digital synthesizer to sell in big numbers"
+  },
+  {
+   "id": "brandsjp-11",
+   "label": "Nintendo",
+   "detail": "Kyoto maker of games and consoles",
+   "value": 1889,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Nintendo",
+   "fact": "Mario is named after the landlord of its US offices"
+  },
+  {
+   "id": "brandsjp-12",
+   "label": "Kubota",
+   "detail": "Osaka maker of tractors and engines",
+   "value": 1890,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Kubota",
+   "fact": "This tractor maker also designed 3D graphics chips in the 1990s"
+  },
+  {
+   "id": "brandsjp-13",
+   "label": "NEC",
+   "detail": "Tokyo maker of IT and network equipment",
+   "value": 1899,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/NEC",
+   "fact": "Its Earth Simulator was the world's fastest supercomputer in 2002"
+  },
+  {
+   "id": "brandsjp-14",
+   "label": "Noritake",
+   "detail": "Nagoya maker of fine porcelain tableware",
+   "value": 1904,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Noritake",
+   "fact": "Its porcelain know-how led it to make industrial grinding wheels"
+  },
+  {
+   "id": "brandsjp-15",
+   "label": "Mizuno",
+   "detail": "Osaka maker of sports gear and golf clubs",
+   "value": 1906,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Mizuno_Corporation",
+   "fact": "By 1935 it had the largest golf club showroom in the world"
+  },
+  {
+   "id": "brandsjp-16",
+   "label": "Brother",
+   "detail": "Nagoya maker of printers and sewing machines",
+   "value": 1908,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Brother_Industries",
+   "fact": "It built the last typewriter made in the UK, in Wales, in 2012"
+  },
+  {
+   "id": "brandsjp-17",
+   "label": "Suzuki",
+   "detail": "Hamamatsu maker of cars and motorbikes",
+   "value": 1909,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Suzuki",
+   "fact": "It began by making weaving looms, not vehicles"
+  },
+  {
+   "id": "brandsjp-18",
+   "label": "Hitachi",
+   "detail": "Tokyo maker of trains, power systems and IT",
+   "value": 1910,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Hitachi",
+   "fact": "Its name joins the Japanese characters for sun and rise"
+  },
+  {
+   "id": "brandsjp-19",
+   "label": "Tombow",
+   "detail": "Tokyo maker of pencils, pens and erasers",
+   "value": 1913,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Tombow_Pencil",
+   "fact": "It once made an eraser from fats and oils, with no rubber"
+  },
+  {
+   "id": "brandsjp-20",
+   "label": "Makita",
+   "detail": "Power tool maker from Anjō, Aichi",
+   "value": 1915,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Makita",
+   "fact": "Its cordless range even includes a coffee maker and a microwave"
+  },
+  {
+   "id": "brandsjp-21",
+   "label": "Nikon",
+   "detail": "Tokyo maker of cameras and optics",
+   "value": 1917,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Nikon",
+   "fact": "NASA flew its cameras on the Space Shuttle"
+  },
+  {
+   "id": "brandsjp-22",
+   "label": "Panasonic",
+   "detail": "Osaka maker of electronics and batteries",
+   "value": 1918,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Panasonic",
+   "fact": "It sold the first bread machine"
+  },
+  {
+   "id": "brandsjp-23",
+   "label": "Olympus",
+   "detail": "Tokyo maker of endoscopes and microscopes",
+   "value": 1919,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Olympus_Corporation",
+   "fact": "It's named after Mount Olympus, home of the Greek gods"
+  },
+  {
+   "id": "brandsjp-24",
+   "label": "Mazda",
+   "detail": "Hiroshima carmaker",
+   "value": 1920,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Mazda",
+   "fact": "In 1991 it became the first Japanese carmaker to win Le Mans"
+  },
+  {
+   "id": "brandsjp-25",
+   "label": "Shimano",
+   "detail": "Osaka maker of bike parts and fishing reels",
+   "value": 1921,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Shimano",
+   "fact": "It has an estimated 85% of the world bike parts market by value"
+  },
+  {
+   "id": "brandsjp-26",
+   "label": "Glico",
+   "detail": "Osaka maker of Pocky biscuit sticks",
+   "value": 1922,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Ezaki_Glico",
+   "fact": "One of its caramels is said to give energy for a 300-metre run"
+  },
+  {
+   "id": "brandsjp-27",
+   "label": "Tiger Corporation",
+   "detail": "Osaka maker of vacuum flasks and rice cookers",
+   "value": 1923,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Tiger_Corporation",
+   "fact": "Its double-walled container brought samples back from space unharmed"
+  },
+  {
+   "id": "brandsjp-28",
+   "label": "Daikin",
+   "detail": "Osaka maker of air conditioners",
+   "value": 1924,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 3,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Daikin",
+   "fact": "Houston's baseball stadium is now called Daikin Park"
+  },
+  {
+   "id": "brandsjp-29",
+   "label": "JVC",
+   "detail": "Yokohama maker of audio and video gear",
+   "value": 1927,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "jp": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/JVC",
+   "fact": "It invented camcorders that record onto a hard drive"
+  },
+  {
+   "id": "brandsjp-30",
+   "label": "Bridgestone",
+   "detail": "Tyre maker that began in Kurume, Fukuoka",
+   "value": 1931,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Bridgestone",
+   "fact": "Its name flips the founder's surname, Ishibashi, or stone bridge"
+  },
+  {
+   "id": "brandsjp-31",
+   "label": "Toho",
+   "detail": "Tokyo film studio behind Godzilla",
+   "value": 1932,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Toho",
+   "fact": "Its Doraemon films are Japan's highest-grossing film series"
+  },
+  {
+   "id": "brandsjp-32",
+   "label": "Nissan",
+   "detail": "Yokohama carmaker",
+   "value": 1933,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Nissan",
+   "fact": "Datson became Datsun because 'son' can also mean loss in Japanese"
+  },
+  {
+   "id": "brandsjp-33",
+   "label": "Fujifilm",
+   "detail": "Tokyo maker of film, cameras and medical imaging",
+   "value": 1934,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Fujifilm",
+   "fact": "It has shown a data tape cartridge that can hold up to 400 TB"
+  },
+  {
+   "id": "brandsjp-34",
+   "label": "Fujitsu",
+   "detail": "Tokyo maker of computers and IT services",
+   "value": 1935,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Fujitsu",
+   "fact": "It started the football club Kawasaki Frontale as a works team"
+  },
+  {
+   "id": "brandsjp-35",
+   "label": "Ricoh",
+   "detail": "Tokyo maker of printers, copiers and cameras",
+   "value": 1936,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Ricoh",
+   "fact": "It once made wristwatches for Japan and markets abroad"
+  },
+  {
+   "id": "brandsjp-36",
+   "label": "Toyota",
+   "detail": "Carmaker from Toyota City, Aichi",
+   "value": 1937,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Toyota",
+   "fact": "Its name takes eight brush strokes to write, a lucky number"
+  },
+  {
+   "id": "brandsjp-37",
+   "label": "Epson",
+   "detail": "Printer and projector maker from Suwa, Nagano",
+   "value": 1942,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Seiko_Epson",
+   "fact": "Its name means 'son of EP', after its Electronic Printer"
+  },
+  {
+   "id": "brandsjp-38",
+   "label": "Sony",
+   "detail": "Tokyo maker of electronics, games and films",
+   "value": 1946,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Sony",
+   "fact": "Its first product was an electric rice cooker"
+  },
+  {
+   "id": "brandsjp-39",
+   "label": "Nissin",
+   "detail": "Instant noodle maker behind Cup Noodles",
+   "value": 1948,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Nissin_Foods",
+   "fact": "Its Cup Noodles had sold 40 billion servings by 2016"
+  },
+  {
+   "id": "brandsjp-40",
+   "label": "Asics",
+   "detail": "Kobe maker of running shoes and sportswear",
+   "value": 1949,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Asics",
+   "fact": "Its name comes from Latin for 'a sound mind in a sound body'"
+  },
+  {
+   "id": "brandsjp-41",
+   "label": "Bandai",
+   "detail": "Tokyo toy maker of Gundam kits and Tamagotchi",
+   "value": 1950,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Bandai",
+   "fact": "The lifts at its head office speak in its characters' voices"
+  },
+  {
+   "id": "brandsjp-42",
+   "label": "Japan Airlines",
+   "detail": "Japan's flag carrier airline",
+   "value": 1951,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Japan_Airlines",
+   "fact": "Its Tokyo to San Francisco flights are still numbered 1 and 2"
+  },
+  {
+   "id": "brandsjp-43",
+   "label": "All Nippon Airways",
+   "detail": "Japan's largest airline",
+   "value": 1952,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/All_Nippon_Airways",
+   "fact": "It received the very first Boeing 787 Dreamliner delivered"
+  },
+  {
+   "id": "brandsjp-44",
+   "label": "Subaru",
+   "detail": "Carmaker of the Impreza and Forester",
+   "value": 1953,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Subaru_Corporation",
+   "fact": "It has supplied over 2 million engines for Polaris snowmobiles and ATVs"
+  },
+  {
+   "id": "brandsjp-45",
+   "label": "Yamaha Motor",
+   "detail": "Maker of motorbikes, outboard engines and more",
+   "value": 1955,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Yamaha_Motor_Company",
+   "fact": "Its first motorbike won its class in a race up Mount Fuji"
+  },
+  {
+   "id": "brandsjp-46",
+   "label": "Kumon",
+   "detail": "After-school maths and reading classes",
+   "value": 1958,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Kumon",
+   "fact": "The method began with a father teaching his son maths"
+  },
+  {
+   "id": "brandsjp-47",
+   "label": "Kyocera",
+   "detail": "Kyoto maker of ceramics, printers and phones",
+   "value": 1959,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Kyocera",
+   "fact": "It made the world's first smartphone with no speaker"
+  },
+  {
+   "id": "brandsjp-48",
+   "label": "Sanrio",
+   "detail": "Tokyo company behind Hello Kitty",
+   "value": 1960,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Sanrio",
+   "fact": "Its Puroland theme park opened on the founder's birthday"
+  },
+  {
+   "id": "brandsjp-49",
+   "label": "Korg",
+   "detail": "Tokyo maker of synthesizers and tuners",
+   "value": 1962,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Korg",
+   "fact": "Its first rhythm machine, Donca, was named after the sound it made"
+  },
+  {
+   "id": "brandsjp-50",
+   "label": "Ito En",
+   "detail": "Green tea maker known for bottled tea",
+   "value": 1966,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Ito_En",
+   "fact": "Its four-leaf clover logo wishes happiness to its staff"
+  },
+  {
+   "id": "brandsjp-51",
+   "label": "Konami",
+   "detail": "Tokyo maker of games such as Metal Gear",
+   "value": 1969,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Konami",
+   "fact": "Guinness named its Yu-Gi-Oh! the top-selling trading card game"
+  },
+  {
+   "id": "brandsjp-52",
+   "label": "Mitsubishi Motors",
+   "detail": "Tokyo carmaker of the Pajero and Outlander",
+   "value": 1970,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Mitsubishi_Motors",
+   "fact": "It's the most successful maker in Dakar Rally history"
+  },
+  {
+   "id": "brandsjp-53",
+   "label": "Roland",
+   "detail": "Maker of synthesizers and drum machines",
+   "value": 1972,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Roland_Corporation",
+   "fact": "Its name was picked out of a telephone directory"
+  },
+  {
+   "id": "brandsjp-54",
+   "label": "Muji",
+   "detail": "Retailer of plain, no-logo household goods",
+   "value": 1980,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Muji",
+   "fact": "With Nissan, it once made its own car, the Muji Car 1000"
+  },
+  {
+   "id": "brandsjp-55",
+   "label": "SoftBank",
+   "detail": "Tokyo investor and phone network company",
+   "value": 1981,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/SoftBank_Group",
+   "fact": "Its early stake in Alibaba was worth $60 billion at the listing"
+  },
+  {
+   "id": "brandsjp-56",
+   "label": "Studio Ghibli",
+   "detail": "Tokyo animation studio of Spirited Away",
+   "value": 1985,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Studio_Ghibli",
+   "fact": "It was the first film company to get an honorary Palme d'Or"
+  },
+  {
+   "id": "brandsjp-57",
+   "label": "FromSoftware",
+   "detail": "Tokyo game studio behind Elden Ring",
+   "value": 1986,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/FromSoftware",
+   "fact": "It began by making business software, not games"
+  },
+  {
+   "id": "brandsjp-58",
+   "label": "A Bathing Ape",
+   "detail": "Tokyo streetwear label with a camo ape logo",
+   "value": 1993,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2,
+    "jp": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/A_Bathing_Ape",
+   "fact": "Its name nods to the film Planet of the Apes"
+  },
+  {
+   "id": "brandsjp-59",
+   "label": "DeNA",
+   "detail": "Tokyo games firm that owns a baseball team",
+   "value": 1999,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/DeNA",
+   "fact": "Its name is pronounced just like DNA"
+  },
+  {
+   "id": "brandsjp-60",
+   "label": "Mercari",
+   "detail": "Tokyo marketplace for second-hand goods",
+   "value": 2013,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Mercari",
+   "fact": "It was the first company in Japan to reach unicorn status"
+  }
+ ]
+}

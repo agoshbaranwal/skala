@@ -1,0 +1,973 @@
+{
+ "id": "pricesit",
+ "name": "Prices in Italy",
+ "group": "Everyday things",
+ "property": "Price",
+ "top": "Most expensive",
+ "bottom": "Cheapest",
+ "format": {
+  "currency": "EUR",
+  "sig": 4,
+  "compactFrom": 1000000
+ },
+ "scope": "Prices in Italy, Nov 2026, with VAT",
+ "only": [
+  "it"
+ ],
+ "daily": false,
+ "added": "2026-11-27",
+ "cards": [
+  {
+   "id": "pricesit-1",
+   "label": "Stamp for a letter",
+   "detail": "Posta ordinaria up to 20 g, sent within Italy",
+   "value": 1.3,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "it": 1
+   },
+   "source": "https://www.poste.it/prodotti/posta-ordinaria.html",
+   "fact": "Poste Italiane runs about 12,800 post offices",
+   "factSource": "https://en.wikipedia.org/wiki/Poste_Italiane"
+  },
+  {
+   "id": "pricesit-2",
+   "label": "Rome bus and metro ticket",
+   "detail": "The BIT, good for 100 minutes from first use",
+   "value": 1.5,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "it": 1
+   },
+   "source": "https://www.telepass.com/it/privati/servizi/mezzi-pubblici/biglietti-atac",
+   "fact": "Rome's first metro line opened on 9 February 1955",
+   "factSource": "https://en.wikipedia.org/wiki/Rome_Metro"
+  },
+  {
+   "id": "pricesit-3",
+   "label": "Milan metro ticket",
+   "detail": "One urban ticket, good for 90 minutes",
+   "value": 2.2,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "it": 1
+   },
+   "source": "https://www.telepass.com/it/privati/servizi/mezzi-pubblici/biglietti-atm",
+   "fact": "Milan has the biggest metro network in Italy",
+   "factSource": "https://en.wikipedia.org/wiki/Milan_Metro"
+  },
+  {
+   "id": "pricesit-4",
+   "label": "Extra Netflix member, with ads",
+   "detail": "Adding someone outside your home, one month",
+   "value": 4.99,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
+   },
+   "source": "https://help.netflix.com/it/node/24926/it",
+   "fact": "Without ads, an extra member costs €5.99 a month"
+  },
+  {
+   "id": "pricesit-5",
+   "label": "Registered letter",
+   "detail": "Raccomandata up to 20 g, sent within Italy",
+   "value": 6,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "it": 1
+   },
+   "source": "https://www.poste.it/prodotti/raccomandata.html",
+   "fact": "A signed return receipt adds €1.05"
+  },
+  {
+   "id": "pricesit-6",
+   "label": "Spotify Student, one month",
+   "detail": "Spotify Premium for university students",
+   "value": 6.49,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "it": 2
+   },
+   "source": "https://www.spotify.com/it/premium/",
+   "fact": "Spotify brought in its student discount in March 2014",
+   "factSource": "https://en.wikipedia.org/wiki/Spotify"
+  },
+  {
+   "id": "pricesit-7",
+   "label": "Netflix with ads, one month",
+   "detail": "Netflix's cheapest plan",
+   "value": 7.99,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "it": 1
+   },
+   "source": "https://help.netflix.com/it/node/24926/it",
+   "fact": "Netflix came to Italy in October 2015",
+   "factSource": "https://en.wikipedia.org/wiki/Netflix"
+  },
+  {
+   "id": "pricesit-8",
+   "label": "Reggia di Caserta park",
+   "detail": "The royal park and English garden, without the palace",
+   "value": 9,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
+   },
+   "source": "https://reggiadicaserta.cultura.gov.it/biglietti/",
+   "fact": "The palace and its park became a UNESCO World Heritage Site in 1997",
+   "factSource": "https://en.wikipedia.org/wiki/Royal_Palace_of_Caserta"
+  },
+  {
+   "id": "pricesit-9",
+   "label": "Boboli Gardens",
+   "detail": "The Medici gardens behind Palazzo Pitti, Florence",
+   "value": 10,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "it": 2
+   },
+   "source": "https://www.uffizi.it/en/pages/tickets-fares",
+   "fact": "An ancient Egyptian obelisk stands in its amphitheatre",
+   "factSource": "https://en.wikipedia.org/wiki/Boboli_Gardens"
+  },
+  {
+   "id": "pricesit-10",
+   "label": "Spotify Premium, one month",
+   "detail": "Spotify's plan for one person",
+   "value": 11.99,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "it": 1
+   },
+   "source": "https://www.spotify.com/it/premium/",
+   "fact": "Spotify launched in Italy on 12 February 2013",
+   "factSource": "https://en.wikipedia.org/wiki/Spotify"
+  },
+  {
+   "id": "pricesit-11",
+   "label": "Leonardo Express",
+   "detail": "Non-stop train from Roma Termini to Fiumicino airport",
+   "value": 14,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "it": 1
+   },
+   "source": "https://www.trenitalia.com/it/regionale/collegamenti-regionale/leonardo-express.html",
+   "fact": "It covers the 37 km to the airport in 32 minutes",
+   "factSource": "https://en.wikipedia.org/wiki/Leonardo_Express"
+  },
+  {
+   "id": "pricesit-12",
+   "label": "Netflix Standard, one month",
+   "detail": "Full HD, no ads",
+   "value": 14.99,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "it": 2
+   },
+   "source": "https://help.netflix.com/it/node/24926/it",
+   "fact": "Netflix no longer offers its old Basic plan in Italy"
+  },
+  {
+   "id": "pricesit-13",
+   "label": "Palazzo Pitti",
+   "detail": "One adult, the Medici palace in Florence",
+   "value": 16,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "it": 2
+   },
+   "source": "https://www.uffizi.it/en/pages/tickets-fares",
+   "fact": "The banker Luca Pitti had it built from 1458",
+   "factSource": "https://en.wikipedia.org/wiki/Palazzo_Pitti"
+  },
+  {
+   "id": "pricesit-14",
+   "label": "Spotify Duo, one month",
+   "detail": "Two Premium accounts for people living together",
+   "value": 16.99,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
+   },
+   "source": "https://www.spotify.com/it/premium/",
+   "fact": "Spotify added the Duo plan in July 2020",
+   "factSource": "https://en.wikipedia.org/wiki/Spotify"
+  },
+  {
+   "id": "pricesit-15",
+   "label": "Reggia di Caserta",
+   "detail": "Royal apartments and park, one adult",
+   "value": 18,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "it": 2
+   },
+   "source": "https://reggiadicaserta.cultura.gov.it/biglietti/",
+   "fact": "The palace has 1,200 rooms on five floors",
+   "factSource": "https://en.wikipedia.org/wiki/Royal_Palace_of_Caserta"
+  },
+  {
+   "id": "pricesit-16",
+   "label": "Pompeii",
+   "detail": "The ancient city alone, one adult",
+   "value": 20,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "it": 1
+   },
+   "source": "https://pompeiisites.org/en/visiting-info/timetables-and-tickets/",
+   "fact": "About 2.5 million people visit it every year",
+   "factSource": "https://en.wikipedia.org/wiki/Pompeii"
+  },
+  {
+   "id": "pricesit-17",
+   "label": "Spotify Family, one month",
+   "detail": "Premium for a whole household",
+   "value": 20.99,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "it": 2
+   },
+   "source": "https://www.spotify.com/it/premium/",
+   "fact": "Spotify brought in its family plan in October 2014",
+   "factSource": "https://en.wikipedia.org/wiki/Spotify"
+  },
+  {
+   "id": "pricesit-18",
+   "label": "Netflix Premium, one month",
+   "detail": "Netflix's top plan, no ads",
+   "value": 21.99,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "it": 2
+   },
+   "source": "https://help.netflix.com/it/node/24926/it",
+   "fact": "Up to two extra members can be added to it"
+  },
+  {
+   "id": "pricesit-19",
+   "label": "Uffizi Gallery",
+   "detail": "One adult, ticket bought on the day",
+   "value": 25,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "it": 1
+   },
+   "source": "https://www.uffizi.it/en/pages/tickets-fares",
+   "fact": "Uffizi means offices: it was built for Florence's officials",
+   "factSource": "https://en.wikipedia.org/wiki/Uffizi"
+  },
+  {
+   "id": "pricesit-20",
+   "label": "Pompeii Plus, three days",
+   "detail": "Pompeii and nearby sites, one entry to each",
+   "value": 30,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
+   },
+   "source": "https://pompeiisites.org/en/visiting-info/timetables-and-tickets/",
+   "fact": "Pompeii now caps its visitors at 20,000 a day",
+   "factSource": "https://en.wikipedia.org/wiki/Pompeii"
+  },
+  {
+   "id": "pricesit-21",
+   "label": "Bialetti Moka Express",
+   "detail": "The classic stovetop coffee maker",
+   "value": 32.9,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "it": 1
+   },
+   "source": "https://www.bialetti.com/it_it/moka-express.html",
+   "fact": "Its little man with a moustache has been the mascot since 1952",
+   "factSource": "https://en.wikipedia.org/wiki/Moka_pot"
+  },
+  {
+   "id": "pricesit-22",
+   "label": "Milan month pass",
+   "detail": "A month of ATM buses, trams and metro in Milan",
+   "value": 39,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "it": 2
+   },
+   "source": "https://www.telepass.com/it/privati/servizi/mezzi-pubblici/abbonamenti-atm",
+   "fact": "Two of Milan's five metro lines run with no driver",
+   "factSource": "https://en.wikipedia.org/wiki/Milan_Metro"
+  },
+  {
+   "id": "pricesit-23",
+   "label": "DAZN Full, one month",
+   "detail": "The sports streaming service's Full plan",
+   "value": 44.99,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "it": 1
+   },
+   "source": "https://www.dazn.com/it-IT/welcome",
+   "fact": "DAZN launched in Italy in August 2018",
+   "factSource": "https://en.wikipedia.org/wiki/DAZN"
+  },
+  {
+   "id": "pricesit-24",
+   "label": "Scuderia Ferrari cap",
+   "detail": "Official replica cap of the Formula One team",
+   "value": 48,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "it": 1
+   },
+   "source": "https://store.ferrari.com/it-it/replica/replica-scuderia-ferrari/accessori/cappellini/",
+   "fact": "Ferrari is the only team in every F1 season since 1950",
+   "factSource": "https://en.wikipedia.org/wiki/Scuderia_Ferrari"
+  },
+  {
+   "id": "pricesit-25",
+   "label": "Taxi from Fiumicino to Rome",
+   "detail": "Fixed fare to anywhere inside the Aurelian Walls",
+   "value": 55,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "it": 1
+   },
+   "source": "https://www.adr.it/pax-fco-taxi",
+   "fact": "The fixed fares work in both directions, extras included"
+  },
+  {
+   "id": "pricesit-26",
+   "label": "Taxi from Fiumicino to Tiburtina",
+   "detail": "Fixed fare to Rome's second main station",
+   "value": 60,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
+   },
+   "source": "https://www.adr.it/pax-fco-taxi",
+   "fact": "Trips with no fixed fare cost at least €35"
+  },
+  {
+   "id": "pricesit-27",
+   "label": "DAZN Family, one month",
+   "detail": "The sports streaming service's family plan",
+   "value": 69.99,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
+   },
+   "source": "https://www.dazn.com/it-IT/welcome",
+   "fact": "DAZN won the exclusive Serie A rights in Italy in March 2021",
+   "factSource": "https://en.wikipedia.org/wiki/DAZN"
+  },
+  {
+   "id": "pricesit-28",
+   "label": "Uffizi Galleries year pass",
+   "detail": "A year of entry to the Uffizi, Pitti and Boboli",
+   "value": 80,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
+   },
+   "source": "https://www.uffizi.it/en/pages/tickets-fares",
+   "fact": "The Uffizi had over 5.2 million visitors in 2024",
+   "factSource": "https://en.wikipedia.org/wiki/Uffizi"
+  },
+  {
+   "id": "pricesit-29",
+   "label": "Alessi Juicy Salif",
+   "detail": "Philippe Starck's three-legged lemon squeezer",
+   "value": 90,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "it": 2
+   },
+   "source": "https://alessi.com/it/products/juicy-salif-citrus-squeezer",
+   "fact": "Starck sketched it on a napkin while eating squid",
+   "factSource": "https://en.wikipedia.org/wiki/Juicy_Salif"
+  },
+  {
+   "id": "pricesit-30",
+   "label": "AC Milan home shirt",
+   "detail": "Adult replica of the new season's shirt",
+   "value": 100,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "it": 1
+   },
+   "source": "https://store.acmilan.com/products/acm-home-jersey-replica-784121-a82",
+   "fact": "Milan have won seven European Cups and Champions Leagues",
+   "factSource": "https://en.wikipedia.org/wiki/AC_Milan"
+  },
+  {
+   "id": "pricesit-31",
+   "label": "Italian passport",
+   "detail": "The state fees for an adult's passport",
+   "value": 116.2,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "it": 1
+   },
+   "source": "https://www.poste.it/prodotti/passaporto-elettronico.html",
+   "fact": "Applying at a post office adds a €14.20 service charge",
+   "calc": "42.70 (PagoPA fee) + 73.50 (contrassegno) = 116.20"
+  },
+  {
+   "id": "pricesit-32",
+   "label": "Taxi from Fiumicino to the port",
+   "detail": "Fixed fare from the airport to Civitavecchia",
+   "value": 130,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
+   },
+   "source": "https://www.adr.it/pax-fco-taxi",
+   "fact": "Civitavecchia is Italy's busiest port for cruise passengers",
+   "factSource": "https://en.wikipedia.org/wiki/Port_of_Civitavecchia"
+  },
+  {
+   "id": "pricesit-33",
+   "label": "AC Milan authentic shirt",
+   "detail": "The players' version, long-sleeved, adult",
+   "value": 160,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
+   },
+   "source": "https://store.acmilan.com/products/acm-home-jersey-replica-784121-a82",
+   "fact": "An Englishman, Herbert Kilpin, founded the club in 1899",
+   "factSource": "https://en.wikipedia.org/wiki/AC_Milan"
+  },
+  {
+   "id": "pricesit-34",
+   "label": "Alessi bird kettle",
+   "detail": "Michael Graves's steel kettle with a bird whistle",
+   "value": 170,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
+   },
+   "source": "https://alessi.com/it/products/9093-kettle",
+   "fact": "It was Alessi's best seller for fifteen years",
+   "factSource": "https://en.wikipedia.org/wiki/Michael_Graves"
+  },
+  {
+   "id": "pricesit-35",
+   "label": "Milan year pass, under 27",
+   "detail": "A year of ATM transport for under-27s",
+   "value": 200,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
+   },
+   "source": "https://www.telepass.com/it/privati/servizi/mezzi-pubblici/abbonamenti-atm",
+   "fact": "Under-27s pay €22 for a month"
+  },
+  {
+   "id": "pricesit-36",
+   "label": "AirPods Pro 3",
+   "detail": "Apple's noise-cancelling earbuds",
+   "value": 249,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "it": 1
+   },
+   "source": "https://www.apple.com/it/shop/product/MFHP4ZM/A/airpods-pro-3",
+   "fact": "They were the first AirPods that can measure your heart rate",
+   "factSource": "https://en.wikipedia.org/wiki/AirPods_Pro"
+  },
+  {
+   "id": "pricesit-37",
+   "label": "Milan year pass",
+   "detail": "A year of ATM buses, trams and metro in Milan",
+   "value": 330,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "it": 2
+   },
+   "source": "https://www.telepass.com/it/privati/servizi/mezzi-pubblici/abbonamenti-atm",
+   "fact": "Milan's first metro line opened on 1 November 1964",
+   "factSource": "https://en.wikipedia.org/wiki/Milan_Metro"
+  },
+  {
+   "id": "pricesit-38",
+   "label": "Apple Watch Series 12",
+   "detail": "Apple's main smartwatch, cheapest version",
+   "value": 459,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "it": 1
+   },
+   "source": "https://www.apple.com/it/shop/buy-watch/apple-watch",
+   "fact": "It went on sale on 18 September 2026",
+   "factSource": "https://en.wikipedia.org/wiki/Apple_Watch"
+  },
+  {
+   "id": "pricesit-39",
+   "label": "iPad",
+   "detail": "Apple's basic tablet, 128 GB, Wi-Fi",
+   "value": 509,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "it": 1
+   },
+   "source": "https://www.apple.com/it/shop/buy-ipad/ipad",
+   "fact": "Apple came up with the iPad before the iPhone",
+   "factSource": "https://en.wikipedia.org/wiki/IPad"
+  },
+  {
+   "id": "pricesit-40",
+   "label": "PS5 Digital Edition",
+   "detail": "Sony's console without a disc drive",
+   "value": 599.99,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "it": 2
+   },
+   "source": "https://blog.it.playstation.com/2026/03/27/nuovo-cambiamento-di-prezzi-di-ps5-ps5-pro-e-remote-player-playstation-portal/",
+   "fact": "Without a drive, all its games have to be downloaded",
+   "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
+  },
+  {
+   "id": "pricesit-41",
+   "label": "PlayStation 5",
+   "detail": "Sony's console, the version with a disc drive",
+   "value": 649.99,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "it": 1
+   },
+   "source": "https://blog.it.playstation.com/2026/03/27/nuovo-cambiamento-di-prezzi-di-ps5-ps5-pro-e-remote-player-playstation-portal/",
+   "fact": "Sales passed 100 million consoles in November 2026",
+   "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
+  },
+  {
+   "id": "pricesit-42",
+   "label": "iPhone 17e",
+   "detail": "Apple's lowest-priced new iPhone, 256 GB",
+   "value": 879,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "it": 2
+   },
+   "source": "https://www.apple.com/it/shop/buy-iphone/iphone-17e",
+   "fact": "It went on sale on 11 March 2026",
+   "factSource": "https://en.wikipedia.org/wiki/IPhone_17e"
+  },
+  {
+   "id": "pricesit-43",
+   "label": "Apple Watch Ultra 4",
+   "detail": "Apple's toughest smartwatch",
+   "value": 909,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2,
+    "it": 3
+   },
+   "source": "https://www.apple.com/it/shop/buy-watch/apple-watch-ultra",
+   "fact": "Apple rates it for dives down to 40 metres",
+   "factSource": "https://en.wikipedia.org/wiki/Apple_Watch_Ultra"
+  },
+  {
+   "id": "pricesit-44",
+   "label": "iPhone 17",
+   "detail": "Apple's standard phone, 256 GB",
+   "value": 1129,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "it": 1
+   },
+   "source": "https://www.apple.com/it/shop/buy-iphone/iphone-17",
+   "fact": "It's the first basic iPhone sold with no less than 256 GB",
+   "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
+  },
+  {
+   "id": "pricesit-45",
+   "label": "iPhone 17 with more storage",
+   "detail": "The standard iPhone with 512 GB",
+   "value": 1379,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
+   },
+   "source": "https://www.apple.com/it/shop/buy-iphone/iphone-17",
+   "fact": "It's the first non-Pro iPhone with a 120 Hz screen",
+   "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
+  },
+  {
+   "id": "pricesit-46",
+   "label": "iPhone 18 Pro",
+   "detail": "The base Pro model, 256 GB",
+   "value": 1489,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "it": 1
+   },
+   "source": "https://www.apple.com/it/shop/buy-iphone/iphone-18-pro",
+   "fact": "It's the first iPhone whose camera has an adjustable aperture",
+   "factSource": "https://en.wikipedia.org/wiki/IPhone_18_Pro"
+  },
+  {
+   "id": "pricesit-47",
+   "label": "iPhone 18 Pro Max",
+   "detail": "The bigger Pro model, 256 GB",
+   "value": 1639,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1,
+    "it": 2
+   },
+   "source": "https://www.apple.com/it/shop/buy-iphone/iphone-18-pro",
+   "fact": "It came out on 18 September 2026",
+   "factSource": "https://en.wikipedia.org/wiki/IPhone_18_Pro"
+  },
+  {
+   "id": "pricesit-48",
+   "label": "iPhone Duo",
+   "detail": "Apple's foldable iPhone, 256 GB",
+   "value": 2369,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "it": 2
+   },
+   "source": "https://www.apple.com/it/shop/buy-iphone/iphone-duo",
+   "fact": "Apple calls it its first foldable iPhone, with two screens",
+   "factSource": "https://www.apple.com/fr/iphone/"
+  },
+  {
+   "id": "pricesit-49",
+   "label": "iPhone Duo with the most storage",
+   "detail": "The foldable iPhone with 2 TB",
+   "value": 3869,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
+   },
+   "source": "https://www.apple.com/it/shop/buy-iphone/iphone-duo",
+   "fact": "It comes in two colours, star white and night sky"
+  },
+  {
+   "id": "pricesit-50",
+   "label": "Dacia Sandero",
+   "detail": "Dacia's small five-door car, cheapest version",
+   "value": 15800,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "it": 1
+   },
+   "source": "https://www.dacia.it/",
+   "fact": "It has been Europe's best-selling car several years in a row",
+   "factSource": "https://en.wikipedia.org/wiki/Dacia_Sandero"
+  },
+  {
+   "id": "pricesit-51",
+   "label": "Dacia Sandero Stepway",
+   "detail": "The raised, rugged-looking Sandero",
+   "value": 16500,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "it": 2
+   },
+   "source": "https://www.dacia.it/",
+   "fact": "The Sandero first went on sale in Brazil, as a Renault",
+   "factSource": "https://en.wikipedia.org/wiki/Dacia_Sandero"
+  },
+  {
+   "id": "pricesit-52",
+   "label": "Dacia Spring",
+   "detail": "Dacia's small electric car",
+   "value": 17900,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "it": 2
+   },
+   "source": "https://www.dacia.it/",
+   "fact": "It was Europe's cheapest electric car when it came out",
+   "factSource": "https://en.wikipedia.org/wiki/Dacia_Spring"
+  },
+  {
+   "id": "pricesit-53",
+   "label": "Dacia Jogger",
+   "detail": "Dacia's long family car, cheapest version",
+   "value": 18800,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
+   },
+   "source": "https://www.dacia.it/",
+   "fact": "It's built on a stretched Sandero and can seat seven",
+   "factSource": "https://en.wikipedia.org/wiki/Dacia_Jogger"
+  },
+  {
+   "id": "pricesit-54",
+   "label": "Dacia Duster",
+   "detail": "Dacia's small SUV, cheapest version",
+   "value": 19900,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "it": 1
+   },
+   "source": "https://www.dacia.it/",
+   "fact": "In many countries it's sold as the Renault Duster",
+   "factSource": "https://en.wikipedia.org/wiki/Dacia_Duster"
+  },
+  {
+   "id": "pricesit-55",
+   "label": "Dacia Bigster",
+   "detail": "Dacia's family SUV, cheapest version",
+   "value": 24800,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
+   },
+   "source": "https://www.dacia.it/",
+   "fact": "It's a stretched version of the latest Duster",
+   "factSource": "https://en.wikipedia.org/wiki/Dacia_Bigster"
+  },
+  {
+   "id": "pricesit-56",
+   "label": "Porsche Carrera",
+   "detail": "The basic 911 sports car, as a coupé",
+   "value": 142855,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "it": 1
+   },
+   "source": "https://www.porsche.com/italy/models/911/",
+   "fact": "Peugeot's claim to names like 901 is why the car is called 911",
+   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
+  },
+  {
+   "id": "pricesit-57",
+   "label": "Porsche Carrera T",
+   "detail": "One of the versions of the 911 coupé",
+   "value": 154015,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
+   },
+   "source": "https://www.porsche.com/italy/models/911/",
+   "fact": "The 911 first went on sale in September 1964",
+   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
+  },
+  {
+   "id": "pricesit-58",
+   "label": "Porsche Carrera GTS",
+   "detail": "A sharper, faster version of the 911",
+   "value": 184323,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
+   },
+   "source": "https://www.porsche.com/italy/models/911/",
+   "fact": "Porsche built its millionth 911 in May 2017",
+   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
+  },
+  {
+   "id": "pricesit-59",
+   "label": "Porsche GT3",
+   "detail": "Track-focused version of the 911",
+   "value": 218829,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2,
+    "it": 3
+   },
+   "source": "https://www.porsche.com/italy/models/911/",
+   "fact": "The first GT3 came out in 1999",
+   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
+  },
+  {
+   "id": "pricesit-60",
+   "label": "Porsche Turbo S",
+   "detail": "The top turbocharged 911 coupé",
+   "value": 280263,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "it": 2
+   },
+   "source": "https://www.porsche.com/italy/models/911/",
+   "fact": "Porsche's first turbocharged 911 arrived in 1975",
+   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
+  }
+ ]
+}

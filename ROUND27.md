@@ -327,3 +327,24 @@ limit) and a notification on your turn; Party screen needs a TV page (`/tv`) tha
 | 1 | Research and mockups | About a day, then STOP 2 |
 | 2 | Tiers A to E | The largest round yet: A and B first, then C, D and E |
 | 3 | End of the round | About a day (translations, mistakes, simulations, release) |
+
+## 11. Build log (newest last; the truth for what is done)
+
+- **26 Nov, groundwork (a850fd1):** six regions (au, br, latam, jp, kr, id) and their currencies in the engine.
+- **Big Picture stages 1 and 2 (8bde3cf and the commit after):** `src/picture.css` (loaded last) sets the tokens and
+  restyles; Inter + Anton + Noto Sans Devanagari (Hindi only, never pre-cached); Rush's photo cards side by side (3:4),
+  the number in Anton, ring + tick/cross, the answered pair sliding out (A4); Rank as a ladder of photo strips (one
+  column, `this.bigPicture`), the fact under its strip, a shake before a wrong tile hops (A5; the count-up already
+  existed); today's puzzle a dark hero with its three tiles as photos; category cards with a cover photo (build: `cv`,
+  the region's best-known thing with a photo); end panels open on the best photo with the score as a poster; flat cards;
+  white page at every difficulty (difficulty = bars + word). `tools/look.py` photographs chosen screens with pictures on.
+- **Content merge:** 42 new categories (Australia 3, Brazil 4, Latin America 2 + Mexico 2, Japan 3 of 4 (cities wait
+  for facts), Korea 4, Indonesia 4, US 3, Canada 2, Europe's prices 6 + brands 5 + mountains, India: airports, ISRO,
+  states) = 129; 26 cards added and 638 changed by patches (a fact on every card; official YouTube ids on 367 music
+  cards). Decisions: a category shown in one place deals by that place's own rating (`known` = it), and its Hard is the
+  closest calls (no minimum of obscure tiles; scripts/check-decks.mjs); prices show shelf prices (sig 4, compact from
+  1M); Bend It Like Beckham dropped (its page gives $76.6M and $92.2M, four films between); Lag Jaa Gale's video dropped
+  (not the counted video). Budgets: rankup.css 190 KB, decks.json 3.2 MB (E1 to load only your places' categories).
+- **Pictures:** a helper (own worktree) is remaking every picture at 320 px with its average colour
+  (`data/pics/colours.json`, used as `card.pic`) and adding famous people (his yes, Indian film stars included) and
+  things (clubs' grounds, buildings, prices' objects).

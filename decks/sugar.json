@@ -1087,6 +1087,54 @@
    "fact": "Really sucrose, built from glucose and fructose",
    "factSource": "https://en.wikipedia.org/wiki/Table_sugar",
    "as": "table sugar"
+  },
+  {
+   "label": "Maggi noodles",
+   "detail": "Instant masala noodles: the dry cake and its spice mix",
+   "value": 1.8,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.maggi.in/en/product/maggi-2-minute-noodles/",
+   "calc": "1.8 g total sugars per 100 g as sold, Maggi 2-Minute Noodles nutrition table on maggi.in, read 26 Nov 2026",
+   "fact": "Nestlé, another Swiss firm, bought the Maggi brand in 1947",
+   "factSource": "https://en.wikipedia.org/w/index.php?title=Maggi&oldid=1387765254",
+   "id": "sugar-65"
+  },
+  {
+   "label": "Maggi Hot & Sweet sauce",
+   "detail": "Tangy tomato and chilli sauce in a bottle",
+   "value": 37.4,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.maggi.in/en/product/maggi-hot-sweet-tomato-chilli-sauce/",
+   "calc": "37.4 g total sugars per 100 g, Maggi Hot & Sweet Tomato Chilli Sauce nutrition table on maggi.in, read 26 Nov 2026",
+   "fact": "Maggi opened a factory just for sauces in France back in 1933",
+   "factSource": "https://en.wikipedia.org/w/index.php?title=Maggi&oldid=1387765254",
+   "id": "sugar-66"
+  },
+  {
+   "label": "Agra petha",
+   "detail": "Soft, see-through sweet made from ash gourd",
+   "value": 61.28,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.haldirams.com/product/premium-sweets/agra-taj-petha",
+   "calc": "61.28 g total sugars per 100 g, Haldiram's Agra Taj Petha label on the maker's page, read 26 Nov 2026",
+   "fact": "A legend says it fed the workers who built the Taj Mahal",
+   "factSource": "https://en.wikipedia.org/w/index.php?title=Petha&oldid=1387738045",
+   "id": "sugar-67"
   }
  ]
 }

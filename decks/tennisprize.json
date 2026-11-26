@@ -1042,6 +1042,86 @@
    "fact": "Won Olympic doubles gold in 1992, partnering fellow German Boris Becker",
    "factSource": "https://en.wikipedia.org/w/index.php?title=Michael_Stich&oldid=1374681763",
    "calc": "ATP career prize money, read 26 Nov 2026 from https://www.atptour.com/en/-/www/players/hero/s351"
+  },
+  {
+   "label": "Somdev Devvarman",
+   "detail": "Indian, Asian Games singles champion in 2010",
+   "value": 1459122,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.atptour.com/en/players/somdev-devvarman/d616/overview",
+   "calc": "ATP career prize money, read 26 Nov 2026 from https://www.atptour.com/en/-/www/players/hero/d616",
+   "fact": "He won back-to-back US college titles at the University of Virginia",
+   "factSource": "https://en.wikipedia.org/wiki/Somdev_Devvarman",
+   "id": "tennisprize-82"
+  },
+  {
+   "label": "Yuki Bhambri",
+   "detail": "Indian doubles player, Dubai champion in 2025",
+   "value": 2653892,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.atptour.com/en/players/yuki-bhambri/bf55/overview",
+   "calc": "ATP career prize money, read 26 Nov 2026 from https://www.atptour.com/en/-/www/players/hero/bf55",
+   "fact": "He was the first Indian to win the Australian Open boys' singles, in 2009",
+   "factSource": "https://en.wikipedia.org/wiki/Yuki_Bhambri",
+   "id": "tennisprize-83"
+  },
+  {
+   "label": "Ramkumar Ramanathan",
+   "detail": "Indian singles and doubles player of the 2010s and 2020s",
+   "value": 1371743,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.atptour.com/en/players/ramkumar-ramanathan/rb56/overview",
+   "calc": "ATP career prize money, read 26 Nov 2026 from https://www.atptour.com/en/-/www/players/hero/rb56",
+   "fact": "Ranked 222nd in 2017, he beat top-10 star Dominic Thiem in straight sets",
+   "factSource": "https://en.wikipedia.org/wiki/Ramkumar_Ramanathan",
+   "id": "tennisprize-84"
+  },
+  {
+   "label": "Prajnesh Gunneswaran",
+   "detail": "Indian singles player, retired in 2024",
+   "value": 959286,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.atptour.com/en/players/prajnesh-gunneswaran/ga94/overview",
+   "calc": "ATP career prize money, read 26 Nov 2026 from https://www.atptour.com/en/-/www/players/hero/ga94",
+   "fact": "He ended 2018 as India's top-ranked singles player, at No. 104",
+   "factSource": "https://en.wikipedia.org/wiki/Prajnesh_Gunneswaran",
+   "id": "tennisprize-85"
+  },
+  {
+   "label": "Ramesh Krishnan",
+   "detail": "Indian, Wimbledon boys' champion in 1979",
+   "value": 1262330,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.atptour.com/en/players/ramesh-krishnan/k024/overview",
+   "calc": "ATP career prize money, read 26 Nov 2026 from https://www.atptour.com/en/-/www/players/hero/k024",
+   "fact": "His father Ramanathan Krishnan twice reached the Wimbledon semi-finals",
+   "factSource": "https://en.wikipedia.org/wiki/Ramesh_Krishnan",
+   "id": "tennisprize-86"
   }
  ]
 }

@@ -1,0 +1,978 @@
+{
+ "id": "citiesbr",
+ "name": "Cities of Brazil",
+ "group": "World",
+ "property": "Residents",
+ "top": "Most",
+ "bottom": "Fewest",
+ "format": {
+  "sig": 3
+ },
+ "scope": "Census 2022, city",
+ "only": [
+  "br"
+ ],
+ "daily": false,
+ "added": "2026-11-27",
+ "cards": [
+  {
+   "id": "citiesbr-1",
+   "label": "São Paulo",
+   "detail": "Brazil's financial centre",
+   "value": 11451999,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Home to the world's largest Japanese, Italian and Arab diasporas",
+   "factSource": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo"
+  },
+  {
+   "id": "citiesbr-2",
+   "label": "Rio de Janeiro",
+   "detail": "Christ the Redeemer looks down on it",
+   "value": 6211223,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "In 1808 Portugal's royal court moved here, ruling an empire from a colony",
+   "factSource": "https://en.wikipedia.org/wiki/Rio_de_Janeiro"
+  },
+  {
+   "id": "citiesbr-3",
+   "label": "Brasília",
+   "detail": "The planned federal capital",
+   "value": 2817381,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Its plan is shaped like an aeroplane, with the main avenue as the fuselage",
+   "factSource": "https://en.wikipedia.org/wiki/Bras%C3%ADlia"
+  },
+  {
+   "id": "citiesbr-4",
+   "label": "Fortaleza",
+   "detail": "Capital of Ceará, on the northeast coast",
+   "value": 2428708,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "It's the Brazilian port closest to Europe, 5,608 km from Lisbon",
+   "factSource": "https://en.wikipedia.org/wiki/Fortaleza"
+  },
+  {
+   "id": "citiesbr-5",
+   "label": "Salvador",
+   "detail": "Capital of Bahia, on the Bay of All Saints",
+   "value": 2417678,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "It was colonial Brazil's first capital, founded by Tomé de Sousa",
+   "factSource": "https://en.wikipedia.org/wiki/Salvador,_Bahia"
+  },
+  {
+   "id": "citiesbr-6",
+   "label": "Belo Horizonte",
+   "detail": "Capital of Minas Gerais",
+   "value": 2315560,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Its planners borrowed ideas from the street plan of the US capital",
+   "factSource": "https://en.wikipedia.org/wiki/Belo_Horizonte"
+  },
+  {
+   "id": "citiesbr-7",
+   "label": "Manaus",
+   "detail": "Capital of Amazonas, in the rainforest",
+   "value": 2063689,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Rubber once made it South America's richest city, the Paris of the Tropics",
+   "factSource": "https://en.wikipedia.org/wiki/Manaus"
+  },
+  {
+   "id": "citiesbr-8",
+   "label": "Curitiba",
+   "detail": "Capital of Paraná, in the south",
+   "value": 1773718,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "The city sits on a plateau 932 m above sea level",
+   "factSource": "https://en.wikipedia.org/wiki/Curitiba"
+  },
+  {
+   "id": "citiesbr-9",
+   "label": "Recife",
+   "detail": "Capital of Pernambuco, a city of rivers",
+   "value": 1488920,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Called the Venice of Brazil, it has more than 50 bridges",
+   "factSource": "https://en.wikipedia.org/wiki/Recife"
+  },
+  {
+   "id": "citiesbr-10",
+   "label": "Goiânia",
+   "detail": "Capital of Goiás, south-west of Brasília",
+   "value": 1437366,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "It was built from scratch as a planned state capital, founded in 1933",
+   "factSource": "https://en.wikipedia.org/wiki/Goi%C3%A2nia"
+  },
+  {
+   "id": "citiesbr-11",
+   "label": "Porto Alegre",
+   "detail": "Capital of Rio Grande do Sul",
+   "value": 1332845,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "It pioneered participatory budgeting, letting residents decide spending",
+   "factSource": "https://en.wikipedia.org/wiki/Porto_Alegre"
+  },
+  {
+   "id": "citiesbr-12",
+   "label": "Belém",
+   "detail": "Capital of Pará, gateway to the Amazon",
+   "value": 1303403,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Known as the City of Mango Trees for the trees that line its streets",
+   "factSource": "https://en.wikipedia.org/wiki/Bel%C3%A9m"
+  },
+  {
+   "id": "citiesbr-13",
+   "label": "Guarulhos",
+   "detail": "Home of São Paulo's main international airport",
+   "value": 1291771,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Brazil's most populous city that isn't a state capital",
+   "factSource": "https://en.wikipedia.org/wiki/Guarulhos"
+  },
+  {
+   "id": "citiesbr-14",
+   "label": "Campinas",
+   "detail": "University and tech city near São Paulo",
+   "value": 1139047,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "The first Brazilian city to become a metropolis without being a capital",
+   "factSource": "https://pt.wikipedia.org/wiki/Campinas"
+  },
+  {
+   "id": "citiesbr-15",
+   "label": "São Luís",
+   "detail": "Capital of Maranhão, on an island",
+   "value": 1037775,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "The only Brazilian state capital founded by the French",
+   "factSource": "https://en.wikipedia.org/wiki/S%C3%A3o_Lu%C3%ADs,_Maranh%C3%A3o"
+  },
+  {
+   "id": "citiesbr-16",
+   "label": "Maceió",
+   "detail": "Capital of Alagoas, known for its beaches",
+   "value": 957916,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Its name comes from a Tupi word for a spring",
+   "factSource": "https://en.wikipedia.org/wiki/Macei%C3%B3"
+  },
+  {
+   "id": "citiesbr-17",
+   "label": "Campo Grande",
+   "detail": "City in Brazil's west, near the Pantanal",
+   "value": 898100,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "It became the capital of Mato Grosso do Sul in 1977",
+   "factSource": "https://en.wikipedia.org/wiki/Campo_Grande"
+  },
+  {
+   "id": "citiesbr-18",
+   "label": "Teresina",
+   "detail": "Capital of Piauí",
+   "value": 866300,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "The only Northeastern state capital that isn't on the coast",
+   "factSource": "https://en.wikipedia.org/wiki/Teresina"
+  },
+  {
+   "id": "citiesbr-19",
+   "label": "João Pessoa",
+   "detail": "Capital of Paraíba, on the Atlantic",
+   "value": 833932,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Ponta do Seixas, the easternmost point of the Americas, is in the city",
+   "factSource": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Pessoa,_Para%C3%ADba"
+  },
+  {
+   "id": "citiesbr-20",
+   "label": "São Bernardo do Campo",
+   "detail": "Part of São Paulo's ABC industrial region",
+   "value": 810729,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Its roots go back to the first Portuguese village built away from the coast",
+   "factSource": "https://pt.wikipedia.org/wiki/S%C3%A3o_Bernardo_do_Campo"
+  },
+  {
+   "id": "citiesbr-21",
+   "label": "Natal",
+   "detail": "Capital of Rio Grande do Norte, by the dunes",
+   "value": 751300,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Its name means Christmas, the day it was founded",
+   "factSource": "https://en.wikipedia.org/wiki/Natal,_Rio_Grande_do_Norte"
+  },
+  {
+   "id": "citiesbr-22",
+   "label": "Osasco",
+   "detail": "Industrial city just west of São Paulo",
+   "value": 728615,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "It was part of the city of São Paulo until it split off in 1962",
+   "factSource": "https://en.wikipedia.org/wiki/Osasco"
+  },
+  {
+   "id": "citiesbr-23",
+   "label": "Uberlândia",
+   "detail": "Inland city in western Minas Gerais",
+   "value": 713224,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "It was called São Pedro de Uberabinha until it was renamed",
+   "factSource": "https://en.wikipedia.org/wiki/Uberl%C3%A2ndia"
+  },
+  {
+   "id": "citiesbr-24",
+   "label": "São José dos Campos",
+   "detail": "Tech city in the Paraíba Valley",
+   "value": 697054,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Embraer, Boeing and Airbus all have research bases in its tech park",
+   "factSource": "https://en.wikipedia.org/wiki/S%C3%A3o_Jos%C3%A9_dos_Campos"
+  },
+  {
+   "id": "citiesbr-25",
+   "label": "Cuiabá",
+   "detail": "Capital of Mato Grosso",
+   "value": 650877,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "It lies close to the geographical centre of South America",
+   "factSource": "https://en.wikipedia.org/wiki/Cuiab%C3%A1"
+  },
+  {
+   "id": "citiesbr-26",
+   "label": "Joinville",
+   "detail": "Industrial city in northern Santa Catarina",
+   "value": 616317,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Home to the only Bolshoi Ballet school outside Russia",
+   "factSource": "https://pt.wikipedia.org/wiki/Joinville"
+  },
+  {
+   "id": "citiesbr-27",
+   "label": "Aracaju",
+   "detail": "Capital of Sergipe, on the coast",
+   "value": 602757,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "It took over from São Cristóvão as Sergipe's capital in 1855",
+   "factSource": "https://pt.wikipedia.org/wiki/Aracaju"
+  },
+  {
+   "id": "citiesbr-28",
+   "label": "Londrina",
+   "detail": "City in the north of Paraná",
+   "value": 555965,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Its name nods to London, as British settlers first explored the area",
+   "factSource": "https://en.wikipedia.org/wiki/Londrina"
+  },
+  {
+   "id": "citiesbr-29",
+   "label": "Juiz de Fora",
+   "detail": "Minas Gerais city near the Rio state border",
+   "value": 540756,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Its name translates roughly as 'outsider judge'",
+   "factSource": "https://en.wikipedia.org/wiki/Juiz_de_Fora"
+  },
+  {
+   "id": "citiesbr-30",
+   "label": "Florianópolis",
+   "detail": "Capital of Santa Catarina, mostly on an island",
+   "value": 537211,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Nicknamed the Island of Magic, it has 60 beaches",
+   "factSource": "https://en.wikipedia.org/wiki/Florian%C3%B3polis"
+  },
+  {
+   "id": "citiesbr-31",
+   "label": "Niterói",
+   "detail": "Across Guanabara Bay from Rio",
+   "value": 481749,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "It was founded by Arariboia, a chief of the Tupi people",
+   "factSource": "https://en.wikipedia.org/wiki/Niter%C3%B3i"
+  },
+  {
+   "id": "citiesbr-32",
+   "label": "Caxias do Sul",
+   "detail": "Hill city in the Serra Gaúcha",
+   "value": 463501,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Most of its early settlers were Italians from the Veneto region",
+   "factSource": "https://en.wikipedia.org/wiki/Caxias_do_Sul"
+  },
+  {
+   "id": "citiesbr-33",
+   "label": "Porto Velho",
+   "detail": "Capital of Rondônia, on the Madeira River",
+   "value": 460434,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Brazil's largest state capital by area",
+   "factSource": "https://en.wikipedia.org/wiki/Porto_Velho"
+  },
+  {
+   "id": "citiesbr-34",
+   "label": "Macapá",
+   "detail": "Capital of Amapá, on the Amazon",
+   "value": 442933,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "The equator runs right through the middle of the city",
+   "factSource": "https://en.wikipedia.org/wiki/Macap%C3%A1"
+  },
+  {
+   "id": "citiesbr-35",
+   "label": "Santos",
+   "detail": "Port city on São Paulo's coast",
+   "value": 418608,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Guinness lists its beachfront garden, over 5 km long, as the world's largest",
+   "factSource": "https://en.wikipedia.org/wiki/Santos,_S%C3%A3o_Paulo"
+  },
+  {
+   "id": "citiesbr-36",
+   "label": "Boa Vista",
+   "detail": "Capital of Roraima, in the far north",
+   "value": 413486,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "The only Brazilian state capital wholly north of the equator",
+   "factSource": "https://en.wikipedia.org/wiki/Boa_Vista,_Roraima"
+  },
+  {
+   "id": "citiesbr-37",
+   "label": "Maringá",
+   "detail": "Planned city in the north of Paraná",
+   "value": 409657,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "The Tropic of Capricorn passes through the city",
+   "factSource": "https://en.wikipedia.org/wiki/Maring%C3%A1"
+  },
+  {
+   "id": "citiesbr-38",
+   "label": "Petrolina",
+   "detail": "Pernambuco city on the São Francisco River",
+   "value": 386791,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "By area it's the largest municipality in Pernambuco",
+   "factSource": "https://en.wikipedia.org/wiki/Petrolina"
+  },
+  {
+   "id": "citiesbr-39",
+   "label": "Caruaru",
+   "detail": "City in Pernambuco's agreste region",
+   "value": 378048,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Its open-air fair is said to be the largest in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Caruaru"
+  },
+  {
+   "id": "citiesbr-40",
+   "label": "Rio Branco",
+   "detail": "Capital of Acre, in the far west",
+   "value": 364756,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Its name means White River",
+   "factSource": "https://en.wikipedia.org/wiki/Rio_Branco,_Acre"
+  },
+  {
+   "id": "citiesbr-41",
+   "label": "Blumenau",
+   "detail": "Santa Catarina city founded by Germans",
+   "value": 361261,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Named after its founder, Hermann Blumenau, a pharmacist",
+   "factSource": "https://en.wikipedia.org/wiki/Blumenau"
+  },
+  {
+   "id": "citiesbr-42",
+   "label": "Olinda",
+   "detail": "Colonial hill town next to Recife",
+   "value": 349976,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Its historic centre became a UNESCO World Heritage Site in 1982",
+   "factSource": "https://en.wikipedia.org/wiki/Olinda"
+  },
+  {
+   "id": "citiesbr-43",
+   "label": "Santarém",
+   "detail": "Pará city where the Tapajós meets the Amazon",
+   "value": 331942,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Its Alter do Chão beach is nicknamed the Caribbean of Brazil",
+   "factSource": "https://en.wikipedia.org/wiki/Santar%C3%A9m,_Par%C3%A1"
+  },
+  {
+   "id": "citiesbr-44",
+   "label": "Pelotas",
+   "detail": "Rio Grande do Sul city near Uruguay",
+   "value": 325685,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Its Fenadoce fair shows off sweets made from old Portuguese recipes",
+   "factSource": "https://en.wikipedia.org/wiki/Pelotas"
+  },
+  {
+   "id": "citiesbr-45",
+   "label": "Vitória",
+   "detail": "Capital of Espírito Santo, on an island",
+   "value": 322869,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Landfill has joined up many of the 50 or so islands it once had",
+   "factSource": "https://en.wikipedia.org/wiki/Vit%C3%B3ria,_Esp%C3%ADrito_Santo"
+  },
+  {
+   "id": "citiesbr-46",
+   "label": "Palmas",
+   "detail": "Capital of Tocantins",
+   "value": 302692,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "It was built from scratch on farmland, founded in 1990",
+   "factSource": "https://en.wikipedia.org/wiki/Palmas,_Tocantins"
+  },
+  {
+   "id": "citiesbr-47",
+   "label": "Foz do Iguaçu",
+   "detail": "Border city by the Iguaçu Falls",
+   "value": 285415,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "The falls nearby are made up of roughly 257 separate waterfalls",
+   "factSource": "https://en.wikipedia.org/wiki/Foz_do_Igua%C3%A7u"
+  },
+  {
+   "id": "citiesbr-48",
+   "label": "Petrópolis",
+   "detail": "Mountain town in Rio de Janeiro state",
+   "value": 278881,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_municipalities_in_Brazil_by_population",
+   "fact": "Named for Emperor Pedro II, it was the imperial summer retreat",
+   "factSource": "https://en.wikipedia.org/wiki/Petr%C3%B3polis"
+  },
+  {
+   "id": "citiesbr-49",
+   "label": "Porto Seguro",
+   "detail": "Beach town in the south of Bahia",
+   "value": 168326,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[2925303]",
+   "fact": "Cabral's Portuguese fleet first landed in this area in 1500",
+   "factSource": "https://en.wikipedia.org/wiki/Porto_Seguro"
+  },
+  {
+   "id": "citiesbr-50",
+   "label": "Balneário Camboriú",
+   "detail": "Seaside town of skyscrapers in Santa Catarina",
+   "value": 139155,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[4202008]",
+   "fact": "Its skyline has earned it the nickname 'Brazilian Dubai'",
+   "factSource": "https://en.wikipedia.org/wiki/Balne%C3%A1rio_Cambori%C3%BA"
+  },
+  {
+   "id": "citiesbr-51",
+   "label": "Parintins",
+   "detail": "Town on an island in the Amazon River",
+   "value": 96372,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[1303403]",
+   "fact": "Each June it hosts the Boi-Bumbá folklore festival",
+   "factSource": "https://en.wikipedia.org/wiki/Parintins"
+  },
+  {
+   "id": "citiesbr-52",
+   "label": "Ouro Preto",
+   "detail": "Baroque gold-rush town in Minas Gerais",
+   "value": 74821,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[3146107]",
+   "fact": "It was the capital of Minas Gerais until Belo Horizonte replaced it",
+   "factSource": "https://en.wikipedia.org/wiki/Ouro_Preto"
+  },
+  {
+   "id": "citiesbr-53",
+   "label": "Campos do Jordão",
+   "detail": "Mountain resort town in São Paulo state",
+   "value": 46974,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[3509700]",
+   "fact": "At 1,628 m, its town centre is the highest of any Brazilian municipality",
+   "factSource": "https://pt.wikipedia.org/wiki/Campos_do_Jord%C3%A3o"
+  },
+  {
+   "id": "citiesbr-54",
+   "label": "Paraty",
+   "detail": "Colonial port town on the Rio coast",
+   "value": 45243,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[3303807]",
+   "fact": "At some full-moon high tides the sea flows into its old streets",
+   "factSource": "https://en.wikipedia.org/wiki/Paraty"
+  },
+  {
+   "id": "citiesbr-55",
+   "label": "Gramado",
+   "detail": "Mountain town in the Serra Gaúcha",
+   "value": 40134,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[4309100]",
+   "fact": "About 7.9 million tourists visited it in 2025",
+   "factSource": "https://pt.wikipedia.org/wiki/Gramado"
+  },
+  {
+   "id": "citiesbr-56",
+   "label": "Pomerode",
+   "detail": "Small town in Santa Catarina",
+   "value": 34289,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[4213203]",
+   "fact": "Called Brazil's most German town; many residents speak German",
+   "factSource": "https://en.wikipedia.org/wiki/Pomerode"
+  },
+  {
+   "id": "citiesbr-57",
+   "label": "Bonito",
+   "detail": "Mato Grosso do Sul town of clear-water rivers",
+   "value": 23659,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[5002209]",
+   "fact": "It calls itself Brazil's ecotourism capital",
+   "factSource": "https://pt.wikipedia.org/wiki/Bonito_(Mato_Grosso_do_Sul)"
+  },
+  {
+   "id": "citiesbr-58",
+   "label": "Tiradentes",
+   "detail": "Colonial town in Minas Gerais",
+   "value": 7744,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/Tiradentes_(Minas_Gerais)",
+   "fact": "Once called São José del Rei, it was renamed after a national hero",
+   "factSource": "https://en.wikipedia.org/wiki/Tiradentes,_Minas_Gerais"
+  },
+  {
+   "id": "citiesbr-59",
+   "label": "Fernando de Noronha",
+   "detail": "Island group off Pernambuco",
+   "value": 3167,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://servicodados.ibge.gov.br/api/v3/agregados/4709/periodos/2022/variaveis/93?localidades=N6[2605459]",
+   "fact": "UNESCO lists it partly as a feeding ground for sharks and sea turtles",
+   "factSource": "https://en.wikipedia.org/wiki/Fernando_de_Noronha"
+  },
+  {
+   "id": "citiesbr-60",
+   "label": "Serra da Saudade",
+   "detail": "Farming municipality in central Minas Gerais",
+   "value": 833,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://pt.wikipedia.org/wiki/Serra_da_Saudade",
+   "fact": "It is the least populous municipality in all of Brazil"
+  }
+ ]
+}

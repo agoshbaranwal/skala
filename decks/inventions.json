@@ -411,7 +411,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "insulin"
+   "as": "insulin",
+   "fact": "Banting shared half his Nobel Prize money with his assistant Best",
+   "factSource": "https://en.wikipedia.org/wiki/Insulin"
   },
   {
    "id": "inventions-34",

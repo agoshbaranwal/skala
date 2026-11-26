@@ -22,7 +22,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "The title is a pun, as perros means dogs but can also mean misery",
+   "factSource": "https://en.wikipedia.org/wiki/Amores_perros"
   },
   {
    "id": "boxoffice-2",
@@ -35,7 +37,9 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "The casino painting copies the back of Kim Novak's head in Vertigo",
+   "factSource": "https://en.wikipedia.org/wiki/Run_Lola_Run"
   },
   {
    "id": "boxoffice-3",
@@ -48,7 +52,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Most of its actors really lived in Rio's favelas",
+   "factSource": "https://en.wikipedia.org/wiki/City_of_God_(2002_film)"
   },
   {
    "id": "boxoffice-4",
@@ -61,7 +67,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Researchers used its zombie outbreak to model how diseases spread",
+   "factSource": "https://en.wikipedia.org/wiki/Shaun_of_the_Dead"
   },
   {
    "id": "boxoffice-5",
@@ -74,7 +82,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Studio changes left seven different versions of the film",
+   "factSource": "https://en.wikipedia.org/wiki/Blade_Runner"
   },
   {
    "id": "boxoffice-6",
@@ -87,7 +97,9 @@
     "in": 3,
     "eu": 3,
     "us": 2
-   }
+   },
+   "fact": "Loosely based on the director's own life in a small Idaho town",
+   "factSource": "https://en.wikipedia.org/wiki/Napoleon_Dynamite"
   },
   {
    "id": "boxoffice-7",
@@ -100,7 +112,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its music draws on Indonesian gamelan and Japanese noh",
+   "factSource": "https://en.wikipedia.org/wiki/Akira_(1988_film)"
   },
   {
    "id": "boxoffice-8",
@@ -113,7 +127,9 @@
     "in": 3,
     "eu": 3,
     "us": 2
-   }
+   },
+   "fact": "The whole film was shot at a single Illinois high school",
+   "factSource": "https://en.wikipedia.org/wiki/The_Breakfast_Club"
   },
   {
    "id": "boxoffice-9",
@@ -126,7 +142,9 @@
     "in": 3,
     "eu": 3,
     "us": 2
-   }
+   },
+   "fact": "With it, Mahershala Ali became the first Muslim to win an acting Oscar",
+   "factSource": "https://en.wikipedia.org/wiki/Moonlight_(2016_film)"
   },
   {
    "id": "boxoffice-10",
@@ -139,7 +157,9 @@
     "in": 3,
     "eu": 3,
     "us": 2
-   }
+   },
+   "fact": "John Hughes wrote the script in less than a week",
+   "factSource": "https://en.wikipedia.org/wiki/Ferris_Bueller%27s_Day_Off"
   },
   {
    "id": "boxoffice-11",
@@ -166,7 +186,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Ryan Gosling's driver is never given a name",
+   "factSource": "https://en.wikipedia.org/wiki/Drive_(2011_film)"
   },
   {
    "id": "boxoffice-13",
@@ -179,20 +201,9 @@
     "in": 3,
     "eu": 3,
     "us": 2
-   }
-  },
-  {
-   "id": "boxoffice-14",
-   "label": "Bend It Like Beckham",
-   "detail": "2002 British football comedy",
-   "value": 92200000,
-   "source": "https://en.wikipedia.org/wiki/Bend_It_Like_Beckham",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   }
+   },
+   "fact": "A loose update of Jane Austen's 1815 novel Emma",
+   "factSource": "https://en.wikipedia.org/wiki/Clueless"
   },
   {
    "id": "boxoffice-15",
@@ -205,7 +216,9 @@
     "in": 2,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "The first Korean film of 2016 to pass 10 million cinemagoers",
+   "factSource": "https://en.wikipedia.org/wiki/Train_to_Busan"
   },
   {
    "id": "boxoffice-16",
@@ -218,7 +231,9 @@
     "in": 2,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its cast includes retired stars of 1970s Hong Kong action films",
+   "factSource": "https://en.wikipedia.org/wiki/Kung_Fu_Hustle"
   },
   {
    "id": "boxoffice-17",
@@ -231,7 +246,9 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "About 2,000 boys were considered before Jamie Bell got the part",
+   "factSource": "https://en.wikipedia.org/wiki/Billy_Elliot"
   },
   {
    "id": "boxoffice-18",
@@ -244,7 +261,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "The first non-English film to win the Oscar for visual effects",
+   "factSource": "https://en.wikipedia.org/wiki/Godzilla_Minus_One"
   },
   {
    "id": "boxoffice-19",
@@ -257,7 +276,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Jean Dujardin became the first French Best Actor Oscar winner",
+   "factSource": "https://en.wikipedia.org/wiki/The_Artist_(film)"
   },
   {
    "id": "boxoffice-20",
@@ -270,7 +291,9 @@
     "in": 3,
     "eu": 3,
     "us": 2
-   }
+   },
+   "fact": "Michelle Yeoh became the first Asian woman to win Best Actress",
+   "factSource": "https://en.wikipedia.org/wiki/Everything_Everywhere_All_at_Once"
   },
   {
    "id": "boxoffice-21",
@@ -283,7 +306,9 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "The role was first written for English actress Emily Watson",
+   "factSource": "https://en.wikipedia.org/wiki/Am%C3%A9lie"
   },
   {
    "id": "boxoffice-22",
@@ -296,7 +321,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Oren Peli wrote, directed, filmed and edited it himself",
+   "factSource": "https://en.wikipedia.org/wiki/Paranormal_Activity"
   },
   {
    "id": "boxoffice-23",
@@ -309,7 +336,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Ghibli shut its computer graphics team to focus on hand drawing",
+   "factSource": "https://en.wikipedia.org/wiki/Ponyo"
   },
   {
    "id": "boxoffice-24",
@@ -322,7 +351,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Its four stars spoke Mandarin with four different accents",
+   "factSource": "https://en.wikipedia.org/wiki/Crouching_Tiger,_Hidden_Dragon"
   },
   {
    "id": "boxoffice-25",
@@ -349,7 +380,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Shot in just eight days, with the actors improvising their lines",
+   "factSource": "https://en.wikipedia.org/wiki/The_Blair_Witch_Project"
   },
   {
    "id": "boxoffice-27",
@@ -362,7 +395,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "The first film not in English to win the Best Picture Oscar",
+   "factSource": "https://en.wikipedia.org/wiki/Parasite_(2019_film)"
   },
   {
    "id": "boxoffice-28",
@@ -375,7 +410,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Colin Firth took the role to poke fun at his own Mr Darcy",
+   "factSource": "https://en.wikipedia.org/wiki/Bridget_Jones%27s_Diary_(film)"
   },
   {
    "id": "boxoffice-29",
@@ -402,7 +439,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "The first anime in Berlin's main contest since Spirited Away",
+   "factSource": "https://en.wikipedia.org/wiki/Suzume"
   },
   {
    "id": "boxoffice-31",
@@ -415,7 +454,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Overseas audiences saw a cut with much of the Aussie slang replaced",
+   "factSource": "https://en.wikipedia.org/wiki/Crocodile_Dundee"
   },
   {
    "id": "boxoffice-33",
@@ -428,7 +469,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "The famous blue door was sold at auction for charity",
+   "factSource": "https://en.wikipedia.org/wiki/Notting_Hill_(film)"
   },
   {
    "id": "boxoffice-34",
@@ -441,7 +484,9 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "A. R. Rahman won two Oscars for its music, one for Jai Ho",
+   "factSource": "https://en.wikipedia.org/wiki/Slumdog_Millionaire"
   },
   {
    "id": "boxoffice-35",
@@ -454,7 +499,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Miyazaki based its heroine on a friend's ten-year-old daughter",
+   "factSource": "https://en.wikipedia.org/wiki/Spirited_Away"
   },
   {
    "id": "boxoffice-36",
@@ -467,7 +514,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Jordan's Wadi Rum desert stood in for the planet Arrakis",
+   "factSource": "https://en.wikipedia.org/wiki/Dune_(2021_film)"
   },
   {
    "id": "boxoffice-37",
@@ -480,7 +529,9 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Inspired by the true story of a wealthy man and his carer",
+   "factSource": "https://en.wikipedia.org/wiki/The_Intouchables"
   },
   {
    "id": "boxoffice-38",
@@ -521,7 +572,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Announced as Best Picture by mistake; the winner was Moonlight",
+   "factSource": "https://en.wikipedia.org/wiki/La_La_Land"
   },
   {
    "id": "boxoffice-41",
@@ -576,7 +629,9 @@
     "in": 3,
     "eu": 2,
     "us": 1
-   }
+   },
+   "fact": "Broadway's original Elphaba and Glinda have small roles in it",
+   "factSource": "https://en.wikipedia.org/wiki/Wicked_(2024_film)"
   },
   {
    "id": "boxoffice-45",
@@ -603,7 +658,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Jia Ling's first film as director, partly based on her own life",
+   "factSource": "https://en.wikipedia.org/wiki/Hi,_Mom_(2021_film)"
   },
   {
    "id": "boxoffice-47",
@@ -756,7 +813,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "First Hollywood film to make over $100 million in China in one day",
+   "factSource": "https://en.wikipedia.org/wiki/Zootopia_2"
   },
   {
    "id": "boxoffice-58",
@@ -797,7 +856,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Cameron wrote it in 1994, then waited for the technology to exist",
+   "factSource": "https://en.wikipedia.org/wiki/Avatar_(2009_film)"
   },
   {
    "id": "boxoffice-61",

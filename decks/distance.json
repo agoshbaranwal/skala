@@ -52,7 +52,9 @@
     "in": 2,
     "eu": 1,
     "us": 2
-   }
+   },
+   "fact": "In 1952 a double-decker bus jumped the gap as the bridge opened",
+   "factSource": "https://en.wikipedia.org/wiki/Tower_Bridge"
   },
   {
    "id": "distance-4",
@@ -96,7 +98,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Shanghai Tower"
+   "as": "the Shanghai Tower",
+   "fact": "Its glass skin twists as it rises, cutting wind loads by about 24%",
+   "factSource": "https://en.wikipedia.org/wiki/Shanghai_Tower"
   },
   {
    "id": "distance-7",
@@ -124,7 +128,9 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "It inspired Paradise Falls in the Pixar film Up",
+   "factSource": "https://en.wikipedia.org/wiki/Angel_Falls"
   },
   {
    "id": "distance-9",
@@ -138,7 +144,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "the Sydney Harbour Bridge"
+   "as": "the Sydney Harbour Bridge",
+   "fact": "On hot days the steel can lift the top of the arch by 18 cm",
+   "factSource": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
   },
   {
    "id": "distance-10",
@@ -152,7 +160,9 @@
     "eu": 2,
     "us": 1
    },
-   "as": "the Brooklyn Bridge"
+   "as": "the Brooklyn Bridge",
+   "fact": "In 1884 Jumbo led 21 elephants across it, easing doubts it was safe",
+   "factSource": "https://en.wikipedia.org/wiki/Brooklyn_Bridge"
   },
   {
    "id": "distance-11",
@@ -181,7 +191,9 @@
     "eu": 2,
     "us": 3
    },
-   "as": "the Circuit de Monaco"
+   "as": "the Circuit de Monaco",
+   "fact": "Nelson Piquet said racing it was like cycling round your living room",
+   "factSource": "https://en.wikipedia.org/wiki/Circuit_de_Monaco"
   },
   {
    "id": "distance-13",
@@ -195,7 +207,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Akashi Kaikyō Bridge"
+   "as": "the Akashi Kaikyō Bridge",
+   "fact": "The 1995 earthquake moved its towers apart, adding 1 m to its span",
+   "factSource": "https://en.wikipedia.org/wiki/Akashi_Kaiky%C5%8D_Bridge"
   },
   {
    "id": "distance-14",
@@ -208,7 +222,9 @@
     "in": 3,
     "eu": 1,
     "us": 2
-   }
+   },
+   "fact": "France and Italy have long disputed who owns its summit",
+   "factSource": "https://en.wikipedia.org/wiki/Mont_Blanc"
   },
   {
    "id": "distance-15",
@@ -236,7 +252,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Øresund Bridge"
+   "as": "the Øresund Bridge",
+   "fact": "It turns into a tunnel on a man-made island, to keep clear of planes",
+   "factSource": "https://en.wikipedia.org/wiki/%C3%98resund_Bridge"
   },
   {
    "id": "distance-17",
@@ -249,7 +267,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "George Everest, whose name it bears, opposed the honour",
+   "factSource": "https://en.wikipedia.org/wiki/Mount_Everest"
   },
   {
    "id": "distance-18",
@@ -262,7 +282,9 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "The first crew down reported a flatfish, which may have been a sea cucumber",
+   "factSource": "https://en.wikipedia.org/wiki/Challenger_Deep"
   },
   {
    "id": "distance-19",
@@ -276,7 +298,9 @@
     "eu": 2,
     "us": 3
    },
-   "as": "the Le Mans circuit"
+   "as": "the Le Mans circuit",
+   "fact": "Much of the lap is public road, open to traffic most of the year",
+   "factSource": "https://en.wikipedia.org/wiki/Circuit_de_la_Sarthe"
   },
   {
    "id": "distance-20",
@@ -289,7 +313,9 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "It's a public toll road, so anyone with a road-legal car can drive it",
+   "factSource": "https://en.wikipedia.org/wiki/N%C3%BCrburgring"
   },
   {
    "id": "distance-21",
@@ -303,7 +329,9 @@
     "eu": 2,
     "us": 3
    },
-   "as": "the Strait of Dover"
+   "as": "the Strait of Dover",
+   "fact": "Over 400 commercial ships pass through it every day",
+   "factSource": "https://en.wikipedia.org/wiki/Strait_of_Dover"
   },
   {
    "id": "distance-22",
@@ -362,7 +390,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Kármán line"
+   "as": "the Kármán line",
+   "fact": "The US military counts anyone who flies above 80 km as an astronaut",
+   "factSource": "https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_line"
   },
   {
    "id": "distance-26",
@@ -375,7 +405,9 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "It lies wholly in England and was never the border with Scotland",
+   "factSource": "https://en.wikipedia.org/wiki/Hadrian%27s_Wall"
   },
   {
    "id": "distance-27",
@@ -389,7 +421,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Danyang–Kunshan Grand Bridge"
+   "as": "the Danyang–Kunshan Grand Bridge",
+   "fact": "One stretch runs 9 km over open water across Yangcheng Lake",
+   "factSource": "https://en.wikipedia.org/wiki/Danyang%E2%80%93Kunshan_Grand_Bridge"
   },
   {
    "id": "distance-28",
@@ -448,7 +482,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "the Tokyo–Osaka bullet train"
+   "as": "the Tokyo–Osaka bullet train",
+   "fact": "In 2019 its trains ran late by an average of just 12 seconds",
+   "factSource": "https://en.wikipedia.org/wiki/T%C5%8Dkaid%C5%8D_Shinkansen"
   },
   {
    "id": "distance-32",
@@ -462,7 +498,9 @@
     "eu": 1,
     "us": 2
    },
-   "as": "the Seine"
+   "as": "the Seine",
+   "fact": "The city of Paris has owned the river's source in Burgundy since 1864",
+   "factSource": "https://en.wikipedia.org/wiki/Seine"
   },
   {
    "id": "distance-33",
@@ -476,7 +514,9 @@
     "eu": 1,
     "us": 2
    },
-   "as": "the Rhine"
+   "as": "the Rhine",
+   "fact": "Through an underground link, some Danube water ends up in the Rhine",
+   "factSource": "https://en.wikipedia.org/wiki/Rhine"
   },
   {
    "id": "distance-34",
@@ -490,7 +530,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "the Dubai to Mumbai flight"
+   "as": "the Dubai to Mumbai flight",
+   "fact": "Dubai's first runway, in 1960, was made of packed sand",
+   "factSource": "https://en.wikipedia.org/wiki/Dubai_International_Airport"
   },
   {
    "id": "distance-35",
@@ -504,7 +546,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "the Sydney to Auckland flight"
+   "as": "the Sydney to Auckland flight",
+   "fact": "Australians and New Zealanders call the Tasman Sea the Ditch",
+   "factSource": "https://en.wikipedia.org/wiki/Tasman_Sea"
   },
   {
    "id": "distance-36",
@@ -518,7 +562,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "the Ganges"
+   "as": "the Ganges",
+   "fact": "It ends in the world's largest delta, at the Bay of Bengal",
+   "factSource": "https://en.wikipedia.org/wiki/Ganges"
   },
   {
    "id": "distance-37",
@@ -532,7 +578,9 @@
     "eu": 1,
     "us": 2
    },
-   "as": "the Danube"
+   "as": "the Danube",
+   "fact": "It flows through or along the borders of 10 countries",
+   "factSource": "https://en.wikipedia.org/wiki/Danube"
   },
   {
    "id": "distance-38",
@@ -546,7 +594,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "the Moon's diameter"
+   "as": "the Moon's diameter",
+   "fact": "No other moon is so big compared with its planet",
+   "factSource": "https://en.wikipedia.org/wiki/Moon"
   },
   {
    "id": "distance-39",
@@ -560,7 +610,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Niger River"
+   "as": "the Niger River",
+   "fact": "Its source is only 240 km from the Atlantic, yet it flows inland",
+   "factSource": "https://en.wikipedia.org/wiki/Niger_River"
   },
   {
    "id": "distance-40",
@@ -574,7 +626,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "the London to New York flight"
+   "as": "the London to New York flight",
+   "fact": "New York's JFK airport was built on a golf course called Idlewild",
+   "factSource": "https://en.wikipedia.org/wiki/John_F._Kennedy_International_Airport"
   },
   {
    "id": "distance-41",
@@ -604,7 +658,9 @@
     "eu": 3,
     "us": 2
    },
-   "as": "the Trans-Canada Highway"
+   "as": "the Trans-Canada Highway",
+   "fact": "It crosses all ten provinces, starting at a Mile Zero sign in Victoria",
+   "factSource": "https://en.wikipedia.org/wiki/Trans-Canada_Highway"
   },
   {
    "id": "distance-43",
@@ -618,7 +674,9 @@
     "eu": 2,
     "us": 3
    },
-   "as": "the Trans-Siberian Railway"
+   "as": "the Trans-Siberian Railway",
+   "fact": "The line spans a record eight time zones",
+   "factSource": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway"
   },
   {
    "id": "distance-44",
@@ -646,7 +704,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "the Singapore to New York flight"
+   "as": "the Singapore to New York flight",
+   "fact": "Only seven of the A350-900ULR jets that fly it were ever built",
+   "factSource": "https://en.wikipedia.org/wiki/Longest_flights"
   },
   {
    "id": "distance-46",
@@ -660,7 +720,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "the London to Sydney flight"
+   "as": "the London to Sydney flight",
+   "fact": "In 1935 flying from London to Brisbane took about 12 and a half days",
+   "factSource": "https://en.wikipedia.org/wiki/Kangaroo_Route"
   },
   {
    "id": "distance-47",
@@ -689,7 +751,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Pan-American Highway"
+   "as": "the Pan-American Highway",
+   "fact": "A roadless stretch of marsh, the Darién Gap, breaks it in two",
+   "factSource": "https://en.wikipedia.org/wiki/Pan-American_Highway"
   },
   {
    "id": "distance-49",
@@ -703,7 +767,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "geostationary orbit"
+   "as": "geostationary orbit",
+   "fact": "The first one, Syncom 3, beamed the Olympics live from Japan to America",
+   "factSource": "https://en.wikipedia.org/wiki/Geostationary_orbit"
   },
   {
    "id": "distance-50",
@@ -716,7 +782,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Earth bulges, so it's about 43 km wider across the equator than the poles",
+   "factSource": "https://en.wikipedia.org/wiki/Earth"
   },
   {
    "id": "distance-51",
@@ -729,7 +797,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Its Great Red Spot storm is larger than the whole Earth",
+   "factSource": "https://en.wikipedia.org/wiki/Jupiter"
   },
   {
    "id": "distance-52",
@@ -742,7 +812,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "About 59% of the Moon's surface can be seen from Earth",
+   "factSource": "https://en.wikipedia.org/wiki/Moon"
   },
   {
    "id": "distance-53",
@@ -756,7 +828,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "the Sun's diameter"
+   "as": "the Sun's diameter",
+   "fact": "The Sun is the roundest natural object ever measured",
+   "factSource": "https://en.wikipedia.org/wiki/Sun"
   },
   {
    "id": "distance-56",
@@ -783,7 +857,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Jupiter is two and a half times as massive as all the other planets combined",
+   "factSource": "https://en.wikipedia.org/wiki/Jupiter"
   },
   {
    "id": "distance-58",
@@ -796,7 +872,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Saturn is the only planet less dense than water",
+   "factSource": "https://en.wikipedia.org/wiki/Saturn"
   },
   {
    "id": "distance-59",
@@ -809,7 +887,9 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Neptune was found by maths before anyone spotted it in a telescope",
+   "factSource": "https://en.wikipedia.org/wiki/Neptune"
   },
   {
    "id": "distance-60",
@@ -822,7 +902,9 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "An 11-year-old schoolgirl in Oxford suggested the name Pluto",
+   "factSource": "https://en.wikipedia.org/wiki/Pluto"
   },
   {
    "id": "distance-61",

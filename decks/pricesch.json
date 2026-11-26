@@ -1,0 +1,899 @@
+{
+ "id": "pricesch",
+ "name": "Prices in Switzerland",
+ "group": "Everyday things",
+ "property": "Price",
+ "top": "Most expensive",
+ "bottom": "Cheapest",
+ "format": {
+  "currency": "CHF",
+  "sig": 4,
+  "compactFrom": 1000000
+ },
+ "scope": "Swiss prices, Nov 2026, with VAT",
+ "only": [
+  "ch"
+ ],
+ "daily": false,
+ "added": "2026-11-27",
+ "cards": [
+  {
+   "id": "pricesch-1",
+   "label": "B-Post stamp",
+   "detail": "Slower standard letter, sent within Switzerland",
+   "value": 1,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://www.post.ch/de/briefe-versenden/briefe-inland",
+   "fact": "Zurich's first stamps of 1843 were the world's second, after the Penny Black",
+   "factSource": "https://en.wikipedia.org/wiki/Postage_stamps_and_postal_history_of_Switzerland"
+  },
+  {
+   "id": "pricesch-2",
+   "label": "A-Post stamp",
+   "detail": "Fast standard letter up to 100 g, within Switzerland",
+   "value": 1.2,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://www.post.ch/de/briefe-versenden/briefe-inland",
+   "fact": "Switzerland brought in postcodes in 1964, third after Germany and the US",
+   "factSource": "https://en.wikipedia.org/wiki/Postal_codes_in_Switzerland_and_Liechtenstein"
+  },
+  {
+   "id": "pricesch-3",
+   "label": "A-Post Midi letter",
+   "detail": "Thicker letter, over 100 g and up to 500 g",
+   "value": 1.7,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.post.ch/de/briefe-versenden/briefe-inland",
+   "fact": "Sent by the slower B-Post, the same letter costs CHF 1.40"
+  },
+  {
+   "id": "pricesch-4",
+   "label": "Letter abroad",
+   "detail": "Standard letter up to 20 g, sent from Switzerland",
+   "value": 1.9,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.post.ch/de/briefe-versenden/briefe-ausland",
+   "fact": "A standard letter abroad may be at most 5 mm thick"
+  },
+  {
+   "id": "pricesch-5",
+   "label": "A-Post large letter",
+   "detail": "Letter up to B4 size and up to 1 kg",
+   "value": 2.5,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.post.ch/de/briefe-versenden/briefe-inland",
+   "fact": "Sent by B-Post, a large letter costs CHF 2"
+  },
+  {
+   "id": "pricesch-6",
+   "label": "Letter abroad, up to 50 g",
+   "detail": "A heavier standard letter sent from Switzerland",
+   "value": 3.1,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.post.ch/de/briefe-versenden/briefe-ausland",
+   "fact": "Letters abroad are exempt from Swiss VAT"
+  },
+  {
+   "id": "pricesch-7",
+   "label": "Heavy letter abroad",
+   "detail": "Standard letter up to 100 g, sent from Switzerland",
+   "value": 4.3,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.post.ch/de/briefe-versenden/briefe-ausland",
+   "fact": "It may measure at most 25 by 17.6 cm"
+  },
+  {
+   "id": "pricesch-8",
+   "label": "Registered letter",
+   "detail": "Swiss Post Einschreiben, sent within Switzerland",
+   "value": 5.8,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://www.post.ch/de/briefe-versenden/einschreiben",
+   "fact": "If it isn't ready to send, the post office charges a franc more"
+  },
+  {
+   "id": "pricesch-9",
+   "label": "Einstein House ticket",
+   "detail": "One adult, his old flat in Bern's old town",
+   "value": 8,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.einstein-bern.ch/",
+   "fact": "Einstein rented this flat from 1903 to 1905"
+  },
+  {
+   "id": "pricesch-10",
+   "label": "PostPac Economy, small",
+   "detail": "Swiss Post parcel up to 2 kg, the slower service",
+   "value": 9,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.post.ch/de/pakete-versenden/pakete-inland",
+   "fact": "Printing the label online takes CHF 1.50 off the price"
+  },
+  {
+   "id": "pricesch-11",
+   "label": "PostPac Priority, small",
+   "detail": "Swiss Post parcel up to 2 kg, the faster service",
+   "value": 10.5,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.post.ch/de/pakete-versenden/pakete-inland",
+   "fact": "Swiss Post's parcel prices all include VAT"
+  },
+  {
+   "id": "pricesch-12",
+   "label": "Swiss National Museum",
+   "detail": "One adult, the Landesmuseum in Zurich",
+   "value": 13,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.landesmuseum.ch/tickets",
+   "fact": "Its castle-like building by Gustav Gull opened in 1898",
+   "factSource": "https://en.wikipedia.org/wiki/Swiss_National_Museum"
+  },
+  {
+   "id": "pricesch-13",
+   "label": "Netflix, cheapest plan",
+   "detail": "One month of its lowest-priced plan",
+   "value": 14.9,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.netflix.com/ch/",
+   "fact": "Netflix came to Switzerland in September 2014",
+   "factSource": "https://en.wikipedia.org/wiki/Netflix"
+  },
+  {
+   "id": "pricesch-14",
+   "label": "Spotify Premium",
+   "detail": "One month for one person",
+   "value": 15.95,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.spotify.com/ch-de/premium/",
+   "fact": "The Duo plan for two people costs CHF 21.95 a month"
+  },
+  {
+   "id": "pricesch-15",
+   "label": "Lindt Home of Chocolate",
+   "detail": "One adult, the chocolate museum in Kilchberg",
+   "value": 17,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.lindt-home-of-chocolate.com/de/",
+   "fact": "Its chocolate fountain is over nine metres tall"
+  },
+  {
+   "id": "pricesch-16",
+   "label": "Planetarium show, Lucerne",
+   "detail": "One adult, at the Swiss Museum of Transport",
+   "value": 18,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.verkehrshaus.ch/",
+   "fact": "The museum added its planetarium in 1969",
+   "factSource": "https://en.wikipedia.org/wiki/Swiss_Museum_of_Transport"
+  },
+  {
+   "id": "pricesch-17",
+   "label": "PostPac Priority, heavy",
+   "detail": "Swiss Post parcel up to 30 kg, the faster service",
+   "value": 22.5,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.post.ch/de/pakete-versenden/pakete-inland",
+   "fact": "The slower Economy service costs CHF 21 for the same parcel"
+  },
+  {
+   "id": "pricesch-18",
+   "label": "Kunsthaus Zürich ticket",
+   "detail": "One adult, the collection and small shows",
+   "value": 24,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.kunsthaus.ch/besuch-planen/besucherinfos/",
+   "fact": "By floor area it's the biggest art museum in Switzerland",
+   "factSource": "https://en.wikipedia.org/wiki/Kunsthaus_Z%C3%BCrich"
+  },
+  {
+   "id": "pricesch-19",
+   "label": "Victorinox Spartan",
+   "detail": "The classic red Swiss Army pocket knife",
+   "value": 25,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.victorinox.com/ch/de/Produkte/Schweizer-Taschenmesser/Mittlere-Taschenmesser/Spartan/p/1.3603",
+   "fact": "Victorinox began supplying the Swiss Army in the 1890s",
+   "factSource": "https://en.wikipedia.org/wiki/Victorinox"
+  },
+  {
+   "id": "pricesch-20",
+   "label": "Spotify Premium Family",
+   "detail": "One month for a whole household",
+   "value": 26.95,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www.spotify.com/ch-de/premium/",
+   "fact": "Students pay CHF 8.95 a month"
+  },
+  {
+   "id": "pricesch-21",
+   "label": "SBB Junior-Karte",
+   "detail": "A year of free train travel for a child with a parent",
+   "value": 30,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://sbb.ch/de/angebote/junior-karte",
+   "fact": "From the third child on, parents get it free"
+  },
+  {
+   "id": "pricesch-22",
+   "label": "Kunsthaus with a big show",
+   "detail": "One adult, the collection plus a major exhibition",
+   "value": 31,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.kunsthaus.ch/besuch-planen/besucherinfos/",
+   "fact": "Its first building, by Karl Moser and Robert Curjel, opened in 1910",
+   "factSource": "https://en.wikipedia.org/wiki/Kunsthaus_Z%C3%BCrich"
+  },
+  {
+   "id": "pricesch-23",
+   "label": "Swiss Museum of Transport",
+   "detail": "One adult, the museum in Lucerne",
+   "value": 37,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://www.verkehrshaus.ch/",
+   "fact": "It calls itself the most visited museum in Switzerland"
+  },
+  {
+   "id": "pricesch-24",
+   "label": "Motorway vignette",
+   "detail": "A year on Swiss motorways for one car",
+   "value": 40,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://www.bazg.admin.ch/de/schweizer-autobahnvignette-gebuehr-zwei-arten",
+   "fact": "Each vignette is valid for 14 months, from December to January"
+  },
+  {
+   "id": "pricesch-25",
+   "label": "Säntis cable car",
+   "detail": "Return trip from Schwägalp, one adult",
+   "value": 50,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://saentisbahn.ch/erlebnis/schwebebahn/preise-angebote/",
+   "fact": "On a clear day you can see six countries from the top",
+   "factSource": "https://en.wikipedia.org/wiki/S%C3%A4ntis"
+  },
+  {
+   "id": "pricesch-26",
+   "label": "IKEA Billy bookcase",
+   "detail": "White, 80 cm wide and 202 cm tall",
+   "value": 59.95,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://www.ikea.com/ch/de/p/billy-buecherregal-weiss-00263850/",
+   "fact": "IKEA had sold over 140 million Billy bookcases by 2023",
+   "factSource": "https://en.wikipedia.org/wiki/Billy_(bookcase)"
+  },
+  {
+   "id": "pricesch-27",
+   "label": "Swatch Clearly Gent",
+   "detail": "A plain Swatch with a see-through case",
+   "value": 75,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://www.swatch.com/de-ch/clearly-gent-so28k100-s06/SO28K100-S06.html",
+   "fact": "The first twelve Swatch models came out in Zurich in March 1983",
+   "factSource": "https://en.wikipedia.org/wiki/Swatch"
+  },
+  {
+   "id": "pricesch-28",
+   "label": "Rigi day pass",
+   "detail": "One adult, all the Rigi mountain railways",
+   "value": 84,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.rigi.ch/informieren/preise",
+   "fact": "The Rigi is home to Europe's first mountain railway",
+   "factSource": "https://www.rigi.ch/"
+  },
+  {
+   "id": "pricesch-29",
+   "label": "Victorinox SwissChamp",
+   "detail": "The big red Swiss Army knife",
+   "value": 95,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.victorinox.com/ch/de/Produkte/Schweizer-Taschenmesser/Grosse-Taschenmesser/SwissChamp/p/1.6795",
+   "fact": "It packs 33 functions into one knife"
+  },
+  {
+   "id": "pricesch-30",
+   "label": "Pilatus Golden Round Trip",
+   "detail": "Boat, cogwheel railway and cable car from Lucerne",
+   "value": 119.8,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://pilatus.ch/bahnen/bahnpreise",
+   "fact": "Its cogwheel railway is the steepest in the world",
+   "factSource": "https://www.pilatus.ch/"
+  },
+  {
+   "id": "pricesch-31",
+   "label": "Golden Round Trip, 1st class",
+   "detail": "The Pilatus round trip with a first-class boat ride",
+   "value": 136.8,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://pilatus.ch/bahnen/bahnpreise",
+   "fact": "The round trip only runs from May to October"
+  },
+  {
+   "id": "pricesch-32",
+   "label": "Halbtax renewal",
+   "detail": "A year of half-price fares, renewed on time",
+   "value": 170,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://sbb.ch/de/angebote/halbtax",
+   "fact": "From 13 December 2026 a renewal costs CHF 175"
+  },
+  {
+   "id": "pricesch-33",
+   "label": "Halbtax",
+   "detail": "A year of half-price fares, bought new",
+   "value": 190,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://sbb.ch/de/angebote/halbtax",
+   "fact": "It rises to CHF 195 on 13 December 2026"
+  },
+  {
+   "id": "pricesch-34",
+   "label": "AirPods Pro 3",
+   "detail": "Apple's noise-cancelling earbuds",
+   "value": 219,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.apple.com/ch-de/shop/buy-airpods/airpods-pro-3",
+   "fact": "This model added a heart-rate sensor and live translation",
+   "factSource": "https://en.wikipedia.org/wiki/AirPods_Pro"
+  },
+  {
+   "id": "pricesch-35",
+   "label": "Apple Watch SE 3",
+   "detail": "Apple's cheaper smartwatch, cheapest version",
+   "value": 229,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.apple.com/ch-de/shop/buy-watch/apple-watch",
+   "fact": "The first Apple Watch SE came out in 2020",
+   "factSource": "https://en.wikipedia.org/wiki/Apple_Watch_SE"
+  },
+  {
+   "id": "pricesch-36",
+   "label": "Freitag F11 Lassie",
+   "detail": "Small Freitag shoulder bag",
+   "value": 245,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.freitag.ch/de_CH/products/f11-lassie",
+   "fact": "Freitag began in Zurich in 1993 with bags made from old truck tarpaulins",
+   "factSource": "https://www.freitag.ch/de_CH"
+  },
+  {
+   "id": "pricesch-37",
+   "label": "SERAFE fee",
+   "detail": "Radio and TV fee for one household, a year",
+   "value": 335,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://www.serafe.ch/de/",
+   "fact": "It drops to CHF 312 a year from January 2027"
+  },
+  {
+   "id": "pricesch-38",
+   "label": "Apple Watch Series 12",
+   "detail": "Apple's main smartwatch, cheapest version",
+   "value": 369,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.apple.com/ch-de/shop/buy-watch/apple-watch",
+   "fact": "The first Apple Watch went on sale in April 2015",
+   "factSource": "https://en.wikipedia.org/wiki/Apple_Watch"
+  },
+  {
+   "id": "pricesch-39",
+   "label": "iPad",
+   "detail": "Apple's basic tablet, 128 GB, Wi-Fi",
+   "value": 429,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.apple.com/ch-de/shop/buy-ipad/ipad",
+   "fact": "Over 670 million iPads had been sold by 2022",
+   "factSource": "https://en.wikipedia.org/wiki/IPad"
+  },
+  {
+   "id": "pricesch-40",
+   "label": "Tissot PRX automatic",
+   "detail": "Tissot's steel watch, 40 mm, self-winding",
+   "value": 685,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.tissotwatches.com/de-ch/T1374071104100.html",
+   "fact": "Once wound, it runs for up to 80 hours"
+  },
+  {
+   "id": "pricesch-41",
+   "label": "iPhone 17",
+   "detail": "Apple's standard phone, 256 GB",
+   "value": 899,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.apple.com/ch-de/shop/buy-iphone/iphone-17",
+   "fact": "It's the first non-Pro iPhone with a 120 Hz screen",
+   "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
+  },
+  {
+   "id": "pricesch-42",
+   "label": "Longines HydroConquest",
+   "detail": "Longines dive watch, cheapest version",
+   "value": 1250,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.longines.com/de-ch/watches/conquest/hydroconquest",
+   "fact": "Its winged hourglass logo is the oldest unchanged trademark at WIPO",
+   "factSource": "https://en.wikipedia.org/wiki/Longines"
+  },
+  {
+   "id": "pricesch-43",
+   "label": "Thermomix TM7",
+   "detail": "Vorwerk's cook-and-blend kitchen machine",
+   "value": 1699,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://vorwerk.ch/thermomix-tm7/",
+   "fact": "Most Thermomix machines are made in France, not Germany",
+   "factSource": "https://en.wikipedia.org/wiki/Thermomix"
+  },
+  {
+   "id": "pricesch-44",
+   "label": "iPhone Duo",
+   "detail": "Apple's newest phone, cheapest version",
+   "value": 1999,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.apple.com/ch-de/shop/buy-iphone/iphone-duo",
+   "fact": "It's Apple's first foldable phone, out in October 2026",
+   "factSource": "https://en.wikipedia.org/wiki/IPhone_Duo"
+  },
+  {
+   "id": "pricesch-45",
+   "label": "Oris Aquis Date",
+   "detail": "Oris's steel diving watch",
+   "value": 2400,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.oris.ch/de/",
+   "fact": "Oris was founded in Hölstein in 1904",
+   "factSource": "https://en.wikipedia.org/wiki/Oris_SA"
+  },
+  {
+   "id": "pricesch-46",
+   "label": "GA travelcard, 2nd class",
+   "detail": "A year of unlimited travel on Swiss public transport",
+   "value": 3995,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://sbb.ch/de/angebote/ga",
+   "fact": "The GA travelcard dates back to 1898",
+   "factSource": "https://de.wikipedia.org/wiki/Generalabonnement"
+  },
+  {
+   "id": "pricesch-47",
+   "label": "Omega Speedmaster Moonwatch",
+   "detail": "Omega's steel chronograph, cheapest version",
+   "value": 6600,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.omegawatches.com/de-ch/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001001",
+   "fact": "Buzz Aldrin's Speedmaster was the first watch worn on the Moon",
+   "factSource": "https://en.wikipedia.org/wiki/Omega_Speedmaster"
+  },
+  {
+   "id": "pricesch-48",
+   "label": "Breitling Navitimer B01 43",
+   "detail": "Pilot's chronograph with a slide-rule bezel",
+   "value": 8750,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.breitling.com/ch-de/watches/navitimer/navitimer-b01-chronograph-43-my22/AB0138211B1P1/",
+   "fact": "The Navitimer first came out in 1954",
+   "factSource": "https://en.wikipedia.org/wiki/Breitling_Navitimer"
+  },
+  {
+   "id": "pricesch-49",
+   "label": "Dacia Sandero",
+   "detail": "Small car, cheapest version",
+   "value": 15390,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://de.dacia.ch/",
+   "fact": "It has been Europe's best-selling car several years running",
+   "factSource": "https://en.wikipedia.org/wiki/Dacia_Sandero"
+  },
+  {
+   "id": "pricesch-50",
+   "label": "Dacia Spring",
+   "detail": "Small electric car, cheapest version",
+   "value": 16790,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://de.dacia.ch/",
+   "fact": "The first Springs were built in China, sold from March 2021",
+   "factSource": "https://en.wikipedia.org/wiki/Dacia_Spring"
+  },
+  {
+   "id": "pricesch-51",
+   "label": "Toyota Aygo X",
+   "detail": "Toyota's smallest car, cheapest version",
+   "value": 20900,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://de.toyota.ch/",
+   "fact": "It's built at Toyota's plant in Kolín, Czech Republic",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Aygo_X"
+  },
+  {
+   "id": "pricesch-52",
+   "label": "VW ID. Polo",
+   "detail": "VW's small electric car, cheapest version",
+   "value": 24900,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.volkswagen.ch/de.html",
+   "fact": "It's built near Barcelona and was unveiled in April 2026",
+   "factSource": "https://en.wikipedia.org/wiki/Volkswagen_ID._Polo"
+  },
+  {
+   "id": "pricesch-53",
+   "label": "Toyota Yaris",
+   "detail": "Toyota's small hybrid car, cheapest version",
+   "value": 26400,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://de.toyota.ch/neuwagen-kaufen/yaris",
+   "fact": "The Yaris replaced the Starlet in 1999",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Yaris"
+  },
+  {
+   "id": "pricesch-54",
+   "label": "Toyota Corolla",
+   "detail": "Toyota's compact hybrid hatchback, cheapest version",
+   "value": 31900,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://de.toyota.ch/",
+   "fact": "Since 1997 it has been the best-selling car name of all time",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Corolla"
+  },
+  {
+   "id": "pricesch-55",
+   "label": "VW ID.3 Neo",
+   "detail": "VW's electric compact car, cheapest version",
+   "value": 34800,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.volkswagen.ch/de.html",
+   "fact": "It's the revamped ID.3, renamed Neo in April 2026",
+   "factSource": "https://en.wikipedia.org/wiki/Volkswagen_ID.3"
+  },
+  {
+   "id": "pricesch-56",
+   "label": "Toyota Corolla Cross",
+   "detail": "Toyota's compact hybrid SUV, cheapest version",
+   "value": 38200,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://de.toyota.ch/",
+   "fact": "Toyota has sold cars called Corolla since 1966",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Corolla"
+  },
+  {
+   "id": "pricesch-57",
+   "label": "Toyota RAV4",
+   "detail": "Toyota's mid-size hybrid SUV, cheapest version",
+   "value": 44900,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://de.toyota.ch/neuwagen-kaufen/rav4",
+   "fact": "Its name stands for Recreational Active Vehicle with 4-wheel drive",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_RAV4"
+  },
+  {
+   "id": "pricesch-58",
+   "label": "Toyota Hilux",
+   "detail": "Toyota's pickup truck, cheapest version",
+   "value": 53900,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://de.toyota.ch/neuwagen-kaufen/hilux",
+   "fact": "The first Hilux was built in March 1968",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Hilux"
+  },
+  {
+   "id": "pricesch-59",
+   "label": "Toyota Land Cruiser",
+   "detail": "Toyota's big off-roader, cheapest version",
+   "value": 74900,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://de.toyota.ch/neuwagen-kaufen/land-cruiser",
+   "fact": "Made since 1951, it's Toyota's longest-running model line",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Land_Cruiser"
+  },
+  {
+   "id": "pricesch-60",
+   "label": "Porsche Carrera",
+   "detail": "The basic 911 sports car, as a coupé",
+   "value": 152000,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://configurator.porsche.com/de-CH/mode/model/9921B2",
+   "fact": "The 911 was first sold as the Porsche 901",
+   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
+  }
+ ]
+}

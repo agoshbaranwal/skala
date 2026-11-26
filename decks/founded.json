@@ -21,7 +21,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Local legend says Mozart and Christopher Columbus ate here",
+   "factSource": "https://en.wikipedia.org/wiki/St._Peter_Stiftskulinarium"
   },
   {
    "id": "founded-2",
@@ -35,7 +37,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the University of al-Qarawiyyin"
+   "as": "the University of al-Qarawiyyin",
+   "fact": "It was founded by a woman, Fatima al-Fihri",
+   "factSource": "https://en.wikipedia.org/wiki/University_of_al-Qarawiyyin"
   },
   {
    "id": "founded-3",
@@ -49,7 +53,9 @@
     "eu": 2,
     "us": 3
    },
-   "as": "the Royal Mint"
+   "as": "the Royal Mint",
+   "fact": "Isaac Newton was its warden and fought coin counterfeiters",
+   "factSource": "https://en.wikipedia.org/wiki/Royal_Mint"
   },
   {
    "id": "founded-4",
@@ -62,7 +68,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Early students also learned to work out the phases of the moon",
+   "factSource": "https://en.wikipedia.org/wiki/Al-Azhar_University"
   },
   {
    "id": "founded-5",
@@ -76,7 +84,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Weihenstephan Brewery"
+   "as": "the Weihenstephan Brewery",
+   "fact": "The document behind its founding date is thought to be a forgery",
+   "factSource": "https://en.wikipedia.org/wiki/Weihenstephan_Brewery"
   },
   {
    "id": "founded-6",
@@ -90,7 +100,9 @@
     "eu": 2,
     "us": 3
    },
-   "as": "the University of Bologna"
+   "as": "the University of Bologna",
+   "fact": "Saw the first woman to earn a university degree and teach at one",
+   "factSource": "https://en.wikipedia.org/wiki/University_of_Bologna"
   },
   {
    "id": "founded-7",
@@ -104,7 +116,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "the University of Oxford"
+   "as": "the University of Oxford",
+   "fact": "It grew fast after Henry II barred English students from Paris",
+   "factSource": "https://en.wikipedia.org/wiki/University_of_Oxford"
   },
   {
    "id": "founded-8",
@@ -133,7 +147,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the University of Coimbra"
+   "as": "the University of Coimbra",
+   "fact": "It switched between Lisbon and Coimbra more than once",
+   "factSource": "https://en.wikipedia.org/wiki/University_of_Coimbra"
   },
   {
    "id": "founded-10",
@@ -146,7 +162,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Albert Einstein was one of its professors",
+   "factSource": "https://en.wikipedia.org/wiki/Charles_University"
   },
   {
    "id": "founded-11",
@@ -159,7 +177,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Named after Sébastien Artois, who bought the brewery in 1717",
+   "factSource": "https://en.wikipedia.org/wiki/Stella_Artois"
   },
   {
    "id": "founded-12",
@@ -172,7 +192,9 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "33 Nobel Prize winners have links to the university",
+   "factSource": "https://en.wikipedia.org/wiki/Heidelberg_University"
   },
   {
    "id": "founded-13",
@@ -185,7 +207,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Often called the oldest bank in the world still running",
+   "factSource": "https://en.wikipedia.org/wiki/Banca_Monte_dei_Paschi_di_Siena"
   },
   {
    "id": "founded-14",
@@ -199,7 +223,9 @@
     "eu": 1,
     "us": 2
    },
-   "as": "the Vatican Museums"
+   "as": "the Vatican Museums",
+   "fact": "The museums began with a single marble statue, the Laocoön",
+   "factSource": "https://en.wikipedia.org/wiki/Vatican_Museums"
   },
   {
    "id": "founded-15",
@@ -213,7 +239,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the University of San Marcos"
+   "as": "the University of San Marcos",
+   "fact": "Nobel-winning novelist Mario Vargas Llosa studied here",
+   "factSource": "https://en.wikipedia.org/wiki/National_University_of_San_Marcos"
   },
   {
    "id": "founded-16",
@@ -226,7 +254,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Said to be the city's reward for holding out against a Spanish siege",
+   "factSource": "https://en.wikipedia.org/wiki/Leiden_University"
   },
   {
    "id": "founded-17",
@@ -239,7 +269,9 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Queen Elizabeth I founded it with a royal charter",
+   "factSource": "https://en.wikipedia.org/wiki/Trinity_College_Dublin"
   },
   {
    "id": "founded-18",
@@ -253,7 +285,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the University of Santo Tomas"
+   "as": "the University of Santo Tomas",
+   "fact": "It holds the oldest surviving university charter in Asia",
+   "factSource": "https://en.wikipedia.org/wiki/University_of_Santo_Tomas"
   },
   {
    "id": "founded-19",
@@ -281,7 +315,9 @@
     "eu": 3,
     "us": 2
    },
-   "as": "the Hudson's Bay Company"
+   "as": "the Hudson's Bay Company",
+   "fact": "Its charter once gave it sole trading rights over most of central Canada",
+   "factSource": "https://en.wikipedia.org/wiki/Hudson%27s_Bay_Company"
   },
   {
    "id": "founded-21",
@@ -295,7 +331,9 @@
     "eu": 1,
     "us": 2
    },
-   "as": "the Bank of England"
+   "as": "the Bank of England",
+   "fact": "Only Sweden's central bank is older",
+   "factSource": "https://en.wikipedia.org/wiki/Bank_of_England"
   },
   {
    "id": "founded-22",
@@ -308,7 +346,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "A 1987 merger with Louis Vuitton made it part of LVMH",
+   "factSource": "https://en.wikipedia.org/wiki/Mo%C3%ABt_%26_Chandon"
   },
   {
    "id": "founded-23",
@@ -351,7 +391,9 @@
     "eu": 2,
     "us": 3
    },
-   "as": "the Hermitage Museum"
+   "as": "the Hermitage Museum",
+   "fact": "Holds the largest collection of paintings in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Hermitage_Museum"
   },
   {
    "id": "founded-26",
@@ -379,7 +421,9 @@
     "in": 3,
     "eu": 1,
     "us": 3
-   }
+   },
+   "fact": "Peugeot won America's Indianapolis 500 three times by 1919",
+   "factSource": "https://en.wikipedia.org/wiki/Peugeot"
   },
   {
    "id": "founded-28",
@@ -393,7 +437,9 @@
     "eu": 2,
     "us": 3
    },
-   "as": "the Prado Museum"
+   "as": "the Prado Museum",
+   "fact": "Goya is the artist with the most works in its collection",
+   "factSource": "https://en.wikipedia.org/wiki/Museo_del_Prado"
   },
   {
    "id": "founded-29",
@@ -407,7 +453,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the University of Cape Town"
+   "as": "the University of Cape Town",
+   "fact": "It began as the South African College, becoming a university in 1918",
+   "factSource": "https://en.wikipedia.org/wiki/University_of_Cape_Town"
   },
   {
    "id": "founded-30",
@@ -421,7 +469,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "the New York Times"
+   "as": "the New York Times",
+   "fact": "Its owner bought the word game Wordle in 2022",
+   "factSource": "https://en.wikipedia.org/wiki/The_New_York_Times"
   },
   {
    "id": "founded-31",
@@ -448,7 +498,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "FIFA gave it an Order of Merit, an honour shared only with Real Madrid",
+   "factSource": "https://en.wikipedia.org/wiki/Sheffield_F.C."
   },
   {
    "id": "founded-33",
@@ -476,7 +528,9 @@
     "in": 1,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Air India began as its airline, Tata Air Services",
+   "factSource": "https://en.wikipedia.org/wiki/Tata_Group"
   },
   {
    "id": "founded-35",
@@ -490,7 +544,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "the University of Tokyo"
+   "as": "the University of Tokyo",
+   "fact": "Its alumni and staff include 17 of Japan's prime ministers",
+   "factSource": "https://en.wikipedia.org/wiki/University_of_Tokyo"
   },
   {
    "id": "founded-36",
@@ -532,7 +588,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "the Olympic Committee (IOC)"
+   "as": "the Olympic Committee (IOC)",
+   "fact": "Its first president was Demetrios Vikelas, not Pierre de Coubertin",
+   "factSource": "https://en.wikipedia.org/wiki/International_Olympic_Committee"
   },
   {
    "id": "founded-39",
@@ -545,7 +603,9 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "It began as the Imperial University of Peking, set up by an emperor",
+   "factSource": "https://en.wikipedia.org/wiki/Peking_University"
   },
   {
    "id": "founded-40",
@@ -572,7 +632,9 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Its blue and gold came from the flag of a Swedish ship in port",
+   "factSource": "https://en.wikipedia.org/wiki/Boca_Juniors"
   },
   {
    "id": "founded-42",
@@ -599,7 +661,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Its name stands for Queensland And Northern Territory Aerial Services",
+   "factSource": "https://en.wikipedia.org/wiki/Qantas"
   },
   {
    "id": "founded-44",
@@ -612,7 +676,9 @@
     "in": 2,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "A different company, Constellation Brands, owns its US rights",
+   "factSource": "https://en.wikipedia.org/wiki/Corona_(beer)"
   },
   {
    "id": "founded-45",
@@ -681,7 +747,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "It planned civilian astronauts, but Eisenhower wanted military ones",
+   "factSource": "https://en.wikipedia.org/wiki/NASA"
   },
   {
    "id": "founded-50",
@@ -722,7 +790,9 @@
     "in": 1,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Seven engineers started it with just $250",
+   "factSource": "https://en.wikipedia.org/wiki/Infosys"
   },
   {
    "id": "founded-53",
@@ -735,7 +805,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "It began as a troupe of stilt walkers called Les Échassiers",
+   "factSource": "https://en.wikipedia.org/wiki/Cirque_du_Soleil"
   },
   {
    "id": "founded-54",
@@ -762,7 +834,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Its name is a misspelling of googol, a 1 followed by 100 zeros",
+   "factSource": "https://en.wikipedia.org/wiki/Google"
   },
   {
    "id": "founded-56",
@@ -789,7 +863,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "It launched as TheFacebook, open only to Harvard students",
+   "factSource": "https://en.wikipedia.org/wiki/Facebook"
   },
   {
    "id": "founded-58",
@@ -802,7 +878,9 @@
     "in": 1,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "It started out selling books online",
+   "factSource": "https://en.wikipedia.org/wiki/Flipkart"
   },
   {
    "id": "founded-59",
@@ -815,7 +893,9 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Started in Perth and was valued at US$40 billion at its 2021 peak",
+   "factSource": "https://en.wikipedia.org/wiki/Canva"
   },
   {
    "id": "founded-60",
@@ -828,7 +908,9 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Co-owned by David Beckham; Lionel Messi joined in 2023",
+   "factSource": "https://en.wikipedia.org/wiki/Inter_Miami_CF"
   },
   {
    "id": "founded-61",

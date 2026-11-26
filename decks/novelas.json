@@ -1,0 +1,919 @@
+{
+ "id": "novelas",
+ "name": "Brazilian novelas by year first shown",
+ "group": "Film and TV",
+ "property": "First shown",
+ "top": "Newest",
+ "bottom": "Oldest",
+ "format": {
+  "kind": "year"
+ },
+ "scope": "Year of the first broadcast",
+ "only": [
+  "br"
+ ],
+ "daily": false,
+ "added": "2026-11-27",
+ "cards": [
+  {
+   "id": "novelas-1",
+   "label": "Sua Vida Me Pertence",
+   "detail": "TV Tupi love story by Walter Forster",
+   "value": 1951,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/Sua_Vida_Me_Pertence",
+   "fact": "Often called the first telenovela anywhere; it ran for just 15 chapters"
+  },
+  {
+   "id": "novelas-2",
+   "label": "2-5499 Ocupado",
+   "detail": "TV Excelsior romance named after a phone number",
+   "value": 1963,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://pt.wikipedia.org/wiki/2-5499_Ocupado",
+   "fact": "Brazil's first daily telenovela, it lasted 42 chapters"
+  },
+  {
+   "id": "novelas-3",
+   "label": "O Direito de Nascer",
+   "detail": "TV Tupi drama from a classic radio serial",
+   "value": 1964,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://pt.wikipedia.org/wiki/O_Direito_de_Nascer_(1964)",
+   "fact": "The first of three Brazilian TV versions of Félix Caignet's radio serial"
+  },
+  {
+   "id": "novelas-4",
+   "label": "Ilusões Perdidas",
+   "detail": "TV Globo drama by Enia Petri",
+   "value": 1965,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://pt.wikipedia.org/wiki/Ilus%C3%B5es_Perdidas",
+   "fact": "It was TV Globo's very first daily telenovela"
+  },
+  {
+   "id": "novelas-5",
+   "label": "Redenção",
+   "detail": "TV Excelsior drama with Francisco Cuoco",
+   "value": 1966,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://pt.wikipedia.org/wiki/Reden%C3%A7%C3%A3o_(telenovela)",
+   "fact": "With 596 chapters it stayed Brazil's longest novela until 1997"
+  },
+  {
+   "id": "novelas-6",
+   "label": "A Rainha Louca",
+   "detail": "TV Globo period drama by Glória Magadan",
+   "value": 1967,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://pt.wikipedia.org/wiki/A_Rainha_Louca",
+   "fact": "Based on a novel by Alexandre Dumas, it ran for 215 chapters"
+  },
+  {
+   "id": "novelas-7",
+   "label": "Beto Rockfeller",
+   "detail": "TV Tupi comedy about a shop clerk who poses as rich",
+   "value": 1968,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/Beto_Rockfeller",
+   "fact": "Luis Gustavo starred, and it ran for 335 chapters"
+  },
+  {
+   "id": "novelas-8",
+   "label": "Véu de Noiva",
+   "detail": "TV Globo drama by Janete Clair",
+   "value": 1969,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://pt.wikipedia.org/wiki/V%C3%A9u_de_Noiva_(telenovela)",
+   "fact": "It ran for 221 chapters, all in black and white"
+  },
+  {
+   "id": "novelas-9",
+   "label": "Irmãos Coragem",
+   "detail": "TV Globo saga of three brothers by Janete Clair",
+   "value": 1970,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/Irm%C3%A3os_Coragem",
+   "fact": "With 328 chapters it is Globo's second-longest novela"
+  },
+  {
+   "id": "novelas-10",
+   "label": "Minha Doce Namorada",
+   "detail": "TV Globo romance with Regina Duarte",
+   "value": 1971,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://pt.wikipedia.org/wiki/Minha_Doce_Namorada",
+   "fact": "It ran for 242 chapters in the 7 pm slot"
+  },
+  {
+   "id": "novelas-11",
+   "label": "Selva de Pedra",
+   "detail": "TV Globo drama with Francisco Cuoco and Regina Duarte",
+   "value": 1972,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/Selva_de_Pedra_(1972)",
+   "fact": "Only Tieta and Roque Santeiro have drawn higher ratings"
+  },
+  {
+   "id": "novelas-12",
+   "label": "O Bem-Amado",
+   "detail": "TV Globo satire about a small-town mayor",
+   "value": 1973,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/O_Bem-Amado_(telenovela)",
+   "fact": "Brazil's first novela made in colour, and the first sold abroad"
+  },
+  {
+   "id": "novelas-13",
+   "label": "O Rebu",
+   "detail": "TV Globo mystery by Bráulio Pedroso",
+   "value": 1974,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://pt.wikipedia.org/wiki/O_Rebu_(telenovela_de_1974)",
+   "fact": "Its premiere marked the start of Globo's national network"
+  },
+  {
+   "id": "novelas-14",
+   "label": "Gabriela",
+   "detail": "TV Globo version of Jorge Amado's novel",
+   "value": 1975,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Gabriela_(1975)",
+   "fact": "Sônia Braga played the lead, and it ran for 132 chapters"
+  },
+  {
+   "id": "novelas-15",
+   "label": "Escrava Isaura",
+   "detail": "TV Globo drama with Lucélia Santos",
+   "value": 1976,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Escrava_Isaura_(1976)",
+   "fact": "Adapted from Bernardo Guimarães's novel, it needed only 100 chapters"
+  },
+  {
+   "id": "novelas-16",
+   "label": "Dona Xepa",
+   "detail": "TV Globo story of a market-stall seller",
+   "value": 1977,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://pt.wikipedia.org/wiki/Dona_Xepa_(1977)",
+   "fact": "It was based on a 1952 play by Pedro Bloch"
+  },
+  {
+   "id": "novelas-17",
+   "label": "Dancin' Days",
+   "detail": "TV Globo drama set around a disco",
+   "value": 1978,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Dancin'_Days",
+   "fact": "Sônia Braga led the cast, from a story by Janete Clair"
+  },
+  {
+   "id": "novelas-18",
+   "label": "Pai Herói",
+   "detail": "TV Globo drama with Tony Ramos",
+   "value": 1979,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/Pai_Her%C3%B3i",
+   "fact": "Janete Clair based it on her own radio serial from 1958"
+  },
+  {
+   "id": "novelas-19",
+   "label": "Água Viva",
+   "detail": "TV Globo drama with Betty Faria and Raul Cortez",
+   "value": 1980,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/%C3%81gua_Viva_(telenovela)",
+   "fact": "Manoel Carlos joined Gilberto Braga as a writer from chapter 50"
+  },
+  {
+   "id": "novelas-20",
+   "label": "Baila Comigo",
+   "detail": "TV Globo drama by Manoel Carlos",
+   "value": 1981,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://pt.wikipedia.org/wiki/Baila_Comigo_(telenovela)",
+   "fact": "Lílian Lemmertz and Tony Ramos led it through 165 chapters"
+  },
+  {
+   "id": "novelas-21",
+   "label": "Sol de Verão",
+   "detail": "TV Globo drama with Jardel Filho and Irene Ravache",
+   "value": 1982,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://pt.wikipedia.org/wiki/Sol_de_Ver%C3%A3o",
+   "fact": "A new writing team took over for its last 18 chapters"
+  },
+  {
+   "id": "novelas-22",
+   "label": "Guerra dos Sexos",
+   "detail": "TV Globo comedy with Fernanda Montenegro",
+   "value": 1983,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/Guerra_dos_Sexos_(1983)",
+   "fact": "Paulo Autran co-starred, and it ran for 185 chapters"
+  },
+  {
+   "id": "novelas-23",
+   "label": "Vereda Tropical",
+   "detail": "TV Globo comedy with Lucélia Santos",
+   "value": 1984,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/Vereda_Tropical",
+   "fact": "Carlos Lombardi wrote it, with Silvio de Abreu supervising"
+  },
+  {
+   "id": "novelas-24",
+   "label": "Roque Santeiro",
+   "detail": "TV Globo satire about a small town's legend",
+   "value": 1985,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Roque_Santeiro",
+   "fact": "It averaged 74 rating points, the most-watched novela in Brazil's history"
+  },
+  {
+   "id": "novelas-25",
+   "label": "Dona Beija",
+   "detail": "Rede Manchete drama with Maitê Proença",
+   "value": 1986,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/Dona_Beija_(telenovela)",
+   "fact": "Drawn from two different novels, it lasted only 89 chapters"
+  },
+  {
+   "id": "novelas-26",
+   "label": "Brega & Chique",
+   "detail": "TV Globo comedy of two women from different worlds",
+   "value": 1987,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/Brega_%26_Chique",
+   "fact": "Marília Pêra and Glória Menezes starred, over 173 chapters"
+  },
+  {
+   "id": "novelas-27",
+   "label": "Vale Tudo",
+   "detail": "TV Globo drama with Regina Duarte",
+   "value": 1988,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Vale_Tudo_(telenovela)",
+   "fact": "In 2016 Veja named it one of the best Brazilian novelas ever"
+  },
+  {
+   "id": "novelas-28",
+   "label": "Tieta",
+   "detail": "TV Globo comedy with Betty Faria",
+   "value": 1989,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Tieta_(telenovela)",
+   "fact": "It was loosely based on Jorge Amado's novel Tieta do Agreste"
+  },
+  {
+   "id": "novelas-29",
+   "label": "Pantanal",
+   "detail": "Rede Manchete saga set in the wetlands",
+   "value": 1990,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Pantanal_(1990)",
+   "fact": "In 2016 Veja ranked it fourth among the best Brazilian novelas"
+  },
+  {
+   "id": "novelas-30",
+   "label": "Vamp",
+   "detail": "TV Globo vampire comedy with Ney Latorraca",
+   "value": 1991,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Vamp_(telenovela)",
+   "fact": "Cláudia Ohana co-starred, and it ran for 179 chapters"
+  },
+  {
+   "id": "novelas-31",
+   "label": "Pedra sobre Pedra",
+   "detail": "TV Globo comedy with Lima Duarte and Renata Sorrah",
+   "value": 1992,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/Pedra_sobre_Pedra",
+   "fact": "Portugal's RTP helped make it, paying 20% of the cost"
+  },
+  {
+   "id": "novelas-32",
+   "label": "Mulheres de Areia",
+   "detail": "TV Globo drama with Glória Pires as twin sisters",
+   "value": 1993,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Mulheres_de_Areia_(1993)",
+   "fact": "Made with Portugal's SIC, it blended two older novelas by Ivani Ribeiro"
+  },
+  {
+   "id": "novelas-33",
+   "label": "A Viagem",
+   "detail": "TV Globo drama with Christiane Torloni",
+   "value": 1994,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/A_Viagem_(1994)",
+   "fact": "It remade a TV Tupi novela of the same name by the same author"
+  },
+  {
+   "id": "novelas-34",
+   "label": "A Próxima Vítima",
+   "detail": "TV Globo mystery by Silvio de Abreu",
+   "value": 1995,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/A_Pr%C3%B3xima_V%C3%ADtima_(telenovela)",
+   "fact": "In 2012 Terra named it one of the 50 best novelas of all time"
+  },
+  {
+   "id": "novelas-35",
+   "label": "Xica da Silva",
+   "detail": "Rede Manchete drama set in colonial Minas Gerais",
+   "value": 1996,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Xica_da_Silva_(telenovela)",
+   "fact": "Taís Araújo became only the third Black actress to lead a Brazilian novela"
+  },
+  {
+   "id": "novelas-36",
+   "label": "Chiquititas",
+   "detail": "SBT's children's novela set in an orphanage",
+   "value": 1997,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Chiquititas_(1997)",
+   "fact": "All 786 chapters were recorded in Argentina"
+  },
+  {
+   "id": "novelas-37",
+   "label": "Torre de Babel",
+   "detail": "TV Globo drama by Silvio de Abreu",
+   "value": 1998,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/Torre_de_Babel_(telenovela)",
+   "fact": "Tony Ramos and Tarcísio Meira led it through 203 chapters"
+  },
+  {
+   "id": "novelas-38",
+   "label": "Terra Nostra",
+   "detail": "TV Globo saga of Italian immigrants",
+   "value": 1999,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Terra_Nostra",
+   "fact": "Thiago Lacerda and Ana Paula Arósio starred, over 221 chapters"
+  },
+  {
+   "id": "novelas-39",
+   "label": "Laços de Família",
+   "detail": "TV Globo drama by Manoel Carlos",
+   "value": 2000,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/La%C3%A7os_de_Fam%C3%ADlia",
+   "fact": "Vera Fischer and Carolina Dieckmann starred, over 209 chapters"
+  },
+  {
+   "id": "novelas-40",
+   "label": "O Clone",
+   "detail": "TV Globo drama between Brazil and Morocco",
+   "value": 2001,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/O_Clone",
+   "fact": "Written by Gloria Perez, it ran for 221 chapters"
+  },
+  {
+   "id": "novelas-41",
+   "label": "O Beijo do Vampiro",
+   "detail": "TV Globo fantasy comedy with Tarcísio Meira",
+   "value": 2002,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/O_Beijo_do_Vampiro",
+   "fact": "Flávia Alessandra co-starred, and it ran for 215 chapters"
+  },
+  {
+   "id": "novelas-42",
+   "label": "Mulheres Apaixonadas",
+   "detail": "TV Globo drama by Manoel Carlos",
+   "value": 2003,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Mulheres_Apaixonadas",
+   "fact": "The sixth of Manoel Carlos's novelas with a heroine called Helena"
+  },
+  {
+   "id": "novelas-43",
+   "label": "Senhora do Destino",
+   "detail": "TV Globo drama with Susana Vieira",
+   "value": 2004,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Senhora_do_Destino",
+   "fact": "In 2020 a Spanish newspaper ranked it the 9th best Brazilian novela"
+  },
+  {
+   "id": "novelas-44",
+   "label": "América",
+   "detail": "TV Globo drama of a Brazilian who dreams of the US",
+   "value": 2005,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Am%C3%A9rica_(telenovela)",
+   "fact": "Deborah Secco and Murilo Benício starred, over 203 chapters"
+  },
+  {
+   "id": "novelas-45",
+   "label": "Páginas da Vida",
+   "detail": "TV Globo drama with Regina Duarte",
+   "value": 2006,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/P%C3%A1ginas_da_Vida",
+   "fact": "Manoel Carlos wrote it, and Lília Cabral co-starred"
+  },
+  {
+   "id": "novelas-46",
+   "label": "Paraíso Tropical",
+   "detail": "TV Globo drama with Alessandra Negrini",
+   "value": 2007,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/Para%C3%ADso_Tropical",
+   "fact": "It was nominated for the International Emmy for best telenovela"
+  },
+  {
+   "id": "novelas-47",
+   "label": "A Favorita",
+   "detail": "TV Globo thriller by João Emanuel Carneiro",
+   "value": 2008,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/A_Favorita",
+   "fact": "Patricia Pillar and Claudia Raia played the two leads"
+  },
+  {
+   "id": "novelas-48",
+   "label": "Caminho das Índias",
+   "detail": "TV Globo drama set partly in India",
+   "value": 2009,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Caminho_das_%C3%8Dndias",
+   "fact": "It won the International Emmy for best telenovela"
+  },
+  {
+   "id": "novelas-49",
+   "label": "Fina Estampa",
+   "detail": "TV Globo drama with Lília Cabral",
+   "value": 2011,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Fina_Estampa",
+   "fact": "Christiane Torloni co-starred, and it ran for 185 chapters"
+  },
+  {
+   "id": "novelas-50",
+   "label": "Avenida Brasil",
+   "detail": "TV Globo drama with Débora Falabella",
+   "value": 2012,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Avenida_Brasil_(telenovela)",
+   "fact": "Within months it was sold to 130 countries and dubbed into 19 languages"
+  },
+  {
+   "id": "novelas-51",
+   "label": "Amor à Vida",
+   "detail": "TV Globo drama by Walcyr Carrasco",
+   "value": 2013,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Amor_%C3%A0_Vida",
+   "fact": "It won a GLAAD Media Award for best telenovela"
+  },
+  {
+   "id": "novelas-52",
+   "label": "Império",
+   "detail": "TV Globo drama with Alexandre Nero",
+   "value": 2014,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Imp%C3%A9rio_(telenovela)",
+   "fact": "It won the International Emmy for best telenovela the next year"
+  },
+  {
+   "id": "novelas-53",
+   "label": "A Força do Querer",
+   "detail": "TV Globo drama by Glória Perez",
+   "value": 2017,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/A_For%C3%A7a_do_Querer",
+   "fact": "Juliana Paes starred, and it ran for 172 chapters"
+  },
+  {
+   "id": "novelas-54",
+   "label": "Segundo Sol",
+   "detail": "TV Globo drama with Giovanna Antonelli",
+   "value": 2018,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/Segundo_Sol",
+   "fact": "Emilio Dantas co-starred, and it ran for 155 chapters"
+  },
+  {
+   "id": "novelas-55",
+   "label": "A Dona do Pedaço",
+   "detail": "TV Globo drama with Juliana Paes",
+   "value": 2019,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/A_Dona_do_Peda%C3%A7o",
+   "fact": "Walcyr Carrasco wrote it, and it ran for 161 chapters"
+  },
+  {
+   "id": "novelas-56",
+   "label": "Um Lugar ao Sol",
+   "detail": "TV Globo drama with Cauã Reymond",
+   "value": 2021,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://pt.wikipedia.org/wiki/Um_Lugar_ao_Sol_(telenovela)",
+   "fact": "It ran for just 119 chapters"
+  },
+  {
+   "id": "novelas-57",
+   "label": "Pantanal (remake)",
+   "detail": "TV Globo's new version of the wetlands saga",
+   "value": 2022,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Pantanal_(2022)",
+   "fact": "Bruno Luperi adapted it from Benedito Ruy Barbosa's original"
+  },
+  {
+   "id": "novelas-58",
+   "label": "Terra e Paixão",
+   "detail": "TV Globo drama with Barbara Reis and Cauã Reymond",
+   "value": 2023,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/Terra_e_Paix%C3%A3o",
+   "fact": "Walcyr Carrasco created it, and it ran for 221 chapters"
+  },
+  {
+   "id": "novelas-59",
+   "label": "Mania de Você",
+   "detail": "TV Globo drama with Gabz and Agatha Moreira",
+   "value": 2024,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://pt.wikipedia.org/wiki/Mania_de_Voc%C3%AA",
+   "fact": "João Emanuel Carneiro wrote it, and it ran for 173 chapters"
+  },
+  {
+   "id": "novelas-60",
+   "label": "Vale Tudo (remake)",
+   "detail": "TV Globo's new version, with Taís Araújo",
+   "value": 2025,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://pt.wikipedia.org/wiki/Vale_Tudo_(2025)",
+   "fact": "Manuela Dias adapted it from the original's three creators"
+  }
+ ]
+}

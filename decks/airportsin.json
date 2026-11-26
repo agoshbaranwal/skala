@@ -1,0 +1,981 @@
+{
+ "id": "airportsin",
+ "name": "Airports of India",
+ "group": "World",
+ "property": "Passengers",
+ "top": "Busiest",
+ "bottom": "Quietest",
+ "format": {
+  "sig": 3,
+  "indian": true
+ },
+ "scope": "Passengers, April 2025 to March 2026",
+ "only": [
+  "in"
+ ],
+ "daily": false,
+ "added": "2026-11-27",
+ "gap": 0.03,
+ "cards": [
+  {
+   "id": "airportsin-1",
+   "label": "Delhi",
+   "detail": "Code DEL, at Palam, serving the capital",
+   "value": 78701971,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "In 2022 it became India's first airport to run fully on hydro and solar power",
+   "factSource": "https://en.wikipedia.org/wiki/Indira_Gandhi_International_Airport"
+  },
+  {
+   "id": "airportsin-2",
+   "label": "Mumbai",
+   "detail": "Code BOM, at Santacruz and Sahar in the north",
+   "value": 55290095,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Its gates 3 to 8 got the first aerobridges in the Indian subcontinent",
+   "factSource": "https://en.wikipedia.org/wiki/Chhatrapati_Shivaji_Maharaj_International_Airport"
+  },
+  {
+   "id": "airportsin-3",
+   "label": "Bengaluru",
+   "detail": "Code BLR, at Devanahalli, north of the city",
+   "value": 44470035,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It is named after Kempe Gowda I, the founder of Bengaluru",
+   "factSource": "https://en.wikipedia.org/wiki/Kempegowda_International_Airport"
+  },
+  {
+   "id": "airportsin-4",
+   "label": "Hyderabad",
+   "detail": "Code HYD, at Shamshabad, south of the city",
+   "value": 30483885,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Spread over 2,200 hectares, it is India's largest airport by area",
+   "factSource": "https://en.wikipedia.org/wiki/Rajiv_Gandhi_International_Airport"
+  },
+  {
+   "id": "airportsin-5",
+   "label": "Chennai",
+   "detail": "Code MAA, at Tirusulam, south-west of the centre",
+   "value": 23017324,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Its floors and false ceilings are decorated with kolam patterns",
+   "factSource": "https://en.wikipedia.org/wiki/Chennai_International_Airport"
+  },
+  {
+   "id": "airportsin-6",
+   "label": "Kolkata",
+   "detail": "Code CCU, at Dum Dum in Kolkata",
+   "value": 21102741,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It opened in 1924, making it one of India's oldest airports",
+   "factSource": "https://en.wikipedia.org/wiki/Netaji_Subhas_Chandra_Bose_International_Airport"
+  },
+  {
+   "id": "airportsin-7",
+   "label": "Ahmedabad",
+   "detail": "Code AMD, at Hansol, Gujarat's main airport",
+   "value": 13822287,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Its newer terminal was modelled on Singapore's Changi Airport",
+   "factSource": "https://en.wikipedia.org/wiki/Sardar_Vallabhbhai_Patel_International_Airport"
+  },
+  {
+   "id": "airportsin-8",
+   "label": "Kochi",
+   "detail": "Code COK, at Nedumbassery, north-east of Kochi",
+   "value": 11302552,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "In 2015 it became the world's first airport run fully on solar power",
+   "factSource": "https://en.wikipedia.org/wiki/Cochin_International_Airport"
+  },
+  {
+   "id": "airportsin-9",
+   "label": "Pune",
+   "detail": "Code PNQ, at Lohegaon, north-east of Pune",
+   "value": 11005988,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It began in 1939 as RAF Poona, set up to guard Mumbai from the air",
+   "factSource": "https://en.wikipedia.org/wiki/Pune_Airport"
+  },
+  {
+   "id": "airportsin-10",
+   "label": "Guwahati",
+   "detail": "Code GAU, at Borjhar, Assam's main airport",
+   "value": 6622784,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Its new terminal won an International Architecture Award in 2025",
+   "factSource": "https://en.wikipedia.org/wiki/Lokpriya_Gopinath_Bordoloi_International_Airport"
+  },
+  {
+   "id": "airportsin-11",
+   "label": "Goa Dabolim",
+   "detail": "Code GOI, near Vasco da Gama in South Goa",
+   "value": 6126944,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It shares its airfield with INS Hansa, India's biggest naval air base",
+   "factSource": "https://en.wikipedia.org/wiki/Dabolim_Airport"
+  },
+  {
+   "id": "airportsin-12",
+   "label": "Lucknow",
+   "detail": "Code LKO, at Amausi in Lucknow",
+   "value": 6065957,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Its terminal is shaped like the folded wings of a paper plane",
+   "factSource": "https://en.wikipedia.org/wiki/Chaudhary_Charan_Singh_International_Airport"
+  },
+  {
+   "id": "airportsin-13",
+   "label": "Jaipur",
+   "detail": "Code JAI, at Sanganer, south of the city",
+   "value": 5627147,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Its domestic terminal is built of sandstone and Dholpur stone",
+   "factSource": "https://en.wikipedia.org/wiki/Jaipur_International_Airport"
+  },
+  {
+   "id": "airportsin-14",
+   "label": "Goa Mopa",
+   "detail": "Code GOX, Goa's newer airport, in North Goa",
+   "value": 5376516,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It is named after Manohar Parrikar, a former Chief Minister of Goa",
+   "factSource": "https://en.wikipedia.org/wiki/Manohar_International_Airport"
+  },
+  {
+   "id": "airportsin-15",
+   "label": "Bhubaneswar",
+   "detail": "Code BBI, Odisha's capital",
+   "value": 5130834,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It opened in 1962 as the first commercial airport in Odisha",
+   "factSource": "https://en.wikipedia.org/wiki/Biju_Patnaik_International_Airport"
+  },
+  {
+   "id": "airportsin-16",
+   "label": "Thiruvananthapuram",
+   "detail": "Code TRV, just west of Kerala's capital city",
+   "value": 4694206,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Opened in 1932, it was the first airport in Kerala",
+   "factSource": "https://en.wikipedia.org/wiki/Thiruvananthapuram_International_Airport"
+  },
+  {
+   "id": "airportsin-17",
+   "label": "Patna",
+   "detail": "Code PAT, in Patna, right next to the city's zoo",
+   "value": 4386376,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Its terminal's interior takes its look from Bihar's Madhubani art",
+   "factSource": "https://en.wikipedia.org/wiki/Jay_Prakash_Narayan_Airport"
+  },
+  {
+   "id": "airportsin-18",
+   "label": "Varanasi",
+   "detail": "Code VNS, at Babatpur, north-west of the city",
+   "value": 4343347,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It was India's first airport to make announcements in Sanskrit",
+   "factSource": "https://en.wikipedia.org/wiki/Lal_Bahadur_Shastri_International_Airport"
+  },
+  {
+   "id": "airportsin-19",
+   "label": "Indore",
+   "detail": "Code IDR, west of Indore, Madhya Pradesh",
+   "value": 4244999,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Its first flights, to Gwalior, Delhi and Mumbai, began in July 1948",
+   "factSource": "https://en.wikipedia.org/wiki/Devi_Ahilya_Bai_Holkar_Airport"
+  },
+  {
+   "id": "airportsin-20",
+   "label": "Chandigarh",
+   "detail": "Code IXC, named after Bhagat Singh",
+   "value": 3926519,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It actually lies in Mohali, in Punjab, outside Chandigarh itself",
+   "factSource": "https://en.wikipedia.org/wiki/Chandigarh_International_Airport"
+  },
+  {
+   "id": "airportsin-21",
+   "label": "Kozhikode",
+   "detail": "Code CCJ, at Karippur, 28 km from Kozhikode",
+   "value": 3855618,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It is one of the few Indian airports with a tabletop runway",
+   "factSource": "https://en.wikipedia.org/wiki/Calicut_International_Airport"
+  },
+  {
+   "id": "airportsin-22",
+   "label": "Bagdogra",
+   "detail": "Code IXB, near Siliguri, gateway to Darjeeling",
+   "value": 3657078,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It runs as a civil enclave inside an Indian Air Force station",
+   "factSource": "https://en.wikipedia.org/wiki/Bagdogra_Airport"
+  },
+  {
+   "id": "airportsin-23",
+   "label": "Coimbatore",
+   "detail": "Code CJB, at Peelamedu on Avinashi Road",
+   "value": 3420745,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Set up in 1940, it was once called Pilamedu aerodrome",
+   "factSource": "https://en.wikipedia.org/wiki/Coimbatore_International_Airport"
+  },
+  {
+   "id": "airportsin-24",
+   "label": "Srinagar",
+   "detail": "Code SXR, at Budgam, south of Srinagar",
+   "value": 3372163,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Its sloping roof is designed to let snow slide off easily",
+   "factSource": "https://en.wikipedia.org/wiki/Srinagar_International_Airport"
+  },
+  {
+   "id": "airportsin-25",
+   "label": "Nagpur",
+   "detail": "Code NAG, at Sonegaon, south-west of Nagpur",
+   "value": 3007734,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It began as an airfield in 1917-18, during the First World War",
+   "factSource": "https://en.wikipedia.org/wiki/Dr._Babasaheb_Ambedkar_International_Airport"
+  },
+  {
+   "id": "airportsin-26",
+   "label": "Amritsar",
+   "detail": "Code ATQ, at Raja Sansi, north-west of the city",
+   "value": 2941017,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Its first international flight, to Kabul, took off in 1960",
+   "factSource": "https://en.wikipedia.org/wiki/Sri_Guru_Ram_Dass_Jee_International_Airport"
+  },
+  {
+   "id": "airportsin-27",
+   "label": "Raipur",
+   "detail": "Code RPR, at Mana, between Raipur and Nava Raipur",
+   "value": 2763498,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "When its new terminal opened, the old one became a cargo building",
+   "factSource": "https://en.wikipedia.org/wiki/Swami_Vivekananda_Airport"
+  },
+  {
+   "id": "airportsin-28",
+   "label": "Ranchi",
+   "detail": "Code IXR, at Hinoo, about 5 km from the centre",
+   "value": 2701796,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It is named after the tribal freedom fighter Birsa Munda",
+   "factSource": "https://en.wikipedia.org/wiki/Birsa_Munda_Airport"
+  },
+  {
+   "id": "airportsin-29",
+   "label": "Mangaluru",
+   "detail": "Code IXE, on a hilltop at Bajpe",
+   "value": 2548088,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It was the first airport in Karnataka to have two runways",
+   "factSource": "https://en.wikipedia.org/wiki/Mangalore_International_Airport"
+  },
+  {
+   "id": "airportsin-30",
+   "label": "Tiruchirappalli",
+   "detail": "Code TRZ, south of Tiruchirappalli, Tamil Nadu",
+   "value": 2221024,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "The Royal Air Force used it as an airbase in the Second World War",
+   "factSource": "https://en.wikipedia.org/wiki/Tiruchirappalli_International_Airport"
+  },
+  {
+   "id": "airportsin-31",
+   "label": "Dehradun",
+   "detail": "Code DED, at Jolly Grant, near Rishikesh",
+   "value": 1871115,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It is nicknamed the Air Gateway of Garhwal",
+   "factSource": "https://en.wikipedia.org/wiki/Jolly_Grant_Airport"
+  },
+  {
+   "id": "airportsin-32",
+   "label": "Port Blair",
+   "detail": "Code IXZ, Andaman and Nicobar Islands",
+   "value": 1816485,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Indian Airlines began regular flights to it in 1960",
+   "factSource": "https://en.wikipedia.org/wiki/Veer_Savarkar_International_Airport"
+  },
+  {
+   "id": "airportsin-33",
+   "label": "Bhopal",
+   "detail": "Code BHO, Madhya Pradesh's capital",
+   "value": 1581305,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Its 32 m control tower is the tallest in Madhya Pradesh",
+   "factSource": "https://en.wikipedia.org/wiki/Raja_Bhoj_Airport"
+  },
+  {
+   "id": "airportsin-34",
+   "label": "Agartala",
+   "detail": "Code IXA, Tripura's capital",
+   "value": 1538175,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "A Maharaja of Tripura had it designed and built in 1942",
+   "factSource": "https://en.wikipedia.org/wiki/Maharaja_Bir_Bikram_Airport"
+  },
+  {
+   "id": "airportsin-35",
+   "label": "Kannur",
+   "detail": "Code CNN, at Mattanur, east of Kannur",
+   "value": 1434168,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Kuwait Airways flew in its first foreign and first wide-body jet",
+   "factSource": "https://en.wikipedia.org/wiki/Kannur_International_Airport"
+  },
+  {
+   "id": "airportsin-36",
+   "label": "Vijayawada",
+   "detail": "Code VGA, at Gannavaram, Andhra Pradesh",
+   "value": 1411958,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It sits beside National Highway 16, the Chennai to Kolkata road",
+   "factSource": "https://en.wikipedia.org/wiki/Vijayawada_International_Airport"
+  },
+  {
+   "id": "airportsin-37",
+   "label": "Jammu",
+   "detail": "Code IXJ, about 8 km from the city centre",
+   "value": 1383717,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "An Indian Air Force training school has been based here since 1971",
+   "factSource": "https://en.wikipedia.org/wiki/Jammu_Airport"
+  },
+  {
+   "id": "airportsin-38",
+   "label": "Imphal",
+   "detail": "Code IMF, at Tulihal, Manipur's capital",
+   "value": 1366765,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It took over from Imphal's older Koirengei Airfield in 1959",
+   "factSource": "https://en.wikipedia.org/wiki/Imphal_International_Airport"
+  },
+  {
+   "id": "airportsin-39",
+   "label": "Vadodara",
+   "detail": "Code BDQ, at Harni, north-east of the city",
+   "value": 1298410,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Its terminal holds a world record for the longest single-sheet roof",
+   "factSource": "https://en.wikipedia.org/wiki/Vadodara_Airport"
+  },
+  {
+   "id": "airportsin-40",
+   "label": "Rajkot (Hirasar)",
+   "detail": "Code HSR, Rajkot's new airport at Hirasar",
+   "value": 1246996,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Its design takes its cue from Rajkot's Ranjit Vilas Palace",
+   "factSource": "https://en.wikipedia.org/wiki/Rajkot_International_Airport"
+  },
+  {
+   "id": "airportsin-41",
+   "label": "Jodhpur",
+   "detail": "Code JDH, in western Rajasthan",
+   "value": 1090554,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "In 1932 its flying club was India's first to fly the Tiger Moth biplane",
+   "factSource": "https://en.wikipedia.org/wiki/Jodhpur_Airport"
+  },
+  {
+   "id": "airportsin-42",
+   "label": "Leh",
+   "detail": "Code IXL, serving Ladakh",
+   "value": 1070313,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "At 3,256 m above sea level, it is India's highest airport",
+   "factSource": "https://en.wikipedia.org/wiki/Kushok_Bakula_Rimpochee_Airport"
+  },
+  {
+   "id": "airportsin-43",
+   "label": "Rajahmundry",
+   "detail": "Code RJA, at Madhurapudi, north of the city",
+   "value": 561320,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It dates from British times and spreads over 1,214 acres",
+   "factSource": "https://en.wikipedia.org/wiki/Rajahmundry_Airport"
+  },
+  {
+   "id": "airportsin-44",
+   "label": "Durgapur",
+   "detail": "Code RDP, at Andal near Durgapur, West Bengal",
+   "value": 545077,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It is named after the Bengali poet Kazi Nazrul Islam",
+   "factSource": "https://en.wikipedia.org/wiki/Kazi_Nazrul_Islam_Airport"
+  },
+  {
+   "id": "airportsin-45",
+   "label": "Aizawl",
+   "detail": "Code AJL, at Lengpui, north of Aizawl",
+   "value": 428701,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Several hill streams run right underneath its runway",
+   "factSource": "https://en.wikipedia.org/wiki/Lengpui_Airport"
+  },
+  {
+   "id": "airportsin-46",
+   "label": "Dimapur",
+   "detail": "Code DMU, beside National Highway 29",
+   "value": 386791,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It is the only airport in the state of Nagaland",
+   "factSource": "https://en.wikipedia.org/wiki/Dimapur_Airport"
+  },
+  {
+   "id": "airportsin-47",
+   "label": "Hubballi",
+   "detail": "Code HBX, between Hubballi and Dharwad",
+   "value": 376286,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It got north Karnataka's first dedicated domestic cargo terminal",
+   "factSource": "https://en.wikipedia.org/wiki/Hubli_Airport"
+  },
+  {
+   "id": "airportsin-48",
+   "label": "Belagavi",
+   "detail": "Code IXG, at Sambra in northern Karnataka",
+   "value": 301516,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Built by the RAF in 1942, it is Karnataka's third-oldest airport",
+   "factSource": "https://en.wikipedia.org/wiki/Belgaum_Airport"
+  },
+  {
+   "id": "airportsin-49",
+   "label": "Gwalior",
+   "detail": "Code GWL, at Maharajpura, north-east of Gwalior",
+   "value": 290660,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It is the nearest airport to Kuno National Park",
+   "factSource": "https://en.wikipedia.org/wiki/Rajmata_Vijaya_Raje_Scindia_Airport"
+  },
+  {
+   "id": "airportsin-50",
+   "label": "Itanagar",
+   "detail": "Code HGI, at Hollongi, Arunachal Pradesh",
+   "value": 199823,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Opened in November 2022, it became Northeast India's 16th airport",
+   "factSource": "https://en.wikipedia.org/wiki/Donyi_Polo_Airport"
+  },
+  {
+   "id": "airportsin-51",
+   "label": "Kolhapur",
+   "detail": "Code KLH, at Ujlaiwadi, south-east of Kolhapur",
+   "value": 172015,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Night landings on its runway only became possible in late 2021",
+   "factSource": "https://en.wikipedia.org/wiki/Kolhapur_Airport"
+  },
+  {
+   "id": "airportsin-52",
+   "label": "Kangra (Dharamshala)",
+   "detail": "Code DHM, at Gaggal, 12 km from Dharamshala",
+   "value": 164056,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It came first in AAI's customer satisfaction survey of 2024",
+   "factSource": "https://en.wikipedia.org/wiki/Kangra_Airport"
+  },
+  {
+   "id": "airportsin-53",
+   "label": "Jorhat",
+   "detail": "Code JRH, at Rowriah in Upper Assam",
+   "value": 157754,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Its Air Force station was the IAF's first air base in the East",
+   "factSource": "https://en.wikipedia.org/wiki/Jorhat_Airport"
+  },
+  {
+   "id": "airportsin-54",
+   "label": "Agatti",
+   "detail": "Code AGX, on Agatti Island, Lakshadweep",
+   "value": 136680,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It is the only airstrip in the whole Lakshadweep archipelago",
+   "factSource": "https://en.wikipedia.org/wiki/Agatti_Aerodrome"
+  },
+  {
+   "id": "airportsin-55",
+   "label": "Diu",
+   "detail": "Code DIU, on the island of Diu, off Gujarat",
+   "value": 127659,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It was built in 1954, when Diu was part of Portuguese India",
+   "factSource": "https://en.wikipedia.org/wiki/Diu_Airport"
+  },
+  {
+   "id": "airportsin-56",
+   "label": "Shillong",
+   "detail": "Code SHL, at Umroi, about 30 km from Shillong",
+   "value": 96716,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Built in the mid-1960s, it only opened to flights in the mid-1970s",
+   "factSource": "https://en.wikipedia.org/wiki/Shillong_Airport"
+  },
+  {
+   "id": "airportsin-57",
+   "label": "Mysuru",
+   "detail": "Code MYQ, at Mandakalli, south of Mysuru",
+   "value": 91739,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "The princely state of Mysore built it in 1940, with grass runways",
+   "factSource": "https://en.wikipedia.org/wiki/Mysore_Airport"
+  },
+  {
+   "id": "airportsin-58",
+   "label": "Bilaspur",
+   "detail": "Code PAB, south of Bilaspur, Chhattisgarh",
+   "value": 36443,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "Built in 1942, it is the oldest airport in Chhattisgarh",
+   "factSource": "https://en.wikipedia.org/wiki/Bilaspur_Airport"
+  },
+  {
+   "id": "airportsin-59",
+   "label": "Kullu-Manali (Bhuntar)",
+   "detail": "Code KUU, at Bhuntar in the Kullu valley",
+   "value": 20619,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It sits on the bank of the Beas river, 52 km from Manali",
+   "factSource": "https://en.wikipedia.org/wiki/Kullu%E2%80%93Manali_Airport"
+  },
+  {
+   "id": "airportsin-60",
+   "label": "Pithoragarh",
+   "detail": "Code NNS, at Naini Saini in the Kumaon hills",
+   "value": 17701,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.aai.aero/sites/default/files/traffic-news/Mar2k26Annex3_0.pdf",
+   "calc": "AAI Annexure III-C, March 2026: total passengers (domestic + international), April 2025 to March 2026",
+   "fact": "It was built in 1991, at first only for official flights",
+   "factSource": "https://en.wikipedia.org/wiki/Pithoragarh_Airport"
+  }
+ ]
+}

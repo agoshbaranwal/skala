@@ -1,0 +1,903 @@
+{
+ "id": "pricesbe",
+ "name": "Prices in Belgium",
+ "group": "Everyday things",
+ "property": "Price",
+ "top": "Most expensive",
+ "bottom": "Cheapest",
+ "format": {
+  "currency": "EUR",
+  "sig": 4,
+  "compactFrom": 1000000
+ },
+ "scope": "Prices in Belgium, Nov 2026, with VAT",
+ "only": [
+  "be"
+ ],
+ "daily": false,
+ "added": "2026-11-27",
+ "cards": [
+  {
+   "id": "pricesbe-1",
+   "label": "Non-prior stamp",
+   "detail": "bpost standard letter within Belgium, the slow way",
+   "value": 1.63,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://www.bpost.be/fr/tarifs-particuliers",
+   "fact": "Non-prior letters take up to three working days"
+  },
+  {
+   "id": "pricesbe-2",
+   "label": "Brussels metro ride, by bank card",
+   "detail": "One STIB journey, paid by tapping a bank card",
+   "value": 2.4,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://www.stib-mivb.be/buy/your-bank-card-is-your-ticket",
+   "fact": "Paying this way, you never pay more than €8.50 a day"
+  },
+  {
+   "id": "pricesbe-3",
+   "label": "Prior stamp",
+   "detail": "bpost standard letter within Belgium, next day",
+   "value": 2.52,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://www.bpost.be/fr/tarifs-particuliers",
+   "fact": "Belgium's first stamps came out on 8 July 1849",
+   "factSource": "https://en.wikipedia.org/wiki/Postage_stamps_and_postal_history_of_Belgium"
+  },
+  {
+   "id": "pricesbe-4",
+   "label": "Brupass single journey",
+   "detail": "One STIB journey on a MOBIB card or digital ticket",
+   "value": 2.7,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets",
+   "fact": "Brussels' first metro line opened on 20 September 1976",
+   "factSource": "https://en.wikipedia.org/wiki/Brussels_Metro"
+  },
+  {
+   "id": "pricesbe-5",
+   "label": "De Lijn ticket",
+   "detail": "One ride on a De Lijn bus or tram",
+   "value": 3,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://www.delijn.be/nl/content/vervoerbewijzen/tickets/",
+   "fact": "De Lijn was formed in 1991 from the Antwerp and Ghent operators",
+   "factSource": "https://en.wikipedia.org/wiki/De_Lijn"
+  },
+  {
+   "id": "pricesbe-6",
+   "label": "Prior letter outside Europe",
+   "detail": "bpost letter up to 50 g, sent from Belgium",
+   "value": 3.29,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.bpost.be/fr/tarifs-particuliers",
+   "fact": "Sending the same letter within Europe costs €3.07"
+  },
+  {
+   "id": "pricesbe-7",
+   "label": "Bike on the train, peak hours",
+   "detail": "SNCB supplement for taking a bike aboard",
+   "value": 5,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://press.sncb.be/tarifs-sncb-2026",
+   "fact": "Off-peak, the same bike supplement is cheaper"
+  },
+  {
+   "id": "pricesbe-8",
+   "label": "Small parcel from a post office",
+   "detail": "bpost parcel up to 2 kg, to a parcel point",
+   "value": 5.4,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.bpost.be/fr/tarifs-particuliers",
+   "fact": "Having the same parcel delivered to a home costs more"
+  },
+  {
+   "id": "pricesbe-9",
+   "label": "Small parcel to a home",
+   "detail": "bpost parcel up to 2 kg, delivered to an address",
+   "value": 7.1,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://www.bpost.be/fr/tarifs-particuliers",
+   "fact": "Dropped at a parcel point, a parcel up to 10 kg costs €6"
+  },
+  {
+   "id": "pricesbe-10",
+   "label": "Airport bus ticket",
+   "detail": "STIB's Airport2City ride, paid contactless",
+   "value": 7.9,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.stib-mivb.be/travel/other-mobility-solutions/airport-line",
+   "fact": "A paper ticket for the same ride costs 50 cents more"
+  },
+  {
+   "id": "pricesbe-11",
+   "label": "Heavier parcel to a home",
+   "detail": "bpost parcel of 5 to 10 kg, delivered to an address",
+   "value": 8.65,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.bpost.be/fr/tarifs-particuliers",
+   "fact": "Belgium's first stamps were nicknamed the Epaulettes",
+   "factSource": "https://en.wikipedia.org/wiki/Postage_stamps_and_postal_history_of_Belgium"
+  },
+  {
+   "id": "pricesbe-12",
+   "label": "De Lijn day ticket",
+   "detail": "A day of De Lijn buses and trams, for an adult",
+   "value": 9,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.delijn.be/nl/content/vervoerbewijzen/tickets/",
+   "fact": "Children aged 6 to 11 pay half"
+  },
+  {
+   "id": "pricesbe-13",
+   "label": "Brupass day ticket",
+   "detail": "A day of STIB buses, trams and metro",
+   "value": 9.5,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets",
+   "fact": "Brussels' first underground trams started running in 1969",
+   "factSource": "https://en.wikipedia.org/wiki/Brussels_Metro"
+  },
+  {
+   "id": "pricesbe-14",
+   "label": "Registered letter",
+   "detail": "bpost Prior registered letter within Belgium",
+   "value": 9.85,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://www.bpost.be/fr/tarifs-particuliers",
+   "fact": "The registration fee is already included"
+  },
+  {
+   "id": "pricesbe-15",
+   "label": "Netflix, cheapest plan",
+   "detail": "One month of its lowest-priced plan",
+   "value": 10.99,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.netflix.com/be/",
+   "fact": "Netflix came to Belgium in September 2014",
+   "factSource": "https://en.wikipedia.org/wiki/Netflix"
+  },
+  {
+   "id": "pricesbe-16",
+   "label": "Tintin album",
+   "detail": "One of the classic adventures, such as Tintin in Tibet",
+   "value": 12.5,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://boutique.tintin.com/fr/albums/les-aventures-de-tintin.html",
+   "fact": "Tintin first appeared on 10 January 1929, in a Belgian paper",
+   "factSource": "https://en.wikipedia.org/wiki/The_Adventures_of_Tintin"
+  },
+  {
+   "id": "pricesbe-17",
+   "label": "Comics Art Museum",
+   "detail": "One adult, Brussels' comic strip centre",
+   "value": 14,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.comicscenter.net/en/practical-information/opening-hours-and-admission-fees",
+   "fact": "It's housed in an Art Nouveau building by Victor Horta",
+   "factSource": "https://www.comicscenter.net/"
+  },
+  {
+   "id": "pricesbe-18",
+   "label": "Train World ticket",
+   "detail": "One adult, the railway museum at Schaerbeek",
+   "value": 15,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://trainworld.be/fr/planifier-votre-visite/tickets-et-prix-train-world/",
+   "fact": "It holds the oldest preserved locomotive in continental Europe",
+   "factSource": "https://en.wikipedia.org/wiki/Train_World"
+  },
+  {
+   "id": "pricesbe-19",
+   "label": "Atomium ticket",
+   "detail": "One adult, the giant atom in Brussels",
+   "value": 17,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://atomium.be/atomium-price",
+   "fact": "It was built for Expo 58 and was never meant to outlast it",
+   "factSource": "https://www.atomium.be/"
+  },
+  {
+   "id": "pricesbe-20",
+   "label": "De Lijn three-day ticket",
+   "detail": "Three days of De Lijn buses and trams, for an adult",
+   "value": 18,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.delijn.be/nl/content/vervoerbewijzen/tickets/",
+   "fact": "A child's day ticket costs €4.50"
+  },
+  {
+   "id": "pricesbe-21",
+   "label": "Brupass ten journeys",
+   "detail": "Ten STIB journeys on one card",
+   "value": 18.9,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets",
+   "fact": "A month of Brupass XL, which covers a wider area, costs €94"
+  },
+  {
+   "id": "pricesbe-22",
+   "label": "Spotify Premium Duo",
+   "detail": "One month for two people in one home",
+   "value": 19.99,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www.spotify.com/be-fr/premium/",
+   "fact": "Spotify was founded in Stockholm in April 2006",
+   "factSource": "https://en.wikipedia.org/wiki/Spotify"
+  },
+  {
+   "id": "pricesbe-23",
+   "label": "De Lijn ten-ride card",
+   "detail": "Ten rides on De Lijn buses and trams",
+   "value": 22,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.delijn.be/nl/content/vervoerbewijzen/tickets/",
+   "fact": "A return ticket costs €6"
+  },
+  {
+   "id": "pricesbe-24",
+   "label": "Caves of Han ticket",
+   "detail": "One adult, the cave visit at Han-sur-Lesse",
+   "value": 29,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://grotte-de-han.be/tarifs",
+   "fact": "The river Lesse carved the caves out under a hill",
+   "factSource": "https://en.wikipedia.org/wiki/Han-sur-Lesse"
+  },
+  {
+   "id": "pricesbe-25",
+   "label": "AirTag",
+   "detail": "Apple's tracker tag, a single one",
+   "value": 35,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://www.apple.com/be-fr/shop/buy-airtag/airtag",
+   "fact": "It runs on a replaceable coin-cell battery",
+   "factSource": "https://en.wikipedia.org/wiki/AirTag"
+  },
+  {
+   "id": "pricesbe-26",
+   "label": "Caves of Han and Tree Experience",
+   "detail": "One adult, the caves plus the treetop trail",
+   "value": 44,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://grotte-de-han.be/tarifs",
+   "fact": "A vintage tram line to the caves opened in 1906",
+   "factSource": "https://en.wikipedia.org/wiki/Han-sur-Lesse"
+  },
+  {
+   "id": "pricesbe-27",
+   "label": "SNCB Train+ card",
+   "detail": "A year of discounts on Belgian trains",
+   "value": 48,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://press.sncb.be/tarifs-sncb-2026",
+   "fact": "With it, a 2nd-class trip never costs more than €14"
+  },
+  {
+   "id": "pricesbe-28",
+   "label": "IKEA Billy bookcase",
+   "detail": "White, 80 cm wide and 202 cm tall",
+   "value": 49.99,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://www.ikea.com/be/fr/p/billy-bibliotheque-blanc-00263850/",
+   "fact": "IKEA had sold over 140 million Billy bookcases by 2023",
+   "factSource": "https://en.wikipedia.org/wiki/Billy_(bookcase)"
+  },
+  {
+   "id": "pricesbe-29",
+   "label": "IKEA Kallax shelf",
+   "detail": "IKEA's white cube shelf unit",
+   "value": 59.99,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://www.ikea.com/be/fr/p/kallax-etagere-blanc-80275887/",
+   "fact": "IKEA has just cut its price from €69.99"
+  },
+  {
+   "id": "pricesbe-30",
+   "label": "Brupass monthly pass",
+   "detail": "A month of STIB buses, trams and metro",
+   "value": 68,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets",
+   "fact": "Brussels had 69 metro and premetro stations in 2011",
+   "factSource": "https://en.wikipedia.org/wiki/Brussels_Metro"
+  },
+  {
+   "id": "pricesbe-31",
+   "label": "Secure bike parking at a station",
+   "detail": "A year's SNCB bike parking for train travellers",
+   "value": 75,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://press.sncb.be/tarifs-sncb-2026",
+   "fact": "Non-train-users pay €125 a year"
+  },
+  {
+   "id": "pricesbe-32",
+   "label": "De Lijn fifty-ride card",
+   "detail": "Fifty rides on De Lijn buses and trams",
+   "value": 95,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.delijn.be/nl/content/vervoerbewijzen/tickets/",
+   "fact": "The Kusttram runs the whole coast, from De Panne to Knokke",
+   "factSource": "https://en.wikipedia.org/wiki/De_Lijn"
+  },
+  {
+   "id": "pricesbe-33",
+   "label": "AirTag four-pack",
+   "detail": "Four of Apple's tracker tags",
+   "value": 119,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www.apple.com/be-fr/shop/buy-airtag/airtag",
+   "fact": "AirTag first went on sale in April 2021",
+   "factSource": "https://en.wikipedia.org/wiki/AirTag"
+  },
+  {
+   "id": "pricesbe-34",
+   "label": "Microsoft's Office family plan",
+   "detail": "Microsoft 365 Family: a year, up to six people",
+   "value": 129,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.microsoft.com/fr-be/microsoft-365/buy/compare-all-microsoft-365-products",
+   "fact": "Office 365 was renamed Microsoft 365 in April 2020",
+   "factSource": "https://en.wikipedia.org/wiki/Microsoft_365"
+  },
+  {
+   "id": "pricesbe-35",
+   "label": "HomePod mini 2",
+   "detail": "Apple's small smart speaker",
+   "value": 169,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.apple.com/be-fr/shop/buy-homepod/homepod-mini",
+   "fact": "The first HomePod mini came out in November 2020",
+   "factSource": "https://en.wikipedia.org/wiki/HomePod_mini"
+  },
+  {
+   "id": "pricesbe-36",
+   "label": "AirPods Pro 3",
+   "detail": "Apple's noise-cancelling earbuds",
+   "value": 249,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.apple.com/be-fr/shop/buy-airpods/airpods-pro-3",
+   "fact": "This model added a heart-rate sensor and live translation",
+   "factSource": "https://en.wikipedia.org/wiki/AirPods_Pro"
+  },
+  {
+   "id": "pricesbe-37",
+   "label": "Apple Watch SE 3",
+   "detail": "Apple's cheaper smartwatch, cheapest version",
+   "value": 269,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.apple.com/be-fr/shop/buy-watch/apple-watch",
+   "fact": "The first Apple Watch SE came out in 2020",
+   "factSource": "https://en.wikipedia.org/wiki/Apple_Watch_SE"
+  },
+  {
+   "id": "pricesbe-38",
+   "label": "Apple Watch Series 12",
+   "detail": "Apple's main smartwatch, cheapest version",
+   "value": 449,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.apple.com/be-fr/shop/buy-watch/apple-watch",
+   "fact": "The first Apple Watch went on sale in April 2015",
+   "factSource": "https://en.wikipedia.org/wiki/Apple_Watch"
+  },
+  {
+   "id": "pricesbe-39",
+   "label": "iPad",
+   "detail": "Apple's basic tablet, 128 GB, Wi-Fi",
+   "value": 509,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.apple.com/be-fr/shop/buy-ipad/ipad",
+   "fact": "Over 670 million iPads had been sold by 2022",
+   "factSource": "https://en.wikipedia.org/wiki/IPad"
+  },
+  {
+   "id": "pricesbe-40",
+   "label": "PlayStation 5 Digital Edition",
+   "detail": "Sony's console without a disc drive",
+   "value": 599.99,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://blog.de.playstation.com/2026/03/27/neue-preisaenderungen-fuer-ps5-ps5-pro-und-playstation-portal-remote-player/",
+   "fact": "Sony raised its European console prices on 2 April 2026"
+  },
+  {
+   "id": "pricesbe-41",
+   "label": "PlayStation 5",
+   "detail": "Sony's console, the version with a disc drive",
+   "value": 649.99,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://blog.de.playstation.com/2026/03/27/neue-preisaenderungen-fuer-ps5-ps5-pro-und-playstation-portal-remote-player/",
+   "fact": "Sony had sold 100 million PS5s by November 2026",
+   "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
+  },
+  {
+   "id": "pricesbe-42",
+   "label": "Brupass yearly pass",
+   "detail": "A year of STIB buses, trams and metro",
+   "value": 680,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets",
+   "fact": "A year of Brupass XL, which covers a wider area, costs €940"
+  },
+  {
+   "id": "pricesbe-43",
+   "label": "PlayStation 5 Pro",
+   "detail": "Sony's most powerful console",
+   "value": 899.99,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://blog.de.playstation.com/2026/03/27/neue-preisaenderungen-fuer-ps5-ps5-pro-und-playstation-portal-remote-player/",
+   "fact": "The Pro model came out in November 2024",
+   "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
+  },
+  {
+   "id": "pricesbe-44",
+   "label": "iPhone 17",
+   "detail": "Apple's standard phone, 256 GB",
+   "value": 1119,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.apple.com/be-fr/shop/buy-iphone/iphone-17",
+   "fact": "It's the first non-Pro iPhone with a 120 Hz screen",
+   "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
+  },
+  {
+   "id": "pricesbe-45",
+   "label": "Ridley endurance road bike",
+   "detail": "Ridley's Grifn road bike, cheapest version",
+   "value": 2099,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.ridley-bikes.com/fr_BE/bikes/categories/road",
+   "fact": "Ridley makes its bikes in Belgium",
+   "factSource": "https://www.ridley-bikes.com/fr_BE/"
+  },
+  {
+   "id": "pricesbe-46",
+   "label": "iPhone Duo",
+   "detail": "Apple's newest phone, cheapest version",
+   "value": 2339,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.apple.com/be-fr/shop/buy-iphone/iphone-duo",
+   "fact": "It's Apple's first foldable phone, out in October 2026",
+   "factSource": "https://en.wikipedia.org/wiki/IPhone_Duo"
+  },
+  {
+   "id": "pricesbe-47",
+   "label": "Ridley aero road bike",
+   "detail": "Ridley's aero race bike, cheapest version",
+   "value": 4699,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.ridley-bikes.com/fr_BE/bikes/categories/road",
+   "fact": "Ridley gives a lifetime warranty once the bike is registered",
+   "factSource": "https://www.ridley-bikes.com/fr_BE/"
+  },
+  {
+   "id": "pricesbe-48",
+   "label": "Dacia Sandero",
+   "detail": "Small car, cheapest version",
+   "value": 13990,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://fr.dacia.be/",
+   "fact": "It has been Europe's best-selling car several years running",
+   "factSource": "https://en.wikipedia.org/wiki/Dacia_Sandero"
+  },
+  {
+   "id": "pricesbe-49",
+   "label": "Dacia Sandero Stepway",
+   "detail": "The raised Sandero, cheapest version",
+   "value": 15990,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://fr.dacia.be/",
+   "fact": "The crossover-look Stepway reached Europe in 2009",
+   "factSource": "https://en.wikipedia.org/wiki/Dacia_Sandero"
+  },
+  {
+   "id": "pricesbe-50",
+   "label": "Dacia Spring",
+   "detail": "Small electric car, cheapest version",
+   "value": 17890,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://fr.dacia.be/",
+   "fact": "The first Springs were built in China, sold from March 2021",
+   "factSource": "https://en.wikipedia.org/wiki/Dacia_Spring"
+  },
+  {
+   "id": "pricesbe-51",
+   "label": "Dacia Duster",
+   "detail": "Dacia's SUV, cheapest version",
+   "value": 18990,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://fr.dacia.be/",
+   "fact": "In many markets outside Europe it's sold as the Renault Duster",
+   "factSource": "https://en.wikipedia.org/wiki/Dacia_Duster"
+  },
+  {
+   "id": "pricesbe-52",
+   "label": "Toyota Aygo X",
+   "detail": "Toyota's smallest car, cheapest version",
+   "value": 22710,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://fr.toyota.be/",
+   "fact": "It's built at Toyota's plant in Kolín, Czech Republic",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Aygo_X"
+  },
+  {
+   "id": "pricesbe-53",
+   "label": "Toyota Yaris",
+   "detail": "Toyota's small hybrid car, cheapest version",
+   "value": 27600,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://fr.toyota.be/modeles/yaris",
+   "fact": "The Yaris replaced the Starlet in 1999",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Yaris"
+  },
+  {
+   "id": "pricesbe-54",
+   "label": "Toyota Corolla",
+   "detail": "Toyota's compact hybrid hatchback, cheapest version",
+   "value": 34970,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://fr.toyota.be/modeles/corolla-hatchback",
+   "fact": "Since 1997 it has been the best-selling car name of all time",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Corolla"
+  },
+  {
+   "id": "pricesbe-55",
+   "label": "Toyota Corolla Cross",
+   "detail": "Toyota's compact hybrid SUV, cheapest version",
+   "value": 39945,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://fr.toyota.be/",
+   "fact": "Toyota has sold cars called Corolla since 1966",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Corolla"
+  },
+  {
+   "id": "pricesbe-56",
+   "label": "VW ID. Tiguan",
+   "detail": "VW's electric family SUV, cheapest version",
+   "value": 42500,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.volkswagen.be/fr/modeles/id-tiguan.html",
+   "fact": "With its biggest battery it can go up to 604 km"
+  },
+  {
+   "id": "pricesbe-57",
+   "label": "Toyota RAV4",
+   "detail": "Toyota's mid-size hybrid SUV, cheapest version",
+   "value": 49800,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://fr.toyota.be/",
+   "fact": "Its name stands for Recreational Active Vehicle with 4-wheel drive",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_RAV4"
+  },
+  {
+   "id": "pricesbe-58",
+   "label": "Lexus NX",
+   "detail": "Lexus's mid-size SUV, cheapest version",
+   "value": 62350,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://fr.lexus.be/vehicules-neufs/nx",
+   "fact": "The NX was first shown in Beijing in April 2014",
+   "factSource": "https://en.wikipedia.org/wiki/Lexus_NX"
+  },
+  {
+   "id": "pricesbe-59",
+   "label": "Lexus RX",
+   "detail": "Lexus's big SUV, cheapest version",
+   "value": 90190,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://fr.lexus.be/vehicules-neufs/rx",
+   "fact": "Many call it the first luxury crossover SUV",
+   "factSource": "https://en.wikipedia.org/wiki/Lexus_RX"
+  },
+  {
+   "id": "pricesbe-60",
+   "label": "Porsche Carrera",
+   "detail": "The basic 911 coupé, with its delivery pack",
+   "value": 142197.32,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://configurator.porsche.com/fr-BE/mode/model/9921B2",
+   "fact": "The 911 was first sold as the Porsche 901",
+   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
+  }
+ ]
+}

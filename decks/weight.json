@@ -24,7 +24,9 @@
     "eu": 3,
     "us": 2
    },
-   "as": "a bee hummingbird"
+   "as": "a bee hummingbird",
+   "fact": "Each of its eggs is about the size of a coffee bean",
+   "factSource": "https://en.wikipedia.org/wiki/Bee_hummingbird"
   },
   {
    "id": "weight-2",
@@ -83,7 +85,9 @@
     "eu": 3,
     "us": 2
    },
-   "as": "the Hope Diamond"
+   "as": "the Hope Diamond",
+   "fact": "It was posted to the Smithsonian in 1958 in a plain brown paper box",
+   "factSource": "https://en.wikipedia.org/wiki/Hope_Diamond"
   },
   {
    "id": "weight-6",
@@ -97,7 +101,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "an AA battery"
+   "as": "an AA battery",
+   "fact": "It first came out in 1907, 40 years before its size was standardised",
+   "factSource": "https://en.wikipedia.org/wiki/AA_battery"
   },
   {
    "id": "weight-7",
@@ -111,7 +117,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "a house sparrow"
+   "as": "a house sparrow",
+   "fact": "Some have bred in an English coal mine 640 m underground",
+   "factSource": "https://en.wikipedia.org/wiki/House_sparrow"
   },
   {
    "id": "weight-8",
@@ -155,7 +163,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "a cricket ball"
+   "as": "a cricket ball",
+   "fact": "Under yellow lights a red ball looks brownish, so night games use white",
+   "factSource": "https://en.wikipedia.org/wiki/Cricket_ball"
   },
   {
    "id": "weight-11",
@@ -169,7 +179,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "a volleyball"
+   "as": "a volleyball",
+   "fact": "The very first one, in 1895, was made from a basketball bladder",
+   "factSource": "https://en.wikipedia.org/wiki/Volleyball_(ball)"
   },
   {
    "id": "weight-12",
@@ -212,7 +224,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "a men's javelin"
+   "as": "a men's javelin",
+   "fact": "It was redesigned in 1986 because the best throws were passing 100 m",
+   "factSource": "https://en.wikipedia.org/wiki/Javelin_throw"
   },
   {
    "id": "weight-15",
@@ -241,7 +255,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "an ostrich egg"
+   "as": "an ostrich egg",
+   "fact": "It weighs over 20 times as much as a hen's egg",
+   "factSource": "https://en.wikipedia.org/wiki/Common_ostrich"
   },
   {
    "id": "weight-17",
@@ -255,7 +271,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "a men's discus"
+   "as": "a men's discus",
+   "fact": "Throwers spin one and a half times before letting go",
+   "factSource": "https://en.wikipedia.org/wiki/Discus_throw"
   },
   {
    "id": "weight-18",
@@ -269,7 +287,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "an Oscar statuette"
+   "as": "an Oscar statuette",
+   "fact": "During World War II, Oscars were made of painted plaster for three years",
+   "factSource": "https://en.wikipedia.org/wiki/Academy_Awards"
   },
   {
    "id": "weight-19",
@@ -298,7 +318,9 @@
     "eu": 1,
     "us": 2
    },
-   "as": "the FIFA World Cup Trophy"
+   "as": "the FIFA World Cup Trophy",
+   "fact": "Only a chosen few, such as winners, may touch it with bare hands",
+   "factSource": "https://en.wikipedia.org/wiki/FIFA_World_Cup_Trophy"
   },
   {
    "id": "weight-21",
@@ -312,7 +334,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "the men's shot put"
+   "as": "the men's shot put",
+   "fact": "Soldiers once held contests throwing cannonballs, an early form of it",
+   "factSource": "https://en.wikipedia.org/wiki/Shot_put"
   },
   {
    "id": "weight-22",
@@ -326,7 +350,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "a gold bar"
+   "as": "a gold bar",
+   "fact": "The largest gold bar on record weighs about 300 kg",
+   "factSource": "https://en.wikipedia.org/wiki/Gold_bar"
   },
   {
    "id": "weight-23",
@@ -340,7 +366,9 @@
     "eu": 3,
     "us": 1
    },
-   "as": "the Stanley Cup"
+   "as": "the Stanley Cup",
+   "fact": "Winners have used it to baptise their babies and feed their dogs",
+   "factSource": "https://en.wikipedia.org/wiki/Stanley_Cup"
   },
   {
    "id": "weight-24",
@@ -354,7 +382,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "an Olympic barbell"
+   "as": "an Olympic barbell",
+   "fact": "The women's bar is shorter and lighter, with no rough grip in the middle",
+   "factSource": "https://en.wikipedia.org/wiki/Barbell"
   },
   {
    "id": "weight-25",
@@ -368,7 +398,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "an emperor penguin"
+   "as": "an emperor penguin",
+   "fact": "Fathers go about 120 days without food while guarding the egg",
+   "factSource": "https://en.wikipedia.org/wiki/Emperor_penguin"
   },
   {
    "id": "weight-26",
@@ -382,7 +414,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "a grey wolf"
+   "as": "a grey wolf",
+   "fact": "A wolf can eat almost a fifth of its body weight in one sitting",
+   "factSource": "https://en.wikipedia.org/wiki/Wolf"
   },
   {
    "id": "weight-27",
@@ -396,7 +430,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "an adult human"
+   "as": "an adult human",
+   "fact": "In 2005 adults averaged 80.7 kg in North America and 57.7 kg in Asia",
+   "factSource": "https://en.wikipedia.org/wiki/Human_body_weight"
   },
   {
    "id": "weight-28",
@@ -409,7 +445,9 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Radio amateurs around the world could pick up its signal",
+   "factSource": "https://en.wikipedia.org/wiki/Sputnik_1"
   },
   {
    "id": "weight-29",
@@ -423,7 +461,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "an ostrich"
+   "as": "an ostrich",
+   "fact": "Its eyes are the biggest of any land animal with a backbone",
+   "factSource": "https://en.wikipedia.org/wiki/Common_ostrich"
   },
   {
    "id": "weight-30",
@@ -452,7 +492,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "a Tata Nano"
+   "as": "a Tata Nano",
+   "fact": "Each wheel was held on by just three nuts, and it had one wiper",
+   "factSource": "https://en.wikipedia.org/wiki/Tata_Nano"
   },
   {
    "id": "weight-32",
@@ -497,7 +539,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "the Perseverance rover"
+   "as": "the Perseverance rover",
+   "fact": "Its parachute hid the words Dare Mighty Things in binary code",
+   "factSource": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
   },
   {
    "id": "weight-35",
@@ -541,7 +585,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "a white rhinoceros"
+   "as": "a white rhinoceros",
+   "fact": "No one knows for sure why it's called the white rhino",
+   "factSource": "https://en.wikipedia.org/wiki/White_rhinoceros"
   },
   {
    "id": "weight-38",
@@ -555,7 +601,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "an Asian elephant"
+   "as": "an Asian elephant",
+   "fact": "It can spend up to three-quarters of its day eating",
+   "factSource": "https://en.wikipedia.org/wiki/Asian_elephant"
   },
   {
    "id": "weight-39",
@@ -584,7 +632,9 @@
     "eu": 2,
     "us": 3
    },
-   "as": "a Routemaster bus"
+   "as": "a Routemaster bus",
+   "fact": "Its light aluminium body used wartime aircraft building methods",
+   "factSource": "https://en.wikipedia.org/wiki/AEC_Routemaster"
   },
   {
    "id": "weight-41",
@@ -598,7 +648,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "the Hubble Space Telescope"
+   "as": "the Hubble Space Telescope",
+   "fact": "The only telescope built to be repaired in space by astronauts",
+   "factSource": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
   },
   {
    "id": "weight-42",
@@ -611,7 +663,9 @@
     "in": 2,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "A trolley pulled by sixteen horses carried it to the tower",
+   "factSource": "https://en.wikipedia.org/wiki/Big_Ben"
   },
   {
    "id": "weight-43",
@@ -625,7 +679,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the ENIAC computer"
+   "as": "the ENIAC computer",
+   "fact": "Six women did most of its programming, with little credit for decades",
+   "factSource": "https://en.wikipedia.org/wiki/ENIAC"
   },
   {
    "id": "weight-44",
@@ -639,7 +695,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "a sperm whale"
+   "as": "a sperm whale",
+   "fact": "It has the biggest brain of any animal that has ever lived",
+   "factSource": "https://en.wikipedia.org/wiki/Sperm_whale"
   },
   {
    "id": "weight-45",
@@ -653,7 +711,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Hoba meteorite"
+   "as": "the Hoba meteorite",
+   "fact": "It has never been moved from where it fell, and it left no crater",
+   "factSource": "https://en.wikipedia.org/wiki/Hoba_meteorite"
   },
   {
    "id": "weight-46",
@@ -667,7 +727,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "a Space Shuttle orbiter"
+   "as": "a Space Shuttle orbiter",
+   "fact": "The first orbiter was named Enterprise, after the Star Trek starship",
+   "factSource": "https://en.wikipedia.org/wiki/Space_Shuttle_orbiter"
   },
   {
    "id": "weight-47",
@@ -680,7 +742,9 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "The first steam engine officially timed at 100 mph",
+   "factSource": "https://en.wikipedia.org/wiki/LNER_Class_A3_4472_Flying_Scotsman"
   },
   {
    "id": "weight-49",
@@ -694,7 +758,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Tsar Bell"
+   "as": "the Tsar Bell",
+   "fact": "It has never been hung or rung, and it sat in its pit for a century",
+   "factSource": "https://en.wikipedia.org/wiki/Tsar_Bell"
   },
   {
    "id": "weight-50",
@@ -737,7 +803,9 @@
     "in": 2,
     "eu": 1,
     "us": 2
-   }
+   },
+   "fact": "Its face was the work of Romanian sculptor Gheorghe Leonida",
+   "factSource": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)"
   },
   {
    "id": "weight-53",
@@ -751,7 +819,9 @@
     "eu": 3,
     "us": 2
    },
-   "as": "the General Sherman tree"
+   "as": "the General Sherman tree",
+   "fact": "A branch that fell off in 2006 was bigger than most tree trunks",
+   "factSource": "https://en.wikipedia.org/wiki/General_Sherman_(tree)"
   },
   {
    "id": "weight-54",
@@ -765,7 +835,9 @@
     "eu": 3,
     "us": 2
    },
-   "as": "a Saturn V rocket"
+   "as": "a Saturn V rocket",
+   "fact": "Its engine tests shattered a bank's window 15 miles away",
+   "factSource": "https://en.wikipedia.org/wiki/Saturn_V"
   },
   {
    "id": "weight-55",
@@ -794,7 +866,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "the Leaning Tower of Pisa"
+   "as": "the Leaning Tower of Pisa",
+   "fact": "Building it took 199 years, and long pauses let the soil settle",
+   "factSource": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa"
   },
   {
    "id": "weight-57",
@@ -808,7 +882,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "the Sydney Harbour Bridge"
+   "as": "the Sydney Harbour Bridge",
+   "fact": "Its four big pylons are just for show and hold nothing up",
+   "factSource": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge"
   },
   {
    "id": "weight-58",
@@ -836,7 +912,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "It needed about 9 km to stop from its top speed",
+   "factSource": "https://en.wikipedia.org/wiki/Seawise_Giant"
   },
   {
    "id": "weight-60",
@@ -850,7 +928,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Palace of the Parliament"
+   "as": "the Palace of the Parliament",
+   "fact": "Its weight makes it sink about 6 mm into the ground each year",
+   "factSource": "https://en.wikipedia.org/wiki/Palace_of_the_Parliament"
   },
   {
    "id": "weight-61",

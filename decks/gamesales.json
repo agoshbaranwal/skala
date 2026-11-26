@@ -21,7 +21,9 @@
     "in": 2,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Its very first version was called Cave Game",
+   "factSource": "https://en.wikipedia.org/wiki/Minecraft"
   },
   {
    "id": "gamesales-4",
@@ -64,7 +66,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Declared finished more than once, yet new updates kept coming",
+   "factSource": "https://en.wikipedia.org/wiki/Terraria"
   },
   {
    "id": "gamesales-8",
@@ -122,7 +126,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "The Balance Board was inspired by sumo wrestlers using two scales",
+   "factSource": "https://en.wikipedia.org/wiki/Wii_Fit"
   },
   {
    "id": "gamesales-13",
@@ -165,7 +171,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Set on a tropical island called Wuhu Island",
+   "factSource": "https://en.wikipedia.org/wiki/Wii_Sports_Resort"
   },
   {
    "id": "gamesales-17",
@@ -193,7 +201,9 @@
     "in": 2,
     "eu": 2,
     "us": 1
-   }
+   },
+   "fact": "Its first day on sale was the biggest entertainment launch yet",
+   "factSource": "https://en.wikipedia.org/wiki/Call_of_Duty:_Modern_Warfare_3"
   },
   {
    "id": "gamesales-20",
@@ -206,7 +216,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Began in 2004 as Garry Newman's mod for Valve's Source engine",
+   "factSource": "https://en.wikipedia.org/wiki/Garry%27s_Mod"
   },
   {
    "id": "gamesales-21",
@@ -219,7 +231,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its map is a shrunken Europe, built at 1:19 scale",
+   "factSource": "https://en.wikipedia.org/wiki/Euro_Truck_Simulator_2"
   },
   {
    "id": "gamesales-22",
@@ -232,7 +246,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "The first game to win Game of the Year at all five major award shows",
+   "factSource": "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3"
   },
   {
    "id": "gamesales-24",
@@ -245,7 +261,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Set in a made-up sports centre called Spocco Square",
+   "factSource": "https://en.wikipedia.org/wiki/Nintendo_Switch_Sports"
   },
   {
    "id": "gamesales-25",
@@ -258,7 +276,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "One new fruit turns Mario into an elephant",
+   "factSource": "https://en.wikipedia.org/wiki/Super_Mario_Bros._Wonder"
   },
   {
    "id": "gamesales-27",
@@ -285,7 +305,9 @@
     "in": 3,
     "eu": 3,
     "us": 2
-   }
+   },
+   "fact": "It earned US$170 million on its very first day",
+   "factSource": "https://en.wikipedia.org/wiki/Halo_3"
   },
   {
    "id": "gamesales-29",
@@ -298,7 +320,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Players are squid-like Inklings who swim through their own ink",
+   "factSource": "https://en.wikipedia.org/wiki/Splatoon_2"
   },
   {
    "id": "gamesales-31",
@@ -311,7 +335,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Five years in the making, it became the PlayStation's top seller",
+   "factSource": "https://en.wikipedia.org/wiki/Gran_Turismo_(1997_video_game)"
   },
   {
    "id": "gamesales-32",
@@ -324,7 +350,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Set in Bohemia in 1403, and partly funded on Kickstarter",
+   "factSource": "https://en.wikipedia.org/wiki/Kingdom_Come:_Deliverance"
   },
   {
    "id": "gamesales-34",
@@ -337,7 +365,9 @@
     "in": 2,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Jin Kazama, Ling Xiaoyu and Bryan Fury all debuted here",
+   "factSource": "https://en.wikipedia.org/wiki/Tekken_3"
   },
   {
    "id": "gamesales-37",
@@ -350,7 +380,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "The first main Street Fighter with guests from other companies' games",
+   "factSource": "https://en.wikipedia.org/wiki/Street_Fighter_6"
   },
   {
    "id": "gamesales-38",
@@ -378,7 +410,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Miyamoto's wish for Mario Maker-style play led to its dungeon builder",
+   "factSource": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Link%27s_Awakening_(2019_video_game)"
   },
   {
    "id": "gamesales-41",
@@ -391,7 +425,9 @@
     "in": 3,
     "eu": 3,
     "us": 2
-   }
+   },
+   "fact": "Its prototype was called Dragon King: The Fighting Game",
+   "factSource": "https://en.wikipedia.org/wiki/Super_Smash_Bros._(video_game)"
   },
   {
    "id": "gamesales-42",
@@ -404,7 +440,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Your hero's 24 skills speak to you, each with its own personality",
+   "factSource": "https://en.wikipedia.org/wiki/Disco_Elysium"
   },
   {
    "id": "gamesales-43",
@@ -417,7 +455,9 @@
     "in": 3,
     "eu": 3,
     "us": 2
-   }
+   },
+   "fact": "Kirby throws hearts at enemies to make them his friends",
+   "factSource": "https://en.wikipedia.org/wiki/Kirby_Star_Allies"
   },
   {
    "id": "gamesales-44",
@@ -430,7 +470,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Late on, Bullfrog realised it had forgotten to add an ending",
+   "factSource": "https://en.wikipedia.org/wiki/Populous_(video_game)"
   },
   {
    "id": "gamesales-47",
@@ -443,7 +485,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "There's no way to fail in it, a choice that proved hard to make",
+   "factSource": "https://en.wikipedia.org/wiki/Gris_(video_game)"
   },
   {
    "id": "gamesales-49",
@@ -456,7 +500,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "You raise a creature whose behaviour changes with how you treat it",
+   "factSource": "https://en.wikipedia.org/wiki/Black_%26_White_(video_game)"
   },
   {
    "id": "gamesales-50",
@@ -469,7 +515,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its first version was made in one weekend for the PICO-8",
+   "factSource": "https://en.wikipedia.org/wiki/Celeste_(video_game)"
   },
   {
    "id": "gamesales-53",

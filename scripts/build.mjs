@@ -180,7 +180,7 @@ fs.writeFileSync("api/names.json", JSON.stringify(Object.fromEntries(allDecks.ma
 const slack = process.env.FAULT_BUILD ? 2048 : 0;
 for (const [name, text, max0, maxGz0] of [["rankup.js", js, 570 * 1024, 170 * 1024], // 520 KB since Round 10 (the category icons); 570/170 since Round 17: three friend games (src/party.js)
    ["rankup.css", css, 190 * 1024, 38 * 1024] /* Round 27: Big Picture sits on top of the old look (src/picture.css); prune the dead rules (worlds, scenery) to come back down */ /* minified since Round 19; raw 140 -> 150 KB in Round 24 (Call it every week); 160/32 in Round 26 (regions, the album, pictures, Rush's answer row) */,
-   ["decks.json", decks, 2.5 * 1024 * 1024, 500 * 1024] /* 2 MB/400 KB until Round 26's 26 categories for where you are */]) {
+   ["decks.json", decks, 3.2 * 1024 * 1024, 640 * 1024] /* 2 MB/400 KB until Round 26's 26 categories for where you are; 2.5 MB until Round 27's 42 for six more regions (E1 loads only your places' categories) */]) {
   const max = max0 + slack, maxGz = maxGz0 + slack;
   if (Buffer.byteLength(text) > max) { console.error("build refused: dist/" + name + " is " + (Buffer.byteLength(text) / 1024).toFixed(0) + " KB, over " + max / 1024 + " KB"); process.exit(1); }
   const gz = zlib.gzipSync(text).length;

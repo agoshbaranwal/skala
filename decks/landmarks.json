@@ -674,7 +674,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "A huge steel pendulum hangs inside to steady it in strong winds",
+   "factSource": "https://en.wikipedia.org/wiki/Taipei_101"
   },
   {
    "id": "landmarks-47",

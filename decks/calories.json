@@ -901,6 +901,54 @@
    "source": "https://fdc.nal.usda.gov/food-details/171413/nutrients",
    "fact": "Greeks use the most per person, about 24 litres a year",
    "factSource": "https://en.wikipedia.org/wiki/Olive_oil"
+  },
+  {
+   "label": "Haldiram's Aloo Bhujia",
+   "detail": "Crunchy, spicy potato and gram-flour sev",
+   "value": 564,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.haldirams.com/product/new-at-haldiram-s/aloo-bhujia",
+   "calc": "564 kcal per 100 g on the Aloo Bhujia Sev pack label pictured on the maker's page, read 26 Nov 2026",
+   "fact": "Haldiram's started out in Bikaner, Rajasthan, in 1937",
+   "factSource": "https://en.wikipedia.org/w/index.php?title=Haldiram%27s&oldid=1375783679",
+   "id": "calories-65"
+  },
+  {
+   "label": "Maggi noodles",
+   "detail": "Instant masala noodles: the dry cake and its spice mix",
+   "value": 384,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.maggi.in/en/product/maggi-2-minute-noodles/",
+   "calc": "384 kcal per 100 g as sold (noodles with tastemaker), Maggi 2-Minute Noodles nutrition table on maggi.in, read 26 Nov 2026",
+   "fact": "The brand grew out of a Swiss flour mill in the 1800s",
+   "factSource": "https://en.wikipedia.org/w/index.php?title=Maggi&oldid=1387765254",
+   "id": "calories-66"
+  },
+  {
+   "label": "Tinned rasgulla",
+   "detail": "Spongy cheese balls in syrup, from a tin",
+   "value": 220,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.haldirams.com/product/premium-sweets/rasgulla",
+   "calc": "220 kcal per 100 g of the tin's contents, balls and syrup together, Haldiram's Rasgulla label on the maker's page, read 26 Nov 2026",
+   "fact": "West Bengal and Odisha have each won a GI tag for their own rasgulla",
+   "factSource": "https://en.wikipedia.org/w/index.php?title=Rasgulla&oldid=1387783498",
+   "id": "calories-67"
   }
  ]
 }

@@ -1,0 +1,979 @@
+{
+ "id": "citieskr",
+ "name": "Cities of South Korea",
+ "group": "World",
+ "property": "Residents",
+ "top": "Most",
+ "bottom": "Fewest",
+ "format": {
+  "sig": 3
+ },
+ "scope": "Registered residents, end of Oct 2026",
+ "only": [
+  "kr"
+ ],
+ "daily": false,
+ "added": "2026-11-27",
+ "cards": [
+  {
+   "id": "citieskr-1",
+   "label": "Seoul",
+   "detail": "South Korea's capital, on the Han River",
+   "value": 9274392,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Yi Seong-gye picked it, then called Hanyang, as Joseon's new capital",
+   "factSource": "https://en.wikipedia.org/wiki/Seoul"
+  },
+  {
+   "id": "citieskr-2",
+   "label": "Busan",
+   "detail": "Port city on the south-east coast",
+   "value": 3226446,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Its port is the world's sixth-largest container port",
+   "factSource": "https://en.wikipedia.org/wiki/Busan"
+  },
+  {
+   "id": "citieskr-3",
+   "label": "Gwangju Special City",
+   "detail": "Gwangju and South Jeolla, joined as one in July 2026",
+   "value": 3152970,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Its full name is Jeonnam-Gwangju Special Metropolitan City",
+   "factSource": "https://en.wikipedia.org/wiki/Jeonnam-Gwangju_Special_Metropolitan_City"
+  },
+  {
+   "id": "citieskr-4",
+   "label": "Incheon",
+   "detail": "Port city west of Seoul with the main airport",
+   "value": 3070203,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Its Songdo district was built on land reclaimed from the sea",
+   "factSource": "https://en.wikipedia.org/wiki/Incheon"
+  },
+  {
+   "id": "citieskr-5",
+   "label": "Daegu",
+   "detail": "Inland city in the south-east",
+   "value": 2345185,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Its climate suits apples, which earned it the nickname Apple City",
+   "factSource": "https://en.wikipedia.org/wiki/Daegu"
+  },
+  {
+   "id": "citieskr-6",
+   "label": "Daejeon",
+   "detail": "Science city in the middle of the country",
+   "value": 1443171,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It hosted the world's fair Expo '93",
+   "factSource": "https://en.wikipedia.org/wiki/Daejeon"
+  },
+  {
+   "id": "citieskr-7",
+   "label": "Ulsan",
+   "detail": "Industrial port on the south-east coast",
+   "value": 1085888,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Hyundai runs the world's largest car assembly plant here",
+   "factSource": "https://en.wikipedia.org/wiki/Ulsan"
+  },
+  {
+   "id": "citieskr-8",
+   "label": "Sejong",
+   "detail": "Planned city that runs much of the government",
+   "value": 390618,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It's named after King Sejong the Great, creator of Hangul",
+   "factSource": "https://en.wikipedia.org/wiki/Sejong_City"
+  },
+  {
+   "id": "citieskr-9",
+   "label": "Suwon",
+   "detail": "Capital of Gyeonggi Province",
+   "value": 1186417,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Its Hwaseong Fortress is a UNESCO World Heritage Site",
+   "factSource": "https://en.wikipedia.org/wiki/Suwon"
+  },
+  {
+   "id": "citieskr-10",
+   "label": "Goyang",
+   "detail": "City north-west of Seoul that includes Ilsan",
+   "value": 1055960,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "KINTEX, a huge exhibition centre, is here",
+   "factSource": "https://en.wikipedia.org/wiki/Goyang"
+  },
+  {
+   "id": "citieskr-11",
+   "label": "Hwaseong",
+   "detail": "Coastal city south-west of Seoul",
+   "value": 1002137,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Its name comes from Suwon's Hwaseong Fortress",
+   "factSource": "https://en.wikipedia.org/wiki/Hwaseong%2C_Gyeonggi"
+  },
+  {
+   "id": "citieskr-12",
+   "label": "Changwon",
+   "detail": "Capital of South Gyeongsang",
+   "value": 984406,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It was Korea's first planned city, modelled on Canberra",
+   "factSource": "https://en.wikipedia.org/wiki/Changwon"
+  },
+  {
+   "id": "citieskr-13",
+   "label": "Seongnam",
+   "detail": "City south-east of Seoul, home of Pangyo",
+   "value": 898243,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "The web portal Naver has its headquarters here",
+   "factSource": "https://en.wikipedia.org/wiki/Naver"
+  },
+  {
+   "id": "citieskr-14",
+   "label": "Cheongju",
+   "detail": "Capital of North Chungcheong",
+   "value": 861711,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Jikji, the oldest surviving book printed with metal type, was made here",
+   "factSource": "https://en.wikipedia.org/wiki/Cheongju"
+  },
+  {
+   "id": "citieskr-15",
+   "label": "Bucheon",
+   "detail": "City between Seoul and Incheon",
+   "value": 753528,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Every July it hosts BiFan, the Bucheon International Fantastic Film Festival",
+   "factSource": "https://en.wikipedia.org/wiki/Bucheon"
+  },
+  {
+   "id": "citieskr-16",
+   "label": "Namyangju",
+   "detail": "City east of Seoul",
+   "value": 727195,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "The UNESCO-listed tombs of Korea's last two emperors are here",
+   "factSource": "https://en.wikipedia.org/wiki/Namyangju"
+  },
+  {
+   "id": "citieskr-17",
+   "label": "Cheonan",
+   "detail": "Rail hub in South Chungcheong",
+   "value": 666998,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It's famous for hodugwaja, little walnut-shaped cakes",
+   "factSource": "https://en.wikipedia.org/wiki/Cheonan"
+  },
+  {
+   "id": "citieskr-18",
+   "label": "Pyeongtaek",
+   "detail": "City at the southern tip of Gyeonggi",
+   "value": 626294,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Camp Humphreys, a large US Army base, is here",
+   "factSource": "https://en.wikipedia.org/wiki/Pyeongtaek"
+  },
+  {
+   "id": "citieskr-19",
+   "label": "Jeonju",
+   "detail": "Capital of North Jeolla, with a hanok village",
+   "value": 617648,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Jeonju bibimbap is known all over Korea",
+   "factSource": "https://en.wikipedia.org/wiki/Jeonju"
+  },
+  {
+   "id": "citieskr-20",
+   "label": "Ansan",
+   "detail": "Industrial city on Gyeonggi's west coast",
+   "value": 608330,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "One of its neighbourhoods is officially a multicultural area",
+   "factSource": "https://en.wikipedia.org/wiki/Ansan"
+  },
+  {
+   "id": "citieskr-21",
+   "label": "Anyang",
+   "detail": "City just south of Seoul",
+   "value": 562168,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Food maker Ottogi has its head office here",
+   "factSource": "https://en.wikipedia.org/wiki/Ottogi"
+  },
+  {
+   "id": "citieskr-22",
+   "label": "Paju",
+   "detail": "Border city north-west of Seoul",
+   "value": 537635,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Paju Book City and Heyri Art Valley are both here",
+   "factSource": "https://en.wikipedia.org/wiki/Paju"
+  },
+  {
+   "id": "citieskr-23",
+   "label": "Gimhae",
+   "detail": "Home of the ancient Geumgwan Gaya kingdom",
+   "value": 533276,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Former president Roh Moo-hyun was born here",
+   "factSource": "https://en.wikipedia.org/wiki/Gimhae"
+  },
+  {
+   "id": "citieskr-24",
+   "label": "Siheung",
+   "detail": "Coastal city south-west of Seoul",
+   "value": 515859,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Oido, an island on the west coast, is part of the city",
+   "factSource": "https://en.wikipedia.org/wiki/Siheung"
+  },
+  {
+   "id": "citieskr-25",
+   "label": "Pohang",
+   "detail": "Port city on the east coast",
+   "value": 486739,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It grew fast after the steelmaker POSCO was set up here",
+   "factSource": "https://en.wikipedia.org/wiki/Pohang"
+  },
+  {
+   "id": "citieskr-26",
+   "label": "Jeju City",
+   "detail": "Capital of Jeju Province",
+   "value": 483966,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It's the largest city on Jeju Island and has its main airport",
+   "factSource": "https://en.wikipedia.org/wiki/Jeju_City"
+  },
+  {
+   "id": "citieskr-27",
+   "label": "Uijeongbu",
+   "detail": "City just north of Seoul",
+   "value": 462238,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It's famous for budae-jjigae, a stew made with ham and sausages",
+   "factSource": "https://en.wikipedia.org/wiki/Uijeongbu"
+  },
+  {
+   "id": "citieskr-28",
+   "label": "Gumi",
+   "detail": "Electronics hub in North Gyeongsang",
+   "value": 402774,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Former president Park Chung Hee was born here",
+   "factSource": "https://en.wikipedia.org/wiki/Gumi%2C_South_Korea"
+  },
+  {
+   "id": "citieskr-29",
+   "label": "Asan",
+   "detail": "City in South Chungcheong next to Cheonan",
+   "value": 367605,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Hyundai builds cars at a plant in its Inju area",
+   "factSource": "https://en.wikipedia.org/wiki/Asan"
+  },
+  {
+   "id": "citieskr-30",
+   "label": "Wonju",
+   "detail": "City in Gangwon below Chiaksan mountain",
+   "value": 365909,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It's the most populous city in Gangwon",
+   "factSource": "https://en.wikipedia.org/wiki/Wonju"
+  },
+  {
+   "id": "citieskr-31",
+   "label": "Yangsan",
+   "detail": "City between Busan and Ulsan",
+   "value": 360868,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Nexen Tire has its headquarters here",
+   "factSource": "https://en.wikipedia.org/wiki/Nexen_Tire"
+  },
+  {
+   "id": "citieskr-32",
+   "label": "Jinju",
+   "detail": "Historic city in South Gyeongsang",
+   "value": 333565,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "At its October festival, lanterns float on the Nam River",
+   "factSource": "https://en.wikipedia.org/wiki/Jinju"
+  },
+  {
+   "id": "citieskr-33",
+   "label": "Hanam",
+   "detail": "City just east of Seoul",
+   "value": 327157,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "An early capital of the Baekje kingdom may have stood here",
+   "factSource": "https://en.wikipedia.org/wiki/Hanam"
+  },
+  {
+   "id": "citieskr-34",
+   "label": "Gwangmyeong",
+   "detail": "City just south-west of Seoul",
+   "value": 303602,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It has one of the world's largest IKEA stores",
+   "factSource": "https://en.wikipedia.org/wiki/Gwangmyeong"
+  },
+  {
+   "id": "citieskr-35",
+   "label": "Chuncheon",
+   "detail": "Capital of Gangwon, among lakes",
+   "value": 284762,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Winter Sonata made its Namiseom island a hit with Japanese tourists",
+   "factSource": "https://en.wikipedia.org/wiki/Chuncheon"
+  },
+  {
+   "id": "citieskr-36",
+   "label": "Iksan",
+   "detail": "Railway junction in North Jeolla",
+   "value": 266358,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It sits on plains that run down to the Yellow Sea",
+   "factSource": "https://en.wikipedia.org/wiki/Iksan"
+  },
+  {
+   "id": "citieskr-37",
+   "label": "Gyeongsan",
+   "detail": "City just east of Daegu",
+   "value": 262570,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Yeungnam University is one of the many universities here",
+   "factSource": "https://en.wikipedia.org/wiki/Gyeongsan"
+  },
+  {
+   "id": "citieskr-38",
+   "label": "Gunsan",
+   "detail": "Port city on the Yellow Sea",
+   "value": 255579,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Its port opened to international trade in 1899",
+   "factSource": "https://en.wikipedia.org/wiki/Gunsan"
+  },
+  {
+   "id": "citieskr-39",
+   "label": "Gyeongju",
+   "detail": "Capital of the ancient Silla kingdom",
+   "value": 242191,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It's often called the museum without walls",
+   "factSource": "https://en.wikipedia.org/wiki/Gyeongju"
+  },
+  {
+   "id": "citieskr-40",
+   "label": "Geoje",
+   "detail": "Island city off the south coast",
+   "value": 228483,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It has become a leader in shipbuilding",
+   "factSource": "https://en.wikipedia.org/wiki/Geoje"
+  },
+  {
+   "id": "citieskr-41",
+   "label": "Icheon",
+   "detail": "City famous for its rice and ceramics",
+   "value": 227315,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "UNESCO lists it as a City of Crafts and Folk Art",
+   "factSource": "https://en.wikipedia.org/wiki/Icheon"
+  },
+  {
+   "id": "citieskr-42",
+   "label": "Gangneung",
+   "detail": "East coast city with Gyeongpo Beach",
+   "value": 205442,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It hosted all the ice events of the 2018 Winter Olympics",
+   "factSource": "https://en.wikipedia.org/wiki/Gangneung"
+  },
+  {
+   "id": "citieskr-43",
+   "label": "Seogwipo",
+   "detail": "City on the south side of Jeju Island",
+   "value": 178151,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Cheonjeyeon Waterfall is one of its sights",
+   "factSource": "https://en.wikipedia.org/wiki/Seogwipo"
+  },
+  {
+   "id": "citieskr-44",
+   "label": "Andong",
+   "detail": "Home of the Hahoe folk village",
+   "value": 151224,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Queen Elizabeth II spent her 73rd birthday here",
+   "factSource": "https://en.wikipedia.org/wiki/Andong"
+  },
+  {
+   "id": "citieskr-45",
+   "label": "Tongyeong",
+   "detail": "Harbour city named after Admiral Yi's command post",
+   "value": 115737,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It's nicknamed the Naples of the East",
+   "factSource": "https://en.wikipedia.org/wiki/Tongyeong"
+  },
+  {
+   "id": "citieskr-46",
+   "label": "Gongju",
+   "detail": "Historic city in South Chungcheong",
+   "value": 99311,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Under the name Ungjin, it was once the capital of Baekje",
+   "factSource": "https://en.wikipedia.org/wiki/Gongju"
+  },
+  {
+   "id": "citieskr-47",
+   "label": "Boryeong",
+   "detail": "Beach city famous for its mud festival",
+   "value": 90841,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Many people know it by another name, Daecheon",
+   "factSource": "https://en.wikipedia.org/wiki/Boryeong"
+  },
+  {
+   "id": "citieskr-48",
+   "label": "Gwacheon",
+   "detail": "Small city just south of Seoul",
+   "value": 81187,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Seoul Grand Park and Seoul Land are here, not in Seoul",
+   "factSource": "https://en.wikipedia.org/wiki/Gwacheon"
+  },
+  {
+   "id": "citieskr-49",
+   "label": "Sokcho",
+   "detail": "East coast port beside Seoraksan",
+   "value": 78755,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "When Korea was divided after World War II, it was on the North's side",
+   "factSource": "https://en.wikipedia.org/wiki/Sokcho"
+  },
+  {
+   "id": "citieskr-50",
+   "label": "Namwon",
+   "detail": "City in North Jeolla with Gwanghallu Garden",
+   "value": 73294,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It's called the City of Love, after the tale of Chunhyang",
+   "factSource": "https://en.wikipedia.org/wiki/Namwon"
+  },
+  {
+   "id": "citieskr-51",
+   "label": "Mungyeong",
+   "detail": "Mountain city in North Gyeongsang",
+   "value": 64591,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Tourism at the old Mungyeong Saejae pass took over from coal",
+   "factSource": "https://en.wikipedia.org/wiki/Mungyeong"
+  },
+  {
+   "id": "citieskr-52",
+   "label": "Gyeryong",
+   "detail": "Small city split off from Nonsan",
+   "value": 45964,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 3
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Gyeryongdae, the armed forces' headquarters, is here",
+   "factSource": "https://en.wikipedia.org/wiki/Gyeryong"
+  },
+  {
+   "id": "citieskr-53",
+   "label": "Taebaek",
+   "detail": "Mountain city in Gangwon",
+   "value": 36605,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "At 650 to 700 m up, it's Korea's second-highest city",
+   "factSource": "https://en.wikipedia.org/wiki/Taebaek"
+  },
+  {
+   "id": "citieskr-54",
+   "label": "Yangpyeong",
+   "detail": "County east of Seoul",
+   "value": 127100,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "At Dumulmeori, the North and South Han rivers meet",
+   "factSource": "https://en.wikipedia.org/wiki/Yangpyeong_County"
+  },
+  {
+   "id": "citieskr-55",
+   "label": "Gapyeong",
+   "detail": "County north-east of Seoul",
+   "value": 61893,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "Nami Island lies just south of it, though not strictly inside",
+   "factSource": "https://en.wikipedia.org/wiki/Gapyeong_County"
+  },
+  {
+   "id": "citieskr-56",
+   "label": "Pyeongchang",
+   "detail": "Mountain county in Gangwon",
+   "value": 39822,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It hosted the Winter Olympics and Paralympics",
+   "factSource": "https://en.wikipedia.org/wiki/Pyeongchang_County"
+  },
+  {
+   "id": "citieskr-57",
+   "label": "Hwacheon",
+   "detail": "County near the border in Gangwon",
+   "value": 23098,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It's known for its rivers, lake trout and wild otters",
+   "factSource": "https://en.wikipedia.org/wiki/Hwacheon_County"
+  },
+  {
+   "id": "citieskr-58",
+   "label": "Inje",
+   "detail": "Mountain county in northern Gangwon",
+   "value": 30672,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 3
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It covers almost three times as much land as Seoul",
+   "factSource": "https://en.wikipedia.org/wiki/Inje_County"
+  },
+  {
+   "id": "citieskr-59",
+   "label": "Yeongyang",
+   "detail": "Mountain county in North Gyeongsang",
+   "value": 15955,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 3
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It's famous for its apples and chili peppers",
+   "factSource": "https://en.wikipedia.org/wiki/Yeongyang_County"
+  },
+  {
+   "id": "citieskr-60",
+   "label": "Ulleung",
+   "detail": "Island county in the East Sea",
+   "value": 8694,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://jumin.mois.go.kr/statMonth.do",
+   "fact": "It's made up of Ulleungdo and 44 smaller islands",
+   "factSource": "https://en.wikipedia.org/wiki/Ulleung_County"
+  }
+ ]
+}

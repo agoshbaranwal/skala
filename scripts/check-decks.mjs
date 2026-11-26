@@ -28,7 +28,10 @@ function problemsIn(deck) {
   for (const c of cards) if (![1, 2, 3].includes(c.known)) problems.push(c.id + " (" + c.label + "): needs a rating, known: 1, 2 or 3");
   if (rated(1) < MIN_EASY) problems.push("only " + rated(1) + " well-known cards for Easy (at least " + MIN_EASY + ")");
   if (rated(1) + rated(2) < MIN_MEDIUM) problems.push("only " + (rated(1) + rated(2)) + " cards for Medium (at least " + MIN_MEDIUM + ")");
-  if (rated(3) < MIN_OBSCURE) problems.push("only " + rated(3) + " obscure cards for Hard (at least " + MIN_OBSCURE + ")");
+  // Round 27: a category made for one place (`only`) is rated by its own people, who know most of their own cities and
+  // brands; there Hard is the closest calls (pairs nearer together), not tiles nobody knows. No minimum of obscure tiles.
+  const local = Array.isArray(deck.only) && deck.only.length && !deck.only.includes("w");
+  if (!local && rated(3) < MIN_OBSCURE) problems.push("only " + rated(3) + " obscure cards for Hard (at least " + MIN_OBSCURE + ")");
   if (cards.length < MIN_CARDS) problems.push("only " + cards.length + " cards; aim for 60, at least " + MIN_CARDS);
   for (const c of cards) {
     const who = c.id + " (" + c.label + ")";

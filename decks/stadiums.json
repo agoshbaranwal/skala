@@ -1050,6 +1050,146 @@
    },
    "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru_Stadium,_Delhi",
    "fact": "Its ₹961 crore makeover made it South Asia's most expensive stadium"
+  },
+  {
+   "label": "Sawai Mansingh Stadium",
+   "detail": "Jaipur's cricket ground, Rajasthan Royals' home",
+   "value": 30000,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Sawai_Mansingh_Stadium",
+   "fact": "Sohail Tanvir took the IPL's first six-wicket haul here, in 2008",
+   "id": "stadiums-76"
+  },
+  {
+   "label": "PCA Stadium, Mohali",
+   "detail": "Punjab's Test ground, next to Chandigarh",
+   "value": 26950,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Punjab_Cricket_Association_IS_Bindra_Stadium",
+   "fact": "Anil Kumble took his 500th Test wicket here, in 2006",
+   "id": "stadiums-77"
+  },
+  {
+   "label": "Ekana Stadium, Lucknow",
+   "detail": "Lucknow's cricket ground, home of the Super Giants",
+   "value": 50100,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Ekana_Cricket_Stadium",
+   "fact": "Its straight boundaries are the longest of any stadium in India",
+   "id": "stadiums-78"
+  },
+  {
+   "label": "DY Patil Stadium",
+   "detail": "Cricket stadium in Nerul, Navi Mumbai",
+   "value": 45300,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/DY_Patil_Stadium",
+   "fact": "India won its first Women's Cricket World Cup here, in November 2025",
+   "id": "stadiums-79"
+  },
+  {
+   "label": "Green Park, Kanpur",
+   "detail": "Test cricket ground in Kanpur, Uttar Pradesh",
+   "value": 32000,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Green_Park_Stadium",
+   "fact": "It has the world's largest hand-operated scoreboard",
+   "id": "stadiums-80"
+  },
+  {
+   "label": "HPCA Stadium, Dharamsala",
+   "detail": "Cricket ground in the hills of Himachal Pradesh",
+   "value": 21200,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Himachal_Pradesh_Cricket_Association_Stadium",
+   "fact": "It sits 1,457 m up, with snowy Himalayan peaks behind it",
+   "id": "stadiums-81"
+  },
+  {
+   "label": "Indira Gandhi Arena",
+   "detail": "Indoor sports arena in Delhi",
+   "value": 14348,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Indira_Gandhi_Arena",
+   "fact": "It is the largest indoor sports arena in India",
+   "id": "stadiums-82"
+  },
+  {
+   "label": "Dhyan Chand National Stadium",
+   "detail": "Delhi hockey stadium, named after a hockey legend",
+   "value": 16200,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Major_Dhyan_Chand_National_Stadium",
+   "fact": "It hosted the very first Asian Games, in 1951",
+   "id": "stadiums-83"
+  },
+  {
+   "label": "Prithvi Theatre",
+   "detail": "Mumbai playhouse in Juhu, named after Prithviraj Kapoor",
+   "value": 200,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Prithvi_Theatre",
+   "fact": "Its seats wrap around an eight-sided thrust stage",
+   "id": "stadiums-84"
+  },
+  {
+   "label": "Tata Theatre, NCPA",
+   "detail": "Hall at Mumbai's National Centre for the Performing Arts",
+   "value": 1010,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/National_Centre_for_the_Performing_Arts_(India)",
+   "fact": "It has a revolving stage and a foyer that looks out to sea",
+   "id": "stadiums-85"
   }
  ]
 }

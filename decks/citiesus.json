@@ -1,0 +1,919 @@
+{
+ "id": "citiesus",
+ "name": "Cities of the US",
+ "group": "World",
+ "property": "Residents",
+ "top": "Most",
+ "bottom": "Fewest",
+ "format": {
+  "sig": 3
+ },
+ "scope": "Census estimate July 2025, city",
+ "only": [
+  "us"
+ ],
+ "daily": false,
+ "added": "2026-11-27",
+ "cards": [
+  {
+   "id": "citiesus-1",
+   "label": "New York",
+   "detail": "Five boroughs, from Manhattan to Staten Island",
+   "value": 8584629,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "Around 800 languages are spoken across the city",
+   "factSource": "https://en.wikipedia.org/wiki/New_York_City"
+  },
+  {
+   "id": "citiesus-2",
+   "label": "Los Angeles",
+   "detail": "Southern California's home of Hollywood",
+   "value": 3869089,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It hosted the Summer Olympics in 1932 and again in 1984",
+   "factSource": "https://en.wikipedia.org/wiki/Los_Angeles"
+  },
+  {
+   "id": "citiesus-3",
+   "label": "Chicago",
+   "detail": "Windy city on Lake Michigan",
+   "value": 2731585,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "Its marathon is one of the World Marathon Majors",
+   "factSource": "https://en.wikipedia.org/wiki/Chicago"
+  },
+  {
+   "id": "citiesus-4",
+   "label": "Houston",
+   "detail": "Texas city home to NASA's mission control",
+   "value": 2397315,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It has the world's biggest cluster of hospitals and research centres",
+   "factSource": "https://en.wikipedia.org/wiki/Houston"
+  },
+  {
+   "id": "citiesus-5",
+   "label": "Phoenix",
+   "detail": "Desert capital of Arizona",
+   "value": 1665481,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It's the most populous state capital in the country",
+   "factSource": "https://en.wikipedia.org/wiki/Phoenix,_Arizona"
+  },
+  {
+   "id": "citiesus-6",
+   "label": "Philadelphia",
+   "detail": "Pennsylvania city of the Liberty Bell",
+   "value": 1574281,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It has more outdoor murals and sculptures than any other US city",
+   "factSource": "https://en.wikipedia.org/wiki/Philadelphia"
+  },
+  {
+   "id": "citiesus-7",
+   "label": "San Diego",
+   "detail": "California port city near the Mexican border",
+   "value": 1406106,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "Its airport is the busiest in the US with just one runway",
+   "factSource": "https://en.wikipedia.org/wiki/San_Diego"
+  },
+  {
+   "id": "citiesus-8",
+   "label": "Dallas",
+   "detail": "Big business city in North Texas",
+   "value": 1329491,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "11 Fortune 500 companies have head offices inside the city limits",
+   "factSource": "https://en.wikipedia.org/wiki/Dallas"
+  },
+  {
+   "id": "citiesus-9",
+   "label": "Fort Worth",
+   "detail": "Texas 'Cowtown', just west of Dallas",
+   "value": 1028117,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "The Van Cliburn International Piano Competition is held here",
+   "factSource": "https://en.wikipedia.org/wiki/Fort_Worth,_Texas"
+  },
+  {
+   "id": "citiesus-10",
+   "label": "Austin",
+   "detail": "Texas state capital, famous for live music",
+   "value": 1002632,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It's the southernmost state capital in the lower 48 states",
+   "factSource": "https://en.wikipedia.org/wiki/Austin,_Texas"
+  },
+  {
+   "id": "citiesus-11",
+   "label": "Columbus, Ohio",
+   "detail": "Ohio's state capital",
+   "value": 938396,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It became Ohio's biggest city, by area and residents, in the early 1990s",
+   "factSource": "https://en.wikipedia.org/wiki/Columbus,_Ohio"
+  },
+  {
+   "id": "citiesus-12",
+   "label": "Indianapolis",
+   "detail": "Indiana's capital, home of the Indy 500",
+   "value": 901116,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It has the world's largest children's museum",
+   "factSource": "https://en.wikipedia.org/wiki/Indianapolis"
+  },
+  {
+   "id": "citiesus-13",
+   "label": "San Francisco",
+   "detail": "Hilly city by the Golden Gate Bridge",
+   "value": 826079,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It ranks first among big US cities for income per person",
+   "factSource": "https://en.wikipedia.org/wiki/San_Francisco"
+  },
+  {
+   "id": "citiesus-14",
+   "label": "Seattle",
+   "detail": "Pacific Northwest city of the Space Needle",
+   "value": 784777,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It sits on a narrow strip of land between Puget Sound and Lake Washington",
+   "factSource": "https://en.wikipedia.org/wiki/Seattle"
+  },
+  {
+   "id": "citiesus-15",
+   "label": "Denver",
+   "detail": "Colorado's capital, at the foot of the Rockies",
+   "value": 740613,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "Its official elevation is exactly one mile, hence 'Mile High City'",
+   "factSource": "https://en.wikipedia.org/wiki/Denver"
+  },
+  {
+   "id": "citiesus-16",
+   "label": "Nashville",
+   "detail": "Tennessee's capital, home of country music",
+   "value": 721074,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "Besides Music City, it's nicknamed the 'Athens of the South'",
+   "factSource": "https://en.wikipedia.org/wiki/Nashville,_Tennessee"
+  },
+  {
+   "id": "citiesus-17",
+   "label": "Washington, D.C.",
+   "detail": "The nation's capital, on the Potomac",
+   "value": 693645,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "177 foreign embassies are based in the city",
+   "factSource": "https://en.wikipedia.org/wiki/Washington,_D.C."
+  },
+  {
+   "id": "citiesus-18",
+   "label": "Las Vegas",
+   "detail": "Nevada desert city of casinos and shows",
+   "value": 679817,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It drew over 40 million visitors in 2023",
+   "factSource": "https://en.wikipedia.org/wiki/Las_Vegas"
+  },
+  {
+   "id": "citiesus-19",
+   "label": "Boston",
+   "detail": "Historic Massachusetts port city",
+   "value": 672973,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "Boston Common, from 1634, is the country's first public park",
+   "factSource": "https://en.wikipedia.org/wiki/Boston"
+  },
+  {
+   "id": "citiesus-20",
+   "label": "Detroit",
+   "detail": "Michigan's Motor City",
+   "value": 649095,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It gave the world both Motown and techno music",
+   "factSource": "https://en.wikipedia.org/wiki/Detroit"
+  },
+  {
+   "id": "citiesus-21",
+   "label": "Portland, Oregon",
+   "detail": "Oregon city on the Willamette River",
+   "value": 635109,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It has been called the City of Roses for over a century",
+   "factSource": "https://en.wikipedia.org/wiki/Portland,_Oregon"
+  },
+  {
+   "id": "citiesus-22",
+   "label": "Memphis",
+   "detail": "Tennessee city on the Mississippi, home of Graceland",
+   "value": 609647,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It hosts a yearly World Championship Barbecue Cooking Contest",
+   "factSource": "https://en.wikipedia.org/wiki/Memphis,_Tennessee"
+  },
+  {
+   "id": "citiesus-23",
+   "label": "Baltimore",
+   "detail": "Maryland port city on Chesapeake Bay",
+   "value": 569997,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It has more public statues and monuments per person than any US city",
+   "factSource": "https://en.wikipedia.org/wiki/Baltimore"
+  },
+  {
+   "id": "citiesus-24",
+   "label": "Albuquerque",
+   "detail": "New Mexico desert city on the Rio Grande",
+   "value": 556588,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It hosts the largest balloon festival in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Albuquerque,_New_Mexico"
+  },
+  {
+   "id": "citiesus-25",
+   "label": "Atlanta",
+   "detail": "Georgia's capital, home of Coca-Cola",
+   "value": 529110,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It has the densest tree cover of any big US city",
+   "factSource": "https://en.wikipedia.org/wiki/Atlanta"
+  },
+  {
+   "id": "citiesus-26",
+   "label": "Mesa",
+   "detail": "Desert city just east of Phoenix",
+   "value": 513656,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It's the most populous US city that isn't a county seat",
+   "factSource": "https://en.wikipedia.org/wiki/Mesa,_Arizona"
+  },
+  {
+   "id": "citiesus-27",
+   "label": "Miami",
+   "detail": "South Florida city of beaches and Latin culture",
+   "value": 489812,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "Its port is the busiest cruise port in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Miami"
+  },
+  {
+   "id": "citiesus-28",
+   "label": "Minneapolis",
+   "detail": "Minnesota city on the Mississippi, twin of St. Paul",
+   "value": 430324,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "General Mills, Pillsbury and Target were all born here",
+   "factSource": "https://en.wikipedia.org/wiki/Minneapolis"
+  },
+  {
+   "id": "citiesus-29",
+   "label": "Tampa",
+   "detail": "Gulf Coast city on Florida's west side",
+   "value": 413554,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "Its Ybor City district shows off its Cuban and Spanish roots",
+   "factSource": "https://en.wikipedia.org/wiki/Tampa,_Florida"
+  },
+  {
+   "id": "citiesus-30",
+   "label": "New Orleans",
+   "detail": "Louisiana city of jazz and Mardi Gras",
+   "value": 362154,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "French settlers founded it in 1718",
+   "factSource": "https://en.wikipedia.org/wiki/New_Orleans"
+  },
+  {
+   "id": "citiesus-31",
+   "label": "Honolulu",
+   "detail": "Hawaii's capital, on the island of Oahu",
+   "value": 341868,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It's the westernmost and southernmost big city in the US",
+   "factSource": "https://en.wikipedia.org/wiki/Honolulu"
+  },
+  {
+   "id": "citiesus-32",
+   "label": "Orlando",
+   "detail": "Central Florida city of theme parks",
+   "value": 333888,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "Universal Orlando is the only theme park inside the city limits",
+   "factSource": "https://en.wikipedia.org/wiki/Orlando,_Florida"
+  },
+  {
+   "id": "citiesus-33",
+   "label": "Pittsburgh",
+   "detail": "Pennsylvania city where three rivers meet",
+   "value": 307632,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It's called the City of Bridges, and has 446 of them",
+   "factSource": "https://en.wikipedia.org/wiki/Pittsburgh"
+  },
+  {
+   "id": "citiesus-34",
+   "label": "Anchorage",
+   "detail": "Alaskan city between mountains and the sea",
+   "value": 287155,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "By area it's the fourth-largest city in the US",
+   "factSource": "https://en.wikipedia.org/wiki/Anchorage,_Alaska"
+  },
+  {
+   "id": "citiesus-35",
+   "label": "St. Louis",
+   "detail": "Missouri city on the Mississippi River",
+   "value": 278144,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "Its Gateway Arch stands 630 feet (192 m) tall",
+   "factSource": "https://en.wikipedia.org/wiki/St._Louis"
+  },
+  {
+   "id": "citiesus-36",
+   "label": "Boise",
+   "detail": "Idaho's capital",
+   "value": 238429,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "Downtown Boise sits 2,704 feet (824 m) above sea level",
+   "factSource": "https://en.wikipedia.org/wiki/Boise,_Idaho"
+  },
+  {
+   "id": "citiesus-37",
+   "label": "Salt Lake City",
+   "detail": "Utah's capital, near the Great Salt Lake",
+   "value": 218428,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It hosted the 2002 Winter Olympics and will host them again in 2034",
+   "factSource": "https://en.wikipedia.org/wiki/Salt_Lake_City"
+  },
+  {
+   "id": "citiesus-38",
+   "label": "Des Moines",
+   "detail": "Iowa's capital",
+   "value": 212086,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "Its name likely comes from French for 'River of the Monks'",
+   "factSource": "https://en.wikipedia.org/wiki/Des_Moines,_Iowa"
+  },
+  {
+   "id": "citiesus-39",
+   "label": "Little Rock",
+   "detail": "Arkansas's capital",
+   "value": 206427,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It's named after a rock formation on the Arkansas River",
+   "factSource": "https://en.wikipedia.org/wiki/Little_Rock,_Arkansas"
+  },
+  {
+   "id": "citiesus-40",
+   "label": "Providence",
+   "detail": "Rhode Island's capital",
+   "value": 195310,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "Roger Williams founded it in 1636",
+   "factSource": "https://en.wikipedia.org/wiki/Providence,_Rhode_Island"
+  },
+  {
+   "id": "citiesus-41",
+   "label": "Charleston, South Carolina",
+   "detail": "Historic port city in South Carolina",
+   "value": 159423,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It's the most populous city in South Carolina, though not the capital",
+   "factSource": "https://en.wikipedia.org/wiki/Charleston,_South_Carolina"
+  },
+  {
+   "id": "citiesus-42",
+   "label": "Savannah",
+   "detail": "Georgia city of leafy squares",
+   "value": 149440,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It's the oldest city in Georgia",
+   "factSource": "https://en.wikipedia.org/wiki/Savannah,_Georgia"
+  },
+  {
+   "id": "citiesus-43",
+   "label": "Pasadena, California",
+   "detail": "Los Angeles neighbour in the San Gabriel Valley",
+   "value": 135804,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It hosts the Rose Parade and the Rose Bowl game every New Year's Day",
+   "factSource": "https://en.wikipedia.org/wiki/Pasadena,_California"
+  },
+  {
+   "id": "citiesus-44",
+   "label": "Cambridge, Massachusetts",
+   "detail": "Across the river from Boston, home of MIT",
+   "value": 122588,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "Harvard, the oldest university in the US, is here too",
+   "factSource": "https://en.wikipedia.org/wiki/Cambridge,_Massachusetts"
+  },
+  {
+   "id": "citiesus-45",
+   "label": "Green Bay",
+   "detail": "Wisconsin city on Lake Michigan",
+   "value": 106675,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "Its Packers are the only community-owned major league team in the US",
+   "factSource": "https://en.wikipedia.org/wiki/Green_Bay_Packers"
+  },
+  {
+   "id": "citiesus-46",
+   "label": "Burbank, California",
+   "detail": "LA-area city of film and TV studios",
+   "value": 102988,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "The biggest IKEA in the US opened here in 2017",
+   "factSource": "https://en.wikipedia.org/wiki/Burbank,_California"
+  },
+  {
+   "id": "citiesus-47",
+   "label": "Asheville",
+   "detail": "Mountain city in western North Carolina",
+   "value": 93523,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It sits where the French Broad and Swannanoa rivers meet",
+   "factSource": "https://en.wikipedia.org/wiki/Asheville,_North_Carolina"
+  },
+  {
+   "id": "citiesus-48",
+   "label": "Santa Monica",
+   "detail": "Beach city with a famous pier, west of LA",
+   "value": 90082,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "Hulu and Activision Blizzard are based here",
+   "factSource": "https://en.wikipedia.org/wiki/Santa_Monica,_California"
+  },
+  {
+   "id": "citiesus-49",
+   "label": "Miami Beach",
+   "detail": "Island city of beaches across from Miami",
+   "value": 81594,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It has the world's largest collection of Art Deco buildings",
+   "factSource": "https://en.wikipedia.org/wiki/Miami_Beach,_Florida"
+  },
+  {
+   "id": "citiesus-50",
+   "label": "Palo Alto",
+   "detail": "Silicon Valley city next to Stanford",
+   "value": 67609,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It's named after a tall coastal redwood called El Palo Alto",
+   "factSource": "https://en.wikipedia.org/wiki/Palo_Alto,_California"
+  },
+  {
+   "id": "citiesus-51",
+   "label": "Cheyenne",
+   "detail": "Wyoming's capital",
+   "value": 66507,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It hosts Cheyenne Frontier Days, a big yearly rodeo",
+   "factSource": "https://en.wikipedia.org/wiki/Cheyenne,_Wyoming"
+  },
+  {
+   "id": "citiesus-52",
+   "label": "Bentonville",
+   "detail": "Small city in northwest Arkansas",
+   "value": 63057,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "Walmart's head office campus here covers 350 acres",
+   "factSource": "https://en.wikipedia.org/wiki/Bentonville,_Arkansas"
+  },
+  {
+   "id": "citiesus-53",
+   "label": "Cupertino",
+   "detail": "Silicon Valley city, home of Apple",
+   "value": 58333,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It was once farmland known for prunes, apricots and cherries",
+   "factSource": "https://en.wikipedia.org/wiki/Cupertino,_California"
+  },
+  {
+   "id": "citiesus-54",
+   "label": "Niagara Falls",
+   "detail": "City beside the famous falls, on the US side",
+   "value": 47255,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "A Canadian city with the same name sits across the river",
+   "factSource": "https://en.wikipedia.org/wiki/Niagara_Falls,_New_York"
+  },
+  {
+   "id": "citiesus-55",
+   "label": "Burlington, Vermont",
+   "detail": "Vermont city on Lake Champlain",
+   "value": 44019,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "In 2015 it became the first US city to run fully on renewable energy",
+   "factSource": "https://en.wikipedia.org/wiki/Burlington,_Vermont"
+  },
+  {
+   "id": "citiesus-56",
+   "label": "Annapolis",
+   "detail": "Maryland's capital, home of the Naval Academy",
+   "value": 40634,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It hosts the world's largest in-water sailboat show",
+   "factSource": "https://en.wikipedia.org/wiki/Annapolis,_Maryland"
+  },
+  {
+   "id": "citiesus-57",
+   "label": "Atlantic City",
+   "detail": "New Jersey seaside city of casinos and a boardwalk",
+   "value": 38787,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It inspired the US version of the board game Monopoly",
+   "factSource": "https://en.wikipedia.org/wiki/Atlantic_City,_New_Jersey"
+  },
+  {
+   "id": "citiesus-58",
+   "label": "Juneau",
+   "detail": "Alaska's capital",
+   "value": 31609,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "No road links it to the rest of the continent",
+   "factSource": "https://en.wikipedia.org/wiki/Juneau,_Alaska"
+  },
+  {
+   "id": "citiesus-59",
+   "label": "Beverly Hills",
+   "detail": "Wealthy LA-area city of Rodeo Drive",
+   "value": 30764,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "The whole city covers just 5.7 square miles (14.8 km²)",
+   "factSource": "https://en.wikipedia.org/wiki/Beverly_Hills,_California"
+  },
+  {
+   "id": "citiesus-60",
+   "label": "Key West",
+   "detail": "Island city at the tip of the Florida Keys",
+   "value": 24999,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "source": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "fact": "It's the southernmost city in the lower 48 states",
+   "factSource": "https://en.wikipedia.org/wiki/Key_West"
+  }
+ ]
+}

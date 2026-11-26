@@ -422,6 +422,9 @@ test("Round 25: a region deals the tiles it knows; shared games deal the same ti
   for (const d of built) {
     if (!d.cards.some((c) => c.kn)) continue;
     for (const [i, r] of ["in", "eu", "us", "all"].entries()) {
+      // Round 27: a category made for some places is only dealt there (a US-only category is never dealt in India).
+      const PL = require("../src/places.js");
+      if (r !== "all" && d.only && !d.only.some((p) => p === r || PL.regionOf(p) === r)) continue;
       // Every region has the deck's share of Easy and Medium tiles among the tiles it is dealt (Round 26: another region's
       // own tiles, 9, aren't dealt there); shared games are dealt every tile, never a 9.
       const live = d.cards.filter((c) => c.kn[i] !== "9").length, n = d.cards.length;
@@ -529,7 +532,7 @@ test("Round 26: where a player is, by country", async () => {
   assert.equal(P.showsFor({ only: ["de", "at", "ch"] }, P.placesOf("at")), true);
   assert.equal(P.showsFor({}, P.placesOf("jp")), true);
   // Every category made for some places names places a phone can be in.
-  const codes = new Set(["in", "eu", "us", "w", "cricket"].concat(P.countries()));
+  const codes = new Set(["in", "eu", "us", "w", "cricket", "au", "br", "latam", "jp", "kr", "id"].concat(P.countries())); // Round 27: the six new regions
   for (const d of decks) for (const p of d.only || []) assert.ok(codes.has(p), d.id + ": unknown place " + p);
   // Today's category is never one made for some places (it's the same for everyone).
   for (const d of decks) if (d.only) assert.ok(d.daily === false || (d.dailyUntil && d.dailyUntil < "2026-12-03"), d.id + " can't be today's puzzle for everyone");

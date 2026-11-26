@@ -54,7 +54,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "one frame of film"
+   "as": "one frame of film",
+   "fact": "Many projectors flash each frame on screen three times to cut flicker",
+   "factSource": "https://en.wikipedia.org/wiki/Frame_rate"
   },
   {
    "id": "duration-4",
@@ -68,7 +70,9 @@
     "eu": 2,
     "us": 1
    },
-   "as": "a Venus flytrap snap"
+   "as": "a Venus flytrap snap",
+   "fact": "Wild ones grow only in coastal bogs of North and South Carolina",
+   "factSource": "https://en.wikipedia.org/wiki/Venus_flytrap"
   },
   {
    "id": "duration-5",
@@ -97,7 +101,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "a heartbeat"
+   "as": "a heartbeat",
+   "fact": "Heart muscle starts each beat by itself, with no signal from nerves",
+   "factSource": "https://en.wikipedia.org/wiki/Cardiac_cycle"
   },
   {
    "id": "duration-7",
@@ -111,7 +117,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "moonlight's trip to Earth"
+   "as": "moonlight's trip to Earth",
+   "fact": "The Moon drifts about 3.8 cm farther from Earth every year",
+   "factSource": "https://en.wikipedia.org/wiki/Lunar_distance"
   },
   {
    "id": "duration-8",
@@ -125,7 +133,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "the F1 pit stop record"
+   "as": "the F1 pit stop record",
+   "fact": "Bobby Unser's four-second stop at the 1976 Indy 500 was then a world record",
+   "factSource": "https://en.wikipedia.org/wiki/Pit_stop"
   },
   {
    "id": "duration-9",
@@ -139,7 +149,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "the Rubik's Cube record"
+   "as": "the Rubik's Cube record",
+   "fact": "Its inventor took about a month to solve it the first time",
+   "factSource": "https://en.wikipedia.org/wiki/Rubik%27s_Cube"
   },
   {
    "id": "duration-10",
@@ -168,7 +180,9 @@
     "eu": 2,
     "us": 1
    },
-   "as": "a bull ride"
+   "as": "a bull ride",
+   "fact": "Half the score goes to the rider and half to the bull",
+   "factSource": "https://en.wikipedia.org/wiki/Bull_riding"
   },
   {
    "id": "duration-12",
@@ -181,7 +195,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "As a boy he played cricket and football in the street with his brother",
+   "factSource": "https://en.wikipedia.org/wiki/Usain_Bolt"
   },
   {
    "id": "duration-13",
@@ -195,7 +211,9 @@
     "eu": 2,
     "us": 1
    },
-   "as": "the Wright brothers' first flight"
+   "as": "the Wright brothers' first flight",
+   "fact": "Neil Armstrong took bits of its wood and fabric to the Moon",
+   "factSource": "https://en.wikipedia.org/wiki/Wright_Flyer"
   },
   {
    "id": "duration-14",
@@ -209,7 +227,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "the 50 m freestyle record"
+   "as": "the 50 m freestyle record",
+   "fact": "Australia's Cameron McEvoy set it in Shenzhen, China, in March 2026",
+   "factSource": "https://en.wikipedia.org/wiki/List_of_world_records_in_swimming"
   },
   {
    "id": "duration-15",
@@ -223,7 +243,9 @@
     "eu": 3,
     "us": 1
    },
-   "as": "the NBA shot clock"
+   "as": "the NBA shot clock",
+   "fact": "Its inventor divided 48 minutes by about 120 shots in a typical game",
+   "factSource": "https://en.wikipedia.org/wiki/Shot_clock"
   },
   {
    "id": "duration-16",
@@ -236,7 +258,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "The only man to win Olympic or world 400 m gold from lane eight",
+   "factSource": "https://en.wikipedia.org/wiki/Wayde_van_Niekerk"
   },
   {
    "id": "duration-17",
@@ -250,7 +274,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "the shortest airline flight"
+   "as": "the shortest airline flight",
+   "fact": "The whole hop is about as long as Edinburgh Airport's runway",
+   "factSource": "https://en.wikipedia.org/wiki/Westray_to_Papa_Westray_flight"
   },
   {
    "id": "duration-18",
@@ -263,7 +289,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Every runner in that final ran a personal or season's best",
+   "factSource": "https://en.wikipedia.org/wiki/David_Rudisha"
   },
   {
    "id": "duration-19",
@@ -276,7 +304,9 @@
     "in": 3,
     "eu": 2,
     "us": 1
-   }
+   },
+   "fact": "Lil Nas X bought the beat online for just $30",
+   "factSource": "https://en.wikipedia.org/wiki/Old_Town_Road"
   },
   {
    "id": "duration-20",
@@ -303,7 +333,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "He averaged under 55 seconds a lap, the first 1500 m run to do so",
+   "factSource": "https://en.wikipedia.org/wiki/Hicham_El_Guerrouj"
   },
   {
    "id": "duration-22",
@@ -330,7 +362,9 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "He broke the sound barrier in free fall, with no engine at all",
+   "factSource": "https://en.wikipedia.org/wiki/Red_Bull_Stratos"
   },
   {
    "id": "duration-24",
@@ -343,7 +377,9 @@
     "in": 3,
     "eu": 2,
     "us": 1
-   }
+   },
+   "fact": "Its writer had never been to Africa and drew on National Geographic",
+   "factSource": "https://en.wikipedia.org/wiki/Africa_(Toto_song)"
   },
   {
    "id": "duration-25",
@@ -399,7 +435,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "a total solar eclipse"
+   "as": "a total solar eclipse",
+   "fact": "In 1973 a Concorde chased an eclipse and stretched totality to 74 minutes",
+   "factSource": "https://en.wikipedia.org/wiki/Solar_eclipse"
   },
   {
    "id": "duration-29",
@@ -413,7 +451,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "sunlight's trip to Earth"
+   "as": "sunlight's trip to Earth",
+   "fact": "Astronomers long used rare transits of Venus to measure this distance",
+   "factSource": "https://en.wikipedia.org/wiki/Astronomical_unit"
   },
   {
    "id": "duration-30",
@@ -426,7 +466,9 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Its snare drum plays one unchanging rhythm 169 times",
+   "factSource": "https://en.wikipedia.org/wiki/Bol%C3%A9ro"
   },
   {
    "id": "duration-31",
@@ -440,7 +482,9 @@
     "eu": 2,
     "us": 1
    },
-   "as": "a TED talk"
+   "as": "a TED talk",
+   "fact": "The first TED, in 1984, lost money, and the next came six years later",
+   "factSource": "https://en.wikipedia.org/wiki/TED_(conference)"
   },
   {
    "id": "duration-32",
@@ -453,7 +497,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Off the track he works for the Uganda National Police",
+   "factSource": "https://en.wikipedia.org/wiki/Joshua_Cheptegei"
   },
   {
    "id": "duration-33",
@@ -466,7 +512,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Paul McCartney was interviewed for its spoken bits, but not used",
+   "factSource": "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon"
   },
   {
    "id": "duration-34",
@@ -480,7 +528,9 @@
     "eu": 2,
     "us": 1
    },
-   "as": "an NBA game"
+   "as": "an NBA game",
+   "fact": "At first players couldn't dribble and moved the ball only by passing",
+   "factSource": "https://en.wikipedia.org/wiki/Basketball"
   },
   {
    "id": "duration-35",
@@ -494,7 +544,9 @@
     "eu": 2,
     "us": 1
    },
-   "as": "an ice hockey game"
+   "as": "an ice hockey game",
+   "fact": "The first indoor game was played in Montreal in 1875",
+   "factSource": "https://en.wikipedia.org/wiki/Ice_hockey"
   },
   {
    "id": "duration-36",
@@ -536,7 +588,9 @@
     "in": 2,
     "eu": 1,
     "us": 2
-   }
+   },
+   "fact": "Gagarin ejected and came down by parachute, apart from his capsule",
+   "factSource": "https://en.wikipedia.org/wiki/Vostok_1"
   },
   {
    "id": "duration-39",
@@ -549,7 +603,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "It was Japan's top-grossing film for 19 years, until Demon Slayer",
+   "factSource": "https://en.wikipedia.org/wiki/Spirited_Away"
   },
   {
    "id": "duration-40",
@@ -563,7 +619,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "the first moonwalk"
+   "as": "the first moonwalk",
+   "fact": "About 600 million people, a fifth of the world, watched it live",
+   "factSource": "https://en.wikipedia.org/wiki/Apollo_11"
   },
   {
    "id": "duration-41",
@@ -576,7 +634,9 @@
     "in": 3,
     "eu": 1,
     "us": 2
-   }
+   },
+   "fact": "Heat made Concorde's body stretch by up to 30 cm in flight",
+   "factSource": "https://en.wikipedia.org/wiki/Concorde"
   },
   {
    "id": "duration-42",
@@ -603,7 +663,9 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "The Bedouin called Peter O'Toole Father of the Sponge, for his saddle padding",
+   "factSource": "https://en.wikipedia.org/wiki/Lawrence_of_Arabia_(film)"
   },
   {
    "id": "duration-44",
@@ -617,7 +679,9 @@
     "eu": 1,
     "us": 2
    },
-   "as": "the Djokovic v Federer final"
+   "as": "the Djokovic v Federer final",
+   "fact": "Federer won more points and more games, but Djokovic took the title",
+   "factSource": "https://en.wikipedia.org/wiki/2019_Wimbledon_Championships_%E2%80%93_Men%27s_singles_final"
   },
   {
    "id": "duration-45",
@@ -631,7 +695,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "a day on Jupiter"
+   "as": "a day on Jupiter",
+   "fact": "Its fast spin makes it about 7% wider at the equator than pole to pole",
+   "factSource": "https://en.wikipedia.org/wiki/Jupiter"
   },
   {
    "id": "duration-46",
@@ -645,7 +711,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "the longest tennis match"
+   "as": "the longest tennis match",
+   "fact": "The scoreboard froze at 47 games all, then went dark",
+   "factSource": "https://en.wikipedia.org/wiki/Isner%E2%80%93Mahut_match_at_the_2010_Wimbledon_Championships"
   },
   {
    "id": "duration-47",
@@ -658,7 +726,9 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Wagner invented a new instrument for it, the Wagner tuba",
+   "factSource": "https://en.wikipedia.org/wiki/Der_Ring_des_Nibelungen"
   },
   {
    "id": "duration-48",
@@ -687,7 +757,9 @@
     "eu": 1,
     "us": 2
    },
-   "as": "a Tour de France win"
+   "as": "a Tour de France win",
+   "fact": "For the first time, the race finished in Nice instead of Paris",
+   "factSource": "https://en.wikipedia.org/wiki/2024_Tour_de_France"
   },
   {
    "id": "duration-51",
@@ -701,7 +773,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "the Apollo 11 mission"
+   "as": "the Apollo 11 mission",
+   "fact": "The crew left their names off the patch to honour everyone who worked on it",
+   "factSource": "https://en.wikipedia.org/wiki/Apollo_11"
   },
   {
    "id": "duration-52",
@@ -730,7 +804,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "the Moon's orbit"
+   "as": "the Moon's orbit",
+   "fact": "Against the stars, the Moon moves about its own width every hour",
+   "factSource": "https://en.wikipedia.org/wiki/Orbit_of_the_Moon"
   },
   {
    "id": "duration-54",
@@ -758,7 +834,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "It follows a pedometer backwards, from Stockholm to its factory in China",
+   "factSource": "https://en.wikipedia.org/wiki/Logistics_(film)"
   },
   {
    "id": "duration-56",
@@ -772,7 +850,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "a year on Mercury"
+   "as": "a year on Mercury",
+   "fact": "One Mercury day, sunrise to sunrise, lasts two of its years",
+   "factSource": "https://en.wikipedia.org/wiki/Mercury_(planet)"
   },
   {
    "id": "duration-57",
@@ -786,7 +866,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "a day on Venus"
+   "as": "a day on Venus",
+   "fact": "A day on Venus lasts longer than its whole year around the Sun",
+   "factSource": "https://en.wikipedia.org/wiki/Venus"
   },
   {
    "id": "duration-58",
@@ -800,7 +882,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "a human pregnancy"
+   "as": "a human pregnancy",
+   "fact": "About four in five babies arrive between weeks 37 and 41",
+   "factSource": "https://en.wikipedia.org/wiki/Pregnancy"
   },
   {
    "id": "duration-59",
@@ -828,7 +912,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "a year on Mars"
+   "as": "a year on Mars",
+   "fact": "Mars has seasons like Earth's, thanks to a similar tilt",
+   "factSource": "https://en.wikipedia.org/wiki/Mars"
   },
   {
    "id": "duration-61",

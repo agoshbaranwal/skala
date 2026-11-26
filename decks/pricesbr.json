@@ -1,0 +1,958 @@
+{
+ "id": "pricesbr",
+ "name": "Prices in Brazil",
+ "group": "Everyday things",
+ "property": "Price",
+ "top": "Most expensive",
+ "bottom": "Cheapest",
+ "format": {
+  "currency": "BRL",
+  "sig": 4,
+  "compactFrom": 1000000
+ },
+ "scope": "Prices in Brazil, Nov 2026",
+ "only": [
+  "br"
+ ],
+ "daily": false,
+ "added": "2026-11-27",
+ "cards": [
+  {
+   "id": "pricesbr-1",
+   "label": "Carta Social",
+   "detail": "Correios' cheapest letter, handwritten, up to 10 g",
+   "value": 0.01,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://www.correios.com.br/enviar/correspondencia/tarifas",
+   "fact": "Brazil's postcodes grew from five digits to eight in 1992",
+   "factSource": "https://en.wikipedia.org/wiki/Postal_codes_in_Brazil"
+  },
+  {
+   "id": "pricesbr-2",
+   "label": "Stamp for a letter",
+   "detail": "Correios, a personal letter up to 20 g",
+   "value": 2.65,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "br": 1
+   },
+   "source": "https://www.correios.com.br/enviar/correspondencia/tarifas",
+   "fact": "Brazil's Bull's Eye stamps of 1843 were the world's second national issue",
+   "factSource": "https://en.wikipedia.org/wiki/Bull%27s_Eye_(postage_stamp)"
+  },
+  {
+   "id": "pricesbr-3",
+   "label": "Stamp for a business letter",
+   "detail": "Correios, a company's letter up to 20 g",
+   "value": 3.85,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://www.correios.com.br/enviar/correspondencia/tarifas",
+   "fact": "A personal letter of the same weight costs R$2.65"
+  },
+  {
+   "id": "pricesbr-4",
+   "label": "Litre of ethanol",
+   "detail": "Hydrated ethanol at the pump, national average",
+   "value": 4.29,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026_11_15_2026-11-21.xlsx",
+   "fact": "In 2013, 94% of new cars and light vehicles sold in Brazil were flex-fuel",
+   "factSource": "https://en.wikipedia.org/wiki/Ethanol_fuel_in_Brazil"
+  },
+  {
+   "id": "pricesbr-5",
+   "label": "São Paulo metro ride",
+   "detail": "One single trip",
+   "value": 5.4,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://www.metro.sp.gov.br/wp-content/uploads/2026/01/Painel_Tarifas_2026_curvas-2.pdf",
+   "fact": "The metro has run since 14 September 1974",
+   "factSource": "https://pt.wikipedia.org/wiki/Metr%C3%B4_de_S%C3%A3o_Paulo"
+  },
+  {
+   "id": "pricesbr-6",
+   "label": "Brasília metro ride",
+   "detail": "One trip on the Federal District's metro",
+   "value": 5.5,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://www.metro.df.gov.br/",
+   "fact": "It opened in 2001 and has two lines and 27 stations",
+   "factSource": "https://en.wikipedia.org/wiki/Federal_District_Metro"
+  },
+  {
+   "id": "pricesbr-7",
+   "label": "Litre of petrol",
+   "detail": "Ordinary petrol at the pump, national average",
+   "value": 6.47,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "br": 1
+   },
+   "source": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026_11_15_2026-11-21.xlsx",
+   "fact": "By law, Brazilian petrol is always sold mixed with ethanol",
+   "factSource": "https://en.wikipedia.org/wiki/Ethanol_fuel_in_Brazil"
+  },
+  {
+   "id": "pricesbr-8",
+   "label": "Litre of S10 diesel",
+   "detail": "Low-sulphur diesel at the pump, national average",
+   "value": 7.26,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026_11_15_2026-11-21.xlsx",
+   "fact": "Ordinary S500 diesel averaged R$6.98 the same week"
+  },
+  {
+   "id": "pricesbr-9",
+   "label": "Rio metro ride",
+   "detail": "One trip on MetrôRio's lines 1, 2 and 4",
+   "value": 7.9,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://www.metrorio.com.br/como-pagar/meios-e-tarifas",
+   "fact": "In 2020 the same ride cost R$5.00"
+  },
+  {
+   "id": "pricesbr-10",
+   "label": "São Paulo bus plus metro",
+   "detail": "One trip using both, on a Bilhete Único card",
+   "value": 9.38,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://www.metro.sp.gov.br/wp-content/uploads/2026/01/Painel_Tarifas_2026_curvas-2.pdf",
+   "fact": "São Paulo's Bilhete Único card was first used in May 2004",
+   "factSource": "https://en.wikipedia.org/wiki/Bilhete_%C3%9Anico"
+  },
+  {
+   "id": "pricesbr-11",
+   "label": "Mônica comic",
+   "detail": "One issue of the Panini monthly",
+   "value": 9.9,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://panini.com.br/monica-20-amnio020",
+   "fact": "Mônica first appeared in 1963 and got her own comic in 1970",
+   "factSource": "https://pt.wikipedia.org/wiki/M%C3%B4nica_(personagem)"
+  },
+  {
+   "id": "pricesbr-12",
+   "label": "Fiel Torcedor, basic plan",
+   "detail": "One month of Corinthians' digital membership",
+   "value": 14.9,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://www.fieltorcedor.com.br/planos/",
+   "fact": "The plan with a reserved seat starts at R$700 a month"
+  },
+  {
+   "id": "pricesbr-13",
+   "label": "Uber One",
+   "detail": "One month of Uber's membership",
+   "value": 19.9,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "br": 2
+   },
+   "source": "https://www.uber.com/br/pt-br/u/uber-one/",
+   "fact": "Paid for a whole year up front, it costs R$198"
+  },
+  {
+   "id": "pricesbr-14",
+   "label": "Museu Catavento ticket",
+   "detail": "One adult, São Paulo's hands-on science museum",
+   "value": 20.0,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://museucatavento.org.br/horarios-e-precos",
+   "fact": "Entry is free for everyone every Tuesday"
+  },
+  {
+   "id": "pricesbr-15",
+   "label": "Cacau Show laCreme bar",
+   "detail": "100 g milk chocolate bar",
+   "value": 21.29,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://www.cacaushow.com.br/produto/tablete-lacreme-de-chocolate-ao-leite-100g-1002638.html",
+   "fact": "Cacau Show has more than 3,700 shops",
+   "factSource": "https://pt.wikipedia.org/wiki/Cacau_Show"
+  },
+  {
+   "id": "pricesbr-16",
+   "label": "Telegram",
+   "detail": "Correios, one page, sent from a post office",
+   "value": 23.47,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://www.correios.com.br/enviar/correspondencia/tarifas",
+   "fact": "Sent online instead, a one-page telegram costs R$16.21"
+  },
+  {
+   "id": "pricesbr-17",
+   "label": "Spotify Premium",
+   "detail": "One month for one person",
+   "value": 23.9,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "br": 1
+   },
+   "source": "https://www.spotify.com/br-pt/premium/",
+   "fact": "University students pay R$12.90 a month"
+  },
+  {
+   "id": "pricesbr-18",
+   "label": "Museu do Futebol ticket",
+   "detail": "One adult, São Paulo's football museum",
+   "value": 25.0,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://museudofutebol.org.br/horarios-e-ingressos/",
+   "fact": "It was built inside the Pacaembu stadium and opened in 2008",
+   "factSource": "https://en.wikipedia.org/wiki/Football_Museum_(S%C3%A3o_Paulo)"
+  },
+  {
+   "id": "pricesbr-19",
+   "label": "Netflix, cheapest plan",
+   "detail": "One month of the Standard plan with ads",
+   "value": 25.9,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "br": 1
+   },
+   "source": "https://help.netflix.com/pt/node/24926/br",
+   "fact": "Netflix no longer offers its old Basic plan in Brazil"
+  },
+  {
+   "id": "pricesbr-20",
+   "label": "Museu Oscar Niemeyer ticket",
+   "detail": "One adult, Curitiba's big art museum",
+   "value": 36.0,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://www.museuoscarniemeyer.org.br/visite",
+   "fact": "Its main building's shape earned it the nickname Eye Museum",
+   "factSource": "https://en.wikipedia.org/wiki/Oscar_Niemeyer_Museum"
+  },
+  {
+   "id": "pricesbr-21",
+   "label": "Museu do Amanhã ticket",
+   "detail": "One adult, Rio's science museum by the bay",
+   "value": 40.0,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://www.museudoamanha.org.br/visite/programe-sua-visita",
+   "fact": "On the 10th of every month a ticket costs R$10"
+  },
+  {
+   "id": "pricesbr-22",
+   "label": "Spotify Family",
+   "detail": "One month for a household",
+   "value": 40.9,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "br": 1
+   },
+   "source": "https://www.spotify.com/br-pt/premium/",
+   "fact": "The Duo plan, for two people, costs R$31.90 a month"
+  },
+  {
+   "id": "pricesbr-23",
+   "label": "Instituto Ricardo Brennand",
+   "detail": "One adult, Recife's museum of art and armour",
+   "value": 60.0,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://www.institutoricardobrennand.org.br/index.php/horarioseingressos",
+   "fact": "It holds the world's largest group of paintings by Frans Post",
+   "factSource": "https://en.wikipedia.org/wiki/Ricardo_Brennand_Institute"
+  },
+  {
+   "id": "pricesbr-24",
+   "label": "Itaipu panoramic tour",
+   "detail": "One adult, a bus tour of the giant dam",
+   "value": 63.0,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://www.turismoitaipu.com.br/",
+   "fact": "The dam sits on the Paraná River, on the border with Paraguay",
+   "factSource": "https://en.wikipedia.org/wiki/Itaipu_Dam"
+  },
+  {
+   "id": "pricesbr-25",
+   "label": "iCloud+ 2 TB",
+   "detail": "Apple's cloud storage, one month",
+   "value": 66.9,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "br": 2
+   },
+   "source": "https://support.apple.com/pt-br/108047",
+   "fact": "The biggest plan, 12 TB, costs R$399.90 a month"
+  },
+  {
+   "id": "pricesbr-26",
+   "label": "Netflix Premium",
+   "detail": "One month of Netflix's top plan",
+   "value": 71.9,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "br": 1
+   },
+   "source": "https://help.netflix.com/pt/node/24926/br",
+   "fact": "Extra members cost R$14.90 a month each, without ads"
+  },
+  {
+   "id": "pricesbr-27",
+   "label": "Enem registration",
+   "detail": "The national secondary-school exam's fee",
+   "value": 85.0,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/inscricoes-para-o-enem-2026-estao-abertas",
+   "fact": "More than 8.6 million people registered for it in 2016",
+   "factSource": "https://en.wikipedia.org/wiki/Exame_Nacional_do_Ensino_M%C3%A9dio"
+  },
+  {
+   "id": "pricesbr-28",
+   "label": "Fernando de Noronha fee, a day",
+   "detail": "Island preservation fee for a one-day stay",
+   "value": 105.79,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://www.noronha.pe.gov.br/turismo/taxa-de-preservacao-ambiental/",
+   "fact": "The fee climbs much faster for stays of more than ten days"
+  },
+  {
+   "id": "pricesbr-29",
+   "label": "Parque das Aves ticket",
+   "detail": "One adult, the bird park by the Iguaçu Falls",
+   "value": 110.0,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://www.parquedasaves.com.br/planeje-sua-visita/valores/",
+   "fact": "People who live in Foz do Iguaçu pay R$15"
+  },
+  {
+   "id": "pricesbr-30",
+   "label": "Bottle of cooking gas",
+   "detail": "A 13 kg gas bottle, national average",
+   "value": 115.29,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026_11_15_2026-11-21.xlsx",
+   "fact": "That week it sold for anything from R$79 to R$161"
+  },
+  {
+   "id": "pricesbr-31",
+   "label": "Smart Fit, Smart plan",
+   "detail": "A month at the gym chain, no contract",
+   "value": 119.9,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://www.smartfit.com.br/planos",
+   "fact": "With over 5 million members, it leads Latin America's gyms",
+   "factSource": "https://pt.wikipedia.org/wiki/Smart_Fit"
+  },
+  {
+   "id": "pricesbr-32",
+   "label": "Detetive",
+   "detail": "Estrela's board game of clues and suspects",
+   "value": 129.99,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://www.estrela.com.br/",
+   "fact": "Estrela, its maker, was founded in São Paulo in 1937",
+   "factSource": "https://en.wikipedia.org/wiki/Estrela_(company)"
+  },
+  {
+   "id": "pricesbr-33",
+   "label": "Banco Imobiliário",
+   "detail": "Estrela's property-trading board game",
+   "value": 159.99,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://www.estrela.com.br/vitrine-banco-imobiliario",
+   "fact": "It's Brazil's own version of Monopoly",
+   "factSource": "https://pt.wikipedia.org/wiki/Banco_Imobili%C3%A1rio"
+  },
+  {
+   "id": "pricesbr-34",
+   "label": "Itaipu special tour",
+   "detail": "One adult, a tour inside the dam",
+   "value": 185.0,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://www.turismoitaipu.com.br/",
+   "fact": "In 2020 it made more electricity than any hydro plant but one",
+   "factSource": "https://en.wikipedia.org/wiki/Itaipu_Dam"
+  },
+  {
+   "id": "pricesbr-35",
+   "label": "Pogobol",
+   "detail": "Estrela's bouncing ball with a platform",
+   "value": 199.99,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://www.estrela.com.br/produto/pogobol-amarelo-laranja-150573",
+   "fact": "Two Belgians invented it in 1969; Estrela brought it to Brazil in 1987",
+   "factSource": "https://pt.wikipedia.org/wiki/Pogobol"
+  },
+  {
+   "id": "pricesbr-36",
+   "label": "Passport",
+   "detail": "The standard fee for a Brazilian passport",
+   "value": 257.25,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://www.gov.br/pt-br/servicos/obter-passaporte-comum-para-brasileiro",
+   "fact": "If a valid passport is lost, the new one costs twice as much"
+  },
+  {
+   "id": "pricesbr-37",
+   "label": "São Paulo metro, a month",
+   "detail": "Unlimited metro rides for a month",
+   "value": 262.43,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://www.metro.sp.gov.br/wp-content/uploads/2026/01/Painel_Tarifas_2026_curvas-2.pdf",
+   "fact": "Students and teachers pay R$2.70 a ride"
+  },
+  {
+   "id": "pricesbr-38",
+   "label": "Ferrorama train set",
+   "detail": "Estrela's XP 100 toy train set",
+   "value": 399.99,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://www.estrela.com.br/produto/ferrorama-xp-100-150492",
+   "fact": "Estrela's Ferrorama sets were big sellers in the 1980s",
+   "factSource": "https://pt.wikipedia.org/wiki/Ferrorama"
+  },
+  {
+   "id": "pricesbr-39",
+   "label": "São Paulo bus and metro, a month",
+   "detail": "Unlimited trips on both for a month",
+   "value": 411.13,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://www.metro.sp.gov.br/wp-content/uploads/2026/01/Painel_Tarifas_2026_curvas-2.pdf",
+   "fact": "A 24-hour metro pass costs R$20.50"
+  },
+  {
+   "id": "pricesbr-40",
+   "label": "Flamengo home shirt",
+   "detail": "Adidas match shirt, men's, from the club shop",
+   "value": 449.99,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://www.flamengo.com.br/loja/manto-flamengo-jogo-1-adidas-2026/p",
+   "fact": "The club has more than 46.9 million fans, over a fifth of Brazil",
+   "factSource": "https://en.wikipedia.org/wiki/CR_Flamengo"
+  },
+  {
+   "id": "pricesbr-41",
+   "label": "Microsoft Office for one",
+   "detail": "Microsoft 365 Personal, one year",
+   "value": 509.0,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "br": 2
+   },
+   "source": "https://www.microsoft.com/pt-br/microsoft-365/buy/compare-all-microsoft-365-products",
+   "fact": "On offer, the first year costs R$349"
+  },
+  {
+   "id": "pricesbr-42",
+   "label": "Microsoft Office for a family",
+   "detail": "Microsoft 365 Family, one year",
+   "value": 599.0,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "br": 2
+   },
+   "source": "https://www.microsoft.com/pt-br/microsoft-365/buy/compare-all-microsoft-365-products",
+   "fact": "Office 365 was renamed Microsoft 365 in April 2020",
+   "factSource": "https://en.wikipedia.org/wiki/Microsoft_365"
+  },
+  {
+   "id": "pricesbr-43",
+   "label": "Fernando de Noronha fee, a week",
+   "detail": "Island preservation fee for a seven-day stay",
+   "value": 672.85,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://www.noronha.pe.gov.br/turismo/taxa-de-preservacao-ambiental/",
+   "fact": "A 30-day stay costs more than R$7,400"
+  },
+  {
+   "id": "pricesbr-44",
+   "label": "Caloi Andes bike",
+   "detail": "26-inch bike with 21 gears",
+   "value": 1229.0,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://caloi.com/produto/andes-my2026/",
+   "fact": "Caloi has been making bikes since 1898",
+   "factSource": "https://pt.wikipedia.org/wiki/Caloi"
+  },
+  {
+   "id": "pricesbr-45",
+   "label": "Caloi Aspen bike",
+   "detail": "29-inch bike with 24 gears",
+   "value": 1799.0,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://caloi.com/produto/aspen-my2026/",
+   "fact": "Since 2021 Caloi has belonged to Pon, the world's biggest bike group",
+   "factSource": "https://pt.wikipedia.org/wiki/Caloi"
+  },
+  {
+   "id": "pricesbr-46",
+   "label": "PlayStation Portal",
+   "detail": "Sony's handheld for playing PS5 games",
+   "value": 1899.9,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "br": 3
+   },
+   "source": "https://blog.br.playstation.com/2026/03/27/mudancas-de-preco-para-o-console-ps5-ps5-pro-e-o-reprodutor-remoto-playstation-portal/",
+   "fact": "It streams games from a PS5 over Wi-Fi",
+   "factSource": "https://en.wikipedia.org/wiki/PlayStation_Portal"
+  },
+  {
+   "id": "pricesbr-47",
+   "label": "Autorama Clássico",
+   "detail": "Estrela's slot-car racing set, two cars",
+   "value": 2299.99,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://www.estrela.com.br/produto/autorama-classico-150392",
+   "fact": "Slot cars are built at 1:32 or 1:24 scale",
+   "factSource": "https://pt.wikipedia.org/wiki/Autorama"
+  },
+  {
+   "id": "pricesbr-48",
+   "label": "AirPods Pro 3",
+   "detail": "Apple's top in-ear headphones",
+   "value": 2699.0,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "br": 1
+   },
+   "source": "https://www.apple.com/br/shop/buy-airpods/airpods-pro-3",
+   "fact": "The first AirPods were announced in September 2016",
+   "factSource": "https://en.wikipedia.org/wiki/AirPods"
+  },
+  {
+   "id": "pricesbr-49",
+   "label": "Electrolux fridge",
+   "detail": "320-litre two-door frost-free fridge, white",
+   "value": 2999.0,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "br": 2
+   },
+   "source": "https://loja.electrolux.com.br/eletrodomesticos/geladeiras---refrigeradores",
+   "fact": "Electrolux was founded in 1910 and is based in Stockholm",
+   "factSource": "https://en.wikipedia.org/wiki/Electrolux"
+  },
+  {
+   "id": "pricesbr-50",
+   "label": "Apple Watch SE 3",
+   "detail": "Apple's cheapest smartwatch",
+   "value": 3299.0,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "br": 2
+   },
+   "source": "https://www.apple.com/br/shop/buy-watch/apple-watch",
+   "fact": "The first Apple Watch was released in April 2015",
+   "factSource": "https://en.wikipedia.org/wiki/Apple_Watch"
+  },
+  {
+   "id": "pricesbr-51",
+   "label": "PlayStation 5",
+   "detail": "Sony's console, the version with a disc drive",
+   "value": 5099.9,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "br": 1
+   },
+   "source": "https://blog.br.playstation.com/2026/03/27/mudancas-de-preco-para-o-console-ps5-ps5-pro-e-o-reprodutor-remoto-playstation-portal/",
+   "fact": "Until April 2026 it cost R$4,499.90"
+  },
+  {
+   "id": "pricesbr-52",
+   "label": "iPad",
+   "detail": "Apple's basic tablet, 128 GB, Wi-Fi",
+   "value": 5499.0,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "br": 1
+   },
+   "source": "https://www.apple.com/br/shop/buy-ipad/ipad",
+   "fact": "Over 670 million iPads had been sold by 2022",
+   "factSource": "https://en.wikipedia.org/wiki/IPad"
+  },
+  {
+   "id": "pricesbr-53",
+   "label": "PlayStation 5 Pro",
+   "detail": "Sony's most powerful console",
+   "value": 7499.9,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "br": 2
+   },
+   "source": "https://blog.br.playstation.com/2026/03/27/mudancas-de-preco-para-o-console-ps5-ps5-pro-e-o-reprodutor-remoto-playstation-portal/",
+   "fact": "Its price rose from R$6,999.90 in April 2026"
+  },
+  {
+   "id": "pricesbr-54",
+   "label": "iPhone 17",
+   "detail": "Apple's standard phone, 256 GB",
+   "value": 8299.0,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "br": 1
+   },
+   "source": "https://www.apple.com/br/shop/buy-iphone/iphone-17",
+   "fact": "Apple announced it in September 2025, alongside the iPhone Air",
+   "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
+  },
+  {
+   "id": "pricesbr-55",
+   "label": "Royal Enfield Classic",
+   "detail": "The Classic 350 retro motorbike, cheapest colour",
+   "value": 21990.0,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://www.royalenfield.com/br/pt/motorcycles/classic-350/",
+   "fact": "Royal Enfield is the oldest motorbike brand still in production",
+   "factSource": "https://en.wikipedia.org/wiki/Royal_Enfield"
+  },
+  {
+   "id": "pricesbr-56",
+   "label": "Renault Kwid",
+   "detail": "Renault's small car, cheapest version",
+   "value": 82790.0,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://www.renault.com.br/veiculos-de-passeio/kwid.html",
+   "fact": "It was first made for India, where it launched in 2015",
+   "factSource": "https://en.wikipedia.org/wiki/Renault_Kwid"
+  },
+  {
+   "id": "pricesbr-57",
+   "label": "Renault Kardian",
+   "detail": "Renault's compact SUV, cheapest version",
+   "value": 99990.0,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://www.renault.com.br/veiculos-de-passeio/kardian.html",
+   "fact": "It shares its underpinnings with the Dacia Sandero",
+   "factSource": "https://en.wikipedia.org/wiki/Renault_Kardian"
+  },
+  {
+   "id": "pricesbr-58",
+   "label": "Renault Duster",
+   "detail": "Renault's SUV, cheapest version",
+   "value": 107990.0,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://www.renault.com.br/veiculos-de-passeio/duster.html",
+   "fact": "It first came out in 2010, badged as a Dacia",
+   "factSource": "https://en.wikipedia.org/wiki/Dacia_Duster"
+  },
+  {
+   "id": "pricesbr-59",
+   "label": "Nissan Kicks",
+   "detail": "Nissan's compact SUV, cheapest version",
+   "value": 159990.0,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 2,
+    "br": 1
+   },
+   "source": "https://www.nissan.com.br/veiculos/modelos/kicks.html",
+   "fact": "The first Kicks was unveiled in São Paulo in 2016",
+   "factSource": "https://en.wikipedia.org/wiki/Nissan_Kicks"
+  },
+  {
+   "id": "pricesbr-60",
+   "label": "Renault Boreal",
+   "detail": "Renault's larger SUV, cheapest version",
+   "value": 182990.0,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://www.renault.com.br/veiculos-de-passeio/boreal.html",
+   "fact": "Renault began making it in 2025",
+   "factSource": "https://en.wikipedia.org/wiki/Renault_Boreal"
+  }
+ ]
+}

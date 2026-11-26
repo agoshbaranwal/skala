@@ -24,7 +24,9 @@
     "eu": 1,
     "us": 2
    },
-   "as": "the original Vespa scooter"
+   "as": "the original Vespa scooter",
+   "fact": "Its boss said it looked like a wasp, which is what Vespa means",
+   "factSource": "https://en.wikipedia.org/wiki/Vespa"
   },
   {
    "id": "horsepower-3",
@@ -38,7 +40,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "a Peel P50"
+   "as": "a Peel P50",
+   "fact": "It had no reverse gear, so a handle at the back let you pull it round",
+   "factSource": "https://en.wikipedia.org/wiki/Peel_P50"
   },
   {
    "id": "horsepower-4",
@@ -52,7 +56,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "a Hero Splendor"
+   "as": "a Hero Splendor",
+   "fact": "By 2009 it was selling about a million a year",
+   "factSource": "https://en.wikipedia.org/wiki/Hero_Splendor"
   },
   {
    "id": "horsepower-5",
@@ -66,7 +72,9 @@
     "eu": 2,
     "us": 3
    },
-   "as": "a Citroën 2CV"
+   "as": "a Citroën 2CV",
+   "fact": "It had to cross a ploughed field without breaking a basket of eggs",
+   "factSource": "https://en.wikipedia.org/wiki/Citro%C3%ABn_2CV"
   },
   {
    "id": "horsepower-6",
@@ -95,7 +103,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "a Tata Ace"
+   "as": "a Tata Ace",
+   "fact": "Tata built it to win over drivers of three-wheeled cargo rickshaws",
+   "factSource": "https://en.wikipedia.org/wiki/Tata_Ace"
   },
   {
    "id": "horsepower-8",
@@ -124,7 +134,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "a Ferguson TE20 tractor"
+   "as": "a Ferguson TE20 tractor",
+   "fact": "Edmund Hillary's team drove these to the South Pole, the first vehicles there",
+   "factSource": "https://en.wikipedia.org/wiki/Ferguson_TE20"
   },
   {
    "id": "horsepower-10",
@@ -138,7 +150,9 @@
     "eu": 2,
     "us": 3
    },
-   "as": "a Trabant"
+   "as": "a Trabant",
+   "fact": "Early ones had no fuel gauge, so drivers dipped a stick in the tank",
+   "factSource": "https://en.wikipedia.org/wiki/Trabant"
   },
   {
    "id": "horsepower-11",
@@ -152,7 +166,9 @@
     "eu": 1,
     "us": 2
    },
-   "as": "the original Mini"
+   "as": "the original Mini",
+   "fact": "It was born out of a fuel shortage caused by the 1956 Suez Crisis",
+   "factSource": "https://en.wikipedia.org/wiki/Mini"
   },
   {
    "id": "horsepower-12",
@@ -181,7 +197,9 @@
     "eu": 3,
     "us": 2
    },
-   "as": "a Ford Model A"
+   "as": "a Ford Model A",
+   "fact": "A 1930 one has led Georgia Tech's football team out since 1961",
+   "factSource": "https://en.wikipedia.org/wiki/Ford_Model_A_(1927%E2%80%931931)"
   },
   {
    "id": "horsepower-14",
@@ -195,7 +213,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "a Royal Enfield Interceptor"
+   "as": "a Royal Enfield Interceptor",
+   "fact": "Royal Enfield designed it in England, at a test ground in Leicestershire",
+   "factSource": "https://en.wikipedia.org/wiki/Royal_Enfield_Interceptor_650"
   },
   {
    "id": "horsepower-15",
@@ -209,7 +229,9 @@
     "eu": 1,
     "us": 2
    },
-   "as": "a Land Rover Series I"
+   "as": "a Land Rover Series I",
+   "fact": "The first prototype had its steering wheel in the middle",
+   "factSource": "https://en.wikipedia.org/wiki/Land_Rover_Series"
   },
   {
    "id": "horsepower-16",
@@ -223,7 +245,9 @@
     "eu": 3,
     "us": 2
    },
-   "as": "a Piper J-3 Cub"
+   "as": "a Piper J-3 Cub",
+   "fact": "By the end of World War II, 80% of US military pilots had trained in Cubs",
+   "factSource": "https://en.wikipedia.org/wiki/Piper_J-3_Cub"
   },
   {
    "id": "horsepower-17",
@@ -237,7 +261,9 @@
     "eu": 2,
     "us": 3
    },
-   "as": "a Citroën DS"
+   "as": "a Citroën DS",
+   "fact": "It took 743 orders in the first 15 minutes of its 1955 debut",
+   "factSource": "https://en.wikipedia.org/wiki/Citro%C3%ABn_DS"
   },
   {
    "id": "horsepower-18",
@@ -251,7 +277,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "a BMW R 18"
+   "as": "a BMW R 18",
+   "fact": "Its hidden rear shock makes it look as if it has no rear suspension",
+   "factSource": "https://en.wikipedia.org/wiki/BMW_R18"
   },
   {
    "id": "horsepower-19",
@@ -310,7 +338,9 @@
     "eu": 3,
     "us": 2
    },
-   "as": "a Cessna Skyhawk"
+   "as": "a Cessna Skyhawk",
+   "fact": "More have been built than any other aircraft in history",
+   "factSource": "https://en.wikipedia.org/wiki/Cessna_172"
   },
   {
    "id": "horsepower-23",
@@ -324,7 +354,9 @@
     "eu": 2,
     "us": 3
    },
-   "as": "a BYD Atto 3"
+   "as": "a BYD Atto 3",
+   "fact": "Its cabin draws on gym kit, with details like dumbbells and treadmills",
+   "factSource": "https://en.wikipedia.org/wiki/BYD_Atto_3"
   },
   {
    "id": "horsepower-24",
@@ -338,7 +370,9 @@
     "eu": 3,
     "us": 2
    },
-   "as": "the Spirit of St. Louis"
+   "as": "the Spirit of St. Louis",
+   "fact": "It had no front windscreen, so Lindbergh looked out of the side windows",
+   "factSource": "https://en.wikipedia.org/wiki/Spirit_of_St._Louis"
   },
   {
    "id": "horsepower-25",
@@ -367,7 +401,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "a Kawasaki Ninja H2R"
+   "as": "a Kawasaki Ninja H2R",
+   "fact": "The H2 was the first production motorbike with a supercharger",
+   "factSource": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_H2"
   },
   {
    "id": "horsepower-27",
@@ -396,7 +432,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "a Bell JetRanger"
+   "as": "a Bell JetRanger",
+   "fact": "In 1982 one made the first flight around the world by helicopter",
+   "factSource": "https://en.wikipedia.org/wiki/Bell_206"
   },
   {
    "id": "horsepower-29",
@@ -470,7 +508,9 @@
     "eu": 2,
     "us": 3
    },
-   "as": "a Volvo FH16 truck"
+   "as": "a Volvo FH16 truck",
+   "fact": "In 1995 the FH became the first heavy truck with an airbag",
+   "factSource": "https://en.wikipedia.org/wiki/Volvo_FH"
   },
   {
    "id": "horsepower-34",
@@ -484,7 +524,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "a Caterpillar D11"
+   "as": "a Caterpillar D11",
+   "fact": "Its Carrydozer blade is curved so deep it carries the dirt it pushes",
+   "factSource": "https://en.wikipedia.org/wiki/Caterpillar_D11"
   },
   {
    "id": "horsepower-35",
@@ -513,7 +555,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Big Bud tractor"
+   "as": "the Big Bud tractor",
+   "fact": "It has pulled a cultivator 80 feet wide behind it",
+   "factSource": "https://en.wikipedia.org/wiki/Big_Bud_747"
   },
   {
    "id": "horsepower-37",
@@ -527,7 +571,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "a Koenigsegg One:1"
+   "as": "a Koenigsegg One:1",
+   "fact": "Its name stands for one metric horsepower for every kilogram of car",
+   "factSource": "https://en.wikipedia.org/wiki/Koenigsegg_Agera"
   },
   {
    "id": "horsepower-38",
@@ -556,7 +602,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "a Rimac Nevera"
+   "as": "a Rimac Nevera",
+   "fact": "Nevera is Croatian for a sudden, short storm off the Adriatic coast",
+   "factSource": "https://en.wikipedia.org/wiki/Rimac_Nevera"
   },
   {
    "id": "horsepower-40",
@@ -569,7 +617,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "It turned up uninvited at the 1897 Navy Review and raced past the fleet",
+   "factSource": "https://en.wikipedia.org/wiki/Turbinia"
   },
   {
    "id": "horsepower-41",
@@ -583,7 +633,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "a Douglas DC-3"
+   "as": "a Douglas DC-3",
+   "fact": "Some are still flying, about 90 years after its first flight",
+   "factSource": "https://en.wikipedia.org/wiki/Douglas_DC-3"
   },
   {
    "id": "horsepower-42",
@@ -597,7 +649,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "an Indian WDM-2 locomotive"
+   "as": "an Indian WDM-2 locomotive",
+   "fact": "Over 2,700 were built, to a design from America's ALCO",
+   "factSource": "https://en.wikipedia.org/wiki/Indian_locomotive_class_WDM-2"
   },
   {
    "id": "horsepower-43",
@@ -611,7 +665,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "a Class 66 locomotive"
+   "as": "a Class 66 locomotive",
+   "fact": "Britain's Class 66s were built in Canada, at London, Ontario",
+   "factSource": "https://en.wikipedia.org/wiki/British_Rail_Class_66"
   },
   {
    "id": "horsepower-44",
@@ -625,7 +681,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "an EMD SD70ACe locomotive"
+   "as": "an EMD SD70ACe locomotive",
+   "fact": "BHP runs them on iron ore trains in Western Australia's Pilbara",
+   "factSource": "https://en.wikipedia.org/wiki/EMD_SD70_series"
   },
   {
    "id": "horsepower-45",
@@ -639,7 +697,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "a BelAZ giant dump truck"
+   "as": "a BelAZ giant dump truck",
+   "fact": "It's claimed to carry 450 tonnes, more than it weighs empty",
+   "factSource": "https://en.wikipedia.org/wiki/BelAZ_75710"
   },
   {
    "id": "horsepower-46",
@@ -653,7 +713,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "an ATR 72 airliner"
+   "as": "an ATR 72 airliner",
+   "fact": "Most passengers board it through the back door, unusual for an airliner",
+   "factSource": "https://en.wikipedia.org/wiki/ATR_72"
   },
   {
    "id": "horsepower-47",
@@ -667,7 +729,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Union Pacific Big Boy"
+   "as": "the Union Pacific Big Boy",
+   "fact": "A worker chalked Big Boy on the first one, and the name stuck",
+   "factSource": "https://en.wikipedia.org/wiki/Union_Pacific_Big_Boy"
   },
   {
    "id": "horsepower-48",
@@ -681,7 +745,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "a Siemens Vectron"
+   "as": "a Siemens Vectron",
+   "fact": "Some carry a small diesel to reach sidings with no overhead wires",
+   "factSource": "https://en.wikipedia.org/wiki/Siemens_Vectron"
   },
   {
    "id": "horsepower-49",
@@ -695,7 +761,9 @@
     "eu": 3,
     "us": 2
    },
-   "as": "a Top Fuel dragster"
+   "as": "a Top Fuel dragster",
+   "fact": "It goes from standing to 100 mph in as little as 0.8 seconds",
+   "factSource": "https://en.wikipedia.org/wiki/Top_Fuel"
   },
   {
    "id": "horsepower-50",
@@ -709,7 +777,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "a Kuznetsov NK-12 engine"
+   "as": "a Kuznetsov NK-12 engine",
+   "fact": "The Tu-114 it powered is still said to be the fastest propeller plane",
+   "factSource": "https://en.wikipedia.org/wiki/Kuznetsov_NK-12"
   },
   {
    "id": "horsepower-51",
@@ -723,7 +793,9 @@
     "eu": 1,
     "us": 2
    },
-   "as": "the original Eurostar train"
+   "as": "the original Eurostar train",
+   "fact": "Seven sets built to run from northern England never ran that service",
+   "factSource": "https://en.wikipedia.org/wiki/British_Rail_Class_373"
   },
   {
    "id": "horsepower-52",
@@ -737,7 +809,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "a Mil Mi-26 helicopter"
+   "as": "a Mil Mi-26 helicopter",
+   "fact": "In 1999 one airlifted a woolly mammoth frozen in a block of soil",
+   "factSource": "https://en.wikipedia.org/wiki/Mil_Mi-26"
   },
   {
    "id": "horsepower-53",
@@ -751,7 +825,9 @@
     "eu": 3,
     "us": 2
    },
-   "as": "a Saturn V F-1 turbopump"
+   "as": "a Saturn V F-1 turbopump",
+   "fact": "A team funded by Jeff Bezos raised F-1 engine parts from the Atlantic",
+   "factSource": "https://en.wikipedia.org/wiki/Rocketdyne_F-1"
   },
   {
    "id": "horsepower-54",
@@ -764,7 +840,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "In 1930 she rescued 28 people and a ship's cat from a sinking freighter",
+   "factSource": "https://en.wikipedia.org/wiki/RMS_Mauretania_(1906)"
   },
   {
    "id": "horsepower-55",
@@ -778,7 +856,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Arktika icebreaker"
+   "as": "the Arktika icebreaker",
+   "fact": "It reached the North Pole in October 2020, on its very first voyage",
+   "factSource": "https://en.wikipedia.org/wiki/Arktika_(2016_icebreaker)"
   },
   {
    "id": "horsepower-56",
@@ -791,7 +871,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "The giant ship needs a crew of only 13",
+   "factSource": "https://en.wikipedia.org/wiki/Emma_M%C3%A6rsk"
   },
   {
    "id": "horsepower-57",
@@ -819,7 +901,9 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the SS United States"
+   "as": "the SS United States",
+   "fact": "No wood was allowed on board except a butcher's block and the piano",
+   "factSource": "https://en.wikipedia.org/wiki/SS_United_States"
   },
   {
    "id": "horsepower-59",

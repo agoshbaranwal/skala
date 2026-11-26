@@ -877,6 +877,76 @@
     "us": 2
    },
    "fact": "It began life as a Prince of Persia game called Assassin"
+  },
+  {
+   "label": "PUBG Mobile",
+   "detail": "Parachute onto an island and be the last squad standing",
+   "value": 2018,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/PUBG_Mobile",
+   "fact": "It passed a billion downloads on Google Play in January 2026",
+   "id": "videogames-63"
+  },
+  {
+   "label": "Grand Theft Auto: Vice City",
+   "detail": "Open-world crime story in a sunny, neon-lit beach city",
+   "value": 2002,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Vice_City",
+   "fact": "It packs nine hours of music, plus talk radio and adverts",
+   "id": "videogames-64"
+  },
+  {
+   "label": "Tekken 3",
+   "detail": "Martial-arts fighting game, a PlayStation favourite",
+   "value": 1997,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Tekken_3",
+   "fact": "It sold 8.36 million copies on the first PlayStation alone",
+   "id": "videogames-65"
+  },
+  {
+   "label": "Cricket 07",
+   "detail": "EA Sports cricket game for computers and consoles",
+   "value": 2006,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Cricket_07",
+   "fact": "Richie Benaud and Mark Nicholas did its commentary",
+   "id": "videogames-66"
+  },
+  {
+   "label": "8 Ball Pool",
+   "detail": "Miniclip's online pool game, later a hit on phones",
+   "value": 2008,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/8_Ball_Pool",
+   "fact": "It began as a Flash game called 8 Ball Quick Fire Pool",
+   "id": "videogames-67"
   }
  ]
 }
