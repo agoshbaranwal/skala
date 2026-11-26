@@ -871,21 +871,6 @@
    "fact": "'Veja' means 'see' in Portuguese"
   },
   {
-   "id": "brandsfr-58",
-   "label": "Dailymotion",
-   "detail": "Video-sharing website",
-   "value": 2005,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 3,
-    "fr": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Dailymotion",
-   "fact": "It was one of the first video sites to offer HD"
-  },
-  {
    "id": "brandsfr-59",
    "label": "BlaBlaCar",
    "detail": "Car-sharing app for long trips",
@@ -899,21 +884,6 @@
    },
    "source": "https://en.wikipedia.org/wiki/BlaBlaCar",
    "fact": "It's named after how chatty drivers say they are"
-  },
-  {
-   "id": "brandsfr-60",
-   "label": "Deezer",
-   "detail": "Music streaming service",
-   "value": 2007,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 3,
-    "fr": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Deezer",
-   "fact": "It began life as a site called Blogmusik"
   }
  ]
 }

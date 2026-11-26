@@ -907,20 +907,6 @@
    "fact": "Its name was picked to sound like 'what's up'"
   },
   {
-   "id": "inventions-77",
-   "label": "UPI payments",
-   "detail": "India's way to pay instantly from a phone",
-   "value": 2016,
-   "source": "https://en.wikipedia.org/wiki/Unified_Payments_Interface",
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "By 2025 about half the world's digital payments went through it"
-  },
-  {
    "id": "inventions-78",
    "label": "Flying shuttle",
    "detail": "John Kay's fast shuttle for weaving looms",

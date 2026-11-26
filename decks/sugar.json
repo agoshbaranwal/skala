@@ -568,28 +568,6 @@
    "fact": "It's brewed over three days to a family recipe"
   },
   {
-   "id": "sugar-v3-27",
-   "label": "Fanta Orange (India)",
-   "detail": "300 ml can, as sold in India",
-   "value": 41.1,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "au": 1,
-    "br": 1,
-    "latam": 1,
-    "jp": 1,
-    "kr": 1,
-    "id": 1
-   },
-   "source": "https://www.coca-cola.com/in/en/brands/fanta/product-fanta",
-   "calc": "13.7 g per 100 ml x 300 ml",
-   "fact": "India's Fanta has three times the UK's sugar per 100 ml",
-   "factSource": "https://www.coca-cola.com/gb/en/brands/fanta"
-  },
-  {
    "id": "sugar-v3-28",
    "label": "Pepsi (US)",
    "detail": "355 ml (12 fl oz) can, as sold in the US",
@@ -742,28 +720,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Inca_Kola"
   },
   {
-   "id": "sugar-v3-35",
-   "label": "Starbucks Caramel Frappuccino",
-   "detail": "Grande, 16 fl oz, blended with ice",
-   "value": 54,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "au": 1,
-    "br": 1,
-    "latam": 1,
-    "jp": 1,
-    "kr": 1,
-    "id": 1
-   },
-   "source": "https://www.starbucks.com/apiproxy/v1/ordering/424/iced",
-   "calc": "US menu",
-   "fact": "A Boston-area café invented it; Starbucks bought it in 1994",
-   "factSource": "https://en.wikipedia.org/wiki/Frappuccino"
-  },
-  {
    "id": "sugar-v3-36",
    "label": "Monster Energy",
    "detail": "500 ml can of the original green",
@@ -784,28 +740,6 @@
    "calc": "26.9 g per 240 ml x 500 ml, US label",
    "fact": "Monster first went on sale in April 2002",
    "factSource": "https://en.wikipedia.org/wiki/Monster_Energy"
-  },
-  {
-   "id": "sugar-v3-37",
-   "label": "Sprite (India)",
-   "detail": "500 ml bottle, as sold in India",
-   "value": 58.5,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "au": 1,
-    "br": 1,
-    "latam": 1,
-    "jp": 1,
-    "kr": 1,
-    "id": 1
-   },
-   "source": "https://www.coca-cola.com/in/en/brands/sprite/products",
-   "calc": "11.7 g per 100 ml x 500 ml",
-   "fact": "Sprite first appeared in West Germany in 1959",
-   "factSource": "https://en.wikipedia.org/wiki/Sprite_(drink)"
   },
   {
    "id": "sugar-v3-38",
@@ -849,26 +783,6 @@
    "calc": "10.7 g per 100 ml x 600 ml",
    "fact": "It gave its name to India's Limca Book of Records",
    "factSource": "https://en.wikipedia.org/wiki/Limca"
-  },
-  {
-   "id": "sugar-v3-40",
-   "label": "Coca-Cola bottle (US)",
-   "detail": "20 fl oz (591 ml) bottle, as sold in the US",
-   "value": 65,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "au": 1,
-    "br": 1,
-    "latam": 1,
-    "jp": 1,
-    "kr": 1,
-    "id": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/2743966/nutrients",
-   "fact": "That's about 16 teaspoons of sugar"
   },
   {
    "id": "sugar-v3-41",
@@ -957,28 +871,6 @@
    "calc": "7.9 g per 100 ml x 350 ml",
    "fact": "Its name comes from an Austrian word for yodelling in the Alps",
    "factSource": "https://en.wikipedia.org/wiki/Almdudler"
-  },
-  {
-   "id": "sugar-v3-45",
-   "label": "Dr Pepper (UK)",
-   "detail": "330 ml can, as sold in the UK",
-   "value": 14.2,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1,
-    "au": 2,
-    "br": 3,
-    "latam": 2,
-    "jp": 2,
-    "kr": 2,
-    "id": 3
-   },
-   "source": "https://www.coca-cola.com/gb/en/brands/dr-pepper",
-   "calc": "4.3 g per 100 ml x 330 ml",
-   "fact": "Its label calls it a blend of 23 fruit flavours",
-   "factSource": "https://www.coca-cola.com/gb/en/brands/dr-pepper"
   },
   {
    "id": "sugar-v3-46",
@@ -1191,6 +1083,160 @@
    "source": "https://www.coca-cola.com/gb/en/brands/oasis",
    "calc": "4 g per 100 ml x 500 ml",
    "fact": "It calls itself the UK's number one juice drink on the go"
+  },
+  {
+   "id": "sugar-v3-r28-1",
+   "label": "Starbucks Chai Tea Latte",
+   "detail": "Venti, 20 fl oz, hot",
+   "value": 42,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.starbucks.com/apiproxy/v1/ordering/466/hot",
+   "calc": "US menu",
+   "fact": "Its black tea is infused with cinnamon and clove",
+   "factSource": "https://www.starbucks.com/apiproxy/v1/ordering/466/hot"
+  },
+  {
+   "id": "sugar-v3-r28-2",
+   "label": "Costa hot chocolate",
+   "detail": "Medium, made with semi-skimmed milk, Costa UK",
+   "value": 31,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf",
+   "calc": "Per 297 ml medium portion, Costa UK guide",
+   "fact": "Brothers Bruno and Sergio Costa founded Costa in London in 1971",
+   "factSource": "https://en.wikipedia.org/wiki/Costa_Coffee"
+  },
+  {
+   "id": "sugar-v3-r28-3",
+   "label": "Powerade Mountain Blast",
+   "detail": "600 ml bottle of blue sports drink, Australia",
+   "value": 34.8,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1,
+    "au": 1,
+    "br": 2,
+    "latam": 1,
+    "jp": 3,
+    "kr": 2,
+    "id": 3
+   },
+   "source": "https://www.coca-cola.com/au/en/brands/powerade/products/powerade",
+   "calc": "5.8 g per 100 ml x 600 ml",
+   "fact": "Coca-Cola first released Powerade in 1988",
+   "factSource": "https://en.wikipedia.org/wiki/Powerade"
+  },
+  {
+   "id": "sugar-v3-r28-4",
+   "label": "Ocean Spray Cranberry",
+   "detail": "15.2 fl oz (450 ml) bottle of juice drink, US",
+   "value": 52.9,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1,
+    "au": 2,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/1459309/nutrients",
+   "calc": "US label of the single 15.2 fl oz bottle",
+   "fact": "Ocean Spray is a cooperative owned by cranberry growers",
+   "factSource": "https://en.wikipedia.org/wiki/Ocean_Spray_(cooperative)"
+  },
+  {
+   "id": "sugar-v3-r28-5",
+   "label": "Fuze Tea Lemon",
+   "detail": "Black tea with lemon and lemongrass, 400 ml, Germany",
+   "value": 28.4,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 1,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.coca-cola.com/de/de/brands/fuze-tea",
+   "calc": "7.1 g per 100 ml x 400 ml",
+   "fact": "Its German recipe is 92% brewed black tea",
+   "factSource": "https://www.coca-cola.com/de/de/brands/fuze-tea"
+  },
+  {
+   "id": "sugar-v3-r28-6",
+   "label": "A&W Root Beer",
+   "detail": "16.9 fl oz (500 ml) bottle, US",
+   "value": 61,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2571090/nutrients",
+   "calc": "US label of the 16.9 fl oz bottle",
+   "fact": "Roy Allen first sold it at a roadside stand in Lodi, California",
+   "factSource": "https://en.wikipedia.org/wiki/A%26W_Root_Beer"
+  },
+  {
+   "id": "sugar-v3-r28-7",
+   "label": "Sunkist Orange",
+   "detail": "12 fl oz (355 ml) can of orange soda, US",
+   "value": 43,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2442918/nutrients",
+   "calc": "US label of the 12 fl oz can",
+   "fact": "In 1980 it became the best-selling orange soda in the US",
+   "factSource": "https://en.wikipedia.org/wiki/Sunkist_(soft_drink)"
   }
  ]
 }

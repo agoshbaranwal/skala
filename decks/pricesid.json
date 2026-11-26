@@ -10,7 +10,7 @@
   "sig": 4,
   "compactFrom": 1000000
  },
- "scope": "Prices in Indonesia, Nov 2026",
+ "scope": "Prices in Indonesia, November 2026",
  "only": [
   "id"
  ],
@@ -18,20 +18,21 @@
  "added": "2026-11-27",
  "cards": [
   {
-   "id": "pricesid-1",
-   "label": "TransJakarta bus before 7 am",
-   "detail": "Early-bird fare, 5 to 7 in the morning",
-   "value": 2000,
-   "known": 2,
+   "id": "pricesid-r28-1",
+   "label": "Le Minerale water",
+   "detail": "A 330 ml bottle of Le Minerale mineral water",
+   "value": 2800,
+   "known": 1,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "id": 2
+    "id": 1
    },
-   "source": "https://www.jakarta.go.id/transjakarta",
-   "fact": "Corridor 13 is the only one running on its own elevated busway",
-   "factSource": "https://en.wikipedia.org/wiki/TransJakarta"
+   "source": "https://www.sayurbox.com/product/air-mineral-botol-le-minerale-prrvxofl",
+   "calc": "price on Sayurbox, a Jakarta grocer, Nov 2026",
+   "fact": "Its maker also bottles Teh Pucuk Harum tea and Kopiko 78 coffee",
+   "factSource": "https://id.wikipedia.org/wiki/Le_Minerale"
   },
   {
    "id": "pricesid-2",
@@ -48,6 +49,23 @@
    "source": "https://kci.id/informasi-publik/berita/penyesuaian-tarif-masih-dikaji-berbagai-lembaga-tarif-krl-hingga-saat-ini-belum-berubah",
    "fact": "Its first electric line opened in 1925, a first in Southeast Asia",
    "factSource": "https://en.wikipedia.org/wiki/KRL_Commuterline"
+  },
+  {
+   "id": "pricesid-r28-2",
+   "label": "Indomie Mi Goreng",
+   "detail": "One 85 g pack of Indomie fried instant noodles",
+   "value": 3400,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "id": 1
+   },
+   "source": "https://www.sayurbox.com/product/mie-goreng-instan-indomie-yqesiruh",
+   "calc": "price on Sayurbox, a Jakarta grocer, Nov 2026",
+   "fact": "More than 19 billion packs of Indomie are made every year",
+   "factSource": "https://en.wikipedia.org/wiki/Indomie"
   },
   {
    "id": "pricesid-3",
@@ -81,6 +99,23 @@
    "fact": "Founded in Cikini in 1864, it's Indonesia's oldest zoo"
   },
   {
+   "id": "pricesid-r28-3",
+   "label": "Teh Kotak",
+   "detail": "A 300 ml carton of Teh Kotak sweet jasmine tea",
+   "value": 4400,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "id": 2
+   },
+   "source": "https://www.sayurbox.com/product/minuman-teh-jasmine-teh-kotak-vfwrvjmj",
+   "calc": "price on Sayurbox, a Jakarta grocer, Nov 2026",
+   "fact": "It comes from the same factory group as Ultra Milk and Buavita juice",
+   "factSource": "https://id.wikipedia.org/wiki/Ultrajaya_Milk_Industry"
+  },
+  {
    "id": "pricesid-5",
    "label": "LRT Jakarta ride",
    "detail": "Single trip on Jakarta's light rail",
@@ -97,25 +132,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Jakarta_LRT"
   },
   {
-   "id": "pricesid-6",
-   "label": "Car parking at Ragunan Zoo",
-   "detail": "One car, one visit",
-   "value": 6000,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 2
-   },
-   "source": "https://enjoy.jakarta.go.id/article/taman-margasatwa-ragunan",
-   "fact": "On Sunday evenings a buggy tour shows the zoo's night animals"
-  },
-  {
-   "id": "pricesid-7",
-   "label": "Monas ticket, lower levels",
-   "detail": "Adult entry to the museum and the cup",
-   "value": 8000,
+   "id": "pricesid-r28-4",
+   "label": "Pop Mie",
+   "detail": "A 75 g chicken cup of Pop Mie instant noodles",
+   "value": 5600,
    "known": 1,
    "kr": {
     "in": 3,
@@ -123,13 +143,66 @@
     "us": 3,
     "id": 1
    },
-   "source": "https://enjoy.jakarta.go.id/article/monumen-nasional-monas",
-   "fact": "Its design was first chosen in a 1955 competition"
+   "source": "https://www.sayurbox.com/product/mie-cup-kuah-rasa-ayam-jumbo-pop-mie-yephlsws",
+   "calc": "price on Sayurbox, a Jakarta grocer, Nov 2026",
+   "fact": "Pop Mie was first planned as a sub-brand of Indomie",
+   "factSource": "https://id.wikipedia.org/wiki/Pop_Mie"
   },
   {
-   "id": "pricesid-8",
-   "label": "Meterai duty stamp",
-   "detail": "Stamp duty on a signed document",
+   "id": "pricesid-r28-5",
+   "label": "Solar diesel",
+   "detail": "One litre of Pertamina's Solar diesel at the pump",
+   "value": 6800,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "id": 3
+   },
+   "source": "https://www.cnbcindonesia.com/news/20261123074402-4-787420/resmi-daftar-harga-bbm-pertamina-bp-shell-berlaku-23-november-2026",
+   "calc": "pump price per litre, Jakarta, 23 Nov 2026",
+   "fact": "It mostly fuels city buses, intercity buses and older diesel cars",
+   "factSource": "https://id.wikipedia.org/wiki/Produk_bahan_bakar_minyak_Pertamina"
+  },
+  {
+   "id": "pricesid-r28-6",
+   "label": "Pocari Sweat",
+   "detail": "A 350 ml bottle of the ion drink",
+   "value": 7300,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "id": 2
+   },
+   "source": "https://www.sayurbox.com/product/minuman-isotonik-botol-pocari-sweat-ocdunbgk",
+   "calc": "price on Sayurbox, a Jakarta grocer, Nov 2026",
+   "fact": "Its inventor got the idea after seeing a doctor drink IV fluid",
+   "factSource": "https://en.wikipedia.org/wiki/Pocari_Sweat"
+  },
+  {
+   "id": "pricesid-r28-7",
+   "label": "Oreo",
+   "detail": "One standard pack of Oreo cream biscuits",
+   "value": 9600,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "id": 2
+   },
+   "source": "https://www.sayurbox.com/product/biskuit-oreo-123-5-133-g-pfuxgxyw",
+   "calc": "price on Sayurbox, a Jakarta grocer, Nov 2026",
+   "fact": "Oreo started out as an imitation of the older Hydrox cookie",
+   "factSource": "https://en.wikipedia.org/wiki/Oreo"
+  },
+  {
+   "id": "pricesid-r28-8",
+   "label": "Pertalite petrol",
+   "detail": "One litre of Pertamina's Pertalite at the pump",
    "value": 10000,
    "known": 1,
    "kr": {
@@ -138,8 +211,44 @@
     "us": 3,
     "id": 1
    },
-   "source": "https://www.pajak.go.id/en/node/42262",
-   "fact": "In 2021 it replaced two older stamps worth 3,000 and 6,000 rupiah"
+   "source": "https://www.cnbcindonesia.com/news/20261123074402-4-787420/resmi-daftar-harga-bbm-pertamina-bp-shell-berlaku-23-november-2026",
+   "calc": "pump price per litre, Jakarta, 23 Nov 2026",
+   "fact": "Pertalite petrol has a bright green colour",
+   "factSource": "https://id.wikipedia.org/wiki/Produk_bahan_bakar_minyak_Pertamina"
+  },
+  {
+   "id": "pricesid-r28-9",
+   "label": "Bear Brand milk",
+   "detail": "One 189 ml can of sterilised milk",
+   "value": 11500,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "id": 1
+   },
+   "source": "https://www.sayurbox.com/product/susu-steril-bear-brand-nestle-189-ml-zwsplscd",
+   "calc": "price on Sayurbox, a Jakarta grocer, Nov 2026",
+   "fact": "It was once sold under the Italian name Marca Orso",
+   "factSource": "https://en.wikipedia.org/wiki/Nestl%C3%A9_Bear_Brand"
+  },
+  {
+   "id": "pricesid-r28-10",
+   "label": "SariWangi tea",
+   "detail": "A box of thirty SariWangi black tea bags",
+   "value": 11900,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "id": 2
+   },
+   "source": "https://www.sayurbox.com/product/sariwangi-teh-celup-100-teh-hitam-asli-indonesia-1-85g-isi-30-x-2-1-pack-ommamdyg",
+   "calc": "price on Sayurbox, a Jakarta grocer, Nov 2026",
+   "fact": "The first Indonesian tea brand to be sold in tea bags",
+   "factSource": "https://en.wikipedia.org/wiki/Sariwangi"
   },
   {
    "id": "pricesid-9",
@@ -173,6 +282,23 @@
    "factSource": "https://en.wikipedia.org/wiki/Jakarta_MRT"
   },
   {
+   "id": "pricesid-r28-11",
+   "label": "Roma Kelapa biscuits",
+   "detail": "A 300 g pack of Roma coconut biscuits",
+   "value": 14500,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "id": 3
+   },
+   "source": "https://www.sayurbox.com/product/biskuit-kelapa-roma-rmjxfhgf",
+   "calc": "price on Sayurbox, a Jakarta grocer, Nov 2026",
+   "fact": "Its maker began as a family baking biscuits in their home kitchen",
+   "factSource": "https://en.wikipedia.org/wiki/Mayora_Indah"
+  },
+  {
    "id": "pricesid-11",
    "label": "MinyaKita cooking oil",
    "detail": "Government price cap, one litre",
@@ -186,6 +312,23 @@
    },
    "source": "https://www.kemendag.go.id/index.php/berita/siaran-pers/het-minyakita-dipertahankan-distribusi-ke-pasar-rakyat-diperkuat",
    "fact": "Bulog and ID FOOD help bring it to traditional markets"
+  },
+  {
+   "id": "pricesid-r28-12",
+   "label": "Sari Roti white bread",
+   "detail": "A jumbo loaf of Sari Roti sliced white bread",
+   "value": 18500,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "id": 1
+   },
+   "source": "https://www.sayurbox.com/product/roti-tawar-jumbo-sari-roti-xryygvhk",
+   "calc": "price on Sayurbox, a Jakarta grocer, Nov 2026",
+   "fact": "Baked by Indonesia's largest bread company, part of the Salim Group",
+   "factSource": "https://id.wikipedia.org/wiki/Sari_Roti"
   },
   {
    "id": "pricesid-12",
@@ -202,6 +345,23 @@
    "source": "https://lrtjabodebek.kai.id/informasi-tarif",
    "fact": "It carried more than 2 million riders in July 2024",
    "factSource": "https://en.wikipedia.org/wiki/Jabodebek_LRT"
+  },
+  {
+   "id": "pricesid-r28-13",
+   "label": "Ultra Milk",
+   "detail": "A one-litre carton of full cream UHT milk",
+   "value": 21000,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "id": 1
+   },
+   "source": "https://www.sayurbox.com/product/ultra-milk-uht-full-cream-1-liter-vlrfjpvj",
+   "calc": "price on Sayurbox, a Jakarta grocer, Nov 2026",
+   "fact": "Its maker began as a family business selling simply processed milk",
+   "factSource": "https://id.wikipedia.org/wiki/Ultrajaya_Milk_Industry"
   },
   {
    "id": "pricesid-13",
@@ -235,35 +395,38 @@
    "factSource": "https://en.wikipedia.org/wiki/Blue_Bird_Group"
   },
   {
-   "id": "pricesid-15",
-   "label": "Spotify Premium Student",
-   "detail": "Monthly plan for students",
-   "value": 29900,
-   "known": 2,
+   "id": "pricesid-r28-14",
+   "label": "Tanah Lot",
+   "detail": "Indonesian adult's entry to the Bali sea temple",
+   "value": 30000,
+   "known": 1,
    "kr": {
     "in": 2,
     "eu": 2,
     "us": 2,
-    "id": 2
+    "id": 1
    },
-   "source": "https://www.spotify.com/id-id/premium/",
-   "fact": "Spotify was founded in Stockholm in 2006",
-   "factSource": "https://en.wikipedia.org/wiki/Spotify"
+   "source": "https://tanahlot.id/page/harga-tiket",
+   "calc": "domestic adult ticket, official site, Nov 2026",
+   "fact": "The temple can only be reached on foot at low tide",
+   "factSource": "https://en.wikipedia.org/wiki/Tanah_Lot"
   },
   {
-   "id": "pricesid-16",
-   "label": "ImersifA room, National Museum",
-   "detail": "Extra ticket for the 360° video room",
-   "value": 35000,
-   "known": 3,
+   "id": "pricesid-r28-15",
+   "label": "McDonald's Big Mac",
+   "detail": "One Big Mac burger at McDonald's in Indonesia",
+   "value": 43000,
+   "known": 1,
    "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 3
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "id": 1
    },
-   "source": "https://enjoy.jakarta.go.id/article/museum-nasional-indonesia-menjelajahi-warisan-budaya-indonesia",
-   "fact": "The film is projected onto the walls and the floor around you"
+   "source": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+   "calc": "The Economist's Big Mac index, July 2026",
+   "fact": "It was created by Jim Delligatti, who ran a McDonald's near Pittsburgh",
+   "factSource": "https://en.wikipedia.org/wiki/Big_Mac"
   },
   {
    "id": "pricesid-17",
@@ -281,36 +444,21 @@
    "fact": "Its bronze elephant was a gift from the King of Siam in 1871"
   },
   {
-   "id": "pricesid-18",
-   "label": "Netflix, cheapest plan",
-   "detail": "Monthly subscription",
-   "value": 54000,
-   "known": 1,
+   "id": "pricesid-r28-16",
+   "label": "Dancow milk powder",
+   "detail": "A 390 g box of Dancow instant milk powder",
+   "value": 62000,
+   "known": 2,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "id": 1
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "id": 2
    },
-   "source": "https://www.netflix.com/id-en/",
-   "fact": "Netflix began in 1997 by renting DVDs by post",
-   "factSource": "https://en.wikipedia.org/wiki/Netflix"
-  },
-  {
-   "id": "pricesid-19",
-   "label": "Spotify Premium",
-   "detail": "Monthly plan for one person",
-   "value": 59900,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "id": 1
-   },
-   "source": "https://www.spotify.com/id-id/premium/",
-   "fact": "Spotify's service went live in October 2008",
-   "factSource": "https://en.wikipedia.org/wiki/Spotify"
+   "source": "https://www.sayurbox.com/product/susu-bubuk-instant-dancow-fnfutaxr",
+   "calc": "price on Sayurbox, a Jakarta grocer, Nov 2026",
+   "fact": "The Dancow name was first registered as a trademark in London",
+   "factSource": "https://id.wikipedia.org/wiki/Dancow"
   },
   {
    "id": "pricesid-20",
@@ -329,58 +477,27 @@
    "factSource": "https://en.wikipedia.org/wiki/Mount_Bromo"
   },
   {
-   "id": "pricesid-21",
-   "label": "New SIM C licence",
-   "detail": "Motorbike driving licence, first issue",
-   "value": 100000,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 1
-   },
-   "source": "https://korlantas.polri.go.id/wp-content/uploads/2021/03/lampiran-PP-No-76-tahun-2020-ttg-tarif-jenis-PNBP-Polri.pdf",
-   "fact": "Indonesia has no learner's licence; you go straight to the full one",
-   "factSource": "https://en.wikipedia.org/wiki/Driving_licence_in_Indonesia"
-  },
-  {
-   "id": "pricesid-22",
-   "label": "New SIM A licence",
-   "detail": "Car driving licence, first issue",
-   "value": 120000,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 1
-   },
-   "source": "https://korlantas.polri.go.id/wp-content/uploads/2021/03/lampiran-PP-No-76-tahun-2020-ttg-tarif-jenis-PNBP-Polri.pdf",
-   "fact": "It's valid across ASEAN without an international permit",
-   "factSource": "https://en.wikipedia.org/wiki/Driving_licence_in_Indonesia"
-  },
-  {
-   "id": "pricesid-23",
-   "label": "Bali tourist levy",
-   "detail": "Paid by each foreign visitor",
-   "value": 150000,
+   "id": "pricesid-r28-17",
+   "label": "Milo",
+   "detail": "A big pack of Milo chocolate malt powder",
+   "value": 85900,
    "known": 2,
    "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
+    "in": 2,
+    "eu": 2,
+    "us": 2,
     "id": 2
    },
-   "source": "https://lovebali.baliprov.go.id/",
-   "fact": "Bali's waters hold more than 500 kinds of reef coral",
-   "factSource": "https://en.wikipedia.org/wiki/Bali"
+   "source": "https://www.sayurbox.com/product/minuman-serbuk-coklat-pack-milo-bkqndsaf",
+   "calc": "price on Sayurbox, a Jakarta grocer, Nov 2026",
+   "fact": "Milo was invented in Australia by Nestle chemist Thomas Mayne",
+   "factSource": "https://en.wikipedia.org/wiki/Milo_(drink)"
   },
   {
-   "id": "pricesid-24",
-   "label": "Mount Bromo entry, foreigner",
-   "detail": "Foreign visitor, per day, any day",
-   "value": 255000,
+   "id": "pricesid-r28-18",
+   "label": "Jatim Park 1",
+   "detail": "Weekday adult entry to the theme park in Batu",
+   "value": 115000,
    "known": 3,
    "kr": {
     "in": 3,
@@ -388,31 +505,33 @@
     "us": 3,
     "id": 3
    },
-   "source": "https://bromotenggersemeru.org/article/pengumuman-penyesuaian-tarif-tnbts-sesuai-pp-36-tahun-2024",
-   "fact": "The Sea of Sand around Bromo has been a nature reserve since 1919",
-   "factSource": "https://en.wikipedia.org/wiki/Mount_Bromo"
+   "source": "https://travel.kompas.com/read/2026/08/06/140000227/berlibur-ke-jatim-park-1-malang-simak-harga-tiket-dan-wahananya-",
+   "calc": "weekday adult ticket, Aug 2026",
+   "fact": "The park complex holds Indonesia's only human body museum",
+   "factSource": "https://en.wikipedia.org/wiki/Jawa_Timur_Park"
   },
   {
-   "id": "pricesid-25",
-   "label": "Passport",
-   "detail": "Ordinary 48-page passport",
-   "value": 350000,
-   "known": 1,
+   "id": "pricesid-r28-19",
+   "label": "Ubud Monkey Forest",
+   "detail": "Adult entry to the monkey sanctuary in Ubud, Bali",
+   "value": 130000,
+   "known": 3,
    "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 1
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "id": 3
    },
-   "source": "https://jogja.imigrasi.go.id/panduan-biaya-paspor-berapa-biaya-yang-harus-dikeluarkan/",
-   "fact": "Each page shows a different national bird and scene",
-   "factSource": "https://en.wikipedia.org/wiki/Indonesian_passport"
+   "source": "https://monkeyforestubud.com/visit/",
+   "calc": "adult entrance fee, official site, Nov 2026",
+   "fact": "Over a thousand long-tailed macaques live in the sanctuary",
+   "factSource": "https://en.wikipedia.org/wiki/Ubud_Monkey_Forest"
   },
   {
-   "id": "pricesid-26",
-   "label": "Replacing a damaged passport",
-   "detail": "Extra charge on top of the new passport",
-   "value": 500000,
+   "id": "pricesid-r28-20",
+   "label": "Taman Safari Bogor",
+   "detail": "Weekday adult day safari ticket",
+   "value": 230000,
    "known": 2,
    "kr": {
     "in": 3,
@@ -420,14 +539,16 @@
     "us": 3,
     "id": 2
    },
-   "source": "https://jogja.imigrasi.go.id/panduan-biaya-paspor-berapa-biaya-yang-harus-dikeluarkan/",
-   "fact": "Replacing a lost passport costs twice as much"
+   "source": "https://travel.kompas.com/read/2026/05/07/140152327/harga-tiket-taman-safari-bogor-terbaru-2026-cek-jam-buka-dan-fasilitasnya",
+   "calc": "weekday adult day safari, May 2026",
+   "fact": "Most of the animal species at the Bogor park come from Africa",
+   "factSource": "https://en.wikipedia.org/wiki/Taman_Safari"
   },
   {
-   "id": "pricesid-27",
-   "label": "Electronic passport",
-   "detail": "48-page passport with a chip",
-   "value": 650000,
+   "id": "pricesid-r28-21",
+   "label": "Dufan",
+   "detail": "A day ticket to Dunia Fantasi theme park at Ancol",
+   "value": 275000,
    "known": 1,
    "kr": {
     "in": 3,
@@ -435,15 +556,33 @@
     "us": 3,
     "id": 1
    },
-   "source": "https://jogja.imigrasi.go.id/panduan-biaya-paspor-berapa-biaya-yang-harus-dikeluarkan/",
-   "fact": "About 12,000 people got the first e-passports in 2011",
-   "factSource": "https://en.wikipedia.org/wiki/Indonesian_passport"
+   "source": "https://www.ancol.com/",
+   "calc": "lowest day-ticket price on Ancol's site, Nov 2026",
+   "fact": "The park is split into themed zones from Jakarta to Ancient Egypt",
+   "factSource": "https://en.wikipedia.org/wiki/Ancol_Dreamland"
   },
   {
-   "id": "pricesid-28",
-   "label": "Same-day passport service",
-   "detail": "Express fee on top of the passport",
-   "value": 1000000,
+   "id": "pricesid-r28-22",
+   "label": "Compass sneakers",
+   "detail": "Compass Gazelle Low canvas shoes, made in Bandung",
+   "value": 408000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "id": 3
+   },
+   "source": "https://sepatucompass.com/shop/sepatu-compass-gazelle-low-black-white",
+   "calc": "list price, Compass's own store, Nov 2026",
+   "fact": "Its gazelle logo was drawn years before the brand was founded",
+   "factSource": "https://sepatucompass.com/our-story"
+  },
+  {
+   "id": "pricesid-r28-23",
+   "label": "Timnas Indonesia shirt",
+   "detail": "The national football team's shirt by Kelme",
+   "value": 749000,
    "known": 2,
    "kr": {
     "in": 3,
@@ -451,63 +590,33 @@
     "us": 3,
     "id": 2
    },
-   "source": "https://jogja.imigrasi.go.id/panduan-biaya-paspor-berapa-biaya-yang-harus-dikeluarkan/",
-   "fact": "Indonesians can visit 72 countries visa-free or with a visa on arrival",
-   "factSource": "https://en.wikipedia.org/wiki/Indonesian_passport"
+   "source": "https://bola.kompas.com/read/2026/04/25/18314698/respons-bos-kelme-indonesia-soal-harga-tinggi-jersey-timnas-indonesia",
+   "calc": "cheapest version of the Kelme shirt, Apr 2026",
+   "fact": "As the Dutch East Indies, the team was Asia's first at a World Cup",
+   "factSource": "https://en.wikipedia.org/wiki/Indonesia_national_football_team"
   },
   {
-   "id": "pricesid-29",
-   "label": "Electricity, small home",
-   "detail": "Per kWh, 900 VA meter, unsubsidised",
-   "value": 1352,
-   "known": 1,
+   "id": "pricesid-r28-24",
+   "label": "Converse Chuck Taylor",
+   "detail": "Classic low-top canvas Chuck Taylor All Star",
+   "value": 899000,
+   "known": 3,
    "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 1
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "id": 3
    },
-   "source": "https://www.pln.co.id/webapi/media/file/webkorp/asset/TARIFF-ADJUSTMENT-Okt-Des-2026.pdf",
-   "fact": "PLN made 184.6 TWh of electricity itself in 2024",
-   "factSource": "https://en.wikipedia.org/wiki/Perusahaan_Listrik_Negara"
+   "source": "https://www.converse.id/chuck-taylor-all-star-conm9166c-low-unisex-black.html",
+   "calc": "Converse Indonesia's store, Nov 2026",
+   "fact": "Its design has stayed largely unchanged for about a century",
+   "factSource": "https://en.wikipedia.org/wiki/Chuck_Taylor_All-Stars"
   },
   {
-   "id": "pricesid-30",
-   "label": "Electricity, medium home",
-   "detail": "Per kWh, 1,300 VA meter",
-   "value": 1444.7,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 1
-   },
-   "source": "https://www.pln.co.id/webapi/media/file/webkorp/asset/TARIFF-ADJUSTMENT-Okt-Des-2026.pdf",
-   "fact": "Indonesia uses only about 5,705 MW of its 75,000 MW of hydro potential",
-   "factSource": "https://en.wikipedia.org/wiki/Perusahaan_Listrik_Negara"
-  },
-  {
-   "id": "pricesid-31",
-   "label": "Electricity, large home",
-   "detail": "Per kWh, 3,500 to 5,500 VA meter",
-   "value": 1699.53,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 2
-   },
-   "source": "https://www.pln.co.id/webapi/media/file/webkorp/asset/TARIFF-ADJUSTMENT-Okt-Des-2026.pdf",
-   "fact": "PLN's plants and partners have 46.8 GW of capacity",
-   "factSource": "https://en.wikipedia.org/wiki/Perusahaan_Listrik_Negara"
-  },
-  {
-   "id": "pricesid-32",
-   "label": "iPhone 14",
-   "detail": "Older model still on sale, starting price",
-   "value": 8749000,
+   "id": "pricesid-r28-25",
+   "label": "Redmi Note 15",
+   "detail": "Xiaomi's Redmi Note 15 phone, base version",
+   "value": 2599000,
    "known": 2,
    "kr": {
     "in": 2,
@@ -515,31 +624,67 @@
     "us": 2,
     "id": 2
    },
-   "source": "https://ibox.co.id/pages/lihat-semua-iphone-810",
-   "fact": "Skiers' falls set off 134 false crash calls in Japan one winter",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_14"
+   "source": "https://inet.detik.com/consumer/d-8319743/redmi-note-15-4g-5g-resmi-rilis-spesifikasi-dan-harga-di-indonesia",
+   "calc": "launch price, 6/128 GB, Jan 2026",
+   "fact": "Redmi began as a Xiaomi phone line before becoming its own brand",
+   "factSource": "https://en.wikipedia.org/wiki/Redmi"
   },
   {
-   "id": "pricesid-33",
-   "label": "iPhone 17e",
-   "detail": "Apple's lower-priced model, starting price",
-   "value": 15999000,
-   "known": 2,
+   "id": "pricesid-r28-26",
+   "label": "Samsung Galaxy A57",
+   "detail": "Samsung's Galaxy A57 5G phone, base version",
+   "value": 8499000,
+   "known": 3,
    "kr": {
     "in": 2,
     "eu": 2,
     "us": 2,
-    "id": 2
+    "id": 3
    },
-   "source": "https://ibox.co.id/pages/lihat-semua-iphone-810",
-   "fact": "Its A19 chips have one faulty graphics core switched off",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_17e"
+   "source": "https://gizmologi.id/gadget/smartphone/harga-samsung-galaxy-a57-oktober-2026/",
+   "calc": "8/128 GB model, Oct 2026",
+   "fact": "In South Korea this phone is sold as the Galaxy Quantum7",
+   "factSource": "https://en.wikipedia.org/wiki/Samsung_Galaxy_A57_5G"
   },
   {
-   "id": "pricesid-34",
-   "label": "Yamaha Mio M3",
-   "detail": "125 cc scooter, cheapest version",
-   "value": 18905000,
+   "id": "pricesid-r28-27",
+   "label": "PlayStation 5",
+   "detail": "Sony's PS5 Slim, Digital Edition",
+   "value": 9999000,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "id": 3
+   },
+   "source": "https://inet.detik.com/games-news/d-8690104/harga-ps5-terbaru-di-indonesia-oktober-2026-masih-segini",
+   "calc": "price at big Indonesian shops, Oct 2026",
+   "fact": "A layer of liquid metal helps cool its main chip",
+   "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
+  },
+  {
+   "id": "pricesid-r28-28",
+   "label": "Samsung Galaxy S26",
+   "detail": "Samsung's Galaxy S26 phone, 256 GB",
+   "value": 16499000,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "id": 2
+   },
+   "source": "https://inet.detik.com/consumer/d-8372807/samsung-galaxy-s26-s26-plus-spesifikasi-dan-harga-di-indonesia",
+   "calc": "Indonesian launch price, Feb 2026",
+   "fact": "The standard S26 has a 6.3-inch screen, the smallest of the main trio",
+   "factSource": "https://en.wikipedia.org/wiki/Samsung_Galaxy_S26"
+  },
+  {
+   "id": "pricesid-r28-29",
+   "label": "Honda BeAT",
+   "detail": "Automatic scooter, base CBS version",
+   "value": 19380000,
    "known": 1,
    "kr": {
     "in": 3,
@@ -547,9 +692,10 @@
     "us": 3,
     "id": 1
    },
-   "source": "https://www.yamaha-motor.co.id/products/category/matic/",
-   "fact": "In Malaysia the Mio is sold as the Ego",
-   "factSource": "https://en.wikipedia.org/wiki/Yamaha_Mio"
+   "source": "https://www.astra-honda.com/product/beat",
+   "calc": "OTR price, official Astra Honda page, Nov 2026",
+   "fact": "Built by Astra Honda, the world's largest maker of Honda motorbikes",
+   "factSource": "https://en.wikipedia.org/wiki/Astra_Honda_Motor"
   },
   {
    "id": "pricesid-35",
@@ -568,38 +714,6 @@
    "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
   },
   {
-   "id": "pricesid-36",
-   "label": "iPhone 18 Pro",
-   "detail": "Apple's Pro model, starting price",
-   "value": 27499000,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "id": 2
-   },
-   "source": "https://ibox.co.id/pages/lihat-semua-iphone-810",
-   "fact": "It's the first iPhone whose camera has a variable aperture",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_18_Pro"
-  },
-  {
-   "id": "pricesid-37",
-   "label": "Yamaha Aerox",
-   "detail": "155 cc sporty scooter, cheapest version",
-   "value": 29380000,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 1
-   },
-   "source": "https://www.yamaha-motor.co.id/products/category/maxi-yamaha/",
-   "fact": "In Malaysia the same scooter is called the NVX",
-   "factSource": "https://en.wikipedia.org/wiki/Yamaha_Aerox"
-  },
-  {
    "id": "pricesid-38",
    "label": "Yamaha NMAX",
    "detail": "155 cc scooter, cheapest version",
@@ -616,20 +730,38 @@
    "factSource": "https://en.wikipedia.org/wiki/Yamaha_NMAX"
   },
   {
-   "id": "pricesid-39",
-   "label": "Yamaha XMAX",
-   "detail": "250 cc maxi-scooter",
-   "value": 70015000,
+   "id": "pricesid-r28-30",
+   "label": "Kawasaki Ninja",
+   "detail": "Kawasaki's 250 cc Ninja sport bike",
+   "value": 70200000,
    "known": 2,
    "kr": {
-    "in": 3,
+    "in": 2,
     "eu": 2,
-    "us": 3,
+    "us": 2,
     "id": 2
    },
-   "source": "https://www.yamaha-motor.co.id/products/category/maxi-yamaha/",
-   "fact": "Since 2017 its 125 cc version for Europe is built in Indonesia",
-   "factSource": "https://en.wikipedia.org/wiki/Yamaha_XMAX"
+   "source": "https://www.kawasaki-motor.co.id/product/ninja-250",
+   "calc": "lowest MSRP in Jakarta, Nov 2026",
+   "fact": "In a quarter century it got only three major redesigns",
+   "factSource": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_250R"
+  },
+  {
+   "id": "pricesid-r28-31",
+   "label": "Royal Enfield Classic",
+   "detail": "The Classic 350 retro motorbike",
+   "value": 117900000,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3,
+    "id": 3
+   },
+   "source": "https://www.royalenfield.com/id/id/motorcycles/classic-350/",
+   "calc": "starting price, Royal Enfield Indonesia, Nov 2026",
+   "fact": "Its look is inspired by a Royal Enfield Bullet from the 1940s",
+   "factSource": "https://en.wikipedia.org/wiki/Royal_Enfield_Classic"
   },
   {
    "id": "pricesid-40",
@@ -648,42 +780,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Daihatsu_Ayla"
   },
   {
-   "id": "pricesid-41",
-   "label": "Daihatsu Gran Max pick-up",
-   "detail": "Small pick-up truck, cheapest version",
-   "value": 168750000,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 1
-   },
-   "source": "https://www.daihatsu.co.id/price-list",
-   "fact": "Its pick-up sales grew from 411 in 2007 to 59,512 in 2015",
-   "factSource": "https://en.wikipedia.org/wiki/Daihatsu_Gran_Max"
-  },
-  {
-   "id": "pricesid-42",
-   "label": "Suzuki S-Presso",
-   "detail": "Small city car",
-   "value": 182900000,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 3,
-    "id": 2
-   },
-   "source": "https://www.suzuki.co.id/pricelist",
-   "fact": "It sits 180 mm off the road, high for a city car",
-   "factSource": "https://en.wikipedia.org/wiki/Suzuki_S-Presso"
-  },
-  {
-   "id": "pricesid-43",
-   "label": "Daihatsu Rocky",
-   "detail": "Compact SUV, cheapest version",
-   "value": 215800000,
+   "id": "pricesid-r28-32",
+   "label": "Honda Brio",
+   "detail": "Small hatchback, base version",
+   "value": 170400000,
    "known": 2,
    "kr": {
     "in": 3,
@@ -691,105 +791,78 @@
     "us": 3,
     "id": 2
    },
-   "source": "https://www.daihatsu.co.id/price-list",
-   "fact": "Its Toyota twin, the Raize, was Japan's second best-selling car in 2020",
-   "factSource": "https://en.wikipedia.org/wiki/Daihatsu_Rocky_(A200)"
+   "source": "https://moladin.com/news/harga-otr-honda-terbaru-september-2026/?show_all=1",
+   "calc": "OTR Jakarta, Sep 2026",
+   "fact": "Brio is Italian for vivacity, and Satya is Sanskrit for true",
+   "factSource": "https://en.wikipedia.org/wiki/Honda_Brio"
   },
   {
-   "id": "pricesid-44",
-   "label": "Daihatsu Xenia",
-   "detail": "Seven-seat family car, cheapest version",
-   "value": 229650000,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 1
-   },
-   "source": "https://www.daihatsu.co.id/price-list",
-   "fact": "Xenia comes from a Greek word for hospitality",
-   "factSource": "https://en.wikipedia.org/wiki/Daihatsu_Xenia"
-  },
-  {
-   "id": "pricesid-45",
-   "label": "Suzuki Ertiga",
-   "detail": "Three-row people carrier",
-   "value": 240000000,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 3,
-    "id": 1
-   },
-   "source": "https://www.suzuki.co.id/pricelist",
-   "fact": "Its name plays on R-tiga, Indonesian for R3: three rows of seats",
-   "factSource": "https://en.wikipedia.org/wiki/Suzuki_Ertiga"
-  },
-  {
-   "id": "pricesid-46",
-   "label": "Daihatsu Terios",
-   "detail": "Seven-seat small SUV, cheapest version",
-   "value": 249450000,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 2
-   },
-   "source": "https://www.daihatsu.co.id/price-list",
-   "fact": "Its name is said to mean making dreams come true",
-   "factSource": "https://en.wikipedia.org/wiki/Daihatsu_Terios"
-  },
-  {
-   "id": "pricesid-47",
-   "label": "Suzuki XL7",
-   "detail": "Seven-seat crossover",
-   "value": 276400000,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 2
-   },
-   "source": "https://www.suzuki.co.id/pricelist",
-   "fact": "XL7 stands for Xtra Large 7-seater",
-   "factSource": "https://en.wikipedia.org/wiki/Suzuki_XL7"
-  },
-  {
-   "id": "pricesid-48",
-   "label": "Suzuki Grand Vitara",
-   "detail": "Hybrid mid-size SUV",
-   "value": 419300000,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 3,
-    "id": 2
-   },
-   "source": "https://www.suzuki.co.id/pricelist",
-   "fact": "With the battery in the boot, luggage space drops to 289 litres",
-   "factSource": "https://en.wikipedia.org/wiki/Suzuki_Grand_Vitara"
-  },
-  {
-   "id": "pricesid-49",
-   "label": "Yamaha TMAX",
-   "detail": "Yamaha's top maxi-scooter",
-   "value": 455000000,
+   "id": "pricesid-r28-33",
+   "label": "BYD Atto 1",
+   "detail": "Small electric hatchback, base version",
+   "value": 199000000,
    "known": 3,
    "kr": {
     "in": 3,
-    "eu": 2,
+    "eu": 3,
     "us": 3,
     "id": 3
    },
-   "source": "https://www.yamaha-motor.co.id/products/category/maxi-yamaha/",
-   "fact": "It debuted in 2000 with the biggest engine yet in a production scooter",
-   "factSource": "https://en.wikipedia.org/wiki/Yamaha_TMAX"
+   "source": "https://moladin.com/news/daftar-harga-otr-byd-november-2026/?show_all=1",
+   "calc": "OTR Jakarta, Nov 2026",
+   "fact": "In China the same car is sold as the BYD Seagull",
+   "factSource": "https://en.wikipedia.org/wiki/BYD_Seagull"
+  },
+  {
+   "id": "pricesid-r28-34",
+   "label": "Wuling Air ev",
+   "detail": "Tiny electric city car, base version",
+   "value": 214000000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "id": 3
+   },
+   "source": "https://otomotif.kompas.com/read/2026/11/13/133100615/daftar-mobil-listrik-rp-200-jutaan-per-november-2026-makin-beragam",
+   "calc": "OTR Jakarta, Nov 2026, published rounded",
+   "fact": "It was shown in Indonesia two days before its debut in China",
+   "factSource": "https://en.wikipedia.org/wiki/Wuling_Air_EV"
+  },
+  {
+   "id": "pricesid-r28-35",
+   "label": "Toyota Avanza",
+   "detail": "Seven-seat family MPV, base manual version",
+   "value": 244200000,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "id": 1
+   },
+   "source": "https://moladin.com/news/harga-lmpv-november-2026/?show_all=1",
+   "calc": "OTR Jakarta, Nov 2026",
+   "fact": "Designed by Daihatsu, which sells its twin as the Xenia",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Avanza"
+  },
+  {
+   "id": "pricesid-r28-36",
+   "label": "Mitsubishi Xpander",
+   "detail": "Crossover MPV, base version",
+   "value": 274500000,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "id": 2
+   },
+   "source": "https://moladin.com/news/harga-lmpv-november-2026/?show_all=1",
+   "calc": "OTR Jakarta, Nov 2026",
+   "fact": "Nissan sells a rebadged version of it as the Livina",
+   "factSource": "https://en.wikipedia.org/wiki/Mitsubishi_Xpander"
   },
   {
    "id": "pricesid-50",
@@ -808,20 +881,55 @@
    "factSource": "https://en.wikipedia.org/wiki/Suzuki_Jimny"
   },
   {
-   "id": "pricesid-51",
-   "label": "Suzuki e Vitara",
-   "detail": "Suzuki's electric SUV",
-   "value": 755000000,
-   "known": 2,
+   "id": "pricesid-r28-37",
+   "label": "Hyundai Ioniq 5",
+   "detail": "Electric crossover, base version",
+   "value": 809000000,
+   "known": 3,
    "kr": {
-    "in": 3,
+    "in": 2,
     "eu": 2,
-    "us": 3,
-    "id": 2
+    "us": 2,
+    "id": 3
    },
-   "source": "https://www.suzuki.co.id/pricelist",
-   "fact": "It's Suzuki's first mass-produced electric car, built in India",
-   "factSource": "https://en.wikipedia.org/wiki/Suzuki_e_Vitara"
+   "source": "https://www.hyundai.com/id/id/find-a-car/ioniq5/highlights",
+   "calc": "OTR Jakarta, Hyundai Indonesia, Nov 2026",
+   "fact": "Its boxy look pays tribute to the original Hyundai Pony",
+   "factSource": "https://en.wikipedia.org/wiki/Hyundai_Ioniq_5"
+  },
+  {
+   "id": "pricesid-r28-38",
+   "label": "Mazda MX-5 RF",
+   "detail": "Two-seat roadster with a folding hard top",
+   "value": 965500000,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "id": 3
+   },
+   "source": "https://www.mazda.co.id/",
+   "calc": "starting price, Mazda Indonesia, Nov 2026",
+   "fact": "It was designed around jinba ittai, the unity of horse and rider",
+   "factSource": "https://en.wikipedia.org/wiki/Mazda_MX-5"
+  },
+  {
+   "id": "pricesid-r28-39",
+   "label": "Mercedes-Benz S-Class",
+   "detail": "Mercedes-Benz's big four-door saloon",
+   "value": 2925000000,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "id": 3
+   },
+   "source": "https://www.mercedes-benz.co.id/en/buy/pricelist/",
+   "calc": "starting price, Mercedes-Benz Indonesia, Nov 2026",
+   "fact": "The S stands for Sonderklasse, German for special class",
+   "factSource": "https://en.wikipedia.org/wiki/Mercedes-Benz_S-Class"
   }
  ]
 }

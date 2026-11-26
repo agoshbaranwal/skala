@@ -77,27 +77,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Big_Mac"
   },
   {
-   "id": "calories-v3-4",
-   "label": "Veg Maharaja Mac",
-   "detail": "Double-decker veg burger, McDonald's India",
-   "value": 833,
-   "known": 3,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 3,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 3,
-    "kr": 3,
-    "id": 3
-   },
-   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "calc": "306 g burger",
-   "fact": "It has more energy than the chicken Maharaja Mac"
-  },
-  {
    "id": "calories-v3-5",
    "label": "McVeggie",
    "detail": "Veg patty burger, McDonald's India",
@@ -334,26 +313,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Filet-O-Fish"
   },
   {
-   "id": "calories-v3-16",
-   "label": "Chicken McNuggets, fifteen",
-   "detail": "Box of fifteen nuggets, McDonald's Japan",
-   "value": 786,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "au": 2,
-    "br": 2,
-    "latam": 2,
-    "jp": 2,
-    "kr": 2,
-    "id": 2
-   },
-   "source": "https://www.mcdonalds.co.jp/products/9030/",
-   "fact": "The box comes with three dipping sauces"
-  },
-  {
    "id": "calories-v3-17",
    "label": "Yoshinoya beef bowl",
    "detail": "Regular gyudon, beef and onion on rice",
@@ -374,28 +333,6 @@
    "calc": "Regular (namimori), Japan",
    "fact": "Yoshinoya opened at Tokyo's fish market in 1899",
    "factSource": "https://en.wikipedia.org/wiki/Yoshinoya"
-  },
-  {
-   "id": "calories-v3-18",
-   "label": "Sukiya beef bowl",
-   "detail": "Regular gyudon from Japan's biggest bowl chain",
-   "value": 695,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 1,
-    "kr": 3,
-    "id": 3
-   },
-   "source": "https://images.zensho.co.jp/materials/sukiya/allergen/nutrition.pdf",
-   "calc": "Regular (namimori)",
-   "fact": "Sukiya also runs restaurants in Brazil",
-   "factSource": "https://en.wikipedia.org/wiki/Sukiya_(restaurant_chain)"
   },
   {
    "id": "calories-v3-19",
@@ -633,28 +570,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Hungry_Jack%27s"
   },
   {
-   "id": "calories-v3-30",
-   "label": "Double The Lot Whopper",
-   "detail": "Hungry Jack's two-patty Whopper with the lot",
-   "value": 1209,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 1,
-    "br": 3,
-    "latam": 3,
-    "jp": 3,
-    "kr": 3,
-    "id": 3
-   },
-   "source": "https://www.hungryjacks.com.au/menu/whopper",
-   "calc": "5,059 kJ divided by 4.184",
-   "fact": "Hungry Jack's opened its first restaurant in Perth in 1971",
-   "factSource": "https://en.wikipedia.org/wiki/Hungry_Jack%27s"
-  },
-  {
    "id": "calories-v3-31",
    "label": "Tim Tam",
    "detail": "One chocolate-coated biscuit, Arnott's",
@@ -824,26 +739,6 @@
    "source": "https://www.coca-cola.com/us/en/about-us/faq/how-much-sugar-is-in-coca-cola",
    "fact": "A pharmacist invented it in Atlanta in 1886",
    "factSource": "https://en.wikipedia.org/wiki/Coca-Cola"
-  },
-  {
-   "id": "calories-v3-39",
-   "label": "Coca-Cola bottle",
-   "detail": "591 ml (20 fl oz) bottle, US",
-   "value": 240,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "au": 1,
-    "br": 1,
-    "latam": 1,
-    "jp": 1,
-    "kr": 1,
-    "id": 1
-   },
-   "source": "https://www.coca-cola.com/us/en/about-us/faq/how-much-sugar-is-in-coca-cola",
-   "fact": "This bottle holds 65 g of sugar"
   },
   {
    "id": "calories-v3-40",
@@ -1061,28 +956,6 @@
    "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
   },
   {
-   "id": "calories-v3-50",
-   "label": "McDonald's large fries",
-   "detail": "Large fries, McDonald's India",
-   "value": 449,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "au": 1,
-    "br": 1,
-    "latam": 1,
-    "jp": 1,
-    "kr": 1,
-    "id": 1
-   },
-   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "calc": "154 g",
-   "fact": "Regular fries have about half as many: 225 kcal",
-   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
-  },
-  {
    "id": "calories-v3-51",
    "label": "McCafé chocolate shake",
    "detail": "Large 14 oz chocolate shake, McDonald's India",
@@ -1167,6 +1040,137 @@
    "calc": "258 kcal per 100 g, a sandwich is 7/3 of that",
    "fact": "Bob's was founded in Rio in 1952 by tennis champion Bob Falkenburg",
    "factSource": "https://en.wikipedia.org/wiki/Bob%27s"
+  },
+  {
+   "id": "calories-v3-r28-1",
+   "label": "KFC Original Recipe chicken",
+   "detail": "One piece of fried chicken, KFC Japan",
+   "value": 218,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.kfc.co.jp/api/assets/food-info-nutrition",
+   "calc": "Average 87 g piece, KFC Japan table of 25 Nov 2026",
+   "fact": "A 1970s ad campaign made KFC a Christmas custom in Japan",
+   "factSource": "https://en.wikipedia.org/wiki/Observance_of_Christmas_by_country#Japan"
+  },
+  {
+   "id": "calories-v3-r28-2",
+   "label": "Ferrero Rocher",
+   "detail": "One gold-wrapped hazelnut chocolate",
+   "value": 75,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2560042/nutrients",
+   "calc": "150 kcal per 2 pieces (25 g), US label, divided by 2",
+   "fact": "It's named after a grotto at Lourdes, the Rocher de Massabielle",
+   "factSource": "https://en.wikipedia.org/wiki/Ferrero_Rocher"
+  },
+  {
+   "id": "calories-v3-r28-3",
+   "label": "Doritos Nacho Cheese",
+   "detail": "1.75 oz (49.6 g) snack bag, US",
+   "value": 240,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/1460170/nutrients",
+   "calc": "US label of the 1.75 oz bag",
+   "fact": "The first Doritos were made at a restaurant inside Disneyland",
+   "factSource": "https://en.wikipedia.org/wiki/Doritos"
+  },
+  {
+   "id": "calories-v3-r28-4",
+   "label": "Kinder Joy",
+   "detail": "One egg of cocoa cream and wafer balls, with a toy",
+   "value": 110,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 2,
+    "br": 1,
+    "latam": 1,
+    "jp": 3,
+    "kr": 2,
+    "id": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2631778/nutrients",
+   "calc": "US label, one 20 g egg",
+   "fact": "Ferrero first sold it in Italy in 2001",
+   "factSource": "https://en.wikipedia.org/wiki/Kinder_Joy"
+  },
+  {
+   "id": "calories-v3-r28-5",
+   "label": "Cinnabon Classic Roll",
+   "detail": "Cinnamon roll with cream cheese frosting",
+   "value": 880,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 1,
+    "au": 3,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://www.cinnabon.com/menu/classic-roll",
+   "fact": "The first Cinnabon opened in a mall near Seattle in December 1985",
+   "factSource": "https://en.wikipedia.org/wiki/Cinnabon"
+  },
+  {
+   "id": "calories-v3-r28-6",
+   "label": "Subway tuna sub",
+   "detail": "Regular-size tuna sandwich, Subway Japan",
+   "value": 350,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://subway.co.jp/documents/pdf/eiyo.pdf",
+   "calc": "Regular size with the recommended bread, dressing and vegetables",
+   "fact": "Subway began in Bridgeport, Connecticut, in 1965",
+   "factSource": "https://en.wikipedia.org/wiki/Subway_(restaurant)"
   }
  ]
 }

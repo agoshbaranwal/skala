@@ -10,7 +10,7 @@
     "sig": 4,
     "compactFrom": 1000000
   },
-  "scope": "Prices in Germany, Nov 2026, with VAT",
+  "scope": "Prices in Germany, November 2026",
   "only": [
     "de"
   ],
@@ -18,79 +18,36 @@
   "added": "2026-11-26",
   "cards": [
     {
-      "id": "pricesde-1",
-      "label": "Pfand on a can or plastic bottle",
-      "detail": "The deposit on single-use drinks packaging",
-      "value": 0.25,
+      "id": "pricesde-r28-1",
+      "label": "Scoop of ice cream",
+      "detail": "One scoop in a cone at a German ice-cream parlour",
+      "value": 1.92,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://www.lecker.de/die-eissaison-2026-startet-wie-viel-kostet-eine-kugel-132912.html",
+      "calc": "Average of 215 parlours in 71 places, Coupons.de phone survey, 2026 season",
+      "fact": "Spaghettieis, ice cream pressed into noodles, was invented in Mannheim",
+      "factSource": "https://en.wikipedia.org/wiki/Spaghettieis"
+    },
+    {
+      "id": "pricesde-r28-2",
+      "label": "Milka Alpenmilch bar",
+      "detail": "The lilac-wrapped milk chocolate bar, 90 g",
+      "value": 1.99,
       "known": 1,
       "kr": {
         "in": 3,
         "eu": 1,
-        "us": 2
-      },
-      "source": "https://dpg-pfandsystem.de/de/faq-verbraucherfragen-umwelt.html",
-      "fact": "Germany brought in this deposit on 1 January 2003",
-      "factSource": "https://de.wikipedia.org/wiki/Einwegpfand"
-    },
-    {
-      "id": "pricesde-2",
-      "label": "Stamp for a standard letter",
-      "detail": "Deutsche Post, up to 20 g, sent within Germany",
-      "value": 0.95,
-      "known": 1,
-      "kr": {
-        "in": 2,
-        "eu": 1,
-        "us": 2
-      },
-      "source": "https://www.deutschepost.de/de/b/briefe-in-deutschland.html",
-      "fact": "Germany's first stamp, the Schwarzer Einser, came out in 1849",
-      "factSource": "https://de.wikipedia.org/wiki/Schwarzer_Einser"
-    },
-    {
-      "id": "pricesde-3",
-      "label": "Stamp for a Kompaktbrief",
-      "detail": "Deutsche Post letter up to 50 g and 1 cm thick",
-      "value": 1.1,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
         "us": 3
       },
-      "source": "https://www.deutschepost.de/de/b/briefe-in-deutschland.html",
-      "fact": "German postcodes have had five digits since 1993",
-      "factSource": "https://en.wikipedia.org/wiki/Postal_codes_in_Germany"
-    },
-    {
-      "id": "pricesde-4",
-      "label": "Stamp for a Großbrief",
-      "detail": "Deutsche Post letter up to 500 g, fits A4 flat",
-      "value": 1.8,
-      "known": 2,
-      "kr": {
-        "in": 3,
-        "eu": 2,
-        "us": 3
-      },
-      "source": "https://www.deutschepost.de/de/b/briefe-in-deutschland.html",
-      "fact": "Deutsche Post ran about 13,000 post offices in 2024",
-      "factSource": "https://en.wikipedia.org/wiki/Deutsche_Post"
-    },
-    {
-      "id": "pricesde-5",
-      "label": "Stamp for a Maxibrief",
-      "detail": "Deutsche Post letter up to 1 kg and 5 cm thick",
-      "value": 2.9,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "source": "https://www.deutschepost.de/de/b/briefe-in-deutschland.html",
-      "fact": "Deutsche Post's monopoly on letters ended in 2008",
-      "factSource": "https://en.wikipedia.org/wiki/Deutsche_Post"
+      "source": "https://www.stuttgarter-zeitung.de/wirtschaft/das-ist-irre-wie-teuer-ist-schokolade-2026-79235781.html",
+      "calc": "Regular supermarket shelf price, May 2026",
+      "fact": "Its name blends the German words Milch and Kakao",
+      "factSource": "https://en.wikipedia.org/wiki/Milka"
     },
     {
       "id": "pricesde-6",
@@ -108,20 +65,6 @@
       "factSource": "https://en.wikipedia.org/wiki/Berlin_U-Bahn"
     },
     {
-      "id": "pricesde-7",
-      "label": "DHL Päckchen S",
-      "detail": "Small parcel up to 2 kg, sent within Germany",
-      "value": 4.19,
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 2,
-        "us": 2
-      },
-      "source": "https://www.dhl.de/de/privatkunden/pakete-versenden/deutschlandweit-versenden/preise-national.html",
-      "fact": "A 2 kg DHL Paket costs €6.19, but only when bought online"
-    },
-    {
       "id": "pricesde-8",
       "label": "Walhalla ticket",
       "detail": "One adult, the hall of fame above the Danube",
@@ -136,33 +79,20 @@
       "fact": "New busts have joined its original 96 every five to seven years"
     },
     {
-      "id": "pricesde-9",
-      "label": "DB seat reservation",
-      "detail": "Cheapest seat booking on a long-distance train",
-      "value": 5.5,
+      "id": "pricesde-r28-4",
+      "label": "Döner kebab",
+      "detail": "A meat döner in bread with salad and sauce",
+      "value": 7.11,
       "known": 1,
       "kr": {
         "in": 2,
         "eu": 1,
-        "us": 3
+        "us": 2
       },
-      "source": "https://www.bahn.de/service/buchung/sitzplatzreservierung",
-      "fact": "You can reserve a seat even without buying a ticket"
-    },
-    {
-      "id": "pricesde-10",
-      "label": "Netflix, cheapest plan",
-      "detail": "One month of its lowest-priced plan",
-      "value": 6.99,
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 1,
-        "us": 1
-      },
-      "source": "https://www.netflix.com/de/",
-      "fact": "Netflix came to Germany in September 2014",
-      "factSource": "https://en.wikipedia.org/wiki/Netflix"
+      "source": "https://www.zdfheute.de/panorama/doener-fastfood-preisanstieg-100.html",
+      "calc": "National average in 2025 from YouGov purchase data, reported Mar 2026",
+      "fact": "Turkish workers in West Berlin made the döner sandwich popular in the 1970s",
+      "factSource": "https://en.wikipedia.org/wiki/Doner_kebab"
     },
     {
       "id": "pricesde-11",
@@ -194,19 +124,36 @@
       "factSource": "https://en.wikipedia.org/wiki/Ulm_Minster"
     },
     {
-      "id": "pricesde-13",
-      "label": "Märklin catalogue",
-      "detail": "German edition of the model-train maker's catalogue",
-      "value": 10.0,
+      "id": "pricesde-r28-5",
+      "label": "Nuremberg Elisen Lebkuchen",
+      "detail": "Lebkuchen-Schmidt's glazed Elisen gingerbread, 275 g box",
+      "value": 9.4,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://www.lebkuchen-schmidt.com/",
+      "calc": "Maker's shop price, Nov 2026",
+      "fact": "Elisen Lebkuchen must be at least a quarter nuts and under 10% flour",
+      "factSource": "https://en.wikipedia.org/wiki/Lebkuchen"
+    },
+    {
+      "id": "pricesde-r28-6",
+      "label": "Würzburg Residence ticket",
+      "detail": "One adult, the prince-bishops' Baroque palace",
+      "value": 10,
       "known": 3,
       "kr": {
         "in": 3,
         "eu": 3,
         "us": 3
       },
-      "source": "https://www.maerklin.de/de/produkte/details/article/15834",
-      "fact": "Märklin was founded in 1859 and is still based in Göppingen",
-      "factSource": "https://en.wikipedia.org/wiki/M%C3%A4rklin"
+      "source": "https://www.residenz-wuerzburg.de/deutsch/tourist/eintritt.htm",
+      "calc": "Regular adult price, 2026 list",
+      "fact": "Tiepolo's staircase fresco is the world's largest continuous ceiling fresco",
+      "factSource": "https://en.wikipedia.org/wiki/W%C3%BCrzburg_Residence"
     },
     {
       "id": "pricesde-14",
@@ -224,48 +171,52 @@
       "factSource": "https://en.wikipedia.org/wiki/Heidelberg_Castle"
     },
     {
-      "id": "pricesde-15",
-      "label": "Apple Music",
-      "detail": "One month for one person",
-      "value": 11.99,
-      "known": 1,
+      "id": "pricesde-r28-7",
+      "label": "Frauenkirche dome climb",
+      "detail": "One adult, up the dome of Dresden's rebuilt church",
+      "value": 12,
+      "known": 2,
       "kr": {
-        "in": 2,
-        "eu": 1,
-        "us": 1
+        "in": 3,
+        "eu": 2,
+        "us": 3
       },
-      "source": "https://www.apple.com/de/apple-music/",
-      "fact": "It launched in 100 countries on 30 June 2015",
-      "factSource": "https://en.wikipedia.org/wiki/Apple_Music"
+      "source": "https://www.frauenkirche-dresden.de/kuppelaufstieg",
+      "calc": "Adult price, Nov 2026",
+      "fact": "It lay in ruins from 1945 until rebuilding began in 1994",
+      "factSource": "https://en.wikipedia.org/wiki/Dresden_Frauenkirche"
     },
     {
-      "id": "pricesde-16",
-      "label": "Berlin four-trip ticket, zones AB",
-      "detail": "Four single trips on Berlin's buses and trains",
-      "value": 12.4,
+      "id": "pricesde-r28-8",
+      "label": "Stuttgart TV Tower ticket",
+      "detail": "One adult, up to the viewing platforms",
+      "value": 12.5,
       "known": 3,
       "kr": {
         "in": 3,
         "eu": 3,
         "us": 3
       },
-      "source": "https://www.vbb.de/tickets/einzelfahrausweise/4-fahrten-karte/",
-      "fact": "From January 2027 it is due to cost €13.20"
+      "source": "https://www.fernsehturm-stuttgart.de/besuch/besuch",
+      "calc": "Adult single ticket without a tour, Nov 2026",
+      "fact": "It was the world's first TV tower made of reinforced concrete",
+      "factSource": "https://en.wikipedia.org/wiki/Fernsehturm_Stuttgart"
     },
     {
-      "id": "pricesde-17",
-      "label": "Spotify Premium",
-      "detail": "One month for one person",
-      "value": 12.99,
-      "known": 1,
+      "id": "pricesde-r28-9",
+      "label": "Wartburg Castle ticket",
+      "detail": "One adult, the rooms of the castle above Eisenach",
+      "value": 13,
+      "known": 2,
       "kr": {
-        "in": 1,
-        "eu": 1,
-        "us": 1
+        "in": 3,
+        "eu": 2,
+        "us": 3
       },
-      "source": "https://www.spotify.com/de/premium/",
-      "fact": "Spotify was founded in Stockholm in April 2006",
-      "factSource": "https://en.wikipedia.org/wiki/Spotify"
+      "source": "https://www.wartburg.de/eintritt",
+      "calc": "Adult price, Nov 2026",
+      "fact": "Luther translated the New Testament into German here in ten weeks",
+      "factSource": "https://en.wikipedia.org/wiki/Wartburg"
     },
     {
       "id": "pricesde-18",
@@ -283,47 +234,20 @@
       "factSource": "https://en.wikipedia.org/wiki/Sanssouci"
     },
     {
-      "id": "pricesde-19",
-      "label": "Käthe Wohlfahrt Christmas pickle",
-      "detail": "Wooden tree ornament from the Rothenburg shop",
-      "value": 14.95,
-      "known": 3,
+      "id": "pricesde-r28-11",
+      "label": "Deutsches Museum ticket",
+      "detail": "One adult, Munich's science and technology museum",
+      "value": 18,
+      "known": 2,
       "kr": {
         "in": 3,
-        "eu": 3,
-        "us": 2
-      },
-      "source": "https://www.kaethe-wohlfahrt.com/de/baumschmuck/baumschmuck-aus-holz/weihnachtsgurke-mit-stern-holz-baumbehang",
-      "fact": "In a YouGov poll, 91% of Germans didn't know the pickle legend",
-      "factSource": "https://en.wikipedia.org/wiki/Christmas_pickle"
-    },
-    {
-      "id": "pricesde-20",
-      "label": "Rundfunkbeitrag",
-      "detail": "Broadcasting fee for one home, one month",
-      "value": 18.36,
-      "known": 1,
-      "kr": {
-        "in": 3,
-        "eu": 1,
+        "eu": 2,
         "us": 3
       },
-      "source": "https://www.rundfunkbeitrag.de/",
-      "fact": "It's one fee per home, however many people live there"
-    },
-    {
-      "id": "pricesde-21",
-      "label": "Probe BahnCard 25",
-      "detail": "Three months of 25% off DB fares, 2nd class",
-      "value": 19.9,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "source": "https://www.bahn.de/angebot/bahncard/bahncard25/probebahncard25",
-      "fact": "Unless cancelled, it turns into a year-long BahnCard 25"
+      "source": "https://www.deutsches-museum.de/en/museum-island/visit/admission-and-tickets",
+      "calc": "Adult day ticket, 2026",
+      "fact": "It shows about 125,000 objects from 50 fields of science",
+      "factSource": "https://en.wikipedia.org/wiki/Deutsches_Museum"
     },
     {
       "id": "pricesde-22",
@@ -356,47 +280,52 @@
       "factSource": "https://en.wikipedia.org/wiki/Miniatur_Wunderland"
     },
     {
-      "id": "pricesde-24",
-      "label": "DHL Paket up to 31.5 kg",
-      "detail": "The heaviest standard parcel within Germany",
-      "value": 23.99,
+      "id": "pricesde-r28-12",
+      "label": "Königssee boat trip",
+      "detail": "One adult, return to St. Bartholomä by electric boat",
+      "value": 23.4,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://www.seenschifffahrt.de/de/koenigssee/tickets-preise/fahrpreise",
+      "calc": "Return fare, Nov 2026",
+      "fact": "Boatmen play a flugelhorn on the lake to show off its echo",
+      "factSource": "https://en.wikipedia.org/wiki/K%C3%B6nigssee"
+    },
+    {
+      "id": "pricesde-r28-13",
+      "label": "Allianz Arena tour",
+      "detail": "One adult, stadium tour plus the FC Bayern Museum",
+      "value": 25,
       "known": 2,
       "kr": {
         "in": 2,
         "eu": 2,
-        "us": 2
-      },
-      "source": "https://www.dhl.de/de/privatkunden/pakete-versenden/deutschlandweit-versenden/preise-national.html",
-      "fact": "It's the only DHL parcel size here with VAT in the price"
-    },
-    {
-      "id": "pricesde-25",
-      "label": "Youth hostel membership, 27+",
-      "detail": "One year of DJH membership for adults over 26",
-      "value": 27.5,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
         "us": 3
       },
-      "source": "https://www.jugendherberge.de/mitgliedschaft/infos/",
-      "fact": "The world's first youth hostel opened at Altena Castle in 1912",
-      "factSource": "https://en.wikipedia.org/wiki/Hostel"
+      "source": "https://www.in-muenchen.de/locations/allianz-arena.html",
+      "calc": "Adult price as listed in Nov 2026",
+      "fact": "Its shell has 2,760 panels that can each light up white, red or blue",
+      "factSource": "https://en.wikipedia.org/wiki/Allianz_Arena"
     },
     {
-      "id": "pricesde-26",
-      "label": "ID card (Personalausweis)",
-      "detail": "The fee for applicants aged 24 or over",
-      "value": 46.0,
-      "known": 1,
+      "id": "pricesde-r28-14",
+      "label": "Hagenbeck Zoo ticket",
+      "detail": "One adult, a day at Hamburg's family-run zoo",
+      "value": 29,
+      "known": 2,
       "kr": {
         "in": 3,
-        "eu": 1,
+        "eu": 2,
         "us": 3
       },
-      "source": "https://www.gesetze-im-internet.de/pauswgebv/BJNR147700010.html",
-      "fact": "Applicants under 24 pay €27.60"
+      "source": "https://www.hagenbeck.de/",
+      "calc": "Adult day ticket, Nov 2026",
+      "fact": "It was the first zoo to keep animals behind moats instead of bars",
+      "factSource": "https://en.wikipedia.org/wiki/Tierpark_Hagenbeck"
     },
     {
       "id": "pricesde-27",
@@ -414,62 +343,36 @@
       "factSource": "https://en.wikipedia.org/wiki/Billy_(bookcase)"
     },
     {
-      "id": "pricesde-28",
-      "label": "ADAC membership",
-      "detail": "One year of the basic plan for one person",
-      "value": 54.0,
-      "known": 1,
-      "kr": {
-        "in": 3,
-        "eu": 1,
-        "us": 3
-      },
-      "source": "https://www.adac.de/mitgliedschaft/mitglied-werden/",
-      "fact": "With about 22 million members it's Europe's biggest motoring club",
-      "factSource": "https://en.wikipedia.org/wiki/ADAC"
-    },
-    {
-      "id": "pricesde-29",
-      "label": "Deutschlandticket",
-      "detail": "One month of local transport all over Germany",
-      "value": 63.0,
-      "known": 1,
-      "kr": {
-        "in": 3,
-        "eu": 1,
-        "us": 3
-      },
-      "source": "https://www.bahn.de/angebot/regio/deutschlandticket",
-      "fact": "It cost €49 a month when it launched in May 2023",
-      "factSource": "https://en.wikipedia.org/wiki/Deutschlandticket"
-    },
-    {
-      "id": "pricesde-30",
-      "label": "Passport (Reisepass)",
-      "detail": "The fee for applicants aged 24 or over",
-      "value": 70.0,
-      "known": 1,
-      "kr": {
-        "in": 2,
-        "eu": 1,
-        "us": 2
-      },
-      "source": "https://service.berlin.de/dienstleistung/121151/",
-      "fact": "In Berlin the fee doubles if you don't live there"
-    },
-    {
-      "id": "pricesde-31",
-      "label": "Probe BahnCard 50",
-      "detail": "Three months of half-price DB fares, 2nd class",
-      "value": 76.9,
+      "id": "pricesde-r28-15",
+      "label": "Brocken steam train",
+      "detail": "Return trip by narrow-gauge train up the Harz's top peak",
+      "value": 65,
       "known": 3,
       "kr": {
         "in": 3,
         "eu": 3,
         "us": 3
       },
-      "source": "https://www.bahn.de/angebot/bahncard/bahncard50/probebahncard50",
-      "fact": "The first-class trial version costs €152"
+      "source": "https://www.bahndampf.de/harzer-schmalspurbahnen/brockenbahn/preise",
+      "calc": "Adult return from Wernigerode, since Oct 2025",
+      "fact": "Goethe's Faust made it the witches' meeting place on Walpurgis Night",
+      "factSource": "https://en.wikipedia.org/wiki/Brocken"
+    },
+    {
+      "id": "pricesde-r28-16",
+      "label": "Zugspitze cable car",
+      "detail": "Day ticket up Germany's highest mountain and back",
+      "value": 78,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://zugspitze.de/Downloads/Tarife/W2627_Preistafel%20Gesamt%C3%BCbersicht%20alle%20Gebiete_A4.pdf",
+      "calc": "At the ticket office, winter 2026/27 (the summer 2026 price was the same)",
+      "fact": "Its cable car has the world's longest free span, 3,213 m",
+      "factSource": "https://en.wikipedia.org/wiki/Seilbahn_Zugspitze"
     },
     {
       "id": "pricesde-32",
@@ -487,6 +390,22 @@
       "factSource": "https://en.wikipedia.org/wiki/Birkenstock"
     },
     {
+      "id": "pricesde-r28-17",
+      "label": "FC Bayern home shirt",
+      "detail": "Adidas replica shirt for the 2026/27 season",
+      "value": 99.95,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://www.11teamsports.com/de-de/p/adidas-fc-bayern-muenchen-trikot-home-2026-2027-rot",
+      "calc": "RRP for the 2026/27 season",
+      "fact": "FC Bayern is the sports club with the most members in the world",
+      "factSource": "https://en.wikipedia.org/wiki/FC_Bayern_Munich"
+    },
+    {
       "id": "pricesde-33",
       "label": "Räuchermännchen, Santa on a horse",
       "detail": "Wooden incense smoker from Käthe Wohlfahrt",
@@ -500,21 +419,6 @@
       "source": "https://www.kaethe-wohlfahrt.com/de/weihnachtsdeko/raeuchermaenner/holzknoddl-weihnachtsmann-auf-schaukelpferd-raeuchermaennchen",
       "fact": "Käthe Wohlfahrt's Rothenburg shop is open all year round",
       "factSource": "https://en.wikipedia.org/wiki/K%C3%A4the_Wohlfahrt"
-    },
-    {
-      "id": "pricesde-34",
-      "label": "Microsoft's Office family plan",
-      "detail": "Microsoft 365 Family: a year, up to six people",
-      "value": 129.0,
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 2,
-        "us": 2
-      },
-      "source": "https://www.microsoft.com/de-de/microsoft-365/buy/compare-all-microsoft-365-products",
-      "fact": "Office 365 was renamed Microsoft 365 in April 2020",
-      "factSource": "https://en.wikipedia.org/wiki/Microsoft_365"
     },
     {
       "id": "pricesde-35",
@@ -532,33 +436,20 @@
       "factSource": "https://en.wikipedia.org/wiki/M%C3%A4rklin"
     },
     {
-      "id": "pricesde-36",
-      "label": "BahnCard 50",
-      "detail": "A year of half-price DB fares, 2nd class",
-      "value": 244.0,
+      "id": "pricesde-r28-18",
+      "label": "AirPods Pro 3",
+      "detail": "Apple's noise-cancelling earbuds",
+      "value": 249,
       "known": 1,
       "kr": {
-        "in": 3,
+        "in": 1,
         "eu": 1,
-        "us": 3
+        "us": 1
       },
-      "source": "https://www.bahn.de/angebot/bahncard/bahncard50/bahncard50",
-      "fact": "The BahnCard was introduced in October 1992",
-      "factSource": "https://en.wikipedia.org/wiki/BahnCard"
-    },
-    {
-      "id": "pricesde-37",
-      "label": "Naturalisation fee",
-      "detail": "Becoming a German citizen, one adult",
-      "value": 255.0,
-      "known": 2,
-      "kr": {
-        "in": 3,
-        "eu": 2,
-        "us": 3
-      },
-      "source": "https://www.gesetze-im-internet.de/stag/__38.html",
-      "fact": "A child naturalised along with a parent pays €51"
+      "source": "https://www.apple.com/de/shop/buy-airpods/airpods-pro-3",
+      "calc": "Apple Store price, Nov 2026",
+      "fact": "This model added a heart-rate sensor and live translation",
+      "factSource": "https://en.wikipedia.org/wiki/AirPods_Pro"
     },
     {
       "id": "pricesde-38",
@@ -603,21 +494,6 @@
       },
       "source": "https://blog.de.playstation.com/2026/03/27/neue-preisaenderungen-fuer-ps5-ps5-pro-und-playstation-portal-remote-player/",
       "fact": "Sony had sold 100 million PS5s by November 2026",
-      "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
-    },
-    {
-      "id": "pricesde-41",
-      "label": "PlayStation 5 Pro",
-      "detail": "Sony's most powerful console",
-      "value": 899.99,
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 2,
-        "us": 2
-      },
-      "source": "https://blog.de.playstation.com/2026/03/27/neue-preisaenderungen-fuer-ps5-ps5-pro-und-playstation-portal-remote-player/",
-      "fact": "The Pro model came out worldwide in November 2024",
       "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
     },
     {
@@ -666,92 +542,36 @@
       "factSource": "https://en.wikipedia.org/wiki/Thermomix"
     },
     {
-      "id": "pricesde-45",
-      "label": "iPhone Duo",
-      "detail": "Apple's newest phone, 256 GB",
-      "value": 2299.0,
+      "id": "pricesde-r28-19",
+      "label": "Leica Q3 camera",
+      "detail": "Leica's full-frame compact camera, metallic grey",
+      "value": 6590,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://leica-camera.com/sites/default/files/2026-05/Pressemitteilung_Neue-Farbvariante-fur-Leica-Kameras.pdf",
+      "calc": "RRP, on sale from 16 Jul 2026",
+      "fact": "The first Leica, shown in 1925, was the first practical 35 mm camera",
+      "factSource": "https://en.wikipedia.org/wiki/Leica_Camera"
+    },
+    {
+      "id": "pricesde-r28-20",
+      "label": "Rolex Submariner Date",
+      "detail": "Rolex's steel diving watch with a black bezel",
+      "value": 10950,
       "known": 2,
       "kr": {
         "in": 2,
         "eu": 2,
         "us": 2
       },
-      "source": "https://www.apple.com/de/shop/buy-iphone/iphone-duo",
-      "fact": "It's Apple's first foldable phone, out in October 2026",
-      "factSource": "https://en.wikipedia.org/wiki/IPhone_Duo"
-    },
-    {
-      "id": "pricesde-46",
-      "label": "Junghans Meister Chronoscope",
-      "detail": "Automatic stopwatch watch from the Black Forest",
-      "value": 2540.0,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "source": "https://www.junghans.de/uhren/meister/meister-chronoscope/meister-chronoscope-60",
-      "fact": "In 1903 Junghans was the largest watch factory in the world",
-      "factSource": "https://en.wikipedia.org/wiki/Junghans"
-    },
-    {
-      "id": "pricesde-47",
-      "label": "Apple Studio Display XDR",
-      "detail": "27-inch 5K screen with an adjustable stand",
-      "value": 3499.0,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "source": "https://www.apple.com/de/shop/buy-mac/pro-display-xdr",
-      "fact": "Its screen can reach 2,000 nits of brightness for HDR"
-    },
-    {
-      "id": "pricesde-48",
-      "label": "Märklin Crocodile, gauge 1",
-      "detail": "Big model of a Swiss mountain freight locomotive",
-      "value": 3890.0,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "source": "https://www.maerklin.de/de/produkte/details/article/55688",
-      "fact": "The real ones were nicknamed Crocodiles for their jointed shape",
-      "factSource": "https://en.wikipedia.org/wiki/SBB-CFF-FFS_Ce_6/8_III"
-    },
-    {
-      "id": "pricesde-49",
-      "label": "Unlimited DB travel, 2nd class",
-      "detail": "BahnCard 100: a year on all Deutsche Bahn trains",
-      "value": 4899.0,
-      "known": 2,
-      "kr": {
-        "in": 3,
-        "eu": 2,
-        "us": 3
-      },
-      "source": "https://www.bahn.de/angebot/bahncard/bahncard100/bahncard100",
-      "fact": "Since 2023 it has included the Deutschlandticket",
-      "factSource": "https://en.wikipedia.org/wiki/BahnCard"
-    },
-    {
-      "id": "pricesde-50",
-      "label": "Unlimited DB travel, 1st class",
-      "detail": "BahnCard 100 in first class, for a year",
-      "value": 7999.0,
-      "known": 2,
-      "kr": {
-        "in": 3,
-        "eu": 2,
-        "us": 3
-      },
-      "source": "https://www.bahn.de/angebot/bahncard/bahncard100/bahncard100",
-      "fact": "Since June 2026 new ones have been issued as digital cards"
+      "source": "https://www.watchtime.net/brands/luxusuhren/rolex-uhren-werden-teurer-preiserhoehungen-fuer-daytona-submariner-und-co-",
+      "calc": "German list price from Jan 2026",
+      "fact": "Sean Connery wore one in his first four films as James Bond",
+      "factSource": "https://en.wikipedia.org/wiki/Rolex_Submariner"
     },
     {
       "id": "pricesde-51",
@@ -769,19 +589,36 @@
       "factSource": "https://en.wikipedia.org/wiki/Dacia_Sandero"
     },
     {
-      "id": "pricesde-52",
-      "label": "VW Polo",
-      "detail": "VW's small hatchback, cheapest version",
-      "value": 20380.0,
+      "id": "pricesde-r28-21",
+      "label": "Renault Clio",
+      "detail": "Renault's small hatchback, cheapest version",
+      "value": 19990,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://www.renault.de/",
+      "calc": "RRP before delivery costs, Nov 2026",
+      "fact": "It's one of only two cars voted European Car of the Year twice",
+      "factSource": "https://en.wikipedia.org/wiki/Renault_Clio"
+    },
+    {
+      "id": "pricesde-r28-22",
+      "label": "Opel Corsa",
+      "detail": "Opel's small hatchback, cheapest version",
+      "value": 22890,
       "known": 1,
       "kr": {
-        "in": 2,
+        "in": 3,
         "eu": 1,
         "us": 3
       },
-      "source": "https://www.volkswagen.de/de/modelle/polo.html",
-      "fact": "The very first Polo was a rebadged Audi 50",
-      "factSource": "https://en.wikipedia.org/wiki/Volkswagen_Polo"
+      "source": "https://www.autozeitung.de/opel/corsa",
+      "calc": "Petrol model, prices as of Jan 2026",
+      "fact": "In Britain the same car is sold as the Vauxhall Corsa",
+      "factSource": "https://en.wikipedia.org/wiki/Opel_Corsa"
     },
     {
       "id": "pricesde-53",
@@ -799,34 +636,68 @@
       "factSource": "https://en.wikipedia.org/wiki/Volkswagen_Golf"
     },
     {
-      "id": "pricesde-54",
-      "label": "VW Tiguan",
-      "detail": "VW's mid-size SUV, cheapest version",
-      "value": 39385.0,
-      "known": 1,
-      "kr": {
-        "in": 2,
-        "eu": 1,
-        "us": 2
-      },
-      "source": "https://www.volkswagen.de/de/modelle/tiguan.html",
-      "fact": "Its name blends the German words Tiger and Leguan (iguana)",
-      "factSource": "https://en.wikipedia.org/wiki/Volkswagen_Tiguan"
-    },
-    {
-      "id": "pricesde-55",
-      "label": "Porsche Macan",
-      "detail": "Porsche's electric SUV, cheapest version",
-      "value": 82200.0,
+      "id": "pricesde-r28-23",
+      "label": "Audi A3 Sportback",
+      "detail": "Audi's compact hatchback, cheapest version",
+      "value": 31850,
       "known": 2,
       "kr": {
         "in": 2,
         "eu": 2,
         "us": 2
       },
-      "source": "https://www.porsche.com/germany/models/macan/",
-      "fact": "Macan comes from the Indonesian word for tiger",
-      "factSource": "https://en.wikipedia.org/wiki/Porsche_Macan"
+      "source": "https://www.audi.com/de/pressemitteilungen/upgrade-fuer-die-audi-a3-modelle-18028",
+      "calc": "Starting price, 23 Jun 2026",
+      "fact": "It was the first Volkswagen Group model on the PQ34 platform",
+      "factSource": "https://en.wikipedia.org/wiki/Audi_A3"
+    },
+    {
+      "id": "pricesde-r28-24",
+      "label": "Tesla Model Y",
+      "detail": "Tesla's electric SUV, cheapest version",
+      "value": 39990,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://www.electrive.net/2026/07/17/tesla-gewaehrt-bei-guenstigstem-model-y-2-000-euro-rabatt/",
+      "calc": "List price before a temporary discount, Jul 2026",
+      "fact": "Europe's Model Ys are built at Tesla's plant near Berlin",
+      "factSource": "https://en.wikipedia.org/wiki/Tesla_Model_Y"
+    },
+    {
+      "id": "pricesde-r28-25",
+      "label": "BMW 3 Series",
+      "detail": "BMW's mid-size saloon, the new cheapest version",
+      "value": 49900,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/bmw-3er-neuvorstellung/",
+      "calc": "Price of the new 318, on order since Sep 2026",
+      "fact": "The 3 Series is BMW's best-selling model line",
+      "factSource": "https://en.wikipedia.org/wiki/BMW_3_Series"
+    },
+    {
+      "id": "pricesde-r28-26",
+      "label": "Mercedes G-Class",
+      "detail": "Mercedes' boxy off-roader, cheapest version",
+      "value": 127592,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://www.autozeitung.de/mercedes/g-klasse?page=1",
+      "calc": "Starting price, as of Apr 2026",
+      "fact": "It has been built in Graz, Austria, since 1979",
+      "factSource": "https://en.wikipedia.org/wiki/Mercedes-Benz_G-Class"
     },
     {
       "id": "pricesde-56",
@@ -842,51 +713,6 @@
       "source": "https://www.porsche.com/germany/models/911/",
       "fact": "The 911 was first sold as the Porsche 901",
       "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
-    },
-    {
-      "id": "pricesde-57",
-      "label": "Porsche GT3",
-      "detail": "Track-focused version of the 911",
-      "value": 211200.0,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 2
-      },
-      "source": "https://www.porsche.com/germany/models/911/",
-      "fact": "The GT3 began in 1999 as a road car built to qualify for racing",
-      "factSource": "https://en.wikipedia.org/wiki/Porsche_911_GT3"
-    },
-    {
-      "id": "pricesde-58",
-      "label": "Porsche Turbo S",
-      "detail": "The top turbocharged 911 coupé",
-      "value": 271000.0,
-      "known": 2,
-      "kr": {
-        "in": 3,
-        "eu": 2,
-        "us": 2
-      },
-      "source": "https://www.porsche.com/germany/models/911/",
-      "fact": "The millionth 911 was built in May 2017",
-      "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
-    },
-    {
-      "id": "pricesde-59",
-      "label": "Porsche GT3 90 F. A. Porsche",
-      "detail": "Special 911 GT3 named after a designer",
-      "value": 351211.0,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "source": "https://www.porsche.com/germany/models/911/",
-      "fact": "F. A. Porsche, the man in its name, designed the first 911",
-      "factSource": "https://en.wikipedia.org/wiki/Ferdinand_Alexander_Porsche"
     }
   ]
 }

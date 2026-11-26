@@ -10,7 +10,7 @@
     "sig": 4,
     "compactFrom": 1000000
   },
-  "scope": "Prices in Spain, Nov 2026, VAT included",
+  "scope": "Prices in Spain, November 2026",
   "only": [
     "es"
   ],
@@ -18,35 +18,228 @@
   "added": "2026-11-26",
   "cards": [
     {
-      "id": "priceses-1",
-      "label": "Stamp for a letter within Spain",
-      "detail": "An ordinary letter sent with Correos",
-      "value": 0.96,
-      "known": 1,
-      "kr": {
-        "in": 3,
-        "eu": 1,
-        "us": 3
-      },
-      "source": "https://www.pamplona.es/ayuntamiento/varios/tarifas-de-los-servicios-postales-2026",
-      "fact": "Spain's first stamps, issued in 1850, all showed Queen Isabel II",
-      "factSource": "https://en.wikipedia.org/wiki/Postage_stamps_and_postal_history_of_Spain",
-      "calc": "Correos 2026 rate for an ordinary national letter, as listed by Pamplona city council"
-    },
-    {
-      "id": "priceses-2",
-      "label": "Stamp for a letter to Europe",
-      "detail": "An ordinary letter from Spain to another European country",
-      "value": 2,
+      "id": "priceses-r28-1",
+      "label": "Polvorón",
+      "detail": "A crumbly almond Christmas sweet, one wrapped piece",
+      "value": 0.25,
       "known": 2,
       "kr": {
         "in": 3,
         "eu": 2,
         "us": 3
       },
-      "source": "https://www.pamplona.es/ayuntamiento/varios/tarifas-de-los-servicios-postales-2026",
-      "fact": "Beyond Europe, the same letter costs between €2.10 and €2.65",
-      "calc": "Correos 2026 rate, as listed by Pamplona city council"
+      "source": "https://tienda.mercadona.es/product/85708/polvoron-almendra-muralla",
+      "calc": "Mercadona online price, Nov 2026, La Muralla",
+      "fact": "Andalusia has about 70 factories making them",
+      "factSource": "https://en.wikipedia.org/wiki/Polvor%C3%B3n"
+    },
+    {
+      "id": "priceses-r28-2",
+      "label": "Mercadona bread stick",
+      "detail": "A plain white barra from the supermarket bakery",
+      "value": 0.5,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://tienda.mercadona.es/product/83202.1/barra-pan",
+      "calc": "Mercadona online price, Nov 2026",
+      "fact": "Mercadona is Spain's biggest supermarket chain",
+      "factSource": "https://en.wikipedia.org/wiki/Mercadona"
+    },
+    {
+      "id": "priceses-r28-3",
+      "label": "Mercadona croissant",
+      "detail": "One butter croissant from the supermarket bakery",
+      "value": 0.55,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://tienda.mercadona.es/product/84692/croissant-mantequilla-26-pieza",
+      "calc": "Mercadona online price, Nov 2026",
+      "fact": "Its name is French for crescent, after its curved shape",
+      "factSource": "https://en.wikipedia.org/wiki/Croissant"
+    },
+    {
+      "id": "priceses-r28-4",
+      "label": "Font Vella water",
+      "detail": "A big bottle of the Catalan mineral water",
+      "value": 0.69,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://tienda.mercadona.es/product/27204/agua-mineral-grande-font-vella-mineralizacion-debil-botella",
+      "calc": "Mercadona online price, Nov 2026, 1.5 litres (lowered from €0.77)",
+      "fact": "Its main spring is at Sant Hilari Sacalm, in Girona",
+      "factSource": "https://es.wikipedia.org/wiki/Font_Vella"
+    },
+    {
+      "id": "priceses-r28-5",
+      "label": "Can of Fanta Naranja",
+      "detail": "Orange Fanta, a standard can",
+      "value": 0.79,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://tienda.mercadona.es/product/27502/refresco-fanta-naranja-lata",
+      "calc": "Mercadona online price, Nov 2026, 33 cl can (lowered from €0.85)",
+      "fact": "Orange Fanta was first made in Naples, Italy, in 1955",
+      "factSource": "https://en.wikipedia.org/wiki/Fanta"
+    },
+    {
+      "id": "priceses-r28-7",
+      "label": "Can of Coca-Cola",
+      "detail": "A standard can at Mercadona",
+      "value": 0.99,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://tienda.mercadona.es/product/27326/refresco-coca-cola-lata",
+      "calc": "Mercadona online price, Nov 2026, 33 cl can",
+      "fact": "A pharmacist in Atlanta invented it in 1886",
+      "factSource": "https://en.wikipedia.org/wiki/Coca-Cola"
+    },
+    {
+      "id": "priceses-r28-8",
+      "label": "Fartons",
+      "detail": "Long iced Valencian pastries, made for dunking",
+      "value": 1.3,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://tienda.mercadona.es/product/82221/fartons-tradicionales-polo-paquete",
+      "calc": "Mercadona online price, Nov 2026, Polo, pack",
+      "fact": "They are meant to be dipped in a glass of horchata",
+      "factSource": "https://en.wikipedia.org/wiki/Fartons"
+    },
+    {
+      "id": "priceses-r28-9",
+      "label": "Frozen churros",
+      "detail": "A bag of Mercadona churros to fry at home",
+      "value": 1.5,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://tienda.mercadona.es/product/15545/churros-hacendado-ultracongelados-paquete",
+      "calc": "Mercadona online price, Nov 2026, Hacendado, 500 g",
+      "fact": "Spaniards dip them in thick hot chocolate",
+      "factSource": "https://en.wikipedia.org/wiki/Churro"
+    },
+    {
+      "id": "priceses-r28-10",
+      "label": "Mercadona gazpacho",
+      "detail": "A litre carton of chilled tomato soup",
+      "value": 1.6,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://tienda.mercadona.es/product/15604/gazpacho-tradicional-hacendado-botella",
+      "calc": "Mercadona online price, Nov 2026, Hacendado",
+      "fact": "It comes from Andalusia and is eaten cold",
+      "factSource": "https://en.wikipedia.org/wiki/Gazpacho"
+    },
+    {
+      "id": "priceses-r28-11",
+      "label": "La Fallera paella rice",
+      "detail": "A kilo bag of round Valencian rice",
+      "value": 1.69,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://tienda.mercadona.es/product/5000/arroz-redondo-fallera-paquete",
+      "calc": "Mercadona online price, Nov 2026",
+      "fact": "Paella takes its name from the wide, shallow pan it is cooked in",
+      "factSource": "https://en.wikipedia.org/wiki/Paella"
+    },
+    {
+      "id": "priceses-r28-12",
+      "label": "Huesitos",
+      "detail": "Valor's chocolate-coated wafer bars, a pack",
+      "value": 1.95,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://tienda.mercadona.es/product/12526/barritas-barquillo-huesitos-banadas-chocolate-con-leche-valor-paquete",
+      "calc": "Mercadona online price, Nov 2026 (lowered from €2.50)",
+      "fact": "The name comes from its first maker, Chocolates Hueso, not from bones",
+      "factSource": "https://es.wikipedia.org/wiki/Huesitos"
+    },
+    {
+      "id": "priceses-r28-13",
+      "label": "Aquarius",
+      "detail": "The sports drink, a big bottle",
+      "value": 2.2,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://tienda.mercadona.es/product/29608/bebida-isotonica-limon-aquarius-botella",
+      "calc": "Mercadona online price, Nov 2026, lemon, 1.5 litres",
+      "fact": "It was the official drink of the 1992 Barcelona Olympics",
+      "factSource": "https://en.wikipedia.org/wiki/Aquarius_(drink)"
+    },
+    {
+      "id": "priceses-r28-14",
+      "label": "Chorizo ibérico",
+      "detail": "A cured paprika sausage from Mercadona, one piece",
+      "value": 2.5,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://tienda.mercadona.es/product/17462/chorizo-iberico-hacienda-iberico-pieza",
+      "calc": "Mercadona online price, Nov 2026, La Hacienda del Ibérico, 200 g",
+      "fact": "Smoked paprika gives chorizo its red colour",
+      "factSource": "https://en.wikipedia.org/wiki/Chorizo"
+    },
+    {
+      "id": "priceses-r28-15",
+      "label": "Mercadona tortilla",
+      "detail": "A ready-made Spanish potato omelette, in a tray",
+      "value": 2.7,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://tienda.mercadona.es/product/80771/tortilla-patata-hacendado-bandeja",
+      "calc": "Mercadona online price, Nov 2026, Hacendado, 600 g",
+      "fact": "Spaniards argue endlessly about whether it should contain onion",
+      "factSource": "https://en.wikipedia.org/wiki/Spanish_omelette"
     },
     {
       "id": "priceses-3",
@@ -64,112 +257,100 @@
       "factSource": "https://en.wikipedia.org/wiki/Barcelona_Metro"
     },
     {
-      "id": "priceses-4",
-      "label": "Mezquita bell tower",
-      "detail": "Climbing the tower of Córdoba's Mosque-Cathedral",
-      "value": 4,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "source": "https://mezquita-catedraldecordoba.es/organiza-la-visita/entradas-y-horarios/",
-      "fact": "The tower was built around the mosque's original minaret",
-      "factSource": "https://en.wikipedia.org/wiki/Mosque%E2%80%93Cathedral_of_C%C3%B3rdoba"
-    },
-    {
-      "id": "priceses-5",
-      "label": "Seville Alcázar, royal upper floor",
-      "detail": "Entry to the Cuarto Real Alto, the royal rooms",
-      "value": 5.5,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "source": "https://alcazarsevilla.org/prepara-la-visita/",
-      "fact": "The royal family still uses the palace's upper storeys",
-      "factSource": "https://en.wikipedia.org/wiki/Alc%C3%A1zar_of_Seville"
-    },
-    {
-      "id": "priceses-6",
-      "label": "Barcelona metro to the airport",
-      "detail": "One metro trip to or from the airport stations",
-      "value": 5.9,
+      "id": "priceses-r28-16",
+      "label": "Tuna empanada",
+      "detail": "A Galician-style tuna pie from Mercadona",
+      "value": 3.5,
       "known": 2,
       "kr": {
         "in": 3,
         "eu": 2,
         "us": 3
       },
-      "source": "https://www.tmb.cat/es/tarifas-metro-bus-barcelona",
-      "fact": "Lines 9 and 10 have run without drivers since they opened",
-      "factSource": "https://en.wikipedia.org/wiki/Barcelona_Metro"
+      "source": "https://tienda.mercadona.es/product/84284/empanada-atun-pieza",
+      "calc": "Mercadona online price, Nov 2026, 500 g",
+      "fact": "Its name comes from empanar, to wrap in bread",
+      "factSource": "https://en.wikipedia.org/wiki/Empanada"
     },
     {
-      "id": "priceses-7",
-      "label": "Spotify Student, one month",
-      "detail": "Spotify Premium for university students",
-      "value": 6.49,
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 2,
-        "us": 2
-      },
-      "source": "https://www.spotify.com/es/premium/",
-      "fact": "Spotify was founded in Stockholm in April 2006",
-      "factSource": "https://en.wikipedia.org/wiki/Spotify",
-      "calc": "after the free first month"
-    },
-    {
-      "id": "priceses-8",
-      "label": "Apple Arcade, one month",
-      "detail": "Apple's games subscription for phones and tablets",
-      "value": 6.99,
-      "known": 3,
+      "id": "priceses-r28-17",
+      "label": "Suchard chocolate turrón",
+      "detail": "The Christmas chocolate bar with crisped rice",
+      "value": 3.95,
+      "known": 1,
       "kr": {
         "in": 3,
-        "eu": 3,
-        "us": 2
-      },
-      "source": "https://www.apple.com/es/shop/buy-iphone",
-      "fact": "Its games come with no adverts and no in-app purchases",
-      "factSource": "https://en.wikipedia.org/wiki/Apple_Arcade",
-      "calc": "after the free trial"
-    },
-    {
-      "id": "priceses-9",
-      "label": "Alhambra gardens by night",
-      "detail": "Evening visit to the Generalife gardens in Granada",
-      "value": 8.48,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
+        "eu": 1,
         "us": 3
       },
-      "source": "https://www.alhambra-patronato.es/visitar/horarios-y-tarifas",
-      "fact": "The Generalife was the summer palace of Granada's Nasrid rulers",
-      "factSource": "https://en.wikipedia.org/wiki/Generalife",
-      "calc": "public price before the online service fee"
+      "source": "https://tienda.mercadona.es/product/8950/turron-chocolate-suchard-tableta",
+      "calc": "Mercadona online price, Nov 2026 (lowered from €4.75)",
+      "fact": "Turrón was already being made in Spain in the 16th century",
+      "factSource": "https://en.wikipedia.org/wiki/Turr%C3%B3n"
     },
     {
-      "id": "priceses-10",
-      "label": "Netflix with ads, one month",
-      "detail": "Netflix's cheapest plan",
-      "value": 8.99,
+      "id": "priceses-r28-18",
+      "label": "Mercadona olive oil",
+      "detail": "A litre bottle of extra virgin olive oil",
+      "value": 4.1,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://tienda.mercadona.es/product/4740/aceite-oliva-virgen-extra-hacendado-botella",
+      "calc": "Mercadona online price, Nov 2026, Hacendado (lowered from €4.35)",
+      "fact": "Spain makes close to half of the world's olive oil",
+      "factSource": "https://en.wikipedia.org/wiki/Olive_oil"
+    },
+    {
+      "id": "priceses-r28-19",
+      "label": "Cola Cao",
+      "detail": "The chocolate milk powder, the small yellow tub",
+      "value": 5,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://tienda.mercadona.es/product/13019/cacao-soluble-colacao-original-bote",
+      "calc": "Mercadona online price, Nov 2026, 383 g",
+      "fact": "It was created in Barcelona in 1945",
+      "factSource": "https://en.wikipedia.org/wiki/ColaCao"
+    },
+    {
+      "id": "priceses-r28-20",
+      "label": "Manchego cheese wedge",
+      "detail": "Cured sheep's cheese from La Mancha",
+      "value": 5.43,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://tienda.mercadona.es/product/50589/queso-curado-dop-manchego-oveja-hacendado-pieza",
+      "calc": "Mercadona online price, Nov 2026, Hacendado, 270 g wedge",
+      "fact": "Only milk from Manchega sheep may be used to make it",
+      "factSource": "https://en.wikipedia.org/wiki/Manchego"
+    },
+    {
+      "id": "priceses-r28-22",
+      "label": "Ferrero Rocher box",
+      "detail": "The gold-wrapped hazelnut chocolates, a box of sixteen",
+      "value": 6.95,
       "known": 1,
       "kr": {
         "in": 1,
         "eu": 1,
         "us": 1
       },
-      "source": "https://help.netflix.com/en/node/24926/es",
-      "fact": "Netflix began in 1997 by renting out DVDs by post",
-      "factSource": "https://en.wikipedia.org/wiki/Netflix"
+      "source": "https://tienda.mercadona.es/product/12157/bombones-ferrero-rocher-caja",
+      "calc": "Mercadona online price, Nov 2026, 200 g box",
+      "fact": "It is named after a rock grotto at Lourdes",
+      "factSource": "https://en.wikipedia.org/wiki/Ferrero_Rocher"
     },
     {
       "id": "priceses-11",
@@ -187,48 +368,20 @@
       "factSource": "https://en.wikipedia.org/wiki/Caminito_del_Rey"
     },
     {
-      "id": "priceses-12",
-      "label": "T-familiar, 8 trips",
-      "detail": "Barcelona transport ticket used within 30 days, zone 1",
-      "value": 11.5,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "source": "https://www.tmb.cat/es/tarifas-metro-bus-barcelona",
-      "fact": "Unlike most tickets, several people can share it",
-      "calc": "zone 1, the cheapest"
-    },
-    {
-      "id": "priceses-13",
-      "label": "DNI, the national ID card",
-      "detail": "Getting or renewing Spain's identity card",
+      "id": "priceses-r28-25",
+      "label": "Reina Sofía museum",
+      "detail": "General entry to Madrid's modern art museum",
       "value": 12,
-      "known": 1,
-      "kr": {
-        "in": 3,
-        "eu": 1,
-        "us": 3
-      },
-      "source": "https://www.dnielectronico.es/PortalDNIe/PRF1_Cons02.action?pag=REF_480&id_menu=7",
-      "fact": "It's free for families with a large-family card"
-    },
-    {
-      "id": "priceses-14",
-      "label": "T-casual, 10 trips",
-      "detail": "Barcelona's ten-ride transport ticket, zone 1",
-      "value": 13,
       "known": 2,
       "kr": {
         "in": 3,
         "eu": 2,
         "us": 3
       },
-      "source": "https://www.tmb.cat/es/tarifas-metro-bus-barcelona",
-      "fact": "It can't be used at the two airport metro stations",
-      "calc": "zone 1, the cheapest"
+      "source": "https://www.museoreinasofia.es/visita/horarios-tarifas",
+      "calc": "general entry, Nov 2026",
+      "fact": "The building was Madrid's General Hospital in the 18th century",
+      "factSource": "https://en.wikipedia.org/wiki/Museo_Reina_Sof%C3%ADa"
     },
     {
       "id": "priceses-15",
@@ -276,20 +429,6 @@
       "factSource": "https://en.wikipedia.org/wiki/Alc%C3%A1zar_of_Seville"
     },
     {
-      "id": "priceses-18",
-      "label": "Spotify Duo, one month",
-      "detail": "Two Premium accounts on one plan",
-      "value": 16.99,
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 2,
-        "us": 2
-      },
-      "source": "https://www.spotify.com/es/premium/",
-      "fact": "The plan's manager also gets 12 hours of audiobooks a month"
-    },
-    {
       "id": "priceses-19",
       "label": "Park Güell",
       "detail": "General entry to Gaudí's park in Barcelona",
@@ -303,34 +442,6 @@
       "source": "https://parkguell.barcelona/es/planifica-la-visita/tarifas-y-horarios",
       "fact": "It was planned as a housing estate, but only two homes were built",
       "factSource": "https://en.wikipedia.org/wiki/Park_G%C3%BCell"
-    },
-    {
-      "id": "priceses-20",
-      "label": "Switch Online, one year",
-      "detail": "Nintendo's online service for one player",
-      "value": 19.99,
-      "known": 2,
-      "kr": {
-        "in": 3,
-        "eu": 2,
-        "us": 2
-      },
-      "source": "https://www.nintendo.com/es-es/Nintendo-Switch-Online/Nintendo-Switch-Online-1183143.html",
-      "fact": "It comes with over 190 classic NES, Super NES and Game Boy games"
-    },
-    {
-      "id": "priceses-21",
-      "label": "Spotify Family, one month",
-      "detail": "Premium for a whole household",
-      "value": 20.99,
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 2,
-        "us": 2
-      },
-      "source": "https://www.spotify.com/es/premium/",
-      "fact": "Up to six people each get their own Premium account"
     },
     {
       "id": "priceses-22",
@@ -364,21 +475,6 @@
       "factSource": "https://en.wikipedia.org/wiki/Royal_Palace_of_Madrid"
     },
     {
-      "id": "priceses-24",
-      "label": "Mezquita by night",
-      "detail": "El Alma de Córdoba, the evening visit to the Mezquita",
-      "value": 25,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "source": "https://mezquita-catedraldecordoba.es/organiza-la-visita/entradas-y-horarios/",
-      "fact": "A Renaissance cathedral was built inside the mosque from 1523",
-      "factSource": "https://en.wikipedia.org/wiki/Mosque%E2%80%93Cathedral_of_C%C3%B3rdoba"
-    },
-    {
       "id": "priceses-25",
       "label": "Sagrada Família",
       "detail": "Basic entry, with the audio guide app",
@@ -394,135 +490,100 @@
       "factSource": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia"
     },
     {
-      "id": "priceses-26",
-      "label": "San Silvestre Vallecana entry",
-      "detail": "Madrid's 10 km race on New Year's Eve",
-      "value": 27,
+      "id": "priceses-r28-26",
+      "label": "Casa Milà (La Pedrera)",
+      "detail": "Gaudí's wavy apartment block in Barcelona",
+      "value": 29,
       "known": 1,
       "kr": {
         "in": 3,
         "eu": 1,
-        "us": 3
-      },
-      "source": "https://www.sansilvestrevallecana.com/",
-      "fact": "Up to 40,000 runners took part in 2012",
-      "factSource": "https://en.wikipedia.org/wiki/San_Silvestre_Vallecana",
-      "calc": "current price tier, before the €0.80 booking fee"
-    },
-    {
-      "id": "priceses-27",
-      "label": "Spanish passport",
-      "detail": "A new or renewed passport, any age",
-      "value": 30,
-      "known": 1,
-      "kr": {
-        "in": 3,
-        "eu": 1,
-        "us": 3
-      },
-      "source": "https://www.dnielectronico.es/PortalDNIe/PRF1_Cons02.action?pag=REF_1086&id_menu=56",
-      "fact": "Under-30s get one valid for five years, everyone else ten",
-      "factSource": "https://en.wikipedia.org/wiki/Spanish_passport"
-    },
-    {
-      "id": "priceses-28",
-      "label": "Paseo del Arte pass",
-      "detail": "Joint entry to the Prado, Reina Sofía and Thyssen",
-      "value": 32.8,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "source": "https://www.museoreinasofia.es/visita/horarios-tarifas",
-      "fact": "Picasso's Guernica hangs in one of the three, the Reina Sofía",
-      "factSource": "https://en.wikipedia.org/wiki/Golden_Triangle_of_Art"
-    },
-    {
-      "id": "priceses-29",
-      "label": "Sagrada Família with towers",
-      "detail": "Entry plus a visit up one of the towers",
-      "value": 36,
-      "known": 2,
-      "kr": {
-        "in": 3,
-        "eu": 2,
-        "us": 3
-      },
-      "source": "https://sagradafamilia.org/es/tarifas",
-      "fact": "Its 172.5 m central tower makes it the world's tallest church",
-      "factSource": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia"
-    },
-    {
-      "id": "priceses-30",
-      "label": "Switch Online + Expansion, a year",
-      "detail": "Nintendo's bigger online plan for one player",
-      "value": 39.99,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
         "us": 2
       },
-      "source": "https://www.nintendo.com/es-es/Nintendo-Switch-Online/Nintendo-Switch-Online-1183143.html",
-      "fact": "It adds Nintendo 64, Game Boy Advance and Mega Drive games"
+      "source": "https://www.lapedrera.com/es",
+      "calc": "La Pedrera Esencial, lowest general entry price, Nov 2026",
+      "fact": "Locals nicknamed it La Pedrera, the stone quarry",
+      "factSource": "https://en.wikipedia.org/wiki/Casa_Mil%C3%A0"
     },
     {
-      "id": "priceses-31",
-      "label": "T-jove, 90 days",
-      "detail": "Barcelona's travel pass for young people",
-      "value": 45.5,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "source": "https://www.tmb.cat/es/tarifas-metro-bus-barcelona",
-      "fact": "Anyone under 30 can ride in every fare zone with it"
-    },
-    {
-      "id": "priceses-32",
-      "label": "Bicing, one year",
-      "detail": "Barcelona's shared bikes, flat-rate plan",
-      "value": 50,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "source": "https://www.bicing.barcelona/es/tarifas",
-      "fact": "The first half hour on a pedal bike costs nothing"
-    },
-    {
-      "id": "priceses-33",
-      "label": "Abono Único, 30 days",
-      "detail": "Unlimited state buses, Cercanías and Media Distancia",
-      "value": 60,
+      "id": "priceses-r28-27",
+      "label": "Bernabéu stadium tour",
+      "detail": "Real Madrid's stadium and museum, at the ticket office",
+      "value": 40,
       "known": 2,
       "kr": {
         "in": 3,
         "eu": 2,
         "us": 3
       },
-      "source": "https://www.movelia.es/gl/node/2633",
-      "fact": "Anyone born in 2000 or later pays half"
+      "source": "https://www.realmadrid.com/es-ES/tour-bernabeu",
+      "calc": "Classic tour, ticket-office price; from €37 online",
+      "fact": "It is named after Santiago Bernabéu, the club's president for 35 years",
+      "factSource": "https://en.wikipedia.org/wiki/Santiago_Bernab%C3%A9u_Stadium"
     },
     {
-      "id": "priceses-34",
-      "label": "Switch family + Expansion, a year",
-      "detail": "Nintendo's family online plan with the extra classics",
-      "value": 69.99,
-      "known": 3,
+      "id": "priceses-r28-28",
+      "label": "Teide cable car",
+      "detail": "Up and down Spain's highest mountain, on Tenerife",
+      "value": 43,
+      "known": 2,
       "kr": {
         "in": 3,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
-      "source": "https://www.nintendo.com/es-es/Nintendo-Switch-Online/Nintendo-Switch-Online-1183143.html",
-      "fact": "One family plan covers up to eight Nintendo accounts"
+      "source": "https://www.volcanoteide.com/es/volcano_teide/teleferico_del_teide/teleferico_del_teide",
+      "calc": "lowest return price, Nov 2026",
+      "fact": "Its top station is at 3,555 m, just below the summit",
+      "factSource": "https://en.wikipedia.org/wiki/Teide"
+    },
+    {
+      "id": "priceses-r28-29",
+      "label": "Serrano ham leg",
+      "detail": "A whole cured ham on the bone from Mercadona",
+      "value": 58,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://tienda.mercadona.es/product/18765/jamon-serrano-incarlopsa-pieza",
+      "calc": "Mercadona online price, Nov 2026, Incarlopsa, about 6.8 kg",
+      "fact": "Serrano means from the mountains, where hams were once dried",
+      "factSource": "https://en.wikipedia.org/wiki/Jam%C3%B3n_serrano"
+    },
+    {
+      "id": "priceses-r28-30",
+      "label": "IKEA Billy bookcase",
+      "detail": "The tall, wide white bookcase",
+      "value": 59.99,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://www.ikea.com/es/es/cat/estanterias-billy-st002/",
+      "calc": "white, 80 cm wide, Nov 2026",
+      "fact": "IKEA reckons one is sold somewhere every five seconds",
+      "factSource": "https://en.wikipedia.org/wiki/Billy_(bookcase)"
+    },
+    {
+      "id": "priceses-r28-31",
+      "label": "Nike Air Force 1",
+      "detail": "The classic white trainer, men's",
+      "value": 119.99,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://www.nike.com/es/w/air-force-1-zapatillas-5sj3yzy7ok",
+      "calc": "Air Force 1 '07, men's, Nov 2026",
+      "fact": "It is named after the US president's plane",
+      "factSource": "https://en.wikipedia.org/wiki/Nike_Air_Force_1"
     },
     {
       "id": "priceses-35",
@@ -541,19 +602,20 @@
       "calc": "Champions League home jersey 26/27, stadium version"
     },
     {
-      "id": "priceses-36",
-      "label": "HomePod mini 2",
-      "detail": "Apple's small smart speaker",
-      "value": 169,
+      "id": "priceses-r28-32",
+      "label": "Camper Pelotas",
+      "detail": "The Majorcan firm's shoe with little balls on the sole",
+      "value": 210,
       "known": 3,
       "kr": {
         "in": 3,
         "eu": 3,
-        "us": 2
+        "us": 3
       },
-      "source": "https://www.apple.com/es/shop/buy-homepod/homepod-mini",
-      "fact": "Apple announced it in October 2026 with support for Siri AI",
-      "factSource": "https://en.wikipedia.org/wiki/HomePod_mini"
+      "source": "https://www.camper.com/es_ES/content/pelotas-icons",
+      "calc": "Pelotas, men's, Nov 2026",
+      "fact": "Camper is the Catalan word for farmer",
+      "factSource": "https://en.wikipedia.org/wiki/Camper_(company)"
     },
     {
       "id": "priceses-37",
@@ -617,34 +679,20 @@
       "factSource": "https://en.wikipedia.org/wiki/IPad_(1st_generation)"
     },
     {
-      "id": "priceses-41",
-      "label": "iPhone 17e",
-      "detail": "Apple's lowest-priced new iPhone, 256 GB",
-      "value": 859,
-      "known": 2,
+      "id": "priceses-r28-33",
+      "label": "PlayStation 5",
+      "detail": "Sony's console, the version with a disc drive",
+      "value": 649.99,
+      "known": 1,
       "kr": {
         "in": 2,
-        "eu": 2,
-        "us": 2
+        "eu": 1,
+        "us": 1
       },
-      "source": "https://www.apple.com/es/shop/buy-iphone/iphone-17e",
-      "fact": "Its chips are iPhone 17 ones with a faulty GPU core switched off",
-      "factSource": "https://en.wikipedia.org/wiki/IPhone_17e"
-    },
-    {
-      "id": "priceses-42",
-      "label": "Apple Watch Ultra 4",
-      "detail": "Apple's toughest smartwatch",
-      "value": 899,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 2
-      },
-      "source": "https://www.apple.com/es/shop/buy-watch/apple-watch-ultra",
-      "fact": "It checks your heart rate every five seconds",
-      "factSource": "https://en.wikipedia.org/wiki/Apple_Watch_Ultra"
+      "source": "https://blog.fr.playstation.com/2026/03/27/nouveau-changement-de-prix-pour-la-ps5-la-ps5-pro-et-le-lecteur-a-distance-playstation-portal/",
+      "calc": "Sony's European euro price from 2 Apr 2026",
+      "fact": "It went on sale in Spain on 19 November 2020",
+      "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
     },
     {
       "id": "priceses-43",
@@ -662,79 +710,20 @@
       "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
     },
     {
-      "id": "priceses-44",
-      "label": "iPad Pro",
-      "detail": "11-inch screen, 256 GB, Wi-Fi",
-      "value": 1299,
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 2,
-        "us": 2
-      },
-      "source": "https://www.apple.com/es/shop/buy-ipad/ipad-pro",
-      "fact": "The first iPad Pro came out in 2015",
-      "factSource": "https://en.wikipedia.org/wiki/IPad_Pro"
-    },
-    {
-      "id": "priceses-45",
-      "label": "iPhone 18 Pro",
-      "detail": "The base model with 256 GB",
-      "value": 1469,
+      "id": "priceses-r28-34",
+      "label": "Thermomix TM7",
+      "detail": "Vorwerk's cook-and-blend kitchen machine",
+      "value": 1549,
       "known": 1,
       "kr": {
-        "in": 1,
-        "eu": 1,
-        "us": 1
-      },
-      "source": "https://www.apple.com/es/shop/buy-iphone/iphone-18-pro",
-      "fact": "The first iPhone camera with an adjustable aperture",
-      "factSource": "https://en.wikipedia.org/wiki/IPhone_18_Pro"
-    },
-    {
-      "id": "priceses-46",
-      "label": "iPhone 18 Pro Max",
-      "detail": "The bigger Pro model with 256 GB",
-      "value": 1619,
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 2,
-        "us": 1
-      },
-      "source": "https://www.apple.com/es/shop/buy-iphone/iphone-18-pro",
-      "fact": "It was shown without a standard iPhone 18 beside it, a first",
-      "factSource": "https://en.wikipedia.org/wiki/IPhone_18_Pro"
-    },
-    {
-      "id": "priceses-47",
-      "label": "iPhone Duo",
-      "detail": "Apple's foldable iPhone, 256 GB",
-      "value": 2339,
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 2,
-        "us": 2
-      },
-      "source": "https://www.apple.com/es/shop/buy-iphone/iphone-duo",
-      "fact": "Apple's first foldable phone went on sale in October 2026",
-      "factSource": "https://en.wikipedia.org/wiki/IPhone_Duo"
-    },
-    {
-      "id": "priceses-48",
-      "label": "iPhone Duo with 2 TB",
-      "detail": "The foldable iPhone with the most storage",
-      "value": 3839,
-      "known": 3,
-      "kr": {
         "in": 3,
-        "eu": 3,
+        "eu": 1,
         "us": 3
       },
-      "source": "https://www.apple.com/es/shop/buy-iphone/iphone-duo",
-      "fact": "Its 7.6-inch inner screen is the largest on any iPhone yet",
-      "factSource": "https://en.wikipedia.org/wiki/IPhone_Duo"
+      "source": "https://www.vorwerk.com/es/es/s/shop/thermomix-tm7",
+      "calc": "price in Nov 2026",
+      "fact": "It is sold through home demonstrations, not in ordinary shops",
+      "factSource": "https://en.wikipedia.org/wiki/Thermomix"
     },
     {
       "id": "priceses-49",
@@ -750,6 +739,22 @@
       "source": "https://www.dacia.es/",
       "fact": "It has been Europe's best-selling car several years running",
       "factSource": "https://en.wikipedia.org/wiki/Dacia_Sandero"
+    },
+    {
+      "id": "priceses-r28-35",
+      "label": "SEAT Ibiza",
+      "detail": "SEAT's small five-door car, cheapest version",
+      "value": 17680.3,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://www.seat.es/ofertas/coches-nuevos/ibiza",
+      "calc": "PVP recomendado with brand financing, Nov 2026",
+      "fact": "It is built at SEAT's Martorell factory near Barcelona",
+      "factSource": "https://en.wikipedia.org/wiki/SEAT_Ibiza"
     },
     {
       "id": "priceses-50",
@@ -782,49 +787,20 @@
       "factSource": "https://en.wikipedia.org/wiki/Toyota_Corolla"
     },
     {
-      "id": "priceses-52",
-      "label": "Toyota RAV4",
-      "detail": "Toyota's hybrid family SUV, cheapest version",
-      "value": 44250,
-      "known": 2,
-      "kr": {
-        "in": 3,
-        "eu": 2,
-        "us": 1
-      },
-      "source": "https://www.toyota.es/",
-      "fact": "RAV4 stands for Recreational Active Vehicle with 4-wheel drive",
-      "factSource": "https://en.wikipedia.org/wiki/Toyota_RAV4"
-    },
-    {
-      "id": "priceses-53",
-      "label": "Toyota Land Cruiser",
-      "detail": "Toyota's big off-roader, cheapest version",
-      "value": 66500,
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 2,
-        "us": 2
-      },
-      "source": "https://www.toyota.es/",
-      "fact": "Built since 1951, it is Toyota's longest-running model",
-      "factSource": "https://en.wikipedia.org/wiki/Toyota_Land_Cruiser"
-    },
-    {
-      "id": "priceses-54",
-      "label": "Toyota Mirai",
-      "detail": "A car that runs on hydrogen",
-      "value": 74200.08,
+      "id": "priceses-r28-36",
+      "label": "Cupra Formentor",
+      "detail": "Cupra's sporty crossover, cheapest version",
+      "value": 35112.12,
       "known": 3,
       "kr": {
         "in": 3,
         "eu": 3,
         "us": 3
       },
-      "source": "https://www.toyota.es/",
-      "fact": "Its name is Japanese for 'future'",
-      "factSource": "https://en.wikipedia.org/wiki/Toyota_Mirai"
+      "source": "https://www.cupra.com/es-es/coches/formentor",
+      "calc": "PVP recomendado with brand financing, Nov 2026",
+      "fact": "It is named after Cap de Formentor, on Majorca",
+      "factSource": "https://en.wikipedia.org/wiki/Cupra_Formentor"
     },
     {
       "id": "priceses-55",

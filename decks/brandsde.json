@@ -900,34 +900,6 @@
       "fact": "The founder was 24 when he opened the first shop in Erkelenz"
     },
     {
-      "id": "brandsde-64",
-      "label": "Check24",
-      "detail": "Comparison site for prices and insurance",
-      "value": 1999,
-      "known": 1,
-      "kr": {
-        "in": 3,
-        "eu": 1,
-        "us": 3
-      },
-      "source": "https://de.wikipedia.org/wiki/Check24",
-      "fact": "It started out comparing car insurance online"
-    },
-    {
-      "id": "brandsde-65",
-      "label": "Trivago",
-      "detail": "Hotel price comparison site",
-      "value": 2005,
-      "known": 1,
-      "kr": {
-        "in": 2,
-        "eu": 1,
-        "us": 2
-      },
-      "source": "https://en.wikipedia.org/wiki/Trivago",
-      "fact": "Its founders built Germany's first hotel search engine"
-    },
-    {
       "id": "brandsde-66",
       "label": "Zalando",
       "detail": "Berlin online shop for fashion and shoes",
@@ -942,20 +914,6 @@
       "fact": "Its name comes from zapatos, the Spanish word for shoes"
     },
     {
-      "id": "brandsde-67",
-      "label": "Ecosia",
-      "detail": "Berlin search engine",
-      "value": 2009,
-      "known": 2,
-      "kr": {
-        "in": 3,
-        "eu": 2,
-        "us": 3
-      },
-      "source": "https://en.wikipedia.org/wiki/Ecosia",
-      "fact": "It spends 80% of its profits on planting trees"
-    },
-    {
       "id": "brandsde-68",
       "label": "FlixBus",
       "detail": "Long-distance coach network from Munich",
@@ -968,34 +926,6 @@
       },
       "source": "https://en.wikipedia.org/wiki/FlixBus",
       "fact": "Its first three routes, all in Bavaria, opened in February 2013"
-    },
-    {
-      "id": "brandsde-69",
-      "label": "N26",
-      "detail": "Berlin mobile bank",
-      "value": 2013,
-      "known": 2,
-      "kr": {
-        "in": 3,
-        "eu": 2,
-        "us": 3
-      },
-      "source": "https://en.wikipedia.org/wiki/N26",
-      "fact": "It began as Papayer GmbH and was renamed Number26 in 2014"
-    },
-    {
-      "id": "brandsde-70",
-      "label": "Personio",
-      "detail": "Munich maker of HR software for small firms",
-      "value": 2015,
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "source": "https://en.wikipedia.org/wiki/Personio",
-      "fact": "It became a unicorn in 2021, valued at $1.7 billion"
     }
   ]
 }

@@ -34,6 +34,23 @@
    "calc": "fare unchanged since 2 January 2010, per the page"
   },
   {
+   "id": "pricesmx-r28-1",
+   "label": "Telera",
+   "detail": "The flat white bread roll used for tortas",
+   "value": 3.5,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://www.chedraui.com.mx/telera-artesanal-3863869/p",
+   "calc": "Chedraui's price, Nov 2026, bakery counter",
+   "fact": "It is the usual bread for Mexico's torta sandwiches",
+   "factSource": "https://en.wikipedia.org/wiki/Torta"
+  },
+  {
    "id": "pricesmx-2",
    "label": "Trolebús ticket",
    "detail": "One trip on a regular Mexico City trolleybus line",
@@ -95,27 +112,10 @@
    "fact": "Its Line 2 holds the Guinness record for longest cable-car transit line"
   },
   {
-   "id": "pricesmx-6",
-   "label": "Mexicable ticket",
-   "detail": "One ride on Ecatepec's cable car",
-   "value": 9,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "latam": 3
-   },
-   "source": "https://es.wikipedia.org/wiki/Mexicable",
-   "fact": "It was the first cable car built in Mexico as public transport",
-   "factSource": "https://en.wikipedia.org/wiki/Ecatepec_de_Morelos",
-   "calc": "flat fare since 1 July 2024, per the page"
-  },
-  {
-   "id": "pricesmx-7",
-   "label": "Metrorrey ticket",
-   "detail": "One trip on Monterrey's metro",
-   "value": 9.8,
+   "id": "pricesmx-r28-2",
+   "label": "Boing mango drink",
+   "detail": "A small carton of the fruit drink",
+   "value": 8,
    "known": 2,
    "kr": {
     "in": 3,
@@ -123,104 +123,197 @@
     "us": 3,
     "latam": 2
    },
-   "source": "https://es.wikipedia.org/wiki/Metrorrey",
-   "fact": "Its first line opened in April 1991",
-   "calc": "fare in force from January 2026, per the page"
+   "source": "https://www.chedraui.com.mx/bebida-boing-con-pulpa-de-mango-fortificado-200ml-3094542/p",
+   "calc": "Chedraui's price, Nov 2026, 200 ml carton",
+   "fact": "Its maker, Pascual, is run as a workers' cooperative",
+   "factSource": "https://en.wikipedia.org/wiki/Pascual_Boing"
   },
   {
-   "id": "pricesmx-8",
-   "label": "El Insurgente, shortest trip",
-   "detail": "Train ticket for a trip within the Toluca valley",
+   "id": "pricesmx-r28-3",
+   "label": "Concha",
+   "detail": "The round sweet bun with a sugar-shell top",
+   "value": 13,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 1
+   },
+   "source": "https://www.chedraui.com.mx/concha-blanca-3248885/p",
+   "calc": "Chedraui's price, Nov 2026, bakery counter",
+   "fact": "Concha means 'shell', after its round, striped topping",
+   "factSource": "https://en.wikipedia.org/wiki/Concha_(bread)"
+  },
+  {
+   "id": "pricesmx-r28-4",
+   "label": "Gansito",
+   "detail": "Marinela's cream-and-jam snack cake",
    "value": 15,
-   "known": 2,
+   "known": 1,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "latam": 2
+    "latam": 1
    },
-   "source": "https://es.wikipedia.org/wiki/Tren_Interurbano_M%C3%A9xico-Toluca",
-   "fact": "Its trains are built to reach 160 km/h",
-   "calc": "lowest fare in the page's fare table"
+   "source": "https://www.chedraui.com.mx/gansito-marinela-50g-3018049/p",
+   "calc": "Chedraui's price, Nov 2026, one 50 g cake",
+   "fact": "Marinela created the Gansito in 1957",
+   "factSource": "https://es.wikipedia.org/wiki/Gansito"
   },
   {
-   "id": "pricesmx-9",
-   "label": "iCloud+ 50 GB",
-   "detail": "One month of Apple's smallest storage plan",
-   "value": 17,
+   "id": "pricesmx-r28-5",
+   "label": "Maruchan instant soup",
+   "detail": "A cup of the instant noodle soup",
+   "value": 19,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2,
+    "latam": 1
+   },
+   "source": "https://www.chedraui.com.mx/sopa-maruchan-pollo-64g-3089926/p",
+   "calc": "Chedraui's price, Nov 2026, chicken flavour, 64 g",
+   "fact": "Maruchan belongs to Toyo Suisan, a Japanese company",
+   "factSource": "https://en.wikipedia.org/wiki/Maruchan"
+  },
+  {
+   "id": "pricesmx-r28-6",
+   "label": "Coca-Cola bottle",
+   "detail": "The standard 600 ml single bottle of Coke",
+   "value": 23,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "latam": 1
+   },
+   "source": "https://www.chedraui.com.mx/refresco-coca-cola-original-600ml-3001968/p",
+   "calc": "Chedraui's regular price; on offer at $21.50 in Nov 2026",
+   "fact": "Mexican Coke uses sugar, not the US's corn syrup",
+   "factSource": "https://en.wikipedia.org/wiki/Mexican_Coke"
+  },
+  {
+   "id": "pricesmx-r28-7",
+   "label": "Takis Fuego",
+   "detail": "Rolled spicy corn snacks, a small bag",
+   "value": 25,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2,
+    "latam": 1
+   },
+   "source": "https://www.chedraui.com.mx/botana-takis-fuego-94g-3808318/p",
+   "calc": "Chedraui's price, Nov 2026, 94 g bag",
+   "fact": "Takis were created in Mexico by Barcel in 1999",
+   "factSource": "https://en.wikipedia.org/wiki/Takis"
+  },
+  {
+   "id": "pricesmx-r28-8",
+   "label": "Kinder Sorpresa",
+   "detail": "The chocolate egg with a toy inside",
+   "value": 31,
    "known": 2,
    "kr": {
     "in": 2,
-    "eu": 2,
-    "us": 1,
+    "eu": 1,
+    "us": 3,
     "latam": 2
    },
-   "source": "https://support.apple.com/es-mx/108047",
-   "fact": "iCloud replaced Apple's MobileMe service in October 2011",
-   "factSource": "https://en.wikipedia.org/wiki/ICloud"
+   "source": "https://www.chedraui.com.mx/chocolate-kinder-sopresa-nino-20g-3109206/p",
+   "calc": "Chedraui's price, Nov 2026, one 20 g egg",
+   "fact": "It can't be sold in the US because of the toy inside",
+   "factSource": "https://en.wikipedia.org/wiki/Kinder_Surprise"
   },
   {
-   "id": "pricesmx-10",
-   "label": "Metrobús to the airport",
-   "detail": "One ride on Line 4's San Lázaro to airport route",
-   "value": 30,
-   "known": 2,
+   "id": "pricesmx-r28-9",
+   "label": "Dozen eggs",
+   "detail": "Twelve white Bachoco eggs",
+   "value": 35,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "latam": 1
+   },
+   "source": "https://www.chedraui.com.mx/huevo-blanco-bachoco-12-piezas-3101194/p",
+   "calc": "Chedraui's price, Nov 2026",
+   "fact": "In 2017 Mexico was the world's fourth-largest egg producer",
+   "factSource": "https://en.wikipedia.org/wiki/Egg_as_food"
+  },
+  {
+   "id": "pricesmx-r28-10",
+   "label": "Pan Bimbo",
+   "detail": "A loaf of sliced white bread, 460 g",
+   "value": 37,
+   "known": 1,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "latam": 2
+    "latam": 1
    },
-   "source": "https://es.wikipedia.org/wiki/Metrob%C3%BAs_de_la_Ciudad_de_M%C3%A9xico",
-   "fact": "The Metrobús now has seven lines"
+   "source": "https://www.chedraui.com.mx/pan-blanco-bimbo-460g-3017890/p",
+   "calc": "Chedraui's price, Nov 2026",
+   "fact": "Its maker, Grupo Bimbo, is called the world's largest bakery",
+   "factSource": "https://en.wikipedia.org/wiki/Grupo_Bimbo"
   },
   {
-   "id": "pricesmx-11",
-   "label": "iCloud+ mid-size plan",
-   "detail": "One month of 200 GB of storage for Apple devices",
-   "value": 49,
-   "known": 3,
+   "id": "pricesmx-r28-11",
+   "label": "Kilo of Hass avocados",
+   "detail": "Loose Hass avocados at a supermarket",
+   "value": 42,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "latam": 1
+   },
+   "source": "https://www.chedraui.com.mx/aguacate-hass-por-kg-3102848/p",
+   "calc": "Chedraui's price, Nov 2026 per kilo",
+   "fact": "Mexico grows a quarter of the world's avocados",
+   "factSource": "https://en.wikipedia.org/wiki/Avocado"
+  },
+  {
+   "id": "pricesmx-r28-13",
+   "label": "Abuelita chocolate",
+   "detail": "Tablets of chocolate for hot chocolate, 180 g",
+   "value": 55,
+   "known": 1,
    "kr": {
     "in": 3,
     "eu": 3,
-    "us": 2,
-    "latam": 3
+    "us": 3,
+    "latam": 1
    },
-   "source": "https://support.apple.com/es-mx/108047",
-   "fact": "Every iCloud account gets 5 GB free",
-   "factSource": "https://en.wikipedia.org/wiki/ICloud"
+   "source": "https://www.chedraui.com.mx/chocolate-abuelita-tableta-de-180g-3309441/p",
+   "calc": "Chedraui's price, Nov 2026",
+   "fact": "The grandmother on the box is the actress Sara García",
+   "factSource": "https://en.wikipedia.org/wiki/Abuelita"
   },
   {
-   "id": "pricesmx-12",
-   "label": "Uber One",
-   "detail": "One month of Uber's membership",
-   "value": 70,
+   "id": "pricesmx-r28-14",
+   "label": "Nescafé Clásico, small jar",
+   "detail": "Instant coffee, a 60 g jar",
+   "value": 75,
    "known": 2,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 1,
-    "latam": 2
-   },
-   "source": "https://www.uber.com/mx/es/u/uber-one/",
-   "fact": "Uber was called UberCab until 2011",
-   "factSource": "https://en.wikipedia.org/wiki/Uber"
-  },
-  {
-   "id": "pricesmx-13",
-   "label": "Spotify Premium for students",
-   "detail": "One month, for verified students",
-   "value": 74,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
+    "in": 1,
+    "eu": 1,
     "us": 2,
     "latam": 2
    },
-   "source": "https://www.spotify.com/mx/premium/",
-   "fact": "Spotify had 306 million paying subscribers in March 2026",
-   "factSource": "https://en.wikipedia.org/wiki/Spotify"
+   "source": "https://www.chedraui.com.mx/cafe-soluble-nescafe-clasico-60g-3397834/p",
+   "calc": "Chedraui's price, Nov 2026",
+   "fact": "Nescafé was launched in Switzerland in 1938",
+   "factSource": "https://en.wikipedia.org/wiki/Nescaf%C3%A9"
   },
   {
    "id": "pricesmx-14",
@@ -271,35 +364,21 @@
    "calc": "INAH category I, Mexican nationals, 1 Jan to 31 Dec 2026, as listed by Chilango"
   },
   {
-   "id": "pricesmx-17",
-   "label": "Ecobici day pass",
-   "detail": "One day of Mexico City's shared bikes",
-   "value": 134,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "latam": 2
-   },
-   "source": "https://es.wikipedia.org/wiki/Ecobici_(Ciudad_de_M%C3%A9xico)",
-   "fact": "Ecobici started in February 2010"
-  },
-  {
-   "id": "pricesmx-18",
-   "label": "Spotify Premium",
-   "detail": "One month of the plan for one person",
-   "value": 139,
+   "id": "pricesmx-r28-15",
+   "label": "Big Mac",
+   "detail": "One burger at a McDonald's in Mexico",
+   "value": 109,
    "known": 1,
    "kr": {
-    "in": 1,
+    "in": 2,
     "eu": 1,
     "us": 1,
     "latam": 1
    },
-   "source": "https://www.spotify.com/mx/premium/",
-   "fact": "Spotify was founded in Stockholm in April 2006",
-   "factSource": "https://en.wikipedia.org/wiki/Spotify"
+   "source": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+   "calc": "The Economist's Big Mac index, July 2026",
+   "fact": "Mexico's first McDonald's opened in Mexico City in 1985",
+   "factSource": "https://en.wikipedia.org/wiki/List_of_countries_with_McDonald%27s_restaurants"
   },
   {
    "id": "pricesmx-19",
@@ -319,89 +398,10 @@
    "calc": "rate for national residents with official ID"
   },
   {
-   "id": "pricesmx-20",
-   "label": "iCloud+ 2 TB",
-   "detail": "One month of extra storage for Apple devices",
-   "value": 179,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2,
-    "latam": 3
-   },
-   "source": "https://support.apple.com/es-mx/108047",
-   "fact": "The largest plan, 12 TB, costs $999 a month"
-  },
-  {
-   "id": "pricesmx-21",
-   "label": "Spotify Premium Duo",
-   "detail": "One month for two people living together",
-   "value": 189,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "latam": 2
-   },
-   "source": "https://www.spotify.com/mx/premium/",
-   "fact": "Paid for a whole year at once, Duo costs $2,259"
-  },
-  {
-   "id": "pricesmx-22",
-   "label": "Apple TV streaming",
-   "detail": "One month of Apple's film and series service",
-   "value": 199,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 1,
-    "latam": 2
-   },
-   "source": "https://www.apple.com/mx/apple-tv-plus/",
-   "fact": "It was the first streaming service to win the Best Picture Oscar",
-   "factSource": "https://en.wikipedia.org/wiki/Apple_TV_(streaming_service)",
-   "calc": "standard monthly price, not the six-month offer"
-  },
-  {
-   "id": "pricesmx-23",
-   "label": "Spotify Premium Familiar",
-   "detail": "One month, up to six accounts at one address",
-   "value": 239,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "latam": 1
-   },
-   "source": "https://www.spotify.com/mx/premium/",
-   "fact": "Paid for a whole year at once, it costs $2,860"
-  },
-  {
-   "id": "pricesmx-24",
-   "label": "Netflix, top plan",
-   "detail": "One month of its most expensive plan",
-   "value": 369,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "latam": 1
-   },
-   "source": "https://www.netflix.com/mx/",
-   "fact": "Netflix began in 1997 by renting out DVDs by post",
-   "factSource": "https://en.wikipedia.org/wiki/Netflix",
-   "calc": "top of the page's range 'desde $139 hasta $369/mes'"
-  },
-  {
-   "id": "pricesmx-25",
-   "label": "Ecobici for a week",
-   "detail": "Seven days of Mexico City's shared bikes",
-   "value": 441,
+   "id": "pricesmx-r28-17",
+   "label": "Turibus ride",
+   "detail": "The red double-decker tour bus of Mexico City",
+   "value": 260,
    "known": 3,
    "kr": {
     "in": 3,
@@ -409,104 +409,95 @@
     "us": 3,
     "latam": 3
    },
-   "source": "https://es.wikipedia.org/wiki/Ecobici_(Ciudad_de_M%C3%A9xico)",
-   "fact": "Keeping a bike more than 24 hours brings a $12,450 charge"
+   "source": "https://turibus.com.mx/",
+   "calc": "lowest price shown for the Circuito CDMX route, Nov 2026",
+   "fact": "Its open-top red double-deckers began running in 2002",
+   "factSource": "https://es.wikipedia.org/wiki/Turib%C3%BAs"
   },
   {
-   "id": "pricesmx-26",
-   "label": "Ecobici yearly membership",
-   "detail": "A year of Mexico City's shared bikes",
-   "value": 588,
-   "known": 2,
+   "id": "pricesmx-r28-18",
+   "label": "Oster steam iron",
+   "detail": "A basic electric clothes iron",
+   "value": 405,
+   "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "latam": 2
+    "latam": 3
    },
-   "source": "https://es.wikipedia.org/wiki/Ecobici_(Ciudad_de_M%C3%A9xico)",
-   "fact": "It has about 9,300 bikes at 689 stations"
+   "source": "https://www.chedraui.com.mx/plancha-oster-gcstbs5051-013-azul-3686778/p",
+   "calc": "Chedraui's price, Nov 2026",
+   "fact": "The oldest irons were pans of hot coals or lumps of heated metal",
+   "factSource": "https://en.wikipedia.org/wiki/Clothes_iron"
   },
   {
-   "id": "pricesmx-27",
-   "label": "Passport for a toddler",
-   "detail": "One-year passport for a child under three",
-   "value": 920,
+   "id": "pricesmx-r28-19",
+   "label": "Oster blender",
+   "detail": "A six-speed kitchen blender",
+   "value": 775,
    "known": 2,
    "kr": {
     "in": 3,
     "eu": 3,
-    "us": 3,
+    "us": 2,
     "latam": 2
    },
-   "source": "https://www.bloomberglinea.com/latinoamerica/mexico/cuanto-cuesta-el-pasaporte-mexicano-en-2026-estas-son-las-tarifas/",
-   "fact": "People over 60 pay half price for any passport",
-   "calc": "Ley Federal de Derechos 2026, as reported by Bloomberg Línea, 1 Sep 2026"
+   "source": "https://www.chedraui.com.mx/licuadora-oster-6vel-pulso-negra-3902293/p",
+   "calc": "Chedraui's price, Nov 2026",
+   "fact": "The first blenders were made to mix malted milkshakes",
+   "factSource": "https://en.wikipedia.org/wiki/Blender_(appliance)"
   },
   {
-   "id": "pricesmx-28",
-   "label": "Six Flags México Gold pass",
-   "detail": "Season pass for the park's next season",
-   "value": 1200,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 1,
-    "latam": 1
-   },
-   "source": "https://www.sixflags.com/mexico",
-   "fact": "It opened in 1982 as Reino Aventura, home of Keiko the orca",
-   "factSource": "https://en.wikipedia.org/wiki/Six_Flags_M%C3%A9xico",
-   "calc": "Pase Anual Gold 2027, first purchase"
-  },
-  {
-   "id": "pricesmx-29",
-   "label": "Spotify Premium, a whole year",
-   "detail": "One person, a year paid in one go",
-   "value": 1390,
-   "known": 2,
+   "id": "pricesmx-r28-20",
+   "label": "JBL Go speaker",
+   "detail": "A pocket Bluetooth speaker, the Go 5",
+   "value": 1195,
+   "known": 3,
    "kr": {
     "in": 2,
     "eu": 2,
     "us": 2,
-    "latam": 2
+    "latam": 3
    },
-   "source": "https://www.spotify.com/mx/premium/",
-   "fact": "It works out to about $116 a month"
+   "source": "https://www.chedraui.com.mx/bocina-portatil-jbl-go-5-negro-3901016/p",
+   "calc": "Chedraui's price, Nov 2026",
+   "fact": "JBL is named after its founder, James Bullough Lansing",
+   "factSource": "https://en.wikipedia.org/wiki/JBL"
   },
   {
-   "id": "pricesmx-30",
-   "label": "Passport, three years",
-   "detail": "Mexican passport valid for three years",
-   "value": 1795,
-   "known": 1,
+   "id": "pricesmx-r28-21",
+   "label": "Tortilla press",
+   "detail": "Victoria's cast-iron press for tortillas",
+   "value": 1499,
+   "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "latam": 1
+    "latam": 3
    },
-   "source": "https://www.bloomberglinea.com/latinoamerica/mexico/cuanto-cuesta-el-pasaporte-mexicano-en-2026-estas-son-las-tarifas/",
-   "fact": "Fees are updated every year under the Federal Duties Law",
-   "calc": "Ley Federal de Derechos 2026, as reported by Bloomberg Línea, 1 Sep 2026"
+   "source": "https://www.chedraui.com.mx/prensa-para-tortillas-victoria-3771254/p",
+   "calc": "Chedraui's price, Nov 2026",
+   "fact": "Tortillas are unleavened flatbreads, so they don't rise like bread",
+   "factSource": "https://en.wikipedia.org/wiki/Tortilla"
   },
   {
-   "id": "pricesmx-31",
-   "label": "Microsoft's Office, one person",
-   "detail": "Microsoft 365 Personal: a year of Word, Excel and more",
-   "value": 1849,
-   "known": 2,
+   "id": "pricesmx-r28-22",
+   "label": "Presto pressure cooker",
+   "detail": "A 6-litre aluminium pressure cooker",
+   "value": 1799,
+   "known": 3,
    "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "latam": 2
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
    },
-   "source": "https://www.microsoft.com/es-mx/microsoft-365/buy/compare-all-microsoft-365-products",
-   "fact": "Office 365 was renamed Microsoft 365 in April 2020",
-   "factSource": "https://en.wikipedia.org/wiki/Microsoft_365",
-   "calc": "regular yearly price, not the first-year offer"
+   "source": "https://www.chedraui.com.mx/olla-presto-6-lt-aluminio-3068223/p",
+   "calc": "Chedraui's price, Nov 2026",
+   "fact": "Presto's maker was founded in 1905 and is based in Wisconsin",
+   "factSource": "https://en.wikipedia.org/wiki/National_Presto_Industries"
   },
   {
    "id": "pricesmx-32",
@@ -526,69 +517,89 @@
    "calc": "2026-27 home shirt, fan version, as reported by Crónica, 14 Jul 2026"
   },
   {
-   "id": "pricesmx-33",
-   "label": "Microsoft's Office family plan",
-   "detail": "Microsoft 365 Family: a year of Word, Excel and more",
-   "value": 2299,
+   "id": "pricesmx-r28-23",
+   "label": "Nike Air Force 1",
+   "detail": "The white leather trainers, men's",
+   "value": 2599,
    "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "latam": 2
+   },
+   "source": "https://www.nike.com/mx/t/air-force-1-07-calzado-para-hombre-jBrhbr/CW2288-111",
+   "calc": "Nike Mexico's price, Nov 2026",
+   "fact": "The first basketball shoe with Nike's Air cushioning",
+   "factSource": "https://en.wikipedia.org/wiki/Nike_Air_Force_1"
+  },
+  {
+   "id": "pricesmx-r28-24",
+   "label": "Yamaha classical guitar",
+   "detail": "The C40, a beginner's nylon-string guitar",
+   "value": 3250,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://www.chedraui.com.mx/guitarra-clasica-yamaha-c40-6002838/p",
+   "calc": "Chedraui's price, Nov 2026",
+   "fact": "Yamaha started out in 1887 making reed organs",
+   "factSource": "https://en.wikipedia.org/wiki/Yamaha_Corporation"
+  },
+  {
+   "id": "pricesmx-r28-26",
+   "label": "Benotto mountain bike",
+   "detail": "A 24-inch bike with 18 gears",
+   "value": 3999,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 3
+   },
+   "source": "https://www.chedraui.com.mx/null-3921467/p",
+   "calc": "Chedraui's price, Nov 2026, women's Lyon model",
+   "fact": "Mountain biking took off in 1970s California on old 'ballooner' bikes",
+   "factSource": "https://en.wikipedia.org/wiki/Mountain_bike"
+  },
+  {
+   "id": "pricesmx-r28-27",
+   "label": "AirPods Pro 3",
+   "detail": "Apple's noise-cancelling earbuds, new",
+   "value": 5299,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "latam": 2
+   },
+   "source": "https://www.apple.com/mx/shop/buy-airpods/airpods-pro-3",
+   "calc": "Apple Mexico's price, Nov 2026",
+   "fact": "The first AirPods that can track your heart rate",
+   "factSource": "https://en.wikipedia.org/wiki/AirPods_Pro"
+  },
+  {
+   "id": "pricesmx-r28-28",
+   "label": "Samsung 50-inch TV",
+   "detail": "A 4K smart TV",
+   "value": 7195,
+   "known": 3,
    "kr": {
     "in": 2,
     "eu": 2,
     "us": 2,
-    "latam": 2
+    "latam": 3
    },
-   "source": "https://www.microsoft.com/es-mx/microsoft-365/buy/compare-all-microsoft-365-products",
-   "fact": "Up to six people can share one Family plan",
-   "factSource": "https://en.wikipedia.org/wiki/Microsoft_365"
-  },
-  {
-   "id": "pricesmx-34",
-   "label": "Passport, six years",
-   "detail": "Mexican passport valid for six years",
-   "value": 2440,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "latam": 1
-   },
-   "source": "https://www.bloomberglinea.com/latinoamerica/mexico/cuanto-cuesta-el-pasaporte-mexicano-en-2026-estas-son-las-tarifas/",
-   "fact": "People with disabilities pay half price",
-   "calc": "Ley Federal de Derechos 2026, as reported by Bloomberg Línea, 1 Sep 2026"
-  },
-  {
-   "id": "pricesmx-35",
-   "label": "Passport, ten years",
-   "detail": "Mexican passport valid for ten years, for adults",
-   "value": 4280,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "latam": 1
-   },
-   "source": "https://www.bloomberglinea.com/latinoamerica/mexico/cuanto-cuesta-el-pasaporte-mexicano-en-2026-estas-son-las-tarifas/",
-   "fact": "At Mexican consulates in the US it costs $209",
-   "factSource": "https://consulmex.sre.gob.mx/saintpaul/index.php/ddi/pasm/5-seccion/208-costos",
-   "calc": "Ley Federal de Derechos 2026, as reported by Bloomberg Línea, 1 Sep 2026"
-  },
-  {
-   "id": "pricesmx-36",
-   "label": "Apple Watch SE 3",
-   "detail": "Apple's lower-priced smartwatch",
-   "value": 5499,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 1,
-    "latam": 2
-   },
-   "source": "https://www.apple.com/mx/shop/buy-watch/apple-watch",
-   "fact": "Apple added the cheaper SE model in September 2020",
-   "factSource": "https://en.wikipedia.org/wiki/Apple_Watch"
+   "source": "https://www.chedraui.com.mx/pantalla-samsung-50-pulgadas-4k-smart-tv-3892012/p",
+   "calc": "Chedraui's price, Nov 2026",
+   "fact": "Samsung has been the world's top TV maker since 2006",
+   "factSource": "https://en.wikipedia.org/wiki/Samsung_Electronics"
   },
   {
    "id": "pricesmx-37",
@@ -623,20 +634,55 @@
    "factSource": "https://en.wikipedia.org/wiki/IPad"
   },
   {
-   "id": "pricesmx-39",
-   "label": "iPhone 17e",
-   "detail": "Apple's lower-priced phone, 256 GB",
-   "value": 16999,
+   "id": "pricesmx-r28-29",
+   "label": "Nintendo Switch 2",
+   "detail": "Nintendo's newest games console",
+   "value": 12939,
    "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "latam": 2
+   },
+   "source": "https://www.chedraui.com.mx/consola-nintendo-switch-2-256gb-estandar-6020708/p",
+   "calc": "Chedraui's price, Nov 2026",
+   "fact": "Its controllers can also work like a computer mouse",
+   "factSource": "https://en.wikipedia.org/wiki/Nintendo_Switch_2"
+  },
+  {
+   "id": "pricesmx-r28-30",
+   "label": "Xbox Series S",
+   "detail": "Microsoft's small all-digital console",
+   "value": 15479,
+   "known": 3,
    "kr": {
     "in": 2,
     "eu": 2,
     "us": 1,
+    "latam": 3
+   },
+   "source": "https://www.chedraui.com.mx/consola-xbox-series-s-1tb-estandar-6019491/p",
+   "calc": "Chedraui's price, Nov 2026, 1 TB",
+   "fact": "It has no disc drive, so every game is downloaded",
+   "factSource": "https://en.wikipedia.org/wiki/Xbox_Series_X_and_Series_S"
+  },
+  {
+   "id": "pricesmx-r28-31",
+   "label": "Italika motorbike",
+   "detail": "The FT150, an everyday work motorbike",
+   "value": 19999,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
     "latam": 2
    },
-   "source": "https://www.apple.com/mx/shop/buy-iphone/iphone-17e",
-   "fact": "It went on sale in March 2026, replacing the 16e",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_17e"
+   "source": "https://www.chedraui.com.mx/motocicleta-italika-rojo-ft150-3923945/p",
+   "calc": "Chedraui's list price; on offer at $16,999 in Nov 2026",
+   "fact": "Italika belongs to Mexico's Grupo Salinas",
+   "factSource": "https://es.wikipedia.org/wiki/Italika"
   },
   {
    "id": "pricesmx-40",
@@ -653,6 +699,40 @@
    "source": "https://www.apple.com/mx/shop/buy-iphone/iphone-17",
    "fact": "It's the first base iPhone with no 128 GB version",
    "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
+  },
+  {
+   "id": "pricesmx-r28-32",
+   "label": "MacBook Air",
+   "detail": "Apple's thin laptop, base model",
+   "value": 29999,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "latam": 2
+   },
+   "source": "https://www.apple.com/mx/shop/buy-mac/macbook-air",
+   "calc": "Apple Mexico's price, 13-inch, Nov 2026",
+   "fact": "Sold as the world's thinnest notebook, at just 19 mm",
+   "factSource": "https://en.wikipedia.org/wiki/MacBook_Air"
+  },
+  {
+   "id": "pricesmx-r28-33",
+   "label": "Chevrolet Aveo",
+   "detail": "Chevrolet's small sedan, base version",
+   "value": 239800,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "latam": 2
+   },
+   "source": "https://www.chevrolet.com.mx/autos/aveo-sedan",
+   "calc": "'Desde' price of the 2026 Aveo Sedán",
+   "fact": "Today's Aveo is built in China by SAIC-GM-Wuling",
+   "factSource": "https://en.wikipedia.org/wiki/Chevrolet_Aveo"
   },
   {
    "id": "pricesmx-41",
@@ -672,21 +752,21 @@
    "calc": "list price, not the offer price"
   },
   {
-   "id": "pricesmx-42",
-   "label": "Kia K3 sedan",
-   "detail": "Kia's small sedan, cheapest version",
-   "value": 305100,
-   "known": 2,
+   "id": "pricesmx-r28-34",
+   "label": "MG3",
+   "detail": "MG's small hatchback, base version",
+   "value": 306000,
+   "known": 3,
    "kr": {
-    "in": 3,
-    "eu": 3,
+    "in": 2,
+    "eu": 2,
     "us": 3,
-    "latam": 2
+    "latam": 3
    },
-   "source": "https://www.kia.com/mx/",
-   "fact": "It was unveiled in Mexico in 2023 and is built in Nuevo León",
-   "factSource": "https://en.wikipedia.org/wiki/Kia_K3_(BL7)",
-   "calc": "'desde' price on Kia Mexico's home page"
+   "source": "https://www.mgmotor.com.mx/",
+   "calc": "list price; 'precio especial' from $276,000 in Nov 2026",
+   "fact": "MG stands for Morris Garages, the name it began with",
+   "factSource": "https://en.wikipedia.org/wiki/MG_Cars"
   },
   {
    "id": "pricesmx-43",
@@ -706,89 +786,38 @@
    "calc": "list price of the Sense Base TM 2026, not the CrediNissan price"
   },
   {
-   "id": "pricesmx-44",
-   "label": "Renault Duster",
-   "detail": "Compact SUV, cheapest version",
-   "value": 406000,
-   "known": 1,
+   "id": "pricesmx-r28-35",
+   "label": "Mazda3 sedan",
+   "detail": "Mazda's compact sedan, base version",
+   "value": 413900,
+   "known": 3,
    "kr": {
-    "in": 2,
+    "in": 3,
     "eu": 2,
-    "us": 3,
-    "latam": 1
+    "us": 2,
+    "latam": 3
    },
-   "source": "https://www.renault.com.mx/",
-   "fact": "In Europe the same car is sold as a Dacia",
-   "factSource": "https://en.wikipedia.org/wiki/Dacia_Duster",
-   "calc": "list price, not the offer price"
+   "source": "https://www.mazda.mx/vehiculos/mazda-3-sedan",
+   "calc": "'Desde' price of the 2027 Mazda3 Sedán",
+   "fact": "Mazda3s have been built in Salamanca, Guanajuato",
+   "factSource": "https://en.wikipedia.org/wiki/Mazda3"
   },
   {
-   "id": "pricesmx-45",
-   "label": "Honda City",
-   "detail": "Honda's small sedan, cheapest version",
-   "value": 408900,
+   "id": "pricesmx-r28-36",
+   "label": "Toyota Hilux",
+   "detail": "Toyota's pickup truck, base version",
+   "value": 570900,
    "known": 2,
    "kr": {
     "in": 1,
-    "eu": 3,
+    "eu": 2,
     "us": 3,
     "latam": 2
    },
-   "source": "https://www.honda.mx/autos",
-   "fact": "The first City could come with a folding scooter in the boot",
-   "factSource": "https://en.wikipedia.org/wiki/Honda_City",
-   "calc": "Honda's suggested retail price"
-  },
-  {
-   "id": "pricesmx-46",
-   "label": "Nissan Sentra",
-   "detail": "Nissan's compact sedan, cheapest version",
-   "value": 448100,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2,
-    "latam": 1
-   },
-   "source": "https://www.nissan.com.mx/sentra/",
-   "fact": "In Mexico an older Sentra lived on as the Tsuru until 2017",
-   "factSource": "https://en.wikipedia.org/wiki/Nissan_Sentra",
-   "calc": "list price of the Sense CVT, not the CrediNissan price"
-  },
-  {
-   "id": "pricesmx-47",
-   "label": "Nissan's workhorse pick-up",
-   "detail": "The NP300 Pick Up, cheapest version",
-   "value": 501990,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "latam": 1
-   },
-   "source": "https://www.nissan.com.mx/np300/",
-   "fact": "Mexico's NP300 is built in Cuernavaca, Morelos",
-   "factSource": "https://en.wikipedia.org/wiki/Nissan_Navara",
-   "calc": "list price of the Pick Up TM AC 2026, not the CrediNissan price"
-  },
-  {
-   "id": "pricesmx-48",
-   "label": "Nissan Kicks",
-   "detail": "Nissan's small SUV, cheapest version",
-   "value": 522990,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 2,
-    "latam": 1
-   },
-   "source": "https://www.nissan.com.mx/kicks/",
-   "fact": "The new Kicks for North America is built in Aguascalientes",
-   "factSource": "https://en.wikipedia.org/wiki/Nissan_Kicks",
-   "calc": "list price of the Advance CVT"
+   "source": "https://www.toyota.mx/hilux",
+   "calc": "'Desde' price, Nov 2026",
+   "fact": "Top Gear set one alight and left it on a building being demolished",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Hilux"
   },
   {
    "id": "pricesmx-49",
@@ -808,23 +837,6 @@
    "calc": "Honda's suggested retail price"
   },
   {
-   "id": "pricesmx-50",
-   "label": "Nissan X-Trail",
-   "detail": "Nissan's family SUV, cheapest version",
-   "value": 615990,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 3,
-    "latam": 1
-   },
-   "source": "https://www.nissan.com.mx/x-trail/",
-   "fact": "Nissan has made the X-Trail since 2000",
-   "factSource": "https://en.wikipedia.org/wiki/Nissan_X-Trail",
-   "calc": "list price of the Advance 2 Row, not the CrediNissan price"
-  },
-  {
    "id": "pricesmx-51",
    "label": "Kia Sportage",
    "detail": "Kia's compact SUV, cheapest version",
@@ -842,55 +854,38 @@
    "calc": "'desde' price on Kia Mexico's home page"
   },
   {
-   "id": "pricesmx-52",
-   "label": "Honda CR-V",
-   "detail": "Honda's compact SUV, cheapest version",
-   "value": 830900,
-   "known": 1,
+   "id": "pricesmx-r28-37",
+   "label": "Volvo XC60",
+   "detail": "Volvo's mid-size SUV, plug-in hybrid",
+   "value": 1299900,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "latam": 3
+   },
+   "source": "https://www.volvocars.com/mx/",
+   "calc": "cash price shown, Nov 2026",
+   "fact": "Volvo invented the three-point seat belt and let others use it free",
+   "factSource": "https://en.wikipedia.org/wiki/Volvo_Cars"
+  },
+  {
+   "id": "pricesmx-r28-38",
+   "label": "Mercedes G-Class",
+   "detail": "The boxy German off-roader, base petrol version",
+   "value": 3958999.99,
+   "known": 3,
    "kr": {
     "in": 2,
     "eu": 1,
-    "us": 1,
-    "latam": 1
-   },
-   "source": "https://www.honda.mx/autos",
-   "fact": "Honda says CR-V stands for Comfortable Runabout Vehicle",
-   "factSource": "https://en.wikipedia.org/wiki/Honda_CR-V",
-   "calc": "Honda's suggested retail price"
-  },
-  {
-   "id": "pricesmx-53",
-   "label": "Kia Telluride",
-   "detail": "Kia's big three-row SUV, cheapest version",
-   "value": 1191300,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
     "us": 2,
-    "latam": 2
+    "latam": 3
    },
-   "source": "https://www.kia.com/mx/",
-   "fact": "It was named World Car of the Year in 2020",
-   "factSource": "https://en.wikipedia.org/wiki/Kia_Telluride",
-   "calc": "'desde' price of the 2025 model on Kia Mexico's home page"
-  },
-  {
-   "id": "pricesmx-54",
-   "label": "Honda Pilot",
-   "detail": "Honda's biggest SUV, with three rows of seats",
-   "value": 1240900,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2,
-    "latam": 2
-   },
-   "source": "https://www.honda.mx/autos",
-   "fact": "It's built in Lincoln, Alabama",
-   "factSource": "https://en.wikipedia.org/wiki/Honda_Pilot",
-   "calc": "Honda's suggested retail price"
+   "source": "https://www.mercedes-benz.com.mx/es/passengercars/models.html",
+   "calc": "'Desde' price of the petrol G-Class, Nov 2026",
+   "fact": "It was first developed as a military off-roader",
+   "factSource": "https://en.wikipedia.org/wiki/Mercedes-Benz_G-Class"
   }
  ]
 }

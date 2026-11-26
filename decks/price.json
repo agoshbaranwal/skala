@@ -9,7 +9,7 @@
   "sig": 3,
   "currency": "USD"
  },
- "scope": "US dollars, Nov 2026, or when sold",
+ "scope": "Prices in the US, Nov 2026",
  "only": [
   "us",
   "w"
@@ -17,34 +17,137 @@
  "dailyUntil": "2026-12-02",
  "cards": [
   {
-   "id": "price-v2-1",
-   "label": "iCloud+ 50 GB, one month",
-   "detail": "Apple's smallest storage upgrade",
-   "value": 0.99,
+   "id": "price-r28-1",
+   "label": "Pound of bananas",
+   "detail": "Loose bananas at a US supermarket, by weight",
+   "value": 0.655,
    "known": 2,
    "kr": {
     "in": 2,
     "eu": 2,
     "us": 1
    },
-   "source": "https://support.apple.com/en-us/108047",
-   "fact": "In India the same plan costs 75 rupees a month",
-   "as": "an iCloud+ 50 GB plan"
+   "source": "https://fred.stlouisfed.org/series/APU0000711211",
+   "calc": "US city average per pound, Oct 2026 (Bureau of Labor Statistics)",
+   "fact": "The banana most traded worldwide is a Cavendish type, Grande Naine",
+   "factSource": "https://en.wikipedia.org/wiki/Cavendish_banana",
+   "as": "a pound of bananas"
   },
   {
-   "id": "price-5",
-   "label": "Raspberry Pi Pico",
-   "detail": "Tiny programmable computer board",
-   "value": 4,
+   "id": "price-r28-2",
+   "label": "AriZona iced tea",
+   "detail": "A big can of the sweet iced tea",
+   "value": 0.99,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
-    "us": 3
+    "us": 1
    },
-   "source": "https://en.wikipedia.org/wiki/Raspberry_Pi",
-   "fact": "Raspberry Pi is the best-selling British computer of all time",
-   "as": "a Raspberry Pi Pico"
+   "source": "https://drinkarizona.com/blogs/news/why-is-arizona-iced-tea-still-99",
+   "calc": "price printed on the can, as the maker confirmed in Mar 2026",
+   "fact": "AriZona was founded in Brooklyn, New York, not in Arizona",
+   "factSource": "https://en.wikipedia.org/wiki/AriZona_Beverage_Company",
+   "as": "an AriZona iced tea"
+  },
+  {
+   "id": "price-62",
+   "label": "Costco hot dog and drink",
+   "detail": "The food court's famous combo",
+   "value": 1.5,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Costco",
+   "fact": "Costco sells more than half of the world's cashews",
+   "as": "a Costco hot dog and drink"
+  },
+  {
+   "id": "price-r28-4",
+   "label": "Dozen eggs",
+   "detail": "Large white eggs at a US supermarket",
+   "value": 2.32,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fred.stlouisfed.org/series/APU0000708111",
+   "calc": "US city average, Oct 2026 (Bureau of Labor Statistics)",
+   "fact": "A hen bred for laying can lay over 300 eggs a year",
+   "factSource": "https://en.wikipedia.org/wiki/Chicken",
+   "as": "a dozen eggs"
+  },
+  {
+   "id": "price-63",
+   "label": "New York subway ride",
+   "detail": "One trip at the full fare",
+   "value": 3,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www.mta.info/fares",
+   "fact": "With 423 stations, it has more than any other metro",
+   "factSource": "https://en.wikipedia.org/wiki/New_York_City_Subway",
+   "as": "a New York subway ride"
+  },
+  {
+   "id": "price-r28-5",
+   "label": "Gallon of gas",
+   "detail": "Regular petrol at the pump, US national average",
+   "value": 3.5554,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://gasprices.aaa.com/",
+   "calc": "AAA's national average for regular, 26 Nov 2026",
+   "fact": "A 42-gallon barrel of crude oil gives about 19 gallons of gas",
+   "factSource": "https://en.wikipedia.org/wiki/Gasoline",
+   "as": "a gallon of gas"
+  },
+  {
+   "id": "price-r28-6",
+   "label": "Gallon of milk",
+   "detail": "Whole milk in a plastic jug, US average",
+   "value": 4.101,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fred.stlouisfed.org/series/APU0000709112",
+   "calc": "US city average, Oct 2026 (Bureau of Labor Statistics)",
+   "fact": "India, not the US, is the world's biggest milk producer",
+   "factSource": "https://en.wikipedia.org/wiki/Milk",
+   "as": "a gallon of milk"
+  },
+  {
+   "id": "price-r28-7",
+   "label": "Costco rotisserie chicken",
+   "detail": "A whole roast chicken from the warehouse club",
+   "value": 4.99,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "source": "https://goodmorningamerica.com/food/story/rotisserie-chicken-protein-grocery-store-prices-134198428",
+   "calc": "Costco's price, as reported by Good Morning America, 2026",
+   "fact": "Costco sold 157.4 million rotisserie chickens in 2025",
+   "factSource": "https://www.tastingtable.com/2207713/how-many-rotisserie-chickens-costco-sold-2025/",
+   "as": "a Costco rotisserie chicken"
   },
   {
    "id": "price-6",
@@ -63,126 +166,276 @@
    "as": "a Big Mac"
   },
   {
-   "id": "price-7",
-   "label": "Netflix with ads, one month",
-   "detail": "The streaming service's cheapest plan",
-   "value": 8.99,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.thewrap.com/industry-news/business/netflix-price-increase-2026",
-   "fact": "It started in 1998 by renting out DVDs by post",
-   "factSource": "https://en.wikipedia.org/wiki/Netflix",
-   "as": "a month of Netflix with ads"
-  },
-  {
-   "id": "price-9",
-   "label": "Spotify Premium, one month",
-   "detail": "The music service's plan for one person",
-   "value": 12.99,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Spotify",
-   "fact": "Over 100 million songs, 8 million podcasts, 800,000 audiobooks",
-   "as": "a month of Spotify Premium"
-  },
-  {
-   "id": "price-10",
-   "label": "ChatGPT Plus, one month",
-   "detail": "OpenAI's popular paid plan",
-   "value": 20,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://dupple.com/learn/chatgpt-plus-vs-pro",
-   "fact": "It hit 100 million monthly users in two months",
-   "factSource": "https://en.wikipedia.org/wiki/ChatGPT_Plus",
-   "as": "a month of ChatGPT Plus"
-  },
-  {
-   "id": "price-v2-2",
-   "label": "Olympics ticket in Los Angeles",
-   "detail": "The cheapest seat at the next Summer Games",
-   "value": 28,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://la28.org/en/newsroom/la28-announces-tickets-and-hospitality-packages-go-on-sale-for-olympic-games-in-2026-and-paralympic-games-in-2027.html",
-   "fact": "The first Games since 1948 to build nothing new and permanent",
-   "as": "an Olympics ticket in Los Angeles"
-  },
-  {
-   "id": "price-v2-3",
-   "label": "Angkor Wat day pass",
-   "detail": "One-day entry to Cambodia's great temple complex",
-   "value": 37,
+   "id": "price-r28-8",
+   "label": "Pound of bacon",
+   "detail": "Sliced bacon at a US supermarket",
+   "value": 6.686,
    "known": 2,
    "kr": {
     "in": 2,
-    "eu": 2,
-    "us": 2
+    "eu": 1,
+    "us": 1
    },
-   "source": "https://www.angkorenterprise.gov.kh/en/available-tickets",
-   "fact": "It was built as a Hindu temple and later became Buddhist",
-   "factSource": "https://en.wikipedia.org/wiki/Angkor_Wat",
-   "as": "an Angkor Wat day pass"
+   "source": "https://fred.stlouisfed.org/series/APU0000704111",
+   "calc": "US city average, Oct 2026 (Bureau of Labor Statistics)",
+   "fact": "What Americans call Canadian bacon is back bacon",
+   "factSource": "https://en.wikipedia.org/wiki/Bacon",
+   "as": "a pound of bacon"
   },
   {
-   "id": "price-11",
-   "label": "Mario Kart World",
-   "detail": "Racing game for Nintendo's newest console",
-   "value": 79.99,
+   "id": "price-r28-9",
+   "label": "San Francisco cable car ride",
+   "detail": "One trip on the city's historic cable cars",
+   "value": 9,
    "known": 2,
    "kr": {
     "in": 2,
     "eu": 2,
     "us": 1
    },
-   "source": "https://en.wikipedia.org/wiki/Mario_Kart_World",
-   "fact": "Up to 24 players can race at once, twice the old limit"
+   "source": "https://www.sfmta.com/getting-around/muni/fares",
+   "calc": "single ride, Nov 2026",
+   "fact": "It is the world's last manually operated cable car system",
+   "factSource": "https://en.wikipedia.org/wiki/San_Francisco_cable_car_system",
+   "as": "a San Francisco cable car ride"
   },
   {
-   "id": "price-12",
-   "label": "Bhutan tourist fee, one night",
-   "detail": "Charged to most foreign visitors",
-   "value": 100,
+   "id": "price-r28-11",
+   "label": "Gateway Arch tram ride",
+   "detail": "The little tram to the top of the arch in St. Louis",
+   "value": 15,
    "known": 3,
    "kr": {
-    "in": 2,
+    "in": 3,
     "eu": 3,
-    "us": 3
+    "us": 1
    },
-   "source": "https://en.wikipedia.org/wiki/Tourism_in_Bhutan",
-   "fact": "Only 287 tourists visited Bhutan in 1974, its first open year",
-   "as": "the Bhutan tourist fee"
+   "source": "https://www.nps.gov/jeff/planyourvisit/fees.htm",
+   "calc": "adult starting price, Nov 2026",
+   "fact": "It is the world's tallest arch",
+   "factSource": "https://en.wikipedia.org/wiki/Gateway_Arch",
+   "as": "a Gateway Arch tram ride"
   },
   {
-   "id": "price-13",
-   "label": "Galápagos park fee",
-   "detail": "Entry for one adult foreign visitor",
-   "value": 200,
+   "id": "price-r28-12",
+   "label": "Zippo lighter",
+   "detail": "The classic brushed-chrome windproof lighter",
+   "value": 20.95,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www.zippo.com/products/classic-brushed-chrome",
+   "calc": "Zippo's regular price; on sale at $15.71 in Nov 2026",
+   "fact": "Every Zippo windproof lighter has an unlimited lifetime guarantee",
+   "factSource": "https://en.wikipedia.org/wiki/Zippo",
+   "as": "a Zippo lighter"
+  },
+  {
+   "id": "price-r28-13",
+   "label": "Statue of Liberty ticket",
+   "detail": "Ferry and entry for one adult, general admission",
+   "value": 26,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.statuecitycruises.com/statue-of-liberty-tickets",
+   "calc": "adult general admission, Nov 2026",
+   "fact": "Gustave Eiffel built the iron framework inside it",
+   "factSource": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+   "as": "a Statue of Liberty ticket"
+  },
+  {
+   "id": "price-r28-14",
+   "label": "Carhartt beanie",
+   "detail": "The ribbed knit work hat with a turned-up cuff",
+   "value": 27.99,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 2,
+    "us": 1
+   },
+   "source": "https://www.carhartt.com/product/101070/knit-cuffed-beanie",
+   "calc": "Carhartt's price, Nov 2026",
+   "fact": "Carhartt first made tough work clothes for railroad workers",
+   "factSource": "https://en.wikipedia.org/wiki/Carhartt",
+   "as": "a Carhartt beanie"
+  },
+  {
+   "id": "price-r28-15",
+   "label": "Grand Canyon entry, one car",
+   "detail": "A pass for a private car and everyone in it",
+   "value": 35,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.nps.gov/grca/planyourvisit/fees.htm",
+   "calc": "private vehicle pass, Nov 2026",
+   "fact": "Nearly two billion years of Earth's history show in its walls",
+   "factSource": "https://en.wikipedia.org/wiki/Grand_Canyon",
+   "as": "Grand Canyon entry"
+  },
+  {
+   "id": "price-r28-16",
+   "label": "Hoover Dam tour",
+   "detail": "A guided tour inside the dam, one person",
+   "value": 40,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www.usbr.gov/lc/hooverdam/service/index.html",
+   "calc": "Guided Dam Tour, Nov 2026",
+   "fact": "Its power plant was once the world's largest hydroelectric plant",
+   "factSource": "https://en.wikipedia.org/wiki/Hoover_Dam",
+   "as": "a Hoover Dam tour"
+  },
+  {
+   "id": "price-r28-17",
+   "label": "Empire State Building ticket",
+   "detail": "Entry to the 86th-floor observation deck",
+   "value": 46,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.esbnyc.com/buy-tickets",
+   "calc": "lowest adult price shown, Nov 2026",
+   "fact": "It went up in just 410 days",
+   "factSource": "https://en.wikipedia.org/wiki/Empire_State_Building",
+   "as": "an Empire State Building ticket"
+  },
+  {
+   "id": "price-r28-18",
+   "label": "New York Yankees cap",
+   "detail": "The fitted New Era cap the team wears on the field",
+   "value": 49.99,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.neweracap.com/products/new-york-yankees-authentic-collection-59fifty-fitted",
+   "calc": "New Era's price, Nov 2026",
+   "fact": "New Era has made every Major League Baseball team's caps since 1993",
+   "factSource": "https://en.wikipedia.org/wiki/New_Era_Cap_Company",
+   "as": "a Yankees cap"
+  },
+  {
+   "id": "price-r28-19",
+   "label": "Titleist Pro V1 golf balls",
+   "detail": "A box of twelve of the famous golf ball",
+   "value": 58,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
     "us": 2
    },
-   "source": "https://galapagosconservation.org.uk/galapagos-national-park-entry-fee-increase-2024/",
-   "fact": "The fee doubled in 2024, its first rise since 1998",
-   "as": "the Galápagos park fee"
+   "source": "https://www.titleist.com/golf-balls/pro-v1",
+   "calc": "Titleist's price for a dozen, Nov 2026",
+   "fact": "A player won the very first tournament the Pro V1 was used in",
+   "factSource": "https://en.wikipedia.org/wiki/Titleist",
+   "as": "a dozen Titleist golf balls"
+  },
+  {
+   "id": "price-r28-20",
+   "label": "Disneyland ticket",
+   "detail": "One day at Disneyland Park in California",
+   "value": 104,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://skift.com/2026/10/07/disney-october-ticket-price-increase/",
+   "calc": "lowest-tier one-day ticket, as reported by Skift, Oct 2026",
+   "fact": "The only Disney park built under Walt Disney's own supervision",
+   "factSource": "https://en.wikipedia.org/wiki/Disneyland",
+   "as": "a Disneyland ticket"
+  },
+  {
+   "id": "price-r28-21",
+   "label": "Nike Air Force 1",
+   "detail": "The white leather trainers, men's, new",
+   "value": 115,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.nike.com/t/air-force-1-07-mens-shoes-jBrhbr/CW2288-111",
+   "calc": "Nike's price, Nov 2026",
+   "fact": "The first basketball shoe with Nike's Air cushioning",
+   "factSource": "https://en.wikipedia.org/wiki/Nike_Air_Force_1",
+   "as": "Nike Air Force 1s"
+  },
+  {
+   "id": "price-r28-22",
+   "label": "NFL jersey",
+   "detail": "Nike's replica of a player's shirt, men's",
+   "value": 150,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "source": "https://www.nike.com/t/george-pickens-dallas-cowboys-mens-nike-nfl-game-jersey-nxZ7tK/67NMDCGH7RF-FYU",
+   "calc": "Nike Game jersey, Nov 2026",
+   "fact": "The NFL draws bigger average crowds than any other pro league",
+   "factSource": "https://en.wikipedia.org/wiki/National_Football_League",
+   "as": "an NFL jersey"
+  },
+  {
+   "id": "price-r28-23",
+   "label": "Timberland boots",
+   "detail": "The classic yellow waterproof work boots",
+   "value": 220,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.timberland.com/en-us/p/mens-shoes-boots-6-inch-boots/timberland-premium-6-inch-waterproof-boot-for-men-TB010061713",
+   "calc": "Timberland's price, men's, Nov 2026",
+   "fact": "Timberland made its name with waterproof boots made by injection moulding",
+   "factSource": "https://en.wikipedia.org/wiki/Timberland_(company)",
+   "as": "Timberland boots"
+  },
+  {
+   "id": "price-r28-24",
+   "label": "Weber kettle grill",
+   "detail": "The round charcoal barbecue, 22-inch",
+   "value": 229,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www.weber.com/US/en/grills/charcoal-grills/original-kettle-series/original-kettle-charcoal-grill-22in/14401001.html",
+   "calc": "Weber's price for the Original Kettle Premium, Nov 2026",
+   "fact": "The first one was made from metal halves meant for buoys",
+   "factSource": "https://en.wikipedia.org/wiki/Weber-Stephen_Products",
+   "as": "a Weber grill"
   },
   {
    "id": "price-14",
@@ -198,6 +451,57 @@
    "source": "https://www.apple.com/shop/product/MFHP4LL/A/airpods-pro-3",
    "fact": "The first AirPods that can track your heart rate",
    "factSource": "https://en.wikipedia.org/wiki/AirPods_Pro"
+  },
+  {
+   "id": "price-r28-25",
+   "label": "North Face Nuptse jacket",
+   "detail": "The puffy down jacket, men's retro style",
+   "value": 380,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.thenorthface.com/en-us/p/mens/mens-jackets-and-vests/mens-insulated-and-down-211702/mens-1996-retro-nuptse-jacket-NF0A3C8D",
+   "calc": "The North Face's price, Nov 2026",
+   "fact": "The North Face was founded in San Francisco",
+   "factSource": "https://en.wikipedia.org/wiki/The_North_Face",
+   "as": "a North Face jacket"
+  },
+  {
+   "id": "price-r28-26",
+   "label": "Apple Watch",
+   "detail": "Apple's main smartwatch, base model",
+   "value": 399,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.apple.com/shop/buy-watch/apple-watch",
+   "calc": "Series 12, Nov 2026",
+   "fact": "It can take an ECG of your heart from the wrist",
+   "factSource": "https://en.wikipedia.org/wiki/Apple_Watch",
+   "as": "an Apple Watch"
+  },
+  {
+   "id": "price-r28-27",
+   "label": "Bose QuietComfort Ultra",
+   "detail": "Over-ear noise-cancelling headphones, new",
+   "value": 449,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones-2nd-gen/QCUH2-HEADPHONEARN.html",
+   "calc": "Bose's regular price; on sale at $369 in Nov 2026",
+   "fact": "Bose made noise-cancelling headsets for pilots before home listeners",
+   "factSource": "https://en.wikipedia.org/wiki/Bose_Corporation",
+   "as": "Bose headphones"
   },
   {
    "id": "price-15",
@@ -227,6 +531,23 @@
    "source": "https://www.notebookcheck.net/PS5-and-Xbox-hit-record-low-U-S-sales-amid-console-price-hikes-Switch-2-emerges-stronger.1330141.0.html",
    "fact": "Sony had shipped 100 million of them by November 2026",
    "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
+  },
+  {
+   "id": "price-r28-28",
+   "label": "LEGO Millennium Falcon",
+   "detail": "The big collector's Star Wars ship set",
+   "value": 849.99,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://brickset.com/sets/75192-1/Millennium-Falcon",
+   "calc": "US list price",
+   "fact": "The set has 7,541 pieces",
+   "factSource": "https://brickset.com/sets/75192-1/Millennium-Falcon",
+   "as": "a LEGO Millennium Falcon"
   },
   {
    "id": "price-17",
@@ -261,20 +582,21 @@
    "as": "a MacBook Air"
   },
   {
-   "id": "price-20",
-   "label": "iPhone Duo",
-   "detail": "Apple's folding phone, new",
-   "value": 1999,
-   "known": 2,
+   "id": "price-r28-29",
+   "label": "Peloton bike",
+   "detail": "The home exercise bike with a big screen",
+   "value": 1695,
+   "known": 3,
    "kr": {
-    "in": 2,
+    "in": 3,
     "eu": 2,
     "us": 2
    },
-   "source": "https://www.apple.com/shop/buy-iphone/iphone-17",
-   "fact": "Opened up, its inner screen measures 7.6 inches",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_Duo",
-   "as": "an iPhone Duo"
+   "source": "https://www.onepeloton.com/bikes",
+   "calc": "Peloton's price for the Bike, Nov 2026",
+   "fact": "Peloton, founded in 2012, is based in New York City",
+   "factSource": "https://en.wikipedia.org/wiki/Peloton_Interactive",
+   "as": "a Peloton bike"
   },
   {
    "id": "price-21",
@@ -293,19 +615,21 @@
    "as": "an Apple Vision Pro"
   },
   {
-   "id": "price-v2-4",
-   "label": "World Cup final ticket",
-   "detail": "Best seat at the 2026 football final, launch price",
-   "value": 6730,
-   "known": 1,
+   "id": "price-r28-30",
+   "label": "Omega Speedmaster",
+   "detail": "The Moonwatch, steel on a steel bracelet",
+   "value": 9000,
+   "known": 3,
    "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
+    "in": 2,
+    "eu": 2,
+    "us": 2
    },
-   "source": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup",
-   "fact": "At the 2022 World Cup the top ticket cost about $1,607",
-   "as": "a World Cup final ticket"
+   "source": "https://www.omegawatches.com/en-us/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001002",
+   "calc": "Omega's US price, Nov 2026",
+   "fact": "Apollo astronauts wore it on the Moon",
+   "factSource": "https://en.wikipedia.org/wiki/Omega_Speedmaster",
+   "as": "an Omega Speedmaster"
   },
   {
    "id": "price-23",
@@ -324,19 +648,21 @@
    "as": "a Rolex Submariner"
   },
   {
-   "id": "price-24",
-   "label": "Everest climbing permit",
-   "detail": "Nepal's spring fee for one foreign climber",
-   "value": 15000,
-   "known": 2,
+   "id": "price-r28-31",
+   "label": "Harley-Davidson Street Bob",
+   "detail": "A Harley cruiser motorbike, base model",
+   "value": 14999,
+   "known": 1,
    "kr": {
     "in": 1,
-    "eu": 2,
-    "us": 2
+    "eu": 1,
+    "us": 1
    },
-   "source": "https://kathmandupost.com/money/2026/05/06/everest-permits-steady-but-revenue-climbs-to-record",
-   "fact": "In 2026 a Sherpa guide set out for his record 32nd summit",
-   "as": "an Everest climbing permit"
+   "source": "https://www.harley-davidson.com/us/en/motorcycles/street-bob.html",
+   "calc": "starting price, Nov 2026",
+   "fact": "Harley-Davidson was founded in Milwaukee in 1903",
+   "factSource": "https://en.wikipedia.org/wiki/Harley-Davidson",
+   "as": "a Harley-Davidson"
   },
   {
    "id": "price-25",
@@ -370,6 +696,23 @@
    "as": "a Toyota Corolla"
   },
   {
+   "id": "price-r28-32",
+   "label": "Honda Civic",
+   "detail": "Honda's compact car, base model",
+   "value": 26290,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.caranddriver.com/honda/civic",
+   "calc": "MSRP of the 2027 base model",
+   "fact": "The first Civic went on sale in 1972",
+   "factSource": "https://en.wikipedia.org/wiki/Honda_Civic",
+   "as": "a Honda Civic"
+  },
+  {
    "id": "price-27",
    "label": "Tesla Model 3",
    "detail": "An American electric car, base model",
@@ -386,35 +729,72 @@
    "as": "a Tesla Model 3"
   },
   {
-   "id": "price-v2-5",
-   "label": "Toyota Land Cruiser",
-   "detail": "A Japanese off-road SUV, base model",
-   "value": 59775,
+   "id": "price-r28-33",
+   "label": "Ford F-Series pickup",
+   "detail": "The F-150, America's big pickup truck, base model",
+   "value": 40905,
    "known": 2,
    "kr": {
-    "in": 1,
+    "in": 3,
     "eu": 2,
-    "us": 2
-   },
-   "source": "https://www.caranddriver.com/toyota/land-cruiser",
-   "fact": "Toyota's longest-running line of models, made since 1951",
-   "factSource": "https://en.wikipedia.org/wiki/Toyota_Land_Cruiser",
-   "as": "a Toyota Land Cruiser"
-  },
-  {
-   "id": "price-29",
-   "label": "A year at Harvard",
-   "detail": "Tuition, housing, food and fees for one student",
-   "value": 91634,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
     "us": 1
    },
-   "source": "https://www.thecrimson.com/article/2026/6/29/harvard-sticker-price-inflation/",
-   "fact": "Students from families earning under $200,000 pay no tuition",
-   "as": "a year at Harvard"
+   "source": "https://www.caranddriver.com/ford/f-150",
+   "calc": "MSRP of the 2027 base model",
+   "fact": "The F-Series has been the best-selling US pickup since 1977",
+   "factSource": "https://en.wikipedia.org/wiki/Ford_F-Series",
+   "as": "a Ford F-150"
+  },
+  {
+   "id": "price-r28-34",
+   "label": "Jeep Wrangler",
+   "detail": "The boxy off-road Jeep, base model",
+   "value": 44625,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www.caranddriver.com/jeep/wrangler",
+   "calc": "MSRP of the 2027 base model",
+   "fact": "It descends directly from the jeep of World War II",
+   "factSource": "https://en.wikipedia.org/wiki/Jeep_Wrangler",
+   "as": "a Jeep Wrangler"
+  },
+  {
+   "id": "price-r28-35",
+   "label": "Chevrolet Corvette",
+   "detail": "The American sports car, base model",
+   "value": 74595,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www.caranddriver.com/chevrolet/corvette",
+   "calc": "MSRP of the 2027 Stingray",
+   "fact": "The current Corvette is the first with its engine behind the seats",
+   "factSource": "https://en.wikipedia.org/wiki/Chevrolet_Corvette_(C8)",
+   "as": "a Corvette"
+  },
+  {
+   "id": "price-r28-36",
+   "label": "Cadillac Escalade",
+   "detail": "Cadillac's huge full-size SUV, base model",
+   "value": 106895,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "source": "https://www.caranddriver.com/cadillac/escalade",
+   "calc": "MSRP of the 2027 base model",
+   "fact": "Cadillac got the first one into production in just ten months",
+   "factSource": "https://en.wikipedia.org/wiki/Cadillac_Escalade",
+   "as": "a Cadillac Escalade"
   },
   {
    "id": "price-31",
@@ -433,6 +813,23 @@
    "as": "a Porsche sports car"
   },
   {
+   "id": "price-r28-37",
+   "label": "Mercedes G-Class",
+   "detail": "The boxy German off-roader, base model",
+   "value": 158000,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://www.caranddriver.com/mercedes-benz/g-class",
+   "calc": "MSRP of the 2027 base model",
+   "fact": "It was first developed as a military off-roader",
+   "factSource": "https://en.wikipedia.org/wiki/Mercedes-Benz_G-Class",
+   "as": "a Mercedes G-Class"
+  },
+  {
    "id": "price-v2-6",
    "label": "Ferrari sports car",
    "detail": "An Italian Amalfi coupé, base model",
@@ -447,6 +844,23 @@
    "fact": "Enzo Ferrari sold and raced Alfa Romeos before starting his firm",
    "factSource": "https://en.wikipedia.org/wiki/Ferrari",
    "as": "a Ferrari sports car"
+  },
+  {
+   "id": "price-r28-38",
+   "label": "A typical US house",
+   "detail": "The middle price of homes sold in October",
+   "value": 416700,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www.nar.realtor/newsroom/existing-home-sales-decreased-5-5-percent-october-nar-report",
+   "calc": "median existing-home price, Oct 2026 (National Association of Realtors)",
+   "fact": "About 65% of American households own their home",
+   "factSource": "https://en.wikipedia.org/wiki/Home-ownership_in_the_United_States",
+   "as": "a typical US house"
   },
   {
    "id": "price-32",
@@ -465,481 +879,21 @@
    "as": "a Rolls-Royce Phantom"
   },
   {
-   "id": "price-33",
-   "label": "Virgin Galactic seat",
-   "detail": "One ticket to the edge of space",
-   "value": 750000,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://en.wikipedia.org/wiki/Virgin_Galactic",
-   "fact": "Branson was the first company founder to fly to space on his own ship",
-   "as": "a Virgin Galactic seat"
-  },
-  {
-   "id": "price-v2-7",
-   "label": "Messi's World Cup shirts",
-   "detail": "Six he wore in 2022, sold together in 2023",
-   "value": 7800000,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 2
-   },
-   "source": "https://www.foxsports.com/articles/soccer/set-of-6-messi-world-cup-shirts-sells-for-78-million-at-auction-in-new-york",
-   "fact": "Part of the money was set aside for a children's hospital project in Barcelona"
-  },
-  {
-   "id": "price-v2-8",
-   "label": "Magna Carta copy",
-   "detail": "A 1297 copy of England's famous charter, sold in 2007",
-   "value": 21300000,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://en.wikipedia.org/wiki/Magna_Carta",
-   "fact": "Australia bought another 1297 copy in 1952 for just £12,500",
-   "as": "a Magna Carta copy"
-  },
-  {
-   "id": "price-41",
-   "label": "Apex the stegosaurus",
-   "detail": "Dinosaur fossil sold at auction in 2024",
-   "value": 44600000,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/wiki/Apex_(dinosaur)",
-   "fact": "It is the largest Stegosaurus skeleton known"
-  },
-  {
-   "id": "price-43",
-   "label": "Falcon 9 launch",
-   "detail": "One SpaceX rocket launch",
-   "value": 74000000,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://en.wikipedia.org/wiki/Falcon_9",
-   "fact": "A single booster has flown as many as 37 times",
-   "as": "a Falcon 9 launch"
-  },
-  {
-   "id": "price-46",
-   "label": "Shot Sage Blue Marilyn",
-   "detail": "Andy Warhol portrait, sold in 2022",
-   "value": 195000000,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://en.wikipedia.org/wiki/Shot_Marilyns",
-   "fact": "Warhol let an artist shoot them, thinking she meant with a camera"
-  },
-  {
-   "id": "price-49",
-   "label": "Salvator Mundi",
-   "detail": "Leonardo da Vinci painting, sold in 2017",
-   "value": 450300000,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
-   "fact": "In 1958 it sold for £45, credited to one of Leonardo's pupils",
-   "factSource": "https://en.wikipedia.org/wiki/Salvator_Mundi_(painting)"
-  },
-  {
-   "id": "price-v2-10",
-   "label": "Instagram",
-   "detail": "The photo app, bought by Facebook in 2012",
-   "value": 1000000000,
+   "id": "price-r28-39",
+   "label": "Lamborghini Revuelto",
+   "detail": "Lamborghini's top V12 supercar, base model",
+   "value": 668794,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
     "us": 1
    },
-   "source": "https://en.wikipedia.org/wiki/Instagram",
-   "fact": "It began as Burbn, an app for checking in at places"
-  },
-  {
-   "id": "price-v2-11",
-   "label": "Twitter",
-   "detail": "The social network, bought by Elon Musk in 2022",
-   "value": 44000000000,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Acquisition_of_Twitter_by_Elon_Musk",
-   "fact": "The deal valued each share at $54.20"
-  },
-  {
-   "id": "price-61",
-   "label": "US postage stamp",
-   "detail": "A Forever stamp for a first-class letter",
-   "value": 0.82,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 1
-   },
-   "source": "https://pe.usps.com/text/dmm300/Notice123.htm",
-   "fact": "Forever stamps first went on sale in 2007 at 41 cents",
-   "factSource": "https://en.wikipedia.org/wiki/Forever_stamp",
-   "as": "a US postage stamp"
-  },
-  {
-   "id": "price-62",
-   "label": "Costco hot dog and drink",
-   "detail": "The food court's famous combo",
-   "value": 1.5,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Costco",
-   "fact": "Costco sells more than half of the world's cashews",
-   "as": "a Costco hot dog and drink"
-  },
-  {
-   "id": "price-63",
-   "label": "New York subway ride",
-   "detail": "One trip at the full fare",
-   "value": 3,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 1
-   },
-   "source": "https://www.mta.info/fares",
-   "fact": "With 423 stations, it has more than any other metro",
-   "factSource": "https://en.wikipedia.org/wiki/New_York_City_Subway",
-   "as": "a New York subway ride"
-  },
-  {
-   "id": "price-64",
-   "label": "Amazon Prime, one year",
-   "detail": "Delivery and video membership in the US",
-   "value": 139,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Amazon_Prime",
-   "fact": "It started in 2005 at $79 a year",
-   "as": "a year of Amazon Prime"
-  },
-  {
-   "id": "price-65",
-   "label": "Apple Music, one month",
-   "detail": "Apple's music streaming plan for one",
-   "value": 11.99,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.apple.com/apple-music/",
-   "fact": "Students pay just $6.99 a month",
-   "as": "a month of Apple Music"
-  },
-  {
-   "id": "price-66",
-   "label": "Alaska",
-   "detail": "Bought by the US from Russia in 1867",
-   "value": 7200000,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Alaska_Purchase",
-   "fact": "Critics mocked the deal as Seward's Folly",
-   "as": "Alaska"
-  },
-  {
-   "id": "price-67",
-   "label": "Louisiana Purchase",
-   "detail": "Land the US bought from France in 1803",
-   "value": 15000000,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Louisiana_Purchase",
-   "fact": "It worked out at less than three cents an acre",
-   "as": "the Louisiana Purchase"
-  },
-  {
-   "id": "price-68",
-   "label": "WhatsApp",
-   "detail": "The messaging app, bought by Facebook in 2014",
-   "value": 19000000000,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/List_of_mergers_and_acquisitions_by_Meta_Platforms",
-   "fact": "In 2013 it had about 200 million users and just 50 staff",
-   "factSource": "https://en.wikipedia.org/wiki/WhatsApp"
-  },
-  {
-   "id": "price-69",
-   "label": "YouTube",
-   "detail": "The video site, bought by Google in 2006",
-   "value": 1650000000,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/List_of_mergers_and_acquisitions_by_Alphabet",
-   "fact": "Its first video, Me at the zoo, was filmed at San Diego Zoo",
-   "factSource": "https://en.wikipedia.org/wiki/YouTube"
-  },
-  {
-   "id": "price-70",
-   "label": "Android",
-   "detail": "The phone software, bought by Google in 2005",
-   "value": 50000000,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/List_of_mergers_and_acquisitions_by_Alphabet",
-   "fact": "It was first meant to run digital cameras, not phones",
-   "factSource": "https://en.wikipedia.org/wiki/Android_(operating_system)"
-  },
-  {
-   "id": "price-71",
-   "label": "Pixar",
-   "detail": "The animation studio, bought by Disney in 2006",
-   "value": 7400000000,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Pixar",
-   "fact": "Steve Jobs paid George Lucas $5 million for its start in 1986"
-  },
-  {
-   "id": "price-72",
-   "label": "Marvel",
-   "detail": "The superhero company, bought by Disney in 2009",
-   "value": 4000000000,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Marvel_Entertainment",
-   "fact": "It went bankrupt in 1996, 13 years before Disney bought it"
-  },
-  {
-   "id": "price-73",
-   "label": "Skype",
-   "detail": "The video-call app, bought by Microsoft in 2011",
-   "value": 8500000000,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/List_of_mergers_and_acquisitions_by_Microsoft",
-   "fact": "Its software was written by four developers in Estonia",
-   "factSource": "https://en.wikipedia.org/wiki/Skype"
-  },
-  {
-   "id": "price-74",
-   "label": "LinkedIn",
-   "detail": "The work network, bought by Microsoft in 2016",
-   "value": 26200000000,
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/List_of_mergers_and_acquisitions_by_Microsoft",
-   "fact": "About 1.3 billion people have signed up to it",
-   "factSource": "https://en.wikipedia.org/wiki/LinkedIn"
-  },
-  {
-   "id": "price-75",
-   "label": "Activision Blizzard",
-   "detail": "Call of Duty's maker, bought by Microsoft",
-   "value": 68700000000,
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://en.wikipedia.org/wiki/List_of_mergers_and_acquisitions_by_Microsoft",
-   "fact": "Its Skylanders games are credited with starting toys-to-life games",
-   "factSource": "https://en.wikipedia.org/wiki/Activision_Blizzard"
-  },
-  {
-   "id": "price-76",
-   "label": "The Scream",
-   "detail": "A pastel version by Munch, sold in 2012",
-   "value": 119900000,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
-   "fact": "In 2012 it was the priciest artwork ever sold at a public auction",
-   "factSource": "https://en.wikipedia.org/wiki/The_Scream",
-   "as": "The Scream"
-  },
-  {
-   "id": "price-77",
-   "label": "Klimt's Elisabeth Lederer",
-   "detail": "Gustav Klimt portrait, sold in 2025",
-   "value": 236400000,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
-   "fact": "It became the most expensive modern artwork ever sold at auction",
-   "factSource": "https://en.wikipedia.org/wiki/Portrait_of_Elisabeth_Lederer"
-  },
-  {
-   "id": "price-78",
-   "label": "Dorothy's ruby slippers",
-   "detail": "A pair from The Wizard of Oz, sold in 2024",
-   "value": 32500000,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Ruby_slippers",
-   "fact": "Another pair's owner uses it to raise money for children's charities",
-   "calc": "$28 million plus fees",
-   "as": "Dorothy's ruby slippers"
-  },
-  {
-   "id": "price-79",
-   "label": "Babe Ruth's jersey",
-   "detail": "Worn in his famous called-shot game, sold in 2024",
-   "value": 24120000,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Babe_Ruth%27s_called_shot",
-   "fact": "Ruth later admitted he didn't point, but said it made a great story",
-   "as": "Babe Ruth's jersey"
-  },
-  {
-   "id": "price-80",
-   "label": "Sue the T. rex",
-   "detail": "Fossil skeleton sold at auction in 1997",
-   "value": 8362500,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2
-   },
-   "source": "https://en.wikipedia.org/wiki/Sue_(dinosaur)",
-   "fact": "Chicago's Field Museum won it, outbidding the Smithsonian",
-   "as": "Sue the T. rex"
-  },
-  {
-   "id": "price-81",
-   "label": "Double Eagle gold coin",
-   "detail": "A rare 1933 US $20 coin, sold in 2021",
-   "value": 18872250,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2
-   },
-   "source": "https://en.wikipedia.org/wiki/1933_double_eagle",
-   "fact": "It is the most expensive coin ever sold",
-   "as": "the Double Eagle gold coin"
-  },
-  {
-   "id": "price-82",
-   "label": "Paul Newman's Rolex",
-   "detail": "The actor's own Daytona watch, sold in 2017",
-   "value": 17752500,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://en.wikipedia.org/wiki/Rolex_Daytona",
-   "fact": "When Newman gave it away in 1984, it sold for about $200",
-   "as": "Paul Newman's Rolex"
-  },
-  {
-   "id": "price-83",
-   "label": "First Superman comic",
-   "detail": "A copy of Action Comics No. 1, sold in 2024",
-   "value": 6000000,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Action_Comics_1",
-   "fact": "Its creators were paid $130 for the whole story",
-   "as": "the first Superman comic"
+   "source": "https://www.caranddriver.com/lamborghini/revuelto",
+   "calc": "MSRP of the 2027 base model",
+   "fact": "Lamborghini tractors are still made, by a separate company",
+   "factSource": "https://en.wikipedia.org/wiki/Lamborghini",
+   "as": "a Lamborghini"
   }
  ]
 }

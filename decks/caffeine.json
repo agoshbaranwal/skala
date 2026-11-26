@@ -271,26 +271,6 @@
    "factSource": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf"
   },
   {
-   "id": "caffeine-v3-13",
-   "label": "Coca-Cola Plus",
-   "detail": "Japan's Coke with added fibre, 470 ml bottle",
-   "value": 45,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 1,
-    "kr": 3,
-    "id": 3
-   },
-   "source": "https://www.coca-cola.com/jp/ja/brands/coca-cola/products",
-   "fact": "It's sold in Japan as an approved health drink"
-  },
-  {
    "id": "caffeine-v3-14",
    "label": "Diet Coke",
    "detail": "330 ml can",
@@ -546,27 +526,6 @@
    "fact": "Its label says to drink no more than 500 ml a day"
   },
   {
-   "id": "caffeine-v3-26",
-   "label": "Starbucks Korea latte, Tall",
-   "detail": "Caffè latte, 355 ml (12 oz), as sold in Korea",
-   "value": 75,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "au": 2,
-    "br": 2,
-    "latam": 2,
-    "jp": 2,
-    "kr": 1,
-    "id": 2
-   },
-   "source": "https://www.starbucks.co.kr/menu/drink_view.do?product_cd=41",
-   "fact": "In Korea a Tall Americano has twice the caffeine",
-   "factSource": "https://www.starbucks.co.kr/menu/drink_view.do?product_cd=94"
-  },
-  {
    "id": "caffeine-v3-27",
    "label": "Red Bull",
    "detail": "250 ml can",
@@ -696,48 +655,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Indian_filter_coffee"
   },
   {
-   "id": "caffeine-v3-33",
-   "label": "Costa espresso shot",
-   "detail": "One shot of Costa Coffee espresso, UK",
-   "value": 100,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "au": 1,
-    "br": 1,
-    "latam": 1,
-    "jp": 1,
-    "kr": 1,
-    "id": 1
-   },
-   "source": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf",
-   "fact": "Costa's shorter ristretto shot has a little less, 90 mg",
-   "factSource": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf"
-  },
-  {
-   "id": "caffeine-v3-34",
-   "label": "Starbucks Korea Americano, Tall",
-   "detail": "Caffè Americano, 355 ml (12 oz), as sold in Korea",
-   "value": 150,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "au": 2,
-    "br": 2,
-    "latam": 2,
-    "jp": 2,
-    "kr": 1,
-    "id": 2
-   },
-   "source": "https://www.starbucks.co.kr/menu/drink_view.do?product_cd=94",
-   "fact": "That's twice what a Tall latte has in Korea",
-   "factSource": "https://www.starbucks.co.kr/menu/drink_view.do?product_cd=41"
-  },
-  {
    "id": "caffeine-v3-35",
    "label": "Monster Energy",
    "detail": "473 ml (16 fl oz) can of the original",
@@ -802,27 +719,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Prime_Hydration"
   },
   {
-   "id": "caffeine-v3-38",
-   "label": "Starbucks UK filter coffee, Tall",
-   "detail": "Pike Place brewed coffee, Tall, as sold in the UK",
-   "value": 209.8,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 2,
-    "au": 2,
-    "br": 2,
-    "latam": 2,
-    "jp": 2,
-    "kr": 2,
-    "id": 2
-   },
-   "source": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf",
-   "fact": "A Grande filter has about 45 mg more",
-   "factSource": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf"
-  },
-  {
    "id": "caffeine-v3-39",
    "label": "Dunkin' coffee, medium",
    "detail": "Hot brewed coffee, 414 ml (14 fl oz), US",
@@ -862,48 +758,6 @@
    },
    "source": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf",
    "fact": "Costa makes it with three short cortissimo shots",
-   "factSource": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf"
-  },
-  {
-   "id": "caffeine-v3-41",
-   "label": "Starbucks UK filter coffee, Grande",
-   "detail": "Pike Place brewed coffee, Grande, as sold in the UK",
-   "value": 254.6,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 2,
-    "au": 2,
-    "br": 2,
-    "latam": 2,
-    "jp": 2,
-    "kr": 2,
-    "id": 2
-   },
-   "source": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf",
-   "fact": "Starbucks told Which? it now tests caffeine drink by drink",
-   "factSource": "https://www.which.co.uk/news/article/caffeine-levels-in-high-street-coffees-vary-significantly-which-finds-ay7cA4G1zh1S"
-  },
-  {
-   "id": "caffeine-v3-42",
-   "label": "Costa Americano, medium",
-   "detail": "Medium Americano, three shots, Costa Coffee UK",
-   "value": 325,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 2,
-    "au": 2,
-    "br": 2,
-    "latam": 2,
-    "jp": 2,
-    "kr": 2,
-    "id": 2
-   },
-   "source": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf",
-   "fact": "A large Costa Americano has four shots: 400 mg",
    "factSource": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf"
   },
   {
@@ -1036,27 +890,6 @@
    "factSource": "https://en.wikipedia.org/wiki/AriZona_Beverage_Company"
   },
   {
-   "id": "caffeine-v3-49",
-   "label": "Costa cortado",
-   "detail": "Two short corto shots with milk, Costa Coffee UK",
-   "value": 141,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 2,
-    "au": 2,
-    "br": 2,
-    "latam": 2,
-    "jp": 2,
-    "kr": 2,
-    "id": 2
-   },
-   "source": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf",
-   "fact": "Costa's single espresso shot has 100 mg",
-   "factSource": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf"
-  },
-  {
    "id": "caffeine-v3-50",
    "label": "Bang Energy",
    "detail": "473 ml (16 fl oz) can, US",
@@ -1076,27 +909,6 @@
    "source": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/24",
    "fact": "Monster Beverage bought Bang in 2023",
    "factSource": "https://en.wikipedia.org/wiki/Bang_Energy"
-  },
-  {
-   "id": "caffeine-v3-51",
-   "label": "Guayakí Yerba Mate",
-   "detail": "458 ml (15.5 fl oz) can of mint yerba mate",
-   "value": 150,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 3,
-    "kr": 3,
-    "id": 3
-   },
-   "source": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/22",
-   "fact": "Its brand has been renamed Yerba Madre",
-   "factSource": "https://yerbamadre.com/"
   },
   {
    "id": "caffeine-v3-52",
@@ -1140,6 +952,202 @@
    "source": "https://www.celsius.com/essential-facts/",
    "fact": "Its Essentials cans carry 270 mg",
    "factSource": "https://www.celsius.com/essential-facts/"
+  },
+  {
+   "id": "caffeine-v3-r28-1",
+   "label": "Starbucks Caramel Frappuccino",
+   "detail": "Grande, blended with ice, Starbucks UK",
+   "value": 30.8,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf",
+   "calc": "Grande, the same with any milk, UK guide",
+   "fact": "Its name blends frappe, a New England milkshake, with cappuccino",
+   "factSource": "https://en.wikipedia.org/wiki/Frappuccino"
+  },
+  {
+   "id": "caffeine-v3-r28-2",
+   "label": "Starbucks hot chocolate",
+   "detail": "Classic Hot Chocolate, Grande, Starbucks UK",
+   "value": 26.1,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf",
+   "calc": "Grande, the same with any milk, UK guide",
+   "fact": "Starbucks UK tops it with whipped cream and a mocha drizzle",
+   "factSource": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf"
+  },
+  {
+   "id": "caffeine-v3-r28-3",
+   "label": "Costa cappuccino",
+   "detail": "Medium cappuccino, Costa Coffee UK",
+   "value": 325,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf",
+   "calc": "Medium is three espresso shots, Costa UK guide",
+   "fact": "Coca-Cola bought Costa Coffee in January 2019",
+   "factSource": "https://en.wikipedia.org/wiki/Costa_Coffee"
+  },
+  {
+   "id": "caffeine-v3-r28-4",
+   "label": "Bubble tea",
+   "detail": "One cup of milk tea with tapioca pearls",
+   "value": 34.8,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 2,
+    "latam": 2,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2710508/nutrients",
+   "calc": "USDA FNDDS: 8 mg per 100 g x 435 g (one item, any size)",
+   "fact": "It started in Taiwan in the 1980s",
+   "factSource": "https://en.wikipedia.org/wiki/Bubble_tea"
+  },
+  {
+   "id": "caffeine-v3-r28-5",
+   "label": "Tiramisu",
+   "detail": "One slice of the coffee-soaked Italian dessert",
+   "value": 59.5,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2705702/nutrients",
+   "calc": "USDA FNDDS: 34 mg per 100 g x 175 g piece",
+   "fact": "Its name is Italian for pick me up",
+   "factSource": "https://en.wikipedia.org/wiki/Tiramisu"
+  },
+  {
+   "id": "caffeine-v3-r28-6",
+   "label": "Kombucha",
+   "detail": "One 12 fl oz (355 ml) bottle of fermented tea",
+   "value": 40.9,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1,
+    "au": 1,
+    "br": 2,
+    "latam": 2,
+    "jp": 3,
+    "kr": 2,
+    "id": 3
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2710509/nutrients",
+   "calc": "USDA FNDDS: 11 mg per 100 g x 372 g (12 fl oz bottle)",
+   "fact": "It's tea fermented by a culture of bacteria and yeast",
+   "factSource": "https://en.wikipedia.org/wiki/Kombucha"
+  },
+  {
+   "id": "caffeine-v3-r28-7",
+   "label": "V Energy",
+   "detail": "Australia and NZ's green energy drink, 250 ml can",
+   "value": 77.5,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 1,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://v-energy-drink.com/products/green-original",
+   "calc": "31.0 mg per 100 ml x 250 ml",
+   "fact": "It was launched in Methven, New Zealand, in 1997",
+   "factSource": "https://en.wikipedia.org/wiki/V_(drink)"
+  },
+  {
+   "id": "caffeine-v3-r28-8",
+   "label": "Snapple Lemon Tea",
+   "detail": "16 fl oz (473 ml) bottle, US",
+   "value": 37,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/22",
+   "fact": "Snapple prints numbered Real Facts inside its bottle caps",
+   "factSource": "https://en.wikipedia.org/wiki/Snapple"
+  },
+  {
+   "id": "caffeine-v3-r28-9",
+   "label": "5-hour Energy Extra Strength",
+   "detail": "Small energy shot bottle, 1.9 fl oz (57 ml), US",
+   "value": 230,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/24",
+   "fact": "Living Essentials launched 5-hour Energy in 2004",
+   "factSource": "https://en.wikipedia.org/wiki/5-hour_Energy"
   }
  ]
 }

@@ -33,79 +33,21 @@
    "fact": "One flat fare covers every Translink service, however far you ride"
   },
   {
-   "id": "pricesau-2",
-   "label": "Christmas card stamp",
-   "detail": "Australia Post's seasonal stamp for greeting cards",
-   "value": 0.65,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 2
-   },
-   "source": "https://auspost.com.au/disruptions-and-updates/pricing-updates/bpr-letter-pricing-update",
-   "fact": "Its price stayed the same when the basic stamp went up in September 2026"
-  },
-  {
-   "id": "pricesau-3",
-   "label": "Stamp for a small letter",
-   "detail": "Australia Post, up to 250 g, sent within Australia",
-   "value": 1.85,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "au": 1
-   },
-   "source": "https://auspost.com.au/disruptions-and-updates/pricing-updates/bpr-letter-pricing-update",
-   "fact": "Rose by 15 cents on 1 September 2026"
-  },
-  {
-   "id": "pricesau-4",
-   "label": "Prepaid DL envelope",
-   "detail": "Australia Post's small envelope with postage included",
-   "value": 2.15,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3
-   },
-   "source": "https://auspost.com.au/disruptions-and-updates/pricing-updates/bpr-letter-pricing-update",
-   "fact": "A pack of ten costs $20.95"
-  },
-  {
-   "id": "pricesau-5",
-   "label": "Perth short trip, cash",
-   "detail": "Transperth bus or train, two sections",
-   "value": 2.4,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3
-   },
-   "source": "https://www.transperth.wa.gov.au/tickets-fares/fares",
-   "fact": "Two sections covers a trip of 3.2 km or less"
-  },
-  {
-   "id": "pricesau-6",
-   "label": "Prepaid postcard",
-   "detail": "Australia Post postcard, postage included",
+   "id": "pricesau-r28-2",
+   "label": "Sydney light rail ride",
+   "detail": "One adult Opal trip of up to 3 km at peak times",
    "value": 3.3,
-   "known": 2,
+   "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "au": 2
+    "au": 3
    },
-   "source": "https://auspost.com.au/disruptions-and-updates/pricing-updates/bpr-letter-pricing-update",
-   "fact": "Australia Post has flagged more stamp rises for the next two years"
+   "source": "https://transportnsw.info/tickets-fares/fares/adult-opal-fares",
+   "calc": "peak Opal fare, Nov 2026; $2.31 off-peak",
+   "fact": "Sydney's old tram network was the Commonwealth's second largest, after London's",
+   "factSource": "https://en.wikipedia.org/wiki/Light_rail_in_Sydney"
   },
   {
    "id": "pricesau-7",
@@ -123,100 +65,10 @@
    "fact": "Lets you travel anywhere on Perth's network for three hours"
   },
   {
-   "id": "pricesau-8",
-   "label": "Large letter stamp",
-   "detail": "Australia Post large letter, up to 125 g",
-   "value": 3.7,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 2
-   },
-   "source": "https://auspost.com.au/disruptions-and-updates/pricing-updates/bpr-letter-pricing-update",
-   "fact": "A large letter can be up to 260 by 360 mm and 20 mm thick"
-  },
-  {
-   "id": "pricesau-9",
-   "label": "Tracked letter, small",
-   "detail": "Australia Post prepaid envelope with tracking",
-   "value": 5.85,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3
-   },
-   "source": "https://auspost.com.au/disruptions-and-updates/pricing-updates/bpr-letter-pricing-update",
-   "fact": "Medium and large tracked envelopes cost $8.10 and $10.15"
-  },
-  {
-   "id": "pricesau-10",
-   "label": "Registered Post label",
-   "detail": "Signature on delivery for a letter or parcel",
-   "value": 6.3,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3
-   },
-   "source": "https://auspost.com.au/disruptions-and-updates/pricing-updates/bpr-letter-pricing-update",
-   "fact": "Ready-made Registered Post envelopes start at $8.15"
-  },
-  {
-   "id": "pricesau-11",
-   "label": "Perth DayRider",
-   "detail": "A day of unlimited Transperth travel",
-   "value": 7.0,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3
-   },
-   "source": "https://www.transperth.wa.gov.au/tickets-fares/fares",
-   "fact": "Paying by SmartRider card costs less than paying cash"
-  },
-  {
-   "id": "pricesau-12",
-   "label": "Spotify Premium Student",
-   "detail": "One month of Spotify for a student",
-   "value": 7.99,
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "au": 3
-   },
-   "source": "https://www.spotify.com/au/premium/",
-   "fact": "Students get their first month free"
-  },
-  {
-   "id": "pricesau-13",
-   "label": "Great Barrier Reef charge",
-   "detail": "Per visitor per day on a reef tour",
-   "value": 8.5,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3
-   },
-   "source": "https://www.quicksilver-cruises.com/reef-tour/obr_fares/",
-   "fact": "Reef cruise operators collect it as part of the ticket price"
-  },
-  {
-   "id": "pricesau-14",
-   "label": "Opal cap, Friday to Sunday",
-   "detail": "Most an adult pays in a day on Sydney transport",
-   "value": 9.65,
+   "id": "pricesau-r28-4",
+   "label": "Sydney train ride",
+   "detail": "One adult Opal trip of up to 10 km at peak times",
+   "value": 4.33,
    "known": 2,
    "kr": {
     "in": 3,
@@ -225,28 +77,15 @@
     "au": 2
    },
    "source": "https://transportnsw.info/tickets-fares/fares/adult-opal-fares",
-   "fact": "It is exactly half the cap from Monday to Thursday"
+   "calc": "peak Opal fare, Nov 2026; $3.03 off-peak",
+   "fact": "Nearly all of Sydney's trains are double-deckers",
+   "factSource": "https://en.wikipedia.org/wiki/Sydney_Trains"
   },
   {
-   "id": "pricesau-15",
-   "label": "Netflix with ads",
-   "detail": "One month of Netflix's cheapest plan",
-   "value": 9.99,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "au": 1
-   },
-   "source": "https://help.netflix.com/en/node/24926/au",
-   "fact": "An extra member can be added for $6.99 a month with ads"
-  },
-  {
-   "id": "pricesau-16",
-   "label": "Apple Music",
-   "detail": "One month for one person",
-   "value": 14.99,
+   "id": "pricesau-r28-9",
+   "label": "Big Mac",
+   "detail": "McDonald's signature burger",
+   "value": 8.5,
    "known": 1,
    "kr": {
     "in": 2,
@@ -254,39 +93,27 @@
     "us": 1,
     "au": 1
    },
-   "source": "https://www.apple.com/au/airpods/",
-   "fact": "Apple Music launched on 30 June 2015, in 100 countries",
-   "factSource": "https://en.wikipedia.org/wiki/Apple_Music"
+   "source": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+   "calc": "July 2026 local price, from The Economist's Big Mac index",
+   "fact": "A franchisee near Pittsburgh created it in 1967",
+   "factSource": "https://en.wikipedia.org/wiki/Big_Mac"
   },
   {
-   "id": "pricesau-17",
-   "label": "Spotify Premium",
-   "detail": "One month for one person",
-   "value": 15.99,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "au": 1
-   },
-   "source": "https://www.spotify.com/au/premium/",
-   "fact": "New members get their first three months free"
-  },
-  {
-   "id": "pricesau-18",
-   "label": "WA national park day pass",
-   "detail": "Entry for one car to a Western Australian park",
-   "value": 17.0,
-   "known": 3,
+   "id": "pricesau-r28-10",
+   "label": "Manly ferry",
+   "detail": "One adult Opal trip across Sydney Harbour to Manly",
+   "value": 9.2,
+   "known": 2,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "au": 3
+    "au": 2
    },
-   "source": "https://exploreparks.dbca.wa.gov.au/know/park-entry-fees",
-   "fact": "Covers a car with up to 12 people inside"
+   "source": "https://transportnsw.info/tickets-fares/fares/adult-opal-fares",
+   "calc": "Opal fare for ferry trips over 9 km, Nov 2026",
+   "fact": "Paddle steamers were running to Manly by 1855",
+   "factSource": "https://en.wikipedia.org/wiki/Manly_ferry_service"
   },
   {
    "id": "pricesau-19",
@@ -304,10 +131,10 @@
    "fact": "Run by Phillip Island Nature Parks, which also runs the Penguin Parade"
   },
   {
-   "id": "pricesau-20",
-   "label": "Sydney Airport station fee",
-   "detail": "Extra charge for using the airport train stations",
-   "value": 18.61,
+   "id": "pricesau-r28-13",
+   "label": "Haigh's chocolate frogs",
+   "detail": "A 150 g bag of milk chocolate frogs from Adelaide",
+   "value": 18.5,
    "known": 2,
    "kr": {
     "in": 3,
@@ -315,38 +142,27 @@
     "us": 3,
     "au": 2
    },
-   "source": "https://transportnsw.info/travel-info/airport-travel/getting-to-from-sydney-airport",
-   "fact": "It is charged on top of the fare and doesn't count towards Opal caps"
+   "source": "https://www.haighschocolates.com.au/curated-collections/frog-collection",
+   "calc": "150 g bag, Nov 2026",
+   "fact": "Alfred Haigh founded it in Adelaide in 1915, and it's still family-owned",
+   "factSource": "https://en.wikipedia.org/wiki/Haigh's_Chocolates"
   },
   {
-   "id": "pricesau-21",
-   "label": "Opal cap, Monday to Thursday",
-   "detail": "Most an adult pays in a day on Sydney transport",
-   "value": 19.3,
-   "known": 2,
+   "id": "pricesau-r28-15",
+   "label": "KeepCup",
+   "detail": "Melbourne's reusable glass coffee cup, 12 oz",
+   "value": 22.0,
+   "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "au": 2
+    "au": 3
    },
-   "source": "https://transportnsw.info/tickets-fares/fares/adult-opal-fares",
-   "fact": "Adult Opal fares apply from the age of 16"
-  },
-  {
-   "id": "pricesau-22",
-   "label": "Netflix Standard",
-   "detail": "One month of Netflix without ads",
-   "value": 20.99,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "au": 1
-   },
-   "source": "https://help.netflix.com/en/node/24926/au",
-   "fact": "Premium, the top plan, costs $8 a month more"
+   "source": "https://www.keepcup.com.au/products/original-clear-m-12oz-pashmak-pink",
+   "calc": "Original Clear, 12 oz, Nov 2026",
+   "fact": "Made in Melbourne since 2009, it was an early barista-standard reusable cup",
+   "factSource": "https://en.wikipedia.org/wiki/KeepCup"
   },
   {
    "id": "pricesau-23",
@@ -364,34 +180,21 @@
    "fact": "2026 was the eighth season in a row with no price rise"
   },
   {
-   "id": "pricesau-24",
-   "label": "Spotify Premium Family",
-   "detail": "One month for a household",
-   "value": 27.99,
+   "id": "pricesau-r28-16",
+   "label": "Sydney Tower Eye",
+   "detail": "One adult on the observation deck, booked a day ahead",
+   "value": 29.0,
    "known": 2,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
+    "in": 3,
+    "eu": 3,
+    "us": 3,
     "au": 2
    },
-   "source": "https://www.spotify.com/au/premium/",
-   "fact": "The Duo plan, for two people, costs $5 a month less"
-  },
-  {
-   "id": "pricesau-25",
-   "label": "Netflix Premium",
-   "detail": "One month of Netflix's top plan",
-   "value": 28.99,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "au": 1
-   },
-   "source": "https://help.netflix.com/en/node/24926/au",
-   "fact": "Lets you add up to two extra members"
+   "source": "https://www.sydneytowereye.com.au/tickets/",
+   "calc": "weekday online price, Nov 2026; $39 on the day",
+   "fact": "It is the tallest structure in Sydney",
+   "factSource": "https://en.wikipedia.org/wiki/Sydney_Tower"
   },
   {
    "id": "pricesau-26",
@@ -438,6 +241,23 @@
    },
    "source": "https://kakadu.gov.au/plan/passes/",
    "fact": "The pass is valid for seven days"
+  },
+  {
+   "id": "pricesau-r28-17",
+   "label": "SEA LIFE Sydney Aquarium",
+   "detail": "One adult, booked online for a weekend visit",
+   "value": 45.0,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 2
+   },
+   "source": "https://www.visitsealife.com/sydney/tickets/",
+   "calc": "weekend online price, Nov 2026; $57 on the day",
+   "fact": "It has the world's largest Great Barrier Reef display",
+   "factSource": "https://en.wikipedia.org/wiki/Sea_Life_Sydney_Aquarium"
   },
   {
    "id": "pricesau-29",
@@ -499,21 +319,6 @@
    "source": "https://www.reptilepark.com.au/book-your-visit/day-passes",
    "fact": "Collects snake and spider venom to make antivenom",
    "factSource": "https://en.wikipedia.org/wiki/Australian_Reptile_Park"
-  },
-  {
-   "id": "pricesau-33",
-   "label": "Opera House Architectural Tour",
-   "detail": "One adult, booked ahead",
-   "value": 60.0,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3
-   },
-   "source": "https://www.sydneyoperahouse.com/tours/architectural-tour",
-   "fact": "Runs for about an hour and a quarter"
   },
   {
    "id": "pricesau-34",
@@ -579,55 +384,10 @@
    "fact": "Fares are fixed until 31 March 2027"
   },
   {
-   "id": "pricesau-38",
-   "label": "Microsoft Office plan, single",
-   "detail": "Microsoft 365 Personal: a year of Office for one",
-   "value": 159.0,
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "au": 3
-   },
-   "source": "https://www.microsoft.com/en-au/microsoft-365/buy/compare-all-microsoft-365-products",
-   "fact": "The Family plan costs $20 a year more"
-  },
-  {
-   "id": "pricesau-39",
-   "label": "Microsoft Office plan, family",
-   "detail": "Microsoft 365 Family: a year of Office for a household",
-   "value": 179.0,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "au": 2
-   },
-   "source": "https://www.microsoft.com/en-au/microsoft-365/buy/compare-all-microsoft-365-products",
-   "fact": "The single-person plan costs $20 a year less"
-  },
-  {
-   "id": "pricesau-40",
-   "label": "Opera House Backstage Tour",
-   "detail": "One adult, a tour behind the scenes",
-   "value": 199.0,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3
-   },
-   "source": "https://www.sydneyoperahouse.com/tours/backstage-tour",
-   "fact": "Runs for about two and a quarter hours"
-  },
-  {
-   "id": "pricesau-41",
-   "label": "Child passport",
-   "detail": "Under 16, application fee",
-   "value": 213.0,
+   "id": "pricesau-r28-18",
+   "label": "Australia cricket shirt",
+   "detail": "Men's one-day international replica jersey",
+   "value": 130.0,
    "known": 2,
    "kr": {
     "in": 3,
@@ -635,14 +395,33 @@
     "us": 3,
     "au": 2
    },
-   "source": "https://newzealand.embassy.gov.au/wltn/passportfees.html",
-   "fact": "Lasts five years, half as long as an adult passport"
+   "source": "https://shop.cricket.com.au/products/australia-mens-2026-27-odi-jersey-craumz0090",
+   "calc": "2026/27 jersey, Nov 2026",
+   "fact": "Australia have won the men's World Cup a record six times",
+   "factSource": "https://en.wikipedia.org/wiki/Australia_national_cricket_team"
   },
   {
-   "id": "pricesau-42",
-   "label": "Collingwood membership",
-   "detail": "General admission to home games, adult",
-   "value": 259.0,
+   "id": "pricesau-r28-19",
+   "label": "NSW Blues jersey",
+   "detail": "Men's State of Origin home jersey",
+   "value": 159.95,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3
+   },
+   "source": "https://www.nrlshop.com/products/nsw-blues-mens-2026-home-jersey-nrlxmz0609",
+   "calc": "full price; $99 in the end-of-season sale",
+   "fact": "The team is called the Blues after its sky-blue jerseys",
+   "factSource": "https://en.wikipedia.org/wiki/New_South_Wales_rugby_league_team"
+  },
+  {
+   "id": "pricesau-r28-20",
+   "label": "Blundstone boots",
+   "detail": "The classic #500 elastic-sided work boot",
+   "value": 249.95,
    "known": 1,
    "kr": {
     "in": 3,
@@ -650,29 +429,16 @@
     "us": 3,
     "au": 1
    },
-   "source": "https://membership.collingwoodfc.com.au/membership/ga-home",
-   "fact": "Covers home games at both the MCG and Marvel Stadium"
+   "source": "https://www.blundstone.com.au/products/stout-brown-premium-leather-v-cut-boots-mens-style-500",
+   "calc": "full price; $212.46 in the November sale",
+   "fact": "The firm is still based in Hobart, where its founders arrived from England",
+   "factSource": "https://en.wikipedia.org/wiki/Blundstone_Footwear"
   },
   {
-   "id": "pricesau-43",
-   "label": "Carlton membership",
-   "detail": "General admission to home games, adult",
-   "value": 270.0,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 2
-   },
-   "source": "https://membership.carltonfc.com.au/membership/ga-home-1",
-   "fact": "Members also get into Carlton's VFL home games at Ikon Park free"
-  },
-  {
-   "id": "pricesau-44",
-   "label": "Quicksilver reef cruise",
-   "detail": "One adult, Outer Barrier Reef from Port Douglas",
-   "value": 338.0,
+   "id": "pricesau-r28-21",
+   "label": "Sounds of Silence dinner",
+   "detail": "Dinner under the stars facing Uluru, one adult",
+   "value": 295.0,
    "known": 3,
    "kr": {
     "in": 3,
@@ -680,8 +446,10 @@
     "us": 3,
     "au": 3
    },
-   "source": "https://www.quicksilver-cruises.com/reef-tour/obr_fares/",
-   "fact": "A fuel surcharge of $10 per adult is added when you book"
+   "source": "https://www.ayersrockresort.com.au/experiences/detail/sounds-of-silence",
+   "calc": "April 2026 to March 2027 season",
+   "fact": "Uluru seems to change colour through the day, glowing red at dawn and sunset",
+   "factSource": "https://en.wikipedia.org/wiki/Uluru"
   },
   {
    "id": "pricesau-45",
@@ -700,19 +468,21 @@
    "factSource": "https://en.wikipedia.org/wiki/Akubra"
   },
   {
-   "id": "pricesau-46",
-   "label": "Passport",
-   "detail": "Adult, 10 years, application fee",
-   "value": 422.0,
+   "id": "pricesau-r28-22",
+   "label": "AirPods Pro 3",
+   "detail": "Apple's noise-cancelling earbuds",
+   "value": 429.0,
    "known": 1,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
+    "in": 1,
+    "eu": 1,
+    "us": 1,
     "au": 1
    },
-   "source": "https://newzealand.embassy.gov.au/wltn/passportfees.html",
-   "fact": "Applying from overseas adds a surcharge of $189"
+   "source": "https://www.apple.com/au/shop/buy-airpods/airpods-pro-3",
+   "calc": "Apple's price, Nov 2026",
+   "fact": "A software update lets them act as basic hearing aids",
+   "factSource": "https://en.wikipedia.org/wiki/AirPods_Pro"
   },
   {
    "id": "pricesau-47",
@@ -731,6 +501,23 @@
    "factSource": "https://en.wikipedia.org/wiki/Apple_TV_(device)"
   },
   {
+   "id": "pricesau-r28-23",
+   "label": "Driza-Bone riding coat",
+   "detail": "Long waterproof oilskin coat for riders",
+   "value": 499.0,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 2
+   },
+   "source": "https://www.drizabone.com.au/products/rider-heritage-coat-com2229hw0-heritage-brown",
+   "calc": "Rider Heritage Coat, Nov 2026",
+   "fact": "The oilskin coat began with a Scot making sailors' rainwear in New Zealand",
+   "factSource": "https://en.wikipedia.org/wiki/Driza-Bone"
+  },
+  {
    "id": "pricesau-48",
    "label": "Apple Watch Series 12",
    "detail": "Apple's main smartwatch, cheapest version",
@@ -745,6 +532,23 @@
    "source": "https://www.apple.com/au/shop/buy-watch/apple-watch",
    "fact": "The first Apple Watch went on sale in April 2015",
    "factSource": "https://en.wikipedia.org/wiki/Apple_Watch"
+  },
+  {
+   "id": "pricesau-r28-24",
+   "label": "R.M. Williams boots",
+   "detail": "The Comfort Craftsman, the brand's classic boot",
+   "value": 699.0,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 2
+   },
+   "source": "https://www.rmwilliams.com.au/comfort-craftsman-boot-chestnut-yearling-leather.html?lang=en_AU",
+   "calc": "Nov 2026",
+   "fact": "Williams and Dollar Mick designed its boot, cut from one piece of leather",
+   "factSource": "https://en.wikipedia.org/wiki/R._M._Williams_(company)"
   },
   {
    "id": "pricesau-49",
@@ -763,10 +567,10 @@
    "factSource": "https://en.wikipedia.org/wiki/IPad"
   },
   {
-   "id": "pricesau-50",
-   "label": "Apple Watch Ultra 4",
-   "detail": "Apple's rugged sports watch",
-   "value": 1349.0,
+   "id": "pricesau-r28-25",
+   "label": "Switch 2 with Sports Resort",
+   "detail": "Nintendo's console bundled with a sports game",
+   "value": 814.95,
    "known": 2,
    "kr": {
     "in": 2,
@@ -774,9 +578,44 @@
     "us": 2,
     "au": 2
    },
-   "source": "https://www.apple.com/au/shop/buy-watch/apple-watch-ultra",
-   "fact": "Apple introduced the Ultra line in September 2022",
-   "factSource": "https://en.wikipedia.org/wiki/Apple_Watch_Ultra"
+   "source": "https://www.nintendo.com/au/hardware/nintendo-switch-2/",
+   "calc": "Nintendo's suggested price for the bundle out on 22 Oct 2026",
+   "fact": "It sold 3.5 million in four days, Nintendo's fastest-selling console",
+   "factSource": "https://en.wikipedia.org/wiki/Nintendo_Switch_2"
+  },
+  {
+   "id": "pricesau-r28-26",
+   "label": "Rip Curl wetsuit",
+   "detail": "The Flashbomb Fusion 4/3 mm chest-zip steamer",
+   "value": 849.99,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3
+   },
+   "source": "https://www.ripcurl.com.au/products/flashbomb-fusion-43-chest-zip-wetsuit-black",
+   "calc": "full price, Nov 2026",
+   "fact": "Rip Curl began in Torquay in 1969, making surfboards",
+   "factSource": "https://en.wikipedia.org/wiki/Rip_Curl"
+  },
+  {
+   "id": "pricesau-r28-27",
+   "label": "Breville Barista Pro",
+   "detail": "Home espresso machine from the Sydney brand",
+   "value": 999.0,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 2
+   },
+   "source": "https://www.breville.com/en-au/product/bes878",
+   "calc": "Nov 2026",
+   "fact": "Its name joins its founders' surnames, Bill O'Brien and Harry Norville",
+   "factSource": "https://en.wikipedia.org/wiki/Breville"
   },
   {
    "id": "pricesau-51",
@@ -794,26 +633,27 @@
    "fact": "Its cheapest version comes with 256 GB of storage"
   },
   {
-   "id": "pricesau-52",
-   "label": "iPad Pro",
-   "detail": "Apple's top tablet, smaller size, Wi-Fi",
-   "value": 1999.0,
+   "id": "pricesau-r28-28",
+   "label": "Thermomix TM7",
+   "detail": "Vorwerk's cooking and blending machine",
+   "value": 2649.0,
    "known": 2,
    "kr": {
-    "in": 2,
+    "in": 3,
     "eu": 2,
-    "us": 2,
+    "us": 3,
     "au": 2
    },
-   "source": "https://www.apple.com/au/shop/buy-ipad/ipad-pro",
-   "fact": "The 2024 model was the first iPad with an OLED screen",
-   "factSource": "https://en.wikipedia.org/wiki/IPad_Pro"
+   "source": "https://thermomix.com.au/products/thermomix-tm7",
+   "calc": "Nov 2026",
+   "fact": "It grew out of a Vorwerk mixer of 1961 called the VKM5",
+   "factSource": "https://en.wikipedia.org/wiki/Thermomix"
   },
   {
-   "id": "pricesau-53",
-   "label": "iPhone Duo",
-   "detail": "Apple's newest phone, cheapest version",
-   "value": 3499.0,
+   "id": "pricesau-r28-29",
+   "label": "Omega Speedmaster",
+   "detail": "Omega's chronograph, steel on a steel bracelet",
+   "value": 14175.0,
    "known": 2,
    "kr": {
     "in": 2,
@@ -821,8 +661,10 @@
     "us": 2,
     "au": 2
    },
-   "source": "https://www.apple.com/au/shop/buy-iphone/iphone-duo",
-   "fact": "Comes in two colours, Star White and Night Sky"
+   "source": "https://www.omegawatches.com/en-au/watch-omega-speedmaster-moonwatch-professional-co-axial-master-chronometer-chronograph-42-mm-31030425001002",
+   "calc": "Moonwatch Professional 42 mm, Nov 2026",
+   "fact": "It was the first watch worn on the Moon, on Apollo 11",
+   "factSource": "https://en.wikipedia.org/wiki/Omega_Speedmaster"
   },
   {
    "id": "pricesau-54",
@@ -841,41 +683,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Mazda_CX-5"
   },
   {
-   "id": "pricesau-55",
-   "label": "Mazda CX-90",
-   "detail": "Mazda's big three-row SUV, cheapest version",
-   "value": 66990.0,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2,
-    "au": 2
-   },
-   "source": "https://www.mazda.com.au/cars/cx-90/",
-   "fact": "The largest SUV Mazda makes",
-   "factSource": "https://en.wikipedia.org/wiki/Mazda_CX-90"
-  },
-  {
-   "id": "pricesau-56",
-   "label": "AFL ticket, child",
-   "detail": "Ages 14 and under, a home-and-away game at the MCG",
-   "value": 5.0,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 2
-   },
-   "source": "https://www.afl.com.au/news/1464336/price-freeze-on-general-admission-tickets-at-mcg-and-marvel-stadium-as-tickets-go-on-sale-for-the-2026-toyota-afl-premiership-season",
-   "fact": "Children aged four and under get in free"
-  },
-  {
-   "id": "pricesau-57",
-   "label": "Prepaid C5 envelope",
-   "detail": "Australia Post medium envelope, postage included",
-   "value": 4.7,
+   "id": "pricesau-r28-30",
+   "label": "GWM Cannon",
+   "detail": "Plug-in hybrid ute, Lux version, drive-away",
+   "value": 50990.0,
    "known": 3,
    "kr": {
     "in": 3,
@@ -883,23 +694,10 @@
     "us": 3,
     "au": 3
    },
-   "source": "https://auspost.com.au/disruptions-and-updates/pricing-updates/bpr-letter-pricing-update",
-   "fact": "It takes contents up to 500 g"
-  },
-  {
-   "id": "pricesau-58",
-   "label": "Airport station fee, weekly cap",
-   "detail": "Most an adult pays a week in Sydney Airport fees",
-   "value": 37.75,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3
-   },
-   "source": "https://transportnsw.info/travel-info/airport-travel/getting-to-from-sydney-airport",
-   "fact": "After the cap, airport station trips carry no extra fee until Monday"
+   "source": "https://www.gwmanz.com/au/models/ute/cannon/",
+   "calc": "Cannon Hi4-T Lux, drive-away, Nov 2026",
+   "fact": "In China the same ute is sold as the Great Wall Pao",
+   "factSource": "https://en.wikipedia.org/wiki/GWM_Cannon"
   }
  ]
 }

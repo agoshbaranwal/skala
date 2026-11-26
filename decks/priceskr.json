@@ -10,7 +10,7 @@
   "sig": 4,
   "compactFrom": 1000000
  },
- "scope": "Prices in South Korea, Nov 2026",
+ "scope": "Prices in South Korea, November 2026",
  "only": [
   "kr"
  ],
@@ -18,35 +18,21 @@
  "added": "2026-11-27",
  "cards": [
   {
-   "id": "priceskr-1",
-   "label": "Airmail postcard abroad",
-   "detail": "A postcard sent by air from a Korean post office",
-   "value": 430,
-   "known": 2,
+   "id": "priceskr-r28-1",
+   "label": "Sweet persimmon",
+   "detail": "One crisp dangam persimmon",
+   "value": 910,
+   "known": 3,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "kr": 2
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 3
    },
-   "source": "https://www.law.go.kr/LSW/flDownload.do?flSeq=166638101",
-   "fact": "One flat rate covers every country in the world"
-  },
-  {
-   "id": "priceskr-2",
-   "label": "Stamp for a standard letter",
-   "detail": "Korea Post, standard envelope up to 25 g, within Korea",
-   "value": 500,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "kr": 1
-   },
-   "source": "https://www.law.go.kr/LSW/flDownload.do?flSeq=166636521",
-   "fact": "Korea issued its first stamps in November 1884",
-   "factSource": "https://en.wikipedia.org/wiki/Postage_stamps_and_postal_history_of_Korea"
+   "source": "https://sftc.seoul.go.kr/seoul/mulga/pricesInfo/areaPrices/list.do?menuNo=200006&aClassCode=001&searchYear=2026&searchMonth=11",
+   "calc": "Seoul market and supermarket average, Nov 2026",
+   "fact": "Families hang persimmons up in autumn to dry them for winter",
+   "factSource": "https://en.wikipedia.org/wiki/Diospyros_kaki"
   },
   {
    "id": "priceskr-3",
@@ -65,10 +51,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Ddareungi"
   },
   {
-   "id": "priceskr-4",
-   "label": "Proof-of-content mail",
-   "detail": "Post office keeps a copy proving what a letter said",
-   "value": 1300,
+   "id": "priceskr-r28-2",
+   "label": "Jeju Samdasoo water",
+   "detail": "A 500 ml bottle of Jeju mineral water",
+   "value": 1100,
    "known": 2,
    "kr": {
     "in": 3,
@@ -76,8 +62,44 @@
     "us": 3,
     "kr": 2
    },
-   "source": "https://www.law.go.kr/LSW/flDownload.do?flSeq=166636521",
-   "fact": "Every extra page of the copy adds another 650 won"
+   "source": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=26211",
+   "calc": "CU convenience store price, Nov 2026",
+   "fact": "It is pumped from volcanic bedrock 420 m under Jeju",
+   "factSource": "https://en.wikipedia.org/wiki/Jeju_Samdasoo"
+  },
+  {
+   "id": "priceskr-r28-3",
+   "label": "Triangle gimbap",
+   "detail": "A rice triangle in seaweed: Jeonju bibimbap filling",
+   "value": 1200,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=27281",
+   "calc": "CU convenience store price, Nov 2026",
+   "fact": "It's a cousin of Japan's onigiri and lasts only a day on the shelf",
+   "factSource": "https://en.wikipedia.org/wiki/Gimbap"
+  },
+  {
+   "id": "priceskr-r28-4",
+   "label": "Buldak ramen",
+   "detail": "One packet of Samyang's fiery chicken noodles",
+   "value": 1250,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "kr": 1
+   },
+   "source": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=5490",
+   "calc": "CU convenience store price, Nov 2026",
+   "fact": "Its maker, Samyang, made Korea's very first instant noodles",
+   "factSource": "https://en.wikipedia.org/wiki/Samyang_Foods"
   },
   {
    "id": "priceskr-5",
@@ -127,26 +149,44 @@
    "factSource": "https://en.wikipedia.org/wiki/Saeukkang"
   },
   {
-   "id": "priceskr-8",
-   "label": "Registered post",
-   "detail": "Extra charge to send a letter by registered mail",
-   "value": 2400,
+   "id": "priceskr-r28-5",
+   "label": "Banana milk",
+   "detail": "Binggrae's banana milk in its squat 240 ml jar",
+   "value": 1800,
    "known": 1,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
+    "in": 3,
+    "eu": 3,
+    "us": 3,
     "kr": 1
    },
-   "source": "https://www.law.go.kr/LSW/flDownload.do?flSeq=166636521",
-   "fact": "Korea Post also runs a bank and sells insurance",
-   "factSource": "https://en.wikipedia.org/wiki/Korea_Post"
+   "source": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=15504",
+   "calc": "CU convenience store price, Nov 2026",
+   "fact": "Koreans buy about 800,000 bottles of it every day",
+   "factSource": "https://en.wikipedia.org/wiki/Banana_milk"
   },
   {
-   "id": "priceskr-9",
-   "label": "Seoul late-night bus fare",
-   "detail": "One ride on a bus that runs after midnight",
-   "value": 2500,
+   "id": "priceskr-r28-6",
+   "label": "Pepero",
+   "detail": "A box of Lotte's chocolate-dipped biscuit sticks",
+   "value": 2000,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 1
+   },
+   "source": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=6839",
+   "calc": "CU convenience store price, Nov 2026",
+   "fact": "On Pepero Day, 11 November, Koreans give each other these sticks",
+   "factSource": "https://en.wikipedia.org/wiki/Pepero"
+  },
+  {
+   "id": "priceskr-r28-7",
+   "label": "Chilsung Cider",
+   "detail": "A 355 ml can of Lotte's lemon-lime soda",
+   "value": 2100,
    "known": 2,
    "kr": {
     "in": 3,
@@ -154,24 +194,95 @@
     "us": 3,
     "kr": 2
    },
-   "source": "https://sftc.seoul.go.kr/seoul/mulga/main/contents.do?menuNo=200022",
-   "fact": "Teenagers pay 1,600 won for the same ride with a card"
+   "source": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=7840",
+   "calc": "CU convenience store price, Nov 2026",
+   "fact": "Chilsung means seven stars, and its logo shows them in a row",
+   "factSource": "https://en.wikipedia.org/wiki/Lotte_Chilsung"
   },
   {
-   "id": "priceskr-10",
-   "label": "Seoul red express bus fare",
-   "detail": "Wide-area bus between Seoul and nearby cities",
-   "value": 3000,
-   "known": 1,
+   "id": "priceskr-r28-8",
+   "label": "Milkis",
+   "detail": "A 500 ml bottle of Lotte's milky soda",
+   "value": 2400,
+   "known": 2,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
+    "kr": 2
+   },
+   "source": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=775",
+   "calc": "CU convenience store price, Nov 2026",
+   "fact": "Hong Kong film star Chow Yun-fat once sold it in Korean TV ads",
+   "factSource": "https://en.wikipedia.org/wiki/Milkis"
+  },
+  {
+   "id": "priceskr-r28-9",
+   "label": "Gyeongbokgung Palace",
+   "detail": "Adult entry to Seoul's main royal palace",
+   "value": 3000,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
     "kr": 1
    },
-   "source": "https://sftc.seoul.go.kr/seoul/mulga/main/contents.do?menuNo=200022",
-   "fact": "Red buses run express for commuters from outside the city",
-   "factSource": "https://en.wikipedia.org/wiki/Buses_in_Seoul"
+   "source": "https://royal.khs.go.kr/ROYAL/contents/R703000000.do?schGroupCode=gbg",
+   "calc": "adult fee, Nov 2026",
+   "fact": "Visitors who come dressed in hanbok get in free",
+   "factSource": "https://en.wikipedia.org/wiki/Gyeongbokgung"
+  },
+  {
+   "id": "priceskr-r28-10",
+   "label": "Napa cabbage",
+   "detail": "One autumn head of kimchi cabbage",
+   "value": 3440,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://sftc.seoul.go.kr/seoul/mulga/pricesInfo/areaPrices/list.do?menuNo=200006&aClassCode=001&searchYear=2026&searchMonth=11",
+   "calc": "Seoul market and supermarket average, Nov 2026",
+   "fact": "Gimjang, making the winter kimchi together, is on UNESCO's heritage list",
+   "factSource": "https://en.wikipedia.org/wiki/Gimjang"
+  },
+  {
+   "id": "priceskr-r28-11",
+   "label": "Dongwon tuna",
+   "detail": "One 100 g can of Dongwon tuna",
+   "value": 3600,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=4523",
+   "calc": "CU convenience store price, Nov 2026",
+   "fact": "Its maker, Dongwon, also owns the American tuna brand StarKist",
+   "factSource": "https://en.wikipedia.org/wiki/Dongwon_Industries"
+  },
+  {
+   "id": "priceskr-r28-12",
+   "label": "Eggs, pack of ten",
+   "detail": "Ten hen's eggs",
+   "value": 3988,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 2
+   },
+   "source": "https://sftc.seoul.go.kr/seoul/mulga/pricesInfo/areaPrices/list.do?menuNo=200006&aClassCode=001&searchYear=2026&searchMonth=11",
+   "calc": "Seoul market and supermarket average, Nov 2026",
+   "fact": "Hens with white earlobes lay white eggs; red earlobes mean brown ones",
+   "factSource": "https://en.wikipedia.org/wiki/Egg_as_food"
   },
   {
    "id": "priceskr-11",
@@ -205,57 +316,78 @@
    "fact": "This starting fare has applied since 1 February 2023"
   },
   {
-   "id": "priceskr-13",
-   "label": "Naver Plus membership",
-   "detail": "One month of Naver's shopping and perks plan",
-   "value": 4900,
-   "known": 1,
+   "id": "priceskr-r28-13",
+   "label": "Changdeokgung Secret Garden",
+   "detail": "Adult tour of the royal garden behind the palace",
+   "value": 5000,
+   "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "kr": 1
+    "kr": 3
    },
-   "source": "https://nid.naver.com/membership/join",
-   "fact": "Paying for a whole year at once works out about 20% cheaper"
+   "source": "https://royal.khs.go.kr/ROYAL/contents/R703000000.do?schGroupCode=gbg",
+   "calc": "adult fee, Nov 2026",
+   "fact": "More than 70 of its trees are over 300 years old",
+   "factSource": "https://en.wikipedia.org/wiki/Changdeokgung"
   },
   {
-   "id": "priceskr-14",
-   "label": "Chapagetti, five-pack",
-   "detail": "Five packets of Nongshim's black-bean noodles",
-   "value": 5610,
+   "id": "priceskr-r28-14",
+   "label": "Choco Pie, box of 12",
+   "detail": "Orion's chocolate-coated marshmallow cakes",
+   "value": 5400,
    "known": 1,
    "kr": {
-    "in": 3,
-    "eu": 3,
+    "in": 2,
+    "eu": 2,
     "us": 2,
     "kr": 1
    },
-   "source": "https://www.nongshimmall.com/product/detail.html?product_no=2674",
-   "fact": "Its name blends jajangmyeon with spaghetti",
-   "factSource": "https://en.wikipedia.org/wiki/Chapagetti"
+   "source": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=5258",
+   "calc": "CU convenience store price, Nov 2026",
+   "fact": "North Korean factory workers were once given them instead of cash bonuses",
+   "factSource": "https://en.wikipedia.org/wiki/Choco_pie"
   },
   {
-   "id": "priceskr-15",
-   "label": "Spotify Student",
-   "detail": "One month of Spotify Premium for a student",
-   "value": 6600,
-   "known": 2,
+   "id": "priceskr-r28-15",
+   "label": "McDonald's Big Mac",
+   "detail": "One Big Mac burger at McDonald's in Korea",
+   "value": 5700,
+   "known": 1,
    "kr": {
     "in": 2,
     "eu": 1,
     "us": 1,
-    "kr": 2
+    "kr": 1
    },
-   "source": "https://www.spotify.com/kr-ko/premium/",
-   "fact": "Spotify only arrived in South Korea in February 2021",
-   "factSource": "https://en.wikipedia.org/wiki/Spotify"
+   "source": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+   "calc": "The Economist's Big Mac index, July 2026",
+   "fact": "McDonald's once offered its Wikipedia page as evidence in a trademark case",
+   "factSource": "https://en.wikipedia.org/wiki/Big_Mac"
   },
   {
-   "id": "priceskr-16",
-   "label": "Seoul deluxe taxi, starting fare",
-   "detail": "Black deluxe or large taxi by day",
-   "value": 7000,
+   "id": "priceskr-r28-16",
+   "label": "Seasoned gim, 16 packs",
+   "detail": "Sixteen small packs of roasted seaweed",
+   "value": 6165,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 3
+   },
+   "source": "https://sftc.seoul.go.kr/seoul/mulga/pricesInfo/areaPrices/list.do?menuNo=200006&aClassCode=002&searchYear=2026&searchMonth=11",
+   "calc": "Seoul market and supermarket average, Nov 2026",
+   "fact": "Korean gim makes up about 70% of the world's dried seaweed market",
+   "factSource": "https://en.wikipedia.org/wiki/Gim_(food)"
+  },
+  {
+   "id": "priceskr-r28-17",
+   "label": "Spam",
+   "detail": "One 200 g can of CJ's Spam",
+   "value": 6900,
    "known": 2,
    "kr": {
     "in": 3,
@@ -263,8 +395,10 @@
     "us": 3,
     "kr": 2
    },
-   "source": "https://news.seoul.go.kr/traffic/archives/1659",
-   "fact": "Its starting fare covers 3 km, almost twice a regular taxi's"
+   "source": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=6279",
+   "calc": "CU convenience store price, Nov 2026",
+   "fact": "In Korea, Spam gift sets are a classic New Year present",
+   "factSource": "https://en.wikipedia.org/wiki/Spam_(food)"
   },
   {
    "id": "priceskr-17",
@@ -282,83 +416,89 @@
    "fact": "It ambles at about 15 km/h; one way takes around 25 minutes"
   },
   {
-   "id": "priceskr-18",
-   "label": "Melon Streaming Club",
-   "detail": "One month of unlimited listening on Melon",
-   "value": 8690,
-   "known": 1,
+   "id": "priceskr-r28-18",
+   "label": "Doenjang, 1 kg",
+   "detail": "A kilo of fermented soybean paste",
+   "value": 8764,
+   "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "kr": 1
+    "kr": 3
    },
-   "source": "https://www.melon.com/buy/pamphlet/all.htm",
-   "fact": "Melon is a blend of the words melody and on",
-   "factSource": "https://en.wikipedia.org/wiki/Melon_(online_music_service)"
+   "source": "https://sftc.seoul.go.kr/seoul/mulga/pricesInfo/areaPrices/list.do?menuNo=200006&aClassCode=002&searchYear=2026&searchMonth=11",
+   "calc": "Seoul market and supermarket average, Nov 2026",
+   "fact": "It is made alongside soy sauce, from the same blocks of fermented beans",
+   "factSource": "https://en.wikipedia.org/wiki/Doenjang"
   },
   {
-   "id": "priceskr-19",
-   "label": "Apple Music",
-   "detail": "One month for one person",
-   "value": 8900,
+   "id": "priceskr-r28-19",
+   "label": "Shine Muscat grapes, 2 kg",
+   "detail": "Two kilos of the green seedless grapes",
+   "value": 11400,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 3
+   },
+   "source": "https://sftc.seoul.go.kr/seoul/mulga/pricesInfo/areaPrices/list.do?menuNo=200006&aClassCode=001&searchYear=2026&searchMonth=11",
+   "calc": "Seoul market and supermarket average, Nov 2026",
+   "fact": "This grape was bred in Japan, and its skin is thin enough to eat",
+   "factSource": "https://en.wikipedia.org/wiki/Shine_Muscat"
+  },
+  {
+   "id": "priceskr-r28-20",
+   "label": "Sesame oil",
+   "detail": "A 320 ml bottle of sesame oil",
+   "value": 11854,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 3
+   },
+   "source": "https://sftc.seoul.go.kr/seoul/mulga/pricesInfo/areaPrices/list.do?menuNo=200006&aClassCode=002&searchYear=2026&searchMonth=11",
+   "calc": "Seoul market and supermarket average, Nov 2026",
+   "fact": "Koreans dip grilled pork belly in sesame oil mixed with salt",
+   "factSource": "https://en.wikipedia.org/wiki/Sesame_oil"
+  },
+  {
+   "id": "priceskr-r28-21",
+   "label": "Hanwoo beef",
+   "detail": "100 g of Korean native beef",
+   "value": 12875,
    "known": 2,
    "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1,
+    "in": 3,
+    "eu": 3,
+    "us": 3,
     "kr": 2
    },
-   "source": "https://www.apple.com/kr/apple-music/",
-   "fact": "Sharing with up to five family members costs 13,500 won"
+   "source": "https://sftc.seoul.go.kr/seoul/mulga/pricesInfo/areaPrices/list.do?menuNo=200006&aClassCode=001&searchYear=2026&searchMonth=11",
+   "calc": "Seoul market and supermarket average, Nov 2026",
+   "fact": "Hanwoo were bred for over 5,000 years, first as farm work animals",
+   "factSource": "https://en.wikipedia.org/wiki/Hanwoo"
   },
   {
-   "id": "priceskr-20",
-   "label": "Minimum wage, one hour",
-   "detail": "The legal minimum for an hour of work in 2026",
-   "value": 10320,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "kr": 1
-   },
-   "source": "https://www.minimumwage.go.kr/main.do",
-   "fact": "Korea's minimum wage system began on 1 January 1988",
-   "factSource": "https://en.wikipedia.org/wiki/Minimum_wage_in_South_Korea"
-  },
-  {
-   "id": "priceskr-21",
-   "label": "Spotify Premium",
-   "detail": "One month for one person",
-   "value": 11990,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "kr": 1
-   },
-   "source": "https://www.spotify.com/kr-ko/premium/",
-   "fact": "Melon's Streaming Plus plan costs exactly the same",
-   "factSource": "https://www.melon.com/buy/pamphlet/all.htm"
-  },
-  {
-   "id": "priceskr-22",
-   "label": "Human Acts by Han Kang",
-   "detail": "Cover price of the Korean edition",
-   "value": 15000,
-   "known": 1,
+   "id": "priceskr-r28-22",
+   "label": "Strawberries",
+   "detail": "Half a kilo of strawberries",
+   "value": 15352,
+   "known": 2,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "kr": 1
+    "kr": 2
    },
-   "source": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=40869703",
-   "fact": "The novel has been translated into at least 18 languages",
-   "factSource": "https://en.wikipedia.org/wiki/Human_Acts"
+   "source": "https://sftc.seoul.go.kr/seoul/mulga/pricesInfo/areaPrices/list.do?menuNo=200006&aClassCode=001&searchYear=2026&searchMonth=11",
+   "calc": "Seoul market and supermarket average, Nov 2026",
+   "fact": "Botanically it isn't a berry, and each seed on it is a tiny fruit",
+   "factSource": "https://en.wikipedia.org/wiki/Strawberry"
   },
   {
    "id": "priceskr-23",
@@ -376,35 +516,38 @@
    "fact": "The ride up takes only about five minutes"
   },
   {
-   "id": "priceskr-24",
-   "label": "The Vegetarian by Han Kang",
-   "detail": "Cover price of the remastered Korean edition",
-   "value": 17000,
-   "known": 1,
+   "id": "priceskr-r28-23",
+   "label": "Bibigo kimchi",
+   "detail": "An 800 g pack of CJ's sliced cabbage kimchi",
+   "value": 17500,
+   "known": 3,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "kr": 1
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 3
    },
-   "source": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=291370219",
-   "fact": "Its English translation won the 2016 Man Booker International Prize",
-   "factSource": "https://en.wikipedia.org/wiki/The_Vegetarian"
+   "source": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=22388",
+   "calc": "CU convenience store price, Nov 2026",
+   "fact": "Korea has more than 180 recognised kinds of kimchi",
+   "factSource": "https://en.wikipedia.org/wiki/Kimchi"
   },
   {
-   "id": "priceskr-25",
-   "label": "Spotify Premium Duo",
-   "detail": "One month of Premium for two accounts",
-   "value": 17985,
+   "id": "priceskr-r28-24",
+   "label": "Watermelon",
+   "detail": "One whole watermelon",
+   "value": 19822,
    "known": 2,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
+    "in": 3,
+    "eu": 3,
+    "us": 3,
     "kr": 2
    },
-   "source": "https://www.spotify.com/kr-ko/premium/",
-   "fact": "It's meant for a couple living at the same address"
+   "source": "https://sftc.seoul.go.kr/seoul/mulga/pricesInfo/areaPrices/list.do?menuNo=200006&aClassCode=001&searchYear=2026&searchMonth=11",
+   "calc": "Seoul market and supermarket average, Nov 2026",
+   "fact": "It is 91% water, and botanically it is a kind of berry",
+   "factSource": "https://en.wikipedia.org/wiki/Watermelon"
   },
   {
    "id": "priceskr-26",
@@ -423,20 +566,21 @@
    "factSource": "https://en.wikipedia.org/wiki/Kyochon"
   },
   {
-   "id": "priceskr-27",
-   "label": "Kyochon Honey Combo",
-   "detail": "Wings and drumsticks in Kyochon's honey glaze",
-   "value": 23000,
-   "known": 1,
+   "id": "priceskr-r28-25",
+   "label": "Hairtail fish",
+   "detail": "One large fresh galchi, the long silver fish",
+   "value": 22073,
+   "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "kr": 1
+    "kr": 3
    },
-   "source": "https://www.kyochon.com/menu/chicken.asp",
-   "fact": "Its biggest restaurant in the world opened in Kuala Lumpur in 2015",
-   "factSource": "https://en.wikipedia.org/wiki/Kyochon"
+   "source": "https://sftc.seoul.go.kr/seoul/mulga/pricesInfo/areaPrices/list.do?menuNo=200006&aClassCode=001&searchYear=2026&searchMonth=11",
+   "calc": "Seoul market and supermarket average, Nov 2026",
+   "fact": "Its Korean name, galchi, comes from an old word for sword",
+   "factSource": "https://en.wikipedia.org/wiki/Largehead_hairtail"
   },
   {
    "id": "priceskr-28",
@@ -453,22 +597,6 @@
    "source": "https://www.nseoultower.co.kr/visit/use2.asp",
    "fact": "Its observation decks only opened to the public in October 1980",
    "factSource": "https://en.wikipedia.org/wiki/Namsan_Seoul_Tower"
-  },
-  {
-   "id": "priceskr-29",
-   "label": "Ddareungi bike, a whole year",
-   "detail": "A year of one-hour rides on Seoul's public bikes",
-   "value": 30000,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "kr": 2
-   },
-   "source": "https://news.seoul.go.kr/traffic/archives/33719",
-   "fact": "Seoul's public bike scheme began in October 2015",
-   "factSource": "https://en.wikipedia.org/wiki/Ddareungi"
   },
   {
    "id": "priceskr-30",
@@ -517,25 +645,27 @@
    "fact": "The capsules creep along at about 4 km/h above the shore"
   },
   {
-   "id": "priceskr-33",
-   "label": "Passport",
-   "detail": "Ten-year adult passport, 26 pages",
-   "value": 49000,
-   "known": 1,
+   "id": "priceskr-r28-26",
+   "label": "Aqua Planet Jeju",
+   "detail": "Adult entry to the big aquarium on Jeju",
+   "value": 45500,
+   "known": 3,
    "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "kr": 1
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 3
    },
-   "source": "https://www.incheon.go.kr/IC030106",
-   "fact": "12,000 won of the fee is a levy for international exchange"
+   "source": "https://www.aquaplanet.co.kr/jeju/index.do",
+   "calc": "adult admission, official site, Nov 2026",
+   "fact": "Its main tank is the largest in South Korea",
+   "factSource": "https://en.wikipedia.org/wiki/Aqua_Planet_Jeju"
   },
   {
-   "id": "priceskr-34",
-   "label": "Seoul subway monthly pass",
-   "detail": "Commuter pass for subway rides within Seoul",
-   "value": 68200,
+   "id": "priceskr-r28-27",
+   "label": "Rice, 10 kg bag",
+   "detail": "A 10 kg bag of Icheon rice",
+   "value": 57326,
    "known": 2,
    "kr": {
     "in": 3,
@@ -543,8 +673,10 @@
     "us": 3,
     "kr": 2
    },
-   "source": "https://www.seoulmetro.co.kr/kr/page.do?menuIdx=354",
-   "fact": "It's priced as 44 rides but allows up to 60 within 30 days"
+   "source": "https://sftc.seoul.go.kr/seoul/mulga/pricesInfo/areaPrices/list.do?menuNo=200006&aClassCode=001&searchYear=2026&searchMonth=11",
+   "calc": "Seoul market and supermarket average, Nov 2026",
+   "fact": "Rice is the staple food of more than half the world's people",
+   "factSource": "https://en.wikipedia.org/wiki/Rice"
   },
   {
    "id": "priceskr-35",
@@ -563,6 +695,23 @@
    "factSource": "https://en.wikipedia.org/wiki/South_Korea_national_football_team"
   },
   {
+   "id": "priceskr-r28-28",
+   "label": "Nike Air Force 1",
+   "detail": "Men's classic white low-top sneakers",
+   "value": 149000,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "kr": 2
+   },
+   "source": "https://www.nike.com/kr/t/%EC%97%90%EC%96%B4-%ED%8F%AC%EC%8A%A4-1-07-%EB%82%A8%EC%84%B1-%EC%8B%A0%EB%B0%9C-AhZtsgxD/CW2288-111",
+   "calc": "Nike Korea price, Nov 2026",
+   "fact": "It is named after Air Force One, the US president's plane",
+   "factSource": "https://en.wikipedia.org/wiki/Nike_Air_Force_1"
+  },
+  {
    "id": "priceskr-36",
    "label": "AirPods 5",
    "detail": "Apple's wireless earbuds, cheapest version",
@@ -579,20 +728,21 @@
    "factSource": "https://en.wikipedia.org/wiki/AirPods"
   },
   {
-   "id": "priceskr-37",
-   "label": "Apple Watch SE 3",
-   "detail": "Apple's lower-cost smartwatch, cheapest version",
-   "value": 369000,
-   "known": 2,
+   "id": "priceskr-r28-29",
+   "label": "Gentle Monster sunglasses",
+   "detail": "Sunglasses from the Seoul brand's 2026 range",
+   "value": 360000,
+   "known": 3,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "kr": 2
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "kr": 3
    },
-   "source": "https://www.apple.com/kr/shop/buy-watch/apple-watch",
-   "fact": "It arrived alongside the Series 11 in September 2025",
-   "factSource": "https://en.wikipedia.org/wiki/Apple_Watch"
+   "source": "https://www.gentlemonster.com/kr/ko/category/collections/2026-collection",
+   "calc": "the Gamot 02 frame (가못 02), Nov 2026",
+   "fact": "BLACKPINK's Jennie has designed collections for the brand",
+   "factSource": "https://en.wikipedia.org/wiki/Gentle_Monster"
   },
   {
    "id": "priceskr-38",
@@ -627,38 +777,6 @@
    "factSource": "https://en.wikipedia.org/wiki/IPad"
   },
   {
-   "id": "priceskr-40",
-   "label": "iPhone 17e",
-   "detail": "Apple's lower-cost phone, cheapest version",
-   "value": 1150000,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "kr": 2
-   },
-   "source": "https://www.apple.com/kr/shop/buy-iphone/iphone-17e",
-   "fact": "More than three billion iPhones had been sold by July 2025",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone"
-  },
-  {
-   "id": "priceskr-41",
-   "label": "Apple Watch Ultra 4",
-   "detail": "Apple's rugged titanium smartwatch",
-   "value": 1249000,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "kr": 2
-   },
-   "source": "https://www.apple.com/kr/shop/buy-watch/apple-watch",
-   "fact": "The first Apple Watch Ultra was unveiled in September 2022",
-   "factSource": "https://en.wikipedia.org/wiki/Apple_Watch"
-  },
-  {
    "id": "priceskr-42",
    "label": "iPhone 17",
    "detail": "Apple's standard phone, cheapest version",
@@ -673,37 +791,6 @@
    "source": "https://www.apple.com/kr/shop/buy-iphone/iphone-17",
    "fact": "Steve Jobs unveiled the first iPhone on 9 January 2007",
    "factSource": "https://en.wikipedia.org/wiki/IPhone"
-  },
-  {
-   "id": "priceskr-43",
-   "label": "iPhone Air",
-   "detail": "Apple's thinnest phone, cheapest version",
-   "value": 1790000,
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "kr": 2
-   },
-   "source": "https://www.apple.com/kr/shop/buy-iphone/iphone-air",
-   "fact": "Apple has been the world's largest phone vendor since 2023",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone"
-  },
-  {
-   "id": "priceskr-44",
-   "label": "Minimum wage, one month",
-   "detail": "The legal minimum for a full-time month in 2026",
-   "value": 2156880,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "kr": 1
-   },
-   "source": "https://www.minimumwage.go.kr/main.do",
-   "fact": "It assumes 40-hour weeks plus a paid weekly day of rest"
   },
   {
    "id": "priceskr-45",
@@ -722,67 +809,38 @@
    "factSource": "https://en.wikipedia.org/wiki/MacBook_Air"
   },
   {
-   "id": "priceskr-46",
-   "label": "iPhone Duo",
-   "detail": "Apple's foldable phone, cheapest version",
-   "value": 3290000,
-   "known": 2,
+   "id": "priceskr-r28-30",
+   "label": "Apple Vision Pro",
+   "detail": "Apple's headset, 256 GB",
+   "value": 5790000,
+   "known": 3,
    "kr": {
     "in": 2,
     "eu": 2,
     "us": 2,
-    "kr": 2
+    "kr": 3
    },
-   "source": "https://www.apple.com/kr/shop/buy-iphone/iphone-duo",
-   "fact": "It costs more than twice as much as an iPhone 17"
+   "source": "https://www.apple.com/kr/shop/buy-vision/apple-vision-pro",
+   "calc": "Apple Korea price, Nov 2026",
+   "fact": "An outer screen shows the wearer's eyes to people nearby",
+   "factSource": "https://en.wikipedia.org/wiki/Apple_Vision_Pro"
   },
   {
-   "id": "priceskr-47",
-   "label": "Kia Morning",
-   "detail": "Kia's smallest car, cheapest version",
-   "value": 14210000,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3,
-    "kr": 1
-   },
-   "source": "https://www.kia.com/kr/vehicles/morning/price",
-   "fact": "Most export markets know it as the Kia Picanto",
-   "factSource": "https://en.wikipedia.org/wiki/Kia_Picanto"
-  },
-  {
-   "id": "priceskr-48",
-   "label": "Kia Ray",
-   "detail": "Boxy city car with a sliding rear door",
-   "value": 15550000,
-   "known": 1,
+   "id": "priceskr-r28-31",
+   "label": "Chevrolet Trax",
+   "detail": "Small crossover, base version",
+   "value": 21990000,
+   "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "kr": 1
+    "kr": 3
    },
-   "source": "https://www.kia.com/kr/vehicles/ray/price",
-   "fact": "Only the passenger side gets a sliding door; the driver's side swings",
-   "factSource": "https://en.wikipedia.org/wiki/Kia_Ray"
-  },
-  {
-   "id": "priceskr-49",
-   "label": "Kia Bongo III truck",
-   "detail": "One-tonne pickup truck, cheapest version",
-   "value": 20450000,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "kr": 1
-   },
-   "source": "https://www.kia.com/kr/vehicles/bongo3/price",
-   "fact": "Kia has built the Bongo since 1980",
-   "factSource": "https://en.wikipedia.org/wiki/Kia_Bongo"
+   "source": "https://www.chevrolet.co.kr/cuvs/trax-crossover",
+   "calc": "starting price, Chevrolet Korea, Nov 2026",
+   "fact": "This Chevrolet is built in Korea, by GM Korea in Changwon",
+   "factSource": "https://en.wikipedia.org/wiki/Chevrolet_Trax"
   },
   {
    "id": "priceskr-50",
@@ -801,38 +859,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Hyundai_Elantra"
   },
   {
-   "id": "priceskr-51",
-   "label": "Kia Seltos",
-   "detail": "Kia's small SUV, cheapest version",
-   "value": 25750000,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 2,
-    "kr": 1
-   },
-   "source": "https://www.kia.com/kr/vehicles/seltos/price",
-   "fact": "The name comes from Celtos, a son of Hercules in Greek myth",
-   "factSource": "https://en.wikipedia.org/wiki/Kia_Seltos"
-  },
-  {
-   "id": "priceskr-52",
-   "label": "Kia K5",
-   "detail": "Kia's mid-size saloon, cheapest version",
-   "value": 27630000,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2,
-    "kr": 1
-   },
-   "source": "https://www.kia.com/kr/vehicles/k5/price",
-   "fact": "It was sold as the Kia Optima until 2020",
-   "factSource": "https://en.wikipedia.org/wiki/Kia_K5"
-  },
-  {
    "id": "priceskr-53",
    "label": "Kia Sportage",
    "detail": "Kia's compact SUV, cheapest version",
@@ -849,106 +875,27 @@
    "factSource": "https://en.wikipedia.org/wiki/Kia_Sportage"
   },
   {
-   "id": "priceskr-54",
-   "label": "Hyundai Tucson",
-   "detail": "Hyundai's compact SUV, cheapest version",
-   "value": 31400000,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1,
-    "kr": 1
-   },
-   "source": "https://www.hyundai.com/kr/ko/e/vehicles/the-all-new-tucson/price",
-   "fact": "It's named after the city of Tucson in Arizona",
-   "factSource": "https://en.wikipedia.org/wiki/Hyundai_Tucson"
-  },
-  {
-   "id": "priceskr-55",
-   "label": "Kia Sorento",
-   "detail": "Kia's mid-size SUV, cheapest version",
-   "value": 36410000,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2,
-    "kr": 1
-   },
-   "source": "https://www.kia.com/kr/vehicles/sorento/price",
-   "fact": "Kia has made the Sorento since 2002",
-   "factSource": "https://en.wikipedia.org/wiki/Kia_Sorento"
-  },
-  {
-   "id": "priceskr-56",
-   "label": "Kia Carnival",
-   "detail": "Kia's minivan, cheapest version",
-   "value": 36860000,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 2,
-    "kr": 1
-   },
-   "source": "https://www.kia.com/kr/vehicles/carnival/price",
-   "fact": "North Americans knew it as the Kia Sedona until 2021",
-   "factSource": "https://en.wikipedia.org/wiki/Kia_Carnival"
-  },
-  {
-   "id": "priceskr-57",
-   "label": "Hyundai Grandeur",
-   "detail": "Hyundai's large saloon, cheapest version",
-   "value": 42450000,
-   "known": 1,
+   "id": "priceskr-r28-32",
+   "label": "Renault Grand Koleos",
+   "detail": "Mid-size SUV, base petrol version",
+   "value": 35810000,
+   "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "kr": 1
+    "kr": 3
    },
-   "source": "https://www.hyundai.com/kr/ko/e/vehicles/the-new-grandeur/price",
-   "fact": "Its first generation was a twin of the Mitsubishi Debonair",
-   "factSource": "https://en.wikipedia.org/wiki/Hyundai_Grandeur"
+   "source": "https://www.renault.co.kr/ko/model/koleos_overview.jsp",
+   "calc": "starting price, Renault Korea, Nov 2026",
+   "fact": "It is built in Busan and shares its basics with a Geely SUV",
+   "factSource": "https://en.wikipedia.org/wiki/Renault_Koleos"
   },
   {
-   "id": "priceskr-58",
-   "label": "Hyundai Palisade",
-   "detail": "Hyundai's big three-row SUV, cheapest version",
-   "value": 44780000,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2,
-    "kr": 1
-   },
-   "source": "https://www.hyundai.com/kr/ko/e/vehicles/palisade/price",
-   "fact": "It was named North American Utility Vehicle of the Year for 2026",
-   "factSource": "https://en.wikipedia.org/wiki/Hyundai_Palisade"
-  },
-  {
-   "id": "priceskr-59",
-   "label": "Hyundai Ioniq 5",
-   "detail": "Hyundai's electric crossover, cheapest version",
-   "value": 49810000,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "kr": 1
-   },
-   "source": "https://www.hyundai.com/kr/ko/e/vehicles/ioniq5/price",
-   "fact": "It was named the 2022 World Car of the Year",
-   "factSource": "https://en.wikipedia.org/wiki/Hyundai_Ioniq_5"
-  },
-  {
-   "id": "priceskr-60",
-   "label": "Kia K9",
-   "detail": "Kia's flagship luxury saloon, cheapest version",
-   "value": 60340000,
+   "id": "priceskr-r28-33",
+   "label": "Genesis G80",
+   "detail": "Genesis's mid-size saloon, base version",
+   "value": 60630000,
    "known": 2,
    "kr": {
     "in": 3,
@@ -956,9 +903,27 @@
     "us": 3,
     "kr": 2
    },
-   "source": "https://www.kia.com/kr/vehicles/k9/price",
-   "fact": "In the US and Canada it's sold as the Kia K900",
-   "factSource": "https://en.wikipedia.org/wiki/Kia_K9"
+   "source": "https://www.genesis.com/kr/ko/models/g80",
+   "calc": "starting price, Genesis Korea, Nov 2026",
+   "fact": "It was first sold as the Hyundai Genesis, before Genesis became a brand",
+   "factSource": "https://en.wikipedia.org/wiki/Genesis_G80"
+  },
+  {
+   "id": "priceskr-r28-34",
+   "label": "Porsche Carrera",
+   "detail": "The Porsche 911 Carrera GTS sports car",
+   "value": 247300000,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "kr": 3
+   },
+   "source": "https://www.porsche.com/korea/ko/models/911/",
+   "calc": "lowest-priced 911 on Porsche Korea's site, Nov 2026",
+   "fact": "It was first called the 901, until Peugeot objected to the name",
+   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
   }
  ]
 }

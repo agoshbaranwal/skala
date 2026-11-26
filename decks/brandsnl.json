@@ -900,21 +900,6 @@
    },
    "source": "https://en.wikipedia.org/wiki/VanMoof",
    "fact": "Its name is a Dutch spin on 'move'"
-  },
-  {
-   "id": "brandsnl-60",
-   "label": "Picnic",
-   "detail": "Grocery delivery service",
-   "value": 2015,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 3,
-    "nl": 1
-   },
-   "source": "https://nl.wikipedia.org/wiki/Picnic_(supermarkt)",
-   "fact": "It's an online supermarket with no shops at all"
   }
  ]
 }

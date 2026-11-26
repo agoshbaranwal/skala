@@ -772,20 +772,6 @@
    "fact": "It started out selling books online"
   },
   {
-   "id": "brandsus-55",
-   "label": "Netflix",
-   "detail": "Streaming service for films and series",
-   "value": 1997,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Netflix",
-   "fact": "Its founders tested the idea by posting a CD to Reed Hastings's house"
-  },
-  {
    "id": "brandsus-56",
    "label": "Google",
    "detail": "Search engine from Silicon Valley",
@@ -812,34 +798,6 @@
    },
    "source": "https://en.wikipedia.org/wiki/Tesla,_Inc.",
    "fact": "It has been the world's most valuable carmaker since July 2020"
-  },
-  {
-   "id": "brandsus-58",
-   "label": "Facebook",
-   "detail": "Social network",
-   "value": 2004,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Facebook",
-   "fact": "Its name comes from student directories at American universities"
-  },
-  {
-   "id": "brandsus-59",
-   "label": "YouTube",
-   "detail": "Video-sharing website",
-   "value": 2005,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/YouTube",
-   "fact": "It's the world's second-most-visited website, after Google"
   },
   {
    "id": "brandsus-60",

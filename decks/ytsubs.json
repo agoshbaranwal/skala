@@ -43,21 +43,6 @@
       "factSource": "https://en.wikipedia.org/wiki/T-Series_(company)"
     },
     {
-      "id": "ytsubs-3",
-      "label": "Cocomelon",
-      "detail": "Animated nursery rhymes for small children",
-      "value": 203000000,
-      "source": "https://www.youtube.com/@CoComelon",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 2,
-        "us": 2
-      },
-      "fact": "Candle Media bought it in 2021 for $3 billion",
-      "factSource": "https://en.wikipedia.org/wiki/Cocomelon"
-    },
-    {
       "id": "ytsubs-4",
       "label": "Sony TV",
       "detail": "Indian Hindi-language TV channel",
@@ -71,21 +56,6 @@
       },
       "fact": "Went on air in 1995 and is owned by a division of Sony Pictures",
       "factSource": "https://en.wikipedia.org/wiki/Sony_Entertainment_Television"
-    },
-    {
-      "id": "ytsubs-5",
-      "label": "Vlad and Niki",
-      "detail": "Young brothers who film play and toy videos",
-      "value": 151000000,
-      "source": "https://www.youtube.com/@VladandNiki",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Their family runs 21 YouTube channels in 18 languages",
-      "factSource": "https://en.wikipedia.org/wiki/Vlad_and_Niki"
     },
     {
       "id": "ytsubs-70",
@@ -178,21 +148,6 @@
       "factSource": "https://en.wikipedia.org/wiki/Mark_Rober"
     },
     {
-      "id": "ytsubs-12",
-      "label": "Pinkfong",
-      "detail": "Korean kids' brand behind Baby Shark",
-      "value": 85400000,
-      "source": "https://www.youtube.com/@Pinkfong",
-      "known": 2,
-      "kr": {
-        "in": 3,
-        "eu": 2,
-        "us": 2
-      },
-      "fact": "Its Baby Shark Dance is YouTube's most-viewed video, with over 17 billion views",
-      "factSource": "https://en.wikipedia.org/wiki/Pinkfong"
-    },
-    {
       "id": "ytsubs-73",
       "label": "Cristiano Ronaldo",
       "detail": "Portuguese football star's own channel",
@@ -206,21 +161,6 @@
       },
       "fact": "Opened in 2024, it was the fastest channel ever to hit a million subscribers",
       "factSource": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
-    },
-    {
-      "id": "ytsubs-14",
-      "label": "5-Minute Crafts",
-      "detail": "Do-it-yourself tips and life hacks",
-      "value": 80500000,
-      "source": "https://www.youtube.com/@5MinuteCraftsYouTube",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 2,
-        "us": 2
-      },
-      "fact": "It is also the fifth most-followed page on Facebook",
-      "factSource": "https://en.wikipedia.org/wiki/5-Minute_Crafts"
     },
     {
       "id": "ytsubs-74",
@@ -313,21 +253,6 @@
       "factSource": "https://en.wikipedia.org/wiki/Taylor_Swift"
     },
     {
-      "id": "ytsubs-21",
-      "label": "Dude Perfect",
-      "detail": "Texan trick-shot and sports comedy group",
-      "value": 62900000,
-      "source": "https://www.youtube.com/@dudeperfect",
-      "known": 2,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 2
-      },
-      "fact": "The five members met as roommates at Texas A&M University",
-      "factSource": "https://en.wikipedia.org/wiki/Dude_Perfect"
-    },
-    {
       "id": "ytsubs-77",
       "label": "IShowSpeed",
       "detail": "American live streamer",
@@ -341,21 +266,6 @@
       },
       "fact": "Began touring the world in 2024, livestreaming from country after country",
       "factSource": "https://en.wikipedia.org/wiki/IShowSpeed"
-    },
-    {
-      "id": "ytsubs-78",
-      "label": "Masha and the Bear",
-      "detail": "Russian-language channel of the kids' cartoon",
-      "value": 60800000,
-      "source": "https://www.youtube.com/@MashaBearRUSSIAN",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 2,
-        "us": 3
-      },
-      "fact": "One episode, Recipe for Disaster, has over 4.6 billion views",
-      "factSource": "https://en.wikipedia.org/wiki/Masha_and_the_Bear"
     },
     {
       "id": "ytsubs-24",
@@ -793,36 +703,6 @@
       "factSource": "https://en.wikipedia.org/wiki/Bhuvan_Bam"
     },
     {
-      "id": "ytsubs-96",
-      "label": "Kurzgesagt",
-      "detail": "German studio of animated science videos",
-      "value": 25800000,
-      "source": "https://www.youtube.com/@kurzgesagt",
-      "known": 2,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its name is German for In a nutshell; Steve Taylor narrates the videos",
-      "factSource": "https://en.wikipedia.org/wiki/Kurzgesagt"
-    },
-    {
-      "id": "ytsubs-97",
-      "label": "How Ridiculous",
-      "detail": "Australian trick-shot channel from Perth",
-      "value": 23900000,
-      "source": "https://www.youtube.com/@howridiculous",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Drops things from about 45 metres up, from bowling balls to a small plane",
-      "factSource": "https://en.wikipedia.org/wiki/How_Ridiculous"
-    },
-    {
       "id": "ytsubs-98",
       "label": "HikakinTV",
       "detail": "Japanese YouTuber and beatboxer",
@@ -836,21 +716,6 @@
       },
       "fact": "His 2010 Super Mario Beatbox drew over a million views in a week",
       "factSource": "https://en.wikipedia.org/wiki/Hikakin"
-    },
-    {
-      "id": "ytsubs-57",
-      "label": "Lofi Girl",
-      "detail": "French 24/7 lo-fi music livestream",
-      "value": 15800000,
-      "source": "https://www.youtube.com/@LofiGirl",
-      "known": 2,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "The animated girl studying in her room is officially named Jade",
-      "factSource": "https://en.wikipedia.org/wiki/Lofi_Girl"
     },
     {
       "id": "ytsubs-99",

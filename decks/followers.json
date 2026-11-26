@@ -813,21 +813,6 @@
    "factSource": "https://en.wikipedia.org/wiki/UAE_Team_Emirates_XRG"
   },
   {
-   "id": "followers-116",
-   "label": "Instagram",
-   "detail": "The app's own official account",
-   "value": 684000000,
-   "source": "https://www.instagram.com/instagram/",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Posts once had to be square, to match the width of the iPhone screen of the time",
-   "factSource": "https://en.wikipedia.org/wiki/Instagram"
-  },
-  {
    "id": "followers-117",
    "label": "Taylor Swift",
    "detail": "American singer-songwriter",

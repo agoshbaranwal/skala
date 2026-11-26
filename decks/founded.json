@@ -167,21 +167,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Charles_University"
   },
   {
-   "id": "founded-11",
-   "label": "Stella Artois",
-   "detail": "Belgian beer brand from Leuven",
-   "value": 1366,
-   "source": "https://en.wikipedia.org/wiki/List_of_oldest_companies",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Named after Sébastien Artois, who bought the brewery in 1717",
-   "factSource": "https://en.wikipedia.org/wiki/Stella_Artois"
-  },
-  {
    "id": "founded-12",
    "label": "Heidelberg University",
    "detail": "University in a German castle town",
@@ -666,21 +651,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Qantas"
   },
   {
-   "id": "founded-44",
-   "label": "Corona beer",
-   "detail": "Mexican lager often served with lime",
-   "value": 1925,
-   "source": "https://en.wikipedia.org/wiki/Corona_(beer)",
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "A different company, Constellation Brands, owns its US rights",
-   "factSource": "https://en.wikipedia.org/wiki/Corona_(beer)"
-  },
-  {
    "id": "founded-45",
    "label": "Lego",
    "detail": "Danish toy brick company",
@@ -837,35 +807,6 @@
    },
    "fact": "Its name is a misspelling of googol, a 1 followed by 100 zeros",
    "factSource": "https://en.wikipedia.org/wiki/Google"
-  },
-  {
-   "id": "founded-56",
-   "label": "Wikipedia",
-   "detail": "Free online encyclopedia anyone can edit",
-   "value": 2001,
-   "source": "https://en.wikipedia.org/wiki/Wikipedia",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Available in 348 languages"
-  },
-  {
-   "id": "founded-57",
-   "label": "Facebook",
-   "detail": "Social network started by university students",
-   "value": 2004,
-   "source": "https://en.wikipedia.org/wiki/Facebook",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "It launched as TheFacebook, open only to Harvard students",
-   "factSource": "https://en.wikipedia.org/wiki/Facebook"
   },
   {
    "id": "founded-58",

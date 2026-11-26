@@ -10,7 +10,7 @@
   "sig": 4,
   "compactFrom": 1000000
  },
- "scope": "Prices in Italy, Nov 2026, with VAT",
+ "scope": "Prices in Italy, November 2026",
  "only": [
   "it"
  ],
@@ -18,10 +18,10 @@
  "added": "2026-11-27",
  "cards": [
   {
-   "id": "pricesit-1",
-   "label": "Stamp for a letter",
-   "detail": "Posta ordinaria up to 20 g, sent within Italy",
-   "value": 1.3,
+   "id": "pricesit-r28-1",
+   "label": "Espresso at the bar",
+   "detail": "Un caffè, drunk standing at the counter",
+   "value": 1.29,
    "known": 1,
    "kr": {
     "in": 3,
@@ -29,9 +29,10 @@
     "us": 3,
     "it": 1
    },
-   "source": "https://www.poste.it/prodotti/posta-ordinaria.html",
-   "fact": "Poste Italiane runs about 12,800 post offices",
-   "factSource": "https://en.wikipedia.org/wiki/Poste_Italiane"
+   "source": "https://www.teleborsa.it/News/2026/08/18/prezzi_caffe_al_bar_%2b_24_2percento_in_cinque_anni-115.html",
+   "calc": "national average, Assoutenti and CRC from Mimit data, Aug 2026",
+   "fact": "An espresso machine pushes the water through the coffee at about nine bars",
+   "factSource": "https://en.wikipedia.org/wiki/Espresso"
   },
   {
    "id": "pricesit-2",
@@ -50,6 +51,40 @@
    "factSource": "https://en.wikipedia.org/wiki/Rome_Metro"
   },
   {
+   "id": "pricesit-r28-2",
+   "label": "A kilo of pasta",
+   "detail": "Dried durum-wheat pasta from the shops",
+   "value": 1.59,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "it": 1
+   },
+   "source": "https://quifinanza.it/lifestyle/food-economy/prezzo-pasta-classifica-citta/1021457/",
+   "calc": "national average per kg, Jan to Sep 2026, Crc and Assoutenti",
+   "fact": "Italians eat more pasta per person than anyone, over 23 kg a year",
+   "factSource": "https://en.wikipedia.org/wiki/Pasta"
+  },
+  {
+   "id": "pricesit-r28-3",
+   "label": "Trevi Fountain",
+   "detail": "Timed entry to the area by the fountain, for visitors",
+   "value": 2,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "it": 1
+   },
+   "source": "https://tg24.sky.it/cronaca/2026/02/01/fontana-trevi-roma-pagamento",
+   "calc": "ticket since 2 Feb 2026; Rome residents go free",
+   "fact": "The coins people throw in go to the charity Caritas",
+   "factSource": "https://en.wikipedia.org/wiki/Trevi_Fountain"
+  },
+  {
    "id": "pricesit-3",
    "label": "Milan metro ticket",
    "detail": "One urban ticket, good for 90 minutes",
@@ -66,25 +101,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Milan_Metro"
   },
   {
-   "id": "pricesit-4",
-   "label": "Extra Netflix member, with ads",
-   "detail": "Adding someone outside your home, one month",
-   "value": 4.99,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "it": 3
-   },
-   "source": "https://help.netflix.com/it/node/24926/it",
-   "fact": "Without ads, an extra member costs €5.99 a month"
-  },
-  {
-   "id": "pricesit-5",
-   "label": "Registered letter",
-   "detail": "Raccomandata up to 20 g, sent within Italy",
-   "value": 6,
+   "id": "pricesit-r28-4",
+   "label": "A kilo of bread",
+   "detail": "Fresh soft-wheat bread from a bakery or supermarket",
+   "value": 4.15,
    "known": 1,
    "kr": {
     "in": 3,
@@ -92,56 +112,44 @@
     "us": 3,
     "it": 1
    },
-   "source": "https://www.poste.it/prodotti/raccomandata.html",
-   "fact": "A signed return receipt adds €1.05"
+   "source": "https://quifinanza.it/lifestyle/food-economy/prezzi-pane-italia-classifica-citta-piu-care/1024468/",
+   "calc": "average per kg, Altroconsumo survey reported Nov 2026",
+   "fact": "Ciabatta was only invented in 1982, in the Veneto",
+   "factSource": "https://en.wikipedia.org/wiki/Ciabatta"
   },
   {
-   "id": "pricesit-6",
-   "label": "Spotify Student, one month",
-   "detail": "Spotify Premium for university students",
-   "value": 6.49,
+   "id": "pricesit-r28-5",
+   "label": "Lavazza Qualità Rossa",
+   "detail": "A pack of the classic ground coffee for the moka pot",
+   "value": 8.49,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "it": 1
+   },
+   "source": "https://www.lavazza.it/it/caffe-tostato-macinato/qualita-rossa",
+   "calc": "250 g pack, Lavazza's own shop, Nov 2026",
+   "fact": "Luigi Lavazza opened his grocery shop in Turin in 1895",
+   "factSource": "https://en.wikipedia.org/wiki/Lavazza"
+  },
+  {
+   "id": "pricesit-r28-6",
+   "label": "Mole Antonelliana lift",
+   "detail": "The glass lift up Turin's landmark tower",
+   "value": 9,
    "known": 2,
    "kr": {
-    "in": 2,
+    "in": 3,
     "eu": 2,
-    "us": 2,
+    "us": 3,
     "it": 2
    },
-   "source": "https://www.spotify.com/it/premium/",
-   "fact": "Spotify brought in its student discount in March 2014",
-   "factSource": "https://en.wikipedia.org/wiki/Spotify"
-  },
-  {
-   "id": "pricesit-7",
-   "label": "Netflix with ads, one month",
-   "detail": "Netflix's cheapest plan",
-   "value": 7.99,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "it": 1
-   },
-   "source": "https://help.netflix.com/it/node/24926/it",
-   "fact": "Netflix came to Italy in October 2015",
-   "factSource": "https://en.wikipedia.org/wiki/Netflix"
-  },
-  {
-   "id": "pricesit-8",
-   "label": "Reggia di Caserta park",
-   "detail": "The royal park and English garden, without the palace",
-   "value": 9,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "it": 3
-   },
-   "source": "https://reggiadicaserta.cultura.gov.it/biglietti/",
-   "fact": "The palace and its park became a UNESCO World Heritage Site in 1997",
-   "factSource": "https://en.wikipedia.org/wiki/Royal_Palace_of_Caserta"
+   "source": "https://www.museocinema.it/it/pianifica-una-visita/tariffe",
+   "calc": "lift only, full price, Nov 2026",
+   "fact": "It was begun as a synagogue and now houses a cinema museum",
+   "factSource": "https://en.wikipedia.org/wiki/Mole_Antonelliana"
   },
   {
    "id": "pricesit-9",
@@ -160,20 +168,21 @@
    "factSource": "https://en.wikipedia.org/wiki/Boboli_Gardens"
   },
   {
-   "id": "pricesit-10",
-   "label": "Spotify Premium, one month",
-   "detail": "Spotify's plan for one person",
-   "value": 11.99,
-   "known": 1,
+   "id": "pricesit-r28-12",
+   "label": "Tommaso Muzzi pandoro",
+   "detail": "Verona's star-shaped Christmas cake, Muzzi's classic",
+   "value": 13.5,
+   "known": 3,
    "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "it": 1
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
    },
-   "source": "https://www.spotify.com/it/premium/",
-   "fact": "Spotify launched in Italy on 12 February 2013",
-   "factSource": "https://en.wikipedia.org/wiki/Spotify"
+   "source": "https://www.eataly.it/p/pandoro-classico-EAT1_00613842.html",
+   "calc": "Pandoro Classico at Eataly, Nov 2026",
+   "fact": "It is baked in a tall mould shaped like an eight-pointed star",
+   "factSource": "https://en.wikipedia.org/wiki/Pandoro"
   },
   {
    "id": "pricesit-11",
@@ -192,19 +201,21 @@
    "factSource": "https://en.wikipedia.org/wiki/Leonardo_Express"
   },
   {
-   "id": "pricesit-12",
-   "label": "Netflix Standard, one month",
-   "detail": "Full HD, no ads",
-   "value": 14.99,
-   "known": 2,
+   "id": "pricesit-r28-7",
+   "label": "Royal Museums of Turin",
+   "detail": "The Savoy royal palace and its collections, one adult",
+   "value": 15,
+   "known": 3,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "it": 2
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "it": 3
    },
-   "source": "https://help.netflix.com/it/node/24926/it",
-   "fact": "Netflix no longer offers its old Basic plan in Italy"
+   "source": "https://museireali.cultura.gov.it/organizza-la-tua-visita/",
+   "calc": "full price, Nov 2026",
+   "fact": "It was the main palace of the Savoy kings, who went on to rule Italy",
+   "factSource": "https://en.wikipedia.org/wiki/Royal_Palace_of_Turin"
   },
   {
    "id": "pricesit-13",
@@ -223,20 +234,21 @@
    "factSource": "https://en.wikipedia.org/wiki/Palazzo_Pitti"
   },
   {
-   "id": "pricesit-14",
-   "label": "Spotify Duo, one month",
-   "detail": "Two Premium accounts for people living together",
-   "value": 16.99,
-   "known": 3,
+   "id": "pricesit-r28-8",
+   "label": "Capitoline Museums",
+   "detail": "Rome's museums on the Capitoline Hill, one adult",
+   "value": 16.5,
+   "known": 2,
    "kr": {
     "in": 3,
-    "eu": 3,
+    "eu": 2,
     "us": 3,
-    "it": 3
+    "it": 2
    },
-   "source": "https://www.spotify.com/it/premium/",
-   "fact": "Spotify added the Duo plan in July 2020",
-   "factSource": "https://en.wikipedia.org/wiki/Spotify"
+   "source": "https://www.museicapitolini.org/it/informazioni_pratiche/biglietti_e_videoguide",
+   "calc": "full price for non-residents, Nov 2026",
+   "fact": "Opened to all in 1734, they are called the oldest public museum",
+   "factSource": "https://en.wikipedia.org/wiki/Capitoline_Museums"
   },
   {
    "id": "pricesit-15",
@@ -271,35 +283,21 @@
    "factSource": "https://en.wikipedia.org/wiki/Pompeii"
   },
   {
-   "id": "pricesit-17",
-   "label": "Spotify Family, one month",
-   "detail": "Premium for a whole household",
-   "value": 20.99,
+   "id": "pricesit-r28-9",
+   "label": "Galup panettone",
+   "detail": "The Piedmont bakery's traditional Christmas cake",
+   "value": 21.9,
    "known": 2,
    "kr": {
-    "in": 2,
+    "in": 3,
     "eu": 2,
-    "us": 2,
+    "us": 3,
     "it": 2
    },
-   "source": "https://www.spotify.com/it/premium/",
-   "fact": "Spotify brought in its family plan in October 2014",
-   "factSource": "https://en.wikipedia.org/wiki/Spotify"
-  },
-  {
-   "id": "pricesit-18",
-   "label": "Netflix Premium, one month",
-   "detail": "Netflix's top plan, no ads",
-   "value": 21.99,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "it": 2
-   },
-   "source": "https://help.netflix.com/it/node/24926/it",
-   "fact": "Up to two extra members can be added to it"
+   "source": "https://www.eataly.it/p/panettone-gran-galup-tradizionale-EAT1_00692291.html",
+   "calc": "Gran Galup Tradizionale at Eataly, Nov 2026",
+   "fact": "Its dough takes days of slow rising before baking",
+   "factSource": "https://en.wikipedia.org/wiki/Panettone"
   },
   {
    "id": "pricesit-19",
@@ -318,20 +316,21 @@
    "factSource": "https://en.wikipedia.org/wiki/Uffizi"
   },
   {
-   "id": "pricesit-20",
-   "label": "Pompeii Plus, three days",
-   "detail": "Pompeii and nearby sites, one entry to each",
-   "value": 30,
-   "known": 3,
+   "id": "pricesit-r28-10",
+   "label": "Ferrari Museum, Maranello",
+   "detail": "The carmaker's museum by its factory, winter season",
+   "value": 27,
+   "known": 2,
    "kr": {
     "in": 3,
-    "eu": 3,
-    "us": 3,
-    "it": 3
+    "eu": 2,
+    "us": 2,
+    "it": 2
    },
-   "source": "https://pompeiisites.org/en/visiting-info/timetables-and-tickets/",
-   "fact": "Pompeii now caps its visitors at 20,000 a day",
-   "factSource": "https://en.wikipedia.org/wiki/Pompeii"
+   "source": "https://www.ferrari.com/it-IT/museums/info-biglietti-visite-musei-ferrari",
+   "calc": "adult, October to April price",
+   "fact": "It opened in 1990, a few hundred metres from the Ferrari factory",
+   "factSource": "https://en.wikipedia.org/wiki/Museo_Ferrari"
   },
   {
    "id": "pricesit-21",
@@ -350,36 +349,38 @@
    "factSource": "https://en.wikipedia.org/wiki/Moka_pot"
   },
   {
-   "id": "pricesit-22",
-   "label": "Milan month pass",
-   "detail": "A month of ATM buses, trams and metro in Milan",
-   "value": 39,
+   "id": "pricesit-r28-15",
+   "label": "Doge's Palace",
+   "detail": "Venice's Gothic palace on St Mark's Square, one adult",
+   "value": 35,
    "known": 2,
    "kr": {
     "in": 3,
     "eu": 2,
-    "us": 3,
+    "us": 2,
     "it": 2
    },
-   "source": "https://www.telepass.com/it/privati/servizi/mezzi-pubblici/abbonamenti-atm",
-   "fact": "Two of Milan's five metro lines run with no driver",
-   "factSource": "https://en.wikipedia.org/wiki/Milan_Metro"
+   "source": "https://palazzoducale.visitmuve.it/it/pianifica-la-tua-visita/biglietti/",
+   "calc": "standard full price; €30 online well ahead",
+   "fact": "The Bridge of Sighs links it to the old prisons",
+   "factSource": "https://en.wikipedia.org/wiki/Doge%27s_Palace"
   },
   {
-   "id": "pricesit-23",
-   "label": "DAZN Full, one month",
-   "detail": "The sports streaming service's Full plan",
-   "value": 44.99,
-   "known": 1,
+   "id": "pricesit-r28-14",
+   "label": "Giusti balsamic vinegar",
+   "detail": "Aged balsamic vinegar of Modena, the four-medal bottle",
+   "value": 39.9,
+   "known": 3,
    "kr": {
     "in": 3,
-    "eu": 1,
+    "eu": 3,
     "us": 3,
-    "it": 1
+    "it": 3
    },
-   "source": "https://www.dazn.com/it-IT/welcome",
-   "fact": "DAZN launched in Italy in August 2018",
-   "factSource": "https://en.wikipedia.org/wiki/DAZN"
+   "source": "https://www.eataly.it/p/aceto-balsamico-di-modena-igp-4-medaglie-EAT1_00203545.html",
+   "calc": "at Eataly, Nov 2026",
+   "fact": "Balsamic vinegar starts as grape must cooked down for hours",
+   "factSource": "https://en.wikipedia.org/wiki/Balsamic_vinegar"
   },
   {
    "id": "pricesit-24",
@@ -413,51 +414,55 @@
    "fact": "The fixed fares work in both directions, extras included"
   },
   {
-   "id": "pricesit-26",
-   "label": "Taxi from Fiumicino to Tiburtina",
-   "detail": "Fixed fare to Rome's second main station",
-   "value": 60,
-   "known": 3,
+   "id": "pricesit-r28-17",
+   "label": "IKEA Billy bookcase",
+   "detail": "The tall, wide white bookcase",
+   "value": 59.95,
+   "known": 1,
    "kr": {
     "in": 3,
-    "eu": 3,
-    "us": 3,
-    "it": 3
+    "eu": 1,
+    "us": 1,
+    "it": 1
    },
-   "source": "https://www.adr.it/pax-fco-taxi",
-   "fact": "Trips with no fixed fare cost at least €35"
+   "source": "https://www.ikea.com/it/it/cat/librerie-billy-st002/",
+   "calc": "white, 80 cm wide, Nov 2026",
+   "fact": "IKEA reckons one is sold somewhere every five seconds",
+   "factSource": "https://en.wikipedia.org/wiki/Billy_(bookcase)"
   },
   {
-   "id": "pricesit-27",
-   "label": "DAZN Family, one month",
-   "detail": "The sports streaming service's family plan",
-   "value": 69.99,
-   "known": 3,
+   "id": "pricesit-r28-18",
+   "label": "Superga Cotu Classic",
+   "detail": "Turin's plain canvas trainers",
+   "value": 75,
+   "known": 1,
    "kr": {
     "in": 3,
-    "eu": 3,
+    "eu": 1,
     "us": 3,
-    "it": 3
+    "it": 1
    },
-   "source": "https://www.dazn.com/it-IT/welcome",
-   "fact": "DAZN won the exclusive Serie A rights in Italy in March 2021",
-   "factSource": "https://en.wikipedia.org/wiki/DAZN"
+   "source": "https://www.superga.com/it/search?q=2750+cotu+classic",
+   "calc": "2750 Cotu Classic, Nov 2026",
+   "fact": "Superga began making rubber-soled shoes in Turin in 1911",
+   "factSource": "https://en.wikipedia.org/wiki/Superga_(brand)"
   },
   {
-   "id": "pricesit-28",
-   "label": "Uffizi Galleries year pass",
-   "detail": "A year of entry to the Uffizi, Pitti and Boboli",
-   "value": 80,
-   "known": 3,
+   "id": "pricesit-r28-16",
+   "label": "Etna cable car and 4x4 tour",
+   "detail": "Cable car, off-road bus and guide up the volcano",
+   "value": 82,
+   "known": 2,
    "kr": {
     "in": 3,
-    "eu": 3,
+    "eu": 2,
     "us": 3,
-    "it": 3
+    "it": 2
    },
-   "source": "https://www.uffizi.it/en/pages/tickets-fares",
-   "fact": "The Uffizi had over 5.2 million visitors in 2024",
-   "factSource": "https://en.wikipedia.org/wiki/Uffizi"
+   "source": "https://www.funiviaetna.com/3000m/",
+   "calc": "Tour 3000 package, Nov 2026",
+   "fact": "Its height keeps changing as eruptions add to the summit",
+   "factSource": "https://en.wikipedia.org/wiki/Mount_Etna"
   },
   {
    "id": "pricesit-29",
@@ -492,52 +497,21 @@
    "factSource": "https://en.wikipedia.org/wiki/AC_Milan"
   },
   {
-   "id": "pricesit-31",
-   "label": "Italian passport",
-   "detail": "The state fees for an adult's passport",
-   "value": 116.2,
+   "id": "pricesit-r28-19",
+   "label": "Nike Air Force 1",
+   "detail": "The classic white trainer, men's",
+   "value": 119.99,
    "known": 1,
    "kr": {
-    "in": 3,
+    "in": 2,
     "eu": 1,
-    "us": 3,
+    "us": 1,
     "it": 1
    },
-   "source": "https://www.poste.it/prodotti/passaporto-elettronico.html",
-   "fact": "Applying at a post office adds a €14.20 service charge",
-   "calc": "42.70 (PagoPA fee) + 73.50 (contrassegno) = 116.20"
-  },
-  {
-   "id": "pricesit-32",
-   "label": "Taxi from Fiumicino to the port",
-   "detail": "Fixed fare from the airport to Civitavecchia",
-   "value": 130,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "it": 3
-   },
-   "source": "https://www.adr.it/pax-fco-taxi",
-   "fact": "Civitavecchia is Italy's busiest port for cruise passengers",
-   "factSource": "https://en.wikipedia.org/wiki/Port_of_Civitavecchia"
-  },
-  {
-   "id": "pricesit-33",
-   "label": "AC Milan authentic shirt",
-   "detail": "The players' version, long-sleeved, adult",
-   "value": 160,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "it": 3
-   },
-   "source": "https://store.acmilan.com/products/acm-home-jersey-replica-784121-a82",
-   "fact": "An Englishman, Herbert Kilpin, founded the club in 1899",
-   "factSource": "https://en.wikipedia.org/wiki/AC_Milan"
+   "source": "https://www.nike.com/it/w/air-force-1-scarpe-5sj3yzy7ok",
+   "calc": "Air Force 1 '07, men's, Nov 2026",
+   "fact": "It is named after the US president's plane",
+   "factSource": "https://en.wikipedia.org/wiki/Nike_Air_Force_1"
   },
   {
    "id": "pricesit-34",
@@ -556,21 +530,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Michael_Graves"
   },
   {
-   "id": "pricesit-35",
-   "label": "Milan year pass, under 27",
-   "detail": "A year of ATM transport for under-27s",
-   "value": 200,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "it": 3
-   },
-   "source": "https://www.telepass.com/it/privati/servizi/mezzi-pubblici/abbonamenti-atm",
-   "fact": "Under-27s pay €22 for a month"
-  },
-  {
    "id": "pricesit-36",
    "label": "AirPods Pro 3",
    "detail": "Apple's noise-cancelling earbuds",
@@ -585,22 +544,6 @@
    "source": "https://www.apple.com/it/shop/product/MFHP4ZM/A/airpods-pro-3",
    "fact": "They were the first AirPods that can measure your heart rate",
    "factSource": "https://en.wikipedia.org/wiki/AirPods_Pro"
-  },
-  {
-   "id": "pricesit-37",
-   "label": "Milan year pass",
-   "detail": "A year of ATM buses, trams and metro in Milan",
-   "value": 330,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3,
-    "it": 2
-   },
-   "source": "https://www.telepass.com/it/privati/servizi/mezzi-pubblici/abbonamenti-atm",
-   "fact": "Milan's first metro line opened on 1 November 1964",
-   "factSource": "https://en.wikipedia.org/wiki/Milan_Metro"
   },
   {
    "id": "pricesit-38",
@@ -635,22 +578,6 @@
    "factSource": "https://en.wikipedia.org/wiki/IPad"
   },
   {
-   "id": "pricesit-40",
-   "label": "PS5 Digital Edition",
-   "detail": "Sony's console without a disc drive",
-   "value": 599.99,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "it": 2
-   },
-   "source": "https://blog.it.playstation.com/2026/03/27/nuovo-cambiamento-di-prezzi-di-ps5-ps5-pro-e-remote-player-playstation-portal/",
-   "fact": "Without a drive, all its games have to be downloaded",
-   "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
-  },
-  {
    "id": "pricesit-41",
    "label": "PlayStation 5",
    "detail": "Sony's console, the version with a disc drive",
@@ -667,36 +594,21 @@
    "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
   },
   {
-   "id": "pricesit-42",
-   "label": "iPhone 17e",
-   "detail": "Apple's lowest-priced new iPhone, 256 GB",
-   "value": 879,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "it": 2
-   },
-   "source": "https://www.apple.com/it/shop/buy-iphone/iphone-17e",
-   "fact": "It went on sale on 11 March 2026",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_17e"
-  },
-  {
-   "id": "pricesit-43",
-   "label": "Apple Watch Ultra 4",
-   "detail": "Apple's toughest smartwatch",
-   "value": 909,
+   "id": "pricesit-r28-20",
+   "label": "Valentino Rockstud heels",
+   "detail": "The studded court shoes from the Rome fashion house",
+   "value": 980,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
-    "us": 2,
+    "us": 3,
     "it": 3
    },
-   "source": "https://www.apple.com/it/shop/buy-watch/apple-watch-ultra",
-   "fact": "Apple rates it for dives down to 40 metres",
-   "factSource": "https://en.wikipedia.org/wiki/Apple_Watch_Ultra"
+   "source": "https://www.valentino.com/it-it",
+   "calc": "Rockstud suede pumps, Nov 2026",
+   "fact": "Valentino Garavani opened his fashion house in Rome in 1960",
+   "factSource": "https://en.wikipedia.org/wiki/Valentino_(fashion_house)"
   },
   {
    "id": "pricesit-44",
@@ -715,74 +627,27 @@
    "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
   },
   {
-   "id": "pricesit-45",
-   "label": "iPhone 17 with more storage",
-   "detail": "The standard iPhone with 512 GB",
-   "value": 1379,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "it": 3
-   },
-   "source": "https://www.apple.com/it/shop/buy-iphone/iphone-17",
-   "fact": "It's the first non-Pro iPhone with a 120 Hz screen",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
-  },
-  {
-   "id": "pricesit-46",
-   "label": "iPhone 18 Pro",
-   "detail": "The base Pro model, 256 GB",
-   "value": 1489,
+   "id": "pricesit-r28-21",
+   "label": "Vespa Primavera",
+   "detail": "Piaggio's classic scooter, cheapest version",
+   "value": 5400,
    "known": 1,
    "kr": {
-    "in": 1,
+    "in": 3,
     "eu": 1,
-    "us": 1,
+    "us": 2,
     "it": 1
    },
-   "source": "https://www.apple.com/it/shop/buy-iphone/iphone-18-pro",
-   "fact": "It's the first iPhone whose camera has an adjustable aperture",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_18_Pro"
+   "source": "https://www.moto.it/listino/vespa/",
+   "calc": "starting price of the Primavera with the smaller engine, Nov 2026",
+   "fact": "Vespa is Italian for wasp, after the sound of its engine",
+   "factSource": "https://en.wikipedia.org/wiki/Vespa"
   },
   {
-   "id": "pricesit-47",
-   "label": "iPhone 18 Pro Max",
-   "detail": "The bigger Pro model, 256 GB",
-   "value": 1639,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 1,
-    "it": 2
-   },
-   "source": "https://www.apple.com/it/shop/buy-iphone/iphone-18-pro",
-   "fact": "It came out on 18 September 2026",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_18_Pro"
-  },
-  {
-   "id": "pricesit-48",
-   "label": "iPhone Duo",
-   "detail": "Apple's foldable iPhone, 256 GB",
-   "value": 2369,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "it": 2
-   },
-   "source": "https://www.apple.com/it/shop/buy-iphone/iphone-duo",
-   "fact": "Apple calls it its first foldable iPhone, with two screens",
-   "factSource": "https://www.apple.com/fr/iphone/"
-  },
-  {
-   "id": "pricesit-49",
-   "label": "iPhone Duo with the most storage",
-   "detail": "The foldable iPhone with 2 TB",
-   "value": 3869,
+   "id": "pricesit-r28-22",
+   "label": "Moto Guzzi V7",
+   "detail": "The classic motorbike from the Lake Como factory",
+   "value": 8550,
    "known": 3,
    "kr": {
     "in": 3,
@@ -790,8 +655,10 @@
     "us": 3,
     "it": 3
    },
-   "source": "https://www.apple.com/it/shop/buy-iphone/iphone-duo",
-   "fact": "It comes in two colours, star white and night sky"
+   "source": "https://www.moto.it/listino/moto-guzzi/",
+   "calc": "starting price, Nov 2026",
+   "fact": "Moto Guzzi has built bikes at Mandello del Lario since 1921",
+   "factSource": "https://en.wikipedia.org/wiki/Moto_Guzzi"
   },
   {
    "id": "pricesit-50",
@@ -810,74 +677,78 @@
    "factSource": "https://en.wikipedia.org/wiki/Dacia_Sandero"
   },
   {
-   "id": "pricesit-51",
-   "label": "Dacia Sandero Stepway",
-   "detail": "The raised, rugged-looking Sandero",
-   "value": 16500,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3,
-    "it": 2
-   },
-   "source": "https://www.dacia.it/",
-   "fact": "The Sandero first went on sale in Brazil, as a Renault",
-   "factSource": "https://en.wikipedia.org/wiki/Dacia_Sandero"
-  },
-  {
-   "id": "pricesit-52",
-   "label": "Dacia Spring",
-   "detail": "Dacia's small electric car",
-   "value": 17900,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3,
-    "it": 2
-   },
-   "source": "https://www.dacia.it/",
-   "fact": "It was Europe's cheapest electric car when it came out",
-   "factSource": "https://en.wikipedia.org/wiki/Dacia_Spring"
-  },
-  {
-   "id": "pricesit-53",
-   "label": "Dacia Jogger",
-   "detail": "Dacia's long family car, cheapest version",
-   "value": 18800,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "it": 3
-   },
-   "source": "https://www.dacia.it/",
-   "fact": "It's built on a stretched Sandero and can seat seven",
-   "factSource": "https://en.wikipedia.org/wiki/Dacia_Jogger"
-  },
-  {
-   "id": "pricesit-54",
-   "label": "Dacia Duster",
-   "detail": "Dacia's small SUV, cheapest version",
+   "id": "pricesit-r28-23",
+   "label": "Fiat Cinquecento",
+   "detail": "Fiat's little city car, cheapest version",
    "value": 19900,
    "known": 1,
    "kr": {
     "in": 3,
     "eu": 1,
-    "us": 3,
+    "us": 2,
     "it": 1
    },
-   "source": "https://www.dacia.it/",
-   "fact": "In many countries it's sold as the Renault Duster",
-   "factSource": "https://en.wikipedia.org/wiki/Dacia_Duster"
+   "source": "https://www.alvolante.it/listino_auto/fiat-500",
+   "calc": "starting price, alVolante price list, Nov 2026",
+   "fact": "The first one, in 1957, was only about three metres long",
+   "factSource": "https://en.wikipedia.org/wiki/Fiat_500"
   },
   {
-   "id": "pricesit-55",
-   "label": "Dacia Bigster",
-   "detail": "Dacia's family SUV, cheapest version",
-   "value": 24800,
+   "id": "pricesit-r28-24",
+   "label": "Lancia Ypsilon",
+   "detail": "Lancia's small car, cheapest version",
+   "value": 22700,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "it": 2
+   },
+   "source": "https://www.alvolante.it/listino_auto/lancia-ypsilon",
+   "calc": "starting price, alVolante price list, Nov 2026",
+   "fact": "From 2014 it was the only car Lancia made",
+   "factSource": "https://en.wikipedia.org/wiki/Lancia_Ypsilon"
+  },
+  {
+   "id": "pricesit-r28-25",
+   "label": "Jeep Avenger",
+   "detail": "Jeep's small SUV, cheapest version",
+   "value": 25700,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "it": 2
+   },
+   "source": "https://www.alvolante.it/listino_auto/jeep-avenger",
+   "calc": "starting price, alVolante price list, Nov 2026",
+   "fact": "It was voted European Car of the Year 2023",
+   "factSource": "https://en.wikipedia.org/wiki/Jeep_Avenger"
+  },
+  {
+   "id": "pricesit-r28-26",
+   "label": "Ducati Panigale V4",
+   "detail": "Ducati's superbike, cheapest version",
+   "value": 29390,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "it": 2
+   },
+   "source": "https://www.moto.it/listino/ducati/",
+   "calc": "starting price, Nov 2026",
+   "fact": "Its name comes from Borgo Panigale, the Bologna district where Ducati is based",
+   "factSource": "https://en.wikipedia.org/wiki/Ducati_Panigale_V4"
+  },
+  {
+   "id": "pricesit-r28-27",
+   "label": "Maserati Grecale",
+   "detail": "Maserati's mid-size SUV, cheapest version",
+   "value": 79900,
    "known": 3,
    "kr": {
     "in": 3,
@@ -885,9 +756,10 @@
     "us": 3,
     "it": 3
    },
-   "source": "https://www.dacia.it/",
-   "fact": "It's a stretched version of the latest Duster",
-   "factSource": "https://en.wikipedia.org/wiki/Dacia_Bigster"
+   "source": "https://www.alvolante.it/listino_auto/maserati-grecale",
+   "calc": "starting price, alVolante price list, Nov 2026",
+   "fact": "Grecale is the name of a north-east wind in the Mediterranean",
+   "factSource": "https://en.wikipedia.org/wiki/Maserati_Grecale"
   },
   {
    "id": "pricesit-56",
@@ -906,58 +778,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
   },
   {
-   "id": "pricesit-57",
-   "label": "Porsche Carrera T",
-   "detail": "One of the versions of the 911 coupé",
-   "value": 154015,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "it": 3
-   },
-   "source": "https://www.porsche.com/italy/models/911/",
-   "fact": "The 911 first went on sale in September 1964",
-   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
-  },
-  {
-   "id": "pricesit-58",
-   "label": "Porsche Carrera GTS",
-   "detail": "A sharper, faster version of the 911",
-   "value": 184323,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "it": 3
-   },
-   "source": "https://www.porsche.com/italy/models/911/",
-   "fact": "Porsche built its millionth 911 in May 2017",
-   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
-  },
-  {
-   "id": "pricesit-59",
-   "label": "Porsche GT3",
-   "detail": "Track-focused version of the 911",
-   "value": 218829,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2,
-    "it": 3
-   },
-   "source": "https://www.porsche.com/italy/models/911/",
-   "fact": "The first GT3 came out in 1999",
-   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
-  },
-  {
-   "id": "pricesit-60",
-   "label": "Porsche Turbo S",
-   "detail": "The top turbocharged 911 coupé",
-   "value": 280263,
+   "id": "pricesit-r28-28",
+   "label": "Lamborghini Urus",
+   "detail": "Lamborghini's SUV, cheapest version",
+   "value": 268093,
    "known": 2,
    "kr": {
     "in": 3,
@@ -965,9 +789,27 @@
     "us": 2,
     "it": 2
    },
-   "source": "https://www.porsche.com/italy/models/911/",
-   "fact": "Porsche's first turbocharged 911 arrived in 1975",
-   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
+   "source": "https://www.alvolante.it/listino_auto/lamborghini-urus",
+   "calc": "starting price, alVolante price list, Nov 2026",
+   "fact": "Urus is another name for the aurochs, an extinct wild ox",
+   "factSource": "https://en.wikipedia.org/wiki/Lamborghini_Urus"
+  },
+  {
+   "id": "pricesit-r28-29",
+   "label": "Ferrari 12Cilindri",
+   "detail": "Ferrari's front-engined V12 coupé",
+   "value": 395000,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "it": 2
+   },
+   "source": "https://www.alvolante.it/listino_auto/ferrari-12cilindri",
+   "calc": "starting price, alVolante price list, Nov 2026",
+   "fact": "Its name is simply Italian for twelve cylinders",
+   "factSource": "https://en.wikipedia.org/wiki/Ferrari_12Cilindri"
   }
  ]
 }

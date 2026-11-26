@@ -10,7 +10,7 @@
   "sig": 4,
   "compactFrom": 1000000
  },
- "scope": "Price before sales tax, Nov 2026",
+ "scope": "Prices in Canada, Nov 2026",
  "only": [
   "ca"
  ],
@@ -18,62 +18,52 @@
  "added": "2026-11-27",
  "cards": [
   {
-   "id": "pricesca-1",
-   "label": "Stamp in a booklet",
-   "detail": "Canada Post letter stamp, bought in a booklet",
-   "value": 1.24,
+   "id": "pricesca-r28-1",
+   "label": "Avocado",
+   "detail": "One avocado, sold by the piece",
+   "value": 1.67,
    "known": 1,
    "kr": {
     "in": 2,
-    "eu": 2,
+    "eu": 1,
     "us": 1
    },
-   "source": "https://www.canadapost-postescanada.ca/cpc/en/personal/sending/letters-mail/postage-rates.page",
-   "fact": "Canada Post became a Crown corporation in 1981",
-   "factSource": "https://en.wikipedia.org/wiki/Canada_Post"
+   "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+   "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
+   "fact": "Botanically, an avocado is a large berry with a single seed",
+   "factSource": "https://en.wikipedia.org/wiki/Avocado"
   },
   {
-   "id": "pricesca-2",
-   "label": "Single stamp for a letter",
-   "detail": "Canada Post letter within Canada, bought one at a time",
-   "value": 1.44,
-   "known": 2,
+   "id": "pricesca-r28-2",
+   "label": "Bananas, 1 kg",
+   "detail": "A kilo of bananas from the grocery store",
+   "value": 1.88,
+   "known": 1,
    "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2
+    "in": 1,
+    "eu": 1,
+    "us": 1
    },
-   "source": "https://www.canadapost-postescanada.ca/cpc/en/personal/sending/letters-mail/postage-rates.page",
-   "fact": "A standard letter can weigh up to 30 g, about five sheets of paper"
+   "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+   "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
+   "fact": "Botanically, a banana is a berry",
+   "factSource": "https://en.wikipedia.org/wiki/Banana"
   },
   {
-   "id": "pricesca-3",
-   "label": "Stamp for a letter to the US",
-   "detail": "Canada Post, standard letter to the United States",
-   "value": 1.75,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2
-   },
-   "source": "https://www.canadapost-postescanada.ca/cpc/en/personal/sending/letters-mail/postage-rates.page",
-   "fact": "Canada's first postage stamp was designed by Sandford Fleming",
-   "factSource": "https://en.wikipedia.org/wiki/Canada_Post"
-  },
-  {
-   "id": "pricesca-4",
-   "label": "Stamp for a big envelope",
-   "detail": "Oversized letter within Canada, lightest weight band",
-   "value": 2.61,
+   "id": "pricesca-r28-3",
+   "label": "White sugar, 2 kg",
+   "detail": "A 2 kg bag of white sugar",
+   "value": 2.62,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
    },
-   "source": "https://www.canadapost-postescanada.ca/cpc/en/personal/sending/letters-mail/postage-rates.page",
-   "fact": "The lightest band, up to 100 g, holds about 20 sheets of paper"
+   "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+   "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
+   "fact": "Redpath, Canada's first cane sugar refinery, opened in Montreal in 1854",
+   "factSource": "https://en.wikipedia.org/wiki/Redpath_Sugar"
   },
   {
    "id": "pricesca-5",
@@ -121,19 +111,20 @@
    "factSource": "https://en.wikipedia.org/wiki/Toronto_subway"
   },
   {
-   "id": "pricesca-8",
-   "label": "Stamp for a letter overseas",
-   "detail": "Canada Post, standard letter to any country but the US",
-   "value": 3.65,
-   "known": 2,
+   "id": "pricesca-r28-4",
+   "label": "Loaf of white bread",
+   "detail": "A 675 g sliced loaf",
+   "value": 3.58,
+   "known": 1,
    "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2
+    "in": 1,
+    "eu": 1,
+    "us": 1
    },
-   "source": "https://www.canadapost-postescanada.ca/cpc/en/personal/sending/letters-mail/postage-rates.page",
-   "fact": "Canada's post office was modelled on Rowland Hill's British system",
-   "factSource": "https://en.wikipedia.org/wiki/Canada_Post"
+   "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+   "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
+   "fact": "Sliced bread was first sold in 1928, cut by Otto Rohwedder's machine",
+   "factSource": "https://en.wikipedia.org/wiki/Sliced_bread"
   },
   {
    "id": "pricesca-9",
@@ -166,33 +157,132 @@
    "factSource": "https://en.wikipedia.org/wiki/CTrain"
   },
   {
-   "id": "pricesca-11",
-   "label": "Vancouver three-zone fare",
-   "detail": "One adult cash fare across all three zones",
-   "value": 6.7,
-   "known": 3,
+   "id": "pricesca-r28-6",
+   "label": "A dozen eggs",
+   "detail": "Twelve eggs from the grocery store",
+   "value": 4.83,
+   "known": 1,
    "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
+    "in": 1,
+    "eu": 1,
+    "us": 1
    },
-   "source": "https://www.translink.ca/transit-fares/pricing-and-fare-zones",
-   "fact": "The name SkyTrain was coined for the Expo 86 world's fair",
-   "factSource": "https://en.wikipedia.org/wiki/SkyTrain_(Vancouver)"
+   "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+   "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
+   "fact": "Canada manages its egg supply with production and import controls, like milk",
+   "factSource": "https://en.wikipedia.org/wiki/Dairy_and_poultry_supply_management_in_Canada"
   },
   {
-   "id": "pricesca-12",
-   "label": "Halifax Transit day pass",
-   "detail": "A day of adult rides on Halifax Transit",
-   "value": 7.5,
+   "id": "pricesca-r28-8",
+   "label": "Block of butter",
+   "detail": "A 454 g (one-pound) block of butter",
+   "value": 5.58,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+   "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
+   "fact": "Butter is about 81% butterfat",
+   "factSource": "https://en.wikipedia.org/wiki/Butter"
+  },
+  {
+   "id": "pricesca-r28-9",
+   "label": "Peanut butter, 1 kg",
+   "detail": "A 1 kg jar of peanut butter",
+   "value": 5.99,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+   "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
+   "fact": "Montreal's Marcellus Gilmore Edson got the first patent for making it",
+   "factSource": "https://en.wikipedia.org/wiki/Peanut_butter"
+  },
+  {
+   "id": "pricesca-r28-10",
+   "label": "Pack of bacon",
+   "detail": "A 500 g pack of sliced bacon",
+   "value": 6.71,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+   "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
+   "fact": "'Canadian bacon' is a US term; Canadians call it back bacon",
+   "factSource": "https://en.wikipedia.org/wiki/Back_bacon"
+  },
+  {
+   "id": "pricesca-r28-11",
+   "label": "Milk, 4 litres",
+   "detail": "Four litres of milk in a jug or bags",
+   "value": 6.99,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+   "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
+   "fact": "Each Canadian milk bag holds 1⅓ litres, so three make 4 litres",
+   "factSource": "https://en.wikipedia.org/wiki/Milk_bag"
+  },
+  {
+   "id": "pricesca-r28-12",
+   "label": "Whole chicken, 1 kg",
+   "detail": "A whole raw chicken, per kilo",
+   "value": 7.34,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
    },
-   "source": "https://www.halifax.ca/transportation/halifax-transit/fares-tickets-passes",
-   "fact": "Children 12 and under ride Halifax Transit for free"
+   "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+   "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
+   "fact": "Chicken as a meat appears in Babylonian carvings from around 600 BC",
+   "factSource": "https://en.wikipedia.org/wiki/Chicken_as_food"
+  },
+  {
+   "id": "pricesca-r28-13",
+   "label": "Big Mac",
+   "detail": "McDonald's signature burger",
+   "value": 8.17,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+   "calc": "July 2026 local price, from The Economist's Big Mac index",
+   "fact": "It went on sale across the US in 1968, a year after its debut",
+   "factSource": "https://en.wikipedia.org/wiki/Big_Mac"
+  },
+  {
+   "id": "pricesca-r28-14",
+   "label": "Bag of ground coffee",
+   "detail": "A 340 g bag or can of roasted ground coffee",
+   "value": 9.27,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+   "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
+   "fact": "A coffee bean is the seed of a fruit called the coffee cherry",
+   "factSource": "https://en.wikipedia.org/wiki/Coffee_bean"
   },
   {
    "id": "pricesca-13",
@@ -210,33 +300,20 @@
    "factSource": "https://en.wikipedia.org/wiki/Green_Gables_(Prince_Edward_Island)"
   },
   {
-   "id": "pricesca-14",
-   "label": "Montreal 24-hour transit pass",
-   "detail": "Unlimited adult rides for a day, zone A",
-   "value": 11.25,
+   "id": "pricesca-r28-15",
+   "label": "Olive oil, 1 litre",
+   "detail": "A litre bottle of olive oil",
+   "value": 11.04,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
    },
-   "source": "https://www.artm.quebec/en/fare-schedule/",
-   "fact": "It's also valid on the 747 bus to Montréal-Trudeau airport"
-  },
-  {
-   "id": "pricesca-15",
-   "label": "Apple Music",
-   "detail": "One month for one person",
-   "value": 11.99,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.apple.com/ca/apple-music/",
-   "fact": "Apple Music launched in 100 countries on 30 June 2015",
-   "factSource": "https://en.wikipedia.org/wiki/Apple_Music"
+   "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+   "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
+   "fact": "Spain makes about a quarter of the world's olive oil",
+   "factSource": "https://en.wikipedia.org/wiki/Olive_oil"
   },
   {
    "id": "pricesca-16",
@@ -269,48 +346,36 @@
    "factSource": "https://en.wikipedia.org/wiki/Lake_Louise,_Alberta"
   },
   {
-   "id": "pricesca-18",
-   "label": "TTC day pass",
-   "detail": "A day of unlimited Toronto transit, on PRESTO",
-   "value": 13.5,
+   "id": "pricesca-r28-16",
+   "label": "Laura Secord chocolates",
+   "detail": "A 192 g box of the shop's milk chocolates",
+   "value": 14.99,
    "known": 2,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 2
    },
-   "source": "https://www.ttc.ca/Fares-and-passes",
-   "fact": "The TTC is the most heavily used transit system in Canada",
-   "factSource": "https://en.wikipedia.org/wiki/Toronto_Transit_Commission"
+   "source": "https://www.laurasecord.ca/products/milk-signature-chocolate-gift-box-192-g",
+   "calc": "Signature milk chocolates, Nov 2026",
+   "fact": "The chain was founded in 1913 with a first shop on Toronto's Yonge Street",
+   "factSource": "https://en.wikipedia.org/wiki/Laura_Secord_Chocolates"
   },
   {
-   "id": "pricesca-19",
-   "label": "Spotify Premium",
-   "detail": "One month for one person",
-   "value": 13.99,
-   "known": 1,
+   "id": "pricesca-r28-18",
+   "label": "Ground beef, 1 kg",
+   "detail": "A kilo of ground beef",
+   "value": 16.92,
+   "known": 2,
    "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
+    "in": 2,
+    "eu": 2,
+    "us": 2
    },
-   "source": "https://www.spotify.com/ca-en/premium/",
-   "fact": "Spotify was founded in Stockholm in April 2006",
-   "factSource": "https://en.wikipedia.org/wiki/Spotify"
-  },
-  {
-   "id": "pricesca-20",
-   "label": "Cat licence in Toronto",
-   "detail": "One year, for a spayed or neutered cat",
-   "value": 15.0,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.toronto.ca/community-people/animals-pets/pet-licensing/pet-licensing-fees/",
-   "fact": "Homes earning under $50,000 can get the fee cut or waived"
+   "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+   "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
+   "fact": "Most of the Commonwealth calls it mince; North Americans say hamburger meat",
+   "factSource": "https://en.wikipedia.org/wiki/Ground_beef"
   },
   {
    "id": "pricesca-21",
@@ -328,21 +393,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Banff_Upper_Hot_Springs"
   },
   {
-   "id": "pricesca-22",
-   "label": "Confederation Bridge toll",
-   "detail": "A car crossing between PEI and New Brunswick",
-   "value": 20.0,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 1
-   },
-   "source": "https://www.confederationbridge.com/plan-your-trip/tolls",
-   "fact": "It's the world's longest bridge over ice-covered water",
-   "factSource": "https://en.wikipedia.org/wiki/Confederation_Bridge"
-  },
-  {
    "id": "pricesca-23",
    "label": "Halifax Citadel ticket",
    "detail": "One adult, the hilltop fort above Halifax",
@@ -358,18 +408,20 @@
    "factSource": "https://en.wikipedia.org/wiki/Citadel_Hill_(Fort_George)"
   },
   {
-   "id": "pricesca-24",
-   "label": "Spotify Premium Family",
-   "detail": "One month for a household",
-   "value": 23.99,
-   "known": 2,
+   "id": "pricesca-r28-20",
+   "label": "Canadian War Museum",
+   "detail": "One adult, the national military museum in Ottawa",
+   "value": 23.0,
+   "known": 3,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
+    "in": 3,
+    "eu": 3,
+    "us": 3
    },
-   "source": "https://www.spotify.com/ca-en/premium/",
-   "fact": "It covers up to six Premium accounts"
+   "source": "https://www.warmuseum.ca/visit/admission/",
+   "calc": "adult entry before tax, Nov 2026",
+   "fact": "Its collection began with a military museum set up in 1880",
+   "factSource": "https://en.wikipedia.org/wiki/Canadian_War_Museum"
   },
   {
    "id": "pricesca-25",
@@ -387,6 +439,22 @@
    "factSource": "https://en.wikipedia.org/wiki/Canadian_Museum_of_History"
   },
   {
+   "id": "pricesca-r28-21",
+   "label": "Canadian Museum of Nature",
+   "detail": "One adult at the natural history museum in Ottawa",
+   "value": 26.0,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://nature.ca/visit/admission/",
+   "calc": "adult entry before tax, Nov 2026",
+   "fact": "Parliament met in its building from 1916 to 1920, after a fire",
+   "factSource": "https://en.wikipedia.org/wiki/Canadian_Museum_of_Nature"
+  },
+  {
    "id": "pricesca-26",
    "label": "Quebec Winter Carnival Effigy",
    "detail": "The carnival's entry pass, bought early",
@@ -402,33 +470,36 @@
    "factSource": "https://en.wikipedia.org/wiki/Quebec_Winter_Carnival"
   },
   {
-   "id": "pricesca-27",
-   "label": "Montreal weekly transit pass",
-   "detail": "Monday to Sunday, all modes, zone A",
-   "value": 33.25,
+   "id": "pricesca-r28-22",
+   "label": "Striploin steak, 1 kg",
+   "detail": "A kilo of beef striploin cuts",
+   "value": 35.74,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
    },
-   "source": "https://www.artm.quebec/en/fare-schedule/",
-   "fact": "Its metro runs on rubber tyres, an idea borrowed from Paris",
-   "factSource": "https://en.wikipedia.org/wiki/Montreal_Metro"
+   "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+   "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
+   "fact": "In the US it's sold as New York strip or Kansas City steak",
+   "factSource": "https://en.wikipedia.org/wiki/Strip_steak"
   },
   {
-   "id": "pricesca-28",
-   "label": "New photo for an Ontario licence",
-   "detail": "Retaking your driver's licence photo",
-   "value": 35.75,
-   "known": 3,
+   "id": "pricesca-r28-23",
+   "label": "Butchart Gardens",
+   "detail": "One adult at the gardens near Victoria, at Christmas",
+   "value": 41.0,
+   "known": 2,
    "kr": {
     "in": 3,
     "eu": 3,
-    "us": 3
+    "us": 2
    },
-   "source": "https://www.ontario.ca/page/renew-drivers-licence",
-   "fact": "Ontario drivers need a new licence photo every 10 years"
+   "source": "https://butchartgardens.com/hours-rates/",
+   "calc": "1 Dec 2026 to 6 Jan 2027, tax included; $28.60 in November",
+   "fact": "Its Sunken Garden was made in an exhausted limestone quarry",
+   "factSource": "https://en.wikipedia.org/wiki/Butchart_Gardens"
   },
   {
    "id": "pricesca-29",
@@ -446,166 +517,36 @@
    "factSource": "https://en.wikipedia.org/wiki/CN_Tower"
   },
   {
-   "id": "pricesca-30",
-   "label": "Passport for a child",
-   "detail": "Canadian passport for a child under 16",
-   "value": 58.5,
+   "id": "pricesca-r28-24",
+   "label": "Roots sweatpants",
+   "detail": "The Organic Heritage Sweatpant",
+   "value": 88.0,
    "known": 2,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 2
    },
-   "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/fees/passport-canada.html",
-   "fact": "Canada first issued passports in the British folder style in 1915",
-   "factSource": "https://en.wikipedia.org/wiki/Canadian_passport"
+   "source": "https://www.roots.com/ca/en/gender-free-sweatpants/",
+   "calc": "full price; $61.60 in the November sale",
+   "fact": "Its beaver logo, Canada's national animal, dates from 1985",
+   "factSource": "https://en.wikipedia.org/wiki/Roots_Canada"
   },
   {
-   "id": "pricesca-31",
-   "label": "Gros Morne yearly pass",
-   "detail": "A year in the Newfoundland national park, one adult",
-   "value": 60.5,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://parks.canada.ca/pn-np/nl/grosmorne/visit/tarifs-fees",
-   "fact": "UNESCO listed it in 1987 for rocks from the Earth's mantle",
-   "factSource": "https://en.wikipedia.org/wiki/Gros_Morne_National_Park"
-  },
-  {
-   "id": "pricesca-32",
-   "label": "Citizenship certificate",
-   "detail": "The paper that proves you're a Canadian citizen",
-   "value": 75.0,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://ircc.canada.ca/english/information/fees/fees.asp",
-   "fact": "People born in Canada are citizens at birth, with few exceptions",
-   "factSource": "https://en.wikipedia.org/wiki/Canadian_nationality_law"
-  },
-  {
-   "id": "pricesca-33",
-   "label": "CAA Basic membership",
-   "detail": "A year of roadside help, CAA South Central Ontario",
-   "value": 80.0,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 1
-   },
-   "source": "https://www.caasco.com/membership",
-   "fact": "CAA is a federation of eight regional clubs, started in 1913",
-   "factSource": "https://en.wikipedia.org/wiki/Canadian_Automobile_Association"
-  },
-  {
-   "id": "pricesca-34",
-   "label": "Parks Canada Discovery Pass",
-   "detail": "A year's entry to all national parks, one adult",
-   "value": 83.5,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 1
-   },
-   "source": "https://parks.canada.ca/pn-np/ab/banff/visit/tarifs-fees",
-   "fact": "Youth 17 and under get into national parks free"
-  },
-  {
-   "id": "pricesca-35",
-   "label": "Ontario driver's licence",
-   "detail": "Renewing a licence for five more years",
-   "value": 90.0,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2
-   },
-   "source": "https://www.ontario.ca/page/renew-drivers-licence",
-   "fact": "You can renew your health card at the same time"
-  },
-  {
-   "id": "pricesca-36",
-   "label": "Amazon Prime, yearly",
-   "detail": "One year of Amazon.ca's membership",
+   "id": "pricesca-r28-25",
+   "label": "Tilley hat",
+   "detail": "The T3 Classic, the Toronto maker's original hat",
    "value": 99.0,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.amazon.ca/amazonprime",
-   "fact": "Amazon launched Prime in February 2005",
-   "factSource": "https://en.wikipedia.org/wiki/Amazon_Prime"
-  },
-  {
-   "id": "pricesca-37",
-   "label": "Montreal monthly transit pass",
-   "detail": "A calendar month, all modes, zone A",
-   "value": 110.0,
    "known": 2,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 2
    },
-   "source": "https://www.artm.quebec/en/fare-schedule/",
-   "fact": "Public transit in Montreal began with horse-drawn cars in 1861",
-   "factSource": "https://en.wikipedia.org/wiki/Montreal_Metro"
-  },
-  {
-   "id": "pricesca-38",
-   "label": "Vancouver monthly pass, one zone",
-   "detail": "A month of adult rides within one zone",
-   "value": 117.2,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.translink.ca/transit-fares/pricing-and-fare-zones",
-   "fact": "SkyTrain's fully automated trains run on 79.6 km of track",
-   "factSource": "https://en.wikipedia.org/wiki/SkyTrain_(Vancouver)"
-  },
-  {
-   "id": "pricesca-39",
-   "label": "Passport, five years",
-   "detail": "Adult Canadian passport, the shorter option",
-   "value": 122.5,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2
-   },
-   "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/fees/passport-canada.html",
-   "fact": "Passport Canada opened its first three offices in 1970",
-   "factSource": "https://en.wikipedia.org/wiki/Canadian_passport"
-  },
-  {
-   "id": "pricesca-40",
-   "label": "Costco Executive membership",
-   "detail": "A year of Costco's top membership tier",
-   "value": 130.0,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://www.costco.ca/join-costco.html",
-   "fact": "Members get 2% back on purchases, up to $1,250 a year"
+   "source": "https://ca.tilley.com/products/t3-classic",
+   "calc": "full price; $79.20 in the November sale",
+   "fact": "One Tilley ad tells of a hat eaten by an elephant that came out intact",
+   "factSource": "https://en.wikipedia.org/wiki/Tilley_Endurables"
   },
   {
    "id": "pricesca-41",
@@ -623,49 +564,36 @@
    "factSource": "https://parks.canada.ca/voyage-travel/hebergement-accommodation/otentik"
   },
   {
-   "id": "pricesca-42",
-   "label": "Passport, ten years",
-   "detail": "Adult Canadian passport, the longer option",
-   "value": 163.5,
-   "known": 1,
+   "id": "pricesca-r28-26",
+   "label": "Herschel backpack",
+   "detail": "The Little America, the Vancouver brand's classic pack",
+   "value": 160.0,
+   "known": 2,
    "kr": {
     "in": 3,
-    "eu": 3,
-    "us": 1
+    "eu": 2,
+    "us": 2
    },
-   "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/fees/passport-canada.html",
-   "fact": "Most passport fees went up on 31 March 2026",
-   "factSource": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/fees.html"
+   "source": "https://herschel.ca/products/herschel-little-america-backpack",
+   "calc": "full price; $63.99 in the November sale",
+   "fact": "It's named after Herschel, Saskatchewan, the founders' family hamlet",
+   "factSource": "https://en.wikipedia.org/wiki/Herschel_Supply_Co."
   },
   {
-   "id": "pricesca-43",
-   "label": "CN Tower VIP tour",
-   "detail": "One adult, a guided tour with extras",
-   "value": 199.0,
+   "id": "pricesca-r28-27",
+   "label": "Bauer hockey stick",
+   "detail": "Vapor FlyLite grip stick, senior size",
+   "value": 369.99,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
    },
-   "source": "https://www.cntower.ca/plan-your-visit/tickets-and-hours/tickets",
-   "fact": "It's still the tallest free-standing structure on land in North America",
-   "factSource": "https://en.wikipedia.org/wiki/CN_Tower"
-  },
-  {
-   "id": "pricesca-44",
-   "label": "Apple Watch SE 3",
-   "detail": "Apple's lower-priced smartwatch",
-   "value": 329.0,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://www.apple.com/ca/shop/buy-watch/apple-watch",
-   "fact": "The first Apple Watch went on sale in April 2015",
-   "factSource": "https://en.wikipedia.org/wiki/Apple_Watch"
+   "source": "https://www.bauer.com/products/bauer-vapor-flylite-grip-stick-senior",
+   "calc": "Nov 2026",
+   "fact": "Bauer traces its roots to a shoe company formed in Kitchener, Ontario",
+   "factSource": "https://en.wikipedia.org/wiki/Bauer_Hockey"
   },
   {
    "id": "pricesca-45",
@@ -683,21 +611,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Apple_Watch"
   },
   {
-   "id": "pricesca-46",
-   "label": "Citizenship application",
-   "detail": "Fee for an adult to become a Canadian citizen",
-   "value": 653.0,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2
-   },
-   "source": "https://ircc.canada.ca/english/information/fees/fees.asp",
-   "fact": "Newcomers can apply after three years as permanent residents",
-   "factSource": "https://en.wikipedia.org/wiki/Canadian_nationality_law"
-  },
-  {
    "id": "pricesca-47",
    "label": "Switch 2 with Mario Kart World",
    "detail": "Nintendo's console bundled with the racing game",
@@ -711,21 +624,6 @@
    "source": "https://www.nintendo.com/en-ca/gaming-systems/switch-2/",
    "fact": "It sold 3.5 million in four days, Nintendo's fastest-selling console",
    "factSource": "https://en.wikipedia.org/wiki/Nintendo_Switch_2"
-  },
-  {
-   "id": "pricesca-48",
-   "label": "iPhone 17e",
-   "detail": "Apple's entry-level iPhone",
-   "value": 999.0,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://www.apple.com/ca/shop/buy-iphone/iphone-17",
-   "fact": "Unlike the 16e before it, it supports MagSafe charging",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_17e"
   },
   {
    "id": "pricesca-49",
@@ -743,51 +641,6 @@
    "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
   },
   {
-   "id": "pricesca-50",
-   "label": "Canada Goose Chilliwack Bomber",
-   "detail": "Down-filled bomber from the Toronto parka maker",
-   "value": 1450.0,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2
-   },
-   "source": "https://www.canadagoose.com/en-ca/products/chilliwack-bomber-2050m",
-   "fact": "Canada Goose began in 1957 as Metro Sportswear",
-   "factSource": "https://en.wikipedia.org/wiki/Canada_Goose_Inc."
-  },
-  {
-   "id": "pricesca-51",
-   "label": "iPhone Air",
-   "detail": "Apple's lightest, slimmest iPhone",
-   "value": 1599.0,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://www.apple.com/ca/shop/buy-iphone/iphone-17",
-   "fact": "To save space it has no SIM card slot, only eSIM",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_Air"
-  },
-  {
-   "id": "pricesca-52",
-   "label": "iPhone 18 Pro",
-   "detail": "Apple's Pro phone, cheapest version",
-   "value": 1749.0,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.apple.com/ca/shop/buy-iphone/iphone-17",
-   "fact": "It went on sale on 18 September 2026",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_18_Pro"
-  },
-  {
    "id": "pricesca-53",
    "label": "Canada Goose Expedition Parka",
    "detail": "The brand's classic extreme-cold parka",
@@ -800,36 +653,6 @@
    },
    "source": "https://www.canadagoose.com/en-ca/products/expedition-parka-2051m",
    "fact": "Researchers in the US Antarctic Program have worn its parkas",
-   "factSource": "https://en.wikipedia.org/wiki/Canada_Goose_Inc."
-  },
-  {
-   "id": "pricesca-54",
-   "label": "iPhone Duo",
-   "detail": "Apple's newest iPhone, with the biggest screen",
-   "value": 2999.0,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://www.apple.com/ca/shop/buy-iphone/iphone-17",
-   "fact": "It's Apple's first foldable smartphone",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_Duo"
-  },
-  {
-   "id": "pricesca-55",
-   "label": "Canada Goose leather bomber",
-   "detail": "The Chilliwack bomber, made in leather",
-   "value": 4995.0,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.canadagoose.com/en-ca/products/leather-chilliwack-bomber-1694ucd",
-   "fact": "In 2018 Canada Goose bought the bootmaker Baffin",
    "factSource": "https://en.wikipedia.org/wiki/Canada_Goose_Inc."
   },
   {
@@ -863,21 +686,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Ski-Doo"
   },
   {
-   "id": "pricesca-58",
-   "label": "Ski-Doo MXZ X-RS Competition",
-   "detail": "Racing-style trail snowmobile",
-   "value": 20594.0,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://ski-doo.brp.com/ca/en/models/trail/mxz.html",
-   "fact": "It was meant to be called the Ski-Dog until a brochure typo",
-   "factSource": "https://en.wikipedia.org/wiki/Ski-Doo"
-  },
-  {
    "id": "pricesca-59",
    "label": "Chrysler Grand Caravan",
    "detail": "Minivan built in Windsor, Ontario",
@@ -891,21 +699,6 @@
    "source": "https://www.chrysler.ca/en/pacifica",
    "fact": "In the US the same van is sold as the Chrysler Voyager",
    "factSource": "https://en.wikipedia.org/wiki/Chrysler_Voyager"
-  },
-  {
-   "id": "pricesca-60",
-   "label": "Chrysler Pacifica",
-   "detail": "Bigger minivan from the same Windsor plant",
-   "value": 53995.0,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 1
-   },
-   "source": "https://www.chrysler.ca/en/pacifica",
-   "fact": "It was the first minivan sold with a plug-in hybrid version",
-   "factSource": "https://en.wikipedia.org/wiki/Chrysler_Pacifica_(minivan)"
   }
  ]
 }

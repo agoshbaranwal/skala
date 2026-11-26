@@ -18,6 +18,244 @@
  "added": "2026-11-27",
  "cards": [
   {
+   "id": "pricesnl-r28-1",
+   "label": "Bolletje beschuit",
+   "detail": "A roll of Dutch rusks",
+   "value": 0.97,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "nl": 1
+   },
+   "source": "https://www.jumbo.com/zoeken/?searchTerms=bolletje%20beschuit",
+   "calc": "Jumbo's price, Nov 2026",
+   "fact": "Dutch families eat it with muisjes on top when a baby is born",
+   "factSource": "https://en.wikipedia.org/wiki/Muisjes"
+  },
+  {
+   "id": "pricesnl-r28-2",
+   "label": "Campina vla",
+   "detail": "A litre carton of vanilla custard",
+   "value": 1.99,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "nl": 2
+   },
+   "source": "https://www.jumbo.com/zoeken/?searchTerms=campina%20vla",
+   "calc": "Jumbo's regular price, Nov 2026",
+   "fact": "Dutch kitchens still keep a special scraper to get vla out",
+   "factSource": "https://en.wikipedia.org/wiki/Vla"
+  },
+  {
+   "id": "pricesnl-r28-3",
+   "label": "Remia fritessaus",
+   "detail": "A 500 ml bottle of Dutch fries sauce",
+   "value": 2.09,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "nl": 2
+   },
+   "source": "https://www.jumbo.com/zoeken/?searchTerms=remia%20fritessaus",
+   "calc": "Jumbo's price, Nov 2026",
+   "fact": "By Dutch law it may contain at most 25% fat",
+   "factSource": "https://en.wikipedia.org/wiki/Fritessaus"
+  },
+  {
+   "id": "pricesnl-r28-4",
+   "label": "Fristi",
+   "detail": "A litre of the pink fruit-flavoured milk drink",
+   "value": 2.19,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "nl": 2
+   },
+   "source": "https://www.jumbo.com/zoeken/?searchTerms=fristi",
+   "calc": "Jumbo's price, Nov 2026",
+   "fact": "Nutricia first brought Fristi out in 1955",
+   "factSource": "https://nl.wikipedia.org/wiki/Fristi"
+  },
+  {
+   "id": "pricesnl-r28-5",
+   "label": "Litre of Euro95 petrol",
+   "detail": "The national average price at the pump",
+   "value": 2.415,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "nl": 1
+   },
+   "source": "https://topgear.nl/autonieuws/benzine-diesel-ruim-30-cent-goedkoper-recordprijzen/",
+   "calc": "average advised price, 13 Nov 2026",
+   "fact": "Leaded petrol was phased out for cars worldwide only in 2021",
+   "factSource": "https://en.wikipedia.org/wiki/Tetraethyllead"
+  },
+  {
+   "id": "pricesnl-r28-6",
+   "label": "Chocomel",
+   "detail": "A litre of the chocolate milk",
+   "value": 2.49,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "nl": 2
+   },
+   "source": "https://www.jumbo.com/zoeken/?searchTerms=chocomel%201%20liter",
+   "calc": "Jumbo's price, Nov 2026",
+   "fact": "Chocomel for the Dutch is made in Aalter, Belgium",
+   "factSource": "https://en.wikipedia.org/wiki/Chocomel"
+  },
+  {
+   "id": "pricesnl-r28-7",
+   "label": "Tony's Chocolonely",
+   "detail": "A 90 g bar of milk chocolate",
+   "value": 2.69,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "nl": 1
+   },
+   "source": "https://www.jumbo.com/zoeken/?searchTerms=tony%27s%20chocolonely",
+   "calc": "Jumbo's regular price, Nov 2026",
+   "fact": "Its bars are split into uneven pieces to mirror unfair cocoa profits",
+   "factSource": "https://en.wikipedia.org/wiki/Tony%27s_Chocolonely"
+  },
+  {
+   "id": "pricesnl-r28-8",
+   "label": "TESO ferry to Texel",
+   "detail": "Return trip for one adult on foot",
+   "value": 3,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "nl": 3
+   },
+   "source": "https://www.teso.nl/en/about-tickets/rates-pedestrians",
+   "calc": "foot passenger fare, unchanged in Jun 2026",
+   "fact": "Texel islanders raised 75,000 guilders to build its first ship",
+   "factSource": "https://en.wikipedia.org/wiki/Royal_TESO"
+  },
+  {
+   "id": "pricesnl-r28-9",
+   "label": "Daelmans stroopwafels",
+   "detail": "A 390 g pack of syrup waffles",
+   "value": 3.19,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "nl": 2
+   },
+   "source": "https://www.supermarktscanner.nl/product-vergelijken/daelmans%20stroopwafels",
+   "calc": "Albert Heijn's price, Nov 2026",
+   "fact": "The city of Gouda had 17 stroopwafel bakeries by 1960",
+   "factSource": "https://en.wikipedia.org/wiki/Stroopwafel"
+  },
+  {
+   "id": "pricesnl-r28-10",
+   "label": "Amsterdam tram, one hour",
+   "detail": "A GVB ticket for an hour on trams, buses and metro",
+   "value": 3.4,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "nl": 3
+   },
+   "source": "https://www.amsterdamtips.com/gvb-tickets-amsterdam",
+   "calc": "price in 2026",
+   "fact": "Most GVB ferries are free for people on foot or on a bike",
+   "factSource": "https://en.wikipedia.org/wiki/GVB_(Amsterdam)"
+  },
+  {
+   "id": "pricesnl-r28-11",
+   "label": "Venco drop",
+   "detail": "A 440 g bag of mixed liquorice",
+   "value": 3.59,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "nl": 3
+   },
+   "source": "https://www.jumbo.com/zoeken/?searchTerms=venco%20dropmix",
+   "calc": "Jumbo's price, Nov 2026",
+   "fact": "Dutch drop is often salted with ammonium chloride",
+   "factSource": "https://en.wikipedia.org/wiki/Liquorice_(confectionery)"
+  },
+  {
+   "id": "pricesnl-r28-12",
+   "label": "De Ruijter hagelslag",
+   "detail": "A 390 g box of milk chocolate sprinkles",
+   "value": 3.75,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "nl": 2
+   },
+   "source": "https://www.jumbo.com/zoeken/?searchTerms=de%20ruijter%20hagelslag",
+   "calc": "Jumbo's price, Nov 2026",
+   "fact": "In Belgium hagelslag is nicknamed muizenstrontjes, mouse droppings",
+   "factSource": "https://en.wikipedia.org/wiki/Hagelslag"
+  },
+  {
+   "id": "pricesnl-r28-13",
+   "label": "Unox rookworst",
+   "detail": "A 285 g smoked sausage",
+   "value": 3.99,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "nl": 2
+   },
+   "source": "https://www.jumbo.com/zoeken/?searchTerms=unox%20rookworst",
+   "calc": "Jumbo's price, Nov 2026",
+   "fact": "Unox hands out orange hats at the New Year's Dive in Scheveningen",
+   "factSource": "https://en.wikipedia.org/wiki/Unox"
+  },
+  {
+   "id": "pricesnl-r28-14",
+   "label": "Verkade chocolate letter",
+   "detail": "A 135 g milk chocolate letter for Sinterklaas",
+   "value": 4.29,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "nl": 2
+   },
+   "source": "https://www.jumbo.com/zoeken/?searchTerms=chocoladeletter",
+   "calc": "Jumbo's price, Nov 2026",
+   "fact": "Children get the first letter of their name in chocolate at Sinterklaas",
+   "factSource": "https://en.wikipedia.org/wiki/Chocolate_letter"
+  },
+  {
    "id": "pricesnl-1",
    "label": "OV-fiets rental",
    "detail": "An NS station bike for one day",
@@ -34,10 +272,44 @@
    "factSource": "https://en.wikipedia.org/wiki/OV-fiets"
   },
   {
-   "id": "pricesnl-2",
-   "label": "Extra Netflix member",
-   "detail": "Adding someone outside your home, one month",
-   "value": 4.99,
+   "id": "pricesnl-r28-15",
+   "label": "Van Dobben kroketten",
+   "detail": "Six frozen beef croquettes",
+   "value": 5.29,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "nl": 2
+   },
+   "source": "https://www.jumbo.com/zoeken/?searchTerms=van%20dobben%20kroketten",
+   "calc": "Jumbo's price, Nov 2026",
+   "fact": "The Dutch eat about 350 million kroketten a year",
+   "factSource": "https://en.wikipedia.org/wiki/Croquette"
+  },
+  {
+   "id": "pricesnl-r28-16",
+   "label": "Train from Schiphol",
+   "detail": "A single ticket to Amsterdam Centraal",
+   "value": 6.2,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "nl": 1
+   },
+   "source": "https://holland-explorer.com/schiphol-amsterdam/",
+   "calc": "single fare, Nov 2026",
+   "fact": "Until 1986 no train ran straight from Schiphol to Amsterdam Centraal",
+   "factSource": "https://en.wikipedia.org/wiki/Schiphol_Airport_railway_station"
+  },
+  {
+   "id": "pricesnl-r28-18",
+   "label": "Mora frikandellen",
+   "detail": "A box of twenty frozen frikandellen",
+   "value": 6.95,
    "known": 3,
    "kr": {
     "in": 3,
@@ -45,108 +317,16 @@
     "us": 3,
     "nl": 3
    },
-   "source": "https://help.netflix.com/nl/node/24926/nl",
-   "fact": "A Premium plan can add up to two of them"
+   "source": "https://www.jumbo.com/zoeken/?searchTerms=mora%20frikandellen",
+   "calc": "Jumbo's price, Nov 2026",
+   "fact": "The Netherlands makes about 600 million frikandellen a year",
+   "factSource": "https://en.wikipedia.org/wiki/Frikandel"
   },
   {
-   "id": "pricesnl-3",
-   "label": "NS Dal Voordeel, one month",
-   "detail": "Off-peak train discount, paid monthly",
-   "value": 6.35,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3,
-    "nl": 2
-   },
-   "source": "https://www.ns.nl/klantenservice/betalen/tarieven-consumenten.html",
-   "fact": "Paid for a whole year in advance, it costs €76.20"
-  },
-  {
-   "id": "pricesnl-4",
-   "label": "Spotify Student, one month",
-   "detail": "Spotify Premium for university students",
-   "value": 6.99,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "nl": 2
-   },
-   "source": "https://www.spotify.com/nl/premium/",
-   "fact": "Spotify brought in its student discount in March 2014",
-   "factSource": "https://en.wikipedia.org/wiki/Spotify"
-  },
-  {
-   "id": "pricesnl-5",
-   "label": "Netflix Basic, one month",
-   "detail": "Netflix's cheapest plan here",
-   "value": 9.99,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "nl": 1
-   },
-   "source": "https://help.netflix.com/nl/node/24926/nl",
-   "fact": "Netflix came to the Netherlands in September 2013",
-   "factSource": "https://en.wikipedia.org/wiki/Netflix"
-  },
-  {
-   "id": "pricesnl-6",
-   "label": "ANWB Wegenwacht, one month",
-   "detail": "Roadside help anywhere in the Netherlands",
-   "value": 10.7,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 3,
-    "nl": 1
-   },
-   "source": "https://www.anwb.nl/lidmaatschap",
-   "fact": "On Dutch motorways only the Wegenwacht may repair cars; others must tow",
-   "factSource": "https://en.wikipedia.org/wiki/ANWB"
-  },
-  {
-   "id": "pricesnl-7",
-   "label": "Spotify Premium, one month",
-   "detail": "Spotify's plan for one person",
-   "value": 13.99,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "nl": 1
-   },
-   "source": "https://www.spotify.com/nl/premium/",
-   "fact": "Spotify launched in the Netherlands on 18 May 2010",
-   "factSource": "https://en.wikipedia.org/wiki/Spotify"
-  },
-  {
-   "id": "pricesnl-8",
-   "label": "Netflix Standard, one month",
-   "detail": "Netflix's middle plan, no ads",
-   "value": 15.99,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "nl": 2
-   },
-   "source": "https://help.netflix.com/nl/node/24926/nl",
-   "fact": "A Standard plan can add one extra member, at extra cost"
-  },
-  {
-   "id": "pricesnl-9",
-   "label": "Spotify Duo, one month",
-   "detail": "Two Premium accounts for people living together",
-   "value": 19.99,
+   "id": "pricesnl-r28-19",
+   "label": "Calvé peanut butter, 1 kg",
+   "detail": "The big jar of Calvé pindakaas",
+   "value": 7.99,
    "known": 3,
    "kr": {
     "in": 3,
@@ -154,25 +334,129 @@
     "us": 3,
     "nl": 3
    },
-   "source": "https://www.spotify.com/nl/premium/",
-   "fact": "Spotify added the Duo plan in July 2020",
-   "factSource": "https://en.wikipedia.org/wiki/Spotify"
+   "source": "https://www.jumbo.com/zoeken/?searchTerms=calve%20pindakaas",
+   "calc": "Jumbo's price, Nov 2026",
+   "fact": "A 1948 Dutch rule stopped it being sold as peanut butter",
+   "factSource": "https://en.wikipedia.org/wiki/Peanut_butter"
   },
   {
-   "id": "pricesnl-10",
-   "label": "Netflix Premium, one month",
-   "detail": "Netflix's top plan",
-   "value": 20.99,
+   "id": "pricesnl-r28-20",
+   "label": "Old Amsterdam cheese",
+   "detail": "A 400 g piece of aged Gouda",
+   "value": 8.49,
    "known": 2,
    "kr": {
-    "in": 2,
+    "in": 3,
     "eu": 2,
-    "us": 2,
+    "us": 3,
     "nl": 2
    },
-   "source": "https://help.netflix.com/nl/node/24926/nl",
-   "fact": "In 2013 the Netherlands was the only new country Netflix added",
-   "factSource": "https://en.wikipedia.org/wiki/Netflix"
+   "source": "https://www.jumbo.com/zoeken/?searchTerms=old%20amsterdam",
+   "calc": "Jumbo's price, Nov 2026",
+   "fact": "Gouda cheese does not have to be made in the Netherlands",
+   "factSource": "https://en.wikipedia.org/wiki/Gouda_cheese"
+  },
+  {
+   "id": "pricesnl-r28-21",
+   "label": "Douwe Egberts coffee",
+   "detail": "A 500 g pack of Aroma Rood filter coffee",
+   "value": 9.59,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "nl": 2
+   },
+   "source": "https://www.jumbo.com/zoeken/?searchTerms=douwe%20egberts%20aroma%20rood%20500",
+   "calc": "Jumbo's price, Nov 2026",
+   "fact": "The first Douwe Egberts shop, in Joure, is now a museum",
+   "factSource": "https://en.wikipedia.org/wiki/Douwe_Egberts"
+  },
+  {
+   "id": "pricesnl-r28-22",
+   "label": "Amsterdam canal cruise",
+   "detail": "One-hour boat trip for one adult",
+   "value": 13.5,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "nl": 2
+   },
+   "source": "https://www.stromma.com/en-nl/amsterdam/sightseeing/canal-tours/100-highlights-cruise/",
+   "calc": "Stromma, adult price from",
+   "fact": "About 12,000 to 15,000 bikes are fished out of the canals each year",
+   "factSource": "https://en.wikipedia.org/wiki/Canals_of_Amsterdam"
+  },
+  {
+   "id": "pricesnl-r28-23",
+   "label": "Anne Frank House",
+   "detail": "Adult ticket to the museum in Amsterdam",
+   "value": 16.5,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "nl": 1
+   },
+   "source": "https://www.annefrank.org/nl/museum/tickets/",
+   "calc": "adult, incl. booking fee; €17 from 2027",
+   "fact": "An Oscar from the 1959 film is kept there behind bulletproof glass",
+   "factSource": "https://en.wikipedia.org/wiki/Anne_Frank_House"
+  },
+  {
+   "id": "pricesnl-r28-24",
+   "label": "Euromast",
+   "detail": "Ticket to the top of Rotterdam's tower",
+   "value": 17.5,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "nl": 3
+   },
+   "source": "https://euromast.nl/en/tickets/",
+   "calc": "general ticket, price from",
+   "fact": "The tower stands on a concrete block weighing 1.9 million kg",
+   "factSource": "https://en.wikipedia.org/wiki/Euromast"
+  },
+  {
+   "id": "pricesnl-r28-25",
+   "label": "Naturalis",
+   "detail": "Ticket to the natural history museum in Leiden",
+   "value": 18,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "nl": 3
+   },
+   "source": "https://www.naturalis.nl/tickets",
+   "calc": "ticket from age 4",
+   "fact": "Queen Beatrix opened its museum building in 1998",
+   "factSource": "https://en.wikipedia.org/wiki/Naturalis_Biodiversity_Center"
+  },
+  {
+   "id": "pricesnl-r28-27",
+   "label": "Keukenhof",
+   "detail": "Adult ticket to the spring flower park",
+   "value": 21,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "nl": 2
+   },
+   "source": "https://keukenhof.nl/en/visit/order-your-tickets",
+   "calc": "online price from, 2027 season; €27 at the gate",
+   "fact": "Three bulbs are planted in each spot so the flowers bloom in turn",
+   "factSource": "https://en.wikipedia.org/wiki/Keukenhof"
   },
   {
    "id": "pricesnl-11",
@@ -189,22 +473,6 @@
    "source": "https://tickets.madurodam.nl/",
    "fact": "It inspired Storybook Land at Disneyland, which opened in 1956",
    "factSource": "https://en.wikipedia.org/wiki/Madurodam"
-  },
-  {
-   "id": "pricesnl-12",
-   "label": "Spotify Family, one month",
-   "detail": "Premium for a whole household",
-   "value": 23.99,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "nl": 2
-   },
-   "source": "https://www.spotify.com/nl/premium/",
-   "fact": "Spotify brought in its family plan in October 2014",
-   "factSource": "https://en.wikipedia.org/wiki/Spotify"
   },
   {
    "id": "pricesnl-13",
@@ -239,10 +507,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Kr%C3%B6ller-M%C3%BCller_Museum"
   },
   {
-   "id": "pricesnl-15",
-   "label": "Royal Delft dessert plate",
-   "detail": "Hand-decorated Delft Blue, Dutch Dawn design",
-   "value": 29.95,
+   "id": "pricesnl-r28-29",
+   "label": "Zaanse Schans Card",
+   "detail": "Entry to its windmills and museums, one adult",
+   "value": 29.5,
    "known": 3,
    "kr": {
     "in": 3,
@@ -250,40 +518,44 @@
     "us": 3,
     "nl": 3
    },
-   "source": "https://www.royaldelft.com/nl/",
-   "fact": "Despite its name, Royal Delft makes earthenware, not porcelain",
-   "factSource": "https://en.wikipedia.org/wiki/Royal_Delft"
+   "source": "https://zaansmuseum.nl/en/ticket-zaanse-schans/",
+   "calc": "adult card",
+   "fact": "The Zaans Museum owns a painting Monet made in Zaandam in 1871",
+   "factSource": "https://en.wikipedia.org/wiki/Zaans_Museum"
   },
   {
-   "id": "pricesnl-16",
-   "label": "NS Keuzedagen",
-   "detail": "Pick a number of days of unlimited train travel",
-   "value": 34.95,
-   "known": 3,
+   "id": "pricesnl-r28-30",
+   "label": "Artis zoo",
+   "detail": "Adult ticket to Amsterdam's zoo",
+   "value": 32.5,
+   "known": 2,
    "kr": {
     "in": 3,
-    "eu": 3,
+    "eu": 2,
     "us": 3,
-    "nl": 3
+    "nl": 2
    },
-   "source": "https://www.ns.nl/klantenservice/betalen/tarieven-consumenten.html",
-   "fact": "The first-class version costs €67.50 a year"
+   "source": "https://www.artis.nl/en/plan-your-visit/ticket-prices",
+   "calc": "price at the desk; online from €29.50",
+   "fact": "The last known quagga died at Artis in 1883",
+   "factSource": "https://en.wikipedia.org/wiki/Artis_(zoo)"
   },
   {
-   "id": "pricesnl-17",
-   "label": "Museumkaart, under 19",
-   "detail": "A year of museum visits for teenagers",
-   "value": 39,
-   "known": 3,
+   "id": "pricesnl-r28-31",
+   "label": "Efteling",
+   "detail": "Day ticket to the fairy-tale theme park",
+   "value": 40,
+   "known": 1,
    "kr": {
     "in": 3,
-    "eu": 3,
+    "eu": 1,
     "us": 3,
-    "nl": 3
+    "nl": 1
    },
-   "source": "https://www.museum.nl/nl/museumkaart",
-   "fact": "About 1.54 million people held a Museumkaart in 2025",
-   "factSource": "https://en.wikipedia.org/wiki/Museumkaart"
+   "source": "https://www.efteling.com/nl/park/tickets",
+   "calc": "lowest day price in 2026 (€40 to €56)",
+   "fact": "Efteling opened in 1952, three years before Disneyland",
+   "factSource": "https://en.wikipedia.org/wiki/Efteling"
   },
   {
    "id": "pricesnl-18",
@@ -302,98 +574,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Royal_Delft"
   },
   {
-   "id": "pricesnl-19",
-   "label": "Swapfiets e-bike, one month",
-   "detail": "Electric bike subscription, repairs included",
-   "value": 64.9,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3,
-    "nl": 2
-   },
-   "source": "https://swapfiets.nl/",
-   "fact": "If they can't fix it within 10 minutes, they swap the bike"
-  },
-  {
-   "id": "pricesnl-20",
-   "label": "Passport for a child",
-   "detail": "The most a town hall may charge an under-18",
-   "value": 67.05,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "nl": 3
-   },
-   "source": "https://www.rijksoverheid.nl/onderwerpen/paspoort-en-identiteitskaart/vraag-en-antwoord/wat-zijn-de-kosten-van-paspoorten-en-identiteitskaarten",
-   "fact": "Children's passports are valid for five years",
-   "factSource": "https://en.wikipedia.org/wiki/Dutch_passport"
-  },
-  {
-   "id": "pricesnl-21",
-   "label": "Museumkaart",
-   "detail": "A year of visits to Dutch museums, adult",
-   "value": 75,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 3,
-    "nl": 1
-   },
-   "source": "https://www.museum.nl/nl/museumkaart",
-   "fact": "It gets you into more than 500 museums"
-  },
-  {
-   "id": "pricesnl-22",
-   "label": "Dutch ID card",
-   "detail": "The most a town hall may charge an adult",
-   "value": 80.1,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 3,
-    "nl": 1
-   },
-   "source": "https://www.rijksoverheid.nl/onderwerpen/paspoort-en-identiteitskaart/vraag-en-antwoord/wat-zijn-de-kosten-van-paspoorten-en-identiteitskaarten",
-   "fact": "Town halls set the fee and may charge less than this"
-  },
-  {
-   "id": "pricesnl-23",
-   "label": "Dutch passport",
-   "detail": "The most a town hall may charge an adult",
-   "value": 88.65,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 3,
-    "nl": 1
-   },
-   "source": "https://www.rijksoverheid.nl/onderwerpen/paspoort-en-identiteitskaart/vraag-en-antwoord/wat-zijn-de-kosten-van-paspoorten-en-identiteitskaarten",
-   "fact": "Dutch passports are burgundy, like most in the EU",
-   "factSource": "https://en.wikipedia.org/wiki/Dutch_passport"
-  },
-  {
-   "id": "pricesnl-24",
-   "label": "I amsterdam City Card, two days",
-   "detail": "Museums and city transport for visitors",
-   "value": 94,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "nl": 3
-   },
-   "source": "https://www.nemosciencemuseum.nl/en/plan-your-visit/tickets/",
-   "fact": "The one-day card costs €67"
-  },
-  {
    "id": "pricesnl-25",
    "label": "Ajax home shirt",
    "detail": "Adult shirt for the new season",
@@ -410,52 +590,21 @@
    "factSource": "https://en.wikipedia.org/wiki/AFC_Ajax"
   },
   {
-   "id": "pricesnl-26",
-   "label": "NS Dal Vrij, one month",
-   "detail": "Unlimited off-peak train travel, second class",
-   "value": 127.95,
-   "known": 2,
+   "id": "pricesnl-r28-32",
+   "label": "Oranje home shirt",
+   "detail": "Nike's fan version of the Dutch national team shirt",
+   "value": 109.99,
+   "known": 1,
    "kr": {
     "in": 3,
-    "eu": 2,
+    "eu": 1,
     "us": 3,
-    "nl": 2
+    "nl": 1
    },
-   "source": "https://www.ns.nl/klantenservice/betalen/tarieven-consumenten.html",
-   "fact": "NS was founded in 1938",
-   "factSource": "https://en.wikipedia.org/wiki/Nederlandse_Spoorwegen"
-  },
-  {
-   "id": "pricesnl-27",
-   "label": "NS Dal Vrij, first class",
-   "detail": "Unlimited off-peak train travel, one month",
-   "value": 169.95,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "nl": 3
-   },
-   "source": "https://www.ns.nl/klantenservice/betalen/tarieven-consumenten.html",
-   "fact": "NS runs about 4,800 trains a day",
-   "factSource": "https://en.wikipedia.org/wiki/Nederlandse_Spoorwegen"
-  },
-  {
-   "id": "pricesnl-28",
-   "label": "Efteling year pass",
-   "detail": "A year of visits to the fairy-tale theme park",
-   "value": 240,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3,
-    "nl": 2
-   },
-   "source": "https://www.efteling.com/nl/park/abonnement",
-   "fact": "Efteling opened in 1952, three years before Disneyland",
-   "factSource": "https://en.wikipedia.org/wiki/Efteling"
+   "source": "https://www.nike.com/nl/w/voetbal-home-1gdj0z7rlu4z9yxts",
+   "calc": "Nike's price for the 2026 stadium shirt",
+   "fact": "The team plays in orange after the royal House of Orange-Nassau",
+   "factSource": "https://en.wikipedia.org/wiki/Netherlands_national_football_team"
   },
   {
    "id": "pricesnl-29",
@@ -472,52 +621,6 @@
    "source": "https://www.apple.com/nl/shop/product/MFHP4ZM/A/airpods-pro-3",
    "fact": "They were the first AirPods that can measure your heart rate",
    "factSource": "https://en.wikipedia.org/wiki/AirPods_Pro"
-  },
-  {
-   "id": "pricesnl-30",
-   "label": "Efteling Plus year pass",
-   "detail": "The pricier year pass to the theme park",
-   "value": 310,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "nl": 3
-   },
-   "source": "https://www.efteling.com/nl/park/abonnement",
-   "fact": "The park is twice the size of the original Disneyland",
-   "factSource": "https://en.wikipedia.org/wiki/Efteling"
-  },
-  {
-   "id": "pricesnl-31",
-   "label": "Health insurance excess",
-   "detail": "The compulsory eigen risico for one adult, a year",
-   "value": 385,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 3,
-    "nl": 1
-   },
-   "source": "https://www.rijksoverheid.nl/onderwerpen/zorgverzekering/vraag-en-antwoord/eigen-risico-zorgverzekering",
-   "fact": "Visits to the family doctor don't count towards it"
-  },
-  {
-   "id": "pricesnl-32",
-   "label": "NS Altijd Vrij, one month",
-   "detail": "Unlimited train travel at any time, second class",
-   "value": 399.95,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3,
-    "nl": 2
-   },
-   "source": "https://www.ns.nl/klantenservice/betalen/tarieven-consumenten.html",
-   "fact": "A pass that also covers IC Direct extras costs €74.50 a month"
   },
   {
    "id": "pricesnl-33",
@@ -552,22 +655,6 @@
    "factSource": "https://en.wikipedia.org/wiki/IPad"
   },
   {
-   "id": "pricesnl-35",
-   "label": "PS5 Digital Edition",
-   "detail": "Sony's console without a disc drive",
-   "value": 599.99,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "nl": 2
-   },
-   "source": "https://blog.fr.playstation.com/2026/03/27/nouveau-changement-de-prix-pour-la-ps5-la-ps5-pro-et-le-lecteur-a-distance-playstation-portal/",
-   "fact": "Without a drive, all its games have to be downloaded",
-   "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
-  },
-  {
    "id": "pricesnl-36",
    "label": "PlayStation 5",
    "detail": "Sony's console, the version with a disc drive",
@@ -581,53 +668,6 @@
    },
    "source": "https://blog.fr.playstation.com/2026/03/27/nouveau-changement-de-prix-pour-la-ps5-la-ps5-pro-et-le-lecteur-a-distance-playstation-portal/",
    "fact": "Sales passed 100 million consoles in November 2026",
-   "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
-  },
-  {
-   "id": "pricesnl-37",
-   "label": "NS Altijd Vrij, first class",
-   "detail": "Unlimited train travel at any time, one month",
-   "value": 679.9,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "nl": 3
-   },
-   "source": "https://www.ns.nl/klantenservice/betalen/tarieven-consumenten.html",
-   "fact": "Over-65s can get first-class off-peak travel for €94.95 a month"
-  },
-  {
-   "id": "pricesnl-38",
-   "label": "iPhone 17e",
-   "detail": "Apple's lowest-priced new iPhone, 256 GB",
-   "value": 869,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "nl": 2
-   },
-   "source": "https://www.apple.com/nl/shop/buy-iphone/iphone-17e",
-   "fact": "It went on sale on 11 March 2026",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_17e"
-  },
-  {
-   "id": "pricesnl-39",
-   "label": "PlayStation 5 Pro",
-   "detail": "Sony's most powerful console",
-   "value": 899.99,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "nl": 2
-   },
-   "source": "https://blog.fr.playstation.com/2026/03/27/nouveau-changement-de-prix-pour-la-ps5-la-ps5-pro-et-le-lecteur-a-distance-playstation-portal/",
-   "fact": "It cost €799 when it came out in November 2024",
    "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
   },
   {
@@ -647,10 +687,10 @@
    "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
   },
   {
-   "id": "pricesnl-41",
-   "label": "iPhone 17 with more storage",
-   "detail": "The standard iPhone with 512 GB",
-   "value": 1369,
+   "id": "pricesnl-r28-33",
+   "label": "Bugaboo Fox pram",
+   "detail": "The Dutch maker's Fox 5 Renew pushchair",
+   "value": 1299,
    "known": 3,
    "kr": {
     "in": 3,
@@ -658,41 +698,10 @@
     "us": 3,
     "nl": 3
    },
-   "source": "https://www.apple.com/nl/shop/buy-iphone/iphone-17",
-   "fact": "It's the first non-Pro iPhone with a 120 Hz screen",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
-  },
-  {
-   "id": "pricesnl-42",
-   "label": "iPhone 18 Pro",
-   "detail": "The base Pro model, 256 GB",
-   "value": 1479,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "nl": 1
-   },
-   "source": "https://www.apple.com/nl/shop/buy-iphone/iphone-18-pro",
-   "fact": "It's the first iPhone whose camera has an adjustable aperture",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_18_Pro"
-  },
-  {
-   "id": "pricesnl-43",
-   "label": "iPhone 18 Pro Max",
-   "detail": "The bigger Pro model, 256 GB",
-   "value": 1629,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 1,
-    "nl": 2
-   },
-   "source": "https://www.apple.com/nl/shop/buy-iphone/iphone-18-pro",
-   "fact": "It came out on 18 September 2026",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_18_Pro"
+   "source": "https://www.bugaboo.com/nl-nl/",
+   "calc": "RRP; on sale for €1,099 in Nov 2026",
+   "fact": "It began as a graduation project at Design Academy Eindhoven",
+   "factSource": "https://en.wikipedia.org/wiki/Bugaboo_International"
   },
   {
    "id": "pricesnl-44",
@@ -711,10 +720,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Gazelle_(bicycle)"
   },
   {
-   "id": "pricesnl-45",
-   "label": "Royal Delft beaker vase",
-   "detail": "Hand-painted Delft Blue vase, 45 cm tall",
-   "value": 3255,
+   "id": "pricesnl-r28-34",
+   "label": "VanMoof e-bike",
+   "detail": "The Amsterdam brand's S5 electric bike",
+   "value": 2998,
    "known": 3,
    "kr": {
     "in": 3,
@@ -722,31 +731,16 @@
     "us": 3,
     "nl": 3
    },
-   "source": "https://www.royaldelft.com/nl/",
-   "fact": "In 1919 the royal family let it add Royal to its name",
-   "factSource": "https://en.wikipedia.org/wiki/Royal_Delft"
+   "source": "https://www.bright.nl/plusplus/1730487/vanmoof-s3-en-x3-rijders-krijgen-500-euro-toe-bij-aanschaf-van-nieuwe-fiets.html",
+   "calc": "normal price, Jan 2026",
+   "fact": "VanMoof has bike hunters who track down stolen bikes",
+   "factSource": "https://en.wikipedia.org/wiki/VanMoof"
   },
   {
-   "id": "pricesnl-46",
-   "label": "Gazelle Cayo e-bike",
-   "detail": "A Gazelle e-bike for everyday riding",
-   "value": 3999,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3,
-    "nl": 2
-   },
-   "source": "https://www.gazelle.nl/",
-   "fact": "Gazelle was founded in 1892 and still builds bikes in Dieren",
-   "factSource": "https://en.wikipedia.org/wiki/Gazelle_(bicycle)"
-  },
-  {
-   "id": "pricesnl-47",
-   "label": "Gazelle Ultimate e-bike",
-   "detail": "Gazelle's sporty e-bike",
-   "value": 4799,
+   "id": "pricesnl-r28-35",
+   "label": "Urban Arrow cargo bike",
+   "detail": "The Family electric box bike",
+   "value": 4999,
    "known": 3,
    "kr": {
     "in": 3,
@@ -754,9 +748,9 @@
     "us": 3,
     "nl": 3
    },
-   "source": "https://www.gazelle.nl/",
-   "fact": "In 2009 a Gazelle became the first e-bike voted Dutch Bike of the Year",
-   "factSource": "https://en.wikipedia.org/wiki/Gazelle_(bicycle)"
+   "source": "https://urbanarrow.com/nl/family/",
+   "fact": "In Dutch a cargo bike is called a bakfiets, a box bike",
+   "factSource": "https://en.wikipedia.org/wiki/Cargo_bike"
   },
   {
    "id": "pricesnl-48",
@@ -775,22 +769,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Royal_Delft"
   },
   {
-   "id": "pricesnl-49",
-   "label": "Dacia Spring",
-   "detail": "Dacia's small electric car",
-   "value": 19500,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3,
-    "nl": 2
-   },
-   "source": "https://www.dacia.nl/",
-   "fact": "It was Europe's cheapest electric car when it came out",
-   "factSource": "https://en.wikipedia.org/wiki/Dacia_Spring"
-  },
-  {
    "id": "pricesnl-50",
    "label": "Dacia Sandero",
    "detail": "Dacia's small five-door car, cheapest version",
@@ -807,10 +785,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Dacia_Sandero"
   },
   {
-   "id": "pricesnl-51",
-   "label": "Dacia Sandero Stepway",
-   "detail": "The raised, rugged-looking Sandero",
-   "value": 23800,
+   "id": "pricesnl-r28-36",
+   "label": "Toyota Yaris",
+   "detail": "Toyota's small hybrid car, base version",
+   "value": 27195,
    "known": 2,
    "kr": {
     "in": 3,
@@ -818,105 +796,10 @@
     "us": 3,
     "nl": 2
    },
-   "source": "https://www.dacia.nl/",
-   "fact": "The Sandero first went on sale in Brazil, as a Renault",
-   "factSource": "https://en.wikipedia.org/wiki/Dacia_Sandero"
-  },
-  {
-   "id": "pricesnl-52",
-   "label": "Dacia Jogger",
-   "detail": "Dacia's long family car, cheapest version",
-   "value": 25200,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "nl": 3
-   },
-   "source": "https://www.dacia.nl/",
-   "fact": "It's built on a stretched Sandero and can seat seven",
-   "factSource": "https://en.wikipedia.org/wiki/Dacia_Jogger"
-  },
-  {
-   "id": "pricesnl-53",
-   "label": "Volkswagen Polo",
-   "detail": "VW's small hatchback, cheapest version",
-   "value": 26990,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 3,
-    "nl": 1
-   },
-   "source": "https://www.volkswagen.nl/nl/modellen.html",
-   "fact": "The first Polo was a cheaper version of the Audi 50",
-   "factSource": "https://en.wikipedia.org/wiki/Volkswagen_Polo"
-  },
-  {
-   "id": "pricesnl-54",
-   "label": "Kia Stonic",
-   "detail": "Kia's small SUV, cheapest version",
-   "value": 28295,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "nl": 3
-   },
-   "source": "https://www.kia.com/nl/modellen/",
-   "fact": "Its name blends the words speedy and tonic",
-   "factSource": "https://en.wikipedia.org/wiki/Kia_Stonic"
-  },
-  {
-   "id": "pricesnl-55",
-   "label": "Dacia Bigster",
-   "detail": "Dacia's family SUV, cheapest version",
-   "value": 31600,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "nl": 3
-   },
-   "source": "https://www.dacia.nl/",
-   "fact": "It's a stretched version of the latest Duster",
-   "factSource": "https://en.wikipedia.org/wiki/Dacia_Bigster"
-  },
-  {
-   "id": "pricesnl-56",
-   "label": "Volkswagen ID.3",
-   "detail": "VW's electric hatchback, cheapest version",
-   "value": 32990,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3,
-    "nl": 2
-   },
-   "source": "https://www.volkswagen.nl/nl/modellen.html",
-   "fact": "It got 10,000 reservations within a day of pre-orders opening",
-   "factSource": "https://en.wikipedia.org/wiki/Volkswagen_ID.3"
-  },
-  {
-   "id": "pricesnl-57",
-   "label": "Kia Niro",
-   "detail": "Kia's hybrid crossover, cheapest version",
-   "value": 36195,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3,
-    "nl": 2
-   },
-   "source": "https://www.kia.com/nl/modellen/",
-   "fact": "A Niro set a Guinness record as the most frugal hybrid",
-   "factSource": "https://en.wikipedia.org/wiki/Kia_Niro"
+   "source": "https://www.toyota.nl/modellen/aygo-x",
+   "calc": "price from, incl. BPM",
+   "fact": "The Yaris replaced the Starlet in 1999",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Yaris"
   },
   {
    "id": "pricesnl-58",
@@ -935,20 +818,21 @@
    "factSource": "https://en.wikipedia.org/wiki/Volkswagen_Golf"
   },
   {
-   "id": "pricesnl-59",
-   "label": "Volkswagen ID. Tiguan",
-   "detail": "VW's electric family SUV, cheapest version",
-   "value": 40990,
+   "id": "pricesnl-r28-37",
+   "label": "Tesla Model Y",
+   "detail": "Tesla's electric SUV, base version",
+   "value": 39990,
    "known": 2,
    "kr": {
     "in": 3,
     "eu": 2,
-    "us": 3,
+    "us": 1,
     "nl": 2
    },
-   "source": "https://www.volkswagen.nl/nl/modellen.html",
-   "fact": "The Tiguan name blends the German words for tiger and iguana",
-   "factSource": "https://en.wikipedia.org/wiki/Volkswagen_Tiguan"
+   "source": "https://autorai.nl/review-tesla-model-y-standard-2026-valt-er-te-leven-met-minder/",
+   "calc": "Model Y Standard, price from, Apr 2026",
+   "fact": "In 2023 it became the first electric car to top world car sales",
+   "factSource": "https://en.wikipedia.org/wiki/Tesla_Model_Y"
   },
   {
    "id": "pricesnl-60",
@@ -965,6 +849,40 @@
    "source": "https://www.kia.com/nl/modellen/",
    "fact": "In 1997 it became the world's first car with a knee airbag",
    "factSource": "https://en.wikipedia.org/wiki/Kia_Sportage"
+  },
+  {
+   "id": "pricesnl-r28-38",
+   "label": "Porsche Carrera",
+   "detail": "The basic 911 sports car, new",
+   "value": 198904,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "nl": 2
+   },
+   "source": "https://configurator.porsche.com/nl-NL/mode/model/9921B2",
+   "calc": "recommended price incl. BPM, 2027 model year",
+   "fact": "It was first called the 901, until Peugeot objected",
+   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
+  },
+  {
+   "id": "pricesnl-r28-39",
+   "label": "Average Dutch home",
+   "detail": "Typical price of an existing home sold",
+   "value": 508793,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "nl": 1
+   },
+   "source": "https://opendata.cbs.nl/ODataApi/odata/85773NED/TypedDataSet?$filter=substring(Perioden,0,4)%20eq%20%272026%27",
+   "calc": "CBS average sale price, Oct 2026",
+   "fact": "About 34% of Dutch homes are social housing, the most in the OECD",
+   "factSource": "https://en.wikipedia.org/wiki/Public_housing"
   }
  ]
 }

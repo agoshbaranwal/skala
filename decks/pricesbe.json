@@ -10,7 +10,7 @@
   "sig": 4,
   "compactFrom": 1000000
  },
- "scope": "Prices in Belgium, Nov 2026, with VAT",
+ "scope": "Prices in Belgium, Nov 2026",
  "only": [
   "be"
  ],
@@ -18,18 +18,52 @@
  "added": "2026-11-27",
  "cards": [
   {
-   "id": "pricesbe-1",
-   "label": "Non-prior stamp",
-   "detail": "bpost standard letter within Belgium, the slow way",
-   "value": 1.63,
+   "id": "pricesbe-r28-1",
+   "label": "Spa mineral water",
+   "detail": "A 1.5 litre bottle of still water",
+   "value": 0.83,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.aldi.be/producten/water-frisdrank-sappen-en-siroop/water.html",
+   "calc": "Aldi's price per bottle, sold in sixes",
+   "fact": "In Dutch, spa became a common word for mineral water",
+   "factSource": "https://en.wikipedia.org/wiki/Spa_(mineral_water)"
+  },
+  {
+   "id": "pricesbe-r28-3",
+   "label": "Litre of Euro 95 petrol",
+   "detail": "The official maximum price at the pump",
+   "value": 1.782,
    "known": 1,
    "kr": {
     "in": 3,
     "eu": 1,
     "us": 3
    },
-   "source": "https://www.bpost.be/fr/tarifs-particuliers",
-   "fact": "Non-prior letters take up to three working days"
+   "source": "https://carbu.com/belgie/maximumprijs",
+   "calc": "maximum price, 26 Nov 2026",
+   "fact": "Leaded petrol was phased out for cars worldwide only in 2021",
+   "factSource": "https://en.wikipedia.org/wiki/Tetraethyllead"
+  },
+  {
+   "id": "pricesbe-r28-4",
+   "label": "Devos Lemmens mayonnaise",
+   "detail": "A 550 ml jar",
+   "value": 2.19,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.aldi.be/producten/sauzen-kruiden-en-conserven/sauzen-vinaigrettes-en-azijn.html",
+   "calc": "Aldi's price, Nov 2026",
+   "fact": "Belgian fries usually come with a spoonful of mayonnaise on top",
+   "factSource": "https://en.wikipedia.org/wiki/French_fries"
   },
   {
    "id": "pricesbe-2",
@@ -46,34 +80,20 @@
    "fact": "Paying this way, you never pay more than €8.50 a day"
   },
   {
-   "id": "pricesbe-3",
-   "label": "Prior stamp",
-   "detail": "bpost standard letter within Belgium, next day",
-   "value": 2.52,
+   "id": "pricesbe-r28-5",
+   "label": "Côte d'Or milk chocolate",
+   "detail": "A 150 g bar",
+   "value": 2.89,
    "known": 1,
    "kr": {
     "in": 3,
     "eu": 1,
     "us": 3
    },
-   "source": "https://www.bpost.be/fr/tarifs-particuliers",
-   "fact": "Belgium's first stamps came out on 8 July 1849",
-   "factSource": "https://en.wikipedia.org/wiki/Postage_stamps_and_postal_history_of_Belgium"
-  },
-  {
-   "id": "pricesbe-4",
-   "label": "Brupass single journey",
-   "detail": "One STIB journey on a MOBIB card or digital ticket",
-   "value": 2.7,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets",
-   "fact": "Brussels' first metro line opened on 20 September 1976",
-   "factSource": "https://en.wikipedia.org/wiki/Brussels_Metro"
+   "source": "https://www.aldi.be/producten/snoep-koeken-en-chocolade/chocolade.html",
+   "calc": "Aldi's price, Nov 2026",
+   "fact": "Its elephant emblem was borrowed from a stamp from Ghana",
+   "factSource": "https://en.wikipedia.org/wiki/C%C3%B4te_d%27Or_(chocolate)"
   },
   {
    "id": "pricesbe-5",
@@ -91,162 +111,116 @@
    "factSource": "https://en.wikipedia.org/wiki/De_Lijn"
   },
   {
-   "id": "pricesbe-6",
-   "label": "Prior letter outside Europe",
-   "detail": "bpost letter up to 50 g, sent from Belgium",
-   "value": 3.29,
+   "id": "pricesbe-r28-6",
+   "label": "Passendale cheese",
+   "detail": "A 228 g Passendale Classic",
+   "value": 3.69,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
    },
-   "source": "https://www.bpost.be/fr/tarifs-particuliers",
-   "fact": "Sending the same letter within Europe costs €3.07"
+   "source": "https://www.aldi.be/producten/kaas-charcuterie-tapas/kaas.html",
+   "calc": "Aldi's price, Nov 2026",
+   "fact": "It is named after the West Flanders village where it was first made",
+   "factSource": "https://en.wikipedia.org/wiki/Passendale_cheese"
   },
   {
-   "id": "pricesbe-7",
-   "label": "Bike on the train, peak hours",
-   "detail": "SNCB supplement for taking a bike aboard",
-   "value": 5,
-   "known": 3,
+   "id": "pricesbe-r28-8",
+   "label": "Lotus speculoos, 1 kg",
+   "detail": "The big pack of Biscoff biscuits",
+   "value": 5.59,
+   "known": 2,
    "kr": {
     "in": 3,
-    "eu": 3,
-    "us": 3
+    "eu": 2,
+    "us": 2
    },
-   "source": "https://press.sncb.be/tarifs-sncb-2026",
-   "fact": "Off-peak, the same bike supplement is cheaper"
+   "source": "https://www.aldi.be/producten/snoep-koeken-en-chocolade/koeken.html",
+   "calc": "Aldi's price, Nov 2026",
+   "fact": "Delta Air Lines began serving them on flights in 1986",
+   "factSource": "https://en.wikipedia.org/wiki/Lotus_Bakeries"
   },
   {
-   "id": "pricesbe-8",
-   "label": "Small parcel from a post office",
-   "detail": "bpost parcel up to 2 kg, to a parcel point",
-   "value": 5.4,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.bpost.be/fr/tarifs-particuliers",
-   "fact": "Having the same parcel delivered to a home costs more"
-  },
-  {
-   "id": "pricesbe-9",
-   "label": "Small parcel to a home",
-   "detail": "bpost parcel up to 2 kg, delivered to an address",
-   "value": 7.1,
+   "id": "pricesbe-r28-11",
+   "label": "Brussels waffle",
+   "detail": "With whipped cream or sugar, at Chez Léon",
+   "value": 7.7,
    "known": 1,
    "kr": {
     "in": 3,
     "eu": 1,
     "us": 3
    },
-   "source": "https://www.bpost.be/fr/tarifs-particuliers",
-   "fact": "Dropped at a parcel point, a parcel up to 10 kg costs €6"
+   "source": "https://chezleon.be/wp-content/uploads/2026/11/LEO-4044-menu2026-v11-LD.pdf",
+   "calc": "Chez Léon menu, Oct 2026",
+   "fact": "A Brussels recipe inspired the waffles at the 1964 New York World's Fair",
+   "factSource": "https://en.wikipedia.org/wiki/Belgian_waffle"
   },
   {
-   "id": "pricesbe-10",
-   "label": "Airport bus ticket",
-   "detail": "STIB's Airport2City ride, paid contactless",
-   "value": 7.9,
+   "id": "pricesbe-r28-13",
+   "label": "IJsboerke Christmas log",
+   "detail": "A 1.5 litre ice-cream yule log",
+   "value": 8.99,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
    },
-   "source": "https://www.stib-mivb.be/travel/other-mobility-solutions/airport-line",
-   "fact": "A paper ticket for the same ride costs 50 cents more"
+   "source": "https://www.aldi.be/producten/diepvries/ijs.html",
+   "calc": "Aldi's price, Nov 2026",
+   "fact": "IJsboerke once sponsored a team that won the Tour of Flanders",
+   "factSource": "https://en.wikipedia.org/wiki/IJsboerke_(cycling_team)"
   },
   {
-   "id": "pricesbe-11",
-   "label": "Heavier parcel to a home",
-   "detail": "bpost parcel of 5 to 10 kg, delivered to an address",
-   "value": 8.65,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.bpost.be/fr/tarifs-particuliers",
-   "fact": "Belgium's first stamps were nicknamed the Epaulettes",
-   "factSource": "https://en.wikipedia.org/wiki/Postage_stamps_and_postal_history_of_Belgium"
-  },
-  {
-   "id": "pricesbe-12",
-   "label": "De Lijn day ticket",
-   "detail": "A day of De Lijn buses and trams, for an adult",
-   "value": 9,
+   "id": "pricesbe-r28-15",
+   "label": "Shrimp croquette",
+   "detail": "One grey-shrimp croquette, at Chez Léon",
+   "value": 11.5,
    "known": 2,
    "kr": {
     "in": 3,
     "eu": 2,
     "us": 3
    },
-   "source": "https://www.delijn.be/nl/content/vervoerbewijzen/tickets/",
-   "fact": "Children aged 6 to 11 pay half"
+   "source": "https://chezleon.be/wp-content/uploads/2026/11/LEO-4044-menu2026-v11-LD.pdf",
+   "calc": "Chez Léon menu, Oct 2026",
+   "fact": "Grey shrimp were once caught with nets pulled by horses",
+   "factSource": "https://en.wikipedia.org/wiki/Crangon_crangon"
   },
   {
-   "id": "pricesbe-13",
-   "label": "Brupass day ticket",
-   "detail": "A day of STIB buses, trams and metro",
-   "value": 9.5,
+   "id": "pricesbe-r28-16",
+   "label": "Antwerp Cathedral",
+   "detail": "Adult ticket to the Cathedral of Our Lady",
+   "value": 12,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
    },
-   "source": "https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets",
-   "fact": "Brussels' first underground trams started running in 1969",
-   "factSource": "https://en.wikipedia.org/wiki/Brussels_Metro"
+   "source": "https://www.dekathedraal.be/en/visit/",
+   "calc": "adult price in 2026",
+   "fact": "Charles V said its spire should be kept under glass",
+   "factSource": "https://en.wikipedia.org/wiki/Cathedral_of_Our_Lady_(Antwerp)"
   },
   {
-   "id": "pricesbe-14",
-   "label": "Registered letter",
-   "detail": "bpost Prior registered letter within Belgium",
-   "value": 9.85,
-   "known": 1,
+   "id": "pricesbe-r28-17",
+   "label": "Magritte Museum",
+   "detail": "Adult ticket to the Brussels museum",
+   "value": 13,
+   "known": 3,
    "kr": {
     "in": 3,
-    "eu": 1,
+    "eu": 3,
     "us": 3
    },
-   "source": "https://www.bpost.be/fr/tarifs-particuliers",
-   "fact": "The registration fee is already included"
-  },
-  {
-   "id": "pricesbe-15",
-   "label": "Netflix, cheapest plan",
-   "detail": "One month of its lowest-priced plan",
-   "value": 10.99,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.netflix.com/be/",
-   "fact": "Netflix came to Belgium in September 2014",
-   "factSource": "https://en.wikipedia.org/wiki/Netflix"
-  },
-  {
-   "id": "pricesbe-16",
-   "label": "Tintin album",
-   "detail": "One of the classic adventures, such as Tintin in Tibet",
-   "value": 12.5,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 2
-   },
-   "source": "https://boutique.tintin.com/fr/albums/les-aventures-de-tintin.html",
-   "fact": "Tintin first appeared on 10 January 1929, in a Belgian paper",
-   "factSource": "https://en.wikipedia.org/wiki/The_Adventures_of_Tintin"
+   "source": "https://fine-arts-museum.be/en/visit/planning-my-visit/admission-prices",
+   "calc": "adult price in 2026",
+   "fact": "Its building was once a hotel and a jewellery shop",
+   "factSource": "https://en.wikipedia.org/wiki/Magritte_Museum"
   },
   {
    "id": "pricesbe-17",
@@ -294,61 +268,68 @@
    "factSource": "https://www.atomium.be/"
   },
   {
-   "id": "pricesbe-20",
-   "label": "De Lijn three-day ticket",
-   "detail": "Three days of De Lijn buses and trams, for an adult",
-   "value": 18,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.delijn.be/nl/content/vervoerbewijzen/tickets/",
-   "fact": "A child's day ticket costs €4.50"
-  },
-  {
-   "id": "pricesbe-21",
-   "label": "Brupass ten journeys",
-   "detail": "Ten STIB journeys on one card",
-   "value": 18.9,
+   "id": "pricesbe-r28-19",
+   "label": "Leonidas pralines",
+   "detail": "A 500 g box of the chocolatier's pralines",
+   "value": 20.9,
    "known": 2,
    "kr": {
     "in": 3,
     "eu": 2,
     "us": 3
    },
-   "source": "https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets",
-   "fact": "A month of Brupass XL, which covers a wider area, costs €94"
+   "source": "https://e-shop.leonidas.com/be/en/leonidas-saint-nicholas-ballotins-LEON000355.html",
+   "calc": "Saint Nicholas box, Leonidas Belgian e-shop",
+   "fact": "Its logo shows Leonidas I, King of Sparta",
+   "factSource": "https://en.wikipedia.org/wiki/Leonidas_(chocolate_maker)"
   },
   {
-   "id": "pricesbe-22",
-   "label": "Spotify Premium Duo",
-   "detail": "One month for two people in one home",
-   "value": 19.99,
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 2
-   },
-   "source": "https://www.spotify.com/be-fr/premium/",
-   "fact": "Spotify was founded in Stockholm in April 2006",
-   "factSource": "https://en.wikipedia.org/wiki/Spotify"
-  },
-  {
-   "id": "pricesbe-23",
-   "label": "De Lijn ten-ride card",
-   "detail": "Ten rides on De Lijn buses and trams",
-   "value": 22,
+   "id": "pricesbe-r28-21",
+   "label": "Carbonnade at Chez Léon",
+   "detail": "Flemish beef stew in beer, with fries",
+   "value": 23.4,
    "known": 2,
    "kr": {
     "in": 3,
     "eu": 2,
     "us": 3
    },
-   "source": "https://www.delijn.be/nl/content/vervoerbewijzen/tickets/",
-   "fact": "A return ticket costs €6"
+   "source": "https://chezleon.be/wp-content/uploads/2026/11/LEO-4044-menu2026-v11-LD.pdf",
+   "calc": "Chez Léon menu, Oct 2026",
+   "fact": "Some cooks thicken it with gingerbread or speculaas",
+   "factSource": "https://en.wikipedia.org/wiki/Flemish_stew"
+  },
+  {
+   "id": "pricesbe-r28-23",
+   "label": "Waterloo battlefield",
+   "detail": "Adult ticket to the Memorial and Lion's Mound",
+   "value": 25.5,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.waterloo1815.be/en/plan-your-visit/ticketing",
+   "calc": "adult, low season (Nov to Mar)",
+   "fact": "Its iron lion was not cast from captured cannons, despite the legend",
+   "factSource": "https://en.wikipedia.org/wiki/Lion%27s_Mound"
+  },
+  {
+   "id": "pricesbe-r28-24",
+   "label": "Bobbejaanland",
+   "detail": "Day ticket to the theme park in Lichtaart",
+   "value": 27.9,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.bobbejaanland.be/openingsuren-en-prijzen/prijzen",
+   "calc": "online price from, visitors over 140 cm",
+   "fact": "It was founded by a Belgian singer, Bobbejaan Schoepen",
+   "factSource": "https://en.wikipedia.org/wiki/Bobbejaanland"
   },
   {
    "id": "pricesbe-24",
@@ -366,6 +347,38 @@
    "factSource": "https://en.wikipedia.org/wiki/Han-sur-Lesse"
   },
   {
+   "id": "pricesbe-r28-25",
+   "label": "Mussels at Chez Léon",
+   "detail": "A pot of mussels in white wine, with fries",
+   "value": 32,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://chezleon.be/wp-content/uploads/2026/11/LEO-4044-menu2026-v11-LD.pdf",
+   "calc": "Chez Léon menu, Oct 2026",
+   "fact": "Much of Belgium's mussels come from farms in Dutch Zeeland",
+   "factSource": "https://en.wikipedia.org/wiki/Moules-frites"
+  },
+  {
+   "id": "pricesbe-r28-26",
+   "label": "Pierre Marcolini box",
+   "detail": "Twenty chocolates in a copper box",
+   "value": 34,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://eu.marcolini.com/fr/p/boite-cuivre-20-petits-bonheurs-30-ans-6466.html",
+   "calc": "Marcolini e-shop price, Nov 2026",
+   "fact": "He was crowned World Champion Pastry Chef in Lyon in 1995",
+   "factSource": "https://en.wikipedia.org/wiki/Pierre_Marcolini"
+  },
+  {
    "id": "pricesbe-25",
    "label": "AirTag",
    "detail": "Apple's tracker tag, a single one",
@@ -381,33 +394,36 @@
    "factSource": "https://en.wikipedia.org/wiki/AirTag"
   },
   {
-   "id": "pricesbe-26",
-   "label": "Caves of Han and Tree Experience",
-   "detail": "One adult, the caves plus the treetop trail",
-   "value": 44,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://grotte-de-han.be/tarifs",
-   "fact": "A vintage tram line to the caves opened in 1906",
-   "factSource": "https://en.wikipedia.org/wiki/Han-sur-Lesse"
-  },
-  {
-   "id": "pricesbe-27",
-   "label": "SNCB Train+ card",
-   "detail": "A year of discounts on Belgian trains",
-   "value": 48,
+   "id": "pricesbe-r28-27",
+   "label": "Pairi Daiza",
+   "detail": "Adult day ticket to the zoo in Brugelette",
+   "value": 43,
    "known": 2,
    "kr": {
     "in": 3,
     "eu": 2,
     "us": 3
    },
-   "source": "https://press.sncb.be/tarifs-sncb-2026",
-   "fact": "With it, a 2nd-class trip never costs more than €14"
+   "source": "https://www.pairidaiza.eu/en/tickets",
+   "calc": "adult price from, 2026 season",
+   "fact": "Its name comes from the Avestan word that gave us paradise",
+   "factSource": "https://en.wikipedia.org/wiki/Pairi_Daiza"
+  },
+  {
+   "id": "pricesbe-r28-28",
+   "label": "Walibi Belgium",
+   "detail": "Day ticket for Walibi Winter, bought online",
+   "value": 45,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.walibi.be/en/tickets",
+   "calc": "early-bird online price, Dec 2026 to Jan 2027",
+   "fact": "Its name is a play on the names of three local districts",
+   "factSource": "https://en.wikipedia.org/wiki/Walibi_Belgium"
   },
   {
    "id": "pricesbe-28",
@@ -425,107 +441,36 @@
    "factSource": "https://en.wikipedia.org/wiki/Billy_(bookcase)"
   },
   {
-   "id": "pricesbe-29",
-   "label": "IKEA Kallax shelf",
-   "detail": "IKEA's white cube shelf unit",
-   "value": 59.99,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 3
-   },
-   "source": "https://www.ikea.com/be/fr/p/kallax-etagere-blanc-80275887/",
-   "fact": "IKEA has just cut its price from €69.99"
-  },
-  {
-   "id": "pricesbe-30",
-   "label": "Brupass monthly pass",
-   "detail": "A month of STIB buses, trams and metro",
-   "value": 68,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets",
-   "fact": "Brussels had 69 metro and premetro stations in 2011",
-   "factSource": "https://en.wikipedia.org/wiki/Brussels_Metro"
-  },
-  {
-   "id": "pricesbe-31",
-   "label": "Secure bike parking at a station",
-   "detail": "A year's SNCB bike parking for train travellers",
-   "value": 75,
+   "id": "pricesbe-r28-30",
+   "label": "Anderlecht home shirt",
+   "detail": "Adult shirt for the 2026-27 season",
+   "value": 100,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
    },
-   "source": "https://press.sncb.be/tarifs-sncb-2026",
-   "fact": "Non-train-users pay €125 a year"
+   "source": "https://shop.rsca.be/",
+   "calc": "club shop price, Nov 2026",
+   "fact": "Anderlecht has won the Belgian league a record 34 times",
+   "factSource": "https://en.wikipedia.org/wiki/RSC_Anderlecht"
   },
   {
-   "id": "pricesbe-32",
-   "label": "De Lijn fifty-ride card",
-   "detail": "Fifty rides on De Lijn buses and trams",
-   "value": 95,
-   "known": 3,
+   "id": "pricesbe-r28-31",
+   "label": "Rock Werchter day ticket",
+   "detail": "One day at the summer music festival",
+   "value": 140,
+   "known": 2,
    "kr": {
     "in": 3,
-    "eu": 3,
+    "eu": 2,
     "us": 3
    },
-   "source": "https://www.delijn.be/nl/content/vervoerbewijzen/tickets/",
-   "fact": "The Kusttram runs the whole coast, from De Panne to Knokke",
-   "factSource": "https://en.wikipedia.org/wiki/De_Lijn"
-  },
-  {
-   "id": "pricesbe-33",
-   "label": "AirTag four-pack",
-   "detail": "Four of Apple's tracker tags",
-   "value": 119,
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 2
-   },
-   "source": "https://www.apple.com/be-fr/shop/buy-airtag/airtag",
-   "fact": "AirTag first went on sale in April 2021",
-   "factSource": "https://en.wikipedia.org/wiki/AirTag"
-  },
-  {
-   "id": "pricesbe-34",
-   "label": "Microsoft's Office family plan",
-   "detail": "Microsoft 365 Family: a year, up to six people",
-   "value": 129,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://www.microsoft.com/fr-be/microsoft-365/buy/compare-all-microsoft-365-products",
-   "fact": "Office 365 was renamed Microsoft 365 in April 2020",
-   "factSource": "https://en.wikipedia.org/wiki/Microsoft_365"
-  },
-  {
-   "id": "pricesbe-35",
-   "label": "HomePod mini 2",
-   "detail": "Apple's small smart speaker",
-   "value": 169,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://www.apple.com/be-fr/shop/buy-homepod/homepod-mini",
-   "fact": "The first HomePod mini came out in November 2020",
-   "factSource": "https://en.wikipedia.org/wiki/HomePod_mini"
+   "source": "https://www.test-aankoop.be/familie-prive/vrije-tijd/nieuws/rock-werchter-festival",
+   "calc": "Thursday or Friday, 2026 festival",
+   "fact": "It began in 1974 as a one-day event",
+   "factSource": "https://en.wikipedia.org/wiki/Rock_Werchter"
   },
   {
    "id": "pricesbe-36",
@@ -543,19 +488,20 @@
    "factSource": "https://en.wikipedia.org/wiki/AirPods_Pro"
   },
   {
-   "id": "pricesbe-37",
-   "label": "Apple Watch SE 3",
-   "detail": "Apple's cheaper smartwatch, cheapest version",
-   "value": 269,
-   "known": 2,
+   "id": "pricesbe-r28-32",
+   "label": "Tomorrowland weekend pass",
+   "detail": "A Full Madness Pass for the dance festival",
+   "value": 327,
+   "known": 1,
    "kr": {
     "in": 2,
-    "eu": 2,
+    "eu": 1,
     "us": 2
    },
-   "source": "https://www.apple.com/be-fr/shop/buy-watch/apple-watch",
-   "fact": "The first Apple Watch SE came out in 2020",
-   "factSource": "https://en.wikipedia.org/wiki/Apple_Watch_SE"
+   "source": "https://www.brusselstimes.com/2209559/tomorrowland-for-e327-are-belgian-music-festival-prices-out-of-touch",
+   "calc": "Belgian presale price, Jul 2026",
+   "fact": "Two brothers, Manu and Michiel Beers, dreamt it up in 2004",
+   "factSource": "https://en.wikipedia.org/wiki/Tomorrowland_(festival)"
   },
   {
    "id": "pricesbe-38",
@@ -588,20 +534,6 @@
    "factSource": "https://en.wikipedia.org/wiki/IPad"
   },
   {
-   "id": "pricesbe-40",
-   "label": "PlayStation 5 Digital Edition",
-   "detail": "Sony's console without a disc drive",
-   "value": 599.99,
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 2
-   },
-   "source": "https://blog.de.playstation.com/2026/03/27/neue-preisaenderungen-fuer-ps5-ps5-pro-und-playstation-portal-remote-player/",
-   "fact": "Sony raised its European console prices on 2 April 2026"
-  },
-  {
    "id": "pricesbe-41",
    "label": "PlayStation 5",
    "detail": "Sony's console, the version with a disc drive",
@@ -614,35 +546,6 @@
    },
    "source": "https://blog.de.playstation.com/2026/03/27/neue-preisaenderungen-fuer-ps5-ps5-pro-und-playstation-portal-remote-player/",
    "fact": "Sony had sold 100 million PS5s by November 2026",
-   "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
-  },
-  {
-   "id": "pricesbe-42",
-   "label": "Brupass yearly pass",
-   "detail": "A year of STIB buses, trams and metro",
-   "value": 680,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://www.stib-mivb.be/buy/brupass-and-brupass-xl-tickets-and-season-tickets",
-   "fact": "A year of Brupass XL, which covers a wider area, costs €940"
-  },
-  {
-   "id": "pricesbe-43",
-   "label": "PlayStation 5 Pro",
-   "detail": "Sony's most powerful console",
-   "value": 899.99,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://blog.de.playstation.com/2026/03/27/neue-preisaenderungen-fuer-ps5-ps5-pro-und-playstation-portal-remote-player/",
-   "fact": "The Pro model came out in November 2024",
    "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
   },
   {
@@ -676,34 +579,20 @@
    "factSource": "https://www.ridley-bikes.com/fr_BE/"
   },
   {
-   "id": "pricesbe-46",
-   "label": "iPhone Duo",
-   "detail": "Apple's newest phone, cheapest version",
-   "value": 2339,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://www.apple.com/be-fr/shop/buy-iphone/iphone-duo",
-   "fact": "It's Apple's first foldable phone, out in October 2026",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_Duo"
-  },
-  {
-   "id": "pricesbe-47",
-   "label": "Ridley aero road bike",
-   "detail": "Ridley's aero race bike, cheapest version",
-   "value": 4699,
+   "id": "pricesbe-r28-33",
+   "label": "Eddy Merckx road bike",
+   "detail": "The 525, the champion's own brand",
+   "value": 6999,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
    },
-   "source": "https://www.ridley-bikes.com/fr_BE/bikes/categories/road",
-   "fact": "Ridley gives a lifetime warranty once the bike is registered",
-   "factSource": "https://www.ridley-bikes.com/fr_BE/"
+   "source": "https://www.eddymerckx.com/",
+   "calc": "525, price from",
+   "fact": "Eddy Merckx won the Tour de France five times",
+   "factSource": "https://en.wikipedia.org/wiki/Eddy_Merckx"
   },
   {
    "id": "pricesbe-48",
@@ -721,66 +610,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Dacia_Sandero"
   },
   {
-   "id": "pricesbe-49",
-   "label": "Dacia Sandero Stepway",
-   "detail": "The raised Sandero, cheapest version",
-   "value": 15990,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://fr.dacia.be/",
-   "fact": "The crossover-look Stepway reached Europe in 2009",
-   "factSource": "https://en.wikipedia.org/wiki/Dacia_Sandero"
-  },
-  {
-   "id": "pricesbe-50",
-   "label": "Dacia Spring",
-   "detail": "Small electric car, cheapest version",
-   "value": 17890,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://fr.dacia.be/",
-   "fact": "The first Springs were built in China, sold from March 2021",
-   "factSource": "https://en.wikipedia.org/wiki/Dacia_Spring"
-  },
-  {
-   "id": "pricesbe-51",
-   "label": "Dacia Duster",
-   "detail": "Dacia's SUV, cheapest version",
-   "value": 18990,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://fr.dacia.be/",
-   "fact": "In many markets outside Europe it's sold as the Renault Duster",
-   "factSource": "https://en.wikipedia.org/wiki/Dacia_Duster"
-  },
-  {
-   "id": "pricesbe-52",
-   "label": "Toyota Aygo X",
-   "detail": "Toyota's smallest car, cheapest version",
-   "value": 22710,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://fr.toyota.be/",
-   "fact": "It's built at Toyota's plant in Kolín, Czech Republic",
-   "factSource": "https://en.wikipedia.org/wiki/Toyota_Aygo_X"
-  },
-  {
    "id": "pricesbe-53",
    "label": "Toyota Yaris",
    "detail": "Toyota's small hybrid car, cheapest version",
@@ -796,34 +625,36 @@
    "factSource": "https://en.wikipedia.org/wiki/Toyota_Yaris"
   },
   {
-   "id": "pricesbe-54",
-   "label": "Toyota Corolla",
-   "detail": "Toyota's compact hybrid hatchback, cheapest version",
-   "value": 34970,
+   "id": "pricesbe-r28-34",
+   "label": "Kia Sportage",
+   "detail": "Kia's family SUV, base version",
+   "value": 35790,
    "known": 2,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fr.toyota.be/modeles/corolla-hatchback",
-   "fact": "Since 1997 it has been the best-selling car name of all time",
-   "factSource": "https://en.wikipedia.org/wiki/Toyota_Corolla"
-  },
-  {
-   "id": "pricesbe-55",
-   "label": "Toyota Corolla Cross",
-   "detail": "Toyota's compact hybrid SUV, cheapest version",
-   "value": 39945,
-   "known": 3,
-   "kr": {
     "in": 3,
-    "eu": 3,
+    "eu": 2,
     "us": 3
    },
-   "source": "https://fr.toyota.be/",
-   "fact": "Toyota has sold cars called Corolla since 1966",
-   "factSource": "https://en.wikipedia.org/wiki/Toyota_Corolla"
+   "source": "https://www.kia.com/be/fr/modeles/",
+   "calc": "price from, incl. VAT",
+   "fact": "In 1997 it became the world's first car with a knee airbag",
+   "factSource": "https://en.wikipedia.org/wiki/Kia_Sportage"
+  },
+  {
+   "id": "pricesbe-r28-35",
+   "label": "BMW X1",
+   "detail": "BMW's smallest SUV, base version",
+   "value": 40300,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://autotijd.be/prijzen/bmw/x1",
+   "calc": "sDrive18i, price from, 2025 list",
+   "fact": "It was the first BMW X model offered with two-wheel drive",
+   "factSource": "https://en.wikipedia.org/wiki/BMW_X1"
   },
   {
    "id": "pricesbe-56",
@@ -838,36 +669,6 @@
    },
    "source": "https://www.volkswagen.be/fr/modeles/id-tiguan.html",
    "fact": "With its biggest battery it can go up to 604 km"
-  },
-  {
-   "id": "pricesbe-57",
-   "label": "Toyota RAV4",
-   "detail": "Toyota's mid-size hybrid SUV, cheapest version",
-   "value": 49800,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fr.toyota.be/",
-   "fact": "Its name stands for Recreational Active Vehicle with 4-wheel drive",
-   "factSource": "https://en.wikipedia.org/wiki/Toyota_RAV4"
-  },
-  {
-   "id": "pricesbe-58",
-   "label": "Lexus NX",
-   "detail": "Lexus's mid-size SUV, cheapest version",
-   "value": 62350,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://fr.lexus.be/vehicules-neufs/nx",
-   "fact": "The NX was first shown in Beijing in April 2014",
-   "factSource": "https://en.wikipedia.org/wiki/Lexus_NX"
   },
   {
    "id": "pricesbe-59",
@@ -898,6 +699,22 @@
    "source": "https://configurator.porsche.com/fr-BE/mode/model/9921B2",
    "fact": "The 911 was first sold as the Porsche 901",
    "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
+  },
+  {
+   "id": "pricesbe-r28-36",
+   "label": "Typical Belgian house",
+   "detail": "Median price of a terraced or semi-detached house",
+   "value": 285000,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://bx1.be/?p=831775",
+   "calc": "median, first half of 2026 (Statbel)",
+   "fact": "Row houses are the most common type of home in Belgium",
+   "factSource": "https://en.wikipedia.org/wiki/Terraced_house"
   }
  ]
 }

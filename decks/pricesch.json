@@ -10,7 +10,7 @@
   "sig": 4,
   "compactFrom": 1000000
  },
- "scope": "Swiss prices, Nov 2026, with VAT",
+ "scope": "Prices in Switzerland, November 2026",
  "only": [
   "ch"
  ],
@@ -18,118 +18,68 @@
  "added": "2026-11-27",
  "cards": [
   {
-   "id": "pricesch-1",
-   "label": "B-Post stamp",
-   "detail": "Slower standard letter, sent within Switzerland",
-   "value": 1,
+   "id": "pricesch-r28-1",
+   "label": "Ragusa bar",
+   "detail": "Camille Bloch's praline-and-hazelnut chocolate bar, 100 g",
+   "value": 2.9,
    "known": 1,
    "kr": {
     "in": 3,
     "eu": 1,
     "us": 3
    },
-   "source": "https://www.post.ch/de/briefe-versenden/briefe-inland",
-   "fact": "Zurich's first stamps of 1843 were the world's second, after the Penny Black",
-   "factSource": "https://en.wikipedia.org/wiki/Postage_stamps_and_postal_history_of_Switzerland"
+   "source": "https://shop.camillebloch.ch/ch_de/ragusa",
+   "calc": "Maker's shop price, Nov 2026",
+   "fact": "It was invented in 1942, when wartime chocolate was short",
+   "factSource": "https://en.wikipedia.org/wiki/Camille_Bloch"
   },
   {
-   "id": "pricesch-2",
-   "label": "A-Post stamp",
-   "detail": "Fast standard letter up to 100 g, within Switzerland",
-   "value": 1.2,
+   "id": "pricesch-r28-2",
+   "label": "Zweifel paprika crisps",
+   "detail": "The best-known Swiss crisps, a 175 g bag",
+   "value": 4.2,
    "known": 1,
    "kr": {
     "in": 3,
     "eu": 1,
     "us": 3
    },
-   "source": "https://www.post.ch/de/briefe-versenden/briefe-inland",
-   "fact": "Switzerland brought in postcodes in 1964, third after Germany and the US",
-   "factSource": "https://en.wikipedia.org/wiki/Postal_codes_in_Switzerland_and_Liechtenstein"
+   "source": "https://www.zweifel.ch/ch_de/shop/produkt-detail/?uid=8",
+   "calc": "Maker's shop price, Nov 2026",
+   "fact": "The first Zweifel crisps came from a Zurich cider works in 1958",
+   "factSource": "https://www.zweifel.ch/ch_de/unternehmen/zweifel-story/"
   },
   {
-   "id": "pricesch-3",
-   "label": "A-Post Midi letter",
-   "detail": "Thicker letter, over 100 g and up to 500 g",
-   "value": 1.7,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.post.ch/de/briefe-versenden/briefe-inland",
-   "fact": "Sent by the slower B-Post, the same letter costs CHF 1.40"
-  },
-  {
-   "id": "pricesch-4",
-   "label": "Letter abroad",
-   "detail": "Standard letter up to 20 g, sent from Switzerland",
-   "value": 1.9,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://www.post.ch/de/briefe-versenden/briefe-ausland",
-   "fact": "A standard letter abroad may be at most 5 mm thick"
-  },
-  {
-   "id": "pricesch-5",
-   "label": "A-Post large letter",
-   "detail": "Letter up to B4 size and up to 1 kg",
-   "value": 2.5,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.post.ch/de/briefe-versenden/briefe-inland",
-   "fact": "Sent by B-Post, a large letter costs CHF 2"
-  },
-  {
-   "id": "pricesch-6",
-   "label": "Letter abroad, up to 50 g",
-   "detail": "A heavier standard letter sent from Switzerland",
-   "value": 3.1,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.post.ch/de/briefe-versenden/briefe-ausland",
-   "fact": "Letters abroad are exempt from Swiss VAT"
-  },
-  {
-   "id": "pricesch-7",
-   "label": "Heavy letter abroad",
-   "detail": "Standard letter up to 100 g, sent from Switzerland",
-   "value": 4.3,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.post.ch/de/briefe-versenden/briefe-ausland",
-   "fact": "It may measure at most 25 by 17.6 cm"
-  },
-  {
-   "id": "pricesch-8",
-   "label": "Registered letter",
-   "detail": "Swiss Post Einschreiben, sent within Switzerland",
-   "value": 5.8,
+   "id": "pricesch-r28-3",
+   "label": "Zurich tram ticket",
+   "detail": "One trip within Zurich city, valid for an hour",
+   "value": 4.7,
    "known": 1,
    "kr": {
-    "in": 2,
+    "in": 3,
     "eu": 1,
-    "us": 2
+    "us": 3
    },
-   "source": "https://www.post.ch/de/briefe-versenden/einschreiben",
-   "fact": "If it isn't ready to send, the post office charges a franc more"
+   "source": "https://www.zvv.ch/de/abos-und-tickets/tickets/einzelbillette.html",
+   "calc": "Adult 2nd class, zone 110, Nov 2026",
+   "fact": "Zurich's first electric trams ran in 1894",
+   "factSource": "https://en.wikipedia.org/wiki/Trams_in_Z%C3%BCrich"
+  },
+  {
+   "id": "pricesch-r28-4",
+   "label": "Big Mac",
+   "detail": "McDonald's signature burger, bought in Switzerland",
+   "value": 7.3,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://raw.githubusercontent.com/TheEconomist/big-mac-data/master/output-data/big-mac-raw-index.csv",
+   "calc": "The Economist's Big Mac index, Jul 2026",
+   "fact": "A Pittsburgh-area franchisee created the Big Mac in 1967",
+   "factSource": "https://en.wikipedia.org/wiki/Big_Mac"
   },
   {
    "id": "pricesch-9",
@@ -144,34 +94,6 @@
    },
    "source": "https://www.einstein-bern.ch/",
    "fact": "Einstein rented this flat from 1903 to 1905"
-  },
-  {
-   "id": "pricesch-10",
-   "label": "PostPac Economy, small",
-   "detail": "Swiss Post parcel up to 2 kg, the slower service",
-   "value": 9,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://www.post.ch/de/pakete-versenden/pakete-inland",
-   "fact": "Printing the label online takes CHF 1.50 off the price"
-  },
-  {
-   "id": "pricesch-11",
-   "label": "PostPac Priority, small",
-   "detail": "Swiss Post parcel up to 2 kg, the faster service",
-   "value": 10.5,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.post.ch/de/pakete-versenden/pakete-inland",
-   "fact": "Swiss Post's parcel prices all include VAT"
   },
   {
    "id": "pricesch-12",
@@ -189,33 +111,20 @@
    "factSource": "https://en.wikipedia.org/wiki/Swiss_National_Museum"
   },
   {
-   "id": "pricesch-13",
-   "label": "Netflix, cheapest plan",
-   "detail": "One month of its lowest-priced plan",
-   "value": 14.9,
+   "id": "pricesch-r28-5",
+   "label": "Chillon Castle ticket",
+   "detail": "One adult, the castle on Lake Geneva near Montreux",
+   "value": 15,
    "known": 1,
    "kr": {
-    "in": 1,
+    "in": 3,
     "eu": 1,
-    "us": 1
+    "us": 3
    },
-   "source": "https://www.netflix.com/ch/",
-   "fact": "Netflix came to Switzerland in September 2014",
-   "factSource": "https://en.wikipedia.org/wiki/Netflix"
-  },
-  {
-   "id": "pricesch-14",
-   "label": "Spotify Premium",
-   "detail": "One month for one person",
-   "value": 15.95,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.spotify.com/ch-de/premium/",
-   "fact": "The Duo plan for two people costs CHF 21.95 a month"
+   "source": "https://www.chillon.ch/de/",
+   "calc": "Adult price, Nov 2026",
+   "fact": "Lord Byron is said to have carved his name on a dungeon pillar",
+   "factSource": "https://en.wikipedia.org/wiki/Chillon_Castle"
   },
   {
    "id": "pricesch-15",
@@ -232,33 +141,52 @@
    "fact": "Its chocolate fountain is over nine metres tall"
   },
   {
-   "id": "pricesch-16",
-   "label": "Planetarium show, Lucerne",
-   "detail": "One adult, at the Swiss Museum of Transport",
+   "id": "pricesch-r28-6",
+   "label": "Rivella, 12 cans",
+   "detail": "The Swiss soft drink made with milk whey, 330 ml cans",
    "value": 18,
-   "known": 3,
+   "known": 1,
    "kr": {
     "in": 3,
-    "eu": 3,
+    "eu": 1,
     "us": 3
    },
-   "source": "https://www.verkehrshaus.ch/",
-   "fact": "The museum added its planetarium in 1969",
-   "factSource": "https://en.wikipedia.org/wiki/Swiss_Museum_of_Transport"
+   "source": "https://rivella.ch/de/sortiment/dose-rot/",
+   "calc": "Maker's online shop, pack of 12, Nov 2026",
+   "fact": "Rivella went on sale in 1952, first made in Stäfa",
+   "factSource": "https://en.wikipedia.org/wiki/Rivella"
   },
   {
-   "id": "pricesch-17",
-   "label": "PostPac Priority, heavy",
-   "detail": "Swiss Post parcel up to 30 kg, the faster service",
-   "value": 22.5,
+   "id": "pricesch-r28-7",
+   "label": "St. Beatus Caves ticket",
+   "detail": "One adult, caves above Lake Thun, with the museum",
+   "value": 20,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
    },
-   "source": "https://www.post.ch/de/pakete-versenden/pakete-inland",
-   "fact": "The slower Economy service costs CHF 21 for the same parcel"
+   "source": "https://www.beatushoehlen.swiss/",
+   "calc": "Adult price, Nov 2026",
+   "fact": "Legend says the monk Beatus fought a dragon in this cave",
+   "factSource": "https://en.wikipedia.org/wiki/St._Beatus_Caves"
+  },
+  {
+   "id": "pricesch-r28-8",
+   "label": "Papiliorama ticket",
+   "detail": "One adult, the tropical butterfly domes near Murten",
+   "value": 22,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.papiliorama.ch/besuch/",
+   "calc": "Adult price, Nov 2026",
+   "fact": "In its Nocturama the day is shifted 12 hours so night animals are awake",
+   "factSource": "https://de.wikipedia.org/wiki/Papiliorama"
   },
   {
    "id": "pricesch-18",
@@ -291,47 +219,68 @@
    "factSource": "https://en.wikipedia.org/wiki/Victorinox"
   },
   {
-   "id": "pricesch-20",
-   "label": "Spotify Premium Family",
-   "detail": "One month for a whole household",
-   "value": 26.95,
+   "id": "pricesch-r28-9",
+   "label": "Lake Zurich boat tour",
+   "detail": "The big round trip on Lake Zurich, 2nd class",
+   "value": 28,
    "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.zsg.ch/de/fahrplan/",
+   "calc": "Adult 2nd class from Zurich, Nov 2026",
+   "fact": "Its paddle steamer Stadt Zürich has sailed since 1909",
+   "factSource": "https://en.wikipedia.org/wiki/Z%C3%BCrichsee-Schifffahrtsgesellschaft"
+  },
+  {
+   "id": "pricesch-r28-10",
+   "label": "Chaplin's World ticket",
+   "detail": "One adult, Charlie Chaplin's home and studio museum",
+   "value": 30,
+   "known": 2,
    "kr": {
     "in": 2,
-    "eu": 3,
+    "eu": 2,
     "us": 2
    },
-   "source": "https://www.spotify.com/ch-de/premium/",
-   "fact": "Students pay CHF 8.95 a month"
+   "source": "https://www.chaplinsworld.com/de/individuals",
+   "calc": "Manor and studio at the ticket office, Nov 2026",
+   "fact": "Chaplin lived at this manor from 1952 until his death in 1977",
+   "factSource": "https://en.wikipedia.org/wiki/Chaplin%27s_World"
   },
   {
-   "id": "pricesch-21",
-   "label": "SBB Junior-Karte",
-   "detail": "A year of free train travel for a child with a parent",
-   "value": 30,
-   "known": 1,
+   "id": "pricesch-r28-11",
+   "label": "Ballenberg open-air museum",
+   "detail": "One adult, old Swiss farmhouses near Brienz",
+   "value": 32,
+   "known": 2,
    "kr": {
     "in": 3,
-    "eu": 1,
+    "eu": 2,
     "us": 3
    },
-   "source": "https://sbb.ch/de/angebote/junior-karte",
-   "fact": "From the third child on, parents get it free"
+   "source": "https://www.ballenberg.ch/de/besuch-planen/tickets-preise/",
+   "calc": "Adult day ticket, Nov 2026",
+   "fact": "Over 100 old buildings were moved here from all over Switzerland",
+   "factSource": "https://en.wikipedia.org/wiki/Ballenberg"
   },
   {
-   "id": "pricesch-22",
-   "label": "Kunsthaus with a big show",
-   "detail": "One adult, the collection plus a major exhibition",
-   "value": 31,
-   "known": 3,
+   "id": "pricesch-r28-12",
+   "label": "Technorama ticket",
+   "detail": "One adult, the hands-on science centre in Winterthur",
+   "value": 34,
+   "known": 2,
    "kr": {
     "in": 3,
-    "eu": 3,
+    "eu": 2,
     "us": 3
    },
-   "source": "https://www.kunsthaus.ch/besuch-planen/besucherinfos/",
-   "fact": "Its first building, by Karl Moser and Robert Curjel, opened in 1910",
-   "factSource": "https://en.wikipedia.org/wiki/Kunsthaus_Z%C3%BCrich"
+   "source": "https://www.technorama.ch/de/besuchen/preise",
+   "calc": "Adult price, Nov 2026",
+   "fact": "It has over 500 hands-on stations to try",
+   "factSource": "https://en.wikipedia.org/wiki/Swiss_Science_Center_Technorama"
   },
   {
    "id": "pricesch-23",
@@ -348,18 +297,36 @@
    "fact": "It calls itself the most visited museum in Switzerland"
   },
   {
-   "id": "pricesch-24",
-   "label": "Motorway vignette",
-   "detail": "A year on Swiss motorways for one car",
-   "value": 40,
-   "known": 1,
+   "id": "pricesch-r28-13",
+   "label": "Läderach FrischSchoggi tin",
+   "detail": "A tin of the chocolatier's fresh chocolate slabs",
+   "value": 44.9,
+   "known": 2,
    "kr": {
     "in": 3,
-    "eu": 1,
+    "eu": 2,
     "us": 3
    },
-   "source": "https://www.bazg.admin.ch/de/schweizer-autobahnvignette-gebuehr-zwei-arten",
-   "fact": "Each vignette is valid for 14 months, from December to January"
+   "source": "https://laderach.com/ch-de/10112657-frischschoggi-dose",
+   "calc": "Shop price, Nov 2026",
+   "fact": "Rudolf Läderach founded the company in Glarus in 1962",
+   "factSource": "https://en.wikipedia.org/wiki/L%C3%A4derach"
+  },
+  {
+   "id": "pricesch-r28-14",
+   "label": "Caran d'Ache ballpoint pen",
+   "detail": "The six-sided 849 ballpoint, a patterned edition",
+   "value": 47,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.carandache.com/ch/de/",
+   "calc": "Shop price, Toile de Jouy edition, Nov 2026",
+   "fact": "Its name comes from karandash, the Russian word for pencil",
+   "factSource": "https://en.wikipedia.org/wiki/Caran_d%27Ache_(company)"
   },
   {
    "id": "pricesch-25",
@@ -392,6 +359,22 @@
    "factSource": "https://en.wikipedia.org/wiki/Billy_(bookcase)"
   },
   {
+   "id": "pricesch-r28-15",
+   "label": "Niesen funicular",
+   "detail": "Return trip up the pyramid-shaped peak by Lake Thun",
+   "value": 64,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.niesen.ch/",
+   "calc": "Adult return fare, Nov 2026",
+   "fact": "Its service stairway, with 11,674 steps, is the world's longest",
+   "factSource": "https://en.wikipedia.org/wiki/Niesen"
+  },
+  {
    "id": "pricesch-27",
    "label": "Swatch Clearly Gent",
    "detail": "A plain Swatch with a see-through case",
@@ -422,18 +405,20 @@
    "factSource": "https://www.rigi.ch/"
   },
   {
-   "id": "pricesch-29",
-   "label": "Victorinox SwissChamp",
-   "detail": "The big red Swiss Army knife",
-   "value": 95,
-   "known": 2,
+   "id": "pricesch-r28-16",
+   "label": "FC Basel home shirt",
+   "detail": "Replica shirt for the 2026/27 season",
+   "value": 99,
+   "known": 1,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
+    "in": 3,
+    "eu": 1,
+    "us": 3
    },
-   "source": "https://www.victorinox.com/ch/de/Produkte/Schweizer-Taschenmesser/Grosse-Taschenmesser/SwissChamp/p/1.6795",
-   "fact": "It packs 33 functions into one knife"
+   "source": "https://fcb.ch/pages/shop",
+   "calc": "Club shop price, 2026/27 season",
+   "fact": "Its home, St. Jakob-Park, is Switzerland's largest football venue",
+   "factSource": "https://en.wikipedia.org/wiki/St._Jakob-Park"
   },
   {
    "id": "pricesch-30",
@@ -451,46 +436,36 @@
    "factSource": "https://www.pilatus.ch/"
   },
   {
-   "id": "pricesch-31",
-   "label": "Golden Round Trip, 1st class",
-   "detail": "The Pilatus round trip with a first-class boat ride",
-   "value": 136.8,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://pilatus.ch/bahnen/bahnpreise",
-   "fact": "The round trip only runs from May to October"
-  },
-  {
-   "id": "pricesch-32",
-   "label": "Halbtax renewal",
-   "detail": "A year of half-price fares, renewed on time",
-   "value": 170,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://sbb.ch/de/angebote/halbtax",
-   "fact": "From 13 December 2026 a renewal costs CHF 175"
-  },
-  {
-   "id": "pricesch-33",
-   "label": "Halbtax",
-   "detail": "A year of half-price fares, bought new",
-   "value": 190,
+   "id": "pricesch-r28-17",
+   "label": "Glacier Express ride",
+   "detail": "2nd class from Zermatt to St. Moritz, seat booking extra",
+   "value": 166,
    "known": 1,
    "kr": {
-    "in": 3,
+    "in": 2,
     "eu": 1,
+    "us": 2
+   },
+   "source": "https://www.glacierexpress.ch/de/price",
+   "calc": "Full fare, Nov 2026; the compulsory seat reservation adds CHF 54",
+   "fact": "It's often called the slowest express train in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Glacier_Express"
+  },
+  {
+   "id": "pricesch-r28-18",
+   "label": "Kuhn Rikon Hotpan",
+   "detail": "Swiss cooking pot that keeps food warm at the table",
+   "value": 189,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
     "us": 3
    },
-   "source": "https://sbb.ch/de/angebote/halbtax",
-   "fact": "It rises to CHF 195 on 13 December 2026"
+   "source": "https://kuhnrikon.com/ch_de/",
+   "calc": "Regular price of the 3 l pot before a December sale, Nov 2026",
+   "fact": "Kuhn Rikon launched its Duromatic pressure cooker in 1949",
+   "factSource": "https://en.wikipedia.org/wiki/Kuhn_Rikon"
   },
   {
    "id": "pricesch-34",
@@ -508,21 +483,6 @@
    "factSource": "https://en.wikipedia.org/wiki/AirPods_Pro"
   },
   {
-   "id": "pricesch-35",
-   "label": "Apple Watch SE 3",
-   "detail": "Apple's cheaper smartwatch, cheapest version",
-   "value": 229,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://www.apple.com/ch-de/shop/buy-watch/apple-watch",
-   "fact": "The first Apple Watch SE came out in 2020",
-   "factSource": "https://en.wikipedia.org/wiki/Apple_Watch_SE"
-  },
-  {
    "id": "pricesch-36",
    "label": "Freitag F11 Lassie",
    "detail": "Small Freitag shoulder bag",
@@ -536,20 +496,6 @@
    "source": "https://www.freitag.ch/de_CH/products/f11-lassie",
    "fact": "Freitag began in Zurich in 1993 with bags made from old truck tarpaulins",
    "factSource": "https://www.freitag.ch/de_CH"
-  },
-  {
-   "id": "pricesch-37",
-   "label": "SERAFE fee",
-   "detail": "Radio and TV fee for one household, a year",
-   "value": 335,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 3
-   },
-   "source": "https://www.serafe.ch/de/",
-   "fact": "It drops to CHF 312 a year from January 2027"
   },
   {
    "id": "pricesch-38",
@@ -580,6 +526,22 @@
    "source": "https://www.apple.com/ch-de/shop/buy-ipad/ipad",
    "fact": "Over 670 million iPads had been sold by 2022",
    "factSource": "https://en.wikipedia.org/wiki/IPad"
+  },
+  {
+   "id": "pricesch-r28-19",
+   "label": "Mammut hardshell jacket",
+   "detail": "Mammut's Crater IV waterproof hooded jacket for men",
+   "value": 465,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.mammut.com/ch/de",
+   "calc": "Regular price before a Black Friday discount, Nov 2026",
+   "fact": "Mammut started out as a rope maker in 1862",
+   "factSource": "https://en.wikipedia.org/wiki/Mammut_Sports_Group"
   },
   {
    "id": "pricesch-40",
@@ -641,21 +603,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Thermomix"
   },
   {
-   "id": "pricesch-44",
-   "label": "iPhone Duo",
-   "detail": "Apple's newest phone, cheapest version",
-   "value": 1999,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://www.apple.com/ch-de/shop/buy-iphone/iphone-duo",
-   "fact": "It's Apple's first foldable phone, out in October 2026",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_Duo"
-  },
-  {
    "id": "pricesch-45",
    "label": "Oris Aquis Date",
    "detail": "Oris's steel diving watch",
@@ -669,21 +616,6 @@
    "source": "https://www.oris.ch/de/",
    "fact": "Oris was founded in Hölstein in 1904",
    "factSource": "https://en.wikipedia.org/wiki/Oris_SA"
-  },
-  {
-   "id": "pricesch-46",
-   "label": "GA travelcard, 2nd class",
-   "detail": "A year of unlimited travel on Swiss public transport",
-   "value": 3995,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 3
-   },
-   "source": "https://sbb.ch/de/angebote/ga",
-   "fact": "The GA travelcard dates back to 1898",
-   "factSource": "https://de.wikipedia.org/wiki/Generalabonnement"
   },
   {
    "id": "pricesch-47",
@@ -731,49 +663,20 @@
    "factSource": "https://en.wikipedia.org/wiki/Dacia_Sandero"
   },
   {
-   "id": "pricesch-50",
-   "label": "Dacia Spring",
-   "detail": "Small electric car, cheapest version",
-   "value": 16790,
-   "known": 3,
+   "id": "pricesch-r28-20",
+   "label": "Renault Clio",
+   "detail": "Renault's small hatchback, cheapest version",
+   "value": 19900,
+   "known": 2,
    "kr": {
     "in": 3,
-    "eu": 3,
+    "eu": 2,
     "us": 3
    },
-   "source": "https://de.dacia.ch/",
-   "fact": "The first Springs were built in China, sold from March 2021",
-   "factSource": "https://en.wikipedia.org/wiki/Dacia_Spring"
-  },
-  {
-   "id": "pricesch-51",
-   "label": "Toyota Aygo X",
-   "detail": "Toyota's smallest car, cheapest version",
-   "value": 20900,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://de.toyota.ch/",
-   "fact": "It's built at Toyota's plant in Kolín, Czech Republic",
-   "factSource": "https://en.wikipedia.org/wiki/Toyota_Aygo_X"
-  },
-  {
-   "id": "pricesch-52",
-   "label": "VW ID. Polo",
-   "detail": "VW's small electric car, cheapest version",
-   "value": 24900,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.volkswagen.ch/de.html",
-   "fact": "It's built near Barcelona and was unveiled in April 2026",
-   "factSource": "https://en.wikipedia.org/wiki/Volkswagen_ID._Polo"
+   "source": "https://de.renault.ch/",
+   "calc": "List price before discounts, Nov 2026",
+   "fact": "It's one of only two cars voted European Car of the Year twice",
+   "factSource": "https://en.wikipedia.org/wiki/Renault_Clio"
   },
   {
    "id": "pricesch-53",
@@ -791,94 +694,20 @@
    "factSource": "https://en.wikipedia.org/wiki/Toyota_Yaris"
   },
   {
-   "id": "pricesch-54",
-   "label": "Toyota Corolla",
-   "detail": "Toyota's compact hybrid hatchback, cheapest version",
-   "value": 31900,
+   "id": "pricesch-r28-21",
+   "label": "Hyundai Tucson",
+   "detail": "Hyundai's compact SUV, as a hybrid, cheapest version",
+   "value": 38700,
    "known": 2,
    "kr": {
-    "in": 2,
+    "in": 1,
     "eu": 2,
     "us": 2
    },
-   "source": "https://de.toyota.ch/",
-   "fact": "Since 1997 it has been the best-selling car name of all time",
-   "factSource": "https://en.wikipedia.org/wiki/Toyota_Corolla"
-  },
-  {
-   "id": "pricesch-55",
-   "label": "VW ID.3 Neo",
-   "detail": "VW's electric compact car, cheapest version",
-   "value": 34800,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.volkswagen.ch/de.html",
-   "fact": "It's the revamped ID.3, renamed Neo in April 2026",
-   "factSource": "https://en.wikipedia.org/wiki/Volkswagen_ID.3"
-  },
-  {
-   "id": "pricesch-56",
-   "label": "Toyota Corolla Cross",
-   "detail": "Toyota's compact hybrid SUV, cheapest version",
-   "value": 38200,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://de.toyota.ch/",
-   "fact": "Toyota has sold cars called Corolla since 1966",
-   "factSource": "https://en.wikipedia.org/wiki/Toyota_Corolla"
-  },
-  {
-   "id": "pricesch-57",
-   "label": "Toyota RAV4",
-   "detail": "Toyota's mid-size hybrid SUV, cheapest version",
-   "value": 44900,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://de.toyota.ch/neuwagen-kaufen/rav4",
-   "fact": "Its name stands for Recreational Active Vehicle with 4-wheel drive",
-   "factSource": "https://en.wikipedia.org/wiki/Toyota_RAV4"
-  },
-  {
-   "id": "pricesch-58",
-   "label": "Toyota Hilux",
-   "detail": "Toyota's pickup truck, cheapest version",
-   "value": 53900,
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://de.toyota.ch/neuwagen-kaufen/hilux",
-   "fact": "The first Hilux was built in March 1968",
-   "factSource": "https://en.wikipedia.org/wiki/Toyota_Hilux"
-  },
-  {
-   "id": "pricesch-59",
-   "label": "Toyota Land Cruiser",
-   "detail": "Toyota's big off-roader, cheapest version",
-   "value": 74900,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://de.toyota.ch/neuwagen-kaufen/land-cruiser",
-   "fact": "Made since 1951, it's Toyota's longest-running model line",
-   "factSource": "https://en.wikipedia.org/wiki/Toyota_Land_Cruiser"
+   "source": "https://www.hyundai.com/ch/de.html",
+   "calc": "Starting price, Nov 2026",
+   "fact": "It's named after the city of Tucson in Arizona",
+   "factSource": "https://en.wikipedia.org/wiki/Hyundai_Tucson"
   },
   {
    "id": "pricesch-60",

@@ -10,7 +10,7 @@
   "sig": 4,
   "compactFrom": 1000000
  },
- "scope": "Prices in France, Nov 2026, with VAT",
+ "scope": "Prices in France, November 2026",
  "only": [
   "fr"
  ],
@@ -18,10 +18,10 @@
  "added": "2026-11-27",
  "cards": [
   {
-   "id": "pricesfr-1",
-   "label": "Stamp for a letter",
-   "detail": "Lettre verte up to 20 g, sent within France",
-   "value": 1.52,
+   "id": "pricesfr-r28-1",
+   "label": "Baguette",
+   "detail": "A classic baguette from a bakery",
+   "value": 1.09,
    "known": 1,
    "kr": {
     "in": 3,
@@ -29,14 +29,16 @@
     "us": 3,
     "fr": 1
    },
-   "source": "https://www.laposte.fr/tarif-lettre-verte",
-   "fact": "La Poste has already set its price for 2027: €1.67"
+   "source": "https://www.quechoisir.org/actualite-prix-de-la-baguette-des-ecarts-faramineux-n177006/",
+   "calc": "average bakery price, Que Choisir survey of about 1,000 bakeries, Jun 2026",
+   "fact": "UNESCO put the craft of baking baguettes on its heritage list in 2022",
+   "factSource": "https://en.wikipedia.org/wiki/Baguette"
   },
   {
-   "id": "pricesfr-2",
-   "label": "Free Mobile's cheapest plan",
-   "detail": "A month of calls and texts, no contract",
-   "value": 2,
+   "id": "pricesfr-r28-2",
+   "label": "Croissant",
+   "detail": "A butter croissant from a bakery",
+   "value": 1.4,
    "known": 1,
    "kr": {
     "in": 3,
@@ -44,24 +46,27 @@
     "us": 3,
     "fr": 1
    },
-   "source": "https://mobile.free.fr/",
-   "fact": "Free Mobile opened for business on 10 January 2012",
-   "factSource": "https://en.wikipedia.org/wiki/Free_Mobile"
+   "source": "https://www.letribunaldunet.fr/argent/pourquoi-croissant-si-cher-vrai-cout-fabrication.html",
+   "calc": "national average for 2025, as reported in Jun 2026",
+   "fact": "Its name is French for crescent, after its curved shape",
+   "factSource": "https://en.wikipedia.org/wiki/Croissant"
   },
   {
-   "id": "pricesfr-3",
-   "label": "Stamp for a letter abroad",
-   "detail": "La Poste international letter up to 20 g",
-   "value": 2.25,
-   "known": 2,
+   "id": "pricesfr-r28-3",
+   "label": "Espresso at the counter",
+   "detail": "A small black coffee, drunk standing at a café bar",
+   "value": 2.1,
+   "known": 1,
    "kr": {
     "in": 3,
-    "eu": 2,
+    "eu": 1,
     "us": 3,
-    "fr": 2
+    "fr": 1
    },
-   "source": "https://www.laposte.fr/tarifs-postaux-etranger",
-   "fact": "It's the same price to Europe as to the rest of the world"
+   "source": "https://www.letribunaldunet.fr/argent/pourquoi-cafe-comptoir-si-cher-vrai-cout.html",
+   "calc": "national average in 2026, from PrixCafe.fr surveys, as reported Nov 2026",
+   "fact": "An espresso machine pushes the water through the coffee at about nine bars",
+   "factSource": "https://en.wikipedia.org/wiki/Espresso"
   },
   {
    "id": "pricesfr-4",
@@ -80,37 +85,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Paris_M%C3%A9tro"
   },
   {
-   "id": "pricesfr-5",
-   "label": "Lettre verte, heavier letter",
-   "detail": "Up to 100 g, sent within France",
-   "value": 3.1,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "fr": 3
-   },
-   "source": "https://www.laposte.fr/tarif-lettre-verte",
-   "fact": "La Poste stopped selling its red next-day stamp on 1 January 2023",
-   "factSource": "https://fr.wikipedia.org/wiki/Lettre_verte"
-  },
-  {
-   "id": "pricesfr-6",
-   "label": "Lettre Services Plus",
-   "detail": "La Poste letter with tracking, up to 20 g",
-   "value": 3.47,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "fr": 3
-   },
-   "source": "https://www.laposte.fr/tarifs-lettre-services-plus",
-   "fact": "La Poste pays a fixed sum back if it arrives late"
-  },
-  {
    "id": "pricesfr-7",
    "label": "Château d'If",
    "detail": "One adult, the island fortress off Marseille",
@@ -127,35 +101,21 @@
    "factSource": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_d%27If"
   },
   {
-   "id": "pricesfr-8",
-   "label": "Registered letter with receipt",
-   "detail": "Lettre recommandée up to 20 g, with a signed receipt",
-   "value": 7.56,
-   "known": 1,
+   "id": "pricesfr-r28-4",
+   "label": "Angelina's Mont-Blanc",
+   "detail": "Chestnut-cream meringue pastry from the Paris tea room",
+   "value": 8.2,
+   "known": 3,
    "kr": {
     "in": 3,
-    "eu": 1,
+    "eu": 3,
     "us": 3,
-    "fr": 1
+    "fr": 3
    },
-   "source": "https://www.laposte.fr/tarif-lettre-recommandee",
-   "fact": "The receipt alone adds €1.45 to the price"
-  },
-  {
-   "id": "pricesfr-9",
-   "label": "Netflix with ads, one month",
-   "detail": "Netflix's cheapest plan",
-   "value": 7.99,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "fr": 1
-   },
-   "source": "https://help.netflix.com/fr/node/24926/fr",
-   "fact": "Netflix arrived in France in September 2014",
-   "factSource": "https://en.wikipedia.org/wiki/Netflix"
+   "source": "https://www.angelina-paris.fr/nos-produits/mont-blanc",
+   "calc": "price in Nov 2026",
+   "fact": "The dessert is named after the snowy peak it is shaped to look like",
+   "factSource": "https://en.wikipedia.org/wiki/Mont_Blanc_(dessert)"
   },
   {
    "id": "pricesfr-10",
@@ -174,25 +134,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Villa_Savoye"
   },
   {
-   "id": "pricesfr-11",
-   "label": "Colissimo parcel up to 1 kg",
-   "detail": "Sent within France, delivered to the door",
-   "value": 9.59,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3,
-    "fr": 2
-   },
-   "source": "https://www.laposte.fr/tarifs-postaux-colis",
-   "fact": "Sent to a pickup point instead, it costs 70 cents less"
-  },
-  {
-   "id": "pricesfr-12",
-   "label": "Lettre verte, heaviest letter",
-   "detail": "Up to 2 kg, sent within France",
-   "value": 11.14,
+   "id": "pricesfr-r28-5",
+   "label": "Hot chocolate at Café de Flore",
+   "detail": "The thick hot chocolate at the Saint-Germain café",
+   "value": 10.5,
    "known": 3,
    "kr": {
     "in": 3,
@@ -200,9 +145,10 @@
     "us": 3,
     "fr": 3
    },
-   "source": "https://www.laposte.fr/tarif-lettre-verte",
-   "fact": "A Lettre verte is meant to arrive within three working days",
-   "factSource": "https://fr.wikipedia.org/wiki/Lettre_verte"
+   "source": "https://cafedeflore.fr/wp-content/uploads/2026/05/55543_CAFE_FLORE_MENU_FR.pdf",
+   "calc": "menu price, May 2026 menu",
+   "fact": "Sartre and Simone de Beauvoir worked at its tables for years",
+   "factSource": "https://en.wikipedia.org/wiki/Caf%C3%A9_de_Flore"
   },
   {
    "id": "pricesfr-13",
@@ -221,22 +167,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Opinel_knife"
   },
   {
-   "id": "pricesfr-14",
-   "label": "Spotify Premium, one month",
-   "detail": "Spotify's plan for one person",
-   "value": 12.14,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "fr": 1
-   },
-   "source": "https://www.spotify.com/fr/premium/",
-   "fact": "France was one of the first countries Spotify launched in, in October 2008",
-   "factSource": "https://en.wikipedia.org/wiki/Spotify"
-  },
-  {
    "id": "pricesfr-15",
    "label": "Carcassonne castle and ramparts",
    "detail": "One adult, the walled medieval city in the south",
@@ -253,9 +183,9 @@
    "factSource": "https://en.wikipedia.org/wiki/Cit%C3%A9_de_Carcassonne"
   },
   {
-   "id": "pricesfr-16",
-   "label": "Paris airports ticket",
-   "detail": "A single trip between the region and its airports",
+   "id": "pricesfr-r28-6",
+   "label": "Musée Rodin",
+   "detail": "The sculptor's house, museum and garden in Paris",
    "value": 14,
    "known": 2,
    "kr": {
@@ -264,23 +194,27 @@
     "us": 3,
     "fr": 2
    },
-   "source": "https://entreprendre.service-public.gouv.fr/actualites/A18679?lang=en",
-   "fact": "Travellers on the reduced fare pay exactly half"
+   "source": "https://www.musee-rodin.fr/preparer-sa-visite/informations-pratiques",
+   "calc": "full adult price, Nov 2026",
+   "fact": "A cast of The Thinker sits in its garden",
+   "factSource": "https://en.wikipedia.org/wiki/Mus%C3%A9e_Rodin"
   },
   {
-   "id": "pricesfr-17",
-   "label": "Netflix Standard, one month",
-   "detail": "Full HD on two screens, no ads",
-   "value": 14.99,
+   "id": "pricesfr-r28-7",
+   "label": "Palais Garnier",
+   "detail": "A self-guided visit of the Paris opera house",
+   "value": 15,
    "known": 2,
    "kr": {
-    "in": 2,
+    "in": 3,
     "eu": 2,
-    "us": 2,
+    "us": 3,
     "fr": 2
    },
-   "source": "https://help.netflix.com/fr/node/24926/fr",
-   "fact": "Adding an extra member without ads costs €6.99 a month"
+   "source": "https://www.operadeparis.fr/visites/palais-garnier",
+   "calc": "adult price for France and EEA residents, Nov 2026",
+   "fact": "A water tank under the building inspired The Phantom of the Opera",
+   "factSource": "https://en.wikipedia.org/wiki/Palais_Garnier"
   },
   {
    "id": "pricesfr-18",
@@ -299,26 +233,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Arc_de_Triomphe"
   },
   {
-   "id": "pricesfr-19",
-   "label": "Spotify Duo, one month",
-   "detail": "Two Premium accounts for people living together",
-   "value": 17.2,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "fr": 3
-   },
-   "source": "https://www.spotify.com/fr/premium/",
-   "fact": "Spotify added the Duo plan in July 2020",
-   "factSource": "https://en.wikipedia.org/wiki/Spotify"
-  },
-  {
-   "id": "pricesfr-20",
-   "label": "Free 5G+ phone plan",
-   "detail": "A month of Free Mobile's mid-range plan",
-   "value": 19.99,
+   "id": "pricesfr-r28-8",
+   "label": "Les Invalides",
+   "detail": "The army museum and Napoleon's tomb in Paris",
+   "value": 17,
    "known": 2,
    "kr": {
     "in": 3,
@@ -326,8 +244,61 @@
     "us": 3,
     "fr": 2
    },
-   "source": "https://mobile.free.fr/",
-   "fact": "Freebox Pop customers pay €9.99 for the same plan"
+   "source": "https://www.musee-armee.fr/votre-visite/horaires-et-tarifs.html",
+   "calc": "full adult price, Nov 2026",
+   "fact": "Louis XIV built it as a home for old and wounded soldiers",
+   "factSource": "https://en.wikipedia.org/wiki/Les_Invalides"
+  },
+  {
+   "id": "pricesfr-r28-9",
+   "label": "Duralex Picardie glasses",
+   "detail": "Six of the tough tumblers found in every school canteen",
+   "value": 18.4,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "fr": 2
+   },
+   "source": "https://www.duralex.com/fr/products/le-picardie-noir-brillant-verre-25cl-lot-de-6",
+   "calc": "set of six 25 cl glasses, Nov 2026",
+   "fact": "They are made at La Chapelle-Saint-Mesmin, near Orléans",
+   "factSource": "https://en.wikipedia.org/wiki/Duralex"
+  },
+  {
+   "id": "pricesfr-r28-10",
+   "label": "Château de Chenonceau",
+   "detail": "The Loire château built across the River Cher, one adult",
+   "value": 19,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "fr": 2
+   },
+   "source": "https://www.chenonceau.com/infos-pratiques/tarifs/",
+   "calc": "full adult price with brochure, Nov 2026",
+   "fact": "Its gallery over the river served as a hospital in the First World War",
+   "factSource": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Chenonceau"
+  },
+  {
+   "id": "pricesfr-r28-11",
+   "label": "Bateaux-Mouches cruise",
+   "detail": "A sightseeing boat trip on the Seine through Paris",
+   "value": 20,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "fr": 2
+   },
+   "source": "https://www.bateaux-mouches.fr/fr/reservation/billets",
+   "calc": "standard adult price; €17 when bought on its website",
+   "fact": "The name comes from La Mouche, the Lyon district where the boats were built",
+   "factSource": "https://en.wikipedia.org/wiki/Bateau_mouche"
   },
   {
    "id": "pricesfr-21",
@@ -361,10 +332,10 @@
    "fact": "Visitors from outside the EEA pay €32"
   },
   {
-   "id": "pricesfr-23",
-   "label": "Ligue 1+, one month",
-   "detail": "The league's own streaming pass, no commitment",
-   "value": 24.99,
+   "id": "pricesfr-r28-12",
+   "label": "Lascaux IV",
+   "detail": "The full-size copy of the prehistoric painted cave",
+   "value": 23,
    "known": 2,
    "kr": {
     "in": 3,
@@ -372,15 +343,33 @@
     "us": 3,
     "fr": 2
    },
-   "source": "https://ligue1.com/offres-ligue1plus",
-   "fact": "The league launched its own channel in 2025 after DAZN pulled out",
-   "factSource": "https://fr.wikipedia.org/wiki/Ligue_1%2B"
+   "source": "https://lascaux.fr/fr/horaires-et-tarifs-lascaux-iv/",
+   "calc": "adult price, Nov 2026",
+   "fact": "Four teenagers found the real cave in 1940",
+   "factSource": "https://en.wikipedia.org/wiki/Lascaux"
   },
   {
-   "id": "pricesfr-24",
-   "label": "Visit to a GP",
-   "detail": "The standard fee for a family doctor's consultation",
-   "value": 30,
+   "id": "pricesfr-r28-13",
+   "label": "Palace of Versailles",
+   "detail": "Palace, Trianon and gardens, one adult in low season",
+   "value": 25,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "fr": 1
+   },
+   "source": "https://www.chateauversailles.fr/tarification-2026",
+   "calc": "Passeport ticket, standard price, low season 2026",
+   "fact": "The Hall of Mirrors is lined with 357 mirrors",
+   "factSource": "https://en.wikipedia.org/wiki/Palace_of_Versailles"
+  },
+  {
+   "id": "pricesfr-r28-14",
+   "label": "Musée Grévin",
+   "detail": "The Paris wax museum, one adult at the ticket desk",
+   "value": 28,
    "known": 1,
    "kr": {
     "in": 3,
@@ -388,23 +377,27 @@
     "us": 3,
     "fr": 1
    },
-   "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1069",
-   "fact": "Health insurance pays €19 of it back"
+   "source": "https://www.grevin-paris.com/tarifs-caisse",
+   "calc": "full adult price at the ticket desk, Nov 2026",
+   "fact": "It opened in 1882, the idea of a newspaper editor",
+   "factSource": "https://en.wikipedia.org/wiki/Mus%C3%A9e_Gr%C3%A9vin"
   },
   {
-   "id": "pricesfr-25",
-   "label": "Navigo week pass",
-   "detail": "A week of unlimited travel in the Paris region",
-   "value": 32.4,
+   "id": "pricesfr-r28-15",
+   "label": "Catacombs of Paris",
+   "detail": "The bone-lined tunnels under the city, one adult",
+   "value": 31,
    "known": 2,
    "kr": {
     "in": 3,
     "eu": 2,
-    "us": 3,
+    "us": 2,
     "fr": 2
    },
-   "source": "https://tzen4.iledefrance-mobilites.fr/en/tarifs-titre-de-transport-en-commun-2026",
-   "fact": "A one-day Navigo Jour costs €12.30"
+   "source": "https://www.catacombes.paris.fr/",
+   "calc": "full price for 2026, audio guide included",
+   "fact": "The tunnels were dug as limestone quarries long before they held bones",
+   "factSource": "https://en.wikipedia.org/wiki/Catacombs_of_Paris"
   },
   {
    "id": "pricesfr-26",
@@ -422,25 +415,44 @@
    "fact": "The new edition explains 64,650 words"
   },
   {
-   "id": "pricesfr-27",
-   "label": "Colissimo parcel up to 30 kg",
-   "detail": "Sent within France, delivered to the door",
-   "value": 39.59,
-   "known": 3,
+   "id": "pricesfr-r28-16",
+   "label": "Nuxe Huile Prodigieuse",
+   "detail": "The dry beauty oil sold in French pharmacies, 100 ml",
+   "value": 35.5,
+   "known": 2,
    "kr": {
     "in": 3,
-    "eu": 3,
+    "eu": 2,
     "us": 3,
-    "fr": 3
+    "fr": 2
    },
-   "source": "https://www.laposte.fr/tarifs-postaux-colis",
-   "fact": "Parcels over 5 kg can't go to a pickup point"
+   "source": "https://fr.nuxe.com/collections/tous-les-produits-huile-prodigieuse",
+   "calc": "normal price; €24.80 in a late-November offer",
+   "fact": "Nuxe launched it in 1991 and has sold over 20 million bottles",
+   "factSource": "https://fr.wikipedia.org/wiki/Nuxe"
   },
   {
-   "id": "pricesfr-28",
-   "label": "SNCF Carte Avantage",
-   "detail": "SNCF's railcard for cheaper long-distance tickets",
-   "value": 49,
+   "id": "pricesfr-r28-17",
+   "label": "Eiffel Tower",
+   "detail": "Up to the top by lift, one adult",
+   "value": 36.7,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "fr": 1
+   },
+   "source": "https://www.tarifs.org/news/tour-eiffel-les-nouveaux-tarifs-du-11-janvier-2027-billet-par-billet/",
+   "calc": "2026 adult price, valid until 10 Jan 2027",
+   "fact": "Summer heat can make it about 15 cm taller",
+   "factSource": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+  },
+  {
+   "id": "pricesfr-r28-18",
+   "label": "Puy du Fou",
+   "detail": "The history theme park in the Vendée, one day",
+   "value": 38,
    "known": 1,
    "kr": {
     "in": 3,
@@ -448,54 +460,44 @@
     "us": 3,
     "fr": 1
    },
-   "source": "https://www.sncf-connect.com/carte-avantage",
-   "fact": "The young, adult and senior cards all cost the same"
+   "source": "https://www.puydufou.com/france/fr",
+   "calc": "lowest one-day price; it varies by date",
+   "fact": "It won the theme park industry's Applause Award in 2014",
+   "factSource": "https://en.wikipedia.org/wiki/Puy_du_Fou"
   },
   {
-   "id": "pricesfr-29",
-   "label": "Paris Visite pass, three days",
-   "detail": "Unlimited travel for visitors to the Paris region",
-   "value": 63.8,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "fr": 3
-   },
-   "source": "https://tzen4.iledefrance-mobilites.fr/en/tarifs-titre-de-transport-en-commun-2026",
-   "fact": "It also covers trips to and from the Paris airports"
-  },
-  {
-   "id": "pricesfr-30",
-   "label": "French passport",
-   "detail": "The fee for an adult, applying in France",
-   "value": 86,
+   "id": "pricesfr-r28-20",
+   "label": "IKEA Billy bookcase",
+   "detail": "The tall, wide white bookcase",
+   "value": 59.99,
    "known": 1,
    "kr": {
     "in": 3,
     "eu": 1,
-    "us": 3,
+    "us": 1,
     "fr": 1
    },
-   "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14929",
-   "fact": "French citizens applying from abroad pay €96"
+   "source": "https://www.ikea.com/fr/fr/cat/bibliotheques-billy-st002/",
+   "calc": "white, 80 cm wide, Nov 2026",
+   "fact": "IKEA reckons one is sold somewhere every five seconds",
+   "factSource": "https://en.wikipedia.org/wiki/Billy_(bookcase)"
   },
   {
-   "id": "pricesfr-31",
-   "label": "Navigo month pass",
-   "detail": "A month of unlimited travel in the Paris region",
-   "value": 90.8,
-   "known": 1,
+   "id": "pricesfr-r28-21",
+   "label": "Saint James striped top",
+   "detail": "The classic Breton sailor's top, made in Normandy",
+   "value": 75,
+   "known": 2,
    "kr": {
     "in": 3,
-    "eu": 1,
+    "eu": 2,
     "us": 3,
-    "fr": 1
+    "fr": 2
    },
-   "source": "https://tzen4.iledefrance-mobilites.fr/en/tarifs-titre-de-transport-en-commun-2026",
-   "fact": "It replaced the paper Carte Orange, which ended in 2009",
-   "factSource": "https://en.wikipedia.org/wiki/Navigo_pass"
+   "source": "https://www.saint-james.com/collections/marinieres-iconiques-femme",
+   "calc": "Minquiers model, Nov 2026",
+   "fact": "The French navy made the striped top part of its uniform in 1858",
+   "factSource": "https://en.wikipedia.org/wiki/Breton_shirt"
   },
   {
    "id": "pricesfr-32",
@@ -514,6 +516,23 @@
    "factSource": "https://en.wikipedia.org/wiki/Paris_Saint-Germain_FC"
   },
   {
+   "id": "pricesfr-r28-22",
+   "label": "Nike Air Force 1",
+   "detail": "The classic white trainer, men's",
+   "value": 119.99,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "fr": 1
+   },
+   "source": "https://www.nike.com/fr/w/air-force-1-chaussures-5sj3yzy7ok",
+   "calc": "Air Force 1 '07, men's, Nov 2026",
+   "fact": "It is named after the US president's plane",
+   "factSource": "https://en.wikipedia.org/wiki/Nike_Air_Force_1"
+  },
+  {
    "id": "pricesfr-33",
    "label": "Longchamp Le Pliage",
    "detail": "The classic folding tote bag, size M",
@@ -530,20 +549,38 @@
    "factSource": "https://en.wikipedia.org/wiki/Longchamp_(company)"
   },
   {
-   "id": "pricesfr-34",
-   "label": "PSG match shirt",
-   "detail": "The version made like the players' own, adult",
-   "value": 159.99,
-   "known": 3,
+   "id": "pricesfr-r28-23",
+   "label": "K-Way jacket",
+   "detail": "The rain jacket that folds into its own pocket",
+   "value": 140,
+   "known": 1,
    "kr": {
     "in": 3,
-    "eu": 3,
+    "eu": 1,
     "us": 3,
-    "fr": 3
+    "fr": 1
    },
-   "source": "https://www.nike.com/fr/w/hommes-paris-saint-germain-maillots-5l6kazaurdiznik1",
-   "fact": "PSG has played its home games at the Parc des Princes since 1974",
-   "factSource": "https://en.wikipedia.org/wiki/Paris_Saint-Germain_FC"
+   "source": "https://k-way.fr/products/vestes-unisexe-le-vrai-4-0-claude-bleu-profond-cobalt-k2123zw-867",
+   "calc": "Le Vrai Claude, regular price; €98 in a late-November offer",
+   "fact": "It was first called En-K, a play on 'en cas', just in case",
+   "factSource": "https://en.wikipedia.org/wiki/K-Way"
+  },
+  {
+   "id": "pricesfr-r28-24",
+   "label": "Aigle Parcours boots",
+   "detail": "The rubber wellington boots from the French maker",
+   "value": 170,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "fr": 2
+   },
+   "source": "https://www.aigle.com/fr/fr/parcours-3-0.html",
+   "calc": "Parcours Endurance, Nov 2026",
+   "fact": "An American, Hiram Hutchinson, founded Aigle in Montargis in 1853",
+   "factSource": "https://en.wikipedia.org/wiki/Aigle_(company)"
   },
   {
    "id": "pricesfr-35",
@@ -562,10 +599,10 @@
    "factSource": "https://en.wikipedia.org/wiki/AirPods_Pro"
   },
   {
-   "id": "pricesfr-36",
-   "label": "SNCF Carte Liberté",
-   "detail": "SNCF's railcard for people who travel often",
-   "value": 349,
+   "id": "pricesfr-r28-25",
+   "label": "Babolat Pure Aero racket",
+   "detail": "The Lyon firm's tennis racket, as used by Nadal",
+   "value": 289.95,
    "known": 3,
    "kr": {
     "in": 3,
@@ -573,23 +610,27 @@
     "us": 3,
     "fr": 3
    },
-   "source": "https://www.sncf-connect.com/carte-avantage",
-   "fact": "With a company Pro contract it costs €299"
+   "source": "https://www.babolat.com/fr/",
+   "calc": "Pure Aero, unstrung, Nov 2026",
+   "fact": "Babolat made the first tennis strings in 1875",
+   "factSource": "https://www.babolat.com/fr/"
   },
   {
-   "id": "pricesfr-37",
-   "label": "Imagine R pass",
-   "detail": "A school year of Paris region travel, for students",
-   "value": 393.3,
-   "known": 3,
+   "id": "pricesfr-r28-26",
+   "label": "Le Creuset casserole",
+   "detail": "The round cast-iron pot, 24 cm",
+   "value": 369,
+   "known": 2,
    "kr": {
     "in": 3,
-    "eu": 3,
+    "eu": 2,
     "us": 3,
-    "fr": 3
+    "fr": 2
    },
-   "source": "https://tzen4.iledefrance-mobilites.fr/en/tarifs-titre-de-transport-en-commun-2026",
-   "fact": "School pupils and university students pay the same price"
+   "source": "https://www.lecreuset.fr/fr_FR/search?q=cocotte%20signature%2024",
+   "calc": "list price, Nov 2026",
+   "fact": "Its first pots were cast in 1925 at Fresnoy-le-Grand",
+   "factSource": "https://en.wikipedia.org/wiki/Le_Creuset"
   },
   {
    "id": "pricesfr-38",
@@ -624,20 +665,21 @@
    "factSource": "https://en.wikipedia.org/wiki/IPad"
   },
   {
-   "id": "pricesfr-40",
-   "label": "PS5 Digital Edition",
-   "detail": "Sony's console without a disc drive",
-   "value": 599.99,
+   "id": "pricesfr-r28-27",
+   "label": "Hermès silk scarf",
+   "detail": "The classic square carré, 90 cm",
+   "value": 580,
    "known": 2,
    "kr": {
-    "in": 2,
+    "in": 3,
     "eu": 2,
     "us": 2,
     "fr": 2
    },
-   "source": "https://blog.fr.playstation.com/2026/03/27/nouveau-changement-de-prix-pour-la-ps5-la-ps5-pro-et-le-lecteur-a-distance-playstation-portal/",
-   "fact": "Without a drive, all its games have to be downloaded",
-   "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
+   "source": "https://www.hermes.com/fr/fr/category/femme/carres-chales-et-echarpes/carres-et-accessoires-de-soie/",
+   "calc": "Carré 90, Nov 2026",
+   "fact": "Hermès began in 1837 as a maker of harnesses for horses",
+   "factSource": "https://en.wikipedia.org/wiki/Herm%C3%A8s"
   },
   {
    "id": "pricesfr-41",
@@ -653,53 +695,6 @@
    },
    "source": "https://blog.fr.playstation.com/2026/03/27/nouveau-changement-de-prix-pour-la-ps5-la-ps5-pro-et-le-lecteur-a-distance-playstation-portal/",
    "fact": "Sony's current European prices began on 2 April 2026"
-  },
-  {
-   "id": "pricesfr-42",
-   "label": "iPhone 17e",
-   "detail": "Apple's lowest-priced new iPhone, 256 GB",
-   "value": 869,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "fr": 2
-   },
-   "source": "https://www.apple.com/fr/shop/buy-iphone/iphone-17e",
-   "fact": "It went on sale on 11 March 2026",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_17e"
-  },
-  {
-   "id": "pricesfr-43",
-   "label": "PlayStation 5 Pro",
-   "detail": "Sony's most powerful console",
-   "value": 899.99,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "fr": 2
-   },
-   "source": "https://blog.fr.playstation.com/2026/03/27/nouveau-changement-de-prix-pour-la-ps5-la-ps5-pro-et-le-lecteur-a-distance-playstation-portal/",
-   "fact": "It cost €799 when it came out in November 2024",
-   "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
-  },
-  {
-   "id": "pricesfr-44",
-   "label": "Navigo pass for a year",
-   "detail": "The annual version of the Paris region pass",
-   "value": 998.8,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3,
-    "fr": 2
-   },
-   "source": "https://tzen4.iledefrance-mobilites.fr/en/tarifs-titre-de-transport-en-commun-2026",
-   "fact": "The senior version costs €544.80 a year"
   },
   {
    "id": "pricesfr-45",
@@ -718,22 +713,6 @@
    "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
   },
   {
-   "id": "pricesfr-46",
-   "label": "iPhone 17 with more storage",
-   "detail": "The standard iPhone with 512 GB",
-   "value": 1369,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "fr": 3
-   },
-   "source": "https://www.apple.com/fr/shop/buy-iphone/iphone-17",
-   "fact": "It's the first non-Pro iPhone with a 120 Hz screen",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
-  },
-  {
    "id": "pricesfr-47",
    "label": "Thermomix TM7",
    "detail": "Vorwerk's cook-and-blend kitchen machine",
@@ -748,22 +727,6 @@
    "source": "https://www.vorwerk.com/fr/fr/s/shop/thermomix-tm7",
    "fact": "Three in four Thermomix machines are made in France",
    "factSource": "https://en.wikipedia.org/wiki/Thermomix"
-  },
-  {
-   "id": "pricesfr-48",
-   "label": "iPhone Duo",
-   "detail": "Apple's foldable iPhone, 256 GB",
-   "value": 2339,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "fr": 2
-   },
-   "source": "https://www.apple.com/fr/shop/buy-iphone/iphone-duo",
-   "fact": "Apple calls it its first foldable iPhone, with two screens",
-   "factSource": "https://www.apple.com/fr/iphone/"
   },
   {
    "id": "pricesfr-49",
@@ -798,42 +761,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Renault_Clio"
   },
   {
-   "id": "pricesfr-51",
-   "label": "Renault Captur",
-   "detail": "Renault's small SUV, cheapest version",
-   "value": 26900,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 3,
-    "fr": 1
-   },
-   "source": "https://www.renault.fr/vehicules-particuliers.html",
-   "fact": "French motoring journalists made it their Car of the Year 2013",
-   "factSource": "https://en.wikipedia.org/wiki/Renault_Captur"
-  },
-  {
-   "id": "pricesfr-52",
-   "label": "Renault Symbioz",
-   "detail": "A longer family version of the Captur",
-   "value": 29900,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "fr": 3
-   },
-   "source": "https://www.renault.fr/vehicules-particuliers.html",
-   "fact": "Its name comes from the Greek word for living together",
-   "factSource": "https://en.wikipedia.org/wiki/Renault_Symbioz"
-  },
-  {
-   "id": "pricesfr-53",
-   "label": "Renault Austral",
-   "detail": "Renault's mid-size SUV, cheapest version",
-   "value": 39900,
+   "id": "pricesfr-r28-28",
+   "label": "Citroën ë-C3",
+   "detail": "Citroën's small electric car, cheapest version",
+   "value": 23300,
    "known": 2,
    "kr": {
     "in": 3,
@@ -841,31 +772,33 @@
     "us": 3,
     "fr": 2
    },
-   "source": "https://www.renault.fr/vehicules-particuliers.html",
-   "fact": "It took over from the Kadjar in 2022",
-   "factSource": "https://en.wikipedia.org/wiki/Renault_Austral"
+   "source": "https://www.automobile-propre.com/voitures/citroen-e-c3-electrique/",
+   "calc": "starting price, page updated Feb 2026",
+   "fact": "Citroën was Europe's first mass producer of cars, from 1919",
+   "factSource": "https://en.wikipedia.org/wiki/Citro%C3%ABn"
   },
   {
-   "id": "pricesfr-54",
-   "label": "Renault Espace",
-   "detail": "Renault's big family car, cheapest version",
-   "value": 46300,
-   "known": 1,
+   "id": "pricesfr-r28-29",
+   "label": "Small electric Peugeot",
+   "detail": "The electric version of Peugeot's best-selling small car",
+   "value": 33600,
+   "known": 2,
    "kr": {
     "in": 3,
-    "eu": 1,
+    "eu": 2,
     "us": 3,
-    "fr": 1
+    "fr": 2
    },
-   "source": "https://www.renault.fr/vehicules-particuliers.html",
-   "fact": "Matra, not Renault, built the first three generations",
-   "factSource": "https://en.wikipedia.org/wiki/Renault_Espace"
+   "source": "https://www.automobile-propre.com/voitures/peugeot-e-208/",
+   "calc": "starting price, page updated May 2026",
+   "fact": "The 208 was voted European Car of the Year 2020",
+   "factSource": "https://en.wikipedia.org/wiki/Peugeot_208"
   },
   {
-   "id": "pricesfr-55",
-   "label": "Toyota Mirai",
-   "detail": "A car that runs on hydrogen",
-   "value": 73000,
+   "id": "pricesfr-r28-30",
+   "label": "Alpine electric hot hatch",
+   "detail": "Alpine's small sporty electric car",
+   "value": 38000,
    "known": 3,
    "kr": {
     "in": 3,
@@ -873,9 +806,27 @@
     "us": 3,
     "fr": 3
    },
-   "source": "https://www.toyota.fr/",
-   "fact": "Mirai is Japanese for future",
-   "factSource": "https://en.wikipedia.org/wiki/Toyota_Mirai"
+   "source": "https://www.automobile-propre.com/voitures/alpine-a290-electrique/",
+   "calc": "starting price, page updated Jul 2025",
+   "fact": "It is built on the same base as the new Renault 5",
+   "factSource": "https://en.wikipedia.org/wiki/Alpine_A290"
+  },
+  {
+   "id": "pricesfr-r28-31",
+   "label": "Tesla Model Y",
+   "detail": "Tesla's electric family SUV, cheapest version",
+   "value": 40990,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1,
+    "fr": 2
+   },
+   "source": "https://www.automobile-propre.com/voitures/tesla-model-y/",
+   "calc": "starting price, page updated Jun 2026",
+   "fact": "It was the world's best-selling car of 2023",
+   "factSource": "https://en.wikipedia.org/wiki/Tesla_Model_Y"
   },
   {
    "id": "pricesfr-56",
@@ -907,54 +858,6 @@
    },
    "source": "https://www.porsche.com/france/models/911/",
    "fact": "Peugeot's claim to names like 901 is why the car is called 911",
-   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
-  },
-  {
-   "id": "pricesfr-58",
-   "label": "Porsche Carrera GTS",
-   "detail": "A sharper, faster version of the 911",
-   "value": 182100,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "fr": 3
-   },
-   "source": "https://www.porsche.com/france/models/911/",
-   "fact": "Porsche built its millionth 911 in May 2017",
-   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
-  },
-  {
-   "id": "pricesfr-59",
-   "label": "Porsche GT3",
-   "detail": "Track-focused version of the 911",
-   "value": 215900,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2,
-    "fr": 3
-   },
-   "source": "https://www.porsche.com/france/models/911/",
-   "fact": "The first GT3 came out in 1999",
-   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
-  },
-  {
-   "id": "pricesfr-60",
-   "label": "Porsche Turbo S",
-   "detail": "The top turbocharged 911 coupé",
-   "value": 275400,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2,
-    "fr": 2
-   },
-   "source": "https://www.porsche.com/france/models/911/",
-   "fact": "Porsche's first turbocharged 911 arrived in 1975",
    "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
   }
  ]

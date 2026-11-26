@@ -10,7 +10,7 @@
   "sig": 4,
   "compactFrom": 1000000
  },
- "scope": "Prices in Japan, Nov 2026, with tax",
+ "scope": "Prices in Japan, Nov 2026",
  "only": [
   "jp"
  ],
@@ -18,42 +18,61 @@
  "added": "2026-11-27",
  "cards": [
   {
-   "id": "pricesjp-1",
-   "label": "Postcard stamp",
-   "detail": "Japan Post, an ordinary postcard sent within Japan",
-   "value": 85,
+   "id": "pricesjp-r28-1",
+   "label": "Umaibō",
+   "detail": "Yaokin's puffed corn stick snack, one stick",
+   "value": 16,
    "known": 1,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
+    "in": 3,
+    "eu": 3,
+    "us": 3,
     "jp": 1
    },
-   "source": "https://www.post.japanpost.jp/send/domestic/charge/list/one_two.html",
-   "fact": "Japan's postcards date from 1873; privately made ones were allowed only in 1900",
-   "factSource": "https://ja.wikipedia.org/wiki/郵便はがき"
+   "source": "https://financial-field.com/living/entry-425634",
+   "calc": "maker's ¥15 plus 8% tax, 2025 to 2026",
+   "fact": "Flavours run from mentaiko and takoyaki to cocoa and caramel",
+   "factSource": "https://en.wikipedia.org/wiki/Umaibō"
   },
   {
-   "id": "pricesjp-2",
-   "label": "Stamp for a standard letter",
-   "detail": "Japan Post, a standard envelope up to 50 g",
+   "id": "pricesjp-r28-2",
+   "label": "Hama Sushi plate",
+   "detail": "Two pieces of nigiri at the conveyor-belt chain",
    "value": 110,
-   "known": 1,
+   "known": 3,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "jp": 1
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 3
    },
-   "source": "https://www.post.japanpost.jp/send/domestic/charge/list/one_two.html",
-   "fact": "Maejima Hisoka, founder of Japan's post, coined its word for stamp: kitte",
-   "factSource": "https://en.wikipedia.org/wiki/Maejima_Hisoka"
+   "source": "https://www.hamazushi.com/menu/",
+   "calc": "standard plate, tax included, Nov 2026",
+   "fact": "It belongs to Zensho, which also owns the Sukiya beef-bowl chain",
+   "factSource": "https://en.wikipedia.org/wiki/Zensho"
   },
   {
-   "id": "pricesjp-3",
-   "label": "Reply-paid postcard",
-   "detail": "Japan Post double card: one half comes back",
-   "value": 170,
+   "id": "pricesjp-r28-3",
+   "label": "7-Eleven coffee",
+   "detail": "A regular hot Seven Café coffee from the counter machine",
+   "value": 140,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 1
+   },
+   "source": "https://www.sej.co.jp/products/a/sevencafe/",
+   "calc": "regular cup, tax included, Nov 2026",
+   "fact": "Japan has about 21,600 7-Elevens, a quarter of all those in the world",
+   "factSource": "https://en.wikipedia.org/wiki/7-Eleven"
+  },
+  {
+   "id": "pricesjp-r28-4",
+   "label": "Tokyo Metro ride",
+   "detail": "One adult paper ticket for the shortest trips",
+   "value": 180,
    "known": 2,
    "kr": {
     "in": 3,
@@ -61,9 +80,10 @@
     "us": 3,
     "jp": 2
    },
-   "source": "https://www.post.japanpost.jp/send/domestic/charge/list/one_two.html",
-   "fact": "Japan Post delivers cards marked nengajō on New Year's Day itself",
-   "factSource": "https://en.wikipedia.org/wiki/Nengajō"
+   "source": "https://www.tokyometro.jp/ticket/types/regular/index.html",
+   "calc": "adult ticket, Nov 2026; ¥178 by IC card",
+   "fact": "Its Ginza Line, opened in 1927, is the oldest subway line in Asia",
+   "factSource": "https://en.wikipedia.org/wiki/Ginza_Line"
   },
   {
    "id": "pricesjp-4",
@@ -82,20 +102,21 @@
    "factSource": "https://en.wikipedia.org/wiki/Mister_Donut"
   },
   {
-   "id": "pricesjp-5",
-   "label": "Click Post",
-   "detail": "Japan Post's online-paid small parcel, A4 and 3 cm",
-   "value": 240,
-   "known": 2,
+   "id": "pricesjp-r28-5",
+   "label": "Lawson Premium Roll Cake",
+   "detail": "Lawson's own cream-filled sponge roll, eaten with a spoon",
+   "value": 214,
+   "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "jp": 2
+    "jp": 3
    },
-   "source": "https://clickpost.jp/",
-   "fact": "Click Post began in 2014 as a Yahoo and Japan Post idea for auction sellers",
-   "factSource": "https://ja.wikipedia.org/wiki/クリックポスト"
+   "source": "https://www.lawson.co.jp/recommend/original/dessert/",
+   "calc": "tax included, Nov 2026",
+   "fact": "Lawson began in 1939 as a dairy owner's store in Ohio, USA",
+   "factSource": "https://en.wikipedia.org/wiki/Lawson_(store)"
   },
   {
    "id": "pricesjp-6",
@@ -112,6 +133,40 @@
    "source": "https://www.family.co.jp/goods/friedfoods.html",
    "fact": "FamilyMart's famous entry chime was first written for Panasonic in 1978",
    "factSource": "https://en.wikipedia.org/wiki/FamilyMart"
+  },
+  {
+   "id": "pricesjp-r28-6",
+   "label": "Cup Noodle",
+   "detail": "Nissin's original instant noodles in a cup, regular size",
+   "value": 268,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "jp": 1
+   },
+   "source": "https://www.pricey.jp/web/articles/4931",
+   "calc": "maker's ¥248 plus 8% tax, since April 2026",
+   "fact": "Momofuku Ando invented instant noodles 13 years before the cup version",
+   "factSource": "https://en.wikipedia.org/wiki/Cup_Noodles"
+  },
+  {
+   "id": "pricesjp-r28-7",
+   "label": "Kamakura Great Buddha",
+   "detail": "One adult's entry to Kōtoku-in temple",
+   "value": 300,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 2
+   },
+   "source": "https://www.kotoku-in.jp/",
+   "calc": "adult entry, Nov 2026",
+   "fact": "It has sat in the open air since a tsunami washed its hall away in 1498",
+   "factSource": "https://en.wikipedia.org/wiki/Kōtoku-in"
   },
   {
    "id": "pricesjp-7",
@@ -146,22 +201,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Christmas_in_Japan"
   },
   {
-   "id": "pricesjp-9",
-   "label": "Yu-Packet",
-   "detail": "Japan Post small parcel up to 3 cm thick",
-   "value": 360,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "jp": 2
-   },
-   "source": "https://www.post.japanpost.jp/send/domestic/charge/list/parcel.html",
-   "fact": "The 〒 postal mark, a stylised katakana te, has been used since 1887",
-   "factSource": "https://en.wikipedia.org/wiki/Postage_stamps_and_postal_history_of_Japan"
-  },
-  {
    "id": "pricesjp-10",
    "label": "Teriyaki McBurger",
    "detail": "McDonald's Japan pork patty in teriyaki sauce",
@@ -178,20 +217,21 @@
    "factSource": "https://en.wikipedia.org/wiki/McDonald's_Japan"
   },
   {
-   "id": "pricesjp-11",
-   "label": "Letter Pack Light",
-   "detail": "Japan Post A4 envelope, delivered to the mailbox",
-   "value": 430,
-   "known": 1,
+   "id": "pricesjp-r28-8",
+   "label": "Starbucks drip coffee, Tall",
+   "detail": "Starbucks Japan's brewed coffee in the middle size",
+   "value": 455,
+   "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "jp": 1
+    "jp": 3
    },
-   "source": "https://www.post.japanpost.jp/service/send/domestic/mail/letterpack/",
-   "fact": "The Light comes in a blue envelope; its sister, Letter Pack Plus, is red",
-   "factSource": "https://ja.wikipedia.org/wiki/レターパック"
+   "source": "https://product.starbucks.co.jp/beverage/espresso/4524785000018/",
+   "calc": "tax included, most shops, Nov 2026",
+   "fact": "In 1996 Tokyo got the first Starbucks outside North America",
+   "factSource": "https://en.wikipedia.org/wiki/Starbucks"
   },
   {
    "id": "pricesjp-12",
@@ -242,6 +282,74 @@
    "factSource": "https://en.wikipedia.org/wiki/Sentō"
   },
   {
+   "id": "pricesjp-r28-9",
+   "label": "Gindaco takoyaki",
+   "detail": "Eight octopus balls from the chain, to take away",
+   "value": 702,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 3
+   },
+   "source": "https://www.gindaco.com/menu/",
+   "calc": "8 pieces to take away, tax included; ¥715 eaten in",
+   "fact": "Osaka street vendor Tomekichi Endo is credited with inventing takoyaki",
+   "factSource": "https://en.wikipedia.org/wiki/Takoyaki"
+  },
+  {
+   "id": "pricesjp-r28-10",
+   "label": "Tōdai-ji Great Buddha Hall",
+   "detail": "One adult's entry to the hall in Nara",
+   "value": 800,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 2
+   },
+   "source": "https://www.todaiji.or.jp/information/haikan/",
+   "calc": "adult entry, Nov 2026",
+   "fact": "Until 1998, its hall was the world's largest wooden building",
+   "factSource": "https://en.wikipedia.org/wiki/Tōdai-ji"
+  },
+  {
+   "id": "pricesjp-r28-11",
+   "label": "Shiroi Koibito",
+   "detail": "Ishiya's white-chocolate biscuits from Hokkaido, box of 9",
+   "value": 864,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 2
+   },
+   "source": "https://shop.ishiya.co.jp/products/shiroikoibito_9",
+   "calc": "box of 9, tax included, Nov 2026",
+   "fact": "Its name comes from the founder's quip: 'It has started snowing white lovers'",
+   "factSource": "https://en.wikipedia.org/wiki/Shiroi_Koibito"
+  },
+  {
+   "id": "pricesjp-r28-12",
+   "label": "Akafuku",
+   "detail": "Ise's rice cakes under sweet bean paste, box of 8",
+   "value": 900,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 3
+   },
+   "source": "https://www.akafuku.co.jp/product/",
+   "calc": "box of 8, Nov 2026",
+   "fact": "Founded in 1707, the shop began as a teahouse for pilgrims to Ise",
+   "factSource": "https://en.wikipedia.org/wiki/Akafuku"
+  },
+  {
    "id": "pricesjp-15",
    "label": "Ghibli Museum ticket",
    "detail": "One adult, the animation studio's museum in Mitaka",
@@ -258,20 +366,21 @@
    "factSource": "https://en.wikipedia.org/wiki/Ghibli_Museum"
   },
   {
-   "id": "pricesjp-16",
-   "label": "Spotify Premium",
-   "detail": "One month for one person",
-   "value": 1080,
-   "known": 1,
+   "id": "pricesjp-r28-13",
+   "label": "Tokyo Banana",
+   "detail": "Banana-cream sponge cakes, box of 8",
+   "value": 1188,
+   "known": 2,
    "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "jp": 1
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 2
    },
-   "source": "https://www.spotify.com/jp/premium/",
-   "fact": "Spotify came to Japan in 2016, and at first you needed an invitation",
-   "factSource": "https://ja.wikipedia.org/wiki/Spotify"
+   "source": "https://www.tokyobanana.jp/",
+   "calc": "box of 8, tax included, Nov 2026",
+   "fact": "It was the first Tokyo souvenir sweet with 'Tokyo' in its name",
+   "factSource": "https://en.wikipedia.org/wiki/Tokyo_Banana"
   },
   {
    "id": "pricesjp-17",
@@ -306,6 +415,57 @@
    "factSource": "https://en.wikipedia.org/wiki/Tokyo_Tower"
   },
   {
+   "id": "pricesjp-r28-14",
+   "label": "Nikkō Tōshō-gū",
+   "detail": "One adult's entry to the shrine of Tokugawa Ieyasu",
+   "value": 1600,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 3
+   },
+   "source": "https://www.toshogu.jp/pages/25/",
+   "calc": "adult entry, Nov 2026",
+   "fact": "Its stable bears the famous carving of the three wise monkeys",
+   "factSource": "https://en.wikipedia.org/wiki/Nikkō_Tōshō-gū"
+  },
+  {
+   "id": "pricesjp-r28-15",
+   "label": "Tokyo Skytree",
+   "detail": "One adult up to the 350 m Tembo Deck, booked online",
+   "value": 1800,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 2
+   },
+   "source": "https://www.tokyo-skytree.jp/ticket/",
+   "calc": "lowest online price, Nov 2026; more on busy days and at the counter",
+   "fact": "At 634 m, it is the tallest tower in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Tokyo_Skytree"
+  },
+  {
+   "id": "pricesjp-r28-16",
+   "label": "Churaumi Aquarium",
+   "detail": "One adult at Okinawa's big aquarium",
+   "value": 2180,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 2
+   },
+   "source": "https://churaumi.okinawa/guide/info/",
+   "calc": "adult entry, Nov 2026",
+   "fact": "Its Kuroshio Sea tank, home to whale sharks, was once the world's largest",
+   "factSource": "https://en.wikipedia.org/wiki/Okinawa_Churaumi_Aquarium"
+  },
+  {
    "id": "pricesjp-19",
    "label": "Himeji Castle ticket",
    "detail": "One adult visitor from outside Himeji",
@@ -322,26 +482,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Himeji_Castle"
   },
   {
-   "id": "pricesjp-20",
-   "label": "Tokyo Tower Top Deck Tour",
-   "detail": "One adult at the counter, up to the top deck",
-   "value": 3500,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "jp": 2
-   },
-   "source": "https://www.tokyotower.co.jp/fee/",
-   "fact": "At night the tower glows warm orange in winter and cool white in summer",
-   "factSource": "https://en.wikipedia.org/wiki/Tokyo_Tower"
-  },
-  {
-   "id": "pricesjp-21",
-   "label": "Mount Fuji Yoshida Trail fee",
-   "detail": "Paid by each climber on the Yamanashi side",
-   "value": 4000,
+   "id": "pricesjp-r28-17",
+   "label": "Rice, 5 kg bag",
+   "detail": "A bag of rice, average across Japan's supermarkets",
+   "value": 2747,
    "known": 1,
    "kr": {
     "in": 3,
@@ -349,9 +493,10 @@
     "us": 3,
     "jp": 1
    },
-   "source": "https://www.pref.yamanashi.jp/fujisan/annzenn/documents/r8fujitozan.html",
-   "fact": "Climbers often hike overnight to greet the sunrise at the top, called goraikō",
-   "factSource": "https://en.wikipedia.org/wiki/Mount_Fuji"
+   "source": "https://news.web.nhk/newsweb/na/nd-20261113de75624",
+   "calc": "farm ministry survey, week of 2 to 8 Nov 2026, tax included",
+   "fact": "Koshihikari, among Japan's most grown rice varieties, was bred in Fukui",
+   "factSource": "https://en.wikipedia.org/wiki/Koshihikari"
   },
   {
    "id": "pricesjp-22",
@@ -370,6 +515,23 @@
    "factSource": "https://en.wikipedia.org/wiki/AirTag"
   },
   {
+   "id": "pricesjp-r28-18",
+   "label": "Gunkanjima cruise",
+   "detail": "Boat trip landing on Battleship Island, one adult",
+   "value": 6000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 3
+   },
+   "source": "https://www.gunkanjima-concierge.com/",
+   "calc": "weekends and holidays; ¥5,500 on weekdays",
+   "fact": "In 1959, 5,259 people lived on the tiny 6.3-hectare island",
+   "factSource": "https://en.wikipedia.org/wiki/Hashima_Island"
+  },
+  {
    "id": "pricesjp-23",
    "label": "Hakone Freepass",
    "detail": "Two days of trains, boats and buses from Shinjuku",
@@ -386,58 +548,27 @@
    "factSource": "https://en.wikipedia.org/wiki/Lake_Ashi"
   },
   {
-   "id": "pricesjp-24",
-   "label": "Eiken Grade 2 test",
-   "detail": "Fee for one English exam, main venue",
-   "value": 9000,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "jp": 1
-   },
-   "source": "https://www.eiken.or.jp/eiken/schedule/examinee/03/",
-   "fact": "Over 100 million people have taken the Eiken since it began in 1963",
-   "factSource": "https://en.wikipedia.org/wiki/STEP_Eiken"
-  },
-  {
-   "id": "pricesjp-25",
-   "label": "10-year passport",
-   "detail": "The fee for an adult applying at a counter",
-   "value": 9300,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "jp": 1
-   },
-   "source": "https://www.pref.kanagawa.jp/docs/h6d/passport/fee.html",
-   "fact": "Japan's first recorded passport went to an acrobat bound for Paris in 1866",
-   "factSource": "https://en.wikipedia.org/wiki/Japanese_passport"
-  },
-  {
-   "id": "pricesjp-26",
-   "label": "Switch 2 Pro Controller",
-   "detail": "Nintendo's full-size controller for the console",
-   "value": 9980,
+   "id": "pricesjp-r28-19",
+   "label": "Uniqlo Ultra Light Down",
+   "detail": "Uniqlo's packable down jacket",
+   "value": 7990,
    "known": 2,
    "kr": {
-    "in": 2,
+    "in": 3,
     "eu": 2,
     "us": 2,
     "jp": 2
    },
-   "source": "https://www.nintendo.com/jp/hardware/switch2/accessories/index.html",
-   "fact": "It adds a headphone jack and two grip buttons you can set up yourself",
-   "factSource": "https://en.wikipedia.org/wiki/Nintendo_Switch_2"
+   "source": "https://www.uniqlo.com/jp/ja/products/E470067-000",
+   "calc": "regular price, Nov 2026",
+   "fact": "Uniqlo began in 1984 as Unique Clothing Warehouse, a shop in Hiroshima",
+   "factSource": "https://en.wikipedia.org/wiki/Fast_Retailing"
   },
   {
-   "id": "pricesjp-27",
-   "label": "Eiken Grade 1 test",
-   "detail": "Fee for the top level of the English exam",
-   "value": 12400,
+   "id": "pricesjp-r28-20",
+   "label": "Japan football shirt",
+   "detail": "Samurai Blue home replica for the World Cup",
+   "value": 13200,
    "known": 2,
    "kr": {
     "in": 3,
@@ -445,57 +576,44 @@
     "us": 3,
     "jp": 2
    },
-   "source": "https://www.eiken.or.jp/eiken/schedule/examinee/03/",
-   "fact": "About 400 colleges in the US and Canada accept Eiken grades from new students",
-   "factSource": "https://en.wikipedia.org/wiki/STEP_Eiken"
+   "source": "https://www.goal.com/jp/%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9/japan-national-team-new-kit-uniform-price-and-release-2026/bltdf34933c6d16df5e",
+   "calc": "short-sleeved replica, list price since Nov 2025",
+   "fact": "Japan has qualified for every World Cup since 1998",
+   "factSource": "https://en.wikipedia.org/wiki/Japan_national_football_team"
   },
   {
-   "id": "pricesjp-28",
-   "label": "National pension",
-   "detail": "One month's contribution to the basic pension",
-   "value": 17920,
+   "id": "pricesjp-r28-21",
+   "label": "Shinkansen, Tokyo to Osaka",
+   "detail": "Nozomi reserved seat, one adult, one way",
+   "value": 14720,
    "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "jp": 1
-   },
-   "source": "https://www.nenkin.go.jp/service/kokunen/hokenryo/hokenryo.html",
-   "fact": "Japan has covered every resident with a national pension since 1961",
-   "factSource": "https://en.wikipedia.org/wiki/National_Pension_(Japan)"
-  },
-  {
-   "id": "pricesjp-29",
-   "label": "AirPods 5",
-   "detail": "Apple's basic wireless earbuds",
-   "value": 23800,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "jp": 1
-   },
-   "source": "https://www.apple.com/jp/shop/buy-airpods/airpods-4",
-   "fact": "The first AirPods were unveiled in 2016, alongside the iPhone 7",
-   "factSource": "https://en.wikipedia.org/wiki/AirPods"
-  },
-  {
-   "id": "pricesjp-30",
-   "label": "Apple Watch SE 3",
-   "detail": "Apple's lower-priced smartwatch",
-   "value": 41800,
-   "known": 2,
    "kr": {
     "in": 2,
     "eu": 2,
     "us": 2,
-    "jp": 2
+    "jp": 1
    },
-   "source": "https://www.apple.com/jp/shop/buy-watch/apple-watch",
-   "fact": "The first Apple Watch came out in 2015 and soon led all wearables in sales",
-   "factSource": "https://en.wikipedia.org/wiki/Apple_Watch"
+   "source": "https://www.westjr.co.jp/press/article/2026/10/16/items/261016_00_press_shinkansen_ryoukin.pdf",
+   "calc": "fare to Shin-Osaka in Nov 2026; due to change in July 2027",
+   "fact": "The world's first high-speed line, it opened just before the 1964 Olympics",
+   "factSource": "https://en.wikipedia.org/wiki/Tōkaidō_Shinkansen"
+  },
+  {
+   "id": "pricesjp-r28-22",
+   "label": "Montbell down jacket",
+   "detail": "Montbell's Superior Down Jacket for men",
+   "value": 19500,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 3
+   },
+   "source": "https://webshop.montbell.jp/goods/disp.php?product_id=1101661",
+   "calc": "tax included, Nov 2026",
+   "fact": "Founded in Osaka in 1975, it also makes Wanpack, a light school backpack",
+   "factSource": "https://ja.wikipedia.org/wiki/モンベル"
   },
   {
    "id": "pricesjp-31",
@@ -562,22 +680,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Nintendo"
   },
   {
-   "id": "pricesjp-35",
-   "label": "Switch 2, multilingual",
-   "detail": "The same console with every language",
-   "value": 69980,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "jp": 2
-   },
-   "source": "https://www.nintendo.com/jp/hardware/switch2/lineup/index.html",
-   "fact": "Over 3.5 million Switch 2s sold in four days, Nintendo's fastest ever",
-   "factSource": "https://en.wikipedia.org/wiki/Nintendo_Switch_2"
-  },
-  {
    "id": "pricesjp-36",
    "label": "Apple Watch Series 12",
    "detail": "Apple's main smartwatch, cheapest version",
@@ -610,68 +712,21 @@
    "factSource": "https://ja.wikipedia.org/wiki/土屋鞄製造所"
   },
   {
-   "id": "pricesjp-38",
-   "label": "Japan Rail Pass, 14 days",
-   "detail": "Two weeks of JR trains for visitors, bought online",
-   "value": 80000,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "jp": 2
-   },
-   "source": "https://japanrailpass.net/en/purchase/price/",
-   "fact": "The pass even covers JR's ferry across to the island of Miyajima",
-   "factSource": "https://en.wikipedia.org/wiki/Japan_Rail_Pass"
-  },
-  {
-   "id": "pricesjp-39",
-   "label": "AirPods Max 2",
-   "detail": "Apple's over-ear headphones",
-   "value": 89800,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "jp": 2
-   },
-   "source": "https://www.apple.com/jp/shop/buy-airpods/airpods-4",
-   "fact": "It has a Digital Crown, the same kind of dial as on the Apple Watch",
-   "factSource": "https://en.wikipedia.org/wiki/AirPods_Max"
-  },
-  {
-   "id": "pricesjp-40",
-   "label": "Japan Rail Pass, 21 days",
-   "detail": "Three weeks of JR trains for visitors, bought online",
-   "value": 100000,
-   "known": 2,
+   "id": "pricesjp-r28-23",
+   "label": "Panasonic ViVi e-bike",
+   "detail": "Panasonic's electric-assist city bike, basic model",
+   "value": 128000,
+   "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "jp": 2
+    "jp": 3
    },
-   "source": "https://japanrailpass.net/en/purchase/price/",
-   "fact": "If your pass runs out mid-ride, you may stay on until you get off",
-   "factSource": "https://en.wikipedia.org/wiki/Japan_Rail_Pass"
-  },
-  {
-   "id": "pricesjp-41",
-   "label": "PS5 Pro",
-   "detail": "Sony's most powerful console",
-   "value": 137980,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "jp": 2
-   },
-   "source": "https://www.playstation.com/ja-jp/ps5/buy-now/",
-   "fact": "PlayStation began as a CD add-on Sony was building for a Nintendo console",
-   "factSource": "https://en.wikipedia.org/wiki/PlayStation_(console)"
+   "source": "https://cycle.panasonic.com/products/",
+   "calc": "maker's price for the ViVi SX, Nov 2026",
+   "fact": "Japan launched e-assist bikes in 1994; Yamaha sold 30,000 by mid-year",
+   "factSource": "https://en.wikipedia.org/wiki/Electric_bicycle"
   },
   {
    "id": "pricesjp-42",
@@ -687,22 +742,6 @@
    },
    "source": "https://www.apple.com/jp/iphone-17/",
    "fact": "Steve Jobs unveiled the very first iPhone on 9 January 2007",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone"
-  },
-  {
-   "id": "pricesjp-43",
-   "label": "iPhone 18 Pro",
-   "detail": "Apple's Pro phone, 256 GB",
-   "value": 219800,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "jp": 1
-   },
-   "source": "https://www.apple.com/jp/shop/buy-iphone",
-   "fact": "More than three billion iPhones had been sold by July 2025",
    "factSource": "https://en.wikipedia.org/wiki/IPhone"
   },
   {
@@ -722,20 +761,21 @@
    "factSource": "https://en.wikipedia.org/wiki/Honda_Super_Cub"
   },
   {
-   "id": "pricesjp-45",
-   "label": "University of Tokyo, a year",
-   "detail": "Undergraduate tuition for students starting now",
-   "value": 642960,
-   "known": 1,
+   "id": "pricesjp-r28-24",
+   "label": "Kawasaki Ninja",
+   "detail": "Kawasaki's 400 cc sports motorbike",
+   "value": 814000,
+   "known": 3,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "jp": 1
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "jp": 3
    },
-   "source": "https://www.u-tokyo.ac.jp/content/400247072.pdf",
-   "fact": "Its famous Red Gate, Akamon, was built in 1827, 50 years before the university",
-   "factSource": "https://en.wikipedia.org/wiki/University_of_Tokyo"
+   "source": "https://www.kawasaki-motors.com/ja-jp/motorcycle/ninja/sport/ninja-400",
+   "calc": "maker's price, 2027 model",
+   "fact": "The Ninja family began with the GPZ900R of 1984",
+   "factSource": "https://en.wikipedia.org/wiki/Kawasaki_GPZ900R"
   },
   {
    "id": "pricesjp-46",
@@ -753,52 +793,21 @@
    "fact": "Its dial recalls Nagano's months of winter snow, where Spring Drive is made"
   },
   {
-   "id": "pricesjp-47",
-   "label": "Suzuki Spacia",
-   "detail": "Tall kei car with sliding doors, cheapest version",
-   "value": 1530100,
-   "known": 1,
+   "id": "pricesjp-r28-25",
+   "label": "Daihatsu Tanto",
+   "detail": "Tall kei car with a pillar-free sliding side",
+   "value": 1496000,
+   "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "jp": 1
+    "jp": 3
    },
-   "source": "https://www.suzuki.co.jp/car/spacia/",
-   "fact": "Mazda sells the same car under its own name, the Flair Wagon",
-   "factSource": "https://en.wikipedia.org/wiki/Suzuki_Spacia"
-  },
-  {
-   "id": "pricesjp-48",
-   "label": "Suzuki Hustler",
-   "detail": "Boxy kei crossover, cheapest version",
-   "value": 1599400,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "jp": 1
-   },
-   "source": "https://www.suzuki.co.jp/car/hustler/",
-   "fact": "The Hustler borrows its name from an old two-stroke Suzuki motorbike",
-   "factSource": "https://en.wikipedia.org/wiki/Suzuki_Hustler"
-  },
-  {
-   "id": "pricesjp-49",
-   "label": "Suzuki Swift",
-   "detail": "Small hatchback, cheapest version",
-   "value": 1727000,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 2,
-    "us": 3,
-    "jp": 1
-   },
-   "source": "https://www.suzuki.co.jp/car/swift/",
-   "fact": "Cristiano Ronaldo starred in the Swift's 2005 launch ads in Europe",
-   "factSource": "https://en.wikipedia.org/wiki/Suzuki_Swift"
+   "source": "https://www.daihatsu.co.jp/lineup/tanto/",
+   "calc": "entry version, tax included, Nov 2026",
+   "fact": "Its name means 'so much' in Spanish and Portuguese",
+   "factSource": "https://en.wikipedia.org/wiki/Daihatsu_Tanto"
   },
   {
    "id": "pricesjp-50",
@@ -833,20 +842,38 @@
    "factSource": "https://en.wikipedia.org/wiki/Suzuki_Jimny"
   },
   {
-   "id": "pricesjp-52",
-   "label": "Honda Freed",
-   "detail": "Compact people carrier, cheapest version",
-   "value": 2673000,
-   "known": 1,
+   "id": "pricesjp-r28-26",
+   "label": "Nissan Note",
+   "detail": "Small hybrid hatchback, entry version",
+   "value": 2399100,
+   "known": 2,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "jp": 1
+    "jp": 2
    },
-   "source": "https://www.honda.co.jp/FREED/",
-   "fact": "The Freed was crowned Japan Car of the Year for 2024–2025",
-   "factSource": "https://en.wikipedia.org/wiki/Honda_Freed"
+   "source": "https://www3.nissan.co.jp/vehicles/new/note.html",
+   "calc": "entry version, tax included, Nov 2026",
+   "fact": "Its e-Power engine only charges the battery; a motor turns the wheels",
+   "factSource": "https://en.wikipedia.org/wiki/Nissan_Note"
+  },
+  {
+   "id": "pricesjp-r28-27",
+   "label": "Toyota Prius",
+   "detail": "Hybrid hatchback, entry version",
+   "value": 2796200,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "jp": 2
+   },
+   "source": "https://carview.yahoo.co.jp/news/detail/30ffc4c97969ba4c19de7fa956672a4a39e59a58/",
+   "calc": "entry version after the July 2026 update, tax included",
+   "fact": "It was the first mass-produced hybrid, on sale in Japan from 1997",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Prius"
   },
   {
    "id": "pricesjp-53",
@@ -865,54 +892,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Mazda_MX-5"
   },
   {
-   "id": "pricesjp-54",
-   "label": "Mazda CX-5",
-   "detail": "Mid-size SUV, cheapest version",
-   "value": 3300000,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2,
-    "jp": 1
-   },
-   "source": "https://www.mazda.co.jp/cars/cx-5/grade/",
-   "fact": "Just after its 2012 launch, its monthly sales ran eight times the forecast",
-   "factSource": "https://en.wikipedia.org/wiki/Mazda_CX-5"
-  },
-  {
-   "id": "pricesjp-55",
-   "label": "Lexus LBX",
-   "detail": "Lexus's smallest SUV, cheapest version",
-   "value": 4450000,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "jp": 2
-   },
-   "source": "https://lexus.jp/models/lbx/",
-   "fact": "It's called LBX, not BX, to avoid a trademark clash with Citroën",
-   "factSource": "https://en.wikipedia.org/wiki/Lexus_LBX"
-  },
-  {
-   "id": "pricesjp-56",
-   "label": "Mazda CX-80",
-   "detail": "Three-row SUV, cheapest version",
-   "value": 4781700,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "jp": 2
-   },
-   "source": "https://www.mazda.co.jp/cars/cx-80/grade/",
-   "fact": "Mazda began in 1920 as a cork-making factory",
-   "factSource": "https://en.wikipedia.org/wiki/Mazda"
-  },
-  {
    "id": "pricesjp-57",
    "label": "Lexus RX",
    "detail": "Mid-size luxury SUV, cheapest version",
@@ -929,52 +908,21 @@
    "factSource": "https://en.wikipedia.org/wiki/Lexus_RX"
   },
   {
-   "id": "pricesjp-58",
-   "label": "Lexus LS",
-   "detail": "Lexus's flagship saloon, cheapest version",
-   "value": 14140000,
-   "known": 2,
+   "id": "pricesjp-r28-28",
+   "label": "Porsche Carrera",
+   "detail": "The 911 Carrera, Porsche's rear-engined sports car",
+   "value": 18840000,
+   "known": 3,
    "kr": {
-    "in": 3,
+    "in": 2,
     "eu": 2,
     "us": 2,
-    "jp": 2
+    "jp": 3
    },
-   "source": "https://lexus.jp/models/ls/",
-   "fact": "The very first Lexus was an LS, developed by 1,400 engineers over 5 years",
-   "factSource": "https://en.wikipedia.org/wiki/Lexus_LS"
-  },
-  {
-   "id": "pricesjp-59",
-   "label": "Lexus LX",
-   "detail": "Lexus's big off-road SUV, cheapest version",
-   "value": 15600000,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2,
-    "jp": 2
-   },
-   "source": "https://lexus.jp/models/lx/",
-   "fact": "Lexus's first SUV, the LX started life closely based on a Land Cruiser",
-   "factSource": "https://en.wikipedia.org/wiki/Lexus_LX"
-  },
-  {
-   "id": "pricesjp-60",
-   "label": "Lexus LM Executive",
-   "detail": "Four-seat luxury people carrier",
-   "value": 20300000,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "jp": 2
-   },
-   "source": "https://lexus.jp/models/lm/",
-   "fact": "Lexus wasn't sold as a brand in Japan until 2005, 16 years after its debut",
-   "factSource": "https://en.wikipedia.org/wiki/Lexus"
+   "source": "https://www.porsche.com/japan/jp/models/911/",
+   "calc": "base model, 2027 model year, Nov 2026",
+   "fact": "German fans call it the Neunelfer, 'nine-eleven'",
+   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
   }
  ]
 }

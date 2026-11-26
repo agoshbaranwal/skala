@@ -542,11 +542,19 @@ def sheets():
             sheet.save(os.path.join(CACHE, "sheets", "%s%s-%d.png" % ("new-" if since else "", did, k // per + 1)))
     print("sheets for", len(by), "categories:", ", ".join("%s %d" % (d, len(x)) for d, x in sorted(by.items())))
 
+_live = None
+def live_cards():
+    """Every card some category has now (retired ones too): a card a category dropped (an old id of a rebuilt deck)
+    holds no picture and shares none (Round 28: sugar-v2's cards kept sugar-v3's pictures from showing)."""
+    global _live
+    if _live is None: _live = {c["id"] for d in load_decks().values() for c in d["cards"]}
+    return _live
+
 def shared_files(found):
     """Cards of one category whose pages share a picture ("Fridge" and "Home freezer"): a pair could show it twice."""
-    seen = {}
+    seen, live = {}, live_cards()
     for cid, v in found.items():
-        if v.get("file"): seen.setdefault((v["deck"], v["file"]), []).append(cid)
+        if v.get("file") and cid in live: seen.setdefault((v["deck"], v["file"]), []).append(cid)
     return {c for ids in seen.values() if len(ids) > 1 for c in ids}
 
 def credits():
@@ -938,13 +946,12 @@ def check_download(path, kind, label, did, group=False):
             if fs[0] / sq < 0.02: return "the face is too small (%.3f of the square)" % (fs[0] / sq)
             if len(fs) > 1 and fs[1] > 0.45 * fs[0]: return "another face as big"
     tx = [t for t in v.get("text") or [] if t[1] >= 0.5 and len(re.sub(r"\W", "", t[0])) >= 3]
-    if kind == "company":  # a brand's own tile: its name in view reads as an endorsement (Round 27's eye rule)
-        lw = {x for x in words(label) if len(x) >= 3}
-        seen = words(" ".join(t[0] for t in tx))
-        if lw & seen: return "the brand's name shows: " + ", ".join(sorted(lw & seen))
+    # Round 27 turned a brand's tile down when its name showed (an endorsement); Round 28 (his "fill all up"): a brand's
+    # own product or shop with its name on IS the brand, and a product's packaging is the product. A bare sign is still
+    # "mostly text" (below), and the eye looks at every pick.
     area = sum(t[2][2] * t[2][3] for t in tx) / (w * h)
     if kind == "person" and area > 0.05: return "text all over it (a sponsor's board?)"
-    if (did.startswith("price") or did == "carbike") and area > 0.04: return "a sign or packaging, not the thing"
+    if did == "carbike" and area > 0.04: return "a sign or packaging, not the thing"
     if area > 0.12: return "mostly text"
     return None
 
@@ -1029,7 +1036,8 @@ def more():
     for did, c in todo:
         cid, kind = c["id"], round28_kind(did, c["id"])
         o = over.get(c["id"])
-        if o and o.startswith("File:"): titles[cid] = [o]; continue
+        # a file named for a person's card: their own page still says who they are and when born (the age check)
+        if o and o.startswith("File:"): titles[cid] = [o] + ([c["label"]] if kind in ("person",) else []); continue
         ts = [o] if o else []
         if kind == "country": ts.append(c["label"])  # the country itself ("France", not "France at the Olympics")
         if kind == "final": ts.append(title_of_source(c.get("source")))  # titles.json (a stadium) first, else the final
@@ -1051,7 +1059,11 @@ def more():
             e = ents.get(lp["qid"])                                            # its source is ("Demographics of Iceland")
             subject[cid] = dict(lp, entity=e, p31=set(claims(e, "P31")) | {"Q6256"}); continue
         for t in titles[cid]:
-            if t.startswith("File:"): subject[cid] = {"file": t[5:].replace(" ", "_"), "title": t}; break
+            if t.startswith("File:"):
+                subject[cid] = {"file": t[5:].replace(" ", "_"), "title": t}
+                lp = pages.get(c["label"]) or {}
+                if kind == "person" and lp.get("qid"): subject[cid]["who"] = ents.get(lp["qid"])  # for the age check
+                break
             p = pages.get(t)
             if not p or not p.get("qid"): continue
             e = ents.get(p["qid"])
@@ -1066,6 +1078,8 @@ def more():
     more_q = set()
     for did, c in todo:
         s = subject.get(c["id"])
+        if s and s.get("who") and did in GROUPS_MORE:  # a band's file named by hand: its members, for the age check
+            more_q.update(claims(s["who"], "P527"))
         if not s or "entity" not in s: continue
         kind, e = round28_kind(did, c["id"]), s["entity"]
         if (kind == "country" or s["p31"] & COUNTRY_TYPES) and s["qid"] in marks: s["landmark"] = marks[s["qid"]]
@@ -1091,7 +1105,7 @@ def more():
         return out[:3]
     used = {}  # deck -> files its other cards show (no picture twice in a category)
     for cid, v in found.items():
-        if v.get("file") and (cid in cr or v.get("via28")): used.setdefault(v["deck"], {})[v["file"]] = cid
+        if v.get("file") and (cid in cr or v.get("via28")) and cid in live_cards(): used.setdefault(v["deck"], {})[v["file"]] = cid
     # 3. Candidates per card, scored, then the best few downloaded and checked
     raw_dir = os.path.join(CACHE, "raw"); os.makedirs(raw_dir, exist_ok=True)
     vision([])  # compiled once, before the threads
@@ -1103,7 +1117,7 @@ def more():
         s = subject.get(cid)
         if not s: return item, [], None
         pool = []  # (src, [names]) or (src, [infos])
-        if "file" in s and "entity" not in s: return item, [("titles", files_named([s["file"]]))], None
+        if "file" in s and "entity" not in s: return item, [("titles", files_named([s["file"]]))], (s if s.get("who") else None)
         e = s["entity"]
         if s.get("landmark"):
             m = s["landmark"]
@@ -1169,7 +1183,8 @@ def more():
                 if x["file"] in seen: continue
                 seen.add(x["file"])
                 k = "person" if (src == "author" or kind == "person") else kind
-                if not_a_photo(x, did, k, c["label"]) or turned_down(nf, x["file"], cid): continue
+                # a file named by hand (titles.json "File:...") was chosen by eye: the name filters don't apply to it
+                if (src != "titles" and not_a_photo(x, did, k, c["label"])) or turned_down(nf, x["file"], cid): continue
                 if k == "person" and src in ("cat", "sub", "depicts") and name and not name <= words(x["file"] + " " + (x["credit"].get("about") or "")): continue
                 # ...and a company's file from a category or a search must name the company or its product (a category
                 # of a company holds its events, its staff, its adverts; a search turned up smog for The New York Times)
@@ -1179,10 +1194,10 @@ def more():
         v = dict(found.get(cid) or {}, deck=did, label=c["label"])
         v["tried28"] = over.get(cid) or ""
         if s and s.get("qid"): v["qid"] = s["qid"]
-        e = (s or {}).get("entity")
+        e = (s or {}).get("entity") or (s or {}).get("who")
         tries = 0
         for sc, src, k, x in cands:
-            if tries >= 5: break
+            if tries >= (8 if did in GROUPS_MORE else 5): break
             trial = dict(v, file=x["file"], thumb=x["thumb"], credit=x["credit"], via="%s: %s" % (src, (s or {}).get("title") or ""), size=[x["w"], x["h"]],
                          cats28=(x.get("cats") or "")[:500], assess28=x.get("assess") or "", sizeOf=x["file"])
             if k == "person":

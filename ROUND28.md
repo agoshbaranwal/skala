@@ -240,3 +240,26 @@ appear at once (no count-up in Rush); count-ups only in Fastest Finger, Spot and
     pump. Where no honest stand-in exists, the card is replaced by one that can be shown.
   - The gap when this started: 1,316 tiles in living categories (560 marked "nothing to photograph", 462 "none found",
     294 turned down, 193 of them for a brand name), plus the ten new categories (none yet).
+- **27 Nov, the picture pass (by eye, every pick on a contact sheet, ~1,100 looked at):**
+  - The ten new categories: Big Mac 53/53 (each country's best-known sight, 15 fixed by hand: Masada, the ECB, Arenal,
+    Charles Bridge, Copán, Masmak Fort, Petra, Petronas Towers, Ha Long Bay, Taipei 101...), chains 43/52, the people
+    categories 58-67 of 66-70, bands 28 -> about 45 of 67.
+  - Brands: the brand's own product, shop or plane with its name (the rule above); a famous brand known for one product
+    shows it (Ford: Model T, Goodyear: the blimp, Nintendo: the Famicom, Intel: the 4004, Disney: Sleeping Beauty Castle).
+  - A band known by its singer shows the singer, set by hand only (Queen: Freddie Mercury, Bon Jovi, Tame Impala: Kevin
+    Parker...); BTS, Blackpink and Twice use one group photo each everywhere.
+  - Turned down: people standing in for a brand, a brand's logo beside a person (endorsement), alcohol (Round 26), a
+    cigarette maker, dated front pages (a hint), maps, screenshots, crowds where the band can't be seen.
+  - Cut (nothing honest to photograph, his rule for films applied card by card): online services (Facebook, YouTube,
+    Netflix, Deezer, Dailymotion, Trivago, Ecosia, Check24, Personio, N26, Picnic, Wikipedia, Instagram's account), two
+    beer brands, UPI; nine YouTube channels that are cartoons, run by children or faceless (Cocomelon, Pinkfong, Masha
+    and the Bear, Vlad and Niki, Kurzgesagt, Lofi Girl, 5-Minute Crafts, How Ridiculous, Dude Perfect).
+  - Inventions show their inventor when there is nothing else (Email: Ray Tomlinson, the Web: Tim Berners-Lee, Insulin:
+    Banting, Polio vaccine: Salk, YouTube: Chad Hurley, WhatsApp: Jan Koum), as Mobile phone call already showed Cooper.
+  - A trap found and fixed: credits run on this worktree's older picture cache deleted ~770 good pictures from the
+    helper's batch; the caches were merged and the pictures restored (nothing shipping was lost; checked against HEAD).
+  - Duplicates cut from the rebuilt food decks (Sprite UK/India, McNuggets 6/15, three Starbucks filter coffees...):
+    one card per product; a helper is topping them back up with distinct products.
+  - Film and TV: Bollywood stars (Instagram) moved in from Celebrities; a "stars' box office" category was dropped (the
+    only source is licensed for non-commercial use: his 10 Nov ruling).
+- **Computer home:** the side column lists the last three puzzles under Past puzzles (it was one link over an empty column).

@@ -10,7 +10,7 @@
   "sig": 4,
   "compactFrom": 1000000
  },
- "scope": "Prices in Austria, Nov 2026, with VAT",
+ "scope": "Prices in Austria, November 2026",
  "only": [
   "at"
  ],
@@ -18,77 +18,20 @@
  "added": "2026-11-27",
  "cards": [
   {
-   "id": "pricesat-1",
-   "label": "Pfand on a can or plastic bottle",
-   "detail": "Deposit on single-use drinks packaging",
-   "value": 0.25,
+   "id": "pricesat-r28-1",
+   "label": "PEZ dispenser",
+   "detail": "A PEZ sweets dispenser, one Christmas design",
+   "value": 2.49,
    "known": 1,
    "kr": {
     "in": 3,
     "eu": 1,
-    "us": 2
+    "us": 1
    },
-   "source": "https://www.recycling-pfand.at/faq.html",
-   "fact": "Austria brought in this deposit on 1 January 2025",
-   "factSource": "https://www.recycling-pfand.at/"
-  },
-  {
-   "id": "pricesat-2",
-   "label": "Stamp for a standard letter",
-   "detail": "Österreichische Post, up to 20 g, within Austria",
-   "value": 1,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 2
-   },
-   "source": "https://www.post.at/p/c/tarife-brief-und-paket",
-   "fact": "Austria's first postage stamps came out on 1 June 1850",
-   "factSource": "https://en.wikipedia.org/wiki/Postage_stamps_and_postal_history_of_Austria"
-  },
-  {
-   "id": "pricesat-3",
-   "label": "Letter to another EU country",
-   "detail": "Small priority letter up to 20 g, sent from Austria",
-   "value": 1.45,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://www.post.at/p/c/tarife-brief-und-paket",
-   "fact": "A letter counts as small only if it's at most 5 mm thick"
-  },
-  {
-   "id": "pricesat-4",
-   "label": "Stamp for a Brief M",
-   "detail": "Österreichische Post letter over 20 g, up to 75 g",
-   "value": 1.55,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.post.at/p/c/tarife-brief-und-paket",
-   "fact": "Austria has used four-digit postcodes since 1966",
-   "factSource": "https://en.wikipedia.org/wiki/Postal_codes_in_Austria"
-  },
-  {
-   "id": "pricesat-5",
-   "label": "Small letter to outside Europe",
-   "detail": "Priority letter up to 20 g, sent from Austria",
-   "value": 2.2,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.post.at/p/c/tarife-brief-und-paket",
-   "fact": "The slower Eco version of the same letter saves 20 cents"
+   "source": "https://www.pez-candy.com/",
+   "calc": "Maker's online shop price, Nov 2026",
+   "fact": "Its name comes from Pfefferminz, the German word for peppermint",
+   "factSource": "https://en.wikipedia.org/wiki/PEZ"
   },
   {
    "id": "pricesat-6",
@@ -119,61 +62,100 @@
    "fact": "Manner's Neapolitaner wafers have been made since 1898"
   },
   {
-   "id": "pricesat-8",
-   "label": "One-day motorway vignette",
-   "detail": "Digital toll pass for a car on Austria's motorways",
-   "value": 9.6,
+   "id": "pricesat-r28-2",
+   "label": "St. Stephen's south tower",
+   "detail": "One adult, climbing the stairs of Vienna's cathedral tower",
+   "value": 8,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://stephansdom-wien.at/tuerme/suedturm",
+   "calc": "Adult price, Nov 2026",
+   "fact": "Its south tower stands 136 metres tall",
+   "factSource": "https://en.wikipedia.org/wiki/St._Stephen%27s_Cathedral,_Vienna"
+  },
+  {
+   "id": "pricesat-r28-3",
+   "label": "Bergisel ski jump ticket",
+   "detail": "One adult, Innsbruck's ski jump with its view tower",
+   "value": 12,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.bergisel.info/at/preise.php",
+   "calc": "Adult price, valid until 31 Dec 2026",
+   "fact": "It hosts the third leg of the Four Hills Tournament each year",
+   "factSource": "https://en.wikipedia.org/wiki/Bergisel_Ski_Jump"
+  },
+  {
+   "id": "pricesat-r28-4",
+   "label": "Ars Electronica Center",
+   "detail": "One adult, Linz's museum of technology and art",
+   "value": 14,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
    },
-   "source": "https://www.oesterreich.gv.at/themen/mobilitaet/kfz/10/Vignette-und-Maut/Vignette-fuer-Fahrzeuge-bis-3,5-t.html",
-   "fact": "A ten-day vignette costs €12.80"
+   "source": "https://ars.electronica.art/center/de/tickets",
+   "calc": "Full price, Nov 2026",
+   "fact": "The Ars Electronica festival began in Linz in September 1979",
+   "factSource": "https://en.wikipedia.org/wiki/Ars_Electronica"
   },
   {
-   "id": "pricesat-9",
-   "label": "Netflix, cheapest plan",
-   "detail": "One month of its lowest-priced plan",
-   "value": 10.99,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.netflix.com/at/",
-   "fact": "Netflix came to Austria in September 2014",
-   "factSource": "https://en.wikipedia.org/wiki/Netflix"
-  },
-  {
-   "id": "pricesat-10",
-   "label": "Spotify Premium",
-   "detail": "One month for one person",
-   "value": 12.99,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.spotify.com/at/premium/",
-   "fact": "The Duo plan for two people costs €16.99 a month"
-  },
-  {
-   "id": "pricesat-11",
-   "label": "ORF-Beitrag",
-   "detail": "Public broadcasting fee for one address, a month",
-   "value": 15.3,
-   "known": 1,
+   "id": "pricesat-r28-5",
+   "label": "DomQuartier Salzburg",
+   "detail": "One adult, the cathedral and prince-archbishops' rooms",
+   "value": 15,
+   "known": 3,
    "kr": {
     "in": 3,
-    "eu": 1,
+    "eu": 3,
     "us": 3
    },
-   "source": "https://www.obs.at/zahlung",
-   "fact": "In Styria a state levy on top brings it to €20 a month"
+   "source": "https://www.domquartier.at/besuchen/ticketpreise-und-oeffnungszeiten/",
+   "calc": "Adult price with everything open, Nov 2026",
+   "fact": "Mozart was baptised in the cathedral the day after his birth",
+   "factSource": "https://en.wikipedia.org/wiki/Salzburg_Cathedral"
+  },
+  {
+   "id": "pricesat-r28-6",
+   "label": "Melk Abbey ticket",
+   "detail": "One adult, the Baroque abbey above the Danube",
+   "value": 16,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.stiftmelk.at/besuchen-erleben/individualgaeste/",
+   "calc": "Price list valid 1 Apr 2026 to 31 Mar 2027, no guided tour",
+   "fact": "Benedictine monks have lived there since it was founded in 1089",
+   "factSource": "https://en.wikipedia.org/wiki/Melk_Abbey"
+  },
+  {
+   "id": "pricesat-r28-7",
+   "label": "Pyramidenkogel tower",
+   "detail": "One adult, the wooden lookout tower above Lake Wörth",
+   "value": 17,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.pyramidenkogel.info/",
+   "calc": "Adult price, Nov 2026",
+   "fact": "It's billed as the world's tallest wooden observation tower",
+   "factSource": "https://en.wikipedia.org/wiki/Pyramidenkogel"
   },
   {
    "id": "pricesat-12",
@@ -309,33 +291,20 @@
    "factSource": "https://en.wikipedia.org/wiki/Tiergarten_Sch%C3%B6nbrunn"
   },
   {
-   "id": "pricesat-21",
-   "label": "Two-month motorway vignette",
-   "detail": "Toll pass for a car on Austria's motorways",
-   "value": 32,
+   "id": "pricesat-r28-8",
+   "label": "Untersberg cable car",
+   "detail": "Return trip up the mountain on Salzburg's edge",
+   "value": 34,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
    },
-   "source": "https://www.oesterreich.gv.at/themen/mobilitaet/kfz/10/Vignette-und-Maut/Vignette-fuer-Fahrzeuge-bis-3,5-t.html",
-   "fact": "From 2027 Austria's vignette is sold only in digital form"
-  },
-  {
-   "id": "pricesat-22",
-   "label": "Grossglockner Road by motorbike",
-   "detail": "Day ticket for one motorcycle on the alpine road",
-   "value": 36.5,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.grossglockner.at/de/fuer-ihren-besuch/preise-oeffnungszeiten",
-   "fact": "The road climbs through 36 hairpin bends over 48 km",
-   "factSource": "https://www.grossglockner.at/"
+   "source": "https://www.untersbergbahn.at/infos/preise/",
+   "calc": "Adult return fare, Nov 2026",
+   "fact": "Legend says Emperor Barbarossa sleeps inside the mountain",
+   "factSource": "https://en.wikipedia.org/wiki/Untersberg"
   },
   {
    "id": "pricesat-23",
@@ -398,6 +367,22 @@
    "factSource": "https://www.salzwelten.at/"
   },
   {
+   "id": "pricesat-r28-9",
+   "label": "Dachstein Glacier cable car",
+   "detail": "Return trip up to the Dachstein glacier, one adult",
+   "value": 57,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.derdachstein.at/en/your-visit/tickets-prices/cable-car-tickets",
+   "calc": "Adult price, winter 2026/27",
+   "fact": "The Dachstein is the highest peak in both Upper Austria and Styria",
+   "factSource": "https://en.wikipedia.org/wiki/Hoher_Dachstein"
+  },
+  {
    "id": "pricesat-27",
    "label": "Innsbruck to Hafelekar",
    "detail": "Return trip by funicular and cable car, one adult",
@@ -413,33 +398,20 @@
    "factSource": "https://en.wikipedia.org/wiki/Hungerburgbahn"
   },
   {
-   "id": "pricesat-28",
-   "label": "Sisi Pass",
-   "detail": "Combined ticket to several Habsburg sights in Vienna",
-   "value": 69,
+   "id": "pricesat-r28-10",
+   "label": "Riedel wine glass",
+   "detail": "One hand-blown Riedel glass for red wine",
+   "value": 79.9,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
    },
-   "source": "https://www.schoenbrunn.at/",
-   "fact": "Sisi married Emperor Franz Joseph in 1854, aged 16",
-   "factSource": "https://en.wikipedia.org/wiki/Empress_Elisabeth_of_Austria"
-  },
-  {
-   "id": "pricesat-29",
-   "label": "ÖBB Vorteilscard Classic",
-   "detail": "A year of half-price standard ÖBB train tickets",
-   "value": 73,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 3
-   },
-   "source": "https://www.oebb.at/de/tickets-kundenkarten/kundenkarten/vorteilscard",
-   "fact": "Under-26s pay €21 for the youth version"
+   "source": "https://www.riedel.com/de-at",
+   "calc": "Regular shop price, Fatto a Mano Cabernet glass, Nov 2026",
+   "fact": "The family glassworks is based in Kufstein in Tyrol",
+   "factSource": "https://en.wikipedia.org/wiki/Riedel_(glass_manufacturer)"
   },
   {
    "id": "pricesat-30",
@@ -456,74 +428,20 @@
    "fact": "With about 300 km of slopes, it's Austria's largest ski area"
   },
   {
-   "id": "pricesat-31",
-   "label": "ID card (Personalausweis)",
-   "detail": "Austrian identity card for an adult",
-   "value": 91,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://www.oesterreich.gv.at/de/themen/persoenliche_dokumente_und_bestaetigungen/personalausweis/Seite.030100",
-   "fact": "It stays valid for ten years"
-  },
-  {
-   "id": "pricesat-32",
-   "label": "Annual motorway vignette",
-   "detail": "A year on Austria's motorways for one car",
-   "value": 106.8,
+   "id": "pricesat-r28-11",
+   "label": "Birkenstock Arizona",
+   "detail": "The classic two-strap sandal, in Birko-Flor",
+   "value": 90,
    "known": 1,
    "kr": {
     "in": 3,
     "eu": 1,
-    "us": 3
-   },
-   "source": "https://www.oesterreich.gv.at/themen/mobilitaet/kfz/10/Vignette-und-Maut/Vignette-fuer-Fahrzeuge-bis-3,5-t.html",
-   "fact": "The 2026 sticker, in fiery red, is the last one ever printed"
-  },
-  {
-   "id": "pricesat-33",
-   "label": "Passport (Reisepass)",
-   "detail": "The fee for applicants aged 12 or over",
-   "value": 112,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
     "us": 2
    },
-   "source": "https://www.oesterreich.gv.at/reisepass",
-   "fact": "Passports for children under 12 are made without fingerprints"
-  },
-  {
-   "id": "pricesat-34",
-   "label": "Microsoft's Office family plan",
-   "detail": "Microsoft 365 Family: a year, up to six people",
-   "value": 129,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://www.microsoft.com/de-at/microsoft-365/buy/compare-all-microsoft-365-products",
-   "fact": "The single-person plan costs €99 a year"
-  },
-  {
-   "id": "pricesat-35",
-   "label": "Express passport",
-   "detail": "A passport rushed through for a quick trip",
-   "value": 148,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.oesterreich.gv.at/reisepass",
-   "fact": "It arrives in about two to three working days"
+   "source": "https://www.birkenstock.com/at/arizona-birko-flor/arizona-core-birkoflor-0-eva-u_1.html",
+   "calc": "Shop price, Nov 2026",
+   "fact": "The Arizona first came out in 1973",
+   "factSource": "https://en.wikipedia.org/wiki/Birkenstock"
   },
   {
    "id": "pricesat-36",
@@ -539,6 +457,22 @@
    "source": "https://www.apple.com/at/shop/buy-airpods/airpods-pro-3",
    "fact": "This model added a heart-rate sensor and live translation",
    "factSource": "https://en.wikipedia.org/wiki/AirPods_Pro"
+  },
+  {
+   "id": "pricesat-r28-12",
+   "label": "Augarten porcelain tea set",
+   "detail": "Vienna-made tea set in the Wiener Rose pattern",
+   "value": 355,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.augarten.com/",
+   "calc": "Shop price, Nov 2026",
+   "fact": "Vienna's porcelain works of 1718 was only the second in Europe",
+   "factSource": "https://en.wikipedia.org/wiki/Augarten_porcelain"
   },
   {
    "id": "pricesat-37",
@@ -585,20 +519,6 @@
    "factSource": "https://en.wikipedia.org/wiki/IPad"
   },
   {
-   "id": "pricesat-40",
-   "label": "PlayStation 5 Digital Edition",
-   "detail": "Sony's console without a disc drive",
-   "value": 599.99,
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 2
-   },
-   "source": "https://blog.de.playstation.com/2026/03/27/neue-preisaenderungen-fuer-ps5-ps5-pro-und-playstation-portal-remote-player/",
-   "fact": "Sony raised its European console prices on 2 April 2026"
-  },
-  {
    "id": "pricesat-41",
    "label": "PlayStation 5",
    "detail": "Sony's console, the version with a disc drive",
@@ -614,33 +534,20 @@
    "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
   },
   {
-   "id": "pricesat-42",
-   "label": "PlayStation 5 Pro",
-   "detail": "Sony's most powerful console",
-   "value": 899.99,
+   "id": "pricesat-r28-13",
+   "label": "Atomic Maverick skis",
+   "detail": "All-mountain skis from the Austrian maker, 88 mm wide",
+   "value": 699.99,
    "known": 2,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://blog.de.playstation.com/2026/03/27/neue-preisaenderungen-fuer-ps5-ps5-pro-und-playstation-portal-remote-player/",
-   "fact": "The Pro model came out in November 2024",
-   "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
-  },
-  {
-   "id": "pricesat-43",
-   "label": "KlimaTicket MetropolRegion",
-   "detail": "A year of transport in Vienna, Lower Austria, Burgenland",
-   "value": 1019,
-   "known": 3,
-   "kr": {
     "in": 3,
-    "eu": 3,
+    "eu": 2,
     "us": 3
    },
-   "source": "https://www.vor.at/tickets/ticketuebersicht/jahreskarte/klimaticket",
-   "fact": "From January 2027 it will cost €1,053.10"
+   "source": "https://www.atomic.com/de-at/products/maverick-88-cti-aa7355-202600",
+   "calc": "Regular price, 2026/27 range",
+   "fact": "Alois Rohrmoser founded Atomic in 1955",
+   "factSource": "https://en.wikipedia.org/wiki/Atomic_Skis"
   },
   {
    "id": "pricesat-44",
@@ -658,20 +565,6 @@
    "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
   },
   {
-   "id": "pricesat-45",
-   "label": "Ski Arlberg season pass",
-   "detail": "One adult, the whole winter",
-   "value": 1272,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.skiarlberg.at/en/tickets-season-times/prices-tickets-winter",
-   "fact": "It calls itself one of the world's five biggest ski areas"
-  },
-  {
    "id": "pricesat-46",
    "label": "Best seat, New Year's Concert",
    "detail": "Top ticket for the Vienna Philharmonic's big concert",
@@ -685,20 +578,6 @@
    "source": "https://www.wienerphilharmoniker.at/de/neujahrskonzert/karteninformation",
    "fact": "Seats are drawn by lottery, and most who apply miss out",
    "factSource": "https://www.wienerphilharmoniker.at/de/neujahrskonzert"
-  },
-  {
-   "id": "pricesat-47",
-   "label": "KlimaTicket Ö",
-   "detail": "A year on all public transport across Austria",
-   "value": 1400,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 3
-   },
-   "source": "https://www.klimaticket.at/",
-   "fact": "Taking up to four children aged 6 to 15 costs €140 more"
   },
   {
    "id": "pricesat-48",
@@ -716,19 +595,20 @@
    "factSource": "https://en.wikipedia.org/wiki/Thermomix"
   },
   {
-   "id": "pricesat-49",
-   "label": "iPhone Duo",
-   "detail": "Apple's newest phone, cheapest version",
-   "value": 2319,
+   "id": "pricesat-r28-14",
+   "label": "KTM Duke motorbike",
+   "detail": "KTM's 390 Duke naked bike, 2027 model",
+   "value": 6399,
    "known": 2,
    "kr": {
-    "in": 2,
+    "in": 1,
     "eu": 2,
-    "us": 2
+    "us": 3
    },
-   "source": "https://www.apple.com/at/shop/buy-iphone/iphone-duo",
-   "fact": "It's Apple's first foldable phone, out in October 2026",
-   "factSource": "https://en.wikipedia.org/wiki/IPhone_Duo"
+   "source": "https://www.ktm.com/de-at/models/naked-bike/2027-ktm-390-duke.html",
+   "calc": "List price incl. VAT and NoVA, before delivery, Nov 2026",
+   "fact": "It's assembled in India by KTM's partner Bajaj Auto",
+   "factSource": "https://en.wikipedia.org/wiki/KTM_390_series"
   },
   {
    "id": "pricesat-50",
@@ -746,48 +626,20 @@
    "factSource": "https://en.wikipedia.org/wiki/Dacia_Sandero"
   },
   {
-   "id": "pricesat-51",
-   "label": "Box at the Opera Ball",
-   "detail": "The cheapest box at the Vienna Opera Ball",
-   "value": 15000,
+   "id": "pricesat-r28-15",
+   "label": "Renault Clio",
+   "detail": "Renault's small hatchback, cheapest version",
+   "value": 19990,
    "known": 2,
    "kr": {
     "in": 3,
     "eu": 2,
     "us": 3
    },
-   "source": "https://www.opernball.at/karten/",
-   "fact": "The grandest boxes, in the tiers, cost €27,000"
-  },
-  {
-   "id": "pricesat-52",
-   "label": "VW Polo",
-   "detail": "VW's small hatchback, cheapest version",
-   "value": 19490,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 3
-   },
-   "source": "https://www.volkswagen.at/",
-   "fact": "The very first Polo was a rebadged Audi 50",
-   "factSource": "https://en.wikipedia.org/wiki/Volkswagen_Polo"
-  },
-  {
-   "id": "pricesat-53",
-   "label": "Škoda Fabia",
-   "detail": "Škoda's small car, cheapest version",
-   "value": 20960,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://www.skoda.at/fabia/fabia",
-   "fact": "The Fabia was first shown at the Frankfurt motor show in 1999",
-   "factSource": "https://en.wikipedia.org/wiki/%C5%A0koda_Fabia"
+   "source": "https://www.renault.at/",
+   "calc": "List price before offers and delivery, Nov 2026",
+   "fact": "It's one of only two cars voted European Car of the Year twice",
+   "factSource": "https://en.wikipedia.org/wiki/Renault_Clio"
   },
   {
    "id": "pricesat-54",
@@ -802,36 +654,6 @@
    },
    "source": "https://www.volkswagen.at/golf/golf",
    "fact": "Since 1976 the Golf GTI has been seen as the original hot hatch"
-  },
-  {
-   "id": "pricesat-55",
-   "label": "VW T-Roc",
-   "detail": "VW's small SUV, cheapest version",
-   "value": 30390,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://www.volkswagen.at/",
-   "fact": "Europe's T-Rocs are built in Palmela, Portugal",
-   "factSource": "https://en.wikipedia.org/wiki/Volkswagen_T-Roc"
-  },
-  {
-   "id": "pricesat-56",
-   "label": "VW ID.3 Neo",
-   "detail": "VW's electric compact car, cheapest version",
-   "value": 34490,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.volkswagen.at/",
-   "fact": "It's the revamped ID.3, renamed Neo in April 2026",
-   "factSource": "https://en.wikipedia.org/wiki/Volkswagen_ID.3"
   },
   {
    "id": "pricesat-57",
@@ -849,49 +671,36 @@
    "factSource": "https://en.wikipedia.org/wiki/%C5%A0koda_Octavia"
   },
   {
-   "id": "pricesat-58",
-   "label": "VW Tiguan",
-   "detail": "VW's mid-size SUV, cheapest version",
-   "value": 37490,
+   "id": "pricesat-r28-16",
+   "label": "Toyota Land Cruiser",
+   "detail": "Toyota's big off-roader, cheapest version",
+   "value": 113590,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.toyota.at/neuwagen/land-cruiser",
+   "calc": "Starting price, Nov 2026",
+   "fact": "Made since 1951, it's Toyota's longest-running model line",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Land_Cruiser"
+  },
+  {
+   "id": "pricesat-r28-17",
+   "label": "Porsche Carrera",
+   "detail": "The basic 911 sports car, as a coupé",
+   "value": 177913.12,
    "known": 1,
    "kr": {
     "in": 2,
     "eu": 1,
-    "us": 2
+    "us": 1
    },
-   "source": "https://www.volkswagen.at/tiguan/tiguan",
-   "fact": "Its name blends the German words Tiger and Leguan (iguana)",
-   "factSource": "https://en.wikipedia.org/wiki/Volkswagen_Tiguan"
-  },
-  {
-   "id": "pricesat-59",
-   "label": "VW ID. Buzz",
-   "detail": "VW's electric van, cheapest version",
-   "value": 54591,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2
-   },
-   "source": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz",
-   "fact": "Its look is inspired by VW's original T1 Microbus",
-   "factSource": "https://en.wikipedia.org/wiki/Volkswagen_ID._Buzz"
-  },
-  {
-   "id": "pricesat-60",
-   "label": "VW California",
-   "detail": "VW's camper van, cheapest version",
-   "value": 73685,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.vw-nutzfahrzeuge.at/",
-   "fact": "VW launched its own California camper in August 2003",
-   "factSource": "https://en.wikipedia.org/wiki/Volkswagen_California"
+   "source": "https://configurator.porsche.com/de-AT/mode/model/9921B2",
+   "calc": "Configurator price incl. NoVA, VAT and freight, Nov 2026",
+   "fact": "The first Porsche 356s were built in a sawmill in Gmünd, Austria",
+   "factSource": "https://en.wikipedia.org/wiki/Porsche"
   }
  ]
 }

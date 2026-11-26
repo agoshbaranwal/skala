@@ -18,51 +18,38 @@
  "added": "2026-11-27",
  "cards": [
   {
-   "id": "pricesbr-1",
-   "label": "Carta Social",
-   "detail": "Correios' cheapest letter, handwritten, up to 10 g",
-   "value": 0.01,
-   "known": 3,
+   "id": "pricesbr-r28-1",
+   "label": "Sonho de Valsa",
+   "detail": "Lacta's chocolate-coated wafer bonbon",
+   "value": 2.99,
+   "known": 1,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "br": 3
+    "br": 1
    },
-   "source": "https://www.correios.com.br/enviar/correspondencia/tarifas",
-   "fact": "Brazil's postcodes grew from five digits to eight in 1992",
-   "factSource": "https://en.wikipedia.org/wiki/Postal_codes_in_Brazil"
+   "source": "https://www.paguemenos.com.br/chocolate-lacta-sonho-de-valsa-20g/p",
+   "calc": "Pague Menos price, Nov 2026, one 20 g bonbon",
+   "fact": "Lacta created Sonho de Valsa in São Paulo in 1938",
+   "factSource": "https://pt.wikipedia.org/wiki/Sonho_de_Valsa"
   },
   {
-   "id": "pricesbr-2",
-   "label": "Stamp for a letter",
-   "detail": "Correios, a personal letter up to 20 g",
-   "value": 2.65,
-   "known": 1,
+   "id": "pricesbr-r28-2",
+   "label": "Halls",
+   "detail": "A roll of the menthol sweets, 28 g",
+   "value": 3.49,
+   "known": 2,
    "kr": {
     "in": 2,
     "eu": 2,
     "us": 2,
-    "br": 1
+    "br": 2
    },
-   "source": "https://www.correios.com.br/enviar/correspondencia/tarifas",
-   "fact": "Brazil's Bull's Eye stamps of 1843 were the world's second national issue",
-   "factSource": "https://en.wikipedia.org/wiki/Bull%27s_Eye_(postage_stamp)"
-  },
-  {
-   "id": "pricesbr-3",
-   "label": "Stamp for a business letter",
-   "detail": "Correios, a company's letter up to 20 g",
-   "value": 3.85,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "br": 3
-   },
-   "source": "https://www.correios.com.br/enviar/correspondencia/tarifas",
-   "fact": "A personal letter of the same weight costs R$2.65"
+   "source": "https://www.paguemenos.com.br/drops-halls-menta-28g/p",
+   "calc": "Pague Menos price, Nov 2026",
+   "fact": "In hot countries like Brazil, Halls is sold as a sweet, not a cough drop",
+   "factSource": "https://en.wikipedia.org/wiki/Halls_(cough_drop)"
   },
   {
    "id": "pricesbr-4",
@@ -81,6 +68,40 @@
    "factSource": "https://en.wikipedia.org/wiki/Ethanol_fuel_in_Brazil"
   },
   {
+   "id": "pricesbr-r28-3",
+   "label": "Toddynho",
+   "detail": "The little carton of chocolate milk, 200 ml",
+   "value": 4.49,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://www.paguemenos.com.br/toddynho-chocolate-200ml/p",
+   "calc": "Pague Menos price, Nov 2026",
+   "fact": "Toddynho was launched in 1982 and is made by PepsiCo",
+   "factSource": "https://pt.wikipedia.org/wiki/Toddynho"
+  },
+  {
+   "id": "pricesbr-r28-4",
+   "label": "Bis",
+   "detail": "Lacta's chocolate wafer bar, the 45 g Xtra",
+   "value": 4.99,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 1
+   },
+   "source": "https://www.paguemenos.com.br/chocolate-bis-lacta-xtra-45g/p",
+   "calc": "Pague Menos price, Nov 2026",
+   "fact": "Bis was made from the same wafer as the Sonho de Valsa bonbon",
+   "factSource": "https://pt.wikipedia.org/wiki/Lacta"
+  },
+  {
    "id": "pricesbr-5",
    "label": "São Paulo metro ride",
    "detail": "One single trip",
@@ -95,22 +116,6 @@
    "source": "https://www.metro.sp.gov.br/wp-content/uploads/2026/01/Painel_Tarifas_2026_curvas-2.pdf",
    "fact": "The metro has run since 14 September 1974",
    "factSource": "https://pt.wikipedia.org/wiki/Metr%C3%B4_de_S%C3%A3o_Paulo"
-  },
-  {
-   "id": "pricesbr-6",
-   "label": "Brasília metro ride",
-   "detail": "One trip on the Federal District's metro",
-   "value": 5.5,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "br": 2
-   },
-   "source": "https://www.metro.df.gov.br/",
-   "fact": "It opened in 2001 and has two lines and 27 stations",
-   "factSource": "https://en.wikipedia.org/wiki/Federal_District_Metro"
   },
   {
    "id": "pricesbr-7",
@@ -129,10 +134,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Ethanol_fuel_in_Brazil"
   },
   {
-   "id": "pricesbr-8",
-   "label": "Litre of S10 diesel",
-   "detail": "Low-sulphur diesel at the pump, national average",
-   "value": 7.26,
+   "id": "pricesbr-r28-5",
+   "label": "Bauducco mini panettone",
+   "detail": "A single-serving panettone, 80 g",
+   "value": 6.99,
    "known": 2,
    "kr": {
     "in": 3,
@@ -140,8 +145,10 @@
     "us": 3,
     "br": 2
    },
-   "source": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026_11_15_2026-11-21.xlsx",
-   "fact": "Ordinary S500 diesel averaged R$6.98 the same week"
+   "source": "https://www.paguemenos.com.br/panettone-bauducco-mini-80g/p",
+   "calc": "Pague Menos price, Nov 2026",
+   "fact": "Carlo Bauducco founded the company in São Paulo in 1952",
+   "factSource": "https://pt.wikipedia.org/wiki/Bauducco"
   },
   {
    "id": "pricesbr-9",
@@ -159,10 +166,27 @@
    "fact": "In 2020 the same ride cost R$5.00"
   },
   {
-   "id": "pricesbr-10",
-   "label": "São Paulo bus plus metro",
-   "detail": "One trip using both, on a Bilhete Único card",
-   "value": 9.38,
+   "id": "pricesbr-r28-6",
+   "label": "Kero Coco coconut water",
+   "detail": "A 330 ml carton of coconut water",
+   "value": 8.49,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://www.paguemenos.com.br/agua-de-coco-kerococo-330ml/p",
+   "calc": "Pague Menos price, Nov 2026",
+   "fact": "Coconut water isn't coconut milk: it's the clear juice inside",
+   "factSource": "https://en.wikipedia.org/wiki/Coconut_water"
+  },
+  {
+   "id": "pricesbr-r28-7",
+   "label": "Chicabon",
+   "detail": "Kibon's chocolate ice lolly",
+   "value": 9.99,
    "known": 2,
    "kr": {
     "in": 3,
@@ -170,15 +194,16 @@
     "us": 3,
     "br": 2
    },
-   "source": "https://www.metro.sp.gov.br/wp-content/uploads/2026/01/Painel_Tarifas_2026_curvas-2.pdf",
-   "fact": "São Paulo's Bilhete Único card was first used in May 2004",
-   "factSource": "https://en.wikipedia.org/wiki/Bilhete_%C3%9Anico"
+   "source": "https://www.paguemenos.com.br/picole-chicabon-chocolate/p",
+   "calc": "Pague Menos price, Nov 2026",
+   "fact": "Chicabon was one of the first ice creams Kibon ever launched",
+   "factSource": "https://pt.wikipedia.org/wiki/Kibon"
   },
   {
-   "id": "pricesbr-11",
-   "label": "Mônica comic",
-   "detail": "One issue of the Panini monthly",
-   "value": 9.9,
+   "id": "pricesbr-r28-8",
+   "label": "Diamante Negro",
+   "detail": "Lacta's milk chocolate bar with crunchy bits, 90 g",
+   "value": 11.99,
    "known": 1,
    "kr": {
     "in": 3,
@@ -186,39 +211,44 @@
     "us": 3,
     "br": 1
    },
-   "source": "https://panini.com.br/monica-20-amnio020",
-   "fact": "Mônica first appeared in 1963 and got her own comic in 1970",
-   "factSource": "https://pt.wikipedia.org/wiki/M%C3%B4nica_(personagem)"
+   "source": "https://www.paguemenos.com.br/chocolate-diamante-negro-lacta-90g/p",
+   "calc": "Pague Menos price, Nov 2026",
+   "fact": "It's named after footballer Leônidas da Silva, the Black Diamond",
+   "factSource": "https://pt.wikipedia.org/wiki/Lacta"
   },
   {
-   "id": "pricesbr-12",
-   "label": "Fiel Torcedor, basic plan",
-   "detail": "One month of Corinthians' digital membership",
-   "value": 14.9,
-   "known": 2,
+   "id": "pricesbr-r28-9",
+   "label": "Coca-Cola, 2 litres",
+   "detail": "The big family bottle of Coke",
+   "value": 13.49,
+   "known": 1,
    "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "br": 2
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "br": 1
    },
-   "source": "https://www.fieltorcedor.com.br/planos/",
-   "fact": "The plan with a reserved seat starts at R$700 a month"
+   "source": "https://www.paguemenos.com.br/refrigerante-coca-cola-pet-2l/p",
+   "calc": "Pague Menos price, Nov 2026",
+   "fact": "Coca-Cola was invented by John Pemberton in Atlanta",
+   "factSource": "https://en.wikipedia.org/wiki/Coca-Cola"
   },
   {
-   "id": "pricesbr-13",
-   "label": "Uber One",
-   "detail": "One month of Uber's membership",
-   "value": 19.9,
+   "id": "pricesbr-r28-10",
+   "label": "Kibon Cornetto",
+   "detail": "A crunchy ice-cream cone, 60 g",
+   "value": 14.99,
    "known": 2,
    "kr": {
     "in": 2,
-    "eu": 2,
-    "us": 2,
+    "eu": 1,
+    "us": 3,
     "br": 2
    },
-   "source": "https://www.uber.com/br/pt-br/u/uber-one/",
-   "fact": "Paid for a whole year up front, it costs R$198"
+   "source": "https://www.paguemenos.com.br/sorvete-corneto-crocante-90ml/p",
+   "calc": "Pague Menos price, Nov 2026",
+   "fact": "Cornetto was invented in Italy in 1959",
+   "factSource": "https://en.wikipedia.org/wiki/Cornetto_(frozen_dessert)"
   },
   {
    "id": "pricesbr-14",
@@ -252,34 +282,21 @@
    "factSource": "https://pt.wikipedia.org/wiki/Cacau_Show"
   },
   {
-   "id": "pricesbr-16",
-   "label": "Telegram",
-   "detail": "Correios, one page, sent from a post office",
-   "value": 23.47,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "br": 2
-   },
-   "source": "https://www.correios.com.br/enviar/correspondencia/tarifas",
-   "fact": "Sent online instead, a one-page telegram costs R$16.21"
-  },
-  {
-   "id": "pricesbr-17",
-   "label": "Spotify Premium",
-   "detail": "One month for one person",
+   "id": "pricesbr-r28-11",
+   "label": "Big Mac",
+   "detail": "One burger at a McDonald's in Brazil",
    "value": 23.9,
    "known": 1,
    "kr": {
-    "in": 1,
+    "in": 2,
     "eu": 1,
     "us": 1,
     "br": 1
    },
-   "source": "https://www.spotify.com/br-pt/premium/",
-   "fact": "University students pay R$12.90 a month"
+   "source": "https://github.com/TheEconomist/big-mac-data/blob/master/output-data/big-mac-raw-index.csv",
+   "calc": "The Economist's Big Mac index, July 2026",
+   "fact": "Brazil has more than 1,200 McDonald's restaurants",
+   "factSource": "https://en.wikipedia.org/wiki/List_of_countries_with_McDonald%27s_restaurants"
   },
   {
    "id": "pricesbr-18",
@@ -298,19 +315,38 @@
    "factSource": "https://en.wikipedia.org/wiki/Football_Museum_(S%C3%A3o_Paulo)"
   },
   {
-   "id": "pricesbr-19",
-   "label": "Netflix, cheapest plan",
-   "detail": "One month of the Standard plan with ads",
-   "value": 25.9,
-   "known": 1,
+   "id": "pricesbr-r28-12",
+   "label": "Leite Ninho",
+   "detail": "Nestlé's powdered milk, a 380 g pack",
+   "value": 25.99,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3,
+    "br": 2
+   },
+   "source": "https://www.paguemenos.com.br/leite-ninho-fortimais-integral-380g/p",
+   "calc": "Pague Menos price, Nov 2026",
+   "fact": "In most countries it is sold as Nido; Brazil calls it Ninho",
+   "factSource": "https://en.wikipedia.org/wiki/Nido_(brand)"
+  },
+  {
+   "id": "pricesbr-r28-13",
+   "label": "Gillette Mach3 razor",
+   "detail": "The three-blade razor handle",
+   "value": 31,
+   "known": 2,
    "kr": {
     "in": 1,
     "eu": 1,
     "us": 1,
-    "br": 1
+    "br": 2
    },
-   "source": "https://help.netflix.com/pt/node/24926/br",
-   "fact": "Netflix no longer offers its old Basic plan in Brazil"
+   "source": "https://www.paguemenos.com.br/aparelho-de-barbear-gillette-mach3-acqua-grip-1n74e256503548x8/p",
+   "calc": "Pague Menos price, Nov 2026, Acqua Grip",
+   "fact": "Launched in 1998, the Mach3 added a third blade to razors",
+   "factSource": "https://en.wikipedia.org/wiki/Gillette"
   },
   {
    "id": "pricesbr-20",
@@ -344,19 +380,21 @@
    "fact": "On the 10th of every month a ticket costs R$10"
   },
   {
-   "id": "pricesbr-22",
-   "label": "Spotify Family",
-   "detail": "One month for a household",
-   "value": 40.9,
+   "id": "pricesbr-r28-14",
+   "label": "Havaianas flip-flops",
+   "detail": "The Brasil style, with a little flag on the strap",
+   "value": 49.99,
    "known": 1,
    "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
+    "in": 3,
+    "eu": 2,
+    "us": 2,
     "br": 1
    },
-   "source": "https://www.spotify.com/br-pt/premium/",
-   "fact": "The Duo plan, for two people, costs R$31.90 a month"
+   "source": "https://www.paguemenos.com.br/sandalias-havaianas-brasil-preto-35-36/p",
+   "calc": "list price; on offer at R$39.99 at Pague Menos, Nov 2026",
+   "fact": "Their design was inspired by Japanese zori sandals",
+   "factSource": "https://en.wikipedia.org/wiki/Havaianas"
   },
   {
    "id": "pricesbr-23",
@@ -391,56 +429,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Itaipu_Dam"
   },
   {
-   "id": "pricesbr-25",
-   "label": "iCloud+ 2 TB",
-   "detail": "Apple's cloud storage, one month",
-   "value": 66.9,
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "br": 2
-   },
-   "source": "https://support.apple.com/pt-br/108047",
-   "fact": "The biggest plan, 12 TB, costs R$399.90 a month"
-  },
-  {
-   "id": "pricesbr-26",
-   "label": "Netflix Premium",
-   "detail": "One month of Netflix's top plan",
-   "value": 71.9,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "br": 1
-   },
-   "source": "https://help.netflix.com/pt/node/24926/br",
-   "fact": "Extra members cost R$14.90 a month each, without ads"
-  },
-  {
-   "id": "pricesbr-27",
-   "label": "Enem registration",
-   "detail": "The national secondary-school exam's fee",
-   "value": 85.0,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "br": 1
-   },
-   "source": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/inscricoes-para-o-enem-2026-estao-abertas",
-   "fact": "More than 8.6 million people registered for it in 2016",
-   "factSource": "https://en.wikipedia.org/wiki/Exame_Nacional_do_Ensino_M%C3%A9dio"
-  },
-  {
-   "id": "pricesbr-28",
-   "label": "Fernando de Noronha fee, a day",
-   "detail": "Island preservation fee for a one-day stay",
-   "value": 105.79,
+   "id": "pricesbr-r28-15",
+   "label": "MASP ticket",
+   "detail": "One adult, São Paulo's art museum on red pillars",
+   "value": 85,
    "known": 2,
    "kr": {
     "in": 3,
@@ -448,8 +440,10 @@
     "us": 3,
     "br": 2
    },
-   "source": "https://www.noronha.pe.gov.br/turismo/taxa-de-preservacao-ambiental/",
-   "fact": "The fee climbs much faster for stays of more than ten days"
+   "source": "https://masp.org.br/visite",
+   "calc": "full price, Nov 2026",
+   "fact": "Its building hangs over a 74-metre open space on four pillars",
+   "factSource": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo_Museum_of_Art"
   },
   {
    "id": "pricesbr-29",
@@ -482,22 +476,6 @@
    "fact": "That week it sold for anything from R$79 to R$161"
   },
   {
-   "id": "pricesbr-31",
-   "label": "Smart Fit, Smart plan",
-   "detail": "A month at the gym chain, no contract",
-   "value": 119.9,
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "br": 1
-   },
-   "source": "https://www.smartfit.com.br/planos",
-   "fact": "With over 5 million members, it leads Latin America's gyms",
-   "factSource": "https://pt.wikipedia.org/wiki/Smart_Fit"
-  },
-  {
    "id": "pricesbr-32",
    "label": "Detetive",
    "detail": "Estrela's board game of clues and suspects",
@@ -512,6 +490,23 @@
    "source": "https://www.estrela.com.br/",
    "fact": "Estrela, its maker, was founded in São Paulo in 1937",
    "factSource": "https://en.wikipedia.org/wiki/Estrela_(company)"
+  },
+  {
+   "id": "pricesbr-r28-16",
+   "label": "Corcovado train",
+   "detail": "The rack train up to Christ the Redeemer, one adult",
+   "value": 139,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "br": 2
+   },
+   "source": "https://www.tremdocorcovado.rio/",
+   "calc": "normal fare, Nov 2026",
+   "fact": "The rack railway has climbed Corcovado since 1884",
+   "factSource": "https://en.wikipedia.org/wiki/Corcovado_Rack_Railway"
   },
   {
    "id": "pricesbr-33",
@@ -530,22 +525,6 @@
    "factSource": "https://pt.wikipedia.org/wiki/Banco_Imobili%C3%A1rio"
   },
   {
-   "id": "pricesbr-34",
-   "label": "Itaipu special tour",
-   "detail": "One adult, a tour inside the dam",
-   "value": 185.0,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "br": 3
-   },
-   "source": "https://www.turismoitaipu.com.br/",
-   "fact": "In 2020 it made more electricity than any hydro plant but one",
-   "factSource": "https://en.wikipedia.org/wiki/Itaipu_Dam"
-  },
-  {
    "id": "pricesbr-35",
    "label": "Pogobol",
    "detail": "Estrela's bouncing ball with a platform",
@@ -562,34 +541,21 @@
    "factSource": "https://pt.wikipedia.org/wiki/Pogobol"
   },
   {
-   "id": "pricesbr-36",
-   "label": "Passport",
-   "detail": "The standard fee for a Brazilian passport",
-   "value": 257.25,
-   "known": 1,
+   "id": "pricesbr-r28-17",
+   "label": "Hopi Hari ticket",
+   "detail": "One day at the theme park near São Paulo",
+   "value": 250,
+   "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "br": 1
+    "br": 3
    },
-   "source": "https://www.gov.br/pt-br/servicos/obter-passaporte-comum-para-brasileiro",
-   "fact": "If a valid passport is lost, the new one costs twice as much"
-  },
-  {
-   "id": "pricesbr-37",
-   "label": "São Paulo metro, a month",
-   "detail": "Unlimited metro rides for a month",
-   "value": 262.43,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "br": 2
-   },
-   "source": "https://www.metro.sp.gov.br/wp-content/uploads/2026/01/Painel_Tarifas_2026_curvas-2.pdf",
-   "fact": "Students and teachers pay R$2.70 a ride"
+   "source": "https://www.hopihari.com.br/",
+   "calc": "box-office price; R$135 online in Nov 2026",
+   "fact": "Hopi Hari opened on 27 November 1999",
+   "factSource": "https://pt.wikipedia.org/wiki/Hopi_Hari"
   },
   {
    "id": "pricesbr-38",
@@ -608,21 +574,6 @@
    "factSource": "https://pt.wikipedia.org/wiki/Ferrorama"
   },
   {
-   "id": "pricesbr-39",
-   "label": "São Paulo bus and metro, a month",
-   "detail": "Unlimited trips on both for a month",
-   "value": 411.13,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "br": 3
-   },
-   "source": "https://www.metro.sp.gov.br/wp-content/uploads/2026/01/Painel_Tarifas_2026_curvas-2.pdf",
-   "fact": "A 24-hour metro pass costs R$20.50"
-  },
-  {
    "id": "pricesbr-40",
    "label": "Flamengo home shirt",
    "detail": "Adidas match shirt, men's, from the club shop",
@@ -639,41 +590,10 @@
    "factSource": "https://en.wikipedia.org/wiki/CR_Flamengo"
   },
   {
-   "id": "pricesbr-41",
-   "label": "Microsoft Office for one",
-   "detail": "Microsoft 365 Personal, one year",
-   "value": 509.0,
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "br": 2
-   },
-   "source": "https://www.microsoft.com/pt-br/microsoft-365/buy/compare-all-microsoft-365-products",
-   "fact": "On offer, the first year costs R$349"
-  },
-  {
-   "id": "pricesbr-42",
-   "label": "Microsoft Office for a family",
-   "detail": "Microsoft 365 Family, one year",
-   "value": 599.0,
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "br": 2
-   },
-   "source": "https://www.microsoft.com/pt-br/microsoft-365/buy/compare-all-microsoft-365-products",
-   "fact": "Office 365 was renamed Microsoft 365 in April 2020",
-   "factSource": "https://en.wikipedia.org/wiki/Microsoft_365"
-  },
-  {
-   "id": "pricesbr-43",
-   "label": "Fernando de Noronha fee, a week",
-   "detail": "Island preservation fee for a seven-day stay",
-   "value": 672.85,
+   "id": "pricesbr-r28-18",
+   "label": "Arno tower fan",
+   "detail": "Arno's Eole Ultra NEO3 tower fan",
+   "value": 699.99,
    "known": 3,
    "kr": {
     "in": 3,
@@ -681,8 +601,10 @@
     "us": 3,
     "br": 3
    },
-   "source": "https://www.noronha.pe.gov.br/turismo/taxa-de-preservacao-ambiental/",
-   "fact": "A 30-day stay costs more than R$7,400"
+   "source": "https://www.arno.com.br/ventilador-de-torre-arno-eole-ultra-neo3-1830009725/p",
+   "calc": "Arno's price, Nov 2026",
+   "fact": "Arno belongs to France's Groupe SEB, which also owns Tefal",
+   "factSource": "https://pt.wikipedia.org/wiki/Groupe_SEB"
   },
   {
    "id": "pricesbr-44",
@@ -699,38 +621,6 @@
    "source": "https://caloi.com/produto/andes-my2026/",
    "fact": "Caloi has been making bikes since 1898",
    "factSource": "https://pt.wikipedia.org/wiki/Caloi"
-  },
-  {
-   "id": "pricesbr-45",
-   "label": "Caloi Aspen bike",
-   "detail": "29-inch bike with 24 gears",
-   "value": 1799.0,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "br": 3
-   },
-   "source": "https://caloi.com/produto/aspen-my2026/",
-   "fact": "Since 2021 Caloi has belonged to Pon, the world's biggest bike group",
-   "factSource": "https://pt.wikipedia.org/wiki/Caloi"
-  },
-  {
-   "id": "pricesbr-46",
-   "label": "PlayStation Portal",
-   "detail": "Sony's handheld for playing PS5 games",
-   "value": 1899.9,
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "br": 3
-   },
-   "source": "https://blog.br.playstation.com/2026/03/27/mudancas-de-preco-para-o-console-ps5-ps5-pro-e-o-reprodutor-remoto-playstation-portal/",
-   "fact": "It streams games from a PS5 over Wi-Fi",
-   "factSource": "https://en.wikipedia.org/wiki/PlayStation_Portal"
   },
   {
    "id": "pricesbr-47",
@@ -828,21 +718,6 @@
    "factSource": "https://en.wikipedia.org/wiki/IPad"
   },
   {
-   "id": "pricesbr-53",
-   "label": "PlayStation 5 Pro",
-   "detail": "Sony's most powerful console",
-   "value": 7499.9,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2,
-    "br": 2
-   },
-   "source": "https://blog.br.playstation.com/2026/03/27/mudancas-de-preco-para-o-console-ps5-ps5-pro-e-o-reprodutor-remoto-playstation-portal/",
-   "fact": "Its price rose from R$6,999.90 in April 2026"
-  },
-  {
    "id": "pricesbr-54",
    "label": "iPhone 17",
    "detail": "Apple's standard phone, 256 GB",
@@ -857,6 +732,40 @@
    "source": "https://www.apple.com/br/shop/buy-iphone/iphone-17",
    "fact": "Apple announced it in September 2025, alongside the iPhone Air",
    "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
+  },
+  {
+   "id": "pricesbr-r28-19",
+   "label": "Honda Pop motorbike",
+   "detail": "The Pop 110i ES, Honda's simplest bike",
+   "value": 10588,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://www.honda.com.br/motos/",
+   "calc": "'A partir de' price, Nov 2026",
+   "fact": "Honda has been the world's biggest motorbike maker since 1959",
+   "factSource": "https://en.wikipedia.org/wiki/Honda"
+  },
+  {
+   "id": "pricesbr-r28-20",
+   "label": "MacBook Air",
+   "detail": "Apple's thin laptop, base model",
+   "value": 15999,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "br": 2
+   },
+   "source": "https://www.apple.com/br/shop/buy-mac/macbook-air",
+   "calc": "Apple Brazil's price, 13-inch, Nov 2026",
+   "fact": "Sold as the world's thinnest notebook, at just 19 mm",
+   "factSource": "https://en.wikipedia.org/wiki/MacBook_Air"
   },
   {
    "id": "pricesbr-55",
@@ -875,6 +784,23 @@
    "factSource": "https://en.wikipedia.org/wiki/Royal_Enfield"
   },
   {
+   "id": "pricesbr-r28-21",
+   "label": "Yamaha Fazer motorbike",
+   "detail": "The Fazer FZ25, a 250 cc street bike",
+   "value": 25490,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://www.yamaha-motor.com.br/",
+   "calc": "'A partir de' price, Nov 2026",
+   "fact": "Yamaha's motorbike company was founded in 1955",
+   "factSource": "https://en.wikipedia.org/wiki/Yamaha_Motor_Company"
+  },
+  {
    "id": "pricesbr-56",
    "label": "Renault Kwid",
    "detail": "Renault's small car, cheapest version",
@@ -891,36 +817,55 @@
    "factSource": "https://en.wikipedia.org/wiki/Renault_Kwid"
   },
   {
-   "id": "pricesbr-57",
-   "label": "Renault Kardian",
-   "detail": "Renault's compact SUV, cheapest version",
-   "value": 99990.0,
-   "known": 2,
+   "id": "pricesbr-r28-22",
+   "label": "Chevrolet Onix",
+   "detail": "Chevrolet's small hatchback, base version",
+   "value": 99990,
+   "known": 1,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3,
-    "br": 2
-   },
-   "source": "https://www.renault.com.br/veiculos-de-passeio/kardian.html",
-   "fact": "It shares its underpinnings with the Dacia Sandero",
-   "factSource": "https://en.wikipedia.org/wiki/Renault_Kardian"
-  },
-  {
-   "id": "pricesbr-58",
-   "label": "Renault Duster",
-   "detail": "Renault's SUV, cheapest version",
-   "value": 107990.0,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 3,
     "br": 1
    },
-   "source": "https://www.renault.com.br/veiculos-de-passeio/duster.html",
-   "fact": "It first came out in 2010, badged as a Dacia",
-   "factSource": "https://en.wikipedia.org/wiki/Dacia_Duster"
+   "source": "https://www.chevrolet.com.br/",
+   "calc": "list price; offered at R$84,990 in Nov 2026",
+   "fact": "It was Brazil's best-selling car five years running, up to 2019",
+   "factSource": "https://en.wikipedia.org/wiki/Chevrolet_Onix"
+  },
+  {
+   "id": "pricesbr-r28-23",
+   "label": "Peugeot hatchback",
+   "detail": "The 208, Peugeot's small hatchback, Style version",
+   "value": 103990,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://www.peugeot.com.br/",
+   "calc": "list price of the 208 Style 26/27, Nov 2026",
+   "fact": "Brazil's 208s are built in Porto Real, Rio de Janeiro state",
+   "factSource": "https://en.wikipedia.org/wiki/Peugeot_208"
+  },
+  {
+   "id": "pricesbr-r28-24",
+   "label": "Caoa Chery Tiggo 5X",
+   "detail": "Chery's compact SUV, base version",
+   "value": 119990,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "br": 3
+   },
+   "source": "https://www.caoachery.com.br/",
+   "calc": "'A partir de' price of the Tiggo 5X Sport, Nov 2026",
+   "fact": "Brazil's Caoa bought half of Chery's Brazilian business in 2017",
+   "factSource": "https://en.wikipedia.org/wiki/Chery"
   },
   {
    "id": "pricesbr-59",
@@ -939,20 +884,38 @@
    "factSource": "https://en.wikipedia.org/wiki/Nissan_Kicks"
   },
   {
-   "id": "pricesbr-60",
-   "label": "Renault Boreal",
-   "detail": "Renault's larger SUV, cheapest version",
-   "value": 182990.0,
-   "known": 2,
+   "id": "pricesbr-r28-25",
+   "label": "Volvo EX30",
+   "detail": "Volvo's small electric SUV",
+   "value": 249950,
+   "known": 3,
    "kr": {
     "in": 3,
-    "eu": 3,
+    "eu": 2,
     "us": 3,
-    "br": 2
+    "br": 3
    },
-   "source": "https://www.renault.com.br/veiculos-de-passeio/boreal.html",
-   "fact": "Renault began making it in 2025",
-   "factSource": "https://en.wikipedia.org/wiki/Renault_Boreal"
+   "source": "https://www.volvocars.com/br/",
+   "calc": "cash price shown, Nov 2026",
+   "fact": "It is the smallest Volvo on sale",
+   "factSource": "https://en.wikipedia.org/wiki/Volvo_EX30"
+  },
+  {
+   "id": "pricesbr-r28-26",
+   "label": "Mercedes G-Class",
+   "detail": "The boxy German off-roader, base version",
+   "value": 2153900,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "br": 3
+   },
+   "source": "https://www.mercedes-benz.com.br/passengercars/models.html",
+   "calc": "'A partir de' price of the petrol G-Class, Nov 2026",
+   "fact": "It was first developed as a military off-roader",
+   "factSource": "https://en.wikipedia.org/wiki/Mercedes-Benz_G-Class"
   }
  ]
 }
