@@ -2502,7 +2502,14 @@ def round10():
         # (Round 26 added wickets to the pack: the list comes from the categories themselves; this phone is in India, where all show)
         check(sorted(crick) == sorted(i for i, d in DECKS.items() if "cricket" in (d.get("packs") or [])) and "wickets" in crick, "the Cricket pack %s" % crick)
         # 8: one icon per category, on a plain window, the cards smaller than before.
-        card = c.eval("const b = document.querySelector('.ru-tgrid .ru-cat[data-deck]'), w = b.querySelector('.ru-win'), r = b.getBoundingClientRect(); return [Math.round(r.height), getComputedStyle(w, '::before').content, Math.round(w.querySelector('svg g').getBoundingClientRect().width / w.getBoundingClientRect().width * 100)]")
+        # Round 27: pictures are on for everyone, and a category with a cover photo is a photo card (his STOP 2 pick); the
+        # drawing's rules below are for the categories without one.
+        covered = c.eval("return [...document.querySelectorAll('.ru-tgrid .ru-cat[data-deck]')].map(b => b.classList.contains('has-cover') ? !!b.querySelector('img') : null)")
+        check(all(x is None or x for x in covered), "a category with a cover shows its photo %s" % covered)
+        if None not in covered:  # every category in the pack has a cover: measure a drawn one in Film and TV (films have no photos)
+            c.eval("document.querySelector('[data-act=back]').click(); return 1"); time.sleep(0.3)
+            c.eval("document.querySelector('.ru-poster[data-topic=\"Film and TV\"]').click(); return 1"); time.sleep(0.3)
+        card = c.eval("const b = document.querySelector('.ru-tgrid .ru-cat[data-deck]:not(.has-cover)'), w = b.querySelector('.ru-win'), r = b.getBoundingClientRect(); return [Math.round(r.height), getComputedStyle(w, '::before').content, Math.round(w.querySelector('svg g').getBoundingClientRect().width / w.getBoundingClientRect().width * 100)]")
         check(card[0] <= 121 and card[1] in ("none", "normal") and card[2] <= 70, "a smaller card (%dpx tall), no pattern behind, the icon %d%% of its window" % (card[0], card[2]))
         c.eval("document.querySelector('[data-act=back]').click(); document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.3)
         icons = c.eval("const I = window.TriviwIcons || {}; return [Object.keys(I).length, [...document.querySelectorAll('.ru-regions .ru-cat[data-deck]')].filter(b => !b.querySelector('.ru-win svg g.m')).map(b => b.dataset.deck)]")
