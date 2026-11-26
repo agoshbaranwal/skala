@@ -67,7 +67,9 @@ for (const lang of LANGS) {
       // Round 24: Call it's topics and times: "Tech" (German, Dutch), "Awards" (Dutch), French "{n} points" and "{h} h {m} min".
       "Tech", "Awards", "Tennis", "{n} points", "{h} h {m} min",
       // Round 26: "Album" (French, Dutch, German, Italian) and German "Region".
-      "Album", "Region"]);
+      "Album", "Region",
+      // Round 27: "Fastest Finger" where the show has no local name for the round (the brief's rule), "Badges" (French, Dutch).
+      "Fastest Finger", "Badges"]);
     for (const k of keys) {
       if (k.kind !== "text" && k.kind !== "rich") continue;
       const v = d.ui[k.key];
