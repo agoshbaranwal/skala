@@ -1,5 +1,7 @@
 // Round 26, pictures on cards: every picture shipped has its credit and a licence we may reuse commercially, every credit
-// has its picture, and no category of people, films, albums, games, brands or clubs ever gets one.
+// has its picture, and no category of films, albums, songs, games, books or shows ever gets one (their pictures are posters
+// and covers). Round 27 (his yes, 26 Nov 2026): famous people get photos too (adults only, checked in tools/pics.py), clubs
+// their home ground, companies a building or a product; pictures are 320 px, each with its average colour.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -7,10 +9,18 @@ import fs from "node:fs";
 const built = JSON.parse(fs.readFileSync("dist/decks.json", "utf8")).decks;
 const credits = fs.existsSync("data/pics/credits.json") ? JSON.parse(fs.readFileSync("data/pics/credits.json", "utf8")) : {};
 const shipped = JSON.parse(fs.readFileSync("dist/pics-credits.json", "utf8"));
-const NEVER = ["followers", "ytsubs", "networth", "birthdays", "bollywoodstars", "kpopfollowers", "cricketruns", "iplruns", "iplauction", "nbapoints",
-  "f1points", "tennisprize", "transfers", "albumsales", "songs", "streams", "mvviews", "kpopviews", "kpopdebut", "tours", "films", "boxoffice",
-  "bollywoodyears", "bollywoodviews", "indiabox", "videogames", "gamesales", "pokemon", "books", "founded", "clubsfounded", "clubfollowers",
-  "eurovision", "uclfinals", "tvuk", "tvde", "tvepisodes", "brandsde", "brandsin", "wickets", "olympics", "worldcupgoals"];
+const NEVER = ["albumsales", "songs", "streams", "mvviews", "kpopviews", "kpopdebut", "tours", "films", "boxoffice", "bollywoodyears", "bollywoodviews",
+  "indiabox", "videogames", "gamesales", "pokemon", "books", "eurovision", "uclfinals", "tvuk", "tvde", "tvepisodes", "olympics", "worldcupgoals"];
+const colours = fs.existsSync("data/pics/colours.json") ? JSON.parse(fs.readFileSync("data/pics/colours.json", "utf8")) : {};
+// A WebP's width and height from its header (lossy VP8, lossless VP8L or extended VP8X).
+const webpSize = (f) => {
+  const b = fs.readFileSync(f), kind = b.toString("ascii", 12, 16);
+  assert.ok(b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP", f + " is not a WebP");
+  if (kind === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  if (kind === "VP8L") { const v = b.readUInt32LE(21); return [(v & 0x3fff) + 1, ((v >>> 14) & 0x3fff) + 1]; }
+  if (kind === "VP8X") return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  throw new Error(f + ": unknown WebP kind " + kind);
+};
 
 test("every picture on a card has its credit, and every credit its picture", () => {
   let n = 0;
@@ -35,7 +45,7 @@ test("every picture's licence allows reuse in a game that may earn money", () =>
   }
 });
 
-test("no picture on a category of people, films, albums, games, brands or clubs", () => {
+test("no picture on a category of films, albums, songs, games, books or shows", () => {
   for (const d of built) if (NEVER.includes(d.id)) assert.ok(!d.cards.some((c) => c.pic), d.id + " has pictures");
   for (const id of Object.keys(credits)) assert.ok(!NEVER.some((x) => id.startsWith(x + "-")), id);
 });
@@ -45,6 +55,17 @@ test("pictures stay small: one size, a few kilobytes each", () => {
     const f = "pics/" + d.id + "/" + c.id + ".webp", size = fs.statSync(f).size;
     assert.ok(size < 30000, f + " is " + size + " bytes");
   }
+});
+
+test("Round 27: every picture shipped is a square of at most 320 px, with its average colour", () => {
+  let n = 0;
+  for (const d of built) for (const c of d.cards) if (c.pic) {
+    const f = "pics/" + d.id + "/" + c.id + ".webp", [w, h] = webpSize(f);
+    assert.ok(w === h && w <= 320 && w >= 100, f + " is " + w + " x " + h);
+    assert.match(colours[c.id] || "", /^#[0-9a-f]{6}$/, c.id + ": no average colour in data/pics/colours.json");
+    n++;
+  }
+  assert.ok(n > 1000, "pictures shipped: " + n);
 });
 
 test("a picture on the removal list never ships, and the public credits page lists every picture that does", () => {

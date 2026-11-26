@@ -4,8 +4,8 @@
  * The game's own files always come from the network first, so a new version is
  * never held back (a phone kept a two-rounds-old game on 7 Nov 2026). The saved
  * copy is used only with no connection, or after 4 seconds without an answer. */
-const CACHE = "rankup-dc12f8dd9c";
-const FILES = ["./","config.js","dist/rankup.css?v=7830e897d2","dist/rankup.js?v=4f1d5e908b","dist/decks-meta.json?v=cc759ec48f","dist/decks.json?v=0ef5f58889","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fonts/anton-latin-400-normal.woff2","fonts/anton-latin-ext-400-normal.woff2","fonts/inter-cyrillic-wght-normal.woff2","fonts/inter-latin-ext-wght-normal.woff2","fonts/inter-latin-wght-normal.woff2","fonts/rubik-cyrillic-wght-normal.woff2","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
+const CACHE = "rankup-7d751617ce";
+const FILES = ["./","config.js","dist/rankup.css?v=7830e897d2","dist/rankup.js?v=4f1d5e908b","dist/decks-meta.json?v=1278d4e927","dist/decks.json?v=737386268e","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fonts/anton-latin-400-normal.woff2","fonts/anton-latin-ext-400-normal.woff2","fonts/inter-cyrillic-wght-normal.woff2","fonts/inter-latin-ext-wght-normal.woff2","fonts/inter-latin-wght-normal.woff2","fonts/rubik-cyrillic-wght-normal.woff2","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
 
 // Never all or nothing (11 Nov 2026: an Android kept an old version): on a poor connection one file that fails to save
 // must not keep a phone on the old copy. What fails is fetched again when the game asks for it.
@@ -15,7 +15,7 @@ self.addEventListener("install", (e) => {
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k.indexOf("rankup-") === 0 && k !== CACHE).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => (k.indexOf("rankup-") === 0 && k !== CACHE) || k === "skala-pics").map((k) => caches.delete(k)))) // Round 27: the 192 px pictures go (320 px since)
     .then(() => self.clients.claim()));
 });
 
@@ -26,9 +26,10 @@ self.addEventListener("fetch", (e) => {
   const fonts = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
   if (url.origin !== self.location.origin && !fonts) return;
   // The typeface never changes: the saved copy first.
-  // Round 26: a card's picture never changes under its name, so it's kept in a cache of its own, across versions.
+  // Round 26: a card's picture never changes under its name, so it's kept in a cache of its own, across versions (renamed in
+  // Round 27, when every picture was made again at 320 px).
   if (url.pathname.indexOf("/pics/") >= 0 && url.origin === self.location.origin) {
-    e.respondWith(caches.open("skala-pics").then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }))));
+    e.respondWith(caches.open("skala-pics-2").then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }))));
     return;
   }
   if (fonts) {

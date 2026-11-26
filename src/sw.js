@@ -15,7 +15,7 @@ self.addEventListener("install", (e) => {
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k.indexOf("rankup-") === 0 && k !== CACHE).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => (k.indexOf("rankup-") === 0 && k !== CACHE) || k === "skala-pics").map((k) => caches.delete(k)))) // Round 27: the 192 px pictures go (320 px since)
     .then(() => self.clients.claim()));
 });
 
@@ -26,9 +26,10 @@ self.addEventListener("fetch", (e) => {
   const fonts = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
   if (url.origin !== self.location.origin && !fonts) return;
   // The typeface never changes: the saved copy first.
-  // Round 26: a card's picture never changes under its name, so it's kept in a cache of its own, across versions.
+  // Round 26: a card's picture never changes under its name, so it's kept in a cache of its own, across versions (renamed in
+  // Round 27, when every picture was made again at 320 px).
   if (url.pathname.indexOf("/pics/") >= 0 && url.origin === self.location.origin) {
-    e.respondWith(caches.open("skala-pics").then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }))));
+    e.respondWith(caches.open("skala-pics-2").then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }))));
     return;
   }
   if (fonts) {
