@@ -13,11 +13,24 @@ from cdp import Chrome
 OUT = os.path.join(ROOT, "store", "screens"); os.makedirs(OUT, exist_ok=True)
 RAW = os.path.join(ROOT, ".cache", "raw"); os.makedirs(RAW, exist_ok=True)
 SHOTS = os.path.join(ROOT, "shots"); os.makedirs(SHOTS, exist_ok=True)
-today = dt.date.today(); d = lambda k: (today - dt.timedelta(days=k)).isoformat()
+# Round 27: a store picture never leads with a real person's face (a celebrity in an advert reads as an endorsement), so
+# the page's clock moves to the first day from today whose puzzle isn't in Celebrities (the same for everyone: engine.js).
+import json as _json, subprocess as _sp, cdp as _cdp
+def _first_day():
+    js = ("const E=require('./src/engine.js'),m=require('./dist/decks-meta.json'),D=m.decks||m;"
+          "for(let i=0;i<60;i++){const t=new Date(Date.now()+i*864e5).toISOString().slice(0,10);const d=E.dailyDeck(D,t);"
+          "if(d.group!=='Celebrities'){console.log(JSON.stringify([i,t,d.id]));break}}")
+    return _json.loads(_sp.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+_shift, _day, _deck = _first_day()
+if _shift:
+    _cdp.INIT_SCRIPT = (_cdp.INIT_SCRIPT or "") + (";{const s=%d,D=Date;class F extends D{constructor(...a){a.length?super(...a):super(D.now()+s)}static now(){return D.now()+s}}"
+        "F.UTC=D.UTC;F.parse=D.parse;window.Date=F;}" % (_shift * 86400000))
+print("store pictures for", _day, "(today's puzzle:", _deck + ")")
+today = dt.date.today() + dt.timedelta(days=_shift); d = lambda k: (today - dt.timedelta(days=k)).isoformat()
 lived = {"streak": {"n": 34, "last": today.isoformat(), "best": 34, "freezes": 2, "played": [d(k) for k in range(0, 34)], "frozen": []},
          "recent": ["height", "price", "films"], "best:normal:height": 16, "best:normal:price": 11, "best:normal:speed": 15, "best:normal": 16,
          "best:normal:films": 7, "stats": {"games": 164, "tiles": 1812, "right": 1390, "since": d(40)}, "installNudge": "done",
-         "pics": True}  # Round 26: pictures on cards (on for everyone from 2 Dec 2026)
+         "pics": True}  # Round 26: pictures on cards (on for everyone since Round 27's release)
 def raw(size, name): return os.path.join(RAW, size + "-" + name + ".png")
 def phone():
     c = Chrome(390, 844, mobile=True, gpu=True); c.resize(390, 844, mobile=True, dpr=3)
