@@ -1050,7 +1050,8 @@ def history():
         # You: no sentence about daily puzzles, no tiles-learned row; Past puzzles is a plain row.
         c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
         you = text_of(c)
-        check("perfect" not in you and "learned" not in you and "to practise" not in you, "You has no 'daily puzzles played, perfect' and no 'tiles learned, to practise'")
+        # (Round 27's badge "A perfect puzzle" is a badge, not that sentence.)
+        check(not re.search(r"\d+ perfect|daily puzzles played", you) and "learned" not in you and "to practise" not in you, "You has no 'daily puzzles played, perfect' and no 'tiles learned, to practise'")
         check(text_of(c, "[data-act=archive] b") == "Past puzzles" and text_of(c, "[data-act=archive] .n") == "1 played", "Past puzzles is a row with how many you've played (%r)" % text_of(c, "[data-act=archive] .n"))
         # A category's Play with a friend, and back to Play.
         tap(c, ".ru-tab[data-tab=play]"); wait_state(c, "home")

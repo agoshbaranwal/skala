@@ -420,3 +420,5 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 /* A photo fades in over its average colour once loaded (A3); at once for anyone who asks for less motion. */
 .ru .ru-pic { opacity: 0; transition: opacity 200ms ease; }
 .ru .ru-pic.in, .ru[data-motion="reduce"] .ru-pic { opacity: 1; }
+/* The name is Latin in every language: always in Anton. */
+.ru .ru-brand .nm, .ru .ru-railbrand { font-family: var(--ru-num); font-weight: 400; }
