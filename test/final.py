@@ -4174,7 +4174,7 @@ FAULTS = [
     ("today's link ignored", JS, "if (q.get(\"p\") === \"today\") {", "if (q.get(\"p\") === \"never\") {", "links"),
     ("tabs too wide for a phone", CSS, ".ru-tab { min-width: 0; flex: 1 1 0; padding-inline: 2px; }", ".ru-tab { min-width: 80px; }", "tabs"),
     ("names may clash", "sql2", None, None, "settle"),
-    ("the bubble sits on the tile's own side", JS, "const x = tileLeft ? this.W / 2 + 18 : this.W / 2 - 18 - w;", "const x = tileLeft ? this.W / 2 - 18 - w : this.W / 2 + 18;", "bubble"),
+    ("the bubble sits on its own strip", JS, "const x = (this.W - w) / 2, top = below ? it.y - TILE_H / 2 - 8 : it.y + TILE_H / 2 + 8 + hh;", "const x = (this.W - w) / 2, top = it.y + hh / 2;", "bubble"),  # Round 27: the ladder's bubble
     ("a game doesn't keep the streak", JS, "      s.n += 1;\n      s.last = today;", "      s.n += 0;\n      s.last = today;", "streak"),
     ("freezes don't cover a missed day", JS, "if ((s.freezes || 0) >= missed) {", "if (false) {", "streak"),
     ("the tile snaps to the road instead of the finger", JS, 'if (focusY !== null && this.phase === "keys")', "if (focusY !== null)", "drag"),
