@@ -54,7 +54,7 @@ def run(size):
     def state(c): return js(c, "return document.querySelector('.ru').dataset.state")
     def lived(c, extra=None, first_time=False):
         x = dict(LIVED); x.update(extra or {})
-        if first_time: x = {"cookies": False, "installNudge": "done", "pics": True}
+        if first_time: x = {"cookies": False, "installNudge": "done", "pics": True, "coach:demo:fastest": False, "coach:demo:survival": False, "coach:demo:groups": False}  # a first-timer sees the demos
         F.fresh(c, extra=x); js(c, PATCH)
         if not first_time:
             js(c, "const k='rankup:rankup:history', h=JSON.parse(localStorage.getItem(k)||'[]'); localStorage.setItem(k, JSON.stringify(%s.concat(h))); return 1" % json.dumps(EXTRA_HISTORY))
@@ -150,44 +150,48 @@ def run(size):
         for i in ids[:2]: js(c, "document.querySelector(\".ru-fftile[data-card='%s']\").click(); return 1" % i); time.sleep(0.15)
         shot(c, "fastest-two-picked", 0.1)
         for i in ids[2:]: js(c, "document.querySelector(\".ru-fftile[data-card='%s']\").click(); return 1" % i); time.sleep(0.15)
-        click(c, ".ru-fflock", 0.4); shot(c, "fastest-locked", 0.2)
+        shot(c, "fastest-locked", 0.25); shot(c, "fastest-revealed", 0.9)
         for _ in range(12):
             if state(c) != "ff": break
-            js(c, "const n=document.querySelector('[data-act=next]'); if(n) n.click(); return 1"); time.sleep(0.6)
+            js(c, "const n=document.querySelector('[data-act=next]'); if(n) n.click(); return 1"); time.sleep(0.9)
             ids = js(c, "return [...document.querySelectorAll('.ru-fftile')].map(b => b.dataset.card)") or []
-            for i in ids: js(c, "document.querySelector(\".ru-fftile[data-card='%s']\").click(); return 1" % i); time.sleep(0.05)
-            click(c, ".ru-fflock", 0.5)
+            ids.sort(key=lambda i: -value(i))
+            for i in ids: js(c, "const e=document.querySelector(\".ru-fftile[data-card='%s']\"); if(e) e.click(); return 1" % i); time.sleep(0.05)
+            time.sleep(2.2)
         time.sleep(1.5)
         if js(c, "return !!document.querySelector('[data-act=moment-continue]')"): shot(c, "fastest-moment", 0.1); away(c)
         shot(c, "fastest-end", 0.4)
-        go(c, "height", "groups"); shot(c, "groups-start", 0.5)
-        ids = js(c, "return [...document.querySelectorAll('.ru-gtile')].map(b => b.dataset.card)") or []
-        ids.sort(key=lambda i: -value(i))
-        js(c, "document.querySelector(\".ru-gtile[data-card='%s']\").click(); return 1" % ids[0]); shot(c, "groups-one-selected", 0.2)
-        for i in (ids[1], ids[2], ids[5]): js(c, "document.querySelector(\".ru-gtile[data-card='%s']\").click(); return 1" % i); time.sleep(0.1)
-        shot(c, "groups-four-selected", 0.2)
-        click(c, "[data-act=check]", 0.15); shot(c, "groups-wrong-check", 0.2); time.sleep(0.6)
-        click(c, "[data-act=clear]", 0.2)
-        for i in ids[:4]: js(c, "document.querySelector(\".ru-gtile[data-card='%s']\").click(); return 1" % i); time.sleep(0.08)
-        click(c, "[data-act=check]", 0.8); shot(c, "groups-band", 0.2)
-        rest = [i for i in ids[4:]]
-        for g in range(3):
+        # Spot (Groups' key): nine photos, tap all that fit, Check
+        go(c, "height", "groups"); shot(c, "spot-start", 0.6)
+        def spot_fit():
+            return js(c, "const q=document.querySelector('.ru-spq h1').textContent; return q") or ""
+        ids = js(c, "return [...document.querySelectorAll('.ru-sptile')].map(b => b.dataset.card)") or []
+        if ids:
+            js(c, "document.querySelector(\".ru-sptile[data-card='%s']\").click(); return 1" % ids[0]); shot(c, "spot-one-selected", 0.2)
+            for i in ids[1:3]: js(c, "document.querySelector(\".ru-sptile[data-card='%s']\").click(); return 1" % i); time.sleep(0.1)
+            shot(c, "spot-three-selected", 0.2)
+            click(c, "[data-act=check]", 0.2); shot(c, "spot-checking", 0.3); shot(c, "spot-revealed", 1.0)
+        for _ in range(6):
             if state(c) != "groups": break
-            for i in rest[g * 4:(g + 1) * 4]: js(c, "const e=document.querySelector(\".ru-gtile[data-card='%s']\"); if(e) e.click(); return 1" % i); time.sleep(0.06)
-            click(c, "[data-act=check]", 0.9)
+            js(c, "const n=document.querySelector('[data-act=next]'); if(n) n.click(); return 1"); time.sleep(1.6)
+            if state(c) != "groups": break
+            ids = js(c, "return [...document.querySelectorAll('.ru-sptile')].map(b => b.dataset.card)") or []
+            for i in ids[:3]: js(c, "const e=document.querySelector(\".ru-sptile[data-card='%s']\"); if(e) e.click(); return 1" % i); time.sleep(0.05)
+            click(c, "[data-act=check]", 1.2)
         time.sleep(1.5)
-        if js(c, "return !!document.querySelector('[data-act=moment-continue]')"): shot(c, "groups-moment", 0.1); away(c)
-        shot(c, "groups-end", 0.4)
-        go(c, "height", "real"); shot(c, "real-start", 0.5)
-        click(c, ".ru-realopt[data-real]", 0.2); shot(c, "real-right", 0.4)
-        click(c, ".ru-realfact [data-act=next]", 0.6)
-        click(c, ".ru-realopt:not([data-real])", 0.2); shot(c, "real-wrong", 0.4)
+        if js(c, "return !!document.querySelector('[data-act=moment-continue]')"): shot(c, "spot-moment", 0.1); away(c)
+        shot(c, "spot-end", 0.4)
+        # Quiz (Real or fake's key): a read beat, four answers, the lock, the answer sheet
+        go(c, "height", "real"); shot(c, "quiz-read", 0.2); shot(c, "quiz-start", 1.0)
+        click(c, ".ru-qzopt[data-right]", 0.2); shot(c, "quiz-lock", 0.05); shot(c, "quiz-right", 0.7)
+        click(c, ".ru-qzsheet [data-act=next]", 1.2)
+        click(c, ".ru-qzopt:not([data-right])", 0.2); shot(c, "quiz-wrong", 0.8)
         for _ in range(12):
             if state(c) != "real": break
-            click(c, ".ru-realfact [data-act=next]", 0.5); click(c, ".ru-realopt[data-real]", 0.4)
+            click(c, ".ru-qzsheet [data-act=next]", 1.1); click(c, ".ru-qzopt[data-right]", 0.8)
         time.sleep(1.5)
-        if js(c, "return !!document.querySelector('[data-act=moment-continue]')"): shot(c, "real-moment", 0.1); away(c)
-        shot(c, "real-end", 0.4)
+        if js(c, "return !!document.querySelector('[data-act=moment-continue]')"): shot(c, "quiz-moment", 0.1); away(c)
+        shot(c, "quiz-end", 0.4)
         # ---- History, Friends, You (the same player: History holds the games just played) ----
         away(c); home(c)
         click(c, ".ru-tab[data-tab=learned]", 0.8); shot(c, "history")

@@ -366,7 +366,9 @@
             : f.played ? h("span", { class: "ru-fstate done", text: tx("Played today") })
               : h("button", { class: "ru-fact", type: "button", "data-act": "nudge", text: tx("Nudge"), onclick: (e) => this.shareText(tx("Your turn: today's puzzle"), this.linkWith({ p: "today" }), e.currentTarget, "nudge") });
         return h("div", { class: "ru-fchip" + (n ? " here" : ""), "data-friend": f.key }, h("span", { class: "av" }, avatar(f.name, i), n ? h("i", { class: "dot", "aria-hidden": "true" }) : null),
-          h("b", { text: f.name }), rec ? h("small", { text: rec }) : null, act);
+          h("b", { text: f.name }), rec ? h("small", { text: rec }) : null, act,
+          // Round 28's look: the head-to-head as a results table's score, you first.
+          f.won + f.lost ? h("span", { class: "hh", "aria-hidden": "true" }, String(f.won), h("i", { text: "\u2013" }), String(f.lost)) : null);
       });
       refill(box, h("h2", { class: "ru-label", text: tx("Your friends") }), h("div", { class: "ru-frow" }, chips));
       box.hidden = false; box.dataset.drawn = "1";

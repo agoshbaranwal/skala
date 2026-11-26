@@ -11,12 +11,10 @@
 .ru[data-motion="reduce"] .ru-flame-ico canvas { animation: none; }
 
 /* The pill in the corner of home: the fire and your days. */
-.ru-streakpill { display: inline-flex; align-items: center; gap: 3px; height: 38px; padding: 0 12px 0 7px; border: 0; cursor: pointer; border-radius: 999px; background: var(--ru-surface); box-shadow: 0 3px 0 var(--ru-page-lip); color: var(--ru-ink); }
-.ru-streakpill b { font-weight: 800; font-size: 17px; font-variant-numeric: tabular-nums; }
-.ru-streakpill[data-state="dozing"] b, .ru-streakpill[data-state="broken"] b { color: var(--ru-muted); }
+.ru-streakpill { display: inline-flex; align-items: center;    border: 0; cursor: pointer; border-radius: 999px;    }
+.ru-streakpill b {   font-variant-numeric: tabular-nums; }
 .ru-streakpill[data-state="risk"] b { color: #E5204B; }
 .ru-streakpill[data-state="frozen"] b { color: #2F7DD1; }
-.ru-streakpill .ru-flame { margin-top: -3px; }
 .ru-streakpill:active { transform: scale(0.96); }
 
 /* The home's strip, only when the streak needs something today. */
@@ -50,7 +48,7 @@
 /* A freeze waiting: a little ice cube. */
 
 /* The moment after the day's first game, and the notices when you come back. */
-.ru-moment { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: calc(16px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px))) 24px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); color: #FFFFFF; background: var(--ru-stage); animation: ru-moment-in 260ms ease both; overflow: hidden; cursor: pointer; }
+.ru-moment {  inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: calc(16px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px))) 24px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); color: #FFFFFF; background: var(--ru-stage); animation: ru-moment-in 260ms ease both; overflow: hidden; cursor: pointer; }
 .ru-moment.big { background: var(--ru-stage-gold); }
 .ru-moment.frozen, .ru-moment.thawed { background: var(--ru-stage-ice); }
 .ru-moment.lost { background: var(--ru-stage-ash); }
@@ -63,7 +61,7 @@
 .ru-moment .fl { height: clamp(150px, 31vh, 250px); display: flex; align-items: flex-end; justify-content: center; margin-bottom: 8px; cursor: pointer; }
 .ru-moment .fl .ru-flame { transform-origin: 50% 100%; }
 .ru-moment .fl.small { height: 120px; }
-.ru-moment .n { font-weight: 800; font-size: clamp(72px, 14vh, 112px); line-height: 0.95; letter-spacing: -4px; color: #FFFFFF; font-variant-numeric: tabular-nums; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.3); }
+.ru-moment .n { font-weight: 800; font-size: clamp(72px, 14vh, 112px); line-height: 0.95; letter-spacing: -4px; color: #FFFFFF; font-variant-numeric: tabular-nums;  }
 .ru-moment .w { margin: 0; font-weight: 800; font-size: 26px; letter-spacing: -0.4px; color: #FFFFFF; }
 .ru-moment .sub { margin: 0; font-weight: 500; font-size: 17px; line-height: 1.4; color: rgba(255, 255, 255, 0.86); max-width: 30ch; }
 .ru-moment .ru-week { margin-top: 10px; }
@@ -86,16 +84,15 @@
 
 /* The number rolls like an odometer. */
 .ru-odo { display: inline-flex; }
-.ru-odo .dg { position: relative; display: inline-block; height: 1em; overflow: hidden; line-height: 1; }
+.ru-odo .dg { position: relative; display: inline-block; height: 1em;  line-height: 1; }
 .ru-odo .dg .was, .ru-odo .dg .now { display: block; }
 .ru-odo .dg.roll .was { position: absolute; left: 0; right: 0; top: 0; }
-.ru-odo .dg.roll .now { transform: translateY(110%); }
 .ru-odo.go .dg.roll .was { transform: translateY(-110%); transition: transform 240ms cubic-bezier(.5, 0, .9, .4); }
 .ru-odo.go .dg.roll .now { transform: translateY(0); transition: transform 360ms cubic-bezier(.2, 1.6, .4, 1) 100ms; }
 
 /* The last seven days: days played one after another join into one bar. */
 /* The week: the day's letter, then its mark; days kept one after another share one soft band. */
-.ru-week { --wk-ring: rgba(23, 18, 43, 0.14); --wk-band: rgba(255, 122, 51, 0.2); --wk-ice: rgba(120, 196, 255, 0.28); --wk-tray: rgba(23, 18, 43, 0.045); display: flex; gap: 0; justify-content: center; padding: 10px 6px 12px; border-radius: 22px; background: var(--wk-tray); }
+.ru-week {     display: flex; gap: 0; justify-content: center; padding: 10px 6px 12px; border-radius: 22px; background: var(--wk-tray); }
 .ru[data-theme="dark"] .ru-week { --wk-ring: rgba(255, 255, 255, 0.2); --wk-tray: rgba(255, 255, 255, 0.05); }
 .ru-week .d { position: relative; display: flex; flex-direction: column; align-items: center; gap: 7px; width: 42px; }
 .ru-week .d i { position: relative; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #FFFFFF; box-shadow: inset 0 0 0 2px var(--wk-ring); transition: transform 320ms cubic-bezier(.2, 1.6, .4, 1), background-color 200ms; }
@@ -105,29 +102,27 @@
 .ru-week .d[data-joinr="true"][data-kind="played"]::after { left: 50%; right: 0; background: var(--wk-band); }
 .ru-week .d[data-joinl="true"][data-kind="frozen"]::before { left: 0; right: 50%; background: var(--wk-ice); }
 .ru-week .d[data-joinr="true"][data-kind="frozen"]::after { left: 50%; right: 0; background: var(--wk-ice); }
-.ru-week .d small { font-weight: 800; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ru-muted); }
+.ru-week .d small { font-weight: 800; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase;  }
 .ru-week .d[data-kind="played"] i { background: linear-gradient(180deg, #FFB547, #FF6A2B); box-shadow: 0 2px 0 rgba(150, 40, 10, 0.32); }
 /* A day a streak freeze covered (Round 21, from the research): pale blue with a white snowflake, so it reads apart from a
    day played (orange) and a day missed (an empty ring) without a word. */
 .ru-week .d[data-kind="frozen"] i { color: #FFFFFF; background: #6FB6EE; box-shadow: 0 2px 0 #2E6FB0; }
-.ru-week .d[data-today="true"] small { color: var(--ru-ink); }
 .ru-week .d[data-today="true"] i { outline: 2.5px solid var(--ru-ink); outline-offset: 2.5px; }
-.ru-week .d[data-fresh="true"] i { transform: scale(0.35); background: transparent; box-shadow: inset 0 0 0 2px var(--wk-ring); }
-.ru-week .d[data-fresh="true"] i svg { opacity: 0; transition: opacity 160ms 260ms; }
-.ru-week .d[data-fresh="true"]::before, .ru-week .d[data-fresh="true"]::after { opacity: 0; transition: opacity 200ms 250ms; }
+.ru-week .d[data-fresh="true"] i svg {  transition: opacity 160ms 260ms; }
+.ru-week .d[data-fresh="true"]::before, .ru-week .d[data-fresh="true"]::after {  transition: opacity 200ms 250ms; }
 .ru-week.go .d[data-fresh="true"] i { transform: scale(1); background: linear-gradient(180deg, #FFB547, #FF6A2B); box-shadow: 0 2px 0 rgba(150, 40, 10, 0.32); }
 .ru-week.go .d[data-fresh="true"] i svg { opacity: 1; }
 .ru-week.go .d[data-fresh="true"]::before, .ru-week.go .d[data-fresh="true"]::after { opacity: 1; }
 
 /* The streak page. */
-.ru-streakhero { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 16px 18px; border-radius: 28px; text-align: center; color: #FFFFFF; background: var(--ru-stage); box-shadow: 0 7px 0 var(--ru-stage-lip); margin-bottom: 7px; }
+.ru-streakhero { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 16px 18px;  text-align: center; color: #FFFFFF;    }
 .ru-streakhero[data-state="frozen"] { background: var(--ru-stage-ice); --ru-stage-lip: #0A2A5A; }
 .ru-streakhero[data-state="broken"] { background: var(--ru-stage-ash); --ru-stage-lip: #0F0D14; }
 .ru-streakhero > * { position: relative; }
 .ru-streakhero .fl { height: 128px; display: flex; align-items: flex-end; justify-content: center; cursor: pointer; border-radius: 16px; }
 .ru-streakhero .fl:focus-visible { outline: 3px solid var(--ru-focus); outline-offset: 4px; }
 .ru-streakhero .num { display: flex; align-items: baseline; gap: 8px; }
-.ru-streakhero .num b { font-weight: 800; font-size: 72px; line-height: 1; letter-spacing: -3px; font-variant-numeric: tabular-nums; }
+.ru-streakhero .num b {   line-height: 1;  font-variant-numeric: tabular-nums; }
 .ru-streakhero .num span { font-weight: 800; font-size: 22px; color: rgba(255, 255, 255, 0.8); }
 .ru-streakhero .line { margin: 0 0 8px; max-width: 32ch; font-weight: 500; font-size: 16.5px; line-height: 1.4; color: rgba(255, 255, 255, 0.88); }
 .ru-streakhero > .ru-btn { width: 100%; max-width: 320px; margin-bottom: 8px; }
@@ -142,8 +137,7 @@
 .ru-repair i { width: 34px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); }
 .ru-repair i[data-on="true"] { background: linear-gradient(90deg, #FF5A36, #FFA53A); }
 .ru-sstats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.ru-sstat { display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 70px; padding: 12px 14px; border-radius: 18px; background: var(--ru-surface); color: var(--ru-ink); box-shadow: 0 4px 0 var(--ru-page-lip); }
-.ru-sstat b { font-weight: 800; font-size: 20px; letter-spacing: -0.3px; }
+.ru-sstat { display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 70px; padding: 12px 14px;   color: var(--ru-ink);  }
 .ru-sstat > span:last-child { font-weight: 600; font-size: 13px; color: var(--ru-muted); }
 /* Streak freezes (his pick B, 14 Nov 2026): the streak's own fire turned to ice, with the count on it. */
 .ru-fzbadge { position: relative; display: inline-flex; align-items: flex-end; flex: none; }
@@ -159,9 +153,8 @@
 .ru-streakinfo .ru-small { margin: 0; padding: 0; }
 .ru-streakcal { padding: 14px 16px 16px; }
 /* You: one row to the streak page. */
-.ru-streakrow { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border: 0; text-align: left; color: var(--ru-ink); cursor: pointer; font: inherit; }
+.ru-streakrow { display: flex; align-items: center; gap: 12px; width: 100%;  border: 0; text-align: left; color: var(--ru-ink); cursor: pointer; font: inherit; }
 .ru-streakrow .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.ru-streakrow .tx b { font-weight: 800; font-size: 17px; }
 .ru-streakrow .tx small { font-weight: 500; font-size: 13.5px; color: var(--ru-muted); line-height: 1.35; }
 .ru-streakrow > svg { color: var(--ru-muted); flex: none; }
 

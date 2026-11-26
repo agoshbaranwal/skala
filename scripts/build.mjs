@@ -27,7 +27,8 @@ const langStamp = (text) => createHash("sha1").update(text).digest("hex").slice(
 const jsSource = banner + ["src/engine.js", "src/places.js", "src/native.js", "src/icons.js", "src/art.js", "src/i18n.js", "src/ui.js", "src/flame.js", "src/more.js", "src/friends.js", "src/party.js", "src/modes.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n")
   .replace('"__LANG_STAMPS__"', JSON.stringify(Object.fromEntries(Object.entries(langFiles).map(([c, t]) => [c, langStamp(t)]))));
 // The stylesheet ships without its notes (11 Nov 2026: they were a fifth of it); the notes stay in src/.
-const cssSource = banner + ["src/rankup.css", "src/more.css", "src/flame.css", "src/picture.css"].map((f) => fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n{2,}/g, "\n")).join("\n");
+// Round 28: src/look.css (his pick, "A's pages, B's game pieces") loads last and is the look; the older files hold layout.
+const cssSource = banner + ["src/rankup.css", "src/more.css", "src/flame.css", "src/picture.css", "src/look.css"].map((f) => fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n{2,}/g, "\n")).join("\n");
 // Round 19 (13 Nov 2026: "Optimise the whole app to load faster"): both ship minified. The script must parse first: a
 // slip there (a name declared twice) left the page blank while every unit test passed. SKALA_PLAIN=1 builds them as written.
 try { new vm.Script(jsSource, { filename: "dist/rankup.js" }); } catch (e) { console.error("build refused: dist/rankup.js does not parse: " + e.message); process.exit(1); }

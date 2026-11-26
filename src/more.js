@@ -124,7 +124,7 @@
   App.prototype.xHead = function (title, lvl, right, deckId) {
     return h("div", { class: "ru-info ru-xinfo" }, h("div", { class: "ru-bar" },
       h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": tx("Exit"), title: tx("Exit"), onclick: () => { if (this.roomQuit) this.roomQuit(); this.goBack(); } }, icon(T._.CROSS, 22, "currentColor", 3)),
-      h("div", { class: "ru-titlebox" }, deckId ? h("span", { class: "ru-gameart", "aria-hidden": "true" }, T._.win(deckId, 62)) : null, h("h2", { class: "ru-title", text: title }),
+      h("div", { class: "ru-titlebox" }, deckId ? h("span", { class: "ru-gameart", "aria-hidden": "true" }, this.deckById(deckId) ? this.thumb(this.deckById(deckId), 62) : T._.win(deckId, 62)) : null, h("h2", { class: "ru-title", text: title }),
         null),
       this.helpButtons(() => this.higherHelp())));
   };
@@ -134,7 +134,7 @@
   App.prototype.xStrip = function (lvl, best, right) {
     return h("div", { class: "ru-xstrip" },
       lvl ? h("span", { class: "lvl", role: "img", "aria-label": tx("Difficulty: {level}", { level: LEVEL_NAMES[lvl] }) }, T._.levelBars(lvl), h("span", { text: LEVEL_NAMES[lvl] })) : null,
-      best ? h("span", { class: "best", text: tx("best {n}", { n: best }) }) : null,
+      best ? h("span", { class: "best" }, T._.bigNums(tx("best {n}", { n: best }))) : null,
       right || null);
   };
   App.prototype.higherHelp = function () {
@@ -156,12 +156,15 @@
      * block: then the drawing and the score head the panel); one goal strip (the medal track, or a short row of marks:
      * Rush's long row lives in Review and the share text); the fact; Play again; one row of three; the other way to play
      * as a slim row. */
-    const titleBox = h("div", { class: "ru-end-tb" }, h("h2", { id: "ru-end-title", text: o.title }), o.sub ? h("p", { class: "ru-end-sub", text: o.sub }) : null);
+    const titleBox = h("div", { class: "ru-end-tb" }, h("h2", { id: "ru-end-title" }, T._.bigNums(o.title)), o.sub ? h("p", { class: "ru-end-sub", text: o.sub }) : null,
+      // Round 28's look: a new best is a sticker slapped on the score (the words are in the line under it too).
+      o.best ? h("span", { class: "ru-stk ru-endbest", "data-k": "best", "aria-hidden": "true" }, h("span", { text: tx("New best") })) : null);
     const photo = o.photo && o.photo.card && o.photo.card.pic && this.picsOn() ? this.endPhoto(o.photo.card, o.photo.deck, o.photo.kicker) : null;
-    if (photo) { titleBox.classList.add("on-photo"); photo.removeAttribute("aria-hidden"); photo.append(titleBox); }
+    // Round 28's look: the score on a raised plaque that overlaps the photo's lower edge (its own block, right under it).
+    if (photo) titleBox.classList.add("on-photo");
     const goal = o.track || (o.marks && o.marks.length && o.marks.length <= 12 ? T._.marks(o.marks) : null);
     const panel = h("section", { class: "ru-panel" + (photo ? " has-photo" : ""), role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-end-title" },
-      photo,
+      photo, photo ? titleBox : null,
       photo ? null : h("div", { class: "ru-end-head" }, h("div", { class: "ru-end-art", "data-art": o.art }, T._.endArt(o.art)), titleBox),
       goal,
       o.lesson || null,
@@ -304,7 +307,7 @@
       [0, 1, 2].map((k) => { const sv = T._.s("svg", { viewBox: "0 0 28 26", width: 26, height: 24, "aria-hidden": "true" }); sv.appendChild(T._.s("path", { d: T._.HEART, fill: "currentColor" })); return h("i", { class: "ru-survheart", "data-on": String(k < lives) }, sv); }),
       null);
     const clock = () => surv ? hearts() : h("div", { class: "ru-rushbar", role: "timer", "aria-label": tx("Time left"), "data-low": String(timeLeft() < 10000) },
-      h("i", { style: "width:" + Math.min(100, 100 * timeLeft() / (RUSH_TIME * 1000)).toFixed(2) + "%" }), h("span", { class: "t", text: I.dec1(Math.floor(timeLeft() / 100) / 10) }),
+      h("span", { class: "trk" }, h("i", { style: "width:" + Math.min(100, 100 * timeLeft() / (RUSH_TIME * 1000)).toFixed(2) + "%" })), h("span", { class: "t", text: I.dec1(Math.floor(timeLeft() / 100) / 10) }),
       h("span", { class: "pips", "aria-hidden": "true" }, Array.from({ length: RUSH_RUN }, (_, i) => h("b", { "data-on": String(i < run % RUSH_RUN) }))));
     const draw = () => {
       if (!bar || !bar.isConnected) return;
@@ -332,9 +335,9 @@
       // Big Picture (Round 27): the photo fills the card, the words sit on its lower part, and the number comes up there.
       // No photo: the category's own colour and its drawing.
       const card = (c, other) => { const img = this.pic(c, deck.id); return h("button", { class: "ru-x-pick " + (img ? "has-pic" : "no-pic"), type: "button", "data-card": c.id, style: this.picStyle(c, deck.id), onclick: (e) => pickOne(c, other, e.currentTarget, A, B) },
-        img || h("span", { class: "ru-x-art", "aria-hidden": "true" }, T._.art(T._.artKey(deck.id), 120)), h("b", { text: c.label }), c.detail ? h("small", { text: c.detail }) : null, h("span", { class: "val", "data-v": fmt(c) })); };
+        img || h("span", { class: "ru-x-art", "aria-hidden": "true" }, T._.art(T._.artKey(deck.id), 120)), h("span", { class: "ru-x-plate" }, h("b", { text: c.label }), c.detail ? h("small", { text: c.detail }) : null), h("span", { class: "val", "data-v": fmt(c) })); };
       const A = card(a, b), B = card(b, a);
-      if (keep) { const v = A.querySelector(".val"); v.textContent = v.dataset.v; A.classList.add("kept"); }
+      if (keep) { const v = A.querySelector(".val"); v.textContent = v.dataset.v; A.classList.add("kept"); requestAnimationFrame(() => T.fitText(v, 24)); }
       // The next pair slides in where the answered one was (only transform and opacity move); the answered pair's verdict
       // stays in the row of ticks and crosses and its numbers in the slim line.
       const come = drawn && !this.reduce;
@@ -385,7 +388,7 @@
       if (ok) this.albumAdd(this.xDeck.id, [c.id, other.id]); // both cards of a pair got right go in the album (Round 26)
       if (alone && this.noteRight && this.noteMiss) { if (ok) { this.noteRight(c.id); this.noteRight(other.id); } else this.noteMiss(other.id, this.xDeck.id); } // Round 27: Rush practises too
       { const hi = ok ? c : other, lo = ok ? other : c, f = (x) => E.format(x.value, this.xDeck.format); lastPair = hi.label + " " + f(hi) + " \u00B7 " + lo.label + " " + f(lo); }
-      [A, B].forEach((x) => { const v = x.querySelector(".val"); v.textContent = v.dataset.v; x.disabled = true; x.classList.add("shown"); });
+      [A, B].forEach((x) => { const v = x.querySelector(".val"); v.textContent = v.dataset.v; x.disabled = true; x.classList.add("shown"); T.fitText(v, 24); }); // a long number shrinks to fit its card, never cut
       (ok ? el : el === A ? B : A).classList.add("win");
       if (!ok) el.classList.add("lose");
       marks.push(ok);
@@ -405,10 +408,12 @@
         }
         if (run % RUSH_RUN === 0 && !surv) {
           left += RUSH_BONUS * 1000; flash("ru-plus", tx("+{n} s", { n: RUSH_BONUS }));
+          if (this.sticker) this.sticker(tx("{n} in a row", { n: run }), "run");
           if (this.soundOn && this.soundOn()) { this.tone(880, 90, 0.05, "triangle"); this.tone(1318, 150, 0.05, "triangle", null, 0.08); }
           buzz([12, 30, 18], "success"); this.say(tx("+{n} s", { n: RUSH_BONUS }));
         } else { this.sfx("right", Math.min(run - 1, 12)); buzz(18, "success"); }
         if (run === 5 || run === 10 || run === 15) burst(run);
+        if (!o.room && best0 > 0 && right === best0 + 1 && this.sticker) this.sticker(tx("New best"), "best"); // Round 28: passing your best mid-run
       } else {
         run = 0;
         if (surv) { lives--; const lost = bar && bar.querySelectorAll(".ru-survheart")[lives]; if (lost) lost.classList.add("lost"); }
@@ -483,7 +488,7 @@
       const star = won.length ? won.reduce((a, b) => (b.c.pic && !a.c.pic ? b : a.c.pic && !b.c.pic ? a : (E.knownIn(b.c, region) < E.knownIn(a.c, region) ? b : a))) : seenLast;
       // Round 27: Rush's medals (his pick), on a track like Rank's: what you have, what the next one takes.
       const track = alone && !surv && deck0 ? this.rushTrack(deck0, Math.max(best0, right), lvl) : null;
-      this.endPanel({ title: tx("{n} right", { n: right }), sub: sub, marks: marks, lesson: lesson, lead: good ? "share" : null, track: track,
+      this.endPanel({ title: tx("{n} right", { n: right }), sub: sub, marks: marks, lesson: lesson, lead: good ? "share" : null, track: track, best: !o.room && newBest && best0 > 0,
         photo: { card: star ? star.c : null, deck: star ? star.d.id : null, kicker: [o.daily ? tx("Today's puzzle") : surv ? tx("Survival") : tx("Rush"), deck0 ? deck0.name : tx("Mix")] },
         art: newBest || (given !== null && right > given) ? "trophy" : right >= 10 ? "medal" : "flag",
         again: () => this.tot(o.daily ? { deck: deck0, level: lvl, seed: seed, daily: o.daily, again: true } : { deck: deck0, level: lvl, surv: surv }),
@@ -856,6 +861,17 @@
       T.Flame.icon(state, 24, T.Flame.tierOf(s.n)).el, h("b", { text: String(s.n) }));
   };
 
+  /* Round 28's look (his pick, "A's pages"): the dateline under each tab's header, a paper's folio between two rules:
+   * today's date, and this week (Monday to Sunday) as seven squares: orange for a day played, pale blue for a day a freeze
+   * kept, an outlined square for today until it's played, grey for the rest. */
+  App.prototype.folio = function () {
+    const s = this.streak(), now = new Date(), today = dayNo(localDay()), mon = today - ((now.getDay() + 6) % 7);
+    const played = new Set(s.played || []), frozen = new Set(s.frozen || []);
+    const days = [0, 1, 2, 3, 4, 5, 6].map((k) => { const d = dayOf(mon + k); return played.has(d) ? "on" : frozen.has(d) ? "fz" : mon + k === today ? "now" : ""; });
+    return h("div", { class: "ru-folio" }, h("span", { class: "dt", text: I.date(now, { weekday: "long", day: "numeric", month: "long" }) }),
+      h("span", { class: "wk", role: "img", "aria-label": tx("This week") + ": " + plural(days.filter((k) => k === "on").length, "day", "days") }, days.map((k) => h("i", { "data-k": k }))));
+  };
+
   // On the home, only when the streak needs something today: one line that opens the streak page.
   App.prototype.streakStrip = function () {
     const s = this.streak(), st = this.flameState();
@@ -1090,6 +1106,7 @@
     this.page("friends", "friends", [
       h("header", { class: "ru-top ru-ftop" }, h("h1", { class: "ru-page-title", text: tx("Friends") }),
         h("button", { class: "ru-iconbtn", type: "button", "data-act": "add-friend", "aria-label": tx("Play with friends"), onclick: () => this.together() }, icon("M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M19 8v6M16 11h6", 20, "currentColor", 2))),
+      this.folio(),
       turn.length ? h("h2", { class: "ru-label ru-fturnh", text: tx("Your turn") }) : null,
       turn.length ? h("section", { class: "ru-fturn", "aria-label": tx("Your turn") }, turn) : null,
       h("h2", { class: "ru-label ru-fstart", text: tx("Start a game") }),

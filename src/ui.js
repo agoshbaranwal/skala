@@ -180,6 +180,11 @@
     el.style.overflowWrap = over() ? "" : "normal"; // only a name too long even at the smallest size may be split
   }
   function plural(n, one, many) { return tn(n, one, many); }
+  /* Round 28's look: numbers in poster figures (Anton), the words around them in Inter. Splits a line already in the
+   * player's language at its numbers ("3 of 5 points": 3 and 5 big), so its words and their order are the language's own. */
+  function bigNums(text) {
+    return String(text).split(/([+\u2212-]?\d[\d.,:\u00A0\u202F%]*)/).filter((p) => p !== "").map((p, i) => (/\d/.test(p) ? h("b", { class: "ru-n", text: p }) : p));
+  }
   function hoursLeft(ms) {
     const hrs = Math.floor(ms / 3600000);
     if (hrs >= 1) return plural(hrs, "hour", "hours");
@@ -723,6 +728,7 @@
           h("h1", { class: "ru-brand" }, h("span", { class: "ru-brand-mark" }, bars()), h("span", { class: "ru-brand-tx" }, h("span", { class: "nm", text: this.o.title }))),
           h("div", { class: "ru-top-end" }, h("button", { class: "ru-lang", type: "button", "data-act": "language", "aria-label": tx("Language"), title: tx("Language"), onclick: () => this.langSheet() }, flag(I.flagOf(I.lang), 28)),
             this.streakPill ? this.streakPill() : null)),
+        this.folio ? this.folio() : null,
         // His pick A, 11 Nov 2026: "Put things in order" as the page's heading read as if it belonged to nothing. It is the
         // name's line now (above), "Today's puzzle" heads its card, and the posters have their own heading.
         // Round 28 (design review C1): today's puzzle first with the streak line inside it, then Jump back in, then the
@@ -778,6 +784,7 @@
     const run = () => {
       this.el.querySelectorAll(".ru-poster").forEach((p) => { const n = p.querySelector(".nm"), l = p.querySelector(".ln"); if (n) fitName(n, 15); if (l) fitName(l, 10); });
       this.el.querySelectorAll(".ru-today h2").forEach((n) => fitName(n, 15)); // "Головоломка дня" on a 320 phone
+      this.el.querySelectorAll(".ru-today h3").forEach((n) => fitText(n, 26)); // Round 28: the day's name in poster type ("EINWOHNERZAHL") shrinks, never breaks
     };
     run(); // at once (a busy phone's next frame can be late), then again as the page settles and once the fonts are in
     requestAnimationFrame(run);
@@ -797,7 +804,7 @@
     const pic = s("svg", { class: "pic", viewBox: "0 0 64 64", fill: "currentColor", "aria-hidden": "true" });
     pic.innerHTML = (root.TriviwIcons || {})[look.icon] || "";
     return h("button", { class: "ru-poster", type: "button", role: "listitem", "data-topic": t.key, style: "--c:" + look.c + ";--lip:" + look.lip, onclick: () => this.topic(t.key) },
-      h("span", { class: "art", "aria-hidden": "true" }, pic), h("b", { class: "nm", text: t.name }), home && look.line ? h("span", { class: "ln", text: look.line }) : h("span", { class: "ln", text: plural(t.decks.length, "category", "categories") }));
+      h("span", { class: "art", "aria-hidden": "true" }, pic), h("span", { class: "ct", text: I.num(t.decks.length) }), h("b", { class: "nm", text: t.name }), h("span", { class: "ln", text: tx("Categories") }));
   };
 
   // A topic's page: its categories, as the category cards. A category opens the sheet.
@@ -807,8 +814,14 @@
     this.topicNow = key;
     const level = this.level(), groups = this.groups();
     const groupOf = (dk) => groups.find((x) => x.decks.indexOf(dk) >= 0) || groups[0];
+    // Round 28 (design review A8): a header band in the topic's colour, its drawing and how many categories, instead of a
+    // short grid over an empty page.
+    const look = TOPICS[key] || { icon: t.decks[0] && t.decks[0].id, c: "#4B2FD0" };
+    const pic = s("svg", { class: "pic", viewBox: "0 0 64 64", fill: "currentColor", "aria-hidden": "true" });
+    pic.innerHTML = (root.TriviwIcons || {})[look.icon] || "";
     this.page("topic", null, [
       pageHead(t.name, () => this.home()),
+      h("div", { class: "ru-tband", style: "--c:" + look.c }, pic, h("b", { class: "ct", text: I.num(t.decks.length) }), h("span", { class: "ln", text: tx("Categories") })),
       h("div", { class: "ru-tgrid", "data-topic": key }, t.decks.map((dk) => this.catButton(dk, level, groupOf(dk))))
     ]);
     this.fitCatNames();
@@ -854,7 +867,7 @@
     const triedAny = (k) => Object.values(this.tried()).some((t) => t && t[k]) || this.history().some((x) => x.m === k || (k === "classic" && x.m === "daily"));
     const fresh = (k) => !triedAny(k) && (k === "classic" || (WAYS[k] && WAYS[k].fresh && WAYS[k].fresh()));
     const head = h("div", { class: "hd" },
-      dk ? win(dk.id, 44) : h("span", { class: "ru-win" }, art("mix", 44)),
+      dk ? this.thumb(dk, 44) : h("span", { class: "ru-win" }, art("mix", 44)),
       h("div", { class: "t" }, so && so.daily ? h("small", { class: "ru-pskicker", text: tx("Today's puzzle") }) : null, h("h3", { id: "ru-ps-title", text: dk ? dk.name : tx("Mix of every topic") }), dk && dk.top && dk.bottom ? h("span", { class: "sub", text: rangeOf(dk) }) : null, dk && dk.scope ? h("span", { class: "sub ru-scope", text: dk.scope }) : null),
       h("button", { class: "ru-plain x", type: "button", "data-act": "close", "aria-label": tx("Close"), onclick: () => close() }, icon(CROSS, 20, "currentColor", 3)));
     const ways = h("div", { class: "ru-psways", role: "radiogroup", "aria-label": tx("How to play") });
@@ -1133,6 +1146,12 @@
       h("span", { class: "ru-end-kicker", text: (kicker || []).filter(Boolean).join(" \u00B7 ") }),
       img && card ? h("span", { class: "ru-end-what", text: card.label }) : null);
   };
+  // Round 28 (design review A6: one picture per category everywhere): a small square of the category's cover photo, over
+  // its window (the drawing shows until the photo is in, and stays where there is none).
+  App.prototype.thumb = function (dk, size) {
+    const cover = dk ? this.coverOf(dk) : null;
+    return h("span", { class: "ru-thumb" + (cover ? " has-cover" : ""), "aria-hidden": "true" }, win(dk ? dk.id : "mix", size), cover);
+  };
   // A category's cover photo (Round 27, his yes to photos on category cards): the region's own pick, else the world's.
   App.prototype.coverOf = function (dk) {
     if (!dk || !dk.cv || !this.picsOn()) return null;
@@ -1218,7 +1237,7 @@
     // every tile has come in and the home is drawn again (found 13 Nov 2026: the card broke the whole game instead).
     // Big Picture (Round 27): the three tiles are photo tiles (the category's colour where a tile has no photo).
     const fan = h("div", { class: "ru-tfan", "aria-hidden": "true" }, (peek.length === 3 ? peek : [null, null, null]).map((c, i) => { const img = c ? this.pic(c, deck.id) : null; return h("span", { class: "tc " + (img ? "has-pic" : "no-pic"), "data-i": String(i), style: c ? this.picStyle(c, deck.id) : null },
-      img, h("i", { text: c && open ? E.format(c.value, deck.format) : "?" }), h("b", { text: c ? c.label : "" })); }));
+      img, h("i", { text: c && open ? E.format(c.value, deck.format) : "?" }), h("em", { class: "fig", text: "0" + (i + 1) }), h("b", { text: c ? c.label : "" })); }));
     const ends = shown.top && shown.bottom ? h("span", { class: "sub ru-tends" }, h("span", { class: "hi", text: shown.top }),
       icon("M3 12h17M15 6.5l5.5 5.5-5.5 5.5", 16, "currentColor", 2.6), h("span", { text: shown.bottom })) : h("span", { class: "sub", text: shown.name });
     const score = result ? (result.mode === "rush" || result.mode === "survival" || !result.length ? tx("{n} right", { n: result.score }) : tx("{a} of {b}", { a: result.score, b: result.length })) : null;
@@ -1229,7 +1248,10 @@
       : h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-play": "daily", text: going ? tx("Continue") : tx("Play"),
           "aria-label": going ? tx("Continue today's puzzle: {deck}", { deck: deck.name }) : tx("Play today's puzzle: {deck}", { deck: deck.name }),
           onclick: () => (going ? this.start(deck, true, { level: going }) : this.dailySheet(false)) });
-    return h("section", { class: "ru-today ru-tcard" + (result ? " done" : ""), "aria-label": tx("Today's puzzle"), style: this.picStyle(null, shown.id) }, fan,
+    // Round 28's look (his pick A): a kicker with the puzzle's number, and the number again as a huge quiet figure behind.
+    return h("section", { class: "ru-today ru-tcard" + (result ? " done" : ""), "aria-label": tx("Today's puzzle"), style: this.picStyle(null, shown.id) },
+      h("span", { class: "ru-tghost", "aria-hidden": "true", text: String(no) }),
+      h("p", { class: "ru-tkick" }, h("b", { text: tx("Today") }), h("span", { text: tx("No. {n}", { n: no }) })), fan,
       // His note, 14 Nov 2026, on the unfinished game: no "tiles placed" lines (players remember, or open it and see).
       h("div", { class: "tx" }, h("h3", { text: shown.name }), ends),
       score ? h("p", { class: "ru-tscore", text: score }) : null,
@@ -1460,6 +1482,7 @@
     const pct = s.tiles ? I.pct(Math.round((100 * s.right) / s.tiles)) : "–";
     this.page("you", "you", [
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: this.hiName() ? tx("Hi {name}", { name: this.hiName() }) : tx("You@@tab") }), roundButton("settings", tx("Settings"), PATH.gear, () => this.settings("you"))),
+      this.folio ? this.folio() : null,
       h("div", { class: "ru-ycol" },
       this.streakCard ? this.streakCard() : null,
         h("div", { class: "ru-ystats" }, stat(s.games, tnw(s.games, "game played", "games played")), stat(s.tiles, tnw(s.tiles, "tile placed", "tiles placed")), stat(pct, tx("placed right"))),
@@ -1724,6 +1747,7 @@
     const words = tour ? tx("World Tour, stop {a} of {b}", { a: c.at + 1, b: c.stops.length }) : c.deckObj.name;
     // His note, 14 Nov 2026: no "1 tile placed, 1 heart left" here ("players will either remember or can just open and know").
     return h("section", { class: "ru-carry", "aria-label": tx("Your unfinished game") },
+      c.deckObj ? this.thumb(c.deckObj, 48) : null,
       h("div", { class: "tx" }, h("b", { text: words }), c.mode && WAYS[c.mode] ? h("small", { text: WAYS[c.mode].name }) : null),
       h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "carry", text: tx("Continue"), onclick: () => this.resume() }));
   };
@@ -2041,12 +2065,12 @@
   App.prototype.histRow = function (x, i, holders) {
     const dk = this.deckById(x.d);
     const open = x.m === "quiz" || x.m === "myquiz" ? () => this.openQuiz && this.openQuiz(x.qc) : x.m === "call" ? () => this.openCall && this.openCall(x.cc) : () => this.histGame(x);
-    const pic = x.m === "quiz" || x.m === "myquiz" ? friendPic("knowme", "#D6247A") : x.m === "call" ? friendPic("callit", "#12844D") : win(dk ? dk.id : x.m === "tour" ? "tour" : "mix", 38);
+    const pic = x.m === "quiz" || x.m === "myquiz" ? friendPic("knowme", "#D6247A") : x.m === "call" ? friendPic("callit", "#12844D") : dk ? this.thumb(dk, 40) : win(x.m === "tour" ? "tour" : "mix", 40);
     const res = this.histResult(x), best = holders && holders.has(bestKey(x));
     return h("button", { class: "ru-hgame" + (isFriendGame(x) ? " friend" : ""), type: "button", "data-hist": String(i), "data-mode": x.m, "data-code": x.qc || x.cc || x.rc || null, onclick: open },
       pic,
       h("span", { class: "tx" }, h("b", { text: this.histName(x) }), h("small", { text: this.histSub(x) })),
-      h("span", { class: "res" }, res ? h("b", { text: res }) : icon(PATH.next, 18, "currentColor", 2.4),
+      h("span", { class: "res" }, res ? h("b", null, bigNums(res)) : icon(PATH.next, 18, "currentColor", 2.4),
         x.ro ? h("small", { text: tx("{n} right", { n: x.s }) }) : null,
         best ? h("span", { class: "ru-hbadge", text: tx("Best") }) : x.md ? h("span", { class: "ru-hbadge md", "data-m": x.md, text: medalName(x.md) }) : null));
   };
@@ -2108,7 +2132,7 @@
     void stat;
     const week = h("section", { class: "ru-card ru-hline ru-hweek", "aria-label": tx("This week") },
       h("span", { class: "tx" }, h("b", { class: "k", text: tx("This week") }),
-        h("span", { class: "v", text: plural(w.games, "game", "games") + (w.pct === null ? "" : " \u00b7 " + I.pct(w.pct) + " " + tx("placed right")) })),
+        h("span", { class: "v" }, bigNums(plural(w.games, "game", "games") + (w.pct === null ? "" : " \u00b7 " + I.pct(w.pct) + " " + tx("placed right"))))),
       w.games ? h("button", { class: "ru-btn ru-weekshare", type: "button", "data-act": "week-share", onclick: (e) => this.shareWeek(w, e.currentTarget) }, icon(PATH.share || PATH.next, 16, "currentColor", 2.4), h("span", { text: tx("Share") })) : null);
     const today = dayOfT(Date.now()), yest = dayOfT(Date.now() - 86400000);
     const dayName = (t) => { const k = dayOfT(t); return k === today ? tx("Today") : k === yest ? tx("Yesterday") : I.date(new Date(k + "T12:00:00Z"), { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }); };
@@ -2153,6 +2177,7 @@
     }
     this.page("notes", "learned", [
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: tx("History@@tab") })),
+      this.folio ? this.folio() : null,
       week,
       h("div", { class: "ru-ntabs", role: "tablist" },
         h("button", { type: "button", role: "tab", "aria-selected": String(which === "games"), "data-ntab": "games", text: tx("Games@@history"), onclick: () => this.notebook("games") }),
@@ -3285,10 +3310,20 @@
   };
 
   // A new best, a perfect day, a won challenge: the whole screen says so.
+  /* Round 28's look (his pick: B's game pieces): a verdict as a sticker slapped over the question, gone in about a second
+   * ("3 in a row", "New best"). Words only, never instructions; screen readers get the verdict from say() as before. */
+  App.prototype.sticker = function (words, kind) {
+    const q = this.el.querySelector(".ru-x .ru-x-q, .ru-x .ru-qzq, .ru-x .ru-ffq, .ru-x .ru-spq");
+    if (!q) return;
+    const r = q.getBoundingClientRect(), R = this.el.getBoundingClientRect();
+    const m = h("span", { class: "ru-stk", "data-k": kind || "run", "aria-hidden": "true", style: "left:" + Math.round(r.left - R.left + r.width / 2) + "px;top:" + Math.round(r.top - R.top + Math.min(r.height, 60) / 2) + "px" }, h("span", { text: words }));
+    this.el.append(m);
+    setTimeout(() => m.remove(), this.reduce ? 900 : 1150);
+  };
   App.prototype.celebrate = function () {
     if (this.reduce || !this.el.animate) return;
     const layer = h("div", { class: "ru-confetti", "aria-hidden": "true" }), W = this.el.clientWidth || 390, H = this.el.clientHeight || 800;
-    const cols = ["#FF5A5F", "#FFD23F", "#FFFFFF", "#3DDC97", "#FF8FC0", "#39A7FF"];
+    const cols = ["#5B3DF5", "#12B76A", "#FFC83D", "#E5484D", "#1D6FF2", "#FF7A1A", "#FFFFFF"]; // Round 28: the game's own colours, each piece outlined in ink
     for (let i = 0; i < 70; i++) {
       const x = Math.random() * W, drift = (Math.random() - 0.5) * 120, size = 7 + Math.random() * 7;
       const b = h("i", { style: "left:" + x + "px;width:" + size + "px;height:" + size * 0.55 + "px;background:" + cols[i % cols.length] });
@@ -3954,7 +3989,7 @@
   root.RankUp = root.Triviw = {
     version: VERSION,
     // For src/more.js (the extra ways to play, Friends, saved progress): the app and its helpers.
-    _: { refill: refill, roll: roll, WAYS: WAYS, wayName: wayName, tx: tx, tn: tn, tnw: tnw, rich: rich, sayLines: sayLines, rangeOf: rangeOf, segment: segment, setting: setting, SAY: SAY, App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars, drawMark: drawMark,
+    _: { refill: refill, roll: roll, bigNums: bigNums, WAYS: WAYS, wayName: wayName, tx: tx, tn: tn, tnw: tnw, rich: rich, sayLines: sayLines, rangeOf: rangeOf, segment: segment, setting: setting, SAY: SAY, App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars, drawMark: drawMark,
       PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars, endArt: endArt, MEDALS: MEDALS, hoursLeftFn: hoursLeft, win: win, art: art, HEART: HEART, RUSH_MEDALS: RUSH_MEDALS, medalName: medalName, artKey: (id) => (root.TriviwArt.has(id) ? id : "mix") },
     fitText: fitText,
     fitName: fitName,
