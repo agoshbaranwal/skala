@@ -21,7 +21,7 @@ const seenPending = new Set();
 const index = JSON.parse(fs.readFileSync("decks/index.json", "utf8"));
 const decks = index.decks.map((d) => JSON.parse(fs.readFileSync("decks/" + d.file, "utf8")));
 const holes = (s) => (String(s).match(/\{\w+\}/g) || []).sort();
-const FORMS = { es: ["one", "many", "other"], fr: ["one", "many", "other"], it: ["one", "many", "other"], pt: ["one", "many", "other"], de: ["one", "other"], nl: ["one", "other"], tr: ["one", "other"], ru: ["one", "few", "many", "other"], id: ["other"], ja: ["other"], ko: ["other"], zh: ["other"] };
+const FORMS = { hi: ["one", "other"], es: ["one", "many", "other"], fr: ["one", "many", "other"], it: ["one", "many", "other"], pt: ["one", "many", "other"], de: ["one", "other"], nl: ["one", "other"], tr: ["one", "other"], ru: ["one", "few", "many", "other"], id: ["other"], ja: ["other"], ko: ["other"], zh: ["other"] };
 
 test("every line the game shows was found, none written in English outside the system", () => {
   assert.ok(keys.length > 500, keys.length + " lines");
@@ -83,7 +83,8 @@ for (const lang of LANGS) {
     const d = load(lang), bad = [];
     for (const c of ["after", "before", "same", "justAbove", "justBelow", "above", "below"]) if (!d.cmp[c] || !/\{(x|X|l)\}/.test(d.cmp[c])) bad.push("cmp." + c);
     if (!/\{years\}/.test(d.cmp.after) || !/\{years\}/.test(d.cmp.before)) bad.push("cmp years");
-    for (const dk of decks.filter((x) => langsFor(x, LANGS).includes(lang))) {
+    // Round 27: Hindi has every category's own words and sentences (its tiles keep their names).
+    for (const dk of decks.filter((x) => lang === "hi" || langsFor(x, LANGS).includes(lang))) {
       const s = d.say[dk.id];
       if (!s) { bad.push("say " + dk.id); continue; }
       if (!s.q) bad.push(dk.id + ".q");
@@ -106,7 +107,7 @@ for (const lang of LANGS) {
   test(lang + ": every tile of every category is translated, in the right shape", () => {
     const d = load(lang), bad = [];
     for (const dk of decks) for (const c of dk.cards) {
-      if (langsFor(dk, LANGS).indexOf(lang) < 0) continue; // Round 26: a category for some places, in their languages
+      if (lang === "hi" || langsFor(dk, LANGS).indexOf(lang) < 0) continue; // Round 26: a category for some places, in their languages; Round 27: Hindi keeps tiles' names
       const x = ((d.decks[dk.id] || {}).cards || {})[c.id];
       if (!x || !x[0]) { bad.push(c.id + ": missing"); continue; }
       if (!!c.detail !== !!x[1]) bad.push(c.id + ": detail");
@@ -117,7 +118,7 @@ for (const lang of LANGS) {
   });
 }
 
-test("there are twelve languages besides English", () => assert.equal(LANGS.length, 12, LANGS.join(" ")));
+test("there are thirteen languages besides English (Hindi since Round 27)", () => assert.equal(LANGS.length, 13, LANGS.join(" ")));
 
 test("lines waiting for translation (i18n/PENDING.md)", () => {
   if (seenPending.size) console.log("  pending: " + seenPending.size + " lines in English until the next translation batch" + (seenPending.size > 40 ? " (past 40: time for the batch)" : ""));

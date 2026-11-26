@@ -3920,13 +3920,209 @@ def contrast():
                     c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % (lo if i == 1 else (b if lo == a else a))); time.sleep(0.12 if i == 2 else 0.9)
                 look(theme + " Rush, its answers row%s" % (" in colour-blind mode" if cb else ""))
 
-PARTS = {"round26_pics": round26_pics, "round26_game": round26_game, "round26_rush": round26_rush, "round26_places": round26_places, "round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "round21": round21, "round22": round22, "round23": round23, "round24": round24, "round25": round25, "round26": round26, "contrast": contrast, "every_count": every_count}
+# ---- Round 27 ------------------------------------------------------------------------------------------------------
+
+def round27_look():
+    """Round 27, Big Picture (his pick at STOP 2): the page is white at every difficulty and the difficulty shows as bars
+    and its word; Rush's two cards sit side by side, a photo filling a card that has one, the category's drawing on one that
+    hasn't; numbers in poster figures (Anton); Rank is a ladder of full-width strips; a category card shows its cover photo;
+    today's three tiles sit in a row; the end of a game opens on a photo with the score in poster type."""
+    with phone() as c:
+        fresh(c, extra={"cookies": False, "pics": True, "level": "hard"}); wait_state(c, "home")
+        tiles = c.eval("return [...document.querySelectorAll('.ru-tfan .tc')].map(t => Math.round(t.getBoundingClientRect().top))")
+        check(len(tiles) == 3 and len(set(tiles)) == 1, "today's three tiles sit in a row %s" % tiles)
+        c.eval(go_js("height", "rush", "hard")); wait_state(c, "tot"); time.sleep(0.6)
+        bg = c.eval("return getComputedStyle(document.querySelector('.ru')).backgroundColor")
+        check(bg in ("rgb(255, 255, 255)", "rgba(0, 0, 0, 0)"), "a Hard game's page is white, not crimson (%s)" % bg)
+        check("Hard" in text_of(c, ".ru-xstrip .lvl"), "  the difficulty shows as its word with bars")
+        r = c.eval("""const p = [...document.querySelectorAll('.ru-x-pick')].map(b => b.getBoundingClientRect()); return [Math.round(p[0].top), Math.round(p[1].top), Math.round(p[0].left), Math.round(p[1].left), Math.round(p[0].width)]""")
+        check(r[0] == r[1] and r[3] > r[2] + r[4] - 2, "Rush's two cards side by side %s" % r)
+        fill = c.eval("""const b = [...document.querySelectorAll('.ru-x-pick.has-pic')][0]; if (!b) return null; const i = b.querySelector('.ru-pic').getBoundingClientRect(), r = b.getBoundingClientRect(); return [Math.round(i.width - r.width), Math.round(i.height - r.height)]""")
+        check(fill is None or (abs(fill[0]) <= 1 and abs(fill[1]) <= 1), "  a photo fills its card %s" % fill)
+        nopic = c.eval("const b = document.querySelector('.ru-x-pick.no-pic'); return b ? !!b.querySelector('.ru-x-art svg') : null")
+        check(nopic in (None, True), "  a card with no photo shows its category's drawing")
+        a, b = tot_cards(c); c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % a); time.sleep(0.1)
+        font = c.eval("return getComputedStyle(document.querySelector('.ru-x-pick .val')).fontFamily")
+        check("Anton" in font, "  the number in poster figures (%s)" % font)
+        shot(c, "r27-rush")
+    with phone() as c:
+        fresh(c, extra={"cookies": False, "pics": True}); wait_state(c, "home")
+        c.eval(go_js("height", "classic")); wait_state(c, "ready"); time.sleep(0.4)
+        for _ in range(3): place(c, True, 1.1)
+        xs = c.eval("return [...document.querySelectorAll('.ru-tile')].map(t => { const r = t.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.width)]; })")
+        check(len(xs) >= 4 and len({tuple(x) for x in xs}) == 1 and xs[0][1] > 300, "Rank is a ladder: every strip the same place and width, nearly the board's %s" % xs[:3])
+        shot(c, "r27-rank")
+    with phone() as c:
+        fresh(c, extra={"cookies": False, "pics": True}); wait_state(c, "home")
+        c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.4)
+        cov = c.eval("const i = document.querySelector('.ru-regions .ru-cat.has-cover .ru-cover'); return i ? i.getAttribute('src') : null")
+        check(bool(cov) and "pics/" in cov, "a category card shows its cover photo (%s)" % cov)
+
+def round27_modes():
+    """Round 27's ways to play, alone (his rule: single player first): a category's sheet offers six (Rush across the top,
+    then Rank and the four new ones), today's offers Rush and Rank only; Survival has three hearts and ends at the third
+    miss; Fastest Finger numbers the tiles in the order you tap them and locks only with all four; Groups turns the top
+    four into a band and a wrong four costs one of four dots; Real or fake shows four numbers, one real, then the fact."""
+    with phone() as c:
+        fresh(c, extra={"cookies": False}); wait_state(c, "home")
+        c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.3)
+        c.eval("document.querySelector('.ru-regions .ru-cat[data-deck=height]').click(); return 1"); time.sleep(0.4)
+        ways = c.eval("return [...document.querySelectorAll('.ru-psway')].map(b => b.dataset.way)")
+        check(ways == ["rush", "classic", "survival", "fastest", "groups", "real"], "a category's sheet: six ways %s" % ways)
+        fresh(c, extra={"cookies": False}); wait_state(c, "home")
+        c.eval("document.querySelector('[data-play=daily]').click(); return 1"); time.sleep(0.4)
+        ways = c.eval("return [...document.querySelectorAll('.ru-psway')].map(b => b.dataset.way)")
+        check(ways == ["rush", "classic"], "  today's puzzle: Rush and Rank only %s" % ways)
+    with phone() as c:  # Survival
+        fresh(c, extra={"cookies": False}); wait_state(c, "home")
+        c.eval(go_js("speed", "survival", "easy")); wait_state(c, "tot"); time.sleep(0.5)
+        hearts = c.eval("return [...document.querySelectorAll('.ru-survheart')].map(h => h.dataset.on).join(',')")
+        check(hearts == "true,true,true" and not c.eval("return !!document.querySelector('.ru-rushbar')"), "Survival: three hearts, no clock (%s)" % hearts)
+        for i in range(3):
+            a, b = tot_cards(c); lo = a if CARD[a][1]["value"] < CARD[b][1]["value"] else b
+            c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % lo); time.sleep(0.95)
+            if i == 0: check(c.eval("return [...document.querySelectorAll('.ru-survheart')].filter(h => h.dataset.on === 'true').length") == 2, "  a miss costs a heart")
+        check(ru_state(c) == "tot-end" and c.eval("return !!document.querySelector('.ru-panel')"), "  the third miss ends it (%s)" % ru_state(c))
+        h0 = store(c, "history")[0]
+        check(h0["m"] == "survival" and h0["d"] == "speed", "  History has it as Survival %s" % {k: h0.get(k) for k in ("m", "d")})
+    with phone() as c:  # Fastest Finger
+        fresh(c, extra={"cookies": False}); wait_state(c, "home")
+        c.eval(go_js("height", "fastest", "easy")); wait_state(c, "ff"); time.sleep(0.5)
+        ids = c.eval("return [...document.querySelectorAll('.ru-fftile')].map(b => b.dataset.card)")
+        check(len(ids) == 4, "Fastest Finger: four tiles %s" % ids)
+        ids.sort(key=lambda i: -CARD[i][1]["value"])
+        for k, i in enumerate(ids[:3]): c.eval("document.querySelector(\".ru-fftile[data-card='%s']\").click(); return 1" % i); time.sleep(0.1)
+        nums = c.eval("return [...document.querySelectorAll('.ru-fftile')].map(b => b.dataset.card + ':' + b.dataset.n)")
+        locked = c.eval("return document.querySelector('.ru-fflock').disabled")
+        check(all((n.split(":")[1] == str(ids.index(n.split(":")[0]) + 1)) if ids.index(n.split(":")[0]) < 3 else n.split(":")[1] == "" for n in nums) and locked, "  each tile shows the number of its tap, and Lock waits for all four %s" % nums)
+        c.eval("document.querySelector(\".ru-fftile[data-card='%s']\").click(); document.querySelector('.ru-fflock').click(); return 1" % ids[3]); time.sleep(0.3)
+        check(c.eval("return [...document.querySelectorAll('.ru-fftile.win')].length") == 4 and c.eval("return document.querySelector('.ru-fftile .val').textContent") != "", "  locked in the right order: all four right, their numbers showing")
+    with phone() as c:  # Groups
+        fresh(c, extra={"cookies": False}); wait_state(c, "home")
+        c.eval(go_js("height", "groups", "easy")); wait_state(c, "groups"); time.sleep(0.5)
+        ids = c.eval("return [...document.querySelectorAll('.ru-gtile')].map(b => b.dataset.card)")
+        check(len(ids) == 16, "Groups: sixteen tiles (%d)" % len(ids))
+        ids.sort(key=lambda i: -CARD[i][1]["value"])
+        for i in [ids[0], ids[1], ids[2], ids[4]]: c.eval("document.querySelector(\".ru-gtile[data-card='%s']\").click(); return 1" % i); time.sleep(0.08)
+        c.eval("document.querySelector('[data-act=check]').click(); return 1"); time.sleep(0.6)
+        dots = c.eval("return [...document.querySelectorAll('.ru-gdots i')].filter(i => i.dataset.on === 'true').length")
+        check(dots == 3 and not c.eval("return !!document.querySelector('.ru-gband')"), "  a wrong four costs one of four dots (%s left)" % dots)
+        c.eval("document.querySelector('[data-act=clear]').click(); return 1"); time.sleep(0.2)
+        for i in ids[:4]: c.eval("document.querySelector(\".ru-gtile[data-card='%s']\").click(); return 1" % i); time.sleep(0.08)
+        c.eval("document.querySelector('[data-act=check]').click(); return 1"); time.sleep(0.6)
+        band = c.eval("const b = document.querySelector('.ru-gband'); return b ? b.dataset.g : null")
+        check(band == "0" and c.eval("return document.querySelectorAll('.ru-gtile').length") == 12, "  the top four become a band; twelve tiles left (%s)" % band)
+    with phone() as c:  # Real or fake
+        fresh(c, extra={"cookies": False}); wait_state(c, "home")
+        c.eval(go_js("height", "real", "easy")); wait_state(c, "real"); time.sleep(0.5)
+        opts = c.eval("return [...document.querySelectorAll('.ru-realopt')].map(b => [b.textContent, !!b.dataset.real])")
+        check(len(opts) == 4 and sum(1 for o in opts if o[1]) == 1 and len({o[0] for o in opts}) == 4, "Real or fake: four different numbers, one real %s" % opts)
+        c.eval("document.querySelector('.ru-realopt[data-real]').click(); return 1"); time.sleep(0.3)
+        check(c.eval("return !!document.querySelector('.ru-realopt.win') && !!document.querySelector('.ru-realfact [data-act=next]')"), "  picking the real one: it turns right, and Next comes with the fact")
+
+def round27_rush():
+    """Round 27's Rush upgrades and counts: on Easy the winner stays (the higher card of a pair takes on the next, its
+    number showing); racing your best run shows how far ahead you are; the end shows a medal track; a game played alone
+    with counting on is counted (result and answers) and, with five others today, says "Equal or better than X%"; Review
+    shows how often players get a tile right once 20 have answered it."""
+    sql("delete from public.results; delete from public.answers;")
+    for k in range(5): sql("insert into public.results (dev, mode, what, lvl, score) values ('other%d', 'rush', 'speed', 'easy', 0)" % k)  # all at 0: any score is "equal or better than" all of them
+    sql("insert into public.answers (dev, mode, lvl, card, ok) select 'other' || g, 'rush', 'easy', c, g %% 3 <> 0 from generate_series(1, 25) g, unnest(array[%s]) c" % ",".join("'%s'" % x["id"] for x in DECKS["speed"]["cards"]))
+    with phone() as c:
+        fresh(c, extra={"cookies": True, "rush2:best:easy:speed": 30, "rush2:ghost:easy:speed": [50000] * 30}); wait_state(c, "home")
+        c.eval(go_js("speed", "rush", "easy")); wait_state(c, "tot"); time.sleep(0.5)
+        a, b = tot_cards(c); hi = a if CARD[a][1]["value"] > CARD[b][1]["value"] else b
+        c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % hi); time.sleep(0.6)
+        kept = c.eval("const k = document.querySelector('.ru-x-pick.kept'); return k ? [k.dataset.card, k.querySelector('.val').textContent] : null")
+        check(kept and kept[0] == hi and kept[1], "Easy Rush: the winner stays, its number showing %s (was %s)" % (kept, hi))
+        g = c.eval("const g = document.querySelector('.ru-ghost'); return g && !g.hidden ? g.textContent : null")
+        check(g and g.startswith("+"), "racing your best: ahead of a slow best run (%s)" % g)
+        time.sleep(62)
+        track = c.eval("const t = document.querySelector('.ru-panel .ru-mtrack'); return t ? t.textContent : null")
+        check(track and ("for" in track or "Gold" in track), "the end shows Rush's medal track (%s)" % (track or "")[:60])
+        time.sleep(1.5)
+        n = sql("select count(*) from public.results where mode = 'rush' and what = 'speed' and dev not like 'other%'")
+        check(n == "1", "a game played alone with counting on is counted once (%s)" % n)
+        stand = c.eval("const s = document.querySelector('.ru-standx'); return s ? s.textContent : null")
+        check(stand and "%" in stand, "  with five others today: 'Equal or better than X%%' (%s)" % stand)
+        c.eval("document.querySelector('.ru-panel [data-act=review]').click(); return 1"); time.sleep(1.5)
+        crowd = c.eval("return [...document.querySelectorAll('.ru-crowd small')].map(x => x.textContent)")
+        check(crowd and all("%" in x for x in crowd), "Review: how often players get each tile right %s" % crowd[:2])
+    with phone() as c:
+        fresh(c, extra={"cookies": False}); wait_state(c, "home")
+        c.eval(go_js("speed", "real", "easy")); wait_state(c, "real"); time.sleep(0.4)
+        for k in range(10):
+            c.eval("document.querySelector('.ru-realopt[data-real]').click(); return 1"); time.sleep(0.15)
+            c.eval("const n = document.querySelector('.ru-realfact [data-act=next]'); if (n) n.click(); return 1"); time.sleep(0.25)
+        time.sleep(1.2)
+        check(ru_state(c) == "real-end" and sql("select count(*) from public.results where mode = 'real'") == "0", "  with counting off a finished game is not counted (%s)" % ru_state(c))
+
+def round27_more():
+    """Round 27: a missed tile comes back a day later and leaves To practise after two right answers; badges on You
+    (a 7-day streak earns its badge); a song's details offer its official video in YouTube's privacy-enhanced player,
+    loaded only on the tap."""
+    with phone() as c:
+        fresh(c, extra={"cookies": False}); wait_state(c, "home")
+        r = c.eval("""const app = document.querySelector('.ru').__app || null; return 1""")
+        c.eval(go_js("height", "classic")); wait_state(c, "ready"); time.sleep(0.4)
+        place(c, False, 1.2)
+        notes = store(c, "notes")
+        nid = next(iter(notes)) if notes else None
+        due = notes[nid].get("due") if nid else None
+        check(nid and due and 20 * 3600e3 < due - time.time() * 1000 < 25 * 3600e3, "a missed tile comes back about a day later (%s)" % (due and round((due - time.time() * 1000) / 3600e3, 1)))
+    with phone() as c:
+        today = time.strftime("%Y-%m-%d")
+        fresh(c, extra={"cookies": False, "streak": {"n": 7, "last": today, "best": 7, "freezes": 0, "played": [], "frozen": []}}); wait_state(c, "home")
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); time.sleep(0.5)
+        got = c.eval("return [...document.querySelectorAll('.ru-badge')].map(b => b.dataset.got)")
+        check(len(got) == 10 and got[0] == "true" and got[1] == "false", "badges on You: ten, the 7-day streak earned %s" % got)
+    with phone() as c:
+        c.send("Network.enable"); c.send("Network.setBlockedURLs", urls=["*youtube*", "*ytimg*", "*googlevideo*"])
+        fresh(c, extra={"cookies": False}); wait_state(c, "home")
+        c.eval(go_js("songs", "classic", "easy")); wait_state(c, "ready"); time.sleep(0.4)
+        c.eval("document.querySelector('.ru-tile').click(); return 1"); time.sleep(0.4)
+        btn = c.eval("return !!document.querySelector('.ru-detail [data-act=video]')")
+        frames0 = c.eval("return document.querySelectorAll('iframe').length")
+        check(btn and frames0 == 0, "a song's details offer Play the video, and nothing from YouTube is loaded yet (%s, %s)" % (btn, frames0))
+        c.eval("document.querySelector('.ru-detail [data-act=video]').click(); return 1"); time.sleep(0.4)
+        src = c.eval("const f = document.querySelector('.ru-ytframe'); return f ? f.getAttribute('src') : null")
+        check(src and src.startswith("https://www.youtube-nocookie.com/embed/"), "  the tap opens YouTube's privacy-enhanced player (%s)" % (src or "")[:60])
+        size = c.eval("const r = document.querySelector('.ru-ytbox').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]")
+        check(size[0] >= 200 and size[1] >= 200, "  at least 200 by 200, as YouTube asks %s" % size)
+        check(bool(text_of(c, ".ru-ytcredit")), "  the channel named under it")
+
+PARTS = {"round27_look": round27_look, "round27_modes": round27_modes, "round27_rush": round27_rush, "round27_more": round27_more, "round26_pics": round26_pics, "round26_game": round26_game, "round26_rush": round26_rush, "round26_places": round26_places, "round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "round21": round21, "round22": round22, "round23": round23, "round24": round24, "round25": round25, "round26": round26, "contrast": contrast, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
 JS = os.path.join(REPO, "dist", "rankup.js")
 CSS = os.path.join(REPO, "dist", "rankup.css")
 FAULTS = [
+    # Round 27
+    ("Rush's cards stacked again", CSS, ".ru-x-tot .ru-x-pair { flex: 0 0 auto; flex-direction: row;", ".ru-x-tot .ru-x-pair { flex: 0 0 auto; flex-direction: column;", "round27_look"),
+    ("the difficulty colours the page again", CSS, "\n.ru, .ru[data-world] {\n  --ru-font:", "\n.ru {\n  --ru-font:", "round27_look"),
+    ("a photo fills half its card", CSS, ".ru-x-tot :is(.ru-x-pick, .ru-x-was) .ru-pic { position: absolute; inset: 0; width: 100%; height: 100%;", ".ru-x-tot :is(.ru-x-pick, .ru-x-was) .ru-pic { position: absolute; inset: 0; width: 100%; height: 50%;", "round27_look"),
+    ("Rush's numbers in the text type", CSS, ".ru-x-tot :is(.ru-x-pick, .ru-x-was) .val { font-family: var(--ru-num);", ".ru-x-tot :is(.ru-x-pick, .ru-x-was) .val { font-family: inherit;", "round27_look"),
+    ("Rank zigzags again", JS, "if (this.bigPicture) { this.tileW = Math.min(W - 28, 560); this.off = 0; }", "if (false) { this.tileW = Math.min(W - 28, 560); this.off = 0; }", "round27_look"),
+    ("no cover photo on category cards", JS, "win(dk.id, 64), this.coverOf(dk),", "win(dk.id, 64), null,", "round27_look"),
+    ("today's tiles stacked", CSS, ".ru .ru-tfan { height: auto; display: grid;", ".ru .ru-tfan { height: auto; display: block;", "round27_look"),
+    ("today's puzzle offers every way", JS, 'const wayKeys = so && so.daily ? ["rush", "classic"] : Object.keys(WAYS);', "const wayKeys = Object.keys(WAYS);", "round27_modes"),
+    ("Survival shows a clock", JS, "const clock = () => surv ? hearts() : h(", "const clock = () => false ? hearts() : h(", "round27_modes"),
+    ("a miss in Survival costs no heart", JS, "if (surv) { lives--;", "if (surv) { lives -= 0;", "round27_modes"),
+    ("Fastest Finger locks with fewer than four", JS, "if (lock) lock.disabled = order.length < 4;", "if (lock) lock.disabled = false;", "round27_modes"),
+    ("Groups forgives a wrong four", JS, "        mistakes++;", "        mistakes += 0;", "round27_modes"),
+    ("Real or fake marks every number real", JS, '"data-real": x === q.c ? "1" : null', '"data-real": "1"', "round27_modes"),
+    ("the winner never stays", JS, 'stays = alone && lvl === "easy" && !surv;', "stays = false;", "round27_rush"),
+    ("no race against your best", JS, "if (ghost && ghost[right - 1] !== undefined) {", "if (false) {", "round27_rush"),
+    ("no medal track in Rush", JS, "const track = alone && !surv && deck0 ? this.rushTrack(", "const track = false ? this.rushTrack(", "round27_rush"),
+    ("a solo Rush isn't counted", JS, "if (alone && this.countGame) this.countGame(", "if (false) this.countGame(", "round27_rush"),
+    ("counted with counting off", JS, "if (!this.cloud || !this.counting || !this.counting()) return;\n    const args = {", "if (!this.cloud) return;\n    const args = {", "round27_rush"),
+    ("the standing line never shows", JS, 'if (n < 5 || pct < 50 || panel.querySelector(".ru-standx")) return;', "return;", "round27_rush"),
+    ("Review without the crowd", JS, "if (this.crowdOf && items.length) this.crowdOf(", "if (false) this.crowdOf(", "round27_rush"),
+    ("a missed tile is due at once", JS, "ok: false, r: 0, due: Date.now() + DAY };", "ok: false, r: 0, due: Date.now() };", "round27_more"),
+    ("the 7-day badge needs 8 days", JS, 'name: tx("7-day streak"), got: bestStreak >= 7 },', 'name: tx("7-day streak"), got: bestStreak > 7 },', "round27_more"),
+    ("the video player isn't the privacy-enhanced one", JS, '"https://www.youtube-nocookie.com/embed/" + card.yt', '"https://www.youtube.com/embed/" + card.yt', "round27_more"),
+    ("the video smaller than YouTube allows", CSS, ".ru .ru-ytbox { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 200px;", ".ru .ru-ytbox { position: relative; width: 100%; aspect-ratio: auto; height: 150px; min-height: 0;", "round27_more"),
     # Round 19 (13 Nov 2026).
     ("an event lists every stranger who called it", "sqlfn", ("create or replace function private.call_view", "'names', case when c.kind = 'event' then '[]'::jsonb else", "20261126000001_callit_weekly.sql"), "'names', case when false then '[]'::jsonb else", "round19"),
     ("an event shows everyone's table, names and all", "sqlfn", ("create or replace function private.call_view", "and (c.kind <> 'event' or p.dev = p_dev)", "20261126000001_callit_weekly.sql"), "", "round19"),

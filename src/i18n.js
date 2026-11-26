@@ -11,6 +11,7 @@
   "use strict";
   const LANGS = [
     { code: "en", name: "English", flag: "gb" },
+    { code: "hi", name: "हिन्दी", flag: "in" }, // Round 27 (his pick): the game's words in Hindi; tiles keep their names
     { code: "es", name: "Español", flag: "es" },
     { code: "pt", name: "Português", sub: "Brasil", flag: "br" },
     { code: "fr", name: "Français", flag: "fr" },

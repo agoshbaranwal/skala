@@ -12,7 +12,7 @@ import { langsFor } from "./i18n-places.mjs";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 process.chdir(ROOT);
 const LANGS = fs.readdirSync("i18n").filter((f) => /^[a-z]{2}\.json$/.test(f)).map((f) => f.slice(0, 2));
-const FORMS = { es: ["one", "many", "other"], fr: ["one", "many", "other"], it: ["one", "many", "other"], pt: ["one", "many", "other"], de: ["one", "other"], nl: ["one", "other"], tr: ["one", "other"], ru: ["one", "few", "many", "other"], id: ["other"], ja: ["other"], ko: ["other"], zh: ["other"] };
+const FORMS = { hi: ["one", "other"], es: ["one", "many", "other"], fr: ["one", "many", "other"], it: ["one", "many", "other"], pt: ["one", "many", "other"], de: ["one", "other"], nl: ["one", "other"], tr: ["one", "other"], ru: ["one", "few", "many", "other"], id: ["other"], ja: ["other"], ko: ["other"], zh: ["other"] };
 const index = JSON.parse(fs.readFileSync("decks/index.json", "utf8"));
 const decks = index.decks.map((d) => JSON.parse(fs.readFileSync("decks/" + d.file, "utf8")));
 const holes = (s) => (String(s).match(/\{\w+\}/g) || []).sort().join(",");
@@ -43,10 +43,11 @@ if (!process.argv.includes("--merge")) {
     for (const k of keys) if (d.ui[k.key] === undefined || d.ui[k.key] === "") out.ui[k.key] = { en: k.key.split("@@")[0], kind: k.kind, where: k.note || k.file || "" };
     for (const deck of decks) {
       if (only.length && !only.includes(deck.id)) continue;
-      if (langsFor(deck, LANGS).indexOf(lang) < 0) continue; // Round 26: a category for some places, in their languages
+      if (lang !== "hi" && langsFor(deck, LANGS).indexOf(lang) < 0) continue; // Round 26: a category for some places, in their languages (Hindi: every category's own words)
       const have = d.decks[deck.id], cards = {};
       // A tile missing, named for redoing, or given a fact since it was translated (Round 26: facts added to old tiles).
-      for (const c of deck.cards) if (!have || !have.cards || !have.cards[c.id] || redo.has(c.id) || (c.fact && !have.cards[c.id][2])) cards[c.id] = { label: c.label, detail: c.detail || "", fact: c.fact || "", as: c.as || c.label };
+      // Round 27: Hindi has the game's own words and each category's name, sentences and scope; tiles keep their names (E5).
+      if (lang !== "hi") for (const c of deck.cards) if (!have || !have.cards || !have.cards[c.id] || redo.has(c.id) || (c.fact && !have.cards[c.id][2])) cards[c.id] = { label: c.label, detail: c.detail || "", fact: c.fact || "", as: c.as || c.label };
       // A category's own words: when it's new, or named with --heads (its English changed: Round 26's F1 podiums); its scope
       // line when it has none yet or is named with --heads.
       const head = !have || heads.has(deck.id), scope = deck.scope && (head || !have.scope);
