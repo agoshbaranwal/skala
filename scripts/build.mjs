@@ -89,17 +89,32 @@ for (const d of allDecks) for (const c of d.cards) {
   const f = "pics/" + d.id + "/" + c.id + ".webp";
   if (picCredits[c.id] && !picHidden[c.id] && fs.existsSync(f)) { c.pic = picColours[c.id] || 1; picFiles.push(f); }
 }
-// Round 27, Big Picture: each category's cover photo (his yes to photos on category cards, 26 Nov 2026): the best-known
-// thing in it that has a photo, for the world (cv.w) and for each region where its own best-known thing differs. A category
-// with no photo keeps its drawing. The same pick all day and every day (a hash, not a random draw).
-for (const d of allDecks) {
-  const withPic = d.cards.filter((c) => c.pic);
-  if (!withPic.length) continue;
-  const h = (s) => { let x = 2166136261; for (const ch of s) { x ^= ch.charCodeAt(0); x = Math.imul(x, 16777619); } return x >>> 0; };
-  const pick = (rate) => { const best = Math.min(...withPic.map(rate)); const top = withPic.filter((c) => rate(c) === best).sort((a, b) => (a.id < b.id ? -1 : 1)); return top[h(d.id) % top.length].id; };
-  const cv = { w: pick((c) => c.known || 3) };
-  for (const r of Object.keys((withPic[0] && withPic[0].kr) || {})) { const id = pick((c) => (c.kr && [1, 2, 3].includes(c.kr[r]) ? c.kr[r] : 4)); if (id !== cv.w) cv[r] = id; }
-  d.cv = cv;
+// Round 27, Big Picture: each category's cover photo (his yes to photos on category cards, 26 Nov 2026), for the world (cv.w)
+// and for each region where its own best-known thing differs. A category with no photo keeps its drawing.
+// Round 28 (27 Nov 2026), the cover rule. Round 27 took the best-known tile with any picture, ties broken by a hash, so
+// Sugar showed a tray of speckled eggs, Population a flag cropped into a red and white band, Water footprint a drawing of
+// corn. Now the cover is the photo of the category's most recognisable tile among those that make a good cover:
+// tools/pics.py covers judges every shipped picture into data/pics/covers.json "score" (a photograph, not a flag, a chart,
+// a map or a drawing; no text in the square; the subject filling it, near the middle; sharp, from a big original; Commons
+// Quality and Featured pictures higher; 0 = it can't be a cover). Best known first: for the world the tile known everywhere
+// (kn's "all" digit, else known), for a region its own digit, and a region gets its own cover only when that one is better
+// known there than the world's. A tie goes to the better photo, then the lower id: the same pick every day. After the eye
+// check, "pick" (category -> tile) names the cover by hand, for every region. A category none of whose photos can be a cover keeps
+// its drawing.
+{
+  const coverData = fs.existsSync("data/pics/covers.json") ? JSON.parse(fs.readFileSync("data/pics/covers.json", "utf8")) : {};
+  const score = coverData.score || {}, hand = coverData.pick || {};
+  const KN = REGIONS.concat(["all"], MORE); // the digits of kn, in order
+  for (const d of allDecks) {
+    const pool = d.cards.filter((c) => c.pic && (!coverData.score || score[c.id] > 0)); // no covers.json yet: any photo
+    const byHand = d.cards.find((c) => c.pic && c.id === hand[d.id]);
+    if (!pool.length && !byHand) continue;
+    const tier = (c, r) => { const t = c.kn ? +c.kn[KN.indexOf(r)] : NaN; return [1, 2, 3].includes(t) ? t : r === "all" ? c.known || 3 : 9; };
+    const best = (r) => pool.slice().sort((a, b) => tier(a, r) - tier(b, r) || (a.known || 3) - (b.known || 3) || score[b.id] - score[a.id] || (a.id < b.id ? -1 : 1))[0];
+    const w = byHand || best("all"), cv = { w: w.id };
+    if (pool.length && !byHand && d.cards.some((c) => c.kn)) for (const r of REGIONS.concat(MORE)) { const c = best(r); if (c.id !== w.id && tier(c, r) < tier(w, r)) cv[r] = c.id; }
+    d.cv = cv;
+  }
 }
 const picShipped = Object.fromEntries(Object.entries(picCredits).filter(([id]) => picFiles.some((f) => f.endsWith("/" + id + ".webp"))));
 fs.writeFileSync("dist/pics-credits.json", JSON.stringify(picShipped));

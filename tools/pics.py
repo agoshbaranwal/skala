@@ -23,6 +23,9 @@ or cut, a band the square cuts, someone else as prominent, a sign or packaging i
   python3 tools/pics.py colours   data/pics/colours.json: each shipped picture's average colour (#rrggbb, sRGB)
   python3 tools/pics.py verify    before a release: re-read every credited picture's author and licence on Commons; fails
                                   on a changed licence, a licence we may not use, or a file that is gone (Round 27)
+  Round 28 (more, turn, covers, coversheet): see "Round 28" further down. The usual round now:
+      more [--weak] -> fetch -> sheets --since <t> --cols 8 --tile 150 -> look -> turn <card> "why" -> more (the next
+      file) -> credits -> covers -> npm run build -> coversheet -> look -> verify
 
 data/pics/titles.json says where a card's picture comes from when its own name and links don't find it:
 {"card-id": "Wikipedia title" | "File:Commons file.jpg" | null}; null means no picture is looked for (a film, a song,
@@ -521,12 +524,12 @@ def sheets():
         if (v.get("kind") or v["deck"] in PEOPLE) and not adult(v): continue  # never ships (credits); nothing to look at
         p = os.path.join(OUT, v["deck"], cid + ".webp")
         if os.path.exists(p) and os.path.getmtime(p) > since: by.setdefault(v["deck"], []).append((cid, v, p))
-    cols, tw = 6, 190
-    ch = tw + 52
+    cols, tw = int(arg("--cols", 6)), int(arg("--tile", 190))  # Round 28: denser sheets (--cols 8 --tile 150) for big batches
+    ch, per = tw + 52, cols * 5
     for did, items in by.items():
         items.sort(key=lambda x: int(re.sub(r"\D", "", x[0].split("-")[-1]) or 0))
-        for k in range(0, len(items), 30):
-            part = items[k:k + 30]
+        for k in range(0, len(items), per):
+            part = items[k:k + per]
             sheet = Image.new("RGB", (cols * (tw + 10), ((len(part) + cols - 1) // cols) * ch), (40, 40, 48))
             d = ImageDraw.Draw(sheet)
             for i, (cid, v, p) in enumerate(part):
@@ -536,7 +539,7 @@ def sheets():
                 d.text((x + 5, y + tw + 5), cid.split("-")[-1] + " " + v["label"][:24], fill=(255, 255, 255), font=font)
                 d.text((x + 5, y + tw + 20), (v.get("via") or v.get("title") or "")[:27], fill=(170, 170, 190), font=font)
                 d.text((x + 5, y + tw + 35), ("%df " % nf if nf else "") + (v.get("file") or "")[:24], fill=(150, 200, 150), font=font)
-            sheet.save(os.path.join(CACHE, "sheets", "%s%s-%d.png" % ("new-" if since else "", did, k // 30 + 1)))
+            sheet.save(os.path.join(CACHE, "sheets", "%s%s-%d.png" % ("new-" if since else "", did, k // per + 1)))
     print("sheets for", len(by), "categories:", ", ".join("%s %d" % (d, len(x)) for d, x in sorted(by.items())))
 
 def shared_files(found):
@@ -549,6 +552,7 @@ def shared_files(found):
 def credits():
     found = json.load(open(os.path.join(CACHE, "found.json")))
     rejected = load(os.path.join(DATA, "rejected.json"), {})
+    notfiles = load(os.path.join(DATA, "notfiles.json"), {})  # Round 28: files turned down by eye, whichever card had them
     out = {}
     # One picture on two cards of a category would show twice in a pair: neither card gets it.
     shared = shared_files(found)
@@ -559,7 +563,7 @@ def credits():
         if not os.path.exists(p): continue
         c = v.get("credit") or {}
         lic = c.get("licence") or ""
-        no = ("a card no category has now" if cid not in cards else "turned down by eye" if cid in rejected else "a picture two cards share" if cid in shared
+        no = ("a card no category has now" if cid not in cards else "turned down by eye" if cid in rejected or turned_down(notfiles, v["file"], cid) else "a picture two cards share" if cid in shared
               else "a licence we may not use" if not lic or NOT_FREE.search(lic) or not FREE.match(lic)  # never one we may not reuse commercially
               else "not surely an adult in the photo" if (v.get("kind") or v["deck"] in PEOPLE) and not adult(v)
               else "a person who is not the card" if v["deck"] in PEOPLE and not v.get("kind") else None)
@@ -605,5 +609,728 @@ def verify():
     print("%d pictures re-read on Commons, %d to look at" % (len(cr), len(bad)))
     sys.exit(1 if bad else 0)
 
+# =====================================================================================================================
+# Round 28 (26 Nov 2026), his words: "Whatever is fairly known has to have a decent photo/picture ... fill all up."
+# research_notes/Round 28/pictures_plan.md: most gaps are lookup gaps, not licence gaps. `find` tries one or two files per
+# card (the page image, Wikidata's P18), and when that one is a chart, a flag, a GFDL-only file or a logo the card stays
+# empty. `more` looks wider, the same way every time:
+#
+#   python3 tools/pics.py more [--deck a,b] [--weak] [--redo]   cards with no picture that may ship (and with --weak, those
+#                         whose picture is a flag, a drawing, a chart, a map or a title page) -> the best free photo from
+#                         (1) Wikidata's own images of the thing (P18 and its other photo properties: night view, interior,
+#                         panorama, winter view; never the logo P154, the flag P41, a map P242/P1943, a seal or a signature),
+#                         (2) Wikipedia's page image, (3) the thing's Commons category (P373, one level of sub-categories for
+#                         people), (4) Commons files tagged as showing it ("depicts", haswbstatement:P180=<QID>).
+#                         Each file is scored (Commons Quality/Featured first, then size, a square-ish shape, its name naming
+#                         the thing); a file that is not a photo (by name, by its Commons categories, by its pixels: a few
+#                         flat colours), already on another card of the category, or turned down before
+#                         (data/pics/notfiles.json) is never picked. The first candidates are downloaded and checked on this
+#                         Mac (Apple's Vision): a person's photo needs one face big enough to tell them apart and no second
+#                         face as big; a brand's or a product's photo may not show the brand's name (an endorsement).
+#                         Then: fetch -> sheets -> the eye -> credits, as before.
+#   python3 tools/pics.py covers [--deck a,b]   each shipped picture judged as a category cover -> data/pics/covers.json
+#                         (scripts/build.mjs picks the cover from it, see there)
+#   python3 tools/pics.py coversheet            after a build: every category's cover on one sheet, for the eye; a bad
+#                         one is named by hand in covers.json "pick" (category -> tile)
+#   python3 tools/pics.py turn <card> "why" [--hide] [--all] turns a card's current picture down by eye: the file goes on
+#                         data/pics/notfiles.json (no search picks it again) and its rendered picture is removed; --hide
+#                         also puts the card on data/pics/hidden.json (it ships no picture until a new one is accepted).
+#                         A turn-down holds for that card only (a fort is wrong for an airport, right for a fort); --all
+#                         makes it hold for every card (a night sky filed under the Matterhorn).
+#
+# Kinds of card (the stand-in a card's photo is of):
+#   thing    the thing or place itself                            person  the person; a band, all of them (GROUPS)
+#   club     the home ground (Wikidata P115)                       company a building or a product, never the logo or name
+#   country  its best-known landmark or landscape (data/pics/landmarks.json, by Wikidata id), never a flag
+#   book     a picture from inside the book (never the title page, which prints the year), else the author's photograph
+#   final    the final's venue (Wikidata P276) or the final's own photo; never a scoreboard or a banner with the year
+# =====================================================================================================================
+
+NOTFILES = os.path.join(DATA, "notfiles.json")    # {"Commons file name": "why it was turned down (card)"}
+LANDMARKS = os.path.join(DATA, "landmarks.json")  # {"Q142 France": "Eiffel Tower" | "File:..."}: a country's photo
+COVERS = os.path.join(DATA, "covers.json")        # {"score": {card: 1..100}, "pick": {deck: card}}
+
+# Round 28: the categories below get pictures too (each a stand-in; see "Kinds of card" above).
+KIND_OF_DECK = {"olympics": "country", "worldcupgoals": "country", "books": "book", "uclfinals": "final", "kpopdebut": "person"}
+PEOPLE.append("kpopdebut"); GROUPS.append("kpopdebut")  # the plan: K-pop debut's tiles ARE the acts
+ALL.extend(d for d in KIND_OF_DECK if d not in ALL)
+PEOPLE_MORE, GROUPS_MORE = PEOPLE, GROUPS
+# A country, a dependent territory or a constituent country (Wikidata P31): it shows a landmark, never its flag.
+COUNTRY_TYPES = {"Q6256", "Q3624078", "Q46395", "Q161243", "Q15634554", "Q3336843", "Q1763527", "Q15239622", "Q7275", "Q112099",
+                 "Q185086", "Q26934845", "Q783733", "Q2577883", "Q1520223"}
+# Wikidata's other photo properties of a thing: nighttime view, interior, panoramic view, winter view, aerial view.
+MORE_IMAGES = ["P18", "P3451", "P5775", "P4291", "P5252", "P8592"]
+# Never a photo of the thing, whatever the file is called: logo, flag, coat of arms, seal, locator and location maps,
+# a plan, a route map, a signature, a grave, a chemical structure, an icon (their files are kept out of every pick).
+NEVER_PROPS = ["P154", "P41", "P94", "P158", "P242", "P1943", "P3311", "P15", "P109", "P1442", "P117", "P2910", "P8224", "P948", "P2716"]
+# A file whose name says it is not a photograph of the thing: a drawing, a chart, a map, a flag, a title page, a logo...
+# (matched on the name with its underscores as spaces, so that \b sees the words; see photo_name_says_not)
+NOT_PHOTO_NAME = re.compile(r"logo|wordmark|\bcrest\b|emblem|\bbadges?\b|coat of arms|signature|autograph|\bicons?\b|"
+                            r"\bflags?\b|\bmaps?\b|locator|\bchart\b|diagram|infographic|\bgraph\b|\bplan\b|schema|"
+                            r"blueprint|K[öo]hler|Medizinal|botanical|illustration|engraving|lithograph|woodcut|etching|"
+                            r"\bdrawing\b|sketch|painting|watercolou?r|cartoon|caricature|\bcomic|title ?page|frontispiece|"
+                            r"\bcover\b|poster|banner|screenshot|screen ?shot|collage|montage|\bmosaic of\b|\bstamps?\b|"
+                            r"banknote|demograph|statistic|census|histogram|population (pyramid|density|growth)|\bplot\b|\bcoins?\b|\brender(ing)?\b|\bcgi\b|3d ?model|mock-?up|"
+                            r"\.svg$|\.gif$|\.tiff?$|\.pdf$|\.djvu$|\.webm$|\.ogv$|\.stl$|\.xcf$", re.I)
+
+def photo_name_says_not(f, label=""):
+    """The word in a file's name that says it is not a photograph, unless the card is that thing (a coin, a stamp)."""
+    m = NOT_PHOTO_NAME.search((f or "").replace("_", " "))
+    if not m: return None
+    w = m.group(0).lower().strip(" .")
+    return None if w and w.rstrip("s") in (label or "").lower() else w
+
+# ...and on a card whose number is a size (area, an island, a state), never a view that shows the shape: a satellite or
+# an aerial picture, an orthographic globe.
+SHAPE_NAME = re.compile(r"satellite|sat[eé]lit|aerial|from[ _-]space|orbit|\bISS\b|landsat|sentinel|modis|terra[ _-]?metrics|"
+                        r"orthographic|globe|relief|topograph|\bDEM\b|\bNASA\b", re.I)
+SHAPE_DECKS = {"area", "islands", "islandsid", "statesin"}
+COUNTRY_DECKS = {"population", "area", "islands"}  # decks whose tiles may be countries (their source may be "Demographics of...")
+# ...or whose Commons categories say so (extmetadata "Categories").
+NOT_PHOTO_CATS = re.compile(r"(^|\|)(flags?\b|[^|]*\bflags of\b|[^|]*\bmaps? of\b|[^|]*locator maps|[^|]*location maps|[^|]*\bcharts?\b|"
+                            r"[^|]*diagrams|[^|]*botanical illustrations|[^|]*title pages|[^|]*frontispieces|[^|]*logos\b|"
+                            r"[^|]*coats of arms|[^|]*book covers|[^|]*album covers|[^|]*posters\b|[^|]*screenshots|"
+                            r"[^|]*engravings|[^|]*lithographs|[^|]*woodcuts|[^|]*drawings\b|[^|]*paintings\b|[^|]*illustrations\b|"
+                            r"[^|]*satellite (pictures|images)|[^|]*infographics|[^|]*signatures|[^|]*renders\b|[^|]*3D models|"
+                            r"[^|]*stamps of|[^|]*banknotes|[^|]*coins of|[^|]*SVG\b)", re.I)
+# On a book's card a drawing from inside the book is the picture (Tenniel's Alice, Paget's Holmes, Doré's Quixote).
+BOOK_PICTURE = re.compile(r"illustrat|plate|chapter|\bfig|tenniel|paget|dor[ée]|cruikshank|phiz|rackham|shepard|drawn|"
+                          r"engraving|woodcut|scene", re.I)
+# A person's photo with others in it, or not of them: the file name says so.
+NOT_ALONE = re.compile(r"\b(and|with|vs\.?|versus|team|squad|fans?|crowd|press[ _-]conference|trophy|celebrat\w*|"
+                       r"family|wedding|group|signing|autographs?|meets?)\b", re.I)
+# ...and the words other languages and Commons use for a statue, a bust or a painted portrait
+NOT_THEM_MORE = re.compile(r"\b(buste?|büste|standbeeld|denkmal|monument|estatua|statua|portrait of|painting|gemälde|"
+                           r"madonna|oil on canvas|self-portrait|selbstbildnis)\b", re.I)
+# ...or that makes them look like they endorse something: an advert, a campaign, a brand's launch or photo call.
+ADVERT = re.compile(r"advert|commercial|campaign|endorse|ambassador|photo ?call|launch|promotion|\bpromo\b|sponsor|"
+                    r"\b(adidas|nike|puma|reebok|chanel|dior|gucci|louis vuitton|prada|cartier|bvlgari|lg|samsung|pepsi|coca|"
+                    r"estée lauder|estee lauder|l'or[ée]al|lancôme|tiffany|calvin klein|celine|fendi|burberry|givenchy|hyundai|kia|"
+                    r"oppo|vivo|xiaomi|thinq|lotte|cj|innisfree|sulwhasoo)\b", re.I)
+META = "Artist|LicenseShortName|LicenseUrl|Restrictions|DateTimeOriginal|ImageDescription|Categories|Assessments"
+
+def round28_kind(did):
+    if did in KIND_OF_DECK: return KIND_OF_DECK[did]
+    if did in PEOPLE_MORE: return "person"
+    if did in CLUBS: return "club"
+    if did in COMPANIES: return "company"
+    return "thing"
+
+def wd_entities(qids):
+    """qid -> the item (claims, enwiki and commonswiki sitelinks, English label), 50 a request."""
+    qids = sorted({q for q in qids if q and re.match(r"Q\d+$", q)})
+    out = {}
+    for k in range(0, len(qids), 50):
+        r = api("www.wikidata.org", {"action": "wbgetentities", "ids": "|".join(qids[k:k + 50]), "props": "claims|sitelinks|labels",
+                                    "languages": "en", "sitefilter": "enwiki|commonswiki"})
+        for q, e in (r.get("entities") or {}).items():
+            if "missing" not in e: out[q] = e
+        time.sleep(0.3)
+    return out
+
+def claims(e, p, current=False):
+    """The values of a Wikidata property, preferred first, never deprecated ones (current: none with an end time)."""
+    out = []
+    sts = (e or {}).get("claims", {}).get(p, [])
+    for st in sorted(sts, key=lambda s: {"preferred": 0, "normal": 1}.get(s.get("rank"), 2)):
+        if st.get("rank") == "deprecated": continue
+        if current and "P582" in (st.get("qualifiers") or {}): continue
+        dv = (st.get("mainsnak") or {}).get("datavalue")
+        if not dv: continue
+        v = dv["value"]
+        if isinstance(v, dict): v = v.get("id") or v.get("time") or v.get("text")
+        if v and v not in out: out.append(v)
+    return out
+
+def commons_cat(e):
+    """The thing's Commons category: Wikidata's P373, else its Commons sitelink when that is a category."""
+    c = claims(e, "P373")
+    if c: return c[0]
+    s = ((e or {}).get("sitelinks") or {}).get("commonswiki", {}).get("title", "")
+    return s[9:] if s.startswith("Category:") else None
+
+def file_info(pages):
+    """Commons API pages (with imageinfo) -> candidate files: name, size, thumb, licence, credit, categories, assessments."""
+    out = []
+    for p in pages or []:
+        ii = (p.get("imageinfo") or [{}])[0]
+        if not ii.get("url"): continue
+        m = ii.get("extmetadata") or {}
+        val = lambda k: strip((m.get(k) or {}).get("value", ""))
+        name = p["title"][5:].replace(" ", "_")
+        c = {"author": val("Artist") or "Unknown", "licence": val("LicenseShortName"), "licenceUrl": val("LicenseUrl"),
+             "page": ii.get("descriptionurl", ""), "restrictions": val("Restrictions")}
+        if val("DateTimeOriginal"): c["taken"] = val("DateTimeOriginal")[:60]
+        if val("ImageDescription"): c["about"] = val("ImageDescription")[:200]
+        out.append({"file": name, "w": ii.get("width") or 0, "h": ii.get("height") or 0, "mime": ii.get("mime", ""),
+                    "thumb": ii.get("thumburl"), "credit": c, "cats": (m.get("Categories") or {}).get("value", ""),
+                    "assess": (m.get("Assessments") or {}).get("value", "")})
+    return out
+
+def commons_query(params):
+    p = dict(params, action="query", prop="imageinfo", iiprop="url|size|mime|extmetadata", iiurlwidth=str(THUMB), iiextmetadatafilter=META)
+    try: r = api("commons.wikimedia.org", p)
+    except Exception as e: print("  commons:", e); return []
+    return file_info((r.get("query") or {}).get("pages"))
+
+def files_named(names):
+    names = [n for n in dict.fromkeys(names) if n]
+    out = []
+    for k in range(0, len(names), 40):
+        out += commons_query({"titles": "|".join("File:" + n.replace("_", " ") for n in names[k:k + 40])})
+    return out
+
+def files_in_category(cat, limit=60):
+    return commons_query({"generator": "categorymembers", "gcmtitle": "Category:" + cat, "gcmtype": "file", "gcmlimit": str(limit)})
+
+def subcategories(cat, limit=30):
+    try:
+        r = api("commons.wikimedia.org", {"action": "query", "list": "categorymembers", "cmtitle": "Category:" + cat, "cmtype": "subcat", "cmlimit": str(limit)})
+    except Exception: return []
+    return [m["title"][9:] for m in (r.get("query") or {}).get("categorymembers", [])]
+
+def files_depicting(qid, limit=40):
+    """Commons files whose structured data says they show this item (P180), photographs only."""
+    return commons_query({"generator": "search", "gsrsearch": "haswbstatement:P180=%s filetype:bitmap" % qid, "gsrnamespace": "6", "gsrlimit": str(limit)})
+
+def words(s):
+    return {w for w in re.findall(r"[a-z0-9]{3,}", re.sub(r"[_\-().,]", " ", (s or "").lower())) if w not in {"the", "and", "with", "from", "for"}}
+
+def not_a_photo(c, did, kind, label=""):
+    """Why a candidate file can't be the picture (None when it may): its licence, its kind of file, its name, its categories."""
+    f, lic = c["file"], c["credit"].get("licence") or ""
+    if not lic or NOT_FREE.search(lic) or not FREE.match(lic): return "licence " + (lic or "unknown")
+    if not re.match(r"image/(jpeg|png|webp)", c.get("mime") or "image/jpeg"): return "not a photo file"
+    book_pic = kind == "book" and BOOK_PICTURE.search(f) and not re.search(r"title|cover|frontis", f, re.I)
+    if photo_name_says_not(f, label) and not book_pic: return "name: not a photo (%s)" % photo_name_says_not(f, label)
+    if c.get("cats") and NOT_PHOTO_CATS.search(c["cats"]) and not book_pic: return "Commons category: not a photo"
+    if did in SHAPE_DECKS and (SHAPE_NAME.search(f.replace("_", " ")) or SHAPE_NAME.search(c.get("cats") or "")): return "shows the shape (a hint)"
+    if kind in ("person",) and (NOT_THEM.search(f.replace("_", " ")) or NOT_THEM_MORE.search(f.replace("_", " "))): return "not them (a statue, a stamp...)"
+    if kind in ("person",) and (ADVERT.search(f.replace("_", " ")) or ADVERT.search((c["credit"].get("about") or "")[:200])):
+        return "an advert or a brand's event (it could look like an endorsement)"
+    if re.search(r"trademark", c["credit"].get("restrictions") or "", re.I) and kind in ("company", "thing"): return "trademarked (a logo)"
+    w, h = c.get("w") or 0, c.get("h") or 0
+    if w and h and min(w, h) < 300: return "too small"
+    if w and h and max(w, h) / max(1, min(w, h)) > 2.4: return "too wide to crop"
+    return None
+
+def score(c, label, kind, src):
+    """Higher is better: Commons Quality/Featured, the source (Wikidata's own image, the page image), a size good for
+    320 px and a cover, a square-ish shape, a name that names the thing; a person's cropped portrait first."""
+    f = c["file"]
+    s = {"P18": 3.0, "page": 2.5, "landmark": 5.0, "cat": 1.0, "sub": 0.6, "depicts": 0.8, "titles": 5.0}.get(src, 0.5)
+    a = (c.get("assess") or "").lower()
+    if "featured" in a or "poty" in a: s += 3
+    elif "quality" in a: s += 2
+    elif "valued" in a: s += 1
+    w, h = c.get("w") or 0, c.get("h") or 0
+    if w and h:
+        s += min(min(w, h), 2400) / 1200.0
+        r = max(w, h) / min(w, h)
+        s -= 0 if r <= 1.6 else (r - 1.6) * 1.5
+    if f.lower().endswith(".png"): s -= 1.5
+    lw = words(label)
+    if lw and lw & words(f): s += 1.0
+    if kind == "person":
+        if "crop" in f.lower(): s += 1.5
+        if h and w and h >= w: s += 0.8
+        if NOT_ALONE.search(f.replace("_", " ")): s -= 2.0
+    return s
+
+_VISION = r'''
+// Written by tools/pics.py (Round 28): faces, text and the eye-catching region of each picture, with Apple's Vision on this
+// Mac (nothing leaves the computer). Image paths on stdin, one JSON line each: {"path","w","h","faces":[[x,y,w,h]...],
+// "text":[[string, confidence, [x,y,w,h]]...], "salient":[[x,y,w,h,confidence]...]} in pixels, origin top-left.
+import Foundation
+import Vision
+import ImageIO
+while let line = readLine() {
+    let path = line.trimmingCharacters(in: .whitespaces)
+    if path.isEmpty { continue }
+    var out: [String: Any] = ["path": path]
+    if let src = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil), let img = CGImageSourceCreateImageAtIndex(src, 0, nil) {
+        let w = Double(img.width), h = Double(img.height)
+        out["w"] = w; out["h"] = h
+        func box(_ b: CGRect) -> [Double] { return [b.origin.x * w, (1 - b.origin.y - b.size.height) * h, b.size.width * w, b.size.height * h].map { ($0 * 10).rounded() / 10 } }
+        let faces = VNDetectFaceRectanglesRequest()
+        let text = VNRecognizeTextRequest()
+        text.recognitionLevel = .accurate
+        text.usesLanguageCorrection = false
+        let sal = VNGenerateAttentionBasedSaliencyImageRequest()
+        let handler = VNImageRequestHandler(cgImage: img, options: [:])
+        try? handler.perform([faces, text, sal])
+        out["faces"] = (faces.results ?? []).map { box($0.boundingBox) }
+        var t: [[Any]] = []
+        for o in text.results ?? [] { if let c = o.topCandidates(1).first { t.append([c.string, Double(c.confidence), box(o.boundingBox)]) } }
+        out["text"] = t
+        var s: [[Double]] = []
+        if let r = sal.results?.first { for o in r.salientObjects ?? [] { s.append(box(o.boundingBox) + [Double(o.confidence)]) } }
+        out["salient"] = s
+    } else { out["error"] = "unreadable" }
+    if let data = try? JSONSerialization.data(withJSONObject: out), let s = String(data: data, encoding: .utf8) { print(s); fflush(stdout) }
+}
+'''
+
+def vision(paths):
+    """path -> {faces, text, salient, w, h} (the Swift program above, compiled once into .cache/vision)."""
+    exe, src = os.path.join(REPO, ".cache", "vision"), os.path.join(REPO, ".cache", "vision.swift")
+    if not os.path.exists(exe) or not os.path.exists(src) or open(src).read() != _VISION:
+        os.makedirs(os.path.dirname(exe), exist_ok=True)
+        open(src, "w").write(_VISION)
+        subprocess.run(["swiftc", "-O", src, "-o", exe], check=True, capture_output=True)
+    paths = [p for p in paths if p and os.path.exists(p)]
+    if not paths: return {}
+    r = subprocess.run([exe], input="\n".join(paths), capture_output=True, text=True)
+    out = {}
+    for line in r.stdout.splitlines():
+        try: x = json.loads(line); out[x["path"]] = x
+        except Exception: pass
+    return out
+
+def flatness(path):
+    """The share of a picture's pixels in its four commonest colours (coarse): a flag, a chart or a logo is ~1, a photo
+    seldom above 0.6. A product on a white background can be high too, so it is a check on graphics, not a verdict."""
+    from PIL import Image
+    import numpy as np
+    a = np.asarray(Image.open(path).convert("RGB").resize((96, 96))) // 24
+    codes = (a[..., 0].astype(int) * 144 + a[..., 1].astype(int) * 12 + a[..., 2].astype(int)).ravel()
+    top = np.sort(np.bincount(codes))[::-1]
+    return float(top[:4].sum()) / codes.size
+
+def sharpness(path, size=320):
+    """The variance of the Laplacian on the centre square at 320 px: a blurred or upscaled picture scores low."""
+    from PIL import Image, ImageFilter
+    import numpy as np
+    im = Image.open(path).convert("L")
+    w, h = im.size; s = min(w, h)
+    im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s)).resize((size, size))
+    k = ImageFilter.Kernel((3, 3), [0, 1, 0, 1, -4, 1, 0, 1, 0], scale=1, offset=128)
+    return float(np.asarray(im.filter(k), dtype=float).var())
+
+def check_download(path, kind, label, did, group=False):
+    """A downloaded candidate, checked on this Mac before it is kept: None when it passes, else why not."""
+    fl = flatness(path)
+    if fl > 0.97 or (path.endswith(".png") and fl > 0.9): return "flat colours: a graphic, not a photo (%.2f)" % fl
+    v = vision([path]).get(path) or {}
+    w, h = v.get("w") or 1, v.get("h") or 1
+    sq = min(w, h) ** 2
+    if kind == "person":
+        fs = sorted((f[2] * f[3] for f in v.get("faces") or []), reverse=True)
+        if not fs: return "no face found"
+        if group:  # a band: at least two of them, faces big enough to see
+            if len(fs) < 2: return "one face: a member, not the band"
+            if fs[1] / sq < 0.004: return "the faces are too small"
+        else:
+            if fs[0] / sq < 0.02: return "the face is too small (%.3f of the square)" % (fs[0] / sq)
+            if len(fs) > 1 and fs[1] > 0.45 * fs[0]: return "another face as big"
+    tx = [t for t in v.get("text") or [] if t[1] >= 0.5 and len(re.sub(r"\W", "", t[0])) >= 3]
+    if kind == "company":  # a brand's own tile: its name in view reads as an endorsement (Round 27's eye rule)
+        lw = {x for x in words(label) if len(x) >= 3}
+        seen = words(" ".join(t[0] for t in tx))
+        if lw & seen: return "the brand's name shows: " + ", ".join(sorted(lw & seen))
+    area = sum(t[2][2] * t[2][3] for t in tx) / (w * h)
+    if kind == "person" and area > 0.05: return "text all over it (a sponsor's board?)"
+    if (did.startswith("price") or did == "carbike") and area > 0.04: return "a sign or packaging, not the thing"
+    if area > 0.12: return "mostly text"
+    return None
+
+def load_notfiles():
+    return load(NOTFILES, {})
+
+def save_json(path, obj):
+    with open(path, "w") as f: json.dump(obj, f, indent=1, ensure_ascii=False); f.write("\n")
+
+def turned_down(nf, f, cid):
+    """Was this file turned down for this card? A turn-down names its cards ("why (card-1, card-2)"): the eye judged the
+    file on that card (a fort is the wrong thing for an airport, not for a fort), so it holds for those cards only. A turn-down
+    naming "all" holds everywhere (a logo, a flag)."""
+    why = nf.get(f)
+    if not why: return False
+    m = re.search(r"\(([^()]*)\)\s*$", why)
+    cards = [x.strip() for x in m.group(1).split(",")] if m else ["all"]
+    return "all" in cards or cid in cards
+
+def add_turn_down(nf, f, why, cid):
+    old = nf.get(f)
+    if old and turned_down(nf, f, cid): return
+    if old:
+        m = re.search(r"\(([^()]*)\)\s*$", old)
+        nf[f] = old[:m.start()].rstrip() + " (%s, %s)" % (m.group(1), cid) if m else old
+    else: nf[f] = "%s (%s)" % (why, cid)
+
+def migrate_rejected(found):
+    """rejected.json turned down a card's file of the time: that file goes on notfiles.json, so a new search may find the
+    card another picture (and then the card leaves rejected.json)."""
+    rej, nf = load(os.path.join(DATA, "rejected.json"), {}), load_notfiles()
+    n = 0
+    for cid, why in rej.items():
+        f = (found.get(cid) or {}).get("file")
+        if f and not turned_down(nf, f, cid): add_turn_down(nf, f, why, cid); n += 1
+    if n: save_json(NOTFILES, nf)
+    return nf
+
+def weak_file(f, label=""):
+    """A shipped picture that is not a photograph of the thing (a flag, a drawing, a chart, a map, a title page...)."""
+    return bool(f and photo_name_says_not(f, label))
+
+def needs_more(cid, v, cr, hidden, nf, weak):
+    """Does this card want a (better) picture? It has none that ships, or (with --weak) a weak one."""
+    if cid in hidden and not hidden[cid].startswith("turned down by eye"): return False  # someone asked for it gone
+    shipped = cid in cr and cid not in hidden
+    if not shipped: return True
+    f = cr[cid]["file"]
+    return turned_down(nf, f, cid) or (weak and weak_file(f, v.get("label") or ""))
+
+def more():
+    """Round 28: a wider, repeatable search for every card that has no picture that may ship (see the notes above)."""
+    found = load(os.path.join(CACHE, "found.json"), {})
+    over = load(os.path.join(DATA, "titles.json"), {})
+    marks = {k.split()[0]: v for k, v in load(LANDMARKS, {}).items()}
+    cr = load(os.path.join(DATA, "credits.json"), {})
+    hidden = load(os.path.join(DATA, "hidden.json"), {})
+    rejected = load(os.path.join(DATA, "rejected.json"), {})
+    nf = migrate_rejected(found)
+    only, weak, redo = only_decks(), "--weak" in sys.argv, "--redo" in sys.argv
+    limit = int(arg("--limit", 0))
+    idx = json.load(open(os.path.join(REPO, "decks", "index.json")))
+    decks = {d["id"]: json.load(open(os.path.join(REPO, "decks", d["file"]))) for d in idx["decks"]
+             if (only is None and (d["id"] in ALL or d["id"] in KIND_OF_DECK)) or (only and d["id"] in only)}
+    todo = []
+    for did, d in decks.items():
+        for c in d["cards"]:
+            cid = c["id"]
+            if cid in over and over[cid] is None: continue  # a subscription, a fee, a stamp: nothing to photograph
+            v = found.get(cid) or {}
+            same = v.get("tried28") == (over.get(cid) or "")  # titles.json names the same page as last time
+            if not redo and same:
+                if v.get("via28") and v.get("file") and not turned_down(nf, v["file"], cid): continue  # a new pick waiting for the eye
+                if "tried28" in v and not v.get("via28"): continue  # looked, found none
+            if needs_more(cid, v, cr, hidden, nf, weak) or cid in rejected: todo.append((did, c))
+    if limit: todo = todo[:limit]
+    print(len(todo), "cards to look for")
+    # 1. Who or what each card is: titles.json, else the card's own pages, the one that names the label first ("Jordan" ->
+    # Jordan River, "Malta" -> Malta International Airport); a source that doesn't name it (a fact about something else)
+    # comes after the label
+    titles = {}
+    for did, c in todo:
+        cid, kind = c["id"], round28_kind(did)
+        o = over.get(c["id"])
+        if o and o.startswith("File:"): titles[cid] = [o]; continue
+        ts = [o] if o else []
+        if kind == "country": ts.append(c["label"])  # the country itself ("France", not "France at the Olympics")
+        if kind == "final": ts.append(title_of_source(c.get("source")))  # titles.json (a stadium) first, else the final
+        srcs = [x for x in (title_of_source(c.get("source")), title_of_source(c.get("factSource"))) if x and not x.lower().startswith("list of")]
+        lw = words(re.sub(r" to .*$", "", c["label"]) if did == "transfers" else c["label"])
+        ts += [x for x in srcs if words(x) & lw] + [c["label"]] + [x for x in srcs if not words(x) & lw]
+        ts += candidates(did, c, {})
+        if kind == "person" and did in ("kpopdebut",): ts.append(title_of_source(c.get("source")))
+        titles[cid] = [t for t in dict.fromkeys(ts) if t]
+    pages = page_images(sorted({t for ts in titles.values() for t in ts if not t.startswith("File:")}), THUMB)
+    qids = {p["qid"] for p in pages.values() if p.get("qid")}
+    ents = wd_entities(qids)
+    # A card's subject: the first of its pages that is the right kind of thing
+    subject = {}
+    for did, c in todo:
+        cid, kind = c["id"], round28_kind(did)
+        lp = pages.get(c["label"]) or {}
+        if (kind == "country" or did in COUNTRY_DECKS) and not over.get(cid) and lp.get("qid") in marks:  # a country's card shows its landmark, whatever
+            e = ents.get(lp["qid"])                                            # its source is ("Demographics of Iceland")
+            subject[cid] = dict(lp, entity=e, p31=set(claims(e, "P31")) | {"Q6256"}); continue
+        for t in titles[cid]:
+            if t.startswith("File:"): subject[cid] = {"file": t[5:].replace(" ", "_"), "title": t}; break
+            p = pages.get(t)
+            if not p or not p.get("qid"): continue
+            e = ents.get(p["qid"])
+            p31 = set(claims(e, "P31"))
+            if kind == "person":
+                w = {"p31": p31, "p106": set(claims(e, "P106")), "p641": set(claims(e, "P641"))}
+                if not ("Q5" in p31 and (did not in SPORT or w["p106"] & SPORT[did][0] or w["p641"] & SPORT[did][1])) and not (did in GROUPS_MORE and p31 & GROUP_TYPES):
+                    continue
+            subject[cid] = dict(p, entity=e, p31=p31)
+            break
+    # 2. Stand-ins: a country's landmark, a club's ground, a company's product, a book's author, a final's venue
+    more_q = set()
+    for did, c in todo:
+        s = subject.get(c["id"])
+        if not s or "entity" not in s: continue
+        kind, e = round28_kind(did), s["entity"]
+        if (kind == "country" or s["p31"] & COUNTRY_TYPES) and s["qid"] in marks: s["landmark"] = marks[s["qid"]]
+        if kind == "club": more_q.update(claims(e, "P115", current=True)[:1])
+        if kind == "company": more_q.update(claims(e, "P1056")[:6])
+        if kind == "book": more_q.update(claims(e, "P50")[:1])
+        if kind == "final": more_q.update(claims(e, "P276")[:1])
+        if did in GROUPS_MORE and s["p31"] & GROUP_TYPES: more_q.update(claims(e, "P527"))
+    mark_titles = sorted({m for s in subject.values() for m in [s.get("landmark")] if m and not m.startswith("File:")})
+    mark_pages = page_images(mark_titles, THUMB) if mark_titles else {}
+    more_q.update(p["qid"] for p in mark_pages.values() if p.get("qid"))
+    ents.update(wd_entities(more_q - set(ents)))
+    def own_products(e, label):
+        """A company's products (Wikidata P1056) that are its own (made by it, P176, or its brand, P1716, or named for it:
+        Parle-G for Parle), never a kind of product (a bank's "credit card" found Credit Suisse)."""
+        lw = {w for w in words(label) if len(w) >= 4}
+        out = []
+        for q in claims(e, "P1056")[:6]:
+            p = ents.get(q)
+            if not p: continue
+            pl = words(((p.get("labels") or {}).get("en") or {}).get("value", ""))
+            if e.get("id") in set(claims(p, "P176")) | set(claims(p, "P1716")) or lw & pl: out.append(q)
+        return out[:3]
+    used = {}  # deck -> files its other cards show (no picture twice in a category)
+    for cid, v in found.items():
+        if v.get("file") and (cid in cr or v.get("via28")): used.setdefault(v["deck"], {})[v["file"]] = cid
+    # 3. Candidates per card, scored, then the best few downloaded and checked
+    raw_dir = os.path.join(CACHE, "raw"); os.makedirs(raw_dir, exist_ok=True)
+    vision([])  # compiled once, before the threads
+    n_new, n_none = 0, 0
+    from concurrent.futures import ThreadPoolExecutor
+    def gather(item):
+        did, c = item
+        cid, kind = c["id"], round28_kind(did)
+        s = subject.get(cid)
+        if not s: return item, [], None
+        pool = []  # (src, [names]) or (src, [infos])
+        if "file" in s and "entity" not in s: return item, [("titles", files_named([s["file"]]))], None
+        e = s["entity"]
+        if s.get("landmark"):
+            m = s["landmark"]
+            if m.startswith("File:"): pool.append(("titles", files_named([m[5:]])))
+            else:
+                mp = mark_pages.get(m) or {}
+                me = ents.get(mp.get("qid"))
+                pool.append(("landmark", files_named(([mp["file"]] if mp.get("file") else []) + [x for p in MORE_IMAGES[:5] for x in claims(me, p)][:4])))
+                if commons_cat(me): pool.append(("cat", files_in_category(commons_cat(me), 40)))
+            return item, pool, s
+        targets = [e]
+        if kind == "club": targets = [ents.get(q) for q in claims(e, "P115", current=True)[:1]]
+        if kind == "final": targets = [ents.get(q) for q in claims(e, "P276")[:1]] + [e]
+        if kind == "company": targets = [e] + [ents.get(q) for q in own_products(e, c["label"])]
+        for t in [t for t in targets if t]:
+            props = ["P18"] if kind == "person" else MORE_IMAGES
+            own = [x for p in props for x in claims(t, p)]
+            if t is e and s.get("file"): own = [s["file"]] + own
+            if own: pool.append(("P18", files_named(own[:6])))
+            # a company's own Commons category holds its events, staff, adverts and shop signs: only its products' are searched
+            cat = commons_cat(t) if not (kind == "company" and t is e) else None
+            if cat:
+                fs = files_in_category(cat, 80 if kind == "person" else 50)
+                pool.append(("cat", fs))
+                if kind in ("person", "book") or len(fs) < 8:
+                    subs = sorted(subcategories(cat), key=lambda x: (not re.search(r"portrait|20[12]\d|cropped", x, re.I), x), reverse=False)
+                    for sc in subs[:4]: pool.append(("sub", files_in_category(sc, 30)))
+            if not (kind == "company" and t is e): pool.append(("depicts", files_depicting(t["id"], 30)))  # a company "depicted" is mostly its logo, staff or adverts
+        if kind == "book":
+            for q in claims(e, "P50")[:1]:
+                a = ents.get(q)
+                if a: pool.append(("author", files_named(claims(a, "P18")[:3])))
+        return item, pool, s
+    import threading
+    lock = threading.Lock()
+    nf = load_notfiles()
+    def reserve(did, f, cid):
+        """No picture twice in a category: a file is held for the card that tries it first."""
+        with lock:
+            if used.setdefault(did, {}).get(f, cid) != cid: return False
+            used[did][f] = cid; return True
+    def release(did, f, cid):
+        with lock:
+            if used.get(did, {}).get(f) == cid: used[did].pop(f)
+    def pick(result):
+        (did, c), pool, s = result
+        cid, kind = c["id"], round28_kind(did)
+        label = (s or {}).get("landmark") or c["label"]
+        # a person's file from their category or a search must name them (a category holds family and team-mates too:
+        # Phil Knight's held his son's photo)
+        name = words(re.sub(r" to .*$", "", c["label"]) if did == "transfers" else c["label"])
+        generic = {"group", "company", "bank", "india", "indian", "national", "international", "limited", "corporation", "university",
+                   "royal", "museum", "foods", "motors", "brands", "house", "store", "stores", "coffee", "the"}
+        brand = {w for w in name if len(w) >= 4 and w not in generic}
+        e0 = (s or {}).get("entity")
+        prods = {w for q in (own_products(e0, c["label"]) if e0 else []) for w in words(((ents.get(q) or {}).get("labels", {}).get("en") or {}).get("value", ""))
+                 if len(w) >= 4 and w not in generic}
+        seen, cands, log = set(), [], []
+        for src, infos in pool:
+            for x in infos:
+                if x["file"] in seen: continue
+                seen.add(x["file"])
+                k = "person" if (src == "author" or kind == "person") else kind
+                if not_a_photo(x, did, k, c["label"]) or turned_down(nf, x["file"], cid): continue
+                if k == "person" and src in ("cat", "sub", "depicts") and name and not name <= words(x["file"] + " " + (x["credit"].get("about") or "")): continue
+                # ...and a company's file from a category or a search must name the company or its product (a category
+                # of a company holds its events, its staff, its adverts; a search turned up smog for The New York Times)
+                if k == "company" and src in ("cat", "sub", "depicts") and not (brand | prods) & words(x["file"] + " " + (x["credit"].get("about") or "")): continue
+                cands.append((score(x, label, k, "P18" if src == "author" else src), src, k, x))
+        cands.sort(key=lambda t: -t[0])
+        v = dict(found.get(cid) or {}, deck=did, label=c["label"])
+        v["tried28"] = over.get(cid) or ""
+        if s and s.get("qid"): v["qid"] = s["qid"]
+        e = (s or {}).get("entity")
+        tries = 0
+        for sc, src, k, x in cands:
+            if tries >= 5: break
+            trial = dict(v, file=x["file"], thumb=x["thumb"], credit=x["credit"], via="%s: %s" % (src, (s or {}).get("title") or ""), size=[x["w"], x["h"]],
+                         cats28=(x.get("cats") or "")[:500], assess28=x.get("assess") or "", sizeOf=x["file"])
+            if k == "person":
+                pe = e if src != "author" else ents.get((claims(e, "P50") or [None])[0])
+                born = (claims(pe, "P569") or [""])[0].lstrip("+")[:10]
+                if did in GROUPS_MORE and pe and set(claims(pe, "P31")) & GROUP_TYPES:
+                    bs = [b for q in claims(pe, "P527") for b in [(claims(ents.get(q), "P569") or [""])[0].lstrip("+")[:10]] if b]
+                    born = max(bs) if bs else born; trial["kind"] = "group"
+                else: trial["kind"] = "human"
+                trial["born"] = born or None
+                if not adult(trial): continue
+                died = (claims(pe, "P570") or [""])[0].lstrip("+")[:4]
+                if died.isdigit() and int(died) < 1845: break  # died before photography: a painting or a statue, never them
+                t = taken_date(x["credit"].get("taken"))
+                if t and t.year < 1839: continue
+            if not reserve(did, x["file"], cid): continue
+            tries += 1
+            raw = os.path.join(raw_dir, cid + ".try")
+            try: open(raw, "wb").write(get(x["thumb"]))
+            except Exception as err: log.append("  could not fetch %s %s" % (x["file"], err)); release(did, x["file"], cid); continue
+            why = check_download(raw, k, label, did, trial.get("kind") == "group")
+            if why:
+                log.append("  %s: %s -> %s" % (cid, x["file"][:50], why)); release(did, x["file"], cid)
+                continue
+            os.replace(raw, os.path.join(raw_dir, cid))
+            trial["rawOf"] = x["file"]; trial["via28"] = 1; trial.pop("why", None); trial.pop("tried18", None)
+            if k != "person": trial.pop("kind", None); trial.pop("born", None)
+            return cid, did, c, trial, v, len(cands), log
+        if os.path.exists(os.path.join(raw_dir, cid + ".try")): os.remove(os.path.join(raw_dir, cid + ".try"))
+        return cid, did, c, None, v, len(cands), log
+    unrejected, unhidden = set(), set()
+    for k0 in range(0, len(todo), 36):
+        chunk = todo[k0:k0 + 36]
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            results = list(ex.map(gather, chunk))
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            picks = list(ex.map(pick, results))
+        for cid, did, c, picked, v, nc, log in picks:
+            for line in log: print(line)
+            if picked:
+                old = os.path.join(OUT, did, cid + ".webp")
+                if os.path.exists(old): os.remove(old)  # rendered again by fetch
+                found[cid] = picked; n_new += 1
+                if cid in rejected: rejected.pop(cid); unrejected.add(cid)
+                if cid in hidden and hidden[cid].startswith("turned down by eye"): hidden.pop(cid); unhidden.add(cid)
+                print("%-18s %-34s <- %s (%s)" % (cid, c["label"][:34], picked["file"][:60], picked["via"][:40]))
+            else:
+                found[cid] = v; n_none += 1
+                print("%-18s %-34s    nothing (%d candidates)" % (cid, c["label"][:34], nc))
+        json.dump(found, open(os.path.join(CACHE, "found.json"), "w"), indent=1)
+        # only this run's removals: `turn` may have added to these files meanwhile
+        for name, gone in (("rejected.json", unrejected), ("hidden.json", unhidden)):
+            cur = load(os.path.join(DATA, name), {})
+            if any(c in cur for c in gone): save_json(os.path.join(DATA, name), {k: x for k, x in cur.items() if k not in gone})
+        sys.stdout.flush()
+    print("new pictures:", n_new, "; still none:", n_none)
+
+def turn():
+    """pics.py turn <card>[,<card>...] "why" [--hide]: the eye turns a card's current picture down."""
+    found = load(os.path.join(CACHE, "found.json"), {})
+    nf, hidden = load_notfiles(), load(os.path.join(DATA, "hidden.json"), {})
+    why = sys.argv[3]
+    for cid in sys.argv[2].split(","):
+        v = found.get(cid)
+        if not v or not v.get("file"): print("no picture for", cid); continue
+        add_turn_down(nf, v["file"], why, "all" if "--all" in sys.argv else cid)  # --all: not a picture of the thing for any card
+        p = os.path.join(OUT, v["deck"], cid + ".webp")
+        if os.path.exists(p): os.remove(p)
+        if "--hide" in sys.argv: hidden[cid] = "turned down by eye, %s: %s [File:%s]" % (datetime.date.today().isoformat(), why, v["file"])
+        v["via28"] = 0; v.pop("tried28", None)  # the next `more` looks again, past this file
+    save_json(NOTFILES, nf); save_json(os.path.join(DATA, "hidden.json"), hidden)
+    json.dump(found, open(os.path.join(CACHE, "found.json"), "w"), indent=1)
+
+def covers():
+    """Round 28: how good each shipped picture is as a category's cover, 0 when it can't be one. The rule: a photograph
+    (not a flag, a chart, a map or a drawing, by name, by Commons category when known, by its pixels: not a few flat
+    colours or stripes), no text in view (Vision), the subject filling the square (Vision's eye-catching region covers at
+    least 40% of it, near the middle), sharp (an original at least 800 px on its short side, the 320 px square not blurred).
+    Commons Quality/Featured pictures score higher. scripts/build.mjs takes the best-known tile among those that score,
+    the better photo breaking a tie; covers.json "pick" overrides that for a category after the eye check."""
+    found = load(os.path.join(CACHE, "found.json"), {})
+    cr = load(os.path.join(DATA, "credits.json"), {})
+    old = load(COVERS, {})
+    only = only_decks()
+    out = {} if not only else dict(old.get("score", {}))
+    items = [(cid, found[cid]) for cid in cr if cid in found and (not only or found[cid]["deck"] in only)]
+    # the original's size, Commons categories and assessments, for pictures found before Round 28
+    # (kept in .cache/pics/file-info.json, so this never writes found.json and may run beside `more`)
+    info_p = os.path.join(CACHE, "file-info.json")
+    info = load(info_p, {})
+    lack = sorted({v["file"] for _, v in items if v.get("sizeOf") != v["file"] and v["file"] not in info})
+    for x in files_named(lack) if lack else []:
+        info[x["file"]] = {"size": [x["w"], x["h"]], "cats28": (x.get("cats") or "")[:500], "assess28": x.get("assess") or ""}
+    if lack: json.dump(info, open(info_p, "w"))
+    for _, v in items:
+        if v.get("sizeOf") != v["file"] and v["file"] in info: v.update(info[v["file"]])
+    cache_p = os.path.join(CACHE, "vision-covers.json")
+    vc = load(cache_p, {})
+    raws = {cid: os.path.join(CACHE, "raw", cid) for cid, _ in items}
+    fresh = [p for cid, p in raws.items() if (vc.get(cid) or {}).get("file") != found[cid]["file"]]
+    got = vision(fresh)
+    for cid, p in raws.items():
+        if p in got: vc[cid] = dict(got[p], file=found[cid]["file"])
+    json.dump(vc, open(cache_p, "w"))
+    vis = {raws[cid]: vc[cid] for cid in raws if cid in vc}
+    fcs, whys = load_faces(), {}
+    for cid, v in items:
+        raw, f = raws[cid], cr[cid]["file"]
+        web = os.path.join(OUT, v["deck"], cid + ".webp")
+        if not os.path.exists(raw) or not os.path.exists(web): continue
+        x = vis.get(raw) or {}
+        w, h = x.get("w") or 1, x.get("h") or 1
+        s = min(w, h)
+        why = None
+        if weak_file(f, v.get("label") or "") or NOT_PHOTO_CATS.search(v.get("cats28") or ""): why = "not a photo"
+        elif flatness(web) > 0.8: why = "flat colours"
+        elif min(v.get("size") or [s]) < 800: why = "small original"  # the cover is the same 320 px square; 800 px keeps it crisp
+        # text big enough to read on a cover (2% of the square high), inside what the square keeps
+        x0, y0, side = crop_box(v, w, h, (fcs.get(cid) or {}).get("faces") if (v.get("kind") or v["deck"] in PEOPLE) else None)
+        tx = [t for t in x.get("text") or [] if t[1] >= 0.4 and len(re.sub(r"\W", "", t[0])) >= 2 and t[2][3] >= 0.02 * side]
+        inside = [t for t in tx if t[2][0] + t[2][2] > x0 and t[2][0] < x0 + side and t[2][1] + t[2][3] > y0 and t[2][1] < y0 + side]
+        if not why and inside: why = "text: " + inside[0][0][:20]
+        sal = [b for b in x.get("salient") or []]
+        cover = 0.0
+        if sal:
+            bx = (min(b[0] for b in sal), min(b[1] for b in sal), max(b[0] + b[2] for b in sal), max(b[1] + b[3] for b in sal))
+            ix = max(0, min(bx[2], x0 + side) - max(bx[0], x0)) * max(0, min(bx[3], y0 + side) - max(bx[1], y0))
+            cover = ix / float(side * side)
+            cx, cy = (bx[0] + bx[2]) / 2 - x0, (bx[1] + bx[3]) / 2 - y0
+            if not why and (cover < 0.4 or not (0.2 * side < cx < 0.8 * side and 0.2 * side < cy < 0.8 * side)): why = "subject small or off centre"
+        elif not why: why = "no subject found"
+        sh = sharpness(web)
+        if not why and sh < 150: why = "blurred"
+        if why: out[cid] = 0; whys[cid] = why; continue
+        a = (v.get("assess28") or "").lower()
+        out[cid] = int(round(min(100, 30 + 30 * min(cover, 1) + min(sh, 2000) / 100 + (15 if "featured" in a else 10 if "quality" in a else 0))))
+    json.dump(whys, open(os.path.join(CACHE, "cover-why.json"), "w"), indent=0)  # why each picture can't be a cover
+    res = {"score": dict(sorted(out.items())), "pick": old.get("pick", {})}
+    save_json(COVERS, res)
+    print(len(out), "pictures judged;", sum(1 for x in out.values() if x), "can be a cover")
+
+def coversheet():
+    """pics.py coversheet: every category's world cover as the build chose it (dist/decks.json, after npm run build), on
+    sheets of 40 -> .cache/pics/sheets/covers-<n>.png, for the eye (the plan's last check)."""
+    from PIL import Image, ImageDraw, ImageFont
+    decks = [d for d in json.load(open(os.path.join(REPO, "dist", "decks.json")))["decks"] if d.get("cv")]
+    try: font = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 12)
+    except Exception: font = ImageFont.load_default()
+    cols, tw = 8, 150
+    os.makedirs(os.path.join(CACHE, "sheets"), exist_ok=True)
+    for k in range(0, len(decks), 40):
+        part = decks[k:k + 40]
+        sheet = Image.new("RGB", (cols * (tw + 10), ((len(part) + cols - 1) // cols) * (tw + 36)), (40, 40, 48))
+        d = ImageDraw.Draw(sheet)
+        for i, dk in enumerate(part):
+            x, y = (i % cols) * (tw + 10), (i // cols) * (tw + 36)
+            cid = dk["cv"]["w"]
+            sheet.paste(Image.open(os.path.join(OUT, dk["id"], cid + ".webp")).convert("RGB").resize((tw, tw)), (x + 5, y + 3))
+            label = next((c["label"] for c in dk["cards"] if c["id"] == cid), "")
+            d.text((x + 5, y + tw + 5), dk["name"][:24], fill=(255, 255, 255), font=font)
+            d.text((x + 5, y + tw + 19), (cid.rsplit("-", 1)[-1] + " " + label)[:24] + (" +%d" % (len(dk["cv"]) - 1) if len(dk["cv"]) > 1 else ""), fill=(170, 170, 190), font=font)
+        sheet.save(os.path.join(CACHE, "sheets", "covers-%d.png" % (k // 40 + 1)))
+    print(len(decks), "covers on", (len(decks) + 39) // 40, "sheets")
+
 if __name__ == "__main__":
-    {"find": find, "fetch": fetch, "faces": faces, "sheets": sheets, "credits": credits, "colours": colours, "verify": verify}[sys.argv[1]]()
+    {"find": find, "fetch": fetch, "faces": faces, "sheets": sheets, "credits": credits, "colours": colours, "verify": verify,
+     "more": more, "turn": turn, "covers": covers, "coversheet": coversheet}[sys.argv[1]]()
