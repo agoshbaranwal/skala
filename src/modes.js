@@ -270,7 +270,7 @@
       const words = right ? tx("{s} seconds for the ones you got right", { s: secs(total) }) : "";
       const sub = [better && best0 ? tx("New best") : best0 ? tx("Your best is {n}", { n: best0.s }) : "", words].filter(Boolean).join(" · ");
       const where = deck0 ? deck0.name : tx("Mix");
-      const text = this.o.title + " · " + tx("Fastest Finger") + " · " + where + "\n" + tx("{a} of {b}", { a: right, b: FF_SETS }) + (right ? " · " + secs(total) + " s" : "") + "\n" + squares(sets.map((x) => x.ok));
+      const text = this.o.title + " · " + tx("Fastest Finger") + " · " + where + "\n" + (this.myName && this.myName() ? this.myName() + ": " : "") + tx("{a} of {b}", { a: right, b: FF_SETS }) + (right ? " · " + secs(total) + " s" : "") + "\n" + squares(sets.map((x) => x.ok));
       const link = this.linkWith({ ff: seed, s: right, cat: scope, lvl: lvl, rg: region || "w" });
       const star = sets.filter((x) => x.ok).map((x) => this.findCard(x.ids[0])).filter(Boolean)[0] || (sets[0] && this.findCard(sets[0].ids[0]));
       const missed = sets.filter((x) => !x.ok).map((x) => x.ids.map((id) => this.findCard(id)).filter(Boolean).map((f) => f.c)).flat();
@@ -360,7 +360,7 @@
       this.markTried(scope, "groups");
       const COL = ["⬛", "\u{1F7EA}", "\u{1F7E7}", "\u{1F7E6}"];
       const grid = guesses.map((gs) => gs.map((x) => COL[x]).join("")).join("\n");
-      const text = this.o.title + " · " + tx("Groups") + " · " + deck.name + "\n" + grid;
+      const text = this.o.title + " · " + tx("Groups") + " · " + deck.name + "\n" + (this.myName && this.myName() ? this.myName() + "\n" : "") + grid;
       const link = this.linkWith({ grp: seed, s: score, cat: scope, lvl: lvl, rg: region || "w" });
       this.endPanel({ title: score === 4 ? (mistakes ? tx("Solved") : tx("Perfect")) : tx("{a} of {b} groups", { a: score, b: 4 }),
         sub: [tx("{n} mistakes", { n: mistakes }), best0 && !better ? tx("Your best is {n}", { n: best0.s }) : better && best0 ? tx("New best") : ""].filter(Boolean).join(" · "),
@@ -459,7 +459,7 @@
       if (this.gameDone) this.gameDone("real");
       if (deck0) this.markTried(deck0.id, "real");
       const where = deck0 ? deck0.name : tx("Mix");
-      const text = this.o.title + " · " + tx("Real or fake") + " · " + where + "\n" + tx("{a} of {b}", { a: right, b: REAL_N }) + "\n" + squares(marks);
+      const text = this.o.title + " · " + tx("Real or fake") + " · " + where + "\n" + (this.myName && this.myName() ? this.myName() + ": " : "") + tx("{a} of {b}", { a: right, b: REAL_N }) + "\n" + squares(marks);
       const link = this.linkWith({ real: seed, s: right, cat: scope, lvl: lvl, rg: region || "w" });
       const first = asked.map((a) => this.findCard(a[0])).filter(Boolean);
       const star = first.find((f, i) => asked[i][1]) || first[0];
