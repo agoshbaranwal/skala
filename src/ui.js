@@ -1443,17 +1443,23 @@
     const played = (this.allDecks || this.decks).map((d) => ({ d: d, x: this.medalOf(lv, d.id) })).filter((o) => o.x.best > 0);
     played.forEach((o) => { if (o.x.m) won[o.x.m]++; });
     played.sort((a, b) => (rank[b.x.m] || 0) - (rank[a.x.m] || 0) || b.x.best - a.x.best);
-    const bestOf = (prefix) => Math.max(0, ...this.st.keys(prefix + lv + ":").map((k) => +this.st.get(k, 0) || 0));
+    // A record is a number, or (Fastest Finger, Groups) an object whose s is the score.
+    const bestOf = (prefix) => Math.max(0, ...this.st.keys(prefix + lv + ":").map((k) => { const v = this.st.get(k, 0); return (v && typeof v === "object" ? +v.s : +v) || 0; }));
     const stat = (n, words) => h("div", { class: "ru-ystat" }, h("b", { text: String(n) }), h("span", { text: words }));
     const best = (name, v, sub) => h("div", { class: "row" }, h("span", { class: "nm" }, h("b", { text: name }), sub ? h("small", { text: sub }) : null), h("b", { class: "v", text: v ? String(v) : "–" }));
     const pct = s.tiles ? I.pct(Math.round((100 * s.right) / s.tiles)) : "–";
     this.page("you", "you", [
-      h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: this.hiName() ? tx("Hi {name}", { name: this.hiName() }) + " \u{1F44B}" : tx("You@@tab") }), roundButton("settings", tx("Settings"), PATH.gear, () => this.settings("you"))),
+      h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: this.hiName() ? tx("Hi {name}", { name: this.hiName() }) : tx("You@@tab") }), roundButton("settings", tx("Settings"), PATH.gear, () => this.settings("you"))),
       this.streakCard ? this.streakCard() : null,
       h("div", { class: "ru-ystats" }, stat(s.games, tnw(s.games, "game played", "games played")), stat(s.tiles, tnw(s.tiles, "tile placed", "tiles placed")), stat(pct, tx("placed right"))),
       h("div", { class: "ru-yhead" }, h("h2", { text: tx("Bests and medals") }), this.levelSwitch(lv, () => this.you())),
       h("section", { class: "ru-card ru-bests", "aria-label": tx("Your bests at {level}", { level: LEVEL_NAMES[lv] }) },
-        best(wayName("classic"), this.bestFor(lv), tx("in a row")), best(tx("Rush"), bestOf("rush2:best:"), tx("in 60 seconds"))),
+        best(wayName("classic"), this.bestFor(lv), tx("in a row")), best(tx("Rush"), bestOf("rush2:best:"), tx("in 60 seconds")),
+        // Round 28: every way to play has its best here (History's bests line moved here too: records belong to You).
+        WAYS.survival ? best(WAYS.survival.name, bestOf("surv:best:"), tx("right")) : null,
+        WAYS.fastest ? best(WAYS.fastest.name, bestOf("ff:best:"), tx("perfect sets")) : null,
+        WAYS.real ? best(WAYS.real.name, bestOf("real:best:"), tx("of 10")) : null),
+      this.bestsStrip(),
       this.medalBox(lv, won, played),
       this.badgeBox ? this.badgeBox() : null,
       // His note, 11 Nov 2026: "0 daily puzzles played, 0 perfect" read as a sentence that meant nothing; "3 tiles learned, 3 to
@@ -1971,14 +1977,16 @@
     const dk = this.deckById(x.d);
     if (x.m === "quiz") { const l = later().findList && later().findList(x.li); return l && x.nm ? tx("{name}'s {what}", { name: x.nm, what: l.what }) : tx("Know me"); }
     if (x.m === "myquiz") { const l = later().findList && later().findList(x.li); return l ? tx("Your {what}", { what: l.what }) : tx("Know me"); }
-    if (x.m === "call") return (x.ev && later().eventQ && later().eventQ(x.cc)) || x.q || tx("Call it"); // an event's question in today's language
+    // Round 28 (his note: "In History I see full sentences ... Why?"): a call is named by its event ("IPL 2027", the part
+    // before the colon), never by its whole question.
+    if (x.m === "call") { const q = (x.ev && later().eventQ && later().eventQ(x.cc)) || x.q || ""; const at = q.indexOf(":"); return at > 2 && at < 40 ? q.slice(0, at).trim() : tx("Call it"); }
     if (x.m === "tour") return tx("World Tour");
     return dk ? dk.name : x.d === "all" ? tx("Mix") : x.d || "";
   };
   App.prototype.histSub = function (x) {
     const parts = [];
     if (x.m === "quiz" || x.m === "myquiz") { parts.push(tx("Know me")); parts.push(timeOf(x.t)); return parts.join(" · "); }
-    if (x.m === "call") { parts.push(tx("Call it")); parts.push(timeOf(x.t)); return parts.join(" · "); }
+    if (x.m === "call") { if (this.histName(x) !== tx("Call it")) parts.push(tx("Call it")); parts.push(timeOf(x.t)); return parts.join(" · "); }
     if (x.f && x.w && x.w.length) { parts.push(wayName(x.m === "rush" ? "rush" : "classic")); parts.push(tx("with {names}", { names: x.w.slice(0, 3).join(", ") })); parts.push(timeOf(x.t)); return parts.join(" · "); }
     if (x.m === "daily") parts.push(x.day ? tx("No. {n}", { n: E.dayNumber(x.day, this.o.epoch) }) : tx("Today's puzzle"));
     else if (x.m === "practice") parts.push(tx("Practice@@mode"));
@@ -2135,7 +2143,6 @@
     this.page("notes", "learned", [
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: tx("History@@tab") })),
       week,
-      this.bestsStrip(),
       h("div", { class: "ru-ntabs", role: "tablist" },
         h("button", { type: "button", role: "tab", "aria-selected": String(which === "games"), "data-ntab": "games", text: tx("Games@@history"), onclick: () => this.notebook("games") }),
         h("button", { type: "button", role: "tab", "aria-selected": String(which === "practise"), "data-ntab": "practise", text: tx("To practise ({n})", { n: waiting.length }), onclick: () => this.notebook("practise") })),
