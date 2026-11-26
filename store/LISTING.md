@@ -29,7 +29,7 @@ TWO WAYS TO PLAY
 - Rush: two at a time, pick the higher one. How many in 60 seconds?
 - Rank: drag and drop them into order.
 
-87 CATEGORIES, AND YOURS FIRST
+50+ CATEGORIES, AND YOURS FIRST
 Movies, sports, food and music, money, nature and science, history, the world, games and famous people: box office,
 transfer fees, calories, caffeine, Spotify streams, net worth, price, height, population, stadium capacity and more,
 plus fan packs for cricket, football and K-pop. Easy, Medium and Hard, with bronze, silver and gold medals in every

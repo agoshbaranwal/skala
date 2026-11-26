@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Skala",
   "short_name": "Skala",
-  "description": "A trivia game where you put things in order by price, speed, height, year and more. A new puzzle every day, 87 categories, two ways to play, and a streak to keep.",
+  "description": "A trivia game where you put things in order by price, speed, height, year and more. A new puzzle every day, 50+ categories, two ways to play, and a streak to keep.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/?from=app",

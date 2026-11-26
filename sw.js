@@ -4,7 +4,7 @@
  * The game's own files always come from the network first, so a new version is
  * never held back (a phone kept a two-rounds-old game on 7 Nov 2026). The saved
  * copy is used only with no connection, or after 4 seconds without an answer. */
-const CACHE = "rankup-eafe352cec";
+const CACHE = "rankup-1fec475bda";
 const FILES = ["./","config.js","dist/rankup.css?v=6a3acf88cb","dist/rankup.js?v=8d22cde7ba","dist/decks-meta.json?v=eb51db8a7b","dist/decks.json?v=4af5f0e4ba","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fonts/rubik-cyrillic-wght-normal.woff2","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
 
 // Never all or nothing (11 Nov 2026: an Android kept an old version): on a poor connection one file that fails to save
