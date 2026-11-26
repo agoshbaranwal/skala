@@ -3445,7 +3445,7 @@
       h("div", { class: "ru-end-head" },
         h("div", { class: "ru-end-art", "data-art": art }, endArt(art)),
         h("div", null,
-          h("h2", { id: "ru-end-title", text: title }),
+          h("h2", { id: "ru-end-title" }, bigNums(title)), // Round 28: the score in poster figures
           words.length ? h("p", { class: "ru-end-sub", text: words.join(" · ") }) : null)),
       list.length ? marks(list) : null,
       // When the next one comes, as a quiet line under the squares (round 3: it read as a button).

@@ -52,7 +52,7 @@
     const n = r.data.players, pct = n ? Math.round((100 * r.data.atOrBelow) / n) : 0;
     if (n < 5 || pct < 50 || panel.querySelector(".ru-standx")) return;
     const box = h("div", { class: "ru-stand ru-standx" }, h("p", { class: "ru-standline" }, rich("Equal or better than {n}% of today's players", { n: h("b", { text: String(pct) }) })));
-    const after = panel.querySelector(".ru-marks") || panel.querySelector(".ru-end-head");
+    const after = panel.querySelector(".ru-marks") || panel.querySelector(".ru-mtrack") || panel.querySelector(".ru-end-head"); // Round 28: the compact panel can have a photo and a medal track and no marks
     if (after) after.after(box);
     this.lastStand = { mode: a.mode, what: a.what, pct: pct };
   };
