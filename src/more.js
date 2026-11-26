@@ -246,13 +246,14 @@
      *     Higher Lower Game);
      *   race your best: after each right answer, how far ahead or behind your best run you are, in seconds (racing ghosts);
      *   fairer first pairs: on Easy the first five pairs are at least 3 times apart, on Medium 1.5 times (size categories). */
-    const alone = !o.daily && !o.room && !o.seed, stays = alone && lvl === "easy" && !surv;
+    const alone = !o.daily && !o.room && !o.seed, stays = (alone && lvl === "easy" && !surv) || (!!o.ws && !o.daily && !o.room);
     const ghostKey = "rush2:ghost:" + lvl + ":" + scope, ghost = alone && !surv ? this.st.get(ghostKey, null) : null, splits = [];
-    let kept = null, ghostNow = null;
+    let kept = null, ghostNow = null, easier = false;
+    const frand = E.rng((seed ^ 0x5bd1e995) >>> 0); // practice picks draw from their own numbers: a friend's link deals the same pairs
     // Round 27 (B20, his pick "difficulty that adapts"): after two runs well under your best here, the next one starts a step
     // easier (its first pairs further apart). Your own runs only; the crowd's numbers join in once tiles have enough answers.
     { const recent = alone && !surv ? this.history().filter((x) => x.m === "rush" && x.d === scope && x.l === lvl).slice(0, 2) : [];
-      if (best0 >= 6 && recent.length === 2 && recent.every((x) => x.s < best0 * 0.5)) start = Math.max(0, start - 2); }
+      if ((best0 >= 6 && recent.length === 2 && recent.every((x) => x.s < best0 * 0.5)) || (o.ez && !o.daily && !o.room)) { start = Math.max(0, start - 2); easier = true; } }
     const sizeLike = (d) => d && d.format && d.format.kind !== "year" && !/°/.test(d.format.suffix || "") && d.cards.every((c) => c.value > 0);
     const ratioOk = (d, x, y) => { if (run >= 5 || !sizeLike(d)) return true; const r = Math.max(x.value, y.value) / Math.min(x.value, y.value); return r >= (lvl === "easy" ? 3 : lvl === "normal" ? 1.5 : 1); };
     const timeLeft = () => Math.max(0, left - (since ? performance.now() - since : 0));
@@ -265,7 +266,7 @@
       }
       // Round 27 (B17, B18): alone in one category, about one pair in three is built round a tile that's due for practice,
       // or, past 80% of the album, one you haven't met yet.
-      const focus = alone && deck0 && rand() < 0.34 ? this.dueFor(deck0.id).concat(this.albumUnmet(deck0)).filter((id) => !seen.has(id)) : [];
+      const focus = alone && deck0 && marks.length >= 3 && frand() < 0.34 ? this.dueFor(deck0.id).concat(this.albumUnmet(deck0)).filter((id) => !seen.has(id)) : [];
       for (let tries = 0; tries < 60; tries++) {
         const deck = deck0 || mix[Math.floor(rand() * mix.length)];
         const p = poolOf(deck), want = Math.max(1, Math.round(apart(start + run) * p.length));
@@ -453,7 +454,7 @@
       // Round 27 (D3): the player's first name on their result, when they've given one (Friends asks for it).
       const who = this.myName ? this.myName() : "";
       const text = this.o.title + " · " + (surv ? tx("Survival") : tx("Rush")) + " · " + where + "\n" + (who ? who + ": " : "") + inTime + "\n" + tickRow(marks.slice(0, 30));
-      const link = this.linkWith({ rush: seed, s: right, cat: scope, lvl: lvl, rg: region || "w", surv: surv ? 1 : null });
+      const link = this.linkWith({ rush: seed, s: right, cat: scope, lvl: lvl, rg: region || "w", surv: surv ? 1 : null, ws: stays ? 1 : null, ez: easier ? 1 : null }); // the friend gets the same start
       // The pair that ended a run: a fact about one of them, when either has one (both numbers are on the cards above it).
       const lesson = lastMiss ? this.factLesson([lastMiss.higher, lastMiss.picked]) : null;
       const won = pairs.filter((p) => p[2]).map((p) => this.findCard(p[0])).filter(Boolean), seenLast = pairs.length ? this.findCard(pairs[pairs.length - 1][0]) : null;
@@ -1622,7 +1623,7 @@
 
   // ---- links that open on something ---------------------------------------------------------
 
-  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl", "go", "from", "room", "m", "hl", "r", "pack", "of", "surv", "ff", "grp", "real", "rg"];
+  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl", "go", "from", "room", "m", "hl", "r", "pack", "of", "surv", "ff", "grp", "real", "rg", "ws", "ez"];
   App.prototype.linkKind = function (q) {
     return q.get("p") === "today" ? "daily" : q.get("room") ? "room" : q.get("debate") ? "debate" : q.get("k") ? "knowme" : q.get("rush") ? (q.get("surv") === "1" ? "survival" : "rush") : q.get("ff") ? "fastest" : q.get("grp") ? "groups" : q.get("real") ? "real" : q.get("tot") ? "tot" : q.get("c") ? "challenge" : q.get("pack") ? "pack" : null;
   };
@@ -1662,7 +1663,7 @@
     // Rush links: right answers in 60 seconds, the same pairs from the same seed. A link from before 11 Nov 2026's Rush
     // (the board against a clock) counted the same thing, so its score stays one to beat; the old untimed two-card
     // game's (tot=) counted a run, so it opens Rush with no score to beat.
-    if (q.get("rush") && num("rush")) { this.tot({ seed: num("rush"), beat: num("s"), deck: deckOf(q.get("cat")), level: lvl, rg: q.get("rg"), surv: q.get("surv") === "1" }); return; }
+    if (q.get("rush") && num("rush")) { this.tot({ seed: num("rush"), beat: num("s"), deck: deckOf(q.get("cat")), level: lvl, rg: q.get("rg"), surv: q.get("surv") === "1", ws: q.get("ws") === "1", ez: q.get("ez") === "1" }); return; }
     // Round 27's ways to play: the same tiles from the same seed.
     if (q.get("ff") && num("ff") && this.fastest) { this.fastest({ seed: num("ff"), deck: deckOf(q.get("cat")), level: lvl, rg: q.get("rg") }); return; }
     if (q.get("grp") && num("grp") && this.groupsGame) { this.groupsGame({ seed: num("grp"), deck: deckOf(q.get("cat")), level: lvl, rg: q.get("rg") }); return; }
