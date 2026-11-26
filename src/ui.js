@@ -772,7 +772,10 @@
           this.carryCard() ? h("h2", { class: "ru-home-sec", style: "order:3", text: tx("Jump back in") }) : null,
           this.carryCard() ? h("div", { style: "order:4" }, this.carryCard()) : null,
           h("div", { class: "ru-hlist", style: "order:7" },
-            row("archive", PATH.history, tx("Past puzzles"), () => this.archive("home")))))
+            row("archive", PATH.history, tx("Past puzzles"), () => this.archive("home"))),
+          // Round 28: on a computer the side column shows the last three days under it (a daily puzzle's archive, as the
+          // big puzzle apps do), rather than one link over an empty column.
+          this.homeWide && this.o.daily ? h("div", { class: "ru-card ru-rows ru-hpast", style: "order:8" }, this.pastDays(3).map((day) => this.archiveRow(day))) : null))
     ]);
     this.fitPosters();
     if (this.afterHome) this.afterHome();
@@ -1717,20 +1720,27 @@
 
   // ---- past daily puzzles: every day's puzzle comes from its date ------------------
 
+  // One past day's row: its number, category and date, then its result, or Play (Continue once begun).
+  App.prototype.archiveRow = function (day) {
+    const today = E.utcDay(), deck = this.dailyDeck(day), no = E.dayNumber(day, this.o.epoch);
+    const r = this.st.get("daily:" + day, null), moves = this.st.get(this.dailyMovesKey(day, deck, "normal"), []);
+    const going = !r && Array.isArray(moves) && moves.length > 0;
+    const when = day === today ? tx("Today") : I.date(new Date(day + "T12:00:00Z"), { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+    const name = ((r && this.deckById(r.deck)) || deck).name;
+    const inner = [h("span", { class: "no", text: tx("No. {n}", { n: no }) }), h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: when }))];
+    return r
+      ? h("div", { class: "ru-arow done", "data-day": day }, inner, h("span", { class: "res" }, h("b", { text: r.mode === "rush" ? tx("{n} right", { n: r.score }) : tx("{a} of {b}", { a: r.score, b: r.length }) }), marks(r.marks || [])))
+      : h("button", { class: "ru-arow", type: "button", "data-day": day, onclick: () => this.start(deck, true, { day: day }) }, inner, h("span", { class: "go", text: going ? tx("Continue") : tx("Play") }));
+  };
+  // The days before today, newest first (at most n).
+  App.prototype.pastDays = function (n) {
+    const first = Date.parse(this.o.epoch + "T00:00:00Z"), out = [];
+    for (let t = Date.parse(E.utcDay() + "T00:00:00Z") - 86400000; t >= first && out.length < (n || Infinity); t -= 86400000) out.push(new Date(t).toISOString().slice(0, 10));
+    return out;
+  };
+
   App.prototype.archive = function (from) {
-    const today = E.utcDay(), first = Date.parse(this.o.epoch + "T00:00:00Z");
-    const rows = [];
-    for (let t = Date.parse(today + "T00:00:00Z") - 86400000; t >= first; t -= 86400000) {
-      const day = new Date(t).toISOString().slice(0, 10), deck = this.dailyDeck(day), no = E.dayNumber(day, this.o.epoch);
-      const r = this.st.get("daily:" + day, null), moves = this.st.get(this.dailyMovesKey(day, deck, "normal"), []);
-      const going = !r && Array.isArray(moves) && moves.length > 0;
-      const when = day === today ? tx("Today") : I.date(new Date(day + "T12:00:00Z"), { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
-      const name = ((r && this.deckById(r.deck)) || deck).name;
-      const inner = [h("span", { class: "no", text: tx("No. {n}", { n: no }) }), h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: when }))];
-      rows.push(r
-        ? h("div", { class: "ru-arow done", "data-day": day }, inner, h("span", { class: "res" }, h("b", { text: r.mode === "rush" ? tx("{n} right", { n: r.score }) : tx("{a} of {b}", { a: r.score, b: r.length }) }), marks(r.marks || [])))
-        : h("button", { class: "ru-arow", type: "button", "data-day": day, onclick: () => this.start(deck, true, { day: day }) }, inner, h("span", { class: "go", text: going ? tx("Continue") : tx("Play") })));
-    }
+    const rows = this.pastDays().map((day) => this.archiveRow(day));
     this.page("archive", null, [
       pageHead(tx("Past puzzles"), from === "you" ? () => this.you() : () => this.home()),
       h("div", { class: "ru-card ru-rows" }, rows)

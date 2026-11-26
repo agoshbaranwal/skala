@@ -4086,9 +4086,10 @@ def round27_rush():
     with phone() as c:
         fresh(c, extra={"cookies": False}); wait_state(c, "home")
         c.eval(go_js("speed", "real", "easy")); wait_state(c, "real"); time.sleep(0.4)
-        for k in range(10):
-            c.eval("document.querySelector('.ru-realopt[data-real]').click(); return 1"); time.sleep(0.15)
-            c.eval("const n = document.querySelector('.ru-realfact [data-act=next]'); if (n) n.click(); return 1"); time.sleep(0.25)
+        for k in range(10):  # Round 28: Real or fake became the Quiz (ten questions, four answers)
+            time.sleep(0.9)
+            c.eval("const o = document.querySelector('.ru-qzopt[data-right]'); if (o) o.click(); return 1"); time.sleep(0.8)
+            c.eval("const n = document.querySelector('.ru-qzsheet.open [data-act=next]'); if (n) n.click(); return 1"); time.sleep(0.3)
         time.sleep(1.2)
         check(ru_state(c) == "real-end" and sql("select count(*) from public.results where mode = 'real'") == "0", "  with counting off a finished game is not counted (%s)" % ru_state(c))
 
