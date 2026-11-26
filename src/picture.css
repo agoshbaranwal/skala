@@ -422,3 +422,9 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-pic.in, .ru[data-motion="reduce"] .ru-pic { opacity: 1; }
 /* The name is Latin in every language: always in Anton. */
 .ru .ru-brand .nm, .ru .ru-railbrand { font-family: var(--ru-num); font-weight: 400; }
+/* White words sit on photos and on category colours: the colour behind them (shown while a photo loads, and where there
+ * is none) is darkened enough for white words to read at 4.5:1, so a light colour (Height's sky blue) never washes out. */
+.ru-x-tot :is(.ru-x-pick, .ru-x-was), .ru .ru-tfan .tc, .ru .ru-tfan .tc[data-i] { background: color-mix(in srgb, var(--pc, var(--cc, #3B22B0)) 58%, #000000); }
+.ru-x-tot :is(.ru-x-pick, .ru-x-was).no-pic { background: color-mix(in srgb, var(--cc, #3B22B0) 62%, #000000); }
+.ru .ru-tile, .ru .ru-hold, .ru .ru-hold.open, .ru .ru-hold[data-verdict], .ru .ru-tile[data-c="coral"], .ru .ru-hand, .ru .ru-mtile, .ru .ru-end-photo, .ru .ru-cat.has-cover { background-color: color-mix(in srgb, var(--pc, var(--cc, #3B22B0)) 58%, #000000); }
+.ru .ru-hand.lifted { background: var(--ru-lift); }

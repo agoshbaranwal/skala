@@ -3012,7 +3012,7 @@ def round21():
         put(c, "tried", {"speed": {"classic": 1}}); c.goto(BASE, settle=0.8)
         c.eval(sheet_of("speed")); time.sleep(0.5)
         nt = c.eval("return [...document.querySelectorAll('.ru-psheet .ru-psway')].map(b => b.dataset.way + (b.querySelector('.ru-newtag') ? ':New' : ''))")
-        check(nt == ["rush", "classic:New"], "Speed's sheet: New on Rank whatever was played (Round 23) %s" % nt)
+        check(nt[:2] == ["rush", "classic:New"] and all(x.split(":")[0] in ("survival", "fastest", "groups", "real") for x in nt[2:]), "Speed's sheet: New on Rank whatever was played (Round 23) %s" % nt)
         # Today flips (his pick G): today's done in Classic, today's Play opens on Rush
         fresh(c, dev="r21mod02")
         day = c.eval("return RankUpEngine.utcDay()")
@@ -3073,7 +3073,7 @@ def round21():
         check(moon and moon[0] == "currentColor" and moon[1] in ("none", ""), "the light/dark button: a solid moon, not an outline %s" % moon)
         c.eval("document.querySelector('[data-act=topics]').click(); document.querySelector('.ru-regions .ru-cat[data-deck=speed]').click(); return 1"); time.sleep(0.4)
         lines_ = c.eval("return [...document.querySelectorAll('.ru-psheet .ru-psway small')].map(x => x.textContent)")
-        check(lines_ == ["How many in 60 seconds?", "Drag and drop them into order"], "Classic's line is his pick: Drag and drop them into order %s" % lines_)
+        check(lines_[:2] == ["How many in 60 seconds?", "Drag and drop them into order"] and len(lines_) == 6, "Classic's line is his pick: Drag and drop them into order %s" % lines_)
         check(text_of(c, ".ru-psheet .ru-pslabel") == "Mode", "  under the label Mode")
         c.eval("document.querySelector('.ru-psheet [data-act=close]').click(); return 1"); time.sleep(0.2)
         c.goto(BASE, settle=0.8)  # the topics page has no tab bar
@@ -3598,23 +3598,23 @@ def round26():
             # The colour and the mark are there the moment the card is tapped (no fade the next pair could cut short).
             return c.eval("""const el = document.querySelector(".ru-x-pick[data-card='%s']"); el.click();
                 const cs = getComputedStyle(el), m = getComputedStyle(el, '::after');
-                return [el.className, cs.backgroundColor, m.content, m.backgroundColor]""" % want)
+                return [el.className, cs.outlineColor + ' ' + cs.outlineWidth, m.content, m.backgroundColor]""" % want)
         right = pick(True)
-        check("win" in right[0] and right[1] in ("rgb(61, 220, 151)", "rgb(105, 226, 172)") or ("win" in right[0] and right[1] != "rgb(255, 255, 255)"),
-              "a right answer: the card is green at once %s" % right[:2])
-        check(right[2] not in ("none", "normal", "") and right[3] == "rgb(61, 220, 151)", "  with a tick on it %s" % right[2:])
+        # Round 27, Big Picture: the verdict is a ring round the photo card and a tick or cross on it (the card keeps its photo).
+        check("win" in right[0] and right[1] == "rgb(18, 183, 106) 5px", "a right answer: a green ring at once %s" % right[:2])
+        check(right[2] not in ("none", "normal") and right[3] == "rgb(18, 183, 106)", "  with a tick on it %s" % right[2:])
         time.sleep(0.6)
         wrong = pick(False)
-        check("lose" in wrong[0] and wrong[1] != "rgb(255, 255, 255)" and wrong[3] == "rgb(255, 122, 107)", "a wrong answer: the card is red at once, with a cross %s" % wrong)
+        check("lose" in wrong[0] and wrong[1] == "rgb(229, 72, 77) 5px" and wrong[3] == "rgb(229, 72, 77)", "a wrong answer: a red ring at once, with a cross %s" % wrong)
         shot(c, "r26-rush-wrong")
         # Dark mode too (found by the contrast check, 26 Nov: there the card's dark colours outranked the verdict).
         fresh(c, extra={"theme": "dark", "cookies": False}); wait_state(c, "home")
         c.eval(go_js("speed", "rush")); wait_state(c, "tot"); time.sleep(0.5)
         dark = pick(True)
-        check("win" in dark[0] and dark[1] == "rgb(61, 220, 151)", "in dark mode too, a right answer turns the card green at once %s" % dark[:2])
+        check("win" in dark[0] and dark[1] == "rgb(18, 183, 106) 5px", "in dark mode too, a right answer rings the card green at once %s" % dark[:2])
         time.sleep(0.6)
         dark = pick(False)
-        check("lose" in dark[0] and dark[1] == "rgb(255, 122, 107)", "  and a wrong one red %s" % dark[:2])
+        check("lose" in dark[0] and dark[1] == "rgb(229, 72, 77) 5px", "  and a wrong one red %s" % dark[:2])
     # A friend's Rush link deals the same pairs wherever it's opened (Round 25 dealt solo games by region; the link now
     # says which: rg). Found when the rush part's friend got a different first pair.
     firsts = {}
