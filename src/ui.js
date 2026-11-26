@@ -2171,7 +2171,7 @@
         h("span", { class: "sc" }, h("b", { text: this.histResult(x) }), holds ? h("span", { class: "ru-hbadge", text: tx("Best") }) : x.md ? h("span", { class: "ru-hbadge md", "data-m": x.md, text: medalName(x.md) }) : null)),
       ms.length ? h("div", { class: "ru-hmarks" }, marks(ms)) : null,
       h("div", { class: "sts" }, stat(tx("Right"), ms.filter(Boolean).length), stat(tx("Missed"), ms.filter((ok) => !ok).length), stat(tx("Best run"), bestRun)));
-    const facts = (o) => { const f = o.c.fact || o.c.detail; return f ? h("p", null, items.length && items[0].pair ? h("b", { text: o.c.label + ": " }) : null, f) : null; };
+    const facts = (o) => { const f = o.c.fact || o.c.detail, yt = this.ytButton ? this.ytButton(o.c) : null; if (yt) yt.addEventListener("click", (e) => e.stopPropagation()); return f || yt ? h("div", { class: "ru-rvfact" }, f ? h("p", null, items.length && items[0].pair ? h("b", { text: o.c.label + ": " }) : null, f) : null, yt) : null; };
     const row = (it) => {
       const cls = it.pair ? (it.ok ? "ok" : "no") : it.start ? "start" : it.ok ? "ok" : it.o.off === 1 ? "near" : "no";
       const more = it.pair ? [facts(it.hi), facts(it.lo)].filter(Boolean) : [facts(it.o)].filter(Boolean);
@@ -3848,6 +3848,7 @@
       h("div", { class: "prop", text: deck.property || deck.name }),
       card.detail ? h("p", { text: card.detail.replace(/\.$/, "") }) : null,
       card.fact ? h("p", { class: "ru-detail-fact", text: card.fact }) : null,
+      this.ytButton ? this.ytButton(card) : null,
       h("div", { class: "ru-detail-foot" },
         src ? h("a", { href: card.source, target: "_blank", rel: "noopener noreferrer" }, tx("Source: {site}", { site: src }), icon("M7 17L17 7M9 7h8v8", 16, "currentColor", 2.6)) : null,
         this.o.reportEmail ? h("button", { class: "ru-link", type: "button", "data-act": "report", text: tx("Report a mistake"), onclick: () => this.report(card, deck, panel, () => close()) }) : null));

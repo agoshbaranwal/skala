@@ -97,6 +97,28 @@
         h("span", { class: "mk", text: b.mark }), h("small", { text: b.name })))));
   };
 
+  /* Music through YouTube (Round 27, C7, his pick: "Let's do youtube video"). A song's official video, after you've
+   * answered: a button on the tile's details, in Review and in Real or fake. YouTube's own player in its privacy-enhanced
+   * mode (youtube-nocookie.com), loaded only when tapped (nothing reaches YouTube before), at least 200 x 200 and nothing
+   * drawn over it (YouTube's rules), the channel named under it. YouTube may show its own ads; Skala has none of its own. */
+  App.prototype.ytButton = function (card) {
+    if (!card || !card.yt || !/^[A-Za-z0-9_-]{11}$/.test(card.yt)) return null;
+    return h("button", { class: "ru-btn ru-ytbtn", type: "button", "data-act": "video", onclick: () => this.ytSheet(card) },
+      h("span", { class: "ru-ytplay", "aria-hidden": "true" }), h("span", { text: tx("Play the video") }));
+  };
+  App.prototype.ytSheet = function (card) {
+    const app = root.TriviwNative && root.TriviwNative.on, origin = app ? "https://playskala.vercel.app" : location.origin;
+    const src = "https://www.youtube-nocookie.com/embed/" + card.yt + "?autoplay=1&playsinline=1&rel=0&modestbranding=1&origin=" + encodeURIComponent(origin);
+    let close;
+    const frame = h("iframe", { class: "ru-ytframe", src: src, title: card.label, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: true, referrerpolicy: "strict-origin-when-cross-origin" });
+    const panel = h("section", { class: "ru-sheet ru-ytsheet", role: "dialog", "aria-modal": "true", "aria-label": card.label },
+      h("div", { class: "hd" }, h("h3", { text: card.label }), h("button", { class: "ru-plain x", type: "button", "data-act": "close", "aria-label": tx("Close"), onclick: () => close() }, icon(CROSS, 20, "currentColor", 3))),
+      h("div", { class: "ru-ytbox" }, frame),
+      card.ytChannel ? h("p", { class: "ru-ytcredit", text: tx("Official video from {channel} on YouTube", { channel: card.ytChannel }) }) : null);
+    close = this.overlay(panel, () => frame.remove(), false);
+    if (this.hush) this.hush(); // the game's own sounds step aside
+  };
+
   /* The tiles a way to play may deal from one category: the ones this region knows at this difficulty, lowest first; another
    * region's own tiles never (9). Few left (a small category on Easy): the next ring out. */
   App.prototype.modePool = function (deck, lvl, region, least) {
@@ -418,6 +440,7 @@
       if (fk) fk.replaceChildren(
         owner ? h("p", { class: "who", text: tx("{n} is {x}", { n: E.format(x.value, q.deck.format), x: owner.label }) }) : null,
         q.c.fact ? h("p", { class: "fa", text: q.c.fact }) : null,
+        this.ytButton(q.c),
         h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "next", text: k + 1 >= REAL_N ? tx("See how you did") : tx("Next"), onclick: () => next() }));
       if (ok) { this.sfx("right", Math.min(marks.length, 10)); buzz(18, "success"); } else { this.sfx("wrong"); buzz([30, 40, 30], "error"); }
       this.countTile(ok, k === 0);

@@ -50,7 +50,7 @@ WITH FRIENDS
 - Call it: new predictions every week on the biggest films, sport and tech. Lock in your call before the timer runs out, then see who called it right on the leaderboard.
 - Challenge a friend to the same tiles you played.
 
-No ads. No account needed. Plays offline. A colour-blind mode, and feet and miles in the US.
+No ads of our own. No account needed. Plays offline. A colour-blind mode, and feet and miles in the US.
 
 ## Category and rating
 - **Picture credits (for the listing or a reviewer):** https://playskala.vercel.app/credits.html
