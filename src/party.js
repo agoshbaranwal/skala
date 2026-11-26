@@ -507,13 +507,16 @@
     const quizzes = this.st.get("quizzes", []), calls = this.st.get("calls", []);
     const rows = [], now = Date.now();
     const row = (data, title, sub, fn, hot) => h("button", Object.assign({ class: "ru-row" + (hot ? " hot" : ""), type: "button", onclick: fn }, data),
-      h("span", { class: "tx" }, h("b", { text: title }), h("small", { text: sub })), icon(PATH.next, 18, "currentColor", 2.4));
+      h("span", { class: "tx" }, h("b", { text: title }), sub ? h("small", { text: sub }) : null), icon(PATH.next, 18, "currentColor", 2.4));
+    // Round 28 (his note on History: "full sentences ... Why?"): a call is named by its event, the part before the colon
+    // ("Premier League 2026-27"), else just "Call it"; never the whole question as a title.
+    const callName = (q) => { q = q || ""; const at = q.indexOf(":"); return at > 2 && at < 40 ? q.slice(0, at).trim() : tx("Call it"); };
     // Your own call whose closing time has passed: time to enter the result (research: the maker had no reminder).
     calls.filter((x) => x.mine && !x.settled && x.closes && Date.parse(x.closes) <= now)
-      .forEach((x) => rows.push(row({ "data-call": x.code, "data-due": "true" }, x.q, tx("Enter the result"), () => this.openCall(x.code), true)));
-    quizzes.forEach((x) => { const l = findList(x.list); if (l) rows.push(row({ "data-quiz": x.code }, tx("Your {what}", { what: l.what }), tx("How well do you know me?"), () => this.openQuiz(x.code))); });
+      .forEach((x) => rows.push(row({ "data-call": x.code, "data-due": "true" }, callName(x.q), tx("Enter the result"), () => this.openCall(x.code), true)));
+    quizzes.forEach((x) => { const l = findList(x.list); if (l) rows.push(row({ "data-quiz": x.code }, tx("Your {what}", { what: l.what }), tx("Know me"), () => this.openQuiz(x.code))); });
     calls.filter((x) => !(x.mine && !x.settled && x.closes && Date.parse(x.closes) <= now))
-      .forEach((x) => rows.push(row({ "data-call": x.code }, EVENT_Q[x.code] ? EVENT_Q[x.code]() : x.q, tx("Call it"), () => this.openCall(x.code))));
+      .forEach((x) => { const t = callName(EVENT_Q[x.code] ? EVENT_Q[x.code]() : x.q); rows.push(row({ "data-call": x.code }, t, t === tx("Call it") ? null : tx("Call it"), () => this.openCall(x.code))); });
     return rows.length ? h("section", { class: "ru-card ru-rows ru-partymine", "aria-label": tx("Your games") }, rows.slice(0, 12)) : null;
   };
   const baseKind = App.prototype.linkKind;

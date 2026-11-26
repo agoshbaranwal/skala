@@ -834,7 +834,9 @@
     const pic = s("svg", { class: "pic", viewBox: "0 0 64 64", fill: "currentColor", "aria-hidden": "true" });
     pic.innerHTML = (root.TriviwIcons || {})[look.icon] || "";
     return h("button", { class: "ru-poster", type: "button", role: "listitem", "data-topic": t.key, style: "--c:" + look.c + ";--lip:" + look.lip, onclick: () => this.topic(t.key) },
-      h("span", { class: "art", "aria-hidden": "true" }, pic), h("span", { class: "ct", text: I.num(t.decks.length) }), h("b", { class: "nm", text: t.name }), h("span", { class: "ln", text: tx("Categories") }));
+      h("span", { class: "art", "aria-hidden": "true" }, pic), h("span", { class: "ct", text: I.num(t.decks.length) }), h("b", { class: "nm", text: t.name }),
+      // his Round 25 pick: the home's four posters say what's in them ("Stars, Oscars"); elsewhere the count's word
+      h("span", { class: "ln", text: home && look.line ? look.line : tx("Categories") }));
   };
 
   // A topic's page: its categories, as the category cards. A category opens the sheet.

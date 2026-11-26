@@ -48,7 +48,8 @@ SHOWN = []  # Round 26: what a phone in India (the tests' time zone) is shown; c
 for d in json.load(open(os.path.join(REPO, "decks", "index.json")))["decks"]:
     deck = json.load(open(os.path.join(REPO, "decks", d["file"])))
     DECKS[deck["id"]] = {c["id"]: c["value"] for c in deck["cards"]}
-    if not deck.get("only") or set(deck["only"]) & {"in", "cricket"}: SHOWN.append(deck["id"])
+    # Round 28: a retired category ("gone") keeps its past days but shows nowhere
+    if not deck.get("gone") and (not deck.get("only") or set(deck["only"]) & {"in", "cricket"}): SHOWN.append(deck["id"])
     ADDED[deck["id"]] = deck.get("added")  # Round 26: New for two weeks from this day
 VALUE = {}
 for vals in DECKS.values(): VALUE.update(vals)
@@ -864,7 +865,8 @@ def phone_archive():
         rows = c.eval("return [...document.querySelectorAll('.ru-arow')].map(r => [r.dataset.day, r.querySelector('.tx b').textContent, r.querySelector('.no').textContent])")
         # Worked out here, independently: which category each day's puzzle is.
         expect = c.eval("""const E = window.RankUpEngine;
-          return fetch('dist/decks.json').then(r => r.json()).then(all => {
+          // Round 28: the category list (decks-meta.json) holds retired categories too, as the game's day pool does
+          return fetch('dist/decks-meta.json').then(r => r.json()).then(all => {
             const out = [];
             for (let t = Date.parse(E.utcDay() + 'T00:00:00Z') - 864e5; t >= Date.parse('2026-11-01T00:00:00Z'); t -= 864e5) {
               const day = new Date(t).toISOString().slice(0, 10);
@@ -1203,7 +1205,11 @@ def phone_learning():
         # Miss one: it goes in the notebook, and the home page says so.
         fresh(c); start(c, "followers")
         for _ in range(2): place_right(c)
-        st = state(c); missed = st["hand"]; place_wrong(c)
+        st = state(c); place_wrong(c)
+        # Round 28: the missed tile is the one the game wrote down (read from the screen mid-deal, the next tile could be
+        # arriving, which made this check flaky)
+        notes = c.eval("return Object.keys(JSON.parse(localStorage.getItem('rankup:rankup:notes') || '{}'))") or []
+        missed = notes[0] if len(notes) == 1 else st["hand"]
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
         check(c.eval("return (document.querySelector('.ru-note-count')||{}).textContent") == "1", "the History tab shows one tile to practise")
         tap(c, "[data-tab=learned]"); tap(c, "[data-ntab=practise]")
@@ -1648,8 +1654,11 @@ def worlds():
         # Every category looks like itself.
         windows = c.eval("return [...document.querySelectorAll('.ru-regions .ru-cat .ru-win')].map(w => getComputedStyle(w).backgroundColor)")
         check(len(windows) == len(SHOWN) and len(set(windows)) >= len(SHOWN), f"all {len(SHOWN)} categories shown here have a colour of their own ({len(set(windows))} different)")
-        frames = c.eval("return [...new Set([...document.querySelectorAll('.ru-regions .ru-cat')].map(b => getComputedStyle(b).backgroundColor))]")
-        check(frames == ["rgb(255, 255, 255)"], f"each is framed in white, so none blends with the next {frames}")
+        # Round 28's look: a category is a full colour (or photo) tile, each its own colour (above); none touches the next.
+        gaps = c.eval("""const r = [...document.querySelectorAll('.ru-regions .ru-cat')].map(b => b.getBoundingClientRect()).filter(x => x.width);
+          let touch = 0; for (let i = 0; i < r.length; i++) for (let k = i + 1; k < r.length; k++) { const a = r[i], b = r[k];
+            if (a.left < b.right + 2 && b.left < a.right + 2 && a.top < b.bottom + 2 && b.top < a.bottom + 2) touch++; } return touch""")
+        check(gaps == 0, f"each stands apart from the next, so none blends with another ({gaps} touching)")
     with Chrome(1280, 860) as c:
         fresh(c)
         for lvl in ("easy", "normal", "hard"):

@@ -868,7 +868,7 @@
     const s = this.streak(), now = new Date(), today = dayNo(localDay()), mon = today - ((now.getDay() + 6) % 7);
     const played = new Set(s.played || []), frozen = new Set(s.frozen || []);
     const days = [0, 1, 2, 3, 4, 5, 6].map((k) => { const d = dayOf(mon + k); return played.has(d) ? "on" : frozen.has(d) ? "fz" : mon + k === today ? "now" : ""; });
-    return h("div", { class: "ru-folio" }, h("span", { class: "dt", text: I.date(now, { weekday: "long", day: "numeric", month: "long" }) }),
+    return h("div", { class: "ru-folio" }, h("span", { class: "dt", text: I.date(now, { weekday: "short", day: "numeric", month: "long" }) }),
       h("span", { class: "wk", role: "img", "aria-label": tx("This week") + ": " + plural(days.filter((k) => k === "on").length, "day", "days") }, days.map((k) => h("i", { "data-k": k }))));
   };
 

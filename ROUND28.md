@@ -263,3 +263,16 @@ appear at once (no count-up in Rush); count-ups only in Fastest Finger, Spot and
   - Film and TV: Bollywood stars (Instagram) moved in from Celebrities; a "stars' box office" category was dropped (the
     only source is licensed for non-commercial use: his 10 Nov ruling).
 - **Computer home:** the side column lists the last three puzzles under Past puzzles (it was one link over an empty column).
+- **27 Nov, the look merged** (helper's branch, 2 commits): A's pages + B's game pieces in src/look.css (CSS 204.5/205 KB,
+  39.6/40 KB gzipped). round28 + round27_modes/look/rush 48/48 after the merge. Still rough (the helper's own list): Rank's
+  crowded top bar, Rush's tenths not set smaller. The computer home's thin side column now lists the last three puzzles.
+- **27 Nov, prices rebuilt (18 categories, six helpers + two top-ups):** everyday, photographable things with prices read
+  on the seller's or a statistics office's own page; subscriptions, fees, stamps, passes and near-twins gone; India's
+  construction costs and gold left out. My cuts after: every alcohol card (my brief had said "a pint": wrong, a card's
+  honest picture would be alcohol), Numbeo prices (non-commercial licence), two raw-meat cards in Canada, a tourist
+  brasserie's extra dishes. Sizes 50-55. Caveat: `price` (US) was a daily category and lost 45 of 61 tiles, so a past
+  day that was "price" now deals new tiles (the day keeps its category; the same holds for sugar, calories, caffeine).
+- **27 Nov, pictures 71% -> 89%** (6,004 credited); 21 covers picked by hand; the gaps left (no honest free photo found,
+  searched and looked at): national football shirts, a few brands (Merck, Rimowa, Coutts...), some bands and K-pop
+  debuts, ISRO missions, a few prices (Toddynho, Honda Pop, LEGO Falcon, Driza-Bone...).
+- **27 Nov, translations (r28):** 13 translators running (docs/translation/BRIEF-R28.md); second readers next.

@@ -52,22 +52,22 @@
 /* ---- Home: today's puzzle, the black hero ---- */
 .ru .ru-today.ru-tcard { position: relative; isolation: isolate; overflow: hidden; gap: 0; padding: 16px; border-radius: 24px; background: #111114; }
 .ru[data-theme="dark"] .ru-today.ru-tcard { background: #1C1C20; box-shadow: inset 0 0 0 1px #2A2A2F; }
-.ru .ru-tghost { position: absolute; right: -14px; bottom: -86px; z-index: -1; font-family: var(--ru-num); font-size: 250px; line-height: 250px; letter-spacing: -4px; color: rgba(255, 255, 255, 0.12); pointer-events: none; animation: ru-rollup 0.9s 0.1s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes ru-rollup { from { transform: translateY(40%); opacity: 0; } to { transform: none; opacity: 1; } }
+/* his ruling (7 Nov 2026): nothing on the Today card moves */
+.ru .ru-tghost { position: absolute; right: -14px; bottom: -86px; z-index: -1; font-family: var(--ru-num); font-size: 250px; line-height: 250px; letter-spacing: -4px; color: rgba(255, 255, 255, 0.12); pointer-events: none; }
 .ru .ru-tkick { display: flex; gap: 6px; margin: 0; color: #A1A1AA; }
 .ru .ru-tkick b { color: #FFFFFF; font-weight: 700; }
 .ru .ru-tkick span::before { content: "\00B7"; margin-right: 6px; }
 .ru .ru-tfan { gap: 8px; margin-top: 12px; }
-.ru .ru-tfan .tc { aspect-ratio: auto; height: 140px; padding: 8px; border-radius: 12px; animation: ru-rise 0.24s cubic-bezier(.2, .8, .2, 1) both; }
+.ru .ru-tfan .tc { aspect-ratio: auto; height: 128px; padding: 8px; border-radius: 12px; }
+/* a short phone (Safari's bars): Continue and today's Share still show on the first screen (his note, 11 Nov 2026) */
+@media (max-height: 700px) { .ru .ru-tfan .tc { height: 100px; } }
 .ru .ru-tfan .tc[data-i="1"] { animation-delay: 0.06s; } .ru .ru-tfan .tc[data-i="2"] { animation-delay: 0.12s; }
-@keyframes ru-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .ru .ru-tfan .tc::after { background: linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.55)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); border-radius: inherit; }
 /* Duotone until it's played: the photo in ink over the category's own colour; the reveal floods it with colour. */
 .ru .ru-today:not(.done) .ru-tfan .tc[data-i] { background: var(--cc, #1D6FF2); }
 .ru .ru-today:not(.done) .ru-tfan .tc .ru-pic.in { filter: grayscale(1) contrast(1.25) brightness(1.08); mix-blend-mode: multiply; }
-.ru .ru-tfan .tc i { width: 24px; height: 24px; min-width: 0; padding: 0; border-radius: 6px; background: #FFFFFF; font-size: 15px; animation: ru-flip 0.5s 0.35s cubic-bezier(.3, .7, .3, 1) both; }
+.ru .ru-tfan .tc i { width: 24px; height: 24px; min-width: 0; padding: 0; border-radius: 6px; background: #FFFFFF; font-size: 15px; }
 .ru .ru-tfan .tc[data-i="1"] i { animation-delay: 0.47s; } .ru .ru-tfan .tc[data-i="2"] i { animation-delay: 0.59s; }
-@keyframes ru-flip { from { transform: perspective(200px) rotateY(180deg); opacity: 0.2; } to { transform: none; opacity: 1; } }
 .ru .ru-today.done .ru-tfan .tc i { width: auto; padding: 0 6px; }
 .ru .ru-tfan .tc .fig { position: absolute; top: 10px; right: 8px; z-index: 2; font-style: normal; font-size: 10px; line-height: 12px; font-weight: 700; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.75); }
 .ru .ru-tfan .tc b { font-size: 13px; line-height: 15px; font-weight: 700; }
@@ -85,7 +85,7 @@
 .ru[data-motion="reduce"] :is(.ru-tghost, .ru-tfan .tc, .ru-tfan .tc i) { animation: none; }
 
 /* ---- Topic tiles: the count in big figures, the drawing small in the corner ---- */
-.ru .ru-poster { height: 116px; justify-content: flex-start; gap: 0; padding: 12px 14px; border-radius: 16px; box-shadow: none; }
+.ru .ru-poster { height: 112px; justify-content: flex-start; gap: 0; padding: 12px 14px; border-radius: 16px; box-shadow: none; }
 .ru .ru-poster .art { inset: auto; right: 12px; top: 12px; width: 34px; height: 34px; overflow: visible; }
 .ru .ru-poster .pic { position: static; width: 34px; height: 34px; transform: none; filter: none; color: rgba(255, 255, 255, 0.95); }
 .ru .ru-poster .ct { position: relative; font-family: var(--ru-num); font-size: 40px; line-height: 40px; letter-spacing: 0.2px; }
@@ -143,11 +143,11 @@
 .ru .ru-row .tx b { font-size: 16px; font-weight: 600; }
 .ru .ru-row .tx small { font-size: 13px; color: var(--k-mute); }
 .ru .ru-ftable { gap: 8px; }
-.ru .ru-ftable .ru-gbox, .ru .ru-friends .ru-page-in .ru-ftable .ru-gbox {   padding: 12px; border-radius: 16px; justify-content: space-between; color: #FFFFFF; box-shadow: none; }
+.ru .ru-ftable .ru-gbox, .ru .ru-friends .ru-page-in .ru-ftable .ru-gbox {   padding: 12px; border-radius: 16px; justify-content: flex-start; color: #FFFFFF; box-shadow: none; }
 .ru .ru-ftable .g-together { background: #111114; } .ru .ru-ftable .g-knowme { background: #C72C7F; } .ru .ru-ftable .g-callit { background: #0A7F7B; }
 .ru[data-theme="dark"] .ru-ftable .g-together { background: #34343B; }
-.ru .ru-ftable .ru-gbox .gart, .ru .ru-friends .ru-page-in .ru-ftable .ru-gbox-w .gart { width: 28px; height: 28px; margin: 0; border-radius: 0; aspect-ratio: auto; }
-.ru .ru-ftable .ru-gbox .gname b { font-size: 15px; line-height: 18px; font-weight: 700; color: inherit; }
+.ru .ru-ftable .ru-gbox .gart, .ru .ru-friends .ru-page-in .ru-ftable .ru-gbox-w .gart { width: 56px; height: 56px; margin: 0; border-radius: 0; aspect-ratio: auto; background: none; }
+.ru .ru-ftable .ru-gbox .gname b { font-size: 17px; line-height: 20px; font-weight: 700; color: inherit; }
 .ru .ru-ftable .ru-gbox .gname small { display: none; }
 .ru .ru-friends .ru-page-in .ru-ftable { min-height: 0; }
 .ru .ru-fpeople .ru-frow { border: 0; border-radius: 0; }
@@ -201,7 +201,10 @@
 .ru .ru-seg button { min-height: 36px; border-radius: 999px; font-weight: 600; }
 .ru .ru-seg button[aria-checked="true"] { background: var(--ru-violet); color: #FFFFFF; font-weight: 700; }
 .ru .ru-fturn .ru-card.ru-rows { padding: 0; }
-.ru .ru-ftable .ru-gbox, .ru .ru-friends .ru-page-in .ru-ftable .ru-gbox { height: auto; min-height: 76px; gap: 8px; }
+.ru .ru-ftable .ru-gbox, .ru .ru-friends .ru-page-in .ru-ftable .ru-gbox { height: auto; min-height: 150px; gap: 10px; }
+/* his words: Friends "shouldn't be filled with empty spaces in either phone or pc": alone on the page, the boxes stand tall */
+.ru .ru-friends .ru-page-in:not(:has(.ru-fturn)) .ru-ftable .ru-gbox { min-height: clamp(150px, calc(100vh - 470px), 300px); }
+@media (min-width: 900px) { .ru .ru-friends .ru-page-in:not(:has(.ru-fturn)) .ru-ftable .ru-gbox { min-height: calc(100vh - 240px); justify-content: space-between; } .ru .ru-friends .ru-page-in .ru-ftable .ru-gbox-w .gart { width: 128px; height: 128px; } .ru .ru-ftable .ru-gbox .gname b { font-size: 22px; line-height: 26px; } }
 .ru .ru-ftable .ru-gbox-w, .ru .ru-friends .ru-page-in .ru-ftable .ru-gbox-w { min-height: 0; }
 .ru .ru-fpeople .ru-fchip:has(.hh) small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .ru .ru-fpeople .ru-frow > .ru-fchip > :is(.ru-fact, .ru-fstate):not(small):not(b) { grid-column: 2; grid-row: 2; }

@@ -59,7 +59,8 @@ for d in json.load(open(os.path.join(REPO, "decks", "index.json")))["decks"]:
     DECKS[deck["id"]] = deck
 CARD = {c["id"]: (deck["id"], c) for deck in DECKS.values() for c in deck["cards"]}
 # Round 26: a category made for some places ("only") shows on the checks' phone, in India, only if India or cricket is one
-def in_india(d): return not d.get("only") or any(p in ("in", "cricket") for p in d["only"])
+# Round 28: a retired category ("gone") keeps its past days but shows nowhere
+def in_india(d): return not d.get("gone") and (not d.get("only") or any(p in ("in", "cricket") for p in d["only"]))
 
 FAIL, PASS = [], []
 def check(ok, what):
@@ -309,29 +310,32 @@ def ways():
         check(bg(c) == "rgb(255, 255, 255)", "the home is white (%s)" % bg(c))
         # His note, 13 Nov 2026: "Put things in order needs to be removed" and the date "seems out of place": show, not write.
         check(not c.eval("return !!document.querySelector('.ru-brand .tag, .ru-home-date')") and "Put things in order" not in text_of(c, ".ru-homecol"), "no line under the name, no date: the game shows what it is")
-        check(c.eval("const t = document.querySelector('.ru-themebtn'), l = document.querySelector('.ru-lang'); return !!t && t.previousElementSibling === l"), "the light/dark switch sits beside the language flag")
-        check(text_of(c, ".ru-home-title") == "Today's puzzle" and c.eval("const t = document.querySelector('.ru-home-title'); return t.nextElementSibling && t.nextElementSibling.classList.contains('ru-today')"), "Today's puzzle heads the card right under it")
-        check(text_of(c, ".ru-home-sec") == "Topics" and c.eval("return document.querySelector('.ru-home-sec').nextElementSibling.classList.contains('ru-posters')"), "Topics heads the posters")
+        # Round 28 (design review C1): the light/dark switch lives in Settings (Appearance), not on the home
+        check(not c.eval("return !!document.querySelector('.ru-home .ru-themebtn, .ru-hometop .ru-themebtn')"), "the home carries no light/dark switch (it's in Settings)")
+        check(text_of(c, ".ru-home-title") == "Today's puzzle" and c.eval("const t = document.querySelector('.ru-home-title'); return t.nextElementSibling && !!t.nextElementSibling.querySelector('.ru-today')"), "Today's puzzle heads the card right under it")
+        check(text_of(c, ".ru-home-sechead .ru-home-sec") == "Topics" and c.eval("return document.querySelector('.ru-home-sechead').nextElementSibling.classList.contains('ru-posters')"), "Topics heads the posters")
         posters = c.eval("return [...document.querySelectorAll('.ru-homecol .ru-poster')].map(b => [b.dataset.topic, b.querySelector('.nm').textContent, (b.querySelector('.ln')||{}).textContent])")
-        check([p[1] for p in posters] == ["Movies", "Sports", "Music", "Food"] and all(p[2] for p in posters), "four topics everyone knows, each with what's in it %s" % posters)
+        check([p[1] for p in posters] == ["Film and TV", "Sports", "Music", "Food"] and all(p[2] for p in posters), "four topics everyone knows, each with what's in it %s" % posters)
         check(len(c.eval("return [...document.querySelectorAll('.ru-tfan .tc')].map(e => e.textContent)")) == 3, "today's puzzle shows its first three tiles, fanned like cards (his pick D)")
         check(c.eval("return [...document.querySelectorAll('.ru-tfan .tc i')].every(e => e.textContent === '?')"), "with their numbers hidden")
         # Short, so the topics show on a phone's first screen (his words: "make it shorter so that the topics are easily visible").
         check(c.eval("return document.querySelector('.ru-homecol .ru-poster').getBoundingClientRect().top < innerHeight - 80"), "the topics show under today's puzzle without scrolling")
-        check(c.eval("return !!document.querySelector('[data-act=topics]') && !!document.querySelector('.ru-hlist [data-act=together]')"), "More topics and Play with a friend close the home")
+        # Round 28 (C1): See all heads the topics, Past puzzles closes the home; Play with a friend lives in Friends
+        check(c.eval("return !!document.querySelector('[data-act=topics]') && !!document.querySelector('.ru-hlist [data-act=archive]') && !document.querySelector('.ru-homecol [data-act=together]')"), "See all and Past puzzles on the home; Play with a friend is in Friends")
         check(not c.eval("return !!document.querySelector('.ru-way, .ru-lvl, .ru-subjtab, .ru-regions, .ru-heroplay')"), "no modes, no difficulty, no tabs, no rows of categories on the home")
         taps = c.eval("return [...document.querySelectorAll('.ru-page button, .ru-tabs button')].filter(b => b.offsetParent && b.getBoundingClientRect().top < innerHeight).length")
         check(taps <= 14, "about a dozen things to tap on a phone's first screen, not 22 (%d)" % taps)
         shot(c, "final-home2")
         # A topic, its categories.
-        tap(c, ".ru-poster[data-topic='Film and TV']", what="Movies"); time.sleep(0.3)
+        tap(c, ".ru-poster[data-topic='Film and TV']", what="Film and TV"); time.sleep(0.3)
         cats = c.eval("return [...document.querySelectorAll('.ru-tgrid .ru-cat')].map(b => b.dataset.deck)")
-        check(ru_state(c) == "topic" and sorted(cats) == sorted(d["id"] for d in DECKS.values() if d.get("group") == "Film and TV" and in_india(d)), "Movies opens its categories %s" % cats)
-        check(text_of(c, ".ru-page-title") == "Movies" and bg(c) == "rgb(255, 255, 255)", "under its name, on Big Picture's white (Round 27; %s)" % bg(c))
+        check(ru_state(c) == "topic" and sorted(cats) == sorted(d["id"] for d in DECKS.values() if d.get("group") == "Film and TV" and in_india(d)), "Film and TV opens its categories %s" % cats)
+        check(text_of(c, ".ru-page-title") == "Film and TV" and bg(c) == "rgb(255, 255, 255)", "under its name, on Big Picture's white (Round 27; %s)" % bg(c))
         # The sheet.
-        tap(c, ".ru-tgrid .ru-cat[data-deck=followers]", what="Box office"); time.sleep(0.3)
-        ways_ = c.eval("return [...document.querySelectorAll('.ru-psway')].map(b => [b.dataset.way, b.querySelector('b').textContent, b.querySelector('small').textContent, b.getAttribute('aria-checked')])")
-        check([w[1] for w in ways_] == ["Rush", "Rank", "Survival", "Fastest Finger", "Groups", "Real or fake"] and all(w[2] for w in ways_), "the sheet: Rush on top (13 Nov), Rank, then Round 27's four, each with its one line %s" % ways_)
+        tap(c, ".ru-tgrid .ru-cat[data-deck=starsborn]", what="Film stars by birth year"); time.sleep(0.3)
+        # Round 28: the picker shows the ways' names only (labels, not sentences)
+        ways_ = c.eval("return [...document.querySelectorAll('.ru-psway')].map(b => [b.dataset.way, b.querySelector('b').textContent, !!b.querySelector('small'), b.getAttribute('aria-checked')])")
+        check([w[1] for w in ways_] == ["Rush", "Rank", "Survival", "Fastest Finger", "Spot", "Quiz"] and not any(w[2] for w in ways_), "the sheet: Rush on top (13 Nov), Rank, then Survival, Fastest Finger, Spot, Quiz, names only %s" % ways_)
         check([w[3] for w in ways_] == ["true"] + ["false"] * 5, "Rush is chosen at first (his pick, 13 Nov 2026)")
         check(c.eval("return document.querySelector('.ru-pslvl[aria-checked=true]').dataset.level") == "normal", "and Medium")
         shot(c, "final-sheet")
@@ -341,7 +345,7 @@ def ways():
         tap(c, ".ru-pslvl[data-level=easy]", what="Easy"); time.sleep(0.7)
         check(c.eval("return document.querySelector('.ru').dataset.world") == "easy" and bg(c) == "rgb(255, 255, 255)", "Easy is chosen, on white (%s)" % bg(c))
         tap(c, ".ru-psway[data-way=rush]", what="Rush"); tap(c, ".ru-psplay", what="Play"); wait_state(c, "tot")
-        check(c.eval("return !!document.querySelector('.ru-x-tot .ru-rushbar') && document.querySelectorAll('.ru-x-pick').length === 2") and text_of(c, ".ru-title") == DECKS["followers"]["name"], "Play starts Rush on Box office: two cards and a clock")
+        check(c.eval("return !!document.querySelector('.ru-x-tot .ru-rushbar') && document.querySelectorAll('.ru-x-pick').length === 2") and text_of(c, ".ru-title") == DECKS["starsborn"]["name"], "Play starts Rush on Film stars by birth year: two cards and a clock")
         check(c.eval("return document.querySelector('.ru').dataset.world") == "easy", "a game wears its difficulty's colour")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
         check(ru_state(c) == "home" and bg(c) == "rgb(255, 255, 255)", "Exit goes back to the white home")
@@ -360,7 +364,7 @@ def ways():
         c.eval("document.querySelector('[data-act=back]').click(); return 1"); wait_state(c, "home")
         tap(c, "[data-act=topics]", what="More topics"); time.sleep(0.3)
         keys = c.eval("return [...document.querySelectorAll('.ru-posters.all .ru-poster')].map(b => b.dataset.topic)")
-        groups = sorted(set(d.get("group") for d in DECKS.values()))
+        groups = sorted(set(d.get("group") for d in DECKS.values() if not d.get("gone")))  # Round 28: Games went with its categories
         check(ru_state(c) == "topics" and all(g in keys for g in groups) and all("pack:" + p in keys for p in ("cricket", "football", "bollywood", "kpop")), "All topics: every subject and the four packs %s" % keys)
         type_in(c, ".ru-search-in", "messi"); time.sleep(0.3)
         found = c.eval("return [...document.querySelectorAll('.ru-regions .ru-cat[data-deck]')].filter(b => !b.hidden && b.offsetParent).map(b => b.dataset.deck)")
@@ -1059,7 +1063,7 @@ def history():
         check(text_of(c, "[data-act=archive] b") == "Past puzzles" and text_of(c, "[data-act=archive] .n") == "1 played", "Past puzzles is a row with how many you've played (%r)" % text_of(c, "[data-act=archive] .n"))
         # A category's Play with a friend, and back to Play.
         tap(c, ".ru-tab[data-tab=play]"); wait_state(c, "home")
-        tap(c, ".ru-poster[data-topic='Film and TV']", what="Movies"); time.sleep(0.3); tap(c, ".ru-tgrid .ru-cat[data-deck=followers]", what="Box office"); time.sleep(0.4)
+        tap(c, ".ru-poster[data-topic='Film and TV']", what="Film and TV"); time.sleep(0.3); tap(c, ".ru-tgrid .ru-cat[data-deck=starsborn]", what="Film stars by birth year"); time.sleep(0.4)
         check(c.eval("const b = document.querySelector('.ru-psheet [data-act=together]'); return !!b && b.classList.contains('ru-btn') && b.previousElementSibling === document.querySelector('.ru-psplay')"), "Play with a friend is a button of its own, under Play")
         tap(c, ".ru-psheet [data-act=together]", what="Play with a friend"); time.sleep(0.4)
         # His words, 13 Nov 2026: "no one passes the phone around ... Remove this option ... from everywhere".
@@ -1869,7 +1873,9 @@ def _join(b, name, code, url_extra=""):
 def _room(a, mode, deck, name="Asha", level="normal"):
     """From a's home: the sheet, a mode, a category, Send invite. Returns the room's code."""
     to_home(a)
-    tap(a, ".ru-hlist [data-act=together]", what="Play with a friend"); time.sleep(0.3)
+    # Round 28 (C1): Play with a friend lives in Friends ("Start a game")
+    a.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(a, "friends")
+    tap(a, "[data-act=together]", what="Play together"); time.sleep(0.3)
     a.eval("document.querySelector('.ru-sheet [aria-label=Mode] [data-v=%s]').click(); return 1" % mode); time.sleep(0.1)
     a.eval("document.querySelector('.ru-sheet [aria-label=Difficulty] [data-v=%s]').click(); return 1" % level); time.sleep(0.1)
     a.eval("document.querySelector('[data-act=pick]').click(); return 1"); time.sleep(0.2)
@@ -3262,6 +3268,8 @@ def round22():
         check(len(r) == 6 and not any(x[4] for x in r), "Solo: the six games played alone (%d)" % len(r))
         c.goto(BASE, settle=0.6); to_hist(c)
         check(c.eval("return document.querySelector('[data-hfilter=solo]').getAttribute('aria-pressed')") == "true", "  the choice is remembered")
+        # Round 28: Your bests lives on You (History is the games and the tiles to practise)
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you"); time.sleep(0.4)
         pills = c.eval("return [...document.querySelectorAll('.ru-hbests .pill')].map(b => b.dataset.best)")
         check(pills == ["classic:height:normal", "rush:price:normal", "classic:height:hard"], "Your bests line: the 3 latest records as pills (Round 23, his pick C) %s" % pills)
         tap(c, "[data-act=bests]", what="Your bests"); wait_state(c, "bests")
@@ -3276,7 +3284,7 @@ def round22():
         check(len(cards) == 3 and cards[0][0] == "Height" and sorted(cards[0][2]) == sorted([hc[20], hc[21]]) and cards[0][3] == "Practise 2" and cards[0][1].startswith("Today · Rank"),
               "To practise: one card per game, newest first: Height's two tiles under the game they were missed in %s" % [x[:2] for x in cards])
         check(cards[1][0] == "Price" and cards[1][2] == [pc[20]] and "No. " in cards[1][1], "  Price's tile under today's puzzle")
-        check(cards[2][0] == "Worldwide box office" and cards[2][1] == "Earlier", "  and a tile missed before History kept its game: Earlier, by category")
+        check(cards[2][0] == DECKS["followers"]["name"] and cards[2][1] == "Earlier", "  and a tile missed before History kept its game: Earlier, by category")
         check(not c.eval("return [...document.querySelectorAll('.ru-ptile')].some(t => /[0-9]/.test(t.textContent) && /\\$|m$|km/.test(t.textContent))"), "  tiles by name only, no answers")
         tap(c, ".ru-ptile[data-note='%s']" % hc[20], what="a tile"); time.sleep(0.4)
         check(c.eval("return !!document.querySelector('.ru-detail')"), "  a tap on a tile shows its fact")
@@ -3347,9 +3355,11 @@ def round23():
         check(w[:2] == ["rush*", "classic:New"] and names[:2] == ["Rush", "Rank"] and len(w) == 6, "a category's sheet opens on Rush, though Classic was the way last picked; Rank carries New (then Round 27's four) %s %s" % (w, names))
         c.goto(BASE, settle=0.8); wait_state(c, "home")
         c.eval("document.querySelector('[data-play=daily]').click(); return 1"); time.sleep(0.5)
-        check(ways(c) == ["rush*", "classic:New"], "today's sheet too %s" % ways(c))
+        # Round 28 (his "same modes everywhere"): today's sheet offers every way too
+        check(ways(c)[:2] == ["rush*", "classic:New"] and len(ways(c)) == 6, "today's sheet too %s" % ways(c))
         c.goto(BASE, settle=0.8); wait_state(c, "home")
-        tap(c, ".ru-hlist [data-act=together]", what="Play with a friend"); time.sleep(0.4)
+        c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends")
+        tap(c, "[data-act=together]", what="Play together"); time.sleep(0.4)
         seg = c.eval("return [...document.querySelectorAll('.ru-sheet [aria-label=Mode] [data-v]')].map(b => b.dataset.v + (b.getAttribute('aria-checked') === 'true' || b.getAttribute('aria-pressed') === 'true' || b.classList.contains('on') ? '*' : '') + ':' + b.textContent)")
         check(seg and len(seg) == 2 and seg[0].startswith("rush*") and seg[1].endswith(":Rank"), "and Play with a friend opens on Rush, with Rank beside it, and only those two (his rule, 26 Nov: the new ways are for one player) %s" % seg)
         # ---- 2. A Rank game: its end has Review (no See path), and Review has every tile ----
@@ -3419,14 +3429,16 @@ def round23():
         # language: the two tall boxes still end level, and the sticker still stays off its drawing.
         put(c, "calls", [{"code": "epl2027", "q": "Premier League"}])
         c.goto(BASE, settle=0.8); wait_state(c, "home"); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(2.0)
-        c.eval("const s = document.querySelector('[data-box=callit] .gname small'); s.textContent = s.textContent + ' ' + s.textContent + ' ' + s.textContent; return 1"); time.sleep(0.3)
+        # Round 28: the boxes are names only; a long name (as in a long language) stands in for the long line
+        c.eval("const s = document.querySelector('[data-box=callit] .gname b'); s.textContent = s.textContent + ' ' + s.textContent + ' ' + s.textContent; return 1"); time.sleep(0.3)
         g2 = c.eval(G_BOXES)
         check(c.eval("return !!document.querySelector('.ru-partymine')") and abs(g2[0][0][0] - g2[0][1][0]) < 2, "  with Your games below and a longer line in one box: still the same height %s" % g2[0])
         check(len(g2[1]) >= 1 and all(g2[1]), "  and the sticker still off its drawing %s" % g2[1])
         heart = c.eval("return document.querySelector('[data-box=knowme] .gart svg').innerHTML")
         check(heart.count('fill="#FFD23F"') == 1 and heart.count('fill="#FFFFFF"') >= 1 and "<circle" not in heart, "  Know me's drawing: two hearts, a yellow and a white, no face")
-        HEAD = "const p = document.querySelector('.ru-partymine'); return Math.round(p.querySelector('h2').getBoundingClientRect().left - p.getBoundingClientRect().left)"
-        check(c.eval(HEAD) >= 12, "  Your games' heading in line with its rows, off the card's edge (%spx)" % c.eval(HEAD))
+        # Round 28: "Your turn" is a labelled rule over its section (the page's own heading style), in line with it
+        HEAD = "const h = document.querySelector('.ru-fturnh'), p = document.querySelector('.ru-fturn'); return h && p ? Math.round(h.getBoundingClientRect().left - p.getBoundingClientRect().left) : null"
+        check(c.eval(HEAD) == 0, "  Your turn's heading in line with its section (%spx)" % c.eval(HEAD))
         shot(c, "r23-friends")
     # ---- 6. Friends on a computer (relayed, his words: "shouldn't be filled with empty spaces in either phone or pc") ----
     with Chrome(1440, 900) as c:
@@ -3441,7 +3453,7 @@ def round23():
         put(c, "calls", [{"code": "epl2027", "q": "Premier League"}])
         c.goto(BASE, settle=0.8); wait_state(c, "home"); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(2.0)
         p2 = c.eval(PC)
-        check(c.eval("return !!document.querySelector('.ru-partymine')") and p2[0] > 120 and c.eval(HEAD) >= 12, "  with Your games below: the boxes keep their own size, so the list shows (%spx left), its heading in line" % p2[0])
+        check(c.eval("return !!document.querySelector('.ru-partymine')") and p2[0] > 120 and c.eval(HEAD) == 0, "  with Your games below: the boxes keep their own size, so the list shows (%spx left), its heading in line" % p2[0])
 
 def round24():
     """Round 24 (25 Nov 2026), his words: "call it should show a timer. And it should renew weekly. And make a leaderboard of
@@ -4455,8 +4467,12 @@ def run_parts(names_):
             try:
                 PARTS[n](); break
             except Exception as e:  # a reaped browser: try once more
-                if attempt == 2: check(False, "%s ran: %s" % (n, e))
-                else: print("   retrying", n, "after", repr(e)[:120])
+                # Round 28: say where a page error happened (which line of the part), or it can't be found
+                import traceback
+                at = [f for f in traceback.extract_tb(e.__traceback__) if f.filename.endswith("final.py") and f.name == n]
+                where = (" (line %d)" % at[-1].lineno) if at else ""
+                if attempt == 2: check(False, "%s ran: %s%s" % (n, e, where))
+                else: print("   retrying", n, "after", repr(e)[:120] + where)
         print("   %.0fs" % (time.time() - t0))
 
 def faults():
