@@ -52,7 +52,7 @@
     const n = r.data.players, pct = n ? Math.round((100 * r.data.atOrBelow) / n) : 0;
     if (n < 5 || pct < 50 || panel.querySelector(".ru-standx")) return;
     const box = h("div", { class: "ru-stand ru-standx" }, h("p", { class: "ru-standline" }, rich("Equal or better than {n}% of today's players", { n: h("b", { text: String(pct) }) })));
-    const after = panel.querySelector(".ru-marks") || panel.querySelector(".ru-end-head");
+    const after = panel.querySelector(".ru-marks") || panel.querySelector(".ru-mtrack") || panel.querySelector(".ru-end-head"); // Round 28: the compact panel can have a photo and a medal track and no marks
     if (after) after.after(box);
     this.lastStand = { mode: a.mode, what: a.what, pct: pct };
   };
@@ -358,7 +358,7 @@
       const link = this.linkWith({ ff: seed, s: right, cat: scope, lvl: lvl, rg: region || "w" });
       const star = sets.filter((x) => x.ok).map((x) => this.findCard(x.ids[0])).filter((f) => f && f.c.pic)[0] || (sets[0] && this.findCard(sets[0].ids[0]));
       const missed = sets.filter((x) => !x.ok).map((x) => x.ids.map((id) => this.findCard(id)).filter(Boolean).map((f) => f.c)).flat();
-      this.endPanel({ title: tx("{a} of {b}", { a: right, b: FF_SETS }), sub: sub, marks: sets.map((x) => x.ok), lesson: this.factLesson(missed.concat(sets.flatMap((x) => x.ids.map((id) => (this.findCard(id) || {}).c)))),
+      this.endPanel({ title: tx("{a} of {b}", { a: right, b: FF_SETS }), sub: sub, best: !!(better && best0), marks: sets.map((x) => x.ok), lesson: this.factLesson(missed.concat(sets.flatMap((x) => x.ids.map((id) => (this.findCard(id) || {}).c)))),
         lead: better && best0 ? "share" : null, art: better && best0 ? "trophy" : right >= 4 ? "medal" : "flag",
         photo: { card: star ? star.c : null, deck: star ? star.d.id : null, kicker: [tx("Fastest Finger"), where] },
         again: () => this.fastest({ deck: deck0, level: lvl }),
@@ -432,7 +432,7 @@
         this.xHead(deck0 ? deck0.name : cur.deck.name, lvl, null, cur.deck.id),
         this.xStrip(lvl, best0 ? best0.s : 0, h("div", { class: "ru-streak" }, rich("Score {n}", { n: h("b", { text: String(score) }) }))),
         segs(),
-        h("div", { class: "ru-x-q ru-spq" }, h("p", { class: "kick", text: cur.deck.property || cur.deck.name }), h("h1", { text: ask(cur) }), h("p", { class: "ru-ffverdict", "aria-live": "polite" })),
+        h("div", { class: "ru-x-q ru-spq" }, h("p", { class: "kick", text: cur.deck.property || cur.deck.name }), h("h1", null, T._.bigNums(ask(cur))), h("p", { class: "ru-ffverdict", "aria-live": "polite" })),
         h("div", { class: "ru-spgrid deal", role: "group", "aria-label": ask(cur) }, tiles),
         h("div", { class: "ru-ffnext" }, h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "check", text: tx("Check"), disabled: true, onclick: () => check() }))
       ]);
@@ -506,7 +506,7 @@
       const link = this.linkWith({ grp: seed, s: score, cat: scope, lvl: lvl, rg: region || "w" });
       const firstPic = rounds.flatMap((x) => x.ids).map((id) => this.findCard(id)).filter((f) => f && f.c.pic)[0];
       const sub = [perfects ? plural(perfects, "perfect round", "perfect rounds") : "", better && best0 ? tx("New best") : best0 ? tx("Your best is {n}", { n: best0.s }) : ""].filter(Boolean).join(" · ");
-      this.endPanel({ title: tx("{a} of {b}", { a: score, b: total }), sub: sub, marks: rounds.map((x) => x.perfect), lead: better && best0 ? "share" : null, art: perfects >= 3 ? "medal" : "flag",
+      this.endPanel({ title: tx("{a} of {b}", { a: score, b: total }), sub: sub, best: !!(better && best0), marks: rounds.map((x) => x.perfect), lead: better && best0 ? "share" : null, art: perfects >= 3 ? "medal" : "flag",
         photo: { card: firstPic ? firstPic.c : null, deck: firstPic ? firstPic.d.id : null, kicker: [tx("Spot"), where] },
         again: () => this.groupsGame({ deck: deck0, level: lvl }),
         share: [tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "groups")],
@@ -642,6 +642,7 @@
           h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "next", text: k + 1 >= QUIZ_N ? tx("See how you did") : tx("Next"), onclick: () => next() }));
         if (sheet) sheet.classList.add("open");
         if (ok) { this.sfx("right", Math.min(run, 10)); buzz(18, "success"); } else { this.sfx("wrong"); buzz([30, 40, 30], "error"); }
+        if (ok && run >= 3 && this.sticker) this.sticker(tx("{n} in a row", { n: run }), "run"); // Round 28's look: a run earns a sticker
         this.countTile(ok, k === 0);
         this.say(head);
         const nx = sheet && sheet.querySelector("[data-act=next]"); if (nx) nx.focus({ preventScroll: true });
@@ -666,7 +667,7 @@
       const star = first.find((f, i) => asked[i][1] && f.c.pic) || first.find((f) => f.c.pic) || first[0];
       const sub = [better && best0 ? tx("New best, up from {n}", { n: best0 }) : best0 ? tx("Your best is {n}", { n: Math.max(best0, right) }) : "", bestRun >= 3 ? tx("Best run {n}", { n: bestRun }) : ""].filter(Boolean).join(" · ");
       const missedC = asked.filter((a) => !a[1]).map((a) => (this.findCard(a[0]) || {}).c).filter(Boolean);
-      this.endPanel({ title: tx("{a} of {b}", { a: right, b: QUIZ_N }), sub: sub, lesson: this.factLesson ? this.factLesson(missedC.concat(first.map((f) => f.c))) : null,
+      this.endPanel({ title: tx("{a} of {b}", { a: right, b: QUIZ_N }), sub: sub, best: !!(better && best0), lesson: this.factLesson ? this.factLesson(missedC.concat(first.map((f) => f.c))) : null,
         marks: marks, lead: better && best0 ? "share" : null, art: right >= 8 ? "medal" : "flag",
         photo: { card: star ? star.c : null, deck: star ? star.d.id : null, kicker: [tx("Quiz"), where] },
         again: () => this.realGame({ deck: deck0, level: lvl }),
