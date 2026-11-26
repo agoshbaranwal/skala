@@ -391,3 +391,23 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-ytcredit { margin: 0; font-size: 13px; color: var(--ru-on-page-2); }
 .ru .ru-rvfact { display: flex; flex-direction: column; gap: 6px; }
 .ru .ru-rvfact .ru-ytbtn { min-height: 38px; font-size: 14px; }
+/* The home and the other pages read their own background and inks: the new look's, in both themes. */
+.ru, .ru[data-world] { --ru-home-bg: #FFFFFF; }
+.ru[data-theme="dark"], .ru[data-theme="dark"][data-world] { --ru-home-bg: #101012; }
+.ru[data-state="home"], .ru[data-state="home"][data-world] { --ru-on-page: #111111; --ru-on-page-2: #5F5F66; --ru-ink: #111111; --ru-muted: #5F5F66; --ru-link: #5B3DF5; --ru-lift: #F2F2F4; --ru-lift-2: #E7E7EA; }
+.ru[data-theme="dark"][data-state="home"], .ru[data-theme="dark"][data-state="home"][data-world] { --ru-on-page: #F4F4F5; --ru-on-page-2: #A1A1AA; --ru-ink: #F4F4F5; --ru-muted: #A1A1AA; --ru-link: #A99BFF; --ru-lift: #1F1F23; --ru-lift-2: #2A2A2F; }
+/* Groups on a narrow phone: a long name breaks with a hyphen, never mid-word without one. */
+.ru .ru-gtile .nm { overflow-wrap: normal; word-break: normal; hyphens: auto; }
+@container rankup (max-width: 380px) { .ru .ru-gtile .nm { font-size: 10.5px; } .ru .ru-gtile { padding: 5px; } }
+/* On a computer: the rail's name in poster type, today's tiles not too tall, the tile in hand laid out as a card. */
+.ru .ru-railbrand { font-family: var(--ru-num); font-weight: 400; text-transform: uppercase; letter-spacing: 0.8px; }
+@container rankup (min-width: 640px) {
+  .ru .ru-tfan .tc { aspect-ratio: 16 / 10; }
+  .ru .ru-tfan .tc b { font-size: 15px; }
+}
+@container rankup (min-width: 900px) {
+  .ru .ru-hand { height: auto; min-height: 150px; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 16px 48px 16px 16px; }
+  .ru .ru-hand .ru-q { position: absolute; right: 14px; top: 12px; z-index: 2; }
+  .ru .ru-hand .ru-tshade { background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.72)); }
+  .ru .ru-game { background: var(--ru-page-deep); }
+}

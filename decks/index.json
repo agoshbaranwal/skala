@@ -38,7 +38,7 @@
   },
   {
    "id": "stadiums",
-   "name": "Stadium capacity",
+   "name": "Venue capacity",
    "group": "Sport",
    "file": "stadiums.json"
   },
@@ -278,7 +278,7 @@
   },
   {
    "id": "bollywoodyears",
-   "name": "Bollywood films by year",
+   "name": "Indian films by year",
    "group": "Film and TV",
    "file": "bollywoodyears.json"
   },

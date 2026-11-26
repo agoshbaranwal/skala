@@ -1,6 +1,6 @@
 {
  "id": "stadiums",
- "name": "Stadium capacity",
+ "name": "Venue capacity",
  "group": "Sport",
  "property": "Seats",
  "top": "Most seats",

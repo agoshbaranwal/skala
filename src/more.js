@@ -450,7 +450,9 @@
       const good = !o.room && !o.daily && ((newBest && best0 > 0) || (given !== null && right > given));
       const where = deck0 ? deck0.name : tx("Mix");
       const inTime = surv ? tx("{n} right before the third miss", { n: right }) : tx("{n} right in {s} seconds", { n: right, s: RUSH_TIME });
-      const text = this.o.title + " · " + (surv ? tx("Survival") : tx("Rush")) + " · " + where + "\n" + inTime + "\n" + tickRow(marks.slice(0, 30));
+      // Round 27 (D3): the player's first name on their result, when they've given one (Friends asks for it).
+      const who = this.myName ? this.myName() : "";
+      const text = this.o.title + " · " + (surv ? tx("Survival") : tx("Rush")) + " · " + where + "\n" + (who ? who + ": " : "") + inTime + "\n" + tickRow(marks.slice(0, 30));
       const link = this.linkWith({ rush: seed, s: right, cat: scope, lvl: lvl, rg: region || "w", surv: surv ? 1 : null });
       // The pair that ended a run: a fact about one of them, when either has one (both numbers are on the cards above it).
       const lesson = lastMiss ? this.factLesson([lastMiss.higher, lastMiss.picked]) : null;
@@ -869,7 +871,8 @@
     const layer = h("div", { class: "ru-moment " + (frozen ? "frozen" : "lost"), role: "dialog", "aria-modal": "true", "aria-label": frozen ? tx("Your streak is safe") : tx("Your streak ended"), onclick: () => close(false) },
       h("div", { class: "ru-moment-in" },
         h("div", { class: "fl", onclick: (e) => { e.stopPropagation(); flame.tap(); } }, flame.el),
-        h("p", { class: "w", text: frozen ? tx("Your {n}-day streak is safe", { n: n.n }) : tx("Your streak ended") }),
+        // Round 27 (A7): when it can still come back, the headline is the way back, not the loss.
+        h("p", { class: "w", text: frozen ? tx("Your {n}-day streak is safe", { n: n.n }) : repair ? tx("Bring your {n}-day streak back", { n: n.n }) : tx("Your streak ended") }),
         h("p", { class: "sub", text: sub }),
         repair ? h("p", { class: "sub", text: tx("Finish {n} games today to bring it back", { n: REPAIR_GAMES }) }) : null,
         frozen ? h("p", { class: "sub", text: n.left ? tx("{freezes} left", { freezes: plural(n.left, "freeze", "freezes") }) : tx("No freezes left") }) : null,
@@ -878,7 +881,7 @@
           h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "moment-continue", text: frozen ? tx("Continue") : repair ? tx("Bring it back") : tx("Play"), onclick: (e) => { e.stopPropagation(); close(!frozen); } }),
           frozen ? null : h("button", { class: "ru-btn", type: "button", "data-act": "moment-later", text: tx("Not now"), onclick: (e) => { e.stopPropagation(); close(false); } }))));
     this.el.append(layer);
-    this.say(frozen ? tx("A freeze saved your streak") : tx("Your streak ended") + ", " + sub);
+    this.say(frozen ? tx("A freeze saved your streak") : (repair ? tx("Bring your {n}-day streak back", { n: n.n }) : tx("Your streak ended")) + ", " + sub);
     setTimeout(() => { if (frozen) { flame.freeze(); this.sfx("freeze"); } else { flame.breakDown(); this.sfx("fizzle"); } }, this.reduce ? 0 : 500);
   };
   // "Play" from a streak screen: today's puzzle if it's waiting, else a quick game.
