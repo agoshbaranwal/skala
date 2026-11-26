@@ -299,9 +299,6 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 /* ---- Fastest Finger: four strips; tap them in order (a number appears on each), lock it in ---- */
 .ru-x-ff .ru-ffbar, .ru-x-real .ru-ffbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 30px; }
 .ru .ru-ffset { font-weight: 800; font-size: 14px; color: var(--ru-on-page-2); }
-.ru .ru-ffclock .t { display: inline-block; min-width: 64px; padding: 2px 12px; border-radius: 999px; background: var(--ru-lift); color: var(--ru-on-page); font-family: var(--ru-num); font-size: 19px; text-align: center; letter-spacing: 0.5px; }
-.ru .ru-ffclock.ok .t { background: var(--ru-right); color: #FFFFFF; }
-.ru .ru-ffclock.no .t { background: var(--ru-wrong); color: #FFFFFF; }
 .ru .ru-fflist { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
 .ru .ru-fftile { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; height: 68px; padding: 0 14px 0 66px; }
 .ru .ru-fftile .ru-mshade { background: linear-gradient(90deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3)); }
@@ -312,49 +309,12 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-fftile[data-n]:not([data-n=""])::before { background: #FFFFFF; color: #111111; transform: scale(1.06); }
 .ru .ru-fftile.win::before { background: var(--ru-right); color: #FFFFFF; box-shadow: none; }
 .ru .ru-fftile.lose::before { background: var(--ru-wrong); color: #FFFFFF; box-shadow: none; }
-.ru .ru-fflock { margin-top: 10px; }
-.ru .ru-fflock:disabled { background: var(--ru-lift); color: var(--ru-on-page-2); }
 .ru-x-ff .ru-x-q, .ru-x-real .ru-x-q, .ru-x-groups .ru-x-q { margin-top: 6px; }
 .ru-x-ff .ru-x-q h1, .ru-x-groups .ru-x-q h1, .ru-x-real .ru-x-q h1 { font-size: clamp(26px, 8cqw, 36px); }
 
 /* ---- Groups: a four-by-four grid of photo tiles; a found group becomes a band ---- */
-.ru .ru-ggrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.ru .ru-gtile { aspect-ratio: 1 / 1.05; padding: 6px; border-radius: 13px; }
-.ru .ru-gtile .nm { font-size: 11.5px; -webkit-line-clamp: 4; line-clamp: 4; }
-.ru .ru-gtile.on { box-shadow: inset 0 0 0 4px #FFFFFF, 0 0 0 3px var(--ru-on-page); transform: scale(0.96); }
-.ru .ru-gtile.on .ru-mshade { background: rgba(0, 0, 0, 0.55); }
-.ru .ru-gtile.shake { animation: ru-shake 180ms ease-in-out both; }
-.ru .ru-gbands { display: flex; flex-direction: column; gap: 6px; }
-.ru .ru-gband { border-radius: 14px; padding: 9px 12px; display: flex; flex-direction: column; gap: 2px; color: #FFFFFF; animation: ru-x-pop 220ms cubic-bezier(.2, 1.4, .4, 1) both; }
-.ru .ru-gband b { font-family: var(--ru-poster); font-weight: var(--ru-poster-w); text-transform: uppercase; font-size: 15px; letter-spacing: 0.5px; }
-.ru .ru-gband span { font-size: 12.5px; line-height: 1.3; font-weight: 600; }
-.ru .ru-gband[data-g="0"] { background: #111111; }
-.ru .ru-gband[data-g="1"] { background: #5B3DF5; }
-.ru .ru-gband[data-g="2"] { background: #FFB020; color: #111111; }
-.ru .ru-gband[data-g="3"] { background: #2EA8E8; color: #111111; }
-.ru[data-theme="dark"] .ru-gband[data-g="0"] { background: #F4F4F5; color: #111111; }
-.ru .ru-gdots { display: inline-flex; gap: 5px; margin-left: auto; }
-.ru .ru-gdots i { width: 11px; height: 11px; border-radius: 50%; background: var(--ru-lift-2); }
-.ru .ru-gdots i[data-on="true"] { background: var(--ru-on-page); }
-.ru .ru-gacts { display: flex; gap: 8px; margin-top: 10px; }
-.ru .ru-gacts .ru-btn { flex: 1; min-height: 48px; }
-.ru .ru-gacts .ru-btn-primary { flex: 1.4; }
 
 /* ---- Real or fake: one photo card, four numbers; then what the wrong one was, and the fact ---- */
-.ru .ru-realcard { width: 100%; aspect-ratio: 16 / 9; max-height: 34vh; border-radius: 22px; padding: 14px 16px; }
-.ru .ru-realcard .nm { font-size: 22px; -webkit-line-clamp: 2; line-clamp: 2; }
-.ru .ru-realcard .val { font-size: 40px; }
-.ru .ru-realopts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.ru .ru-realopt { min-height: 60px; border: 0; border-radius: 16px; background: var(--ru-lift); color: var(--ru-on-page); font-family: var(--ru-num); font-size: 24px; letter-spacing: 0.3px; cursor: pointer; }
-.ru .ru-realopt:active:not(:disabled) { transform: scale(0.97); }
-.ru .ru-realopt.win { background: var(--ru-right); color: #FFFFFF; }
-.ru .ru-realopt.lose { background: var(--ru-wrong); color: #FFFFFF; }
-.ru .ru-realopt:disabled { cursor: default; }
-.ru .ru-realfact { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
-.ru .ru-realfact p { margin: 0; font-size: 15px; line-height: 1.35; }
-.ru .ru-realfact .who { font-weight: 700; color: var(--ru-on-page-2); }
-.ru .ru-realfact .fa { font-weight: 600; }
-.ru .ru-realfact .ru-btn { margin-top: 4px; }
 .ru .ru-x-ff, .ru .ru-x-groups, .ru .ru-x-real { overflow-y: auto; }
 /* Rush: the card that stays (Easy) shows its number from the start; the gap to your best run beside the count. */
 .ru-x-tot .ru-x-pick.kept .val { animation: none; }
@@ -401,8 +361,6 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru[data-state="home"], .ru[data-state="home"][data-world] { --ru-on-page: #111111; --ru-on-page-2: #5F5F66; --ru-ink: #111111; --ru-muted: #5F5F66; --ru-link: #5B3DF5; --ru-lift: #F2F2F4; --ru-lift-2: #E7E7EA; }
 .ru[data-theme="dark"][data-state="home"], .ru[data-theme="dark"][data-state="home"][data-world] { --ru-on-page: #F4F4F5; --ru-on-page-2: #A1A1AA; --ru-ink: #F4F4F5; --ru-muted: #A1A1AA; --ru-link: #A99BFF; --ru-lift: #1F1F23; --ru-lift-2: #2A2A2F; }
 /* Groups on a narrow phone: a long name breaks with a hyphen, never mid-word without one. */
-.ru .ru-gtile .nm { overflow-wrap: normal; word-break: normal; hyphens: auto; }
-@container rankup (max-width: 380px) { .ru .ru-gtile .nm { font-size: 10.5px; } .ru .ru-gtile { padding: 5px; } }
 /* On a computer: the rail's name in poster type, today's tiles not too tall, the tile in hand laid out as a card. */
 .ru .ru-railbrand { font-family: var(--ru-num); font-weight: 400; text-transform: uppercase; letter-spacing: 0.8px; }
 @container rankup (min-width: 640px) {
@@ -509,7 +467,6 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 
 /* ---- Round 28: Fastest Finger, fair (reading time, four taps lock, tall tiles in the thumb zone) -------------------- */
 .ru .ru-x-ff { display: flex; flex-direction: column; }
-.ru .ru-x-ff .ru-ffbar, .ru .ru-x-ff .ru-fflock { display: none; }
 .ru .ru-ffq { margin-top: 10px; text-align: center; }
 .ru .ru-ffq h1 { margin: 0; }
 .ru .ru-ffverdict { margin: 6px 0 0; height: 26px; font-size: 16px; line-height: 26px; font-weight: 800; opacity: 0; transform: translateY(4px); transition: opacity 0.2s, transform 0.25s; }
@@ -706,3 +663,30 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-psway[aria-checked="true"] { border-color: #5B3DF5; box-shadow: inset 0 0 0 1px #5B3DF5; background: #F4F1FF; }
 .ru[data-theme="dark"] .ru-psway[aria-checked="true"] { background: #221C40; }
 .ru .ru-psway .ru-newtag { position: absolute; top: -7px; right: 6px; }
+
+/* ---- Round 28: the computer layout. One content width on every page (it jumped between 640, 680, 760, 1024 and 1040),
+ * and two columns where a page holds two kinds of thing (design review A9). */
+@container rankup (min-width: 900px) {
+  .ru .ru-page .ru-page-in, .ru .ru-notes .ru-page-in, .ru .ru-you .ru-page-in, .ru .ru-settings .ru-page-in, .ru .ru-archive .ru-page-in, .ru .ru-page[data-page="topic"] .ru-page-in, .ru .ru-page[data-page="topics"] .ru-page-in, .ru .ru-page[data-page="friends"] .ru-page-in { max-width: 1040px; }
+  .ru .ru-homecol { max-width: 1040px; }
+  .ru .ru-settings .ru-page-in > * { max-width: 680px; }
+}
+.ru .ru-homemain, .ru .ru-homeside, .ru .ru-ycol { display: contents; }
+@container rankup (min-width: 900px) { .ru .ru-hometop { justify-content: flex-end; } }
+@container rankup (min-width: 1180px) {
+  /* Home: today's puzzle and the topics in the main column; jump back in and past puzzles beside them. */
+  .ru .ru-homecol { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 32px; align-items: start; }
+  .ru .ru-homecol > .ru-hometop { grid-column: 1 / -1; }
+  .ru .ru-homemain, .ru .ru-homeside { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .ru .ru-homemain { grid-column: 1; } .ru .ru-homeside { grid-column: 2; }
+  .ru .ru-homemain > .ru-posters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* You: streak, numbers and bests; medals and badges beside them. */
+  .ru .ru-you .ru-page-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: start; }
+  .ru .ru-you .ru-page-in > * { grid-column: 1 / -1; }
+  .ru .ru-you .ru-page-in > .ru-ycol { display: flex; flex-direction: column; gap: 14px; grid-column: auto; min-width: 0; }
+  /* History: the games, with this week beside them. */
+  .ru .ru-notes .ru-page-in { display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 32px; align-items: start; }
+  .ru .ru-notes .ru-page-in > * { grid-column: 1; }
+  .ru .ru-notes .ru-page-in > .ru-top { grid-column: 1 / -1; }
+  .ru .ru-notes .ru-page-in > .ru-hweek { grid-column: 2; grid-row: 2 / span 6; }
+}

@@ -165,3 +165,12 @@ site so he can play it (launch itself waits, LAUNCH.md); the report with before/
   once per way (`coach:demo:<way>`), replayed from How to play. Test suites mark demos as seen by default.
 - **Second design round:** a design helper is making both looks with much more character (6 screens each: Home, Rush,
   End, Friends, Spot, Quiz) as R2-*.dc.html for the canvas; then he picks.
+- **27 Nov, built (continued):** **Home** in a new order (today's puzzle first with the streak line inside, Jump back in,
+  Topics with See all, Past puzzles moved from You; the theme switch only in Settings; the language flag stays for
+  newcomers). **The picker**: an even 3 x 2 grid of names and icons, no rule sentences; New only on a way this player has
+  never played (Rank's Round 23 "always New" kept its purpose for Rush-only players).
+- **27 Nov, built (continued):** **The computer layout**: one content width (1040) on every page; Home, You and History in
+  two real columns from 1180 px (`.ru-homemain`/`.ru-homeside`, `.ru-ycol`; on a phone the wrappers are `display:
+  contents` and CSS `order` keeps the one-column order); the home's header buttons sit on the right. The logo is fixed on
+  every page. **Pruned** 43 dead rules (old Groups, Real or fake, Fastest Finger clock) to stay under the CSS budget
+  (raised to 205 KB for this round).

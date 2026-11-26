@@ -728,14 +728,18 @@
         // Round 28 (design review C1): today's puzzle first with the streak line inside it, then Jump back in, then the
         // topics with See all in their heading, then past puzzles (moved from You). Play with a friend lives in Friends and
         // on every category's sheet; the theme switch lives in Settings.
-        this.o.daily ? h("h2", { class: "ru-home-title", text: tx("Today's puzzle") }) : null,
-        this.o.daily ? this.todayCard(this.streakStrip ? this.streakStrip() : null) : (this.streakStrip ? this.streakStrip() : null),
-        this.carryCard() ? h("h2", { class: "ru-home-sec", text: tx("Jump back in") }) : null,
-        this.carryCard(),
-        h("div", { class: "ru-home-sechead" }, h("h2", { class: "ru-home-sec", text: tx("Topics") }), h("button", { class: "ru-seeall-link", type: "button", "data-act": "topics", onclick: () => this.topics() }, tx("See all"))),
-        h("div", { class: "ru-posters", role: "list", "aria-label": tx("Topics") }, four.map((t) => this.poster(t, true))),
-        h("div", { class: "ru-hlist" },
-          row("archive", PATH.history, tx("Past puzzles"), () => this.archive("home"))))
+        // On a computer, two columns (main: today and topics; side: jump back in, past puzzles); on a phone the two
+        // wrappers flatten and each part keeps its place in one column (CSS order).
+        h("div", { class: "ru-homemain" },
+          this.o.daily ? h("h2", { class: "ru-home-title", style: "order:1", text: tx("Today's puzzle") }) : null,
+          this.o.daily ? h("div", { class: "ru-hometoday", style: "order:2" }, this.todayCard(this.streakStrip ? this.streakStrip() : null)) : (this.streakStrip ? this.streakStrip() : null),
+          h("div", { class: "ru-home-sechead", style: "order:5" }, h("h2", { class: "ru-home-sec", text: tx("Topics") }), h("button", { class: "ru-seeall-link", type: "button", "data-act": "topics", onclick: () => this.topics() }, tx("See all"))),
+          h("div", { class: "ru-posters", role: "list", "aria-label": tx("Topics"), style: "order:6" }, four.map((t) => this.poster(t, true)))),
+        h("div", { class: "ru-homeside" },
+          this.carryCard() ? h("h2", { class: "ru-home-sec", style: "order:3", text: tx("Jump back in") }) : null,
+          this.carryCard() ? h("div", { style: "order:4" }, this.carryCard()) : null,
+          h("div", { class: "ru-hlist", style: "order:7" },
+            row("archive", PATH.history, tx("Past puzzles"), () => this.archive("home")))))
     ]);
     this.fitPosters();
     if (this.afterHome) this.afterHome();
@@ -1456,18 +1460,20 @@
     const pct = s.tiles ? I.pct(Math.round((100 * s.right) / s.tiles)) : "–";
     this.page("you", "you", [
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: this.hiName() ? tx("Hi {name}", { name: this.hiName() }) : tx("You@@tab") }), roundButton("settings", tx("Settings"), PATH.gear, () => this.settings("you"))),
+      h("div", { class: "ru-ycol" },
       this.streakCard ? this.streakCard() : null,
-      h("div", { class: "ru-ystats" }, stat(s.games, tnw(s.games, "game played", "games played")), stat(s.tiles, tnw(s.tiles, "tile placed", "tiles placed")), stat(pct, tx("placed right"))),
-      h("div", { class: "ru-yhead" }, h("h2", { text: tx("Bests and medals") }), this.levelSwitch(lv, () => this.you())),
-      h("section", { class: "ru-card ru-bests", "aria-label": tx("Your bests at {level}", { level: LEVEL_NAMES[lv] }) },
-        best(wayName("classic"), this.bestFor(lv), tx("in a row")), best(tx("Rush"), bestOf("rush2:best:"), tx("in 60 seconds")),
-        // Round 28: every way to play has its best here (History's bests line moved here too: records belong to You).
-        WAYS.survival ? best(WAYS.survival.name, bestOf("surv:best:"), tx("right")) : null,
-        WAYS.fastest ? best(WAYS.fastest.name, bestOf("ff:best:"), tx("perfect sets")) : null,
-        WAYS.real ? best(WAYS.real.name, bestOf("real:best:"), tx("of 10")) : null),
-      this.bestsStrip(),
-      this.medalBox(lv, won, played),
-      this.badgeBox ? this.badgeBox() : null,
+        h("div", { class: "ru-ystats" }, stat(s.games, tnw(s.games, "game played", "games played")), stat(s.tiles, tnw(s.tiles, "tile placed", "tiles placed")), stat(pct, tx("placed right"))),
+        h("div", { class: "ru-yhead" }, h("h2", { text: tx("Bests and medals") }), this.levelSwitch(lv, () => this.you())),
+        h("section", { class: "ru-card ru-bests", "aria-label": tx("Your bests at {level}", { level: LEVEL_NAMES[lv] }) },
+          best(wayName("classic"), this.bestFor(lv), tx("in a row")), best(tx("Rush"), bestOf("rush2:best:"), tx("in 60 seconds")),
+          // Round 28: every way to play has its best here (History's bests line moved here too: records belong to You).
+          WAYS.survival ? best(WAYS.survival.name, bestOf("surv:best:"), tx("right")) : null,
+          WAYS.fastest ? best(WAYS.fastest.name, bestOf("ff:best:"), tx("perfect sets")) : null,
+          WAYS.real ? best(WAYS.real.name, bestOf("real:best:"), tx("of 10")) : null),
+        this.bestsStrip(),),
+      h("div", { class: "ru-ycol" },
+        this.medalBox(lv, won, played),
+        this.badgeBox ? this.badgeBox() : null),
       // His note, 11 Nov 2026: "0 daily puzzles played, 0 perfect" read as a sentence that meant nothing; "3 tiles learned, 3 to
       // practise" went. Past puzzles is a plain row: its name, how many you've played, an arrow.
       // Past puzzles moved to the home, beside today's puzzle (Round 28).
