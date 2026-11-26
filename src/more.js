@@ -158,6 +158,7 @@
         h("div", { class: "ru-end-art", "data-art": o.art }, T._.endArt(o.art)),
         h("div", null, h("h2", { id: "ru-end-title", text: o.title }), o.sub ? h("p", { class: "ru-end-sub", text: o.sub }) : null)),
       o.marks && o.marks.length ? T._.marks(o.marks.slice(0, 40)) : null,
+      o.track || null,
       o.lesson || null,
       // Round 26 (the research: people who did well share about three times as often): after a new best or beating a friend,
       // Challenge leads and Play again follows; after any other game, Play again leads.
@@ -173,6 +174,15 @@
     return panel;
   };
 
+  App.prototype.rushTrack = function (deck, best, lvl) {
+    const steps = (T._.RUSH_MEDALS[lvl] || T._.RUSH_MEDALS.normal).slice().reverse(), top = steps[steps.length - 1][0], next = steps.find(([n]) => best < n);
+    const pct = Math.min(100, Math.round((100 * best) / top));
+    const nextWords = next ? (next[1] === "gold" ? tx("{n} right for gold", { n: next[0] }) : next[1] === "silver" ? tx("{n} right for silver", { n: next[0] }) : tx("{n} right for bronze", { n: next[0] })) : tx("Gold on {deck}", { deck: deck.name });
+    return h("div", { class: "ru-mtrack", role: "img", "aria-label": nextWords },
+      h("div", { class: "hd" }, h("b", { text: nextWords }), h("span", { text: tx("Best {n}", { n: best }) + " \u00B7 " + T._.LEVEL_NAMES[lvl] })),
+      h("div", { class: "bar" }, h("i", { style: "width:" + pct + "%" }),
+        steps.map(([n, kind]) => h("span", { class: "stop", "data-m": kind, "data-won": String(best >= n), style: "left:" + Math.round((100 * n) / top) + "%" }, h("em", { text: String(n) })))));
+  };
   // Counts a tile in You's numbers, as the board does: a game counts once, at its first tile.
   App.prototype.countTile = function (ok, first) {
     const s = this.st.get("stats", {});
@@ -206,7 +216,9 @@
     this.playLvl = lvl; // its screens wear this difficulty's colour
     if (!o.room && this.dropRoom) this.dropRoom();
     const seed = o.seed || newSeed(), scope = deck0 ? deck0.id : "all", given = o.beat === undefined || o.beat === null ? null : o.beat;
-    const rand = E.rng(seed), best0 = this.st.get("rush2:best:" + lvl + ":" + scope, 0);
+    // Round 27: Survival (o.surv) is Rush without the clock; the third wrong answer ends it. Its own bests.
+    const surv = !!o.surv && !o.daily && !o.room, bestKey = (surv ? "surv:best:" : "rush2:best:") + lvl + ":" + scope;
+    const rand = E.rng(seed), best0 = this.st.get(bestKey, 0);
     // Round 25: alone, the tiles your region knows; today's Rush, a room or a friend's seed, the tiles known everywhere.
     // A friend's challenge link names the region its pairs were dealt for (rg), so the friend gets the same pairs anywhere;
     // a link from before Round 25 has none and was dealt on the worldwide ratings.
@@ -227,10 +239,26 @@
     const apart = (n) => [0.4, 0.4, 0.4, 0.25, 0.25, 0.25, 0.25, 0.15, 0.15, 0.15, 0.15, 0.15, 0.08][n] || 0.03;
     const start = lvl === "easy" ? 0 : lvl === "normal" ? 3 : 7;
     let right = 0, run = 0, busy = false, firstDone = false, drawn = false, lastMiss = null, done = false;
-    let left = RUSH_TIME * 1000, since = 0, lastTick = 0, bar = null;
+    let left = RUSH_TIME * 1000, since = 0, lastTick = 0, bar = null, lives = 3;
     const marks = [], pairs = [], token = {}, seen = new Set();
+    /* Round 27 upgrades (his picks, 26 Nov 2026), alone and never in a shared game (today's, a room, a friend's link):
+     *   winner stays (Easy): the higher card of the last pair stays, its number showing, and a new card takes it on (The
+     *     Higher Lower Game);
+     *   race your best: after each right answer, how far ahead or behind your best run you are, in seconds (racing ghosts);
+     *   fairer first pairs: on Easy the first five pairs are at least 3 times apart, on Medium 1.5 times (size categories). */
+    const alone = !o.daily && !o.room && !o.seed, stays = alone && lvl === "easy" && !surv;
+    const ghostKey = "rush2:ghost:" + lvl + ":" + scope, ghost = alone && !surv ? this.st.get(ghostKey, null) : null, splits = [];
+    let kept = null, ghostNow = null;
+    const sizeLike = (d) => d && d.format && d.format.kind !== "year" && !/°/.test(d.format.suffix || "") && d.cards.every((c) => c.value > 0);
+    const ratioOk = (d, x, y) => { if (run >= 5 || !sizeLike(d)) return true; const r = Math.max(x.value, y.value) / Math.min(x.value, y.value); return r >= (lvl === "easy" ? 3 : lvl === "normal" ? 1.5 : 1); };
     const timeLeft = () => Math.max(0, left - (since ? performance.now() - since : 0));
     const pair = () => {
+      if (kept) {
+        const d = kept.deck, p = poolOf(d), i = p.indexOf(kept.card), want = Math.max(1, Math.round(apart(start + run) * p.length));
+        const near = p.filter((x, j) => x !== kept.card && Math.abs(j - i) >= want && Math.abs(j - i) <= want * 3 && !seen.has(x.id) && !E.closeTo(d, kept.card, x) && E.format(x.value, d.format) !== E.format(kept.card.value, d.format) && ratioOk(d, kept.card, x));
+        if (i >= 0 && near.length) { const b = near[Math.floor(rand() * near.length)]; seen.add(b.id); return { deck: d, a: kept.card, b: b, kept: true }; }
+        kept = null;
+      }
       for (let tries = 0; tries < 60; tries++) {
         const deck = deck0 || mix[Math.floor(rand() * mix.length)];
         const p = poolOf(deck), want = Math.max(1, Math.round(apart(start + run) * p.length));
@@ -240,7 +268,7 @@
         // Never two cards that show the same number or sit closer than the category's gap (Round 26): a coin flip. On
         // Medium, one card of every pair is one this region knows well (recognition guides most such choices).
         const anchored = (j) => lvl !== "normal" || tries >= 40 || E.knownIn(p[i], region) === 1 || E.knownIn(p[j], region) === 1;
-        for (let j = lo; j <= hi; j++) { const d = Math.abs(j - i); if (d >= want && d <= want * 2 && !seen.has(p[j].id) && !seen.has(p[i].id) && !(gapOn && E.closeTo(deck, p[i], p[j])) && anchored(j)) near.push(j); }
+        for (let j = lo; j <= hi; j++) { const d = Math.abs(j - i); if (d >= want && d <= want * 2 && !seen.has(p[j].id) && !seen.has(p[i].id) && !(gapOn && E.closeTo(deck, p[i], p[j])) && anchored(j) && (tries >= 45 || ratioOk(deck, p[i], p[j]))) near.push(j); }
         if (!near.length && tries < 50) continue;
         let j = near.length ? near[Math.floor(rand() * near.length)] : (i === 0 ? 1 : i - 1);
         if (!near.length && gapOn) { // the nearest card that isn't a coin flip, if there is one
@@ -258,11 +286,15 @@
     };
     // The clock: a thick bar that drains in tenths (his pick B, 9 Nov 2026), red under 10 seconds, ticking under 5; three
     // dots count the run, the third pays out.
-    const clock = () => h("div", { class: "ru-rushbar", role: "timer", "aria-label": tx("Time left"), "data-low": String(timeLeft() < 10000) },
+    const hearts = () => h("div", { class: "ru-survbar", role: "status", "aria-label": tx("{n} lives left", { n: lives }) },
+      [0, 1, 2].map((k) => { const sv = T._.s("svg", { viewBox: "0 0 28 26", width: 26, height: 24, "aria-hidden": "true" }); sv.appendChild(T._.s("path", { d: T._.HEART, fill: "currentColor" })); return h("i", { class: "ru-survheart", "data-on": String(k < lives) }, sv); }),
+      h("span", { class: "t", text: tx("No clock") }));
+    const clock = () => surv ? hearts() : h("div", { class: "ru-rushbar", role: "timer", "aria-label": tx("Time left"), "data-low": String(timeLeft() < 10000) },
       h("i", { style: "width:" + Math.min(100, 100 * timeLeft() / (RUSH_TIME * 1000)).toFixed(2) + "%" }), h("span", { class: "t", text: I.dec1(Math.floor(timeLeft() / 100) / 10) }),
       h("span", { class: "pips", "aria-hidden": "true" }, Array.from({ length: RUSH_RUN }, (_, i) => h("b", { "data-on": String(i < run % RUSH_RUN) }))));
     const draw = () => {
       if (!bar || !bar.isConnected) return;
+      if (surv) { bar.querySelectorAll(".ru-survheart").forEach((b, k) => { b.dataset.on = String(k < lives); }); bar.setAttribute("aria-label", tx("{n} lives left", { n: lives })); return; }
       const ms = timeLeft(), sec = Math.ceil(ms / 1000);
       bar.querySelector("i").style.width = Math.min(100, 100 * ms / (RUSH_TIME * 1000)).toFixed(2) + "%";
       bar.querySelector(".t").textContent = I.dec1(Math.floor(ms / 100) / 10);
@@ -281,13 +313,14 @@
     const heat = () => (run >= 15 ? 3 : run >= 10 ? 2 : run >= 5 ? 1 : 0);
     const show = () => {
       if (this.xRun !== token) return;
-      const { deck, a, b } = pair();
+      const { deck, a, b, kept: keep } = pair();
       const fmt = (c) => E.format(c.value, deck.format);
       // Big Picture (Round 27): the photo fills the card, the words sit on its lower part, and the number comes up there.
       // No photo: the category's own colour and its drawing.
       const card = (c, other) => { const img = this.pic(c, deck.id); return h("button", { class: "ru-x-pick " + (img ? "has-pic" : "no-pic"), type: "button", "data-card": c.id, style: this.picStyle(c, deck.id), onclick: (e) => pickOne(c, other, e.currentTarget, A, B) },
         img || h("span", { class: "ru-x-art", "aria-hidden": "true" }, T._.art(T._.artKey(deck.id), 120)), h("b", { text: c.label }), c.detail ? h("small", { text: c.detail }) : null, h("span", { class: "val", "data-v": fmt(c) })); };
       const A = card(a, b), B = card(b, a);
+      if (keep) { const v = A.querySelector(".val"); v.textContent = v.dataset.v; A.classList.add("kept"); }
       // The next pair slides in where the answered one was (only transform and opacity move); the answered pair's verdict
       // stays in the row of ticks and crosses and its numbers in the slim line.
       const come = drawn && !this.reduce;
@@ -297,7 +330,7 @@
       // Classic's header and strip (his rule: similar games look the same); the clock and the two cards are the difference.
       this.xScreen("tot", [
         this.xHead(deck0 ? deck0.name : deck.name, lvl, null, deck.id),
-        this.xStrip(lvl, best0, h("div", { class: "ru-streak" }, rich("{n} right", { n: h("b", { text: String(right) }) }))),
+        this.xStrip(lvl, best0, h("div", { class: "ru-streak" }, ghost ? h("span", { class: "ru-ghost", hidden: !ghostNow, "data-ahead": ghostNow ? String(ghostNow.ahead) : null, text: ghostNow ? ghostNow.txt : "" }) : null, rich("{n} right", { n: h("b", { text: String(right) }) }))),
         bar,
         // Film mode only (hidden otherwise): the score big at the top and the address at the bottom of the screen.
         h("div", { class: "ru-filmscore", "aria-hidden": "true" }, rich("{n} right", { n: h("b", { text: String(right) }) })),
@@ -305,7 +338,8 @@
         given !== null && !marks.length ? h("div", { class: "ru-x-banner", text: tx("Your friend got {n}", { n: given }) }) : null,
         h("div", { class: "ru-x-q" }, h("h1", { text: T._.sayLines(deck.id).q || (deck.top || tx("Higher")) + "?" }),
           // A first Rush: its rules, under the question, until the first tap (the clock waits for it). Once.
-          !firstDone && this.coachDue("rush") ? h("p", { class: "ru-x-rules", "aria-live": "polite" }, h("span", { text: tx("A wrong one costs 5 seconds") }), h("span", { text: tx("3 right in a row adds 3 seconds") })) : null),
+          !firstDone && surv && this.coachDue("survival") ? h("p", { class: "ru-x-rules", "aria-live": "polite" }, h("span", { text: tx("No clock: the third wrong answer ends it") })) :
+          !firstDone && !surv && this.coachDue("rush") ? h("p", { class: "ru-x-rules", "aria-live": "polite" }, h("span", { text: tx("A wrong one costs 5 seconds") }), h("span", { text: tx("3 right in a row adds 3 seconds") })) : null),
         h("div", { class: "ru-x-pair" + (come ? " come" : "") }, A, h("span", { class: "ru-x-or", text: tx("or") }), B),
         h("p", { class: "ru-filmurl", "aria-hidden": "true", text: this.siteName() })
       ], drawn);
@@ -322,10 +356,11 @@
       if (busy || done || this.xRun !== token) return;
       busy = true;
       if (!firstDone) {
-        firstDone = true; this.note("play", o.daily ? (o.again ? "replay" : "daily-rush") : "rush", scope);
-        if (this.coachDue("rush")) { this.coachSeen("rush"); const r = this.el.querySelector(".ru-x-rules"); if (r) r.classList.add("out"); }
-        clearInterval(this.xTimer); this.xTimer = setInterval(() => { if (this.xRun !== token) return; draw(); if (since && timeLeft() <= 0 && !busy) end(); }, 50);
-      } else { left -= performance.now() - since; }
+        firstDone = true; this.note("play", o.daily ? (o.again ? "replay" : "daily-rush") : surv ? "survival" : "rush", scope);
+        const ck = surv ? "survival" : "rush";
+        if (this.coachDue(ck)) { this.coachSeen(ck); const r = this.el.querySelector(".ru-x-rules"); if (r) r.classList.add("out"); }
+        if (!surv) { clearInterval(this.xTimer); this.xTimer = setInterval(() => { if (this.xRun !== token) return; draw(); if (since && timeLeft() <= 0 && !busy) end(); }, 50); }
+      } else if (!surv) { left -= performance.now() - since; }
       since = 0; // stopped while the answer shows
       const ok = c.value > other.value;
       pairs.push([c.id, other.id, ok ? 1 : 0]); // for History: what was picked, against what
@@ -335,16 +370,30 @@
       (ok ? el : el === A ? B : A).classList.add("win");
       if (!ok) el.classList.add("lose");
       marks.push(ok);
+      // Winner stays (Easy, alone): the higher card of this pair takes on the next one.
+      kept = stays ? { deck: this.xDeck, card: ok ? c : other } : null;
       if (ok) {
         right++; run++;
-        if (run % RUSH_RUN === 0) {
+        // Race your best: where your best run stood at this many right, in seconds of clock left.
+        if (alone && !surv) {
+          splits.push(Math.round(left));
+          if (ghost && ghost[right - 1] !== undefined) {
+            const dt = (left - ghost[right - 1]) / 1000, g = this.el.querySelector(".ru-ghost");
+            const txt = (dt >= 0 ? "+" : "\u2212") + I.dec1(Math.round(Math.abs(dt) * 10) / 10) + " s";
+            ghostNow = { txt: txt, ahead: dt >= 0 };
+            if (g) { g.textContent = txt; g.dataset.ahead = String(dt >= 0); g.hidden = false; g.setAttribute("aria-label", dt >= 0 ? tx("{s} seconds ahead of your best", { s: I.dec1(Math.round(dt * 10) / 10) }) : tx("{s} seconds behind your best", { s: I.dec1(Math.round(-dt * 10) / 10) })); }
+          }
+        }
+        if (run % RUSH_RUN === 0 && !surv) {
           left += RUSH_BONUS * 1000; flash("ru-plus", tx("+{n} s", { n: RUSH_BONUS }));
           if (this.soundOn && this.soundOn()) { this.tone(880, 90, 0.05, "triangle"); this.tone(1318, 150, 0.05, "triangle", null, 0.08); }
           buzz([12, 30, 18], "success"); this.say(tx("+{n} s", { n: RUSH_BONUS }));
         } else { this.sfx("right", Math.min(run - 1, 12)); buzz(18, "success"); }
         if (run === 5 || run === 10 || run === 15) burst(run);
       } else {
-        run = 0; left -= RUSH_PENALTY * 1000; flash("ru-minus", tx("−{n} s", { n: RUSH_PENALTY }));
+        run = 0;
+        if (surv) { lives--; const lost = bar && bar.querySelectorAll(".ru-survheart")[lives]; if (lost) lost.classList.add("lost"); }
+        else { left -= RUSH_PENALTY * 1000; flash("ru-minus", tx("−{n} s", { n: RUSH_PENALTY })); }
         lastMiss = { deck: this.xDeck, picked: c, higher: other };
         this.sfx("wrong"); buzz([30, 40, 30], "error");
       }
@@ -355,7 +404,7 @@
       if (o.room) { o.room.live = right; o.room.liveTiles = marks.length; o.room.liveMarks = marks; if (this.roomTouched) this.roomTouched(); }
       this.countTile(ok, marks.length === 1);
       this.say(ok ? tx("Right") : tx("Wrong, {x} is higher", { x: other.label }));
-      this.xWait = setTimeout(() => { busy = false; if (this.xRun !== token) return; if (left <= 0) end(); else show(); }, ok ? 250 : 700); // the pause before the next pair (his pick A, 13 Nov 2026; was 450 and 1100 ms)
+      this.xWait = setTimeout(() => { busy = false; if (this.xRun !== token) return; if (surv ? lives <= 0 : left <= 0) end(); else show(); }, ok ? 250 : 700); // the pause before the next pair (his pick A, 13 Nov 2026; was 450 and 1100 ms)
     };
     // A small burst at 5, 10 and 15 right in a row: only the number, over the cards, gone in under a second.
     const burst = (n) => {
@@ -370,10 +419,11 @@
       left = 0; since = 0; draw();
       this.stopX();
       this.el.dataset.state = "tot-end";
-      if (this.histAdd) this.histAdd({ m: "rush", d: scope || "all", l: lvl, s: right, n: marks.length, r: right, b: !o.room && right > best0 ? 1 : 0, f: o.room ? 1 : 0, rc: o.room && this.room ? this.room.code : undefined, pr: pairs.slice(0, 80) });
+      if (this.histAdd) this.histAdd({ m: surv ? "survival" : "rush", d: scope || "all", l: lvl, s: right, n: marks.length, r: right, b: !o.room && right > best0 ? 1 : 0, f: o.room ? 1 : 0, rc: o.room && this.room ? this.room.code : undefined, pr: pairs.slice(0, 80) });
       if (o.room && this.roomOver) { this.roomOver({ score: right, tiles: marks.length, marks: marks.slice(), board: false }); return; }
       const newBest = right > best0;
-      if (newBest) this.st.set("rush2:best:" + lvl + ":" + scope, right);
+      if (newBest) this.st.set(bestKey, right);
+      if (newBest && alone && !surv && splits.length) this.st.set(ghostKey, splits); // the run to race next time
       // Today's puzzle played in Rush (13 Nov 2026): the first game finished in today's category is the day's result.
       let daily = null;
       if (o.daily && !o.again && !this.st.get("daily:" + o.daily, null)) {
@@ -381,31 +431,35 @@
         this.st.set("daily:" + o.daily, daily);
         if (this.dailyDayDone) this.dailyDayDone(o.daily);
       }
-      this.note("end", o.daily ? (o.again ? "replay" : "daily-rush") : "rush", scope, right, { deck: scope && scope !== "all" ? scope : null, tiles: marks.length });
+      this.note("end", o.daily ? (o.again ? "replay" : "daily-rush") : surv ? "survival" : "rush", scope, right, { deck: scope && scope !== "all" ? scope : null, tiles: marks.length });
       if (newBest || (given !== null && right > given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
-      if (this.gameDone) this.gameDone("rush");
+      if (this.gameDone) this.gameDone(surv ? "survival" : "rush");
       // The game ends on its best moment (Round 26, peak-end): the best news first, then the longest run in a row.
       const words = beatLine(right, given) || (newBest && best0 ? tx("New best, up from {n}", { n: best0 }) : best0 > right && best0 - right <= 3 ? tx("{n} from your best", { n: best0 - right }) : Math.max(best0, right) ? tx("Your best is {n}", { n: Math.max(best0, right) }) : "");
       let bestRun = 0; marks.reduce((k, ok) => { const r = ok ? k + 1 : 0; bestRun = Math.max(bestRun, r); return r; }, 0);
-      const sub = [words, bestRun >= 3 ? tx("Best run: {n} in a row", { n: bestRun }) : ""].filter(Boolean).join(" \u00B7 ") || tx("In {s} seconds", { s: RUSH_TIME });
+      const sub = [words, bestRun >= 3 ? tx("Best run: {n} in a row", { n: bestRun }) : ""].filter(Boolean).join(" \u00B7 ") || (surv ? "" : tx("In {s} seconds", { s: RUSH_TIME }));
       const good = !o.room && !o.daily && ((newBest && best0 > 0) || (given !== null && right > given));
       const where = deck0 ? deck0.name : tx("Mix");
-      const inTime = tx("{n} right in {s} seconds", { n: right, s: RUSH_TIME });
-      const text = this.o.title + " · " + tx("Rush") + " · " + where + "\n" + inTime + "\n" + tickRow(marks.slice(0, 30));
-      const link = this.linkWith({ rush: seed, s: right, cat: scope, lvl: lvl, rg: region || "w" });
+      const inTime = surv ? tx("{n} right before the third miss", { n: right }) : tx("{n} right in {s} seconds", { n: right, s: RUSH_TIME });
+      const text = this.o.title + " · " + (surv ? tx("Survival") : tx("Rush")) + " · " + where + "\n" + inTime + "\n" + tickRow(marks.slice(0, 30));
+      const link = this.linkWith({ rush: seed, s: right, cat: scope, lvl: lvl, rg: region || "w", surv: surv ? 1 : null });
       // The pair that ended a run: a fact about one of them, when either has one (both numbers are on the cards above it).
       const lesson = lastMiss ? this.factLesson([lastMiss.higher, lastMiss.picked]) : null;
       const won = pairs.filter((p) => p[2]).map((p) => this.findCard(p[0])).filter(Boolean), seenLast = pairs.length ? this.findCard(pairs[pairs.length - 1][0]) : null;
       const star = won.length ? won.reduce((a, b) => (b.c.pic && !a.c.pic ? b : a.c.pic && !b.c.pic ? a : (E.knownIn(b.c, region) < E.knownIn(a.c, region) ? b : a))) : seenLast;
-      this.endPanel({ title: tx("{n} right", { n: right }), sub: sub, marks: marks, lesson: lesson, lead: good ? "share" : null,
-        photo: { card: star ? star.c : null, deck: star ? star.d.id : null, kicker: [o.daily ? tx("Today's puzzle") : tx("Rush"), deck0 ? deck0.name : tx("Mix")] },
+      // Round 27: Rush's medals (his pick), on a track like Rank's: what you have, what the next one takes.
+      const track = alone && !surv && deck0 ? this.rushTrack(deck0, Math.max(best0, right), lvl) : null;
+      this.endPanel({ title: tx("{n} right", { n: right }), sub: sub, marks: marks, lesson: lesson, lead: good ? "share" : null, track: track,
+        photo: { card: star ? star.c : null, deck: star ? star.d.id : null, kicker: [o.daily ? tx("Today's puzzle") : surv ? tx("Survival") : tx("Rush"), deck0 ? deck0.name : tx("Mix")] },
         art: newBest || (given !== null && right > given) ? "trophy" : right >= 10 ? "medal" : "flag",
-        again: () => this.tot(o.daily ? { deck: deck0, level: lvl, seed: seed, daily: o.daily, again: true } : { deck: deck0, level: lvl }),
+        again: () => this.tot(o.daily ? { deck: deck0, level: lvl, seed: seed, daily: o.daily, again: true } : { deck: deck0, level: lvl, surv: surv }),
         share: daily ? [tx("Share"), (e) => this.share(this.dailyShare(E.dayNumber(o.daily, this.o.epoch), deck0, daily), e.currentTarget)]
           : [given !== null ? tx("Challenge back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "rush")],
-        mode: "rush", keep: o.daily && deck0 ? deck0 : null, other: !o.daily && !o.room && given === null && deck0 ? deck0 : null, level: lvl,
+        mode: surv ? "survival" : "rush", keep: o.daily && deck0 ? deck0 : null, other: !o.daily && !o.room && given === null && deck0 ? deck0 : null, level: lvl,
         review: () => this.review(this.history()[0], "end") }); // Round 23
-      if (deck0 && this.markTried) this.markTried(deck0.id, "rush");
+      if (deck0 && this.markTried) this.markTried(deck0.id, surv ? "survival" : "rush");
+      // Round 27 (B0, A6): each pair as [the higher card, the lower, right]; then where you stand today.
+      if (alone && this.countGame) this.countGame(surv ? "survival" : "rush", scope, lvl, right, pairs.map((p) => (p[2] ? [p[0], p[1], true] : [p[1], p[0], false])), this.el.querySelector(".ru-panel"));
       this.say(inTime + (words ? ", " + words : ""));
     };
     this.stopX();
@@ -1556,9 +1610,9 @@
 
   // ---- links that open on something ---------------------------------------------------------
 
-  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl", "go", "from", "room", "m", "hl", "r", "pack", "of"];
+  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl", "go", "from", "room", "m", "hl", "r", "pack", "of", "surv", "ff", "grp", "real", "rg"];
   App.prototype.linkKind = function (q) {
-    return q.get("p") === "today" ? "daily" : q.get("room") ? "room" : q.get("debate") ? "debate" : q.get("k") ? "knowme" : q.get("rush") ? "rush" : q.get("tot") ? "tot" : q.get("c") ? "challenge" : q.get("pack") ? "pack" : null;
+    return q.get("p") === "today" ? "daily" : q.get("room") ? "room" : q.get("debate") ? "debate" : q.get("k") ? "knowme" : q.get("rush") ? (q.get("surv") === "1" ? "survival" : "rush") : q.get("ff") ? "fastest" : q.get("grp") ? "groups" : q.get("real") ? "real" : q.get("tot") ? "tot" : q.get("c") ? "challenge" : q.get("pack") ? "pack" : null;
   };
   App.prototype.openLink = function () {
     if (!root.location || !root.URLSearchParams) return;
@@ -1596,7 +1650,11 @@
     // Rush links: right answers in 60 seconds, the same pairs from the same seed. A link from before 11 Nov 2026's Rush
     // (the board against a clock) counted the same thing, so its score stays one to beat; the old untimed two-card
     // game's (tot=) counted a run, so it opens Rush with no score to beat.
-    if (q.get("rush") && num("rush")) { this.tot({ seed: num("rush"), beat: num("s"), deck: deckOf(q.get("cat")), level: lvl, rg: q.get("rg") }); return; }
+    if (q.get("rush") && num("rush")) { this.tot({ seed: num("rush"), beat: num("s"), deck: deckOf(q.get("cat")), level: lvl, rg: q.get("rg"), surv: q.get("surv") === "1" }); return; }
+    // Round 27's ways to play: the same tiles from the same seed.
+    if (q.get("ff") && num("ff") && this.fastest) { this.fastest({ seed: num("ff"), deck: deckOf(q.get("cat")), level: lvl, rg: q.get("rg") }); return; }
+    if (q.get("grp") && num("grp") && this.groupsGame) { this.groupsGame({ seed: num("grp"), deck: deckOf(q.get("cat")), level: lvl, rg: q.get("rg") }); return; }
+    if (q.get("real") && num("real") && this.realGame) { this.realGame({ seed: num("real"), deck: deckOf(q.get("cat")), level: lvl, rg: q.get("rg") }); return; }
     if (q.get("tot") && num("tot")) { this.tot({ seed: num("tot"), deck: deckOf(q.get("cat")), level: lvl }); }
   };
 

@@ -57,6 +57,33 @@ try:
                 if w == "rushend":
                     time.sleep(62); shot(c, "rush-end0")
                     c.eval("const b = [...document.querySelectorAll('button')].find(x => /Continue/.test(x.textContent)); if (b) b.click(); return 1"); time.sleep(0.8); shot(c, "rush-end")
+            elif w in ("fastest", "groups", "real", "survival"):
+                c.eval("localStorage.setItem('rankup:rankup:way', JSON.stringify(%s)); return 1" % json.dumps(w))
+                F.fresh(c, extra=dict(lived, way=w)); time.sleep(0.6)
+                c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.3)
+                c.eval("document.querySelector('.ru-posters.all .ru-poster[data-topic=\"World\"]').click(); return 1"); time.sleep(0.4)
+                c.eval("document.querySelector('.ru-tgrid .ru-cat[data-deck=height]').click(); return 1"); time.sleep(0.5)
+                shot(c, w + "-sheet")
+                c.eval("document.querySelector('.ru-psway[data-way=%s]').click(); document.querySelector('[data-act=play]').click(); return 1" % w); time.sleep(1.4)
+                shot(c, w + "0")
+                if w == "fastest":
+                    ids = c.eval("return [...document.querySelectorAll('.ru-fftile')].map(b => b.dataset.card)")
+                    ids.sort(key=lambda i: -F.CARD[i][1]["value"])
+                    for i in ids[:3]: c.eval("document.querySelector(\".ru-fftile[data-card='%s']\").click(); return 1" % i); time.sleep(0.15)
+                    shot(c, w + "1")
+                    c.eval("document.querySelector(\".ru-fftile[data-card='%s']\").click(); document.querySelector('.ru-fflock').click(); return 1" % ids[3]); time.sleep(0.5); shot(c, w + "2")
+                elif w == "groups":
+                    ids = c.eval("return [...document.querySelectorAll('.ru-gtile')].map(b => b.dataset.card)")
+                    ids.sort(key=lambda i: -F.CARD[i][1]["value"])
+                    for i in ids[:4]: c.eval("document.querySelector(\".ru-gtile[data-card='%s']\").click(); return 1" % i); time.sleep(0.12)
+                    c.eval("document.querySelector('[data-act=check]').click(); return 1"); time.sleep(0.6); shot(c, w + "1")
+                    for i in ids[5:9]: c.eval("document.querySelector(\".ru-gtile[data-card='%s']\").click(); return 1" % i); time.sleep(0.12)
+                    shot(c, w + "2")
+                elif w == "real":
+                    c.eval("document.querySelector('.ru-realopt:not([data-real])').click(); return 1"); time.sleep(0.6); shot(c, w + "1")
+                elif w == "survival":
+                    a, b = F.tot_cards(c); lo = a if F.CARD[a][1]["value"] < F.CARD[b][1]["value"] else b
+                    c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % lo); time.sleep(1.0); shot(c, w + "1")
             elif w == "rankend":
                 F.play_way(c, "classic", "height"); F.wait_state(c, "ready")
                 for _ in range(12):

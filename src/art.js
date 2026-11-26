@@ -12,6 +12,11 @@
     knowme: '<path class="m" d="M32 57S6 42 6 22C6 12 14 6 22 6c5 0 8 3 10 7 2-4 5-7 10-7 8 0 16 6 16 16 0 20-26 35-26 35z"/><path class="is2" d="M24 23c0-5 4-8 8-8s8 3 8 7c0 7-8 7-8 13"/><circle class="i" cx="32" cy="43" r="3"/>',
     classic: '<path class="ms4" d="M12 60V48c0-10 40-4 40-14s-40-4-40-14V8"/><rect class="a" x="28" y="26" width="30" height="15" rx="5"/><rect class="m" x="2" y="10" width="30" height="15" rx="5"/><rect class="m" x="6" y="42" width="30" height="15" rx="5"/>',
     rush: '<rect class="m" x="28" y="3" width="11" height="7" rx="2.500"/><circle class="m" cx="35" cy="36" r="24"/><path class="a" d="M35 18a18 18 0 1 1-12.700 5.300L35 36z"/><circle class="i" cx="35" cy="36" r="3.200"/><path class="ms" d="M3 24h9M1 36h7M3 48h9"/>',
+    // Round 27's ways to play, alone: four tiles in order against the clock; three hearts; four groups; one real number of four.
+    fastest: '<rect class="m" x="6" y="6" width="38" height="11" rx="4"/><rect class="m" x="6" y="20" width="30" height="11" rx="4"/><rect class="m" x="6" y="34" width="22" height="11" rx="4"/><rect class="m" x="6" y="48" width="14" height="11" rx="4"/><path class="a" d="M50 6L38 34h9l-4 24 15-30h-9z"/>',
+    survival: '<path class="m" d="M32 58S6 43 6 23C6 13 13 7 21 7c5 0 9 3 11 7 2-4 6-7 11-7 8 0 15 6 15 16 0 20-26 35-26 35z"/><path class="a" d="M32 47s-14-8-14-19c0-5 4-9 8-9 3 0 5 2 6 4 1-2 3-4 6-4 4 0 8 4 8 9 0 11-14 19-14 19z"/>',
+    groups: '<rect class="m" x="5" y="5" width="25" height="25" rx="6"/><rect class="a" x="34" y="5" width="25" height="25" rx="6"/><rect class="a" x="5" y="34" width="25" height="25" rx="6"/><rect class="m" x="34" y="34" width="25" height="25" rx="6"/>',
+    real: '<rect class="m" x="4" y="8" width="38" height="30" rx="7"/><path class="is2" d="M14 23h18"/><circle class="a" cx="42" cy="42" r="15"/><path class="is2" d="M35 42l5 5 9-10"/>',
     higher: '<rect class="m" x="4" y="28" width="26" height="32" rx="7"/><rect class="a" x="34" y="14" width="26" height="46" rx="7"/><path class="is2" d="M47 48V27M39 34l8-8 8 8"/>'
   };
   function art(id, size) {

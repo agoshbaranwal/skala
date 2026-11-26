@@ -34,7 +34,7 @@ function strings(source) {
 }
 const words = (s) => /[a-z]{2,} [a-z]/i.test(s);
 // Sent to other people's apps or read aloud to the screen reader only, or the privacy notice: full sentences are right there.
-const FILES = ["src/ui.js", "src/more.js", "src/friends.js", "src/party.js", "src/sw.js"];
+const FILES = ["src/ui.js", "src/more.js", "src/friends.js", "src/party.js", "src/modes.js", "src/sw.js"];
 
 test("no line the game shows ends in a full stop", () => {
   const bad = [];

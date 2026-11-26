@@ -843,7 +843,7 @@
      * (Round 21's pick G, today's Play opening on the other mode, and the remembered way are retired here), and Rank always
      * carries New (Round 21's pick D, New only on a mode not yet played, becomes this). */
     let way = "rush", lvl = this.level(), close;
-    const fresh = (k) => k === "classic";
+    const fresh = (k) => k === "classic" || (WAYS[k] && WAYS[k].fresh && WAYS[k].fresh());
     const head = h("div", { class: "hd" },
       dk ? win(dk.id, 44) : h("span", { class: "ru-win" }, art("mix", 44)),
       h("div", { class: "t" }, so && so.daily ? h("small", { class: "ru-pskicker", text: tx("Today's puzzle") }) : null, h("h3", { id: "ru-ps-title", text: dk ? dk.name : tx("Mix of every topic") }), dk && dk.top && dk.bottom ? h("span", { class: "sub", text: rangeOf(dk) }) : null, dk && dk.scope ? h("span", { class: "sub ru-scope", text: dk.scope }) : null),
@@ -1018,6 +1018,7 @@
     this.st.set("recent", [dk.id].concat(this.st.get("recent", []).filter((id) => id !== dk.id)).slice(0, 8));
     const w = this.way();
     this.zoom(from, () => {
+      if (this.playWay && this.playWay(w, dk)) return; // Round 27: Survival, Fastest Finger, Groups, Real or fake (src/modes.js)
       if (w === "rush" && this.tot) this.tot({ deck: dk });
       else this.start(dk, false);
     });
@@ -1025,6 +1026,7 @@
   // Every category at once: in Classic that is the World Tour, in Rush a new category each pair.
   App.prototype.playMix = function () {
     if (this.el.dataset.state === "home") this.homeY = root.scrollY;
+    if (this.playWay && this.playWay(this.way(), null)) return;
     if (this.way() === "rush" && this.tot) this.tot({}); else this.startTour();
   };
   // Rush's bests start again on 11 Nov 2026 ("rush2"): the old Rush was the path against a clock, a different game.
@@ -1078,7 +1080,7 @@
   // No examples, no number (his ruling, 7 Nov 2026).
   App.prototype.catButton = function (dk, level, group, w, quick) {
     w = w || this.way();
-    const best = this.bestIn(w, level, dk.id), medal = w === "classic" ? MEDALS.find(([n]) => best >= n) : null;
+    const best = this.bestIn(w, level, dk.id), medal = w === "classic" ? MEDALS.find(([n]) => best >= n) : w === "rush" ? (RUSH_MEDALS[level] || RUSH_MEDALS.normal).find(([n]) => best >= n) : null;
     return h("button", { class: "ru-cat" + (dk.cv && this.picsOn() ? " has-cover" : ""), type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": this.findWords(dk, group), style: root.TriviwArt.skin(root.TriviwArt.has(dk.id) ? dk.id : "mix").css,
       "aria-label": dk.name + (dk.top && dk.bottom ? ": " + rangeOf(dk) : "") + (best ? ", " + (w === "rush" ? tx("best {n} right in Rush", { n: best }) : tx("best {n} in a row", { n: best })) + (medal ? ", " + medalName(medal[1]) : "") : ""),
       "data-quick": quick ? "true" : null, onclick: (e) => this.playSheet(dk, e.currentTarget) },
@@ -1323,6 +1325,8 @@
   // By subject, people-first (his pick, 10 Nov 2026: subject tabs under Play, the full list below grouped the same way).
   const GROUP_ORDER = ["Sport", "Film and TV", "Music", "Games", "Celebrities", "World", "History", "Nature and science", "Food and drink", "Everyday things"]; // i18n-keys
   const MEDALS = [[15, "gold"], [10, "silver"], [5, "bronze"]];
+  // Round 27 (his pick, 26 Nov 2026): medals for Rush too, right answers in 60 seconds, by difficulty.
+  const RUSH_MEDALS = { easy: [[24, "gold"], [18, "silver"], [12, "bronze"]], normal: [[20, "gold"], [15, "silver"], [10, "bronze"]], hard: [[16, "gold"], [12, "silver"], [8, "bronze"]] };
   const medalName = (m) => (m === "gold" ? tx("gold medal") : m === "silver" ? tx("silver medal") : tx("bronze medal"));
   // "Tallest to shortest": a language's own words for the whole range when its file has them.
   function rangeOf(d) { return d.range || d.top + " to " + d.bottom.toLowerCase(); }
@@ -1878,7 +1882,8 @@
    * category, the same category in the other mode, one tap away, in that mode's own colours. */
   App.prototype.otherMode = function (played, deck, lvl) {
     if (!deck || deck.id === "all") return null;
-    const other = played === "rush" ? "classic" : "rush", fresh = other === "classic"; // Rank always New (Round 23)
+    // Round 27: after a new way to play, the one it grew from (Survival and Real or fake: Rush; Fastest Finger and Groups: Rank).
+    const other = played === "rush" ? "classic" : played === "survival" || played === "real" ? "rush" : played === "fastest" || played === "groups" ? "classic" : "rush", fresh = other === "classic"; // Rank always New (Round 23)
     return h("button", { class: "ru-othermode", type: "button", "data-act": "other-mode", "data-way": other,
       onclick: () => { this.st.set("way", other); if (other === "rush" && this.tot) this.tot({ deck: deck, level: lvl }); else this.start(deck, false, { level: lvl }); } },
       h("span", { class: "pic", "aria-hidden": "true" }, art(WAYS[other].art, 34)),
@@ -1948,7 +1953,7 @@
     if (x.m === "daily") parts.push(x.day ? tx("No. {n}", { n: E.dayNumber(x.day, this.o.epoch) }) : tx("Today's puzzle"));
     else if (x.m === "practice") parts.push(tx("Practice@@mode"));
     else if (x.m === "blind") { parts.push(tx("Blind rank")); if (LEVEL_NAMES[x.l]) parts.push(LEVEL_NAMES[x.l]); }
-    else { parts.push(wayName(x.m === "rush" ? "rush" : "classic")); if (LEVEL_NAMES[x.l]) parts.push(LEVEL_NAMES[x.l]); }
+    else { parts.push(wayName(WAYS[x.m] ? x.m : x.m === "rush" ? "rush" : "classic")); if (LEVEL_NAMES[x.l]) parts.push(LEVEL_NAMES[x.l]); }
     if (x.f) parts.push(tx("With friends@@history"));
     parts.push(timeOf(x.t));
     return parts.join(" · ");
@@ -1962,7 +1967,8 @@
     if (x.m === "call") return x.pts !== undefined ? tx("{a} of {b} points", { a: x.pts, b: x.most }) : "";
     // A game with friends, once everyone has finished: who won.
     if (x.ro) return x.ro === "me" ? tx("You won") : x.ro === "tie" ? tx("A tie for first") : tx("{name} won", { name: x.ro });
-    return x.m === "daily" || x.m === "practice" || x.m === "blind" ? tx("{a} of {b}", { a: x.s, b: x.of || x.n }) : tx("{n} right", { n: x.s });
+    if (x.m === "groups") return tx("{a} of {b} groups", { a: x.s, b: 4 });
+    return x.m === "daily" || x.m === "practice" || x.m === "blind" || x.m === "fastest" || x.m === "real" ? tx("{a} of {b}", { a: x.s, b: x.of || x.n }) : tx("{n} right", { n: x.s });
   };
   /* "Best" (Round 22, his pick: "I see new best on a lot of cards. It should only be on one card"): only on the game that
    * holds your record for its category, way and difficulty. Each game that set a record was marked when it did (b); the
@@ -1978,6 +1984,7 @@
     const dk = this.deckById(x.d);
     if ((x.m === "classic" || x.m === "tour") && (dk || x.d === "all")) return () => { this.st.set("way", "classic"); if (LEVEL_NAMES[x.l]) this.st.set("level", x.l); if (dk) this.playCategory(dk); else this.playMix(); };
     if (x.m === "rush") return () => { if (LEVEL_NAMES[x.l]) this.st.set("level", x.l); this.tot({ deck: dk || null, level: x.l }); };
+    if (WAYS[x.m] && this.playWay) return () => { if (LEVEL_NAMES[x.l]) this.st.set("level", x.l); this.playWay(x.m, dk || null, { level: x.l }); };
     return null;
   };
   // A friend game's picture: its box's own drawing on its colour (src/more.js LID), as on the Friends page.
@@ -2161,15 +2168,19 @@
       const el = h("button", { class: "ru-rvrow " + (it.pair ? "pair " : "tile ") + cls, type: "button", "data-ok": String(!!it.ok), "aria-expanded": "false", onclick: () => { if (!more.length) return; const open = el.classList.toggle("open"); el.setAttribute("aria-expanded", String(open)); } },
         h("span", { class: "n", "aria-hidden": "true", text: String(it.i + 1) }), body,
         it.start ? null : h("span", { class: "mk", role: "img", "aria-label": it.ok ? tx("Right") : tx("Wrong") }, icon(it.ok ? TICK : CROSS, 14, "currentColor", 3.4)),
-        more.length ? h("span", { class: "more" }, more) : null);
+        more.length ? h("span", { class: "more" }, more) : null,
+        // Round 27 (B1, B9): how often players get this one right, once 20 have answered it.
+        (() => { const id = it.pair ? it.hi.c.id : it.o.c.id, st = crowd[id]; if (!st || st[0] < 20) return null; const pct = Math.round((100 * st[1]) / st[0]);
+          return h("span", { class: "ru-crowd", "data-hard": String(pct < 40) }, h("i", { style: "width:" + pct + "%" }), h("small", { text: tx("{n}% of players get this right", { n: pct }) })); })());
       return el;
     };
     const list = h("div", { class: "ru-rvlist" });
-    let show = "all";
+    let show = "all", crowd = {};
     const draw = () => refill(list, (show === "missed" ? missed : items).map(row));
     const chip = (k, words, n) => h("button", { type: "button", "data-rvfilter": k, "aria-pressed": String(show === k), onclick: (e) => { show = k; chips.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget))); draw(); } }, h("span", { text: words }), h("b", { text: String(n) }));
     const chips = items.length ? h("div", { class: "ru-hfilter ru-rvfilter", role: "group" }, chip("all", tx("All@@history"), items.length), chip("missed", tx("Missed"), missed.length)) : null;
     draw();
+    if (this.crowdOf && items.length) this.crowdOf(items.map((it) => (it.pair ? it.hi.c.id : it.o.c.id))).then((d) => { if (d && Object.keys(d).length && list.isConnected) { crowd = d; draw(); } });
     const missedTiles = x.tl && dk ? missed.filter((it) => it.tile).map((it) => it.o.c) : [];
     const again = this.histAgain(x.m === "daily" ? Object.assign({}, x, { m: "classic" }) : x);
     const bar = again || missedTiles.length ? h("div", { class: "ru-rvbar" },
@@ -3366,6 +3377,10 @@
     if (mode === "classic" || mode === "daily") this.markTried(deck.id, "classic");
     this.overlay(panel, () => this.home(), true);
     this.fitButtons(panel);
+    // Round 27 (B0, A6): a game played alone is counted with each tile placed; then where you stand today (today's
+    // puzzle keeps its own standing, below).
+    if (this.countGame && g && !this.room && !given && (mode === "classic" || mode === "daily") && !(this.daily && this.daily.past))
+      this.countGame(mode, deck.id, mode === "daily" ? "normal" : this.lvl, score, g.placements.map((p) => [p.id, "", !!p.correct]), mode === "daily" ? null : panel);
     const dim = panel.parentElement;
     if (this.gameDone) this.gameDone(mode);
     this.say(title);
@@ -3883,7 +3898,7 @@
     version: VERSION,
     // For src/more.js (the extra ways to play, Friends, saved progress): the app and its helpers.
     _: { refill: refill, WAYS: WAYS, wayName: wayName, tx: tx, tn: tn, tnw: tnw, rich: rich, sayLines: sayLines, rangeOf: rangeOf, segment: segment, setting: setting, SAY: SAY, App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars, drawMark: drawMark,
-      PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars, endArt: endArt, MEDALS: MEDALS, hoursLeftFn: hoursLeft, win: win, art: art, artKey: (id) => (root.TriviwArt.has(id) ? id : "mix") },
+      PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars, endArt: endArt, MEDALS: MEDALS, hoursLeftFn: hoursLeft, win: win, art: art, HEART: HEART, RUSH_MEDALS: RUSH_MEDALS, medalName: medalName, artKey: (id) => (root.TriviwArt.has(id) ? id : "mix") },
     fitText: fitText,
     fitName: fitName,
     MIN_LABEL_PX: MIN_LABEL_PX,
