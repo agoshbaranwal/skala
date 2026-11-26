@@ -18,6 +18,70 @@
  "added": "2026-11-27",
  "cards": [
   {
+   "id": "pricesat-r28-18",
+   "label": "Kaisersemmel",
+   "detail": "The crusty round roll with a star on top, one roll",
+   "value": 0.23,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://www.hofer.at/produkt/backbox-kaisersemmel-000000000000100932",
+   "calc": "Hofer in-store bakery price per roll, Nov 2026",
+   "fact": "Its name was in print by 1825, before Emperor Franz Joseph reigned",
+   "factSource": "https://en.wikipedia.org/wiki/Kaiser_roll"
+  },
+  {
+   "id": "pricesat-r28-19",
+   "label": "Marillenkrapfen",
+   "detail": "One apricot-jam doughnut from Hofer's in-store bakery",
+   "value": 0.69,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://www.hofer.at/produkt/backbox-marillenkrapfen-000000000000101094",
+   "calc": "Hofer in-store bakery price per doughnut, Nov 2026",
+   "fact": "Hungarians call this pastry bécsi fánk, the Viennese doughnut",
+   "factSource": "https://en.wikipedia.org/wiki/Berliner_(doughnut)"
+  },
+  {
+   "id": "pricesat-r28-20",
+   "label": "Litre of whole milk",
+   "detail": "Hofer's own-brand whole milk, one bottle",
+   "value": 1.32,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.hofer.at/produkt/milsani-vollmilch-laenger-frisch-000000000000106876",
+   "calc": "Hofer shelf price before the bottle deposit, Nov 2026",
+   "fact": "Aldi Süd bought the Austrian chain Hofer in 1967 and kept its name",
+   "factSource": "https://en.wikipedia.org/wiki/Aldi"
+  },
+  {
+   "id": "pricesat-r28-21",
+   "label": "Trzesniewski open sandwich",
+   "detail": "One of the Vienna deli's tiny topped slices of bread",
+   "value": 1.8,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.trzesniewski.at/shop/broetchen",
+   "calc": "Price per piece in Trzesniewski's own shop, Nov 2026",
+   "fact": "Its motto, unspeakably good, plays on the founder's hard-to-say name",
+   "factSource": "https://en.wikipedia.org/wiki/Franciszek_Trze%C5%9Bniewski"
+  },
+  {
    "id": "pricesat-r28-1",
    "label": "PEZ dispenser",
    "detail": "A PEZ sweets dispenser, one Christmas design",
@@ -398,6 +462,22 @@
    "factSource": "https://en.wikipedia.org/wiki/Hungerburgbahn"
   },
   {
+   "id": "pricesat-r28-22",
+   "label": "Schafberg cog railway",
+   "detail": "Return trip up the Schafberg above Lake Wolfgang",
+   "value": 61,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.5schaetze.at/de/schafbergbahn/preise-und-fahrplan.html",
+   "calc": "Adult return fare, 2026 season tariff",
+   "fact": "Steam trains have climbed the mountain since the line opened in 1893",
+   "factSource": "https://en.wikipedia.org/wiki/Schafberg_Railway"
+  },
+  {
    "id": "pricesat-r28-10",
    "label": "Riedel wine glass",
    "detail": "One hand-blown Riedel glass for red wine",
@@ -550,6 +630,22 @@
    "factSource": "https://en.wikipedia.org/wiki/Atomic_Skis"
   },
   {
+   "id": "pricesat-r28-23",
+   "label": "Gössl Ausseer dirndl",
+   "detail": "A traditional Alpine dress with apron, by Gössl",
+   "value": 830,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.goessl.com/products/91009-ausseer-dirndl",
+   "calc": "Maker's shop price, Nov 2026",
+   "fact": "A bow tied on the left is said to show the wearer is single",
+   "factSource": "https://en.wikipedia.org/wiki/Dirndl"
+  },
+  {
    "id": "pricesat-44",
    "label": "iPhone 17",
    "detail": "Apple's standard phone, 256 GB",
@@ -624,6 +720,22 @@
    "source": "https://www.dacia.at/modelle/sandero.html",
    "fact": "It has been Europe's best-selling car several years running",
    "factSource": "https://en.wikipedia.org/wiki/Dacia_Sandero"
+  },
+  {
+   "id": "pricesat-r28-24",
+   "label": "Suzuki Swift",
+   "detail": "Suzuki's small hybrid hatchback, cheapest version",
+   "value": 18990,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.suzuki.at/auto/swift",
+   "calc": "List price incl. VAT and NoVA, before bonuses, Nov 2026",
+   "fact": "Ten million Swifts had been sold worldwide by September 2025",
+   "factSource": "https://en.wikipedia.org/wiki/Suzuki_Swift"
   },
   {
    "id": "pricesat-r28-15",

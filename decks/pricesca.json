@@ -18,6 +18,22 @@
  "added": "2026-11-27",
  "cards": [
   {
+   "id": "pricesca-r28-28",
+   "label": "Lemon",
+   "detail": "One lemon, sold by the piece",
+   "value": 1.04,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
+   "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
+   "fact": "A true lemon is a cross between a citron and a bitter orange",
+   "factSource": "https://en.wikipedia.org/wiki/Lemon"
+  },
+  {
    "id": "pricesca-r28-1",
    "label": "Avocado",
    "detail": "One avocado, sold by the piece",
@@ -48,6 +64,22 @@
    "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
    "fact": "Botanically, a banana is a berry",
    "factSource": "https://en.wikipedia.org/wiki/Banana"
+  },
+  {
+   "id": "pricesca-r28-29",
+   "label": "Caramilk bar",
+   "detail": "Cadbury's caramel-filled chocolate bar, 78 g",
+   "value": 2.17,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "source": "https://www.gianttiger.com/products/cadbury-caramilk-bar-78g",
+   "calc": "Giant Tiger online price, Nov 2026",
+   "fact": "Every Canadian Caramilk bar is made at one factory in Toronto",
+   "factSource": "https://en.wikipedia.org/wiki/Caramilk"
   },
   {
    "id": "pricesca-r28-3",
@@ -285,6 +317,22 @@
    "factSource": "https://en.wikipedia.org/wiki/Coffee_bean"
   },
   {
+   "id": "pricesca-r28-30",
+   "label": "Toronto Island ferry",
+   "detail": "Adult return trip from downtown to the islands",
+   "value": 9.57,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www.toronto.ca/explore-enjoy/toronto-island-ferries/ferry-ticket-passenger-information/",
+   "calc": "adult round-trip fare, City of Toronto, Nov 2026",
+   "fact": "Its 1910 ferry Trillium is the last side-wheeler on the Great Lakes",
+   "factSource": "https://en.wikipedia.org/wiki/PS_Trillium"
+  },
+  {
    "id": "pricesca-13",
    "label": "Green Gables Heritage Place",
    "detail": "One adult in summer, at the farm of Anne of Green Gables",
@@ -362,22 +410,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Laura_Secord_Chocolates"
   },
   {
-   "id": "pricesca-r28-18",
-   "label": "Ground beef, 1 kg",
-   "detail": "A kilo of ground beef",
-   "value": 16.92,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
-   "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
-   "fact": "Most of the Commonwealth calls it mince; North Americans say hamburger meat",
-   "factSource": "https://en.wikipedia.org/wiki/Ground_beef"
-  },
-  {
    "id": "pricesca-21",
    "label": "Banff Upper Hot Springs",
    "detail": "One adult swim in the hot pool",
@@ -391,6 +423,22 @@
    "source": "https://parks.canada.ca/pn-np/ab/banff/visit/tarifs-fees",
    "fact": "It's the highest hot spring in Canada",
    "factSource": "https://en.wikipedia.org/wiki/Banff_Upper_Hot_Springs"
+  },
+  {
+   "id": "pricesca-r28-31",
+   "label": "BC Ferries to Victoria",
+   "detail": "Adult passenger, Vancouver to Victoria, one way",
+   "value": 21.0,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://www.bcferries.com/web_image/h90/h4b/9089486028830.pdf",
+   "calc": "Tsawwassen to Swartz Bay, adult fare at the terminal, fares from 16 Jun 2026",
+   "fact": "It is the largest passenger ferry line in North America",
+   "factSource": "https://en.wikipedia.org/wiki/BC_Ferries"
   },
   {
    "id": "pricesca-23",
@@ -468,22 +516,6 @@
    "source": "https://carnaval.qc.ca/en/effigy",
    "fact": "Bonhomme, the carnival's snowman mascot, first appeared in 1955",
    "factSource": "https://en.wikipedia.org/wiki/Quebec_Winter_Carnival"
-  },
-  {
-   "id": "pricesca-r28-22",
-   "label": "Striploin steak, 1 kg",
-   "detail": "A kilo of beef striploin cuts",
-   "value": 35.74,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501",
-   "calc": "Canadian average for Sep 2026, Statistics Canada table 18-10-0245",
-   "fact": "In the US it's sold as New York strip or Kansas City steak",
-   "factSource": "https://en.wikipedia.org/wiki/Strip_steak"
   },
   {
    "id": "pricesca-r28-23",
@@ -580,6 +612,22 @@
    "factSource": "https://en.wikipedia.org/wiki/Herschel_Supply_Co."
   },
   {
+   "id": "pricesca-r28-32",
+   "label": "AirPods Pro 3",
+   "detail": "Apple's noise-cancelling earbuds",
+   "value": 329.0,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.apple.com/ca/shop/buy-airpods/airpods-pro-3",
+   "calc": "Apple Canada's price, Nov 2026",
+   "fact": "They were the first AirPods that can track your heart rate",
+   "factSource": "https://en.wikipedia.org/wiki/AirPods_Pro"
+  },
+  {
    "id": "pricesca-r28-27",
    "label": "Bauer hockey stick",
    "detail": "Vapor FlyLite grip stick, senior size",
@@ -609,6 +657,22 @@
    "source": "https://www.apple.com/ca/shop/buy-watch/apple-watch",
    "fact": "Apple Watch quickly became the world's best-selling wearable",
    "factSource": "https://en.wikipedia.org/wiki/Apple_Watch"
+  },
+  {
+   "id": "pricesca-r28-33",
+   "label": "iPad",
+   "detail": "Apple's basic tablet, Wi-Fi",
+   "value": 649.0,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.apple.com/ca/shop/buy-ipad/ipad",
+   "calc": "iPad (A16), 128 GB Wi-Fi, Apple Canada, Nov 2026",
+   "fact": "It runs on the same chip as the iPhone 15",
+   "factSource": "https://en.wikipedia.org/wiki/IPad_(11th_generation)"
   },
   {
    "id": "pricesca-47",
@@ -684,6 +748,38 @@
    "source": "https://ski-doo.brp.com/ca/en/models/trail/mxz.html",
    "fact": "Joseph-Armand Bombardier launched the first Ski-Doo in 1959",
    "factSource": "https://en.wikipedia.org/wiki/Ski-Doo"
+  },
+  {
+   "id": "pricesca-r28-34",
+   "label": "Hyundai Elantra",
+   "detail": "Hyundai's compact sedan, cheapest version",
+   "value": 23499.0,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.hyundaicanada.com/en/showroom/2026/elantra",
+   "calc": "2026 Elantra Essential before delivery, fees and tax; $26,345 with delivery and fees",
+   "fact": "In South Korea the same car is sold as the Avante",
+   "factSource": "https://en.wikipedia.org/wiki/Hyundai_Elantra"
+  },
+  {
+   "id": "pricesca-r28-35",
+   "label": "Toyota RAV4",
+   "detail": "Toyota's hybrid SUV, cheapest version",
+   "value": 37500.0,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://media.toyota.ca/en/releases/2026/the-canadian-built-rav4-is-all-new-for-2026--and-offered-at-sugg.html",
+   "calc": "2026 RAV4 LE AWD, starting MSRP before freight, PDI and tax; Toyota Canada, 5 Jan 2026",
+   "fact": "RAV4 stands for Recreational Active Vehicle with 4-wheel drive",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_RAV4"
   },
   {
    "id": "pricesca-59",

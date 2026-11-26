@@ -18,6 +18,38 @@
   "added": "2026-11-26",
   "cards": [
     {
+      "id": "pricesde-r28-27",
+      "label": "Coca-Cola bottle",
+      "detail": "Coca-Cola Original, 1.25 litres, at Aldi Süd",
+      "value": 0.88,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://www.aldi-sued.de/produkt/coca-cola-cola-original-1-25-l-000000000000202753",
+      "calc": "Aldi Süd shelf price before the €0.25 deposit, Nov 2026",
+      "fact": "It was first sold in 1886, at a drugstore in Atlanta",
+      "factSource": "https://en.wikipedia.org/wiki/Coca-Cola"
+    },
+    {
+      "id": "pricesde-r28-28",
+      "label": "Toffifee",
+      "detail": "Storck's caramel cups with a hazelnut, small box",
+      "value": 1.49,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://www.aldi-sued.de/produkt/storck-toffifee-125-g-000000000000530614",
+      "calc": "Aldi Süd shelf price, 125 g box, Nov 2026",
+      "fact": "In the US it's sold as Toffifay, in a white box",
+      "factSource": "https://en.wikipedia.org/wiki/Toffifee"
+    },
+    {
       "id": "pricesde-r28-1",
       "label": "Scoop of ice cream",
       "detail": "One scoop in a cone at a German ice-cream parlour",
@@ -48,6 +80,22 @@
       "calc": "Regular supermarket shelf price, May 2026",
       "fact": "Its name blends the German words Milch and Kakao",
       "factSource": "https://en.wikipedia.org/wiki/Milka"
+    },
+    {
+      "id": "pricesde-r28-29",
+      "label": "Hanuta wafers",
+      "detail": "Ferrero's hazelnut wafer snacks, a pack of ten",
+      "value": 3.29,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://www.aldi-sued.de/produkt/ferrero-hanuta-haselnuss-schnitte-220-g-000000000000194330",
+      "calc": "Aldi Süd shelf price, 220 g pack, Nov 2026",
+      "fact": "Its name is short for Haselnusstafel, German for hazelnut slab",
+      "factSource": "https://de.wikipedia.org/wiki/Hanuta"
     },
     {
       "id": "pricesde-6",
@@ -93,6 +141,22 @@
       "calc": "National average in 2025 from YouGov purchase data, reported Mar 2026",
       "fact": "Turkish workers in West Berlin made the döner sandwich popular in the 1970s",
       "factSource": "https://en.wikipedia.org/wiki/Doner_kebab"
+    },
+    {
+      "id": "pricesde-r28-30",
+      "label": "Wuppertal Schwebebahn day ticket",
+      "detail": "A day's rides on the hanging railway and the city buses",
+      "value": 7.6,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://schwebebahn.de/en/tickets",
+      "calc": "Adult 24-hour ticket, Nov 2026",
+      "fact": "Opened in 1901, it's the oldest electric hanging railway in the world",
+      "factSource": "https://en.wikipedia.org/wiki/Wuppertal_Schwebebahn"
     },
     {
       "id": "pricesde-11",
@@ -248,6 +312,22 @@
       "calc": "Adult day ticket, 2026",
       "fact": "It shows about 125,000 objects from 50 fields of science",
       "factSource": "https://en.wikipedia.org/wiki/Deutsches_Museum"
+    },
+    {
+      "id": "pricesde-r28-31",
+      "label": "Tchibo Feine Milde coffee",
+      "detail": "Tchibo's classic mild filter coffee, a big bag, ground",
+      "value": 19.99,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://www.tchibo.de/products/220903059782/feine-milde?article_id=154055878299",
+      "calc": "Tchibo shop price for 1 kg ground, Nov 2026",
+      "fact": "Its name blends co-founder Tchilinghiryan's name with Bohnen, beans",
+      "factSource": "https://en.wikipedia.org/wiki/Tchibo"
     },
     {
       "id": "pricesde-22",
@@ -436,6 +516,22 @@
       "factSource": "https://en.wikipedia.org/wiki/M%C3%A4rklin"
     },
     {
+      "id": "pricesde-r28-32",
+      "label": "IKEA Poäng armchair",
+      "detail": "The springy bentwood armchair, with a beige cushion",
+      "value": 179,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://www.ikea.com/de/de/p/poaeng-sessel-schwarzbraun-gunnared-beige-s49501982/",
+      "calc": "IKEA Germany price, black-brown frame with Gunnared beige cushion, Nov 2026",
+      "fact": "Japan's Noboru Nakamura designed it; it first sold in 1976 as Poem",
+      "factSource": "https://en.wikipedia.org/wiki/Po%C3%A4ng"
+    },
+    {
       "id": "pricesde-r28-18",
       "label": "AirPods Pro 3",
       "detail": "Apple's noise-cancelling earbuds",
@@ -495,6 +591,22 @@
       "source": "https://blog.de.playstation.com/2026/03/27/neue-preisaenderungen-fuer-ps5-ps5-pro-und-playstation-portal-remote-player/",
       "fact": "Sony had sold 100 million PS5s by November 2026",
       "factSource": "https://en.wikipedia.org/wiki/PlayStation_5"
+    },
+    {
+      "id": "pricesde-r28-33",
+      "label": "Bosch washing machine",
+      "detail": "A Serie 4 front-loader that takes 8 kg of laundry",
+      "value": 739,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://www.bosch-home.com/de/de/product/waschen-trocknen/waschmaschinen/frontlader-waschmaschinen/WAN28272",
+      "calc": "Regular price in Bosch's own shop, model WAN28272, before a Black Weeks cart discount, Nov 2026",
+      "fact": "Bosch is 94% owned by a charity, the Robert Bosch Stiftung",
+      "factSource": "https://en.wikipedia.org/wiki/Robert_Bosch_GmbH"
     },
     {
       "id": "pricesde-42",

@@ -33,6 +33,23 @@
    "fact": "One flat fare covers every Translink service, however far you ride"
   },
   {
+   "id": "pricesau-r28-31",
+   "label": "Cadbury Dairy Milk bar",
+   "detail": "A 45 g bar of Cadbury's milk chocolate",
+   "value": 1.99,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2,
+    "au": 1
+   },
+   "source": "https://www.aldi.com.au/product/cadbury-dairy-milk-chocolate-bar-45g-000000000000767514",
+   "calc": "ALDI Australia shelf price, Nov 2026; may vary by store",
+   "fact": "Cadbury's Tasmanian factory is the biggest in the Southern Hemisphere",
+   "factSource": "https://en.wikipedia.org/wiki/Cadbury"
+  },
+  {
    "id": "pricesau-r28-2",
    "label": "Sydney light rail ride",
    "detail": "One adult Opal trip of up to 3 km at peak times",
@@ -65,6 +82,23 @@
    "fact": "Lets you travel anywhere on Perth's network for three hours"
   },
   {
+   "id": "pricesau-r28-32",
+   "label": "Weet-Bix",
+   "detail": "A 375 g box of Sanitarium's wheat breakfast biscuits",
+   "value": 3.99,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 1
+   },
+   "source": "https://www.aldi.com.au/product/sanitarium-weet-bix-375g-000000000000365527",
+   "calc": "ALDI Australia shelf price, Nov 2026; may vary by store",
+   "fact": "Its inventor later took the idea to England, where it became Weetabix",
+   "factSource": "https://en.wikipedia.org/wiki/Weet-Bix"
+  },
+  {
    "id": "pricesau-r28-4",
    "label": "Sydney train ride",
    "detail": "One adult Opal trip of up to 10 km at peak times",
@@ -80,6 +114,57 @@
    "calc": "peak Opal fare, Nov 2026; $3.03 off-peak",
    "fact": "Nearly all of Sydney's trains are double-deckers",
    "factSource": "https://en.wikipedia.org/wiki/Sydney_Trains"
+  },
+  {
+   "id": "pricesau-r28-33",
+   "label": "Tim Tams",
+   "detail": "A 200 g packet of Arnott's chocolate biscuits",
+   "value": 4.49,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 1
+   },
+   "source": "https://www.aldi.com.au/product/arnott-s-tim-tam-original-chocolate-biscuits-200g-000000000000366359",
+   "calc": "Tim Tam Original, ALDI Australia shelf price, Nov 2026; may vary by store",
+   "fact": "It is named after the horse that won the 1958 Kentucky Derby",
+   "factSource": "https://en.wikipedia.org/wiki/Tim_Tam"
+  },
+  {
+   "id": "pricesau-r28-34",
+   "label": "Granny Smith apples, 1 kg",
+   "detail": "A kilo of crisp green apples",
+   "value": 6.49,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1
+   },
+   "source": "https://www.aldi.com.au/product/no-brand-granny-smith-apples-1kg-000000000000380085",
+   "calc": "ALDI Australia shelf price, Nov 2026; may vary by store",
+   "fact": "It is named after Maria Ann Smith, who raised it near Sydney in 1868",
+   "factSource": "https://en.wikipedia.org/wiki/Granny_Smith"
+  },
+  {
+   "id": "pricesau-r28-35",
+   "label": "Vegemite",
+   "detail": "A 370 g jar of the dark yeast-extract spread",
+   "value": 7.19,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "au": 1
+   },
+   "source": "https://www.aldi.com.au/product/vegemite-vegemite-370g-000000000000370431",
+   "calc": "ALDI Australia shelf price, Nov 2026; may vary by store",
+   "fact": "From 1928 to 1935 it was sold under the name Parwill",
+   "factSource": "https://en.wikipedia.org/wiki/Vegemite"
   },
   {
    "id": "pricesau-r28-9",
@@ -114,6 +199,23 @@
    "calc": "Opal fare for ferry trips over 9 km, Nov 2026",
    "fact": "Paddle steamers were running to Manly by 1855",
    "factSource": "https://en.wikipedia.org/wiki/Manly_ferry_service"
+  },
+  {
+   "id": "pricesau-r28-36",
+   "label": "Milo",
+   "detail": "A 680 g tin of Nestlé's chocolate malt drink powder",
+   "value": 10.79,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 1
+   },
+   "source": "https://www.aldi.com.au/product/nestle-milo-680g-000000000000741580",
+   "calc": "ALDI Australia shelf price, Nov 2026; may vary by store",
+   "fact": "It was first launched at the 1934 Sydney Royal Easter Show",
+   "factSource": "https://en.wikipedia.org/wiki/Milo_(drink)"
   },
   {
    "id": "pricesau-19",
@@ -384,6 +486,23 @@
    "fact": "Fares are fixed until 31 March 2027"
   },
   {
+   "id": "pricesau-r28-37",
+   "label": "Dreamworld",
+   "detail": "One-day adult ticket to the Gold Coast theme park",
+   "value": 109.0,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 1
+   },
+   "source": "https://www.dreamworld.com.au/tickets",
+   "calc": "1 Day Flexible ticket, any open day within 12 months, Nov 2026; dated tickets from $99",
+   "fact": "Designers who had worked on Disneyland helped plan the park",
+   "factSource": "https://en.wikipedia.org/wiki/Dreamworld_(Australia)"
+  },
+  {
    "id": "pricesau-r28-18",
    "label": "Australia cricket shirt",
    "detail": "Men's one-day international replica jersey",
@@ -435,6 +554,23 @@
    "factSource": "https://en.wikipedia.org/wiki/Blundstone_Footwear"
   },
   {
+   "id": "pricesau-r28-38",
+   "label": "Sherrin AFL football",
+   "detail": "The official leather game ball of the AFL",
+   "value": 259.99,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 2
+   },
+   "source": "https://www.sherrin.com.au/collections/footballs-game-balls/products/official-game-ball-of-the-afl-red",
+   "calc": "Sherrin's own store, Nov 2026",
+   "fact": "Thomas Sherrin made the first one in 1880 while fixing a misshapen ball",
+   "factSource": "https://en.wikipedia.org/wiki/Sherrin"
+  },
+  {
    "id": "pricesau-r28-21",
    "label": "Sounds of Silence dinner",
    "detail": "Dinner under the stars facing Uluru, one adult",
@@ -466,6 +602,23 @@
    "source": "https://www.akubra.com.au/",
    "fact": "Akubra's bush hats are made of rabbit fur felt",
    "factSource": "https://en.wikipedia.org/wiki/Akubra"
+  },
+  {
+   "id": "pricesau-r28-39",
+   "label": "Weber Baby Q",
+   "detail": "Weber's small portable gas barbecue, Premium model",
+   "value": 399.0,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "au": 2
+   },
+   "source": "https://anz.weber.com/en-au/products/baby-q-q1200n-lpg-gas-bbq-midnight-black",
+   "calc": "Baby Q Premium (Q1200N), RRP, Nov 2026; $339.15 in the Black Friday sale",
+   "fact": "The first Weber grill was made from metal halves meant for buoys",
+   "factSource": "https://en.wikipedia.org/wiki/Weber_Inc."
   },
   {
    "id": "pricesau-r28-22",
@@ -665,6 +818,23 @@
    "calc": "Moonwatch Professional 42 mm, Nov 2026",
    "fact": "It was the first watch worn on the Moon, on Apollo 11",
    "factSource": "https://en.wikipedia.org/wiki/Omega_Speedmaster"
+  },
+  {
+   "id": "pricesau-r28-40",
+   "label": "Toyota HiLux",
+   "detail": "Toyota's ute, cheapest version, before on-road costs",
+   "value": 33990.0,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 3,
+    "au": 1
+   },
+   "source": "https://www.carexpert.com.au/car-news/2026-toyota-hilux-price-and-specs",
+   "calc": "WorkMate 4x2 manual single cab, before on-road costs; CarExpert, updated Jan 2026",
+   "fact": "Toyota says the name HiLux is short for High Luxury",
+   "factSource": "https://en.wikipedia.org/wiki/Toyota_Hilux"
   },
   {
    "id": "pricesau-54",

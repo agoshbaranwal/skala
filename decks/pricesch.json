@@ -18,6 +18,38 @@
  "added": "2026-11-27",
  "cards": [
   {
+   "id": "pricesch-r28-22",
+   "label": "Cervelat sausages",
+   "detail": "The Swiss barbecue favourite, a small pack at Aldi",
+   "value": 1.79,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://www.aldi-suisse.ch/de/produkt/saveurs-suisses-cervelas-000000000000288469",
+   "calc": "Aldi Suisse shelf price, 200 g pack, Nov 2026",
+   "fact": "About 160 million cervelats are made in Switzerland every year",
+   "factSource": "https://en.wikipedia.org/wiki/Cervelat"
+  },
+  {
+   "id": "pricesch-r28-23",
+   "label": "Coca-Cola bottle",
+   "detail": "Coca-Cola Original, 1.25 litres, at Aldi Suisse",
+   "value": 2.05,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.aldi-suisse.ch/de/produkt/coca-cola-original-000000000000202753",
+   "calc": "Aldi Suisse shelf price, Nov 2026",
+   "fact": "Its name comes from two early ingredients, coca leaves and kola nuts",
+   "factSource": "https://en.wikipedia.org/wiki/Coca-Cola"
+  },
+  {
    "id": "pricesch-r28-1",
    "label": "Ragusa bar",
    "detail": "Camille Bloch's praline-and-hazelnut chocolate bar, 100 g",
@@ -32,6 +64,22 @@
    "calc": "Maker's shop price, Nov 2026",
    "fact": "It was invented in 1942, when wartime chocolate was short",
    "factSource": "https://en.wikipedia.org/wiki/Camille_Bloch"
+  },
+  {
+   "id": "pricesch-r28-24",
+   "label": "Kägi fret minis",
+   "detail": "Chocolate-coated wafers from Toggenburg, a small bag",
+   "value": 3.95,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://www.aldi-suisse.ch/de/produkt/kaegi-fret-mini-classic-000000000597823001",
+   "calc": "Aldi Suisse shelf price, 128 g bag, Nov 2026",
+   "fact": "Marilyn Monroe was said to be a fan of the Kägi fret",
+   "factSource": "https://en.wikipedia.org/wiki/K%C3%A4gi_S%C3%B6hne"
   },
   {
    "id": "pricesch-r28-2",
@@ -66,6 +114,22 @@
    "factSource": "https://en.wikipedia.org/wiki/Trams_in_Z%C3%BCrich"
   },
   {
+   "id": "pricesch-r28-25",
+   "label": "Cappuccino in a café",
+   "detail": "One cappuccino in a café in German-speaking Switzerland",
+   "value": 5.37,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.bluewin.ch/en/news/cup-of-coffee-approaches-the-five-franc-mark-li.2976964",
+   "calc": "Average price in 2025 from the CafetierSuisse survey, reported 24 Nov 2025",
+   "fact": "It's named after the brown robes worn by Capuchin friars",
+   "factSource": "https://en.wikipedia.org/wiki/Cappuccino"
+  },
+  {
    "id": "pricesch-r28-4",
    "label": "Big Mac",
    "detail": "McDonald's signature burger, bought in Switzerland",
@@ -94,6 +158,22 @@
    },
    "source": "https://www.einstein-bern.ch/",
    "fact": "Einstein rented this flat from 1903 to 1905"
+  },
+  {
+   "id": "pricesch-r28-26",
+   "label": "Fondue moitié-moitié",
+   "detail": "Ready-to-melt Gruyère and Vacherin cheese mix, 800 g",
+   "value": 11.49,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://www.aldi-suisse.ch/de/produkt/saveurs-suisses-fondue-moitie-moitie-000000000000290155",
+   "calc": "Aldi Suisse winter range price, Nov 2026",
+   "fact": "The Swiss Cheese Union promoted it as the national dish in the 1930s",
+   "factSource": "https://en.wikipedia.org/wiki/Fondue"
   },
   {
    "id": "pricesch-12",
@@ -419,6 +499,22 @@
    "calc": "Club shop price, 2026/27 season",
    "fact": "Its home, St. Jakob-Park, is Switzerland's largest football venue",
    "factSource": "https://en.wikipedia.org/wiki/St._Jakob-Park"
+  },
+  {
+   "id": "pricesch-r28-27",
+   "label": "Matterhorn Glacier Paradise",
+   "detail": "Return cable car ride from Zermatt to the top station",
+   "value": 104,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.matterhornparadise.ch/ZBAG/13-trade/01-downloads/03-prospekte-broschueren/singleandreturntickets_2026.pdf",
+   "calc": "Adult return, Nov 2026 to Apr 2027 season",
+   "fact": "It's the highest place in Europe you can reach by cable car",
+   "factSource": "https://en.wikipedia.org/wiki/Klein_Matterhorn"
   },
   {
    "id": "pricesch-30",

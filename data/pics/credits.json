@@ -3647,11 +3647,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:2014_BMW.JPG"
  },
  "brandsde-41": {
-  "file": "Haribo_Sour_Streamer.jpg",
-  "author": "Jordano53",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Haribo_Sour_Streamer.jpg"
+  "file": "Oursons_gélatine_marché_Rouffignac.jpg",
+  "author": "Jebulon",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Oursons_g%C3%A9latine_march%C3%A9_Rouffignac.jpg"
  },
  "brandsde-42": {
   "file": "Braun-kronberg001.jpg",
@@ -3744,6 +3744,13 @@
   "licenceUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Brita_kettle.jpg"
  },
+ "brandsde-56": {
+  "file": "Jil_Sander_for_Uniqlo,_Spring-Summer_2011.jpg",
+  "author": "Mabalu",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jil_Sander_for_Uniqlo,_Spring-Summer_2011.jpg"
+ },
  "brandsde-57": {
   "file": "Favoriten_(Wien)_-_OBI_Baumarkt.JPG",
   "author": "C.Stadler/Bwag",
@@ -3785,6 +3792,13 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:20131001_herstal05.JPG"
+ },
+ "brandsde-62": {
+  "file": "FRITZ!Box_WLAN_3170_P1110247.jpg",
+  "author": "-stk",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:FRITZ!Box_WLAN_3170_P1110247.jpg"
  },
  "brandsde-63": {
   "file": "Fressnapf_Markt.JPG",
@@ -29728,6 +29742,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Riedel_Glas_4510.jpg"
  },
+ "pricesat-r28-11": {
+  "file": "The_Birkenstock_Outlet_in_SHIN_KONG_MITSUKOSHI_Taichung_Zhonggang.jpg",
+  "author": "Tbatb",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Birkenstock_Outlet_in_SHIN_KONG_MITSUKOSHI_Taichung_Zhonggang.jpg"
+ },
  "pricesat-r28-12": {
   "file": "Wien_-_Schloss_Augarten_(1).JPG",
   "author": "C.Stadler/Bwag",
@@ -29770,12 +29791,61 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Porsche_911_No_1000000,_70_Years_Porsche_Sports_Car,_Berlin_(1X7A3888).jpg"
  },
+ "pricesat-r28-18": {
+  "file": "Kaisersemmel-.jpg",
+  "author": "Kobako",
+  "licence": "CC BY-SA 2.5",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Kaisersemmel-.jpg"
+ },
+ "pricesat-r28-19": {
+  "file": "Berliner_Pfannkuchen_5.jpg",
+  "author": "Sebastian Koppehel",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Berliner_Pfannkuchen_5.jpg"
+ },
  "pricesat-r28-2": {
   "file": "Wien_-_Stephansdom_(1).JPG",
   "author": "C.Stadler/Bwag",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Wien_-_Stephansdom_(1).JPG"
+ },
+ "pricesat-r28-20": {
+  "file": "Glass_of_Milk_(33657535532).jpg",
+  "author": "NIAID",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Glass_of_Milk_(33657535532).jpg"
+ },
+ "pricesat-r28-21": {
+  "file": "Norwegian.open.sandwich-01.jpg",
+  "author": "by tuey",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Norwegian.open.sandwich-01.jpg"
+ },
+ "pricesat-r28-22": {
+  "file": "Schafbergbahn_Z13.jpg",
+  "author": "Tobias b köhler",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Schafbergbahn_Z13.jpg"
+ },
+ "pricesat-r28-23": {
+  "file": "Dirndl-2011.JPG",
+  "author": "Nemoralis",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dirndl-2011.JPG"
+ },
+ "pricesat-r28-24": {
+  "file": "Suzuki_Swift_(2024)_hybrid_DSC_6076.jpg",
+  "author": "Alexander-93",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_(2024)_hybrid_DSC_6076.jpg"
  },
  "pricesat-r28-3": {
   "file": "Bergisel_Ski-Jump_(32053673714).jpg",
@@ -29958,6 +30028,202 @@
   "licence": "CC0",
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Transperth_B-series_train_at_Thornlie_Station,_September_2026.jpg"
+ },
+ "pricesau-r28-10": {
+  "file": "Sydney_Ferry_Collaroy_1_-_Nov_2008.jpg",
+  "author": "Diliff",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sydney_Ferry_Collaroy_1_-_Nov_2008.jpg"
+ },
+ "pricesau-r28-13": {
+  "file": "Haighs_Easter_Bilby_Nicole_Kearney.jpg",
+  "author": "Nicole Kearney",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Haighs_Easter_Bilby_Nicole_Kearney.jpg"
+ },
+ "pricesau-r28-15": {
+  "file": "St_Anne’s_KeepCup.jpg",
+  "author": "Bellezzasolo",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:St_Anne%E2%80%99s_KeepCup.jpg"
+ },
+ "pricesau-r28-16": {
+  "file": "(1)Market_Street_Sydney.jpg",
+  "author": "Sardaka",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:(1)Market_Street_Sydney.jpg"
+ },
+ "pricesau-r28-17": {
+  "file": "Acuario_De_Sydney,_Australia_-_panoramio.jpg",
+  "author": "Nelson Pérez",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Acuario_De_Sydney,_Australia_-_panoramio.jpg"
+ },
+ "pricesau-r28-2": {
+  "file": "Inner_West_Light_Rail_passing_above_the_CBD_and_South_East_Light_Rail_20180412.jpg",
+  "author": "Gareth Edwards",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Inner_West_Light_Rail_passing_above_the_CBD_and_South_East_Light_Rail_20180412.jpg"
+ },
+ "pricesau-r28-20": {
+  "file": "AustralianElasticSidedBoots.JPG",
+  "author": "User AYArktos on en.wikipedia",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:AustralianElasticSidedBoots.JPG"
+ },
+ "pricesau-r28-21": {
+  "file": "Petermann_Ranges_(AU),_Uluru-Kata_Tjuta_National_Park,_Uluru,_Kuniya_Walk_--_2019_--_3615.jpg",
+  "author": "Dietmar Rabich",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Petermann_Ranges_(AU),_Uluru-Kata_Tjuta_National_Park,_Uluru,_Kuniya_Walk_--_2019_--_3615.jpg"
+ },
+ "pricesau-r28-22": {
+  "file": "AirPods_Pro_1_und_2_im_Lade-Behälter.jpg",
+  "author": "Burkhard Mücke",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:AirPods_Pro_1_und_2_im_Lade-Beh%C3%A4lter.jpg"
+ },
+ "pricesau-r28-24": {
+  "file": "RM_Williams_store_in_the_Canberra_Centre_January_2023.jpg",
+  "author": "Nick-D",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:RM_Williams_store_in_the_Canberra_Centre_January_2023.jpg"
+ },
+ "pricesau-r28-25": {
+  "file": "Nintendo_Switch_2_Joy-Con_2_Blue_and_Orange.jpg",
+  "author": "Crisco 1492",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_Joy-Con_2_Blue_and_Orange.jpg"
+ },
+ "pricesau-r28-26": {
+  "file": "Rip_Curl,_Westfield_Carousel,_January_2019.jpg",
+  "author": "Samuel Wiki",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Rip_Curl,_Westfield_Carousel,_January_2019.jpg"
+ },
+ "pricesau-r28-27": {
+  "file": "Breville.jpg",
+  "author": "Smoth 007 from Christchurch, New Zealand",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Breville.jpg"
+ },
+ "pricesau-r28-28": {
+  "file": "Thermomix_2014.jpg",
+  "author": "Jan Hagelskamp1",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Thermomix_2014.jpg"
+ },
+ "pricesau-r28-29": {
+  "file": "OMEGA-Speedmaster-Professional-Front.jpg",
+  "author": "Torsten Bolten",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:OMEGA-Speedmaster-Professional-Front.jpg"
+ },
+ "pricesau-r28-30": {
+  "file": "Great_Wall_Pao_001.jpg",
+  "author": "Jengtingchen",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Great_Wall_Pao_001.jpg"
+ },
+ "pricesau-r28-31": {
+  "file": "Cadbury-Dairy-Milk-Caramel-Bar.jpg",
+  "author": "Evan-Amos",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Cadbury-Dairy-Milk-Caramel-Bar.jpg"
+ },
+ "pricesau-r28-32": {
+  "file": "Look_at_Me,_Mate,_Eating_Weet-Bix.jpg",
+  "author": "Alan Levine",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Look_at_Me,_Mate,_Eating_Weet-Bix.jpg"
+ },
+ "pricesau-r28-33": {
+  "file": "Tim_Tams.jpg",
+  "author": "Bilby",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tim_Tams.jpg"
+ },
+ "pricesau-r28-34": {
+  "file": "Golden_Delicious,_SweeTango,_Granny_Smith,_and_Gala_apples_3.JPG",
+  "author": "Dllu",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Golden_Delicious,_SweeTango,_Granny_Smith,_and_Gala_apples_3.JPG"
+ },
+ "pricesau-r28-35": {
+  "file": "Vegemite_and_jelly.jpg",
+  "author": "Hughessd01",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vegemite_and_jelly.jpg"
+ },
+ "pricesau-r28-36": {
+  "file": "Australian_milo.jpg",
+  "author": "Monkeyblue 03:04, 19 May 2007 (UTC)",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Australian_milo.jpg"
+ },
+ "pricesau-r28-37": {
+  "file": "BuzzSaw_at_Dreamworld.jpg",
+  "author": "Andi Ryan from Townsville, Australia",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:BuzzSaw_at_Dreamworld.jpg"
+ },
+ "pricesau-r28-38": {
+  "file": "Sherrin_Lyrebird_Full_Size_ball,_taken_2014.jpg",
+  "author": "Joshua Ryan",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Sherrin_Lyrebird_Full_Size_ball,_taken_2014.jpg"
+ },
+ "pricesau-r28-39": {
+  "file": "Weber_Grill_Restaurant_-_Schaumburg.jpg",
+  "author": "Jauerback",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Weber_Grill_Restaurant_-_Schaumburg.jpg"
+ },
+ "pricesau-r28-4": {
+  "file": "Sydney_Trains_B_Set_(20231004).jpg",
+  "author": "Takeshi Aida",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sydney_Trains_B_Set_(20231004).jpg"
+ },
+ "pricesau-r28-40": {
+  "file": "Toyota_HiLux_FCEV_Prototype,_IAA_2024,_Hanover_(P1200041).jpg",
+  "author": "Matti Blume",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Toyota_HiLux_FCEV_Prototype,_IAA_2024,_Hanover_(P1200041).jpg"
+ },
+ "pricesau-r28-9": {
+  "file": "Big_Mac_hamburger.jpg",
+  "author": "Evan-Amos",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Big_Mac_hamburger.jpg"
  },
  "pricesbe-17": {
   "file": "Brussel_-_Zandstraat_20_-_Belgisch_Stripcentrum_in_het_voormalig_Waucquez-warenhuis_(1903_door_Victor_Horta)_20230826.jpg",
@@ -30260,6 +30526,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Webysther_20190304134707_-_Museu_Catavento.jpg"
  },
+ "pricesbr-15": {
+  "file": "Eduardo_Kobra,_Chocolate_Factory_of_Cacau_Show,_Itapevi,_São_Paulo,_Brazil.jpg",
+  "author": "Giorgioglobe",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Eduardo_Kobra,_Chocolate_Factory_of_Cacau_Show,_Itapevi,_S%C3%A3o_Paulo,_Brazil.jpg"
+ },
  "pricesbr-18": {
   "file": "Estádio_do_Pacaembu_entrance-2007-10-02.jpg",
   "author": "https://www.flickr.com/people/marilaneborges/",
@@ -30316,12 +30589,26 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:AirPods_Pro_3_with_case.jpg"
  },
+ "pricesbr-49": {
+  "file": "Vestel,_IFA_2018,_Berlin_(P1070201).jpg",
+  "author": "Matti Blume",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vestel,_IFA_2018,_Berlin_(P1070201).jpg"
+ },
  "pricesbr-5": {
   "file": "Ana_rosa_metro_station,_São_Paulo,_Brazil.jpg",
   "author": "Wilfredor",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Ana_rosa_metro_station,_S%C3%A3o_Paulo,_Brazil.jpg"
+ },
+ "pricesbr-50": {
+  "file": "Apple_Watch_Sport.jpg",
+  "author": "thomersch",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Apple_Watch_Sport.jpg"
  },
  "pricesbr-51": {
   "file": "Black_and_white_Playstation_5_base_edition_with_controller.png",
@@ -30512,6 +30799,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Carrinho_de_Sorvete_no_Parque_Trianon_em_2025.jpg"
  },
+ "pricesbr-r28-9": {
+  "file": "Coca-Cola_peach_280ml_bottle-front_PNr°0880.jpg",
+  "author": "D-Kuru",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Coca-Cola_peach_280ml_bottle-front_PNr%C2%B00880.jpg"
+ },
  "pricesca-10": {
   "file": "S200_CTrain_leaving_City_Hall_Station_(cropped).jpg",
   "author": "Zeekakboos",
@@ -30644,6 +30938,195 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Arriere-gare_Berri-UQAM_Metro_de_Montreal.jpg"
+ },
+ "pricesca-r28-1": {
+  "file": "Persea_americana_fruit_2.JPG",
+  "author": "B.navez",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Persea_americana_fruit_2.JPG"
+ },
+ "pricesca-r28-10": {
+  "file": "Bacon_strips.jpg",
+  "author": "Didriks from Cambridge, MA, USA",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bacon_strips.jpg"
+ },
+ "pricesca-r28-11": {
+  "file": "Milk_Bag.jpg",
+  "author": "Arielinson",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Milk_Bag.jpg"
+ },
+ "pricesca-r28-12": {
+  "file": "Roasted_chicken_leg_piece-MB20.jpg",
+  "author": "Rajeeb Dutta",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Roasted_chicken_leg_piece-MB20.jpg"
+ },
+ "pricesca-r28-13": {
+  "file": "Big_Mac_hamburger.jpg",
+  "author": "Evan-Amos",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Big_Mac_hamburger.jpg"
+ },
+ "pricesca-r28-14": {
+  "file": "Roasted_coffee_beans.jpg",
+  "author": "MarkSweep",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans.jpg"
+ },
+ "pricesca-r28-15": {
+  "file": "Oliven_V1.jpg",
+  "author": "Poyraz 72",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Oliven_V1.jpg"
+ },
+ "pricesca-r28-16": {
+  "file": "Mosaicultures_Quebec_2022_-_372.jpg",
+  "author": "Jeangagnon",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mosaicultures_Quebec_2022_-_372.jpg"
+ },
+ "pricesca-r28-2": {
+  "file": "Bananas_on_black_background_02.jpg",
+  "author": "Krzysztof Golik",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bananas_on_black_background_02.jpg"
+ },
+ "pricesca-r28-20": {
+  "file": "WarMuseum2022.jpg",
+  "author": "Harleyd613",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:WarMuseum2022.jpg"
+ },
+ "pricesca-r28-21": {
+  "file": "CanadianMuseumofNature2010-05-19.JPG",
+  "author": "RealGrouchy",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:CanadianMuseumofNature2010-05-19.JPG"
+ },
+ "pricesca-r28-23": {
+  "file": "Butchart_Gardens_At_Night.jpg",
+  "author": "Gah4",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Butchart_Gardens_At_Night.jpg"
+ },
+ "pricesca-r28-24": {
+  "file": "Roots3175Hwy7East3.jpg",
+  "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Roots3175Hwy7East3.jpg"
+ },
+ "pricesca-r28-25": {
+  "file": "Tilley_hat.jpg",
+  "author": "Dana Beveridge",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tilley_hat.jpg"
+ },
+ "pricesca-r28-26": {
+  "file": "Herschel_Supply_Co._backpack.jpg",
+  "author": "Alberto Ziveri",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Herschel_Supply_Co._backpack.jpg"
+ },
+ "pricesca-r28-28": {
+  "file": "Five_Lemons_on_lemon_tree,_Burj_Bhalaike.jpg",
+  "author": "Kuldeepburjbhalaike",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Five_Lemons_on_lemon_tree,_Burj_Bhalaike.jpg"
+ },
+ "pricesca-r28-3": {
+  "file": "Sugar_2xmacro.jpg",
+  "author": "Lauri Andler (Phantom)",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Sugar_2xmacro.jpg"
+ },
+ "pricesca-r28-30": {
+  "file": "A_Toronto_Ferry_-a.jpg",
+  "author": "Robert Lesser from Toronto, Canada",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_Toronto_Ferry_-a.jpg"
+ },
+ "pricesca-r28-31": {
+  "file": "2021-11-26_02_BC_Ferries_MV_QUEEN_OF_SURREY_-_IMO_7902221.jpg",
+  "author": "Gordon Leggett",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2021-11-26_02_BC_Ferries_MV_QUEEN_OF_SURREY_-_IMO_7902221.jpg"
+ },
+ "pricesca-r28-32": {
+  "file": "AirPods_Pro_1_und_2_im_Lade-Behälter.jpg",
+  "author": "Burkhard Mücke",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:AirPods_Pro_1_und_2_im_Lade-Beh%C3%A4lter.jpg"
+ },
+ "pricesca-r28-33": {
+  "file": "IPad_11_(A16).png",
+  "author": "Ernekst",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:IPad_11_(A16).png"
+ },
+ "pricesca-r28-34": {
+  "file": "2023_Hyundai_Elantra_Limited_in_Silver,_front_left,_04-04-2026.jpg",
+  "author": "Cutlass",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:2023_Hyundai_Elantra_Limited_in_Silver,_front_left,_04-04-2026.jpg"
+ },
+ "pricesca-r28-35": {
+  "file": "2025_Toyota_RAV4_Hybrid_Z_Prototype.jpg",
+  "author": "TTTNIS",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:2025_Toyota_RAV4_Hybrid_Z_Prototype.jpg"
+ },
+ "pricesca-r28-4": {
+  "file": "Fresh_made_bread_05.jpg",
+  "author": "FranHogan",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fresh_made_bread_05.jpg"
+ },
+ "pricesca-r28-6": {
+  "file": "Egg_cartons_with_chicken_eggs_03.jpg",
+  "author": "Krzysztof Golik",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Egg_cartons_with_chicken_eggs_03.jpg"
+ },
+ "pricesca-r28-8": {
+  "file": "2023_Masło_w_maselniczce.jpg",
+  "author": "Jacek Halicki",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2023_Mas%C5%82o_w_maselniczce.jpg"
+ },
+ "pricesca-r28-9": {
+  "file": "2020-03-24_20_57_22_An_open_jar_of_Skippy_Creamy_Peanut_Butter_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg",
+  "author": "Famartin",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2020-03-24_20_57_22_An_open_jar_of_Skippy_Creamy_Peanut_Butter_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg"
  },
  "pricesch-12": {
   "file": "2026-04-26_-_Landesmuseum_Zürich_Schweiz.jpg",
@@ -30785,6 +31268,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Albert_einstein_house_bern.JPG"
  },
+ "pricesch-r28-1": {
+  "file": "Courtelary_-_Emballages_de_chocolats_au_musée_de_la_chocolaterie_Camille_Bloch_-_4.jpg",
+  "author": "This illustration was made by Peter Potrowl. Please credit this with : © Peter Potrowl in the immediate vicinity of the ",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Courtelary_-_Emballages_de_chocolats_au_mus%C3%A9e_de_la_chocolaterie_Camille_Bloch_-_4.jpg"
+ },
  "pricesch-r28-10": {
   "file": "Manoir_de_Ban_-_Corsier-sur-Vevey_02.jpg",
   "author": "Llez",
@@ -30841,6 +31331,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
   "page": "https://commons.wikimedia.org/wiki/File:CH_Landwasser_2.jpg"
  },
+ "pricesch-r28-18": {
+  "file": "Products_Duromatic,_Hotpan_and_Cookware.jpg",
+  "author": "Kuhn Rikon",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Products_Duromatic,_Hotpan_and_Cookware.jpg"
+ },
  "pricesch-r28-19": {
   "file": "Mammut,_OutDoor_2018,_Friedrichshafen_(1X7A0204).jpg",
   "author": "Matti Blume",
@@ -30868,6 +31365,48 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_(NX4,_SWB)_Facelift_IMG_2344.jpg"
+ },
+ "pricesch-r28-22": {
+  "file": "Cervelas_2.jpg",
+  "author": "Popo le Chien",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cervelas_2.jpg"
+ },
+ "pricesch-r28-23": {
+  "file": "Coca-Cola_peach_280ml_bottle-front_PNr°0880.jpg",
+  "author": "D-Kuru",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Coca-Cola_peach_280ml_bottle-front_PNr%C2%B00880.jpg"
+ },
+ "pricesch-r28-24": {
+  "file": "Kägi-fret_split.jpg",
+  "author": "Bodo",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:K%C3%A4gi-fret_split.jpg"
+ },
+ "pricesch-r28-25": {
+  "file": "Cappuccino_in_original.jpg",
+  "author": "Vee Satayamas",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cappuccino_in_original.jpg"
+ },
+ "pricesch-r28-26": {
+  "file": "Fondue_dish.jpg",
+  "author": "Juliano Mendes",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fondue_dish.jpg"
+ },
+ "pricesch-r28-27": {
+  "file": "CH.VS.Zermatt_2019-12-27_Klein-Matterhorn_6918_16x9-R_5K.jpg",
+  "author": "Roy Egloff",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:CH.VS.Zermatt_2019-12-27_Klein-Matterhorn_6918_16x9-R_5K.jpg"
  },
  "pricesch-r28-3": {
   "file": "Be_6-8_Bombardier_Flexity_Tram_(55028550404).jpg",
@@ -31162,6 +31701,55 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W465_DSC_8927.jpg"
+ },
+ "pricesde-r28-27": {
+  "file": "Coca-Cola_peach_280ml_bottle-front_PNr°0880.jpg",
+  "author": "D-Kuru",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Coca-Cola_peach_280ml_bottle-front_PNr%C2%B00880.jpg"
+ },
+ "pricesde-r28-28": {
+  "file": "2023_Toffifee_(1).jpg",
+  "author": "Jacek Halicki",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2023_Toffifee_(1).jpg"
+ },
+ "pricesde-r28-29": {
+  "file": "2023_Wafle_waniliowe_Wawel_bez_dodatku_cukru_(2).jpg",
+  "author": "Jacek Halicki",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2023_Wafle_waniliowe_Wawel_bez_dodatku_cukru_(2).jpg"
+ },
+ "pricesde-r28-30": {
+  "file": "Wuppertal_-_Lampenfieber_06c_ies.jpg",
+  "author": "Frank Vincentz",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Wuppertal_-_Lampenfieber_06c_ies.jpg"
+ },
+ "pricesde-r28-31": {
+  "file": "\"Ich_brauche_Koffein^^\"_-_panoramio.jpg",
+  "author": "Andreas Geick",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%22Ich_brauche_Koffein%5E%5E%22_-_panoramio.jpg"
+ },
+ "pricesde-r28-32": {
+  "file": "At_Tenerife_2023_1606.jpg",
+  "author": "Photograph by Mike Peel (www.mikepeel.net).",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:At_Tenerife_2023_1606.jpg"
+ },
+ "pricesde-r28-33": {
+  "file": "Drum_of_a_washing_machine_(Bosch_Maxx_WFO_2440).jpg",
+  "author": "Petar Milošević",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Drum_of_a_washing_machine_(Bosch_Maxx_WFO_2440).jpg"
  },
  "pricesde-r28-4": {
   "file": "Zwei_Doener_Kebab.JPG",
