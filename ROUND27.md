@@ -414,3 +414,11 @@ limit) and a notification on your turn; Party screen needs a TV page (`/tv`) tha
 - **Pictures on with the release (his STOP 2 pick 6):** `PICS_FROM` is now 26 Nov, so everyone gets pictures from this
   release (he moved his post). round26_pics reads the date from the code; its planted mistake is now "pictures never come
   on by themselves" (caught). The final full runs are made with pictures on, as players will see it.
+- **Final checks (pictures on, as players will see it):** main suite 2,754 of 2,755 (the one, round10, measured a drawn
+  card's icon on a category that now shows a photo: it measures a category without a cover now, 36 of 36 alone); phone
+  suite 2,200 of 2,209: three were the practice checks reading the last game's hand under load (they wait for the new deal
+  now) and six were rules written for the drawings (Rush cards alike, white frames), which now run with Pictures off; both
+  parts rerun clean. Planted mistakes: 217 of 217 over the round, and round10's three again after its change. Unit tests
+  125 of 125. Pictures: `tools/pics.py verify` re-read all 4,142 on Commons, nothing to look at. Store pictures remade
+  (with pictures on, never a celebrity's face: the tool shows a day whose puzzle isn't about people); Desktop store
+  text updated (six ways, "No ads of our own", the Play ads question noted for him). Android bundle rebuilt and signed.
