@@ -21,25 +21,25 @@ test("a challenge link says the score and the category", async () => {
   const r = await hit("/go?c=" + code([7, "normal", [["height", 60, "1.2.3"]]]));
   assert.equal(r.code, 200);
   assert.match(r.body, /<title>Can you beat 7\?<\/title>/);
-  assert.match(r.body, /og:description" content="Height puzzle"/);
+  assert.match(r.body, /og:description" content="Height trivia"/);
   assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/api\/og\?k=beat&amp;cat=height&amp;s=7"/);
   assert.match(r.body, /<base href="\/">/);
 });
-// His words, 11 Nov 2026: "this game isn't a trivia ... Just write Box office puzzle or something similar".
+// His words, 11 Nov 2026: "this game isn't a trivia ... Just write Box office puzzle"; reversed 26 Nov 2026 (his pick "Trivia everywhere").
 test("an invite to play together says what you'd play, who sent it and the mode, with a picture of the two of you", async () => {
   const r = await hit("/go?room=abc234&m=rush&cat=height&n=Asha");
-  assert.match(r.body, /<title>Height puzzle: who gets more right\?<\/title>/);
+  assert.match(r.body, /<title>Height trivia: who gets more right\?<\/title>/);
   assert.match(r.body, /og:description" content="Asha invited you · Rush"/);
   assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/api\/og\?m=rush&amp;cat=height&amp;n=Asha&amp;v=1"/);
-  assert.match((await hit("/go?room=abc234&m=classic&cat=all")).body, /<title>World Tour puzzle: who gets more right\?<\/title>[\s\S]*og:description" content="Rank"/);
-  assert.match((await hit("/go?room=abc234&m=tot&cat=all&n=Asha")).body, /<title>Mixed puzzle: who gets more right\?<\/title>[\s\S]*Asha invited you · Rush/);
+  assert.match((await hit("/go?room=abc234&m=classic&cat=all")).body, /<title>World Tour trivia: who gets more right\?<\/title>[\s\S]*og:description" content="Rank"/);
+  assert.match((await hit("/go?room=abc234&m=tot&cat=all&n=Asha")).body, /<title>Mixed trivia: who gets more right\?<\/title>[\s\S]*Asha invited you · Rush/);
 });
 test("a link shared from another language speaks that language, with a picture that has no words", async () => {
   const W = require("../api/i18n.json"), de = W.de;
   if (!de) return; // before the languages are built
   const r = await hit("/go?room=abc234&m=classic&cat=height&n=Asha&hl=de");
   const esc = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  assert.ok(r.body.includes(esc(de.ui["{game} puzzle: who gets more right?"].replace("{game}", de.decks.height))), "title");
+  assert.ok(r.body.includes(esc(de.ui["{game} trivia: who gets more right?"].replace("{game}", de.decks.height))), "title");
   assert.ok(r.body.includes(esc(de.ui["{name} invited you"].replace("{name}", "Asha"))), "who");
   assert.match(r.body, /og:image" content="https:\/\/triviw\.vercel\.app\/api\/og\?[^"]*hl=de/);
   assert.match((await hit("/go?room=abc234&m=classic&cat=height&n=Asha&hl=xx")).body, /Asha invited you · Rank/);
@@ -48,19 +48,19 @@ test("a link shared from another language speaks that language, with a picture t
 // good, is relevant, and is easily comprehensible": today's link names the category and the sender's score.
 test("today's link names the category and the score, with the category's picture", async () => {
   const r = (await hit("/go?p=today&cat=boxoffice&s=7")).body;
-  assert.match(r, /<title>Worldwide box office puzzle<\/title>/);
+  assert.match(r, /<title>Worldwide box office trivia<\/title>/);
   assert.match(r, /og:description" content="Today&#39;s puzzle · 7 of 8 · Can you beat it\?"|og:description" content="Today's puzzle · 7 of 8 · Can you beat it\?"/);
   assert.match(r, /og:image" content="https:\/\/triviw\.vercel\.app\/api\/og\?k=today&amp;cat=boxoffice&amp;s=7"/);
-  assert.match((await hit("/go?p=today&cat=height&s=14&m=rush")).body, /<title>Height puzzle · Rush<\/title>[\s\S]*14 right · Can you beat it\?/);
+  assert.match((await hit("/go?p=today&cat=height&s=14&m=rush")).body, /<title>Height trivia · Rush<\/title>[\s\S]*14 right · Can you beat it\?/);
   assert.match((await hit("/go?p=today&cat=nothing&s=7")).body, /<title>Today&#39;s puzzle<\/title>|<title>Today's puzzle<\/title>/);
 });
 test("today's link, Know me with a name, Settle it, Rush, and an old two-card link", async () => {
   assert.match((await hit("/go?p=today")).body, /Today's puzzle/);
   assert.match((await hit("/go?k=foods&o=01234&n=Asha")).body, /How well do you know Asha\?/);
   assert.match((await hit("/go?debate=abc")).body, /Settle it/);
-  assert.match((await hit("/go?rush=123&s=31&cat=boxoffice")).body, /Can you beat 31\?[\s\S]*Worldwide box office puzzle · Rush/);
+  assert.match((await hit("/go?rush=123&s=31&cat=boxoffice")).body, /Can you beat 31\?[\s\S]*Worldwide box office trivia · Rush/);
   // Before 11 Nov 2026 the two cards had no clock: that score isn't one to beat in Rush.
-  assert.match((await hit("/go?tot=123&s=4&cat=all")).body, /<title>Rush<\/title>[\s\S]*Mixed puzzle · Rush/);
+  assert.match((await hit("/go?tot=123&s=4&cat=all")).body, /<title>Rush<\/title>[\s\S]*Mixed trivia · Rush/);
 });
 // Round 18: the friend games' links named nothing in a chat (Blind rank, its opinions half, a quiz, a call).
 test("a quiz and a call each say what they are, with who sent it; an old Blind rank link gets the plain preview", async () => {

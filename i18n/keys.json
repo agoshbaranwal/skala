@@ -18,7 +18,7 @@
   "key": "{a} of {b} points",
   "kind": "text",
   "uses": [
-   "ui.js:1932 if (x.m === \"call\") return x.pts !== undefined ? tx(\"{a} of {b} points\", { a: x.pts, b: x.most }) : \"\";",
+   "ui.js:1933 if (x.m === \"call\") return x.pts !== undefined ? tx(\"{a} of {b} points\", { a: x.pts, b: x.most }) : \"\";",
    "party.js:390 const result = [tx(\"Call it: {q}\", { q: qOf(d) }), pts ? tx(\"{a} of {b} points\", { a: total, b: d.most }) + \" \" + callSquare"
   ]
  },
@@ -34,7 +34,7 @@
   "key": "{cats}, {n} tiles",
   "kind": "text",
   "uses": [
-   "ui.js:1570 h(\"p\", { text: tx(\"{cats}, {n} tiles\", { cats: plural(this.decks.length, \"category"
+   "ui.js:1571 h(\"p\", { text: tx(\"{cats}, {n} tiles\", { cats: plural(this.decks.length, \"category"
   ]
  },
  {
@@ -48,7 +48,7 @@
   "key": "{drag} to where it belongs, or click a +",
   "kind": "rich",
   "uses": [
-   "ui.js:3819 step(1, wide ? rich(\"{drag} to where it belongs, or click a +\", { drag: strong(tx(\"Drag the tile\")) }) :"
+   "ui.js:3820 step(1, wide ? rich(\"{drag} to where it belongs, or click a +\", { drag: strong(tx(\"Drag the tile\")) }) :"
   ]
  },
  {
@@ -59,17 +59,17 @@
   ]
  },
  {
-  "key": "{game} puzzle",
+  "key": "{game} trivia",
   "kind": "text",
   "uses": [
-   "friends.js:472 { return deck === \"all\" && mode !== \"classic\" ? tx(\"Mixed puzzle\") : tx(\"{game} puzzle\", { game: this.roomDeckName(mode, deck) }); }"
+   "friends.js:472 { return deck === \"all\" && mode !== \"classic\" ? tx(\"Mixed trivia\") : tx(\"{game} trivia\", { game: this.roomDeckName(mode, deck) }); }"
   ]
  },
  {
-  "key": "{game} puzzle: who gets more right?",
+  "key": "{game} trivia: who gets more right?",
   "kind": "text",
   "uses": [
-   "friends.js:40 l\" && mode !== \"classic\" ? tx(\"Mixed puzzle: who gets more right?\") : tx(\"{game} puzzle: who gets more right?\", { game: this.roomDeckName(mode, deck) }); }"
+   "friends.js:40 l\" && mode !== \"classic\" ? tx(\"Mixed trivia: who gets more right?\") : tx(\"{game} trivia: who gets more right?\", { game: this.roomDeckName(mode, deck) }); }"
   ]
  },
  {
@@ -91,7 +91,7 @@
   "key": "{lives} left",
   "kind": "text",
   "uses": [
-   "ui.js:2333 this.heartBox.setAttribute(\"aria-label\", tx(\"{lives} left\", { lives: plural(g.lives, \"life\", \"lives\") }"
+   "ui.js:2334 this.heartBox.setAttribute(\"aria-label\", tx(\"{lives} left\", { lives: plural(g.lives, \"life\", \"lives\") }"
   ]
  },
  {
@@ -141,44 +141,44 @@
   "key": "{n} in a row",
   "kind": "text",
   "uses": [
-   "ui.js:2012 h(\"b\", { class: \"v\", text: b.m === \"classic\" ? tx(\"{n} in a row\", { n: b.n }) : tx(\"{n} right\", { n: b.n }) }",
-   "ui.js:2353 refill(this.streakEl, rich(\"{n} in a row\", { n: h(\"b\", { text: String(g.streak) }) }"
+   "ui.js:2013 h(\"b\", { class: \"v\", text: b.m === \"classic\" ? tx(\"{n} in a row\", { n: b.n }) : tx(\"{n} right\", { n: b.n }) }",
+   "ui.js:2354 refill(this.streakEl, rich(\"{n} in a row\", { n: h(\"b\", { text: String(g.streak) }) }"
   ]
  },
  {
   "key": "{n} in a row for bronze",
   "kind": "text",
   "uses": [
-   "ui.js:3335 ext[1] === \"silver\" ? tx(\"{n} in a row for silver\", { n: next[0] }) : tx(\"{n} in a row for bronze\", { n: next[0] })) : tx(\"Gold on {deck}\", { d"
+   "ui.js:3336 ext[1] === \"silver\" ? tx(\"{n} in a row for silver\", { n: next[0] }) : tx(\"{n} in a row for bronze\", { n: next[0] })) : tx(\"Gold on {deck}\", { d"
   ]
  },
  {
   "key": "{n} in a row for gold",
   "kind": "text",
   "uses": [
-   "ui.js:3335 const nextWords = next ? (next[1] === \"gold\" ? tx(\"{n} in a row for gold\", { n: next[0] }) : next[1] === \"silver\" ? tx"
+   "ui.js:3336 const nextWords = next ? (next[1] === \"gold\" ? tx(\"{n} in a row for gold\", { n: next[0] }) : next[1] === \"silver\" ? tx"
   ]
  },
  {
   "key": "{n} in a row for silver",
   "kind": "text",
   "uses": [
-   "ui.js:3335 tx(\"{n} in a row for gold\", { n: next[0] }) : next[1] === \"silver\" ? tx(\"{n} in a row for silver\", { n: next[0] }) : tx(\"{n} in a row for bron"
+   "ui.js:3336 tx(\"{n} in a row for gold\", { n: next[0] }) : next[1] === \"silver\" ? tx(\"{n} in a row for silver\", { n: next[0] }) : tx(\"{n} in a row for bron"
   ]
  },
  {
   "key": "{n} in a row, your best is {best}",
   "kind": "text",
   "uses": [
-   "ui.js:3275 else if (mode === \"classic\" && g.bestStreak) words.push(tx(\"{n} in a row, your best is {best}\", { n: g.bestStreak, best: best }));"
+   "ui.js:3276 else if (mode === \"classic\" && g.bestStreak) words.push(tx(\"{n} in a row, your best is {best}\", { n: g.bestStreak, best: best }));"
   ]
  },
  {
   "key": "{n} in a row!",
   "kind": "text",
   "uses": [
-   "ui.js:3163 const badge = h(\"span\", { class: \"ru-burst\", text: tx(\"{n} in a row!\", { n: n }), style: \"left:\" + left + \"px;bott",
-   "ui.js:3167 this.say(tx(\"{n} in a row!\", { n: n }));"
+   "ui.js:3164 const badge = h(\"span\", { class: \"ru-burst\", text: tx(\"{n} in a row!\", { n: n }), style: \"left:\" + left + \"px;bott",
+   "ui.js:3168 this.say(tx(\"{n} in a row!\", { n: n }));"
   ]
  },
  {
@@ -235,7 +235,7 @@
   "kind": "text",
   "uses": [
    "ui.js:1175 const score = result ? (result.mode === \"rush\" ? tx(\"{n} right\", { n: result.score }) : tx(\"{a} of {b}\", { a",
-   "ui.js:1612 inner, h(\"span\", { class: \"res\" }, h(\"b\", { text: r.mode === \"rush\" ? tx(\"{n} right\", { n: r.score }) : tx(\"{a} of {b}\", { a: r.s"
+   "ui.js:1613 inner, h(\"span\", { class: \"res\" }, h(\"b\", { text: r.mode === \"rush\" ? tx(\"{n} right\", { n: r.score }) : tx(\"{a} of {b}\", { a: r.s"
   ]
  },
  {
@@ -264,7 +264,7 @@
   "key": "{n}-day streak",
   "kind": "text",
   "uses": [
-   "ui.js:3432 nd ? stand.label || stand.line : \"\", streakN >= 2 ? \"\\ud83d\\udd25 \" + tx(\"{n}-day streak\", { n: streakN }) : \"\"].filter(Boolean);",
+   "ui.js:3433 nd ? stand.label || stand.line : \"\", streakN >= 2 ? \"\\ud83d\\udd25 \" + tx(\"{n}-day streak\", { n: streakN }) : \"\"].filter(Boolean);",
    "more.js:758 \"aria-label\": tx(\"{n}-day streak\", { n: s.n }) + \", \" + this.streakLine(), onc"
   ]
  },
@@ -364,7 +364,7 @@
   "key": "{name} won",
   "kind": "text",
   "uses": [
-   "ui.js:1934 o === \"me\" ? tx(\"You won\") : x.ro === \"tie\" ? tx(\"A tie for first\") : tx(\"{name} won\", { name: x.ro });",
+   "ui.js:1935 o === \"me\" ? tx(\"You won\") : x.ro === \"tie\" ? tx(\"A tie for first\") : tx(\"{name} won\", { name: x.ro });",
    "friends.js:477 ength > 1) return leaders.some((p) => p.me) ? tx(\"A tie for first\") : tx(\"{name} won\", { name: leaders.map((p) => p.name)[0] });"
   ]
  },
@@ -372,14 +372,14 @@
   "key": "{name}, {top} at the top",
   "kind": "text",
   "uses": [
-   "ui.js:2307 is.board = h(\"div\", { class: \"ru-board\", role: \"group\", \"aria-label\": tx(\"{name}, {top} at the top\", { name: d.name, top: d.top || tx(\"Highest\")"
+   "ui.js:2308 is.board = h(\"div\", { class: \"ru-board\", role: \"group\", \"aria-label\": tx(\"{name}, {top} at the top\", { name: d.name, top: d.top || tx(\"Highest\")"
   ]
  },
  {
   "key": "{name}'s {what}",
   "kind": "text",
   "uses": [
-   "ui.js:1907 st l = later().findList && later().findList(x.li); return l && x.nm ? tx(\"{name}'s {what}\", { name: x.nm, what: l.what }) : tx(\"Know me"
+   "ui.js:1908 st l = later().findList && later().findList(x.li); return l && x.nm ? tx(\"{name}'s {what}\", { name: x.nm, what: l.what }) : tx(\"Know me"
   ]
  },
  {
@@ -416,7 +416,7 @@
   "key": "{pull} and let go where it belongs, or tap a +",
   "kind": "rich",
   "uses": [
-   "ui.js:3819 e it belongs, or click a +\", { drag: strong(tx(\"Drag the tile\")) }) : rich(\"{pull} and let go where it belongs, or tap a +\", { pull: strong(tx(\"Pull the tile up\")) })"
+   "ui.js:3820 e it belongs, or click a +\", { drag: strong(tx(\"Drag the tile\")) }) : rich(\"{pull} and let go where it belongs, or tap a +\", { pull: strong(tx(\"Pull the tile up\")) })"
   ]
  },
  {
@@ -430,22 +430,22 @@
   "key": "{tap} on the path to read about it",
   "kind": "rich",
   "uses": [
-   "ui.js:3822 step(4, wide ? rich(\"{tap} on the path to read about it\", { tap: strong(tx(\"Click a tile\")) }) : ri",
-   "ui.js:3822 on the path to read about it\", { tap: strong(tx(\"Click a tile\")) }) : rich(\"{tap} on the path to read about it\", { tap: strong(tx(\"Tap a tile\")) }))),"
+   "ui.js:3823 step(4, wide ? rich(\"{tap} on the path to read about it\", { tap: strong(tx(\"Click a tile\")) }) : ri",
+   "ui.js:3823 on the path to read about it\", { tap: strong(tx(\"Click a tile\")) }) : rich(\"{tap} on the path to read about it\", { tap: strong(tx(\"Tap a tile\")) }))),"
   ]
  },
  {
   "key": "{top} goes at the top",
   "kind": "rich",
   "uses": [
-   "ui.js:3820 step(2, rich(\"{top} goes at the top\", { top: strong(top) })),"
+   "ui.js:3821 step(2, rich(\"{top} goes at the top\", { top: strong(top) })),"
   ]
  },
  {
   "key": "{wrong} costs a heart",
   "kind": "rich",
   "uses": [
-   "ui.js:3821 step(3, rich(\"{wrong} costs a heart\", { wrong: strong(tx(\"A wrong tile\")) })),"
+   "ui.js:3822 step(3, rich(\"{wrong} costs a heart\", { wrong: strong(tx(\"A wrong tile\")) })),"
   ]
  },
  {
@@ -518,15 +518,15 @@
   "key": "A friend challenged you",
   "kind": "text",
   "uses": [
-   "ui.js:2261 h(\"span\", { class: \"ru-chip\", text: tx(\"A friend challenged you\") }),"
+   "ui.js:2262 h(\"span\", { class: \"ru-chip\", text: tx(\"A friend challenged you\") }),"
   ]
  },
  {
   "key": "A hard one: {n}% of today's players got {score} or fewer",
   "kind": "text",
   "uses": [
-   "ui.js:3409 line = tx(\"A hard one: {n}% of today's players got {score} or fewer\", { n: company, score: score });",
-   "ui.js:3410 (\"div\", { class: \"ru-stand hard\" }, h(\"p\", { class: \"ru-standline\" }, rich(\"A hard one: {n}% of today's players got {score} or fewer\", { n: h(\"b\", { text: String(company) }), s"
+   "ui.js:3410 line = tx(\"A hard one: {n}% of today's players got {score} or fewer\", { n: company, score: score });",
+   "ui.js:3411 (\"div\", { class: \"ru-stand hard\" }, h(\"p\", { class: \"ru-standline\" }, rich(\"A hard one: {n}% of today's players got {score} or fewer\", { n: h(\"b\", { text: String(company) }), s"
   ]
  },
  {
@@ -561,7 +561,7 @@
   "key": "A tie for first",
   "kind": "text",
   "uses": [
-   "ui.js:1934 if (x.ro) return x.ro === \"me\" ? tx(\"You won\") : x.ro === \"tie\" ? tx(\"A tie for first\") : tx(\"{name} won\", { name: x.ro });",
+   "ui.js:1935 if (x.ro) return x.ro === \"me\" ? tx(\"You won\") : x.ro === \"tie\" ? tx(\"A tie for first\") : tx(\"{name} won\", { name: x.ro });",
    "friends.js:477 if (leaders.length > 1) return leaders.some((p) => p.me) ? tx(\"A tie for first\") : tx(\"{name} won\", { name: leaders.map((p)"
   ]
  },
@@ -570,6 +570,13 @@
   "kind": "text",
   "uses": [
    "more.js:188 ? tx(\"You beat your friend's {n}!\", { n: given }) : score === given ? tx(\"A tie with your friend on {n}\", { n: given }) : tx(\"Your friend got {n}\", {"
+  ]
+ },
+ {
+  "key": "A trivia game where you put things in order",
+  "kind": "text",
+  "uses": [
+   "ui.js:1570 h(\"p\", { text: tx(\"A trivia game where you put things in order\") }),"
   ]
  },
  {
@@ -605,7 +612,7 @@
   "key": "A wrong tile",
   "kind": "text",
   "uses": [
-   "ui.js:3821 step(3, rich(\"{wrong} costs a heart\", { wrong: strong(tx(\"A wrong tile\")) })),"
+   "ui.js:3822 step(3, rich(\"{wrong} costs a heart\", { wrong: strong(tx(\"A wrong tile\")) })),"
   ]
  },
  {
@@ -733,8 +740,8 @@
   "key": "All@@history",
   "kind": "text",
   "uses": [
-   "ui.js:2035 er\", role: \"group\", \"aria-label\": tx(\"Games@@history\") }, chip(\"all\", tx(\"All@@history\")), chip(\"solo\", tx(\"Solo\")), chip(\"friends\",",
-   "ui.js:2141 div\", { class: \"ru-hfilter ru-rvfilter\", role: \"group\" }, chip(\"all\", tx(\"All@@history\"), items.length), chip(\"missed\", tx(\"Missed\")"
+   "ui.js:2036 er\", role: \"group\", \"aria-label\": tx(\"Games@@history\") }, chip(\"all\", tx(\"All@@history\")), chip(\"solo\", tx(\"Solo\")), chip(\"friends\",",
+   "ui.js:2142 div\", { class: \"ru-hfilter ru-rvfilter\", role: \"group\" }, chip(\"all\", tx(\"All@@history\"), items.length), chip(\"missed\", tx(\"Missed\")"
   ]
  },
  {
@@ -770,8 +777,8 @@
   "key": "Automatic",
   "kind": "text",
   "uses": [
-   "ui.js:3638 row(\"auto\", tx(\"Automatic\"), auto ? this.countryName(auto) : null), lis",
-   "ui.js:3654 , { class: \"now\" }, h(\"span\", { text: here ? this.countryName(here) : tx(\"Automatic\") })), icon(PATH.next, 18, \"currentColor\", 2."
+   "ui.js:3639 row(\"auto\", tx(\"Automatic\"), auto ? this.countryName(auto) : null), lis",
+   "ui.js:3655 , { class: \"now\" }, h(\"span\", { text: here ? this.countryName(here) : tx(\"Automatic\") })), icon(PATH.next, 18, \"currentColor\", 2."
   ]
  },
  {
@@ -800,14 +807,14 @@
   "key": "Back to History",
   "kind": "text",
   "uses": [
-   "ui.js:3288 : mode === \"practice\" ? button(\" ru-btn-primary\", tx(\"Back to History\"), \"notebook-back\", () => this.notebook(\"prac"
+   "ui.js:3289 : mode === \"practice\" ? button(\" ru-btn-primary\", tx(\"Back to History\"), \"notebook-back\", () => this.notebook(\"prac"
   ]
  },
  {
   "key": "Back to results",
   "kind": "text",
   "uses": [
-   "ui.js:3346 Children(h(\"button\", { class: \"ru-btn ru-back\", type: \"button\", text: tx(\"Back to results\"), \"data-act\": \"back\","
+   "ui.js:3347 Children(h(\"button\", { class: \"ru-btn ru-back\", type: \"button\", text: tx(\"Back to results\"), \"data-act\": \"back\","
   ]
  },
  {
@@ -835,8 +842,8 @@
   "key": "Best",
   "kind": "text",
   "uses": [
-   "ui.js:1965 best ? h(\"span\", { class: \"ru-hbadge\", text: tx(\"Best\") }) : x.md ? h(\"span\", { class: \"ru-hbadge m",
-   "ui.js:2117 this.histResult(x) }), holds ? h(\"span\", { class: \"ru-hbadge\", text: tx(\"Best\") }) : x.md ? h(\"span\", { class: \"ru-hbadge m"
+   "ui.js:1966 best ? h(\"span\", { class: \"ru-hbadge\", text: tx(\"Best\") }) : x.md ? h(\"span\", { class: \"ru-hbadge m",
+   "ui.js:2118 this.histResult(x) }), holds ? h(\"span\", { class: \"ru-hbadge\", text: tx(\"Best\") }) : x.md ? h(\"span\", { class: \"ru-hbadge m"
   ]
  },
  {
@@ -850,7 +857,7 @@
   "key": "Best {n}",
   "kind": "text",
   "uses": [
-   "ui.js:3338 h(\"span\", { text: tx(\"Best {n}\", { n: best }) + \" · \" + LEVEL_NAMES[this.lvl"
+   "ui.js:3339 h(\"span\", { text: tx(\"Best {n}\", { n: best }) + \" · \" + LEVEL_NAMES[this.lvl"
   ]
  },
  {
@@ -921,15 +928,15 @@
   "key": "Best run",
   "kind": "text",
   "uses": [
-   "ui.js:2119 ean).length), stat(tx(\"Missed\"), ms.filter((ok) => !ok).length), stat(tx(\"Best run\"), bestRun)));"
+   "ui.js:2120 ean).length), stat(tx(\"Missed\"), ms.filter((ok) => !ok).length), stat(tx(\"Best run\"), bestRun)));"
   ]
  },
  {
   "key": "Best run: {n} in a row",
   "kind": "text",
   "uses": [
-   "ui.js:3276 else if (mode === \"daily\" && !perfect && g.bestStreak > 1) words.push(tx(\"Best run: {n} in a row\", { n: g.bestStreak }));",
-   "ui.js:3432 const tail = [word, rush && bestRun >= 3 ? tx(\"Best run: {n} in a row\", { n: bestRun }) : \"\", stand ? stand.label |"
+   "ui.js:3277 else if (mode === \"daily\" && !perfect && g.bestStreak > 1) words.push(tx(\"Best run: {n} in a row\", { n: g.bestStreak }));",
+   "ui.js:3433 const tail = [word, rush && bestRun >= 3 ? tx(\"Best run: {n} in a row\", { n: bestRun }) : \"\", stand ? stand.label |"
   ]
  },
  {
@@ -964,8 +971,8 @@
   "key": "Better than {n}% of today's players",
   "kind": "text",
   "uses": [
-   "ui.js:3405 line = tx(\"Better than {n}% of today's players\", { n: better });",
-   "ui.js:3407 h(\"p\", { class: \"ru-standline\" }, rich(\"Better than {n}% of today's players\", { n: h(\"b\", { text: String(better) }) }))"
+   "ui.js:3406 line = tx(\"Better than {n}% of today's players\", { n: better });",
+   "ui.js:3408 h(\"p\", { class: \"ru-standline\" }, rich(\"Better than {n}% of today's players\", { n: h(\"b\", { text: String(better) }) }))"
   ]
  },
  {
@@ -986,7 +993,7 @@
   "key": "Blind rank",
   "kind": "text",
   "uses": [
-   "ui.js:1920 else if (x.m === \"blind\") { parts.push(tx(\"Blind rank\")); if (LEVEL_NAMES[x.l]) parts.push(LEVEL_NA"
+   "ui.js:1921 else if (x.m === \"blind\") { parts.push(tx(\"Blind rank\")); if (LEVEL_NAMES[x.l]) parts.push(LEVEL_NA"
   ]
  },
  {
@@ -1051,8 +1058,8 @@
   "key": "Call it",
   "kind": "text",
   "uses": [
-   "ui.js:1909 l\") return (x.ev && later().eventQ && later().eventQ(x.cc)) || x.q || tx(\"Call it\"); // an event's question in today's language",
-   "ui.js:1916 if (x.m === \"call\") { parts.push(tx(\"Call it\")); parts.push(timeOf(x.t)); return parts.joi"
+   "ui.js:1910 l\") return (x.ev && later().eventQ && later().eventQ(x.cc)) || x.q || tx(\"Call it\"); // an event's question in today's language",
+   "ui.js:1917 if (x.m === \"call\") { parts.push(tx(\"Call it\")); parts.push(timeOf(x.t)); return parts.joi"
   ]
  },
  {
@@ -1127,22 +1134,22 @@
   "key": "Can you beat {n}?",
   "kind": "text",
   "uses": [
-   "ui.js:2262 h(\"h3\", { id: \"ru-chal-title\", text: tx(\"Can you beat {n}?\", { n: c.score }) }),"
+   "ui.js:2263 h(\"h3\", { id: \"ru-chal-title\", text: tx(\"Can you beat {n}?\", { n: c.score }) }),"
   ]
  },
  {
   "key": "Can you beat it?",
   "kind": "text",
   "uses": [
-   "ui.js:3437 ask: tx(\"Can you beat it?\"), standing: stand ? stand.label || stand.lin"
+   "ui.js:3438 ask: tx(\"Can you beat it?\"), standing: stand ? stand.label || stand.lin"
   ]
  },
  {
   "key": "Can you beat me?",
   "kind": "text",
   "uses": [
-   "ui.js:3451 , score: tx(\"{n} right\", { n: score }), marks: list, link: link, ask: tx(\"Can you beat me?\"), askShort: tx(\"Can you beat me?\"),",
-   "ui.js:3451 e }), marks: list, link: link, ask: tx(\"Can you beat me?\"), askShort: tx(\"Can you beat me?\"),"
+   "ui.js:3452 , score: tx(\"{n} right\", { n: score }), marks: list, link: link, ask: tx(\"Can you beat me?\"), askShort: tx(\"Can you beat me?\"),",
+   "ui.js:3452 e }), marks: list, link: link, ask: tx(\"Can you beat me?\"), askShort: tx(\"Can you beat me?\"),"
   ]
  },
  {
@@ -1164,7 +1171,7 @@
   "key": "Cancel",
   "kind": "text",
   "uses": [
-   "ui.js:1583 on\", { class: \"ru-btn\", type: \"button\", \"data-act\": \"reset-no\", text: tx(\"Cancel\") });",
+   "ui.js:1584 on\", { class: \"ru-btn\", type: \"button\", \"data-act\": \"reset-no\", text: tx(\"Cancel\") });",
    "more.js:1906 h(\"button\", { class: \"ru-btn ru-btn-plain\", type: \"button\", text: tx(\"Cancel\"), onclick: () => close() })));"
   ]
  },
@@ -1210,7 +1217,7 @@
   "key": "Challenge",
   "kind": "text",
   "uses": [
-   "ui.js:3306 mode === \"classic\" || (tour && !given) ? shareBtn(\"\", tx(\"Challenge\")) : null,",
+   "ui.js:3307 mode === \"classic\" || (tour && !given) ? shareBtn(\"\", tx(\"Challenge\")) : null,",
    "more.js:396 : [given !== null ? tx(\"Challenge back\") : tx(\"Challenge\"), (e) => this.shareText(text + \"\\n\" + tx(\"Ca"
   ]
  },
@@ -1218,7 +1225,7 @@
   "key": "Challenge back",
   "kind": "text",
   "uses": [
-   "ui.js:3289 : given ? shareBtn(\" ru-btn-primary\", tx(\"Challenge back\"))",
+   "ui.js:3290 : given ? shareBtn(\" ru-btn-primary\", tx(\"Challenge back\"))",
    "more.js:396 : [given !== null ? tx(\"Challenge back\") : tx(\"Challenge\"), (e) => this.shareText(te"
   ]
  },
@@ -1276,7 +1283,7 @@
   "key": "Clean stop, one heart back",
   "kind": "text",
   "uses": [
-   "ui.js:2202 t.at > 0 && clean && this.tourHealed ? h(\"p\", { text: tx(\"Clean stop, one heart back\") }) : null,"
+   "ui.js:2203 t.at > 0 && clean && this.tourHealed ? h(\"p\", { text: tx(\"Clean stop, one heart back\") }) : null,"
   ]
  },
  {
@@ -1290,7 +1297,7 @@
   "key": "Click a tile",
   "kind": "text",
   "uses": [
-   "ui.js:3822 ep(4, wide ? rich(\"{tap} on the path to read about it\", { tap: strong(tx(\"Click a tile\")) }) : rich(\"{tap} on the path to read about"
+   "ui.js:3823 ep(4, wide ? rich(\"{tap} on the path to read about it\", { tap: strong(tx(\"Click a tile\")) }) : rich(\"{tap} on the path to read about"
   ]
  },
  {
@@ -1356,7 +1363,7 @@
   "kind": "text",
   "uses": [
    "ui.js:1180 ru-btn-primary\", type: \"button\", \"data-play\": \"daily\", text: going ? tx(\"Continue\") : tx(\"Play\"),",
-   "ui.js:1613 true, { day: day }) }, inner, h(\"span\", { class: \"go\", text: going ? tx(\"Continue\") : tx(\"Play\") })));"
+   "ui.js:1614 true, { day: day }) }, inner, h(\"span\", { class: \"go\", text: going ? tx(\"Continue\") : tx(\"Play\") })));"
   ]
  },
  {
@@ -1385,23 +1392,23 @@
   "key": "Copied",
   "kind": "text",
   "uses": [
-   "ui.js:3542 await navigator.clipboard.writeText(text); went(); btn.textContent = tx(\"Copied\"); setTimeout(() => { btn.textContent = old;",
-   "ui.js:3798 t; try { await navigator.clipboard.writeText(text()); b.textContent = tx(\"Copied\"); } catch (err) { b.textContent = tx(\"Couldn"
+   "ui.js:3543 await navigator.clipboard.writeText(text); went(); btn.textContent = tx(\"Copied\"); setTimeout(() => { btn.textContent = old;",
+   "ui.js:3799 t; try { await navigator.clipboard.writeText(text()); b.textContent = tx(\"Copied\"); } catch (err) { b.textContent = tx(\"Couldn"
   ]
  },
  {
   "key": "Copy the report",
   "kind": "text",
   "uses": [
-   "ui.js:3797 { class: \"ru-link\", type: \"button\", \"data-act\": \"copy-report\", text: tx(\"Copy the report\"),"
+   "ui.js:3798 { class: \"ru-link\", type: \"button\", \"data-act\": \"copy-report\", text: tx(\"Copy the report\"),"
   ]
  },
  {
   "key": "Correct",
   "kind": "text",
   "uses": [
-   "ui.js:2831 if (this.st.get(\"facts\", true) === false) { this.say(correct ? tx(\"Correct\") : tx(\"Wrong\")); return; } // his setting: t",
-   "ui.js:3134 this.say((res.correct ? tx(\"Correct\") : tx(\"Wrong\")) + \". \" + entry.card.label +"
+   "ui.js:2832 if (this.st.get(\"facts\", true) === false) { this.say(correct ? tx(\"Correct\") : tx(\"Wrong\")); return; } // his setting: t",
+   "ui.js:3135 this.say((res.correct ? tx(\"Correct\") : tx(\"Wrong\")) + \". \" + entry.card.label +"
   ]
  },
  {
@@ -1416,7 +1423,7 @@
   "key": "Couldn't copy",
   "kind": "text",
   "uses": [
-   "ui.js:3798 ext()); b.textContent = tx(\"Copied\"); } catch (err) { b.textContent = tx(\"Couldn't copy\"); } } }));",
+   "ui.js:3799 ext()); b.textContent = tx(\"Copied\"); } catch (err) { b.textContent = tx(\"Couldn't copy\"); } } }));",
    "more.js:70 show(copied ? tx(\"Copied\") : tx(\"Couldn't copy\"));"
   ]
  },
@@ -1424,7 +1431,7 @@
   "key": "Couldn't share",
   "kind": "text",
   "uses": [
-   "ui.js:3569 try { await copied(); } catch (e) { btn.textContent = tx(\"Couldn't share\"); setTimeout(() => { btn.textContent = old;"
+   "ui.js:3570 try { await copied(); } catch (e) { btn.textContent = tx(\"Couldn't share\"); setTimeout(() => { btn.textContent = old;"
   ]
  },
  {
@@ -1478,7 +1485,7 @@
   "key": "Delete all your progress?",
   "kind": "text",
   "uses": [
-   "ui.js:1585 h(\"h3\", { id: \"ru-reset-title\", text: tx(\"Delete all your progress?\") }),"
+   "ui.js:1586 h(\"h3\", { id: \"ru-reset-title\", text: tx(\"Delete all your progress?\") }),"
   ]
  },
  {
@@ -1493,7 +1500,7 @@
   "key": "Delete my progress",
   "kind": "text",
   "uses": [
-   "ui.js:1582 ru-btn ru-btn-danger\", type: \"button\", \"data-act\": \"reset-yes\", text: tx(\"Delete my progress\") });"
+   "ui.js:1583 ru-btn ru-btn-danger\", type: \"button\", \"data-act\": \"reset-yes\", text: tx(\"Delete my progress\") });"
   ]
  },
  {
@@ -1530,7 +1537,7 @@
   "kind": "text",
   "uses": [
    "ui.js:857 set(\"level\", l); drawLvls(); this.recolour(e.currentTarget); this.say(tx(\"Difficulty: {level}\", { level: LEVEL_NAMES[l] })); } },",
-   "ui.js:2297 ull : h(\"span\", { class: \"ru-title-level\", role: \"img\", \"aria-label\": tx(\"Difficulty: {level}\", { level: LEVEL_NAMES[this.lvl] }), title: L"
+   "ui.js:2298 ull : h(\"span\", { class: \"ru-title-level\", role: \"img\", \"aria-label\": tx(\"Difficulty: {level}\", { level: LEVEL_NAMES[this.lvl] }), title: L"
   ]
  },
  {
@@ -1611,14 +1618,14 @@
   "key": "drag it onto the path, or use the arrow keys and Enter",
   "kind": "text",
   "uses": [
-   "ui.js:2804 , \" : \"\") + (missed ? tx(\"you missed this one before\") + \", \" : \"\") + tx(\"drag it onto the path, or use the arrow keys and Enter\") },"
+   "ui.js:2805 , \" : \"\") + (missed ? tx(\"you missed this one before\") + \", \" : \"\") + tx(\"drag it onto the path, or use the arrow keys and Enter\") },"
   ]
  },
  {
   "key": "Drag the tile",
   "kind": "text",
   "uses": [
-   "ui.js:3819 ide ? rich(\"{drag} to where it belongs, or click a +\", { drag: strong(tx(\"Drag the tile\")) }) : rich(\"{pull} and let go where it belo"
+   "ui.js:3820 ide ? rich(\"{drag} to where it belongs, or click a +\", { drag: strong(tx(\"Drag the tile\")) }) : rich(\"{pull} and let go where it belo"
   ]
  },
  {
@@ -1639,7 +1646,7 @@
   "key": "Earlier",
   "kind": "text",
   "uses": [
-   "ui.js:2060 id); if (c) (rest[dk.id] = rest[dk.id] || { dk: dk, cards: [], when: tx(\"Earlier\"), key: \"earlier-\" + dk.id }).cards.push(c);"
+   "ui.js:2061 id); if (c) (rest[dk.id] = rest[dk.id] || { dk: dk, cards: [], when: tx(\"Earlier\"), key: \"earlier-\" + dk.id }).cards.push(c);"
   ]
  },
  {
@@ -1653,7 +1660,7 @@
   "key": "Easy starts a new game",
   "kind": "text",
   "uses": [
-   "ui.js:3717 div\", { class: \"ru-setwarn\" }, h(\"span\", { text: pending === \"easy\" ? tx(\"Easy starts a new game\") : pending === \"hard\" ? tx(\"Hard starts a ne"
+   "ui.js:3718 div\", { class: \"ru-setwarn\" }, h(\"span\", { text: pending === \"easy\" ? tx(\"Easy starts a new game\") : pending === \"hard\" ? tx(\"Hard starts a ne"
   ]
  },
  {
@@ -1674,7 +1681,7 @@
   "key": "Email the report",
   "kind": "text",
   "uses": [
-   "ui.js:3779 btn ru-btn-primary\", type: \"button\", \"data-act\": \"send-report\", text: tx(\"Email the report\"), disabled: true });"
+   "ui.js:3780 btn ru-btn-primary\", type: \"button\", \"data-act\": \"send-report\", text: tx(\"Email the report\"), disabled: true });"
   ]
  },
  {
@@ -1718,7 +1725,7 @@
   "key": "Every number comes from a public source, mostly Wikipedia",
   "kind": "text",
   "uses": [
-   "ui.js:1571 h(\"p\", { text: tx(\"Every number comes from a public source, mostly Wikipedia\") }),"
+   "ui.js:1572 h(\"p\", { text: tx(\"Every number comes from a public source, mostly Wikipedia\") }),"
   ]
  },
  {
@@ -1781,15 +1788,15 @@
   "key": "Excellent",
   "kind": "text",
   "uses": [
-   "ui.js:3430 tx(\"Perfect\") : !rush && r.length >= 8 && r.score === r.length - 1 ? tx(\"Excellent\") : \"\";"
+   "ui.js:3431 tx(\"Perfect\") : !rush && r.length >= 8 && r.score === r.length - 1 ? tx(\"Excellent\") : \"\";"
   ]
  },
  {
   "key": "Exit",
   "kind": "text",
   "uses": [
-   "ui.js:2293 class: \"ru-plain\", type: \"button\", \"data-act\": \"exit\", \"aria-label\": tx(\"Exit\"), title: tx(\"Exit\"), onclick: () => { if (th",
-   "ui.js:2293 type: \"button\", \"data-act\": \"exit\", \"aria-label\": tx(\"Exit\"), title: tx(\"Exit\"), onclick: () => { if (this.roomQuit) this.r"
+   "ui.js:2294 class: \"ru-plain\", type: \"button\", \"data-act\": \"exit\", \"aria-label\": tx(\"Exit\"), title: tx(\"Exit\"), onclick: () => { if (th",
+   "ui.js:2294 type: \"button\", \"data-act\": \"exit\", \"aria-label\": tx(\"Exit\"), title: tx(\"Exit\"), onclick: () => { if (this.roomQuit) this.r"
   ]
  },
  {
@@ -1852,7 +1859,7 @@
   "key": "Film mode",
   "kind": "text",
   "uses": [
-   "ui.js:3725 this.el.dataset.state === \"tot\" ? sw(\"film\", tx(\"Film mode\"), this.st.get(\"film\", false) === true, () =>"
+   "ui.js:3726 this.el.dataset.state === \"tot\" ? sw(\"film\", tx(\"Film mode\"), this.st.get(\"film\", false) === true, () =>"
   ]
  },
  {
@@ -1895,8 +1902,8 @@
   "key": "First stop: {deck}",
   "kind": "text",
   "uses": [
-   "ui.js:2200 p-title\", text: t.at ? tx(\"Next stop: {deck}\", { deck: deck.name }) : tx(\"First stop: {deck}\", { deck: deck.name }) }),",
-   "ui.js:2207 this.say(t.at ? tx(\"Next stop: {deck}\", { deck: deck.name }) : tx(\"First stop: {deck}\", { deck: deck.name }));"
+   "ui.js:2201 p-title\", text: t.at ? tx(\"Next stop: {deck}\", { deck: deck.name }) : tx(\"First stop: {deck}\", { deck: deck.name }) }),",
+   "ui.js:2208 this.say(t.at ? tx(\"Next stop: {deck}\", { deck: deck.name }) : tx(\"First stop: {deck}\", { deck: deck.name }));"
   ]
  },
  {
@@ -2060,7 +2067,7 @@
   "key": "game|games",
   "kind": "plural",
   "uses": [
-   "ui.js:2025 h(\"span\", { class: \"v\", text: plural(w.games, \"game\", \"games\") + (w.pct === null ? \"\" : \"",
+   "ui.js:2026 h(\"span\", { class: \"v\", text: plural(w.games, \"game\", \"games\") + (w.pct === null ? \"\" : \"",
    "more.js:700 on {name}: {games}, {pct} placed right\", { name: this.o.title, games: plural(w.games, \"game\", \"games\"), pct: pct });"
   ]
  },
@@ -2076,8 +2083,8 @@
   "key": "Games@@history",
   "kind": "text",
   "uses": [
-   "ui.js:2035 length ? h(\"div\", { class: \"ru-hfilter\", role: \"group\", \"aria-label\": tx(\"Games@@history\") }, chip(\"all\", tx(\"All@@history\")), chip(\"s",
-   "ui.js:2073 ria-selected\": String(which === \"games\"), \"data-ntab\": \"games\", text: tx(\"Games@@history\"), onclick: () => this.notebook(\"games\") }),"
+   "ui.js:2036 length ? h(\"div\", { class: \"ru-hfilter\", role: \"group\", \"aria-label\": tx(\"Games@@history\") }, chip(\"all\", tx(\"All@@history\")), chip(\"s",
+   "ui.js:2074 ria-selected\": String(which === \"games\"), \"data-ntab\": \"games\", text: tx(\"Games@@history\"), onclick: () => this.notebook(\"games\") }),"
   ]
  },
  {
@@ -2105,7 +2112,7 @@
   "key": "Gold on {deck}",
   "kind": "text",
   "uses": [
-   "ui.js:3335 \", { n: next[0] }) : tx(\"{n} in a row for bronze\", { n: next[0] })) : tx(\"Gold on {deck}\", { deck: deck.name });"
+   "ui.js:3336 \", { n: next[0] }) : tx(\"{n} in a row for bronze\", { n: next[0] })) : tx(\"Gold on {deck}\", { deck: deck.name });"
   ]
  },
  {
@@ -2113,7 +2120,7 @@
   "kind": "text",
   "uses": [
    "ui.js:1518 utton\", { class: \"ru-btn\", type: \"button\", \"data-act\": \"dl-ok\", text: tx(\"Got it\"), onclick: () => { this.st.set(\"dlAsked\", \"s",
-   "ui.js:3815 const got = h(\"button\", { class: \"ru-btn\", type: \"button\", text: tx(\"Got it\"), onclick: () => close() });"
+   "ui.js:3816 const got = h(\"button\", { class: \"ru-btn\", type: \"button\", text: tx(\"Got it\"), onclick: () => close() });"
   ]
  },
  {
@@ -2127,7 +2134,7 @@
   "key": "Hard starts a new game",
   "kind": "text",
   "uses": [
-   "ui.js:3717 ding === \"easy\" ? tx(\"Easy starts a new game\") : pending === \"hard\" ? tx(\"Hard starts a new game\") : tx(\"Medium starts a new game\") }), h(\"but"
+   "ui.js:3718 ding === \"easy\" ? tx(\"Easy starts a new game\") : pending === \"hard\" ? tx(\"Hard starts a new game\") : tx(\"Medium starts a new game\") }), h(\"but"
   ]
  },
  {
@@ -2148,7 +2155,7 @@
   "key": "High@@volume",
   "kind": "text",
   "uses": [
-   "ui.js:3684 Color\", 2.4)], [1, tx(\"Low@@volume\")], [2, tx(\"Medium@@volume\")], [3, tx(\"High@@volume\")]], this.volume(), (v) => { this.setVolume(v"
+   "ui.js:3685 Color\", 2.4)], [1, tx(\"Low@@volume\")], [2, tx(\"Medium@@volume\")], [3, tx(\"High@@volume\")]], this.volume(), (v) => { this.setVolume(v"
   ]
  },
  {
@@ -2162,8 +2169,8 @@
   "key": "Highest",
   "kind": "text",
   "uses": [
-   "ui.js:2307 -label\": tx(\"{name}, {top} at the top\", { name: d.name, top: d.top || tx(\"Highest\") }), \"data-top\": \"true\", \"data-end\": \"true\",",
-   "ui.js:2310 6\", 15, \"currentColor\", 3.2)), h(\"span\", { class: \"w\", text: d.top || tx(\"Highest\") })),"
+   "ui.js:2308 -label\": tx(\"{name}, {top} at the top\", { name: d.name, top: d.top || tx(\"Highest\") }), \"data-top\": \"true\", \"data-end\": \"true\",",
+   "ui.js:2311 6\", 15, \"currentColor\", 3.2)), h(\"span\", { class: \"w\", text: d.top || tx(\"Highest\") })),"
   ]
  },
  {
@@ -2178,7 +2185,7 @@
   "kind": "text",
   "uses": [
    "ui.js:672 tab(\"learned\", tx(\"History@@tab\"), PATH.history, () => this.notebook(), waiti",
-   "ui.js:2069 header\", { class: \"ru-top\" }, h(\"h1\", { class: \"ru-page-title\", text: tx(\"History@@tab\") })),"
+   "ui.js:2070 header\", { class: \"ru-top\" }, h(\"h1\", { class: \"ru-page-title\", text: tx(\"History@@tab\") })),"
   ]
  },
  {
@@ -2192,7 +2199,7 @@
   "key": "Home",
   "kind": "text",
   "uses": [
-   "ui.js:3309 button(\"\", tx(\"Home\"), \"home\", () => this.home()))),",
+   "ui.js:3310 button(\"\", tx(\"Home\"), \"home\", () => this.home()))),",
    "more.js:167 iew ? button(\"\", tx(\"Review\"), \"review\", o.review) : null, button(\"\", tx(\"Home\"), \"home\", () => this.home()))),"
   ]
  },
@@ -2339,7 +2346,7 @@
   "key": "in {time}",
   "kind": "text",
   "uses": [
-   "ui.js:3300 { class: \"ru-next\" }, rich(\"Next one {when}\", { when: h(\"b\", { text: tx(\"in {time}\", { time: hoursLeft(E.msToNextDay()) }) }) })"
+   "ui.js:3301 { class: \"ru-next\" }, rich(\"Next one {when}\", { when: h(\"b\", { text: tx(\"in {time}\", { time: hoursLeft(E.msToNextDay()) }) }) })"
   ]
  },
  {
@@ -2367,7 +2374,7 @@
   "key": "In a row",
   "kind": "text",
   "uses": [
-   "ui.js:2301 aced\") : this.mode === \"tour\" || this.mode === \"room\" ? tx(\"Right\") : tx(\"In a row\") }), this.statStreak),"
+   "ui.js:2302 aced\") : this.mode === \"tour\" || this.mode === \"room\" ? tx(\"Right\") : tx(\"In a row\") }), this.statStreak),"
   ]
  },
  {
@@ -2425,7 +2432,7 @@
   "key": "It goes between {a} and {b}",
   "kind": "text",
   "uses": [
-   "ui.js:3200 if (below && above) return tx(\"It goes between {a} and {b}\", { a: below.card.label, b: above.card.label"
+   "ui.js:3201 if (below && above) return tx(\"It goes between {a} and {b}\", { a: below.card.label, b: above.card.label"
   ]
  },
  {
@@ -2468,14 +2475,14 @@
   "key": "It's the highest so far",
   "kind": "text",
   "uses": [
-   "ui.js:3201 if (below) return tx(\"It's the highest so far\");"
+   "ui.js:3202 if (below) return tx(\"It's the highest so far\");"
   ]
  },
  {
   "key": "It's the lowest so far",
   "kind": "text",
   "uses": [
-   "ui.js:3202 return tx(\"It's the lowest so far\");"
+   "ui.js:3203 return tx(\"It's the lowest so far\");"
   ]
  },
  {
@@ -2560,15 +2567,15 @@
   "key": "Keys: arrows to choose a space, Enter to place it",
   "kind": "text",
   "uses": [
-   "ui.js:3823 wide ? h(\"p\", { class: \"ru-keys\", text: tx(\"Keys: arrows to choose a space, Enter to place it\") }) : null,"
+   "ui.js:3824 wide ? h(\"p\", { class: \"ru-keys\", text: tx(\"Keys: arrows to choose a space, Enter to place it\") }) : null,"
   ]
  },
  {
   "key": "Know me",
   "kind": "text",
   "uses": [
-   "ui.js:1907 urn l && x.nm ? tx(\"{name}'s {what}\", { name: x.nm, what: l.what }) : tx(\"Know me\"); }",
-   "ui.js:1908 er().findList(x.li); return l ? tx(\"Your {what}\", { what: l.what }) : tx(\"Know me\"); }"
+   "ui.js:1908 urn l && x.nm ? tx(\"{name}'s {what}\", { name: x.nm, what: l.what }) : tx(\"Know me\"); }",
+   "ui.js:1909 er().findList(x.li); return l ? tx(\"Your {what}\", { what: l.what }) : tx(\"Know me\"); }"
   ]
  },
  {
@@ -2621,7 +2628,7 @@
   "kind": "text",
   "uses": [
    "ui.js:1462 sw(\"motion\", tx(\"Less motion\"), tx(\"Tiles jump into place instead of glidi",
-   "ui.js:3724 sw(\"motion\", tx(\"Less motion\"), less, () => { this.setMotion(!less); draw("
+   "ui.js:3725 sw(\"motion\", tx(\"Less motion\"), less, () => { this.setMotion(!less); draw("
   ]
  },
  {
@@ -2649,7 +2656,7 @@
   "key": "life|lives",
   "kind": "plural",
   "uses": [
-   "ui.js:2333 this.heartBox.setAttribute(\"aria-label\", tx(\"{lives} left\", { lives: plural(g.lives, \"life\", \"lives\") }));"
+   "ui.js:2334 this.heartBox.setAttribute(\"aria-label\", tx(\"{lives} left\", { lives: plural(g.lives, \"life\", \"lives\") }));"
   ]
  },
  {
@@ -2750,14 +2757,14 @@
   "key": "Low@@volume",
   "kind": "text",
   "uses": [
-   "ui.js:3684 Off@@volume\"), () => icon(SPEAKER_OFF, 17, \"currentColor\", 2.4)], [1, tx(\"Low@@volume\")], [2, tx(\"Medium@@volume\")], [3, tx(\"High@@"
+   "ui.js:3685 Off@@volume\"), () => icon(SPEAKER_OFF, 17, \"currentColor\", 2.4)], [1, tx(\"Low@@volume\")], [2, tx(\"Medium@@volume\")], [3, tx(\"High@@"
   ]
  },
  {
   "key": "Lowest",
   "kind": "text",
   "uses": [
-   "ui.js:2311 15, \"currentColor\", 3.2)), h(\"span\", { class: \"w\", text: d.bottom || tx(\"Lowest\") })));"
+   "ui.js:2312 15, \"currentColor\", 3.2)), h(\"span\", { class: \"w\", text: d.bottom || tx(\"Lowest\") })));"
   ]
  },
  {
@@ -2838,14 +2845,14 @@
   "key": "Medium starts a new game",
   "kind": "text",
   "uses": [
-   "ui.js:3717 ts a new game\") : pending === \"hard\" ? tx(\"Hard starts a new game\") : tx(\"Medium starts a new game\") }), h(\"button\", { class: \"ru-btn ru-btn-pri"
+   "ui.js:3718 ts a new game\") : pending === \"hard\" ? tx(\"Hard starts a new game\") : tx(\"Medium starts a new game\") }), h(\"button\", { class: \"ru-btn ru-btn-pri"
   ]
  },
  {
   "key": "Medium@@volume",
   "kind": "text",
   "uses": [
-   "ui.js:3684 n(SPEAKER_OFF, 17, \"currentColor\", 2.4)], [1, tx(\"Low@@volume\")], [2, tx(\"Medium@@volume\")], [3, tx(\"High@@volume\")]], this.volume(),"
+   "ui.js:3685 n(SPEAKER_OFF, 17, \"currentColor\", 2.4)], [1, tx(\"Low@@volume\")], [2, tx(\"Medium@@volume\")], [3, tx(\"High@@volume\")]], this.volume(),"
   ]
  },
  {
@@ -2866,16 +2873,16 @@
   "key": "Missed",
   "kind": "text",
   "uses": [
-   "ui.js:2119 { class: \"sts\" }, stat(tx(\"Right\"), ms.filter(Boolean).length), stat(tx(\"Missed\"), ms.filter((ok) => !ok).length), stat(tx(\"B",
-   "ui.js:2141 oup\" }, chip(\"all\", tx(\"All@@history\"), items.length), chip(\"missed\", tx(\"Missed\"), missed.length)) : null;"
+   "ui.js:2120 { class: \"sts\" }, stat(tx(\"Right\"), ms.filter(Boolean).length), stat(tx(\"Missed\"), ms.filter((ok) => !ok).length), stat(tx(\"B",
+   "ui.js:2142 oup\" }, chip(\"all\", tx(\"All@@history\"), items.length), chip(\"missed\", tx(\"Missed\"), missed.length)) : null;"
   ]
  },
  {
   "key": "Mix",
   "kind": "text",
   "uses": [
-   "ui.js:1911 return dk ? dk.name : x.d === \"all\" ? tx(\"Mix\") : x.d || \"\";",
-   "ui.js:2010 class: \"nm\", text: b.m === \"tour\" ? tx(\"World Tour\") : dk ? dk.name : tx(\"Mix\") }),"
+   "ui.js:1912 return dk ? dk.name : x.d === \"all\" ? tx(\"Mix\") : x.d || \"\";",
+   "ui.js:2011 class: \"nm\", text: b.m === \"tour\" ? tx(\"World Tour\") : dk ? dk.name : tx(\"Mix\") }),"
   ]
  },
  {
@@ -2887,17 +2894,17 @@
   ]
  },
  {
-  "key": "Mixed puzzle",
+  "key": "Mixed trivia",
   "kind": "text",
   "uses": [
-   "friends.js:472 function (mode, deck) { return deck === \"all\" && mode !== \"classic\" ? tx(\"Mixed puzzle\") : tx(\"{game} puzzle\", { game: this.roomDeck"
+   "friends.js:472 function (mode, deck) { return deck === \"all\" && mode !== \"classic\" ? tx(\"Mixed trivia\") : tx(\"{game} trivia\", { game: this.roomDeck"
   ]
  },
  {
-  "key": "Mixed puzzle: who gets more right?",
+  "key": "Mixed trivia: who gets more right?",
   "kind": "text",
   "uses": [
-   "friends.js:40 function (mode, deck) { return deck === \"all\" && mode !== \"classic\" ? tx(\"Mixed puzzle: who gets more right?\") : tx(\"{game} puzzle: who gets more right?\","
+   "friends.js:40 function (mode, deck) { return deck === \"all\" && mode !== \"classic\" ? tx(\"Mixed trivia: who gets more right?\") : tx(\"{game} trivia: who gets more right?\","
   ]
  },
  {
@@ -3020,7 +3027,7 @@
   "key": "My score",
   "kind": "text",
   "uses": [
-   "ui.js:3503 Text(data.heading.replace(new RegExp(\"^\" + brand.name + \" ?\"), \"\") || tx(\"My score\"), W / 2, cy + 112);"
+   "ui.js:3504 Text(data.heading.replace(new RegExp(\"^\" + brand.name + \" ?\"), \"\") || tx(\"My score\"), W / 2, cy + 112);"
   ]
  },
  {
@@ -3056,15 +3063,15 @@
   "key": "New best",
   "kind": "text",
   "uses": [
-   "ui.js:3274 newBest) words.push(prev ? tx(\"New best, up from {n}\", { n: prev }) : tx(\"New best\"));"
+   "ui.js:3275 newBest) words.push(prev ? tx(\"New best, up from {n}\", { n: prev }) : tx(\"New best\"));"
   ]
  },
  {
   "key": "New best, up from {n}",
   "kind": "text",
   "uses": [
-   "ui.js:3270 if (tourBest && tour.startedBest) words.push(tx(\"New best, up from {n}\", { n: tour.startedBest }));",
-   "ui.js:3274 if (newBest) words.push(prev ? tx(\"New best, up from {n}\", { n: prev }) : tx(\"New best\"));"
+   "ui.js:3271 if (tourBest && tour.startedBest) words.push(tx(\"New best, up from {n}\", { n: tour.startedBest }));",
+   "ui.js:3275 if (newBest) words.push(prev ? tx(\"New best, up from {n}\", { n: prev }) : tx(\"New best\"));"
   ]
  },
  {
@@ -3099,36 +3106,36 @@
   "key": "Next one {when}",
   "kind": "rich",
   "uses": [
-   "ui.js:3300 mode === \"daily\" && !this.daily.past ? h(\"p\", { class: \"ru-next\" }, rich(\"Next one {when}\", { when: h(\"b\", { text: tx(\"in {time}\", {"
+   "ui.js:3301 mode === \"daily\" && !this.daily.past ? h(\"p\", { class: \"ru-next\" }, rich(\"Next one {when}\", { when: h(\"b\", { text: tx(\"in {time}\", {"
   ]
  },
  {
   "key": "Next stop",
   "kind": "text",
   "uses": [
-   "ui.js:2196 tton\", { class: \"ru-btn ru-btn-primary\", type: \"button\", text: t.at ? tx(\"Next stop\") : tx(\"Start\"), \"data-act\": \"go\" });"
+   "ui.js:2197 tton\", { class: \"ru-btn ru-btn-primary\", type: \"button\", text: t.at ? tx(\"Next stop\") : tx(\"Start\"), \"data-act\": \"go\" });"
   ]
  },
  {
   "key": "Next stop: {deck}",
   "kind": "text",
   "uses": [
-   "ui.js:2200 h(\"h3\", { id: \"ru-stop-title\", text: t.at ? tx(\"Next stop: {deck}\", { deck: deck.name }) : tx(\"First stop: {dec",
-   "ui.js:2207 this.say(t.at ? tx(\"Next stop: {deck}\", { deck: deck.name }) : tx(\"First stop: {dec"
+   "ui.js:2201 h(\"h3\", { id: \"ru-stop-title\", text: t.at ? tx(\"Next stop: {deck}\", { deck: deck.name }) : tx(\"First stop: {dec",
+   "ui.js:2208 this.say(t.at ? tx(\"Next stop: {deck}\", { deck: deck.name }) : tx(\"First stop: {dec"
   ]
  },
  {
   "key": "Next tile",
   "kind": "text",
   "uses": [
-   "ui.js:2809 this.tray.append(h(\"div\", { class: \"ru-tray-title\", text: tx(\"Next tile\") }), h(\"div\", { class: \"ru-tray-row\" }, hand"
+   "ui.js:2810 this.tray.append(h(\"div\", { class: \"ru-tray-title\", text: tx(\"Next tile\") }), h(\"div\", { class: \"ru-tray-row\" }, hand"
   ]
  },
  {
   "key": "Next tile: {x}",
   "kind": "text",
   "uses": [
-   "ui.js:2804 \"aria-label\": tx(\"Next tile: {x}\", { x: card.label }) + \", \" + (card.detail ?"
+   "ui.js:2805 \"aria-label\": tx(\"Next tile: {x}\", { x: card.label }) + \", \" + (card.detail ?"
   ]
  },
  {
@@ -3163,7 +3170,7 @@
   "key": "No games with friends yet",
   "kind": "text",
   "uses": [
-   "ui.js:2037 ? h(\"section\", { class: \"ru-card ru-nfirst\" }, h(\"h2\", { text: tx(\"No games with friends yet\") }),"
+   "ui.js:2038 ? h(\"section\", { class: \"ru-card ru-nfirst\" }, h(\"h2\", { text: tx(\"No games with friends yet\") }),"
   ]
  },
  {
@@ -3191,8 +3198,8 @@
   "key": "No. {n}",
   "kind": "text",
   "uses": [
-   "ui.js:1610 const inner = [h(\"span\", { class: \"no\", text: tx(\"No. {n}\", { n: no }) }), h(\"span\", { class: \"tx\" }, h",
-   "ui.js:1918 if (x.m === \"daily\") parts.push(x.day ? tx(\"No. {n}\", { n: E.dayNumber(x.day, this.o.epoch) }) :"
+   "ui.js:1611 const inner = [h(\"span\", { class: \"no\", text: tx(\"No. {n}\", { n: no }) }), h(\"span\", { class: \"tx\" }, h",
+   "ui.js:1919 if (x.m === \"daily\") parts.push(x.day ? tx(\"No. {n}\", { n: E.dayNumber(x.day, this.o.epoch) }) :"
   ]
  },
  {
@@ -3216,7 +3223,7 @@
   "kind": "text",
   "uses": [
    "ui.js:1529 ss: \"ru-link ru-sheetalt\", type: \"button\", \"data-act\": \"dl-no\", text: tx(\"Not now\"), onclick: later }));",
-   "ui.js:2259 const no = h(\"button\", { class: \"ru-btn\", type: \"button\", text: tx(\"Not now\"), \"data-act\": \"decline\" });"
+   "ui.js:2260 const no = h(\"button\", { class: \"ru-btn\", type: \"button\", text: tx(\"Not now\"), \"data-act\": \"decline\" });"
   ]
  },
  {
@@ -3239,21 +3246,21 @@
   "key": "Nothing here yet",
   "kind": "text",
   "uses": [
-   "ui.js:2039 s: \"art\", \"aria-hidden\": \"true\" }, art(\"books\", 76)), h(\"h2\", { text: tx(\"Nothing here yet\") }),"
+   "ui.js:2040 s: \"art\", \"aria-hidden\": \"true\" }, art(\"books\", 76)), h(\"h2\", { text: tx(\"Nothing here yet\") }),"
   ]
  },
  {
   "key": "Nothing opened? Email it to {email}",
   "kind": "text",
   "uses": [
-   "ui.js:3796 after.replaceChildren(tx(\"Nothing opened? Email it to {email}\", { email: this.o.reportEmail }) + \" \","
+   "ui.js:3797 after.replaceChildren(tx(\"Nothing opened? Email it to {email}\", { email: this.o.reportEmail }) + \" \","
   ]
  },
  {
   "key": "Nothing to practise",
   "kind": "text",
   "uses": [
-   "ui.js:2066 : h(\"p\", { class: \"ru-nempty\", text: tx(\"Nothing to practise\") });"
+   "ui.js:2067 : h(\"p\", { class: \"ru-nempty\", text: tx(\"Nothing to practise\") });"
   ]
  },
  {
@@ -3305,7 +3312,7 @@
   "key": "Off@@volume",
   "kind": "text",
   "uses": [
-   "ui.js:3684 return setting(tx(\"Sound\"), null, segment(tx(\"Sound\"), [[0, tx(\"Off@@volume\"), () => icon(SPEAKER_OFF, 17, \"currentColor\""
+   "ui.js:3685 return setting(tx(\"Sound\"), null, segment(tx(\"Sound\"), [[0, tx(\"Off@@volume\"), () => icon(SPEAKER_OFF, 17, \"currentColor\""
   ]
  },
  {
@@ -3405,7 +3412,7 @@
   "kind": "text",
   "uses": [
    "ui.js:1413 icon(PATH.history, 22, \"currentColor\", 2.3), h(\"b\", { text: tx(\"Past puzzles\") }), h(\"span\", { class: \"n\", text: tx(\"{n} p",
-   "ui.js:1616 pageHead(tx(\"Past puzzles\"), from === \"you\" ? () => this.you() : () =>"
+   "ui.js:1617 pageHead(tx(\"Past puzzles\"), from === \"you\" ? () => this.you() : () =>"
   ]
  },
  {
@@ -3419,14 +3426,14 @@
   "key": "Perfect",
   "kind": "text",
   "uses": [
-   "ui.js:3430 const word = !rush && r.length && r.score === r.length ? tx(\"Perfect\") : !rush && r.length >= 8 && r.score === r.l"
+   "ui.js:3431 const word = !rush && r.length && r.score === r.length ? tx(\"Perfect\") : !rush && r.length >= 8 && r.score === r.l"
   ]
  },
  {
   "key": "Perfect! Every tile in place",
   "kind": "text",
   "uses": [
-   "ui.js:3272 if (perfect) words.push(tx(\"Perfect! Every tile in place\"));"
+   "ui.js:3273 if (perfect) words.push(tx(\"Perfect! Every tile in place\"));"
   ]
  },
  {
@@ -3542,42 +3549,42 @@
   "key": "Place above {x}",
   "kind": "text",
   "uses": [
-   "ui.js:2546 if (j === line.length) return tx(\"Place above {x}\", { x: line[line.length - 1].card.label });"
+   "ui.js:2547 if (j === line.length) return tx(\"Place above {x}\", { x: line[line.length - 1].card.label });"
   ]
  },
  {
   "key": "Place below {x}",
   "kind": "text",
   "uses": [
-   "ui.js:2545 if (j === 0) return tx(\"Place below {x}\", { x: line[0].card.label });"
+   "ui.js:2546 if (j === 0) return tx(\"Place below {x}\", { x: line[0].card.label });"
   ]
  },
  {
   "key": "Place between {a} and {b}",
   "kind": "text",
   "uses": [
-   "ui.js:2547 return tx(\"Place between {a} and {b}\", { a: line[j - 1].card.label, b: line[j].car"
+   "ui.js:2548 return tx(\"Place between {a} and {b}\", { a: line[j - 1].card.label, b: line[j].car"
   ]
  },
  {
   "key": "Place it",
   "kind": "text",
   "uses": [
-   "ui.js:2544 if (!line.length) return tx(\"Place it\");"
+   "ui.js:2545 if (!line.length) return tx(\"Place it\");"
   ]
  },
  {
   "key": "place off|places off",
   "kind": "plural",
   "uses": [
-   "ui.js:2129 tx(\"Starting tile\") }) : !it.ok && it.o.off > 0 ? h(\"small\", { text: plural(it.o.off, \"place off\", \"places off\") }) : null),"
+   "ui.js:2130 tx(\"Starting tile\") }) : !it.ok && it.o.off > 0 ? h(\"small\", { text: plural(it.o.off, \"place off\", \"places off\") }) : null),"
   ]
  },
  {
   "key": "Placed",
   "kind": "text",
   "uses": [
-   "ui.js:2301 h(\"span\", { text: this.mode === \"daily\" || this.mode === \"practice\" ? tx(\"Placed\") : this.mode === \"tour\" || this.mode === \"ro"
+   "ui.js:2302 h(\"span\", { text: this.mode === \"daily\" || this.mode === \"practice\" ? tx(\"Placed\") : this.mode === \"tour\" || this.mode === \"ro"
   ]
  },
  {
@@ -3585,14 +3592,14 @@
   "kind": "text",
   "uses": [
    "ui.js:1405 stat(s.tiles, tnw(s.tiles, \"tile placed\", \"tiles placed\")), stat(pct, tx(\"placed right\"))),",
-   "ui.js:2025 , \"games\") + (w.pct === null ? \"\" : \" \\u00b7 \" + I.pct(w.pct) + \" \" + tx(\"placed right\")) })),"
+   "ui.js:2026 , \"games\") + (w.pct === null ? \"\" : \" \\u00b7 \" + I.pct(w.pct) + \" \" + tx(\"placed right\")) })),"
   ]
  },
  {
   "key": "placed wrong",
   "kind": "text",
   "uses": [
-   "ui.js:2554 at(entry.card.value, this.deck.format) + (entry.correct ? \"\" : \", \" + tx(\"placed wrong\")) + \". \" + tx(\"Show details\"));"
+   "ui.js:2555 at(entry.card.value, this.deck.format) + (entry.correct ? \"\" : \", \" + tx(\"placed wrong\")) + \". \" + tx(\"Show details\"));"
   ]
  },
  {
@@ -3607,15 +3614,15 @@
   "key": "Play a game",
   "kind": "text",
   "uses": [
-   "ui.js:2040 -btn ru-btn-primary\", type: \"button\", \"data-act\": \"notes-play\", text: tx(\"Play a game\"), onclick: () => (this.playNow ? this.playNo"
+   "ui.js:2041 -btn ru-btn-primary\", type: \"button\", \"data-act\": \"notes-play\", text: tx(\"Play a game\"), onclick: () => (this.playNow ? this.playNo"
   ]
  },
  {
   "key": "Play again",
   "kind": "text",
   "uses": [
-   "ui.js:2147 -btn ru-btn-primary\", type: \"button\", \"data-act\": \"hist-again\", text: tx(\"Play again\"), onclick: again }) : null) : null;",
-   "ui.js:3286 const main = again ? button(\" ru-btn-primary\", tx(\"Play again\"), \"again\", () => this.start(deck, true, { da"
+   "ui.js:2148 -btn ru-btn-primary\", type: \"button\", \"data-act\": \"hist-again\", text: tx(\"Play again\"), onclick: again }) : null) : null;",
+   "ui.js:3287 const main = again ? button(\" ru-btn-primary\", tx(\"Play again\"), \"again\", () => this.start(deck, true, { da"
   ]
  },
  {
@@ -3752,16 +3759,16 @@
   "key": "Practice@@mode",
   "kind": "text",
   "uses": [
-   "ui.js:1919 else if (x.m === \"practice\") parts.push(tx(\"Practice@@mode\"));",
-   "ui.js:2057 .day, this.o.epoch) }) : tx(\"Today's puzzle\")) : x.m === \"practice\" ? tx(\"Practice@@mode\") : wayName(\"classic\")) + \" \\u00b7 \" + timeOf"
+   "ui.js:1920 else if (x.m === \"practice\") parts.push(tx(\"Practice@@mode\"));",
+   "ui.js:2058 .day, this.o.epoch) }) : tx(\"Today's puzzle\")) : x.m === \"practice\" ? tx(\"Practice@@mode\") : wayName(\"classic\")) + \" \\u00b7 \" + timeOf"
   ]
  },
  {
   "key": "Practise {n}",
   "kind": "text",
   "uses": [
-   "ui.js:2064 primary ru-practise\", type: \"button\", \"data-practise\": g.dk.id, text: tx(\"Practise {n}\", { n: g.cards.length }), onclick: () => this",
-   "ui.js:2146 , { class: \"ru-btn\", type: \"button\", \"data-act\": \"rv-practise\", text: tx(\"Practise {n}\", { n: missedTiles.length }), onclick: () =>"
+   "ui.js:2065 primary ru-practise\", type: \"button\", \"data-practise\": g.dk.id, text: tx(\"Practise {n}\", { n: g.cards.length }), onclick: () => this",
+   "ui.js:2147 , { class: \"ru-btn\", type: \"button\", \"data-act\": \"rv-practise\", text: tx(\"Practise {n}\", { n: missedTiles.length }), onclick: () =>"
   ]
  },
  {
@@ -3796,7 +3803,7 @@
   "key": "Pull the tile up",
   "kind": "text",
   "uses": [
-   "ui.js:3819 rich(\"{pull} and let go where it belongs, or tap a +\", { pull: strong(tx(\"Pull the tile up\")) })),"
+   "ui.js:3820 rich(\"{pull} and let go where it belongs, or tap a +\", { pull: strong(tx(\"Pull the tile up\")) })),"
   ]
  },
  {
@@ -3881,8 +3888,8 @@
   "key": "Region",
   "kind": "text",
   "uses": [
-   "ui.js:3637 ows = h(\"div\", { class: \"ru-langs\", role: \"radiogroup\", \"aria-label\": tx(\"Region\") },",
-   "ui.js:3644 ru-regionsheet\", role: \"dialog\", \"aria-modal\": \"true\", \"aria-label\": tx(\"Region\") },"
+   "ui.js:3638 ows = h(\"div\", { class: \"ru-langs\", role: \"radiogroup\", \"aria-label\": tx(\"Region\") },",
+   "ui.js:3645 ru-regionsheet\", role: \"dialog\", \"aria-modal\": \"true\", \"aria-label\": tx(\"Region\") },"
   ]
  },
  {
@@ -3931,8 +3938,8 @@
   "key": "Report a mistake",
   "kind": "text",
   "uses": [
-   "ui.js:3770 ton\", { class: \"ru-link\", type: \"button\", \"data-act\": \"report\", text: tx(\"Report a mistake\"), onclick: () => this.report(card, deck, pan",
-   "ui.js:3802 h(\"h3\", { text: tx(\"Report a mistake\") }),"
+   "ui.js:3771 ton\", { class: \"ru-link\", type: \"button\", \"data-act\": \"report\", text: tx(\"Report a mistake\"), onclick: () => this.report(card, deck, pan",
+   "ui.js:3803 h(\"h3\", { text: tx(\"Report a mistake\") }),"
   ]
  },
  {
@@ -3961,7 +3968,7 @@
   "key": "Results are in",
   "kind": "text",
   "uses": [
-   "ui.js:2087 if (row) refill(row, h(\"b\", { class: \"fresh\", text: tx(\"Results are in\") }));",
+   "ui.js:2088 if (row) refill(row, h(\"b\", { class: \"fresh\", text: tx(\"Results are in\") }));",
    "friends.js:409 ot\"); const sm = row.querySelector(\"small\"); if (sm) sm.textContent = tx(\"Results are in\"); } });"
   ]
  },
@@ -3969,16 +3976,16 @@
   "key": "Review",
   "kind": "text",
   "uses": [
-   "ui.js:2148 this.page(\"review\", from === \"end\" ? null : \"learned\", [pageHead(tx(\"Review\"), back), head, chips,",
-   "ui.js:3308 button(\"\", tx(\"Review\"), \"review\", () => this.review(this.history()"
+   "ui.js:2149 this.page(\"review\", from === \"end\" ? null : \"learned\", [pageHead(tx(\"Review\"), back), head, chips,",
+   "ui.js:3309 button(\"\", tx(\"Review\"), \"review\", () => this.review(this.history()"
   ]
  },
  {
   "key": "Right",
   "kind": "text",
   "uses": [
-   "ui.js:2119 h(\"div\", { class: \"sts\" }, stat(tx(\"Right\"), ms.filter(Boolean).length), stat(tx(\"Misse",
-   "ui.js:2133 ? null : h(\"span\", { class: \"mk\", role: \"img\", \"aria-label\": it.ok ? tx(\"Right\") : tx(\"Wrong\") }, icon(it.ok ? TICK : CROSS,"
+   "ui.js:2120 h(\"div\", { class: \"sts\" }, stat(tx(\"Right\"), ms.filter(Boolean).length), stat(tx(\"Misse",
+   "ui.js:2134 ? null : h(\"span\", { class: \"mk\", role: \"img\", \"aria-label\": it.ok ? tx(\"Right\") : tx(\"Wrong\") }, icon(it.ok ? TICK : CROSS,"
   ]
  },
  {
@@ -4051,8 +4058,8 @@
   "key": "Search",
   "kind": "text",
   "uses": [
-   "ui.js:3639 search-in\", enterkeyhint: \"search\", autocomplete: \"off\", placeholder: tx(\"Search\"), \"aria-label\": tx(\"Search\"),",
-   "ui.js:3639 earch\", autocomplete: \"off\", placeholder: tx(\"Search\"), \"aria-label\": tx(\"Search\"),"
+   "ui.js:3640 search-in\", enterkeyhint: \"search\", autocomplete: \"off\", placeholder: tx(\"Search\"), \"aria-label\": tx(\"Search\"),",
+   "ui.js:3640 earch\", autocomplete: \"off\", placeholder: tx(\"Search\"), \"aria-label\": tx(\"Search\"),"
   ]
  },
  {
@@ -4109,7 +4116,7 @@
   "kind": "text",
   "uses": [
    "ui.js:1475 this.o.reportEmail ? row(\"feedback\", tx(\"Send feedback\"), null, () => this.sendFeedback()) : null,",
-   "ui.js:3728 ) => this.sendFeedback() }, h(\"span\", { class: \"tx\" }, h(\"b\", { text: tx(\"Send feedback\") })), icon(PATH.next, 18, \"currentColor\", 2."
+   "ui.js:3729 ) => this.sendFeedback() }, h(\"span\", { class: \"tx\" }, h(\"b\", { text: tx(\"Send feedback\") })), icon(PATH.next, 18, \"currentColor\", 2."
   ]
  },
  {
@@ -4191,7 +4198,7 @@
   "key": "Show details",
   "kind": "text",
   "uses": [
-   "ui.js:2554 k.format) + (entry.correct ? \"\" : \", \" + tx(\"placed wrong\")) + \". \" + tx(\"Show details\"));"
+   "ui.js:2555 k.format) + (entry.correct ? \"\" : \", \" + tx(\"placed wrong\")) + \". \" + tx(\"Show details\"));"
   ]
  },
  {
@@ -4199,7 +4206,7 @@
   "kind": "text",
   "uses": [
    "ui.js:1460 sw(\"facts\", tx(\"Show the fact after each tile\"), null, facts, () => { this.st.set(\"facts\",",
-   "ui.js:3723 sw(\"facts\", tx(\"Show the fact after each tile\"), facts, () => { this.st.set(\"facts\", !facts"
+   "ui.js:3724 sw(\"facts\", tx(\"Show the fact after each tile\"), facts, () => { this.st.set(\"facts\", !facts"
   ]
  },
  {
@@ -4256,7 +4263,7 @@
   "key": "Solo",
   "kind": "text",
   "uses": [
-   "ui.js:2035 tx(\"Games@@history\") }, chip(\"all\", tx(\"All@@history\")), chip(\"solo\", tx(\"Solo\")), chip(\"friends\", tx(\"With friends@@history"
+   "ui.js:2036 tx(\"Games@@history\") }, chip(\"all\", tx(\"All@@history\")), chip(\"solo\", tx(\"Solo\")), chip(\"friends\", tx(\"With friends@@history"
   ]
  },
  {
@@ -4270,7 +4277,7 @@
   "key": "Something else",
   "kind": "text",
   "uses": [
-   "ui.js:3777 tion\"), tx(\"The fact\"), tx(\"The translation\"), tx(\"The source link\"), tx(\"Something else\")];",
+   "ui.js:3778 tion\"), tx(\"The fact\"), tx(\"The translation\"), tx(\"The source link\"), tx(\"Something else\")];",
    "more.js:1905 offensive\", tx(\"Offensive\")), pick(\"spam\", tx(\"Spam\")), pick(\"other\", tx(\"Something else\")),"
   ]
  },
@@ -4285,8 +4292,8 @@
   "key": "Sound",
   "kind": "text",
   "uses": [
-   "ui.js:3684 return setting(tx(\"Sound\"), null, segment(tx(\"Sound\"), [[0, tx(\"Off@@v",
-   "ui.js:3684 return setting(tx(\"Sound\"), null, segment(tx(\"Sound\"), [[0, tx(\"Off@@volume\"), () => icon(SPEAKER"
+   "ui.js:3685 return setting(tx(\"Sound\"), null, segment(tx(\"Sound\"), [[0, tx(\"Off@@v",
+   "ui.js:3685 return setting(tx(\"Sound\"), null, segment(tx(\"Sound\"), [[0, tx(\"Off@@volume\"), () => icon(SPEAKER"
   ]
  },
  {
@@ -4300,7 +4307,7 @@
   "key": "Source: {site}",
   "kind": "text",
   "uses": [
-   "ui.js:3769 { href: card.source, target: \"_blank\", rel: \"noopener noreferrer\" }, tx(\"Source: {site}\", { site: src }), icon(\"M7 17L17 7M9 7h8v8\","
+   "ui.js:3770 { href: card.source, target: \"_blank\", rel: \"noopener noreferrer\" }, tx(\"Source: {site}\", { site: src }), icon(\"M7 17L17 7M9 7h8v8\","
   ]
  },
  {
@@ -4350,7 +4357,7 @@
   "key": "Spotted a mistake? Open the tile and report it",
   "kind": "text",
   "uses": [
-   "ui.js:1572 this.o.reportEmail ? h(\"p\", { text: tx(\"Spotted a mistake? Open the tile and report it\") }) : null,"
+   "ui.js:1573 this.o.reportEmail ? h(\"p\", { text: tx(\"Spotted a mistake? Open the tile and report it\") }) : null,"
   ]
  },
  {
@@ -4364,7 +4371,7 @@
   "key": "Start",
   "kind": "text",
   "uses": [
-   "ui.js:2196 u-btn ru-btn-primary\", type: \"button\", text: t.at ? tx(\"Next stop\") : tx(\"Start\"), \"data-act\": \"go\" });",
+   "ui.js:2197 u-btn ru-btn-primary\", type: \"button\", text: t.at ? tx(\"Next stop\") : tx(\"Start\"), \"data-act\": \"go\" });",
    "friends.js:164 n-primary ru-roomgo\", type: \"button\", \"data-act\": \"room-start\", text: tx(\"Start\"), onclick: async (e) => {"
   ]
  },
@@ -4387,14 +4394,14 @@
   "key": "Start over",
   "kind": "text",
   "uses": [
-   "ui.js:3717 -btn ru-btn-primary\", type: \"button\", \"data-act\": \"start-over\", text: tx(\"Start over\"), onclick: () => { const l = pending; close("
+   "ui.js:3718 -btn ru-btn-primary\", type: \"button\", \"data-act\": \"start-over\", text: tx(\"Start over\"), onclick: () => { const l = pending; close("
   ]
  },
  {
   "key": "Starting tile",
   "kind": "text",
   "uses": [
-   "ui.js:2129 it.start ? h(\"small\", { text: tx(\"Starting tile\") }) : !it.ok && it.o.off > 0 ? h(\"small\", {"
+   "ui.js:2130 it.start ? h(\"small\", { text: tx(\"Starting tile\") }) : !it.ok && it.o.off > 0 ? h(\"small\", {"
   ]
  },
  {
@@ -4506,7 +4513,7 @@
   "key": "Tap a tile",
   "kind": "text",
   "uses": [
-   "ui.js:3822 tile\")) }) : rich(\"{tap} on the path to read about it\", { tap: strong(tx(\"Tap a tile\")) }))),"
+   "ui.js:3823 tile\")) }) : rich(\"{tap} on the path to read about it\", { tap: strong(tx(\"Tap a tile\")) }))),"
   ]
  },
  {
@@ -4576,7 +4583,7 @@
   "key": "That link is from an older version of the game",
   "kind": "text",
   "uses": [
-   "ui.js:2256 if (!c) { this.say(tx(\"That link is from an older version of the game\")); return; }"
+   "ui.js:2257 if (!c) { this.say(tx(\"That link is from an older version of the game\")); return; }"
   ]
  },
  {
@@ -4619,7 +4626,7 @@
   "key": "The fact",
   "kind": "text",
   "uses": [
-   "ui.js:3777 const kinds = [tx(\"The number\"), tx(\"The name or description\"), tx(\"The fact\"), tx(\"The translation\"), tx(\"The source link"
+   "ui.js:3778 const kinds = [tx(\"The number\"), tx(\"The name or description\"), tx(\"The fact\"), tx(\"The translation\"), tx(\"The source link"
   ]
  },
  {
@@ -4655,14 +4662,14 @@
   "key": "The name or description",
   "kind": "text",
   "uses": [
-   "ui.js:3777 const kinds = [tx(\"The number\"), tx(\"The name or description\"), tx(\"The fact\"), tx(\"The translation\"), tx("
+   "ui.js:3778 const kinds = [tx(\"The number\"), tx(\"The name or description\"), tx(\"The fact\"), tx(\"The translation\"), tx("
   ]
  },
  {
   "key": "The number",
   "kind": "text",
   "uses": [
-   "ui.js:3777 const kinds = [tx(\"The number\"), tx(\"The name or description\"), tx(\"The fac"
+   "ui.js:3778 const kinds = [tx(\"The number\"), tx(\"The name or description\"), tx(\"The fac"
   ]
  },
  {
@@ -4676,21 +4683,21 @@
   "key": "The rest stay in To practise",
   "kind": "text",
   "uses": [
-   "ui.js:3271 practice\") words.push(g.score === g.length ? tx(\"You got them all\") : tx(\"The rest stay in To practise\"));"
+   "ui.js:3272 practice\") words.push(g.score === g.length ? tx(\"You got them all\") : tx(\"The rest stay in To practise\"));"
   ]
  },
  {
   "key": "The source link",
   "kind": "text",
   "uses": [
-   "ui.js:3777 tx(\"The name or description\"), tx(\"The fact\"), tx(\"The translation\"), tx(\"The source link\"), tx(\"Something else\")];"
+   "ui.js:3778 tx(\"The name or description\"), tx(\"The fact\"), tx(\"The translation\"), tx(\"The source link\"), tx(\"Something else\")];"
   ]
  },
  {
   "key": "The translation",
   "kind": "text",
   "uses": [
-   "ui.js:3777 s = [tx(\"The number\"), tx(\"The name or description\"), tx(\"The fact\"), tx(\"The translation\"), tx(\"The source link\"), tx(\"Something else\""
+   "ui.js:3778 s = [tx(\"The number\"), tx(\"The name or description\"), tx(\"The fact\"), tx(\"The translation\"), tx(\"The source link\"), tx(\"Something else\""
   ]
  },
  {
@@ -4760,8 +4767,8 @@
   "key": "This week",
   "kind": "text",
   "uses": [
-   "ui.js:2023 ek = h(\"section\", { class: \"ru-card ru-hline ru-hweek\", \"aria-label\": tx(\"This week\") },",
-   "ui.js:2024 h(\"span\", { class: \"tx\" }, h(\"b\", { class: \"k\", text: tx(\"This week\") }),"
+   "ui.js:2024 ek = h(\"section\", { class: \"ru-card ru-hline ru-hweek\", \"aria-label\": tx(\"This week\") },",
+   "ui.js:2025 h(\"span\", { class: \"tx\" }, h(\"b\", { class: \"k\", text: tx(\"This week\") }),"
   ]
  },
  {
@@ -4825,7 +4832,7 @@
   "key": "To practise ({n})",
   "kind": "text",
   "uses": [
-   "ui.js:2074 lected\": String(which === \"practise\"), \"data-ntab\": \"practise\", text: tx(\"To practise ({n})\", { n: waiting.length }), onclick: () => this"
+   "ui.js:2075 lected\": String(which === \"practise\"), \"data-ntab\": \"practise\", text: tx(\"To practise ({n})\", { n: waiting.length }), onclick: () => this"
   ]
  },
  {
@@ -4840,8 +4847,8 @@
   "key": "Today",
   "kind": "text",
   "uses": [
-   "ui.js:1608 const when = day === today ? tx(\"Today\") : I.date(new Date(day + \"T12:00:00Z\"), { we",
-   "ui.js:2028 const dayName = (t) => { const k = dayOfT(t); return k === today ? tx(\"Today\") : k === yest ? tx(\"Yesterday\") : I.date(new"
+   "ui.js:1609 const when = day === today ? tx(\"Today\") : I.date(new Date(day + \"T12:00:00Z\"), { we",
+   "ui.js:2029 const dayName = (t) => { const k = dayOfT(t); return k === today ? tx(\"Today\") : k === yest ? tx(\"Yesterday\") : I.date(new"
   ]
  },
  {
@@ -4864,7 +4871,7 @@
   "key": "Top {n}% today",
   "kind": "text",
   "uses": [
-   "ui.js:3404 label = band ? tx(\"Top {n}% today\", { n: band }) : null;"
+   "ui.js:3405 label = band ? tx(\"Top {n}% today\", { n: band }) : null;"
   ]
  },
  {
@@ -4968,7 +4975,7 @@
   "kind": "text",
   "uses": [
    "ui.js:1459 canVibrate() ? sw(\"vibrate\", tx(\"Vibration\"), null, vibrateOn, () => { this.setVibrate(!",
-   "ui.js:3722 canVibrate() ? sw(\"vibrate\", tx(\"Vibration\"), vibrateOn, () => { this.setVibrate(!vibrat"
+   "ui.js:3723 canVibrate() ? sw(\"vibrate\", tx(\"Vibration\"), vibrateOn, () => { this.setVibrate(!vibrat"
   ]
  },
  {
@@ -5031,8 +5038,8 @@
   "key": "What should it say? (optional)",
   "kind": "text",
   "uses": [
-   "ui.js:3782 \", { class: \"ru-textarea\", rows: \"3\", maxlength: \"600\", \"aria-label\": tx(\"What should it say? (optional)\"), placeholder: tx(\"What should it say? (opti",
-   "ui.js:3782 00\", \"aria-label\": tx(\"What should it say? (optional)\"), placeholder: tx(\"What should it say? (optional)\") });"
+   "ui.js:3783 \", { class: \"ru-textarea\", rows: \"3\", maxlength: \"600\", \"aria-label\": tx(\"What should it say? (optional)\"), placeholder: tx(\"What should it say? (opti",
+   "ui.js:3783 00\", \"aria-label\": tx(\"What should it say? (optional)\"), placeholder: tx(\"What should it say? (optional)\") });"
   ]
  },
  {
@@ -5053,7 +5060,7 @@
   "key": "What's wrong?",
   "kind": "text",
   "uses": [
-   "ui.js:3804 h(\"div\", { class: \"ru-picks\", role: \"radiogroup\", \"aria-label\": tx(\"What's wrong?\") }, picks),"
+   "ui.js:3805 h(\"div\", { class: \"ru-picks\", role: \"radiogroup\", \"aria-label\": tx(\"What's wrong?\") }, picks),"
   ]
  },
  {
@@ -5124,15 +5131,15 @@
   "key": "with {names}",
   "kind": "text",
   "uses": [
-   "ui.js:1917 parts.push(wayName(x.m === \"rush\" ? \"rush\" : \"classic\")); parts.push(tx(\"with {names}\", { names: x.w.slice(0, 3).join(\", \") })); pa"
+   "ui.js:1918 parts.push(wayName(x.m === \"rush\" ? \"rush\" : \"classic\")); parts.push(tx(\"with {names}\", { names: x.w.slice(0, 3).join(\", \") })); pa"
   ]
  },
  {
   "key": "With friends@@history",
   "kind": "text",
   "uses": [
-   "ui.js:1922 if (x.f) parts.push(tx(\"With friends@@history\"));",
-   "ui.js:2035 \"all\", tx(\"All@@history\")), chip(\"solo\", tx(\"Solo\")), chip(\"friends\", tx(\"With friends@@history\"))) : null;"
+   "ui.js:1923 if (x.f) parts.push(tx(\"With friends@@history\"));",
+   "ui.js:2036 \"all\", tx(\"All@@history\")), chip(\"solo\", tx(\"Solo\")), chip(\"friends\", tx(\"With friends@@history\"))) : null;"
   ]
  },
  {
@@ -5147,15 +5154,15 @@
   "key": "World Tour",
   "kind": "text",
   "uses": [
-   "ui.js:1910 if (x.m === \"tour\") return tx(\"World Tour\");",
-   "ui.js:2010 \"span\", { class: \"tx\" }, h(\"b\", { class: \"nm\", text: b.m === \"tour\" ? tx(\"World Tour\") : dk ? dk.name : tx(\"Mix\") }),"
+   "ui.js:1911 if (x.m === \"tour\") return tx(\"World Tour\");",
+   "ui.js:2011 \"span\", { class: \"tx\" }, h(\"b\", { class: \"nm\", text: b.m === \"tour\" ? tx(\"World Tour\") : dk ? dk.name : tx(\"Mix\") }),"
   ]
  },
  {
   "key": "World Tour, stop {a} of {b}",
   "kind": "text",
   "uses": [
-   "ui.js:1657 const words = tour ? tx(\"World Tour, stop {a} of {b}\", { a: c.at + 1, b: c.stops.length }) : c.dec"
+   "ui.js:1658 const words = tour ? tx(\"World Tour, stop {a} of {b}\", { a: c.at + 1, b: c.stops.length }) : c.dec"
   ]
  },
  {
@@ -5211,8 +5218,8 @@
   "key": "Wrong",
   "kind": "text",
   "uses": [
-   "ui.js:2133 pan\", { class: \"mk\", role: \"img\", \"aria-label\": it.ok ? tx(\"Right\") : tx(\"Wrong\") }, icon(it.ok ? TICK : CROSS, 14, \"currentC",
-   "ui.js:2831 st.get(\"facts\", true) === false) { this.say(correct ? tx(\"Correct\") : tx(\"Wrong\")); return; } // his setting: tiles only"
+   "ui.js:2134 pan\", { class: \"mk\", role: \"img\", \"aria-label\": it.ok ? tx(\"Right\") : tx(\"Wrong\") }, icon(it.ok ? TICK : CROSS, 14, \"currentC",
+   "ui.js:2832 st.get(\"facts\", true) === false) { this.say(correct ? tx(\"Correct\") : tx(\"Wrong\")); return; } // his setting: tiles only"
   ]
  },
  {
@@ -5233,7 +5240,7 @@
   "key": "Yesterday",
   "kind": "text",
   "uses": [
-   "ui.js:2028 const k = dayOfT(t); return k === today ? tx(\"Today\") : k === yest ? tx(\"Yesterday\") : I.date(new Date(k + \"T12:00:00Z\"), { week"
+   "ui.js:2029 const k = dayOfT(t); return k === today ? tx(\"Today\") : k === yest ? tx(\"Yesterday\") : I.date(new Date(k + \"T12:00:00Z\"), { week"
   ]
  },
  {
@@ -5248,7 +5255,7 @@
   "key": "You",
   "kind": "text",
   "uses": [
-   "ui.js:2125 \", { text: o.c.label }), o === it.pick ? h(\"i\", { class: \"you\", text: tx(\"You\") }) : null),",
+   "ui.js:2126 \", { text: o.c.label }), o === it.pick ? h(\"i\", { class: \"you\", text: tx(\"You\") }) : null),",
    "more.js:1425 odd\" }, h(\"b\", { text: tx(\"Odd one out\") }), h(\"span\", { text: r.me ? tx(\"You\") : r.name }),"
   ]
  },
@@ -5263,7 +5270,7 @@
   "key": "You beat your friend's {n}!",
   "kind": "text",
   "uses": [
-   "ui.js:3268 if (given) words.push(won ? tx(\"You beat your friend's {n}!\", { n: given.score }) : score === given.score",
+   "ui.js:3269 if (given) words.push(won ? tx(\"You beat your friend's {n}!\", { n: given.score }) : score === given.score",
    "more.js:188 return score > given ? tx(\"You beat your friend's {n}!\", { n: given }) : score === given ? tx(\"A tie"
   ]
  },
@@ -5301,35 +5308,35 @@
   "key": "You earned bronze",
   "kind": "text",
   "uses": [
-   "ui.js:3277 You earned gold\") : newMedal === \"silver\" ? tx(\"You earned silver\") : tx(\"You earned bronze\"));"
+   "ui.js:3278 You earned gold\") : newMedal === \"silver\" ? tx(\"You earned silver\") : tx(\"You earned bronze\"));"
   ]
  },
  {
   "key": "You earned gold",
   "kind": "text",
   "uses": [
-   "ui.js:3277 if (newMedal) words.push(newMedal === \"gold\" ? tx(\"You earned gold\") : newMedal === \"silver\" ? tx(\"You earned si"
+   "ui.js:3278 if (newMedal) words.push(newMedal === \"gold\" ? tx(\"You earned gold\") : newMedal === \"silver\" ? tx(\"You earned si"
   ]
  },
  {
   "key": "You earned silver",
   "kind": "text",
   "uses": [
-   "ui.js:3277 newMedal === \"gold\" ? tx(\"You earned gold\") : newMedal === \"silver\" ? tx(\"You earned silver\") : tx(\"You earned bronze\"));"
+   "ui.js:3278 newMedal === \"gold\" ? tx(\"You earned gold\") : newMedal === \"silver\" ? tx(\"You earned silver\") : tx(\"You earned bronze\"));"
   ]
  },
  {
   "key": "You finished the tour!",
   "kind": "text",
   "uses": [
-   "ui.js:3269 if (tour) words.push(finished ? tx(\"You finished the tour!\") : tx(\"You reached stop {a} of {b}\", { a: to"
+   "ui.js:3270 if (tour) words.push(finished ? tx(\"You finished the tour!\") : tx(\"You reached stop {a} of {b}\", { a: to"
   ]
  },
  {
   "key": "You got them all",
   "kind": "text",
   "uses": [
-   "ui.js:3271 if (mode === \"practice\") words.push(g.score === g.length ? tx(\"You got them all\") : tx(\"The rest stay in To practise\"));"
+   "ui.js:3272 if (mode === \"practice\") words.push(g.score === g.length ? tx(\"You got them all\") : tx(\"The rest stay in To practise\"));"
   ]
  },
  {
@@ -5358,21 +5365,21 @@
   "key": "you missed this one before",
   "kind": "text",
   "uses": [
-   "ui.js:2804 label }) + \", \" + (card.detail ? card.detail + \", \" : \"\") + (missed ? tx(\"you missed this one before\") + \", \" : \"\") + tx(\"drag it onto the path, o"
+   "ui.js:2805 label }) + \", \" + (card.detail ? card.detail + \", \" : \"\") + (missed ? tx(\"you missed this one before\") + \", \" : \"\") + tx(\"drag it onto the path, o"
   ]
  },
  {
   "key": "You missed this one before",
   "kind": "text",
   "uses": [
-   "ui.js:2805 missed ? h(\"span\", { class: \"ru-tag\", text: tx(\"You missed this one before\") }) : null,"
+   "ui.js:2806 missed ? h(\"span\", { class: \"ru-tag\", text: tx(\"You missed this one before\") }) : null,"
   ]
  },
  {
   "key": "You placed every tile",
   "kind": "text",
   "uses": [
-   "ui.js:3273 else if (g.outcome === \"deck\" && !tour) words.push(tx(\"You placed every tile\"));"
+   "ui.js:3274 else if (g.outcome === \"deck\" && !tour) words.push(tx(\"You placed every tile\"));"
   ]
  },
  {
@@ -5386,7 +5393,7 @@
   "key": "You reached stop {a} of {b}",
   "kind": "text",
   "uses": [
-   "ui.js:3269 if (tour) words.push(finished ? tx(\"You finished the tour!\") : tx(\"You reached stop {a} of {b}\", { a: tour.at, b: tour.stops.length }));"
+   "ui.js:3270 if (tour) words.push(finished ? tx(\"You finished the tour!\") : tx(\"You reached stop {a} of {b}\", { a: tour.at, b: tour.stops.length }));"
   ]
  },
  {
@@ -5400,14 +5407,14 @@
   "key": "You tied with your friend on {n}",
   "kind": "text",
   "uses": [
-   "ui.js:3268 at your friend's {n}!\", { n: given.score }) : score === given.score ? tx(\"You tied with your friend on {n}\", { n: score }) : tx(\"Your friend got {n}\", {"
+   "ui.js:3269 at your friend's {n}!\", { n: given.score }) : score === given.score ? tx(\"You tied with your friend on {n}\", { n: score }) : tx(\"Your friend got {n}\", {"
   ]
  },
  {
   "key": "You won",
   "kind": "text",
   "uses": [
-   "ui.js:1934 if (x.ro) return x.ro === \"me\" ? tx(\"You won\") : x.ro === \"tie\" ? tx(\"A tie for first\") :",
+   "ui.js:1935 if (x.ro) return x.ro === \"me\" ? tx(\"You won\") : x.ro === \"tie\" ? tx(\"A tie for first\") :",
    "friends.js:478 return leaders[0].me ? tx(\"You won\") : tx(\"{name} won\", { name: leaders[0].name"
   ]
  },
@@ -5459,7 +5466,7 @@
   "key": "Your {what}",
   "kind": "text",
   "uses": [
-   "ui.js:1908 \") { const l = later().findList && later().findList(x.li); return l ? tx(\"Your {what}\", { what: l.what }) : tx(\"Know me\"); }",
+   "ui.js:1909 \") { const l = later().findList && later().findList(x.li); return l ? tx(\"Your {what}\", { what: l.what }) : tx(\"Know me\"); }",
    "more.js:1077 h(\"h2\", { class: \"ru-x-h\", text: tx(\"Your {what}\", { what: list.what }) }),"
   ]
  },
@@ -5495,8 +5502,8 @@
   "key": "Your bests",
   "kind": "text",
   "uses": [
-   "ui.js:1996 -hline ru-hbests\", type: \"button\", \"data-act\": \"bests\", \"aria-label\": tx(\"Your bests\"), onclick: () => this.bestsPage() },",
-   "ui.js:1997 h(\"b\", { class: \"k\", text: tx(\"Your bests\") }),"
+   "ui.js:1997 -hline ru-hbests\", type: \"button\", \"data-act\": \"bests\", \"aria-label\": tx(\"Your bests\"), onclick: () => this.bestsPage() },",
+   "ui.js:1998 h(\"b\", { class: \"k\", text: tx(\"Your bests\") }),"
   ]
  },
  {
@@ -5556,7 +5563,7 @@
   "key": "Your friend got {n}",
   "kind": "text",
   "uses": [
-   "ui.js:3268 given.score ? tx(\"You tied with your friend on {n}\", { n: score }) : tx(\"Your friend got {n}\", { n: given.score }));",
+   "ui.js:3269 given.score ? tx(\"You tied with your friend on {n}\", { n: score }) : tx(\"Your friend got {n}\", { n: given.score }));",
    "more.js:188 score === given ? tx(\"A tie with your friend on {n}\", { n: given }) : tx(\"Your friend got {n}\", { n: given });"
   ]
  },
@@ -5579,7 +5586,7 @@
   "key": "Your game",
   "kind": "text",
   "uses": [
-   "ui.js:1660 h(\"div\", { class: \"tx\" }, h(\"span\", { class: \"k\", text: tx(\"Your game\") }), h(\"b\", { text: words })),"
+   "ui.js:1661 h(\"div\", { class: \"tx\" }, h(\"span\", { class: \"k\", text: tx(\"Your game\") }), h(\"b\", { text: words })),"
   ]
  },
  {
@@ -5629,7 +5636,7 @@
   "key": "Your progress was deleted",
   "kind": "text",
   "uses": [
-   "ui.js:1594 this.say(tx(\"Your progress was deleted\"));"
+   "ui.js:1595 this.say(tx(\"Your progress was deleted\"));"
   ]
  },
  {
@@ -5643,7 +5650,7 @@
   "key": "Your scores stay on this device",
   "kind": "text",
   "uses": [
-   "ui.js:1573 (this.privacyText ? this.privacyText() : [tx(\"Your scores stay on this device\")]).map((t) => h(\"p\", { text: t })),",
+   "ui.js:1574 (this.privacyText ? this.privacyText() : [tx(\"Your scores stay on this device\")]).map((t) => h(\"p\", { text: t })),",
    "more.js:1840 gnInOn() ? tx(\"Your scores stay on this device unless you sign in\") : tx(\"Your scores stay on this device\"), tx(\"Plays and shares are counted with no n"
   ]
  },
@@ -5658,7 +5665,7 @@
   "key": "Your scores, medals and stats will be deleted, and you can't undo it",
   "kind": "text",
   "uses": [
-   "ui.js:1586 h(\"p\", { id: \"ru-reset-text\", text: tx(\"Your scores, medals and stats will be deleted, and you can't undo it\") }),"
+   "ui.js:1587 h(\"p\", { id: \"ru-reset-text\", text: tx(\"Your scores, medals and stats will be deleted, and you can't undo it\") }),"
   ]
  },
  {
@@ -5709,7 +5716,7 @@
   "key": "Your unfinished game",
   "kind": "text",
   "uses": [
-   "ui.js:1659 return h(\"section\", { class: \"ru-carry\", \"aria-label\": tx(\"Your unfinished game\") },"
+   "ui.js:1660 return h(\"section\", { class: \"ru-carry\", \"aria-label\": tx(\"Your unfinished game\") },"
   ]
  }
 ]

@@ -249,8 +249,9 @@ def names():
         man = json.loads(urllib.request.urlopen(BASE + "manifest.webmanifest").read())
         check(man["name"] == "Skala" and man["short_name"] == "Skala", "the app's installed name is Skala")
         # 11 Nov 2026: the install dialog's description and the icon's long-press shortcut still said "trivia" after Round 12.
-        said = [t for t in [man.get("description", "")] + [x.get("name", "") for x in man.get("shortcuts", [])] + [x.get("label", "") for x in man.get("screenshots", [])] if re.search(r"(?i)trivia|triviw|three ways", t)]
-        check(not said, "the install dialog, its pictures' labels and the icon's shortcuts never say trivia, Triviw or three ways %s" % said)
+        said = [t for t in [man.get("description", "")] + [x.get("name", "") for x in man.get("shortcuts", [])] + [x.get("label", "") for x in man.get("screenshots", [])] if re.search(r"(?i)triviw|three ways", t)]
+        check(not said, "the install dialog, its pictures' labels and the icon's shortcuts never say Triviw or three ways %s" % said)
+        check("trivia game" in man.get("description", ""), "  and the install dialog says what Skala is: a trivia game (his pick, 26 Nov 2026)")
         im = Image.open(os.path.join(REPO, "icons", "icon-192.png")).convert("RGB")
         check(im.getpixel((20, 100)) == (75, 47, 208) and min(im.getpixel((96, 48))) > 240 and min(im.getpixel((96, 94))) > 240 and im.getpixel((96, 140))[2] < 120,
               "the app icon is the new mark: violet, two white tiles, the yellow one at the bottom")
@@ -274,8 +275,9 @@ def names():
         check("Skala 1.2.0" in text_of(c), "Settings shows the version: Skala 1.2.0")
         c.eval("document.querySelector('[data-act=about]').click(); return 1"); time.sleep(0.2); read("about")
         check("counted with no names" in text_of(c), "About says what is counted")
-        old = [w for w, t in seen if "RankUp" in t or "Triviw" in t or "trivia" in t.lower()]
-        check(not old, "no page a player can reach says RankUp, Triviw or trivia %s" % old)
+        # (26 Nov 2026, his pick "Trivia everywhere": "trivia" is back; the old names stay gone)
+        old = [w for w, t in seen if "RankUp" in t or "Triviw" in t]
+        check(not old, "no page a player can reach says RankUp or Triviw %s" % old)
 
 def tabs():
     """Four tabs share a phone's width, even a small one; on a computer they float in one bar."""

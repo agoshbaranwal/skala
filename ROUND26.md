@@ -186,6 +186,16 @@ swipe to answer, music through preview services, an interests quiz, XP and level
 Commit 01528ac on main, live at https://playskala.vercel.app. Afterwards: the 100 pictures of cards the rebuilds took
 out were deleted (the build had never shipped them).
 
+## After the release (26 Nov 2026, his asks)
+
+- **A professional Privacy Policy** (privacy.html): an In short box, contents, 12 sections, each kind of data with what,
+  why and how long, every claim checked against the code; his name moved from the opening to "Who runs Skala" (the law
+  and Google Play need the person responsible named). delete.html brought in line (Know me 60 days, Call it 120 days).
+- **"Trivia" is back everywhere** (his pick, reversing his 11 Nov ruling): the store title "Skala: Trivia Game" and
+  category Trivia, the descriptions, the install text, the web page's title and previews, the invites ("Box office
+  trivia: who gets more right?" in 12 languages: Round 8's second-read words, then a second reader), and a first line in
+  About, "A trivia game where you put things in order". "Today's puzzle" keeps its name.
+
 ## Found on the way
 
 | Found | Fix |

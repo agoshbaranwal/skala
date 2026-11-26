@@ -2,19 +2,19 @@
 
 Written 9 Nov 2026 to paste into each store; rewritten 11 Nov 2026 for the new name, Skala, and the two ways to play;
 Round 26 (26 Nov 2026): categories for where you are, pictures, the album.
-Standard words, no claims we can't back, and no "trivia" (his ruling, 11 Nov: the game isn't trivia).
+Standard words and no claims we can't back. "Trivia" is back since 26 Nov 2026 (his pick, reversing his 11 Nov ruling).
 
 ## Names
-- **App name (30 characters max on both stores):** Skala: Put Things in Order
+- **App name (30 characters max on both stores):** Skala: Trivia Game (until 26 Nov 2026: Skala: Put Things in Order)
 - **Short name / launcher name:** Skala
-- **Subtitle (App Store, 30 max):** A daily puzzle, in order
-- **Short description (Play, 80 max):** Put things in order by price, speed, height and year. A new puzzle every day
+- **Subtitle (App Store, 30 max):** Put things in order, every day
+- **Short description (Play, 80 max):** Trivia where you put things in order by price, speed, height and year
 
 ## Full description (Play 4,000 max; App Store 4,000 max)
 Which costs more, a Stradivarius or a Boeing? Which is taller, the Eiffel Tower or the Golden Gate Bridge?
 Which came first, the bicycle or the telephone?
 
-Skala is a game where you put things in order. You don't need to know the answers: each tile hides a number, a
+Skala is a trivia game where you put things in order. You don't need to know the answers: each tile hides a number, a
 price, a speed, a height, a year, and you work out where it goes from what you already know. Place it on the path,
 then watch the number roll up. Get it right and the path grows. Get it wrong and it slides to where it really goes,
 with the fact that makes it interesting.
@@ -53,7 +53,7 @@ WITH FRIENDS
 No ads. No account needed. Plays offline. A colour-blind mode, and feet and miles in the US.
 
 ## Category and rating
-- **Category:** Games › Puzzle (Play: Puzzle; App Store primary: Games, secondary: Education; subcategory Puzzle)
+- **Category:** Games › Trivia (Play: Trivia; App Store primary: Games, secondary: Education; subcategories Trivia and Puzzle)
 - **Target audience (Play):** 13 to 15, 16 to 17, 18 and over (not children: keeps the Families policy out; the
   privacy page says 13 and over).
 - **Content rating answers (IARC / Apple):** no violence, no sexual content, no gambling or simulated gambling, no

@@ -1567,6 +1567,7 @@
     const ok = h("button", { class: "ru-btn", type: "button", text: tx("Close"), "data-act": "close" });
     const card = h("section", { class: "ru-stopcard ru-about", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-about-title" },
       h("h3", { id: "ru-about-title", text: tx("About {title}", { title: this.o.title }) }),
+      h("p", { text: tx("A trivia game where you put things in order") }),
       h("p", { text: tx("{cats}, {n} tiles", { cats: plural(this.decks.length, "category", "categories"), n: I.num(tiles) }) }),
       h("p", { text: tx("Every number comes from a public source, mostly Wikipedia") }),
       this.o.reportEmail ? h("p", { text: tx("Spotted a mistake? Open the tile and report it") }) : null,

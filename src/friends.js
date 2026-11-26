@@ -37,7 +37,7 @@
     return h("div", { class: "ru-gamecard" }, deckArt(v.mode, v.deck), h("div", { class: "tx" }, h("b", { text: this.roomDeckName(v.mode, v.deck) }), h("small", { text: this.roomLine(v.mode, v.level) })));
   };
   App.prototype.roomLink = function (code, mode, deck, name) { return this.linkWith({ room: code, m: mode, cat: deck, n: name }); };
-  App.prototype.inviteText = function (mode, deck) { return deck === "all" && mode !== "classic" ? tx("Mixed puzzle: who gets more right?") : tx("{game} puzzle: who gets more right?", { game: this.roomDeckName(mode, deck) }); };
+  App.prototype.inviteText = function (mode, deck) { return deck === "all" && mode !== "classic" ? tx("Mixed trivia: who gets more right?") : tx("{game} trivia: who gets more right?", { game: this.roomDeckName(mode, deck) }); };
   const shareCopies = () => !((root.TriviwNative && root.TriviwNative.on) || (navigator.share && root.matchMedia && root.matchMedia("(pointer: coarse)").matches));
 
   // ---- starting one: the sheet behind "With a friend" ------------------------------------------------
@@ -468,8 +468,8 @@
       heading: this.resultTitle(v, top.length ? top[0].score : 0), name: sub, link: link, ask: tx("Can you beat us?"), askShort: tx("Can you beat us?"),
       text: this.resultTitle(v, 0) + "\n" + sub + "\n" + list.map((p) => (p.me ? tx("You") : p.name) + " " + p.score).join(", ") }, btn);
   };
-  // "Box office puzzle", "World Tour puzzle", "Mixed puzzle": what was played, the way the invite says it.
-  App.prototype.roomTrivia = function (mode, deck) { return deck === "all" && mode !== "classic" ? tx("Mixed puzzle") : tx("{game} puzzle", { game: this.roomDeckName(mode, deck) }); };
+  // "Box office trivia", "World Tour trivia", "Mixed trivia" (his pick, 26 Nov 2026: "trivia" back): what was played, the way the invite says it.
+  App.prototype.roomTrivia = function (mode, deck) { return deck === "all" && mode !== "classic" ? tx("Mixed trivia") : tx("{game} trivia", { game: this.roomDeckName(mode, deck) }); };
   App.prototype.resultTitle = function (v, mine) {
     const list = ranked(v), allIn = list.every(finished), done = list.filter((p) => p.state === "done");
     if (!allIn || done.length < 2) return scoreWords(mine, v.mode);

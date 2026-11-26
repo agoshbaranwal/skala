@@ -18,7 +18,7 @@ const modeOf = (m) => (MODES[m] ? m : "classic");
 function words(L) {
   const t = (k) => (L ? L.ui[k] || k : k);
   const deckName = (cat, mode) => (cat === "all" ? (mode === "classic" ? t("World Tour") : null) : (L && L.decks[cat]) || NAMES[cat] || null);
-  const puzzle = (cat, mode) => { const d = deckName(cat || "all", mode); return d ? fill(t("{game} puzzle"), { game: d }) : t("Mixed puzzle"); };
+  const puzzle = (cat, mode) => { const d = deckName(cat || "all", mode); return d ? fill(t("{game} trivia"), { game: d }) : t("Mixed trivia"); };
   // "Height puzzle · Rush"; for the main way, Classic, the mode would only repeat it: "Height puzzle".
   const tag = (cat, mode) => puzzle(cat, mode) + (mode === "classic" ? "" : " · " + t(MODES[mode]));
   return { t, deckName, puzzle, tag };
@@ -41,7 +41,7 @@ function describe(q, origin) {
   const who = (q.get("n") || "").trim().slice(0, 20);
   if (q.get("room")) {
     const mode = modeOf(q.get("m")), cat = q.get("cat") || "all", d = w.deckName(cat, mode);
-    return { title: d ? fill(t("{game} puzzle: who gets more right?"), { game: d }) : t("Mixed puzzle: who gets more right?"), desc: (who ? fill(t("{name} invited you"), { name: who }) + " · " : "") + t(MODES[mode]), image: picFor(origin, q, mode) };
+    return { title: d ? fill(t("{game} trivia: who gets more right?"), { game: d }) : t("Mixed trivia: who gets more right?"), desc: (who ? fill(t("{name} invited you"), { name: who }) + " · " : "") + t(MODES[mode]), image: picFor(origin, q, mode) };
   }
   if (q.get("p") === "today") {
     // "Box office puzzle" / "Today's puzzle · 7 of 8 · Can you beat it?"; a link from before Round 21 has no category.
@@ -74,7 +74,7 @@ function describe(q, origin) {
   if (q.get("debate")) return { title: t("Settle it"), desc: t("Everyone ranks it, see who's the odd one out"), image: origin + "/og/settle.jpg" };
   // A fan pack's link (Round 10): "Cricket puzzle", with the pack's first category's picture.
   const PACK = { cricket: ["Cricket", "cricketruns"], football: ["Football", "transfers"], bollywood: ["Bollywood", "indiabox"], kpop: ["K-pop", "kpopviews"] };
-  if (PACK[q.get("pack")]) { const [name, cat] = PACK[q.get("pack")]; return { title: fill(t("{game} puzzle"), { game: t(name) }), desc: t("Today's puzzle"), image: picFor(origin, new URLSearchParams({ cat: cat }), "classic") }; }
+  if (PACK[q.get("pack")]) { const [name, cat] = PACK[q.get("pack")]; return { title: fill(t("{game} trivia"), { game: t(name) }), desc: t("Today's puzzle"), image: picFor(origin, new URLSearchParams({ cat: cat }), "classic") }; }
   const s = num(q.get("s"));
   if (q.get("rush") && s !== null) { const cat = q.get("cat") || "all"; return { title: fill(t("Can you beat {n}?"), { n: s }), desc: w.tag(q.get("cat"), "rush"), image: ogPic(origin, { k: "beat", cat: cat, s: s, m: "rush", hl: hl }) }; }
   if (q.get("tot") && s !== null) return { title: t("Rush"), desc: w.tag(q.get("cat"), "rush"), image: ogPic(origin, { k: "beat", cat: q.get("cat") || "all", m: "rush", hl: hl }) }; // an old two-card score isn't one to beat in Rush
