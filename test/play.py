@@ -1594,7 +1594,9 @@ def worlds():
     own look."""
     page_colour = "return getComputedStyle(document.querySelector('.ru')).getPropertyValue('--ru-page').trim()"
     def set_level(c, lvl, theme="light"):
-        c.eval(f"""localStorage.setItem('rankup:rankup:level', JSON.stringify('{lvl}')); localStorage.setItem('rankup:rankup:theme', JSON.stringify('{theme}')); location.reload(); return 1""")
+        # Round 27: pictures are on for everyone, and with a photo each card wears its own photo's colour (his STOP 2 pick).
+        # These rules are about the drawings, which still show without a photo or with Pictures off: so, Pictures off.
+        c.eval(f"""localStorage.setItem('rankup:rankup:level', JSON.stringify('{lvl}')); localStorage.setItem('rankup:rankup:theme', JSON.stringify('{theme}')); localStorage.setItem('rankup:rankup:pics', 'false'); location.reload(); return 1""")
         time.sleep(0.5)
         t0 = time.time()
         while time.time() - t0 < 8 and c.eval("const r=document.querySelector('.ru'); return r && r.dataset.state") != "home": time.sleep(0.1)
