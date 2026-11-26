@@ -43,48 +43,6 @@
    "file": "stadiums.json"
   },
   {
-   "id": "boxoffice",
-   "name": "Worldwide box office",
-   "group": "Film and TV",
-   "file": "boxoffice.json"
-  },
-  {
-   "id": "films",
-   "name": "Films by year",
-   "group": "Film and TV",
-   "file": "films.json"
-  },
-  {
-   "id": "albumsales",
-   "name": "Album sales",
-   "group": "Music",
-   "file": "albumsales.json"
-  },
-  {
-   "id": "songs",
-   "name": "Hit songs by year",
-   "group": "Music",
-   "file": "songs.json"
-  },
-  {
-   "id": "streams",
-   "name": "Spotify streams",
-   "group": "Music",
-   "file": "streams.json"
-  },
-  {
-   "id": "gamesales",
-   "name": "Game sales",
-   "group": "Games",
-   "file": "gamesales.json"
-  },
-  {
-   "id": "videogames",
-   "name": "Video games by year",
-   "group": "Games",
-   "file": "videogames.json"
-  },
-  {
    "id": "birthdays",
    "name": "Birth years",
    "group": "Celebrities",
@@ -163,22 +121,10 @@
    "file": "animalweight.json"
   },
   {
-   "id": "depth",
-   "name": "Depth",
-   "group": "Nature and science",
-   "file": "depth.json"
-  },
-  {
    "id": "lifespan",
    "name": "Lifespan, oldest known",
    "group": "Nature and science",
    "file": "lifespan.json"
-  },
-  {
-   "id": "melting",
-   "name": "Melting point",
-   "group": "Nature and science",
-   "file": "melting.json"
   },
   {
    "id": "pregnancy",
@@ -223,30 +169,6 @@
    "file": "sugar.json"
   },
   {
-   "id": "preptime",
-   "name": "Total time to make",
-   "group": "Food and drink",
-   "file": "preptime.json"
-  },
-  {
-   "id": "water",
-   "name": "Water footprint",
-   "group": "Food and drink",
-   "file": "water.json"
-  },
-  {
-   "id": "horsepower",
-   "name": "Horsepower",
-   "group": "Everyday things",
-   "file": "horsepower.json"
-  },
-  {
-   "id": "duration",
-   "name": "How long it lasts",
-   "group": "Everyday things",
-   "file": "duration.json"
-  },
-  {
    "id": "distance",
    "name": "Length and distance",
    "group": "Everyday things",
@@ -271,24 +193,6 @@
    "file": "bollywoodstars.json"
   },
   {
-   "id": "bollywoodviews",
-   "name": "Bollywood songs on YouTube",
-   "group": "Music",
-   "file": "bollywoodviews.json"
-  },
-  {
-   "id": "bollywoodyears",
-   "name": "Indian films by year",
-   "group": "Film and TV",
-   "file": "bollywoodyears.json"
-  },
-  {
-   "id": "indiabox",
-   "name": "Indian box office, worldwide",
-   "group": "Film and TV",
-   "file": "indiabox.json"
-  },
-  {
    "id": "clubfollowers",
    "name": "Football clubs on Instagram",
    "group": "Sport",
@@ -305,12 +209,6 @@
    "name": "Men's World Cup goals",
    "group": "Sport",
    "file": "worldcupgoals.json"
-  },
-  {
-   "id": "pokemon",
-   "name": "Pokémon base stats",
-   "group": "Games",
-   "file": "pokemon.json"
   },
   {
    "id": "cricketgrounds",
@@ -331,12 +229,6 @@
    "file": "iplauction.json"
   },
   {
-   "id": "kpopviews",
-   "name": "K-pop music videos",
-   "group": "Music",
-   "file": "kpopviews.json"
-  },
-  {
    "id": "kpopfollowers",
    "name": "K-pop stars on Instagram",
    "group": "Celebrities",
@@ -349,22 +241,10 @@
    "file": "kpopdebut.json"
   },
   {
-   "id": "tours",
-   "name": "Concert tours",
-   "group": "Music",
-   "file": "tours.json"
-  },
-  {
    "id": "ytsubs",
    "name": "YouTube subscribers",
    "group": "Celebrities",
    "file": "ytsubs.json"
-  },
-  {
-   "id": "mvviews",
-   "name": "Music videos on YouTube",
-   "group": "Music",
-   "file": "mvviews.json"
   },
   {
    "id": "grounds",
@@ -439,18 +319,6 @@
    "file": "landmarksin.json"
   },
   {
-   "id": "eurovision",
-   "name": "Eurovision winners by year",
-   "group": "Music",
-   "file": "eurovision.json"
-  },
-  {
-   "id": "tvuk",
-   "name": "British TV by year first shown",
-   "group": "Film and TV",
-   "file": "tvuk.json"
-  },
-  {
    "id": "citiesit",
    "name": "Cities of Italy",
    "group": "World",
@@ -469,22 +337,10 @@
    "file": "pricesde.json"
   },
   {
-   "id": "tvde",
-   "name": "German TV by year first shown",
-   "group": "Film and TV",
-   "file": "tvde.json"
-  },
-  {
    "id": "brandsin",
    "name": "Brands from India",
    "group": "History",
    "file": "brandsin.json"
-  },
-  {
-   "id": "tvepisodes",
-   "name": "TV shows by number of episodes",
-   "group": "Film and TV",
-   "file": "tvepisodes.json"
   },
   {
    "id": "trains",
@@ -527,12 +383,6 @@
    "name": "Airports of India",
    "group": "World",
    "file": "airportsin.json"
-  },
-  {
-   "id": "anime",
-   "name": "Anime by year first shown",
-   "group": "Film and TV",
-   "file": "anime.json"
   },
   {
    "id": "brandses",
@@ -655,12 +505,6 @@
    "file": "mountainseu.json"
   },
   {
-   "id": "novelas",
-   "name": "Brazilian novelas by year first shown",
-   "group": "Film and TV",
-   "file": "novelas.json"
-  },
-  {
    "id": "pricesat",
    "name": "Prices in Austria",
    "group": "Everyday things",
@@ -739,18 +583,6 @@
    "file": "statesin.json"
   },
   {
-   "id": "telenovelas",
-   "name": "Telenovelas by year first shown",
-   "group": "Film and TV",
-   "file": "telenovelas.json"
-  },
-  {
-   "id": "tvus",
-   "name": "US TV by year first shown",
-   "group": "Film and TV",
-   "file": "tvus.json"
-  },
-  {
    "id": "brandskr",
    "name": "Brands from South Korea",
    "group": "History",
@@ -763,12 +595,6 @@
    "file": "citieskr.json"
   },
   {
-   "id": "kdramas",
-   "name": "K-dramas by year first shown",
-   "group": "Film and TV",
-   "file": "kdramas.json"
-  },
-  {
    "id": "priceskr",
    "name": "Prices in South Korea",
    "group": "Everyday things",
@@ -779,6 +605,36 @@
    "name": "Cities of Japan",
    "group": "World",
    "file": "citiesjp.json"
+  },
+  {
+   "id": "spotifyfollowers",
+   "name": "Spotify followers",
+   "group": "Music",
+   "file": "spotifyfollowers.json"
+  },
+  {
+   "id": "spotifylisteners",
+   "name": "Spotify monthly listeners",
+   "group": "Music",
+   "file": "spotifylisteners.json"
+  },
+  {
+   "id": "bandsformed",
+   "name": "Bands by year formed",
+   "group": "Music",
+   "file": "bandsformed.json"
+  },
+  {
+   "id": "starsborn",
+   "name": "Film stars by birth year",
+   "group": "Film and TV",
+   "file": "starsborn.json"
+  },
+  {
+   "id": "oscarsfirst",
+   "name": "First Oscar win",
+   "group": "Film and TV",
+   "file": "oscarsfirst.json"
   }
  ]
 }

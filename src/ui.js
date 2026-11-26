@@ -691,10 +691,10 @@
    * the Posters' colours). A topic opens its categories; a category opens a sheet for how to play and how hard. */
   // Each colour is the brightest that keeps white text readable (4.5:1, test/play.py measures it).
   const TOPICS = {
-    "Film and TV": { icon: "boxoffice", c: "#E42132", lip: "#A8141F", get name() { return tx("Movies"); }, get line() { return tx("Box office, release years"); } },
+    "Film and TV": { icon: "boxoffice", c: "#E42132", lip: "#A8141F", get name() { return tx("Film and TV"); }, get line() { return tx("Stars, Oscars"); } },
     Sport: { icon: "transfers", c: "#128557", lip: "#0B5E3D", get name() { return tx("Sports"); }, get line() { return tx("Transfers, goals, runs"); } },
     "Food and drink": { icon: "calories", c: "#BB5900", lip: "#853F00", get name() { return tx("Food"); }, get line() { return tx("Calories, sugar, caffeine"); } },
-    Music: { icon: "streams", c: "#196DF4", lip: "#0F4FB8", get name() { return tx("Music"); }, get line() { return tx("Streams, views, sales"); } },
+    Music: { icon: "streams", c: "#196DF4", lip: "#0F4FB8", get name() { return tx("Music"); }, get line() { return tx("Spotify, bands, K-pop"); } },
     Games: { icon: "gamesales", c: "#7C3AED", lip: "#5B21B6" },
     Celebrities: { icon: "bollywoodstars", c: "#DD2273", lip: "#A3165A" },
     World: { icon: "area", c: "#0D8090", lip: "#095C68", get name() { return tx("World"); }, get line() { return tx("Tallest, biggest, most people"); } },
@@ -956,9 +956,7 @@
 
   /* His note, 10 Nov 2026: "The most common or easy to rank categories most accessible rest down". Within every subject the
    * categories most people can place without knowing a number come first; the rest follow by how many tiles are well known. */
-  const EASY = ["boxoffice", "height", "calories", "speed", "population", "followers", "transfers", "price", "gamesales", "streams",
-    "mvviews", "ytsubs", "worldcupgoals", "cricketruns", "area", "weight", "birthdays", "films", "songs", "distance", "animalweight",
-    "temperature", "space", "olympics", "nbapoints", "tours", "albumsales", "networth", "elevation", "rivers", "duration"];
+  const EASY = ["height", "calories", "speed", "population", "followers", "transfers", "price", "ytsubs", "worldcupgoals", "cricketruns", "area", "weight", "birthdays", "distance", "animalweight", "temperature", "space", "olympics", "nbapoints", "networth", "elevation", "rivers"];
   const easeOf = (d) => { const i = EASY.indexOf(d.id); if (i >= 0) return i; const n = d.count || (d.cards || []).length || 1; const k = d.known1 !== undefined ? d.known1 : (d.cards || []).filter((c) => c.known === 1).length; return 100 + Math.round(100 * (1 - k / n)); };
   // Round 25: inside a topic, the categories your region knows well come first, those it barely knows last (a deck's fam:
   // how many of its tiles are well known there, in hundredths); within a band, what your region knows MORE than the others

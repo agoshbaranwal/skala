@@ -529,7 +529,7 @@
    * event). On these dates today's puzzle is the category the day is about, for everyone. Only dates still to come are ever
    * added, so a day already played never changes. One line per date: "YYYY-MM-DD": "category id". */
   const EVENT_DAYS = {
-    "2026-12-25": "boxoffice"    // Christmas: the films everyone is watching
+    "2026-12-25": "oscarsfirst"  // Christmas: film stars (Round 28: film categories without legal photos were cut)
     // Boxing Day was the cricket Test until Round 26: cricket now shows only where it's played, and today's puzzle is for everyone
   };
   function dailyDeck(decks, day) {
