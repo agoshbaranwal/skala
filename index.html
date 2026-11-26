@@ -7,7 +7,7 @@
 <meta name="description" content="A trivia game where you put things in order by price, speed, height, year and more. A new puzzle every day, 50+ categories, two ways to play (Rush and Rank), and a streak to keep.">
 <link rel="canonical" href="https://playskala.vercel.app/">
 <meta name="theme-color" content="#4B2FD0">
-<meta name="triviw-version" content="a6bd89089f">
+<meta name="triviw-version" content="675e5d4888">
 <meta name="color-scheme" content="light">
 <meta name="application-name" content="Skala">
 <meta property="og:site_name" content="Skala">
@@ -116,7 +116,7 @@
   // A shared link lands on /go; the game itself lives at the top of the site.
   if (location.pathname === "/go" && history.replaceState) history.replaceState(null, "", "/" + location.search);
   const startTriviw = () => Triviw.mount(document.getElementById("game"), {
-    decksUrl: "dist/decks.json?v=8bc520faab", title: "Skala", storage: "rankup", // saved progress keeps its first name
+    decksUrl: "dist/decks.json?v=be427263cd", title: "Skala", storage: "rankup", // saved progress keeps its first name
     metaUrl: "dist/decks-meta.json?v=eb51db8a7b",    // the categories without their tiles: the first screen needs only this (Round 19)
     cloud: window.TRIVIW_CLOUD,             // Settle it, signing in and the counts (config.js, made by the build)
     page: true,                             // the game is this whole page: its pages scroll as the page
