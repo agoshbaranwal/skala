@@ -6,6 +6,7 @@
 //     node scripts/app-build.mjs android        the Play Store file (signed bundle)
 //     node scripts/app-build.mjs android:apk    a test copy for a phone or the emulator
 //     node scripts/app-build.mjs ios            the iPhone project, opened in Xcode
+//     node scripts/app-build.mjs ios:sync       the iPhone project brought up to date, without opening Xcode (Round 26)
 import fs from "node:fs";
 import { execSync } from "node:child_process";
 const env = {};
@@ -20,7 +21,7 @@ try {
   if (!/"url":"https:\/\//.test(fs.readFileSync("site/config.js", "utf8"))) throw new Error("the app's config.js has no server");
   // Round 26: the cards' pictures load from the site, never from the download (each 6 MB costs about 1% of installs).
   fs.rmSync("site/pics", { recursive: true, force: true });
-  if (what === "ios") { run("npx cap sync ios"); run("npx cap open ios"); }
+  if (what === "ios" || what === "ios:sync") { run("npx cap sync ios"); if (what === "ios") run("npx cap open ios"); }
   else { run("npx cap sync android"); run("./gradlew " + (what === "android:apk" ? "assembleDebug" : "bundleRelease"), {}, "android"); }
 } finally {
   run("node scripts/build.mjs"); // back to the local build, with the tests' stand-in

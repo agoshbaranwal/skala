@@ -162,7 +162,7 @@ swipe to answer, music through preview services, an interests quiz, XP and level
 | 9-12 | Rush, Rank, end screens, colour-blind mode | Rush: row of answers, slide-in, the last pair's numbers, rising tone, warm cards from 5, bursts at 5/10/15, the right vibration, one known card per Medium pair; end screens lead with the best moment, Challenge after a good game; colour-blind mode (blue and orange) in Settings |
 | 13 | One-tap first game | not built: it skips the sheet he picked in Round 19 (see Decisions) |
 | 14 | New | a "New" tag on categories added in the last two weeks, until played |
-| 15 | Pictures | 2,113 photos from Wikimedia Commons, each checked by eye and credited (286 rejected), on Rush and Rank cards and the album, a Picture credits page, on by themselves from 2 Dec (Settings switch before that) |
+| 15 | Pictures | 2,013 photos from Wikimedia Commons (one per card that has one), each checked by eye and credited (286 rejected), on Rush and Rank cards and the album, a Picture credits page, on by themselves from 2 Dec (Settings switch before that) |
 | 16 | Album | every card you've got right, per category; "38 of 60" on the sheet; unmet cards dealt a little more past 80% |
 | 17 | Tests on every push | `.github/workflows/tests.yml` (build + `npm test`) |
 | End | Translations | 12 languages, translator then a different second reader: 449 lines changed by the second readers (examples in Found) |
@@ -177,7 +177,14 @@ swipe to answer, music through preview services, an interests quiz, XP and level
 | The phone suite (`test/play.py`) | 2,202 passed; the one failure was a check that didn't know the New tag, fixed and run again (28 of 28) |
 | Planted mistakes (`test/final.py faults`) | 194 of 194 caught: two halves side by side in copies of the project, each with its own database, plus the new credits one here; one retired (a changed call: calls are final since Round 24) |
 | Looking at the finished screens | the credits page and the end panel's New tag fixed (above) |
-| The live site (`test/live.py`) | after the release, in the report |
+| GitHub's tests on the push | passed (36 s) |
+| The live site (`test/live.py`, after the release) | all good: Berlin shows its own 11 categories, Kolkata its 18, New York its 4, nobody else's; heights in feet in New York, rupees in lakh in India; pictures load from the site; dark-mode Rush turns green at once; 2,013 picture credits; the console clean |
+| The apps | the iPhone project synced (`node scripts/app-build.mjs ios:sync`, new: no Xcode window); the Play Store bundle built with the live server, signed and verified, on the Desktop (15.5 MB, pictures load from the site) |
+
+## Released 26 Nov 2026
+
+Commit 01528ac on main, live at https://playskala.vercel.app. Afterwards: the 100 pictures of cards the rebuilds took
+out were deleted (the build had never shipped them).
 
 ## Found on the way
 
