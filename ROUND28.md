@@ -174,3 +174,6 @@ site so he can play it (launch itself waits, LAUNCH.md); the report with before/
   contents` and CSS `order` keeps the one-column order); the home's header buttons sit on the right. The logo is fixed on
   every page. **Pruned** 43 dead rules (old Groups, Real or fake, Fastest Finger clock) to stay under the CSS budget
   (raised to 205 KB for this round).
+- **27 Nov, built (continued):** **The end panel**, compact: the score on the photo (a tile without a photo gets the
+  drawing and the score instead of an empty block), one goal strip (the medal track, or marks when 12 or fewer), the fact
+  (the Quiz now has one), Play again, one row of three, the other way to play as a quiet grey row.
