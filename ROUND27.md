@@ -422,3 +422,8 @@ limit) and a notification on your turn; Party screen needs a TV page (`/tv`) tha
   125 of 125. Pictures: `tools/pics.py verify` re-read all 4,142 on Commons, nothing to look at. Store pictures remade
   (with pictures on, never a celebrity's face: the tool shows a day whose puzzle isn't about people); Desktop store
   text updated (six ways, "No ads of our own", the Play ads question noted for him). Android bundle rebuilt and signed.
+- **LIVE (26 Nov, evening):** main at ee2f576 (fast-forward from viral, pushed; GitHub tests green); the database migration
+  applied with `npx supabase db push --remote` (its functions answer); deployed with `vercel deploy --prod --archive=tgz`
+  (the plain upload of ~4,000 picture files aborted twice; one archive went through) on playskala.vercel.app and
+  triviw.vercel.app; `test/live.py` all good (its Rush check moved to the ring verdict); pictures on for everyone. Android
+  bundle on the Desktop (signed, this build); the iPhone project synced. Store pictures and text on the Desktop.
