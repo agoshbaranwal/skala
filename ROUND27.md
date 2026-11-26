@@ -11,7 +11,7 @@ doubt. Also check if anything else was in the scope but was missed or if anythin
   every choice in one question batch; then build, then the end of the round in his order.
 - **His rulings that change in this round (his picks, 26 Nov):** medals for Rush (reverses "only classic games give
   medals"); photos of famous people (his yes); music through the official YouTube video; "trivia" back everywhere
-  (done 26 Nov).
+  (done 26 Nov); **every game mode upgraded and new ways to play added where they fit** (opens "only two modes"; Tier B).
 - **His rulings that stay and bind every design here:** light by default (dark only when chosen); familiar patterns, never
   a mechanism people haven't seen; no tutorial text, a once-only coach; don't explain how the game works; standard words;
   Rush first, two ways to play (Rush and Rank), Rank always New; today's puzzle the same for everyone, never a fan pack;
@@ -84,9 +84,9 @@ licences on Commons (no changes). Found while looking: the removal line's email 
     friends. Patterns only, never their look.
 1.3 **Three design directions** as clickable mockups, each covering Home, All topics, the category sheet, Rush, Rank,
     the end panel, History, Friends and You, each saying what changes and which ruling it keeps. Light by default.
-1.4 **Mockups for every new feature** in Tiers B to D: Rush medals, winner stays, race your best run, badges, record per
-    friend, the music card, a famous person's card, the comparison line, a theme-week row, pictures in Review and on
-    Rank's path.
+1.4 **Mockups for every new feature** in Tiers B to D: each mode's upgrades (B1 to B30), every new way to play (N1 to
+    N8) with its sheet entry, a round and its end panel, badges, the music card, a famous person's card, the comparison
+    line, a theme-week row, pictures in Review and on Rank's path.
 1.5 **Country research** for the audiences he picks (as Round 26 did for India and Europe): for each country the
     categories people there know, 60 tiles each with a source, local currency and units, names in their language.
 1.6 **Where players come from:** Vercel Analytics' country list (he can read it in the Vercel dashboard or send a
@@ -101,7 +101,7 @@ STOP 2: one question batch with every pick (direction, features, countries), eac
 | # | Item | Instructions | Done when |
 |---|---|---|---|
 | A1 | **The new look across every screen** (his picked direction) | Put colours, type sizes, spacing, corners and motion in one set of CSS variables first (`src/rankup.css`, `src/more.css`); then redo the screens one at a time (home, topics, sheet, Rush, Rank, end panels, History, Friends, You, Settings, friend games); before/after pictures for each | Every screen matches the mockup at 390, 320 and 1280 px; contrast and light/dark checks pass |
-| A2 | **A home that knows you** | Rows in the order of the mockup: today's puzzle, "Keep going" (ranked by what you come back to), your topics, new for you (the New categories of your region), this week's theme (B6) | A returning player sees their own rows; a first-time player sees today's puzzle and topics only |
+| A2 | **A home that knows you** | Rows in the order of the mockup: today's puzzle, "Keep going" (ranked by what you come back to), your topics, new for you (the New categories of your region), this week's theme (B14) | A returning player sees their own rows; a first-time player sees today's puzzle and topics only |
 | A3 | **Pictures where they help** | On category cards, Rank's path, Review and the fact bubble; each picture's average colour shown first, then a fade; the next 2 to 3 cards' pictures loaded ahead; the credit one tap from the picture | No blank square on a slow connection (tested at 6 Mbps) |
 | A4 | **Rush, finished as planned** | Build the next pair during the hold; the answered pair slides out as the next slides in; the number pops and settles within 150 ms | Tap to colour under 100 ms at 6× CPU slowdown (owed from Round 26) |
 | A5 | **Rank, finished as planned** | The number counts up as the tile lands (at most 400 ms); a wrong tile shakes for about 150 ms before it hops | Filmed frame by frame (owed from Round 26) |
@@ -110,17 +110,113 @@ STOP 2: one question batch with every pick (direction, features, countries), eac
 | A8 | **Computer and tablet layouts** | Reviewed in the same pass as A1 | Checked at 768 and 1280 px |
 | A9 | **Accessibility** | Screen-reader names on every new control; a reduced-motion version of every new movement | The existing contrast and motion checks cover the new screens |
 
-### Tier B: gameplay (his picks, plus two research items)
+### Tier B: gameplay, every way to play upgraded, and new ways to play
 
-| # | Item | Instructions | Notes |
+His words (26 Nov): **"The actual gameplay should improve in a massive way - by this I meant upgrades (if logical and
+possible) to every game mode and adding game modes if possible. Research and think then add to the plan."** This opens
+his 11 Nov "only two modes" rule to new ways to play. Research: `research_notes/Round 27/modes_ordering_games.md`
+(ordering, higher-or-lower, estimation and timeline games) and `modes_trivia_apps.md` (mass-market trivia and puzzle
+apps), on top of Round 26's `gameplay_ux.md` §4. Live counts (last 30 days, before the 1 Dec launch: 23 players, 70
+games; Rank 27, today's puzzle 20, Rush 9, World Tour 2, rooms 3, Call it 3, Know me 0) are too few to steer by.
+
+**Rules every mode idea here follows:**
+- A format people already know, named after the game it comes from (his "familiar patterns" rule); the mockup shows it.
+- The same screens and pieces as Rush and Rank (his "one UI across similar modes"): cards, the path, the clock bar, the
+  end panel, Review.
+- No lifelines, hints, power-ups or skip tokens (his Round 2 ruling: Hitster's tokens are left out); no strangers' names
+  (friends by name, everyone else a place); no XP or levels; today's puzzle the same for everyone.
+- Every new way to play is chosen by him at STOP 2 from a mockup; nothing below is decided.
+
+#### B-0. The crowd: one piece of data behind four upgrades
+
+| # | Item | Instructions |
+|---|---|---|
+| B0 | **Count each answer** | Each answered pair or placed tile sends one count: the card(s), right or wrong, region, level, mode, with the random code. Only inside the existing counting consent (UK and Europe ask first); added to the privacy page (what, why, how long). It powers B1 (crowd bars), B9 (the tile that fooled most players), B20 (difficulty that adapts) and B21 (fair dealing). Start collecting at once: about 100 answers a card are needed |
+
+#### B-1. Rush (the main way to play since Round 23)
+
+| # | Upgrade | From | Instructions |
 |---|---|---|---|
-| B1 | **Medals for Rush** | Bronze, silver and gold per category and level, on the sheet, the medals page and You; thresholds from real Rush scores (the counts' finished Rush games), starting at Medium 10 / 15 / 20 | His pick reverses "only classic games give medals" |
-| B2 | **Winner stays on Easy Rush** | The card you pick stays; the next card challenges it; Easy only | Shared games (rooms, links, today's) keep today's rules so everyone plays the same |
-| B3 | **Difficulty that adapts** | (1) Count single answers: card, right or wrong, region, level, with the random code, inside the existing counting consent; add it to the privacy page. (2) Once a card has about 100 answers, rate its difficulty per region (Elo). (3) Deal Easy, Medium and Hard from those ratings. (4) Quiet easing: after two runs well below your best, the next starts a step easier. | Never in shared games or today's puzzle; ratings replace guesses card by card as data comes in |
-| B4 | **Race your best run** | A tick on Rush's clock bar shows where your best run stood at this second; the best run's timeline is kept on the device and in saved progress | |
-| B5 | **Fair spacing for size categories** | On Easy the first pairs are about 3× apart, on Medium about 1.5× (by ratio, not by places) | Research item; tune from counts |
-| B6 | **Theme weeks tied to events** | A calendar file (IPL auction, Champions League final, Oscars, Diwali, Eurovision, the World Cup...) per region: today's puzzle category on the day, a "This week" row on Home, and that week's Call it | The research's top-10 #7; in no Round 26 tier. A regional event never makes a regional category everyone's today's puzzle |
-| B7 | **Themes inside a category** | A `themes` field picks part of a deck (Bundesliga grounds, Premier League grounds, Islands of Britain and Ireland, Marvel films), shown as rows inside the category | Research item |
+| B1 | **How many picked each card** | Kahoot, HQ, NYT's Connections Bot | In Review, a thin bar under each pair: "71% picked the Eiffel Tower". Needs B0 |
+| B2 | **Medals for Rush** (his pick) | Rank's medals | Bronze, silver and gold per category and level, from real Rush scores (start: Medium 10 / 15 / 20) |
+| B3 | **Winner stays on Easy** (his pick) | The Higher Lower Game | The card you pick stays with its number; the next card challenges it; Easy only, never in shared games |
+| B4 | **Race your best run** (his pick) | Ghosts in racing games | A tick on the clock bar shows where your best run stood at this second |
+| B5 | **Race a friend's run** | Kahoot's ghost mode | In a friend's challenge, their score moves along your clock bar as you play (the same tick as B4) |
+| B6 | **Survival** | chess.com Puzzle Rush (3 min, 5 min, Survival) | A choice on the sheet: "60 seconds" or "Survival": no clock, the third wrong answer ends it. Best per category, medals too |
+| B7 | **Three cards on Hard** | The Price Is Right's "Most Expensive" | Hard Rush shows three cards: pick the highest |
+| B8 | **Owed from Round 26** | | The answered pair slides out as the next slides in; the number settles within 150 ms; tap to colour under 100 ms on a budget phone (A4) |
+
+#### B-2. Rank
+
+| # | Upgrade | From | Instructions |
+|---|---|---|---|
+| B9 | **The tile that fooled most players** | Connections Bot, WordleBot | In Review: "Most players put Tokyo Skytree too low". Needs B0 |
+| B10 | **Same tiles, another number** | Cardline (the same animal cards by size, weight or lifespan) | After a Rank game on animals, planets or cities, "Round two: the same tiles, now by speed": one more short game with the tiles you've just placed |
+| B11 | **Hear it after you place it** | Hitster | In song categories, the song's official video (C7) after a tile lands |
+| B12 | **Owed from Round 26** | | The number counts up as the tile lands; a wrong tile shakes before it hops (A5) |
+
+#### B-3. Today's puzzle
+
+| # | Upgrade | From | Instructions |
+|---|---|---|---|
+| B13 | **You against today** | WordleBot, Connections Bot | After playing: your score against today's average, the comparison line (A6), and today's toughest tile (B9) |
+| B14 | **Theme days and weeks** | NYT's Connections Sports Edition, holiday puzzles | A calendar of events per region (IPL auction, Champions League final, Oscars, Diwali, Eurovision, the World Cup...) sets the day's category, a "This week" row on Home and that week's Call it. A regional event never makes a regional category everyone's puzzle |
+| B15 | **A daily World Tour** | GeoGuessr's daily challenge | Five stops in five categories, the same for everyone, one score to share. A second daily, so it needs his yes |
+
+#### B-4. World Tour, practice and the album
+
+| # | Upgrade | From | Instructions |
+|---|---|---|---|
+| B16 | **The next stop spins in** | Trivia Crack's wheel | Before each stop, a short spin lands on the next category (skipped with reduced motion) |
+| B17 | **Missed tiles come back on a schedule** | Duolingo (practice retention +9.5%) | "To practise" brings a missed tile back 1, 3 and 7 days later until you've got it right twice |
+| B18 | **Unmet cards in every mode** | Round 26's album | Past 80% of an album, the cards you haven't met come up more often in Rush too (today only in Rank) |
+| B19 | **Play your earlier game again** | Kahoot | From History, replay a game's exact tiles against your old score |
+
+#### B-5. Difficulty and fairness (all modes)
+
+| # | Upgrade | From | Instructions |
+|---|---|---|---|
+| B20 | **Difficulty that adapts** (his pick) | Pelánek's Elo for adaptive practice | Once a card has about 100 answers (B0), rate its difficulty per region; deal Easy, Medium and Hard from those ratings; after two runs well below your best, the next starts a step easier. Never in shared games or today's puzzle |
+| B21 | **Fair spacing for size categories** | Moyer's distance effect | On Easy the first pairs are about 3× apart, on Medium about 1.5×, by ratio, not by places |
+
+#### B-6. Playing with friends
+
+| # | Upgrade | From | Instructions |
+|---|---|---|---|
+| B22 | **Last one standing** (rooms) | GeoGuessr Battle Royale, HQ Trivia | Everyone gets the same pair at the same time, three hearts each; the last one standing wins. Players who are out keep answering and can still finish second (Trivia Murder Party) |
+| B23 | **Hitster rules** (rooms) | Hitster (8 to 10 million copies; the Netherlands' best-selling game in 2023 and 2024) | Each player builds their own line; a wrong tile vanishes; first to 10 wins; you may "steal" a tile a friend misplaced by placing it right in your line |
+| B24 | **A duel with two bars** (two players) | GeoGuessr Duels, chess.com Puzzle Battle | Each player has a bar; each wrong answer, or being slower on the same pair, takes some off; first bar to empty loses |
+| B25 | **Game night** (rooms) | The Price Is Right's rotating games | One room, five short rounds in different formats (Rush, Rank, Fastest Finger, Last one standing...) on the same tiles, one total |
+| B26 | **Record per friend** (his pick) | Quizduell | "You 4 · Riya 3" on Friends and on every challenge result (D1) |
+| B27 | **See where you split** | GeoGuessr's challenge results | A challenge's results show both players' answers tile by tile, the ones you disagreed on first |
+| B28 | **Know me: make yours** | Friendship quizzes | After answering a friend's Know me, "Make yours" builds your own and sends it back to them |
+| B29 | **Call it: brackets** | ESPN's Tournament Challenge (26.6M brackets in 2026) | Call a knockout in advance (Champions League knockouts, the IPL playoffs, Wimbledon); points per round |
+| B30 | **Call it: more points for a brave call** | Immaculate Grid's rarity score | A right call that few friends made scores more |
+
+#### B-7. New ways to play (each needs his yes at STOP 2)
+
+Ranked by fit. Each is a format a lot of people already know; none needs strangers.
+
+| # | New way to play | From | How it plays in Skala | Solo or friends | Fit |
+|---|---|---|---|---|---|
+| N1 | **Fastest Finger** | KBC's and Millionaire's "Fastest Finger First"; Kahoot's ordering questions (12 billion+ players); The Price Is Right's "Easy as 1-2-3" | Four tiles at once: drag them into order as fast as you can. Exact order scores; time breaks ties. A run is ten sets; also a round in rooms and in Game night (B25) | Both | **Best fit**: the best-known ordering format there is, and in India the most famous quiz format of all. The name is settled at the mockup: "Fastest Finger First" belongs to the Millionaire format, so a plain name may be safer |
+| N2 | **Friend match** | Quizduell (1M to 4M users in two months), Trivia Crack | A match with one friend over a few days: you take turns, three short rounds each in categories you alternate choosing; a notification when it's your turn; the record per friend (B26) keeps the score | Friends, async | **Strong**: the challenge link grown into a match; no one has to be online at the same time |
+| N3 | **Survival** | chess.com Puzzle Rush | Rush without the clock; the third wrong answer ends it (B6) | Solo | **Strong**, and small: lives inside Rush's sheet |
+| N4 | **Last one standing** | GeoGuessr Battle Royale | B22, as a room format | Friends, live | **Good** when friends are online |
+| N5 | **Party screen** | Kahoot, Jackbox (about 200M players by 2020), GeoGuessr Party | The room's board on a TV or computer; everyone answers on their own phone; made for family evenings and classrooms | Friends, live | **Good**, the largest build |
+| N6 | **Real or fake** | Jackbox's Fibbage | Friends see a tile and type a fake number; everyone then spots the real one among them; points for spotting it and for fooling friends | Friends, live | **Good fun**, more to explain |
+| N7 | **Groups** | NYT Connections (3.3 billion plays in 2024) | Sixteen tiles: sort them into four groups, smallest to largest | Solo | **Possible**: the grid is familiar, sorting by size within it is new |
+| N8 | **A sports daily** | NYT's sports editions | A second daily puzzle for sport fans | Solo | **Possible**: close to his "never a fan pack as today's puzzle" rule |
+
+**Left out, with reasons:** the closest-guess slider (he passed on it, 26 Nov; the research ranks it the strongest new
+format, so ask once more only if he wants); teams and public tournaments (he passed); random opponents (strangers);
+Hitster's skip and buy tokens (lifelines); co-op modes (close to teams).
+
+**How each new way to play is built (instructions):** its own sheet entry next to Rush and Rank with one line in his
+standard words; the same card and path components; a share card and a link preview (`api/preview.js`); a `round27_modes`
+check part with planted mistakes; counts per mode (E4); every line through the translation batch; rooms reuse
+`src/friends.js` (live) and the server's room functions; Friend match needs new tables and functions (turns, a 72-hour
+limit) and a notification on your turn; Party screen needs a TV page (`/tv`) that shows the room and a join code.
 
 ### Tier C: content
 
@@ -151,7 +247,7 @@ STOP 2: one question batch with every pick (direction, features, countries), eac
 | E1 | **The script split** (owed since Round 19) | Friend games and the other screens load after the home; the first screen under 150 KB |
 | E2 | **Real devices** | Run the iPhone app in the iOS Simulator (never run so far) and the site in Safari; Rush taps timed on a budget Android phone or at 6× CPU slowdown |
 | E3 | **Vibration on the web** | Short 10 to 20 ms clicks; check that Android plays its own confirm and reject |
-| E4 | **Counts that can judge this round** | Plays by region and country, single answers per card (B3), share rate per end-screen wording, pictures and album use, Rush medals, theme weeks; on the analytics page |
+| E4 | **Counts that can judge this round** | Plays by region and country, single answers per card (B0), share rate per end-screen wording, pictures and album use, Rush medals, theme weeks; on the analytics page |
 | E5 | **Hindi** (if he says yes) | The game's words in Hindi (the tiles keep their names), translator and second reader |
 | E6 | **Pictures offline in the app** | A starter set of pictures inside the app; the rest kept after first use |
 
@@ -198,7 +294,9 @@ STOP 2: one question batch with every pick (direction, features, countries), eac
 3. **Audiences: all of them.** Europe (more), Australia, the US and Canada, Brazil and Latin America, Japan, Korea and
    Indonesia, and Hindi for India (the game's words). C1 covers each; Stage 1.5 researches each; the order follows where
    players come from (1.6).
-4. **The old tiles stay:** the six alcohol tiles in Year founded, "Shree Hanuman Chalisa" and the Lotus Temple (his
+4. **Gameplay (his note of 26 Nov):** every mode upgraded and new ways to play where they fit (Tier B); which new ways to
+   play (N1 to N8) get built is his pick at STOP 2, from mockups.
+5. **The old tiles stay:** the six alcohol tiles in Year founded, "Shree Hanuman Chalisa" and the Lotus Temple (his
    "Keep all of them").
 
 ## 10. Order and size
