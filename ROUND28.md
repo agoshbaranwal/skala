@@ -141,3 +141,17 @@ site so he can play it (launch itself waits, LAUNCH.md); the report with before/
 - **D4 Pictures: C, cut the film, TV and song categories that can't legally show the thing itself** (and anime, video
   games, Pokémon). Film and TV and Music get rebuilt from categories whose tiles are people or places that can be
   photographed (actors, singers, bands, venues).
+- **27 Nov, built (look-independent part, before his look pick):** bugs: "null" on Real or fake and Call it (inserts go
+  through `refill`, which skips empty children; the sweep now flags program text: `program-text`), the logo (always the
+  purple tile with white bars; it was white-on-page-colour and every page is white since Round 27), units in capitals
+  (numbers keep lower-case units and never split), the "missed before" tag pinned to the photo's corner, a number and its
+  hyphenated word never break apart (`glue` in i18n.js). **Quiz** replaces Real or fake (modes.js; key stays `real`):
+  ten questions of three kinds (number, top, which), a 0.8 s read beat, then a 15 s clock, the amber lock, the answer sheet
+  with the fact. **Fastest Finger**: five sets; reading time (clock starts at the first tap or 2.5 s after the deal), a
+  10 s limit, the fourth tap locks, numbers count up on the reveal, "you 3" on misplaced tiles, Next only after a miss.
+  **Survival**: difficulty by total right, "N to beat your best", hearts crack, last-heart pulse, a miss pauses on the
+  higher tile's number and fact with Next; "No clock" gone. **Today's puzzle offers every way** (each dealt from the day's
+  seed; `dailyFinish` records the day's result for the new ways; Survival allowed on the daily).
+- **Helpers running (27 Nov):** pictures (own worktree: fill kept categories, covers rule, pics.py lookups), Food decks
+  (Big Mac, fast food chains, Sugar in a drink, Calories, Caffeine rebuilt), people decks for Film and TV and Music;
+  research: the select-all game (renamed) and "character" for both looks.

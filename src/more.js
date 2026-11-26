@@ -217,7 +217,7 @@
     if (!o.room && this.dropRoom) this.dropRoom();
     const seed = o.seed || newSeed(), scope = deck0 ? deck0.id : "all", given = o.beat === undefined || o.beat === null ? null : o.beat;
     // Round 27: Survival (o.surv) is Rush without the clock; the third wrong answer ends it. Its own bests.
-    const surv = !!o.surv && !o.daily && !o.room, bestKey = (surv ? "surv:best:" : "rush2:best:") + lvl + ":" + scope;
+    const surv = !!o.surv && !o.room, bestKey = (surv ? "surv:best:" : "rush2:best:") + lvl + ":" + scope;
     const rand = E.rng(seed), best0 = this.st.get(bestKey, 0);
     // Round 25: alone, the tiles your region knows; today's Rush, a room or a friend's seed, the tiles known everywhere.
     // A friend's challenge link names the region its pairs were dealt for (rg), so the friend gets the same pairs anywhere;
@@ -259,7 +259,7 @@
     const timeLeft = () => Math.max(0, left - (since ? performance.now() - since : 0));
     const pair = () => {
       if (kept) {
-        const d = kept.deck, p = poolOf(d), i = p.indexOf(kept.card), want = Math.max(1, Math.round(apart(start + run) * p.length));
+        const d = kept.deck, p = poolOf(d), i = p.indexOf(kept.card), want = Math.max(1, Math.round(apart(start + (surv ? right : run)) * p.length));
         const near = p.filter((x, j) => x !== kept.card && Math.abs(j - i) >= want && Math.abs(j - i) <= want * 3 && !seen.has(x.id) && !E.closeTo(d, kept.card, x) && E.format(x.value, d.format) !== E.format(kept.card.value, d.format) && ratioOk(d, kept.card, x));
         if (i >= 0 && near.length) { const b = near[Math.floor(rand() * near.length)]; seen.add(b.id); return { deck: d, a: kept.card, b: b, kept: true }; }
         kept = null;
@@ -269,7 +269,7 @@
       const focus = alone && deck0 && marks.length >= 3 && frand() < 0.34 ? this.dueFor(deck0.id).concat(this.albumUnmet(deck0)).filter((id) => !seen.has(id)) : [];
       for (let tries = 0; tries < 60; tries++) {
         const deck = deck0 || mix[Math.floor(rand() * mix.length)];
-        const p = poolOf(deck), want = Math.max(1, Math.round(apart(start + run) * p.length));
+        const p = poolOf(deck), want = Math.max(1, Math.round(apart(start + (surv ? right : run)) * p.length));
         const fi = focus.length && tries < 20 ? p.findIndex((c) => c.id === focus[tries % focus.length]) : -1;
         const i = fi >= 0 ? fi : Math.floor(rand() * p.length);
         const lo = Math.max(0, i - want * 2), hi = Math.min(p.length - 1, i + want * 2);
@@ -297,13 +297,13 @@
     // dots count the run, the third pays out.
     const hearts = () => h("div", { class: "ru-survbar", role: "status", "aria-label": tx("{n} lives left", { n: lives }) },
       [0, 1, 2].map((k) => { const sv = T._.s("svg", { viewBox: "0 0 28 26", width: 26, height: 24, "aria-hidden": "true" }); sv.appendChild(T._.s("path", { d: T._.HEART, fill: "currentColor" })); return h("i", { class: "ru-survheart", "data-on": String(k < lives) }, sv); }),
-      h("span", { class: "t", text: tx("No clock") }));
+      null);
     const clock = () => surv ? hearts() : h("div", { class: "ru-rushbar", role: "timer", "aria-label": tx("Time left"), "data-low": String(timeLeft() < 10000) },
       h("i", { style: "width:" + Math.min(100, 100 * timeLeft() / (RUSH_TIME * 1000)).toFixed(2) + "%" }), h("span", { class: "t", text: I.dec1(Math.floor(timeLeft() / 100) / 10) }),
       h("span", { class: "pips", "aria-hidden": "true" }, Array.from({ length: RUSH_RUN }, (_, i) => h("b", { "data-on": String(i < run % RUSH_RUN) }))));
     const draw = () => {
       if (!bar || !bar.isConnected) return;
-      if (surv) { bar.querySelectorAll(".ru-survheart").forEach((b, k) => { b.dataset.on = String(k < lives); }); bar.setAttribute("aria-label", tx("{n} lives left", { n: lives })); return; }
+      if (surv) { bar.querySelectorAll(".ru-survheart").forEach((b, k) => { b.dataset.on = String(k < lives); }); bar.dataset.last = String(lives === 1); bar.setAttribute("aria-label", tx("{n} lives left", { n: lives })); return; }
       const ms = timeLeft(), sec = Math.ceil(ms / 1000);
       bar.querySelector("i").style.width = Math.min(100, 100 * ms / (RUSH_TIME * 1000)).toFixed(2) + "%";
       bar.querySelector(".t").textContent = I.dec1(Math.floor(ms / 100) / 10);
@@ -347,7 +347,8 @@
         given !== null && !marks.length ? h("div", { class: "ru-x-banner", text: tx("Your friend got {n}", { n: given }) }) : null,
         h("div", { class: "ru-x-q" }, h("h1", { text: T._.sayLines(deck.id).q || (deck.top || tx("Higher")) + "?" }),
           // A first Rush: its rules, under the question, until the first tap (the clock waits for it). Once.
-          !firstDone && surv && this.coachDue("survival") ? h("p", { class: "ru-x-rules", "aria-live": "polite" }, h("span", { text: tx("No clock: the third wrong answer ends it") })) :
+          surv && best0 > 0 && right < best0 && best0 - right <= 3 ? h("p", { class: "ru-survnote", "aria-live": "polite", text: tx("{n} to beat your best", { n: best0 - right }) }) :
+          surv && best0 > 0 && right > best0 ? h("p", { class: "ru-survnote best", text: tx("New best") }) :
           !firstDone && !surv && this.coachDue("rush") ? h("p", { class: "ru-x-rules", "aria-live": "polite" }, h("span", { text: tx("A wrong one costs 5 seconds") }), h("span", { text: tx("3 right in a row adds 3 seconds") })) : null),
         h("div", { class: "ru-x-pair" + (come ? " come" : "") }, A, h("span", { class: "ru-x-or", text: tx("or") }), B),
         h("p", { class: "ru-filmurl", "aria-hidden": "true", text: this.siteName() })
@@ -416,6 +417,19 @@
       if (o.room) { o.room.live = right; o.room.liveTiles = marks.length; o.room.liveMarks = marks; if (this.roomTouched) this.roomTouched(); }
       this.countTile(ok, marks.length === 1);
       this.say(ok ? tx("Right") : tx("Wrong, {x} is higher", { x: other.label }));
+      if (surv && !ok && lives > 0) {
+        this.xWait = setTimeout(() => {
+          if (this.xRun !== token) return;
+          const fmtv = (x) => E.format(x.value, this.xDeck.format), box = this.el.querySelector(".ru-x-tot");
+          const go = () => { busy = false; if (this.xRun !== token) return; show(); };
+          if (box) box.append(h("div", { class: "ru-survmiss", "aria-live": "polite" },
+            h("p", { class: "nm" }, h("b", { text: other.label }), h("span", { class: "v", text: fmtv(other) })),
+            other.fact ? h("p", { class: "fa", text: other.fact }) : null,
+            h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "next", text: tx("Next"), onclick: go })));
+          const nx = box && box.querySelector(".ru-survmiss [data-act=next]"); if (nx) nx.focus({ preventScroll: true });
+        }, 650);
+        return;
+      }
       this.xWait = setTimeout(() => { busy = false; if (this.xRun !== token) return; if (surv ? lives <= 0 : left <= 0) end(); else show(); }, ok ? 250 : 700); // the pause before the next pair (his pick A, 13 Nov 2026; was 450 and 1100 ms)
     };
     // A small burst at 5, 10 and 15 right in a row: only the number, over the cards, gone in under a second.
@@ -439,7 +453,7 @@
       // Today's puzzle played in Rush (13 Nov 2026): the first game finished in today's category is the day's result.
       let daily = null;
       if (o.daily && !o.again && !this.st.get("daily:" + o.daily, null)) {
-        daily = { score: right, length: null, marks: marks.slice(0, 40), deck: deck0.id, mode: "rush", level: lvl };
+        daily = { score: right, length: null, marks: marks.slice(0, 40), deck: deck0.id, mode: surv ? "survival" : "rush", level: lvl };
         this.st.set("daily:" + o.daily, daily);
         if (this.dailyDayDone) this.dailyDayDone(o.daily);
       }

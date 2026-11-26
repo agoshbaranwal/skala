@@ -851,7 +851,8 @@
     const ways = h("div", { class: "ru-psways", role: "radiogroup", "aria-label": tx("How to play") });
     const lvls = h("div", { class: "ru-pslvls", role: "radiogroup", "aria-label": tx("Difficulty") });
     // Today's puzzle is played in Rush or Rank (it's the same for everyone); a category offers every way (Round 27).
-    const wayKeys = so && so.daily ? ["rush", "classic"] : Object.keys(WAYS);
+    // Round 28 (his note: "When I click on today's challenge I see 2 game modes ... other topics [have] all"): every way, everywhere.
+    const wayKeys = Object.keys(WAYS);
     const drawWays = () => ways.replaceChildren.apply(ways, wayKeys.map((k) => h("button", { class: "ru-psway", type: "button", role: "radio", "aria-checked": String(k === way), "data-way": k,
       onclick: () => { way = k; drawWays(); this.tick(); } }, h("span", { class: "pic" }, art(WAYS[k].art, 30)), h("span", { class: "tx" }, h("b", { text: WAYS[k].name }), h("small", { text: WAYS[k].line })),
       fresh(k) ? h("span", { class: "ru-newtag", text: tx("New") }) : null)));
@@ -1203,7 +1204,7 @@
     const day = E.utcDay(), deck = this.dailyDeck(day), no = E.dayNumber(day, this.o.epoch);
     const result = this.st.get("daily:" + day, null), shown = (result && this.deckById(result.deck)) || deck;
     const going = !result && this.dailyGoing(day, deck);
-    const peek = this.dailyPeek(day, deck), open = result && result.mode !== "rush";
+    const peek = this.dailyPeek(day, deck), open = result && (result.mode === "classic" || !result.mode);
     // Today's tiles not here yet (a dropped request, or offline on a new day): three blank tiles hold the card's shape until
     // every tile has come in and the home is drawn again (found 13 Nov 2026: the card broke the whole game instead).
     // Big Picture (Round 27): the three tiles are photo tiles (the category's colour where a tile has no photo).
@@ -1211,7 +1212,7 @@
       img, h("i", { text: c && open ? E.format(c.value, deck.format) : "?" }), h("b", { text: c ? c.label : "" })); }));
     const ends = shown.top && shown.bottom ? h("span", { class: "sub ru-tends" }, h("span", { class: "hi", text: shown.top }),
       icon("M3 12h17M15 6.5l5.5 5.5-5.5 5.5", 16, "currentColor", 2.6), h("span", { text: shown.bottom })) : h("span", { class: "sub", text: shown.name });
-    const score = result ? (result.mode === "rush" ? tx("{n} right", { n: result.score }) : tx("{a} of {b}", { a: result.score, b: result.length })) : null;
+    const score = result ? (result.mode === "rush" || result.mode === "survival" || !result.length ? tx("{n} right", { n: result.score }) : tx("{a} of {b}", { a: result.score, b: result.length })) : null;
     const btn = result
       ? h("div", { class: "ru-todaybtns" },
           h("button", { class: "ru-btn ru-todayshare", type: "button", "data-act": "daily-share", "aria-label": tx("Share"), title: tx("Share"), onclick: (e) => this.share(this.dailyShare(no, shown, result), e.currentTarget) }, icon(PATH.share, 20, "currentColor", 2.4)),
@@ -1270,6 +1271,7 @@
   App.prototype.playDaily = function (way, lvl, again) {
     const day = E.utcDay(), deck = this.dailyDeck(day), done = !!this.st.get("daily:" + day, null);
     if (way === "rush" && this.tot) this.tot({ deck: deck, level: lvl, seed: E.hash("rankup:" + day + ":" + deck.id + ":rush:" + lvl), daily: day, again: !!again || done });
+    else if (way !== "classic" && this.playWay && WAYS[way]) this.playWay(way, deck, { level: lvl, seed: E.hash("rankup:" + day + ":" + deck.id + ":" + way + ":" + lvl), daily: day, again: !!again || done, rg: "w" });
     else this.start(deck, true, { level: lvl, again: !!again || done });
   };
   // The first three tiles of a day's puzzle, dealt exactly as the game deals them.
@@ -3518,8 +3520,9 @@
   };
   App.prototype.dailyShare = function (no, deck, r) {
     // How it was played, when it wasn't the usual Classic at Medium (13 Nov 2026: the mode and difficulty are a choice).
-    const rush = r.mode === "rush", usual = !rush && (!r.level || r.level === "normal");
-    const how = usual ? "" : " · " + wayName(rush ? "rush" : "classic") + " · " + LEVEL_NAMES[r.level || "normal"];
+    // Round 28: today's puzzle can be played in any way; Rush and Survival score a count, the others "a of b".
+    const rush = r.mode === "rush" || r.mode === "survival" || !r.length, usual = (!r.mode || r.mode === "classic") && (!r.level || r.level === "normal");
+    const how = usual ? "" : " · " + wayName(r.mode || "classic") + " · " + LEVEL_NAMES[r.level || "normal"];
     const saved = this.standing || this.st.get("standing", null), stand = usual && saved && saved.no === no ? saved : null;
     const base = this.shareLink(), what = (deck.top && deck.bottom ? rangeOf(deck) : deck.name) + how, heading = this.o.title + " " + tx("No. {n}", { n: no });
     const big = rush ? String(r.score) : r.score + "/" + r.length, said = rush ? tx("{n} right", { n: r.score }) : tx("{a} of {b}", { a: r.score, b: r.length });

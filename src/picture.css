@@ -539,3 +539,17 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-ffnext { min-height: 64px; padding-top: 12px; }
 .ru .ru-ffnext .ru-btn { width: 100%; }
 @media (prefers-reduced-motion: reduce) { .ru .ru-fflist.deal .ru-fftile, .ru .ru-fftime[data-wait="1"] i { animation: none; } }
+
+/* ---- Round 28: Survival climbs (difficulty by total right), hearts crack, a miss pauses with the fact -------------- */
+.ru .ru-survheart.lost svg { animation: ru-crack 0.7s ease-in; }
+@keyframes ru-crack { 0% { transform: none; } 20% { transform: rotate(-12deg) scale(1.1); } 55% { transform: translateY(18px) rotate(18deg) scale(0.8); opacity: 0; } 56% { transform: none; opacity: 0; } 100% { transform: none; opacity: 1; } }
+.ru .ru-survbar[data-last="true"] .ru-survheart[data-on="true"] { animation: ru-lastlife 0.9s ease-in-out infinite; }
+@keyframes ru-lastlife { 50% { transform: scale(1.18); } }
+.ru .ru-survnote { display: inline-block; margin: 6px auto 0; padding: 4px 12px; border-radius: 999px; background: #FFF4E0; color: #9A4A00; font-size: 14px; font-weight: 800; }
+.ru .ru-survnote.best { background: #E7F8EF; color: #0B7A3B; }
+.ru .ru-survmiss { margin-top: 12px; padding: 14px 16px; border-radius: 16px; background: #F4F4F5; animation: ru-qzsheet 0.24s cubic-bezier(.2,.9,.3,1); }
+.ru .ru-survmiss .nm { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0; font-size: 16px; font-weight: 800; }
+.ru .ru-survmiss .nm .v { font-family: var(--ru-num); font-size: 22px; font-weight: 400; white-space: nowrap; }
+.ru .ru-survmiss .fa { margin: 6px 0 0; font-size: 15px; line-height: 21px; font-weight: 500; color: #3F3F46; }
+.ru .ru-survmiss .ru-btn { width: 100%; margin-top: 12px; }
+.ru[data-theme="dark"] .ru-survmiss { background: #1C1C20; } .ru[data-theme="dark"] .ru-survmiss .fa { color: #D4D4D8; }

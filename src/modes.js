@@ -19,7 +19,7 @@
   // New on the category sheet for two weeks from Round 27's release.
   const ADDED = "2026-11-28";
   const fresh = () => { const days = (Date.parse(E.utcDay() + "T00:00:00Z") - Date.parse(ADDED + "T00:00:00Z")) / 86400000; return days >= 0 && days < 14; };
-  WAYS.survival = { art: "survival", fresh: fresh, get name() { return tx("Survival"); }, get line() { return tx("No clock: the third wrong answer ends it"); } };
+  WAYS.survival = { art: "survival", fresh: fresh, get name() { return tx("Survival"); }, get line() { return tx("Three lives, no clock"); } };
   WAYS.fastest = { art: "fastest", fresh: fresh, get name() { return tx("Fastest Finger"); }, get line() { return tx("Put four in order, fast"); } };
   WAYS.groups = { art: "groups", fresh: fresh, get name() { return tx("Groups"); }, get line() { return tx("Sort 16 into four groups"); } };
 
@@ -161,6 +161,14 @@
   };
   const coachLine = (app, k, words) => (app.coachDue(k) ? h("p", { class: "ru-x-rules ru-mcoach", "aria-live": "polite" }, h("span", { text: words })) : null);
 
+  /* Round 28: today's puzzle in any way to play. The first game finished in today's category is the day's result, like
+   * Rush's and Rank's; the streak counts it the same. */
+  App.prototype.dailyFinish = function (o, mode, score, length, marks, deckId, lvl) {
+    if (!o || !o.daily || o.again || this.st.get("daily:" + o.daily, null)) return;
+    this.st.set("daily:" + o.daily, { score: score, length: length, marks: (marks || []).slice(0, 40), deck: deckId, mode: mode, level: lvl });
+    if (this.dailyDayDone) this.dailyDayDone(o.daily);
+  };
+
   /* ---- Fastest Finger (Round 28: "the timer starts before a player can read the options", his note, 27 Nov 2026) -----
    * Five sets. Each set: the question, then the four tiles deal in; the clock waits for the first tap, or 2.5 s after the
    * tiles land (reading time), then a 10 s limit drains. Tap them in order; the fourth tap locks (no Lock button); tapping a
@@ -285,6 +293,7 @@
       const right = perfect();
       const better = !best0 || right > best0.s || (right === best0.s && right > 0 && total < best0.t);
       if (better && sets.length) this.st.set(bestKey, { s: right, t: Math.round(total) });
+      this.dailyFinish(o, "fastest", right, FF_SETS, sets.map((x) => x.ok), deck0 ? deck0.id : null, lvl);
       const tl = []; sets.forEach((x) => x.ids.forEach((id) => tl.push([id, x.ok ? 1 : 0, 0])));
       const items = []; sets.forEach((x) => x.ids.forEach((id, k) => items.push([id, "", x.picked[k] === id])));
       if (this.histAdd) this.histAdd({ m: "fastest", d: scope, l: lvl, s: right, n: FF_SETS, of: FF_SETS, r: right, b: better && best0 ? 1 : 0, tl: tl.slice(0, 60), ms: Math.round(total) });
@@ -536,6 +545,7 @@
       stopClock(); this.stopX(); this.el.dataset.state = "real-end";
       const right = marks.filter(Boolean).length, better = right > best0;
       if (better) this.st.set(bestKey, right);
+      this.dailyFinish(o, "real", right, QUIZ_N, marks, deck0 ? deck0.id : null, lvl);
       if (this.histAdd) this.histAdd({ m: "real", d: scope, l: lvl, s: right, n: marks.length, of: QUIZ_N, r: right, b: better && best0 ? 1 : 0, tl: asked.slice(0, 40) });
       this.note("end", "real", scope, right, { deck: deck0 ? deck0.id : null, tiles: marks.length });
       if (better && best0) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
