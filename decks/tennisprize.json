@@ -5,12 +5,13 @@
  "property": "Career prize money",
  "top": "Most prize money",
  "bottom": "Least prize money",
- "rank": 5,
- "since": "2026-11-11",
  "format": {
-  "prefix": "$",
-  "sig": 3
+  "sig": 3,
+  "currency": "USD"
  },
+ "scope": "Not adjusted for inflation, Nov 2026",
+ "since": "2026-11-11",
+ "rank": 5,
  "cards": [
   {
    "id": "tennisprize-1",
@@ -56,11 +57,11 @@
    "fact": "Before he won 20 majors, he worked as a ball boy"
   },
   {
-   "id": "tennisprize-4",
+   "id": "tennisprize-71",
    "label": "Alexander Zverev",
    "detail": "German, Olympic champion in Tokyo, still playing",
-   "value": 76079552,
-   "source": "https://en.wikipedia.org/w/index.php?title=Open_Era_tennis_records_%E2%80%93_Men%27s_singles&oldid=1384740851",
+   "value": 78838552,
+   "source": "https://en.wikipedia.org/w/index.php?title=Open_Era_tennis_records_%E2%80%93_Men%27s_singles&oldid=1387729863",
    "known": 2,
    "kr": {
     "in": 3,
@@ -79,22 +80,22 @@
    "known": 1,
    "kr": {
     "in": 2,
-    "eu": 2,
+    "eu": 1,
     "us": 3
    },
    "fact": "In 2024 he became the first Italian ever to reach world No. 1",
    "factSource": "https://en.wikipedia.org/w/index.php?title=Jannik_Sinner&oldid=1384497347"
   },
   {
-   "id": "tennisprize-6",
+   "id": "tennisprize-72",
    "label": "Carlos Alcaraz",
    "detail": "Spanish superstar of the 2020s",
-   "value": 69137608,
-   "source": "https://en.wikipedia.org/w/index.php?title=Open_Era_tennis_records_%E2%80%93_Men%27s_singles&oldid=1384740851",
+   "value": 74308608,
+   "source": "https://en.wikipedia.org/w/index.php?title=Open_Era_tennis_records_%E2%80%93_Men%27s_singles&oldid=1387729863",
    "known": 1,
    "kr": {
     "in": 2,
-    "eu": 2,
+    "eu": 1,
     "us": 3
    },
    "fact": "He is the youngest man ever to win all four majors",
@@ -109,17 +110,17 @@
    "known": 1,
    "kr": {
     "in": 2,
-    "eu": 2,
+    "eu": 1,
     "us": 3
    },
    "fact": "He is the only player, man or woman, with two Olympic gold medals in singles"
   },
   {
-   "id": "tennisprize-8",
+   "id": "tennisprize-73",
    "label": "Daniil Medvedev",
    "detail": "Russian, won the US Open in 2021",
-   "value": 55060133,
-   "source": "https://en.wikipedia.org/w/index.php?title=Open_Era_tennis_records_%E2%80%93_Men%27s_singles&oldid=1384740851",
+   "value": 56208133,
+   "source": "https://en.wikipedia.org/w/index.php?title=Open_Era_tennis_records_%E2%80%93_Men%27s_singles&oldid=1387729863",
    "known": 2,
    "kr": {
     "in": 3,
@@ -139,38 +140,25 @@
    "kr": {
     "in": 2,
     "eu": 2,
-    "us": 2
+    "us": 1
    },
    "fact": "He finished six years in a row as world No. 1, a record"
   },
   {
-   "id": "tennisprize-10",
-   "label": "Stefanos Tsitsipas",
-   "detail": "Greek star of the 2020s, still playing",
-   "value": 39841492,
-   "source": "https://en.wikipedia.org/w/index.php?title=Open_Era_tennis_records_%E2%80%93_Men%27s_singles&oldid=1384740851",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "fact": "Tennis runs in the family: his mother played on the women's tour",
-   "factSource": "https://en.wikipedia.org/w/index.php?title=Stefanos_Tsitsipas&oldid=1384049683"
-  },
-  {
-   "id": "tennisprize-11",
+   "id": "tennisprize-74",
    "label": "Stan Wawrinka",
    "detail": "Swiss, three majors in the mid-2010s",
-   "value": 38742890,
-   "source": "https://en.wikipedia.org/w/index.php?title=Stan_Wawrinka&oldid=1383502439",
+   "value": 39758532,
+   "source": "https://www.atptour.com/en/players/stan-wawrinka/w367/overview",
    "known": 2,
    "kr": {
     "in": 3,
     "eu": 2,
     "us": 3
    },
-   "fact": "In all three of his major finals, he beat the world No. 1"
+   "fact": "In all three of his major finals, he beat the world No. 1",
+   "factSource": "https://en.wikipedia.org/w/index.php?title=Stan_Wawrinka&oldid=1383502439",
+   "calc": "ATP career prize money, read 26 Nov 2026 from https://www.atptour.com/en/-/www/players/hero/w367"
   },
   {
    "id": "tennisprize-12",
@@ -181,8 +169,8 @@
    "known": 1,
    "kr": {
     "in": 2,
-    "eu": 2,
-    "us": 2
+    "eu": 1,
+    "us": 1
    },
    "fact": "He fell to world No. 141 in 1997, then was back at No. 1 two years later"
   },
@@ -223,7 +211,7 @@
    "known": 1,
    "kr": {
     "in": 3,
-    "eu": 2,
+    "eu": 1,
     "us": 3
    },
    "fact": "He won Wimbledon in 1985 at 17, still the youngest men's champion ever"
@@ -350,7 +338,7 @@
    "kr": {
     "in": 3,
     "eu": 2,
-    "us": 2
+    "us": 1
    },
    "fact": "Won an Open Era record 155 titles: 77 singles, 77 doubles and 1 mixed doubles"
   },
@@ -433,7 +421,7 @@
    "known": 1,
    "kr": {
     "in": 3,
-    "eu": 2,
+    "eu": 1,
     "us": 3
    },
    "fact": "In 1979 he became the first player to earn over $1 million in a single season"
@@ -495,18 +483,20 @@
    "fact": "After his Wimbledon win he climbed into the stands, starting a tradition"
   },
   {
-   "id": "tennisprize-35",
+   "id": "tennisprize-75",
    "label": "Sumit Nagal",
    "detail": "India's top men's singles player of the 2020s",
-   "value": 1824452,
-   "source": "https://en.wikipedia.org/w/index.php?title=Sumit_Nagal&oldid=1379408552",
+   "value": 2031848,
+   "source": "https://www.atptour.com/en/players/sumit-nagal/n897/overview",
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
    },
-   "fact": "He won the 2015 Wimbledon boys' doubles with a partner from Vietnam"
+   "fact": "He won the 2015 Wimbledon boys' doubles with a partner from Vietnam",
+   "factSource": "https://en.wikipedia.org/w/index.php?title=Sumit_Nagal&oldid=1379408552",
+   "calc": "ATP career prize money, read 26 Nov 2026 from https://www.atptour.com/en/-/www/players/hero/n897"
   },
   {
    "id": "tennisprize-36",
@@ -630,8 +620,8 @@
    "known": 1,
    "kr": {
     "in": 3,
-    "eu": 3,
-    "us": 2
+    "eu": 2,
+    "us": 1
    },
    "fact": "In 1973 she beat Bobby Riggs in the famous Battle of the Sexes match"
   },
@@ -671,9 +661,9 @@
    "source": "https://en.wikipedia.org/w/index.php?title=Maria_Sharapova&oldid=1384003206",
    "known": 1,
    "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
+    "in": 1,
+    "eu": 1,
+    "us": 1
    },
    "fact": "She won Wimbledon at 17, beating two-time defending champion Serena Williams"
   },
@@ -860,11 +850,11 @@
    "fact": "Just 1.58 m tall, she was nicknamed the Little Assassin"
   },
   {
-   "id": "tennisprize-61",
+   "id": "tennisprize-76",
    "label": "Aryna Sabalenka",
    "detail": "Belarusian power hitter of the 2020s",
-   "value": 53310864,
-   "source": "https://en.wikipedia.org/w/index.php?title=WTA_Tour_records&oldid=1384447298",
+   "value": 53760864,
+   "source": "https://en.wikipedia.org/w/index.php?title=WTA_Tour_records&oldid=1387039112",
    "known": 2,
    "kr": {
     "in": 3,
@@ -890,11 +880,11 @@
    "factSource": "https://en.wikipedia.org/w/index.php?title=Iga_%C5%9Awi%C4%85tek&oldid=1384631252"
   },
   {
-   "id": "tennisprize-63",
+   "id": "tennisprize-77",
    "label": "Venus Williams",
    "detail": "American, five Wimbledon titles from 2000",
-   "value": 43357200,
-   "source": "https://en.wikipedia.org/w/index.php?title=WTA_Tour_records&oldid=1384447298",
+   "value": 43361575,
+   "source": "https://en.wikipedia.org/w/index.php?title=WTA_Tour_records&oldid=1387039112",
    "known": 1,
    "kr": {
     "in": 2,
@@ -920,11 +910,11 @@
    "factSource": "https://en.wikipedia.org/w/index.php?title=Naomi_Osaka&oldid=1384339297"
   },
   {
-   "id": "tennisprize-65",
+   "id": "tennisprize-78",
    "label": "Coco Gauff",
    "detail": "American, US Open champion in 2023",
-   "value": 36836617,
-   "source": "https://en.wikipedia.org/w/index.php?title=WTA_Tour_records&oldid=1384447298",
+   "value": 37516617,
+   "source": "https://en.wikipedia.org/w/index.php?title=WTA_Tour_records&oldid=1387039112",
    "known": 2,
    "kr": {
     "in": 3,
@@ -1004,6 +994,54 @@
     "us": 3
    },
    "fact": "She was the first Brazilian woman of the Open Era to reach the world's top 10"
+  },
+  {
+   "id": "tennisprize-79",
+   "label": "Rohan Bopanna",
+   "detail": "Indian doubles star, retired in 2025",
+   "value": 7455122,
+   "source": "https://www.atptour.com/en/players/rohan-bopanna/b757/overview",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Became doubles world No. 1 at 43, the oldest first-time No. 1 ever",
+   "factSource": "https://en.wikipedia.org/w/index.php?title=Rohan_Bopanna&oldid=1387747740",
+   "calc": "ATP career prize money, read 26 Nov 2026 from https://www.atptour.com/en/-/www/players/hero/b757"
+  },
+  {
+   "id": "tennisprize-80",
+   "label": "Mahesh Bhupathi",
+   "detail": "Indian doubles star, Leander Paes's long-time partner",
+   "value": 6665907,
+   "source": "https://www.atptour.com/en/players/mahesh-bhupathi/b471/overview",
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "In 1997 he became the first Indian to win a Grand Slam title, in mixed doubles",
+   "factSource": "https://en.wikipedia.org/w/index.php?title=Mahesh_Bhupathi&oldid=1386456773",
+   "calc": "ATP career prize money, read 26 Nov 2026 from https://www.atptour.com/en/-/www/players/hero/b471"
+  },
+  {
+   "id": "tennisprize-81",
+   "label": "Michael Stich",
+   "detail": "German, Wimbledon champion in 1991",
+   "value": 12595128,
+   "source": "https://www.atptour.com/en/players/michael-stich/s351/overview",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "Won Olympic doubles gold in 1992, partnering fellow German Boris Becker",
+   "factSource": "https://en.wikipedia.org/w/index.php?title=Michael_Stich&oldid=1374681763",
+   "calc": "ATP career prize money, read 26 Nov 2026 from https://www.atptour.com/en/-/www/players/hero/s351"
   }
  ]
 }

@@ -10,6 +10,7 @@
   "compactFrom": null
  },
  "scope": "Per 100 g or 100 ml",
+ "gap": 0.05,
  "cards": [
   {
    "id": "sugar-v2-1",
@@ -318,6 +319,22 @@
    "as": "watermelon"
   },
   {
+   "id": "sugar-v2-64",
+   "label": "Fuze Tea peach",
+   "detail": "Bottled iced tea sold across Europe",
+   "value": 6.9,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://www.coca-cola.com/de/de/brands/fuze-tea",
+   "calc": "Fuze Tea Pfirsich: 6.9 g sugar per 100 ml on Coca-Cola Germany's page",
+   "fact": "The brand began in Northern California in 2001",
+   "factSource": "https://en.wikipedia.org/wiki/Fuze_Beverage"
+  },
+  {
    "id": "sugar-v2-19",
    "label": "Kefir",
    "detail": "Tangy fermented milk drink",
@@ -367,6 +384,21 @@
    "fact": "China grows about two thirds of the world's peaches",
    "factSource": "https://en.wikipedia.org/wiki/Peach",
    "as": "a peach"
+  },
+  {
+   "id": "sugar-v2-63",
+   "label": "Capri-Sun Orange",
+   "detail": "Orange fruit drink in a foil pouch",
+   "value": 8.6,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.capri-sun.com/de/produkte/core/orange/",
+   "calc": "Maker: Capri-Sun Orange has 8.6% sugar, 8.6 g per 100 ml",
+   "fact": "The classic pouch is sold in more than 100 countries"
   },
   {
    "id": "sugar-v2-22",
@@ -420,6 +452,22 @@
    "as": "pineapple"
   },
   {
+   "id": "sugar-v2-61",
+   "label": "Thums Up",
+   "detail": "Fizzy cola from India",
+   "value": 10.4,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.coca-cola.com/in/en/brands/thums-up/products-thums-up",
+   "calc": "Total sugars 10.4 g per 100 ml on Coca-Cola India's page",
+   "fact": "Its makers dropped the 'b' from 'Thumbs' to make the name unique",
+   "factSource": "https://en.wikipedia.org/wiki/Thums_Up"
+  },
+  {
    "id": "sugar-v2-25",
    "label": "Coca-Cola",
    "detail": "The original full-sugar cola",
@@ -434,6 +482,22 @@
    "calc": "10.6 g per 100 ml on the UK label",
    "fact": "The name comes from two first ingredients, coca leaves and kola nuts",
    "factSource": "https://en.wikipedia.org/wiki/Coca-Cola"
+  },
+  {
+   "id": "sugar-v2-62",
+   "label": "Limca",
+   "detail": "Lemon and lime fizzy drink from India",
+   "value": 10.7,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.coca-cola.com/in/en/brands/limca",
+   "calc": "Total sugars 10.7 g per 100 ml on Coca-Cola India's page",
+   "fact": "Created in 1977 after Duke's Lemonade refused to share its recipe",
+   "factSource": "https://en.wikipedia.org/wiki/Limca"
   },
   {
    "id": "sugar-v2-26",

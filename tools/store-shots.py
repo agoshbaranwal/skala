@@ -16,7 +16,8 @@ SHOTS = os.path.join(ROOT, "shots"); os.makedirs(SHOTS, exist_ok=True)
 today = dt.date.today(); d = lambda k: (today - dt.timedelta(days=k)).isoformat()
 lived = {"streak": {"n": 34, "last": today.isoformat(), "best": 34, "freezes": 2, "played": [d(k) for k in range(0, 34)], "frozen": []},
          "recent": ["height", "price", "films"], "best:normal:height": 16, "best:normal:price": 11, "best:normal:speed": 15, "best:normal": 16,
-         "best:normal:films": 7, "stats": {"games": 164, "tiles": 1812, "right": 1390, "since": d(40)}, "installNudge": "done"}
+         "best:normal:films": 7, "stats": {"games": 164, "tiles": 1812, "right": 1390, "since": d(40)}, "installNudge": "done",
+         "pics": True}  # Round 26: pictures on cards (on for everyone from 2 Dec 2026)
 def raw(size, name): return os.path.join(RAW, size + "-" + name + ".png")
 def phone():
     c = Chrome(390, 844, mobile=True, gpu=True); c.resize(390, 844, mobile=True, dpr=3)
@@ -38,9 +39,17 @@ def capture(c, size):
     c.eval("document.querySelector('[data-act=streak],[data-act=streak-panel]').click(); return 1"); time.sleep(3.2)
     c.shot(raw(size, "streak"))
     F.fresh(c, extra=lived); time.sleep(0.6)
-    F.play_way(c, "rush", "speed"); F.wait_state(c, "tot"); time.sleep(0.5)
-    a, b = F.tot_cards(c); hi = a if F.CARD[a][1]["value"] > F.CARD[b][1]["value"] else b  # a right pick: "1 right", no -5 s
-    c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % hi); time.sleep(0.12); c.shot(raw(size, "higher"))
+    F.play_way(c, "rush", "landmarks"); F.wait_state(c, "tot"); time.sleep(1.2)
+    # Round 26: right picks until both cards on screen carry a photo (at least two first, so the row of answers shows
+    # under the clock), then the right pick turns green
+    for k in range(12):
+        a, b = F.tot_cards(c); hi = a if F.CARD[a][1]["value"] > F.CARD[b][1]["value"] else b
+        both = c.eval("return [...document.querySelectorAll('.ru-x-pick .ru-pic')].filter(i => i.complete && i.naturalWidth).length") == 2
+        last = k >= 2 and both
+        c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % hi)
+        time.sleep(0.12 if last else 1.3)
+        if last: break
+    c.shot(raw(size, "higher"))
     F.fresh(c, extra=lived); time.sleep(0.6)
     c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); time.sleep(0.5); c.shot(raw(size, "friends"))
 # Round 22 (14 Nov 2026): Settle it is gone; the Friends page is the games table.

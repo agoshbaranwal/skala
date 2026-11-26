@@ -2,15 +2,21 @@
   "id": "iplruns",
   "name": "IPL runs",
   "group": "Sport",
-  "packs": [
-    "cricket"
-  ],
   "property": "IPL runs",
   "top": "Most runs",
   "bottom": "Fewest runs",
   "format": {
     "compactFrom": null
   },
+  "scope": "To the end of IPL 2026",
+  "only": [
+    "in"
+  ],
+  "packs": [
+    "cricket"
+  ],
+  "daily": false,
+  "since": "2026-11-11",
   "cards": [
     {
       "id": "iplruns-1",
@@ -864,7 +870,5 @@
       "fact": "Went unsold at the 2018 auction despite two IPL hundreds",
       "factSource": "https://en.wikipedia.org/w/index.php?title=Hashim_Amla&oldid=1380894908"
     }
-  ],
-  "since": "2026-11-11",
-  "daily": false
+  ]
 }

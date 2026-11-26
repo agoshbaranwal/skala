@@ -1,27 +1,34 @@
 {
   "id": "bollywoodstars",
-  "name": "Bollywood stars on Instagram",
+  "name": "Indian film stars on Instagram",
   "group": "Celebrities",
-  "packs": [
-    "bollywood"
-  ],
-  "theme": true,
   "property": "Followers",
   "top": "Most followers",
   "bottom": "Fewest followers",
   "format": {
     "sig": 3
   },
+  "scope": "Instagram, 26 Nov 2026",
+  "only": [
+    "in"
+  ],
+  "packs": [
+    "bollywood"
+  ],
+  "daily": false,
+  "since": "2026-11-11",
+  "theme": true,
+  "gap": 0.03,
   "cards": [
     {
-      "id": "bollywoodstars-1",
+      "id": "bollywoodstars-51",
       "label": "Shraddha Kapoor",
       "detail": "Actress, star of Aashiqui 2 and Stree",
-      "value": 93324219,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 92700000,
+      "source": "https://www.instagram.com/shraddhakapoor/",
       "known": 1,
       "kr": {
-        "in": 2,
+        "in": 1,
         "eu": 3,
         "us": 3
       },
@@ -29,11 +36,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Shraddha_Kapoor"
     },
     {
-      "id": "bollywoodstars-2",
+      "id": "bollywoodstars-52",
       "label": "Priyanka Chopra",
       "detail": "Actress, producer and singer",
-      "value": 92983274,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 92500000,
+      "source": "https://www.instagram.com/priyankachopra/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -44,11 +51,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Priyanka_Chopra"
     },
     {
-      "id": "bollywoodstars-3",
+      "id": "bollywoodstars-53",
       "label": "Alia Bhatt",
       "detail": "Actress, daughter of Mahesh Bhatt",
-      "value": 85705034,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 85000000,
+      "source": "https://www.instagram.com/aliaabhatt/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -59,11 +66,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Alia_Bhatt"
     },
     {
-      "id": "bollywoodstars-4",
+      "id": "bollywoodstars-54",
       "label": "Katrina Kaif",
       "detail": "Actress, star of the Tiger spy films",
-      "value": 78991051,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 78500000,
+      "source": "https://www.instagram.com/katrinakaif/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -74,11 +81,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Katrina_Kaif"
     },
     {
-      "id": "bollywoodstars-5",
+      "id": "bollywoodstars-55",
       "label": "Deepika Padukone",
       "detail": "Actress, star of Pathaan and Om Shanti Om",
-      "value": 78384009,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 77600000,
+      "source": "https://www.instagram.com/deepikapadukone/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -89,11 +96,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Deepika_Padukone"
     },
     {
-      "id": "bollywoodstars-6",
+      "id": "bollywoodstars-56",
       "label": "Salman Khan",
       "detail": "Actor, star of Dabangg and the Tiger films",
-      "value": 72024710,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 72700000,
+      "source": "https://www.instagram.com/beingsalmankhan/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -104,11 +111,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Salman_Khan"
     },
     {
-      "id": "bollywoodstars-7",
+      "id": "bollywoodstars-57",
       "label": "Anushka Sharma",
       "detail": "Actress who debuted in Rab Ne Bana Di Jodi",
-      "value": 67817490,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 66800000,
+      "source": "https://www.instagram.com/anushkasharma/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -119,11 +126,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Anushka_Sharma"
     },
     {
-      "id": "bollywoodstars-8",
+      "id": "bollywoodstars-58",
       "label": "Akshay Kumar",
       "detail": "Actor, star of the Khiladi films",
-      "value": 65411785,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 64400000,
+      "source": "https://www.instagram.com/akshaykumar/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -134,11 +141,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Akshay_Kumar"
     },
     {
-      "id": "bollywoodstars-9",
+      "id": "bollywoodstars-59",
       "label": "Hrithik Roshan",
       "detail": "Actor, star of Krrish and War",
-      "value": 48969372,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 48700000,
+      "source": "https://www.instagram.com/hrithikroshan/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -149,11 +156,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Hrithik_Roshan"
     },
     {
-      "id": "bollywoodstars-10",
+      "id": "bollywoodstars-60",
       "label": "Shah Rukh Khan",
       "detail": "Actor known as King Khan",
-      "value": 48763728,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 48400000,
+      "source": "https://www.instagram.com/iamsrk/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -164,11 +171,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Shah_Rukh_Khan"
     },
     {
-      "id": "bollywoodstars-11",
+      "id": "bollywoodstars-61",
       "label": "Ranveer Singh",
       "detail": "Actor, star of Gully Boy and Dhurandhar",
-      "value": 48029005,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 47700000,
+      "source": "https://www.instagram.com/ranveersingh/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -179,11 +186,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Ranveer_Singh"
     },
     {
-      "id": "bollywoodstars-12",
+      "id": "bollywoodstars-62",
       "label": "Madhuri Dixit",
       "detail": "Actress, star of Hum Aapke Hain Koun..!",
-      "value": 38360830,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 37900000,
+      "source": "https://www.instagram.com/madhuridixitnene/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -194,11 +201,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Madhuri_Dixit"
     },
     {
-      "id": "bollywoodstars-13",
+      "id": "bollywoodstars-63",
       "label": "Amitabh Bachchan",
       "detail": "Actor, star of Sholay and Don",
-      "value": 36520635,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 36100000,
+      "source": "https://www.instagram.com/amitabhbachchan/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -209,11 +216,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Amitabh_Bachchan"
     },
     {
-      "id": "bollywoodstars-14",
+      "id": "bollywoodstars-64",
       "label": "Allu Arjun",
       "detail": "Telugu actor, star of the Pushpa films",
-      "value": 27874168,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 27900000,
+      "source": "https://www.instagram.com/alluarjunonline/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -224,11 +231,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Allu_Arjun"
     },
     {
-      "id": "bollywoodstars-15",
+      "id": "bollywoodstars-65",
       "label": "Kareena Kapoor",
       "detail": "Actress, star of Jab We Met and K3G",
-      "value": 13850491,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 14200000,
+      "source": "https://www.instagram.com/kareenakapoorkhan/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -239,11 +246,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Kareena_Kapoor"
     },
     {
-      "id": "bollywoodstars-16",
+      "id": "bollywoodstars-66",
       "label": "Aishwarya Rai",
       "detail": "Actress, star of Devdas and Jodhaa Akbar",
-      "value": 14882740,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 14700000,
+      "source": "https://www.instagram.com/aishwaryaraibachchan_arb/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -254,11 +261,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Aishwarya_Rai"
     },
     {
-      "id": "bollywoodstars-17",
+      "id": "bollywoodstars-67",
       "label": "Ajay Devgn",
       "detail": "Actor, star of Singham and Drishyam",
-      "value": 12095321,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 11900000,
+      "source": "https://www.instagram.com/ajaydevgn/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -269,11 +276,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Ajay_Devgn"
     },
     {
-      "id": "bollywoodstars-18",
+      "id": "bollywoodstars-68",
       "label": "Prabhas",
       "detail": "Telugu actor, star of Baahubali",
-      "value": 13783503,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 14000000,
+      "source": "https://www.instagram.com/actorprabhas/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -284,14 +291,14 @@
       "factSource": "https://en.wikipedia.org/wiki/Prabhas"
     },
     {
-      "id": "bollywoodstars-19",
+      "id": "bollywoodstars-69",
       "label": "Rashmika Mandanna",
       "detail": "Actress, star of Pushpa and Animal",
-      "value": 51636988,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 50800000,
+      "source": "https://www.instagram.com/rashmika_mandanna/",
       "known": 1,
       "kr": {
-        "in": 2,
+        "in": 1,
         "eu": 3,
         "us": 3
       },
@@ -299,11 +306,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Rashmika_Mandanna"
     },
     {
-      "id": "bollywoodstars-20",
+      "id": "bollywoodstars-70",
       "label": "Kajol",
       "detail": "Actress, star of DDLJ and Kuch Kuch Hota Hai",
-      "value": 18655703,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 18600000,
+      "source": "https://www.instagram.com/kajol/",
       "known": 1,
       "kr": {
         "in": 1,
@@ -314,26 +321,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Kajol"
     },
     {
-      "id": "bollywoodstars-21",
-      "label": "Jacqueline Fernandez",
-      "detail": "Actress, star of Housefull 2 and Race 2",
-      "value": 66897039,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Crowned Miss Universe Sri Lanka in 2006",
-      "factSource": "https://en.wikipedia.org/wiki/Jacqueline_Fernandez"
-    },
-    {
-      "id": "bollywoodstars-22",
+      "id": "bollywoodstars-71",
       "label": "Disha Patani",
       "detail": "Actress in M.S. Dhoni: The Untold Story",
-      "value": 60532060,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 60000000,
+      "source": "https://www.instagram.com/dishapatani/",
       "known": 2,
       "kr": {
         "in": 2,
@@ -344,11 +336,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Disha_Patani"
     },
     {
-      "id": "bollywoodstars-23",
+      "id": "bollywoodstars-72",
       "label": "Kriti Sanon",
       "detail": "Actress, star of Heropanti and Housefull 4",
-      "value": 58108639,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 57600000,
+      "source": "https://www.instagram.com/kritisanon/",
       "known": 2,
       "kr": {
         "in": 2,
@@ -359,41 +351,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Kriti_Sanon"
     },
     {
-      "id": "bollywoodstars-24",
-      "label": "Kartik Aaryan",
-      "detail": "Actor, star of Luka Chuppi and Chandu Champion",
-      "value": 50482632,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "He made his film debut while studying engineering",
-      "factSource": "https://en.wikipedia.org/wiki/Kartik_Aaryan"
-    },
-    {
-      "id": "bollywoodstars-25",
-      "label": "Shahid Kapoor",
-      "detail": "Actor, star of Kabir Singh",
-      "value": 48571582,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "He trained as a dancer at Shiamak Davar's academy",
-      "factSource": "https://en.wikipedia.org/wiki/Shahid_Kapoor"
-    },
-    {
-      "id": "bollywoodstars-26",
+      "id": "bollywoodstars-73",
       "label": "Nora Fatehi",
       "detail": "Dancer and actress, the face of Dilbar",
-      "value": 46589848,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 46100000,
+      "source": "https://www.instagram.com/norafatehi/",
       "known": 2,
       "kr": {
         "in": 2,
@@ -404,11 +366,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Nora_Fatehi"
     },
     {
-      "id": "bollywoodstars-27",
+      "id": "bollywoodstars-74",
       "label": "Varun Dhawan",
       "detail": "Actor, son of director David Dhawan",
-      "value": 45260474,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 44800000,
+      "source": "https://www.instagram.com/varundvn/",
       "known": 2,
       "kr": {
         "in": 2,
@@ -419,11 +381,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Varun_Dhawan"
     },
     {
-      "id": "bollywoodstars-28",
+      "id": "bollywoodstars-75",
       "label": "Sara Ali Khan",
       "detail": "Actress, daughter of Saif Ali Khan",
-      "value": 44986537,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 44400000,
+      "source": "https://www.instagram.com/saraalikhan95/",
       "known": 2,
       "kr": {
         "in": 2,
@@ -434,11 +396,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Sara_Ali_Khan"
     },
     {
-      "id": "bollywoodstars-29",
+      "id": "bollywoodstars-76",
       "label": "Tiger Shroff",
       "detail": "Action star, son of Jackie Shroff",
-      "value": 39426759,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 39200000,
+      "source": "https://www.instagram.com/tigerjackieshroff/",
       "known": 2,
       "kr": {
         "in": 2,
@@ -449,11 +411,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Tiger_Shroff"
     },
     {
-      "id": "bollywoodstars-30",
+      "id": "bollywoodstars-77",
       "label": "Samantha Ruth Prabhu",
       "detail": "Actress in Telugu and Tamil films",
-      "value": 38050944,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 38100000,
+      "source": "https://www.instagram.com/samantharuthprabhuoffl/",
       "known": 2,
       "kr": {
         "in": 2,
@@ -464,11 +426,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Samantha_Ruth_Prabhu"
     },
     {
-      "id": "bollywoodstars-31",
+      "id": "bollywoodstars-78",
       "label": "Kiara Advani",
       "detail": "Actress, star of Kabir Singh and Shershaah",
-      "value": 35918570,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 35700000,
+      "source": "https://www.instagram.com/kiaraaliaadvani/",
       "known": 2,
       "kr": {
         "in": 2,
@@ -479,11 +441,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Kiara_Advani"
     },
     {
-      "id": "bollywoodstars-32",
+      "id": "bollywoodstars-79",
       "label": "Sidharth Malhotra",
       "detail": "Actor who played Vikram Batra in Shershaah",
-      "value": 31646412,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 30800000,
+      "source": "https://www.instagram.com/sidmalhotra/",
       "known": 2,
       "kr": {
         "in": 2,
@@ -494,11 +456,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Sidharth_Malhotra"
     },
     {
-      "id": "bollywoodstars-33",
+      "id": "bollywoodstars-80",
       "label": "Vicky Kaushal",
       "detail": "Actor, star of Raazi and Sanju",
-      "value": 21093800,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 20800000,
+      "source": "https://www.instagram.com/vickykaushal09/",
       "known": 2,
       "kr": {
         "in": 2,
@@ -509,11 +471,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Vicky_Kaushal"
     },
     {
-      "id": "bollywoodstars-34",
+      "id": "bollywoodstars-81",
       "label": "Yash",
       "detail": "Kannada actor, star of the KGF films",
-      "value": 14089004,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 14900000,
+      "source": "https://www.instagram.com/thenameisyash/",
       "known": 2,
       "kr": {
         "in": 2,
@@ -524,11 +486,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Yash_(actor)"
     },
     {
-      "id": "bollywoodstars-35",
+      "id": "bollywoodstars-82",
       "label": "John Abraham",
       "detail": "Actor, star of Dhoom and Satyameva Jayate",
-      "value": 11158868,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 11000000,
+      "source": "https://www.instagram.com/thejohnabraham/",
       "known": 2,
       "kr": {
         "in": 2,
@@ -539,11 +501,11 @@
       "factSource": "https://en.wikipedia.org/wiki/John_Abraham"
     },
     {
-      "id": "bollywoodstars-36",
+      "id": "bollywoodstars-83",
       "label": "Vidya Balan",
       "detail": "Actress, star of The Dirty Picture",
-      "value": 10189851,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 10400000,
+      "source": "https://www.instagram.com/balanvidya/",
       "known": 2,
       "kr": {
         "in": 2,
@@ -554,11 +516,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Vidya_Balan"
     },
     {
-      "id": "bollywoodstars-37",
+      "id": "bollywoodstars-84",
       "label": "Vijay Deverakonda",
       "detail": "Telugu actor, star of Arjun Reddy",
-      "value": 23342737,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 23100000,
+      "source": "https://www.instagram.com/thedeverakonda/",
       "known": 3,
       "kr": {
         "in": 2,
@@ -569,26 +531,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Vijay_Deverakonda"
     },
     {
-      "id": "bollywoodstars-38",
-      "label": "Rakul Preet Singh",
-      "detail": "Actress in Telugu and Hindi films",
-      "value": 23850903,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Her first film was the Kannada film Gilli",
-      "factSource": "https://en.wikipedia.org/wiki/Rakul_Preet_Singh"
-    },
-    {
-      "id": "bollywoodstars-39",
+      "id": "bollywoodstars-85",
       "label": "Kajal Aggarwal",
       "detail": "Actress, heroine of Singham",
-      "value": 26288817,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 26100000,
+      "source": "https://www.instagram.com/kajalaggarwalofficial/",
       "known": 3,
       "kr": {
         "in": 2,
@@ -599,11 +546,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Kajal_Aggarwal"
     },
     {
-      "id": "bollywoodstars-40",
+      "id": "bollywoodstars-86",
       "label": "Shruti Haasan",
       "detail": "Actress and singer in Telugu, Tamil and Hindi",
-      "value": 23711245,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 23500000,
+      "source": "https://www.instagram.com/shrutzhaasan/",
       "known": 3,
       "kr": {
         "in": 2,
@@ -614,11 +561,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Shruti_Haasan"
     },
     {
-      "id": "bollywoodstars-41",
+      "id": "bollywoodstars-87",
       "label": "Yami Gautam",
       "detail": "Actress, star of Vicky Donor and Article 370",
-      "value": 19968748,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 19800000,
+      "source": "https://www.instagram.com/yamigautam/",
       "known": 3,
       "kr": {
         "in": 2,
@@ -629,11 +576,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Yami_Gautam"
     },
     {
-      "id": "bollywoodstars-42",
+      "id": "bollywoodstars-88",
       "label": "Taapsee Pannu",
       "detail": "Actress, star of Dunki",
-      "value": 19806785,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 19500000,
+      "source": "https://www.instagram.com/taapsee/",
       "known": 3,
       "kr": {
         "in": 2,
@@ -644,11 +591,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Taapsee_Pannu"
     },
     {
-      "id": "bollywoodstars-43",
+      "id": "bollywoodstars-89",
       "label": "Keerthy Suresh",
       "detail": "Actress in Tamil, Telugu and Malayalam films",
-      "value": 18597488,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 18500000,
+      "source": "https://www.instagram.com/keerthysureshofficial/",
       "known": 3,
       "kr": {
         "in": 3,
@@ -659,11 +606,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Keerthy_Suresh"
     },
     {
-      "id": "bollywoodstars-44",
+      "id": "bollywoodstars-90",
       "label": "Dulquer Salmaan",
       "detail": "Malayalam actor, son of Mammootty",
-      "value": 15859222,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 15900000,
+      "source": "https://www.instagram.com/dqsalmaan/",
       "known": 3,
       "kr": {
         "in": 3,
@@ -674,11 +621,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Dulquer_Salmaan"
     },
     {
-      "id": "bollywoodstars-45",
+      "id": "bollywoodstars-91",
       "label": "Sai Pallavi",
       "detail": "Actress who dances in Rowdy Baby",
-      "value": 12925334,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 12900000,
+      "source": "https://www.instagram.com/saipallavi.senthamarai/",
       "known": 3,
       "kr": {
         "in": 3,
@@ -689,26 +636,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Sai_Pallavi"
     },
     {
-      "id": "bollywoodstars-46",
-      "label": "Bhumi Pednekar",
-      "detail": "Actress, star of Badhaai Do",
-      "value": 9345940,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
-      "known": 3,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "She played a sharpshooter in her seventies in Saand Ki Aankh",
-      "factSource": "https://en.wikipedia.org/wiki/Bhumi_Pednekar"
-    },
-    {
-      "id": "bollywoodstars-47",
+      "id": "bollywoodstars-92",
       "label": "Suriya",
       "detail": "Tamil actor, son of actor Sivakumar",
-      "value": 10659461,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 11300000,
+      "source": "https://www.instagram.com/actorsuriya/",
       "known": 3,
       "kr": {
         "in": 2,
@@ -719,11 +651,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Suriya"
     },
     {
-      "id": "bollywoodstars-48",
+      "id": "bollywoodstars-93",
       "label": "Nani",
       "detail": "Telugu actor, star of Ashta Chamma",
-      "value": 10478139,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 10800000,
+      "source": "https://www.instagram.com/nameisnani/",
       "known": 3,
       "kr": {
         "in": 3,
@@ -734,26 +666,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Nani_(actor)"
     },
     {
-      "id": "bollywoodstars-49",
-      "label": "Aditi Rao Hydari",
-      "detail": "Actress, star of Padmaavat and Rockstar",
-      "value": 11145019,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Her first film was the Malayalam film Prajapathi",
-      "factSource": "https://en.wikipedia.org/wiki/Aditi_Rao_Hydari"
-    },
-    {
-      "id": "bollywoodstars-50",
+      "id": "bollywoodstars-94",
       "label": "Tara Sutaria",
       "detail": "Actress, star of Student of the Year 2",
-      "value": 9263371,
-      "source": "https://web.archive.org/web/20260807162514/https://www.sacnilk.com/news/Top_10_MostFollowed_Instagram_Handle_in_India",
+      "value": 9200000,
+      "source": "https://www.instagram.com/tarasutaria/",
       "known": 3,
       "kr": {
         "in": 3,
@@ -763,7 +680,5 @@
       "fact": "She began as a singer on a Disney India reality show",
       "factSource": "https://en.wikipedia.org/wiki/Tara_Sutaria"
     }
-  ],
-  "since": "2026-11-11",
-  "daily": false
+  ]
 }

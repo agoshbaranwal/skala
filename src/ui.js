@@ -18,7 +18,7 @@
  * textContent, never as HTML. */
 (function (root) {
   "use strict";
-  const E = root.RankUpEngine;
+  const E = root.RankUpEngine, P = root.SkalaPlaces;
   if (!E) throw new Error("Skala: load engine.js before ui.js");
   const art = root.TriviwArt.art;
   const I = root.TriviwI18n, tx = I.t, tn = I.tn, tnw = I.tnw, rich = I.rich;
@@ -240,6 +240,7 @@
     this.el = el;
     this.o = Object.assign({ title: "Skala", storage: "rankup", daily: true, dailyLength: 8, epoch: "2026-11-01", theme: "light", install: false, reportEmail: "" }, opts || {});
     this.st = store(this.o.storage);
+    { const pick = this.st.get("region", "auto"); regionPick = typeof pick === "string" && /^(auto|[a-z]{2})$/.test(pick) ? pick : "auto"; } // Settings, Region
     if (this.moveIn) this.moveIn(); // progress carried over from the old address, before anything reads it
     // The old address, once the new one is known: straight to the new one with this device's progress (more.js, moveOut).
     // The page's own loading mark stays on screen meanwhile.
@@ -254,6 +255,7 @@
     el.classList.add("ru");
     el.dataset.theme = this.st.get("theme", this.o.theme === "dark" ? "dark" : "light");
     el.dataset.motion = this.reduce ? "reduce" : "full";
+    el.dataset.cb = this.st.get("cb", false) === true ? "on" : "off"; // Round 26: colour-blind mode, off until chosen
     el.dataset.state = "loading";
     this.skin(this.way());
     if (this.o.page) el.dataset.scroll = "page";
@@ -378,26 +380,30 @@
             catch (err) { if (i >= 2) throw err; await wait(300 * (i + 1) * (i + 1)); }
           }
         };
-        const shown = (d) => !(d.packs || []).some((p) => INDIA_ONLY.indexOf(p) >= 0) || inIndia();
         E.indianMoney = inIndia(); // crore in India, millions and billions of rupees elsewhere
+        E.units = unitsHere(); // feet and miles in the US, miles in the UK (Round 26)
         const meta = (await Promise.all([I.init(this.st, base), get(new URL(this.o.metaUrl, base))]))[1];
-        this.decks = (meta.decks || []).filter(shown).map((d) => Object.assign({ cards: [] }, d));
+        // Round 26: every category is loaded (a friend's link or your History can open any); the lists show the ones made
+        // for where you are (this.decks).
+        this.allDecks = (meta.decks || []).map((d) => Object.assign({ cards: [] }, d));
+        this.decks = this.allDecks.filter((d) => this.shows(d));
         if (!this.decks.length) throw new Error("no playable decks");
         const today = this.dailyDeck(E.utcDay()), ver = new URL(this.o.decksUrl, base).search;
         const first = await Promise.all([get(new URL("dist/decks/" + today.id + ".json" + ver, base)).catch(() => null), I.loadDeckCards(today.id).catch(() => null)]);
         const firstOk = !!(first[0] && !E.checkDeck(first[0]).length);
         if (firstOk) today.cards = first[0].cards;
-        I.applyDecks(this.decks);
+        I.applyDecks(this.allDecks);
         this.cardsAll = false;
         const fetchAll = () => Promise.all([get(new URL(this.o.decksUrl, base)), I.loadCards().catch(() => null)]).then(([all]) => {
           const byId = new Map((all.decks || []).map((d) => [d.id, d]));
-          this.decks = this.decks.filter((d) => {
+          this.allDecks = this.allDecks.filter((d) => {
             const f = byId.get(d.id), p = f ? E.checkDeck(f) : ["missing"];
             if (p.length) { console.warn("Skala: skipping deck " + d.id + ": " + p.join("; ")); return false; }
             if (!(d === today && d.cards.length)) d.cards = f.cards;
             return true;
           });
-          I.applyDecks(this.decks);
+          this.decks = this.allDecks.filter((d) => this.shows(d));
+          I.applyDecks(this.allDecks);
           this.cardMap = null;
           this.cardsAll = true;
           // Today's tiles didn't come first (a dropped request): the home draws them now that every tile is here.
@@ -443,16 +449,18 @@
         await Promise.all([worker(), worker(), worker(), worker()]);
         decks = got.filter(Boolean);
       }
-      this.decks = (decks || []).filter((d) => {
+      this.allDecks = (decks || []).filter((d) => {
         const p = E.checkDeck(d);
         if (p.length) console.warn("Skala: skipping deck " + (d && d.id) + ": " + p.join("; "));
         return !p.length;
+      });
       // India-only categories (13 Nov 2026: "Remove from the app any India specific references ... foreigners wouldn't care
-      // about SRK"): the Bollywood pack stays for players in India and is left out everywhere else.
-      }).filter((d) => !(d.packs || []).some((p) => INDIA_ONLY.indexOf(p) >= 0) || inIndia());
+      // about SRK") became Round 26's rule for every place: a category made for some places (only) shows there.
+      this.decks = this.allDecks.filter((d) => this.shows(d));
       E.indianMoney = inIndia(); // crore in India, millions and billions of rupees elsewhere
+      E.units = unitsHere(); // feet and miles in the US, miles in the UK (Round 26)
       if (!this.decks.length) throw new Error("no playable decks");
-      I.applyDecks(this.decks);
+      I.applyDecks(this.allDecks);
       this.begin();
     } catch (err) {
       console.error("Skala:", err);
@@ -524,10 +532,10 @@
     } catch (e) { /* no sound here */ }
   };
   // The game's few sounds, each made here: nothing to download.
-  App.prototype.sfx = function (name) {
+  App.prototype.sfx = function (name, step) {
     const note = (f, at, ms, g, type) => this.tone(f, ms || 180, g || 0.07, type || "triangle", null, at);
     if (name === "place") { this.noise(70, 0.16, "lowpass", 900, 240); this.tone(150, 80, 0.12, "sine", 90); }
-    else if (name === "right") { note(660, 0, 150, 0.075); note(990, 0.08, 220, 0.075); note(1320, 0.16, 200, 0.03, "sine"); }
+    else if (name === "right") { const k = Math.pow(2, (step || 0) / 12); note(660 * k, 0, 150, 0.075); note(990 * k, 0.08, 220, 0.075); note(1320 * k, 0.16, 200, 0.03, "sine"); } // a semitone up per right in a row (Rush)
     else if (name === "wrong") { this.tone(260, 260, 0.1, "triangle", 130); this.tone(196, 300, 0.05, "sawtooth", 98, 0.02); }
     else if (name === "run") { [523, 659, 784, 1047].forEach((f, i) => note(f, i * 0.075, 200, 0.07)); }
     else if (name === "best") { [523, 659, 784, 1047, 1319].forEach((f, i) => note(f, i * 0.09, 260, 0.08)); note(1568, 0.5, 420, 0.06, "sine"); }
@@ -542,34 +550,62 @@
   };
   let vibrateOn = true;
   function canVibrate() { return !!((root.TriviwNative && root.TriviwNative.on) || (navigator.vibrate && root.matchMedia && root.matchMedia("(pointer: coarse)").matches)); }
-  function buzz(p) { if (!vibrateOn) return; if (root.TriviwNative && root.TriviwNative.buzz(Array.isArray(p) ? p : p)) return; if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) { /* not allowed yet */ } } }
+  // A vibration: the pattern for the web, and for the app what it means ("success", "error"), so Android and iOS play their
+  // own (Round 26: Rush's +3 s bonus, a three-part pattern, played as an error in the app).
+  function buzz(p, kind) { if (!vibrateOn) return; if (root.TriviwNative && root.TriviwNative.buzz(p, kind)) return; if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) { /* not allowed yet */ } } }
   App.prototype.tick = function () { buzz(7); this.sfx("tick"); };
 
   // ---- home ----------------------------------------------------------------
 
-  App.prototype.dailyDeck = function (day) { return E.dailyDeck(this.decks, day); };
+  // Today's category is the same for everyone, so it's chosen from every category loaded, never only the ones shown here.
+  App.prototype.dailyDeck = function (day) { return E.dailyDeck(this.allDecks || this.decks, day); };
+  App.prototype.deckById = function (id) { return (this.allDecks || this.decks).find((d) => d.id === id) || null; };
+  /* The categories a random pick draws from (Round 26). Alone: the ones shown here, less those this region barely knows
+   * (under a tenth of their tiles well known: NBA, F1 and game sales in India). Rush's all-categories games and any game
+   * two people share draw from a list both phones make alike, from the region the link names: the categories for
+   * everyone (and that region's own), less those it barely knows; with no region (rooms), those every region knows. */
+  const KNOWS = 10;
+  App.prototype.soloMix = function () {
+    const r = this.region(), list = this.decks.filter((d) => !(r && d.fam && d.fam[r] !== undefined && d.fam[r] < KNOWS));
+    return list.length ? list : this.decks;
+  };
+  App.prototype.sharedMix = function (rg) {
+    const r = rg === "in" || rg === "eu" || rg === "us" ? rg : null, at = r === "in" ? ["in", "cricket"] : r ? [r] : [];
+    const list = (this.allDecks || this.decks).filter((d) => (!d.only || d.only.some((p) => at.indexOf(p) >= 0)) &&
+      !(d.fam && (r ? d.fam[r] !== undefined && d.fam[r] < KNOWS : Math.min(d.fam.in, d.fam.eu, d.fam.us) < KNOWS)));
+    return list.length ? list : this.decks;
+  };
   // A player in India: the phone's time zone, or a language set for India (en-IN, hi-IN).
-  const INDIA_ONLY = ["bollywood"];
   App.prototype.inIndia = function () { return inIndia(); }; // Call it's India-only events (Round 24)
   /* Round 25 (26 Nov 2026), a tester in Europe: "add the localisation not only in terms of language, but also in terms of
-   * content". Where the player is, for which tiles are familiar and which topics come first: India, Europe or the US and
-   * Canada, by the phone's time zone (as Bollywood and the cookie card already do); anywhere else, the worldwide ratings. */
-  const US_TZ = /^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Juneau|Sitka|Nome|Adak|Metlakatla|Yakutat|Boise|Detroit|Menominee|Indiana|Kentucky|North_Dakota|Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Dawson|Yellowknife|Iqaluit|Rankin_Inlet|Resolute|Cambridge_Bay|Inuvik|Swift_Current|Creston|Fort_Nelson|Dawson_Creek|Atikokan|Thunder_Bay|Nipigon|Rainy_River)|Pacific\/Honolulu|US\/|Canada\/)/;
-  App.prototype.region = function () {
-    if (inIndia()) return "in";
+   * content". Round 26 made it a country: the phone's time zone (src/places.js), or the one picked under Settings, Region
+   * (like YouTube's Location: an Indian in Berlin can have India's categories). The country gives the region whose
+   * ratings the tiles use (India, Europe, the US and Canada; anywhere else, the worldwide ratings) and the places a
+   * category is made for. The cookie card goes by the time zone alone (more.js consentArea): where the phone is. */
+  let regionPick = "auto";
+  function autoCountry() {
     let tz = "";
-    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { /* no time zone: the worldwide ratings */ }
-    if (/^Europe\//.test(tz) || /^Atlantic\/(Canary|Madeira|Azores|Faroe|Reykjavik)$/.test(tz)) return "eu";
-    return US_TZ.test(tz) ? "us" : null;
-  };
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { /* no time zone: the languages decide */ }
+    const cc = P.countryOf(tz);
+    if (cc === "in" || ((root.navigator && navigator.languages) || []).some((l) => /-IN$/i.test(l))) return "in";
+    return cc;
+  }
+  function country() { return regionPick !== "auto" ? regionPick : autoCountry(); }
+  App.prototype.country = function () { return country(); };
+  App.prototype.autoCountry = function () { return autoCountry(); };
+  App.prototype.places = function () { return P.placesOf(country()); };
+  App.prototype.shows = function (d) { return P.showsFor(d, this.places()); };
+  App.prototype.region = function () { const r = P.regionOf(country()); return r === "w" ? null : r; };
   // Games two people share (today's puzzle, rooms) deal the tiles known everywhere, so both get the same; today's puzzles
   // before the regions came keep the tiles they had.
   const REGION_FROM = "2026-11-30";
   App.prototype.sharedRegion = function (day) { return !day || day >= REGION_FROM ? "all" : null; };
-  function inIndia() {
-    try { if (/^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || "")) return true; } catch (e) { /* no time zone: the languages decide */ }
-    return ((root.navigator && navigator.languages) || []).some((l) => /-IN$/i.test(l));
-  }
+  // Round 26: no two tiles in one game closer than a coin flip; today's puzzles from this day on (the days before keep
+  // their tiles, and a puzzle left midway picks up where it was).
+  const GAP_FROM = "2026-12-03";
+  App.prototype.sharedGap = function (day) { return !day || day >= GAP_FROM; };
+  function inIndia() { return country() === "in"; }
+  function unitsHere() { const c = country(); return c === "us" ? "us" : c === "gb" ? "uk" : null; }
 
   App.prototype.daysInRow = function () {
     if (this.streak) return this.streak().n;
@@ -830,6 +866,7 @@
     };
     const panel = h("section", { class: "ru-sheet ru-psheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-ps-title" },
       h("div", { class: "grab", "aria-hidden": "true" }), head,
+      dk ? this.albumRow(dk, () => { close(); this.album(dk, () => { this.home(); this.playSheet(dk, null, so); }); }) : null,
       h("p", { class: "ru-pslabel", text: tx("Mode") }), ways,
       h("p", { class: "ru-pslabel", text: tx("Difficulty") }), lvls,
       h("button", { class: "ru-btn ru-btn-primary ru-psplay", type: "button", "data-act": "play", text: tx("Play"), onclick: go }),
@@ -900,7 +937,7 @@
   };
 
   App.prototype.quickPlay = function () {
-    const list = this.decks;
+    const list = this.soloMix();
     this.start(list[Math.floor(Math.random() * list.length)], false);
   };
 
@@ -1046,7 +1083,77 @@
       "data-quick": quick ? "true" : null, onclick: (e) => this.playSheet(dk, e.currentTarget) },
       win(dk.id, 64),
       h("span", { class: "ru-cat-name", "data-long": dk.name.length > (I.lang === "en" ? 17 : 13) ? "true" : null, text: dk.name }),
-      medal ? h("span", { class: "ru-medal", "data-m": medal[1], text: String(best) }) : null);
+      medal ? h("span", { class: "ru-medal", "data-m": medal[1], text: String(best) }) : this.isNew(dk) ? h("span", { class: "ru-newtag", text: tx("New") }) : null);
+  };
+  /* Round 26, pictures on cards (his tester: "instead of 'just' sorting text"; his pick: "After launch, pictures first").
+   * A photo of the thing itself, free-licence from Wikimedia Commons and credited (Settings, Picture credits), one size
+   * in one box so it never hints at the number. They switch on by themselves on PICS_FROM, the day after his launch post;
+   * Settings, Pictures on cards, turns them on or off. The app loads them from the site (they aren't in its download). */
+  const PICS_FROM = "2026-12-02", PICS_SITE = "https://playskala.vercel.app/";
+  App.prototype.picsOn = function () { const p = this.st.get("pics", null); return p === null ? E.utcDay() >= PICS_FROM : p === true; };
+  App.prototype.pic = function (card, deckId, cls) {
+    if (!card || !card.pic || !deckId || !this.picsOn()) return null;
+    const app = root.TriviwNative && root.TriviwNative.on;
+    const img = h("img", { class: "ru-pic" + (cls ? " " + cls : ""), src: (app ? PICS_SITE : "") + "pics/" + deckId + "/" + card.id + ".webp", alt: "", decoding: "async", draggable: "false" });
+    img.addEventListener("error", () => img.remove());
+    return img;
+  };
+  App.prototype.picCredits = async function (back) {
+    let list = {};
+    try { const r = await fetch(new URL("dist/pics-credits.json", document.baseURI)); if (r.ok) list = await r.json(); } catch (e) { /* offline: an empty list */ }
+    const byDeck = new Map();
+    Object.keys(list).forEach((id) => { const hit = this.cardMap && this.cardMap.get(id) || this.findCard(id); if (hit) { if (!byDeck.has(hit.d)) byDeck.set(hit.d, []); byDeck.get(hit.d).push([hit.c, list[id]]); } });
+    this.page("credits", null, [
+      pageHead(tx("Picture credits"), back || (() => this.settings())),
+      h("div", { class: "ru-credits" }, [...byDeck.entries()].map(([d, rows]) => h("section", null, h("h2", { class: "ru-label", text: d.name }),
+        h("ul", null, rows.map(([c, x]) => h("li", null, h("b", { text: c.label }), " ", h("a", { href: x.page, target: "_blank", rel: "noopener", text: x.author + ", " + x.licence }))))))) ]);
+  };
+  App.prototype.findCard = function (id) {
+    if (!this.cardMap) { this.cardMap = new Map(); (this.allDecks || this.decks).forEach((d) => d.cards.forEach((c) => this.cardMap.set(c.id, { c: c, d: d }))); }
+    return this.cardMap.get(id) || null;
+  };
+  /* Round 26, the album (the research: progress you already hold, 19% to 34% completion; the goal gradient): every card
+   * you've got right, kept per category, card by card ({ height: { "12": 1 } }, so two phones' albums join on a save).
+   * "38 of 60" on the category's sheet, and a page of the cards you know, highest first. Past 80%, the cards you haven't
+   * met come up more often (as missed tiles do), so the last few never stall. */
+  App.prototype.albumAdd = function (deck, ids) {
+    if (!deck || deck === "all") return;
+    const a = this.st.get("album", {}), m = a[deck] || (a[deck] = {});
+    let added = false;
+    ids.forEach((id) => { const k = String(id).slice(deck.length + 1); if (k && !m[k]) { m[k] = 1; added = true; } });
+    if (added) this.st.set("album", a);
+  };
+  App.prototype.albumOf = function (dk) {
+    const m = (this.st.get("album", {}) || {})[dk.id] || {}, ids = dk.cards && dk.cards.length ? new Set(dk.cards.map((c) => c.id)) : null;
+    return new Set(Object.keys(m).map((k) => dk.id + "-" + k).filter((id) => !ids || ids.has(id))); // only cards still in it
+  };
+  App.prototype.albumUnmet = function (dk) {
+    const got = this.albumOf(dk), cards = dk.cards || [];
+    return cards.length && got.size >= 0.8 * cards.length ? cards.filter((c) => !got.has(c.id)).map((c) => c.id) : [];
+  };
+  App.prototype.albumRow = function (dk, open) {
+    const n = (dk.cards || []).length || dk.count || 0, got = Math.min(this.albumOf(dk).size, n);
+    if (!n || !got) return null;
+    return h("button", { class: "ru-albumrow", type: "button", "data-act": "album", onclick: open },
+      h("b", { text: tx("Album") }), h("span", { class: "n", text: tx("{a} of {b}", { a: I.num(got), b: I.num(n) }) }),
+      h("i", { class: "bar", "aria-hidden": "true" }, h("b", { style: "width:" + Math.round((100 * got) / n) + "%" })), icon(PATH.next, 16, "currentColor", 2.4));
+  };
+  App.prototype.album = function (dk, back) {
+    if (this.cardsAll === false && !(dk.cards && dk.cards.length)) { this.whenCards(() => this.album(this.deckById(dk.id) || dk, back)); return; }
+    const got = this.albumOf(dk), cards = (dk.cards || []).filter((c) => got.has(c.id)).sort((a, b) => b.value - a.value), left = (dk.cards || []).length - cards.length;
+    this.page("album", null, [
+      pageHead(dk.name, back || (() => this.home())),
+      h("p", { class: "ru-albumsum" }, h("b", { text: tx("Album") }), " ", tx("{a} of {b}", { a: I.num(cards.length), b: I.num((dk.cards || []).length) })),
+      h("div", { class: "ru-albumgrid" }, cards.map((c) => h("div", { class: "ru-albumcard", "data-card": c.id }, this.pic(c, dk.id),
+        h("b", { text: c.label }), h("span", { class: "v", text: E.format(c.value, dk.format) })))),
+      left > 0 ? h("p", { class: "ru-albumleft", text: tx("{n} more to find", { n: I.num(left) }) }) : null
+    ]);
+  };
+  // A category added in the last two weeks and not yet played here (Round 26: 24 new categories mustn't hide).
+  App.prototype.isNew = function (dk) {
+    if (!dk.added) return false;
+    const days = (Date.parse(E.utcDay() + "T00:00:00Z") - Date.parse(dk.added + "T00:00:00Z")) / 86400000;
+    return days >= 0 && days < 14 && !Object.keys(this.tried(dk.id)).length;
   };
 
   /* Today's puzzle (his pick, 11 Nov 2026): a peek at the puzzle itself, its first three tiles waiting on the path with
@@ -1056,7 +1163,7 @@
    * has (Classic or Rush, the difficulty). The first game finished in today's category is the day's result. */
   App.prototype.todayCard = function () {
     const day = E.utcDay(), deck = this.dailyDeck(day), no = E.dayNumber(day, this.o.epoch);
-    const result = this.st.get("daily:" + day, null), shown = (result && this.decks.find((d) => d.id === result.deck)) || deck;
+    const result = this.st.get("daily:" + day, null), shown = (result && this.deckById(result.deck)) || deck;
     const going = !result && this.dailyGoing(day, deck);
     const peek = this.dailyPeek(day, deck), open = result && result.mode !== "rush";
     // Today's tiles not here yet (a dropped request, or offline on a new day): three blank tiles hold the card's shape until
@@ -1085,7 +1192,8 @@
    * more categories: the topics you play most first, the same two all day. */
   App.prototype.keepGoing = function (played, deck) {
     const other = played === "rush" ? "classic" : "rush", day = E.utcDay(), groups = this.groups(), liked = this.homeTopics();
-    const pool = this.decks.filter((d) => d.daily !== false && d.id !== deck.id);
+    // Round 26: a category made for where you are can't be everyone's puzzle (daily: false) but is the best to suggest.
+    const pool = this.decks.filter((d) => (d.daily !== false || d.only) && d.id !== deck.id);
     const rank = (d) => { const g = groups.find((x) => x.decks.indexOf(d) >= 0), i = g ? liked.indexOf(g.name) : -1; return i < 0 ? 9 : i; };
     const r = E.rng(E.hash("keep:" + day)), picks = pool.map((d) => ({ d: d, k: rank(d) + r() })).sort((a, b) => a.k - b.k).map((x) => x.d);
     const two = [];
@@ -1129,7 +1237,7 @@
   App.prototype.dailyPeek = function (day, deck) {
     if (!(deck && deck.cards && deck.cards.length)) return [];
     try {
-      const g = E.createGame(deck, { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id)), length: this.o.dailyLength, level: "normal", region: this.sharedRegion(day) });
+      const g = E.createGame(deck, { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id)), length: this.o.dailyLength, level: "normal", region: this.sharedRegion(day), gap: this.sharedGap(day) });
       const out = [g.line[0].card];
       if (g.hand) { out.push(g.hand); E.place(g, g.line.filter((e) => e.card.value < g.hand.value).length); if (g.hand) out.push(g.hand); }
       return out.every(Boolean) ? out : [];
@@ -1146,7 +1254,7 @@
   const SAY = {
     olympics: { q: "Which won more medals?", than: "More medals than", the: "medals" }, transfers: { q: "Which cost more?", than: "Cost more than", the: "fee" },
     cricketruns: { q: "Who scored more runs?", than: "More runs than", the: "runs" }, nbapoints: { q: "Who scored more points?", than: "More points than", the: "points" },
-    tennisprize: { q: "Who earned more?", than: "Earned more than", the: "prize money" }, f1points: { q: "Who scored more points?", than: "More points than", the: "points" },
+    tennisprize: { q: "Who earned more?", than: "Earned more than", the: "prize money" }, f1points: { q: "Who has more podiums?", than: "More podiums than", the: "podiums" },
     boxoffice: { q: "Which made more?", than: "Earned more than", the: "box office" }, networth: { q: "Who is richer?", than: "Richer than", more: "richer" }, price: { q: "Which costs more?", than: "Pricier than", more: "pricier" },
     area: { q: "Which is larger?", than: "Larger than", more: "larger" }, depth: { q: "Which is deeper?", than: "Deeper than", more: "deeper" }, distance: { q: "Which is farther?", than: "Farther than", more: "farther" },
     elevation: { q: "Which is higher up?", than: "Higher than", more: "higher" }, height: { q: "Which is taller?", than: "Taller than", more: "taller" }, weight: { q: "Which is heavier?", than: "Heavier than", more: "heavier" },
@@ -1168,7 +1276,20 @@
     kpopviews: { q: "Which has more views?", than: "More views than", the: "views" }, kpopfollowers: { q: "Who has more followers?", than: "More followers than", the: "followers" },
     kpopdebut: { q: "Who debuted later?", than: "Debuted later than" }, mvviews: { q: "Which has more views?", than: "More views than", the: "views" },
     tours: { q: "Which tour made more?", than: "Earned more than", the: "gross" }, ytsubs: { q: "Which has more subscribers?", than: "More subscribers than", the: "subscribers" },
-    pokemon: { q: "Which is stronger?", than: "Stronger than", more: "stronger" }
+    pokemon: { q: "Which is stronger?", than: "Stronger than", more: "stronger" },
+    // Round 26's categories for where you are; most ask what an older category asks (the same words, already translated).
+    grounds: { q: "Which is bigger?", than: "Bigger than", more: "bigger" }, uclfinals: { q: "Which is newer?", than: "Newer than" },
+    eurovision: { q: "Which is newer?", than: "Newer than" }, tvuk: { q: "Which is newer?", than: "Newer than" }, tvde: { q: "Which is newer?", than: "Newer than" },
+    brandsde: { q: "Which is newer?", than: "Newer than" }, brandsin: { q: "Which is newer?", than: "Newer than" }, landmarksin: { q: "Which is newer?", than: "Newer than" },
+    citiesin: { q: "Which has more people?", than: "More people than", the: "people" }, citiesde: { q: "Which has more people?", than: "More people than", the: "people" },
+    citieses: { q: "Which has more people?", than: "More people than", the: "people" }, citiesfr: { q: "Which has more people?", than: "More people than", the: "people" },
+    citiesit: { q: "Which has more people?", than: "More people than", the: "people" }, citiesnl: { q: "Which has more people?", than: "More people than", the: "people" },
+    islands: { q: "Which is larger?", than: "Larger than", more: "larger" }, airports: { q: "Which is busier?", than: "Busier than", more: "busier" },
+    pricein: { q: "Which costs more?", than: "Pricier than", more: "pricier" }, carbike: { q: "Which costs more?", than: "Pricier than", more: "pricier" },
+    pricesde: { q: "Which costs more?", than: "Pricier than", more: "pricier" }, priceses: { q: "Which costs more?", than: "Pricier than", more: "pricier" },
+    pricesgb: { q: "Which costs more?", than: "Pricier than", more: "pricier" }, tallin: { q: "Which is taller?", than: "Taller than", more: "taller" },
+    hillstations: { q: "Which is higher up?", than: "Higher than", more: "higher" }, trains: { q: "Which is farther?", than: "Farther than", more: "farther" },
+    tvepisodes: { q: "Which has more episodes?", than: "More episodes than", the: "episodes" }, wickets: { q: "Who took more wickets?", than: "More wickets than", the: "wickets" }
   };
   // By subject, people-first (his pick, 10 Nov 2026: subject tabs under Play, the full list below grouped the same way).
   const GROUP_ORDER = ["Sport", "Film and TV", "Music", "Games", "Celebrities", "World", "History", "Nature and science", "Food and drink", "Everyday things"]; // i18n-keys
@@ -1199,7 +1320,7 @@
     const s = this.st.get("stats", {}), dd = this.st.get("dailyDays", { n: 0, last: null });
     const lowest = MEDALS[MEDALS.length - 1][0];
     let medals = 0;
-    Object.keys(E.LEVELS).forEach((l) => this.decks.forEach((d) => { if (this.deckBest(l, d.id) >= lowest) medals++; }));
+    Object.keys(E.LEVELS).forEach((l) => (this.allDecks || this.decks).forEach((d) => { if (this.deckBest(l, d.id) >= lowest) medals++; }));
     const dailies = this.st.keys("daily:").map((k) => this.st.get(k, null)).filter((r) => r && r.length);
     return {
       games: s.games || 0, tiles: s.tiles || 0, right: s.right || 0, since: s.since || null,
@@ -1234,6 +1355,8 @@
   App.prototype.medals = function () {
     const lv = E.LEVELS[this.youLevel] ? this.youLevel : this.level(), items = [];
     this.groups().forEach((g) => g.decks.forEach((d) => items.push(this.caseItem(lv, d))));
+    // Round 26: a category made for elsewhere that you've played (a friend's link) keeps its medal here too.
+    (this.allDecks || []).forEach((d) => { if (this.decks.indexOf(d) < 0 && this.medalOf(lv, d.id).best > 0) items.push(this.caseItem(lv, d)); });
     this.page("medals", "you", [
       pageHead(tx("Medals at {level}", { level: LEVEL_NAMES[lv] }), () => this.you()),
       h("div", { class: "ru-yhead" }, this.levelSwitch(lv, () => this.medals())),
@@ -1253,7 +1376,7 @@
     const q = h("button", { class: "ru-qbtn", type: "button", "data-act": "medal-rules", "aria-label": tx("How medals work"), "aria-expanded": "false", "aria-controls": "ru-mrule", text: "?",
       onclick: (e) => { rule.hidden = !rule.hidden; e.currentTarget.setAttribute("aria-expanded", String(!rule.hidden)); } });
     // One row of icons: the categories with a medal first, then the ones played, then a few to try.
-    const seen = played.map((o) => o.d), rest = this.decks.filter((d) => seen.indexOf(d) < 0 && d.daily !== false);
+    const seen = played.map((o) => o.d), rest = this.decks.filter((d) => seen.indexOf(d) < 0 && (d.daily !== false || d.only));
     const row = seen.concat(rest).slice(0, 5).map((d) => {
       const x = this.medalOf(lv, d.id);
       return h("button", { class: "ru-micon", type: "button", "data-m": x.m || (x.best ? "none" : "new"), "data-deck": d.id,
@@ -1269,7 +1392,7 @@
   App.prototype.you = function () {
     const s = this.statsNow(), lv = E.LEVELS[this.youLevel] ? this.youLevel : this.level();
     const won = { gold: 0, silver: 0, bronze: 0 }, rank = { gold: 3, silver: 2, bronze: 1 };
-    const played = this.decks.map((d) => ({ d: d, x: this.medalOf(lv, d.id) })).filter((o) => o.x.best > 0);
+    const played = (this.allDecks || this.decks).map((d) => ({ d: d, x: this.medalOf(lv, d.id) })).filter((o) => o.x.best > 0);
     played.forEach((o) => { if (o.x.m) won[o.x.m]++; });
     played.sort((a, b) => (rank[b.x.m] || 0) - (rank[a.x.m] || 0) || b.x.best - a.x.best);
     const bestOf = (prefix) => Math.max(0, ...this.st.keys(prefix + lv + ":").map((k) => +this.st.get(k, 0) || 0));
@@ -1318,6 +1441,7 @@
     this.st.set("motion", less ? "less" : "full");
   };
 
+  App.prototype.setColourBlind = function (on) { this.el.dataset.cb = on ? "on" : "off"; this.st.set("cb", on); };
   App.prototype.settings = function (from) {
     const back = from === "you" ? () => this.you() : () => this.home();
     const redraw = (act) => { this.settings(from); const b = this.el.querySelector('[data-act="' + act + '"]'); if (b) b.focus({ preventScroll: true }); };
@@ -1336,13 +1460,18 @@
         sw("facts", tx("Show the fact after each tile"), null, facts, () => { this.st.set("facts", !facts); redraw("facts"); }),
         sw("theme", tx("Dark theme"), null, dark, () => { this.setTheme(!dark); redraw("theme"); }),
         sw("motion", tx("Less motion"), tx("Tiles jump into place instead of gliding"), less, () => { this.setMotion(!less); redraw("motion"); }),
+        // Round 26 (8% of men, 5–11% of boys in Indian studies): blue and orange for right and wrong; the ticks and crosses
+        // were always there. Off until someone picks it, like Dark theme.
+        sw("pics", tx("Pictures on cards"), null, this.picsOn(), () => { this.st.set("pics", !this.picsOn()); redraw("pics"); }),
+        sw("cb", tx("Colour-blind mode"), tx("Blue and orange instead of green and red"), this.el.dataset.cb === "on", () => { this.setColourBlind(this.el.dataset.cb !== "on"); redraw("cb"); }),
         // Round 21: the same choice as the cookie card in the UK and Europe, for everyone.
         this.counting ? sw("cookies", tx("Cookies"), null, this.counting(), () => { const on = this.counting(); this.setCookies(!on); redraw("cookies"); }) : null),
-      this.langSheet ? h("div", { class: "ru-card ru-rows" }, this.langRow()) : null,
+      h("div", { class: "ru-card ru-rows" }, this.langSheet ? this.langRow() : null, this.regionRow()),
       label(tx("Help")),
       h("div", { class: "ru-card ru-rows" },
         row("rules", tx("How to play"), null, () => this.showHints(true)),
         row("about", tx("About and sources"), tx("Where the numbers come from"), () => this.about()),
+        row("credits", tx("Picture credits"), null, () => this.picCredits(() => this.settings(from))),
         this.o.reportEmail ? row("feedback", tx("Send feedback"), null, () => this.sendFeedback()) : null,
         h("a", { class: "ru-row", href: (this.o.home || root.SKALA_HOME || "https://playskala.vercel.app/").replace(/\/?$/, "/") + "privacy.html", target: "_blank", rel: "noopener", "data-act": "privacy" }, h("span", { class: "tx" }, h("b", { text: tx("Privacy policy") })), icon(PATH.next, 18, "currentColor", 2.4))),
       this.accountRows ? this.accountRows(from) : null,
@@ -1477,7 +1606,7 @@
       const r = this.st.get("daily:" + day, null), moves = this.st.get(this.dailyMovesKey(day, deck, "normal"), []);
       const going = !r && Array.isArray(moves) && moves.length > 0;
       const when = day === today ? tx("Today") : I.date(new Date(day + "T12:00:00Z"), { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
-      const name = ((r && this.decks.find((d) => d.id === r.deck)) || deck).name;
+      const name = ((r && this.deckById(r.deck)) || deck).name;
       const inner = [h("span", { class: "no", text: tx("No. {n}", { n: no }) }), h("span", { class: "tx" }, h("b", { text: name }), h("small", { text: when }))];
       rows.push(r
         ? h("div", { class: "ru-arow done", "data-day": day }, inner, h("span", { class: "res" }, h("b", { text: r.mode === "rush" ? tx("{n} right", { n: r.score }) : tx("{a} of {b}", { a: r.score, b: r.length }) }), marks(r.marks || [])))
@@ -1512,7 +1641,7 @@
   App.prototype.readCarry = function () {
     const c = this.st.get("carry", null);
     if (!c || c.v !== 1 || !E.LEVELS[c.level] || !Array.isArray(c.order) || !Array.isArray(c.moves)) return null;
-    const find = (id) => this.decks.find((d) => d.id === id);
+    const find = (id) => this.deckById(id);
     if (c.mode === "classic") { const deck = find(c.deck); return deck ? Object.assign({}, c, { deckObj: deck }) : null; }
     if (c.mode === "tour" && Array.isArray(c.stops) && c.stops.length && c.at < c.stops.length) {
       const stops = c.stops.map(find);
@@ -1536,7 +1665,7 @@
     const c = this.readCarry();
     if (!c) { this.st.del("carry"); this.home(); return; }
     if (c.mode === "classic") { this.start(c.deckObj, false, { level: c.level, order: c.order, replay: c.moves, best: c.best }); return; }
-    const find = (id) => this.decks.find((d) => d.id === id);
+    const find = (id) => this.deckById(id);
     const card = (d, id) => (id && d ? d.cards.find((x) => x.id === id) : null) || null;
     this.tour = {
       level: c.level, stops: c.stopDecks, at: c.at, right: c.right || 0, lives: c.startLives || E.LIVES, given: null, startedBest: c.startedBest || 0,
@@ -1586,11 +1715,11 @@
     this.moves = [];
     this.stopLives = o.lives || 0;
     this.g = E.createGame(deck, daily
-      ? { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id + (this.lvl === "normal" ? "" : ":" + this.lvl))), length: this.o.dailyLength, level: this.lvl, region: this.sharedRegion(day) }
+      ? { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id + (this.lvl === "normal" ? "" : ":" + this.lvl))), length: this.o.dailyLength, level: this.lvl, region: this.sharedRegion(day), gap: this.sharedGap(day) }
       : {
         rand: o.rand || Math.random, level: this.lvl, length: o.length, lives: o.lives, order: o.order, region: o.room || o.rand ? "all" : this.region(), // a seed means a shared game (a room, its World Tour stops)
         avoid: o.avoid || (fresh ? this.st.get("seen:" + deck.id + ":" + this.lvl, []) : []),
-        due: fresh ? this.dueFor(deck.id) : []
+        due: fresh ? this.dueFor(deck.id).concat(this.albumUnmet(deck)) : []
       });
     this.misses = [];
     this.bestAtStart = this.mode !== "classic" ? 0 : o.best !== undefined ? o.best : this.deckBest(this.lvl, deck.id);
@@ -1688,7 +1817,7 @@
   };
   App.prototype.notesWaiting = function () {
     const notes = this.st.get("notes", {});
-    return Object.keys(notes).filter((k) => !notes[k].ok && this.decks.some((d) => d.id === notes[k].d));
+    return Object.keys(notes).filter((k) => !notes[k].ok && !!this.deckById(notes[k].d));
   };
 
   /* Things you learned: the tiles you missed, by category, each with its number
@@ -1752,7 +1881,7 @@
   };
   // A tile anywhere in the game, by its id ("height-3"), with its category.
   App.prototype.cardById = function (id) {
-    if (!this.cardMap) { this.cardMap = new Map(); this.decks.forEach((d) => d.cards.forEach((c) => this.cardMap.set(c.id, { c: c, d: d }))); }
+    if (!this.cardMap) { this.cardMap = new Map(); (this.allDecks || this.decks).forEach((d) => d.cards.forEach((c) => this.cardMap.set(c.id, { c: c, d: d }))); }
     return this.cardMap.get(id) || null;
   };
   // This week, Monday to now, on this device.
@@ -1762,7 +1891,7 @@
     const tiles = games.reduce((a, x) => a + (x.n || 0), 0), right = games.reduce((a, x) => a + (x.r || 0), 0);
     games.forEach((x) => { if (x.d && x.d !== "all") by[x.d] = (by[x.d] || 0) + 1; });
     const top = Object.keys(by).sort((a, b) => by[b] - by[a])[0];
-    return { games: games.length, pct: tiles ? Math.round((100 * right) / tiles) : null, top: top ? this.decks.find((d) => d.id === top) || null : null };
+    return { games: games.length, pct: tiles ? Math.round((100 * right) / tiles) : null, top: top ? this.deckById(top) || null : null };
   };
   const pad2h = (n) => (n < 10 ? "0" : "") + n;
   const dayOfT = (t) => { const d = new Date(t); return d.getFullYear() + "-" + pad2h(d.getMonth() + 1) + "-" + pad2h(d.getDate()); };
@@ -1774,7 +1903,7 @@
   const isFriendGame = (x) => !!(x.f || FRIEND_M[x.m]);
   const later = () => (root.Triviw && root.Triviw._) || {}; // what more.js and party.js add (findList, LID, eventQ)
   App.prototype.histName = function (x) {
-    const dk = this.decks.find((d) => d.id === x.d);
+    const dk = this.deckById(x.d);
     if (x.m === "quiz") { const l = later().findList && later().findList(x.li); return l && x.nm ? tx("{name}'s {what}", { name: x.nm, what: l.what }) : tx("Know me"); }
     if (x.m === "myquiz") { const l = later().findList && later().findList(x.li); return l ? tx("Your {what}", { what: l.what }) : tx("Know me"); }
     if (x.m === "call") return (x.ev && later().eventQ && later().eventQ(x.cc)) || x.q || tx("Call it"); // an event's question in today's language
@@ -1816,7 +1945,7 @@
   };
   // Play it again: the same category, way and difficulty (from a game in History, or a best).
   App.prototype.histAgain = function (x) {
-    const dk = this.decks.find((d) => d.id === x.d);
+    const dk = this.deckById(x.d);
     if ((x.m === "classic" || x.m === "tour") && (dk || x.d === "all")) return () => { this.st.set("way", "classic"); if (LEVEL_NAMES[x.l]) this.st.set("level", x.l); if (dk) this.playCategory(dk); else this.playMix(); };
     if (x.m === "rush") return () => { if (LEVEL_NAMES[x.l]) this.st.set("level", x.l); this.tot({ deck: dk || null, level: x.l }); };
     return null;
@@ -1824,7 +1953,7 @@
   // A friend game's picture: its box's own drawing on its colour (src/more.js LID), as on the Friends page.
   const friendPic = (key, colour) => { const p = h("span", { class: "ru-win ru-fpic", style: "background:" + colour, "aria-hidden": "true" }); if (later().LID) p.innerHTML = '<svg viewBox="0 0 120 120" width="100%" height="100%">' + later().LID[key] + "</svg>"; return p; };
   App.prototype.histRow = function (x, i, holders) {
-    const dk = this.decks.find((d) => d.id === x.d);
+    const dk = this.deckById(x.d);
     const open = x.m === "quiz" || x.m === "myquiz" ? () => this.openQuiz && this.openQuiz(x.qc) : x.m === "call" ? () => this.openCall && this.openCall(x.cc) : () => this.histGame(x);
     const pic = x.m === "quiz" || x.m === "myquiz" ? friendPic("knowme", "#D6247A") : x.m === "call" ? friendPic("callit", "#12844D") : win(dk ? dk.id : x.m === "tour" ? "tour" : "mix", 38);
     const res = this.histResult(x), best = holders && holders.has(bestKey(x));
@@ -1852,7 +1981,7 @@
   App.prototype.bestsList = function (all) {
     const last = {}, out = [];
     this.history().forEach((x) => { const k = (x.m === "daily" ? "classic" : x.m) + "|" + x.d + "|" + x.l; if (!last[k]) last[k] = x.t; });
-    const add = (m, d, l, n) => { if (!(n > 0) || !LEVEL_NAMES[l] || (d !== "all" && !this.decks.some((x) => x.id === d))) return; out.push({ m: m, d: d, l: l, n: n, t: last[m + "|" + d + "|" + l] || 0 }); };
+    const add = (m, d, l, n) => { if (!(n > 0) || !LEVEL_NAMES[l] || (d !== "all" && !!!this.deckById(d))) return; out.push({ m: m, d: d, l: l, n: n, t: last[m + "|" + d + "|" + l] || 0 }); };
     this.st.keys("best:").forEach((k) => { const p = k.split(":"); if (p.length === 3) add("classic", p[2], p[1], +this.st.get(k, 0)); });
     this.st.keys("rush2:best:").forEach((k) => { const p = k.split(":"); if (p.length === 4) add("rush", p[3], p[2], +this.st.get(k, 0)); });
     this.st.keys("tour:best:").forEach((k) => { const p = k.split(":"); if (p.length === 3) add("tour", "all", p[2], +this.st.get(k, 0)); });
@@ -1875,7 +2004,7 @@
     this.page("bests", "learned", [
       pageHead(tx("Your bests"), () => this.notebook("games")),
       h("div", { class: "ru-bestlist" }, list.map((b) => {
-        const dk = this.decks.find((d) => d.id === b.d), go = this.histAgain(b);
+        const dk = this.deckById(b.d), go = this.histAgain(b);
         return h("button", { class: "ru-bestcard", type: "button", "data-best": b.m + ":" + b.d + ":" + b.l, onclick: go || null },
           win(dk ? dk.id : b.m === "tour" ? "tour" : "mix", 38),
           h("span", { class: "tx" }, h("b", { class: "nm", text: b.m === "tour" ? tx("World Tour") : dk ? dk.name : tx("Mix") }),
@@ -1922,13 +2051,13 @@
       const left = new Set(waiting), cardOf = (dk, id) => dk.cards.find((c) => c.id === id), groups = [];
       all.forEach((x) => {
         if (!x.tl || !left.size) return;
-        const dk = this.decks.find((d) => d.id === x.d);
+        const dk = this.deckById(x.d);
         if (!dk) return;
         const cards = x.tl.filter((p) => p[1] === 0 && left.has(p[0])).map((p) => { left.delete(p[0]); return cardOf(dk, p[0]); }).filter(Boolean);
         if (cards.length) groups.push({ dk: dk, cards: cards, when: dayName(x.t) + " \u00b7 " + (x.m === "daily" ? (x.day ? tx("No. {n}", { n: E.dayNumber(x.day, this.o.epoch) }) : tx("Today's puzzle")) : x.m === "practice" ? tx("Practice@@mode") : wayName("classic")) + " \u00b7 " + timeOf(x.t), key: String(x.t) });
       });
       const rest = {};
-      left.forEach((id) => { const dk = notes[id] && this.decks.find((d) => d.id === notes[id].d), c = dk && cardOf(dk, id); if (c) (rest[dk.id] = rest[dk.id] || { dk: dk, cards: [], when: tx("Earlier"), key: "earlier-" + dk.id }).cards.push(c); });
+      left.forEach((id) => { const dk = notes[id] && this.deckById(notes[id].d), c = dk && cardOf(dk, id); if (c) (rest[dk.id] = rest[dk.id] || { dk: dk, cards: [], when: tx("Earlier"), key: "earlier-" + dk.id }).cards.push(c); });
       Object.keys(rest).forEach((k) => groups.push(rest[k]));
       body = groups.length ? groups.map((g) => h("section", { class: "ru-card ru-pgame", "data-pgame": g.key, "aria-label": g.dk.name },
           h("div", { class: "hd" }, win(g.dk.id, 34), h("span", { class: "tx" }, h("b", { text: g.dk.name }), h("small", { text: g.when })),
@@ -1972,7 +2101,7 @@
   App.prototype.review = function (x, from) {
     if (!x) { this.home(); return; }
     this.reviewFrom = from;
-    const dk = this.decks.find((d) => d.id === x.d), fmt = (o) => E.format(o.c.value, o.d.format);
+    const dk = this.deckById(x.d), fmt = (o) => E.format(o.c.value, o.d.format);
     const back = from === "end" ? () => this.home() : () => this.notebook("games");
     const ms = this.histMarks(x);
     let run = 0, bestRun = 0; ms.forEach((ok) => { run = ok ? run + 1 : 0; bestRun = Math.max(bestRun, run); });
@@ -2040,7 +2169,7 @@
     const groups = {}, r = rand || Math.random;
     // A shared tour (a seed: a room) picks only from the categories everyone has: the India-only ones (Bollywood) aren't on
     // a phone elsewhere, so a tour between India and Europe went to different stops (found in Round 25's room test).
-    const pool = rand ? this.decks.filter((d) => !(d.packs || []).some((p) => INDIA_ONLY.indexOf(p) >= 0)) : this.decks;
+    const pool = rand ? this.sharedMix(null) : this.soloMix();
     pool.slice().sort((a, b) => (rand ? (a.id < b.id ? -1 : 1) : 0)).map((d) => [r(), d]).sort((a, b) => a[0] - b[0]).forEach(([, d]) => { (groups[d.group || "More"] = groups[d.group || "More"] || []).push(d); });
     const names = Object.keys(groups).sort().map((n) => [r(), n]).sort((a, b) => a[0] - b[0]).map((x) => x[1]), out = [];
     for (let i = 0; out.length < Math.min(TOUR_STOPS, pool.length); i++) {
@@ -2109,7 +2238,7 @@
       const [score, level, stops] = JSON.parse(unb64(code));
       if (!Number.isInteger(score) || !E.LEVELS[level] || !Array.isArray(stops) || !stops.length) return null;
       const out = stops.map(([id, size, list]) => {
-        const deck = this.decks.find((d) => d.id === id);
+        const deck = this.deckById(id);
         if (!deck || deck.cards.length !== size) throw new Error("an older deck");
         const order = String(list).split(".").filter(Boolean).map((x) => deck.cards[parseInt(x, 36)].id);
         return { deck: deck, order: order };
@@ -2674,6 +2803,7 @@
     const hand = h("div", { class: "ru-hand" + (arrive ? " arrive" : ""), tabindex: "0", role: "button", "data-id": card.id,
       "aria-label": tx("Next tile: {x}", { x: card.label }) + ", " + (card.detail ? card.detail + ", " : "") + (missed ? tx("you missed this one before") + ", " : "") + tx("drag it onto the path, or use the arrow keys and Enter") },
       missed ? h("span", { class: "ru-tag", text: tx("You missed this one before") }) : null,
+      this.pic(card, this.deck && this.deck.id),
       h("div", { class: "ru-hand-text" }, h("div", { class: "ru-hand-name", text: card.label }), card.detail ? h("div", { class: "ru-hand-detail", text: card.detail }) : null),
       h("span", { class: "ru-q", text: "?" }));
     this.tray.append(h("div", { class: "ru-tray-title", text: tx("Next tile") }), h("div", { class: "ru-tray-row" }, hand));
@@ -2950,6 +3080,7 @@
     buzz(14);
     // It turns over: the number rolls up.
     const res = this.applyMove(j, false);
+    if (res.correct) this.albumAdd(deck.id, [card.id]);
     this.rememberSeen();
     if (this.onPlaced) this.onPlaced(res);
     const v = holdEl.querySelector(".v");
@@ -2962,8 +3093,8 @@
       await roll(v, from === 0 ? card.value * 0.1 : from, card.value, fmt, 420 * sp);
     }
     holdEl.dataset.verdict = res.correct ? "right" : "wrong";
-    if (res.correct) { this.sfx("right"); buzz(18); }
-    else { this.sfx("wrong"); buzz([30, 40, 30]); this.game.dataset.hit = ""; setTimeout(() => { if (this.game) delete this.game.dataset.hit; }, 420); }
+    if (res.correct) { this.sfx("right"); buzz(18, "success"); }
+    else { this.sfx("wrong"); buzz([30, 40, 30], "error"); this.game.dataset.hit = ""; setTimeout(() => { if (this.game) delete this.game.dataset.hit; }, 420); }
     await wait(this.reduce ? 60 : (res.correct ? 200 : 380) * sp);
 
     // The real tile takes over from the one in your hand, exactly where it is.
@@ -3481,6 +3612,46 @@
     const now = I.LANGS.find((l) => l.code === I.lang);
     return h("button", { class: "ru-row ru-langset", type: "button", "data-act": "language-row", onclick: () => this.langSheet() },
       h("span", { class: "tx" }, h("b", { text: tx("Language") })), h("span", { class: "now" }, flag(I.flagOf(I.lang), 22), h("span", { text: now.name })), icon(PATH.next, 18, "currentColor", 2.4));
+  };
+
+  /* ---- Region (Round 26): whose categories and tiles, like YouTube's Location. Automatic follows the phone's time zone;
+   * a country picked here wins (an Indian in Berlin can have India's). The cookie card still goes by where the phone is. */
+  App.prototype.countryName = function (cc) {
+    if (!cc) return "";
+    try { return new Intl.DisplayNames([I.lang === "en" ? "en" : I.lang], { type: "region" }).of(cc.toUpperCase()) || cc.toUpperCase(); }
+    catch (e) { return cc.toUpperCase(); }
+  };
+  App.prototype.regionSheet = function () {
+    let close;
+    const now = this.st.get("region", "auto") || "auto", auto = this.autoCountry();
+    const pick = (code) => {
+      if (code === now) { close(); return; }
+      this.st.set("region", code);
+      location.reload(); // categories, tiles, money and units all change: the simplest way is the sure way (as Language)
+    };
+    let coll = null;
+    try { coll = new Intl.Collator(I.lang === "en" ? "en" : I.lang); } catch (e) { /* plain order */ }
+    const list = P.countries().map((c) => ({ c: c, n: this.countryName(c) })).sort((a, b) => (coll ? coll.compare(a.n, b.n) : a.n < b.n ? -1 : 1));
+    const row = (code, name, sub) => h("button", { class: "ru-langrow", type: "button", role: "radio", "data-region": code, "aria-checked": String(code === now), onclick: () => pick(code) },
+      h("span", { class: "nm", text: name }), sub ? h("small", { text: sub }) : null, code === now ? icon(TICK, 20, "currentColor", 3.2) : null);
+    const rows = h("div", { class: "ru-langs", role: "radiogroup", "aria-label": tx("Region") },
+      row("auto", tx("Automatic"), auto ? this.countryName(auto) : null), list.map((x) => row(x.c, x.n)));
+    const search = h("input", { type: "search", class: "ru-search-in", enterkeyhint: "search", autocomplete: "off", placeholder: tx("Search"), "aria-label": tx("Search"),
+      oninput: () => {
+        const q = search.value.trim().toLocaleLowerCase();
+        rows.querySelectorAll("[data-region]").forEach((b) => { b.hidden = !!q && b.dataset.region !== "auto" && b.textContent.toLocaleLowerCase().indexOf(q) < 0; });
+      } });
+    const panel = h("section", { class: "ru-sheet ru-regionsheet", role: "dialog", "aria-modal": "true", "aria-label": tx("Region") },
+      h("div", { class: "grab", "aria-hidden": "true" }),
+      h("div", { class: "hd" }, h("h3", { text: tx("Region") }), h("button", { class: "ru-plain x", type: "button", "data-act": "close", "aria-label": tx("Close"), onclick: () => close() }, icon(CROSS, 20, "currentColor", 3))),
+      h("label", { class: "ru-search" }, icon(PATH.search, 18, "currentColor", 2.4), search),
+      rows);
+    close = this.overlay(panel, null, false);
+  };
+  App.prototype.regionRow = function () {
+    const now = this.st.get("region", "auto") || "auto", here = now === "auto" ? this.autoCountry() : now;
+    return h("button", { class: "ru-row ru-langset", type: "button", "data-act": "region-row", onclick: () => this.regionSheet() },
+      h("span", { class: "tx" }, h("b", { text: tx("Region") })), h("span", { class: "now" }, h("span", { text: here ? this.countryName(here) : tx("Automatic") })), icon(PATH.next, 18, "currentColor", 2.4));
   };
 
   // ---- settings inside a game: the gear beside the question mark (his note, 9 Nov 2026) ------------

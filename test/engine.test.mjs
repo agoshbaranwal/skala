@@ -35,7 +35,16 @@ test("numbers read the way people write them", () => {
   assert.equal(f(355, { kind: "duration" }), "5 min 55 sec");
   assert.equal(f(7235, { kind: "duration" }), "2 hr 1 min");
   assert.equal(f(1440, { kind: "duration", base: "minutes" }), "1 day");
+  assert.equal(f(7170, { kind: "duration" }), "2 hr"); // rounded first (Round 26: it was "1 hr 60 min")
+  assert.equal(f(119.6, { kind: "duration" }), "2 min");
+  assert.equal(f(3599.8, { kind: "duration" }), "1 hr");
   assert.equal(f(-273, { suffix: "°C" }), "-273°C");
+});
+
+test("Round 26: every built deck is fit to play in the game (the build drops kr: a check that needs it must not refuse a deck)", () => {
+  const built = JSON.parse(fs.readFileSync("dist/decks.json", "utf8")).decks;
+  for (const d of built) assert.deepEqual(E.checkDeck(d), [], d.id);
+  assert.equal(built.length, index.decks.length);
 });
 
 test("every shipped deck is fit to play", () => {
@@ -155,7 +164,10 @@ test("the first two tiles are kept apart on Easy and Medium, on every seed", () 
     const r0 = g.rank.get(g.line[0].card.id), r1 = g.rank.get(g.hand.id);
     // Measured over 1,840 games: 20% of the level's cards apart at worst on Easy,
     // 18% on Medium, and 30% or more in nine games out of ten.
-    assert.ok(Math.abs(r0 - r1) >= Math.floor(g.sorted.length * 0.15), d.id + " first two tiles too close");
+    // Round 26: or clearly apart in value (1.4 times or more), for amounts (a deck that gained cards between two numbers
+    // can put a lion's 109 days and a deer's 198 four places apart).
+    const a = g.line[0].card.value, b = g.hand.value, apart = d.format && d.format.kind !== "year" && Math.min(a, b) > 0 && Math.max(a, b) / Math.min(a, b) >= 1.4;
+    assert.ok(apart || Math.abs(r0 - r1) >= Math.floor(g.sorted.length * 0.15), d.id + " first two tiles too close");
   }
 });
 
@@ -392,8 +404,9 @@ test("today's category: past days never change, new decks count from their day, 
   const hard = ["melting", "water", "space", "horsepower", "depth"], seen = new Set();
   for (let t = Date.parse("2026-11-11T00:00:00Z"); t <= Date.parse("2028-12-31T00:00:00Z"); t += 86400000) { const id = E.dailyDeck(decks, day(t)).id; assert.ok(!hard.includes(id), day(t) + " " + id); seen.add(id); }
   decks.filter((d) => d.since).forEach((d) => assert.ok(d.since >= "2026-11-11", d.id + " was added after the first daily days, so its since must be later"));
-  const daily = decks.filter((d) => d.daily !== false);
-  assert.ok(seen.size >= daily.length - hard.length - 2, "over two years nearly every other deck has its day (" + seen.size + ")");
+  // Retired from today's puzzle (dailyUntil: the hard ones on 10 Nov, Round 26's categories for some places on 2 Dec).
+  const daily = decks.filter((d) => d.daily !== false && !d.dailyUntil);
+  assert.ok(seen.size >= daily.length - 2, "over two years nearly every other deck has its day (" + seen.size + " of " + daily.length + ")");
   decks.filter((d) => d.daily === false).forEach((d) => assert.ok(!seen.has(d.id), d.id + " is a fan pack's category: never everyone's Today's trivia"));
   const fake = decks.concat([{ id: "aaa", since: "2030-01-01", cards: [] }]);
   assert.equal(E.dailyDeck(fake, "2029-05-05").id, E.dailyDeck(decks, "2029-05-05").id, "a deck added later changes nothing before its day");
@@ -409,8 +422,14 @@ test("Round 25: a region deals the tiles it knows; shared games deal the same ti
   for (const d of built) {
     if (!d.cards.some((c) => c.kn)) continue;
     for (const [i, r] of ["in", "eu", "us", "all"].entries()) {
-      // Every region has exactly as many Easy and Medium tiles as the deck itself.
-      for (const k of [1, 2]) assert.equal(d.cards.filter((c) => +c.kn[i] === k).length, d.cards.filter((c) => (c.known || 1) === k).length, d.id + " " + r + " " + k);
+      // Every region has the deck's share of Easy and Medium tiles among the tiles it is dealt (Round 26: another region's
+      // own tiles, 9, aren't dealt there); shared games are dealt every tile, never a 9.
+      const live = d.cards.filter((c) => c.kn[i] !== "9").length, n = d.cards.length;
+      if (r === "all") assert.equal(live, n, d.id + ": a shared game can deal every tile");
+      for (const k of [1, 2]) {
+        const want = Math.round(d.cards.filter((c) => (c.known || 1) === k).length * live / n), got = d.cards.filter((c) => +c.kn[i] === k).length;
+        if (r === "all") assert.ok(got <= want, d.id + " all " + k); else assert.equal(got, want, d.id + " " + r + " " + k);
+      }
       const g = E.createGame(d, { level: "easy", region: r, rand: E.rng(7) });
       assert.ok([g.line[0].card].concat(g.hand ? [g.hand] : []).every((c) => +c.kn[i] === 1 || d.cards.filter((x) => +x.kn[i] === 1).length < 8), d.id + " " + r);
     }
@@ -421,4 +440,92 @@ test("Round 25: a region deals the tiles it knows; shared games deal the same ti
   // A deck made for India's fans: India's Easy tiles are cricket's best known there; Europe still gets a full Easy deck.
   const cr = built.find((d) => d.id === "cricketruns");
   assert.ok(cr.fam.in > cr.fam.eu, "cricket is better known in India");
+});
+
+test("Round 26: another region's own tiles aren't dealt; two tiles in one game are never a coin flip", () => {
+  const built = JSON.parse(fs.readFileSync("dist/decks.json", "utf8")).decks;
+  // A card rated 1 in one region and 3 in another isn't dealt in the second (his words: "no content specific to Europe").
+  assert.equal(E.notHere({ kr: { in: 3, eu: 1, us: 2 } }, "in"), true);
+  assert.equal(E.notHere({ kr: { in: 3, eu: 2, us: 2 } }, "in"), false);
+  assert.equal(E.notHere({ kr: { in: 2, eu: 1, us: 1 } }, "in"), false);
+  for (const d of built) {
+    if (!d.cards.some((c) => c.kn && c.kn.includes("9"))) continue;
+    for (const [i, r] of ["in", "eu", "us"].entries()) {
+      if (d.cards.filter((c) => c.kn[i] !== "9").length < 12) continue; // too few to leave any out: dealt whole
+      for (const level of ["easy", "normal", "hard"]) {
+        const g = E.createGame(d, { level: level, region: r, rand: E.rng(3) });
+        while (!g.over) E.place(g, g.line.filter((e) => e.card.value < g.hand.value).length);
+        for (const e of g.line) assert.notEqual(e.card.kn[i], "9", d.id + " " + r + " " + level + " dealt " + e.card.label);
+      }
+    }
+  }
+  // No two tiles in one game show the same number or sit within the deck's gap (1% unless it says), while others are left.
+  const deck = { id: "t", name: "T", format: { sig: 3 }, cards: [] };
+  for (let k = 0; k < 40; k++) deck.cards.push({ id: "t-" + k, label: "T" + k, value: 1000 + k * 37, known: 1 });
+  deck.cards.push({ id: "t-near", label: "Near", value: 1001, known: 1 }, { id: "t-same", label: "Same", value: 1000.4, known: 1 });
+  for (let seed = 1; seed <= 60; seed++) {
+    const g = E.createGame(deck, { rand: E.rng(seed), level: "easy", length: 10 });
+    while (!g.over) E.place(g, g.line.filter((e) => e.card.value < g.hand.value).length);
+    const ids = g.line.map((e) => e.card.id);
+    assert.ok([ids.includes("t-0"), ids.includes("t-near"), ids.includes("t-same")].filter(Boolean).length <= 1, "seed " + seed + ": " + ids.join(" "));
+  }
+  assert.equal(E.closeTo({ format: { kind: "year" } }, { value: 1943 }, { value: 1944 }), false); // a year apart is a question
+  assert.equal(E.closeTo({ format: { kind: "year" } }, { value: 1943 }, { value: 1943 }), true);
+  assert.equal(E.closeTo({ format: { sig: 3 }, gap: 0.05 }, { value: 6650 }, { value: 6400 }), true); // within a deck's 5%
+  // Two tiles may share a year only when they belong to different regions.
+  const twins = { id: "y", name: "Y", format: { kind: "year" }, cards: [] };
+  for (let k = 0; k < 20; k++) twins.cards.push({ id: "y-" + k, label: "Y" + k, value: 1900 + k, known: 1 });
+  twins.cards.push({ id: "y-in", label: "Malgudi Days", value: 1943, known: 3, kr: { in: 1, eu: 3, us: 3 } }, { id: "y-eu", label: "The Little Prince", value: 1943, known: 1, kr: { in: 2, eu: 1, us: 1 } });
+  assert.deepEqual(E.checkDeck(twins), []);
+  twins.cards[21].kr = { in: 1, eu: 2, us: 3 };
+  assert.match(E.checkDeck(twins).join(), /both show 1943/);
+  // Rupees as Indian price lists write them; outside India, millions and billions.
+  assert.equal(E.format(39999, { kind: "inr" }), "\u20B939,999");
+  assert.equal(E.format(499000, { kind: "inr" }), "\u20B94.99 lakh");
+  assert.equal(E.format(6.15e9, { kind: "inr" }), "\u20B9615 crore");
+  assert.equal(E.format(1.7843e11, { kind: "inr" }), "\u20B917,800 crore");
+  assert.equal(E.format(1.98e12, { kind: "inr" }), "\u20B91.98 lakh crore");
+  assert.equal(E.format(1449, { currency: "EUR", sig: 4, compactFrom: null }), "\u20AC1,449");
+  assert.equal(E.format(11.3, { currency: "USD" }), "$11.30");
+  assert.equal(E.format(18394912, { sig: 3, indian: true }), "1.84 crore"); // an Indian category's counts, in India
+  assert.equal(E.format(450000, { sig: 3, indian: true }), "4.5 lakh");
+  // Units by country: shown differently, stored once, never re-ordered.
+  E.units = "us";
+  assert.equal(E.format(8849, { suffix: " m", compactFrom: null }), "29,032 ft");
+  assert.match(E.format(6650, { kind: "distance", sig: 3 }), /^4,1\d\d mi$/);
+  assert.equal(E.format(0.05, { kind: "distance", sig: 3 }), "164 ft");
+  assert.equal(E.format(70, { kind: "mass", sig: 3 }), "154 lb");
+  assert.equal(E.format(100, { suffix: "\u00B0C", sig: 3 }), "212\u00B0F");
+  assert.equal(E.format(1990, { kind: "year" }), "1990");
+  assert.equal(E.base(8849, { suffix: " m", compactFrom: null }), "8,849 m"); // what the deal compares stays metric
+  E.units = "uk";
+  assert.equal(E.format(112, { suffix: " km/h", sig: 3 }), "69.6 mph");
+  assert.equal(E.format(8849, { suffix: " m", compactFrom: null }), "8,849 m");
+  E.units = null;
+});
+
+test("Round 26: where a player is, by country", async () => {
+  const P = require("../src/places.js");
+  assert.equal(P.countryOf("Europe/Berlin"), "de");
+  assert.equal(P.countryOf("Asia/Calcutta"), "in"); // the old name browsers still report
+  assert.equal(P.countryOf("Asia/Kolkata"), "in");
+  assert.equal(P.countryOf("Africa/Ceuta"), "es");
+  assert.equal(P.countryOf("Europe/Kiev"), "ua");
+  assert.equal(P.countryOf("America/Toronto"), "ca");
+  assert.equal(P.countryOf("UTC"), null);
+  for (const z of Intl.supportedValuesOf("timeZone")) assert.ok(P.countryOf(z), "no country for " + z);
+  assert.deepEqual(P.placesOf("gb"), ["eu", "gb", "cricket"]);
+  assert.deepEqual(P.placesOf("de"), ["eu", "de"]);
+  assert.deepEqual(P.placesOf("ca"), ["us", "ca"]);
+  assert.deepEqual(P.placesOf("au"), ["w", "au", "cricket"]);
+  assert.deepEqual(P.placesOf(null), ["w"]);
+  assert.equal(P.showsFor({ only: ["in"] }, P.placesOf("de")), false);
+  assert.equal(P.showsFor({ only: ["cricket"] }, P.placesOf("gb")), true);
+  assert.equal(P.showsFor({ only: ["de", "at", "ch"] }, P.placesOf("at")), true);
+  assert.equal(P.showsFor({}, P.placesOf("jp")), true);
+  // Every category made for some places names places a phone can be in.
+  const codes = new Set(["in", "eu", "us", "w", "cricket"].concat(P.countries()));
+  for (const d of decks) for (const p of d.only || []) assert.ok(codes.has(p), d.id + ": unknown place " + p);
+  // Today's category is never one made for some places (it's the same for everyone).
+  for (const d of decks) if (d.only) assert.ok(d.daily === false || (d.dailyUntil && d.dailyUntil < "2026-12-03"), d.id + " can't be today's puzzle for everyone");
 });

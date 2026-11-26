@@ -43,9 +43,13 @@ OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
 
 DECKS = {}
+ADDED = {}
+SHOWN = []  # Round 26: what a phone in India (the tests' time zone) is shown; categories made for other places stay hidden
 for d in json.load(open(os.path.join(REPO, "decks", "index.json")))["decks"]:
     deck = json.load(open(os.path.join(REPO, "decks", d["file"])))
     DECKS[deck["id"]] = {c["id"]: c["value"] for c in deck["cards"]}
+    if not deck.get("only") or set(deck["only"]) & {"in", "cricket"}: SHOWN.append(deck["id"])
+    ADDED[deck["id"]] = deck.get("added")  # Round 26: New for two weeks from this day
 VALUE = {}
 for vals in DECKS.values(): VALUE.update(vals)
 FACT = {}
@@ -402,7 +406,7 @@ def phone_home_hints():
         play_on_screen(c, "phone home in Safari (390 by 664)")
         shot(c, "phone-home-664.png")
         c.resize(390, 844, mobile=True); time.sleep(0.2)
-        start(c, "price")
+        start(c, "boxoffice")
         check(c.eval("return !document.querySelector('.ru-hints-card')"), "no How to play box on the first game")
         # His rules: 8 Nov 2026, no tutorial a normal person doesn't need, and any hint goes with one tap; 11 Nov 2026,
         # "instead of question mark in game, make it a short and easy to follow tutorial that does not hinder the gameplay".
@@ -420,13 +424,13 @@ def phone_home_hints():
         c.eval("[...document.querySelectorAll('.ru-hints-card button')].find(b => b.textContent === 'Got it').click(); return 1"); time.sleep(0.1)
         check(not c.eval("return !!document.querySelector('.ru-hints-card')"), "Got it closes the rules")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
-        start(c, "price")
+        start(c, "boxoffice")
         check(not c.eval("return !!document.querySelector('.ru-hint')"), "the hint is not shown again")
 
 def phone_tap():
     with phone_c() as c:
         touch_on(c); fresh(c)
-        play(c, "price", "tap", 10 if QUICK else 24, "phone", random.Random(7))
+        play(c, "boxoffice", "tap", 10 if QUICK else 24, "phone", random.Random(7))
         shot(c, "phone-game.png"); contrast(c, "phone game light"); no_sideways(c, "phone game")
 
 def phone_touch():
@@ -518,7 +522,7 @@ def phone_details_end():
 def phone_long_path():
     """A long path: the whole of it comes on screen while dragging, and every space is within reach."""
     with phone_c() as c:
-        touch_on(c); fresh(c); start(c, "price")
+        touch_on(c); fresh(c); start(c, "boxoffice")
         for _ in range(14):   # build a line taller than the screen, all right
             st = state(c)
             if not st["hand"]: break
@@ -570,7 +574,7 @@ def settle_hand(c):
 def phone_round2():
     """Round 2: the start fills the screen, let go anywhere, put back, difficulty, graphics."""
     with phone_c() as c:
-        touch_on(c); fresh(c); start(c, "price")
+        touch_on(c); fresh(c); start(c, "boxoffice")
         geo = c.eval("""const b=document.querySelector('.ru-board').getBoundingClientRect(), t=document.querySelector('.ru-tile').getBoundingClientRect(),
           tr=document.querySelector('.ru-track'); return [b.top, b.height, t.top + t.height/2, tr.offsetHeight, document.querySelector('.ru-board').clientHeight]""")
         check(geo[3] >= geo[4] - 1, f"a short path fills the board (track {geo[3]} vs board {geo[4]})")
@@ -685,7 +689,7 @@ def phone_hub():
         touch_on(c); fresh(c)
         to_catalog(c)
         cards = c.eval(CARDS_JS)
-        check(len(cards) == len(DECKS) and {d for d, _ in cards} == set(DECKS), f"every category is on All topics ({len(cards)} of {len(DECKS)})")
+        check(len(cards) == len(SHOWN) and {d for d, _ in cards} == set(SHOWN), f"every category shown here is on All topics ({len(cards)} of {len(SHOWN)})")
         want = ["Sport", "Film and TV", "Music", "Games", "Celebrities", "World", "History", "Nature and science", "Food and drink", "Everyday things"]
         order = []
         for _, g in cards:
@@ -695,9 +699,14 @@ def phone_hub():
         clash = next(((i, k) for i in range(len(posters)) for k in range(i + 1, len(posters)) if rects_overlap(posters[i], posters[k])), None)
         check(len(posters) >= 14 and clash is None, f"every topic and pack is a poster, none overlapping ({len(posters)}, {clash})")
         check(not c.eval("return !!document.querySelector('.ru-medal')"), "no medals before playing")
-        # His ruling (7 Nov 2026): a category card is its name and a drawing; no examples, no number.
-        art = c.eval("return [...document.querySelectorAll('.ru-regions .ru-cat')].filter(b => b.querySelector('.ru-win .ru-art svg') && b.textContent.trim() === b.querySelector('.ru-cat-name').textContent).length")
-        check(art == len(DECKS), f"every card is its name and a drawing, nothing else ({art} of {len(DECKS)})")
+        # His ruling (7 Nov 2026): a category card is its name and a drawing; no examples, no number. (Round 26: a category
+        # added in the last two weeks also wears the small New tag, Rank's tag since Round 23, until it's played.)
+        art = c.eval("return [...document.querySelectorAll('.ru-regions .ru-cat')].filter(b => { const t = b.querySelector('.ru-newtag'); return b.querySelector('.ru-win .ru-art svg') && (b.textContent.trim() === b.querySelector('.ru-cat-name').textContent + (t ? t.textContent : '') || b.textContent.trim() === (t ? t.textContent : '') + b.querySelector('.ru-cat-name').textContent); }).length")
+        check(art == len(SHOWN), f"every card is its name and a drawing, nothing else (a new one: its New tag) ({art} of {len(SHOWN)})")
+        today = c.eval("return RankUpEngine.utcDay()")
+        tagged = sorted(c.eval("return [...document.querySelectorAll('.ru-regions .ru-cat .ru-newtag')].map(t => t.closest('.ru-cat').dataset.deck)"))
+        recent = sorted(d for d in SHOWN if ADDED.get(d) and 0 <= (_dt.date.fromisoformat(today) - _dt.date.fromisoformat(ADDED[d])).days < 14)
+        check(tagged == recent, f"  and only the categories added in the last two weeks wear New {tagged[:12]}")
         # The page itself scrolls (no box inside it).
         c.eval("window.scrollTo(0, 400); return 1"); time.sleep(0.25)
         sc = c.eval("return [scrollY, document.querySelector('.ru-page').scrollHeight <= document.querySelector('.ru-page').clientHeight + 1]")
@@ -778,7 +787,7 @@ def phone_pages():
         tabs = c.eval("return [...document.querySelectorAll('.ru-tab')].map(t => t.textContent.trim())")
         check(tabs == ["Play", "History", "Friends", "You"], f"four tabs along the bottom (Learned is History, his note 11 Nov 2026) {tabs}")
         check(c.eval("return document.querySelector('.ru-tab[aria-current=page]').dataset.tab") == "play", "Play is the current tab at home")
-        start(c, "price")
+        start(c, "boxoffice")
         place_right(c); place_right(c); place_wrong(c); place_wrong(c)
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
         tap(c, "[data-tab=you]")
@@ -788,9 +797,9 @@ def phone_pages():
         best = c.eval("return [document.querySelector('.ru-minilevels [aria-checked=true]').textContent, document.querySelector('.ru-bests .row .v').textContent]")
         check(best == ["Medium", "2"], f"the best in a row is shown at the level chosen ({best!r})")
         case = c.eval("return [...document.querySelectorAll('.ru-medalbox .ru-micon')].map(b => b.dataset.deck + ':' + b.dataset.m)")
-        check(len(case) == 5 and case[0] == "price:none" and all(x.endswith(":new") for x in case[1:]), f"the medal box: one row of icons, what you've played first ({case})")
+        check(len(case) == 5 and case[0] == "boxoffice:none" and all(x.endswith(":new") for x in case[1:]), f"the medal box: one row of icons, what you've played first ({case})")
         tap(c, "[data-act=medals]"); time.sleep(0.3)
-        check(ru_state(c) == "medals" and c.eval("return document.querySelectorAll('.ru-case-item').length") == len(DECKS), "See all opens every category")
+        check(ru_state(c) == "medals" and c.eval("return document.querySelectorAll('.ru-case-item').length") == len(SHOWN), "See all opens every category shown here")
         c.eval("history.back(); return 1"); time.sleep(0.3)
         check(ru_state(c) == "you", "and Back returns to You")
         no_sideways(c, "you"); contrast(c, "you"); shot(c, "phone-you.png")
@@ -827,7 +836,7 @@ def phone_pages():
         key(c, "Escape"); time.sleep(0.1)
         tap(c, "[data-act=about]")
         about = c.eval("return (document.querySelector('.ru-about')||{}).textContent || ''")
-        check("Wikipedia" in about and f"{len(DECKS)} categories" in about and "report it" in about, f"About says where the numbers come from ({about[:60]!r})")
+        check("Wikipedia" in about and f"{len(SHOWN)} categories" in about and "report it" in about, f"About says where the numbers come from ({about[:60]!r})")
         contrast(c, "about")
         tap(c, ".ru-about [data-act=close]")
         check(not c.eval("return !!document.querySelector('.ru-about')"), "Close shuts About")
@@ -894,14 +903,14 @@ def phone_carry():
     with phone_c() as c:
         touch_on(c); fresh(c)
         check(not c.eval("return !!document.querySelector('.ru-carry')"), "no unfinished game to begin with")
-        start(c, "price")
+        start(c, "boxoffice")
         place_right(c); place_wrong(c); place_right(c)
         before = state(c)
         streak = c.eval("return document.querySelector('.ru-streak').textContent")
         c.goto(BASE, settle=0.6); wait_ready(c)   # the page is closed and opened again
         card = c.eval("return (document.querySelector('.ru-carry')||{}).textContent || ''")
         # His note, 14 Nov 2026: the card says the category and Continue; no count of tiles or hearts.
-        check("Price" in card and "placed" not in card and "heart" not in card, f"home offers the unfinished game, its category and Continue only ({card!r})")
+        check("box office" in card and "placed" not in card and "heart" not in card, f"home offers the unfinished game, its category and Continue only ({card!r})")
         contrast(c, "carry on card"); shot(c, "phone-carry.png")
         tap(c, "[data-act=carry]"); wait_ready(c)
         after = state(c)
@@ -949,7 +958,7 @@ def phone_report():
     """Report a mistake: say what's wrong, and the player's own email app opens with
     the report written. Nothing is sent by the game."""
     with phone_c() as c:
-        touch_on(c); fresh(c); start(c, "price")
+        touch_on(c); fresh(c); start(c, "boxoffice")
         place_right(c); time.sleep(0.3)
         tile = state(c)["line"][-1]["id"]
         c.eval("document.querySelector(" + json.dumps('.ru-tile[data-id="' + tile + '"]') + ").click(); return 1"); time.sleep(0.3)
@@ -1003,8 +1012,8 @@ def offline():
             c.goto(home, settle=1.2)
             check(c.eval("const r = document.querySelector('.ru'); return r ? r.dataset.state : 'no game'") in ("home", "loading") and wait_ready(c) == "home", "with no connection the game still opens")
             to_catalog(c)
-            check(len(c.eval(CARDS_JS)) == len(DECKS), "every category is there offline")
-            start(c, "price"); place_right(c)
+            check(len(c.eval(CARDS_JS)) == len(SHOWN), "every category shown here is there offline")
+            start(c, "boxoffice"); place_right(c)
             check(len(state(c)["line"]) == 2, "and a game plays offline")
             c.goto(f"http://127.0.0.1:{port}/?c=x", settle=1.2)
             check(c.eval("const r = document.querySelector('.ru'); return r ? r.dataset.state : 'no game'") == "home", "a link with something after the address opens offline too")
@@ -1070,7 +1079,7 @@ def fits():
     """Every number and name in every deck, measured on the real tile at each screen size."""
     for name, w, h, mob in (("phone 390", 390, 844, True), ("phone 320", 320, 640, True), ("desktop 1280", 1280, 800, False)):
         with Chrome(w, h, mobile=mob) as c:
-            fresh(c); start(c, "price"); time.sleep(0.5)
+            fresh(c); start(c, "boxoffice"); time.sleep(0.5)
             r = c.eval(FIT_JS)
             print(f"  {name}: {r['total']} cards, smallest number {r['smallest']} px, names over two lines: {len(r['overL'])}")
             check(r["total"] > 1000, f"{name}: measured every card ({r['total']})")
@@ -1181,7 +1190,7 @@ def phone_learning():
         check(seen["fact"] and seen["none"], f"placed a tile with a fact and one without {seen}")
         c.goto(BASE, settle=0.3); wait_ready(c)
         # Miss one: it goes in the notebook, and the home page says so.
-        fresh(c); start(c, "price")
+        fresh(c); start(c, "boxoffice")
         for _ in range(2): place_right(c)
         st = state(c); missed = st["hand"]; place_wrong(c)
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
@@ -1208,9 +1217,9 @@ def phone_learning():
         tap(c, "[data-tab=play]")
         check(not c.eval("return !!document.querySelector('.ru-note-count')"), "nothing left to practise on the home page")
         # A missed tile comes back a couple of games later, with a tag.
-        c.eval(f"""localStorage.setItem('rankup:rankup:notes', JSON.stringify({{{json.dumps(missed)}: {{d:'price', m:1, at:0, ok:false, w:''}}}}));
-          localStorage.setItem('rankup:rankup:plays:price', '4'); return 1""")
-        c.goto(BASE, settle=0.4); wait_ready(c); start(c, "price")
+        c.eval(f"""localStorage.setItem('rankup:rankup:notes', JSON.stringify({{{json.dumps(missed)}: {{d:'boxoffice', m:1, at:0, ok:false, w:''}}}}));
+          localStorage.setItem('rankup:rankup:plays:boxoffice', '4'); return 1""")
+        c.goto(BASE, settle=0.4); wait_ready(c); start(c, "boxoffice")
         tagged = False
         for _ in range(25):
             st = state(c)
@@ -1367,7 +1376,7 @@ def desktop_drag():
         fresh(c)
         no_sideways(c, "desktop home"); contrast(c, "desktop home"); shot(c, "desktop-home.png")
         play_on_screen(c, "desktop home")
-        play(c, "price", "drag", 8 if QUICK else 16, "desktop", random.Random(11))
+        play(c, "boxoffice", "drag", 8 if QUICK else 16, "desktop", random.Random(11))
         shot(c, "desktop-game.png"); contrast(c, "desktop game"); no_sideways(c, "desktop game")
 
 def never_stuck():
@@ -1402,7 +1411,7 @@ def never_stuck():
         check(n == before + (1 if placed else 0), f"{what}: the tile {'lands' if placed else 'goes back'} ({before} -> {n} tiles)")
     for w, h in ((1000, 570), (1280, 800)):
         with Chrome(w, h) as c:
-            fresh(c); start(c, "price")
+            fresh(c); start(c, "boxoffice")
             b, mx, my = ensure(c)
             # 1. The page loses hold of the pointer mid-drag; the button comes up over the path.
             n = c.eval(LINE); lift_to(c, mx, my)
@@ -1441,9 +1450,9 @@ def never_stuck():
             settled(c, n, True, f"{w}: let go with the tile's edge over the path")
             # 6. And the game still plays normally afterwards.
             c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
-            play(c, "price", "drag", 3, f"{w} after the stuck checks", random.Random(w))
+            play(c, "boxoffice", "drag", 3, f"{w} after the stuck checks", random.Random(w))
     with phone_c() as c:
-        touch_on(c); fresh(c); start(c, "price")
+        touch_on(c); fresh(c); start(c, "boxoffice")
         for what, interrupt in (("the window losing focus", "window.dispatchEvent(new Event('blur'))"),
                                 ("the page being hidden", "Object.defineProperty(document, 'hidden', {value: true, configurable: true}); document.dispatchEvent(new Event('visibilitychange')); delete document.hidden")):
             settle_hand(c)
@@ -1462,7 +1471,7 @@ def never_stuck():
         c.send("Input.dispatchTouchEvent", type="touchCancel", touchPoints=[])
         settled(c, n, False, "phone, a cancelled touch")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
-        play(c, "price", "touch", 3, "phone after the stuck checks", random.Random(9))
+        play(c, "boxoffice", "touch", 3, "phone after the stuck checks", random.Random(9))
 
 def desktop_tap_keys():
     with Chrome(1280, 800) as c:
@@ -1478,7 +1487,7 @@ def themes():
         c.goto(BASE, settle=0.6); wait_ready(c)
         check(c.eval("return document.querySelector('.ru').dataset.theme") == "dark", "Dark sticks after a reload")
         contrast(c, "home dark"); shot(c, "phone-home-dark.png")
-        play(c, "price", "tap", 6, "dark", random.Random(3))
+        play(c, "boxoffice", "tap", 6, "dark", random.Random(3))
         contrast(c, "game dark"); shot(c, "phone-game-dark.png")
         c.eval("document.querySelector('.ru-tile').click(); return 1"); c.sleep(0.3); contrast(c, "details dark"); key(c, "Escape")
 
@@ -1619,7 +1628,7 @@ def worlds():
         c.eval("document.querySelector('.ru-psheet [data-act=close]').click(); return 1"); time.sleep(0.15)
         # Every category looks like itself.
         windows = c.eval("return [...document.querySelectorAll('.ru-regions .ru-cat .ru-win')].map(w => getComputedStyle(w).backgroundColor)")
-        check(len(windows) == len(DECKS) and len(set(windows)) >= len(DECKS), f"all {len(DECKS)} categories have a colour of their own ({len(set(windows))} different)")
+        check(len(windows) == len(SHOWN) and len(set(windows)) >= len(SHOWN), f"all {len(SHOWN)} categories shown here have a colour of their own ({len(set(windows))} different)")
         frames = c.eval("return [...new Set([...document.querySelectorAll('.ru-regions .ru-cat')].map(b => getComputedStyle(b).backgroundColor))]")
         check(frames == ["rgb(255, 255, 255)"], f"each is framed in white, so none blends with the next {frames}")
     with Chrome(1280, 860) as c:

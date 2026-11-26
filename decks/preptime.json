@@ -10,47 +10,25 @@
   "base": "minutes",
   "sig": 3
  },
+ "scope": "Typical recipe, waiting included",
+ "gap": 0.3,
  "cards": [
   {
-   "id": "preptime-1",
-   "label": "Mimosa",
-   "detail": "Sparkling wine and orange juice cocktail",
-   "value": 2,
-   "source": "https://www.foodnetwork.com/recipes/mimosas-recipe-1960236",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 1
-   },
-   "as": "a mimosa"
-  },
-  {
-   "id": "preptime-2",
-   "label": "Mojito",
-   "detail": "Cuban rum cocktail with mint and lime",
+   "id": "preptime-76",
+   "label": "Instant noodles",
+   "detail": "Dried noodle block cooked in boiling water",
    "value": 3,
-   "source": "https://www.recipetineats.com/mojito/",
    "known": 1,
    "kr": {
-    "in": 2,
+    "in": 1,
     "eu": 1,
     "us": 1
    },
-   "as": "a mojito"
-  },
-  {
-   "id": "preptime-3",
-   "label": "Tamago kake gohan",
-   "detail": "Japanese raw egg stirred into hot rice",
-   "value": 5,
-   "source": "https://www.justonecookbook.com/tamago-kake-gohan/",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   }
+   "source": "https://www.nissinfoods.com/products/top-ramen",
+   "calc": "Nissin's Top Ramen: 'Cooks in just 3 minutes'",
+   "fact": "A Japanese poll voted instant noodles Japan's best 20th century invention",
+   "factSource": "https://en.wikipedia.org/wiki/Instant_noodle",
+   "as": "instant noodles"
   },
   {
    "id": "preptime-4",
@@ -64,7 +42,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "a soft-boiled egg"
+   "as": "a soft-boiled egg",
+   "fact": "In the UK and Australia, toast strips for runny eggs are called soldiers",
+   "factSource": "https://en.wikipedia.org/wiki/Boiled_egg"
   },
   {
    "id": "preptime-5",
@@ -78,7 +58,9 @@
     "eu": 2,
     "us": 2
    },
-   "as": "a mango lassi"
+   "as": "a mango lassi",
+   "fact": "Punjabi lassi is traditionally made with yogurt from buffalo milk",
+   "factSource": "https://en.wikipedia.org/wiki/Lassi"
   },
   {
    "id": "preptime-6",
@@ -92,7 +74,9 @@
     "eu": 1,
     "us": 1
    },
-   "as": "guacamole"
+   "as": "guacamole",
+   "fact": "A record serving of guacamole made in Mexico in 2022 weighed 4,972 kg",
+   "factSource": "https://en.wikipedia.org/wiki/Guacamole"
   },
   {
    "id": "preptime-7",
@@ -105,23 +89,77 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "A Turkish bride may salt her groom's coffee to test his character",
+   "factSource": "https://en.wikipedia.org/wiki/Turkish_coffee"
   },
   {
-   "id": "preptime-8",
-   "label": "Miso soup",
-   "detail": "Japanese soup of dashi and miso paste",
-   "value": 15,
-   "source": "https://www.justonecookbook.com/miso-soup/",
+   "id": "preptime-83",
+   "label": "French toast",
+   "detail": "Bread dipped in egg and milk, then fried",
+   "value": 12,
    "known": 1,
    "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
+    "in": 1,
+    "eu": 1,
+    "us": 1
    },
-   "fact": "Often part of a Japanese meal of one soup and three dishes",
-   "factSource": "https://en.wikipedia.org/wiki/Miso_soup",
-   "as": "miso soup"
+   "source": "https://www.recipetineats.com/french-toast/",
+   "calc": "Card: total 12 minutes",
+   "fact": "Romans in the 1st century soaked bread in milk and topped it with honey",
+   "factSource": "https://en.wikipedia.org/wiki/French_toast",
+   "as": "French toast"
+  },
+  {
+   "id": "preptime-84",
+   "label": "Omelette",
+   "detail": "Beaten eggs cooked in a pan and folded",
+   "value": 15,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.recipetineats.com/omelette/",
+   "calc": "Card: total 15 minutes",
+   "fact": "One from Mont-Saint-Michel is called the most famous omelette in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Omelette",
+   "as": "an omelette"
+  },
+  {
+   "id": "preptime-61",
+   "label": "Upma",
+   "detail": "Savoury semolina porridge from South India",
+   "value": 20,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.indianhealthyrecipes.com/upma-recipe/",
+   "calc": "Card: total 20 minutes; Hebbar's Kitchen gives 15",
+   "fact": "Upma's name blends uppu, meaning salt, and mavu, meaning ground grain",
+   "factSource": "https://en.wikipedia.org/wiki/Upma",
+   "as": "upma"
+  },
+  {
+   "id": "preptime-77",
+   "label": "Hard-boiled egg",
+   "detail": "Egg boiled until the yolk is firm",
+   "value": 20,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.recipetineats.com/how-to-boil-eggs/",
+   "calc": "10 minutes boiling plus 10 minutes cooling in cold water, as the card lists",
+   "fact": "Hard-boiled in hot springs, eggs from one Japanese valley get black shells",
+   "factSource": "https://en.wikipedia.org/wiki/Boiled_egg",
+   "as": "a hard-boiled egg"
   },
   {
    "id": "preptime-9",
@@ -140,18 +178,38 @@
    "as": "spaghetti carbonara"
   },
   {
-   "id": "preptime-10",
-   "label": "Scones",
-   "detail": "Quick Australian scones made with lemonade",
+   "id": "preptime-62",
+   "label": "Poha",
+   "detail": "Flattened rice cooked with onion and spices",
    "value": 25,
-   "source": "https://www.recipetineats.com/lemonade-scones/",
-   "known": 2,
+   "known": 3,
    "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
+    "in": 1,
+    "eu": 3,
+    "us": 3
    },
-   "as": "scones"
+   "source": "https://www.indianhealthyrecipes.com/poha-recipe/",
+   "calc": "Card: total 25 minutes; Hebbar's Kitchen gives 20",
+   "fact": "Poha has its own day, International Poha Day, on 7 June",
+   "factSource": "https://en.wikipedia.org/wiki/Poha_(rice)",
+   "as": "poha"
+  },
+  {
+   "id": "preptime-78",
+   "label": "Egg fried rice",
+   "detail": "Cooked rice stir-fried with egg and spring onion",
+   "value": 25,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://thewoksoflife.com/egg-fried-rice/",
+   "calc": "Card: total 25 minutes, using rice cooked beforehand",
+   "fact": "Fried rice was first recorded in Yangzhou, China, over 1,400 years ago",
+   "factSource": "https://en.wikipedia.org/wiki/Fried_rice",
+   "as": "egg fried rice"
   },
   {
    "id": "preptime-11",
@@ -169,6 +227,57 @@
    "factSource": "https://en.wikipedia.org/wiki/Pad_thai"
   },
   {
+   "id": "preptime-63",
+   "label": "Pav bhaji",
+   "detail": "Mumbai's spiced vegetable mash with buttered buns",
+   "value": 30,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.indianhealthyrecipes.com/pav-bhaji-recipe/",
+   "calc": "Card: total 30 minutes; Hebbar's Kitchen gives 40",
+   "fact": "Pav bhaji began as a quick lunch for Mumbai's textile mill workers",
+   "factSource": "https://en.wikipedia.org/wiki/Pav_bhaji",
+   "as": "pav bhaji"
+  },
+  {
+   "id": "preptime-79",
+   "label": "Mashed potatoes",
+   "detail": "Boiled potatoes mashed with butter and milk",
+   "value": 30,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.recipetineats.com/mashed-potato/",
+   "calc": "Card: 10 prep + 20 cook",
+   "fact": "In China's Yunnan, a pounded version is made sticky and chewy",
+   "factSource": "https://en.wikipedia.org/wiki/Mashed_potato",
+   "as": "mashed potatoes"
+  },
+  {
+   "id": "preptime-85",
+   "label": "Chocolate chip cookies",
+   "detail": "Buttery cookies studded with chocolate chips",
+   "value": 32,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.recipetineats.com/chocolate-chip-cookies/",
+   "calc": "Card: total 32 minutes",
+   "fact": "Massachusetts made it the official state cookie in 1997",
+   "factSource": "https://en.wikipedia.org/wiki/Chocolate_chip_cookie",
+   "as": "chocolate chip cookies"
+  },
+  {
    "id": "preptime-12",
    "label": "Mapo tofu",
    "detail": "Spicy Sichuan tofu with minced pork",
@@ -180,7 +289,43 @@
     "eu": 3,
     "us": 3
    },
-   "as": "mapo tofu"
+   "as": "mapo tofu",
+   "fact": "The po in mapo tofu comes from a word meaning grandma",
+   "factSource": "https://en.wikipedia.org/wiki/Mapo_tofu"
+  },
+  {
+   "id": "preptime-80",
+   "label": "Spätzle",
+   "detail": "Soft egg noodles from southern Germany",
+   "value": 35,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://www.daringgourmet.com/homemade-german-spaetzle/",
+   "calc": "Card: total 35 minutes",
+   "fact": "Spätzle literally means little sparrow",
+   "factSource": "https://en.wikipedia.org/wiki/Sp%C3%A4tzle",
+   "as": "spätzle"
+  },
+  {
+   "id": "preptime-81",
+   "label": "Blueberry muffins",
+   "detail": "Small cakes dotted with blueberries",
+   "value": 38,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.kingarthurbaking.com/recipes/blueberry-muffins-recipe",
+   "calc": "Card: total 38 minutes",
+   "fact": "The blueberry muffin is Minnesota's official state muffin",
+   "factSource": "https://en.wikipedia.org/wiki/Muffin",
+   "as": "blueberry muffins"
   },
   {
    "id": "preptime-13",
@@ -193,7 +338,43 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "In Japan, pão de queijo inspired the Pon de Ring doughnut at Mister Donut",
+   "factSource": "https://en.wikipedia.org/wiki/P%C3%A3o_de_queijo"
+  },
+  {
+   "id": "preptime-64",
+   "label": "Gajar ka halwa",
+   "detail": "Sweet carrot pudding cooked down in milk",
+   "value": 40,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.indianhealthyrecipes.com/carrot-halwa-recipe-gajar-ka-halwa-recipe/",
+   "calc": "Card: total 40 minutes; Hebbar's Kitchen, with bought khoya, gives 60",
+   "fact": "A cheese version of gajar ka halwa mixes purple carrots with ricotta",
+   "factSource": "https://en.wikipedia.org/wiki/Gajar_ka_halwa",
+   "as": "gajar ka halwa"
+  },
+  {
+   "id": "preptime-82",
+   "label": "Brownies",
+   "detail": "Dense, fudgy chocolate squares",
+   "value": 40,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.kingarthurbaking.com/recipes/fudge-brownies-recipe",
+   "calc": "Card: total 40 minutes",
+   "fact": "Brownie once meant sautéed mushrooms at brown-themed dinner parties",
+   "factSource": "https://en.wikipedia.org/wiki/Chocolate_brownie",
+   "as": "brownies"
   },
   {
    "id": "preptime-14",
@@ -207,7 +388,26 @@
     "eu": 2,
     "us": 3
    },
-   "as": "a Spanish tortilla"
+   "as": "a Spanish tortilla",
+   "fact": "Adding onion to tortilla is divisive, and each side has its own name",
+   "factSource": "https://en.wikipedia.org/wiki/Spanish_omelette"
+  },
+  {
+   "id": "preptime-65",
+   "label": "Palak paneer",
+   "detail": "Indian cheese cubes in a spiced spinach sauce",
+   "value": 45,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.indianhealthyrecipes.com/palak-paneer-recipe/",
+   "calc": "Card: total 45 minutes; Hebbar's Kitchen gives 40",
+   "fact": "Saag paneer adds greens like mustard, but palak paneer uses only spinach",
+   "factSource": "https://en.wikipedia.org/wiki/Palak_paneer",
+   "as": "palak paneer"
   },
   {
    "id": "preptime-15",
@@ -221,49 +421,60 @@
     "eu": 2,
     "us": 2
    },
-   "as": "shakshuka"
+   "as": "shakshuka",
+   "fact": "Shakshuka means mixture in Algerian Arabic",
+   "factSource": "https://en.wikipedia.org/wiki/Shakshouka"
   },
   {
-   "id": "preptime-16",
-   "label": "Bibimbap",
-   "detail": "Korean rice bowl with vegetables and egg",
+   "id": "preptime-66",
+   "label": "Kheer",
+   "detail": "Indian rice pudding simmered in milk",
    "value": 55,
-   "source": "https://www.koreanbapsang.com/bibimbap/",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2
-   },
-   "as": "bibimbap"
-  },
-  {
-   "id": "preptime-17",
-   "label": "Chicken adobo",
-   "detail": "Filipino chicken braised in vinegar and soy",
-   "value": 60,
-   "source": "https://www.kawalingpinoy.com/chicken-adobo/",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2
-   },
-   "as": "chicken adobo"
-  },
-  {
-   "id": "preptime-18",
-   "label": "Laksa",
-   "detail": "Spicy coconut curry noodle soup from Malaysia",
-   "value": 70,
-   "source": "https://thewoksoflife.com/laksa/",
    "known": 3,
    "kr": {
-    "in": 3,
+    "in": 1,
     "eu": 3,
     "us": 3
    },
-   "as": "laksa"
+   "source": "https://www.indianhealthyrecipes.com/rice-kheer-recipe-chawal-ki-kheer/",
+   "calc": "Card: total 55 minutes; Hebbar's Kitchen gives 60 with a 20-minute rice soak",
+   "fact": "Kheer gets its name from kshira, the Sanskrit word for milk",
+   "factSource": "https://en.wikipedia.org/wiki/Kheer",
+   "as": "kheer"
+  },
+  {
+   "id": "preptime-67",
+   "label": "Aloo paratha",
+   "detail": "Flatbread stuffed with spiced potato",
+   "value": 60,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://hebbarskitchen.com/aloo-paratha-recipe-aalu-ka-paratha-aloo/",
+   "calc": "Card: total 40 minutes plus a required 20-minute dough rest; Indian Healthy Recipes gives 45",
+   "fact": "Sanskrit recipes for parathas go back to the 12th century",
+   "factSource": "https://en.wikipedia.org/wiki/Paratha",
+   "as": "aloo paratha"
+  },
+  {
+   "id": "preptime-86",
+   "label": "Ratatouille",
+   "detail": "Provençal stew of summer vegetables",
+   "value": 75,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.onceuponachef.com/recipes/ratatouille.html",
+   "calc": "Card: total 1 hour 15 minutes; RecipeTin Eats gives 90 with the aubergine salting",
+   "fact": "Ratatouille as we know it did not appear in print until 1930",
+   "factSource": "https://en.wikipedia.org/wiki/Ratatouille",
+   "as": "ratatouille"
   },
   {
    "id": "preptime-19",
@@ -277,7 +488,26 @@
     "eu": 2,
     "us": 2
    },
-   "as": "gyoza"
+   "as": "gyoza",
+   "fact": "The word gyoza likely comes from giyose, a word in the Manchu language",
+   "factSource": "https://en.wikipedia.org/wiki/Jiaozi"
+  },
+  {
+   "id": "preptime-68",
+   "label": "Samosa",
+   "detail": "Fried pastry filled with spiced potato and peas",
+   "value": 80,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.indianhealthyrecipes.com/samosa-recipe-make-samosa/",
+   "calc": "Card: total 55 minutes plus a 25-minute dough rest; Hebbar's Kitchen gives 90",
+   "fact": "Arab cookbooks from over 1,000 years ago have recipes for early samosas",
+   "factSource": "https://en.wikipedia.org/wiki/Samosa",
+   "as": "a samosa"
   },
   {
    "id": "preptime-20",
@@ -296,18 +526,38 @@
    "as": "fish and chips"
   },
   {
-   "id": "preptime-21",
-   "label": "Pavlova",
-   "detail": "Meringue dessert topped with cream and fruit",
+   "id": "preptime-87",
+   "label": "Banana bread",
+   "detail": "Moist loaf cake made with ripe bananas",
    "value": 100,
-   "source": "https://www.recipetineats.com/pavlova-recipe/",
    "known": 2,
    "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
+    "in": 2,
+    "eu": 1,
+    "us": 1
    },
-   "as": "a pavlova"
+   "source": "https://www.kingarthurbaking.com/recipes/banana-bread-recipe",
+   "calc": "Card: total 1 hour 30 minutes plus 10 minutes cooling in the pan",
+   "fact": "The bananas in it are the world's fourth biggest food staple",
+   "factSource": "https://en.wikipedia.org/wiki/Banana_bread",
+   "as": "banana bread"
+  },
+  {
+   "id": "preptime-88",
+   "label": "Paella",
+   "detail": "Spanish rice dish cooked in a wide, shallow pan",
+   "value": 105,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.onceuponachef.com/recipes/paella.html",
+   "calc": "Card: total 1 hour 45 minutes",
+   "fact": "Spanish restaurants traditionally put paella on the menu on Thursdays",
+   "factSource": "https://en.wikipedia.org/wiki/Paella",
+   "as": "paella"
   },
   {
    "id": "preptime-22",
@@ -321,7 +571,43 @@
     "eu": 2,
     "us": 2
    },
-   "as": "pierogi"
+   "as": "pierogi",
+   "fact": "In 1991 a Canadian village put up a 7.6 metre pierogi statue on a fork",
+   "factSource": "https://en.wikipedia.org/wiki/Pierogi"
+  },
+  {
+   "id": "preptime-69",
+   "label": "Rasgulla",
+   "detail": "Spongy milk-cheese balls in light sugar syrup",
+   "value": 120,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.indianhealthyrecipes.com/rasgulla-recipe/",
+   "calc": "Card: total 40 minutes plus 60 to hang the chenna and 20 to rest; Hebbar's Kitchen gives 100",
+   "fact": "In 2017 Bengali sweet makers made the world's largest rasgulla, at 9 kg",
+   "factSource": "https://en.wikipedia.org/wiki/Rasgulla",
+   "as": "rasgulla"
+  },
+  {
+   "id": "preptime-89",
+   "label": "Roast chicken",
+   "detail": "Whole chicken roasted in the oven",
+   "value": 120,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.recipetineats.com/roast-chicken/",
+   "calc": "Card: total 1 hour 45 minutes plus a 15-minute rest",
+   "fact": "Dracula's Jonathan Harker wanted a paprika chicken recipe for Mina",
+   "factSource": "https://en.wikipedia.org/wiki/Roast_chicken",
+   "as": "a roast chicken"
   },
   {
    "id": "preptime-23",
@@ -332,56 +618,29 @@
    "known": 2,
    "kr": {
     "in": 3,
-    "eu": 2,
+    "eu": 1,
     "us": 3
    },
-   "as": "moussaka"
+   "as": "moussaka",
+   "fact": "Nikolaos Tselementes created today's Greek moussaka in the 1920s",
+   "factSource": "https://en.wikipedia.org/wiki/Moussaka"
   },
   {
-   "id": "preptime-24",
-   "label": "Jollof rice",
-   "detail": "Ghana-style tomato rice, cooked with beef",
-   "value": 150,
-   "source": "https://www.africanbites.com/ghana-jollof-rice/",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "as": "jollof rice"
-  },
-  {
-   "id": "preptime-25",
-   "label": "Tiramisu",
-   "detail": "Italian coffee and mascarpone dessert, chilled",
-   "value": 166,
-   "source": "https://www.giallozafferano.com/recipes/Tiramisu.html",
+   "id": "preptime-90",
+   "label": "White sandwich bread",
+   "detail": "Soft yeast loaf baked in a tin",
+   "value": 162,
    "known": 1,
    "kr": {
-    "in": 2,
+    "in": 1,
     "eu": 1,
     "us": 1
    },
-   "fact": "Means pick me up in Italian",
-   "factSource": "https://en.wikipedia.org/wiki/Tiramisu",
-   "as": "tiramisu"
-  },
-  {
-   "id": "preptime-26",
-   "label": "Baklava",
-   "detail": "Layered filo pastry with nuts and honey",
-   "value": 180,
-   "source": "https://www.foodnetwork.com/recipes/food-network-kitchen/mixed-nut-honey-baklava-recipe2-1928230",
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 2
-   },
-   "fact": "An old poem mentions two hundred trays, some with lentils",
-   "factSource": "https://en.wikipedia.org/wiki/Baklava",
-   "as": "baklava"
+   "source": "https://www.kingarthurbaking.com/recipes/classic-sandwich-bread-recipe",
+   "calc": "Card: total 2 hours 42 minutes, rising included",
+   "fact": "White flour was mainly for the wealthy and special days until about 1850",
+   "factSource": "https://en.wikipedia.org/wiki/White_bread",
+   "as": "white bread"
   },
   {
    "id": "preptime-27",
@@ -395,7 +654,26 @@
     "eu": 3,
     "us": 3
    },
-   "as": "beef rendang"
+   "as": "beef rendang",
+   "fact": "A 2011 CNN poll named rendang the world's most delicious dish",
+   "factSource": "https://en.wikipedia.org/wiki/Rendang"
+  },
+  {
+   "id": "preptime-70",
+   "label": "Gulab jamun",
+   "detail": "Fried milk-dough balls in rose-scented syrup",
+   "value": 210,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://www.indianhealthyrecipes.com/gulab-jamun-recipe-using-milk-powder/",
+   "calc": "Card: total 30 minutes plus 3 hours in the syrup; Hebbar's Kitchen gives 160 (2 hours in syrup)",
+   "fact": "A gulab jamun variant called ledikeni was made for Lady Canning's visit",
+   "factSource": "https://en.wikipedia.org/wiki/Gulab_jamun",
+   "as": "gulab jamun"
   },
   {
    "id": "preptime-28",
@@ -409,141 +687,77 @@
     "eu": 2,
     "us": 3
    },
-   "as": "a lamb tagine"
+   "as": "a lamb tagine",
+   "fact": "The word tagine traces back to an Ancient Greek word for frying pan",
+   "factSource": "https://en.wikipedia.org/wiki/Tajine"
   },
   {
-   "id": "preptime-29",
-   "label": "Beef Wellington",
-   "detail": "Beef fillet baked in puff pastry",
-   "value": 250,
-   "source": "https://www.foodnetwork.com/recipes/nancy-fuller/beef-wellington-2383007",
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Nobody knows why it has that name, maybe the Duke of Wellington",
-   "factSource": "https://en.wikipedia.org/wiki/Beef_Wellington",
-   "as": "a beef Wellington"
-  },
-  {
-   "id": "preptime-30",
-   "label": "Croissants",
-   "detail": "Flaky French pastry, layered with butter",
-   "value": 270,
-   "source": "https://www.kingarthurbaking.com/recipes/bakers-croissants-recipe",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Crescent breads date from the Renaissance, cakes maybe antiquity",
-   "factSource": "https://en.wikipedia.org/wiki/Croissant",
-   "as": "croissants"
-  },
-  {
-   "id": "preptime-31",
-   "label": "Tonkotsu ramen",
-   "detail": "Japanese noodle soup with a rich pork broth",
-   "value": 310,
-   "source": "https://www.justonecookbook.com/easy-tonkotsu-ramen-recipe/",
+   "id": "preptime-71",
+   "label": "Hyderabadi chicken biryani",
+   "detail": "Spiced chicken and rice, sealed and slow-steamed",
+   "value": 230,
    "known": 2,
    "kr": {
-    "in": 3,
+    "in": 1,
     "eu": 2,
     "us": 2
    },
-   "as": "tonkotsu ramen"
+   "source": "https://www.indianhealthyrecipes.com/hyderabadi-biryani-recipe/",
+   "calc": "Card: total 3 hours with a 2-hour marinade, plus 30 to soak the rice and 20 to rest; SBS Food gives 250",
+   "fact": "Folklore says the first Nizam's chef created this biryani in the 1700s",
+   "factSource": "https://en.wikipedia.org/wiki/Hyderabadi_biryani",
+   "as": "Hyderabadi biryani"
   },
   {
-   "id": "preptime-32",
-   "label": "Risotto alla milanese",
-   "detail": "Saffron risotto, starting from homemade broth",
-   "value": 330,
-   "source": "https://www.giallozafferano.com/recipes/Risotto-alla-milanese-con-zafferano.html",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "as": "risotto alla milanese"
-  },
-  {
-   "id": "preptime-33",
-   "label": "Pho",
-   "detail": "Vietnamese noodle soup, broth from scratch",
-   "value": 360,
-   "source": "https://thewoksoflife.com/pho-vietnamese-noodle-soup/",
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Vietnam has its own Day of Pho, on December 12",
-   "factSource": "https://en.wikipedia.org/wiki/Pho",
-   "as": "pho"
-  },
-  {
-   "id": "preptime-34",
-   "label": "Pizza Margherita",
-   "detail": "Neapolitan pizza with dough risen at home",
-   "value": 405,
-   "source": "https://www.giallozafferano.com/recipes/Pizza-Margherita.html",
+   "id": "preptime-91",
+   "label": "Black Forest cake",
+   "detail": "Chocolate cake layered with cherries and cream",
+   "value": 340,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
     "us": 1
    },
-   "fact": "Sometimes folded into four and wrapped in paper",
-   "factSource": "https://en.wikipedia.org/wiki/Pizza_Margherita",
-   "as": "a pizza Margherita"
+   "source": "https://www.recipetineats.com/black-forest-cake/",
+   "calc": "Card: 40 prep + 60 cook + at least 4 hours in the fridge",
+   "fact": "A Black Forest cake in the game Portal inspired a famous internet meme",
+   "factSource": "https://en.wikipedia.org/wiki/Black_Forest_gateau",
+   "as": "Black Forest cake"
   },
   {
-   "id": "preptime-35",
-   "label": "Tres leches cake",
-   "detail": "Latin American sponge soaked in milk, chilled",
-   "value": 440,
-   "source": "https://www.foodnetwork.com/recipes/ina-garten/tres-leches-cake-with-berries-1-6565515",
+   "id": "preptime-72",
+   "label": "Kulfi",
+   "detail": "Dense Indian ice cream set in moulds",
+   "value": 517,
    "known": 3,
    "kr": {
-    "in": 3,
+    "in": 1,
     "eu": 3,
-    "us": 2
+    "us": 3
    },
-   "as": "a tres leches cake"
+   "source": "https://www.indianhealthyrecipes.com/kulfi-recipe/",
+   "calc": "Card: total 37 minutes plus freezing overnight (8 hours); Hebbar's Kitchen gives 405",
+   "fact": "Kulfi gets its name from a Persian word for a covered cup",
+   "factSource": "https://en.wikipedia.org/wiki/Kulfi",
+   "as": "kulfi"
   },
   {
-   "id": "preptime-36",
-   "label": "Beef stock",
-   "detail": "Stock simmered from beef bones",
-   "value": 490,
-   "source": "https://www.recipetineats.com/homemade-beef-stock/",
-   "known": 2,
+   "id": "preptime-73",
+   "label": "Rajma",
+   "detail": "Punjabi red kidney bean curry",
+   "value": 520,
+   "known": 3,
    "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 1
+    "in": 1,
+    "eu": 3,
+    "us": 3
    },
-   "as": "beef stock"
-  },
-  {
-   "id": "preptime-37",
-   "label": "Jerk chicken",
-   "detail": "Spicy Caribbean chicken, marinated and grilled",
-   "value": 530,
-   "source": "https://www.foodnetwork.com/recipes/ree-drummond/jerk-chicken-3329367",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "as": "jerk chicken"
+   "source": "https://www.indianhealthyrecipes.com/rajma-recipe/",
+   "calc": "Card: 10 prep + 40 cook + 8 hours soaking dried beans; Hebbar's Kitchen also gives 520",
+   "fact": "The red kidney beans in rajma first came to India from Mexico",
+   "factSource": "https://en.wikipedia.org/wiki/Rajma",
+   "as": "rajma"
   },
   {
    "id": "preptime-38",
@@ -557,20 +771,43 @@
     "eu": 3,
     "us": 3
    },
-   "as": "dal makhani"
+   "as": "dal makhani",
+   "fact": "Butter chicken's inventors created dal makhani as a vegetarian partner",
+   "factSource": "https://en.wikipedia.org/wiki/Dal_makhani"
   },
   {
-   "id": "preptime-39",
-   "label": "Pan de muerto",
-   "detail": "Mexican sweet bread for the Day of the Dead",
-   "value": 660,
-   "source": "https://www.kingarthurbaking.com/recipes/pan-de-muerto-day-of-the-dead-bread-recipe",
-   "known": 3,
+   "id": "preptime-92",
+   "label": "Slow-cooker pulled pork",
+   "detail": "Shredded pork in barbecue sauce, an American classic",
+   "value": 615,
+   "known": 2,
    "kr": {
     "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www.recipetineats.com/pulled-pork-with-bbq-sauce/",
+   "calc": "Card: 15 minutes prep + 10 hours on low",
+   "fact": "The Boston butt cut it's made from is actually pork shoulder",
+   "factSource": "https://en.wikipedia.org/wiki/Pulled_pork",
+   "as": "pulled pork"
+  },
+  {
+   "id": "preptime-74",
+   "label": "Chole bhature",
+   "detail": "Chickpea curry with puffy fried bread",
+   "value": 625,
+   "known": 3,
+   "kr": {
+    "in": 1,
     "eu": 3,
     "us": 3
-   }
+   },
+   "source": "https://hebbarskitchen.com/chole-bhature-recipe-chana-bhatura/",
+   "calc": "Card: total 2 hours 25 minutes (with the dough rest) plus 8 hours soaking chickpeas; SBS Food gives 560",
+   "fact": "Delhi University students have called it C bats since about the 1970s",
+   "factSource": "https://en.wikipedia.org/wiki/Chole_bhature",
+   "as": "chole bhature"
   },
   {
    "id": "preptime-40",
@@ -584,126 +821,26 @@
     "eu": 3,
     "us": 3
    },
-   "as": "a dosa"
+   "as": "a dosa",
+   "fact": "In 2014, 29 chefs in Hyderabad made a record dosa 16.68 metres long",
+   "factSource": "https://en.wikipedia.org/wiki/Dosa_(food)"
   },
   {
-   "id": "preptime-41",
-   "label": "Sourdough bread",
-   "detail": "Crusty loaf raised with a wild starter",
-   "value": 840,
-   "source": "https://www.theclevercarrot.com/2014/01/sourdough-bread-a-beginners-guide/",
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "A sourdough from about 3700 BC was dug up in Switzerland",
-   "factSource": "https://en.wikipedia.org/wiki/Sourdough_bread",
-   "as": "sourdough bread"
-  },
-  {
-   "id": "preptime-42",
-   "label": "Zongzi",
-   "detail": "Sticky rice parcels in bamboo leaves, soaked overnight",
-   "value": 960,
-   "source": "https://thewoksoflife.com/sticky-rice-dumpling-shanghai-pork-zongzi/",
+   "id": "preptime-75",
+   "label": "Idli",
+   "detail": "Steamed South Indian rice cakes",
+   "value": 860,
    "known": 3,
    "kr": {
-    "in": 3,
+    "in": 1,
     "eu": 3,
     "us": 3
    },
-   "as": "zongzi"
-  },
-  {
-   "id": "preptime-43",
-   "label": "Baguette",
-   "detail": "French loaf made with a pre-ferment",
-   "value": 1190,
-   "source": "https://www.kingarthurbaking.com/recipes/classic-baguettes-recipe",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "In 2022 baguette know how and culture joined UNESCO heritage lists",
-   "factSource": "https://en.wikipedia.org/wiki/Baguette",
-   "as": "a baguette"
-  },
-  {
-   "id": "preptime-44",
-   "label": "Pernil",
-   "detail": "Puerto Rican roast pork shoulder, marinated overnight",
-   "value": 1365,
-   "source": "https://www.foodnetwork.com/recipes/pernil-al-horno-5458015",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "as": "pernil"
-  },
-  {
-   "id": "preptime-45",
-   "label": "Falafel",
-   "detail": "Fried balls of soaked dried chickpeas",
-   "value": 1490,
-   "source": "https://www.foodnetwork.com/recipes/tyler-florence/falafel-recipe-2102638",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Mostly fava beans in Egypt, but chickpeas in the Levant",
-   "factSource": "https://en.wikipedia.org/wiki/Falafel",
-   "as": "falafel"
-  },
-  {
-   "id": "preptime-46",
-   "label": "Feijoada",
-   "detail": "Brazilian black bean and pork stew, beans soaked overnight",
-   "value": 1620,
-   "source": "https://www.foodnetwork.com/recipes/tyler-florence/brazilian-feijoada-recipe-1941525",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "as": "feijoada"
-  },
-  {
-   "id": "preptime-47",
-   "label": "Chinese roast duck",
-   "detail": "Whole duck, air-dried for crisp skin",
-   "value": 1800,
-   "source": "https://thewoksoflife.com/chinese-roast-duck/",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   }
-  },
-  {
-   "id": "preptime-48",
-   "label": "Kimchi",
-   "detail": "Korean spiced cabbage, salted then fermented",
-   "value": 1920,
-   "source": "https://www.koreanbapsang.com/baechu-kimchi-napa-cabbage-kimchi/",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 1
-   },
-   "fact": "Hundreds of types, and it goes with almost every Korean meal",
-   "factSource": "https://en.wikipedia.org/wiki/Kimchi",
-   "as": "kimchi"
+   "source": "https://www.indianhealthyrecipes.com/soft-idli-recipe-using-idli-rava/",
+   "calc": "Card: 8 hours 20 minutes (fermenting included) plus 6 hours soaking; Hebbar's Kitchen gives 630",
+   "fact": "A food historian thinks today's idli recipe may have come from Indonesia",
+   "factSource": "https://en.wikipedia.org/wiki/Idli",
+   "as": "idli"
   },
   {
    "id": "preptime-49",
@@ -717,170 +854,9 @@
     "eu": 2,
     "us": 3
    },
-   "as": "gravlax"
-  },
-  {
-   "id": "preptime-50",
-   "label": "Sauerbraten",
-   "detail": "German pot roast in a tangy marinade",
-   "value": 3450,
-   "source": "https://www.foodnetwork.com/recipes/sunny-anderson/sunnys-easy-slow-cooker-sauerbraten-3895879",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "as": "sauerbraten"
-  },
-  {
-   "id": "preptime-51",
-   "label": "Injera",
-   "detail": "Ethiopian fermented flatbread made from teff",
-   "value": 4410,
-   "source": "https://www.foodnetwork.com/recipes/injera-11367318",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "as": "injera"
-  },
-  {
-   "id": "preptime-52",
-   "label": "Limoncello",
-   "detail": "Italian lemon liqueur, steeped at home",
-   "value": 6490,
-   "source": "https://www.foodnetwork.com/recipes/giada-de-laurentiis/limoncello-7150898",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "as": "limoncello"
-  },
-  {
-   "id": "preptime-53",
-   "label": "Pastrami",
-   "detail": "Brined, spiced and smoked beef brisket",
-   "value": 7710,
-   "source": "https://www.foodnetwork.com/fnk/recipes/primetime-pastrami-8049756",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 1
-   },
-   "as": "pastrami"
-  },
-  {
-   "id": "preptime-54",
-   "label": "Bacon",
-   "detail": "Pork belly cured, then smoked at home",
-   "value": 10425,
-   "source": "https://www.americastestkitchen.com/recipes/15796-brown-sugar-black-pepper-homemade-bacon",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Comes from an old Germanic word meaning back meat",
-   "factSource": "https://en.wikipedia.org/wiki/Bacon",
-   "as": "bacon"
-  },
-  {
-   "id": "preptime-55",
-   "label": "Dill pickles",
-   "detail": "Cucumbers fermented in a salty brine",
-   "value": 14415,
-   "source": "https://www.foodnetwork.com/recipes/alton-brown/dill-pickles-recipe-1950656",
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Popular claim says it began with workers building the Great Wall",
-   "factSource": "https://en.wikipedia.org/wiki/Dill_pickles",
-   "as": "dill pickles"
-  },
-  {
-   "id": "preptime-56",
-   "label": "Hot sauce",
-   "detail": "Red chilli sauce, aged in the jar before use",
-   "value": 20195,
-   "source": "https://www.foodnetwork.com/recipes/homemade-red-hot-sauce-3645026",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "as": "hot sauce"
-  },
-  {
-   "id": "preptime-57",
-   "label": "Sauerkraut",
-   "detail": "German fermented shredded cabbage",
-   "value": 30285,
-   "source": "https://www.tasteofhome.com/recipes/homemade-sauerkraut/",
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Sauerkraut did not originate in Germany",
-   "factSource": "https://en.wikipedia.org/wiki/Sauerkraut",
-   "as": "sauerkraut"
-  },
-  {
-   "id": "preptime-58",
-   "label": "Kombucha",
-   "detail": "Fermented sweet tea, flavoured and bottled",
-   "value": 35280,
-   "source": "https://www.foodnetwork.com/recipes/alton-brown/mango-ginger-kombucha-9874063",
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 1
-   },
-   "fact": "Shares its name with a Japanese seaweed tea, but unrelated",
-   "factSource": "https://en.wikipedia.org/wiki/Kombucha",
-   "as": "kombucha"
-  },
-  {
-   "id": "preptime-59",
-   "label": "Preserved lemons",
-   "detail": "Moroccan-style lemons cured in salt",
-   "value": 40335,
-   "source": "https://www.emerils.com/print/129502",
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 3
-   },
-   "as": "preserved lemons"
-  },
-  {
-   "id": "preptime-60",
-   "label": "Umeboshi",
-   "detail": "Japanese salted plums, pickled and sun-dried",
-   "value": 49020,
-   "source": "https://www.justonecookbook.com/how-to-make-umeboshi/",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "as": "umeboshi"
+   "as": "gravlax",
+   "fact": "Medieval fishermen made gravlax by burying salted salmon in the sand",
+   "factSource": "https://en.wikipedia.org/wiki/Gravlax"
   }
- ],
- "scope": "Waiting time included"
+ ]
 }

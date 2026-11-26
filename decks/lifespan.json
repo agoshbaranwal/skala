@@ -10,6 +10,8 @@
   "one": " year",
   "compactFrom": null
  },
+ "scope": "Oldest known, wild or kept",
+ "gap": 0.05,
  "cards": [
   {
    "id": "lifespan-1",
@@ -38,27 +40,13 @@
     "eu": 1,
     "us": 1
    },
+   "fact": "The first carrots were grown for their leaves and seeds, not roots",
    "as": "a carrot"
-  },
-  {
-   "id": "lifespan-3",
-   "label": "Brown rat",
-   "detail": "Most wild rats barely make it past a year",
-   "value": 3,
-   "source": "https://en.wikipedia.org/wiki/Brown_rat",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "NYC rats in different neighbourhoods slowly evolved distinct genes",
-   "as": "a brown rat"
   },
   {
    "id": "lifespan-4",
    "label": "House mouse",
-   "detail": "Record for a mouse kept in captivity",
+   "detail": "Small rodent found in homes and fields",
    "value": 4,
    "source": "https://genomics.senescence.info/species/entry.php?species=Mus_musculus",
    "known": 1,
@@ -83,12 +71,13 @@
     "eu": 2,
     "us": 2
    },
+   "fact": "In captivity it can recognise people it often sees",
    "as": "a giant Pacific octopus"
   },
   {
    "id": "lifespan-6",
    "label": "Common earthworm",
-   "detail": "Record for a worm kept in captivity",
+   "detail": "Pink worm that burrows through garden soil",
    "value": 6,
    "source": "https://en.wikipedia.org/wiki/Lumbricus_terrestris",
    "known": 1,
@@ -112,6 +101,7 @@
     "eu": 2,
     "us": 3
    },
+   "fact": "It's the largest beetle in Europe",
    "as": "a stag beetle"
   },
   {
@@ -132,7 +122,7 @@
   {
    "id": "lifespan-9",
    "label": "Ruby-throated hummingbird",
-   "detail": "Record from a ringed bird in the wild",
+   "detail": "Tiny bird of eastern North America",
    "value": 9,
    "source": "https://en.wikipedia.org/wiki/Ruby-throated_hummingbird",
    "known": 2,
@@ -141,27 +131,13 @@
     "eu": 3,
     "us": 2
    },
+   "fact": "It can double its fat before flying across the Gulf of Mexico",
    "as": "a ruby-throated hummingbird"
-  },
-  {
-   "id": "lifespan-10",
-   "label": "Capybara",
-   "detail": "World's largest rodent, in the wild",
-   "value": 10,
-   "source": "https://en.wikipedia.org/wiki/Capybara",
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "The name comes from a Tupi word meaning grass-eater",
-   "as": "a capybara"
   },
   {
    "id": "lifespan-11",
    "label": "European hare",
-   "detail": "Fast field runner, record in captivity",
+   "detail": "Long-eared field runner of Europe",
    "value": 11,
    "source": "https://genomics.senescence.info/species/entry.php?species=Lepus_europaeus",
    "known": 2,
@@ -170,6 +146,8 @@
     "eu": 1,
     "us": 2
    },
+   "fact": "Boxing hares are often a female fending off a male",
+   "factSource": "https://en.wikipedia.org/wiki/European_hare",
    "as": "a European hare"
   },
   {
@@ -184,12 +162,14 @@
     "eu": 1,
     "us": 1
    },
+   "fact": "Hedgehogs have been seen climbing glaciers in New Zealand",
+   "factSource": "https://en.wikipedia.org/wiki/European_hedgehog",
    "as": "a European hedgehog"
   },
   {
    "id": "lifespan-13",
    "label": "Tasmanian devil",
-   "detail": "Noisy marsupial, record in captivity",
+   "detail": "Noisy marsupial of the island of Tasmania",
    "value": 13,
    "source": "https://genomics.senescence.info/species/entry.php?species=Sarcophilus_harrisii",
    "known": 2,
@@ -198,21 +178,9 @@
     "eu": 2,
     "us": 1
    },
+   "fact": "It stores fat in its tail, so a healthy devil has a fat tail",
+   "factSource": "https://en.wikipedia.org/wiki/Tasmanian_devil",
    "as": "a Tasmanian devil"
-  },
-  {
-   "id": "lifespan-14",
-   "label": "Axolotl",
-   "detail": "Mexican salamander that regrows its limbs",
-   "value": 15,
-   "source": "https://en.wikipedia.org/wiki/Axolotl",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "as": "an axolotl"
   },
   {
    "id": "lifespan-15",
@@ -226,6 +194,8 @@
     "eu": 1,
     "us": 2
    },
+   "fact": "Some fly up to 11,660 km on their yearly migration",
+   "factSource": "https://en.wikipedia.org/wiki/Barn_swallow",
    "as": "a barn swallow"
   },
   {
@@ -240,12 +210,13 @@
     "eu": 2,
     "us": 1
    },
+   "fact": "Over 1.5 million can come out of the ground on a single acre",
    "as": "a periodical cicada"
   },
   {
    "id": "lifespan-17",
    "label": "Eurasian otter",
-   "detail": "River otter, record in captivity",
+   "detail": "Sleek river hunter of Europe and Asia",
    "value": 18,
    "source": "https://genomics.senescence.info/species/entry.php?species=Lutra_lutra",
    "known": 2,
@@ -254,12 +225,14 @@
     "eu": 1,
     "us": 2
    },
+   "fact": "Its extra-dense bones help it stay underwater",
+   "factSource": "https://en.wikipedia.org/wiki/Eurasian_otter",
    "as": "a Eurasian otter"
   },
   {
    "id": "lifespan-18",
    "label": "European robin",
-   "detail": "Red-breasted garden bird, ringed in the wild",
+   "detail": "Red-breasted garden bird of Europe",
    "value": 19,
    "source": "https://genomics.senescence.info/species/entry.php?species=Erithacus_rubecula",
    "known": 2,
@@ -268,26 +241,14 @@
     "eu": 1,
     "us": 2
    },
+   "fact": "Robins have been seen attacking their own reflection",
+   "factSource": "https://en.wikipedia.org/wiki/European_robin",
    "as": "a European robin"
-  },
-  {
-   "id": "lifespan-19",
-   "label": "Chinchilla",
-   "detail": "Soft-furred Andean rodent, kept as a pet",
-   "value": 29.6,
-   "source": "https://en.wikipedia.org/wiki/Chinchilla",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "as": "a chinchilla"
   },
   {
    "id": "lifespan-20",
    "label": "Red fox",
-   "detail": "Most widespread wild dog, record in captivity",
+   "detail": "Rusty-coloured wild dog with a bushy tail",
    "value": 21,
    "source": "https://genomics.senescence.info/species/entry.php?species=Vulpes_vulpes",
    "known": 1,
@@ -303,7 +264,7 @@
   {
    "id": "lifespan-21",
    "label": "Koala",
-   "detail": "Eucalyptus-eating marsupial, in captivity",
+   "detail": "Eucalyptus-eating marsupial of Australia",
    "value": 22,
    "source": "https://genomics.senescence.info/species/entry.php?species=Phascolarctos_cinereus",
    "known": 1,
@@ -319,7 +280,7 @@
   {
    "id": "lifespan-22",
    "label": "Indian peafowl",
-   "detail": "The peacock, record in captivity",
+   "detail": "The peacock, with its fan of eye-spotted feathers",
    "value": 23,
    "source": "https://genomics.senescence.info/species/entry.php?species=Pavo_cristatus",
    "known": 2,
@@ -328,12 +289,14 @@
     "eu": 1,
     "us": 1
    },
+   "fact": "It is the national bird of India",
+   "factSource": "https://en.wikipedia.org/wiki/Indian_peafowl",
    "as": "an Indian peafowl"
   },
   {
    "id": "lifespan-23",
    "label": "Red kangaroo",
-   "detail": "Largest kangaroo, record in captivity",
+   "detail": "The largest kangaroo, from Australia's outback",
    "value": 25,
    "source": "https://genomics.senescence.info/species/entry.php?species=Macropus_rufus",
    "known": 1,
@@ -342,12 +305,14 @@
     "eu": 1,
     "us": 1
    },
+   "fact": "A male can cover 8 to 9 metres in a single leap",
+   "factSource": "https://en.wikipedia.org/wiki/Red_kangaroo",
    "as": "a red kangaroo"
   },
   {
    "id": "lifespan-24",
    "label": "Common frog",
-   "detail": "Pond frog of Europe, record in captivity",
+   "detail": "Brown pond frog of Europe",
    "value": 27,
    "source": "https://genomics.senescence.info/species/entry.php?species=Rana_temporaria",
    "known": 2,
@@ -356,25 +321,14 @@
     "eu": 1,
     "us": 1
    },
+   "fact": "It can lighten or darken its skin to match its surroundings",
+   "factSource": "https://en.wikipedia.org/wiki/Common_frog",
    "as": "a common frog"
-  },
-  {
-   "id": "lifespan-25",
-   "label": "Black garden ant (queen)",
-   "detail": "Queen of a common ant colony, in captivity",
-   "value": 29,
-   "source": "https://en.wikipedia.org/wiki/Lasius_niger",
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   }
   },
   {
    "id": "lifespan-26",
    "label": "Red deer",
-   "detail": "Antlered deer of Europe and Asia, in captivity",
+   "detail": "Antlered deer of Europe and Asia",
    "value": 32,
    "source": "https://genomics.senescence.info/species/entry.php?species=Cervus_elaphus",
    "known": 2,
@@ -383,12 +337,14 @@
     "eu": 1,
     "us": 2
    },
+   "fact": "Male red deer roar loudly in the mating season",
+   "factSource": "https://en.wikipedia.org/wiki/Red_deer",
    "as": "a red deer"
   },
   {
    "id": "lifespan-27",
    "label": "Rock pigeon",
-   "detail": "The city pigeon, record in captivity",
+   "detail": "The everyday city pigeon",
    "value": 35,
    "source": "https://genomics.senescence.info/species/entry.php?species=Columba_livia",
    "known": 1,
@@ -413,26 +369,13 @@
     "eu": 3,
     "us": 2
    },
+   "fact": "It can survive 18 minutes with no oxygen at all",
    "as": "a naked mole-rat"
-  },
-  {
-   "id": "lifespan-29",
-   "label": "Brandt's bat",
-   "detail": "A small European bat, record from the wild",
-   "value": 41,
-   "source": "https://genomics.senescence.info/species/entry.php?species=Myotis_brandtii",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "as": "a Brandt's bat"
   },
   {
    "id": "lifespan-30",
    "label": "Polar bear",
-   "detail": "Arctic hunter, record in captivity",
+   "detail": "White bear that hunts seals on Arctic ice",
    "value": 44,
    "source": "https://genomics.senescence.info/species/entry.php?species=Ursus_maritimus",
    "known": 1,
@@ -446,23 +389,9 @@
    "as": "a polar bear"
   },
   {
-   "id": "lifespan-31",
-   "label": "Common carp",
-   "detail": "Pond and farm fish, record in captivity",
-   "value": 47,
-   "source": "https://genomics.senescence.info/species/entry.php?species=Cyprinus_carpio",
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 2
-   },
-   "as": "a common carp"
-  },
-  {
    "id": "lifespan-32",
    "label": "Short-beaked echidna",
-   "detail": "Spiny egg-laying mammal, in captivity",
+   "detail": "Spiny egg-laying mammal of Australia",
    "value": 50,
    "source": "https://genomics.senescence.info/species/entry.php?species=Tachyglossus_aculeatus",
    "known": 3,
@@ -471,12 +400,14 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "It can sense electric fields and even dig up buried batteries",
+   "factSource": "https://en.wikipedia.org/wiki/Short-beaked_echidna",
    "as": "a short-beaked echidna"
   },
   {
    "id": "lifespan-33",
    "label": "Horse",
-   "detail": "Record for a horse kept by people",
+   "detail": "The animal people ride and race",
    "value": 57,
    "source": "https://genomics.senescence.info/species/entry.php?species=Equus_caballus",
    "known": 1,
@@ -490,25 +421,9 @@
    "as": "a horse"
   },
   {
-   "id": "lifespan-34",
-   "label": "Western gorilla",
-   "detail": "Ape of central Africa, record in captivity",
-   "value": 60,
-   "source": "https://genomics.senescence.info/species/entry.php?species=Gorilla_gorilla",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "It's huge, yet the eastern gorilla is even bigger",
-   "factSource": "https://en.wikipedia.org/wiki/Western_gorilla",
-   "as": "a western gorilla"
-  },
-  {
    "id": "lifespan-35",
    "label": "African elephant",
-   "detail": "Largest land animal, record in captivity",
+   "detail": "The largest animal living on land",
    "value": 65,
    "source": "https://genomics.senescence.info/species/entry.php?species=Loxodonta_africana",
    "known": 1,
@@ -522,37 +437,9 @@
    "as": "an African elephant"
   },
   {
-   "id": "lifespan-36",
-   "label": "Common raven",
-   "detail": "Clever black bird, record in captivity",
-   "value": 69,
-   "source": "https://genomics.senescence.info/species/entry.php?species=Corvus_corax",
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "as": "a common raven"
-  },
-  {
-   "id": "lifespan-37",
-   "label": "Laysan albatross",
-   "detail": "Record from a wild bird still raising chicks",
-   "value": 74,
-   "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "as": "a Laysan albatross"
-  },
-  {
    "id": "lifespan-38",
    "label": "Andean condor",
-   "detail": "Giant vulture of the Andes, in captivity",
+   "detail": "Giant vulture of the Andes",
    "value": 79,
    "source": "https://genomics.senescence.info/species/entry.php?species=Vultur_gryphus",
    "known": 2,
@@ -561,12 +448,14 @@
     "eu": 2,
     "us": 2
    },
+   "fact": "In flight it flaps its wings only about 1% of the time",
+   "factSource": "https://en.wikipedia.org/wiki/Andean_condor",
    "as": "an Andean condor"
   },
   {
    "id": "lifespan-39",
    "label": "Greater flamingo",
-   "detail": "Record from a bird kept at a zoo",
+   "detail": "Pink wading bird of Africa, Asia and Europe",
    "value": 83,
    "source": "https://en.wikipedia.org/wiki/Greater_flamingo",
    "known": 1,
@@ -581,7 +470,7 @@
   {
    "id": "lifespan-40",
    "label": "Killer whale",
-   "detail": "Also called an orca, record from the wild",
+   "detail": "Black-and-white whale, also called an orca",
    "value": 90,
    "source": "https://genomics.senescence.info/species/entry.php?species=Orcinus_orca",
    "known": 1,
@@ -593,20 +482,6 @@
    "fact": "Hunting skills and calls pass down families, a kind of culture",
    "factSource": "https://en.wikipedia.org/wiki/Killer_whale",
    "as": "a killer whale"
-  },
-  {
-   "id": "lifespan-41",
-   "label": "Olm",
-   "detail": "Blind cave salamander from the Balkans",
-   "value": 102,
-   "source": "https://genomics.senescence.info/species/entry.php?species=Proteus_anguinus",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "as": "an olm"
   },
   {
    "id": "lifespan-42",
@@ -627,7 +502,7 @@
   {
    "id": "lifespan-43",
    "label": "Human",
-   "detail": "Oldest fully documented person",
+   "detail": "The person reading this",
    "value": 122,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
    "known": 1,
@@ -641,23 +516,9 @@
    "as": "a human"
   },
   {
-   "id": "lifespan-44",
-   "label": "Orange roughy",
-   "detail": "Deep-sea fish often sold as fillets",
-   "value": 149,
-   "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "as": "an orange roughy"
-  },
-  {
    "id": "lifespan-45",
    "label": "Galápagos tortoise",
-   "detail": "Giant tortoise, record in captivity",
+   "detail": "Giant tortoise of the Galápagos Islands",
    "value": 175,
    "source": "https://en.wikipedia.org/wiki/Gal%C3%A1pagos_tortoise",
    "known": 1,
@@ -681,6 +542,8 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "It has the largest mouth of any animal",
+   "factSource": "https://en.wikipedia.org/wiki/Bowhead_whale",
    "as": "a bowhead whale"
   },
   {
@@ -695,6 +558,7 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "It lives 1,000 to 3,000 m down in the Gulf of Mexico",
    "as": "a deep-sea tube worm"
   },
   {
@@ -709,6 +573,8 @@
     "eu": 2,
     "us": 3
    },
+   "fact": "It cruises at only about a third of a metre a second",
+   "factSource": "https://en.wikipedia.org/wiki/Greenland_shark",
    "as": "a Greenland shark"
   },
   {
@@ -723,6 +589,8 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "Clams from Germany's Bay of Kiel usually live only about 30 years",
+   "factSource": "https://en.wikipedia.org/wiki/Ocean_quahog",
    "as": "an ocean quahog"
   },
   {
@@ -737,6 +605,7 @@
     "eu": 2,
     "us": 3
    },
+   "fact": "It's the national tree of Scotland",
    "as": "a Scots pine"
   },
   {
@@ -766,6 +635,7 @@
     "eu": 2,
     "us": 3
    },
+   "fact": "Its name came from a remark that it would puzzle a monkey to climb",
    "as": "a monkey puzzle tree"
   },
   {
@@ -780,21 +650,8 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "A related sponge showed no growth at all over 10 years",
    "as": "an Antarctic sponge"
-  },
-  {
-   "id": "lifespan-54",
-   "label": "Coast redwood",
-   "detail": "World's tallest tree species",
-   "value": 2000,
-   "source": "https://en.wikipedia.org/wiki/Sequoia_sempervirens",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 1
-   },
-   "as": "a coast redwood"
   },
   {
    "id": "lifespan-55",
@@ -808,6 +665,8 @@
     "eu": 2,
     "us": 2
    },
+   "fact": "A large baobab can store about 136,000 litres of water",
+   "factSource": "https://en.wikipedia.org/wiki/Adansonia_digitata",
    "as": "a baobab"
   },
   {
@@ -822,6 +681,7 @@
     "eu": 3,
     "us": 2
    },
+   "fact": "A 50,000-year-old forest of them was found underwater off Alabama",
    "as": "a bald cypress"
   },
   {
@@ -841,20 +701,6 @@
    "as": "a giant sequoia"
   },
   {
-   "id": "lifespan-58",
-   "label": "Alerce",
-   "detail": "Patagonian cypress, dated by ring count",
-   "value": 3650,
-   "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "as": "an alerce"
-  },
-  {
    "id": "lifespan-59",
    "label": "Black coral",
    "detail": "Deep-sea coral, aged by radiocarbon dating",
@@ -866,13 +712,94 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "Black corals are rarely black, they can be white, red or green",
+   "factSource": "https://en.wikipedia.org/wiki/Antipatharia",
    "as": "black coral"
   },
   {
-   "id": "lifespan-60",
+   "id": "lifespan-61",
+   "label": "Brown rat",
+   "detail": "Most wild rats barely make it past a year",
+   "value": 3.8,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Rattus_norvegicus",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "NYC rats in different neighbourhoods slowly evolved distinct genes",
+   "factSource": "https://en.wikipedia.org/wiki/Brown_rat",
+   "as": "a brown rat"
+  },
+  {
+   "id": "lifespan-62",
+   "label": "Capybara",
+   "detail": "The world's largest rodent",
+   "value": 15.1,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Hydrochoerus_hydrochaeris",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "The name comes from a Tupi word meaning grass-eater",
+   "factSource": "https://en.wikipedia.org/wiki/Capybara",
+   "as": "a capybara"
+  },
+  {
+   "id": "lifespan-63",
+   "label": "Western gorilla",
+   "detail": "Ape of the forests of central Africa",
+   "value": 69,
+   "source": "https://en.wikipedia.org/wiki/Fatou_(gorilla)",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "The record holder, Fatou, lives at Berlin Zoo",
+   "calc": "Fatou, born about 1957, turned 69 in April 2026",
+   "as": "a western gorilla"
+  },
+  {
+   "id": "lifespan-64",
+   "label": "Coast redwood",
+   "detail": "World's tallest tree species",
+   "value": 2200,
+   "source": "https://en.wikipedia.org/wiki/Sequoia_sempervirens",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "Fog dripping off its leaves can give it 30% of its yearly water",
+   "as": "a coast redwood"
+  },
+  {
+   "id": "lifespan-65",
+   "label": "Alerce",
+   "detail": "Patagonian cypress, dated by ring count",
+   "value": 3655,
+   "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Charles Darwin reported one with a trunk 12.6 m around",
+   "factSource": "https://en.wikipedia.org/wiki/Fitzroya",
+   "as": "an alerce"
+  },
+  {
+   "id": "lifespan-66",
    "label": "Great Basin bristlecone pine",
    "detail": "Oldest known non-clonal tree, in California",
-   "value": 4850,
+   "value": 4858,
    "source": "https://en.wikipedia.org/wiki/Pinus_longaeva",
    "known": 3,
    "kr": {
@@ -880,7 +807,151 @@
     "eu": 3,
     "us": 3
    },
-   "as": "a Great Basin bristlecone pine"
+   "fact": "Some of its needles stay green for 45 years",
+   "as": "a bristlecone pine"
+  },
+  {
+   "id": "lifespan-67",
+   "label": "Asian elephant",
+   "detail": "The elephant of India and South-East Asia",
+   "value": 88,
+   "source": "https://en.wikipedia.org/wiki/Chengalloor_Dakshayani",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "The oldest, Dakshayani, lived at a temple in Kerala",
+   "calc": "Dakshayani died in 2019 aged 87, 88 or 89 by different reports; 88 is the most cited",
+   "as": "an Asian elephant"
+  },
+  {
+   "id": "lifespan-68",
+   "label": "Tiger",
+   "detail": "Striped big cat of Asia",
+   "value": 26.3,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Panthera_tigris",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "No two tigers have the same pattern of stripes",
+   "factSource": "https://en.wikipedia.org/wiki/Tiger",
+   "as": "a tiger"
+  },
+  {
+   "id": "lifespan-69",
+   "label": "Gharial",
+   "detail": "Fish-eating crocodile with a long, thin snout",
+   "value": 59,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Gavialis_gangeticus",
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The knob on a male's snout looks like a pot called a ghara",
+   "factSource": "https://en.wikipedia.org/wiki/Gharial",
+   "as": "a gharial"
+  },
+  {
+   "id": "lifespan-70",
+   "label": "Peepal tree (sacred fig)",
+   "detail": "Heart-leaved fig tree sacred to Buddhists and Hindus",
+   "value": 2300,
+   "source": "https://en.wikipedia.org/wiki/Jaya_Sri_Maha_Bodhi",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The oldest grew from a cutting a Buddhist nun took to Sri Lanka",
+   "calc": "The oldest planted one, in Sri Lanka, is more than 2,300 years old",
+   "as": "a peepal tree"
+  },
+  {
+   "id": "lifespan-71",
+   "label": "White stork",
+   "detail": "Big white bird that nests on rooftops",
+   "value": 39,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Ciconia_ciconia",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "It drips water into its chicks' mouths by squeezing moss",
+   "factSource": "https://en.wikipedia.org/wiki/White_stork",
+   "as": "a white stork"
+  },
+  {
+   "id": "lifespan-72",
+   "label": "Bald eagle",
+   "detail": "White-headed bird of prey, the US national bird",
+   "value": 48,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Haliaeetus_leucocephalus",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "It isn't bald, the name comes from an old word for white-headed",
+   "factSource": "https://en.wikipedia.org/wiki/Bald_eagle",
+   "as": "a bald eagle"
+  },
+  {
+   "id": "lifespan-73",
+   "label": "American alligator",
+   "detail": "Big reptile of Florida's swamps",
+   "value": 77,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Alligator_mississippiensis",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "The warmth of its eggs decides whether hatchlings are male or female",
+   "factSource": "https://en.wikipedia.org/wiki/American_alligator",
+   "as": "an American alligator"
+  },
+  {
+   "id": "lifespan-74",
+   "label": "Hanuman langur",
+   "detail": "Grey, black-faced monkey of India",
+   "value": 29,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Semnopithecus_entellus",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Langurs are sacred in Hinduism",
+   "factSource": "https://en.wikipedia.org/wiki/Gray_langur",
+   "as": "a Hanuman langur"
+  },
+  {
+   "id": "lifespan-75",
+   "label": "Lake sturgeon",
+   "detail": "Big, bony-plated fish of North American lakes",
+   "value": 152,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Acipenser_fulvescens",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "In the wild, females may live about 80 years and males about 55",
+   "as": "a lake sturgeon"
   }
  ]
 }

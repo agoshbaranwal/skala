@@ -2,15 +2,18 @@
   "id": "clubsfounded",
   "name": "Football clubs by year founded",
   "group": "Sport",
-  "packs": [
-    "football"
-  ],
   "property": "Founded",
   "top": "Newest",
   "bottom": "Oldest",
   "format": {
     "kind": "year"
   },
+  "scope": "Founding year the club itself gives",
+  "packs": [
+    "football"
+  ],
+  "daily": false,
+  "since": "2026-11-11",
   "cards": [
     {
       "id": "clubsfounded-1",
@@ -1019,8 +1022,118 @@
         "us": 2
       },
       "fact": "David Beckham is one of its owners"
+    },
+    {
+      "id": "clubsfounded-73",
+      "label": "Mohammedan SC",
+      "detail": "Historic football club from Kolkata",
+      "value": 1891,
+      "known": 3,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Mohammedan_SC_(Kolkata)",
+      "fact": "The first Indian club to win the Durand Cup"
+    },
+    {
+      "id": "clubsfounded-74",
+      "label": "Dempo SC",
+      "detail": "Club from Goa, on India's west coast",
+      "value": 1961,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Dempo_SC",
+      "fact": "Once beat Air India 14–0, the biggest win in I-League history"
+    },
+    {
+      "id": "clubsfounded-75",
+      "label": "Churchill Brothers",
+      "detail": "Club from South Goa, India",
+      "value": 1988,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+      "fact": "Signed the first Iraqi footballer ever to play in India"
+    },
+    {
+      "id": "clubsfounded-76",
+      "label": "Karlsruher SC",
+      "detail": "Club from Karlsruhe, in south-west Germany",
+      "value": 1894,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Karlsruher_SC",
+      "fact": "Won the German title in 1909 by beating the holders, Viktoria Berlin"
+    },
+    {
+      "id": "clubsfounded-77",
+      "label": "1. FC Köln",
+      "detail": "Cologne club with a goat as its mascot",
+      "value": 1948,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/1._FC_K%C3%B6ln",
+      "fact": "Went out of the 1965 European Cup to Liverpool on the toss of a coin"
+    },
+    {
+      "id": "clubsfounded-78",
+      "label": "Dynamo Dresden",
+      "detail": "East German giants from Saxony's capital",
+      "value": 1953,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Dynamo_Dresden",
+      "fact": "Its first title-winning team was moved to Berlin in 1954"
+    },
+    {
+      "id": "clubsfounded-79",
+      "label": "Seattle Sounders",
+      "detail": "MLS club from the Pacific Northwest",
+      "value": 2007,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/wiki/Seattle_Sounders_FC",
+      "fact": "The first MLS club to win the CONCACAF Champions League"
+    },
+    {
+      "id": "clubsfounded-80",
+      "label": "Chicago Fire",
+      "detail": "MLS club from Illinois",
+      "value": 1997,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Chicago_Fire_FC",
+      "fact": "Won both the MLS Cup and the U.S. Open Cup in its first season"
     }
-  ],
-  "since": "2026-11-11",
-  "daily": false
+  ]
 }

@@ -8,13 +8,15 @@
  "format": {
   "sig": 3
  },
+ "scope": "Spotify, 18–26 Nov 2026",
+ "gap": 0.03,
  "cards": [
   {
-   "id": "streams-1",
+   "id": "streams-67",
    "label": "Blinding Lights",
    "detail": "The Weeknd, 2019",
-   "value": 5670000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
+   "value": 5696918964,
+   "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
     "in": 2,
@@ -25,11 +27,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Blinding_Lights"
   },
   {
-   "id": "streams-2",
+   "id": "streams-68",
    "label": "Shape of You",
    "detail": "Ed Sheeran, 2017",
-   "value": 5170000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
+   "value": 5204645067,
+   "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
     "in": 1,
@@ -40,11 +42,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Shape_of_You"
   },
   {
-   "id": "streams-3",
+   "id": "streams-69",
    "label": "Starboy",
    "detail": "The Weeknd and Daft Punk, 2016",
-   "value": 4850000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
+   "value": 4887013739,
+   "source": "https://kworb.net/spotify/songs.html",
    "known": 2,
    "kr": {
     "in": 2,
@@ -55,11 +57,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Starboy_(song)"
   },
   {
-   "id": "streams-4",
+   "id": "streams-70",
    "label": "One Dance",
    "detail": "Drake with Wizkid and Kyla, 2016",
-   "value": 4550000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
+   "value": 4583539435,
+   "source": "https://kworb.net/spotify/songs.html",
    "known": 2,
    "kr": {
     "in": 2,
@@ -70,11 +72,41 @@
    "factSource": "https://en.wikipedia.org/wiki/One_Dance"
   },
   {
-   "id": "streams-5",
+   "id": "streams-115",
+   "label": "Someone You Loved",
+   "detail": "Lewis Capaldi, 2018",
+   "value": 4509618760,
+   "source": "https://kworb.net/spotify/songs.html",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "Seven weeks at UK number one, and the UK's best-selling single of 2019",
+   "factSource": "https://en.wikipedia.org/wiki/Someone_You_Loved"
+  },
+  {
+   "id": "streams-116",
+   "label": "Perfect",
+   "detail": "Ed Sheeran, 2017",
+   "value": 4199317204,
+   "source": "https://kworb.net/spotify/songs.html",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Also came out as duets, one with Beyoncé and one with Andrea Bocelli",
+   "factSource": "https://en.wikipedia.org/wiki/Perfect_(Ed_Sheeran_song)"
+  },
+  {
+   "id": "streams-71",
    "label": "Yellow",
    "detail": "Coldplay, 2000",
-   "value": 4070000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
+   "value": 4109177735,
+   "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
     "in": 2,
@@ -85,11 +117,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Yellow_(Coldplay_song)"
   },
   {
-   "id": "streams-6",
+   "id": "streams-72",
    "label": "Every Breath You Take",
    "detail": "The Police, 1983",
-   "value": 3850000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
+   "value": 3898112940,
+   "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
     "in": 3,
@@ -100,11 +132,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Every_Breath_You_Take"
   },
   {
-   "id": "streams-7",
+   "id": "streams-73",
    "label": "Mr. Brightside",
    "detail": "The Killers, 2003",
-   "value": 3580000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
+   "value": 3622452722,
+   "source": "https://kworb.net/spotify/songs.html",
    "known": 2,
    "kr": {
     "in": 3,
@@ -115,11 +147,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Mr._Brightside"
   },
   {
-   "id": "streams-8",
+   "id": "streams-74",
    "label": "In the End",
    "detail": "Linkin Park, 2000",
-   "value": 3450000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
+   "value": 3483546608,
+   "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
     "in": 2,
@@ -130,11 +162,26 @@
    "factSource": "https://en.wikipedia.org/wiki/In_the_End"
   },
   {
-   "id": "streams-9",
+   "id": "streams-117",
+   "label": "Billie Jean",
+   "detail": "Michael Jackson, 1983",
+   "value": 3395118484,
+   "source": "https://kworb.net/spotify/songs.html",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Jackson's fastest-rising number one since his days in the Jackson 5",
+   "factSource": "https://en.wikipedia.org/wiki/Billie_Jean"
+  },
+  {
+   "id": "streams-75",
    "label": "Bohemian Rhapsody",
    "detail": "Queen, 1975",
-   "value": 3320000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
+   "value": 3345232686,
+   "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
     "in": 2,
@@ -145,11 +192,26 @@
    "factSource": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody"
   },
   {
-   "id": "streams-10",
+   "id": "streams-127",
+   "label": "Wake Me Up",
+   "detail": "Swedish DJ Avicii with Aloe Blacc, 2013",
+   "value": 3298860855,
+   "source": "https://kworb.net/spotify/songs.html",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "Written with Mike Einziger, guitarist of the US rock band Incubus",
+   "factSource": "https://en.wikipedia.org/wiki/Wake_Me_Up_(Avicii_song)"
+  },
+  {
+   "id": "streams-76",
    "label": "Smells Like Teen Spirit",
    "detail": "Nirvana, 1991",
-   "value": 3160000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
+   "value": 3190805271,
+   "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
     "in": 3,
@@ -160,11 +222,26 @@
    "factSource": "https://en.wikipedia.org/wiki/Smells_Like_Teen_Spirit"
   },
   {
-   "id": "streams-11",
+   "id": "streams-118",
+   "label": "Seven",
+   "detail": "Jung Kook of BTS with Latto, 2023",
+   "value": 3154076404,
+   "source": "https://kworb.net/spotify/songs.html",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Topped the charts in India, Malaysia and Singapore, and went to US number one",
+   "factSource": "https://en.wikipedia.org/wiki/Seven_(Jung_Kook_song)"
+  },
+  {
+   "id": "streams-77",
    "label": "Take On Me",
    "detail": "a-ha, 1984",
-   "value": 2990000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
+   "value": 3008600799,
+   "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
     "in": 3,
@@ -175,11 +252,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Take_On_Me"
   },
   {
-   "id": "streams-12",
+   "id": "streams-78",
    "label": "Danza Kuduro",
    "detail": "Don Omar and Lucenzo, 2010",
-   "value": 2830000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_most-streamed_songs_on_Spotify",
+   "value": 2856614366,
+   "source": "https://kworb.net/spotify/songs.html",
    "known": 2,
    "kr": {
     "in": 3,
@@ -190,10 +267,25 @@
    "factSource": "https://en.wikipedia.org/wiki/Danza_Kuduro"
   },
   {
-   "id": "streams-13",
+   "id": "streams-119",
+   "label": "Hips Don't Lie",
+   "detail": "Shakira with Wyclef Jean, 2006",
+   "value": 2778590933,
+   "source": "https://kworb.net/spotify/songs.html",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "A reworking of Wyclef Jean's 2004 track Dance Like This",
+   "factSource": "https://en.wikipedia.org/wiki/Hips_Don%27t_Lie"
+  },
+  {
+   "id": "streams-79",
    "label": "Gangsta's Paradise",
    "detail": "Coolio featuring L.V., 1995",
-   "value": 2700000000,
+   "value": 2719202059,
    "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
@@ -205,10 +297,40 @@
    "factSource": "https://en.wikipedia.org/wiki/Gangsta%27s_Paradise"
   },
   {
-   "id": "streams-14",
+   "id": "streams-126",
+   "label": "See You Again",
+   "detail": "Wiz Khalifa and Charlie Puth, 2015",
+   "value": 2574434209,
+   "source": "https://kworb.net/spotify/songs.html",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "It spent 12 weeks at US number one, though not all in a row",
+   "factSource": "https://en.wikipedia.org/wiki/See_You_Again"
+  },
+  {
+   "id": "streams-128",
+   "label": "Titanium",
+   "detail": "David Guetta with Sia, 2011",
+   "value": 2505704124,
+   "source": "https://kworb.net/spotify/songs.html",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "A first version with Mary J. Blige singing leaked online",
+   "factSource": "https://en.wikipedia.org/wiki/Titanium_(David_Guetta_song)"
+  },
+  {
+   "id": "streams-80",
    "label": "September",
    "detail": "Earth, Wind & Fire, 1978",
-   "value": 2480000000,
+   "value": 2502223182,
    "source": "https://kworb.net/spotify/songs.html",
    "known": 2,
    "kr": {
@@ -220,11 +342,11 @@
    "factSource": "https://en.wikipedia.org/wiki/September_(song)"
   },
   {
-   "id": "streams-15",
+   "id": "streams-81",
    "label": "Dynamite",
    "detail": "BTS, 2020",
-   "value": 2380000000,
-   "source": "https://kworb.net/spotify/artist/3Nrfpe0tUJi4K4DXYWgMUX_songs.html",
+   "value": 2389232457,
+   "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
     "in": 2,
@@ -235,10 +357,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Dynamite_(BTS_song)"
   },
   {
-   "id": "streams-16",
+   "id": "streams-82",
    "label": "Despacito",
    "detail": "Luis Fonsi and Daddy Yankee, 2017",
-   "value": 2240000000,
+   "value": 2255082125,
    "source": "https://kworb.net/spotify/artist/4VMYDCV2IEDYJArk749S6m_songs.html",
    "known": 1,
    "kr": {
@@ -250,10 +372,25 @@
    "factSource": "https://en.wikipedia.org/wiki/Despacito"
   },
   {
-   "id": "streams-17",
+   "id": "streams-120",
+   "label": "Dancing Queen",
+   "detail": "ABBA, 1976",
+   "value": 2187336048,
+   "source": "https://kworb.net/spotify/songs.html",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "ABBA's only US number one; it also topped the charts in 15 other countries",
+   "factSource": "https://en.wikipedia.org/wiki/Dancing_Queen"
+  },
+  {
+   "id": "streams-83",
    "label": "Toxic",
    "detail": "Britney Spears, 2003",
-   "value": 2100000000,
+   "value": 2120987265,
    "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
@@ -265,25 +402,25 @@
    "factSource": "https://en.wikipedia.org/wiki/Toxic_(song)"
   },
   {
-   "id": "streams-18",
-   "label": "Calm Down",
+   "id": "streams-125",
+   "label": "Calm Down (with Selena Gomez)",
    "detail": "Rema, Nigerian Afrobeats, 2022",
-   "value": 1980000000,
-   "source": "https://kworb.net/spotify/songs.html",
+   "value": 1994071277,
+   "source": "https://kworb.net/spotify/artist/46pWGuE3dSwY3bMMXGBvVS_songs.html",
    "known": 2,
    "kr": {
     "in": 2,
     "eu": 2,
     "us": 2
    },
-   "fact": "A remix with Selena Gomez reached number three on the US Billboard Hot 100",
+   "fact": "It led the US Afrobeats Songs chart for a record 58 weeks",
    "factSource": "https://en.wikipedia.org/wiki/Calm_Down_(Rema_song)"
   },
   {
-   "id": "streams-19",
+   "id": "streams-84",
    "label": "Stand by Me",
    "detail": "Ben E. King, 1961",
-   "value": 1850000000,
+   "value": 1870221247,
    "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
@@ -295,10 +432,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Stand_by_Me_(Ben_E._King_song)"
   },
   {
-   "id": "streams-20",
+   "id": "streams-85",
    "label": "Nothing Else Matters",
    "detail": "Metallica, 1991",
-   "value": 1770000000,
+   "value": 1780715122,
    "source": "https://kworb.net/spotify/songs.html",
    "known": 2,
    "kr": {
@@ -310,10 +447,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Nothing_Else_Matters"
   },
   {
-   "id": "streams-21",
+   "id": "streams-86",
    "label": "Stayin' Alive",
    "detail": "Bee Gees, 1977",
-   "value": 1620000000,
+   "value": 1635285814,
    "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
@@ -325,10 +462,40 @@
    "factSource": "https://en.wikipedia.org/wiki/Stayin%27_Alive"
   },
   {
-   "id": "streams-22",
+   "id": "streams-121",
+   "label": "Gasolina",
+   "detail": "Daddy Yankee, 2004",
+   "value": 1604681009,
+   "source": "https://kworb.net/spotify/songs.html",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "A singer called Glory sings its famous line, dame más gasolina, without credit",
+   "factSource": "https://en.wikipedia.org/wiki/Gasolina"
+  },
+  {
+   "id": "streams-129",
+   "label": "Prayer in C",
+   "detail": "Lilly Wood and the Prick, Robin Schulz remix, 2014",
+   "value": 1530222789,
+   "source": "https://kworb.net/spotify/songs.html",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "fact": "Robin Schulz first gave his remix away as a free download",
+   "factSource": "https://en.wikipedia.org/wiki/Prayer_in_C"
+  },
+  {
+   "id": "streams-87",
    "label": "Three Little Birds",
    "detail": "Bob Marley and the Wailers, 1977",
-   "value": 1480000000,
+   "value": 1491969873,
    "source": "https://kworb.net/spotify/artist/2QsynagSdAqZj3U9HgDzjD_songs.html",
    "known": 2,
    "kr": {
@@ -340,10 +507,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Three_Little_Birds"
   },
   {
-   "id": "streams-23",
+   "id": "streams-88",
    "label": "Can't Help Falling in Love",
    "detail": "Elvis Presley, 1961",
-   "value": 1420000000,
+   "value": 1434203858,
    "source": "https://kworb.net/spotify/artist/43ZHCT0cAZBISjO8DG9PnE_songs.html",
    "known": 1,
    "kr": {
@@ -355,10 +522,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Can%27t_Help_Falling_in_Love"
   },
   {
-   "id": "streams-24",
+   "id": "streams-89",
    "label": "Smooth Criminal",
    "detail": "Michael Jackson, 1988",
-   "value": 1360000000,
+   "value": 1375588360,
    "source": "https://kworb.net/spotify/songs.html",
    "known": 2,
    "kr": {
@@ -370,10 +537,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Smooth_Criminal"
   },
   {
-   "id": "streams-25",
+   "id": "streams-90",
    "label": "Gimme! Gimme! Gimme!",
    "detail": "ABBA, 1979",
-   "value": 1290000000,
+   "value": 1303208805,
    "source": "https://kworb.net/spotify/songs.html",
    "known": 2,
    "kr": {
@@ -385,11 +552,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Gimme!_Gimme!_Gimme!_(A_Man_After_Midnight)"
   },
   {
-   "id": "streams-26",
+   "id": "streams-91",
    "label": "Waka Waka",
    "detail": "Shakira, World Cup song, 2010",
-   "value": 1180000000,
-   "source": "https://kworb.net/spotify/artist/0EmeFodog0BfCgMzAIvKQp_songs.html",
+   "value": 1185902480,
+   "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
     "in": 2,
@@ -400,10 +567,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Waka_Waka_(This_Time_for_Africa)"
   },
   {
-   "id": "streams-27",
+   "id": "streams-92",
    "label": "Thriller",
    "detail": "Michael Jackson, 1982",
-   "value": 1120000000,
+   "value": 1137170700,
    "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
@@ -415,10 +582,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Thriller_(song)"
   },
   {
-   "id": "streams-28",
+   "id": "streams-93",
    "label": "Alors on danse",
    "detail": "Belgian singer Stromae, 2009",
-   "value": 1050000000,
+   "value": 1065596689,
    "source": "https://kworb.net/spotify/artist/5j4HeCoUlzhfWtjAfM1acR_songs.html",
    "known": 3,
    "kr": {
@@ -430,10 +597,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Alors_on_danse"
   },
   {
-   "id": "streams-29",
+   "id": "streams-94",
    "label": "Let It Be",
    "detail": "The Beatles, 1970",
-   "value": 1010000000,
+   "value": 1015330341,
    "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
@@ -445,10 +612,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Let_It_Be_(song)"
   },
   {
-   "id": "streams-30",
+   "id": "streams-95",
    "label": "Purple Rain",
    "detail": "Prince, 1984",
-   "value": 970000000,
+   "value": 997648522,
    "source": "https://kworb.net/spotify/songs.html",
    "known": 2,
    "kr": {
@@ -460,10 +627,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Purple_Rain_(song)"
   },
   {
-   "id": "streams-31",
+   "id": "streams-96",
    "label": "Imagine",
    "detail": "John Lennon, 1971",
-   "value": 930000000,
+   "value": 936085454,
    "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
@@ -475,10 +642,25 @@
    "factSource": "https://en.wikipedia.org/wiki/Imagine_(John_Lennon_song)"
   },
   {
-   "id": "streams-32",
+   "id": "streams-122",
+   "label": "Mambo No. 5",
+   "detail": "Lou Bega, 1999",
+   "value": 925984229,
+   "source": "https://kworb.net/spotify/songs.html",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "Samples a 1949 instrumental by Cuban musician Dámaso Pérez Prado",
+   "factSource": "https://en.wikipedia.org/wiki/Mambo_No._5"
+  },
+  {
+   "id": "streams-97",
    "label": "Du hast",
    "detail": "German metal band Rammstein, 1997",
-   "value": 890000000,
+   "value": 896150900,
    "source": "https://kworb.net/spotify/artist/6wWVKhxIU2cEi0K81v7HvP_songs.html",
    "known": 3,
    "kr": {
@@ -490,10 +672,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Du_hast"
   },
   {
-   "id": "streams-33",
+   "id": "streams-98",
    "label": "Unchained Melody",
    "detail": "The Righteous Brothers, 1965",
-   "value": 850000000,
+   "value": 860680004,
    "source": "https://kworb.net/spotify/songs.html",
    "known": 2,
    "kr": {
@@ -505,10 +687,25 @@
    "factSource": "https://en.wikipedia.org/wiki/Unchained_Melody"
   },
   {
-   "id": "streams-34",
+   "id": "streams-130",
+   "label": "Freed from Desire",
+   "detail": "Italian singer Gala, 1996",
+   "value": 839057366,
+   "source": "https://kworb.net/spotify/songs.html",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "fact": "It went to number one in France and Belgium",
+   "factSource": "https://en.wikipedia.org/wiki/Freed_from_Desire"
+  },
+  {
+   "id": "streams-99",
    "label": "Respect",
    "detail": "Aretha Franklin, 1967",
-   "value": 820000000,
+   "value": 822623154,
    "source": "https://kworb.net/spotify/artist/7nwUJBm0HE4ZxD3f5cy5ok_songs.html",
    "known": 2,
    "kr": {
@@ -520,10 +717,25 @@
    "factSource": "https://en.wikipedia.org/wiki/Respect_(song)"
   },
   {
-   "id": "streams-35",
+   "id": "streams-132",
+   "label": "Agar Tum Saath Ho",
+   "detail": "Alka Yagnik and Arijit Singh, Tamasha, 2015",
+   "value": 804103593,
+   "source": "https://kworb.net/spotify/artist/1mYsTxnqsietFxj1OgoGbG_songs.html",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its film's songs won Irshad Kamil the Filmfare award for best lyrics",
+   "factSource": "https://en.wikipedia.org/wiki/Tamasha_(soundtrack)"
+  },
+  {
+   "id": "streams-100",
    "label": "Barbie Girl",
    "detail": "Aqua, 1997",
-   "value": 790000000,
+   "value": 791921565,
    "source": "https://kworb.net/spotify/songs.html",
    "known": 1,
    "kr": {
@@ -535,10 +747,55 @@
    "factSource": "https://en.wikipedia.org/wiki/Barbie_Girl"
   },
   {
-   "id": "streams-36",
+   "id": "streams-133",
+   "label": "Apna Bana Le",
+   "detail": "Arijit Singh, from the film Bhediya, 2022",
+   "value": 787084095,
+   "source": "https://kworb.net/spotify/artist/4YRxDV8wJFPHPTeXepOstw_songs.html",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its film draws on Arunachal folklore about a werewolf",
+   "factSource": "https://en.wikipedia.org/wiki/Bhediya"
+  },
+  {
+   "id": "streams-123",
+   "label": "Kesariya",
+   "detail": "Pritam and Arijit Singh, Bollywood film song, 2022",
+   "value": 728424224,
+   "source": "https://kworb.net/spotify/artist/4YRxDV8wJFPHPTeXepOstw_songs.html",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "In 2024 it became the first Indian song to pass 500 million Spotify streams",
+   "factSource": "https://en.wikipedia.org/wiki/Kesariya_(song)"
+  },
+  {
+   "id": "streams-131",
+   "label": "Papaoutai",
+   "detail": "Belgian singer Stromae, 2013",
+   "value": 727533154,
+   "source": "https://kworb.net/spotify/artist/5j4HeCoUlzhfWtjAfM1acR_songs.html",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "fact": "The best-selling single of 2013 in Belgium",
+   "factSource": "https://en.wikipedia.org/wiki/Papaoutai"
+  },
+  {
+   "id": "streams-101",
    "label": "Gangnam Style",
    "detail": "Psy, 2012",
-   "value": 710000000,
+   "value": 720462365,
    "source": "https://kworb.net/spotify/artist/2dd5mrQZvg6SmahdgVKDzh_songs.html",
    "known": 1,
    "kr": {
@@ -565,10 +822,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Feeling_Good"
   },
   {
-   "id": "streams-38",
+   "id": "streams-102",
    "label": "Smooth",
    "detail": "Santana featuring Rob Thomas, 1999",
-   "value": 620000000,
+   "value": 630773405,
    "source": "https://kworb.net/spotify/artist/6GI52t8N5F02MxU0g5U69P_songs.html",
    "known": 2,
    "kr": {
@@ -580,10 +837,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Smooth_(Santana_song)"
   },
   {
-   "id": "streams-39",
+   "id": "streams-103",
    "label": "Tum Hi Ho",
    "detail": "Arijit Singh, Bollywood film song, 2013",
-   "value": 590000000,
+   "value": 603386680,
    "source": "https://kworb.net/spotify/artist/4YRxDV8wJFPHPTeXepOstw_songs.html",
    "known": 3,
    "kr": {
@@ -595,10 +852,70 @@
    "factSource": "https://en.wikipedia.org/wiki/Tum_Hi_Ho"
   },
   {
-   "id": "streams-40",
+   "id": "streams-134",
+   "label": "Chaleya",
+   "detail": "Arijit Singh and Shilpa Rao, Jawan, 2023",
+   "value": 574293622,
+   "source": "https://kworb.net/spotify/artist/4YRxDV8wJFPHPTeXepOstw_songs.html",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It debuted at number one on Billboard's India Songs chart",
+   "factSource": "https://en.wikipedia.org/wiki/Chaleya"
+  },
+  {
+   "id": "streams-135",
+   "label": "Raataan Lambiyan",
+   "detail": "Jubin Nautiyal and Asees Kaur, Shershaah, 2021",
+   "value": 561497048,
+   "source": "https://kworb.net/spotify/artist/1tqysapcCh1lWEAc9dIFpa_songs.html",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its film became Amazon's most-watched Indian film in India",
+   "factSource": "https://en.wikipedia.org/wiki/Shershaah"
+  },
+  {
+   "id": "streams-124",
+   "label": "Jerusalema",
+   "detail": "Master KG with Nomcebo, South Africa, 2019",
+   "value": 536019623,
+   "source": "https://kworb.net/spotify/artist/523y9KSneKh6APd1hKxLuF_songs.html",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "Sung in Zulu, it went global in 2020 thanks to a viral dance challenge",
+   "factSource": "https://en.wikipedia.org/wiki/Jerusalema"
+  },
+  {
+   "id": "streams-136",
+   "label": "Saiyaara",
+   "detail": "Faheem Abdullah and Arslan Nizami, 2025",
+   "value": 519735896,
+   "source": "https://kworb.net/spotify/artist/4f7KfxeHq9BiylGmyXepGt_songs.html",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its film was first planned as a spiritual sequel to Aashiqui 2",
+   "factSource": "https://en.wikipedia.org/wiki/Saiyaara_(film)"
+  },
+  {
+   "id": "streams-104",
    "label": "Like a Rolling Stone",
    "detail": "Bob Dylan, 1965",
-   "value": 490000000,
+   "value": 494220604,
    "source": "https://kworb.net/spotify/artist/74ASZWbe4lXaubB36ztrGX_songs.html",
    "known": 2,
    "kr": {
@@ -610,10 +927,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Like_a_Rolling_Stone"
   },
   {
-   "id": "streams-41",
+   "id": "streams-105",
    "label": "Hallelujah",
    "detail": "Jeff Buckley, 1994",
-   "value": 460000000,
+   "value": 460992600,
    "source": "https://kworb.net/spotify/artist/3nnQpaTvKb5jCQabZefACI_songs.html",
    "known": 2,
    "kr": {
@@ -625,10 +942,25 @@
    "factSource": "https://en.wikipedia.org/wiki/Hallelujah_(Leonard_Cohen_song)"
   },
   {
-   "id": "streams-43",
+   "id": "streams-137",
+   "label": "Ae Dil Hai Mushkil",
+   "detail": "Arijit Singh, title song of the 2016 film",
+   "value": 432775495,
+   "source": "https://kworb.net/spotify/artist/4YRxDV8wJFPHPTeXepOstw_songs.html",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Pritam's first film as composer for director Karan Johar",
+   "factSource": "https://en.wikipedia.org/wiki/Ae_Dil_Hai_Mushkil_(soundtrack)"
+  },
+  {
+   "id": "streams-106",
    "label": "La Vie en rose",
    "detail": "Louis Armstrong's version, 1950",
-   "value": 410000000,
+   "value": 411918062,
    "source": "https://kworb.net/spotify/artist/19eLuQmk9aCobbVDHc6eek_songs.html",
    "known": 2,
    "kr": {
@@ -640,10 +972,25 @@
    "factSource": "https://en.wikipedia.org/wiki/La_Vie_en_rose"
   },
   {
-   "id": "streams-44",
+   "id": "streams-138",
+   "label": "Channa Mereya",
+   "detail": "Arijit Singh, Ae Dil Hai Mushkil, 2016",
+   "value": 390080048,
+   "source": "https://kworb.net/spotify/artist/4YRxDV8wJFPHPTeXepOstw_songs.html",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Karan Johar approved it the moment he heard it",
+   "factSource": "https://en.wikipedia.org/wiki/Channa_Mereya"
+  },
+  {
+   "id": "streams-107",
    "label": "La Vida Es un Carnaval",
    "detail": "Cuban salsa singer Celia Cruz, 1998",
-   "value": 360000000,
+   "value": 369257733,
    "source": "https://kworb.net/spotify/artist/2weA6hhVqTIN2gSn9PUB9U_songs.html",
    "known": 3,
    "kr": {
@@ -655,10 +1002,10 @@
    "factSource": "https://en.wikipedia.org/wiki/La_Vida_Es_Un_Carnaval"
   },
   {
-   "id": "streams-45",
+   "id": "streams-108",
    "label": "River Flows in You",
    "detail": "Korean pianist Yiruma, solo piano, 2001",
-   "value": 340000000,
+   "value": 339279307,
    "source": "https://kworb.net/spotify/artist/0fauHpmSHwodVYIjTqOGHz_songs.html",
    "known": 3,
    "kr": {
@@ -685,6 +1032,21 @@
    "factSource": "https://en.wikipedia.org/wiki/Blowin%27_in_the_Wind"
   },
   {
+   "id": "streams-139",
+   "label": "Kun Faya Kun",
+   "detail": "A. R. Rahman, Javed Ali and Mohit Chauhan, 2011",
+   "value": 289740328,
+   "source": "https://kworb.net/spotify/artist/1mYsTxnqsietFxj1OgoGbG_songs.html",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its film Rockstar has an album often called the best of its decade",
+   "factSource": "https://en.wikipedia.org/wiki/Rockstar_(2011_film)"
+  },
+  {
    "id": "streams-47",
    "label": "Volare",
    "detail": "Gipsy Kings' version, 1989",
@@ -700,10 +1062,25 @@
    "factSource": "https://en.wikipedia.org/wiki/Nel_blu,_dipinto_di_blu"
   },
   {
-   "id": "streams-48",
+   "id": "streams-140",
+   "label": "Tauba Tauba",
+   "detail": "Karan Aujla, Bad Newz, 2024",
+   "value": 266129581,
+   "source": "https://kworb.net/spotify/artist/6DARBhWbfcS9E4yJzcliqQ_songs.html",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Karan Aujla wrote and sang it, and appears in it with Vicky Kaushal",
+   "factSource": "https://en.wikipedia.org/wiki/Tauba_Tauba_(song)"
+  },
+  {
+   "id": "streams-109",
    "label": "Con te partirò",
    "detail": "Andrea Bocelli, 1995",
-   "value": 250000000,
+   "value": 253397719,
    "source": "https://kworb.net/spotify/artist/3EA9hVIzKfFiQI0Kikz2wo_songs.html",
    "known": 3,
    "kr": {
@@ -715,10 +1092,25 @@
    "factSource": "https://en.wikipedia.org/wiki/Con_te_partir%C3%B2"
   },
   {
-   "id": "streams-49",
+   "id": "streams-141",
+   "label": "Jhoome Jo Pathaan",
+   "detail": "Arijit Singh and Sukriti Kakar, Pathaan, 2023",
+   "value": 248668891,
+   "source": "https://kworb.net/spotify/artist/4YRxDV8wJFPHPTeXepOstw_songs.html",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its Tamil version is called Zoom Boom Doom Pathaan",
+   "factSource": "https://en.wikipedia.org/wiki/Jhoome_Jo_Pathaan"
+  },
+  {
+   "id": "streams-110",
    "label": "Şımarık (Kiss Kiss)",
    "detail": "Turkish pop star Tarkan, 1997",
-   "value": 200000000,
+   "value": 204286619,
    "source": "https://kworb.net/spotify/artist/2yMN0IP20GOaN6q0p0zL5k_songs.html",
    "known": 3,
    "kr": {
@@ -730,10 +1122,10 @@
    "factSource": "https://en.wikipedia.org/wiki/%C5%9E%C4%B1mar%C4%B1k"
   },
   {
-   "id": "streams-51",
+   "id": "streams-111",
    "label": "Merry-Go-Round of Life",
    "detail": "Joe Hisaishi, Howl's Moving Castle, 2004",
-   "value": 170000000,
+   "value": 174007696,
    "source": "https://kworb.net/spotify/artist/7nzSoJISlVJsn7O0yTeMOB_songs.html",
    "known": 3,
    "kr": {
@@ -745,10 +1137,10 @@
    "factSource": "https://en.wikipedia.org/wiki/Music_of_Howl%27s_Moving_Castle"
   },
   {
-   "id": "streams-52",
+   "id": "streams-112",
    "label": "Tamally Maak",
    "detail": "Egyptian pop star Amr Diab, 2000",
-   "value": 130000000,
+   "value": 131256961,
    "source": "https://kworb.net/spotify/artist/5abSRg0xN1NV3gLbuvX24M_songs.html",
    "known": 3,
    "kr": {
@@ -760,10 +1152,25 @@
    "factSource": "https://en.wikipedia.org/wiki/Tamally_Maak"
   },
   {
-   "id": "streams-53",
+   "id": "streams-142",
+   "label": "Gerua",
+   "detail": "Arijit Singh and Antara Mitra, Dilwale, 2015",
+   "value": 124392119,
+   "source": "https://kworb.net/spotify/artist/4YRxDV8wJFPHPTeXepOstw_songs.html",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its video is on lists of the most expensive music videos ever made",
+   "factSource": "https://en.wikipedia.org/wiki/Gerua"
+  },
+  {
+   "id": "streams-113",
    "label": "So What",
    "detail": "Jazz trumpeter Miles Davis, 1959",
-   "value": 120000000,
+   "value": 123029528,
    "source": "https://kworb.net/spotify/artist/0kbYTNQb4Pb1rPbbaF0pT4_songs.html",
    "known": 3,
    "kr": {
@@ -775,10 +1182,10 @@
    "factSource": "https://en.wikipedia.org/wiki/So_What_(Miles_Davis_composition)"
   },
   {
-   "id": "streams-54",
+   "id": "streams-114",
    "label": "La donna è mobile",
    "detail": "Luciano Pavarotti singing Verdi",
-   "value": 100000000,
+   "value": 97226221,
    "source": "https://kworb.net/spotify/artist/0Y8KmFkKOgJybpVobn1onU_songs.html",
    "known": 3,
    "kr": {
@@ -790,169 +1197,19 @@
    "factSource": "https://en.wikipedia.org/wiki/La_donna_%C3%A8_mobile"
   },
   {
-   "id": "streams-56",
-   "label": "Pata Pata",
-   "detail": "South African singer Miriam Makeba, 1967",
-   "value": 60000000,
-   "source": "https://kworb.net/spotify/artist/18RkLKfeoUgZflWv9os25W_songs.html",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "Seen as Makeba's signature hit; her best-known recording was made in the US",
-   "factSource": "https://en.wikipedia.org/wiki/Pata_Pata"
-  },
-  {
-   "id": "streams-57",
-   "label": "Someone You Loved",
-   "detail": "Lewis Capaldi, 2018",
-   "value": 4492000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Spotify_streaming_records&oldid=1384672377",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Seven weeks at UK number one, and the UK's best-selling single of 2019",
-   "factSource": "https://en.wikipedia.org/wiki/Someone_You_Loved"
-  },
-  {
-   "id": "streams-58",
-   "label": "Perfect",
-   "detail": "Ed Sheeran, 2017",
-   "value": 4178000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Spotify_streaming_records&oldid=1384672377",
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Also came out as duets, one with Beyoncé and one with Andrea Bocelli",
-   "factSource": "https://en.wikipedia.org/wiki/Perfect_(Ed_Sheeran_song)"
-  },
-  {
-   "id": "streams-59",
-   "label": "Billie Jean",
-   "detail": "Michael Jackson, 1983",
-   "value": 3363000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Spotify_streaming_records&oldid=1384672377",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Jackson's fastest-rising number one since his days in the Jackson 5",
-   "factSource": "https://en.wikipedia.org/wiki/Billie_Jean"
-  },
-  {
-   "id": "streams-60",
-   "label": "Seven",
-   "detail": "Jung Kook of BTS with Latto, 2023",
-   "value": 3138000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_Spotify_streaming_records&oldid=1384672377",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "Topped the charts in India, Malaysia and Singapore, and went to US number one",
-   "factSource": "https://en.wikipedia.org/wiki/Seven_(Jung_Kook_song)"
-  },
-  {
-   "id": "streams-61",
-   "label": "Hips Don't Lie",
-   "detail": "Shakira with Wyclef Jean, 2006",
-   "value": 2760000000,
-   "source": "https://kworb.net/spotify/artist/0EmeFodog0BfCgMzAIvKQp_songs.html",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "A reworking of Wyclef Jean's 2004 track Dance Like This",
-   "factSource": "https://en.wikipedia.org/wiki/Hips_Don%27t_Lie"
-  },
-  {
-   "id": "streams-62",
-   "label": "Dancing Queen",
-   "detail": "ABBA, 1976",
-   "value": 2170000000,
-   "source": "https://kworb.net/spotify/songs.html",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "ABBA's only US number one; it also topped the charts in 15 other countries",
-   "factSource": "https://en.wikipedia.org/wiki/Dancing_Queen"
-  },
-  {
-   "id": "streams-63",
-   "label": "Gasolina",
-   "detail": "Daddy Yankee, 2004",
-   "value": 1590000000,
-   "source": "https://kworb.net/spotify/songs.html",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "A singer called Glory sings its famous line, dame más gasolina, without credit",
-   "factSource": "https://en.wikipedia.org/wiki/Gasolina"
-  },
-  {
-   "id": "streams-64",
-   "label": "Mambo No. 5",
-   "detail": "Lou Bega, 1999",
-   "value": 922000000,
-   "source": "https://kworb.net/spotify/songs.html",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 2
-   },
-   "fact": "Samples a 1949 instrumental by Cuban musician Dámaso Pérez Prado",
-   "factSource": "https://en.wikipedia.org/wiki/Mambo_No._5"
-  },
-  {
-   "id": "streams-65",
-   "label": "Kesariya",
-   "detail": "Pritam and Arijit Singh, Bollywood film song, 2022",
-   "value": 725000000,
-   "source": "https://kworb.net/spotify/songs.html",
+   "id": "streams-143",
+   "label": "Lungi Dance",
+   "detail": "Yo Yo Honey Singh, Chennai Express, 2013",
+   "value": 83578422,
+   "source": "https://kworb.net/spotify/artist/7uIbLdzzSEqnX0Pkrb56cR_songs.html",
    "known": 3,
    "kr": {
     "in": 1,
     "eu": 3,
     "us": 3
    },
-   "fact": "In 2024 it became the first Indian song to pass 500 million Spotify streams",
-   "factSource": "https://en.wikipedia.org/wiki/Kesariya_(song)"
-  },
-  {
-   "id": "streams-66",
-   "label": "Jerusalema",
-   "detail": "Master KG with Nomcebo, South Africa, 2019",
-   "value": 533000000,
-   "source": "https://kworb.net/spotify/artist/523y9KSneKh6APd1hKxLuF_songs.html",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "fact": "Sung in Zulu, it went global in 2020 thanks to a viral dance challenge",
-   "factSource": "https://en.wikipedia.org/wiki/Jerusalema"
+   "fact": "Made as a tribute to the actor Rajinikanth",
+   "factSource": "https://en.wikipedia.org/wiki/Lungi_Dance"
   }
  ]
 }

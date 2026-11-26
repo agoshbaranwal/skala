@@ -8,13 +8,15 @@
  "format": {
   "sig": 3
  },
+ "scope": "Instagram, 26 Nov 2026",
+ "gap": 0.03,
  "cards": [
   {
    "id": "followers-1",
    "label": "Cristiano Ronaldo",
    "detail": "Portuguese footballer",
    "value": 679000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "source": "https://www.instagram.com/cristiano/",
    "known": 1,
    "kr": {
     "in": 1,
@@ -25,11 +27,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
   },
   {
-   "id": "followers-2",
+   "id": "followers-72",
    "label": "Lionel Messi",
    "detail": "Argentine footballer",
-   "value": 517000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 516000000,
+   "source": "https://www.instagram.com/leomessi/",
    "known": 1,
    "kr": {
     "in": 1,
@@ -40,11 +42,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Lionel_Messi"
   },
   {
-   "id": "followers-3",
+   "id": "followers-73",
    "label": "Selena Gomez",
    "detail": "American singer and actress",
-   "value": 402000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 400000000,
+   "source": "https://www.instagram.com/selenagomez/",
    "known": 1,
    "kr": {
     "in": 2,
@@ -55,11 +57,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Selena_Gomez"
   },
   {
-   "id": "followers-4",
+   "id": "followers-74",
    "label": "Dwayne Johnson",
    "detail": "Actor and wrestler known as The Rock",
-   "value": 380000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 378000000,
+   "source": "https://www.instagram.com/therock/",
    "known": 1,
    "kr": {
     "in": 1,
@@ -70,11 +72,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Dwayne_Johnson"
   },
   {
-   "id": "followers-5",
+   "id": "followers-75",
    "label": "Kim Kardashian",
    "detail": "American TV personality and skincare founder",
-   "value": 343000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 342000000,
+   "source": "https://www.instagram.com/kimkardashian/",
    "known": 1,
    "kr": {
     "in": 2,
@@ -85,11 +87,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Kim_Kardashian"
   },
   {
-   "id": "followers-6",
+   "id": "followers-76",
    "label": "Nike",
    "detail": "Sportswear brand",
-   "value": 290000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 289000000,
+   "source": "https://www.instagram.com/nike/",
    "known": 1,
    "kr": {
     "in": 1,
@@ -104,7 +106,7 @@
    "label": "Virat Kohli",
    "detail": "Indian cricket star",
    "value": 270000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "source": "https://www.instagram.com/virat.kohli/",
    "known": 1,
    "kr": {
     "in": 1,
@@ -115,11 +117,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Virat_Kohli"
   },
   {
-   "id": "followers-8",
+   "id": "followers-77",
    "label": "Neymar",
    "detail": "Brazilian footballer",
-   "value": 241000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 240000000,
+   "source": "https://www.instagram.com/neymarjr/",
    "known": 1,
    "kr": {
     "in": 2,
@@ -130,11 +132,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Neymar"
   },
   {
-   "id": "followers-9",
+   "id": "followers-78",
    "label": "Miley Cyrus",
    "detail": "American pop singer",
-   "value": 205000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 204000000,
+   "source": "https://www.instagram.com/miley/",
    "known": 1,
    "kr": {
     "in": 2,
@@ -149,7 +151,7 @@
    "label": "Real Madrid",
    "detail": "Spanish football club",
    "value": 182000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "source": "https://www.instagram.com/realmadrid/",
    "known": 1,
    "kr": {
     "in": 2,
@@ -160,11 +162,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Real_Madrid_CF"
   },
   {
-   "id": "followers-11",
+   "id": "followers-79",
    "label": "LeBron James",
    "detail": "American basketball player",
-   "value": 153000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 152000000,
+   "source": "https://www.instagram.com/kingjames/",
    "known": 1,
    "kr": {
     "in": 3,
@@ -175,11 +177,11 @@
    "factSource": "https://en.wikipedia.org/wiki/LeBron_James"
   },
   {
-   "id": "followers-12",
+   "id": "followers-80",
    "label": "Rihanna",
    "detail": "Barbadian singer and businesswoman",
-   "value": 145000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 144000000,
+   "source": "https://www.instagram.com/badgalriri/",
    "known": 1,
    "kr": {
     "in": 2,
@@ -190,11 +192,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Rihanna"
   },
   {
-   "id": "followers-13",
+   "id": "followers-81",
    "label": "Kylian Mbappé",
    "detail": "French footballer",
-   "value": 137000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 136000000,
+   "source": "https://www.instagram.com/k.mbappe/",
    "known": 1,
    "kr": {
     "in": 3,
@@ -209,7 +211,7 @@
    "label": "UEFA Champions League",
    "detail": "Europe's top club football competition",
    "value": 120000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "source": "https://www.instagram.com/championsleague/",
    "known": 2,
    "kr": {
     "in": 2,
@@ -225,7 +227,7 @@
    "label": "NASA",
    "detail": "US space agency",
    "value": 104000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "source": "https://www.instagram.com/nasa/",
    "known": 1,
    "kr": {
     "in": 1,
@@ -236,11 +238,11 @@
    "factSource": "https://en.wikipedia.org/wiki/NASA"
   },
   {
-   "id": "followers-16",
+   "id": "followers-82",
    "label": "MrBeast",
    "detail": "American YouTuber",
-   "value": 91100000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 91200000,
+   "source": "https://www.instagram.com/mrbeast/",
    "known": 1,
    "kr": {
     "in": 2,
@@ -251,11 +253,11 @@
    "factSource": "https://en.wikipedia.org/wiki/MrBeast"
   },
   {
-   "id": "followers-17",
+   "id": "followers-83",
    "label": "NBA",
    "detail": "North American basketball league",
-   "value": 87900000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 87600000,
+   "source": "https://www.instagram.com/nba/",
    "known": 2,
    "kr": {
     "in": 2,
@@ -267,11 +269,11 @@
    "as": "the NBA"
   },
   {
-   "id": "followers-18",
+   "id": "followers-84",
    "label": "BTS",
    "detail": "South Korean boy band",
-   "value": 80900000,
-   "source": "https://web.archive.org/web/20260711230343/https://socialblade.com/instagram/user/bts.bighitofficial",
+   "value": 81900000,
+   "source": "https://www.instagram.com/bts.bighitofficial/",
    "known": 1,
    "kr": {
     "in": 2,
@@ -282,11 +284,11 @@
    "factSource": "https://en.wikipedia.org/wiki/BTS"
   },
   {
-   "id": "followers-19",
+   "id": "followers-85",
    "label": "Khaby Lame",
    "detail": "Senegal-born Italian TikTok star",
-   "value": 78000000,
-   "source": "https://web.archive.org/web/20260711181145/https://socialblade.com/instagram/user/khaby00",
+   "value": 77600000,
+   "source": "https://www.instagram.com/khaby00/",
    "known": 2,
    "kr": {
     "in": 3,
@@ -297,11 +299,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Khaby_Lame"
   },
   {
-   "id": "followers-20",
+   "id": "followers-86",
    "label": "Karol G",
    "detail": "Colombian reggaeton singer",
-   "value": 70200000,
-   "source": "https://web.archive.org/web/20260806204153/https://socialblade.com/instagram/user/karolg",
+   "value": 70500000,
+   "source": "https://www.instagram.com/karolg/",
    "known": 3,
    "kr": {
     "in": 3,
@@ -312,11 +314,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Karol_G"
   },
   {
-   "id": "followers-21",
+   "id": "followers-87",
    "label": "FIFA World Cup",
    "detail": "Football's world championship",
-   "value": 65500000,
-   "source": "https://web.archive.org/web/20260706125427/https://socialblade.com/instagram/user/fifaworldcup",
+   "value": 67000000,
+   "source": "https://www.instagram.com/fifaworldcup/",
    "known": 1,
    "kr": {
     "in": 1,
@@ -332,7 +334,7 @@
    "label": "Zara",
    "detail": "Spanish fashion chain",
    "value": 61600000,
-   "source": "https://web.archive.org/web/20260806204153/https://socialblade.com/instagram/user/zara",
+   "source": "https://www.instagram.com/zara/",
    "known": 2,
    "kr": {
     "in": 2,
@@ -343,11 +345,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Zara_(retailer)"
   },
   {
-   "id": "followers-23",
+   "id": "followers-88",
    "label": "Leonardo DiCaprio",
    "detail": "American film actor",
-   "value": 59000000,
-   "source": "https://web.archive.org/web/20260711181145/https://socialblade.com/instagram/user/leonardodicaprio",
+   "value": 58300000,
+   "source": "https://www.instagram.com/leonardodicaprio/",
    "known": 1,
    "kr": {
     "in": 2,
@@ -358,11 +360,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Leonardo_DiCaprio"
   },
   {
-   "id": "followers-24",
+   "id": "followers-89",
    "label": "Hrithik Roshan",
    "detail": "Bollywood actor, star of the Krrish films",
-   "value": 49500000,
-   "source": "https://web.archive.org/web/20260204141918/https://socialblade.com/instagram/user/hrithikroshan",
+   "value": 48700000,
+   "source": "https://www.instagram.com/hrithikroshan/",
    "known": 3,
    "kr": {
     "in": 1,
@@ -373,11 +375,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Hrithik_Roshan"
   },
   {
-   "id": "followers-25",
+   "id": "followers-90",
    "label": "Ed Sheeran",
    "detail": "British singer-songwriter",
-   "value": 47300000,
-   "source": "https://web.archive.org/web/20260923172528/https://socialblade.com/instagram/user/teddysphotos",
+   "value": 46800000,
+   "source": "https://www.instagram.com/teddysphotos/",
    "known": 1,
    "kr": {
     "in": 2,
@@ -388,11 +390,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Ed_Sheeran"
   },
   {
-   "id": "followers-26",
+   "id": "followers-91",
    "label": "Lewis Hamilton",
    "detail": "British Formula 1 driver",
-   "value": 42400000,
-   "source": "https://www.wikidata.org/wiki/Q9673",
+   "value": 44600000,
+   "source": "https://www.instagram.com/lewishamilton/",
    "known": 2,
    "kr": {
     "in": 3,
@@ -403,11 +405,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Lewis_Hamilton"
   },
   {
-   "id": "followers-27",
+   "id": "followers-92",
    "label": "Charli D'Amelio",
    "detail": "American TikTok star and dancer",
-   "value": 40100000,
-   "source": "https://web.archive.org/web/20261015014954/https://socialblade.com/instagram/user/charlidamelio",
+   "value": 39800000,
+   "source": "https://www.instagram.com/charlidamelio/",
    "known": 3,
    "kr": {
     "in": 3,
@@ -418,11 +420,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Charli_D%27Amelio"
   },
   {
-   "id": "followers-28",
+   "id": "followers-93",
    "label": "Apple",
    "detail": "Maker of the iPhone",
-   "value": 36500000,
-   "source": "https://web.archive.org/web/20260331172603/https://socialblade.com/instagram/user/apple",
+   "value": 38100000,
+   "source": "https://www.instagram.com/apple/",
    "known": 1,
    "kr": {
     "in": 1,
@@ -433,11 +435,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Apple_Inc."
   },
   {
-   "id": "followers-29",
+   "id": "followers-94",
    "label": "Shaquille O'Neal",
    "detail": "Retired American basketball star",
-   "value": 35200000,
-   "source": "https://web.archive.org/web/20260923172528/https://socialblade.com/instagram/user/shaq",
+   "value": 34900000,
+   "source": "https://www.instagram.com/shaq/",
    "known": 2,
    "kr": {
     "in": 3,
@@ -452,7 +454,7 @@
    "label": "Hugh Jackman",
    "detail": "Australian actor, Wolverine in the X-Men films",
    "value": 33100000,
-   "source": "https://web.archive.org/web/20260803111731/https://socialblade.com/instagram/user/thehughjackman",
+   "source": "https://www.instagram.com/thehughjackman/",
    "known": 2,
    "kr": {
     "in": 2,
@@ -463,11 +465,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Hugh_Jackman"
   },
   {
-   "id": "followers-31",
+   "id": "followers-95",
    "label": "Al-Nassr",
    "detail": "Saudi club Cristiano Ronaldo plays for",
-   "value": 29900000,
-   "source": "https://web.archive.org/web/20260720210958/https://socialblade.com/instagram/user/alnassr",
+   "value": 30300000,
+   "source": "https://www.instagram.com/alnassr/",
    "known": 3,
    "kr": {
     "in": 3,
@@ -478,11 +480,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Al-Nassr_FC"
   },
   {
-   "id": "followers-32",
+   "id": "followers-96",
    "label": "Alicia Keys",
    "detail": "American singer and pianist",
-   "value": 27300000,
-   "source": "https://web.archive.org/web/20260803110320/https://socialblade.com/instagram/user/aliciakeys",
+   "value": 27100000,
+   "source": "https://www.instagram.com/aliciakeys/",
    "known": 2,
    "kr": {
     "in": 3,
@@ -493,11 +495,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Alicia_Keys"
   },
   {
-   "id": "followers-35",
+   "id": "followers-97",
    "label": "Rafael Nadal",
    "detail": "Spanish tennis great",
-   "value": 21200000,
-   "source": "https://www.wikidata.org/wiki/Q10132",
+   "value": 20900000,
+   "source": "https://www.instagram.com/rafaelnadal/",
    "known": 1,
    "kr": {
     "in": 2,
@@ -508,11 +510,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Rafael_Nadal"
   },
   {
-   "id": "followers-36",
+   "id": "followers-98",
    "label": "Gordon Ramsay",
    "detail": "British TV chef known for his temper",
-   "value": 19600000,
-   "source": "https://www.wikidata.org/wiki/Q15280",
+   "value": 19500000,
+   "source": "https://www.instagram.com/gordongram/",
    "known": 2,
    "kr": {
     "in": 3,
@@ -523,11 +525,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Gordon_Ramsay"
   },
   {
-   "id": "followers-37",
+   "id": "followers-99",
    "label": "Serena Williams",
    "detail": "American tennis great",
-   "value": 18100000,
-   "source": "https://www.wikidata.org/wiki/Q11459",
+   "value": 17700000,
+   "source": "https://www.instagram.com/serenawilliams/",
    "known": 1,
    "kr": {
     "in": 2,
@@ -538,11 +540,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Serena_Williams"
   },
   {
-   "id": "followers-38",
+   "id": "followers-100",
    "label": "Jack Black",
    "detail": "American actor, the voice of Kung Fu Panda",
-   "value": 16300000,
-   "source": "https://www.wikidata.org/wiki/Q483907",
+   "value": 16600000,
+   "source": "https://www.instagram.com/jackblack/",
    "known": 2,
    "kr": {
     "in": 3,
@@ -557,7 +559,7 @@
    "label": "Usain Bolt",
    "detail": "Jamaican sprinter",
    "value": 14000000,
-   "source": "https://www.wikidata.org/wiki/Q1189",
+   "source": "https://www.instagram.com/usainbolt/",
    "known": 1,
    "kr": {
     "in": 1,
@@ -572,7 +574,7 @@
    "label": "The Royal Family",
    "detail": "British monarchy's official account",
    "value": 13300000,
-   "source": "https://web.archive.org/web/20260803191313/https://socialblade.com/instagram/user/theroyalfamily",
+   "source": "https://www.instagram.com/theroyalfamily/",
    "known": 2,
    "kr": {
     "in": 2,
@@ -584,11 +586,11 @@
    "as": "the Royal Family"
   },
   {
-   "id": "followers-41",
+   "id": "followers-101",
    "label": "Simone Biles",
    "detail": "American gymnast",
-   "value": 12000000,
-   "source": "https://www.wikidata.org/wiki/Q7520267",
+   "value": 11700000,
+   "source": "https://www.instagram.com/simonebiles/",
    "known": 2,
    "kr": {
     "in": 3,
@@ -599,11 +601,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Simone_Biles"
   },
   {
-   "id": "followers-42",
+   "id": "followers-102",
    "label": "Jamie Oliver",
    "detail": "British cookbook author and TV cook",
-   "value": 10700000,
-   "source": "https://web.archive.org/web/20260503184048/https://socialblade.com/instagram/user/jamieoliver",
+   "value": 10400000,
+   "source": "https://www.instagram.com/jamieoliver/",
    "known": 3,
    "kr": {
     "in": 3,
@@ -614,11 +616,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Jamie_Oliver"
   },
   {
-   "id": "followers-43",
+   "id": "followers-103",
    "label": "Trevor Noah",
    "detail": "South African comedian, ex-host of The Daily Show",
-   "value": 9810000,
-   "source": "https://web.archive.org/web/20260803110953/https://socialblade.com/instagram/user/trevornoah",
+   "value": 9900000,
+   "source": "https://www.instagram.com/trevornoah/",
    "known": 2,
    "kr": {
     "in": 3,
@@ -629,11 +631,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Trevor_Noah"
   },
   {
-   "id": "followers-44",
+   "id": "followers-104",
    "label": "Lacoste",
    "detail": "French brand with the crocodile logo",
-   "value": 8800000,
-   "source": "https://www.wikidata.org/wiki/Q309031",
+   "value": 8900000,
+   "source": "https://www.instagram.com/lacoste/",
    "known": 2,
    "kr": {
     "in": 2,
@@ -644,11 +646,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Lacoste"
   },
   {
-   "id": "followers-45",
+   "id": "followers-105",
    "label": "T-Series",
    "detail": "India's biggest music label",
-   "value": 8490000,
-   "source": "https://web.archive.org/web/20260404155528/https://socialblade.com/instagram/user/tseries.official",
+   "value": 8300000,
+   "source": "https://www.instagram.com/tseries.official/",
    "known": 3,
    "kr": {
     "in": 1,
@@ -659,11 +661,11 @@
    "factSource": "https://en.wikipedia.org/wiki/T-Series_(company)"
   },
   {
-   "id": "followers-46",
+   "id": "followers-106",
    "label": "Fernando Alonso",
    "detail": "Spanish two-time Formula 1 champion",
-   "value": 7900000,
-   "source": "https://www.wikidata.org/wiki/Q10514",
+   "value": 7800000,
+   "source": "https://www.instagram.com/fernandoalo_oficial/",
    "known": 3,
    "kr": {
     "in": 3,
@@ -674,11 +676,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Fernando_Alonso"
   },
   {
-   "id": "followers-47",
+   "id": "followers-107",
    "label": "Museum of Modern Art",
    "detail": "Art museum in New York",
-   "value": 6000000,
-   "source": "https://www.wikidata.org/wiki/Q188740",
+   "value": 6100000,
+   "source": "https://www.instagram.com/themuseumofmodernart/",
    "known": 3,
    "kr": {
     "in": 3,
@@ -690,11 +692,11 @@
    "as": "the Museum of Modern Art"
   },
   {
-   "id": "followers-48",
+   "id": "followers-108",
    "label": "Louvre Museum",
    "detail": "Paris museum, home of the Mona Lisa",
-   "value": 5200000,
-   "source": "https://www.wikidata.org/wiki/Q19675",
+   "value": 5300000,
+   "source": "https://www.instagram.com/museelouvre/",
    "known": 2,
    "kr": {
     "in": 3,
@@ -706,11 +708,11 @@
    "as": "the Louvre Museum"
   },
   {
-   "id": "followers-50",
+   "id": "followers-109",
    "label": "Tokyo Disney Resort",
    "detail": "Theme park resort in Japan",
-   "value": 4240000,
-   "source": "https://www.wikidata.org/wiki/Q605492",
+   "value": 4400000,
+   "source": "https://www.instagram.com/tokyodisneyresort_official/",
    "known": 3,
    "kr": {
     "in": 3,
@@ -721,11 +723,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Tokyo_Disney_Resort"
   },
   {
-   "id": "followers-52",
+   "id": "followers-110",
    "label": "Lindsey Vonn",
    "detail": "American ski racing champion",
-   "value": 3600000,
-   "source": "https://www.wikidata.org/wiki/Q10068",
+   "value": 3500000,
+   "source": "https://www.instagram.com/lindseyvonn/",
    "known": 3,
    "kr": {
     "in": 3,
@@ -736,11 +738,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Lindsey_Vonn"
   },
   {
-   "id": "followers-53",
+   "id": "followers-111",
    "label": "Coca-Cola",
    "detail": "Soft drink brand",
-   "value": 3280000,
-   "source": "https://web.archive.org/web/20260521151111/https://socialblade.com/instagram/user/cocacola",
+   "value": 3300000,
+   "source": "https://www.instagram.com/cocacola/",
    "known": 1,
    "kr": {
     "in": 1,
@@ -751,11 +753,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Coca-Cola"
   },
   {
-   "id": "followers-54",
+   "id": "followers-112",
    "label": "Sporting CP",
    "detail": "Lisbon club where Cristiano Ronaldo began",
-   "value": 2960000,
-   "source": "https://web.archive.org/web/20261005130345/https://socialblade.com/instagram/user/sportingcp",
+   "value": 2900000,
+   "source": "https://www.instagram.com/sportingcp/",
    "known": 3,
    "kr": {
     "in": 3,
@@ -766,11 +768,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Sporting_CP"
   },
   {
-   "id": "followers-57",
+   "id": "followers-113",
    "label": "Ryanair",
    "detail": "Irish budget airline",
-   "value": 1870000,
-   "source": "https://web.archive.org/web/20260225102904/https://socialblade.com/instagram/user/ryanair",
+   "value": 1900000,
+   "source": "https://www.instagram.com/ryanair/",
    "known": 3,
    "kr": {
     "in": 3,
@@ -781,11 +783,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Ryanair"
   },
   {
-   "id": "followers-58",
+   "id": "followers-114",
    "label": "Gukesh Dommaraju",
    "detail": "Indian chess grandmaster",
-   "value": 1700000,
-   "source": "https://www.wikidata.org/wiki/Q56026072",
+   "value": 1600000,
+   "source": "https://www.instagram.com/gukesh.official/",
    "known": 3,
    "kr": {
     "in": 2,
@@ -796,11 +798,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Gukesh_Dommaraju"
   },
   {
-   "id": "followers-60",
+   "id": "followers-115",
    "label": "UAE Team Emirates",
    "detail": "Emirati pro road cycling team",
-   "value": 1020000,
-   "source": "https://web.archive.org/web/20260422105241/https://socialblade.com/instagram/user/uae_team_emirates",
+   "value": 1000000,
+   "source": "https://www.instagram.com/uae_team_emirates/",
    "known": 3,
    "kr": {
     "in": 3,
@@ -811,11 +813,11 @@
    "factSource": "https://en.wikipedia.org/wiki/UAE_Team_Emirates_XRG"
   },
   {
-   "id": "followers-61",
+   "id": "followers-116",
    "label": "Instagram",
    "detail": "The app's own official account",
-   "value": 686000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 684000000,
+   "source": "https://www.instagram.com/instagram/",
    "known": 1,
    "kr": {
     "in": 1,
@@ -826,11 +828,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Instagram"
   },
   {
-   "id": "followers-62",
+   "id": "followers-117",
    "label": "Taylor Swift",
    "detail": "American singer-songwriter",
-   "value": 272000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 270000000,
+   "source": "https://www.instagram.com/taylorswift/",
    "known": 1,
    "kr": {
     "in": 2,
@@ -841,11 +843,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Taylor_Swift"
   },
   {
-   "id": "followers-63",
+   "id": "followers-118",
    "label": "Justin Bieber",
    "detail": "Canadian pop singer",
-   "value": 285000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 284000000,
+   "source": "https://www.instagram.com/lilbieber/",
    "known": 1,
    "kr": {
     "in": 1,
@@ -856,11 +858,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Justin_Bieber"
   },
   {
-   "id": "followers-64",
+   "id": "followers-119",
    "label": "National Geographic",
    "detail": "Nature and travel magazine with a yellow border",
-   "value": 268000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 267000000,
+   "source": "https://www.instagram.com/natgeo/",
    "known": 2,
    "kr": {
     "in": 1,
@@ -871,11 +873,11 @@
    "factSource": "https://en.wikipedia.org/wiki/National_Geographic"
   },
   {
-   "id": "followers-65",
+   "id": "followers-120",
    "label": "Zendaya",
    "detail": "American actress, MJ in the Spider-Man films",
-   "value": 178000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 177000000,
+   "source": "https://www.instagram.com/zendaya/",
    "known": 2,
    "kr": {
     "in": 3,
@@ -890,7 +892,7 @@
    "label": "FC Barcelona",
    "detail": "Catalan football club, Real Madrid's rival",
    "value": 149000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "source": "https://www.instagram.com/fcbarcelona/",
    "known": 1,
    "kr": {
     "in": 2,
@@ -905,7 +907,7 @@
    "label": "Lisa (Blackpink)",
    "detail": "Thai rapper in the K-pop girl group Blackpink",
    "value": 105000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "source": "https://www.instagram.com/lalalalisa_m/",
    "known": 3,
    "kr": {
     "in": 3,
@@ -916,11 +918,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Lisa_(rapper)"
   },
   {
-   "id": "followers-68",
+   "id": "followers-121",
    "label": "Shakira",
    "detail": "Colombian singer of Hips Don't Lie",
-   "value": 103000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 102000000,
+   "source": "https://www.instagram.com/shakira/",
    "known": 1,
    "kr": {
     "in": 2,
@@ -931,11 +933,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Shakira"
   },
   {
-   "id": "followers-69",
+   "id": "followers-122",
    "label": "Priyanka Chopra",
    "detail": "Indian actress and singer",
-   "value": 92700000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 92500000,
+   "source": "https://www.instagram.com/priyankachopra/",
    "known": 2,
    "kr": {
     "in": 1,
@@ -946,11 +948,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Priyanka_Chopra"
   },
   {
-   "id": "followers-70",
+   "id": "followers-123",
    "label": "David Beckham",
    "detail": "English football star, ex-Manchester United",
-   "value": 87600000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 87200000,
+   "source": "https://www.instagram.com/davidbeckham/",
    "known": 1,
    "kr": {
     "in": 2,
@@ -961,11 +963,11 @@
    "factSource": "https://en.wikipedia.org/wiki/David_Beckham"
   },
   {
-   "id": "followers-71",
+   "id": "followers-124",
    "label": "Alia Bhatt",
    "detail": "Bollywood actress",
-   "value": 85100000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+   "value": 85000000,
+   "source": "https://www.instagram.com/aliaabhatt/",
    "known": 3,
    "kr": {
     "in": 1,
@@ -974,6 +976,247 @@
    },
    "fact": "Made her acting debut as a child, in the 1999 thriller Sangharsh",
    "factSource": "https://en.wikipedia.org/wiki/Alia_Bhatt"
+  },
+  {
+   "id": "followers-125",
+   "label": "MS Dhoni",
+   "detail": "Former India cricket captain",
+   "value": 50600000,
+   "source": "https://www.instagram.com/mahi7781/",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The only captain to win three different ICC limited-overs trophies",
+   "factSource": "https://en.wikipedia.org/wiki/MS_Dhoni"
+  },
+  {
+   "id": "followers-126",
+   "label": "Rohit Sharma",
+   "detail": "Indian batter and former India captain",
+   "value": 45900000,
+   "source": "https://www.instagram.com/rohitsharma45/",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Holds the highest ODI score, 264, and is the only one with three ODI doubles",
+   "factSource": "https://en.wikipedia.org/wiki/Rohit_Sharma"
+  },
+  {
+   "id": "followers-127",
+   "label": "Hardik Pandya",
+   "detail": "Indian cricket all-rounder",
+   "value": 44400000,
+   "source": "https://www.instagram.com/hardikpandya93/",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Led Gujarat Titans to the IPL title in 2022, the team's first season",
+   "factSource": "https://en.wikipedia.org/wiki/Hardik_Pandya"
+  },
+  {
+   "id": "followers-128",
+   "label": "Sachin Tendulkar",
+   "detail": "Indian batting great, the Little Master",
+   "value": 51500000,
+   "source": "https://www.instagram.com/sachintendulkar/",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The only batter to have scored 100 international centuries",
+   "factSource": "https://en.wikipedia.org/wiki/Sachin_Tendulkar"
+  },
+  {
+   "id": "followers-129",
+   "label": "Salman Khan",
+   "detail": "Bollywood star of Dabangg and the Tiger films",
+   "value": 72700000,
+   "source": "https://www.instagram.com/beingsalmankhan/",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Has hosted the reality show Bigg Boss since its fourth season, in 2010",
+   "factSource": "https://en.wikipedia.org/wiki/Salman_Khan"
+  },
+  {
+   "id": "followers-130",
+   "label": "Katrina Kaif",
+   "detail": "Bollywood actress, star of the Tiger films",
+   "value": 78500000,
+   "source": "https://www.instagram.com/katrinakaif/",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Won a beauty contest in Hawaii at 14, which led to her first modelling job",
+   "factSource": "https://en.wikipedia.org/wiki/Katrina_Kaif"
+  },
+  {
+   "id": "followers-131",
+   "label": "Akshay Kumar",
+   "detail": "Bollywood action and comedy star",
+   "value": 64400000,
+   "source": "https://www.instagram.com/akshaykumar/",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Learned Muay Thai in Bangkok, where he also worked as a chef and waiter",
+   "factSource": "https://en.wikipedia.org/wiki/Akshay_Kumar"
+  },
+  {
+   "id": "followers-132",
+   "label": "Neha Kakkar",
+   "detail": "Indian pop and film singer",
+   "value": 75600000,
+   "source": "https://www.instagram.com/nehakakkar/",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Took part in the second season of Indian Idol and went out early",
+   "factSource": "https://en.wikipedia.org/wiki/Neha_Kakkar"
+  },
+  {
+   "id": "followers-133",
+   "label": "Indian cricket team",
+   "detail": "India's national cricket team account",
+   "value": 38800000,
+   "source": "https://www.instagram.com/indiancricketteam/",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Won the World Cup in 1983 and 2011; its first Test was at Lord's in 1932",
+   "factSource": "https://en.wikipedia.org/wiki/India_national_cricket_team",
+   "as": "the Indian cricket team"
+  },
+  {
+   "id": "followers-134",
+   "label": "Amitabh Bachchan",
+   "detail": "Bollywood legend, star of Sholay and Deewaar",
+   "value": 36100000,
+   "source": "https://www.instagram.com/amitabhbachchan/",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Hosted the first season of the quiz show Kaun Banega Crorepati, in 2000",
+   "factSource": "https://en.wikipedia.org/wiki/Amitabh_Bachchan"
+  },
+  {
+   "id": "followers-135",
+   "label": "FC Bayern Munich",
+   "detail": "German football club",
+   "value": 46100000,
+   "source": "https://www.instagram.com/fcbayern/",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "fact": "Has won a record 35 German league titles",
+   "factSource": "https://en.wikipedia.org/wiki/FC_Bayern_Munich"
+  },
+  {
+   "id": "followers-136",
+   "label": "Erling Haaland",
+   "detail": "Norwegian striker at Manchester City",
+   "value": 76300000,
+   "source": "https://www.instagram.com/erling/",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "fact": "Scored 36 Premier League goals in 2022–23, a record for one season",
+   "factSource": "https://en.wikipedia.org/wiki/Erling_Haaland"
+  },
+  {
+   "id": "followers-137",
+   "label": "Lamine Yamal",
+   "detail": "Spanish winger at FC Barcelona",
+   "value": 59600000,
+   "source": "https://www.instagram.com/lamineyamal/",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "Became the youngest scorer in European Championship history at Euro 2024",
+   "factSource": "https://en.wikipedia.org/wiki/Lamine_Yamal"
+  },
+  {
+   "id": "followers-138",
+   "label": "Porsche",
+   "detail": "German sports car maker",
+   "value": 33700000,
+   "source": "https://www.instagram.com/porsche/",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its 911 sports car has been built since 1964, now in its eighth generation",
+   "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
+  },
+  {
+   "id": "followers-139",
+   "label": "Ferrari",
+   "detail": "Italian sports car maker",
+   "value": 32300000,
+   "source": "https://www.instagram.com/ferrari/",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its Formula One team is the oldest in the series and the most successful",
+   "factSource": "https://en.wikipedia.org/wiki/Ferrari"
+  },
+  {
+   "id": "followers-140",
+   "label": "IKEA",
+   "detail": "Swedish flat-pack furniture store",
+   "value": 1800000,
+   "source": "https://www.instagram.com/ikea/",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "The name joins its founder's initials with his family farm and home village",
+   "factSource": "https://en.wikipedia.org/wiki/IKEA"
   }
  ]
 }

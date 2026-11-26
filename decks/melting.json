@@ -5,12 +5,12 @@
  "property": "Melts at",
  "top": "Highest",
  "bottom": "Lowest",
- "dailyUntil": "2026-11-10",
  "format": {
   "suffix": " °C",
   "sig": 4,
   "compactFrom": null
  },
+ "dailyUntil": "2026-11-10",
  "cards": [
   {
    "id": "melting-1",
@@ -72,6 +72,8 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "It's named after Tantalus, a figure from Greek myth",
+   "factSource": "https://en.wikipedia.org/wiki/Tantalum",
    "as": "tantalum"
   },
   {
@@ -390,6 +392,8 @@
     "eu": 1,
     "us": 1
    },
+   "fact": "It's harder than lead, but can still be cut with a knife",
+   "factSource": "https://en.wikipedia.org/wiki/Calcium",
    "as": "calcium"
   },
   {
@@ -451,6 +455,8 @@
     "eu": 1,
     "us": 1
    },
+   "fact": "It's part of chlorophyll, the green pigment in plants",
+   "factSource": "https://en.wikipedia.org/wiki/Magnesium",
    "as": "magnesium"
   },
   {
@@ -481,6 +487,8 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "Egyptians wore it as eye make-up over 5,000 years ago",
+   "factSource": "https://en.wikipedia.org/wiki/Antimony",
    "as": "antimony"
   },
   {
@@ -527,6 +535,8 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "It gives painters their brightest yellows, oranges and reds",
+   "factSource": "https://en.wikipedia.org/wiki/Cadmium",
    "as": "cadmium"
   },
   {
@@ -541,6 +551,8 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "It swells as it freezes, which made it useful in printing type",
+   "factSource": "https://en.wikipedia.org/wiki/Bismuth",
    "as": "bismuth"
   },
   {
@@ -651,6 +663,8 @@
     "eu": 2,
     "us": 2
    },
+   "fact": "Its vapour forms dark crystals again on cold surfaces",
+   "factSource": "https://en.wikipedia.org/wiki/Iodine",
    "as": "iodine"
   },
   {
@@ -665,23 +679,9 @@
     "eu": 1,
     "us": 1
    },
+   "fact": "It turns flames an intense yellow",
+   "factSource": "https://en.wikipedia.org/wiki/Sodium",
    "as": "sodium"
-  },
-  {
-   "id": "melting-43",
-   "label": "Beeswax",
-   "detail": "Wax that bees build honeycomb from",
-   "value": 63,
-   "source": "https://en.wikipedia.org/wiki/Beeswax",
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Bees make it to build the honeycomb",
-   "factSource": "https://en.wikipedia.org/wiki/Beeswax",
-   "as": "beeswax"
   },
   {
    "id": "melting-44",
@@ -870,6 +870,8 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "Squeezed hard enough, xenon turns into a metal",
+   "factSource": "https://en.wikipedia.org/wiki/Xenon",
    "as": "xenon"
   },
   {
@@ -884,6 +886,8 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "From 1960 to 1983 the metre was defined by krypton's light",
+   "factSource": "https://en.wikipedia.org/wiki/Krypton",
    "as": "krypton"
   },
   {
@@ -898,6 +902,8 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "It's the third most common gas in the air",
+   "factSource": "https://en.wikipedia.org/wiki/Argon",
    "as": "argon"
   },
   {
@@ -979,6 +985,67 @@
    "fact": "The most abundant element in the universe",
    "factSource": "https://en.wikipedia.org/wiki/Hydrogen",
    "as": "hydrogen"
+  },
+  {
+   "id": "melting-63",
+   "label": "Aluminium",
+   "detail": "Light metal of drink cans and kitchen foil",
+   "value": 660.32,
+   "source": "https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "It's the most common metal in Earth's crust",
+   "factSource": "https://en.wikipedia.org/wiki/Aluminium",
+   "as": "aluminium"
+  },
+  {
+   "id": "melting-64",
+   "label": "Aspirin",
+   "detail": "Everyday pill for pain, fever and swelling",
+   "value": 135,
+   "source": "https://en.wikipedia.org/wiki/Aspirin",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Bayer named it Aspirin in 1899 and sold it around the world",
+   "as": "aspirin"
+  },
+  {
+   "id": "melting-65",
+   "label": "Paracetamol (acetaminophen)",
+   "detail": "Fever pill sold as Crocin, Panadol and Tylenol",
+   "value": 169,
+   "source": "https://en.wikipedia.org/wiki/Paracetamol",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "It's the most used medicine for pain and fever in the US and Europe",
+   "as": "paracetamol"
+  },
+  {
+   "id": "melting-66",
+   "label": "Mothballs (naphthalene)",
+   "detail": "White balls that keep moths out of clothes",
+   "value": 80.22,
+   "source": "https://en.wikipedia.org/wiki/Naphthalene",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "Magnolias and some deer make tiny amounts of it too",
+   "as": "a mothball"
   }
  ]
 }

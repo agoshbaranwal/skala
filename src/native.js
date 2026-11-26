@@ -45,9 +45,9 @@
     },
     save: function (key, value) { if (on && P.Preferences) P.Preferences.set({ key: key, value: value }).catch(() => {}); },
     drop: function (key) { if (on && P.Preferences) P.Preferences.remove({ key: key }).catch(() => {}); },
-    buzz: function (pattern) {
+    buzz: function (pattern, meaning) {
       if (!on || !P.Haptics) return false;
-      const kind = Array.isArray(pattern) ? "ERROR" : pattern >= 18 ? "SUCCESS" : null;
+      const kind = meaning === "success" ? "SUCCESS" : meaning === "error" ? "ERROR" : Array.isArray(pattern) ? "ERROR" : pattern >= 18 ? "SUCCESS" : null;
       if (kind) P.Haptics.notification({ type: kind }).catch(() => {});
       else P.Haptics.impact({ style: pattern >= 12 ? "MEDIUM" : "LIGHT" }).catch(() => {});
       return true;

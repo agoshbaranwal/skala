@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { extract } from "./i18n-keys.mjs";
+import { langsFor } from "./i18n-places.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 process.chdir(ROOT);
@@ -18,6 +19,7 @@ const holes = (s) => (String(s).match(/\{\w+\}/g) || []).sort().join(",");
 const load = (l) => JSON.parse(fs.readFileSync("i18n/" + l + ".json", "utf8"));
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 const redo = new Set((arg("--cards") || "").split(",").filter(Boolean));
+const heads = new Set((arg("--heads") || "").split(",").filter(Boolean));
 // The English sentences a category's tiles are compared with, built the way the game builds them (src/ui.js, sayLines).
 const SAY = (() => { const src = fs.readFileSync("src/ui.js", "utf8"), i = src.indexOf("const SAY = {"), j = src.indexOf("\n  };", i); return Function("return " + src.slice(i + 12, j + 4))(); })();
 const english = (id) => { const s = SAY[id] || {}; return {
@@ -41,9 +43,14 @@ if (!process.argv.includes("--merge")) {
     for (const k of keys) if (d.ui[k.key] === undefined || d.ui[k.key] === "") out.ui[k.key] = { en: k.key.split("@@")[0], kind: k.kind, where: k.note || k.file || "" };
     for (const deck of decks) {
       if (only.length && !only.includes(deck.id)) continue;
+      if (langsFor(deck, LANGS).indexOf(lang) < 0) continue; // Round 26: a category for some places, in their languages
       const have = d.decks[deck.id], cards = {};
-      for (const c of deck.cards) if (!have || !have.cards || !have.cards[c.id] || redo.has(c.id)) cards[c.id] = { label: c.label, detail: c.detail || "", fact: c.fact || "", as: c.as || c.label };
-      if (!have || Object.keys(cards).length) out.decks[deck.id] = Object.assign(have ? {} : { name: deck.name, top: deck.top, bottom: deck.bottom, property: deck.property, range: deck.top + " to " + deck.bottom.toLowerCase() }, have || !deck.scope ? {} : { scope: deck.scope }, { cards: cards });
+      // A tile missing, named for redoing, or given a fact since it was translated (Round 26: facts added to old tiles).
+      for (const c of deck.cards) if (!have || !have.cards || !have.cards[c.id] || redo.has(c.id) || (c.fact && !have.cards[c.id][2])) cards[c.id] = { label: c.label, detail: c.detail || "", fact: c.fact || "", as: c.as || c.label };
+      // A category's own words: when it's new, or named with --heads (its English changed: Round 26's F1 podiums); its scope
+      // line when it has none yet or is named with --heads.
+      const head = !have || heads.has(deck.id), scope = deck.scope && (head || !have.scope);
+      if (head || scope || Object.keys(cards).length) out.decks[deck.id] = Object.assign(head ? { name: deck.name, top: deck.top, bottom: deck.bottom, property: deck.property, range: deck.top + " to " + deck.bottom.toLowerCase() } : {}, scope ? { scope: deck.scope } : {}, { cards: cards });
       if (!d.say[deck.id]) out.say[deck.id] = english(deck.id);
     }
     const n = Object.keys(out.ui).length + Object.values(out.decks).reduce((s, x) => s + Object.keys(x.cards).length, 0) + Object.keys(out.say).length;

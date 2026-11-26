@@ -88,7 +88,18 @@
     mvviews: ["#263238", "#FF5252", "#FFFFFF", "dots"],
     pokemon: ["#F9A825", "#17122B", "#FFFFFF", "dots"],
     tours: ["#3949AB", "#FFD23F", "#FFFFFF", "dots"],
-    ytsubs: ["#D32F2F", "#FFFFFF", "#FFD23F", "dots"]
+    ytsubs: ["#D32F2F", "#FFFFFF", "#FFD23F", "dots"],
+    // Round 26: categories for where you are.
+    grounds: ["#1B5E20", "#FFFFFF", "#FFD23F", "stripes"], uclfinals: ["#0D1B4C", "#FFFFFF", "#7FD1FF", "stars"],
+    eurovision: ["#6A1B9A", "#FFFFFF", "#FFD23F", "rays"], tvuk: ["#1E3A8A", "#FFFFFF", "#EF4444", "grid"], tvde: ["#1F2937", "#FFFFFF", "#FACC15", "grid"],
+    islands: ["#0E7490", "#FEF3C7", "#FFD23F", "waves"], airports: ["#2563EB", "#FFFFFF", "#FFD23F", "dots"],
+    citiesde: ["#374151", "#FFFFFF", "#FACC15", "grid"], citieses: ["#B91C1C", "#FFFFFF", "#FACC15", "grid"], citiesfr: ["#1E40AF", "#FFFFFF", "#EF4444", "grid"],
+    citiesit: ["#15803D", "#FFFFFF", "#FCA5A5", "grid"], citiesnl: ["#C2410C", "#FFFFFF", "#BFDBFE", "grid"], citiesin: ["#C2410C", "#FFFFFF", "#BBF7D0", "grid"],
+    pricesde: ["#0E7490", "#FFFFFF", "#FFD23F", "stripes"], priceses: ["#9D174D", "#FFFFFF", "#FFD23F", "stripes"], pricesgb: ["#7C2D12", "#FFFFFF", "#FFD23F", "stripes"],
+    pricein: ["#0F766E", "#FFFFFF", "#FFD23F", "stripes"], carbike: ["#991B1B", "#FFFFFF", "#FFD23F", "checks"], hillstations: ["#166534", "#FFFFFF", "#BBF7D0", "zig"],
+    tallin: ["#6D28D9", "#FFFFFF", "#FFD23F", "grid"], landmarksin: ["#9A3412", "#FFF7ED", "#FFD23F", "zig"], brandsin: ["#1D4ED8", "#FFFFFF", "#FDBA74", "dots"],
+    brandsde: ["#18181B", "#FFFFFF", "#EF4444", "dots"], tvepisodes: ["#7E22CE", "#FFFFFF", "#FDE047", "grid"], trains: ["#1E3A8A", "#FFFFFF", "#F59E0B", "stripes"],
+    wickets: ["#065F46", "#FFE0A3", "#E53935", "grid"]
   };
   Object.keys(ICONS).forEach((k) => { A[k] = ICONS[k].replace('transform="scale(.25)"', 'transform="translate(12.16 12.16) scale(.155)"'); });
   function skin(id) {

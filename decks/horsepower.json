@@ -5,26 +5,13 @@
  "property": "Power",
  "top": "Most powerful",
  "bottom": "Least powerful",
- "dailyUntil": "2026-11-10",
  "format": {
   "suffix": " hp",
   "compactFrom": 1000000
  },
+ "scope": "Peak power, all engines together",
+ "dailyUntil": "2026-11-10",
  "cards": [
-  {
-   "id": "horsepower-1",
-   "label": "Benz Patent-Motorwagen",
-   "detail": "The first true petrol car, built in Germany",
-   "value": 1,
-   "source": "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen",
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 2
-   },
-   "as": "the Benz Patent-Motorwagen"
-  },
   {
    "id": "horsepower-2",
    "label": "Original Vespa scooter",
@@ -795,8 +782,8 @@
   },
   {
    "id": "horsepower-56",
-   "label": "Emma Mærsk",
-   "detail": "Giant container ship's single main engine",
+   "label": "Emma Mærsk's engine",
+   "detail": "The giant container ship's main diesel",
    "value": 107390,
    "source": "https://en.wikipedia.org/wiki/Emma_M%C3%A6rsk",
    "known": 3,
@@ -849,6 +836,456 @@
    "fact": "They could be throttled from 67% to 109% in one-percent steps",
    "factSource": "https://en.wikipedia.org/wiki/Space_Shuttle_main_engines",
    "as": "the Space Shuttle main engines"
+  },
+  {
+   "id": "horsepower-60",
+   "label": "Benz Patent-Motorwagen",
+   "detail": "The first true petrol car, built in Germany",
+   "value": 0.67,
+   "source": "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "On Bertha Benz's long drive, a cobbler sold her new leather brake pads",
+   "calc": "2/3 bhp (0.50 kW) in the infobox; later tests measured 0.9 hp",
+   "as": "the Benz Patent-Motorwagen"
+  },
+  {
+   "id": "horsepower-61",
+   "label": "Bajaj Pulsar",
+   "detail": "The 150 cc version of India's sporty bike",
+   "value": 13.8,
+   "source": "https://www.bajajauto.com/bikes/pulsar/pulsar-150",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Bajaj had sold more than ten million Pulsars by 2018",
+   "factSource": "https://en.wikipedia.org/wiki/Bajaj_Pulsar",
+   "calc": "14 PS x 0.986",
+   "as": "a Bajaj Pulsar"
+  },
+  {
+   "id": "horsepower-62",
+   "label": "Hindustan Ambassador",
+   "detail": "India's classic car, with its 1959 petrol engine",
+   "value": 55,
+   "source": "https://en.wikipedia.org/wiki/Hindustan_Ambassador",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its maker was the only factory in the world making old Bedford truck parts",
+   "calc": "55 bhp (41 kW)",
+   "as": "a Hindustan Ambassador"
+  },
+  {
+   "id": "horsepower-63",
+   "label": "Vande Bharat Express",
+   "detail": "India's fast electric train, 16 cars",
+   "value": 9010,
+   "source": "https://en.wikipedia.org/wiki/Vande_Bharat_(trainset)",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its underframe gear is built to survive floods up to 400 mm deep",
+   "calc": "6,720 kW (9,010 hp), 16-car set",
+   "as": "a Vande Bharat Express"
+  },
+  {
+   "id": "horsepower-64",
+   "label": "Maruti Suzuki Swift",
+   "detail": "Small family hatchback, today's model",
+   "value": 80.5,
+   "source": "https://www.marutisuzuki.com/arena/swift",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "In India its price starts at ₹5.84 lakh",
+   "calc": "60 kW x 1.341",
+   "as": "a Maruti Suzuki Swift"
+  },
+  {
+   "id": "horsepower-65",
+   "label": "Toyota Fortuner",
+   "detail": "Big seven-seat SUV, with its 2.7-litre petrol",
+   "value": 164,
+   "source": "https://en.wikipedia.org/wiki/Toyota_Fortuner",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It's too tall for some car parks in Singapore",
+   "calc": "122 kW (164 hp)",
+   "as": "a Toyota Fortuner"
+  },
+  {
+   "id": "horsepower-66",
+   "label": "Tata Nexon EV Max",
+   "detail": "Indian electric SUV, long-range version",
+   "value": 143,
+   "source": "https://en.wikipedia.org/wiki/Tata_Nexon",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The Nexon was the first car sold in India to get five stars for adults",
+   "calc": "106.64 kW (143 hp)",
+   "as": "a Tata Nexon EV Max"
+  },
+  {
+   "id": "horsepower-67",
+   "label": "Toyota Innova Crysta",
+   "detail": "Family people carrier, with its 2.4 diesel",
+   "value": 148,
+   "source": "https://en.wikipedia.org/wiki/Toyota_Innova",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "This model shared only about 5% of its parts with the one before",
+   "calc": "110 kW (148 hp)",
+   "as": "a Toyota Innova Crysta"
+  },
+  {
+   "id": "horsepower-68",
+   "label": "Royal Enfield Classic",
+   "detail": "The 350 cc retro bike, today's model",
+   "value": 19.9,
+   "source": "https://www.royalenfield.com/in/en/motorcycles/classic-350/",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its look comes from the G2 Bullet, first built in 1948",
+   "factSource": "https://en.wikipedia.org/wiki/Royal_Enfield_Classic",
+   "calc": "14.87 kW x 1.341",
+   "as": "a Royal Enfield Classic"
+  },
+  {
+   "id": "horsepower-69",
+   "label": "Mahindra Scorpio-N",
+   "detail": "Indian SUV, with its strongest diesel",
+   "value": 172,
+   "source": "https://en.wikipedia.org/wiki/Mahindra_Scorpio-N",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Four-wheel drive comes only with its diesel engines",
+   "calc": "128 kW (172 hp), high-tune 2.2 diesel",
+   "as": "a Mahindra Scorpio-N"
+  },
+  {
+   "id": "horsepower-70",
+   "label": "TVS Apache",
+   "detail": "Indian sports commuter, the 160 cc four-valve",
+   "value": 17.3,
+   "source": "https://www.tvsmotor.com/tvs-apache/rtr-160-4v",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "In its Urban and Rain modes it gives only 15.64 PS",
+   "calc": "12.91 kW x 1.341 (Sport mode)",
+   "as": "a TVS Apache"
+  },
+  {
+   "id": "horsepower-71",
+   "label": "Suzuki Hayabusa",
+   "detail": "Japanese superbike, today's model",
+   "value": 187.7,
+   "source": "https://en.wikipedia.org/wiki/Suzuki_Hayabusa",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "Hayabusa is Japanese for peregrine falcon, the fastest bird",
+   "calc": "140 kW x 1.341",
+   "as": "a Suzuki Hayabusa"
+  },
+  {
+   "id": "horsepower-72",
+   "label": "Horse at full effort",
+   "detail": "A strong horse pulling for a few seconds",
+   "value": 14.88,
+   "source": "https://en.wikipedia.org/wiki/Horsepower",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Over a whole working day a horse manages only about 1 hp",
+   "calc": "peak measured at the 1925 Iowa State Fair",
+   "as": "a horse at full effort"
+  },
+  {
+   "id": "horsepower-73",
+   "label": "Athlete at full effort",
+   "detail": "A trained athlete for a few seconds",
+   "value": 2.5,
+   "source": "https://en.wikipedia.org/wiki/Horsepower",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Over several hours an athlete can keep up only about 0.35 hp",
+   "as": "an athlete at full effort"
+  },
+  {
+   "id": "horsepower-74",
+   "label": "Volkswagen Beetle",
+   "detail": "The classic Beetle, with its 1950s engine",
+   "value": 29.5,
+   "source": "https://en.wikipedia.org/wiki/Volkswagen_Beetle",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its 65-year run is the longest of any single car generation",
+   "calc": "1954 1,192 cc: 22 kW x 1.341",
+   "as": "a Volkswagen Beetle"
+  },
+  {
+   "id": "horsepower-75",
+   "label": "Lunar Roving Vehicle",
+   "detail": "Apollo astronauts' electric car on the Moon",
+   "value": 1,
+   "source": "https://en.wikipedia.org/wiki/Lunar_Roving_Vehicle",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "Gene Cernan drove one at 18 km/h, an unofficial Moon speed record",
+   "calc": "four 0.25 hp motors",
+   "as": "the Lunar Roving Vehicle"
+  },
+  {
+   "id": "horsepower-76",
+   "label": "Smart Fortwo",
+   "detail": "Two-seat city car, first model, basic engine",
+   "value": 44.3,
+   "source": "https://en.wikipedia.org/wiki/Smart_Fortwo",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "It began as the Swatch car, before Mercedes-Benz took it over",
+   "calc": "33 kW x 1.341",
+   "as": "a Smart Fortwo"
+  },
+  {
+   "id": "horsepower-77",
+   "label": "Original Ford Mustang",
+   "detail": "The first Mustang, with the 4.7-litre V8",
+   "value": 210,
+   "source": "https://en.wikipedia.org/wiki/Ford_Mustang",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "In Germany it was sold as the T-5, as Krupp owned the name",
+   "calc": "289 V8: 210 hp (157 kW)",
+   "as": "an original Ford Mustang"
+  },
+  {
+   "id": "horsepower-78",
+   "label": "Tesla Model S Plaid",
+   "detail": "Three-motor electric family car",
+   "value": 1020,
+   "source": "https://en.wikipedia.org/wiki/Tesla_Model_S",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Tesla first planned for quick battery swaps on this model",
+   "calc": "760 kW (1,020 hp)",
+   "as": "a Tesla Model S Plaid"
+  },
+  {
+   "id": "horsepower-79",
+   "label": "TGV Duplex",
+   "detail": "French double-deck high-speed train",
+   "value": 11800,
+   "source": "https://en.wikipedia.org/wiki/TGV",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "fact": "A test TGV reached 574.8 km/h in 2007",
+   "calc": "8,800 kW x 1.341",
+   "as": "a TGV Duplex"
+  },
+  {
+   "id": "horsepower-80",
+   "label": "Graf Zeppelin airship",
+   "detail": "Famous German passenger airship",
+   "value": 2750,
+   "source": "https://en.wikipedia.org/wiki/LZ_127_Graf_Zeppelin",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "It made the fastest trip around the world of its day",
+   "calc": "five engines of 410 kW (550 hp) each",
+   "as": "the Graf Zeppelin"
+  },
+  {
+   "id": "horsepower-81",
+   "label": "Jeep Wrangler",
+   "detail": "American off-roader, with its V6",
+   "value": 285,
+   "source": "https://en.wikipedia.org/wiki/Jeep_Wrangler_(JL)",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "Two Wranglers once drove up a Chilean volcano to about 6,646 m",
+   "factSource": "https://en.wikipedia.org/wiki/Jeep_Wrangler",
+   "calc": "3.6 Pentastar V6: 285 hp (213 kW)",
+   "as": "a Jeep Wrangler"
+  },
+  {
+   "id": "horsepower-82",
+   "label": "Chevrolet Corvette",
+   "detail": "Mid-engined American sports car, base model",
+   "value": 490,
+   "source": "https://en.wikipedia.org/wiki/Chevrolet_Corvette_(C8)",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "GM's first rear mid-engined sports car since the Pontiac Fiero",
+   "calc": "LT2 V8: 490 hp (365 kW)",
+   "as": "a Chevrolet Corvette"
+  },
+  {
+   "id": "horsepower-83",
+   "label": "NASCAR race car",
+   "detail": "Today's Cup car, on most tracks",
+   "value": 670,
+   "source": "https://en.wikipedia.org/wiki/Next_Gen_car",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "Each wheel is held on by a single centre lug nut",
+   "calc": "670 hp package: intermediate, short and road courses",
+   "as": "a NASCAR race car"
+  },
+  {
+   "id": "horsepower-84",
+   "label": "Toyota Camry",
+   "detail": "Family sedan, today's all-wheel-drive hybrid",
+   "value": 232,
+   "source": "https://en.wikipedia.org/wiki/Toyota_Camry_(XV80)",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "In North America and Europe it is now sold only as a hybrid",
+   "calc": "173 kW (232 hp)",
+   "as": "a Toyota Camry"
+  },
+  {
+   "id": "horsepower-85",
+   "label": "Harley-Davidson Fat Boy",
+   "detail": "Big American cruiser motorbike",
+   "value": 103,
+   "source": "https://www.harley-davidson.com/us/en/motorcycles/fat-boy.html",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "Its V-twin engine measures 117 cubic inches",
+   "calc": "103 HP / 77 kW",
+   "as": "a Harley-Davidson Fat Boy"
+  },
+  {
+   "id": "horsepower-86",
+   "label": "Volkswagen Polo",
+   "detail": "Small German hatchback, 1.0 turbo engine",
+   "value": 94,
+   "source": "https://en.wikipedia.org/wiki/Volkswagen_Polo_Mk6",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 3
+   },
+   "fact": "The first Polo generation with no three-door version",
+   "calc": "1.0 TSI: 95 PS (70 kW; 94 hp)",
+   "as": "a Volkswagen Polo"
+  },
+  {
+   "id": "horsepower-87",
+   "label": "Ford F-Series hybrid",
+   "detail": "The F-150 PowerBoost, a full-size pickup",
+   "value": 430,
+   "source": "https://en.wikipedia.org/wiki/Ford_F-Series_(fourteenth_generation)",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "Its onboard generator gives far more than a home 120 V socket",
+   "calc": "3.5 PowerBoost: 430 hp (321 kW)",
+   "as": "a Ford F-Series hybrid"
   }
  ]
 }

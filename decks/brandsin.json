@@ -1,0 +1,987 @@
+{
+  "id": "brandsin",
+  "name": "Brands from India",
+  "group": "History",
+  "property": "Founded",
+  "top": "Newest",
+  "bottom": "Oldest",
+  "format": {
+    "kind": "year"
+  },
+  "scope": "The company's own founding year",
+  "only": [
+    "in"
+  ],
+  "daily": false,
+  "added": "2026-11-26",
+  "cards": [
+    {
+      "id": "brandsin-1",
+      "label": "Mumbai Samachar",
+      "detail": "Gujarati daily newspaper from Mumbai",
+      "value": 1822,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Bombay_Samachar&oldid=1376421007",
+      "fact": "It's the oldest newspaper in Asia still being published"
+    },
+    {
+      "id": "brandsin-2",
+      "label": "The Times of India",
+      "detail": "English daily newspaper from Mumbai",
+      "value": 1838,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=The_Times_of_India&oldid=1387552910",
+      "fact": "It's the oldest English-language newspaper in India"
+    },
+    {
+      "id": "brandsin-3",
+      "label": "The Pioneer",
+      "detail": "English daily first printed in Allahabad",
+      "value": 1865,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=The_Pioneer_(India)&oldid=1387465438",
+      "fact": "Rudyard Kipling was its assistant editor in the late 1880s"
+    },
+    {
+      "id": "brandsin-4",
+      "label": "BSE (Bombay Stock Exchange)",
+      "detail": "Mumbai stock exchange behind the Sensex",
+      "value": 1875,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Bombay_Stock_Exchange&oldid=1382422594",
+      "fact": "It's the oldest stock exchange in Asia"
+    },
+    {
+      "id": "brandsin-5",
+      "label": "The Hindu",
+      "detail": "English daily newspaper from Chennai",
+      "value": 1878,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=The_Hindu&oldid=1386097928",
+      "fact": "It began as a weekly, started by a group called the Triplicane Six"
+    },
+    {
+      "id": "brandsin-6",
+      "label": "Bombay Dyeing",
+      "detail": "Maker of bed sheets and towels",
+      "value": 1879,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Bombay_Dyeing&oldid=1383413749",
+      "fact": "Ratan Tata sat on its board until 2013"
+    },
+    {
+      "id": "brandsin-7",
+      "label": "The Tribune",
+      "detail": "English daily newspaper from Chandigarh",
+      "value": 1881,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=The_Tribune_(India)&oldid=1379135245",
+      "fact": "Its founder, Dyal Singh Majithia, also helped found PNB",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=Punjab_National_Bank&oldid=1383954804"
+    },
+    {
+      "id": "brandsin-8",
+      "label": "Dabur",
+      "detail": "Maker of Chyawanprash, Hajmola and Real juice",
+      "value": 1884,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Dabur&oldid=1387724413",
+      "fact": "Its name blends daktar, meaning doctor, with Burman, its founder"
+    },
+    {
+      "id": "brandsin-9",
+      "label": "Kirloskar Brothers",
+      "detail": "Pune maker of water pumps",
+      "value": 1888,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Kirloskar_Brothers&oldid=1387706073",
+      "fact": "Its founder started out selling bicycles in Belgaum",
+      "calc": "Established 1888; incorporated 1920"
+    },
+    {
+      "id": "brandsin-10",
+      "label": "Britannia",
+      "detail": "Maker of Good Day and Marie Gold biscuits",
+      "value": 1892,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Britannia_Industries&oldid=1387671695",
+      "fact": "It began with ₹295, baking biscuits in a small Kolkata house",
+      "calc": "Founded 1892; named Britannia Biscuit Company in 1918"
+    },
+    {
+      "id": "brandsin-11",
+      "label": "Amrutanjan",
+      "detail": "Pain balm brand from Chennai",
+      "value": 1893,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Amrutanjan_Healthcare&oldid=1387137925",
+      "fact": "Its founder handed the balm out free at music concerts"
+    },
+    {
+      "id": "brandsin-12",
+      "label": "Punjab National Bank",
+      "detail": "Public sector bank based in Delhi",
+      "value": 1894,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Punjab_National_Bank&oldid=1383954804",
+      "fact": "Freedom fighter Lala Lajpat Rai helped run it in its early years"
+    },
+    {
+      "id": "brandsin-13",
+      "label": "Godrej",
+      "detail": "Mumbai maker of locks, safes and fridges",
+      "value": 1897,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Godrej_Enterprises_Group&oldid=1378824513",
+      "fact": "It made India's first fire- and burglar-resistant safe",
+      "calc": "Godrej & Boyce, founded 1897"
+    },
+    {
+      "id": "brandsin-14",
+      "label": "Bengal Chemicals",
+      "detail": "State-owned medicine maker from Kolkata",
+      "value": 1901,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Bengal_Chemicals_and_Pharmaceuticals&oldid=1361636379",
+      "fact": "Chemist Prafulla Chandra Ray founded it"
+    },
+    {
+      "id": "brandsin-15",
+      "label": "Taj Hotels",
+      "detail": "Luxury hotel chain from Mumbai",
+      "value": 1902,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Taj_Hotels&oldid=1384163800",
+      "fact": "Legend says Jamsetji Tata built its first hotel after another refused him entry",
+      "calc": "Incorporated 1902; its first hotel opened in 1903"
+    },
+    {
+      "id": "brandsin-16",
+      "label": "Hamdard",
+      "detail": "Delhi maker of Rooh Afza and Unani medicines",
+      "value": 1906,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Hamdard_India&oldid=1372967284",
+      "fact": "Its trust promised 85% of its profits to charity"
+    },
+    {
+      "id": "brandsin-17",
+      "label": "Tata Steel",
+      "detail": "Steel maker with its works in Jamshedpur",
+      "value": 1907,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Tata_Steel&oldid=1387760916",
+      "fact": "It gave its workers an eight-hour day as early as 1912"
+    },
+    {
+      "id": "brandsin-18",
+      "label": "Bank of Baroda",
+      "detail": "Public sector bank from Vadodara",
+      "value": 1908,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Bank_of_Baroda&oldid=1383954794",
+      "fact": "Maharaja Sayajirao Gaekwad III of Baroda founded it"
+    },
+    {
+      "id": "brandsin-19",
+      "label": "Central Bank of India",
+      "detail": "Public sector bank based in Mumbai",
+      "value": 1911,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Central_Bank_of_India&oldid=1382414708",
+      "fact": "Despite its name, it isn't India's central bank; that's the RBI"
+    },
+    {
+      "id": "brandsin-20",
+      "label": "Karim's",
+      "detail": "Old Delhi restaurant near the Jama Masjid",
+      "value": 1913,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Karim's&oldid=1377898009",
+      "fact": "Its founder's family cooked for the Mughal emperor Bahadur Shah Zafar"
+    },
+    {
+      "id": "brandsin-21",
+      "label": "Anandabazar Patrika",
+      "detail": "Bengali daily newspaper from Kolkata",
+      "value": 1922,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Anandabazar_Patrika&oldid=1386205091",
+      "fact": "British papers nicknamed it the 'danger signal' for opposing the Raj"
+    },
+    {
+      "id": "brandsin-22",
+      "label": "MTR (Mavalli Tiffin Rooms)",
+      "detail": "Bengaluru restaurant and ready-meal brand",
+      "value": 1924,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Mavalli_Tiffin_Rooms&oldid=1381924536",
+      "fact": "Norway's Orkla bought its packaged foods business in 2007"
+    },
+    {
+      "id": "brandsin-23",
+      "label": "Raymond",
+      "detail": "Suit fabric maker and menswear brand",
+      "value": 1925,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Raymond_Group&oldid=1380634829",
+      "fact": "It began as a small woollen mill by Thane Creek"
+    },
+    {
+      "id": "brandsin-24",
+      "label": "Flurys",
+      "detail": "Tearoom and bakery on Kolkata's Park Street",
+      "value": 1927,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Flurys&oldid=1376493986",
+      "fact": "Two Swiss partners, Joseph Flury and Quinto Trinca, opened it",
+      "calc": "First opened in 1927 (the page's text; it has no infobox)"
+    },
+    {
+      "id": "brandsin-25",
+      "label": "Parle Products",
+      "detail": "Mumbai maker of biscuits and sweets",
+      "value": 1929,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Parle_Products&oldid=1371026987",
+      "fact": "A 2011 study named Parle-G the world's best-selling biscuit brand"
+    },
+    {
+      "id": "brandsin-26",
+      "label": "Himalaya",
+      "detail": "Herbal face washes and medicines",
+      "value": 1930,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Himalaya_Wellness_Company&oldid=1386934599",
+      "fact": "Its liver medicine Liv.52 has been on sale since 1955"
+    },
+    {
+      "id": "brandsin-27",
+      "label": "Arvind",
+      "detail": "Textile maker from Ahmedabad",
+      "value": 1931,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Arvind_(company)&oldid=1375730546",
+      "fact": "It's India's biggest maker of denim"
+    },
+    {
+      "id": "brandsin-28",
+      "label": "Air India",
+      "detail": "India's flag carrier airline",
+      "value": 1932,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Air_India&oldid=1387585372",
+      "fact": "It was the first airline in Asia to add a jet to its fleet",
+      "calc": "Founded 1932 as Tata Airlines"
+    },
+    {
+      "id": "brandsin-29",
+      "label": "Cipla",
+      "detail": "Mumbai maker of medicines",
+      "value": 1935,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Cipla&oldid=1383301279",
+      "fact": "Its name is short for Chemical, Industrial and Pharmaceutical Laboratories"
+    },
+    {
+      "id": "brandsin-30",
+      "label": "All India Radio",
+      "detail": "India's public radio broadcaster",
+      "value": 1936,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=All_India_Radio&oldid=1387659350",
+      "fact": "Its other name, Akashvani, means 'voice from the sky'"
+    },
+    {
+      "id": "brandsin-31",
+      "label": "Haldiram's",
+      "detail": "Snacks and sweets brand from Nagpur",
+      "value": 1937,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Haldiram's&oldid=1375783679",
+      "fact": "It began as a sweet shop in Bikaner, Rajasthan"
+    },
+    {
+      "id": "brandsin-32",
+      "label": "Asian Paints",
+      "detail": "India's largest paint company",
+      "value": 1942,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Asian_Paints&oldid=1387734859",
+      "fact": "Cartoonist R. K. Laxman drew its mascot, Gattu"
+    },
+    {
+      "id": "brandsin-33",
+      "label": "Mahindra & Mahindra",
+      "detail": "Mumbai carmaker known for its SUVs",
+      "value": 1945,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Mahindra_%26_Mahindra&oldid=1386873149",
+      "fact": "Its tractor arm is the world's largest tractor maker by volume",
+      "calc": "Founded 1945 as Mahindra & Mohammed"
+    },
+    {
+      "id": "brandsin-34",
+      "label": "Amul",
+      "detail": "Dairy brand from Anand, Gujarat",
+      "value": 1946,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Amul&oldid=1387849330",
+      "fact": "Its topical ads hold a Guinness record as the longest-running campaign",
+      "calc": "Registered 14 Dec 1946 as the Kaira District milk union"
+    },
+    {
+      "id": "brandsin-35",
+      "label": "Rajshri Productions",
+      "detail": "Film studio behind Hum Aapke Hain Koun",
+      "value": 1947,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Rajshri_Productions&oldid=1385816368",
+      "fact": "The hit Maine Pyar Kiya saved it from closing down"
+    },
+    {
+      "id": "brandsin-36",
+      "label": "Ashok Leyland",
+      "detail": "Chennai maker of buses and trucks",
+      "value": 1948,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Ashok_Leyland&oldid=1387664944",
+      "fact": "It was Ashok Motors until a tie-up with British Leyland"
+    },
+    {
+      "id": "brandsin-37",
+      "label": "Chitale Bandhu",
+      "detail": "Pune maker of sweets and namkeen",
+      "value": 1950,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Chitale_Bandhu_Mithaiwale&oldid=1359485853",
+      "fact": "It sells about 3,000 kg of bakarwadi a day"
+    },
+    {
+      "id": "brandsin-38",
+      "label": "Lakmé",
+      "detail": "Make-up brand started by the Tata group",
+      "value": 1952,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Lakm%C3%A9_Cosmetics&oldid=1371602486",
+      "fact": "It's named after a French opera"
+    },
+    {
+      "id": "brandsin-39",
+      "label": "Karachi Bakery",
+      "detail": "Bakery from Hyderabad",
+      "value": 1953,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Karachi_Bakery&oldid=1368423930",
+      "fact": "It's best known for its fruit biscuits"
+    },
+    {
+      "id": "brandsin-40",
+      "label": "Voltas",
+      "detail": "Air conditioner maker",
+      "value": 1954,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Voltas&oldid=1369566452",
+      "fact": "It began as a tie-up of Tata Sons and Volkart Brothers"
+    },
+    {
+      "id": "brandsin-41",
+      "label": "State Bank of India",
+      "detail": "India's largest bank",
+      "value": 1955,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=State_Bank_of_India&oldid=1387904576",
+      "fact": "It traces its roots to the Bank of Calcutta, founded in 1806",
+      "calc": "Became the State Bank of India on 1 July 1955"
+    },
+    {
+      "id": "brandsin-42",
+      "label": "LIC",
+      "detail": "State-run life insurance company",
+      "value": 1956,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Life_Insurance_Corporation&oldid=1387861906",
+      "fact": "It had 290 million policyholders in 2019"
+    },
+    {
+      "id": "brandsin-43",
+      "label": "Reliance Industries",
+      "detail": "Mumbai conglomerate that owns Jio",
+      "value": 1958,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Reliance_Industries&oldid=1383017125",
+      "fact": "Dhirubhai Ambani started it trading spices and polyester yarn",
+      "calc": "Founded 1958 as Reliance Commercial Corporation"
+    },
+    {
+      "id": "brandsin-44",
+      "label": "Doordarshan",
+      "detail": "India's public TV broadcaster",
+      "value": 1959,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Doordarshan&oldid=1385199181",
+      "fact": "It began as an experiment in Delhi, with a small transmitter"
+    },
+    {
+      "id": "brandsin-45",
+      "label": "Fabindia",
+      "detail": "Shops for handloom clothes and home goods",
+      "value": 1960,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Fabindia&oldid=1387441750",
+      "fact": "An American working for the Ford Foundation founded it"
+    },
+    {
+      "id": "brandsin-46",
+      "label": "Amar Chitra Katha",
+      "detail": "Comic books retelling Indian stories",
+      "value": 1967,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Amar_Chitra_Katha&oldid=1370426116",
+      "fact": "Its first ten comics were in Kannada, so English ones start at 11"
+    },
+    {
+      "id": "brandsin-47",
+      "label": "TCS",
+      "detail": "IT services company from Mumbai",
+      "value": 1968,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Tata_Consultancy_Services&oldid=1387153185",
+      "fact": "Its first job was punched-card work for sister firm Tata Steel"
+    },
+    {
+      "id": "brandsin-48",
+      "label": "Nirma",
+      "detail": "Washing powder brand from Ahmedabad",
+      "value": 1969,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Nirma&oldid=1376442292",
+      "fact": "A lab technician started it on his own, as a one-man business"
+    },
+    {
+      "id": "brandsin-49",
+      "label": "Yash Raj Films",
+      "detail": "Film studio of Yash and Aditya Chopra",
+      "value": 1970,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Yash_Raj_Films&oldid=1387317322",
+      "fact": "Its film DDLJ has had the longest run in Indian cinema history"
+    },
+    {
+      "id": "brandsin-50",
+      "label": "Tinkle",
+      "detail": "Children's comics magazine",
+      "value": 1980,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Tinkle&oldid=1387795746",
+      "fact": "Its characters include Suppandi, a village simpleton",
+      "calc": "First issue: November 1980"
+    },
+    {
+      "id": "brandsin-51",
+      "label": "Maruti Suzuki",
+      "detail": "India's biggest carmaker",
+      "value": 1981,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Maruti_Suzuki&oldid=1387721338",
+      "fact": "Suzuki became the first Japanese carmaker to invest in India",
+      "calc": "Founded 1981 as Maruti Udyog"
+    },
+    {
+      "id": "brandsin-52",
+      "label": "T-Series",
+      "detail": "Music label and film studio from Delhi",
+      "value": 1983,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=T-Series_(company)&oldid=1387121025",
+      "fact": "Gulshan Kumar was selling fruit juice in Delhi when he started it"
+    },
+    {
+      "id": "brandsin-53",
+      "label": "Titan",
+      "detail": "Watch maker from Bengaluru",
+      "value": 1984,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Titan_Company&oldid=1386392729",
+      "fact": "It moved into jewellery in 1994 with Tanishq"
+    },
+    {
+      "id": "brandsin-54",
+      "label": "Kotak Mahindra Bank",
+      "detail": "Private bank founded by Uday Kotak",
+      "value": 1985,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Kotak_Mahindra_Bank&oldid=1386632734",
+      "fact": "It began by discounting bills and became a bank only in 2003"
+    },
+    {
+      "id": "brandsin-55",
+      "label": "MTNL",
+      "detail": "Phone company for Delhi and Mumbai",
+      "value": 1986,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Mahanagar_Telephone_Nigam_Limited&oldid=1380674079",
+      "fact": "It's now owned by BSNL, a younger company",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=BSNL&oldid=1387792939"
+    },
+    {
+      "id": "brandsin-56",
+      "label": "Axis Bank",
+      "detail": "Private bank based in Mumbai",
+      "value": 1993,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Axis_Bank&oldid=1386390910",
+      "fact": "It was called UTI Bank at first"
+    },
+    {
+      "id": "brandsin-57",
+      "label": "Bharti Airtel",
+      "detail": "Mobile network founded by Sunil Mittal",
+      "value": 1995,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Bharti_Airtel&oldid=1387439334",
+      "fact": "It also runs mobile networks in Africa and the Channel Islands"
+    },
+    {
+      "id": "brandsin-58",
+      "label": "Rediff.com",
+      "detail": "News site and email service",
+      "value": 1996,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Rediff.com&oldid=1376118923",
+      "fact": "When it started, India had only about 18,000 internet users",
+      "calc": "Founded January 1996; site launched 1997"
+    },
+    {
+      "id": "brandsin-59",
+      "label": "IRCTC",
+      "detail": "Indian Railways' ticket booking and catering arm",
+      "value": 1999,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Indian_Railway_Catering_and_Tourism_Corporation&oldid=1386739699",
+      "fact": "In 2026 it booked about 1.56 million train tickets a day"
+    },
+    {
+      "id": "brandsin-60",
+      "label": "Flipkart",
+      "detail": "Online shop from Bengaluru",
+      "value": 2007,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Flipkart&oldid=1387764799",
+      "fact": "It started out selling only books online"
+    },
+    {
+      "id": "brandsin-61",
+      "label": "Zomato",
+      "detail": "Food delivery app",
+      "value": 2008,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Zomato&oldid=1383843198",
+      "fact": "It began as Foodiebay, a site listing restaurant menus"
+    },
+    {
+      "id": "brandsin-62",
+      "label": "Paytm",
+      "detail": "Payments app with QR codes in shops",
+      "value": 2010,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Paytm&oldid=1387737243",
+      "fact": "Its name is short for Pay Through Mobile"
+    },
+    {
+      "id": "brandsin-63",
+      "label": "Nykaa",
+      "detail": "Online beauty and fashion shop",
+      "value": 2012,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Nykaa&oldid=1366847923",
+      "fact": "It became India's first unicorn start-up led by a woman"
+    },
+    {
+      "id": "brandsin-64",
+      "label": "Urban Company",
+      "detail": "App for booking home services",
+      "value": 2014,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Urban_Company&oldid=1380602502",
+      "fact": "It was called UrbanClap until 2020"
+    },
+    {
+      "id": "brandsin-65",
+      "label": "PhonePe",
+      "detail": "UPI payments app",
+      "value": 2015,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=PhonePe&oldid=1379003989",
+      "fact": "Its app works in 11 Indian languages"
+    },
+    {
+      "id": "brandsin-66",
+      "label": "Ola Electric",
+      "detail": "Electric scooter maker",
+      "value": 2017,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Ola_Electric&oldid=1381456554",
+      "fact": "Its scooter factory is in Krishnagiri, Tamil Nadu"
+    },
+    {
+      "id": "brandsin-67",
+      "label": "Cred",
+      "detail": "App that rewards paying credit card bills",
+      "value": 2018,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Cred_(company)&oldid=1386391143",
+      "fact": "It was the IPL's official sponsor from 2020 to 2023"
+    },
+    {
+      "id": "brandsin-68",
+      "label": "Akasa Air",
+      "detail": "Low-cost airline from Mumbai",
+      "value": 2021,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=Akasa_Air&oldid=1387825153",
+      "fact": "It flies only Boeing 737 MAX jets",
+      "calc": "Founded 22 Dec 2021; first flight 2022"
+    }
+  ]
+}

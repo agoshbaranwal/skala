@@ -1,0 +1,907 @@
+{
+  "id": "pricesgb",
+  "name": "Prices in the UK",
+  "group": "Everyday things",
+  "property": "Price",
+  "top": "Most expensive",
+  "bottom": "Cheapest",
+  "format": {
+    "currency": "GBP",
+    "sig": 4,
+    "compactFrom": 1000000
+  },
+  "scope": "Prices in the UK, Nov 2026",
+  "only": [
+    "gb"
+  ],
+  "daily": false,
+  "added": "2026-11-26",
+  "cards": [
+    {
+      "id": "pricesgb-1",
+      "label": "Second class stamp",
+      "detail": "A standard letter sent by Royal Mail",
+      "value": 0.91,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://nation.cymru/news/price-of-first-class-stamp-increases-to-1-80",
+      "fact": "The Penny Black of 1840 was the world's first adhesive stamp",
+      "factSource": "https://en.wikipedia.org/wiki/Penny_Black",
+      "calc": "price since 7 April 2026"
+    },
+    {
+      "id": "pricesgb-2",
+      "label": "First class stamp",
+      "detail": "The faster Royal Mail letter service",
+      "value": 1.8,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://nation.cymru/news/price-of-first-class-stamp-increases-to-1-80",
+      "fact": "UK stamps are the only ones that don't name their country",
+      "factSource": "https://en.wikipedia.org/wiki/Penny_Black",
+      "calc": "price since 7 April 2026"
+    },
+    {
+      "id": "pricesgb-3",
+      "label": "Tube fare within Zone 1",
+      "detail": "One adult pay as you go trip at peak times",
+      "value": 3.1,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://www.timeout.com/london/news/london-tube-fares-are-going-up-in-price-this-week-heres-how-much-more-you-will-pay-in-every-travel-zone-022326",
+      "fact": "The Underground opened in 1863, the world's first",
+      "factSource": "https://en.wikipedia.org/wiki/London_Underground",
+      "calc": "fare since 1 March 2026"
+    },
+    {
+      "id": "pricesgb-4",
+      "label": "Dartford Crossing",
+      "detail": "One car crossing the Thames, without an account",
+      "value": 3.5,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://www.gov.uk/pay-dartford-crossing-charge/charges",
+      "fact": "Southbound traffic takes the bridge, northbound the tunnels",
+      "factSource": "https://en.wikipedia.org/wiki/Dartford_Crossing"
+    },
+    {
+      "id": "pricesgb-5",
+      "label": "Spotify Student, one month",
+      "detail": "Spotify Premium for university students",
+      "value": 5.99,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://www.spotify.com/uk/premium/",
+      "fact": "Spotify was founded by Daniel Ek and Martin Lorentzon in 2006",
+      "factSource": "https://en.wikipedia.org/wiki/Spotify",
+      "calc": "after the free first month"
+    },
+    {
+      "id": "pricesgb-6",
+      "label": "Fishing licence, one day",
+      "detail": "Trout and coarse fishing in England and Wales",
+      "value": 7.3,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://www.gov.uk/fishing-licences/buy-a-fishing-licence",
+      "fact": "Children under 13 don't need one",
+      "factSource": "https://www.gov.uk/fishing-licences"
+    },
+    {
+      "id": "pricesgb-7",
+      "label": "Netflix with adverts, one month",
+      "detail": "Netflix's cheapest plan",
+      "value": 7.99,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://help.netflix.com/en/node/24926/gb",
+      "fact": "Netflix began in 1997 by renting out DVDs by post",
+      "factSource": "https://en.wikipedia.org/wiki/Netflix"
+    },
+    {
+      "id": "pricesgb-8",
+      "label": "iCloud+ 2 TB, one month",
+      "detail": "Apple's online storage for photos and files",
+      "value": 8.99,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 2,
+        "us": 1
+      },
+      "source": "https://support.apple.com/en-gb/108047",
+      "fact": "The biggest plan, 12 TB, costs £54.99 a month"
+    },
+    {
+      "id": "pricesgb-9",
+      "label": "NHS prescription",
+      "detail": "Charge for each item prescribed in England",
+      "value": 9.9,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://www.nhs.uk/nhs-services/prescriptions/nhs-prescription-charges/",
+      "fact": "Prescriptions are free in Wales, Scotland and Northern Ireland",
+      "factSource": "https://en.wikipedia.org/wiki/Prescription_charges"
+    },
+    {
+      "id": "pricesgb-10",
+      "label": "National Trust, junior",
+      "detail": "A year's membership for under-18s",
+      "value": 12,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://www.nationaltrust.org.uk/membership",
+      "fact": "The Trust was founded in 1895 by Octavia Hill and two others",
+      "factSource": "https://en.wikipedia.org/wiki/National_Trust_for_Places_of_Historic_Interest_or_Natural_Beauty"
+    },
+    {
+      "id": "pricesgb-11",
+      "label": "ULEZ daily charge",
+      "detail": "Driving an older, more polluting car in London",
+      "value": 12.5,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://tfl.gov.uk/modes/driving/ultra-low-emission-zone",
+      "fact": "Since August 2023 the zone has covered all 32 London boroughs",
+      "factSource": "https://en.wikipedia.org/wiki/Ultra_Low_Emission_Zone"
+    },
+    {
+      "id": "pricesgb-12",
+      "label": "Spotify Premium, one month",
+      "detail": "Spotify's plan for one person",
+      "value": 12.99,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://www.spotify.com/uk/premium/",
+      "fact": "New subscribers pay nothing for their first three months",
+      "calc": "after the introductory offer"
+    },
+    {
+      "id": "pricesgb-13",
+      "label": "Netflix Standard, one month",
+      "detail": "Full HD on two screens, no adverts",
+      "value": 13.99,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://help.netflix.com/en/node/24926/gb",
+      "fact": "Netflix started streaming in 2007, ten years after its DVDs",
+      "factSource": "https://en.wikipedia.org/wiki/Netflix"
+    },
+    {
+      "id": "pricesgb-14",
+      "label": "Elizabeth line to Heathrow",
+      "detail": "Pay as you go fare from Zone 1 to the airport",
+      "value": 15.5,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://tfl-newsroom.prgloo.com/news/tfl-reminds-customers-of-changes-to-tube-and-rail-fares-from-1-march-while-bus-and-tram-fares-frozen-until-july-2026",
+      "fact": "The line is named after Queen Elizabeth II, who opened it in 2022",
+      "factSource": "https://en.wikipedia.org/wiki/Elizabeth_line",
+      "calc": "fare since 1 March 2026"
+    },
+    {
+      "id": "pricesgb-15",
+      "label": "Congestion Charge",
+      "detail": "One day's driving in central London",
+      "value": 18,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://tfl.gov.uk/modes/driving/congestion-charge",
+      "fact": "It began in 2003 at £5 a day",
+      "factSource": "https://en.wikipedia.org/wiki/London_congestion_charge",
+      "calc": "paid on the day or in advance"
+    },
+    {
+      "id": "pricesgb-16",
+      "label": "Replacement driving licence",
+      "detail": "If yours is lost or damaged",
+      "value": 20,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://www.gov.uk/driving-licence-fees",
+      "fact": "Updating the address on your licence costs nothing"
+    },
+    {
+      "id": "pricesgb-17",
+      "label": "Netflix Premium, one month",
+      "detail": "Ultra HD on four screens at once",
+      "value": 20.99,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://help.netflix.com/en/node/24926/gb",
+      "fact": "It can download to six devices at a time"
+    },
+    {
+      "id": "pricesgb-18",
+      "label": "Spotify Family, one month",
+      "detail": "Premium for a whole household",
+      "value": 21.99,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://www.spotify.com/uk/premium/",
+      "fact": "Spotify was founded in Stockholm in April 2006",
+      "factSource": "https://en.wikipedia.org/wiki/Spotify"
+    },
+    {
+      "id": "pricesgb-19",
+      "label": "Driving theory test",
+      "detail": "The car theory test, before the practical",
+      "value": 23,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://www.gov.uk/driving-licence-fees",
+      "fact": "You need 43 of the 50 questions right to pass",
+      "factSource": "https://www.gov.uk/theory-test/pass-mark-and-result"
+    },
+    {
+      "id": "pricesgb-20",
+      "label": "Edinburgh Castle",
+      "detail": "Adult ticket bought at the gate on the day",
+      "value": 26,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://www.edinburghcastle.scot/plan-your-visit/tickets/",
+      "fact": "Over two million people visited it in 2025",
+      "factSource": "https://en.wikipedia.org/wiki/Edinburgh_Castle",
+      "calc": "walk-up price; £23.50 online"
+    },
+    {
+      "id": "pricesgb-21",
+      "label": "St Paul's Cathedral",
+      "detail": "Adult sightseeing ticket, Monday to Saturday",
+      "value": 27,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://www.stpauls.co.uk/",
+      "fact": "It was London's tallest building from 1710 to 1963",
+      "factSource": "https://en.wikipedia.org/wiki/St_Paul%27s_Cathedral"
+    },
+    {
+      "id": "pricesgb-22",
+      "label": "NHS dentist, Band 1",
+      "detail": "A check-up, with X-rays and a clean if needed",
+      "value": 27.9,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://www.nhs.uk/nhs-services/dentists/how-much-will-i-pay-for-nhs-dental-treatment/",
+      "fact": "Removing stitches or repairing dentures is free"
+    },
+    {
+      "id": "pricesgb-23",
+      "label": "Heathrow Express, Premier+",
+      "detail": "A single in the top class, airport to Paddington",
+      "value": 32,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://www.heathrowexpress.com/",
+      "fact": "The trip to Paddington takes 15 minutes",
+      "factSource": "https://en.wikipedia.org/wiki/Heathrow_Express"
+    },
+    {
+      "id": "pricesgb-24",
+      "label": "Provisional driving licence",
+      "detail": "Your first licence, applied for online",
+      "value": 34,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://www.gov.uk/driving-licence-fees",
+      "fact": "You can apply from the age of 15 years and 9 months",
+      "factSource": "https://www.gov.uk/apply-first-provisional-driving-licence"
+    },
+    {
+      "id": "pricesgb-25",
+      "label": "Fishing licence, one year",
+      "detail": "Trout and coarse fishing, up to two rods",
+      "value": 36.8,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://www.gov.uk/fishing-licences/buy-a-fishing-licence",
+      "fact": "You need one even when fishing in private waters",
+      "factSource": "https://www.gov.uk/fishing-licences"
+    },
+    {
+      "id": "pricesgb-26",
+      "label": "Birth certificate, priority",
+      "detail": "A copy sent quickly by the General Register Office",
+      "value": 38.5,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://www.gov.uk/order-copy-birth-death-marriage-certificate",
+      "fact": "The standard copy costs £12.50 and is sent in 4 days"
+    },
+    {
+      "id": "pricesgb-27",
+      "label": "National Trust, young person",
+      "detail": "A year's membership for ages 18 to 25",
+      "value": 50.4,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://www.nationaltrust.org.uk/membership",
+      "fact": "The Trust looks after 780 miles of coastline",
+      "factSource": "https://en.wikipedia.org/wiki/National_Trust_for_Places_of_Historic_Interest_or_Natural_Beauty"
+    },
+    {
+      "id": "pricesgb-28",
+      "label": "MOT test",
+      "detail": "Most a garage may charge for a car's yearly test",
+      "value": 54.85,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://www.gov.uk/getting-an-mot/mot-test-fees",
+      "fact": "A new car needs its first MOT at three years old"
+    },
+    {
+      "id": "pricesgb-29",
+      "label": "Warner Bros. Studio Tour London",
+      "detail": "Adult ticket for The Making of Harry Potter",
+      "value": 58.5,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://www.wbstudiotour.co.uk/tickets/",
+      "fact": "Its Hogwarts model, at 1:24 scale, was filmed for the movies",
+      "factSource": "https://en.wikipedia.org/wiki/Warner_Bros._Studio_Tour_London_%E2%80%93_The_Making_of_Harry_Potter",
+      "calc": "2026 price; £61 in 2027"
+    },
+    {
+      "id": "pricesgb-30",
+      "label": "Black-and-white TV licence",
+      "detail": "A year's licence for a TV that shows no colour",
+      "value": 60.5,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://www.gov.uk/tv-licence",
+      "fact": "Only about 3,600 homes still had one in 2025",
+      "factSource": "https://en.wikipedia.org/wiki/Television_licensing_in_the_United_Kingdom"
+    },
+    {
+      "id": "pricesgb-31",
+      "label": "Child passport",
+      "detail": "Under-16s, standard 34-page, applied for online",
+      "value": 66.5,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://www.gov.uk/passport-fees",
+      "fact": "Applying on a paper form costs £80 instead"
+    },
+    {
+      "id": "pricesgb-32",
+      "label": "NHS dentist, Band 2",
+      "detail": "Fillings, root canal work or extractions",
+      "value": 76.6,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://www.nhs.uk/nhs-services/dentists/how-much-will-i-pay-for-nhs-dental-treatment/",
+      "fact": "It also covers everything in Band 1"
+    },
+    {
+      "id": "pricesgb-33",
+      "label": "London Marathon entry",
+      "detail": "A ballot place for a UK runner, 2027 race",
+      "value": 79.99,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://www.londonmarathonevents.co.uk/ballot",
+      "fact": "The 2026 race had 59,830 finishers, a world record",
+      "factSource": "https://en.wikipedia.org/wiki/London_Marathon"
+    },
+    {
+      "id": "pricesgb-34",
+      "label": "Adult passport",
+      "detail": "Standard 34-page passport, applied for online",
+      "value": 102,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://www.gov.uk/passport-fees",
+      "fact": "It's free for anyone born on or before 2 September 1929"
+    },
+    {
+      "id": "pricesgb-35",
+      "label": "Registering a company by post",
+      "detail": "Setting up a limited company on paper",
+      "value": 124,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://www.gov.uk/limited-company-formation/register-your-company",
+      "fact": "Doing it online costs £100 instead"
+    },
+    {
+      "id": "pricesgb-36",
+      "label": "HomePod mini 2",
+      "detail": "Apple's small smart speaker",
+      "value": 149,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 2
+      },
+      "source": "https://www.apple.com/uk/shop/buy-homepod/homepod-mini",
+      "fact": "Apple announced it in October 2026 with support for Siri AI",
+      "factSource": "https://en.wikipedia.org/wiki/HomePod_mini"
+    },
+    {
+      "id": "pricesgb-37",
+      "label": "National Trust, joint",
+      "detail": "A year's membership for two adults",
+      "value": 168,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://www.nationaltrust.org.uk/membership",
+      "fact": "The Trust has more than 5 million members",
+      "factSource": "https://en.wikipedia.org/wiki/National_Trust_for_Places_of_Historic_Interest_or_Natural_Beauty"
+    },
+    {
+      "id": "pricesgb-38",
+      "label": "TV licence",
+      "detail": "A year's licence for a colour TV",
+      "value": 180,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://www.gov.uk/tv-licence",
+      "fact": "TV licences began in 1946, radio ones back in 1923",
+      "factSource": "https://en.wikipedia.org/wiki/Television_licensing_in_the_United_Kingdom"
+    },
+    {
+      "id": "pricesgb-39",
+      "label": "Car tax, standard rate",
+      "detail": "A year's tax for most cars, paid in one go",
+      "value": 200,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://www.gov.uk/vehicle-tax-rate-tables",
+      "fact": "Zero-emission cars pay just £10 in their first year"
+    },
+    {
+      "id": "pricesgb-40",
+      "label": "AirPods Pro 3",
+      "detail": "Apple's noise-cancelling earbuds",
+      "value": 219,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://www.apple.com/uk/shop/product/MFHP4ZM/A/airpods-pro-3",
+      "fact": "The first AirPods with a heart-rate sensor",
+      "factSource": "https://en.wikipedia.org/wiki/AirPods_Pro"
+    },
+    {
+      "id": "pricesgb-41",
+      "label": "NHS dentist, Band 3",
+      "detail": "Crowns, dentures, bridges or braces",
+      "value": 332.1,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://www.nhs.uk/nhs-services/dentists/how-much-will-i-pay-for-nhs-dental-treatment/",
+      "fact": "Band 3 also includes everything in Bands 1 and 2"
+    },
+    {
+      "id": "pricesgb-42",
+      "label": "Apple Watch Series 12",
+      "detail": "Apple's main smartwatch, cheapest version",
+      "value": 369,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://www.apple.com/uk/shop/buy-watch/apple-watch",
+      "fact": "The first Apple Watch went on sale in April 2015",
+      "factSource": "https://en.wikipedia.org/wiki/Apple_Watch"
+    },
+    {
+      "id": "pricesgb-43",
+      "label": "Glastonbury ticket",
+      "detail": "A standard ticket for the 2027 festival",
+      "value": 408,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://www.glastonburyfestivals.co.uk/news/glastonbury-2027-ticket-information-confirmed/",
+      "fact": "Tickets for the first festival, in 1970, cost £1",
+      "factSource": "https://en.wikipedia.org/wiki/Glastonbury_Festival",
+      "calc": "includes the £5 booking fee"
+    },
+    {
+      "id": "pricesgb-44",
+      "label": "iPad",
+      "detail": "Apple's basic tablet, 128 GB, Wi-Fi",
+      "value": 429,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://www.apple.com/uk/shop/buy-ipad/ipad",
+      "fact": "300,000 of the first iPads sold on their first day in 2010",
+      "factSource": "https://en.wikipedia.org/wiki/IPad_(1st_generation)"
+    },
+    {
+      "id": "pricesgb-45",
+      "label": "iPhone 17e",
+      "detail": "Apple's lowest-priced new iPhone, 256 GB",
+      "value": 699,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://www.apple.com/uk/shop/buy-iphone/iphone-17e",
+      "fact": "Its chips are iPhone 17 ones with a faulty GPU core switched off",
+      "factSource": "https://en.wikipedia.org/wiki/IPhone_17e"
+    },
+    {
+      "id": "pricesgb-46",
+      "label": "Apple Watch Ultra 4",
+      "detail": "Apple's toughest smartwatch",
+      "value": 749,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 2
+      },
+      "source": "https://www.apple.com/uk/shop/buy-watch/apple-watch-ultra",
+      "fact": "It's rated for diving to depths of 40 metres",
+      "factSource": "https://en.wikipedia.org/wiki/Apple_Watch_Ultra"
+    },
+    {
+      "id": "pricesgb-47",
+      "label": "iPhone 17",
+      "detail": "The standard model with 256 GB",
+      "value": 899,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://www.apple.com/uk/shop/buy-iphone/iphone-17",
+      "fact": "The first non-Pro iPhone with a 120 Hz screen",
+      "factSource": "https://en.wikipedia.org/wiki/IPhone_17"
+    },
+    {
+      "id": "pricesgb-48",
+      "label": "iPhone 18 Pro",
+      "detail": "The base model with 256 GB",
+      "value": 1199,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://www.apple.com/uk/shop/buy-iphone/iphone-18-pro",
+      "fact": "The first iPhone camera with an adjustable aperture",
+      "factSource": "https://en.wikipedia.org/wiki/IPhone_18_Pro"
+    },
+    {
+      "id": "pricesgb-49",
+      "label": "iPhone 18 Pro Max",
+      "detail": "The bigger Pro model with 256 GB",
+      "value": 1299,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 2,
+        "us": 1
+      },
+      "source": "https://www.apple.com/uk/shop/buy-iphone/iphone-18-pro",
+      "fact": "It was shown without a standard iPhone 18 beside it, a first",
+      "factSource": "https://en.wikipedia.org/wiki/IPhone_18_Pro"
+    },
+    {
+      "id": "pricesgb-50",
+      "label": "iPhone Duo",
+      "detail": "Apple's foldable iPhone, 256 GB",
+      "value": 1999,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://www.apple.com/uk/shop/buy-iphone/iphone-duo",
+      "fact": "Apple's first foldable phone went on sale in October 2026",
+      "factSource": "https://en.wikipedia.org/wiki/IPhone_Duo"
+    },
+    {
+      "id": "pricesgb-51",
+      "label": "National Trust, life",
+      "detail": "Membership for the rest of your life, one adult",
+      "value": 2430,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://www.nationaltrust.org.uk/membership",
+      "fact": "It looks after more than 500 historic houses, castles and gardens",
+      "factSource": "https://en.wikipedia.org/wiki/National_Trust_for_Places_of_Historic_Interest_or_Natural_Beauty"
+    },
+    {
+      "id": "pricesgb-52",
+      "label": "iPhone Duo with 2 TB",
+      "detail": "The foldable iPhone with the most storage",
+      "value": 3199,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://www.apple.com/uk/shop/buy-iphone/iphone-duo",
+      "fact": "Its 7.6-inch inner screen is the largest on any iPhone yet",
+      "factSource": "https://en.wikipedia.org/wiki/IPhone_Duo"
+    },
+    {
+      "id": "pricesgb-53",
+      "label": "University tuition, one year",
+      "detail": "Most an English university may charge, 2026/27",
+      "value": 9790,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://www.gov.uk/student-finance/new-fulltime-students",
+      "fact": "Fees began in 1998 at up to £1,000 a year",
+      "factSource": "https://en.wikipedia.org/wiki/Tuition_fees_in_the_United_Kingdom"
+    },
+    {
+      "id": "pricesgb-54",
+      "label": "Dacia Spring",
+      "detail": "Small electric car, cheapest version",
+      "value": 11990,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://www.dacia.co.uk/",
+      "fact": "When it came out, it was Europe's cheapest electric car",
+      "factSource": "https://en.wikipedia.org/wiki/Dacia_Spring",
+      "calc": "list price before metallic paint"
+    },
+    {
+      "id": "pricesgb-55",
+      "label": "Dacia Sandero",
+      "detail": "Dacia's small five-door car, cheapest version",
+      "value": 14765,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://www.dacia.co.uk/",
+      "fact": "It has been Europe's best-selling car several years running",
+      "factSource": "https://en.wikipedia.org/wiki/Dacia_Sandero",
+      "calc": "list price before metallic paint"
+    },
+    {
+      "id": "pricesgb-56",
+      "label": "Dacia Bigster",
+      "detail": "Dacia's family SUV, cheapest version",
+      "value": 25215,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://www.dacia.co.uk/",
+      "fact": "It is a stretched Duster, built in Mioveni, Romania",
+      "factSource": "https://en.wikipedia.org/wiki/Dacia_Bigster",
+      "calc": "list price before metallic paint"
+    },
+    {
+      "id": "pricesgb-57",
+      "label": "Ford Puma",
+      "detail": "Ford's small SUV, cheapest version",
+      "value": 27145,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://www.ford.co.uk/cars/puma",
+      "fact": "It was Britain's best-selling car in 2023, 2024 and 2025",
+      "factSource": "https://en.wikipedia.org/wiki/Ford_Puma_(crossover)",
+      "calc": "recommended on-the-road price"
+    },
+    {
+      "id": "pricesgb-58",
+      "label": "Porsche Carrera",
+      "detail": "The basic 911 sports car, new",
+      "value": 105200,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://www.porsche.com/uk/models/911/",
+      "fact": "The one-millionth 911 was built in May 2017",
+      "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
+    },
+    {
+      "id": "pricesgb-59",
+      "label": "Porsche Carrera GTS",
+      "detail": "A sharper, faster version of the 911",
+      "value": 139400,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 2
+      },
+      "source": "https://www.porsche.com/uk/models/911/",
+      "fact": "Porsche first showed the 911 in September 1964",
+      "factSource": "https://en.wikipedia.org/wiki/Porsche_911"
+    }
+  ]
+}

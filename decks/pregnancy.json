@@ -10,6 +10,8 @@
   "one": " day",
   "compactFrom": null
  },
+ "scope": "From mating to birth",
+ "gap": 0.05,
  "cards": [
   {
    "id": "pregnancy-1",
@@ -170,22 +172,6 @@
    "fact": "A wolf can have fertile young with a coyote or golden jackal",
    "factSource": "https://en.wikipedia.org/wiki/Gray_wolf",
    "as": "a gray wolf"
-  },
-  {
-   "id": "pregnancy-11",
-   "label": "Raccoon",
-   "detail": "Masked night-time forager",
-   "value": 63,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://genomics.senescence.info/species/entry.php?species=Procyon_lotor",
-   "fact": "It can remember how to solve a task for at least three years",
-   "factSource": "https://en.wikipedia.org/wiki/Raccoon",
-   "as": "a raccoon"
   },
   {
    "id": "pregnancy-12",
@@ -620,22 +606,6 @@
    "as": "a cow"
   },
   {
-   "id": "pregnancy-39",
-   "label": "Human",
-   "detail": "The person reading this",
-   "value": 280,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://genomics.senescence.info/species/entry.php?species=Homo_sapiens",
-   "fact": "The most abundant and widespread of all primates",
-   "factSource": "https://en.wikipedia.org/wiki/Human",
-   "as": "a human"
-  },
-  {
    "id": "pregnancy-40",
    "label": "Water buffalo",
    "detail": "Horned farm animal of Asia",
@@ -858,6 +828,70 @@
    "fact": "Its group name Loxodonta points to lozenge shaped molar enamel",
    "factSource": "https://en.wikipedia.org/wiki/African_elephant",
    "as": "an African elephant"
+  },
+  {
+   "id": "pregnancy-54",
+   "label": "Human",
+   "detail": "The person reading this",
+   "value": 266,
+   "source": "https://en.wikipedia.org/wiki/Pregnancy",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Doctors usually count 40 weeks, from the start of the last period",
+   "calc": "About 38 weeks from fertilisation = 266 days",
+   "as": "a human"
+  },
+  {
+   "id": "pregnancy-55",
+   "label": "Domestic dog",
+   "detail": "The pet that barks and wags its tail",
+   "value": 63,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Canis_familiaris",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Dogs were tamed over 14,000 years ago, before farming began",
+   "factSource": "https://en.wikipedia.org/wiki/Dog",
+   "as": "a dog"
+  },
+  {
+   "id": "pregnancy-56",
+   "label": "Hanuman langur",
+   "detail": "Grey, black-faced monkey of India",
+   "value": 192,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Semnopithecus_entellus",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It lives even in big cities, such as Jodhpur in Rajasthan",
+   "factSource": "https://en.wikipedia.org/wiki/Gray_langur",
+   "as": "a Hanuman langur"
+  },
+  {
+   "id": "pregnancy-57",
+   "label": "White-tailed deer",
+   "detail": "The common deer of North America",
+   "value": 198,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Odocoileus_virginianus",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "It raises its white tail to warn a predator that it's been seen",
+   "factSource": "https://en.wikipedia.org/wiki/White-tailed_deer",
+   "as": "a white-tailed deer"
   }
  ]
 }

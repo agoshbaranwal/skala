@@ -8,13 +8,21 @@
  "format": {
   "sig": 3
  },
+ "scope": "Certified sales worldwide, Nov 2026",
+ "only": [
+  "eu",
+  "us",
+  "w"
+ ],
+ "dailyUntil": "2026-12-02",
+ "gap": 0.03,
  "cards": [
   {
-   "id": "albumsales-1",
+   "id": "albumsales-62",
    "label": "Thriller",
    "detail": "Michael Jackson, 1982, with Billie Jean",
-   "value": 70000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
+   "value": 51400000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
    "known": 1,
    "kr": {
     "in": 1,
@@ -25,41 +33,26 @@
    "factSource": "https://en.wikipedia.org/wiki/Thriller_(album)"
   },
   {
-   "id": "albumsales-2",
-   "label": "Back in Black",
-   "detail": "AC/DC, 1980, with You Shook Me All Night Long",
-   "value": 50000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1,
+   "id": "albumsales-63",
+   "label": "Their Greatest Hits",
+   "detail": "The Eagles' first hits collection, 1976",
+   "value": 43200000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 3,
    "kr": {
     "in": 3,
     "eu": 2,
-    "us": 1
+    "us": 2
    },
-   "fact": "Recorded over seven weeks in the Bahamas",
-   "factSource": "https://en.wikipedia.org/wiki/Back_in_Black"
+   "fact": "The first album ever certified Platinum in the US, an award introduced in 1976",
+   "factSource": "https://en.wikipedia.org/wiki/Their_Greatest_Hits_(1971%E2%80%931975)"
   },
   {
-   "id": "albumsales-3",
-   "label": "The Dark Side of the Moon",
-   "detail": "Pink Floyd, 1973, with Money",
-   "value": 45000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Made at EMI Studios, now Abbey Road Studios",
-   "factSource": "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon"
-  },
-  {
-   "id": "albumsales-4",
+   "id": "albumsales-64",
    "label": "Hotel California",
    "detail": "Eagles, 1976",
-   "value": 42000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
+   "value": 33800000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
    "known": 1,
    "kr": {
     "in": 2,
@@ -70,625 +63,41 @@
    "factSource": "https://en.wikipedia.org/wiki/Hotel_California_(album)"
   },
   {
-   "id": "albumsales-5",
-   "label": "Rumours",
-   "detail": "Fleetwood Mac, 1977, with Dreams",
-   "value": 40000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1,
+   "id": "albumsales-65",
+   "label": "Back in Black",
+   "detail": "AC/DC, 1980, with You Shook Me All Night Long",
+   "value": 31200000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
    "kr": {
     "in": 3,
     "eu": 2,
     "us": 1
    },
-   "fact": "Recorded while band members were going through break-ups with one another",
-   "factSource": "https://en.wikipedia.org/wiki/Rumours_(album)"
+   "fact": "Recorded over seven weeks in the Bahamas",
+   "factSource": "https://en.wikipedia.org/wiki/Back_in_Black"
   },
   {
-   "id": "albumsales-6",
-   "label": "Led Zeppelin IV",
-   "detail": "Led Zeppelin, 1971",
-   "value": 37000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1,
+   "id": "albumsales-66",
+   "label": "Come On Over",
+   "detail": "Shania Twain, 1997, with You're Still the One",
+   "value": 30700000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 3,
    "kr": {
     "in": 3,
     "eu": 2,
-    "us": 2
-   },
-   "fact": "No title, just four symbols, one chosen by each member",
-   "factSource": "https://en.wikipedia.org/wiki/Led_Zeppelin_IV"
-  },
-  {
-   "id": "albumsales-7",
-   "label": "Bad",
-   "detail": "Michael Jackson, 1987",
-   "value": 35000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
     "us": 1
    },
-   "fact": "Jackson wrote and co-produced all but two of its songs",
-   "factSource": "https://en.wikipedia.org/wiki/Bad_(album)"
+   "fact": "Twelve of its songs came out as singles",
+   "factSource": "https://en.wikipedia.org/wiki/Come_On_Over"
   },
   {
-   "id": "albumsales-8",
-   "label": "Jagged Little Pill",
-   "detail": "Alanis Morissette, 1995, with Ironic",
-   "value": 33000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "The title comes from a line in the song You Learn",
-   "factSource": "https://en.wikipedia.org/wiki/Jagged_Little_Pill"
-  },
-  {
-   "id": "albumsales-9",
-   "label": "Abbey Road",
-   "detail": "The Beatles, 1969",
-   "value": 30000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "The last album the Beatles recorded",
-   "factSource": "https://en.wikipedia.org/wiki/Abbey_Road"
-  },
-  {
-   "id": "albumsales-10",
-   "label": "Come Away with Me",
-   "detail": "Norah Jones, 2002",
-   "value": 28000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "The best-selling debut album by a female artist of all time",
-   "factSource": "https://en.wikipedia.org/wiki/Come_Away_with_Me"
-  },
-  {
-   "id": "albumsales-11",
-   "label": "Titanic (soundtrack)",
-   "detail": "James Horner's film score, with My Heart Will Go On",
-   "value": 27000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "The best-selling mainly orchestral soundtrack of all time",
-   "factSource": "https://en.wikipedia.org/wiki/Titanic:_Music_from_the_Motion_Picture"
-  },
-  {
-   "id": "albumsales-12",
-   "label": "Unplugged",
-   "detail": "Eric Clapton, 1992",
-   "value": 26000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "The best-selling live album ever; it includes Tears in Heaven and Layla",
-   "factSource": "https://en.wikipedia.org/wiki/Unplugged_(Eric_Clapton_album)"
-  },
-  {
-   "id": "albumsales-13",
-   "label": "Dilwale Dulhania Le Jayenge",
-   "detail": "Soundtrack of the hit Shah Rukh Khan film, 1995",
-   "value": 25000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_India",
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "Its seven songs took four months to develop, and it won two Filmfare Awards",
-   "factSource": "https://en.wikipedia.org/wiki/Dilwale_Dulhania_Le_Jayenge_(soundtrack)"
-  },
-  {
-   "id": "albumsales-14",
-   "label": "Millennium",
-   "detail": "Backstreet Boys, 1999, with I Want It That Way",
-   "value": 24000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Shipped 11 million copies in the US in 1999 alone, a record for one year",
-   "factSource": "https://en.wikipedia.org/wiki/Millennium_(Backstreet_Boys_album)"
-  },
-  {
-   "id": "albumsales-15",
-   "label": "Spice",
-   "detail": "Spice Girls, 1996, with Wannabe",
-   "value": 23000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Topped the charts in more than 17 countries; the hype was likened to Beatlemania",
-   "factSource": "https://en.wikipedia.org/wiki/Spice_(album)"
-  },
-  {
-   "id": "albumsales-16",
-   "label": "(What's the Story) Morning Glory?",
-   "detail": "Oasis, 1995, with Wonderwall",
-   "value": 22000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 2
-   },
-   "fact": "Sold a record 345,000 in week one, then 10 weeks at number one",
-   "factSource": "https://en.wikipedia.org/wiki/Morning_Glory%3F"
-  },
-  {
-   "id": "albumsales-17",
-   "label": "Like a Virgin",
-   "detail": "Madonna, 1984",
-   "value": 21000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Madonna picked every song herself and chose Nile Rodgers to produce it",
-   "factSource": "https://en.wikipedia.org/wiki/Like_a_Virgin_(album)"
-  },
-  {
-   "id": "albumsales-18",
-   "label": "Romanza",
-   "detail": "Andrea Bocelli, 1997, with Time to Say Goodbye",
-   "value": 20000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "The best-selling Italian-language album of all time",
-   "factSource": "https://en.wikipedia.org/wiki/Romanza"
-  },
-  {
-   "id": "albumsales-20",
-   "label": "No Need to Argue",
-   "detail": "The Cranberries, 1994, with Zombie",
-   "value": 17000000,
-   "source": "https://en.wikipedia.org/wiki/No_Need_to_Argue",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "The Irish band's best-selling album, darker in mood than their first",
-   "factSource": "https://en.wikipedia.org/wiki/No_Need_to_Argue"
-  },
-  {
-   "id": "albumsales-21",
-   "label": "Graceland",
-   "detail": "Paul Simon, 1986, with You Can Call Me Al",
-   "value": 16000000,
-   "source": "https://en.wikipedia.org/wiki/Graceland_(album)",
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Born from a bootleg cassette of South African street music"
-  },
-  {
-   "id": "albumsales-22",
-   "label": "The Fame",
-   "detail": "Lady Gaga, 2008, with Poker Face",
-   "value": 15000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_of_the_21st_century",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Its first two singles both topped charts in several countries",
-   "factSource": "https://en.wikipedia.org/wiki/The_Fame"
-  },
-  {
-   "id": "albumsales-23",
-   "label": "Aquarium",
-   "detail": "Aqua, 1997, with Barbie Girl",
-   "value": 14000000,
-   "source": "https://en.wikipedia.org/wiki/Aquarium_(Aqua_album)",
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 2
-   },
-   "fact": "Barbie Girl, its third single, went to number one across Europe and Australia",
-   "factSource": "https://en.wikipedia.org/wiki/Aquarium_(Aqua_album)"
-  },
-  {
-   "id": "albumsales-24",
-   "label": "Laundry Service",
-   "detail": "Shakira, 2001, with Whenever, Wherever",
-   "value": 13000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_of_the_21st_century",
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Gloria Estefan urged her to sing in English, so Shakira learned it for the album",
-   "factSource": "https://en.wikipedia.org/wiki/Laundry_Service"
-  },
-  {
-   "id": "albumsales-25",
-   "label": "Dil To Pagal Hai",
-   "detail": "Soundtrack of a Shah Rukh Khan dance film, 1997",
-   "value": 12500000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_India",
-   "known": 3,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "The film cost ₹90 million to make and earned over ₹718 million worldwide",
-   "factSource": "https://en.wikipedia.org/wiki/Dil_To_Pagal_Hai"
-  },
-  {
-   "id": "albumsales-27",
-   "label": "Back to Bedlam",
-   "detail": "James Blunt, 2004, with You're Beautiful",
-   "value": 11000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_of_the_21st_century",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Named after Bethlem, a London hospital long known as Bedlam",
-   "factSource": "https://en.wikipedia.org/wiki/Back_to_Bedlam"
-  },
-  {
-   "id": "albumsales-28",
-   "label": "Frozen (soundtrack)",
-   "detail": "Disney film soundtrack, 2013",
-   "value": 10000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_of_the_21st_century",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Has two versions of Let It Go, one by Idina Menzel and one by Demi Lovato",
-   "factSource": "https://en.wikipedia.org/wiki/Frozen_(soundtrack)"
-  },
-  {
-   "id": "albumsales-29",
-   "label": "Elephunk",
-   "detail": "Black Eyed Peas, 2003, with Where Is the Love?",
-   "value": 9000000,
-   "source": "https://en.wikipedia.org/wiki/Elephunk",
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Fergie joined the group as its singer while this album was being made",
-   "factSource": "https://en.wikipedia.org/wiki/Elephunk"
-  },
-  {
-   "id": "albumsales-30",
-   "label": "Buena Vista Social Club",
-   "detail": "Cuban musicians' ensemble, 1997",
-   "value": 8000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Latin_albums",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "fact": "Recorded in Havana in March 1996 and produced by American guitarist Ry Cooder",
-   "factSource": "https://en.wikipedia.org/wiki/Buena_Vista_Social_Club_(album)"
-  },
-  {
-   "id": "albumsales-31",
-   "label": "Greatest Works of Art",
-   "detail": "Taiwanese star Jay Chou, 2022",
-   "value": 7200000,
-   "source": "https://en.wikipedia.org/wiki/Greatest_Works_of_Art",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "His first album since 2016, it draws on European art for inspiration",
-   "factSource": "https://en.wikipedia.org/wiki/Greatest_Works_of_Art"
-  },
-  {
-   "id": "albumsales-32",
-   "label": "OK Computer",
-   "detail": "Radiohead, 1997",
-   "value": 6900000,
-   "source": "https://en.wikipedia.org/wiki/OK_Computer",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Mostly recorded in a rehearsal space and in a historic mansion in Bath",
-   "factSource": "https://en.wikipedia.org/wiki/OK_Computer"
-  },
-  {
-   "id": "albumsales-34",
-   "label": "Fever",
-   "detail": "Kylie Minogue, 2001, with Can't Get You Out of My Head",
-   "value": 6000000,
-   "source": "https://en.wikipedia.org/wiki/Fever_(Kylie_Minogue_album)",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 2
-   },
-   "fact": "Went to number one in Australia, Germany, Russia and the UK",
-   "factSource": "https://en.wikipedia.org/wiki/Fever_(Kylie_Minogue_album)"
-  },
-  {
-   "id": "albumsales-36",
-   "label": "Pure Heroine",
-   "detail": "Lorde, 2013, with Royals",
-   "value": 5000000,
-   "source": "https://en.wikipedia.org/wiki/Pure_Heroine",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Lorde began writing songs on guitar at 13 or 14; this was her first album",
-   "factSource": "https://en.wikipedia.org/wiki/Pure_Heroine"
-  },
-  {
-   "id": "albumsales-37",
-   "label": "Debut",
-   "detail": "Icelandic singer Björk, 1993",
-   "value": 4700000,
-   "source": "https://en.wikipedia.org/wiki/Debut_(Bj%C3%B6rk_album)",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "fact": "Björk's first album after her band, the Sugarcubes, split up",
-   "factSource": "https://en.wikipedia.org/wiki/Debut_(Bj%C3%B6rk_album)"
-  },
-  {
-   "id": "albumsales-38",
-   "label": "Ölürüm Sana",
-   "detail": "Turkish star Tarkan, 1997, with Şımarık",
-   "value": 4500000,
-   "source": "https://en.wikipedia.org/wiki/%C3%96l%C3%BCr%C3%BCm_Sana_(album)",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "fact": "Took a year and a half to record, and sold over 3 million copies in Turkey alone",
-   "factSource": "https://en.wikipedia.org/wiki/%C3%96l%C3%BCr%C3%BCm_Sana_(album)"
-  },
-  {
-   "id": "albumsales-39",
-   "label": "Worldbeat",
-   "detail": "Kaoma, 1989, with Lambada",
-   "value": 4000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Latin_albums",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "fact": "Sung in Portuguese, Spanish and English, it topped the US Latin pop chart",
-   "factSource": "https://en.wikipedia.org/wiki/Worldbeat_(album)"
-  },
-  {
-   "id": "albumsales-40",
-   "label": "Sueños Líquidos",
-   "detail": "Mexican rock band Maná, 1997",
-   "value": 3500000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Latin_albums",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "Recorded in the coastal city of Puerto Vallarta, around the theme of water",
-   "factSource": "https://en.wikipedia.org/wiki/Sue%C3%B1os_L%C3%ADquidos"
-  },
-  {
-   "id": "albumsales-42",
-   "label": "Born Pink",
-   "detail": "Blackpink, 2022, sales in South Korea only",
-   "value": 3066220,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_South_Korea",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Pink Venom topped the national charts of 10 countries",
-   "factSource": "https://en.wikipedia.org/wiki/Born_Pink"
-  },
-  {
-   "id": "albumsales-43",
-   "label": "Hijas del Tomate",
-   "detail": "Las Ketchup, 2002, with The Ketchup Song",
-   "value": 2600000,
-   "source": "https://en.wikipedia.org/wiki/Hijas_del_Tomate",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "fact": "Its title means Daughters of the Tomato",
-   "factSource": "https://en.wikipedia.org/wiki/Hijas_del_Tomate"
-  },
-  {
-   "id": "albumsales-44",
-   "label": "Voyage",
-   "detail": "ABBA, 2021",
-   "value": 2500000,
-   "source": "https://en.wikipedia.org/wiki/Voyage_(ABBA_album)",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 2
-   },
-   "fact": "ABBA's first album of new songs in forty years",
-   "factSource": "https://en.wikipedia.org/wiki/Voyage_(ABBA_album)"
-  },
-  {
-   "id": "albumsales-46",
-   "label": "Mi Reflejo",
-   "detail": "Christina Aguilera's Spanish album, 2000",
-   "value": 2200000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Latin_albums",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Includes five Spanish versions of songs from her first album",
-   "factSource": "https://en.wikipedia.org/wiki/Mi_Reflejo"
-  },
-  {
-   "id": "albumsales-47",
-   "label": "YHLQMDLG",
-   "detail": "Bad Bunny, 2020",
-   "value": 2000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Latin_albums",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Short for Yo Hago Lo Que Me Da La Gana; Spotify's most-streamed album of 2020",
-   "factSource": "https://en.wikipedia.org/wiki/YHLQMDLG"
-  },
-  {
-   "id": "albumsales-48",
-   "label": "Blackstar",
-   "detail": "David Bowie, 2016",
-   "value": 1900000,
-   "source": "https://en.wikipedia.org/wiki/Blackstar_(album)",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Came out on Bowie's 69th birthday, and was recorded in secret in New York",
-   "factSource": "https://en.wikipedia.org/wiki/Blackstar_(album)"
-  },
-  {
-   "id": "albumsales-50",
-   "label": "Wings",
-   "detail": "BTS, 2016, sales in South Korea only",
-   "value": 1528355,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_albums_in_South_Korea",
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Inspired by Hermann Hesse's coming-of-age novel Demian",
-   "factSource": "https://en.wikipedia.org/wiki/Wings_(BTS_album)"
-  },
-  {
-   "id": "albumsales-52",
-   "label": "Hounds of Love",
-   "detail": "Kate Bush, 1985, with Running Up That Hill",
-   "value": 1100000,
-   "source": "https://en.wikipedia.org/wiki/Hounds_of_Love",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Its hit Running Up That Hill reached UK number one in 2022, long after 1985",
-   "factSource": "https://en.wikipedia.org/wiki/Hounds_of_Love"
-  },
-  {
-   "id": "albumsales-53",
-   "label": "To Pimp a Butterfly",
-   "detail": "Kendrick Lamar, 2015",
-   "value": 1000000,
-   "source": "https://en.wikipedia.org/wiki/To_Pimp_a_Butterfly",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Draws on jazz, funk and soul, with guests including Snoop Dogg",
-   "factSource": "https://en.wikipedia.org/wiki/To_Pimp_a_Butterfly"
-  },
-  {
-   "id": "albumsales-54",
+   "id": "albumsales-67",
    "label": "21",
    "detail": "Adele, 2011, with Rolling in the Deep",
-   "value": 31000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1384512293",
+   "value": 30400000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
    "known": 1,
    "kr": {
     "in": 2,
@@ -699,11 +108,236 @@
    "factSource": "https://en.wikipedia.org/wiki/21_(Adele_album)"
   },
   {
-   "id": "albumsales-55",
+   "id": "albumsales-68",
+   "label": "Rumours",
+   "detail": "Fleetwood Mac, 1977, with Dreams",
+   "value": 30300000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "Recorded while band members were going through break-ups with one another",
+   "factSource": "https://en.wikipedia.org/wiki/Rumours_(album)"
+  },
+  {
+   "id": "albumsales-69",
+   "label": "The Bodyguard",
+   "detail": "Whitney Houston's film soundtrack, 1992",
+   "value": 29700000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "It spent 20 weeks at number one in the US, though not all in a row",
+   "factSource": "https://en.wikipedia.org/wiki/The_Bodyguard_(soundtrack)"
+  },
+  {
+   "id": "albumsales-70",
+   "label": "Metallica (the Black Album)",
+   "detail": "Metallica, 1991, with Enter Sandman",
+   "value": 27000000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "Metallica's first album to top the charts; it was number one in ten countries",
+   "factSource": "https://en.wikipedia.org/wiki/Metallica_(album)"
+  },
+  {
+   "id": "albumsales-71",
+   "label": "Jagged Little Pill",
+   "detail": "Alanis Morissette, 1995, with Ironic",
+   "value": 26400000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "The title comes from a line in the song You Learn",
+   "factSource": "https://en.wikipedia.org/wiki/Jagged_Little_Pill"
+  },
+  {
+   "id": "albumsales-72",
+   "label": "Legend",
+   "detail": "Bob Marley and the Wailers' best-of, 1984",
+   "value": 25900000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its run on the US album chart is the second-longest in history",
+   "factSource": "https://en.wikipedia.org/wiki/Legend_(Bob_Marley_and_the_Wailers_album)"
+  },
+  {
+   "id": "albumsales-73",
+   "label": "The Dark Side of the Moon",
+   "detail": "Pink Floyd, 1973, with Money",
+   "value": 25700000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Made at EMI Studios, now Abbey Road Studios",
+   "factSource": "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon"
+  },
+  {
+   "id": "albumsales-74",
+   "label": "Nevermind",
+   "detail": "Nirvana, 1991, with Smells Like Teen Spirit",
+   "value": 24800000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "US critics voted it the best album of 1991 in the Pazz & Jop poll",
+   "factSource": "https://en.wikipedia.org/wiki/Nevermind"
+  },
+  {
+   "id": "albumsales-75",
+   "label": "Dookie",
+   "detail": "Green Day, 1994, with Basket Case",
+   "value": 24600000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "In 2024 it was chosen for the US National Recording Registry",
+   "factSource": "https://en.wikipedia.org/wiki/Dookie"
+  },
+  {
+   "id": "albumsales-76",
+   "label": "Dirty Dancing",
+   "detail": "Film soundtrack, 1987, with (I've Had) The Time of My Life",
+   "value": 24100000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "It spent 18 weeks at number one on the US Billboard 200",
+   "factSource": "https://en.wikipedia.org/wiki/Dirty_Dancing_(soundtrack)"
+  },
+  {
+   "id": "albumsales-77",
+   "label": "The Beatles' 1",
+   "detail": "Their number-one singles, collected in 2000",
+   "value": 23200000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Their first compilation on a single CD; it topped charts around the world",
+   "factSource": "https://en.wikipedia.org/wiki/1_(Beatles_album)"
+  },
+  {
+   "id": "albumsales-78",
+   "label": "Appetite for Destruction",
+   "detail": "Guns N' Roses, 1987, with Sweet Child O' Mine",
+   "value": 22800000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "The best-selling debut album in US history",
+   "factSource": "https://en.wikipedia.org/wiki/Appetite_for_Destruction"
+  },
+  {
+   "id": "albumsales-79",
+   "label": "Saturday Night Fever",
+   "detail": "Bee Gees and others, film soundtrack, 1977",
+   "value": 22100000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "It stayed at the top of the US chart for 24 weeks in a row",
+   "factSource": "https://en.wikipedia.org/wiki/Saturday_Night_Fever_(soundtrack)"
+  },
+  {
+   "id": "albumsales-80",
+   "label": "Born in the U.S.A.",
+   "detail": "Bruce Springsteen, 1984, with Dancing in the Dark",
+   "value": 22000000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "Its cover photo appears on lists of the best album covers ever",
+   "factSource": "https://en.wikipedia.org/wiki/Born_in_the_U.S.A."
+  },
+  {
+   "id": "albumsales-81",
+   "label": "ABBA Gold",
+   "detail": "ABBA's greatest hits, 1992",
+   "value": 21900000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "In 2021 it became the first album to spend 1,000 weeks on the UK chart",
+   "factSource": "https://en.wikipedia.org/wiki/Gold:_Greatest_Hits_(ABBA_album)"
+  },
+  {
+   "id": "albumsales-82",
+   "label": "Bad",
+   "detail": "Michael Jackson, 1987",
+   "value": 21500000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Jackson wrote and co-produced all but two of its songs",
+   "factSource": "https://en.wikipedia.org/wiki/Bad_(album)"
+  },
+  {
+   "id": "albumsales-83",
    "label": "Falling into You",
    "detail": "Celine Dion, 1996, with Because You Loved Me",
-   "value": 32000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1384512293",
+   "value": 21100000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
    "known": 2,
    "kr": {
     "in": 2,
@@ -714,93 +348,604 @@
    "factSource": "https://en.wikipedia.org/wiki/Falling_into_You"
   },
   {
-   "id": "albumsales-56",
-   "label": "Their Greatest Hits",
-   "detail": "The Eagles' first hits collection, 1976",
-   "value": 44000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1384512293",
+   "id": "albumsales-84",
+   "label": "Brothers in Arms",
+   "detail": "Dire Straits, 1985, with Money for Nothing",
+   "value": 21100000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
    "known": 2,
    "kr": {
     "in": 3,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "It spent 34 weeks at number one on Australia's album chart",
+   "factSource": "https://en.wikipedia.org/wiki/Brothers_in_Arms_(album)"
+  },
+  {
+   "id": "albumsales-85",
+   "label": "The Immaculate Collection",
+   "detail": "Madonna's greatest hits, 1990",
+   "value": 21000000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "The first album to use QSound, a process applied to its remixed tracks",
+   "factSource": "https://en.wikipedia.org/wiki/The_Immaculate_Collection"
+  },
+  {
+   "id": "albumsales-86",
+   "label": "Supernatural",
+   "detail": "Santana, 1999, with Smooth",
+   "value": 20800000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "Its single Smooth spent 12 weeks at number one in the US",
+   "factSource": "https://en.wikipedia.org/wiki/Supernatural_(Santana_album)"
+  },
+  {
+   "id": "albumsales-87",
+   "label": "Queen's Greatest Hits",
+   "detail": "Queen, 1981, with Bohemian Rhapsody",
+   "value": 20600000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "It charted again around the world after the 2018 film Bohemian Rhapsody",
+   "factSource": "https://en.wikipedia.org/wiki/Greatest_Hits_(Queen_album)"
+  },
+  {
+   "id": "albumsales-88",
+   "label": "Let's Talk About Love",
+   "detail": "Celine Dion, 1997",
+   "value": 20500000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 3,
+   "kr": {
+    "in": 2,
     "eu": 2,
     "us": 2
    },
-   "fact": "The first album ever certified Platinum in the US, an award introduced in 1976",
-   "factSource": "https://en.wikipedia.org/wiki/Their_Greatest_Hits_(1971%E2%80%931975)"
+   "fact": "Barbra Streisand, the Bee Gees and Luciano Pavarotti all appear on it",
+   "factSource": "https://en.wikipedia.org/wiki/Let%27s_Talk_About_Love"
   },
   {
-   "id": "albumsales-57",
-   "label": "Fearless",
-   "detail": "Taylor Swift, 2008, with Love Story",
-   "value": 12000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums_of_the_21st_century&oldid=1384693029",
+   "id": "albumsales-89",
+   "label": "...Baby One More Time",
+   "detail": "Britney Spears' first album, 1999",
+   "value": 20100000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
    "known": 1,
    "kr": {
     "in": 2,
     "eu": 1,
     "us": 1
    },
-   "fact": "Swift wrote most of it while she was on tour in 2007 and 2008",
-   "factSource": "https://en.wikipedia.org/wiki/Fearless_(Taylor_Swift_album)"
+   "fact": "Rolling Stone named its title song the greatest debut single of all time",
+   "factSource": "https://en.wikipedia.org/wiki/...Baby_One_More_Time_(album)"
   },
   {
-   "id": "albumsales-58",
-   "label": "Map of the Soul: 7",
-   "detail": "BTS, 2020, with the song On, sales in South Korea only",
-   "value": 5136682,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums_in_South_Korea&oldid=1383790680",
+   "id": "albumsales-90",
+   "label": "Grease",
+   "detail": "Film soundtrack, 1978, with Summer Nights",
+   "value": 20000000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its You're the One That I Want went to number one in both the US and the UK",
+   "factSource": "https://en.wikipedia.org/wiki/Grease_(soundtrack)"
+  },
+  {
+   "id": "albumsales-91",
+   "label": "Come Away with Me",
+   "detail": "Norah Jones, 2002",
+   "value": 19900000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "The best-selling debut album by a female artist of all time",
+   "factSource": "https://en.wikipedia.org/wiki/Come_Away_with_Me"
+  },
+  {
+   "id": "albumsales-92",
+   "label": "The Wall",
+   "detail": "Pink Floyd, 1979, with Another Brick in the Wall",
+   "value": 19200000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its Another Brick in the Wall, Part 2 was the band's only UK and US number one",
+   "factSource": "https://en.wikipedia.org/wiki/The_Wall"
+  },
+  {
+   "id": "albumsales-93",
+   "label": "The Eminem Show",
+   "detail": "Eminem, 2002, with Without Me",
+   "value": 19100000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
    "known": 2,
    "kr": {
     "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "It topped the UK album chart for five weeks in a row",
+   "factSource": "https://en.wikipedia.org/wiki/The_Eminem_Show"
+  },
+  {
+   "id": "albumsales-94",
+   "label": "Millennium",
+   "detail": "Backstreet Boys, 1999, with I Want It That Way",
+   "value": 18400000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Shipped 11 million copies in the US in 1999 alone, a record for one year",
+   "factSource": "https://en.wikipedia.org/wiki/Millennium_(Backstreet_Boys_album)"
+  },
+  {
+   "id": "albumsales-95",
+   "label": "Sgt. Pepper's",
+   "detail": "The Beatles, 1967, with A Day in the Life",
+   "value": 18300000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "The first rock album to win the Grammy for Album of the Year",
+   "factSource": "https://en.wikipedia.org/wiki/Sgt._Pepper%27s_Lonely_Hearts_Club_Band"
+  },
+  {
+   "id": "albumsales-96",
+   "label": "Titanic (soundtrack)",
+   "detail": "James Horner's film score, with My Heart Will Go On",
+   "value": 18100000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "The best-selling mainly orchestral soundtrack of all time",
+   "factSource": "https://en.wikipedia.org/wiki/Titanic:_Music_from_the_Motion_Picture"
+  },
+  {
+   "id": "albumsales-97",
+   "label": "No Jacket Required",
+   "detail": "Phil Collins, 1985, with Sussudio",
+   "value": 17700000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 3,
+   "kr": {
+    "in": 3,
     "eu": 2,
     "us": 2
    },
-   "fact": "Sia sings on its song On, and Ed Sheeran co-wrote Make It Right",
-   "factSource": "https://en.wikipedia.org/wiki/Map_of_the_Soul:_7"
+   "fact": "It won three Grammys, including Album of the Year",
+   "factSource": "https://en.wikipedia.org/wiki/No_Jacket_Required"
   },
   {
-   "id": "albumsales-59",
-   "label": "First Love",
-   "detail": "Japan's best-selling album, by Hikaru Utada",
-   "value": 18000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=First_Love_(Hikaru_Utada_album)&oldid=1384477246",
+   "id": "albumsales-98",
+   "label": "The Marshall Mathers LP",
+   "detail": "Eminem, 2000, with The Real Slim Shady",
+   "value": 17500000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "It spent eight weeks in a row at number one in the US",
+   "factSource": "https://en.wikipedia.org/wiki/The_Marshall_Mathers_LP"
+  },
+  {
+   "id": "albumsales-99",
+   "label": "Hybrid Theory",
+   "detail": "Linkin Park's first album, 2000, with In the End",
+   "value": 17200000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its title comes from an earlier name of the band",
+   "factSource": "https://en.wikipedia.org/wiki/Hybrid_Theory"
+  },
+  {
+   "id": "albumsales-100",
+   "label": "Unplugged",
+   "detail": "Eric Clapton, 1992",
+   "value": 17000000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "The best-selling live album ever; it includes Tears in Heaven and Layla",
+   "factSource": "https://en.wikipedia.org/wiki/Unplugged_(Eric_Clapton_album)"
+  },
+  {
+   "id": "albumsales-101",
+   "label": "Abbey Road",
+   "detail": "The Beatles, 1969",
+   "value": 16900000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "The last album the Beatles recorded",
+   "factSource": "https://en.wikipedia.org/wiki/Abbey_Road"
+  },
+  {
+   "id": "albumsales-102",
+   "label": "The Joshua Tree",
+   "detail": "U2, 1987, with With or Without You",
+   "value": 16700000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "U2's first number-one album in the US",
+   "factSource": "https://en.wikipedia.org/wiki/The_Joshua_Tree"
+  },
+  {
+   "id": "albumsales-103",
+   "label": "Spice",
+   "detail": "Spice Girls, 1996, with Wannabe",
+   "value": 16400000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Topped the charts in more than 17 countries; the hype was likened to Beatlemania",
+   "factSource": "https://en.wikipedia.org/wiki/Spice_(album)"
+  },
+  {
+   "id": "albumsales-104",
+   "label": "Like a Virgin",
+   "detail": "Madonna, 1984",
+   "value": 16200000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Madonna picked every song herself and chose Nile Rodgers to produce it",
+   "factSource": "https://en.wikipedia.org/wiki/Like_a_Virgin_(album)"
+  },
+  {
+   "id": "albumsales-105",
+   "label": "Purple Rain",
+   "detail": "Prince and the Revolution, 1984, film soundtrack",
+   "value": 15700000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "It won the Academy Award for Best Original Song Score",
+   "factSource": "https://en.wikipedia.org/wiki/Purple_Rain_(album)"
+  },
+  {
+   "id": "albumsales-106",
+   "label": "Daydream",
+   "detail": "Mariah Carey, 1995, with Fantasy",
+   "value": 15200000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
+    "us": 2
+   },
+   "fact": "Its Fantasy was the first song by a woman to debut at US number one",
+   "factSource": "https://en.wikipedia.org/wiki/Daydream_(Mariah_Carey_album)"
+  },
+  {
+   "id": "albumsales-107",
+   "label": "Tapestry",
+   "detail": "Carole King, 1971, with It's Too Late",
+   "value": 15100000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "fact": "It won four Grammy Awards in one night",
+   "factSource": "https://en.wikipedia.org/wiki/Tapestry_(Carole_King_album)"
+  },
+  {
+   "id": "albumsales-108",
+   "label": "Cross Road",
+   "detail": "Bon Jovi's first greatest hits, 1994",
+   "value": 15000000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
     "us": 3
    },
-   "fact": "Utada made it at 14 to 15; it sold over two million copies in its first week"
+   "fact": "The diner on its cover is a real one in Wall Township, New Jersey",
+   "factSource": "https://en.wikipedia.org/wiki/Cross_Road_(album)"
   },
   {
-   "id": "albumsales-60",
-   "label": "Dónde Están los Ladrones?",
-   "detail": "Shakira's Spanish album, 1998",
-   "value": 7000000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_Latin_albums&oldid=1375127736",
+   "id": "albumsales-109",
+   "label": "True Blue",
+   "detail": "Madonna, 1986, with Papa Don't Preach",
+   "value": 14500000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "It topped the charts in a record 28 countries",
+   "factSource": "https://en.wikipedia.org/wiki/True_Blue_(album)"
+  },
+  {
+   "id": "albumsales-110",
+   "label": "Happy Nation",
+   "detail": "Ace of Base, 1993, with All That She Wants",
+   "value": 14400000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 2,
     "us": 2
    },
-   "fact": "While making it she met producer Emilio Estefan, who became her manager",
-   "factSource": "https://en.wikipedia.org/wiki/D%C3%B3nde_Est%C3%A1n_los_Ladrones%3F"
+   "fact": "In North America it came out as The Sign, with three new songs",
+   "factSource": "https://en.wikipedia.org/wiki/Happy_Nation_(album)"
   },
   {
-   "id": "albumsales-61",
-   "label": "Mi Tierra",
-   "detail": "Gloria Estefan's Spanish-language album, 1993",
-   "value": 5200000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_Latin_albums&oldid=1375127736",
+   "id": "albumsales-111",
+   "label": "Faith",
+   "detail": "George Michael's first solo album, 1987",
+   "value": 13900000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "The first album by a white solo artist to top Billboard's Black Albums chart",
+   "factSource": "https://en.wikipedia.org/wiki/Faith_(George_Michael_album)"
+  },
+  {
+   "id": "albumsales-112",
+   "label": "The Miseducation of Lauryn Hill",
+   "detail": "Lauryn Hill, 1998, with Doo Wop (That Thing)",
+   "value": 13700000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 2
    },
-   "fact": "Spent 58 weeks at number one on the US Latin albums chart",
-   "factSource": "https://en.wikipedia.org/wiki/Mi_Tierra"
+   "fact": "It set records for the most Grammy nominations and wins by a woman in one night",
+   "factSource": "https://en.wikipedia.org/wiki/The_Miseducation_of_Lauryn_Hill"
+  },
+  {
+   "id": "albumsales-113",
+   "label": "Tracy Chapman",
+   "detail": "Her first album, 1988, with Fast Car",
+   "value": 13300000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "She performed Fast Car at the Nelson Mandela 70th Birthday Tribute",
+   "factSource": "https://en.wikipedia.org/wiki/Tracy_Chapman_(album)"
+  },
+  {
+   "id": "albumsales-114",
+   "label": "Off the Wall",
+   "detail": "Michael Jackson, 1979, with Rock with You",
+   "value": 12800000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "He became the first solo artist with four US top-ten hits from one album",
+   "factSource": "https://en.wikipedia.org/wiki/Off_the_Wall"
+  },
+  {
+   "id": "albumsales-115",
+   "label": "Bridge over Troubled Water",
+   "detail": "Simon & Garfunkel, 1970, with The Boxer",
+   "value": 12500000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "It won six Grammys, including Album of the Year",
+   "factSource": "https://en.wikipedia.org/wiki/Bridge_over_Troubled_Water"
+  },
+  {
+   "id": "albumsales-116",
+   "label": "Can't Slow Down",
+   "detail": "Lionel Richie, 1983, with All Night Long",
+   "value": 12300000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "fact": "All five of its singles made the US top ten, and it won Album of the Year",
+   "factSource": "https://en.wikipedia.org/wiki/Can%27t_Slow_Down_(Lionel_Richie_album)"
+  },
+  {
+   "id": "albumsales-117",
+   "label": "(What's the Story) Morning Glory?",
+   "detail": "Oasis, 1995, with Wonderwall",
+   "value": 11600000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "Sold a record 345,000 in week one, then 10 weeks at number one",
+   "factSource": "https://en.wikipedia.org/wiki/Morning_Glory%3F"
+  },
+  {
+   "id": "albumsales-118",
+   "label": "American Idiot",
+   "detail": "Green Day, 2004, with Boulevard of Broken Dreams",
+   "value": 11600000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "Its story was turned into a Broadway musical",
+   "factSource": "https://en.wikipedia.org/wiki/American_Idiot"
+  },
+  {
+   "id": "albumsales-119",
+   "label": "The Score",
+   "detail": "Fugees, 1996, with Killing Me Softly",
+   "value": 11500000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "fact": "The first album by a hip-hop group nominated for Album of the Year",
+   "factSource": "https://en.wikipedia.org/wiki/The_Score_(album)"
+  },
+  {
+   "id": "albumsales-120",
+   "label": "The Colour of My Love",
+   "detail": "Celine Dion, 1993, with The Power of Love",
+   "value": 11100000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "Its single Think Twice topped the UK chart for five weeks in a row",
+   "factSource": "https://en.wikipedia.org/wiki/The_Colour_of_My_Love"
+  },
+  {
+   "id": "albumsales-121",
+   "label": "Wish You Were Here",
+   "detail": "Pink Floyd, 1975",
+   "value": 10900000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "Former member Syd Barrett happened to visit the studio while it was being made",
+   "factSource": "https://en.wikipedia.org/wiki/Wish_You_Were_Here_(Pink_Floyd_album)"
+  },
+  {
+   "id": "albumsales-122",
+   "label": "Back to Black",
+   "detail": "Amy Winehouse, 2006, with Rehab",
+   "value": 10800000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "It won a Grammy, and Amy Winehouse took four more awards at the same ceremony",
+   "factSource": "https://en.wikipedia.org/wiki/Back_to_Black"
+  },
+  {
+   "id": "albumsales-123",
+   "label": "Romanza",
+   "detail": "Andrea Bocelli, 1997, with Time to Say Goodbye",
+   "value": 10100000,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_best-selling_albums&oldid=1387319935",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "The best-selling Italian-language album of all time",
+   "factSource": "https://en.wikipedia.org/wiki/Romanza"
   }
  ]
 }

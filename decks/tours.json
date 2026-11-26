@@ -6,9 +6,17 @@
   "top": "Highest-grossing",
   "bottom": "Lowest-grossing",
   "format": {
-    "prefix": "$",
-    "sig": 3
+    "sig": 3,
+    "currency": "USD"
   },
+  "scope": "Not adjusted for inflation",
+  "only": [
+    "eu",
+    "us",
+    "w"
+  ],
+  "since": "2026-11-11",
+  "dailyUntil": "2026-12-02",
   "cards": [
     {
       "id": "tours-1",
@@ -955,6 +963,5 @@
       "fact": "Its only show behind the Iron Curtain was in Budapest, Hungary",
       "factSource": "https://en.wikipedia.org/wiki/Private_Dancer_Tour"
     }
-  ],
-  "since": "2026-11-11"
+  ]
 }

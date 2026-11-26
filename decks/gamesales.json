@@ -8,6 +8,7 @@
  "format": {
   "sig": 3
  },
+ "scope": "Publisher totals, all versions, Nov 2026",
  "cards": [
   {
    "id": "gamesales-1",
@@ -23,34 +24,6 @@
    }
   },
   {
-   "id": "gamesales-2",
-   "label": "Grand Theft Auto V",
-   "detail": "Heists and chaos in Los Santos, 2013",
-   "value": 230000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   }
-  },
-  {
-   "id": "gamesales-3",
-   "label": "Red Dead Redemption 2",
-   "detail": "Wild West action-adventure, 2018",
-   "value": 87000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Over eight years to make, and one of the most expensive ever",
-   "factSource": "https://en.wikipedia.org/wiki/Red_Dead_Redemption_2"
-  },
-  {
    "id": "gamesales-4",
    "label": "Wii Sports",
    "detail": "A motion-controlled sports game, 2006",
@@ -64,21 +37,6 @@
    },
    "fact": "Free with the Wii in most places, but not Japan or Korea",
    "factSource": "https://en.wikipedia.org/wiki/Wii_Sports"
-  },
-  {
-   "id": "gamesales-5",
-   "label": "Mario Kart 8 (Wii U and Switch)",
-   "detail": "Kart racing game, 2014",
-   "value": 79990000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 1
-   },
-   "fact": "Some sections let you drive up walls and on ceilings",
-   "factSource": "https://en.wikipedia.org/wiki/Mario_Kart_8"
   },
   {
    "id": "gamesales-6",
@@ -139,21 +97,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Super_Mario_Bros."
   },
   {
-   "id": "gamesales-10",
-   "label": "Animal Crossing: New Horizons",
-   "detail": "Cosy Nintendo island-building game, 2020",
-   "value": 50290000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Development started in 2012, right after New Leaf came out",
-   "factSource": "https://en.wikipedia.org/wiki/Animal_Crossing:_New_Horizons"
-  },
-  {
    "id": "gamesales-11",
    "label": "Pokémon Red, Blue and Yellow",
    "detail": "Monster-catching role-playing game, 1996",
@@ -212,21 +155,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Mario_Kart_Wii"
   },
   {
-   "id": "gamesales-15",
-   "label": "Tetris (Game Boy)",
-   "detail": "Falling-block puzzle, 1989",
-   "value": 35000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Game_Boy_video_games",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "About 220 versions on at least 70 platforms",
-   "factSource": "https://en.wikipedia.org/wiki/Tetris"
-  },
-  {
    "id": "gamesales-16",
    "label": "Wii Sports Resort",
    "detail": "Motion-controlled sports sequel, 2009",
@@ -253,19 +181,6 @@
    },
    "fact": "You can cross its six main areas on a steed named Torrent",
    "factSource": "https://en.wikipedia.org/wiki/Elden_Ring"
-  },
-  {
-   "id": "gamesales-18",
-   "label": "Black Myth: Wukong",
-   "detail": "Chinese myth action game, 2024",
-   "value": 28000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   }
   },
   {
    "id": "gamesales-19",
@@ -320,19 +235,6 @@
    }
   },
   {
-   "id": "gamesales-23",
-   "label": "Monster Hunter Rise",
-   "detail": "Monster-hunting action game, 2021",
-   "value": 19300000,
-   "source": "https://www.capcom.co.jp/ir/english/business/million.html",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   }
-  },
-  {
    "id": "gamesales-24",
    "label": "Nintendo Switch Sports",
    "detail": "A motion-controlled sports game, 2022",
@@ -351,19 +253,6 @@
    "detail": "Side-scrolling platformer, 2023",
    "value": 17440000,
    "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_Switch_video_games",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   }
-  },
-  {
-   "id": "gamesales-26",
-   "label": "Resident Evil 4 remake",
-   "detail": "Survival horror remake, 2023",
-   "value": 16000000,
-   "source": "https://www.capcom.co.jp/ir/english/business/million.html",
    "known": 2,
    "kr": {
     "in": 3,
@@ -412,21 +301,6 @@
    }
   },
   {
-   "id": "gamesales-30",
-   "label": "Super Mario 64",
-   "detail": "3D platformer, 1996",
-   "value": 11910000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_64_video_games",
-   "known": 1,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "Took twenty months, and the team began with the camera system",
-   "factSource": "https://en.wikipedia.org/wiki/Super_Mario_64"
-  },
-  {
    "id": "gamesales-31",
    "label": "Gran Turismo",
    "detail": "Racing simulator, 1997",
@@ -453,19 +327,6 @@
    }
   },
   {
-   "id": "gamesales-33",
-   "label": "Bloodborne",
-   "detail": "Gothic action role-playing game, 2015",
-   "value": 9300000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_PlayStation_4_video_games",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   }
-  },
-  {
    "id": "gamesales-34",
    "label": "Tekken 3",
    "detail": "3D fighting game, 1997",
@@ -476,32 +337,6 @@
     "in": 2,
     "eu": 2,
     "us": 3
-   }
-  },
-  {
-   "id": "gamesales-35",
-   "label": "Clair Obscur: Expedition 33",
-   "detail": "Turn-based fantasy RPG from France, 2025",
-   "value": 8000000,
-   "source": "https://en.wikipedia.org/wiki/Clair_Obscur:_Expedition_33",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   }
-  },
-  {
-   "id": "gamesales-36",
-   "label": "Zelda: Ocarina of Time",
-   "detail": "3D action-adventure, 1998",
-   "value": 7600000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_64_video_games",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
    }
   },
   {
@@ -543,19 +378,6 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
-  },
-  {
-   "id": "gamesales-40",
-   "label": "Cuphead",
-   "detail": "Cartoon-style run-and-gun, 2017",
-   "value": 6000000,
-   "source": "https://en.wikipedia.org/wiki/Cuphead",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
    }
   },
   {
@@ -611,32 +433,6 @@
    }
   },
   {
-   "id": "gamesales-45",
-   "label": "Banjo-Kazooie",
-   "detail": "3D platformer with a bear and bird, 1998",
-   "value": 3650000,
-   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_64_video_games",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   }
-  },
-  {
-   "id": "gamesales-46",
-   "label": "Factorio",
-   "detail": "Factory-building strategy, 2016",
-   "value": 3500000,
-   "source": "https://en.wikipedia.org/wiki/Factorio",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   }
-  },
-  {
    "id": "gamesales-47",
    "label": "Gris",
    "detail": "Watercolour puzzle-platformer from Spain, 2018",
@@ -647,19 +443,6 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
-  },
-  {
-   "id": "gamesales-48",
-   "label": "E.T. the Extra-Terrestrial",
-   "detail": "The Atari 2600 game of the film, 1982",
-   "value": 2600000,
-   "source": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial_(video_game)",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
    }
   },
   {
@@ -689,30 +472,243 @@
    }
   },
   {
-   "id": "gamesales-51",
-   "label": "Shenmue",
-   "detail": "Open-world Dreamcast adventure, 1999",
-   "value": 1200000,
-   "source": "https://en.wikipedia.org/wiki/Shenmue_(video_game)",
-   "known": 3,
+   "id": "gamesales-53",
+   "label": "Grand Theft Auto V",
+   "detail": "Heists and chaos in Los Santos, 2013",
+   "value": 235000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
+   "known": 1,
    "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   }
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "It earned $1 billion in its first three days on sale",
+   "factSource": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V"
   },
   {
-   "id": "gamesales-52",
-   "label": "Untitled Goose Game",
-   "detail": "Mischievous goose puzzle game, 2019",
-   "value": 1000000,
-   "source": "https://en.wikipedia.org/wiki/Untitled_Goose_Game",
+   "id": "gamesales-54",
+   "label": "Red Dead Redemption 2",
+   "detail": "Wild West action-adventure, 2018",
+   "value": 89000000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "Over eight years to make, and one of the most expensive ever",
+   "factSource": "https://en.wikipedia.org/wiki/Red_Dead_Redemption_2"
+  },
+  {
+   "id": "gamesales-55",
+   "label": "Animal Crossing: New Horizons",
+   "detail": "Cosy Nintendo island-building game, 2020",
+   "value": 50630000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "Development started in 2012, right after New Leaf came out",
+   "factSource": "https://en.wikipedia.org/wiki/Animal_Crossing:_New_Horizons"
+  },
+  {
+   "id": "gamesales-56",
+   "label": "Super Smash Bros. Ultimate",
+   "detail": "Every fighter from the series in one game, 2018",
+   "value": 38500000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "It is the best-selling fighting game of all time",
+   "factSource": "https://en.wikipedia.org/wiki/Super_Smash_Bros._Ultimate"
+  },
+  {
+   "id": "gamesales-57",
+   "label": "Zelda: Breath of the Wild",
+   "detail": "Link explores a vast open Hyrule, 2017",
+   "value": 35980000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "fact": "The team first built a 2D prototype like the 1986 original",
+   "factSource": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild"
+  },
+  {
+   "id": "gamesales-58",
+   "label": "Pokémon Scarlet and Violet",
+   "detail": "Open-world Pokémon adventure, 2022",
+   "value": 28660000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "Its Paldea region is modelled on the Iberian Peninsula",
+   "factSource": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Scarlet_and_Violet"
+  },
+  {
+   "id": "gamesales-59",
+   "label": "Duck Hunt",
+   "detail": "Light-gun game of ducks and a laughing dog, 1984",
+   "value": 28300000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "fact": "It came bundled with the NES console from 1985",
+   "factSource": "https://en.wikipedia.org/wiki/Duck_Hunt"
+  },
+  {
+   "id": "gamesales-60",
+   "label": "Pokémon Sword and Shield",
+   "detail": "Pokémon role-playing game in the Galar region, 2019",
+   "value": 27360000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "Its Galar region was inspired by the United Kingdom",
+   "factSource": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Sword_and_Shield"
+  },
+  {
+   "id": "gamesales-61",
+   "label": "Nintendogs",
+   "detail": "Raise and train puppies on a touch screen, 2005",
+   "value": 23960000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_DS_video_games",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "It was first planned as fifteen versions, one per dog breed",
+   "factSource": "https://en.wikipedia.org/wiki/Nintendogs"
+  },
+  {
+   "id": "gamesales-62",
+   "label": "Gran Turismo 3: A-Spec",
+   "detail": "Car racing simulator, 2001",
+   "value": 14890000,
+   "source": "https://en.wikipedia.org/wiki/Gran_Turismo_3:_A-Spec",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "It has about 180 cars, against 650 in the game before it"
+  },
+  {
+   "id": "gamesales-63",
+   "label": "Super Mario Galaxy",
+   "detail": "Mario leaps between tiny planets, 2007",
+   "value": 12800000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Wii_video_games",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "Its score has 28 orchestral songs played by a 50-person orchestra",
+   "factSource": "https://en.wikipedia.org/wiki/Super_Mario_Galaxy"
+  },
+  {
+   "id": "gamesales-64",
+   "label": "Animal Crossing: Wild World",
+   "detail": "Village-life game for a handheld, 2005",
+   "value": 11750000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_DS_video_games",
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its online play was switched off in May 2014",
+   "factSource": "https://en.wikipedia.org/wiki/Animal_Crossing:_Wild_World"
+  },
+  {
+   "id": "gamesales-65",
+   "label": "Wii Party",
+   "detail": "Family party minigames, 2010",
+   "value": 9350000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Wii_video_games",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The first Wii-series game not produced by Shigeru Miyamoto",
+   "factSource": "https://en.wikipedia.org/wiki/Wii_Party"
+  },
+  {
+   "id": "gamesales-66",
+   "label": "Big Brain Academy",
+   "detail": "Quick-fire brain test games, 2005",
+   "value": 6150000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_DS_video_games",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its mascot, Dr. Lobe, later appeared in Super Smash Bros. Brawl",
+   "factSource": "https://en.wikipedia.org/wiki/Big_Brain_Academy"
+  },
+  {
+   "id": "gamesales-67",
+   "label": "Zelda: Phantom Hourglass",
+   "detail": "Touch-screen sea adventure with Link, 2007",
+   "value": 4760000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_DS_video_games",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "An early version put the action on the top screen, a map below",
+   "factSource": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Phantom_Hourglass"
+  },
+  {
+   "id": "gamesales-68",
+   "label": "Tetris DS",
+   "detail": "Falling blocks with Nintendo themes, 2006",
+   "value": 2740000,
+   "source": "https://en.wikipedia.org/wiki/List_of_best-selling_Nintendo_DS_video_games",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Pop star Hikaru Utada beat most of 30 fans in a Japanese promo",
+   "factSource": "https://en.wikipedia.org/wiki/Tetris_DS"
   }
  ]
 }

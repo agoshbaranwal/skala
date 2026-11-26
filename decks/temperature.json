@@ -37,7 +37,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Freshly boiled-off hydrogen is so cold it's heavier than air"
   },
   {
    "id": "temperature-3",
@@ -50,7 +51,8 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Its name was suggested by an 11-year-old schoolgirl in Oxford"
   },
   {
    "id": "temperature-4",
@@ -63,7 +65,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "It makes up about 78% of the air we breathe"
   },
   {
    "id": "temperature-5",
@@ -76,7 +79,8 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Restaurants use it to make ice cream in moments at the table"
   },
   {
    "id": "temperature-6",
@@ -89,7 +93,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "It's magnetic enough to hang between the poles of a strong magnet"
   },
   {
    "id": "temperature-7",
@@ -103,6 +108,7 @@
     "eu": 2,
     "us": 2
    },
+   "fact": "The Moon's surface reflects about as much light as asphalt",
    "as": "the Moon's surface at night"
   },
   {
@@ -116,7 +122,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "As a liquid, the gas takes up about 600 times less space"
   },
   {
    "id": "temperature-9",
@@ -129,7 +136,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Ethanol has been found in space, coating dust in gas clouds"
   },
   {
    "id": "temperature-10",
@@ -157,7 +165,8 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Its fog hugs the ground instead of rising like smoke"
   },
   {
    "id": "temperature-12",
@@ -170,7 +179,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "The village once reached 34.6 °C, in July 2010"
   },
   {
    "id": "temperature-13",
@@ -183,7 +193,8 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Its red colour comes from iron oxide, a kind of rust"
   },
   {
    "id": "temperature-14",
@@ -196,7 +207,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "A pound coin floats on liquid mercury"
   },
   {
    "id": "temperature-15",
@@ -209,7 +221,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Some fishing boats freeze their catch with a spray of salty brine"
   },
   {
    "id": "temperature-16",
@@ -294,7 +307,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "It's named after Gallia, the Latin name for Gaul, now France"
   },
   {
    "id": "temperature-22",
@@ -322,7 +336,8 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Floridia, a town near Syracuse, was founded in 1628"
   },
   {
    "id": "temperature-24",
@@ -363,7 +378,8 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "More than 20% of cars in Brazil can run on pure ethanol"
   },
   {
    "id": "temperature-27",
@@ -377,6 +393,7 @@
     "eu": 1,
     "us": 1
    },
+   "fact": "The foam on top, the crema, is unique to espresso",
    "as": "espresso water"
   },
   {
@@ -405,6 +422,7 @@
     "eu": 2,
     "us": 1
    },
+   "fact": "Denis Papin invented its ancestor, the steam digester, in 1679",
    "as": "a pressure cooker"
   },
   {
@@ -418,7 +436,8 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Onions take 30 to 45 minutes to caramelise"
   },
   {
    "id": "temperature-31",
@@ -445,7 +464,8 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "A bent bar of tin makes a sound called the tin cry"
   },
   {
    "id": "temperature-33",
@@ -458,7 +478,8 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Its weight gave us the saying 'to go over like a lead balloon'"
   },
   {
    "id": "temperature-34",
@@ -471,7 +492,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Mercury was the first superconductor, found in 1911"
   },
   {
    "id": "temperature-35",
@@ -484,7 +506,8 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Mercury is only the second-hottest planet, after Venus"
   },
   {
    "id": "temperature-36",
@@ -497,7 +520,8 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "A day on Venus lasts longer than its year"
   },
   {
    "id": "temperature-37",
@@ -539,7 +563,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Salt stops melting ice on roads below about −10 °C"
   },
   {
    "id": "temperature-40",
@@ -600,19 +625,6 @@
    "fact": "By mass, iron is the most common element on Earth"
   },
   {
-   "id": "temperature-44",
-   "label": "Space Shuttle re-entry",
-   "detail": "Heat on the shuttle's tiles coming home",
-   "value": 1650,
-   "source": "https://en.wikipedia.org/wiki/Space_Shuttle_thermal_protection_system",
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   }
-  },
-  {
    "id": "temperature-45",
    "label": "Platinum melts",
    "detail": "Precious metal used in jewellery",
@@ -623,7 +635,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its name comes from the Spanish for 'little silver'"
   },
   {
    "id": "temperature-46",
@@ -637,6 +650,7 @@
     "eu": 2,
     "us": 2
    },
+   "fact": "With pure oxygen instead of air, a torch can reach 2,550 °C",
    "as": "a propane torch flame"
   },
   {
@@ -650,7 +664,8 @@
     "in": 2,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "It's too faint to see with the naked eye"
   },
   {
    "id": "temperature-48",
@@ -663,7 +678,8 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "It's about as dense as gold and uranium"
   },
   {
    "id": "temperature-49",
@@ -676,7 +692,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its star is a type no one had known to have planets before"
   },
   {
    "id": "temperature-50",
@@ -704,7 +721,8 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Ancient Egyptians linked its rising with the Nile's yearly flood"
   },
   {
    "id": "temperature-52",
@@ -717,7 +735,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "It's usually the brightest star in Orion, ahead of Betelgeuse"
   },
   {
    "id": "temperature-53",
@@ -746,6 +765,7 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "It could explode as a supernova within 1,500 years",
    "as": "a Wolf–Rayet star"
   },
   {
@@ -760,6 +780,7 @@
     "eu": 2,
     "us": 2
    },
+   "fact": "A teaspoon of its material would weigh over 5 billion tonnes",
    "as": "a neutron star"
   },
   {
@@ -774,6 +795,7 @@
     "eu": 2,
     "us": 2
    },
+   "fact": "It's hundreds of times hotter than the Sun's visible surface",
    "as": "the Sun's corona"
   },
   {
@@ -802,7 +824,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "ITER also means 'the way' in Latin"
   },
   {
    "id": "temperature-59",
@@ -815,7 +838,9 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "For a while, one can shine as brightly as a whole galaxy",
+   "factSource": "https://en.wikipedia.org/wiki/Supernova"
   },
   {
    "id": "temperature-60",
@@ -829,7 +854,39 @@
     "eu": 2,
     "us": 2
    },
+   "fact": "The Higgs boson was found there in 2012",
+   "factSource": "https://en.wikipedia.org/wiki/Large_Hadron_Collider",
    "as": "the Large Hadron Collider"
+  },
+  {
+   "id": "temperature-61",
+   "label": "India's hottest day",
+   "detail": "Record set in Phalodi, Rajasthan",
+   "value": 51,
+   "source": "https://en.wikipedia.org/wiki/Phalodi",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Phalodi is also one of India's biggest suppliers of salt",
+   "as": "India's hottest day"
+  },
+  {
+   "id": "temperature-62",
+   "label": "Space Shuttle re-entry",
+   "detail": "Heating on the shuttle as it came back to Earth",
+   "value": 1600,
+   "source": "https://en.wikipedia.org/wiki/Space_Shuttle_thermal_protection_system",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "Its tiles carried heat so poorly they could be held while red hot",
+   "as": "the Space Shuttle's re-entry"
   }
  ]
 }

@@ -159,3 +159,102 @@ so the path mixes bases on purpose. Rice and Cotton T-shirt come from a PDF the 
   soundtrack (27M on the list, over 32M in its own article), Utada's First Love (18M worldwide, not the 8.7M Japan
   figure), Map of the Soul: 7 (South Korea sales, like the deck's other K-pop albums). 17 follower cards still rest on
   Wikidata alone and should be re-sourced; six new stream counts come from live kworb pages read 9-10 Nov 2026.
+
+## Round 26 (Nov 2026): one basis per category, and where each shows
+
+His rule for this round: "Any amount should be comparable ... standard sizes, standard values". Every category says its
+basis on its sheet (scope); a category made for some places shows only there (only: a region, a country, or the cricket
+countries; src/places.js). Re-read dates are in each scope. Refresh soon: Prices in Germany (several prices change on
+1 Jan 2027) and the UK (the bus fare cap changes then too), F1 podiums (after the last races of 2026), every count that
+moves (followers, subscribers, views, streams, net worth) about once a year. Each category's builder's notes are in
+research_notes/Round 26/logs/.
+
+| Category | Name | Basis shown on its sheet | Shows for | Cards |
+|---|---|---|---|---|
+| `transfers` | Football transfer fees | Reported fee, not adjusted for inflation | everyone | 63 |
+| `cricketruns` | International cricket runs | Men and women, all formats, Nov 2026 | cricket | 66 |
+| `olympics` | All-time Olympic medals | All Games to 2026, each team on its own | everyone | 71 |
+| `nbapoints` | NBA career points | Regular season, to the end of 2025–26 | us | 66 |
+| `tennisprize` | Tennis career prize money | Not adjusted for inflation, Nov 2026 | everyone | 72 |
+| `f1points` | F1 career podiums | Grand Prix podiums, 21 Nov 2026 | everyone | 60 |
+| `stadiums` | Stadium capacity | Seats only, main hall or main layout | everyone | 71 |
+| `boxoffice` | Worldwide box office | Worldwide, not adjusted for inflation | everyone | 74 |
+| `films` | Films by year | First shown anywhere | everyone | 84 |
+| `albumsales` | Album sales | Certified sales worldwide, Nov 2026 | eu, us, w | 62 |
+| `songs` | Hit songs by year | - | everyone | 93 |
+| `streams` | Spotify streams | Spotify, 18–26 Nov 2026 | everyone | 80 |
+| `gamesales` | Game sales | Publisher totals, all versions, Nov 2026 | everyone | 50 |
+| `videogames` | Video games by year | First release anywhere | everyone | 62 |
+| `birthdays` | Birth years | - | everyone | 87 |
+| `followers` | Instagram followers | Instagram, 26 Nov 2026 | everyone | 80 |
+| `networth` | Net worth | Forbes real-time estimate, 25 Nov 2026 | everyone | 70 |
+| `area` | Area | Countries include their lakes, not sea | everyone | 72 |
+| `height` | Height | To the tip; statues without pedestals | everyone | 77 |
+| `elevation` | Height above sea | Lakes measured at their surface | everyone | 78 |
+| `population` | Population | Latest counts; cities as UN urban areas | everyone | 72 |
+| `rivers` | River length | From source to mouth | everyone | 70 |
+| `books` | Books by year | First published as a book | everyone | 84 |
+| `inventions` | Inventions by year | First made or patented, whichever first | everyone | 65 |
+| `landmarks` | Landmarks by year | The year building work finished | everyone | 76 |
+| `founded` | Year founded | The founding year each one gives itself | everyone | 81 |
+| `animalweight` | Animal weight | A typical adult | everyone | 77 |
+| `depth` | Depth | How far down it goes, at its deepest | everyone | 76 |
+| `lifespan` | Lifespan, oldest known | Oldest known, wild or kept | everyone | 60 |
+| `melting` | Melting point | - | everyone | 65 |
+| `pregnancy` | Pregnancy length | From mating to birth | everyone | 55 |
+| `space` | Size of planets and stars | Diameter | everyone | 61 |
+| `speed` | Speed | The fastest each one goes | everyone | 58 |
+| `temperature` | Temperature | - | everyone | 61 |
+| `caffeine` | Caffeine | Per 100 ml | everyone | 50 |
+| `calories` | Calories | Per 100 g or 100 ml | everyone | 58 |
+| `sugar` | Sugar | Per 100 g or 100 ml | everyone | 64 |
+| `preptime` | Total time to make | Typical recipe, waiting included | everyone | 51 |
+| `water` | Water footprint | Per kg, global average | everyone | 68 |
+| `horsepower` | Horsepower | Peak power, all engines together | everyone | 86 |
+| `duration` | How long it lasts | Matches count playing time only | everyone | 66 |
+| `distance` | Length and distance | Flights: straight line between airports | everyone | 71 |
+| `price` | Price | US dollars, Nov 2026, or when sold | us, w | 61 |
+| `weight` | Weight | Animals: an average adult | everyone | 66 |
+| `bollywoodstars` | Indian film stars on Instagram | Instagram, 26 Nov 2026 | in | 44 |
+| `bollywoodviews` | Indian film songs on YouTube | YouTube views, 26 Nov 2026 | in | 60 |
+| `bollywoodyears` | Bollywood films by year | Indian films, mostly in Hindi | in | 71 |
+| `indiabox` | Indian box office, worldwide | Worldwide, not adjusted for inflation | in | 68 |
+| `clubfollowers` | Football clubs on Instagram | Instagram, August 2026 | everyone | 39 |
+| `clubsfounded` | Football clubs by year founded | Founding year the club itself gives | everyone | 80 |
+| `worldcupgoals` | Men's World Cup goals | Every World Cup, 1930 to 2026 | everyone | 42 |
+| `pokemon` | Pokémon base stats | Total of six base stats, latest games | everyone | 64 |
+| `cricketgrounds` | Cricket grounds | Seats for a cricket match | cricket | 36 |
+| `iplruns` | IPL runs | To the end of IPL 2026 | in | 57 |
+| `iplauction` | IPL auction prices | Auction price at the time, 2014 to 2026 | in | 50 |
+| `kpopviews` | K-pop music videos | YouTube views, 26 Nov 2026 | everyone | 60 |
+| `kpopfollowers` | K-pop stars on Instagram | Instagram, 26 Nov 2026 | everyone | 40 |
+| `kpopdebut` | K-pop debut years | - | everyone | 34 |
+| `tours` | Concert tours | Not adjusted for inflation | eu, us, w | 63 |
+| `ytsubs` | YouTube subscribers | YouTube, 26 Nov 2026 | everyone | 78 |
+| `mvviews` | Music videos on YouTube | YouTube views, 26 Nov 2026 | everyone | 74 |
+| `grounds` | Football grounds of Europe | League capacity, standing included | eu | 68 |
+| `uclfinals` | Champions League finals by year | Year of the final, European Cup included | eu | 70 |
+| `citiesde` | Cities of Germany | Residents, 31 Dec 2025 | de, at, ch | 70 |
+| `brandsde` | Brands from Germany | The company's own founding year | de, at, ch | 70 |
+| `citiesin` | Indian cities by population | Census 2011, metro area or town | in | 69 |
+| `hillstations` | Hill stations and high places | Above sea level | in | 64 |
+| `carbike` | Car and bike prices | Ex-showroom, cheapest version, Nov 2026 | in | 54 |
+| `pricein` | Price in India | Nov 2026 prices, latest project costs | in | 54 |
+| `citieses` | Cities of Spain | Municipality residents, 1 Jan 2025 | es, ad | 70 |
+| `citiesfr` | Cities of France | Commune residents, 1 Jan 2023 | fr, mc, re, gp, mq, gf, yt, pm, bl, mf, nc, pf, wf | 69 |
+| `tallin` | How tall: India | Statues minus base; dams from foundation | in | 57 |
+| `landmarksin` | Indian landmarks by year | Year finished, not the year opened | in | 67 |
+| `eurovision` | Eurovision winners by year | The year the song won | eu, au | 68 |
+| `tvuk` | British TV by year first shown | Year of the very first broadcast | gb, ie | 70 |
+| `citiesit` | Cities of Italy | Residents, 31 May 2026 | it | 70 |
+| `citiesnl` | Cities of the Netherlands | Residents, 1 Jan 2026 | nl, be | 70 |
+| `pricesde` | Prices in Germany | Prices in Germany, Nov 2026, with VAT | de | 59 |
+| `tvde` | German TV by year first shown | Year first shown in Germany | de, at, ch | 70 |
+| `brandsin` | Brands from India | The company's own founding year | in | 68 |
+| `tvepisodes` | TV shows by number of episodes | All episodes aired, finished shows | in | 57 |
+| `trains` | Trains of India | Route length, Indian Railways timetable | in | 54 |
+| `wickets` | International cricket wickets | Men, all formats, 26 Nov 2026 | cricket | 70 |
+| `islands` | Islands of Europe | The island alone, from satellite maps | eu | 67 |
+| `airports` | Airports of Europe | Passengers in 2025, arriving and leaving | eu | 70 |
+| `priceses` | Prices in Spain | Prices in Spain, Nov 2026, VAT included | es | 55 |
+| `pricesgb` | Prices in the UK | Prices in the UK, Nov 2026 | gb | 59 |

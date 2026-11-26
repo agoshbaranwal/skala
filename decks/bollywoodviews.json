@@ -1,23 +1,30 @@
 {
   "id": "bollywoodviews",
-  "name": "Bollywood songs on YouTube",
+  "name": "Indian film songs on YouTube",
   "group": "Music",
-  "packs": [
-    "bollywood"
-  ],
   "property": "Views",
   "top": "Most viewed",
   "bottom": "Least viewed",
   "format": {
     "sig": 3
   },
+  "scope": "YouTube views, 26 Nov 2026",
+  "only": [
+    "in"
+  ],
+  "packs": [
+    "bollywood"
+  ],
+  "daily": false,
+  "since": "2026-11-11",
+  "gap": 0.03,
   "cards": [
     {
-      "id": "bollywoodviews-1",
+      "id": "bollywoodviews-73",
       "label": "Rowdy Baby",
       "detail": "Maari 2, 2018 (Tamil)",
-      "value": 1764858305,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 1767760628,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 2,
@@ -28,11 +35,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Rowdy_Baby"
     },
     {
-      "id": "bollywoodviews-2",
+      "id": "bollywoodviews-74",
       "label": "Dilbar",
       "detail": "Satyameva Jayate, 2018",
-      "value": 1611123508,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 1619370275,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -43,26 +50,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Dilbar_(song)"
     },
     {
-      "id": "bollywoodviews-3",
-      "label": "Bum Bum Bole",
-      "detail": "Taare Zameen Par, 2007",
-      "value": 1599714308,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "From Aamir Khan's first film as a director",
-      "factSource": "https://en.wikipedia.org/wiki/Taare_Zameen_Par"
-    },
-    {
-      "id": "bollywoodviews-4",
+      "id": "bollywoodviews-75",
       "label": "Tujh Mein Rab Dikhta Hai",
       "detail": "Rab Ne Bana Di Jodi, 2008",
-      "value": 1548306740,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 1563416366,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -73,11 +65,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Rab_Ne_Bana_Di_Jodi"
     },
     {
-      "id": "bollywoodviews-5",
+      "id": "bollywoodviews-76",
       "label": "Bom Diggy Diggy",
       "detail": "Sonu Ke Titu Ki Sweety, 2018",
-      "value": 1461309902,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 1468502366,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 2,
       "kr": {
         "in": 2,
@@ -88,26 +80,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Bom_Diggy"
     },
     {
-      "id": "bollywoodviews-6",
-      "label": "Cham Cham",
-      "detail": "Baaghi, 2016",
-      "value": 1451062707,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its film started a series that reached Baaghi 4 in 2025",
-      "factSource": "https://en.wikipedia.org/wiki/Baaghi_(2016_film)"
-    },
-    {
-      "id": "bollywoodviews-7",
+      "id": "bollywoodviews-77",
       "label": "Tum Hi Aana",
       "detail": "Marjaavaan, 2019",
-      "value": 1395420282,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 1414226845,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 2,
       "kr": {
         "in": 2,
@@ -118,11 +95,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Tum_Hi_Aana"
     },
     {
-      "id": "bollywoodviews-8",
+      "id": "bollywoodviews-78",
       "label": "Abhi Toh Party Shuru Hui Hai",
       "detail": "Khoobsurat, 2014",
-      "value": 1332958157,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 1346662284,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 2,
       "kr": {
         "in": 2,
@@ -133,26 +110,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Khoobsurat_(2014_film)"
     },
     {
-      "id": "bollywoodviews-9",
-      "label": "Khairiyat",
-      "detail": "Chhichhore, 2019",
-      "value": 1297046119,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its film won the National Film Award for Best Hindi Feature",
-      "factSource": "https://en.wikipedia.org/wiki/Chhichhore"
-    },
-    {
-      "id": "bollywoodviews-10",
+      "id": "bollywoodviews-79",
       "label": "Jhoome Jo Pathaan",
       "detail": "Pathaan, 2023",
-      "value": 1287035250,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 1295046403,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -163,11 +125,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Jhoome_Jo_Pathaan"
     },
     {
-      "id": "bollywoodviews-11",
+      "id": "bollywoodviews-80",
       "label": "Galti Se Mistake",
       "detail": "Jagga Jasoos, 2017",
-      "value": 1195663401,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 1202963812,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 2,
       "kr": {
         "in": 2,
@@ -178,11 +140,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Jagga_Jasoos"
     },
     {
-      "id": "bollywoodviews-12",
+      "id": "bollywoodviews-81",
       "label": "O Saki Saki",
       "detail": "Batla House, 2019",
-      "value": 1154415575,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 1162520033,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 2,
       "kr": {
         "in": 2,
@@ -193,25 +155,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Batla_House"
     },
     {
-      "id": "bollywoodviews-13",
-      "label": "Aaj Ki Raat",
-      "detail": "Stree 2, 2024",
-      "value": 1085335732,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Two separate uploads of it have each passed a billion views"
-    },
-    {
-      "id": "bollywoodviews-14",
+      "id": "bollywoodviews-82",
       "label": "Bole Chudiyan",
       "detail": "Kabhi Khushi Kabhie Gham, 2001",
-      "value": 1079989912,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 1087833964,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -222,11 +170,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Kabhi_Khushi_Kabhie_Gham"
     },
     {
-      "id": "bollywoodviews-15",
+      "id": "bollywoodviews-83",
       "label": "Papa Mere Papa",
       "detail": "Main Aisa Hi Hoon, 2005",
-      "value": 1065222260,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 1071593440,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -237,11 +185,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Main_Aisa_Hi_Hoon"
     },
     {
-      "id": "bollywoodviews-16",
+      "id": "bollywoodviews-84",
       "label": "Badri Ki Dulhania",
       "detail": "Badrinath Ki Dulhania, 2017",
-      "value": 1029515866,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 1031528588,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 2,
       "kr": {
         "in": 2,
@@ -252,11 +200,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Badrinath_Ki_Dulhania"
     },
     {
-      "id": "bollywoodviews-17",
+      "id": "bollywoodviews-85",
       "label": "Swag Se Swagat",
       "detail": "Tiger Zinda Hai, 2017",
-      "value": 999191640,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 999807529,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -267,26 +215,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Tiger_Zinda_Hai"
     },
     {
-      "id": "bollywoodviews-18",
-      "label": "Jeene Laga Hoon",
-      "detail": "Ramaiya Vastavaiya, 2013",
-      "value": 991396495,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its film remakes the director's own Telugu film",
-      "factSource": "https://en.wikipedia.org/wiki/Ramaiya_Vastavaiya"
-    },
-    {
-      "id": "bollywoodviews-19",
+      "id": "bollywoodviews-86",
       "label": "Raataan Lambiyan",
       "detail": "Shershaah, 2021",
-      "value": 977956245,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 979670921,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -297,11 +230,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Shershaah"
     },
     {
-      "id": "bollywoodviews-20",
+      "id": "bollywoodviews-87",
       "label": "Butta Bomma",
       "detail": "Ala Vaikunthapurramuloo, 2020 (Telugu)",
-      "value": 954980077,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 956277951,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 2,
       "kr": {
         "in": 2,
@@ -312,11 +245,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Butta_Bomma"
     },
     {
-      "id": "bollywoodviews-21",
+      "id": "bollywoodviews-88",
       "label": "Tera Fitoor",
       "detail": "Genius, 2018",
-      "value": 928208608,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 931631459,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -327,25 +260,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Genius_(2018_Hindi_film)"
     },
     {
-      "id": "bollywoodviews-22",
-      "label": "Gali Gali",
-      "detail": "KGF: Chapter 1, 2018",
-      "value": 922160805,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "A second upload of it has also passed 440 million views"
-    },
-    {
-      "id": "bollywoodviews-23",
+      "id": "bollywoodviews-89",
       "label": "Besharam Rang",
       "detail": "Pathaan, 2023",
-      "value": 853859602,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 860279982,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -356,11 +275,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Besharam_Rang"
     },
     {
-      "id": "bollywoodviews-24",
+      "id": "bollywoodviews-90",
       "label": "Kurchi Madathapetti",
       "detail": "Guntur Kaaram, 2024 (Telugu)",
-      "value": 841647120,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 848674369,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -371,26 +290,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Kurchi_Madathapetti"
     },
     {
-      "id": "bollywoodviews-25",
-      "label": "Kaun Tujhe",
-      "detail": "M.S. Dhoni: The Untold Story, 2016",
-      "value": 838457153,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Sung by Palak Muchhal and composed by Amaal Mallik",
-      "factSource": "https://en.wikipedia.org/wiki/Kaun_Tujhe"
-    },
-    {
-      "id": "bollywoodviews-26",
+      "id": "bollywoodviews-91",
       "label": "Arabic Kuthu",
       "detail": "Beast, 2022 (Tamil)",
-      "value": 832029836,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 838830787,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 2,
@@ -401,26 +305,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Arabic_Kuthu"
     },
     {
-      "id": "bollywoodviews-27",
-      "label": "Muqabla",
-      "detail": "Street Dancer 3D, 2020",
-      "value": 803547489,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its film began life as a sequel to Disney's ABCD 2",
-      "factSource": "https://en.wikipedia.org/wiki/Street_Dancer_3D"
-    },
-    {
-      "id": "bollywoodviews-28",
+      "id": "bollywoodviews-92",
       "label": "Chand Sifarish",
       "detail": "Fanaa, 2006",
-      "value": 795330945,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 805210733,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 2,
       "kr": {
         "in": 2,
@@ -431,26 +320,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Chand_Sifarish"
     },
     {
-      "id": "bollywoodviews-29",
-      "label": "Kusu Kusu",
-      "detail": "Satyameva Jayate 2, 2021",
-      "value": 781653562,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its film also remakes the 2019 Punjabi song Lehanga",
-      "factSource": "https://en.wikipedia.org/wiki/Satyameva_Jayate_2"
-    },
-    {
-      "id": "bollywoodviews-30",
+      "id": "bollywoodviews-93",
       "label": "Saiyaara",
       "detail": "Saiyaara, 2025",
-      "value": 780937289,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 792537486,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -461,11 +335,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Saiyaara_(soundtrack)"
     },
     {
-      "id": "bollywoodviews-31",
+      "id": "bollywoodviews-94",
       "label": "Saami Saami",
-      "detail": "Pushpa: The Rise, 2021",
-      "value": 775812216,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "detail": "Pushpa: The Rise, 2021, Hindi version",
+      "value": 777585657,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -476,41 +350,26 @@
       "factSource": "https://en.wikipedia.org/wiki/Saami_Saami"
     },
     {
-      "id": "bollywoodviews-32",
+      "id": "bollywoodviews-95",
       "label": "Naacho Naacho",
       "detail": "RRR, 2022",
-      "value": 761972826,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 768743918,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
         "eu": 3,
         "us": 3
       },
-      "fact": "The Hindi version of Naatu Naatu, India's first Oscar-winning song",
+      "fact": "The Hindi version of Naatu Naatu, which won the Oscar for Best Original Song",
       "factSource": "https://en.wikipedia.org/wiki/Naatu_Naatu"
     },
     {
-      "id": "bollywoodviews-33",
-      "label": "Chammak Challo",
-      "detail": "Ra.One, 2011",
-      "value": 756748406,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Akon's first song with Indian artists",
-      "factSource": "https://en.wikipedia.org/wiki/Chammak_Challo"
-    },
-    {
-      "id": "bollywoodviews-34",
+      "id": "bollywoodviews-96",
       "label": "Ae Dil Hai Mushkil",
       "detail": "Ae Dil Hai Mushkil, 2016",
-      "value": 754780993,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 760113743,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 2,
       "kr": {
         "in": 2,
@@ -521,26 +380,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Ae_Dil_Hai_Mushkil_(soundtrack)"
     },
     {
-      "id": "bollywoodviews-35",
-      "label": "Nashe Si Chadh Gayi",
-      "detail": "Befikre, 2016",
-      "value": 738294728,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "It has French vocals by Caralisa Monteiro",
-      "factSource": "https://en.wikipedia.org/wiki/Nashe_Si_Chadh_Gayi"
-    },
-    {
-      "id": "bollywoodviews-36",
+      "id": "bollywoodviews-97",
       "label": "Kaun Hain Voh",
-      "detail": "Baahubali: The Beginning, 2015",
-      "value": 729670492,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "detail": "Baahubali: The Beginning, 2015, Hindi version",
+      "value": 731597992,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -551,11 +395,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Baahubali:_The_Beginning"
     },
     {
-      "id": "bollywoodviews-37",
+      "id": "bollywoodviews-98",
       "label": "Afghan Jalebi",
       "detail": "Phantom, 2015",
-      "value": 725326284,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 745583801,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -566,26 +410,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Phantom_(2015_film)"
     },
     {
-      "id": "bollywoodviews-38",
-      "label": "Gallan Goodiyaan",
-      "detail": "Dil Dhadakne Do, 2015",
-      "value": 713212080,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Farhan Akhtar wrote the dialogue of its film",
-      "factSource": "https://en.wikipedia.org/wiki/Dil_Dhadakne_Do"
-    },
-    {
-      "id": "bollywoodviews-39",
+      "id": "bollywoodviews-99",
       "label": "The Medley",
       "detail": "Mujhse Dosti Karoge!, 2002",
-      "value": 705171093,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 709267074,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -596,41 +425,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Mujhse_Dosti_Karoge!"
     },
     {
-      "id": "bollywoodviews-40",
-      "label": "Tere Naam",
-      "detail": "Tere Naam, 2003",
-      "value": 708544367,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its film was Bhumika Chawla's first Hindi film",
-      "factSource": "https://en.wikipedia.org/wiki/Tere_Naam"
-    },
-    {
-      "id": "bollywoodviews-41",
-      "label": "Main Tera Boyfriend",
-      "detail": "Raabta, 2017",
-      "value": 698478251,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its film was Dinesh Vijan's first as a director",
-      "factSource": "https://en.wikipedia.org/wiki/Raabta_(film)"
-    },
-    {
-      "id": "bollywoodviews-42",
+      "id": "bollywoodviews-100",
       "label": "Gerua",
       "detail": "Dilwale, 2015",
-      "value": 693961371,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 699399044,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -641,101 +440,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Gerua"
     },
     {
-      "id": "bollywoodviews-43",
-      "label": "Aashiq Banaya Aapne",
-      "detail": "Aashiq Banaya Aapne, 2005",
-      "value": 685867428,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 3,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its film was Tanushree Dutta's debut",
-      "factSource": "https://en.wikipedia.org/wiki/Aashiq_Banaya_Aapne"
-    },
-    {
-      "id": "bollywoodviews-44",
-      "label": "Kajra Re",
-      "detail": "Bunty Aur Babli, 2005",
-      "value": 683931546,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Written by Gulzar, sung by Alisha Chinai, Shankar Mahadevan and Javed Ali",
-      "factSource": "https://en.wikipedia.org/wiki/Kajra_Re"
-    },
-    {
-      "id": "bollywoodviews-45",
-      "label": "Ishq Sufiyana",
-      "detail": "The Dirty Picture, 2011",
-      "value": 682981650,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Vidya Balan won the National Award for Best Actress for its film",
-      "factSource": "https://en.wikipedia.org/wiki/The_Dirty_Picture"
-    },
-    {
-      "id": "bollywoodviews-46",
-      "label": "Kamli",
-      "detail": "Dhoom 3, 2013",
-      "value": 680770646,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Dhoom 3 was the first Hindi film released in IMAX",
-      "factSource": "https://en.wikipedia.org/wiki/Dhoom_3"
-    },
-    {
-      "id": "bollywoodviews-47",
-      "label": "Aankhein Khuli",
-      "detail": "Mohabbatein, 2000",
-      "value": 679576936,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its film was shot mostly in the United Kingdom",
-      "factSource": "https://en.wikipedia.org/wiki/Mohabbatein"
-    },
-    {
-      "id": "bollywoodviews-48",
-      "label": "Chaleya",
-      "detail": "Jawan, 2023",
-      "value": 676103879,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "It debuted at number one on Billboard's India Songs chart",
-      "factSource": "https://en.wikipedia.org/wiki/Chaleya"
-    },
-    {
-      "id": "bollywoodviews-49",
+      "id": "bollywoodviews-101",
       "label": "Dil Ke Badle Sanam",
       "detail": "Kyon Ki, 2005",
-      "value": 673974207,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 688737095,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -746,11 +455,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Kyon_Ki"
     },
     {
-      "id": "bollywoodviews-50",
+      "id": "bollywoodviews-102",
       "label": "Laal Pari",
       "detail": "Housefull 5, 2025",
-      "value": 666187538,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 679498542,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -758,14 +467,14 @@
         "us": 3
       },
       "fact": "Its film came out in two versions, Housefull 5A and 5B",
-      "factSource": "https://en.wikipedia.org/wiki/Housefull_4"
+      "factSource": "https://en.wikipedia.org/wiki/Housefull_5"
     },
     {
-      "id": "bollywoodviews-51",
+      "id": "bollywoodviews-103",
       "label": "Jitni Dafa",
       "detail": "Parmanu, 2018",
-      "value": 660674124,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 669645862,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -776,26 +485,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Parmanu:_The_Story_of_Pokhran"
     },
     {
-      "id": "bollywoodviews-52",
-      "label": "Main Yahaan Hoon",
-      "detail": "Veer-Zaara, 2004",
-      "value": 654532952,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its film's songs were built on old tunes by Madan Mohan",
-      "factSource": "https://en.wikipedia.org/wiki/Veer-Zaara"
-    },
-    {
-      "id": "bollywoodviews-53",
+      "id": "bollywoodviews-104",
       "label": "Bekhayali",
       "detail": "Kabir Singh, 2019",
-      "value": 647166877,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 649362891,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -806,56 +500,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Kabir_Singh"
     },
     {
-      "id": "bollywoodviews-54",
-      "label": "Patola",
-      "detail": "Blackmail, 2018",
-      "value": 639213505,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "During filming, its film was reported to be renamed Raita",
-      "factSource": "https://en.wikipedia.org/wiki/Blackmail_(2018_film)"
-    },
-    {
-      "id": "bollywoodviews-55",
-      "label": "Apna Bana Le",
-      "detail": "Bhediya, 2022",
-      "value": 636631713,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its film draws on Arunachal folklore about a werewolf",
-      "factSource": "https://en.wikipedia.org/wiki/Bhediya"
-    },
-    {
-      "id": "bollywoodviews-56",
-      "label": "Kabira",
-      "detail": "Yeh Jawaani Hai Deewani, 2013",
-      "value": 633545041,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Sung by Rekha Bhardwaj and Tochi Raina",
-      "factSource": "https://en.wikipedia.org/wiki/Kabira_(song)"
-    },
-    {
-      "id": "bollywoodviews-57",
+      "id": "bollywoodviews-105",
       "label": "Main Agar Saamne",
       "detail": "Raaz, 2002",
-      "value": 632233225,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 636582686,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -866,26 +515,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Raaz_(2002_film)"
     },
     {
-      "id": "bollywoodviews-58",
-      "label": "Saajanji Ghar Aaye",
-      "detail": "Kuch Kuch Hota Hai, 1998",
-      "value": 624317443,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its film's album was the best-selling Bollywood album of 1998",
-      "factSource": "https://en.wikipedia.org/wiki/Kuch_Kuch_Hota_Hai"
-    },
-    {
-      "id": "bollywoodviews-59",
+      "id": "bollywoodviews-106",
       "label": "Kesariya",
       "detail": "Brahmastra: Part One, 2022",
-      "value": 623160355,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 625316374,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -896,26 +530,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Kesariya_(song)"
     },
     {
-      "id": "bollywoodviews-60",
-      "label": "Why This Kolaveri Di",
-      "detail": "3, 2012 (Tamil)",
-      "value": 619798412,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Dhanush wrote and sang it, and it went viral across Asia",
-      "factSource": "https://en.wikipedia.org/wiki/Why_This_Kolaveri_Di"
-    },
-    {
-      "id": "bollywoodviews-61",
+      "id": "bollywoodviews-107",
       "label": "Tauba Tauba",
       "detail": "Bad Newz, 2024",
-      "value": 609904459,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 614490769,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -926,26 +545,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Tauba_Tauba_(song)"
     },
     {
-      "id": "bollywoodviews-62",
-      "label": "Vaathi Coming",
-      "detail": "Master, 2021 (Tamil)",
-      "value": 602967975,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 1,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "It came out as a single in March 2020, the year before its film",
-      "factSource": "https://en.wikipedia.org/wiki/Vaathi_Coming"
-    },
-    {
-      "id": "bollywoodviews-63",
+      "id": "bollywoodviews-108",
       "label": "Lungi Dance",
       "detail": "Chennai Express, 2013",
-      "value": 597608870,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 602301482,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -956,11 +560,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Lungi_Dance"
     },
     {
-      "id": "bollywoodviews-64",
+      "id": "bollywoodviews-109",
       "label": "Deewani Mastani",
       "detail": "Bajirao Mastani, 2015",
-      "value": 589185204,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 595183844,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -971,26 +575,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Deewani_Mastani"
     },
     {
-      "id": "bollywoodviews-65",
-      "label": "Kun Faya Kun",
-      "detail": "Rockstar, 2011",
-      "value": 538438768,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its film's album is often called the best of its decade",
-      "factSource": "https://en.wikipedia.org/wiki/Rockstar_(2011_film)"
-    },
-    {
-      "id": "bollywoodviews-66",
+      "id": "bollywoodviews-110",
       "label": "Chikni Chameli",
       "detail": "Agneepath, 2012",
-      "value": 525402670,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 540821008,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -1001,26 +590,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Chikni_Chameli"
     },
     {
-      "id": "bollywoodviews-67",
-      "label": "Ghungroo",
-      "detail": "War, 2019",
-      "value": 512468368,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its hook step by Hrithik Roshan caught on",
-      "factSource": "https://en.wikipedia.org/wiki/Ghungroo_(song)"
-    },
-    {
-      "id": "bollywoodviews-68",
+      "id": "bollywoodviews-111",
       "label": "Tum Hi Ho",
       "detail": "Aashiqui 2, 2013",
-      "value": 510479251,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 513402718,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -1031,26 +605,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Tum_Hi_Ho"
     },
     {
-      "id": "bollywoodviews-69",
-      "label": "Sandese Aate Hai",
-      "detail": "Border, 1997",
-      "value": 483964373,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Javed Akhtar won a Filmfare Award for its words",
-      "factSource": "https://en.wikipedia.org/wiki/Sandese_Aate_Hai"
-    },
-    {
-      "id": "bollywoodviews-70",
+      "id": "bollywoodviews-112",
       "label": "Mehndi Laga Ke Rakhna",
       "detail": "Dilwale Dulhania Le Jayenge, 1995",
-      "value": 478505224,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 486456104,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -1061,11 +620,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Mehndi_Laga_Ke_Rakhna"
     },
     {
-      "id": "bollywoodviews-71",
+      "id": "bollywoodviews-113",
       "label": "Sheila Ki Jawani",
       "detail": "Tees Maar Khan, 2010",
-      "value": 468731541,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "value": 474662021,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -1076,21 +635,289 @@
       "factSource": "https://en.wikipedia.org/wiki/Sheila_Ki_Jawani"
     },
     {
-      "id": "bollywoodviews-72",
-      "label": "Kaavaalaa",
-      "detail": "Jailer, 2023 (Tamil)",
-      "value": 435909788,
-      "source": "https://web.archive.org/web/20261102162655/https://kworb.net/youtube/topvideos.html",
+      "id": "bollywoodviews-114",
+      "label": "Kala Chashma",
+      "detail": "Baar Baar Dekho, 2016",
+      "value": 1219887127,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/topvideos.html",
+      "fact": "Bosco and Caesar won a Zee Cine award for its dance moves",
+      "factSource": "https://en.wikipedia.org/wiki/Kala_Chashma"
+    },
+    {
+      "id": "bollywoodviews-115",
+      "label": "Hawa Hawa",
+      "detail": "Mubarakan, 2017",
+      "value": 453799440,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/video/2ll4IA146YI.html",
+      "fact": "A new version of a pop song by Pakistan's Hasan Jehangir",
+      "factSource": "https://en.wikipedia.org/wiki/Mubarakan"
+    },
+    {
+      "id": "bollywoodviews-116",
+      "label": "Dhoom Machale",
+      "detail": "Dhoom, 2004",
+      "value": 445410448,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/topvideos.html",
+      "fact": "Sung by Tata Young, who won an MTV Immies award for it",
+      "factSource": "https://en.wikipedia.org/wiki/Dhoom_Machale"
+    },
+    {
+      "id": "bollywoodviews-117",
+      "label": "Tamma Tamma Again",
+      "detail": "Badrinath Ki Dulhania, 2017",
+      "value": 412814323,
       "known": 2,
       "kr": {
         "in": 2,
         "eu": 3,
         "us": 3
       },
-      "fact": "Sung by Shilpa Rao, it was the lead single from Rajinikanth's Jailer",
-      "factSource": "https://en.wikipedia.org/wiki/Kaavaalaa"
+      "source": "https://kworb.net/youtube/video/EEX_XM6SxmY.html",
+      "fact": "It remakes a 1990 song that drew on two tracks by Mory Kanté",
+      "factSource": "https://en.wikipedia.org/wiki/Badrinath_Ki_Dulhania"
+    },
+    {
+      "id": "bollywoodviews-118",
+      "label": "Kal Ho Naa Ho",
+      "detail": "Kal Ho Naa Ho, 2003",
+      "value": 401333779,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/video/g0eO74UmRBs.html",
+      "fact": "Germany's ambassador to India made a tribute video called Lebe jetzt!",
+      "factSource": "https://en.wikipedia.org/wiki/Kal_Ho_Naa_Ho_(song)"
+    },
+    {
+      "id": "bollywoodviews-119",
+      "label": "Ek Dilruba Hai",
+      "detail": "Bewafaa, 2005",
+      "value": 396167097,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/video/-UgrS_B53Yc.html",
+      "fact": "Its film was the first to be shot on the Delhi Metro",
+      "factSource": "https://en.wikipedia.org/wiki/Bewafaa_(2005_film)"
+    },
+    {
+      "id": "bollywoodviews-120",
+      "label": "Ghoomar",
+      "detail": "Padmaavat, 2018",
+      "value": 384642430,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/video/6cKErCWrb44.html",
+      "fact": "Deepika Padukone wore jewellery weighing up to 3 kg for it",
+      "factSource": "https://en.wikipedia.org/wiki/Padmaavat"
+    },
+    {
+      "id": "bollywoodviews-121",
+      "label": "Pal",
+      "detail": "Jalebi, 2018",
+      "value": 378418687,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/video/aDFEb_W2t1Y.html",
+      "fact": "Its film remakes the 2016 Bengali film Praktan",
+      "factSource": "https://en.wikipedia.org/wiki/Jalebi_(2018_film)"
+    },
+    {
+      "id": "bollywoodviews-122",
+      "label": "Lag Jaa Gale",
+      "detail": "Woh Kaun Thi?, 1964",
+      "value": 320812373,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/video/TFr6G5zveS8.html",
+      "fact": "A Bengali version was recorded in 1968 by Shipra Bose",
+      "factSource": "https://en.wikipedia.org/wiki/Lag_Jaa_Gale"
+    },
+    {
+      "id": "bollywoodviews-123",
+      "label": "Sona Kitna Sona Hai",
+      "detail": "Hero No. 1, 1997",
+      "value": 308251630,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/video/PlN6oP-Nlno.html",
+      "fact": "It was remade for the 2024 film Crew",
+      "factSource": "https://en.wikipedia.org/wiki/Hero_No._1"
+    },
+    {
+      "id": "bollywoodviews-124",
+      "label": "Didi Tera Devar Deewana",
+      "detail": "Hum Aapke Hain Koun..!, 1994",
+      "value": 291629012,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/video/tEKi6vnPApI.html",
+      "fact": "Lata Mangeshkar won a special Filmfare award for it",
+      "factSource": "https://en.wikipedia.org/wiki/Hum_Aapke_Hain_Koun..!"
+    },
+    {
+      "id": "bollywoodviews-125",
+      "label": "Tu Meri",
+      "detail": "Bang Bang!, 2014",
+      "value": 267341813,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/video/YAOIbHBEvi0.html",
+      "fact": "Its film had the first flyboarding stunt by a Bollywood or Hollywood actor",
+      "factSource": "https://en.wikipedia.org/wiki/Bang_Bang!"
+    },
+    {
+      "id": "bollywoodviews-126",
+      "label": "Daiya Daiya Daiya Re",
+      "detail": "Dil Ka Rishta, 2003",
+      "value": 255549901,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/video/C5yA0REgx1Q.html",
+      "fact": "Its film is a modern take on the 1977 film Kinara",
+      "factSource": "https://en.wikipedia.org/wiki/Dil_Ka_Rishta"
+    },
+    {
+      "id": "bollywoodviews-127",
+      "label": "Tujhko Na Dekhun To",
+      "detail": "Jaanwar, 1999",
+      "value": 240790624,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/video/DANe5IdszWc.html",
+      "fact": "Its film first aired on TV 18 years after it reached cinemas",
+      "factSource": "https://en.wikipedia.org/wiki/Jaanwar_(1999_film)"
+    },
+    {
+      "id": "bollywoodviews-128",
+      "label": "Kitna Pyara Tujhe Rab Ne Banaya",
+      "detail": "Raja Hindustani, 1996",
+      "value": 235627935,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/video/KuysuMXViuE.html",
+      "fact": "Manisha Koirala turned down the lead role in its film",
+      "factSource": "https://en.wikipedia.org/wiki/Raja_Hindustani"
+    },
+    {
+      "id": "bollywoodviews-129",
+      "label": "Mohabbat Dil Ka Sakoon",
+      "detail": "Dil Hai Tumhaara, 2002",
+      "value": 223763608,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/video/x6LsUu9uaL0.html",
+      "fact": "Its film's album was the sixth best-selling of its year",
+      "factSource": "https://en.wikipedia.org/wiki/Dil_Hai_Tumhaara"
+    },
+    {
+      "id": "bollywoodviews-130",
+      "label": "Maari Thara Local",
+      "detail": "Maari, 2015 (Tamil)",
+      "value": 201120172,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/video/OViH68fJUhM.html",
+      "fact": "The makers kept Dhanush's glasses from the film for its sequel",
+      "factSource": "https://en.wikipedia.org/wiki/Maari_(film)"
+    },
+    {
+      "id": "bollywoodviews-131",
+      "label": "Raanjhanaa",
+      "detail": "Raanjhanaa, 2013",
+      "value": 153919549,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/video/vgm1u2gPxzw.html",
+      "fact": "Its film was Dhanush's first Hindi film",
+      "factSource": "https://en.wikipedia.org/wiki/Raanjhanaa"
+    },
+    {
+      "id": "bollywoodviews-132",
+      "label": "Ooh La La",
+      "detail": "The Dirty Picture, 2011",
+      "value": 132352587,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://kworb.net/youtube/video/Yg-qlKb4X7U.html",
+      "fact": "It turned up in an episode of the US sitcom New Girl",
+      "factSource": "https://en.wikipedia.org/wiki/The_Dirty_Picture"
     }
-  ],
-  "since": "2026-11-11",
-  "daily": false
+  ]
 }

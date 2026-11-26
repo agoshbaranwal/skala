@@ -10,6 +10,7 @@
   "compactFrom": null
  },
  "scope": "Per 100 ml",
+ "gap": 0.15,
  "cards": [
   {
    "id": "caffeine-v2-1",
@@ -26,6 +27,37 @@
    "calc": "Coca-Cola lists Sprite among its caffeine-free drinks",
    "fact": "It began in West Germany in 1959 as Fanta Klare Zitrone",
    "factSource": "https://en.wikipedia.org/wiki/Sprite_(drink)"
+  },
+  {
+   "id": "caffeine-v2-53",
+   "label": "Limca",
+   "detail": "Lemon and lime fizzy drink from India",
+   "value": 0,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.coca-cola.com/in/en/brands/limca",
+   "calc": "Coca-Cola India lists its ingredients, and caffeine isn't one of them",
+   "fact": "Created in 1977 after Duke's Lemonade refused to share its recipe",
+   "factSource": "https://en.wikipedia.org/wiki/Limca"
+  },
+  {
+   "id": "caffeine-v2-57",
+   "label": "Capri-Sun",
+   "detail": "Fruit drink in a foil pouch",
+   "value": 0,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.capri-sun.com/de/produkte/core/orange/",
+   "calc": "Maker's ingredients: fruit juice from concentrate, water, natural flavours, antioxidants, sugar; no caffeine",
+   "fact": "The classic pouch is sold in more than 100 countries"
   },
   {
    "id": "caffeine-v2-2",
@@ -48,7 +80,7 @@
    "label": "Milo",
    "detail": "Chocolate malt powder stirred into milk",
    "value": 2,
-   "known": 3,
+   "known": 2,
    "kr": {
     "in": 3,
     "eu": 3,
@@ -108,20 +140,34 @@
    "factSource": "https://en.wikipedia.org/wiki/Green_tea"
   },
   {
-   "id": "caffeine-v2-7",
-   "label": "Homemade iced tea",
-   "detail": "Brewed tea, chilled and served over ice",
-   "value": 6,
-   "known": 1,
+   "id": "caffeine-v2-54",
+   "label": "Sunkist",
+   "detail": "Orange soda from the US",
+   "value": 5.35,
+   "known": 3,
    "kr": {
-    "in": 2,
-    "eu": 1,
+    "in": 3,
+    "eu": 3,
     "us": 1
    },
-   "source": "https://www.foodstandards.gov.au/sites/default/files/2025-09/AUSNUT%202023%20-%20Food%20nutrient%20profiles.xlsx",
-   "calc": "AUSNUT 'Ice tea, homemade': 6 mg per 100 g; about the same per 100 ml",
-   "fact": "Iced tea took off after it was served at the 1904 World's Fair",
-   "factSource": "https://en.wikipedia.org/wiki/Iced_tea"
+   "source": "https://en.wikipedia.org/wiki/Sunkist_(soft_drink)",
+   "calc": "19 mg per 12 fl oz (355 ml) can",
+   "fact": "Launched in 1979, after research found orange a top-selling flavour"
+  },
+  {
+   "id": "caffeine-v2-58",
+   "label": "Barq's root beer",
+   "detail": "Root beer from New Orleans",
+   "value": 6.34,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Barq%27s",
+   "calc": "22.5 mg per 12 fl oz (355 ml) serving",
+   "fact": "Two brothers founded the company in New Orleans' French Quarter in 1890"
   },
   {
    "id": "caffeine-v2-8",
@@ -138,6 +184,22 @@
    "calc": "USDA: 8 mg per 100 g; about the same per 100 ml",
    "fact": "It was born in Taiwan in the 1980s, and two tea rooms both claim it",
    "factSource": "https://en.wikipedia.org/wiki/Bubble_tea"
+  },
+  {
+   "id": "caffeine-v2-52",
+   "label": "Thums Up",
+   "detail": "Fizzy cola from India",
+   "value": 8.7,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://www.coca-cola.com/ae/en/brands/thums-up",
+   "calc": "Coca-Cola's Thums Up page: caffeine 8.7 mg per 100 ml; Indian retail listings of the pack give 8.3",
+   "fact": "Its makers dropped the 'b' from 'Thumbs' to make the name unique",
+   "factSource": "https://en.wikipedia.org/wiki/Thums_Up"
   },
   {
    "id": "caffeine-v2-9",
@@ -218,22 +280,6 @@
    "fact": "It was invented in 1893 as 'Brad's Drink' by Caleb Bradham"
   },
   {
-   "id": "caffeine-v2-14",
-   "label": "Kombucha",
-   "detail": "Fizzy, slightly sour fermented tea",
-   "value": 11,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/2710509/nutrients",
-   "calc": "USDA: 11 mg per 100 g; about the same per 100 ml",
-   "fact": "It's made with a living culture of bacteria and yeast called a SCOBY",
-   "factSource": "https://en.wikipedia.org/wiki/Kombucha"
-  },
-  {
    "id": "caffeine-v2-15",
    "label": "Green tea",
    "detail": "Plain brewed green tea, no milk or sugar",
@@ -282,26 +328,11 @@
    "factSource": "https://en.wikipedia.org/wiki/Matcha"
   },
   {
-   "id": "caffeine-v2-18",
-   "label": "Mountain Dew",
-   "detail": "Bright green citrus soda",
-   "value": 15.2,
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Mountain_Dew",
-   "calc": "54 mg per 12 fl oz (355 ml) can, given as 152 mg per litre",
-   "fact": "Its name was old slang for whiskey, and it began as a mixer for bourbon"
-  },
-  {
    "id": "caffeine-v2-19",
    "label": "Oolong tea",
    "detail": "Partly oxidised Chinese tea, between green and black",
    "value": 16,
-   "known": 3,
+   "known": 2,
    "kr": {
     "in": 3,
     "eu": 3,
@@ -361,11 +392,27 @@
    "factSource": "https://en.wikipedia.org/wiki/Club-Mate"
   },
   {
+   "id": "caffeine-v2-51",
+   "label": "Iced tea",
+   "detail": "Brewed black tea, chilled and served over ice",
+   "value": 20,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2710517/nutrients",
+   "calc": "USDA 'Tea, iced, brewed, black, unsweetened': 20 mg per 100 g; about the same per 100 ml",
+   "fact": "Iced tea took off after it was served at the 1904 World's Fair",
+   "factSource": "https://en.wikipedia.org/wiki/Iced_tea"
+  },
+  {
    "id": "caffeine-v2-23",
    "label": "Instant coffee with chicory",
    "detail": "Instant coffee blended with roasted chicory root",
    "value": 21,
-   "known": 3,
+   "known": 2,
    "kr": {
     "in": 2,
     "eu": 3,
@@ -381,7 +428,7 @@
    "label": "3-in-1 coffee mix",
    "detail": "Instant coffee sachet with sugar and creamer",
    "value": 25,
-   "known": 3,
+   "known": 2,
    "kr": {
     "in": 2,
     "eu": 3,
@@ -391,6 +438,22 @@
    "calc": "AFCD 'prepared from coffee mix with sugar & whitener': 25 mg per 100 g; about the same per 100 ml",
    "fact": "In South Korea it's simply called 'coffee mix'",
    "factSource": "https://en.wikipedia.org/wiki/Instant_coffee"
+  },
+  {
+   "id": "caffeine-v2-56",
+   "label": "Fritz-Kola",
+   "detail": "Cola from Hamburg, Germany",
+   "value": 25,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://fritz-kola.com/",
+   "calc": "Maker states 25 mg per 100 ml",
+   "fact": "Its logo is a photoshopped picture of its two founders' heads",
+   "factSource": "https://en.wikipedia.org/wiki/Fritz-kola"
   },
   {
    "id": "caffeine-v2-25",
@@ -429,7 +492,7 @@
    "label": "Sting",
    "detail": "Sweet energy drink sold across Asia and Africa",
    "value": 28.8,
-   "known": 3,
+   "known": 2,
    "kr": {
     "in": 1,
     "eu": 3,
@@ -440,20 +503,19 @@
    "fact": "It was first launched in Vietnam in 2002"
   },
   {
-   "id": "caffeine-v2-28",
-   "label": "Red Bull Red Edition",
-   "detail": "A red-can flavoured edition of Red Bull",
-   "value": 30,
-   "known": 2,
+   "id": "caffeine-v2-55",
+   "label": "Charged by Thums Up",
+   "detail": "Energy drink from the Thums Up brand",
+   "value": 29,
+   "known": 3,
    "kr": {
     "in": 2,
-    "eu": 2,
-    "us": 2
+    "eu": 3,
+    "us": 3
    },
-   "source": "https://www.redbull.com/in-en/energydrink/products/red-bull-red-edition-ingredients-list",
-   "calc": "75 mg per 250 ml can",
-   "fact": "A can has 5 mg less caffeine than a can of classic Red Bull",
-   "factSource": "https://www.redbull.com/gb-en/energydrink/products/red-bull-energy-drink-ingredients-list"
+   "source": "https://www.coca-cola.com/in/en/brands/charged-by-thums-up",
+   "calc": "72.5 mg per 250 ml",
+   "fact": "Its label carries a 'high caffeine' warning"
   },
   {
    "id": "caffeine-v2-29",
@@ -624,7 +686,7 @@
    "kr": {
     "in": 3,
     "eu": 3,
-    "us": 2
+    "us": 1
    },
    "source": "https://en.wikipedia.org/wiki/Celsius_Holdings",
    "calc": "Live Fit: 200 mg per 12 fl oz (355 ml) can",
@@ -662,54 +724,6 @@
    "calc": "315 mg per 16 fl oz (473 ml) grande",
    "fact": "Starbucks is named after Starbuck, the chief mate in Moby-Dick",
    "factSource": "https://en.wikipedia.org/wiki/Starbucks"
-  },
-  {
-   "id": "caffeine-v2-42",
-   "label": "Flat white",
-   "detail": "Espresso with a thin layer of velvety milk",
-   "value": 68,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 2
-   },
-   "source": "https://www.foodstandards.gov.au/sites/default/files/2025-09/AUSNUT%202023%20-%20Food%20nutrient%20profiles.xlsx",
-   "calc": "AUSNUT 'flat white/cappuccino/latte, single shot, regular fat milk': 68 mg per 100 g",
-   "fact": "Australia and New Zealand both claim to have invented it",
-   "factSource": "https://en.wikipedia.org/wiki/Flat_white"
-  },
-  {
-   "id": "caffeine-v2-43",
-   "label": "Café con leche",
-   "detail": "Strong coffee mixed with hot milk, Spanish style",
-   "value": 104,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/2710384/nutrients",
-   "calc": "USDA (equal parts coffee and milk, sugar added): 104 mg per 100 g; about the same per 100 ml",
-   "fact": "It's a staple across Spain and Latin America, like France's café au lait",
-   "factSource": "https://en.wikipedia.org/wiki/Caf%C3%A9_con_leche"
-  },
-  {
-   "id": "caffeine-v2-44",
-   "label": "Double-shot latte",
-   "detail": "Latte made with two shots of espresso",
-   "value": 114,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 1
-   },
-   "source": "https://www.foodstandards.gov.au/sites/default/files/2025-09/AUSNUT%202023%20-%20Food%20nutrient%20profiles.xlsx",
-   "calc": "AUSNUT 'flat white/cappuccino/latte, double shot': 114 mg per 100 g",
-   "fact": "Order a 'latte' in Italy and you'll get a glass of milk",
-   "factSource": "https://en.wikipedia.org/wiki/Latte"
   },
   {
    "id": "caffeine-v2-45",
@@ -790,22 +804,6 @@
    "calc": "USDA 'espresso, restaurant-prepared': 212 mg per 100 g; about the same per 100 ml",
    "fact": "Its foamy top, the crema, came with Achille Gaggia's lever machine of 1947",
    "factSource": "https://en.wikipedia.org/wiki/Espresso"
-  },
-  {
-   "id": "caffeine-v2-50",
-   "label": "Turkish coffee",
-   "detail": "Finely ground coffee simmered with sugar in a small pot",
-   "value": 304,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://www.foodstandards.gov.au/sites/default/files/2025-09/AUSNUT%202023%20-%20Food%20nutrient%20profiles.xlsx",
-   "calc": "Australian food table (AUSNUT) 'Coffee, black, Turkish, with sugar': 304 mg per 100 g; USDA's recipe gives 37",
-   "fact": "UNESCO lists Turkish coffee culture as intangible world heritage",
-   "factSource": "https://en.wikipedia.org/wiki/Turkish_coffee"
   }
  ]
 }

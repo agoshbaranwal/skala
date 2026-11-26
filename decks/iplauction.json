@@ -2,10 +2,6 @@
   "id": "iplauction",
   "name": "IPL auction prices",
   "group": "Sport",
-  "packs": [
-    "cricket"
-  ],
-  "theme": true,
   "property": "Sold for",
   "top": "Highest price",
   "bottom": "Lowest price",
@@ -13,6 +9,16 @@
     "kind": "crore",
     "sig": 3
   },
+  "scope": "Auction price at the time, 2014 to 2026",
+  "only": [
+    "in"
+  ],
+  "packs": [
+    "cricket"
+  ],
+  "daily": false,
+  "since": "2026-11-11",
+  "theme": true,
   "cards": [
     {
       "id": "iplauction-1",
@@ -130,21 +136,6 @@
       "factSource": "https://en.wikipedia.org/w/index.php?title=List_of_Indian_Premier_League_records_and_statistics&oldid=1382570803"
     },
     {
-      "id": "iplauction-9",
-      "label": "Chris Morris",
-      "detail": "South African all-rounder sold to Rajasthan, 2021 auction",
-      "value": 16.25,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2021_Indian_Premier_League_personnel_changes&oldid=1366358247",
-      "known": 2,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Stayed the IPL auction record until Sam Curran in 2023",
-      "factSource": "https://en.wikipedia.org/w/index.php?title=List_of_2023_Indian_Premier_League_personnel_changes&oldid=1366358277"
-    },
-    {
       "id": "iplauction-10",
       "label": "Yuvraj Singh",
       "detail": "Indian all-rounder sold to Delhi, 2015 auction",
@@ -233,18 +224,19 @@
       "factSource": "https://en.wikipedia.org/w/index.php?title=List_of_2024_Indian_Premier_League_personnel_changes&oldid=1376892980"
     },
     {
-      "id": "iplauction-16",
+      "id": "iplauction-40",
       "label": "Ben Stokes",
-      "detail": "English all-rounder sold to Rajasthan, 2018 auction",
-      "value": 12.5,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2018_Indian_Premier_League_personnel_changes&oldid=1376699707",
+      "detail": "English all-rounder sold to Chennai, 2023 auction",
+      "value": 16.25,
       "known": 1,
       "kr": {
         "in": 2,
         "eu": 3,
         "us": 3
       },
-      "fact": "The top bid of the whole 2018 auction"
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2023_Indian_Premier_League_personnel_changes&oldid=1366358277",
+      "fact": "Went for ₹12.5 crore in 2018, the top bid of that whole auction",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=List_of_2018_Indian_Premier_League_personnel_changes&oldid=1376699707"
     },
     {
       "id": "iplauction-17",
@@ -277,33 +269,19 @@
       "factSource": "https://en.wikipedia.org/w/index.php?title=Harshal_Patel&oldid=1380937957"
     },
     {
-      "id": "iplauction-19",
-      "label": "Nicholas Pooran",
-      "detail": "West Indian keeper-batter sold to Hyderabad, 2022 auction",
-      "value": 10.75,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2022_Indian_Premier_League_personnel_changes&oldid=1308471884",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "A year later Lucknow paid ₹16 crore for him",
-      "factSource": "https://en.wikipedia.org/w/index.php?title=List_of_2023_Indian_Premier_League_personnel_changes&oldid=1366358277"
-    },
-    {
-      "id": "iplauction-20",
+      "id": "iplauction-41",
       "label": "Dinesh Karthik",
-      "detail": "Indian wicketkeeper sold to Bengaluru, 2015 auction",
-      "value": 10.5,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2015_Indian_Premier_League_personnel_changes&oldid=1308750509",
+      "detail": "Indian wicketkeeper sold to Delhi, 2014 auction",
+      "value": 12.5,
       "known": 1,
       "kr": {
         "in": 1,
         "eu": 3,
         "us": 3
       },
-      "fact": "The second-highest bid of 2015, behind Yuvraj Singh"
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2014_Indian_Premier_League_personnel_changes&oldid=1366358184",
+      "fact": "A year later Bengaluru paid ₹10.5 crore for him",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=List_of_2015_Indian_Premier_League_personnel_changes&oldid=1308750509"
     },
     {
       "id": "iplauction-21",
@@ -380,21 +358,6 @@
       "fact": "Joint top buy of 2019 with Jaydev Unadkat, while still uncapped"
     },
     {
-      "id": "iplauction-26",
-      "label": "Riley Meredith",
-      "detail": "Australian fast bowler sold to Punjab, 2021 auction",
-      "value": 8,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2021_Indian_Premier_League_personnel_changes&oldid=1366358247",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Took three wickets as the Hobart Hurricanes won the 2025 Big Bash final",
-      "factSource": "https://en.wikipedia.org/w/index.php?title=Riley_Meredith&oldid=1381557852"
-    },
-    {
       "id": "iplauction-27",
       "label": "Rovman Powell",
       "detail": "West Indian hitter sold to Rajasthan, 2024 auction",
@@ -440,17 +403,17 @@
       "factSource": "https://en.wikipedia.org/w/index.php?title=Colin_Ingram&oldid=1377025550"
     },
     {
-      "id": "iplauction-30",
+      "id": "iplauction-42",
       "label": "Mukesh Kumar",
-      "detail": "Indian seamer from Bengal sold to Delhi, 2023 auction",
-      "value": 5.5,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2023_Indian_Premier_League_personnel_changes&oldid=1366358277",
+      "detail": "Bengal seamer bought back by Delhi, 2025 auction",
+      "value": 8,
       "known": 3,
       "kr": {
         "in": 3,
         "eu": 3,
         "us": 3
       },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2025_Indian_Premier_League_personnel_changes&oldid=1375677821",
       "fact": "Also turns out for Mohun Bagan in Bengal's first division",
       "factSource": "https://en.wikipedia.org/w/index.php?title=Mukesh_Kumar_(cricketer)&oldid=1384653409"
     },
@@ -559,17 +522,17 @@
       "factSource": "https://en.wikipedia.org/w/index.php?title=Rinku_Singh_(cricketer)&oldid=1382278114"
     },
     {
-      "id": "iplauction-38",
+      "id": "iplauction-43",
       "label": "Shashank Singh",
-      "detail": "Indian batting all-rounder sold to Punjab, 2024 auction",
-      "value": 0.2,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2024_Indian_Premier_League_personnel_changes&oldid=1376892980",
+      "detail": "Indian batting all-rounder sold to Rajasthan, 2019 auction",
+      "value": 0.3,
       "known": 2,
       "kr": {
         "in": 3,
         "eu": 3,
         "us": 3
       },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2019_Indian_Premier_League_personnel_changes&oldid=1336005092",
       "fact": "Hit 61 not out off 29 balls to beat Gujarat in April 2024",
       "factSource": "https://en.wikipedia.org/w/index.php?title=Shashank_Singh&oldid=1370452063"
     },
@@ -587,8 +550,214 @@
       },
       "fact": "Has won five IPL titles, four with Mumbai and one with Gujarat",
       "factSource": "https://en.wikipedia.org/w/index.php?title=List_of_Indian_Premier_League_records_and_statistics&oldid=1382570803"
+    },
+    {
+      "id": "iplauction-44",
+      "label": "Ishan Kishan",
+      "detail": "Indian wicketkeeper bought back by Mumbai, 2022 auction",
+      "value": 15.25,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2022_Indian_Premier_League_personnel_changes&oldid=1308471884",
+      "fact": "Mumbai had first bought him for ₹6.2 crore at the 2018 auction",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=List_of_2018_Indian_Premier_League_personnel_changes&oldid=1376699707"
+    },
+    {
+      "id": "iplauction-45",
+      "label": "Mohammed Siraj",
+      "detail": "Indian fast bowler sold to Gujarat, 2025 auction",
+      "value": 12.25,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2025_Indian_Premier_League_personnel_changes&oldid=1375677821",
+      "fact": "Bengaluru had bought him for ₹2.6 crore at the 2018 auction",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=List_of_2018_Indian_Premier_League_personnel_changes&oldid=1376699707"
+    },
+    {
+      "id": "iplauction-46",
+      "label": "Bhuvneshwar Kumar",
+      "detail": "Indian swing bowler sold to Bengaluru, 2025 auction",
+      "value": 10.75,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2025_Indian_Premier_League_personnel_changes&oldid=1375677821",
+      "fact": "The first bowler to win the IPL's Purple Cap two seasons running",
+      "factSource": "https://en.wikipedia.org/wiki/Bhuvneshwar_Kumar"
+    },
+    {
+      "id": "iplauction-47",
+      "label": "Mohammed Shami",
+      "detail": "Indian fast bowler sold to Hyderabad, 2025 auction",
+      "value": 10,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2025_Indian_Premier_League_personnel_changes&oldid=1375677821",
+      "fact": "Gujarat had bought him for ₹6.25 crore three years earlier",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=List_of_2022_Indian_Premier_League_personnel_changes&oldid=1308471884"
+    },
+    {
+      "id": "iplauction-48",
+      "label": "Ravichandran Ashwin",
+      "detail": "Indian off-spinner sold to Chennai, 2025 auction",
+      "value": 9.75,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2025_Indian_Premier_League_personnel_changes&oldid=1375677821",
+      "fact": "Punjab had paid ₹7.6 crore for him at the 2018 auction",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=List_of_2018_Indian_Premier_League_personnel_changes&oldid=1376699707"
+    },
+    {
+      "id": "iplauction-49",
+      "label": "Shikhar Dhawan",
+      "detail": "Indian opening batter sold to Punjab, 2022 auction",
+      "value": 8.25,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2022_Indian_Premier_League_personnel_changes&oldid=1308471884",
+      "fact": "Has made more IPL runs than anyone but Virat Kohli and Rohit Sharma",
+      "factSource": "https://en.wikipedia.org/wiki/List_of_Indian_Premier_League_records_and_statistics"
+    },
+    {
+      "id": "iplauction-50",
+      "label": "Ajinkya Rahane",
+      "detail": "Indian batter bought back by Rajasthan, 2018 auction",
+      "value": 4,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2018_Indian_Premier_League_personnel_changes&oldid=1376699707",
+      "fact": "Has hit more than 500 fours in his IPL career",
+      "factSource": "https://en.wikipedia.org/wiki/List_of_Indian_Premier_League_records_and_statistics"
+    },
+    {
+      "id": "iplauction-51",
+      "label": "Manish Pandey",
+      "detail": "Indian batter sold to Hyderabad, 2018 auction",
+      "value": 11,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2018_Indian_Premier_League_personnel_changes&oldid=1376699707",
+      "fact": "Went for ₹11 crore, the same price as KL Rahul at that auction"
+    },
+    {
+      "id": "iplauction-52",
+      "label": "Krunal Pandya",
+      "detail": "Indian all-rounder bought back by Mumbai, 2018 auction",
+      "value": 8.8,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2018_Indian_Premier_League_personnel_changes&oldid=1376699707",
+      "fact": "Lucknow paid ₹8.25 crore for him four years later",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=List_of_2022_Indian_Premier_League_personnel_changes&oldid=1308471884"
+    },
+    {
+      "id": "iplauction-53",
+      "label": "Andrew Tye",
+      "detail": "Australian seamer sold to Punjab, 2018 auction",
+      "value": 7.2,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2018_Indian_Premier_League_personnel_changes&oldid=1376699707",
+      "fact": "Cost the same ₹7.2 crore as Jofra Archer at that auction"
+    },
+    {
+      "id": "iplauction-54",
+      "label": "Siddarth Kaul",
+      "detail": "Indian seamer sold to Hyderabad, 2018 auction",
+      "value": 3.8,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2018_Indian_Premier_League_personnel_changes&oldid=1376699707",
+      "fact": "Bowled the last over as Virat Kohli's India won the 2008 Under-19 World Cup",
+      "factSource": "https://en.wikipedia.org/wiki/Siddarth_Kaul"
+    },
+    {
+      "id": "iplauction-55",
+      "label": "Chris Lynn",
+      "detail": "Australian opener bought back by Kolkata, 2018 auction",
+      "value": 9.6,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2018_Indian_Premier_League_personnel_changes&oldid=1376699707",
+      "fact": "Won man of the match in his very first game for Kolkata, in 2014",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=Chris_Lynn&oldid=1383989801"
+    },
+    {
+      "id": "iplauction-56",
+      "label": "Alzarri Joseph",
+      "detail": "West Indian quick sold to Bengaluru, 2024 auction",
+      "value": 11.5,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2024_Indian_Premier_League_personnel_changes&oldid=1376892980",
+      "fact": "His 6 for 12 in 2019 is still the best bowling in any IPL match",
+      "factSource": "https://en.wikipedia.org/wiki/Rajiv_Gandhi_International_Cricket_Stadium"
+    },
+    {
+      "id": "iplauction-57",
+      "label": "Prabhsimran Singh",
+      "detail": "Uncapped Indian keeper sold to Punjab, 2019 auction",
+      "value": 4.8,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_2019_Indian_Premier_League_personnel_changes&oldid=1336005092",
+      "fact": "His cousin Anmolpreet Singh also plays in the IPL",
+      "factSource": "https://en.wikipedia.org/wiki/Prabhsimran_Singh"
     }
-  ],
-  "since": "2026-11-11",
-  "daily": false
+  ]
 }

@@ -2,15 +2,21 @@
   "id": "bollywoodyears",
   "name": "Bollywood films by year",
   "group": "Film and TV",
-  "packs": [
-    "bollywood"
-  ],
   "property": "Released",
   "top": "Newest",
   "bottom": "Oldest",
   "format": {
     "kind": "year"
   },
+  "scope": "Indian films, mostly in Hindi",
+  "only": [
+    "in"
+  ],
+  "packs": [
+    "bollywood"
+  ],
+  "daily": false,
+  "since": "2026-11-11",
   "cards": [
     {
       "id": "bollywoodyears-1",
@@ -883,7 +889,7 @@
     {
       "id": "bollywoodyears-63",
       "label": "Baahubali 2: The Conclusion",
-      "detail": "Rajamouli epic that reveals why Kattappa did it",
+      "detail": "Rajamouli's Telugu epic that reveals why Kattappa did it",
       "value": 2017,
       "source": "https://en.wikipedia.org/wiki/Baahubali_2:_The_Conclusion",
       "known": 1,
@@ -925,7 +931,7 @@
     {
       "id": "bollywoodyears-66",
       "label": "Pushpa: The Rise",
-      "detail": "Allu Arjun as a red sandalwood smuggler",
+      "detail": "Telugu film: Allu Arjun as a red sandalwood smuggler",
       "value": 2021,
       "source": "https://en.wikipedia.org/wiki/Pushpa:_The_Rise",
       "known": 1,
@@ -939,7 +945,7 @@
     {
       "id": "bollywoodyears-67",
       "label": "RRR",
-      "detail": "Rajamouli epic with NTR Jr. and Ram Charan",
+      "detail": "Rajamouli's Telugu epic with NTR Jr. and Ram Charan",
       "value": 2022,
       "source": "https://en.wikipedia.org/wiki/RRR",
       "known": 1,
@@ -1006,7 +1012,5 @@
       },
       "fact": "Shot back to back with the first film"
     }
-  ],
-  "since": "2026-11-11",
-  "daily": false
+  ]
 }

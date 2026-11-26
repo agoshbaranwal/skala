@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { extract } from "../scripts/i18n-keys.mjs";
 import { pending } from "../scripts/i18n-pending.mjs";
+import { langsFor } from "../scripts/i18n-places.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 process.chdir(ROOT);
@@ -64,7 +65,9 @@ for (const lang of LANGS) {
       // and the cookie card: "Cookies" (German, Spanish, French, Dutch, Portuguese), "Privacy" (Italian, Dutch).
       "Cookies", "Privacy",
       // Round 24: Call it's topics and times: "Tech" (German, Dutch), "Awards" (Dutch), French "{n} points" and "{h} h {m} min".
-      "Tech", "Awards", "Tennis", "{n} points", "{h} h {m} min"]);
+      "Tech", "Awards", "Tennis", "{n} points", "{h} h {m} min",
+      // Round 26: "Album" (French, Dutch, German, Italian) and German "Region".
+      "Album", "Region"]);
     for (const k of keys) {
       if (k.kind !== "text" && k.kind !== "rich") continue;
       const v = d.ui[k.key];
@@ -75,11 +78,12 @@ for (const lang of LANGS) {
     // Plenty of everyday words are spelled the same in English (Action, Mode, Olives): a lot of them at once is what would be wrong.
     assert.ok(bad.length <= 16, bad.join("\n"));
   });
-  test(lang + ": the sentences comparing tiles exist for all 38 categories and keep their placeholders", () => {
+  // Round 26: a category made for some places is translated into the languages spoken there (scripts/i18n-places.mjs).
+  test(lang + ": the sentences comparing tiles exist for every category in the language and keep their placeholders", () => {
     const d = load(lang), bad = [];
     for (const c of ["after", "before", "same", "justAbove", "justBelow", "above", "below"]) if (!d.cmp[c] || !/\{(x|X|l)\}/.test(d.cmp[c])) bad.push("cmp." + c);
     if (!/\{years\}/.test(d.cmp.after) || !/\{years\}/.test(d.cmp.before)) bad.push("cmp years");
-    for (const dk of decks) {
+    for (const dk of decks.filter((x) => langsFor(x, LANGS).includes(lang))) {
       const s = d.say[dk.id];
       if (!s) { bad.push("say " + dk.id); continue; }
       if (!s.q) bad.push(dk.id + ".q");
@@ -102,6 +106,7 @@ for (const lang of LANGS) {
   test(lang + ": every tile of every category is translated, in the right shape", () => {
     const d = load(lang), bad = [];
     for (const dk of decks) for (const c of dk.cards) {
+      if (langsFor(dk, LANGS).indexOf(lang) < 0) continue; // Round 26: a category for some places, in their languages
       const x = ((d.decks[dk.id] || {}).cards || {})[c.id];
       if (!x || !x[0]) { bad.push(c.id + ": missing"); continue; }
       if (!!c.detail !== !!x[1]) bad.push(c.id + ": detail");

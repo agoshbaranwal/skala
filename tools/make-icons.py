@@ -31,6 +31,13 @@ MAP = {
     # Food and drink, Everyday things
     "caffeine": "coffee", "calories": "hamburger", "sugar": "cookie", "preptime": "cooking-pot", "water": "drop",
     "horsepower": "engine", "duration": "timer", "distance": "ruler", "price": "tag", "weight": "scales",
+    # Round 26: categories for where you are (one picture can serve two that never show together: Germany's and Spain's prices)
+    "grounds": "flag-banner", "uclfinals": "crown", "eurovision": "microphone", "tvuk": "television-simple", "tvde": "television-simple",
+    "islands": "island", "airports": "airplane-tilt", "citiesde": "city", "citieses": "city", "citiesfr": "city", "citiesit": "city",
+    "citiesnl": "city", "citiesin": "city", "pricesde": "currency-eur", "priceses": "currency-eur", "pricesgb": "currency-gbp",
+    "pricein": "currency-inr", "carbike": "car-profile", "hillstations": "cable-car", "tallin": "building-office",
+    "landmarksin": "bank", "brandsin": "storefront", "brandsde": "storefront", "tvepisodes": "television", "trains": "train",
+    "wickets": "target",
     # Every category at once
     "mix": "shuffle", "tour": "globe-hemisphere-east",
 }

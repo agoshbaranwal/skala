@@ -2,9 +2,6 @@
   "id": "indiabox",
   "name": "Indian box office, worldwide",
   "group": "Film and TV",
-  "packs": [
-    "bollywood"
-  ],
   "property": "Worldwide gross",
   "top": "Highest-grossing",
   "bottom": "Lowest-grossing",
@@ -12,6 +9,16 @@
     "kind": "crore",
     "sig": 4
   },
+  "scope": "Worldwide, not adjusted for inflation",
+  "only": [
+    "in"
+  ],
+  "packs": [
+    "bollywood"
+  ],
+  "daily": false,
+  "since": "2026-11-11",
+  "gap": 0.05,
   "cards": [
     {
       "id": "indiabox-1",
@@ -149,36 +156,6 @@
       "factSource": "https://en.wikipedia.org/wiki/Dunki_(film)"
     },
     {
-      "id": "indiabox-10",
-      "label": "Tiger 3",
-      "detail": "2023 Salman Khan spy thriller",
-      "value": 466.63,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Shah Rukh Khan makes a cameo, and it cost about 300 crore",
-      "factSource": "https://en.wikipedia.org/wiki/Tiger_3"
-    },
-    {
-      "id": "indiabox-11",
-      "label": "Border 2",
-      "detail": "2026 war film starring Sunny Deol",
-      "value": 464.5,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "The aircraft carrier INS Vikrant was used in the filming",
-      "factSource": "https://en.wikipedia.org/wiki/Border_2"
-    },
-    {
       "id": "indiabox-12",
       "label": "Krrish 3",
       "detail": "2013 Hrithik Roshan superhero film",
@@ -284,21 +261,6 @@
       "factSource": "https://en.wikipedia.org/wiki/Housefull_4"
     },
     {
-      "id": "indiabox-19",
-      "label": "Bodyguard",
-      "detail": "2011 Salman Khan action romance",
-      "value": 253,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its director had made the same story in Malayalam a year before",
-      "factSource": "https://en.wikipedia.org/wiki/Bodyguard_(2011_Hindi_film)"
-    },
-    {
       "id": "indiabox-20",
       "label": "KGF: Chapter 1",
       "detail": "2018 Kannada gangster film with Yash",
@@ -312,21 +274,6 @@
       },
       "fact": "Made for 80 crore, the costliest Kannada film of its time",
       "factSource": "https://en.wikipedia.org/wiki/KGF:_Chapter_1"
-    },
-    {
-      "id": "indiabox-21",
-      "label": "Dabangg 2",
-      "detail": "2012 Salman Khan cop comedy sequel",
-      "value": 249.24,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its first three days beat the record of Salman's own Ek Tha Tiger",
-      "factSource": "https://en.wikipedia.org/wiki/Dabangg_2"
     },
     {
       "id": "indiabox-22",
@@ -477,81 +424,6 @@
       },
       "fact": "The most expensive Indian film at the time",
       "factSource": "https://en.wikipedia.org/wiki/Kabhi_Khushi_Kabhie_Gham"
-    },
-    {
-      "id": "indiabox-32",
-      "label": "Drishyam",
-      "detail": "2015 Ajay Devgn crime thriller",
-      "value": 135,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "It came out in China in 2022, seven years after India",
-      "factSource": "https://en.wikipedia.org/wiki/Drishyam_(2015_film)"
-    },
-    {
-      "id": "indiabox-33",
-      "label": "Gadar: Ek Prem Katha",
-      "detail": "2001 Sunny Deol love story of Partition",
-      "value": 133.13,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 1,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "It opened on the same day as Lagaan",
-      "factSource": "https://en.wikipedia.org/wiki/Gadar:_Ek_Prem_Katha"
-    },
-    {
-      "id": "indiabox-34",
-      "label": "Munjya",
-      "detail": "2024 horror comedy with Sharvari",
-      "value": 132.13,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "The title creature was made entirely with CGI",
-      "factSource": "https://en.wikipedia.org/wiki/Munjya_(film)"
-    },
-    {
-      "id": "indiabox-35",
-      "label": "Krrish",
-      "detail": "2006 Hrithik Roshan superhero film",
-      "value": 126.56,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 1,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Much of it was filmed in Singapore",
-      "factSource": "https://en.wikipedia.org/wiki/Krrish"
-    },
-    {
-      "id": "indiabox-36",
-      "label": "Su From So",
-      "detail": "2025 Kannada village ghost comedy",
-      "value": 125,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Remade in Marathi in 2026 as Tumbadchi Manjula",
-      "factSource": "https://en.wikipedia.org/wiki/Su_From_So"
     },
     {
       "id": "indiabox-37",
@@ -899,21 +771,6 @@
       "factSource": "https://en.wikipedia.org/wiki/Beta_(film)"
     },
     {
-      "id": "indiabox-60",
-      "label": "Kranti",
-      "detail": "1981 Manoj Kumar freedom-struggle epic",
-      "value": 20,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "It ran in cinemas for 67 weeks in a row",
-      "factSource": "https://en.wikipedia.org/wiki/Kranti"
-    },
-    {
       "id": "indiabox-61",
       "label": "Seeta Aur Geeta",
       "detail": "1972 Hema Malini twins comedy",
@@ -927,36 +784,6 @@
       },
       "fact": "Hema Malini's only competitive Filmfare Best Actress award",
       "factSource": "https://en.wikipedia.org/wiki/Seeta_Aur_Geeta"
-    },
-    {
-      "id": "indiabox-62",
-      "label": "Ram Teri Ganga Maili",
-      "detail": "Raj Kapoor romance from the mid-eighties",
-      "value": 19,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Raj Kapoor wanted a new face, not an established star, for the lead",
-      "factSource": "https://en.wikipedia.org/wiki/Ram_Teri_Ganga_Maili"
-    },
-    {
-      "id": "indiabox-63",
-      "label": "Saajan",
-      "detail": "1991 Sanjay Dutt, Madhuri and Salman romance",
-      "value": 18,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Loosely based on the French play Cyrano de Bergerac",
-      "factSource": "https://en.wikipedia.org/wiki/Saajan"
     },
     {
       "id": "indiabox-64",
@@ -987,36 +814,6 @@
       },
       "fact": "It has two intervals, and parts were shot in Moscow",
       "factSource": "https://en.wikipedia.org/wiki/Mera_Naam_Joker"
-    },
-    {
-      "id": "indiabox-66",
-      "label": "Tezaab",
-      "detail": "1988 Anil Kapoor and Madhuri action romance",
-      "value": 16,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 3,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "It made Madhuri Dixit an overnight star",
-      "factSource": "https://en.wikipedia.org/wiki/Tezaab"
-    },
-    {
-      "id": "indiabox-67",
-      "label": "Awaara",
-      "detail": "1951 Raj Kapoor crime romance",
-      "value": 15.61,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "It sold about 100 million tickets each in China and the USSR",
-      "factSource": "https://en.wikipedia.org/wiki/Awaara"
     },
     {
       "id": "indiabox-68",
@@ -1197,8 +994,51 @@
       },
       "fact": "Dilip Kumar's first major hit",
       "factSource": "https://en.wikipedia.org/wiki/Jugnu_(1947_film)"
+    },
+    {
+      "id": "indiabox-80",
+      "label": "Jawan",
+      "detail": "2023 Atlee action film with Shah Rukh Khan",
+      "value": 1148.32,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "fact": "Its music rights went for 36 crore rupees, a Hindi record",
+      "factSource": "https://en.wikipedia.org/wiki/Jawan_(film)"
+    },
+    {
+      "id": "indiabox-81",
+      "label": "PK",
+      "detail": "2014 Aamir Khan comedy about an alien",
+      "value": 769.89,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "fact": "Aamir Khan wore green lenses and didn't blink when talking",
+      "factSource": "https://en.wikipedia.org/wiki/PK_(film)"
+    },
+    {
+      "id": "indiabox-82",
+      "label": "Gadar 2",
+      "detail": "2023 Sunny Deol sequel set in 1971",
+      "value": 691.08,
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_highest-grossing_Indian_films&oldid=1384831105",
+      "known": 2,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "fact": "Some cinemas added after-midnight and early morning shows for it",
+      "factSource": "https://en.wikipedia.org/wiki/Gadar_2"
     }
-  ],
-  "since": "2026-11-11",
-  "daily": false
+  ]
 }

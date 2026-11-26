@@ -4,8 +4,8 @@
  * The game's own files always come from the network first, so a new version is
  * never held back (a phone kept a two-rounds-old game on 7 Nov 2026). The saved
  * copy is used only with no connection, or after 4 seconds without an answer. */
-const CACHE = "rankup-9f3d99a82c";
-const FILES = ["./","config.js","dist/rankup.css?v=85be90288d","dist/rankup.js?v=e1e1136a7b","dist/decks-meta.json?v=884d5c53d6","dist/decks.json?v=ddd68ebb58","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fonts/rubik-cyrillic-wght-normal.woff2","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
+const CACHE = "rankup-cd5026fda4";
+const FILES = ["./","config.js","dist/rankup.css?v=6a3acf88cb","dist/rankup.js?v=7eb6384e77","dist/decks-meta.json?v=eb51db8a7b","dist/decks.json?v=4af5f0e4ba","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png","icons/favicon-32.png","fonts/rubik-cyrillic-wght-normal.woff2","fonts/rubik-latin-ext-wght-normal.woff2","fonts/rubik-latin-wght-normal.woff2"];
 
 // Never all or nothing (11 Nov 2026: an Android kept an old version): on a poor connection one file that fails to save
 // must not keep a phone on the old copy. What fails is fetched again when the game asks for it.
@@ -26,6 +26,11 @@ self.addEventListener("fetch", (e) => {
   const fonts = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
   if (url.origin !== self.location.origin && !fonts) return;
   // The typeface never changes: the saved copy first.
+  // Round 26: a card's picture never changes under its name, so it's kept in a cache of its own, across versions.
+  if (url.pathname.indexOf("/pics/") >= 0 && url.origin === self.location.origin) {
+    e.respondWith(caches.open("skala-pics").then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }))));
+    return;
+  }
   if (fonts) {
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
       const copy = res.clone();

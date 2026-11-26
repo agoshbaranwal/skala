@@ -6,9 +6,10 @@
  "top": "Highest-grossing",
  "bottom": "Lowest-grossing",
  "format": {
-  "prefix": "$",
-  "sig": 4
+  "sig": 4,
+  "currency": "USD"
  },
+ "scope": "Worldwide, not adjusted for inflation",
  "cards": [
   {
    "id": "boxoffice-1",
@@ -417,19 +418,6 @@
    }
   },
   {
-   "id": "boxoffice-32",
-   "label": "Dangal",
-   "detail": "2016 Indian wrestling sports drama",
-   "value": 340000000,
-   "source": "https://en.wikipedia.org/wiki/List_of_highest-grossing_non-English_films",
-   "known": 3,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 3
-   }
-  },
-  {
    "id": "boxoffice-33",
    "label": "Notting Hill",
    "detail": "1999 London romantic comedy",
@@ -810,6 +798,221 @@
     "eu": 1,
     "us": 1
    }
+  },
+  {
+   "id": "boxoffice-61",
+   "label": "Avatar: The Way of Water",
+   "detail": "2022 sequel among the ocean reef clans",
+   "value": 2334484620,
+   "source": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Kate Winslet held her breath for over seven minutes for one scene",
+   "factSource": "https://en.wikipedia.org/wiki/Avatar:_The_Way_of_Water"
+  },
+  {
+   "id": "boxoffice-62",
+   "label": "Spider-Man: No Way Home",
+   "detail": "2021 Marvel film of a multiverse gone wrong",
+   "value": 1922598800,
+   "source": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "The studios kept the return of two earlier Spider-Men secret",
+   "factSource": "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home"
+  },
+  {
+   "id": "boxoffice-63",
+   "label": "Avengers: Age of Ultron",
+   "detail": "2015 superhero sequel against a rogue robot",
+   "value": 1402809540,
+   "source": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Italy's Aosta Valley stood in for the made-up country of Sokovia",
+   "factSource": "https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron"
+  },
+  {
+   "id": "boxoffice-64",
+   "label": "Iron Man 3",
+   "detail": "Marvel film starring Robert Downey Jr",
+   "value": 1214811252,
+   "source": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "A cut made for China ran about four minutes longer, with extra scenes",
+   "factSource": "https://en.wikipedia.org/wiki/Iron_Man_3"
+  },
+  {
+   "id": "boxoffice-65",
+   "label": "Skyfall",
+   "detail": "2012 James Bond film with Daniel Craig",
+   "value": 1108594137,
+   "source": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Adele's theme was the first Bond song to win an Oscar",
+   "factSource": "https://en.wikipedia.org/wiki/Skyfall"
+  },
+  {
+   "id": "boxoffice-66",
+   "label": "The Jungle Book",
+   "detail": "2016 Disney remake with a computer-made jungle",
+   "value": 967700000,
+   "source": "https://en.wikipedia.org/wiki/The_Jungle_Book_(2016_film)",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "In Hindi, Irrfan Khan voiced Baloo and Priyanka Chopra voiced Kaa"
+  },
+  {
+   "id": "boxoffice-67",
+   "label": "Bohemian Rhapsody",
+   "detail": "2018 biopic of the band Queen",
+   "value": 911100000,
+   "source": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody_(film)",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its Live Aid concert was filmed on a set at a former RAF airfield"
+  },
+  {
+   "id": "boxoffice-68",
+   "label": "Spider-Man",
+   "detail": "2002 film of a student bitten by a spider",
+   "value": 825800000,
+   "source": "https://en.wikipedia.org/wiki/Spider-Man_(2002_film)",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its 580-piece suit took half an hour to put on"
+  },
+  {
+   "id": "boxoffice-69",
+   "label": "Mission: Impossible Ghost Protocol",
+   "detail": "2011 spy action film with Tom Cruise",
+   "value": 694700000,
+   "source": "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Ghost_Protocol",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Parts of it were filmed in Mumbai, Bangalore and Chennai"
+  },
+  {
+   "id": "boxoffice-70",
+   "label": "Kung Fu Panda",
+   "detail": "2008 DreamWorks cartoon of a clumsy panda",
+   "value": 632000000,
+   "source": "https://en.wikipedia.org/wiki/Kung_Fu_Panda_(film)",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its animators took a six-hour kung fu class to prepare"
+  },
+  {
+   "id": "boxoffice-71",
+   "label": "Iron Man",
+   "detail": "2008 Marvel film that began its film series",
+   "value": 585800000,
+   "source": "https://en.wikipedia.org/wiki/Iron_Man_(2008_film)",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Robert Downey Jr. made up the closing line, I am Iron Man"
+  },
+  {
+   "id": "boxoffice-72",
+   "label": "Godzilla",
+   "detail": "2014 monster film with a giant lizard",
+   "value": 529100000,
+   "source": "https://en.wikipedia.org/wiki/Godzilla_(2014_film)",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its face mixes features of bears, dogs and eagles"
+  },
+  {
+   "id": "boxoffice-73",
+   "label": "Mr. Bean's Holiday",
+   "detail": "2007 comedy of Mr. Bean's trip to France",
+   "value": 232225908,
+   "source": "https://en.wikipedia.org/wiki/Mr._Bean%27s_Holiday",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "While it was being made, its title went from Bean 2 to French Bean"
+  },
+  {
+   "id": "boxoffice-74",
+   "label": "Das Boot",
+   "detail": "1981 German film set aboard a submarine",
+   "value": 84900000,
+   "source": "https://en.wikipedia.org/wiki/Das_Boot",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "One morning its outdoor sub was gone: it had been rented to Spielberg"
+  },
+  {
+   "id": "boxoffice-75",
+   "label": "Good Bye, Lenin!",
+   "detail": "2003 German comedy set in East Berlin",
+   "value": 79000000,
+   "source": "https://en.wikipedia.org/wiki/Good_Bye,_Lenin!",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "Most scenes were shot on Berlin's Karl-Marx-Allee"
   }
  ]
 }

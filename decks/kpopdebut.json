@@ -2,16 +2,18 @@
   "id": "kpopdebut",
   "name": "K-pop debut years",
   "group": "Music",
-  "packs": [
-    "kpop"
-  ],
-  "theme": true,
   "property": "Debuted",
   "top": "Latest debut",
   "bottom": "Earliest debut",
   "format": {
     "kind": "year"
   },
+  "packs": [
+    "kpop"
+  ],
+  "daily": false,
+  "since": "2026-11-11",
+  "theme": true,
   "cards": [
     {
       "id": "kpopdebut-1",
@@ -490,7 +492,5 @@
       },
       "fact": "Their debut was pushed back twice before it finally happened"
     }
-  ],
-  "since": "2026-11-11",
-  "daily": false
+  ]
 }

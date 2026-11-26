@@ -8,6 +8,7 @@
  "format": {
   "kind": "year"
  },
+ "scope": "First release anywhere",
  "cards": [
   {
    "id": "videogames-1",
@@ -736,6 +737,146 @@
    },
    "source": "https://en.wikipedia.org/wiki/Hollow_Knight:_Silksong",
    "fact": "Started as extra content, then grew into a full sequel"
+  },
+  {
+   "id": "videogames-53",
+   "label": "Contra",
+   "detail": "Two commandos run and gun through alien bases",
+   "value": 1987,
+   "source": "https://en.wikipedia.org/wiki/Contra_(video_game)",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The Konami Code gives you 30 lives instead of the usual 3"
+  },
+  {
+   "id": "videogames-54",
+   "label": "Snake on Nokia phones",
+   "detail": "Steer a growing line to eat dots on a phone screen",
+   "value": 1998,
+   "source": "https://en.wikipedia.org/wiki/Snake_(video_game_genre)",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "In 2012 New York's MoMA chose it for its video game collection"
+  },
+  {
+   "id": "videogames-55",
+   "label": "Temple Run",
+   "detail": "Endless running away from a jungle temple, on phones",
+   "value": 2011,
+   "source": "https://en.wikipedia.org/wiki/Temple_Run",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "A husband-and-wife team made it in four months"
+  },
+  {
+   "id": "videogames-56",
+   "label": "Ludo King",
+   "detail": "The classic dice and tokens board game, on phones",
+   "value": 2016,
+   "source": "https://en.wikipedia.org/wiki/Ludo_King",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Netflix added it to its mobile games, with no in-app purchases"
+  },
+  {
+   "id": "videogames-57",
+   "label": "Free Fire",
+   "detail": "Ten-minute battle royale shooter for phones",
+   "value": 2017,
+   "source": "https://en.wikipedia.org/wiki/Free_Fire_(video_game)",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its 2021 world final drew over 5.4 million peak live viewers"
+  },
+  {
+   "id": "videogames-58",
+   "label": "Battlegrounds Mobile India",
+   "detail": "India's own version of a battle royale phone game",
+   "value": 2021,
+   "source": "https://en.wikipedia.org/wiki/Battlegrounds_Mobile_India",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It is PUBG Mobile, relaunched for India under a new name"
+  },
+  {
+   "id": "videogames-59",
+   "label": "Lemmings",
+   "detail": "Guide little green-haired creatures safely home",
+   "value": 1991,
+   "source": "https://en.wikipedia.org/wiki/Lemmings_(video_game)",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "It grew from a test animation of a tiny figure in an 8x8 pixel box"
+  },
+  {
+   "id": "videogames-60",
+   "label": "FIFA International Soccer",
+   "detail": "The first game of the FIFA football series",
+   "value": 1993,
+   "source": "https://en.wikipedia.org/wiki/FIFA_International_Soccer",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "Unlike most football games then, it used an isometric view"
+  },
+  {
+   "id": "videogames-61",
+   "label": "Rayman",
+   "detail": "A French hero with floating hands and feet",
+   "value": 1995,
+   "source": "https://en.wikipedia.org/wiki/Rayman_(video_game)",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "It was first made for a Nintendo CD add-on that was cancelled"
+  },
+  {
+   "id": "videogames-62",
+   "label": "Assassin's Creed",
+   "detail": "A hooded hero climbs the cities of the Holy Land",
+   "value": 2007,
+   "source": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_(video_game)",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "It began life as a Prince of Persia game called Assassin"
   }
  ]
 }

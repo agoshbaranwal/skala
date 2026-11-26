@@ -26,6 +26,11 @@ self.addEventListener("fetch", (e) => {
   const fonts = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
   if (url.origin !== self.location.origin && !fonts) return;
   // The typeface never changes: the saved copy first.
+  // Round 26: a card's picture never changes under its name, so it's kept in a cache of its own, across versions.
+  if (url.pathname.indexOf("/pics/") >= 0 && url.origin === self.location.origin) {
+    e.respondWith(caches.open("skala-pics").then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }))));
+    return;
+  }
   if (fonts) {
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
       const copy = res.clone();

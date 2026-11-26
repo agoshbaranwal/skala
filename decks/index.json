@@ -1,370 +1,526 @@
 {
- "decks": [
-  {
-   "id": "transfers",
-   "name": "Football transfer fees",
-   "group": "Sport",
-   "file": "transfers.json"
-  },
-  {
-   "id": "cricketruns",
-   "name": "International cricket runs",
-   "group": "Sport",
-   "file": "cricketruns.json"
-  },
-  {
-   "id": "olympics",
-   "name": "All-time Olympic medals",
-   "group": "Sport",
-   "file": "olympics.json"
-  },
-  {
-   "id": "nbapoints",
-   "name": "NBA career points",
-   "group": "Sport",
-   "file": "nbapoints.json"
-  },
-  {
-   "id": "tennisprize",
-   "name": "Tennis career prize money",
-   "group": "Sport",
-   "file": "tennisprize.json"
-  },
-  {
-   "id": "f1points",
-   "name": "F1 career points",
-   "group": "Sport",
-   "file": "f1points.json"
-  },
-  {
-   "id": "stadiums",
-   "name": "Stadium capacity",
-   "group": "Sport",
-   "file": "stadiums.json"
-  },
-  {
-   "id": "boxoffice",
-   "name": "Worldwide box office",
-   "group": "Film and TV",
-   "file": "boxoffice.json"
-  },
-  {
-   "id": "films",
-   "name": "Films by year",
-   "group": "Film and TV",
-   "file": "films.json"
-  },
-  {
-   "id": "albumsales",
-   "name": "Album sales",
-   "group": "Music",
-   "file": "albumsales.json"
-  },
-  {
-   "id": "songs",
-   "name": "Hit songs by year",
-   "group": "Music",
-   "file": "songs.json"
-  },
-  {
-   "id": "streams",
-   "name": "Spotify streams",
-   "group": "Music",
-   "file": "streams.json"
-  },
-  {
-   "id": "gamesales",
-   "name": "Game sales",
-   "group": "Games",
-   "file": "gamesales.json"
-  },
-  {
-   "id": "videogames",
-   "name": "Video games by year",
-   "group": "Games",
-   "file": "videogames.json"
-  },
-  {
-   "id": "birthdays",
-   "name": "Birth years",
-   "group": "Celebrities",
-   "file": "birthdays.json"
-  },
-  {
-   "id": "followers",
-   "name": "Instagram followers",
-   "group": "Celebrities",
-   "file": "followers.json"
-  },
-  {
-   "id": "networth",
-   "name": "Net worth",
-   "group": "Celebrities",
-   "file": "networth.json"
-  },
-  {
-   "id": "area",
-   "name": "Area",
-   "group": "World",
-   "file": "area.json"
-  },
-  {
-   "id": "height",
-   "name": "Height",
-   "group": "World",
-   "file": "height.json"
-  },
-  {
-   "id": "elevation",
-   "name": "Height above sea",
-   "group": "World",
-   "file": "elevation.json"
-  },
-  {
-   "id": "population",
-   "name": "Population",
-   "group": "World",
-   "file": "population.json"
-  },
-  {
-   "id": "rivers",
-   "name": "River length",
-   "group": "World",
-   "file": "rivers.json"
-  },
-  {
-   "id": "books",
-   "name": "Books by year",
-   "group": "History",
-   "file": "books.json"
-  },
-  {
-   "id": "inventions",
-   "name": "Inventions by year",
-   "group": "History",
-   "file": "inventions.json"
-  },
-  {
-   "id": "landmarks",
-   "name": "Landmarks by year",
-   "group": "History",
-   "file": "landmarks.json"
-  },
-  {
-   "id": "founded",
-   "name": "Year founded",
-   "group": "History",
-   "file": "founded.json"
-  },
-  {
-   "id": "animalweight",
-   "name": "Animal weight",
-   "group": "Nature and science",
-   "file": "animalweight.json"
-  },
-  {
-   "id": "depth",
-   "name": "Depth",
-   "group": "Nature and science",
-   "file": "depth.json"
-  },
-  {
-   "id": "lifespan",
-   "name": "Lifespan, oldest known",
-   "group": "Nature and science",
-   "file": "lifespan.json"
-  },
-  {
-   "id": "melting",
-   "name": "Melting point",
-   "group": "Nature and science",
-   "file": "melting.json"
-  },
-  {
-   "id": "pregnancy",
-   "name": "Pregnancy length",
-   "group": "Nature and science",
-   "file": "pregnancy.json"
-  },
-  {
-   "id": "space",
-   "name": "Size of planets and stars",
-   "group": "Nature and science",
-   "file": "space.json"
-  },
-  {
-   "id": "speed",
-   "name": "Speed",
-   "group": "Nature and science",
-   "file": "speed.json"
-  },
-  {
-   "id": "temperature",
-   "name": "Temperature",
-   "group": "Nature and science",
-   "file": "temperature.json"
-  },
-  {
-   "id": "caffeine",
-   "name": "Caffeine",
-   "group": "Food and drink",
-   "file": "caffeine.json"
-  },
-  {
-   "id": "calories",
-   "name": "Calories",
-   "group": "Food and drink",
-   "file": "calories.json"
-  },
-  {
-   "id": "sugar",
-   "name": "Sugar",
-   "group": "Food and drink",
-   "file": "sugar.json"
-  },
-  {
-   "id": "preptime",
-   "name": "Total time to make",
-   "group": "Food and drink",
-   "file": "preptime.json"
-  },
-  {
-   "id": "water",
-   "name": "Water footprint",
-   "group": "Food and drink",
-   "file": "water.json"
-  },
-  {
-   "id": "horsepower",
-   "name": "Horsepower",
-   "group": "Everyday things",
-   "file": "horsepower.json"
-  },
-  {
-   "id": "duration",
-   "name": "How long it lasts",
-   "group": "Everyday things",
-   "file": "duration.json"
-  },
-  {
-   "id": "distance",
-   "name": "Length and distance",
-   "group": "Everyday things",
-   "file": "distance.json"
-  },
-  {
-   "id": "price",
-   "name": "Price",
-   "group": "Everyday things",
-   "file": "price.json"
-  },
-  {
-   "id": "weight",
-   "name": "Weight",
-   "group": "Everyday things",
-   "file": "weight.json"
-  },
-  {
-   "id": "bollywoodstars",
-   "name": "Bollywood stars on Instagram",
-   "group": "Celebrities",
-   "file": "bollywoodstars.json"
-  },
-  {
-   "id": "bollywoodviews",
-   "name": "Bollywood songs on YouTube",
-   "group": "Music",
-   "file": "bollywoodviews.json"
-  },
-  {
-   "id": "bollywoodyears",
-   "name": "Bollywood films by year",
-   "group": "Film and TV",
-   "file": "bollywoodyears.json"
-  },
-  {
-   "id": "indiabox",
-   "name": "Indian box office, worldwide",
-   "group": "Film and TV",
-   "file": "indiabox.json"
-  },
-  {
-   "id": "clubfollowers",
-   "name": "Football clubs on Instagram",
-   "group": "Sport",
-   "file": "clubfollowers.json"
-  },
-  {
-   "id": "clubsfounded",
-   "name": "Football clubs by year founded",
-   "group": "Sport",
-   "file": "clubsfounded.json"
-  },
-  {
-   "id": "worldcupgoals",
-   "name": "Men's World Cup goals",
-   "group": "Sport",
-   "file": "worldcupgoals.json"
-  },
-  {
-   "id": "pokemon",
-   "name": "Pokémon base stats",
-   "group": "Games",
-   "file": "pokemon.json"
-  },
-  {
-   "id": "cricketgrounds",
-   "name": "Cricket grounds",
-   "group": "Sport",
-   "file": "cricketgrounds.json"
-  },
-  {
-   "id": "iplruns",
-   "name": "IPL runs",
-   "group": "Sport",
-   "file": "iplruns.json"
-  },
-  {
-   "id": "iplauction",
-   "name": "IPL auction prices",
-   "group": "Sport",
-   "file": "iplauction.json"
-  },
-  {
-   "id": "kpopviews",
-   "name": "K-pop music videos",
-   "group": "Music",
-   "file": "kpopviews.json"
-  },
-  {
-   "id": "kpopfollowers",
-   "name": "K-pop stars on Instagram",
-   "group": "Celebrities",
-   "file": "kpopfollowers.json"
-  },
-  {
-   "id": "kpopdebut",
-   "name": "K-pop debut years",
-   "group": "Music",
-   "file": "kpopdebut.json"
-  },
-  {
-   "id": "tours",
-   "name": "Concert tours",
-   "group": "Music",
-   "file": "tours.json"
-  },
-  {
-   "id": "ytsubs",
-   "name": "YouTube subscribers",
-   "group": "Celebrities",
-   "file": "ytsubs.json"
-  },
-  {
-   "id": "mvviews",
-   "name": "Music videos on YouTube",
-   "group": "Music",
-   "file": "mvviews.json"
-  }
- ]
+  "decks": [
+    {
+      "id": "transfers",
+      "name": "Football transfer fees",
+      "group": "Sport",
+      "file": "transfers.json"
+    },
+    {
+      "id": "cricketruns",
+      "name": "International cricket runs",
+      "group": "Sport",
+      "file": "cricketruns.json"
+    },
+    {
+      "id": "olympics",
+      "name": "All-time Olympic medals",
+      "group": "Sport",
+      "file": "olympics.json"
+    },
+    {
+      "id": "nbapoints",
+      "name": "NBA career points",
+      "group": "Sport",
+      "file": "nbapoints.json"
+    },
+    {
+      "id": "tennisprize",
+      "name": "Tennis career prize money",
+      "group": "Sport",
+      "file": "tennisprize.json"
+    },
+    {
+      "id": "f1points",
+      "name": "F1 career points",
+      "group": "Sport",
+      "file": "f1points.json"
+    },
+    {
+      "id": "stadiums",
+      "name": "Stadium capacity",
+      "group": "Sport",
+      "file": "stadiums.json"
+    },
+    {
+      "id": "boxoffice",
+      "name": "Worldwide box office",
+      "group": "Film and TV",
+      "file": "boxoffice.json"
+    },
+    {
+      "id": "films",
+      "name": "Films by year",
+      "group": "Film and TV",
+      "file": "films.json"
+    },
+    {
+      "id": "albumsales",
+      "name": "Album sales",
+      "group": "Music",
+      "file": "albumsales.json"
+    },
+    {
+      "id": "songs",
+      "name": "Hit songs by year",
+      "group": "Music",
+      "file": "songs.json"
+    },
+    {
+      "id": "streams",
+      "name": "Spotify streams",
+      "group": "Music",
+      "file": "streams.json"
+    },
+    {
+      "id": "gamesales",
+      "name": "Game sales",
+      "group": "Games",
+      "file": "gamesales.json"
+    },
+    {
+      "id": "videogames",
+      "name": "Video games by year",
+      "group": "Games",
+      "file": "videogames.json"
+    },
+    {
+      "id": "birthdays",
+      "name": "Birth years",
+      "group": "Celebrities",
+      "file": "birthdays.json"
+    },
+    {
+      "id": "followers",
+      "name": "Instagram followers",
+      "group": "Celebrities",
+      "file": "followers.json"
+    },
+    {
+      "id": "networth",
+      "name": "Net worth",
+      "group": "Celebrities",
+      "file": "networth.json"
+    },
+    {
+      "id": "area",
+      "name": "Area",
+      "group": "World",
+      "file": "area.json"
+    },
+    {
+      "id": "height",
+      "name": "Height",
+      "group": "World",
+      "file": "height.json"
+    },
+    {
+      "id": "elevation",
+      "name": "Height above sea",
+      "group": "World",
+      "file": "elevation.json"
+    },
+    {
+      "id": "population",
+      "name": "Population",
+      "group": "World",
+      "file": "population.json"
+    },
+    {
+      "id": "rivers",
+      "name": "River length",
+      "group": "World",
+      "file": "rivers.json"
+    },
+    {
+      "id": "books",
+      "name": "Books by year",
+      "group": "History",
+      "file": "books.json"
+    },
+    {
+      "id": "inventions",
+      "name": "Inventions by year",
+      "group": "History",
+      "file": "inventions.json"
+    },
+    {
+      "id": "landmarks",
+      "name": "Landmarks by year",
+      "group": "History",
+      "file": "landmarks.json"
+    },
+    {
+      "id": "founded",
+      "name": "Year founded",
+      "group": "History",
+      "file": "founded.json"
+    },
+    {
+      "id": "animalweight",
+      "name": "Animal weight",
+      "group": "Nature and science",
+      "file": "animalweight.json"
+    },
+    {
+      "id": "depth",
+      "name": "Depth",
+      "group": "Nature and science",
+      "file": "depth.json"
+    },
+    {
+      "id": "lifespan",
+      "name": "Lifespan, oldest known",
+      "group": "Nature and science",
+      "file": "lifespan.json"
+    },
+    {
+      "id": "melting",
+      "name": "Melting point",
+      "group": "Nature and science",
+      "file": "melting.json"
+    },
+    {
+      "id": "pregnancy",
+      "name": "Pregnancy length",
+      "group": "Nature and science",
+      "file": "pregnancy.json"
+    },
+    {
+      "id": "space",
+      "name": "Size of planets and stars",
+      "group": "Nature and science",
+      "file": "space.json"
+    },
+    {
+      "id": "speed",
+      "name": "Speed",
+      "group": "Nature and science",
+      "file": "speed.json"
+    },
+    {
+      "id": "temperature",
+      "name": "Temperature",
+      "group": "Nature and science",
+      "file": "temperature.json"
+    },
+    {
+      "id": "caffeine",
+      "name": "Caffeine",
+      "group": "Food and drink",
+      "file": "caffeine.json"
+    },
+    {
+      "id": "calories",
+      "name": "Calories",
+      "group": "Food and drink",
+      "file": "calories.json"
+    },
+    {
+      "id": "sugar",
+      "name": "Sugar",
+      "group": "Food and drink",
+      "file": "sugar.json"
+    },
+    {
+      "id": "preptime",
+      "name": "Total time to make",
+      "group": "Food and drink",
+      "file": "preptime.json"
+    },
+    {
+      "id": "water",
+      "name": "Water footprint",
+      "group": "Food and drink",
+      "file": "water.json"
+    },
+    {
+      "id": "horsepower",
+      "name": "Horsepower",
+      "group": "Everyday things",
+      "file": "horsepower.json"
+    },
+    {
+      "id": "duration",
+      "name": "How long it lasts",
+      "group": "Everyday things",
+      "file": "duration.json"
+    },
+    {
+      "id": "distance",
+      "name": "Length and distance",
+      "group": "Everyday things",
+      "file": "distance.json"
+    },
+    {
+      "id": "price",
+      "name": "Price",
+      "group": "Everyday things",
+      "file": "price.json"
+    },
+    {
+      "id": "weight",
+      "name": "Weight",
+      "group": "Everyday things",
+      "file": "weight.json"
+    },
+    {
+      "id": "bollywoodstars",
+      "name": "Bollywood stars on Instagram",
+      "group": "Celebrities",
+      "file": "bollywoodstars.json"
+    },
+    {
+      "id": "bollywoodviews",
+      "name": "Bollywood songs on YouTube",
+      "group": "Music",
+      "file": "bollywoodviews.json"
+    },
+    {
+      "id": "bollywoodyears",
+      "name": "Bollywood films by year",
+      "group": "Film and TV",
+      "file": "bollywoodyears.json"
+    },
+    {
+      "id": "indiabox",
+      "name": "Indian box office, worldwide",
+      "group": "Film and TV",
+      "file": "indiabox.json"
+    },
+    {
+      "id": "clubfollowers",
+      "name": "Football clubs on Instagram",
+      "group": "Sport",
+      "file": "clubfollowers.json"
+    },
+    {
+      "id": "clubsfounded",
+      "name": "Football clubs by year founded",
+      "group": "Sport",
+      "file": "clubsfounded.json"
+    },
+    {
+      "id": "worldcupgoals",
+      "name": "Men's World Cup goals",
+      "group": "Sport",
+      "file": "worldcupgoals.json"
+    },
+    {
+      "id": "pokemon",
+      "name": "Pokémon base stats",
+      "group": "Games",
+      "file": "pokemon.json"
+    },
+    {
+      "id": "cricketgrounds",
+      "name": "Cricket grounds",
+      "group": "Sport",
+      "file": "cricketgrounds.json"
+    },
+    {
+      "id": "iplruns",
+      "name": "IPL runs",
+      "group": "Sport",
+      "file": "iplruns.json"
+    },
+    {
+      "id": "iplauction",
+      "name": "IPL auction prices",
+      "group": "Sport",
+      "file": "iplauction.json"
+    },
+    {
+      "id": "kpopviews",
+      "name": "K-pop music videos",
+      "group": "Music",
+      "file": "kpopviews.json"
+    },
+    {
+      "id": "kpopfollowers",
+      "name": "K-pop stars on Instagram",
+      "group": "Celebrities",
+      "file": "kpopfollowers.json"
+    },
+    {
+      "id": "kpopdebut",
+      "name": "K-pop debut years",
+      "group": "Music",
+      "file": "kpopdebut.json"
+    },
+    {
+      "id": "tours",
+      "name": "Concert tours",
+      "group": "Music",
+      "file": "tours.json"
+    },
+    {
+      "id": "ytsubs",
+      "name": "YouTube subscribers",
+      "group": "Celebrities",
+      "file": "ytsubs.json"
+    },
+    {
+      "id": "mvviews",
+      "name": "Music videos on YouTube",
+      "group": "Music",
+      "file": "mvviews.json"
+    },
+    {
+      "id": "grounds",
+      "name": "Football grounds of Europe",
+      "group": "Sport",
+      "file": "grounds.json"
+    },
+    {
+      "id": "uclfinals",
+      "name": "Champions League finals by year",
+      "group": "Sport",
+      "file": "uclfinals.json"
+    },
+    {
+      "id": "citiesde",
+      "name": "Cities of Germany",
+      "group": "World",
+      "file": "citiesde.json"
+    },
+    {
+      "id": "brandsde",
+      "name": "Brands from Germany",
+      "group": "History",
+      "file": "brandsde.json"
+    },
+    {
+      "id": "citiesin",
+      "name": "Indian cities by population",
+      "group": "World",
+      "file": "citiesin.json"
+    },
+    {
+      "id": "hillstations",
+      "name": "Hill stations and high places",
+      "group": "World",
+      "file": "hillstations.json"
+    },
+    {
+      "id": "carbike",
+      "name": "Car and bike prices",
+      "group": "Everyday things",
+      "file": "carbike.json"
+    },
+    {
+      "id": "pricein",
+      "name": "Price in India",
+      "group": "Everyday things",
+      "file": "pricein.json"
+    },
+    {
+      "id": "citieses",
+      "name": "Cities of Spain",
+      "group": "World",
+      "file": "citieses.json"
+    },
+    {
+      "id": "citiesfr",
+      "name": "Cities of France",
+      "group": "World",
+      "file": "citiesfr.json"
+    },
+    {
+      "id": "tallin",
+      "name": "How tall: India",
+      "group": "World",
+      "file": "tallin.json"
+    },
+    {
+      "id": "landmarksin",
+      "name": "Indian landmarks by year",
+      "group": "History",
+      "file": "landmarksin.json"
+    },
+    {
+      "id": "eurovision",
+      "name": "Eurovision winners by year",
+      "group": "Music",
+      "file": "eurovision.json"
+    },
+    {
+      "id": "tvuk",
+      "name": "British TV by year first shown",
+      "group": "Film and TV",
+      "file": "tvuk.json"
+    },
+    {
+      "id": "citiesit",
+      "name": "Cities of Italy",
+      "group": "World",
+      "file": "citiesit.json"
+    },
+    {
+      "id": "citiesnl",
+      "name": "Cities of the Netherlands",
+      "group": "World",
+      "file": "citiesnl.json"
+    },
+    {
+      "id": "pricesde",
+      "name": "Prices in Germany",
+      "group": "Everyday things",
+      "file": "pricesde.json"
+    },
+    {
+      "id": "tvde",
+      "name": "German TV by year first shown",
+      "group": "Film and TV",
+      "file": "tvde.json"
+    },
+    {
+      "id": "brandsin",
+      "name": "Brands from India",
+      "group": "History",
+      "file": "brandsin.json"
+    },
+    {
+      "id": "tvepisodes",
+      "name": "TV shows by number of episodes",
+      "group": "Film and TV",
+      "file": "tvepisodes.json"
+    },
+    {
+      "id": "trains",
+      "name": "Trains of India",
+      "group": "Everyday things",
+      "file": "trains.json"
+    },
+    {
+      "id": "wickets",
+      "name": "International cricket wickets",
+      "group": "Sport",
+      "file": "wickets.json"
+    },
+    {
+      "id": "islands",
+      "name": "Islands of Europe",
+      "group": "World",
+      "file": "islands.json"
+    },
+    {
+      "id": "airports",
+      "name": "Airports of Europe",
+      "group": "World",
+      "file": "airports.json"
+    },
+    {
+      "id": "priceses",
+      "name": "Prices in Spain",
+      "group": "Everyday things",
+      "file": "priceses.json"
+    },
+    {
+      "id": "pricesgb",
+      "name": "Prices in the UK",
+      "group": "Everyday things",
+      "file": "pricesgb.json"
+    }
+  ]
 }

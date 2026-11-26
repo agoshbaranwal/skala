@@ -5,11 +5,12 @@
  "property": "Width",
  "top": "Widest",
  "bottom": "Narrowest",
- "dailyUntil": "2026-11-10",
  "format": {
   "kind": "distance",
   "sig": 3
  },
+ "scope": "Diameter",
+ "dailyUntil": "2026-11-10",
  "cards": [
   {
    "id": "space-1",
@@ -68,7 +69,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "It was the first planet found with a telescope, in 1781",
+   "factSource": "https://en.wikipedia.org/wiki/Uranus"
   },
   {
    "id": "space-5",
@@ -811,24 +814,9 @@
    "factSource": "https://en.wikipedia.org/wiki/Pollux_(star)"
   },
   {
-   "id": "space-55",
-   "label": "International Space Station",
-   "detail": "Orbiting lab, measured across its solar wings",
-   "value": 0.073,
-   "source": "https://en.wikipedia.org/wiki/International_Space_Station",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Its pressurised space is similar to a Boeing 747 cabin",
-   "as": "the International Space Station"
-  },
-  {
    "id": "space-56",
    "label": "Hubble Space Telescope",
-   "detail": "Famous telescope in orbit, width of its body",
+   "detail": "Famous telescope circling Earth since 1990",
    "value": 0.0042,
    "source": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
    "known": 1,
@@ -838,6 +826,7 @@
     "us": 1
    },
    "fact": "Astronauts serviced it in orbit on five Shuttle missions",
+   "calc": "Body 13.2 m long and 4.2 m in diameter",
    "as": "the Hubble Space Telescope"
   },
   {
@@ -855,20 +844,6 @@
    "fact": "Most people who looked for it saw its rocket stage"
   },
   {
-   "id": "space-58",
-   "label": "Vega",
-   "detail": "Summer star, measured across its equator",
-   "value": 3792956,
-   "source": "https://en.wikipedia.org/wiki/Vega",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "The first star other than the Sun photographed, in 1850"
-  },
-  {
    "id": "space-59",
    "label": "Alpha Centauri A",
    "detail": "The bright main star of the nearest star system",
@@ -884,8 +859,8 @@
   },
   {
    "id": "space-60",
-   "label": "James Webb Space Telescope",
-   "detail": "Space telescope, width of its main mirror",
+   "label": "James Webb's main mirror",
+   "detail": "Mirror of the largest telescope in space",
    "value": 0.0065,
    "source": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
    "known": 2,
@@ -894,8 +869,55 @@
     "eu": 2,
     "us": 2
    },
-   "fact": "Its mirror is 18 gold coated hexagons that unfolded after launch",
-   "as": "the James Webb Space Telescope"
+   "fact": "It's made of 18 gold-coated hexagons that unfolded after launch",
+   "as": "the James Webb mirror"
+  },
+  {
+   "id": "space-61",
+   "label": "Earth's core",
+   "detail": "Our planet's metal heart, under the rocky mantle",
+   "value": 6966,
+   "source": "https://en.wikipedia.org/wiki/Earth%27s_outer_core",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "The magnetic field inside it is about 50 times stronger than at the surface",
+   "calc": "Radius of the outer core, 3,483 km, x 2 = 6,966 km",
+   "as": "Earth's core"
+  },
+  {
+   "id": "space-62",
+   "label": "Sea of Tranquility",
+   "detail": "Dark plain on the Moon where Apollo 11 landed",
+   "value": 876,
+   "source": "https://en.wikipedia.org/wiki/Mare_Tranquillitatis",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "It has a slight bluish tint compared with the rest of the Moon",
+   "as": "the Sea of Tranquility"
+  },
+  {
+   "id": "space-63",
+   "label": "Apollo capsule",
+   "detail": "Cone-shaped craft that took astronauts to the Moon",
+   "value": 0.00391,
+   "source": "https://en.wikipedia.org/wiki/Apollo_command_and_service_module",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "One was fitted with two extra seats for a Skylab rescue never needed",
+   "calc": "Diameter across the base: 3.91 m",
+   "as": "an Apollo capsule"
   }
  ]
 }

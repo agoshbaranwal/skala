@@ -5,10 +5,15 @@
  "property": "Seats",
  "top": "Most seats",
  "bottom": "Fewest seats",
- "rank": 7,
  "format": {
   "compactFrom": null
  },
+ "scope": "Seats only, main hall or main layout",
+ "packs": [
+  "football"
+ ],
+ "gap": 0.03,
+ "rank": 7,
  "cards": [
   {
    "id": "stadiums-1",
@@ -35,7 +40,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its designers first sketched the track on paper bags"
   },
   {
    "id": "stadiums-3",
@@ -48,7 +54,9 @@
     "in": 1,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its square holds 11 different pitches",
+   "factSource": "https://en.wikipedia.org/wiki/Narendra_Modi_Stadium"
   },
   {
    "id": "stadiums-4",
@@ -61,22 +69,24 @@
     "in": 3,
     "eu": 3,
     "us": 2
-   }
+   },
+   "fact": "Most of its seats lie below ground level",
+   "factSource": "https://en.wikipedia.org/wiki/Michigan_Stadium"
   },
   {
-   "id": "stadiums-5",
+   "id": "stadiums-61",
    "label": "Melbourne Cricket Ground",
    "detail": "Australia's great cricket and footy ground",
-   "value": 100024,
-   "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
+   "value": 95000,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 3,
     "us": 3
    },
+   "source": "https://en.wikipedia.org/wiki/Melbourne_Cricket_Ground",
    "fact": "Hosts the AFL Grand Final, the world's second best attended final",
-   "factSource": "https://en.wikipedia.org/wiki/Melbourne_Cricket_Ground"
+   "calc": "infobox: 100,024 (95,000 seats + 5,000 standing room)"
   },
   {
    "id": "stadiums-6",
@@ -89,7 +99,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Nelson Mandela made his last public appearance here, in 2010",
+   "factSource": "https://en.wikipedia.org/wiki/FNB_Stadium"
   },
   {
    "id": "stadiums-7",
@@ -105,19 +117,6 @@
    },
    "fact": "The biggest stadium in the UK, second in Europe to Camp Nou",
    "factSource": "https://en.wikipedia.org/wiki/Wembley_Stadium"
-  },
-  {
-   "id": "stadiums-8",
-   "label": "Estadio Monumental",
-   "detail": "River Plate's home ground in Buenos Aires",
-   "value": 85018,
-   "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   }
   },
   {
    "id": "stadiums-9",
@@ -144,7 +143,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "A loan from the Soviet Union helped pay for it",
+   "factSource": "https://en.wikipedia.org/wiki/Gelora_Bung_Karno_Stadium"
   },
   {
    "id": "stadiums-11",
@@ -157,7 +158,9 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Pelé scored the 1,000th goal of his career here, in 1969",
+   "factSource": "https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium"
   },
   {
    "id": "stadiums-12",
@@ -170,7 +173,9 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "The first ground to see a player sent off in a World Cup final",
+   "factSource": "https://en.wikipedia.org/wiki/Stadio_Olimpico"
   },
   {
    "id": "stadiums-13",
@@ -183,7 +188,9 @@
     "in": 1,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "The park was first called the Auckland Circus Gardens",
+   "factSource": "https://en.wikipedia.org/wiki/Eden_Gardens"
   },
   {
    "id": "stadiums-14",
@@ -196,7 +203,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Brazil beat Turkey here in a 2002 World Cup semi-final",
+   "factSource": "https://en.wikipedia.org/wiki/Saitama_Stadium_2002"
   },
   {
    "id": "stadiums-15",
@@ -214,19 +223,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Anfield"
   },
   {
-   "id": "stadiums-16",
-   "label": "La Bombonera",
-   "detail": "Boca Juniors' steep-sided ground, Buenos Aires",
-   "value": 57200,
-   "source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   }
-  },
-  {
    "id": "stadiums-17",
    "label": "Philippine Arena",
    "detail": "Indoor arena north of Manila",
@@ -238,7 +234,8 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Philippine Arena"
+   "as": "the Philippine Arena",
+   "fact": "A church built it for its own 100th anniversary"
   },
   {
    "id": "stadiums-18",
@@ -251,7 +248,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "It was the biggest stadium in the world from 1903 until 1950",
+   "factSource": "https://en.wikipedia.org/wiki/Hampden_Park"
   },
   {
    "id": "stadiums-19",
@@ -264,7 +263,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its naming rights once went for a week to a fish-and-chip shop",
+   "factSource": "https://en.wikipedia.org/wiki/Eden_Park"
   },
   {
    "id": "stadiums-20",
@@ -277,7 +278,9 @@
     "in": 2,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Don Bradman once scored 452 in a single innings here",
+   "factSource": "https://en.wikipedia.org/wiki/Sydney_Cricket_Ground"
   },
   {
    "id": "stadiums-21",
@@ -306,7 +309,8 @@
     "in": 3,
     "eu": 3,
     "us": 1
-   }
+   },
+   "fact": "Lights for night games only arrived in 1988"
   },
   {
    "id": "stadiums-23",
@@ -333,7 +337,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Built on surplus railway land as New Zealand's first bowl stadium"
   },
   {
    "id": "stadiums-25",
@@ -346,7 +351,8 @@
     "in": 1,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Built after a row with Brabourne Stadium's owners over tickets"
   },
   {
    "id": "stadiums-26",
@@ -374,7 +380,8 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Oval"
+   "as": "the Oval",
+   "fact": "The site was a cabbage patch and market garden in 1844"
   },
   {
    "id": "stadiums-28",
@@ -387,7 +394,8 @@
     "in": 3,
     "eu": 3,
     "us": 2
-   }
+   },
+   "fact": "Its site was the Valley of Ashes in The Great Gatsby"
   },
   {
    "id": "stadiums-29",
@@ -401,12 +409,13 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Bell Centre"
+   "as": "the Bell Centre",
+   "fact": "Ends each period with an old siren instead of a horn"
   },
   {
    "id": "stadiums-30",
    "label": "Madison Square Garden",
-   "detail": "New York arena, set up for basketball",
+   "detail": "New York arena, home of the Knicks",
    "value": 20012,
    "source": "https://en.wikipedia.org/wiki/Madison_Square_Garden",
    "known": 1,
@@ -414,7 +423,8 @@
     "in": 2,
     "eu": 2,
     "us": 1
-   }
+   },
+   "fact": "The last NBA and NHL arena not named after a sponsor"
   },
   {
    "id": "stadiums-31",
@@ -442,7 +452,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "A large car park sits directly under its pitch"
   },
   {
    "id": "stadiums-33",
@@ -470,7 +481,8 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Hong Kong Coliseum"
+   "as": "the Hong Kong Coliseum",
+   "fact": "Its floor can bear 1,800 kg on every square metre"
   },
   {
    "id": "stadiums-35",
@@ -483,7 +495,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Rainwater from its roof covers 70% of its non-drinking water"
   },
   {
    "id": "stadiums-36",
@@ -496,7 +509,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its red clay is really white limestone under crushed brick"
   },
   {
    "id": "stadiums-37",
@@ -509,7 +523,8 @@
     "in": 3,
     "eu": 3,
     "us": 2
-   }
+   },
+   "fact": "Each season opens with a sunrise service on Easter Sunday"
   },
   {
    "id": "stadiums-38",
@@ -522,7 +537,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Opened in 1988 as Show Court One and renamed in 2003"
   },
   {
    "id": "stadiums-39",
@@ -535,7 +551,8 @@
     "in": 3,
     "eu": 3,
     "us": 2
-   }
+   },
+   "fact": "Switched to showing films just two weeks after it opened"
   },
   {
    "id": "stadiums-40",
@@ -564,20 +581,23 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Fox Theatre, Atlanta"
+   "as": "the Fox Theatre, Atlanta",
+   "fact": "One star in its ceiling turned out to be a piece of Coca-Cola bottle"
   },
   {
-   "id": "stadiums-42",
+   "id": "stadiums-62",
    "label": "Metropolitan Opera House",
    "detail": "New York's opera house at Lincoln Center",
-   "value": 3850,
-   "source": "https://en.wikipedia.org/wiki/Metropolitan_Opera_House_(Lincoln_Center)",
+   "value": 3794,
    "known": 2,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 2
    },
+   "source": "https://en.wikipedia.org/wiki/Metropolitan_Opera_House_(Lincoln_Center)",
+   "fact": "Its chandeliers rise to the ceiling before each performance",
+   "calc": "auditorium section: seating for 3,794 and 245 standing positions",
    "as": "the Metropolitan Opera House"
   },
   {
@@ -598,7 +618,7 @@
   {
    "id": "stadiums-44",
    "label": "Sejong Center",
-   "detail": "Main theatre of Seoul's arts centre",
+   "detail": "Seoul's big performing arts centre",
    "value": 3000,
    "source": "https://en.wikipedia.org/wiki/Sejong_Center",
    "known": 3,
@@ -607,12 +627,13 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Sejong Center"
+   "as": "the Sejong Center",
+   "fact": "Named after Sejong, the fourth king of the Joseon dynasty"
   },
   {
    "id": "stadiums-45",
    "label": "Carnegie Hall",
-   "detail": "New York concert hall, main auditorium",
+   "detail": "New York's most famous concert hall",
    "value": 2790,
    "source": "https://en.wikipedia.org/wiki/Carnegie_Hall",
    "known": 1,
@@ -626,7 +647,7 @@
   {
    "id": "stadiums-46",
    "label": "Sydney Opera House",
-   "detail": "Its Concert Hall, under the famous sails",
+   "detail": "Arts centre under white sails on Sydney Harbour",
    "value": 2679,
    "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
    "known": 1,
@@ -649,7 +670,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "A survey of opera and orchestra directors rated its acoustics the best for opera"
   },
   {
    "id": "stadiums-48",
@@ -663,7 +685,8 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the London Palladium"
+   "as": "the London Palladium",
+   "fact": "The site once held a wooden bazaar with an aviary"
   },
   {
    "id": "stadiums-49",
@@ -676,7 +699,8 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Named after the church that once stood on its site"
   },
   {
    "id": "stadiums-50",
@@ -690,7 +714,8 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Bayreuth Festspielhaus"
+   "as": "the Bayreuth Festspielhaus",
+   "fact": "Its orchestra plays out of sight, under a hood below the stage"
   },
   {
    "id": "stadiums-51",
@@ -718,7 +743,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "It has sunk about four metres into Mexico City's soft soil"
   },
   {
    "id": "stadiums-53",
@@ -732,7 +758,8 @@
     "eu": 3,
     "us": 2
    },
-   "as": "the Apollo Theater"
+   "as": "the Apollo Theater",
+   "fact": "Performers rub the stump of the Tree of Hope for luck"
   },
   {
    "id": "stadiums-54",
@@ -745,12 +772,13 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "The final scenes of The Godfather Part III were filmed here"
   },
   {
    "id": "stadiums-55",
    "label": "Cairo Opera House",
-   "detail": "Main hall of Egypt's national opera",
+   "detail": "Egypt's national opera house, in Cairo",
    "value": 1200,
    "source": "https://en.wikipedia.org/wiki/Cairo_Opera_House",
    "known": 3,
@@ -759,7 +787,8 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Cairo Opera House"
+   "as": "the Cairo Opera House",
+   "fact": "Aida was not, as many think, written for the Suez Canal's opening"
   },
   {
    "id": "stadiums-56",
@@ -773,7 +802,8 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Royal Opera House Muscat"
+   "as": "the Royal Opera House Muscat",
+   "fact": "Opened in 2011 with Turandot, conducted by Plácido Domingo"
   },
   {
    "id": "stadiums-57",
@@ -787,7 +817,8 @@
     "eu": 3,
     "us": 3
    },
-   "as": "the Crucible Theatre"
+   "as": "the Crucible Theatre",
+   "fact": "No seat is more than 20 metres from the stage"
   },
   {
    "id": "stadiums-58",
@@ -800,7 +831,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Molière's armchair from his last play is on show in the foyer"
   },
   {
    "id": "stadiums-59",
@@ -813,7 +845,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its roof tiles were shipped from Alsace, in France"
   },
   {
    "id": "stadiums-60",
@@ -826,10 +859,197 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Built by the German piano maker Bechstein"
+  },
+  {
+   "id": "stadiums-63",
+   "label": "Santiago Bernabéu",
+   "detail": "Real Madrid's home ground in Madrid",
+   "value": 83186,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Santiago_Bernab%C3%A9u_Stadium",
+   "fact": "The only stadium to host both a Champions League and a Copa Libertadores final",
+   "as": "the Santiago Bernabéu"
+  },
+  {
+   "id": "stadiums-64",
+   "label": "Old Trafford",
+   "detail": "Manchester United's home ground",
+   "value": 74158,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Old_Trafford",
+   "fact": "Its record crowd came at an FA Cup semi-final between Wolves and Grimsby"
+  },
+  {
+   "id": "stadiums-65",
+   "label": "San Siro",
+   "detail": "Milan's ground, shared by AC Milan and Inter",
+   "value": 75817,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/San_Siro",
+   "fact": "Hosted the opening ceremony of the 2026 Winter Olympics",
+   "calc": "seating capacity 75,817 (80,018 is the maximum)",
+   "as": "the San Siro"
+  },
+  {
+   "id": "stadiums-66",
+   "label": "Allianz Arena",
+   "detail": "Bayern Munich's home in northern Munich",
+   "value": 70000,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Allianz_Arena",
+   "fact": "Each of its outer panels can glow white, red or blue",
+   "calc": "70,000 seats (international matches); 75,024 for league games includes standing",
+   "as": "the Allianz Arena"
+  },
+  {
+   "id": "stadiums-67",
+   "label": "Stade de France",
+   "detail": "France's national stadium, north of Paris",
+   "value": 81338,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Stade_de_France",
+   "fact": "Built on the site of an old gasworks",
+   "as": "the Stade de France"
+  },
+  {
+   "id": "stadiums-68",
+   "label": "Yankee Stadium",
+   "detail": "New York Yankees' ballpark in the Bronx",
+   "value": 46537,
+   "known": 1,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Yankee_Stadium",
+   "fact": "Its Great Hall is the biggest open-air entrance at any sports venue"
+  },
+  {
+   "id": "stadiums-69",
+   "label": "Lambeau Field",
+   "detail": "Green Bay Packers' home in Wisconsin",
+   "value": 81441,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Lambeau_Field",
+   "fact": "The oldest NFL stadium still in use, home of the Packers since 1957"
+  },
+  {
+   "id": "stadiums-70",
+   "label": "Soldier Field",
+   "detail": "Chicago Bears' stadium by Lake Michigan",
+   "value": 62500,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Soldier_Field",
+   "fact": "A 2003 rebuild was likened to a spaceship landing on the old stadium"
+  },
+  {
+   "id": "stadiums-71",
+   "label": "Grand Ole Opry House",
+   "detail": "Nashville home of a famous country music show",
+   "value": 4000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Grand_Ole_Opry_House",
+   "fact": "Richard Nixon played the piano on its opening night",
+   "as": "the Grand Ole Opry House"
+  },
+  {
+   "id": "stadiums-72",
+   "label": "M. Chinnaswamy Stadium",
+   "detail": "Bengaluru's cricket ground, RCB's home",
+   "value": 40000,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/M._Chinnaswamy_Stadium",
+   "fact": "Its drainage can dry the field within 15 minutes of heavy rain"
+  },
+  {
+   "id": "stadiums-73",
+   "label": "M. A. Chidambaram Stadium",
+   "detail": "Chennai's Chepauk ground, home of CSK",
+   "value": 38200,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/M._A._Chidambaram_Stadium",
+   "fact": "Hosted only the second tied Test in history, in 1986"
+  },
+  {
+   "id": "stadiums-74",
+   "label": "Arun Jaitley Stadium",
+   "detail": "Delhi's Test ground, once Feroz Shah Kotla",
+   "value": 41000,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Arun_Jaitley_Cricket_Stadium",
+   "fact": "Anil Kumble took all ten Pakistan wickets in an innings here in 1999"
+  },
+  {
+   "id": "stadiums-75",
+   "label": "Jawaharlal Nehru Stadium, Delhi",
+   "detail": "Delhi's athletics and football stadium",
+   "value": 60254,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru_Stadium,_Delhi",
+   "fact": "Its ₹961 crore makeover made it South Asia's most expensive stadium"
   }
- ],
- "packs": [
-  "football"
  ]
 }

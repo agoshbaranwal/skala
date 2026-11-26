@@ -18,6 +18,8 @@ const live = { TRIVIW_SUPABASE_URL: url, TRIVIW_SUPABASE_ANON_KEY: key, TRIVIW_V
 try {
   run("node scripts/build.mjs", live);
   if (!/"url":"https:\/\//.test(fs.readFileSync("site/config.js", "utf8"))) throw new Error("the app's config.js has no server");
+  // Round 26: the cards' pictures load from the site, never from the download (each 6 MB costs about 1% of installs).
+  fs.rmSync("site/pics", { recursive: true, force: true });
   if (what === "ios") { run("npx cap sync ios"); run("npx cap open ios"); }
   else { run("npx cap sync android"); run("./gradlew " + (what === "android:apk" ? "assembleDebug" : "bundleRelease"), {}, "android"); }
 } finally {

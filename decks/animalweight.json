@@ -10,6 +10,8 @@
   "sig": 3,
   "compactFrom": 10000
  },
+ "scope": "A typical adult",
+ "gap": 0.15,
  "cards": [
   {
    "id": "animalweight-1",
@@ -167,6 +169,8 @@
     "us": 2
    },
    "source": "https://genomics.senescence.info/species/entry.php?species=Talpa_europaea",
+   "fact": "Its saliva has toxins that paralyse earthworms",
+   "factSource": "https://en.wikipedia.org/wiki/European_mole",
    "as": "a European mole"
   },
   {
@@ -444,7 +448,7 @@
   {
    "id": "animalweight-28",
    "label": "Bald eagle",
-   "detail": "White-headed bird of prey and a national symbol",
+   "detail": "White-headed bird of prey, the US national bird",
    "value": 3.175,
    "known": 2,
    "kr": {
@@ -741,6 +745,8 @@
     "us": 1
    },
    "source": "https://genomics.senescence.info/species/entry.php?species=Puma_concolor",
+   "fact": "It holds the record for the most names, over 40 in English",
+   "factSource": "https://en.wikipedia.org/wiki/Cougar",
    "as": "a puma"
   },
   {
@@ -1142,6 +1148,102 @@
    "fact": "The biggest animal known to have existed, and a marine mammal",
    "factSource": "https://en.wikipedia.org/wiki/Blue_whale",
    "as": "a blue whale"
+  },
+  {
+   "id": "animalweight-72",
+   "label": "Tiger",
+   "detail": "Striped big cat of Asia",
+   "value": 119.7,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Panthera_tigris",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "A strong swimmer, it can cross rivers up to 8 km wide",
+   "factSource": "https://en.wikipedia.org/wiki/Tiger",
+   "as": "a tiger"
+  },
+  {
+   "id": "animalweight-73",
+   "label": "Lion",
+   "detail": "Maned big cat that lives in prides",
+   "value": 175,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Panthera_leo",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its roar can be heard 8 km away",
+   "factSource": "https://en.wikipedia.org/wiki/Lion",
+   "as": "a lion"
+  },
+  {
+   "id": "animalweight-74",
+   "label": "Blackbuck",
+   "detail": "Spiral-horned antelope of Indian grasslands",
+   "value": 37.5,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Antilope_cervicapra",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Males average about 38 kg, females about 27 kg",
+   "factSource": "https://en.wikipedia.org/wiki/Blackbuck",
+   "as": "a blackbuck"
+  },
+  {
+   "id": "animalweight-75",
+   "label": "Eurasian lynx",
+   "detail": "Tufted-eared wild cat of Europe's forests",
+   "value": 23,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Lynx_lynx",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "Its big furry paws work like snowshoes",
+   "factSource": "https://en.wikipedia.org/wiki/Eurasian_lynx",
+   "as": "a Eurasian lynx"
+  },
+  {
+   "id": "animalweight-76",
+   "label": "Roe deer",
+   "detail": "Small deer of European woods and fields",
+   "value": 21.667,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Capreolus_capreolus",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 3
+   },
+   "fact": "When alarmed it barks like a dog and flashes its white rump",
+   "factSource": "https://en.wikipedia.org/wiki/Roe_deer",
+   "as": "a roe deer"
+  },
+  {
+   "id": "animalweight-77",
+   "label": "White stork",
+   "detail": "Big white bird that nests on rooftops",
+   "value": 3.35,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Ciconia_ciconia",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "European folklore says storks bring babies to new parents",
+   "factSource": "https://en.wikipedia.org/wiki/White_stork",
+   "as": "a white stork"
   }
  ]
 }

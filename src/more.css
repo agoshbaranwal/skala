@@ -169,6 +169,10 @@ button.ru-item { cursor: pointer; }
 /* Two white tiles, equal until you choose; the answer lands in mint and coral. */
 .ru-x-tot .ru-x-pick { --c: #FFFFFF; --c-ink: #17122B; --lip: var(--ru-page-lip); flex: 0 1 236px; min-height: 128px; max-height: 236px; border-radius: 28px; background: var(--c); color: var(--c-ink); box-shadow: 0 7px 0 var(--lip); transition: transform 70ms, box-shadow 70ms; }
 .ru[data-theme="dark"] .ru-x-tot .ru-x-pick { --c: var(--ru-surface); --c-ink: var(--ru-card-ink); }
+/* Round 26: in dark mode the card's own colours above outranked the verdict, so a right or wrong card stayed dark (with
+ * dark words on it): the verdict wins in both themes. */
+.ru[data-theme="dark"] .ru-x-tot .ru-x-pick.win { --c: var(--ru-mint); --c-ink: #17122B; }
+.ru[data-theme="dark"] .ru-x-tot .ru-x-pick.lose { --c: var(--ru-coral); --c-ink: #17122B; }
 .ru-x-tot .ru-x-pick:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 2px 0 var(--lip); }
 .ru-x-tot .ru-x-pick small { color: inherit; opacity: 0.8; }
 .ru-x-tot .ru-x-pick b { font-size: clamp(25px, 7.6cqw, 34px); letter-spacing: -0.7px; text-wrap: balance; }
@@ -913,13 +917,12 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-event .pics .ru-cpic:first-child { margin-left: 0; }
 .ru-event .pics .ru-cpic.mono { margin-left: 4px; } .ru-event .pics .ru-cpic.mono:first-child { margin-left: 0; } /* letters never half hidden (Round 24) */
 .ru-photocred { display: block; margin: 12px auto 0; font-size: 13px; }
-.ru-credits { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.ru-credits li { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 16px; background: var(--ru-surface); color: var(--ru-card-ink); }
-.ru-credits img { flex: none; width: 64px; height: 48px; object-fit: cover; border-radius: 10px; }
-.ru-credits .tx { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+/* A section per category, its cards as rows; a long author wraps inside the row, never past the screen (Round 26). */
+.ru-credits { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.ru-credits ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ru-credits li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; padding: 10px 14px; border-radius: 16px; background: var(--ru-surface); color: var(--ru-card-ink); }
 .ru-credits b { font-weight: 800; font-size: 14.5px; }
-.ru-credits small { font-weight: 600; font-size: 12.5px; color: var(--ru-card-muted); overflow-wrap: anywhere; }
-.ru-credits a { font-weight: 800; font-size: 12.5px; color: var(--ru-accent); }
+.ru-credits a { min-width: 0; overflow-wrap: anywhere; font-weight: 700; font-size: 12.5px; color: var(--ru-accent); }
 
 /* The other mode, one tap away (his pick A, 14 Nov 2026): a card in that mode's own colours under Play again. Rush is hot
    and fast (orange to pink, its stopwatch ticking); Classic is the app's violet with its yellow tiles. */
@@ -941,7 +944,7 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-othermode .tx small { font-weight: 700; font-size: 13px; opacity: 0.92; }
 .ru-othermode .go { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.22); }
 .ru-newtag { flex: none; align-self: flex-start; margin-left: auto; padding: 3px 8px; border-radius: 999px; background: #E11D48; color: #FFFFFF; font-weight: 900; font-size: 11px; letter-spacing: 0.3px; text-transform: uppercase; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18); }
-.ru-othermode .ru-newtag { position: absolute; top: 8px; right: 56px; background: #FFFFFF; color: #BE123C; }
+.ru-othermode .ru-newtag { position: relative; margin: 2px 0 0; background: #FFFFFF; color: #BE123C; } /* in the row, so a long category name wraps short of it (Round 26) */
 .ru-psway { position: relative; }
 .ru-psway .ru-newtag { position: absolute; top: 8px; right: 10px; }
 .ru[data-motion="reduce"] .ru-othermode .pic svg { animation: none; }
@@ -1050,3 +1053,55 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
   .ru-friends .ru-gbox .gart { width: min(max(136px, 22vh), 190px, 100%); height: auto; aspect-ratio: 1; border-radius: 34px; margin: auto; }
   .ru-friends .ru-gbox .gname b { font-size: 30px; } .ru-friends .ru-gbox .gname small { font-size: 16px; min-height: 3.9em; }
 }
+
+/* Round 26: the Region sheet, a long list under its search box (the language sheet's rows). */
+.ru-regionsheet .ru-search { flex: none; height: 46px; margin: 4px 0 8px; box-shadow: none; background: transparent; border: 2px solid var(--ru-hair); }
+.ru-regionsheet .ru-langs { flex: 1; }
+.ru-langrow[hidden] { display: none; }
+
+/* Round 26, Rush that feels alive (the research's feedback spec, inside his 250 and 700 ms pauses). The answer row: the
+ * last ten answers as the share's squares, with the tick or cross on each so colour isn't needed; the last pair's numbers
+ * in one slim line. The next pair slides in. From 5 right in a row the cards' rims warm;
+ * a burst of the number at 5, 10 and 15. Only transform and opacity move. */
+.ru-x-tot { position: relative; }
+.ru-x-trail { display: flex; flex-direction: column; align-items: center; gap: 3px; margin: 0 0 2px; pointer-events: none; }
+.ru-x-trail .marks { display: flex; gap: 4px; height: 16px; }
+.ru-x-trail .marks i { width: 16px; height: 16px; border-radius: 5px; background: var(--ru-mint) center/10px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317122B' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"); }
+.ru-x-trail .marks i[data-ok="0"] { background-color: var(--ru-coral); background-size: 9px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317122B' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); }
+.ru-x-trail .marks i.new { animation: ru-mark-in 240ms cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes ru-mark-in { from { transform: translateY(-9px) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.ru-x-trail .last { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 700; color: var(--ru-on-page-2); font-variant-numeric: tabular-nums; }
+.ru-x-tot .ru-x-pair.come { animation: ru-pair-in 170ms cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes ru-pair-in { from { transform: translateY(22px); opacity: 0; } to { transform: none; opacity: 1; } }
+.ru-x-tot[data-heat="1"] .ru-x-pick:not(.shown) { --lip: #F5B700; }
+.ru-x-tot[data-heat="2"] .ru-x-pick:not(.shown) { --lip: #FF8A00; }
+.ru-x-tot[data-heat="3"] .ru-x-pick:not(.shown) { --lip: #FF5A1F; }
+.ru-x-burst { position: absolute; left: 50%; top: 52%; z-index: 4; pointer-events: none; font-weight: 900; font-size: 96px; line-height: 1; color: var(--ru-sun); -webkit-text-stroke: 3px #17122B; paint-order: stroke fill; animation: ru-burst 760ms cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes ru-burst { 0% { transform: translate(-50%, -50%) scale(.4); opacity: 0; } 22% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; } 60% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 100% { transform: translate(-50%, -62%) scale(1); opacity: 0; } }
+.ru[data-motion="reduce"] .ru-x-trail .marks i.new, .ru[data-motion="reduce"] .ru-x-tot .ru-x-pair.come { animation: none; }
+/* Round 26, colour-blind mode (Settings): blue for right, orange for wrong, everywhere the two show; ticks and crosses stay. */
+.ru[data-cb="on"] { --ru-mint: #5AB0FF; --ru-coral: #FF9F1C; }
+.ru[data-cb="on"] .ru-x-tot .ru-x-pick.win { --lip: #2F7FD1; }
+.ru[data-cb="on"] .ru-x-tot .ru-x-pick.lose { --lip: #D27A00; }
+.ru[data-cb="on"] .ru-item.ok { background: #E3F1FF; }
+.ru[data-cb="on"] .ru-item.miss { background: #FFF1DE; }
+.ru-cat .ru-newtag { position: absolute; top: 6px; right: 6px; margin: 0; z-index: 2; }
+/* Round 26, the album: a slim row on the category's sheet, and a page of the cards you know. */
+.ru-albumrow { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 2px 0 4px; padding: 0 12px; border: 0; border-radius: 14px; background: var(--ru-lift); color: var(--ru-ink); font: inherit; font-size: 15px; cursor: pointer; }
+.ru-albumrow b { font-weight: 800; }
+.ru-albumrow .n { color: var(--ru-muted); font-weight: 700; white-space: nowrap; }
+.ru-albumrow .bar { flex: 1; height: 8px; border-radius: 999px; background: var(--ru-hair); overflow: hidden; }
+.ru-albumrow .bar b { display: block; height: 100%; border-radius: 999px; background: var(--ru-accent); }
+.ru-albumrow svg { flex: none; color: var(--ru-muted); }
+.ru-albumsum { margin: 4px 0 12px; color: var(--ru-muted); font-weight: 700; }
+.ru-albumsum b { color: var(--ru-ink); }
+.ru-albumgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.ru-albumcard { display: flex; flex-direction: column; gap: 4px; min-height: 76px; padding: 12px; border-radius: 16px; background: var(--ru-surface); box-shadow: var(--ru-shadow); color: var(--ru-card-ink); }
+.ru-albumcard b { font-weight: 800; font-size: 15px; line-height: 1.2; overflow-wrap: anywhere; color: var(--ru-card-ink); }
+.ru-albumcard .v { margin-top: auto; font-weight: 800; font-size: 18px; color: var(--ru-accent); font-variant-numeric: tabular-nums; }
+.ru-albumleft { margin: 14px 0 0; color: var(--ru-muted); font-weight: 700; text-align: center; }
+/* Round 26, pictures on cards: one square box, the same size on every card of a kind, never scaled to the number. */
+.ru-pic { display: block; flex: none; object-fit: cover; background: rgba(23, 18, 43, 0.08); user-select: none; -webkit-user-drag: none; }
+.ru-x-tot .ru-x-pick .ru-pic { width: auto; height: 38%; max-height: 96px; aspect-ratio: 1; border-radius: 18px; margin-bottom: 4px; }
+.ru-hand .ru-pic { width: 62px; height: 62px; margin-left: -6px; border-radius: 13px; }
+.ru-albumcard .ru-pic { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 11px; margin-bottom: 4px; }

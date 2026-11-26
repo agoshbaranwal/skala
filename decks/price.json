@@ -6,14 +6,20 @@
  "top": "Most expensive",
  "bottom": "Cheapest",
  "format": {
-  "prefix": "$",
-  "sig": 3
+  "sig": 3,
+  "currency": "USD"
  },
+ "scope": "US dollars, Nov 2026, or when sold",
+ "only": [
+  "us",
+  "w"
+ ],
+ "dailyUntil": "2026-12-02",
  "cards": [
   {
    "id": "price-v2-1",
-   "label": "iCloud+ 50 GB plan",
-   "detail": "Apple's smallest storage upgrade, US monthly price",
+   "label": "iCloud+ 50 GB, one month",
+   "detail": "Apple's smallest storage upgrade",
    "value": 0.99,
    "known": 2,
    "kr": {
@@ -58,8 +64,8 @@
   },
   {
    "id": "price-7",
-   "label": "Netflix with ads",
-   "detail": "Cheapest US monthly plan",
+   "label": "Netflix with ads, one month",
+   "detail": "The streaming service's cheapest plan",
    "value": 8.99,
    "known": 1,
    "kr": {
@@ -69,27 +75,13 @@
    },
    "source": "https://www.thewrap.com/industry-news/business/netflix-price-increase-2026",
    "fact": "It started in 1998 by renting out DVDs by post",
-   "factSource": "https://en.wikipedia.org/wiki/Netflix"
-  },
-  {
-   "id": "price-8",
-   "label": "Cinema ticket",
-   "detail": "Average in the US and Canada, in 2024",
-   "value": 11.31,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.worldatlas.com/society/how-much-are-movie-tickets-around-the-world.html",
-   "fact": "In El Salvador a cinema ticket costs well under $1 on average",
-   "as": "a cinema ticket"
+   "factSource": "https://en.wikipedia.org/wiki/Netflix",
+   "as": "a month of Netflix with ads"
   },
   {
    "id": "price-9",
-   "label": "Spotify Premium",
-   "detail": "Monthly plan for one person in the US",
+   "label": "Spotify Premium, one month",
+   "detail": "The music service's plan for one person",
    "value": 12.99,
    "known": 1,
    "kr": {
@@ -98,12 +90,13 @@
     "us": 1
    },
    "source": "https://en.wikipedia.org/wiki/Spotify",
-   "fact": "Over 100 million songs, 8 million podcasts, 800,000 audiobooks"
+   "fact": "Over 100 million songs, 8 million podcasts, 800,000 audiobooks",
+   "as": "a month of Spotify Premium"
   },
   {
    "id": "price-10",
-   "label": "ChatGPT Plus",
-   "detail": "OpenAI's popular monthly paid plan",
+   "label": "ChatGPT Plus, one month",
+   "detail": "OpenAI's popular paid plan",
    "value": 20,
    "known": 1,
    "kr": {
@@ -113,7 +106,8 @@
    },
    "source": "https://dupple.com/learn/chatgpt-plus-vs-pro",
    "fact": "It hit 100 million monthly users in two months",
-   "factSource": "https://en.wikipedia.org/wiki/ChatGPT_Plus"
+   "factSource": "https://en.wikipedia.org/wiki/ChatGPT_Plus",
+   "as": "a month of ChatGPT Plus"
   },
   {
    "id": "price-v2-2",
@@ -162,8 +156,8 @@
   },
   {
    "id": "price-12",
-   "label": "Bhutan tourist fee",
-   "detail": "Charged per night to most foreign visitors",
+   "label": "Bhutan tourist fee, one night",
+   "detail": "Charged to most foreign visitors",
    "value": 100,
    "known": 3,
    "kr": {
@@ -208,7 +202,7 @@
   {
    "id": "price-15",
    "label": "Nintendo Switch 2",
-   "detail": "US list price of the console",
+   "detail": "Nintendo's newest games console",
    "value": 499.99,
    "known": 1,
    "kr": {
@@ -222,7 +216,7 @@
   {
    "id": "price-16",
    "label": "PlayStation 5",
-   "detail": "The disc model at its US list price",
+   "detail": "Sony's console, the model with a disc drive",
    "value": 649.99,
    "known": 1,
    "kr": {
@@ -312,21 +306,6 @@
    "source": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup",
    "fact": "At the 2022 World Cup the top ticket cost about $1,607",
    "as": "a World Cup final ticket"
-  },
-  {
-   "id": "price-22",
-   "label": "BYD Seagull",
-   "detail": "A small Chinese electric car, base price in China",
-   "value": 10300,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://electrek.co/2026/05/11/byd-upgrades-cheapest-ev-with-lidar-still-starts-at-13k/",
-   "fact": "In Europe the same car is sold as the Dolphin Surf",
-   "as": "a BYD Seagull"
   },
   {
    "id": "price-23",
@@ -501,37 +480,6 @@
    "as": "a Virgin Galactic seat"
   },
   {
-   "id": "price-34",
-   "label": "Rimac Nevera",
-   "detail": "A Croatian electric hypercar, base price",
-   "value": 2200000,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://evspecs.org/price/rimac/nevera",
-   "fact": "In 2023 it set the Nürburgring lap record for production EVs",
-   "factSource": "https://en.wikipedia.org/wiki/Rimac_Nevera",
-   "as": "a Rimac Nevera"
-  },
-  {
-   "id": "price-35",
-   "label": "Bugatti Tourbillon",
-   "detail": "A French hypercar, limited run",
-   "value": 4100000,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://en.wikipedia.org/wiki/Bugatti_Tourbillon",
-   "fact": "It pairs a V16 engine with three electric motors",
-   "as": "a Bugatti Tourbillon"
-  },
-  {
    "id": "price-v2-7",
    "label": "Messi's World Cup shirts",
    "detail": "Six he wore in 2022, sold together in 2023",
@@ -544,21 +492,6 @@
    },
    "source": "https://www.foxsports.com/articles/soccer/set-of-6-messi-world-cup-shirts-sells-for-78-million-at-auction-in-new-york",
    "fact": "Part of the money was set aside for a children's hospital project in Barcelona"
-  },
-  {
-   "id": "price-38",
-   "label": "Stradivarius violin",
-   "detail": "The Lady Blunt, sold at auction in 2011",
-   "value": 15900000,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 2
-   },
-   "source": "https://en.wikipedia.org/wiki/Lady_Blunt_Stradivarius",
-   "fact": "It is named after Lady Anne Blunt, Lord Byron's granddaughter",
-   "as": "a Stradivarius violin"
   },
   {
    "id": "price-v2-8",
@@ -576,50 +509,6 @@
    "as": "a Magna Carta copy"
   },
   {
-   "id": "price-39",
-   "label": "Love Is in the Bin",
-   "detail": "Half-shredded Banksy, sold in 2021",
-   "value": 25300000,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/wiki/Love_Is_in_the_Bin",
-   "fact": "Three years after its 2018 sale it fetched about 18 times more"
-  },
-  {
-   "id": "price-40",
-   "label": "Codex Leicester",
-   "detail": "Leonardo notebook bought by Bill Gates in 1994",
-   "value": 30800000,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/wiki/Codex_Leicester",
-   "fact": "Leonardo wrote it in mirror script, from right to left"
-  },
-  {
-   "id": "price-v2-9",
-   "label": "Golden Gate Bridge",
-   "detail": "San Francisco's famous bridge, cost to build",
-   "value": 35000000,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.goldengate.org/bridge/history-research/bridge-construction/construction/",
-   "fact": "The US Navy wanted it painted in black and yellow stripes",
-   "factSource": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
-   "as": "the Golden Gate Bridge"
-  },
-  {
    "id": "price-41",
    "label": "Apex the stegosaurus",
    "detail": "Dinosaur fossil sold at auction in 2024",
@@ -632,21 +521,6 @@
    },
    "source": "https://en.wikipedia.org/wiki/Apex_(dinosaur)",
    "fact": "It is the largest Stegosaurus skeleton known"
-  },
-  {
-   "id": "price-42",
-   "label": "Gulfstream private jet",
-   "detail": "The G650, a long-range jet, list price in 2023",
-   "value": 68500000,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Gulfstream_G650/G700/G800",
-   "fact": "Its long-range version flew Singapore to Tucson nonstop in 2019",
-   "as": "a Gulfstream private jet"
   },
   {
    "id": "price-43",
@@ -664,36 +538,6 @@
    "as": "a Falcon 9 launch"
   },
   {
-   "id": "price-44",
-   "label": "Airbus airliner",
-   "detail": "An A320neo at list price in 2018",
-   "value": 110600000,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Airbus_A320neo_family",
-   "fact": "15% to 20% more fuel efficient than the jets before it",
-   "as": "an Airbus airliner"
-  },
-  {
-   "id": "price-45",
-   "label": "Mercedes Uhlenhaut Coupé",
-   "detail": "Rare racing-based car, sold in 2022",
-   "value": 142000000,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/wiki/Mercedes-Benz_300_SLR",
-   "fact": "In its day it was the fastest road car in the world",
-   "as": "a Mercedes Uhlenhaut Coupé"
-  },
-  {
    "id": "price-46",
    "label": "Shot Sage Blue Marilyn",
    "detail": "Andy Warhol portrait, sold in 2022",
@@ -706,36 +550,6 @@
    },
    "source": "https://en.wikipedia.org/wiki/Shot_Marilyns",
    "fact": "Warhol let an artist shoot them, thinking she meant with a camera"
-  },
-  {
-   "id": "price-47",
-   "label": "Boeing Dreamliner",
-   "detail": "A 787-9 at list price in 2019",
-   "value": 292500000,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://en.wikipedia.org/wiki/Boeing_787_Dreamliner",
-   "fact": "The first airliner built mainly from composite materials",
-   "as": "a Boeing Dreamliner"
-  },
-  {
-   "id": "price-48",
-   "label": "Bird's Nest stadium",
-   "detail": "Beijing's Olympic stadium, cost to build",
-   "value": 428000000,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
-   "fact": "It hosted both the 2008 Summer and the 2022 Winter Olympics",
-   "as": "the Bird's Nest stadium"
   },
   {
    "id": "price-49",
@@ -767,125 +581,6 @@
    "fact": "It began as Burbn, an app for checking in at places"
   },
   {
-   "id": "price-50",
-   "label": "Grand Egyptian Museum",
-   "detail": "Near the Giza pyramids, cost to build",
-   "value": 1200000000,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum",
-   "fact": "The world's largest museum devoted to a single civilisation",
-   "as": "the Grand Egyptian Museum"
-  },
-  {
-   "id": "price-51",
-   "label": "Burj Khalifa",
-   "detail": "Dubai skyscraper, cost to build",
-   "value": 1500000000,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
-   "fact": "Some of its steel came from a demolished East Berlin building",
-   "as": "the Burj Khalifa"
-  },
-  {
-   "id": "price-53",
-   "label": "Shanghai Tower",
-   "detail": "China's tallest building, cost to build",
-   "value": 2400000000,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/wiki/Shanghai_Tower",
-   "fact": "Its lifts were the world's fastest until 2017",
-   "as": "the Shanghai Tower"
-  },
-  {
-   "id": "price-54",
-   "label": "Apple Park",
-   "detail": "Apple's ring-shaped headquarters, cost to build",
-   "value": 5000000000,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://en.wikipedia.org/wiki/Apple_Park",
-   "fact": "The media nicknamed its ring-shaped building the spaceship"
-  },
-  {
-   "id": "price-56",
-   "label": "Large Hadron Collider",
-   "detail": "The CERN particle accelerator, its budget",
-   "value": 9000000000,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 2
-   },
-   "source": "https://en.wikipedia.org/wiki/Large_Hadron_Collider",
-   "fact": "Its ring tunnel is 27 km round and up to 175 m underground",
-   "as": "the Large Hadron Collider"
-  },
-  {
-   "id": "price-57",
-   "label": "James Webb telescope",
-   "detail": "NASA's space telescope, total cost",
-   "value": 10000000000,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
-   "fact": "Its main mirror is made of 18 gold-plated segments",
-   "as": "the James Webb telescope"
-  },
-  {
-   "id": "price-58",
-   "label": "Hong Kong–Macau bridge",
-   "detail": "Sea crossing in China, cost to build",
-   "value": 18800000000,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/wiki/Hong_Kong%E2%80%93Zhuhai%E2%80%93Macau_Bridge",
-   "fact": "55 km of bridges, an undersea tunnel and four artificial islands",
-   "as": "the Hong Kong–Macau bridge"
-  },
-  {
-   "id": "price-59",
-   "label": "Three Gorges Dam",
-   "detail": "China's giant river dam, cost to build",
-   "value": 31765000000,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/wiki/Three_Gorges_Dam",
-   "fact": "The world's largest power station by installed capacity",
-   "as": "the Three Gorges Dam"
-  },
-  {
    "id": "price-v2-11",
    "label": "Twitter",
    "detail": "The social network, bought by Elon Musk in 2022",
@@ -900,19 +595,351 @@
    "fact": "The deal valued each share at $54.20"
   },
   {
-   "id": "price-60",
-   "label": "International Space Station",
-   "detail": "Total cost of the orbiting lab, up to 2010",
-   "value": 150000000000,
+   "id": "price-61",
+   "label": "US postage stamp",
+   "detail": "A Forever stamp for a first-class letter",
+   "value": 0.82,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://pe.usps.com/text/dmm300/Notice123.htm",
+   "fact": "Forever stamps first went on sale in 2007 at 41 cents",
+   "factSource": "https://en.wikipedia.org/wiki/Forever_stamp",
+   "as": "a US postage stamp"
+  },
+  {
+   "id": "price-62",
+   "label": "Costco hot dog and drink",
+   "detail": "The food court's famous combo",
+   "value": 1.5,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Costco",
+   "fact": "Costco sells more than half of the world's cashews",
+   "as": "a Costco hot dog and drink"
+  },
+  {
+   "id": "price-63",
+   "label": "New York subway ride",
+   "detail": "One trip at the full fare",
+   "value": 3,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://www.mta.info/fares",
+   "fact": "With 423 stations, it has more than any other metro",
+   "factSource": "https://en.wikipedia.org/wiki/New_York_City_Subway",
+   "as": "a New York subway ride"
+  },
+  {
+   "id": "price-64",
+   "label": "Amazon Prime, one year",
+   "detail": "Delivery and video membership in the US",
+   "value": 139,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
     "us": 1
    },
-   "source": "https://en.wikipedia.org/wiki/International_Space_Station",
-   "fact": "It's as big as a full-sized football field",
-   "as": "the International Space Station"
+   "source": "https://en.wikipedia.org/wiki/Amazon_Prime",
+   "fact": "It started in 2005 at $79 a year",
+   "as": "a year of Amazon Prime"
+  },
+  {
+   "id": "price-65",
+   "label": "Apple Music, one month",
+   "detail": "Apple's music streaming plan for one",
+   "value": 11.99,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://www.apple.com/apple-music/",
+   "fact": "Students pay just $6.99 a month",
+   "as": "a month of Apple Music"
+  },
+  {
+   "id": "price-66",
+   "label": "Alaska",
+   "detail": "Bought by the US from Russia in 1867",
+   "value": 7200000,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Alaska_Purchase",
+   "fact": "Critics mocked the deal as Seward's Folly",
+   "as": "Alaska"
+  },
+  {
+   "id": "price-67",
+   "label": "Louisiana Purchase",
+   "detail": "Land the US bought from France in 1803",
+   "value": 15000000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Louisiana_Purchase",
+   "fact": "It worked out at less than three cents an acre",
+   "as": "the Louisiana Purchase"
+  },
+  {
+   "id": "price-68",
+   "label": "WhatsApp",
+   "detail": "The messaging app, bought by Facebook in 2014",
+   "value": 19000000000,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_mergers_and_acquisitions_by_Meta_Platforms",
+   "fact": "In 2013 it had about 200 million users and just 50 staff",
+   "factSource": "https://en.wikipedia.org/wiki/WhatsApp"
+  },
+  {
+   "id": "price-69",
+   "label": "YouTube",
+   "detail": "The video site, bought by Google in 2006",
+   "value": 1650000000,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_mergers_and_acquisitions_by_Alphabet",
+   "fact": "Its first video, Me at the zoo, was filmed at San Diego Zoo",
+   "factSource": "https://en.wikipedia.org/wiki/YouTube"
+  },
+  {
+   "id": "price-70",
+   "label": "Android",
+   "detail": "The phone software, bought by Google in 2005",
+   "value": 50000000,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_mergers_and_acquisitions_by_Alphabet",
+   "fact": "It was first meant to run digital cameras, not phones",
+   "factSource": "https://en.wikipedia.org/wiki/Android_(operating_system)"
+  },
+  {
+   "id": "price-71",
+   "label": "Pixar",
+   "detail": "The animation studio, bought by Disney in 2006",
+   "value": 7400000000,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Pixar",
+   "fact": "Steve Jobs paid George Lucas $5 million for its start in 1986"
+  },
+  {
+   "id": "price-72",
+   "label": "Marvel",
+   "detail": "The superhero company, bought by Disney in 2009",
+   "value": 4000000000,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Marvel_Entertainment",
+   "fact": "It went bankrupt in 1996, 13 years before Disney bought it"
+  },
+  {
+   "id": "price-73",
+   "label": "Skype",
+   "detail": "The video-call app, bought by Microsoft in 2011",
+   "value": 8500000000,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_mergers_and_acquisitions_by_Microsoft",
+   "fact": "Its software was written by four developers in Estonia",
+   "factSource": "https://en.wikipedia.org/wiki/Skype"
+  },
+  {
+   "id": "price-74",
+   "label": "LinkedIn",
+   "detail": "The work network, bought by Microsoft in 2016",
+   "value": 26200000000,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_mergers_and_acquisitions_by_Microsoft",
+   "fact": "About 1.3 billion people have signed up to it",
+   "factSource": "https://en.wikipedia.org/wiki/LinkedIn"
+  },
+  {
+   "id": "price-75",
+   "label": "Activision Blizzard",
+   "detail": "Call of Duty's maker, bought by Microsoft",
+   "value": 68700000000,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_mergers_and_acquisitions_by_Microsoft",
+   "fact": "Its Skylanders games are credited with starting toys-to-life games",
+   "factSource": "https://en.wikipedia.org/wiki/Activision_Blizzard"
+  },
+  {
+   "id": "price-76",
+   "label": "The Scream",
+   "detail": "A pastel version by Munch, sold in 2012",
+   "value": 119900000,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "fact": "In 2012 it was the priciest artwork ever sold at a public auction",
+   "factSource": "https://en.wikipedia.org/wiki/The_Scream",
+   "as": "The Scream"
+  },
+  {
+   "id": "price-77",
+   "label": "Klimt's Elisabeth Lederer",
+   "detail": "Gustav Klimt portrait, sold in 2025",
+   "value": 236400000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/List_of_most_expensive_paintings",
+   "fact": "It became the most expensive modern artwork ever sold at auction",
+   "factSource": "https://en.wikipedia.org/wiki/Portrait_of_Elisabeth_Lederer"
+  },
+  {
+   "id": "price-78",
+   "label": "Dorothy's ruby slippers",
+   "detail": "A pair from The Wizard of Oz, sold in 2024",
+   "value": 32500000,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Ruby_slippers",
+   "fact": "Another pair's owner uses it to raise money for children's charities",
+   "calc": "$28 million plus fees",
+   "as": "Dorothy's ruby slippers"
+  },
+  {
+   "id": "price-79",
+   "label": "Babe Ruth's jersey",
+   "detail": "Worn in his famous called-shot game, sold in 2024",
+   "value": 24120000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Babe_Ruth%27s_called_shot",
+   "fact": "Ruth later admitted he didn't point, but said it made a great story",
+   "as": "Babe Ruth's jersey"
+  },
+  {
+   "id": "price-80",
+   "label": "Sue the T. rex",
+   "detail": "Fossil skeleton sold at auction in 1997",
+   "value": 8362500,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Sue_(dinosaur)",
+   "fact": "Chicago's Field Museum won it, outbidding the Smithsonian",
+   "as": "Sue the T. rex"
+  },
+  {
+   "id": "price-81",
+   "label": "Double Eagle gold coin",
+   "detail": "A rare 1933 US $20 coin, sold in 2021",
+   "value": 18872250,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/1933_double_eagle",
+   "fact": "It is the most expensive coin ever sold",
+   "as": "the Double Eagle gold coin"
+  },
+  {
+   "id": "price-82",
+   "label": "Paul Newman's Rolex",
+   "detail": "The actor's own Daytona watch, sold in 2017",
+   "value": 17752500,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Rolex_Daytona",
+   "fact": "When Newman gave it away in 1984, it sold for about $200",
+   "as": "Paul Newman's Rolex"
+  },
+  {
+   "id": "price-83",
+   "label": "First Superman comic",
+   "detail": "A copy of Action Comics No. 1, sold in 2024",
+   "value": 6000000,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Action_Comics_1",
+   "fact": "Its creators were paid $130 for the whole story",
+   "as": "the first Superman comic"
   }
  ]
 }

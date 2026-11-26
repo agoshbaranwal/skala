@@ -2,23 +2,27 @@
   "id": "kpopfollowers",
   "name": "K-pop stars on Instagram",
   "group": "Celebrities",
-  "packs": [
-    "kpop"
-  ],
-  "theme": true,
   "property": "Followers",
   "top": "Most followers",
   "bottom": "Fewest followers",
   "format": {
     "sig": 3
   },
+  "scope": "Instagram, 26 Nov 2026",
+  "packs": [
+    "kpop"
+  ],
+  "daily": false,
+  "since": "2026-11-11",
+  "theme": true,
+  "gap": 0.03,
   "cards": [
     {
       "id": "kpopfollowers-1",
       "label": "Lisa",
       "detail": "Blackpink rapper from Thailand",
       "value": 105000000,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+      "source": "https://www.instagram.com/lalalalisa_m/",
       "known": 1,
       "kr": {
         "in": 3,
@@ -29,11 +33,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Lisa_(rapper)"
     },
     {
-      "id": "kpopfollowers-2",
+      "id": "kpopfollowers-41",
       "label": "Jennie",
       "detail": "Blackpink singer and rapper",
-      "value": 89300000,
-      "source": "https://en.wikipedia.org/w/index.php?title=List_of_most-followed_Instagram_accounts&oldid=1383164551",
+      "value": 89100000,
+      "source": "https://www.instagram.com/jennierubyjane/",
       "known": 1,
       "kr": {
         "in": 3,
@@ -44,10 +48,10 @@
       "factSource": "https://en.wikipedia.org/wiki/Jennie_(singer)"
     },
     {
-      "id": "kpopfollowers-3",
+      "id": "kpopfollowers-42",
       "label": "Rosé",
       "detail": "Blackpink singer from New Zealand",
-      "value": 82700000,
+      "value": 82500000,
       "source": "https://www.instagram.com/roses_are_rosie/",
       "known": 1,
       "kr": {
@@ -59,10 +63,10 @@
       "factSource": "https://en.wikipedia.org/wiki/Rosé_(singer)"
     },
     {
-      "id": "kpopfollowers-4",
+      "id": "kpopfollowers-43",
       "label": "BTS",
       "detail": "Boy band behind Dynamite and Butter",
-      "value": 82000000,
+      "value": 81900000,
       "source": "https://www.instagram.com/bts.bighitofficial/",
       "known": 1,
       "kr": {
@@ -74,10 +78,10 @@
       "factSource": "https://en.wikipedia.org/wiki/BTS"
     },
     {
-      "id": "kpopfollowers-5",
+      "id": "kpopfollowers-44",
       "label": "Jisoo",
       "detail": "Blackpink singer and actress",
-      "value": 79800000,
+      "value": 79700000,
       "source": "https://www.instagram.com/sooyaaa__/",
       "known": 1,
       "kr": {
@@ -89,10 +93,10 @@
       "factSource": "https://en.wikipedia.org/wiki/Jisoo"
     },
     {
-      "id": "kpopfollowers-6",
+      "id": "kpopfollowers-45",
       "label": "V",
       "detail": "BTS singer, real name Kim Tae-hyung",
-      "value": 77500000,
+      "value": 77700000,
       "source": "https://www.instagram.com/thv/",
       "known": 1,
       "kr": {
@@ -104,10 +108,10 @@
       "factSource": "https://en.wikipedia.org/wiki/V_(singer)"
     },
     {
-      "id": "kpopfollowers-7",
+      "id": "kpopfollowers-46",
       "label": "Jimin",
       "detail": "BTS singer and dancer",
-      "value": 60600000,
+      "value": 60700000,
       "source": "https://www.instagram.com/j.m/",
       "known": 1,
       "kr": {
@@ -119,10 +123,10 @@
       "factSource": "https://en.wikipedia.org/wiki/Jimin"
     },
     {
-      "id": "kpopfollowers-8",
+      "id": "kpopfollowers-47",
       "label": "Blackpink",
       "detail": "Girl group behind Ddu-Du Ddu-Du",
-      "value": 57500000,
+      "value": 57400000,
       "source": "https://www.instagram.com/blackpinkofficial/",
       "known": 1,
       "kr": {
@@ -149,10 +153,10 @@
       "factSource": "https://en.wikipedia.org/wiki/Suga_(rapper)"
     },
     {
-      "id": "kpopfollowers-10",
+      "id": "kpopfollowers-48",
       "label": "RM",
       "detail": "Leader of BTS",
-      "value": 54100000,
+      "value": 54000000,
       "source": "https://www.instagram.com/rkive/",
       "known": 1,
       "kr": {
@@ -164,10 +168,10 @@
       "factSource": "https://en.wikipedia.org/wiki/RM_(musician)"
     },
     {
-      "id": "kpopfollowers-11",
+      "id": "kpopfollowers-49",
       "label": "Cha Eun-woo",
       "detail": "Astro singer and drama actor",
-      "value": 46100000,
+      "value": 45900000,
       "source": "https://www.instagram.com/eunwo.o_c/",
       "known": 2,
       "kr": {
@@ -179,10 +183,10 @@
       "factSource": "https://en.wikipedia.org/wiki/Cha_Eun-woo"
     },
     {
-      "id": "kpopfollowers-12",
+      "id": "kpopfollowers-50",
       "label": "Stray Kids",
       "detail": "JYP boy band behind God's Menu",
-      "value": 33700000,
+      "value": 33600000,
       "source": "https://www.instagram.com/realstraykids/",
       "known": 2,
       "kr": {
@@ -284,10 +288,10 @@
       "factSource": "https://en.wikipedia.org/wiki/Baekhyun"
     },
     {
-      "id": "kpopfollowers-19",
+      "id": "kpopfollowers-51",
       "label": "Yoona",
       "detail": "Girls' Generation singer and actress",
-      "value": 18500000,
+      "value": 18400000,
       "source": "https://www.instagram.com/yoona__lim/",
       "known": 3,
       "kr": {
@@ -344,10 +348,10 @@
       "factSource": "https://en.wikipedia.org/wiki/Aespa"
     },
     {
-      "id": "kpopfollowers-23",
+      "id": "kpopfollowers-52",
       "label": "Seventeen",
       "detail": "Boy band behind Very Nice and Super",
-      "value": 16100000,
+      "value": 16000000,
       "source": "https://www.instagram.com/saythename_17/",
       "known": 2,
       "kr": {
@@ -374,10 +378,10 @@
       "factSource": "https://en.wikipedia.org/wiki/Taeyang"
     },
     {
-      "id": "kpopfollowers-25",
+      "id": "kpopfollowers-53",
       "label": "HyunA",
       "detail": "Solo singer behind Bubble Pop!",
-      "value": 15200000,
+      "value": 15100000,
       "source": "https://www.instagram.com/hyunah_aa/",
       "known": 3,
       "kr": {
@@ -389,10 +393,10 @@
       "factSource": "https://en.wikipedia.org/wiki/Hyuna"
     },
     {
-      "id": "kpopfollowers-26",
+      "id": "kpopfollowers-54",
       "label": "Kai",
       "detail": "EXO singer known for his dancing",
-      "value": 14100000,
+      "value": 14000000,
       "source": "https://www.instagram.com/zkdlin/",
       "known": 3,
       "kr": {
@@ -464,10 +468,10 @@
       "factSource": "https://en.wikipedia.org/wiki/Seulgi"
     },
     {
-      "id": "kpopfollowers-31",
+      "id": "kpopfollowers-55",
       "label": "Red Velvet",
       "detail": "SM girl group behind Psycho",
-      "value": 11500000,
+      "value": 11400000,
       "source": "https://www.instagram.com/redvelvet.smtown/",
       "known": 2,
       "kr": {
@@ -479,10 +483,10 @@
       "factSource": "https://en.wikipedia.org/wiki/Red_Velvet_(group)"
     },
     {
-      "id": "kpopfollowers-32",
+      "id": "kpopfollowers-56",
       "label": "Irene",
       "detail": "Red Velvet leader and actress",
-      "value": 10900000,
+      "value": 10800000,
       "source": "https://www.instagram.com/renebaebae/",
       "known": 3,
       "kr": {
@@ -584,10 +588,10 @@
       "factSource": "https://en.wikipedia.org/wiki/Chung_Ha"
     },
     {
-      "id": "kpopfollowers-39",
+      "id": "kpopfollowers-57",
       "label": "BoA",
       "detail": "SM solo star behind No. 1",
-      "value": 3900000,
+      "value": 3800000,
       "source": "https://www.instagram.com/boakwon/",
       "known": 2,
       "kr": {
@@ -613,7 +617,5 @@
       "fact": "Starred in the Hollywood films Speed Racer and Ninja Assassin",
       "factSource": "https://en.wikipedia.org/wiki/Rain_(entertainer)"
     }
-  ],
-  "since": "2026-11-11",
-  "daily": false
+  ]
 }

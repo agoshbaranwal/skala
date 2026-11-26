@@ -158,10 +158,13 @@
         h("div", null, h("h2", { id: "ru-end-title", text: o.title }), o.sub ? h("p", { class: "ru-end-sub", text: o.sub }) : null)),
       o.marks && o.marks.length ? T._.marks(o.marks.slice(0, 40)) : null,
       o.lesson || null,
+      // Round 26 (the research: people who did well share about three times as often): after a new best or beating a friend,
+      // Challenge leads and Play again follows; after any other game, Play again leads.
       h("div", { class: "ru-actions" },
-        button(" ru-btn-primary", tx("Play again"), "again", o.again),
+        o.lead === "share" && o.share ? button(" ru-btn-primary", o.share[0], "send", o.share[1]) : button(" ru-btn-primary", tx("Play again"), "again", o.again),
         o.other && this.otherMode ? this.otherMode(o.mode, o.other, o.level) : null,
-        h("div", { class: "ru-actions-row" }, o.share ? button("", o.share[0], "send", o.share[1]) : null, o.review ? button("", tx("Review"), "review", o.review) : null, button("", tx("Home"), "home", () => this.home()))),
+        h("div", { class: "ru-actions-row" }, o.lead === "share" && o.share ? button("", tx("Play again"), "again", o.again) : o.share ? button("", o.share[0], "send", o.share[1]) : null,
+          o.review ? button("", tx("Review"), "review", o.review) : null, button("", tx("Home"), "home", () => this.home()))),
       o.keep && this.keepGoing ? this.keepGoing("rush", o.keep) : null,
       this.endExtras ? this.endExtras(o.mode) : null);
     this.overlay(panel, () => this.goBack(), true);
@@ -207,10 +210,13 @@
     // A friend's challenge link names the region its pairs were dealt for (rg), so the friend gets the same pairs anywhere;
     // a link from before Round 25 has none and was dealt on the worldwide ratings.
     const region = o.daily ? this.sharedRegion(o.daily) : o.room ? "all" : o.seed ? (["in", "eu", "us", "all"].indexOf(o.rg) >= 0 ? o.rg : null) : this.region();
-    const pools = new Map();
+    const pools = new Map(), gapOn = this.sharedGap(o.daily);
+    // All categories: a list the friend's phone makes alike from the link's region (Round 26), never what one phone shows.
+    const mix = deck0 ? null : this.sharedMix(region === "all" ? null : region);
     const poolOf = (d) => {
       if (pools.has(d.id)) return pools.get(d.id);
       let p = d.cards.filter((c) => E.knownIn(c, region) <= KNOWN_MAX[lvl]);
+      if (p.length < 8) p = d.cards.filter((c) => E.knownIn(c, region) < 9); // 9: another region's own card
       if (p.length < 8) p = d.cards.slice();
       p = p.slice().sort((a, b) => a.value - b.value);
       pools.set(d.id, p);
@@ -225,14 +231,23 @@
     const timeLeft = () => Math.max(0, left - (since ? performance.now() - since : 0));
     const pair = () => {
       for (let tries = 0; tries < 60; tries++) {
-        const deck = deck0 || this.decks[Math.floor(rand() * this.decks.length)];
+        const deck = deck0 || mix[Math.floor(rand() * mix.length)];
         const p = poolOf(deck), want = Math.max(1, Math.round(apart(start + run) * p.length));
         const i = Math.floor(rand() * p.length);
         const lo = Math.max(0, i - want * 2), hi = Math.min(p.length - 1, i + want * 2);
         const near = [];
-        for (let j = lo; j <= hi; j++) { const d = Math.abs(j - i); if (d >= want && d <= want * 2 && !seen.has(p[j].id) && !seen.has(p[i].id)) near.push(j); }
+        // Never two cards that show the same number or sit closer than the category's gap (Round 26): a coin flip. On
+        // Medium, one card of every pair is one this region knows well (recognition guides most such choices).
+        const anchored = (j) => lvl !== "normal" || tries >= 40 || E.knownIn(p[i], region) === 1 || E.knownIn(p[j], region) === 1;
+        for (let j = lo; j <= hi; j++) { const d = Math.abs(j - i); if (d >= want && d <= want * 2 && !seen.has(p[j].id) && !seen.has(p[i].id) && !(gapOn && E.closeTo(deck, p[i], p[j])) && anchored(j)) near.push(j); }
         if (!near.length && tries < 50) continue;
-        const j = near.length ? near[Math.floor(rand() * near.length)] : (i === 0 ? 1 : i - 1);
+        let j = near.length ? near[Math.floor(rand() * near.length)] : (i === 0 ? 1 : i - 1);
+        if (!near.length && gapOn) { // the nearest card that isn't a coin flip, if there is one
+          for (let k = 1; k < p.length; k++) {
+            const up = i + k < p.length && !E.closeTo(deck, p[i], p[i + k]) ? i + k : -1, down = i - k >= 0 && !E.closeTo(deck, p[i], p[i - k]) ? i - k : -1;
+            if (up >= 0 || down >= 0) { j = down >= 0 ? down : up; break; }
+          }
+        }
         const a = p[i], b = p[j];
         seen.add(a.id); seen.add(b.id);
         return rand() < 0.5 ? { deck: deck, a: a, b: b } : { deck: deck, a: b, b: a };
@@ -255,13 +270,24 @@
       if (since && ms > 0 && sec <= 5 && sec !== lastTick) { lastTick = sec; this.sfx("hurry"); buzz(8); }
     };
     const flash = (cls, words) => { if (!bar) return; const m = h("span", { class: cls, text: words, "aria-hidden": "true" }); bar.append(m); setTimeout(() => m.remove(), 900); };
+    /* Round 26 (the research on the testers' missing green): the verdict outlasts the swap. A row of ticks and crosses under
+     * the clock (the last ten, the share's squares), and the last pair's two numbers in one slim line until the next. */
+    let lastPair = null;
+    const trail = () => h("div", { class: "ru-x-trail", "aria-hidden": "true" },
+      h("span", { class: "marks" }, marks.slice(-10).map((ok, k, arr) => h("i", { "data-ok": ok ? "1" : "0", class: k === arr.length - 1 ? "new" : null }))),
+      lastPair ? h("span", { class: "last", text: lastPair }) : null);
+    // From 5 right in a row the cards warm, a little more at 10 and 15 (feedback that grows with success, never on a miss).
+    const heat = () => (run >= 15 ? 3 : run >= 10 ? 2 : run >= 5 ? 1 : 0);
     const show = () => {
       if (this.xRun !== token) return;
       const { deck, a, b } = pair();
       const fmt = (c) => E.format(c.value, deck.format);
       const card = (c, other) => h("button", { class: "ru-x-pick", type: "button", "data-card": c.id, onclick: (e) => pickOne(c, other, e.currentTarget, A, B) },
-        h("b", { text: c.label }), c.detail ? h("small", { text: c.detail }) : null, h("span", { class: "val", "data-v": fmt(c) }));
+        this.pic(c, deck.id), h("b", { text: c.label }), c.detail ? h("small", { text: c.detail }) : null, h("span", { class: "val", "data-v": fmt(c) }));
       const A = card(a, b), B = card(b, a);
+      // The next pair slides in where the answered one was (only transform and opacity move); the answered pair's verdict
+      // stays in the row of ticks and crosses and its numbers in the slim line.
+      const come = drawn && !this.reduce;
       bar = clock();
       // Classic's header and strip (his rule: similar games look the same); the clock and the two cards are the difference.
       this.xScreen("tot", [
@@ -275,9 +301,11 @@
         h("div", { class: "ru-x-q" }, h("h1", { text: T._.sayLines(deck.id).q || (deck.top || tx("Higher")) + "?" }),
           // A first Rush: its rules, under the question, until the first tap (the clock waits for it). Once.
           !firstDone && this.coachDue("rush") ? h("p", { class: "ru-x-rules", "aria-live": "polite" }, h("span", { text: tx("A wrong one costs 5 seconds") }), h("span", { text: tx("3 right in a row adds 3 seconds") })) : null),
-        h("div", { class: "ru-x-pair" }, A, h("span", { class: "ru-x-or", text: tx("or") }), B),
+        h("div", { class: "ru-x-pair" + (come ? " come" : "") }, A, h("span", { class: "ru-x-or", text: tx("or") }), B),
         h("p", { class: "ru-filmurl", "aria-hidden": "true", text: this.siteName() })
       ], drawn);
+      const box = this.el.querySelector(".ru-x-tot");
+      if (box) { box.dataset.heat = String(heat()); if (marks.length) bar.after(trail()); }
       if (!this.xKeys) { this.xKeys = (e) => { if (this.el.dataset.state !== "tot" || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return; const first = e.key === "1" || e.key === "ArrowLeft" || e.key === "ArrowUp", second = e.key === "2" || e.key === "ArrowRight" || e.key === "ArrowDown"; if (!first && !second) return; const picks = this.el.querySelectorAll(".ru-x-pick"); if (picks.length === 2 && !picks[0].disabled) { e.preventDefault(); picks[first ? 0 : 1].click(); } }; document.addEventListener("keydown", this.xKeys); }
       this.xDeck = deck;
       drawn = true;
@@ -295,6 +323,8 @@
       since = 0; // stopped while the answer shows
       const ok = c.value > other.value;
       pairs.push([c.id, other.id, ok ? 1 : 0]); // for History: what was picked, against what
+      if (ok) this.albumAdd(this.xDeck.id, [c.id, other.id]); // both cards of a pair got right go in the album (Round 26)
+      { const hi = ok ? c : other, lo = ok ? other : c, f = (x) => E.format(x.value, this.xDeck.format); lastPair = hi.label + " " + f(hi) + " \u00B7 " + lo.label + " " + f(lo); }
       [A, B].forEach((x) => { const v = x.querySelector(".val"); v.textContent = v.dataset.v; x.disabled = true; x.classList.add("shown"); });
       (ok ? el : el === A ? B : A).classList.add("win");
       if (!ok) el.classList.add("lose");
@@ -304,12 +334,13 @@
         if (run % RUSH_RUN === 0) {
           left += RUSH_BONUS * 1000; flash("ru-plus", tx("+{n} s", { n: RUSH_BONUS }));
           if (this.soundOn && this.soundOn()) { this.tone(880, 90, 0.05, "triangle"); this.tone(1318, 150, 0.05, "triangle", null, 0.08); }
-          buzz([12, 30, 18]); this.say(tx("+{n} s", { n: RUSH_BONUS }));
-        } else { this.sfx("right"); buzz(18); }
+          buzz([12, 30, 18], "success"); this.say(tx("+{n} s", { n: RUSH_BONUS }));
+        } else { this.sfx("right", Math.min(run - 1, 12)); buzz(18, "success"); }
+        if (run === 5 || run === 10 || run === 15) burst(run);
       } else {
         run = 0; left -= RUSH_PENALTY * 1000; flash("ru-minus", tx("−{n} s", { n: RUSH_PENALTY }));
         lastMiss = { deck: this.xDeck, picked: c, higher: other };
-        this.sfx("wrong"); buzz([30, 40, 30]);
+        this.sfx("wrong"); buzz([30, 40, 30], "error");
       }
       draw();
       const strong = this.el.querySelector(".ru-xstrip .ru-streak b"), film = this.el.querySelector(".ru-filmscore b");
@@ -319,6 +350,13 @@
       this.countTile(ok, marks.length === 1);
       this.say(ok ? tx("Right") : tx("Wrong, {x} is higher", { x: other.label }));
       this.xWait = setTimeout(() => { busy = false; if (this.xRun !== token) return; if (left <= 0) end(); else show(); }, ok ? 250 : 700); // the pause before the next pair (his pick A, 13 Nov 2026; was 450 and 1100 ms)
+    };
+    // A small burst at 5, 10 and 15 right in a row: only the number, over the cards, gone in under a second.
+    const burst = (n) => {
+      const box = this.el.querySelector(".ru-x-tot");
+      if (!box || this.reduce) return;
+      const m = h("span", { class: "ru-x-burst", "aria-hidden": "true", "data-n": String(n), text: String(n) });
+      box.append(m); setTimeout(() => m.remove(), 800);
     };
     const end = () => {
       if (done) return;
@@ -340,14 +378,18 @@
       this.note("end", o.daily ? (o.again ? "replay" : "daily-rush") : "rush", scope, right, { deck: scope && scope !== "all" ? scope : null, tiles: marks.length });
       if (newBest || (given !== null && right > given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
       if (this.gameDone) this.gameDone("rush");
-      const words = beatLine(right, given) || (newBest && best0 ? tx("New best, up from {n}", { n: best0 }) : Math.max(best0, right) ? tx("Your best is {n}", { n: Math.max(best0, right) }) : "");
+      // The game ends on its best moment (Round 26, peak-end): the best news first, then the longest run in a row.
+      const words = beatLine(right, given) || (newBest && best0 ? tx("New best, up from {n}", { n: best0 }) : best0 > right && best0 - right <= 3 ? tx("{n} from your best", { n: best0 - right }) : Math.max(best0, right) ? tx("Your best is {n}", { n: Math.max(best0, right) }) : "");
+      let bestRun = 0; marks.reduce((k, ok) => { const r = ok ? k + 1 : 0; bestRun = Math.max(bestRun, r); return r; }, 0);
+      const sub = [words, bestRun >= 3 ? tx("Best run: {n} in a row", { n: bestRun }) : ""].filter(Boolean).join(" \u00B7 ") || tx("In {s} seconds", { s: RUSH_TIME });
+      const good = !o.room && !o.daily && ((newBest && best0 > 0) || (given !== null && right > given));
       const where = deck0 ? deck0.name : tx("Mix");
       const inTime = tx("{n} right in {s} seconds", { n: right, s: RUSH_TIME });
       const text = this.o.title + " · " + tx("Rush") + " · " + where + "\n" + inTime + "\n" + tickRow(marks.slice(0, 30));
       const link = this.linkWith({ rush: seed, s: right, cat: scope, lvl: lvl, rg: region || "w" });
       // The pair that ended a run: a fact about one of them, when either has one (both numbers are on the cards above it).
       const lesson = lastMiss ? this.factLesson([lastMiss.higher, lastMiss.picked]) : null;
-      this.endPanel({ title: tx("{n} right", { n: right }), sub: tx("In {s} seconds", { s: RUSH_TIME }) + (words ? " · " + words : ""), marks: marks, lesson: lesson,
+      this.endPanel({ title: tx("{n} right", { n: right }), sub: sub, marks: marks, lesson: lesson, lead: good ? "share" : null,
         art: newBest || (given !== null && right > given) ? "trophy" : right >= 10 ? "medal" : "flag",
         again: () => this.tot(o.daily ? { deck: deck0, level: lvl, seed: seed, daily: o.daily, again: true } : { deck: deck0, level: lvl }),
         share: daily ? [tx("Share"), (e) => this.share(this.dailyShare(E.dayNumber(o.daily, this.o.epoch), deck0, daily), e.currentTarget)]
@@ -1514,7 +1556,7 @@
     const q = new URLSearchParams(location.search);
     if (!LINK_KEYS.some((k) => q.has(k))) return;
     if (root.history && history.replaceState) { const u = new URL(location.href); LINK_KEYS.forEach((k) => u.searchParams.delete(k)); history.replaceState(null, "", u); }
-    const deckOf = (id) => (id && id !== "all" ? this.decks.find((d) => d.id === id) || null : null);
+    const deckOf = (id) => (id && id !== "all" ? this.deckById(id) || null : null);
     const num = (k) => { const v = q.get(k); return v !== null && /^\d{1,10}$/.test(v) ? +v : undefined; };
     const lvl = E.LEVELS[q.get("lvl")] ? q.get("lvl") : undefined;
     // The installed app's shortcuts (manifest.webmanifest) and its start address.
@@ -1626,7 +1668,7 @@
   // ---- saved progress: what follows a signed-in player to another device ---------------------
 
   // Kept on each device only: the device's own choices, the unfinished game, the sign-in itself.
-  const DEVICE_ONLY = ["session", "dev", "theme", "sound", "volume", "vibrate", "facts", "lang", "motion", "level", "way", "openRegions", "localDebates", "carry", "how", "draft", "savePrompted", "syncedAt", "reminder"];
+  const DEVICE_ONLY = ["session", "dev", "theme", "sound", "volume", "vibrate", "facts", "lang", "motion", "level", "region", "cb", "way", "openRegions", "localDebates", "carry", "how", "draft", "savePrompted", "syncedAt", "reminder"];
   const synced = (k) => DEVICE_ONLY.indexOf(k) < 0;
   /* Two copies of someone's progress become one. Safe to repeat: numbers keep the higher,
    * lists the longer, records join key by key, a streak of days keeps the later day, and

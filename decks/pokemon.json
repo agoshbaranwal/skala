@@ -8,6 +8,8 @@
   "format": {
     "compactFrom": null
   },
+  "scope": "Total of six base stats, latest games",
+  "since": "2026-11-11",
   "cards": [
     {
       "id": "pokemon-1",
@@ -905,6 +907,5 @@
       },
       "fact": "Myths say it shaped the universe with its 1,000 arms"
     }
-  ],
-  "since": "2026-11-11"
+  ]
 }

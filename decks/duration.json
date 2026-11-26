@@ -10,6 +10,7 @@
   "base": "seconds",
   "sig": 3
  },
+ "scope": "Matches count playing time only",
  "cards": [
   {
    "id": "duration-1",
@@ -689,20 +690,6 @@
    "as": "a Tour de France win"
   },
   {
-   "id": "duration-50",
-   "label": "Test cricket match",
-   "detail": "Longest a single match is scheduled for",
-   "value": 432000,
-   "source": "https://en.wikipedia.org/wiki/Test_cricket",
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 2,
-    "us": 3
-   },
-   "as": "a test cricket match"
-  },
-  {
    "id": "duration-51",
    "label": "Apollo 11 mission",
    "detail": "Launch to splashdown, first Moon landing",
@@ -842,6 +829,116 @@
     "us": 1
    },
    "as": "a year on Mars"
+  },
+  {
+   "id": "duration-61",
+   "label": "Test cricket match",
+   "detail": "All the play scheduled for one match",
+   "value": 108000,
+   "source": "https://en.wikipedia.org/wiki/Test_cricket",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "A timeless Test in 1939 ran 12 days, 9 of them with play",
+   "calc": "5 days x 6 hours of play",
+   "as": "a Test cricket match"
+  },
+  {
+   "id": "duration-62",
+   "label": "Lagaan",
+   "detail": "Aamir Khan's cricket epic, set under the Raj",
+   "value": 13980,
+   "source": "https://en.wikipedia.org/wiki/Lagaan",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Locals built its old Kutch village set before the crew arrived",
+   "calc": "233 minutes"
+  },
+  {
+   "id": "duration-63",
+   "label": "Vivek Express",
+   "detail": "Train from Assam to India's southern tip",
+   "value": 267600,
+   "source": "https://en.wikipedia.org/wiki/Vivek_Express",
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It makes 57 stops on its way down India",
+   "calc": "74 h 20 min run time",
+   "as": "the Vivek Express"
+  },
+  {
+   "id": "duration-64",
+   "label": "Delhi to Varanasi Vande Bharat",
+   "detail": "Fast electric train, end to end",
+   "value": 28800,
+   "source": "https://en.wikipedia.org/wiki/New_Delhi_%E2%80%93_Varanasi_Vande_Bharat_Express",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It was India's first semi-high-speed electric train",
+   "calc": "8 hours",
+   "as": "the Delhi to Varanasi Vande Bharat"
+  },
+  {
+   "id": "duration-65",
+   "label": "Jana Gana Mana",
+   "detail": "India's national anthem, full version",
+   "value": 52,
+   "source": "https://en.wikipedia.org/wiki/Jana_Gana_Mana",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Tagore's niece first sang it in public, at the 1911 Indian National Congress",
+   "calc": "approximately 52 seconds"
+  },
+  {
+   "id": "duration-66",
+   "label": "Chandrayaan-3's trip to the Moon",
+   "detail": "India's lander, from launch to touchdown",
+   "value": 3468463,
+   "source": "https://en.wikipedia.org/wiki/Chandrayaan-3",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "The first spacecraft to land softly near the Moon's south pole",
+   "calc": "14 Jul 2023 09:05:17 UTC to 23 Aug 2023 12:33 UTC",
+   "as": "Chandrayaan-3's trip to the Moon"
+  },
+  {
+   "id": "duration-67",
+   "label": "London to Paris by Eurostar",
+   "detail": "The fastest train, city centre to city centre",
+   "value": 8100,
+   "source": "https://en.wikipedia.org/wiki/Eurostar",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "The British saw it as French, and the French saw it as British",
+   "calc": "2 hours 15 minutes",
+   "as": "London to Paris by Eurostar"
   }
  ]
 }

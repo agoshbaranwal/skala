@@ -5,12 +5,17 @@
  "property": "Transfer fee",
  "top": "Highest fee",
  "bottom": "Lowest fee",
- "since": "2026-11-11",
- "rank": 1,
  "format": {
-  "prefix": "€",
-  "sig": 3
+  "sig": 3,
+  "currency": "EUR"
  },
+ "scope": "Reported fee, not adjusted for inflation",
+ "packs": [
+  "football"
+ ],
+ "since": "2026-11-11",
+ "gap": 0.02,
+ "rank": 1,
  "cards": [
   {
    "id": "transfers-1",
@@ -592,21 +597,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Alexander_Isak"
   },
   {
-   "id": "transfers-42",
-   "label": "Morgan Rogers to Chelsea",
-   "detail": "English winger, from Aston Villa, 2026",
-   "value": 137300000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most_expensive_association_football_transfers&oldid=1382464368",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "Aston Villa had bought him in 2024 for a reported initial £8M",
-   "factSource": "https://en.wikipedia.org/wiki/Morgan_Rogers"
-  },
-  {
    "id": "transfers-43",
    "label": "Elliot Anderson to Man City",
    "detail": "English midfielder, from Nottingham Forest, 2026",
@@ -620,21 +610,6 @@
    },
    "fact": "His record as the most expensive English player lasted just 19 days",
    "factSource": "https://en.wikipedia.org/wiki/Elliot_Anderson"
-  },
-  {
-   "id": "transfers-44",
-   "label": "Declan Rice to Arsenal",
-   "detail": "English midfielder, from West Ham, 2023",
-   "value": 116500000,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most_expensive_association_football_transfers&oldid=1382464368",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "fact": "West Ham got £50M straight away and the other £50M a year later",
-   "factSource": "https://en.wikipedia.org/wiki/Declan_Rice"
   },
   {
    "id": "transfers-45",
@@ -825,7 +800,7 @@
   {
    "id": "transfers-58",
    "label": "Domingues to Rayo Vallecano",
-   "detail": "Brazilian midfielder, from Fiammamonza, 2002",
+   "detail": "Women's game: Brazilian midfielder, from Fiammamonza, 2002",
    "value": 235000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_most_expensive_women%27s_association_football_transfers&oldid=1380310022",
    "known": 3,
@@ -840,7 +815,7 @@
   {
    "id": "transfers-59",
    "label": "Pernille Harder to Chelsea",
-   "detail": "Danish forward, from Wolfsburg, 2020",
+   "detail": "Women's game: Danish forward, from Wolfsburg, 2020",
    "value": 280000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_most_expensive_women%27s_association_football_transfers&oldid=1380310022",
    "known": 3,
@@ -854,7 +829,7 @@
   {
    "id": "transfers-60",
    "label": "Barbra Banda to Orlando Pride",
-   "detail": "Zambian striker, from Shanghai Shengli, 2024",
+   "detail": "Women's game: Zambian striker, from Shanghai Shengli, 2024",
    "value": 681000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_most_expensive_women%27s_association_football_transfers&oldid=1380310022",
    "known": 3,
@@ -869,7 +844,7 @@
   {
    "id": "transfers-61",
    "label": "Naomi Girma to Chelsea",
-   "detail": "American defender, from San Diego Wave, 2025",
+   "detail": "Women's game: American defender, from San Diego Wave, 2025",
    "value": 1050000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_most_expensive_women%27s_association_football_transfers&oldid=1380310022",
    "known": 3,
@@ -884,7 +859,7 @@
   {
    "id": "transfers-62",
    "label": "Olivia Smith to Arsenal",
-   "detail": "Canadian forward, from Liverpool, 2025",
+   "detail": "Women's game: Canadian forward, from Liverpool, 2025",
    "value": 1160000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_most_expensive_women%27s_association_football_transfers&oldid=1380310022",
    "known": 3,
@@ -894,9 +869,51 @@
     "us": 3
    },
    "fact": "Liverpool had paid about £200,000 for her only a year earlier"
+  },
+  {
+   "id": "transfers-63",
+   "label": "Kylian Mbappé to PSG",
+   "detail": "French forward, from Monaco, 2017",
+   "value": 180000000,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most_expensive_association_football_transfers&oldid=1382464368",
+   "fact": "His goal against Peru in 2018 made him France's youngest World Cup scorer",
+   "factSource": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9"
+  },
+  {
+   "id": "transfers-64",
+   "label": "Jude Bellingham to Real Madrid",
+   "detail": "English midfielder, from Dortmund, 2023",
+   "value": 103000000,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most_expensive_association_football_transfers&oldid=1382464368",
+   "fact": "His first club, Birmingham City, retired his number 22 shirt",
+   "factSource": "https://en.wikipedia.org/wiki/Jude_Bellingham"
+  },
+  {
+   "id": "transfers-65",
+   "label": "Jadon Sancho to Man United",
+   "detail": "English winger, from Dortmund, 2021",
+   "value": 85000000,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_most_expensive_association_football_transfers&oldid=1382464368",
+   "fact": "Dortmund had signed him from Man City's academy for about £8M",
+   "factSource": "https://en.wikipedia.org/wiki/Jadon_Sancho"
   }
- ],
- "packs": [
-  "football"
  ]
 }

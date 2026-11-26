@@ -10,20 +10,8 @@
   "sig": 3,
   "compactFrom": 1000000
  },
+ "scope": "Countries include their lakes, not sea",
  "cards": [
-  {
-   "id": "area-1",
-   "label": "Vatican City",
-   "detail": "The country inside Rome",
-   "value": 0.44,
-   "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   }
-  },
   {
    "id": "area-2",
    "label": "Hyde Park",
@@ -35,7 +23,8 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Rotten Row here is thought to be London's first road lit at night"
   },
   {
    "id": "area-3",
@@ -48,7 +37,9 @@
     "in": 2,
     "eu": 1,
     "us": 2
-   }
+   },
+   "fact": "It has the shortest coastline of any country that has a coast",
+   "factSource": "https://en.wikipedia.org/wiki/Monaco"
   },
   {
    "id": "area-4",
@@ -75,7 +66,9 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Its 230 or so Barbary macaques are Europe's only wild monkeys",
+   "factSource": "https://en.wikipedia.org/wiki/Gibraltar"
   },
   {
    "id": "area-6",
@@ -88,7 +81,9 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "The 12-pointed star on its flag stands for its 12 traditional tribes",
+   "factSource": "https://en.wikipedia.org/wiki/Nauru"
   },
   {
    "id": "area-7",
@@ -101,26 +96,13 @@
     "in": 2,
     "eu": 1,
     "us": 1
-   }
-  },
-  {
-   "id": "area-8",
-   "label": "Manhattan",
-   "detail": "The New York borough, water included",
-   "value": 87.69,
-   "source": "https://en.wikipedia.org/wiki/Manhattan",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
    },
-   "fact": "New York was the US capital from 1785 until 1790"
+   "fact": "The first person to swim its full length did it in 1966"
   },
   {
    "id": "area-9",
-   "label": "Paris",
-   "detail": "The city itself, not the suburbs",
+   "label": "City of Paris",
+   "detail": "The 20 districts of France's capital",
    "value": 105.4,
    "source": "https://en.wikipedia.org/wiki/Paris",
    "known": 1,
@@ -142,7 +124,8 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "One of its names, Mata ki te rangi, means eyes looking to the sky"
   },
   {
    "id": "area-11",
@@ -155,7 +138,9 @@
     "in": 3,
     "eu": 1,
     "us": 2
-   }
+   },
+   "fact": "Its ancient stone temples are older than the Egyptian pyramids",
+   "factSource": "https://en.wikipedia.org/wiki/Malta"
   },
   {
    "id": "area-12",
@@ -168,7 +153,9 @@
     "in": 2,
     "eu": 3,
     "us": 2
-   }
+   },
+   "fact": "George Washington visited in 1751, probably his only trip abroad",
+   "factSource": "https://en.wikipedia.org/wiki/Barbados"
   },
   {
    "id": "area-13",
@@ -181,7 +168,8 @@
     "in": 2,
     "eu": 1,
     "us": 2
-   }
+   },
+   "fact": "Rowers race 160 km around it in the world's longest non-stop regatta"
   },
   {
    "id": "area-14",
@@ -194,12 +182,14 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Besides its main island, it has over 60 smaller islands and islets",
+   "factSource": "https://en.wikipedia.org/wiki/Singapore"
   },
   {
    "id": "area-15",
    "label": "Hong Kong",
-   "detail": "Special region on China's south coast, land only",
+   "detail": "Special region on China's south coast",
    "value": 1114,
    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
    "known": 1,
@@ -207,7 +197,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "It has more skyscrapers than any other city in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Hong_Kong"
   },
   {
    "id": "area-16",
@@ -220,12 +212,13 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "It was only created on 1 April 1965"
   },
   {
    "id": "area-17",
-   "label": "Tokyo",
-   "detail": "Japan's capital, the whole metropolis",
+   "label": "Tokyo Metropolis",
+   "detail": "Tokyo's 23 wards, western towns and islands",
    "value": 2194,
    "source": "https://en.wikipedia.org/wiki/Tokyo",
    "known": 1,
@@ -247,7 +240,9 @@
     "in": 3,
     "eu": 1,
     "us": 2
-   }
+   },
+   "fact": "It is the only grand duchy left in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Luxembourg"
   },
   {
    "id": "area-19",
@@ -260,7 +255,9 @@
     "in": 3,
     "eu": 1,
     "us": 3
-   }
+   },
+   "fact": "Its Drach caves hold underground lakes and are open for tours",
+   "factSource": "https://en.wikipedia.org/wiki/Mallorca"
   },
   {
    "id": "area-20",
@@ -273,7 +270,8 @@
     "in": 2,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Visitors can ride mules thousands of feet down into the canyon"
   },
   {
    "id": "area-21",
@@ -286,7 +284,9 @@
     "in": 1,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Its nickname is the Island of a Thousand Temples",
+   "factSource": "https://en.wikipedia.org/wiki/Bali"
   },
   {
    "id": "area-22",
@@ -299,7 +299,8 @@
     "in": 3,
     "eu": 2,
     "us": 1
-   }
+   },
+   "fact": "Over half of all the world's geysers are found here"
   },
   {
    "id": "area-23",
@@ -312,7 +313,9 @@
     "in": 2,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Its swallowtail butterfly is the largest in the western hemisphere",
+   "factSource": "https://en.wikipedia.org/wiki/Jamaica"
   },
   {
    "id": "area-24",
@@ -325,7 +328,8 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "More lions live here than anywhere else in Africa"
   },
   {
    "id": "area-25",
@@ -338,7 +342,8 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "A fish called the gwyniad lives in just one lake, Bala Lake"
   },
   {
    "id": "area-26",
@@ -351,7 +356,9 @@
     "in": 3,
     "eu": 1,
     "us": 2
-   }
+   },
+   "fact": "Its triangle-like shape gave it the name Trinacria",
+   "factSource": "https://en.wikipedia.org/wiki/Sicily"
   },
   {
    "id": "area-27",
@@ -364,7 +371,9 @@
     "in": 2,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "It has its own seal, the nerpa, which lives nowhere else",
+   "factSource": "https://en.wikipedia.org/wiki/Lake_Baikal"
   },
   {
    "id": "area-28",
@@ -377,20 +386,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
-  },
-  {
-   "id": "area-29",
-   "label": "Lake Victoria",
-   "detail": "A lake in Africa",
-   "value": 59940,
-   "source": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 3
-   }
+   },
+   "fact": "It is where the Red Cross was born",
+   "factSource": "https://en.wikipedia.org/wiki/Switzerland"
   },
   {
    "id": "area-30",
@@ -403,7 +401,8 @@
     "in": 1,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Its Bodhi tree, from 245 BCE, is the oldest planted tree on record"
   },
   {
    "id": "area-31",
@@ -417,6 +416,8 @@
     "eu": 1,
     "us": 1
    },
+   "fact": "Its winters are milder than you would expect so far north",
+   "factSource": "https://en.wikipedia.org/wiki/Ireland",
    "as": "the island of Ireland"
   },
   {
@@ -430,7 +431,9 @@
     "in": 2,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "The word geyser comes from Geysir, the oldest known geyser",
+   "factSource": "https://en.wikipedia.org/wiki/Iceland"
   },
   {
    "id": "area-33",
@@ -443,7 +446,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "It has the longest coastline of any country on the Mediterranean",
+   "factSource": "https://en.wikipedia.org/wiki/Greece"
   },
   {
    "id": "area-34",
@@ -471,7 +476,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "It was the last big habitable land on Earth to be settled by people",
+   "factSource": "https://en.wikipedia.org/wiki/New_Zealand"
   },
   {
    "id": "area-36",
@@ -484,7 +491,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "It has more UNESCO World Heritage Sites than any other country",
+   "factSource": "https://en.wikipedia.org/wiki/Italy"
   },
   {
    "id": "area-37",
@@ -498,6 +507,7 @@
     "eu": 2,
     "us": 3
    },
+   "fact": "Its surface sits about 27 m below sea level",
    "as": "the Caspian Sea"
   },
   {
@@ -511,7 +521,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "It is home to mainland Europe's southernmost point",
+   "factSource": "https://en.wikipedia.org/wiki/Spain"
   },
   {
    "id": "area-39",
@@ -524,7 +536,9 @@
     "in": 2,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Over 90% of its wildlife is found nowhere else on Earth",
+   "factSource": "https://en.wikipedia.org/wiki/Madagascar"
   },
   {
    "id": "area-40",
@@ -537,7 +551,9 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Its rainforest is thought to be about 140 million years old",
+   "factSource": "https://en.wikipedia.org/wiki/Borneo"
   },
   {
    "id": "area-41",
@@ -551,6 +567,7 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "It is the world's biggest national park and the most northerly",
    "as": "the Northeast Greenland Park"
   },
   {
@@ -565,6 +582,7 @@
     "eu": 2,
     "us": 2
    },
+   "fact": "Its fossil finds include the first dinosaur eggs, dug up in 1923",
    "as": "the Gobi Desert"
   },
   {
@@ -578,7 +596,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "The earliest known taming of goats happened here 10,000 years ago",
+   "factSource": "https://en.wikipedia.org/wiki/Iran"
   },
   {
    "id": "area-44",
@@ -591,7 +611,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Maize, tomatoes and beans were first farmed here",
+   "factSource": "https://en.wikipedia.org/wiki/Mexico"
   },
   {
    "id": "area-45",
@@ -604,7 +626,9 @@
     "in": 2,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Erik the Red named it Greenland so settlers would be drawn there",
+   "factSource": "https://en.wikipedia.org/wiki/Greenland"
   },
   {
    "id": "area-46",
@@ -618,6 +642,7 @@
     "eu": 1,
     "us": 2
    },
+   "fact": "About 5.9 million years ago it partly or fully dried up",
    "as": "the Mediterranean Sea"
   },
   {
@@ -631,7 +656,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Its Cave of the Hands has handprints made as long ago as 7,300 BC",
+   "factSource": "https://en.wikipedia.org/wiki/Argentina"
   },
   {
    "id": "area-48",
@@ -644,7 +671,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Most of the world's wild tigers live here, about 3,170 in 2022",
+   "factSource": "https://en.wikipedia.org/wiki/India"
   },
   {
    "id": "area-49",
@@ -672,7 +701,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Its Great Barrier Reef, the world's largest, runs over 2,300 km",
+   "factSource": "https://en.wikipedia.org/wiki/Australia"
   },
   {
    "id": "area-51",
@@ -685,7 +716,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "The Americas' oldest known pottery was dug up in the Amazon basin",
+   "factSource": "https://en.wikipedia.org/wiki/Brazil"
   },
   {
    "id": "area-52",
@@ -713,7 +746,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "On land area alone it ranks 4th, due to its huge area of lakes",
+   "factSource": "https://en.wikipedia.org/wiki/Canada"
   },
   {
    "id": "area-54",
@@ -740,7 +775,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "It stretches across eleven time zones",
+   "factSource": "https://en.wikipedia.org/wiki/Russia"
   },
   {
    "id": "area-56",
@@ -754,6 +791,7 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "Weddell seals live farther south than any other year-round mammal",
    "as": "the Southern Ocean"
   },
   {
@@ -796,12 +834,13 @@
     "eu": 1,
     "us": 2
    },
+   "fact": "No other ocean in the world is warmer",
    "as": "the Indian Ocean"
   },
   {
    "id": "area-60",
    "label": "Atlantic Ocean",
-   "detail": "Including the seas at its edges",
+   "detail": "Ocean between the Americas, Europe and Africa",
    "value": 106460000,
    "source": "https://en.wikipedia.org/wiki/Atlantic_Ocean",
    "known": 1,
@@ -825,6 +864,7 @@
     "eu": 2,
     "us": 2
    },
+   "fact": "Most land sits in one half of the globe, called the land hemisphere",
    "as": "all land on Earth"
   },
   {
@@ -841,6 +881,195 @@
    },
    "fact": "About 32% of the planet, more than all the land together",
    "as": "the Pacific Ocean"
+  },
+  {
+   "id": "area-63",
+   "label": "Vatican City",
+   "detail": "The country inside Rome",
+   "value": 0.49,
+   "source": "https://en.wikipedia.org/wiki/Vatican_City",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its gardens take up about half of the whole country"
+  },
+  {
+   "id": "area-64",
+   "label": "Manhattan",
+   "detail": "The heart of New York, an island borough",
+   "value": 58.68,
+   "source": "https://en.wikipedia.org/wiki/Manhattan",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "New York was the US capital from 1785 until 1790"
+  },
+  {
+   "id": "area-65",
+   "label": "Rajasthan",
+   "detail": "India's desert state, home of Jaipur",
+   "value": 342239,
+   "source": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Seashells and giant fossil tree trunks lie in its Desert National Park",
+   "factSource": "https://en.wikipedia.org/wiki/Rajasthan"
+  },
+  {
+   "id": "area-66",
+   "label": "Maharashtra",
+   "detail": "Indian state whose capital is Mumbai",
+   "value": 307713,
+   "source": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its Bibi Ka Maqbara is a replica of the Taj Mahal",
+   "factSource": "https://en.wikipedia.org/wiki/Maharashtra"
+  },
+  {
+   "id": "area-67",
+   "label": "Uttar Pradesh",
+   "detail": "Indian state of the Taj Mahal and Varanasi",
+   "value": 240928,
+   "source": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Buddha gave his first sermon here, at Sarnath near Varanasi",
+   "factSource": "https://en.wikipedia.org/wiki/Uttar_Pradesh"
+  },
+  {
+   "id": "area-68",
+   "label": "Kerala",
+   "detail": "Coastal state at India's south-west tip",
+   "value": 38863,
+   "source": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "In its Kuttanad area, farming happens below sea level",
+   "factSource": "https://en.wikipedia.org/wiki/Kerala"
+  },
+  {
+   "id": "area-69",
+   "label": "Goa",
+   "detail": "Beach state on India's west coast",
+   "value": 3702,
+   "source": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "It has over 300 ancient water tanks and over 100 medicinal springs",
+   "factSource": "https://en.wikipedia.org/wiki/Goa"
+  },
+  {
+   "id": "area-70",
+   "label": "Delhi",
+   "detail": "India's capital territory, New Delhi included",
+   "value": 1484,
+   "source": "https://en.wikipedia.org/wiki/States_and_union_territories_of_India",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "More of its land is classed as rural than as urban",
+   "factSource": "https://en.wikipedia.org/wiki/Delhi"
+  },
+  {
+   "id": "area-71",
+   "label": "Rügen",
+   "detail": "Baltic island of chalk cliffs, in Germany",
+   "value": 926.4,
+   "source": "https://en.wikipedia.org/wiki/R%C3%BCgen",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "Steam trains on an old narrow-gauge line still serve its resorts"
+  },
+  {
+   "id": "area-72",
+   "label": "Sylt",
+   "detail": "North Sea holiday island off Germany",
+   "value": 99.14,
+   "source": "https://en.wikipedia.org/wiki/Sylt",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "At one northern point the island is only 320 m wide"
+  },
+  {
+   "id": "area-73",
+   "label": "Lake Constance",
+   "detail": "Lake shared by Germany, Austria and Switzerland",
+   "value": 536,
+   "source": "https://en.wikipedia.org/wiki/Lake_Constance",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "It is a key source of drinking water for southwest Germany",
+   "as": "Lake Constance"
+  },
+  {
+   "id": "area-74",
+   "label": "Bavaria",
+   "detail": "German state of the Alps and Oktoberfest",
+   "value": 70550,
+   "source": "https://en.wikipedia.org/wiki/Bavaria",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "The geographic centre of the EU is in its northwest corner"
+  },
+  {
+   "id": "area-75",
+   "label": "Berlin",
+   "detail": "Germany's capital, a city and a state",
+   "value": 891.3,
+   "source": "https://en.wikipedia.org/wiki/Berlin",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "About a third of the city is forest, parks, gardens, rivers and lakes"
   }
  ]
 }

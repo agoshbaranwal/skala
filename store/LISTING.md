@@ -1,6 +1,7 @@
 # Skala: store listing (Google Play, App Store, Microsoft Store)
 
-Written 9 Nov 2026 to paste into each store; rewritten 11 Nov 2026 for the new name, Skala, and the two ways to play.
+Written 9 Nov 2026 to paste into each store; rewritten 11 Nov 2026 for the new name, Skala, and the two ways to play;
+Round 26 (26 Nov 2026): categories for where you are, pictures, the album.
 Standard words, no claims we can't back, and no "trivia" (his ruling, 11 Nov: the game isn't trivia).
 
 ## Names
@@ -28,11 +29,16 @@ TWO WAYS TO PLAY
 - Rush: two at a time, pick the higher one. How many in 60 seconds?
 - Rank: drag and drop them into order.
 
-61 CATEGORIES
+87 CATEGORIES, AND YOURS FIRST
 Movies, sports, food and music, money, nature and science, history, the world, games and famous people: box office,
 transfer fees, calories, caffeine, Spotify streams, net worth, price, height, population, stadium capacity and more,
 plus fan packs for cricket, football and K-pop. Easy, Medium and Hard, with bronze, silver and gold medals in every
 category.
+Categories for where you are: in India, car and bike prices in rupees, Indian cities, hill stations and long-distance
+trains; in Europe, football grounds, Champions League finals and Eurovision; your own country's cities and prices in
+Germany, Spain, France, Italy and the Netherlands. Every tile is chosen from what people where you are know, and every
+amount is on one footing (per 100 ml, one date, one currency). Pictures of the things themselves, and an album for
+every category that fills as you play.
 
 LEARN AS YOU GO
 Every tile has its real number and a fact. After every game, Review shows each answer with the real numbers. History
@@ -44,7 +50,7 @@ WITH FRIENDS
 - Call it: new predictions every week on the biggest films, sport and tech. Lock in your call before the timer runs out, then see who called it right on the leaderboard.
 - Challenge a friend to the same tiles you played.
 
-No ads. No account needed. Plays offline.
+No ads. No account needed. Plays offline. A colour-blind mode, and feet and miles in the US.
 
 ## Category and rating
 - **Category:** Games › Puzzle (Play: Puzzle; App Store primary: Games, secondary: Education; subcategory Puzzle)

@@ -204,12 +204,12 @@
   function duration(seconds, sig) {
     const u = I.data.units, s = Math.abs(seconds), sign = seconds < 0 ? "-" : "";
     if (s >= 86400) return sign + fill(s / 86400 === 1 ? u.dayOne : u.days, { n: trimNum(s / 86400, sig) });
-    if (s >= 3600) {
-      const h = Math.floor(s / 3600), m = Math.round((s - h * 3600) / 60);
+    if (s >= 3600 - 30) { // rounded first, then split (Round 26: 7,170 s was "1 h 60 min")
+      const tm = Math.round(s / 60), h = Math.floor(tm / 60), m = tm % 60;
       return sign + fill(u.hr, { n: h }) + (m ? " " + fill(u.min, { n: m }) : "");
     }
-    if (s >= 60) {
-      const m = Math.floor(s / 60), r = Math.round(s - m * 60);
+    if (s >= 60 - 0.5) {
+      const ts = Math.round(s), m = Math.floor(ts / 60), r = ts % 60;
       return sign + fill(u.min, { n: m }) + (r ? " " + fill(u.sec, { n: r }) : "");
     }
     return sign + fill(u.sec, { n: trimNum(s, sig) });
@@ -232,9 +232,11 @@
         return compact(v, sig, f.compactFrom || 1e6) + (u.suffix[" km"] || " km");
       case "crore": // outside English a crore means nothing: the same rupees, written the language's own way
         return money(v * 1e7, sig, 1e6, "INR");
+      case "inr": // Round 26's rupee decks: plain rupees, written the language's own way
+        return money(v, sig, 1e6, "INR");
       default: {
         const from = f.compactFrom === undefined ? 1000 : f.compactFrom === null ? Infinity : f.compactFrom;
-        if (CURRENCY[f.prefix]) return money(v, sig, from, CURRENCY[f.prefix]);
+        if (f.currency || CURRENCY[f.prefix]) return money(v, sig, from, f.currency || CURRENCY[f.prefix]);
         if (f.suffix === " years") return I.tn(v, "year", "years");
         if (f.suffix === " days") return I.tn(v, "day", "days");
         const body = compact(v, sig, from);

@@ -5,11 +5,12 @@
  "property": "Medals",
  "top": "Most medals",
  "bottom": "Fewest medals",
- "rank": 3,
- "since": "2026-11-11",
  "format": {
   "compactFrom": null
  },
+ "scope": "All Games to 2026, each team on its own",
+ "since": "2026-11-11",
+ "rank": 3,
  "cards": [
   {
    "id": "olympics-1",
@@ -59,7 +60,7 @@
   {
    "id": "olympics-4",
    "label": "Germany",
-   "detail": "Central European country, Berlin its capital",
+   "detail": "European country; East and West Germany count separately",
    "value": 980,
    "source": "https://en.wikipedia.org/w/index.php?title=All-time_Olympic_Games_medal_table&oldid=1382981545",
    "known": 1,
@@ -1060,7 +1061,21 @@
    },
    "fact": "Its first ever medal was a gold: Thea LaFond's triple jump win in 2024",
    "factSource": "https://en.wikipedia.org/wiki/Dominica_at_the_Olympics"
+  },
+  {
+   "id": "olympics-71",
+   "label": "Sri Lanka",
+   "detail": "Island nation off the southern tip of India",
+   "value": 2,
+   "source": "https://en.wikipedia.org/w/index.php?title=All-time_Olympic_Games_medal_table&oldid=1382981545",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "Both of its medals are athletics silvers, won 52 years apart",
+   "factSource": "https://en.wikipedia.org/w/index.php?title=Sri_Lanka_at_the_Olympics&oldid=1364253817"
   }
- ],
- "scope": "Summer and Winter Games together"
+ ]
 }

@@ -2,16 +2,23 @@
   "id": "cricketgrounds",
   "name": "Cricket grounds",
   "group": "Sport",
-  "packs": [
-    "cricket"
-  ],
-  "theme": true,
   "property": "Seats",
   "top": "Most seats",
   "bottom": "Fewest seats",
   "format": {
     "compactFrom": null
   },
+  "scope": "Seats for a cricket match",
+  "only": [
+    "cricket"
+  ],
+  "packs": [
+    "cricket"
+  ],
+  "daily": false,
+  "since": "2026-11-11",
+  "theme": true,
+  "gap": 0.03,
   "cards": [
     {
       "id": "cricketgrounds-1",
@@ -28,18 +35,19 @@
       "fact": "The largest stadium in the world for any sport"
     },
     {
-      "id": "cricketgrounds-2",
+      "id": "cricketgrounds-41",
       "label": "Melbourne Cricket Ground",
       "detail": "Melbourne home of the Boxing Day Test",
-      "value": 100024,
-      "source": "https://en.wikipedia.org/w/index.php?title=Melbourne_Cricket_Ground&oldid=1384251320",
+      "value": 95000,
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
-      "fact": "Hosted the very first Test match, in 1877"
+      "source": "https://en.wikipedia.org/wiki/Melbourne_Cricket_Ground",
+      "fact": "Hosted the very first Test match, in 1877",
+      "calc": "infobox: 100,024 (95,000 seats + 5,000 standing room)"
     },
     {
       "id": "cricketgrounds-3",
@@ -70,32 +78,19 @@
       "fact": "Its first ever match was a practice game against Canada in 2010"
     },
     {
-      "id": "cricketgrounds-5",
-      "label": "Perth Stadium",
-      "detail": "Perth's new ground, also called Optus Stadium",
-      "value": 61266,
-      "source": "https://en.wikipedia.org/w/index.php?title=Perth_Stadium&oldid=1384054163",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Opened in 2018 and is now Australia's third-largest stadium"
-    },
-    {
-      "id": "cricketgrounds-6",
+      "id": "cricketgrounds-42",
       "label": "Adelaide Oval",
       "detail": "South Australia's ground by the River Torrens",
-      "value": 53500,
-      "source": "https://en.wikipedia.org/w/index.php?title=Adelaide_Oval&oldid=1383145664",
+      "value": 50083,
       "known": 1,
       "kr": {
         "in": 2,
         "eu": 3,
         "us": 3
       },
-      "fact": "Australia's first stadium hotel opened here in 2024"
+      "source": "https://en.wikipedia.org/w/index.php?title=Adelaide_Oval&oldid=1383145664",
+      "fact": "Australia's first stadium hotel opened here in 2024",
+      "calc": "history section: overall seating capacity 50,083 after the 2012-2014 redevelopment"
     },
     {
       "id": "cricketgrounds-7",
@@ -112,20 +107,6 @@
       "fact": "Renamed in 2018 after former prime minister Atal Bihari Vajpayee"
     },
     {
-      "id": "cricketgrounds-8",
-      "label": "Brabourne Stadium",
-      "detail": "Cricket Club of India's ground in Mumbai",
-      "value": 50000,
-      "source": "https://en.wikipedia.org/w/index.php?title=Brabourne_Stadium&oldid=1376798022",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Kept the 1983 World Cup trophy in its North Stand until 2006"
-    },
-    {
       "id": "cricketgrounds-9",
       "label": "Sydney Cricket Ground",
       "detail": "Historic ground in Moore Park, Sydney",
@@ -134,7 +115,7 @@
       "known": 1,
       "kr": {
         "in": 2,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "fact": "In the 1850s the site was part swamp and used as a rubbish dump"
@@ -182,20 +163,6 @@
       "fact": "Hosted the final of the very first IPL, in 2008"
     },
     {
-      "id": "cricketgrounds-13",
-      "label": "Barabati Stadium",
-      "detail": "Odisha's main ground, in Cuttack",
-      "value": 45000,
-      "source": "https://en.wikipedia.org/w/index.php?title=Barabati_Stadium&oldid=1372066451",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Also hosts the Santosh Trophy, India's national football event"
-    },
-    {
       "id": "cricketgrounds-14",
       "label": "MCA Stadium, Pune",
       "detail": "Pune ground beside the Mumbai–Pune Expressway",
@@ -212,7 +179,7 @@
     {
       "id": "cricketgrounds-15",
       "label": "Eden Park",
-      "detail": "Auckland's national stadium, seats in cricket layout",
+      "detail": "Auckland's national stadium, also used for rugby",
       "value": 42000,
       "source": "https://en.wikipedia.org/w/index.php?title=Eden_Park&oldid=1382823201",
       "known": 2,
@@ -316,7 +283,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 2,
+        "eu": 1,
         "us": 3
       },
       "fact": "Named after Thomas Lord, and the third ground he set up"
@@ -344,7 +311,7 @@
       "known": 1,
       "kr": {
         "in": 2,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "fact": "Hosted the first FA Cup final, in 1872",
@@ -365,20 +332,6 @@
       "fact": "Pakistan's cricket board has its headquarters here"
     },
     {
-      "id": "cricketgrounds-26",
-      "label": "PCA Stadium, Mohali",
-      "detail": "Punjab Cricket Association ground in Mohali",
-      "value": 26950,
-      "source": "https://en.wikipedia.org/w/index.php?title=I._S._Bindra_Stadium&oldid=1374039760",
-      "known": 2,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Its two ends are named after Yuvraj Singh and Harbhajan Singh"
-    },
-    {
       "id": "cricketgrounds-27",
       "label": "Sher-e-Bangla Stadium",
       "detail": "Bangladesh's main ground, in Mirpur, Dhaka",
@@ -393,20 +346,6 @@
       "fact": "Hosted the final of the 2014 World Twenty20"
     },
     {
-      "id": "cricketgrounds-28",
-      "label": "Dubai International Stadium",
-      "detail": "Ground in Dubai Sports City, UAE",
-      "value": 25000,
-      "source": "https://en.wikipedia.org/w/index.php?title=Dubai_International_Cricket_Stadium&oldid=1374885962",
-      "known": 1,
-      "kr": {
-        "in": 2,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Lit by a ring of floodlights called the Ring of Fire"
-    },
-    {
       "id": "cricketgrounds-29",
       "label": "Edgbaston",
       "detail": "Warwickshire's Test ground in Birmingham",
@@ -415,7 +354,7 @@
       "known": 2,
       "kr": {
         "in": 2,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "fact": "Hosted the first day-night Test in England, in 2017",
@@ -500,7 +439,7 @@
       "known": 2,
       "kr": {
         "in": 2,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "fact": "Shares a two-sided stand with the rugby ground next door"
@@ -514,7 +453,7 @@
       "known": 2,
       "kr": {
         "in": 2,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "fact": "One of its ends is named after Stuart Broad"
@@ -574,8 +513,20 @@
         "us": 3
       },
       "fact": "The ground also sits in the middle of a busy roundabout"
+    },
+    {
+      "id": "cricketgrounds-43",
+      "label": "HPCA Stadium, Dharamsala",
+      "detail": "Himachal Pradesh's ground in the hills",
+      "value": 21200,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Himachal_Pradesh_Cricket_Association_Stadium",
+      "fact": "Adam Gilchrist hit a 122-metre six here in an IPL hundred in 2011"
     }
-  ],
-  "since": "2026-11-11",
-  "daily": false
+  ]
 }

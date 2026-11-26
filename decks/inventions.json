@@ -8,11 +8,12 @@
  "format": {
   "kind": "year"
  },
+ "scope": "First made or patented, whichever first",
  "cards": [
   {
    "id": "inventions-1",
    "label": "Paper",
-   "detail": "What books and notebooks are made of",
+   "detail": "Cai Lun's recipe of bark, hemp, rags and fishnets",
    "value": 105,
    "source": "https://en.wikipedia.org/wiki/Cai_Lun",
    "known": 1,
@@ -53,21 +54,6 @@
    },
    "fact": "The oldest surviving metal type book is Korean, from 1377",
    "as": "clay movable type"
-  },
-  {
-   "id": "inventions-4",
-   "label": "Korean metal-type book",
-   "detail": "Jikji, a Buddhist text printed with metal letters",
-   "value": 1377,
-   "source": "https://en.wikipedia.org/wiki/Movable_type",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "A 2022 study suggests a 1239 book may be older",
-   "as": "the Korean metal-type book"
   },
   {
    "id": "inventions-5",
@@ -128,21 +114,6 @@
    },
    "fact": "Its boiler ran at no more than 1 to 2 psi",
    "as": "the Newcomen steam engine"
-  },
-  {
-   "id": "inventions-9",
-   "label": "Lightning rod",
-   "detail": "Franklin's pointed metal rod on a roof",
-   "value": 1749,
-   "source": "https://en.wikipedia.org/wiki/Lightning_rod",
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Franklin's first rod was not connected to the ground",
-   "as": "the lightning rod"
   },
   {
    "id": "inventions-10",
@@ -220,21 +191,6 @@
    "as": "the draisine"
   },
   {
-   "id": "inventions-15",
-   "label": "Revolver",
-   "detail": "Colt's pistol with a turning cylinder of bullets",
-   "value": 1836,
-   "source": "https://en.wikipedia.org/wiki/Revolver",
-   "known": 3,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Colt said the idea came from a ship's capstan ratchet",
-   "as": "the revolver"
-  },
-  {
    "id": "inventions-16",
    "label": "Electric telegraph",
    "detail": "Cooke and Wheatstone sent signals along wires",
@@ -280,36 +236,6 @@
    "as": "the safety pin"
   },
   {
-   "id": "inventions-19",
-   "label": "Passenger safety elevator",
-   "detail": "Otis showed a lift that would not fall",
-   "value": 1854,
-   "source": "https://en.wikipedia.org/wiki/Elisha_Otis",
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "The first one went into a New York City store in 1857",
-   "as": "the passenger safety elevator"
-  },
-  {
-   "id": "inventions-20",
-   "label": "Dynamite",
-   "detail": "Alfred Nobel's safer explosive, patented that year",
-   "value": 1867,
-   "source": "https://en.wikipedia.org/wiki/Dynamite",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "The first safely handled explosive stronger than black powder",
-   "as": "dynamite"
-  },
-  {
    "id": "inventions-21",
    "label": "Telephone",
    "detail": "Bell won the first patent for it",
@@ -353,21 +279,6 @@
    },
    "fact": "A carbonised bamboo thread from Japan lasted over 1,200 hours",
    "as": "the light bulb"
-  },
-  {
-   "id": "inventions-24",
-   "label": "Benz Motorwagen",
-   "detail": "The first practical petrol-engined car",
-   "value": 1886,
-   "source": "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 2
-   },
-   "fact": "Bertha Benz cleared a blocked fuel line with her hatpin",
-   "as": "the Benz Motorwagen"
   },
   {
    "id": "inventions-25",
@@ -533,21 +444,6 @@
    "as": "nylon"
   },
   {
-   "id": "inventions-36",
-   "label": "Ballpoint pen",
-   "detail": "Bíró's pen with a rolling tip",
-   "value": 1938,
-   "source": "https://en.wikipedia.org/wiki/Ballpoint_pen",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "The very first ballpoint was too coarse for letters",
-   "as": "the ballpoint pen"
-  },
-  {
    "id": "inventions-37",
    "label": "Microwave oven",
    "detail": "Spencer's cooker, patented after a melted sweet",
@@ -565,7 +461,7 @@
   {
    "id": "inventions-38",
    "label": "Transistor",
-   "detail": "Tiny switch at the heart of all computers",
+   "detail": "Bell Labs' tiny switch, now in every computer",
    "value": 1947,
    "source": "https://en.wikipedia.org/wiki/Transistor",
    "known": 2,
@@ -576,51 +472,6 @@
    },
    "fact": "Proposed in 1925, the first working one came in 1947",
    "as": "the transistor"
-  },
-  {
-   "id": "inventions-39",
-   "label": "Instant film",
-   "detail": "Polaroid roll film that develops by itself",
-   "value": 1948,
-   "source": "https://en.wikipedia.org/wiki/Instant_film",
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "It came in speeds from ISO 40 up to ISO 20,000",
-   "as": "instant film"
-  },
-  {
-   "id": "inventions-40",
-   "label": "Barcode",
-   "detail": "Stripes on a label that a scanner can read",
-   "value": 1952,
-   "source": "https://en.wikipedia.org/wiki/Barcode",
-   "known": 3,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Woodland first sketched it in beach sand using Morse code",
-   "as": "the barcode"
-  },
-  {
-   "id": "inventions-41",
-   "label": "Polio vaccine",
-   "detail": "Salk's shot that protected children",
-   "value": 1955,
-   "source": "https://en.wikipedia.org/wiki/Polio_vaccine",
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "It was announced as effective in 1955 after a huge trial",
-   "as": "the polio vaccine"
   },
   {
    "id": "inventions-42",
@@ -636,21 +487,6 @@
    },
    "fact": "Six 2 by 4 bricks can join in 915,103,765 ways",
    "as": "the Lego brick"
-  },
-  {
-   "id": "inventions-43",
-   "label": "Hovercraft",
-   "detail": "Cockerell's craft that rides on a cushion of air",
-   "value": 1959,
-   "source": "https://en.wikipedia.org/wiki/Hovercraft",
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "The idea came from a hairdryer and two tin cans",
-   "as": "the hovercraft"
   },
   {
    "id": "inventions-44",
@@ -816,50 +652,6 @@
    "as": "the Walkman"
   },
   {
-   "id": "inventions-55",
-   "label": "Compact disc",
-   "detail": "Shiny disc of music, first sold in Japan",
-   "value": 1982,
-   "source": "https://en.wikipedia.org/wiki/Compact_disc",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Its own engineer calls the Beethoven's Ninth story a myth",
-   "as": "the compact disc"
-  },
-  {
-   "id": "inventions-56",
-   "label": "Tetris",
-   "detail": "Falling-blocks puzzle from the Soviet Union",
-   "value": 1985,
-   "source": "https://en.wikipedia.org/wiki/Tetris",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "It has had about 220 versions on at least 70 platforms"
-  },
-  {
-   "id": "inventions-57",
-   "label": "World Wide Web",
-   "detail": "Berners-Lee's proposal for linked pages",
-   "value": 1989,
-   "source": "https://en.wikipedia.org/wiki/World_Wide_Web",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "The www in addresses spread partly by accident at CERN",
-   "as": "the World Wide Web"
-  },
-  {
    "id": "inventions-58",
    "label": "USB",
    "detail": "The standard plug for keyboards and drives",
@@ -872,20 +664,6 @@
     "us": 1
    },
    "fact": "The first version could not use extension cables"
-  },
-  {
-   "id": "inventions-59",
-   "label": "Google",
-   "detail": "The web search engine used worldwide",
-   "value": 1998,
-   "source": "https://en.wikipedia.org/wiki/Google",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "The name is a deliberate misspelling of a huge number"
   },
   {
    "id": "inventions-60",
@@ -915,6 +693,272 @@
    },
    "fact": "Apple built it in secret from 2005 until 2007",
    "as": "the iPhone"
+  },
+  {
+   "id": "inventions-62",
+   "label": "Safety elevator",
+   "detail": "Otis's brake that stops a lift from falling",
+   "value": 1853,
+   "source": "https://en.wikipedia.org/wiki/Elisha_Otis",
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "The first one for passengers went into a New York store in 1857"
+  },
+  {
+   "id": "inventions-63",
+   "label": "Dynamite",
+   "detail": "Alfred Nobel's safer explosive",
+   "value": 1866,
+   "source": "https://en.wikipedia.org/wiki/Dynamite",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "The first safely handled explosive stronger than black powder"
+  },
+  {
+   "id": "inventions-64",
+   "label": "Benz Motorwagen",
+   "detail": "The first practical petrol-engined car",
+   "value": 1885,
+   "source": "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "Bertha Benz cleared a blocked fuel line with her hatpin"
+  },
+  {
+   "id": "inventions-65",
+   "label": "Ballpoint pen",
+   "detail": "Bíró's pen with a rolling tip",
+   "value": 1931,
+   "source": "https://en.wikipedia.org/wiki/L%C3%A1szl%C3%B3_B%C3%ADr%C3%B3",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Bíró got the idea from newspaper ink, which dried fast"
+  },
+  {
+   "id": "inventions-66",
+   "label": "Barcode",
+   "detail": "Stripes on a label that a scanner can read",
+   "value": 1949,
+   "source": "https://en.wikipedia.org/wiki/Barcode",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Woodland first sketched it in beach sand using Morse code"
+  },
+  {
+   "id": "inventions-67",
+   "label": "Polio vaccine",
+   "detail": "Salk's shot that protected children",
+   "value": 1952,
+   "source": "https://en.wikipedia.org/wiki/Polio_vaccine",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "It was announced as effective in 1955 after a huge trial"
+  },
+  {
+   "id": "inventions-68",
+   "label": "World Wide Web",
+   "detail": "Berners-Lee's system of linked pages",
+   "value": 1990,
+   "source": "https://en.wikipedia.org/wiki/World_Wide_Web",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "The www in addresses spread partly by accident at CERN"
+  },
+  {
+   "id": "inventions-69",
+   "label": "Electric battery",
+   "detail": "Volta's stack of metal discs that made a current",
+   "value": 1799,
+   "source": "https://en.wikipedia.org/wiki/Voltaic_pile",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Humphry Davy used a big one to find five new elements"
+  },
+  {
+   "id": "inventions-70",
+   "label": "Braille",
+   "detail": "Raised-dot writing that blind people read by touch",
+   "value": 1824,
+   "source": "https://en.wikipedia.org/wiki/Braille",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Louis Braille came up with it when he was just 15"
+  },
+  {
+   "id": "inventions-71",
+   "label": "Paper coffee filter",
+   "detail": "Melitta Bentz's paper filter for brewing coffee",
+   "value": 1908,
+   "source": "https://en.wikipedia.org/wiki/Melitta",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "A Melitta teapot became the famous Utah teapot of computer graphics"
+  },
+  {
+   "id": "inventions-72",
+   "label": "Gummy bear",
+   "detail": "Chewy fruit sweets shaped like little bears",
+   "value": 1922,
+   "source": "https://en.wikipedia.org/wiki/Gummy_bear",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Even in Germany's hyperinflation, a pair cost just one pfennig"
+  },
+  {
+   "id": "inventions-73",
+   "label": "Bubble wrap",
+   "detail": "Plastic sheet of air bubbles for packing",
+   "value": 1957,
+   "source": "https://en.wikipedia.org/wiki/Bubble_wrap",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its inventors were trying to make 3D plastic wallpaper"
+  },
+  {
+   "id": "inventions-74",
+   "label": "Text message (SMS)",
+   "detail": "Short typed message sent between phones",
+   "value": 1992,
+   "source": "https://en.wikipedia.org/wiki/SMS",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "The first one, sent in the UK, said Merry Christmas"
+  },
+  {
+   "id": "inventions-75",
+   "label": "QR code",
+   "detail": "Square pattern a phone camera can read",
+   "value": 1994,
+   "source": "https://en.wikipedia.org/wiki/QR_code",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its look was inspired by black and white stones on a Go board"
+  },
+  {
+   "id": "inventions-76",
+   "label": "WhatsApp",
+   "detail": "Chat app that sends messages over the internet",
+   "value": 2009,
+   "source": "https://en.wikipedia.org/wiki/WhatsApp",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "Its name was picked to sound like 'what's up'"
+  },
+  {
+   "id": "inventions-77",
+   "label": "UPI payments",
+   "detail": "India's way to pay instantly from a phone",
+   "value": 2016,
+   "source": "https://en.wikipedia.org/wiki/Unified_Payments_Interface",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "By 2025 about half the world's digital payments went through it"
+  },
+  {
+   "id": "inventions-78",
+   "label": "Flying shuttle",
+   "detail": "John Kay's fast shuttle for weaving looms",
+   "value": 1733,
+   "source": "https://en.wikipedia.org/wiki/Flying_shuttle",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It roughly doubled how much cloth a weaver could make"
+  },
+  {
+   "id": "inventions-79",
+   "label": "Spinning mule",
+   "detail": "Crompton's machine for spinning fine cotton thread",
+   "value": 1779,
+   "source": "https://en.wikipedia.org/wiki/Spinning_mule",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It is called a mule because it crosses two earlier machines"
+  },
+  {
+   "id": "inventions-80",
+   "label": "Jaipur foot",
+   "detail": "Artificial foot designed by a craftsman and a surgeon",
+   "value": 1968,
+   "source": "https://en.wikipedia.org/wiki/Jaipur_foot",
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It is a low-cost limb used widely in poorer countries"
   }
  ]
 }

@@ -2,74 +2,77 @@
   "id": "clubfollowers",
   "name": "Football clubs on Instagram",
   "group": "Sport",
-  "packs": [
-    "football"
-  ],
-  "theme": true,
   "property": "Followers",
   "top": "Most followers",
   "bottom": "Fewest followers",
   "format": {
     "sig": 3
   },
+  "scope": "Instagram, August 2026",
+  "packs": [
+    "football"
+  ],
+  "daily": false,
+  "since": "2026-11-11",
+  "theme": true,
   "cards": [
     {
-      "id": "clubfollowers-1",
+      "id": "clubfollowers-47",
       "label": "Real Madrid",
       "detail": "Spanish club that plays at the Bernabéu",
-      "value": 182400000,
-      "source": "https://www.highblock.pro/blog/most-followed-football-clubs",
+      "value": 180414505,
       "known": 1,
       "kr": {
         "in": 1,
         "eu": 1,
         "us": 1
       },
+      "source": "https://www.fanpagekarma.com/insights/the-la-liga-social-media-power-rankings-beginning-of-2026-2027-season/",
       "fact": "The most followed sports club across all of social media",
       "factSource": "https://en.wikipedia.org/wiki/Real_Madrid_CF"
     },
     {
-      "id": "clubfollowers-2",
+      "id": "clubfollowers-48",
       "label": "FC Barcelona",
       "detail": "Catalan club, 'More than a club'",
-      "value": 149600000,
-      "source": "https://www.highblock.pro/blog/most-followed-football-clubs",
+      "value": 147626248,
       "known": 1,
       "kr": {
         "in": 1,
         "eu": 1,
         "us": 1
       },
+      "source": "https://www.fanpagekarma.com/insights/the-la-liga-social-media-power-rankings-beginning-of-2026-2027-season/",
       "fact": "The club is owned and run by its own supporters",
       "factSource": "https://en.wikipedia.org/wiki/FC_Barcelona"
     },
     {
-      "id": "clubfollowers-3",
+      "id": "clubfollowers-49",
       "label": "Paris Saint-Germain",
       "detail": "French champions from the capital",
-      "value": 67600000,
-      "source": "https://www.highblock.pro/blog/most-followed-football-clubs",
+      "value": 67100000,
       "known": 1,
       "kr": {
         "in": 2,
         "eu": 1,
         "us": 2
       },
+      "source": "https://www.highblock.pro/social-following-tracker",
       "fact": "Holds the record for most French league titles, with 14",
       "factSource": "https://en.wikipedia.org/wiki/Paris_Saint-Germain_FC"
     },
     {
-      "id": "clubfollowers-4",
+      "id": "clubfollowers-50",
       "label": "Manchester United",
       "detail": "Red Devils from Old Trafford",
-      "value": 66100000,
-      "source": "https://www.highblock.pro/blog/most-followed-football-clubs",
+      "value": 66028865,
       "known": 1,
       "kr": {
         "in": 1,
         "eu": 1,
         "us": 1
       },
+      "source": "https://www.fanpagekarma.com/insights/premier-league-social-media-ranking-2026-27-2/",
       "fact": "Has won a joint-record twenty English top-flight titles",
       "factSource": "https://en.wikipedia.org/wiki/Manchester_United_F.C."
     },
@@ -78,7 +81,7 @@
       "label": "Juventus",
       "detail": "Turin club known as the Old Lady",
       "value": 59000000,
-      "source": "https://www.highblock.pro/blog/most-followed-football-clubs",
+      "source": "https://www.highblock.pro/social-following-tracker",
       "known": 1,
       "kr": {
         "in": 2,
@@ -89,109 +92,79 @@
       "factSource": "https://en.wikipedia.org/wiki/Juventus_FC"
     },
     {
-      "id": "clubfollowers-6",
+      "id": "clubfollowers-51",
       "label": "Manchester City",
       "detail": "Sky Blues from east Manchester",
-      "value": 57000000,
-      "source": "https://www.highblock.pro/blog/most-followed-football-clubs",
+      "value": 56919168,
       "known": 1,
       "kr": {
         "in": 2,
         "eu": 1,
         "us": 2
       },
+      "source": "https://www.fanpagekarma.com/insights/premier-league-social-media-ranking-2026-27-2/",
       "fact": "First wore sky blue in the season it took the name Manchester City",
       "factSource": "https://en.wikipedia.org/wiki/Manchester_City_F.C."
     },
     {
-      "id": "clubfollowers-7",
+      "id": "clubfollowers-52",
       "label": "Liverpool",
       "detail": "The Reds from Merseyside",
-      "value": 48400000,
-      "source": "https://www.highblock.pro/blog/most-followed-football-clubs",
+      "value": 48157607,
       "known": 1,
       "kr": {
         "in": 2,
         "eu": 1,
         "us": 2
       },
+      "source": "https://www.fanpagekarma.com/insights/premier-league-social-media-ranking-2026-27-2/",
       "fact": "Has won a record ten League Cups",
       "factSource": "https://en.wikipedia.org/wiki/Liverpool_F.C."
     },
     {
-      "id": "clubfollowers-8",
+      "id": "clubfollowers-53",
       "label": "Bayern Munich",
       "detail": "German record champions from Bavaria",
-      "value": 46100000,
-      "source": "https://www.highblock.pro/blog/most-followed-football-clubs",
+      "value": 45317927,
       "known": 1,
       "kr": {
         "in": 3,
         "eu": 1,
         "us": 2
       },
+      "source": "https://www.fanpagekarma.com/insights/bundesliga-social-media-ranking-2026/",
       "fact": "Won eleven German league titles in a row, from 2013 to 2023",
       "factSource": "https://en.wikipedia.org/wiki/FC_Bayern_Munich"
     },
     {
-      "id": "clubfollowers-9",
+      "id": "clubfollowers-54",
       "label": "Chelsea",
       "detail": "London club that plays at Stamford Bridge",
-      "value": 44400000,
-      "source": "https://www.highblock.pro/blog/most-followed-football-clubs",
+      "value": 44292968,
       "known": 1,
       "kr": {
         "in": 2,
         "eu": 1,
         "us": 2
       },
+      "source": "https://www.fanpagekarma.com/insights/premier-league-social-media-ranking-2026-27-2/",
       "fact": "It is based in Fulham and named after the neighbouring area",
       "factSource": "https://en.wikipedia.org/wiki/Chelsea_F.C."
     },
     {
-      "id": "clubfollowers-10",
+      "id": "clubfollowers-55",
       "label": "Arsenal",
       "detail": "North London club nicknamed the Gunners",
-      "value": 32500000,
-      "source": "https://www.highblock.pro/blog/most-followed-football-clubs",
+      "value": 32468102,
       "known": 1,
       "kr": {
         "in": 2,
         "eu": 1,
         "us": 2
       },
+      "source": "https://www.fanpagekarma.com/insights/premier-league-social-media-ranking-2026-27-2/",
       "fact": "Has won a record 14 FA Cups",
       "factSource": "https://en.wikipedia.org/wiki/Arsenal_F.C."
-    },
-    {
-      "id": "clubfollowers-11",
-      "label": "Al-Nassr",
-      "detail": "Saudi Pro League club from Riyadh",
-      "value": 27800000,
-      "source": "https://www.si.com/soccer/30-soccer-clubs-most-social-media-followers",
-      "known": 1,
-      "kr": {
-        "in": 2,
-        "eu": 2,
-        "us": 3
-      },
-      "fact": "One of three clubs never relegated from Saudi Arabia's top flight",
-      "factSource": "https://en.wikipedia.org/wiki/Al-Nassr_FC"
-    },
-    {
-      "id": "clubfollowers-12",
-      "label": "Flamengo",
-      "detail": "Brazil's most popular club, from Rio",
-      "value": 25200000,
-      "source": "https://www.highblock.pro/blog/most-followed-football-clubs",
-      "known": 2,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "It began as a rowing club and played its first football match in 1912",
-      "factSource": "https://en.wikipedia.org/wiki/CR_Flamengo"
     },
     {
       "id": "clubfollowers-13",
@@ -209,79 +182,34 @@
       "factSource": "https://en.wikipedia.org/wiki/Borussia_Dortmund"
     },
     {
-      "id": "clubfollowers-14",
-      "label": "AC Milan",
-      "detail": "Red and black club from Milan",
-      "value": 18200000,
-      "source": "https://www.highblock.pro/blog/most-followed-football-clubs",
-      "known": 1,
-      "kr": {
-        "in": 3,
-        "eu": 1,
-        "us": 2
-      },
-      "fact": "Shares the San Siro, Italy's largest stadium, with rivals Inter",
-      "factSource": "https://en.wikipedia.org/wiki/AC_Milan"
-    },
-    {
-      "id": "clubfollowers-15",
+      "id": "clubfollowers-56",
       "label": "Atlético Madrid",
       "detail": "Madrid's red and white striped club",
-      "value": 17900000,
-      "source": "https://www.highblock.pro/blog/most-followed-football-clubs",
+      "value": 17937479,
       "known": 1,
       "kr": {
         "in": 3,
         "eu": 1,
         "us": 3
       },
+      "source": "https://www.fanpagekarma.com/insights/the-la-liga-social-media-power-rankings-beginning-of-2026-2027-season/",
       "fact": "Its fans are nicknamed the mattress makers",
       "factSource": "https://en.wikipedia.org/wiki/Atlético_Madrid"
     },
     {
-      "id": "clubfollowers-16",
+      "id": "clubfollowers-57",
       "label": "Tottenham Hotspur",
       "detail": "North London club nicknamed Spurs",
-      "value": 17000000,
-      "source": "https://www.highblock.pro/blog/most-followed-football-clubs",
+      "value": 16961827,
       "known": 1,
       "kr": {
         "in": 3,
         "eu": 1,
         "us": 3
       },
+      "source": "https://www.fanpagekarma.com/insights/premier-league-social-media-ranking-2026-27-2/",
       "fact": "Its badge shows a cockerel standing on a football",
       "factSource": "https://en.wikipedia.org/wiki/Tottenham_Hotspur_F.C."
-    },
-    {
-      "id": "clubfollowers-17",
-      "label": "Inter Milan",
-      "detail": "Blue and black club from Milan",
-      "value": 14700000,
-      "source": "https://www.highblock.pro/blog/most-followed-football-clubs",
-      "known": 1,
-      "kr": {
-        "in": 3,
-        "eu": 1,
-        "us": 2
-      },
-      "fact": "The only club never to have left Italy's top division",
-      "factSource": "https://en.wikipedia.org/wiki/Inter_Milan"
-    },
-    {
-      "id": "clubfollowers-18",
-      "label": "Boca Juniors",
-      "detail": "Blue and gold club from Buenos Aires",
-      "value": 9800000,
-      "source": "https://www.si.com/soccer/30-soccer-clubs-most-social-media-followers",
-      "known": 1,
-      "kr": {
-        "in": 3,
-        "eu": 2,
-        "us": 3
-      },
-      "fact": "Has won 75 official titles, the most of any Argentine club",
-      "factSource": "https://en.wikipedia.org/wiki/Boca_Juniors"
     },
     {
       "id": "clubfollowers-19",
@@ -598,21 +526,6 @@
       "factSource": "https://en.wikipedia.org/wiki/RC_Celta_de_Vigo"
     },
     {
-      "id": "clubfollowers-40",
-      "label": "Hull City",
-      "detail": "Yorkshire club nicknamed the Tigers",
-      "value": 705651,
-      "source": "https://www.fanpagekarma.com/insights/premier-league-social-media-ranking-2026-27-2/",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Joined the Football League a year after it was founded",
-      "factSource": "https://en.wikipedia.org/wiki/Hull_City_A.F.C."
-    },
-    {
       "id": "clubfollowers-41",
       "label": "Werder Bremen",
       "detail": "Green and white club from northern Germany",
@@ -641,20 +554,6 @@
       },
       "fact": "Won La Liga once, in the 1999–2000 season",
       "factSource": "https://en.wikipedia.org/wiki/Deportivo_de_A_Coruña"
-    },
-    {
-      "id": "clubfollowers-43",
-      "label": "Coventry City",
-      "detail": "Sky Blues from the West Midlands",
-      "value": 379734,
-      "source": "https://www.fanpagekarma.com/insights/premier-league-social-media-ranking-2026-27-2/",
-      "known": 3,
-      "kr": {
-        "in": 3,
-        "eu": 3,
-        "us": 3
-      },
-      "fact": "Grew its Instagram following by almost 24% in summer 2026"
     },
     {
       "id": "clubfollowers-44",
@@ -700,7 +599,5 @@
       },
       "fact": "Grew its Instagram following by almost 40% in summer 2026"
     }
-  ],
-  "since": "2026-11-11",
-  "daily": false
+  ]
 }

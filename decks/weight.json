@@ -10,6 +10,7 @@
   "sig": 3,
   "compactFrom": 10000
  },
+ "scope": "Animals: an average adult",
  "cards": [
   {
    "id": "weight-1",
@@ -682,21 +683,6 @@
    }
   },
   {
-   "id": "weight-48",
-   "label": "Blue whale",
-   "detail": "Heaviest one ever weighed",
-   "value": 190000,
-   "source": "https://en.wikipedia.org/wiki/Blue_whale",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "The largest animal known to have ever existed",
-   "as": "a blue whale"
-  },
-  {
    "id": "weight-49",
    "label": "Tsar Bell",
    "detail": "Giant bronze bell in Moscow's Kremlin",
@@ -880,6 +866,99 @@
    },
    "fact": "It shrank from 146.6 m to 138.5 m once the casing stones went",
    "as": "the Great Pyramid of Giza"
+  },
+  {
+   "id": "weight-62",
+   "label": "Antarctic blue whale",
+   "detail": "An average adult male",
+   "value": 112000,
+   "source": "https://en.wikipedia.org/wiki/Blue_whale",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "A newborn calf puts on about 90 kg a day",
+   "calc": "Antarctic males average 112 t",
+   "as": "an Antarctic blue whale"
+  },
+  {
+   "id": "weight-63",
+   "label": "Koh-i-Noor diamond",
+   "detail": "Legendary diamond, now in the Tower of London",
+   "value": 0.02112,
+   "source": "https://en.wikipedia.org/wiki/Koh-i-Noor",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "Before it was recut it weighed 186 old carats",
+   "calc": "105.6 carats = 21.12 g",
+   "as": "the Koh-i-Noor diamond"
+  },
+  {
+   "id": "weight-64",
+   "label": "Vikram Moon lander",
+   "detail": "India's Chandrayaan-3 lander",
+   "value": 1726,
+   "source": "https://en.wikipedia.org/wiki/Chandrayaan-3",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "It made the first soft landing near the Moon's south pole",
+   "as": "the Vikram Moon lander"
+  },
+  {
+   "id": "weight-65",
+   "label": "Liberty Bell",
+   "detail": "Philadelphia's famous old bell",
+   "value": 940,
+   "source": "https://en.wikipedia.org/wiki/Liberty_Bell",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "It first cracked when rung after it reached Philadelphia",
+   "as": "the Liberty Bell"
+  },
+  {
+   "id": "weight-66",
+   "label": "Baseball",
+   "detail": "Heaviest allowed in the major leagues",
+   "value": 0.149,
+   "source": "https://en.wikipedia.org/wiki/Baseball_(ball)",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "A regulation ball has 108 double stitches",
+   "calc": "5 to 5 1/4 oz (142 to 149 g): the upper limit",
+   "as": "a baseball"
+  },
+  {
+   "id": "weight-67",
+   "label": "ICE 3 train",
+   "detail": "Germany's eight-car high-speed train",
+   "value": 409000,
+   "source": "https://en.wikipedia.org/wiki/ICE_3",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "It has reached 368 km/h on trial runs",
+   "as": "an ICE 3 train"
   }
  ]
 }

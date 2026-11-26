@@ -5,18 +5,23 @@
  "property": "Career points",
  "top": "Most points",
  "bottom": "Fewest points",
- "since": "2026-11-11",
- "rank": 4,
  "format": {
   "compactFrom": null
  },
+ "scope": "Regular season, to the end of 2025–26",
+ "only": [
+  "us"
+ ],
+ "since": "2026-11-11",
+ "dailyUntil": "2026-12-02",
+ "rank": 4,
  "cards": [
   {
-   "id": "nbapoints-1",
+   "id": "nbapoints-67",
    "label": "LeBron James",
    "detail": "American forward from Akron, Ohio",
-   "value": 43580,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_NBA_career_scoring_leaders&oldid=1384655873",
+   "value": 43440,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_NBA_career_scoring_leaders&oldid=1374052233",
    "known": 1,
    "kr": {
     "in": 2,
@@ -72,16 +77,16 @@
    "factSource": "https://en.wikipedia.org/w/index.php?title=Kobe_Bryant&oldid=1384784967"
   },
   {
-   "id": "nbapoints-5",
+   "id": "nbapoints-68",
    "label": "Kevin Durant",
    "detail": "American forward, Thunder, Warriors and Suns",
-   "value": 32805,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_NBA_career_scoring_leaders&oldid=1384655873",
+   "value": 32597,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_NBA_career_scoring_leaders&oldid=1374052233",
    "known": 1,
    "kr": {
     "in": 3,
     "eu": 3,
-    "us": 2
+    "us": 1
    },
    "fact": "The only male basketball player with four Olympic gold medals",
    "factSource": "https://en.wikipedia.org/w/index.php?title=Kevin_Durant&oldid=1384054364"
@@ -126,17 +131,17 @@
    "kr": {
     "in": 3,
     "eu": 3,
-    "us": 2
+    "us": 1
    },
    "fact": "Never once fouled out of a game in his whole NBA career",
    "factSource": "https://en.wikipedia.org/w/index.php?title=Wilt_Chamberlain&oldid=1384055181"
   },
   {
-   "id": "nbapoints-9",
+   "id": "nbapoints-69",
    "label": "James Harden",
    "detail": "American guard nicknamed the Beard",
-   "value": 29496,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_NBA_career_scoring_leaders&oldid=1384655873",
+   "value": 29339,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_NBA_career_scoring_leaders&oldid=1374052233",
    "known": 2,
    "kr": {
     "in": 3,
@@ -207,11 +212,11 @@
    "factSource": "https://en.wikipedia.org/w/index.php?title=Hakeem_Olajuwon&oldid=1384343392"
   },
   {
-   "id": "nbapoints-14",
+   "id": "nbapoints-70",
    "label": "Stephen Curry",
    "detail": "American guard, Golden State Warriors",
-   "value": 26778,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_NBA_career_scoring_leaders&oldid=1384655873",
+   "value": 26528,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_NBA_career_scoring_leaders&oldid=1374052233",
    "known": 1,
    "kr": {
     "in": 3,
@@ -366,7 +371,7 @@
    "kr": {
     "in": 3,
     "eu": 3,
-    "us": 2
+    "us": 1
    },
    "fact": "The shortest player ever to lead the NBA in rebounding, in 1986–87",
    "factSource": "https://en.wikipedia.org/w/index.php?title=Charles_Barkley&oldid=1382776846"
@@ -402,11 +407,11 @@
    "factSource": "https://en.wikipedia.org/w/index.php?title=Chris_Paul&oldid=1379630947"
   },
   {
-   "id": "nbapoints-27",
+   "id": "nbapoints-71",
    "label": "Giannis Antetokounmpo",
    "detail": "Greek forward known as the Greek Freak",
-   "value": 21806,
-   "source": "https://en.wikipedia.org/w/index.php?title=List_of_NBA_career_scoring_leaders&oldid=1384655873",
+   "value": 21531,
+   "source": "https://en.wikipedia.org/w/index.php?title=List_of_NBA_career_scoring_leaders&oldid=1374052233",
    "known": 1,
    "kr": {
     "in": 3,
@@ -542,16 +547,16 @@
    "kr": {
     "in": 3,
     "eu": 3,
-    "us": 3
+    "us": 2
    },
    "fact": "Born in Johannesburg, he was the NBA's MVP two seasons in a row"
   },
   {
-   "id": "nbapoints-37",
+   "id": "nbapoints-72",
    "label": "Luka Dončić",
    "detail": "Slovenian guard, Mavericks and Lakers",
-   "value": 15049,
-   "source": "https://web.archive.org/web/20261022125421/https://www.basketball-reference.com/players/d/doncilu01.html",
+   "value": 15021,
+   "source": "https://www.espn.com/nba/player/stats/_/id/3945274/luka-doncic",
    "known": 1,
    "kr": {
     "in": 3,
@@ -559,7 +564,8 @@
     "us": 2
    },
    "fact": "Debuted for Real Madrid's senior team at 16, the club's youngest ever",
-   "factSource": "https://en.wikipedia.org/w/index.php?title=Luka_Don%C4%8Di%C4%87&oldid=1384512808"
+   "factSource": "https://en.wikipedia.org/w/index.php?title=Luka_Don%C4%8Di%C4%87&oldid=1384512808",
+   "calc": "ESPN regular-season totals, seasons to 2025-26: career 15,607 minus 586 in 2026-27"
   },
   {
    "id": "nbapoints-38",
@@ -590,11 +596,11 @@
    "fact": "One of only two men with a EuroLeague title, an NBA title and Olympic gold"
   },
   {
-   "id": "nbapoints-40",
+   "id": "nbapoints-73",
    "label": "Joel Embiid",
    "detail": "Cameroonian centre, Philadelphia 76ers",
-   "value": 13609,
-   "source": "https://web.archive.org/web/20261028035413/https://www.basketball-reference.com/players/e/embiijo01.html",
+   "value": 13544,
+   "source": "https://www.espn.com/nba/player/stats/_/id/3059318/joel-embiid",
    "known": 2,
    "kr": {
     "in": 3,
@@ -602,7 +608,8 @@
     "us": 3
    },
    "fact": "Planned to play volleyball in Europe and only took up basketball at 15",
-   "factSource": "https://en.wikipedia.org/w/index.php?title=Joel_Embiid&oldid=1382534556"
+   "factSource": "https://en.wikipedia.org/w/index.php?title=Joel_Embiid&oldid=1382534556",
+   "calc": "ESPN regular-season totals, seasons to 2025-26: career 13,830 minus 286 in 2026-27"
   },
   {
    "id": "nbapoints-41",
@@ -619,11 +626,11 @@
    "fact": "The first player born and trained outside the US to play 1,000 NBA games"
   },
   {
-   "id": "nbapoints-42",
+   "id": "nbapoints-74",
    "label": "Pascal Siakam",
    "detail": "Cameroonian forward, Raptors and Pacers",
-   "value": 12884,
-   "source": "https://web.archive.org/web/20261027045405/https://www.basketball-reference.com/players/s/siakapa01.html",
+   "value": 12810,
+   "source": "https://www.espn.com/nba/player/stats/_/id/3149673/pascal-siakam",
    "known": 3,
    "kr": {
     "in": 3,
@@ -631,7 +638,8 @@
     "us": 3
    },
    "fact": "Entered a Catholic seminary at 11; by 15 he no longer wanted to be a priest",
-   "factSource": "https://en.wikipedia.org/w/index.php?title=Pascal_Siakam&oldid=1382140135"
+   "factSource": "https://en.wikipedia.org/w/index.php?title=Pascal_Siakam&oldid=1382140135",
+   "calc": "ESPN regular-season totals, seasons to 2025-26: career 13,200 minus 390 in 2026-27"
   },
   {
    "id": "nbapoints-43",
@@ -662,11 +670,11 @@
    "fact": "The NBA once banned his famous finger wag after blocked shots"
   },
   {
-   "id": "nbapoints-45",
+   "id": "nbapoints-75",
    "label": "Rudy Gobert",
    "detail": "French centre, Utah Jazz and Timberwolves",
-   "value": 11292,
-   "source": "https://web.archive.org/web/20261023131759/https://www.basketball-reference.com/players/g/goberru01.html",
+   "value": 11287,
+   "source": "https://www.espn.com/nba/player/stats/_/id/3032976/rudy-gobert",
    "known": 3,
    "kr": {
     "in": 3,
@@ -674,7 +682,8 @@
     "us": 3
    },
    "fact": "Won Defensive Player of the Year four times, tied for the most ever",
-   "factSource": "https://en.wikipedia.org/w/index.php?title=Rudy_Gobert&oldid=1384202820"
+   "factSource": "https://en.wikipedia.org/w/index.php?title=Rudy_Gobert&oldid=1384202820",
+   "calc": "ESPN regular-season totals, seasons to 2025-26: career 11,416 minus 129 in 2026-27"
   },
   {
    "id": "nbapoints-46",
@@ -813,7 +822,7 @@
    "kr": {
     "in": 3,
     "eu": 2,
-    "us": 2
+    "us": 1
    },
    "fact": "After high school he worked nights as an airport janitor in Dallas"
   },
@@ -861,11 +870,11 @@
    "factSource": "https://en.wikipedia.org/w/index.php?title=Rui_Hachimura&oldid=1381420119"
   },
   {
-   "id": "nbapoints-59",
+   "id": "nbapoints-76",
    "label": "Victor Wembanyama",
    "detail": "French centre, San Antonio Spurs",
-   "value": 4250,
-   "source": "https://web.archive.org/web/20261023080023/https://www.basketball-reference.com/players/w/wembavi01.html",
+   "value": 4238,
+   "source": "https://www.espn.com/nba/player/stats/_/id/5104157/victor-wembanyama",
    "known": 2,
    "kr": {
     "in": 3,
@@ -873,7 +882,8 @@
     "us": 2
    },
    "fact": "Became the first unanimous Defensive Player of the Year in 2025–26",
-   "factSource": "https://en.wikipedia.org/w/index.php?title=Victor_Wembanyama&oldid=1384355318"
+   "factSource": "https://en.wikipedia.org/w/index.php?title=Victor_Wembanyama&oldid=1384355318",
+   "calc": "ESPN regular-season totals, seasons to 2025-26: career 4,746 minus 508 in 2026-27"
   },
   {
    "id": "nbapoints-60",
@@ -977,6 +987,5 @@
    "fact": "First player of Indian descent in an NBA game, playing the last 16.1 seconds",
    "factSource": "https://en.wikipedia.org/w/index.php?title=Sim_Bhullar&oldid=1368996606"
   }
- ],
- "scope": "Regular season only"
+ ]
 }

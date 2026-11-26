@@ -1,0 +1,1108 @@
+{
+  "id": "citiesin",
+  "name": "Indian cities by population",
+  "group": "World",
+  "property": "Residents",
+  "top": "Most",
+  "bottom": "Fewest",
+  "format": {
+    "sig": 3,
+    "indian": true
+  },
+  "scope": "Census 2011, metro area or town",
+  "only": [
+    "in"
+  ],
+  "daily": false,
+  "added": "2026-11-26",
+  "cards": [
+    {
+      "id": "citiesin-1",
+      "label": "Mumbai",
+      "detail": "Maharashtra's capital, on the Arabian Sea",
+      "value": 18394912,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "It has about 22 times as many people as in 1901",
+      "factSource": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "calc": "equals Census 2011 table A-04 (I), row 'Greater Mumbai U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-2",
+      "label": "Delhi",
+      "detail": "India's capital, on the Yamuna",
+      "value": 16349831,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "In 1901 it had 214,115 people, fewer than Lucknow",
+      "factSource": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "calc": "equals Census 2011 table A-04 (I), row 'Delhi  U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-3",
+      "label": "Kolkata",
+      "detail": "West Bengal's capital, on the Hooghly",
+      "value": 14057991,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "In 1901 it had nearly twice as many people as Mumbai",
+      "factSource": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "calc": "equals Census 2011 table A-04 (I), row 'Kolkata U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-4",
+      "label": "Chennai",
+      "detail": "Tamil Nadu's capital, on the Bay of Bengal",
+      "value": 8653521,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "In 2011 it had more people than Bengaluru",
+      "calc": "equals Census 2011 table A-04 (I), row 'Chennai U.A. $', persons in 2011"
+    },
+    {
+      "id": "citiesin-5",
+      "label": "Bengaluru",
+      "detail": "Karnataka's capital and tech hub",
+      "value": 8520435,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "In 1901 it had fewer people than Agra or Varanasi",
+      "factSource": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "calc": "equals Census 2011 table A-04 (I), row 'Bruhat Bangalore U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-6",
+      "label": "Hyderabad",
+      "detail": "Telangana's capital, home of the Charminar",
+      "value": 7677018,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "In 1901 it had twice as many people as Delhi",
+      "factSource": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "calc": "equals Census 2011 table A-04 (I), row 'Hyderabad U.A.  @', persons in 2011"
+    },
+    {
+      "id": "citiesin-7",
+      "label": "Ahmedabad",
+      "detail": "Gujarat city on the Sabarmati river",
+      "value": 6357693,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "Its population nearly tripled between 1931 and 1951",
+      "factSource": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "calc": "equals Census 2011 table A-04 (I), row 'Ahmadabad U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-8",
+      "label": "Pune",
+      "detail": "Maharashtra city on the Deccan plateau",
+      "value": 5057709,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "In 1901 it had 164,117 people, about as many as Bengaluru",
+      "factSource": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "calc": "equals Census 2011 table A-04 (I), row 'Pune U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-9",
+      "label": "Surat",
+      "detail": "Gujarat's diamond-cutting city",
+      "value": 4591246,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "It gained 1.77 million people between 2001 and 2011",
+      "factSource": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "calc": "equals Census 2011 table A-04 (I), row 'Surat U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-10",
+      "label": "Jaipur",
+      "detail": "Rajasthan's Pink City",
+      "value": 3046163,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "Its Hawa Mahal palace has 953 windows",
+      "factSource": "https://en.wikipedia.org/wiki/Jaipur",
+      "calc": "equals Census 2011 table A-04 (I), row 'Jaipur *', persons in 2011"
+    },
+    {
+      "id": "citiesin-11",
+      "label": "Lucknow",
+      "detail": "Uttar Pradesh's capital, the city of nawabs",
+      "value": 2902920,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "UNESCO has named it a City of Gastronomy",
+      "factSource": "https://en.wikipedia.org/wiki/Lucknow",
+      "calc": "equals Census 2011 table A-04 (I), row 'Lucknow U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-12",
+      "label": "Nagpur",
+      "detail": "Maharashtra's orange city",
+      "value": 2497870,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "Its Zero Mile Stone marks the geographical centre of India",
+      "factSource": "https://en.wikipedia.org/wiki/Nagpur",
+      "calc": "equals Census 2011 table A-04 (I), row 'Nagpur U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-13",
+      "label": "Indore",
+      "detail": "Madhya Pradesh's business city",
+      "value": 2170295,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "It has 22 times as many people as in 1901",
+      "factSource": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "calc": "equals Census 2011 table A-04 (I), row 'Indore U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-14",
+      "label": "Coimbatore",
+      "detail": "Textile city in western Tamil Nadu",
+      "value": 2136916,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "It has 40 times as many people as in 1901",
+      "factSource": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "calc": "equals Census 2011 table A-04 (I), row 'Coimbatore U.A. $', persons in 2011"
+    },
+    {
+      "id": "citiesin-15",
+      "label": "Patna",
+      "detail": "Bihar's capital, on the Ganges",
+      "value": 2049156,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "It passed a million people between 1981 and 1991",
+      "factSource": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "calc": "equals Census 2011 table A-04 (I), row 'Patna U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-16",
+      "label": "Bhopal",
+      "detail": "Madhya Pradesh's capital, the city of lakes",
+      "value": 1886100,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "Only 45,094 people lived here in 1921",
+      "factSource": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "calc": "equals Census 2011 table A-04 (I), row 'Bhopal U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-17",
+      "label": "Agra",
+      "detail": "Uttar Pradesh city of the Taj Mahal",
+      "value": 1760285,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "The Taj Mahal's gate has 22 small domes, one per year of building",
+      "factSource": "https://en.wikipedia.org/wiki/Agra",
+      "calc": "equals Census 2011 table A-04 (I), row 'Agra U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-18",
+      "label": "Visakhapatnam",
+      "detail": "Port city on the Andhra Pradesh coast",
+      "value": 1728128,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "In 1901 it was a town of 40,892 people",
+      "factSource": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "calc": "equals Census 2011 table A-04 (I), row 'Visakhapatnam @', persons in 2011"
+    },
+    {
+      "id": "citiesin-19",
+      "label": "Varanasi",
+      "detail": "Ancient city on the Ganges",
+      "value": 1432280,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "The Benares style of tabla playing was developed here",
+      "factSource": "https://en.wikipedia.org/wiki/Varanasi",
+      "calc": "equals Census 2011 table A-04 (I), row 'Varanasi U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-20",
+      "label": "Srinagar",
+      "detail": "Kashmir's summer capital",
+      "value": 1264202,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "Nine old bridges join the two halves of the city",
+      "factSource": "https://en.wikipedia.org/wiki/Srinagar",
+      "calc": "equals Census 2011 table A-04 (I), row 'Srinagar U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-21",
+      "label": "Vasai-Virar",
+      "detail": "Maharashtra city just north of Mumbai",
+      "value": 1222390,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "It more than doubled in the 2000s, from 518,601 people",
+      "factSource": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "calc": "equals Census 2011 table A-04 (I), row 'Vasai-Virar City [9]', persons in 2011"
+    },
+    {
+      "id": "citiesin-22",
+      "label": "Prayagraj",
+      "detail": "Called Allahabad until 2018, where two great rivers meet",
+      "value": 1212395,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "Its Civil Lines was India's biggest town plan before New Delhi",
+      "factSource": "https://en.wikipedia.org/wiki/Prayagraj",
+      "calc": "equals Census 2011 table A-04 (I), row 'Allahabad U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-23",
+      "label": "Amritsar",
+      "detail": "Punjab city near the Wagah border crossing",
+      "value": 1183549,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "The 2001 census was the first to count over a million here",
+      "factSource": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "calc": "equals Census 2011 table A-04 (I), row 'Amritsar U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-24",
+      "label": "Durg-Bhilai",
+      "detail": "Twin steel towns in Chhattisgarh",
+      "value": 1064222,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "It grew more than sixfold between 1951 and 1961",
+      "factSource": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "calc": "equals Census 2011 table A-04 (I), row 'Durg-Bhilainagar U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-25",
+      "label": "Kota",
+      "detail": "Rajasthan city of coaching classes, on the Chambal",
+      "value": 1001694,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/w/index.php?title=List_of_million-plus_urban_agglomerations_in_India&oldid=1376436869",
+      "fact": "It made the million mark by just 1,694 people",
+      "calc": "equals Census 2011 table A-04 (I), row 'Kota*', persons in 2011"
+    },
+    {
+      "id": "citiesin-26",
+      "label": "Mysuru",
+      "detail": "Karnataka's palace city",
+      "value": 990900,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "India's first private radio station broadcast from here",
+      "factSource": "https://en.wikipedia.org/wiki/Mysore",
+      "calc": "Census 2011 table A-04 (I), row 'Mysore U. A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-27",
+      "label": "Chandigarh",
+      "detail": "Planned capital shared by Punjab and Haryana",
+      "value": 970602,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "The census first counted it in 1961, with 99,262 people",
+      "calc": "Census 2011 table A-04 (I), row 'Chandigarh  U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-28",
+      "label": "Guwahati",
+      "detail": "Assam's gateway city on the Brahmaputra",
+      "value": 962334,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "Only 11,661 people lived here in 1901",
+      "calc": "Census 2011 table A-04 (I), row 'Guwahati U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-29",
+      "label": "Gurugram (Gurgaon)",
+      "detail": "Haryana's office-tower city next to Delhi",
+      "value": 902112,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "It nearly quadrupled between 2001 and 2011",
+      "calc": "Census 2011 table A-04 (I), row 'Gurgaon U.A.', persons in 2011",
+      "as": "Gurugram"
+    },
+    {
+      "id": "citiesin-30",
+      "label": "Bhubaneswar",
+      "detail": "Odisha's capital",
+      "value": 885363,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "The 1951 census found just 16,512 people here",
+      "calc": "Census 2011 table A-04 (I), row 'Bhubaneswar  U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-31",
+      "label": "Bhiwandi",
+      "detail": "Power-loom and warehouse town near Mumbai",
+      "value": 735681,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "It has about 70 times as many people as in 1901",
+      "calc": "Census 2011 table A-04 (I), row 'Bhiwandi U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-32",
+      "label": "Dehradun",
+      "detail": "Uttarakhand's capital, in the Doon valley",
+      "value": 706124,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "It was nicknamed the city of grey hair and green hedges",
+      "factSource": "https://en.wikipedia.org/wiki/Dehradun",
+      "calc": "Census 2011 table A-04 (I), row 'Dehradun U.A. $', persons in 2011"
+    },
+    {
+      "id": "citiesin-33",
+      "label": "Puducherry",
+      "detail": "Former French colony on the Tamil coast",
+      "value": 657209,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "A canal divided it into a French quarter and an Indian one",
+      "factSource": "https://en.wikipedia.org/wiki/Pondicherry",
+      "calc": "Census 2011 table A-04 (I), row 'Puducherry  U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-34",
+      "label": "Noida",
+      "detail": "Planned city across the Yamuna from Delhi",
+      "value": 637272,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "It first shows up in the census in 1991, with 146,514 people",
+      "calc": "Census 2011 table A-04 (I), row 'Noida', persons in 2011"
+    },
+    {
+      "id": "citiesin-35",
+      "label": "Malegaon",
+      "detail": "Power-loom town in Maharashtra's Nashik district",
+      "value": 576642,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "It has 30 times as many people as in 1901",
+      "calc": "Census 2011 table A-04 (I), row 'Malegaon U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-36",
+      "label": "Erode",
+      "detail": "Textile town on the Kaveri in Tamil Nadu",
+      "value": 521891,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "It has about 22 times as many people as in 1901",
+      "calc": "Census 2011 table A-04 (I), row 'Erode U.A. $', persons in 2011"
+    },
+    {
+      "id": "citiesin-37",
+      "label": "Udaipur",
+      "detail": "Rajasthan's City of Lakes",
+      "value": 474531,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "Travel + Leisure voted it the world's best city in 2009",
+      "factSource": "https://en.wikipedia.org/wiki/Udaipur",
+      "calc": "Census 2011 table A-04 (I), row 'Udaipur U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-38",
+      "label": "Shillong",
+      "detail": "Meghalaya's capital, in the Khasi hills",
+      "value": 354759,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "Just 9,621 people lived here in 1901",
+      "calc": "Census 2011 table A-04 (I), row 'Shillong U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-39",
+      "label": "English Bazar (Malda)",
+      "detail": "Mango-growing town in north Bengal",
+      "value": 313681,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "It doubled in size during the 1980s",
+      "calc": "Census 2011 table A-04 (I), row 'English Bazar U.A.', persons in 2011",
+      "as": "English Bazar"
+    },
+    {
+      "id": "citiesin-40",
+      "label": "Haridwar",
+      "detail": "Where the Ganges leaves the hills for the plains",
+      "value": 310796,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "It has 12 times as many people as in 1901",
+      "calc": "Census 2011 table A-04 (I), row 'Hardwar U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-41",
+      "label": "Gandhidham",
+      "detail": "Town by Kandla port in Gujarat's Kutch",
+      "value": 247992,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "Only 5,092 people lived here in 1951",
+      "calc": "Census 2011 table A-04 (I), row 'Gandhidham', persons in 2011"
+    },
+    {
+      "id": "citiesin-42",
+      "label": "Shimla",
+      "detail": "Himachal's capital, once the Raj's summer capital",
+      "value": 171640,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "It has South Asia's largest natural ice-skating rink",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=Shimla&oldid=1387418413",
+      "calc": "Census 2011 table A-04 (I), row 'Shimla U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-43",
+      "label": "Darjeeling",
+      "detail": "Tea town in the West Bengal hills",
+      "value": 130399,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "Its toy train is a UNESCO World Heritage Site",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=Darjeeling&oldid=1383657052",
+      "calc": "Census 2011 table A-04 (I), row 'Darjiling U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-44",
+      "label": "Panaji",
+      "detail": "Goa's capital, on the Mandovi river",
+      "value": 114759,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "Two of Goa's main rivers meet at Dona Paula, on its edge",
+      "factSource": "https://en.wikipedia.org/wiki/Panaji",
+      "calc": "Census 2011 table A-04 (I), row 'Panaji U.A', persons in 2011"
+    },
+    {
+      "id": "citiesin-45",
+      "label": "Port Blair",
+      "detail": "Capital of the Andaman and Nicobar Islands",
+      "value": 108058,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "Only 7,789 people lived here in 1951",
+      "calc": "Census 2011 table A-04 (I), row 'Port Blair', persons in 2011"
+    },
+    {
+      "id": "citiesin-46",
+      "label": "Rishikesh",
+      "detail": "Yoga town on the Ganges",
+      "value": 102469,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "Just 2,319 people lived here in 1911",
+      "calc": "Census 2011 table A-04 (I), row 'Rishikesh UA', persons in 2011"
+    },
+    {
+      "id": "citiesin-47",
+      "label": "Gangtok",
+      "detail": "Sikkim's capital",
+      "value": 100286,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42876",
+      "fact": "It has the status of an income-tax-free area",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=Gangtok&oldid=1387441923",
+      "calc": "Census 2011 table A-04 (I), row 'Gangtok', persons in 2011"
+    },
+    {
+      "id": "citiesin-48",
+      "label": "Jaisalmer",
+      "detail": "Golden fort town in the Thar desert",
+      "value": 65471,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42877",
+      "fact": "Only 4,835 people lived here in 1921",
+      "calc": "Census 2011 table A-04 (II), row 'Jaisalmer', persons in 2011"
+    },
+    {
+      "id": "citiesin-49",
+      "label": "Lonavala",
+      "detail": "Hill town between Mumbai and Pune",
+      "value": 57698,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42877",
+      "fact": "Its name comes from words meaning caves and series",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=Lonavala&oldid=1387542139",
+      "calc": "Census 2011 table A-04 (II), row 'Lonavala', persons in 2011"
+    },
+    {
+      "id": "citiesin-50",
+      "label": "Kalimpong",
+      "detail": "Hill town across the Teesta from Darjeeling",
+      "value": 56192,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42877",
+      "fact": "It is known for its cheese, noodles and lollipops",
+      "factSource": "https://en.wikipedia.org/wiki/Kalimpong",
+      "calc": "Census 2011 table A-04 (II), row 'Kalimpong U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-51",
+      "label": "Haflong",
+      "detail": "Hill town in Assam's Dima Hasao district",
+      "value": 43756,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42878",
+      "fact": "The 1941 census found just 1,471 people here",
+      "calc": "Census 2011 table A-04 (III), row 'Haflong', persons in 2011"
+    },
+    {
+      "id": "citiesin-52",
+      "label": "Nainital",
+      "detail": "Lake town in Uttarakhand's Kumaon hills",
+      "value": 42775,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42878",
+      "fact": "Its lake is shaped like an eye",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=Nainital&oldid=1381761677",
+      "calc": "Census 2011 table A-04 (III), row 'Nainital U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-53",
+      "label": "Kodaikanal",
+      "detail": "Hill town in Tamil Nadu's Palani hills",
+      "value": 36501,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42878",
+      "fact": "Its star-shaped lake was made in 1863",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=Kodaikanal&oldid=1387706665",
+      "calc": "Census 2011 table A-04 (III), row 'Kodaikanal', persons in 2011"
+    },
+    {
+      "id": "citiesin-54",
+      "label": "Mussoorie",
+      "detail": "Hill town above Dehradun",
+      "value": 33657,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42878",
+      "fact": "Its name may come from mansur, a shrub that grows there",
+      "factSource": "https://en.wikipedia.org/wiki/Mussoorie",
+      "calc": "Census 2011 table A-04 (III), row 'Mussoori U.A.', persons in 2011"
+    },
+    {
+      "id": "citiesin-55",
+      "label": "Leh",
+      "detail": "Ladakh's main town",
+      "value": 30870,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42878",
+      "fact": "Leh Palace is nine storeys high",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=Leh&oldid=1387781251",
+      "calc": "Census 2011 table A-04 (III), row 'Leh Ladakh', persons in 2011"
+    },
+    {
+      "id": "citiesin-56",
+      "label": "Mount Abu",
+      "detail": "Rajasthan's hill station in the Aravallis",
+      "value": 22943,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42878",
+      "fact": "It gets more rain than any other part of Rajasthan",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=Abu_Raj&oldid=1387656155",
+      "calc": "Census 2011 table A-04 (III), row 'Mount Abu', persons in 2011"
+    },
+    {
+      "id": "citiesin-57",
+      "label": "Kanyakumari",
+      "detail": "Town at India's southern tip",
+      "value": 22453,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42878",
+      "fact": "Its 133 ft Thiruvalluvar statue stands for his 133 chapters",
+      "factSource": "https://en.wikipedia.org/wiki/Kanyakumari",
+      "calc": "Census 2011 table A-04 (III), row 'Kanniyakumari', persons in 2011"
+    },
+    {
+      "id": "citiesin-58",
+      "label": "Ranikhet",
+      "detail": "Cantonment town in the Kumaon hills",
+      "value": 18886,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42879",
+      "fact": "Its golf course is one of the highest in Asia",
+      "factSource": "https://en.wikipedia.org/wiki/Ranikhet",
+      "calc": "Census 2011 table A-04 (IV), row 'Ranikhet', persons in 2011"
+    },
+    {
+      "id": "citiesin-59",
+      "label": "Mahabaleshwar",
+      "detail": "Strawberry hill town in Maharashtra",
+      "value": 13393,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42879",
+      "fact": "The area grows about 85% of India's strawberries",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=Mahabaleshwar&oldid=1387541525",
+      "calc": "Census 2011 table A-04 (IV), row 'Mahabaleshwar', persons in 2011"
+    },
+    {
+      "id": "citiesin-60",
+      "label": "Ziro",
+      "detail": "Valley town of rice fields in Arunachal",
+      "value": 12806,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42879",
+      "fact": "The Apatani people here once wore facial tattoos",
+      "factSource": "https://en.wikipedia.org/wiki/Ziro",
+      "calc": "Census 2011 table A-04 (IV), row 'Ziro', persons in 2011"
+    },
+    {
+      "id": "citiesin-61",
+      "label": "Namchi",
+      "detail": "Hill town in south Sikkim",
+      "value": 12190,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42879",
+      "fact": "Its stadium is named after footballer Baichung Bhutia",
+      "factSource": "https://en.wikipedia.org/wiki/Namchi",
+      "calc": "Census 2011 table A-04 (IV), row 'Namchi', persons in 2011"
+    },
+    {
+      "id": "citiesin-62",
+      "label": "Yercaud",
+      "detail": "Hill town in Tamil Nadu's Shevaroy hills",
+      "value": 11582,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42879",
+      "fact": "In the 1820s a district collector brought in coffee and South African citrus",
+      "factSource": "https://en.wikipedia.org/wiki/Yercaud",
+      "calc": "Census 2011 table A-04 (IV), row 'Yercaud', persons in 2011"
+    },
+    {
+      "id": "citiesin-63",
+      "label": "Kavaratti",
+      "detail": "Capital of the Lakshadweep islands",
+      "value": 11210,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42879",
+      "fact": "The world's first low-temperature desalination plant opened here in 2005",
+      "factSource": "https://en.wikipedia.org/wiki/Kavaratti",
+      "calc": "Census 2011 table A-04 (IV), row 'Kavaratti', persons in 2011"
+    },
+    {
+      "id": "citiesin-64",
+      "label": "Bomdila",
+      "detail": "Hill town in Arunachal's West Kameng district",
+      "value": 8370,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42880",
+      "fact": "Apple orchards and orchid farms ring the town",
+      "factSource": "https://en.wikipedia.org/wiki/Bomdila",
+      "calc": "Census 2011 table A-04 (V), row 'Bomdila', persons in 2011"
+    },
+    {
+      "id": "citiesin-65",
+      "label": "Manali",
+      "detail": "Himachal resort town on the Beas",
+      "value": 8096,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42880",
+      "fact": "Captain A. Banon was one of its first apple growers",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=Manali%2C_Himachal_Pradesh&oldid=1387641456",
+      "calc": "Census 2011 table A-04 (V), row 'Manali', persons in 2011"
+    },
+    {
+      "id": "citiesin-66",
+      "label": "Lansdowne",
+      "detail": "Cantonment town in the Garhwal hills",
+      "value": 5667,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42880",
+      "fact": "It was first called Kaludanda, black hills in Garhwali",
+      "factSource": "https://en.wikipedia.org/wiki/Lansdowne,_India",
+      "calc": "Census 2011 table A-04 (V), row 'Lansdowne', persons in 2011"
+    },
+    {
+      "id": "citiesin-67",
+      "label": "Matheran",
+      "detail": "Hill town near Mumbai",
+      "value": 4393,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42881",
+      "fact": "Private cars are banned from the town",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=Matheran&oldid=1384496408",
+      "calc": "Census 2011 table A-04 (VI), row 'Matheran', persons in 2011"
+    },
+    {
+      "id": "citiesin-68",
+      "label": "Kasauli",
+      "detail": "Cantonment town in the hills above Chandigarh",
+      "value": 3885,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42881",
+      "fact": "Asia's first beer brand is said to have been brewed here",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=Kasauli&oldid=1384863567",
+      "calc": "Census 2011 table A-04 (VI), row 'Kasauli', persons in 2011"
+    },
+    {
+      "id": "citiesin-69",
+      "label": "Gulmarg",
+      "detail": "Kashmir ski resort in a meadow",
+      "value": 1965,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://censusindia.gov.in/nada/index.php/catalog/42881",
+      "fact": "The 2011 census found just 77 households here",
+      "factSource": "https://en.wikipedia.org/w/index.php?title=Gulmarg&oldid=1376751851",
+      "calc": "Census 2011 table A-04 (VI), row 'Gulmarg', persons in 2011"
+    }
+  ]
+}

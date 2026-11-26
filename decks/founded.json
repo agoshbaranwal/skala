@@ -8,6 +8,7 @@
  "format": {
   "kind": "year"
  },
+ "scope": "The founding year each one gives itself",
  "cards": [
   {
    "id": "founded-1",
@@ -828,6 +829,300 @@
     "eu": 2,
     "us": 2
    }
+  },
+  {
+   "id": "founded-61",
+   "label": "The Times of India",
+   "detail": "Indian daily newspaper in English",
+   "value": 1838,
+   "source": "https://en.wikipedia.org/wiki/The_Times_of_India",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It began as The Bombay Times and Journal of Commerce"
+  },
+  {
+   "id": "founded-62",
+   "label": "Dabur",
+   "detail": "Indian maker of Ayurvedic and personal care goods",
+   "value": 1884,
+   "source": "https://en.wikipedia.org/wiki/Dabur",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its name joins 'daktar', meaning doctor, with the founder's name"
+  },
+  {
+   "id": "founded-63",
+   "label": "Britannia",
+   "detail": "Indian biscuit maker behind Good Day and Marie Gold",
+   "value": 1892,
+   "source": "https://en.wikipedia.org/wiki/Britannia_Industries",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It began with ₹295, baking biscuits in a small house in Kolkata"
+  },
+  {
+   "id": "founded-64",
+   "label": "Godrej",
+   "detail": "Indian group known for its locks and safes",
+   "value": 1897,
+   "source": "https://en.wikipedia.org/wiki/Godrej_Group",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It made one of the earliest locks that work without springs"
+  },
+  {
+   "id": "founded-65",
+   "label": "BCCI",
+   "detail": "The body that runs cricket in India",
+   "value": 1928,
+   "source": "https://en.wikipedia.org/wiki/Board_of_Control_for_Cricket_in_India",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It is a private body, not part of the Indian government"
+  },
+  {
+   "id": "founded-66",
+   "label": "Parle",
+   "detail": "Mumbai food company behind Parle-G biscuits",
+   "value": 1929,
+   "source": "https://en.wikipedia.org/wiki/Parle_Products",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Parle-G was named the world's best-selling biscuit brand in 2011"
+  },
+  {
+   "id": "founded-67",
+   "label": "Asian Paints",
+   "detail": "Indian maker of house paints",
+   "value": 1942,
+   "source": "https://en.wikipedia.org/wiki/Asian_Paints",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Four friends started it in a garage in Mumbai"
+  },
+  {
+   "id": "founded-68",
+   "label": "Amul",
+   "detail": "Gujarat dairy cooperative known for its butter",
+   "value": 1946,
+   "source": "https://en.wikipedia.org/wiki/Amul",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its farmers chipped in ₹2 each to fund the 1976 film Manthan"
+  },
+  {
+   "id": "founded-69",
+   "label": "LIC (Life Insurance Corporation)",
+   "detail": "India's state-owned life insurer",
+   "value": 1956,
+   "source": "https://en.wikipedia.org/wiki/Life_Insurance_Corporation",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It was formed by merging over 245 insurers and provident societies"
+  },
+  {
+   "id": "founded-70",
+   "label": "Doordarshan",
+   "detail": "India's public television broadcaster",
+   "value": 1959,
+   "source": "https://en.wikipedia.org/wiki/Doordarshan",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its name means 'far sight', a word for television"
+  },
+  {
+   "id": "founded-71",
+   "label": "Tata Consultancy Services",
+   "detail": "The Tata Group's software and IT arm",
+   "value": 1968,
+   "source": "https://en.wikipedia.org/wiki/Tata_Consultancy_Services",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It sponsors the London, Amsterdam and Toronto marathons"
+  },
+  {
+   "id": "founded-72",
+   "label": "ISRO",
+   "detail": "India's space agency",
+   "value": 1969,
+   "source": "https://en.wikipedia.org/wiki/Indian_Space_Research_Organisation",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "India reached Mars orbit at its first attempt, a world first"
+  },
+  {
+   "id": "founded-73",
+   "label": "Airtel",
+   "detail": "Indian mobile phone network",
+   "value": 1995,
+   "source": "https://en.wikipedia.org/wiki/Bharti_Airtel",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its networks reach 18 countries, even the Channel Islands"
+  },
+  {
+   "id": "founded-74",
+   "label": "IndiGo",
+   "detail": "India's biggest airline",
+   "value": 2005,
+   "source": "https://en.wikipedia.org/wiki/IndiGo",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "In 2015 it ordered 250 jets, then Airbus's biggest single order"
+  },
+  {
+   "id": "founded-75",
+   "label": "Zomato",
+   "detail": "Indian food delivery app",
+   "value": 2008,
+   "source": "https://en.wikipedia.org/wiki/Zomato",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It began as a restaurant-listing website called FoodieBay"
+  },
+  {
+   "id": "founded-76",
+   "label": "Cadbury",
+   "detail": "British chocolate maker behind Dairy Milk",
+   "value": 1824,
+   "source": "https://en.wikipedia.org/wiki/Cadbury",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "John Cadbury began by selling tea, coffee and drinking chocolate"
+  },
+  {
+   "id": "founded-77",
+   "label": "Siemens",
+   "detail": "German engineering giant",
+   "value": 1847,
+   "source": "https://en.wikipedia.org/wiki/Siemens",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "Its first product was a telegraph that pointed a needle at letters"
+  },
+  {
+   "id": "founded-78",
+   "label": "Nokia",
+   "detail": "Finnish company famous for mobile phones",
+   "value": 1865,
+   "source": "https://en.wikipedia.org/wiki/Nokia",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "It began as a pulp mill and is named after a Finnish town"
+  },
+  {
+   "id": "founded-79",
+   "label": "Philips",
+   "detail": "Dutch electronics company",
+   "value": 1891,
+   "source": "https://en.wikipedia.org/wiki/Philips",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "It began by making light bulbs in Eindhoven"
+  },
+  {
+   "id": "founded-80",
+   "label": "Samsung",
+   "detail": "South Korean maker of phones and TVs",
+   "value": 1938,
+   "source": "https://en.wikipedia.org/wiki/Samsung",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "It began as a trading firm selling dried fish and noodles"
+  },
+  {
+   "id": "founded-81",
+   "label": "Puma",
+   "detail": "German sportswear brand with a leaping cat",
+   "value": 1948,
+   "source": "https://en.wikipedia.org/wiki/Puma_(brand)",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Before they split, the Dassler brothers sometimes ran machines by pedal power"
   }
  ]
 }

@@ -1,0 +1,1001 @@
+{
+  "id": "brandsde",
+  "name": "Brands from Germany",
+  "group": "History",
+  "property": "Founded",
+  "top": "Newest",
+  "bottom": "Oldest",
+  "format": {
+    "kind": "year"
+  },
+  "scope": "The company's own founding year",
+  "only": [
+    "de",
+    "at",
+    "ch"
+  ],
+  "daily": false,
+  "added": "2026-11-26",
+  "cards": [
+    {
+      "id": "brandsde-1",
+      "label": "Merck",
+      "detail": "Darmstadt maker of medicines and chemicals",
+      "value": 1668,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/wiki/Merck_Group",
+      "fact": "It's the world's oldest chemical and drug company still operating"
+    },
+    {
+      "id": "brandsde-2",
+      "label": "Gaggenau",
+      "detail": "Maker of luxury kitchen appliances",
+      "value": 1683,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Gaggenau_Hausger%C3%A4te",
+      "fact": "Its roots are in a Black Forest hammer mill that forged hammers and nails"
+    },
+    {
+      "id": "brandsde-3",
+      "label": "Dallmayr",
+      "detail": "Munich delicatessen and coffee brand",
+      "value": 1700,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Dallmayr",
+      "fact": "It once held no fewer than 15 royal purveyor titles"
+    },
+    {
+      "id": "brandsde-4",
+      "label": "Meissen porcelain",
+      "detail": "Fine china from a town near Dresden",
+      "value": 1710,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Meissen_porcelain",
+      "fact": "Its crossed-swords mark of 1720 is said to be one of the oldest trademarks"
+    },
+    {
+      "id": "brandsde-5",
+      "label": "Zwilling",
+      "detail": "Solingen maker of knives and cookware",
+      "value": 1731,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Zwilling_J._A._Henckels",
+      "fact": "Its twin logo makes it one of the earliest trademarked companies"
+    },
+    {
+      "id": "brandsde-6",
+      "label": "Villeroy & Boch",
+      "detail": "Tableware and bathroom ceramics from the Saar",
+      "value": 1748,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Villeroy_%26_Boch",
+      "fact": "Its headquarters are in a former abbey in Mettlach"
+    },
+    {
+      "id": "brandsde-7",
+      "label": "Faber-Castell",
+      "detail": "Pencil maker from Stein, near Nuremberg",
+      "value": 1761,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Faber-Castell",
+      "fact": "It makes about 2 billion pencils a year, in over 120 colours"
+    },
+    {
+      "id": "brandsde-8",
+      "label": "Birkenstock",
+      "detail": "Sandals with a cork footbed",
+      "value": 1774,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://en.wikipedia.org/wiki/Birkenstock",
+      "fact": "Its most popular sandal, the Arizona, came out in 1973"
+    },
+    {
+      "id": "brandsde-9",
+      "label": "Schöffel",
+      "detail": "Outdoor clothing from Schwabmünchen",
+      "value": 1804,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://de.wikipedia.org/wiki/Sch%C3%B6ffel_(Unternehmen)",
+      "fact": "The founder started out selling socks and nightcaps from town to town"
+    },
+    {
+      "id": "brandsde-10",
+      "label": "Niederegger",
+      "detail": "Marzipan maker from Lübeck",
+      "value": 1806,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/J._G._Niederegger_GmbH_%26_Co._KG",
+      "fact": "Its marzipan counts as 100% marzipan, with much less sugar than most"
+    },
+    {
+      "id": "brandsde-11",
+      "label": "Kosmos",
+      "detail": "Stuttgart publisher of board games and books",
+      "value": 1822,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Kosmos_(publisher)",
+      "fact": "Catan is among the games it publishes"
+    },
+    {
+      "id": "brandsde-12",
+      "label": "Rügenwalder Mühle",
+      "detail": "Sausage and deli maker from Bad Zwischenahn",
+      "value": 1834,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://de.wikipedia.org/wiki/R%C3%BCgenwalder_M%C3%BChle",
+      "fact": "In July 2020 its meat-free products first outsold its sausages"
+    },
+    {
+      "id": "brandsde-13",
+      "label": "Knorr",
+      "detail": "Soups and stock cubes from Heilbronn",
+      "value": 1838,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/wiki/Knorr_(brand)",
+      "fact": "Its dried soups went on sale across Europe in 1873"
+    },
+    {
+      "id": "brandsde-14",
+      "label": "Zeiss",
+      "detail": "Optics maker founded in Jena",
+      "value": 1846,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Carl_Zeiss_AG",
+      "fact": "Kubrick filmed Barry Lyndon with lenses Zeiss made for NASA's Moon programme"
+    },
+    {
+      "id": "brandsde-15",
+      "label": "Siemens",
+      "detail": "Munich engineering giant",
+      "value": 1847,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/wiki/Siemens",
+      "fact": "It began with a telegraph that pointed at letters instead of using Morse"
+    },
+    {
+      "id": "brandsde-16",
+      "label": "Hohner",
+      "detail": "Harmonica and accordion maker from Trossingen",
+      "value": 1857,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Hohner",
+      "fact": "Matthias Hohner built the largest harmonica factory in the world"
+    },
+    {
+      "id": "brandsde-17",
+      "label": "Märklin",
+      "detail": "Model railway maker from Göppingen",
+      "value": 1859,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/M%C3%A4rklin",
+      "fact": "In 1891 it set standard track gauges for toy trains"
+    },
+    {
+      "id": "brandsde-18",
+      "label": "Junghans",
+      "detail": "Watch maker from Schramberg, Black Forest",
+      "value": 1861,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Junghans",
+      "fact": "In 1903 it was the largest watch factory in the world"
+    },
+    {
+      "id": "brandsde-19",
+      "label": "Opel",
+      "detail": "Carmaker from Rüsselsheim",
+      "value": 1862,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Opel",
+      "fact": "Adam Opel started out making sewing machines, then bicycles"
+    },
+    {
+      "id": "brandsde-20",
+      "label": "Bayer",
+      "detail": "Leverkusen maker of medicines and crop science",
+      "value": 1863,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/wiki/Bayer",
+      "fact": "It began as a dye factory; Aspirin came in 1899"
+    },
+    {
+      "id": "brandsde-21",
+      "label": "Deutz",
+      "detail": "Cologne engine maker co-founded by Nicolaus Otto",
+      "value": 1864,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Deutz_AG",
+      "fact": "Gottlieb Daimler and Wilhelm Maybach both worked for it in the 1870s"
+    },
+    {
+      "id": "brandsde-22",
+      "label": "Voith",
+      "detail": "Heidenheim maker of paper machines and turbines",
+      "value": 1867,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Voith",
+      "fact": "Its equipment works in the Itaipú and Three Gorges dams"
+    },
+    {
+      "id": "brandsde-23",
+      "label": "Henkel",
+      "detail": "Düsseldorf maker of Persil and Schwarzkopf",
+      "value": 1876,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Henkel",
+      "fact": "Its Pritt was the world's first glue stick, in 1969"
+    },
+    {
+      "id": "brandsde-24",
+      "label": "Rosenthal",
+      "detail": "Porcelain maker from Selb, Bavaria",
+      "value": 1879,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Rosenthal_(company)",
+      "fact": "Walter Gropius designed its TAC tea service"
+    },
+    {
+      "id": "brandsde-25",
+      "label": "Steiff",
+      "detail": "Maker of teddy bears with a button in the ear",
+      "value": 1880,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Steiff",
+      "fact": "It began with fabric elephants sold as pincushions"
+    },
+    {
+      "id": "brandsde-26",
+      "label": "Teekanne",
+      "detail": "Tea brand founded in Dresden",
+      "value": 1882,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Teekanne",
+      "fact": "An employee built the world's first tea bag packing machine in 1929"
+    },
+    {
+      "id": "brandsde-27",
+      "label": "Ravensburger",
+      "detail": "Puzzles and games from Ravensburg",
+      "value": 1883,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/wiki/Ravensburger",
+      "fact": "Its first board game, in 1884, was Journey Around the World"
+    },
+    {
+      "id": "brandsde-28",
+      "label": "Schott",
+      "detail": "Specialty glass maker founded in Jena",
+      "value": 1884,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Schott_AG",
+      "fact": "Its glass-ceramic sits in many cooktops under the name Ceran"
+    },
+    {
+      "id": "brandsde-29",
+      "label": "Bosch",
+      "detail": "Maker of tools and car parts, from Stuttgart",
+      "value": 1886,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/wiki/Robert_Bosch_GmbH",
+      "fact": "About 94% of it is owned by a charity, the Robert Bosch Stiftung"
+    },
+    {
+      "id": "brandsde-30",
+      "label": "Bahlsen",
+      "detail": "Hanover maker of the Leibniz butter biscuit",
+      "value": 1889,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Bahlsen",
+      "fact": "Bahlsen turned the English word 'cakes' into the German 'Keks'"
+    },
+    {
+      "id": "brandsde-31",
+      "label": "Dr. Oetker",
+      "detail": "Bielefeld maker of baking mixes and pizza",
+      "value": 1891,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Dr._Oetker",
+      "fact": "Its first product, Backin, was a measured packet of baking powder"
+    },
+    {
+      "id": "brandsde-32",
+      "label": "Rimowa",
+      "detail": "Cologne maker of grooved aluminium suitcases",
+      "value": 1898,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Rimowa",
+      "fact": "The name stands for Richard Morszeck Warenzeichen, or trademark"
+    },
+    {
+      "id": "brandsde-33",
+      "label": "Miele",
+      "detail": "Gütersloh maker of washing machines",
+      "value": 1899,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Miele",
+      "fact": "Its first products included a butter churn and a cream separator"
+    },
+    {
+      "id": "brandsde-34",
+      "label": "Webasto",
+      "detail": "Bavarian maker of car sunroofs and heaters",
+      "value": 1901,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Webasto",
+      "fact": "It started out making bicycle spokes"
+    },
+    {
+      "id": "brandsde-35",
+      "label": "Montblanc",
+      "detail": "Hamburg maker of luxury pens",
+      "value": 1906,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/wiki/Montblanc_(company)",
+      "fact": "Its white star shows the snowcap of Mont Blanc seen from above"
+    },
+    {
+      "id": "brandsde-36",
+      "label": "Melitta",
+      "detail": "Coffee filter maker from Minden",
+      "value": 1908,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/wiki/Melitta",
+      "fact": "Melitta Bentz invented the coffee filter and set up her firm that year"
+    },
+    {
+      "id": "brandsde-37",
+      "label": "Audi",
+      "detail": "Ingolstadt carmaker with four rings",
+      "value": 1909,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://en.wikipedia.org/wiki/Audi",
+      "fact": "Horch means 'listen' in German; Audi is the same word in Latin"
+    },
+    {
+      "id": "brandsde-38",
+      "label": "Ritter Sport",
+      "detail": "Square chocolate bars from Waldenbuch",
+      "value": 1912,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Ritter_Sport",
+      "fact": "The square bar came in 1932, sized to fit a sports jacket pocket"
+    },
+    {
+      "id": "brandsde-39",
+      "label": "ZF Friedrichshafen",
+      "detail": "Maker of gearboxes and car parts",
+      "value": 1915,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/ZF_Friedrichshafen",
+      "fact": "It was set up to make gears for Zeppelin airships"
+    },
+    {
+      "id": "brandsde-40",
+      "label": "BMW",
+      "detail": "Munich maker of cars and motorbikes",
+      "value": 1916,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://en.wikipedia.org/wiki/BMW",
+      "fact": "Its first products were aircraft engines, but its logo isn't a propeller"
+    },
+    {
+      "id": "brandsde-41",
+      "label": "Haribo",
+      "detail": "Maker of Goldbears gummy sweets",
+      "value": 1920,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/wiki/Haribo",
+      "fact": "The name stands for HAns RIegel BOnn; gummy bears followed in 1922"
+    },
+    {
+      "id": "brandsde-42",
+      "label": "Braun",
+      "detail": "Maker of shavers and kitchen gadgets",
+      "value": 1921,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/wiki/Braun_(company)",
+      "fact": "Its designer Dieter Rams shaped the thinking of Apple's Jobs and Jony Ive"
+    },
+    {
+      "id": "brandsde-43",
+      "label": "Loewe",
+      "detail": "TV maker from Kronach in Franconia",
+      "value": 1923,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://de.wikipedia.org/wiki/Loewe_(Unternehmen)",
+      "fact": "Its 1926 triple valve was one of the first integrated circuits"
+    },
+    {
+      "id": "brandsde-44",
+      "label": "Hugo Boss",
+      "detail": "Fashion house from Metzingen",
+      "value": 1924,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://en.wikipedia.org/wiki/Hugo_Boss",
+      "fact": "It first made everyday clothing, such as work wear and raincoats"
+    },
+    {
+      "id": "brandsde-45",
+      "label": "Stihl",
+      "detail": "Chainsaw maker from Waiblingen",
+      "value": 1926,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/wiki/Stihl",
+      "fact": "Andreas Stihl's first chainsaw was electric and weighed about 48 kg"
+    },
+    {
+      "id": "brandsde-46",
+      "label": "Rewe",
+      "detail": "Cologne supermarket group",
+      "value": 1927,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Rewe_Group",
+      "fact": "Its name is short for Revisionsverband der Westkauf-Genossenschaften"
+    },
+    {
+      "id": "brandsde-47",
+      "label": "Lamy",
+      "detail": "Heidelberg maker of fountain pens",
+      "value": 1930,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Lamy",
+      "fact": "Its Safari pen was first meant for school students"
+    },
+    {
+      "id": "brandsde-48",
+      "label": "Porsche",
+      "detail": "Stuttgart maker of sports cars",
+      "value": 1931,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://en.wikipedia.org/wiki/Porsche",
+      "fact": "It began as a design office; its first own car came in 1948"
+    },
+    {
+      "id": "brandsde-49",
+      "label": "Sennheiser",
+      "detail": "Headphone and microphone maker",
+      "value": 1945,
+      "known": 2,
+      "kr": {
+        "in": 2,
+        "eu": 2,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/wiki/Sennheiser",
+      "fact": "In 1968 it brought out the world's first open-back headphones"
+    },
+    {
+      "id": "brandsde-50",
+      "label": "Puma",
+      "detail": "Sportswear brand from Herzogenaurach",
+      "value": 1948,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://en.wikipedia.org/wiki/Puma_(brand)",
+      "fact": "It was first registered as Ruda, after its founder Rudolf Dassler"
+    },
+    {
+      "id": "brandsde-51",
+      "label": "Adidas",
+      "detail": "Sportswear brand with three stripes",
+      "value": 1949,
+      "known": 1,
+      "kr": {
+        "in": 1,
+        "eu": 1,
+        "us": 1
+      },
+      "source": "https://en.wikipedia.org/wiki/Adidas",
+      "fact": "Named after its founder, Adi Dassler; it owns 8.33% of Bayern Munich"
+    },
+    {
+      "id": "brandsde-52",
+      "label": "Katjes",
+      "detail": "Liquorice and sweets from Emmerich",
+      "value": 1950,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://de.wikipedia.org/wiki/Katjes",
+      "fact": "Its name is Dutch for kitten, after a cat-shaped liquorice"
+    },
+    {
+      "id": "brandsde-53",
+      "label": "Gardena",
+      "detail": "Ulm maker of garden hoses and tools",
+      "value": 1961,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Gardena_(company)",
+      "fact": "Its plug-in hose system, the Original Gardena System, came in 1968"
+    },
+    {
+      "id": "brandsde-54",
+      "label": "Käthe Wohlfahrt",
+      "detail": "Christmas shop with its main store in Rothenburg",
+      "value": 1964,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/K%C3%A4the_Wohlfahrt",
+      "fact": "Its shops sell Christmas decorations all year round"
+    },
+    {
+      "id": "brandsde-55",
+      "label": "Brita",
+      "detail": "Water filter maker from Taunusstein",
+      "value": 1966,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 1
+      },
+      "source": "https://en.wikipedia.org/wiki/Brita_(company)",
+      "fact": "Founder Heinz Hankammer named it after his daughter"
+    },
+    {
+      "id": "brandsde-56",
+      "label": "Jil Sander",
+      "detail": "Hamburg fashion house",
+      "value": 1968,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Jil_Sander",
+      "fact": "Its founder, called the Queen of Less, began with her mother's sewing machine"
+    },
+    {
+      "id": "brandsde-57",
+      "label": "OBI",
+      "detail": "DIY and garden store chain",
+      "value": 1970,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Obi_(store)",
+      "fact": "The name comes from the French way of saying 'hobby'"
+    },
+    {
+      "id": "brandsde-58",
+      "label": "SAP",
+      "detail": "Business software maker from Walldorf",
+      "value": 1972,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/wiki/SAP",
+      "fact": "Five ex-IBM engineers founded it; in 2025 it was Europe's most valuable firm"
+    },
+    {
+      "id": "brandsde-59",
+      "label": "dm-drogerie markt",
+      "detail": "Drugstore chain from Karlsruhe",
+      "value": 1973,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Dm-drogerie_markt",
+      "fact": "Its founder said staff well-being matters more than profits"
+    },
+    {
+      "id": "brandsde-60",
+      "label": "Herrenknecht",
+      "detail": "Maker of giant tunnel boring machines",
+      "value": 1975,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Herrenknecht",
+      "fact": "Its machines bored the Gotthard Base Tunnel"
+    },
+    {
+      "id": "brandsde-61",
+      "label": "MediaMarkt",
+      "detail": "Electronics store chain",
+      "value": 1979,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/MediaMarkt",
+      "fact": "Its slogan 'Ich bin doch nicht blöd' means 'I'm not stupid'"
+    },
+    {
+      "id": "brandsde-62",
+      "label": "AVM",
+      "detail": "Berlin maker of the FRITZ!Box router",
+      "value": 1986,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/AVM_GmbH",
+      "fact": "It has around half of Germany's market for home routers"
+    },
+    {
+      "id": "brandsde-63",
+      "label": "Fressnapf",
+      "detail": "Pet supplies store chain",
+      "value": 1990,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Fressnapf",
+      "fact": "The founder was 24 when he opened the first shop in Erkelenz"
+    },
+    {
+      "id": "brandsde-64",
+      "label": "Check24",
+      "detail": "Comparison site for prices and insurance",
+      "value": 1999,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://de.wikipedia.org/wiki/Check24",
+      "fact": "It started out comparing car insurance online"
+    },
+    {
+      "id": "brandsde-65",
+      "label": "Trivago",
+      "detail": "Hotel price comparison site",
+      "value": 2005,
+      "known": 1,
+      "kr": {
+        "in": 2,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/wiki/Trivago",
+      "fact": "Its founders built Germany's first hotel search engine"
+    },
+    {
+      "id": "brandsde-66",
+      "label": "Zalando",
+      "detail": "Berlin online shop for fashion and shoes",
+      "value": 2008,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Zalando",
+      "fact": "Its name comes from zapatos, the Spanish word for shoes"
+    },
+    {
+      "id": "brandsde-67",
+      "label": "Ecosia",
+      "detail": "Berlin search engine",
+      "value": 2009,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Ecosia",
+      "fact": "It spends 80% of its profits on planting trees"
+    },
+    {
+      "id": "brandsde-68",
+      "label": "FlixBus",
+      "detail": "Long-distance coach network from Munich",
+      "value": 2011,
+      "known": 1,
+      "kr": {
+        "in": 3,
+        "eu": 1,
+        "us": 2
+      },
+      "source": "https://en.wikipedia.org/wiki/FlixBus",
+      "fact": "Its first three routes, all in Bavaria, opened in February 2013"
+    },
+    {
+      "id": "brandsde-69",
+      "label": "N26",
+      "detail": "Berlin mobile bank",
+      "value": 2013,
+      "known": 2,
+      "kr": {
+        "in": 3,
+        "eu": 2,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/N26",
+      "fact": "It began as Papayer GmbH and was renamed Number26 in 2014"
+    },
+    {
+      "id": "brandsde-70",
+      "label": "Personio",
+      "detail": "Munich maker of HR software for small firms",
+      "value": 2015,
+      "known": 3,
+      "kr": {
+        "in": 3,
+        "eu": 3,
+        "us": 3
+      },
+      "source": "https://en.wikipedia.org/wiki/Personio",
+      "fact": "It became a unicorn in 2021, valued at $1.7 billion"
+    }
+  ]
+}

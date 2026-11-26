@@ -56,26 +56,63 @@
     const s = Math.abs(seconds);
     const sign = seconds < 0 ? "-" : "";
     if (s >= 86400) return sign + trim(s / 86400, sig) + (s / 86400 === 1 ? " day" : " days");
-    if (s >= 3600) {
-      const h = Math.floor(s / 3600);
-      const m = Math.round((s - h * 3600) / 60);
+    // Rounded first, then split (Round 26: 7,170 s showed as "1 hr 60 min").
+    if (s >= 3600 - 30) {
+      const tm = Math.round(s / 60), h = Math.floor(tm / 60), m = tm % 60;
       return sign + h + " hr" + (m ? " " + m + " min" : "");
     }
-    if (s >= 60) {
-      const m = Math.floor(s / 60);
-      const r = Math.round(s - m * 60);
+    if (s >= 60 - 0.5) {
+      const ts = Math.round(s), m = Math.floor(ts / 60), r = ts % 60;
       return sign + m + " min" + (r ? " " + r + " sec" : "");
     }
     return sign + trim(s, sig) + " sec";
   }
 
-  /* fmt: { kind: "number" | "year" | "duration" | "mass" | "distance" | "crore",
-   *        prefix, suffix, sig (3), compactFrom (1000; Infinity = never),
+  /* fmt: { kind: "number" | "year" | "duration" | "mass" | "distance" | "crore" | "inr",
+   *        prefix, suffix, currency ("USD" | "EUR" | "GBP" | "INR"), sig (3), compactFrom (1000; Infinity = never),
    *        base ("seconds" | "minutes", for duration), one (suffix for exactly 1) } */
   let local = null; // set by src/i18n.js when the player's language isn't English
   function setLocale(fn) { local = fn; }
+  const SIGN = { USD: "$", EUR: "\u20AC", GBP: "\u00A3", INR: "\u20B9" };
+  /* Rupees the way Indian price lists and papers write them (Round 26 research): full rupees below a lakh, then lakh,
+   * crore and lakh crore. Outside India (api.indianMoney false), the same rupees in millions and billions. */
+  function inr(v, sig) {
+    if (api.indianMoney === false) return "\u20B9" + compact(v, sig, 1e6);
+    const a = Math.abs(v), n = (x) => Number(x.toPrecision(sig)).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    if (a < 1e5) return "\u20B9" + Math.round(v).toLocaleString("en-IN");
+    if (a < 1e7) return "\u20B9" + n(v / 1e5) + " lakh";
+    if (a < 1e12) return "\u20B9" + n(v / 1e7) + " crore";
+    return "\u20B9" + n(v / 1e12) + " lakh crore";
+  }
+  /* The US sees feet, miles, pounds, mph and \u00B0F; the UK miles for distances and mph (Round 26: "Any amount should be
+   * comparable"). Only what is shown changes: one value is stored, and a fixed factor never changes an order. */
+  function imperial(v, f, units) {
+    const s = f.suffix, k = f.kind, us = units === "us";
+    if (k === "distance") {
+      if (us && Math.abs(v) < 1.609344) return { v: v * 3280.84, f: { suffix: " ft", sig: f.sig, compactFrom: null } };
+      if (!us && Math.abs(v) < 1) return null;
+      return { v: v * 0.621371, f: { suffix: " mi", sig: f.sig, compactFrom: f.compactFrom || 1e6 } };
+    }
+    if (s === " km/h") return { v: v * 0.621371, f: Object.assign({}, f, { suffix: " mph" }) };
+    if (!us) return null;
+    if (k === "mass") {
+      const lb = v * 2.20462;
+      if (Math.abs(lb) < 1) return { v: lb * 16, f: { suffix: " oz", sig: f.sig, compactFrom: null } };
+      if (Math.abs(lb) < 10000) return { v: lb, f: { suffix: " lb", sig: f.sig, compactFrom: null } };
+      return { v: lb / 2000, f: { suffix: " tons", sig: f.sig, compactFrom: f.compactFrom || 1e6 } };
+    }
+    if (s === " m") return { v: v * 3.28084, f: Object.assign({}, f, { suffix: " ft" }) };
+    if (s === " km\u00B2") return { v: v * 0.386102, f: Object.assign({}, f, { suffix: " sq mi" }) };
+    if (s === "\u00B0C" || s === " \u00B0C") return { v: v * 1.8 + 32, f: Object.assign({}, f, { suffix: "\u00B0F" }) };
+    return null;
+  }
   function format(v, fmt) {
+    if (api.units && fmt && fmt.kind !== "year") { const c = imperial(v, fmt, api.units); if (c) { v = c.v; fmt = c.f; } }
     if (local) return local(v, fmt);
+    return base(v, fmt);
+  }
+  // The English, metric way: what the checks and the deal compare, so every phone deals a shared game alike.
+  function base(v, fmt) {
     const f = fmt || {};
     const sig = f.sig || 3;
     switch (f.kind) {
@@ -92,17 +129,25 @@
       case "distance":
         if (Math.abs(v) < 1) return plain(v * 1000, sig) + " m";
         return compact(v, sig, f.compactFrom || 1e6) + " km";
+      case "inr":
+        return inr(v, sig);
       case "crore": // Indian money in crore of rupees (10 million each), the way Indian papers write it: "₹1,852 crore";
         // outside India (api.indianMoney false) the same rupees in millions and billions: "₹18.5B" (13 Nov 2026)
         if (api.indianMoney === false) return "\u20B9" + compact(v * 1e7, sig, 1e6);
         return "\u20B9" + compact(v, sig, Infinity) + " crore";
       default: {
-        if (v === 1 && f.one) return (f.prefix || "") + "1" + f.one;
+        // An Indian category's counts the way Indian papers write them (Round 26 research): 1,965 · 4.5 lakh · 1.84 crore.
+        if (f.indian && api.indianMoney !== false && !f.currency) {
+          const a = Math.abs(v), n = (x) => Number(x.toPrecision(sig)).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+          return a < 1e5 ? Math.round(v).toLocaleString("en-IN") + (f.suffix || "") : a < 1e7 ? n(v / 1e5) + " lakh" + (f.suffix || "") : n(v / 1e7) + " crore" + (f.suffix || "");
+        }
+        const pre = f.currency ? SIGN[f.currency] || "" : f.prefix || "";
+        if (v === 1 && f.one) return pre + "1" + f.one;
         const from = f.compactFrom === undefined ? 1000 : f.compactFrom === null ? Infinity : f.compactFrom;
         let body = compact(v, sig, from);
-        if (f.prefix === "$" && /^-?\d+\.\d$/.test(body)) body += "0"; // money: $11.30, never $11.3
+        if ((f.currency || f.prefix === "$") && /^-?\d+\.\d$/.test(body)) body += "0"; // money: $11.30, never $11.3
         const neg = body.startsWith("-");
-        return (neg ? "-" : "") + (f.prefix || "") + (neg ? body.slice(1) : body) + (f.suffix || "");
+        return (neg ? "-" : "") + pre + (neg ? body.slice(1) : body) + (f.suffix || "");
       }
     }
   }
@@ -172,14 +217,32 @@
       if (typeof c.value !== "number" || !isFinite(c.value)) { problems.push(c.id + ": value is not a number"); continue; }
       if (c.known !== undefined && ![1, 2, 3].includes(c.known)) problems.push(c.id + ": known must be 1, 2 or 3");
       const text = String(c.label || "") + " " + String(c.detail || "");
-      const display = format(c.value, deck.format);
+      const display = base(c.value, deck.format);
       // The card must not give its own answer away.
       if (text.includes(String(c.value)) || text.includes(display)) problems.push(c.id + " (" + who + "): gives its value away");
-      if (shown.has(display)) problems.push(who + " and " + shown.get(display) + " both show " + display);
-      else shown.set(display, who);
+      // Two tiles may show the same number only when they belong to different regions (Round 26: Malgudi Days and The
+      // Little Prince are both 1943); a game never deals two tiles that show the same number (tooClose).
+      // A built deck (kn, no kr) was checked from its source by the build; the game never deals the two together.
+      const twin = shown.get(display), built = c.kn || (twin && twin.c.kn);
+      if (twin && !built && !(homeOf(c) && homeOf(twin.c) && homeOf(c) !== homeOf(twin.c))) problems.push(who + " and " + twin.who + " both show " + display);
+      else if (!twin) shown.set(display, { who: who, c: c });
     }
     if (deck.cards.length < MIN_CARDS) problems.push("only " + deck.cards.length + " cards (at least " + MIN_CARDS + ")");
     return problems;
+  }
+
+  // Where a card is best known (Round 26): the regions that rate it 1 (or, without a rating, nowhere in particular).
+  const REGIONS = ["in", "eu", "us"];
+  function homeOf(c) {
+    if (!c.kr) return "";
+    const lo = Math.min(c.kr.in, c.kr.eu, c.kr.us);
+    return REGIONS.filter((r) => c.kr[r] === lo).join(",");
+  }
+  /* A tile a region hardly knows and another knows well isn't dealt there (Round 26, his words: "If someone opens in
+   * India, they should see more Indian content and no content specific to Europe"). The build ships it as 9 in kn. */
+  function notHere(c, r) {
+    if (!c.kr || c.kr[r] !== 3) return false;
+    return REGIONS.some((o) => o !== r && c.kr[o] === 1);
   }
 
   // ---- a game ------------------------------------------------------------
@@ -199,7 +262,8 @@
     const region = REGION_AT[o.region] !== undefined ? o.region : null;
     // A deck too small to split at this level is dealt whole.
     const eligible = deck.cards.filter((c) => knownIn(c, region) <= def.known);
-    const cards = eligible.length >= MIN_POOL ? eligible : deck.cards;
+    const dealable = deck.cards.filter((c) => knownIn(c, region) < 9); // 9: another region's own tile
+    const cards = eligible.length >= MIN_POOL ? eligible : dealable.length >= MIN_POOL ? dealable : deck.cards;
     const sorted = cards.slice().sort((a, b) => a.value - b.value || (a.id < b.id ? -1 : 1));
     const rank = new Map(sorted.map((c, i) => [c.id, i]));
     const g = {
@@ -217,6 +281,9 @@
       hand: null,
       level: level,
       region: region,
+      // No two tiles in one game show the same number or sit closer than the deck's gap (1% unless it says): a coin flip
+      // isn't a question. Off only for the days of today's puzzle dealt before it existed (their tiles never change).
+      gap: o.gap === false ? 0 : deck.gap || 0.01,
       spread: def.spread,
       mix: def.mix,
       lives: o.lives > 0 ? Math.min(o.lives, def.lives) : def.lives, // a World Tour carries its hearts between stops
@@ -243,16 +310,19 @@
     const b = g.rand();
     const p = g.rand();
     const m = g.rand();
-    const left = g.sorted.filter((c) => !g.used.has(c.id));
-    if (!left.length) return null;
+    const all = g.sorted.filter((c) => !g.used.has(c.id));
+    if (!all.length) return null;
     // A set order comes first. Ids this level doesn't hold are passed over.
     while (g.order.length) {
-      const id = g.order.shift(), set = left.find((c) => c.id === id);
+      const id = g.order.shift(), set = all.find((c) => c.id === id);
       if (set) { g.used.add(id); return set; }
     }
+    const left = all;
+    // Within whatever is chosen from, a tile too close to one already dealt goes only when nothing else is left.
+    const fair = (list) => { if (!g.gap) return list; const ok = list.filter((c) => !tooClose(g, c)); return ok.length ? ok : list; };
     // A tile missed before comes back now and then, but never as the free first tile.
     if (g.due.size && g.line.length && b < DUE_CHANCE) {
-      const back = left.filter((c) => g.due.has(c.id));
+      const back = fair(left.filter((c) => g.due.has(c.id)));
       if (back.length) {
         const card = back[Math.min(back.length - 1, Math.floor(p * back.length))];
         g.used.add(card.id);
@@ -263,7 +333,7 @@
     // once those run out, any tile will do.
     // (A tile waiting to come back isn't given away as the free first tile.)
     const fresh = left.filter((c) => !g.avoid.has(c.id) && (g.line.length || !g.due.has(c.id)));
-    const unseen = fresh.length ? fresh : left;
+    const unseen = fair(fresh.length ? fresh : left);
     // Which familiarity to draw this time; if none of it is left, any will do.
     let want = g.mix[g.mix.length - 1][0];
     for (let i = 0, sum = 0; i < g.mix.length; i++) {
@@ -297,6 +367,29 @@
     const card = cands[Math.min(cands.length - 1, Math.floor(p * cands.length))];
     g.used.add(card.id);
     return card;
+  }
+
+  // Would this tile sit too close to one already in the game? The same number shown, or (for amounts, not years) closer
+  // than the deck's gap.
+  function closeTo(deck, a, b, gap) {
+    const fmt = deck.format, g = gap === undefined ? deck.gap || 0.01 : gap;
+    if (base(a.value, fmt) === base(b.value, fmt)) return true;
+    return !(fmt && fmt.kind === "year") && Math.abs(a.value - b.value) < g * Math.max(Math.abs(a.value), Math.abs(b.value));
+  }
+  // The line is kept in true order, and a shown number rises with the value, so only a tile's two neighbours on the line
+  // (and the tile in hand) can be too close. Each tile's shown number is worked out once per game.
+  function tooClose(g, c) {
+    const line = g.line;
+    let lo = 0, hi = line.length;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (line[m].card.value < c.value) lo = m + 1; else hi = m; }
+    const near = (x) => x !== c && nearIn(g, x, c);
+    return (lo > 0 && near(line[lo - 1].card)) || (lo < line.length && near(line[lo].card)) || (!!g.hand && near(g.hand));
+  }
+  function nearIn(g, a, b) {
+    const fmt = g.deck.format, shown = g.shown || (g.shown = new Map());
+    const sa = shown.get(a) || (shown.set(a, base(a.value, fmt)), shown.get(a)), sb = shown.get(b) || (shown.set(b, base(b.value, fmt)), shown.get(b));
+    if (sa === sb) return true;
+    return !(fmt && fmt.kind === "year") && Math.abs(a.value - b.value) < g.gap * Math.max(Math.abs(a.value), Math.abs(b.value));
   }
 
   function deal(g) {
@@ -433,8 +526,8 @@
    * event). On these dates today's puzzle is the category the day is about, for everyone. Only dates still to come are ever
    * added, so a day already played never changes. One line per date: "YYYY-MM-DD": "category id". */
   const EVENT_DAYS = {
-    "2026-12-25": "boxoffice",   // Christmas: the films everyone is watching
-    "2026-12-26": "cricketruns"  // the Boxing Day Test
+    "2026-12-25": "boxoffice"    // Christmas: the films everyone is watching
+    // Boxing Day was the cricket Test until Round 26: cricket now shows only where it's played, and today's puzzle is for everyone
   };
   function dailyDeck(decks, day) {
     // A fan pack's categories (IPL, Bollywood, K-pop) are for their fans, never everyone's Today's puzzle: "daily": false.
@@ -445,8 +538,8 @@
 
   const api = {
     LIVES, LEVELS, MIN_CARDS,
-    format, setLocale, rng, hash, utcDay, dayNumber, dailyDeck, msToNextDay,
-    checkDeck, createGame, place, skip, hint, closestCall, slotsFor, knownIn
+    format, base, setLocale, rng, hash, utcDay, dayNumber, dailyDeck, msToNextDay,
+    checkDeck, createGame, place, skip, hint, closestCall, slotsFor, knownIn, notHere, homeOf, closeTo
   };
   root.RankUpEngine = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

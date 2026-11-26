@@ -6,6 +6,9 @@ import vm from "node:vm";
 import zlib from "node:zlib";
 import { createHash } from "node:crypto";
 import { transformSync } from "esbuild";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const E = require("../src/engine.js"), P = require("../src/places.js");
 
 const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(1) + " KB (" + (zlib.gzipSync(s).length / 1024).toFixed(1) + " KB gzipped)";
 const banner = "/*! Skala — put things in order. (c) Agosh Baranwal. */\n";
@@ -21,7 +24,7 @@ const langs = fs.existsSync("i18n") ? fs.readdirSync("i18n").filter((f) => /^[a-
 const langFiles = Object.fromEntries(langs.map((f) => [f.slice(0, 2), JSON.stringify(JSON.parse(fs.readFileSync("i18n/" + f, "utf8")))]));
 const langStamp = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);
 
-const jsSource = banner + ["src/engine.js", "src/native.js", "src/icons.js", "src/art.js", "src/i18n.js", "src/ui.js", "src/flame.js", "src/more.js", "src/friends.js", "src/party.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n")
+const jsSource = banner + ["src/engine.js", "src/places.js", "src/native.js", "src/icons.js", "src/art.js", "src/i18n.js", "src/ui.js", "src/flame.js", "src/more.js", "src/friends.js", "src/party.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n")
   .replace('"__LANG_STAMPS__"', JSON.stringify(Object.fromEntries(Object.entries(langFiles).map(([c, t]) => [c, langStamp(t)]))));
 // The stylesheet ships without its notes (11 Nov 2026: they were a fifth of it); the notes stay in src/.
 const cssSource = banner + ["src/rankup.css", "src/more.css", "src/flame.css"].map((f) => fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n{2,}/g, "\n")).join("\n");
@@ -42,20 +45,41 @@ const allDecks = index.decks.map((d) => JSON.parse(fs.readFileSync("decks/" + d.
 // ranks by the region that knows a card least, for the games two people share (today's puzzle, rooms, challenges).
 // Shipped as kn, four digits: in · eu · us · all. A deck's fam says, per region, how many of its cards are well known
 // there (in hundredths), for ordering a topic's categories.
+// Round 26 (his words: "If someone opens in India, they should see more Indian content and no content specific to
+// Europe"): a card one region knows well and another hardly knows (rated 1 there, 3 here) isn't dealt here, shipped as 9.
+// The others keep the deck's share of Easy, Medium and Hard cards. A deck made for some places (only) ranks its shared
+// games by those places' ratings; any other deck's shared games deal another region's own cards only on Hard.
 const REGIONS = ["in", "eu", "us"];
+const PLACE_REGION = (code) => (code === "in" || code === "eu" || code === "us" ? code : code === "cricket" || code === "w" ? null : P.regionOf(code) === "w" ? null : P.regionOf(code));
 for (const d of allDecks) {
   if (!d.cards.some((c) => c.kr)) continue;
   const kOf = (c) => c.known || 1;
-  const n1 = d.cards.filter((c) => kOf(c) === 1).length, n2 = d.cards.filter((c) => kOf(c) === 2).length;
-  const tiers = (score) => {
-    const order = d.cards.map((c, i) => ({ c: c, i: i, s: score(c) })).sort((a, b) => a.s - b.s || kOf(a.c) - kOf(b.c) || a.i - b.i);
-    const t = new Map(); order.forEach((x, j) => t.set(x.c, j < n1 ? 1 : j < n1 + n2 ? 2 : 3)); return t;
+  const n = d.cards.length, n1 = d.cards.filter((c) => kOf(c) === 1).length, n2 = d.cards.filter((c) => kOf(c) === 2).length;
+  const tiers = (score, keep) => {
+    const live = d.cards.filter(keep), share = live.length / n, m1 = Math.round(n1 * share), m2 = Math.round(n2 * share);
+    const order = live.map((c, i) => ({ c: c, i: i, s: score(c) })).sort((a, b) => a.s - b.s || kOf(a.c) - kOf(b.c) || a.i - b.i);
+    const t = new Map(); order.forEach((x, j) => t.set(x.c, j < m1 ? 1 : j < m1 + m2 ? 2 : 3)); return t;
   };
-  const per = REGIONS.map((r) => tiers((c) => (c.kr ? c.kr[r] : kOf(c))));
-  const all = tiers((c) => (c.kr ? Math.max(c.kr.in, c.kr.eu, c.kr.us) : kOf(c)));
-  d.fam = Object.fromEntries(REGIONS.map((r) => [r, Math.round((100 * d.cards.filter((c) => (c.kr ? c.kr[r] : kOf(c)) === 1).length) / d.cards.length)]));
-  d.cards.forEach((c) => { c.kn = per.map((t) => t.get(c)).join("") + all.get(c); delete c.kr; delete c.calc; });
+  const per = REGIONS.map((r) => tiers((c) => (c.kr ? c.kr[r] : kOf(c)), (c) => !E.notHere(c, r)));
+  const homes = [...new Set((d.only || []).map(PLACE_REGION).filter(Boolean))];
+  const all = homes.length
+    ? tiers((c) => (c.kr ? Math.min(...homes.map((r) => c.kr[r])) : kOf(c)), () => true)
+    : tiers((c) => (c.kr ? (REGIONS.some((r) => E.notHere(c, r)) ? 4 : Math.max(c.kr.in, c.kr.eu, c.kr.us)) : kOf(c)), () => true);
+  d.fam = Object.fromEntries(REGIONS.map((r) => [r, Math.round((100 * d.cards.filter((c) => (c.kr ? c.kr[r] : kOf(c)) === 1).length) / n)]));
+  d.cards.forEach((c) => {
+    c.kn = per.map((t) => t.get(c) || 9).join("") + (REGIONS.some((r) => E.notHere(c, r)) && !homes.length ? 3 : all.get(c));
+    delete c.kr; delete c.calc;
+  });
 }
+// Round 26: a card with a credited picture (tools/pics.py, data/pics/credits.json) says so (pic); the credits go out as a file
+// of their own, fetched only by the Picture credits page. A picture without a credit is never shipped.
+const picCredits = fs.existsSync("data/pics/credits.json") ? JSON.parse(fs.readFileSync("data/pics/credits.json", "utf8")) : {};
+const picFiles = [];
+for (const d of allDecks) for (const c of d.cards) {
+  const f = "pics/" + d.id + "/" + c.id + ".webp";
+  if (picCredits[c.id] && fs.existsSync(f)) { c.pic = 1; picFiles.push(f); }
+}
+fs.writeFileSync("dist/pics-credits.json", JSON.stringify(Object.fromEntries(Object.entries(picCredits).filter(([id]) => picFiles.some((f) => f.endsWith("/" + id + ".webp"))))));
 const decks = JSON.stringify({ decks: allDecks });
 // The first screen needs the categories' names and today's tiles, not 3,700 tiles (Round 19): a list without tiles, and one
 // file per category; the full file comes in behind it.
@@ -88,7 +112,8 @@ fs.writeFileSync("api/names.json", JSON.stringify(Object.fromEntries(allDecks.ma
 // A planted mistake (test/final.py faults) may add a few bytes to a file at its limit: 2 KB of slack for that build only.
 const slack = process.env.FAULT_BUILD ? 2048 : 0;
 for (const [name, text, max0, maxGz0] of [["rankup.js", js, 570 * 1024, 170 * 1024], // 520 KB since Round 10 (the category icons); 570/170 since Round 17: three friend games (src/party.js)
-   ["rankup.css", css, 150 * 1024, 30 * 1024] /* minified since Round 19; raw 140 -> 150 KB in Round 24 (Call it every week): the gzip size, what a phone downloads, keeps its 30 KB */, ["decks.json", decks, 2 * 1024 * 1024, 400 * 1024]]) {
+   ["rankup.css", css, 160 * 1024, 32 * 1024] /* minified since Round 19; raw 140 -> 150 KB in Round 24 (Call it every week); 160/32 in Round 26 (regions, the album, pictures, Rush's answer row) */,
+   ["decks.json", decks, 2.5 * 1024 * 1024, 500 * 1024] /* 2 MB/400 KB until Round 26's 26 categories for where you are */]) {
   const max = max0 + slack, maxGz = maxGz0 + slack;
   if (Buffer.byteLength(text) > max) { console.error("build refused: dist/" + name + " is " + (Buffer.byteLength(text) / 1024).toFixed(0) + " KB, over " + max / 1024 + " KB"); process.exit(1); }
   const gz = zlib.gzipSync(text).length;
@@ -179,7 +204,9 @@ const extra = ["robots.txt", "sitemap.xml", "privacy.html", "delete.html", "fire
   .concat(fs.existsSync(".well-known") ? fs.readdirSync(".well-known").map((f) => ".well-known/" + f) : [])
   // Call it's photos (Round 21): free-licence pictures and the file that credits each one.
   .concat(fs.existsSync("img/callit") ? fs.readdirSync("img/callit").filter((f) => f.endsWith(".webp")).map((f) => "img/callit/" + f) : [])
-  .concat(fs.existsSync("data/callit-photos.json") ? ["data/callit-photos.json"] : []);
+  .concat(fs.existsSync("data/callit-photos.json") ? ["data/callit-photos.json"] : [])
+  // Round 26: the cards' pictures and their credits (the app leaves the pictures out of its download: scripts/app-build.mjs).
+  .concat(picFiles, ["dist/pics-credits.json"]);
 for (const f of new Set(["index.html", "config.js", "analytics.html", "counts.html", "sw.js", "manifest.webmanifest", "og.png", "dist/rankup.js", "dist/rankup.css", "dist/decks.json", "dist/decks-meta.json"].concat(allDecks.map((d) => "dist/decks/" + d.id + ".json"),
   Object.keys(langFiles).flatMap((c) => ["dist/lang/" + c + ".cards.json"].concat(fs.readdirSync("dist/lang/" + c).map((f) => "dist/lang/" + c + "/" + f))), Object.keys(langFiles).map((c) => "dist/lang/" + c + ".json"), icons, extra))) {
   fs.mkdirSync("site/" + f.split("/").slice(0, -1).join("/"), { recursive: true });

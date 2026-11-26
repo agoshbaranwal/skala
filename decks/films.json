@@ -8,6 +8,7 @@
  "format": {
   "kind": "year"
  },
+ "scope": "First shown anywhere",
  "cards": [
   {
    "id": "films-1",
@@ -1030,6 +1031,160 @@
     "us": 3
    },
    "fact": "Its opening uses a Dong song listed by UNESCO"
+  },
+  {
+   "id": "films-74",
+   "label": "Mughal-e-Azam",
+   "detail": "Hindi epic of Prince Salim's love for a court dancer",
+   "value": 1960,
+   "source": "https://en.wikipedia.org/wiki/Mughal-e-Azam",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its mirrored palace set was lit with the headlights of 500 trucks"
+  },
+  {
+   "id": "films-75",
+   "label": "Don",
+   "detail": "Amitabh Bachchan plays a gangster and his lookalike",
+   "value": 1978,
+   "source": "https://en.wikipedia.org/wiki/Don_(1978_film)",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The Black Eyed Peas sampled its song Yeh Mera Dil for a 2005 hit"
+  },
+  {
+   "id": "films-76",
+   "label": "Mr. India",
+   "detail": "A kind man finds a gadget that makes him invisible",
+   "value": 1987,
+   "source": "https://en.wikipedia.org/wiki/Mr._India_(1987_film)",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its hero's invisibility stops working under red light"
+  },
+  {
+   "id": "films-77",
+   "label": "Lagaan",
+   "detail": "Villagers bet their tax on a cricket match with officers",
+   "value": 2001,
+   "source": "https://en.wikipedia.org/wiki/Lagaan",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Locals built its village set four months before the crew arrived"
+  },
+  {
+   "id": "films-78",
+   "label": "Dangal",
+   "detail": "A wrestler father trains his daughters to win gold",
+   "value": 2016,
+   "source": "https://en.wikipedia.org/wiki/Dangal_(2016_film)",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Aamir Khan gained about 30 kg to play the father, then lost it"
+  },
+  {
+   "id": "films-79",
+   "label": "Stree 2",
+   "detail": "Hindi horror comedy about a headless ghost in a small town",
+   "value": 2024,
+   "source": "https://en.wikipedia.org/wiki/Stree_2",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its paid previews, a day before release, made 9.40 crore rupees"
+  },
+  {
+   "id": "films-80",
+   "label": "Sissi",
+   "detail": "Romy Schneider as a young empress of Austria",
+   "value": 1955,
+   "source": "https://en.wikipedia.org/wiki/Sissi_(film)",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "An exoplanet was named Sissi and its star Franz, after the couple"
+  },
+  {
+   "id": "films-81",
+   "label": "Das Boot",
+   "detail": "German drama of a submarine crew on patrol",
+   "value": 1981,
+   "source": "https://en.wikipedia.org/wiki/Das_Boot",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "Its interior set was rocked and tilted by up to 45 degrees"
+  },
+  {
+   "id": "films-82",
+   "label": "The NeverEnding Story",
+   "detail": "A boy reads a magic book and is drawn into its world",
+   "value": 1984,
+   "source": "https://en.wikipedia.org/wiki/The_NeverEnding_Story_(film)",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "At 60 million marks it was said to be Europe's priciest film yet"
+  },
+  {
+   "id": "films-83",
+   "label": "Run Lola Run",
+   "detail": "A red-haired woman races across Berlin to find money",
+   "value": 1998,
+   "source": "https://en.wikipedia.org/wiki/Run_Lola_Run",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "The Vertigo-style painting in its casino took 15 minutes to paint"
+  },
+  {
+   "id": "films-84",
+   "label": "The Intouchables",
+   "detail": "French comedy of a rich man and his unlikely carer",
+   "value": 2011,
+   "source": "https://en.wikipedia.org/wiki/The_Intouchables",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "It was the most-watched French film worldwide until Lucy in 2014"
   }
  ]
 }

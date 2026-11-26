@@ -8,6 +8,7 @@
  "format": {
   "kind": "year"
  },
+ "scope": "The year building work finished",
  "cards": [
   {
    "id": "landmarks-1",
@@ -468,21 +469,6 @@
    "fact": "Jefferson was meant to be on Washington's left but the rock was bad"
   },
   {
-   "id": "landmarks-32",
-   "label": "Maracanã Stadium",
-   "detail": "Huge football stadium in Rio de Janeiro",
-   "value": 1950,
-   "source": "https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "fact": "The 1950 final reportedly drew the biggest football crowd ever",
-   "as": "the Maracanã Stadium"
-  },
-  {
    "id": "landmarks-33",
    "label": "Tokyo Tower",
    "detail": "Red and white broadcast tower in Japan's capital",
@@ -721,21 +707,6 @@
    "as": "the Beijing National Stadium"
   },
   {
-   "id": "landmarks-49",
-   "label": "Burj Khalifa",
-   "detail": "Tallest tower in the world",
-   "value": 2010,
-   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "A big share of its height is a spire with little usable space",
-   "as": "the Burj Khalifa"
-  },
-  {
    "id": "landmarks-50",
    "label": "Tokyo Skytree",
    "detail": "Japan's tallest tower",
@@ -764,6 +735,384 @@
    },
    "fact": "Its 182 m height matches seats in Gujarat's assembly",
    "as": "the Statue of Unity"
+  },
+  {
+   "id": "landmarks-52",
+   "label": "Maracanã Stadium",
+   "detail": "Huge football stadium in Rio de Janeiro",
+   "value": 1965,
+   "source": "https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "It hosted the 1950 World Cup final 15 years before it was finished"
+  },
+  {
+   "id": "landmarks-53",
+   "label": "Burj Khalifa",
+   "detail": "Tallest tower in the world",
+   "value": 2009,
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "A big share of its height is a spire with little usable space"
+  },
+  {
+   "id": "landmarks-54",
+   "label": "Hawa Mahal",
+   "detail": "Pink honeycomb palace front in Jaipur",
+   "value": 1799,
+   "source": "https://en.wikipedia.org/wiki/Hawa_Mahal",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The side most people see from the street is actually the back"
+  },
+  {
+   "id": "landmarks-55",
+   "label": "Chhatrapati Shivaji Terminus",
+   "detail": "Mumbai's grand railway station, a UNESCO site",
+   "value": 1887,
+   "source": "https://en.wikipedia.org/wiki/Chhatrapati_Shivaji_Terminus",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It took ten years to build and was first named Victoria Terminus"
+  },
+  {
+   "id": "landmarks-56",
+   "label": "Mysore Palace",
+   "detail": "Royal palace in the city of Mysuru",
+   "value": 1912,
+   "source": "https://en.wikipedia.org/wiki/Mysore_Palace",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "During Dasara it is lit by about 100,000 light bulbs"
+  },
+  {
+   "id": "landmarks-57",
+   "label": "Howrah Bridge",
+   "detail": "Steel bridge over the Hooghly in Kolkata",
+   "value": 1942,
+   "source": "https://en.wikipedia.org/wiki/Howrah_Bridge",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It is held together by rivets, without a single nut or bolt"
+  },
+  {
+   "id": "landmarks-58",
+   "label": "India Gate",
+   "detail": "Stone archway on Delhi's ceremonial avenue",
+   "value": 1931,
+   "source": "https://en.wikipedia.org/wiki/India_Gate",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "With four arches, it is strictly a tetrapylon, not a simple arch"
+  },
+  {
+   "id": "landmarks-59",
+   "label": "Rashtrapati Bhavan",
+   "detail": "Home of India's President in New Delhi",
+   "value": 1929,
+   "source": "https://en.wikipedia.org/wiki/Rashtrapati_Bhavan",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "No head of state's official home has more floor space"
+  },
+  {
+   "id": "landmarks-60",
+   "label": "Jantar Mantar, Jaipur",
+   "detail": "Stone instruments for tracking the sun and stars",
+   "value": 1734,
+   "source": "https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It has the world's largest stone sundial"
+  },
+  {
+   "id": "landmarks-61",
+   "label": "Atal Setu",
+   "detail": "Sea bridge linking Mumbai and Navi Mumbai",
+   "value": 2023,
+   "source": "https://en.wikipedia.org/wiki/Mumbai_Trans_Harbour_Link",
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "A temporary bridge used to build it will become a flamingo-watching deck"
+  },
+  {
+   "id": "landmarks-62",
+   "label": "Chenab Rail Bridge",
+   "detail": "Rail arch over a deep gorge in Jammu and Kashmir",
+   "value": 2022,
+   "source": "https://en.wikipedia.org/wiki/Chenab_Rail_Bridge",
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its deck is 359 m above the river, the highest of any rail bridge"
+  },
+  {
+   "id": "landmarks-63",
+   "label": "White House",
+   "detail": "Home of the US President in Washington",
+   "value": 1800,
+   "source": "https://en.wikipedia.org/wiki/White_House",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "It was first called the President's House or President's Palace"
+  },
+  {
+   "id": "landmarks-64",
+   "label": "Lincoln Memorial",
+   "detail": "Columned hall with a giant seated Lincoln",
+   "value": 1922,
+   "source": "https://en.wikipedia.org/wiki/Lincoln_Memorial",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "Its 36 columns stand for the states in the Union when Lincoln died"
+  },
+  {
+   "id": "landmarks-65",
+   "label": "Hollywood Sign",
+   "detail": "Giant white letters on a hill above Los Angeles",
+   "value": 1923,
+   "source": "https://en.wikipedia.org/wiki/Hollywood_Sign",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "It first read HOLLYWOODLAND, an advert for new houses"
+  },
+  {
+   "id": "landmarks-66",
+   "label": "Chrysler Building",
+   "detail": "Skyscraper with a shiny stainless steel crown",
+   "value": 1930,
+   "source": "https://en.wikipedia.org/wiki/Chrysler_Building",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "Its spire was built in secret inside the tower to beat a rival"
+  },
+  {
+   "id": "landmarks-67",
+   "label": "Grand Central Terminal",
+   "detail": "New York's great railway station",
+   "value": 1913,
+   "source": "https://en.wikipedia.org/wiki/Grand_Central_Terminal",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "It has 44 platforms, more than any other station in the world"
+  },
+  {
+   "id": "landmarks-68",
+   "label": "Independence Hall",
+   "detail": "Philadelphia hall where the US Declaration was signed",
+   "value": 1753,
+   "source": "https://en.wikipedia.org/wiki/Independence_Hall",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1
+   },
+   "fact": "It has been on the back of the US $100 bill since 1928"
+  },
+  {
+   "id": "landmarks-69",
+   "label": "Rockefeller Center",
+   "detail": "Group of office towers in Midtown Manhattan",
+   "value": 1939,
+   "source": "https://en.wikipedia.org/wiki/Rockefeller_Center",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "Its ice rink replaced shops on the lower plaza that lost money"
+  },
+  {
+   "id": "landmarks-70",
+   "label": "Welcome to Las Vegas sign",
+   "detail": "Road sign greeting drivers arriving in the city",
+   "value": 1959,
+   "source": "https://en.wikipedia.org/wiki/Welcome_to_Fabulous_Las_Vegas_sign",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "Its designer never copyrighted it, calling it her gift to the city"
+  },
+  {
+   "id": "landmarks-71",
+   "label": "Brandenburg Gate",
+   "detail": "Columned gateway in the heart of Berlin",
+   "value": 1791,
+   "source": "https://en.wikipedia.org/wiki/Brandenburg_Gate",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "Napoleon took its chariot statue to Paris; it came back in 1814"
+  },
+  {
+   "id": "landmarks-72",
+   "label": "Arc de Triomphe",
+   "detail": "Huge arch at the top of the Champs-Élysées",
+   "value": 1836,
+   "source": "https://en.wikipedia.org/wiki/Arc_de_Triomphe",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "In 1919 a pilot flew his biplane right under its arch"
+  },
+  {
+   "id": "landmarks-73",
+   "label": "Trevi Fountain",
+   "detail": "Rome's grand fountain set against a palace",
+   "value": 1762,
+   "source": "https://en.wikipedia.org/wiki/Trevi_Fountain",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "About €3,000 in coins lands in it every day, and goes to charity"
+  },
+  {
+   "id": "landmarks-74",
+   "label": "Spanish Steps",
+   "detail": "Wide stairway climbing a hill in Rome",
+   "value": 1725,
+   "source": "https://en.wikipedia.org/wiki/Spanish_Steps",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "A French diplomat left money in his will to pay for them"
+  },
+  {
+   "id": "landmarks-75",
+   "label": "Berlin TV Tower",
+   "detail": "Tall tower with a silver ball over Berlin",
+   "value": 1969,
+   "source": "https://en.wikipedia.org/wiki/Fernsehturm_Berlin",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "Its restaurant turns slowly, going all the way round once an hour"
+  },
+  {
+   "id": "landmarks-76",
+   "label": "Elbphilharmonie",
+   "detail": "Hamburg concert hall on the harbour",
+   "value": 2016,
+   "source": "https://en.wikipedia.org/wiki/Elbphilharmonie",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "Its glass top sits on the brick walls of an old warehouse"
+  },
+  {
+   "id": "landmarks-77",
+   "label": "Allianz Arena",
+   "detail": "Bayern Munich's home stadium",
+   "value": 2005,
+   "source": "https://en.wikipedia.org/wiki/Allianz_Arena",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "Each panel of its skin can glow white, red or blue"
+  },
+  {
+   "id": "landmarks-78",
+   "label": "London Eye",
+   "detail": "Giant observation wheel on the Thames",
+   "value": 2000,
+   "source": "https://en.wikipedia.org/wiki/London_Eye",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "It was meant to stand for only five years"
   }
  ]
 }

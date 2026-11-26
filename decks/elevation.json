@@ -9,6 +9,8 @@
   "suffix": " m",
   "compactFrom": null
  },
+ "scope": "Lakes measured at their surface",
+ "gap": 0.05,
  "cards": [
   {
    "id": "elevation-1",
@@ -37,6 +39,7 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "Over 100 grape varieties grow here, and 90% of China's seedless grapes",
    "as": "the Turpan Depression"
   },
   {
@@ -51,6 +54,7 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "Its name is Arabic for dripping, and it is about the size of Lake Ontario",
    "as": "the Qattara Depression"
   },
   {
@@ -64,20 +68,22 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Nowhere in the Americas is lower, and dinosaur fossils turn up nearby"
   },
   {
    "id": "elevation-5",
-   "label": "Badwater Basin",
-   "detail": "Salt flat in Death Valley, California",
+   "label": "Death Valley's Badwater Basin",
+   "detail": "Salt flat in a California desert park",
    "value": -86,
    "source": "https://en.wikipedia.org/wiki/Badwater_Basin",
    "known": 2,
    "kr": {
     "in": 3,
-    "eu": 3,
-    "us": 2
-   }
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "Frost and drying slowly shape its salt crust into hexagons"
   },
   {
    "id": "elevation-6",
@@ -91,6 +97,7 @@
     "eu": 3,
     "us": 2
    },
+   "fact": "California's largest lake by area; satellites use it to check their sensors",
    "as": "the Salton Sea"
   },
   {
@@ -104,7 +111,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "The largest lake in the whole Caribbean, with flocks of flamingos too"
   },
   {
    "id": "elevation-8",
@@ -117,7 +125,8 @@
     "in": 2,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "The world's lowest capital city, and the biggest city below sea level"
   },
   {
    "id": "elevation-9",
@@ -130,7 +139,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "About 80% of Australia's pelicans once flocked here to feed"
   },
   {
    "id": "elevation-10",
@@ -143,7 +153,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "It shares the title of the EU's lowest land with a Dutch polder"
   },
   {
    "id": "elevation-11",
@@ -156,7 +167,8 @@
     "in": 2,
     "eu": 1,
     "us": 2
-   }
+   },
+   "fact": "Inside a clock here, a man seems to paint each minute by hand"
   },
   {
    "id": "elevation-12",
@@ -173,19 +185,6 @@
    "fact": "Built on 126 islands and linked by 472 bridges"
   },
   {
-   "id": "elevation-13",
-   "label": "Malé",
-   "detail": "Crowded island capital of the Maldives",
-   "value": 2,
-   "source": "https://en.wikipedia.org/wiki/Mal%C3%A9",
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 3
-   }
-  },
-  {
    "id": "elevation-14",
    "label": "Singapore Changi Airport",
    "detail": "Singapore's main airport, beside the sea",
@@ -196,7 +195,8 @@
     "in": 1,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Its Jewel complex has the world's tallest indoor waterfall, 40 m high"
   },
   {
    "id": "elevation-15",
@@ -255,32 +255,6 @@
    "fact": "It's also a German state, the third smallest by area"
   },
   {
-   "id": "elevation-19",
-   "label": "Seoul",
-   "detail": "South Korea's capital, on the Han River",
-   "value": 38,
-   "source": "https://en.wikipedia.org/wiki/Seoul",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   }
-  },
-  {
-   "id": "elevation-20",
-   "label": "Beijing",
-   "detail": "China's capital, on the edge of the North China Plain",
-   "value": 44,
-   "source": "https://en.wikipedia.org/wiki/Beijing",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   }
-  },
-  {
    "id": "elevation-21",
    "label": "Royal Observatory, Greenwich",
    "detail": "London observatory on the prime meridian",
@@ -292,6 +266,7 @@
     "eu": 2,
     "us": 2
    },
+   "fact": "Its gate clock stays on Greenwich Mean Time all year, even in summer",
    "as": "the Royal Observatory, Greenwich"
   },
   {
@@ -305,7 +280,8 @@
     "in": 2,
     "eu": 1,
     "us": 2
-   }
+   },
+   "fact": "Flights go to 330 places on five continents, the most direct routes anywhere"
   },
   {
    "id": "elevation-23",
@@ -318,7 +294,8 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "It sits on an old volcano, and its chapel is Edinburgh's oldest building"
   },
   {
    "id": "elevation-24",
@@ -331,7 +308,8 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "A cannon has fired from a city tower at noon every day since 1877"
   },
   {
    "id": "elevation-25",
@@ -344,7 +322,8 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Its deepest floor lies more than 200 m below sea level"
   },
   {
    "id": "elevation-26",
@@ -371,7 +350,8 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Its old name, Ceresio, is said to come from the Latin word for cherry"
   },
   {
    "id": "elevation-28",
@@ -384,7 +364,8 @@
     "in": 2,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Known far and wide for vegan dishes with Buddhist roots"
   },
   {
    "id": "elevation-29",
@@ -397,7 +378,8 @@
     "in": 2,
     "eu": 1,
     "us": 2
-   }
+   },
+   "fact": "Its 1937 check-in hall won a gold medal at that year's Paris exhibition"
   },
   {
    "id": "elevation-30",
@@ -424,7 +406,8 @@
     "in": 2,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "At 25 to 30 million years, it is the oldest lake in the world"
   },
   {
    "id": "elevation-32",
@@ -437,7 +420,8 @@
     "in": 2,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "A king's grand building spree gave it the pet name Athens on the Isar"
   },
   {
    "id": "elevation-33",
@@ -450,7 +434,8 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Douglas Adams got the idea for The Hitchhiker's Guide in a field here"
   },
   {
    "id": "elevation-34",
@@ -477,7 +462,8 @@
     "in": 2,
     "eu": 1,
     "us": 2
-   }
+   },
+   "fact": "The UN has named it a Tree City of the World"
   },
   {
    "id": "elevation-36",
@@ -490,7 +476,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Earth, Wind & Fire named one of their songs after this city"
   },
   {
    "id": "elevation-37",
@@ -503,7 +490,8 @@
     "in": 2,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Angora wool, the Angora goat and the Angora cat are all named after it"
   },
   {
    "id": "elevation-38",
@@ -516,7 +504,8 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "No capital city in Europe sits higher"
   },
   {
    "id": "elevation-39",
@@ -529,20 +518,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
-  },
-  {
-   "id": "elevation-40",
-   "label": "Lusaka",
-   "detail": "Capital of Zambia",
-   "value": 1279,
-   "source": "https://en.wikipedia.org/wiki/Lusaka",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   }
+   },
+   "fact": "A consulting firm often rates it East Africa's most liveable city"
   },
   {
    "id": "elevation-41",
@@ -559,19 +536,6 @@
    "fact": "One of the oldest continuously inhabited places in the world"
   },
   {
-   "id": "elevation-42",
-   "label": "Harare",
-   "detail": "Capital of Zimbabwe",
-   "value": 1490,
-   "source": "https://en.wikipedia.org/wiki/Harare",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   }
-  },
-  {
    "id": "elevation-43",
    "label": "Denver",
    "detail": "Colorado's capital, at the foot of the Rockies",
@@ -582,7 +546,8 @@
     "in": 3,
     "eu": 2,
     "us": 1
-   }
+   },
+   "fact": "Its official mile-high spot is a marker on the steps of the State Capitol"
   },
   {
    "id": "elevation-44",
@@ -595,7 +560,8 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Named from Maasai words meaning place of cool waters"
   },
   {
    "id": "elevation-45",
@@ -607,8 +573,9 @@
    "kr": {
     "in": 3,
     "eu": 3,
-    "us": 2
-   }
+    "us": 1
+   },
+   "fact": "It's wide enough that its surface bulges with the curve of the Earth"
   },
   {
    "id": "elevation-46",
@@ -621,7 +588,8 @@
     "in": 1,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Its mountain railway is a UNESCO World Heritage Site"
   },
   {
    "id": "elevation-47",
@@ -634,7 +602,8 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "No capital in the Americas is older; Indigenous people founded it"
   },
   {
    "id": "elevation-48",
@@ -675,7 +644,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "It was among UNESCO's first World Heritage Sites, named in 1978 with Kraków"
   },
   {
    "id": "elevation-51",
@@ -688,7 +658,8 @@
     "in": 2,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Legend says Padmasambhava flew here on the back of a tigress"
   },
   {
    "id": "elevation-52",
@@ -701,7 +672,8 @@
     "in": 2,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Europe's highest station, reached by a tunnel inside the Eiger and Mönch"
   },
   {
    "id": "elevation-53",
@@ -714,7 +686,8 @@
     "in": 3,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "It has the world's largest city cable car network"
   },
   {
    "id": "elevation-54",
@@ -741,7 +714,8 @@
     "in": 2,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Just south of the pass, the Beas River comes up out of the ground"
   },
   {
    "id": "elevation-56",
@@ -754,7 +728,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its name is Spanish for The High One; it's Bolivia's second-largest city"
   },
   {
    "id": "elevation-57",
@@ -767,7 +742,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "The world's highest civilian airport; its terminal looks like a flying saucer"
   },
   {
    "id": "elevation-58",
@@ -780,7 +756,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "An asteroid found in 2005 was named after this lake"
   },
   {
    "id": "elevation-59",
@@ -794,6 +771,7 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "Its dish antennas can be moved around the desert, up to 16 km apart",
    "as": "the ALMA Observatory"
   },
   {
@@ -809,6 +787,332 @@
     "us": 1
    },
    "fact": "Porters bring supplies to south base camp, usually with yaks"
+  },
+  {
+   "id": "elevation-61",
+   "label": "Srinagar",
+   "detail": "Summer capital of Jammu and Kashmir",
+   "value": 1585,
+   "source": "https://en.wikipedia.org/wiki/Srinagar",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Known for its houseboats, it is one of several Venices of the East"
+  },
+  {
+   "id": "elevation-62",
+   "label": "Leh",
+   "detail": "Main town of Ladakh, in the Himalayas",
+   "value": 3500,
+   "source": "https://en.wikipedia.org/wiki/Leh",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Apricots, grapes and walnuts all grow here in the dry mountain air"
+  },
+  {
+   "id": "elevation-63",
+   "label": "Gulmarg",
+   "detail": "Ski resort in the mountains of Kashmir",
+   "value": 2650,
+   "source": "https://en.wikipedia.org/wiki/Gulmarg",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its name means meadow of flowers; its gondola is the world's second-highest"
+  },
+  {
+   "id": "elevation-64",
+   "label": "Bengaluru",
+   "detail": "India's tech hub, capital of Karnataka",
+   "value": 920,
+   "source": "https://en.wikipedia.org/wiki/Bengaluru",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "Its 1887 palace was modelled on England's Windsor Castle"
+  },
+  {
+   "id": "elevation-65",
+   "label": "Jaipur",
+   "detail": "Rajasthan's Pink City",
+   "value": 431,
+   "source": "https://en.wikipedia.org/wiki/Jaipur",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "Its literature festival is the biggest free one in the world"
+  },
+  {
+   "id": "elevation-66",
+   "label": "Lucknow",
+   "detail": "Capital of Uttar Pradesh, on the Gomti",
+   "value": 123,
+   "source": "https://en.wikipedia.org/wiki/Lucknow",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "UNESCO has named it a City of Gastronomy"
+  },
+  {
+   "id": "elevation-67",
+   "label": "Cherrapunji (Sohra)",
+   "detail": "Rainy town in the hills of Meghalaya",
+   "value": 1430,
+   "source": "https://en.wikipedia.org/wiki/Sohra",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Locals grow tree roots into bridges; the oldest is over 500 years old"
+  },
+  {
+   "id": "elevation-68",
+   "label": "Pangong Tso",
+   "detail": "Long blue lake in the high Himalayas",
+   "value": 4300,
+   "source": "https://en.wikipedia.org/wiki/Pangong_Tso",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Though salty, it freezes in winter and hosts a marathon each February"
+  },
+  {
+   "id": "elevation-69",
+   "label": "Zugspitze",
+   "detail": "Peak on the Germany–Austria border",
+   "value": 2962,
+   "source": "https://en.wikipedia.org/wiki/Zugspitze",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "Germany has just four glaciers, and two of them are on this massif",
+   "as": "the Zugspitze"
+  },
+  {
+   "id": "elevation-70",
+   "label": "Chamonix",
+   "detail": "French ski town below Mont Blanc",
+   "value": 1035,
+   "source": "https://en.wikipedia.org/wiki/Chamonix",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "The very first Winter Olympics were held here, in 1924"
+  },
+  {
+   "id": "elevation-71",
+   "label": "St. Moritz",
+   "detail": "Swiss resort town in the Engadin valley",
+   "value": 1822,
+   "source": "https://en.wikipedia.org/wiki/St._Moritz",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "Its bob run is built anew every winter from only snow and water"
+  },
+  {
+   "id": "elevation-72",
+   "label": "Davos",
+   "detail": "Swiss town where world leaders meet",
+   "value": 1560,
+   "source": "https://en.wikipedia.org/wiki/Davos",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "It has Europe's largest natural ice skating rink"
+  },
+  {
+   "id": "elevation-73",
+   "label": "Lake Geneva",
+   "detail": "Lake shared by Switzerland and France",
+   "value": 372,
+   "source": "https://en.wikipedia.org/wiki/Lake_Geneva",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "The speed of sound in water was first measured here, in 1827",
+   "as": "Lake Geneva"
+  },
+  {
+   "id": "elevation-74",
+   "label": "Acropolis of Athens",
+   "detail": "Rocky hill of the Parthenon, in Athens",
+   "value": 150,
+   "source": "https://en.wikipedia.org/wiki/Acropolis_of_Athens",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Ships rounding Cape Sounion could see the glint of Athena's spear tip",
+   "as": "the Acropolis of Athens"
+  },
+  {
+   "id": "elevation-75",
+   "label": "Garmisch-Partenkirchen",
+   "detail": "Bavarian ski town below the Zugspitze",
+   "value": 708,
+   "source": "https://en.wikipedia.org/wiki/Garmisch-Partenkirchen",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "Its Partenkirchen half began as Partanum, a Roman trading town"
+  },
+  {
+   "id": "elevation-76",
+   "label": "Paris Charles de Gaulle Airport",
+   "detail": "France's busiest airport",
+   "value": 119,
+   "source": "https://en.wikipedia.org/wiki/Charles_de_Gaulle_Airport",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "Its code, CDG, is simply Charles de Gaulle's initials"
+  },
+  {
+   "id": "elevation-77",
+   "label": "Salt Lake City",
+   "detail": "Utah's capital, near a great salt lake",
+   "value": 1300,
+   "source": "https://en.wikipedia.org/wiki/Salt_Lake_City",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "Its city blocks are the largest in the US, 660 feet on each side"
+  },
+  {
+   "id": "elevation-78",
+   "label": "Las Vegas",
+   "detail": "Nevada's entertainment city in the desert",
+   "value": 610,
+   "source": "https://en.wikipedia.org/wiki/Las_Vegas",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "The canopy over Fremont Street glows with 12.5 million LED lights"
+  },
+  {
+   "id": "elevation-79",
+   "label": "New York JFK Airport",
+   "detail": "New York's main international airport",
+   "value": 4,
+   "source": "https://en.wikipedia.org/wiki/John_F._Kennedy_International_Airport",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "The old TWA terminal here became a hotel in 2019"
+  },
+  {
+   "id": "elevation-80",
+   "label": "Chicago O'Hare Airport",
+   "detail": "Chicago's main airport",
+   "value": 204,
+   "source": "https://en.wikipedia.org/wiki/O%27Hare_International_Airport",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "It was the first major airport to keep honeybees on site, from 2011"
+  },
+  {
+   "id": "elevation-81",
+   "label": "Mount Rushmore",
+   "detail": "Mountain carved with four presidents' faces",
+   "value": 1745,
+   "source": "https://en.wikipedia.org/wiki/Mount_Rushmore",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "Its granite wears away only about 1 inch every 10,000 years"
+  },
+  {
+   "id": "elevation-82",
+   "label": "Lake Superior",
+   "detail": "North America's northernmost Great Lake",
+   "value": 183,
+   "source": "https://en.wikipedia.org/wiki/Lake_Superior",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "No freshwater lake on Earth covers a bigger area",
+   "as": "Lake Superior"
+  },
+  {
+   "id": "elevation-83",
+   "label": "Atlanta Airport",
+   "detail": "Hartsfield–Jackson, a giant US hub",
+   "value": 313,
+   "source": "https://en.wikipedia.org/wiki/Hartsfield%E2%80%93Jackson_Atlanta_International_Airport",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1
+   },
+   "fact": "No other active US civil airport has a runway over an interstate"
   }
  ]
 }

@@ -2,16 +2,18 @@
   "id": "worldcupgoals",
   "name": "Men's World Cup goals",
   "group": "Sport",
-  "packs": [
-    "football"
-  ],
-  "theme": true,
   "property": "Goals scored",
   "top": "Most goals",
   "bottom": "Fewest goals",
   "format": {
     "compactFrom": null
   },
+  "scope": "Every World Cup, 1930 to 2026",
+  "packs": [
+    "football"
+  ],
+  "since": "2026-11-11",
+  "theme": true,
   "cards": [
     {
       "id": "worldcupgoals-1",
@@ -628,7 +630,5 @@
       "fact": "First tried to qualify in 1957 and finally made it in 2002",
       "factSource": "https://en.wikipedia.org/wiki/China_at_the_FIFA_World_Cup"
     }
-  ],
-  "since": "2026-11-11",
-  "scope": "Every tournament so far"
+  ]
 }

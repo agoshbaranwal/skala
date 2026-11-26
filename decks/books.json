@@ -8,6 +8,7 @@
  "format": {
   "kind": "year"
  },
+ "scope": "First published as a book",
  "cards": [
   {
    "id": "books-1",
@@ -288,20 +289,6 @@
     "us": 1
    },
    "fact": "It has never been out of print and exists in 174 languages"
-  },
-  {
-   "id": "books-21",
-   "label": "Crime and Punishment",
-   "detail": "Dostoevsky's novel of a student and a murder",
-   "value": 1866,
-   "source": "https://en.wikipedia.org/wiki/Crime_and_Punishment",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "It first came out in twelve monthly parts in a magazine"
   },
   {
    "id": "books-22",
@@ -918,6 +905,286 @@
     "us": 2
    },
    "fact": "A self published version, 'From Animals Into Gods', came first"
+  },
+  {
+   "id": "books-66",
+   "label": "Crime and Punishment",
+   "detail": "Dostoevsky's novel of a student and a murder",
+   "value": 1867,
+   "source": "https://en.wikipedia.org/wiki/Crime_and_Punishment",
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "It first came out in twelve monthly parts in a magazine"
+  },
+  {
+   "id": "books-67",
+   "label": "Gitanjali",
+   "detail": "Tagore's collection of Bengali song-poems",
+   "value": 1910,
+   "source": "https://en.wikipedia.org/wiki/Gitanjali",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its English version won Tagore the 1913 Nobel Prize in Literature"
+  },
+  {
+   "id": "books-68",
+   "label": "Devdas",
+   "detail": "Sarat Chandra's tale of a heartbroken young man",
+   "value": 1917,
+   "source": "https://en.wikipedia.org/wiki/Devdas_(novella)",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It is the most filmed non-epic story in India"
+  },
+  {
+   "id": "books-69",
+   "label": "Malgudi Days",
+   "detail": "R. K. Narayan's stories set in a small South Indian town",
+   "value": 1943,
+   "source": "https://en.wikipedia.org/wiki/Malgudi_Days_(short_story_collection)",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "A 2014 Google Doodle showed Narayan with a copy of it"
+  },
+  {
+   "id": "books-70",
+   "label": "Wings of Fire",
+   "detail": "A. P. J. Abdul Kalam's own life story",
+   "value": 1999,
+   "source": "https://en.wikipedia.org/wiki/Wings_of_Fire_(autobiography)",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It has been translated into 14 languages, Chinese among them"
+  },
+  {
+   "id": "books-71",
+   "label": "The Discovery of India",
+   "detail": "Nehru's book on India's long history",
+   "value": 1946,
+   "source": "https://en.wikipedia.org/wiki/The_Discovery_of_India",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It was the basis of Bharat Ek Khoj, a TV series of 53 episodes"
+  },
+  {
+   "id": "books-72",
+   "label": "My Experiments with Truth",
+   "detail": "Mahatma Gandhi's autobiography",
+   "value": 1927,
+   "source": "https://en.wikipedia.org/wiki/The_Story_of_My_Experiments_with_Truth",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It first ran in 166 weekly parts in Gandhi's own journal"
+  },
+  {
+   "id": "books-73",
+   "label": "2 States",
+   "detail": "Chetan Bhagat's story of a Punjabi and Tamil couple",
+   "value": 2009,
+   "source": "https://en.wikipedia.org/wiki/2_States:_The_Story_of_My_Marriage",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It is the author's own marriage story, with the names changed"
+  },
+  {
+   "id": "books-74",
+   "label": "Five Point Someone",
+   "detail": "Chetan Bhagat's novel about three IIT students",
+   "value": 2004,
+   "source": "https://en.wikipedia.org/wiki/Five_Point_Someone",
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It became two films, 3 Idiots and Nanban, and a stage play"
+  },
+  {
+   "id": "books-75",
+   "label": "The God of Small Things",
+   "detail": "Arundhati Roy's novel of twins in Kerala",
+   "value": 1997,
+   "source": "https://en.wikipedia.org/wiki/The_God_of_Small_Things",
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It was Roy's first novel, and it won that year's Booker Prize"
+  },
+  {
+   "id": "books-76",
+   "label": "A Suitable Boy",
+   "detail": "Vikram Seth's long novel of a mother seeking a son-in-law",
+   "value": 1993,
+   "source": "https://en.wikipedia.org/wiki/A_Suitable_Boy",
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The hardback runs to 1,349 pages"
+  },
+  {
+   "id": "books-77",
+   "label": "The Guide",
+   "detail": "R. K. Narayan's novel about a tourist guide named Raju",
+   "value": 1958,
+   "source": "https://en.wikipedia.org/wiki/The_Guide",
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It won the first Sahitya Akademi Award given for writing in English"
+  },
+  {
+   "id": "books-78",
+   "label": "The Adventures of Sherlock Holmes",
+   "detail": "Twelve cases for a London detective and Dr Watson",
+   "value": 1892,
+   "source": "https://en.wikipedia.org/wiki/The_Adventures_of_Sherlock_Holmes",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "The twelve stories first ran in The Strand magazine, one a month"
+  },
+  {
+   "id": "books-79",
+   "label": "Romeo and Juliet",
+   "detail": "Shakespeare's play about two young lovers in Verona",
+   "value": 1597,
+   "source": "https://en.wikipedia.org/wiki/Romeo_and_Juliet",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "The play has no balcony; Juliet simply appears at a window"
+  },
+  {
+   "id": "books-80",
+   "label": "Hamlet",
+   "detail": "Shakespeare's play about a prince of Denmark",
+   "value": 1603,
+   "source": "https://en.wikipedia.org/wiki/Hamlet",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "It is by far the longest play Shakespeare wrote"
+  },
+  {
+   "id": "books-81",
+   "label": "Macbeth",
+   "detail": "Shakespeare's play about a Scottish lord and three witches",
+   "value": 1623,
+   "source": "https://en.wikipedia.org/wiki/Macbeth",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Actors often call it 'the Scottish play' rather than say its name"
+  },
+  {
+   "id": "books-82",
+   "label": "Asterix the Gaul",
+   "detail": "First comic album of the little Gaul and Obelix",
+   "value": 1961,
+   "source": "https://en.wikipedia.org/wiki/Asterix_the_Gaul",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 3
+   },
+   "fact": "The first album had a print run of just 6,000 copies"
+  },
+  {
+   "id": "books-83",
+   "label": "The first Tintin book",
+   "detail": "Hergé's young reporter and his dog Snowy",
+   "value": 1930,
+   "source": "https://en.wikipedia.org/wiki/Tintin_in_the_Land_of_the_Soviets",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "As a stunt, a crowd of fans greeted a Tintin look-alike"
+  },
+  {
+   "id": "books-84",
+   "label": "Momo",
+   "detail": "Michael Ende's girl who wins back stolen time",
+   "value": 1973,
+   "source": "https://en.wikipedia.org/wiki/Momo_(novel)",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "It won the German Youth Literature Award the year after it came out"
+  },
+  {
+   "id": "books-85",
+   "label": "The Ugly Duckling",
+   "detail": "Andersen's tale of a mocked chick that grows into a swan",
+   "value": 1843,
+   "source": "https://en.wikipedia.org/wiki/The_Ugly_Duckling",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "A Disney cartoon of it won the 1939 Oscar for best short cartoon"
   }
  ]
 }

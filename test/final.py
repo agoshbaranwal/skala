@@ -58,6 +58,8 @@ for d in json.load(open(os.path.join(REPO, "decks", "index.json")))["decks"]:
     deck = json.load(open(os.path.join(REPO, "decks", d["file"])))
     DECKS[deck["id"]] = deck
 CARD = {c["id"]: (deck["id"], c) for deck in DECKS.values() for c in deck["cards"]}
+# Round 26: a category made for some places ("only") shows on the checks' phone, in India, only if India or cricket is one
+def in_india(d): return not d.get("only") or any(p in ("in", "cricket") for p in d["only"])
 
 FAIL, PASS = [], []
 def check(ok, what):
@@ -319,7 +321,7 @@ def ways():
         # A topic, its categories.
         tap(c, ".ru-poster[data-topic='Film and TV']", what="Movies"); time.sleep(0.3)
         cats = c.eval("return [...document.querySelectorAll('.ru-tgrid .ru-cat')].map(b => b.dataset.deck)")
-        check(ru_state(c) == "topic" and sorted(cats) == sorted(d["id"] for d in DECKS.values() if d.get("group") == "Film and TV"), "Movies opens its categories %s" % cats)
+        check(ru_state(c) == "topic" and sorted(cats) == sorted(d["id"] for d in DECKS.values() if d.get("group") == "Film and TV" and in_india(d)), "Movies opens its categories %s" % cats)
         check(text_of(c, ".ru-page-title") == "Movies" and bg(c) == "rgb(75, 47, 208)", "under its name, in Medium's purple (%s)" % bg(c))
         # The sheet.
         tap(c, ".ru-tgrid .ru-cat[data-deck=boxoffice]", what="Box office"); time.sleep(0.3)
@@ -924,7 +926,7 @@ def coach():
         time.sleep(1.2)
         check(c.eval(say) == "", "a wrong tile says nothing: the hearts show it")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
-        play_way(c, "classic", "price"); wait_state(c, "ready"); time.sleep(1.3)
+        play_way(c, "classic", "boxoffice"); wait_state(c, "ready"); time.sleep(1.3)
         check(not c.eval("return !!document.querySelector('.ru-coachhand')"), "the next game teaches nothing: once is enough")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
         # The bug of 13 Nov 2026: a newcomer whose first game was Rush never saw Classic's hint (counted as having played).
@@ -977,7 +979,9 @@ def coach():
         h = c.eval("return document.documentElement.scrollHeight")
         check(h < 1600, "You is short now (%spx tall on a phone; it was 3,638)" % h)
         tap(c, "[data-act=medals]", what="See all"); wait_state(c, "medals")
-        check(c.eval("return document.querySelectorAll('.ru-case-item').length") == len(DECKS) and text_of(c, ".ru-page-title") == "Medals at Medium", "every category, with its medal, on a page of its own")
+        # Round 26: what India is shown, plus a category made for elsewhere that you hold a best in (Price: the US and the rest)
+        shown_here = [i for i, d in DECKS.items() if in_india(d) or i in ("height", "speed", "films", "price", "boxoffice", "calories", "caffeine")]
+        check(c.eval("return document.querySelectorAll('.ru-case-item').length") == len(shown_here) and text_of(c, ".ru-page-title") == "Medals at Medium", "every category shown here, with its medal, on a page of its own")
         tap(c, ".ru-minilevels [data-level=easy]", what="Easy"); time.sleep(0.2)
         check(ru_state(c) == "medals" and text_of(c, ".ru-page-title") == "Medals at Easy", "  at any difficulty")
         c.eval("history.back(); return 1"); time.sleep(0.4)
@@ -1220,7 +1224,7 @@ def gameover():
     with Chrome(1280, 800) as c:
         c.resize(1280, 800)
         fresh(c)
-        play_way(c, "classic", "price"); wait_state(c, "ready")
+        play_way(c, "classic", "boxoffice"); wait_state(c, "ready")
         for _ in range(12):
             if ru_state(c) == "over": break
             # A wrong place each time: below everything if the tile is higher than the lowest, else above everything.
@@ -1246,7 +1250,8 @@ def bubble():
     import json as _j
     with phone() as c:
         fresh(c)
-        play_way(c, "classic", "water"); wait_state(c, "ready")
+        # (Round 26 gave every Water footprint tile a fact: Year founded still has tiles with and without one)
+        play_way(c, "classic", "founded"); wait_state(c, "ready")
         def look():
             return c.eval("""const b = document.querySelector('.ru-bubble'); if (!b || b.classList.contains('out')) return null;
               const r = b.getBoundingClientRect(), t = document.querySelector('.ru-tile[data-id="' + b.dataset.for + '"]').getBoundingClientRect();
@@ -1510,7 +1515,7 @@ def gone():
     with phone() as c:
         c.goto(BASE + "config.js", settle=0.05); c.eval("localStorage.clear(); return 1"); c.goto(BASE, settle=1.2)
         check(not c.eval("return !!document.querySelector('.ru-overlay')"), "a brand-new player is asked nothing first (11 Nov 2026)")
-        play_way(c, "classic", "price"); wait_state(c, "ready"); time.sleep(0.6)
+        play_way(c, "classic", "boxoffice"); wait_state(c, "ready"); time.sleep(0.6)
         check(not c.eval("return !!document.querySelector('.ru-hints, .ru-hint, .ru-tool, .ru-stars, .ru-overlay')"), "the first game has no box to read or close, and no star buttons")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.3)
         c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); time.sleep(0.3)
@@ -1667,7 +1672,7 @@ def subjects():
             c.eval("document.querySelector('.ru-posters.all .ru-poster[data-topic=\"%s\"]').click(); return 1" % k); time.sleep(0.15)
             got[k] = c.eval("return [...document.querySelectorAll('.ru-tgrid .ru-cat')].map(b => b.dataset.deck)")
             c.eval("document.querySelector('[data-act=back]').click(); return 1"); time.sleep(0.25)
-        every = set(DECKS)
+        every = set(i for i, d in DECKS.items() if not d.get("only") or set(d["only"]) & {"in", "cricket"})  # what India is shown (Round 26)
         inside = set(d for k, v in got.items() if not k.startswith("pack:") for d in v)
         check(inside == every, "the subjects' pages hold every category (%d of %d)" % (len(inside), len(every)))
         # Round 25: in India's time zone each topic starts with what India knows best (cricket, Bollywood); round25 checks Europe.
@@ -1816,7 +1821,7 @@ def gear():
         tap(c, "[data-act=theme]"); time.sleep(0.2); tap(c, "[data-act=close]"); time.sleep(0.2)
         # Rush: no difficulty.
         # Rush: the same two buttons, its own rules.
-        fresh(c); play_way(c, "rush", "price"); wait_state(c, "tot")
+        fresh(c); play_way(c, "rush", "boxoffice"); wait_state(c, "tot")
         check(c.eval("return !!document.querySelector('.ru-xinfo .ru-gear')"), "Rush has the gear too")
         tap(c, "[data-act=gear]", what="Rush's gear"); time.sleep(0.25); tap(c, ".ru-sheet [data-act=rules]", what="How to play"); time.sleep(0.25)
         check("higher one" in text_of(c, ".ru-hints-card") and "5 seconds" in text_of(c, ".ru-hints-card"), "and its own rules, from How to play in the gear")
@@ -1872,7 +1877,7 @@ def rooms():
     """His pick, 9 Nov 2026 (everything): an invite link, a shared room, the same tiles for everyone, live scores, one results list, a rematch."""
     a, b = phone(), phone()
     try:
-        fresh(a, extra={"recent": ["price"]})
+        fresh(a, extra={"recent": ["boxoffice"]})
         # Classic, start to finish.
         code = _room(a, "classic", "height")
         check("Waiting for friends" in text_of(a, ".ru-players"), "the room says it's waiting")
@@ -1945,7 +1950,7 @@ def rooms():
         check(text_of(a, "#ru-end-title") == "You won" or "right" in text_of(a, "#ru-end-title"), "and the game still ends")
         a.eval("document.querySelector('[data-act=home]').click(); return 1"); wait_state(a, "home")
         # Rush (the two cards against a clock since 11 Nov 2026): same pairs.
-        code = _room(a, "rush", "price"); _join(b, "Rahul", code); _both_start(a, b, "tot")
+        code = _room(a, "rush", "boxoffice"); _join(b, "Rahul", code); _both_start(a, b, "tot")
         pair = lambda c: c.eval("return [...document.querySelectorAll('.ru-x-pick')].map(x => x.dataset.card).join(',')")
         check(pair(a) and pair(a) == pair(b), "Rush shows both phones the same pair (%s)" % pair(a))
         check(c_count(a) == 2, "and everyone's score")
@@ -2438,7 +2443,9 @@ def round9():
         for q, deck in (("cricket", "cricketruns"), ("movies", "boxoffice"), ("ronaldo", "transfers"), ("spotify", "streams"), ("basketball", "nbapoints")):
             if deck in DECKS:
                 got = found(q)
-                check(deck in got, "searching “%s” finds %s %s" % (q, deck, got[:6]))
+                # Round 26: a category made for other places (NBA: the US and Canada) isn't in this phone's lists (India)
+                if in_india(DECKS[deck]): check(deck in got, "searching “%s” finds %s %s" % (q, deck, got[:6]))
+                else: check(deck not in got, "searching “%s” in India doesn't list %s, made for elsewhere %s" % (q, deck, got[:6]))
     # The privacy note says what friends can see.
     with phone() as c:
         fresh(c); c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
@@ -2479,7 +2486,8 @@ def round10():
         check(keys[:4] == HOME_TOPICS and keys[-4:] == ["pack:cricket", "pack:football", "pack:bollywood", "pack:kpop"], "All topics: the home's four first, the packs last %s" % keys)
         c.eval("document.querySelector('.ru-poster[data-topic=\"pack:cricket\"]').click(); return 1"); time.sleep(0.3)
         crick = c.eval("return [...document.querySelectorAll('.ru-tgrid .ru-cat[data-deck]')].map(b => b.dataset.deck)")
-        check(sorted(crick) == ["cricketgrounds", "cricketruns", "iplauction", "iplruns"], "the Cricket pack %s" % crick)
+        # (Round 26 added wickets to the pack: the list comes from the categories themselves; this phone is in India, where all show)
+        check(sorted(crick) == sorted(i for i, d in DECKS.items() if "cricket" in (d.get("packs") or [])) and "wickets" in crick, "the Cricket pack %s" % crick)
         # 8: one icon per category, on a plain window, the cards smaller than before.
         card = c.eval("const b = document.querySelector('.ru-tgrid .ru-cat[data-deck]'), w = b.querySelector('.ru-win'), r = b.getBoundingClientRect(); return [Math.round(r.height), getComputedStyle(w, '::before').content, Math.round(w.querySelector('svg g').getBoundingClientRect().width / w.getBoundingClientRect().width * 100)]")
         check(card[0] <= 121 and card[1] in ("none", "normal") and card[2] <= 70, "a smaller card (%dpx tall), no pattern behind, the icon %d%% of its window" % (card[0], card[2]))
@@ -2660,7 +2668,7 @@ def round19():
         to_home(c); tap(c, "[data-act=topics]", what="More topics"); time.sleep(0.3)
         c.eval("document.querySelector('.ru-regions .ru-cat[data-deck=olympics]').click(); return 1"); time.sleep(0.4)
         subs = c.eval("return [...document.querySelectorAll('.ru-psheet .hd .sub')].map(e => e.textContent)")
-        check(subs == ["Most medals to fewest medals", "Summer and Winter Games together"], "the play sheet says the two ends, then what is counted %s" % subs)
+        check(subs == ["Most medals to fewest medals", DECKS["olympics"]["scope"]], "the play sheet says the two ends, then what is counted %s" % subs)  # the scope line since Round 26
     # ---- 2. Freezes (his words: "show the streak freeze count ... every user starts with 2") ----
     with phone() as c:
         fresh(c, dev="r19fz001")
@@ -3064,8 +3072,14 @@ def round21():
         c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); time.sleep(0.6)
         fl = c.eval("return [...document.querySelectorAll('.ru-gbox .gname small')].map(x => x.textContent)")
         check(fl == ["Play live with friends. Highest score wins", "Find out which friend knows you best", "Make your prediction. Find out which friend was right"], "the friend games' lines are his picks %s" % fl)
-        ev = c.eval("return [RankUpEngine.dailyDeck(%s, '2026-12-25').id, RankUpEngine.dailyDeck(%s, '2026-12-26').id]" % ((json.dumps([{"id": d["id"], "daily": d.get("daily", True)} for d in json.load(open(os.path.join(REPO, "decks", "index.json")))["decks"]]),) * 2))
-        check(ev == ["boxoffice", "cricketruns"], "event days: Christmas is the box office, Boxing Day is cricket %s" % ev)
+        # The real decks' fields (the index has none of daily/since/dailyUntil/only)
+        real = []
+        for d in json.load(open(os.path.join(REPO, "decks", "index.json")))["decks"]:
+            f = json.load(open(os.path.join(REPO, "decks", d["file"])))
+            real.append({k: f[k] for k in ("id", "daily", "since", "dailyUntil", "only") if k in f})
+        ev = c.eval("const d = %s; return [RankUpEngine.dailyDeck(d, '2026-12-25').id, RankUpEngine.dailyDeck(d, '2026-12-26')]" % json.dumps(real))
+        check(ev[0] == "boxoffice", "event days: Christmas is the box office %s" % ev[0])
+        check(ev[1]["id"] != "cricketruns" and not ev[1].get("only"), "  Boxing Day is no longer cricket: a category for everyone %s" % ev[1])
     for page, want in (("privacy.html", "13 and over"), ("delete.html", "Delete my account")):
         body = urllib.request.urlopen(BASE + page).read().decode()
         check(want in body, "%s says %r" % (page, want))
@@ -3533,12 +3547,12 @@ def round25():
     check(sport[0] in cricket, "  and Sports opens on cricket %s" % sport[:4])
     four, sport = topics_in("Europe/Berlin")
     check(four == ["World", "Sport", "Film and TV", "Nature and science"], "Europe's home: World, Sports, Movies, Science %s" % four)
-    check(set(sport[-4:]) == cricket, "  and Sports keeps cricket last %s" % sport)
+    check(not set(sport) & cricket, "  and Sports has no cricket (Round 26: made for cricket countries) %s" % sport)
     four, _ = topics_in("America/New_York")
     check(four == ["World", "Sport", "Film and TV", "Nature and science"], "the US's home: World, Sports, Movies, Science %s" % four)
     # Easy deals what your region knows: the category where Europe's well-known tiles differ most from the worldwide ones.
     def gap(d): return len([c for c in d["cards"] if c.get("known", 1) == 1 and c.get("kn", "1111")[1] != "1"])
-    deck = max((d for d in built.values() if not d.get("packs") or "bollywood" not in d["packs"]), key=gap)
+    deck = max((d for d in built.values() if not d.get("only") or set(d["only"]) & {"eu", "de"}), key=gap)  # shown in Berlin
     eu_easy = {c["id"] for c in deck["cards"] if c.get("kn", "1111")[1] == "1"}
     dealt = set()
     with phone() as c:
@@ -3557,11 +3571,11 @@ def round25():
         c.eval("if (document.querySelector('.ru').dataset.state !== 'topics') document.querySelector('[data-act=topics]').click(); document.querySelector('.ru-regions .ru-cat[data-deck=caffeine]').click(); return 1"); time.sleep(0.6)
         scope = text_of(c, ".ru-psheet .ru-scope")
         check(scope == "Per 100 ml", "Caffeine's sheet: Per 100 ml (%s)" % scope)
-    for d, want in (("caffeine", "Per 100 ml"), ("sugar", "Per 100 g or 100 ml"), ("calories", "Per 100 g")):
+    for d, want in (("caffeine", "Per 100 ml"), ("sugar", "Per 100 g or 100 ml"), ("calories", "Per 100 g or 100 ml")):  # Calories holds drinks too since Round 26
         x = built[d]; sizes = [c["label"] + " / " + c.get("detail", "") for c in x["cards"] if re.search(r"\b\d+(\.\d+)?\s?(ml|fl oz|oz|g|l|litres?)\b|\bone (cup|can|bottle|glass|serving|slice|tablespoon|teaspoon|bar|stick|shot)\b", (c["label"] + " " + c.get("detail", "")), re.I)]
         check(x.get("scope") == want and not sizes, "%s: %s, and no tile names a serving size %s" % (d, want, sizes[:3]))
     local = [c["label"] for c in built["price"]["cards"] if c["label"] in ("US postage stamp", "Costco hot dog combo", "Powerball ticket", "New York subway ride")]
-    check(not local, "price: the US-only items are gone %s" % local)
+    check(built["price"].get("only") == ["us", "w"], "price (US prices since Round 26) is shown only in the US, Canada and outside India and Europe %s" % built["price"].get("only"))
 
 def round26():
     """Round 26 (26-27 Nov 2026): his autonomous "biggest upgrade" session. First, his testers: Rush's card "used to change
@@ -3585,6 +3599,14 @@ def round26():
         wrong = pick(False)
         check("lose" in wrong[0] and wrong[1] != "rgb(255, 255, 255)" and wrong[3] == "rgb(255, 122, 107)", "a wrong answer: the card is red at once, with a cross %s" % wrong)
         shot(c, "r26-rush-wrong")
+        # Dark mode too (found by the contrast check, 26 Nov: there the card's dark colours outranked the verdict).
+        fresh(c, extra={"theme": "dark", "cookies": False}); wait_state(c, "home")
+        c.eval(go_js("speed", "rush")); wait_state(c, "tot"); time.sleep(0.5)
+        dark = pick(True)
+        check("win" in dark[0] and dark[1] == "rgb(61, 220, 151)", "in dark mode too, a right answer turns the card green at once %s" % dark[:2])
+        time.sleep(0.6)
+        dark = pick(False)
+        check("lose" in dark[0] and dark[1] == "rgb(255, 122, 107)", "  and a wrong one red %s" % dark[:2])
     # A friend's Rush link deals the same pairs wherever it's opened (Round 25 dealt solo games by region; the link now
     # says which: rg). Found when the rush part's friend got a different first pair.
     firsts = {}
@@ -3595,6 +3617,221 @@ def round26():
             c.eval("const b = document.querySelector('[data-act=go], [data-act=play-rush], .ru-x-start'); if (b) b.click(); return 1"); wait_state(c, "tot"); time.sleep(0.5)
             firsts[tz] = sorted(tot_cards(c))
     check(len({tuple(v) for v in firsts.values()}) == 1, "a friend's Rush link deals the same first pair in Berlin, India and New York %s" % firsts)
+
+def round26_rush():
+    """Round 26, Rush that feels alive (the research's feedback spec, his pauses kept): ticks and crosses under the clock,
+    the last pair's numbers in a slim line, a rising run (warm rims from 5, a burst at 5), the right vibration for each
+    moment (the +3 s bonus played as an error in the app), and on Medium one well-known card in every pair."""
+    with phone() as c:
+        fresh(c, extra={"cookies": False}); wait_state(c, "home")
+        # A stand-in for the phone app's vibration, to read what each moment asks for.
+        c.eval(go_js("speed", "rush", "easy")); wait_state(c, "tot"); time.sleep(0.5)
+        c.eval("window.__buzz = []; window.TriviwNative = Object.assign(window.TriviwNative || {}, { on: true, buzz: (p, k) => { window.__buzz.push(k || ''); return true; } }); return 1")
+        burst = heat = None
+        for i in range(6):
+            a, b = tot_cards(c)
+            hi = a if CARD[a][1]["value"] > CARD[b][1]["value"] else b
+            c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % hi)
+            if i == 4:
+                time.sleep(0.05); burst = c.eval("const b = document.querySelector('.ru-x-burst'); return b ? b.textContent : null")
+            time.sleep(0.45)
+            if i == 4: heat = c.eval("return document.querySelector('.ru-x-tot').dataset.heat")
+        trail = c.eval("return [[...document.querySelectorAll('.ru-x-trail .marks i')].map(i => i.dataset.ok).join(''), (document.querySelector('.ru-x-trail .last') || {}).textContent || '']")
+        check(trail[0] == "111111", "six right: six ticks under the clock (%s)" % trail[0])
+        check(" \u00b7 " in trail[1] and ("km/h" in trail[1] or "mph" in trail[1]), "  and the last pair's numbers in one line: %s" % trail[1])
+        check(burst == "5" and heat == "1", "  at 5 in a row a burst shows 5 and the cards warm (burst %s, heat %s)" % (burst, heat))
+        kinds = c.eval("return window.__buzz")
+        check(kinds and all(k == "success" for k in kinds) and len(kinds) == 6, "  every right answer, the +3 s bonus included, vibrates as a success in the app %s" % kinds)
+        a, b = tot_cards(c)
+        lo = a if CARD[a][1]["value"] < CARD[b][1]["value"] else b
+        c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % lo); time.sleep(0.9)
+        kinds = c.eval("return window.__buzz")
+        marks = c.eval("return [...document.querySelectorAll('.ru-x-trail .marks i')].map(i => i.dataset.ok).join('')")
+        check(kinds[-1] == "error" and marks == "1111110", "a wrong answer: an error vibration and a cross in the row (%s, %s)" % (kinds[-1], marks))
+        check(c.eval("return document.querySelectorAll('.ru-x-pick').length") == 2, "  only ever two cards on screen")
+        shot(c, "r26-rush-trail")
+    # Medium: one card of every pair is well known where the player is (the Round 25 ratings).
+    with phone() as c:
+        c.send("Emulation.setTimezoneOverride", timezoneId="Europe/Berlin")
+        fresh(c, extra={"cookies": False}); wait_state(c, "home")
+        c.eval(go_js("population", "rush", "normal")); wait_state(c, "tot"); time.sleep(0.5)
+        built = {d["id"]: d for d in json.load(open(os.path.join(REPO, "dist", "decks.json")))["decks"]}
+        kn = {x["id"]: x.get("kn", "1111")[1] for x in built["population"]["cards"]}
+        bad = []
+        for i in range(8):
+            pair = tot_cards(c)
+            if "1" not in (kn[pair[0]], kn[pair[1]]): bad.append(pair)
+            c.eval("const p = document.querySelectorAll('.ru-x-pick'); if (p.length === 2 && !p[0].disabled) p[0].click(); return 1"); time.sleep(0.85)
+            if ru_state(c) != "tot": break
+        check(not bad, "on Medium in Europe, every pair has a card Europe knows well %s" % bad[:2])
+
+def round26_game():
+    """Round 26: the album (every card you've got right, per category), New on new categories, colour-blind mode (blue and
+    orange; the ticks and crosses stay), and a Rush game that ends on its best moment (Challenge leads after a new best)."""
+    with phone() as c:
+        fresh(c, extra={"cookies": False, "rush2:best:easy:speed": 2}); wait_state(c, "home")
+        c.eval(go_js("speed", "rush", "easy")); wait_state(c, "tot"); time.sleep(0.5)
+        got = set()
+        for i in range(4):
+            a, b = tot_cards(c); hi = a if CARD[a][1]["value"] > CARD[b][1]["value"] else b
+            c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % hi); got.update([a, b]); time.sleep(0.45)
+        album = c.eval("return JSON.parse(localStorage.getItem('rankup:rankup:album') || '{}')")
+        kept = {"speed-" + k for k in (album.get("speed") or {})}
+        check(kept == got, "Rush: both cards of every pair got right go in the album (%d kept, %d played)" % (len(kept), len(got)))
+        # Run the clock out: a new best (from 2) leads with Challenge, and the best moment comes first.
+        c.eval("window.__t = performance.now(); return 1")
+        t0 = time.time()
+        while ru_state(c) == "tot" and time.time() - t0 < 70: time.sleep(1)
+        time.sleep(1)
+        first = c.eval("const b = document.querySelector('.ru-panel .ru-actions .ru-btn-primary'); return b ? [b.dataset.act, b.innerText] : null")
+        sub = text_of(c, ".ru-panel .ru-end-sub")
+        check(first and first[0] == "send", "after a new best, Challenge leads %s" % first)
+        check(sub.startswith("New best, up from 2") and "Best run: 4 in a row" in sub, "  and the best moment comes first: %s" % sub)
+        shot(c, "r26-rush-end")
+    with phone() as c:
+        fresh(c, extra={"cookies": False, "album": {"speed": {"1": 1, "2": 1, "3": 1}}}); wait_state(c, "home")
+        c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.4)
+        c.eval("document.querySelector('.ru-regions .ru-cat[data-deck=speed]').click(); return 1"); time.sleep(0.6)
+        row = text_of(c, ".ru-albumrow")
+        n = len(DECKS["speed"]["cards"])
+        check("Album" in row and ("3 of %d" % n) in row, "the category's sheet shows its album: %s" % row.replace("\n", " "))
+        c.eval("document.querySelector('.ru-albumrow').click(); return 1"); wait_state(c, "album"); time.sleep(0.4)
+        cards = c.eval("return [...document.querySelectorAll('.ru-albumcard')].map(x => x.dataset.card)")
+        vals = [CARD[x][1]["value"] for x in cards]
+        check(sorted(cards) == ["speed-1", "speed-2", "speed-3"] and vals == sorted(vals, reverse=True), "  the album page: the three cards, highest first %s" % cards)
+        check(("%d more to find" % (n - 3)) in text_of(c, ".ru-albumleft"), "  and how many are left to find")
+        shot(c, "r26-album")
+    # New on a category added in the last two weeks, until it's played.
+    with phone() as c:
+        fresh(c, extra={"cookies": False}); wait_state(c, "home")
+        c.eval("const app = document.querySelector('.ru'); return 1")
+        news = c.eval("document.querySelector('[data-act=topics]').click(); return [...document.querySelectorAll('.ru-cat .ru-newtag')].map(t => t.closest('.ru-cat').dataset.deck)")
+        today = c.eval("return RankUpEngine.utcDay()")  # the day the game counts by
+        import datetime as _d
+        want = sorted(i for i, d in DECKS.items() if d.get("added") and in_india(d) and 0 <= (_d.date.fromisoformat(today) - _d.date.fromisoformat(d["added"])).days < 14)
+        check(sorted(set(news)) == want, "New shows on exactly the categories added in the last two weeks that show here %s" % sorted(set(news))[:12])
+    # Colour-blind mode, from Settings: blue for right, orange for wrong.
+    with phone() as c:
+        fresh(c, extra={"cookies": False}); wait_state(c, "home")
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
+        c.eval("document.querySelector('[data-act=settings]').click(); return 1"); wait_state(c, "settings"); time.sleep(0.3)
+        c.eval("document.querySelector('[data-act=cb]').click(); return 1"); time.sleep(0.2)
+        on = c.eval("return [document.querySelector('.ru').dataset.cb, getComputedStyle(document.querySelector('.ru')).getPropertyValue('--ru-mint').trim()]")
+        check(on[0] == "on" and on[1].upper() == "#5AB0FF", "Settings, Colour-blind mode: right turns blue %s" % on)
+
+def round26_pics():
+    """Round 26, pictures on cards (his pick: "After launch, pictures first"): a free-licence photo of the thing itself,
+    credited; on by themselves from 2 Dec (the day after his post), or from Settings, Pictures on cards."""
+    built = {d["id"]: d for d in json.load(open(os.path.join(REPO, "dist", "decks.json")))["decks"]}
+    with_pic = {c["id"] for c in built["height"]["cards"] if c.get("pic")}
+    import datetime as _d
+    before = _d.date.today() < _d.date(2026, 12, 2)
+    with phone() as c:
+        fresh(c, extra={"cookies": False}); wait_state(c, "home")
+        c.eval(go_js("height", "rush", "easy")); wait_state(c, "tot"); time.sleep(0.8)
+        n = c.eval("return document.querySelectorAll('.ru-x-pick .ru-pic').length")
+        if before: check(n == 0, "before 2 Dec, no pictures unless chosen (%d)" % n)
+        else: check(n >= 1, "from 2 Dec, pictures by themselves (%d)" % n)
+    with phone() as c:
+        fresh(c, extra={"cookies": False, "pics": True}); wait_state(c, "home")
+        c.eval(go_js("height", "rush", "easy")); wait_state(c, "tot"); time.sleep(1.2)
+        seen = []
+        for _ in range(4):
+            info = c.eval("return [...document.querySelectorAll('.ru-x-pick')].map(b => { const i = b.querySelector('.ru-pic'); return [b.dataset.card, i ? i.naturalWidth : -1, i ? Math.round(i.getBoundingClientRect().width) : 0]; })")
+            seen += info
+            a, b = tot_cards(c); hi = a if CARD[a][1]["value"] > CARD[b][1]["value"] else b
+            c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % hi); time.sleep(0.9)
+        wrong = [x for x in seen if (x[0] in with_pic) != (x[1] > 0)]
+        check(not wrong, "pictures on: a card with a credited picture shows it, loaded; one without shows none %s" % wrong[:3])
+        sizes = {x[2] for x in seen if x[1] > 0}
+        check(len(sizes) == 1, "  every picture the same size on a pair %s" % sizes)
+    with phone() as c:
+        fresh(c, extra={"cookies": False}); wait_state(c, "home")
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
+        c.eval("document.querySelector('[data-act=settings]').click(); return 1"); wait_state(c, "settings"); time.sleep(0.3)
+        c.eval("document.querySelector('[data-act=credits]').click(); return 1"); wait_state(c, "credits"); time.sleep(1.5)
+        rows = c.eval("return [...document.querySelectorAll('.ru-credits li')].map(li => [li.querySelector('b').textContent, li.querySelector('a').href, li.querySelector('a').textContent])")
+        shipped = json.load(open(os.path.join(REPO, "dist", "pics-credits.json")))
+        check(len(rows) == len(shipped) and all(r[1].startswith("https://commons.wikimedia.org/") and ", " in r[2] for r in rows),
+              "Settings, Picture credits: every picture's author and licence, linked to its page (%d of %d)" % (len(rows), len(shipped)))
+        # The page fits the phone: no row runs past the screen's edge, and the page never scrolls sideways
+        fit = c.eval("const w = innerWidth; return [document.documentElement.scrollWidth - w, [...document.querySelectorAll('.ru-credits li')].filter(li => { const r = li.getBoundingClientRect(); return r.left < 0 || r.right > w + 0.5; }).length]")
+        check(fit[0] <= 0 and fit[1] == 0, "  and it fits the phone: no sideways scroll, no row past the edge %s" % fit)
+        shot(c, "r26-credits")
+
+def round26_places():
+    """Round 26, his words: "If someone opens in India, they should see more Indian content and no content specific to
+    Europe. If someone opens in Germany, German-related content, more categories, or Europe in general ... Any amount should
+    be comparable." Each category says where it's for (only); the country comes from the time zone or Settings, Region."""
+    built = {d["id"]: d for d in json.load(open(os.path.join(REPO, "dist", "decks.json")))["decks"]}
+    def listed(tz, region=None):
+        with phone() as c:
+            c.send("Emulation.setTimezoneOverride", timezoneId=tz)
+            fresh(c, extra=dict({"cookies": False}, **({"region": region} if region else {}))); wait_state(c, "home"); time.sleep(0.3)
+            units = c.eval("return [RankUpEngine.format(8849, {suffix: ' m', compactFrom: null}), RankUpEngine.format(112, {suffix: ' km/h', sig: 3}), RankUpEngine.format(499000, {kind: 'inr'})]")
+            # Every topic's own page (All topics shows only each topic's first few), the fan packs too.
+            c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.4)
+            ids = set()
+            for t in c.eval("return [...document.querySelectorAll('.ru-posters.all .ru-poster')].map(p => p.dataset.topic)"):
+                if not c.eval("return !!document.querySelector('.ru-posters.all')"): c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.25)
+                c.eval("document.querySelector('.ru-posters.all .ru-poster[data-topic=\"%s\"]').click(); return 1" % t); time.sleep(0.3)
+                ids.update(c.eval("return [...document.querySelectorAll('.ru-tgrid .ru-cat[data-deck]')].map(b => b.dataset.deck)") or [])
+                c.eval("history.back(); return 1"); time.sleep(0.3)
+            return ids, units
+    mine = lambda only: {i for i, d in built.items() if d.get("only") and set(d["only"]) & set(only)}
+    other = lambda keep: {i for i, d in built.items() if d.get("only") and not set(d["only"]) & set(keep)}
+    for tz, places, units in (("Europe/Berlin", ["eu", "de"], "8,849 m"), ("Asia/Kolkata", ["in", "cricket"], "8,849 m"),
+                               ("America/New_York", ["us"], "29,032 ft"), ("Australia/Sydney", ["w", "au", "cricket"], "8,849 m"),
+                               ("Europe/London", ["eu", "gb", "cricket"], "8,849 m")):
+        ids, u = listed(tz)
+        check(mine(places) <= ids and not (ids & other(places)), "%s: its own categories show (%s), nobody else's (%s)" % (tz, sorted(mine(places))[:6], sorted(ids & other(places))[:4]))
+        check(u[0] == units, "  heights in %s" % u[0])
+        if tz == "Europe/London": check(u[1] == "69.6 mph", "  speeds in mph in the UK (%s)" % u[1])
+        if tz == "Asia/Kolkata": check(u[2] == "\u20b94.99 lakh", "  rupees in lakh (%s)" % u[2])
+    # An Indian in Berlin picks India under Settings, Region: India's categories come back; the cookie card still asks.
+    with phone() as c:
+        c.send("Emulation.setTimezoneOverride", timezoneId="Europe/Berlin")
+        fresh(c); wait_state(c, "home"); time.sleep(0.3)
+        c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
+        c.eval("document.querySelector('[data-act=settings]').click(); return 1"); wait_state(c, "settings"); time.sleep(0.3)
+        row = text_of(c, "[data-act=region-row] .now")
+        check(row == "Germany", "Settings shows the region the phone is in: %s" % row)
+        c.eval("document.querySelector('[data-act=region-row]').click(); return 1"); time.sleep(0.5)
+        first = c.eval("return [...document.querySelectorAll('.ru-regionsheet [data-region]')].slice(0, 2).map(b => [b.dataset.region, b.innerText.replace(/\\s+/g, ' ').trim()])")
+        check(first and first[0][0] == "auto" and "Germany" in first[0][1], "the Region list opens on Automatic, Germany %s" % first)
+        c.eval("const i = document.querySelector('.ru-regionsheet .ru-search-in'); i.value = 'indi'; i.dispatchEvent(new Event('input')); return 1"); time.sleep(0.2)
+        shown = c.eval("return [...document.querySelectorAll('.ru-regionsheet [data-region]')].filter(b => !b.hidden).map(b => b.dataset.region)")
+        check("in" in shown and len(shown) <= 4, "searching finds India %s" % shown)
+        shot(c, "r26-region-sheet")
+        c.eval("document.querySelector('.ru-regionsheet [data-region=in]').click(); return 1"); time.sleep(2.5); wait_state(c, ["home", "settings"])
+        c.eval("if (document.querySelector('.ru').dataset.state !== 'topics') document.querySelector('[data-act=topics]') && document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.5)
+        ids = set(c.eval("return [...document.querySelectorAll('.ru-regions .ru-cat[data-deck]')].map(b => b.dataset.deck)") or [])
+        check(mine(["in"]) <= ids, "after picking India in Berlin, India's categories show (%d of %d)" % (len(mine(["in"]) & ids), len(mine(["in"]))))
+        consent = c.eval("return !!document.querySelector('.ru-consent')")
+        check(consent, "  and the cookie card still asks, the phone being in Germany")
+    # Another region's own tiles are never dealt here (his words: "no content specific to Europe"): in India, Hard, in the
+    # category with the most of them.
+    def nines(d): return len([c for c in d["cards"] if c.get("kn", "1111")[0] == "9"])
+    deck = max((d for d in built.values() if not d.get("only") or "in" in d["only"]), key=nines)
+    dealt = set()
+    with phone() as c:
+        c.send("Emulation.setTimezoneOverride", timezoneId="Asia/Kolkata")
+        for _ in range(3):
+            fresh(c, extra={"cookies": False}); wait_state(c, "home")
+            c.eval(go_js(deck["id"], "classic", "hard")); wait_state(c, "ready"); time.sleep(0.6)
+            for _ in range(4):
+                if ru_state(c) != "ready": break
+                st = place(c, True, 0.8); dealt.update(st["line"]); dealt.add(st["hand"])
+    kn = {x["id"]: x.get("kn", "1111") for x in deck["cards"]}
+    bad = sorted(x for x in dealt if x in kn and kn[x][0] == "9")
+    check(len(dealt) >= 8 and not bad, "in India, Hard %s never deals a tile known elsewhere and not in India (%d dealt; %d such tiles in it) %s" % (deck["id"], len(dealt), nines(deck), bad[:3]))
+    # A category made for elsewhere still opens from a friend's link (hidden from the lists, never gone).
+    with phone() as c:
+        c.send("Emulation.setTimezoneOverride", timezoneId="Europe/Berlin")
+        fresh(c, url=BASE + "?rush=424242&s=5&cat=bollywoodyears&lvl=easy&rg=in", extra={"cookies": False}); time.sleep(1.5)
+        c.eval("const b = document.querySelector('[data-act=go], [data-act=play-rush], .ru-x-start'); if (b) b.click(); return 1"); wait_state(c, "tot"); time.sleep(0.5)
+        pair = tot_cards(c)
+        check(pair and all(CARD[x][0] == "bollywoodyears" for x in pair), "in Berlin, a friend's Bollywood Rush link still plays %s" % pair)
 
 # Every word on every screen can be read (Round 21: the ready-made events' questions were white on a white card on the live
 # site for a day and a half, and no check looked). Each visible piece of text is compared with what is actually behind it:
@@ -3657,8 +3894,27 @@ def contrast():
             look(theme + " the lock-in step")
             c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); time.sleep(0.6)
             c.eval("document.querySelector('[data-act=to-streak]').click(); return 1"); time.sleep(1.2); look(theme + " streak page")
+            # Round 26's screens: the album, Settings with Region, the Region list, Picture credits, Rush's row of answers
+            # (in colour-blind mode too).
+            fresh(c, dev="r21con%s" % theme[:2], extra={"theme": theme if theme == "dark" else None, "album": {"height": {"1": 1, "2": 1, "3": 1, "4": 1}}, "pics": True, "cookies": False})
+            c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.4)
+            c.eval("document.querySelector('.ru-regions .ru-cat[data-deck=height]').click(); return 1"); time.sleep(0.6); look(theme + " play sheet with its album")
+            c.eval("document.querySelector('.ru-albumrow').click(); return 1"); time.sleep(0.8); look(theme + " album page")
+            fresh(c, dev="r21con%s" % theme[:2], extra={"theme": theme if theme == "dark" else None, "pics": True, "cookies": False}); wait_state(c, "home")
+            c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
+            c.eval("document.querySelector('[data-act=settings]').click(); return 1"); wait_state(c, "settings"); time.sleep(0.4); look(theme + " settings")
+            c.eval("document.querySelector('[data-act=region-row]').click(); return 1"); time.sleep(0.6); look(theme + " region list")
+            c.eval("document.querySelector('.ru-regionsheet [data-act=close]').click(); return 1"); time.sleep(0.4)
+            c.eval("document.querySelector('[data-act=credits]').click(); return 1"); time.sleep(1.5); look(theme + " picture credits")
+            for cb in (False, True):
+                fresh(c, dev="r21con%s" % theme[:2], extra={"theme": theme if theme == "dark" else None, "cookies": False, "cb": cb, "pics": True})
+                c.eval(go_js("height", "rush", "easy")); wait_state(c, "tot"); time.sleep(0.5)
+                for i in range(3):
+                    a, b = tot_cards(c); lo = a if CARD[a][1]["value"] < CARD[b][1]["value"] else b
+                    c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % (lo if i == 1 else (b if lo == a else a))); time.sleep(0.12 if i == 2 else 0.9)
+                look(theme + " Rush, its answers row%s" % (" in colour-blind mode" if cb else ""))
 
-PARTS = {"round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "round21": round21, "round22": round22, "round23": round23, "round24": round24, "round25": round25, "round26": round26, "contrast": contrast, "every_count": every_count}
+PARTS = {"round26_pics": round26_pics, "round26_game": round26_game, "round26_rush": round26_rush, "round26_places": round26_places, "round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "round21": round21, "round22": round22, "round23": round23, "round24": round24, "round25": round25, "round26": round26, "contrast": contrast, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
@@ -3679,7 +3935,8 @@ FAULTS = [
     ("Keep going is gone after today's Rush", JS, 'o.keep && this.keepGoing ? this.keepGoing("rush", o.keep) : null,', "null,", "round19"),
     ("today's Play skips the choice of mode and difficulty", JS, "onclick: () => (going ? this.start(deck, true, { level: going }) : this.dailySheet(false)) });", "onclick: () => this.start(deck, true) });", "round19"),
     ("new players start with no freezes", JS, "s = { n: 0, last: null, best: 0, freezes: FREEZE_MAX,", "s = { n: 0, last: null, best: 0, freezes: 0,", "round19"),
-    ("the Bollywood pack shows outside India", JS, 'const INDIA_ONLY = ["bollywood"];', "const INDIA_ONLY = [];", "round19"),
+    # (Round 26: places.js and the categories' "only" lists replaced INDIA_ONLY; a pack is now built from the categories shown here)
+    ("the Bollywood pack shows outside India", JS, "decks: byEase(this.decks.filter((d) => (d.packs || []).indexOf(id) >= 0))", "decks: byEase(this.allDecks.filter((d) => (d.packs || []).indexOf(id) >= 0))", "round19"),
     ("a game waits for every tile, even today's", JS, "if (this.cardsAll === false && !(deck && deck.cards && deck.cards.length)) {", "if (this.cardsAll === false) {", "round19"),
     ("the home's topics never follow what you play", JS, "if (played < 3) return HOME;", "return HOME;", "round19"),
     ("a category's note replaces its two ends again", JS, "function rangeOf(d) { return d.range || ", "function rangeOf(d) { return d.scope || d.range || ", "round19"),
@@ -3805,7 +4062,8 @@ FAULTS = [
     ("Best shows on every record ever set", JS, "if (!seen[k]) { seen[k] = 1; out.add(bestKey(x)); }", "out.add(bestKey(x));", "round22"),
     ("the With friends chip shows every game", JS, 'f === "friends" ? isFriendGame(x) : !isFriendGame(x)', 'f === "friends" ? true : !isFriendGame(x)', "round22"),
     ("a quiz you answered stays out of History", JS, 'if (this.histPatch) this.histPatch((x) => x.m === "quiz" && x.qc === d.code,', 'if (false) this.histPatch((x) => x.m === "quiz" && x.qc === d.code,', "round22"),
-    ("a changed call adds a second line", JS, 'this.histPatch((y) => y.m === "call" && y.cc === d.code, { m: "call", cc: d.code, q: qOf(d)', 'this.histPatch((y) => false, { m: "call", cc: d.code, q: qOf(d)', "round22"),
+    # (Round 26 retired "a changed call adds a second line": since Round 24 a call is final once locked, so a call's History
+    # line is made once, when it's made or locked, and the path that updated a changed call's line can't run.)
     ("a decided call's points never reach History", JS, "if (pts && this.histPatch) this.histPatch(", "if (false) this.histPatch(", "round22"),
     ("practise groups by category again, not by game", JS, "if (!x.tl || !left.size) return;", "return;", "round22"),
     ("practise shows the answers", JS, 'text: c.label, onclick: () => this.showDetail({ card: c }, g.dk)', 'text: c.label + ": " + E.format(c.value, g.dk.format), onclick: () => this.showDetail({ card: c }, g.dk)', "round22"),
@@ -3816,14 +4074,35 @@ FAULTS = [
     ("the cookie card asks everyone", JS, "if (this.st.get(\"cookies\", null) !== null || !this.consentArea() || this.el.querySelector(\".ru-consent\")) return;", "if (this.st.get(\"cookies\", null) !== null || this.el.querySelector(\".ru-consent\")) return;", "round21"),
     ("the cookie card covers the game", CSS, ".ru:has(.ru-tabs) .ru-consent { display: block; }", ".ru-consent { display: block; }", "round21"),
     ("Reject is smaller than Accept", CSS, ".ru-consent button { flex: 1;", ".ru-consent button[data-act=cookies-no] { font-size: 11px; } .ru-consent button { flex: 0 0 auto; padding: 0 10px;", "round21"),
+    # Round 26 (26-27 Nov 2026): his "biggest upgrade" session.
+    ("another region's own tiles are dealt here", JS, "return (i !== undefined && c.kn ? +c.kn[i] : 0) || c.known || 1;", "return Math.min(3, (i !== undefined && c.kn ? +c.kn[i] : 0) || c.known || 1);", "round26_places"),
+    ("a category made for elsewhere shows here", JS, "function showsFor(deck, places) { return !deck.only", "function showsFor(deck, places) { return true || !deck.only", "round26_places"),
+    ("Settings, Region is ignored", JS, 'regionPick = typeof pick === "string" && /^(auto|[a-z]{2})$/.test(pick) ? pick : "auto";', 'regionPick = "auto";', "round26_places"),
+    ("the US sees metres", JS, 'function unitsHere() { const c = country(); return c === "us" ? "us" : c === "gb" ? "uk" : null; }', "function unitsHere() { return null; }", "round26_places"),
+    ("a category made for elsewhere can't open from a link", JS, "App.prototype.deckById = function (id) { return (this.allDecks || this.decks).find(", "App.prototype.deckById = function (id) { return this.decks.find(", "round26_places"),
+    ("the Region list can't be searched", JS, 'b.hidden = !!q && b.dataset.region !== "auto" && b.textContent.toLocaleLowerCase().indexOf(q) < 0;', "b.hidden = false;", "round26_places"),
+    ("Rush's row of answers is gone", JS, "if (box) { box.dataset.heat = String(heat()); if (marks.length) bar.after(trail()); }", "if (box) { box.dataset.heat = String(heat()); }", "round26_rush"),
+    ("the last pair's numbers are gone", JS, 'lastPair ? h("span", { class: "last", text: lastPair }) : null);', "null);", "round26_rush"),
+    ("no burst at 5 in a row", JS, "if (run === 5 || run === 10 || run === 15) burst(run);", "", "round26_rush"),
+    ("the +3 s bonus vibrates as an error again", JS, 'buzz([12, 30, 18], "success");', "buzz([12, 30, 18]);", "round26_rush"),
+    ("a Medium pair can be two cards nobody knows", JS, 'const anchored = (j) => lvl !== "normal" || tries >= 40 || E.knownIn(p[i], region) === 1 || E.knownIn(p[j], region) === 1;', "const anchored = (j) => true;", "round26_rush"),
+    ("the album keeps nothing from Rush", JS, "if (ok) this.albumAdd(this.xDeck.id, [c.id, other.id]);", "", "round26_game"),
+    ("the category's sheet loses its album", JS, "if (!n || !got) return null;", "return null;", "round26_game"),
+    ("Challenge never leads after a new best", JS, 'lead: good ? "share" : null,', "lead: null,", "round26_game"),
+    ("New never shows on a new category", JS, "return days >= 0 && days < 14 && !Object.keys(this.tried(dk.id)).length;", "return false;", "round26_game"),
+    ("colour-blind mode changes nothing", CSS, '.ru[data-cb="on"] { --ru-mint: #5AB0FF; --ru-coral: #FF9F1C; }', "", "round26_game"),
+    ("pictures show before 2 Dec", JS, "return p === null ? E.utcDay() >= PICS_FROM : p === true;", "return p === null ? true : p === true;", "round26_pics"),
+    ("the picture credits run off the screen", CSS, ".ru-credits li { display: flex; flex-wrap: wrap;", ".ru-credits li { white-space: nowrap; display: flex; flex-wrap: nowrap;", "round26_pics"),
+    ("a picture's credit is missing", JS, "Object.keys(list).forEach((id) => { const hit =", "Object.keys(list).slice(1).forEach((id) => { const hit =", "round26_pics"),
+    ("dark mode hides Rush's verdict again", CSS, '.ru[data-theme="dark"] .ru-x-tot .ru-x-pick.win { --c: var(--ru-mint); --c-ink: #17122B; }', "", "round26"),
     # Round 26: a Rush link keeps its region; Rush's answer colour, there at once.
     ("a Rush link deals by the opener's region", JS, 'o.seed ? (["in", "eu", "us", "all"].indexOf(o.rg) >= 0 ? o.rg : null) : this.region();', 'o.seed ? this.region() : this.region();', "round26"),
-    ("Rush's answer colour fades in again", CSS, "transition: transform 70ms, box-shadow 70ms; }", "transition: transform 70ms, box-shadow 70ms, background-color 200ms; }", "round26"),
+    ("Rush's answer colour fades in again", CSS, "box-shadow: 0 7px 0 var(--lip); transition: transform 70ms, box-shadow 70ms; }", "box-shadow: 0 7px 0 var(--lip); transition: transform 70ms, box-shadow 70ms, background-color 200ms; }", "round26"),
     ("Rush's card loses its tick and cross", CSS, ".ru-x-tot .ru-x-pick.lose::after, .ru-x-tot .ru-x-pick.win::after { content: \"\";", ".ru-x-tot .ru-x-nope::after { content: \"\";", "round26"),
     # Round 25 (26 Nov 2026): tiles by region, each region's four posters, topics in the region's order.
     ("Easy ignores where you are", JS, "return (i !== undefined && c.kn ? +c.kn[i] : 0) || c.known || 1;", "return c.known || 1;", "round25"),
     ("a room deals each player their own region's tiles", JS, 'order: o.order, region: o.room || o.rand ? "all" : this.region(),', 'order: o.order, region: this.region(),', "rooms"),
-    ("a shared World Tour picks India-only stops", JS, "const pool = rand ? this.decks.filter((d) => !(d.packs || []).some((p) => INDIA_ONLY.indexOf(p) >= 0)) : this.decks;", "const pool = this.decks;", "rooms"),
+    ("a shared World Tour picks India-only stops", JS, "const pool = rand ? this.sharedMix(null) : this.soloMix();", "const pool = this.decks;", "rooms"),
     ("the home's four are the same everywhere", JS, 'const homeDefault = (app) => HOME_BY_REGION[app.region() === "in" ? "in" : "other"];', "const homeDefault = (app) => HOME_BY_REGION.in;", "round25"),
     ("a topic ignores what your region knows best", JS, "band(a, r) - band(b, r) || own(b, r) - own(a, r) || easeOf(a) - easeOf(b)", "easeOf(a) - easeOf(b)", "round25"),
     # Round 24 (25 Nov 2026): Call it every week: a timer, locked calls, weekly opening, India-only calls, the leaderboard.

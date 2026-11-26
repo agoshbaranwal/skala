@@ -5,11 +5,19 @@
  "property": "International runs",
  "top": "Most runs",
  "bottom": "Fewest runs",
- "rank": 2,
- "since": "2026-11-11",
  "format": {
   "compactFrom": null
  },
+ "scope": "Men and women, all formats, Nov 2026",
+ "only": [
+  "cricket"
+ ],
+ "packs": [
+  "cricket"
+ ],
+ "since": "2026-11-11",
+ "dailyUntil": "2026-12-02",
+ "rank": 2,
  "cards": [
   {
    "id": "cricketruns-1",
@@ -20,7 +28,7 @@
    "known": 1,
    "kr": {
     "in": 1,
-    "eu": 3,
+    "eu": 2,
     "us": 3
    },
    "fact": "Made his Test debut at 16 and later spent six years in India's parliament",
@@ -35,7 +43,7 @@
    "known": 1,
    "kr": {
     "in": 1,
-    "eu": 3,
+    "eu": 2,
     "us": 3
    },
    "fact": "Has won ten ICC awards, more than any other player"
@@ -64,7 +72,7 @@
    "known": 1,
    "kr": {
     "in": 1,
-    "eu": 3,
+    "eu": 2,
     "us": 3
    },
    "fact": "Won 220 matches as captain, more than anyone in international cricket",
@@ -116,18 +124,19 @@
    "factSource": "https://en.wikipedia.org/w/index.php?title=Rahul_Dravid&oldid=1380935658"
   },
   {
-   "id": "cricketruns-8",
+   "id": "cricketruns-67",
    "label": "Joe Root",
    "detail": "English batter and Test captain",
-   "value": 23181,
-   "source": "https://en.wikipedia.org/w/index.php?title=Joe_Root&oldid=1383896199",
+   "value": 23272,
    "known": 2,
    "kr": {
     "in": 2,
-    "eu": 3,
+    "eu": 2,
     "us": 3
    },
-   "fact": "Second on the all-time list for runs in Test cricket"
+   "source": "https://en.wikipedia.org/wiki/Joe_Root",
+   "fact": "Second on the all-time list for runs in Test cricket",
+   "calc": "Test 14,278 + ODI 8,101 (ESPNcricinfo, 18 Nov 2026) + T20I 893 (England T20I list, 19 Sep 2026)"
   },
   {
    "id": "cricketruns-9",
@@ -138,7 +147,7 @@
    "known": 1,
    "kr": {
     "in": 1,
-    "eu": 3,
+    "eu": 2,
     "us": 3
    },
    "fact": "Holds the top Test score, 400 not out, and the top first-class score, 501",
@@ -382,32 +391,34 @@
    "factSource": "https://en.wikipedia.org/w/index.php?title=Javed_Miandad&oldid=1382244871"
   },
   {
-   "id": "cricketruns-26",
+   "id": "cricketruns-68",
    "label": "Mushfiqur Rahim",
    "detail": "Bangladeshi wicketkeeper-batter",
-   "value": 16171,
-   "source": "https://en.wikipedia.org/w/index.php?title=Mushfiqur_Rahim&oldid=1376858630",
+   "value": 16357,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
    },
-   "fact": "Has more Test runs than any other Bangladeshi"
+   "source": "https://en.wikipedia.org/wiki/Mushfiqur_Rahim",
+   "fact": "Has more Test runs than any other Bangladeshi",
+   "calc": "Test 7,062 + ODI 7,795 + T20I 1,500 (ESPNcricinfo, 19 Nov 2026)"
   },
   {
-   "id": "cricketruns-27",
+   "id": "cricketruns-69",
    "label": "Babar Azam",
    "detail": "Pakistani batter and former captain",
-   "value": 16038,
-   "source": "https://en.wikipedia.org/w/index.php?title=Babar_Azam&oldid=1380962458",
+   "value": 16203,
    "known": 1,
    "kr": {
     "in": 2,
     "eu": 3,
     "us": 3
    },
-   "fact": "The first in ODI history to hit five hundreds in a row in one country"
+   "source": "https://en.wikipedia.org/wiki/Babar_Azam",
+   "fact": "The first in ODI history to hit five hundreds in a row in one country",
+   "calc": "Test 4,863 + ODI 6,744 + T20I 4,596 (Cricinfo, 18 Oct 2026)"
   },
   {
    "id": "cricketruns-28",
@@ -418,7 +429,7 @@
    "known": 3,
    "kr": {
     "in": 3,
-    "eu": 3,
+    "eu": 2,
     "us": 3
    },
    "fact": "Played more Tests in a row than anyone, passing Allan Border's 153",
@@ -448,7 +459,7 @@
    "known": 1,
    "kr": {
     "in": 2,
-    "eu": 3,
+    "eu": 2,
     "us": 3
    },
    "fact": "Wisden picked him as the greatest one-day batter of all time",
@@ -508,7 +519,7 @@
    "known": 2,
    "kr": {
     "in": 2,
-    "eu": 3,
+    "eu": 2,
     "us": 3
    },
    "fact": "Born in Pietermaritzburg, South Africa, before starring for England",
@@ -538,7 +549,7 @@
    "known": 2,
    "kr": {
     "in": 2,
-    "eu": 3,
+    "eu": 2,
     "us": 3
    },
    "fact": "Made the Super Over run out that won England the 2019 World Cup"
@@ -597,7 +608,7 @@
    "known": 1,
    "kr": {
     "in": 2,
-    "eu": 3,
+    "eu": 1,
     "us": 3
    },
    "fact": "Born in Christchurch, New Zealand, before moving to England"
@@ -675,18 +686,19 @@
    "factSource": "https://en.wikipedia.org/w/index.php?title=Martin_Crowe&oldid=1369530006"
   },
   {
-   "id": "cricketruns-46",
+   "id": "cricketruns-70",
    "label": "Sikandar Raza",
    "detail": "Zimbabwean all-rounder",
-   "value": 9382,
-   "source": "https://en.wikipedia.org/w/index.php?title=Sikandar_Raza&oldid=1384620639",
+   "value": 9627,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
     "us": 3
    },
-   "fact": "Born in Sialkot, Pakistan, before making his name with Zimbabwe"
+   "source": "https://en.wikipedia.org/wiki/Sikandar_Raza",
+   "fact": "Born in Sialkot, Pakistan, before making his name with Zimbabwe",
+   "calc": "Test 1,434 + ODI 4,824 + T20I 3,369 (Cricinfo, 12 Nov 2026)"
   },
   {
    "id": "cricketruns-47",
@@ -767,7 +779,7 @@
    "known": 2,
    "kr": {
     "in": 3,
-    "eu": 3,
+    "eu": 1,
     "us": 3
    },
    "fact": "Now sits in Britain's House of Lords as Baron Botham"
@@ -781,7 +793,7 @@
    "known": 1,
    "kr": {
     "in": 1,
-    "eu": 3,
+    "eu": 2,
     "us": 3
    },
    "fact": "His Test average of 99.94 is often called the greatest feat in any major sport"
@@ -865,7 +877,7 @@
    "known": 1,
    "kr": {
     "in": 1,
-    "eu": 3,
+    "eu": 2,
     "us": 3
    },
    "fact": "His first ball of the 1993 Ashes in England was dubbed the Ball of the Century"
@@ -968,9 +980,5 @@
    },
    "fact": "The first bowler to be ranked No. 1 in all three formats"
   }
- ],
- "packs": [
-  "cricket"
- ],
- "scope": "All formats: Test, ODI and T20"
+ ]
 }

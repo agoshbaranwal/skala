@@ -846,7 +846,8 @@
     "eu": 1,
     "us": 1
    },
-   "source": "https://en.wikipedia.org/wiki/Poker_Face_(song)"
+   "source": "https://en.wikipedia.org/wiki/Poker_Face_(song)",
+   "fact": "It became the best-selling single of 2009 worldwide"
   },
   {
    "id": "songs-55",
@@ -1057,6 +1058,258 @@
    },
    "source": "https://en.wikipedia.org/wiki/Flowers_(Miley_Cyrus_song)",
    "fact": "57 weeks at number one on Adult Contemporary, an airplay record"
+  },
+  {
+   "id": "songs-76",
+   "label": "Pyar Kiya To Darna Kya",
+   "detail": "Lata Mangeshkar's defiant love song in Mughal-e-Azam",
+   "value": 1960,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Mughal-e-Azam",
+   "fact": "Its set copied Lahore Fort's Sheesh Mahal and took two years to build"
+  },
+  {
+   "id": "songs-77",
+   "label": "Lag Jaa Gale",
+   "detail": "Lata Mangeshkar ballad from the film Woh Kaun Thi?",
+   "value": 1964,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Lag_Jaa_Gale",
+   "fact": "The director first rejected it; Manoj Kumar talked him into keeping it"
+  },
+  {
+   "id": "songs-78",
+   "label": "Mehbooba Mehbooba",
+   "detail": "Dance number from the blockbuster film Sholay",
+   "value": 1975,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Sholay",
+   "fact": "Its tune is based on Say You Love Me by Greek singer Demis Roussos"
+  },
+  {
+   "id": "songs-79",
+   "label": "Didi Tera Devar Deewana",
+   "detail": "Lata Mangeshkar's song from Hum Aapke Hain Koun..!",
+   "value": 1994,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Hum_Aapke_Hain_Koun..!",
+   "fact": "Its film was the first to gross over 100 crore rupees in India"
+  },
+  {
+   "id": "songs-80",
+   "label": "Tujhe Dekha To",
+   "detail": "Kumar Sanu and Lata Mangeshkar duet from DDLJ",
+   "value": 1995,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Tujhe_Dekha_To",
+   "fact": "It was shot among mustard flower fields in Gurgaon"
+  },
+  {
+   "id": "songs-81",
+   "label": "Chaiyya Chaiyya",
+   "detail": "A. R. Rahman song from the film Dil Se",
+   "value": 1998,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Chaiyya_Chaiyya",
+   "fact": "The dance was shot on top of a moving train, with no major special effects"
+  },
+  {
+   "id": "songs-82",
+   "label": "Kal Ho Naa Ho",
+   "detail": "Sonu Nigam sings the title song of a Shah Rukh Khan film",
+   "value": 2003,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Kal_Ho_Naa_Ho_(song)",
+   "fact": "Karan Johar waited a month for Sonu Nigam to come back and record it"
+  },
+  {
+   "id": "songs-83",
+   "label": "Dhoom Machale",
+   "detail": "Title song of the action film Dhoom",
+   "value": 2004,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Dhoom_Machale",
+   "fact": "Its singer, Tata Young, won an MTV Immies award for it"
+  },
+  {
+   "id": "songs-84",
+   "label": "Jai Ho",
+   "detail": "A. R. Rahman's anthem from Slumdog Millionaire",
+   "value": 2008,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Jai_Ho_(song)",
+   "fact": "Rahman first wrote it for the film Yuvvraaj, whose director turned it down"
+  },
+  {
+   "id": "songs-85",
+   "label": "Sheila Ki Jawani",
+   "detail": "Katrina Kaif's dance number from Tees Maar Khan",
+   "value": 2010,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Sheila_Ki_Jawani",
+   "fact": "Farah Khan won a Filmfare award for its dance moves"
+  },
+  {
+   "id": "songs-86",
+   "label": "Deewani Mastani",
+   "detail": "Shreya Ghoshal sings for Deepika in Bajirao Mastani",
+   "value": 2015,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Deewani_Mastani",
+   "fact": "Its set used over 20,000 mirrors and took ten days to film"
+  },
+  {
+   "id": "songs-87",
+   "label": "Kala Chashma",
+   "detail": "Katrina Kaif's party song from Baar Baar Dekho",
+   "value": 2016,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Kala_Chashma",
+   "fact": "It is a remake of an older Punjabi song"
+  },
+  {
+   "id": "songs-88",
+   "label": "Dilbar",
+   "detail": "Nora Fatehi's belly-dance hit from Satyameva Jayate",
+   "value": 2018,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Dilbar_(song)",
+   "fact": "The first Indian song to reach number three on Billboard's YouTube chart"
+  },
+  {
+   "id": "songs-89",
+   "label": "Raataan Lambiyan",
+   "detail": "Jubin Nautiyal and Asees Kaur duet from Shershaah",
+   "value": 2021,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Shershaah",
+   "fact": "Its album was the fastest Indian album to pass a billion streams"
+  },
+  {
+   "id": "songs-90",
+   "label": "Kesariya",
+   "detail": "Arijit Singh's love song from Brahmastra",
+   "value": 2022,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Kesariya_(song)",
+   "fact": "The first Indian song to pass 500 million streams on Spotify"
+  },
+  {
+   "id": "songs-91",
+   "label": "Chaleya",
+   "detail": "Arijit Singh and Shilpa Rao duet from Jawan",
+   "value": 2023,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Chaleya",
+   "fact": "Virat Kohli did its dance step during a World Cup match"
+  },
+  {
+   "id": "songs-92",
+   "label": "Tauba Tauba",
+   "detail": "Karan Aujla's song from the film Bad Newz",
+   "value": 2024,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Tauba_Tauba_(song)",
+   "fact": "It entered Canada's Billboard Hot 100 at number 25"
+  },
+  {
+   "id": "songs-93",
+   "label": "Saiyaara",
+   "detail": "Title song of Mohit Suri's love story Saiyaara",
+   "value": 2025,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Saiyaara_(soundtrack)",
+   "fact": "A vinyl edition of its album was unveiled at Wembley Stadium"
   }
  ]
 }

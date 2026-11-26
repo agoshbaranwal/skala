@@ -8,6 +8,8 @@
  "format": {
   "sig": 3
  },
+ "scope": "Latest counts; cities as UN urban areas",
+ "gap": 0.02,
  "cards": [
   {
    "id": "population-1",
@@ -21,6 +23,7 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "A beach on Direction Island was named the best in Australia",
    "as": "the Cocos (Keeling) Islands"
   },
   {
@@ -34,7 +37,8 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Anyone can walk into St Peter's Square and Basilica for free"
   },
   {
    "id": "population-3",
@@ -47,7 +51,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its name translates as 'behold the coconut'"
   },
   {
    "id": "population-4",
@@ -60,7 +65,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its native pine tree is the symbol shown on the island's flag"
   },
   {
    "id": "population-5",
@@ -74,6 +80,7 @@
     "eu": 2,
     "us": 3
    },
+   "fact": "Five kinds of penguin live here, yet the islands have no trees",
    "as": "the Falkland Islands"
   },
   {
@@ -87,7 +94,8 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Its tortoise Jonathan is the world's oldest known living land animal"
   },
   {
    "id": "population-7",
@@ -100,7 +108,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its name means 'eight standing together' in Tuvaluan"
   },
   {
    "id": "population-8",
@@ -114,6 +123,7 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "In 2017 it created Marae Moana, then the world's largest protected area",
    "as": "the Cook Islands"
   },
   {
@@ -127,7 +137,8 @@
     "in": 2,
     "eu": 1,
     "us": 2
-   }
+   },
+   "fact": "It has one of the world's first protected marine habitats"
   },
   {
    "id": "population-10",
@@ -140,7 +151,8 @@
     "in": 2,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "67% of its electricity comes from renewables, mostly hydropower"
   },
   {
    "id": "population-11",
@@ -153,7 +165,9 @@
     "in": 2,
     "eu": 2,
     "us": 1
-   }
+   },
+   "fact": "Somerset Bridge here is the world's smallest drawbridge, with a 32-inch gap",
+   "factSource": "https://en.wikipedia.org/wiki/Bermuda"
   },
   {
    "id": "population-12",
@@ -167,6 +181,7 @@
     "eu": 3,
     "us": 3
    },
+   "fact": "An old saying claims you can see six kingdoms from its highest peak",
    "as": "the Isle of Man"
   },
   {
@@ -180,7 +195,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its postage stamps have come in odd shapes, even hearts and bananas"
   },
   {
    "id": "population-14",
@@ -194,6 +210,7 @@
     "eu": 2,
     "us": 3
    },
+   "fact": "A palm found only here grows the world's heaviest seed",
    "as": "the Seychelles"
   },
   {
@@ -207,7 +224,8 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "It is the smallest nation ever to reach a football World Cup"
   },
   {
    "id": "population-16",
@@ -220,7 +238,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "In 2011 it skipped Friday 30 December by jumping a day ahead in time"
   },
   {
    "id": "population-17",
@@ -233,7 +252,8 @@
     "in": 2,
     "eu": 3,
     "us": 2
-   }
+   },
+   "fact": "It has the Caribbean's second-largest hawksbill turtle breeding group"
   },
   {
    "id": "population-18",
@@ -260,7 +280,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "It was the first country in Asia to ban shark finning nationwide"
   },
   {
    "id": "population-20",
@@ -274,6 +295,7 @@
     "eu": 2,
     "us": 2
    },
+   "fact": "Its cowry shells fed the largest shell-money trade in history",
    "as": "the Maldives"
   },
   {
@@ -287,7 +309,8 @@
     "in": 3,
     "eu": 1,
     "us": 2
-   }
+   },
+   "fact": "The ancient Greeks may have named it after its honey bees"
   },
   {
    "id": "population-22",
@@ -300,7 +323,8 @@
     "in": 3,
     "eu": 1,
     "us": 2
-   }
+   },
+   "fact": "In 2020 it became the first country to make public transport free"
   },
   {
    "id": "population-23",
@@ -313,7 +337,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its Lake Assal is the lowest place in all of Africa"
   },
   {
    "id": "population-24",
@@ -326,7 +351,8 @@
     "in": 1,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "The dodo, a flightless bird, was known to live only on this island"
   },
   {
    "id": "population-25",
@@ -339,7 +365,8 @@
     "in": 2,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "It is the only US state never to record a temperature below 0°F"
   },
   {
    "id": "population-26",
@@ -352,21 +379,8 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
-  },
-  {
-   "id": "population-27",
-   "label": "Paris",
-   "detail": "France's capital, the city itself",
-   "value": 2102650,
-   "source": "https://en.wikipedia.org/wiki/Paris",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
    },
-   "fact": "Only the fourth biggest city in the European Union"
+   "fact": "Its local dialect, Kiunguja, is the standard form of Swahili"
   },
   {
    "id": "population-28",
@@ -379,20 +393,8 @@
     "in": 2,
     "eu": 1,
     "us": 1
-   }
-  },
-  {
-   "id": "population-29",
-   "label": "Buenos Aires",
-   "detail": "Argentina's capital, the city itself",
-   "value": 3121707,
-   "source": "https://en.wikipedia.org/wiki/Buenos_Aires",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   }
+   },
+   "fact": "Its early name is said to mean land of wood and water"
   },
   {
    "id": "population-30",
@@ -405,12 +407,13 @@
     "in": 2,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "With 250+ sunny days a year, it is called the Land of the Eternal Blue Sky"
   },
   {
    "id": "population-31",
-   "label": "Dubai",
-   "detail": "The whole emirate in the UAE",
+   "label": "Emirate of Dubai",
+   "detail": "One of the seven emirates of the UAE",
    "value": 3944751,
    "source": "https://en.wikipedia.org/wiki/Dubai",
    "known": 1,
@@ -432,7 +435,8 @@
     "in": 1,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "Its New Year, Nyepi, is marked by a whole day of silence"
   },
   {
    "id": "population-33",
@@ -445,7 +449,8 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "It was the first country where all women could vote, in 1893"
   },
   {
    "id": "population-34",
@@ -458,7 +463,8 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Its Botanic Gardens are the only tropical garden on the World Heritage list"
   },
   {
    "id": "population-35",
@@ -471,62 +477,8 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
-  },
-  {
-   "id": "population-36",
-   "label": "Cairo",
-   "detail": "Egypt's capital, the city itself",
-   "value": 9801536,
-   "source": "https://en.wikipedia.org/wiki/Cairo",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
    },
-   "fact": "Part of the biggest urban area in Africa"
-  },
-  {
-   "id": "population-37",
-   "label": "São Paulo",
-   "detail": "Brazil's biggest city, city limits only",
-   "value": 11904961,
-   "source": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 2
-   }
-  },
-  {
-   "id": "population-38",
-   "label": "Tokyo",
-   "detail": "Japan's capital, the city not the metro area",
-   "value": 14254039,
-   "source": "https://en.wikipedia.org/wiki/Tokyo",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "33 million live in Greater Tokyo, the world's third biggest metro"
-  },
-  {
-   "id": "population-39",
-   "label": "Istanbul",
-   "detail": "Turkey's biggest city, the whole province",
-   "value": 15754053,
-   "source": "https://en.wikipedia.org/wiki/Istanbul",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Sits on two continents, about two thirds live on the European side"
+   "fact": "It has the highest life expectancy in the world"
   },
   {
    "id": "population-40",
@@ -539,21 +491,8 @@
     "in": 1,
     "eu": 2,
     "us": 2
-   }
-  },
-  {
-   "id": "population-41",
-   "label": "Shanghai",
-   "detail": "The whole Chinese municipality",
-   "value": 24874500,
-   "source": "https://en.wikipedia.org/wiki/Shanghai",
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
    },
-   "fact": "Home to the world's busiest container port"
+   "fact": "It had Asia's first known female ruler, Anula, from 47 BCE"
   },
   {
    "id": "population-42",
@@ -566,20 +505,8 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
-  },
-  {
-   "id": "population-43",
-   "label": "Ghana",
-   "detail": "West African country on the Gulf of Guinea",
-   "value": 30832019,
-   "source": "https://en.wikipedia.org/wiki/Demographics_of_Ghana",
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   }
+   },
+   "fact": "Its name comes from Latin for 'unknown southern land'"
   },
   {
    "id": "population-44",
@@ -592,7 +519,8 @@
     "in": 2,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Higher education in the Americas began in Lima, at San Marcos in 1551"
   },
   {
    "id": "population-45",
@@ -605,7 +533,9 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Its coastline is the longest in the world, at 243,042 km",
+   "factSource": "https://en.wikipedia.org/wiki/Canada"
   },
   {
    "id": "population-46",
@@ -618,7 +548,8 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Its name comes from argentum, the Latin word for silver"
   },
   {
    "id": "population-47",
@@ -645,7 +576,8 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "It has three capital cities: Pretoria, Cape Town and Bloemfontein"
   },
   {
    "id": "population-49",
@@ -659,6 +591,8 @@
     "eu": 1,
     "us": 1
    },
+   "fact": "It was the first country in the world to industrialise, in the 1700s",
+   "factSource": "https://en.wikipedia.org/wiki/United_Kingdom",
    "as": "the United Kingdom"
   },
   {
@@ -672,7 +606,8 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Flutes found here, 42,000 years old, are the oldest instruments ever found"
   },
   {
    "id": "population-51",
@@ -685,7 +620,8 @@
     "in": 3,
     "eu": 3,
     "us": 3
-   }
+   },
+   "fact": "Its Tokaido Shinkansen is the world's oldest high-speed rail line"
   },
   {
    "id": "population-52",
@@ -699,6 +635,7 @@
     "eu": 2,
     "us": 1
    },
+   "fact": "It is made up of about 7,641 islands",
    "as": "the Philippines"
   },
   {
@@ -726,7 +663,8 @@
     "in": 3,
     "eu": 2,
     "us": 3
-   }
+   },
+   "fact": "Indonesia first grew coffee here, starting in 1699"
   },
   {
    "id": "population-55",
@@ -739,7 +677,8 @@
     "in": 1,
     "eu": 2,
     "us": 2
-   }
+   },
+   "fact": "It has over 57 rivers that cross its borders, more than any country"
   },
   {
    "id": "population-56",
@@ -752,7 +691,8 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Early sailors nicknamed it the 'Land of Parrots'"
   },
   {
    "id": "population-57",
@@ -765,7 +705,8 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "Ancient Taxila here had one of the world's earliest universities"
   },
   {
    "id": "population-58",
@@ -778,7 +719,8 @@
     "in": 1,
     "eu": 1,
     "us": 1
-   }
+   },
+   "fact": "People here speak more than 700 different languages"
   },
   {
    "id": "population-59",
@@ -792,6 +734,7 @@
     "eu": 1,
     "us": 1
    },
+   "fact": "Its national emblem since 1782 has been the bald eagle",
    "as": "the United States"
   },
   {
@@ -807,6 +750,305 @@
     "us": 1
    },
    "fact": "About 17% of all people on Earth live there"
+  },
+  {
+   "id": "population-61",
+   "label": "Tokyo",
+   "detail": "Japan's capital",
+   "value": 33412512,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Shinjuku Station here is the busiest train station in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Tokyo"
+  },
+  {
+   "id": "population-62",
+   "label": "Delhi",
+   "detail": "India's capital city",
+   "value": 30222405,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "It hosted the very first Asian Games, in 1951",
+   "factSource": "https://en.wikipedia.org/wiki/Delhi"
+  },
+  {
+   "id": "population-63",
+   "label": "Shanghai",
+   "detail": "China's great port city on the Yangtze delta",
+   "value": 29558908,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its metro, opened only in 1993, is now the world's longest",
+   "factSource": "https://en.wikipedia.org/wiki/Shanghai"
+  },
+  {
+   "id": "population-64",
+   "label": "Cairo",
+   "detail": "Egypt's capital, on the Nile",
+   "value": 25566102,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Africa's oldest metro opened here, in 1987",
+   "factSource": "https://en.wikipedia.org/wiki/Cairo"
+  },
+  {
+   "id": "population-65",
+   "label": "Kolkata",
+   "detail": "City on the Hooghly in eastern India",
+   "value": 22549738,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "It is home to India's only Chinatown",
+   "factSource": "https://en.wikipedia.org/wiki/Kolkata"
+  },
+  {
+   "id": "population-66",
+   "label": "Mumbai",
+   "detail": "India's financial capital",
+   "value": 20203056,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "It is the centre of Bollywood, one of the busiest film industries",
+   "factSource": "https://en.wikipedia.org/wiki/Mumbai"
+  },
+  {
+   "id": "population-67",
+   "label": "São Paulo",
+   "detail": "Brazil's biggest city",
+   "value": 18949790,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2
+   },
+   "fact": "Its 6,000 pizzerias make about a million pizzas a day",
+   "factSource": "https://en.wikipedia.org/wiki/S%C3%A3o_Paulo"
+  },
+  {
+   "id": "population-68",
+   "label": "Mexico City",
+   "detail": "Mexico's capital, high on an old lake bed",
+   "value": 17734212,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its old nickname is the City of Palaces",
+   "factSource": "https://en.wikipedia.org/wiki/Mexico_City"
+  },
+  {
+   "id": "population-69",
+   "label": "Beijing",
+   "detail": "China's capital",
+   "value": 17013303,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "In 2022 it became the first city to host both Summer and Winter Olympics",
+   "factSource": "https://en.wikipedia.org/wiki/Beijing"
+  },
+  {
+   "id": "population-70",
+   "label": "Istanbul",
+   "detail": "Turkey's biggest city, on the Bosphorus",
+   "value": 15014763,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its Hagia Sophia was the world's largest cathedral for 1,000 years",
+   "factSource": "https://en.wikipedia.org/wiki/Istanbul"
+  },
+  {
+   "id": "population-71",
+   "label": "Moscow",
+   "detail": "Russia's capital",
+   "value": 14524753,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Greenery covers more than 40% of the city",
+   "factSource": "https://en.wikipedia.org/wiki/Moscow"
+  },
+  {
+   "id": "population-72",
+   "label": "New York City",
+   "detail": "America's biggest city",
+   "value": 13920148,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "About 800 languages are spoken here, more than in any other city",
+   "factSource": "https://en.wikipedia.org/wiki/New_York_City"
+  },
+  {
+   "id": "population-73",
+   "label": "Bengaluru",
+   "detail": "India's tech hub, capital of Karnataka",
+   "value": 13187098,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "A legend says its name means 'town of boiled beans'",
+   "factSource": "https://en.wikipedia.org/wiki/Bengaluru"
+  },
+  {
+   "id": "population-74",
+   "label": "Los Angeles",
+   "detail": "California's biggest city",
+   "value": 12740420,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "By 1921, over 80% of the world's film industry was based here",
+   "factSource": "https://en.wikipedia.org/wiki/Los_Angeles"
+  },
+  {
+   "id": "population-75",
+   "label": "Chennai",
+   "detail": "Port city on India's south-east coast",
+   "value": 11153205,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Its city corporation is the second oldest in the world, after London's",
+   "factSource": "https://en.wikipedia.org/wiki/Chennai"
+  },
+  {
+   "id": "population-76",
+   "label": "London",
+   "detail": "The UK's capital",
+   "value": 10416420,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its Tube is the oldest metro system in the world",
+   "factSource": "https://en.wikipedia.org/wiki/London"
+  },
+  {
+   "id": "population-77",
+   "label": "Paris",
+   "detail": "France's capital",
+   "value": 9381921,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "The Louvre here is the world's largest and most visited museum",
+   "factSource": "https://en.wikipedia.org/wiki/Paris"
+  },
+  {
+   "id": "population-78",
+   "label": "Hyderabad",
+   "detail": "City of the Charminar, in southern India",
+   "value": 9190795,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "It was once the world's only trading centre for Golconda diamonds",
+   "factSource": "https://en.wikipedia.org/wiki/Hyderabad"
+  },
+  {
+   "id": "population-79",
+   "label": "Jakarta",
+   "detail": "Indonesia's capital, on Java",
+   "value": 41913860,
+   "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "Its Taman Mini park was built to showcase Indonesia's many cultures",
+   "factSource": "https://en.wikipedia.org/wiki/Jakarta"
+  },
+  {
+   "id": "population-80",
+   "label": "India",
+   "detail": "The South Asian country of the Ganges",
+   "value": 1464000000,
+   "source": "https://en.wikipedia.org/wiki/India",
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1
+   },
+   "fact": "Its land holds four of the world's biodiversity hotspots"
   }
  ]
 }

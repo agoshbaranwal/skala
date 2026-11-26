@@ -2,22 +2,26 @@
   "id": "kpopviews",
   "name": "K-pop music videos",
   "group": "Music",
-  "packs": [
-    "kpop"
-  ],
   "property": "Views",
   "top": "Most viewed",
   "bottom": "Least viewed",
   "format": {
     "sig": 3
   },
+  "scope": "YouTube views, 26 Nov 2026",
+  "packs": [
+    "kpop"
+  ],
+  "daily": false,
+  "since": "2026-11-11",
+  "gap": 0.03,
   "cards": [
     {
-      "id": "kpopviews-1",
+      "id": "kpopviews-61",
       "label": "Gangnam Style",
       "detail": "PSY, 2012",
-      "value": 6122597305,
-      "source": "https://www.youtube.com/watch?v=9bZkp7q19f0",
+      "value": 6140846330,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 1,
@@ -28,11 +32,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Gangnam_Style"
     },
     {
-      "id": "kpopviews-2",
+      "id": "kpopviews-62",
       "label": "APT.",
       "detail": "Rosé and Bruno Mars, 2024",
-      "value": 2751727506,
-      "source": "https://www.youtube.com/watch?v=ekr2nIex040",
+      "value": 2774230482,
+      "source": "https://kworb.net/youtube/topvideos.html",
       "known": 1,
       "kr": {
         "in": 2,
@@ -43,11 +47,11 @@
       "factSource": "https://en.wikipedia.org/wiki/APT._(song)"
     },
     {
-      "id": "kpopviews-3",
+      "id": "kpopviews-63",
       "label": "Ddu-Du Ddu-Du",
       "detail": "Blackpink, 2018",
-      "value": 2418907082,
-      "source": "https://www.youtube.com/watch?v=IHNzOHi8sJs",
+      "value": 2421065743,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -58,11 +62,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Ddu-Du_Ddu-Du"
     },
     {
-      "id": "kpopviews-4",
+      "id": "kpopviews-64",
       "label": "Kill This Love",
       "detail": "Blackpink, 2019",
-      "value": 2251732090,
-      "source": "https://www.youtube.com/watch?v=2S24-y0Ij3Y",
+      "value": 2254766684,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -73,11 +77,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Kill_This_Love_(song)"
     },
     {
-      "id": "kpopviews-5",
+      "id": "kpopviews-65",
       "label": "Dynamite",
       "detail": "BTS, 2020",
-      "value": 2164175455,
-      "source": "https://www.youtube.com/watch?v=gdZLi9oWNZg",
+      "value": 2171241515,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 2,
@@ -88,11 +92,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Dynamite_(BTS_song)"
     },
     {
-      "id": "kpopviews-6",
+      "id": "kpopviews-66",
       "label": "Boy With Luv",
       "detail": "BTS featuring Halsey, 2019",
-      "value": 1972376578,
-      "source": "https://www.youtube.com/watch?v=XsX3ATc3FbA",
+      "value": 1976071719,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -103,11 +107,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Boy_with_Luv"
     },
     {
-      "id": "kpopviews-7",
+      "id": "kpopviews-67",
       "label": "Boombayah",
       "detail": "Blackpink, 2016",
-      "value": 1906459184,
-      "source": "https://www.youtube.com/watch?v=bwmSjveL3Lc",
+      "value": 1908776207,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -118,11 +122,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Boombayah"
     },
     {
-      "id": "kpopviews-8",
+      "id": "kpopviews-68",
       "label": "Gentleman",
       "detail": "PSY, 2013",
-      "value": 1768010638,
-      "source": "https://www.youtube.com/watch?v=ASO_zypdnsQ",
+      "value": 1771445705,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -133,11 +137,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Gentleman_(Psy_song)"
     },
     {
-      "id": "kpopviews-9",
+      "id": "kpopviews-69",
       "label": "DNA",
       "detail": "BTS, 2017",
-      "value": 1674930103,
-      "source": "https://www.youtube.com/watch?v=MBdVXkSdhwU",
+      "value": 1676229768,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -148,11 +152,11 @@
       "factSource": "https://en.wikipedia.org/wiki/DNA_(BTS_song)"
     },
     {
-      "id": "kpopviews-10",
+      "id": "kpopviews-70",
       "label": "MIC Drop (Steve Aoki Remix)",
       "detail": "BTS, 2017",
-      "value": 1615862376,
-      "source": "https://www.youtube.com/watch?v=kTlv5_Bs8aw",
+      "value": 1620493612,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -163,11 +167,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Mic_Drop_(song)"
     },
     {
-      "id": "kpopviews-11",
+      "id": "kpopviews-71",
       "label": "As If It's Your Last",
       "detail": "Blackpink, 2017",
-      "value": 1548787381,
-      "source": "https://www.youtube.com/watch?v=Amq-qlqbjYA",
+      "value": 1551394364,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -178,11 +182,11 @@
       "factSource": "https://en.wikipedia.org/wiki/As_If_It's_Your_Last"
     },
     {
-      "id": "kpopviews-12",
+      "id": "kpopviews-72",
       "label": "Idol",
       "detail": "BTS, 2018",
-      "value": 1416320021,
-      "source": "https://www.youtube.com/watch?v=pBuZEGYXA6E",
+      "value": 1419371716,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -193,11 +197,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Idol_(BTS_song)"
     },
     {
-      "id": "kpopviews-13",
+      "id": "kpopviews-73",
       "label": "How You Like That",
       "detail": "Blackpink, 2020",
-      "value": 1383686184,
-      "source": "https://www.youtube.com/watch?v=ioNng23DkIM",
+      "value": 1384578538,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -208,11 +212,11 @@
       "factSource": "https://en.wikipedia.org/wiki/How_You_Like_That"
     },
     {
-      "id": "kpopviews-14",
+      "id": "kpopviews-74",
       "label": "Butter",
       "detail": "BTS, 2021",
-      "value": 1120017985,
-      "source": "https://www.youtube.com/watch?v=WMweEpGlu_U",
+      "value": 1122797826,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -223,11 +227,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Butter_(song)"
     },
     {
-      "id": "kpopviews-15",
+      "id": "kpopviews-75",
       "label": "Solo",
       "detail": "Jennie, 2018",
-      "value": 1092683697,
-      "source": "https://www.youtube.com/watch?v=b73BI9eUkjM",
+      "value": 1093371688,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -238,11 +242,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Solo_(Jennie_song)"
     },
     {
-      "id": "kpopviews-16",
+      "id": "kpopviews-76",
       "label": "Blood Sweat & Tears",
       "detail": "BTS, 2016",
-      "value": 1051446908,
-      "source": "https://www.youtube.com/watch?v=hmE9f-TEutc",
+      "value": 1052794511,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -253,11 +257,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Blood_Sweat_%26_Tears_(song)"
     },
     {
-      "id": "kpopviews-17",
+      "id": "kpopviews-77",
       "label": "Ice Cream",
       "detail": "Blackpink with Selena Gomez, 2020",
-      "value": 1017776874,
-      "source": "https://www.youtube.com/watch?v=vRXZj0DzXIA",
+      "value": 1018724309,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -268,11 +272,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Ice_Cream_(Blackpink_and_Selena_Gomez_song)"
     },
     {
-      "id": "kpopviews-18",
+      "id": "kpopviews-78",
       "label": "What Is Love?",
       "detail": "Twice, 2018",
-      "value": 954480215,
-      "source": "https://www.youtube.com/watch?v=i0p1bmr0EmE",
+      "value": 957897827,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -283,11 +287,11 @@
       "factSource": "https://en.wikipedia.org/wiki/What_Is_Love%3F_(Twice_song)"
     },
     {
-      "id": "kpopviews-19",
+      "id": "kpopviews-79",
       "label": "Lovesick Girls",
       "detail": "Blackpink, 2020",
-      "value": 871839762,
-      "source": "https://www.youtube.com/watch?v=dyRsYk0LyA8",
+      "value": 873408302,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -298,11 +302,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Lovesick_Girls"
     },
     {
-      "id": "kpopviews-20",
+      "id": "kpopviews-80",
       "label": "Bang Bang Bang",
       "detail": "BigBang, 2015",
-      "value": 859950141,
-      "source": "https://www.youtube.com/watch?v=2ips2mM7Zqw",
+      "value": 862300713,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -313,11 +317,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Bang_Bang_Bang_(BigBang_song)"
     },
     {
-      "id": "kpopviews-21",
+      "id": "kpopviews-81",
       "label": "Lalisa",
       "detail": "Lisa, 2021",
-      "value": 786204774,
-      "source": "https://www.youtube.com/watch?v=awkkyBH2zEo",
+      "value": 786885529,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -328,11 +332,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Lalisa_(song)"
     },
     {
-      "id": "kpopviews-22",
+      "id": "kpopviews-82",
       "label": "Love Scenario",
       "detail": "iKON, 2018",
-      "value": 764925235,
-      "source": "https://www.youtube.com/watch?v=vecSVX1QYbQ",
+      "value": 766854790,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -343,11 +347,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Love_Scenario"
     },
     {
-      "id": "kpopviews-23",
+      "id": "kpopviews-83",
       "label": "TT",
       "detail": "Twice, 2016",
-      "value": 721705060,
-      "source": "https://www.youtube.com/watch?v=ePpPVE-GGJw",
+      "value": 722282253,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -358,11 +362,11 @@
       "factSource": "https://en.wikipedia.org/wiki/TT_(song)"
     },
     {
-      "id": "kpopviews-24",
+      "id": "kpopviews-84",
       "label": "BBoom BBoom",
       "detail": "Momoland, 2018",
-      "value": 696161042,
-      "source": "https://www.youtube.com/watch?v=JQGRg8XBnB4",
+      "value": 697482200,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -373,11 +377,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Bboom_Bboom"
     },
     {
-      "id": "kpopviews-25",
+      "id": "kpopviews-85",
       "label": "Seven",
       "detail": "Jung Kook featuring Latto, 2023",
-      "value": 658996898,
-      "source": "https://www.youtube.com/watch?v=QU9c0053UAU",
+      "value": 663682703,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -388,11 +392,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Seven_(Jung_Kook_song)"
     },
     {
-      "id": "kpopviews-26",
+      "id": "kpopviews-86",
       "label": "Cheer Up",
       "detail": "Twice, 2016",
-      "value": 607468196,
-      "source": "https://www.youtube.com/watch?v=c7rCyll5AeY",
+      "value": 608201127,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -403,11 +407,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Cheer_Up_(song)"
     },
     {
-      "id": "kpopviews-27",
+      "id": "kpopviews-87",
       "label": "Wannabe",
       "detail": "Itzy, 2020",
-      "value": 592862833,
-      "source": "https://www.youtube.com/watch?v=fE2h3lGlOsk",
+      "value": 593521602,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -418,11 +422,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Wannabe_(Itzy_song)"
     },
     {
-      "id": "kpopviews-28",
+      "id": "kpopviews-88",
       "label": "Spring Day",
       "detail": "BTS, 2017",
-      "value": 579588709,
-      "source": "https://www.youtube.com/watch?v=xEeFrLSkMm8",
+      "value": 580632027,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -433,11 +437,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Spring_Day_(song)"
     },
     {
-      "id": "kpopviews-29",
+      "id": "kpopviews-89",
       "label": "Feel Special",
       "detail": "Twice, 2019",
-      "value": 558940089,
-      "source": "https://www.youtube.com/watch?v=3ymwOvzhwHs",
+      "value": 559475463,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -448,11 +452,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Feel_Special_(song)"
     },
     {
-      "id": "kpopviews-30",
+      "id": "kpopviews-90",
       "label": "Monster",
       "detail": "EXO, 2016",
-      "value": 481297014,
-      "source": "https://www.youtube.com/watch?v=KSH-FVVtTf0",
+      "value": 481770340,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -463,11 +467,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Monster_(Exo_song)"
     },
     {
-      "id": "kpopviews-31",
+      "id": "kpopviews-91",
       "label": "Hip",
       "detail": "Mamamoo, 2019",
-      "value": 469863050,
-      "source": "https://www.youtube.com/watch?v=KhTeiaCezwM",
+      "value": 470409479,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -478,11 +482,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Hip_(song)"
     },
     {
-      "id": "kpopviews-32",
+      "id": "kpopviews-92",
       "label": "Bad Boy",
       "detail": "Red Velvet, 2018",
-      "value": 451992430,
-      "source": "https://www.youtube.com/watch?v=J_CFBjAyPWE",
+      "value": 452931005,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -493,11 +497,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Bad_Boy_(Red_Velvet_song)"
     },
     {
-      "id": "kpopviews-33",
+      "id": "kpopviews-93",
       "label": "I Am the Best",
       "detail": "2NE1, 2011",
-      "value": 440226473,
-      "source": "https://www.youtube.com/watch?v=j7_lSP8Vc3o",
+      "value": 441285099,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -508,11 +512,11 @@
       "factSource": "https://en.wikipedia.org/wiki/I_Am_the_Best"
     },
     {
-      "id": "kpopviews-34",
+      "id": "kpopviews-94",
       "label": "Rockstar",
       "detail": "Lisa, 2024",
-      "value": 418711721,
-      "source": "https://www.youtube.com/watch?v=hbcGx4MGUMg",
+      "value": 420906562,
+      "source": "https://kworb.net/youtube/video/hbcGx4MGUMg.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -523,11 +527,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Rockstar_(Lisa_song)"
     },
     {
-      "id": "kpopviews-35",
+      "id": "kpopviews-95",
       "label": "Tomboy",
       "detail": "(G)I-dle, 2022",
-      "value": 406546518,
-      "source": "https://www.youtube.com/watch?v=Jh4QFaPmdss",
+      "value": 407214520,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -538,11 +542,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Tomboy_((G)I-dle_song)"
     },
     {
-      "id": "kpopviews-36",
+      "id": "kpopviews-96",
       "label": "On the Ground",
       "detail": "Rosé, 2021",
-      "value": 394999569,
-      "source": "https://www.youtube.com/watch?v=CKZvWhCqx1s",
+      "value": 395257429,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -553,11 +557,11 @@
       "factSource": "https://en.wikipedia.org/wiki/On_the_Ground"
     },
     {
-      "id": "kpopviews-37",
+      "id": "kpopviews-97",
       "label": "After Like",
       "detail": "IVE, 2022",
-      "value": 374017865,
-      "source": "https://www.youtube.com/watch?v=F0B7HDiY-10",
+      "value": 375197068,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -568,11 +572,11 @@
       "factSource": "https://en.wikipedia.org/wiki/After_Like_(song)"
     },
     {
-      "id": "kpopviews-38",
+      "id": "kpopviews-98",
       "label": "Gee",
       "detail": "Girls' Generation, 2009",
-      "value": 365953415,
-      "source": "https://www.youtube.com/watch?v=U7mPqycQ0tQ",
+      "value": 366867111,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -583,11 +587,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Gee_(Girls'_Generation_song)"
     },
     {
-      "id": "kpopviews-39",
+      "id": "kpopviews-99",
       "label": "Love Dive",
       "detail": "IVE, 2022",
-      "value": 342551870,
-      "source": "https://www.youtube.com/watch?v=Y8JFxS1HlDo",
+      "value": 343390031,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -598,11 +602,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Love_Dive_(song)"
     },
     {
-      "id": "kpopviews-40",
+      "id": "kpopviews-100",
       "label": "Next Level",
       "detail": "aespa, 2021",
-      "value": 327838336,
-      "source": "https://www.youtube.com/watch?v=4TWR90KJl84",
+      "value": 328152702,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -613,11 +617,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Next_Level_(Aespa_song)"
     },
     {
-      "id": "kpopviews-41",
+      "id": "kpopviews-101",
       "label": "Super",
       "detail": "Seventeen, 2023",
-      "value": 308122348,
-      "source": "https://www.youtube.com/watch?v=-GQg25oP0S4",
+      "value": 309104039,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -628,11 +632,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Super_(Seventeen_song)"
     },
     {
-      "id": "kpopviews-42",
+      "id": "kpopviews-102",
       "label": "Antifragile",
       "detail": "Le Sserafim, 2022",
-      "value": 288199912,
-      "source": "https://www.youtube.com/watch?v=pyf8cbqyfPs",
+      "value": 288803612,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -643,11 +647,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Antifragile_(song)"
     },
     {
-      "id": "kpopviews-43",
+      "id": "kpopviews-103",
       "label": "Hype Boy",
       "detail": "NewJeans, 2022",
-      "value": 256969662,
-      "source": "https://www.youtube.com/watch?v=11cta61wi0g",
+      "value": 257854339,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -658,11 +662,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Hype_Boy"
     },
     {
-      "id": "kpopviews-44",
+      "id": "kpopviews-104",
       "label": "Palette",
       "detail": "IU featuring G-Dragon, 2017",
-      "value": 213455964,
-      "source": "https://www.youtube.com/watch?v=d9IxdwEFk1c",
+      "value": 213634492,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -673,11 +677,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Palette_(song)"
     },
     {
-      "id": "kpopviews-45",
+      "id": "kpopviews-105",
       "label": "Kick It",
       "detail": "NCT 127, 2020",
-      "value": 201512831,
-      "source": "https://www.youtube.com/watch?v=2OvyA2__Eas",
+      "value": 201734325,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -688,11 +692,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Kick_It_(NCT_127_song)"
     },
     {
-      "id": "kpopviews-46",
+      "id": "kpopviews-106",
       "label": "Ring Ding Dong",
       "detail": "SHINee, 2009",
-      "value": 196273768,
-      "source": "https://www.youtube.com/watch?v=roughtzsCDI",
+      "value": 196613099,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 2,
       "kr": {
         "in": 3,
@@ -703,11 +707,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Ring_Ding_Dong_(Shinee_song)"
     },
     {
-      "id": "kpopviews-47",
+      "id": "kpopviews-107",
       "label": "Gashina",
       "detail": "Sunmi, 2017",
-      "value": 187261477,
-      "source": "https://www.youtube.com/watch?v=ur0hCdne2-s",
+      "value": 187350980,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -718,11 +722,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Gashina"
     },
     {
-      "id": "kpopviews-48",
+      "id": "kpopviews-108",
       "label": "Sorry, Sorry",
       "detail": "Super Junior, 2009",
-      "value": 171024910,
-      "source": "https://www.youtube.com/watch?v=x6QA3m58DQw",
+      "value": 171221678,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 1,
       "kr": {
         "in": 3,
@@ -733,11 +737,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Sorry,_Sorry_(Super_Junior_song)"
     },
     {
-      "id": "kpopviews-49",
+      "id": "kpopviews-109",
       "label": "Bubble Pop!",
       "detail": "HyunA, 2011",
-      "value": 168374607,
-      "source": "https://www.youtube.com/watch?v=bw9CALKOvAI",
+      "value": 168437404,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -748,11 +752,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Bubble_Pop!_(song)"
     },
     {
-      "id": "kpopviews-50",
+      "id": "kpopviews-110",
       "label": "Electric Shock",
       "detail": "f(x), 2012",
-      "value": 152595111,
-      "source": "https://www.youtube.com/watch?v=n8I8QGFA1oM",
+      "value": 152768593,
+      "source": "https://kworb.net/youtube/topvideos_korean.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -763,11 +767,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Electric_Shock_(song)"
     },
     {
-      "id": "kpopviews-51",
+      "id": "kpopviews-111",
       "label": "Touch My Body",
       "detail": "Sistar, 2014",
-      "value": 134390040,
-      "source": "https://www.youtube.com/watch?v=9txzvu6eQuw",
+      "value": 134633325,
+      "source": "https://kworb.net/youtube/video/9txzvu6eQuw.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -778,11 +782,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Touch_N_Move"
     },
     {
-      "id": "kpopviews-52",
+      "id": "kpopviews-112",
       "label": "Up & Down",
       "detail": "EXID, 2014",
-      "value": 128750170,
-      "source": "https://www.youtube.com/watch?v=hfXZ6ydgZyo",
+      "value": 128909377,
+      "source": "https://kworb.net/youtube/video/hfXZ6ydgZyo.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -793,11 +797,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Up_%26_Down_(EXID_song)"
     },
     {
-      "id": "kpopviews-53",
+      "id": "kpopviews-113",
       "label": "Mirotic",
       "detail": "TVXQ, 2008",
-      "value": 103975881,
-      "source": "https://www.youtube.com/watch?v=HtJS32n6LNQ",
+      "value": 104242747,
+      "source": "https://kworb.net/youtube/video/HtJS32n6LNQ.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -808,11 +812,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Mirotic_(song)"
     },
     {
-      "id": "kpopviews-54",
+      "id": "kpopviews-114",
       "label": "Genie",
       "detail": "Girls' Generation, 2009",
-      "value": 101454130,
-      "source": "https://www.youtube.com/watch?v=6SwiSpudKWI",
+      "value": 101785775,
+      "source": "https://kworb.net/youtube/video/6SwiSpudKWI.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -823,11 +827,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Genie_(Girls'_Generation_song)"
     },
     {
-      "id": "kpopviews-55",
+      "id": "kpopviews-115",
       "label": "Replay",
       "detail": "SHINee, 2008",
-      "value": 85694845,
-      "source": "https://www.youtube.com/watch?v=VTASffPQGhY",
+      "value": 86665590,
+      "source": "https://kworb.net/youtube/video/VTASffPQGhY.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -838,11 +842,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Replay_(Shinee_song)"
     },
     {
-      "id": "kpopviews-56",
+      "id": "kpopviews-116",
       "label": "Shoot Out",
       "detail": "Monsta X, 2018",
-      "value": 77405509,
-      "source": "https://www.youtube.com/watch?v=MS10Zz49FHE",
+      "value": 77447718,
+      "source": "https://kworb.net/youtube/video/MS10Zz49FHE.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -853,11 +857,11 @@
       "factSource": "https://en.wikipedia.org/wiki/Monsta_X"
     },
     {
-      "id": "kpopviews-57",
+      "id": "kpopviews-117",
       "label": "The Baddest Female",
       "detail": "CL, 2013",
-      "value": 58061467,
-      "source": "https://www.youtube.com/watch?v=7LP4foN3Xs4",
+      "value": 58102428,
+      "source": "https://kworb.net/youtube/video/7LP4foN3Xs4.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -868,11 +872,11 @@
       "factSource": "https://en.wikipedia.org/wiki/The_Baddest_Female"
     },
     {
-      "id": "kpopviews-58",
+      "id": "kpopviews-118",
       "label": "No. 1",
       "detail": "BoA, 2002",
-      "value": 11277674,
-      "source": "https://www.youtube.com/watch?v=ceZc-5p3g1w",
+      "value": 11339744,
+      "source": "https://kworb.net/youtube/video/ceZc-5p3g1w.html",
       "known": 3,
       "kr": {
         "in": 3,
@@ -883,10 +887,10 @@
       "factSource": "https://en.wikipedia.org/wiki/No._1_(BoA_song)"
     },
     {
-      "id": "kpopviews-59",
+      "id": "kpopviews-119",
       "label": "Candy",
       "detail": "H.O.T., 1996",
-      "value": 6911928,
+      "value": 6994811,
       "source": "https://www.youtube.com/watch?v=3NUaXU1d-NY",
       "known": 3,
       "kr": {
@@ -895,13 +899,14 @@
         "us": 3
       },
       "fact": "Credited with starting a new wave of youth pop music in South Korea",
-      "factSource": "https://en.wikipedia.org/wiki/Candy_(H.O.T._song)"
+      "factSource": "https://en.wikipedia.org/wiki/Candy_(H.O.T._song)",
+      "calc": "YouTube's own count, read 26 Nov 2026 through returnyoutubedislikeapi.com (kworb doesn't track it)"
     },
     {
-      "id": "kpopviews-60",
+      "id": "kpopviews-120",
       "label": "('Cause) I'm Your Girl",
       "detail": "S.E.S., 1997",
-      "value": 4642818,
+      "value": 4711556,
       "source": "https://www.youtube.com/watch?v=fBge8oUfFwU",
       "known": 3,
       "kr": {
@@ -910,9 +915,8 @@
         "us": 3
       },
       "fact": "Eric and Andy rap on it, before their own debut in Shinhwa",
-      "factSource": "https://en.wikipedia.org/wiki/('Cause)_I'm_Your_Girl"
+      "factSource": "https://en.wikipedia.org/wiki/('Cause)_I'm_Your_Girl",
+      "calc": "YouTube's own count, read 26 Nov 2026 through returnyoutubedislikeapi.com (kworb doesn't track it)"
     }
-  ],
-  "since": "2026-11-11",
-  "daily": false
+  ]
 }

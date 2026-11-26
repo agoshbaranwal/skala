@@ -1044,6 +1044,188 @@
     "us": 3
    },
    "fact": "A long shot for UN chief, he won over the Security Council by visiting them all"
+  },
+  {
+   "id": "birthdays-77",
+   "label": "Amitabh Bachchan",
+   "detail": "Bollywood legend, star of Sholay and Deewaar",
+   "value": 1942,
+   "source": "https://en.wikipedia.org/wiki/Amitabh_Bachchan",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Began his film career in 1969 as the narrator of Bhuvan Shome"
+  },
+  {
+   "id": "birthdays-78",
+   "label": "MS Dhoni",
+   "detail": "Former India cricket captain",
+   "value": 1981,
+   "source": "https://en.wikipedia.org/wiki/MS_Dhoni",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The only captain to win three different ICC limited-overs trophies"
+  },
+  {
+   "id": "birthdays-79",
+   "label": "Virat Kohli",
+   "detail": "Indian batting star",
+   "value": 1988,
+   "source": "https://en.wikipedia.org/wiki/Virat_Kohli",
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Captained India's team to the Under-19 World Cup title in 2008"
+  },
+  {
+   "id": "birthdays-80",
+   "label": "A. P. J. Abdul Kalam",
+   "detail": "Indian rocket scientist who became president",
+   "value": 1931,
+   "source": "https://en.wikipedia.org/wiki/A._P._J._Abdul_Kalam",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Delivered newspapers as a boy; later known as the Missile Man of India"
+  },
+  {
+   "id": "birthdays-81",
+   "label": "Ratan Tata",
+   "detail": "Indian industrialist who led the Tata Group",
+   "value": 1937,
+   "source": "https://en.wikipedia.org/wiki/Ratan_Tata",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Studied architecture at Cornell and championed the tiny Tata Nano car"
+  },
+  {
+   "id": "birthdays-82",
+   "label": "Kapil Dev",
+   "detail": "Indian all-rounder who led India to its first World Cup",
+   "value": 1959,
+   "source": "https://en.wikipedia.org/wiki/Kapil_Dev",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The only player with over 400 Test wickets and 5,000 Test runs"
+  },
+  {
+   "id": "birthdays-83",
+   "label": "Asha Bhosle",
+   "detail": "Indian playback singer, Lata Mangeshkar's sister",
+   "value": 1933,
+   "source": "https://en.wikipedia.org/wiki/Asha_Bhosle",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Guinness named her the most recorded artist in music history in 2011"
+  },
+  {
+   "id": "birthdays-84",
+   "label": "Sridevi",
+   "detail": "Indian film star of Mr. India and Chandni",
+   "value": 1963,
+   "source": "https://en.wikipedia.org/wiki/Sridevi",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "Started acting at four and was called Indian cinema's first female superstar"
+  },
+  {
+   "id": "birthdays-85",
+   "label": "P. V. Sindhu",
+   "detail": "Indian badminton star with two Olympic medals",
+   "value": 1995,
+   "source": "https://en.wikipedia.org/wiki/P._V._Sindhu",
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3
+   },
+   "fact": "The first Indian to become badminton world champion, in 2019"
+  },
+  {
+   "id": "birthdays-86",
+   "label": "Johann Wolfgang von Goethe",
+   "detail": "German poet who wrote Faust",
+   "value": 1749,
+   "source": "https://en.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "Besides poems and plays, he wrote studies of plants, anatomy and colour"
+  },
+  {
+   "id": "birthdays-87",
+   "label": "Carl Benz",
+   "detail": "German engineer who built the first true car",
+   "value": 1844,
+   "source": "https://en.wikipedia.org/wiki/Carl_Benz",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "His wife Bertha made the first long car trip in 1888, 104 km to Pforzheim"
+  },
+  {
+   "id": "birthdays-88",
+   "label": "Dirk Nowitzki",
+   "detail": "German basketball star of the Dallas Mavericks",
+   "value": 1978,
+   "source": "https://en.wikipedia.org/wiki/Dirk_Nowitzki",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2
+   },
+   "fact": "Played all 21 of his NBA seasons for the Dallas Mavericks, a record"
+  },
+  {
+   "id": "birthdays-89",
+   "label": "Toni Kroos",
+   "detail": "Retired German midfielder, ex-Real Madrid",
+   "value": 1990,
+   "source": "https://en.wikipedia.org/wiki/Toni_Kroos",
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3
+   },
+   "fact": "Won six European Cups, five with Real Madrid and one with Bayern"
   }
  ]
 }

@@ -28,7 +28,7 @@
 
   App.prototype.roomDeckName = function (mode, deck) {
     if (deck === "all") return mode === "classic" ? tx("World Tour") : tx("Mix");
-    const d = this.decks.find((x) => x.id === deck);
+    const d = this.deckById(deck);
     return d ? d.name : deck;
   };
   const deckArt = (mode, deck) => win(deck === "all" ? (mode === "classic" ? "tour" : "mix") : deck, 52);
@@ -43,8 +43,9 @@
   // ---- starting one: the sheet behind "With a friend" ------------------------------------------------
 
   App.prototype.pickDeckFor = function () {
-    const recent = this.st.get("recent", []).map((id) => this.decks.find((d) => d.id === id)).filter(Boolean);
-    return (recent[0] || this.decks[Math.floor(Math.random() * this.decks.length)]).id;
+    const recent = this.st.get("recent", []).map((id) => this.deckById(id)).filter(Boolean);
+    const mix = this.soloMix();
+    return (recent[0] || mix[Math.floor(Math.random() * mix.length)]).id;
   };
   // `o`: what the category sheet had chosen (a mode, a category), else the last ones played.
   App.prototype.together = function (o) {
@@ -229,7 +230,7 @@
     }
     this.roomPage(r.data);
   };
-  App.prototype.roomDeckKnown = function (v) { return v.deck === "all" || this.decks.some((d) => d.id === v.deck); };
+  App.prototype.roomDeckKnown = function (v) { return v.deck === "all" || !!this.deckById(v.deck); };
 
   // ---- playing it ------------------------------------------------------------------------------------
 
@@ -243,7 +244,7 @@
   };
   // The same call for a room and for a turn on one phone: the seed deals the same tiles to everyone.
   App.prototype.playRoom = function (r) {
-    const deck = r.deck === "all" ? null : this.decks.find((d) => d.id === r.deck);
+    const deck = r.deck === "all" ? null : this.deckById(r.deck);
     // Rush is the two cards against a clock (11 Nov 2026); a room made before then for the two-card game plays it too.
     if (r.mode === "rush" || r.mode === "tot") this.tot({ seed: r.seed, deck: deck, level: r.level, room: r });
     else if (!deck) this.startTour({ room: r, level: r.level, seed: r.seed });
@@ -594,7 +595,7 @@
   App.prototype.myRooms = function () {
     if (!this.cloud) return null;
     const week = Date.now() - 7 * 86400000;
-    const list = this.st.get("rooms", []).filter((x) => x.at > week && (x.d === "all" || this.decks.some((d) => d.id === x.d)));
+    const list = this.st.get("rooms", []).filter((x) => x.at > week && (x.d === "all" || !!this.deckById(x.d)));
     if (!list.length) return null;
     return h("section", { class: "ru-myrooms", "aria-label": tx("Your games") },
       h("h2", { class: "ru-label", text: tx("Your games") }),
