@@ -388,3 +388,17 @@ limit) and a notification on your turn; Party screen needs a TV page (`/tv`) tha
 - **Colours:** no two categories share a window colour in any region (checked for 20 places); every new category has
   its sibling's drawing. **Pictures:** 2,987 merged; a second helper (worktree rankup-pics2, branch pics2) is adding the
   new categories' pictures.
+- **Translations finished:** Spanish (37 fixes on second read), French (20); a top-up (r27b) gave the new categories a
+  question in every language, Cities of Japan in Japanese and Hindi's last names (second read: 3 fixes). Nothing pending;
+  125 of 125 unit tests. Three Japanese city facts corrected in English after a translator's doubt (Hakodate opened with
+  Shimoda in 1854; Hasegawa is in Yaizu; the sheep holds its alphorn).
+- **Pictures for the new categories (pics2):** 1,155 more (38 of 43 categories; TV shows never: posters and stills aren't
+  free), 366 turned down by eye: 4,142 pictures, covers on 102 of 130 categories. Not taken: 21 Korean photos under the
+  Korean government's open licence (Type 1, attribution): the picture rule lists PD, CC0, CC BY and CC BY-SA only.
+- **Found by the checks and fixed:** white words on light category colours (2.4:1) now on a darkened colour (4.5:1+);
+  on a long drag the ladder squeezes to slim one-line strips 30 apart (every number in view); on a computer the held
+  strip's real edge decides "over the path"; a friend's challenge deals the same first pair (practice picks have their
+  own numbers; winner stays and the easier start travel in the link). Checks rewritten for his new rulings (white pages,
+  six ways, the verdict as a ring, two rights to leave To practise, a fact on every tile).
+- **Deploy size:** the upload would be ~120 MB (pictures 57); `.vercelignore` now leaves out dist/ (the build makes it
+  afresh: proved by building from nothing, the same game code) and i18n/todo/: ~70 MB.
