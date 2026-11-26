@@ -177,3 +177,33 @@ site so he can play it (launch itself waits, LAUNCH.md); the report with before/
 - **27 Nov, built (continued):** **The end panel**, compact: the score on the photo (a tile without a photo gets the
   drawing and the score instead of an empty block), one goal strip (the medal track, or marks when 12 or fewer), the fact
   (the Quiz now has one), Play again, one row of three, the other way to play as a quiet grey row.
+
+## His answer, second batch (27 Nov 2026): **the look = A's pages, B's game pieces**
+Canvas page "The look, round 2" (https://claude.ai/artifact/K1bLbA8jeYw3GXCJUPjfri). Source files to port from (exact
+CSS in each helmet): scratchpad canvas28/project/R2-A-Home.dc.html and R2-A-Friends.dc.html for the PAGES (dateline
+with the week strip, labelled hairline rules "TOPICS ——— SEE ALL", the ghost day numeral in today's hero, duotone
+photos until revealed, big Anton counts on topic tiles, results-table rows with Anton scores, W/L form); R2-B-Rush,
+R2-B-Spot, R2-B-Quiz and R2-B-End for the GAMES (warm paper only inside games? no: keep the page white, B's pieces:
+chunky ink outlines, a solid lip that presses down, stickers for verdicts "THREE IN A ROW" "+3 s" "NEW BEST", lit
+answer panels A-D with a purple lock then green glow, Spot tiles pressed down like keys, the medal coin, confetti only
+on a new best). PNGs of all twelve: scratchpad design2/R2-*.png and R2-compare.png. Research rule kept: Rush numbers
+appear at once (no count-up in Rush); count-ups only in Fastest Finger, Spot and Quiz reveals.
+
+## What remains (in order)
+1. **Restyle** to the chosen look: pages (Home, History, Friends, You, Settings, All topics, topic pages, the sheet,
+   Review, album, medals, streak page) in A; every game screen (Rush, Rank, Survival, Fastest Finger, Spot, Quiz, the
+   end panel, demos) with B's pieces. Then prune the dead Round 27 overrides (CSS budget).
+2. **Content merge:** people decks (helper branch `worktree-agent-a8a8a826799599076`, commit 2945934: spotifyfollowers,
+   spotifylisteners, bandsformed, filmstarsborn, oscarfirst; index entries in research_notes/Round 28/new_decks_people.md),
+   Food decks (helper still running), pictures (helper still running). Then **cut** water, preptime, melting, depth,
+   horsepower, pokemon, duration, films, boxoffice, indiabox, bollywoodyears, anime, tvuk, tvus, tvde, novelas,
+   telenovelas, kdramas, tvepisodes, songs, streams, mvviews, kpopviews, bollywoodviews, albumsales, tours, eurovision,
+   videogames, gamesales; rebuild the Film and TV and Music topics from the people decks; fix tests that use cut decks
+   (boxoffice is used widely) and the home's topic defaults; covers re-picked.
+3. **Tests:** update final.py/play.py for every new behaviour (Quiz, five-set Fastest Finger, Spot, Survival, Friends,
+   History, You, Home order, picker, today's every way, demos, end panel), add checks and planted mistakes for the new
+   rules (no program text, demos once, clock waits for reading, Spot never deals within 10% of the line...).
+4. **Translations** of every new line in 13 languages (second reader), i18n/PENDING.md empty again.
+5. **Simulations:** sweep (all languages x widths), fitlangs, the audit rerun (tools/audit.py, both passes) looked at
+   screen by screen against his sentences.
+6. **Deploy** to the live site for him to play (launch itself waits: LAUNCH.md), memory, the report with before/after.
