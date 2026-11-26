@@ -9,801 +9,1137 @@
   "suffix": " mg",
   "compactFrom": null
  },
- "scope": "Per 100 ml",
- "gap": 0.15,
+ "scope": "Milligrams in one cup, can or bottle as sold",
+ "gap": 0.02,
  "cards": [
   {
-   "id": "caffeine-v2-1",
+   "id": "caffeine-v3-1",
    "label": "Sprite",
-   "detail": "Clear lemon-lime soda from Coca-Cola",
+   "detail": "Lemon-lime soda, 355 ml can",
    "value": 0,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://www.coca-cola.com/us/en/about-us/faq/what-is-caffeine",
-   "calc": "Coca-Cola lists Sprite among its caffeine-free drinks",
+   "source": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/23",
    "fact": "It began in West Germany in 1959 as Fanta Klare Zitrone",
    "factSource": "https://en.wikipedia.org/wiki/Sprite_(drink)"
   },
   {
-   "id": "caffeine-v2-53",
-   "label": "Limca",
-   "detail": "Lemon and lime fizzy drink from India",
-   "value": 0,
-   "known": 3,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.coca-cola.com/in/en/brands/limca",
-   "calc": "Coca-Cola India lists its ingredients, and caffeine isn't one of them",
-   "fact": "Created in 1977 after Duke's Lemonade refused to share its recipe",
-   "factSource": "https://en.wikipedia.org/wiki/Limca"
-  },
-  {
-   "id": "caffeine-v2-57",
-   "label": "Capri-Sun",
-   "detail": "Fruit drink in a foil pouch",
-   "value": 0,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.capri-sun.com/de/produkte/core/orange/",
-   "calc": "Maker's ingredients: fruit juice from concentrate, water, natural flavours, antioxidants, sugar; no caffeine",
-   "fact": "The classic pouch is sold in more than 100 countries"
-  },
-  {
-   "id": "caffeine-v2-2",
-   "label": "Decaf coffee",
-   "detail": "Brewed coffee with most of the caffeine taken out",
-   "value": 1,
+   "id": "caffeine-v3-2",
+   "label": "Costa decaf coffee",
+   "detail": "Decaf made with two shots, Costa Coffee UK",
+   "value": 2,
    "known": 1,
    "kr": {
     "in": 2,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://fdc.nal.usda.gov/food-details/171889/nutrients",
-   "calc": "USDA: 1 mg per 100 g; about the same per 100 ml",
-   "fact": "Its inventor got the idea from coffee beans that had soaked in seawater",
+   "source": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf",
+   "calc": "Costa UK guide",
+   "fact": "Decaf began in 1903 after beans soaked in seawater lost caffeine",
    "factSource": "https://en.wikipedia.org/wiki/Decaffeination"
   },
   {
-   "id": "caffeine-v2-3",
-   "label": "Milo",
-   "detail": "Chocolate malt powder stirred into milk",
-   "value": 2,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
-   "calc": "AFCD 'from Milo powder, with cow's milk': 2 mg per 100 g; about the same per 100 ml",
-   "fact": "In 2009, Malaysia drank more Milo per person than any other country",
-   "factSource": "https://en.wikipedia.org/wiki/Milo_(drink)"
-  },
-  {
-   "id": "caffeine-v2-4",
-   "label": "Hot chocolate",
-   "detail": "Cocoa or chocolate drink, served hot",
-   "value": 3,
+   "id": "caffeine-v3-3",
+   "label": "Milk chocolate bar",
+   "detail": "One 50 g bar",
+   "value": 10,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://fdc.nal.usda.gov/food-details/2705472/nutrients",
-   "calc": "USDA 'Hot chocolate / cocoa': 3 mg per 100 g; about the same per 100 ml",
-   "fact": "The Maya drank it cold, pouring it from cup to pot to whip up a foam",
-   "factSource": "https://en.wikipedia.org/wiki/Hot_chocolate"
+   "source": "https://www.foodstandards.gov.au/sites/default/files/2023-10/Caffeine-infographic.png",
+   "fact": "That's about an eighth of the caffeine in a can of Red Bull",
+   "factSource": "https://www.redbull.com/int-en/energydrink/products/red-bull-energy-drink"
   },
   {
-   "id": "caffeine-v2-5",
-   "label": "Diet peach iced tea",
-   "detail": "Bottled black tea with peach flavour, no sugar",
-   "value": 4,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/174855/nutrients",
-   "calc": "USDA 'tea, black, ready-to-drink, peach, diet': 4 mg per 100 g; about the same per 100 ml",
-   "fact": "A Swiss firm was the first to bottle iced tea on a factory scale, in 1983",
-   "factSource": "https://en.wikipedia.org/wiki/Iced_tea"
-  },
-  {
-   "id": "caffeine-v2-6",
-   "label": "Bottled green tea",
-   "detail": "Ready-to-drink green tea in a bottle",
-   "value": 5,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/2710533/nutrients",
-   "calc": "USDA 'Tea, iced, bottled, green': 5 mg per 100 g; about the same per 100 ml",
-   "fact": "In 2015, China supplied 80% of the world's green tea",
-   "factSource": "https://en.wikipedia.org/wiki/Green_tea"
-  },
-  {
-   "id": "caffeine-v2-54",
-   "label": "Sunkist",
-   "detail": "Orange soda from the US",
-   "value": 5.35,
+   "id": "caffeine-v3-4",
+   "label": "Oronamin C",
+   "detail": "Otsuka's fizzy vitamin drink, 120 ml bottle",
+   "value": 19,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
-    "us": 1
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://en.wikipedia.org/wiki/Sunkist_(soft_drink)",
-   "calc": "19 mg per 12 fl oz (355 ml) can",
-   "fact": "Launched in 1979, after research found orange a top-selling flavour"
+   "source": "https://www.otsuka.co.jp/nutraceutical/products/oronaminc/",
+   "fact": "Japan has been drinking it since February 1965",
+   "factSource": "https://en.wikipedia.org/wiki/Oronamin_C"
   },
   {
-   "id": "caffeine-v2-58",
-   "label": "Barq's root beer",
-   "detail": "Root beer from New Orleans",
-   "value": 6.34,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2
-   },
-   "source": "https://en.wikipedia.org/wiki/Barq%27s",
-   "calc": "22.5 mg per 12 fl oz (355 ml) serving",
-   "fact": "Two brothers founded the company in New Orleans' French Quarter in 1890"
-  },
-  {
-   "id": "caffeine-v2-8",
-   "label": "Bubble tea",
-   "detail": "Sweet milk tea with chewy tapioca pearls",
-   "value": 8,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/2710508/nutrients",
-   "calc": "USDA: 8 mg per 100 g; about the same per 100 ml",
-   "fact": "It was born in Taiwan in the 1980s, and two tea rooms both claim it",
-   "factSource": "https://en.wikipedia.org/wiki/Bubble_tea"
-  },
-  {
-   "id": "caffeine-v2-52",
+   "id": "caffeine-v3-5",
    "label": "Thums Up",
-   "detail": "Fizzy cola from India",
-   "value": 8.7,
+   "detail": "India's strong cola, 330 ml can",
+   "value": 28.7,
    "known": 3,
    "kr": {
     "in": 1,
     "eu": 3,
-    "us": 3
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
    },
    "source": "https://www.coca-cola.com/ae/en/brands/thums-up",
-   "calc": "Coca-Cola's Thums Up page: caffeine 8.7 mg per 100 ml; Indian retail listings of the pack give 8.3",
-   "fact": "Its makers dropped the 'b' from 'Thumbs' to make the name unique",
+   "calc": "8.7 mg per 100 ml x 330 ml, UAE label",
+   "fact": "It was created in 1977, after Coca-Cola left India",
    "factSource": "https://en.wikipedia.org/wiki/Thums_Up"
   },
   {
-   "id": "caffeine-v2-9",
-   "label": "Masala chai",
-   "detail": "Indian black tea brewed with milk and spices",
-   "value": 9,
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/2710506/nutrients",
-   "calc": "USDA lists Indian masala chai under 'Tea, hot, with milk': 9 mg per 100 g; about the same per 100 ml",
-   "fact": "Its name means 'mixed-spice tea', and chai comes from cha, Chinese for tea",
-   "factSource": "https://en.wikipedia.org/wiki/Masala_chai"
-  },
-  {
-   "id": "caffeine-v2-10",
-   "label": "Irn-Bru",
-   "detail": "Bright orange fizzy drink from Scotland",
-   "value": 9.09,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://irn-bru.co.uk/pages/faqs",
-   "calc": "30 mg per 330 ml can",
-   "fact": "It was first sold as Iron Brew; the name changed as it was never brewed"
-  },
-  {
-   "id": "caffeine-v2-11",
-   "label": "Coca-Cola",
-   "detail": "The original cola, in its red can",
-   "value": 9.58,
+   "id": "caffeine-v3-6",
+   "label": "Green tea",
+   "detail": "One 245 ml cup, brewed",
+   "value": 29.4,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://www.coca-cola.com/us/en/about-us/faq/what-is-caffeine",
-   "calc": "34 mg per 12 fl oz (355 ml) can",
-   "fact": "Its name and curly script logo came from the inventor's bookkeeper",
-   "factSource": "https://en.wikipedia.org/wiki/Coca-Cola"
+   "source": "https://fdc.nal.usda.gov/food-details/171917/nutrients",
+   "calc": "USDA: 12 mg per 100 g x 245 g cup",
+   "fact": "Per cup it has under a third of brewed coffee's caffeine",
+   "factSource": "https://fdc.nal.usda.gov/food-details/171890/nutrients"
   },
   {
-   "id": "caffeine-v2-12",
-   "label": "Genmaicha",
-   "detail": "Japanese green tea mixed with roasted brown rice",
-   "value": 10,
+   "id": "caffeine-v3-7",
+   "label": "Irn-Bru",
+   "detail": "Scotland's orange soda, standard UK can",
+   "value": 30,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://irn-bru.co.uk/pages/faqs",
+   "fact": "Its maker confirms it really contains a little iron",
+   "factSource": "https://irn-bru.co.uk/pages/faqs"
+  },
+  {
+   "id": "caffeine-v3-8",
+   "label": "Bacchus-F",
+   "detail": "Korea's tonic drink, 120 ml bottle",
+   "value": 30,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
-    "us": 3
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 1,
+    "id": 3
    },
-   "source": "https://www.mext.go.jp/content/20201225-mxt_kagsei-mext_01110_012.xlsx",
-   "calc": "Japan's food table: 0.01 g per 100 g of tea brewed 15 g to 650 ml",
-   "fact": "Some rice grains pop while roasting, so it's nicknamed 'popcorn tea'",
-   "factSource": "https://en.wikipedia.org/wiki/Genmaicha"
+   "source": "https://kormedi.com/2852299/",
+   "calc": "As reported from its maker",
+   "fact": "It's named after a statue of Bacchus its inventor saw in Hamburg",
+   "factSource": "https://en.wikipedia.org/wiki/Bacchus-F"
   },
   {
-   "id": "caffeine-v2-13",
+   "id": "caffeine-v3-9",
+   "label": "Coca-Cola",
+   "detail": "330 ml can",
+   "value": 34,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.coca-cola.com/gb/en/about-us/faq/what-is-caffeine",
+   "calc": "UK figure",
+   "fact": "Coca-Cola says the same size of coffee has 140 mg or more",
+   "factSource": "https://www.coca-cola.com/gb/en/about-us/faq/what-is-caffeine"
+  },
+  {
+   "id": "caffeine-v3-10",
    "label": "Pepsi",
-   "detail": "Cola from PepsiCo, in a blue can",
-   "value": 10.71,
+   "detail": "355 ml (12 fl oz) can, US",
+   "value": 36.5,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://en.wikipedia.org/wiki/Pepsi",
-   "calc": "38 mg per 12 fl oz (355 ml) can",
-   "fact": "It was invented in 1893 as 'Brad's Drink' by Caleb Bradham"
+   "source": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/23",
+   "calc": "35 to 38 mg; the middle of that range",
+   "fact": "It began in a North Carolina drugstore in 1893 as Brad's Drink",
+   "factSource": "https://en.wikipedia.org/wiki/Pepsi"
   },
   {
-   "id": "caffeine-v2-15",
-   "label": "Green tea",
-   "detail": "Plain brewed green tea, no milk or sugar",
-   "value": 12,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/171917/nutrients",
-   "calc": "USDA: 12 mg per 100 g; about the same per 100 ml",
-   "fact": "Its leaves skip the withering and oxidation that make black tea",
-   "factSource": "https://en.wikipedia.org/wiki/Green_tea"
-  },
-  {
-   "id": "caffeine-v2-16",
-   "label": "Diet Coke",
-   "detail": "Sugar-free cola from Coca-Cola",
-   "value": 12.96,
+   "id": "caffeine-v3-11",
+   "label": "Dr Pepper",
+   "detail": "355 ml (12 fl oz) can, US",
+   "value": 41,
    "known": 1,
    "kr": {
     "in": 2,
-    "eu": 1,
-    "us": 1
+    "eu": 2,
+    "us": 1,
+    "au": 3,
+    "br": 3,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 3
    },
-   "source": "https://www.coca-cola.com/us/en/about-us/faq/what-is-caffeine",
-   "calc": "46 mg per 12 fl oz (355 ml) can",
-   "fact": "In 1982 it became the first new brand to use the Coca-Cola name since 1886",
-   "factSource": "https://en.wikipedia.org/wiki/Diet_Coke"
+   "source": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/23",
+   "fact": "Dr Pepper was on sale a year before Coca-Cola",
+   "factSource": "https://en.wikipedia.org/wiki/Dr_Pepper"
   },
   {
-   "id": "caffeine-v2-17",
-   "label": "Starbucks matcha latte",
-   "detail": "Green tea powder whisked into steamed milk",
-   "value": 13.74,
+   "id": "caffeine-v3-12",
+   "label": "Starbucks English Breakfast tea",
+   "detail": "One Tall cup with a tea bag, Starbucks UK",
+   "value": 41,
    "known": 2,
    "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
    },
-   "source": "https://www.starbucks.com/menu/product/468/hot",
-   "calc": "65 mg per 16 fl oz (473 ml) grande",
-   "fact": "Matcha bushes are shaded for 2 to 3 weeks before picking, for greener leaves",
+   "source": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf",
+   "fact": "A Venti cup lists twice as much: 82 mg",
+   "factSource": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf"
+  },
+  {
+   "id": "caffeine-v3-13",
+   "label": "Coca-Cola Plus",
+   "detail": "Japan's Coke with added fibre, 470 ml bottle",
+   "value": 45,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.coca-cola.com/jp/ja/brands/coca-cola/products",
+   "fact": "It's sold in Japan as an approved health drink"
+  },
+  {
+   "id": "caffeine-v3-14",
+   "label": "Diet Coke",
+   "detail": "330 ml can",
+   "value": 46,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.coca-cola.com/gb/en/about-us/faq/what-is-caffeine",
+   "calc": "UK figure",
+   "fact": "It has more caffeine than regular Coca-Cola",
+   "factSource": "https://www.coca-cola.com/gb/en/about-us/faq/what-is-caffeine"
+  },
+  {
+   "id": "caffeine-v3-15",
+   "label": "Masala chai",
+   "detail": "One 150 ml cup of Indian milky spiced tea",
+   "value": 47.5,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf",
+   "calc": "30 to 65 mg a cup; the middle of that range",
+   "fact": "India's nutrition institute advises no tea an hour before or after meals",
+   "factSource": "https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf"
+  },
+  {
+   "id": "caffeine-v3-16",
+   "label": "Matcha",
+   "detail": "One bowl: 1.5 g of powder in 70 ml of water",
+   "value": 48,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 1,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://www.maff.go.jp/j/syouan/seisaku/risk_analysis/priority/hazard_chem/caffeine.html",
+   "fact": "With matcha you drink the whole ground tea leaf",
    "factSource": "https://en.wikipedia.org/wiki/Matcha"
   },
   {
-   "id": "caffeine-v2-19",
-   "label": "Oolong tea",
-   "detail": "Partly oxidised Chinese tea, between green and black",
-   "value": 16,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/174120/nutrients",
-   "calc": "USDA: 16 mg per 100 g; about the same per 100 ml",
-   "fact": "Its name means 'black dragon' tea, perhaps for its dark, curly leaves",
-   "factSource": "https://en.wikipedia.org/wiki/Oolong"
-  },
-  {
-   "id": "caffeine-v2-20",
-   "label": "Australian iced coffee",
-   "detail": "Coffee-flavoured milk sold in cartons",
-   "value": 18,
+   "id": "caffeine-v3-17",
+   "label": "Lipovitan D",
+   "detail": "Taisho's energy tonic, 100 ml bottle",
+   "value": 50,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
-    "us": 3
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://www.foodstandards.gov.au/sites/default/files/2025-09/AUSNUT%202023%20-%20Food%20nutrient%20profiles.xlsx",
-   "calc": "AUSNUT 'Iced coffee, commercially packaged': 18 mg per 100 g; about the same per 100 ml",
-   "fact": "In South Australia, Farmers Union Iced Coffee has outsold Coca-Cola",
-   "factSource": "https://en.wikipedia.org/wiki/Iced_coffee"
+   "source": "https://www.pmda.go.jp/PmdaSearch/otcDetail/ResultDataSetPDF/400059_J0607000052_03_01/A",
+   "fact": "Korea's Bacchus was made under its strong influence",
+   "factSource": "https://en.wikipedia.org/wiki/Bacchus-F"
   },
   {
-   "id": "caffeine-v2-21",
-   "label": "Black tea",
-   "detail": "Plain brewed black tea, no milk or sugar",
-   "value": 19,
+   "id": "caffeine-v3-18",
+   "label": "Extra Joss",
+   "detail": "Indonesian energy powder, one sachet",
+   "value": 50,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 1
+   },
+   "source": "https://www.extrajoss.eu/pages/ingredients",
+   "fact": "You stir one sachet into a glass of water",
+   "factSource": "https://www.extrajoss.eu/pages/ingredients"
+  },
+  {
+   "id": "caffeine-v3-19",
+   "label": "Mountain Dew",
+   "detail": "355 ml (12 fl oz) can, US",
+   "value": 54,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 1,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/23",
+   "fact": "Mountain dew was 1800s slang for moonshine whisky",
+   "factSource": "https://en.wikipedia.org/wiki/Mountain_Dew"
+  },
+  {
+   "id": "caffeine-v3-20",
+   "label": "Lipton Yellow Label tea",
+   "detail": "One tea bag, brewed",
+   "value": 55,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
-   "calc": "Australian food table (AFCD) 'Tea, regular, black, brewed, without milk': 19 mg per 100 g; USDA gives 20",
-   "fact": "In Chinese it's called 'red tea', after the colour of its processed leaves",
-   "factSource": "https://en.wikipedia.org/wiki/Black_tea"
+   "source": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/22",
+   "fact": "Lipton's decaf bag has less than 1 mg",
+   "factSource": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/22"
   },
   {
-   "id": "caffeine-v2-22",
-   "label": "Club-Mate",
-   "detail": "German fizzy drink made with mate tea",
-   "value": 20,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://www.club-mate.de/produkte",
-   "calc": "Maker states 20 mg per 100 ml",
-   "fact": "It dates from 1924 and became the favourite drink of German hackers",
-   "factSource": "https://en.wikipedia.org/wiki/Club-Mate"
-  },
-  {
-   "id": "caffeine-v2-51",
-   "label": "Iced tea",
-   "detail": "Brewed black tea, chilled and served over ice",
-   "value": 20,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/2710517/nutrients",
-   "calc": "USDA 'Tea, iced, brewed, black, unsweetened': 20 mg per 100 g; about the same per 100 ml",
-   "fact": "Iced tea took off after it was served at the 1904 World's Fair",
-   "factSource": "https://en.wikipedia.org/wiki/Iced_tea"
-  },
-  {
-   "id": "caffeine-v2-23",
-   "label": "Instant coffee with chicory",
-   "detail": "Instant coffee blended with roasted chicory root",
-   "value": 21,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/174134/nutrients",
-   "calc": "USDA 'coffee, instant, chicory' (prepared): 21 mg per 100 g; about the same per 100 ml",
-   "fact": "Roasted chicory root is also mixed into Indian filter coffee",
-   "factSource": "https://en.wikipedia.org/wiki/Chicory"
-  },
-  {
-   "id": "caffeine-v2-24",
-   "label": "3-in-1 coffee mix",
-   "detail": "Instant coffee sachet with sugar and creamer",
-   "value": 25,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.foodstandards.gov.au/sites/default/files/2025-12/AFCD%20Release%203%20-%20Nutrient%20profiles.xlsx",
-   "calc": "AFCD 'prepared from coffee mix with sugar & whitener': 25 mg per 100 g; about the same per 100 ml",
-   "fact": "In South Korea it's simply called 'coffee mix'",
-   "factSource": "https://en.wikipedia.org/wiki/Instant_coffee"
-  },
-  {
-   "id": "caffeine-v2-56",
-   "label": "Fritz-Kola",
-   "detail": "Cola from Hamburg, Germany",
-   "value": 25,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://fritz-kola.com/",
-   "calc": "Maker states 25 mg per 100 ml",
-   "fact": "Its logo is a photoshopped picture of its two founders' heads",
-   "factSource": "https://en.wikipedia.org/wiki/Fritz-kola"
-  },
-  {
-   "id": "caffeine-v2-25",
+   "id": "caffeine-v3-21",
    "label": "Instant coffee",
-   "detail": "Coffee made by stirring powder into hot water",
-   "value": 26,
+   "detail": "One 150 ml cup of Nescafé or Bru",
+   "value": 57.5,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://fdc.nal.usda.gov/food-details/174130/nutrients",
-   "calc": "USDA 'instant, prepared with water': 26 mg per 100 g; about the same per 100 ml",
-   "fact": "Nescafé went global in the Second World War, in US Army rations",
-   "factSource": "https://en.wikipedia.org/wiki/Instant_coffee"
+   "source": "https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf",
+   "calc": "50 to 65 mg a cup; the middle of that range",
+   "fact": "India's nutrition institute puts the daily limit at 300 mg",
+   "factSource": "https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf"
   },
   {
-   "id": "caffeine-v2-26",
-   "label": "Canned coffee",
-   "detail": "Ready-to-drink coffee in a can or bottle",
-   "value": 28,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/2710478/nutrients",
-   "calc": "USDA 'Coffee, bottled/canned': 28 mg per 100 g; about the same per 100 ml",
-   "fact": "Japan's UCC popularised it in 1969; vending machines sell it hot in winter",
-   "factSource": "https://en.wikipedia.org/wiki/Canned_coffee"
-  },
-  {
-   "id": "caffeine-v2-27",
-   "label": "Sting",
-   "detail": "Sweet energy drink sold across Asia and Africa",
-   "value": 28.8,
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/wiki/Sting_Energy",
-   "calc": "International recipe: 288 mg per litre",
-   "fact": "It was first launched in Vietnam in 2002"
-  },
-  {
-   "id": "caffeine-v2-55",
-   "label": "Charged by Thums Up",
-   "detail": "Energy drink from the Thums Up brand",
-   "value": 29,
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.coca-cola.com/in/en/brands/charged-by-thums-up",
-   "calc": "72.5 mg per 250 ml",
-   "fact": "Its label carries a 'high caffeine' warning"
-  },
-  {
-   "id": "caffeine-v2-29",
-   "label": "Iced coffee",
-   "detail": "Brewed coffee chilled and served over ice",
-   "value": 31,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/2710428/nutrients",
-   "calc": "USDA 'Iced Coffee, brewed': 31 mg per 100 g; about the same per 100 ml",
-   "fact": "Algeria's mazagran, from around 1840, is called the original iced coffee",
-   "factSource": "https://en.wikipedia.org/wiki/Iced_coffee"
-  },
-  {
-   "id": "caffeine-v2-30",
-   "label": "Red Bull",
-   "detail": "Energy drink in a slim blue-and-silver can",
-   "value": 32,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.redbull.com/gb-en/energydrink/products/red-bull-energy-drink-ingredients-list",
-   "calc": "80 mg per 250 ml can",
-   "fact": "Its founder found its Thai forerunner in 1982 while curing jet lag",
-   "factSource": "https://en.wikipedia.org/wiki/Krating_Daeng"
-  },
-  {
-   "id": "caffeine-v2-31",
-   "label": "Caffè mocha",
-   "detail": "Espresso with chocolate and steamed milk",
-   "value": 33,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/2710410/nutrients",
-   "calc": "USDA 'Coffee, Cafe Mocha': 33 mg per 100 g; about the same per 100 ml",
-   "fact": "Mocha is named after Mokha, a Yemeni port at the heart of early coffee trade",
-   "factSource": "https://en.wikipedia.org/wiki/Caff%C3%A8_mocha"
-  },
-  {
-   "id": "caffeine-v2-32",
-   "label": "Monster Energy",
-   "detail": "Energy drink in a black can with a green claw",
-   "value": 33.81,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://en.wikipedia.org/wiki/Monster_Energy",
-   "calc": "160 mg per 16 fl oz (473 ml) can",
-   "fact": "Its maker began in 1935, selling fresh juice to California film studios",
-   "factSource": "https://en.wikipedia.org/wiki/Monster_Beverage"
-  },
-  {
-   "id": "caffeine-v2-33",
+   "id": "caffeine-v3-22",
    "label": "Yerba mate",
-   "detail": "Leafy South American drink, brewed like tea",
-   "value": 35.8,
+   "detail": "One 177 ml (6 fl oz) gourd, brewed",
+   "value": 60,
    "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://en.wikipedia.org/wiki/Caffeine",
-   "calc": "Guayakí loose leaf: 85 mg per 6 g serving, about 358 mg per litre",
-   "fact": "Friends share one gourd, and saying 'thanks' means you've had enough",
-   "factSource": "https://en.wikipedia.org/wiki/Mate_(drink)"
-  },
-  {
-   "id": "caffeine-v2-34",
-   "label": "Cappuccino",
-   "detail": "Espresso topped with steamed, foamy milk",
-   "value": 36,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/2710472/nutrients",
-   "calc": "USDA: 36 mg per 100 g; about the same per 100 ml",
-   "fact": "It's named after the Capuchin friars, for the colour of their robes",
-   "factSource": "https://en.wikipedia.org/wiki/Cappuccino"
-  },
-  {
-   "id": "caffeine-v2-35",
-   "label": "Iced latte",
-   "detail": "Espresso and cold milk poured over ice",
-   "value": 37,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/2710431/nutrients",
-   "calc": "USDA 'Coffee, Iced Latte': 37 mg per 100 g; about the same per 100 ml",
-   "fact": "Japanese coffeehouses have served iced coffee since the 1920s",
-   "factSource": "https://en.wikipedia.org/wiki/Iced_coffee"
-  },
-  {
-   "id": "caffeine-v2-36",
-   "label": "Filter coffee",
-   "detail": "Hot water dripped through ground coffee",
-   "value": 40,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/171890/nutrients",
-   "calc": "USDA: 40 mg per 100 g; about the same per 100 ml",
-   "fact": "The first paper filter was blotting paper torn from a boy's notebook",
-   "factSource": "https://en.wikipedia.org/wiki/Melitta_Bentz"
-  },
-  {
-   "id": "caffeine-v2-37",
-   "label": "Starbucks cold brew",
-   "detail": "Starbucks' slow-brewed iced coffee",
-   "value": 43.32,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 1
-   },
-   "source": "https://www.starbucks.com/menu/product/2121255/iced",
-   "calc": "205 mg per 16 fl oz (473 ml) grande",
-   "fact": "Starbucks steeps it in cool water for 20 hours, never heating it",
-   "factSource": "https://www.starbucks.co.nz/cold-brew"
-  },
-  {
-   "id": "caffeine-v2-38",
-   "label": "Starbucks Americano",
-   "detail": "Espresso topped up with hot water",
-   "value": 47.55,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.starbucks.com/menu/product/406/hot",
-   "calc": "225 mg per 16 fl oz (473 ml) grande",
-   "fact": "Popular belief says US soldiers in wartime Italy watered down espresso",
-   "factSource": "https://en.wikipedia.org/wiki/Caff%C3%A8_Americano"
-  },
-  {
-   "id": "caffeine-v2-39",
-   "label": "Celsius",
-   "detail": "Sparkling fitness energy drink in a slim can",
-   "value": 56.36,
-   "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
-    "us": 1
+    "us": 3,
+    "au": 3,
+    "br": 1,
+    "latam": 1,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://en.wikipedia.org/wiki/Celsius_Holdings",
-   "calc": "Live Fit: 200 mg per 12 fl oz (355 ml) can",
-   "fact": "Some caffeine comes from guarana seeds, richer in it than coffee beans",
-   "factSource": "https://www.celsius.com/products/celsius/"
+   "source": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/22",
+   "calc": "40 to 80 mg; the middle of that range",
+   "fact": "The gourd is passed round and sipped through a shared straw",
+   "factSource": "https://en.wikipedia.org/wiki/Yerba_mate"
   },
   {
-   "id": "caffeine-v2-40",
-   "label": "Japanese drip coffee",
-   "detail": "Strong hand-poured coffee, Japanese style",
+   "id": "caffeine-v3-23",
+   "label": "Oi Ocha green tea",
+   "detail": "Ito En's unsweetened bottle, 500 ml",
    "value": 60,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
-    "us": 2
+    "us": 2,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://www.mext.go.jp/content/20201225-mxt_kagsei-mext_01110_012.xlsx",
-   "calc": "Japan's food table: 0.06 g per 100 g, brewed 10 g of ground coffee to 150 ml",
-   "fact": "Japan's first coffee shop, Kahiichakan, opened in 1888",
-   "factSource": "https://en.wikipedia.org/wiki/Coffee_in_Japan"
+   "source": "https://itoen.com/products/unsweetened-green-tea",
+   "calc": "About 60 mg a bottle",
+   "fact": "Ito En also makes a caffeine-free Oi Ocha in Japan",
+   "factSource": "https://ja.wikipedia.org/wiki/%E3%81%8A%E3%80%9C%E3%81%84%E3%81%8A%E8%8C%B6"
   },
   {
-   "id": "caffeine-v2-41",
-   "label": "Starbucks Pike Place coffee",
-   "detail": "Starbucks' everyday medium-roast brewed coffee",
-   "value": 66.57,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.starbucks.com/menu/product/480/hot",
-   "calc": "315 mg per 16 fl oz (473 ml) grande",
-   "fact": "Starbucks is named after Starbuck, the chief mate in Moby-Dick",
-   "factSource": "https://en.wikipedia.org/wiki/Starbucks"
-  },
-  {
-   "id": "caffeine-v2-45",
-   "label": "Double long black",
-   "detail": "Two espresso shots poured onto hot water",
-   "value": 116,
+   "id": "caffeine-v3-24",
+   "label": "Ayataka green tea",
+   "detail": "Coca-Cola Japan's 500 ml bottle",
+   "value": 65,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 3,
-    "us": 3
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://www.foodstandards.gov.au/sites/default/files/2025-09/AUSNUT%202023%20-%20Food%20nutrient%20profiles.xlsx",
-   "calc": "AUSNUT 'Coffee, long black, double shot': 116 mg per 100 g",
-   "fact": "Unlike an Americano, the espresso goes onto the water, keeping more crema",
-   "factSource": "https://en.wikipedia.org/wiki/Long_black"
+   "source": "https://www.coca-cola.com/jp/ja/brands/ayataka/products",
+   "fact": "It's sold as an approved health tea for mealtimes"
   },
   {
-   "id": "caffeine-v2-46",
-   "label": "Espresso macchiato",
-   "detail": "Espresso with a dash of foamed milk",
-   "value": 142,
+   "id": "caffeine-v3-25",
+   "label": "Charged by Thums Up",
+   "detail": "India's energy drink, 250 ml bottle",
+   "value": 72.5,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.coca-cola.com/in/en/brands/charged-by-thums-up",
+   "fact": "Its label says to drink no more than 500 ml a day"
+  },
+  {
+   "id": "caffeine-v3-26",
+   "label": "Starbucks Korea latte, Tall",
+   "detail": "Caffè latte, 355 ml (12 oz), as sold in Korea",
+   "value": 75,
    "known": 2,
    "kr": {
     "in": 2,
     "eu": 2,
-    "us": 2
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 1,
+    "id": 2
    },
-   "source": "https://fdc.nal.usda.gov/food-details/2710382/nutrients",
-   "calc": "USDA 'Coffee, macchiato': 142 mg per 100 g; about the same per 100 ml",
-   "fact": "In Italian, macchiato means 'stained' or 'spotted'",
-   "factSource": "https://en.wikipedia.org/wiki/Caff%C3%A8_macchiato"
+   "source": "https://www.starbucks.co.kr/menu/drink_view.do?product_cd=41",
+   "fact": "In Korea a Tall Americano has twice the caffeine",
+   "factSource": "https://www.starbucks.co.kr/menu/drink_view.do?product_cd=94"
   },
   {
-   "id": "caffeine-v2-47",
-   "label": "Gyokuro",
-   "detail": "Premium shade-grown Japanese green tea",
-   "value": 160,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.mext.go.jp/content/20201225-mxt_kagsei-mext_01110_012.xlsx",
-   "calc": "Japan's food table: 0.16 g per 100 g, brewed strong (10 g of tea to 60 ml)",
-   "fact": "Its name means 'jewel dew', and shading makes the plant produce more caffeine",
-   "factSource": "https://en.wikipedia.org/wiki/Gyokuro"
-  },
-  {
-   "id": "caffeine-v2-48",
-   "label": "Cuban coffee",
-   "detail": "Small, very sweet espresso from Cuba",
-   "value": 199,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/2710381/nutrients",
-   "calc": "USDA 'Coffee, Cuban': 199 mg per 100 g; about the same per 100 ml",
-   "fact": "Sugar is whipped with the first drops of espresso into a foam, espumita",
-   "factSource": "https://en.wikipedia.org/wiki/Cuban_espresso"
-  },
-  {
-   "id": "caffeine-v2-49",
-   "label": "Espresso",
-   "detail": "A small, strong shot of pressed coffee",
-   "value": 212,
+   "id": "caffeine-v3-27",
+   "label": "Red Bull",
+   "detail": "250 ml can",
+   "value": 80,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://fdc.nal.usda.gov/food-details/171891/nutrients",
-   "calc": "USDA 'espresso, restaurant-prepared': 212 mg per 100 g; about the same per 100 ml",
-   "fact": "Its foamy top, the crema, came with Achille Gaggia's lever machine of 1947",
-   "factSource": "https://en.wikipedia.org/wiki/Espresso"
+   "source": "https://www.redbull.com/int-en/energydrink/products/red-bull-energy-drink",
+   "fact": "India's cans carry a little less: 75 mg",
+   "factSource": "https://www.redbull.com/in-en/energydrink/products/red-bull-energy-drink-ingredients-list"
+  },
+  {
+   "id": "caffeine-v3-28",
+   "label": "Dark chocolate bar",
+   "detail": "One 101 g bar, 70 to 85% cocoa",
+   "value": 80.8,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170273/nutrients",
+   "calc": "USDA: 80 mg per 100 g x 101 g",
+   "fact": "It also holds theobromine, caffeine's milder cousin",
+   "factSource": "https://en.wikipedia.org/wiki/Dark_chocolate"
+  },
+  {
+   "id": "caffeine-v3-29",
+   "label": "fritz-kola",
+   "detail": "German cola, 330 ml glass bottle",
+   "value": 82.5,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://fritz-kola.com/",
+   "calc": "25 mg per 100 ml x 330 ml",
+   "fact": "Its organic version has 40% less caffeine",
+   "factSource": "https://fritz-kola.com/"
+  },
+  {
+   "id": "caffeine-v3-30",
+   "label": "Starbucks UK latte, Grande",
+   "detail": "Caffè latte, Grande, as sold in the UK",
+   "value": 89.1,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf",
+   "fact": "In the UK a Tall latte has exactly the same caffeine",
+   "factSource": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf"
+  },
+  {
+   "id": "caffeine-v3-31",
+   "label": "Costa matcha latte",
+   "detail": "Medium matcha latte, Costa Coffee UK",
+   "value": 92,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf",
+   "fact": "A Which? test found it beat a Starbucks Americano",
+   "factSource": "https://www.which.co.uk/news/article/caffeine-levels-in-high-street-coffees-vary-significantly-which-finds-ay7cA4G1zh1S"
+  },
+  {
+   "id": "caffeine-v3-32",
+   "label": "South Indian filter coffee",
+   "detail": "One 150 ml cup of brewed filter kaapi",
+   "value": 100,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf",
+   "calc": "80 to 120 mg a cup; the middle of that range",
+   "fact": "South Indian filter coffee powder is often mixed with chicory",
+   "factSource": "https://en.wikipedia.org/wiki/Indian_filter_coffee"
+  },
+  {
+   "id": "caffeine-v3-33",
+   "label": "Costa espresso shot",
+   "detail": "One shot of Costa Coffee espresso, UK",
+   "value": 100,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf",
+   "fact": "Costa's shorter ristretto shot has a little less, 90 mg",
+   "factSource": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf"
+  },
+  {
+   "id": "caffeine-v3-34",
+   "label": "Starbucks Korea Americano, Tall",
+   "detail": "Caffè Americano, 355 ml (12 oz), as sold in Korea",
+   "value": 150,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://www.starbucks.co.kr/menu/drink_view.do?product_cd=94",
+   "fact": "That's twice what a Tall latte has in Korea",
+   "factSource": "https://www.starbucks.co.kr/menu/drink_view.do?product_cd=41"
+  },
+  {
+   "id": "caffeine-v3-35",
+   "label": "Monster Energy",
+   "detail": "473 ml (16 fl oz) can of the original",
+   "value": 160,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/24",
+   "fact": "Its Java Triple Shot packs 300 mg in a can",
+   "factSource": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/24"
+  },
+  {
+   "id": "caffeine-v3-36",
+   "label": "Nespresso Vertuo capsule",
+   "detail": "One large Vertuo coffee capsule",
+   "value": 185,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/21",
+   "calc": "170 to 200 mg; the middle of that range",
+   "fact": "Nespresso was founded in Switzerland in 1986",
+   "factSource": "https://en.wikipedia.org/wiki/Nespresso"
+  },
+  {
+   "id": "caffeine-v3-37",
+   "label": "Prime Energy",
+   "detail": "One can of the influencer energy drink",
+   "value": 200,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/24",
+   "fact": "It's co-owned by YouTubers Logan Paul and KSI",
+   "factSource": "https://en.wikipedia.org/wiki/Prime_Hydration"
+  },
+  {
+   "id": "caffeine-v3-38",
+   "label": "Starbucks UK filter coffee, Tall",
+   "detail": "Pike Place brewed coffee, Tall, as sold in the UK",
+   "value": 209.8,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf",
+   "fact": "A Grande filter has about 45 mg more",
+   "factSource": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf"
+  },
+  {
+   "id": "caffeine-v3-39",
+   "label": "Dunkin' coffee, medium",
+   "detail": "Hot brewed coffee, 414 ml (14 fl oz), US",
+   "value": 210,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 2,
+    "id": 3
+   },
+   "source": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/13",
+   "fact": "A large Dunkin' coffee lists 270 mg",
+   "factSource": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/13"
+  },
+  {
+   "id": "caffeine-v3-40",
+   "label": "Costa flat white",
+   "detail": "Costa Coffee UK, the only size it's sold in",
+   "value": 241,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf",
+   "fact": "Costa makes it with three short cortissimo shots",
+   "factSource": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf"
+  },
+  {
+   "id": "caffeine-v3-41",
+   "label": "Starbucks UK filter coffee, Grande",
+   "detail": "Pike Place brewed coffee, Grande, as sold in the UK",
+   "value": 254.6,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf",
+   "fact": "Starbucks told Which? it now tests caffeine drink by drink",
+   "factSource": "https://www.which.co.uk/news/article/caffeine-levels-in-high-street-coffees-vary-significantly-which-finds-ay7cA4G1zh1S"
+  },
+  {
+   "id": "caffeine-v3-42",
+   "label": "Costa Americano, medium",
+   "detail": "Medium Americano, three shots, Costa Coffee UK",
+   "value": 325,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf",
+   "fact": "A large Costa Americano has four shots: 400 mg",
+   "factSource": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf"
+  },
+  {
+   "id": "caffeine-v3-43",
+   "label": "Starbucks Venti brewed coffee",
+   "detail": "591 ml (20 fl oz) cup, as sold in the US",
+   "value": 440,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/13",
+   "calc": "390 to 490 mg; the middle of that range",
+   "fact": "One cup can top the 400 mg a day the FDA says is fine for adults",
+   "factSource": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much"
+  },
+  {
+   "id": "caffeine-v3-44",
+   "label": "Starbucks espresso shot",
+   "detail": "One shot of Starbucks espresso, UK",
+   "value": 44.6,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf",
+   "fact": "Starbucks US lists a single shot at 75 mg",
+   "factSource": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/13"
+  },
+  {
+   "id": "caffeine-v3-45",
+   "label": "Coca-Cola Zero Sugar",
+   "detail": "330 ml can",
+   "value": 32,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.coca-cola.com/ph/en/about-us/faq/how-much-caffeine-does-coca-cola-contain",
+   "calc": "Philippines figure",
+   "fact": "It launched in 2005 as Coke Zero",
+   "factSource": "https://en.wikipedia.org/wiki/Coca-Cola_Zero_Sugar"
+  },
+  {
+   "id": "caffeine-v3-46",
+   "label": "Starbucks UK Americano, Grande",
+   "detail": "Caffè Americano, Grande, as sold in the UK",
+   "value": 133.7,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf",
+   "fact": "A Venti Americano gets one more shot: 178 mg",
+   "factSource": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf"
+  },
+  {
+   "id": "caffeine-v3-47",
+   "label": "Starbucks chai tea latte",
+   "detail": "Grande spiced black tea with milk, Starbucks UK",
+   "value": 52.4,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf",
+   "fact": "A Venti chai latte has 65.5 mg",
+   "factSource": "https://www.starbucks.co.uk/sites/starbucks-uk-pwa/files/2026-06/SUM2_26_UK_AllergenBook_CORE_BEVERAGE_v04.pdf"
+  },
+  {
+   "id": "caffeine-v3-48",
+   "label": "AriZona Green Tea",
+   "detail": "22 fl oz (650 ml) big can, US",
+   "value": 16.5,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://drinkarizona.com/pages/faqs",
+   "calc": "8 to 10 mg per 12 oz, scaled to 22 oz; the middle of that range",
+   "fact": "The price printed on the can has stayed at 99 cents",
+   "factSource": "https://en.wikipedia.org/wiki/AriZona_Beverage_Company"
+  },
+  {
+   "id": "caffeine-v3-49",
+   "label": "Costa cortado",
+   "detail": "Two short corto shots with milk, Costa Coffee UK",
+   "value": 141,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf",
+   "fact": "Costa's single espresso shot has 100 mg",
+   "factSource": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf"
+  },
+  {
+   "id": "caffeine-v3-50",
+   "label": "Bang Energy",
+   "detail": "473 ml (16 fl oz) can, US",
+   "value": 300,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/24",
+   "fact": "Monster Beverage bought Bang in 2023",
+   "factSource": "https://en.wikipedia.org/wiki/Bang_Energy"
+  },
+  {
+   "id": "caffeine-v3-51",
+   "label": "Guayakí Yerba Mate",
+   "detail": "458 ml (15.5 fl oz) can of mint yerba mate",
+   "value": 150,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://web.archive.org/web/2026id_/https://www.cspi.org/api/tables/22",
+   "fact": "Its brand has been renamed Yerba Madre",
+   "factSource": "https://yerbamadre.com/"
+  },
+  {
+   "id": "caffeine-v3-52",
+   "label": "Club-Mate",
+   "detail": "German yerba mate soda, 500 ml bottle",
+   "value": 100,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Club-Mate",
+   "calc": "20 mg per 100 ml x 500 ml",
+   "fact": "Its recipe dates from 1924",
+   "factSource": "https://en.wikipedia.org/wiki/Club-Mate"
+  },
+  {
+   "id": "caffeine-v3-53",
+   "label": "Celsius",
+   "detail": "US fitness energy drink, 355 ml (12 fl oz) can",
+   "value": 200,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.celsius.com/essential-facts/",
+   "fact": "Its Essentials cans carry 270 mg",
+   "factSource": "https://www.celsius.com/essential-facts/"
   }
  ]
 }

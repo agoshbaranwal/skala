@@ -1,6 +1,6 @@
 {
  "id": "sugar",
- "name": "Sugar",
+ "name": "Sugar in a drink",
  "group": "Food and drink",
  "property": "Sugar",
  "top": "Most sugar",
@@ -9,1132 +9,1188 @@
   "suffix": " g",
   "compactFrom": null
  },
- "scope": "Per 100 g or 100 ml",
- "gap": 0.05,
+ "scope": "Grams in one can, bottle or cup as sold, from its label",
+ "gap": 0.02,
  "cards": [
   {
-   "id": "sugar-v2-1",
-   "label": "Black coffee",
-   "detail": "Brewed from ground beans, nothing added",
+   "id": "sugar-v3-1",
+   "label": "Coca-Cola Zero Sugar",
+   "detail": "Standard can, sweetened without sugar",
    "value": 0,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://fdc.nal.usda.gov/food-details/171890/nutrients",
-   "calc": "USDA brewed coffee: 0 g per 100 g, so 0 per 100 ml",
-   "fact": "Until the late 1600s, most of the world's coffee came from Yemen",
-   "factSource": "https://en.wikipedia.org/wiki/Coffee",
-   "as": "black coffee"
+   "source": "https://www.coca-cola.com/gb/en/brands/coca-cola-zero-sugar",
+   "calc": "0 g sugars per 100 ml, UK label",
+   "fact": "It launched in 2005 as Coke Zero",
+   "factSource": "https://en.wikipedia.org/wiki/Coca-Cola_Zero_Sugar"
   },
   {
-   "id": "sugar-v2-2",
-   "label": "Egg",
-   "detail": "A whole raw hen's egg",
-   "value": 0.37,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/171287/nutrients",
-   "calc": "0.37 g per 100 g of whole raw egg, USDA",
-   "fact": "Chickens were most likely tamed for their eggs, before 7500 BCE",
-   "factSource": "https://en.wikipedia.org/wiki/Eggs_as_food",
-   "as": "an egg"
-  },
-  {
-   "id": "sugar-v2-3",
-   "label": "Soy sauce",
-   "detail": "Salty dark sauce brewed from soybeans and wheat",
-   "value": 0.4,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/174277/nutrients",
-   "calc": "0.4 g per 100 g (shoyu), USDA",
-   "fact": "It took its present form in China about 2,200 years ago",
-   "factSource": "https://en.wikipedia.org/wiki/Soy_sauce",
-   "as": "soy sauce"
-  },
-  {
-   "id": "sugar-v2-4",
-   "label": "Tahini",
-   "detail": "Sesame seed paste, as used in hummus",
-   "value": 0.49,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/170189/nutrients",
-   "calc": "0.49 g per 100 g, USDA",
-   "fact": "Its name comes from the Arabic verb 'to grind', like the Arabic word for flour",
-   "factSource": "https://en.wikipedia.org/wiki/Tahini",
-   "as": "tahini"
-  },
-  {
-   "id": "sugar-v2-5",
-   "label": "Avocado",
-   "detail": "Creamy green fruit with one big stone",
-   "value": 0.66,
+   "id": "sugar-v3-2",
+   "label": "Yakult",
+   "detail": "Tiny 65 ml bottle of cultured milk",
+   "value": 8.8,
    "known": 1,
    "kr": {
     "in": 2,
     "eu": 1,
-    "us": 1
+    "us": 2,
+    "au": 2,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
-   "calc": "0.66 g per 100 g of flesh, USDA",
-   "fact": "Botanically a large berry with a single big seed",
-   "factSource": "https://en.wikipedia.org/wiki/Avocado",
-   "as": "an avocado"
+   "source": "https://www.yakult.co.uk/products/yakult-original/",
+   "calc": "8.8 g per bottle, UK label",
+   "fact": "Each bottle holds about 20 billion of its live bacteria"
   },
   {
-   "id": "sugar-v2-6",
-   "label": "Rolled oats",
-   "detail": "Dry oat flakes, as used for porridge",
-   "value": 0.99,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/173904/nutrients",
-   "calc": "0.99 g per 100 g, dry, USDA",
-   "fact": "Canada and Russia lead the world in growing oats",
-   "factSource": "https://en.wikipedia.org/wiki/Oat",
-   "as": "rolled oats"
-  },
-  {
-   "id": "sugar-v2-7",
-   "label": "Kimchi",
-   "detail": "Korean spicy fermented cabbage",
-   "value": 1.06,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/170392/nutrients",
-   "calc": "1.06 g per 100 g, USDA",
-   "fact": "There are hundreds of kinds, each built on a different vegetable",
-   "factSource": "https://en.wikipedia.org/wiki/Kimchi",
-   "as": "kimchi"
-  },
-  {
-   "id": "sugar-v2-8",
-   "label": "Cucumber",
-   "detail": "Crisp green salad vegetable, skin on",
-   "value": 1.67,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/168409/nutrients",
-   "calc": "1.67 g per 100 g, with peel, USDA",
-   "fact": "China grows more than three quarters of the world's cucumbers",
-   "factSource": "https://en.wikipedia.org/wiki/Cucumber",
-   "as": "cucumber"
-  },
-  {
-   "id": "sugar-v2-9",
-   "label": "Lemon",
-   "detail": "Sour yellow citrus fruit, peeled",
-   "value": 2.5,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/167746/nutrients",
-   "calc": "2.5 g per 100 g, without peel, USDA",
-   "fact": "India and Mexico together grow almost a third of the world's lemons",
-   "factSource": "https://en.wikipedia.org/wiki/Lemon",
-   "as": "a lemon"
-  },
-  {
-   "id": "sugar-v2-10",
-   "label": "Coconut water",
-   "detail": "Clear liquid from inside a young coconut",
-   "value": 2.65,
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/170174/nutrients",
-   "calc": "2.61 g per 100 g; a cup (236.6 ml) weighs 240 g, so 2.65 g per 100 ml",
-   "fact": "In the Philippines, young green coconut water is buko juice",
-   "factSource": "https://en.wikipedia.org/wiki/Coconut_water",
-   "as": "coconut water"
-  },
-  {
-   "id": "sugar-v2-11",
-   "label": "Naan",
-   "detail": "Soft leavened flatbread, often from a tandoor",
-   "value": 3.55,
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/171845/nutrients",
-   "calc": "3.55 g per 100 g, plain, shop-bought, USDA",
-   "fact": "A tandoor's walls can reach 480 °C, so a naan bakes in minutes",
-   "factSource": "https://en.wikipedia.org/wiki/Naan",
-   "as": "naan"
-  },
-  {
-   "id": "sugar-v2-12",
-   "label": "Kombucha",
-   "detail": "Fizzy fermented sweet tea",
-   "value": 4.18,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/2710509/nutrients",
-   "calc": "3.99 g per 100 g; 1 fl oz (29.57 ml) weighs 31 g, so 4.18 g per 100 ml",
-   "fact": "Named in English after a Japanese kelp tea, an unrelated drink",
-   "factSource": "https://en.wikipedia.org/wiki/Kombucha",
-   "as": "kombucha"
-  },
-  {
-   "id": "sugar-v2-13",
-   "label": "Almonds",
-   "detail": "Whole raw almonds",
-   "value": 4.35,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/170567/nutrients",
-   "calc": "4.35 g per 100 g, USDA",
-   "fact": "Not a true nut: it is a seed, and the almond is a close cousin of the peach",
-   "factSource": "https://en.wikipedia.org/wiki/Almond",
-   "as": "almonds"
-  },
-  {
-   "id": "sugar-v2-14",
-   "label": "Plain yogurt",
-   "detail": "Unsweetened, made with whole milk",
-   "value": 4.66,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/171284/nutrients",
-   "calc": "4.66 g per 100 g, USDA",
-   "fact": "Its bacteria turn milk sugar into the acid that gives it its tang",
-   "factSource": "https://en.wikipedia.org/wiki/Yogurt",
-   "as": "plain yogurt"
-  },
-  {
-   "id": "sugar-v2-15",
-   "label": "Strawberries",
-   "detail": "Fresh red berries",
-   "value": 4.89,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/167762/nutrients",
-   "calc": "4.89 g per 100 g, USDA",
-   "fact": "The tiny seeds are really little fruits, each holding a seed",
-   "factSource": "https://en.wikipedia.org/wiki/Strawberry",
-   "as": "strawberries"
-  },
-  {
-   "id": "sugar-v2-16",
-   "label": "Whole milk",
-   "detail": "Full-fat cow's milk",
-   "value": 5.21,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/171265/nutrients",
-   "calc": "5.05 g per 100 g; 1 fl oz (29.57 ml) weighs 30.5 g, so 5.21 g per 100 ml",
-   "fact": "More than six billion people drink milk or eat dairy foods",
-   "factSource": "https://en.wikipedia.org/wiki/Milk",
-   "as": "whole milk"
-  },
-  {
-   "id": "sugar-v2-17",
-   "label": "White bread",
-   "detail": "Soft sliced sandwich loaf",
-   "value": 5.67,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/174924/nutrients",
-   "calc": "5.67 g per 100 g, USDA",
-   "fact": "Until the mid-1800s white flour was mostly for the rich and for feast days",
-   "factSource": "https://en.wikipedia.org/wiki/White_bread",
-   "as": "white bread"
-  },
-  {
-   "id": "sugar-v2-18",
-   "label": "Watermelon",
-   "detail": "Juicy red flesh with black seeds",
-   "value": 6.2,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/167765/nutrients",
-   "calc": "6.2 g per 100 g, USDA",
-   "fact": "First tamed in Sudan, and grown in Egypt by 2000 BCE",
-   "factSource": "https://en.wikipedia.org/wiki/Watermelon",
-   "as": "watermelon"
-  },
-  {
-   "id": "sugar-v2-64",
-   "label": "Fuze Tea peach",
-   "detail": "Bottled iced tea sold across Europe",
-   "value": 6.9,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 3
-   },
-   "source": "https://www.coca-cola.com/de/de/brands/fuze-tea",
-   "calc": "Fuze Tea Pfirsich: 6.9 g sugar per 100 ml on Coca-Cola Germany's page",
-   "fact": "The brand began in Northern California in 2001",
-   "factSource": "https://en.wikipedia.org/wiki/Fuze_Beverage"
-  },
-  {
-   "id": "sugar-v2-19",
-   "label": "Kefir",
-   "detail": "Tangy fermented milk drink",
-   "value": 7.13,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/2705394/nutrients",
-   "calc": "6.91 g per 100 g; 1 fl oz (29.57 ml) weighs 30.5 g, so 7.13 g per 100 ml",
-   "fact": "Traces of it were found in Bronze Age graves 3,600 years old",
-   "factSource": "https://en.wikipedia.org/wiki/Kefir",
-   "as": "kefir"
-  },
-  {
-   "id": "sugar-v2-20",
-   "label": "Papaya",
-   "detail": "Orange tropical fruit with black seeds",
-   "value": 7.82,
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/169926/nutrients",
-   "calc": "7.82 g per 100 g, USDA",
-   "fact": "India grows more than a third of the world's papayas",
-   "factSource": "https://en.wikipedia.org/wiki/Papaya",
-   "as": "papaya"
-  },
-  {
-   "id": "sugar-v2-21",
-   "label": "Peach",
-   "detail": "Fuzzy-skinned summer stone fruit",
-   "value": 8.39,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/169928/nutrients",
-   "calc": "8.39 g per 100 g, USDA",
-   "fact": "China grows about two thirds of the world's peaches",
-   "factSource": "https://en.wikipedia.org/wiki/Peach",
-   "as": "a peach"
-  },
-  {
-   "id": "sugar-v2-63",
+   "id": "sugar-v3-3",
    "label": "Capri-Sun Orange",
-   "detail": "Orange fruit drink in a foil pouch",
-   "value": 8.6,
-   "known": 2,
+   "detail": "200 ml foil pouch with a straw, UK",
+   "value": 8.8,
+   "known": 1,
    "kr": {
     "in": 3,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://www.capri-sun.com/de/produkte/core/orange/",
-   "calc": "Maker: Capri-Sun Orange has 8.6% sugar, 8.6 g per 100 ml",
-   "fact": "The classic pouch is sold in more than 100 countries"
+   "source": "https://www.capri-sun.com/en-gb/products/original/",
+   "calc": "4.4 g per 100 ml x 200 ml",
+   "fact": "Its recipe changes from country to country to suit local tastes",
+   "factSource": "https://www.capri-sun.com/en-gb/"
   },
   {
-   "id": "sugar-v2-22",
-   "label": "Orange juice",
-   "detail": "Freshly squeezed, nothing added",
-   "value": 8.81,
+   "id": "sugar-v3-4",
+   "label": "Sprite (UK)",
+   "detail": "330 ml can, as sold in the UK",
+   "value": 14.5,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://fdc.nal.usda.gov/food-details/169098/nutrients",
-   "calc": "8.4 g per 100 g; 1 fl oz (29.57 ml) weighs 31 g, so 8.81 g per 100 ml",
-   "fact": "In British English the pulp is called juicy bits",
-   "factSource": "https://en.wikipedia.org/wiki/Orange_juice",
-   "as": "orange juice"
+   "source": "https://www.coca-cola.com/gb/en/brands/sprite",
+   "calc": "4.4 g per 100 ml x 330 ml",
+   "fact": "India's Sprite has 2.7 times as much sugar per 100 ml",
+   "factSource": "https://www.coca-cola.com/in/en/brands/sprite/products"
   },
   {
-   "id": "sugar-v2-23",
-   "label": "Corn flakes",
-   "detail": "Plain toasted corn flakes, not frosted",
-   "value": 9.44,
+   "id": "sugar-v3-5",
+   "label": "Fanta Orange (UK)",
+   "detail": "330 ml can, as sold in the UK",
+   "value": 14.9,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://fdc.nal.usda.gov/food-details/2708453/nutrients",
-   "calc": "9.44 g per 100 g, USDA plain corn flakes",
-   "fact": "The first ones were made from wheat by Will Kellogg in 1894",
-   "factSource": "https://en.wikipedia.org/wiki/Corn_flakes",
-   "as": "corn flakes"
+   "source": "https://www.coca-cola.com/gb/en/brands/fanta",
+   "calc": "4.5 g per 100 ml x 330 ml",
+   "fact": "Fanta was first made in wartime Germany, in 1940",
+   "factSource": "https://en.wikipedia.org/wiki/Fanta"
   },
   {
-   "id": "sugar-v2-24",
-   "label": "Pineapple",
-   "detail": "Fresh fruit, peeled and cored",
-   "value": 9.85,
+   "id": "sugar-v3-6",
+   "label": "Fanta Strawberry",
+   "detail": "390 ml bottle, as sold in Indonesia",
+   "value": 15.6,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 1
+   },
+   "source": "https://www.coca-cola.com/id/id/brands/fanta",
+   "calc": "10 g per 250 ml serving x 390 ml",
+   "fact": "Its label counts one bottle as one and a half servings"
+  },
+  {
+   "id": "sugar-v3-7",
+   "label": "Starbucks Caffè Latte",
+   "detail": "Grande, 16 fl oz, no syrup",
+   "value": 18,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://fdc.nal.usda.gov/food-details/169124/nutrients",
-   "calc": "9.85 g per 100 g, USDA",
-   "fact": "In 17th century Europe they became a symbol of luxury",
-   "factSource": "https://en.wikipedia.org/wiki/Pineapple",
-   "as": "pineapple"
+   "source": "https://www.starbucks.com/apiproxy/v1/ordering/407/hot",
+   "calc": "US menu",
+   "fact": "That's a third of the sugar in a Grande Caramel Frappuccino",
+   "factSource": "https://www.starbucks.com/apiproxy/v1/ordering/424/iced"
   },
   {
-   "id": "sugar-v2-61",
-   "label": "Thums Up",
-   "detail": "Fizzy cola from India",
-   "value": 10.4,
+   "id": "sugar-v3-8",
+   "label": "Charged by Thums Up",
+   "detail": "250 ml bottle of India's energy drink",
+   "value": 18.3,
    "known": 3,
    "kr": {
     "in": 1,
     "eu": 3,
-    "us": 3
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://www.coca-cola.com/in/en/brands/thums-up/products-thums-up",
-   "calc": "Total sugars 10.4 g per 100 ml on Coca-Cola India's page",
-   "fact": "Its makers dropped the 'b' from 'Thumbs' to make the name unique",
-   "factSource": "https://en.wikipedia.org/wiki/Thums_Up"
+   "source": "https://www.coca-cola.com/in/en/brands/charged-by-thums-up",
+   "calc": "7.3 g per 100 ml x 250 ml",
+   "fact": "Its label says to drink no more than 500 ml a day"
   },
   {
-   "id": "sugar-v2-25",
-   "label": "Coca-Cola",
-   "detail": "The original full-sugar cola",
-   "value": 10.6,
+   "id": "sugar-v3-9",
+   "label": "Chilsung Cider",
+   "detail": "250 ml can of Korean lemon-lime soda",
+   "value": 21,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 1,
+    "id": 3
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2085659/nutrients",
+   "calc": "US label of the Lotte Chilsung can",
+   "fact": "Its name means seven stars",
+   "factSource": "https://en.wikipedia.org/wiki/Chilsung_Cider"
+  },
+  {
+   "id": "sugar-v3-10",
+   "label": "Frestea Jasmine Tea",
+   "detail": "350 ml bottle of sweet tea, Indonesia",
+   "value": 21,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 1
+   },
+   "source": "https://www.coca-cola.com/id/id/brands/frestea",
+   "calc": "15 g per 250 ml serving x 350 ml",
+   "fact": "Its label serving is 250 ml, less than the smallest bottle"
+  },
+  {
+   "id": "sugar-v3-11",
+   "label": "Kuat Guaraná",
+   "detail": "350 ml can of Brazilian guaraná soda",
+   "value": 23,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 1,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.coca-cola.com/br/pt/brands/kuat",
+   "fact": "One can gives 46% of the daily added sugar on its label"
+  },
+  {
+   "id": "sugar-v3-12",
+   "label": "Starbucks Iced Matcha Latte",
+   "detail": "Grande, 16 fl oz, over ice",
+   "value": 25,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1,
+    "au": 1,
+    "br": 2,
+    "latam": 2,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.starbucks.com/apiproxy/v1/ordering/468/iced",
+   "calc": "US menu",
+   "fact": "It has more sugar than a Grande Caffè Latte",
+   "factSource": "https://www.starbucks.com/apiproxy/v1/ordering/407/hot"
+  },
+  {
+   "id": "sugar-v3-13",
+   "label": "Lipton Iced Tea Peach",
+   "detail": "500 ml bottle, as sold in the US",
+   "value": 26,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://coca-cola.com/gb/en/brands/coca-cola-original-taste",
-   "calc": "10.6 g per 100 ml on the UK label",
-   "fact": "The name comes from two first ingredients, coca leaves and kola nuts",
-   "factSource": "https://en.wikipedia.org/wiki/Coca-Cola"
+   "source": "https://fdc.nal.usda.gov/food-details/1593391/nutrients",
+   "fact": "Unilever and PepsiCo make Lipton's iced teas together",
+   "factSource": "https://en.wikipedia.org/wiki/Lipton"
   },
   {
-   "id": "sugar-v2-62",
-   "label": "Limca",
-   "detail": "Lemon and lime fizzy drink from India",
-   "value": 10.7,
-   "known": 3,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.coca-cola.com/in/en/brands/limca",
-   "calc": "Total sugars 10.7 g per 100 ml on Coca-Cola India's page",
-   "fact": "Created in 1977 after Duke's Lemonade refused to share its recipe",
-   "factSource": "https://en.wikipedia.org/wiki/Limca"
-  },
-  {
-   "id": "sugar-v2-26",
+   "id": "sugar-v3-14",
    "label": "Red Bull",
-   "detail": "Energy drink in a slim blue and silver can",
-   "value": 11,
+   "detail": "250 ml can of the original",
+   "value": 27,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://www.redbull.com/gb-en/energydrink/products/red-bull-energy-drink-ingredients-list",
-   "calc": "11 g per 100 ml on the label",
-   "fact": "Over 100 billion cans sold since it launched in 1987",
+   "source": "https://www.redbull.com/gb-en/energydrink/red-bull-energy-drink",
+   "fact": "It grew out of a Thai drink called Krating Daeng",
    "factSource": "https://en.wikipedia.org/wiki/Red_Bull"
   },
   {
-   "id": "sugar-v2-27",
-   "label": "Fuji apple",
-   "detail": "Sweet, crisp apple, eaten with the skin",
-   "value": 11.7,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/167793/nutrients",
-   "calc": "11.7 g per 100 g, with skin, USDA",
-   "fact": "Bred in Japan from two American apples, and named after the town Fujisaki",
-   "factSource": "https://en.wikipedia.org/wiki/Fuji_(apple)",
-   "as": "a Fuji apple"
-  },
-  {
-   "id": "sugar-v2-28",
-   "label": "Banana",
-   "detail": "Ripe yellow banana, peeled",
-   "value": 12.2,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/173944/nutrients",
-   "calc": "12.2 g per 100 g, USDA",
-   "fact": "Botanically a berry, grown on a large treelike plant",
-   "factSource": "https://en.wikipedia.org/wiki/Banana",
-   "as": "a banana"
-  },
-  {
-   "id": "sugar-v2-29",
-   "label": "Persimmon",
-   "detail": "Orange autumn fruit, also called kaki",
-   "value": 12.5,
+   "id": "sugar-v3-15",
+   "label": "Banana-flavoured milk",
+   "detail": "Binggrae's 240 ml jar-shaped bottle, Korea",
+   "value": 27,
    "known": 3,
    "kr": {
     "in": 3,
-    "eu": 2,
-    "us": 2
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 2,
+    "kr": 1,
+    "id": 2
    },
-   "source": "https://fdc.nal.usda.gov/food-details/169941/nutrients",
-   "calc": "12.5 g per 100 g (Japanese persimmon), USDA",
-   "fact": "China grows about 80% of the world's persimmons",
-   "factSource": "https://en.wikipedia.org/wiki/Persimmon",
-   "as": "a persimmon"
+   "source": "https://www.bing.co.kr/product/detail?PDT=123",
+   "fact": "It has topped Korea's brand-power ranking 19 years in a row"
   },
   {
-   "id": "sugar-v2-30",
-   "label": "Mango",
-   "detail": "Ripe flesh of the tropical fruit",
-   "value": 13.7,
-   "known": 1,
+   "id": "sugar-v3-16",
+   "label": "Milkis",
+   "detail": "250 ml can of fizzy milk soda, Korea",
+   "value": 30,
+   "known": 3,
    "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 1,
+    "id": 3
    },
-   "source": "https://fdc.nal.usda.gov/food-details/169910/nutrients",
-   "calc": "13.7 g per 100 g, USDA",
-   "fact": "Some trees still give fruit after 300 years",
-   "factSource": "https://en.wikipedia.org/wiki/Mango",
-   "as": "a mango"
+   "source": "https://fdc.nal.usda.gov/food-details/2086209/nutrients",
+   "calc": "US label of the Lotte Chilsung can",
+   "fact": "Lotte launched it in 1989",
+   "factSource": "https://en.wikipedia.org/wiki/Milkis"
   },
   {
-   "id": "sugar-v2-31",
-   "label": "Maaza",
-   "detail": "Mango fruit drink from India",
-   "value": 14.9,
+   "id": "sugar-v3-17",
+   "label": "Thums Up",
+   "detail": "300 ml can of India's strong cola",
+   "value": 31.2,
    "known": 3,
    "kr": {
     "in": 1,
     "eu": 3,
-    "us": 3
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://coca-cola.com/in/en/brands/maaza/products-maaza",
-   "calc": "14.9 g per 100 ml on the Indian label",
-   "fact": "Launched in 1976 as a shelf-stable take on aamras, a mango drink",
-   "factSource": "https://en.wikipedia.org/wiki/Maaza"
+   "source": "https://www.coca-cola.com/in/en/brands/thums-up/products-thums-up",
+   "calc": "10.4 g per 100 ml x 300 ml",
+   "fact": "It was created in 1977, after Coca-Cola left India",
+   "factSource": "https://en.wikipedia.org/wiki/Thums_Up"
   },
   {
-   "id": "sugar-v2-32",
-   "label": "Grapes",
-   "detail": "Fresh green or red seedless grapes",
-   "value": 15.5,
+   "id": "sugar-v3-18",
+   "label": "Starbucks Caramel Macchiato",
+   "detail": "Grande, 16 fl oz, hot",
+   "value": 33,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://fdc.nal.usda.gov/food-details/174683/nutrients",
-   "calc": "15.5 g per 100 g, USDA",
-   "fact": "People began growing them around 8,000 years ago",
-   "factSource": "https://en.wikipedia.org/wiki/Grape",
-   "as": "grapes"
+   "source": "https://www.starbucks.com/apiproxy/v1/ordering/413/hot",
+   "calc": "US menu",
+   "fact": "A Short has 15 g of sugar, a Venti 42 g"
   },
   {
-   "id": "sugar-v2-33",
-   "label": "Fresh figs",
-   "detail": "Soft purple fruit packed with tiny seeds",
-   "value": 16.3,
-   "known": 2,
+   "id": "sugar-v3-19",
+   "label": "Gatorade Fruit Punch",
+   "detail": "591 ml (20 fl oz) bottle, US",
+   "value": 34,
+   "known": 1,
    "kr": {
     "in": 2,
-    "eu": 1,
-    "us": 2
+    "eu": 2,
+    "us": 1,
+    "au": 2,
+    "br": 1,
+    "latam": 1,
+    "jp": 3,
+    "kr": 3,
+    "id": 2
    },
-   "source": "https://fdc.nal.usda.gov/food-details/173021/nutrients",
-   "calc": "16.3 g per 100 g, USDA",
-   "fact": "Probably the first plant humans ever cultivated, before wheat",
-   "factSource": "https://en.wikipedia.org/wiki/Common_fig",
-   "as": "fresh figs"
+   "source": "https://fdc.nal.usda.gov/food-details/2523810/nutrients",
+   "fact": "Scientists invented it in 1965 for Florida's football team",
+   "factSource": "https://en.wikipedia.org/wiki/Gatorade"
   },
   {
-   "id": "sugar-v2-34",
-   "label": "Jackfruit",
-   "detail": "Huge spiky tropical fruit, ripe flesh",
-   "value": 19.1,
-   "known": 3,
+   "id": "sugar-v3-20",
+   "label": "Calpis Soda",
+   "detail": "335 ml can of fizzy cultured milk, Japan",
+   "value": 34.2,
+   "known": 2,
    "kr": {
-    "in": 1,
+    "in": 3,
     "eu": 3,
-    "us": 2
+    "us": 2,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 2,
+    "id": 2
    },
-   "source": "https://fdc.nal.usda.gov/food-details/174687/nutrients",
-   "calc": "19.1 g per 100 g, USDA",
-   "fact": "The largest tree fruit, up to 50 kg and 90 cm long",
-   "factSource": "https://en.wikipedia.org/wiki/Jackfruit",
-   "as": "jackfruit"
+   "source": "https://fdc.nal.usda.gov/food-details/1910501/nutrients",
+   "calc": "US label (Calpico Soda)",
+   "fact": "It's sold as Calpico in North America",
+   "factSource": "https://en.wikipedia.org/wiki/Calpis"
   },
   {
-   "id": "sugar-v2-35",
-   "label": "Alpen muesli",
-   "detail": "Swiss-style oats, dried fruit and nuts",
-   "value": 20,
+   "id": "sugar-v3-21",
+   "label": "Tropicana orange juice",
+   "detail": "355 ml (12 fl oz) bottle, US",
+   "value": 34.6,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/1460136/nutrients",
+   "fact": "None of it is added: all that sugar comes from the oranges",
+   "factSource": "https://www.tropicana.com/products/original/"
+  },
+  {
+   "id": "sugar-v3-22",
+   "label": "Coca-Cola can",
+   "detail": "330 ml can, the same recipe in India and the UK",
+   "value": 35,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://coca-cola.com/in/en/brands/coca-cola/products-coca-cola",
+   "calc": "10.6 g per 100 ml x 330 ml",
+   "fact": "Australia's Coca-Cola has the same 10.6 g per 100 ml",
+   "factSource": "https://www.coca-cola.com/au/en/brands/coca-cola/products"
+  },
+  {
+   "id": "sugar-v3-23",
+   "label": "7UP (US)",
+   "detail": "355 ml (12 fl oz) can, as sold in the US",
+   "value": 37,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2109524/nutrients",
+   "calc": "25 g per 240 ml x 355 ml",
+   "fact": "Early 7UP contained lithium, a mood-calming drug",
+   "factSource": "https://en.wikipedia.org/wiki/7_Up"
+  },
+  {
+   "id": "sugar-v3-24",
+   "label": "Kirks Pasito",
+   "detail": "375 ml can of passionfruit soda, Australia",
+   "value": 37.5,
    "known": 3,
    "kr": {
     "in": 3,
-    "eu": 2,
-    "us": 3
+    "eu": 3,
+    "us": 3,
+    "au": 1,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://fdc.nal.usda.gov/food-details/169075/nutrients",
-   "calc": "20 g per 100 g, USDA entry for Alpen",
-   "fact": "Created by Weetabix in England in 1971",
-   "factSource": "https://en.wikipedia.org/wiki/Alpen_(food)"
+   "source": "https://www.coca-cola.com/au/en/brands/kirks/products/kirks",
+   "calc": "10.0 g per 100 ml x 375 ml",
+   "fact": "It has just 0.5% passionfruit juice"
   },
   {
-   "id": "sugar-v2-36",
-   "label": "Ketchup",
-   "detail": "Tomato sauce in the squeezy bottle",
-   "value": 21.3,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/168556/nutrients",
-   "calc": "21.3 g per 100 g, USDA",
-   "fact": "Early recipes used mushrooms, oysters, mussels, grapes or walnuts",
-   "factSource": "https://en.wikipedia.org/wiki/Ketchup",
-   "as": "ketchup"
-  },
-  {
-   "id": "sugar-v2-37",
-   "label": "Glazed doughnut",
-   "detail": "Ring doughnut with a sugar glaze",
-   "value": 22.8,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/172758/nutrients",
-   "calc": "22.8 g per 100 g, USDA",
-   "fact": "A 16-year-old on a trading ship claimed he invented the ring doughnut in 1847",
-   "factSource": "https://en.wikipedia.org/wiki/Doughnut",
-   "as": "a glazed doughnut"
-  },
-  {
-   "id": "sugar-v2-38",
-   "label": "Dark chocolate",
-   "detail": "A bar with 70 to 85% cocoa",
-   "value": 24,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/170273/nutrients",
-   "calc": "24 g per 100 g, USDA",
-   "fact": "EU rules require at least 35% cocoa solids in dark chocolate",
-   "factSource": "https://en.wikipedia.org/wiki/Dark_chocolate",
-   "as": "dark chocolate"
-  },
-  {
-   "id": "sugar-v2-39",
-   "label": "Vanilla ice cream cone",
-   "detail": "Ready-made cone from the freezer",
-   "value": 25,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/2705654/nutrients",
-   "calc": "25 g per 100 g, USDA prepackaged cone",
-   "fact": "The earliest sure record is in an English cookbook from 1888",
-   "factSource": "https://en.wikipedia.org/wiki/Ice_cream_cone",
-   "as": "a vanilla ice cream cone"
-  },
-  {
-   "id": "sugar-v2-40",
-   "label": "Hoisin sauce",
-   "detail": "Sweet, dark Chinese sauce, as with Peking duck",
-   "value": 27.3,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/172886/nutrients",
-   "calc": "27.3 g per 100 g, USDA",
-   "fact": "No seafood in it, though the name means seafood in Chinese",
-   "factSource": "https://en.wikipedia.org/wiki/Hoisin_sauce",
-   "as": "hoisin sauce"
-  },
-  {
-   "id": "sugar-v2-41",
-   "label": "Blueberry muffin",
-   "detail": "Shop-bought muffin dotted with berries",
-   "value": 31.5,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/172765/nutrients",
-   "calc": "31.5 g per 100 g, USDA",
-   "fact": "The word first appears in print in 1703, spelled moofin",
-   "factSource": "https://en.wikipedia.org/wiki/Muffin",
-   "as": "a blueberry muffin"
-  },
-  {
-   "id": "sugar-v2-42",
-   "label": "Barbecue sauce",
-   "detail": "Sweet, smoky sauce for grilled meat",
-   "value": 35.3,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/171828/nutrients",
-   "calc": "35.3 g per 100 g (Bull's-Eye Original), USDA",
-   "fact": "Heinz was the first major company to bottle it, in 1940",
-   "factSource": "https://en.wikipedia.org/wiki/Barbecue_sauce",
-   "as": "barbecue sauce"
-  },
-  {
-   "id": "sugar-v2-43",
-   "label": "Chocolate brownie",
-   "detail": "Dense, fudgy chocolate square",
-   "value": 36.6,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/172713/nutrients",
-   "calc": "36.6 g per 100 g, USDA",
-   "fact": "Without chocolate, with brown sugar and vanilla, it's a blondie",
-   "factSource": "https://en.wikipedia.org/wiki/Chocolate_brownie",
-   "as": "a chocolate brownie"
-  },
-  {
-   "id": "sugar-v2-44",
-   "label": "Gulab jamun",
-   "detail": "Fried milk-dough balls in sugar syrup",
+   "id": "sugar-v3-25",
+   "label": "Dr Pepper (US)",
+   "detail": "355 ml (12 fl oz) can, as sold in the US",
    "value": 39,
-   "known": 3,
+   "known": 1,
    "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 3
+    "in": 2,
+    "eu": 2,
+    "us": 1,
+    "au": 3,
+    "br": 3,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 3
    },
-   "source": "https://patient.info/nutrition/foods/gulab-jamen-jambu-retail",
-   "calc": "39 g per 100 g, shop-bought; UK food tables (CoFID 2021)",
-   "fact": "Gulab is from Persian for flower and water, for its rose syrup",
-   "factSource": "https://en.wikipedia.org/wiki/Gulab_jamun",
-   "as": "gulab jamun"
+   "source": "https://fdc.nal.usda.gov/food-details/2571093/nutrients",
+   "fact": "UK Dr Pepper has under 40% of this sugar per 100 ml",
+   "factSource": "https://www.coca-cola.com/gb/en/brands/dr-pepper"
   },
   {
-   "id": "sugar-v2-45",
-   "label": "Oreo",
-   "detail": "Chocolate sandwich cookie with white cream",
+   "id": "sugar-v3-26",
+   "label": "Bundaberg Ginger Beer",
+   "detail": "375 ml glass bottle, Australia",
+   "value": 39.8,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "au": 1,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.bundaberg.com/brew/ginger-beer/",
+   "fact": "It's brewed over three days to a family recipe"
+  },
+  {
+   "id": "sugar-v3-27",
+   "label": "Fanta Orange (India)",
+   "detail": "300 ml can, as sold in India",
+   "value": 41.1,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.coca-cola.com/in/en/brands/fanta/product-fanta",
+   "calc": "13.7 g per 100 ml x 300 ml",
+   "fact": "India's Fanta has three times the UK's sugar per 100 ml",
+   "factSource": "https://www.coca-cola.com/gb/en/brands/fanta"
+  },
+  {
+   "id": "sugar-v3-28",
+   "label": "Pepsi (US)",
+   "detail": "355 ml (12 fl oz) can, as sold in the US",
    "value": 41.2,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://www.oreo.com/products/oreo-cookie",
-   "calc": "14 g per 34 g serving (3 cookies) on the US label",
-   "fact": "First made in New York in 1912, copying the Hydrox cookie of 1908",
-   "factSource": "https://en.wikipedia.org/wiki/Oreo"
+   "source": "https://fdc.nal.usda.gov/food-details/2653655/nutrients",
+   "fact": "It began in 1893 as Brad's Drink",
+   "factSource": "https://en.wikipedia.org/wiki/Pepsi"
   },
   {
-   "id": "sugar-v2-46",
-   "label": "Haribo Goldbears",
-   "detail": "Fruit gummy bears from Germany",
+   "id": "sugar-v3-29",
+   "label": "Jarritos Mango",
+   "detail": "370 ml glass bottle of Mexican soda",
+   "value": 43.3,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2,
+    "au": 3,
+    "br": 3,
+    "latam": 1,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2289474/nutrients",
+   "calc": "28.1 g per 240 ml x 370 ml",
+   "fact": "Mexico has had Jarritos since 1950",
+   "factSource": "https://www.jarritos.com/"
+  },
+  {
+   "id": "sugar-v3-30",
+   "label": "AriZona Green Tea",
+   "detail": "22 fl oz (650 ml) big can, US",
+   "value": 43.4,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2042392/nutrients",
+   "calc": "16 g per 240 ml x 650 ml",
+   "fact": "The price printed on the can has stayed at 99 cents",
+   "factSource": "https://en.wikipedia.org/wiki/AriZona_Beverage_Company"
+  },
+  {
+   "id": "sugar-v3-31",
+   "label": "Starbucks White Chocolate Mocha",
+   "detail": "Grande, 16 fl oz, hot",
    "value": 46,
    "known": 2,
    "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 2
+    "in": 2,
+    "eu": 2,
+    "us": 1,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
    },
-   "source": "https://www.haribo.com/en-gb/preview/114066",
-   "calc": "46 g per 100 g on the UK label",
-   "fact": "The 1922 original was the Dancing Bear, inspired by trained bears",
-   "factSource": "https://en.wikipedia.org/wiki/Gummy_bear"
+   "source": "https://www.starbucks.com/apiproxy/v1/ordering/420/hot",
+   "calc": "US menu",
+   "fact": "The iced Grande has 4 g less sugar",
+   "factSource": "https://www.starbucks.com/apiproxy/v1/ordering/420/iced"
   },
   {
-   "id": "sugar-v2-47",
-   "label": "Fruit jam",
-   "detail": "Fruit preserve spread on toast",
-   "value": 48.5,
+   "id": "sugar-v3-32",
+   "label": "Pumpkin Spice Latte",
+   "detail": "Starbucks Grande, 16 fl oz, an autumn special",
+   "value": 50,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://www.starbucks.com/apiproxy/v1/ordering/418/hot",
+   "calc": "US menu",
+   "fact": "It had no real pumpkin in it until 2015",
+   "factSource": "https://en.wikipedia.org/wiki/Pumpkin_Spice_Latte"
+  },
+  {
+   "id": "sugar-v3-33",
+   "label": "Minute Maid Pulpy Orange",
+   "detail": "400 ml bottle with orange bits, India",
+   "value": 50.8,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 2
+   },
+   "source": "https://www.coca-cola.com/in/en/brands/minute-maid",
+   "calc": "12.7 g per 100 ml x 400 ml",
+   "fact": "Most of it is added: 11.5 g in every 12.7 g"
+  },
+  {
+   "id": "sugar-v3-34",
+   "label": "Inca Kola",
+   "detail": "500 ml bottle of Peru's golden soda",
+   "value": 52.5,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 1,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.coca-cola.com/pe/es/brands/inca-kola/productos",
+   "calc": "21 g per 200 ml x 500 ml",
+   "fact": "Peruvians have been drinking it since 1935",
+   "factSource": "https://en.wikipedia.org/wiki/Inca_Kola"
+  },
+  {
+   "id": "sugar-v3-35",
+   "label": "Starbucks Caramel Frappuccino",
+   "detail": "Grande, 16 fl oz, blended with ice",
+   "value": 54,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://fdc.nal.usda.gov/food-details/169641/nutrients",
-   "calc": "48.5 g per 100 g, USDA",
-   "fact": "In the EU, 'extra jam' must be at least 45% fruit, plain jam 35%",
-   "factSource": "https://en.wikipedia.org/wiki/Fruit_preserves",
-   "as": "fruit jam"
+   "source": "https://www.starbucks.com/apiproxy/v1/ordering/424/iced",
+   "calc": "US menu",
+   "fact": "A Boston-area café invented it; Starbucks bought it in 1994",
+   "factSource": "https://en.wikipedia.org/wiki/Frappuccino"
   },
   {
-   "id": "sugar-v2-48",
-   "label": "Dulce de leche",
-   "detail": "Latin American milk caramel spread",
-   "value": 49.7,
+   "id": "sugar-v3-36",
+   "label": "Monster Energy",
+   "detail": "500 ml can of the original green",
+   "value": 56,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2050672/nutrients",
+   "calc": "26.9 g per 240 ml x 500 ml, US label",
+   "fact": "Monster first went on sale in April 2002",
+   "factSource": "https://en.wikipedia.org/wiki/Monster_Energy"
+  },
+  {
+   "id": "sugar-v3-37",
+   "label": "Sprite (India)",
+   "detail": "500 ml bottle, as sold in India",
+   "value": 58.5,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.coca-cola.com/in/en/brands/sprite/products",
+   "calc": "11.7 g per 100 ml x 500 ml",
+   "fact": "Sprite first appeared in West Germany in 1959",
+   "factSource": "https://en.wikipedia.org/wiki/Sprite_(drink)"
+  },
+  {
+   "id": "sugar-v3-38",
+   "label": "Mountain Dew (US)",
+   "detail": "16 fl oz (473 ml) bottle, US",
+   "value": 62,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 1,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2653663/nutrients",
+   "fact": "It was first made in the 1940s to mix with whisky",
+   "factSource": "https://en.wikipedia.org/wiki/Mountain_Dew"
+  },
+  {
+   "id": "sugar-v3-39",
+   "label": "Limca",
+   "detail": "600 ml bottle of India's lemon soda",
+   "value": 64.2,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.coca-cola.com/in/en/brands/limca",
+   "calc": "10.7 g per 100 ml x 600 ml",
+   "fact": "It gave its name to India's Limca Book of Records",
+   "factSource": "https://en.wikipedia.org/wiki/Limca"
+  },
+  {
+   "id": "sugar-v3-40",
+   "label": "Coca-Cola bottle (US)",
+   "detail": "20 fl oz (591 ml) bottle, as sold in the US",
+   "value": 65,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2743966/nutrients",
+   "fact": "That's about 16 teaspoons of sugar"
+  },
+  {
+   "id": "sugar-v3-41",
+   "label": "Venti Caramel Frappuccino",
+   "detail": "Starbucks Venti, 24 fl oz iced cup",
+   "value": 72,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://www.starbucks.com/apiproxy/v1/ordering/424/iced",
+   "calc": "US menu",
+   "fact": "An iced Venti holds 24 fl oz, more than a hot Venti",
+   "factSource": "https://www.starbucks.com/apiproxy/v1/ordering/407/hot"
+  },
+  {
+   "id": "sugar-v3-42",
+   "label": "Maaza",
+   "detail": "600 ml bottle of mango drink, India",
+   "value": 89.4,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.coca-cola.com/in/en/brands/maaza",
+   "calc": "14.9 g per 100 ml x 600 ml",
+   "fact": "Parle launched it in 1976; Coca-Cola bought it in 1993",
+   "factSource": "https://en.wikipedia.org/wiki/Maaza"
+  },
+  {
+   "id": "sugar-v3-43",
+   "label": "Irn-Bru",
+   "detail": "330 ml can of Scotland's orange soda",
+   "value": 14.9,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 2,
-    "us": 2
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://fdc.nal.usda.gov/food-details/173461/nutrients",
-   "calc": "49.7 g per 100 g, USDA",
-   "fact": "Also called leche quemada, which means burnt milk",
-   "factSource": "https://en.wikipedia.org/wiki/Dulce_de_leche",
-   "as": "dulce de leche"
+   "source": "https://irn-bru.co.uk/products/irn-bru",
+   "calc": "4.5 g per 100 ml x 330 ml",
+   "fact": "Its secret recipe includes a tiny amount of iron",
+   "factSource": "https://irn-bru.co.uk/pages/faqs"
   },
   {
-   "id": "sugar-v2-49",
-   "label": "Milk chocolate",
-   "detail": "A plain bar, no nuts or filling",
-   "value": 51.5,
+   "id": "sugar-v3-44",
+   "label": "Almdudler",
+   "detail": "350 ml glass bottle of Austrian herbal soda",
+   "value": 27.7,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://almdudler.com/at/almdudler-das-original",
+   "calc": "7.9 g per 100 ml x 350 ml",
+   "fact": "Its name comes from an Austrian word for yodelling in the Alps",
+   "factSource": "https://en.wikipedia.org/wiki/Almdudler"
+  },
+  {
+   "id": "sugar-v3-45",
+   "label": "Dr Pepper (UK)",
+   "detail": "330 ml can, as sold in the UK",
+   "value": 14.2,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 2,
+    "br": 3,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 3
+   },
+   "source": "https://www.coca-cola.com/gb/en/brands/dr-pepper",
+   "calc": "4.3 g per 100 ml x 330 ml",
+   "fact": "Its label calls it a blend of 23 fruit flavours",
+   "factSource": "https://www.coca-cola.com/gb/en/brands/dr-pepper"
+  },
+  {
+   "id": "sugar-v3-46",
+   "label": "Orangina",
+   "detail": "330 ml can of French orange soda, US label",
+   "value": 32,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 3,
+    "latam": 2,
+    "jp": 2,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/2159676/nutrients",
+   "fact": "A Spanish pharmacist first made it as Naranjina in the 1930s",
+   "factSource": "https://en.wikipedia.org/wiki/Orangina"
+  },
+  {
+   "id": "sugar-v3-47",
+   "label": "Frooti",
+   "detail": "200 ml pack of India's mango drink",
+   "value": 32,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/465661/nutrients",
+   "calc": "US label of Parle's 200 ml pack, 2019",
+   "fact": "Parle Agro launched it in 1985",
+   "factSource": "https://en.wikipedia.org/wiki/Frooti"
+  },
+  {
+   "id": "sugar-v3-48",
+   "label": "Guaraná Antarctica",
+   "detail": "350 ml can of Brazil's best-known guaraná soda",
+   "value": 36.1,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 1,
+    "latam": 2,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/1912545/nutrients",
+   "calc": "US label of the Brazilian can",
+   "fact": "Ambev's guaraná soda has been sold since 1921",
+   "factSource": "https://en.wikipedia.org/wiki/Guaran%C3%A1_Antarctica"
+  },
+  {
+   "id": "sugar-v3-49",
+   "label": "McDonald's large Coca-Cola",
+   "detail": "544 ml fountain cup, McDonald's India",
+   "value": 54.3,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://fdc.nal.usda.gov/food-details/167587/nutrients",
-   "calc": "51.5 g per 100 g, USDA",
-   "fact": "Swiss chocolatier Daniel Peter made it around 1875 with Nestlé's condensed milk",
-   "factSource": "https://en.wikipedia.org/wiki/Milk_chocolate",
-   "as": "milk chocolate"
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "fact": "A small cup at McDonald's India has 27 g",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
   },
   {
-   "id": "sugar-v2-50",
-   "label": "Sweetened condensed milk",
-   "detail": "Thick, sweet milk from a can",
-   "value": 54.4,
+   "id": "sugar-v3-50",
+   "label": "McCafé Mocha Frappe",
+   "detail": "Large 14 oz iced coffee, McDonald's India",
+   "value": 48.5,
    "known": 2,
    "kr": {
     "in": 1,
     "eu": 2,
-    "us": 2
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
    },
-   "source": "https://fdc.nal.usda.gov/food-details/171275/nutrients",
-   "calc": "54.4 g per 100 g, USDA",
-   "fact": "In 1835 English engineer William Newton added sugar to preserve it",
-   "factSource": "https://en.wikipedia.org/wiki/Sweetened_condensed_milk",
-   "as": "sweetened condensed milk"
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "fact": "Its 10 oz size has 43.6 g",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
   },
   {
-   "id": "sugar-v2-51",
-   "label": "Nutella",
-   "detail": "Hazelnut and cocoa spread",
-   "value": 56.3,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.nutella.com/il/en/products/nutella",
-   "calc": "56.3 g per 100 g on the label",
-   "fact": "Sold first in 1946 as a solid block, it became spreadable in 1951",
-   "factSource": "https://en.wikipedia.org/wiki/Nutella"
-  },
-  {
-   "id": "sugar-v2-52",
-   "label": "Maple syrup",
-   "detail": "Pure syrup boiled down from maple sap",
-   "value": 60.5,
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/169661/nutrients",
-   "calc": "60.5 g per 100 g, USDA",
-   "fact": "Trees turn stored starch to sugar that rises in early spring",
-   "factSource": "https://en.wikipedia.org/wiki/Maple_syrup",
-   "as": "maple syrup"
-  },
-  {
-   "id": "sugar-v2-53",
-   "label": "Hard candy",
-   "detail": "Boiled sweets such as lollipops and drops",
-   "value": 62.9,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/167990/nutrients",
-   "calc": "62.9 g per 100 g, USDA",
-   "fact": "Sugar syrup boiled to 160 °C, hence Britain's boiled sweet",
-   "factSource": "https://en.wikipedia.org/wiki/Hard_candy",
-   "as": "hard candy"
-  },
-  {
-   "id": "sugar-v2-54",
-   "label": "Raisins",
-   "detail": "Dried dark grapes",
-   "value": 65.2,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/168165/nutrients",
-   "calc": "65.2 g per 100 g, USDA",
-   "fact": "Sultanas and currants are dried grapes too",
-   "factSource": "https://en.wikipedia.org/wiki/Raisin",
-   "as": "raisins"
-  },
-  {
-   "id": "sugar-v2-55",
-   "label": "Turkish delight",
-   "detail": "Soft cubes of starch jelly dusted in sugar",
-   "value": 69,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://patient.info/nutrition/foods/turkish-delight-without-nuts",
-   "calc": "69 g per 100 g, without nuts; UK food tables (CoFID 2021)",
-   "fact": "In Narnia, the White Witch uses it to win Edmund over",
-   "factSource": "https://en.wikipedia.org/wiki/Turkish_delight",
-   "as": "Turkish delight"
-  },
-  {
-   "id": "sugar-v2-56",
-   "label": "Molasses",
-   "detail": "Thick, dark, bittersweet syrup",
+   "id": "sugar-v3-51",
+   "label": "McCafé American Mud Pie Shake",
+   "detail": "Large 14 oz chocolate shake, McDonald's India",
    "value": 74.7,
    "known": 3,
    "kr": {
-    "in": 3,
+    "in": 1,
     "eu": 3,
-    "us": 2
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://fdc.nal.usda.gov/food-details/168820/nutrients",
-   "calc": "74.7 g per 100 g, USDA",
-   "fact": "Also called black treacle, left over from refining sugar",
-   "factSource": "https://en.wikipedia.org/wiki/Molasses",
-   "as": "molasses"
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "fact": "About 48 g of it is added sugar",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
   },
   {
-   "id": "sugar-v2-57",
-   "label": "Golden syrup",
-   "detail": "Pale amber syrup used in British baking",
-   "value": 79,
+   "id": "sugar-v3-52",
+   "label": "McCafé KitKat Frappe",
+   "detail": "Iced KitKat coffee shake, McDonald's India",
+   "value": 57.4,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "fact": "About 32 g of it is added sugar",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
+  },
+  {
+   "id": "sugar-v3-53",
+   "label": "McDonald's strawberry shake",
+   "detail": "Large 14 oz shake, McDonald's India",
+   "value": 55.4,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "fact": "The 10 oz size has 37.4 g",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
+  },
+  {
+   "id": "sugar-v3-54",
+   "label": "McCafé hot chocolate",
+   "detail": "Regular 259 ml cup, McDonald's India",
+   "value": 39.2,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "fact": "Of that, about 21 g is added sugar; the rest comes from the milk",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
+  },
+  {
+   "id": "sugar-v3-55",
+   "label": "Oasis Summer Fruits",
+   "detail": "500 ml bottle of fruit drink, UK",
+   "value": 20,
    "known": 3,
    "kr": {
     "in": 3,
     "eu": 2,
-    "us": 3
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://patient.info/nutrition/foods/syrup-golden",
-   "calc": "79 g per 100 g; UK food tables (CoFID 2021)",
-   "fact": "Guinness names the Lyle's tin, sold since 1885, the oldest branding",
-   "factSource": "https://en.wikipedia.org/wiki/Golden_syrup",
-   "as": "golden syrup"
-  },
-  {
-   "id": "sugar-v2-58",
-   "label": "Honey",
-   "detail": "Made by bees from flower nectar",
-   "value": 82.1,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/169640/nutrients",
-   "calc": "82.1 g per 100 g, USDA",
-   "fact": "Stored well it never spoils; finds millennia old were still edible",
-   "factSource": "https://en.wikipedia.org/wiki/Honey",
-   "as": "honey"
-  },
-  {
-   "id": "sugar-v2-59",
-   "label": "Jaggery",
-   "detail": "Unrefined cane sugar, known in India as gur",
-   "value": 89,
-   "known": 3,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://patient.info/nutrition/foods/jaggery",
-   "calc": "89 g per 100 g; UK food tables (CoFID, 1994 supplement)",
-   "fact": "Maharashtra is India's biggest maker and eater of jaggery",
-   "factSource": "https://en.wikipedia.org/wiki/Jaggery",
-   "as": "jaggery"
-  },
-  {
-   "id": "sugar-v2-60",
-   "label": "Table sugar",
-   "detail": "White granulated sugar",
-   "value": 99.8,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/169655/nutrients",
-   "calc": "99.8 g per 100 g, USDA",
-   "fact": "Really sucrose, built from glucose and fructose",
-   "factSource": "https://en.wikipedia.org/wiki/Table_sugar",
-   "as": "table sugar"
-  },
-  {
-   "label": "Maggi noodles",
-   "detail": "Instant masala noodles: the dry cake and its spice mix",
-   "value": 1.8,
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.maggi.in/en/product/maggi-2-minute-noodles/",
-   "calc": "1.8 g total sugars per 100 g as sold, Maggi 2-Minute Noodles nutrition table on maggi.in, read 26 Nov 2026",
-   "fact": "Nestlé, another Swiss firm, bought the Maggi brand in 1947",
-   "factSource": "https://en.wikipedia.org/w/index.php?title=Maggi&oldid=1387765254",
-   "id": "sugar-65"
-  },
-  {
-   "label": "Maggi Hot & Sweet sauce",
-   "detail": "Tangy tomato and chilli sauce in a bottle",
-   "value": 37.4,
-   "known": 3,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.maggi.in/en/product/maggi-hot-sweet-tomato-chilli-sauce/",
-   "calc": "37.4 g total sugars per 100 g, Maggi Hot & Sweet Tomato Chilli Sauce nutrition table on maggi.in, read 26 Nov 2026",
-   "fact": "Maggi opened a factory just for sauces in France back in 1933",
-   "factSource": "https://en.wikipedia.org/w/index.php?title=Maggi&oldid=1387765254",
-   "id": "sugar-66"
-  },
-  {
-   "label": "Agra petha",
-   "detail": "Soft, see-through sweet made from ash gourd",
-   "value": 61.28,
-   "known": 3,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://www.haldirams.com/product/premium-sweets/agra-taj-petha",
-   "calc": "61.28 g total sugars per 100 g, Haldiram's Agra Taj Petha label on the maker's page, read 26 Nov 2026",
-   "fact": "A legend says it fed the workers who built the Taj Mahal",
-   "factSource": "https://en.wikipedia.org/w/index.php?title=Petha&oldid=1387738045",
-   "id": "sugar-67"
+   "source": "https://www.coca-cola.com/gb/en/brands/oasis",
+   "calc": "4 g per 100 ml x 500 ml",
+   "fact": "It calls itself the UK's number one juice drink on the go"
   }
  ]
 }

@@ -9,946 +9,1164 @@
   "suffix": " kcal",
   "compactFrom": null
  },
- "scope": "Per 100 g or 100 ml",
- "gap": 0.05,
+ "scope": "One item or pack as sold, from the chain's own figures",
+ "gap": 0.02,
  "cards": [
   {
-   "id": "calories-v2-1",
-   "label": "Diet cola",
-   "detail": "Sugar-free cola such as Coke Zero or Diet Coke",
-   "value": 0.3,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.coca-cola.com/gb/en/brands/coca-cola-zero-sugar",
-   "calc": "0.3 kcal per 100 ml on the UK Coca-Cola Zero Sugar label",
-   "fact": "Regular Coca-Cola carries about 140 times as much energy",
-   "factSource": "https://coca-cola.com/gb/en/brands/coca-cola-original-taste"
-  },
-  {
-   "id": "calories-v2-2",
-   "label": "Black coffee",
-   "detail": "Brewed from ground beans, nothing added",
-   "value": 1,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/171890/nutrients",
-   "calc": "USDA value per 100 g; brewed coffee weighs about 1 g per ml",
-   "fact": "One coffee berry in ten to twenty holds a single seed, not two",
-   "factSource": "https://en.wikipedia.org/wiki/Coffee"
-  },
-  {
-   "id": "calories-v2-3",
-   "label": "Espresso",
-   "detail": "Short, strong coffee pushed through under pressure",
-   "value": 9,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/171891/nutrients",
-   "calc": "USDA value per 100 g, restaurant-made",
-   "fact": "A shot usually has less caffeine than a mug of filter coffee",
-   "factSource": "https://en.wikipedia.org/wiki/Espresso"
-  },
-  {
-   "id": "calories-v2-4",
-   "label": "Lettuce",
-   "detail": "Crisp iceberg leaves, raw",
-   "value": 14,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/169248/nutrients",
-   "fact": "Iceberg lettuce is ready to pick about 60 days after planting",
-   "factSource": "https://en.wikipedia.org/wiki/Iceberg_lettuce"
-  },
-  {
-   "id": "calories-v2-5",
-   "label": "Cucumber",
-   "detail": "Long green fruit eaten raw, peel on",
-   "value": 15,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/168409/nutrients",
-   "fact": "About 95% of a cucumber's weight is water",
-   "factSource": "https://en.wikipedia.org/wiki/Cucumber"
-  },
-  {
-   "id": "calories-v2-7",
-   "label": "Tomato",
-   "detail": "Red, ripe and raw",
-   "value": 18,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/170457/nutrients",
-   "fact": "One greenhouse plant at Disney gave more than 32,000 tomatoes",
-   "factSource": "https://en.wikipedia.org/wiki/Tomato"
-  },
-  {
-   "id": "calories-v2-6",
-   "label": "Irn-Bru",
-   "detail": "Bright orange Scottish soft drink",
-   "value": 19,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://www.agbarr.co.uk/our-brands/core-brands/irn-bru/",
-   "calc": "19 kcal per 100 ml, original recipe",
-   "fact": "Scotland's top-selling soft drink for over a century",
-   "factSource": "https://en.wikipedia.org/wiki/Irn-Bru"
-  },
-  {
-   "id": "calories-v2-8",
-   "label": "Rhubarb",
-   "detail": "Tart pink stalks baked into pies and crumbles",
-   "value": 21,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/167758/nutrients",
-   "fact": "Britain's first crop of the year is picked by candlelight",
-   "factSource": "https://en.wikipedia.org/wiki/Rhubarb"
-  },
-  {
-   "id": "calories-v2-9",
-   "label": "Spinach",
-   "detail": "Dark green leaves, raw",
-   "value": 23,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/168462/nutrients",
-   "fact": "The idea that it is unusually rich in iron is a myth",
-   "factSource": "https://en.wikipedia.org/wiki/Spinach"
-  },
-  {
-   "id": "calories-v2-64",
-   "label": "Fuze Tea peach",
-   "detail": "Bottled iced tea sold across Europe",
-   "value": 29,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 3
-   },
-   "source": "https://www.coca-cola.com/de/de/brands/fuze-tea",
-   "calc": "Fuze Tea Pfirsich: 29 kcal per 100 ml on Coca-Cola Germany's page",
-   "fact": "The brand began in Northern California in 2001",
-   "factSource": "https://en.wikipedia.org/wiki/Fuze_Beverage"
-  },
-  {
-   "id": "calories-v2-10",
-   "label": "Watermelon",
-   "detail": "Juicy red flesh, no rind",
-   "value": 30,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/167765/nutrients",
-   "fact": "The record fruit, grown in Tennessee in 2013, weighed 159 kg",
-   "factSource": "https://en.wikipedia.org/wiki/Watermelon"
-  },
-  {
-   "id": "calories-v2-11",
-   "label": "Strawberries",
-   "detail": "Ripe red berries, raw",
-   "value": 32,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/167762/nutrients",
-   "fact": "Each seed on the outside is really a fruit with a seed inside",
-   "factSource": "https://en.wikipedia.org/wiki/Strawberry"
-  },
-  {
-   "id": "calories-v2-12",
-   "label": "Broccoli",
-   "detail": "Green florets, raw",
-   "value": 34,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/170379/nutrients",
-   "fact": "Its Italian name means the flowering crest of a cabbage",
-   "factSource": "https://en.wikipedia.org/wiki/Broccoli"
-  },
-  {
-   "id": "calories-v2-13",
-   "label": "Coca-Cola",
-   "detail": "The original cola",
-   "value": 42,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://coca-cola.com/gb/en/brands/coca-cola-original-taste",
-   "calc": "42 kcal per 100 ml on the UK label",
-   "fact": "Orange juice has a little more energy than the same amount of Coke",
-   "factSource": "https://fdc.nal.usda.gov/food-details/169098/nutrients"
-  },
-  {
-   "id": "calories-v2-62",
-   "label": "Limca",
-   "detail": "Lemon and lime fizzy drink from India",
-   "value": 44,
+   "id": "calories-v3-1",
+   "label": "McAloo Tikki",
+   "detail": "Spiced potato patty burger, McDonald's India",
+   "value": 340,
    "known": 3,
    "kr": {
     "in": 1,
     "eu": 3,
-    "us": 3
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://www.coca-cola.com/in/en/brands/limca",
-   "calc": "44 kcal per 100 ml on Coca-Cola India's page",
-   "fact": "Created in 1977 after Duke's Lemonade refused to share its recipe",
-   "factSource": "https://en.wikipedia.org/wiki/Limca"
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "146 g burger",
+   "fact": "A double-patty McAloo Tikki has 472 kcal"
   },
   {
-   "id": "calories-v2-14",
-   "label": "Orange juice",
-   "detail": "Squeezed from fresh oranges",
-   "value": 45,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/169098/nutrients",
-   "calc": "USDA value per 100 g; a little more per 100 ml",
-   "fact": "Florida made it the state's official drink in 1967",
-   "factSource": "https://en.wikipedia.org/wiki/Orange_juice"
-  },
-  {
-   "id": "calories-v2-15",
-   "label": "Apple",
-   "detail": "Raw, with the skin on",
-   "value": 52,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/171688/nutrients",
-   "fact": "Its wild ancestor can still be found in Central Asia",
-   "factSource": "https://en.wikipedia.org/wiki/Apple"
-  },
-  {
-   "id": "calories-v2-16",
-   "label": "Mango",
-   "detail": "Ripe flesh, raw",
-   "value": 60,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/169910/nutrients",
-   "fact": "There are several hundred kinds around the world",
-   "factSource": "https://en.wikipedia.org/wiki/Mango"
-  },
-  {
-   "id": "calories-v2-63",
-   "label": "Maaza",
-   "detail": "Mango fruit drink from India",
-   "value": 63,
+   "id": "calories-v3-2",
+   "label": "McSpicy Paneer",
+   "detail": "Crispy fried paneer burger, McDonald's India",
+   "value": 653,
    "known": 3,
    "kr": {
     "in": 1,
     "eu": 3,
-    "us": 3
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://www.coca-cola.com/in/en/brands/maaza/products-maaza",
-   "calc": "63 kcal per 100 ml on Coca-Cola India's page",
-   "fact": "Launched in 1976 as a shelf-stable take on aamras, a mango drink",
-   "factSource": "https://en.wikipedia.org/wiki/Maaza"
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "199 g burger",
+   "fact": "It has nearly twice the energy of a McAloo Tikki"
   },
   {
-   "id": "calories-v2-17",
-   "label": "Grapes",
-   "detail": "Seedless green or red grapes, raw",
-   "value": 69,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/174683/nutrients",
-   "fact": "About 71% of the world's grapes end up as wine",
-   "factSource": "https://en.wikipedia.org/wiki/Grape"
-  },
-  {
-   "id": "calories-v2-18",
-   "label": "Banana",
-   "detail": "Ripe and peeled",
-   "value": 89,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/173944/nutrients",
-   "fact": "Botanically, it counts as a berry",
-   "factSource": "https://en.wikipedia.org/wiki/Banana"
-  },
-  {
-   "id": "calories-v2-19",
-   "label": "Baked potato",
-   "detail": "Baked in its skin, nothing added",
-   "value": 93,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/170093/nutrients",
-   "fact": "The Inca baked them in an underground pit called a huatia",
-   "factSource": "https://en.wikipedia.org/wiki/Baked_potato"
-  },
-  {
-   "id": "calories-v2-20",
-   "label": "Jackfruit",
-   "detail": "Huge spiky tropical fruit, ripe flesh",
-   "value": 95,
+   "id": "calories-v3-3",
+   "label": "Chicken Maharaja Mac",
+   "detail": "India's chicken version of the Big Mac",
+   "value": 695,
    "known": 3,
    "kr": {
     "in": 1,
     "eu": 3,
-    "us": 3
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://fdc.nal.usda.gov/food-details/174687/nutrients",
-   "fact": "One of the largest tree fruits, it can weigh up to 50 kg",
-   "factSource": "https://en.wikipedia.org/wiki/Jackfruit"
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "296 g burger",
+   "fact": "Before chicken, India's Maharaja Mac was made with lamb",
+   "factSource": "https://en.wikipedia.org/wiki/Big_Mac"
   },
   {
-   "id": "calories-v2-21",
-   "label": "Couscous",
-   "detail": "Steamed semolina grains from North Africa, cooked",
-   "value": 112,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/169700/nutrients",
-   "fact": "Added to UNESCO's list of cultural heritage in 2020",
-   "factSource": "https://en.wikipedia.org/wiki/Couscous"
-  },
-  {
-   "id": "calories-v2-22",
-   "label": "Lentils",
-   "detail": "Boiled, as in a pot of dal",
-   "value": 116,
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/172421/nutrients",
-   "fact": "Lentils found in a Greek cave date back to 11,000 BC",
-   "factSource": "https://en.wikipedia.org/wiki/Lentil"
-  },
-  {
-   "id": "calories-v2-23",
-   "label": "Edamame",
-   "detail": "Young green soybeans in the pod, cooked",
-   "value": 121,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/168411/nutrients",
-   "fact": "The Japanese name means stem beans, as they were sold on the stem",
-   "factSource": "https://en.wikipedia.org/wiki/Edamame"
-  },
-  {
-   "id": "calories-v2-24",
-   "label": "White rice",
-   "detail": "Long-grain, boiled",
-   "value": 130,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/168878/nutrients",
-   "fact": "One research gene bank keeps over 100,000 kinds of rice",
-   "factSource": "https://en.wikipedia.org/wiki/Rice"
-  },
-  {
-   "id": "calories-v2-25",
-   "label": "Egg",
-   "detail": "Whole hen's egg, raw",
-   "value": 143,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/171287/nutrients",
-   "fact": "Today's hens can lay more than 300 eggs a year",
-   "factSource": "https://en.wikipedia.org/wiki/Egg_as_food"
-  },
-  {
-   "id": "calories-v2-26",
-   "label": "Pasta",
-   "detail": "Boiled until tender, plain",
-   "value": 158,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/169737/nutrients",
-   "fact": "There are about 310 shapes, known by over 1,300 names",
-   "factSource": "https://en.wikipedia.org/wiki/Pasta"
-  },
-  {
-   "id": "calories-v2-27",
-   "label": "Chicken breast",
-   "detail": "Skinless meat, roasted",
-   "value": 165,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/171477/nutrients",
-   "fact": "The UN counted 19 billion chickens on Earth in 2011",
-   "factSource": "https://en.wikipedia.org/wiki/Chicken_as_food"
-  },
-  {
-   "id": "calories-v2-28",
-   "label": "Salmon",
-   "detail": "Atlantic fillet, farmed, cooked",
-   "value": 206,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/175168/nutrients",
-   "fact": "Norway produces more than half of the world's salmon",
-   "factSource": "https://en.wikipedia.org/wiki/Salmon_as_food"
-  },
-  {
-   "id": "calories-v2-29",
-   "label": "Hummus",
-   "detail": "Chickpea and sesame dip",
-   "value": 237,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/174289/nutrients",
-   "calc": "USDA value for shop-bought hummus",
-   "fact": "A record batch made near Beirut weighed about 10,450 kg",
-   "factSource": "https://en.wikipedia.org/wiki/Hummus"
-  },
-  {
-   "id": "calories-v2-30",
-   "label": "Whole wheat bread",
-   "detail": "Brown sandwich loaf, sliced",
-   "value": 252,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/172688/nutrients",
-   "fact": "Grains on the crust are often there for looks, not nutrition",
-   "factSource": "https://en.wikipedia.org/wiki/Whole_wheat_bread"
-  },
-  {
-   "id": "calories-v2-32",
-   "label": "Marmite",
-   "detail": "Dark, salty British yeast spread",
-   "value": 260,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://www.onestop.co.uk/wp-content/uploads/Marmite-Yeast-Extract-250-g-368364.pdf",
-   "calc": "260 kcal per 100 g on the UK label",
-   "fact": "A doctor used it to treat a kind of anaemia among Bombay mill workers",
-   "factSource": "https://en.wikipedia.org/wiki/Marmite"
-  },
-  {
-   "id": "calories-v2-33",
-   "label": "Frozen margherita pizza",
-   "detail": "Tomato and cheese on a regular crust, baked",
-   "value": 268,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/170317/nutrients",
-   "calc": "USDA frozen cheese pizza, cooked",
-   "fact": "Legend says the margherita was made for an Italian queen in 1889",
-   "factSource": "https://en.wikipedia.org/wiki/Pizza_Margherita"
-  },
-  {
-   "id": "calories-v2-34",
-   "label": "Dates",
-   "detail": "Soft, sweet Medjool dates",
-   "value": 277,
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/168191/nutrients",
-   "fact": "A date seed once sprouted after being stored for 2,000 years",
-   "factSource": "https://en.wikipedia.org/wiki/Date_palm"
-  },
-  {
-   "id": "calories-v2-35",
-   "label": "Naan",
-   "detail": "Soft leavened flatbread from a clay oven",
-   "value": 291,
-   "known": 2,
-   "kr": {
-    "in": 1,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/171845/nutrients",
-   "fact": "Its name comes from the Persian word for any kind of bread",
-   "factSource": "https://en.wikipedia.org/wiki/Naan"
-  },
-  {
-   "id": "calories-v2-36",
-   "label": "Honey",
-   "detail": "Made by bees from flower nectar",
-   "value": 304,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/169640/nutrients",
-   "fact": "Honey dug up by archaeologists has proven edible after millennia",
-   "factSource": "https://en.wikipedia.org/wiki/Honey"
-  },
-  {
-   "id": "calories-v2-38",
-   "label": "Paneer",
-   "detail": "Fresh, firm Indian cheese",
-   "value": 321,
+   "id": "calories-v3-4",
+   "label": "Veg Maharaja Mac",
+   "detail": "Double-decker veg burger, McDonald's India",
+   "value": 833,
    "known": 3,
    "kr": {
     "in": 1,
     "eu": 3,
-    "us": 3
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://fdc.nal.usda.gov/food-details/1380344/nutrients",
-   "calc": "Branded label in FoodData Central; Amul lists 323",
-   "fact": "It keeps its shape in a hot curry because it does not melt",
-   "factSource": "https://en.wikipedia.org/wiki/Paneer"
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "306 g burger",
+   "fact": "It has more energy than the chicken Maharaja Mac"
   },
   {
-   "id": "calories-v2-40",
-   "label": "Weetabix",
-   "detail": "Whole wheat breakfast biscuits from the UK",
-   "value": 362,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://weetabix.co.uk/our-products/weetabix/weetabix/",
-   "fact": "Based on Australia's Weet-Bix and made in Britain since 1932",
-   "factSource": "https://en.wikipedia.org/wiki/Weetabix"
-  },
-  {
-   "id": "calories-v2-41",
-   "label": "Jaffa Cakes",
-   "detail": "Sponge, orange jelly and dark chocolate",
-   "value": 377,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "source": "https://www.onestop.co.uk/wp-content/uploads/McVities-Jaffa-Cakes-10-The-Original-Cakes-393961.pdf",
-   "calc": "377 kcal per 100 g on the UK label",
-   "fact": "A UK tax tribunal ruled in 1991 that they are cakes, not biscuits",
-   "factSource": "https://en.wikipedia.org/wiki/Jaffa_Cakes"
-  },
-  {
-   "id": "calories-v2-42",
-   "label": "Sugar",
-   "detail": "White granulated table sugar",
-   "value": 387,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/169655/nutrients",
-   "fact": "It was first made from sugarcane in the Indian subcontinent",
-   "factSource": "https://en.wikipedia.org/wiki/Sugar"
-  },
-  {
-   "id": "calories-v2-43",
-   "label": "Croissant",
-   "detail": "Flaky French pastry made with butter",
-   "value": 406,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/174987/nutrients",
-   "fact": "Inspired by an Austrian pastry called the kipferl",
-   "factSource": "https://en.wikipedia.org/wiki/Croissant"
-  },
-  {
-   "id": "calories-v2-45",
-   "label": "Graham crackers",
-   "detail": "Sweet whole wheat crackers from the US",
-   "value": 430,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/174957/nutrients",
-   "fact": "Factories in the US have made them since 1898",
-   "factSource": "https://en.wikipedia.org/wiki/Graham_cracker"
-  },
-  {
-   "id": "calories-v2-46",
-   "label": "Parle-G",
-   "detail": "India's classic glucose biscuit",
-   "value": 454,
+   "id": "calories-v3-5",
+   "label": "McVeggie",
+   "detail": "Veg patty burger, McDonald's India",
+   "value": 402,
    "known": 3,
    "kr": {
     "in": 1,
     "eu": 3,
-    "us": 3
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://groceries.morrisons.com/products/parle-g-biscuit/114037821",
-   "calc": "454 kcal per 100 g on the pack label",
-   "fact": "A 2011 survey named it the best-selling biscuit brand in the world",
-   "factSource": "https://en.wikipedia.org/wiki/Parle-G"
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "168 g burger",
+   "fact": "The double-patty McVeggie reaches 570 kcal"
   },
   {
-   "id": "calories-v2-47",
-   "label": "Oreo",
-   "detail": "Chocolate sandwich cookie with a cream filling",
-   "value": 474,
+   "id": "calories-v3-6",
+   "label": "Chicken McNuggets, six",
+   "detail": "Six nuggets, McDonald's India",
+   "value": 255,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://www.onestop.co.uk/wp-content/uploads/Oreo-Original-Sandwich-Biscuits-154g-368891.pdf",
-   "calc": "474 kcal per 100 g on the UK label",
-   "fact": "The cream always sticks to one wafer, however you twist it",
-   "factSource": "https://en.wikipedia.org/wiki/Oreo"
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "96 g",
+   "fact": "McDonald's India sells veg nuggets too"
   },
   {
-   "id": "calories-v2-48",
-   "label": "Chia seeds",
-   "detail": "Tiny dried seeds that swell when soaked",
-   "value": 486,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 2
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/170554/nutrients",
-   "fact": "They can soak up to 12 times their own weight in liquid",
-   "factSource": "https://en.wikipedia.org/wiki/Chia_seed"
-  },
-  {
-   "id": "calories-v2-49",
-   "label": "KitKat",
-   "detail": "Chocolate-covered wafer fingers",
-   "value": 502,
+   "id": "calories-v3-7",
+   "label": "McDonald's medium fries",
+   "detail": "Medium fries, McDonald's India",
+   "value": 318,
    "known": 1,
    "kr": {
     "in": 1,
     "eu": 1,
-    "us": 1
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
    },
-   "source": "https://www.onestop.co.uk/wp-content/uploads/Kit-Kat-4-Finger-3-x-41.5g-124.5g-403645.pdf",
-   "calc": "502 kcal per 100 g on Nestlé's UK label",
-   "fact": "Japan has seen more than 300 flavours since 2000",
-   "factSource": "https://en.wikipedia.org/wiki/Kit_Kat"
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "109 g",
+   "fact": "McDonald's opened in India in 1996, in Delhi and Mumbai",
+   "factSource": "https://en.wikipedia.org/wiki/McDonald%27s_India"
   },
   {
-   "id": "calories-v2-50",
-   "label": "Reese's Peanut Butter Cups",
-   "detail": "Milk chocolate cups filled with peanut butter",
-   "value": 515,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/168763/nutrients",
-   "fact": "First sold as Penny Cups, because each one cost a cent",
-   "factSource": "https://en.wikipedia.org/wiki/Reese%27s_Peanut_Butter_Cups"
-  },
-  {
-   "id": "calories-v2-51",
-   "label": "Potato crisps",
-   "detail": "Thin fried potato slices, called chips in the US",
-   "value": 532,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/169677/nutrients",
-   "fact": "The earliest known recipe is in an English cookbook from 1817",
-   "factSource": "https://en.wikipedia.org/wiki/Potato_chip"
-  },
-  {
-   "id": "calories-v2-52",
-   "label": "Nutella",
-   "detail": "Hazelnut and cocoa spread",
-   "value": 539,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://www.onestop.co.uk/wp-content/uploads/NUTELLA-Hazelnut-Spread-with-Cocoa-350g-400358.pdf",
-   "calc": "539 kcal per 100 g on the UK label",
-   "fact": "The first jar left the factory in Alba, Italy, in 1964",
-   "factSource": "https://en.wikipedia.org/wiki/Nutella"
-  },
-  {
-   "id": "calories-v2-53",
-   "label": "Almonds",
-   "detail": "Whole raw nuts",
-   "value": 579,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/170567/nutrients",
-   "fact": "California grows about 80% of the world's almonds",
-   "factSource": "https://en.wikipedia.org/wiki/Almond"
-  },
-  {
-   "id": "calories-v2-54",
-   "label": "Peanut butter",
-   "detail": "Ground roasted peanuts, chunky",
-   "value": 589,
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/172469/nutrients",
-   "calc": "USDA chunky style, no salt added",
-   "fact": "A Canadian got the first patent for making it in 1884",
-   "factSource": "https://en.wikipedia.org/wiki/Peanut_butter"
-  },
-  {
-   "id": "calories-v2-56",
-   "label": "Dark chocolate",
-   "detail": "Bar with a high share of cocoa solids",
-   "value": 598,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/170273/nutrients",
-   "calc": "USDA value for 70 to 85% cocoa solids",
-   "fact": "It keeps for about two years, longer than milk chocolate",
-   "factSource": "https://en.wikipedia.org/wiki/Dark_chocolate"
-  },
-  {
-   "id": "calories-v2-57",
-   "label": "Walnuts",
-   "detail": "Shelled nuts",
-   "value": 654,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/170187/nutrients",
-   "fact": "China grows about 35% of the world's walnuts",
-   "factSource": "https://en.wikipedia.org/wiki/Walnut"
-  },
-  {
-   "id": "calories-v2-58",
-   "label": "Mayonnaise",
-   "detail": "Creamy sauce of oil, egg yolk and vinegar",
-   "value": 680,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/171009/nutrients",
-   "fact": "Chile is the world's third-biggest mayonnaise eater per person",
-   "factSource": "https://en.wikipedia.org/wiki/Mayonnaise"
-  },
-  {
-   "id": "calories-v2-59",
-   "label": "Butter",
-   "detail": "Salted, from cow's milk",
-   "value": 717,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/173410/nutrients",
-   "fact": "Butter buried in peat bogs could stay edible for years",
-   "factSource": "https://en.wikipedia.org/wiki/Butter"
-  },
-  {
-   "id": "calories-v2-61",
-   "label": "Olive oil",
-   "detail": "Pressed from olives",
-   "value": 884,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1
-   },
-   "source": "https://fdc.nal.usda.gov/food-details/171413/nutrients",
-   "fact": "Greeks use the most per person, about 24 litres a year",
-   "factSource": "https://en.wikipedia.org/wiki/Olive_oil"
-  },
-  {
-   "label": "Haldiram's Aloo Bhujia",
-   "detail": "Crunchy, spicy potato and gram-flour sev",
-   "value": 564,
+   "id": "calories-v3-8",
+   "label": "Farmhouse pizza",
+   "detail": "Regular veg pizza, Domino's India",
+   "value": 727,
    "known": 3,
    "kr": {
     "in": 1,
     "eu": 3,
-    "us": 3
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://www.haldirams.com/product/new-at-haldiram-s/aloo-bhujia",
-   "calc": "564 kcal per 100 g on the Aloo Bhujia Sev pack label pictured on the maker's page, read 26 Nov 2026",
-   "fact": "Haldiram's started out in Bikaner, Rajasthan, in 1937",
-   "factSource": "https://en.wikipedia.org/w/index.php?title=Haldiram%27s&oldid=1375783679",
-   "id": "calories-65"
+   "source": "https://www.dominos.co.in/menu",
+   "calc": "Regular hand-tossed, serves one",
+   "fact": "India is Domino's biggest market after the US",
+   "factSource": "https://en.wikipedia.org/wiki/Jubilant_FoodWorks"
   },
   {
-   "label": "Maggi noodles",
-   "detail": "Instant masala noodles: the dry cake and its spice mix",
-   "value": 384,
-   "known": 2,
+   "id": "calories-v3-9",
+   "label": "Margherita pizza",
+   "detail": "Regular cheese pizza, Domino's India",
+   "value": 688,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://www.dominos.co.in/menu",
+   "calc": "Regular hand-tossed, serves one",
+   "fact": "Domino's first Indian store opened in New Delhi in 1996",
+   "factSource": "https://en.wikipedia.org/wiki/Jubilant_FoodWorks"
+  },
+  {
+   "id": "calories-v3-10",
+   "label": "Peppy Paneer Cheese Burst",
+   "detail": "Regular paneer pizza with a cheese-filled crust",
+   "value": 1069,
+   "known": 3,
    "kr": {
     "in": 1,
     "eu": 3,
-    "us": 3
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.dominos.co.in/menu",
+   "calc": "Regular, serves one",
+   "fact": "The cheese-filled crust adds about 210 kcal"
+  },
+  {
+   "id": "calories-v3-11",
+   "label": "Maggi 2-Minute Noodles",
+   "detail": "One 75 g serving of masala instant noodles, India",
+   "value": 288,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
    },
    "source": "https://www.maggi.in/en/product/maggi-2-minute-noodles/",
-   "calc": "384 kcal per 100 g as sold (noodles with tastemaker), Maggi 2-Minute Noodles nutrition table on maggi.in, read 26 Nov 2026",
-   "fact": "The brand grew out of a Swiss flour mill in the 1800s",
-   "factSource": "https://en.wikipedia.org/w/index.php?title=Maggi&oldid=1387765254",
-   "id": "calories-66"
+   "calc": "Per 75 g serving, as on the label",
+   "fact": "Maggi began in Switzerland in the 1880s, selling soup flours",
+   "factSource": "https://en.wikipedia.org/wiki/Maggi"
   },
   {
-   "label": "Tinned rasgulla",
-   "detail": "Spongy cheese balls in syrup, from a tin",
-   "value": 220,
+   "id": "calories-v3-12",
+   "label": "Haldiram's Aloo Bhujia",
+   "detail": "200 g pack of crunchy spiced gram-flour sev",
+   "value": 1128,
    "known": 3,
    "kr": {
     "in": 1,
     "eu": 3,
-    "us": 3
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
    },
-   "source": "https://www.haldirams.com/product/premium-sweets/rasgulla",
-   "calc": "220 kcal per 100 g of the tin's contents, balls and syrup together, Haldiram's Rasgulla label on the maker's page, read 26 Nov 2026",
-   "fact": "West Bengal and Odisha have each won a GI tag for their own rasgulla",
-   "factSource": "https://en.wikipedia.org/w/index.php?title=Rasgulla&oldid=1387783498",
-   "id": "calories-67"
+   "source": "https://www.haldirams.com/product/new-at-haldiram-s/aloo-bhujia",
+   "calc": "564 kcal per 100 g x 200 g pack",
+   "fact": "Haldiram's began as a shop in Bikaner, Rajasthan, in 1937",
+   "factSource": "https://en.wikipedia.org/wiki/Haldiram%27s"
+  },
+  {
+   "id": "calories-v3-13",
+   "label": "Big Mac",
+   "detail": "The two-patty classic, McDonald's Japan",
+   "value": 524,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.mcdonalds.co.jp/products/1210/",
+   "fact": "A Pittsburgh-area franchisee created it in 1967",
+   "factSource": "https://en.wikipedia.org/wiki/Big_Mac"
+  },
+  {
+   "id": "calories-v3-14",
+   "label": "Teriyaki McBurger",
+   "detail": "Sweet soy-glazed burger, McDonald's Japan",
+   "value": 485,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.mcdonalds.co.jp/products/1070/",
+   "fact": "Its patty is pork, not beef"
+  },
+  {
+   "id": "calories-v3-15",
+   "label": "Filet-O-Fish",
+   "detail": "Fish fillet burger with tartar sauce",
+   "value": 338,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.mcdonalds.co.jp/products/1110/",
+   "calc": "McDonald's Japan",
+   "fact": "It was invented in 1962 for Catholics skipping meat on Fridays",
+   "factSource": "https://en.wikipedia.org/wiki/Filet-O-Fish"
+  },
+  {
+   "id": "calories-v3-16",
+   "label": "Chicken McNuggets, fifteen",
+   "detail": "Box of fifteen nuggets, McDonald's Japan",
+   "value": 786,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://www.mcdonalds.co.jp/products/9030/",
+   "fact": "The box comes with three dipping sauces"
+  },
+  {
+   "id": "calories-v3-17",
+   "label": "Yoshinoya beef bowl",
+   "detail": "Regular gyudon, beef and onion on rice",
+   "value": 633,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 2
+   },
+   "source": "https://www.yoshinoya.com/pdf/allergy/",
+   "calc": "Regular (namimori), Japan",
+   "fact": "Yoshinoya opened at Tokyo's fish market in 1899",
+   "factSource": "https://en.wikipedia.org/wiki/Yoshinoya"
+  },
+  {
+   "id": "calories-v3-18",
+   "label": "Sukiya beef bowl",
+   "detail": "Regular gyudon from Japan's biggest bowl chain",
+   "value": 695,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://images.zensho.co.jp/materials/sukiya/allergen/nutrition.pdf",
+   "calc": "Regular (namimori)",
+   "fact": "Sukiya also runs restaurants in Brazil",
+   "factSource": "https://en.wikipedia.org/wiki/Sukiya_(restaurant_chain)"
+  },
+  {
+   "id": "calories-v3-19",
+   "label": "Sukiya Mega beef bowl",
+   "detail": "The biggest size of Sukiya's gyudon",
+   "value": 1365,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://images.zensho.co.jp/materials/sukiya/allergen/nutrition.pdf",
+   "fact": "That's almost twice the energy of a regular bowl"
+  },
+  {
+   "id": "calories-v3-20",
+   "label": "MOS Burger",
+   "detail": "Japanese burger with meat sauce and tomato",
+   "value": 372,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://www.mos.jp/menu/pdf/nutrition.pdf",
+   "calc": "211.2 g burger",
+   "fact": "MOS stands for Mountain, Ocean, Sun",
+   "factSource": "https://en.wikipedia.org/wiki/MOS_Burger"
+  },
+  {
+   "id": "calories-v3-21",
+   "label": "Tuna mayo onigiri",
+   "detail": "Rice ball wrapped in seaweed, 7-Eleven Japan",
+   "value": 258,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://www.sej.co.jp/products/a/item/040313/",
+   "fact": "The wrapper keeps the seaweed crisp until you pull it open",
+   "factSource": "https://en.wikipedia.org/wiki/Onigiri"
+  },
+  {
+   "id": "calories-v3-22",
+   "label": "Cup Noodles Chicken",
+   "detail": "One cup of Nissin's instant noodles, US",
+   "value": 290,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.nissinfoods.com/product/cup-noodles/cup-noodles-chicken/",
+   "calc": "64 g cup",
+   "fact": "Nissin first sold Cup Noodles in 1971"
+  },
+  {
+   "id": "calories-v3-23",
+   "label": "Pocky Chocolate",
+   "detail": "Box of chocolate-coated biscuit sticks",
+   "value": 200,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.pocky.com/products",
+   "calc": "1.41 oz box, US label",
+   "fact": "Glico launched Pocky in Japan in 1966",
+   "factSource": "https://en.wikipedia.org/wiki/Pocky"
+  },
+  {
+   "id": "calories-v3-24",
+   "label": "Shin Ramyun",
+   "detail": "One 120 g pack of spicy Korean noodles",
+   "value": 520,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://nongshimusa.com/product-detail?pid=1",
+   "calc": "260 kcal per half pack, US label",
+   "fact": "Nongshim has made it since 1986",
+   "factSource": "https://en.wikipedia.org/wiki/Shin_Ramyun"
+  },
+  {
+   "id": "calories-v3-25",
+   "label": "Buldak Hot Chicken Ramen",
+   "detail": "One 140 g pack of fiery stir-fried noodles",
+   "value": 560,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://samyangamerica.com/buldak/original",
+   "calc": "US label",
+   "fact": "Buldak means fire chicken in Korean",
+   "factSource": "https://en.wikipedia.org/wiki/Buldak"
+  },
+  {
+   "id": "calories-v3-26",
+   "label": "Orion Choco Pie",
+   "detail": "One marshmallow and chocolate cake",
+   "value": 171,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://www.orionworld.com/goods/view/26?goodsno=5&category=0101",
+   "calc": "2,052 kcal per box of 12, divided by 12",
+   "fact": "Lotte began selling a Choco Pie of its own in 1979",
+   "factSource": "https://en.wikipedia.org/wiki/Choco_pie"
+  },
+  {
+   "id": "calories-v3-27",
+   "label": "PaNas 1",
+   "detail": "Fried chicken, rice and tea, McDonald's Indonesia",
+   "value": 682,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 1
+   },
+   "source": "https://www.mcdonalds.co.id/menu/panas-1",
+   "fact": "It comes with rice and a fruit tea instead of fries"
+  },
+  {
+   "id": "calories-v3-28",
+   "label": "Ayam Krispy",
+   "detail": "One piece of fried chicken, McDonald's Indonesia",
+   "value": 189,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 1
+   },
+   "source": "https://www.mcdonalds.co.id/menu/ayam-krispy-mcdonalds",
+   "fact": "Indonesia's first McDonald's opened in Jakarta in 1991",
+   "factSource": "https://en.wikipedia.org/wiki/List_of_countries_with_McDonald%27s_restaurants"
+  },
+  {
+   "id": "calories-v3-29",
+   "label": "Whopper",
+   "detail": "Burger King's Whopper, from Hungry Jack's",
+   "value": 582,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.hungryjacks.com.au/menu/whopper",
+   "calc": "2,437 kJ divided by 4.184",
+   "fact": "In Australia, Burger King is called Hungry Jack's",
+   "factSource": "https://en.wikipedia.org/wiki/Hungry_Jack%27s"
+  },
+  {
+   "id": "calories-v3-30",
+   "label": "Double The Lot Whopper",
+   "detail": "Hungry Jack's two-patty Whopper with the lot",
+   "value": 1209,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 1,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.hungryjacks.com.au/menu/whopper",
+   "calc": "5,059 kJ divided by 4.184",
+   "fact": "Hungry Jack's opened its first restaurant in Perth in 1971",
+   "factSource": "https://en.wikipedia.org/wiki/Hungry_Jack%27s"
+  },
+  {
+   "id": "calories-v3-31",
+   "label": "Tim Tam",
+   "detail": "One chocolate-coated biscuit, Arnott's",
+   "value": 96,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "au": 1,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.arnotts.com.au/products/tim-tam-original",
+   "calc": "401 kJ per biscuit divided by 4.184",
+   "fact": "It's named after a horse that won the 1958 Kentucky Derby",
+   "factSource": "https://en.wikipedia.org/wiki/Tim_Tam"
+  },
+  {
+   "id": "calories-v3-32",
+   "label": "Meat pie",
+   "detail": "Four'N Twenty classic pie, Australia",
+   "value": 425,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 1,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://fourntwenty.com.au/products/classic-meat-pie",
+   "calc": "1,780 kJ per 175 g pie divided by 4.184",
+   "fact": "The label promises at least 25% meat"
+  },
+  {
+   "id": "calories-v3-33",
+   "label": "Greggs sausage roll",
+   "detail": "Flaky pastry sausage roll from UK bakery Greggs",
+   "value": 347,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.greggs.co.uk/menu/product/sausage-roll-1000446",
+   "fact": "Greggs launched a vegan sausage roll in 2019",
+   "factSource": "https://en.wikipedia.org/wiki/Greggs"
+  },
+  {
+   "id": "calories-v3-34",
+   "label": "Baconator",
+   "detail": "Two beef patties with bacon, Wendy's UK",
+   "value": 1010,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 1,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.wendys.com/en-gb/menu-items/baconator",
+   "fact": "Wendy's left the UK in 2000 and came back in 2021",
+   "factSource": "https://en.wikipedia.org/wiki/Wendy%27s"
+  },
+  {
+   "id": "calories-v3-35",
+   "label": "Tim Hortons Iced Capp",
+   "detail": "16 oz frozen coffee drink, Tim Hortons UK",
+   "value": 305,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://timhortons.co.uk/information/26",
+   "fact": "Tim Hortons began in Hamilton, Ontario, in 1964",
+   "factSource": "https://en.wikipedia.org/wiki/Tim_Hortons"
+  },
+  {
+   "id": "calories-v3-36",
+   "label": "Kinder Bueno",
+   "detail": "Pack of two hazelnut cream wafer bars",
+   "value": 244,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.kinder.com/uk/en/kinder-bueno",
+   "calc": "122 kcal per bar x 2, UK label",
+   "fact": "Ferrero launched it in Italy in 1990",
+   "factSource": "https://en.wikipedia.org/wiki/Kinder_Bueno"
+  },
+  {
+   "id": "calories-v3-37",
+   "label": "Starbucks Caramel Frappuccino",
+   "detail": "Grande, blended with ice, whipped cream on top",
+   "value": 367,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.starbucks.ch/en/menu/product/243850",
+   "calc": "Starbucks Switzerland",
+   "fact": "Starbucks bought the Frappuccino from a Boston-area café in 1994",
+   "factSource": "https://en.wikipedia.org/wiki/Frappuccino"
+  },
+  {
+   "id": "calories-v3-38",
+   "label": "Coca-Cola can",
+   "detail": "355 ml (12 fl oz) can, US",
+   "value": 140,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.coca-cola.com/us/en/about-us/faq/how-much-sugar-is-in-coca-cola",
+   "fact": "A pharmacist invented it in Atlanta in 1886",
+   "factSource": "https://en.wikipedia.org/wiki/Coca-Cola"
+  },
+  {
+   "id": "calories-v3-39",
+   "label": "Coca-Cola bottle",
+   "detail": "591 ml (20 fl oz) bottle, US",
+   "value": 240,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.coca-cola.com/us/en/about-us/faq/how-much-sugar-is-in-coca-cola",
+   "fact": "This bottle holds 65 g of sugar"
+  },
+  {
+   "id": "calories-v3-40",
+   "label": "Snickers",
+   "detail": "One full-size peanut and caramel bar, US",
+   "value": 250,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.snickers.com/products/chocolate/snickers-full-size-milk-chocolate-candy-bar-186-oz-bars",
+   "calc": "1.86 oz bar",
+   "fact": "It's named after a horse the Mars family loved",
+   "factSource": "https://en.wikipedia.org/wiki/Snickers"
+  },
+  {
+   "id": "calories-v3-41",
+   "label": "Krispy Kreme glazed doughnut",
+   "detail": "One Original Glazed ring doughnut",
+   "value": 190,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://images.kktestkitchen.com/ecomm/nutrition/11005-nutrition.pdf",
+   "fact": "A lit Hot Now sign means fresh ones are coming off the line",
+   "factSource": "https://en.wikipedia.org/wiki/Krispy_Kreme"
+  },
+  {
+   "id": "calories-v3-42",
+   "label": "Chick-fil-A Chicken Sandwich",
+   "detail": "Fried chicken fillet and pickles on a bun",
+   "value": 420,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.chick-fil-a.com/menu/chick-fil-a-chicken-sandwich",
+   "fact": "Every Chick-fil-A closes on Sundays",
+   "factSource": "https://en.wikipedia.org/wiki/Chick-fil-A"
+  },
+  {
+   "id": "calories-v3-43",
+   "label": "Crunchwrap Supreme",
+   "detail": "Taco Bell's folded, grilled tortilla",
+   "value": 530,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://www.tacobell.com/food/specialties/crunchwrap-supreme",
+   "fact": "It was designed in 2005 to be easy to eat in a car",
+   "factSource": "https://en.wikipedia.org/wiki/Crunchwrap_Supreme"
+  },
+  {
+   "id": "calories-v3-44",
+   "label": "Cheesy Gordita Crunch",
+   "detail": "Taco Bell taco wrapped in cheesy flatbread",
+   "value": 480,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.tacobell.com/food/tacos/cheesy-gordita-crunch",
+   "fact": "Glen Bell founded Taco Bell in California in 1962",
+   "factSource": "https://en.wikipedia.org/wiki/Taco_Bell"
+  },
+  {
+   "id": "calories-v3-45",
+   "label": "Double-Double",
+   "detail": "In-N-Out's two-patty cheeseburger",
+   "value": 610,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.in-n-out.com/docs/default-source/downloads/nutrition_info.pdf",
+   "calc": "287 g with onion",
+   "fact": "Ordered Protein Style, wrapped in lettuce, it drops to 460 kcal"
+  },
+  {
+   "id": "calories-v3-46",
+   "label": "In-N-Out fries",
+   "detail": "One order of fries, cut fresh in store",
+   "value": 360,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.in-n-out.com/docs/default-source/downloads/nutrition_info.pdf",
+   "calc": "125 g",
+   "fact": "In-N-Out prints small Bible verse references on its cups",
+   "factSource": "https://en.wikipedia.org/wiki/In-N-Out_Burger"
+  },
+  {
+   "id": "calories-v3-47",
+   "label": "McDonald's soft serve cone",
+   "detail": "Vanilla soft serve in a cone, McDonald's India",
+   "value": 100,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "65 g",
+   "fact": "With Oreo crumbs on top it reaches 163 kcal",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
+  },
+  {
+   "id": "calories-v3-48",
+   "label": "Hot fudge sundae",
+   "detail": "Regular soft serve with hot fudge, McDonald's India",
+   "value": 122,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "65 g",
+   "fact": "The medium size has 217 kcal",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
+  },
+  {
+   "id": "calories-v3-49",
+   "label": "KitKat McFlurry",
+   "detail": "Regular size, McDonald's India",
+   "value": 210,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "84 g",
+   "fact": "With brownie pieces added it reaches 298 kcal",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
+  },
+  {
+   "id": "calories-v3-50",
+   "label": "McDonald's large fries",
+   "detail": "Large fries, McDonald's India",
+   "value": 449,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "154 g",
+   "fact": "Regular fries have about half as many: 225 kcal",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
+  },
+  {
+   "id": "calories-v3-51",
+   "label": "McCafé chocolate shake",
+   "detail": "Large 14 oz chocolate shake, McDonald's India",
+   "value": 400,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "310 ml",
+   "fact": "The 10 oz size has 271 kcal",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
+  },
+  {
+   "id": "calories-v3-52",
+   "label": "McCafé cappuccino",
+   "detail": "Large 355 ml cappuccino, McDonald's India",
+   "value": 219,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "fact": "A small one has 125 kcal",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
+  },
+  {
+   "id": "calories-v3-53",
+   "label": "Red Bull",
+   "detail": "250 ml can of the original",
+   "value": 113,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://www.redbull.com/ae-en/energydrink/products/red-bull-energy-drink-ingredients-list",
+   "fact": "Red Bull went on sale in Austria in 1987",
+   "factSource": "https://en.wikipedia.org/wiki/Red_Bull"
+  },
+  {
+   "id": "calories-v3-54",
+   "label": "Big Bob",
+   "detail": "Bob's big double burger, Brazil",
+   "value": 602,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 1,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://bobs.com.br/media/filer_public/03/69/0369f82c-ada3-4fe9-b605-f4869eee5cdf/nutri_bigbob.png",
+   "calc": "258 kcal per 100 g, a sandwich is 7/3 of that",
+   "fact": "Bob's was founded in Rio in 1952 by tennis champion Bob Falkenburg",
+   "factSource": "https://en.wikipedia.org/wiki/Bob%27s"
   }
  ]
 }
