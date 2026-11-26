@@ -366,3 +366,19 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-crowd[data-hard="true"] i { background: var(--ru-wrong); }
 .ru .ru-crowd small { font-size: 12px; font-weight: 600; color: var(--ru-on-page-2); }
 .ru .ru-standx .ru-standline { margin: 0; text-align: center; font-weight: 700; }
+/* Badges on You: earned ones in ink (gold ones gold), the rest pale. */
+.ru .ru-badges { display: flex; flex-direction: column; gap: 12px; padding: 14px; }
+.ru .ru-badges .hd { display: flex; align-items: baseline; justify-content: space-between; }
+.ru .ru-badges h2 { margin: 0; font-size: 19px; font-weight: 800; }
+.ru .ru-badges .n { font-weight: 700; color: var(--ru-on-page-2); }
+.ru .ru-badges .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 6px; }
+.ru .ru-badge { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+.ru .ru-badge .mk { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-family: var(--ru-num); font-size: 17px; letter-spacing: 0.3px; background: var(--ru-lift); color: var(--ru-on-page-2); box-shadow: inset 0 0 0 2px var(--ru-lift-2); }
+.ru .ru-badge[data-got="true"] .mk { background: #111111; color: #FFFFFF; box-shadow: none; }
+.ru[data-theme="dark"] .ru-badge[data-got="true"] .mk { background: #F4F4F5; color: #111111; }
+.ru .ru-badge[data-got="true"][data-m="gold"] .mk { background: #F5B800; color: #111111; }
+.ru .ru-badge small { font-size: 11px; line-height: 1.2; font-weight: 600; color: var(--ru-on-page-2); }
+.ru .ru-badge[data-got="true"] small { color: var(--ru-on-page); }
+@container rankup (max-width: 359px) { .ru .ru-badges .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Colour-blind mode (Round 26): right is blue and wrong is orange here too, never green and red. */
+.ru[data-cb="on"], .ru[data-cb="on"][data-world] { --ru-mint: #5AB0FF; --ru-coral: #FF9F1C; --ru-right: #2F7FD1; --ru-wrong: #E07B00; }

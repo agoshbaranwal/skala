@@ -64,6 +64,39 @@
     try { const r = await this.cloud.rpc("card_stats", { cards: ids.slice(0, 200) }); return r && r.ok && r.data && typeof r.data === "object" ? r.data : {}; } catch (e) { return {}; }
   };
 
+  /* Badges (Round 27, D2, his pick): a small set on You, each a thing you did, never points or levels. Worked out from
+   * what this device already keeps, so a saved game brings them along. */
+  App.prototype.badges = function () {
+    const st = this.st, keys = (p) => st.keys(p), num = (k) => +st.get(k, 0) || 0;
+    const streak = st.get("streak", {}) || {}, bestStreak = Math.max(streak.best || 0, streak.n || 0);
+    const dailies = keys("daily:").map((k) => st.get(k, null)).filter(Boolean);
+    const decks = (this.allDecks || this.decks).filter((d) => d.cards && d.cards.length);
+    const fullAlbum = decks.some((d) => this.albumOf(d).size >= d.cards.length);
+    const rankGold = keys("best:").some((k) => /^best:(easy|normal|hard):/.test(k) && num(k) >= 15);
+    const rushGold = ["easy", "normal", "hard"].some((l) => keys("rush2:best:" + l + ":").some((k) => num(k) >= T._.RUSH_MEDALS[l][0][0]));
+    const friends = new Set(); (this.history() || []).forEach((x) => (x.w || []).forEach((n) => friends.add(n)));
+    const ff = keys("ff:best:").some((k) => (st.get(k, {}) || {}).s >= 10), grp = keys("grp:best:").some((k) => { const b = st.get(k, {}) || {}; return b.s === 4 && b.m === 0; });
+    return [
+      { id: "s7", mark: "7", name: tx("7-day streak"), got: bestStreak >= 7 },
+      { id: "s30", mark: "30", name: tx("30-day streak"), got: bestStreak >= 30 },
+      { id: "s100", mark: "100", name: tx("100-day streak"), got: bestStreak >= 100 },
+      { id: "perfect", mark: "8/8", name: tx("A perfect puzzle"), got: dailies.some((d) => d.mode !== "rush" && d.length && d.score >= d.length) },
+      { id: "album", mark: "60/60", name: tx("A full album"), got: fullAlbum },
+      { id: "gold", mark: "1st", name: tx("First gold in Rank"), got: rankGold, m: "gold" },
+      { id: "rushgold", mark: "1st", name: tx("First gold in Rush"), got: rushGold, m: "gold" },
+      { id: "ff10", mark: "10/10", name: tx("All ten in Fastest Finger"), got: ff },
+      { id: "groups", mark: "4/4", name: tx("Groups with no mistakes"), got: grp },
+      { id: "friends", mark: "5", name: tx("Played with five friends"), got: friends.size >= 5 }
+    ];
+  };
+  App.prototype.badgeBox = function () {
+    const list = this.badges(), got = list.filter((b) => b.got).length;
+    return h("section", { class: "ru-card ru-badges", "aria-label": tx("Badges") },
+      h("div", { class: "hd" }, h("h2", { text: tx("Badges") }), h("span", { class: "n", text: tx("{a} of {b}", { a: got, b: list.length }) })),
+      h("div", { class: "grid" }, list.map((b) => h("div", { class: "ru-badge", "data-got": String(b.got), "data-m": b.m || null, role: "img", "aria-label": b.name + ", " + (b.got ? tx("earned") : tx("not yet")) },
+        h("span", { class: "mk", text: b.mark }), h("small", { text: b.name })))));
+  };
+
   /* The tiles a way to play may deal from one category: the ones this region knows at this difficulty, lowest first; another
    * region's own tiles never (9). Few left (a small category on Easy): the next ring out. */
   App.prototype.modePool = function (deck, lvl, region, least) {
@@ -375,6 +408,7 @@
       const ok = x === q.c;
       marks.push(ok); asked.push([q.c.id, ok ? 1 : 0, 0]); answers.push([q.c.id, ok ? "" : x.id, ok]);
       if (ok) this.albumAdd(q.deck.id, [q.c.id]);
+      if (!o.seed) { if (ok) this.noteRight(q.c.id); else this.noteMiss(q.c.id, q.deck.id); } // what you missed comes back to practise
       this.el.querySelectorAll(".ru-realopt").forEach((b) => { b.disabled = true; if (b.dataset.real) b.classList.add("win"); });
       if (!ok) el.classList.add("lose");
       const v = this.el.querySelector(".ru-realcard .val"); if (v) { v.textContent = v.dataset.v; this.el.querySelector(".ru-realcard").classList.add("shown", ok ? "win" : "lose"); }

@@ -171,7 +171,8 @@ def type_in(c, selector, text):
     c.eval("const e = document.querySelector(%s); e.focus(); e.value = ''; e.dispatchEvent(new Event('input', {bubbles: true})); return 1" % json.dumps(selector))
     c.send("Input.insertText", text=text); time.sleep(0.1)
 
-def text_of(c, selector="body"): return c.eval("const e = document.querySelector(%s); return e ? e.innerText : ''" % json.dumps(selector))
+# Round 27: Big Picture sets some lines in capitals with CSS (poster type); a check reads the words, not the capitals.
+def text_of(c, selector="body"): return c.eval("const e = document.querySelector(%s); if (!e) return ''; return getComputedStyle(e).textTransform === 'uppercase' ? e.textContent.trim() : e.innerText" % json.dumps(selector))
 
 # What the share and copy buttons would send: caught here instead of the clipboard.
 CATCH = """window.__sent = []; try { Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => { window.__sent.push(t); return Promise.resolve(); } }, configurable: true }); } catch (e) {}
@@ -2831,7 +2832,7 @@ def round19():
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, "home")
         c.eval("document.querySelector('[data-act=topics]').click(); document.querySelector('.ru-regions .ru-cat[data-deck=speed]').click(); return 1"); time.sleep(0.3)
         ways = c.eval("return [...document.querySelectorAll('.ru-psheet .ru-psway')].map(b => b.dataset.way + (b.getAttribute('aria-checked') === 'true' ? '*' : ''))")
-        check(ways == ["rush*", "classic"], "after a Rank game the sheet still opens on Rush (his rule, Round 23: Rush always first) %s" % ways)
+        check(ways[:2] == ["rush*", "classic"] and sorted(ways[2:]) == ["fastest", "groups", "real", "survival"], "after a Rank game the sheet still opens on Rush (his rule, Round 23: Rush always first), the four new ways after Rank (Round 27) %s" % ways)
         c.eval(go_js("height", way="rush")); wait_state(c, "tot"); time.sleep(0.3)
         def gap(higher):
             a, b = tot_cards(c)

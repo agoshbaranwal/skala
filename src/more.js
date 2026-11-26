@@ -237,7 +237,7 @@
     };
     // How far apart, as a share of the category's places: 40%, then 25%, 15%, 8%, next door.
     const apart = (n) => [0.4, 0.4, 0.4, 0.25, 0.25, 0.25, 0.25, 0.15, 0.15, 0.15, 0.15, 0.15, 0.08][n] || 0.03;
-    const start = lvl === "easy" ? 0 : lvl === "normal" ? 3 : 7;
+    let start = lvl === "easy" ? 0 : lvl === "normal" ? 3 : 7;
     let right = 0, run = 0, busy = false, firstDone = false, drawn = false, lastMiss = null, done = false;
     let left = RUSH_TIME * 1000, since = 0, lastTick = 0, bar = null, lives = 3;
     const marks = [], pairs = [], token = {}, seen = new Set();
@@ -249,6 +249,10 @@
     const alone = !o.daily && !o.room && !o.seed, stays = alone && lvl === "easy" && !surv;
     const ghostKey = "rush2:ghost:" + lvl + ":" + scope, ghost = alone && !surv ? this.st.get(ghostKey, null) : null, splits = [];
     let kept = null, ghostNow = null;
+    // Round 27 (B20, his pick "difficulty that adapts"): after two runs well under your best here, the next one starts a step
+    // easier (its first pairs further apart). Your own runs only; the crowd's numbers join in once tiles have enough answers.
+    { const recent = alone && !surv ? this.history().filter((x) => x.m === "rush" && x.d === scope && x.l === lvl).slice(0, 2) : [];
+      if (best0 >= 6 && recent.length === 2 && recent.every((x) => x.s < best0 * 0.5)) start = Math.max(0, start - 2); }
     const sizeLike = (d) => d && d.format && d.format.kind !== "year" && !/°/.test(d.format.suffix || "") && d.cards.every((c) => c.value > 0);
     const ratioOk = (d, x, y) => { if (run >= 5 || !sizeLike(d)) return true; const r = Math.max(x.value, y.value) / Math.min(x.value, y.value); return r >= (lvl === "easy" ? 3 : lvl === "normal" ? 1.5 : 1); };
     const timeLeft = () => Math.max(0, left - (since ? performance.now() - since : 0));
@@ -259,10 +263,14 @@
         if (i >= 0 && near.length) { const b = near[Math.floor(rand() * near.length)]; seen.add(b.id); return { deck: d, a: kept.card, b: b, kept: true }; }
         kept = null;
       }
+      // Round 27 (B17, B18): alone in one category, about one pair in three is built round a tile that's due for practice,
+      // or, past 80% of the album, one you haven't met yet.
+      const focus = alone && deck0 && rand() < 0.34 ? this.dueFor(deck0.id).concat(this.albumUnmet(deck0)).filter((id) => !seen.has(id)) : [];
       for (let tries = 0; tries < 60; tries++) {
         const deck = deck0 || mix[Math.floor(rand() * mix.length)];
         const p = poolOf(deck), want = Math.max(1, Math.round(apart(start + run) * p.length));
-        const i = Math.floor(rand() * p.length);
+        const fi = focus.length && tries < 20 ? p.findIndex((c) => c.id === focus[tries % focus.length]) : -1;
+        const i = fi >= 0 ? fi : Math.floor(rand() * p.length);
         const lo = Math.max(0, i - want * 2), hi = Math.min(p.length - 1, i + want * 2);
         const near = [];
         // Never two cards that show the same number or sit closer than the category's gap (Round 26): a coin flip. On
@@ -365,6 +373,7 @@
       const ok = c.value > other.value;
       pairs.push([c.id, other.id, ok ? 1 : 0]); // for History: what was picked, against what
       if (ok) this.albumAdd(this.xDeck.id, [c.id, other.id]); // both cards of a pair got right go in the album (Round 26)
+      if (alone && this.noteRight && this.noteMiss) { if (ok) { this.noteRight(c.id); this.noteRight(other.id); } else this.noteMiss(other.id, this.xDeck.id); } // Round 27: Rush practises too
       { const hi = ok ? c : other, lo = ok ? other : c, f = (x) => E.format(x.value, this.xDeck.format); lastPair = hi.label + " " + f(hi) + " \u00B7 " + lo.label + " " + f(lo); }
       [A, B].forEach((x) => { const v = x.querySelector(".val"); v.textContent = v.dataset.v; x.disabled = true; x.classList.add("shown"); });
       (ok ? el : el === A ? B : A).classList.add("win");

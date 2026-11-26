@@ -850,7 +850,9 @@
       h("button", { class: "ru-plain x", type: "button", "data-act": "close", "aria-label": tx("Close"), onclick: () => close() }, icon(CROSS, 20, "currentColor", 3)));
     const ways = h("div", { class: "ru-psways", role: "radiogroup", "aria-label": tx("How to play") });
     const lvls = h("div", { class: "ru-pslvls", role: "radiogroup", "aria-label": tx("Difficulty") });
-    const drawWays = () => ways.replaceChildren.apply(ways, Object.keys(WAYS).map((k) => h("button", { class: "ru-psway", type: "button", role: "radio", "aria-checked": String(k === way), "data-way": k,
+    // Today's puzzle is played in Rush or Rank (it's the same for everyone); a category offers every way (Round 27).
+    const wayKeys = so && so.daily ? ["rush", "classic"] : Object.keys(WAYS);
+    const drawWays = () => ways.replaceChildren.apply(ways, wayKeys.map((k) => h("button", { class: "ru-psway", type: "button", role: "radio", "aria-checked": String(k === way), "data-way": k,
       onclick: () => { way = k; drawWays(); this.tick(); } }, h("span", { class: "pic" }, art(WAYS[k].art, 30)), h("span", { class: "tx" }, h("b", { text: WAYS[k].name }), h("small", { text: WAYS[k].line })),
       fresh(k) ? h("span", { class: "ru-newtag", text: tx("New") }) : null)));
     const drawLvls = () => {
@@ -1440,6 +1442,7 @@
       h("section", { class: "ru-card ru-bests", "aria-label": tx("Your bests at {level}", { level: LEVEL_NAMES[lv] }) },
         best(wayName("classic"), this.bestFor(lv), tx("in a row")), best(tx("Rush"), bestOf("rush2:best:"), tx("in 60 seconds"))),
       this.medalBox(lv, won, played),
+      this.badgeBox ? this.badgeBox() : null,
       // His note, 11 Nov 2026: "0 daily puzzles played, 0 perfect" read as a sentence that meant nothing; "3 tiles learned, 3 to
       // practise" went. Past puzzles is a plain row: its name, how many you've played, an arrow.
       h("button", { class: "ru-card ru-navrow", type: "button", "data-act": "archive", onclick: () => this.archive("you") },
@@ -1834,20 +1837,34 @@
 
   // How many games of a category you have started; a missed tile waits for two more.
   App.prototype.bumpPlays = function (id) { this.st.set("plays:" + id, this.st.get("plays:" + id, 0) + 1); };
+  /* Round 27 (B17, Duolingo's spaced practice): a missed tile comes back two games later, or a day later, then 3 days after
+   * you get it right once and 7 days after that, and leaves To practise once you've got it right twice. */
+  const DAY = 86400000;
   App.prototype.dueFor = function (id) {
-    const notes = this.st.get("notes", {}), plays = this.st.get("plays:" + id, 0);
-    return Object.keys(notes).filter((k) => notes[k].d === id && !notes[k].ok && plays >= notes[k].at + 2);
+    const notes = this.st.get("notes", {}), plays = this.st.get("plays:" + id, 0), now = Date.now();
+    return Object.keys(notes).filter((k) => notes[k].d === id && !notes[k].ok && (plays >= notes[k].at + 2 || (notes[k].due && now >= notes[k].due)));
+  };
+  App.prototype.noteRight = function (id) {
+    const notes = this.st.get("notes", {}), n = notes[id];
+    if (!n || n.ok) return;
+    n.r = (n.r || 0) + 1;
+    if (n.r >= 2) n.ok = true; else { n.due = Date.now() + (n.r === 1 ? 3 : 7) * DAY; n.at = this.st.get("plays:" + n.d, 0) + 99; }
+    this.st.set("notes", notes);
+  };
+  App.prototype.noteMiss = function (id, deckId) {
+    const notes = this.st.get("notes", {}), old = notes[id];
+    notes[id] = { d: deckId, m: (old ? old.m : 0) + 1, at: this.st.get("plays:" + deckId, 0), ok: false, r: 0, due: Date.now() + DAY };
+    this.st.set("notes", notes);
   };
   App.prototype.noteMove = function (res) {
     const id = res.card.id, notes = this.st.get("notes", {}), old = notes[id];
     if (res.correct) {
       const got = this.st.get("got", {});
       if (!got[id]) { got[id] = 1; this.st.set("got", got); }
-      if (old && !old.ok) { old.ok = true; this.st.set("notes", notes); }
+      if (old && !old.ok) this.noteRight(id);
       return;
     }
-    notes[id] = { d: this.deck.id, m: (old ? old.m : 0) + 1, at: this.st.get("plays:" + this.deck.id, 0), ok: false };
-    this.st.set("notes", notes);
+    this.noteMiss(id, this.deck.id);
   };
   App.prototype.notesWaiting = function () {
     const notes = this.st.get("notes", {});
