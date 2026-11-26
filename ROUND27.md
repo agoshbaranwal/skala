@@ -348,3 +348,30 @@ limit) and a notification on your turn; Party screen needs a TV page (`/tv`) tha
 - **Pictures:** a helper (own worktree) is remaking every picture at 320 px with its average colour
   (`data/pics/colours.json`, used as `card.pic`) and adding famous people (his yes, Indian film stars included) and
   things (clubs' grounds, buildings, prices' objects).
+- **Ways to play (79d30a0 and after), all alone (his rule):** `src/modes.js` adds Survival (Rush with three hearts, in
+  more.js `tot` with `surv`), Fastest Finger (four strips, tap in order, lock it in, ten sets, a clock), Groups (sixteen
+  photo tiles, four bands, four mistakes, a Connections-style share grid) and Real or fake (one tile, four numbers that
+  are other tiles' real numbers, a fact and what the wrong one was). Links: `ff=`, `grp=`, `real=`, `surv=1`. The sheet
+  shows six ways (Rush across the top, five in two columns); today's puzzle offers Rush and Rank only. History, Review,
+  "other mode" and New tags (two weeks from 28 Nov) know the new ways.
+- **Rush upgrades:** medals (Easy 12/18/24, Medium 10/15/20, Hard 8/12/16) on category cards and a track on the end
+  panel; winner stays on Easy (alone); race your best run (a pill: seconds ahead or behind your best at the same count,
+  the best run's splits kept as `rush2:ghost:`); first five pairs at least 3x apart on Easy, 1.5x on Medium (size
+  categories); after two runs under half your best, the next starts easier (B20, personal part).
+- **B0 + A6 + B1/B9:** migration `20261127000000_round27_answers.sql` (tables `answers`, `results`; `count_game`,
+  `game_standing`, `card_stats`; 90 days; consent as play counts). The end panel adds "Equal or better than X% of
+  today's players" (5+ players, 50%+ only); Review shows "N% of players get this right" once a tile has 20 answers.
+  The privacy page lists it. Needs the migration run on Supabase at release (`supabase db push`).
+- **Learning:** missed tiles come back after 1, 3 and 7 days and leave To practise after two rights (Rank, Rush, Real or
+  fake); Rush deals due tiles and, past 80% of the album, unmet ones.
+- **Badges (D2)** on You: 7/30/100-day streaks, a perfect puzzle, a full album, first gold (Rank, Rush), 10/10 Fastest
+  Finger, Groups with no mistakes, five friends. **Names on results (D3)** in Rush and the new modes' shares.
+- **Music (C7):** "Play the video" (official video, youtube-nocookie, loaded on tap, channel credited) on tile details,
+  Review and Real or fake; privacy page names YouTube; "No ads of our own" (privacy page, store text).
+- **Renamed** (the translation batch must translate the new names): bollywoodyears "Indian films by year", stadiums
+  "Venue capacity". A7: a broken streak that can come back leads with "Bring your N-day streak back".
+- **Not built, with reasons:** B7 (three cards on Hard: side by side is too narrow on a phone), B10 (needs tiles measured
+  two ways), B14 (no dependable 2027 event dates; a wrong date is worse than none), B16 (World Tour has 2 games a month),
+  B19 (low value next to the rest), E1 (loading only your places' categories: a loading change too risky this round;
+  decks.json is 600 KB zipped), E2/E6 (no iPhone build here; pictures stay on the website). D1 already exists for rooms
+  (Friends and the two-player end); challenge links carry no name, so no record per friend there.
