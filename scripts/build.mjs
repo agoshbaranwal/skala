@@ -27,7 +27,7 @@ const langStamp = (text) => createHash("sha1").update(text).digest("hex").slice(
 const jsSource = banner + ["src/engine.js", "src/places.js", "src/native.js", "src/icons.js", "src/art.js", "src/i18n.js", "src/ui.js", "src/flame.js", "src/more.js", "src/friends.js", "src/party.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n")
   .replace('"__LANG_STAMPS__"', JSON.stringify(Object.fromEntries(Object.entries(langFiles).map(([c, t]) => [c, langStamp(t)]))));
 // The stylesheet ships without its notes (11 Nov 2026: they were a fifth of it); the notes stay in src/.
-const cssSource = banner + ["src/rankup.css", "src/more.css", "src/flame.css"].map((f) => fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n{2,}/g, "\n")).join("\n");
+const cssSource = banner + ["src/rankup.css", "src/more.css", "src/flame.css", "src/picture.css"].map((f) => fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n{2,}/g, "\n")).join("\n");
 // Round 19 (13 Nov 2026: "Optimise the whole app to load faster"): both ship minified. The script must parse first: a
 // slip there (a name declared twice) left the page blank while every unit test passed. SKALA_PLAIN=1 builds them as written.
 try { new vm.Script(jsSource, { filename: "dist/rankup.js" }); } catch (e) { console.error("build refused: dist/rankup.js does not parse: " + e.message); process.exit(1); }
@@ -81,10 +81,24 @@ for (const d of allDecks) {
 const picCredits = fs.existsSync("data/pics/credits.json") ? JSON.parse(fs.readFileSync("data/pics/credits.json", "utf8")) : {};
 // Round 27: a picture someone asked us to remove goes on data/pics/hidden.json ({"card-id": "why, when"}) and ships no more.
 const picHidden = fs.existsSync("data/pics/hidden.json") ? JSON.parse(fs.readFileSync("data/pics/hidden.json", "utf8")) : {};
+// Round 27: each picture's average colour (tools/pics.py), shown behind it while it loads: card.pic = "#rrggbb".
+const picColours = fs.existsSync("data/pics/colours.json") ? JSON.parse(fs.readFileSync("data/pics/colours.json", "utf8")) : {};
 const picFiles = [];
 for (const d of allDecks) for (const c of d.cards) {
   const f = "pics/" + d.id + "/" + c.id + ".webp";
-  if (picCredits[c.id] && !picHidden[c.id] && fs.existsSync(f)) { c.pic = 1; picFiles.push(f); }
+  if (picCredits[c.id] && !picHidden[c.id] && fs.existsSync(f)) { c.pic = picColours[c.id] || 1; picFiles.push(f); }
+}
+// Round 27, Big Picture: each category's cover photo (his yes to photos on category cards, 26 Nov 2026): the best-known
+// thing in it that has a photo, for the world (cv.w) and for each region where its own best-known thing differs. A category
+// with no photo keeps its drawing. The same pick all day and every day (a hash, not a random draw).
+for (const d of allDecks) {
+  const withPic = d.cards.filter((c) => c.pic);
+  if (!withPic.length) continue;
+  const h = (s) => { let x = 2166136261; for (const ch of s) { x ^= ch.charCodeAt(0); x = Math.imul(x, 16777619); } return x >>> 0; };
+  const pick = (rate) => { const best = Math.min(...withPic.map(rate)); const top = withPic.filter((c) => rate(c) === best).sort((a, b) => (a.id < b.id ? -1 : 1)); return top[h(d.id) % top.length].id; };
+  const cv = { w: pick((c) => c.known || 3) };
+  for (const r of Object.keys((withPic[0] && withPic[0].kr) || {})) { const id = pick((c) => (c.kr && [1, 2, 3].includes(c.kr[r]) ? c.kr[r] : 4)); if (id !== cv.w) cv[r] = id; }
+  d.cv = cv;
 }
 const picShipped = Object.fromEntries(Object.entries(picCredits).filter(([id]) => picFiles.some((f) => f.endsWith("/" + id + ".webp"))));
 fs.writeFileSync("dist/pics-credits.json", JSON.stringify(picShipped));
@@ -165,7 +179,7 @@ fs.writeFileSync("api/names.json", JSON.stringify(Object.fromEntries(allDecks.ma
 // A planted mistake (test/final.py faults) may add a few bytes to a file at its limit: 2 KB of slack for that build only.
 const slack = process.env.FAULT_BUILD ? 2048 : 0;
 for (const [name, text, max0, maxGz0] of [["rankup.js", js, 570 * 1024, 170 * 1024], // 520 KB since Round 10 (the category icons); 570/170 since Round 17: three friend games (src/party.js)
-   ["rankup.css", css, 160 * 1024, 32 * 1024] /* minified since Round 19; raw 140 -> 150 KB in Round 24 (Call it every week); 160/32 in Round 26 (regions, the album, pictures, Rush's answer row) */,
+   ["rankup.css", css, 190 * 1024, 38 * 1024] /* Round 27: Big Picture sits on top of the old look (src/picture.css); prune the dead rules (worlds, scenery) to come back down */ /* minified since Round 19; raw 140 -> 150 KB in Round 24 (Call it every week); 160/32 in Round 26 (regions, the album, pictures, Rush's answer row) */,
    ["decks.json", decks, 2.5 * 1024 * 1024, 500 * 1024] /* 2 MB/400 KB until Round 26's 26 categories for where you are */]) {
   const max = max0 + slack, maxGz = maxGz0 + slack;
   if (Buffer.byteLength(text) > max) { console.error("build refused: dist/" + name + " is " + (Buffer.byteLength(text) / 1024).toFixed(0) + " KB, over " + max / 1024 + " KB"); process.exit(1); }
@@ -240,7 +254,7 @@ if (!page.includes(version)) { console.error("build refused: index.html has no <
 fs.writeFileSync("index.html", page);
 
 // The offline copy: this version's files, saved when the game is first opened.
-const icons = ["icons/icon-192.png", "icons/icon-512.png", "icons/apple-180.png", "icons/favicon-32.png"].concat(fs.existsSync("fire") ? fs.readdirSync("fire").filter((f) => f.endsWith(".webp")).map((f) => "fire/" + f) : [], fs.existsSync("fonts") ? fs.readdirSync("fonts").filter((f) => f.endsWith(".woff2")).map((f) => "fonts/" + f) : []);
+const icons = ["icons/icon-192.png", "icons/icon-512.png", "icons/apple-180.png", "icons/favicon-32.png"].concat(fs.existsSync("fire") ? fs.readdirSync("fire").filter((f) => f.endsWith(".webp")).map((f) => "fire/" + f) : [], fs.existsSync("fonts") ? fs.readdirSync("fonts").filter((f) => f.endsWith(".woff2") && !/devanagari/.test(f)).map((f) => "fonts/" + f) : [] /* Hindi's letters load only on a page that uses them */);
 const files = ["./", "config.js", assets.css, assets.js, assets.meta, assets.decks, "manifest.webmanifest"].concat(icons);
 const sw = fs.readFileSync("src/sw.js", "utf8")
   .replace("__VERSION__", version)

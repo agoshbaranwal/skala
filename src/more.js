@@ -282,12 +282,16 @@
       if (this.xRun !== token) return;
       const { deck, a, b } = pair();
       const fmt = (c) => E.format(c.value, deck.format);
-      const card = (c, other) => h("button", { class: "ru-x-pick", type: "button", "data-card": c.id, onclick: (e) => pickOne(c, other, e.currentTarget, A, B) },
-        this.pic(c, deck.id), h("b", { text: c.label }), c.detail ? h("small", { text: c.detail }) : null, h("span", { class: "val", "data-v": fmt(c) }));
+      // Big Picture (Round 27): the photo fills the card, the words sit on its lower part, and the number comes up there.
+      // No photo: the category's own colour and its drawing.
+      const card = (c, other) => { const img = this.pic(c, deck.id); return h("button", { class: "ru-x-pick " + (img ? "has-pic" : "no-pic"), type: "button", "data-card": c.id, style: this.picStyle(c, deck.id), onclick: (e) => pickOne(c, other, e.currentTarget, A, B) },
+        img || h("span", { class: "ru-x-art", "aria-hidden": "true" }, T._.art(T._.artKey(deck.id), 120)), h("b", { text: c.label }), c.detail ? h("small", { text: c.detail }) : null, h("span", { class: "val", "data-v": fmt(c) })); };
       const A = card(a, b), B = card(b, a);
       // The next pair slides in where the answered one was (only transform and opacity move); the answered pair's verdict
       // stays in the row of ticks and crosses and its numbers in the slim line.
       const come = drawn && !this.reduce;
+      // Round 27 (owed from Round 26, A4): the answered pair, verdict and all, slides out to the left over the new one.
+      const gone = come ? this.el.querySelector(".ru-x-tot .ru-x-pair") : null;
       bar = clock();
       // Classic's header and strip (his rule: similar games look the same); the clock and the two cards are the difference.
       this.xScreen("tot", [
@@ -306,6 +310,7 @@
       ], drawn);
       const box = this.el.querySelector(".ru-x-tot");
       if (box) { box.dataset.heat = String(heat()); if (marks.length) bar.after(trail()); }
+      if (gone && box) { const nu = box.querySelector(".ru-x-pair"); if (nu) { gone.classList.remove("come"); gone.classList.add("going"); gone.setAttribute("aria-hidden", "true"); gone.querySelectorAll(".ru-x-pick").forEach((b) => { b.tabIndex = -1; b.removeAttribute("data-card"); b.classList.replace("ru-x-pick", "ru-x-was"); b.removeAttribute("onclick"); b.disabled = true; }); nu.append(gone); setTimeout(() => gone.remove(), 200); } }
       if (!this.xKeys) { this.xKeys = (e) => { if (this.el.dataset.state !== "tot" || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return; const first = e.key === "1" || e.key === "ArrowLeft" || e.key === "ArrowUp", second = e.key === "2" || e.key === "ArrowRight" || e.key === "ArrowDown"; if (!first && !second) return; const picks = this.el.querySelectorAll(".ru-x-pick"); if (picks.length === 2 && !picks[0].disabled) { e.preventDefault(); picks[first ? 0 : 1].click(); } }; document.addEventListener("keydown", this.xKeys); }
       this.xDeck = deck;
       drawn = true;

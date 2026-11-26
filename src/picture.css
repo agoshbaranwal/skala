@@ -1,0 +1,235 @@
+/* Big Picture: Skala's look since Round 27 (his pick at STOP 2, 26 Nov 2026, from the canvas of four directions).
+ * The things themselves are the show: photos lead, numbers as big as posters (Anton), plain words in Inter, black pills
+ * on a white page. Loaded after rankup.css and more.css; it sets the tokens they read, then restyles what changes.
+ *
+ * What it keeps of his rulings: light by default (the page is white; dark only when chosen); a card's verdict is a ring
+ * and a tick or cross (never colour alone); one look across every way to play. What it changes, with his pick: the
+ * difficulty no longer colours the whole app (Big Picture's pages are white at every difficulty, as on the canvas); it
+ * shows as bars and its word. Photos on category cards (his yes, 26 Nov); the drawing where a category has no photo. */
+
+.ru, .ru[data-world] {
+  --ru-font: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ru-poster: "Anton", "Inter", "Noto Sans Devanagari", Impact, "Arial Narrow Bold", sans-serif;
+  --ru-poster-w: 400;
+  --ru-page: #FFFFFF; --ru-page-deep: #F4F4F5; --ru-page-lip: #E4E4E7;
+  --ru-accent: #5B3DF5;
+  --ru-tint: #F4F4F5; --ru-tint-line: #E7E7EA; --ru-card-lip: transparent;
+  --ru-ramp: #FFFFFF, #FFFFFF;
+  --ru-road: #E7E7EA; --ru-road-dash: #FFFFFF; --ru-hill1: transparent; --ru-hill2: transparent;
+  --ru-leaf: transparent; --ru-leaf2: transparent; --ru-trunk: transparent;
+  --ru-on-page: #111111; --ru-on-page-2: #5F5F66; --ru-lift: #F2F2F4; --ru-lift-2: #E7E7EA; --ru-cloud: transparent;
+  --ru-focus: #5B3DF5;
+  --ru-surface: #FFFFFF; --ru-card-ink: #111111; --ru-card-muted: #5F5F66;
+  --ru-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 16px rgba(0, 0, 0, 0.08);
+  --ru-shadow-up: 0 1px 2px rgba(0, 0, 0, 0.08), 0 10px 26px rgba(0, 0, 0, 0.12);
+  --ru-shadow-tile: 0 1px 2px rgba(0, 0, 0, 0.1), 0 6px 14px rgba(0, 0, 0, 0.1);
+  --ru-dim: rgba(0, 0, 0, 0.42);
+  --ru-primary: #111111; --ru-primary-ink: #FFFFFF;
+  --ru-violet: #5B3DF5; --ru-violet-ink: #5B3DF5;
+  --ru-cta: #111111; --ru-cta-ink: #FFFFFF; --ru-cta-lip: transparent;
+  --ru-mint: #12B76A; --ru-coral: #F04438;
+  --ru-right: #12B76A; --ru-wrong: #E5484D;
+  --ru-hand: #111111; --ru-hand-ink: #FFFFFF; --ru-near: #111111;
+  --ru-paper: #FFFFFF; --ru-tile-ink: #111111; --ru-cat-ink: #111111;
+  --ru-knob-off: #D4D4D8;
+  --ru-photo: #2A2A2E;   /* behind a photo until it loads, when no colour came with it */
+}
+/* Dark: only when a player picks it. */
+.ru[data-theme="dark"], .ru[data-theme="dark"][data-world] {
+  --ru-page: #101012; --ru-page-deep: #18181B; --ru-page-lip: #000000;
+  --ru-accent: #A99BFF;
+  --ru-tint: #1F1F23; --ru-tint-line: #2A2A2F;
+  --ru-road: #2A2A2F; --ru-road-dash: #101012;
+  --ru-on-page: #F4F4F5; --ru-on-page-2: #A1A1AA; --ru-lift: #1F1F23; --ru-lift-2: #2A2A2F;
+  --ru-focus: #A99BFF;
+  --ru-surface: #18181B; --ru-card-ink: #F4F4F5; --ru-card-muted: #A1A1AA;
+  --ru-primary: #F4F4F5; --ru-primary-ink: #111111;
+  --ru-violet: #A99BFF; --ru-violet-ink: #A99BFF;
+  --ru-cta: #F4F4F5; --ru-cta-ink: #111111;
+  --ru-hand: #F4F4F5; --ru-hand-ink: #111111; --ru-near: #F4F4F5;
+  --ru-paper: #18181B; --ru-tile-ink: #F4F4F5; --ru-cat-ink: #F4F4F5;
+  --ru-knob-off: #3F3F46;
+  --ru-photo: #26262B;
+}
+/* Anton has Latin letters only: where the words are in another script, poster lines are Inter at its heaviest. Numbers
+ * stay in Anton everywhere (digits are Latin). */
+html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, html[data-lang="zh"] .ru, html[data-lang="hi"] .ru {
+  --ru-poster: "Inter", "Noto Sans Devanagari", system-ui, sans-serif; --ru-poster-w: 900;
+}
+.ru { --ru-num: "Anton", "Inter", Impact, sans-serif; letter-spacing: -0.1px; }
+
+/* ---- type ---- */
+.ru .ru-poster-tx, .ru .ru-x-q h1, .ru .ru-home-title, .ru .ru-brand .nm { font-family: var(--ru-poster); font-weight: var(--ru-poster-w); text-transform: uppercase; letter-spacing: 0.3px; }
+.ru .ru-x-q h1 { font-size: clamp(30px, 9.4cqw, 42px); line-height: 1; }
+.ru .ru-home-title { font-size: 30px; line-height: 1; letter-spacing: 0.4px; }
+
+/* ---- buttons: black pills, flat ---- */
+.ru .ru-btn { border-radius: 999px; box-shadow: none; }
+.ru .ru-btn-primary { background: var(--ru-cta); color: var(--ru-cta-ink); box-shadow: none; font-weight: 800; }
+.ru .ru-btn-primary:active { transform: scale(0.98); box-shadow: none; }
+.ru .ru-btn:not(.ru-btn-primary):not(.ru-btn-danger) { background: var(--ru-lift); color: var(--ru-on-page); box-shadow: none; }
+.ru .ru-plain, .ru .ru-lang { box-shadow: none; }
+
+/* ---- the game's top line and strip ---- */
+.ru .ru-xstrip { background: transparent; padding: 0 2px; border-radius: 0; color: var(--ru-on-page); }
+.ru .ru-xstrip .best { color: var(--ru-on-page-2); }
+
+/* ---- Rush: two photo cards side by side (The Higher Lower Game's split), the number as big as a poster ----
+ * .ru-x-was is the answered pair sliding away over the new one (it carries no data-card, so nothing counts it). */
+.ru-x-tot .ru-x-pair { flex: 0 0 auto; flex-direction: row; align-items: stretch; justify-content: center; gap: 10px; min-height: 0; padding: 4px 0 10px; position: relative; }
+.ru-x-tot :is(.ru-x-pick, .ru-x-was) { --c: var(--ru-photo); position: relative; flex: 1 1 0; min-width: 0; min-height: 0; max-height: none; height: auto; aspect-ratio: 3 / 4; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 2px; padding: 12px 12px 14px; border: 0; border-radius: 24px; background: var(--pc, var(--c)); color: #FFFFFF; font: inherit; text-align: left; box-shadow: none; outline: 0 solid transparent; outline-offset: -5px; transition: transform 90ms; }
+.ru[data-theme="dark"] .ru-x-tot .ru-x-pick { --c: var(--ru-photo); --c-ink: #FFFFFF; }
+.ru-x-tot :is(.ru-x-pick, .ru-x-was) .ru-pic { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; aspect-ratio: auto; margin: 0; object-fit: cover; border-radius: 0; z-index: 0; background: var(--pc, var(--ru-photo)); }
+/* A card with no photo: the category's own colour and its drawing, large and quiet. */
+.ru-x-tot :is(.ru-x-pick, .ru-x-was).no-pic { background: var(--cc, #3B22B0); }
+.ru-x-tot .ru-x-art { position: absolute; left: 50%; top: 38%; translate: -50% -50%; width: 62%; aspect-ratio: 1; opacity: 0.3; pointer-events: none; z-index: 0; }
+.ru-x-tot .ru-x-art svg { width: 100%; height: 100%; }
+/* The shade the words sit on: from the middle down. */
+.ru-x-tot :is(.ru-x-pick, .ru-x-was)::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 70%; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.8)); z-index: 1; pointer-events: none; }
+.ru-x-tot :is(.ru-x-pick, .ru-x-was).no-pic::before { height: 55%; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.38)); }
+.ru-x-tot :is(.ru-x-pick, .ru-x-was) > :is(b, small, .val) { position: relative; z-index: 2; }
+.ru-x-tot :is(.ru-x-pick, .ru-x-was) b { font-size: clamp(17px, 5.2cqw, 23px); line-height: 1.08; letter-spacing: -0.3px; font-weight: 800; color: #FFFFFF; text-wrap: balance; overflow-wrap: anywhere; hyphens: auto; }
+.ru-x-tot :is(.ru-x-pick, .ru-x-was) small { font-size: 12.5px; line-height: 1.2; opacity: 0.88; color: #FFFFFF; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ru-x-tot :is(.ru-x-pick, .ru-x-was) .val { font-family: var(--ru-num); font-weight: 400; font-size: clamp(34px, 11.5cqw, 54px); line-height: 1; letter-spacing: 0.2px; margin-top: 4px; color: #FFFFFF; min-height: 0; text-transform: uppercase; }
+.ru-x-tot :is(.ru-x-pick, .ru-x-was) .val:empty { display: none; }
+.ru-x-tot :is(.ru-x-pick, .ru-x-was):is(.win, .lose) b { color: #FFFFFF; }
+.ru-x-tot :is(.ru-x-pick, .ru-x-was).win, .ru[data-theme="dark"] .ru-x-tot .ru-x-pick.win { --c: var(--ru-photo); outline: 5px solid var(--ru-right); }
+.ru-x-tot :is(.ru-x-pick, .ru-x-was).lose, .ru[data-theme="dark"] .ru-x-tot .ru-x-pick.lose { --c: var(--ru-photo); outline: 5px solid var(--ru-wrong); }
+.ru-x-tot :is(.ru-x-pick, .ru-x-was).win .val { color: #8CF5C4; }
+.ru-x-tot :is(.ru-x-pick, .ru-x-was):is(.win, .lose)::after { content: ""; position: absolute; z-index: 3; right: 10px; top: 10px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #FFFFFF; background: var(--ru-wrong) center/18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+.ru-x-tot :is(.ru-x-pick, .ru-x-was).win::after { background-color: var(--ru-right); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"); }
+.ru-x-tot .ru-x-pick:active:not(:disabled) { transform: scale(0.97); box-shadow: none; }
+.ru-x-tot .ru-x-or { position: absolute; left: 50%; top: 42%; translate: -50% -50%; z-index: 4; width: 40px; height: 40px; margin: 0; border-radius: 50%; background: #FFFFFF; color: #111111; font-weight: 800; font-size: 13px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25); }
+.ru[data-theme="dark"] .ru-x-tot .ru-x-or { background: #F4F4F5; color: #111111; }
+/* The answered pair leaves to the left as the next comes in from the right (owed from Round 26, A4). */
+.ru-x-tot .ru-x-pair.come .ru-x-pick { animation: ru-x-come 220ms cubic-bezier(.2, .9, .3, 1) both; }
+.ru-x-tot .ru-x-pair.come .ru-x-pick + .ru-x-or + .ru-x-pick { animation-delay: 30ms; }
+@keyframes ru-x-come { from { transform: translateX(46%); opacity: 0; } to { transform: none; opacity: 1; } }
+.ru-x-tot .ru-x-pair.going { position: absolute; inset: 4px 0 10px; margin: 0; pointer-events: none; z-index: 5; }
+.ru-x-tot .ru-x-pair.going .ru-x-or { display: none; }
+.ru-x-tot .ru-x-pair.going .ru-x-was { animation: ru-x-go 180ms cubic-bezier(.4, 0, .8, .4) both; }
+@keyframes ru-x-go { to { transform: translateX(-60%); opacity: 0; } }
+.ru[data-motion="reduce"] .ru-x-tot .ru-x-pair :is(.ru-x-pick, .ru-x-was) { animation: none; }
+/* The number comes up from below as the card turns over (Hitster's number side), within 150 ms. */
+.ru-x-tot .ru-x-pick.shown .val { animation: ru-val-up 150ms cubic-bezier(.2, 1.2, .4, 1) both; }
+@keyframes ru-val-up { from { transform: translateY(40%); opacity: 0; } to { transform: none; opacity: 1; } }
+.ru[data-motion="reduce"] .ru-x-tot .ru-x-pick.shown .val { animation: none; }
+
+/* The clock: a slim black bar on a pale track, the seconds in poster figures, the three dots of a run beside it. */
+.ru .ru-rushbar { height: 26px; background: var(--ru-lift); }
+.ru .ru-rushbar i { background: var(--ru-on-page); }
+.ru .ru-rushbar .t { height: 22px; padding: 0 9px; background: var(--ru-page); color: var(--ru-on-page); font-family: var(--ru-num); font-weight: 400; font-size: 16px; letter-spacing: 0.4px; box-shadow: 0 0 0 1.5px var(--ru-lift-2); }
+.ru .ru-rushbar[data-low="true"] i { background: var(--ru-wrong); }
+.ru .ru-rushbar[data-low="true"] .t { color: var(--ru-wrong); }
+.ru .ru-rushbar .pips { background: var(--ru-page); box-shadow: 0 0 0 1.5px var(--ru-lift-2); }
+.ru .ru-rushbar .pips b { background: var(--ru-lift-2); }
+.ru .ru-rushbar .pips b[data-on="true"] { background: #FFB020; }
+.ru .ru-rushbar.gain i { background: #FFB020; }
+/* The question sits just above the cards, and both sit low enough for a thumb. */
+.ru-x-tot .ru-x-q { margin-top: auto; }
+.ru-x-tot .ru-x-pair { margin-bottom: auto; }
+.ru-x-tot .ru-x-q h1 { margin-bottom: 6px; }
+@container rankup (min-width: 900px) {
+  .ru-x-tot .ru-x-pair { flex: 0 0 auto; max-width: 760px; max-height: none; gap: 18px; margin-top: 0; }
+  .ru-x-tot :is(.ru-x-pick, .ru-x-was) { flex: 0 0 min(340px, 34cqw); }
+  .ru-x-tot .ru-x-pick { padding: 20px; }
+  .ru-x-tot .ru-x-pick b { font-size: 30px; }
+  .ru-x-tot .ru-x-pick small { font-size: 15px; }
+  .ru-x-tot .ru-x-pick .val { font-size: 72px; }
+  .ru-x-tot .ru-x-or { width: 56px; height: 56px; font-size: 16px; margin: 0; }
+}
+
+/* ---- Rank: a ladder of photo strips (his canvas), the tile in your hand a photo card ---- */
+.ru .ru-road, .ru .ru-scenery, .ru .ru-deco { display: none; }
+.ru .ru-boardwrap, .ru .ru-board { background: var(--ru-page); }
+.ru .ru-tile, .ru .ru-hold { flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px; border-radius: 16px; overflow: hidden; background: var(--pc, var(--cc, #3B22B0)); color: #FFFFFF; box-shadow: var(--ru-shadow-tile); }
+.ru .ru-tile .ru-tpic, .ru .ru-hold .ru-tpic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; border-radius: 0; margin: 0; }
+.ru .ru-tshade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, 0.66), rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0.5)); }
+.ru :is(.ru-tile, .ru-hold, .ru-hand).no-pic .ru-tshade { background: linear-gradient(90deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.08)); }
+.ru .ru-tile .l, .ru .ru-hold .l { position: relative; z-index: 3; flex: 1 1 auto; min-width: 0; font-weight: 800; font-size: 15px; line-height: 1.12; color: #FFFFFF; -webkit-line-clamp: 2; line-clamp: 2; }
+.ru .ru-tile .v, .ru .ru-hold .v { position: relative; z-index: 3; flex: none; max-width: 52%; padding: 0; font-family: var(--ru-num); font-weight: 400; font-size: 27px; letter-spacing: 0.3px; line-height: 1; color: #FFFFFF; text-transform: uppercase; text-align: right; }
+.ru .ru-tile[data-c="coral"] { background: var(--pc, var(--cc)); box-shadow: inset 0 0 0 4px var(--ru-wrong), var(--ru-shadow-tile); }
+.ru .ru-tile[data-c="coral"] .ru-tshade { box-shadow: inset 0 0 0 4px var(--ru-wrong); border-radius: 16px; }
+.ru .ru-tile.right .ru-tshade { box-shadow: inset 0 0 0 4px var(--ru-right); border-radius: 16px; }
+.ru .ru-tile[data-c="coral"]::after, .ru .ru-tile.right::after { right: auto; left: -6px; top: -6px; width: 22px; height: 22px; z-index: 4; background-color: var(--ru-wrong); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); }
+.ru .ru-tile.right::after { background-color: var(--ru-right); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E"); }
+.ru .ru-tile[data-c="coral"]::after { overflow: visible; }
+.ru .ru-tile { overflow: visible; }
+.ru .ru-tile > .ru-tpic, .ru .ru-tile > .ru-tshade { border-radius: 16px; }
+.ru .ru-tile::before { border-radius: 16px; background: rgba(255, 255, 255, 0.62); }
+.ru[data-theme="dark"] .ru-tile::before { background: rgba(16, 16, 18, 0.62); }
+.ru .ru-tile.near { box-shadow: 0 0 0 3px var(--ru-on-page), var(--ru-shadow-tile); }
+.ru .ru-hold { box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3); }
+.ru .ru-hold.open { background: var(--pc, var(--cc)); color: #FFFFFF; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3); }
+.ru .ru-hold[data-verdict="right"] { background: var(--pc, var(--cc)); box-shadow: inset 0 0 0 4px var(--ru-right), 0 18px 36px rgba(0, 0, 0, 0.3); }
+.ru .ru-hold[data-verdict="right"] .ru-tshade { box-shadow: inset 0 0 0 4px var(--ru-right); }
+.ru .ru-hold[data-verdict="wrong"] { background: var(--pc, var(--cc)); }
+.ru .ru-hold[data-verdict="wrong"] .ru-tshade { box-shadow: inset 0 0 0 4px var(--ru-wrong); }
+.ru .ru-hold.shake { animation: ru-shake 150ms ease-in-out both; }
+@keyframes ru-shake { 20% { translate: -7px 0; } 45% { translate: 6px 0; } 70% { translate: -4px 0; } 90% { translate: 2px 0; } }
+/* The spaces between strips: a small grey plus. */
+.ru .ru-gap .dot { width: 28px; height: 28px; background: var(--ru-lift); color: var(--ru-on-page); box-shadow: none; font-size: 19px; }
+.ru .ru-gap:active .dot { background: var(--ru-on-page); color: var(--ru-page); }
+@media (hover: hover) { .ru .ru-gap:hover .dot { background: var(--ru-on-page); color: var(--ru-page); } }
+.ru .ru-board[data-drag] .ru-gap.here .dot { height: 60px; border-radius: 16px; background: var(--ru-lift); box-shadow: inset 0 0 0 2.5px var(--ru-on-page); }
+/* The two ends: a small label, as on the canvas ("TALLEST" at the top, "SHORTEST" at the foot). */
+.ru .ru-sign { background: var(--ru-page); color: var(--ru-on-page-2); box-shadow: 0 0 0 1.5px var(--ru-lift-2); text-transform: uppercase; letter-spacing: 0.6px; font-size: 11.5px; }
+/* The tray and the card in your hand. */
+.ru .ru-tray { background: var(--ru-page); border-top: 1px solid var(--ru-lift-2); border-radius: 0; }
+.ru .ru-hand { overflow: hidden; height: 88px; border-radius: 20px; padding: 10px 14px 10px 16px; background: var(--pc, var(--cc, #3B22B0)); color: #FFFFFF; box-shadow: var(--ru-shadow-up); }
+.ru .ru-hand > .ru-pic { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 0; object-fit: cover; z-index: 0; }
+.ru .ru-hand .ru-tshade { background: linear-gradient(90deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.25)); }
+.ru .ru-hand-text, .ru .ru-hand .ru-q, .ru .ru-hand .ru-tag { position: relative; z-index: 2; }
+.ru .ru-hand-name { font-size: 19px; color: #FFFFFF; }
+.ru .ru-hand-detail { color: rgba(255, 255, 255, 0.9); }
+.ru .ru-hand .ru-q { color: #FFFFFF; font-family: var(--ru-num); font-weight: 400; font-size: 40px; }
+.ru .ru-hand.lifted { background: var(--ru-lift); box-shadow: none; }
+.ru .ru-hand.lifted > :not(.ru-hand-text) { visibility: hidden; }
+.ru .ru-hand.lifted .ru-hand-name, .ru .ru-hand.lifted .ru-hand-detail { color: var(--ru-on-page-2); }
+/* The fact hangs under the strip it belongs to (over it when the strip is the lowest), its point at the strip. */
+.ru .ru-bubble { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.04); font-size: 13px; }
+.ru .ru-bubble[data-side="under"]::after { top: -5px; left: 50%; margin: 0 0 0 -6px; }
+.ru .ru-bubble[data-side="over"]::after { top: auto; bottom: -5px; left: 50%; margin: 0 0 0 -6px; }
+.ru .ru-sign svg, .ru .ru-sign .ar { background: var(--ru-lift); color: var(--ru-on-page); }
+
+/* ---- Home ---- */
+.ru .ru-brand .nm { font-size: 28px; letter-spacing: 0.8px; }
+/* Today's puzzle: a dark hero, its three tiles as photos side by side, the name in poster type, Play as a white pill. */
+.ru .ru-today.ru-tcard { background: #111111; color: #FFFFFF; box-shadow: none; border-radius: 26px; padding: 10px 10px 14px; gap: 10px; }
+.ru[data-theme="dark"] .ru-today.ru-tcard { background: #1F1F23; }
+.ru .ru-tfan { height: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ru .ru-tfan .tc { position: relative; left: auto; top: auto; width: auto; max-width: none; height: auto; aspect-ratio: 4 / 5; transform: none; overflow: hidden; padding: 8px; border-radius: 16px; background: var(--pc, var(--cc, #3B22B0)); color: #FFFFFF; box-shadow: none; justify-content: space-between; }
+.ru .ru-tfan .tc[data-i] { left: auto; top: auto; transform: none; background: var(--pc, var(--cc, #3B22B0)); }
+.ru .ru-tfan .tc .ru-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: 0; z-index: 0; }
+.ru .ru-tfan .tc::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(0, 0, 0, 0.05) 30%, rgba(0, 0, 0, 0.7)); }
+.ru .ru-tfan .tc.no-pic::after { background: linear-gradient(rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.35)); }
+.ru .ru-tfan .tc i, .ru .ru-tfan .tc b { position: relative; z-index: 2; }
+.ru .ru-tfan .tc i { background: rgba(255, 255, 255, 0.92); color: #111111; font-family: var(--ru-num); font-weight: 400; font-size: 13px; height: 22px; min-width: 22px; border-radius: 7px; }
+.ru .ru-tfan .tc b { color: #FFFFFF; font-size: 13px; }
+.ru .ru-tcard h3 { font-family: var(--ru-poster); font-weight: var(--ru-poster-w); text-transform: uppercase; letter-spacing: 0.4px; font-size: clamp(26px, 8cqw, 34px); line-height: 1; }
+.ru .ru-tcard .sub { color: rgba(255, 255, 255, 0.86); font-weight: 700; font-size: 14px; }
+.ru .ru-tends .hi { color: #FFFFFF; }
+.ru .ru-tscore { color: #FFFFFF; font-family: var(--ru-num); font-weight: 400; font-size: 22px; letter-spacing: 0.3px; }
+.ru .ru-tcard .ru-btn-primary, .ru .ru-today .ru-btn-primary { background: #FFFFFF; color: #111111; box-shadow: none; }
+.ru .ru-tcard .ru-btn:not(.ru-btn-primary) { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+/* Topics keep their drawings and colours (his ruling), flat now. */
+.ru .ru-poster { box-shadow: none; background: var(--c); }
+.ru .ru-poster:active { transform: scale(0.98); box-shadow: none; }
+.ru .ru-home-sec { font-weight: 800; letter-spacing: -0.3px; }
+.ru .ru-hlist { box-shadow: 0 0 0 1.5px var(--ru-lift-2); }
+.ru .ru-hrow, .ru .ru-hrow svg { color: var(--ru-on-page); }
+/* The tab bar: white, a hairline above, the page you're on in ink on pale grey. */
+.ru .ru-tabs { background: var(--ru-page); box-shadow: 0 -1px 0 var(--ru-lift-2); }
+.ru .ru-tab { color: var(--ru-on-page-2); }
+.ru .ru-tab[aria-current="page"], .ru[data-state="home"] .ru-tab[aria-current="page"], .ru[data-theme="dark"] .ru-tab[aria-current="page"], .ru[data-theme="dark"][data-state="home"] .ru-tab[aria-current="page"] { background: var(--ru-lift); color: var(--ru-on-page); }
+/* Category cards: the cover photo fills the card, the name on its lower edge (his yes, 26 Nov 2026); the drawing where
+ * a category has no photo. */
+.ru .ru-cat { box-shadow: var(--ru-shadow); }
+.ru .ru-cat.has-cover { padding: 0; overflow: hidden; background: var(--cc, #3B22B0); color: #FFFFFF; justify-content: flex-end; }
+.ru .ru-cat.has-cover > .ru-win { display: none; }
+.ru .ru-cat .ru-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: 0; z-index: 0; }
+.ru .ru-cat.has-cover::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.72)); pointer-events: none; }
+.ru .ru-cat.has-cover .ru-cat-name { position: relative; z-index: 2; color: #FFFFFF; padding: 0 8px 9px; text-align: left; }
+.ru .ru-cat.has-cover :is(.ru-medal, .ru-newtag) { z-index: 3; }
+.ru[data-state] .ru-hrow > svg:first-child { color: var(--ru-accent); }
+.ru .ru-cat.has-cover .ru-cat-name { justify-content: flex-start; align-items: flex-end; height: auto; min-height: 41px; }

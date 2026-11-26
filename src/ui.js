@@ -240,6 +240,7 @@
     this.el = el;
     this.o = Object.assign({ title: "Skala", storage: "rankup", daily: true, dailyLength: 8, epoch: "2026-11-01", theme: "light", install: false, reportEmail: "" }, opts || {});
     this.st = store(this.o.storage);
+    this.bigPicture = this.o.bigPicture !== false; // Round 27: the ladder and photo tiles (off only for a site that asks)
     { const pick = this.st.get("region", "auto"); regionPick = typeof pick === "string" && /^(auto|[a-z]{2})$/.test(pick) ? pick : "auto"; } // Settings, Region
     if (this.moveIn) this.moveIn(); // progress carried over from the old address, before anything reads it
     // The old address, once the new one is known: straight to the new one with this device's progress (more.js, moveOut).
@@ -1078,10 +1079,10 @@
   App.prototype.catButton = function (dk, level, group, w, quick) {
     w = w || this.way();
     const best = this.bestIn(w, level, dk.id), medal = w === "classic" ? MEDALS.find(([n]) => best >= n) : null;
-    return h("button", { class: "ru-cat", type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": this.findWords(dk, group),
+    return h("button", { class: "ru-cat" + (dk.cv && this.picsOn() ? " has-cover" : ""), type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": this.findWords(dk, group), style: root.TriviwArt.skin(root.TriviwArt.has(dk.id) ? dk.id : "mix").css,
       "aria-label": dk.name + (dk.top && dk.bottom ? ": " + rangeOf(dk) : "") + (best ? ", " + (w === "rush" ? tx("best {n} right in Rush", { n: best }) : tx("best {n} in a row", { n: best })) + (medal ? ", " + medalName(medal[1]) : "") : ""),
       "data-quick": quick ? "true" : null, onclick: (e) => this.playSheet(dk, e.currentTarget) },
-      win(dk.id, 64),
+      win(dk.id, 64), this.coverOf(dk),
       h("span", { class: "ru-cat-name", "data-long": dk.name.length > (I.lang === "en" ? 17 : 13) ? "true" : null, text: dk.name }),
       medal ? h("span", { class: "ru-medal", "data-m": medal[1], text: String(best) }) : this.isNew(dk) ? h("span", { class: "ru-newtag", text: tx("New") }) : null);
   };
@@ -1096,6 +1097,21 @@
     const app = root.TriviwNative && root.TriviwNative.on;
     const img = h("img", { class: "ru-pic" + (cls ? " " + cls : ""), src: (app ? PICS_SITE : "") + "pics/" + deckId + "/" + card.id + ".webp", alt: "", decoding: "async", draggable: "false" });
     img.addEventListener("error", () => img.remove());
+    return img;
+  };
+  /* Big Picture (Round 27): what sits behind a card's photo, or stands in for it. The photo's own average colour (the
+   * build writes it as card.pic, "#rrggbb") shows while the photo loads; with no photo, the category's colours (src/art.js)
+   * give the card its colour and drawing. */
+  App.prototype.picStyle = function (card, deckId) {
+    const k = root.TriviwArt.has(deckId) ? deckId : "mix", sk = root.TriviwArt.skin(k).css;
+    return sk + (card && typeof card.pic === "string" && /^#[0-9a-f]{6}$/i.test(card.pic) && this.picsOn() ? ";--pc:" + card.pic : "");
+  };
+  // A category's cover photo (Round 27, his yes to photos on category cards): the region's own pick, else the world's.
+  App.prototype.coverOf = function (dk) {
+    if (!dk || !dk.cv || !this.picsOn()) return null;
+    const r = this.region(), id = (r && dk.cv[r]) || dk.cv.w, app = root.TriviwNative && root.TriviwNative.on;
+    const img = h("img", { class: "ru-pic ru-cover", src: (app ? PICS_SITE : "") + "pics/" + dk.id + "/" + id + ".webp", alt: "", decoding: "async", loading: "lazy", draggable: "false" });
+    img.addEventListener("error", () => { const c = img.closest(".has-cover"); if (c) c.classList.remove("has-cover"); img.remove(); });
     return img;
   };
   App.prototype.picCredits = async function (back) {
@@ -1171,8 +1187,9 @@
     const peek = this.dailyPeek(day, deck), open = result && result.mode !== "rush";
     // Today's tiles not here yet (a dropped request, or offline on a new day): three blank tiles hold the card's shape until
     // every tile has come in and the home is drawn again (found 13 Nov 2026: the card broke the whole game instead).
-    const fan = h("div", { class: "ru-tfan", "aria-hidden": "true" }, (peek.length === 3 ? peek : [null, null, null]).map((c, i) => h("span", { class: "tc", "data-i": String(i) },
-      h("i", { text: c && open ? E.format(c.value, deck.format) : "?" }), h("b", { text: c ? c.label : "" }))));
+    // Big Picture (Round 27): the three tiles are photo tiles (the category's colour where a tile has no photo).
+    const fan = h("div", { class: "ru-tfan", "aria-hidden": "true" }, (peek.length === 3 ? peek : [null, null, null]).map((c, i) => { const img = c ? this.pic(c, deck.id) : null; return h("span", { class: "tc " + (img ? "has-pic" : "no-pic"), "data-i": String(i), style: c ? this.picStyle(c, deck.id) : null },
+      img, h("i", { text: c && open ? E.format(c.value, deck.format) : "?" }), h("b", { text: c ? c.label : "" })); }));
     const ends = shown.top && shown.bottom ? h("span", { class: "sub ru-tends" }, h("span", { class: "hi", text: shown.top }),
       icon("M3 12h17M15 6.5l5.5 5.5-5.5 5.5", 16, "currentColor", 2.6), h("span", { text: shown.bottom })) : h("span", { class: "sub", text: shown.name });
     const score = result ? (result.mode === "rush" ? tx("{n} right", { n: result.score }) : tx("{a} of {b}", { a: result.score, b: result.length })) : null;
@@ -1183,7 +1200,7 @@
       : h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-play": "daily", text: going ? tx("Continue") : tx("Play"),
           "aria-label": going ? tx("Continue today's puzzle: {deck}", { deck: deck.name }) : tx("Play today's puzzle: {deck}", { deck: deck.name }),
           onclick: () => (going ? this.start(deck, true, { level: going }) : this.dailySheet(false)) });
-    return h("section", { class: "ru-today ru-tcard" + (result ? " done" : ""), "aria-label": tx("Today's puzzle") }, fan,
+    return h("section", { class: "ru-today ru-tcard" + (result ? " done" : ""), "aria-label": tx("Today's puzzle"), style: this.picStyle(null, shown.id) }, fan,
       // His note, 14 Nov 2026, on the unfinished game: no "tiles placed" lines (players remember, or open it and see).
       h("div", { class: "tx" }, h("h3", { text: shown.name }), ends),
       score ? h("p", { class: "ru-tscore", text: score }) : null,
@@ -2434,8 +2451,10 @@
     const W = this.W, band = W >= 360 ? 20 : 13;
     // A computer's wider board gets wider tiles (and bigger words, in the CSS).
     this.tileW = clamp(Math.floor((W - 24 - band * 2) / 2), 126, W >= 600 ? 216 : 172);
-    if (this.board) this.board.style.setProperty("--ru-slot-w", (this.tileW + 6) + "px");
     this.off = Math.min(W * 0.25, (W - this.tileW) / 2 - 12);
+    // Big Picture (Round 27): the path is a ladder, one column of full-width strips, as on his picked canvas.
+    if (this.bigPicture) { this.tileW = Math.min(W - 28, 560); this.off = 0; }
+    if (this.board) this.board.style.setProperty("--ru-slot-w", (this.tileW + 6) + "px");
     const base = this.base = this.baseLayout(this.g.line.length);
     if (base.H !== this.trackH) {
       this.track.style.height = base.H + "px";
@@ -2539,7 +2558,8 @@
       if (!entry.correct) { it.el.style.backgroundColor = ""; it.el.dataset.c = "coral"; return; }
       const t = (n > 1 ? i / (n - 1) : 0.5) * (r.length - 1), k = Math.min(r.length - 2, Math.floor(t)), f = t - k;
       it.el.dataset.c = "ramp";
-      it.el.style.backgroundColor = "rgb(" + r[k].map((c, q) => Math.round(c + (r[k + 1][q] - c) * f)).join(",") + ")";
+      // Big Picture (Round 27): the tile's photo or its category's colour; the old warm ramp only where no stylesheet says otherwise.
+      it.el.style.backgroundColor = this.bigPicture ? "" : "rgb(" + r[k].map((c, q) => Math.round(c + (r[k + 1][q] - c) * f)).join(",") + ")";
     });
   };
 
@@ -2552,7 +2572,10 @@
   };
 
   App.prototype.makeTile = function (entry) {
-    const el = h("button", { class: "ru-tile", type: "button", "data-id": entry.card.id, "data-c": entry.correct ? "ramp" : "coral" },
+    // Big Picture (Round 27): a strip of the thing's photo (or its category's colour), its name, its number in poster figures.
+    const img = this.pic(entry.card, this.deck.id, "ru-tpic");
+    const el = h("button", { class: "ru-tile " + (img ? "has-pic" : "no-pic"), type: "button", "data-id": entry.card.id, "data-c": entry.correct ? "ramp" : "coral", style: this.picStyle(entry.card, this.deck.id) },
+      img, h("span", { class: "ru-tshade", "aria-hidden": "true" }),
       h("span", { class: "v", text: E.format(entry.card.value, this.deck.format) }),
       h("span", { class: "l", text: entry.card.label }));
     el.setAttribute("aria-label", entry.card.label + ", " + E.format(entry.card.value, this.deck.format) + (entry.correct ? "" : ", " + tx("placed wrong")) + ". " + tx("Show details"));
@@ -2804,10 +2827,10 @@
     this.hand = null;
     if (!card) return;
     const notes = this.st.get("notes", {}), missed = this.mode !== "practice" && notes[card.id] && !notes[card.id].ok;
-    const hand = h("div", { class: "ru-hand" + (arrive ? " arrive" : ""), tabindex: "0", role: "button", "data-id": card.id,
+    const hand = h("div", { class: "ru-hand" + (arrive ? " arrive" : "") + (this.picsOn() && card.pic ? " has-pic" : " no-pic"), style: this.picStyle(card, this.deck && this.deck.id), tabindex: "0", role: "button", "data-id": card.id,
       "aria-label": tx("Next tile: {x}", { x: card.label }) + ", " + (card.detail ? card.detail + ", " : "") + (missed ? tx("you missed this one before") + ", " : "") + tx("drag it onto the path, or use the arrow keys and Enter") },
       missed ? h("span", { class: "ru-tag", text: tx("You missed this one before") }) : null,
-      this.pic(card, this.deck && this.deck.id),
+      this.pic(card, this.deck && this.deck.id), h("span", { class: "ru-tshade", "aria-hidden": "true" }),
       h("div", { class: "ru-hand-text" }, h("div", { class: "ru-hand-name", text: card.label }), card.detail ? h("div", { class: "ru-hand-detail", text: card.detail }) : null),
       h("span", { class: "ru-q", text: "?" }));
     this.tray.append(h("div", { class: "ru-tray-title", text: tx("Next tile") }), h("div", { class: "ru-tray-row" }, hand));
@@ -2862,6 +2885,7 @@
   App.prototype.bubbleRoom = function () {
     const b = this.badge, it = b && this.items.get(b.dataset.for);
     if (!it) return 120;
+    if (this.bigPicture) return 130;
     const left = it.tx < this.W / 2;
     let up = Infinity, down = Infinity;
     this.items.forEach((o) => {
@@ -2883,7 +2907,8 @@
     this.hand.classList.remove("arrive");
     this.hand.classList.add("lifted");
     this.dismissFact();
-    const el = h("div", { class: "ru-hold", "aria-hidden": "true" }, h("span", { class: "v", text: "?" }), h("span", { class: "l", text: this.g.hand.label }));
+    const hp = this.pic(this.g.hand, this.deck && this.deck.id, "ru-tpic");
+    const el = h("div", { class: "ru-hold " + (hp ? "has-pic" : "no-pic"), "aria-hidden": "true", style: this.picStyle(this.g.hand, this.deck && this.deck.id) }, hp, h("span", { class: "ru-tshade" }), h("span", { class: "v", text: "?" }), h("span", { class: "l", text: this.g.hand.label }));
     // A finger picks up the very tile it touched, as wide as it was; it becomes a road tile the
     // moment a space opens for it. (A mouse gets the road tile at once: there's no finger to hide.)
     const w0 = phase === "drag" && touch && !this.reduce ? Math.max(this.tileW + 6, Math.min(hr.width, this.game.clientWidth - 12)) : this.tileW + 6;
@@ -3097,6 +3122,7 @@
       await roll(v, from === 0 ? card.value * 0.1 : from, card.value, fmt, 420 * sp);
     }
     holdEl.dataset.verdict = res.correct ? "right" : "wrong";
+    if (!res.correct && !this.reduce) { holdEl.classList.add("shake"); await wait(160); } // Round 27 (A5): a shake, then it hops to its place
     if (res.correct) { this.sfx("right"); buzz(18, "success"); }
     else { this.sfx("wrong"); buzz([30, 40, 30], "error"); this.game.dataset.hit = ""; setTimeout(() => { if (this.game) delete this.game.dataset.hit; }, 420); }
     await wait(this.reduce ? 60 : (res.correct ? 200 : 380) * sp);
@@ -3209,6 +3235,15 @@
   App.prototype.positionBadge = function () {
     const b = this.badge, it = b && this.items.get(b.dataset.for);
     if (!it) return;
+    // Big Picture (Round 27): on the ladder there is no other side; the bubble hangs under the strip (over it when the
+    // strip is the lowest), pointing at it, so the strip's name and number stay in view.
+    if (this.bigPicture) {
+      const w = Math.min(this.tileW - 36, 460), hh = b.offsetHeight || 60, below = it.y - TILE_H / 2 - hh - 8 > 0;
+      if (b.dataset.side !== (below ? "under" : "over")) { b.dataset.side = below ? "under" : "over"; b.style.width = w + "px"; }
+      const x = (this.W - w) / 2, top = below ? it.y - TILE_H / 2 - 8 : it.y + TILE_H / 2 + 8 + hh;
+      b.style.transform = "translate3d(" + x.toFixed(1) + "px," + (-(top - hh)).toFixed(1) + "px,0)";
+      return;
+    }
     // On the other side of the road from the tile, pointing at it.
     const tileLeft = it.tx < this.W / 2, w = Math.max(110, Math.floor(this.W / 2 - 26));
     if (b.dataset.side !== (tileLeft ? "right" : "left")) { b.dataset.side = tileLeft ? "right" : "left"; b.style.width = w + "px"; }
@@ -3836,7 +3871,7 @@
     version: VERSION,
     // For src/more.js (the extra ways to play, Friends, saved progress): the app and its helpers.
     _: { refill: refill, WAYS: WAYS, wayName: wayName, tx: tx, tn: tn, tnw: tnw, rich: rich, sayLines: sayLines, rangeOf: rangeOf, segment: segment, setting: setting, SAY: SAY, App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars, drawMark: drawMark,
-      PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars, endArt: endArt, MEDALS: MEDALS, hoursLeftFn: hoursLeft, win: win },
+      PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars, endArt: endArt, MEDALS: MEDALS, hoursLeftFn: hoursLeft, win: win, art: art, artKey: (id) => (root.TriviwArt.has(id) ? id : "mix") },
     fitText: fitText,
     fitName: fitName,
     MIN_LABEL_PX: MIN_LABEL_PX,
