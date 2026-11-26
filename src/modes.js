@@ -14,14 +14,13 @@
   "use strict";
   const T = root.Triviw, E = root.RankUpEngine, I = root.TriviwI18n;
   if (!T || !T._ || !E) return;
-  const { h, icon, tx, rich, App, WAYS, LEVEL_NAMES, buzz, TICK, CROSS, art } = T._;
+  const { h, icon, tx, rich, App, WAYS, LEVEL_NAMES, buzz, TICK, CROSS, art, plural } = T._;
   const KNOWN_MAX = { easy: 1, normal: 2, hard: 3 };
   // New on the category sheet for two weeks from Round 27's release.
   const ADDED = "2026-11-28";
   const fresh = () => { const days = (Date.parse(E.utcDay() + "T00:00:00Z") - Date.parse(ADDED + "T00:00:00Z")) / 86400000; return days >= 0 && days < 14; };
   WAYS.survival = { art: "survival", fresh: fresh, get name() { return tx("Survival"); }, get line() { return tx("Three lives, no clock"); } };
   WAYS.fastest = { art: "fastest", fresh: fresh, get name() { return tx("Fastest Finger"); }, get line() { return tx("Put four in order, fast"); } };
-  WAYS.groups = { art: "groups", fresh: fresh, get name() { return tx("Groups"); }, get line() { return tx("Sort 16 into four groups"); } };
 
   const newSeed = () => 1 + Math.floor(Math.random() * 2147483646);
   const shuffle = (list, rand) => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -74,7 +73,7 @@
     const rankGold = keys("best:").some((k) => /^best:(easy|normal|hard):/.test(k) && num(k) >= 15);
     const rushGold = ["easy", "normal", "hard"].some((l) => keys("rush2:best:" + l + ":").some((k) => num(k) >= T._.RUSH_MEDALS[l][0][0]));
     const friends = new Set(); (this.history() || []).forEach((x) => (x.w || []).forEach((n) => friends.add(n)));
-    const ff = keys("ff:best:").some((k) => (st.get(k, {}) || {}).s >= 5), grp = keys("grp:best:").some((k) => { const b = st.get(k, {}) || {}; return b.s === 4 && b.m === 0; });
+    const ff = keys("ff:best:").some((k) => (st.get(k, {}) || {}).s >= 5), grp = keys("grp:best:").some((k) => { const b = st.get(k, {}) || {}; return b.s >= 20; });
     return [
       { id: "s7", mark: "7", name: tx("7-day streak"), got: bestStreak >= 7 },
       { id: "s30", mark: "30", name: tx("30-day streak"), got: bestStreak >= 30 },
@@ -84,7 +83,7 @@
       { id: "gold", mark: "1st", name: tx("First gold in Rank"), got: rankGold, m: "gold" },
       { id: "rushgold", mark: "1st", name: tx("First gold in Rush"), got: rushGold, m: "gold" },
       { id: "ff10", mark: "5/5", name: tx("Perfect Fastest Finger"), got: ff },
-      { id: "groups", mark: "4/4", name: tx("Groups with no mistakes"), got: grp },
+      { id: "groups", mark: "20", name: tx("A perfect Spot"), got: grp },
       { id: "friends", mark: "5", name: tx("Played with five friends"), got: friends.size >= 5 }
     ];
   };
@@ -320,92 +319,150 @@
     show();
   };
 
-  /* ---- Groups ---------------------------------------------------------------------------------------------------- */
+  /* ---- Spot (Round 28: Groups redone and renamed, his note: "if the group game gives us a number of images and asks us
+   * which of these ... are above 300 m, the player has to select them ... and that's pretty much it") ----------------
+   * Five rounds. Each: a line with a round number ("Which are over 200 m?"), nine photo tiles, 2 to 6 of them fit (the
+   * count stays hidden, so every tile is judged against the line). Tap all that fit, then Check. A right pick scores 1, a
+   * wrong pick costs 1 (a round never goes below 0); a game is out of 20. No clock, no lives, no hints: the reveal counts
+   * every number up and teaches the scale. No tile sits within 10% of the line (never a coin flip). Internally the way
+   * keeps its old key, "groups" (links, History and counts stay valid). Research: research_notes/Round 28/select_mode.md. */
+  const SPOT_ROUNDS = [2, 3, 4, 5, 6], SPOT_N = 9;
+  WAYS.groups = { art: "groups", fresh: fresh, get name() { return tx("Spot"); }, get line() { return tx("Tap all that fit"); } };
+  // Round numbers to draw the line at: 1, 2, 2.5, 5 x 10^k; years at tens, fifties and hundreds.
+  const linesFor = (deck, lo, hi) => {
+    const out = [];
+    if (deck.format && deck.format.kind === "year") { for (let y = Math.ceil(lo / 10) * 10; y <= hi; y += 10) out.push(y); return out; }
+    for (let e = -3; e <= 13; e++) for (const m of [1, 2, 2.5, 5]) { const v = m * Math.pow(10, e); if (v > lo && v < hi) out.push(v); }
+    return out;
+  };
   App.prototype.groupsGame = function (o) {
     if (this.cardsAll === false && !(o && o.deck && o.deck.cards && o.deck.cards.length)) { this.whenCards(() => this.groupsGame(o)); return; }
     o = o || {};
-    const lvl = E.LEVELS[o.level] ? o.level : this.level(), seed = o.seed || newSeed(), rand = E.rng(seed);
-    const region = o.seed ? (o.rg && o.rg !== "w" ? o.rg : null) : this.region();
-    let deck = this.modeDeck(o.deck || null, rand), tiles = null;
-    for (let k = 0; k < 6 && !tiles; k++) { tiles = pickApart(deck, this.modePool(deck, lvl, region, 20), 16, rand, new Set(), Math.max(SPAN[lvl], 0.75)); if (!tiles && !o.deck) deck = this.modeDeck(null, rand); }
-    if (!tiles) { this.toast(tx("This category is too small for Groups")); return; }
+    const deck0 = o.deck || null, lvl = E.LEVELS[o.level] ? o.level : this.level(), scope = deck0 ? deck0.id : "all";
+    const seed = o.seed || newSeed(), rand = E.rng(seed), region = o.seed ? (o.rg && o.rg !== "w" ? o.rg : null) : this.region();
     this.playLvl = lvl;
-    const scope = deck.id, bestKey = "grp:best:" + lvl + ":" + scope, best0 = this.st.get(bestKey, null), token = {};
-    const ranked = tiles.slice().sort((a, b) => b.value - a.value), groupOf = new Map(ranked.map((c, i) => [c.id, Math.floor(i / 4)]));
-    let left = shuffle(tiles, rand), picked = [], found = [], mistakes = 0, guesses = [], done = false, drawn = false;
-    const GROUP = [tx("The top four"), tx("The next four"), tx("The four after that"), tx("The bottom four")];
+    const bestKey = "grp:best:" + lvl + ":" + scope, best0 = this.st.get(bestKey, null), token = {}, seen = new Set();
+    const order = shuffle(SPOT_ROUNDS, rand), rounds = [];
+    let k = 0, picked = [], cur = null, checked = false, score = 0;
     this.stopX(); this.xRun = token;
-    this.note("play", "groups", scope);
-    const band = (g) => { const four = ranked.slice(g * 4, g * 4 + 4); return h("div", { class: "ru-gband", "data-g": String(g) },
-      h("b", { text: GROUP[g] }), h("span", { text: four.map((c) => c.label + " " + E.format(c.value, deck.format)).join(" · ") })); };
-    const draw = () => {
+    const isYear = (d) => d.format && d.format.kind === "year";
+    // A round: a line and nine tiles, `need` of them on the asked side, none within 10% of the line (3 years for years).
+    const deal = (need) => {
+      for (let t = 0; t < 30; t++) {
+        const deck = this.modeDeck(deck0, rand), pool = this.modePool(deck, lvl, region, 14).filter((c) => !seen.has(c.id));
+        if (pool.length < SPOT_N) continue;
+        const vals = pool.map((c) => c.value), lines = linesFor(deck, Math.min(...vals), Math.max(...vals));
+        if (!lines.length) continue;
+        const line = lines[Math.floor(rand() * lines.length)], over = rand() < 0.5, yr = isYear(deck);
+        const far = (c) => (yr ? Math.abs(c.value - line) >= 3 : c.value > line * 1.1 || c.value < line / 1.1);
+        const fits = (c) => (over ? c.value > line : c.value < line);
+        // Easy deals tiles far from the line; Hard nearer (still never within 10%).
+        const dist = (c) => (yr ? Math.abs(c.value - line) : Math.abs(Math.log(c.value / line)));
+        const keep = (list) => { const s = list.slice().sort((a, b) => dist(a) - dist(b)); const n = s.length; const from = lvl === "hard" ? 0 : lvl === "normal" ? Math.floor(n * 0.25) : Math.floor(n * 0.5); return shuffle(s.slice(from).length >= 2 ? s.slice(from) : s, rand); };
+        const yes = keep(pool.filter((c) => far(c) && fits(c))), no = keep(pool.filter((c) => far(c) && !fits(c)));
+        if (yes.length < need || no.length < SPOT_N - need) continue;
+        const tiles = shuffle(yes.slice(0, need).concat(no.slice(0, SPOT_N - need)), rand);
+        tiles.forEach((c) => seen.add(c.id));
+        return { deck: deck, line: line, over: over, tiles: tiles, need: need };
+      }
+      return null;
+    };
+    const fmtLine = (r) => E.format(r.line, r.deck.format);
+    const ask = (r) => (isYear(r.deck) ? (r.over ? tx("Which came after {v}?", { v: fmtLine(r) }) : tx("Which came before {v}?", { v: fmtLine(r) })) : (r.over ? tx("Which are over {v}?", { v: fmtLine(r) }) : tx("Which are under {v}?", { v: fmtLine(r) })));
+    const segs = () => h("div", { class: "ru-qzsegs ff", "aria-hidden": "true" }, order.map((_, j) => h("i", { "data-s": j < rounds.length ? (rounds[j].perfect ? "ok" : "no") : j === k ? "now" : "" })));
+    const show = () => {
       if (this.xRun !== token) return;
-      const dots = h("span", { class: "ru-gdots", "aria-label": tx("{n} mistakes left", { n: 4 - mistakes }) }, [0, 1, 2, 3].map((k) => h("i", { "data-on": String(k < 4 - mistakes) })));
+      cur = deal(order[k]);
+      if (!cur) { end(); return; }
+      picked = []; checked = false;
+      const fmt = (c) => E.format(c.value, cur.deck.format);
+      const tiles = cur.tiles.map((c, j) => this.modeTile(c, cur.deck, "ru-sptile", { "aria-pressed": "false", style: this.picStyle(c, cur.deck.id) + ";--k:" + j, onclick: () => tap(c) }));
       this.xScreen("groups", [
-        this.xHead(deck.name, lvl, null, deck.id),
-        this.xStrip(lvl, best0 ? best0.s : 0, dots),
-        h("div", { class: "ru-x-q" }, h("h1", { text: tx("Groups of four") }),
-          coachLine(this, "groups", tx("The top four make a group, the next four another"))),
-        h("div", { class: "ru-gbands" }, found.slice().sort((a, b) => a - b).map(band)),
-        h("div", { class: "ru-ggrid", role: "group", "aria-label": tx("Tiles") }, left.map((c) => this.modeTile(c, deck, "ru-gtile" + (picked.indexOf(c.id) >= 0 ? " on" : ""), { "aria-pressed": String(picked.indexOf(c.id) >= 0), onclick: () => tap(c) }))),
-        h("div", { class: "ru-gacts" },
-          h("button", { class: "ru-btn", type: "button", "data-act": "shuffle", text: tx("Shuffle"), onclick: () => { left = shuffle(left, Math.random); draw(); } }),
-          h("button", { class: "ru-btn", type: "button", "data-act": "clear", text: tx("Clear"), disabled: !picked.length, onclick: () => { picked = []; draw(); } }),
-          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "check", text: tx("Check"), disabled: picked.length !== 4, onclick: () => check() }))
-      ], drawn);
-      drawn = true; this.xRun = token;
+        this.xHead(deck0 ? deck0.name : cur.deck.name, lvl, null, cur.deck.id),
+        this.xStrip(lvl, best0 ? best0.s : 0, h("div", { class: "ru-streak" }, rich("Score {n}", { n: h("b", { text: String(score) }) }))),
+        segs(),
+        h("div", { class: "ru-x-q ru-spq" }, h("p", { class: "kick", text: cur.deck.property || cur.deck.name }), h("h1", { text: ask(cur) }), h("p", { class: "ru-ffverdict", "aria-live": "polite" })),
+        h("div", { class: "ru-spgrid deal", role: "group", "aria-label": ask(cur) }, tiles),
+        h("div", { class: "ru-ffnext" }, h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "check", text: tx("Check"), disabled: true, onclick: () => check() }))
+      ]);
+      this.xRun = token;
+      // A long name gets a little smaller, never broken in two (his rule).
+      this.el.querySelectorAll(".ru-sptile .nm").forEach((n) => T.fitName(n, 10));
+      if (k === 0 && !o.again) this.note("play", "groups", scope);
+      void fmt;
     };
     const tap = (c) => {
-      if (done) return;
+      if (checked || this.xRun !== token) return;
       const i = picked.indexOf(c.id);
-      if (i >= 0) picked.splice(i, 1); else if (picked.length < 4) picked.push(c.id);
-      if (this.coachDue("groups")) this.coachSeen("groups");
-      buzz(6); draw();
+      if (i >= 0) picked.splice(i, 1); else picked.push(c.id);
+      const b = this.el.querySelector('.ru-sptile[data-card="' + c.id + '"]');
+      if (b) { b.classList.toggle("on", i < 0); b.setAttribute("aria-pressed", String(i < 0)); }
+      this.tone(i < 0 ? 520 + picked.length * 70 : 380, 50, 0.03, "sine"); buzz(8);
+      const ck = this.el.querySelector("[data-act=check]"); if (ck) ck.disabled = !picked.length;
     };
     const check = () => {
-      if (picked.length !== 4 || done) return;
-      const gs = picked.map((id) => groupOf.get(id)), g = gs[0], ok = gs.every((x) => x === g);
-      guesses.push(gs.slice());
-      if (ok) {
-        found.push(g); left = left.filter((c) => picked.indexOf(c.id) < 0); picked = [];
-        this.albumAdd(deck.id, ranked.slice(g * 4, g * 4 + 4).map((c) => c.id));
-        this.sfx("right", found.length * 2); buzz(18, "success"); this.say(GROUP[g]);
-        if (found.length === 4) { draw(); end(); return; }
-        draw();
-      } else {
-        mistakes++;
-        this.sfx("wrong"); buzz([30, 40, 30], "error"); this.say(tx("Not a group"));
-        this.el.querySelectorAll(".ru-gtile.on").forEach((b) => { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); });
-        if (mistakes >= 4) { setTimeout(() => { found = [0, 1, 2, 3]; left = []; draw(); end(); }, 500); return; }
-        setTimeout(draw, 420);
-      }
+      if (checked || !picked.length || this.xRun !== token) return;
+      checked = true;
+      const r = cur, fit = (c) => (r.over ? c.value > r.line : c.value < r.line);
+      let rightPicks = 0, wrong = 0;
+      const fmt = (v) => E.format(v, r.deck.format);
+      this.el.querySelectorAll(".ru-sptile").forEach((b, j) => {
+        const c = r.tiles.find((x) => x.id === b.dataset.card), mine = picked.indexOf(c.id) >= 0, yes = fit(c);
+        b.classList.remove("on"); b.disabled = true;
+        const v = b.querySelector(".val");
+        this.xWait2 = setTimeout(() => {
+          if (this.xRun !== token) return;
+          b.classList.add("shown", mine && yes ? "win" : mine && !yes ? "lose" : !mine && yes ? "missed" : "left");
+          if (v) { if (this.reduce || !T._.roll) v.textContent = v.dataset.v; else T._.roll(v, Math.max(1, c.value / 20), c.value, fmt, 400); }
+        }, this.reduce ? 0 : j * 60);
+        if (mine && yes) rightPicks++; else if (mine && !yes) wrong++;
+      });
+      const got = Math.max(0, rightPicks - wrong), perfect = rightPicks === r.need && !wrong;
+      score += got;
+      rounds.push({ perfect: perfect, got: got, need: r.need, wrong: wrong, ids: r.tiles.map((c) => c.id), picks: picked.slice(), line: r.line, over: r.over });
+      if (perfect) this.albumAdd(r.deck.id, r.tiles.filter(fit).map((c) => c.id));
+      r.tiles.forEach((c) => { if (o.seed) return; const mine = picked.indexOf(c.id) >= 0; if (mine !== fit(c)) this.noteMiss(c.id, r.deck.id); else if (fit(c)) this.noteRight(c.id); });
+      const verdict = perfect ? tx("Perfect") : wrong ? tx("{a} of {b} · {w} wrong", { a: rightPicks, b: r.need, w: wrong }) : tx("{a} of {b}", { a: rightPicks, b: r.need });
+      this.xWait = setTimeout(() => {
+        if (this.xRun !== token) return;
+        const vd = this.el.querySelector(".ru-spq .ru-ffverdict"); if (vd) { vd.textContent = verdict; vd.dataset.s = perfect ? "ok" : "no"; vd.classList.add("in"); }
+        const sg = this.el.querySelectorAll(".ru-qzsegs i")[k]; if (sg) sg.dataset.s = perfect ? "ok" : "no";
+        const sc = this.el.querySelector(".ru-xstrip .ru-streak b"); if (sc) { sc.textContent = String(score); sc.classList.remove("bump"); void sc.offsetWidth; sc.classList.add("bump"); }
+        if (perfect) { this.sfx("right", Math.min(k * 2 + 2, 10)); buzz(18, "success"); } else if (wrong) { this.sfx("wrong"); buzz([30, 40, 30], "error"); } else this.sfx("right", 0);
+        this.say(verdict);
+        this.countTile(perfect, k === 0);
+        k++;
+        const go = () => { if (this.xRun !== token) return; if (k >= order.length) end(); else show(); };
+        const nx = this.el.querySelector(".ru-ffnext");
+        if (perfect) this.xWait = setTimeout(go, 1400);
+        if (nx) { T._.refill(nx, h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "next", text: k >= order.length ? tx("See how you did") : tx("Next"), onclick: go })); const b = nx.querySelector("button"); if (b && !perfect) b.focus({ preventScroll: true }); }
+      }, this.reduce ? 0 : 600);
     };
     const end = () => {
-      if (done) return;
-      done = true; this.stopX();
-      this.el.dataset.state = "groups-end";
-      const got = guesses.filter((gs) => gs.every((x) => x === gs[0])).length, score = Math.min(4, got);
-      const better = !best0 || score > best0.s || (score === best0.s && mistakes < best0.m);
-      if (better) this.st.set(bestKey, { s: score, m: mistakes });
-      if (this.histAdd) this.histAdd({ m: "groups", d: scope, l: lvl, s: score, n: 4, of: 4, r: score, mi: mistakes, b: better && best0 ? 1 : 0, tl: ranked.map((c) => [c.id, 1, 0]) });
-      this.note("end", "groups", scope, score, { deck: scope, tiles: 16 });
-      if (score === 4 && !mistakes) { this.celebrate(); this.sfx("best"); } else this.sfx(score === 4 ? "best" : "over");
+      if (this.xRun !== token) return;
+      this.stopX(); this.el.dataset.state = "groups-end";
+      const total = order.reduce((a, b) => a + b, 0), perfects = rounds.filter((x) => x.perfect).length;
+      const better = !best0 || score > best0.s || (score === best0.s && perfects > (best0.p || 0));
+      if (better && rounds.length) this.st.set(bestKey, { s: score, p: perfects });
+      this.dailyFinish(o, "groups", score, total, rounds.map((x) => x.perfect), deck0 ? deck0.id : null, lvl);
+      if (this.histAdd) this.histAdd({ m: "groups", d: scope, l: lvl, s: score, n: total, of: total, r: score, b: better && best0 ? 1 : 0, tl: rounds.flatMap((x) => x.ids.map((id) => [id, 1, 0])).slice(0, 60) });
+      this.note("end", "groups", scope, score, { deck: deck0 ? deck0.id : null, tiles: rounds.length * SPOT_N });
+      if (better && best0) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
       if (this.gameDone) this.gameDone("groups");
-      this.markTried(scope, "groups");
-      const COL = ["⬛", "\u{1F7EA}", "\u{1F7E7}", "\u{1F7E6}"];
-      const grid = guesses.map((gs) => gs.map((x) => COL[x]).join("")).join("\n");
-      const text = this.o.title + " · " + tx("Groups") + " · " + deck.name + "\n" + (this.myName && this.myName() ? this.myName() + "\n" : "") + grid;
+      if (deck0) this.markTried(deck0.id, "groups");
+      const where = deck0 ? deck0.name : tx("Mix");
+      const text = this.o.title + " · " + tx("Spot") + " · " + where + "\n" + (this.myName && this.myName() ? this.myName() + ": " : "") + tx("{a} of {b}", { a: score, b: total }) + "\n" + squares(rounds.map((x) => x.perfect));
       const link = this.linkWith({ grp: seed, s: score, cat: scope, lvl: lvl, rg: region || "w" });
-      this.endPanel({ title: score === 4 ? (mistakes ? tx("Solved") : tx("Perfect")) : tx("{a} of {b} groups", { a: score, b: 4 }),
-        sub: [tx("{n} mistakes", { n: mistakes }), best0 && !better ? tx("Your best is {n}", { n: best0.s }) : better && best0 ? tx("New best") : ""].filter(Boolean).join(" · "),
-        lesson: this.factLesson(ranked.slice(0, 4).concat(ranked)), lead: score === 4 ? "share" : null, art: score === 4 ? "trophy" : "flag",
-        photo: { card: ranked[0], deck: deck.id, kicker: [tx("Groups"), deck.name] },
-        again: () => this.groupsGame({ deck: o.deck || null, level: lvl }),
-        share: [tx("Share"), (e) => this.shareText(text, link, e.currentTarget, "groups")],
-        mode: "groups", other: o.deck || null, level: lvl, review: () => this.review(this.history()[0], "end") });
-      if (!o.seed) this.countGame("groups", scope, lvl, score, ranked.map((c) => [c.id, "", found.indexOf(groupOf.get(c.id)) >= 0 && guesses.some((gs) => gs.every((x) => x === groupOf.get(c.id)))]), this.el.querySelector(".ru-panel"));
+      const firstPic = rounds.flatMap((x) => x.ids).map((id) => this.findCard(id)).filter((f) => f && f.c.pic)[0];
+      const sub = [perfects ? plural(perfects, "perfect round", "perfect rounds") : "", better && best0 ? tx("New best") : best0 ? tx("Your best is {n}", { n: best0.s }) : ""].filter(Boolean).join(" · ");
+      this.endPanel({ title: tx("{a} of {b}", { a: score, b: total }), sub: sub, marks: rounds.map((x) => x.perfect), lead: better && best0 ? "share" : null, art: perfects >= 3 ? "medal" : "flag",
+        photo: { card: firstPic ? firstPic.c : null, deck: firstPic ? firstPic.d.id : null, kicker: [tx("Spot"), where] },
+        again: () => this.groupsGame({ deck: deck0, level: lvl }),
+        share: [tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "groups")],
+        mode: "groups", other: deck0, level: lvl, review: () => this.review(this.history()[0], "end") });
+      if (!o.seed) this.countGame("groups", scope, lvl, score, rounds.flatMap((x) => x.ids.map((id) => [id, "", x.picks.indexOf(id) >= 0])), this.el.querySelector(".ru-panel"));
     };
-    draw();
+    show();
   };
 
   /* ---- Quiz (Round 28: Real or fake redone as the standard trivia round, his pick A) --------------------------------

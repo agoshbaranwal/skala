@@ -593,3 +593,31 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-fturn > section + section { margin-top: 0; border-top: 1px solid #E7E7EA; }
 .ru .ru-ftable .ru-gstk { display: none; }
 .ru .ru-fturnh { margin-top: 8px; }
+
+/* ---- Round 28: Spot (Groups redone: tap all that fit) -------------------------------------------------------------- */
+.ru .ru-x-groups { display: flex; flex-direction: column; }
+.ru .ru-spq { margin-top: 10px; text-align: center; }
+.ru .ru-spq .kick { margin: 0 0 2px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5F5F66; }
+.ru .ru-spq h1 { margin: 0; font-size: clamp(24px, 7.4cqw, 32px); line-height: 1.1; text-transform: none; }
+.ru .ru-spgrid { flex: 1 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 8px; margin-top: 12px; min-height: min(62vh, 470px); align-content: end; }
+.ru .ru-sptile { position: relative; height: auto; min-height: 108px; padding: 8px; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; transition: transform 0.12s cubic-bezier(.2,.9,.3,1.3); }
+.ru .ru-sptile .ru-mpic { transition: transform 0.12s cubic-bezier(.2,.9,.3,1.3); }
+.ru .ru-sptile .nm { position: relative; z-index: 2; font-size: 13px; line-height: 15px; font-weight: 800; -webkit-line-clamp: 2; line-clamp: 2; }
+.ru .ru-sptile .val { position: relative; z-index: 2; order: -1; font-family: var(--ru-num); font-size: 22px; line-height: 24px; color: #FFFFFF; opacity: 0; white-space: nowrap; margin-bottom: 2px; }
+.ru .ru-sptile.shown .val { opacity: 1; }
+.ru .ru-sptile::before { content: ""; position: absolute; top: 8px; right: 8px; z-index: 3; width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.9); box-sizing: border-box; background: rgba(0, 0, 0, 0.15); transition: transform 0.18s cubic-bezier(.2,.9,.3,1.5); }
+.ru .ru-sptile.on { transform: scale(0.95); }
+.ru .ru-sptile.on::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 3px #5B3DF5; background: rgba(91, 61, 245, 0.28); pointer-events: none; }
+.ru .ru-sptile.on::before { border-color: #5B3DF5; transform: scale(1.1); background: #5B3DF5 center / 14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.ru .ru-sptile.win::after, .ru .ru-sptile.missed::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 3px #12A150; pointer-events: none; }
+.ru .ru-sptile.win::after { background: rgba(18, 161, 80, 0.2); }
+.ru .ru-sptile.win::before { border-color: #12A150; background: #12A150 center / 14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.ru .ru-sptile.missed::before { border-color: #12A150; background: rgba(255, 255, 255, 0.9); }
+.ru .ru-sptile.lose::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 3px #E5484D; background: rgba(229, 72, 77, 0.22); pointer-events: none; }
+.ru .ru-sptile.lose::before { border-color: #E5484D; background: #E5484D center / 12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); }
+.ru .ru-sptile.lose { animation: ru-qzshake 0.26s; }
+.ru .ru-sptile.left::after { content: ""; position: absolute; inset: 0; z-index: 2; background: rgba(0, 0, 0, 0.35); border-radius: inherit; }
+.ru .ru-sptile.left::before { opacity: 0; }
+.ru .ru-spgrid.deal .ru-sptile { animation: ru-deal 0.3s cubic-bezier(.2,.9,.3,1.2) both; animation-delay: calc(var(--k, 0) * 40ms + 160ms); }
+.ru .ru-x-groups .ru-ffnext .ru-btn:disabled { background: #E7E7EA; color: #8A8A93; }
+.ru .ru-sptile .nm { overflow-wrap: normal; word-break: normal; hyphens: manual; }
