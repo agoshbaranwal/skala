@@ -411,3 +411,6 @@ limit) and a notification on your turn; Party screen needs a TV page (`/tv`) tha
   two lines there, as every other language does; the suite's small-phone exemption is gone). Read as noise, with the
   reason: the tab bar over scrolled content, cards caught mid-slide (all-topics at 320 settles at 308 of 320), the fire's
   drawing wider than its tap box. fitlangs.py now plays Height (Price isn't shown everywhere) and measures Hindi too.
+- **Pictures on with the release (his STOP 2 pick 6):** `PICS_FROM` is now 26 Nov, so everyone gets pictures from this
+  release (he moved his post). round26_pics reads the date from the code; its planted mistake is now "pictures never come
+  on by themselves" (caught). The final full runs are made with pictures on, as players will see it.

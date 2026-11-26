@@ -1094,7 +1094,8 @@
    * A photo of the thing itself, free-licence from Wikimedia Commons and credited (Settings, Picture credits), one size
    * in one box so it never hints at the number. They switch on by themselves on PICS_FROM, the day after his launch post;
    * Settings, Pictures on cards, turns them on or off. The app loads them from the site (they aren't in its download). */
-  const PICS_FROM = "2026-12-02", PICS_SITE = "https://playskala.vercel.app/";
+  // His pick at STOP 2 (26 Nov): pictures switch on with Round 27's release (he moved his post), not on 2 Dec.
+  const PICS_FROM = "2026-11-26", PICS_SITE = "https://playskala.vercel.app/";
   App.prototype.picsOn = function () { const p = this.st.get("pics", null); return p === null ? E.utcDay() >= PICS_FROM : p === true; };
   App.prototype.pic = function (card, deckId, cls) {
     if (!card || !card.pic || !deckId || !this.picsOn()) return null;

@@ -3736,17 +3736,19 @@ def round26_game():
 
 def round26_pics():
     """Round 26, pictures on cards (his pick: "After launch, pictures first"): a free-licence photo of the thing itself,
-    credited; on by themselves from 2 Dec (the day after his post), or from Settings, Pictures on cards."""
+    credited; on by themselves from PICS_FROM in src/ui.js (2 Dec until his STOP 2 pick moved it to Round 27's release), or
+    from Settings, Pictures on cards."""
     built = {d["id"]: d for d in json.load(open(os.path.join(REPO, "dist", "decks.json")))["decks"]}
     with_pic = {c["id"] for c in built["height"]["cards"] if c.get("pic")}
     import datetime as _d
-    before = _d.date.today() < _d.date(2026, 12, 2)
+    day = re.search(r'PICS_FROM = "(\d{4}-\d\d-\d\d)"', open(os.path.join(REPO, "src", "ui.js")).read()).group(1)  # the code's own date
+    before = _d.datetime.now(_d.timezone.utc).date().isoformat() < day  # the game counts in UTC days (E.utcDay)
     with phone() as c:
         fresh(c, extra={"cookies": False}); wait_state(c, "home")
         c.eval(go_js("height", "rush", "easy")); wait_state(c, "tot"); time.sleep(0.8)
         n = c.eval("return document.querySelectorAll('.ru-x-pick .ru-pic').length")
-        if before: check(n == 0, "before 2 Dec, no pictures unless chosen (%d)" % n)
-        else: check(n >= 1, "from 2 Dec, pictures by themselves (%d)" % n)
+        if before: check(n == 0, "before %s, no pictures unless chosen (%d)" % (day, n))
+        else: check(n >= 1, "from %s, pictures by themselves (%d)" % (day, n))
     with phone() as c:
         fresh(c, extra={"cookies": False, "pics": True}); wait_state(c, "home")
         c.eval(go_js("height", "rush", "easy")); wait_state(c, "tot"); time.sleep(1.2)
@@ -4306,7 +4308,8 @@ FAULTS = [
     ("Challenge never leads after a new best", JS, 'lead: good ? "share" : null,', "lead: null,", "round26_game"),
     ("New never shows on a new category", JS, "return days >= 0 && days < 14 && !Object.keys(this.tried(dk.id)).length;", "return false;", "round26_game"),
     ("colour-blind mode changes nothing", CSS, '.ru[data-cb="on"], .ru[data-cb="on"][data-world] { --ru-mint: #5AB0FF; --ru-coral: #FF9F1C; --ru-right: #2F7FD1; --ru-wrong: #E07B00; }', "", "round26_game"),  # Round 27: Big Picture's own rule
-    ("pictures show before 2 Dec", JS, "return p === null ? E.utcDay() >= PICS_FROM : p === true;", "return p === null ? true : p === true;", "round26_pics"),
+    # Round 27: the day has come (his pick moved it to the release), so the mistake that matters now is the other way round.
+    ("pictures never come on by themselves", JS, "return p === null ? E.utcDay() >= PICS_FROM : p === true;", "return p === null ? false : p === true;", "round26_pics"),
     ("the credits forget to say the pictures are cropped", JS, 'h("p", { class: "ru-creditnote", text: tx("Every picture is cropped to a square and resized") }),', "", "round26_pics"),
     ("the credits give no way to ask for a removal", JS, 'this.o.reportEmail ? h("p", { class: "ru-creditnote" }, rich(', 'false ? h("p", { class: "ru-creditnote" }, rich(', "round26_pics"),
     ("the picture credits run off the screen", CSS, ".ru-credits li { display: flex; flex-wrap: wrap;", ".ru-credits li { white-space: nowrap; display: flex; flex-wrap: nowrap;", "round26_pics"),
