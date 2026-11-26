@@ -160,6 +160,57 @@
   };
   const coachLine = (app, k, words) => (app.coachDue(k) ? h("p", { class: "ru-x-rules ru-mcoach", "aria-live": "polite" }, h("span", { text: words })) : null);
 
+  /* ---- First-time demos (Round 28, his ask: "a quick visual animated tutorial that is quick and easy to go through if a
+   * user is playing them for the first time"). Shown once per way, before anything is timed: a small copy of the game
+   * played by a ghost hand on real tiles from Height (known everywhere), two or three short captions, one Play button
+   * that also skips. Replay from the game's settings ("How to play"). Quiz needs none (the format everyone knows). */
+  const DEMO = { fastest: 1, survival: 1, groups: 1 };
+  const HAND = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 6a3 3 0 0 1 6 0v14l2-1a3 3 0 0 1 4 1l1 1 2-1a3 3 0 0 1 4 1l1 2 1-.5a3 3 0 0 1 4 2.5V36c0 6-4 10-10 10h-6c-4 0-7-2-9-5l-7-11a3 3 0 0 1 5-3l2 3z" fill="#fff" stroke="#111114" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+  App.prototype.demoTiles = function (n) {
+    const d = this.deckById("height") || this.decks.find((x) => x.cards && x.cards.length >= 20);
+    if (!d || !d.cards || d.cards.length < n * 2) return null;
+    const pool = d.cards.filter((c) => c.pic && E.knownIn(c, null) === 1).sort((a, b) => b.value - a.value);
+    if (pool.length < n) return null;
+    const out = []; for (let i = 0; i < n; i++) out.push(pool[Math.round((i * (pool.length - 1)) / Math.max(1, n - 1))]);
+    return { deck: d, cards: out };
+  };
+  App.prototype.demoSheet = function (w, start) {
+    const pack = this.demoTiles(w === "groups" ? 6 : 4);
+    if (!pack) { start(); return; }
+    const d = pack.deck, cs = pack.cards, fmt = (c) => E.format(c.value, d.format);
+    const tile = (c, cls, extra) => h("div", Object.assign({ class: "ru-dtile " + (cls || ""), style: this.picStyle(c, d.id) }, extra || {}), this.pic(c, d.id, "ru-dpic"), h("span", { class: "ru-dshade" }), h("b", { text: c.label }), h("span", { class: "v", text: fmt(c) }));
+    const hand = () => { const x = h("span", { class: "ru-dhand", "aria-hidden": "true" }); x.innerHTML = HAND; return x; };
+    let stage, caps;
+    if (w === "fastest") {
+      caps = [tx("{top} first", { top: d.top || tx("Highest") }), tx("Fast and right wins")];
+      const shown = [cs[2], cs[0], cs[3], cs[1]];
+      stage = h("div", { class: "ru-dstage ff" }, shown.map((c) => tile(c, "strip", { "data-n": String(cs.indexOf(c) + 1) })), hand());
+    } else if (w === "survival") {
+      caps = [T._.sayLines(d.id).q || (d.top + "?"), tx("Three misses and you're out")];
+      stage = h("div", { class: "ru-dstage sv" }, h("div", { class: "hearts" }, [0, 1, 2].map(() => h("i"))), h("div", { class: "pair" }, tile(cs[0], "card win"), tile(cs[2], "card")), hand());
+    } else {
+      const line = cs[2].value * 1.6;
+      caps = [tx("Tap all that fit"), tx("Then check")];
+      stage = h("div", { class: "ru-dstage sp" }, h("p", { class: "line", text: tx("Which are over {v}?", { v: E.format(Math.round(line), d.format) }) }),
+        h("div", { class: "grid" }, [cs[3], cs[0], cs[4], cs[1], cs[5], cs[2]].map((c) => tile(c, "sq" + (c.value > line ? " yes" : "")))), h("span", { class: "ck", text: tx("Check") }), hand());
+    }
+    let close;
+    const go = () => { if (close) close(); this.coachSeen("demo:" + w); start(); };
+    const panel = h("section", { class: "ru-sheet ru-demo", role: "dialog", "aria-modal": "true", "aria-label": WAYS[w].name, "data-w": w },
+      h("div", { class: "grab", "aria-hidden": "true" }),
+      h("h3", { class: "ru-dtitle", text: WAYS[w].name }),
+      h("p", { class: "ru-dcap", "aria-live": "polite" }, caps.map((t, i) => h("span", { style: "--i:" + i, text: t }))),
+      stage,
+      h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "demo-play", text: tx("Play"), onclick: go }));
+    close = this.overlay(panel, null, true);
+  };
+  const basePlayWay = App.prototype.playWay;
+  App.prototype.playWay = function (w, dk, o) {
+    if (DEMO[w] && this.coachDue("demo:" + w) && !(o && o.again)) { this.demoSheet(w, () => basePlayWay.call(this, w, dk, o)); return true; }
+    return basePlayWay.call(this, w, dk, o);
+  };
+  App.prototype.demoAgain = function (w) { if (DEMO[w]) this.demoSheet(w, () => {}); };
+
   /* Round 28: today's puzzle in any way to play. The first game finished in today's category is the day's result, like
    * Rush's and Rank's; the streak counts it the same. */
   App.prototype.dailyFinish = function (o, mode, score, length, marks, deckId, lvl) {
@@ -212,7 +263,7 @@
         h("div", { class: "ru-fflist deal", role: "list" }, tiles),
         h("div", { class: "ru-ffnext" })
       ]);
-      this.xRun = token;
+      this.xRun = token; this.helpNow = () => this.demoAgain("fastest");
       // Reading time: the clock starts at the first tap, or by itself once the tiles have been on screen for 2.5 s.
       waitT = setTimeout(() => startClock(), (this.reduce ? 0 : 700) + FF_WAIT);
       if (set === 0 && !o.again) this.note("play", "fastest", scope);
@@ -385,7 +436,7 @@
         h("div", { class: "ru-spgrid deal", role: "group", "aria-label": ask(cur) }, tiles),
         h("div", { class: "ru-ffnext" }, h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "check", text: tx("Check"), disabled: true, onclick: () => check() }))
       ]);
-      this.xRun = token;
+      this.xRun = token; this.helpNow = () => this.demoAgain("groups");
       // A long name gets a little smaller, never broken in two (his rule).
       this.el.querySelectorAll(".ru-sptile .nm").forEach((n) => T.fitName(n, 10));
       if (k === 0 && !o.again) this.note("play", "groups", scope);

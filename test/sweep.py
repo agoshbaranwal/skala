@@ -28,7 +28,7 @@ time.sleep(3)
 BASE = "http://127.0.0.1:%d/" % G
 WIDTHS = [(320, 640), (360, 780), (430, 900), (768, 1024), (1024, 768), (1280, 860)]
 if os.environ.get("SWEEP_W"): WIDTHS = [x for x in WIDTHS if str(x[0]) in os.environ["SWEEP_W"].split(",")]
-LIVED = {"streak": {"n": 128, "last": None, "best": 130, "freezes": 1, "played": [], "frozen": []}, "recent": ["height", "price", "films"], "stats": {"games": 64, "tiles": 812, "right": 590, "since": "2026-10-01"}, "installNudge": "done", "fname": "Asha"}
+LIVED = {"streak": {"n": 128, "last": None, "best": 130, "freezes": 1, "played": [], "frozen": []}, "recent": ["height", "price", "films"], "stats": {"games": 64, "tiles": 812, "right": 590, "since": "2026-10-01"}, "installNudge": "done", "fname": "Asha", "coach:demo:fastest": True, "coach:demo:survival": True, "coach:demo:groups": True}
 DETECT = r"""return (() => {
   const out = [], vw = document.documentElement.clientWidth, vh = innerHeight;
   if (document.documentElement.scrollWidth > vw + 1) out.push(['page-wide', '', document.documentElement.scrollWidth + ' > ' + vw]);

@@ -135,7 +135,7 @@ def fresh(c, url=BASE, clear=True, hints=False):
         time.sleep(0.05)
     if clear:
         c.eval("localStorage.clear(); return 1")
-        if not hints: c.eval("localStorage.setItem('rankup:rankup:hintsSeen','true'); return 1")
+        if not hints: c.eval("localStorage.setItem('rankup:rankup:hintsSeen','true'); ['fastest','survival','groups'].forEach((w) => localStorage.setItem('rankup:rankup:coach:demo:' + w, 'true')); return 1")
         c.eval("localStorage.setItem('rankup:rankup:dlAsked', '\"later\"'); return 1")  # asked about the download already (final.py round10 tests the ask)
         # Played today already, so the day's streak moment doesn't cover what these players tap.
         c.eval("""const d = new Date(), p = (n) => (n < 10 ? '0' : '') + n, t = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());

@@ -139,6 +139,8 @@ def fresh(c, url=BASE, dev=None, keep=None, extra=None):
     c.goto(BASE + "config.js", settle=0.05)
     # A test's device has seen the hints and been asked about the download (round10 and nudge test the ask, with dlAsked: None).
     c.eval("localStorage.clear(); localStorage.setItem('rankup:rankup:hintsSeen', 'true'); localStorage.setItem('rankup:rankup:dlAsked', '\"later\"'); return 1")
+    # Round 28: the first-time demos (Fastest Finger, Survival, Spot) count as seen, like the hints; round28_demo checks them.
+    c.eval("['fastest','survival','groups'].forEach((w) => localStorage.setItem('rankup:rankup:coach:demo:' + w, 'true')); return 1")
     if dev: c.eval("localStorage.setItem('rankup:rankup:dev', %s); return 1" % json.dumps(json.dumps(dev)))
     for k, v in (extra or {}).items():
         c.eval("localStorage.setItem(%s, %s); return 1" % (json.dumps("rankup:rankup:" + k), json.dumps(json.dumps(v))))

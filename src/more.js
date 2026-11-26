@@ -354,6 +354,7 @@
         h("p", { class: "ru-filmurl", "aria-hidden": "true", text: this.siteName() })
       ], drawn);
       const box = this.el.querySelector(".ru-x-tot");
+      if (surv && this.demoAgain) this.helpNow = () => this.demoAgain("survival");
       if (box) { box.dataset.heat = String(heat()); if (marks.length) bar.after(trail()); }
       // A long word ("Hähnchenbrust" on a half-width card) gets a little smaller, never broken in two (his rule, 9 Nov).
       if (box) box.querySelectorAll(".ru-x-pair:not(.going) .ru-x-pick b").forEach((b) => T.fitName(b, 13));
