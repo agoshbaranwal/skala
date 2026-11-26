@@ -1157,6 +1157,15 @@ def place_wrong(c):
     j, n, _ = truth_of(c)
     do_move(c, "tap", 0 if j else n); wait_ready(c); time.sleep(0.1)
 
+def wait_line(c, n, timeout=6):
+    """A new game's deal has finished: its own path of n tiles and a hand (under load the last game's can linger a moment)."""
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        st = state(c)
+        if st["state"] == "ready" and len(st["line"]) == n and st["hand"]: return st
+        time.sleep(0.08)
+    return state(c)
+
 def tap_at(c, selector):
     home_first(c, selector)
     x, y = center(c, selector); click(c, x, y); time.sleep(0.15)
@@ -1208,7 +1217,7 @@ def phone_learning():
         key(c, "Escape"); time.sleep(0.1)
         # Practise it: one tile, right, and it moves to Got it.
         tap_at(c, "[data-practise]"); wait_ready(c)
-        st = state(c)
+        st = wait_line(c, 1)  # a practice game: one tile on the path, the missed one in hand
         check(st["hand"] == missed, f"practice deals the missed tile ({st['hand']} vs {missed})")
         check(not c.eval("return !!document.querySelector('.ru-tools')"), "no stars in practice")
         place_right(c); time.sleep(0.9)
@@ -1218,7 +1227,7 @@ def phone_learning():
         tabs = c.eval("return [...document.querySelectorAll('.ru-ntabs button')].map(b => b.textContent)")
         # Round 27 (B17): right once, it stays to come back in three days; right twice, it leaves To practise.
         check(tabs == ["Games", "To practise (1)"], f"right once, the tile stays in To practise {tabs}")
-        tap(c, "[data-ntab=practise]"); tap_at(c, "[data-practise]"); wait_ready(c); place_right(c); time.sleep(0.9)
+        tap(c, "[data-ntab=practise]"); tap_at(c, "[data-practise]"); wait_ready(c); wait_line(c, 1); place_right(c); time.sleep(0.9)
         tap_at(c, "[data-act=notebook-back]")
         tabs = c.eval("return [...document.querySelectorAll('.ru-ntabs button')].map(b => b.textContent)")
         check(tabs == ["Games", "To practise (0)"], f"right twice, it leaves To practise {tabs}")
