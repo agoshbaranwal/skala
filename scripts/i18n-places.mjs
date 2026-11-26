@@ -5,7 +5,9 @@
 export const PLACE_LANGS = {
   eu: ["de", "es", "fr", "it", "nl", "pt", "ru", "tr"], de: ["de"], at: ["de"], ch: ["de", "fr", "it"], es: ["es"], ad: ["es"],
   fr: ["fr"], mc: ["fr"], re: ["fr"], gp: ["fr"], mq: ["fr"], gf: ["fr"], yt: ["fr"], pm: ["fr"], bl: ["fr"], mf: ["fr"], nc: ["fr"], pf: ["fr"], wf: ["fr"],
-  it: ["it"], nl: ["nl"], be: ["nl", "fr"], au: [], gb: [], ie: [], in: [], cricket: [], us: ["es"]
+  it: ["it"], nl: ["nl"], be: ["nl", "fr"], au: [], nz: [], gb: [], ie: [], in: [], cricket: [], us: ["es"],
+  // Round 27: each new country's categories in its own language (Canada's also in French; Latin America's in Spanish)
+  ca: ["fr"], br: ["pt"], pt: ["pt"], latam: ["es"], mx: ["es"], ar: ["es"], co: ["es"], cl: ["es"], pe: ["es"], jp: ["ja"], kr: ["ko"], id: ["id"]
 };
 export function langsFor(deck, all) {
   if (!deck.only || !deck.added) return all;

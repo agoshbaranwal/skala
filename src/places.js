@@ -40,19 +40,29 @@
   // Where cricket is played enough for its categories (the ICC's Test countries and the West Indies' islands).
   const CRICKET = new Set("in gb ie au nz za pk lk bd af zw jm tt bb gy ag lc vc gd dm kn ky bm ai ms vg".split(" "));
 
-  // The ratings' region for a country: "in", "eu", "us", or "w" (everywhere else).
-  function regionOf(cc) { return !cc ? "w" : cc === "in" ? "in" : AMERICA.has(cc) ? "us" : EUROPE.has(cc) ? "eu" : "w"; }
+  // Round 27 (his pick, 26 Nov 2026: Australia, Brazil and Latin America, Japan, Korea, Indonesia): Spanish-speaking Latin
+  // America (not Brazil, its own region) and Australia with New Zealand.
+  const LATAM = new Set("mx gt sv hn ni cr pa cu do co ve ec pe bo cl ar uy py".split(" "));
+  const AUNZ = new Set(["au", "nz"]);
+  // The ratings' region for a country: "in", "eu", "us", "au", "br", "latam", "jp", "kr", "id", or "w" (everywhere else).
+  function regionOf(cc) {
+    if (!cc) return "w";
+    if (cc === "in" || cc === "br" || cc === "jp" || cc === "kr" || cc === "id") return cc;
+    return AMERICA.has(cc) ? "us" : EUROPE.has(cc) ? "eu" : AUNZ.has(cc) ? "au" : LATAM.has(cc) ? "latam" : "w";
+  }
   // The places a country is part of, for categories' "only" lists.
   function placesOf(cc) {
-    const out = [regionOf(cc)];
-    if (cc) out.push(cc);
+    const r = regionOf(cc), out = [r];
+    // The Round 27 regions were "everywhere else" before: they keep what was made for it (the dollar Price category...)
+    if (r !== "w" && r !== "in" && r !== "eu" && r !== "us") out.push("w");
+    if (cc && cc !== r) out.push(cc);
     if (cc && CRICKET.has(cc)) out.push("cricket");
     return out;
   }
   // Whether a category shows for these places (no "only": everywhere).
   function showsFor(deck, places) { return !deck.only || !deck.only.length || deck.only.some((p) => places.indexOf(p) >= 0); }
 
-  const api = { countryOf, countries, regionOf, placesOf, showsFor, EUROPE, CRICKET };
+  const api = { countryOf, countries, regionOf, placesOf, showsFor, EUROPE, CRICKET, LATAM };
   root.SkalaPlaces = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

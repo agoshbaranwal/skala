@@ -517,7 +517,12 @@ test("Round 26: where a player is, by country", async () => {
   assert.deepEqual(P.placesOf("gb"), ["eu", "gb", "cricket"]);
   assert.deepEqual(P.placesOf("de"), ["eu", "de"]);
   assert.deepEqual(P.placesOf("ca"), ["us", "ca"]);
-  assert.deepEqual(P.placesOf("au"), ["w", "au", "cricket"]);
+  assert.deepEqual(P.placesOf("au"), ["au", "w", "cricket"]); // Round 27: Australia and NZ a region of their own
+  assert.deepEqual(P.placesOf("nz"), ["au", "w", "nz", "cricket"]);
+  assert.deepEqual(P.placesOf("jp"), ["jp", "w"]);
+  assert.deepEqual(P.placesOf("mx"), ["latam", "w", "mx"]);
+  assert.deepEqual(P.placesOf("br"), ["br", "w"]);
+  assert.deepEqual(P.placesOf("za"), ["w", "za", "cricket"]);
   assert.deepEqual(P.placesOf(null), ["w"]);
   assert.equal(P.showsFor({ only: ["in"] }, P.placesOf("de")), false);
   assert.equal(P.showsFor({ only: ["cricket"] }, P.placesOf("gb")), true);

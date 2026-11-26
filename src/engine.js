@@ -73,7 +73,8 @@
    *        base ("seconds" | "minutes", for duration), one (suffix for exactly 1) } */
   let local = null; // set by src/i18n.js when the player's language isn't English
   function setLocale(fn) { local = fn; }
-  const SIGN = { USD: "$", EUR: "\u20AC", GBP: "\u00A3", INR: "\u20B9" };
+  // Round 27: each country's own currency, written the way its shops do (a category in it shows only there).
+  const SIGN = { USD: "$", EUR: "\u20AC", GBP: "\u00A3", INR: "\u20B9", CAD: "$", AUD: "$", MXN: "$", ARS: "$", BRL: "R$", JPY: "\u00A5", KRW: "\u20A9", IDR: "Rp", CHF: "CHF " };
   /* Rupees the way Indian price lists and papers write them (Round 26 research): full rupees below a lakh, then lakh,
    * crore and lakh crore. Outside India (api.indianMoney false), the same rupees in millions and billions. */
   function inr(v, sig) {
@@ -232,24 +233,26 @@
   }
 
   // Where a card is best known (Round 26): the regions that rate it 1 (or, without a rating, nowhere in particular).
-  const REGIONS = ["in", "eu", "us"];
+  // (Round 27: a card may also be rated for the new regions and for single countries, e.g. jp or de; those count too.)
+  const rated = (c) => Object.keys(c.kr).filter((k) => [1, 2, 3].includes(c.kr[k]));
   function homeOf(c) {
     if (!c.kr) return "";
-    const lo = Math.min(c.kr.in, c.kr.eu, c.kr.us);
-    return REGIONS.filter((r) => c.kr[r] === lo).join(",");
+    const ks = rated(c), lo = Math.min(...ks.map((k) => c.kr[k]));
+    return ks.filter((r) => c.kr[r] === lo).sort().join(",");
   }
   /* A tile a region hardly knows and another knows well isn't dealt there (Round 26, his words: "If someone opens in
    * India, they should see more Indian content and no content specific to Europe"). The build ships it as 9 in kn. */
   function notHere(c, r) {
     if (!c.kr || c.kr[r] !== 3) return false;
-    return REGIONS.some((o) => o !== r && c.kr[o] === 1);
+    return rated(c).some((o) => o !== r && c.kr[o] === 1);
   }
 
   // ---- a game ------------------------------------------------------------
 
   // How familiar a card is where the player is (Round 25): "in", "eu", "us", or "all" for the games two people share (the
   // build's kn: four digits, in · eu · us · all); anywhere else, its worldwide rating.
-  const REGION_AT = { in: 0, eu: 1, us: 2, all: 3 };
+  // Round 27: the new regions' digits come after "all", so the first four keep their places.
+  const REGION_AT = { in: 0, eu: 1, us: 2, all: 3, au: 4, br: 5, latam: 6, jp: 7, kr: 8, id: 9 };
   function knownIn(c, region) {
     const i = region ? REGION_AT[region] : undefined;
     return (i !== undefined && c.kn ? +c.kn[i] : 0) || c.known || 1;

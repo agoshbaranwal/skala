@@ -1,4 +1,4 @@
-# Round 27 (plan, not started): the design and gameplay round Round 26 owed
+# Round 27 (building since 26 Nov, after STOP 2): the design and gameplay round Round 26 owed
 
 Written 26 Nov 2026 at his ask: "Write all of it up. Detailed plan with clear instructions. Expand the scope if in
 doubt. Also check if anything else was in the scope but was missed or if anything can be added."
@@ -298,6 +298,26 @@ limit) and a notification on your turn; Party screen needs a TV page (`/tv`) tha
    play (N1 to N8) get built is his pick at STOP 2, from mockups.
 5. **The old tiles stay:** the six alcohol tiles in Year founded, "Shree Hanuman Chalisa" and the Lotus Temple (his
    "Keep all of them").
+
+## 9b. His picks at STOP 2 (26 Nov, two question batches; the canvas https://claude.ai/artifact/9E2P2HiJA5Xg5k8hdH54m4)
+
+1. **Look: C · Big Picture.** Photos lead: full-bleed photos, poster numbers (Anton) over Inter, black pills on white,
+   Rush's two cards side by side, the end screen on the winning card's photo. Light by default stays (the page is white;
+   the photo end screen is a photo, not a dark theme).
+2. **New ways to play: my call, single player only.** His words: "I don't need any new matches with other
+   people/friends. We need to bring users that play as a single player first. Once the game has a lot of people active
+   then we will work on more friend and social modes ... implement as many as you think is best - we need to focus on
+   bringing users who play this game regularly". Built: N1 Fastest Finger (his name pick), N3 Survival, N7 Groups (as a
+   way to play, not a daily), and N6 made solo ("spot the real number": the game makes the fakes). Parked until many
+   players are active: N2 Friend match, N4 Last one standing, N5 Party screen, B5, B22 to B25, B27 to B30.
+3. **No extra dailies** (World Tour daily, sports daily, Groups daily: all no). His words: "what will bring back people is
+   genuinely engaging and thrilling gameplay. The fact that the user learns something. If it is genuinely relevant for the
+   players. If the games are fun." Every piece of this round is judged by that.
+4. **Photos on category cards: yes** (reverses his 7 Nov "a category card is its name and a drawing"; the drawing stays
+   where a category has no photo). **Record per friend: yes** (B26/D1; on friend games that already exist).
+5. **Indian film stars' photos: go ahead now** (his call; he takes the personality-rights risk, no lawyer's read).
+6. **Go live:** he moves his LinkedIn post until Round 27 is live, so pictures switch on with Round 27's release rather
+   than on 2 Dec.
 
 ## 10. Order and size
 

@@ -50,7 +50,10 @@ const allDecks = index.decks.map((d) => JSON.parse(fs.readFileSync("decks/" + d.
 // The others keep the deck's share of Easy, Medium and Hard cards. A deck made for some places (only) ranks its shared
 // games by those places' ratings; any other deck's shared games deal another region's own cards only on Hard.
 const REGIONS = ["in", "eu", "us"];
-const PLACE_REGION = (code) => (code === "in" || code === "eu" || code === "us" ? code : code === "cricket" || code === "w" ? null : P.regionOf(code) === "w" ? null : P.regionOf(code));
+// Round 27: more regions, their digits after "all" (kn: in · eu · us · all · au · br · latam · jp · kr · id). A card nobody
+// rated for one of them counts with its worldwide rating there.
+const MORE = ["au", "br", "latam", "jp", "kr", "id"];
+const PLACE_REGION = (code) => (REGIONS.includes(code) || MORE.includes(code) ? code : code === "cricket" || code === "w" ? null : P.regionOf(code) === "w" ? null : P.regionOf(code));
 for (const d of allDecks) {
   if (!d.cards.some((c) => c.kr)) continue;
   const kOf = (c) => c.known || 1;
@@ -60,14 +63,16 @@ for (const d of allDecks) {
     const order = live.map((c, i) => ({ c: c, i: i, s: score(c) })).sort((a, b) => a.s - b.s || kOf(a.c) - kOf(b.c) || a.i - b.i);
     const t = new Map(); order.forEach((x, j) => t.set(x.c, j < m1 ? 1 : j < m1 + m2 ? 2 : 3)); return t;
   };
+  const rk = (c, r) => (c.kr && [1, 2, 3].includes(c.kr[r]) ? c.kr[r] : kOf(c));
   const per = REGIONS.map((r) => tiers((c) => (c.kr ? c.kr[r] : kOf(c)), (c) => !E.notHere(c, r)));
+  const more = MORE.map((r) => tiers((c) => rk(c, r), (c) => !E.notHere(c, r)));
   const homes = [...new Set((d.only || []).map(PLACE_REGION).filter(Boolean))];
   const all = homes.length
-    ? tiers((c) => (c.kr ? Math.min(...homes.map((r) => c.kr[r])) : kOf(c)), () => true)
+    ? tiers((c) => (c.kr ? Math.min(...homes.map((r) => rk(c, r))) : kOf(c)), () => true)
     : tiers((c) => (c.kr ? (REGIONS.some((r) => E.notHere(c, r)) ? 4 : Math.max(c.kr.in, c.kr.eu, c.kr.us)) : kOf(c)), () => true);
-  d.fam = Object.fromEntries(REGIONS.map((r) => [r, Math.round((100 * d.cards.filter((c) => (c.kr ? c.kr[r] : kOf(c)) === 1).length) / n)]));
+  d.fam = Object.fromEntries(REGIONS.concat(MORE).map((r) => [r, Math.round((100 * d.cards.filter((c) => rk(c, r) === 1).length) / n)]));
   d.cards.forEach((c) => {
-    c.kn = per.map((t) => t.get(c) || 9).join("") + (REGIONS.some((r) => E.notHere(c, r)) && !homes.length ? 3 : all.get(c));
+    c.kn = per.map((t) => t.get(c) || 9).join("") + (REGIONS.some((r) => E.notHere(c, r)) && !homes.length ? 3 : all.get(c)) + more.map((t) => t.get(c) || 9).join("");
     delete c.kr; delete c.calc;
   });
 }
