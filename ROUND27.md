@@ -375,3 +375,16 @@ limit) and a notification on your turn; Party screen needs a TV page (`/tv`) tha
   B19 (low value next to the rest), E1 (loading only your places' categories: a loading change too risky this round;
   decks.json is 600 KB zipped), E2/E6 (no iPhone build here; pictures stay on the website). D1 already exists for rooms
   (Friends and the two-player end); challenge links carry no name, so no record per friend there.
+- **Translations (r27):** every language translated and second-read by a different reader (docs/translation/BRIEF-R27.md,
+  BRIEF-R27-SECOND-READ.md): Chinese 7 fixes, Indonesian 42, Russian 29, Japanese 7, Turkish 6, Italian 36, German 19, Dutch
+  30, Korean 21, Portuguese 42, Hindi 21 (Spanish and French last). **Hindi is new** (E5): the whole interface, every
+  category's own words and sentences, ordinals said its way; tiles keep their English names (the to-do skips them for
+  "hi"). Fastest Finger in each language: the local name of the Millionaire round where one exists (German
+  "Auswahlrunde", Japanese 早押し並べ替え), else a plain local name (Chinese 拼手速, Russian «Кто быстрее», Korean 스피드 줄
+  세우기) or "Fastest Finger". Found by translators and fixed in English: brandsnl holds Belgian brands ("Brands from the
+  Netherlands and Belgium"); Iguazu is about 275 waterfalls (the Foz do Iguaçu page's 257 is a typo).
+- **Fairness kept for challenge links:** Rush's practice picks draw their own numbers and start after the third pair;
+  winner stays and the easier start travel in the link (`ws=1`, `ez=1`), so a friend gets the same start.
+- **Colours:** no two categories share a window colour in any region (checked for 20 places); every new category has
+  its sibling's drawing. **Pictures:** 2,987 merged; a second helper (worktree rankup-pics2, branch pics2) is adding the
+  new categories' pictures.
