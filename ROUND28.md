@@ -207,3 +207,13 @@ appear at once (no count-up in Rush); count-ups only in Fastest Finger, Spot and
 5. **Simulations:** sweep (all languages x widths), fitlangs, the audit rerun (tools/audit.py, both passes) looked at
    screen by screen against his sentences.
 6. **Deploy** to the live site for him to play (launch itself waits: LAUNCH.md), memory, the report with before/after.
+- **27 Nov, content and checks:** five people categories merged (from the helper's branch); **29 categories cut** (his
+  pick: film, TV and song categories without a legal photo, plus water footprint, preparation time, melting point,
+  depth, horsepower, Pokémon, how long it lasts): 130 -> 106; Games is no longer a topic; Film and TV = film stars' birth
+  years + first Oscar win; Music = Spotify followers, monthly listeners, bands by year, K-pop debut. Christmas's puzzle
+  is First Oscar win; topic lines "Stars, Oscars", "Spotify, bands, K-pop". No category has YouTube videos any more (all
+  song categories went), so "Play the video" is dormant. Tests moved to living categories (Box office -> Instagram
+  followers, etc.); round27_modes rewritten for the new ways (22 checks); a **round28** part (logo off the home,
+  History's call titles, the demo once, glued numbers: 6 checks); 9 planted mistakes retired with reasons (their
+  behaviour changed on purpose), 10 new ones added.
+- **Restyle helper running** (own worktree): A's pages + B's game pieces on every screen, phone and computer.

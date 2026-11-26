@@ -4129,13 +4129,52 @@ def round27_more():
         check(size[0] >= 200 and size[1] >= 200, "  at least 200 by 200, as YouTube asks %s" % size)
         check(bool(text_of(c, ".ru-ytcredit")), "  the channel named under it")
 
-PARTS = {"round27_look": round27_look, "round27_modes": round27_modes, "round27_rush": round27_rush, "round27_more": round27_more, "round26_pics": round26_pics, "round26_game": round26_game, "round26_rush": round26_rush, "round26_places": round26_places, "round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "round21": round21, "round22": round22, "round23": round23, "round24": round24, "round25": round25, "round26": round26, "contrast": contrast, "every_count": every_count}
+def round28():
+    """Round 28, his review (27 Nov 2026): the logo whole on every page, History's calls named by their event, the first-time
+    demo once per way, a number never parted from its hyphenated word."""
+    with Chrome(1440, 900) as c:
+        c.resize(1440, 900, dpr=1); fresh(c, extra={"cookies": False}); wait_state(c, "home")
+        c.eval("document.querySelector('.ru-tab[data-tab=learned]').click(); return 1"); time.sleep(0.5)
+        fills = c.eval("const l = document.querySelector('.ru-railbrand .ru-logo'); return l ? [getComputedStyle(l.querySelector('.bg')).fill, getComputedStyle(l.querySelector('.tp')).fill] : null")
+        check(fills == ["rgb(75, 47, 208)", "rgb(255, 255, 255)"], "the logo off the home: the purple tile with white bars %s" % fills)
+    with phone() as c:
+        now_ms = int(time.time() * 1000)
+        fresh(c, extra={"cookies": False, "history": [{"t": now_ms - 6e4, "m": "call", "q": "IPL 2027: who finishes highest in the league?", "cc": "c1", "pts": 3, "most": 5},
+                                                         {"t": now_ms - 7e4, "m": "call", "q": "Which film makes the most on its opening weekend?", "cc": "c2"}]})
+        c.eval("document.querySelector('.ru-tab[data-tab=learned]').click(); return 1"); time.sleep(0.6)
+        titles = c.eval("return [...document.querySelectorAll('.ru-hgame')].map(g => g.querySelector('b').textContent)")
+        check(titles[:2] == ["IPL 2027", "Call it"], "History names a call by its event, never its whole question %s" % titles[:2])
+    with phone() as c:
+        fresh(c, extra={"cookies": False}); wait_state(c, "home")
+        c.eval("['fastest','survival','groups'].forEach((w) => localStorage.removeItem('rankup:rankup:coach:demo:' + w)); return 1")
+        c.eval(go_js("height", "groups", "easy")); time.sleep(0.8)
+        check(c.eval("return !!document.querySelector('.ru-demo [data-act=demo-play]')"), "a first Spot opens on its short demo, with Play")
+        c.eval("document.querySelector('.ru-demo [data-act=demo-play]').click(); return 1"); time.sleep(0.9)
+        check(ru_state(c) == "groups" and not c.eval("return !!document.querySelector('.ru-demo')"), "  Play starts the game (%s)" % ru_state(c))
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.5)
+        c.eval(go_js("height", "groups", "easy")); time.sleep(0.8)
+        check(not c.eval("return !!document.querySelector('.ru-demo')"), "  and the second time it doesn't show")
+        words = c.eval("return window.TriviwI18n.t('Your {n}-day streak is waiting', { n: 12 })")
+        check("12\u2011day" in words, "a number keeps its hyphenated word on one line (%r)" % words)
+
+PARTS = {"round28": round28, "round27_look": round27_look, "round27_modes": round27_modes, "round27_rush": round27_rush, "round27_more": round27_more, "round26_pics": round26_pics, "round26_game": round26_game, "round26_rush": round26_rush, "round26_places": round26_places, "round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "round21": round21, "round22": round22, "round23": round23, "round24": round24, "round25": round25, "round26": round26, "contrast": contrast, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
 JS = os.path.join(REPO, "dist", "rankup.js")
 CSS = os.path.join(REPO, "dist", "rankup.css")
 FAULTS = [
+    # Round 28
+    ("Fastest Finger starts the clock before the four are read", JS, "waitT = setTimeout(() => startClock(), (this.reduce ? 0 : 700) + FF_WAIT);", "startClock();", "round27_modes"),
+    ("Spot's Check works with nothing picked", JS, 'text: tx("Check"), disabled: true, onclick: () => check() }))', 'text: tx("Check"), disabled: false, onclick: () => check() }))', "round27_modes"),
+    ("the Quiz shows its answers with the question", JS, "      }, this.reduce ? 0 : READ_MS);", "      }, 0);", "round27_modes"),
+    ("the Quiz prints null under an answer", JS, "        if (sheet) T._.refill(sheet,", "        if (sheet) sheet.replaceChildren(", "round27_modes"),
+    ("Survival moves on after a miss without the fact", JS, "      if (surv && !ok && lives > 0) {", "      if (false) {", "round27_modes"),
+    ("today's puzzle offers two ways again", JS, "    const wayKeys = Object.keys(WAYS);", "    const wayKeys = so && so.daily ? [\"rush\", \"classic\"] : Object.keys(WAYS);", "round27_modes"),
+    ("History titles a call with its whole question", JS, 'return at > 2 && at < 40 ? q.slice(0, at).trim() : tx("Call it"); }', 'return q || tx("Call it"); }', "round28"),
+    ("the logo's bars vanish off the home", CSS, ".ru-logo .bg { fill: #4B2FD0; } .ru-logo .tp { fill: #FFFFFF; }", ".ru-logo .bg { fill: #FFFFFF; } .ru-logo .tp { fill: #FFFFFF; }", "round28"),
+    ("a first-timer gets no demo", JS, 'if (DEMO[w] && this.coachDue("demo:" + w) && !(o && o.again))', 'if (false)', "round28"),
+    ("a number and its word break apart again", JS, 'const glue = (t) => t.replace(/(\\d)-(?=\\p{L})/gu, "$1\\u2011");', "const glue = (t) => t;", "round28"),
     # Round 27
     ("the friend room offers every way to play", JS, '["rush", "classic"].map((k) => [k, WAYS[k].name])', 'Object.keys(WAYS).map((k) => [k, WAYS[k].name])', "round23"),
     ("Rush's cards stacked again", CSS, ".ru-x-tot .ru-x-pair { flex: 0 0 auto; flex-direction: row;", ".ru-x-tot .ru-x-pair { flex: 0 0 auto; flex-direction: column;", "round27_look"),
@@ -4145,12 +4184,12 @@ FAULTS = [
     ("Rank zigzags again", JS, "if (this.bigPicture) { this.tileW = Math.min(W - 28, 560); this.off = 0; }", "if (false) { this.tileW = Math.min(W - 28, 560); this.off = 0; }", "round27_look"),
     ("no cover photo on category cards", JS, "win(dk.id, 64), this.coverOf(dk),", "win(dk.id, 64), null,", "round27_look"),
     ("today's tiles stacked", CSS, ".ru .ru-tfan { height: auto; display: grid;", ".ru .ru-tfan { height: auto; display: block;", "round27_look"),
-    ("today's puzzle offers every way", JS, 'const wayKeys = so && so.daily ? ["rush", "classic"] : Object.keys(WAYS);', "const wayKeys = Object.keys(WAYS);", "round27_modes"),
+    # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("today's puzzle offers every way", JS, 'const wayKeys = so && so.daily ? ["rush", "classic"] : Object.keys(WAYS);', "const wayKeys = Object.keys(WAYS);", "round27_modes"),
     ("Survival shows a clock", JS, "const clock = () => surv ? hearts() : h(", "const clock = () => false ? hearts() : h(", "round27_modes"),
     ("a miss in Survival costs no heart", JS, "if (surv) { lives--;", "if (surv) { lives -= 0;", "round27_modes"),
-    ("Fastest Finger locks with fewer than four", JS, "if (lock) lock.disabled = order.length < 4;", "if (lock) lock.disabled = false;", "round27_modes"),
-    ("Groups forgives a wrong four", JS, "        mistakes++;", "        mistakes += 0;", "round27_modes"),
-    ("Real or fake marks every number real", JS, '"data-real": x === q.c ? "1" : null', '"data-real": "1"', "round27_modes"),
+    # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("Fastest Finger locks with fewer than four", JS, "if (lock) lock.disabled = order.length < 4;", "if (lock) lock.disabled = false;", "round27_modes"),
+    # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("Groups forgives a wrong four", JS, "        mistakes++;", "        mistakes += 0;", "round27_modes"),
+    # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("Real or fake marks every number real", JS, '"data-real": x === q.c ? "1" : null', '"data-real": "1"', "round27_modes"),
     ("the winner never stays", JS, 'stays = (alone && lvl === "easy" && !surv) || (!!o.ws && !o.daily && !o.room);', "stays = false;", "round27_rush"),
     ("no race against your best", JS, "if (ghost && ghost[right - 1] !== undefined) {", "if (false) {", "round27_rush"),
     ("no medal track in Rush", JS, "const track = alone && !surv && deck0 ? this.rushTrack(", "const track = false ? this.rushTrack(", "round27_rush"),
@@ -4170,7 +4209,7 @@ FAULTS = [
     ("today's card loses its shape when its tiles haven't come", JS, "(peek.length === 3 ? peek : [null, null, null])", "peek", "round19"),
     ("an event's calls count as friends' calls on the dashboard", "sqlfn", ("create or replace function public.counts", "where p.at >= since and p.dev <> c.maker_dev and c.kind <> 'event'", "20261113000003_dashboard_events.sql"), "where p.at >= since and p.dev <> c.maker_dev", "counts"),
     ("Rush gives 2 seconds for 3 right again", JS, "RUSH_RUN = 3, RUSH_BONUS = 3;", "RUSH_RUN = 3, RUSH_BONUS = 2;", "rush"),
-    ("Rank sits above Rush again", JS, 'const wayKeys = so && so.daily ? ["rush", "classic"] : Object.keys(WAYS);', 'const wayKeys = so && so.daily ? ["classic", "rush"] : Object.keys(WAYS).reverse();', "ways"),
+    # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("Rank sits above Rush again", JS, 'const wayKeys = so && so.daily ? ["rush", "classic"] : Object.keys(WAYS);', 'const wayKeys = so && so.daily ? ["classic", "rush"] : Object.keys(WAYS).reverse();', "ways"),
     ("a new player starts on Classic again", JS, 'const w = this.st.get("way", "rush");', 'const w = this.st.get("way", "classic");', "round23"),
     ("Keep going is gone after today's Classic", JS, 'mode === "daily" && !this.daily.past ? this.keepGoing("classic", deck) : null,', "null,", "round19"),
     ("Keep going is gone after today's Rush", JS, 'o.keep && this.keepGoing ? this.keepGoing("rush", o.keep) : null,', "null,", "round19"),
@@ -4188,7 +4227,7 @@ FAULTS = [
     ("the tab is called Learned again", JS, 'tab("learned", tx("History@@tab"), PATH.history,', 'tab("learned", tx("Learned"), PATH.book,', "history"),
     ("History keeps no games", JS, 'try { this.st.set("history", [Object.assign({ t: Date.now() }, x)].concat(this.history()).slice(0, HIST_MAX)); }', 'try { }', "history"),
     ("the friend sheet has no way back to Play", JS, 'head(tx("Play with friends"), o.back ? () => { close(); o.back(); } : null)', 'head(tx("Play with friends"))', "history"),
-    ("the home's heading is Put things in order again", JS, 'h("h2", { class: "ru-home-title", text: tx("Today\'s puzzle") })', 'h("h2", { class: "ru-home-title", text: tx("Put things in order") })', "ways"),
+    # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("the home's heading is Put things in order again", JS, 'h("h2", { class: "ru-home-title", text: tx("Today\'s puzzle") })', 'h("h2", { class: "ru-home-title", text: tx("Put things in order") })', "ways"),
     ("the medal box shows more than one row of icons", JS, "const row = seen.concat(rest).slice(0, 5).map(", "const row = seen.concat(rest).slice(0, 12).map(", "coach"),
     ("World Tour's score is back on You", JS, 'best(wayName("classic"), this.bestFor(lv), tx("in a row")), best(tx("Rush")', 'best(wayName("classic"), this.bestFor(lv), tx("in a row")), best(tx("World Tour"), this.tourBest(lv), tx("tiles right")), best(tx("Rush")', "coach"),
     ("the first game teaches nothing", JS, "if (!this.moves.length) this.coachClassic();", "", "coach"),
@@ -4279,15 +4318,15 @@ FAULTS = [
     ("the other mode is gone from the end of a game", JS, '    if (!deck || deck.id === "all") return null;\n    // Round 27: after a new way to play', '    if (deck) return null;\n    // Round 27: after a new way to play', "round21"),
     ("a report never reaches the server", JS, 'const r = await this.cloud.rpc("report_content", { kind: kind, code: code, reason: reason, dev: this.dev() });', 'const r = { ok: true };', "round21"),
     ("the share line drops the streak", JS, 'streakN >= 2 ? "\\ud83d\\udd25 " + tx("{n}-day streak", { n: streakN }) : ""', '""', "round21"),
-    ("the unfinished game counts its tiles again", JS, 'h("div", { class: "tx" }, h("span", { class: "k", text: tx("Your game") }), h("b", { text: words })),', 'h("div", { class: "tx" }, h("span", { class: "k", text: tx("Your game") }), h("b", { text: words }), h("small", { text: c.moves.length + " placed" })),', "round21"),
+    # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("the unfinished game counts its tiles again", JS, 'h("div", { class: "tx" }, h("span", { class: "k", text: tx("Your game") }), h("b", { text: words })),', 'h("div", { class: "tx" }, h("span", { class: "k", text: tx("Your game") }), h("b", { text: words }), h("small", { text: c.moves.length + " placed" })),', "round21"),
     ("the moon is a thin outline again", JS, ': [s("path", { d: MOON, fill: "currentColor" })];', ': [s("path", { d: MOON, fill: "none", stroke: "currentColor", "stroke-width": 2.4 })];', "round21"),
     ("event days are forgotten", JS, '    return ev || pool[Math.floor(rng(hash("rankup:" + day))() * pool.length)];', '    return pool[Math.floor(rng(hash("rankup:" + day))() * pool.length)];', "round21"),
     ("the save card offers Google before Google is set up", JS, "if (!this.cloud || (!this.cloud.session() && !this.googleOn())) return null;", "if (!this.cloud) return null;", "round21"),
     ("a stranger sees who is in a room", "sqlfn", ("create or replace function public.friends_now", "join friends f using (dev)", "20261114000000_round21_presence.sql"), "", "round21"),
     # Round 23.
     ("the sheet opens on the way last picked, not Rush", JS, 'let way = "rush", lvl = this.level(), close;', 'let way = this.way(), lvl = this.level(), close;', "round23"),
-    ("Rank loses its New", JS, 'const fresh = (k) => k === "classic" || (WAYS[k] && WAYS[k].fresh && WAYS[k].fresh());', 'const fresh = (k) => false;', "round23"),
-    ("Play with a friend opens on the way last picked", JS, 'const c = { mode: o.mode || "rush",', 'const c = { mode: o.mode || this.way(),', "round23"),
+    # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("Rank loses its New", JS, 'const fresh = (k) => k === "classic" || (WAYS[k] && WAYS[k].fresh && WAYS[k].fresh());', 'const fresh = (k) => false;', "round23"),
+    # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("Play with a friend opens on the way last picked", JS, 'const c = { mode: o.mode || "rush",', 'const c = { mode: o.mode || this.way(),', "round23"),
     ("Rank is called Classic again", JS, 'get name() { return tx("Rank"); }', 'get name() { return tx("Classic"); }', "round23"),
     ("Review is gone from the Rank end", JS, '          button("", tx("Review"), "review", () => this.review(this.history()[0], "end")),', '          button("", tx("See path"), "path", () => this.seePath(dim)),', "round23"),
     ("Review is gone from the Rush end", JS, 'o.review ? button("", tx("Review"), "review", o.review) : null', 'null', "round23"),
