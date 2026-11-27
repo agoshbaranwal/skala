@@ -1,0 +1,658 @@
+{
+ "id": "tourism",
+ "name": "Tourist arrivals",
+ "group": "World",
+ "property": "Visitors a year",
+ "top": "Most visitors",
+ "bottom": "Fewest visitors",
+ "format": {
+  "sig": 3
+ },
+ "cards": [
+  {
+   "id": "tourism-1",
+   "label": "France",
+   "detail": "Home of the Eiffel Tower and the Riviera",
+   "value": 90914000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Paris's Louvre is the most-visited museum in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Louvre"
+  },
+  {
+   "id": "tourism-2",
+   "label": "Spain",
+   "detail": "Sunny beaches, flamenco and tapas",
+   "value": 83509000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Work on Barcelona's Sagrada Família began in 1882",
+   "factSource": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia"
+  },
+  {
+   "id": "tourism-3",
+   "label": "United States",
+   "detail": "From New York to the Grand Canyon",
+   "value": 79442000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Florida's Walt Disney World is the most-visited holiday resort on Earth",
+   "factSource": "https://en.wikipedia.org/wiki/Walt_Disney_World",
+   "as": "the United States"
+  },
+  {
+   "id": "tourism-4",
+   "label": "China",
+   "detail": "Home of the Forbidden City and giant pandas",
+   "value": 65725000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "With all its branches, the Great Wall spans over 21,000 km",
+   "factSource": "https://en.wikipedia.org/wiki/Great_Wall_of_China"
+  },
+  {
+   "id": "tourism-5",
+   "label": "Italy",
+   "detail": "Rome, Venice and the Leaning Tower of Pisa",
+   "value": 64513000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Italy has more UNESCO World Heritage Sites than any other country",
+   "factSource": "https://en.wikipedia.org/wiki/Tourism_in_Italy"
+  },
+  {
+   "id": "tourism-6",
+   "label": "Turkey",
+   "detail": "Hot-air balloons over Cappadocia",
+   "value": 51192000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Istanbul sits on two continents, Europe and Asia",
+   "factSource": "https://en.wikipedia.org/wiki/Istanbul"
+  },
+  {
+   "id": "tourism-7",
+   "label": "Mexico",
+   "detail": "Tacos, mariachi and Caribbean beaches",
+   "value": 45024000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Chichén Itzá's pyramid was voted one of the New Seven Wonders",
+   "factSource": "https://en.wikipedia.org/wiki/Chichen_Itza"
+  },
+  {
+   "id": "tourism-8",
+   "label": "Thailand",
+   "detail": "Temples, islands and street food",
+   "value": 39916000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Bangkok's full ceremonial name has 168 letters",
+   "factSource": "https://en.wikipedia.org/wiki/Bangkok"
+  },
+  {
+   "id": "tourism-9",
+   "label": "Germany",
+   "detail": "Castles, the Black Forest and Berlin",
+   "value": 39563000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Munich's Oktoberfest draws around seven million visitors a year",
+   "factSource": "https://en.wikipedia.org/wiki/Oktoberfest"
+  },
+  {
+   "id": "tourism-10",
+   "label": "United Kingdom",
+   "detail": "London, Scottish lochs and Stonehenge",
+   "value": 39418000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Strictly, Big Ben is the name of the great bell inside the tower",
+   "factSource": "https://en.wikipedia.org/wiki/Big_Ben",
+   "as": "the United Kingdom"
+  },
+  {
+   "id": "tourism-11",
+   "label": "Austria",
+   "detail": "Alpine skiing and the music of Mozart",
+   "value": 31884000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Vienna's Schönbrunn Zoo, from 1752, is the oldest zoo still running",
+   "factSource": "https://en.wikipedia.org/wiki/Sch%C3%B6nbrunn_Zoo"
+  },
+  {
+   "id": "tourism-12",
+   "label": "Greece",
+   "detail": "Ancient ruins, olives and the Acropolis",
+   "value": 31348400,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Greece has thousands of islands, but only 227 are inhabited",
+   "factSource": "https://en.wikipedia.org/wiki/Greece"
+  },
+  {
+   "id": "tourism-13",
+   "label": "Canada",
+   "detail": "Rocky Mountains and Niagara Falls",
+   "value": 22145000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Canada has the longest coastline of any country",
+   "factSource": "https://en.wikipedia.org/wiki/Canada"
+  },
+  {
+   "id": "tourism-14",
+   "label": "Netherlands",
+   "detail": "Canals, windmills and tulips",
+   "value": 20129000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Keukenhof garden plants about seven million flower bulbs a year",
+   "factSource": "https://en.wikipedia.org/wiki/Keukenhof",
+   "as": "the Netherlands"
+  },
+  {
+   "id": "tourism-15",
+   "label": "India",
+   "detail": "From the Himalayas to the beaches of Goa",
+   "value": 17754000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "The Taj Mahal attracts more than five million visitors a year",
+   "factSource": "https://en.wikipedia.org/wiki/Taj_Mahal"
+  },
+  {
+   "id": "tourism-16",
+   "label": "Saudi Arabia",
+   "detail": "Home of Mecca and Medina",
+   "value": 17526000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Saudi Arabia only began offering tourist visas in 2019",
+   "factSource": "https://en.wikipedia.org/wiki/Tourism_in_Saudi_Arabia"
+  },
+  {
+   "id": "tourism-17",
+   "label": "Egypt",
+   "detail": "Pyramids, the Nile and the Red Sea",
+   "value": 12876000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "The Great Pyramid was the tallest human-made structure for over 3,700 years",
+   "factSource": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+  },
+  {
+   "id": "tourism-18",
+   "label": "Indonesia",
+   "detail": "Home of Bali and Komodo dragons",
+   "value": 15455000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "It is made up of between 13,000 and 17,000 islands",
+   "factSource": "https://en.wikipedia.org/wiki/Indonesia"
+  },
+  {
+   "id": "tourism-19",
+   "label": "Singapore",
+   "detail": "City-state of gardens and skyscrapers",
+   "value": 15119000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Changi Airport's Jewel has the world's tallest indoor waterfall",
+   "factSource": "https://en.wikipedia.org/wiki/Jewel_Changi_Airport"
+  },
+  {
+   "id": "tourism-20",
+   "label": "Switzerland",
+   "detail": "Alps, chocolate and watches",
+   "value": 11818000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "It has four language regions: German, French, Italian and Romansh",
+   "factSource": "https://en.wikipedia.org/wiki/Switzerland"
+  },
+  {
+   "id": "tourism-21",
+   "label": "South Africa",
+   "detail": "Safaris and Table Mountain",
+   "value": 10227500,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "South Africa has three capital cities",
+   "factSource": "https://en.wikipedia.org/wiki/South_Africa"
+  },
+  {
+   "id": "tourism-22",
+   "label": "Brazil",
+   "detail": "Carnival, football and the Amazon",
+   "value": 6353000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Rio's Christ the Redeemer has arms stretching 28 m wide",
+   "factSource": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)"
+  },
+  {
+   "id": "tourism-23",
+   "label": "Argentina",
+   "detail": "Tango, steak and Patagonia",
+   "value": 7399000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Iguazú Falls on its border has 275 separate drops",
+   "factSource": "https://en.wikipedia.org/wiki/Iguazu_Falls"
+  },
+  {
+   "id": "tourism-24",
+   "label": "New Zealand",
+   "detail": "Fjords, mountains and Māori culture",
+   "value": 3702000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "The Lord of the Rings films were shot in New Zealand",
+   "factSource": "https://en.wikipedia.org/wiki/Tourism_in_New_Zealand"
+  },
+  {
+   "id": "tourism-25",
+   "label": "Monaco",
+   "detail": "Casinos and a Formula 1 street race",
+   "value": 363000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "Monaco is the most densely populated country in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Monaco"
+  },
+  {
+   "id": "tourism-26",
+   "label": "Nigeria",
+   "detail": "Africa's most populous country",
+   "value": 2005000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 1,
+   "fact": "At its peak, Nollywood made more films a year than Hollywood",
+   "factSource": "https://en.wikipedia.org/wiki/Cinema_of_Nigeria"
+  },
+  {
+   "id": "tourism-27",
+   "label": "Hong Kong",
+   "detail": "Harbour city on China's south coast",
+   "value": 23752000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "Hong Kong has more skyscrapers than any other city",
+   "factSource": "https://en.wikipedia.org/wiki/Hong_Kong"
+  },
+  {
+   "id": "tourism-28",
+   "label": "Malaysia",
+   "detail": "Rainforests, islands and Kuala Lumpur",
+   "value": 26101000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "The Petronas Towers were the world's tallest buildings from 1998 to 2004",
+   "factSource": "https://en.wikipedia.org/wiki/Petronas_Towers"
+  },
+  {
+   "id": "tourism-29",
+   "label": "Poland",
+   "detail": "Kraków's old town and the Baltic coast",
+   "value": 21158000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "The Wieliczka salt mine has chapels and statues carved from salt",
+   "factSource": "https://en.wikipedia.org/wiki/Wieliczka_Salt_Mine"
+  },
+  {
+   "id": "tourism-30",
+   "label": "Croatia",
+   "detail": "Adriatic coastline and walled towns",
+   "value": 17353000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "Dubrovnik's walls stood in for King's Landing in Game of Thrones",
+   "factSource": "https://en.wikipedia.org/wiki/Dubrovnik"
+  },
+  {
+   "id": "tourism-31",
+   "label": "Denmark",
+   "detail": "Home of Lego and Copenhagen",
+   "value": 14725000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "Denmark has the two oldest amusement parks still running",
+   "factSource": "https://en.wikipedia.org/wiki/Tivoli_Gardens"
+  },
+  {
+   "id": "tourism-32",
+   "label": "Ireland",
+   "detail": "Green hills, pubs and Dublin",
+   "value": 10951000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "Dublin's Guinness Storehouse has had over 20 million visitors since 2000",
+   "factSource": "https://en.wikipedia.org/wiki/Guinness_Storehouse"
+  },
+  {
+   "id": "tourism-33",
+   "label": "Sweden",
+   "detail": "Stockholm, forests and the Northern Lights",
+   "value": 7616000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "Its Icehotel is rebuilt from snow and ice every year",
+   "factSource": "https://en.wikipedia.org/wiki/Icehotel_(Jukkasj%C3%A4rvi)"
+  },
+  {
+   "id": "tourism-34",
+   "label": "Cambodia",
+   "detail": "Southeast Asian kingdom on the Mekong",
+   "value": 6611000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "Angkor Wat, the largest religious complex on Earth, is on its flag",
+   "factSource": "https://en.wikipedia.org/wiki/Angkor_Wat"
+  },
+  {
+   "id": "tourism-35",
+   "label": "Jordan",
+   "detail": "Desert kingdom by the Dead Sea",
+   "value": 4488400,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "Petra is called the Rose City for the colour of its carved stone",
+   "factSource": "https://en.wikipedia.org/wiki/Petra"
+  },
+  {
+   "id": "tourism-36",
+   "label": "Dominican Republic",
+   "detail": "Caribbean beaches of Punta Cana",
+   "value": 6446000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "Santo Domingo is the oldest European city in the Americas",
+   "factSource": "https://en.wikipedia.org/wiki/Santo_Domingo",
+   "as": "the Dominican Republic"
+  },
+  {
+   "id": "tourism-37",
+   "label": "Cuba",
+   "detail": "Havana, cigars and salsa",
+   "value": 4263000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "Cuba is the largest island in the Caribbean",
+   "factSource": "https://en.wikipedia.org/wiki/Cuba"
+  },
+  {
+   "id": "tourism-38",
+   "label": "Peru",
+   "detail": "Inca ruins high in the Andes",
+   "value": 4372000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "Machu Picchu sits on a ridge about 2,430 m above sea level",
+   "factSource": "https://en.wikipedia.org/wiki/Machu_Picchu"
+  },
+  {
+   "id": "tourism-39",
+   "label": "Colombia",
+   "detail": "Coffee country of the Andes",
+   "value": 4169000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "Colombia has more bird species than any other country",
+   "factSource": "https://en.wikipedia.org/wiki/Colombia"
+  },
+  {
+   "id": "tourism-40",
+   "label": "Iceland",
+   "detail": "Volcanoes, geysers and the Northern Lights",
+   "value": 2013000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "It is the only NATO member with no standing army",
+   "factSource": "https://en.wikipedia.org/wiki/Iceland"
+  },
+  {
+   "id": "tourism-41",
+   "label": "Maldives",
+   "detail": "Coral islands in the Indian Ocean",
+   "value": 1703000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "The Maldives is the lowest-lying country in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Maldives",
+   "as": "the Maldives"
+  },
+  {
+   "id": "tourism-42",
+   "label": "Nepal",
+   "detail": "Himalayan country, home of Everest",
+   "value": 1197000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "Nepal has eight of the world's ten highest mountains",
+   "factSource": "https://en.wikipedia.org/wiki/Nepal"
+  },
+  {
+   "id": "tourism-43",
+   "label": "Kuwait",
+   "detail": "Small oil-rich state at the top of the Gulf",
+   "value": 153000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "The Kuwaiti dinar is worth more per unit than any other currency",
+   "factSource": "https://en.wikipedia.org/wiki/Kuwaiti_dinar"
+  },
+  {
+   "id": "tourism-44",
+   "label": "Bangladesh",
+   "detail": "River delta country next to India",
+   "value": 323000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "Cox's Bazar Beach runs for 120 km, Asia's longest natural sea beach",
+   "factSource": "https://en.wikipedia.org/wiki/Cox's_Bazar_Beach"
+  },
+  {
+   "id": "tourism-45",
+   "label": "Madagascar",
+   "detail": "Huge island off Africa, home of lemurs",
+   "value": 384000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "Over 90% of its wildlife is found nowhere else on Earth",
+   "factSource": "https://en.wikipedia.org/wiki/Madagascar"
+  },
+  {
+   "id": "tourism-46",
+   "label": "Ethiopia",
+   "detail": "Highland country in East Africa",
+   "value": 812000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "Its calendar runs seven or eight years behind the usual one",
+   "factSource": "https://en.wikipedia.org/wiki/Ethiopian_calendar"
+  },
+  {
+   "id": "tourism-47",
+   "label": "Bhutan",
+   "detail": "Himalayan kingdom of mountain monasteries",
+   "value": 316000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "Its forests soak up more carbon than the country gives off",
+   "factSource": "https://en.wikipedia.org/wiki/Bhutan"
+  },
+  {
+   "id": "tourism-48",
+   "label": "Fiji",
+   "detail": "Tropical islands in the South Pacific",
+   "value": 894000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 2,
+   "fact": "It has more than 330 islands, about 110 of them lived on",
+   "factSource": "https://en.wikipedia.org/wiki/Fiji"
+  },
+  {
+   "id": "tourism-49",
+   "label": "Andorra",
+   "detail": "Tiny mountain state between France and Spain",
+   "value": 3090000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 3,
+   "fact": "One of its two heads of state is the president of France",
+   "factSource": "https://en.wikipedia.org/wiki/Andorra"
+  },
+  {
+   "id": "tourism-50",
+   "label": "San Marino",
+   "detail": "Hilltop microstate surrounded by Italy",
+   "value": 111000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 3,
+   "fact": "It claims to be the world's oldest republic, founded in AD 301",
+   "factSource": "https://en.wikipedia.org/wiki/San_Marino"
+  },
+  {
+   "id": "tourism-51",
+   "label": "Liechtenstein",
+   "detail": "Alpine principality by Switzerland and Austria",
+   "value": 98100,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 3,
+   "fact": "One of only two doubly landlocked countries, with Uzbekistan",
+   "factSource": "https://en.wikipedia.org/wiki/Liechtenstein"
+  },
+  {
+   "id": "tourism-52",
+   "label": "Laos",
+   "detail": "Mountain country on the Mekong",
+   "value": 4384000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 3,
+   "fact": "Laos is the only landlocked country in Southeast Asia",
+   "factSource": "https://en.wikipedia.org/wiki/Laos"
+  },
+  {
+   "id": "tourism-53",
+   "label": "Bahrain",
+   "detail": "Island kingdom in the Gulf",
+   "value": 3849000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 3,
+   "fact": "A 25 km causeway joins Bahrain to Saudi Arabia",
+   "factSource": "https://en.wikipedia.org/wiki/King_Fahd_Causeway"
+  },
+  {
+   "id": "tourism-54",
+   "label": "Brunei",
+   "detail": "Small oil-rich sultanate in Southeast Asia",
+   "value": 333000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 3,
+   "fact": "It is the only country lying entirely on the island of Borneo",
+   "factSource": "https://en.wikipedia.org/wiki/Brunei"
+  },
+  {
+   "id": "tourism-55",
+   "label": "Rwanda",
+   "detail": "Home of mountain gorillas in East Africa",
+   "value": 1544000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 3,
+   "fact": "It is called the Land of a Thousand Hills",
+   "factSource": "https://en.wikipedia.org/wiki/Rwanda"
+  },
+  {
+   "id": "tourism-56",
+   "label": "Namibia",
+   "detail": "Red dunes and desert wildlife",
+   "value": 1596000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 3,
+   "fact": "The Namib may be the oldest desert in the world",
+   "factSource": "https://en.wikipedia.org/wiki/Namib"
+  },
+  {
+   "id": "tourism-57",
+   "label": "Cape Verde",
+   "detail": "Island nation off West Africa",
+   "value": 758000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 3,
+   "fact": "The islands were uninhabited until the 1400s",
+   "factSource": "https://en.wikipedia.org/wiki/Cape_Verde"
+  },
+  {
+   "id": "tourism-58",
+   "label": "São Tomé and Príncipe",
+   "detail": "Two small islands in the Gulf of Guinea",
+   "value": 34900,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 3,
+   "fact": "Africa's second-smallest country, after the Seychelles",
+   "factSource": "https://en.wikipedia.org/wiki/S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe"
+  },
+  {
+   "id": "tourism-59",
+   "label": "Uruguay",
+   "detail": "Small country between Brazil and Argentina",
+   "value": 3059000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 3,
+   "fact": "Uruguay hosted and won the very first World Cup in 1930",
+   "factSource": "https://en.wikipedia.org/wiki/Uruguay"
+  },
+  {
+   "id": "tourism-60",
+   "label": "Paraguay",
+   "detail": "Landlocked country in the heart of South America",
+   "value": 1216000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 3,
+   "fact": "The only national flag with a different design on each side",
+   "factSource": "https://en.wikipedia.org/wiki/Flag_of_Paraguay"
+  },
+  {
+   "id": "tourism-61",
+   "label": "Belize",
+   "detail": "Caribbean coast and Mayan ruins",
+   "value": 503000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 3,
+   "fact": "The Great Blue Hole is a giant marine sinkhole off its coast",
+   "factSource": "https://en.wikipedia.org/wiki/Great_Blue_Hole"
+  },
+  {
+   "id": "tourism-62",
+   "label": "Tuvalu",
+   "detail": "Tiny Pacific nation of low coral atolls",
+   "value": 3700,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 3,
+   "fact": "By 2019, its .tv web domain brought in 8.4% of government revenue",
+   "factSource": "https://en.wikipedia.org/wiki/.tv"
+  },
+  {
+   "id": "tourism-63",
+   "label": "Tonga",
+   "detail": "Island kingdom in the South Pacific",
+   "value": 67300,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 3,
+   "fact": "The only Pacific nation that has always governed itself",
+   "factSource": "https://en.wikipedia.org/wiki/Tonga"
+  },
+  {
+   "id": "tourism-64",
+   "label": "Albania",
+   "detail": "Balkan country on the Adriatic coast",
+   "value": 6128000,
+   "source": "https://ourworldindata.org/grapher/international-tourist-trips?tab=table&time=2019",
+   "known": 3,
+   "fact": "It built over 170,000 concrete bunkers between the 1960s and 1980s",
+   "factSource": "https://en.wikipedia.org/wiki/Bunkers_in_Albania"
+  }
+ ]
+}
