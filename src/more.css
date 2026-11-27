@@ -48,7 +48,7 @@ button.ru-item { cursor: pointer; }
 .ru-item small { display: block; font-weight: 500; font-size: 13px; color: var(--ru-muted); }
 .ru-item.ok { background: #E2F9EE; color: #17122B; } .ru-item.ok .no { background: var(--ru-mint); color: #17122B; }
 .ru-item.miss { background: #FFF0EE; color: #17122B; } .ru-item.miss .no { background: var(--ru-coral); color: #17122B; }
-.ru-item.ok small, .ru-item.miss small { color: #4A4560; }
+.ru-item.ok small, .ru-item.miss small, .ru-item.near small { color: #4A4560; }
 .ru-debs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 @container rankup (min-width: 640px) { .ru-debs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .ru-deb { min-height: 66px; padding: 10px 12px; border: 0; border-radius: 18px; background: var(--ru-surface); color: var(--ru-ink); font-weight: 800; font-size: 15px; line-height: 1.2; text-align: left; display: flex; align-items: center; box-shadow: 0 4px 0 var(--ru-page-lip); cursor: pointer; transition: transform 70ms, box-shadow 70ms; }
@@ -805,7 +805,7 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 
 /* Call it's pictures (Round 21, his pick A): a free-licence photo of the club's ground, the actor, or a letters tile;
    the team's two colours down the photo's edge. */
-.ru-cpic { position: relative; flex: none;    overflow: hidden; background: #DCD6F2; display: inline-grid; place-items: center;  }
+.ru-cpic { position: relative; flex: none; width: 58px; height: 44px; border-radius: 12px; overflow: hidden; background: #DCD6F2; display: inline-grid; place-items: center; } /* restored: the look round's prune took its size */
 .ru-cpic img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ru-cpic .band { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(var(--a) 50%, var(--b) 50%); }
 .ru-cpic.mono { background: var(--a); color: #FFFFFF; font-weight: 900; font-size: 16px; letter-spacing: 0.5px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
@@ -861,7 +861,7 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-tfriends .avs .ru-av:last-child { margin-right: 0; }
 /* Cookies (Round 21, his pick: small, at the bottom, plain, few words): a card above the tabs, only where the tabs are, so it
    never covers a game; two equal buttons. */
-.ru-consent {  position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(76px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); max-width: 420px; margin: 0 auto; padding: 12px 14px; border-radius: 16px; background: var(--ru-surface); color: var(--ru-card-ink); box-shadow: var(--ru-shadow-up); }
+.ru-consent { display: none; position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(76px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); max-width: 420px; margin: 0 auto; padding: 12px 14px; border-radius: 16px; background: var(--ru-surface); color: var(--ru-card-ink); box-shadow: var(--ru-shadow-up); }
 .ru:has(.ru-tabs) .ru-consent { display: block; }
 .ru:has(.ru-overlay) .ru-consent, .ru:has(.ru-sheet) .ru-consent, .ru:has(.ru-moment) .ru-consent { display: none; } /* one thing at a time */
 .ru-consent p { margin: 0 0 10px; font-weight: 600; font-size: 14.5px; line-height: 1.4; }

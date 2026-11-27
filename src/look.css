@@ -260,7 +260,7 @@
 
 /* ==== GAMES: B's pieces on a white page ================================================================================ */
 /* The press (Josh Comeau's 3D button): down in 34 ms, back on a spring in 250 ms. Every piece below uses it. */
-.ru :is(.ru-x .ru-info .ru-plain, .ru-game .ru-info .ru-plain, .ru-x-tot .ru-x-pick, .ru-qzopt, .ru-sptile, .ru-fftile, .ru-x .ru-btn-primary, .ru-panel .ru-btn) { transition: transform 250ms var(--k-spring), box-shadow 250ms var(--k-spring), background-color 150ms, border-color 150ms, outline-color 150ms; }
+.ru :is(.ru-x .ru-info .ru-plain, .ru-game .ru-info .ru-plain, .ru-x-tot .ru-x-pick, .ru-qzopt, .ru-sptile, .ru-fftile, .ru-x .ru-btn-primary, .ru-panel .ru-btn) { transition: transform 250ms var(--k-spring), box-shadow 250ms var(--k-spring), background-color 150ms, border-color 150ms; } /* a verdict's ring comes at once (Round 26), no fade */
 /* Keys: Exit and the gear, white with an ink outline and a lip. */
 .ru :is(.ru-x, .ru-game) .ru-info .ru-plain { width: 40px; height: 40px; border-radius: 14px; background: var(--k-face); color: var(--ru-on-page); border: 2.5px solid var(--k-line); box-shadow: 0 3px 0 var(--k-lip); }
 .ru :is(.ru-x, .ru-game) .ru-info .ru-plain:active { transform: translateY(3px); box-shadow: 0 0 0 var(--k-lip); transition-duration: 34ms; }
@@ -384,7 +384,7 @@
 /* Confetti: only for a new best (or a friend beaten); each piece outlined in ink. */
 .ru .ru-confetti i { border: 1.5px solid #111114; border-radius: 2px; }
 .ru .ru-x-tot :is(.ru-x-pick, .ru-x-was) .val { max-width: 100%; overflow: hidden; padding: 0 4px 4px; }
-@container rankup (max-width: 899px) { .ru-x-tot .ru-x-pair { max-height: none; margin-bottom: max(16px, env(safe-area-inset-bottom, 0px)); } }
+@container rankup (max-width: 899px) { .ru-x-tot .ru-x-pair { margin-bottom: max(16px, env(safe-area-inset-bottom, 0px)); } } /* Rush keeps his canvas: cards up to 460 px (picture.css) */
 
 /* White figures with an ink outline and a drop (Supercell's numerals), the stroke per piece in --ks. */
 .ru :is(.ru-tile .v, .ru-hold .v, .ru-hand .ru-q, .ru-x-ff .ru-fftile .val, .ru-sptile .nm, .ru-sptile .val, .ru-dtile .v) { -webkit-text-stroke: var(--ks, 5px) #111114; paint-order: stroke fill; text-shadow: 0 calc(var(--ks, 5px) * .6) 0 #111114; }
@@ -535,7 +535,8 @@
 .ru .ru-callboard .tx b { font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; }
 .ru .ru-callboard .tx > :not(b) { color: #A1A1AA; }
 .ru .ru-event { padding: 14px 0; border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid var(--ru-lift-2); }
-.ru .ru-item, .ru .ru-item.ok { border-radius: 14px; background: var(--ru-page); box-shadow: inset 0 0 0 1px var(--ru-lift-2); }
+.ru .ru-item { border-radius: 14px; }
+.ru .ru-item:not(.ok, .miss, .near) { background: var(--ru-page); box-shadow: inset 0 0 0 1px var(--ru-lift-2); } /* a call's verdict keeps its green, gold or red (and its dark text) */
 .ru .ru-item[data-rank] { box-shadow: inset 0 0 0 2px var(--ru-violet); }
 .ru .ru-callres { border-radius: 16px; box-shadow: none; }
 .ru .ru-rvrow { border-radius: 0; box-shadow: none; background: none; border-bottom: 1px solid var(--ru-lift-2); }

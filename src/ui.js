@@ -1195,8 +1195,13 @@
   App.prototype.picCredits = async function (back) {
     let list = {};
     try { const r = await fetch(new URL("dist/pics-credits.json", document.baseURI)); if (r.ok) list = await r.json(); } catch (e) { /* offline: an empty list */ }
+    // Round 28: a retired category's pictures still show on its past days, so its credits stay; its tiles load here.
+    const gone = (this.allDecks || []).filter((d) => d.gone && !(d.cards && d.cards.length));
+    if (gone.length && this.loadGone) { await Promise.all(gone.map((d) => this.loadGone(d).catch(() => null))); this.cardMap = null; }
     const byDeck = new Map();
-    Object.keys(list).forEach((id) => { const hit = this.cardMap && this.cardMap.get(id) || this.findCard(id); if (hit) { if (!byDeck.has(hit.d)) byDeck.set(hit.d, []); byDeck.get(hit.d).push([hit.c, list[id]]); } });
+    // Round 28: a category's own cover ("<category>-cover") is listed under the category, by its name.
+    const ownCover = (id) => { const d = /-cover$/.test(id) && (this.allDecks || this.decks).find((x) => x.id + "-cover" === id); return d ? { c: { label: d.name }, d: d } : null; };
+    Object.keys(list).forEach((id) => { const hit = this.cardMap && this.cardMap.get(id) || this.findCard(id) || ownCover(id); if (hit) { if (!byDeck.has(hit.d)) byDeck.set(hit.d, []); byDeck.get(hit.d).push([hit.c, list[id]]); } });
     this.page("credits", null, [
       pageHead(tx("Picture credits"), back || (() => this.settings())),
       // Round 27: the crop said once (the licences ask for changes to be marked), and where to ask for a removal.

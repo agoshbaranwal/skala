@@ -1362,6 +1362,34 @@ def coversheet():
         sheet.save(os.path.join(CACHE, "sheets", "covers-%d.png" % (k // 40 + 1)))
     print(len(decks), "covers on", (len(decks) + 39) // 40, "sheets")
 
+def deckcover():
+    """pics.py deckcover: a category's own cover, for one whose tiles can't show what it is about (Big Mac prices: its tiles
+    are countries, so its photos are landmarks). covers.json "file" {category: "File:..."} -> pics/<category>/<category>-cover.webp
+    and data/pics/deckcovers.json {category: credit}. The build makes it the cover everywhere and lists it in the credits."""
+    data = load(os.path.join(DATA, "covers.json"), {})
+    want = data.get("file") or {}
+    old = load(os.path.join(DATA, "deckcovers.json"), {})
+    out = {}
+    for deck, title in sorted(want.items()):
+        name = title[5:] if title.startswith("File:") else title
+        cr = credits_for([name], width=1200).get(name) or {}
+        lic = cr.get("licence") or ""
+        if not lic or NOT_FREE.search(lic) or not FREE.match(lic): print(deck, "not a licence we may use:", lic or "none"); continue
+        cid = deck + "-cover"
+        raw = os.path.join(CACHE, "raw", cid)
+        if not (os.path.exists(raw) and (old.get(deck) or {}).get("file") == name):
+            if not cr.get("thumb"): print(deck, "no thumbnail"); continue
+            os.makedirs(os.path.dirname(raw), exist_ok=True)
+            open(raw, "wb").write(get(cr["thumb"]))
+        render(cid, {"deck": deck, "file": name})
+        out[deck] = {"file": name, "author": cr.get("author", "Unknown")[:120], "licence": lic, "licenceUrl": cr.get("licenceUrl", ""),
+                     "page": cr.get("page") or ("https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(name))}
+    for deck in set(old) - set(out):  # a cover no longer wanted
+        f = os.path.join(OUT, deck, deck + "-cover.webp")
+        if os.path.exists(f): os.remove(f)
+    json.dump(out, open(os.path.join(DATA, "deckcovers.json"), "w"), indent=1, ensure_ascii=False)
+    print(len(out), "category covers:", ", ".join(sorted(out)))
+
 if __name__ == "__main__":
-    {"find": find, "fetch": fetch, "faces": faces, "sheets": sheets, "credits": credits, "colours": colours, "verify": verify,
+    {"find": find, "fetch": fetch, "faces": faces, "sheets": sheets, "credits": credits, "colours": colours, "verify": verify, "deckcover": deckcover,
      "more": more, "turn": turn, "covers": covers, "coversheet": coversheet}[sys.argv[1]]()

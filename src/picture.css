@@ -321,7 +321,7 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 }
 /* Since the 320 px pictures (Round 27): Rush's cards grow into the room under the question, up to 460 px, as on his canvas. */
 @container rankup (max-width: 899px) {
-  .ru-x-tot .ru-x-pair { flex: 1 1 auto;  min-height: 240px;  }
+  .ru-x-tot .ru-x-pair { flex: 1 1 auto; min-height: 240px; max-height: 460px; }
   .ru-x-tot :is(.ru-x-pick, .ru-x-was) { aspect-ratio: auto; height: auto; }
   .ru-x-tot .ru-x-q { margin-top: 10px; }
 }

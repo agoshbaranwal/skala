@@ -90,6 +90,13 @@ for (const d of allDecks) for (const c of d.cards) {
   const f = "pics/" + d.id + "/" + c.id + ".webp";
   if (picCredits[c.id] && !picHidden[c.id] && fs.existsSync(f)) { c.pic = picColours[c.id] || 1; picFiles.push(f); }
 }
+// Round 28: a category's own cover (tools/pics.py deckcover, data/pics/deckcovers.json), for one whose tiles can't show what it
+// is about (Big Mac prices: its tiles are countries). It is the cover everywhere and is credited as "<category>-cover".
+const deckCovers = fs.existsSync("data/pics/deckcovers.json") ? JSON.parse(fs.readFileSync("data/pics/deckcovers.json", "utf8")) : {};
+for (const d of allDecks) {
+  const id = d.id + "-cover", f = "pics/" + d.id + "/" + id + ".webp";
+  if (deckCovers[d.id] && !picHidden[id] && fs.existsSync(f)) { picCredits[id] = deckCovers[d.id]; picFiles.push(f); d.ownCover = id; }
+}
 // Round 27, Big Picture: each category's cover photo (his yes to photos on category cards, 26 Nov 2026), for the world (cv.w)
 // and for each region where its own best-known thing differs. A category with no photo keeps its drawing.
 // Round 28 (27 Nov 2026), the cover rule. Round 27 took the best-known tile with any picture, ties broken by a hash, so
@@ -108,6 +115,7 @@ for (const d of allDecks) for (const c of d.cards) {
   const KN = REGIONS.concat(["all"], MORE); // the digits of kn, in order
   for (const d of allDecks) {
     const pool = d.cards.filter((c) => c.pic && (!coverData.score || score[c.id] > 0)); // no covers.json yet: any photo
+    if (d.ownCover) { d.cv = { w: d.ownCover }; delete d.ownCover; continue; }
     const byHand = d.cards.find((c) => c.pic && c.id === hand[d.id]);
     if (!pool.length && !byHand) continue;
     const tier = (c, r) => { const t = c.kn ? +c.kn[KN.indexOf(r)] : NaN; return [1, 2, 3].includes(t) ? t : r === "all" ? c.known || 3 : 9; };
@@ -123,7 +131,8 @@ fs.writeFileSync("dist/pics-credits.json", JSON.stringify(picShipped));
 // game: every picture's author, licence and page, the crop said once, and where to ask for a removal.
 {
   const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const sections = allDecks.map((d) => [d, d.cards.filter((c) => picShipped[c.id])]).filter(([, cs]) => cs.length).map(([d, cs]) =>
+  const coverRow = (d) => picShipped[d.id + "-cover"] ? [{ id: d.id + "-cover", label: d.name }] : [];
+  const sections = allDecks.map((d) => [d, coverRow(d).concat(d.cards.filter((c) => picShipped[c.id]))]).filter(([, cs]) => cs.length).map(([d, cs]) =>
     "  <h2>" + esc(d.name) + "</h2>\n  <ul>\n" + cs.map((c) => { const x = picShipped[c.id];
       return "    <li><b>" + esc(c.label) + "</b>: <a href=\"" + esc(x.page) + "\">" + esc(x.author) + "</a>, " + (x.licenceUrl ? "<a href=\"" + esc(x.licenceUrl) + "\">" + esc(x.licence) + "</a>" : esc(x.licence)) + "</li>"; }).join("\n") + "\n  </ul>").join("\n");
   fs.writeFileSync("credits.html", `<!doctype html>

@@ -34,12 +34,21 @@ test("every picture on a card has its credit, and every credit its picture", () 
     const cr = shipped[c.id];
     assert.ok(cr && cr.author && cr.licence && /^https:\/\//.test(cr.page), c.id + ": no credit");
   }
-  for (const id of Object.keys(shipped)) assert.ok(built.some((d) => d.cards.some((c) => c.id === id && c.pic)), id + ": a credit with no picture shipped");
-  assert.equal(Object.keys(shipped).length, n);
+  // Round 28: a category's own cover ("<category>-cover") is the category's cover, not a card's picture.
+  let own = 0;
+  for (const d of built) if (shipped[d.id + "-cover"]) {
+    own++;
+    assert.ok(fs.existsSync("pics/" + d.id + "/" + d.id + "-cover.webp") && d.cv && d.cv.w === d.id + "-cover", d.id + ": its own cover is shipped and used");
+    const cr = shipped[d.id + "-cover"];
+    assert.ok(cr.author && cr.licence && /^https:\/\//.test(cr.page), d.id + "-cover: no credit");
+  }
+  for (const id of Object.keys(shipped)) assert.ok(built.some((d) => d.cards.some((c) => c.id === id && c.pic) || id === d.id + "-cover"), id + ": a credit with no picture shipped");
+  assert.equal(Object.keys(shipped).length, n + own);
 });
 
 test("every picture's licence allows reuse in a game that may earn money", () => {
-  for (const [id, cr] of Object.entries(credits)) {
+  const own = fs.existsSync("data/pics/deckcovers.json") ? JSON.parse(fs.readFileSync("data/pics/deckcovers.json", "utf8")) : {};
+  for (const [id, cr] of Object.entries(credits).concat(Object.entries(own).map(([d, x]) => [d + "-cover", x]))) {
     // Free licences that allow reuse in a game that may earn money: public domain, CC0, CC BY and BY-SA (any version or
     // port), CC SA, the Free Art Licence, India's Government Open Data Licence, "Attribution".
     // (Round 27: the GFDL alone is no longer enough: it asks for its full text with each use. A picture needs another free licence.)
