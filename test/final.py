@@ -4042,7 +4042,7 @@ def round27_modes():
             c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % lo); time.sleep(1.0)
             if i == 0:
                 check(c.eval("return [...document.querySelectorAll('.ru-survheart')].filter(h => h.dataset.on === 'true').length") == 2, "  a miss costs a heart")
-                held = c.eval("return !!document.querySelector('.ru-survmiss [data-act=next]') && !!document.querySelector('.ru-survmiss .v')")
+                held = c.eval("return !!document.querySelector('.ru-survmiss [data-act=next]') && !!document.querySelector('.ru-survmiss .hd')")
                 check(held, "  and the game holds on the higher tile's number (and its fact) until Next")
             c.eval("const n = document.querySelector('.ru-survmiss [data-act=next]'); if (n) n.click(); return 1"); time.sleep(0.8)
         check(ru_state(c) == "tot-end" and c.eval("return !!document.querySelector('.ru-panel')"), "  the third miss ends it (%s)" % ru_state(c))

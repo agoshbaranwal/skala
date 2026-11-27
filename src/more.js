@@ -360,12 +360,12 @@
       const gone = come ? this.el.querySelector(".ru-x-tot .ru-x-pair") : null;
       bar = clock();
       // Classic's header and strip (his rule: similar games look the same); the clock and the two cards are the difference.
-      // Round 29: with no clock, the hearts sit at the end of the strip, as on Rank's Card Table.
+      // Round 29: with no clock, the three hearts take the clock's row under the score (one scoreboard for every way).
       const count = h("div", { class: "ru-streak" }, ghost ? h("span", { class: "ru-ghost", hidden: !ghostNow, "data-ahead": ghostNow ? String(ghostNow.ahead) : null, text: ghostNow ? ghostNow.txt : "" }) : null, rich("{n} right", { n: h("b", { text: String(right) }) }));
       this.xScreen("tot", [
         this.xHead(deck0 ? deck0.name : deck.name, lvl, null, deck.id),
-        this.xStrip(lvl, best0, surv ? [count, bar] : count),
-        surv ? null : bar,
+        this.xStrip(lvl, best0, count),
+        bar,
         // Film mode only (hidden otherwise): the score big at the top and the address at the bottom of the screen.
         h("div", { class: "ru-filmscore", "aria-hidden": "true" }, rich("{n} right", { n: h("b", { text: String(right) }) })),
         o.room && this.roomStrip ? this.roomStrip() : null,
@@ -452,10 +452,12 @@
           if (this.xRun !== token) return;
           const fmtv = (x) => E.format(x.value, this.xDeck.format), box = this.el.querySelector(".ru-x-tot");
           const go = () => { busy = false; if (this.xRun !== token) return; show(); };
-          if (box) box.append(h("div", { class: "ru-survmiss", "aria-live": "polite" },
-            h("p", { class: "nm" }, h("b", { text: other.label }), h("span", { class: "v", text: fmtv(other) })),
+          // Round 29 (uniformity): a miss answers in the Quiz's answer sheet, the same red line, the numbers, the fact, Next.
+          if (box) box.append(h("div", { class: "ru-survmiss ru-qzsheet open", "aria-live": "polite" }, h("div", { class: "in" },
+            h("p", { class: "hd no" }, h("span", { class: "mk", "aria-hidden": "true" }), h("b", { text: tx("It's {x}", { x: other.label }) })),
+            h("p", { class: "who" }, tx("{x} is {n}", { x: c.label, n: fmtv(c) }) + " \u00B7 ", h("span", { class: "v", text: tx("{x} is {n}", { x: other.label, n: fmtv(other) }) })),
             other.fact ? h("p", { class: "fa", text: other.fact }) : null,
-            h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "next", text: tx("Next"), onclick: go })));
+            h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "next", text: tx("Next"), onclick: go }))));
           const nx = box && box.querySelector(".ru-survmiss [data-act=next]"); if (nx) nx.focus({ preventScroll: true });
         }, 650);
         return;

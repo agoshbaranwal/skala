@@ -219,3 +219,11 @@
 .ru .ru-qzopt.tile.on.win { outline-color: #12B76A; }
 .ru .ru-qzopt.tile.on.lose { outline-color: #E5484D; }
 .ru .ru-qzopt.tile.shown .tick { opacity: .9; }
+/* Rush with no clock: a miss opens the same answer sheet as the Quiz, under the cards (they shrink to make room). */
+.ru .ru-x-tot > .ru-survmiss.ru-qzsheet { flex: none; margin: 10px 0 0; padding: 0 0 max(12px, env(safe-area-inset-bottom, 0px)); border: 0; border-radius: 0; background: none; box-shadow: none; }
+.ru .ru-x-tot > .ru-survmiss.ru-qzsheet > .in { padding: 10px; background: #FFFFFF; color: #111114; border: 2.5px solid #111114; border-radius: 22px; box-shadow: 0 5px 0 #111114; }
+.ru .ru-x-tot > .ru-survmiss .who { margin: 8px 2px 0; font-size: 13px; font-weight: 600; color: #5F5F66; }
+.ru .ru-x-tot > .ru-survmiss .who .v { font: inherit; color: inherit; }
+.ru .ru-x-tot > .ru-survmiss .fa { margin: 6px 2px 0; color: #111114; font-size: 15px; line-height: 20px; }
+.ru .ru-climbs .ru-x-trail .last { color: rgba(255, 255, 255, .92); }
+.ru .ru-x-pick .ru-x-plate small { white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
