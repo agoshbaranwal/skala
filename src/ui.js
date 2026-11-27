@@ -647,7 +647,7 @@
   /* Today's game (Round 29, his pick D4, 27 Nov 2026): from CLIMB_FROM, one game for everyone: Rank (Card Table), ten
    * tiles, opening on two placed tiles and climbing by tiles placed, so every player is dealt the same ten. Earlier days
    * are dealt exactly as they were (eight tiles, Medium). */
-  const CLIMB_FROM = "2026-12-05";
+  const CLIMB_FROM = "2026-11-28";
   App.prototype.dailySpec = function (day) {
     return day >= CLIMB_FROM ? { level: "climb", length: 10, starts: 2, climbBy: "placed" } : { level: "normal", length: this.o.dailyLength, starts: 1 };
   };
@@ -2549,7 +2549,7 @@
       if (this.titleEl.scrollWidth > this.titleEl.clientWidth) { this.titleEl.style.fontSize = ""; this.titleEl.classList.add("two"); }
     }
     if (this.mode === "daily" || this.mode === "practice") {
-      const total = this.mode === "daily" ? this.o.dailyLength : g.length;
+      const total = g.length || this.o.dailyLength; // Round 29: today's game has 10 tiles from CLIMB_FROM
       this.streakEl.replaceChildren(h("b", { text: tx("{a} of {b}", { a: g.placements.length, b: total }) }));
       this.statStreak.textContent = tx("{a} of {b}", { a: g.placements.length, b: total });
     } else if (this.mode === "room") {
@@ -3488,14 +3488,14 @@
       const placed = tour ? null : g.placements;
       this.histAdd({ m: mode === "challenge" || mode === "room" ? "classic" : mode, d: tour ? "all" : deck.id, l: tour ? tour.level : this.lvl, s: score,
         n: tour ? tour.marks.length : placed.length, r: tour ? tour.marks.filter(Boolean).length : placed.filter((p) => p.correct).length,
-        of: mode === "daily" ? this.o.dailyLength : mode === "practice" ? g.length : undefined, day: mode === "daily" ? this.daily.day : undefined,
+        of: mode === "daily" ? g.length || this.o.dailyLength : mode === "practice" ? g.length : undefined, day: mode === "daily" ? this.daily.day : undefined,
         b: newBest || (tour && !tour.given && score > tour.startedBest && score > 0) ? 1 : 0, md: newMedal || undefined, f: this.room || mode === "room" ? 1 : 0, rc: this.room ? this.room.code : undefined,
         mk: tour ? tour.marks.slice() : mode === "daily" ? list.slice() : undefined, tl: tour ? undefined : g.line.map((e) => { const p = g.placements.find((q) => q.id === e.card.id); return [e.card.id, e.start ? 2 : e.correct ? 1 : 0].concat(p && !p.correct ? [Math.abs(p.finalIndex - p.dropIndex)] : []); }) });
     }
     let result = null;
     const again = mode === "daily" && this.daily.again;
     if (mode === "daily" && !again) {
-      result = { score: g.score, length: this.o.dailyLength, marks: list, deck: deck.id, offs: g.placements.map((p) => Math.abs(p.finalIndex - p.dropIndex)), mode: "classic", level: this.lvl };
+      result = { score: g.score, length: g.length || this.o.dailyLength, marks: list, deck: deck.id, offs: g.placements.map((p) => Math.abs(p.finalIndex - p.dropIndex)), mode: "classic", level: this.lvl };
       this.st.set("daily:" + this.daily.day, result);
       this.st.del(this.dailyMovesKey(this.daily.day, deck, this.lvl));
       if (!this.daily.past) this.dailyDayDone(this.daily.day);
@@ -3506,12 +3506,12 @@
       try { this.o.onGameOver({ deck: deck.id, mode: mode, daily: mode === "daily", score: score, bestStreak: g.bestStreak, placements: g.placements.slice(), outcome: g.outcome }); }
       catch (err) { console.error(err); }
     }
-    const perfect = mode === "daily" && g.score === this.o.dailyLength;
+    const perfect = mode === "daily" && g.score === (g.length || this.o.dailyLength);
     const finished = tour && g.lives > 0 && tour.at >= tour.stops.length;
     const tourBest = tour && !given && score > tour.startedBest && score > 0;
     const won = given && score > given.score;
     if (given && given.by && !tour && this.sendBack) this.sendBack(given.by, "classic", score, { deck: deck.id, code: given.code, beat: given.score }); // Round 29: the result goes back
-    const title = mode === "daily" ? tx("{a} of {b}", { a: g.score, b: this.o.dailyLength }) : mode === "practice" ? tx("{a} of {b}", { a: g.score, b: g.length }) : tx("{n} right", { n: score });
+    const title = mode === "daily" ? tx("{a} of {b}", { a: g.score, b: g.length || this.o.dailyLength }) : mode === "practice" ? tx("{a} of {b}", { a: g.score, b: g.length }) : tx("{n} right", { n: score });
     const words = [];
     if (given) words.push(given.name && root.Triviw._.beatLine ? root.Triviw._.beatLine(score, given.score, given.name) : won ? tx("You beat your friend's {n}!", { n: given.score }) : score === given.score ? tx("You tied with your friend on {n}", { n: score }) : tx("Your friend got {n}", { n: given.score }));
     if (tour) words.push(finished ? tx("You finished the tour!") : tx("You reached stop {a} of {b}", { a: tour.at, b: tour.stops.length }));
@@ -3540,7 +3540,7 @@
     // Big Picture (Round 27): the end opens on the photo of the top of your path (tour: its last stop's), the score over it.
     const topCard = !tour && g && g.line && g.line.length ? g.line[g.line.length - 1].card : null;
     const panel = h("section", { class: "ru-panel", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-end-title" },
-      this.endPhoto(topCard, deck && deck.id, [mode === "daily" ? tx("Today's puzzle") : tour ? tx("World Tour") : tx("Rank"), deck && !tour ? deck.name : null]),
+      this.endPhoto(topCard, deck && deck.id, [mode === "daily" ? tx("Today's game") : tour ? tx("World Tour") : tx("Rank"), deck && !tour ? deck.name : null]),
       h("div", { class: "ru-end-head" },
         h("div", { class: "ru-end-art", "data-art": art }, endArt(art)),
         h("div", null,
@@ -3699,7 +3699,7 @@
   // link gives a friend the same game.
   App.prototype.shareFor = function (score, list) {
     const tour = this.mode === "tour" ? this.tour : null, g = this.g, deck = this.deck;
-    if (this.mode === "daily") return this.dailyShare(this.daily.no, deck, { score: g.score, length: this.o.dailyLength, marks: list, offs: g.placements.map((p) => Math.abs(p.finalIndex - p.dropIndex)), mode: "classic", level: this.lvl });
+    if (this.mode === "daily") return this.dailyShare(this.daily.no, deck, { score: g.score, length: g.length || this.o.dailyLength, marks: list, offs: g.placements.map((p) => Math.abs(p.finalIndex - p.dropIndex)), mode: "classic", level: this.lvl });
     const name = tour ? tx("World Tour") : deck.name;
     const stops = tour ? tour.played : [{ deck: deck, order: g.dealt.slice() }];
     const base = this.shareLink();

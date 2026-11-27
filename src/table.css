@@ -253,3 +253,4 @@
 .ru .ru-x.ru-x-real { padding-top: 4px; }
 .ru .ru-ct > .ru-xinfo { padding-top: 6px; }
 .ru .ru-demo > .x { position: absolute; right: 14px; top: 14px; z-index: 2; display: grid; place-items: center; border-radius: 50%; }
+.ru .ru-end-kicker { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100% - 24px); }
