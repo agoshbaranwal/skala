@@ -74,7 +74,7 @@
     "id": 3
    },
    "source": "https://world.openfoodfacts.org/product/8906032018919/nutrela-soya-mini-chunks",
-   "fact": "They are made from what is left once oil is pressed out of soybeans",
+   "fact": "They are made from soy flour left over once the oil is taken out",
    "factSource": "https://en.wikipedia.org/wiki/Textured_vegetable_protein",
    "calc": "Nutrela pack label, per 100 g dry"
   },
@@ -102,7 +102,7 @@
   {
    "id": "protein-5",
    "label": "Lupini beans",
-   "detail": "Big yellow beans soaked in brine",
+   "detail": "Dried yellow lupin beans, before soaking",
    "value": 36.2,
    "known": 3,
    "kr": {
@@ -734,7 +734,7 @@
    "id": "protein-35",
    "label": "Edamame",
    "detail": "Young green soybeans in the pod",
-   "value": 11.9,
+   "value": 11.2,
    "known": 3,
    "kr": {
     "in": 3,
@@ -880,7 +880,7 @@
   {
    "id": "protein-42",
    "label": "Tofu",
-   "detail": "Soft bean curd",
+   "detail": "Regular bean curd, neither silken nor firm",
    "value": 8.08,
    "known": 1,
    "kr": {

@@ -231,7 +231,7 @@
     "id": 2
    },
    "source": "https://www.akc.org/expert-advice/nutrition/breed-weight-chart/",
-   "fact": "A Belgian kennel club first recognised it in 1933",
+   "fact": "France's kennel club first recognised it in 1933",
    "factSource": "https://en.wikipedia.org/wiki/Bichon_Fris%C3%A9",
    "calc": "AKC chart: 12-18 lb, middle 15 lb"
   },
@@ -297,7 +297,7 @@
     "id": 1
    },
    "source": "https://www.akc.org/expert-advice/nutrition/breed-weight-chart/",
-   "fact": "Queen Victoria's love of pugs made them a royal favourite",
+   "fact": "Queen Victoria bred pugs and passed her love of them to her family",
    "factSource": "https://en.wikipedia.org/wiki/Pug",
    "calc": "AKC chart: 14-18 lb, middle 16 lb"
   },
@@ -561,7 +561,7 @@
     "id": 1
    },
    "source": "https://www.akc.org/expert-advice/nutrition/breed-weight-chart/",
-   "fact": "The Bulldog Club in England was founded in 1878",
+   "fact": "The Bulldog Club in England was founded in 1875 and still exists",
    "factSource": "https://en.wikipedia.org/wiki/Bulldog",
    "calc": "AKC chart: 40-50 lb, middle 45 lb"
   },
@@ -569,7 +569,7 @@
    "id": "dogs-26",
    "label": "Korean Jindo",
    "detail": "Loyal hunting dog from Jindo Island",
-   "value": 20.412,
+   "value": 18.144,
    "known": 3,
    "kr": {
     "in": 3,
@@ -737,7 +737,7 @@
     "id": 2
    },
    "source": "https://www.akc.org/expert-advice/nutrition/breed-weight-chart/",
-   "fact": "It looks like a big Shetland Sheepdog, though no link is proven",
+   "fact": "It looks like a big Shetland Sheepdog, which has some collie blood",
    "factSource": "https://en.wikipedia.org/wiki/Rough_Collie",
    "calc": "AKC chart: 50-75 lb, middle 62.5 lb"
   },
@@ -877,7 +877,7 @@
    "id": "dogs-40",
    "label": "Giant Schnauzer",
    "detail": "Big bearded German working dog",
-   "value": 38.555,
+   "value": 34.019,
    "known": 3,
    "kr": {
     "in": 3,
@@ -1023,7 +1023,7 @@
     "id": 1
    },
    "source": "https://www.akc.org/expert-advice/nutrition/breed-weight-chart/",
-   "fact": "Its German name means butchers' dog, from its cattle-driving days",
+   "fact": "Once called the Rottweil butchers' dog, it drove cattle to market",
    "factSource": "https://en.wikipedia.org/wiki/Rottweiler",
    "calc": "AKC chart: 80-135 lb, middle 107.5 lb"
   },

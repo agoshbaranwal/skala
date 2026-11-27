@@ -659,7 +659,9 @@ LANDMARKS = os.path.join(DATA, "landmarks.json")  # {"Q142 France": "Eiffel Towe
 COVERS = os.path.join(DATA, "covers.json")        # {"score": {card: 1..100}, "pick": {deck: card}}
 
 # Round 28: the categories below get pictures too (each a stand-in; see "Kinds of card" above).
-KIND_OF_DECK = {"olympics": "country", "worldcupgoals": "country", "books": "book", "uclfinals": "final", "kpopdebut": "person"}
+KIND_OF_DECK = {"olympics": "country", "worldcupgoals": "country", "kpopdebut": "person"}
+# (Books and Champions League finals had kinds here, "book" and "final"; both categories were retired in Round 28, and a
+# category of books never shows pictures: test/pics.test.mjs.)
 PEOPLE.append("kpopdebut"); GROUPS.append("kpopdebut")  # the plan: K-pop debut's tiles ARE the acts
 # Round 28's new categories (27 Nov 2026): the people ones show the person or the band; Big Mac prices a country's landmark;
 # fast food chains a restaurant or the food (never the logo or the name); sugar, calories and caffeine the drink or the food
