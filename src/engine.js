@@ -20,8 +20,19 @@
   const LEVELS = {
     easy: { lives: 3, known: 1, mix: [[1, 1]], spread: "far" },
     normal: { lives: 3, known: 2, mix: [[2, 0.75], [1, 0.25]], spread: "normal" },
-    hard: { lives: 3, known: 3, mix: [[3, 0.6], [2, 0.3], [1, 0.1]], spread: "close" }
+    hard: { lives: 3, known: 3, mix: [[3, 0.6], [2, 0.3], [1, 0.1]], spread: "close" },
+    /* The climb (Round 29, his pick 27 Nov 2026: "The climb definitely"): no level to choose. Every game deals from the
+     * whole category and climbs: Easy's rule until 8 right, Medium's until 16, then Hard's. `climb` marks it; its mix and
+     * spread are read from the stage at each draw (stageOf), so a game gets harder exactly as the player gets it right. */
+    climb: { lives: 3, known: 3, mix: [[1, 1]], spread: "far", climb: true }
   };
+  const CLIMB = [["easy", 0], ["normal", 8], ["hard", 16]];
+  // The stage of the climb after this many right answers.
+  function stageOf(right) { let st = "easy"; for (let i = 0; i < CLIMB.length; i++) if (right >= CLIMB[i][1]) st = CLIMB[i][0]; return st; }
+  // A game of a set length (today's) climbs by tiles placed: the first 40% Easy, to 70% Medium, the rest Hard.
+  function placedStage(placed, length) { const f = placed / Math.max(1, length); return f < 0.4 ? "easy" : f < 0.7 ? "normal" : "hard"; }
+  // How many right answers until the next stage (Infinity on the last).
+  function toNextStage(right) { for (let i = 0; i < CLIMB.length; i++) if (CLIMB[i][1] > right) return CLIMB[i][1] - right; return Infinity; }
 
   // ---- numbers on tiles -------------------------------------------------
 
@@ -289,6 +300,10 @@
       gap: o.gap === false ? 0 : deck.gap || 0.01,
       spread: def.spread,
       mix: def.mix,
+      climb: !!def.climb,
+      // Today's game climbs by tiles placed, not by answers, so everyone is dealt the same ten tiles (one game for all).
+      climbBy: def.climb && o.climbBy === "placed" && o.length ? "placed" : "right",
+      stage: def.climb ? "easy" : level,
       lives: o.lives > 0 ? Math.min(o.lives, def.lives) : def.lives, // a World Tour carries its hearts between stops
       maxLives: def.lives,
       score: 0,
@@ -300,6 +315,15 @@
     };
     const first = deal(g);
     g.line.push({ card: first, side: "left", correct: true, start: true });
+    // Card Table (Round 29) opens on two placed tiles, a gap to fill from the first second. The second is dealt far from
+    // the first (Easy's rule), and the line stays in true order.
+    if (o.starts === 2 && first) {
+      const second = deal(g);
+      if (second) {
+        const at = second.value < first.value ? 0 : 1;
+        g.line.splice(at, 0, { card: second, side: at === 0 ? "right" : "left", correct: true, start: true });
+      }
+    }
     g.hand = deal(g);
     if (!g.hand) finish(g, "deck");
     return g;
@@ -337,11 +361,14 @@
     // (A tile waiting to come back isn't given away as the free first tile.)
     const fresh = left.filter((c) => !g.avoid.has(c.id) && (g.line.length || !g.due.has(c.id)));
     const unseen = fair(fresh.length ? fresh : left);
+    // The climb reads its rule from the stage it has reached; a fixed level keeps its own.
+    if (g.climb) g.stage = g.climbBy === "placed" ? placedStage(g.placements.length, g.length) : stageOf(g.score);
+    const rule = g.climb ? LEVELS[g.stage] : g, mix = rule.mix, spread = rule.spread;
     // Which familiarity to draw this time; if none of it is left, any will do.
-    let want = g.mix[g.mix.length - 1][0];
-    for (let i = 0, sum = 0; i < g.mix.length; i++) {
-      sum += g.mix[i][1];
-      if (m < sum) { want = g.mix[i][0]; break; }
+    let want = mix[mix.length - 1][0];
+    for (let i = 0, sum = 0; i < mix.length; i++) {
+      sum += mix[i][1];
+      if (m < sum) { want = mix[i][0]; break; }
     }
     const rated = unseen.filter((c) => knownIn(c, g.region) === want);
     const pool = rated.length ? rated : unseen;
@@ -351,7 +378,7 @@
     const third = Math.min(2, Math.floor(b * 3));
     const inThird = (c) => Math.min(2, Math.floor((g.rank.get(c.id) / N) * 3)) === third;
     let cands = [];
-    if (g.spread === "close" && lineRanks.length) {
+    if (spread === "close" && lineRanks.length) {
       // Hard: the next tile sits right next to one already on the path (by
       // rank, so it works for any scale); widen only when none is left.
       for (let k = 1; k <= N && !cands.length; k++) cands = pool.filter((c) => dist(c) <= k);
@@ -360,7 +387,7 @@
       // its first tiles, then from the nearer half, so the numbers close in.
       // Within those, one of the low, middle or high tiles, for spread.
       const byDist = pool.slice().sort((x, y) => dist(y) - dist(x));
-      const nearer = g.spread === "normal" && g.line.length >= 3;
+      const nearer = spread === "normal" && g.line.length >= 3;
       const part = Math.max(1, Math.ceil(byDist.length * (nearer ? 0.5 : 0.4)));
       const near = !lineRanks.length ? byDist : nearer ? byDist.slice(-part) : byDist.slice(0, part);
       const band = near.filter(inThird);
@@ -540,7 +567,7 @@
   }
 
   const api = {
-    LIVES, LEVELS, MIN_CARDS,
+    LIVES, LEVELS, MIN_CARDS, CLIMB, stageOf, toNextStage, placedStage,
     format, base, setLocale, rng, hash, utcDay, dayNumber, dailyDeck, msToNextDay,
     checkDeck, createGame, place, skip, hint, closestCall, slotsFor, knownIn, notHere, homeOf, closeTo
   };

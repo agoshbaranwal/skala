@@ -558,3 +558,47 @@ test("Round 26: where a player is, by country", async () => {
   // Today's category is never one made for some places (it's the same for everyone).
   for (const d of decks) if (d.only) assert.ok(d.daily === false || (d.dailyUntil && d.dailyUntil < "2026-12-03"), d.id + " can't be today's puzzle for everyone");
 });
+
+// ---- Round 29: the climb (his pick, 27 Nov 2026) and Card Table's two starting tiles ----------------------------------
+test("the climb's stages: Easy until 8 right, Medium until 16, then Hard", () => {
+  assert.equal(E.stageOf(0), "easy"); assert.equal(E.stageOf(7), "easy");
+  assert.equal(E.stageOf(8), "normal"); assert.equal(E.stageOf(15), "normal");
+  assert.equal(E.stageOf(16), "hard"); assert.equal(E.stageOf(40), "hard");
+  assert.equal(E.toNextStage(5), 3); assert.equal(E.toNextStage(8), 8); assert.equal(E.toNextStage(20), Infinity);
+});
+
+test("a climbing game opens on two tiles in true order, and a seed deals the same game twice", () => {
+  const height = decks.find((d) => d.id === "height");
+  const a = E.createGame(height, { level: "climb", starts: 2, rand: E.rng(42), region: "in" });
+  const b = E.createGame(height, { level: "climb", starts: 2, rand: E.rng(42), region: "in" });
+  assert.equal(a.line.length, 2); assert.ok(isSorted(a)); assert.ok(a.line.every((e) => e.start));
+  assert.deepEqual(a.dealt, b.dealt);
+  assert.ok(a.hand);
+});
+
+test("the climb deals well known tiles first and harder ones once the player is right often", () => {
+  const height = decks.find((d) => d.id === "height");
+  let early = [], late = [];
+  for (let seed = 1; seed <= 40; seed++) {
+    const g = E.createGame(height, { level: "climb", starts: 2, rand: E.rng(seed), region: "in" });
+    while (!g.over && g.score < 22) {
+      const before = g.score, k = E.knownIn(g.hand, "in");
+      (before < 8 ? early : before >= 16 ? late : []).push(k);
+      E.place(g, trueSlot(g));
+    }
+  }
+  const avg = (l) => l.reduce((a, b) => a + b, 0) / l.length;
+  assert.ok(early.length > 100 && late.length > 50, "enough draws");
+  assert.ok(avg(early) < 1.3, "early tiles are well known, got " + avg(early).toFixed(2));
+  assert.ok(avg(late) > 1.8, "late tiles are harder, got " + avg(late).toFixed(2));
+});
+
+test("today's game climbs by tiles placed, so a wrong answer never changes the tiles dealt", () => {
+  const height = decks.find((d) => d.id === "height");
+  const opts = () => ({ level: "climb", starts: 2, length: 10, climbBy: "placed", rand: E.rng(777), region: "all" });
+  const good = E.createGame(height, opts()), bad = E.createGame(height, opts());
+  while (!good.over) E.place(good, trueSlot(good));
+  let k = 0; while (!bad.over) { E.place(bad, k++ % 3 === 0 ? 0 : trueSlot(bad)); }
+  assert.deepEqual(good.dealt.slice(0, bad.dealt.length), bad.dealt);
+  assert.equal(E.placedStage(0, 10), "easy"); assert.equal(E.placedStage(4, 10), "normal"); assert.equal(E.placedStage(7, 10), "hard");
+});
