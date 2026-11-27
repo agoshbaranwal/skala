@@ -523,7 +523,7 @@
       "known": 2,
       "kr": {
         "in": 3,
-        "eu": 1,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
