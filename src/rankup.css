@@ -117,7 +117,7 @@
 /* When the game is the whole web page (mount option page: true), its pages grow
  * and the page itself scrolls; the game screen keeps exactly the screen's height.
  * The tab bar and anything laid over a page are fixed to the screen. */
-.ru[data-scroll="page"][data-paged] { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; overflow-x: clip; }
+.ru[data-scroll="page"][data-paged] { height: auto;  min-height: 100dvh; overflow: visible; overflow-x: clip; }
 .ru[data-scroll="page"][data-paged] .ru-page { height: auto; overflow: visible; }
 .ru[data-scroll="page"] .ru-tabs, .ru[data-scroll="page"] .ru-overlay { position: fixed; }
 .ru-page.tabbed { padding-bottom: 104px; }
@@ -331,7 +331,7 @@ div.ru-row { cursor: default; }
 .ru-ntabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px;    }
 .ru-ntabs button {  border: 0; border-radius: 999px; background: transparent;    cursor: pointer; }
 .ru-practise.ru-btn-primary { min-height: 40px; padding: 0 16px; font-size: 14px; }
-.ru-notes .ru-page-in:has(.ru-nfirst) { min-height: calc(100vh - 150px); min-height: calc(100dvh - 150px); }
+.ru-notes .ru-page-in:has(.ru-nfirst) {  min-height: calc(100dvh - 150px); }
 .ru-nfirst { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 30px 20px 26px; text-align: center; }
 .ru-nfirst .art { --am: #FFFFFF; --aa: var(--ru-accent); --ad: rgba(23, 18, 43, 0.2); width: 112px; height: 112px; border-radius: 30px; display: flex; align-items: center; justify-content: center; background: var(--ru-sun); margin-bottom: 4px; }
 .ru-nfirst h2 { margin: 0; font-weight: 800; font-size: 22px; letter-spacing: -0.4px; }
@@ -524,7 +524,7 @@ div.ru-row { cursor: default; }
   .ru-tray-title { display: block; font-weight: 800; font-size: 19px; }
   .ru-hand {  max-width: 300px;     }
   .ru-hand-name {   line-clamp: 2; }
-  .ru-hand-detail { font-size: 15px;  line-clamp: 3; margin-top: 4px; }
+  .ru-hand-detail { font-size: 15px;   margin-top: 4px; }
   .ru-back { max-width: 300px; font-size: 17px; }
   /* A computer's board is wider, so its tiles are too (216 px), with bigger words. */
   .ru-sign.up { top: 12px; }

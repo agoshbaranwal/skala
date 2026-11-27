@@ -2058,7 +2058,7 @@ def langs():
             fresh(c, extra={"lang": code, "streak": {"n": 128, "last": None, "best": 130, "freezes": 1, "played": [], "frozen": []}, "installNudge": "done"})
             check(wait_state(c, "home", 8), code + ": the game opens")
             check(c.eval("return document.documentElement.dataset.lang") == code, code + ": the page says which language it's in")
-            check(text_of(c, ".ru-home-title") == data["ui"]["Today's puzzle"] and text_of(c, ".ru-poster .nm") == data["ui"]["Film and TV"], code + ": the words are that language's")
+            check(text_of(c, ".ru-home-title") == data["ui"]["Today's puzzle"] and text_of(c, ".ru-poster .nm").replace("\xa0", " ") == data["ui"]["Film and TV"], code + ": the words are that language's")  # a short word glued to the next (Russian "и") is meant
             clean(c, "home", code)
             check(c.eval("return document.documentElement.scrollWidth") <= 360, code + ": the home is no wider than a phone")
             right = c.eval("return Math.round(document.querySelector('.ru-streakpill').getBoundingClientRect().right)")

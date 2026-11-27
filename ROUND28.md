@@ -276,3 +276,17 @@ appear at once (no count-up in Rush); count-ups only in Fastest Finger, Spot and
   searched and looked at): national football shirts, a few brands (Merck, Rimowa, Coutts...), some bands and K-pop
   debuts, ISRO missions, a few prices (Toddynho, Honda Pop, LEGO Falcon, Driza-Bone...).
 - **27 Nov, translations (r28):** 13 translators running (docs/translation/BRIEF-R28.md); second readers next.
+- **27 Nov night, the checks after the look:** the look's prune had taken live styles. A style diff (every element's
+  computed style on 40 screens, phone and computer, light and dark, with the pre-prune files plus look.css vs now) found
+  the losses: Call it's photos (grown to the whole row, names squeezed to nothing), plain rows' padding (the streak
+  page's reminder), the rows card's 2 px. All restored; the rest of the diff was the look working as meant (one poster
+  type size, the tab without a fill). Also: the scored rows of a decided Call it are tinted again in dark (dark text was
+  on the dark page), and Rush keeps his 460 px canvas on phones. Every game screen: no difference.
+- **Covers looked at, region by region:** weak picks replaced by hand (each country's best-known city, the Matterhorn,
+  Jupiter, the Thames, coffee beans, Thums Up, the Corcovado train, Banana milk, Taylor Swift so Madonna isn't on two
+  covers, one face per person). Big Mac prices gets a cover of its own, a Big Mac (`tools/pics.py deckcover`, CC0,
+  credited like every picture): its tiles are countries.
+- **The planned categories that were never built** (§D3: How spicy?, Protein, Goals for their country, When did it
+  happen?, Dog breeds by weight) plus First on sale, Hours of sleep, First film role and Grammy wins: three helpers
+  building them (Food was down to five categories). Netflix, Most-spoken languages and Apps by launch year stay out:
+  no legal photo for a show, a language or an app, and Ethnologue's tables are not ours to reuse.

@@ -148,11 +148,11 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-gap .dot {      font-size: 19px; }
 .ru .ru-gap:active .dot { background: var(--ru-on-page); color: var(--ru-page); }
 @media (hover: hover) { .ru .ru-gap:hover .dot { background: var(--ru-on-page); color: var(--ru-page); } }
-.ru .ru-board[data-drag] .ru-gap.here .dot { height: 60px; border-radius: 16px; background: var(--ru-lift); box-shadow: inset 0 0 0 2.5px var(--ru-on-page); }
+.ru .ru-board[data-drag] .ru-gap.here .dot { height: 60px; border-radius: 16px; background: var(--ru-lift);  }
 /* The two ends: a small label, as on the canvas ("TALLEST" at the top, "SHORTEST" at the foot). */
 .ru .ru-sign { background: var(--ru-page);   text-transform: uppercase; letter-spacing: 0.6px; font-size: 11.5px; }
 /* The tray and the card in your hand. */
-.ru .ru-tray { background: var(--ru-page); border-top: 1px solid var(--ru-lift-2); border-radius: 0; }
+.ru .ru-tray { background: var(--ru-page);  border-radius: 0; }
 .ru .ru-hand { overflow: hidden; height: 88px; border-radius: 20px; padding: 10px 14px 10px 16px; background: var(--pc, var(--cc, #3B22B0)); color: #FFFFFF;  }
 .ru .ru-hand > .ru-pic { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 0; object-fit: cover; z-index: 0; }
 .ru .ru-hand .ru-tshade { background: linear-gradient(90deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.25)); }
@@ -164,7 +164,7 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-hand-name { font-size: 19px; color: #FFFFFF; -webkit-line-clamp: 2; line-clamp: 2; }
 .ru .ru-hand-detail { color: rgba(255, 255, 255, 0.9); }
 .ru .ru-hand .ru-q { color: #FFFFFF; font-family: var(--ru-num); font-weight: 400; font-size: 40px; }
-.ru .ru-hand.lifted { background: var(--ru-lift); box-shadow: none; }
+.ru .ru-hand.lifted {   }
 .ru .ru-hand.lifted > :not(.ru-hand-text) { visibility: hidden; }
 .ru .ru-hand.lifted .ru-hand-name, .ru .ru-hand.lifted .ru-hand-detail { color: var(--ru-on-page-2); }
 /* The fact hangs under the strip it belongs to (over it when the strip is the lowest), its point at the strip. */
@@ -191,7 +191,7 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-tcard .ru-btn:not(.ru-btn-primary) { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
 /* Topics keep their drawings and colours (his ruling), flat now. */
 .ru .ru-poster {  background: var(--c); }
-.ru .ru-poster:active { transform: scale(0.98); box-shadow: none; }
+.ru .ru-poster:active {  box-shadow: none; }
 .ru .ru-hrow, .ru .ru-hrow svg { color: var(--ru-on-page); }
 /* The tab bar: white, a hairline above, the page you're on in ink on pale grey. */
 /* Category cards: the cover photo fills the card, the name on its lower edge (his yes, 26 Nov 2026); the drawing where
@@ -367,7 +367,7 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-qzq h1 {  text-align: center; font-size: clamp(24px, 7.6cqw, 32px); line-height: 1.12; }
 .ru .ru-qztime {     overflow: hidden; }
 .ru .ru-qztime i { display: block; height: 100%; width: 100%;   transition: width 0.1s linear, background-color 0.2s; }
-.ru .ru-qztime[data-low="1"] i { background: #F59E0B; }
+.ru .ru-qztime[data-low="1"] i {  }
 .ru .ru-qzopts {    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(.2,.9,.3,1);  }
 .ru .ru-qzopts.in { opacity: 1; transform: none; pointer-events: auto; }
 .ru .ru-qzopts.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));  }
@@ -419,7 +419,7 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-x-ff .ru-fftile.on::after, .ru .ru-x-ff .ru-fftile.win::after, .ru .ru-x-ff .ru-fftile.lose::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 3px #5B3DF5; background: rgba(91, 61, 245, 0.26); pointer-events: none; }
 .ru .ru-x-ff .ru-fftile.win::after { box-shadow: inset 0 0 0 3px #12A150; background: rgba(18, 161, 80, 0.18); }
 .ru .ru-x-ff .ru-fftile.lose::after { box-shadow: inset 0 0 0 3px #E5484D; background: rgba(229, 72, 77, 0.18); }
-.ru .ru-x-ff .ru-fftile.lose::before { background: #E5484D; border-color: #E5484D; }
+.ru .ru-x-ff .ru-fftile.lose::before {   }
 .ru .ru-x-ff .ru-fftile .you { position: absolute; left: 16px; bottom: 6px; z-index: 3; width: 40px; text-align: center; font-size: 11px; font-weight: 800; color: #FFFFFF; opacity: 0.9; }
 .ru .ru-fflist.deal .ru-fftile { animation: ru-deal 0.32s cubic-bezier(.2,.9,.3,1.2) both; animation-delay: calc(var(--k, 0) * 80ms + 220ms); }
 @keyframes ru-deal { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
@@ -443,7 +443,7 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-ftop { display: flex; align-items: center; justify-content: space-between; }
 .ru .ru-iconbtn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #F4F4F5; color: #111114; display: grid; place-items: center; flex: none; cursor: pointer; }
 .ru[data-theme="dark"] .ru-iconbtn { background: #232328; color: #F4F4F5; }
-.ru .ru-fturn > section + section { margin-top: 8px; }
+.ru .ru-fturn > section + section {  }
 .ru .ru-fturn .ru-card { margin: 0; }
 .ru .ru-ftable { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));  padding: 0; background: none; box-shadow: none; border: 0; transform: none; }
 .ru .ru-ftable .ru-gbox-w { grid-column: auto; --r: 0deg; transform: none; display: flex; }
@@ -465,7 +465,7 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-ftable .ru-gbox::before, .ru .ru-ftable .ru-gbox::after, .ru .ru-ftable .ru-gbox-w::before, .ru .ru-ftable .ru-gbox-w::after { display: none; content: none; }
 .ru .ru-fturn { margin-top: 0;    }
 .ru[data-theme="dark"] .ru-fturn { border-color: #2E2E34; }
-.ru .ru-fturn > section + section { margin-top: 0; border-top: 1px solid #E7E7EA; }
+.ru .ru-fturn > section + section { margin-top: 0;  }
 .ru .ru-ftable .ru-gstk { display: none; }
 
 /* ---- Round 28: Spot (Groups redone: tap all that fit) -------------------------------------------------------------- */
@@ -479,7 +479,7 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-sptile .nm { position: relative; z-index: 2;   font-weight: 800; -webkit-line-clamp: 2; line-clamp: 2; }
 .ru .ru-sptile .val { position: relative; z-index: 2; order: -1; font-family: var(--ru-num);  line-height: 24px; color: #FFFFFF; opacity: 0; white-space: nowrap; margin-bottom: 2px; }
 .ru .ru-sptile.shown .val { opacity: 1; }
-.ru .ru-sptile::before { content: ""; position: absolute;   z-index: 3;   border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.9); box-sizing: border-box;  transition: transform 0.18s cubic-bezier(.2,.9,.3,1.5); }
+.ru .ru-sptile::before { content: ""; position: absolute;   z-index: 3;   border-radius: 50%;  box-sizing: border-box;  transition: transform 0.18s cubic-bezier(.2,.9,.3,1.5); }
 .ru .ru-sptile.on::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit;   pointer-events: none; }
 .ru .ru-sptile.on::before {  transform: scale(1.1); background: #5B3DF5 center / 14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
 .ru .ru-sptile.win::after, .ru .ru-sptile.missed::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit;  pointer-events: none; }
@@ -566,7 +566,7 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 .ru .ru-seeall-link { border: 0; background: none;  font: inherit;    cursor: pointer; }
 .ru[data-theme="dark"] .ru-seeall-link { color: #A99BFF; }
 .ru .ru-tstreak { margin: 12px 0 0; }
-.ru .ru-tstreak > * { background: rgba(255, 255, 255, 0.08) !important; color: #FFD9BF !important; border: 0 !important; box-shadow: none !important; margin: 0 !important; border-radius: 12px; }
+.ru .ru-tstreak > * { background: rgba(255, 255, 255, 0.08) !important; color: #FFD9BF !important; border: 0 !important; box-shadow: none !important; margin: 0 !important;  }
 .ru .ru-tstreak > * * { color: inherit; }
 .ru .ru-carry .tx small { display: block; font-size: 13px; font-weight: 500; color: #5F5F66; margin-top: 2px; }
 

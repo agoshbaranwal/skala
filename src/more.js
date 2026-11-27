@@ -306,15 +306,17 @@
     const hearts = () => h("div", { class: "ru-survbar", role: "status", "aria-label": tx("{n} lives left", { n: lives }) },
       [0, 1, 2].map((k) => { const sv = T._.s("svg", { viewBox: "0 0 28 26", width: 26, height: 24, "aria-hidden": "true" }); sv.appendChild(T._.s("path", { d: T._.HEART, fill: "currentColor" })); return h("i", { class: "ru-survheart", "data-on": String(k < lives) }, sv); }),
       null);
+    // The seconds big, the tenth small, as a stopwatch sets them ("42" ".3"; the text still reads 42.3 in each language).
+    const secs = (ms) => { const t = I.dec1(Math.floor(ms / 100) / 10), m = /^(.*?)(\D\d)$/.exec(t); return m ? [m[1], h("small", { text: m[2] })] : [t]; };
     const clock = () => surv ? hearts() : h("div", { class: "ru-rushbar", role: "timer", "aria-label": tx("Time left"), "data-low": String(timeLeft() < 10000) },
-      h("span", { class: "trk" }, h("i", { style: "width:" + Math.min(100, 100 * timeLeft() / (RUSH_TIME * 1000)).toFixed(2) + "%" })), h("span", { class: "t", text: I.dec1(Math.floor(timeLeft() / 100) / 10) }),
+      h("span", { class: "trk" }, h("i", { style: "width:" + Math.min(100, 100 * timeLeft() / (RUSH_TIME * 1000)).toFixed(2) + "%" })), h("span", { class: "t" }, ...secs(timeLeft())),
       h("span", { class: "pips", "aria-hidden": "true" }, Array.from({ length: RUSH_RUN }, (_, i) => h("b", { "data-on": String(i < run % RUSH_RUN) }))));
     const draw = () => {
       if (!bar || !bar.isConnected) return;
       if (surv) { bar.querySelectorAll(".ru-survheart").forEach((b, k) => { b.dataset.on = String(k < lives); }); bar.dataset.last = String(lives === 1); bar.setAttribute("aria-label", tx("{n} lives left", { n: lives })); return; }
       const ms = timeLeft(), sec = Math.ceil(ms / 1000);
       bar.querySelector("i").style.width = Math.min(100, 100 * ms / (RUSH_TIME * 1000)).toFixed(2) + "%";
-      bar.querySelector(".t").textContent = I.dec1(Math.floor(ms / 100) / 10);
+      bar.querySelector(".t").replaceChildren(...secs(ms));
       bar.dataset.low = String(ms < 10000);
       bar.querySelectorAll(".pips b").forEach((b, i) => { b.dataset.on = String(i < run % RUSH_RUN); });
       if (since && ms > 0 && sec <= 5 && sec !== lastTick) { lastTick = sec; this.sfx("hurry"); buzz(8); }

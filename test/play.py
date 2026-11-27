@@ -1122,7 +1122,9 @@ HEADER_JS = """
 """
 BAR_JS = """
   const bar = document.querySelector('.ru-bar'), kids = [...bar.children].filter(k => getComputedStyle(k).display !== 'none').map(k => k.getBoundingClientRect());
-  const row = kids.every(k => Math.abs((k.top + k.bottom) - (kids[0].top + kids[0].bottom)) < 8);
+  // Round 28: on a phone the hearts and the run have their own line under the name; the name's line is one row.
+  const first = [...bar.children].filter(k => getComputedStyle(k).display !== 'none' && !k.matches('.ru-hearts, .ru-streak')).map(k => k.getBoundingClientRect());
+  const row = first.every(k => Math.abs((k.top + k.bottom) - (first[0].top + first[0].bottom)) < 8);
   const clash = kids.some((k, i) => kids.slice(i + 1).some(o => k.left < o.right - 1 && o.left < k.right - 1 && k.top < o.bottom - 1 && o.top < k.bottom - 1));
   return { row, clash, fits: bar.scrollWidth <= bar.clientWidth + 1 && kids.every(k => k.right <= innerWidth), height: bar.getBoundingClientRect().height };
 """
@@ -1143,7 +1145,7 @@ def header():
             start(c, "followers")
             b = c.eval(BAR_JS)
             check(b["fits"] and not b["clash"], f"{name}: the game's header fits with the longest category name {b}")
-            if mob: check(b["row"] and b["height"] <= 50, f"{name}: the game's header is one row {b}")
+            if mob: check(b["row"] and b["height"] <= 84, f"{name}: the game's header: the name in one row, the hearts and the run under it {b}")
 
 def truth_of(c):
     st = state(c)
