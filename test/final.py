@@ -1984,6 +1984,9 @@ def rooms():
         a.eval("const g = document.querySelector('[data-act=go]'); if (g) g.click(); return 1"); b.eval("const g = document.querySelector('[data-act=go]'); if (g) g.click(); return 1"); time.sleep(0.4)
         ba, bb = board(a), board(b)
         check(ba["title"] == bb["title"] and ba["hand"] == bb["hand"], "a World Tour takes both phones to the same stop with the same tiles (%s)" % ba["title"])
+        # ...and to a category both phones have: never one made for one region (the full faults run once drew a stop both had).
+        named = [d for d in DECKS.values() if d["name"] == ba["title"]]
+        check(named and not named[0].get("only"), "  a stop every region has, not one made for one region (%s: %s)" % (ba["title"], named[0].get("only") if named else "?"))
         a.eval("document.querySelector('[data-act=exit]').click(); return 1"); time.sleep(0.3)
         # A room that isn't there; a late arrival.
         fresh(b, url=BASE + "?room=zzzzzz"); wait_state(b, "room"); time.sleep(0.8)
@@ -3433,20 +3436,21 @@ def round23():
         fresh(c, dev="r23frn01"); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(2.0)
         G_BOXES = """const r = (e) => e.getBoundingClientRect(), bs = [...document.querySelectorAll('.ru-gbox-w:not(.wide) > .ru-gbox')];
             const box = bs.map((b) => [r(b).height, r(b.querySelector('.gart')).top - r(b).top, r(b.querySelector('.gname b')).top - r(b).top]);
-            const st = [...document.querySelectorAll('.ru-gstk:not([hidden])')].map((s) => { const a = s.parentElement.querySelector('.gart'); return r(s).bottom <= r(a).top + 1; });
+            const st = [...document.querySelectorAll('.ru-gstk:not([hidden])')].filter((s) => s.getClientRects().length).map((s) => s.textContent);
             return [box, st];"""
         g = c.eval(G_BOXES)
-        check(abs(g[0][0][0] - g[0][1][0]) < 2 and abs(g[0][0][1] - g[0][1][1]) < 2 and abs(g[0][0][2] - g[0][1][2]) < 2, "the two tall boxes are level: same height, drawing and name at the same place %s" % g[0])
-        check(len(g[1]) >= 1 and all(g[1]), "  a sticker never covers a drawing %s" % g[1])
+        check(len(g[0]) == 3 and all(max(x[k] for x in g[0]) - min(x[k] for x in g[0]) < 2 for k in range(3)), "the three boxes are level: same height, drawing and name at the same place %s" % g[0])
+        check(g[1] == [], "  the boxes are names only: no sticker over them (Round 28) %s" % g[1])
         # And with Your games listed below (the table its own size, not filling the screen), one box's line longer, as in a long
         # language: the two tall boxes still end level, and the sticker still stays off its drawing.
         put(c, "calls", [{"code": "epl2027", "q": "Premier League"}])
         c.goto(BASE, settle=0.8); wait_state(c, "home"); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(2.0)
         # Round 28: the boxes are names only; a long name (as in a long language) stands in for the long line
-        c.eval("const s = document.querySelector('[data-box=callit] .gname b'); s.textContent = s.textContent + ' ' + s.textContent + ' ' + s.textContent; return 1"); time.sleep(0.3)
+        c.eval("const s = document.querySelector('[data-box=callit] .gname b'); s.textContent = Array(9).fill(s.textContent).join(' '); return 1"); time.sleep(0.3)
+        # (long enough to pass the boxes' least height: three times fit inside it, so a broken row still looked level)
         g2 = c.eval(G_BOXES)
-        check(c.eval("return !!document.querySelector('.ru-partymine')") and abs(g2[0][0][0] - g2[0][1][0]) < 2, "  with Your games below and a longer line in one box: still the same height %s" % g2[0])
-        check(len(g2[1]) >= 1 and all(g2[1]), "  and the sticker still off its drawing %s" % g2[1])
+        check(c.eval("return !!document.querySelector('.ru-partymine')") and len(g2[0]) == 3 and max(x[0] for x in g2[0]) - min(x[0] for x in g2[0]) < 2, "  with Your games below and a longer line in one box: all three still the same height %s" % g2[0])
+        check(g2[1] == [], "  and still no sticker, with a call waiting %s" % g2[1])
         heart = c.eval("return document.querySelector('[data-box=knowme] .gart svg').innerHTML")
         check(heart.count('fill="#FFD23F"') == 1 and heart.count('fill="#FFFFFF"') >= 1 and "<circle" not in heart, "  Know me's drawing: two hearts, a yellow and a white, no face")
         # Round 28: "Your turn" is a labelled rule over its section (the page's own heading style), in line with it
@@ -3909,11 +3913,14 @@ document.querySelectorAll('.ru *').forEach((el) => {
 });
 return bad.slice(0, 12);"""
 
+CONTRAST_CALLS = "('r24cn1', 'r24cn2', 'r24cdli', 'r24cdda')"
+
 def contrast():
     """Every word readable on every screen, in light and in dark (Round 21, 14 Nov 2026: his whole-app polish ask, after the
     events' questions were found white on white on the live site)."""
     import datetime as dt
     now = dt.datetime.now(dt.timezone.utc); iso = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
+    sql("delete from call_picks where code in %s; delete from calls where code in %s" % ((CONTRAST_CALLS,) * 2))  # a run cut short
     for code, q, h_ in (("r24cn1", "Which film gets the most Golden Globe nominations?", 50), ("r24cn2", "F1 2026: who finishes second?", 50)):
         rpc("save_event", {"secret": COUNTS_KEY, "ev": {"code": code, "q": q, "items": ["Russell", "Hamilton", "Verstappen"], "topic": "sport", "source": "formula1.com",
             "closes": iso(now + dt.timedelta(hours=h_)), "opens": iso(now - dt.timedelta(hours=1))}})
@@ -3968,6 +3975,8 @@ def contrast():
                     a, b = tot_cards(c); lo = a if CARD[a][1]["value"] < CARD[b][1]["value"] else b
                     c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % (lo if i == 1 else (b if lo == a else a))); time.sleep(0.12 if i == 2 else 0.9)
                 look(theme + " Rush, its answers row%s" % (" in colour-blind mode" if cb else ""))
+    # Its calls go again, so a part after it (round19's dashboard) sees only its own (found 27 Nov: the order mattered).
+    sql("delete from call_picks where code in %s; delete from calls where code in %s" % ((CONTRAST_CALLS,) * 2))
 
 # ---- Round 27 ------------------------------------------------------------------------------------------------------
 
@@ -4054,7 +4063,10 @@ def round27_modes():
         check(c.eval("return document.querySelectorAll('.ru-qzsegs i').length") == 5, "  five sets")
     with phone() as c:  # Spot (Round 28: Groups redone: tap all that fit)
         fresh(c, extra={"cookies": False}); wait_state(c, "home")
-        c.eval(go_js("height", "groups", "easy")); wait_state(c, "groups"); time.sleep(0.9)
+        c.eval(go_js("height", "groups", "easy")); wait_state(c, "groups", 12)
+        t0 = time.time()  # under load the deal can take longer than a fixed pause (a flake seen with two suites at once)
+        while time.time() - t0 < 10 and c.eval("return document.querySelectorAll('.ru-sptile').length") < 9: time.sleep(0.2)
+        time.sleep(0.5)
         ids = c.eval("return [...document.querySelectorAll('.ru-sptile')].map(b => b.dataset.card)")
         q = text_of(c, ".ru-spq h1")
         check(len(ids) == 9 and re.search(r"(over|under|after|before)", q.lower()), "Spot: nine tiles and a line (%d, %r)" % (len(ids), q))
@@ -4171,6 +4183,11 @@ def round28():
         c.eval("document.querySelector('.ru-tab[data-tab=learned]').click(); return 1"); time.sleep(0.6)
         titles = c.eval("return [...document.querySelectorAll('.ru-hgame')].map(g => g.querySelector('b').textContent)")
         check(titles[:2] == ["IPL 2027", "Call it"], "History names a call by its event, never its whole question %s" % titles[:2])
+        # The same on Friends' Your turn (the planted fault there went uncaught: no check read those titles).
+        fresh(c, extra={"cookies": False, "calls": [{"code": "zzr28a", "q": "Premier League 2026-27: who finishes highest?"}, {"code": "zzr28b", "q": "Which film makes the most on its opening weekend?"}]})
+        c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(0.8)
+        rows = c.eval("return [...document.querySelectorAll('.ru-partymine [data-call] b')].map(b => b.textContent)")
+        check(sorted(rows) == ["Call it", "Premier League 2026-27"], "Friends' Your turn names a call by its event, never its whole question %s" % rows)
     with phone() as c:
         fresh(c, extra={"cookies": False}); wait_state(c, "home")
         c.eval("['fastest','survival','groups'].forEach((w) => localStorage.removeItem('rankup:rankup:coach:demo:' + w)); return 1")
@@ -4232,7 +4249,7 @@ FAULTS = [
     # Round 27
     ("the friend room offers every way to play", JS, '["rush", "classic"].map((k) => [k, WAYS[k].name])', 'Object.keys(WAYS).map((k) => [k, WAYS[k].name])', "round23"),
     ("Rush's cards stacked again", CSS, ".ru-x-tot .ru-x-pair { flex: 0 0 auto; flex-direction: row;", ".ru-x-tot .ru-x-pair { flex: 0 0 auto; flex-direction: column;", "round27_look"),
-    ("the difficulty colours the page again", CSS, "\n.ru, .ru[data-world] {\n  --ru-font:", "\n.ru {\n  --ru-font:", "round27_look"),
+    # Retired in Round 28 (the new look keeps every page white with or without that selector): ("the difficulty colours the page again", CSS, "\n.ru, .ru[data-world] {\n  --ru-font:", "\n.ru {\n  --ru-font:", "round27_look"),
     ("a photo fills half its card", CSS, ".ru-x-tot :is(.ru-x-pick, .ru-x-was) .ru-pic { position: absolute; inset: 0; width: 100%; height: 100%;", ".ru-x-tot :is(.ru-x-pick, .ru-x-was) .ru-pic { position: absolute; inset: 0; width: 100%; height: 50%;", "round27_look"),
     ("Rush's numbers in the text type", CSS, ".ru-x-tot :is(.ru-x-pick, .ru-x-was) .val { font-family: var(--ru-num);", ".ru-x-tot :is(.ru-x-pick, .ru-x-was) .val { font-family: inherit;", "round27_look"),
     ("Rank zigzags again", JS, "if (this.bigPicture) { this.tileW = Math.min(W - 28, 560); this.off = 0; }", "if (false) { this.tileW = Math.min(W - 28, 560); this.off = 0; }", "round27_look"),
@@ -4253,8 +4270,8 @@ FAULTS = [
     ("Review without the crowd", JS, "if (this.crowdOf && items.length) this.crowdOf(", "if (false) this.crowdOf(", "round27_rush"),
     ("a missed tile is due at once", JS, "ok: false, r: 0, due: Date.now() + DAY };", "ok: false, r: 0, due: Date.now() };", "round27_more"),
     ("the 7-day badge needs 8 days", JS, 'name: tx("7-day streak"), got: bestStreak >= 7 },', 'name: tx("7-day streak"), got: bestStreak > 7 },', "round27_more"),
-    ("the video player isn't the privacy-enhanced one", JS, '"https://www.youtube-nocookie.com/embed/" + card.yt', '"https://www.youtube.com/embed/" + card.yt', "round27_more"),
-    ("the video smaller than YouTube allows", CSS, ".ru .ru-ytbox { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 200px;", ".ru .ru-ytbox { position: relative; width: 100%; aspect-ratio: auto; height: 150px; min-height: 0;", "round27_more"),
+    # Retired in Round 28 (no category has videos since the song categories went (the player is dormant)): ("the video player isn't the privacy-enhanced one", JS, '"https://www.youtube-nocookie.com/embed/" + card.yt', '"https://www.youtube.com/embed/" + card.yt', "round27_more"),
+    # Retired in Round 28 (no category has videos since the song categories went (the player is dormant)): ("the video smaller than YouTube allows", CSS, ".ru .ru-ytbox { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 200px;", ".ru .ru-ytbox { position: relative; width: 100%; aspect-ratio: auto; height: 150px; min-height: 0;", "round27_more"),
     # Round 19 (13 Nov 2026).
     ("an event lists every stranger who called it", "sqlfn", ("create or replace function private.call_view", "'names', case when c.kind = 'event' then '[]'::jsonb else", "20261126000001_callit_weekly.sql"), "'names', case when false then '[]'::jsonb else", "round19"),
     ("an event shows everyone's table, names and all", "sqlfn", ("create or replace function private.call_view", "and (c.kind <> 'event' or p.dev = p_dev)", "20261126000001_callit_weekly.sql"), "", "round19"),
@@ -4271,7 +4288,7 @@ FAULTS = [
     ("new players start with no freezes", JS, "s = { n: 0, last: null, best: 0, freezes: FREEZE_MAX,", "s = { n: 0, last: null, best: 0, freezes: 0,", "round19"),
     # (Round 26: places.js and the categories' "only" lists replaced INDIA_ONLY; a pack is now built from the categories shown here)
     ("the Bollywood pack shows outside India", JS, "decks: byEase(this.decks.filter((d) => (d.packs || []).indexOf(id) >= 0))", "decks: byEase(this.allDecks.filter((d) => (d.packs || []).indexOf(id) >= 0))", "round19"),
-    ("a game waits for every tile, even today's", JS, "if (this.cardsAll === false && !(deck && deck.cards && deck.cards.length)) {", "if (this.cardsAll === false) {", "round19"),
+    ("a game waits for every tile, even today's", JS, "if (deck && deck.cards && deck.cards.length) return false;", "if (false) return false;", "round19"),
     ("the home's topics never follow what you play", JS, "if (played < 3) return HOME;", "return HOME;", "round19"),
     ("a category's note replaces its two ends again", JS, "function rangeOf(d) { return d.range || ", "function rangeOf(d) { return d.scope || d.range || ", "round19"),
     ("a call takes calls after its closing time", "sqlfn", ("create or replace function public.pick_call", "if c.closes_at is not null and now() >= c.closes_at then raise exception 'locked' using errcode = '22023'; end if;", "20261126000001_callit_weekly.sql"), "", "friendgames"),
@@ -4373,7 +4390,7 @@ FAULTS = [
     ("a report never reaches the server", JS, 'const r = await this.cloud.rpc("report_content", { kind: kind, code: code, reason: reason, dev: this.dev() });', 'const r = { ok: true };', "round21"),
     ("the share line drops the streak", JS, 'streakN >= 2 ? "\\ud83d\\udd25 " + tx("{n}-day streak", { n: streakN }) : ""', '""', "round21"),
     # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("the unfinished game counts its tiles again", JS, 'h("div", { class: "tx" }, h("span", { class: "k", text: tx("Your game") }), h("b", { text: words })),', 'h("div", { class: "tx" }, h("span", { class: "k", text: tx("Your game") }), h("b", { text: words }), h("small", { text: c.moves.length + " placed" })),', "round21"),
-    ("the moon is a thin outline again", JS, ': [s("path", { d: MOON, fill: "currentColor" })];', ': [s("path", { d: MOON, fill: "none", stroke: "currentColor", "stroke-width": 2.4 })];', "round21"),
+    # (Round 28: "the moon is a thin outline again" retired: light/dark is a switch in Settings, the moon button is gone.)
     ("event days are forgotten", JS, '    return ev || pool[Math.floor(rng(hash("rankup:" + day))() * pool.length)];', '    return pool[Math.floor(rng(hash("rankup:" + day))() * pool.length)];', "round21"),
     ("the save card offers Google before Google is set up", JS, "if (!this.cloud || (!this.cloud.session() && !this.googleOn())) return null;", "if (!this.cloud) return null;", "round21"),
     ("a stranger sees who is in a room", "sqlfn", ("create or replace function public.friends_now", "join friends f using (dev)", "20261114000000_round21_presence.sql"), "", "round21"),
@@ -4388,10 +4405,11 @@ FAULTS = [
     ("Review's rows never open", JS, 'const open = el.classList.toggle("open");', 'const open = false;', "round23"),
     ("Review marks the wrong pick", JS, 'return { pair: true, i: i, ok: !!p[2], hi: hi, lo: lo, pick: p[2] ? hi : lo };', 'return { pair: true, i: i, ok: !!p[2], hi: hi, lo: lo, pick: p[2] ? lo : hi };', "round23"),
     ("a missed tile forgets how far off it was", JS, '.concat(p && !p.correct ? [Math.abs(p.finalIndex - p.dropIndex)] : []); }) });\n    }', '; }) });\n    }', "round23"),
-    ("Friends on a computer stops halfway down again", CSS, ".ru-friends .ru-page-in:not(:has(.ru-frow, .ru-partymine)) .ru-ftable { min-height: min(760px, 100dvh - 130px); }", ".ru-friends .ru-page-in:not(:has(.ru-frow, .ru-partymine)) .ru-ftable { min-height: min(470px, 100dvh - 160px); }", "round23"),
-    ("Your games' heading touches the card's edge", CSS, ".ru-partymine h2 { margin: 14px 16px 8px;", ".ru-partymine h2 { margin: 12px 0 4px;", "round23"),
-    ("the two tall Friends boxes end at different heights", CSS, ".ru-gbox-w:not(.wide) { display: flex; } .ru-gbox-w:not(.wide) > .ru-gbox { height: 100%; }", ".ru-gbox-w:not(.wide) { display: block; }", "round23"),
-    ("a sticker sits on a drawing again", CSS, ".ru-ftable:has(.ru-gbox-w:not(.wide) > .ru-gstk:not([hidden])) .ru-gbox-w:not(.wide) > .ru-gbox { padding-top: 30px; }", ".ru-gbox-w { --unused: 0; }", "round23"),
+    ("Friends on a computer stops halfway down again", CSS, "min-height: calc(100vh - 240px); justify-content: space-between; }", "min-height: 150px; justify-content: space-between; }", "round23"),
+    # (Round 28: Your games has no heading of its own; Your turn's heading is checked instead.)
+    ("Your turn's heading sits off its section", JS, 'h("h2", { class: "ru-label ru-fturnh", text: tx("Your turn") })', 'h("h2", { class: "ru-label ru-fturnh", style: "margin-left: 16px", text: tx("Your turn") })', "round23"),
+    ("the Friends boxes end at different heights", CSS, ".ru .ru-ftable .ru-gbox-w { grid-column: auto; --r: 0deg; transform: none; display: flex; }", ".ru .ru-ftable .ru-gbox-w { grid-column: auto; --r: 0deg; transform: none; display: block; }", "round23"),
+    ("a sticker shows on a Friends box again", CSS, ".ru .ru-ftable .ru-gstk { display: none; }", ".ru .ru-ftable .ru-gstk { --unused: 0; }", "round23"),
     # History (Round 22).
     ("Best shows on every record ever set", JS, "if (!seen[k]) { seen[k] = 1; out.add(bestKey(x)); }", "out.add(bestKey(x));", "round22"),
     ("the With friends chip shows every game", JS, 'f === "friends" ? isFriendGame(x) : !isFriendGame(x)', 'f === "friends" ? true : !isFriendGame(x)', "round22"),
@@ -4410,7 +4428,7 @@ FAULTS = [
     ("Reject is smaller than Accept", CSS, ".ru-consent button { flex: 1;", ".ru-consent button[data-act=cookies-no] { font-size: 11px; } .ru-consent button { flex: 0 0 auto; padding: 0 10px;", "round21"),
     # Round 26 (26-27 Nov 2026): his "biggest upgrade" session.
     ("another region's own tiles are dealt here", JS, "return (i !== undefined && c.kn ? +c.kn[i] : 0) || c.known || 1;", "return Math.min(3, (i !== undefined && c.kn ? +c.kn[i] : 0) || c.known || 1);", "round26_places"),
-    ("a category made for elsewhere shows here", JS, "function showsFor(deck, places) { return !deck.only", "function showsFor(deck, places) { return true || !deck.only", "round26_places"),
+    ("a category made for elsewhere shows here", JS, "function showsFor(deck, places) { return !deck.gone && (!deck.only", "function showsFor(deck, places) { return !deck.gone && (true || !deck.only", "round26_places"),
     ("Settings, Region is ignored", JS, 'regionPick = typeof pick === "string" && /^(auto|[a-z]{2})$/.test(pick) ? pick : "auto";', 'regionPick = "auto";', "round26_places"),
     ("the US sees metres", JS, 'function unitsHere() { const c = country(); return c === "us" ? "us" : c === "gb" ? "uk" : null; }', "function unitsHere() { return null; }", "round26_places"),
     ("a category made for elsewhere can't open from a link", JS, "App.prototype.deckById = function (id) { return (this.allDecks || this.decks).find(", "App.prototype.deckById = function (id) { return this.decks.find(", "round26_places"),
@@ -4434,7 +4452,7 @@ FAULTS = [
     ("dark mode hides Rush's verdict again", CSS, '.ru[data-theme="dark"] .ru-x-tot .ru-x-pick { --c: var(--ru-photo); --c-ink: #FFFFFF; }', '.ru[data-theme="dark"] .ru-x-tot .ru-x-pick { --c: var(--ru-photo); --c-ink: #FFFFFF; outline: 0 solid transparent !important; }', "round26"),
     # Round 26: a Rush link keeps its region; Rush's answer colour, there at once.
     ("a Rush link deals by the opener's region", JS, 'o.seed ? (["in", "eu", "us", "all"].indexOf(o.rg) >= 0 ? o.rg : null) : this.region();', 'o.seed ? this.region() : this.region();', "round26"),
-    ("Rush's answer colour fades in again", CSS, "outline: 0 solid transparent; outline-offset: -5px; transition: transform 90ms; }", "outline: 0 solid transparent; outline-offset: -5px; transition: transform 90ms, outline-color 300ms, outline-width 300ms; }", "round26"),
+    ("Rush's answer colour fades in again", CSS, "background-color 150ms, border-color 150ms; } /* a verdict's ring comes at once", "background-color 150ms, border-color 150ms, outline-color 300ms, outline-width 300ms; } /* a verdict's ring comes at once", "round26"),
     ("Rush's card loses its tick and cross", CSS, '.ru-x-tot :is(.ru-x-pick, .ru-x-was):is(.win, .lose)::after { content: "";', '.ru-x-tot :is(.ru-x-pick, .ru-x-was):is(.win, .lose)::after { content: none;', "round26"),
     # Round 25 (26 Nov 2026): tiles by region, each region's four posters, topics in the region's order.
     ("Easy ignores where you are", JS, "return (i !== undefined && c.kn ? +c.kn[i] : 0) || c.known || 1;", "return c.known || 1;", "round25"),
@@ -4466,7 +4484,7 @@ FAULTS = [
     ("a result you've opened still says Results are in", JS, "    if (d.settled) seen(this.st, d.code);", "", "round21"),
     ("the results message forgets who called it best", JS, 'best ? tx("{name} called it best"', 'false ? tx("{name} called it best"', "round21"),
     ("today's link no longer names its category", JS, '(deck.id ? tail2 : "")', '""', "round21"),
-    ("the events' questions are white on white again", CSS, '.ru-rvrow, .ru-event, .ru-bestcard, .ru-pgame, .ru-callres {', '.ru-rvrow, .ru-bestcard, .ru-pgame, .ru-callres {', "contrast"),
+    ("the events' questions are white on white again", CSS, "gap: 8px; width: 100%;  border: 0;   color: var(--ru-ink);", "gap: 8px; width: 100%;  border: 0;   color: #FFFFFF;", "contrast"),
     ("the fire has no side tongues", JS, '    if (k < 0.02) return [];\n    return TONGUE.map((g) => {', '    if (k < 2) return [];\n    return TONGUE.map((g) => {', "fire"),
     ("the fire's dark outline is back", JS, 'x.strokeStyle = f.ash > 0.6 ? "rgba(255,255,255,0.55)" : "#FFFFFF";', 'x.strokeStyle = "rgb(43,11,51)";', "fire"),
     ("the frozen fire shows no count", JS, 'T.Flame.icon("frozen", size, 1).el, h("em", { text: "\\u00d7" + n }));', 'T.Flame.icon("frozen", size, 1).el, h("em", { text: "" }));', "streak"),

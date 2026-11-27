@@ -670,6 +670,12 @@ for _d in ("spotifyfollowers", "spotifylisteners", "bandsformed"): GROUPS.append
 COMPANIES.append("chains")
 ALL[:] = DECKS + COMPANIES + CLUBS + PEOPLE
 ALL.extend(d for d in KIND_OF_DECK if d not in ALL)
+# Round 28's second wave (27 Nov 2026): the food, the dog and the moment itself; a brand's first product as it
+# is sold; the footballer, the film star and the Grammy act as themselves. data/pics/titles.json names every file.
+for _d in ("intlgoals", "filmdebut", "grammys"): PEOPLE.append(_d)
+GROUPS.append("grammys")
+COMPANIES.append("firstsale")
+ALL.extend(d for d in ("protein", "firstsale", "intlgoals", "whenhappened", "dogs", "filmdebut", "grammys") if d not in ALL)
 PEOPLE_MORE, GROUPS_MORE = PEOPLE, GROUPS
 # A country, a dependent territory or a constituent country (Wikidata P31): it shows a landmark, never its flag.
 COUNTRY_TYPES = {"Q6256", "Q3624078", "Q46395", "Q161243", "Q15634554", "Q3336843", "Q1763527", "Q15239622", "Q7275", "Q112099",

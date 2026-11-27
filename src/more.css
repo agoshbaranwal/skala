@@ -619,7 +619,6 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-tcard .ru-todaybtns .ru-btn-primary { flex: 1; }
 .ru-tcard .ru-todayshare { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
 /* The light/dark switch beside the flag. */
-.ru-themebtn { color: var(--ru-accent); }
 /* The sheet says it's today's puzzle above the category's name. */
 .ru-pskicker { display: block;      }
 /* Keep going, under today's result: the other way to play it, then two more categories. */

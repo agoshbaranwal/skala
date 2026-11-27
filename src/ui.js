@@ -781,23 +781,7 @@
     if (this.afterHome) this.afterHome();
     if (this.askDownloadNow()) setTimeout(() => { if (this.el.dataset.state === "home" && !this.el.querySelector(".ru-overlay") && !this.el.querySelector(".ru-consent")) this.downloadAsk(); }, 900);
   };
-  // The light/dark switch beside the flag (13 Nov 2026). Light is the default; dark only when someone picks it.
-  // His pick A (14 Nov 2026): solid shapes, like the flag and the fire beside it, not a thin outline.
-  const MOON = "M14.6 2.6A9.6 9.6 0 1 0 21.4 15.2 7.4 7.4 0 0 1 14.6 2.6z";
-  const SUN_RAYS = [0, 45, 90, 135, 180, 225, 270, 315];
-  const themeIcon = (dark) => {
-    const svg = s("svg", { viewBox: "0 0 24 24", width: 21, height: 21, "aria-hidden": "true", class: "ru-themeico" });
-    const kids = dark ? [s("circle", { cx: 12, cy: 12, r: 5.2, fill: "#FFD23F" })].concat(SUN_RAYS.map((a) => s("rect", { x: 10.9, y: 1, width: 2.2, height: 4.4, rx: 1.1, fill: "#FFD23F", transform: "rotate(" + a + " 12 12)" })))
-      : [s("path", { d: MOON, fill: "currentColor" })];
-    kids.forEach((k) => svg.appendChild(k));
-    return svg;
-  };
-  App.prototype.themeButton = function () {
-    const dark = this.el.dataset.theme === "dark", label = dark ? tx("Light theme") : tx("Dark theme");
-    return h("button", { class: "ru-lang ru-themebtn", type: "button", "data-act": "theme", "aria-label": label, title: label,
-      onclick: () => { this.setTheme(!dark); if (this.el.dataset.state === "home") this.home(); else { const b = this.el.querySelector(".ru-themebtn"); if (b) b.replaceWith(this.themeButton()); } } },
-      themeIcon(dark));
-  };
+  // (Light and dark: a switch in Settings since Round 21; the moon button beside the flag went with it.)
   // The home's four posters: the topics you play most, once you've played a few games; Movies, Sports, Food, Music before.
   App.prototype.homeTopics = function () {
     const groups = this.groups(), count = {};
