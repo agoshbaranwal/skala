@@ -49,10 +49,10 @@ chips start on Rush), no new play-together modes, no extra dailies.
 
 ## Build list (status: todo / doing / done)
 ### A. The game
-- [~] A1 The climb (engine DONE: LEVELS.climb, stageOf 8/16, placedStage for today's 10 tiles, starts:2; 4 unit tests) — UI todo: deal by regional rating and spacing by progress (8 / 16 right); no level choice anywhere; colour
+- [~] A1 The climb (UI: level() = climb, today's spec from CLIMB_FROM 2026-12-05 (set at release), world colour per stage via climbAt in table.js; Rush/Quiz todo) (engine DONE: LEVELS.climb, stageOf 8/16, placedStage for today's 10 tiles, starts:2; 4 unit tests) — UI todo: deal by regional rating and spacing by progress (8 / 16 right); no level choice anywhere; colour
   world follows the climb inside a game; seep + stamp; bests and medals per category per way (old per-level bests kept
   readable in History)
-- [ ] A2 Rank → Card Table (port the prototype into the game's code, every place Rank is played: categories, today's
+- [~] A2 (src/table.js + src/table.css BUILT and smoke-tested in the game: rest, drag, tap bars, keys, reveal, wrong, stamp, end; polish owed: sticky caps on long lines, wrong-at-bottom in view) Rank → Card Table (port the prototype into the game's code, every place Rank is played: categories, today's
   game, rooms, challenges, World Tour if kept), drag kept, tap/keyboard fallback, all edge cases from the prototype
 - [ ] A3 Rush: ∞ s / 60 s split chip; ∞ = three hearts (Survival's rules), default ∞; separate bests; challenges carry it
 - [ ] A4 Quiz: one round, four kinds, one uniform screen frame; FF/Spot content rules (known reference, regional anchors,

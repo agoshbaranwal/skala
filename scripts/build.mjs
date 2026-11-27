@@ -24,11 +24,11 @@ const langs = fs.existsSync("i18n") ? fs.readdirSync("i18n").filter((f) => /^[a-
 const langFiles = Object.fromEntries(langs.map((f) => [f.slice(0, 2), JSON.stringify(JSON.parse(fs.readFileSync("i18n/" + f, "utf8")))]));
 const langStamp = (text) => createHash("sha1").update(text).digest("hex").slice(0, 10);
 
-const jsSource = banner + ["src/engine.js", "src/places.js", "src/native.js", "src/icons.js", "src/art.js", "src/i18n.js", "src/ui.js", "src/flame.js", "src/more.js", "src/friends.js", "src/party.js", "src/modes.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n")
+const jsSource = banner + ["src/engine.js", "src/places.js", "src/native.js", "src/icons.js", "src/art.js", "src/i18n.js", "src/ui.js", "src/flame.js", "src/more.js", "src/friends.js", "src/party.js", "src/modes.js", "src/table.js"].map((f) => fs.readFileSync(f, "utf8")).join("\n")
   .replace('"__LANG_STAMPS__"', JSON.stringify(Object.fromEntries(Object.entries(langFiles).map(([c, t]) => [c, langStamp(t)]))));
 // The stylesheet ships without its notes (11 Nov 2026: they were a fifth of it); the notes stay in src/.
 // Round 28: src/look.css (his pick, "A's pages, B's game pieces") loads last and is the look; the older files hold layout.
-const cssSource = banner + ["src/rankup.css", "src/more.css", "src/flame.css", "src/picture.css", "src/look.css"].map((f) => fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n{2,}/g, "\n")).join("\n");
+const cssSource = banner + ["src/rankup.css", "src/more.css", "src/flame.css", "src/picture.css", "src/look.css", "src/table.css"].map((f) => fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n{2,}/g, "\n")).join("\n");
 // Round 19 (13 Nov 2026: "Optimise the whole app to load faster"): both ship minified. The script must parse first: a
 // slip there (a name declared twice) left the page blank while every unit test passed. SKALA_PLAIN=1 builds them as written.
 try { new vm.Script(jsSource, { filename: "dist/rankup.js" }); } catch (e) { console.error("build refused: dist/rankup.js does not parse: " + e.message); process.exit(1); }
@@ -208,7 +208,7 @@ fs.writeFileSync("api/names.json", JSON.stringify(Object.fromEntries(allDecks.ma
 // A planted mistake (test/final.py faults) may add a few bytes to a file at its limit: 2 KB of slack for that build only.
 const slack = process.env.FAULT_BUILD ? 2048 : 0;
 for (const [name, text, max0, maxGz0] of [["rankup.js", js, 570 * 1024, 170 * 1024], // 520 KB since Round 10 (the category icons); 570/170 since Round 17: three friend games (src/party.js)
-   ["rankup.css", css, 205 * 1024, 40 * 1024] /* Round 28: Quiz, fair Fastest Finger, Survival, Friends; the look round prunes Round 27 overrides */ /* Round 27: Big Picture sits on top of the old look (src/picture.css); prune the dead rules (worlds, scenery) to come back down */ /* minified since Round 19; raw 140 -> 150 KB in Round 24 (Call it every week); 160/32 in Round 26 (regions, the album, pictures, Rush's answer row) */,
+   ["rankup.css", css, 225 * 1024, 44 * 1024] /* Round 29: Card Table (src/table.css) lands before the road's rules are pruned; back under 205 at release */ /* Round 28: Quiz, fair Fastest Finger, Survival, Friends; the look round prunes Round 27 overrides */ /* Round 27: Big Picture sits on top of the old look (src/picture.css); prune the dead rules (worlds, scenery) to come back down */ /* minified since Round 19; raw 140 -> 150 KB in Round 24 (Call it every week); 160/32 in Round 26 (regions, the album, pictures, Rush's answer row) */,
    ["decks.json", decks, 3.2 * 1024 * 1024, 640 * 1024] /* 2 MB/400 KB until Round 26's 26 categories for where you are; 2.5 MB until Round 27's 42 for six more regions (E1 loads only your places' categories) */]) {
   const max = max0 + slack, maxGz = maxGz0 + slack;
   if (Buffer.byteLength(text) > max) { console.error("build refused: dist/" + name + " is " + (Buffer.byteLength(text) / 1024).toFixed(0) + " KB, over " + max / 1024 + " KB"); process.exit(1); }

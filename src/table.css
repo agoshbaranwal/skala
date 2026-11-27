@@ -1,0 +1,152 @@
+/* Skala — Card Table, Rank's board, and the climb's colours (Round 29). Loads last. See src/table.js. */
+
+/* ---- the climb: a game wears its stage's world; the next colour seeps up from the bottom (his picks, 27 Nov 2026) ---- */
+.ru { --c-easy: #0E9384; --c-normal: #5B3DF5; --c-hard: #C8143C; }
+.ru .ru-climbs { position: relative; isolation: isolate; background: var(--c-easy); transition: background-color .7s ease; color: #FFFFFF; }
+.ru[data-world="normal"] .ru-climbs { background: var(--c-normal); }
+.ru[data-world="hard"] .ru-climbs { background: var(--c-hard); }
+.ru .ru-climbs > * { position: relative; z-index: 1; }
+.ru .ru-climbs > .ru-seep { position: absolute; left: 0; right: 0; bottom: 0; height: 0; z-index: 0; pointer-events: none; opacity: .85;
+  background: linear-gradient(to top, var(--seep, var(--c-normal)) 20%, transparent); transition: height .6s ease; }
+.ru .ru-seep[data-next="normal"] { --seep: var(--c-normal); }
+.ru .ru-seep[data-next="hard"] { --seep: var(--c-hard); }
+/* Words standing on the world are white; cards keep their ink. */
+.ru .ru-climbs .ru-title, .ru .ru-climbs .ru-xstrip, .ru .ru-climbs .ru-xstrip b, .ru .ru-climbs .ru-xstrip .best,
+.ru .ru-climbs .ru-x-q h1, .ru .ru-climbs .ru-streak, .ru .ru-climbs .ru-streak b { color: #FFFFFF; }
+.ru .ru-climbs .ru-bar .ru-plain { background: #FFFFFF; color: #111114; border: 2.5px solid #111114; box-shadow: 0 3px 0 #111114; border-radius: 12px; }
+.ru .ru-climbs .ru-bar .ru-plain:active { transform: translateY(3px); box-shadow: 0 0 0 #111114; }
+.ru .ru-climbs .ru-gameart { border: 2px solid #FFFFFF; border-radius: 9px; }
+/* The stage's name stamps on as it changes, then goes. */
+.ru .ru-stagestamp { position: absolute; left: 50%; top: 40%; z-index: 90; pointer-events: none; transform: translate(-50%, -50%) rotate(-8deg) scale(0); opacity: 0;
+  background: #FFFFFF; color: var(--c-easy); border: 4px solid #111114; box-shadow: 0 6px 0 #111114; border-radius: 18px; padding: 10px 26px 6px;
+  font: 400 52px/1 var(--ru-poster); text-transform: uppercase; letter-spacing: .5px; animation: ru-stagestamp 1.15s cubic-bezier(.3,1.5,.5,1) forwards; }
+.ru .ru-stagestamp[data-stage="normal"] { color: var(--c-normal); }
+.ru .ru-stagestamp[data-stage="hard"] { color: var(--c-hard); }
+@keyframes ru-stagestamp {
+  0% { transform: translate(-50%, -50%) rotate(-24deg) scale(2.4); opacity: 0; }
+  18% { transform: translate(-50%, -50%) rotate(-8deg) scale(1); opacity: 1; }
+  78% { transform: translate(-50%, -50%) rotate(-8deg) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -50%) rotate(-8deg) scale(.8); opacity: 0; }
+}
+
+/* ---- Card Table ---- */
+.ru .ru-ct { display: flex; flex-direction: column; height: 100%; max-width: 560px; margin: 0 auto; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.ru .ru-ct > .ru-info { flex: none; }
+.ru .ru-ctstrip { flex: none; display: flex; align-items: center; gap: 12px; padding: 0 16px 6px; min-height: 30px; }
+.ru .ru-ctstrip .best { font-size: 13px; font-weight: 700; opacity: .92; }
+.ru .ru-ctstrip .ru-streak { margin-left: auto; font-size: 13px; font-weight: 800; }
+.ru .ru-ctstrip .ru-streak b { font: 400 26px/1 var(--ru-poster); margin-right: 3px; }
+.ru .ru-ctstrip .ru-hearts { display: flex; gap: 2px; }
+.ru .ru-ct .ru-heart svg { width: 24px; height: 22px; overflow: visible; }
+.ru .ru-ct .ru-heart .full { fill: #FFFFFF; stroke: #111114; stroke-width: 2; }
+.ru .ru-ct .ru-heart .gone { fill: transparent; stroke: rgba(255, 255, 255, .75); stroke-width: 2; stroke-dasharray: 3 2; }
+.ru .ru-ct .ru-heart[data-on="false"] .full { display: none; }
+.ru .ru-ct .ru-heart[data-on="true"] .gone { display: none; }
+.ru .ru-ct .ru-heart[data-on="false"] { animation: ru-ctcrack .5s ease; }
+@keyframes ru-ctcrack { 0% { transform: scale(1); } 30% { transform: scale(1.3) rotate(-10deg); } 60% { transform: scale(.9) rotate(8deg); } 100% { transform: none; } }
+
+.ru .ru-cttable { position: relative; flex: 1; min-height: 0; }
+.ru .ru-ctcol { position: absolute; inset: 0 16px; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; touch-action: pan-y; overscroll-behavior: contain; }
+.ru .ru-ctcol::-webkit-scrollbar { display: none; }
+.ru .ru-ctcol.lock { overflow: hidden; }
+.ru .ru-ctinner { position: relative; }
+.ru .ru-ctcap { position: absolute; left: 0; right: 0; height: 18px; display: flex; align-items: center; gap: 8px; color: #FFFFFF; font-size: 10px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; transition: top .22s cubic-bezier(.2,.8,.2,1); }
+.ru .ru-ctcap::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .75); }
+.ru .ru-ctcap.bot::after { order: -1; }
+
+/* A placed card is print: flat, a band (thumbnail, name, number) over its photo. */
+.ru .ru-ctcard { position: absolute; left: 0; right: 0; border: 2.5px solid #111114; border-radius: 14px; background: #FFFFFF; color: #111114; overflow: hidden; cursor: default;
+  transition: top .22s cubic-bezier(.2,.8,.2,1), height .22s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s, opacity .2s; }
+.ru .ru-ctcard .band, .ru .ru-ctfly .band { position: relative; height: 52px; display: flex; align-items: center; gap: 9px; padding: 0 10px 0 8px; background: #FFFFFF; border-bottom: 2px solid #111114; }
+.ru .ru-ctcard .th, .ru .ru-ctfly .th { position: relative; width: 36px; height: 36px; border-radius: 9px; border: 1.5px solid #111114; background: #DDDDE0 center/cover; overflow: hidden; flex: none;
+  display: grid; place-items: center; font-weight: 900; font-size: 13px; color: #FFFFFF; }
+.ru .ru-ctcard .th.none, .ru .ru-ctfly .th.none { background: #111114; }
+.ru .ru-ctthimg, .ru .ru-ctpic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ru .ru-ctcard .nm, .ru .ru-ctfly .nm { flex: 1; min-width: 0; font-size: 14px; font-weight: 800; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ru .ru-ctcard .val, .ru .ru-ctfly .val { font: 400 29px/1 var(--ru-poster); white-space: nowrap; display: inline-block; }
+.ru .ru-ctcard .val.q, .ru .ru-ctfly .val.q { min-width: 30px; text-align: center; border: 2.5px solid #111114; border-radius: 8px; font-size: 24px; padding: 3px 4px 1px; }
+.ru .ru-ctcard .val.flip { animation: ru-ctflip .26s ease; }
+@keyframes ru-ctflip { from { transform: rotateX(90deg); } to { transform: none; } }
+.ru .ru-ctcard .pic, .ru .ru-ctfly .pic { position: relative; height: 280px; background: #2A2A2E center/cover; }
+.ru .ru-ctcard .pic.none, .ru .ru-ctfly .pic.none { display: grid; place-items: center; }
+.ru .ru-ctart { opacity: .9; }
+.ru .ru-ctcard.cmp .band { height: 100%; border-bottom: 0; }
+.ru .ru-ctcard.cmp .th { width: 26px; height: 26px; border-radius: 7px; }
+.ru .ru-ctcard.cmp .nm { font-size: 12.5px; -webkit-line-clamp: 1; }
+.ru .ru-ctcard.cmp .val { font-size: 20px; }
+.ru .ru-ctcard.sl .band, .ru .ru-ctcard.xs .band { height: 100%; border-bottom: 0; padding-left: 10px; }
+.ru .ru-ctcard.sl .th, .ru .ru-ctcard.xs .th { display: none; }
+.ru .ru-ctcard.sl .nm { font-size: 10.5px; -webkit-line-clamp: 1; } .ru .ru-ctcard.sl .val { font-size: 13px; }
+.ru .ru-ctcard.xs .nm { font-size: 10px; -webkit-line-clamp: 1; } .ru .ru-ctcard.xs .val { font-size: 11px; }
+.ru .ru-ctcard.ok { border-color: var(--ru-right, #12B76A); box-shadow: 0 0 0 3px var(--ru-right, #12B76A); }
+.ru .ru-ctcard.bad { border-color: var(--ru-wrong, #E5484D); box-shadow: 0 0 0 3px var(--ru-wrong, #E5484D); }
+.ru .ru-ctcard.shake { animation: ru-ctshake .42s ease; }
+.ru .ru-ctcard.landing { opacity: 0; }
+@keyframes ru-ctshake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
+.ru .ru-ctslot { position: absolute; left: 0; right: 0; z-index: 60; border: 3px dashed #FFFFFF; border-radius: 14px; background: rgba(255, 255, 255, .2); pointer-events: none;
+  transition: top .22s cubic-bezier(.2,.8,.2,1), height .22s cubic-bezier(.2,.8,.2,1); }
+.ru .ru-ctseam { position: absolute; left: 6px; right: 6px; height: 4px; z-index: 70; border-radius: 4px; background: #FFFFFF; box-shadow: 0 0 0 2px rgba(17, 17, 20, .35); pointer-events: none; }
+.ru .ru-ctbar { position: absolute; left: 0; right: 0; height: 44px; z-index: 80; display: flex; align-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.ru .ru-ctbar i { flex: 1; height: 8px; border-radius: 8px; background: #FFFFFF; box-shadow: 0 0 0 2px #111114; }
+.ru .ru-ctbar::before, .ru .ru-ctbar::after { content: ""; width: 0; height: 0; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+.ru .ru-ctbar::before { border-left: 12px solid #FFFFFF; margin-right: 4px; } .ru .ru-ctbar::after { border-right: 12px solid #FFFFFF; margin-left: 4px; }
+.ru .ru-ctbar.on i { background: var(--ru-sun, #FFD23F); height: 12px; box-shadow: 0 0 0 2.5px #111114; }
+.ru .ru-ctbar:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; border-radius: 8px; }
+.ru .ru-ctfx { position: absolute; inset: 0; pointer-events: none; z-index: 95; }
+.ru .ru-ctstk { position: absolute; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #FFFFFF; border: 3px solid #FFFFFF; box-shadow: 0 3px 0 rgba(0, 0, 0, .28);
+  transform: rotate(-12deg) scale(0); animation: ru-ctslap .38s cubic-bezier(.3,1.7,.5,1) forwards; }
+.ru .ru-ctstk.ok { background: var(--ru-right, #12B76A); } .ru .ru-ctstk.bad { background: var(--ru-wrong, #E5484D); }
+.ru .ru-ctstk.out { animation: ru-ctfade .3s forwards; }
+@keyframes ru-ctslap { 0% { transform: rotate(-30deg) scale(2.2); opacity: 0; } 60% { opacity: 1; } 100% { transform: rotate(-12deg) scale(1); opacity: 1; } }
+@keyframes ru-ctfade { to { opacity: 0; transform: rotate(-12deg) scale(.6); } }
+.ru .ru-ctghost { position: absolute; left: 0; right: 0; border: 3px dashed var(--ru-wrong, #E5484D); border-radius: 14px; background: rgba(229, 72, 77, .16); animation: ru-ctghost .9s ease forwards; }
+@keyframes ru-ctghost { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+.ru .ru-ct .ru-burst { position: absolute; transform: translateX(-50%); z-index: 96; background: var(--ru-sun, #FFD23F); color: #111114; border: 2.5px solid #111114; border-radius: 99px; padding: 4px 12px; font-weight: 900; font-size: 13px; white-space: nowrap; animation: ru-ctburst 1.3s ease forwards; }
+@keyframes ru-ctburst { 0% { opacity: 0; margin-top: 10px; } 15% { opacity: 1; margin-top: 0; } 80% { opacity: 1; } 100% { opacity: 0; margin-top: -10px; } }
+
+/* Facts sit between the column and the hand. */
+.ru .ru-ctfact { flex: none; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #FFFFFF; font-size: 13px; line-height: 1.3; opacity: 0; transform: translateY(4px); transition: opacity .25s, transform .25s; }
+.ru .ru-ctfact.on { opacity: 1; transform: none; }
+.ru .ru-ctfact b { font: 400 20px/1 var(--ru-poster); white-space: nowrap; }
+.ru .ru-ctfact span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* The card in hand: the only raised, tilted thing on the screen; the deck's backs peek behind it. */
+.ru .ru-cthand { position: relative; flex: none; height: calc(var(--ct-hh, 160px) + 34px); padding-bottom: max(0px, env(safe-area-inset-bottom, 0px)); }
+.ru .ru-cthand .back { position: absolute; left: 50%; top: 18px; width: var(--ct-hw, 240px); height: var(--ct-hh, 144px); margin-left: calc(var(--ct-hw, 240px) / -2); border: 3px solid #111114; border-radius: 16px; background: #FFFFFF; }
+.ru .ru-cthand .back::after { content: ""; position: absolute; inset: 7px; border-radius: 10px; background: repeating-linear-gradient(45deg, rgba(17, 17, 20, .08) 0 6px, transparent 6px 12px); }
+.ru .ru-cthand .b1 { transform: rotate(4deg) translate(6px, 2px); } .ru .ru-cthand .b2 { transform: rotate(-6deg) translate(-4px, 4px); }
+.ru .ru-cthandcard { position: absolute; left: 50%; top: 12px; width: var(--ct-hw, 240px); height: var(--ct-hh, 144px); margin-left: calc(var(--ct-hw, 240px) / -2); border: 3px solid #111114; border-radius: 16px;
+  background: #2A2A2E center/cover; box-shadow: 0 6px 0 #111114; transform: rotate(-2deg); touch-action: none; cursor: grab; outline: none; overflow: hidden; color: #111114;
+  transition: transform .28s cubic-bezier(.3,1.4,.5,1), box-shadow .28s, opacity .2s; }
+.ru .ru-cthandcard.none { display: grid; place-items: center; }
+.ru .ru-cthandcard:focus-visible { box-shadow: 0 6px 0 #111114, 0 0 0 4px #FFFFFF; }
+.ru .ru-cthandcard.held { opacity: 0; }
+.ru .ru-cthandcard.up { transform: rotate(0) translateY(-10px) scale(1.04); box-shadow: 0 16px 0 #111114; }
+.ru .ru-cthandcard.bob { animation: ru-ctbob 1s ease; }
+.ru .ru-cthandcard.arrive { animation: ru-ctdeal .38s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes ru-ctbob { 0% { transform: rotate(-2deg); } 35% { transform: rotate(-3.5deg) translateY(-12px); box-shadow: 0 16px 0 #111114; } 70% { transform: rotate(-1deg) translateY(1px); } 100% { transform: rotate(-2deg); } }
+@keyframes ru-ctdeal { 0% { transform: translateY(60px) rotate(6deg); opacity: 0; } 100% { transform: rotate(-2deg); opacity: 1; } }
+.ru .ru-cthandcard .idx, .ru .ru-ctfly .idx { position: absolute; left: 10px; top: 10px; z-index: 2; width: 40px; height: 48px; border: 2.5px solid #111114; border-radius: 10px; background: #FFFFFF; color: #111114;
+  display: grid; place-items: center; font: 400 32px/1 var(--ru-poster); transform-origin: 0 0; }
+.ru .ru-cthandcard .lab { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; background: #FFFFFF; border: 2px solid #111114; border-radius: 10px; padding: 5px 9px; line-height: 1.2; }
+.ru .ru-cthandcard .lab b { display: block; font-weight: 800; font-size: 14px; }
+.ru .ru-cthandcard .lab small { display: block; font-weight: 600; color: #5F5F66; font-size: 11px; line-height: 1.25; margin-top: 1px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ru .ru-cthandcard .ru-tag { position: absolute; right: 10px; top: 10px; z-index: 2; }
+.ru .ru-ctfly { position: absolute; left: 0; top: 0; z-index: 100; pointer-events: none; border: 3px solid #111114; border-radius: 16px; background: #FFFFFF; overflow: hidden;
+  box-shadow: 0 18px 26px rgba(17, 17, 20, .38), 0 4px 0 #111114; will-change: transform, width, height; }
+.ru .ru-ctfly .fh, .ru .ru-ctfly .ft { position: absolute; inset: 0; border-radius: 13px; overflow: hidden; }
+.ru .ru-ctfly .fh { background: #2A2A2E center/cover; }
+.ru .ru-ctfly .ft { opacity: 0; background: #FFFFFF; }
+.ru .ru-ctback { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 120; }
+
+/* The once-only demo: a hand carries a ghost of the card into the gap. */
+.ru .ru-ctdemo { position: absolute; inset: 0; z-index: 110; pointer-events: none; }
+.ru .ru-ctdemo .gc { position: absolute; left: 0; top: 0; border: 3px solid #111114; border-radius: 16px; background: #2A2A2E center/cover; overflow: hidden; opacity: 0; }
+.ru .ru-ctdemo .finger { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .55); border: 3px solid #FFFFFF; box-shadow: 0 0 0 3px rgba(17, 17, 20, .35); opacity: 0; }
+.ru-ctheartfly { position: fixed; left: 0; top: 0; z-index: 9999; width: 28px; height: 26px; pointer-events: none; }
+.ru-ctheartfly svg { width: 28px; height: 26px; } .ru-ctheartfly path { fill: #FFFFFF; stroke: #111114; stroke-width: 2; }
+
+/* Dark: the world keeps its hue a step deeper; cards stay white print (photos read best on white). */
+.ru[data-theme="dark"] { --c-easy: #0A6F64; --c-normal: #4330B8; --c-hard: #9E1030; }
+.ru[data-motion="reduce"] .ru-ctcard, .ru[data-motion="reduce"] .ru-ctslot, .ru[data-motion="reduce"] .ru-ctcap { transition-duration: .01s; }
+.ru[data-motion="reduce"] .ru-cthandcard.bob, .ru[data-motion="reduce"] .ru-cthandcard.arrive, .ru[data-motion="reduce"] .ru-ctcard.shake { animation: none; }

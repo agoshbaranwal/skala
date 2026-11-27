@@ -98,8 +98,9 @@
     friends: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14a6.5 6.5 0 0 1 3 6"
   };
   const MEDAL_ICON = "M8 3h8l-2.5 5h-3zM12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 12.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z";
-  const LEVEL_NAMES = { get easy() { return tx("Easy"); }, get normal() { return tx("Medium"); }, get hard() { return tx("Hard"); } };
-  const LEVEL_TEXT = { get easy() { return tx("Well known"); }, get normal() { return tx("Lesser known"); }, get hard() { return tx("Obscure"); } };
+  // Round 29: "climb" (every game climbs; nothing to choose) has no name to show; old games keep theirs in History.
+  const LEVEL_NAMES = { get easy() { return tx("Easy"); }, get normal() { return tx("Medium"); }, get hard() { return tx("Hard"); }, climb: "" };
+  const LEVEL_TEXT = { get easy() { return tx("Well known"); }, get normal() { return tx("Lesser known"); }, get hard() { return tx("Obscure"); }, climb: "" };
   // Tile colours climb with the path: this is the fallback for --ru-ramp.
   const RAMP = ["#BFB2FF", "#DDD6FF", "#F7F5FF", "#FFF6DE", "#FFEBB3"];
   const DECO = {
@@ -643,6 +644,13 @@
   // their tiles, and a puzzle left midway picks up where it was).
   const GAP_FROM = "2026-12-03";
   App.prototype.sharedGap = function (day) { return !day || day >= GAP_FROM; };
+  /* Today's game (Round 29, his pick D4, 27 Nov 2026): from CLIMB_FROM, one game for everyone: Rank (Card Table), ten
+   * tiles, opening on two placed tiles and climbing by tiles placed, so every player is dealt the same ten. Earlier days
+   * are dealt exactly as they were (eight tiles, Medium). */
+  const CLIMB_FROM = "2026-12-05";
+  App.prototype.dailySpec = function (day) {
+    return day >= CLIMB_FROM ? { level: "climb", length: 10, starts: 2, climbBy: "placed" } : { level: "normal", length: this.o.dailyLength, starts: 1 };
+  };
   function inIndia() { return country() === "in"; }
   function unitsHere() { const c = country(); return c === "us" ? "us" : c === "gb" ? "uk" : null; }
 
@@ -976,11 +984,10 @@
   /* Round 9 (his yes to the research): a brand-new player's first 3 games are on Easy, then Medium, unless they choose
    * a difficulty themselves. "starter" marks a device that had never played when this arrived; nobody else changes. */
   App.prototype.isStarter = function () { return !!this.st.get("starter", false) && (this.st.get("stats", {}).games || 0) < 3; };
-  App.prototype.level = function () {
-    const l = this.st.get("level", null);
-    if (E.LEVELS[l]) return l;
-    return this.isStarter() ? "easy" : "normal";
-  };
+  /* Round 29 (his pick, 27 Nov 2026: "The climb definitely"): no level to choose. Every new game climbs (src/engine.js,
+   * LEVELS.climb): well known and far apart first, closer and less known as the player gets it right. A level saved before
+   * stays only in the bests it earned. */
+  App.prototype.level = function () { return "climb"; };
 
   // Best streaks are kept per level; Medium keeps the one saved before levels existed.
   App.prototype.bestFor = function (level) {
@@ -1041,7 +1048,8 @@
   App.prototype.skin = function (w) {
     const el = this.el;
     el.dataset.mode = w;
-    el.dataset.world = this.playLvl || this.level();
+    const lv = this.playLvl || this.level();
+    el.dataset.world = lv === "climb" ? this.stageNow || "easy" : lv; // the climb wears the stage it has reached
     this.ramp = null;
     if (!this.o.page) return; // set inside someone else's page, the game colours only itself
     const cs = getComputedStyle(el), c = (el.dataset.state === "home" ? cs.getPropertyValue("--ru-home-bg") : cs.getPropertyValue("--ru-page")).trim();
@@ -1342,10 +1350,11 @@
   App.prototype.dailyPeek = function (day, deck) {
     if (!(deck && deck.cards && deck.cards.length)) return [];
     try {
-      const g = E.createGame(deck, { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id)), length: this.o.dailyLength, level: "normal", region: this.sharedRegion(day), gap: this.sharedGap(day) });
-      const out = [g.line[0].card];
-      if (g.hand) { out.push(g.hand); E.place(g, g.line.filter((e) => e.card.value < g.hand.value).length); if (g.hand) out.push(g.hand); }
-      return out.every(Boolean) ? out : [];
+      const sp = this.dailySpec(day);
+      const g = E.createGame(deck, { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id)), length: sp.length, level: sp.level, region: this.sharedRegion(day), gap: this.sharedGap(day), starts: sp.starts, climbBy: sp.climbBy });
+      const out = g.line.map((e) => e.card);
+      if (g.hand) { out.push(g.hand); if (out.length < 3) { E.place(g, g.line.filter((e) => e.card.value < g.hand.value).length); if (g.hand) out.push(g.hand); } }
+      return out.every(Boolean) ? out.slice(0, 3) : [];
     } catch (e) { return []; }
   };
 
@@ -1415,7 +1424,7 @@
   const GROUP_ORDER = ["Sport", "Film and TV", "Music", "Games", "Celebrities", "World", "History", "Nature and science", "Food and drink", "Everyday things"]; // i18n-keys
   const MEDALS = [[15, "gold"], [10, "silver"], [5, "bronze"]];
   // Round 27 (his pick, 26 Nov 2026): medals for Rush too, right answers in 60 seconds, by difficulty.
-  const RUSH_MEDALS = { easy: [[24, "gold"], [18, "silver"], [12, "bronze"]], normal: [[20, "gold"], [15, "silver"], [10, "bronze"]], hard: [[16, "gold"], [12, "silver"], [8, "bronze"]] };
+  const RUSH_MEDALS = { easy: [[24, "gold"], [18, "silver"], [12, "bronze"]], normal: [[20, "gold"], [15, "silver"], [10, "bronze"]], hard: [[16, "gold"], [12, "silver"], [8, "bronze"]] , get climb() { return RUSH_MEDALS.normal; }};
   const medalName = (m) => (m === "gold" ? tx("gold medal") : m === "silver" ? tx("silver medal") : tx("bronze medal"));
   // "Tallest to shortest": a language's own words for the whole range when its file has them.
   function rangeOf(d) { return d.range || d.top + " to " + d.bottom.toLowerCase(); }
@@ -1841,7 +1850,8 @@
     this.mode = daily ? "daily" : o.mode || "classic";
     // Today's result is the first game finished in today's category (13 Nov 2026): once there is one, another is a replay.
     this.daily = daily ? { day: day, no: E.dayNumber(day, this.o.epoch), past: day !== today, again: !!o.again || (day === today && !!this.st.get("daily:" + day, null)) } : null;
-    this.lvl = daily ? (E.LEVELS[o.level] && day === today ? o.level : "normal") : this.mode === "practice" ? "hard" : o.level || this.level();
+    const spec = daily ? this.dailySpec(day) : null;
+    this.lvl = daily ? (spec.level === "climb" ? "climb" : E.LEVELS[o.level] && day === today ? o.level : "normal") : this.mode === "practice" ? "hard" : o.level || this.level();
     if (daily && !this.daily.again) this.st.set("dailyLvl:" + day, this.lvl);
     if (this.mode === "classic") {
       this.st.set("last", { deck: deck.id, level: this.lvl });
@@ -1856,9 +1866,10 @@
     this.moves = [];
     this.stopLives = o.lives || 0;
     this.g = E.createGame(deck, daily
-      ? { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id + (this.lvl === "normal" ? "" : ":" + this.lvl))), length: this.o.dailyLength, level: this.lvl, region: this.sharedRegion(day), gap: this.sharedGap(day) }
+      ? { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id + (this.lvl === "normal" || this.lvl === "climb" ? "" : ":" + this.lvl))), length: spec.length, level: this.lvl, region: this.sharedRegion(day), gap: this.sharedGap(day), starts: spec.starts, climbBy: spec.climbBy }
       : {
         rand: o.rand || Math.random, level: this.lvl, length: o.length, lives: o.lives, order: o.order, region: o.room || o.rand ? "all" : this.region(), // a seed means a shared game (a room, its World Tour stops)
+        starts: this.lvl === "climb" && !o.order ? 2 : 1, // Card Table opens on two tiles (a friend's challenge replays its own order)
         avoid: o.avoid || (fresh ? this.st.get("seen:" + deck.id + ":" + this.lvl, []) : []),
         due: fresh ? this.dueFor(deck.id).concat(this.albumUnmet(deck)) : []
       });
@@ -3896,6 +3907,7 @@
    * (his note), not a game with friends, today's puzzle or practice. Changing it needs a new game, so with tiles
    * already placed it asks first. */
   App.prototype.levelCtl = function () {
+    return null; // Round 29: no level to choose in a game (the climb); the rest of this stays for an old saved game's sake
     if (this.room) return null;
     if (this.el.dataset.state === "tot") return this.xCtl || null;
     const g = this.g, m = this.mode;
