@@ -47,41 +47,56 @@ game (colours now move within a game); 26 Nov Rush medals per level; 27 Nov "sam
 only); Round 28 Friends order; Round 27–28 Survival / Fastest Finger / Spot as separate ways. Kept: Rush first (the way
 chips start on Rush), no new play-together modes, no extra dailies.
 
-## Build list (status: todo / doing / done)
+## Build list (status: [x] done and checked on a phone emulation · [~] partly · [ ] todo)
 ### A. The game
-- [~] A1 The climb (UI: level() = climb, today's spec from CLIMB_FROM 2026-12-05 (set at release), world colour per stage via climbAt in table.js; Rush/Quiz todo) (engine DONE: LEVELS.climb, stageOf 8/16, placedStage for today's 10 tiles, starts:2; 4 unit tests) — UI todo: deal by regional rating and spacing by progress (8 / 16 right); no level choice anywhere; colour
-  world follows the climb inside a game; seep + stamp; bests and medals per category per way (old per-level bests kept
-  readable in History)
-- [~] A2 (src/table.js + src/table.css BUILT and smoke-tested in the game: rest, drag, tap bars, keys, reveal, wrong, stamp, end; polish owed: sticky caps on long lines, wrong-at-bottom in view) Rank → Card Table (port the prototype into the game's code, every place Rank is played: categories, today's
-  game, rooms, challenges, World Tour if kept), drag kept, tap/keyboard fallback, all edge cases from the prototype
-- [ ] A3 Rush: ∞ s / 60 s split chip; ∞ = three hearts (Survival's rules), default ∞; separate bests; challenges carry it
-- [ ] A4 Quiz: one round, four kinds, one uniform screen frame; FF/Spot content rules (known reference, regional anchors,
-  spacing by climb, ≤6 cards, units in every threshold); first-time demo per kind
-- [ ] A5 Today's game: Rank, ten tiles, climbing; one tap; after-game card (score, standing, friends, Share)
-- [ ] A6 Rush's clock pauses when the page hides; resume with a tap
-- [ ] A7 Fewer repeats: remember seen tiles per category across ways for days
-- [ ] A8 End screens adapt: near miss → Play again big; new best → a different card; Challenge beside Play again
+- [x] A1 The climb in every way: engine (LEVELS.climb, stageOf 8/16, placedStage, starts:2; 4 unit tests); Rank (Card
+  Table), Rush and Quiz wear the stage's colour (teal, purple, crimson) with the seep and the stamp; no level choice
+  anywhere (You, Medals, Your bests: no switch; older levels' records stay readable in Your bests).
+- [x] A2 Rank = Card Table (src/table.js, src/table.css): rest, drag, tap bars, keys, reveal, wrong, stamp, end; every place
+  Rank is played; the replaced road board's code deleted from ui.js.
+- [x] A3 Rush: the split chip "Rush | ∞ s ▾" on Play, topic pages and All topics (∞ default, 60 s on a tap, remembered);
+  ∞ = three hearts (Survival's rules) under the score; its own bests; challenge links carry it. A miss opens the Quiz's
+  answer sheet.
+- [x] A4 Quiz (src/quiz.js): ten questions, six kinds (four numbers, which one, top, which is bigger, put in order, pick N)
+  in one fixed frame (header, score, ten steps, question block, time bar, one answer area every kind fills, one answer
+  sheet that pushes the area up: nothing covered, nothing off screen); "pick N" carries the count so the last tap answers
+  (no Check key to fall off the screen); fair by design (known reference with its number, far apart early). No per-kind
+  demos: the layout tells the kind (D2b).
+- [x] A5 Today's game: Rank, ten tiles, climbing, one tap from Play; from CLIMB_FROM = 2026-11-28 (a day already being
+  played keeps its deal); its end: "9 of 10", marks, fact, Share; score, Share and friends on Play's card after.
+- [x] A6 Rush's clock pauses when the page hides; a Paused card, Go on.
+- [x] A7 One recently-seen memory per category for Rank, Rush and Quiz.
+- [x] A8 Every end: Play again and Challenge side by side, the same size (Challenge leads after a new best or a beaten
+  friend), Review and Home under them, pinned to the panel's bottom.
 ### B. Play
-- [ ] B1 Shelves home (phone and computer); today's card; the yellow box; Rush/Quiz/Rank chips with the ∞ chip
-- [ ] B2 Hearts on topic and category cards everywhere; favourites storage (device + account)
-- [ ] B3 Onboarding (up to 3, most common first, his note); existing players pre-hearted
-- [ ] B4 Keep going + New this week rows; All topics
-- [ ] B5 Topic collages
-- [ ] B6 Yellow box with his photo + made-up score when no friends
-- [ ] B7 Past puzzles → History
+- [x] B1 Shelves home (src/play.js, src/play.css), phone and computer.
+- [x] B2 Hearts on every topic and category card and on a topic's page; toast "X is on Play"; saved in "favs" (follows a
+  signed-in player like the rest of their progress).
+- [x] B3 First pick (welcome): up to 3, topics as collages then categories most common first, his note, Skip; existing
+  players pre-hearted from their most played.
+- [x] B4 Keep going + New this week, then All topics (collages) and Mix of every topic.
+- [x] B5 Topic collages (four photos across the topic's categories).
+- [x] B6 The yellow box: a friend's result waiting, else his photo (img/agosh.jpg) and a made-up score in a category the
+  player likes, in the chosen way; Beat it plays it with "Agosh got 17" over the game.
+- [x] B7 Past puzzles in History.
 ### C. Friends and sharing
-- [ ] C1 Friends tab order and empty state
-- [ ] C2 Challenge: sender named on the landing; result back to the sender (Supabase migration + RPC); head-to-head;
-  Send it back; soft save prompt
-- [ ] C3 Share picture with score + name
+- [x] C1 Friends: Waiting for you, Your turn, Your friends, More with friends; empty state "Send today's game".
+- [x] C2 Challenge loop: every challenge link carries the sender's inbox (a random code) and first name; the landing names
+  them; the result goes back (supabase/migrations/20261127000001_round29_challenges.sql: post_challenge, my_challenges);
+  Beat it replays the same game; Send it back; soft "Save your scores" after a friend's game. Checked with a stand-in
+  server; the real table goes live with F3.
+- [ ] C3 Share picture with score + name (owed: the share text carries both; the drawn picture is unchanged)
 ### D. You and History
-- [ ] D1 Bests and medals per category per way; old per-level bests readable
-- [ ] D2 Past puzzles section in History
+- [x] D1 Bests per way (Rush ∞, Rush 60 s, Quiz, Rank) and per category in Your bests; older levels readable.
+- [x] D2 Past puzzles in History.
 ### E. Sweeps he asked for
-- [ ] E1 Content common sense: units in every threshold and question; no mixed kinds (cities vs countries) in one game;
-  every category and way scanned (`research_notes/Round 29/content_sweep.md`)
-- [ ] E2 Design consistency: one look across modes and pages; back/close everywhere; no overlaps; nothing off-screen
-  (`research_notes/Round 29/design_sweep.md`)
+- [~] E1 Content (research_notes/Round 29/content_sweep.md), done: units on numbers (40 categories), real Quiz questions
+  (114), one kind per game (Population countries or cities; Venues sport or stage; Distance without heights), never
+  together (part and whole), Tourism's question, ends that said only "Most", 26 details that gave the answer away, 3
+  category names. Owed: the X duplicates (one thing, two numbers), cricket ratings for the UK, IPL auction in lakh.
+- [~] E2 Design (research_notes/Round 29/design_sweep.md), done: the Quiz frame, one game header position, Rush's
+  scoreboard, end actions pinned, demo sheets close, dark outlines, Your bests under You. Owed: the icon-button and
+  section-label unification across every page.
 ### F. Release
-- [ ] F1 13 languages + second read; F2 checks (final.py, play.py, unit tests, faults, budgets, pics verify);
-  F3 Supabase push; F4 deploy; F5 live check; F6 ROUND29.md live record + memory
+- [~] F1 13 languages + second read (translators running); F2 checks; F3 Supabase push; F4 deploy; F5 live check;
+  F6 this file's live record + memory
