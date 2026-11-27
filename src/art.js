@@ -122,7 +122,7 @@
     bigmac: ["price", "#854D0E"], chains: ["calories", "#E11D48"], spotifyfollowers: ["streams", "#3F6212"], spotifylisteners: ["streams", "#0D9488"],
     bandsformed: ["songs", "#581C87"], starsborn: ["birthdays", "#86198F"], oscarsfirst: ["boxoffice", "#881337"],
     islandsid: ["islands", "#0369A1"], mountainseu: ["elevation", "#1D4ED8"], airportsin: ["airports", "#0369A1"], isro: ["space", "#1E1B4B"], statesin: ["area", "#A21CAF"],
-    protein: ["calories", "#B45309"], firstsale: ["founded", "#BE123C"], intlgoals: ["worldcupgoals", "#166534"], whenhappened: ["inventions", "#1E3A8A"], dogs: ["weight", "#92400E"], filmdebut: ["birthdays", "#9D174D"], grammys: ["streams", "#7C2D12"]
+    protein: ["calories", "#78350F"], firstsale: ["founded", "#831843"], intlgoals: ["worldcupgoals", "#14532D"], whenhappened: ["inventions", "#3730A3"], dogs: ["weight", "#92400E"], filmdebut: ["birthdays", "#701A75"], grammys: ["streams", "#6B21A8"]
   };
   Object.keys(LIKE).forEach((k) => {
     const [sib, col] = LIKE[k];

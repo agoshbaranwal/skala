@@ -1272,7 +1272,8 @@ def bubble():
               const others = [...document.querySelectorAll('.ru-tile')].filter(x => x.dataset.id !== b.dataset.for).map(x => x.getBoundingClientRect());
               const hit = others.some(o => !(o.right <= r.left || o.left >= r.right || o.bottom <= r.top || o.top >= r.bottom));
               return { text: b.textContent, chip: !!b.querySelector('.chip'), side: b.dataset.side, dy: Math.abs((r.top + r.height / 2) - (t.top + t.height / 2)),
-                apart: r.right <= t.left + 1 || r.left >= t.right - 1, hit: hit, top: !!document.querySelector('.ru-fact'),
+                apart: r.right <= t.left + 1 || r.left >= t.right - 1, hit: hit, top: !!document.querySelector('.ru-fact'), card: b.dataset.for,
+                hits: [...document.querySelectorAll('.ru-tile')].filter(x => x.dataset.id !== b.dataset.for).filter(x => { const o = x.getBoundingClientRect(); return !(o.right <= r.left || o.left >= r.right || o.bottom <= r.top || o.top >= r.bottom); }).map(x => x.dataset.id + ' ' + Math.round(x.getBoundingClientRect().top) + '-' + Math.round(x.getBoundingClientRect().bottom)), box: [Math.round(r.top), Math.round(r.bottom)], own: [Math.round(t.top), Math.round(t.bottom)],
                 cx: Math.abs((r.left + r.width / 2) - (t.left + t.width / 2)), clear: r.top >= t.bottom - 2 || r.bottom <= t.top + 2 }""")
         # 11 Nov 2026 ("I have eyes"): the bubble is a tile's fact and nothing else; no fact, no bubble.
         seen = {"right": False, "none": False, "wrong": False}
@@ -1293,7 +1294,7 @@ def bubble():
             elif wrong:
                 seen["wrong"] = True
                 check(b is None if not fact else (b and b["text"] == fact), "a wrong tile: its fact if it has one, never how far it was off (%s)" % (b and b["text"]))
-                check(not b or not b["hit"], "the wrong bubble covers no other tile either")
+                check(not b or not b["hit"], "the wrong bubble covers no other tile either %s" % ({k: b[k] for k in ("text", "side", "card", "hits", "box", "own")} if b else None))
             if all(seen.values()) or ru_state(c) == "over": break
         # Round 27: every tile has a fact now (C4), so a tile without one can't come up.
         if all(CARD[cid][1].get("fact") for cid in CARD if cid.startswith("founded-")): seen["none"] = True

@@ -19,17 +19,17 @@ list from his 27 Nov review is ROUND28.md.
 
 | # | What must be true | Status |
 |---|---|---|
-| 1.1 | Every way to play is as fun and clear as Rush and Rank: no clock before you can read, clear feedback on every tap, a sensible length, a satisfying end | Open (ROUND28 §B) |
-| 1.2 | Each new way to play shows a quick animated demo the first time, skippable | Open (ROUND28 §B) |
-| 1.3 | The same ways to play wherever a game starts (today's puzzle, a category, the mix, a friend's link) | Open (ROUND28 §B) |
-| 1.4 | The look is refined to a designer's standard on every screen, phone and computer: spacing, alignment, type, colour, cards, buttons, motion | Open (ROUND28 §A) |
-| 1.5 | Every page has a clear structure (Home, Friends, History, You, Settings), no sentences where a label belongs | Open (ROUND28 §C) |
-| 1.6 | A decent photo on every tile and every category cover | Open (ROUND28 §D): 50% of tiles have one today |
-| 1.7 | Every category is one players know and care about; weak ones cut, Food and drink rebuilt | Open (ROUND28 §D) |
-| 1.8 | The standard trivia mode (Real or fake, redone) | Open (ROUND28 §B) |
+| 1.1 | Every way to play is as fun and clear as Rush and Rank: no clock before you can read, clear feedback on every tap, a sensible length, a satisfying end | Built in Round 28 (clock waits for reading, Spot redone, Quiz, Survival lengths): his play-test next |
+| 1.2 | Each new way to play shows a quick animated demo the first time, skippable | Built in Round 28: his look next |
+| 1.3 | The same ways to play wherever a game starts (today's puzzle, a category, the mix, a friend's link) | Built in Round 28 (friend rooms: Rush and Rank) |
+| 1.4 | The look is refined to a designer's standard on every screen, phone and computer: spacing, alignment, type, colour, cards, buttons, motion | Built in Round 28 (his pick: A's pages, B's game pieces): his review next |
+| 1.5 | Every page has a clear structure (Home, Friends, History, You, Settings), no sentences where a label belongs | Built in Round 28: his review next |
+| 1.6 | A decent photo on every tile and every category cover | 92.6% of live tiles (6,244 of 6,742), every category has a cover (27 Nov); the rest have no honest free photo |
+| 1.7 | Every category is one players know and care about; weak ones cut, Food and drink rebuilt | Done in Round 28: 31 retired, 14 added, Food rebuilt; his review next |
+| 1.8 | The standard trivia mode (Real or fake, redone) | Built in Round 28 as Quiz (his pick A) |
 | 1.9 | Nothing broken on screen in any of the 14 languages, at any phone size, light and dark | Open: two "null" texts found 27 Nov |
 | 1.10 | Plays smoothly on a cheap Android phone and an older iPhone | Open: never tried on a real phone |
-| 1.11 | Every number checked against its source, stale ones refreshed (followers, net worth, prices, streams, population) | Open: last full check Round 26 |
+| 1.11 | Every number checked against its source, stale ones refreshed (followers, net worth, prices, streams, population) | Open: the 7 categories added last in Round 28 were fact-checked tile by tile; the rest last in Round 26 |
 | 1.12 | Translations read by a native speaker per language (beyond the AI second reader) | His (ask a friend per language) |
 | 1.13 | Automatic checks green: main suite, phone suite, planted mistakes, unit tests, live check | Done for Round 27; rerun each round |
 

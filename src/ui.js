@@ -3020,7 +3020,7 @@
   App.prototype.bubbleRoom = function () {
     const b = this.badge, it = b && this.items.get(b.dataset.for);
     if (!it) return 120;
-    if (this.bigPicture) return Math.max(40, (this.base ? this.base.p : 124) - TILE_H - 6); // the gap to the next strip
+    if (this.bigPicture) return Math.max(40, (this.base ? this.base.p : 124) - TILE_H - 5); // the gap to the next strip, less 3 px each side
     const left = it.tx < this.W / 2;
     let up = Infinity, down = Infinity;
     this.items.forEach((o) => {
@@ -3385,9 +3385,11 @@
     // Big Picture (Round 27): on the ladder there is no other side; the bubble hangs under the strip (over it when the
     // strip is the lowest), pointing at it, so the strip's name and number stay in view.
     if (this.bigPicture) {
-      const w = Math.min(this.tileW - 36, 460), hh = b.offsetHeight || 60, below = it.y - TILE_H / 2 - hh - 8 > 0;
+      // 8 px from its strip, closer (down to 3) when a two-line fact would otherwise touch the next strip (Round 28).
+      const w = Math.min(this.tileW - 36, 460), hh = b.offsetHeight || 60, gap = (this.base ? this.base.p : 124) - TILE_H;
+      const o = Math.max(3, Math.min(8, gap - hh - 2)), below = it.y - TILE_H / 2 - hh - o > 0;
       if (b.dataset.side !== (below ? "under" : "over")) { b.dataset.side = below ? "under" : "over"; b.style.width = w + "px"; }
-      const x = (this.W - w) / 2, top = below ? it.y - TILE_H / 2 - 8 : it.y + TILE_H / 2 + 8 + hh;
+      const x = (this.W - w) / 2, top = below ? it.y - TILE_H / 2 - o : it.y + TILE_H / 2 + o + hh;
       b.style.transform = "translate3d(" + x.toFixed(1) + "px," + (-(top - hh)).toFixed(1) + "px,0)";
       return;
     }

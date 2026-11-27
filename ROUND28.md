@@ -290,3 +290,24 @@ appear at once (no count-up in Rush); count-ups only in Fastest Finger, Spot and
   happen?, Dog breeds by weight) plus First on sale, Hours of sleep, First film role and Grammy wins: three helpers
   building them (Food was down to five categories). Netflix, Most-spoken languages and Apps by launch year stay out:
   no legal photo for a show, a language or an app, and Ethnologue's tables are not ours to reuse.
+- **27 Nov, the second wave of categories (live from 1 Dec, `since`):** Protein, First on sale, Goals for their country,
+  When did it happen?, Dog breeds by weight, First film role, Grammy wins (113 categories). Dropped after building:
+  How spicy? (30 tiles; regions short of known ones) and Hours of sleep a day (its hard tiles were potoroo, degu, rock
+  hyrax: not things people know). Two fact-checkers read every one of the 399 new tiles against sources: 13 errors
+  fixed (Mbappé was the second teenager to *score* in a World Cup final, not to win one; toor dal's genome was not the
+  first legume's; the Rottweiler's name means "from Rottweil"; France's kennel club, not Belgium's, recognised the
+  Bichon; the Bulldog Club dates from 1875; lupini and tofu values are now for the food the detail names; Honda 37
+  goals; two dogs' weights from the AKC's full range, not the males'). One fact had no source and was replaced (a
+  whey soda). Translated into 13 languages, each read twice (215 + 2 lines corrected by the second readers).
+- **Cut, only where the category still passes its checks:** 75 tiles with nothing honest to photograph that players
+  won't miss: TV channels' YouTube accounts, satellites, auction buys, newspapers, small grounds and islands, two
+  composer duos and three Indian rock bands without a free photo.
+- **Pictures 89% -> 92.6% of live tiles (6,244 of 6,742); every category has a cover.** 1,227 new or changed pictures
+  looked at on labelled sheets; 179 turned down (logos, flags, maps, star charts, strangers, sponsor walls, adverts,
+  the wrong product, a minor, a satellite view giving an island's size away, a year printed in the picture). A trap:
+  the full lookup had moved 135 shipped tiles off their good picture (onto a logo, a shared file, or nothing); all but
+  4 are back on the picture that shipped. Covers by hand: the Moon landing, Messi, Beyoncé, the Vande Bharat, Himeji.
+- **Planted faults, full run after the look: 206 of 220 caught.** Each miss was a fault aimed at a rule the look had
+  moved, at a removed button (the moon), at code that had changed, or a chance pass; each now targets the rule doing
+  the work and is caught (the Friends checks measure all three boxes and only stickers a player can see; a shared
+  tour's stop must be one every region has; the contrast part removes its own calls, which round19's dashboard saw).
