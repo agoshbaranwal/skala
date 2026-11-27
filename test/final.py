@@ -367,7 +367,7 @@ def ways():
         tap(c, "[data-act=topics]", what="More topics"); time.sleep(0.3)
         keys = c.eval("return [...document.querySelectorAll('.ru-posters.all .ru-poster')].map(b => b.dataset.topic)")
         groups = sorted(set(d.get("group") for d in DECKS.values() if not d.get("gone")))  # Round 28: Games went with its categories
-        check(ru_state(c) == "topics" and all(g in keys for g in groups) and all("pack:" + p in keys for p in ("cricket", "football", "bollywood", "kpop")), "All topics: every subject and the four packs %s" % keys)
+        check(ru_state(c) == "topics" and all(g in keys for g in groups) and all("pack:" + p in keys for p in ("cricket", "football", "kpop")) and "pack:bollywood" not in keys, "All topics: every subject and the packs with two categories or more %s" % keys)
         type_in(c, ".ru-search-in", "messi"); time.sleep(0.3)
         found = c.eval("return [...document.querySelectorAll('.ru-regions .ru-cat[data-deck]')].filter(b => !b.hidden && b.offsetParent).map(b => b.dataset.deck)")
         check(found and c.eval("return document.querySelector('.ru-posters.all').hidden"), "a search shows the categories it finds, not the topics %s" % found)
@@ -1701,7 +1701,7 @@ def subjects():
         # Round 25: in India's time zone each topic starts with what India knows best (cricket, Bollywood); round25 checks Europe.
         check(got.get("Sport", [""])[0] in ("cricketruns", "iplruns", "iplauction", "cricketgrounds") and got.get("Film and TV", [""])[0] in ("bollywoodstars", "starsborn", "oscarsfirst"),
               "each topic starts with what India knows best %s" % {k: v[:2] for k, v in got.items()})
-        check(all(got.get("pack:" + p) for p in ("cricket", "football", "bollywood", "kpop")), "each pack has its page")
+        check(all(got.get("pack:" + p) for p in ("cricket", "football", "kpop")) and "pack:bollywood" not in got, "each pack with two categories or more has its page (Bollywood, one, does not) %s" % sorted(k for k in got if k.startswith("pack:")))
 
 def streak3():
     """The streak's remaining cases (round 4)."""
@@ -2511,7 +2511,7 @@ def round10():
         check("For you" not in text_of(c), "no For you")
         c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.3)
         keys = c.eval("return [...document.querySelectorAll('.ru-posters.all .ru-poster')].map(b => b.dataset.topic)")
-        check(keys[:4] == HOME_TOPICS and keys[-4:] == ["pack:cricket", "pack:football", "pack:bollywood", "pack:kpop"], "All topics: the home's four first, the packs last %s" % keys)
+        check(keys[:4] == HOME_TOPICS and keys[-3:] == ["pack:cricket", "pack:football", "pack:kpop"] and "pack:bollywood" not in keys, "All topics: the home's four first, the packs last (Round 28: Bollywood, down to one category, is not a topic of its own) %s" % keys)
         c.eval("document.querySelector('.ru-poster[data-topic=\"pack:cricket\"]').click(); return 1"); time.sleep(0.3)
         crick = c.eval("return [...document.querySelectorAll('.ru-tgrid .ru-cat[data-deck]')].map(b => b.dataset.deck)")
         # (Round 26 added wickets to the pack: the list comes from the categories themselves; this phone is in India, where all show)

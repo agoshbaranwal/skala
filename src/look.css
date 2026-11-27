@@ -567,3 +567,4 @@
 /* A label never wider than its button, so fitName sees a long word and shrinks it (27 Nov sweep, 320 px). */
 .ru .ru-psway .tx, .ru .ru-ftable .ru-gbox .gname { align-self: stretch; min-width: 0; } @container rankup (max-width: 359px) { .ru .ru-psway { padding-left: 3px; padding-right: 3px; } } .ru .ru-psway .tx b, .ru .ru-ftable .ru-gbox .gname b { max-width: 100%; }
 html[lang="ko"] .ru-x-tot :is(.ru-x-pick, .ru-x-was) b { word-break: keep-all; } /* Korean breaks between words, never inside one */
+.ru .ru-sptile .nm { min-width: 0; max-width: 100%; } /* Spot: a long name is fitted to its tile, never cut (Kangchendzönga, Kilimandscharo) */

@@ -826,7 +826,8 @@
     return h("button", { class: "ru-poster", type: "button", role: "listitem", "data-topic": t.key, style: "--c:" + look.c + ";--lip:" + look.lip, onclick: () => this.topic(t.key) },
       h("span", { class: "art", "aria-hidden": "true" }, pic), h("span", { class: "ct", text: I.num(t.decks.length) }), h("b", { class: "nm", text: t.name }),
       // his Round 25 pick: the home's four posters say what's in them ("Stars, Oscars"); elsewhere the count's word
-      h("span", { class: "ln", text: home && look.line ? look.line : tx("Categories") }));
+      // A hyphen inside a word never ends a line ("K-/pop"): the line keeps it whole with a non-breaking hyphen.
+      h("span", { class: "ln", text: home && look.line ? look.line.replace(/(\p{L})-(\p{L})/gu, "$1\u2011$2") : tx("Categories") }));
   };
 
   // A topic's page: its categories, as the category cards. A category opens the sheet.
@@ -1015,7 +1016,7 @@
    * link (?pack=cricket) that opens on it, to share where those fans gather. */
   const PACK_NAMES = { cricket: "Cricket", football: "Football", bollywood: "Bollywood", kpop: "K-pop" }; // i18n-keys
   App.prototype.packs = function () {
-    return Object.keys(PACK_NAMES).map((id) => [id, PACK_NAMES[id]]).map(([id, name]) => ({ id: id, name: name, decks: byEase(this.decks.filter((d) => (d.packs || []).indexOf(id) >= 0)) })).filter((p) => p.decks.length);
+    return Object.keys(PACK_NAMES).map((id) => [id, PACK_NAMES[id]]).map(([id, name]) => ({ id: id, name: name, decks: byEase(this.decks.filter((d) => (d.packs || []).indexOf(id) >= 0)) })).filter((p) => p.decks.length >= 2); // one category is not a topic (Bollywood since its others were retired: it lives in Film and TV)
   };
 
   // ---- the one game, three ways to play -----------------------------------------------------
