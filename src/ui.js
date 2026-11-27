@@ -1290,7 +1290,7 @@
         "aria-label": d.name + ", " + (x.best ? tx("best {n} in a row", { n: x.best }) : tx("not played yet")) + (x.m ? ", " + medalName(x.m) : ""),
         onclick: () => { this.st.set("way", "classic"); this.playCategory(d); } }, win(d.id, 46));
     });
-    return h("section", { class: "ru-card ru-medalcase ru-medalbox", "aria-label": tx("Medals at {level}", { level: LEVEL_NAMES[lv] }) },
+    return h("section", { class: "ru-card ru-medalcase ru-medalbox", "aria-label": LEVEL_NAMES[lv] ? tx("Medals at {level}", { level: LEVEL_NAMES[lv] }) : tx("Medals") },
       h("div", { class: "ru-mtop" }, ["gold", "silver", "bronze"].map((k) => h("div", { class: "ru-coin", "data-m": k, "data-none": String(!won[k]), role: "img", "aria-label": medalName(k) + ": " + won[k] }, h("b", { text: String(won[k]) }))), q),
       rule,
       h("div", { class: "ru-mrow" }, row),
@@ -1642,7 +1642,7 @@
       ? { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id + (this.lvl === "normal" || this.lvl === "climb" ? "" : ":" + this.lvl))), length: spec.length, level: this.lvl, region: this.sharedRegion(day), gap: this.sharedGap(day), starts: spec.starts, climbBy: spec.climbBy }
       : {
         rand: o.rand || Math.random, level: this.lvl, length: o.length, lives: o.lives, order: o.order, region: o.room || o.rand ? "all" : this.region(), // a seed means a shared game (a room, its World Tour stops)
-        starts: this.lvl === "climb" && !o.order ? 2 : 1, // Card Table opens on two tiles (a friend's challenge replays its own order)
+        starts: this.lvl === "climb" ? 2 : 1, // Card Table opens on two tiles; a replayed order (a challenge, Continue) was dealt the same way
         avoid: o.avoid || (fresh ? this.st.get("seen:" + deck.id + ":" + this.lvl, []) : []),
         due: fresh ? this.dueFor(deck.id).concat(this.albumUnmet(deck)) : []
       });
@@ -1803,7 +1803,7 @@
   App.prototype.otherMode = function (played, deck, lvl) {
     if (!deck || deck.id === "all") return null;
     // Round 27: after a new way to play, the one it grew from (Survival and Real or fake: Rush; Fastest Finger and Groups: Rank).
-    const other = played === "rush" ? "classic" : played === "survival" || played === "real" ? "rush" : played === "fastest" || played === "groups" ? "classic" : "rush", fresh = other === "classic"; // Rank always New (Round 23)
+    const other = played === "rush" || played === "survival" ? "classic" : played === "real" ? "rush" : played === "fastest" || played === "groups" ? "classic" : "rush", fresh = other === "classic"; // Rank always New (Round 23)
     return h("button", { class: "ru-othermode", type: "button", "data-act": "other-mode", "data-way": other,
       onclick: () => { this.st.set("way", other); if (other === "rush" && this.tot) this.tot({ deck: deck, level: lvl }); else this.start(deck, false, { level: lvl }); } },
       h("span", { class: "pic", "aria-hidden": "true" }, art(WAYS[other].art, 34)),
@@ -2131,7 +2131,10 @@
 
   // A short game of just these tiles, starting from one you don't have to place.
   App.prototype.practise = function (deck, cards) {
-    const ids = cards.map((c) => c.id), others = deck.cards.filter((c) => ids.indexOf(c.id) < 0);
+    // The free first tile comes from the tiles this region's deal holds (one it doesn't would be skipped, and a missed tile
+    // would become the free one).
+    const ids = cards.map((c) => c.id), all = deck.cards.filter((c) => ids.indexOf(c.id) < 0), r = this.region();
+    const near = all.filter((c) => E.knownIn(c, r) < 9), others = near.length ? near : all;
     const first = others[Math.floor(Math.random() * others.length)];
     this.start(deck, false, { mode: "practice", order: [first.id].concat(ids), length: ids.length });
   };
@@ -2944,6 +2947,7 @@
           button("", tx("Review"), "review", () => this.review(this.history()[0], "end")), // Round 23: in place of See path
           button("", tx("Home"), "home", () => this.home())),
         mode === "classic" && !tour && !given ? this.otherMode("classic", deck, this.lvl) : null),
+      mode === "classic" && !tour ? this.albumRow(deck, () => this.album(deck, () => this.home())) : null, // Round 29: the album, reached from here
       mode === "daily" && !this.daily.past ? this.keepGoing("classic", deck) : null,
       this.endExtras ? this.endExtras(mode) : null);
     // Which category the game ended in and how many tiles were placed; today's puzzle also says which day it was.
@@ -2976,7 +2980,7 @@
     const nextWords = next ? (next[1] === "gold" ? tx("{n} in a row for gold", { n: next[0] }) : next[1] === "silver" ? tx("{n} in a row for silver", { n: next[0] }) : tx("{n} in a row for bronze", { n: next[0] })) : tx("Gold on {deck}", { deck: deck.name });
     return h("div", { class: "ru-mtrack", role: "img", "aria-label": nextWords },
       h("div", { class: "hd" }, h("b", { text: nextWords }),
-        h("span", { text: tx("Best {n}", { n: best }) + " · " + LEVEL_NAMES[this.lvl] })),
+        h("span", { text: tx("Best {n}", { n: best }) + (LEVEL_NAMES[this.lvl] ? " · " + LEVEL_NAMES[this.lvl] : "") })), // the climb has no level name
       h("div", { class: "bar" }, h("i", { style: "width:" + pct + "%" }),
         steps.map(([n, kind]) => h("span", { class: "stop", "data-m": kind, "data-won": String(best >= n), style: "left:" + Math.round((100 * n) / top) + "%" }, h("em", { text: String(n) })))));
   };
@@ -3052,8 +3056,8 @@
   App.prototype.dailyShare = function (no, deck, r) {
     // How it was played, when it wasn't the usual Classic at Medium (13 Nov 2026: the mode and difficulty are a choice).
     // Round 28: today's puzzle can be played in any way; Rush and Survival score a count, the others "a of b".
-    const rush = r.mode === "rush" || r.mode === "survival" || !r.length, usual = (!r.mode || r.mode === "classic") && (!r.level || r.level === "normal");
-    const how = usual ? "" : " · " + wayName(r.mode || "classic") + " · " + LEVEL_NAMES[r.level || "normal"];
+    const rush = r.mode === "rush" || r.mode === "survival" || !r.length, usual = (!r.mode || r.mode === "classic") && (!r.level || r.level === "normal" || r.level === "climb");
+    const how = usual ? "" : " · " + [wayName(r.mode || "classic"), LEVEL_NAMES[r.level || "normal"]].filter(Boolean).join(" · ");
     const saved = this.standing || this.st.get("standing", null), stand = usual && saved && saved.no === no ? saved : null;
     const base = this.shareLink(), what = (deck.top && deck.bottom ? rangeOf(deck) : deck.name) + how, heading = this.o.title + " " + tx("No. {n}", { n: no });
     const big = rush ? String(r.score) : r.score + "/" + r.length, said = rush ? tx("{n} right", { n: r.score }) : tx("{a} of {b}", { a: r.score, b: r.length });

@@ -260,6 +260,9 @@
   // ---- Play ---------------------------------------------------------------------------------------------------------
   App.prototype.home = function () {
     if (!this.st.get("favsAsked", false)) { this.welcome(); return; }
+    // His ruling (14 Nov 2026): "cursor/highlight will always be on Rush from the start". Each visit opens on Rush; a way
+    // picked during the visit stays picked until the next one.
+    if (!this.wayOpened) { this.wayOpened = true; this.st.set("way", "rush"); }
     this.homeWide = (this.el.clientWidth || 400) >= 1120;
     const f = this.favs(), topics = this.topicList(), seen = new Set();
     const topicShelves = f.t.map((k) => topics.find((t) => t.key === k)).filter(Boolean).map((t) => this.shelf({ key: "t:" + t.key, title: t.name, heart: true, decks: t.decks, all: () => this.topic(t.key) }));
@@ -298,6 +301,7 @@
     const run = () => {
       this.el.querySelectorAll(".ru-ccard .nm").forEach((n) => fitName(n, 10.5));
       this.el.querySelectorAll(".ru-tcoll .nm").forEach((n) => fitName(n, 11));
+      this.el.querySelectorAll(".ru-yellow .tx b, .ru-yellow .tx small").forEach((n) => fitName(n, 10.5)); // a long Dutch word on a 320 phone
       this.el.querySelectorAll(".ru-today2 .nm").forEach((n) => fitText(n, 24));
     };
     run(); requestAnimationFrame(run);

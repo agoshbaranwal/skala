@@ -125,7 +125,7 @@
   App.prototype.xHead = function (title, lvl, right, deckId) {
     return h("div", { class: "ru-info ru-xinfo" }, h("div", { class: "ru-bar" },
       h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": tx("Exit"), title: tx("Exit"), onclick: () => { if (this.roomQuit) this.roomQuit(); this.goBack(); } }, icon(T._.CROSS, 22, "currentColor", 3)),
-      h("div", { class: "ru-titlebox" }, deckId ? h("span", { class: "ru-gameart", "aria-hidden": "true" }, this.deckById(deckId) ? this.thumb(this.deckById(deckId), 62) : T._.win(deckId, 62)) : null, h("h2", { class: "ru-title", text: title }),
+      h("div", { class: "ru-titlebox" }, deckId ? h("span", { class: "ru-gameart", "aria-hidden": "true" }, this.deckById(deckId) ? this.thumb(this.deckById(deckId), 62) : T._.win(deckId, 62)) : null, h("span", { class: "ru-titlestack" }, h("h2", { class: "ru-title", text: title }), deckId && this.deckById(deckId) && this.deckById(deckId).scope ? h("small", { class: "ru-scopeline", text: this.deckById(deckId).scope }) : null),
         null),
       this.helpButtons(() => this.higherHelp())));
   };
@@ -180,6 +180,8 @@
           o.share ? button(o.lead === "share" ? " ru-btn-primary" : "", o.share[0], "send", o.share[1]) : null),
         h("div", { class: "ru-actions-row" }, o.review ? button("", tx("Review"), "review", o.review) : null, button("", tx("Home"), "home", () => this.home())),
         o.other && this.otherMode ? this.otherMode(o.mode, o.other, o.level) : null),
+      // Round 29: the category's album (the tiles you've got right), reached from here now the play sheet is gone.
+      o.album && this.albumRow ? this.albumRow(o.album, () => this.album(o.album, () => this.home())) : null,
       o.keep && this.keepGoing ? this.keepGoing("rush", o.keep) : null,
       this.endExtras ? this.endExtras(o.challenge ? "challenge" : o.mode) : null);
     this.overlay(panel, () => this.goBack(), true);
@@ -554,7 +556,7 @@
         again: () => this.tot(o.daily ? { deck: deck0, level: lvl, seed: seed, daily: o.daily, again: true } : { deck: deck0, level: lvl, surv: surv }),
         share: daily ? [tx("Share"), (e) => this.share(this.dailyShare(E.dayNumber(o.daily, this.o.epoch), deck0, daily), e.currentTarget)]
           : [given !== null && !o.madeUp ? tx("Send it back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "rush")],
-        challenge: given !== null && !o.madeUp, mode: surv ? "survival" : "rush", keep: o.daily && deck0 ? deck0 : null, other: !o.daily && !o.room && given === null && deck0 ? deck0 : null, level: lvl,
+        album: deck0 && !o.daily && !o.room ? deck0 : null, challenge: given !== null && !o.madeUp, mode: surv ? "survival" : "rush", keep: o.daily && deck0 ? deck0 : null, other: !o.daily && !o.room && given === null && deck0 ? deck0 : null, level: lvl,
         review: () => this.review(this.history()[0], "end") }); // Round 23
       if (deck0 && this.markTried) this.markTried(deck0.id, surv ? "survival" : "rush");
       // Round 27 (B0, A6): each pair as [the higher card, the lower, right]; then where you stand today.

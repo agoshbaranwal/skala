@@ -51,7 +51,7 @@
   App.prototype.together = function (o) {
     o = o || {};
     // Rush first, always (Round 23).
-    const c = { mode: o.mode === "classic" ? "classic" : "rush", deck: o.deck || this.pickDeckFor(), level: this.level(), picking: false, name: this.myName(), err: "" };
+    const c = { mode: o.mode === "classic" ? "classic" : "rush", deck: o.deck || this.pickDeckFor(), level: "normal", picking: false, // Round 29: a room deals everyone the same game; the climb moves with each player's answers, so rooms play Medium name: this.myName(), err: "" };
     let close;
     const panel = h("section", { class: "ru-sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-tg-title" });
     const head = (title, back) => h("div", { class: "hd" },
@@ -92,7 +92,6 @@
         // Friends play Rush or Rank (Round 27's ways to play are for one player: his rule, single player first).
         setting(tx("Mode"), null, segment(tx("Mode"), ["rush", "classic"].map((k) => [k, WAYS[k].name]), c.mode, (m) => { c.mode = m; draw("seg"); })),
         setting(tx("Category"), null, h("button", { class: "ru-pickrow on", type: "button", "data-act": "pick", onclick: () => { c.picking = true; draw(); } }, deckArt(c.mode, c.deck), h("span", { class: "nm", text: this.roomDeckName(c.mode, c.deck) }), h("span", { class: "ch", text: tx("Change") }))),
-        setting(tx("Difficulty"), null, segment(tx("Difficulty"), Object.keys(E.LEVELS).map((l) => [l, LEVEL_NAMES[l]]), c.level, (l) => { c.level = l; draw("seg"); })),
         setting(tx("Your first name"), null, nameBox),
         c.err ? h("p", { class: "ru-err", role: "status", text: c.err }) : null,
         h("button", { class: "ru-btn ru-btn-primary ru-sheetgo", type: "button", "data-act": "send-invite", text: tx("Send invite"), onclick: send }));

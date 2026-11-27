@@ -127,6 +127,8 @@
       this.ctResize = () => { if (!this.game || !this.game.isConnected || this.game.dataset.board !== "table") return; if (this.ctDrag) this.ctCancel(); this.sizeHand(); this.layoutBoard(false); };
       root.addEventListener("resize", () => { clearTimeout(this.ctRz); this.ctRz = setTimeout(() => this.ctResize(), 80); });
       document.addEventListener("visibilitychange", () => { if (document.hidden && this.ctDrag) this.ctCancel(); });
+      // The window losing focus mid-drag (another app, a notification) drops the card back, never leaves it held (7 Nov rule).
+      root.addEventListener("blur", () => { if (this.ctDrag) this.ctCancel(); });
     }
     this.sizeHand();
   };

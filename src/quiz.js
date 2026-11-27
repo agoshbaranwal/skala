@@ -311,7 +311,7 @@
         marks: marks, lead: (better && best0) || (given !== null && right > given) ? "share" : null, art: right >= 8 ? "medal" : "flag",
         photo: { card: star ? star.c : null, deck: star ? star.d.id : null, kicker: [tx("Quiz"), where] },
         again: () => this.realGame({ deck: deck0, level: lvl }),
-        challenge: given !== null && !o.madeUp, share: [given !== null && !o.madeUp ? tx("Send it back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "real")],
+        album: deck0 && !o.seed ? deck0 : null, challenge: given !== null && !o.madeUp, share: [given !== null && !o.madeUp ? tx("Send it back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "real")],
         mode: "real", other: deck0, level: lvl, review: () => this.review(this.history()[0], "end") });
       if (!o.seed && this.countGame) this.countGame("real", scope, lvl, right, answers, this.el.querySelector(".ru-panel"));
     };
