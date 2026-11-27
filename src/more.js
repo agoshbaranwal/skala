@@ -74,6 +74,7 @@
     const base = this.shareLink();
     if (!base) return "";
     const u = new URL(base);
+    if (params && (params.rush || params.real) && this.fromParams) params = Object.assign({}, this.fromParams(), params); // Round 29: who sent it
     for (const k in params) if (params[k] !== null && params[k] !== undefined && params[k] !== "") u.searchParams.set(k, params[k]);
     if (I.lang !== "en") u.searchParams.set("hl", I.lang); // so the link's preview speaks the sender's language
     return u.href;
@@ -180,7 +181,7 @@
         h("div", { class: "ru-actions-row" }, o.review ? button("", tx("Review"), "review", o.review) : null, button("", tx("Home"), "home", () => this.home())),
         o.other && this.otherMode ? this.otherMode(o.mode, o.other, o.level) : null),
       o.keep && this.keepGoing ? this.keepGoing("rush", o.keep) : null,
-      this.endExtras ? this.endExtras(o.mode) : null);
+      this.endExtras ? this.endExtras(o.challenge ? "challenge" : o.mode) : null);
     this.overlay(panel, () => this.goBack(), true);
     if (this.fitButtons) this.fitButtons(panel);
     return panel;
@@ -503,6 +504,7 @@
       left = 0; since = 0; draw();
       this.stopX();
       this.el.dataset.state = "tot-end";
+      if (o.by && this.sendBack) this.sendBack(o.by, surv ? "survival" : "rush", right, { deck: scope, seed: seed, rg: region || "w", beat: given });
       if (alone0 && this.seenAdd) { const by = {}; pairs.forEach((p) => { const f = this.findCard(p[0]); if (f) (by[f.d.id] = by[f.d.id] || []).push(p[0], p[1]); }); Object.keys(by).forEach((id) => this.seenAdd(id, by[id], (this.deckById(id) || { cards: [] }).cards.length)); }
       if (this.histAdd) this.histAdd({ m: surv ? "survival" : "rush", d: scope || "all", l: lvl, s: right, n: marks.length, r: right, b: !o.room && right > best0 ? 1 : 0, f: o.room ? 1 : 0, rc: o.room && this.room ? this.room.code : undefined, pr: pairs.slice(0, 80) });
       if (o.room && this.roomOver) { this.roomOver({ score: right, tiles: marks.length, marks: marks.slice(), board: false }); return; }
@@ -541,8 +543,8 @@
         art: newBest || (given !== null && right > given) ? "trophy" : right >= 10 ? "medal" : "flag",
         again: () => this.tot(o.daily ? { deck: deck0, level: lvl, seed: seed, daily: o.daily, again: true } : { deck: deck0, level: lvl, surv: surv }),
         share: daily ? [tx("Share"), (e) => this.share(this.dailyShare(E.dayNumber(o.daily, this.o.epoch), deck0, daily), e.currentTarget)]
-          : [given !== null ? tx("Challenge back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "rush")],
-        mode: surv ? "survival" : "rush", keep: o.daily && deck0 ? deck0 : null, other: !o.daily && !o.room && given === null && deck0 ? deck0 : null, level: lvl,
+          : [given !== null && !o.madeUp ? tx("Send it back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "rush")],
+        challenge: given !== null && !o.madeUp, mode: surv ? "survival" : "rush", keep: o.daily && deck0 ? deck0 : null, other: !o.daily && !o.room && given === null && deck0 ? deck0 : null, level: lvl,
         review: () => this.review(this.history()[0], "end") }); // Round 23
       if (deck0 && this.markTried) this.markTried(deck0.id, surv ? "survival" : "rush");
       // Round 27 (B0, A6): each pair as [the higher card, the lower, right]; then where you stand today.
@@ -1155,15 +1157,19 @@
       h("header", { class: "ru-top ru-ftop" }, h("h1", { class: "ru-page-title", text: tx("Friends") }),
         h("button", { class: "ru-iconbtn", type: "button", "data-act": "add-friend", "aria-label": tx("Play with friends"), onclick: () => this.together() }, icon("M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M19 8v6M16 11h6", 20, "currentColor", 2))),
       this.folio(),
+      // Round 29 (his D5): what friends sent you first (a score to beat), then your turn, then your friends, then the games
+      // to play with them.
+      this.waitingSection ? this.waitingSection() : null,
       turn.length ? h("h2", { class: "ru-label ru-fturnh", text: tx("Your turn") }) : null,
       turn.length ? h("section", { class: "ru-fturn", "aria-label": tx("Your turn") }, turn) : null,
-      h("h2", { class: "ru-label ru-fstart", text: tx("Start a game") }),
-      h("section", { class: "ru-ftable", "aria-label": tx("Friend games") },
+      this.friendsRow ? this.friendsRow() : null,
+      h("h2", { class: "ru-label ru-fstart", text: tx("More with friends") }),
+      h("section", { class: "ru-ftable", "aria-label": tx("More with friends") },
         box("together", "g-together", tx("Play together"), "", () => this.together(), false),
         this.cloud ? box("knowme", "g-knowme", tx("Know me"), "", () => this.quizMake()) : null,
-        this.cloud ? box("callit", "g-callit", tx("Call it"), "", () => (this.callHome ? this.callHome() : this.callMake())) : null),
-      this.friendsRow ? this.friendsRow() : null
+        this.cloud ? box("callit", "g-callit", tx("Call it"), "", () => (this.callHome ? this.callHome() : this.callMake())) : null)
     ]);
+    if (this.loadChallenges) this.loadChallenges(true);
     if (this.boxStickers) this.boxStickers();
     // A long name gets a little smaller rather than broken.
     const fit = () => T.fitAlike(this.el.querySelectorAll(".ru-ftable .ru-gbox .gname b"), 12.5); // 17 px, down to 12.5 on a small phone, all three alike
@@ -1716,7 +1722,7 @@
 
   // ---- links that open on something ---------------------------------------------------------
 
-  const LINK_KEYS = ["p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl", "go", "from", "room", "m", "hl", "r", "pack", "of", "surv", "ff", "grp", "real", "rg", "ws", "ez"];
+  const LINK_KEYS = ["by", "fn", "p", "debate", "k", "o", "n", "rush", "tot", "s", "cat", "lvl", "go", "from", "room", "m", "hl", "r", "pack", "of", "surv", "ff", "grp", "real", "rg", "ws", "ez"];
   App.prototype.linkKind = function (q) {
     return q.get("p") === "today" ? "daily" : q.get("room") ? "room" : q.get("debate") ? "debate" : q.get("k") ? "knowme" : q.get("rush") ? (q.get("surv") === "1" ? "survival" : "rush") : q.get("ff") ? "fastest" : q.get("grp") ? "groups" : q.get("real") ? "real" : q.get("tot") ? "tot" : q.get("c") ? "challenge" : q.get("pack") ? "pack" : null;
   };
@@ -1756,11 +1762,12 @@
     // Rush links: right answers in 60 seconds, the same pairs from the same seed. A link from before 11 Nov 2026's Rush
     // (the board against a clock) counted the same thing, so its score stays one to beat; the old untimed two-card
     // game's (tot=) counted a run, so it opens Rush with no score to beat.
-    if (q.get("rush") && num("rush")) { this.tot({ seed: num("rush"), beat: num("s"), deck: deckOf(q.get("cat")), level: lvl, rg: q.get("rg"), surv: q.get("surv") === "1", ws: q.get("ws") === "1", ez: q.get("ez") === "1" }); return; }
+    const by = T._.goodBy ? T._.goodBy(q.get("by")) : null, fn = T._.goodName ? T._.goodName(q.get("fn")) : null; // Round 29: who sent it
+    if (q.get("rush") && num("rush")) { this.tot({ seed: num("rush"), beat: num("s"), beatName: fn, by: by, deck: deckOf(q.get("cat")), level: lvl, rg: q.get("rg"), surv: q.get("surv") === "1", ws: q.get("ws") === "1", ez: q.get("ez") === "1" }); return; }
     // Round 27's ways to play: the same tiles from the same seed.
     if (q.get("ff") && num("ff") && this.fastest) { this.fastest({ seed: num("ff"), deck: deckOf(q.get("cat")), level: lvl, rg: q.get("rg") }); return; }
     if (q.get("grp") && num("grp") && this.groupsGame) { this.groupsGame({ seed: num("grp"), deck: deckOf(q.get("cat")), level: lvl, rg: q.get("rg") }); return; }
-    if (q.get("real") && num("real") && this.realGame) { this.realGame({ seed: num("real"), deck: deckOf(q.get("cat")), level: lvl, rg: q.get("rg") }); return; }
+    if (q.get("real") && num("real") && this.realGame) { this.realGame({ seed: num("real"), beat: num("s"), beatName: fn, by: by, deck: deckOf(q.get("cat")), level: lvl, rg: q.get("rg") }); return; }
     if (q.get("tot") && num("tot")) { this.tot({ seed: num("tot"), deck: deckOf(q.get("cat")), level: lvl }); }
   };
 
@@ -2010,7 +2017,7 @@
 
   App.prototype.privacyText = function () {
     return this.cloud
-      ? [this.signInOn() ? tx("Your scores stay on this device unless you sign in") : tx("Your scores stay on this device"), tx("Plays and shares are counted with no names"), tx("Friends you've played with can see if you played today's puzzle"), tx("In a game with friends, your first name and score are shared with them and deleted after 7 days")]
+      ? [this.signInOn() ? tx("Your scores stay on this device unless you sign in") : tx("Your scores stay on this device"), tx("Plays and shares are counted with no names"), tx("Friends you've played with can see if you played today's puzzle"), tx("In a game with friends, your first name and score are shared with them and deleted after 7 days"), tx("When you play a friend's challenge, your first name and score go back to them and are deleted after 30 days")]
       : [tx("Your scores stay on this device")];
   };
 
@@ -2105,11 +2112,12 @@
 
   // After the first daily puzzle, once: the moment a streak is worth keeping.
   App.prototype.endExtras = function (mode) {
-    if (mode !== "daily" || !this.cloud || this.cloud.session() || !this.googleOn() || this.st.get("savePrompted", false)) return null;
+    if ((mode !== "daily" && mode !== "challenge") || !this.cloud || this.cloud.session() || !this.googleOn() || this.st.get("savePrompted", false)) return null;
     this.st.set("savePrompted", true);
+    // Round 29 (D5a): also after a friend's challenge, the moment their scores are worth keeping.
     return h("div", { class: "ru-savenote" },
-      h("span", { text: tx("Keep your streak on every device") }),
-      h("button", { class: "ru-link", type: "button", "data-act": "save-progress", text: tx("Save your progress"), onclick: () => {
+      h("span", { text: mode === "challenge" ? tx("Keep your scores on every device") : tx("Keep your streak on every device") }),
+      h("button", { class: "ru-link", type: "button", "data-act": "save-progress", text: mode === "challenge" ? tx("Save your scores") : tx("Save your progress"), onclick: () => {
         const card = h("section", { class: "ru-stopcard", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-si-title" },
           h("h3", { id: "ru-si-title", text: tx("Save your progress") }),
           h("p", { text: tx("Keep your streak and medals on every device") }),

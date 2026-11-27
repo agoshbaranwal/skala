@@ -137,3 +137,16 @@
 .ru[data-theme="dark"] .ru-waychip { background: #232328; color: #F4F4F5; }
 .ru[data-theme="dark"] .ru-waychip[aria-checked="true"] { background: #F4F4F5; color: #111114; }
 .ru[data-theme="dark"] .ru-today2 { background: #232328; box-shadow: 0 5px 0 #3F3F46; }
+
+/* ---- Friends: waiting for you ---- */
+.ru .ru-fwait { display: flex; flex-direction: column; gap: 10px; }
+.ru .ru-wrow { display: flex; align-items: center; gap: 12px; padding: 10px 12px; }
+.ru .ru-wrow .face { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 12px; border: 2px solid #111114; background: #FFD23F; color: #111114; font: 400 22px/1 var(--ru-poster); }
+.ru .ru-wrow .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ru .ru-wrow .tx b { font-size: 16px; font-weight: 800; }
+.ru .ru-wrow .tx small { font-size: 13px; font-weight: 600; color: var(--ru-on-page-2, #5F5F66); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ru .ru-wempty { display: grid; gap: 6px; padding: 14px; border: 2.5px solid #111114; border-radius: 18px; background: #FFD23F; color: #111114; box-shadow: 0 4px 0 #111114; }
+.ru .ru-wempty b { font-size: 17px; font-weight: 800; }
+.ru .ru-wempty small { font-size: 14px; font-weight: 600; color: #3F3F46; }
+.ru .ru-wempty .ru-btn { margin-top: 6px; min-height: 48px; }
+.ru .ru-wrow .ru-beat, .ru .ru-yellow .ru-beat { background: #111114; color: #FFFFFF; border: 0; box-shadow: none; }

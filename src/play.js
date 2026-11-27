@@ -170,22 +170,91 @@
     return { name: ME.name, pic: ME.pic, score: score, deck: dk, way: w, madeUp: true };
   };
   App.prototype.yellowBox = function () {
-    const c = (this.challengeWaiting && this.challengeWaiting()) || this.madeUpScore();
+    const c = this.challengeWaiting() || this.madeUpScore();
     const wayName = c.way === "real" ? tx("Quiz") : c.way === "classic" ? tx("Rank") : tx("Rush");
     const face = c.pic ? h("img", { class: "face", src: c.pic, alt: "", decoding: "async" }) : h("span", { class: "face ini", text: (c.name || "?").slice(0, 1).toUpperCase() });
     return h("section", { class: "ru-yellow", "aria-label": tx("Waiting for you"), "data-made-up": c.madeUp ? "true" : null },
       face,
-      h("div", { class: "tx" }, h("b", { text: tx("{name} got {n}", { name: c.name, n: c.score }) }), h("small", { text: c.deck.name + " · " + wayName })),
+      h("div", { class: "tx" }, h("b", { text: tx("{name} got {n}", { name: c.name, n: c.score }) }), h("small", { text: (c.deck ? c.deck.name : c.deckName || tx("Mix")) + " \u00B7 " + wayName })),
       h("button", { class: "ru-btn ru-beat", type: "button", "data-act": "beat-it", onclick: (e) => this.beatIt(c, e.currentTarget) }, tx("Beat it")));
   };
   App.prototype.beatIt = function (c, from) {
-    const beat = { beat: c.score, beatName: c.name };
+    const beat = { beat: c.score, beatName: c.name, madeUp: !!c.madeUp };
     if (c.go) { c.go(); return; }
     this.zoom(from, () => {
       if (c.way === "real" && this.realGame) this.realGame(Object.assign({ deck: c.deck }, beat));
-      else if (c.way === "classic") this.start(c.deck, false, { challenge: { score: c.score, name: c.name } });
+      else if (c.way === "classic") this.start(c.deck, false, { challenge: { score: c.score, name: c.name, madeUp: !!c.madeUp } });
       else this.tot(Object.assign({ deck: c.deck }, beat));
     });
+  };
+
+  // ---- the challenge loop (D5a): a result goes back to whoever sent the challenge -----------------------------------------
+  // Each device has an inbox: a random code, nothing else about the player. A challenge link carries it and the sender's
+  // first name; whoever finishes that game sends their score there (supabase/migrations/..._round29_challenges.sql).
+  App.prototype.inbox = function () {
+    let b = this.st.get("inbox", "");
+    if (!/^[a-z0-9]{10}$/.test(b)) { b = (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).slice(0, 10).padEnd(10, "0"); this.st.set("inbox", b); }
+    return b;
+  };
+  App.prototype.fromParams = function () {
+    if (!this.cloud) return {};
+    const fn = (this.myName ? this.myName() : "").trim().slice(0, 20);
+    return { by: this.inbox(), fn: fn || null };
+  };
+  const goodBy = (v) => (v && /^[a-z0-9]{6,16}$/.test(v) ? v : null);
+  const goodName = (v) => { const t = String(v || "").replace(/[\u0000-\u001F<>]/g, "").trim().slice(0, 20); return t || null; };
+  T._.goodBy = goodBy; T._.goodName = goodName;
+  App.prototype.sendBack = function (by, way, score, x) {
+    by = goodBy(by);
+    if (!this.cloud || !by || by === this.inbox()) return;
+    x = x || {};
+    this.cloud.rpc("post_challenge", { inbox: by, dev: this.dev(), name: (this.myName ? this.myName() : "") || "", back: this.inbox(), way: way, deck: x.deck || "all",
+      seed: x.seed || 0, code: x.code || "", rg: x.rg || "w", score: score, beat: x.beat === undefined || x.beat === null ? null : x.beat });
+  };
+  App.prototype.loadChallenges = async function (force) {
+    if (!this.cloud) return;
+    if (!force && this.chAt && Date.now() - this.chAt < 60000) return;
+    this.chAt = Date.now();
+    const r = await this.cloud.rpc("my_challenges", { inbox: this.inbox() });
+    if (!r || !r.ok || !Array.isArray(r.data)) return;
+    const before = JSON.stringify(this.st.get("chIn", []));
+    if (JSON.stringify(r.data) === before) return;
+    this.st.set("chIn", r.data);
+    const y = this.el.querySelector(".ru-yellow"); if (y) y.replaceWith(this.yellowBox());
+    const w = this.el.querySelector(".ru-fwait"); if (w) w.replaceWith(this.waitingSection());
+  };
+  App.prototype.challengesWaiting = function () {
+    const done = new Set(this.st.get("chDone", []));
+    return (this.st.get("chIn", []) || []).filter((x) => x && !done.has(x.id) && (x.way === "classic" ? x.code : x.seed)).map((x) => {
+      const deck = x.deck && x.deck !== "all" ? this.deckById(x.deck) : null;
+      return { id: x.id, name: goodName(x.name) || tx("A friend"), score: x.score, deck: deck, deckName: deck ? deck.name : tx("Mix"), way: x.way === "survival" ? "rush" : x.way, go: () => this.answerChallenge(x) };
+    });
+  };
+  App.prototype.challengeWaiting = function () { return this.challengesWaiting()[0] || null; };
+  // Beat it: the same game the friend played, their score to beat, and the answer goes back to them.
+  App.prototype.answerChallenge = function (x) {
+    this.st.set("chDone", [x.id].concat(this.st.get("chDone", [])).slice(0, 100));
+    const deck = x.deck && x.deck !== "all" ? this.deckById(x.deck) : null, name = goodName(x.name) || tx("A friend"), by = goodBy(x.back);
+    if (x.way === "classic") {
+      const c = this.readChallenge(x.code);
+      if (c) { c.score = x.score; c.name = name; c.by = by; c.code = x.code; this.start(c.stops[0].deck, false, { mode: "challenge", level: c.level, order: c.stops[0].order, challenge: c }); }
+      return;
+    }
+    if (x.way === "real" && this.realGame) { this.realGame({ seed: +x.seed, deck: deck, rg: x.rg, beat: x.score, beatName: name, by: by }); return; }
+    this.tot({ seed: +x.seed, deck: deck, rg: x.rg, surv: x.way === "survival", beat: x.score, beatName: name, by: by });
+  };
+  // Friends' "Waiting for you": every result not yet answered; with none, today's game to send.
+  App.prototype.waitingSection = function () {
+    const list = this.challengesWaiting().slice(0, 5);
+    const wayName = (w) => (w === "real" ? tx("Quiz") : w === "classic" ? tx("Rank") : tx("Rush"));
+    const body = list.length
+      ? h("div", { class: "ru-card ru-rows" }, list.map((c) => h("div", { class: "ru-row ru-wrow" },
+          h("span", { class: "face ini", "aria-hidden": "true", text: c.name.slice(0, 1).toUpperCase() }),
+          h("span", { class: "tx" }, h("b", { text: tx("{name} got {n}", { name: c.name, n: c.score }) }), h("small", { text: c.deckName + " \u00B7 " + wayName(c.way) })),
+          h("button", { class: "ru-btn ru-beat", type: "button", "data-act": "beat-it", onclick: () => c.go() }, tx("Beat it")))))
+      : h("div", { class: "ru-wempty" }, h("b", { text: tx("Send today's game") }), h("small", { text: tx("When a friend plays it, their score shows here") }),
+          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send-today", onclick: (e) => this.shareText(tx("Can you beat me?"), this.linkWith(Object.assign({ p: "today" }, this.fromParams())), e.currentTarget, "today") }, tx("Send")));
+    return h("section", { class: "ru-fwait", "aria-label": tx("Waiting for you") }, h("div", { class: "ru-lbl" }, h("h2", { text: tx("Waiting for you") }), h("i", { "aria-hidden": "true" })), body);
   };
 
   // ---- Play ---------------------------------------------------------------------------------------------------------
@@ -221,6 +290,7 @@
     ]);
     seen.clear();
     this.fitCards();
+    this.loadChallenges();
     if (this.afterHome) this.afterHome();
     if (this.askDownloadNow()) setTimeout(() => { if (this.el.dataset.state === "home" && !this.el.querySelector(".ru-overlay") && !this.el.querySelector(".ru-consent")) this.downloadAsk(); }, 900);
   };

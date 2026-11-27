@@ -2441,14 +2441,15 @@
     if (this.o.challenges === false || !root.location || !root.URLSearchParams) return;
     const code = new URLSearchParams(location.search).get("c");
     if (!code) return;
-    const c = this.readChallenge(code);
+    const c = this.readChallenge(code), q0 = new URLSearchParams(location.search);
+    if (c) { c.code = code; c.by = T._.goodBy ? T._.goodBy(q0.get("by")) : null; c.name = T._.goodName ? T._.goodName(q0.get("fn")) : null; } // Round 29: who sent it
     if (root.history && history.replaceState) { const u = new URL(location.href); u.searchParams.delete("c"); history.replaceState(null, "", u); }
     if (!c) { this.say(tx("That link is from an older version of the game")); return; }
     const tourLink = c.stops.length > 1;
     const yes = h("button", { class: "ru-btn ru-btn-primary", type: "button", text: tx("Play"), "data-act": "accept" });
     const no = h("button", { class: "ru-btn", type: "button", text: tx("Not now"), "data-act": "decline" });
     const card = h("section", { class: "ru-stopcard", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-chal-title" },
-      h("span", { class: "ru-chip", text: tx("A friend challenged you") }),
+      h("span", { class: "ru-chip", text: c.name ? tx("{name} challenged you", { name: c.name }) : tx("A friend challenged you") }),
       h("h3", { id: "ru-chal-title", text: tx("Can you beat {n}?", { n: c.score }) }),
       h("p", { text: (tourLink ? tx("World Tour") : c.stops[0].deck.name) + " · " + LEVEL_NAMES[c.level] }),
       yes, no);
@@ -3490,6 +3491,7 @@
     const finished = tour && g.lives > 0 && tour.at >= tour.stops.length;
     const tourBest = tour && !given && score > tour.startedBest && score > 0;
     const won = given && score > given.score;
+    if (given && given.by && !tour && this.sendBack) this.sendBack(given.by, "classic", score, { deck: deck.id, code: given.code, beat: given.score }); // Round 29: the result goes back
     const title = mode === "daily" ? tx("{a} of {b}", { a: g.score, b: this.o.dailyLength }) : mode === "practice" ? tx("{a} of {b}", { a: g.score, b: g.length }) : tx("{n} right", { n: score });
     const words = [];
     if (given) words.push(given.name && T._.beatLine ? T._.beatLine(score, given.score, given.name) : won ? tx("You beat your friend's {n}!", { n: given.score }) : score === given.score ? tx("You tied with your friend on {n}", { n: score }) : tx("Your friend got {n}", { n: given.score }));
@@ -3513,7 +3515,7 @@
     const main = again ? button(" ru-btn-primary", tx("Play again"), "again", () => this.start(deck, true, { day: this.daily.day, again: true, level: this.lvl }))
       : mode === "daily" ? shareBtn(" ru-btn-primary", tx("Share"))
       : mode === "practice" ? button(" ru-btn-primary", tx("Back to History"), "notebook-back", () => this.notebook("practise"))
-      : given ? shareBtn(" ru-btn-primary", tx("Challenge back"))
+      : given ? shareBtn(" ru-btn-primary", given.madeUp ? tx("Challenge") : tx("Send it back"))
       : tour ? button(" ru-btn-primary", tx("Play again"), "again", () => this.startTour())
       : button(" ru-btn-primary", tx("Play again"), "again", () => this.start(deck, false));
     // Big Picture (Round 27): the end opens on the photo of the top of your path (tour: its last stop's), the score over it.
@@ -3683,7 +3685,7 @@
     const stops = tour ? tour.played : [{ deck: deck, order: g.dealt.slice() }];
     const base = this.shareLink();
     let link = "";
-    if (base) { const u = new URL(base, location.href); u.searchParams.set("c", this.challengeCode(score, this.lvl, stops)); if (I.lang !== "en") u.searchParams.set("hl", I.lang); link = u.href; }
+    if (base) { const u = new URL(base, location.href); u.searchParams.set("c", this.challengeCode(score, this.lvl, stops)); const fp = this.fromParams ? this.fromParams() : {}; if (fp.by) u.searchParams.set("by", fp.by); if (fp.fn) u.searchParams.set("fn", fp.fn); if (I.lang !== "en") u.searchParams.set("hl", I.lang); link = u.href; }
     return { heading: this.o.title, name: name, big: String(score), score: tx("{n} right", { n: score }), marks: list, link: link, ask: tx("Can you beat me?"), askShort: tx("Can you beat me?"),
       text: this.o.title + ": " + name + "\n" + tx("{n} right", { n: score }) + " " + tickRow(list) };
   };

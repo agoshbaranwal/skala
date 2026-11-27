@@ -279,6 +279,7 @@
       const right = marks.filter(Boolean).length, better = right > best0;
       if (better) this.st.set(bestKey, right);
       if (this.dailyFinish) this.dailyFinish(o, "real", right, QUIZ_N, marks, deck0 ? deck0.id : null, lvl);
+      if (o.by && this.sendBack) this.sendBack(o.by, "real", right, { deck: scope, seed: seed, rg: region || "w", beat: given });
       if (!o.seed && this.seenAdd) { const by = {}; seen.forEach((id) => { const f = this.findCard(id); if (f) (by[f.d.id] = by[f.d.id] || []).push(id); }); Object.keys(by).forEach((id) => this.seenAdd(id, by[id], (this.deckById(id) || { cards: [] }).cards.length)); }
       if (this.histAdd) this.histAdd({ m: "real", d: scope, l: lvl, s: right, n: marks.length, of: QUIZ_N, r: right, b: better && best0 ? 1 : 0, tl: asked.slice(0, 40) });
       this.note("end", "real", scope, right, { deck: deck0 ? deck0.id : null, tiles: marks.length });
@@ -295,10 +296,10 @@
       const sub = [given !== null && T._.beatLine ? T._.beatLine(right, given, o.beatName) : better && best0 ? tx("New best, up from {n}", { n: best0 }) : near ? tx("{n} from your best", { n: best0 - right }) : best0 ? tx("Your best is {n}", { n: Math.max(best0, right) }) : "", bestRun >= 3 ? tx("Best run {n}", { n: bestRun }) : ""].filter(Boolean).join(" · ");
       const missedC = asked.filter((a) => !a[1]).map((a) => (this.findCard(a[0]) || {}).c).filter(Boolean);
       this.endPanel({ title: tx("{a} of {b}", { a: right, b: QUIZ_N }), sub: sub, best: !!(better && best0), lesson: this.factLesson ? this.factLesson(missedC.concat(first.map((f) => f.c))) : null,
-        marks: marks, lead: better && best0 ? "share" : null, art: right >= 8 ? "medal" : "flag",
+        marks: marks, lead: (better && best0) || (given !== null && right > given) ? "share" : null, art: right >= 8 ? "medal" : "flag",
         photo: { card: star ? star.c : null, deck: star ? star.d.id : null, kicker: [tx("Quiz"), where] },
         again: () => this.realGame({ deck: deck0, level: lvl }),
-        share: [tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "real")],
+        challenge: given !== null && !o.madeUp, share: [given !== null && !o.madeUp ? tx("Send it back") : tx("Challenge"), (e) => this.shareText(text + "\n" + tx("Can you beat me?"), link, e.currentTarget, "real")],
         mode: "real", other: deck0, level: lvl, review: () => this.review(this.history()[0], "end") });
       if (!o.seed && this.countGame) this.countGame("real", scope, lvl, right, answers, this.el.querySelector(".ru-panel"));
     };
