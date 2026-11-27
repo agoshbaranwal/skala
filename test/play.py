@@ -195,6 +195,7 @@ def start(c, deck, way="classic"):
         raise RuntimeError("JS: no card for " + str(deck))
     wait_ready(c)
     c.eval(WATCH_JS)
+    time.sleep(0.4)  # the opening cards glide into place (a line read mid-glide can come out in the wrong order)
 
 def hand_center(c):
     return center(c, ".ru-cthandcard")
@@ -1332,6 +1333,7 @@ def phone_challenge():
     with phone_c() as c:
         touch_on(c); fresh(c); start(c, "calories")
         played = [t["id"] for t in state(c)["line"]]  # Round 29 A1: the climb starts with two cards
+        opening = played[:]
         for _ in range(4):
             played.append(state(c)["hand"]); place_right(c)
         for _ in range(3):
@@ -1351,9 +1353,9 @@ def phone_challenge():
         check(title == "Can you beat 4?", f"the friend sees the score to beat ({title!r})")
         check("?c=" not in c.eval("return location.href"), "the link is tidied from the address, so a reload doesn't restart it")
         contrast(c, "challenge card"); shot(c, "phone-challenge.png")
-        tap_at(c, "[data-act=accept]"); wait_ready(c)
+        tap_at(c, "[data-act=accept]"); wait_ready(c); time.sleep(0.6)  # the two opening cards glide into place
         st = state(c)
-        check([t["id"] for t in st["line"]] == played, "the friend starts from the same cards")
+        check([t["id"] for t in st["line"]] == opening, f"the friend starts from the same cards {[t['id'] for t in st['line']]} {opening}")
         check(not c.eval("return !!document.querySelector('.ru-tools')"), "no stars in a challenge, even with stars saved")
         got = [t["id"] for t in st["line"]]
         for _ in range(len(played) - len(got)):
@@ -1510,10 +1512,12 @@ def never_stuck():
             settled(c, n, False, f"{w}: the window losing focus mid-drag")
             mouse(c, "mouseReleased", mx, my, 0); time.sleep(0.3)
             check(c.eval(LINE) == n and not c.eval(HELD), f"{w}: the button coming up later changes nothing")
-            # 4. Let go beyond the right edge of the window: back to the hand, not into the column.
+            # 4. Let go beyond the right edge of the window: nothing stays held. (The Card Table goes by height alone, so the
+            # card lands in the slot that was open or goes back to the hand; Chrome has delivered either.)
             b, mx, my = ensure(c); n = c.eval(LINE); lift_to(c, w + 40, my)
             mouse(c, "mouseReleased", w + 40, my, 0)
-            settled(c, n, False, f"{w}: let go off the right edge of the window")
+            wait_ready(c); time.sleep(0.6)
+            check(not c.eval(HELD) and c.eval(LINE) in (n, n + 1), f"{w}: let go off the right edge of the window: nothing is left held ({n} -> {c.eval(LINE)} cards)")
             # 5. And the game still plays normally afterwards.
             c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_ready(c)
             play(c, "followers", "drag", 3, f"{w} after the stuck checks", random.Random(w))

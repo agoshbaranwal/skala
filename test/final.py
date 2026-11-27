@@ -350,7 +350,8 @@ def ways():
         check(ru_state(c) == "ready" and c.eval("return !!document.querySelector('.ru-ct .ru-ctcol')"), "Rank's chip and a card start Rank, on the Card Table (Round 29 D2c)")
         c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, ["topic", "home"])
         c.goto(BASE, settle=0.6); wait_state(c, "home")
-        check(c.eval("return document.querySelector('.ru-waychip[aria-checked=true]').dataset.way") == "classic", "after a reload the chips still show the way last chosen (Rank)")
+        # His ruling of 14 Nov 2026 ("always on Rush from the start"), kept by Round 29: each visit opens on Rush.
+        check(c.eval("return document.querySelector('.ru-waychip[aria-checked=true]').dataset.way") == "rush", "a new visit opens on Rush again, though Rank was the way last chosen")
         # Every topic.
         tap(c, "[data-act=topics]", what="Search"); time.sleep(0.3)
         keys = c.eval("return [...document.querySelectorAll('.ru-tcolls .ru-tcoll')].map(b => b.dataset.topic)")
@@ -1407,6 +1408,15 @@ def drag():
         shot(c, "final-drag-reach")
         touch("touchMove", hx, hy - 10); time.sleep(0.3); touch("touchEnd"); time.sleep(0.5)
         check(not c.eval("return !!document.querySelector('.ru-ctfly')") and len(board(c)["line"]) == n, "back over the hand, letting go places nothing")
+        # His report of 7 Nov 2026 (a tile stuck to the cursor): the window losing focus mid-drag puts the card back.
+        touch("touchStart", hx, hy); time.sleep(0.05)
+        for k in range(8): touch("touchMove", hx, hy - 25 * (k + 1)); time.sleep(0.03)
+        time.sleep(0.3)
+        held = c.eval("return !!document.querySelector('.ru-ctfly')")
+        c.eval("window.dispatchEvent(new Event('blur')); return 1"); time.sleep(0.6)
+        check(held and not c.eval("return !!document.querySelector('.ru-ctfly')"), "the window losing focus mid-drag puts the card back in the hand (held before: %s)" % held)
+        touch("touchEnd"); time.sleep(0.6)
+        check(len(board(c)["line"]) == n and not c.eval("return !!document.querySelector('.ru-ctfly')"), "  and lifting the finger afterwards places nothing")
 
 def streak():
     """The streak (his picks): any finished game keeps it, once a day; a freeze every 7 days, up to
@@ -1921,7 +1931,8 @@ def _room(a, mode, deck, name="Asha", level="normal"):
     time.sleep(1.0)  # Round 29 (C1): Friends fills in its lists (waiting, your turn, your friends) from the server first
     tap(a, "[data-act=together]", what="Play together"); time.sleep(0.3)
     a.eval("document.querySelector('.ru-sheet [aria-label=Mode] [data-v=%s]').click(); return 1" % mode); time.sleep(0.1)
-    a.eval("document.querySelector('.ru-sheet [aria-label=Difficulty] [data-v=%s]').click(); return 1" % level); time.sleep(0.1)
+    # Round 29 D3: a room deals everyone the same game at Medium (the climb moves with each player's answers): no choice.
+    check(not a.eval("return !!document.querySelector('.ru-sheet [aria-label=Difficulty]')"), "Play together asks no difficulty (everyone plays Medium)")
     a.eval("document.querySelector('[data-act=pick]').click(); return 1"); time.sleep(0.2)
     a.eval("document.querySelector('.ru-pickrow[data-deck=\"%s\"]').click(); return 1" % deck); time.sleep(0.15)
     type_in(a, ".ru-sheet .ru-in", name)
@@ -3458,8 +3469,10 @@ def round23():
             const bs = [...document.querySelectorAll('.ru-gbox-w > .ru-gbox')].map((b) => { const r = b.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height), Math.round(r.width)]; });
             return [Math.round(innerHeight - t.bottom), bs, document.documentElement.scrollWidth <= innerWidth];"""
         p = c.eval(PC)
-        check(0 <= p[0] <= 80 and len(p[1]) == 3 and max(b[0] for b in p[1]) - min(b[0] for b in p[1]) <= 2 and max(b[1] for b in p[1]) - min(b[1] for b in p[1]) <= 2 and p[2],
-              "on a computer, alone: three boxes side by side, one height, down to the bottom of the screen (%spx left) %s" % (p[0], p[1]))
+        # Round 29 C1: Waiting for you comes first, so the boxes are capped to stay on the screen (his Round 23 "no empty
+        # space" filled the screen with them, which now ran them off its bottom).
+        check(p[0] >= 0 and len(p[1]) == 3 and max(b[0] for b in p[1]) - min(b[0] for b in p[1]) <= 2 and max(b[1] for b in p[1]) - min(b[1] for b in p[1]) <= 2 and p[2],
+              "on a computer, alone: three boxes side by side, one height, all on the screen (%spx left under them) %s" % (p[0], p[1]))
         shot(c, "r23-friends-pc")
         put(c, "calls", [{"code": "epl2027", "q": "Premier League"}])
         c.goto(BASE, settle=0.8); wait_state(c, "home"); c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(c, "friends"); time.sleep(2.0)
@@ -3708,16 +3721,22 @@ def round26_rush():
     with phone() as c:
         c.send("Emulation.setTimezoneOverride", timezoneId="Europe/Berlin")
         fresh(c, extra={"cookies": False}); wait_state(c, "home")
-        c.eval(go_js("population", "rush", "normal")); wait_state(c, "tot"); time.sleep(0.5)
+        # Round 29 D3: Medium is climbed to (after 8 right), not chosen: 8 right first, then the Medium pairs.
+        c.eval(FREEZE); c.eval(go_js("population", "rush")); wait_state(c, "tot"); time.sleep(0.5)
         built = {d["id"]: d for d in json.load(open(os.path.join(REPO, "dist", "decks.json")))["decks"]}
         kn = {x["id"]: x.get("kn", "1111")[1] for x in built["population"]["cards"]}
-        bad = []
-        for i in range(8):
-            pair = tot_cards(c)
-            if "1" not in (kn[pair[0]], kn[pair[1]]): bad.append(pair)
-            c.eval("const p = document.querySelectorAll('.ru-x-pick'); if (p.length === 2 && !p[0].disabled) p[0].click(); return 1"); time.sleep(0.85)
+        bad, medium = [], 0
+        for i in range(18):
             if ru_state(c) != "tot": break
-        check(not bad, "on Medium in Europe, every pair has a card Europe knows well %s" % bad[:2])
+            pair = tot_cards(c)
+            if len(pair) != 2: time.sleep(0.3); continue
+            if c.eval("return document.querySelector('.ru').dataset.world") == "normal":
+                medium += 1
+                if "1" not in (kn[pair[0]], kn[pair[1]]): bad.append(pair)
+                if medium >= 8: break
+            hi = pair[0] if CARD[pair[0]][1]["value"] > CARD[pair[1]][1]["value"] else pair[1]
+            c.eval("const p = document.querySelector(\".ru-x-pick[data-card='%s']\"); if (p) p.click(); return 1" % hi); time.sleep(0.6)
+        check(medium >= 6 and not bad, "on Medium in Europe (climbed to), every pair has a card Europe knows well (%d Medium pairs) %s" % (medium, bad[:2]))
 
 def round26_game():
     """Round 26: the album (every card you've got right, per category), New on new categories, colour-blind mode (blue and
@@ -3746,21 +3765,22 @@ def round26_game():
         shot(c, "r26-rush-end")
     with phone() as c:
         fresh(c, extra={"cookies": False, "album": {"speed": {"1": 1, "2": 1, "3": 1}}}); wait_state(c, "home")
-        # The album was on the category's play sheet, which Round 29 D1 retired; it must still be reachable, from the
-        # category's topic page (where its card is) or from You.
-        g = DECKS["speed"]["group"]
-        c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.4)
-        c.eval("document.querySelector('.ru-tcoll[data-topic=\"%s\"] .go').click(); return 1" % g); time.sleep(0.6)
-        row = text_of(c, ".ru-albumrow")
-        if not row:
-            c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you"); time.sleep(0.3); row = text_of(c, ".ru-albumrow")
+        # The album was on the category's play sheet, which Round 29 D1 retired; since then it is on the end of every game
+        # played in that category (here a Rank game, lost at once).
+        c.eval(go_js("speed", "classic")); wait_state(c, "ready"); time.sleep(0.4)
+        for _ in range(4):
+            if ru_state(c) == "over": break
+            place(c, False, 0.9)
+        wait_state(c, "over", 4); time.sleep(0.8); moment_away(c); time.sleep(0.3)
+        row = text_of(c, ".ru-panel .ru-albumrow")
         n = len(DECKS["speed"]["cards"])
-        if check("Album" in row and ("3 of %d" % n) in row, "a category's album can still be opened (its topic page or You): %r" % row.replace("\n", " ")):
+        if check("Album" in row and ("%d of %d" % (len(store(c, "album").get("speed") or {}), n)) in row, "the end of a game in a category opens its album: %r" % row.replace("\n", " ")):
             c.eval("const r = document.querySelector('.ru-albumrow'); if (r) r.click(); return 1"); wait_state(c, "album"); time.sleep(0.4)
             cards = c.eval("return [...document.querySelectorAll('.ru-albumcard')].map(x => x.dataset.card)")
             vals = [CARD[x][1]["value"] for x in cards]
-            check(sorted(cards) == ["speed-1", "speed-2", "speed-3"] and vals == sorted(vals, reverse=True), "  the album page: the three cards, highest first %s" % cards)
-            check(("%d more to find" % (n - 3)) in text_of(c, ".ru-albumleft"), "  and how many are left to find")
+            got = sorted("speed-" + k for k in (store(c, "album").get("speed") or {}))
+            check(sorted(cards) == got and {"speed-1", "speed-2", "speed-3"} <= set(cards) and vals == sorted(vals, reverse=True), "  the album page: every card got right so far, highest first %s" % cards)
+            check(("%d more to find" % (n - len(cards))) in text_of(c, ".ru-albumleft"), "  and how many are left to find")
             shot(c, "r26-album")
     # New on a category added in the last two weeks, until it's played.
     with phone() as c:
@@ -3907,7 +3927,9 @@ const rgb = (s) => { s = String(s); const k = s.match(/color\(srgb ([^)]+)\)/); 
   const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { c: p.slice(0, 3), a: p.length > 3 ? p[3] : 1 }; };
 // Round 29 D1d: a topic's collage of four photos under a dark shade sits behind its band's words as a layer of its own, not
 // an ancestor; photos can't be measured, so (as with a url() background) such text is skipped.
-const behind = (el) => { for (let e = el; e; e = e.parentElement) { if (e.querySelector(':scope > .ru-coll') && e.querySelector(':scope > .shade')) return null;
+// A label hung outside its box (the medal track's numbers under their circles) stands on what is behind the box, not on it.
+const behind = (el) => { const me = el.getBoundingClientRect(); for (let e = el; e; e = e.parentElement) { if (e.querySelector(':scope > .ru-coll') && e.querySelector(':scope > .shade')) return null;
+    if (e !== el) { const r = e.getBoundingClientRect(); if (me.top >= r.bottom || me.bottom <= r.top || me.left >= r.right || me.right <= r.left) continue; }
     const cs = getComputedStyle(e); const b = rgb(cs.backgroundColor); if (b && b.a > 0.6) return b.c;
     if (cs.backgroundImage && cs.backgroundImage !== 'none') { const g = rgb(cs.backgroundImage); if (g && g.a > 0.6) return g.c; if (/url\(/.test(cs.backgroundImage)) return null; } }
   return rgb(getComputedStyle(document.body).backgroundColor).c; };
@@ -3972,12 +3994,14 @@ def contrast():
             # Round 26's screens: the album, Settings with Region, the Region list, Picture credits, Rush's row of answers
             # (in colour-blind mode too).
             fresh(c, dev="r21con%s" % theme[:2], extra={"theme": theme if theme == "dark" else None, "album": {"height": {"1": 1, "2": 1, "3": 1, "4": 1}}, "pics": True, "cookies": False})
-            # Round 26's album ("38 of 60" on the category) was on the play sheet, which Round 29 D1 retired: it must still be
-            # one tap away from the category's card.
-            c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.4)
-            c.eval("document.querySelector('.ru-tcoll[data-topic=World] .go').click(); return 1"); time.sleep(0.6)
-            row = c.eval("return !!document.querySelector('[data-act=album]')")  # round26_game checks that it can be reached
-            if row: c.eval("document.querySelector('[data-act=album]').click(); return 1"); time.sleep(0.8); look(theme + " album page")
+            # Round 26's album ("38 of 60" on the category): since Round 29 (D1 retired the sheet) it opens from a game's end.
+            c.eval(go_js("height", "classic")); wait_state(c, "ready"); time.sleep(0.4)
+            for _ in range(4):
+                if ru_state(c) == "over": break
+                place(c, False, 0.9)
+            wait_state(c, "over", 4); time.sleep(0.8); moment_away(c); time.sleep(0.3)
+            look(theme + " a Rank game's end, with its album row")
+            c.eval("const a = document.querySelector('.ru-panel [data-act=album]'); if (a) a.click(); return 1"); time.sleep(0.8); look(theme + " album page")
             fresh(c, dev="r21con%s" % theme[:2], extra={"theme": theme if theme == "dark" else None, "pics": True, "cookies": False}); wait_state(c, "home")
             c.eval("document.querySelector('.ru-tab[data-tab=you]').click(); return 1"); wait_state(c, "you")
             c.eval("document.querySelector('[data-act=settings]').click(); return 1"); wait_state(c, "settings"); time.sleep(0.4); look(theme + " settings")
@@ -4241,7 +4265,8 @@ def round29():
     shows as shelves; a heart on a category card puts it on Play; the way chips (Quiz, then a card, starts the Quiz; the
     clock's 60 s is remembered and Rush then has a clock; with no clock, three hearts); the yellow box's made-up score and
     Beat it; a Quiz of ten with nothing off the screen in any question; Rank's end with Play again and Challenge side by
-    side; and the challenge loop: a friend's result comes back to the sender's yellow box."""
+    side; the climb from Easy to Medium; Continue and a Rank challenge replay the same game; no sideways scroll at 320 px;
+    and the challenge loop: a friend's result comes back to the sender's yellow box."""
     with phone() as c:
         # ---- the first pick (D1b): shown while favsAsked is not set; up to three; Start playing puts them on Play ----
         fresh(c, extra={"favsAsked": None})
@@ -4320,7 +4345,9 @@ def round29():
             kinds.append(quiz_answer(c, right=(k % 3 != 2)))
             t0 = time.time()
             while time.time() - t0 < 3 and not c.eval("return !!document.querySelector('.ru-qzsheet.open [data-act=next]')"): time.sleep(0.05)
-            time.sleep(0.45)  # the sheet slides up, pushing the answers up
+            time.sleep(0.45)  # the sheet slides up, pushing the answers up; Next springs in (measured once it has settled)
+            t0 = time.time()
+            while time.time() - t0 < 2 and c.eval("return document.getAnimations().filter(a => a.playState === 'running' && a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('.ru-qzsheet, .ru-qzarea')).length"): time.sleep(0.05)
             off += [[k] + x for x in off_screen(c, ".ru-qzopt, .ru-qzref, .ru-qzsheet button")]
             covered += [[k] + x for x in c.eval("""return [...document.querySelectorAll('.ru-qzopt, .ru-qzref')].filter(e => { const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
               return !h || !e.contains(h); }).map(e => (e.textContent || '').trim().slice(0, 16))""")]
@@ -4348,6 +4375,51 @@ def round29():
         dangling = c.eval("return [...document.querySelectorAll('.ru-panel *')].filter(e => !e.children.length && /\u00b7\\s*$/.test(e.textContent)).map(e => e.textContent)")
         check(not dangling, "  and no line on it ends on an empty part (a '\u00b7' with nothing after it) %s" % dangling)
         shot(c, "r29-rank-end")
+    # ---- the climb (D3): Rank starts at Easy; after 8 right it is Medium, its colour and a stamp say so ----
+    with phone() as c:
+        fresh(c, dev="r29clb01")
+        play_way(c, "classic", "population"); wait_state(c, "ready"); time.sleep(0.4)
+        c.eval("window.__stamps = []; new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.classList && n.classList.contains('ru-stagestamp')) window.__stamps.push(n.dataset.stage + ':' + n.textContent); }).observe(document.querySelector('.ru'), { childList: true }); return 1")
+        worlds = [c.eval("return document.querySelector('.ru').dataset.world")]
+        for _ in range(8):
+            if ru_state(c) != "ready": break
+            place(c, True, 1.0); worlds.append(c.eval("return document.querySelector('.ru').dataset.world"))
+        stamps = c.eval("return window.__stamps")
+        check(worlds[0] == "easy" and worlds[-1] == "normal" and worlds[:8] == ["easy"] * 8, "Rank climbs: Easy for the first 8 right, then Medium %s" % worlds)
+        check(stamps == ["normal:Medium"], "  and the new stage stamps its name on as it comes %s" % stamps)
+        # ---- a game left midway and carried on is the same game (the replay opens on the same two cards) ----
+        c.eval("document.querySelector('[data-act=exit]').click(); return 1"); wait_state(c, ["home", "topic"])
+        play_way(c, "classic", "height"); wait_state(c, "ready"); time.sleep(0.4)
+        place(c, True, 1.0); place(c, False, 1.2); place(c, True, 1.0)
+        before = board(c)
+        c.goto(BASE, settle=0.8); wait_state(c, "home")
+        tap(c, "[data-act=carry]", what="Continue"); wait_state(c, "ready"); time.sleep(0.6)
+        after = board(c)
+        check(after["line"] == before["line"] and after["hand"] == before["hand"] and after["hearts"] == before["hearts"], "Continue on a game left midway: the same cards, the same next card, the same hearts (%d cards, %s)" % (len(after["line"]), after["hand"]))
+    # ---- a Rank challenge: the friend opens on the same two cards (D5a with the Card Table, A1) ----
+    with phone() as a, phone() as b:
+        fresh(a, dev="r29rkc01", extra={"fname": "Asha"})
+        play_way(a, "classic", "calories"); wait_state(a, "ready"); time.sleep(0.4)
+        opening = board(a)["line"]
+        for _ in range(4):
+            if ru_state(a) == "over": break
+            place(a, False, 0.9)
+        wait_state(a, "over", 4); time.sleep(0.8); moment_away(a)
+        catch(a); tap(a, ".ru-actions-pair [data-act=share]", what="Challenge"); msg = sent(a) or ""
+        link = re.search(r"https?://\S+", msg)
+        if check(bool(link) and "c=" in msg, "a Rank game's Challenge sends a link to the same cards (%s)" % msg.replace("\n", " / ")[:120]):
+            fresh(b, dev="r29rkc02", url=link.group(0)); t0 = time.time()
+            while time.time() - t0 < 6 and not b.eval("return !!document.querySelector('[data-act=accept]')"): time.sleep(0.1)
+            b.eval("const x = document.querySelector('[data-act=accept]'); if (x) x.click(); return 1"); wait_state(b, "ready"); time.sleep(0.5)
+            check(len(opening) == 2 and board(b)["line"] == opening, "the friend's game opens on the same two cards %s %s" % (opening, board(b)["line"]))
+    # ---- a 320 px phone: Play doesn't scroll sideways; each shelf reaches the screen's edges and no further ----
+    with Chrome(320, 640, mobile=True) as c:
+        c.resize(320, 640, mobile=True, dpr=2)
+        fresh(c)
+        w = c.eval("const r = document.querySelector('.ru'), p = document.querySelector('.ru-page'); return [document.documentElement.scrollWidth, r.scrollWidth, r.clientWidth, p.scrollWidth, p.clientWidth]")
+        check(w[0] <= 320 and w[1] <= w[2] and w[3] <= w[4], "on a 320 px phone Play doesn't scroll sideways %s" % w)
+        rows = c.eval("return [...document.querySelectorAll('.ru-shelfrow')].map(r => { const b = r.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.right)]; })")
+        check(rows and all(-1 <= l and r <= 321 for l, r in rows), "  each shelf runs from the screen's edge to its edge, no further %s" % rows[:3])
     # ---- the challenge loop (D5a): Asha's Rush link, Ravi plays it, his result lands in Asha's yellow box ----
     with phone() as a, phone() as b:
         fresh(a, dev="r29cha01", extra={"fname": "Asha"})
@@ -4389,16 +4461,43 @@ PARTS = {"round29": round29, "round28": round28, "round27_look": round27_look, "
 JS = os.path.join(REPO, "dist", "rankup.js")
 CSS = os.path.join(REPO, "dist", "rankup.css")
 FAULTS = [
+    # Round 29 (his picks of 27 Nov 2026, ROUND29.md): Play, the ways, the challenge loop, the Card Table, and the sweep's fixes
+    ("the first pick takes a fourth heart", JS, "if (on && chosen.size >= FAV_MAX) {", "if (false) {", "round29"),
+    ("Start playing forgets the picks", JS, 'this.st.set("favs", { t: t, c: c });', "", "round29"),
+    ("a heart on a card doesn't put it on Play", JS, "    f[kind] = list;\n    this.st.set(\"favs\", f);", "    f[kind] = list;", "round29"),
+    ("the yellow box is missing", JS, "        this.yellowBox(),\n        this.wayChips(),", "        null,\n        this.wayChips(),", "round29"),
+    ("Beat it's game doesn't say whose score it is", JS, 'given !== null && !marks.length ? h("div", { class: "ru-x-banner", text: o.beatName ?', 'given !== null && !marks.length ? h("div", { class: "ru-x-banner", text: false ?', "round29"),
+    ("Rush starts with the clock, not \u221e", JS, 'return this.st.get("rushClock", "inf") === "60" ? "60" : "inf";', 'return this.st.get("rushClock", "60") === "60" ? "60" : "inf";', "round29"),
+    ("Rush's clock choice is forgotten", JS, 'this.st.set("rushClock", v === "60" ? "60" : "inf");', "void v;", "round29"),
+    ("Rush with no clock shows no hearts", JS, "return h(\"i\", { class: \"ru-survheart\", \"data-on\": String(k < lives) }, sv); }),", "return null; }),", "round29"),
+    ("the Quiz asks one kind of question", JS, 'const PLAN = ["number", "pair", "top", "number", "order", "which", "number", "fit", "pair", "number"];', 'const PLAN = ["number", "number", "number", "number", "number", "number", "number", "number", "number", "number"];', "round29"),
+    ("the Quiz's answer sheet covers the answers", CSS, ".ru .ru-x-real > .ru-qzsheet, .ru .ru-x-real > .ru-qzsheet.open { flex: none; display: grid;", ".ru .ru-x-real > .ru-qzsheet, .ru .ru-x-real > .ru-qzsheet.open { flex: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: grid;", "round29"),
+    ("Play again and Challenge stacked", CSS, ".ru .ru-actions-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }", ".ru .ru-actions-pair { display: grid; grid-template-columns: 1fr; gap: 10px; }", "round29"),
+    ("a challenge link doesn't say who sent it", JS, "return { by: this.inbox(), fn: fn || null };", "return { fn: fn || null };", "round29"),
+    ("a friend's result never goes back", JS, "if (o.by && this.sendBack) this.sendBack(o.by, surv ? \"survival\" : \"rush\", right,", "if (false) this.sendBack(o.by, surv ? \"survival\" : \"rush\", right,", "round29"),
+    ("a replayed game opens on one card (Continue, a friend's challenge)", JS, 'starts: this.lvl === "climb" ? 2 : 1,', 'starts: this.lvl === "climb" && !o.order ? 2 : 1,', "round29"),
+    ("Play's shelves scroll sideways at 320 px", CSS, ".ru .ru-shelfrow { margin: 0 calc(50% - 50cqw); padding: 0 calc(50cqw - 50%) 6px; scroll-snap-type: none; }", ".ru .ru-shelfrow { margin: 0 -16px; padding: 0 16px 6px; scroll-snap-type: none; }", "round29"),
+    ("Rank's end line ends on a lone dot", JS, '(LEVEL_NAMES[this.lvl] ? " \u00b7 " + LEVEL_NAMES[this.lvl] : "")', '" \u00b7 " + (LEVEL_NAMES[this.lvl] || "")', "round29"),
+    ("today's share line ends on a lone dot", JS, 'r.level === "climb");\n    const how = usual ? "" : " \u00b7 " + [wayName(r.mode || "classic"), LEVEL_NAMES[r.level || "normal"]].filter(Boolean).join(" \u00b7 ");', 'false);\n    const how = usual ? "" : " \u00b7 " + [wayName(r.mode || "classic"), LEVEL_NAMES[r.level || "normal"]].join(" \u00b7 ");', "round19"),
+    ("today's share line loses its standing", JS, '(!r.level || r.level === "normal" || r.level === "climb")', '(!r.level || r.level === "normal")', "round9"),
+    ("no basis line in the game", JS, 'this.deckById(deckId).scope ? h("small", { class: "ru-scopeline"', 'false ? h("small", { class: "ru-scopeline"', "round19"),
+    ("the album is gone from a game's end", JS, 'mode === "classic" && !tour ? this.albumRow(deck, () => this.album(deck, () => this.home())) : null,', "null,", "round26_game"),
+    ("after Rush with no clock the other way is Rush again", JS, 'const other = played === "rush" || played === "survival" ? "classic"', 'const other = played === "rush" ? "classic"', "round21"),
+    ("Easy's teal too light for white words", CSS, "--c-easy: #0C8478;", "--c-easy: #0E9384;", "contrast"),
+    ("Friends' boxes run past a computer's screen", CSS, "@container rankup (min-width: 900px) { .ru .ru-ftable .ru-gbox { height: 200px; } }", "@container rankup (min-width: 900px) { .ru .ru-ftable .ru-gbox { height: 573px; max-height: none; } }", "round23"),
+    ("the yellow box hides the category's name", CSS, ".ru .ru-yellow .tx small { white-space: normal; text-overflow: clip;", ".ru .ru-yellow .tx small { white-space: nowrap; text-overflow: ellipsis;", "langs"),
+    ("the window losing focus leaves the card held", JS, 'root.addEventListener("blur", () => { if (this.ctDrag) this.ctCancel(); });', "", "drag"),
+    ("a room asks a level the server refuses", JS, 'level: "normal", picking: false,', "level: this.level(), picking: false,", "rooms"),
     # Round 28
     ("Fastest Finger starts the clock before the four are read", JS, "waitT = setTimeout(() => startClock(), (this.reduce ? 0 : 700) + FF_WAIT);", "startClock();", "round27_modes"),
     ("Spot's Check works with nothing picked", JS, 'text: tx("Check"), disabled: true, onclick: () => check() }))', 'text: tx("Check"), disabled: false, onclick: () => check() }))', "round27_modes"),
     ("the Quiz shows its answers with the question", JS, "      }, this.reduce ? 0 : READ_MS);", "      }, 0);", "round27_modes"),
-    ("the Quiz prints null under an answer", JS, "        if (sheet) T._.refill(sheet,", "        if (sheet) sheet.replaceChildren(", "round27_modes"),
+    ("the Quiz prints null under an answer", JS, 'owner ? h("p", { class: "who", text: owner }) : null,', 'h("p", { class: "who", text: String(owner || null) }),', "round27_modes"),  # Round 29 A4: retargeted (the sheet is one box now; refill no longer sees a null)
     ("Survival moves on after a miss without the fact", JS, "      if (surv && !ok && lives > 0) {", "      if (false) {", "round27_modes"),
-    ("today's puzzle offers two ways again", JS, "    const wayKeys = Object.keys(WAYS);", "    const wayKeys = so && so.daily ? [\"rush\", \"classic\"] : Object.keys(WAYS);", "round27_modes"),
+    # Retired in Round 29 (D4: today's game is Rank, one tap): ("today's puzzle offers two ways again", JS, "    const wayKeys = Object.keys(WAYS);", "    const wayKeys = so && so.daily ? [\"rush\", \"classic\"] : Object.keys(WAYS);", "round27_modes")
     ("History titles a call with its whole question", JS, 'return at > 2 && at < 40 ? q.slice(0, at).trim() : tx("Call it"); }', 'return q || tx("Call it"); }', "round28"),
     ("the logo's bars vanish off the home", CSS, ".ru-logo .bg { fill: #4B2FD0; } .ru-logo .tp { fill: #FFFFFF; }", ".ru-logo .bg { fill: #FFFFFF; } .ru-logo .tp { fill: #FFFFFF; }", "round28"),
-    ("a first-timer gets no demo", JS, 'if (DEMO[w] && this.coachDue("demo:" + w) && !(o && o.again))', 'if (false)', "round28"),
+    # Retired in Round 29 (D2, D2b: the per-way demos went with Survival, Fastest Finger and Spot as ways): ("a first-timer gets no demo", JS, 'if (DEMO[w] && this.coachDue("demo:" + w) && !(o && o.again))', 'if (false)', "round28")
     ("the big file's arrival drops the retired categories (past days change)", JS, "if (d.gone && !byId.has(d.id)) return true;", "if (false) return true;", "round28"),
     ("a retired category's past day opens with no tiles", JS, "return this.cardsAll === false || !!(deck && deck.gone && this.loadGone);", "return this.cardsAll === false;", "round28"),
     ("a number and its word break apart again", JS, 'const glue = (t) => t.replace(/(\\d)-(?=\\p{L})/gu, "$1\\u2011");', "const glue = (t) => t;", "round28"),
@@ -4408,16 +4507,16 @@ FAULTS = [
     # Retired in Round 28 (the new look keeps every page white with or without that selector): ("the difficulty colours the page again", CSS, "\n.ru, .ru[data-world] {\n  --ru-font:", "\n.ru {\n  --ru-font:", "round27_look"),
     ("a photo fills half its card", CSS, ".ru-x-tot :is(.ru-x-pick, .ru-x-was) .ru-pic { position: absolute; inset: 0; width: 100%; height: 100%;", ".ru-x-tot :is(.ru-x-pick, .ru-x-was) .ru-pic { position: absolute; inset: 0; width: 100%; height: 50%;", "round27_look"),
     ("Rush's numbers in the text type", CSS, ".ru-x-tot :is(.ru-x-pick, .ru-x-was) .val { font-family: var(--ru-num);", ".ru-x-tot :is(.ru-x-pick, .ru-x-was) .val { font-family: inherit;", "round27_look"),
-    ("Rank zigzags again", JS, "if (this.bigPicture) { this.tileW = Math.min(W - 28, 560); this.off = 0; }", "if (false) { this.tileW = Math.min(W - 28, 560); this.off = 0; }", "round27_look"),
-    ("no cover photo on category cards", JS, "win(dk.id, 64), this.coverOf(dk),", "win(dk.id, 64), null,", "round27_look"),
-    ("today's tiles stacked", CSS, ".ru .ru-tfan { height: auto; display: grid;", ".ru .ru-tfan { height: auto; display: block;", "round27_look"),
+    # Retired in Round 29 (D2c: the road board is gone; Rank is the Card Table): ("Rank zigzags again", JS, "if (this.bigPicture) { this.tileW = Math.min(W - 28, 560); this.off = 0; }", "if (false) { this.tileW = Math.min(W - 28, 560); this.off = 0; }", "round27_look")
+    ("no cover photo on category cards", JS, "const cover = this.coverOf(dk), group = ", "const cover = null, group = ", "round27_look"),  # Round 29: retargeted to the category card (D1)
+    # Retired in Round 29 (D4: today's card shows no tiles): ("today's tiles stacked", CSS, ".ru .ru-tfan { height: auto; display: grid;", ".ru .ru-tfan { height: auto; display: block;", "round27_look")
     # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("today's puzzle offers every way", JS, 'const wayKeys = so && so.daily ? ["rush", "classic"] : Object.keys(WAYS);', "const wayKeys = Object.keys(WAYS);", "round27_modes"),
     ("Survival shows a clock", JS, "const clock = () => surv ? hearts() : h(", "const clock = () => false ? hearts() : h(", "round27_modes"),
     ("a miss in Survival costs no heart", JS, "if (surv) { lives--;", "if (surv) { lives -= 0;", "round27_modes"),
     # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("Fastest Finger locks with fewer than four", JS, "if (lock) lock.disabled = order.length < 4;", "if (lock) lock.disabled = false;", "round27_modes"),
     # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("Groups forgives a wrong four", JS, "        mistakes++;", "        mistakes += 0;", "round27_modes"),
     # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("Real or fake marks every number real", JS, '"data-real": x === q.c ? "1" : null', '"data-real": "1"', "round27_modes"),
-    ("the winner never stays", JS, 'stays = (alone && lvl === "easy" && !surv) || (!!o.ws && !o.daily && !o.room);', "stays = false;", "round27_rush"),
+    ("the winner never stays", JS, 'staysAt0 = (alone && (lvl === "easy" || lvl === "climb") && !surv) || (!!o.ws && !o.daily && !o.room);', "staysAt0 = false;", "round27_rush"),  # Round 29: retargeted to the climb's line
     ("no race against your best", JS, "if (ghost && ghost[right - 1] !== undefined) {", "if (false) {", "round27_rush"),
     ("no medal track in Rush", JS, "const track = alone && !surv && deck0 ? this.rushTrack(", "const track = false ? this.rushTrack(", "round27_rush"),
     ("a solo Rush isn't counted", JS, "if (alone && this.countGame) this.countGame(", "if (false) this.countGame(", "round27_rush"),
@@ -4432,20 +4531,20 @@ FAULTS = [
     ("an event lists every stranger who called it", "sqlfn", ("create or replace function private.call_view", "'names', case when c.kind = 'event' then '[]'::jsonb else", "20261126000001_callit_weekly.sql"), "'names', case when false then '[]'::jsonb else", "round19"),
     ("an event shows everyone's table, names and all", "sqlfn", ("create or replace function private.call_view", "and (c.kind <> 'event' or p.dev = p_dev)", "20261126000001_callit_weekly.sql"), "", "round19"),
     ("an event shows everyone's calls once calls close", "sqlfn", ("create or replace function private.call_view", "'calls', case when c.kind <> 'event' and c.result is null", "20261126000001_callit_weekly.sql"), "'calls', case when c.result is null", "round19"),
-    ("today's card breaks the game when its tiles haven't come", JS, 'h("b", { text: c ? c.label : "" })', 'h("b", { text: c.label })', "round19"),
-    ("today's card loses its shape when its tiles haven't come", JS, "(peek.length === 3 ? peek : [null, null, null])", "peek", "round19"),
+    # Retired in Round 29 (D4: today's card shows no tiles): ("today's card breaks the game when its tiles haven't come", JS, 'h("b", { text: c ? c.label : "" })', 'h("b", { text: c.label })', "round19")
+    # Retired in Round 29 (D4: today's card shows no tiles): ("today's card loses its shape when its tiles haven't come", JS, "(peek.length === 3 ? peek : [null, null, null])", "peek", "round19")
     ("an event's calls count as friends' calls on the dashboard", "sqlfn", ("create or replace function public.counts", "where p.at >= since and p.dev <> c.maker_dev and c.kind <> 'event'", "20261113000003_dashboard_events.sql"), "where p.at >= since and p.dev <> c.maker_dev", "counts"),
     ("Rush gives 2 seconds for 3 right again", JS, "RUSH_RUN = 3, RUSH_BONUS = 3;", "RUSH_RUN = 3, RUSH_BONUS = 2;", "rush"),
     # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("Rank sits above Rush again", JS, 'const wayKeys = so && so.daily ? ["rush", "classic"] : Object.keys(WAYS);', 'const wayKeys = so && so.daily ? ["classic", "rush"] : Object.keys(WAYS).reverse();', "ways"),
-    ("a new player starts on Classic again", JS, 'const w = this.st.get("way", "rush");', 'const w = this.st.get("way", "classic");', "round23"),
+    # Retired in Round 29 (each visit sets Rush as Play opens, his 14 Nov ruling, so this default never shows; "a visit opens on the way last picked, not Rush" guards it): ("a new player starts on Classic again", JS, 'const w = this.st.get("way", "rush");', 'const w = this.st.get("way", "classic");', "round23")
     ("Keep going is gone after today's Classic", JS, 'mode === "daily" && !this.daily.past ? this.keepGoing("classic", deck) : null,', "null,", "round19"),
-    ("Keep going is gone after today's Rush", JS, 'o.keep && this.keepGoing ? this.keepGoing("rush", o.keep) : null,', "null,", "round19"),
-    ("today's Play skips the choice of mode and difficulty", JS, "onclick: () => (going ? this.start(deck, true, { level: going }) : this.dailySheet(false)) });", "onclick: () => this.start(deck, true) });", "round19"),
+    # Retired in Round 29 (D4: today's game is Rank only, so there is no today's Rush to follow): ("Keep going is gone after today's Rush", JS, 'o.keep && this.keepGoing ? this.keepGoing("rush", o.keep) : null,', "null,", "round19")
+    # Retired in Round 29 (D4: one tap from Play is now the rule): ("today's Play skips the choice of mode and difficulty", JS, "onclick: () => (going ? this.start(deck, true, { level: going }) : this.dailySheet(false)) });", "onclick: () => this.start(deck, true) });", "round19")
     ("new players start with no freezes", JS, "s = { n: 0, last: null, best: 0, freezes: FREEZE_MAX,", "s = { n: 0, last: null, best: 0, freezes: 0,", "round19"),
     # (Round 26: places.js and the categories' "only" lists replaced INDIA_ONLY; a pack is now built from the categories shown here)
     ("the Bollywood pack shows outside India", JS, "decks: byEase(this.decks.filter((d) => (d.packs || []).indexOf(id) >= 0))", "decks: byEase(this.allDecks.filter((d) => (d.packs || []).indexOf(id) >= 0))", "round19"),
     ("a game waits for every tile, even today's", JS, "if (deck && deck.cards && deck.cards.length) return false;", "if (false) return false;", "round19"),
-    ("the home's topics never follow what you play", JS, "if (played < 3) return HOME;", "return HOME;", "round19"),
+    # Retired in Round 29 (D1: the four posters are gone; favourites (the first pick) choose the shelves): ("the home's topics never follow what you play", JS, "if (played < 3) return HOME;", "return HOME;", "round19")
     ("a category's note replaces its two ends again", JS, "function rangeOf(d) { return d.range || ", "function rangeOf(d) { return d.scope || d.range || ", "round19"),
     ("a call takes calls after its closing time", "sqlfn", ("create or replace function public.pick_call", "if c.closes_at is not null and now() >= c.closes_at then raise exception 'locked' using errcode = '22023'; end if;", "20261126000001_callit_weekly.sql"), "", "friendgames"),
     ("the dashboard writes null where a line is left out", os.path.join(REPO, "analytics.html"), '"." })].filter(Boolean);', '"." })];', "counts"),
@@ -4453,12 +4552,12 @@ FAULTS = [
     ("Know me drops off the Friends table", JS, 'this.cloud ? box("knowme", "g-knowme"', 'false ? box("knowme", "g-knowme"', "friendgames"),
     ("the tab is called Learned again", JS, 'tab("learned", tx("History@@tab"), PATH.history,', 'tab("learned", tx("Learned"), PATH.book,', "history"),
     ("History keeps no games", JS, 'try { this.st.set("history", [Object.assign({ t: Date.now() }, x)].concat(this.history()).slice(0, HIST_MAX)); }', 'try { }', "history"),
-    ("the friend sheet has no way back to Play", JS, 'head(tx("Play with friends"), o.back ? () => { close(); o.back(); } : null)', 'head(tx("Play with friends"))', "history"),
+    # Retired in Round 29 (D1: no play sheet to go back to; Play together opens from Friends and closes there): ("the friend sheet has no way back to Play", JS, 'head(tx("Play with friends"), o.back ? () => { close(); o.back(); } : null)', 'head(tx("Play with friends"))', "history")
     # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("the home's heading is Put things in order again", JS, 'h("h2", { class: "ru-home-title", text: tx("Today\'s puzzle") })', 'h("h2", { class: "ru-home-title", text: tx("Put things in order") })', "ways"),
     ("the medal box shows more than one row of icons", JS, "const row = seen.concat(rest).slice(0, 5).map(", "const row = seen.concat(rest).slice(0, 12).map(", "coach"),
-    ("World Tour's score is back on You", JS, 'best(wayName("classic"), this.bestFor(lv), tx("in a row")), best(tx("Rush")', 'best(wayName("classic"), this.bestFor(lv), tx("in a row")), best(tx("World Tour"), this.tourBest(lv), tx("tiles right")), best(tx("Rush")', "coach"),
+    ("World Tour's score is back on You", JS, 'best(wayName("classic"), Math.max(this.bestFor(lv), bestOf("best:")), tx("in a row"))', 'best(wayName("classic"), Math.max(this.bestFor(lv), bestOf("best:")), tx("in a row")), best(tx("World Tour"), this.tourBest(lv), tx("tiles right"))', "coach"),  # Round 29: retargeted to You's bests per way
     ("the first game teaches nothing", JS, "if (!this.moves.length) this.coachClassic();", "", "coach"),
-    ("the line takes touches from the game", CSS, ".ru-coach { position: absolute; inset: 0; pointer-events: none;", ".ru-coach { position: absolute; inset: 0; pointer-events: auto;", "coach"),
+    ("the demo takes touches from the game", CSS, ".ru .ru-ctdemo { position: absolute; inset: 0; z-index: 110; pointer-events: none; }", ".ru .ru-ctdemo { position: absolute; inset: 0; z-index: 110; pointer-events: auto; }", "coach"),  # Round 29 D2c: the Card Table's demo (was the road's line)
     ("Rush's rules stay after the first tap", JS, 'if (this.coachDue(ck)) { this.coachSeen(ck); const r = this.el.querySelector(".ru-x-rules"); if (r) r.classList.add("out"); }', 'if (this.coachDue(ck)) { this.coachSeen(ck); }', "coach"),
     ("orders shown before ranking", "sql", "create or replace function private.debate_view_t(p_code text, p_dev text) returns jsonb language sql as $$ select 1::text::jsonb $$;",
      None, "settle"),
@@ -4469,12 +4568,12 @@ FAULTS = [
     ("today's link ignored", JS, "if (q.get(\"p\") === \"today\") {", "if (q.get(\"p\") === \"never\") {", "links"),
     ("tabs too wide for a phone", CSS, ".ru-tab { min-width: 0; flex: 1 1 0; padding-inline: 2px; }", ".ru-tab { min-width: 80px; }", "tabs"),
     ("names may clash", "sql2", None, None, "settle"),
-    ("the bubble sits on its own strip", JS, "const x = (this.W - w) / 2, top = below ? it.y - TILE_H / 2 - 8 : it.y + TILE_H / 2 + 8 + hh;", "const x = (this.W - w) / 2, top = it.y + hh / 2;", "bubble"),  # Round 27: the ladder's bubble
+    ("the fact sits over the column", CSS, ".ru .ru-ctfact { flex: none; min-height: 44px;", ".ru .ru-ctfact { position: absolute; left: 0; right: 0; top: 40%; z-index: 95; flex: none; min-height: 44px;", "bubble"),  # Round 29 D2c: was "the bubble sits on its own strip" (the road's bubble)
     ("a game doesn't keep the streak", JS, "      s.n += 1;\n      s.last = today;", "      s.n += 0;\n      s.last = today;", "streak"),
     ("freezes don't cover a missed day", JS, "if ((s.freezes || 0) >= missed) {", "if (false) {", "streak"),
-    ("the tile snaps to the road instead of the finger", JS, 'if (focusY !== null && this.phase === "keys")', "if (focusY !== null)", "drag"),
-    ("a thumb gets no extra reach", JS, "const REACH = 0.55;", "const REACH = 0;", "drag"),
-    ("a tap on the tile answers nothing", JS, "if (!cancelled && !was.moved && performance.now() - was.t0 < 400) this.nudgeGaps();", "", "drag"),
+    # Retired in Round 29 (D2c: the road's drag went with the road; the Card Table's magnet is checked by drag's "leans into it"): ("the tile snaps to the road instead of the finger", JS, 'if (focusY !== null && this.phase === "keys")', "if (focusY !== null)", "drag")
+    # Retired in Round 29 (D2c: the road's reach rule went with the road): ("a thumb gets no extra reach", JS, "const REACH = 0.55;", "const REACH = 0;", "drag")
+    ("a tap on the card answers nothing", JS, 'if (this.ctMode === "pick") this.ctPickOff(); else this.ctPick(-1); }', 'if (this.ctMode === "pick") this.ctPickOff(); }', "drag"),  # Round 29 D2c: the Card Table's tap lights the bars
     ("a won-back streak never comes back", JS, "if (s.repair.games >= REPAIR_GAMES) {", "if (false) {", "streak2"),
     ("Play ignores the way chosen on the sheet", JS, 'if (w === "rush" && this.tot) this.tot({ deck: dk });', 'if (false) this.tot({ deck: dk });', "ways"),
     ("Settle it needs a server again", JS, 'if (!this.cloud) { const here = localDebates(this); return here[fn] ? here[fn](args) : { error: "offline" }; }', 'if (!this.cloud) return { error: "offline" };', "settle_alone"),
@@ -4496,20 +4595,20 @@ FAULTS = [
     ("the sparks turn into confetti", JS, 'this.burst("spark", 11, { speed: 4.8 });', 'this.burst("spark", 90, { speed: 4.8 });', "fire"),
     ("three in a row earns nothing", JS, "left += RUSH_BONUS * 1000; flash(", "left += 0; flash(", "rush"),
     ("a wrong pick doesn't break the run", JS, "        run = 0;\n        if (surv) { lives--;", "        if (surv) { lives--;", "rush_run"),
-    ("today's puzzle ignores the difficulty chosen", JS, 'this.playLvl = this.mode === "daily" || this.mode === "practice" ? this.level() : this.lvl;', 'this.playLvl = this.mode === "daily" || this.mode === "practice" ? "normal" : this.lvl;', "worlds_quick"),
+    # Retired in Round 29 (D3, D4: no difficulty to choose; every game climbs): ("today's puzzle ignores the difficulty chosen", JS, 'this.playLvl = this.mode === "daily" || this.mode === "practice" ? this.level() : this.lvl;', 'this.playLvl = this.mode === "daily" || this.mode === "practice" ? "normal" : this.lvl;', "worlds_quick")
     # Retired in Round 27: Big Picture (his pick at STOP 2) has no difficulty colours; the tab is ink on pale grey. (was: the home's tab stays purple at any difficulty)
     ("a closed share sheet still counts a share", JS, 'await navigator.share({ text: all }); went(); return; }', 'went(); await navigator.share({ text: all }); return; }', "counts"),
     # Retired in Round 27: Big Picture's pages are white at every difficulty (his pick); Hard shows as its bars and word. (was: Hard has no colour of its own)
-    ("a topic opens every category", JS, 'h("div", { class: "ru-tgrid", "data-topic": key }, t.decks.map(', 'h("div", { class: "ru-tgrid", "data-topic": key }, this.decks.map(', "ways"),
-    ("today's tiles show their numbers before you play", JS, 'h("i", { text: c && open ? E.format(c.value, deck.format) : "?" })', 'h("i", { text: c ? E.format(c.value, deck.format) : "?" })', "ways"),
+    ("a topic opens every category", JS, 'h("div", { class: "ru-cgrid", "data-topic": key }, t.decks.map((dk) => this.catCard(dk)))', 'h("div", { class: "ru-cgrid", "data-topic": key }, this.decks.map((dk) => this.catCard(dk)))', "ways"),  # Round 29: retargeted to the topic page (D1)
+    # Retired in Round 29 (D4: today's card shows no tiles): ("today's tiles show their numbers before you play", JS, 'h("i", { text: c && open ? E.format(c.value, deck.format) : "?" })', 'h("i", { text: c ? E.format(c.value, deck.format) : "?" })', "ways")
     ("every category goes the same colour", JS, '"--cc:" + k[0]', '"--cc:#3B22B0"', "worlds_quick"),
     ("a moment never ends", JS, 'if (this.once("__end", s.dur)) { const r = s.resolve; r(); return; }', '', "fire"),
     ("results share as ticks again", JS, 'ok ? "\\u{1F7E9}"', 'ok ? "x"', "streak3"),
     ("a clock set back counts a game twice", JS, "if (s.last && dayNo(s.last) >= dayNo(today)) {", "if (false) {", "streak2"),
     ("the reminder comes even after playing", "sqlfn", ("create or replace function private.take_due_reminders()", "and coalesce(r.played_day, date '2000-01-01') <"), "and date '2000-01-01' <", "reminders"),
     ("sound off still plays", JS, "if (!this.soundOn()) return;\n    try {\n      const a = this.ac(), o =", "try {\n      const a = this.ac(), o =", "gear"),
-    ("changing difficulty mid-game doesn't ask", JS, "if (!ctl.placed()) { close(); ctl.again(l); return; }", "if (true) { close(); ctl.again(l); return; }", "gear"),
-    ("the facts switch does nothing", JS, 'if (this.st.get("facts", true) === false) {', 'if (false) {', "gear"),
+    # Retired in Round 29 (D3: the gear has no difficulty; every game climbs): ("changing difficulty mid-game doesn't ask", JS, "if (!ctl.placed()) { close(); ctl.again(l); return; }", "if (true) { close(); ctl.again(l); return; }", "gear")
+    ("the facts switch does nothing", JS, 'if (this.st.get("facts", true) === false) return;', "if (false) return;", "gear"),  # Round 29: retargeted to the Card Table's fact
     ("friends get different tiles", JS, "rand: E.rng(r.seed), room: r", "rand: Math.random, room: r", "rooms"),
     ("Start doesn't reach the friends waiting", JS, "if (r.data.started && !v.started && r.data.joined) this.roomCount(r.data);", "", "rooms"),
     ("scores don't travel during a game", JS, 'this.roomEvery(2500, () => this.roomSend("playing"));', "", "rooms"),
@@ -4519,12 +4618,12 @@ FAULTS = [
     ("a tile stays in English", JS, "card.label = polish(x[0] || card.label);", "", "langs"),
     ("numbers keep English formatting", JS, "if (root.RankUpEngine) root.RankUpEngine.setLocale(I.format);", "", "langs"),
     ("the phone's language is ignored", JS, "const code = saved && LANGS.some((x) => x.code === saved) ? saved : I.device();", 'const code = saved && LANGS.some((x) => x.code === saved) ? saved : "en";', "langs"),
-    ("the difficulty no longer colours the app", JS, "el.dataset.world = this.playLvl || this.level();", "el.dataset.world = \"normal\";", "ways"),
+    ("the climb's colour never moves", JS, "      this.el.dataset.world = st;", "      void st;", "round29"),  # Round 29 D3: was "the difficulty no longer colours the app"
     # Retired in Round 27: in Inter (narrower than Rubik) the longest word fits a poster without shrinking; names_fit and langs still check every name fits. (was: a long word on a poster is broken in two)
     # (Round 19: "today's box cuts a word in two again" retired with the box it guarded. Today's card D stretches its button
     # across the card: the planted 19 px text and 34 px padding broke nothing in any language at 320 or 360 wide.)
-    ("a long name is cut on the road's tiles", CSS, "font-weight: 800; font-size: 15px; line-height: 1.12; color: #FFFFFF; -webkit-line-clamp: 2; line-clamp: 2; }", "font-weight: 800; font-size: 15px; line-height: 1.12; color: #FFFFFF; -webkit-line-clamp: 1; line-clamp: 1; }", "names_fit"),  # Round 27: the ladder's strips
-    ("a long name is cut in the tray", JS, 'if (nm) { fitName(nm, MIN_HAND_PX);', 'if (nm) {', "names_fit"),
+    ("a long name is cut on the column's cards", CSS, ".ru .ru-ctcard .nm, .ru .ru-ctfly .nm { flex: 1; min-width: 0; font-size: 14px; font-weight: 800; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2;", ".ru .ru-ctcard .nm, .ru .ru-ctfly .nm { flex: 1; min-width: 0; font-size: 14px; font-weight: 800; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 1;", "names_fit"),  # Round 29 D2c: the Card Table's cards (was the road's strips)
+    ("a long name is cut in the hand", JS, 'T.fitName(hand.querySelector(".nmh"), 12);', "", "names_fit"),  # Round 29 D2c: the card in hand (was the tray)
     ("a count with no number is stored as 100000", "sqlfn", ("create or replace function public.count_event", "case when n is null then null else greatest(-1, least(n, 100000)) end", "20261110000001_measure.sql"), "greatest(-1, least(n, 100000))", "counts"),
     ("a first game that is today's trivia shows no fire", JS, "doneNow = gap === 0;", "doneNow = false;", "streak"),
     ("nothing counted", JS, "if (!this.cloud || !this.counting()) return;\n    const m = more || {};", "return;\n    const m = more || {};", "counts"),
@@ -4537,7 +4636,7 @@ FAULTS = [
     ("the film score sits apart from the cards", CSS, '.ru-filmscore { display: block; margin: -6px auto 2px;', '.ru-filmscore { display: block; margin: -6px 0 2px;', "round9"),
     ("the film address keeps /go", JS, 'u.pathname.replace(/\\/(go|index\\.html)?$/, "")', 'u.pathname.replace(/\\/(index\\.html)?$/, "")', "round9"),
     ("a new player isn't marked as new", JS, 'this.st.set("starter", true);', "", "round9"),
-    ("a new player's first games aren't easy", JS, 'return this.isStarter() ? "easy" : "normal";', 'return "normal";', "round9"),
+    # Retired in Round 29 (D3: no starting level; every game climbs from Easy): ("a new player's first games aren't easy", JS, 'return this.isStarter() ? "easy" : "normal";', 'return "normal";', "round9")
     ("the shared text drops the comparison", JS, 'rush && bestRun >= 3 ? tx("Best run: {n} in a row", { n: bestRun }) : "", stand ? stand.label || stand.line : "",', 'rush && bestRun >= 3 ? tx("Best run: {n} in a row", { n: bestRun }) : "", "",', "round9"),
     # Round 21 (14 Nov 2026): each new thing, broken on purpose; the checks must notice.
     ("Call it's photos lose their credits line", JS, 'const photoLine = (app) => h("button", { class: "ru-link ru-photocred"', 'const photoLine = (app) => null && h("button", { class: "ru-link ru-photocred"', "round21"),
@@ -4551,7 +4650,7 @@ FAULTS = [
     ("the save card offers Google before Google is set up", JS, "if (!this.cloud || (!this.cloud.session() && !this.googleOn())) return null;", "if (!this.cloud) return null;", "round21"),
     ("a stranger sees who is in a room", "sqlfn", ("create or replace function public.friends_now", "join friends f using (dev)", "20261114000000_round21_presence.sql"), "", "round21"),
     # Round 23.
-    ("the sheet opens on the way last picked, not Rush", JS, 'let way = "rush", lvl = this.level(), close;', 'let way = this.way(), lvl = this.level(), close;', "round23"),
+    ("a visit opens on the way last picked, not Rush", JS, 'if (!this.wayOpened) { this.wayOpened = true; this.st.set("way", "rush"); }', "if (!this.wayOpened) { this.wayOpened = true; }", "ways"),  # Round 29 D1: the chips (was the sheet); his 14 Nov ruling
     # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("Rank loses its New", JS, 'const fresh = (k) => k === "classic" || (WAYS[k] && WAYS[k].fresh && WAYS[k].fresh());', 'const fresh = (k) => false;', "round23"),
     # Retired in Round 28 (the behaviour changed on purpose: his review of 27 Nov 2026): ("Play with a friend opens on the way last picked", JS, 'const c = { mode: o.mode || "rush",', 'const c = { mode: o.mode || this.way(),', "round23"),
     ("Rank is called Classic again", JS, 'get name() { return tx("Rank"); }', 'get name() { return tx("Classic"); }', "round23"),
@@ -4561,7 +4660,7 @@ FAULTS = [
     ("Review's rows never open", JS, 'const open = el.classList.toggle("open");', 'const open = false;', "round23"),
     ("Review marks the wrong pick", JS, 'return { pair: true, i: i, ok: !!p[2], hi: hi, lo: lo, pick: p[2] ? hi : lo };', 'return { pair: true, i: i, ok: !!p[2], hi: hi, lo: lo, pick: p[2] ? lo : hi };', "round23"),
     ("a missed tile forgets how far off it was", JS, '.concat(p && !p.correct ? [Math.abs(p.finalIndex - p.dropIndex)] : []); }) });\n    }', '; }) });\n    }', "round23"),
-    ("Friends on a computer stops halfway down again", CSS, "min-height: calc(100vh - 240px); justify-content: space-between; }", "min-height: 150px; justify-content: space-between; }", "round23"),
+    # Retired in Round 29 (C1: Waiting for you comes first and the boxes are capped to stay on the screen, so filling it is no longer the rule): ("Friends on a computer stops halfway down again", CSS, "min-height: calc(100vh - 240px); justify-content: space-between; }", "min-height: 150px; justify-content: space-between; }", "round23")
     # (Round 28: Your games has no heading of its own; Your turn's heading is checked instead.)
     ("Your turn's heading sits off its section", JS, 'h("h2", { class: "ru-label ru-fturnh", text: tx("Your turn") })', 'h("h2", { class: "ru-label ru-fturnh", style: "margin-left: 16px", text: tx("Your turn") })', "round23"),
     ("the Friends boxes end at different heights", CSS, ".ru .ru-ftable .ru-gbox-w { grid-column: auto; --r: 0deg; transform: none; display: flex; }", ".ru .ru-ftable .ru-gbox-w { grid-column: auto; --r: 0deg; transform: none; display: block; }", "round23"),
@@ -4593,7 +4692,7 @@ FAULTS = [
     ("the last pair's numbers are gone", JS, 'lastPair ? h("span", { class: "last", text: lastPair }) : null);', "null);", "round26_rush"),
     ("no burst at 5 in a row", JS, "if (run === 5 || run === 10 || run === 15) burst(run);", "", "round26_rush"),
     ("the +3 s bonus vibrates as an error again", JS, 'buzz([12, 30, 18], "success");', "buzz([12, 30, 18]);", "round26_rush"),
-    ("a Medium pair can be two cards nobody knows", JS, 'const anchored = (j) => lvl !== "normal" || tries >= 40 || E.knownIn(p[i], region) === 1 || E.knownIn(p[j], region) === 1;', "const anchored = (j) => true;", "round26_rush"),
+    ("a Medium pair can be two cards nobody knows", JS, 'const anchored = (j) => stage() !== "normal" || tries >= 40 || E.knownIn(p[i], region) === 1 || E.knownIn(p[j], region) === 1;', "const anchored = (j) => true;", "round26_rush"),  # Round 29 D3: Medium is climbed to
     ("the album keeps nothing from Rush", JS, "if (ok) this.albumAdd(this.xDeck.id, [c.id, other.id]);", "", "round26_game"),
     ("the category's sheet loses its album", JS, "if (!n || !got) return null;", "return null;", "round26_game"),
     ("Challenge never leads after a new best", JS, 'lead: good ? "share" : null,', "lead: null,", "round26_game"),
