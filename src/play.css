@@ -159,3 +159,8 @@
 /* The yellow box's line wraps rather than hiding the category; a long word breaks rather than overflowing. */
 .ru .ru-yellow .tx small { white-space: normal; text-overflow: clip; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .ru .ru-yellow .tx b { overflow-wrap: anywhere; }
+/* Round 29 checks: the older "fill the screen" rule for these boxes (look.css) loses to the cap. */
+@media (min-width: 900px) { .ru .ru-friends .ru-page-in .ru-ftable .ru-gbox, .ru .ru-friends .ru-page-in:not(:has(.ru-fturn)) .ru-ftable .ru-gbox { min-height: 0; height: 200px; } }
+/* A long word on a category card shrinks to fit (play.js fitCards), never split (Dutch "Interlanddoelpunten"). */
+/* Today's card: a long category name takes two lines and shrinks, never cut ("Seguidores en Instagram" at 360 px). */
+.ru .ru-today2 .nm { white-space: normal; overflow: visible; font-size: 34px; line-height: .95; text-wrap: balance; overflow-wrap: anywhere; }

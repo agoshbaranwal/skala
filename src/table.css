@@ -260,3 +260,6 @@
 .ru .ru-scopeline { display: block; font-size: 11px; line-height: 13px; font-weight: 600; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Words standing on the climb's colour are white (4.5:1 or more on all three; Easy's teal darkened to #0C8478 for it). */
 .ru .ru-climbs :is(.ru-x-rules, .ru-x-rules span, .ru-survnote, .ru-scopeline, .ru-ctstrip, .ru-ctstrip .best) { color: #FFFFFF; }
+/* The answer sheet never widens past the screen: a long "It's {name}" wraps or shrinks inside it. */
+.ru .ru-qzsheet, .ru .ru-qzsheet > .in, .ru .ru-qzsheet .hd, .ru .ru-qzsheet .hd b { min-width: 0; max-width: 100%; }
+.ru .ru-qzsheet .hd b { flex: 1; }

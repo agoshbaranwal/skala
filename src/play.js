@@ -299,10 +299,10 @@
   };
   App.prototype.fitCards = function () {
     const run = () => {
-      this.el.querySelectorAll(".ru-ccard .nm").forEach((n) => fitName(n, 10.5));
-      this.el.querySelectorAll(".ru-tcoll .nm").forEach((n) => fitName(n, 11));
+      this.el.querySelectorAll(".ru-ccard .nm").forEach((n) => fitName(n, 8.5));
+      this.el.querySelectorAll(".ru-tcoll .nm").forEach((n) => fitName(n, 9));
       this.el.querySelectorAll(".ru-yellow .tx b, .ru-yellow .tx small").forEach((n) => fitName(n, 10.5)); // a long Dutch word on a 320 phone
-      this.el.querySelectorAll(".ru-today2 .nm").forEach((n) => fitText(n, 24));
+      this.el.querySelectorAll(".ru-today2 .nm").forEach((n) => fitName(n, 20)); // two lines allowed, then smaller
     };
     run(); requestAnimationFrame(run);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(run));
