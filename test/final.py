@@ -142,6 +142,8 @@ def fresh(c, url=BASE, dev=None, keep=None, extra=None):
     c.eval("localStorage.clear(); localStorage.setItem('rankup:rankup:hintsSeen', 'true'); localStorage.setItem('rankup:rankup:dlAsked', '\"later\"'); return 1")
     # Round 28: the first-time demos (Fastest Finger, Survival, Spot) count as seen, like the hints; round28_demo checks them.
     c.eval("['fastest','survival','groups'].forEach((w) => localStorage.setItem('rankup:rankup:coach:demo:' + w, 'true')); return 1")
+    # Round 29: the first pick of favourites counts as done (round29_welcome tests it with favsAsked: None).
+    c.eval("localStorage.setItem('rankup:rankup:favsAsked', 'true'); return 1")
     if dev: c.eval("localStorage.setItem('rankup:rankup:dev', %s); return 1" % json.dumps(json.dumps(dev)))
     for k, v in (extra or {}).items():
         c.eval("localStorage.setItem(%s, %s); return 1" % (json.dumps("rankup:rankup:" + k), json.dumps(json.dumps(v))))
@@ -209,33 +211,32 @@ def to_home(c):
     if ru_state(c) != "home":
         c.eval("const t = document.querySelector('.ru-tab[data-tab=play]'); if (t) t.click(); return 1"); wait_state(c, "home")
 
-HOME_TOPICS = ["Film and TV", "Sport", "Music", "Food and drink"]  # the tests run in India's time zone (Round 25: each region's four)
+HOME_TOPICS = ["Film and TV", "Sport", "Music", "Food and drink"]  # kept for older checks; Round 29's Play shows every topic
+# Round 29 (his picks, 27 Nov 2026): three ways as chips on Play (Rush with its clock, Quiz, Rank) and a card starts the
+# game. The old names still work: "survival" is Rush with no clock, "rush" is Rush with 60 s, "real" is the Quiz.
+WAY_CHIP = {"rush": ("rush", "60"), "survival": ("rush", "inf"), "real": ("real", None), "classic": ("classic", None)}
+def chip_js(way):
+    w, clock = WAY_CHIP.get(way, (way, None))
+    js = "const ch = document.querySelector('.ru-waychip[data-way=%s]'); if (ch && ch.getAttribute('aria-checked') !== 'true') (ch.querySelector('.main') || ch).click();" % w
+    if clock: js += "const ck = document.querySelector('[data-act=clock]'); if (ck) { ck.click(); const m = document.querySelector('[data-clock=\"%s\"]'); if (m) m.click(); }" % clock
+    return js
 def play_way(c, way, deck=None, level=None):
-    """From the home, as a person does it (11 Nov 2026): a topic, then a category (or a mix of every topic), then the
-    sheet: the way to play, the difficulty if asked, Play."""
+    """From Play, as a person does it: the way's chip, then a topic and its category's card (or the mix of every topic)."""
     to_home(c)
+    c.eval(chip_js(way) + " return 1"); time.sleep(0.3)
     if deck:
         g = DECKS[deck].get("group")
-        if g not in HOME_TOPICS:
-            tap(c, "[data-act=topics]", what="More topics"); time.sleep(0.2)
-        tap(c, ".ru-poster[data-topic='%s']" % g, what="the %s poster" % g); time.sleep(0.2)
-        tap(c, ".ru-tgrid .ru-cat[data-deck=%s]" % deck, what="the %s card" % deck)
+        tap(c, ".ru-tcoll[data-topic='%s'] .go" % g, what="the %s topic" % g); time.sleep(0.3)
+        tap(c, ".ru-cgrid .ru-ccard[data-deck=%s] .go" % deck, what="the %s card" % deck)
     else:
-        tap(c, "[data-act=topics]", what="More topics"); time.sleep(0.2)
         tap(c, "[data-act=mix]", what="a mix of every topic")
-    time.sleep(0.25)
-    tap(c, ".ru-psway[data-way=%s]" % way, what="the %s choice" % way)
-    if level: tap(c, ".ru-pslvl[data-level=%s]" % level, what="the %s choice" % level); time.sleep(0.5)
-    tap(c, ".ru-psplay", what="Play")
     time.sleep(0.5)  # the card grows into the game
 
 # The same in one step, for the tests that are not about the way there: every category is on the All topics page.
 def go_js(deck=None, way="classic", level=None):
-    pick = ("document.querySelector('.ru-regions .ru-cat[data-deck=%s]').click();" % deck) if deck else "document.querySelector('[data-act=mix]').click();"
-    lv = ("document.querySelector('.ru-pslvl[data-level=%s]').click();" % level) if level else ""
+    pick = ("document.querySelector('.ru-regions .ru-ccard[data-deck=%s] .go').click();" % deck) if deck else "document.querySelector('[data-act=mix]').click();"
     return ("const st = document.querySelector('.ru').dataset.state; if (st !== 'home' && st !== 'topics') document.querySelector('.ru-tab[data-tab=play]').click();"
-            "if (document.querySelector('.ru').dataset.state !== 'topics') document.querySelector('[data-act=topics]').click();" + pick +
-            "document.querySelector('.ru-psway[data-way=%s]').click();" % way + lv + "document.querySelector('.ru-psplay').click(); return 1")
+            "if (document.querySelector('.ru').dataset.state !== 'topics') document.querySelector('[data-act=topics]').click();" + chip_js(way) + pick + " return 1")
 
 # ---- the parts --------------------------------------------------------------------------
 

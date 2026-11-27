@@ -3515,13 +3515,14 @@
       mode === "daily" && !this.daily.past ? h("p", { class: "ru-next" }, rich("Next one {when}", { when: h("b", { text: tx("in {time}", { time: hoursLeft(E.msToNextDay()) }) }) })) : null,
       mode === "classic" ? this.medalTrack(deck, best) : null,
       lesson,
-      h("div", { class: "ru-actions" }, main,
-        mode === "classic" && !tour && !given ? this.otherMode("classic", deck, this.lvl) : null,
+      // Round 29: the same actions as every other end (src/more.js endPanel): Play again and Challenge side by side.
+      h("div", { class: "ru-actions" },
+        h("div", { class: "ru-actions-pair" }, main, mode === "classic" || (tour && !given) ? shareBtn("", tx("Challenge")) : null),
         h("div", { class: "ru-actions-row" },
-          mode === "classic" || (tour && !given) ? shareBtn("", tx("Challenge")) : null,
           mode === "daily" && this.daily.past ? button("", tx("Past puzzles"), "archive", () => this.archive()) : null,
           button("", tx("Review"), "review", () => this.review(this.history()[0], "end")), // Round 23: in place of See path
-          button("", tx("Home"), "home", () => this.home()))),
+          button("", tx("Home"), "home", () => this.home())),
+        mode === "classic" && !tour && !given ? this.otherMode("classic", deck, this.lvl) : null),
       mode === "daily" && !this.daily.past ? this.keepGoing("classic", deck) : null,
       this.endExtras ? this.endExtras(mode) : null);
     // Which category the game ended in and how many tiles were placed; today's puzzle also says which day it was.

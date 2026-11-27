@@ -170,10 +170,14 @@
       o.lesson || null,
       // Round 26 (the research: people who did well share about three times as often): after a new best or beating a friend,
       // Challenge leads and Play again follows; after any other game, Play again leads.
+      // Round 29 (his D5a: "Challenge beside Play again, same size"): the two side by side, the one that leads in ink
+      // (Challenge after a new best or a beaten friend, else Play again); Review and Home under them; pinned to the
+      // bottom of the panel so they never fall off the screen (the design sweep's D5).
       h("div", { class: "ru-actions" },
-        o.lead === "share" && o.share ? button(" ru-btn-primary", o.share[0], "send", o.share[1]) : button(" ru-btn-primary", tx("Play again"), "again", o.again),
-        h("div", { class: "ru-actions-row" }, o.lead === "share" && o.share ? button("", tx("Play again"), "again", o.again) : o.share ? button("", o.share[0], "send", o.share[1]) : null,
-          o.review ? button("", tx("Review"), "review", o.review) : null, button("", tx("Home"), "home", () => this.home())),
+        h("div", { class: "ru-actions-pair" },
+          button(o.lead === "share" && o.share ? "" : " ru-btn-primary", tx("Play again"), "again", o.again),
+          o.share ? button(o.lead === "share" ? " ru-btn-primary" : "", o.share[0], "send", o.share[1]) : null),
+        h("div", { class: "ru-actions-row" }, o.review ? button("", tx("Review"), "review", o.review) : null, button("", tx("Home"), "home", () => this.home())),
         o.other && this.otherMode ? this.otherMode(o.mode, o.other, o.level) : null),
       o.keep && this.keepGoing ? this.keepGoing("rush", o.keep) : null,
       this.endExtras ? this.endExtras(o.mode) : null);

@@ -229,3 +229,13 @@
 .ru .ru-x-pick .ru-x-plate small { white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 /* A score to beat over the first question (the yellow box, a friend's link): the same banner as Rush's. */
 .ru .ru-x-real > .ru-qzbanner { flex: none; margin: 8px 16px 0; padding: 8px 12px; border: 2.5px solid #111114; border-radius: 14px; box-shadow: 0 3px 0 #111114; text-align: center; }
+/* ---- every end panel's actions (Round 29): Play again and Challenge side by side, the same size; Review and Home under
+   them; the block stays pinned to the panel's bottom while what's above it scrolls. ---- */
+.ru .ru-actions-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ru .ru-actions-pair > .ru-btn:only-child { grid-column: 1 / -1; }
+.ru .ru-actions-pair > .ru-btn { min-width: 0; padding: 0 8px; }
+.ru .ru-panel > .ru-actions { position: sticky; bottom: -18px; z-index: 3; padding: 10px 0 18px; background: var(--ru-page); }
+/* The pair: both keys the full game-key height; the one that doesn't lead is the white key with its ink edge and lip. */
+.ru .ru-panel .ru-actions-pair .ru-btn { min-height: 56px; border-radius: 18px; font-size: 17px; font-weight: 800; }
+.ru .ru-panel .ru-actions-pair .ru-btn:not(.ru-btn-primary) { background: var(--k-face); color: var(--ru-on-page); border: 2.5px solid var(--k-line); box-shadow: 0 5px 0 var(--k-lip); }
+.ru .ru-panel .ru-actions-pair .ru-btn:not(.ru-btn-primary):active { transform: translateY(4px); box-shadow: 0 1px 0 var(--k-lip); }
