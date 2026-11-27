@@ -26,7 +26,14 @@ Release as usual: 13 languages + second read, full checks, deploy, live check, t
 - J4 Stale numbers: only two categories were not checked since Round 26 (every other count was re-read 17-26 Nov):
   Football clubs on Instagram (August) and Population (no date). Both refreshed; Population uses the UN's mid-2025
   estimates for every country and territory, so the Vatican reads 501 (its own count says 882) for one consistent basis.
-- J5 IPL auction prices are stored in rupees and printed the Indian way (lakh below a crore).
+- J5 IPL auction prices are stored in rupees and printed the Indian way (lakh below a crore): "₹10 lakh", "₹27 crore".
+- J6 Paris (and Tokyo, LA, São Paulo) keep two numbers: Population counts UN urban areas, the city lists count city
+  limits, and each basis line says so; a city game never mixes the two. The animals were different: Weight now uses
+  Animal weight's figure, source and description for the 8 shared animals (giraffe 800 kg, sperm whale 28.5 t...), and
+  their translated descriptions were copied across, so nothing new to translate.
+- J7 Cricket for UK players: in cricket categories the "Europe" familiarity column is only used where cricket shows
+  (the UK and Ireland), so it now rates English greats and global stars as well known (Root, Cook, Anderson, Broad,
+  Stokes, Lord's...).
 
 ## Status
 - [x] Part 2.7 trademark research (research_notes/Round 30/trademark_skala.md)
@@ -34,7 +41,7 @@ Release as usual: 13 languages + second read, full checks, deploy, live check, t
   listing
 - [x] Part 2.4 photos memo (research_notes/Round 30/photos_of_people.md); his pick pending
 - [ ] Settings links Terms of Use
-- [ ] Content: refresh (clubs, population), duplicates, UK cricket ratings, IPL in lakh
+- [x] Content: refresh (clubs 39/39 to Nov 2026, population 46/72 to UN mid-2025), duplicates, UK cricket ratings, IPL in lakh (4fa9f68d)
 - [ ] Design: one icon button, one section label, one selected style, one field; owed UI items; every screen at 320/390/
   computer, light/dark, en/de
 - [ ] Translations + second read
