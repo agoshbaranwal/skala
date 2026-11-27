@@ -1387,7 +1387,8 @@
         row("about", tx("About and sources"), tx("Where the numbers come from"), () => this.about()),
         row("credits", tx("Picture credits"), null, () => this.picCredits(() => this.settings(from))),
         this.o.reportEmail ? row("feedback", tx("Send feedback"), null, () => this.sendFeedback()) : null,
-        h("a", { class: "ru-row", href: (this.o.home || root.SKALA_HOME || "https://playskala.vercel.app/").replace(/\/?$/, "/") + "privacy.html", target: "_blank", rel: "noopener", "data-act": "privacy" }, h("span", { class: "tx" }, h("b", { text: tx("Privacy policy") })), icon(PATH.next, 18, "currentColor", 2.4))),
+        // Round 30: Terms of Use beside the Privacy policy, the same row, on the site's own address.
+        [["privacy", tx("Privacy policy")], ["terms", tx("Terms of Use")]].map(([a, w]) => h("a", { class: "ru-row", href: (this.o.home || root.SKALA_HOME || "https://playskala.vercel.app/").replace(/\/?$/, "/") + a + ".html", target: "_blank", rel: "noopener", "data-act": a }, h("span", { class: "tx" }, h("b", { text: w })), icon(PATH.next, 18, "currentColor", 2.4)))),
       this.accountRows ? this.accountRows(from) : null,
       label(tx("Your progress")),
       h("div", { class: "ru-card ru-rows" },
