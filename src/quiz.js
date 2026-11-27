@@ -82,6 +82,7 @@
       let p = d.cards.filter((c) => E.knownIn(c, region) <= KNOWN_MAX[st]);
       if (p.length < 12) p = d.cards.filter((c) => E.knownIn(c, region) < 9);
       if (p.length < 12) p = d.cards.slice();
+      if (!o.seed) p = this.freshOf(d.id, p); // Round 29 (A7): what came up lately in any way, last
       return p.slice().sort((a, b) => a.value - b.value);
     };
     const reachOf = (st) => (st === "easy" ? 0.45 : st === "normal" ? 0.25 : 0.12);
@@ -278,6 +279,7 @@
       const right = marks.filter(Boolean).length, better = right > best0;
       if (better) this.st.set(bestKey, right);
       if (this.dailyFinish) this.dailyFinish(o, "real", right, QUIZ_N, marks, deck0 ? deck0.id : null, lvl);
+      if (!o.seed && this.seenAdd) { const by = {}; seen.forEach((id) => { const f = this.findCard(id); if (f) (by[f.d.id] = by[f.d.id] || []).push(id); }); Object.keys(by).forEach((id) => this.seenAdd(id, by[id], (this.deckById(id) || { cards: [] }).cards.length)); }
       if (this.histAdd) this.histAdd({ m: "real", d: scope, l: lvl, s: right, n: marks.length, of: QUIZ_N, r: right, b: better && best0 ? 1 : 0, tl: asked.slice(0, 40) });
       this.note("end", "real", scope, right, { deck: deck0 ? deck0.id : null, tiles: marks.length });
       if (better && best0) { this.celebrate(); this.sfx("best"); } else this.sfx("over");

@@ -1910,6 +1910,21 @@
   /* Remembers which tiles of this category and level came up lately (the most
    * recent 60% of what the level deals), so the next game deals others first. The daily puzzle is the same
    * for everyone, so it neither reads nor adds to this. */
+  /* Round 29 (A7, fewer repeats): one memory per category for every way (Rank, Rush, Quiz all climb, so they share the
+   * "climb" key): what came up lately is dealt last, in any way. A shared game (today's, a room, a friend's link) neither
+   * reads nor adds. */
+  App.prototype.seenAdd = function (deckId, ids, poolSize) {
+    if (!deckId || !ids || !ids.length) return;
+    const key = "seen:" + deckId + ":climb", now = new Set(ids), old = this.st.get(key, []).filter((id) => !now.has(id));
+    this.st.set(key, old.concat(Array.from(now)).slice(-Math.max(12, Math.ceil((poolSize || 40) * 0.6))));
+  };
+  // A pool without what came up lately, when enough is left to play well (else the whole pool).
+  App.prototype.freshOf = function (deckId, pool) {
+    const recent = new Set(this.st.get("seen:" + deckId + ":climb", []));
+    if (!recent.size) return pool;
+    const left = pool.filter((c) => !recent.has(c.id));
+    return left.length >= Math.max(12, Math.ceil(pool.length * 0.5)) ? left : pool;
+  };
   App.prototype.rememberSeen = function () {
     if (this.daily || !this.g || this.mode === "challenge" || this.mode === "practice" || this.mode === "room") return;
     const key = "seen:" + this.deck.id + ":" + this.lvl, used = this.g.used;

@@ -244,7 +244,7 @@
     // A friend's challenge link names the region its pairs were dealt for (rg), so the friend gets the same pairs anywhere;
     // a link from before Round 25 has none and was dealt on the worldwide ratings.
     const region = o.daily ? this.sharedRegion(o.daily) : o.room ? "all" : o.seed ? (["in", "eu", "us", "all"].indexOf(o.rg) >= 0 ? o.rg : null) : this.region();
-    const pools = new Map(), gapOn = this.sharedGap(o.daily);
+    const pools = new Map(), gapOn = this.sharedGap(o.daily), alone0 = !o.daily && !o.room && !o.seed;
     // All categories: a list the friend's phone makes alike from the link's region (Round 26), never what one phone shows.
     const mix = deck0 ? null : this.sharedMix(region === "all" ? null : region);
     // The climb (Round 29): the stage reached sets how known the cards may be and how close a pair sits.
@@ -255,6 +255,7 @@
       let p = d.cards.filter((c) => E.knownIn(c, region) <= KNOWN_MAX[stage()]);
       if (p.length < 8) p = d.cards.filter((c) => E.knownIn(c, region) < 9); // 9: another region's own card
       if (p.length < 8) p = d.cards.slice();
+      if (alone0) p = this.freshOf(d.id, p); // Round 29 (A7): what came up lately in any way, last
       p = p.slice().sort((a, b) => a.value - b.value);
       pools.set(key, p);
       return p;
@@ -266,7 +267,24 @@
     // How far into the closing-in pairs: the climb starts each stage further in, and the run within it adds up to three.
     const closeness = () => (lvl === "climb" ? STEP0[stage()] + Math.min(3, surv ? right - (stage() === "easy" ? 0 : stage() === "normal" ? 8 : 16) : run) : start + (surv ? right : run));
     let right = 0, run = 0, busy = false, firstDone = false, drawn = false, lastMiss = null, done = false;
-    let left = RUSH_TIME * 1000, since = 0, lastTick = 0, bar = null, lives = 3;
+    let left = RUSH_TIME * 1000, since = 0, lastTick = 0, bar = null, lives = 3, paused = false;
+    /* Round 29 (A6): the clock stops when the page is hidden (a call, another app) and waits for a tap to go on. Never in a
+     * room (the others are racing) and never without a clock. */
+    const pauseCard = () => {
+      const box = this.el.querySelector(".ru-x-tot");
+      if (!box || box.querySelector(".ru-pause")) return;
+      const card = h("div", { class: "ru-pause", role: "dialog", "aria-modal": "true", "aria-label": tx("Paused") },
+        h("div", { class: "in" }, h("b", { text: tx("Paused") }), h("p", { class: "t", text: tx("{s} s left", { s: Math.ceil(timeLeft() / 1000) }) }),
+          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "resume", text: tx("Go on"), onclick: () => { card.remove(); paused = false; if (firstDone && !busy) since = performance.now(); } })));
+      box.append(card);
+      const b = card.querySelector("button"); if (b) b.focus({ preventScroll: true });
+    };
+    this.xPause = (hidden) => {
+      if (this.xRun !== token || surv || o.room) return;
+      if (hidden) { if (since) { left -= performance.now() - since; since = 0; } paused = true; }
+      else if (paused) pauseCard();
+    };
+    if (!this.xVis) { this.xVis = () => { if (this.xPause) this.xPause(document.hidden); }; document.addEventListener("visibilitychange", this.xVis); }
     const marks = [], pairs = [], token = {}, seen = new Set();
     /* Round 27 upgrades (his picks, 26 Nov 2026), alone and never in a shared game (today's, a room, a friend's link):
      *   winner stays (Easy): the higher card of the last pair stays, its number showing, and a new card takes it on (The
@@ -396,7 +414,8 @@
       this.xDeck = deck;
       drawn = true;
       this.xRun = token;
-      if (firstDone) since = performance.now(); // the clock runs again
+      if (firstDone && !(paused || (document.hidden && !surv && !o.room))) since = performance.now(); // the clock runs again
+      else if (firstDone && !surv && !o.room) { paused = true; } // hidden: it waits for the player's tap (A6)
     };
     const pickOne = (c, other, el, A, B) => {
       if (busy || done || this.xRun !== token) return;
@@ -484,6 +503,7 @@
       left = 0; since = 0; draw();
       this.stopX();
       this.el.dataset.state = "tot-end";
+      if (alone0 && this.seenAdd) { const by = {}; pairs.forEach((p) => { const f = this.findCard(p[0]); if (f) (by[f.d.id] = by[f.d.id] || []).push(p[0], p[1]); }); Object.keys(by).forEach((id) => this.seenAdd(id, by[id], (this.deckById(id) || { cards: [] }).cards.length)); }
       if (this.histAdd) this.histAdd({ m: surv ? "survival" : "rush", d: scope || "all", l: lvl, s: right, n: marks.length, r: right, b: !o.room && right > best0 ? 1 : 0, f: o.room ? 1 : 0, rc: o.room && this.room ? this.room.code : undefined, pr: pairs.slice(0, 80) });
       if (o.room && this.roomOver) { this.roomOver({ score: right, tiles: marks.length, marks: marks.slice(), board: false }); return; }
       const newBest = right > best0;

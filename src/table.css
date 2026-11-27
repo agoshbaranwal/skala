@@ -239,3 +239,9 @@
 .ru .ru-panel .ru-actions-pair .ru-btn { min-height: 56px; border-radius: 18px; font-size: 17px; font-weight: 800; }
 .ru .ru-panel .ru-actions-pair .ru-btn:not(.ru-btn-primary) { background: var(--k-face); color: var(--ru-on-page); border: 2.5px solid var(--k-line); box-shadow: 0 5px 0 var(--k-lip); }
 .ru .ru-panel .ru-actions-pair .ru-btn:not(.ru-btn-primary):active { transform: translateY(4px); box-shadow: 0 1px 0 var(--k-lip); }
+/* Rush paused (the page was hidden): one card over the cards, Go on. */
+.ru .ru-pause { position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(17, 17, 20, .55); }
+.ru .ru-pause .in { width: min(320px, calc(100% - 48px)); padding: 18px; display: grid; gap: 10px; justify-items: center; text-align: center; background: #FFFFFF; color: #111114; border: 2.5px solid #111114; border-radius: 22px; box-shadow: 0 6px 0 #111114; }
+.ru .ru-pause b { font: 400 34px/1 var(--ru-poster); text-transform: uppercase; }
+.ru .ru-pause .t { margin: 0; font-size: 15px; font-weight: 700; color: #5F5F66; }
+.ru .ru-pause .ru-btn { width: 100%; }
