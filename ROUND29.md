@@ -85,7 +85,8 @@ chips start on Rush), no new play-together modes, no extra dailies.
   them; the result goes back (supabase/migrations/20261127000001_round29_challenges.sql: post_challenge, my_challenges);
   Beat it replays the same game; Send it back; soft "Save your scores" after a friend's game. Checked with a stand-in
   server; the real table goes live with F3.
-- [ ] C3 Share picture with score + name (owed: the share text carries both; the drawn picture is unchanged)
+- [x] C3 A challenge link's preview picture and title name the sender and the score ("Riya got 16 · Can you beat it?"),
+  for Rush, Quiz (new) and Rank links (api/preview.js, api/og.mjs).
 ### D. You and History
 - [x] D1 Bests per way (Rush ∞, Rush 60 s, Quiz, Rank) and per category in Your bests; older levels readable.
 - [x] D2 Past puzzles in History.
@@ -98,5 +99,19 @@ chips start on Rush), no new play-together modes, no extra dailies.
   scoreboard, end actions pinned, demo sheets close, dark outlines, Your bests under You. Owed: the icon-button and
   section-label unification across every page.
 ### F. Release
-- [~] F1 13 languages + second read (translators running); F2 checks; F3 Supabase push; F4 deploy; F5 live check;
-  F6 this file's live record + memory
+- [x] F1 13 languages: 125 new lines, 26 new details and 3 category names translated by four translators and read again by
+  four other readers (34 corrections: Italian and Portuguese gendered questions, "diameter" kept for Sizes in space in
+  Japanese/Korean/Chinese, Dutch "het krill", Indonesian "milik", Hindi river questions...), merged; 0 lines pending.
+  Code fixes the readers found: a language's own comparison phrase gets the plain number (no "25 回回"), no space before a
+  counter in Japanese/Chinese/Korean, "∞ s" in each language's own seconds word. Turkish spells Burç Halife everywhere.
+- [~] F2 Checks: unit tests 130/130. End-to-end suites rewritten for the new structure (retired checks name their
+  decision; a round29 part of 58 checks incl. the challenge loop between two devices on the stand-in server). The rewrite
+  found 14 app bugs; fixed: replays opening on one tile instead of two, the basis line shown nowhere (now under the
+  category name in every game), the album unreachable (now on the end panel), lone "·" in the share line and medal track,
+  Rank offered after Rush ∞ (was Rush again), practise's free tile, contrast on Easy's teal (#0C8478) and the New badge,
+  Friends' boxes past a computer's screen, 320 px sideways scroll, the yellow box cut in 11 languages, a card left held
+  when the window lost focus, rooms sending "climb" (the server only takes easy/normal/hard: rooms deal Medium now, no
+  choice), Rush first each visit (his 14 Nov ruling). Owed: very short computer windows (1000×570) for Rank, card names
+  at 320 px next to wide numbers, film mode on a computer. Style prune: 331 dead rules, 32 screens pixel-identical;
+  script 169.2/170 KB, styles 213.8 KB (41.2/44 KB gzipped).
+- [ ] F3 Supabase push; F4 deploy; F5 live check; F6 this file's live record + memory
