@@ -1521,7 +1521,7 @@
       h("button", { class: "ru-btn ru-btn-friend ru-seeall", type: "button", "data-act": "medals", text: tx("See all categories"), onclick: () => this.medals() }));
   };
   App.prototype.you = function () {
-    const s = this.statsNow(), lv = E.LEVELS[this.youLevel] ? this.youLevel : this.level();
+    const s = this.statsNow(), lv = "climb"; // Round 29: no levels to switch between; older levels' bests are in Your bests
     const won = { gold: 0, silver: 0, bronze: 0 }, rank = { gold: 3, silver: 2, bronze: 1 };
     const played = (this.allDecks || this.decks).map((d) => ({ d: d, x: this.medalOf(lv, d.id) })).filter((o) => o.x.best > 0);
     played.forEach((o) => { if (o.x.m) won[o.x.m]++; });
@@ -1537,14 +1537,11 @@
       h("div", { class: "ru-ycol" },
       this.streakCard ? this.streakCard() : null,
         h("div", { class: "ru-ystats" }, stat(s.games, tnw(s.games, "game played", "games played")), stat(s.tiles, tnw(s.tiles, "tile placed", "tiles placed")), stat(pct, tx("placed right"))),
-        h("div", { class: "ru-yhead" }, h("h2", { text: tx("Bests and medals") }), this.levelSwitch(lv, () => this.you())),
-        h("section", { class: "ru-card ru-bests", "aria-label": tx("Your bests at {level}", { level: LEVEL_NAMES[lv] }) },
-          best(wayName("classic"), this.bestFor(lv), tx("in a row")), best(tx("Rush"), bestOf("rush2:best:"), tx("in 60 seconds")),
-          // Round 28: every way to play has its best here (History's bests line moved here too: records belong to You).
-          WAYS.survival ? best(WAYS.survival.name, bestOf("surv:best:"), tx("right")) : null,
-          WAYS.fastest ? best(WAYS.fastest.name, bestOf("ff:best:"), tx("perfect sets")) : null,
-          WAYS.groups ? best(WAYS.groups.name, bestOf("grp:best:"), tx("of 20")) : null,
-        WAYS.real ? best(WAYS.real.name, bestOf("real:best:"), tx("of 10")) : null),
+        h("div", { class: "ru-yhead" }, h("h2", { text: tx("Bests and medals") })),
+        // Round 29 (D1): the three ways, Rush with each clock; each category's own best is in Your bests below.
+        h("section", { class: "ru-card ru-bests", "aria-label": tx("Your bests") },
+          best(tx("Rush") + " \u00b7 \u221E s", bestOf("surv:best:"), tx("right")), best(tx("Rush") + " \u00b7 " + tx("{n} s", { n: 60 }), bestOf("rush2:best:"), tx("in 60 seconds")),
+          best(tx("Quiz"), bestOf("real:best:"), tx("of 10")), best(wayName("classic"), Math.max(this.bestFor(lv), bestOf("best:")), tx("in a row"))),
         this.bestsStrip(),),
       h("div", { class: "ru-ycol" },
         this.medalBox(lv, won, played),
@@ -1761,8 +1758,8 @@
 
   App.prototype.archive = function (from) {
     const rows = this.pastDays().map((day) => this.archiveRow(day));
-    this.page("archive", null, [
-      pageHead(tx("Past puzzles"), from === "you" ? () => this.you() : () => this.home()),
+    this.page("archive", from === "notes" ? "learned" : null, [
+      pageHead(tx("Past puzzles"), from === "you" ? () => this.you() : from === "notes" ? () => this.notebook("games") : () => this.home()),
       h("div", { class: "ru-card ru-rows" }, rows)
     ]);
   };
@@ -2131,9 +2128,11 @@
   // Play it again: the same category, way and difficulty (from a game in History, or a best).
   App.prototype.histAgain = function (x) {
     const dk = this.deckById(x.d);
-    if ((x.m === "classic" || x.m === "tour") && (dk || x.d === "all")) return () => { this.st.set("way", "classic"); if (LEVEL_NAMES[x.l]) this.st.set("level", x.l); if (dk) this.playCategory(dk); else this.playMix(); };
-    if (x.m === "rush") return () => { if (LEVEL_NAMES[x.l]) this.st.set("level", x.l); this.tot({ deck: dk || null, level: x.l }); };
-    if (WAYS[x.m] && this.playWay) return () => { if (LEVEL_NAMES[x.l]) this.st.set("level", x.l); this.playWay(x.m, dk || null, { level: x.l }); };
+    // Round 29: every game climbs now, so a record from an older level plays again as a climbing game.
+    if ((x.m === "classic" || x.m === "tour") && (dk || x.d === "all")) return () => { this.st.set("way", "classic"); if (dk) this.playCategory(dk); else this.playMix(); };
+    if (x.m === "rush" || x.m === "survival") return () => { this.tot({ deck: dk || null, surv: x.m === "survival" }); };
+    if (x.m === "real" && this.realGame) return () => { this.realGame({ deck: dk || null }); };
+    if (WAYS[x.m] && this.playWay) return () => { this.playWay(x.m, dk || null, {}); };
     return null;
   };
   // A friend game's picture: its box's own drawing on its colour (src/more.js LID), as on the Friends page.
@@ -2167,9 +2166,12 @@
   App.prototype.bestsList = function (all) {
     const last = {}, out = [];
     this.history().forEach((x) => { const k = (x.m === "daily" ? "classic" : x.m) + "|" + x.d + "|" + x.l; if (!last[k]) last[k] = x.t; });
-    const add = (m, d, l, n) => { if (!(n > 0) || !LEVEL_NAMES[l] || (d !== "all" && !!!this.deckById(d))) return; out.push({ m: m, d: d, l: l, n: n, t: last[m + "|" + d + "|" + l] || 0 }); };
+    const add = (m, d, l, n) => { if (!(n > 0) || !(l in LEVEL_NAMES) || (d !== "all" && !!!this.deckById(d))) return; out.push({ m: m, d: d, l: l, n: n, t: last[m + "|" + d + "|" + l] || 0 }); };
     this.st.keys("best:").forEach((k) => { const p = k.split(":"); if (p.length === 3) add("classic", p[2], p[1], +this.st.get(k, 0)); });
     this.st.keys("rush2:best:").forEach((k) => { const p = k.split(":"); if (p.length === 4) add("rush", p[3], p[2], +this.st.get(k, 0)); });
+    // Round 29 (D1): every way's best per category: Rush with no clock (it was Survival) and the Quiz too.
+    this.st.keys("surv:best:").forEach((k) => { const p = k.split(":"); if (p.length === 4) add("survival", p[3], p[2], +this.st.get(k, 0)); });
+    this.st.keys("real:best:").forEach((k) => { const p = k.split(":"); if (p.length === 4) add("real", p[3], p[2], +this.st.get(k, 0)); });
     this.st.keys("tour:best:").forEach((k) => { const p = k.split(":"); if (p.length === 3) add("tour", "all", p[2], +this.st.get(k, 0)); });
     const sorted = out.sort((a, b) => b.t - a.t || b.n - a.n);
     return all ? sorted : sorted.slice(0, 12);
@@ -2185,17 +2187,22 @@
         win(b.d !== "all" ? b.d : b.m === "tour" ? "tour" : "mix", 22), h("b", { text: String(b.n) })))),
       icon(PATH.next, 18, "currentColor", 2.6));
   };
+  // A way's name as players see it now (Round 29): Rush with its clock, the Quiz, Rank.
+  App.prototype.wayLabel = function (m) {
+    return m === "survival" ? tx("Rush") + " \u00b7 \u221E s" : m === "rush" ? tx("Rush") + " \u00b7 " + tx("{n} s", { n: 60 }) : m === "real" ? tx("Quiz") : m === "tour" ? tx("World Tour") : wayName("classic");
+  };
   App.prototype.bestsPage = function () {
     const list = this.bestsList(true);
-    this.page("bests", "learned", [
-      pageHead(tx("Your bests"), () => this.notebook("games")),
+    // Opened from You (Round 28 moved records there): You's tab stays lit and Back goes to You (the design sweep's D9).
+    this.page("bests", "you", [
+      pageHead(tx("Your bests"), () => this.you()),
       h("div", { class: "ru-bestlist" }, list.map((b) => {
         const dk = this.deckById(b.d), go = this.histAgain(b);
         return h("button", { class: "ru-bestcard", type: "button", "data-best": b.m + ":" + b.d + ":" + b.l, onclick: go || null },
           win(dk ? dk.id : b.m === "tour" ? "tour" : "mix", 38),
           h("span", { class: "tx" }, h("b", { class: "nm", text: b.m === "tour" ? tx("World Tour") : dk ? dk.name : tx("Mix") }),
-            h("small", { text: wayName(b.m === "rush" ? "rush" : "classic") + " \u00b7 " + LEVEL_NAMES[b.l] })),
-          h("b", { class: "v", text: b.m === "classic" ? tx("{n} in a row", { n: b.n }) : tx("{n} right", { n: b.n }) }));
+            h("small", { text: this.wayLabel(b.m) + (LEVEL_NAMES[b.l] ? " \u00b7 " + LEVEL_NAMES[b.l] : "") })),
+          h("b", { class: "v", text: b.m === "classic" ? tx("{n} in a row", { n: b.n }) : b.m === "real" ? tx("{a} of {b}", { a: b.n, b: 10 }) : tx("{n} right", { n: b.n }) }));
       }))
     ]);
   };
@@ -2255,6 +2262,9 @@
       h("header", { class: "ru-top" }, h("h1", { class: "ru-page-title", text: tx("History@@tab") })),
       this.folio ? this.folio() : null,
       week,
+      // Round 29 (his pick: Past puzzles "In History"): every day's game you missed, one row.
+      this.o.daily ? h("div", { class: "ru-hlist ru-hpastrow" }, h("button", { class: "ru-hrow", type: "button", "data-act": "archive", onclick: () => this.archive("notes") },
+        icon(PATH.history, 22, "currentColor", 2.3), h("span", { text: tx("Past puzzles") }), icon(PATH.next, 16, "currentColor", 2.6))) : null,
       h("div", { class: "ru-ntabs", role: "tablist" },
         h("button", { type: "button", role: "tab", "aria-selected": String(which === "games"), "data-ntab": "games", text: tx("Games@@history"), onclick: () => this.notebook("games") }),
         h("button", { type: "button", role: "tab", "aria-selected": String(which === "practise"), "data-ntab": "practise", text: tx("To practise ({n})", { n: waiting.length }), onclick: () => this.notebook("practise") })),
