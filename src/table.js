@@ -135,7 +135,11 @@
   // The card in hand is about two thirds of the column's width, 3:2.
   App.prototype.sizeHand = function () {
     if (!this.game) return;
-    const w = this.board.clientWidth || this.game.clientWidth || 360, hw = Math.round(clamp(w * 0.66, 196, 300)), hh = Math.round(hw * 0.6);
+    const w = this.board.clientWidth || this.game.clientWidth || 360, most = Math.round(clamp(((this.game.clientHeight || 800) - 300) * 0.6, 84, 300));
+    let hw = Math.round(clamp(w * 0.66, 196, 300)), hh = Math.round(hw * 0.6);
+    // Round 30: a short window (a laptop at 1000x570) keeps the column tall enough to play; the card in hand gives way.
+    if (hh > most) { hh = most; hw = Math.round(hh / 0.6); }
+    this.game.classList.toggle("ct-low", hh < 140); // a low card: its label sits beside the "?", not under it
     this.game.style.setProperty("--ct-hw", hw + "px");
     this.game.style.setProperty("--ct-hh", hh + "px");
   };
@@ -257,6 +261,9 @@
       });
     }
     this.board.classList.toggle("lock", mode === "drag" || mode === "ready");
+    // Round 30: while dragging the fanned line is drawn from the top, so a column scrolled at rest goes back up (else the
+    // top spaces sat above the visible column); a line still too long keeps the open slot in view.
+    if (mode === "drag") this.board.scrollTop = y + CAPH + 6 <= H ? 0 : slot && (slot[0] < this.board.scrollTop || slot[0] + slot[1] > this.board.scrollTop + H) ? clamp(slot[0] - (H - slot[1]) / 2, 0, y) : this.board.scrollTop;
   };
   // Keeps column row c in view (a long line scrolls at rest).
   App.prototype.ctInView = function (c) {

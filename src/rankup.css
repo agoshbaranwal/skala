@@ -43,7 +43,7 @@
   container: rankup / inline-size;
   box-sizing: border-box;
   height: var(--ru-height);
-  min-height: 560px;
+  min-height: min(560px, 100dvh); /* Round 30: a short laptop window keeps the whole game on screen */
   overflow: hidden;
   font-family: var(--ru-font);
   color: var(--ru-ink);

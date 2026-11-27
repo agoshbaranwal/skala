@@ -13,7 +13,7 @@
 /* Words standing on the world are white; cards keep their ink. */
 .ru .ru-climbs .ru-title, .ru .ru-climbs .ru-xstrip, .ru .ru-climbs .ru-xstrip b, .ru .ru-climbs .ru-xstrip .best,
 .ru .ru-climbs .ru-x-q h1, .ru .ru-climbs .ru-streak, .ru .ru-climbs .ru-streak b { color: #FFFFFF; }
-.ru .ru-climbs .ru-bar .ru-plain { background: #FFFFFF; color: #111114; border: 2.5px solid #111114; box-shadow: 0 3px 0 #111114; border-radius: 12px; }
+.ru .ru-climbs .ru-bar .ru-plain { background: #FFFFFF; color: #111114; border: 2.5px solid #111114; box-shadow: 0 3px 0 #111114; }
 .ru .ru-climbs .ru-bar .ru-plain:active { transform: translateY(3px); box-shadow: 0 0 0 #111114; }
 .ru .ru-climbs .ru-gameart { border: 2px solid #FFFFFF; border-radius: 9px; }
 /* The stage's name stamps on as it changes, then goes. */
@@ -263,3 +263,15 @@
 /* The answer sheet never widens past the screen: a long "It's {name}" wraps or shrinks inside it. */
 .ru .ru-qzsheet, .ru .ru-qzsheet > .in, .ru .ru-qzsheet .hd, .ru .ru-qzsheet .hd b { min-width: 0; max-width: 100%; }
 .ru .ru-qzsheet .hd b { flex: 1; }
+/* Round 30: the label of the card in hand starts right of the "?" column, so a long name or detail never covers it; a low card
+   (a 320 px phone, a short laptop window) has a smaller "?" and one line of detail. */
+.ru .ru-cthandcard .lab { left: 58px; }
+.ru .ct-low .ru-cthandcard .idx { left: 8px; top: 8px; width: 34px; height: 40px; font-size: 26px; }
+.ru .ct-low .ru-cthandcard .lab { left: 50px; right: 8px; bottom: 8px; }
+.ru .ct-low .ru-cthandcard .lab small { -webkit-line-clamp: 1; }
+/* A wide number gives way before a name does: the number is fitted to at most half the band, the name keeps two lines. */
+.ru .ru-ctcard .val { max-width: 50%; overflow: hidden; }
+@container rankup (max-width: 359px) { .ru .ru-ctcard:not(.cmp, .sl, .xs) .nm { font-size: 13px; } .ru .ru-ctcard:not(.cmp) .th { display: none; } .ru .ru-ctcard .band { padding-left: 10px; } } /* 320 px: the photo is right under the band, so its thumbnail goes and the name gets the room */
+/* The Card Table on a computer: the old road's three-column padding and 28 px gaps don't apply (they cost a short window
+   the column, and narrowed it to 280 px on a wide one). */
+@container rankup (min-width: 900px) { .ru .ru-game.ru-ct { padding: 8px 0 0; gap: 0; } }
