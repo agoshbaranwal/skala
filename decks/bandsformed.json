@@ -113,26 +113,6 @@
    "fact": "Often billed as the Greatest Rock and Roll Band in the World"
   },
   {
-   "id": "bandsformed-6",
-   "label": "Laxmikant–Pyarelal",
-   "detail": "Bollywood composer duo, known as L-P",
-   "value": 1963,
-   "source": "https://en.wikipedia.org/wiki/Laxmikant–Pyarelal",
-   "known": 3,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 3,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 3,
-    "kr": 3,
-    "id": 3
-   },
-   "fact": "Composed music for about 750 films over 35 years"
-  },
-  {
    "id": "bandsformed-7",
    "label": "The Jackson 5",
    "detail": "Family group with a young Michael Jackson",
@@ -493,26 +473,6 @@
    "fact": "The best-selling Argentine band of all time"
   },
   {
-   "id": "bandsformed-25",
-   "label": "Legião Urbana",
-   "detail": "Brazilian rock band from Brasília",
-   "value": 1982,
-   "source": "https://en.wikipedia.org/wiki/Legião_Urbana",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3,
-    "br": 1,
-    "latam": 3,
-    "jp": 3,
-    "kr": 3,
-    "id": 3
-   },
-   "fact": "Its name is Portuguese for Urban Legion"
-  },
-  {
    "id": "bandsformed-26",
    "label": "Bon Jovi",
    "detail": "American rock band of Livin' on a Prayer",
@@ -733,26 +693,6 @@
    "fact": "Started out under the name Girl's Tyme"
   },
   {
-   "id": "bandsformed-37",
-   "label": "Indian Ocean",
-   "detail": "Delhi band that pioneered fusion rock in India",
-   "value": 1990,
-   "source": "https://en.wikipedia.org/wiki/Indian_Ocean_(band)",
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 3,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 3,
-    "kr": 3,
-    "id": 3
-   },
-   "fact": "Rahul Ram is the only member left from their first album"
-  },
-  {
    "id": "bandsformed-38",
    "label": "Oasis",
    "detail": "Manchester band of Wonderwall",
@@ -771,26 +711,6 @@
     "id": 2
    },
    "fact": "Noel Gallagher joined a few months in, at his brother Liam's request"
-  },
-  {
-   "id": "bandsformed-39",
-   "label": "Jatin–Lalit",
-   "detail": "Composer brothers of Kuch Kuch Hota Hai",
-   "value": 1991,
-   "source": "https://en.wikipedia.org/wiki/Jatin–Lalit",
-   "known": 3,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 3,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 3,
-    "kr": 3,
-    "id": 3
-   },
-   "fact": "Wrote the music for Dilwale Dulhania Le Jayenge"
   },
   {
    "id": "bandsformed-40",
@@ -1053,26 +973,6 @@
    "fact": "One of the first bands to break through on the internet"
   },
   {
-   "id": "bandsformed-53",
-   "label": "Avial",
-   "detail": "Kerala rock band that sings in Malayalam",
-   "value": 2003,
-   "source": "https://en.wikipedia.org/wiki/Avial_(band)",
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 3,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 3,
-    "kr": 3,
-    "id": 3
-   },
-   "fact": "Their first breakthrough was the single Nada Nada"
-  },
-  {
    "id": "bandsformed-54",
    "label": "RBD",
    "detail": "Mexican pop group from the telenovela Rebelde",
@@ -1111,26 +1011,6 @@
     "id": 2
    },
    "fact": "Starred in the Disney Channel film Camp Rock"
-  },
-  {
-   "id": "bandsformed-56",
-   "label": "AKB48",
-   "detail": "Japanese idol group with its own theatre",
-   "value": 2005,
-   "source": "https://en.wikipedia.org/wiki/AKB48",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 1,
-    "kr": 2,
-    "id": 2
-   },
-   "fact": "Has sold more records than any other female act in Japanese history"
   },
   {
    "id": "bandsformed-57",
@@ -1271,46 +1151,6 @@
     "id": 2
    },
    "fact": "Began as YouTube stars before touring with One Direction"
-  },
-  {
-   "id": "bandsformed-64",
-   "label": "JKT48",
-   "detail": "Indonesian idol group with a theatre in Jakarta",
-   "value": 2011,
-   "source": "https://en.wikipedia.org/wiki/JKT48",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 3,
-    "kr": 3,
-    "id": 1
-   },
-   "fact": "The first international sister group of Japan's AKB48"
-  },
-  {
-   "id": "bandsformed-65",
-   "label": "Thaikkudam Bridge",
-   "detail": "Kerala band of Fish Rock",
-   "value": 2013,
-   "source": "https://en.wikipedia.org/wiki/Thaikkudam_Bridge",
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 3,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 3,
-    "kr": 3,
-    "id": 3
-   },
-   "fact": "Have played over 600 shows in 25 countries"
   },
   {
    "id": "bandsformed-66",

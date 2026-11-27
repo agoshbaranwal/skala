@@ -1,0 +1,1216 @@
+{
+ "id": "filmdebut",
+ "name": "First film role",
+ "group": "Film and TV",
+ "property": "First film",
+ "top": "Latest debut",
+ "bottom": "Earliest debut",
+ "format": {
+  "kind": "year"
+ },
+ "scope": "First credited feature-film role",
+ "added": "2026-11-27",
+ "since": "2026-12-01",
+ "cards": [
+  {
+   "id": "filmdebut-1",
+   "label": "Cantinflas",
+   "detail": "Mexican comedian and film star",
+   "value": 1937,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 2,
+    "latam": 1,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Cantinflas",
+   "fact": "His first film, No te engañes corazón, got little attention"
+  },
+  {
+   "id": "filmdebut-2",
+   "label": "Dilip Kumar",
+   "detail": "Hindi film legend, the Tragedy King",
+   "value": 1944,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Dilip_Kumar",
+   "fact": "His first film, Jwar Bhata, went unnoticed"
+  },
+  {
+   "id": "filmdebut-3",
+   "label": "Dev Anand",
+   "detail": "Hindi film star of Guide",
+   "value": 1946,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Dev_Anand",
+   "fact": "Worked in more than 100 films over six decades"
+  },
+  {
+   "id": "filmdebut-4",
+   "label": "Toshiro Mifune",
+   "detail": "Japanese star of Seven Samurai",
+   "value": 1947,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Toshiro_Mifune",
+   "fact": "Appeared in roughly 170 feature films"
+  },
+  {
+   "id": "filmdebut-5",
+   "label": "Jack Nicholson",
+   "detail": "American actor of The Shining",
+   "value": 1958,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Jack_Nicholson",
+   "fact": "Played the title role in his first film, The Cry Baby Killer"
+  },
+  {
+   "id": "filmdebut-6",
+   "label": "Dharmendra",
+   "detail": "Hindi film star, the He-Man of Bollywood",
+   "value": 1960,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Dharmendra",
+   "fact": "Acted in over 300 films, a record number of them Hindi hits"
+  },
+  {
+   "id": "filmdebut-7",
+   "label": "Hiroyuki Sanada",
+   "detail": "Japanese actor of Shōgun",
+   "value": 1966,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Hiroyuki_Sanada",
+   "fact": "Had his first film role at the age of five"
+  },
+  {
+   "id": "filmdebut-8",
+   "label": "Sônia Braga",
+   "detail": "Brazilian actress of Dona Flor and Her Two Husbands",
+   "value": 1968,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 1,
+    "latam": 2,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Sônia_Braga",
+   "fact": "Was nominated for a Golden Globe for Kiss of the Spider Woman"
+  },
+  {
+   "id": "filmdebut-9",
+   "label": "Al Pacino",
+   "detail": "American actor of The Godfather",
+   "value": 1969,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Al_Pacino",
+   "fact": "His first film role was a brief part in Me, Natalie"
+  },
+  {
+   "id": "filmdebut-10",
+   "label": "Amitabh Bachchan",
+   "detail": "Hindi film star of Sholay",
+   "value": 1969,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Amitabh_Bachchan",
+   "fact": "His film career began as the narrator's voice in Bhuvan Shome"
+  },
+  {
+   "id": "filmdebut-11",
+   "label": "Robert Downey Jr.",
+   "detail": "American actor, Iron Man in Marvel films",
+   "value": 1970,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Robert_Downey_Jr.",
+   "fact": "Played a sick puppy in his father's film Pound, aged five"
+  },
+  {
+   "id": "filmdebut-12",
+   "label": "Morgan Freeman",
+   "detail": "American actor of The Shawshank Redemption",
+   "value": 1971,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Morgan_Freeman",
+   "fact": "His first credited film role was in Who Says I Can't Ride a Rainbow!"
+  },
+  {
+   "id": "filmdebut-13",
+   "label": "Samuel L. Jackson",
+   "detail": "American actor of Pulp Fiction",
+   "value": 1972,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Samuel_L._Jackson",
+   "fact": "Morgan Freeman mentored him early in his career"
+  },
+  {
+   "id": "filmdebut-14",
+   "label": "Rajinikanth",
+   "detail": "Tamil film superstar of Enthiran",
+   "value": 1975,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 2,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Rajinikanth",
+   "fact": "His first film was the Tamil drama Apoorva Raagangal"
+  },
+  {
+   "id": "filmdebut-15",
+   "label": "Meryl Streep",
+   "detail": "American actress of The Devil Wears Prada",
+   "value": 1977,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Meryl_Streep",
+   "fact": "Her first film role was a small part opposite Jane Fonda in Julia"
+  },
+  {
+   "id": "filmdebut-16",
+   "label": "Roberto Benigni",
+   "detail": "Italian actor and director of Life Is Beautiful",
+   "value": 1977,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2,
+    "au": 3,
+    "br": 2,
+    "latam": 2,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Roberto_Benigni",
+   "fact": "He also wrote his first film, Berlinguer, I Love You"
+  },
+  {
+   "id": "filmdebut-17",
+   "label": "Tom Hanks",
+   "detail": "American actor of Forrest Gump",
+   "value": 1980,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Tom_Hanks",
+   "fact": "Made his film debut in the low-budget slasher He Knows You're Alone"
+  },
+  {
+   "id": "filmdebut-18",
+   "label": "Tom Cruise",
+   "detail": "American actor of Top Gun and Mission: Impossible",
+   "value": 1981,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Tom_Cruise",
+   "fact": "His first film role was a bit part in Endless Love"
+  },
+  {
+   "id": "filmdebut-19",
+   "label": "Jet Li",
+   "detail": "Chinese martial arts film star",
+   "value": 1982,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Jet_Li",
+   "fact": "Turned to acting after retiring from wushu, with Shaolin Temple"
+  },
+  {
+   "id": "filmdebut-20",
+   "label": "Rowan Atkinson",
+   "detail": "English comedian who plays Mr. Bean",
+   "value": 1983,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Rowan_Atkinson",
+   "fact": "His first film was the James Bond film Never Say Never Again"
+  },
+  {
+   "id": "filmdebut-21",
+   "label": "Fernanda Torres",
+   "detail": "Brazilian actress of I'm Still Here",
+   "value": 1983,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 1,
+    "latam": 2,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Fernanda_Torres",
+   "fact": "Made her film debut at 17 in Inocência"
+  },
+  {
+   "id": "filmdebut-22",
+   "label": "Johnny Depp",
+   "detail": "American actor of Pirates of the Caribbean",
+   "value": 1984,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Johnny_Depp",
+   "fact": "Played in rock bands before his first film, A Nightmare on Elm Street"
+  },
+  {
+   "id": "filmdebut-23",
+   "label": "Ken Watanabe",
+   "detail": "Japanese actor of The Last Samurai",
+   "value": 1984,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Ken_Watanabe",
+   "fact": "Made his Broadway debut in The King and I"
+  },
+  {
+   "id": "filmdebut-24",
+   "label": "Madhuri Dixit",
+   "detail": "Hindi film star and dancer",
+   "value": 1984,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Madhuri_Dixit",
+   "fact": "Her first film was Abodh, opposite Bengali actor Tapas Paul"
+  },
+  {
+   "id": "filmdebut-25",
+   "label": "Keanu Reeves",
+   "detail": "Canadian actor of The Matrix and John Wick",
+   "value": 1986,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Keanu_Reeves",
+   "fact": "Was born in Beirut and raised in Toronto"
+  },
+  {
+   "id": "filmdebut-26",
+   "label": "Naomi Watts",
+   "detail": "Actress of King Kong and The Impossible",
+   "value": 1986,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "au": 1,
+    "br": 2,
+    "latam": 2,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Naomi_Watts",
+   "fact": "Her first film, For Love Alone, was based on a best-selling novel"
+  },
+  {
+   "id": "filmdebut-27",
+   "label": "Sandra Bullock",
+   "detail": "American actress of Speed and Gravity",
+   "value": 1987,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Sandra_Bullock",
+   "fact": "Her first film role was a minor part in the thriller Hangmen"
+  },
+  {
+   "id": "filmdebut-28",
+   "label": "Matt Damon",
+   "detail": "American actor of the Bourne films",
+   "value": 1988,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Matt_Damon",
+   "fact": "Had a single line of dialogue in his first film, Mystic Pizza"
+  },
+  {
+   "id": "filmdebut-29",
+   "label": "Masaharu Fukuyama",
+   "detail": "Japanese singer and actor",
+   "value": 1988,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Masaharu_Fukuyama",
+   "fact": "Also a singer, he first sang on NHK's Kōhaku show in 1993"
+  },
+  {
+   "id": "filmdebut-30",
+   "label": "Salman Khan",
+   "detail": "Hindi film star of Dabangg",
+   "value": 1988,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Salman_Khan",
+   "fact": "Started with a supporting role in Biwi Ho To Aisi"
+  },
+  {
+   "id": "filmdebut-31",
+   "label": "Russell Crowe",
+   "detail": "Actor of Gladiator",
+   "value": 1990,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Russell_Crowe",
+   "fact": "Was cast in his first film, The Crossing, after the TV soap Neighbours"
+  },
+  {
+   "id": "filmdebut-32",
+   "label": "Leonardo DiCaprio",
+   "detail": "American actor of Titanic",
+   "value": 1991,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Leonardo_DiCaprio",
+   "fact": "His first film was the low-budget horror sequel Critters 3"
+  },
+  {
+   "id": "filmdebut-33",
+   "label": "Shah Rukh Khan",
+   "detail": "Hindi film star of Dilwale Dulhania Le Jayenge",
+   "value": 1992,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Shah_Rukh_Khan",
+   "fact": "Acted in TV series before his first film, Deewana"
+  },
+  {
+   "id": "filmdebut-34",
+   "label": "Ryan Reynolds",
+   "detail": "Canadian actor of Deadpool",
+   "value": 1993,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Ryan_Reynolds",
+   "fact": "Played an orphan raised in India in his first film, Ordinary Magic"
+  },
+  {
+   "id": "filmdebut-35",
+   "label": "Scarlett Johansson",
+   "detail": "American actress, Black Widow in Marvel films",
+   "value": 1994,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Scarlett_Johansson",
+   "fact": "Played John Ritter's daughter in her first film, North"
+  },
+  {
+   "id": "filmdebut-36",
+   "label": "Lee Jung-jae",
+   "detail": "South Korean actor of Squid Game",
+   "value": 1994,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Lee_Jung-jae",
+   "fact": "Started his career as a fashion model"
+  },
+  {
+   "id": "filmdebut-37",
+   "label": "Ryan Gosling",
+   "detail": "Canadian actor of Barbie and Drive",
+   "value": 1996,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Ryan_Gosling",
+   "fact": "Began on Disney's The All New Mickey Mouse Club"
+  },
+  {
+   "id": "filmdebut-38",
+   "label": "Song Kang-ho",
+   "detail": "South Korean actor of Parasite",
+   "value": 1996,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 3,
+    "latam": 3,
+    "jp": 2,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Song_Kang-ho",
+   "fact": "The New York Times named him one of the century's greatest actors"
+  },
+  {
+   "id": "filmdebut-39",
+   "label": "Aishwarya Rai",
+   "detail": "Indian film star and former Miss World",
+   "value": 1997,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Aishwarya_Rai_Bachchan",
+   "fact": "Made her acting debut in Mani Ratnam's Tamil film Iruvar"
+  },
+  {
+   "id": "filmdebut-40",
+   "label": "Ryoko Hirosue",
+   "detail": "Japanese actress of Wasabi",
+   "value": 1997,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Ryōko_Hirosue",
+   "fact": "Her film debut, 20th Century Nostalgia, won her critical acclaim"
+  },
+  {
+   "id": "filmdebut-41",
+   "label": "Jun Ji-hyun",
+   "detail": "South Korean star of My Sassy Girl",
+   "value": 1999,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 2,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Jun_Ji-hyun",
+   "fact": "A printer advert made her famous after her little-seen first film"
+  },
+  {
+   "id": "filmdebut-42",
+   "label": "Audrey Tautou",
+   "detail": "French actress of Amélie",
+   "value": 1999,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Audrey_Tautou",
+   "fact": "Won a César for her first feature film, Venus Beauty Institute"
+  },
+  {
+   "id": "filmdebut-43",
+   "label": "Masami Nagasawa",
+   "detail": "Japanese film and TV actress",
+   "value": 2000,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Masami_Nagasawa",
+   "fact": "Started at twelve as a young psychic in the film Pyrokinesis"
+  },
+  {
+   "id": "filmdebut-44",
+   "label": "Gael García Bernal",
+   "detail": "Mexican actor of Y tu mamá también",
+   "value": 2000,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 1,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Gael_García_Bernal",
+   "fact": "Iñárritu cast him in his first feature as director, Amores perros"
+  },
+  {
+   "id": "filmdebut-45",
+   "label": "Dwayne Johnson",
+   "detail": "American actor and wrestler, The Rock",
+   "value": 2001,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Dwayne_Johnson",
+   "fact": "Wrestled in the WWF under the name Rocky Maivia"
+  },
+  {
+   "id": "filmdebut-46",
+   "label": "Nicholas Saputra",
+   "detail": "Indonesian actor of Ada Apa dengan Cinta?",
+   "value": 2002,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Nicholas_Saputra",
+   "fact": "His company made a documentary on Indonesian environmental activists"
+  },
+  {
+   "id": "filmdebut-47",
+   "label": "Priyanka Chopra",
+   "detail": "Indian actress of Barfi! and Quantico",
+   "value": 2002,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Priyanka_Chopra",
+   "fact": "Her first film was the Tamil film Thamizhan, opposite Vijay"
+  },
+  {
+   "id": "filmdebut-48",
+   "label": "Deepika Padukone",
+   "detail": "Indian actress of Padmaavat and Pathaan",
+   "value": 2006,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Deepika_Padukone",
+   "fact": "Her first film was in Kannada, in the title role of Aishwarya"
+  },
+  {
+   "id": "filmdebut-49",
+   "label": "Emma Stone",
+   "detail": "American actress of La La Land",
+   "value": 2007,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Emma_Stone",
+   "fact": "Made her TV debut on In Search of the New Partridge Family"
+  },
+  {
+   "id": "filmdebut-50",
+   "label": "Ranbir Kapoor",
+   "detail": "Hindi film star of Animal",
+   "value": 2007,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Ranbir_Kapoor",
+   "fact": "Assisted on the film Black before his own first film, Saawariya"
+  },
+  {
+   "id": "filmdebut-51",
+   "label": "Yui Aragaki",
+   "detail": "Japanese actress, model and singer",
+   "value": 2007,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Yui_Aragaki",
+   "fact": "Often voted the most desired girlfriend in Oricon's yearly survey"
+  },
+  {
+   "id": "filmdebut-52",
+   "label": "Reza Rahadian",
+   "detail": "Indonesian actor of Habibie & Ainun",
+   "value": 2007,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Reza_Rahadian",
+   "fact": "Directed his first feature film, On Your Lap, in 2025"
+  },
+  {
+   "id": "filmdebut-53",
+   "label": "Jennifer Lawrence",
+   "detail": "American actress of The Hunger Games",
+   "value": 2008,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Jennifer_Lawrence",
+   "fact": "First acted at nine, in a church play based on the Book of Jonah"
+  },
+  {
+   "id": "filmdebut-54",
+   "label": "Chris Hemsworth",
+   "detail": "Australian actor, Thor in Marvel films",
+   "value": 2009,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Chris_Hemsworth",
+   "fact": "Played Kim Hyde on the soap Home and Away before Hollywood"
+  },
+  {
+   "id": "filmdebut-55",
+   "label": "Iko Uwais",
+   "detail": "Indonesian martial arts star of The Raid",
+   "value": 2009,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Iko_Uwais",
+   "fact": "Learned Minang tiger-style silat for his first film, Merantau"
+  },
+  {
+   "id": "filmdebut-56",
+   "label": "Kanna Hashimoto",
+   "detail": "Japanese actress and former idol singer",
+   "value": 2011,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Kanna_Hashimoto",
+   "fact": "Her screen debut was in Kore-eda's film I Wish"
+  },
+  {
+   "id": "filmdebut-57",
+   "label": "Suzu Hirose",
+   "detail": "Japanese actress and model",
+   "value": 2013,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Suzu_Hirose",
+   "fact": "Played the lead, Suzu Asano, in Our Little Sister"
+  },
+  {
+   "id": "filmdebut-58",
+   "label": "Timothée Chalamet",
+   "detail": "American actor of Dune and Wonka",
+   "value": 2014,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Timothée_Chalamet",
+   "fact": "Made his stage debut Off-Broadway in The Talls"
+  },
+  {
+   "id": "filmdebut-59",
+   "label": "Rashmika Mandanna",
+   "detail": "Indian actress of Pushpa",
+   "value": 2016,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Rashmika_Mandanna",
+   "fact": "Her first film, Kirik Party, was the year's top Kannada hit"
+  },
+  {
+   "id": "filmdebut-60",
+   "label": "Kim Tae-ri",
+   "detail": "South Korean actress of Mr. Sunshine",
+   "value": 2016,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 1,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Kim_Tae-ri",
+   "fact": "Was picked from 1,500 actresses for her first film, The Handmaiden"
+  }
+ ]
+}

@@ -121,7 +121,8 @@
     groundsau: ["grounds", "#15803D"], groundslatam: ["grounds", "#1E40AF"], clubsbr: ["clubsfounded", "#1E3A8A"],
     bigmac: ["price", "#854D0E"], chains: ["calories", "#E11D48"], spotifyfollowers: ["streams", "#3F6212"], spotifylisteners: ["streams", "#0D9488"],
     bandsformed: ["songs", "#581C87"], starsborn: ["birthdays", "#86198F"], oscarsfirst: ["boxoffice", "#881337"],
-    islandsid: ["islands", "#0369A1"], mountainseu: ["elevation", "#1D4ED8"], airportsin: ["airports", "#0369A1"], isro: ["space", "#1E1B4B"], statesin: ["area", "#A21CAF"]
+    islandsid: ["islands", "#0369A1"], mountainseu: ["elevation", "#1D4ED8"], airportsin: ["airports", "#0369A1"], isro: ["space", "#1E1B4B"], statesin: ["area", "#A21CAF"],
+    protein: ["calories", "#B45309"], firstsale: ["founded", "#BE123C"], intlgoals: ["worldcupgoals", "#166534"], whenhappened: ["inventions", "#1E3A8A"], dogs: ["weight", "#92400E"], filmdebut: ["birthdays", "#9D174D"], grammys: ["streams", "#7C2D12"]
   };
   Object.keys(LIKE).forEach((k) => {
     const [sib, col] = LIKE[k];

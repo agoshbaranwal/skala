@@ -76,21 +76,6 @@
    "fact": "Its very first branch opened in Sukabumi"
   },
   {
-   "id": "brandsid-5",
-   "label": "Jamu Iboe",
-   "detail": "Surabaya maker of herbal jamu",
-   "value": 1910,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 3
-   },
-   "source": "https://id.wikipedia.org/wiki/Jamu_Iboe",
-   "fact": "A mother and daughter founded it; the 4th generation runs it now"
-  },
-  {
    "id": "brandsid-6",
    "label": "Jamu Jago",
    "detail": "Maker of traditional herbal jamu",

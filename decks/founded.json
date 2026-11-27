@@ -351,20 +351,6 @@
    "as": "the British Museum"
   },
   {
-   "id": "founded-24",
-   "label": "Guinness",
-   "detail": "Dublin's famous stout brewery",
-   "value": 1759,
-   "source": "https://en.wikipedia.org/wiki/Guinness_Brewery",
-   "known": 1,
-   "kr": {
-    "in": 2,
-    "eu": 1,
-    "us": 1
-   },
-   "fact": "Arthur Guinness leased the brewery for £45 a year, for 9,000 years"
-  },
-  {
    "id": "founded-25",
    "label": "Hermitage Museum",
    "detail": "Art museum in St Petersburg's Winter Palace",

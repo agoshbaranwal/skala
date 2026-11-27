@@ -368,20 +368,6 @@
    "fact": "In 2011 there were about 19 billion chickens on Earth"
   },
   {
-   "id": "temperature-26",
-   "label": "Alcohol boils",
-   "detail": "Pure ethanol turns to vapour",
-   "value": 78,
-   "source": "https://en.wikipedia.org/wiki/Ethanol",
-   "known": 2,
-   "kr": {
-    "in": 2,
-    "eu": 2,
-    "us": 2
-   },
-   "fact": "More than 20% of cars in Brazil can run on pure ethanol"
-  },
-  {
    "id": "temperature-27",
    "label": "Espresso water",
    "detail": "Water leaving the machine onto the coffee",

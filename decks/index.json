@@ -821,6 +821,48 @@
    "name": "Champions League finals by year",
    "group": "Sport",
    "file": "uclfinals.json"
+  },
+  {
+   "id": "protein",
+   "name": "Protein",
+   "group": "Food and drink",
+   "file": "protein.json"
+  },
+  {
+   "id": "firstsale",
+   "name": "First on sale",
+   "group": "Food and drink",
+   "file": "firstsale.json"
+  },
+  {
+   "id": "intlgoals",
+   "name": "Goals for their country",
+   "group": "Sport",
+   "file": "intlgoals.json"
+  },
+  {
+   "id": "whenhappened",
+   "name": "When did it happen?",
+   "group": "History",
+   "file": "whenhappened.json"
+  },
+  {
+   "id": "dogs",
+   "name": "Dog breeds by weight",
+   "group": "Nature and science",
+   "file": "dogs.json"
+  },
+  {
+   "id": "filmdebut",
+   "name": "First film role",
+   "group": "Film and TV",
+   "file": "filmdebut.json"
+  },
+  {
+   "id": "grammys",
+   "name": "Grammy wins",
+   "group": "Music",
+   "file": "grammys.json"
   }
  ]
 }

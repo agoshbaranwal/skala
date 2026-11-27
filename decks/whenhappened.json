@@ -1,0 +1,1217 @@
+{
+ "id": "whenhappened",
+ "name": "When did it happen?",
+ "group": "History",
+ "property": "Happened",
+ "top": "Most recent",
+ "bottom": "Earliest",
+ "format": {
+  "kind": "year"
+ },
+ "scope": "The year it happened",
+ "added": "2026-11-27",
+ "since": "2026-12-01",
+ "cards": [
+  {
+   "id": "whenhappened-1",
+   "label": "US Declaration of Independence",
+   "detail": "Thirteen colonies break away from Britain",
+   "value": 1776,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence",
+   "fact": "Lincoln built his Gettysburg Address around it"
+  },
+  {
+   "id": "whenhappened-2",
+   "label": "Storming of the Bastille",
+   "detail": "Crowds in Paris seize a royal fortress",
+   "value": 1789,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Storming_of_the_Bastille",
+   "fact": "Only seven prisoners were inside when the crowd took it"
+  },
+  {
+   "id": "whenhappened-3",
+   "label": "Cry of Dolores",
+   "detail": "Miguel Hidalgo calls Mexico to rise for independence",
+   "value": 1810,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 2,
+    "au": 3,
+    "br": 3,
+    "latam": 1,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Grito_de_Dolores",
+   "fact": "Mexico's president repeats the cry every year from the palace balcony"
+  },
+  {
+   "id": "whenhappened-4",
+   "label": "Brazil declares independence",
+   "detail": "Prince Pedro breaks Brazil away from Portugal",
+   "value": 1822,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 1,
+    "latam": 2,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Independence_of_Brazil",
+   "fact": "Pedro was acclaimed Brazil's first emperor that same year"
+  },
+  {
+   "id": "whenhappened-5",
+   "label": "London Underground opens",
+   "detail": "The first stretch of the Tube starts running",
+   "value": 1863,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/London_Underground",
+   "fact": "It was the world's first underground passenger railway"
+  },
+  {
+   "id": "whenhappened-6",
+   "label": "Meiji Restoration",
+   "detail": "Power returns to Japan's emperor",
+   "value": 1868,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 2,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Meiji_Restoration",
+   "fact": "It set off Japan's rush to modernise along Western lines"
+  },
+  {
+   "id": "whenhappened-7",
+   "label": "Statue of Liberty unveiled",
+   "detail": "France's gift is dedicated in New York",
+   "value": 1886,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+   "fact": "Gustave Eiffel designed its inner metal frame"
+  },
+  {
+   "id": "whenhappened-8",
+   "label": "Eiffel Tower opens",
+   "detail": "Paris unveils its wrought-iron tower",
+   "value": 1889,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+   "fact": "It stayed the world's tallest structure for 41 years"
+  },
+  {
+   "id": "whenhappened-9",
+   "label": "First modern Olympic Games",
+   "detail": "Athens hosts the revived Games",
+   "value": 1896,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/1896_Summer_Olympics",
+   "fact": "Greek runner Spyridon Louis won the first marathon"
+  },
+  {
+   "id": "whenhappened-10",
+   "label": "Australia becomes one nation",
+   "detail": "Six colonies unite as the Commonwealth",
+   "value": 1901,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 1,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Federation_of_Australia",
+   "fact": "New Zealand and Fiji took part in early talks but stayed out"
+  },
+  {
+   "id": "whenhappened-11",
+   "label": "Wright brothers' first flight",
+   "detail": "First powered, controlled aeroplane flight",
+   "value": 1903,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Wright_Flyer",
+   "fact": "Their fourth flight that day covered 852 feet"
+  },
+  {
+   "id": "whenhappened-12",
+   "label": "Titanic's maiden voyage",
+   "detail": "White Star liner leaves Southampton",
+   "value": 1912,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Titanic",
+   "fact": "It was the largest ship afloat when it entered service"
+  },
+  {
+   "id": "whenhappened-13",
+   "label": "Tagore wins the Nobel Prize",
+   "detail": "Indian poet honoured for literature",
+   "value": 1913,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Rabindranath_Tagore",
+   "fact": "He wrote the national anthems of both India and Bangladesh"
+  },
+  {
+   "id": "whenhappened-14",
+   "label": "Panama Canal opens",
+   "detail": "Ships cross between the Atlantic and Pacific",
+   "value": 1914,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1,
+    "au": 2,
+    "br": 2,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Panama_Canal",
+   "fact": "Ships no longer had to sail around South America's tip"
+  },
+  {
+   "id": "whenhappened-15",
+   "label": "First World War ends",
+   "detail": "Germany and the Allies agree to stop fighting",
+   "value": 1918,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Armistice_of_11_November_1918",
+   "fact": "The armistice was signed in a railway carriage in a French forest"
+  },
+  {
+   "id": "whenhappened-16",
+   "label": "Tutankhamun's tomb is found",
+   "detail": "Egyptian boy-king's burial, found nearly intact",
+   "value": 1922,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Tomb_of_Tutankhamun",
+   "fact": "His mummy still rests inside the tomb today"
+  },
+  {
+   "id": "whenhappened-17",
+   "label": "Indonesia's Youth Pledge",
+   "detail": "Young people vow one homeland, nation and language",
+   "value": 1928,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Youth_Pledge",
+   "fact": "It helped define what it means to be Indonesian"
+  },
+  {
+   "id": "whenhappened-18",
+   "label": "Gandhi's Salt March",
+   "detail": "A walk to the sea against a British salt tax",
+   "value": 1930,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Salt_March",
+   "fact": "The marchers covered 387 km from Sabarmati Ashram to Dandi"
+  },
+  {
+   "id": "whenhappened-19",
+   "label": "First football World Cup",
+   "detail": "Thirteen teams meet in Uruguay",
+   "value": 1930,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 1,
+    "latam": 1,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
+   "fact": "Hosts Uruguay won the very first title"
+  },
+  {
+   "id": "whenhappened-20",
+   "label": "Christ the Redeemer completed",
+   "detail": "Rio's giant statue is finished on its peak",
+   "value": 1931,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)",
+   "fact": "Early designs showed it holding a globe and a cross"
+  },
+  {
+   "id": "whenhappened-21",
+   "label": "Sydney Harbour Bridge opens",
+   "detail": "Steel arch joins the two shores of Sydney",
+   "value": 1932,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "au": 1,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge",
+   "fact": "Locals call it the Coathanger"
+  },
+  {
+   "id": "whenhappened-22",
+   "label": "Golden Gate Bridge opens",
+   "detail": "San Francisco's red suspension bridge",
+   "value": 1937,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+   "fact": "It was the longest and tallest suspension bridge when it opened"
+  },
+  {
+   "id": "whenhappened-23",
+   "label": "Second World War ends",
+   "detail": "Fighting stops in Europe and Asia",
+   "value": 1945,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/World_War_II",
+   "fact": "Its end led to the founding of the United Nations"
+  },
+  {
+   "id": "whenhappened-24",
+   "label": "Indonesia proclaims independence",
+   "detail": "Sukarno and Hatta read the proclamation",
+   "value": 1945,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Proclamation_of_Indonesian_Independence",
+   "fact": "The Netherlands formally recognised this date only in 2023"
+  },
+  {
+   "id": "whenhappened-25",
+   "label": "India becomes independent",
+   "detail": "British rule over India comes to an end",
+   "value": 1947,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Independence_Day_(India)",
+   "fact": "The first Prime Minister raised the flag at Delhi's Red Fort"
+  },
+  {
+   "id": "whenhappened-26",
+   "label": "India becomes a republic",
+   "detail": "India's Constitution comes into force",
+   "value": 1950,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Republic_Day_(India)",
+   "fact": "The date honours a 1930 pledge for complete independence"
+  },
+  {
+   "id": "whenhappened-27",
+   "label": "Everest first climbed",
+   "detail": "Tenzing Norgay and Edmund Hillary reach the top",
+   "value": 1953,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/1953_British_Mount_Everest_expedition",
+   "fact": "The news reached London on Queen Elizabeth II's coronation day"
+  },
+  {
+   "id": "whenhappened-28",
+   "label": "Sputnik launched",
+   "detail": "The first artificial satellite",
+   "value": 1957,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Sputnik_1",
+   "fact": "Radio fans around the world could pick up its beeps"
+  },
+  {
+   "id": "whenhappened-29",
+   "label": "Tokyo Tower completed",
+   "detail": "Red-and-white lattice tower in Tokyo",
+   "value": 1958,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 2,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Tokyo_Tower",
+   "fact": "It stayed Japan's tallest tower until Tokyo Skytree opened"
+  },
+  {
+   "id": "whenhappened-30",
+   "label": "Brasília becomes the capital",
+   "detail": "Brazil moves its capital to a new inland city",
+   "value": 1960,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 1,
+    "latam": 2,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Bras%C3%ADlia",
+   "fact": "The city's plan is shaped like an aeroplane"
+  },
+  {
+   "id": "whenhappened-31",
+   "label": "First human in space",
+   "detail": "Yuri Gagarin orbits the Earth",
+   "value": 1961,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Vostok_1",
+   "fact": "The flight took 108 minutes from launch to landing"
+  },
+  {
+   "id": "whenhappened-32",
+   "label": "I Have a Dream speech",
+   "detail": "Martin Luther King Jr. speaks in Washington",
+   "value": 1963,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/I_Have_a_Dream",
+   "fact": "Singer Mahalia Jackson called out encouragement as he spoke"
+  },
+  {
+   "id": "whenhappened-33",
+   "label": "Shinkansen opens",
+   "detail": "Japan's bullet train starts between Tokyo and Osaka",
+   "value": 1964,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 1,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/T%C5%8Dkaid%C5%8D_Shinkansen",
+   "fact": "It was the world's first high-speed rail line"
+  },
+  {
+   "id": "whenhappened-34",
+   "label": "Mexico City Olympics",
+   "detail": "The Summer Games in Mexico's capital",
+   "value": 1968,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 1,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/1968_Summer_Olympics",
+   "fact": "The first Olympic Games held in Latin America"
+  },
+  {
+   "id": "whenhappened-35",
+   "label": "First Moon landing",
+   "detail": "Apollo 11's crew walks on the Moon",
+   "value": 1969,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Apollo_11",
+   "fact": "About a fifth of humanity watched the moonwalk live"
+  },
+  {
+   "id": "whenhappened-36",
+   "label": "Brazil wins its third World Cup",
+   "detail": "Pelé's Brazil lift the trophy in Mexico",
+   "value": 1970,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 3,
+    "au": 3,
+    "br": 1,
+    "latam": 2,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/1970_FIFA_World_Cup",
+   "fact": "The win let Brazil keep the Jules Rimet Trophy for good"
+  },
+  {
+   "id": "whenhappened-37",
+   "label": "Sydney Opera House opens",
+   "detail": "Jørn Utzon's harbourside landmark",
+   "value": 1973,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 2,
+    "latam": 2,
+    "jp": 1,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+   "fact": "Queen Elizabeth II opened it in person"
+  },
+  {
+   "id": "whenhappened-38",
+   "label": "Kapil Dev's India win World Cup",
+   "detail": "Cricket World Cup final at Lord's",
+   "value": 1983,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 3,
+    "au": 2,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/1983_Cricket_World_Cup_final",
+   "fact": "The West Indies had won both earlier tournaments"
+  },
+  {
+   "id": "whenhappened-39",
+   "label": "Maradona's World Cup win",
+   "detail": "Argentina lift the trophy in Mexico",
+   "value": 1986,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/1986_FIFA_World_Cup",
+   "fact": "The Mexican wave went global during this tournament"
+  },
+  {
+   "id": "whenhappened-40",
+   "label": "Seoul Olympics",
+   "detail": "South Korea hosts the Summer Games",
+   "value": 1988,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/1988_Summer_Olympics",
+   "fact": "They were the last Olympics of the Cold War era"
+  },
+  {
+   "id": "whenhappened-41",
+   "label": "Fall of the Berlin Wall",
+   "detail": "Germans cross freely between East and West",
+   "value": 1989,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall",
+   "fact": "A press announcement made too early opened the border"
+  },
+  {
+   "id": "whenhappened-42",
+   "label": "Nelson Mandela is freed",
+   "detail": "South Africa releases its most famous prisoner",
+   "value": 1990,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Nelson_Mandela",
+   "fact": "He went on to become South Africa's first Black head of state"
+  },
+  {
+   "id": "whenhappened-43",
+   "label": "Susi Susanti's Olympic gold",
+   "detail": "Indonesia's first gold medal at any Olympics",
+   "value": 1992,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Susi_Susanti",
+   "fact": "She was the first Olympic champion in women's badminton"
+  },
+  {
+   "id": "whenhappened-44",
+   "label": "Channel Tunnel opens",
+   "detail": "Rail tunnel links Britain and France",
+   "value": 1994,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 3,
+    "latam": 3,
+    "jp": 2,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/Channel_Tunnel",
+   "fact": "It has the longest undersea section of any tunnel"
+  },
+  {
+   "id": "whenhappened-45",
+   "label": "Sydney Olympics",
+   "detail": "Australia hosts the Summer Games",
+   "value": 2000,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "au": 1,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2000_Summer_Olympics",
+   "fact": "Australia's second Summer Games, after Melbourne"
+  },
+  {
+   "id": "whenhappened-46",
+   "label": "Euro notes and coins arrive",
+   "detail": "Europe starts paying in euro cash",
+   "value": 2002,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Euro_banknotes",
+   "fact": "Euro notes are printed on pure cotton paper"
+  },
+  {
+   "id": "whenhappened-47",
+   "label": "World Cup in Korea and Japan",
+   "detail": "The first World Cup held in Asia",
+   "value": 2002,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 1,
+    "latam": 2,
+    "jp": 1,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup",
+   "fact": "Turkey scored the fastest goal in World Cup history here"
+  },
+  {
+   "id": "whenhappened-48",
+   "label": "First iPhone goes on sale",
+   "detail": "Apple's touchscreen phone reaches shops",
+   "value": 2007,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+   "fact": "It did away with the stylus: fingers worked the screen"
+  },
+  {
+   "id": "whenhappened-49",
+   "label": "Burj Khalifa opens",
+   "detail": "Dubai's record-breaking skyscraper",
+   "value": 2010,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2,
+    "au": 1,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "fact": "Some of its steel came from a demolished East Berlin palace"
+  },
+  {
+   "id": "whenhappened-50",
+   "label": "Dhoni's India win World Cup",
+   "detail": "Cricket World Cup final in Mumbai",
+   "value": 2011,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 3,
+    "au": 2,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2011_Cricket_World_Cup_final",
+   "fact": "India were the first hosts to win the final at home"
+  },
+  {
+   "id": "whenhappened-51",
+   "label": "Gangnam Style comes out",
+   "detail": "PSY's horse-dance hit from Seoul",
+   "value": 2012,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/Gangnam_Style",
+   "fact": "The first YouTube video to pass one billion views"
+  },
+  {
+   "id": "whenhappened-52",
+   "label": "Rio Olympics",
+   "detail": "Rio de Janeiro hosts the Summer Games",
+   "value": 2016,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2016_Summer_Olympics",
+   "fact": "The first Olympic Games held in South America"
+  },
+  {
+   "id": "whenhappened-53",
+   "label": "PyeongChang Winter Olympics",
+   "detail": "South Korea hosts the Winter Games",
+   "value": 2018,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 2,
+    "kr": 1,
+    "id": 3
+   },
+   "source": "https://en.wikipedia.org/wiki/2018_Winter_Olympics",
+   "fact": "North and South Korea marched together at the opening"
+  },
+  {
+   "id": "whenhappened-54",
+   "label": "Jakarta–Palembang Asian Games",
+   "detail": "Indonesia hosts Asia's biggest sports event",
+   "value": 2018,
+   "known": 3,
+   "kr": {
+    "in": 2,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 2,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2018_Asian_Games",
+   "fact": "The first Summer Asian Games shared by two cities"
+  },
+  {
+   "id": "whenhappened-55",
+   "label": "First photo of a black hole",
+   "detail": "Astronomers show the black hole in galaxy M87",
+   "value": 2019,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Event_Horizon_Telescope",
+   "fact": "Charles Messier first catalogued the galaxy in 1781",
+   "factSource": "https://en.wikipedia.org/wiki/Messier_87"
+  },
+  {
+   "id": "whenhappened-56",
+   "label": "Parasite wins Best Picture",
+   "detail": "Bong Joon Ho's film tops the Oscars",
+   "value": 2020,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 1,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 2,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/92nd_Academy_Awards",
+   "fact": "The first film not in English to win Best Picture"
+  },
+  {
+   "id": "whenhappened-57",
+   "label": "Tokyo's second Summer Games",
+   "detail": "Japan's capital hosts the Olympics again",
+   "value": 2021,
+   "known": 2,
+   "kr": {
+    "in": 2,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 1,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/2020_Summer_Olympics",
+   "fact": "The only Olympics held without spectators"
+  },
+  {
+   "id": "whenhappened-58",
+   "label": "Messi's World Cup win",
+   "detail": "Argentina beat France in the final in Qatar",
+   "value": 2022,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+   "fact": "Messi won his second Golden Ball at this tournament"
+  },
+  {
+   "id": "whenhappened-59",
+   "label": "Chandrayaan-3 lands on the Moon",
+   "detail": "Indian lander touches down near the south pole",
+   "value": 2023,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 3,
+    "latam": 3,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://en.wikipedia.org/wiki/Chandrayaan-3",
+   "fact": "ISRO became the fourth space agency to land on the Moon"
+  },
+  {
+   "id": "whenhappened-60",
+   "label": "Paris's third Olympics",
+   "detail": "France's capital hosts the Summer Games",
+   "value": 2024,
+   "known": 1,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 1
+   },
+   "source": "https://en.wikipedia.org/wiki/2024_Summer_Olympics",
+   "fact": "Breaking made its Olympic debut at these Games"
+  }
+ ]
+}

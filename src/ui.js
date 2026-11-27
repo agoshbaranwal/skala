@@ -1389,7 +1389,14 @@
     groundsau: { q: "Which is bigger?", than: "Bigger than", more: "bigger" }, groundslatam: { q: "Which is bigger?", than: "Bigger than", more: "bigger" }, islandsid: { q: "Which is larger?", than: "Larger than", more: "larger" }, statesin: { q: "Which is larger?", than: "Larger than", more: "larger" }, mountainseu: { q: "Which is higher up?", than: "Higher than", more: "higher" }, airportsin: { q: "Which is busier?", than: "Busier than", more: "busier" },
     pricesgb: { q: "Which costs more?", than: "Pricier than", more: "pricier" }, tallin: { q: "Which is taller?", than: "Taller than", more: "taller" },
     hillstations: { q: "Which is higher up?", than: "Higher than", more: "higher" }, trains: { q: "Which is farther?", than: "Farther than", more: "farther" },
-    tvepisodes: { q: "Which has more episodes?", than: "More episodes than", the: "episodes" }, wickets: { q: "Who took more wickets?", than: "More wickets than", the: "wickets" }
+    tvepisodes: { q: "Which has more episodes?", than: "More episodes than", the: "episodes" }, wickets: { q: "Who took more wickets?", than: "More wickets than", the: "wickets" },
+    protein: { q: "Which has more protein?", than: "More protein than", the: "protein" },
+    firstsale: { q: "Which is newer?", than: "Newer than" },
+    intlgoals: { q: "Who scored more goals?", than: "More goals than", the: "goals" },
+    whenhappened: { q: "Which happened later?", than: "Happened later than" },
+    dogs: { q: "Which is heavier?", than: "Heavier than", more: "heavier" },
+    filmdebut: { q: "Who debuted later?", than: "Debuted later than" },
+    grammys: { q: "Who won more Grammys?", than: "More Grammys than", the: "Grammys" },
   };
   // By subject, people-first (his pick, 10 Nov 2026: subject tabs under Play, the full list below grouped the same way).
   const GROUP_ORDER = ["Sport", "Film and TV", "Music", "Games", "Celebrities", "World", "History", "Nature and science", "Food and drink", "Everyday things"]; // i18n-keys

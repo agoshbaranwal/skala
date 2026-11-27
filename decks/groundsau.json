@@ -276,21 +276,6 @@
    "fact": "A venue of the 2018 Commonwealth Games on the Gold Coast"
   },
   {
-   "id": "groundsau-18",
-   "label": "Rotorua International Stadium",
-   "detail": "Rugby ground in Rotorua, New Zealand",
-   "value": 26000,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3
-   },
-   "source": "https://www.austadiums.com/stadiums/rotorua-international-stadium",
-   "fact": "Hosted the NRL All Stars game in February 2023"
-  },
-  {
    "id": "groundsau-19",
    "label": "Queensland Country Bank Stadium",
    "detail": "Townsville stadium, home of the Cowboys",
@@ -501,21 +486,6 @@
    "fact": "Hosts the Prime Minister's XI cricket match"
   },
   {
-   "id": "groundsau-33",
-   "label": "Hands Oval",
-   "detail": "Football oval in Bunbury, Western Australia",
-   "value": 14350,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3
-   },
-   "source": "https://www.austadiums.com/stadiums/hands-oval",
-   "fact": "North Melbourne takes AFL home games here, far from Victoria"
-  },
-  {
    "id": "groundsau-34",
    "label": "Glenelg Oval",
    "detail": "Glenelg's SANFL ground, now Stratarama Stadium",
@@ -546,21 +516,6 @@
    "fact": "Richmond played the Gold Coast Suns here in a 2013 AFL game"
   },
   {
-   "id": "groundsau-36",
-   "label": "Carrington Park",
-   "detail": "Bathurst's rugby league ground",
-   "value": 13000,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3
-   },
-   "source": "https://www.austadiums.com/stadiums/carrington-park",
-   "fact": "Penrith played Cronulla here in an NRL match in March 2026"
-  },
-  {
    "id": "groundsau-37",
    "label": "Arena Joondalup",
    "detail": "Sports ground in Perth's northern suburbs",
@@ -589,21 +544,6 @@
    },
    "source": "https://www.austadiums.com/stadiums/tio-stadium",
    "fact": "A record 17,500 saw Carlton play here in a 2003 pre-season game"
-  },
-  {
-   "id": "groundsau-39",
-   "label": "BB Print Stadium",
-   "detail": "Mackay's rugby league stadium",
-   "value": 12000,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3
-   },
-   "source": "https://www.austadiums.com/stadiums/stadium-mackay",
-   "fact": "Opened in 2011 under the name Stadium Mackay"
   },
   {
    "id": "groundsau-40",
@@ -696,21 +636,6 @@
    "fact": "Wellington Phoenix played an A-League game here in 2015"
   },
   {
-   "id": "groundsau-46",
-   "label": "Salter Oval",
-   "detail": "Bundaberg's rugby league and cricket ground",
-   "value": 8500,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3
-   },
-   "source": "https://www.austadiums.com/stadiums/salter-oval",
-   "fact": "The Bulldogs played the Cowboys here in an NRL game in 2022"
-  },
-  {
    "id": "groundsau-47",
    "label": "Victoria Park",
    "detail": "Collingwood's old home ground in Melbourne",
@@ -799,21 +724,6 @@
    },
    "source": "https://www.austadiums.com/stadiums/university-oval",
    "fact": "Hosted New Zealand against Scotland at the 2015 Cricket World Cup"
-  },
-  {
-   "id": "groundsau-53",
-   "label": "Inglewood Stadium",
-   "detail": "Football ground in Perth's inner north-east",
-   "value": 5536,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3
-   },
-   "source": "https://www.austadiums.com/stadiums/inglewood-stadium",
-   "fact": "It was once called Kiev Sports Ground"
   },
   {
    "id": "groundsau-54",
@@ -906,22 +816,6 @@
    },
    "source": "https://www.austadiums.com/stadiums/arden-street-oval",
    "fact": "A record 35,116 saw North Melbourne play Carlton here in 1949"
-  },
-  {
-   "id": "groundsau-60",
-   "label": "DXC Arena",
-   "detail": "Marrara Cricket Ground in Darwin",
-   "value": 3000,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3
-   },
-   "source": "https://www.austadiums.com/stadiums/marrara-cricket-ground",
-   "fact": "Pakistan Shaheens and a Bangladesh side played first-class games here in 2024",
-   "factSource": "https://en.wikipedia.org/wiki/Marrara_Cricket_Ground"
   }
  ]
 }

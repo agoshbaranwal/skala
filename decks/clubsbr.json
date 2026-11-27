@@ -548,36 +548,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Clube_Goianiense"
   },
   {
-   "id": "clubsbr-36",
-   "label": "Itabaiana",
-   "detail": "Club from the interior of Sergipe",
-   "value": 1938,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "br": 3
-   },
-   "source": "https://pt.wikipedia.org/wiki/Associa%C3%A7%C3%A3o_Ol%C3%ADmpica_de_Itabaiana",
-   "fact": "The only Sergipe club to win a regional cup, the 1971 Copa do Nordeste"
-  },
-  {
-   "id": "clubsbr-37",
-   "label": "Marília",
-   "detail": "Club from Marília, São Paulo state",
-   "value": 1942,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "br": 3
-   },
-   "source": "https://pt.wikipedia.org/wiki/Mar%C3%ADlia_Atl%C3%A9tico_Clube",
-   "fact": "A popular vote chose a tiger as its mascot"
-  },
-  {
    "id": "clubsbr-38",
    "label": "Goiás",
    "detail": "Goiânia's green club",
@@ -621,21 +591,6 @@
    },
    "source": "https://en.wikipedia.org/wiki/Associa%C3%A7%C3%A3o_Ferrovi%C3%A1ria_de_Esportes",
    "fact": "Its best finish in the São Paulo state league was third, in 1959"
-  },
-  {
-   "id": "clubsbr-41",
-   "label": "Floresta",
-   "detail": "Fortaleza club in green and white",
-   "value": 1954,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "br": 3
-   },
-   "source": "https://pt.wikipedia.org/wiki/Floresta_Esporte_Clube",
-   "fact": "It finished runner-up in Série D in 2020"
   },
   {
    "id": "clubsbr-42",
@@ -893,36 +848,6 @@
    },
    "source": "https://pt.wikipedia.org/wiki/Manaus_Futebol_Clube",
    "fact": "It has won the Amazonas state title six times"
-  },
-  {
-   "id": "clubsbr-59",
-   "label": "Retrô",
-   "detail": "Club from Camaragibe, Pernambuco",
-   "value": 2016,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "br": 3
-   },
-   "source": "https://pt.wikipedia.org/wiki/Retr%C3%B4_Futebol_Clube_Brasil",
-   "fact": "It won Série D in 2024, its first national title"
-  },
-  {
-   "id": "clubsbr-60",
-   "label": "Amazonas FC",
-   "detail": "Manaus club in black and gold, with a jaguar mascot",
-   "value": 2019,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "br": 3
-   },
-   "source": "https://pt.wikipedia.org/wiki/Amazonas_Futebol_Clube",
-   "fact": "It won Série C in 2023, its first national title"
   }
  ]
 }

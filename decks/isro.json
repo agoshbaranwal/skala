@@ -32,21 +32,6 @@
    "calc": "Nike Apache launched 21 November 1963"
   },
   {
-   "id": "isro-2",
-   "label": "Rohini RH-75",
-   "detail": "The first sounding rocket designed in India",
-   "value": 1967,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/w/index.php?title=Rohini_(rocket_family)&oldid=1387747806",
-   "fact": "It weighed just 32 kg and flew 15 times in under a year",
-   "calc": "first launch 20 November 1967 (table)"
-  },
-  {
    "id": "isro-3",
    "label": "First rocket from Sriharikota",
    "detail": "A small rocket opens the island launch site",
@@ -151,34 +136,6 @@
    "calc": "Soyuz T-11 launched 3 April 1984"
   },
   {
-   "id": "isro-10",
-   "label": "IRS-1A",
-   "detail": "First of India's own remote-sensing satellites",
-   "value": 1988,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/w/index.php?title=IRS-1A&oldid=1362503428",
-   "fact": "It went up from Baikonur on a Soviet rocket"
-  },
-  {
-   "id": "isro-11",
-   "label": "INSAT-2A",
-   "detail": "First INSAT weather and TV satellite built in India",
-   "value": 1992,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/w/index.php?title=INSAT-2A&oldid=1354113112",
-   "fact": "A European Ariane 4 launched it from French Guiana"
-  },
-  {
    "id": "isro-12",
    "label": "First successful PSLV flight",
    "detail": "ISRO's workhorse rocket reaches orbit",
@@ -195,35 +152,6 @@
    "calc": "PSLV-D2 with IRS-P2, 15 October 1994; the maiden flight before it failed"
   },
   {
-   "id": "isro-13",
-   "label": "IRS-1D",
-   "detail": "Satellite on the PSLV's first working flight",
-   "value": 1997,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/w/index.php?title=IRS-1D&oldid=1326316938",
-   "fact": "The PSLV that carried it stood over 44 metres tall",
-   "calc": "PSLV-C1, 29 September 1997"
-  },
-  {
-   "id": "isro-14",
-   "label": "Oceansat-1",
-   "detail": "India's first satellite built mainly to study the sea",
-   "value": 1999,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/w/index.php?title=Oceansat-1&oldid=1360962647",
-   "fact": "A Korean and a German satellite rode up on the same rocket"
-  },
-  {
    "id": "isro-15",
    "label": "Kalpana-1",
    "detail": "ISRO's first satellite built just for the weather",
@@ -238,21 +166,6 @@
    "fact": "It was renamed to honour Indian-born astronaut Kalpana Chawla"
   },
   {
-   "id": "isro-16",
-   "label": "Resourcesat-1",
-   "detail": "Remote-sensing satellite with three cameras",
-   "value": 2003,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/w/index.php?title=Resourcesat-1&oldid=1326582362",
-   "fact": "Its sharpest camera could make out details 5.8 m across",
-   "calc": "launched 17 October 2003"
-  },
-  {
    "id": "isro-17",
    "label": "EDUSAT",
    "detail": "Satellite that beamed lessons to classrooms",
@@ -265,21 +178,6 @@
    },
    "source": "https://en.wikipedia.org/w/index.php?title=GSAT-3&oldid=1188327451",
    "fact": "It was the first Indian satellite made only for education"
-  },
-  {
-   "id": "isro-18",
-   "label": "Cartosat-1",
-   "detail": "Map-making satellite that sees in 3D",
-   "value": 2005,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "source": "https://en.wikipedia.org/w/index.php?title=Cartosat-1&oldid=1361025583",
-   "fact": "It made the first launch from Sriharikota's second launch pad",
-   "factSource": "https://en.wikipedia.org/w/index.php?title=Satish_Dhawan_Space_Centre&oldid=1382951964"
   },
   {
    "id": "isro-19",

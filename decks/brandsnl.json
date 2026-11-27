@@ -377,21 +377,6 @@
    "fact": "It was once the top Dutch maker of bikes and mopeds"
   },
   {
-   "id": "brandsnl-25",
-   "label": "Lannoo",
-   "detail": "Flemish book publisher",
-   "value": 1909,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "nl": 3
-   },
-   "source": "https://en.wikipedia.org/wiki/Lannoo",
-   "fact": "Its Dutch branch is called LannooMeulenhoff"
-  },
-  {
    "id": "brandsnl-26",
    "label": "Leonidas",
    "detail": "Belgian chocolate shops",
@@ -555,21 +540,6 @@
    },
    "source": "https://en.wikipedia.org/wiki/Nederlandse_Spoorwegen",
    "fact": "It runs about 4,800 trains a day"
-  },
-  {
-   "id": "brandsnl-37",
-   "label": "Le Lombard",
-   "detail": "Belgian comics publisher",
-   "value": 1946,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "nl": 3
-   },
-   "source": "https://en.wikipedia.org/wiki/Le_Lombard",
-   "fact": "It was set up when Tintin magazine was launched"
   },
   {
    "id": "brandsnl-38",

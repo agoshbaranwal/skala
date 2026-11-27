@@ -446,20 +446,6 @@
    "fact": "Gave up his US citizenship before Facebook went public; he lives in Singapore"
   },
   {
-   "id": "networth-42",
-   "label": "Alain Wertheimer",
-   "detail": "French co-owner of Chanel",
-   "value": 39400000000,
-   "source": "https://www.forbes.com/profile/alain-wertheimer/",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "His grandfather founded Chanel together with Coco Chanel herself"
-  },
-  {
    "id": "networth-86",
    "label": "Li Ka-shing",
    "detail": "Hong Kong tycoon behind CK Hutchison",
@@ -472,20 +458,6 @@
     "us": 3
    },
    "fact": "Nicknamed Superman, he started a plastics firm in 1950, at 21, with $6,500"
-  },
-  {
-   "id": "networth-87",
-   "label": "Giovanni Ferrero",
-   "detail": "Italian head of Nutella maker Ferrero",
-   "value": 45300000000,
-   "source": "https://www.forbes.com/profile/giovanni-ferrero/",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 3
-   },
-   "fact": "Besides Nutella, his family firm makes Kinder and Tic Tac, and now Corn Flakes"
   },
   {
    "id": "networth-88",
@@ -529,20 +501,6 @@
    },
    "fact": "Aims to make Uniqlo's owner the world's largest clothing retailer",
    "calc": "Forbes lists this fortune as Tadashi Yanai & family"
-  },
-  {
-   "id": "networth-91",
-   "label": "Zhang Yiming",
-   "detail": "Chinese founder of TikTok owner ByteDance",
-   "value": 84000000000,
-   "source": "https://www.forbes.com/profile/zhang-yiming/",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "His firm ByteDance also makes China's most popular AI assistant app, Doubao"
   },
   {
    "id": "networth-92",
@@ -766,20 +724,6 @@
    "fact": "Africa's richest person; his cement company works in 10 African countries"
   },
   {
-   "id": "networth-107",
-   "label": "Colin Huang",
-   "detail": "Chinese founder of Pinduoduo, owner of Temu",
-   "value": 30800000000,
-   "source": "https://www.forbes.com/profile/colin-zheng-huang/",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "Interned at Microsoft and worked at Google before he founded his own firms"
-  },
-  {
    "id": "networth-108",
    "label": "Shiv Nadar",
    "detail": "Indian founder of the tech firm HCL",
@@ -886,36 +830,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Anand_Mahindra"
   },
   {
-   "id": "networth-115",
-   "label": "Falguni Nayar",
-   "detail": "Founder of Indian beauty retailer Nykaa",
-   "value": 5900000000,
-   "source": "https://www.forbes.com/profile/falguni-nayar/",
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "Left her banking job in 2012 and started Nykaa with $2 million of her own",
-   "factSource": "https://en.wikipedia.org/wiki/Falguni_Nayar"
-  },
-  {
-   "id": "networth-116",
-   "label": "Nithin Kamath",
-   "detail": "Co-founder of Indian trading app Zerodha",
-   "value": 4900000000,
-   "source": "https://www.forbes.com/profile/nithin-kamath/",
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "Started Zerodha with his brother Nikhil in 2010, charging ₹20 a trade",
-   "factSource": "https://en.wikipedia.org/wiki/Nithin_Kamath"
-  },
-  {
    "id": "networth-117",
    "label": "Kiran Mazumdar-Shaw",
    "detail": "Founder of Indian drug maker Biocon",
@@ -929,21 +843,6 @@
    },
    "fact": "Started Biocon in 1978 in the garage of a rented house, with ₹10,000",
    "factSource": "https://en.wikipedia.org/wiki/Kiran_Mazumdar-Shaw"
-  },
-  {
-   "id": "networth-118",
-   "label": "Deepinder Goyal",
-   "detail": "Founder of Indian food delivery app Zomato",
-   "value": 2100000000,
-   "source": "https://www.forbes.com/profile/deepinder-goyal/",
-   "known": 3,
-   "kr": {
-    "in": 2,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "Started Zomato in 2008 as FoodieBay, a website listing restaurants",
-   "factSource": "https://en.wikipedia.org/wiki/Deepinder_Goyal"
   },
   {
    "id": "networth-119",
@@ -976,21 +875,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Paul_McCartney"
   },
   {
-   "id": "networth-121",
-   "label": "Dieter Schwarz",
-   "detail": "German owner of supermarket chain Lidl",
-   "value": 61600000000,
-   "source": "https://www.forbes.com/profile/dieter-schwarz/",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "Gives no interviews, and very few photos of him are known",
-   "factSource": "https://en.wikipedia.org/wiki/Dieter_Schwarz"
-  },
-  {
    "id": "networth-122",
    "label": "Amancio Ortega",
    "detail": "Spanish founder of the Zara fashion chain",
@@ -1004,37 +888,6 @@
    },
    "fact": "Opened the first Zara shop in 1975 with his wife Rosalía Mera",
    "factSource": "https://en.wikipedia.org/wiki/Amancio_Ortega"
-  },
-  {
-   "id": "networth-123",
-   "label": "Françoise Bettencourt Meyers",
-   "detail": "French heiress to L'Oréal",
-   "value": 102100000000,
-   "source": "https://www.forbes.com/profile/francoise-bettencourt-meyers/",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "The first woman worth over $100 billion; her grandfather founded L'Oréal",
-   "factSource": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Bettencourt_Meyers",
-   "calc": "Forbes lists this fortune as Francoise Bettencourt Meyers & family"
-  },
-  {
-   "id": "networth-124",
-   "label": "Mark Mateschitz",
-   "detail": "Austrian who owns 49% of Red Bull",
-   "value": 42500000000,
-   "source": "https://www.forbes.com/profile/mark-mateschitz/",
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3
-   },
-   "fact": "In 2025 he bought Bernie Ecclestone's collection of Formula One cars",
-   "factSource": "https://en.wikipedia.org/wiki/Mark_Mateschitz"
   }
  ]
 }

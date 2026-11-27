@@ -371,22 +371,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Biak"
   },
   {
-   "id": "islandsid-23",
-   "label": "Obi",
-   "detail": "Island south of Halmahera",
-   "value": 2480,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 3
-   },
-   "source": "https://data-gis.unep-wcmc.org/server/rest/services/Global_Islands/FeatureServer/2/query?where=usgs_isid%3D319006&outFields=name_usgso%2Cname_wcmci%2Cislandarea&returnGeometry=false&f=pjson",
-   "fact": "The Obi birdwing butterfly is named after the island and lives only here",
-   "factSource": "https://en.wikipedia.org/wiki/Obi_Island"
-  },
-  {
    "id": "islandsid-24",
    "label": "Morotai",
    "detail": "Island at the northern tip of Maluku",
@@ -595,22 +579,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Lingga_Island"
   },
   {
-   "id": "islandsid-37",
-   "label": "Karakelang",
-   "detail": "Main island of the Talaud Islands",
-   "value": 809.58,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 3
-   },
-   "source": "https://data-gis.unep-wcmc.org/server/rest/services/Global_Islands/FeatureServer/2/query?where=usgs_isid%3D319164&outFields=name_usgso%2Cname_wcmci%2Cislandarea&returnGeometry=false&f=pjson",
-   "fact": "Its largest town, Melonguane, is the seat of the Talaud Islands Regency",
-   "factSource": "https://en.wikipedia.org/wiki/Karakelong"
-  },
-  {
    "id": "islandsid-38",
    "label": "Ambon",
    "detail": "Spice island and home of Maluku's capital",
@@ -755,22 +723,6 @@
    "factSource": "https://en.wikipedia.org/wiki/Moyo_Island"
   },
   {
-   "id": "islandsid-47",
-   "label": "Numfor",
-   "detail": "Coral-ringed island west of Biak",
-   "value": 330.57,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 3
-   },
-   "source": "https://data-gis.unep-wcmc.org/server/rest/services/Global_Islands/FeatureServer/2/query?where=usgs_isid%3D319428&outFields=name_usgso%2Cname_wcmci%2Cislandarea&returnGeometry=false&f=pjson",
-   "fact": "A Spanish navigator first sighted it in 1528",
-   "factSource": "https://en.wikipedia.org/wiki/Numfor"
-  },
-  {
    "id": "islandsid-48",
    "label": "Komodo",
    "detail": "Island in Komodo National Park, west of Flores",
@@ -897,22 +849,6 @@
    "source": "https://data-gis.unep-wcmc.org/server/rest/services/Global_Islands/FeatureServer/2/query?where=usgs_isid%3D323539&outFields=name_usgso%2Cname_wcmci%2Cislandarea&returnGeometry=false&f=pjson",
    "fact": "Francis Drake called in 1579 but took few cloves; his ship was full of gold",
    "factSource": "https://en.wikipedia.org/wiki/Ternate"
-  },
-  {
-   "id": "islandsid-56",
-   "label": "Kisar",
-   "detail": "Small island north-east of Timor",
-   "value": 81.94,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "id": 3
-   },
-   "source": "https://data-gis.unep-wcmc.org/server/rest/services/Global_Islands/FeatureServer/2/query?where=usgs_isid%3D322708&outFields=name_usgso%2Cname_wcmci%2Cislandarea&returnGeometry=false&f=pjson",
-   "fact": "Its name comes from a local word for white sand",
-   "factSource": "https://en.wikipedia.org/wiki/Kisar"
   },
   {
    "id": "islandsid-57",

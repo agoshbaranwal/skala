@@ -61,21 +61,6 @@
    "fact": "It grew from Daehan Cheon-il Bank and took the name Woori in 2002"
   },
   {
-   "id": "brandskr-4",
-   "label": "Kyungbang",
-   "detail": "Textile maker that runs Times Square in Yeongdeungpo",
-   "value": 1919,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "kr": 3
-   },
-   "source": "https://ko.wikipedia.org/wiki/%EA%B2%BD%EB%B0%A9",
-   "fact": "Kim Seong-su raised its capital with a 'one person, one share' drive"
-  },
-  {
    "id": "brandskr-5",
    "label": "The Chosun Ilbo",
    "detail": "National daily newspaper from Seoul",
