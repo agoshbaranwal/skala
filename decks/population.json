@@ -919,7 +919,7 @@
   {
    "id": "population-72",
    "label": "New York City",
-   "detail": "America's biggest city",
+   "detail": "The five boroughs and beyond",
    "value": 13920148,
    "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
    "known": 1,
@@ -949,7 +949,7 @@
   {
    "id": "population-74",
    "label": "Los Angeles",
-   "detail": "California's biggest city",
+   "detail": "Hollywood's city",
    "value": 12740420,
    "source": "https://en.wikipedia.org/wiki/List_of_largest_cities",
    "known": 1,

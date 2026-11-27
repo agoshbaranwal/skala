@@ -412,7 +412,7 @@
   {
    "id": "distance-27",
    "label": "Danyang–Kunshan Grand Bridge",
-   "detail": "Rail viaduct in China, longest bridge",
+   "detail": "Rail viaduct in China",
    "value": 164.8,
    "source": "https://en.wikipedia.org/wiki/Danyang%E2%80%93Kunshan_Grand_Bridge",
    "known": 3,
@@ -633,7 +633,7 @@
   {
    "id": "distance-41",
    "label": "Nile",
-   "detail": "Africa's longest river",
+   "detail": "Flows north through Egypt",
    "value": 6650,
    "source": "https://en.wikipedia.org/wiki/List_of_rivers_by_length",
    "known": 1,

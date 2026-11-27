@@ -231,7 +231,7 @@
   {
    "id": "speed-20",
    "label": "Ostrich",
-   "detail": "Fastest animal on two legs",
+   "detail": "Big flightless bird of Africa",
    "value": 70,
    "source": "https://en.wikipedia.org/wiki/Common_ostrich",
    "known": 1,
@@ -292,7 +292,7 @@
   {
    "id": "speed-24",
    "label": "Cheetah",
-   "detail": "Fastest land animal, reliably measured",
+   "detail": "Spotted cat of the African plains",
    "value": 104,
    "source": "https://en.wikipedia.org/wiki/Cheetah",
    "known": 1,

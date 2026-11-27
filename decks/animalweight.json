@@ -800,7 +800,7 @@
   {
    "id": "animalweight-53",
    "label": "Ostrich",
-   "detail": "The largest bird, and it cannot fly",
+   "detail": "Flightless bird of the African plains",
    "value": 111.0,
    "known": 1,
    "kr": {
@@ -832,7 +832,7 @@
   {
    "id": "animalweight-50",
    "label": "Western gorilla",
-   "detail": "Largest living primate, a gentle forest ape",
+   "detail": "Gentle ape of central African forests",
    "value": 139.842,
    "known": 1,
    "kr": {
@@ -912,7 +912,7 @@
   {
    "id": "animalweight-57",
    "label": "Moose",
-   "detail": "The world's largest deer, with wide antlers",
+   "detail": "Deer of northern forests, with wide antlers",
    "value": 386.0,
    "known": 1,
    "kr": {
@@ -1088,7 +1088,7 @@
   {
    "id": "animalweight-68",
    "label": "African elephant",
-   "detail": "The largest animal that lives on land",
+   "detail": "Big-eared giant of the savanna",
    "value": 4800.0,
    "known": 1,
    "kr": {
@@ -1136,7 +1136,7 @@
   {
    "id": "animalweight-71",
    "label": "Blue whale",
-   "detail": "The largest animal ever known",
+   "detail": "Ocean giant that eats tiny krill",
    "value": 136000.0,
    "known": 1,
    "kr": {

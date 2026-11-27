@@ -279,7 +279,7 @@
   {
    "id": "height-21",
    "label": "Hyperion",
-   "detail": "Californian coast redwood, the tallest known tree",
+   "detail": "Californian coast redwood",
    "value": 116,
    "source": "https://en.wikipedia.org/wiki/Hyperion_(tree)",
    "known": 3,
@@ -709,7 +709,7 @@
   {
    "id": "height-53",
    "label": "Mont Blanc",
-   "detail": "The highest mountain in the Alps",
+   "detail": "Snowy giant above Chamonix",
    "value": 4806,
    "source": "https://en.wikipedia.org/wiki/Mont_Blanc",
    "known": 2,
@@ -793,7 +793,7 @@
   {
    "id": "height-60",
    "label": "Mount Everest",
-   "detail": "On the Nepal-China border, the world's highest",
+   "detail": "On the Nepal-China border",
    "value": 8849,
    "source": "https://en.wikipedia.org/wiki/Mount_Everest",
    "known": 1,
@@ -837,7 +837,7 @@
   {
    "id": "height-63",
    "label": "Burj Khalifa",
-   "detail": "Skyscraper in Dubai, the world's tallest building",
+   "detail": "Skyscraper in Dubai",
    "value": 829.8,
    "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
    "known": 1,
@@ -867,7 +867,7 @@
   {
    "id": "height-65",
    "label": "Aconcagua",
-   "detail": "Argentine peak, the highest outside Asia",
+   "detail": "Argentine peak in the Andes",
    "value": 6967,
    "source": "https://en.wikipedia.org/wiki/Aconcagua",
    "known": 2,

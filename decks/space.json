@@ -1,6 +1,6 @@
 {
  "id": "space",
- "name": "Size of planets and stars",
+ "name": "Sizes in space",
  "group": "Nature and science",
  "property": "Width",
  "top": "Widest",
@@ -31,7 +31,7 @@
   {
    "id": "space-2",
    "label": "Jupiter",
-   "detail": "The biggest planet",
+   "detail": "The gas giant with the Great Red Spot",
    "value": 139772,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 1,
@@ -166,7 +166,7 @@
   {
    "id": "space-11",
    "label": "Titan",
-   "detail": "Saturn's largest moon, with thick orange haze",
+   "detail": "Saturn moon with a thick orange haze",
    "value": 5149.5,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 2,
@@ -287,7 +287,7 @@
   {
    "id": "space-19",
    "label": "Titania",
-   "detail": "Uranus's largest moon",
+   "detail": "A moon of Uranus with long canyons",
    "value": 1576.8,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 3,
@@ -302,7 +302,7 @@
   {
    "id": "space-20",
    "label": "Rhea",
-   "detail": "Saturn's second-largest moon",
+   "detail": "Icy, cratered moon of Saturn",
    "value": 1528.1,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 3,
@@ -437,7 +437,7 @@
   {
    "id": "space-29",
    "label": "Ceres",
-   "detail": "The biggest object in the asteroid belt",
+   "detail": "Dwarf planet in the asteroid belt",
    "value": 939.4,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size",
    "known": 2,
@@ -601,7 +601,7 @@
   {
    "id": "space-40",
    "label": "Phobos",
-   "detail": "The larger of Mars's two moons",
+   "detail": "Mars's inner moon",
    "value": 22.2,
    "source": "https://en.wikipedia.org/wiki/List_of_Solar_System_objects_by_size#Phobos",
    "known": 2,
@@ -616,7 +616,7 @@
   {
    "id": "space-41",
    "label": "Deimos",
-   "detail": "The smaller of Mars's two moons",
+   "detail": "Mars's outer moon",
    "value": 12.5,
    "source": "https://en.wikipedia.org/wiki/Deimos_(moon)",
    "known": 3,

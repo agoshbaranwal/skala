@@ -533,7 +533,7 @@
   {
    "id": "lifespan-46",
    "label": "Bowhead whale",
-   "detail": "Arctic whale, the longest-lived mammal",
+   "detail": "Arctic whale with a huge bow-shaped head",
    "value": 211,
    "source": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
    "known": 3,
@@ -798,7 +798,7 @@
   {
    "id": "lifespan-66",
    "label": "Great Basin bristlecone pine",
-   "detail": "Oldest known non-clonal tree, in California",
+   "detail": "Gnarled pine of California's high mountains",
    "value": 4858,
    "source": "https://en.wikipedia.org/wiki/Pinus_longaeva",
    "known": 3,
