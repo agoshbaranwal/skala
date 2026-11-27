@@ -133,7 +133,7 @@
    * and the count. */
   App.prototype.xStrip = function (lvl, best, right) {
     return h("div", { class: "ru-xstrip" },
-      lvl ? h("span", { class: "lvl", role: "img", "aria-label": tx("Difficulty: {level}", { level: LEVEL_NAMES[lvl] }) }, T._.levelBars(lvl), h("span", { text: LEVEL_NAMES[lvl] })) : null,
+      lvl && LEVEL_NAMES[lvl] ? h("span", { class: "lvl", role: "img", "aria-label": tx("Difficulty: {level}", { level: LEVEL_NAMES[lvl] }) }, T._.levelBars(lvl), h("span", { text: LEVEL_NAMES[lvl] })) : null,
       best ? h("span", { class: "best" }, T._.bigNums(tx("best {n}", { n: best }))) : null,
       right || null);
   };
@@ -187,7 +187,7 @@
     const pct = Math.min(100, Math.round((100 * best) / top));
     const nextWords = next ? (next[1] === "gold" ? tx("{n} right for gold", { n: next[0] }) : next[1] === "silver" ? tx("{n} right for silver", { n: next[0] }) : tx("{n} right for bronze", { n: next[0] })) : tx("Gold on {deck}", { deck: deck.name });
     return h("div", { class: "ru-mtrack", role: "img", "aria-label": nextWords },
-      h("div", { class: "hd" }, h("b", { text: nextWords }), h("span", { text: tx("Best {n}", { n: best }) + " \u00B7 " + T._.LEVEL_NAMES[lvl] })),
+      h("div", { class: "hd" }, h("b", { text: nextWords }), h("span", { text: tx("Best {n}", { n: best }) + (T._.LEVEL_NAMES[lvl] ? " \u00B7 " + T._.LEVEL_NAMES[lvl] : "") })),
       h("div", { class: "bar" }, h("i", { style: "width:" + pct + "%" }),
         steps.map(([n, kind]) => h("span", { class: "stop", "data-m": kind, "data-won": String(best >= n), style: "left:" + Math.round((100 * n) / top) + "%" }, h("em", { text: String(n) })))));
   };
@@ -217,15 +217,21 @@
    * well as thinking, in a simulation of both); every 3 right in a row gives 2 back. Pairs start far apart in their
    * category and get closer as the run grows; a miss starts them far apart again. How far apart is counted in places,
    * not by how big the numbers are, so years and temperatures work too. A seed gives a friend the same pairs. */
+  // Rush's clock (Round 29): "inf" (no clock, three hearts: what Survival was) unless the player picked 60 seconds.
+  App.prototype.rushClock = function () { return this.st.get("rushClock", "inf") === "60" ? "60" : "inf"; };
+  App.prototype.setRushClock = function (v) { this.st.set("rushClock", v === "60" ? "60" : "inf"); };
   App.prototype.tot = function (o) {
     if (this.needCards(o && o.deck)) { this.whenCards(() => this.tot(o), o && o.deck); return; }
     o = o || {};
     const deck0 = o.deck || null, lvl = E.LEVELS[o.level] ? o.level : this.level();
     this.playLvl = lvl; // its screens wear this difficulty's colour
+    if (this.climbReset) this.climbReset();
     if (!o.room && this.dropRoom) this.dropRoom();
     const seed = o.seed || newSeed(), scope = deck0 ? deck0.id : "all", given = o.beat === undefined || o.beat === null ? null : o.beat;
     // Round 27: Survival (o.surv) is Rush without the clock; the third wrong answer ends it. Its own bests.
-    const surv = !!o.surv && !o.room, bestKey = (surv ? "surv:best:" : "rush2:best:") + lvl + ":" + scope;
+    // Round 29 (his pick, 27 Nov 2026: the split chip, "∞ s" first, 60 s on a tap): Survival lives inside Rush. Alone, the
+    // player's clock setting decides (∞ unless they chose 60 s); a friend's link carries its own; a room keeps 60 seconds.
+    const surv = !o.room && (o.surv !== undefined && o.surv !== null ? !!o.surv : o.seed || o.daily ? false : this.rushClock() === "inf"), bestKey = (surv ? "surv:best:" : "rush2:best:") + lvl + ":" + scope;
     const rand = E.rng(seed), best0 = this.st.get(bestKey, 0);
     // Round 25: alone, the tiles your region knows; today's Rush, a room or a friend's seed, the tiles known everywhere.
     // A friend's challenge link names the region its pairs were dealt for (rg), so the friend gets the same pairs anywhere;
@@ -234,18 +240,24 @@
     const pools = new Map(), gapOn = this.sharedGap(o.daily);
     // All categories: a list the friend's phone makes alike from the link's region (Round 26), never what one phone shows.
     const mix = deck0 ? null : this.sharedMix(region === "all" ? null : region);
+    // The climb (Round 29): the stage reached sets how known the cards may be and how close a pair sits.
+    const stage = () => (lvl === "climb" ? E.stageOf(right) : lvl);
     const poolOf = (d) => {
-      if (pools.has(d.id)) return pools.get(d.id);
-      let p = d.cards.filter((c) => E.knownIn(c, region) <= KNOWN_MAX[lvl]);
+      const key = d.id + ":" + stage();
+      if (pools.has(key)) return pools.get(key);
+      let p = d.cards.filter((c) => E.knownIn(c, region) <= KNOWN_MAX[stage()]);
       if (p.length < 8) p = d.cards.filter((c) => E.knownIn(c, region) < 9); // 9: another region's own card
       if (p.length < 8) p = d.cards.slice();
       p = p.slice().sort((a, b) => a.value - b.value);
-      pools.set(d.id, p);
+      pools.set(key, p);
       return p;
     };
     // How far apart, as a share of the category's places: 40%, then 25%, 15%, 8%, next door.
     const apart = (n) => [0.4, 0.4, 0.4, 0.25, 0.25, 0.25, 0.25, 0.15, 0.15, 0.15, 0.15, 0.15, 0.08][n] || 0.03;
-    let start = lvl === "easy" ? 0 : lvl === "normal" ? 3 : 7;
+    let start = lvl === "easy" ? 0 : lvl === "normal" ? 3 : lvl === "hard" ? 7 : 0;
+    const STEP0 = { easy: 0, normal: 3, hard: 7 };
+    // How far into the closing-in pairs: the climb starts each stage further in, and the run within it adds up to three.
+    const closeness = () => (lvl === "climb" ? STEP0[stage()] + Math.min(3, surv ? right - (stage() === "easy" ? 0 : stage() === "normal" ? 8 : 16) : run) : start + (surv ? right : run));
     let right = 0, run = 0, busy = false, firstDone = false, drawn = false, lastMiss = null, done = false;
     let left = RUSH_TIME * 1000, since = 0, lastTick = 0, bar = null, lives = 3;
     const marks = [], pairs = [], token = {}, seen = new Set();
@@ -254,7 +266,8 @@
      *     Higher Lower Game);
      *   race your best: after each right answer, how far ahead or behind your best run you are, in seconds (racing ghosts);
      *   fairer first pairs: on Easy the first five pairs are at least 3 times apart, on Medium 1.5 times (size categories). */
-    const alone = !o.daily && !o.room && !o.seed, stays = (alone && lvl === "easy" && !surv) || (!!o.ws && !o.daily && !o.room);
+    const alone = !o.daily && !o.room && !o.seed, staysAt0 = (alone && (lvl === "easy" || lvl === "climb") && !surv) || (!!o.ws && !o.daily && !o.room);
+    const stays = () => staysAt0 && (lvl !== "climb" || stage() === "easy" || !!o.ws); // winner stays while the climb is on Easy
     const ghostKey = "rush2:ghost:" + lvl + ":" + scope, ghost = alone && !surv ? this.st.get(ghostKey, null) : null, splits = [];
     let kept = null, ghostNow = null, easier = false;
     const frand = E.rng((seed ^ 0x5bd1e995) >>> 0); // practice picks draw from their own numbers: a friend's link deals the same pairs
@@ -263,11 +276,11 @@
     { const recent = alone && !surv ? this.history().filter((x) => x.m === "rush" && x.d === scope && x.l === lvl).slice(0, 2) : [];
       if ((best0 >= 6 && recent.length === 2 && recent.every((x) => x.s < best0 * 0.5)) || (o.ez && !o.daily && !o.room)) { start = Math.max(0, start - 2); easier = true; } }
     const sizeLike = (d) => d && d.format && d.format.kind !== "year" && !/°/.test(d.format.suffix || "") && d.cards.every((c) => c.value > 0);
-    const ratioOk = (d, x, y) => { if (run >= 5 || !sizeLike(d)) return true; const r = Math.max(x.value, y.value) / Math.min(x.value, y.value); return r >= (lvl === "easy" ? 3 : lvl === "normal" ? 1.5 : 1); };
+    const ratioOk = (d, x, y) => { if (run >= 5 || !sizeLike(d)) return true; const r = Math.max(x.value, y.value) / Math.min(x.value, y.value), st = stage(); return r >= (st === "easy" ? 3 : st === "normal" ? 1.5 : 1); };
     const timeLeft = () => Math.max(0, left - (since ? performance.now() - since : 0));
     const pair = () => {
       if (kept) {
-        const d = kept.deck, p = poolOf(d), i = p.indexOf(kept.card), want = Math.max(1, Math.round(apart(start + (surv ? right : run)) * p.length));
+        const d = kept.deck, p = poolOf(d), i = p.indexOf(kept.card), want = Math.max(1, Math.round(apart(closeness()) * p.length));
         const near = p.filter((x, j) => x !== kept.card && Math.abs(j - i) >= want && Math.abs(j - i) <= want * 3 && !seen.has(x.id) && !E.closeTo(d, kept.card, x) && E.format(x.value, d.format) !== E.format(kept.card.value, d.format) && ratioOk(d, kept.card, x));
         if (i >= 0 && near.length) { const b = near[Math.floor(rand() * near.length)]; seen.add(b.id); return { deck: d, a: kept.card, b: b, kept: true }; }
         kept = null;
@@ -277,14 +290,14 @@
       const focus = alone && deck0 && marks.length >= 3 && frand() < 0.34 ? this.dueFor(deck0.id).concat(this.albumUnmet(deck0)).filter((id) => !seen.has(id)) : [];
       for (let tries = 0; tries < 60; tries++) {
         const deck = deck0 || mix[Math.floor(rand() * mix.length)];
-        const p = poolOf(deck), want = Math.max(1, Math.round(apart(start + (surv ? right : run)) * p.length));
+        const p = poolOf(deck), want = Math.max(1, Math.round(apart(closeness()) * p.length));
         const fi = focus.length && tries < 20 ? p.findIndex((c) => c.id === focus[tries % focus.length]) : -1;
         const i = fi >= 0 ? fi : Math.floor(rand() * p.length);
         const lo = Math.max(0, i - want * 2), hi = Math.min(p.length - 1, i + want * 2);
         const near = [];
         // Never two cards that show the same number or sit closer than the category's gap (Round 26): a coin flip. On
         // Medium, one card of every pair is one this region knows well (recognition guides most such choices).
-        const anchored = (j) => lvl !== "normal" || tries >= 40 || E.knownIn(p[i], region) === 1 || E.knownIn(p[j], region) === 1;
+        const anchored = (j) => stage() !== "normal" || tries >= 40 || E.knownIn(p[i], region) === 1 || E.knownIn(p[j], region) === 1;
         for (let j = lo; j <= hi; j++) { const d = Math.abs(j - i); if (d >= want && d <= want * 2 && !seen.has(p[j].id) && !seen.has(p[i].id) && !(gapOn && E.closeTo(deck, p[i], p[j])) && anchored(j) && (tries >= 45 || ratioOk(deck, p[i], p[j]))) near.push(j); }
         if (!near.length && tries < 50) continue;
         let j = near.length ? near[Math.floor(rand() * near.length)] : (i === 0 ? 1 : i - 1);
@@ -347,10 +360,12 @@
       const gone = come ? this.el.querySelector(".ru-x-tot .ru-x-pair") : null;
       bar = clock();
       // Classic's header and strip (his rule: similar games look the same); the clock and the two cards are the difference.
+      // Round 29: with no clock, the hearts sit at the end of the strip, as on Rank's Card Table.
+      const count = h("div", { class: "ru-streak" }, ghost ? h("span", { class: "ru-ghost", hidden: !ghostNow, "data-ahead": ghostNow ? String(ghostNow.ahead) : null, text: ghostNow ? ghostNow.txt : "" }) : null, rich("{n} right", { n: h("b", { text: String(right) }) }));
       this.xScreen("tot", [
         this.xHead(deck0 ? deck0.name : deck.name, lvl, null, deck.id),
-        this.xStrip(lvl, best0, h("div", { class: "ru-streak" }, ghost ? h("span", { class: "ru-ghost", hidden: !ghostNow, "data-ahead": ghostNow ? String(ghostNow.ahead) : null, text: ghostNow ? ghostNow.txt : "" }) : null, rich("{n} right", { n: h("b", { text: String(right) }) }))),
-        bar,
+        this.xStrip(lvl, best0, surv ? [count, bar] : count),
+        surv ? null : bar,
         // Film mode only (hidden otherwise): the score big at the top and the address at the bottom of the screen.
         h("div", { class: "ru-filmscore", "aria-hidden": "true" }, rich("{n} right", { n: h("b", { text: String(right) }) })),
         o.room && this.roomStrip ? this.roomStrip() : null,
@@ -364,6 +379,7 @@
         h("p", { class: "ru-filmurl", "aria-hidden": "true", text: this.siteName() })
       ], drawn);
       const box = this.el.querySelector(".ru-x-tot");
+      if (box && this.climbHost) { this.climbHost(box); this.climbAt(right, { quiet: true }); }
       if (surv && this.demoAgain) this.helpNow = () => this.demoAgain("survival");
       if (box) { box.dataset.heat = String(heat()); if (marks.length) bar.after(trail()); }
       // A long word ("Hähnchenbrust" on a half-width card) gets a little smaller, never broken in two (his rule, 9 Nov).
@@ -395,7 +411,7 @@
       if (!ok) el.classList.add("lose");
       marks.push(ok);
       // Winner stays (Easy, alone): the higher card of this pair takes on the next one.
-      kept = stays ? { deck: this.xDeck, card: ok ? c : other } : null;
+      kept = stays() ? { deck: this.xDeck, card: ok ? c : other } : null;
       if (ok) {
         right++; run++;
         // Race your best: where your best run stood at this many right, in seconds of clock left.
@@ -415,6 +431,7 @@
           buzz([12, 30, 18], "success"); this.say(tx("+{n} s", { n: RUSH_BONUS }));
         } else { this.sfx("right", Math.min(run - 1, 12)); buzz(18, "success"); }
         if (run === 5 || run === 10 || run === 15) burst(run);
+        if (this.climbAt) this.climbAt(right); // the climb: a new stage stamps its name; the next colour seeps in
         if (!o.room && best0 > 0 && right === best0 + 1 && this.sticker) this.sticker(tx("New best"), "best"); // Round 28: passing your best mid-run
       } else {
         run = 0;
@@ -483,7 +500,7 @@
       // Round 27 (D3): the player's first name on their result, when they've given one (Friends asks for it).
       const who = this.myName ? this.myName() : "";
       const text = this.o.title + " · " + (surv ? tx("Survival") : tx("Rush")) + " · " + where + "\n" + (who ? who + ": " : "") + inTime + "\n" + tickRow(marks.slice(0, 30));
-      const link = this.linkWith({ rush: seed, s: right, cat: scope, lvl: lvl, rg: region || "w", surv: surv ? 1 : null, ws: stays ? 1 : null, ez: easier ? 1 : null }); // the friend gets the same start
+      const link = this.linkWith({ rush: seed, s: right, cat: scope, lvl: lvl, rg: region || "w", surv: surv ? 1 : null, ws: staysAt0 && lvl !== "climb" ? 1 : null, ez: easier ? 1 : null }); // the friend gets the same start
       // The pair that ended a run: a fact about one of them, when either has one (both numbers are on the cards above it).
       const lesson = lastMiss ? this.factLesson([lastMiss.higher, lastMiss.picked]) : null;
       const won = pairs.filter((p) => p[2]).map((p) => this.findCard(p[0])).filter(Boolean), seenLast = pairs.length ? this.findCard(pairs[pairs.length - 1][0]) : null;

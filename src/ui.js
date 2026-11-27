@@ -4068,7 +4068,7 @@
     mount(el, opts) {
       if (!el) throw new Error("Triviw.mount: no element");
       const app = new App(el, opts);
-      return { home: () => app.home(), play: (id, daily) => { const d = app.decks.find((x) => x.id === id); if (d) app.start(d, !!daily); } };
+      return { home: () => app.home(), play: (id, daily) => { const d = app.decks.find((x) => x.id === id); if (d) app.start(d, !!daily); }, get app() { return app; } };
     }
   };
 })(typeof globalThis !== "undefined" ? globalThis : this);

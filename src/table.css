@@ -150,3 +150,72 @@
 .ru[data-theme="dark"] { --c-easy: #0A6F64; --c-normal: #4330B8; --c-hard: #9E1030; }
 .ru[data-motion="reduce"] .ru-ctcard, .ru[data-motion="reduce"] .ru-ctslot, .ru[data-motion="reduce"] .ru-ctcap { transition-duration: .01s; }
 .ru[data-motion="reduce"] .ru-cthandcard.bob, .ru[data-motion="reduce"] .ru-cthandcard.arrive, .ru[data-motion="reduce"] .ru-ctcard.shake { animation: none; }
+
+/* ---- Quiz: one frame for every question (Round 29, src/quiz.js; his note "uniformity in screens across all questions") ----
+   Fixed: the header and strip, ten steps, the question block (two lines at most), the time bar; then ONE answer area that
+   takes the rest of the screen and every kind fills; the answer sheet slides up over its bottom as a white card. */
+.ru .ru-x-real { display: flex; flex-direction: column; height: 100%; max-width: 560px; margin: 0 auto; overflow: hidden; }
+.ru .ru-x-real > .ru-info, .ru .ru-x-real > .ru-xstrip, .ru .ru-x-real > .ru-qzsegs { flex: none; }
+.ru .ru-x-real > .ru-qzq { flex: none; height: 76px; margin: 0; padding: 0 16px; display: flex; flex-direction: column; align-items: stretch; justify-content: center; }
+.ru .ru-x-real > .ru-qzq h1 { width: 100%; margin: 0; font-size: 30px; line-height: 1.02; text-align: center; text-wrap: balance; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ru .ru-x-real > .ru-qztime { flex: none; width: auto; margin: 0 16px 12px; }
+.ru .ru-qzarea { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 16px 16px; }
+.ru .ru-qzarea .ru-qzopt { transition: opacity .22s ease, transform .22s ease; }
+.ru .ru-qzarea:not(.in) .ru-qzopt, .ru .ru-qzarea:not(.in) .ru-qzcheck { opacity: 0; transform: translateY(8px); pointer-events: none; }
+/* The photo above, four numbers below (Height?). */
+.ru .ru-qzarea.lay-hero .ru-qzhero { flex: 1; min-height: 120px; height: auto; margin: 0; }
+.ru .ru-qzarea.lay-hero .ru-qzopts.grid { flex: none; display: grid; grid-template-columns: 1fr 1fr; padding: 0; gap: 10px; }
+.ru .ru-qzarea.lay-hero .ru-qzopt.num { min-height: 64px; }
+.ru .ru-qzarea.lay-hero .ru-qzopt.num .who { white-space: normal; text-overflow: clip; font-size: 11px; line-height: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ru .ru-qzarea.lay-hero .ru-qzopt.num.shown .who { max-height: 28px; }
+/* Two big cards (Which is taller?). */
+.ru .ru-qzarea.lay-pair { flex-direction: row; gap: 10px; }
+.ru .ru-qzopt.card { position: relative; flex: 1; min-width: 0; padding: 0; border-radius: 20px; overflow: hidden; background: #2A2A2E center/cover; color: #FFFFFF; display: block; text-align: left; }
+.ru .ru-qzopt.card .ru-qzpic, .ru .ru-qzopt.tile .ru-qzpic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ru .ru-qzopt.card .plate, .ru .ru-qzopt.tile .plate { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 2; background: #FFFFFF; color: #111114; border: 2px solid #111114; border-radius: 10px; padding: 5px 8px; line-height: 1.2; }
+.ru .ru-qzopt.card .plate b, .ru .ru-qzopt.tile .plate b { display: block; font-size: 13px; font-weight: 800; }
+.ru .ru-qzopt.card .plate small { display: block; font-size: 10.5px; font-weight: 600; color: #5F5F66; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ru .ru-qzopt.card .v, .ru .ru-qzopt.tile .v { position: absolute; right: 10px; top: 10px; z-index: 2; font: 400 30px/1 var(--ru-poster); color: #FFFFFF; -webkit-text-stroke: 6px #111114; paint-order: stroke fill; }
+.ru .ru-qzopt.tile .v { top: 8px; right: auto; left: 10px; font-size: 24px; -webkit-text-stroke: 5px #111114; }
+.ru .ru-qzopt.card.win, .ru .ru-qzopt.tile.win { outline: 4px solid #12B76A; outline-offset: -4px; background-color: #2A2A2E; }
+.ru .ru-qzopt.card.lose, .ru .ru-qzopt.tile.lose { outline: 4px solid #E5484D; outline-offset: -4px; background-color: #2A2A2E; }
+/* Four rows (Tallest? Which one? and Tallest first, with circles that fill 1-4). */
+.ru .ru-qzarea.lay-list { gap: 10px; }
+.ru .ru-qzarea.lay-list .ru-qzopt.row { flex: 1; min-height: 52px; max-height: 110px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 8px; }
+.ru .ru-qzarea.lay-list .ru-qzopt.row .th { position: relative; width: 44px; height: 44px; flex: none; border-radius: 10px; border: 1.5px solid #111114; overflow: hidden; background: #DDDDE0 center/cover; }
+.ru .ru-qzarea.lay-list .ru-qzopt.row .nm { flex: 1; min-width: 0; text-align: left; font-size: 15px; font-weight: 800; line-height: 1.15; }
+.ru .ru-qzarea.lay-list .ru-qzopt.row .v { font: 400 24px/1 var(--ru-poster); white-space: nowrap; }
+.ru .ru-qzarea.lay-list .ru-qzopt.row .v:empty { display: none; }
+.ru .ru-qzarea.order .ru-qzopt.row::after { display: none; }
+.ru .ru-qzarea.order .ring { width: 30px; height: 30px; flex: none; border-radius: 50%; border: 2.5px dashed #8A8A93; display: grid; place-items: center; font: 400 18px/1 var(--ru-poster); color: #FFFFFF; }
+.ru .ru-qzarea.order .ru-qzopt.on .ring { border: 2.5px solid #111114; background: #5B3DF5; }
+.ru .ru-qzarea.order .ru-qzopt.on { box-shadow: 0 1px 0 var(--k-lip); transform: translateY(3px); }
+.ru .ru-qzarea.order .ru-qzopt.shown .ring { border-style: solid; border-color: #111114; background: #111114; }
+/* A known thing to compare with, then four tiles and Check (Taller than). */
+.ru .ru-qzref { flex: none; display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; background: var(--ru-sun, #FFD23F); color: #111114; border: 2.5px solid #111114; border-radius: 16px; box-shadow: 0 3px 0 #111114; }
+.ru .ru-qzref .th { position: relative; width: 48px; height: 48px; flex: none; border-radius: 11px; border: 1.5px solid #111114; overflow: hidden; background: #DDDDE0 center/cover; }
+.ru .ru-qzref .th img, .ru .ru-qzarea .th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ru .ru-qzref b { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; }
+.ru .ru-qzref .v { font: 400 26px/1 var(--ru-poster); white-space: nowrap; }
+.ru .ru-qzarea.lay-fit .ru-qzopts.tiles { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; padding: 0; }
+.ru .ru-qzopt.tile { position: relative; min-height: 0; padding: 0; border-radius: 18px; overflow: hidden; background: #2A2A2E center/cover; display: block; }
+.ru .ru-qzopt.tile .tick { position: absolute; right: 8px; top: 8px; z-index: 2; width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF; border: 2.5px solid #111114; }
+.ru .ru-qzopt.tile.on { outline: 4px solid #5B3DF5; outline-offset: -4px; }
+.ru .ru-qzopt.tile.on .tick { background: #5B3DF5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+.ru .ru-qzcheck { flex: none; }
+/* The answer sheet: one white card that grows up from the bottom while the answer area shrinks to make room, so no piece is
+   ever covered and every kind answers in the same place. */
+.ru .ru-x-real > .ru-qzsheet, .ru .ru-x-real > .ru-qzsheet.open { flex: none; display: grid; grid-template-rows: 0fr; margin: 0; padding: 0 16px; animation: none;
+  transition: grid-template-rows .26s cubic-bezier(.2,.9,.3,1), padding .26s; }
+.ru .ru-x-real > .ru-qzsheet.open { grid-template-rows: 1fr; padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
+.ru .ru-x-real > .ru-qzsheet > .in { min-height: 0; overflow: hidden; }
+.ru .ru-x-real > .ru-qzsheet.open > .in { padding: 10px; margin-bottom: 6px; background: #FFFFFF; color: #111114; border: 2.5px solid #111114; border-radius: 22px; box-shadow: 0 5px 0 #111114; overflow: visible; }
+.ru .ru-x-real > .ru-qzsheet .fa { color: #111114; margin: 8px 2px 0; font-size: 15px; line-height: 20px; }
+.ru .ru-x-real > .ru-qzsheet .who { color: #5F5F66; margin: 6px 2px 0; }
+.ru .ru-x-real > .ru-qzsheet .ru-btn-primary { margin-top: 10px; }
+.ru .ru-x-real { position: relative; }
+.ru .ru-x-real.answered .ru-qzarea { padding-bottom: 10px; }
+/* After the answer the verdict ring wins over the purple "picked" ring. */
+.ru .ru-qzopt.tile.on.win { outline-color: #12B76A; }
+.ru .ru-qzopt.tile.on.lose { outline-color: #E5484D; }
+.ru .ru-qzopt.tile.shown .tick { opacity: .9; }
