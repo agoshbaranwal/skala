@@ -71,7 +71,9 @@ for (const lang of LANGS) {
       // Round 27: "Fastest Finger" where the show has no local name for the round (the brief's rule), "Badges" (French, Dutch).
       "Fastest Finger", "Badges",
       // Round 28: "Quiz" (German, French, Dutch, Italian, Spanish, Portuguese, Turkish), French "Stars, Oscars", Dutch "{n} perfect", "Perfect · {s} s", "Score {n}", "Spotify, bands, K-pop".
-      "Quiz", "Stars, Oscars", "{n} perfect", "Perfect · {s} s", "Score {n}", "Spotify, bands, K-pop"]);
+      "Quiz", "Stars, Oscars", "{n} perfect", "Perfect · {s} s", "Score {n}", "Spotify, bands, K-pop",
+      // Round 29: the nouns after a number that French and Dutch spell as English does, and French "10 questions".
+      "runs@@unit", "points@@unit", "podiums@@unit", "restaurants@@unit", "wickets@@unit", "Grammys@@unit", "10 questions"]);
     for (const k of keys) {
       if (k.kind !== "text" && k.kind !== "rich") continue;
       const v = d.ui[k.key];
