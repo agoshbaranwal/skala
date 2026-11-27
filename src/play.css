@@ -26,7 +26,7 @@
 .ru .ru-today2 .act .sc { margin: 0; font: 400 26px/1 var(--ru-poster); }
 .ru .ru-todaykey { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 18px; border: 0; border-radius: 999px; background: #FFFFFF; color: #111114; font-size: 17px; font-weight: 800; box-shadow: 0 3px 0 rgba(255, 255, 255, .28); }
 .ru .ru-todaykey:active { transform: translateY(2px); box-shadow: none; }
-.ru .ru-today2 > .ru-fplayed, .ru .ru-today2 > :last-child:not(.act):not(.ends):not(.nm):not(.kick):not(.ghost) { grid-area: fr; margin-top: 10px; }
+.ru .ru-today2 > :last-child:not(.act):not(.ends):not(.nm):not(.kick):not(.ghost) { grid-area: fr; margin-top: 10px; }
 
 /* ---- the yellow box ---- */
 .ru .ru-yellow { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 12px; border: 2.5px solid #111114; border-radius: 18px; background: #FFD23F; color: #111114; box-shadow: 0 4px 0 #111114; }

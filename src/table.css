@@ -161,7 +161,7 @@
 .ru .ru-x-real > .ru-qztime { flex: none; width: auto; margin: 0 16px 12px; }
 .ru .ru-qzarea { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 16px 16px; }
 .ru .ru-qzarea .ru-qzopt { transition: opacity .22s ease, transform .22s ease; }
-.ru .ru-qzarea:not(.in) .ru-qzopt, .ru .ru-qzarea:not(.in) .ru-qzcheck { opacity: 0; transform: translateY(8px); pointer-events: none; }
+.ru .ru-qzarea:not(.in) .ru-qzopt { opacity: 0; transform: translateY(8px); pointer-events: none; }
 /* The photo above, four numbers below (Height?). */
 .ru .ru-qzarea.lay-hero .ru-qzhero { flex: 1; min-height: 120px; height: auto; margin: 0; }
 .ru .ru-qzarea.lay-hero .ru-qzopts.grid { flex: none; display: grid; grid-template-columns: 1fr 1fr; padding: 0; gap: 10px; }
@@ -202,7 +202,7 @@
 .ru .ru-qzopt.tile .tick { position: absolute; right: 8px; top: 8px; z-index: 2; width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF; border: 2.5px solid #111114; }
 .ru .ru-qzopt.tile.on { outline: 4px solid #5B3DF5; outline-offset: -4px; }
 .ru .ru-qzopt.tile.on .tick { background: #5B3DF5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
-.ru .ru-qzcheck { flex: none; }
+
 /* The answer sheet: one white card that grows up from the bottom while the answer area shrinks to make room, so no piece is
    ever covered and every kind answers in the same place. */
 .ru .ru-x-real > .ru-qzsheet, .ru .ru-x-real > .ru-qzsheet.open { flex: none; display: grid; grid-template-rows: 0fr; margin: 0; padding: 0 16px; animation: none;

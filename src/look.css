@@ -31,11 +31,6 @@
 /* A labelled rule: the label, then a hairline to the edge (or to its link). */
 .ru :is(.ru-label, .ru-home-sec) { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; color: var(--ru-on-page); }
 .ru :is(.ru-label, .ru-home-sec)::after { content: ""; flex: 1; min-width: 16px; height: 1px; background: var(--a-rule); }
-.ru .ru-home-sechead { align-items: center; gap: 10px; margin: 0; }
-.ru .ru-home-sechead .ru-home-sec { flex: 1; margin: 0; }
-.ru .ru-seeall-link { padding: 12px 0 12px 4px; color: var(--ru-violet); }
-/* Today's puzzle has its own kicker inside the hero; the heading stays for screen readers. */
-.ru .ru-home-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* The header: the mark and SKALA in Anton; the streak as a black score bug. */
 .ru .ru-brand { gap: 8px; }
@@ -49,49 +44,13 @@
 .ru .ru-streakpill:is([data-state="dozing"], [data-state="broken"]) b { color: #A1A1AA; }
 .ru .ru-lang { width: 32px; height: 32px; }
 
-/* ---- Home: today's puzzle, the black hero ---- */
-.ru .ru-today.ru-tcard { position: relative; isolation: isolate; overflow: hidden; gap: 0; padding: 16px; border-radius: 24px; background: #111114; }
-.ru[data-theme="dark"] .ru-today.ru-tcard { background: #1C1C20; box-shadow: inset 0 0 0 1px #2A2A2F; }
-/* his ruling (7 Nov 2026): nothing on the Today card moves */
-.ru .ru-tghost { position: absolute; right: -14px; bottom: -86px; z-index: -1; font-family: var(--ru-num); font-size: 250px; line-height: 250px; letter-spacing: -4px; color: rgba(255, 255, 255, 0.12); pointer-events: none; }
-.ru .ru-tkick { display: flex; gap: 6px; margin: 0; color: #A1A1AA; }
-.ru .ru-tkick b { color: #FFFFFF; font-weight: 700; }
-.ru .ru-tkick span::before { content: "\00B7"; margin-right: 6px; }
-.ru .ru-tfan { gap: 8px; margin-top: 12px; }
-.ru .ru-tfan .tc { aspect-ratio: auto; height: 128px; padding: 8px; border-radius: 12px; }
 /* a short phone (Safari's bars): Continue and today's Share still show on the first screen (his note, 11 Nov 2026) */
-@media (max-height: 700px) { .ru .ru-tfan .tc { height: 100px; } }
-.ru .ru-tfan .tc[data-i="1"] { animation-delay: 0.06s; } .ru .ru-tfan .tc[data-i="2"] { animation-delay: 0.12s; }
-.ru .ru-tfan .tc::after { background: linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.55)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); border-radius: inherit; }
-/* Duotone until it's played: the photo in ink over the category's own colour; the reveal floods it with colour. */
-.ru .ru-today:not(.done) .ru-tfan .tc[data-i] { background: var(--cc, #1D6FF2); }
-.ru .ru-today:not(.done) .ru-tfan .tc .ru-pic.in { filter: grayscale(1) contrast(1.25) brightness(1.08); mix-blend-mode: multiply; }
-.ru .ru-tfan .tc i { width: 24px; height: 24px; min-width: 0; padding: 0; border-radius: 6px; background: #FFFFFF; font-size: 15px; }
-.ru .ru-tfan .tc[data-i="1"] i { animation-delay: 0.47s; } .ru .ru-tfan .tc[data-i="2"] i { animation-delay: 0.59s; }
-.ru .ru-today.done .ru-tfan .tc i { width: auto; padding: 0 6px; }
-.ru .ru-tfan .tc .fig { position: absolute; top: 10px; right: 8px; z-index: 2; font-style: normal; font-size: 10px; line-height: 12px; font-weight: 700; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.75); }
-.ru .ru-tfan .tc b { font-size: 13px; line-height: 15px; font-weight: 700; }
-.ru .ru-tcard .tx { align-items: flex-start; text-align: left; gap: 6px; margin-top: 16px; }
-.ru .ru-tcard h3 { max-width: 100%; font-size: clamp(40px, 15.4cqw, 60px);  line-height: 0.95; text-align: left; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; text-wrap: balance; }
-.ru .ru-tcard .tx > .sub { justify-content: flex-start; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #A1A1AA; }
-.ru .ru-tends .hi { color: #A1A1AA; }
-.ru .ru-tends svg { width: 13px; height: 13px; }
-.ru .ru-tcard .ru-tscore { margin: 10px 0 0; font-size: 28px; line-height: 30px; }
-.ru .ru-tcard .act { margin-top: 16px; }
-.ru .ru-tcard .act > .ru-btn-primary, .ru .ru-tcard .ru-todaybtns { flex: 0 1 auto; width: auto; min-width: 200px; }
-.ru .ru-tcard .ru-btn-primary { min-height: 52px; gap: 10px; padding: 0 28px; font-size: 17px; font-weight: 700; }
-.ru .ru-tcard [data-play]::after { content: ""; border-left: 11px solid currentColor; border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-right: -4px; }
-.ru .ru-tstreak > * { border-radius: 12px; }
-.ru[data-motion="reduce"] :is(.ru-tghost, .ru-tfan .tc, .ru-tfan .tc i) { animation: none; }
+@media (max-height: 700px) {  }
+ 
 
-/* ---- Topic tiles: the count in big figures, the drawing small in the corner ---- */
-.ru .ru-poster { height: 112px; justify-content: flex-start; gap: 0; padding: 12px 14px; border-radius: 16px; box-shadow: none; }
-.ru .ru-poster .art { inset: auto; right: 12px; top: 12px; width: 34px; height: 34px; overflow: visible; }
-.ru .ru-poster .pic { position: static; width: 34px; height: 34px; transform: none; filter: none; color: rgba(255, 255, 255, 0.95); }
-.ru .ru-poster .ct { position: relative; font-family: var(--ru-num); font-size: 40px; line-height: 40px; letter-spacing: 0.2px; }
-.ru .ru-poster .nm { margin-top: auto; font-size: 17px; line-height: 20px; font-weight: 700; letter-spacing: -0.2px; text-shadow: none; }
-.ru .ru-poster .ln { margin-top: 2px; opacity: 0.82; text-shadow: none; }
-.ru .ru-poster:active { transform: scale(0.97); }
+ 
+
+.ru[data-motion="reduce"] :is(.ru-tghost, .ru-tfan .tc, .ru-tfan .tc i) { animation: none; }
 
 /* ---- Rows on the page: Jump back in, Past puzzles ---- */
 .ru .ru-carry, .ru[data-state="home"] .ru-carry { margin: 0; padding: 12px 0; border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid var(--ru-lift-2); }
@@ -221,13 +180,8 @@
 /* ---- All topics, a topic, its categories ---- */
 .ru .ru-search { height: 48px; margin: 0; border-radius: 999px; background: var(--ru-lift); box-shadow: none; }
 .ru .ru-mixrow { border-radius: 0; background: none; box-shadow: none; padding: 0; border-top: 1px solid var(--a-rule); border-bottom: 1px solid var(--ru-lift-2); }
-.ru .ru-tband { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; height: 132px; padding: 16px; border-radius: 24px; background: var(--c); color: #FFFFFF; }
-.ru .ru-tband .pic { position: absolute; right: -14px; top: -10px; width: 150px; height: 150px; color: rgba(255, 255, 255, 0.92); transform: rotate(-10deg); }
-.ru .ru-tband .ct { position: relative; font-family: var(--ru-num); font-weight: 400; font-size: 64px; line-height: 60px; }
-.ru .ru-tband .ln { position: relative; margin-top: 4px; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.86; }
-.ru .ru-tgrid { gap: 12px 10px; padding-top: 0; }
-/* A category: one frame for every one, its cover photo filling it, or its colour and drawing where it has none. */
-.ru .ru-cat, .ru .ru-tgrid .ru-cat { position: relative; overflow: hidden; height: 132px; padding: 0; border-radius: 12px; justify-content: flex-end; box-shadow: none; background: var(--ru-photo); color: #FFFFFF; }
+
+.ru .ru-cat { position: relative; overflow: hidden; height: 132px; padding: 0; border-radius: 12px; justify-content: flex-end; box-shadow: none; background: var(--ru-photo); color: #FFFFFF; }
 .ru .ru-cat > .ru-win { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; align-items: flex-start; padding-top: 18px; }
 .ru .ru-cat > .ru-win svg { width: 56px; height: 56px; }
 .ru .ru-cat::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.65)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); border-radius: inherit; pointer-events: none; }
@@ -237,19 +191,6 @@
 
 /* ---- The sheet: the category's picture and name, the ways and the difficulty under labelled rules ---- */
 .ru .ru-sheet { border-radius: 24px 24px 0 0; }
-.ru .ru-psheet { gap: 12px; }
-.ru .ru-psheet .hd .ru-thumb, .ru .ru-psheet .hd .ru-win { width: 56px; height: 56px; border-radius: 12px; }
-.ru .ru-psheet .hd h3 { font-size: 24px; line-height: 28px; font-weight: 800; letter-spacing: -0.02em; }
-.ru .ru-psheet .hd .sub { font-size: 13px; font-weight: 500; color: var(--k-mute); }
-.ru .ru-pslabel { display: flex; align-items: center; gap: 10px; margin: 4px 0 -4px; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ru-on-page); }
-.ru .ru-pslabel::after { content: ""; flex: 1; height: 1px; background: var(--a-rule); }
-.ru .ru-psway { border-radius: 12px; }
-.ru .ru-pslvls { border-radius: 999px; background: var(--ru-lift); }
-.ru .ru-pslvl { border-radius: 999px; min-height: 48px; }
-.ru .ru-pslvl[aria-checked="true"] { background: var(--ru-violet); }
-.ru .ru-psheet .ru-psplay { min-height: 52px; }
-.ru .ru-psheet .ru-btn-friend { min-height: 48px;  }
-.ru .ru-pskicker { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ru-violet); }
 
 /* ---- The streak page: the hero in ink, numbers in figures ---- */
 .ru .ru-streakhero, .ru .ru-streakhero[data-state] { border-radius: 24px; background: #111114; box-shadow: none; }
@@ -293,9 +234,8 @@
 .ru .ru-rushbar .pips b { width: 14px; height: 14px; border-radius: 5px; background: var(--k-well); border: 2px solid var(--k-line); transform: none; }
 .ru .ru-rushbar .pips b[data-on="true"] { background: #12B76A; box-shadow: inset 0 -3px 0 #0B7A4B; animation: ru-cpop 0.2s both; }
 @keyframes ru-cpop { 0% { transform: scale(0.6); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
-/* +3 s and −5 s: stickers on the clock. */
-.ru :is(.ru-plus, .ru-minus), .ru .ru-boardwrap > .ru-rushbar :is(.ru-plus, .ru-minus) { right: auto; left: 58px; top: -8px; padding: 2px 9px; border: 3px solid #FFFFFF; border-radius: 12px; background: #0F9A55; color: #FFFFFF; font-family: var(--ru-num); font-weight: 400; font-size: 20px; line-height: 24px; box-shadow: var(--k-stk); rotate: -8deg; }
-.ru .ru-minus, .ru .ru-boardwrap > .ru-rushbar .ru-minus { left: auto; right: 72px; background: #D63339; rotate: 6deg; }
+.ru :is(.ru-plus, .ru-minus) { right: auto; left: 58px; top: -8px; padding: 2px 9px; border: 3px solid #FFFFFF; border-radius: 12px; background: #0F9A55; color: #FFFFFF; font-family: var(--ru-num); font-weight: 400; font-size: 20px; line-height: 24px; box-shadow: var(--k-stk); rotate: -8deg; }
+.ru .ru-minus { left: auto; right: 72px; background: #D63339; rotate: 6deg; }
 
 /* A sticker: a verdict slapped over the question (3 in a row, New best). */
 .ru .ru-stk { position: absolute; z-index: 30; translate: -50% -50%; pointer-events: none; animation: ru-stk 1.15s both; }
@@ -397,27 +337,10 @@
 .ru .ru-tile[data-c="coral"] { border-color: #B4232A; box-shadow: 0 4px 0 #B4232A; }
 .ru .ru-tile.right { border-color: #0B7A4B; box-shadow: 0 4px 0 #0B7A4B; }
 .ru .ru-tile[data-c="coral"]::after, .ru .ru-tile.right::after { width: 26px; height: 26px; border: 2.5px solid #FFFFFF; box-shadow: 0 0 0 1.5px #111114; }
-.ru .ru-hand { border: 3px solid var(--k-line); box-shadow: 0 6px 0 var(--k-lip); }
-.ru .ru-hand .ru-q { --ks: 6px; }
-.ru .ru-hand.lifted { border-style: dashed; border-color: var(--ru-lift-2); box-shadow: none; }
-.ru .ru-hold { border: 3px solid var(--k-line); }
+
 .ru .ru-gap .dot { width: 30px; height: 30px; background: var(--k-face); color: var(--ru-on-page); border: 2px solid var(--k-line); box-shadow: 0 2px 0 var(--k-lip); }
 .ru .ru-board[data-drag] .ru-gap.here .dot { border: 2.5px dashed var(--k-line); box-shadow: none; }
-.ru .ru-sign { border: 2px solid var(--k-line); box-shadow: 0 2px 0 var(--k-lip); color: var(--ru-on-page); font-weight: 800; }
-.ru .ru-tray { border-top: 2px solid var(--k-line); }
 
-/* ---- Fastest Finger: tall strips with an outline and a lip; a tap presses one down and numbers it ---- */
-.ru .ru-x-ff .ru-fftile { border: 3px solid var(--k-line); border-radius: 20px; box-shadow: 0 5px 0 var(--k-lip); }
-.ru .ru-x-ff .ru-fftile:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 0 0 var(--k-lip); transition-duration: 34ms; }
-.ru .ru-x-ff .ru-fftile.on { transform: translateY(5px); box-shadow: 0 0 0 var(--k-lip); border-color: #5B3DF5; }
-.ru .ru-x-ff .ru-fftile::before { border: 2.5px solid #FFFFFF; box-shadow: 0 0 0 1.5px #111114; background: rgba(0, 0, 0, 0.25); font-size: 22px; }
-.ru .ru-x-ff .ru-fftile.on::before { background: #5B3DF5; border-color: #FFFFFF; transform: scale(1.1); }
-.ru .ru-x-ff .ru-fftile.win { border-color: #0B7A4B; box-shadow: 0 5px 0 #0B7A4B; transform: none; }
-.ru .ru-x-ff .ru-fftile.lose { border-color: #B4232A; box-shadow: 0 5px 0 #B4232A; transform: none; }
-.ru .ru-x-ff .ru-fftile.win::before { background: #12B76A; border-color: #FFFFFF; }
-.ru .ru-x-ff .ru-fftile.lose::before { background: #E5484D; border-color: #FFFFFF; }
-.ru .ru-x-ff .ru-fftile .val { font-size: 32px; --ks: 6px; }
-.ru .ru-x-ff .ru-fftile .nm { font-size: 18px; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
 .ru :is(.ru-fftime, .ru-qztime) { height: 12px;  margin-bottom: 0; border: 2px solid var(--k-line); border-radius: 999px; background: var(--k-well); box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.08); }
 .ru :is(.ru-fftime, .ru-qztime) i { border-radius: 999px; background: #111114; }
 .ru[data-theme="dark"] :is(.ru-fftime, .ru-qztime) i { background: #F4F4F5; }
@@ -564,7 +487,6 @@
   .ru .ru-game .ru-gear { order: 2; } .ru .ru-game .ru-bar > :is(.ru-hearts, .ru-streak) { order: 3; }
   .ru .ru-game .ru-bar > .ru-streak { margin-left: auto; }
 }
-/* A label never wider than its button, so fitName sees a long word and shrinks it (27 Nov sweep, 320 px). */
-.ru .ru-psway .tx, .ru .ru-ftable .ru-gbox .gname { align-self: stretch; min-width: 0; } @container rankup (max-width: 359px) { .ru .ru-psway { padding-left: 3px; padding-right: 3px; } } .ru .ru-psway .tx b, .ru .ru-ftable .ru-gbox .gname b { max-width: 100%; }
+.ru .ru-ftable .ru-gbox .gname { align-self: stretch; min-width: 0; } @container rankup (max-width: 359px) {  } .ru .ru-ftable .ru-gbox .gname b { max-width: 100%; }
 html[lang="ko"] .ru-x-tot :is(.ru-x-pick, .ru-x-was) b { word-break: keep-all; } /* Korean breaks between words, never inside one */
 .ru .ru-sptile .nm { min-width: 0; max-width: 100%; } /* Spot: a long name is fitted to its tile, never cut (Kangchendzönga, Kilimandscharo) */

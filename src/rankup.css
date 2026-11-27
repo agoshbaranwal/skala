@@ -63,20 +63,14 @@
 .ru[data-theme="dark"] {
   --ru-fade: rgba(5, 3, 12, 0.6);
 }
-/* Safe areas (Round 22, the Android app): Android 15 draws apps under its bars; Capacitor passes their sizes as
-   --safe-area-inset-* while the WebView's own env() gives 0 there, so every inset reads both and takes the larger. */
-/* Everything that is a card: its words go back to ink, its links and focus to the world's colour. */
-.ru-card, .ru-panel, .ru-detail, .ru-hints-card, .ru-stopcard, .ru-btn, .ru-round, .ru-chip, .ru-today, .ru-carry,
-.ru-search, .ru-ystats, .ru-plain, .ru-sign, .ru-x-pick, .ru-in, .ru-item, .ru-gr, .ru-allorders, .ru-bubble, .ru-sheet,
-.ru-streakpill, .ru-sstat, .ru-cat, .ru-case-item, .ru-tile, .ru-err, .ru-deb, .ru-sstrip, .ru-hgame, .ru-rvrow, .ru-event, .ru-bestcard, .ru-pgame, .ru-callres {
+.ru-card, .ru-panel, .ru-detail, .ru-hints-card, .ru-stopcard, .ru-btn, .ru-round, .ru-chip, .ru-carry, .ru-search, .ru-ystats, .ru-plain, .ru-x-pick, .ru-in, .ru-item, .ru-gr, .ru-allorders, .ru-sheet, .ru-streakpill, .ru-sstat, .ru-cat, .ru-case-item, .ru-tile, .ru-err, .ru-deb, .ru-sstrip, .ru-hgame, .ru-rvrow, .ru-event, .ru-bestcard, .ru-pgame, .ru-callres {
   --ru-ink: var(--ru-card-ink); --ru-muted: var(--ru-card-muted); --ru-link: var(--ru-accent); --ru-focus: var(--ru-accent); --ru-lip: var(--ru-card-lip);
 }
 /* A button with no card under it, standing on the world. */
 .ru-btn { --ru-lip: var(--ru-page-lip); }
 .ru-panel .ru-btn, .ru-detail .ru-btn, .ru-stopcard .ru-btn, .ru-card .ru-btn, .ru-hints-card .ru-btn, .ru-sheet .ru-btn { --ru-lip: var(--ru-card-lip); }
 .ru-hints-card .ru-btn:not(.ru-btn-primary) { background: var(--ru-soft); }
-.ru :where(button, [role="button"], a) { touch-action: manipulation; } /* low priority: the tile in hand keeps touch-action: none */
-.ru-game, .ru-x, .ru-cat, .ru-today, .ru-tabs, .ru-moment, .ru-case-item, .ru-streakpill, .ru-sstrip, .ru-spanel { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.ru :where(button, [role="button"], a) { touch-action: manipulation; } .ru-game, .ru-x, .ru-cat, .ru-tabs, .ru-moment, .ru-case-item, .ru-streakpill, .ru-sstrip, .ru-spanel { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .ru-detail, .ru-detail *, .ru-panel .ru-got { -webkit-user-select: text; user-select: text; }
 .ru *, .ru *::before, .ru *::after { box-sizing: border-box; }
 :where(.ru) button, :where(.ru) input, :where(.ru) textarea { font: inherit; color: inherit; }
@@ -132,7 +126,7 @@
 @keyframes ru-enter-pop { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
 .ru-game { animation: ru-enter-game 240ms ease both; }
 @keyframes ru-enter-game { from { opacity: 0; } to { opacity: 1; } }
-.ru-game[data-hit] .ru-boardwrap { animation: ru-flinch 380ms cubic-bezier(.36, .07, .19, .97) both; }
+
 .ru-game[data-hit]::after { content: ""; position: absolute; inset: 0; z-index: 60; pointer-events: none; box-shadow: inset 0 0 0 6px var(--ru-hit, rgba(255, 90, 80, 0.8)), inset 0 0 90px var(--ru-hit2, rgba(255, 70, 60, 0.32)); animation: ru-fade-out 420ms ease both; }
 @keyframes ru-flinch { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-7px); } 40%, 60% { transform: translateX(7px); } }
 @keyframes ru-fade-out { from { opacity: 1; } to { opacity: 0; } }
@@ -176,15 +170,6 @@
 html.ru-wipe::view-transition-old(root), html.ru-wipe::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 html.ru-wipe::view-transition-new(root) { z-index: 3; }
 
-/* Today's trivia: its name, one small line, Play. */
-.ru-today {         margin-bottom: 5px; }
-.ru-today > .art { flex: none; display: flex; }
-.ru-today .tx { flex: 1;     }
-.ru-today h2 { margin: 0; font-weight: 800; font-size: clamp(19px, 5.4cqw, 22px); letter-spacing: -0.4px; line-height: 1.12; overflow-wrap: break-word; }
-.ru-today .sub {     overflow-wrap: break-word; }
-.ru-today .act { flex: none;  }
-.ru-today .ru-btn-primary:active { box-shadow: 0 1px 0 var(--ru-cta-lip); transform: translateY(3px); }
-.ru-today.done > .art { width: 46px; height: 46px; border-radius: 50%; align-items: center; justify-content: center; background: var(--ru-mint); color: #17122B; }
 .ru-marks { display: flex; gap: 4px; flex-wrap: wrap; }
 .ru-mark { width: 24px; height: 24px;  display: flex; align-items: center; justify-content: center;   }
 .ru-mark svg { width: 13px; height: 13px; }
@@ -202,12 +187,7 @@ html.ru-wipe::view-transition-new(root) { z-index: 3; }
 .ru-search-in { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--ru-ink); font-size: 16px; }
 .ru-search-in::placeholder { color: var(--ru-muted); opacity: 1; }
 .ru-regions {  flex-direction: column; gap: 14px; }
-.ru-region { display: flex; flex-direction: column; gap: 6px; }
-.ru-region-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.ru-region-name { margin: 0; font-weight: 800; font-size: 17px; letter-spacing: -0.2px; color: var(--ru-ink); }
-.ru-shelf { display: flex; gap: 10px; overflow-x: auto; margin: 0 -16px; padding: 4px 16px 12px; scroll-padding-inline: 16px; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.ru-shelf::-webkit-scrollbar { display: none; }
-.ru-regions.searching .ru-shelf { flex-wrap: wrap; overflow: visible; }
+
 .ru-art { display: inline-flex; line-height: 0; }
 .ru-art svg { display: block; overflow: visible; }
 .ru-art .m { fill: var(--am, #FFFFFF); } .ru-art .d { fill: var(--ad, rgba(23, 18, 43, 0.2)); } .ru-art .a { fill: var(--aa, #FFD23F); } .ru-art .i { fill: var(--ai, #17122B); }
@@ -228,12 +208,8 @@ html.ru-wipe::view-transition-new(root) { z-index: 3; }
 .ru-win::before { content: none; }
 .ru-cat-name { flex: none;  display: flex;        word-break: normal; overflow-wrap: normal; }
 .ru-cat.tall .ru-cat-name { height: 52px; } /* a name that needs four short lines, in a long-word language */
-html[lang="ko"] .ru-cat-name { word-break: keep-all; } /* Korean wraps between words, never inside one */
-/* Every category at once: the world's own card. */
-.ru-medal { position: absolute; top: 10px; left: 10px;  min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; display: flex; align-items: center; justify-content: center;   font-weight: 800; font-size: 12.5px; font-variant-numeric: tabular-nums; box-shadow: 0 2px 0 rgba(10, 6, 30, 0.2); }
-.ru-medal[data-m="bronze"] { background: #F2B58A; color: #17122B; }
-.ru-medal[data-m="silver"] { background: #E7E3F2; color: #17122B; }
-.ru-medal[data-m="gold"] { background: #FFD23F; color: #17122B; box-shadow: 0 2px 0 #C79400; }
+html[lang="ko"] .ru-cat-name { word-break: keep-all; } 
+
 .ru-empty { margin: 4px 2px; font-size: 15px; font-weight: 500; color: var(--ru-muted); }
 .ru-empty:empty { display: none; }
 /* A row of pill buttons that swipes sideways on a phone (Know me's lists). */
@@ -267,8 +243,7 @@ html[lang="ko"] .ru-cat-name { word-break: keep-all; } /* Korean wraps between w
 .ru-ystat b {     font-variant-numeric: tabular-nums; }
 .ru-yhead { display: flex; align-items: center; justify-content: space-between; gap: 10px;   }
 .ru-yhead h2 { margin: 0;    }
-.ru-minilevels { display: inline-flex; gap: 2px;    }
-.ru-minilevels button {  padding: 0 12px; border: 0; border-radius: 999px; background: transparent;    cursor: pointer; }
+
 .ru-bests { display: grid;  gap: 0;  }
 .ru-bests .row { display: flex; align-items: center; justify-content: space-between; gap: 8px;  }
 .ru-bests .row:nth-child(odd) { border-right: 1px solid var(--ru-hair); }
@@ -343,12 +318,12 @@ div.ru-row { cursor: default; }
   .ru-page { padding: 22px 28px 32px; }
   .ru-page.tabbed { padding-bottom: 110px; }
   .ru-filters { margin: 0; padding: 2px 0 6px; flex-wrap: wrap; overflow: visible; }
-  .ru-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); margin: 0; padding: 4px 0 8px; overflow: visible; }
+  
   .ru-cat { flex: none; }
   .ru-tabs { left: 50%; right: auto; bottom: 16px; transform: translateX(-50%); gap: 6px; padding: 6px 12px; border-radius: 999px;  }
   .ru-tab {  flex-direction: row; gap: 7px; min-height: 44px;   }
   .ru-tab .ru-note-count { position: static; }
-  .ru-today h2 { font-size: 26px; }
+  
 }
 /* A real computer page: the menu down the left, the game in the middle, today on the right. */
 .ru-railbrand { display: none; }
@@ -365,8 +340,8 @@ div.ru-row { cursor: default; }
   /* The rail holds the logo: the top of the page is difficulty and, until the right column appears, the streak. */
   .ru-hometop .ru-brand { display: none; }
   .ru-brand { font-size: 28px; }
-  .ru-region-name { font-size: 19px; }
-  .ru-shelf { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 12px; }
+  
+  
   .ru-win { border-radius: 18px; }
   .ru-cat.tall .ru-cat-name { height: 54px; }
 }
@@ -385,7 +360,7 @@ div.ru-row { cursor: default; }
 .ru-titlebox { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; }
 .ru-title { margin: 0; min-width: 0; font-weight: 800; font-size: 20px; letter-spacing: -0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ru-title.two { white-space: normal; font-size: 15px; letter-spacing: 0; line-height: 1.08; text-overflow: clip; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
-.ru-title-level { flex: none; display: none; color: var(--ru-muted); }
+
 .ru-info .ru-help {   font-weight: 800; font-size: 16px; }
 .ru-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; flex: none; }
 .ru-bars span { width: 4.5px; border-radius: 2px; background: currentColor; opacity: 0.3; }
@@ -404,7 +379,7 @@ div.ru-row { cursor: default; }
 .ru-streak { flex: none; font-weight: 500; font-size: 13px; color: var(--ru-muted); white-space: nowrap; }
 .ru-streak b { font-weight: 800; font-size: 17px; color: var(--ru-ink); }
 .ru-streak.hot b { animation: ru-squash 300ms ease-out both; }
-.ru-sidestats { display: none; }
+
 .ru-gameart { display: none; }
 @container rankup (min-width: 380px) {
   /* The category's little card beside its name, in every mode. */
@@ -413,15 +388,12 @@ div.ru-row { cursor: default; }
   .ru-gameart .ru-win::before { display: none; }
   .ru-gameart svg { width: 23px; height: 23px; }
 }
-.ru[data-state="over"] .ru-info .ru-streak, .ru[data-state="over"] .ru-sidestats, .ru[data-state="tot-end"] .ru-xinfo .ru-streak, .ru[data-state="over"] .ru-help { visibility: hidden; }
-
-.ru-boardwrap { grid-area: board; position: relative; min-height: 0; display: flex; }
+.ru[data-state="over"] .ru-info .ru-streak, .ru[data-state="tot-end"] .ru-xinfo .ru-streak, .ru[data-state="over"] .ru-help { visibility: hidden; }
 
 /* The board is the world: the road a shade lighter, the hills a shade deeper. */
 .ru-board { flex: 1; min-width: 0; position: relative; overflow-y: auto; overflow-x: hidden; overflow-anchor: none;   overscroll-behavior: contain; touch-action: pan-y; isolation: isolate; scrollbar-width: none; }
 .ru-board::-webkit-scrollbar { display: none; }
-.ru-track { position: relative; margin-top: auto; width: 100%; flex-shrink: 0; overflow: hidden; }
-.ru-scenery, .ru-road { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+
 .ru-flag .podium { fill: var(--ru-sun); }
 .ru-flag .pole { fill: none; stroke: var(--ru-on-page); stroke-width: 3; stroke-linecap: round; }
 .ru-flag .pennant { fill: var(--ru-sun); }
@@ -454,21 +426,6 @@ div.ru-row { cursor: default; }
 .ru-tile.right::after, .ru-x-tot .ru-x-pick.win::after {   animation: ru-stamp 900ms ease both; }
 .ru-tile.right { animation: ru-ring 560ms ease-out both; }
 
-/* The tile in your hand: shaped like a tile, its number hidden. */
-.ru-hold { position: absolute; left: 0; top: 0; z-index: 40; height: 68px; padding: 4px 12px; display: flex; flex-direction: column; justify-content: center; gap: 1px; border: 0; border-radius: 16px; box-shadow: 0 5px 0 var(--ru-cta-lip), 0 18px 30px rgba(10, 6, 30, 0.36); background: var(--ru-hand); color: var(--ru-hand-ink); pointer-events: none; will-change: transform; transition: background-color 160ms, color 160ms; }
-.ru-hold .v { display: block; font-weight: 800; font-size: 21px; letter-spacing: -0.4px; line-height: 1.1; white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
-.ru-hold .l { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-weight: 500; font-size: 12px; line-height: 1.15; }
-.ru-hold.open { background: #FFFFFF; color: #17122B; box-shadow: 0 5px 0 rgba(10, 6, 30, 0.3), 0 18px 30px rgba(10, 6, 30, 0.36); }
-.ru-hold[data-verdict="right"] { background: var(--ru-mint); }
-.ru-hold[data-verdict="wrong"] { background: var(--ru-coral); }
-
-/* The two ends of the scale sit on the panel wherever the path has scrolled to (round 3:
- * they used to scroll inside it, and a tile passing under one left half a word showing).
- * The path fades out under them, only at an end that's scrolled out of view, so a number
- * is never covered and a sign is never half hidden. */
-.ru-sign { position: absolute; left: 50%; z-index: 4; transform: translateX(-50%);          white-space: nowrap; pointer-events: none; }
-.ru-sign.up { top: 8px; }
-.ru-sign.down { bottom: 8px; }
 @property --ru-ft { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
 @property --ru-fb { syntax: "<length-percentage>"; inherits: false; initial-value: 0px; }
 .ru-board { --ru-ft: 0px; --ru-fb: 0px; transition: --ru-ft 200ms ease, --ru-fb 200ms ease; }
@@ -480,28 +437,6 @@ div.ru-row { cursor: default; }
   mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.1) calc(var(--ru-ft) * 0.45), #000 var(--ru-ft), #000 calc(100% - var(--ru-fb)), rgba(0, 0, 0, 0.1) calc(100% - var(--ru-fb) * 0.45), transparent 100%);
 }
 
-.ru-tray {
-  grid-area: tray; position: relative; z-index: 6; height: calc(112px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); padding: 14px 16px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-  touch-action: none; cursor: grab;
-}
-.ru-tray-title { display: none; }
-.ru-hand {
-  position: relative; width: 100%; max-width: 420px; 
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    text-align: left;
-  touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
-  transition: background-color 120ms, color 120ms, box-shadow 120ms;
-}
-.ru-hand.arrive { animation: ru-arrive 340ms cubic-bezier(.34, 1.56, .64, 1) both; }
-.ru-hand.lifted { background: var(--ru-lift); color: var(--ru-on-page-2); box-shadow: none; }
-.ru-hand.lifted .ru-q { visibility: hidden; }
-.ru-hand-text { flex: 1; min-width: 0; }
-.ru-hand-name { font-weight: 800;  line-height: 1.1; display: -webkit-box; -webkit-box-orient: vertical;  line-clamp: 1; overflow: hidden; }
-.ru-hand-detail { font-weight: 500; font-size: 13px; line-height: 1.2; margin-top: 2px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
-.ru-q { flex-shrink: 0; min-width: 34px; display: flex; align-items: center; justify-content: center;   line-height: 1;  }
-.ru-back { width: 100%; max-width: 420px; }
-
 @container rankup (min-width: 900px) {
   .ru-game { grid-template-columns: minmax(200px, 1fr) minmax(440px, 680px) minmax(240px, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: "info board tray"; gap: 28px; padding: 18px max(24px, calc((100cqw - 1240px) / 2 + 24px));  }
   .ru-info { padding: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -512,23 +447,22 @@ div.ru-row { cursor: default; }
   .ru-bar { height: auto; display: grid; grid-template-columns: auto auto auto 1fr; align-items: center; gap: 12px 8px; }
   .ru-titlebox { grid-column: 1 / -1; grid-row: 2; }
   .ru-title, .ru-title.two { font-size: 32px; letter-spacing: -0.8px; line-height: 1.05; white-space: normal; overflow-wrap: normal; -webkit-line-clamp: 4; line-clamp: 4; }
-  .ru-title-level { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 15px; color: var(--ru-on-page-2); }
+  
   .ru-hearts { grid-column: 1 / -1; grid-row: 3; }
   .ru-heart { width: 28px; height: 26px; }
   .ru-streak { display: none; }
-  .ru-sidestats { display: flex; gap: 22px; }
-  .ru-stat span { display: block; font-weight: 600; font-size: 15.5px; color: var(--ru-muted); }
-  .ru-stat b { display: block; font-weight: 800; font-size: 40px; line-height: 1.05; white-space: nowrap; }
-  .ru-boardwrap {  border-radius: 28px; overflow: hidden; }
-  .ru-tray { height: auto;   box-shadow: none; justify-content: flex-start; align-items: stretch; padding: 46px 0 0; gap: 10px; cursor: default; }
-  .ru-tray-title { display: block; font-weight: 800; font-size: 19px; }
-  .ru-hand {  max-width: 300px;     }
-  .ru-hand-name {   line-clamp: 2; }
-  .ru-hand-detail { font-size: 15px;   margin-top: 4px; }
-  .ru-back { max-width: 300px; font-size: 17px; }
-  /* A computer's board is wider, so its tiles are too (216 px), with bigger words. */
-  .ru-sign.up { top: 12px; }
-  .ru-sign.down { bottom: 12px; }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 }
 
 /* ---- moments ------------------------------------------------------------ */
@@ -536,11 +470,6 @@ div.ru-row { cursor: default; }
 .ru[data-scroll="page"] .ru-confetti { position: fixed; }
 .ru-confetti i { position: absolute; top: 0;  }
 .ru-burst { position: absolute; z-index: 30; transform: translateX(-50%); background: var(--ru-sun); color: #17122B; border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 15px; white-space: nowrap; box-shadow: 0 4px 0 var(--ru-cta-lip); pointer-events: none; animation: ru-pop 1.7s ease both; }
-.ru-bit { position: absolute; z-index: 30; width: 10px; height: 6px; border-radius: 2px; pointer-events: none; background: var(--ru-coral); }
-.ru-bit[data-c="mint"] { background: var(--ru-mint); }
-.ru-bit[data-c="violet"] { background: #FFFFFF; }
-.ru-bit[data-c="sun"] { background: var(--ru-sun); }
-.ru-bit[data-c="paper"] { background: #FFFFFF; box-shadow: 0 0 0 1px rgba(23, 18, 43, 0.2); }
 
 /* ---- overlays: end, details, rules, stops, settings' boxes ------------------- */
 .ru-overlay {  inset: 0; z-index: 50; background: rgba(10, 6, 30, 0.46); -webkit-backdrop-filter: blur(3px) saturate(0.9); backdrop-filter: blur(3px) saturate(0.9); animation: ru-fade 160ms ease both; }
@@ -622,15 +551,9 @@ div.ru-row { cursor: default; }
 .ru-trip i[data-s="done"] { background: var(--ru-mint); }
 .ru-trip i[data-s="now"] { background: var(--ru-sun); width: 22px; height: 22px; }
 
-/* ---- round 4: the reveal line, stars, the tour ---- */
-
-.ru-tray-row { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 420px; }
-.ru-tray-row .ru-hand { flex: 1; min-width: 0; }
-
-
 .ru-tag { position: absolute; left: 12px; top: -11px; z-index: 1; background: #FFD23F; color: #17122B; border-radius: 999px; padding: 1px 9px; font-weight: 800; font-size: 11px; line-height: 17px; white-space: nowrap; box-shadow: 0 1px 3px rgba(23, 18, 43, 0.2); }
 @container rankup (min-width: 900px) {
-  .ru-tray-row { flex-direction: column; align-items: stretch; max-width: 300px; }
+  
 }
 
 /* ---- motion -------------------------------------------------------------- */
@@ -646,8 +569,7 @@ div.ru-row { cursor: default; }
 .ru[data-motion="reduce"] *, .ru[data-motion="reduce"] *::before, .ru[data-motion="reduce"] *::after {
   animation-duration: 150ms !important; animation-delay: 0ms !important; transition-duration: 150ms !important;
 }
-.ru[data-motion="reduce"] .ru-hand.arrive, .ru[data-motion="reduce"] .ru-panel,
-.ru[data-motion="reduce"] .ru-tile.right { animation-name: ru-fade !important; }
+.ru[data-motion="reduce"] .ru-panel, .ru[data-motion="reduce"] .ru-tile.right { animation-name: ru-fade !important; }
 
 /* Small phones (320-359 px): everything must still fit. Keep this block last. */
 @container rankup (max-width: 359px) {
@@ -656,7 +578,7 @@ div.ru-row { cursor: default; }
   .ru-info .ru-help {   font-size: 14px; }
   .ru-title { font-size: 17px; }
   .ru-title.two { font-size: 13.5px; }
-  .ru-title-level { display: none; }
+  
   .ru-heart { width: 19px; height: 18px; }
   .ru-streak { font-size: 12px; }
   .ru-streak b { font-size: 15px; }
@@ -664,8 +586,8 @@ div.ru-row { cursor: default; }
   .ru-page { padding: 12px 12px 24px; }
   .ru-page.tabbed { padding-bottom: 96px; }
   .ru-filters { margin: 0 -12px; padding: 2px 12px 6px; }
-  .ru-shelf { margin: 0 -12px; padding: 4px 12px 12px; }
-  .ru-today h2 { font-size: 18px; }
+  
+  
   .ru-cat { flex-basis: 96px;  }
   .ru-carry { flex-wrap: wrap; }
   .ru-carry .ru-btn-primary { width: 100%; }

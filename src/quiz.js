@@ -49,8 +49,10 @@
     return noun ? f + " " + noun : f;
   };
   // "Taller than Burj Khalifa (828 m)": a language's own phrase carries {x} and {v}; English's is the words before them.
-  const thanLine = (d, r) => { const t = say(d).than || ((d.top || tx("Higher")) + " " + tx("than")), v = shown(d, r.value);
-    return /\{x\}/.test(t) ? t.replace("{x}", r.label).replace("{v}", v) : t + " " + r.label + " (" + v + ")"; };
+  // A language's own phrase carries its unit beside {v} ("{v}回"), so it gets the plain number there, as every other
+  // comparison line does; the English words get the number with its unit noun ("18,575 runs").
+  const thanLine = (d, r) => { const t = say(d).than || ((d.top || tx("Higher")) + " " + tx("than"));
+    return /\{x\}/.test(t) ? t.replace("{x}", r.label).replace("{v}", E.format(r.value, d.format)) : t + " " + r.label + " (" + shown(d, r.value) + ")"; };
   const firstWords = (d) => tx("{x} first", { x: d.top || tx("Highest") });
 
   // Four tiles of one category, no two a coin flip, from a window of the pool as wide as the stage allows.

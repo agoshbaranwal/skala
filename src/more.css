@@ -7,7 +7,6 @@
 @container rankup (min-width: 640px) and (max-width: 899px) { .ru-tab { flex: none; min-width: 88px; padding-inline: 12px; } }
 @container rankup (min-width: 900px) { .ru-tab { flex: none; padding-inline: 14px; } }
 
-
 /* A screen of its own: Rush and This or that */
 .ru-x {  overflow-y: auto;  margin: 0 auto; padding: calc(10px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px))) 16px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))); display: flex; flex-direction: column; gap: 12px; }
 .ru[data-scroll="page"] .ru-x {  height: 100dvh; }
@@ -29,7 +28,6 @@
 .ru-x-pick:disabled { cursor: default; }
 .ru-x-pick .val {     font-variant-numeric: tabular-nums; }
 .ru-x-or { align-self: center;    }
-
 
 /* Friends and its games */
 .ru-x-h { margin: 0; font-weight: 800; font-size: 26px; letter-spacing: -0.7px; line-height: 1.1; text-wrap: balance; }
@@ -95,31 +93,20 @@ button.ru-item { cursor: pointer; }
 /* On a computer, Friends and its games read as one column, like You and Settings. */
 .ru-page[data-page="friends"] .ru-page-in, .ru-page[data-page^="settle"] .ru-page-in, .ru-page[data-page^="knowme"] .ru-page-in { max-width: 680px; }
 
-/* The fact beside the tile you just placed (his pick, 8 Nov 2026): white, calm, pointing at the tile. */
-.ru-bubble { position: absolute; left: 0; bottom: 0; z-index: 26; box-sizing: border-box;  border-radius: 14px; background: var(--ru-surface); color: var(--ru-ink);    pointer-events: none; animation: ru-bub-in 220ms cubic-bezier(.2, .9, .3, 1.2) both; }
-.ru-bubble.out { animation: ru-bub-out 180ms ease both; }
-.ru-bubble::after { content: ""; position: absolute;  width: 12px; height: 12px;  background: inherit; transform: rotate(45deg); border-radius: 2px; }
-.ru-bubble[data-side="right"]::after { left: -5px; }
-.ru-bubble[data-side="left"]::after { right: -5px; }
-.ru-bubble .chip { display: inline-block; white-space: nowrap; border-radius: 999px; padding: 1px 8px; font-weight: 800; font-size: 11.5px; background: #DDF8EC; color: #0F6B43; }
-.ru-bubble[data-ok="false"] .chip { background: #FFE5E1; color: #A3271A; }
-.ru-bubble .fa { display: block;  font-weight: 500; }
 @container rankup (min-width: 900px) {
-  .ru-bubble {   border-radius: 16px; }
-  .ru-bubble .chip { font-size: 13px; padding: 2px 9px; }
-  /* Rush's clock across the top of the path; the top sign steps down under it. */
-  .ru-boardwrap:has(> .ru-rushbar) { flex-direction: column; }
-  .ru-boardwrap > .ru-rushbar { flex: none; margin: 16px 20px 2px; z-index: 5; }
-  .ru-boardwrap:has(> .ru-rushbar) .ru-board { min-height: 0; }
-  .ru-boardwrap:has(> .ru-rushbar) .ru-sign.up { top: 60px; }
-  .ru-boardwrap > .ru-rushbar .ru-minus, .ru-boardwrap > .ru-rushbar .ru-plus { top: 36px; } /* under the bar: the panel's edge would cut it above */
+  
+  
+  
+  
+  
+  
+   /* under the bar: the panel's edge would cut it above */
   /* Higher keeps its count in a row on a computer too (Classic shows it in the side column). */
   .ru-xinfo .ru-streak { display: block; grid-column: 3; justify-self: end; font-size: 15px; }
   .ru-xinfo .ru-streak b { font-size: 22px; }
 }
 @keyframes ru-bub-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ru-bub-out { to { opacity: 0; } }
-.ru[data-motion="reduce"] .ru-bubble { animation: none; }
 
 /* Rush's timer (his pick B): a thick bar that drains, the seconds inside in tenths. */
 .ru-rushbar { position: relative;     overflow: visible; }
@@ -314,30 +301,25 @@ html[lang="ja"] .ru-x-q h1, html[lang="ja"] .ru-end-sub, html[lang="ja"] #ru-end
 
 /* Other languages run longer: a button's words may take two lines, a name in the tray two lines (then its description one). */
 html:not([lang="en"]) .ru-actions-row .ru-btn { line-height: 1.08; padding: 2px 5px;  }
-html:not([lang="en"]) .ru-hand-name { -webkit-line-clamp: 2; line-clamp: 2; }
-@container rankup (max-width: 899.98px) { .ru-hand-text[data-two] .ru-hand-detail {  line-clamp: 1; } }
+
+@container rankup (max-width: 899.98px) {  }
 
 .ru-mtrack .stop em { white-space: nowrap; }
 /* Only the phone's drop-down: from 900 up the same element is the row of three in the top bar. */
 html:not([lang="en"]) .ru-seg button svg { display: none; }
-html:not([lang="en"]) .ru-bubble .chip { white-space: normal; }
 
-/* The sweep across every language and screen width (9 Nov 2026): whole names, whole words, nothing pushed out. */
-html[lang="ja"] .ru-tile .l, html[lang="ja"] .ru-hold .l, html[lang="ja"] .ru-hand-name { word-break: normal; }
+html[lang="ja"] .ru-tile .l { word-break: normal; }
 html:not([lang="en"]) .ru-case-item .nm { hyphens: auto; overflow-wrap: anywhere; }
 @container rankup (min-width: 900px) {
-   /* the "?" sits in this space: no name runs under it */
-  .ru-hand-text { width: 100%; } /* so a word too long for the card shows up as too long, and the name is made to fit */
-  .ru-hand-name, html:not([lang="en"]) .ru-hand-name {  line-clamp: 3; }
-  .ru-hand-detail { -webkit-line-clamp: 4; line-clamp: 4; }
+    
+  
 }
 @container rankup (max-width: 379px) {
-  html:not([lang="en"]) .ru-today h2 { font-size: 18px; }
+  
 }
 @container rankup (max-width: 359px) {
-  html:not([lang="en"]) .ru-today .ru-cal { display: none; }
+  
 }
-html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 
 /* Playing with friends: a lane of tiles per player along the top of the game, one tile per answer (his pick C,
  * 10 Nov 2026: "Tiles climbing. The tiles should correspond to the right or wrong answers given"). */
@@ -408,7 +390,7 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 @container rankup (min-width: 900px) {
   /* Upright on a computer too: the phone's shape, in the middle of the window. */
   .ru[data-film="true"] .ru-x.ru-x-tot > * { max-width: 480px; }
-  .ru[data-film="true"] .ru-x-tot .ru-title-level { display: none; } /* as on a phone: the narrow header keeps room for the name */
+   /* as on a phone: the narrow header keeps room for the name */
   .ru[data-film="true"] .ru-x-tot .ru-x-pair { flex-direction: column; flex: 1; margin-top: 0; padding: 0; }
   .ru[data-film="true"] .ru-x-tot .ru-x-pick b { font-size: 30px; }
   .ru[data-film="true"] .ru-x-tot .ru-x-pick .val { font-size: 44px; }
@@ -451,30 +433,13 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru[data-state="home"] .ru-logo .bg { fill: #4B2FD0; }
 .ru[data-state="home"] .ru-logo .tp { fill: #FFFFFF; }
 .ru-homecol { display: flex; flex-direction: column;  width: 100%; max-width: 640px; margin: 0 auto; }
-.ru-home-title { margin: 0;     text-wrap: balance; }
 
-/* Today's trivia: its first tiles waiting on the path, then its name and Play. */
-.ru-today .low { display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 18px; }
+ 
 
-/* The topics: a poster each, its picture breaking out of the corner. */
-.ru-posters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.ru-posters[hidden] { display: none; }
-.ru-poster { position: relative; overflow: hidden; display: flex; flex-direction: column;  align-items: flex-start;  min-width: 0;   border: 0;   color: #FFFFFF; font: inherit; text-align: left;  cursor: pointer; transition: transform 90ms, box-shadow 90ms; }
-.ru-poster:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--lip); }
-.ru-poster:focus-visible { outline: 3px solid var(--ru-focus); outline-offset: 3px; }
-.ru-poster .art { position: absolute;   border-radius: inherit; pointer-events: none; } /* the picture breaks out of the corner, clipped here */
-.ru-poster .pic {  right: -20px; top: -24px;      pointer-events: none; }
-.ru-poster .nm { position: relative; max-width: 100%;       }
-.ru-poster .ln { position: relative; max-width: 100%;      }
-/* Round 21 polish: on All topics a two-line name ("Nature and science", "Everyday things") ran under the picture in the
-   corner; the picture there is smaller and higher, and two-line names balance. A one-word name keeps the full width, so
-   "Películas" is never cut. */
-.ru-poster .nm { text-wrap: balance; }
-.ru-posters.all .ru-poster .pic {   right: -12px; top: -16px; }
-@media (hover: hover) { .ru-poster:hover { filter: brightness(1.05); } }
+@media (hover: hover) {  }
 @container rankup (min-width: 600px) {
-  .ru-posters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .ru-posters.all { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  
+  
 }
 
 /* The short list at the end of the home: more topics, and playing with a friend. */
@@ -491,32 +456,8 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 
 /* A topic's page and the page of every topic. */
 .ru-page[data-page="topic"] .ru-page-in, .ru-page[data-page="topics"] .ru-page-in { max-width: 760px; }
-.ru-tgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));   }
-.ru-tgrid .ru-cat { flex: none; width: auto; min-width: 0; }
-@container rankup (min-width: 600px) { .ru-tgrid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
 
-/* The sheet: how to play, how hard, Play. */
-.ru-psheet .hd { justify-content: flex-start; gap: 12px; }
-.ru-psheet .hd .ru-win { flex: none;    }
-.ru-psheet .hd .t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.ru-psheet .hd h3 {  overflow-wrap: break-word; }
-.ru-pslabel { flex: none;     }
-.ru-psways { flex: none;  flex-direction: column;  }
-.ru-psway { display: flex;     border: 2px solid var(--ru-hair);  background: var(--ru-surface); color: var(--ru-ink); font: inherit;  cursor: pointer; }
-.ru-psway .pic {   --ad: rgba(10, 6, 30, 0.14); flex: none;     display: grid; place-items: center; }
-.ru-psway .tx { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.ru-psway b { font-weight: 800;  }
-.ru-psway small { font-weight: 500; font-size: 13.5px; line-height: 1.2; color: var(--ru-muted); }
-.ru-pslvls { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px;   }
-.ru-pslvl { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0;  padding: 4px; border: 0;  background: transparent; color: var(--ru-ink); font: inherit; text-align: center; cursor: pointer; }
-.ru-pslvl b { font-weight: 800; font-size: 15.5px; }
-.ru-pslvl b, .ru-pslvl small { display: block; max-width: 100%; }
-.ru-pslvl small { font-weight: 500; font-size: 12px; line-height: 1.15; color: var(--ru-muted); }
-.ru-pslvl[aria-checked="true"] {  color: #FFFFFF; }
-.ru-pslvl[aria-checked="true"] small { color: inherit; opacity: 0.88; }
-.ru[data-theme="dark"] .ru-pslvl[aria-checked="true"] { color: #17122B; }
-.ru-psplay { flex: none; width: 100%;  margin-top: 6px; font-size: 21px; }
-
+@container rankup (min-width: 600px) {  }
 
 /* The first game teaches itself (11 Nov 2026, coach in ui.js): one line just above the tile in your hand, a finger that
  * pulls it up, nothing to tap or close. Touches go straight through to the game. */
@@ -572,10 +513,6 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .mk.ok { background: #1E9E61; }
 .mk.no { background: #D93A45; }
 
-/* Today's puzzle, done: Play it again, Share beside it (11 Nov 2026). */
-.ru-todaybtns { display: flex; align-items: center; gap: 8px; }
-.ru-today .ru-todayshare { min-height: 48px; min-width: 48px; padding: 0 12px; display: inline-grid; place-items: center; background: var(--ru-soft); color: var(--ru-ink); box-shadow: none; font-size: 14px; }
-
 /* Round 17 (11 Nov 2026): the friend games. Blind rank: the tile in play on top, five slots under it. */
 /* Who knows you best; who called it best. */
 .ru-board-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -600,27 +537,6 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-calllock { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14px; }
 .ru-calllocknote { margin: -4px 0 0; opacity: 0.85; }
 
-/* Round 19 (13 Nov 2026). Today's puzzle, his pick D: a hand of three of the day's cards on the world's deep colour, the
-   category and its two ends, Play. Kept short so the topics show under it on a phone's first screen. */
-.ru-today.ru-tcard { display: flex; flex-direction: column; align-items: stretch;     
-    }
-.ru-tfan { position: relative;  }
-.ru-tfan .tc {       box-sizing: border-box;  
-    display: flex; flex-direction: column;  gap: 4px;   }
-.ru-tfan .tc[data-i="1"] { z-index: 2;   }
-.ru-tfan .tc i { align-self: flex-start;    box-sizing: border-box;   display: grid; place-items: center;
-  font-style: normal;   }
-.ru-tfan .tc b {    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; overflow-wrap: break-word; hyphens: auto; }
-.ru-tcard .tx { display: flex; flex-direction: column;    min-width: 0; }
-.ru-tcard h3 { margin: 0;        }
-.ru-tends svg { flex: none; opacity: 0.75; }
-.ru-tscore { margin: 0; text-align: center; font-weight: 900; font-size: 15px; color: #FFD23F; }
-.ru-tcard .act { display: flex;  }
-.ru-tcard .ru-todaybtns .ru-btn-primary { flex: 1; }
-.ru-tcard .ru-todayshare { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
-/* The light/dark switch beside the flag. */
-/* The sheet says it's today's puzzle above the category's name. */
-.ru-pskicker { display: block;      }
 /* Keep going, under today's result: the other way to play it, then two more categories. */
 .ru-keepgo { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1.5px solid rgba(23, 18, 43, 0.1); }
 .ru-keepgo h3 { margin: 0; font-weight: 900; font-size: 18px; }
@@ -633,28 +549,15 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru-kgrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .ru-kgcat { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; border: 0; border-radius: 18px; background: var(--ru-soft); color: var(--ru-ink); font: inherit; text-align: left; cursor: pointer; }
 .ru-kgcat b { font-weight: 800; font-size: 15px; line-height: 1.15; overflow-wrap: break-word; hyphens: auto; }
-/* The two ends of the path (13 Nov 2026): bigger, an arrow in a chip, so they're read before the first move. */
-.ru-sign { height: auto; display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px 5px 6px; border-radius: 14px;   line-height: 20px;  }
-.ru-sign .ar { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px;   font-style: normal; }
-.ru-sign .w { white-space: nowrap; }
-@container rankup (min-width: 900px) { .ru-sign {  padding: 6px 15px 6px 7px; } }
-/* The first tile's hand (13 Nov 2026): it presses the tile, carries a faint copy to the nearest +, lets go and fades.
-   --x/--y: the tile's middle; --dx/--dy: from there to the +. A touch pauses it (.paused). */
-.ru-coachhand {     transition: opacity 260ms; }
-.ru-coachhand.paused { opacity: 0; }
-.ru-coachhand .hand { position: absolute; left: var(--x); top: var(--y); width: 42px; height: 50px; margin: -6px 0 0 -14px; fill: #FFFFFF; stroke: #17122B; stroke-width: 2.6px; stroke-linejoin: round;
-  filter: drop-shadow(0 4px 6px rgba(10, 6, 30, 0.35)); animation: ru-hand 3.2s cubic-bezier(.45, .05, .3, 1) infinite; }
-.ru-coachhand .ghost { position: absolute; left: var(--x); top: var(--y); width: var(--tw); min-height: var(--th); margin: calc(var(--th) / -2) 0 0 calc(var(--tw) / -2); box-sizing: border-box;
-  display: flex; align-items: center; justify-content: center; padding: 8px 12px; border-radius: 18px; background: #FFD23F; color: #17122B; font-weight: 900; font-size: 15px; text-align: center;
-  box-shadow: 0 8px 20px rgba(10, 6, 30, 0.25); opacity: 0; animation: ru-hand-ghost 3.2s cubic-bezier(.45, .05, .3, 1) infinite; }
+
+@container rankup (min-width: 900px) {  }
+
 @keyframes ru-hand { 0% { transform: translate(0, 0) scale(1); opacity: 0; } 8% { opacity: 1; } 16% { transform: translate(0, 0) scale(0.88); }
   60% { transform: translate(var(--dx), var(--dy)) scale(0.88); opacity: 1; } 70% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 1; } 84% { opacity: 0; }
   100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
 @keyframes ru-hand-ghost { 0%, 16% { transform: translate(0, 0) scale(1); opacity: 0; } 22% { opacity: 0.88; } 60% { transform: translate(var(--dx), var(--dy)) scale(0.62); opacity: 0.88; }
   72% { opacity: 0; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.62); opacity: 0; } }
-/* Less motion: the hand rests on the tile and the + it would go to glows; nothing travels. */
-.ru[data-motion="reduce"] .ru-coachhand .hand { animation: ru-hand-still 2.4s ease-in-out infinite; }
-.ru[data-motion="reduce"] .ru-coachhand .ghost { display: none; }
+
 @keyframes ru-hand-still { 0%, 100% { transform: scale(1); opacity: 0.95; } 50% { transform: scale(0.9); opacity: 0.75; } }
 /* A small round ? that opens a rule (freezes, medals). */
 .ru-qbtn { flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: var(--ru-soft); color: var(--ru-ink); font: inherit; font-weight: 900; font-size: 14px; cursor: pointer; }
@@ -743,8 +646,6 @@ html:not([lang="en"]) .ru-bubble { hyphens: auto; }
 .ru[data-waiting]::before { content: ""; position: fixed; left: 0; top: 0; z-index: 99; height: 3px; width: 40%; background: #FFD23F; animation: ru-wait 0.9s ease-in-out infinite; }
 @keyframes ru-wait { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
 
-/* What a category counts, under its direction on the play sheet (13 Nov 2026: "only essential details"). */
-.ru-psheet .hd .sub.ru-scope {    opacity: 0.72; }
 /* Call it events: the crowd's order, your points and your place (never strangers' names). */
 .ru-crowd { display: flex; flex-direction: column; gap: 8px; }
 /* At 320 wide (Round 19 checks): a name keeps its width and the call wraps beside it; a friend-game button with a long name
