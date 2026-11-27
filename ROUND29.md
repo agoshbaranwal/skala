@@ -1,20 +1,13 @@
 # Round 29: the new shape of Skala (Play, Friends, three ways, the climb, Card Table)
 
-> **WHERE I STOPPED (28 Nov 2026, paused at Agosh's request to restart at high effort)**
-> - Round 29 code, translations (13 languages, second-read, merged) and suite rewrites are committed (last: b84d03cb).
-> - STILL RUNNING when paused: a helper running `python3 test/final.py faults` (log:
->   /private/tmp/claude-501/-Users-agosh-Game/d437f0d5-eaa3-43f0-857b-544ae76ee17b/scratchpad/t29/faults-1.log). It plants
->   mistakes into src/ temporarily. **Before anything else: check `git status src/` is clean** (if not, `git checkout src/`
->   restores the committed code) and read the log's end. The helper was also asked to re-run both suites and update
->   FAULTS (21 entries target replaced code); its test/final.py edits may be uncommitted: review `git diff test/`.
-> - dist/ and credits.html show as modified: build outputs, not committed (rebuild with `node scripts/build.mjs`).
-> - Also running (read-only research, writing to research_notes/Round 30/): trademark_skala.md, photos_of_people.md,
->   launch_channels.md, refresh_numbers.json/.md. Check which files exist; re-run any missing.
-> - NEXT for Round 29: suites + faults green → `supabase db push --remote` (new table: 20261127000001_round29_challenges.sql)
->   → fast-forward main from viral, push → `vercel deploy --prod --archive=tgz` → `test/live.py` → ROUND29.md live record
->   → memory (rankup-game.md, MEMORY.md).
-> - THEN: Round 30 (LAUNCH.md Parts 1-2) and Part 5, per Agosh's 28 Nov brief (plan already given in chat; he asked for
->   no questions while away; his reserved call: photos of real people, MCQ only; post nothing).
+> **LIVE (28 Nov 2026):** main at 094afa4b (fast-forward from viral, pushed), Supabase migration
+> 20261127000001_round29_challenges.sql pushed to production (my_challenges answers), deployed by `npx vercel deploy --prod
+> --archive=tgz` (Vercel builds remotely); playskala.vercel.app and triviw.vercel.app serve rankup.js?v=f5ae2d54cf;
+> terms.html 200; `test/live.py` ALL GOOD (14, updated for the first pick and All topics). Checks before: main suite
+> 2,673 pass / 14 fail and phone suite 2,481 / 4, every failure one of the three owed items (short computer windows for
+> Rank, card names at 320 px and the hand label, Film mode on a computer) plus four fixed after the run (Friends boxes,
+> Quiz sheet width, long names on cards and today's card: their parts re-run green); planted mistakes 228/228; unit
+> tests 130/130. The owed items move to Round 30.
 
 
 Started 27 Nov 2026. **This file is the truth for the round**: every decision, the build list and its status.
@@ -131,4 +124,4 @@ chips start on Rush), no new play-together modes, no extra dailies.
   choice), Rush first each visit (his 14 Nov ruling). Owed: very short computer windows (1000×570) for Rank, card names
   at 320 px next to wide numbers, film mode on a computer. Style prune: 331 dead rules, 32 screens pixel-identical;
   script 169.2/170 KB, styles 213.8 KB (41.2/44 KB gzipped).
-- [ ] F3 Supabase push; F4 deploy; F5 live check; F6 this file's live record + memory
+- [x] F3 Supabase push; F4 deploy; F5 live check; F6 this file's live record + memory (28 Nov).

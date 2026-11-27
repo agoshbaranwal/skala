@@ -12,17 +12,12 @@ OUT = os.path.join(REPO, "test", "out", "live") + "/"; os.makedirs(OUT, exist_ok
 ok = True
 def check(c_, what):
     global ok; ok &= bool(c_); print(("  ok   " if c_ else "  FAIL ") + what)
-SEED = "if (!sessionStorage.getItem('s')) { sessionStorage.setItem('s', '1'); localStorage.clear(); for (const [k, v] of Object.entries({hintsSeen: true, dlAsked: 'later', cookies: false, installNudge: 'done', dev: 'live25r1'})) localStorage.setItem('rankup:rankup:' + k, JSON.stringify(v)); } window.__e = []; addEventListener('error', e => window.__e.push(e.message));"
+SEED = "if (!sessionStorage.getItem('s')) { sessionStorage.setItem('s', '1'); localStorage.clear(); for (const [k, v] of Object.entries({hintsSeen: true, dlAsked: 'later', cookies: false, favsAsked: true, installNudge: 'done', dev: 'live25r1'})) localStorage.setItem('rankup:rankup:' + k, JSON.stringify(v)); } window.__e = []; addEventListener('error', e => window.__e.push(e.message));"
 built = json.load(open(os.path.join(REPO, "dist", "decks.json")))["decks"]
 def topics(c):
+    """Round 29: All topics lists every category this place gets (the search grid holds them all)."""
     c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.8)
-    ids = set()
-    for t in c.eval("return [...document.querySelectorAll('.ru-posters.all .ru-poster')].map(p => p.dataset.topic)"):
-        if not c.eval("return !!document.querySelector('.ru-posters.all')"): c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.4)
-        c.eval("document.querySelector('.ru-posters.all .ru-poster[data-topic=\"%s\"]').click(); return 1" % t); time.sleep(0.5)
-        ids.update(c.eval("return [...document.querySelectorAll('.ru-tgrid .ru-cat[data-deck]')].map(b => b.dataset.deck)") or [])
-        c.eval("history.back(); return 1"); time.sleep(0.4)
-    return ids
+    return set(c.eval("return [...document.querySelectorAll('.ru-regions .ru-ccard[data-deck]')].map(b => b.dataset.deck)") or [])
 for tz, places, unit in (("Europe/Berlin", {"eu", "de"}, "8,849 m"), ("Asia/Kolkata", {"in", "cricket"}, "8,849 m"), ("America/New_York", {"us"}, "29,032 ft")):
     with Chrome(390, 844, mobile=True) as c:
         c.send("Emulation.setTimezoneOverride", timezoneId=tz)
@@ -42,9 +37,9 @@ with Chrome(390, 844, mobile=True) as c:
     c.send("Page.addScriptToEvaluateOnNewDocument", source=SEED.replace("cookies: false", "cookies: false, theme: 'dark', pics: true"))
     c.goto(URL, settle=3.0); time.sleep(1.5)
     c.eval("document.querySelector('[data-act=topics]').click(); return 1"); time.sleep(0.6)
-    c.eval("document.querySelector('.ru-posters.all .ru-poster[data-topic=\"World\"]').click(); return 1"); time.sleep(0.6)
-    c.eval("document.querySelector('.ru-tgrid .ru-cat[data-deck=height]').click(); return 1"); time.sleep(0.8)
-    c.eval("document.querySelector('.ru-psway[data-way=rush]').click(); document.querySelector('.ru-psplay').click(); return 1"); time.sleep(2.5)
+    # Round 29: the topic's collage, then Height's card plays in the way chosen (Rush, the visit's first way).
+    c.eval("document.querySelector('.ru-tcoll[data-topic=\"World\"] .go').click(); return 1"); time.sleep(0.6)
+    c.eval("document.querySelector('.ru-cgrid .ru-ccard[data-deck=height] .go').click(); return 1"); time.sleep(2.5)
     pics = c.eval("return [...document.querySelectorAll('.ru-x-pick .ru-pic')].map(i => [i.src, i.naturalWidth])")
     check(pics and all(w > 0 for _, w in pics), "pictures load from the site %s" % [p[0][-30:] for p in (pics or [])])
     # Round 27, Big Picture: the verdict is a ring round the photo card and a tick or cross on it (the card keeps its photo).
