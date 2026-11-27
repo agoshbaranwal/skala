@@ -6,7 +6,7 @@
  "top": "Highest price",
  "bottom": "Lowest price",
  "format": {
-  "kind": "crore",
+  "kind": "inr",
   "sig": 3
  },
  "scope": "Auction price at the time, 2014 to 2026",
@@ -24,7 +24,7 @@
    "id": "iplauction-1",
    "label": "Rishabh Pant",
    "detail": "Indian wicketkeeper sold to Lucknow, 2025 auction",
-   "value": 27,
+   "value": 270000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2025_Indian_Premier_League_personnel_changes&oldid=1375677821",
    "known": 1,
    "kr": {
@@ -38,7 +38,7 @@
    "id": "iplauction-2",
    "label": "Shreyas Iyer",
    "detail": "Indian batter sold to Punjab, 2025 auction",
-   "value": 26.75,
+   "value": 267500000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2025_Indian_Premier_League_personnel_changes&oldid=1375677821",
    "known": 1,
    "kr": {
@@ -53,7 +53,7 @@
    "id": "iplauction-3",
    "label": "Cameron Green",
    "detail": "Australian all-rounder sold to Kolkata, 2026 auction",
-   "value": 25.2,
+   "value": 252000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2026_Indian_Premier_League_personnel_changes&oldid=1375677829",
    "known": 2,
    "kr": {
@@ -67,7 +67,7 @@
    "id": "iplauction-4",
    "label": "Mitchell Starc",
    "detail": "Australian left-arm quick sold to Kolkata, 2024 auction",
-   "value": 24.75,
+   "value": 247500000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2024_Indian_Premier_League_personnel_changes&oldid=1376892980",
    "known": 1,
    "kr": {
@@ -81,7 +81,7 @@
    "id": "iplauction-5",
    "label": "Venkatesh Iyer",
    "detail": "Indian all-rounder bought back by Kolkata, 2025 auction",
-   "value": 23.75,
+   "value": 237500000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2025_Indian_Premier_League_personnel_changes&oldid=1375677821",
    "known": 2,
    "kr": {
@@ -96,7 +96,7 @@
    "id": "iplauction-6",
    "label": "Pat Cummins",
    "detail": "Australian captain sold to Hyderabad, 2024 auction",
-   "value": 20.5,
+   "value": 205000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2024_Indian_Premier_League_personnel_changes&oldid=1376892980",
    "known": 1,
    "kr": {
@@ -110,7 +110,7 @@
    "id": "iplauction-7",
    "label": "Sam Curran",
    "detail": "English all-rounder sold to Punjab, 2023 auction",
-   "value": 18.5,
+   "value": 185000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2023_Indian_Premier_League_personnel_changes&oldid=1366358277",
    "known": 2,
    "kr": {
@@ -124,7 +124,7 @@
    "id": "iplauction-8",
    "label": "Yuzvendra Chahal",
    "detail": "Indian leg-spinner sold to Punjab, 2025 auction",
-   "value": 18,
+   "value": 180000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2025_Indian_Premier_League_personnel_changes&oldid=1375677821",
    "known": 1,
    "kr": {
@@ -139,7 +139,7 @@
    "id": "iplauction-10",
    "label": "Yuvraj Singh",
    "detail": "Indian all-rounder sold to Delhi, 2015 auction",
-   "value": 16,
+   "value": 160000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2015_Indian_Premier_League_personnel_changes&oldid=1308750509",
    "known": 1,
    "kr": {
@@ -153,7 +153,7 @@
    "id": "iplauction-11",
    "label": "Jos Buttler",
    "detail": "English wicketkeeper sold to Gujarat, 2025 auction",
-   "value": 15.75,
+   "value": 157500000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2025_Indian_Premier_League_personnel_changes&oldid=1375677821",
    "known": 1,
    "kr": {
@@ -168,7 +168,7 @@
    "id": "iplauction-12",
    "label": "Glenn Maxwell",
    "detail": "Australian all-rounder sold to Bengaluru, 2021 auction",
-   "value": 14.25,
+   "value": 142500000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2021_Indian_Premier_League_personnel_changes&oldid=1366358247",
    "known": 1,
    "kr": {
@@ -183,7 +183,7 @@
    "id": "iplauction-14",
    "label": "KL Rahul",
    "detail": "Indian batter sold to Delhi, 2025 auction",
-   "value": 14,
+   "value": 140000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2025_Indian_Premier_League_personnel_changes&oldid=1375677821",
    "known": 1,
    "kr": {
@@ -198,7 +198,7 @@
    "id": "iplauction-15",
    "label": "Harry Brook",
    "detail": "English batter sold to Hyderabad, 2023 auction",
-   "value": 13.25,
+   "value": 132500000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2023_Indian_Premier_League_personnel_changes&oldid=1366358277",
    "known": 2,
    "kr": {
@@ -213,7 +213,7 @@
    "id": "iplauction-40",
    "label": "Ben Stokes",
    "detail": "English all-rounder sold to Chennai, 2023 auction",
-   "value": 16.25,
+   "value": 162500000,
    "known": 1,
    "kr": {
     "in": 2,
@@ -228,7 +228,7 @@
    "id": "iplauction-18",
    "label": "Harshal Patel",
    "detail": "Indian seamer sold to Punjab, 2024 auction",
-   "value": 11.75,
+   "value": 117500000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2024_Indian_Premier_League_personnel_changes&oldid=1376892980",
    "known": 2,
    "kr": {
@@ -243,7 +243,7 @@
    "id": "iplauction-41",
    "label": "Dinesh Karthik",
    "detail": "Indian wicketkeeper sold to Delhi, 2014 auction",
-   "value": 12.5,
+   "value": 125000000,
    "known": 1,
    "kr": {
     "in": 1,
@@ -258,7 +258,7 @@
    "id": "iplauction-21",
    "label": "Kyle Jamieson",
    "detail": "New Zealand fast bowler sold to Bengaluru, 2021 auction",
-   "value": 15,
+   "value": 150000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2021_Indian_Premier_League_personnel_changes&oldid=1366358247",
    "known": 3,
    "kr": {
@@ -273,7 +273,7 @@
    "id": "iplauction-23",
    "label": "Kevin Pietersen",
    "detail": "English batter sold to Delhi, 2014 auction",
-   "value": 9,
+   "value": 90000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2014_Indian_Premier_League_personnel_changes&oldid=1366358184",
    "known": 2,
    "kr": {
@@ -288,7 +288,7 @@
    "id": "iplauction-25",
    "label": "Varun Chakravarthy",
    "detail": "Indian leg-spinner sold to Punjab, 2019 auction",
-   "value": 8.4,
+   "value": 84000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2019_Indian_Premier_League_personnel_changes&oldid=1336005092",
    "known": 2,
    "kr": {
@@ -302,7 +302,7 @@
    "id": "iplauction-27",
    "label": "Rovman Powell",
    "detail": "West Indian hitter sold to Rajasthan, 2024 auction",
-   "value": 7.4,
+   "value": 74000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2024_Indian_Premier_League_personnel_changes&oldid=1376892980",
    "known": 3,
    "kr": {
@@ -317,7 +317,7 @@
    "id": "iplauction-28",
    "label": "Travis Head",
    "detail": "Australian opener sold to Hyderabad, 2024 auction",
-   "value": 6.8,
+   "value": 68000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2024_Indian_Premier_League_personnel_changes&oldid=1376892980",
    "known": 1,
    "kr": {
@@ -332,7 +332,7 @@
    "id": "iplauction-31",
    "label": "Gerald Coetzee",
    "detail": "South African fast bowler sold to Mumbai, 2024 auction",
-   "value": 5,
+   "value": 50000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2024_Indian_Premier_League_personnel_changes&oldid=1376892980",
    "known": 3,
    "kr": {
@@ -347,7 +347,7 @@
    "id": "iplauction-32",
    "label": "Suryakumar Yadav",
    "detail": "Indian batter sold to Mumbai, 2018 auction",
-   "value": 3.2,
+   "value": 32000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2018_Indian_Premier_League_personnel_changes&oldid=1376699707",
    "known": 1,
    "kr": {
@@ -362,7 +362,7 @@
    "id": "iplauction-33",
    "label": "Dewald Brevis",
    "detail": "South African teen batter sold to Mumbai, 2022 auction",
-   "value": 3,
+   "value": 30000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2022_Indian_Premier_League_personnel_changes&oldid=1308471884",
    "known": 2,
    "kr": {
@@ -377,7 +377,7 @@
    "id": "iplauction-34",
    "label": "Yashasvi Jaiswal",
    "detail": "Uncapped Indian opener sold to Rajasthan, 2020 auction",
-   "value": 2.4,
+   "value": 24000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2020_Indian_Premier_League_personnel_changes&oldid=1382874492",
    "known": 1,
    "kr": {
@@ -392,7 +392,7 @@
    "id": "iplauction-35",
    "label": "Shubman Gill",
    "detail": "Uncapped Indian batter sold to Kolkata, 2018 auction",
-   "value": 1.8,
+   "value": 18000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2018_Indian_Premier_League_personnel_changes&oldid=1376699707",
    "known": 1,
    "kr": {
@@ -407,7 +407,7 @@
    "id": "iplauction-36",
    "label": "Vaibhav Sooryavanshi",
    "detail": "Uncapped Indian batter sold to Rajasthan, 2025 auction",
-   "value": 1.1,
+   "value": 11000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2025_Indian_Premier_League_personnel_changes&oldid=1375677821",
    "known": 1,
    "kr": {
@@ -421,7 +421,7 @@
    "id": "iplauction-37",
    "label": "Rinku Singh",
    "detail": "Uncapped Indian batter sold to Kolkata, 2018 auction",
-   "value": 0.8,
+   "value": 8000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2018_Indian_Premier_League_personnel_changes&oldid=1376699707",
    "known": 1,
    "kr": {
@@ -436,7 +436,7 @@
    "id": "iplauction-43",
    "label": "Shashank Singh",
    "detail": "Indian batting all-rounder sold to Rajasthan, 2019 auction",
-   "value": 0.3,
+   "value": 3000000,
    "known": 2,
    "kr": {
     "in": 3,
@@ -451,7 +451,7 @@
    "id": "iplauction-39",
    "label": "Hardik Pandya",
    "detail": "Uncapped Indian all-rounder sold to Mumbai, 2015 auction",
-   "value": 0.1,
+   "value": 1000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2015_Indian_Premier_League_personnel_changes&oldid=1308750509",
    "known": 1,
    "kr": {
@@ -466,7 +466,7 @@
    "id": "iplauction-44",
    "label": "Ishan Kishan",
    "detail": "Indian wicketkeeper bought back by Mumbai, 2022 auction",
-   "value": 15.25,
+   "value": 152500000,
    "known": 1,
    "kr": {
     "in": 1,
@@ -481,7 +481,7 @@
    "id": "iplauction-45",
    "label": "Mohammed Siraj",
    "detail": "Indian fast bowler sold to Gujarat, 2025 auction",
-   "value": 12.25,
+   "value": 122500000,
    "known": 1,
    "kr": {
     "in": 1,
@@ -496,7 +496,7 @@
    "id": "iplauction-46",
    "label": "Bhuvneshwar Kumar",
    "detail": "Indian swing bowler sold to Bengaluru, 2025 auction",
-   "value": 10.75,
+   "value": 107500000,
    "known": 1,
    "kr": {
     "in": 1,
@@ -511,7 +511,7 @@
    "id": "iplauction-47",
    "label": "Mohammed Shami",
    "detail": "Indian fast bowler sold to Hyderabad, 2025 auction",
-   "value": 10,
+   "value": 100000000,
    "known": 1,
    "kr": {
     "in": 1,
@@ -526,7 +526,7 @@
    "id": "iplauction-48",
    "label": "Ravichandran Ashwin",
    "detail": "Indian off-spinner sold to Chennai, 2025 auction",
-   "value": 9.75,
+   "value": 97500000,
    "known": 1,
    "kr": {
     "in": 1,
@@ -541,7 +541,7 @@
    "id": "iplauction-49",
    "label": "Shikhar Dhawan",
    "detail": "Indian opening batter sold to Punjab, 2022 auction",
-   "value": 8.25,
+   "value": 82500000,
    "known": 1,
    "kr": {
     "in": 1,
@@ -556,7 +556,7 @@
    "id": "iplauction-50",
    "label": "Ajinkya Rahane",
    "detail": "Indian batter bought back by Rajasthan, 2018 auction",
-   "value": 4,
+   "value": 40000000,
    "known": 1,
    "kr": {
     "in": 1,
@@ -571,7 +571,7 @@
    "id": "iplauction-51",
    "label": "Manish Pandey",
    "detail": "Indian batter sold to Hyderabad, 2018 auction",
-   "value": 11,
+   "value": 110000000,
    "known": 2,
    "kr": {
     "in": 2,
@@ -585,7 +585,7 @@
    "id": "iplauction-52",
    "label": "Krunal Pandya",
    "detail": "Indian all-rounder bought back by Mumbai, 2018 auction",
-   "value": 8.8,
+   "value": 88000000,
    "known": 2,
    "kr": {
     "in": 2,
@@ -600,7 +600,7 @@
    "id": "iplauction-53",
    "label": "Andrew Tye",
    "detail": "Australian seamer sold to Punjab, 2018 auction",
-   "value": 7.2,
+   "value": 72000000,
    "known": 3,
    "kr": {
     "in": 3,
@@ -614,7 +614,7 @@
    "id": "iplauction-55",
    "label": "Chris Lynn",
    "detail": "Australian opener bought back by Kolkata, 2018 auction",
-   "value": 9.6,
+   "value": 96000000,
    "known": 3,
    "kr": {
     "in": 3,
@@ -629,7 +629,7 @@
    "id": "iplauction-56",
    "label": "Alzarri Joseph",
    "detail": "West Indian quick sold to Bengaluru, 2024 auction",
-   "value": 11.5,
+   "value": 115000000,
    "known": 3,
    "kr": {
     "in": 3,

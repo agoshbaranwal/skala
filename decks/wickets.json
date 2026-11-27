@@ -27,7 +27,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 2,
+        "eu": 1,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -75,7 +75,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -91,7 +91,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 2,
+        "eu": 1,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -123,7 +123,7 @@
       "known": 2,
       "kr": {
         "in": 2,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -139,7 +139,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 2,
+        "eu": 1,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -155,7 +155,7 @@
       "known": 2,
       "kr": {
         "in": 2,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -171,7 +171,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -187,7 +187,7 @@
       "known": 2,
       "kr": {
         "in": 2,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -203,7 +203,7 @@
       "known": 1,
       "kr": {
         "in": 2,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -219,7 +219,7 @@
       "known": 1,
       "kr": {
         "in": 2,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -235,7 +235,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -267,7 +267,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -283,7 +283,7 @@
       "known": 2,
       "kr": {
         "in": 2,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -315,7 +315,7 @@
       "known": 2,
       "kr": {
         "in": 2,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -331,7 +331,7 @@
       "known": 2,
       "kr": {
         "in": 2,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -347,7 +347,7 @@
       "known": 1,
       "kr": {
         "in": 2,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -379,7 +379,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 2,
+        "eu": 1,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -411,7 +411,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 3,
+        "eu": 1,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -427,7 +427,7 @@
       "known": 2,
       "kr": {
         "in": 2,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -443,7 +443,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -491,7 +491,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -507,7 +507,7 @@
       "known": 2,
       "kr": {
         "in": 2,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -523,7 +523,7 @@
       "known": 2,
       "kr": {
         "in": 3,
-        "eu": 2,
+        "eu": 1,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -635,7 +635,7 @@
       "known": 3,
       "kr": {
         "in": 3,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -651,7 +651,7 @@
       "known": 3,
       "kr": {
         "in": 3,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;size=100;template=results;type=bowling",
@@ -795,7 +795,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 2,
+        "eu": 1,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;page=2;size=100;template=results;type=bowling",
@@ -955,7 +955,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 2,
+        "eu": 1,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/stats/index.html?class=11;orderby=wickets;page=2;size=100;template=results;type=bowling",
@@ -987,7 +987,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/player/36084.html?class=11;template=results;type=bowling",
@@ -1019,7 +1019,7 @@
       "known": 1,
       "kr": {
         "in": 2,
-        "eu": 3,
+        "eu": 1,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/player/277906.html?class=11;template=results;type=bowling",
@@ -1051,7 +1051,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 3,
+        "eu": 2,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/player/34102.html?class=11;template=results;type=bowling",
@@ -1067,7 +1067,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 2,
+        "eu": 1,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/player/253802.html?class=11;template=results;type=bowling",
@@ -1083,7 +1083,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 2,
+        "eu": 1,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/player/7133.html?class=11;template=results;type=bowling",
@@ -1099,7 +1099,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 2,
+        "eu": 1,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/player/52337.html?class=11;template=results;type=bowling",
@@ -1131,7 +1131,7 @@
       "known": 1,
       "kr": {
         "in": 1,
-        "eu": 3,
+        "eu": 1,
         "us": 3
       },
       "source": "https://stats.cricinfo.com/ci/engine/player/28081.html?class=11;template=results;type=bowling",

@@ -108,9 +108,9 @@
   {
    "id": "weight-7",
    "label": "House sparrow",
-   "detail": "Small brown bird of towns and cities",
-   "value": 0.03,
-   "source": "https://en.wikipedia.org/wiki/House_sparrow",
+   "detail": "Small brown bird that lives beside people",
+   "value": 0.0253,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Passer_domesticus",
    "known": 2,
    "kr": {
     "in": 1,
@@ -389,9 +389,9 @@
   {
    "id": "weight-25",
    "label": "Emperor penguin",
-   "detail": "Largest penguin, adult",
-   "value": 30,
-   "source": "https://en.wikipedia.org/wiki/Emperor_penguin",
+   "detail": "Tallest penguin, living on Antarctic ice",
+   "value": 29.5,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Aptenodytes_forsteri",
    "known": 2,
    "kr": {
     "in": 2,
@@ -452,9 +452,9 @@
   {
    "id": "weight-29",
    "label": "Ostrich",
-   "detail": "Adult male, the largest bird alive",
-   "value": 115,
-   "source": "https://en.wikipedia.org/wiki/Common_ostrich",
+   "detail": "Flightless bird of the African plains",
+   "value": 111.0,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Struthio_camelus",
    "known": 2,
    "kr": {
     "in": 1,
@@ -468,9 +468,9 @@
   {
    "id": "weight-30",
    "label": "Lion",
-   "detail": "An average adult male",
-   "value": 190,
-   "source": "https://en.wikipedia.org/wiki/Lion",
+   "detail": "Maned big cat that lives in prides",
+   "value": 175,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Panthera_leo",
    "known": 1,
    "kr": {
     "in": 1,
@@ -546,9 +546,9 @@
   {
    "id": "weight-35",
    "label": "Giraffe",
-   "detail": "An average adult male",
-   "value": 1192,
-   "source": "https://en.wikipedia.org/wiki/Giraffe",
+   "detail": "Tallest animal on Earth",
+   "value": 800.0,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Giraffa_camelopardalis",
    "known": 1,
    "kr": {
     "in": 1,
@@ -576,9 +576,9 @@
   {
    "id": "weight-37",
    "label": "White rhinoceros",
-   "detail": "An average adult male",
-   "value": 2200,
-   "source": "https://en.wikipedia.org/wiki/White_rhinoceros",
+   "detail": "Wide-mouthed African rhino",
+   "value": 2175.0,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Ceratotherium_simum",
    "known": 2,
    "kr": {
     "in": 2,
@@ -592,9 +592,9 @@
   {
    "id": "weight-38",
    "label": "Asian elephant",
-   "detail": "An average adult male",
-   "value": 4000,
-   "source": "https://en.wikipedia.org/wiki/Asian_elephant",
+   "detail": "Elephant with smaller ears than its African cousin",
+   "value": 3178.0,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Elephas_maximus",
    "known": 2,
    "kr": {
     "in": 1,
@@ -686,9 +686,9 @@
   {
    "id": "weight-44",
    "label": "Sperm whale",
-   "detail": "An average adult male",
-   "value": 45000,
-   "source": "https://en.wikipedia.org/wiki/Sperm_whale",
+   "detail": "Deep-diving whale with a huge square head",
+   "value": 28500.0,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Physeter_macrocephalus",
    "known": 2,
    "kr": {
     "in": 2,

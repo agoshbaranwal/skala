@@ -1,0 +1,791 @@
+{
+ "clubfollowers": {
+  "scope": "Instagram, November 2026",
+  "cards": {
+   "clubfollowers-47": {
+    "label": "Real Madrid",
+    "old": 180414505,
+    "new": 182382036,
+    "source": "https://www.instagram.com/realmadrid/",
+    "note": "@realmadrid on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 182M, consistent."
+   },
+   "clubfollowers-48": {
+    "label": "FC Barcelona",
+    "old": 147626248,
+    "new": 149427771,
+    "source": "https://www.instagram.com/fcbarcelona/",
+    "note": "@fcbarcelona on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 149M, consistent."
+   },
+   "clubfollowers-49": {
+    "label": "Paris Saint-Germain",
+    "old": 67100000,
+    "new": 67567370,
+    "source": "https://www.instagram.com/psg/",
+    "note": "@psg on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 68M, consistent."
+   },
+   "clubfollowers-50": {
+    "label": "Manchester United",
+    "old": 66028865,
+    "new": 66034397,
+    "source": "https://www.instagram.com/manutd/",
+    "note": "@manutd on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 66M, consistent."
+   },
+   "clubfollowers-5": {
+    "label": "Juventus",
+    "old": 59000000,
+    "new": 58941979,
+    "source": "https://www.instagram.com/juventus/",
+    "note": "@juventus on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 59M, consistent."
+   },
+   "clubfollowers-51": {
+    "label": "Manchester City",
+    "old": 56919168,
+    "new": 56887166,
+    "source": "https://www.instagram.com/mancity/",
+    "note": "@mancity on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 57M, consistent."
+   },
+   "clubfollowers-52": {
+    "label": "Liverpool",
+    "old": 48157607,
+    "new": 48403525,
+    "source": "https://www.instagram.com/liverpoolfc/",
+    "note": "@liverpoolfc on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 48M, consistent."
+   },
+   "clubfollowers-53": {
+    "label": "Bayern Munich",
+    "old": 45317927,
+    "new": 46125987,
+    "source": "https://www.instagram.com/fcbayern/",
+    "note": "@fcbayern on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 46M, consistent."
+   },
+   "clubfollowers-54": {
+    "label": "Chelsea",
+    "old": 44292968,
+    "new": 44247445,
+    "source": "https://www.instagram.com/chelseafc/",
+    "note": "@chelseafc on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 44M, consistent."
+   },
+   "clubfollowers-55": {
+    "label": "Arsenal",
+    "old": 32468102,
+    "new": 32473471,
+    "source": "https://www.instagram.com/arsenal/",
+    "note": "@arsenal on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 32M, consistent."
+   },
+   "clubfollowers-13": {
+    "label": "Borussia Dortmund",
+    "old": 20724231,
+    "new": 20744092,
+    "source": "https://www.instagram.com/bvb09/",
+    "note": "@bvb09 on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 21M, consistent."
+   },
+   "clubfollowers-56": {
+    "label": "Atlético Madrid",
+    "old": 17937479,
+    "new": 17841594,
+    "source": "https://www.instagram.com/atleticodemadrid/",
+    "note": "@atleticodemadrid on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 18M, consistent."
+   },
+   "clubfollowers-57": {
+    "label": "Tottenham Hotspur",
+    "old": 16961827,
+    "new": 16916100,
+    "source": "https://www.instagram.com/spursofficial/",
+    "note": "@spursofficial on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 17M, consistent. The counter returned a rounded figure for this account."
+   },
+   "clubfollowers-19": {
+    "label": "Aston Villa",
+    "old": 4711287,
+    "new": 4833865,
+    "source": "https://www.instagram.com/astonvilla/",
+    "note": "@astonvilla on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 5M, consistent."
+   },
+   "clubfollowers-20": {
+    "label": "Bayer Leverkusen",
+    "old": 4597971,
+    "new": 4561424,
+    "source": "https://www.instagram.com/bayer04fussball/",
+    "note": "@bayer04fussball on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 5M, consistent."
+   },
+   "clubfollowers-21": {
+    "label": "Newcastle United",
+    "old": 3738014,
+    "new": 3744827,
+    "source": "https://www.instagram.com/nufc/",
+    "note": "@nufc on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 4M, consistent."
+   },
+   "clubfollowers-22": {
+    "label": "Sevilla",
+    "old": 3616823,
+    "new": 3587771,
+    "source": "https://www.instagram.com/sevillafc/",
+    "note": "@sevillafc on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 4M, consistent."
+   },
+   "clubfollowers-23": {
+    "label": "Everton",
+    "old": 3366275,
+    "new": 3389842,
+    "source": "https://www.instagram.com/everton/",
+    "note": "@everton on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 3M, consistent."
+   },
+   "clubfollowers-24": {
+    "label": "Real Betis",
+    "old": 3229181,
+    "new": 3521344,
+    "source": "https://www.instagram.com/realbetisbalompie/",
+    "note": "@realbetisbalompie on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 4M, consistent."
+   },
+   "clubfollowers-25": {
+    "label": "Crystal Palace",
+    "old": 2361242,
+    "new": 2417800,
+    "source": "https://www.instagram.com/cpfc/",
+    "note": "@cpfc on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 2M, consistent. The counter returned a rounded figure for this account."
+   },
+   "clubfollowers-26": {
+    "label": "RB Leipzig",
+    "old": 2278375,
+    "new": 2323060,
+    "source": "https://www.instagram.com/rbleipzig/",
+    "note": "@rbleipzig on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 2M, consistent."
+   },
+   "clubfollowers-27": {
+    "label": "Brighton & Hove Albion",
+    "old": 2107441,
+    "new": 2186092,
+    "source": "https://www.instagram.com/officialbhafc/",
+    "note": "@officialbhafc on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 2M, consistent."
+   },
+   "clubfollowers-28": {
+    "label": "Villarreal",
+    "old": 1731460,
+    "new": 1759000,
+    "source": "https://www.instagram.com/villarrealcf/",
+    "note": "@villarrealcf on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 2M, consistent. The counter returned a rounded figure for this account."
+   },
+   "clubfollowers-29": {
+    "label": "Athletic Bilbao",
+    "old": 1701239,
+    "new": 1790030,
+    "source": "https://www.instagram.com/athleticclub/",
+    "note": "@athleticclub on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 2M, consistent."
+   },
+   "clubfollowers-30": {
+    "label": "Schalke 04",
+    "old": 1465312,
+    "new": 1479846,
+    "source": "https://www.instagram.com/s04/",
+    "note": "@s04 on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 1M, consistent."
+   },
+   "clubfollowers-31": {
+    "label": "Valencia",
+    "old": 1452692,
+    "new": 1502422,
+    "source": "https://www.instagram.com/valenciacf/",
+    "note": "@valenciacf on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 2M, consistent."
+   },
+   "clubfollowers-32": {
+    "label": "Nottingham Forest",
+    "old": 1423083,
+    "new": 1455699,
+    "source": "https://www.instagram.com/officialnffc/",
+    "note": "@officialnffc on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 1M, consistent."
+   },
+   "clubfollowers-33": {
+    "label": "Sunderland",
+    "old": 1411399,
+    "new": 1474369,
+    "source": "https://www.instagram.com/sunderlandafc/",
+    "note": "@sunderlandafc on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 1M, consistent."
+   },
+   "clubfollowers-34": {
+    "label": "Leeds United",
+    "old": 1362278,
+    "new": 1408776,
+    "source": "https://www.instagram.com/leedsunited/",
+    "note": "@leedsunited on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 1M, consistent."
+   },
+   "clubfollowers-35": {
+    "label": "Real Sociedad",
+    "old": 1318608,
+    "new": 1369082,
+    "source": "https://www.instagram.com/realsociedad/",
+    "note": "@realsociedad on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 1M, consistent."
+   },
+   "clubfollowers-36": {
+    "label": "Borussia Mönchengladbach",
+    "old": 1225829,
+    "new": 1235824,
+    "source": "https://www.instagram.com/borussia/",
+    "note": "@borussia on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 1M, consistent."
+   },
+   "clubfollowers-37": {
+    "label": "Brentford",
+    "old": 906825,
+    "new": 954941,
+    "source": "https://www.instagram.com/brentfordfc/",
+    "note": "@brentfordfc on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 955K, consistent."
+   },
+   "clubfollowers-38": {
+    "label": "Hamburger SV",
+    "old": 775369,
+    "new": 791657,
+    "source": "https://www.instagram.com/hsv/",
+    "note": "@hsv on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 792K, consistent."
+   },
+   "clubfollowers-39": {
+    "label": "Celta Vigo",
+    "old": 721915,
+    "new": 747269,
+    "source": "https://www.instagram.com/rccelta/",
+    "note": "@rccelta on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 747K, consistent."
+   },
+   "clubfollowers-41": {
+    "label": "Werder Bremen",
+    "old": 610114,
+    "new": 629028,
+    "source": "https://www.instagram.com/werderbremen/",
+    "note": "@werderbremen on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 629K, consistent."
+   },
+   "clubfollowers-42": {
+    "label": "Deportivo La Coruña",
+    "old": 398998,
+    "new": 484998,
+    "source": "https://www.instagram.com/rcdeportivo/",
+    "note": "@rcdeportivo on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 485K, consistent."
+   },
+   "clubfollowers-44": {
+    "label": "Union Berlin",
+    "old": 365935,
+    "new": 365420,
+    "source": "https://www.instagram.com/1.fcunion/",
+    "note": "@1.fcunion on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 365K, consistent."
+   },
+   "clubfollowers-45": {
+    "label": "Racing Santander",
+    "old": 226739,
+    "new": 292570,
+    "source": "https://www.instagram.com/realracingclub/",
+    "note": "@realracingclub on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 292K, consistent."
+   },
+   "clubfollowers-46": {
+    "label": "SV Elversberg",
+    "old": 68298,
+    "new": 89900,
+    "source": "https://www.instagram.com/svelversberg/",
+    "note": "@svelversberg on 27 Nov 2026 (mixerno.space live counter, which reads Instagram's own count); Instagram's page shows 90K, consistent. The counter returned a rounded figure for this account."
+   }
+  }
+ },
+ "population": {
+  "scope": "Countries and territories: UN estimates for mid-2025; islands and regions: latest official figures; cities: UN urban areas, 2025",
+  "cards": {
+   "population-1": {
+    "label": "Cocos (Keeling) Islands",
+    "old": 593,
+    "new": 593,
+    "source": "https://en.wikipedia.org/wiki/Cocos_(Keeling)_Islands",
+    "note": "Latest count: ABS Census 2021 (593), as cited on Wikipedia. Not in the UN country series (counted inside Australia); no separate newer ABS figure found. Unchanged."
+   },
+   "population-2": {
+    "label": "Vatican City",
+    "old": 882,
+    "new": 501,
+    "source": "https://www.worldometers.info/world-population/holy-see-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is +76.0% vs the UN."
+   },
+   "population-3": {
+    "label": "Niue",
+    "old": 1681,
+    "new": 1820,
+    "source": "https://www.worldometers.info/world-population/niue-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -7.6% vs the UN."
+   },
+   "population-4": {
+    "label": "Norfolk Island",
+    "old": 2188,
+    "new": 2188,
+    "source": "https://en.wikipedia.org/wiki/Norfolk_Island",
+    "note": "Latest count: ABS Census 2021 (2,188), as cited on Wikipedia. Not in the UN country series (counted inside Australia). Unchanged."
+   },
+   "population-5": {
+    "label": "Falkland Islands",
+    "old": 3662,
+    "new": 3469,
+    "source": "https://www.worldometers.info/world-population/falkland-islands-malvinas-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is +5.6% vs the UN."
+   },
+   "population-6": {
+    "label": "Saint Helena",
+    "old": 4439,
+    "new": 3980,
+    "source": "https://www.sainthelena.gov.sh/statistical-update-population-31/",
+    "note": "St Helena Government estimate, resident on-island, end of June 2025 (provisional). Not the UN figure (5,197), because the UN groups St Helena with Ascension and Tristan da Cunha; the tile is the island. Old 4,439 was the 2021 census."
+   },
+   "population-7": {
+    "label": "Tuvalu",
+    "old": 10643,
+    "new": 9492,
+    "source": "https://www.worldometers.info/world-population/tuvalu-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is +12.1% vs the UN."
+   },
+   "population-8": {
+    "label": "Cook Islands",
+    "old": 15040,
+    "new": 13263,
+    "source": "https://www.worldometers.info/world-population/cook-islands-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is +13.4% vs the UN."
+   },
+   "population-9": {
+    "label": "Monaco",
+    "old": 38857,
+    "new": 38341,
+    "source": "https://www.worldometers.info/world-population/monaco-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is +1.3% vs the UN."
+   },
+   "population-10": {
+    "label": "Greenland",
+    "old": 56831,
+    "new": 55745,
+    "source": "https://www.worldometers.info/world-population/greenland-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is +1.9% vs the UN."
+   },
+   "population-11": {
+    "label": "Bermuda",
+    "old": 64055,
+    "new": 64554,
+    "source": "https://www.worldometers.info/world-population/bermuda-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -0.8% vs the UN."
+   },
+   "population-12": {
+    "label": "Isle of Man",
+    "old": 84975,
+    "new": 84118,
+    "source": "https://www.worldometers.info/world-population/isle-of-man-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is +1.0% vs the UN."
+   },
+   "population-13": {
+    "label": "Tonga",
+    "old": 100179,
+    "new": 103742,
+    "source": "https://www.worldometers.info/world-population/tonga-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -3.4% vs the UN."
+   },
+   "population-14": {
+    "label": "Seychelles",
+    "old": 121355,
+    "new": 132779,
+    "source": "https://www.worldometers.info/world-population/seychelles-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -8.6% vs the UN."
+   },
+   "population-15": {
+    "label": "Curaçao",
+    "old": 155826,
+    "new": 185487,
+    "source": "https://www.worldometers.info/world-population/curacao-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -16.0% vs the UN."
+   },
+   "population-16": {
+    "label": "Samoa",
+    "old": 205557,
+    "new": 219306,
+    "source": "https://www.worldometers.info/world-population/samoa-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -6.3% vs the UN."
+   },
+   "population-17": {
+    "label": "Barbados",
+    "old": 269090,
+    "new": 282623,
+    "source": "https://www.worldometers.info/world-population/barbados-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -4.8% vs the UN."
+   },
+   "population-18": {
+    "label": "Iceland",
+    "old": 389500,
+    "new": 398266,
+    "source": "https://www.worldometers.info/world-population/iceland-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -2.2% vs the UN."
+   },
+   "population-19": {
+    "label": "Brunei",
+    "old": 458600,
+    "new": 466330,
+    "source": "https://www.worldometers.info/world-population/brunei-darussalam-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -1.7% vs the UN."
+   },
+   "population-20": {
+    "label": "Maldives",
+    "old": 515132,
+    "new": 529676,
+    "source": "https://www.worldometers.info/world-population/maldives-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -2.7% vs the UN."
+   },
+   "population-21": {
+    "label": "Malta",
+    "old": 588254,
+    "new": 545405,
+    "source": "https://www.worldometers.info/world-population/malta-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is +7.9% vs the UN."
+   },
+   "population-22": {
+    "label": "Luxembourg",
+    "old": 643941,
+    "new": 680454,
+    "source": "https://www.worldometers.info/world-population/luxembourg-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -5.4% vs the UN."
+   },
+   "population-23": {
+    "label": "Djibouti",
+    "old": 1066809,
+    "new": 1184076,
+    "source": "https://www.worldometers.info/world-population/djibouti-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -9.9% vs the UN."
+   },
+   "population-24": {
+    "label": "Mauritius",
+    "old": 1235260,
+    "new": 1268280,
+    "source": "https://www.worldometers.info/world-population/mauritius-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -2.6% vs the UN."
+   },
+   "population-25": {
+    "label": "Hawaii",
+    "old": 1432820,
+    "new": 1432820,
+    "source": "https://www.census.gov/quickfacts/fact/table/HI/PST045225",
+    "note": "US Census Bureau, Vintage 2025, 1 July 2025. Unchanged."
+   },
+   "population-26": {
+    "label": "Zanzibar",
+    "old": 1889773,
+    "new": 1889773,
+    "source": "https://en.wikipedia.org/wiki/Zanzibar",
+    "note": "Tanzania 2022 census (latest count); no newer official estimate found. Unchanged."
+   },
+   "population-28": {
+    "label": "Jamaica",
+    "old": 2774538,
+    "new": 2837077,
+    "source": "https://www.worldometers.info/world-population/jamaica-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -2.2% vs the UN."
+   },
+   "population-30": {
+    "label": "Mongolia",
+    "old": 3591120,
+    "new": 3517100,
+    "source": "https://www.worldometers.info/world-population/mongolia-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is +2.1% vs the UN."
+   },
+   "population-31": {
+    "label": "Emirate of Dubai",
+    "old": 3944751,
+    "new": 4580000,
+    "source": "https://gulfnews.com/uae/biggest-jump-how-dubais-population-crosses-458m-1.500625403",
+    "note": "Dubai Data and Statistics Establishment (Digital Dubai), resident population at end of 2025: 4.580 million (rounded at source). New continuous count; it also revised end-2024 to 4.248M. Old 3,944,751 was the mid-2025 figure on the old basis. Latest live figure 4,807,185 (29 Sep 2026, Gulf News). The UN 2025 urban-area figure for Dubai is 5,283,789, but this tile is the emirate."
+   },
+   "population-32": {
+    "label": "Bali",
+    "old": 4461260,
+    "new": 4461260,
+    "source": "https://databoks.katadata.co.id/en/demographics/statistics/683ef2424a6cd/bali-population-projection-2025",
+    "note": "BPS projection for 2025 (about 4.46 million per Databoks citing BPS; exact 4,461,260 as on Wikipedia). bps.go.id blocks automated reads, so only the 3-digit figure was confirmed. Unchanged."
+   },
+   "population-33": {
+    "label": "New Zealand",
+    "old": 4993923,
+    "new": 5251899,
+    "source": "https://www.worldometers.info/world-population/new-zealand-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -4.9% vs the UN."
+   },
+   "population-34": {
+    "label": "Singapore",
+    "old": 6110200,
+    "new": 5870750,
+    "source": "https://www.worldometers.info/world-population/singapore-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is +4.1% vs the UN."
+   },
+   "population-35": {
+    "label": "Hong Kong",
+    "old": 7498100,
+    "new": 7396076,
+    "source": "https://www.worldometers.info/world-population/china-hong-kong-sar-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is +1.4% vs the UN."
+   },
+   "population-40": {
+    "label": "Sri Lanka",
+    "old": 21781800,
+    "new": 23229470,
+    "source": "https://www.worldometers.info/world-population/sri-lanka-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -6.2% vs the UN."
+   },
+   "population-42": {
+    "label": "Australia",
+    "old": 27801023,
+    "new": 26974026,
+    "source": "https://www.worldometers.info/world-population/australia-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is +3.1% vs the UN."
+   },
+   "population-44": {
+    "label": "Peru",
+    "old": 34157732,
+    "new": 34576665,
+    "source": "https://www.worldometers.info/world-population/peru-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -1.2% vs the UN."
+   },
+   "population-45": {
+    "label": "Canada",
+    "old": 41528680,
+    "new": 40126723,
+    "source": "https://www.worldometers.info/world-population/canada-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is +3.5% vs the UN."
+   },
+   "population-46": {
+    "label": "Argentina",
+    "old": 46044703,
+    "new": 45851378,
+    "source": "https://www.worldometers.info/world-population/argentina-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is +0.4% vs the UN."
+   },
+   "population-47": {
+    "label": "South Korea",
+    "old": 51817499,
+    "new": 51667029,
+    "source": "https://www.worldometers.info/world-population/south-korea-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is +0.3% vs the UN."
+   },
+   "population-48": {
+    "label": "South Africa",
+    "old": 62027503,
+    "new": 64747319,
+    "source": "https://www.worldometers.info/world-population/south-africa-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -4.2% vs the UN."
+   },
+   "population-49": {
+    "label": "United Kingdom",
+    "old": 69487000,
+    "new": 69551332,
+    "source": "https://www.worldometers.info/world-population/uk-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -0.1% vs the UN."
+   },
+   "population-50": {
+    "label": "Germany",
+    "old": 83467117,
+    "new": 84075075,
+    "source": "https://www.worldometers.info/world-population/germany-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -0.7% vs the UN."
+   },
+   "population-51": {
+    "label": "Honshu",
+    "old": 102572815,
+    "new": 102572815,
+    "source": "https://en.wikipedia.org/wiki/Honshu",
+    "note": "unverified",
+    "why": "2020 figure from a weak source (uic.jp); my sum of 2020 census prefecture totals gives about 102.6M, so the order of magnitude holds, but no official 2025 island figure was found."
+   },
+   "population-52": {
+    "label": "Philippines",
+    "old": 112729484,
+    "new": 116786962,
+    "source": "https://www.worldometers.info/world-population/philippines-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -3.5% vs the UN."
+   },
+   "population-53": {
+    "label": "Japan",
+    "old": 126146099,
+    "new": 123103479,
+    "source": "https://www.worldometers.info/world-population/japan-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is +2.5% vs the UN."
+   },
+   "population-54": {
+    "label": "Java",
+    "old": 158079100,
+    "new": 158079100,
+    "source": "https://en.wikipedia.org/wiki/Java",
+    "note": "unverified",
+    "why": "Wikipedia gives 158,079,100 as BPS mid-2025; bps.go.id refused automated reads (403) and news reports give only registry (Dukcapil) province figures, so the exact BPS sum is unconfirmed."
+   },
+   "population-55": {
+    "label": "Bangladesh",
+    "old": 169828911,
+    "new": 175686900,
+    "source": "https://www.worldometers.info/world-population/bangladesh-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -3.3% vs the UN."
+   },
+   "population-56": {
+    "label": "Brazil",
+    "old": 203080756,
+    "new": 212812405,
+    "source": "https://www.worldometers.info/world-population/brazil-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -4.6% vs the UN."
+   },
+   "population-57": {
+    "label": "Pakistan",
+    "old": 241499431,
+    "new": 255219554,
+    "source": "https://www.worldometers.info/world-population/pakistan-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -5.4% vs the UN."
+   },
+   "population-58": {
+    "label": "Indonesia",
+    "old": 270203917,
+    "new": 285721236,
+    "source": "https://www.worldometers.info/world-population/indonesia-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -5.4% vs the UN."
+   },
+   "population-59": {
+    "label": "United States",
+    "old": 341784857,
+    "new": 347275808,
+    "source": "https://www.worldometers.info/world-population/us-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -1.6% vs the UN."
+   },
+   "population-60": {
+    "label": "China",
+    "old": 1404890000,
+    "new": 1416096094,
+    "source": "https://www.worldometers.info/world-population/china-population/",
+    "note": "UN World Population Prospects 2024, 1 July 2025 (Worldometer mirror of the UN table). Old value was a national figure; it is -0.8% vs the UN."
+   },
+   "population-61": {
+    "label": "Tokyo",
+    "old": 33412512,
+    "new": 33412512,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-62": {
+    "label": "Delhi",
+    "old": 30222405,
+    "new": 30222405,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-63": {
+    "label": "Shanghai",
+    "old": 29558908,
+    "new": 29558908,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-64": {
+    "label": "Cairo",
+    "old": 25566102,
+    "new": 25566102,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-65": {
+    "label": "Kolkata",
+    "old": 22549738,
+    "new": 22549738,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-66": {
+    "label": "Mumbai",
+    "old": 20203056,
+    "new": 20203056,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-67": {
+    "label": "São Paulo",
+    "old": 18949790,
+    "new": 18949790,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-68": {
+    "label": "Mexico City",
+    "old": 17734212,
+    "new": 17734212,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-69": {
+    "label": "Beijing",
+    "old": 17013303,
+    "new": 17013303,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-70": {
+    "label": "Istanbul",
+    "old": 15014763,
+    "new": 15014763,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-71": {
+    "label": "Moscow",
+    "old": 14524753,
+    "new": 14524753,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-72": {
+    "label": "New York City",
+    "old": 13920148,
+    "new": 13920148,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-73": {
+    "label": "Bengaluru",
+    "old": 13187098,
+    "new": 13187098,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-74": {
+    "label": "Los Angeles",
+    "old": 12740420,
+    "new": 12740420,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-75": {
+    "label": "Chennai",
+    "old": 11153205,
+    "new": 11153205,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-76": {
+    "label": "London",
+    "old": 10416420,
+    "new": 10416420,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-77": {
+    "label": "Paris",
+    "old": 9381921,
+    "new": 9381921,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-78": {
+    "label": "Hyderabad",
+    "old": 9190795,
+    "new": 9190795,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-79": {
+    "label": "Jakarta",
+    "old": 41913860,
+    "new": 41913860,
+    "source": "https://www.worldometers.info/es/poblacion/ciudades-mas-grandes-del-mundo/",
+    "note": "UN World Urbanization Prospects 2025, urban area (Degree of Urbanisation), 2025; matches exactly. Unchanged."
+   },
+   "population-80": {
+    "label": "India",
+    "old": 1464000000,
+    "new": 1463865525,
+    "source": "https://www.worldometers.info/world-population/india-population/",
+    "note": "UN WPP 2024, 1 July 2025."
+   }
+  }
+ }
+}
