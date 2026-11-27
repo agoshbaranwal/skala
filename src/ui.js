@@ -758,43 +758,6 @@
   const HOME_BY_REGION = { in: ["Film and TV", "Sport", "Music", "Food and drink"], other: ["World", "Sport", "Film and TV", "Nature and science"] };
   const homeDefault = (app) => HOME_BY_REGION[app.region() === "in" ? "in" : "other"];
   const WIDE = 1120;
-  App.prototype.home = function () {
-    this.homeWide = (this.el.clientWidth || 400) >= WIDE;
-    const topics = this.topicList(), four = this.homeTopics().map((k) => topics.find((t) => t.key === k)).filter(Boolean);
-    const row = (act, d, text, go) => h("button", { class: "ru-hrow", type: "button", "data-act": act, onclick: go },
-      icon(d, 22, "currentColor", 2.3), h("span", { text: text }), icon(PATH.next, 16, "currentColor", 2.6));
-    this.page("home", "play", [
-      h("div", { class: "ru-homecol" },
-        h("header", { class: "ru-top ru-hometop" },
-          h("h1", { class: "ru-brand" }, h("span", { class: "ru-brand-mark" }, bars()), h("span", { class: "ru-brand-tx" }, h("span", { class: "nm", text: this.o.title }))),
-          h("div", { class: "ru-top-end" }, h("button", { class: "ru-lang", type: "button", "data-act": "language", "aria-label": tx("Language"), title: tx("Language"), onclick: () => this.langSheet() }, flag(I.flagOf(I.lang), 28)),
-            this.streakPill ? this.streakPill() : null)),
-        this.folio ? this.folio() : null,
-        // His pick A, 11 Nov 2026: "Put things in order" as the page's heading read as if it belonged to nothing. It is the
-        // name's line now (above), "Today's puzzle" heads its card, and the posters have their own heading.
-        // Round 28 (design review C1): today's puzzle first with the streak line inside it, then Jump back in, then the
-        // topics with See all in their heading, then past puzzles (moved from You). Play with a friend lives in Friends and
-        // on every category's sheet; the theme switch lives in Settings.
-        // On a computer, two columns (main: today and topics; side: jump back in, past puzzles); on a phone the two
-        // wrappers flatten and each part keeps its place in one column (CSS order).
-        h("div", { class: "ru-homemain" },
-          this.o.daily ? h("h2", { class: "ru-home-title", style: "order:1", text: tx("Today's puzzle") }) : null,
-          this.o.daily ? h("div", { class: "ru-hometoday", style: "order:2" }, this.todayCard(this.streakStrip ? this.streakStrip() : null)) : (this.streakStrip ? this.streakStrip() : null),
-          h("div", { class: "ru-home-sechead", style: "order:5" }, h("h2", { class: "ru-home-sec", text: tx("Topics") }), h("button", { class: "ru-seeall-link", type: "button", "data-act": "topics", onclick: () => this.topics() }, tx("See all"))),
-          h("div", { class: "ru-posters", role: "list", "aria-label": tx("Topics"), style: "order:6" }, four.map((t) => this.poster(t, true)))),
-        h("div", { class: "ru-homeside" },
-          this.carryCard() ? h("h2", { class: "ru-home-sec", style: "order:3", text: tx("Jump back in") }) : null,
-          this.carryCard() ? h("div", { style: "order:4" }, this.carryCard()) : null,
-          h("div", { class: "ru-hlist", style: "order:7" },
-            row("archive", PATH.history, tx("Past puzzles"), () => this.archive("home"))),
-          // Round 28: on a computer the side column shows the last three days under it (a daily puzzle's archive, as the
-          // big puzzle apps do), rather than one link over an empty column.
-          this.homeWide && this.o.daily ? h("div", { class: "ru-card ru-rows ru-hpast", style: "order:8" }, this.pastDays(3).map((day) => this.archiveRow(day))) : null))
-    ]);
-    this.fitPosters();
-    if (this.afterHome) this.afterHome();
-    if (this.askDownloadNow()) setTimeout(() => { if (this.el.dataset.state === "home" && !this.el.querySelector(".ru-overlay") && !this.el.querySelector(".ru-consent")) this.downloadAsk(); }, 900);
-  };
   // (Light and dark: a switch in Settings since Round 21; the moon button beside the flag went with it.)
   // The home's four posters: the topics you play most, once you've played a few games; Movies, Sports, Food, Music before.
   App.prototype.homeTopics = function () {
@@ -808,16 +771,6 @@
     return liked.concat(HOME.filter((k) => liked.indexOf(k) < 0)).slice(0, 4);
   };
   // A long word ("Erscheinungsjahre") gets a little smaller rather than broken in two, in every language; again once the fonts are in.
-  App.prototype.fitPosters = function () {
-    const run = () => {
-      this.el.querySelectorAll(".ru-poster").forEach((p) => { const n = p.querySelector(".nm"), l = p.querySelector(".ln"); if (n) fitName(n, 15); if (l) fitName(l, 10); });
-      this.el.querySelectorAll(".ru-today h2").forEach((n) => fitName(n, 15)); // "Головоломка дня" on a 320 phone
-      this.el.querySelectorAll(".ru-today h3").forEach((n) => fitText(n, 26)); // Round 28: the day's name in poster type ("EINWOHNERZAHL") shrinks, never breaks
-    };
-    run(); // at once (a busy phone's next frame can be late), then again as the page settles and once the fonts are in
-    requestAnimationFrame(run);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(run));
-  };
 
   // Every topic: the subjects, then the four fan packs. The four on the home keep their short names everywhere.
   App.prototype.topicList = function () {
@@ -827,57 +780,9 @@
     return first.concat(groups.filter((g) => first.indexOf(g) < 0), packs);
   };
   // A topic's poster: its colour, its picture breaking out of the corner, its name; on the home, a line of what's in it.
-  App.prototype.poster = function (t, home) {
-    const look = TOPICS[t.key] || { icon: t.decks[0] && t.decks[0].id, c: "#4B2FD0", lip: "#2A1788" };
-    const pic = s("svg", { class: "pic", viewBox: "0 0 64 64", fill: "currentColor", "aria-hidden": "true" });
-    pic.innerHTML = (root.TriviwIcons || {})[look.icon] || "";
-    return h("button", { class: "ru-poster", type: "button", role: "listitem", "data-topic": t.key, style: "--c:" + look.c + ";--lip:" + look.lip, onclick: () => this.topic(t.key) },
-      h("span", { class: "art", "aria-hidden": "true" }, pic), h("span", { class: "ct", text: I.num(t.decks.length) }), h("b", { class: "nm", text: t.name }),
-      // his Round 25 pick: the home's four posters say what's in them ("Stars, Oscars"); elsewhere the count's word
-      // A hyphen inside a word never ends a line ("K-/pop"): the line keeps it whole with a non-breaking hyphen.
-      h("span", { class: "ln", text: home && look.line ? look.line.replace(/(\p{L})-(\p{L})/gu, "$1\u2011$2") : tx("Categories") }));
-  };
 
   // A topic's page: its categories, as the category cards. A category opens the sheet.
-  App.prototype.topic = function (key) {
-    const t = this.topicList().find((x) => x.key === key);
-    if (!t) { this.home(); return; }
-    this.topicNow = key;
-    const level = this.level(), groups = this.groups();
-    const groupOf = (dk) => groups.find((x) => x.decks.indexOf(dk) >= 0) || groups[0];
-    // Round 28 (design review A8): a header band in the topic's colour, its drawing and how many categories, instead of a
-    // short grid over an empty page.
-    const look = TOPICS[key] || { icon: t.decks[0] && t.decks[0].id, c: "#4B2FD0" };
-    const pic = s("svg", { class: "pic", viewBox: "0 0 64 64", fill: "currentColor", "aria-hidden": "true" });
-    pic.innerHTML = (root.TriviwIcons || {})[look.icon] || "";
-    this.page("topic", null, [
-      pageHead(t.name, () => this.home()),
-      h("div", { class: "ru-tband", style: "--c:" + look.c }, pic, h("b", { class: "ct", text: I.num(t.decks.length) }), h("span", { class: "ln", text: tx("Categories") })),
-      h("div", { class: "ru-tgrid", "data-topic": key }, t.decks.map((dk) => this.catButton(dk, level, groupOf(dk))))
-    ]);
-    this.fitCatNames();
-  };
   // Every topic, a mix of all of them, and a search over every category.
-  App.prototype.topics = function () {
-    this.topicNow = null;
-    const f = this.find || (this.find = { q: "", open: false });
-    const grid = this.categoryGrid(this.way(), this.level());
-    const posters = h("div", { class: "ru-posters all" }, this.topicList().map((t) => this.poster(t, false)));
-    const mix = h("button", { class: "ru-hrow ru-mixrow", type: "button", "data-act": "mix", onclick: () => this.playSheet(null) },
-      icon(PATH.dice, 22, "currentColor", 2.3), h("span", { text: tx("Mix of every topic") }), icon(PATH.next, 16, "currentColor", 2.6));
-    const show = (q) => { f.q = q; grid.filter(q); grid.el.hidden = !q.trim(); posters.hidden = mix.hidden = !!q.trim(); };
-    const search = h("input", { type: "search", class: "ru-search-in", enterkeyhint: "search", autocomplete: "off", placeholder: tx("Search {cats}", { cats: plural(this.decks.length, "category", "categories") }), "aria-label": tx("Search categories"),
-      oninput: (e) => show(e.target.value) });
-    search.value = f.q;
-    this.page("topics", null, [
-      pageHead(tx("All topics"), () => this.home()),
-      h("label", { class: "ru-search" }, icon(PATH.search, 18, "currentColor", 2.4), search),
-      mix, posters, grid.el
-    ]);
-    show(f.q || "");
-    this.fitCatNames();
-    this.fitPosters();
-  };
   // Where a page reached from the home goes back to.
   App.prototype.catalog = function () { this.topics(); };
 
@@ -887,61 +792,6 @@
    * difficulty): choosing one spreads its colour from the button you pressed. `dk` null: a mix of every category. */
   // so: { daily, go(way, level) } for today's puzzle (13 Nov 2026: "once someone clicks on Play, they should be able to choose
   // the difficulty and the mode for today's puzzle").
-  App.prototype.playSheet = function (dk, from, so) {
-    /* Round 23, his words (14 Nov 2026): "when I open a game, cursor/highlight will always be on Rush from the start. Rush is
-     * our primary game mode ... Classic needs to be highlighted as 'new' always". So the sheet opens on Rush every time
-     * (Round 21's pick G, today's Play opening on the other mode, and the remembered way are retired here), and Rank always
-     * carries New (Round 21's pick D, New only on a mode not yet played, becomes this). */
-    let way = "rush", lvl = this.level(), close;
-    // Round 28: New only on a way this player hasn't played yet (Rank's "always New" kept its purpose, drawing Rush players
-    // to Rank, but read as a mistake to anyone who had played it); the four new ways for their first two weeks.
-    const triedAny = (k) => Object.values(this.tried()).some((t) => t && t[k]) || this.history().some((x) => x.m === k || (k === "classic" && x.m === "daily"));
-    const fresh = (k) => !triedAny(k) && (k === "classic" || (WAYS[k] && WAYS[k].fresh && WAYS[k].fresh()));
-    const head = h("div", { class: "hd" },
-      dk ? this.thumb(dk, 44) : h("span", { class: "ru-win" }, art("mix", 44)),
-      h("div", { class: "t" }, so && so.daily ? h("small", { class: "ru-pskicker", text: tx("Today's puzzle") }) : null, h("h3", { id: "ru-ps-title", text: dk ? dk.name : tx("Mix of every topic") }), dk && dk.top && dk.bottom ? h("span", { class: "sub", text: rangeOf(dk) }) : null, dk && dk.scope ? h("span", { class: "sub ru-scope", text: dk.scope }) : null),
-      h("button", { class: "ru-plain x", type: "button", "data-act": "close", "aria-label": tx("Close"), onclick: () => close() }, icon(CROSS, 20, "currentColor", 3)));
-    const ways = h("div", { class: "ru-psways", role: "radiogroup", "aria-label": tx("How to play") });
-    const lvls = h("div", { class: "ru-pslvls", role: "radiogroup", "aria-label": tx("Difficulty") });
-    // Today's puzzle is played in Rush or Rank (it's the same for everyone); a category offers every way (Round 27).
-    // Round 28 (his note: "When I click on today's challenge I see 2 game modes ... other topics [have] all"): every way, everywhere.
-    const wayKeys = Object.keys(WAYS);
-    const drawWays = () => ways.replaceChildren.apply(ways, wayKeys.map((k) => h("button", { class: "ru-psway", type: "button", role: "radio", "aria-checked": String(k === way), "data-way": k,
-      onclick: () => { way = k; drawWays(); if (ways.isConnected) { fitAlike(ways.querySelectorAll(".ru-psway:not([data-way=rush]) .tx b"), 10.5); ways.querySelectorAll(".ru-psway[data-way=rush] .tx b").forEach((n) => fitName(n, 12)); } this.tick(); } }, h("span", { class: "pic" }, art(WAYS[k].art, 30)), h("span", { class: "tx" }, h("b", { text: WAYS[k].name })),
-      fresh(k) ? h("span", { class: "ru-newtag", text: tx("New") }) : null)));
-    const drawLvls = () => {
-      lvls.replaceChildren.apply(lvls, Object.keys(E.LEVELS).map((l) => h("button", { class: "ru-pslvl", type: "button", role: "radio", "aria-checked": String(l === lvl), "data-level": l,
-      onclick: (e) => { if (l === lvl) return; lvl = l; this.st.set("level", l); drawLvls(); this.recolour(e.currentTarget); this.say(tx("Difficulty: {level}", { level: LEVEL_NAMES[l] })); } },
-      h("b", { text: LEVEL_NAMES[l] }), h("small", { text: LEVEL_TEXT[l] }))));
-      if (lvls.isConnected) lvls.querySelectorAll("b, small").forEach((n) => fitName(n, 9.5)); // redrawn after a tap: fitted again
-    };
-    drawWays(); drawLvls();
-    const go = (e) => {
-      this.st.set("way", way);
-      close();
-      if (so && so.go) so.go(way, lvl); else if (dk) this.playCategory(dk, e && e.currentTarget); else this.playMix();
-    };
-    const panel = h("section", { class: "ru-sheet ru-psheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-ps-title" },
-      h("div", { class: "grab", "aria-hidden": "true" }), head,
-      dk ? this.albumRow(dk, () => { close(); this.album(dk, () => { this.home(); this.playSheet(dk, null, so); }); }) : null,
-      h("p", { class: "ru-pslabel", text: tx("Mode") }), ways,
-      h("p", { class: "ru-pslabel", text: tx("Difficulty") }), lvls,
-      h("button", { class: "ru-btn ru-btn-primary ru-psplay", type: "button", "data-act": "play", text: tx("Play"), onclick: go }),
-      this.together && !(so && so.daily) ? h("button", { class: "ru-btn ru-btn-friend", type: "button", "data-act": "together", onclick: () => { close(); this.together({ mode: way === "rush" || way === "classic" ? way : "rush", deck: dk ? dk.id : null, back: () => this.playSheet(dk, from) }); } }, icon(PATH.friends, 20, "currentColor", 2.3), h("span", { text: tx("Play with a friend") })) : null);
-    close = this.overlay(panel, null, false);
-    // A long word ("Малоизвестные" on a 320 phone) gets a little smaller, never cut.
-    // A long word gets smaller rather than broken (the 27 Nov sweep, 320 px: "Einwohnerzah|l", "Auswahlrunde" past its chip).
-    const fitLevels = () => {
-      panel.querySelectorAll(".ru-pslvl b, .ru-pslvl small").forEach((n) => fitName(n, 9.5));
-      fitAlike(panel.querySelectorAll(".ru-psway:not([data-way=rush]) .tx b"), 10.5); // one size for the row
-      panel.querySelectorAll(".ru-psway[data-way=rush] .tx b").forEach((n) => fitName(n, 12)); // Rush's own, bigger
-      const t = panel.querySelector("#ru-ps-title"); if (t) fitName(t, 17);
-    };
-    fitLevels(); requestAnimationFrame(fitLevels);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLevels);
-    const play = panel.querySelector(".ru-psplay");
-    if (play) play.focus({ preventScroll: true });
-  };
   // The world takes the new difficulty's colour, spreading from the button pressed (the way it once did for the mode).
   App.prototype.recolour = function (from) {
     const go = () => this.skin(this.el.dataset.mode || this.way());
@@ -1114,40 +964,9 @@
     return [dk.name, dk.property || "", tx(group.name), WORDS[group.name] || "", DECK_WORDS[dk.id] || "", (dk.cards || []).map((c) => c.label).join(" ")].join(" ").toLowerCase();
   };
 
-  App.prototype.categoryGrid = function (w, level) {
-    const groups = this.groups();
-    const cards = [], sections = [];
-    const regions = groups.map((g) => {
-      const row = h("div", { class: "ru-shelf" }, g.decks.map((dk) => { const b = this.catButton(dk, level, g, w); cards.push(b); return b; }));
-      const sec = h("section", { class: "ru-region", "data-group": g.name, "aria-label": tx(g.name) }, h("div", { class: "ru-region-head" }, h("h3", { class: "ru-region-name", text: tx(g.name) })), row);
-      sections.push(sec);
-      return sec;
-    });
-    const empty = h("p", { class: "ru-empty", role: "status" });
-    const el = h("div", { class: "ru-regions" }, regions, empty);
-    const filter = (q) => {
-      q = (q || "").trim().toLowerCase();
-      let shown = 0;
-      el.classList.toggle("searching", !!q);
-      cards.forEach((b) => { const ok = !q || b.dataset.find.indexOf(q) >= 0; b.hidden = !ok; if (ok) shown++; });
-      sections.forEach((sec) => { sec.hidden = !sec.querySelector(".ru-cat:not([hidden])"); });
-      empty.textContent = shown ? "" : tx("No category matches “{q}”", { q: q });
-    };
-    return { el: el, filter: filter };
-  };
 
   // A category's card: its own colours and a big drawing in a window, its name below; once won, a medal.
   // No examples, no number (his ruling, 7 Nov 2026).
-  App.prototype.catButton = function (dk, level, group, w, quick) {
-    w = w || this.way();
-    const best = this.bestIn(w, level, dk.id), medal = w === "classic" ? MEDALS.find(([n]) => best >= n) : w === "rush" ? (RUSH_MEDALS[level] || RUSH_MEDALS.normal).find(([n]) => best >= n) : null;
-    return h("button", { class: "ru-cat" + (dk.cv && this.picsOn() ? " has-cover" : ""), type: "button", "data-deck": dk.id, "data-group": group.name, "data-find": this.findWords(dk, group), style: root.TriviwArt.skin(root.TriviwArt.has(dk.id) ? dk.id : "mix").css,
-      "aria-label": dk.name + (dk.top && dk.bottom ? ": " + rangeOf(dk) : "") + (best ? ", " + (w === "rush" ? tx("best {n} right in Rush", { n: best }) : tx("best {n} in a row", { n: best })) + (medal ? ", " + medalName(medal[1]) : "") : ""),
-      "data-quick": quick ? "true" : null, onclick: (e) => this.playSheet(dk, e.currentTarget) },
-      win(dk.id, 64), this.coverOf(dk),
-      h("span", { class: "ru-cat-name", "data-long": dk.name.length > (I.lang === "en" ? 17 : 13) ? "true" : null, text: dk.name }),
-      medal ? h("span", { class: "ru-medal", "data-m": medal[1], text: String(best) }) : this.isNew(dk) ? h("span", { class: "ru-newtag", text: tx("New") }) : null);
-  };
   /* Round 26, pictures on cards (his tester: "instead of 'just' sorting text"; his pick: "After launch, pictures first").
    * A photo of the thing itself, free-licence from Wikimedia Commons and credited (Settings, Picture credits), one size
    * in one box so it never hints at the number. They switch on by themselves on PICS_FROM, the day after his launch post;
@@ -1268,37 +1087,6 @@
   /* Today's puzzle, his pick D of 13 Nov 2026 ("hand of cards ... make it shorter so that the topics are easily visible"):
    * three of the day's tiles fanned like cards, the category and its two ends, Play. Play opens the choice every category
    * has (Classic or Rush, the difficulty). The first game finished in today's category is the day's result. */
-  App.prototype.todayCard = function (streakLine) {
-    const day = E.utcDay(), deck = this.dailyDeck(day), no = E.dayNumber(day, this.o.epoch);
-    const result = this.st.get("daily:" + day, null), shown = (result && this.deckById(result.deck)) || deck;
-    const going = !result && this.dailyGoing(day, deck);
-    const peek = this.dailyPeek(day, deck), open = result && (result.mode === "classic" || !result.mode);
-    // Today's tiles not here yet (a dropped request, or offline on a new day): three blank tiles hold the card's shape until
-    // every tile has come in and the home is drawn again (found 13 Nov 2026: the card broke the whole game instead).
-    // Big Picture (Round 27): the three tiles are photo tiles (the category's colour where a tile has no photo).
-    const fan = h("div", { class: "ru-tfan", "aria-hidden": "true" }, (peek.length === 3 ? peek : [null, null, null]).map((c, i) => { const img = c ? this.pic(c, deck.id) : null; return h("span", { class: "tc " + (img ? "has-pic" : "no-pic"), "data-i": String(i), style: c ? this.picStyle(c, deck.id) : null },
-      img, h("i", { text: c && open ? E.format(c.value, deck.format) : "?" }), h("em", { class: "fig", text: "0" + (i + 1) }), h("b", { text: c ? c.label : "" })); }));
-    const ends = shown.top && shown.bottom ? h("span", { class: "sub ru-tends" }, h("span", { class: "hi", text: shown.top }),
-      icon("M3 12h17M15 6.5l5.5 5.5-5.5 5.5", 16, "currentColor", 2.6), h("span", { text: shown.bottom })) : h("span", { class: "sub", text: shown.name });
-    const score = result ? (result.mode === "rush" || result.mode === "survival" || !result.length ? tx("{n} right", { n: result.score }) : tx("{a} of {b}", { a: result.score, b: result.length })) : null;
-    const btn = result
-      ? h("div", { class: "ru-todaybtns" },
-          h("button", { class: "ru-btn ru-todayshare", type: "button", "data-act": "daily-share", "aria-label": tx("Share"), title: tx("Share"), onclick: (e) => this.share(this.dailyShare(no, shown, result), e.currentTarget) }, icon(PATH.share, 20, "currentColor", 2.4)),
-          h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-play": "daily-again", text: tx("Play"), "aria-label": tx("Play today's puzzle again"), onclick: () => this.dailySheet(true) }))
-      : h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-play": "daily", text: going ? tx("Continue") : tx("Play"),
-          "aria-label": going ? tx("Continue today's puzzle: {deck}", { deck: deck.name }) : tx("Play today's puzzle: {deck}", { deck: deck.name }),
-          onclick: () => (going ? this.start(deck, true, { level: going }) : this.dailySheet(false)) });
-    // Round 28's look (his pick A): a kicker with the puzzle's number, and the number again as a huge quiet figure behind.
-    return h("section", { class: "ru-today ru-tcard" + (result ? " done" : ""), "aria-label": tx("Today's puzzle"), style: this.picStyle(null, shown.id) },
-      h("span", { class: "ru-tghost", "aria-hidden": "true", text: String(no) }),
-      h("p", { class: "ru-tkick" }, h("b", { text: tx("Today") }), h("span", { text: tx("No. {n}", { n: no }) })), fan,
-      // His note, 14 Nov 2026, on the unfinished game: no "tiles placed" lines (players remember, or open it and see).
-      h("div", { class: "tx" }, h("h3", { text: shown.name }), ends),
-      score ? h("p", { class: "ru-tscore", text: score }) : null,
-      streakLine ? h("div", { class: "ru-tstreak" }, streakLine) : null,
-      h("div", { class: "act" }, btn),
-      this.friendsPlayed ? this.friendsPlayed() : null);
-  };
   // Where a Classic today's puzzle left midway keeps its moves: Medium as it always did, other difficulties apart.
   /* "Keep going" under today's result: today's category the other way (Rush after Classic, Classic after Rush), then two
    * more categories: the topics you play most first, the same two all day. */
@@ -1316,7 +1104,7 @@
         onclick: () => { this.st.set("way", other); if (other === "rush" && this.tot) this.tot({ deck: deck, level: lvl }); else this.start(deck, false, { level: lvl }); } },
         h("span", { class: "pic", "aria-hidden": "true" }, art(WAYS[other].art, 34)),
         h("span", { class: "tx" }, h("b", { text: wayName(other) }), h("small", { text: deck.name })), icon(PATH.next, 18, "currentColor", 2.6)),
-      h("div", { class: "ru-kgrow" }, two.map((d) => h("button", { class: "ru-kgcat", type: "button", "data-deck": d.id, onclick: () => this.playSheet(d) },
+      h("div", { class: "ru-kgrow" }, two.map((d) => h("button", { class: "ru-kgcat", type: "button", "data-deck": d.id, onclick: (e) => this.playCategory(d, e.currentTarget) }, // Round 29: a card starts the game
         win(d.id, 40), h("b", { text: d.name })))));
   };
   // Days in a row count today's puzzles played on their own day.
@@ -1334,12 +1122,6 @@
     return Array.isArray(m) && m.length ? lvl : null;
   };
   // Play on today's puzzle: the same choice as any category, then the day's own tiles in that mode and difficulty.
-  App.prototype.dailySheet = function (again) {
-    const day = E.utcDay(), deck = this.dailyDeck(day);
-    // His pick G (14 Nov 2026): once today's puzzle is done in one mode, its Play opens on the other (every other sheet keeps
-    // the way last picked, Round 20).
-    this.playSheet(deck, null, { daily: true, go: (way, lvl) => this.playDaily(way, lvl, again) }); // Rush first, always (Round 23)
-  };
   App.prototype.playDaily = function (way, lvl, again) {
     const day = E.utcDay(), deck = this.dailyDeck(day), done = !!this.st.get("daily:" + day, null);
     if (way === "rush" && this.tot) this.tot({ deck: deck, level: lvl, seed: E.hash("rankup:" + day + ":" + deck.id + ":rush:" + lvl), daily: day, again: !!again || done });
@@ -1356,16 +1138,6 @@
     return Object.assign({}, deck, { cards: this.kindCards(deck, rand, day ? this.sharedRegion(day) : this.region()) });
   };
   // The first three tiles of a day's puzzle, dealt exactly as the game deals them.
-  App.prototype.dailyPeek = function (day, deck) {
-    if (!(deck && deck.cards && deck.cards.length)) return [];
-    try {
-      const sp = this.dailySpec(day);
-      const g = E.createGame(this.dealDeck(deck, day, {}), { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id)), length: sp.length, level: sp.level, region: this.sharedRegion(day), gap: this.sharedGap(day), starts: sp.starts, climbBy: sp.climbBy });
-      const out = g.line.map((e) => e.card);
-      if (g.hand) { out.push(g.hand); if (out.length < 3) { E.place(g, g.line.filter((e) => e.card.value < g.hand.value).length); if (g.hand) out.push(g.hand); } }
-      return out.every(Boolean) ? out.slice(0, 3) : [];
-    } catch (e) { return []; }
-  };
 
   // The day's number on a little calendar page.
   function calendar(day) {
@@ -1487,19 +1259,14 @@
       h("span", { class: "nm", text: d.name }),
       x.m ? h("span", { class: "md", "aria-hidden": "true" }, icon(MEDAL_ICON, 15, "currentColor", 2.4), x.best ? h("i", { text: String(x.best) }) : null) : (x.best ? h("span", { class: "md plain", "aria-hidden": "true" }, h("i", { text: String(x.best) })) : null));
   };
-  App.prototype.levelSwitch = function (lv, redraw) {
-    return h("div", { class: "ru-minilevels", role: "radiogroup", "aria-label": tx("Difficulty for bests and medals") }, Object.keys(E.LEVELS).map((l) => h("button", {
-      type: "button", role: "radio", "aria-checked": String(l === lv), "data-level": l, text: LEVEL_NAMES[l], onclick: () => { this.youLevel = l; redraw(); } })));
-  };
   // Every category with its medal at a level: what's left to win, in plain sight.
   App.prototype.medals = function () {
-    const lv = E.LEVELS[this.youLevel] ? this.youLevel : this.level(), items = [];
+    const lv = "climb", items = []; // Round 29: one climb, no levels to switch between
     this.groups().forEach((g) => g.decks.forEach((d) => items.push(this.caseItem(lv, d))));
     // Round 26: a category made for elsewhere that you've played (a friend's link) keeps its medal here too.
     (this.allDecks || []).forEach((d) => { if (this.decks.indexOf(d) < 0 && this.medalOf(lv, d.id).best > 0) items.push(this.caseItem(lv, d)); });
     this.page("medals", "you", [
-      pageHead(tx("Medals at {level}", { level: LEVEL_NAMES[lv] }), () => this.you()),
-      h("div", { class: "ru-yhead" }, this.levelSwitch(lv, () => this.medals())),
+      pageHead(tx("Medals"), () => this.you()),
       h("section", { class: "ru-card ru-medalcase" }, h("div", { class: "ru-case" }, items),
         h("p", { class: "ru-small", text: tx("Bronze at {a} in a row, silver at {b}, gold at {c}", { a: MEDALS[2][0], b: MEDALS[1][0], c: MEDALS[0][0] }) }))]);
   };
@@ -2482,89 +2249,7 @@
     yes.focus({ preventScroll: true });
   };
 
-  App.prototype.buildGame = function () {
-    const d = this.deck;
-    this.pageNow = { state: "game", tab: null }; // the page after a game slides in, as from a page opened
-    // A game wears its difficulty's world; today's puzzle and practice wear Medium's.
-    // Today's puzzle and practice have tiles of their own, but wear the difficulty you chose, like every other screen
-    // (his note, 11 Nov 2026: "the whole UI/UX should change accordingly").
-    this.playLvl = this.mode === "daily" || this.mode === "practice" ? this.level() : this.lvl;
-    this.skin("classic");
-    if (this.armBack) this.armBack();
-    if (this.el.dataset.paged !== undefined) { delete this.el.dataset.paged; if (this.el.dataset.scroll === "page") root.scrollTo(0, 0); }
-    this.hearts = Array.from({ length: this.g.maxLives }, () => h("span", { class: "ru-heart", "data-on": "true" },
-      s("svg", { viewBox: "0 0 28 26", "aria-hidden": "true" }, s("path", { class: "gone", d: HEART }), s("path", { class: "full", d: HEART }))));
-    this.heartBox = h("div", { class: "ru-hearts", role: "img" }, this.hearts);
-    this.streakEl = h("div", { class: "ru-streak" });
-    this.statStreak = h("b");
-    this.statBest = h("b");
-    const info = h("div", { class: "ru-info" },
-      h("div", { class: "ru-bar" },
-        h("button", { class: "ru-plain", type: "button", "data-act": "exit", "aria-label": tx("Exit"), title: tx("Exit"), onclick: () => { if (this.roomQuit) this.roomQuit(); this.goBack(); } }, icon(CROSS, 22, "currentColor", 3)),
-        h("div", { class: "ru-titlebox" },
-          h("span", { class: "ru-gameart", "aria-hidden": "true" }, win(d.id, 62)),
-          h("h2", { class: "ru-title", text: d.name }),
-          this.mode === "daily" || this.mode === "practice" ? null : h("span", { class: "ru-title-level", role: "img", "aria-label": tx("Difficulty: {level}", { level: LEVEL_NAMES[this.lvl] }), title: LEVEL_NAMES[this.lvl] }, levelBars(this.lvl), h("span", { text: LEVEL_NAMES[this.lvl] }))),
-        this.helpButtons(() => this.showHints()),
-        this.heartBox, this.streakEl),
-      h("div", { class: "ru-sidestats" },
-        h("div", { class: "ru-stat" }, h("span", { text: this.mode === "daily" || this.mode === "practice" ? tx("Placed") : this.mode === "tour" || this.mode === "room" ? tx("Right") : tx("In a row") }), this.statStreak),
-        this.mode === "classic" ? h("div", { class: "ru-stat" }, h("span", { text: tx("Best") }), this.statBest) : null));
-    if (this.gameExtras) this.gameExtras(info);
-    this.track = h("div", { class: "ru-track" });
-    /* The two ends of the scale sit on the panel, not in the scrolling path (round 3): a tile
-     * passing under one used to leave "st water" peeking out. The path fades under them. */
-    this.board = h("div", { class: "ru-board", role: "group", "aria-label": tx("{name}, {top} at the top", { name: d.name, top: d.top || tx("Highest") }), "data-top": "true", "data-end": "true", onscroll: () => this.boardEdges() }, this.track);
-    this.wrap = h("div", { class: "ru-boardwrap" }, this.board,
-      // His note, 13 Nov 2026: "it takes 2 seconds for people to see the lines most expensive vs cheap": bigger, with an arrow.
-      h("span", { class: "ru-sign up" }, h("i", { class: "ar", "aria-hidden": "true" }, icon("M12 19V5M6 11l6-6 6 6", 15, "currentColor", 3.2)), h("span", { class: "w", text: d.top || tx("Highest") })),
-      h("span", { class: "ru-sign down" }, h("i", { class: "ar", "aria-hidden": "true" }, icon("M12 5v14M6 13l6 6 6-6", 15, "currentColor", 3.2)), h("span", { class: "w", text: d.bottom || tx("Lowest") })));
-    // On a computer Rush's clock goes across the top of the path, where the eyes are.
-    if (this.el.clientWidth >= 900) { const rb = info.querySelector(".ru-rushbar"); if (rb) this.wrap.prepend(rb); }
-    this.tray = h("div", { class: "ru-tray" });
-    this.game = h("div", { class: "ru-game" }, info, this.wrap, this.tray);
-    this.screen.replaceChildren(this.game);
-    this.titleEl = info.querySelector(".ru-title");
-    // The path's fixed pieces: hills and clouds, the road and its finish.
-    this.scenery = s("svg", { class: "ru-scenery", "aria-hidden": "true" });
-    if (this.roomStrip) { const strip = this.roomStrip(); if (strip) { const rb = info.querySelector(".ru-rushbar"); if (rb) rb.after(strip); else info.append(strip); } }
-    this.roadR = s("path", { class: "r" });
-    this.roadD = s("path", { class: "d" });
-    this.flag = s("g", { class: "ru-flag" });
-    this.road = s("svg", { class: "ru-road", "aria-hidden": "true" }, this.roadR, this.roadD, this.flag);
-    this.track.append(this.scenery, this.road);
-    this.wireTray();
-    this.updateStatus();
-  };
 
-  App.prototype.updateStatus = function () {
-    const g = this.g;
-    this.hearts.forEach((el, i) => { el.dataset.on = String(i < g.lives); });
-    this.heartBox.setAttribute("aria-label", tx("{lives} left", { lives: plural(g.lives, "life", "lives") }));
-    // A long name takes two smaller lines rather than losing its end.
-    this.titleEl.classList.remove("two");
-    this.titleEl.style.fontSize = "";
-    if (this.titleEl.scrollWidth > this.titleEl.clientWidth) {
-      if (I.lang !== "en") fitText(this.titleEl, 12.5);
-      if (this.titleEl.scrollWidth > this.titleEl.clientWidth) { this.titleEl.style.fontSize = ""; this.titleEl.classList.add("two"); }
-    }
-    if (this.mode === "daily" || this.mode === "practice") {
-      const total = g.length || this.o.dailyLength; // Round 29: today's game has 10 tiles from CLIMB_FROM
-      this.streakEl.replaceChildren(h("b", { text: tx("{a} of {b}", { a: g.placements.length, b: total }) }));
-      this.statStreak.textContent = tx("{a} of {b}", { a: g.placements.length, b: total });
-    } else if (this.mode === "room") {
-      refill(this.streakEl, rich("{n} right", { n: h("b", { text: String(g.score) }) }));
-      this.statStreak.textContent = String(g.score);
-    } else if (this.mode === "tour") {
-      const right = this.tour.right + g.score;
-      refill(this.streakEl, rich("{n} right", { n: h("b", { text: String(right) }) }));
-      this.statStreak.textContent = String(right);
-    } else {
-      refill(this.streakEl, rich("{n} in a row", { n: h("b", { text: String(g.streak) }) }));
-      this.statStreak.textContent = String(g.streak);
-      this.statBest.textContent = String(Math.max(this.bestAtStart, g.bestStreak));
-    }
-  };
 
   // ---- the path: where everything wants to be ----------------------------------
 
@@ -2633,34 +2318,6 @@
     const top = String(b.scrollTop < 70), end = String(b.scrollTop + b.clientHeight > b.scrollHeight - 70);
     if (b.dataset.top !== top) b.dataset.top = top;
     if (b.dataset.end !== end) b.dataset.end = end;
-  };
-  App.prototype.layoutBoard = function (animate) {
-    if (!this.track || !this.g) return;
-    const board = this.board;
-    this.W = Math.max(280, board.clientWidth || 390);
-    this.Hb = Math.max(320, board.clientHeight || 600);
-    const W = this.W, band = W >= 360 ? 20 : 13;
-    // A computer's wider board gets wider tiles (and bigger words, in the CSS).
-    this.tileW = clamp(Math.floor((W - 24 - band * 2) / 2), 126, W >= 600 ? 216 : 172);
-    this.off = Math.min(W * 0.25, (W - this.tileW) / 2 - 12);
-    // Big Picture (Round 27): the path is a ladder, one column of full-width strips, as on his picked canvas.
-    if (this.bigPicture) { this.tileW = Math.min(W - 28, 560); this.off = 0; }
-    if (this.board) this.board.style.setProperty("--ru-slot-w", (this.tileW + 6) + "px");
-    const base = this.base = this.baseLayout(this.g.line.length);
-    if (base.H !== this.trackH) {
-      this.track.style.height = base.H + "px";
-      // Everything is placed from the bottom, so growing keeps your view by
-      // moving the scroll with it.
-      if (this.trackH) board.scrollTop += base.H - this.trackH;
-      this.trackH = base.H;
-    }
-    this.drawScenery();
-    this.syncLine();
-    this.targets();
-    if (!animate || this.reduce) this.snap();
-    this.render();
-    this.kick();
-    this.boardEdges();
   };
 
   // Hills along the bottom, two clouds at the top, the flag at the finish.
@@ -2955,7 +2612,6 @@
     if (this.st.keys("rush2:best:").length) this.coachSeen("rush");
     this.st.set("coach:init", true);
   };
-  App.prototype.coachOff = function () { const c = this.game && this.game.querySelector(".ru-coach"); if (c) { c.dispatchEvent(new Event("ru-gone")); c.classList.add("out"); setTimeout(() => c.remove(), 260); } };
   // A line where the eyes already are: just above the tile in your hand.
   App.prototype.coachLine = function (words, finger, ms) {
     if (!this.game || !this.tray) return null;
@@ -2978,63 +2634,9 @@
    * scrolled board or a turned phone still points true. A touch pauses it for a moment instead of ending it (before,
    * any touch anywhere, even a scroll, took the hint away for good); the first move ends it, once per device. */
   const HAND = "M16 4a4 4 0 0 1 8 0v18l2-1a4 4 0 0 1 5 2l1 2 2-1a4 4 0 0 1 5 3v12c0 7-5 12-12 12h-4c-5 0-8-2-11-6L5 33a4 4 0 0 1 6-5l5 5z";
-  App.prototype.coachClassic = function () {
-    if (!this.coachDue("classic") || !this.g || !this.g.hand) return;
-    const game = this.game;
-    const aim = (box) => {
-      if (!this.hand || !box.isConnected) return false;
-      const g = game.getBoundingClientRect(), t = this.hand.getBoundingClientRect(), w = this.wrap ? this.wrap.getBoundingClientRect() : g;
-      const gaps = [...game.querySelectorAll(".ru-gap")].map((x) => x.getBoundingClientRect()).filter((r) => r.width && r.top >= w.top - 2 && r.bottom <= w.bottom + 2);
-      if (!gaps.length) return false;
-      const hx = t.left + t.width / 2, hy = t.top + t.height / 2;
-      const to = gaps.sort((p, q) => Math.hypot(p.left + p.width / 2 - hx, p.top + p.height / 2 - hy) - Math.hypot(q.left + q.width / 2 - hx, q.top + q.height / 2 - hy))[0];
-      box.style.setProperty("--x", Math.round(hx - g.left) + "px"); box.style.setProperty("--y", Math.round(hy - g.top) + "px");
-      box.style.setProperty("--dx", Math.round(to.left + to.width / 2 - hx) + "px"); box.style.setProperty("--dy", Math.round(to.top + to.height / 2 - hy) + "px");
-      box.style.setProperty("--tw", Math.round(Math.min(t.width, 220)) + "px"); box.style.setProperty("--th", Math.round(t.height) + "px");
-      const ghost = box.querySelector(".ghost");
-      if (ghost) ghost.textContent = this.hand.querySelector(".ru-hand-name") ? this.hand.querySelector(".ru-hand-name").textContent : "";
-      return true;
-    };
-    // Once the tile has landed in the tray (it slides in), so the hand measures from where it rests.
-    setTimeout(() => {
-      if (!this.g || !this.g.hand || this.moves.length || this.el.dataset.state !== "ready" || game !== this.game || game.querySelector(".ru-coachhand")) return;
-      game.querySelectorAll(".ru-coach").forEach((n) => n.remove());
-      const hand = s("svg", { class: "hand", viewBox: "0 0 44 52", "aria-hidden": "true" });
-      hand.innerHTML = '<path d="' + HAND + '"/>';
-      const box = h("div", { class: "ru-coach ru-coachhand", "aria-hidden": "true" }, h("div", { class: "ghost" }), hand);
-      game.append(box);
-      if (!aim(box)) { box.remove(); return; }
-      // Each loop aims again; a touch pauses it, and it comes back after a few quiet seconds if nothing was placed.
-      hand.addEventListener("animationiteration", () => aim(box));
-      let quiet = 0;
-      const pause = () => { box.classList.add("paused"); clearTimeout(quiet); quiet = setTimeout(() => { if (box.isConnected && !this.moves.length) { aim(box); box.classList.remove("paused"); } }, 3200); };
-      game.addEventListener("pointerdown", pause, { capture: true });
-      box.addEventListener("ru-gone", () => { game.removeEventListener("pointerdown", pause, { capture: true }); clearTimeout(quiet); });
-    }, this.reduce ? 60 : 650);
-  };
 
   // ---- the tile in your hand -----------------------------------------------------
 
-  App.prototype.renderHand = function (arrive) {
-    const card = this.g.hand;
-    this.tray.replaceChildren();
-    this.hand = null;
-    if (!card) return;
-    const notes = this.st.get("notes", {}), missed = this.mode !== "practice" && notes[card.id] && !notes[card.id].ok;
-    const hand = h("div", { class: "ru-hand" + (arrive ? " arrive" : "") + (this.picsOn() && card.pic ? " has-pic" : " no-pic"), style: this.picStyle(card, this.deck && this.deck.id), tabindex: "0", role: "button", "data-id": card.id,
-      "aria-label": tx("Next tile: {x}", { x: card.label }) + ", " + (card.detail ? card.detail + ", " : "") + (missed ? tx("you missed this one before") + ", " : "") + tx("drag it onto the path, or use the arrow keys and Enter") },
-      missed ? h("span", { class: "ru-tag", text: tx("Missed before") }) : null,
-      this.pic(card, this.deck && this.deck.id), h("span", { class: "ru-tshade", "aria-hidden": "true" }),
-      h("div", { class: "ru-hand-text" }, h("div", { class: "ru-hand-name", text: card.label }), card.detail ? h("div", { class: "ru-hand-detail", text: card.detail }) : null),
-      h("span", { class: "ru-q", text: "?" }));
-    this.tray.append(h("div", { class: "ru-tray-title", text: tx("Next tile") }), h("div", { class: "ru-tray-row" }, hand));
-    this.hand = hand;
-    const nm = hand.querySelector(".ru-hand-name");
-    if (nm) { fitName(nm, MIN_HAND_PX); if (nm.getBoundingClientRect().height > parseFloat(getComputedStyle(nm).fontSize) * 1.5) nm.parentElement.dataset.two = ""; }
-    hand.addEventListener("keydown", (e) => this.handKeys(e));
-    this.updateStatus();
-    if (!this.moves.length) this.coachClassic(); // a first game's first tile: show how (once)
-  };
 
 
   /* After a tile lands: how it compares with the tile beside it, worked out from
@@ -3047,210 +2649,21 @@
   /* The fact sits in a white bubble beside the tile you just placed (his pick, 8 Nov
    * 2026): your eyes are already there. It goes when you pick up the next tile, or
    * after a while. Taps pass through it. */
-  App.prototype.showFact = function (entry, i, correct) {
-    this.dismissFact();
-    if (this.st.get("facts", true) === false) { this.say(correct ? tx("Correct") : tx("Wrong")); return; } // his setting: tiles only
-    const card = entry.card;
-    // Only what the board doesn't already show (11 Nov 2026, his words: "I have eyes"): the tile's fact, and in Rush
-    // the seconds a tile just won or cost. No "too high", no "3 times the streams of".
-    const extra = this.bubbleExtra ? this.bubbleExtra(correct) : null;
-    // Rush is against the clock: no long reading there.
-    const text = card.fact || "";
-    if (!text && !extra) return;
-    const fact = text ? h("span", { class: "fa", text: text }) : null;
-    const el = h("div", { class: "ru-bubble", "data-for": card.id, "data-ok": String(!!correct), role: "status", "aria-label": [extra, text].filter(Boolean).join(". ") },
-      extra ? h("span", { class: "chip", text: extra }) : null, fact);
-    this.badge = el;
-    this.track.append(el);
-    this.positionBadge();
-    // Too tall for the room beside the tile: the fact goes (it's in the tile's details).
-    if (fact && el.offsetHeight > this.bubbleRoom()) {
-      if (!extra) { el.remove(); this.badge = null; return; }
-      fact.remove(); this.positionBadge();
-    }
-    clearTimeout(this.factTimer);
-    this.factTimer = setTimeout(() => this.dismissFact(), text ? 11000 : 5000);
-  };
-  App.prototype.dismissFact = function () {
-    clearTimeout(this.factTimer);
-    if (this.badge) { const b = this.badge; this.badge = null; b.classList.add("out"); setTimeout(() => b.remove(), this.reduce ? 0 : 180); }
-  };
   // How tall a bubble may be: the gap between the nearest tiles on its side of the road.
-  App.prototype.bubbleRoom = function () {
-    const b = this.badge, it = b && this.items.get(b.dataset.for);
-    if (!it) return 120;
-    if (this.bigPicture) return Math.max(40, (this.base ? this.base.p : 124) - TILE_H - 5); // the gap to the next strip, less 3 px each side
-    const left = it.tx < this.W / 2;
-    let up = Infinity, down = Infinity;
-    this.items.forEach((o) => {
-      if (o === it || (o.tx < this.W / 2) === left) return;
-      const d = o.ty - it.ty;
-      if (d > 0) up = Math.min(up, d - TILE_H / 2); else down = Math.min(down, -d - TILE_H / 2);
-    });
-    return Math.max(56, 2 * Math.min(up, down, 110) - 10);
-  };
 
   // Lifts a tile-sized copy out of the tray; the card stays behind, faded, so its
   // words can still be read, and it's where you bring the tile back to.
-  App.prototype.lift = function (phase, touch) {
-    if (this.onLift) this.onLift();
-    const gr = this.game.getBoundingClientRect(), br = this.board.getBoundingClientRect(), hr = this.hand.getBoundingClientRect();
-    this.bx = br.left - gr.left;
-    this.by = br.top - gr.top;
-    this.gameW = this.game.clientWidth;
-    this.hand.classList.remove("arrive");
-    this.hand.classList.add("lifted");
-    this.dismissFact();
-    const hp = this.pic(this.g.hand, this.deck && this.deck.id, "ru-tpic");
-    const el = h("div", { class: "ru-hold " + (hp ? "has-pic" : "no-pic"), "aria-hidden": "true", style: this.picStyle(this.g.hand, this.deck && this.deck.id) }, hp, h("span", { class: "ru-tshade" }), h("span", { class: "v", text: "?" }), h("span", { class: "l", text: this.g.hand.label }));
-    // A finger picks up the very tile it touched, as wide as it was; it becomes a road tile the
-    // moment a space opens for it. (A mouse gets the road tile at once: there's no finger to hide.)
-    const w0 = phase === "drag" && touch && !this.reduce ? Math.max(this.tileW + 6, Math.min(hr.width, this.game.clientWidth - 12)) : this.tileW + 6;
-    el.style.width = w0 + "px";
-    this.game.append(el);
-    if (this.g.hand.label.length > 15) fitName(el.querySelector(".l"), MIN_LABEL_PX);
-    this.holdEl = el;
-    const x = hr.left - gr.left + hr.width / 2, y = hr.top - gr.top + hr.height / 2;
-    this.hold = { x, y, vx: 0, vy: 0, tx: x, ty: y, onRung: false, rungY: null, w: w0, vw: 0, w0: w0 };
-    if (phase === "drag") { buzz(8); this.tone(520, 70, 0.03, "sine", 700); }
-    this.phase = phase;
-    this.focus = null;
-    this.el.dataset.focus = "";
-    this.targets();
-    this.render();
-    this.kick();
-  };
 
-  App.prototype.setFocus = function (j, announce) {
-    if (j === this.focus) return;
-    this.focus = j;
-    this.el.dataset.focus = j === null ? "" : String(j);
-    if (j !== null) this.tick();
-    this.targets();
-    if (announce && j !== null) {
-      this.say(this.spaceName(j));
-      this.centre(this.base.gy[j], true);
-    }
-    this.kick();
-  };
 
   // Brings a height on the track to the middle of the board.
-  App.prototype.centre = function (y, smooth) {
-    const top = Math.max(0, this.trackH - y - this.Hb / 2);
-    this.board.scrollTo({ top: top, behavior: smooth && !this.reduce ? "smooth" : "auto" });
-  };
 
   /* Dragging ("pick up and part", his pick 8 Nov 2026). The tile you touch lifts as it
    * is and rides just above your finger; once it's over the road, the road opens a gap at
    * the space it will take and the tile becomes a road tile. On a phone the space reaches a little ahead of the
    * finger (REACH), so the whole road is within a thumb's reach. A finger back on the
    * tray puts it back; a tap on the tile (no pull) makes the + spaces bounce once. */
-  App.prototype.wireTray = function () {
-    let press = null;
-    const LIFT = 62; // how far above a finger the tile rides, so the finger doesn't hide it
-    const REACH = 0.55; // how much further than the finger a touch drag reaches (see pointRung)
-    const pointRung = (p) => {
-      const tr = this.tray.getBoundingClientRect(), br = this.board.getBoundingClientRect(), n = this.g.line.length;
-      // A finger reaches a little further than it travels: the further above the tray it goes, the
-      // further ahead the space it picks, so the top of a long road is in a thumb's reach and the
-      // bottom space is still right where the finger leaves the tray. (The tile itself still rides
-      // the finger, held inside the open gap.)
-      const cy = p.cy - (p.touch ? LIFT + Math.max(0, tr.top - p.cy) * REACH : 0);
-      // The tile hangs on the pointer: it is on the path once its edge is over the
-      // board, and back with the tray while it is wholly on the tray's side. A finger
-      // back over the tray means "not this time", wherever the tile above it is.
-      // (Round 27: the held strip is as wide as the ladder and drawn a little larger while lifted: its real edge counts.)
-      const half = this.holdEl ? this.holdEl.getBoundingClientRect().width / 2 : (this.tileW + 6) / 2;
-      if (tr.left >= br.right - 1 ? p.cx - half > br.right : cy - 34 > br.bottom || (p.touch && p.cy > tr.top + 6)) return null;
-      const yb = clamp(br.bottom - cy, 0, this.Hb);
-      // Gathered: the road's height maps onto the spaces. For a finger, the bottom space starts
-      // where the finger leaves the tray (lower than that, the tile can't go).
-      if (!this.zipFits()) {
-        const y0 = p.touch && tr.top >= br.bottom - 1 ? clamp(br.bottom - tr.top + LIFT - 6, 38, this.Hb / 3) : 38;
-        return clamp((yb - y0) / Math.max(1, this.Hb - 42 - y0), 0, 1) * n;
-      }
-      return clamp((yb - this.base.gy[0]) / this.base.p, 0, n);
-    };
-    const follow = (p) => {
-      const q = this.hold;
-      if (!q) return;
-      q.tx = clamp(p.cx - this.game.getBoundingClientRect().left, this.tileW / 2 + 6, this.game.clientWidth - this.tileW / 2 - 6);
-      q.ty = q.fy = p.y - (p.touch ? LIFT : 0);
-      q.onRung = false;
-      q.rungY = null;
-    };
-    const end = (e, cancelled) => {
-      if (!press || (e && e.pointerId !== press.id)) return;
-      const was = press;
-      press = null;
-      if (this.phase !== "drag" || !this.tray.isConnected) return;
-      const j = this.focus;
-      if (cancelled || j === null) {
-        this.putBack();
-        // A tap on the tile, not a pull: the spaces you can tap answer with one small bounce.
-        if (!cancelled && !was.moved && performance.now() - was.t0 < 400) this.nudgeGaps();
-      } else this.place(j);
-    };
-    const move = (e) => {
-      if (!press || e.pointerId !== press.id) return;
-      // The button is up but the release never reached the page: that was the drop.
-      if (e.pointerType === "mouse" && !(e.buttons & 1)) { end(e, false); return; }
-      press.cx = e.clientX; press.cy = e.clientY; press.y = e.clientY - press.top;
-      if (Math.abs(press.cx - press.sx) + Math.abs(press.cy - press.sy) > 10) press.moved = true;
-      const t = pointRung(press);
-      follow(press);
-      if (t === null) { this.setFocus(null); this.kick(); return; }
-      const cur = this.focus;
-      const next = cur === null || Math.abs(t - cur) > 0.62 ? Math.round(t) : cur;
-      this.setFocus(clamp(next, 0, this.g.line.length));
-      this.kick();
-    };
-    this.drag = { move, end };
-    this.tray.addEventListener("pointerdown", (e) => {
-      // A mouse can't press twice without letting go: an old press we never heard end goes first.
-      if (press && (e.pointerId === press.id || e.pointerType === "mouse")) end(null, true);
-      if (this.phase !== "idle" || !this.hand || e.button > 0) return;
-      // In a wide layout the tray is a whole column: only the tile itself lifts.
-      if (this.el.clientWidth >= 900 && !this.hand.contains(e.target)) return;
-      e.preventDefault();
-      const gr = this.game.getBoundingClientRect();
-      press = { id: e.pointerId, cx: e.clientX, cy: e.clientY, sx: e.clientX, sy: e.clientY, y: e.clientY - gr.top, touch: e.pointerType !== "mouse", top: gr.top, t0: performance.now(), moved: false };
-      try { this.tray.setPointerCapture(e.pointerId); } catch (err) { /* old browsers */ }
-      this.lift("drag", press.touch);
-      follow(press);
-    });
-  };
 
-  App.prototype.handKeys = function (e) {
-    if (this.phase !== "idle" && this.phase !== "keys") return;
-    const n = this.g.line.length;
-    const up = e.key === "ArrowUp" || e.key === "ArrowRight", down = e.key === "ArrowDown" || e.key === "ArrowLeft";
-    if (up || down) {
-      e.preventDefault();
-      if (this.phase === "idle") this.lift("keys");
-      const cur = this.focus;
-      this.setFocus(cur === null ? (up ? n : 0) : clamp(cur + (up ? 1 : -1), 0, n), true);
-    } else if ((e.key === "Enter" || e.key === " ") && this.phase === "keys" && this.focus !== null) { e.preventDefault(); this.place(this.focus); }
-    else if (e.key === "Escape" && this.phase === "keys") { e.preventDefault(); e.stopPropagation(); this.putBack(); }
-  };
 
-  App.prototype.putBack = function () {
-    const hr = this.hand.getBoundingClientRect(), gr = this.game.getBoundingClientRect();
-    if (this.hold) { this.hold.tx = hr.left - gr.left + hr.width / 2; this.hold.ty = hr.top - gr.top + hr.height / 2; this.hold.onRung = false; this.hold.rungY = null; }
-    this.focus = null;
-    this.el.dataset.focus = "";
-    this.phase = "busy";
-    this.targets();
-    this.kick();
-    setTimeout(() => {
-      if (this.holdEl) { this.holdEl.remove(); this.holdEl = null; this.hold = null; }
-      if (this.hand) this.hand.classList.remove("lifted");
-      this.phase = "idle";
-      this.finishRelayout();
-      if (this.afterPutBack) this.afterPutBack();
-    }, this.reduce ? 0 : 180);
-    if (this.reduce) { this.snap(); this.render(); }
-  };
   App.prototype.nudgeGaps = function () {
     if (this.reduce || !this.gaps) return;
     this.gaps.forEach((gp, k) => {
@@ -3259,14 +2672,7 @@
         { duration: 360, delay: 200 + k * 35, easing: "cubic-bezier(.3,1.6,.6,1)" });
     });
   };
-  App.prototype.finishRelayout = function () { if (this.relayout) { this.relayout = false; this.layoutBoard(false); } };
 
-  App.prototype.tapGap = function (j) {
-    if (this.phase !== "idle" || !this.g.hand) return;
-    this.lift("keys");
-    this.setFocus(j);
-    this.place(j, true);
-  };
 
   // ---- placing a tile: the reveal ---------------------------------------------------
 
@@ -3383,27 +2789,6 @@
   };
 
   /* Every 5 in a row: confetti from the tile and a "5 in a row!" badge. */
-  App.prototype.burst = function (it, n) {
-    const left = it.tx, bottom = it.ty;
-    // The badge floats above the tile, so it never covers the number just revealed.
-    const badge = h("span", { class: "ru-burst", text: tx("{n} in a row!", { n: n }), style: "left:" + left + "px;bottom:" + (bottom + TILE_H / 2 + 6) + "px" });
-    this.track.append(badge);
-    this.streakEl.classList.add("hot");
-    setTimeout(() => { badge.remove(); this.streakEl && this.streakEl.classList.remove("hot"); }, 1700);
-    this.say(tx("{n} in a row!", { n: n }));
-    if (this.reduce) return;
-    const colors = ["coral", "mint", "violet", "sun", "paper"];
-    for (let i = 0; i < 16; i++) {
-      const a = (i / 16) * Math.PI * 2 + (i % 2) * 0.3, dist = 60 + (i % 4) * 18;
-      const bit = h("span", { class: "ru-bit", "data-c": colors[i % colors.length], style: "left:" + left + "px;bottom:" + bottom + "px" });
-      this.track.append(bit);
-      const anim = bit.animate([
-        { transform: "translate(-50%,50%) rotate(0deg)", opacity: 1 },
-        { transform: "translate(calc(-50% + " + Math.cos(a) * dist + "px), calc(50% + " + -Math.sin(a) * dist + "px)) rotate(" + (180 + i * 40) + "deg)", opacity: 0 }],
-        { duration: 800 + (i % 3) * 120, easing: "cubic-bezier(.2,.7,.3,1)" });
-      anim.onfinish = () => bit.remove();
-    }
-  };
 
   // A new best, a perfect day, a won challenge: the whole screen says so.
   /* Round 28's look (his pick: B's game pieces): a verdict as a sticker slapped over the question, gone in about a second
@@ -3597,13 +2982,6 @@
   };
 
   // The panel steps aside so you can look at what you built, tile details and all.
-  App.prototype.seePath = function (dim) {
-    dim.hidden = true;
-    this.tray.replaceChildren(h("button", { class: "ru-btn ru-back", type: "button", text: tx("Back to results"), "data-act": "back",
-      onclick: () => { dim.hidden = false; this.tray.replaceChildren(); const first = dim.querySelector("button"); if (first) first.focus({ preventScroll: true }); } }));
-    const b = this.tray.querySelector("button");
-    if (b) b.focus({ preventScroll: true });
-  };
 
   /* The drawing beside the score: a trophy for a new best streak or a perfect
    * puzzle, a medal for 5 or more, a flag otherwise. */

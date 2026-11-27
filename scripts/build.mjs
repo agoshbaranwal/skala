@@ -207,7 +207,7 @@ fs.writeFileSync("api/names.json", JSON.stringify(Object.fromEntries(allDecks.ma
 // What a phone downloads is the gzipped size: that is the budget that matters (raw has a loose cap).
 // A planted mistake (test/final.py faults) may add a few bytes to a file at its limit: 2 KB of slack for that build only.
 const slack = process.env.FAULT_BUILD ? 2048 : 0;
-for (const [name, text, max0, maxGz0] of [["rankup.js", js, 600 * 1024, 182 * 1024], // ROUND 29 TEMPORARY: back to 570/170 at release by deleting the replaced road, home and retired modes. Was: 520 KB since Round 10 (the category icons); 570/170 since Round 17: three friend games (src/party.js)
+for (const [name, text, max0, maxGz0] of [["rankup.js", js, 570 * 1024, 170 * 1024], // Round 29 kept it by deleting the replaced road, home and Quiz. Was: 520 KB since Round 10 (the category icons); 570/170 since Round 17: three friend games (src/party.js)
    ["rankup.css", css, 245 * 1024, 47 * 1024] /* Round 29: Card Table (src/table.css) lands before the road's rules are pruned; back under 205 at release */ /* Round 28: Quiz, fair Fastest Finger, Survival, Friends; the look round prunes Round 27 overrides */ /* Round 27: Big Picture sits on top of the old look (src/picture.css); prune the dead rules (worlds, scenery) to come back down */ /* minified since Round 19; raw 140 -> 150 KB in Round 24 (Call it every week); 160/32 in Round 26 (regions, the album, pictures, Rush's answer row) */,
    ["decks.json", decks, 3.2 * 1024 * 1024, 640 * 1024] /* 2 MB/400 KB until Round 26's 26 categories for where you are; 2.5 MB until Round 27's 42 for six more regions (E1 loads only your places' categories) */]) {
   const max = max0 + slack, maxGz = maxGz0 + slack;
