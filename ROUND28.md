@@ -190,23 +190,10 @@ on a new best). PNGs of all twelve: scratchpad design2/R2-*.png and R2-compare.p
 appear at once (no count-up in Rush); count-ups only in Fastest Finger, Spot and Quiz reveals.
 
 ## What remains (in order)
-1. **Restyle** to the chosen look: pages (Home, History, Friends, You, Settings, All topics, topic pages, the sheet,
-   Review, album, medals, streak page) in A; every game screen (Rush, Rank, Survival, Fastest Finger, Spot, Quiz, the
-   end panel, demos) with B's pieces. Then prune the dead Round 27 overrides (CSS budget).
-2. **Content merge:** people decks (helper branch `worktree-agent-a8a8a826799599076`, commit 2945934: spotifyfollowers,
-   spotifylisteners, bandsformed, filmstarsborn, oscarfirst; index entries in research_notes/Round 28/new_decks_people.md),
-   Food decks (helper still running), pictures (helper still running). Then **cut** water, preptime, melting, depth,
-   horsepower, pokemon, duration, films, boxoffice, indiabox, bollywoodyears, anime, tvuk, tvus, tvde, novelas,
-   telenovelas, kdramas, tvepisodes, songs, streams, mvviews, kpopviews, bollywoodviews, albumsales, tours, eurovision,
-   videogames, gamesales; rebuild the Film and TV and Music topics from the people decks; fix tests that use cut decks
-   (boxoffice is used widely) and the home's topic defaults; covers re-picked.
-3. **Tests:** update final.py/play.py for every new behaviour (Quiz, five-set Fastest Finger, Spot, Survival, Friends,
-   History, You, Home order, picker, today's every way, demos, end panel), add checks and planted mistakes for the new
-   rules (no program text, demos once, clock waits for reading, Spot never deals within 10% of the line...).
-4. **Translations** of every new line in 13 languages (second reader), i18n/PENDING.md empty again.
-5. **Simulations:** sweep (all languages x widths), fitlangs, the audit rerun (tools/audit.py, both passes) looked at
-   screen by screen against his sentences.
-6. **Deploy** to the live site for him to play (launch itself waits: LAUNCH.md), memory, the report with before/after.
+Steps 1-5 are done (27 Nov; the build log below). Left: **6. Deploy** for him to play (launch waits: LAUNCH.md), then his
+review. Open for later rounds: a native speaker per language (LAUNCH 1.12), a real cheap phone (1.10), the older
+categories' numbers rechecked (1.11; of the 14 added this round, the last 7 were fact-checked tile by tile), the 4 pictures that could not be fetched
+again (hillstations-11, priceses-r28-22, sugar-v3-51, ytsubs-86).
 - **27 Nov, content and checks:** five people categories merged (from the helper's branch); **29 categories cut** (his
   pick: film, TV and song categories without a legal photo, plus water footprint, preparation time, melting point,
   depth, horsepower, Pokémon, how long it lasts): 130 -> 106; Games is no longer a topic; Film and TV = film stars' birth
@@ -311,3 +298,13 @@ appear at once (no count-up in Rush); count-ups only in Fastest Finger, Spot and
   moved, at a removed button (the moon), at code that had changed, or a chance pass; each now targets the rule doing
   the work and is caught (the Friends checks measure all three boxes and only stickers a player can see; a shared
   tour's stop must be one every region has; the contrast part removes its own calls, which round19's dashboard saw).
+- **27 Nov, the simulations (his step 5):** the full suites, then the language sweep (every screen, 14 languages, 6
+  widths) and the design audit (phone and computer, returning and first-time, both passes), each looked at. Fixed from
+  them: the new categories' colours matched others in ten places; a two-line fact bubble touched the next strip by 1 px;
+  labels spilled past their buttons on 320 px phones in five languages (Friends' boxes, the sheet's ways, the sheet's
+  title "Einwohnerzah|l") because each label's box grew with its word, so fitName never saw it (Friends' call had a floor
+  equal to its own size, too): labels are held to their buttons and fitted, a row shares one size; Spot cut long German
+  names (Kangchendzönga) the same way; Korean names on Rush cards broke inside words; K-pop split at its hyphen on the
+  home; Bollywood was a topic of one category (a fan topic now needs two). Looked at and left: screen-reader text and the
+  poster's watermark (the sweep reads them as overlaps), content under the tab bar while scrolled, the fire drawn
+  larger than its tap area, Burj Khalifa without a photo (no freedom of panorama in the UAE: a legal call, not a gap).

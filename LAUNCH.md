@@ -27,7 +27,7 @@ list from his 27 Nov review is ROUND28.md.
 | 1.6 | A decent photo on every tile and every category cover | 92.6% of live tiles (6,244 of 6,742), every category has a cover (27 Nov); the rest have no honest free photo |
 | 1.7 | Every category is one players know and care about; weak ones cut, Food and drink rebuilt | Done in Round 28: 31 retired, 14 added, Food rebuilt; his review next |
 | 1.8 | The standard trivia mode (Real or fake, redone) | Built in Round 28 as Quiz (his pick A) |
-| 1.9 | Nothing broken on screen in any of the 14 languages, at any phone size, light and dark | Open: two "null" texts found 27 Nov |
+| 1.9 | Nothing broken on screen in any of the 14 languages, at any phone size, light and dark | Swept 27 Nov (14 languages x 6 widths, the audit in light and dark): every finding fixed or judged a measurement artefact; recheck each round |
 | 1.10 | Plays smoothly on a cheap Android phone and an older iPhone | Open: never tried on a real phone |
 | 1.11 | Every number checked against its source, stale ones refreshed (followers, net worth, prices, streams, population) | Open: the 7 categories added last in Round 28 were fact-checked tile by tile; the rest last in Round 26 |
 | 1.12 | Translations read by a native speaker per language (beyond the AI second reader) | His (ask a friend per language) |
