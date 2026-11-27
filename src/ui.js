@@ -1346,12 +1346,21 @@
     else if (way !== "classic" && this.playWay && WAYS[way]) this.playWay(way, deck, { level: lvl, seed: E.hash("rankup:" + day + ":" + deck.id + ":" + way + ":" + lvl), daily: day, again: !!again || done, rg: "w" });
     else this.start(deck, true, { level: lvl, again: !!again || done });
   };
+  /* Round 29 (E1, his note on Population): a category of two kinds deals one kind per game. Today's game picks by the day
+   * (the same for everyone; only from CLIMB_FROM, so a day already being played deals as it began); a replayed order (a
+   * friend's challenge, a game picked up again) keeps its own tiles. */
+  App.prototype.dealDeck = function (deck, day, o) {
+    const X = root.Triviw && root.Triviw._;
+    if (!deck || !X || !X.hasKinds || !X.hasKinds(deck) || !this.kindCards || (o && o.order) || (day && day < CLIMB_FROM)) return deck;
+    const rand = day ? E.rng(E.hash("kind:" + day + ":" + deck.id)) : o && o.rand ? o.rand : Math.random;
+    return Object.assign({}, deck, { cards: this.kindCards(deck, rand, day ? this.sharedRegion(day) : this.region()) });
+  };
   // The first three tiles of a day's puzzle, dealt exactly as the game deals them.
   App.prototype.dailyPeek = function (day, deck) {
     if (!(deck && deck.cards && deck.cards.length)) return [];
     try {
       const sp = this.dailySpec(day);
-      const g = E.createGame(deck, { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id)), length: sp.length, level: sp.level, region: this.sharedRegion(day), gap: this.sharedGap(day), starts: sp.starts, climbBy: sp.climbBy });
+      const g = E.createGame(this.dealDeck(deck, day, {}), { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id)), length: sp.length, level: sp.level, region: this.sharedRegion(day), gap: this.sharedGap(day), starts: sp.starts, climbBy: sp.climbBy });
       const out = g.line.map((e) => e.card);
       if (g.hand) { out.push(g.hand); if (out.length < 3) { E.place(g, g.line.filter((e) => e.card.value < g.hand.value).length); if (g.hand) out.push(g.hand); } }
       return out.every(Boolean) ? out.slice(0, 3) : [];
@@ -1862,7 +1871,7 @@
     if (this.note && !resumed && !o.quiet) this.note("play", this.daily && this.daily.again ? "replay" : this.mode, deck.id);
     this.moves = [];
     this.stopLives = o.lives || 0;
-    this.g = E.createGame(deck, daily
+    this.g = E.createGame(this.dealDeck(deck, daily ? day : null, o), daily
       ? { rand: E.rng(E.hash("rankup:" + day + ":" + deck.id + (this.lvl === "normal" || this.lvl === "climb" ? "" : ":" + this.lvl))), length: spec.length, level: this.lvl, region: this.sharedRegion(day), gap: this.sharedGap(day), starts: spec.starts, climbBy: spec.climbBy }
       : {
         rand: o.rand || Math.random, level: this.lvl, length: o.length, lives: o.lives, order: o.order, region: o.room || o.rand ? "all" : this.region(), // a seed means a shared game (a room, its World Tour stops)
@@ -2452,7 +2461,7 @@
     const code = new URLSearchParams(location.search).get("c");
     if (!code) return;
     const c = this.readChallenge(code), q0 = new URLSearchParams(location.search);
-    if (c) { c.code = code; c.by = T._.goodBy ? T._.goodBy(q0.get("by")) : null; c.name = T._.goodName ? T._.goodName(q0.get("fn")) : null; } // Round 29: who sent it
+    if (c) { c.code = code; const X = root.Triviw && root.Triviw._ || {}; c.by = X.goodBy ? X.goodBy(q0.get("by")) : null; c.name = X.goodName ? X.goodName(q0.get("fn")) : null; } // Round 29: who sent it
     if (root.history && history.replaceState) { const u = new URL(location.href); u.searchParams.delete("c"); history.replaceState(null, "", u); }
     if (!c) { this.say(tx("That link is from an older version of the game")); return; }
     const tourLink = c.stops.length > 1;
@@ -3504,7 +3513,7 @@
     if (given && given.by && !tour && this.sendBack) this.sendBack(given.by, "classic", score, { deck: deck.id, code: given.code, beat: given.score }); // Round 29: the result goes back
     const title = mode === "daily" ? tx("{a} of {b}", { a: g.score, b: this.o.dailyLength }) : mode === "practice" ? tx("{a} of {b}", { a: g.score, b: g.length }) : tx("{n} right", { n: score });
     const words = [];
-    if (given) words.push(given.name && T._.beatLine ? T._.beatLine(score, given.score, given.name) : won ? tx("You beat your friend's {n}!", { n: given.score }) : score === given.score ? tx("You tied with your friend on {n}", { n: score }) : tx("Your friend got {n}", { n: given.score }));
+    if (given) words.push(given.name && root.Triviw._.beatLine ? root.Triviw._.beatLine(score, given.score, given.name) : won ? tx("You beat your friend's {n}!", { n: given.score }) : score === given.score ? tx("You tied with your friend on {n}", { n: score }) : tx("Your friend got {n}", { n: given.score }));
     if (tour) words.push(finished ? tx("You finished the tour!") : tx("You reached stop {a} of {b}", { a: tour.at, b: tour.stops.length }));
     if (tourBest && tour.startedBest) words.push(tx("New best, up from {n}", { n: tour.startedBest }));
     if (mode === "practice") words.push(g.score === g.length ? tx("You got them all") : tx("The rest stay in To practise"));

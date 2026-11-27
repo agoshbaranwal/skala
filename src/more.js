@@ -250,12 +250,22 @@
     const mix = deck0 ? null : this.sharedMix(region === "all" ? null : region);
     // The climb (Round 29): the stage reached sets how known the cards may be and how close a pair sits.
     const stage = () => (lvl === "climb" ? E.stageOf(right) : lvl);
+    // Round 29 (E1): a category of two kinds (Population: countries or cities) deals one kind per game, the same for
+    // everyone who plays the same seed.
+    const kindSel = new Map();
+    const kindCards = (d) => {
+      if (!T._.hasKinds || !T._.hasKinds(d) || !this.kindCards) return d.cards;
+      if (!kindSel.has(d.id)) kindSel.set(d.id, new Set(this.kindCards(d, E.rng(((seed ^ E.hash(d.id)) >>> 0) || 1), region).map((c) => c.id)));
+      const ks = kindSel.get(d.id);
+      return d.cards.filter((c) => ks.has(c.id));
+    };
     const poolOf = (d) => {
       const key = d.id + ":" + stage();
       if (pools.has(key)) return pools.get(key);
-      let p = d.cards.filter((c) => E.knownIn(c, region) <= KNOWN_MAX[stage()]);
-      if (p.length < 8) p = d.cards.filter((c) => E.knownIn(c, region) < 9); // 9: another region's own card
-      if (p.length < 8) p = d.cards.slice();
+      const cards = kindCards(d);
+      let p = cards.filter((c) => E.knownIn(c, region) <= KNOWN_MAX[stage()]);
+      if (p.length < 8) p = cards.filter((c) => E.knownIn(c, region) < 9); // 9: another region's own card
+      if (p.length < 8) p = cards.slice();
       if (alone0) p = this.freshOf(d.id, p); // Round 29 (A7): what came up lately in any way, last
       p = p.slice().sort((a, b) => a.value - b.value);
       pools.set(key, p);
@@ -307,7 +317,7 @@
     const pair = () => {
       if (kept) {
         const d = kept.deck, p = poolOf(d), i = p.indexOf(kept.card), want = Math.max(1, Math.round(apart(closeness()) * p.length));
-        const near = p.filter((x, j) => x !== kept.card && Math.abs(j - i) >= want && Math.abs(j - i) <= want * 3 && !seen.has(x.id) && !E.closeTo(d, kept.card, x) && E.format(x.value, d.format) !== E.format(kept.card.value, d.format) && ratioOk(d, kept.card, x));
+        const near = p.filter((x, j) => x !== kept.card && Math.abs(j - i) >= want && Math.abs(j - i) <= want * 3 && !seen.has(x.id) && !E.closeTo(d, kept.card, x) && E.format(x.value, d.format) !== E.format(kept.card.value, d.format) && ratioOk(d, kept.card, x) && (!T._.apart || T._.apart(kept.card, x)));
         if (i >= 0 && near.length) { const b = near[Math.floor(rand() * near.length)]; seen.add(b.id); return { deck: d, a: kept.card, b: b, kept: true }; }
         kept = null;
       }
@@ -324,7 +334,7 @@
         // Never two cards that show the same number or sit closer than the category's gap (Round 26): a coin flip. On
         // Medium, one card of every pair is one this region knows well (recognition guides most such choices).
         const anchored = (j) => stage() !== "normal" || tries >= 40 || E.knownIn(p[i], region) === 1 || E.knownIn(p[j], region) === 1;
-        for (let j = lo; j <= hi; j++) { const d = Math.abs(j - i); if (d >= want && d <= want * 2 && !seen.has(p[j].id) && !seen.has(p[i].id) && !(gapOn && E.closeTo(deck, p[i], p[j])) && anchored(j) && (tries >= 45 || ratioOk(deck, p[i], p[j]))) near.push(j); }
+        for (let j = lo; j <= hi; j++) { const d = Math.abs(j - i); if (d >= want && d <= want * 2 && !seen.has(p[j].id) && !seen.has(p[i].id) && !(gapOn && E.closeTo(deck, p[i], p[j])) && anchored(j) && (tries >= 45 || ratioOk(deck, p[i], p[j])) && (!T._.apart || T._.apart(p[i], p[j]))) near.push(j); }
         if (!near.length && tries < 50) continue;
         let j = near.length ? near[Math.floor(rand() * near.length)] : (i === 0 ? 1 : i - 1);
         if (!near.length && gapOn) { // the nearest card that isn't a coin flip, if there is one

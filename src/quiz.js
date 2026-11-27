@@ -45,10 +45,12 @@
   const shown = (d, v) => {
     const f = E.format(v, d.format);
     if (/\p{L}|[%°$€£₹¥₩]/u.test(f)) return f;
-    const noun = say(d).the || (d.format && d.format.unit) || "";
+    const noun = (T._.unitOf && T._.unitOf(d.id)) || say(d).the || (d.format && d.format.unit) || ""; // Round 29 (E1): "25,000 runs"
     return noun ? f + " " + noun : f;
   };
-  const thanWords = (d) => say(d).than || ((d.top || tx("Higher")) + " " + tx("than"));
+  // "Taller than Burj Khalifa (828 m)": a language's own phrase carries {x} and {v}; English's is the words before them.
+  const thanLine = (d, r) => { const t = say(d).than || ((d.top || tx("Higher")) + " " + tx("than")), v = shown(d, r.value);
+    return /\{x\}/.test(t) ? t.replace("{x}", r.label).replace("{v}", v) : t + " " + r.label + " (" + v + ")"; };
   const firstWords = (d) => tx("{x} first", { x: d.top || tx("Highest") });
 
   // Four tiles of one category, no two a coin flip, from a window of the pool as wide as the stage allows.
@@ -59,7 +61,7 @@
       if (free.length < 4) return null;
       const w = Math.max(8, Math.round(free.length * span)), at = Math.floor(rand() * Math.max(1, free.length - w + 1));
       const win = shuffle(free.slice(at, at + w), rand), out = [];
-      for (const c of win) { if (out.length >= 4) break; if (out.every((o) => fmt(o) !== fmt(c) && !E.closeTo(d, o, c) && o.value !== c.value)) out.push(c); }
+      for (const c of win) { if (out.length >= 4) break; if (out.every((o) => fmt(o) !== fmt(c) && !E.closeTo(d, o, c) && o.value !== c.value && (!T._.apart || T._.apart(o, c)))) out.push(c); }
       if (out.length === 4) return out;
     }
     return null;
@@ -78,10 +80,17 @@
     this.stopX(); this.xRun = token;
     this.note("play", "real", scope);
     const stageAt = (n) => (lvl === "climb" ? E.placedStage(n, QUIZ_N) : lvl);
+    const kindSel = new Map();
+    const kindOk = (d) => {
+      if (!T._.hasKinds || !T._.hasKinds(d)) return null;
+      if (!kindSel.has(d.id)) kindSel.set(d.id, new Set(this.kindCards(d, E.rng(((seed ^ E.hash(d.id)) >>> 0) || 1), region).map((c) => c.id)));
+      return kindSel.get(d.id);
+    };
     const poolOf = (d, st) => {
-      let p = d.cards.filter((c) => E.knownIn(c, region) <= KNOWN_MAX[st]);
-      if (p.length < 12) p = d.cards.filter((c) => E.knownIn(c, region) < 9);
-      if (p.length < 12) p = d.cards.slice();
+      const ks = kindOk(d), cards = ks ? d.cards.filter((c) => ks.has(c.id)) : d.cards;
+      let p = cards.filter((c) => E.knownIn(c, region) <= KNOWN_MAX[st]);
+      if (p.length < 12) p = cards.filter((c) => E.knownIn(c, region) < 9);
+      if (p.length < 12) p = cards.slice();
       if (!o.seed) p = this.freshOf(d.id, p); // Round 29 (A7): what came up lately in any way, last
       return p.slice().sort((a, b) => a.value - b.value);
     };
@@ -92,7 +101,7 @@
         const kind = t < 10 ? kind0 : "number"; // a category that can't make this kind falls back to the familiar one
         const d = this.modeDeck(deck0, rand), pool = poolOf(d, st), fmt = (x) => E.format(x.value, d.format);
         if (kind === "number") {
-          const all = d.cards.slice().sort((a, b) => a.value - b.value), free = pool.filter((c) => !seen.has(c.id));
+          const ks = kindOk(d), all = (ks ? d.cards.filter((c) => ks.has(c.id)) : d.cards).slice().sort((a, b) => a.value - b.value), free = pool.filter((c) => !seen.has(c.id));
           if (!free.length) continue;
           const withPic = free.filter((c) => c.pic), from = withPic.length ? withPic : free;
           const c = from[Math.floor(rand() * from.length)], i = all.indexOf(c);
@@ -119,7 +128,8 @@
           for (const r of refs.slice(0, 8)) {
             const ri = pool.indexOf(r);
             const far = (x) => (sizeLike(d) ? Math.max(x.value, r.value) / Math.min(x.value, r.value) >= need : Math.abs(pool.indexOf(x) - ri) >= Math.max(2, Math.round(pool.length * rankNeed)));
-            const up = shuffle(pool.filter((x) => x.value > r.value && !seen.has(x.id) && x !== r && far(x)), rand), down = shuffle(pool.filter((x) => x.value < r.value && !seen.has(x.id) && far(x)), rand);
+            const ok = (x) => !seen.has(x.id) && x !== r && far(x) && (!T._.apart || T._.apart(x, r));
+            const up = shuffle(pool.filter((x) => x.value > r.value && ok(x)), rand), down = shuffle(pool.filter((x) => x.value < r.value && ok(x)), rand);
             const nUp = 1 + Math.floor(rand() * 3);
             if (up.length < nUp || down.length < 4 - nUp) continue;
             const four = up.slice(0, nUp).concat(down.slice(0, 4 - nUp));
@@ -148,8 +158,8 @@
       if (!q) { end(); return; }
       qnow = q; busy = true; picks = [];
       const d = q.deck, fmt = (x) => E.format(x.value, d.format), right = marks.filter(Boolean).length;
-      const question = q.kind === "number" ? (d.property || tx("Number")) + "?" : q.kind === "top" ? (d.top || tx("Highest")) + "?" : q.kind === "which" ? tx("Which one: {v}?", { v: shown(d, q.c.value) })
-        : q.kind === "pair" ? T._.sayLines(d.id).q || (d.top || tx("Higher")) + "?" : q.kind === "order" ? firstWords(d) : tx("Pick {n}: {than}", { n: q.opts.filter((c) => c.value > q.ref.value).length, than: thanWords(d) });
+      const question = q.kind === "number" ? (T._.numQ ? T._.numQ(d) : (d.property || tx("Number")) + "?") : q.kind === "top" ? (d.top || tx("Highest")) + "?" : q.kind === "which" ? tx("Which one: {v}?", { v: shown(d, q.c.value) })
+        : q.kind === "pair" ? T._.sayLines(d.id).q || (d.top || tx("Higher")) + "?" : q.kind === "order" ? firstWords(d) : tx("Pick {n}", { n: q.opts.filter((c) => c.value > q.ref.value).length });
       let area;
       if (q.kind === "number") {
         area = h("div", { class: "ru-qzarea lay-hero" },
@@ -161,7 +171,7 @@
           photo(x, d, "ru-qzpic"), h("span", { class: "plate" }, h("b", { text: x.label })), h("span", { class: "v", "data-v": fmt(x) }))));
       } else if (q.kind === "fit") {
         area = h("div", { class: "ru-qzarea lay-fit" },
-          h("div", { class: "ru-qzref" }, h("span", { class: "th", style: this.picStyle(q.ref, d.id) }, photo(q.ref, d, "ru-qzth")), h("b", { text: q.ref.label }), h("span", { class: "v", text: shown(d, q.ref.value) })),
+          h("div", { class: "ru-qzref" }, h("span", { class: "th", style: this.picStyle(q.ref, d.id) }, photo(q.ref, d, "ru-qzth")), h("b", { text: thanLine(d, q.ref) })),
           h("div", { class: "ru-qzopts grid tiles", role: "group", "aria-label": question }, q.opts.map((x, j) => h("button", { class: "ru-qzopt tile", type: "button", "aria-pressed": "false", "data-opt": String(j), "data-card": x.id, "data-right": x.value > q.ref.value ? "1" : null, style: this.picStyle(x, d.id), onclick: (e) => toggle(x, e.currentTarget) },
             photo(x, d, "ru-qzpic"), h("span", { class: "plate" }, h("b", { text: x.label })), h("span", { class: "tick", "aria-hidden": "true" }), h("span", { class: "v", "data-v": fmt(x) })))));
       } else {
