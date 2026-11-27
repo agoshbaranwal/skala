@@ -87,6 +87,7 @@ Matches privacy.html (14 Nov 2026). Corrected the same night for the Android app
   web browsing history.
 - **Encrypted in transit:** yes (https). **Deletion:** in the app (Settings: Delete my account, Reset progress) and on the web: https://playskala.vercel.app/delete.html
 - **Privacy policy URL:** https://playskala.vercel.app/privacy.html
+- **Terms of use URL:** https://playskala.vercel.app/terms.html (Round 30; link it in the listing's description footer and the App Store's EULA field)
 - **Account deletion URL (Play):** https://playskala.vercel.app/delete.html
 
 ## Keywords (App Store, 100 characters)
