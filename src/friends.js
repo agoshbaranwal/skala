@@ -51,7 +51,7 @@
   App.prototype.together = function (o) {
     o = o || {};
     // Rush first, always (Round 23).
-    const c = { mode: o.mode === "classic" ? "classic" : "rush", deck: o.deck || this.pickDeckFor(), level: "normal", picking: false, // Round 29: a room deals everyone the same game; the climb moves with each player's answers, so rooms play Medium name: this.myName(), err: "" };
+    const c = { mode: o.mode === "classic" ? "classic" : "rush", deck: o.deck || this.pickDeckFor(), level: "normal", picking: false, name: this.myName(), err: "" }; // Round 29: a room deals everyone the same game; the climb moves with each player's answers, so rooms play Medium
     let close;
     const panel = h("section", { class: "ru-sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-tg-title" });
     const head = (title, back) => h("div", { class: "hd" },
