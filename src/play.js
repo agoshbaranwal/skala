@@ -122,12 +122,12 @@
   App.prototype.wayChips = function (redraw) {
     const now = this.way(), box = h("div", { class: "ru-waychips", role: "radiogroup", "aria-label": tx("How to play") });
     const pickWay = (w) => { if (this.way() === w) return; this.st.set("way", w); this.tick(); buzz(6); (redraw || (() => this.home()))(); };
-    const clockWords = () => (this.rushClock() === "inf" ? "∞ s" : tx("{n} s", { n: 60 }));
+    const clockWords = () => (this.rushClock() === "inf" ? tx("{n} s", { n: "\u221E" }) : tx("{n} s", { n: 60 }));
     CHIPS.forEach((w) => {
       const on = w === now, name = w === "real" ? tx("Quiz") : w === "classic" ? tx("Rank") : tx("Rush");
       if (w !== "rush") { box.append(h("button", { class: "ru-waychip", type: "button", role: "radio", "aria-checked": String(on), "data-way": w, onclick: () => pickWay(w) }, name)); return; }
       const menu = h("div", { class: "ru-clockmenu", role: "menu", hidden: true }, ["inf", "60"].map((v) => h("button", { type: "button", role: "menuitemradio", "aria-checked": String(this.rushClock() === v), "data-clock": v,
-        onclick: (e) => { e.stopPropagation(); this.setRushClock(v); this.st.set("way", "rush"); this.tick(); buzz(6); (redraw || (() => this.home()))(); } }, v === "inf" ? "∞ s" : tx("{n} s", { n: 60 }))));
+        onclick: (e) => { e.stopPropagation(); this.setRushClock(v); this.st.set("way", "rush"); this.tick(); buzz(6); (redraw || (() => this.home()))(); } }, v === "inf" ? tx("{n} s", { n: "\u221E" }) : tx("{n} s", { n: 60 }))));
       const shut = (e) => { if (!menu.hidden && !(e && menu.parentElement.contains(e.target))) { menu.hidden = true; document.removeEventListener("pointerdown", shut, true); } };
       box.append(h("div", { class: "ru-waychip split", role: "radio", "aria-checked": String(on), "data-way": "rush" },
         h("button", { class: "main", type: "button", onclick: () => pickWay("rush") }, name),

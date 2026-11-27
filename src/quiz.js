@@ -46,7 +46,7 @@
     const f = E.format(v, d.format);
     if (/\p{L}|[%°$€£₹¥₩]/u.test(f)) return f;
     const noun = (T._.unitOf && T._.unitOf(d.id)) || say(d).the || (d.format && d.format.unit) || ""; // Round 29 (E1): "25,000 runs"
-    return noun ? f + " " + noun : f;
+    return noun ? f + (/^(ja|zh|ko)$/.test(I.lang) ? "" : " ") + noun : f; // a counter follows the number directly in Japanese, Chinese, Korean
   };
   // "Taller than Burj Khalifa (828 m)": a language's own phrase carries {x} and {v}; English's is the words before them.
   // A language's own phrase carries its unit beside {v} ("{v}回"), so it gets the plain number there, as every other

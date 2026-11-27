@@ -1316,7 +1316,7 @@
         h("div", { class: "ru-yhead" }, h("h2", { text: tx("Bests and medals") })),
         // Round 29 (D1): the three ways, Rush with each clock; each category's own best is in Your bests below.
         h("section", { class: "ru-card ru-bests", "aria-label": tx("Your bests") },
-          best(tx("Rush") + " \u00b7 \u221E s", bestOf("surv:best:"), tx("right")), best(tx("Rush") + " \u00b7 " + tx("{n} s", { n: 60 }), bestOf("rush2:best:"), tx("in 60 seconds")),
+          best(tx("Rush") + " \u00b7 " + tx("{n} s", { n: "\u221E" }), bestOf("surv:best:"), tx("right")), best(tx("Rush") + " \u00b7 " + tx("{n} s", { n: 60 }), bestOf("rush2:best:"), tx("in 60 seconds")),
           best(tx("Quiz"), bestOf("real:best:"), tx("of 10")), best(wayName("classic"), Math.max(this.bestFor(lv), bestOf("best:")), tx("in a row"))),
         this.bestsStrip(),),
       h("div", { class: "ru-ycol" },
@@ -1965,7 +1965,7 @@
   };
   // A way's name as players see it now (Round 29): Rush with its clock, the Quiz, Rank.
   App.prototype.wayLabel = function (m) {
-    return m === "survival" ? tx("Rush") + " \u00b7 \u221E s" : m === "rush" ? tx("Rush") + " \u00b7 " + tx("{n} s", { n: 60 }) : m === "real" ? tx("Quiz") : m === "tour" ? tx("World Tour") : wayName("classic");
+    return m === "survival" ? tx("Rush") + " \u00b7 " + tx("{n} s", { n: "\u221E" }) : m === "rush" ? tx("Rush") + " \u00b7 " + tx("{n} s", { n: 60 }) : m === "real" ? tx("Quiz") : m === "tour" ? tx("World Tour") : wayName("classic");
   };
   App.prototype.bestsPage = function () {
     const list = this.bestsList(true);
