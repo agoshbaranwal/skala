@@ -1,5 +1,22 @@
 # Round 29: the new shape of Skala (Play, Friends, three ways, the climb, Card Table)
 
+> **WHERE I STOPPED (28 Nov 2026, paused at Agosh's request to restart at high effort)**
+> - Round 29 code, translations (13 languages, second-read, merged) and suite rewrites are committed (last: b84d03cb).
+> - STILL RUNNING when paused: a helper running `python3 test/final.py faults` (log:
+>   /private/tmp/claude-501/-Users-agosh-Game/d437f0d5-eaa3-43f0-857b-544ae76ee17b/scratchpad/t29/faults-1.log). It plants
+>   mistakes into src/ temporarily. **Before anything else: check `git status src/` is clean** (if not, `git checkout src/`
+>   restores the committed code) and read the log's end. The helper was also asked to re-run both suites and update
+>   FAULTS (21 entries target replaced code); its test/final.py edits may be uncommitted: review `git diff test/`.
+> - dist/ and credits.html show as modified: build outputs, not committed (rebuild with `node scripts/build.mjs`).
+> - Also running (read-only research, writing to research_notes/Round 30/): trademark_skala.md, photos_of_people.md,
+>   launch_channels.md, refresh_numbers.json/.md. Check which files exist; re-run any missing.
+> - NEXT for Round 29: suites + faults green → `supabase db push --remote` (new table: 20261127000001_round29_challenges.sql)
+>   → fast-forward main from viral, push → `vercel deploy --prod --archive=tgz` → `test/live.py` → ROUND29.md live record
+>   → memory (rankup-game.md, MEMORY.md).
+> - THEN: Round 30 (LAUNCH.md Parts 1-2) and Part 5, per Agosh's 28 Nov brief (plan already given in chat; he asked for
+>   no questions while away; his reserved call: photos of real people, MCQ only; post nothing).
+
+
 Started 27 Nov 2026. **This file is the truth for the round**: every decision, the build list and its status.
 Release: **all at once** (his pick), fully translated, checked and deployed together.
 
