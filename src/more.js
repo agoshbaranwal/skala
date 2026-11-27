@@ -1120,7 +1120,7 @@
     ]);
     if (this.boxStickers) this.boxStickers();
     // A long name gets a little smaller rather than broken.
-    const fit = () => this.el.querySelectorAll(".ru-gbox .gname b").forEach((n) => T.fitName(n, 17));
+    const fit = () => T.fitAlike(this.el.querySelectorAll(".ru-ftable .ru-gbox .gname b"), 12.5); // 17 px, down to 12.5 on a small phone, all three alike
     fit(); requestAnimationFrame(fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(fit));
   };
   const back = (app) => () => app.friends();

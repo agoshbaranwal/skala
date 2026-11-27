@@ -179,6 +179,12 @@
     while (size > min && over()) { size = Math.max(min, size - 0.5); el.style.fontSize = size + "px"; }
     el.style.overflowWrap = over() ? "" : "normal"; // only a name too long even at the smallest size may be split
   }
+  // Labels side by side keep one size: each fitted, then all at the smallest (a row of mixed sizes looks broken).
+  function fitAlike(els, min) {
+    const list = [...els]; list.forEach((n) => fitName(n, min));
+    const sizes = list.map((n) => parseFloat(getComputedStyle(n).fontSize)), least = Math.min.apply(null, sizes);
+    list.forEach((n, i) => { if (sizes[i] > least) n.style.fontSize = least + "px"; });
+  }
   function plural(n, one, many) { return tn(n, one, many); }
   /* Round 28's look: numbers in poster figures (Anton), the words around them in Inter. Splits a line already in the
    * player's language at its numbers ("3 of 5 points": 3 and 5 big), so its words and their order are the language's own. */
@@ -892,7 +898,7 @@
     // Round 28 (his note: "When I click on today's challenge I see 2 game modes ... other topics [have] all"): every way, everywhere.
     const wayKeys = Object.keys(WAYS);
     const drawWays = () => ways.replaceChildren.apply(ways, wayKeys.map((k) => h("button", { class: "ru-psway", type: "button", role: "radio", "aria-checked": String(k === way), "data-way": k,
-      onclick: () => { way = k; drawWays(); this.tick(); } }, h("span", { class: "pic" }, art(WAYS[k].art, 30)), h("span", { class: "tx" }, h("b", { text: WAYS[k].name })),
+      onclick: () => { way = k; drawWays(); if (ways.isConnected) { fitAlike(ways.querySelectorAll(".ru-psway:not([data-way=rush]) .tx b"), 10.5); ways.querySelectorAll(".ru-psway[data-way=rush] .tx b").forEach((n) => fitName(n, 12)); } this.tick(); } }, h("span", { class: "pic" }, art(WAYS[k].art, 30)), h("span", { class: "tx" }, h("b", { text: WAYS[k].name })),
       fresh(k) ? h("span", { class: "ru-newtag", text: tx("New") }) : null)));
     const drawLvls = () => {
       lvls.replaceChildren.apply(lvls, Object.keys(E.LEVELS).map((l) => h("button", { class: "ru-pslvl", type: "button", role: "radio", "aria-checked": String(l === lvl), "data-level": l,
@@ -915,7 +921,13 @@
       this.together && !(so && so.daily) ? h("button", { class: "ru-btn ru-btn-friend", type: "button", "data-act": "together", onclick: () => { close(); this.together({ mode: way === "rush" || way === "classic" ? way : "rush", deck: dk ? dk.id : null, back: () => this.playSheet(dk, from) }); } }, icon(PATH.friends, 20, "currentColor", 2.3), h("span", { text: tx("Play with a friend") })) : null);
     close = this.overlay(panel, null, false);
     // A long word ("Малоизвестные" on a 320 phone) gets a little smaller, never cut.
-    const fitLevels = () => panel.querySelectorAll(".ru-pslvl b, .ru-pslvl small").forEach((n) => fitName(n, 9.5));
+    // A long word gets smaller rather than broken (the 27 Nov sweep, 320 px: "Einwohnerzah|l", "Auswahlrunde" past its chip).
+    const fitLevels = () => {
+      panel.querySelectorAll(".ru-pslvl b, .ru-pslvl small").forEach((n) => fitName(n, 9.5));
+      fitAlike(panel.querySelectorAll(".ru-psway:not([data-way=rush]) .tx b"), 10.5); // one size for the row
+      panel.querySelectorAll(".ru-psway[data-way=rush] .tx b").forEach((n) => fitName(n, 12)); // Rush's own, bigger
+      const t = panel.querySelector("#ru-ps-title"); if (t) fitName(t, 17);
+    };
     fitLevels(); requestAnimationFrame(fitLevels);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLevels);
     const play = panel.querySelector(".ru-psplay");
@@ -4032,6 +4044,7 @@
       PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars, endArt: endArt, MEDALS: MEDALS, hoursLeftFn: hoursLeft, win: win, art: art, HEART: HEART, RUSH_MEDALS: RUSH_MEDALS, medalName: medalName, artKey: (id) => (root.TriviwArt.has(id) ? id : "mix") },
     fitText: fitText,
     fitName: fitName,
+    fitAlike: fitAlike,
     MIN_LABEL_PX: MIN_LABEL_PX,
     MIN_HAND_PX: MIN_HAND_PX,
     spring: spring,
