@@ -198,11 +198,13 @@
     const go = () => { if (close) close(); this.coachSeen("demo:" + w); start(); };
     const panel = h("section", { class: "ru-sheet ru-demo", role: "dialog", "aria-modal": "true", "aria-label": WAYS[w].name, "data-w": w },
       h("div", { class: "grab", "aria-hidden": "true" }),
+      // Round 29 (the design sweep's D10, rule 4): a way out on every sheet, the same X as the other sheets.
+      h("button", { class: "ru-plain x", type: "button", "data-act": "close", "aria-label": tx("Close"), onclick: () => close() }, T._.icon(T._.CROSS, 20, "currentColor", 3)),
       h("h3", { class: "ru-dtitle", text: WAYS[w].name }),
       h("p", { class: "ru-dcap", "aria-live": "polite" }, caps.map((t, i) => h("span", { style: "--i:" + i, text: t }))),
       stage,
       h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "demo-play", text: tx("Play"), onclick: go }));
-    close = this.overlay(panel, null, true);
+    close = this.overlay(panel, null, false); // a tap outside or Escape closes it too
   };
   const basePlayWay = App.prototype.playWay;
   App.prototype.playWay = function (w, dk, o) {

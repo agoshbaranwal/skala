@@ -245,3 +245,11 @@
 .ru .ru-pause b { font: 400 34px/1 var(--ru-poster); text-transform: uppercase; }
 .ru .ru-pause .t { margin: 0; font-size: 15px; font-weight: 700; color: #5F5F66; }
 .ru .ru-pause .ru-btn { width: 100%; }
+/* One game header in every way (the design sweep's rule 5, D17-D18): the X key and the settings key 16 px from the
+   edges, 8 px from the top, the same in Rush, Quiz and Rank. */
+.ru :is(.ru-x-tot, .ru-x-real, .ru-ct) > .ru-xinfo { margin: 0; width: auto; max-width: none; padding: 8px 16px 0; box-sizing: border-box; }
+.ru :is(.ru-x-tot, .ru-x-real, .ru-ct) > .ru-xinfo .ru-bar { margin: 0; padding: 0; }
+.ru :is(.ru-x-tot, .ru-x-real) > .ru-xinfo { padding: 0; }
+.ru .ru-x.ru-x-real { padding-top: 4px; }
+.ru .ru-ct > .ru-xinfo { padding-top: 6px; }
+.ru .ru-demo > .x { position: absolute; right: 14px; top: 14px; z-index: 2; display: grid; place-items: center; border-radius: 50%; }

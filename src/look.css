@@ -12,7 +12,7 @@
  * Light by default; dark only when chosen (Settings). */
 
 .ru, .ru[data-world] { --k-stk: 0 3px 0 rgba(0, 0, 0, 0.2), 0 0 0 1.5px #111114; --k-line: #111114; --k-lip: #111114; --k-face: #FFFFFF; --k-well: #F1F1F3; --k-mute: #5F5F66; --a-rule: #111114; --k-spring: cubic-bezier(.3, .7, .4, 1.5); }
-.ru[data-theme="dark"], .ru[data-theme="dark"][data-world] { --k-line: #000000; --k-lip: #000000; --k-face: #232328; --k-well: #1C1C20; --k-mute: #A1A1AA; --a-rule: #F4F4F5; }
+.ru[data-theme="dark"], .ru[data-theme="dark"][data-world] { --k-line: #E4E4E7; --k-lip: #3F3F46; --k-face: #232328; --k-well: #1C1C20; --k-mute: #A1A1AA; --a-rule: #F4F4F5; }
 
 /* ==== PAGES ============================================================================================================ */
 /* The overline every label uses: Inter 700 caps 12/16, tracked. */
