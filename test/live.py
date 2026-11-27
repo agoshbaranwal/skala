@@ -49,7 +49,8 @@ with Chrome(390, 844, mobile=True) as c:
     check(pics and all(w > 0 for _, w in pics), "pictures load from the site %s" % [p[0][-30:] for p in (pics or [])])
     # Round 27, Big Picture: the verdict is a ring round the photo card and a tick or cross on it (the card keeps its photo).
     r = c.eval("const el = document.querySelector('.ru-x-pick'); el.click(); const cs = getComputedStyle(el), m = getComputedStyle(el, '::after'); return [el.className, cs.outlineColor + ' ' + cs.outlineWidth, m.content, m.backgroundColor]")
-    check((("win" in r[0] and r[1] == "rgb(18, 183, 106) 5px" and r[3] == "rgb(18, 183, 106)") or ("lose" in r[0] and r[1] == "rgb(229, 72, 77) 5px" and r[3] == "rgb(229, 72, 77)")) and r[2] not in ("none", "normal"),
+    # Round 28's look: a 3 px ring (test/final.py round26 holds the same)
+    check((("win" in r[0] and r[1] == "rgb(18, 183, 106) 3px" and r[3] == "rgb(18, 183, 106)") or ("lose" in r[0] and r[1] == "rgb(229, 72, 77) 3px" and r[3] == "rgb(229, 72, 77)")) and r[2] not in ("none", "normal"),
           "Rush in dark mode: a green or red ring at once, with its mark %s" % r)
     c.shot(OUT + "live26-rush-dark.png")
     check(not c.eval("return window.__e"), "  console clean %s" % c.eval("return window.__e"))
