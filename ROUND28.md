@@ -308,3 +308,8 @@ again (hillstations-11, priceses-r28-22, sugar-v3-51, ytsubs-86).
   home; Bollywood was a topic of one category (a fan topic now needs two). Looked at and left: screen-reader text and the
   poster's watermark (the sweep reads them as overlaps), content under the tab bar while scrolled, the fire drawn
   larger than its tap area, Burj Khalifa without a photo (no freedom of panorama in the UAE: a legal call, not a gap).
+- **LIVE (27 Nov, 13:50 India time):** main at 36e15a9 (fast-forward from viral, pushed; GitHub tests green), deployed
+  with `vercel deploy --prod --archive=tgz` on playskala.vercel.app and triviw.vercel.app (both serve this build's script,
+  checked by hash); `test/live.py` all good (its Rush ring check moved to the new 3 px). No database change this round.
+  Checks before: main suite 2,799/0, phone suite 2,212/0, unit tests 126/126, planted mistakes 220 (all bite), every
+  picture's licence re-read on Commons (0 to look at). The seven newest categories enter today's puzzle from 1 Dec.
