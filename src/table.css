@@ -227,3 +227,5 @@
 .ru .ru-x-tot > .ru-survmiss .fa { margin: 6px 2px 0; color: #111114; font-size: 15px; line-height: 20px; }
 .ru .ru-climbs .ru-x-trail .last { color: rgba(255, 255, 255, .92); }
 .ru .ru-x-pick .ru-x-plate small { white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* A score to beat over the first question (the yellow box, a friend's link): the same banner as Rush's. */
+.ru .ru-x-real > .ru-qzbanner { flex: none; margin: 8px 16px 0; padding: 8px 12px; border: 2.5px solid #111114; border-radius: 14px; box-shadow: 0 3px 0 #111114; text-align: center; }

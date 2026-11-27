@@ -72,6 +72,7 @@
     const seed = o.seed || Math.floor(Math.random() * 2147483646) + 1, rand = E.rng(seed), region = o.seed ? (o.rg && o.rg !== "w" ? o.rg : null) : this.region();
     this.playLvl = lvl;
     if (this.climbReset) this.climbReset();
+    const given = o.beat === undefined || o.beat === null ? null : o.beat;
     const bestKey = "real:best:" + lvl + ":" + scope, best0 = this.st.get(bestKey, 0), token = {}, seen = new Set(), marks = [], asked = [], answers = [];
     let k = 0, busy = false, run = 0, bestRun = 0, clock = 0, t0 = 0, qnow = null, picks = [];
     this.stopX(); this.xRun = token;
@@ -172,6 +173,7 @@
         this.xHead(deck0 ? deck0.name : d.name, lvl, null, d.id),
         this.xStrip(lvl, best0, h("div", { class: "ru-streak" }, rich("{n} right", { n: h("b", { text: String(right) }) }))),
         segs(),
+        given !== null && k === 0 ? h("div", { class: "ru-x-banner ru-qzbanner", text: o.beatName ? tx("{name} got {n}", { name: o.beatName, n: given }) : tx("Your friend got {n}", { n: given }) }) : null,
         h("div", { class: "ru-x-q ru-qzq", "data-kind": q.kind }, h("h1", { text: question })),
         h("div", { class: "ru-qztime", "aria-hidden": "true" }, h("i")),
         area,
@@ -181,6 +183,8 @@
       if (box) box.dataset.kind = q.kind;
       if (box && this.climbHost) { this.climbHost(box); this.climbAt(0, { stage: q.st, left: k < 4 ? 4 - k : k < 7 ? 7 - k : 99, quiet: k === 0 }); }
       box && box.querySelectorAll(".ru-qzopt .nm, .ru-qzopt.card .plate b, .ru-qzopt.tile .plate b").forEach((b) => T.fitName(b, 11));
+      // The four numbers share one size, the size the longest fits at ("53,483 km²" never runs past its button).
+      if (box && T.fitAlike) T.fitAlike(box.querySelectorAll(".ru-qzopt.num .v"), 15);
       this.xRun = token;
       // The reading beat, then the answers open and the time bar runs (the clock never starts before the player can read).
       this.xWait = setTimeout(() => {
@@ -286,7 +290,7 @@
       const first = asked.map((a) => this.findCard(a[0])).filter(Boolean);
       const star = first.find((f, i) => asked[i][1] && f.c.pic) || first.find((f) => f.c.pic) || first[0];
       const near = !better && best0 > right && best0 - right <= 3;
-      const sub = [better && best0 ? tx("New best, up from {n}", { n: best0 }) : near ? tx("{n} from your best", { n: best0 - right }) : best0 ? tx("Your best is {n}", { n: Math.max(best0, right) }) : "", bestRun >= 3 ? tx("Best run {n}", { n: bestRun }) : ""].filter(Boolean).join(" · ");
+      const sub = [given !== null && T._.beatLine ? T._.beatLine(right, given, o.beatName) : better && best0 ? tx("New best, up from {n}", { n: best0 }) : near ? tx("{n} from your best", { n: best0 - right }) : best0 ? tx("Your best is {n}", { n: Math.max(best0, right) }) : "", bestRun >= 3 ? tx("Best run {n}", { n: bestRun }) : ""].filter(Boolean).join(" · ");
       const missedC = asked.filter((a) => !a[1]).map((a) => (this.findCard(a[0]) || {}).c).filter(Boolean);
       this.endPanel({ title: tx("{a} of {b}", { a: right, b: QUIZ_N }), sub: sub, best: !!(better && best0), lesson: this.factLesson ? this.factLesson(missedC.concat(first.map((f) => f.c))) : null,
         marks: marks, lead: better && best0 ? "share" : null, art: right >= 8 ? "medal" : "flag",

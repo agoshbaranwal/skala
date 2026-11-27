@@ -1,0 +1,139 @@
+/* Skala — Play, the shelves home, hearts and the first pick (Round 29). See src/play.js. Pages are flat (the design sweep's
+ * rule 1): 2 px ink edges on photo pieces, radii 12 / 18 / 22, labels as overlines with a hairline, links in ink. */
+
+.ru .ru-homecol.ru-play { display: flex; flex-direction: column; align-items: stretch; gap: 14px; width: 100%; padding-bottom: 24px; }
+.ru .ru-homecol.ru-play > * { min-width: 0; }
+@container rankup (min-width: 1180px) { .ru .ru-homecol.ru-play { display: flex; } }
+
+/* ---- the label of a shelf or a section: an overline, a hairline to the edge, and its link ---- */
+.ru .ru-lbl { display: flex; align-items: center; gap: 8px; min-height: 24px; margin: 6px 0 0; }
+.ru .ru-lbl h2 { margin: 0; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ru-on-page); white-space: nowrap; }
+.ru .ru-lbl > i { flex: 1; height: 1px; background: var(--ru-hline, #E7E7EA); }
+.ru .ru-lblheart { display: inline-grid; color: #E5484D; }
+.ru .ru-lblheart svg { width: 14px; height: 13px; fill: currentColor; }
+.ru .ru-lbllink { display: inline-flex; align-items: center; gap: 2px; padding: 4px 0 4px 6px; border: 0; background: none; color: var(--ru-on-page); font: 700 15px/1 var(--ru-font); cursor: pointer; }
+
+/* ---- today's game ---- */
+.ru .ru-today2 { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "kick kick" "nm act" "ends act" "fr fr";
+  column-gap: 12px; padding: 14px 14px 14px 16px; border-radius: 22px; background: #111114; color: #FFFFFF; box-shadow: 0 5px 0 #000000; }
+.ru .ru-today2 .ghost { position: absolute; right: -6px; top: -18px; font: 400 120px/1 var(--ru-poster); color: rgba(255, 255, 255, .07); pointer-events: none; }
+.ru .ru-today2 .kick { grid-area: kick; position: relative; margin: 0 0 4px; display: flex; gap: 6px; font-size: 11px; line-height: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .72); }
+.ru .ru-today2 .kick span::before { content: "\00B7"; margin-right: 6px; }
+.ru .ru-today2 .kick b { color: #FFFFFF; }
+.ru .ru-today2 .nm { grid-area: nm; position: relative; margin: 0; font: 400 38px/1 var(--ru-poster); text-transform: uppercase; letter-spacing: .3px; white-space: nowrap; overflow: hidden; }
+.ru .ru-today2 .ends { grid-area: ends; position: relative; margin: 4px 0 0; display: flex; align-items: center; gap: 4px; font-size: 11px; line-height: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: rgba(255, 255, 255, .72); white-space: nowrap; overflow: hidden; }
+.ru .ru-today2 .act { grid-area: act; position: relative; align-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.ru .ru-today2 .act .sc { margin: 0; font: 400 26px/1 var(--ru-poster); }
+.ru .ru-todaykey { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 18px; border: 0; border-radius: 999px; background: #FFFFFF; color: #111114; font-size: 17px; font-weight: 800; box-shadow: 0 3px 0 rgba(255, 255, 255, .28); }
+.ru .ru-todaykey:active { transform: translateY(2px); box-shadow: none; }
+.ru .ru-today2 > .ru-fplayed, .ru .ru-today2 > :last-child:not(.act):not(.ends):not(.nm):not(.kick):not(.ghost) { grid-area: fr; margin-top: 10px; }
+
+/* ---- the yellow box ---- */
+.ru .ru-yellow { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 12px; border: 2.5px solid #111114; border-radius: 18px; background: #FFD23F; color: #111114; box-shadow: 0 4px 0 #111114; }
+.ru .ru-yellow .face { width: 44px; height: 44px; flex: none; border-radius: 12px; border: 2px solid #111114; object-fit: cover; background: #FFFFFF; }
+.ru .ru-yellow .face.ini { display: grid; place-items: center; font: 400 24px/1 var(--ru-poster); }
+.ru .ru-yellow .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ru .ru-yellow .tx b { font-size: 17px; line-height: 21px; font-weight: 800; }
+.ru .ru-yellow .tx small { font-size: 13px; line-height: 16px; font-weight: 600; color: #3F3F46; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ru .ru-beat { flex: none; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: #111114; color: #FFFFFF; font-size: 15px; font-weight: 800; }
+.ru .ru-beat:active { transform: translateY(2px); }
+
+/* ---- the ways to play: chips; Rush carries its clock ---- */
+.ru .ru-waychips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ru .ru-waychip { position: relative; display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border: 2px solid #111114; border-radius: 999px; background: #FFFFFF; color: #111114; font: 800 15px/1 var(--ru-font); cursor: pointer; }
+.ru .ru-waychip[aria-checked="true"] { background: #111114; color: #FFFFFF; }
+.ru .ru-waychip.split { padding: 0; overflow: visible; }
+.ru .ru-waychip.split > .main { min-height: 34px; padding: 0 12px 0 16px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.ru .ru-waychip.split > .clk { display: inline-flex; align-items: center; gap: 3px; min-height: 34px; padding: 0 10px 0 10px; border: 0; border-left: 2px solid #111114; border-radius: 0 999px 999px 0; background: #FFD23F; color: #111114; font: 800 14px/1 var(--ru-font); cursor: pointer; }
+.ru .ru-clockmenu { position: absolute; left: 0; top: calc(100% + 8px); z-index: 40; min-width: 140px; padding: 6px; display: grid; gap: 4px; background: #FFFFFF; border: 2.5px solid #111114; border-radius: 18px; box-shadow: 0 5px 0 #111114; }
+.ru .ru-clockmenu[hidden] { display: none; }
+.ru .ru-clockmenu button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: none; color: #111114; font: 400 22px/1 var(--ru-poster); text-align: left; cursor: pointer; }
+.ru .ru-clockmenu button[aria-checked="true"] { background: #111114; color: #FFFFFF; }
+
+/* ---- shelves of category cards ---- */
+.ru .ru-shelfsec { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ru .ru-shelfrow { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; margin: 0 -16px; padding: 0 16px 6px; scrollbar-width: none; }
+.ru .ru-shelfrow::-webkit-scrollbar { display: none; }
+.ru .ru-shelfrow > .ru-ccard { flex: none; width: 118px; height: 156px; scroll-snap-align: start; }
+@container rankup (min-width: 900px) { .ru .ru-shelfrow > .ru-ccard { width: 150px; height: 196px; } .ru .ru-shelfrow { margin: 0; padding: 0 0 6px; } }
+
+/* One category card everywhere: the photo fills it, the name sits on its lower part, a badge and the heart on top. */
+.ru .ru-ccard { position: relative; min-width: 0; border-radius: 12px; }
+.ru .ru-ccard > .go { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 2px solid #111114; border-radius: 12px; background: #2A2A2E; color: #FFFFFF; cursor: pointer; text-align: left; }
+.ru .ru-ccard > .go:active { transform: scale(.97); }
+.ru .ru-ccard .art { position: absolute; inset: 0; display: grid; place-items: center; background: var(--cc, #4B2FD0); }
+.ru .ru-ccard .art > :not(img) { opacity: .9; }
+.ru .ru-ccard .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; }
+.ru .ru-ccard .art img.in { opacity: 1; }
+.ru .ru-ccard .shade, .ru .ru-tcoll .shade, .ru .ru-tband2 .shade { position: absolute; inset: auto 0 0 0; height: 62%; background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .72)); pointer-events: none; }
+.ru .ru-ccard .nm { position: absolute; left: 8px; right: 8px; bottom: 7px; font-size: 14px; line-height: 16px; font-weight: 800; color: #FFFFFF; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; text-wrap: balance; }
+.ru .ru-ccard .badge { position: absolute; left: 6px; top: 6px; padding: 3px 7px; border-radius: 999px; background: #FFFFFF; color: #111114; font-size: 11px; line-height: 13px; font-weight: 800; border: 1.5px solid #111114; }
+.ru .ru-ccard .badge.new { background: #E5484D; color: #FFFFFF; }
+.ru .ru-ccard.fav > .go, .ru .ru-tcoll.fav > .go { border-color: #E5484D; box-shadow: 0 0 0 2px #E5484D; }
+
+/* The heart: a white button with an ink edge; filled red once it's on Play. */
+.ru .ru-heartbtn { position: absolute; right: 6px; top: 6px; z-index: 2; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border: 2px solid #111114; border-radius: 50%; background: #FFFFFF; color: #111114; cursor: pointer; }
+.ru .ru-heartbtn svg { fill: none; stroke: currentColor; stroke-width: 2.6; overflow: visible; }
+.ru .ru-heartbtn[aria-pressed="true"] { background: #E5484D; color: #FFFFFF; border-color: #111114; }
+.ru .ru-heartbtn[aria-pressed="true"] svg { fill: currentColor; stroke: currentColor; }
+.ru .ru-heartbtn.pop { animation: ru-heartpop .32s cubic-bezier(.3, 1.6, .5, 1); }
+.ru .ru-heartbtn.no { animation: ru-qzshake .26s; }
+@keyframes ru-heartpop { 0% { transform: scale(1); } 40% { transform: scale(1.28); } 100% { transform: scale(1); } }
+.ru .ru-heartbtn.big { position: static; width: 40px; height: 40px; margin-left: auto; flex: none; }
+.ru .ru-heartbtn.big svg { width: 20px; height: 19px; }
+
+/* ---- topics as collages of four photos ---- */
+.ru .ru-tcolls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ru .ru-tcolls.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@container rankup (min-width: 700px) { .ru .ru-tcolls { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ru .ru-tcolls.three { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container rankup (min-width: 1000px) { .ru .ru-tcolls { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ru .ru-tcoll { position: relative; aspect-ratio: 1.45; min-width: 0; }
+.ru .ru-tcolls.three .ru-tcoll { aspect-ratio: 1.15; }
+.ru .ru-tcoll > .go { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 2px solid #111114; border-radius: 12px; background: #2A2A2E; color: #FFFFFF; cursor: pointer; text-align: left; }
+.ru .ru-tcoll > .go:active { transform: scale(.97); }
+.ru .ru-coll { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; background: #111114; }
+.ru .ru-coll .cell { position: relative; overflow: hidden; background: var(--cc, var(--c)); }
+.ru .ru-coll .cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; }
+.ru .ru-coll .cell img.in { opacity: 1; }
+.ru .ru-tcoll .nm { position: absolute; left: 9px; right: 38px; bottom: 7px; font-size: 16px; line-height: 18px; font-weight: 800; color: #FFFFFF; text-wrap: balance; }
+.ru .ru-tcolls.three .ru-tcoll .nm { right: 8px; font-size: 13px; line-height: 15px; }
+.ru .ru-tcolls.three .ru-heartbtn { width: 26px; height: 26px; right: 5px; top: 5px; }
+.ru .ru-tcolls.three .ru-heartbtn svg { width: 15px; height: 14px; }
+
+/* ---- a topic's page ---- */
+.ru .ru-tophead { display: flex; align-items: center; gap: 12px; }
+.ru .ru-tophead .ru-page-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ru .ru-tband2 { position: relative; height: 150px; overflow: hidden; border: 2px solid #111114; border-radius: 18px; color: #FFFFFF; margin-bottom: 12px; }
+.ru .ru-tband2 .ct { position: absolute; left: 14px; bottom: 44px; margin: 0; font-size: 11px; line-height: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.ru .ru-tband2 .nm { position: absolute; left: 14px; right: 14px; bottom: 8px; font: 400 38px/1 var(--ru-poster); text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+.ru .ru-page[data-page="topic"] .ru-waychips, .ru .ru-page[data-page="topics"] .ru-waychips { margin: 0 0 12px; }
+.ru .ru-cgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ru .ru-cgrid > .ru-ccard { aspect-ratio: 1.45; }
+.ru .ru-cgrid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ru .ru-cgrid.three > .ru-ccard { aspect-ratio: .95; }
+.ru .ru-cgrid.three .ru-heartbtn { width: 26px; height: 26px; right: 5px; top: 5px; }
+.ru .ru-cgrid.three .ru-heartbtn svg { width: 15px; height: 14px; }
+.ru .ru-cgrid.three .ru-ccard .nm { font-size: 13px; line-height: 15px; }
+@container rankup (min-width: 700px) { .ru .ru-cgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ru .ru-cgrid.three { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@container rankup (min-width: 1000px) { .ru .ru-cgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ru .ru-cgrid > .ru-empty { grid-column: 1 / -1; }
+.ru .ru-cgrid > [hidden] { display: none; }
+
+/* ---- the first pick ---- */
+.ru .ru-onb { display: flex; flex-direction: column; gap: 12px; max-width: 720px; margin: 0 auto; padding-bottom: 96px; }
+.ru .ru-onbtop { display: flex; align-items: center; justify-content: space-between; }
+.ru .ru-skip { min-height: 40px; padding: 0 4px 0 12px; border: 0; background: none; color: var(--ru-on-page); font: 700 15px/1 var(--ru-font); cursor: pointer; }
+.ru .ru-onbtitle { margin: 2px 0 0; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font: 400 34px/1 var(--ru-poster); text-transform: uppercase; color: var(--ru-on-page); }
+.ru .ru-onbcount { flex: none; font: 700 14px/1 var(--ru-font); text-transform: none; color: var(--ru-on-page-2, #5F5F66); }
+.ru .ru-onbnote { margin: 0; display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: #F1F1F3; color: #111114; font-size: 14px; line-height: 19px; font-weight: 600; }
+.ru .ru-onbnote .ic { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #E5484D; color: #FFFFFF; }
+.ru .ru-onbnote .ic svg { width: 14px; height: 13px; fill: currentColor; }
+.ru .ru-onbdock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 12px 16px max(16px, env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, rgba(255, 255, 255, 0), var(--ru-page, #FFFFFF) 30%); display: flex; justify-content: center; }
+.ru .ru-onbdock .ru-btn { width: 100%; max-width: 560px; min-height: 52px; }
+.ru[data-theme="dark"] .ru-onbnote { background: #232328; color: #F4F4F5; }
+
+/* ---- dark: every edge stays visible (the sweep's rule 17) ---- */
+.ru[data-theme="dark"] .ru-ccard > .go, .ru[data-theme="dark"] .ru-tcoll > .go, .ru[data-theme="dark"] .ru-tband2, .ru[data-theme="dark"] .ru-waychip { border-color: #E4E4E7; }
+.ru[data-theme="dark"] .ru-waychip { background: #232328; color: #F4F4F5; }
+.ru[data-theme="dark"] .ru-waychip[aria-checked="true"] { background: #F4F4F5; color: #111114; }
+.ru[data-theme="dark"] .ru-today2 { background: #232328; box-shadow: 0 5px 0 #3F3F46; }
