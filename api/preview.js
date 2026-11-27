@@ -38,7 +38,7 @@ const LIST_WHAT = { food: "favourite foods", trip: "favourite kinds of holiday",
  * to beat with its category, a call with its question, a quiz with whose favourites to guess. */
 function describe(q, origin) {
   const L = WORDS[q.get("hl")] || null, w = words(L), t = w.t, hl = L ? q.get("hl") : "";
-  const who = (q.get("n") || "").trim().slice(0, 20);
+  const who = (q.get("n") || "").trim().slice(0, 20), fn = (q.get("fn") || "").replace(/[\u0000-\u001F<>]/g, "").trim().slice(0, 20) || null; // fn: a challenge's sender (Round 29)
   if (q.get("room")) {
     const mode = modeOf(q.get("m")), cat = q.get("cat") || "all", d = w.deckName(cat, mode);
     return { title: d ? fill(t("{game} trivia: who gets more right?"), { game: d }) : t("Mixed trivia: who gets more right?"), desc: (who ? fill(t("{name} invited you"), { name: who }) + " · " : "") + t(MODES[mode]), image: picFor(origin, q, mode) };
@@ -55,7 +55,7 @@ function describe(q, origin) {
     try {
       const [score, , stops] = JSON.parse(Buffer.from(q.get("c").replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8"));
       const cat = stops.length > 1 ? "all" : stops[0][0];
-      if (Number.isInteger(score)) return { title: fill(t("Can you beat {n}?"), { n: score }), desc: w.tag(cat, "classic"), image: ogPic(origin, { k: "beat", cat: cat, s: score, hl: hl }) };
+      if (Number.isInteger(score)) return { title: fn ? fill(t("{name} got {n}"), { name: fn, n: score }) + " · " + t("Can you beat it?") : fill(t("Can you beat {n}?"), { n: score }), desc: w.tag(cat, "classic"), image: ogPic(origin, { k: "beat", cat: cat, s: score, n: fn, hl: hl }) };
     } catch (e) { /* an old or broken link: the plain preview */ }
   }
   // The friend games (Round 17; previews since Round 18): a quiz, a call. Blind rank and its opinions half were removed
@@ -76,7 +76,10 @@ function describe(q, origin) {
   const PACK = { cricket: ["Cricket", "cricketruns"], football: ["Football", "transfers"], bollywood: ["Bollywood", "indiabox"], kpop: ["K-pop", "kpopviews"] };
   if (PACK[q.get("pack")]) { const [name, cat] = PACK[q.get("pack")]; return { title: fill(t("{game} trivia"), { game: t(name) }), desc: t("Today's puzzle"), image: picFor(origin, new URLSearchParams({ cat: cat }), "classic") }; }
   const s = num(q.get("s"));
-  if (q.get("rush") && s !== null) { const cat = q.get("cat") || "all"; return { title: fill(t("Can you beat {n}?"), { n: s }), desc: w.tag(q.get("cat"), "rush"), image: ogPic(origin, { k: "beat", cat: cat, s: s, m: "rush", hl: hl }) }; }
+  // Round 29 (his D5a: "share picture with score + name"): the sender's first name travels in the link (fn).
+  const beatTitle = (n) => (fn ? fill(t("{name} got {n}"), { name: fn, n: n }) + " · " + t("Can you beat it?") : fill(t("Can you beat {n}?"), { n: n }));
+  if (q.get("rush") && s !== null) { const cat = q.get("cat") || "all"; return { title: beatTitle(s), desc: w.tag(q.get("cat"), "rush"), image: ogPic(origin, { k: "beat", cat: cat, s: s, m: "rush", n: fn, hl: hl }) }; }
+  if (q.get("real") && s !== null) { const cat = q.get("cat") || "all"; return { title: beatTitle(s), desc: w.tag(q.get("cat"), "classic"), image: ogPic(origin, { k: "beat", cat: cat, s: s, of: 10, n: fn, hl: hl }) }; }
   if (q.get("tot") && s !== null) return { title: t("Rush"), desc: w.tag(q.get("cat"), "rush"), image: ogPic(origin, { k: "beat", cat: q.get("cat") || "all", m: "rush", hl: hl }) }; // an old two-card score isn't one to beat in Rush
   return null;
 }

@@ -131,6 +131,8 @@ export function card(q) {
     const said = s === null ? null : rush ? fill(t("{n} right"), { n: s }) : fill(t("{a} of {b}"), { a: s, b: of });
     const big = s === null ? null : rush ? String(s) : s + "/" + of;
     if (k === "today") return frame(left(cat ? pill(art, what) : null, heading(t("Today's puzzle"), 600), sub(said ? said + " · " + t("Can you beat it?") : null)), artCard(art, big));
+    // Round 29: the sender's name and score, then the dare ("Riya got 16", "Can you beat it?").
+    if (who && s !== null) return frame(left(pill(art, what), heading(fill(t("{name} got {n}"), { name: who, n: big }), 600), sub(t("Can you beat it?"))), artCard(art, big));
     return frame(left(pill(art, what), heading(s === null ? t("Can you beat me?") : fill(t("Can you beat {n}?"), { n: s }), 600)), artCard(art, s === null ? null : String(s)));
   }
   if (k === "call") {
