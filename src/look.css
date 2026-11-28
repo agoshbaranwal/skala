@@ -509,7 +509,7 @@ html[lang="ko"] .ru-x-tot :is(.ru-x-pick, .ru-x-was) b { word-break: keep-all; }
 /* Links in the app: ink, 15/700, never purple or underlined. */
 .ru .ru-link { color: inherit; font-size: 15px; font-weight: 700; text-decoration: none; }
 /* A sub-page's title is one line beside the back circle: a long one is set smaller (ui.js pageHead), never wrapped. */
-.ru .ru-subtop .ru-page-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ru .ru-subtop .ru-page-title { flex: 1; min-width: 0; white-space: nowrap; overflow-x: clip; }
 /* A field's name above it is an overline too (Call it's closing time). */
 .ru .ru-calllock > span { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 /* Rush on a computer: the header and the scoreboard stand in the game's own column (they were pinned to the window's

@@ -164,3 +164,6 @@
 /* A long word on a category card shrinks to fit (play.js fitCards), never split (Dutch "Interlanddoelpunten"). */
 /* Today's card: a long category name takes two lines and shrinks, never cut ("Seguidores en Instagram" at 360 px). */
 .ru .ru-today2 .nm { white-space: normal; overflow: visible; font-size: 34px; line-height: .95; text-wrap: balance; overflow-wrap: anywhere; }
+/* Round 30: on a 320-360 px phone today's key goes under the name (a long Continue left the name 87 px and split
+   "Подписчики" in two). */
+@container rankup (max-width: 379px) { .ru .ru-today2 { grid-template-columns: minmax(0, 1fr); grid-template-areas: "kick" "nm" "ends" "act" "fr"; } .ru .ru-today2 .act { align-self: stretch; align-items: stretch; margin-top: 10px; } }
