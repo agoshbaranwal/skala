@@ -1167,7 +1167,7 @@
     const turn = [this.partyMine ? this.partyMine() : null, this.myRooms ? this.myRooms() : null].filter(Boolean);
     this.page("friends", "friends", [
       h("header", { class: "ru-top ru-ftop" }, h("h1", { class: "ru-page-title", text: tx("Friends") }),
-        h("button", { class: "ru-iconbtn", type: "button", "data-act": "add-friend", "aria-label": tx("Play with friends"), onclick: () => this.together() }, icon("M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M19 8v6M16 11h6", 20, "currentColor", 2))),
+        h("button", { class: "ru-round", type: "button", "data-act": "add-friend", "aria-label": tx("Play with friends"), onclick: () => this.together() }, icon("M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M19 8v6M16 11h6", 20, "currentColor", 2))),
       this.folio(),
       // Round 29 (his D5): what friends sent you first (a score to beat), then your turn, then your friends, then the games
       // to play with them.

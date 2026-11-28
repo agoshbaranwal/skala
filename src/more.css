@@ -187,14 +187,12 @@ button.ru-item { cursor: pointer; }
 .ru-sheet .grab { flex: none; align-self: center; width: 44px; height: 5px; border-radius: 3px; background: var(--ru-hair); }
 .ru-sheet .hd { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; }
 .ru-sheet h3 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; }
-.ru-sheet .x { width: 38px; height: 38px; background: var(--ru-soft); }
 .ru-setsec { flex: none; display: flex; flex-direction: column; gap: 6px; }
 .ru-setlb { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 2px; font-weight: 800; font-size: 15.5px; }
 .ru-setlb small { font-weight: 600; font-size: 13.5px; color: var(--ru-muted); }
 .ru-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px;    }
 .ru-seg button { display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0;  padding: 2px 3px; border: 0;  background: transparent; color: var(--ru-muted); font: inherit;  font-size: 15px; line-height: 1.1; cursor: pointer; transition: background-color 120ms, color 120ms; }
 .ru-seg button svg { flex: none; }
-.ru[data-theme="dark"] .ru-seg button[aria-checked="true"] { color: #17122B; }
 @media (hover: hover) { .ru-seg button:not([aria-checked="true"]):hover { color: var(--ru-ink); } }
 .ru-setwarn { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 14px; background: #FFF6DE; color: #17122B; font-weight: 700; font-size: 14.5px; line-height: 1.2; }
 .ru-setwarn .ru-btn { flex: none; min-height: 42px; padding: 0 14px; font-size: 14.5px; box-shadow: none; }
@@ -208,9 +206,8 @@ button.ru-item { cursor: pointer; }
 /* ---- playing with a friend ---- */
 .c-together { width: 100%; min-height: 168px; margin-bottom: 4px; }
 .c-together .art { color: var(--ru-page); }
-.ru-sheetgo { flex: none; min-height: 58px; font-size: 20px; margin-top: 2px; }
+.ru-sheetgo { flex: none; margin-top: 2px; }
 .ru-sheetalt { flex: none; align-self: center; }
-.ru-sheet .ru-in { background: var(--ru-soft); box-shadow: none; }
 .ru-pickrow { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 12px 6px 7px; border: 0; border-radius: 16px;  color: var(--ru-ink); font: inherit; font-weight: 800; font-size: 16px; text-align: left; cursor: pointer; }
 .ru-pickrow.on { background: var(--ru-soft); }
 .ru-pickrow[aria-pressed="true"] { background: var(--ru-soft); }
@@ -218,12 +215,11 @@ button.ru-item { cursor: pointer; }
 .ru-pickrow .ru-win::before { display: none; }
 .ru-pickrow .ru-win svg { width: 36px; height: 36px; }
 .ru-pickrow .nm { flex: 1; min-width: 0; }
-.ru-pickrow .ch { flex: none; font-weight: 700; font-size: 14px; color: var(--ru-accent); }
+.ru-pickrow .ch { flex: none; font-weight: 700; font-size: 15px; color: inherit; }
 .ru-pickrow > svg { flex: none; color: var(--ru-accent); }
 .ru-picklist { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; min-height: 0; }
 .ru-roomwrap { display: flex; flex-direction: column; gap: 12px; min-height: calc(100dvh - 36px); }
 .ru-roomend { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-bottom: 8px; }
-.ru-roomgo { min-height: 62px; font-size: 22px; }
 .ru-roomwait { margin: 0; text-align: center; font-weight: 700; color: var(--ru-on-page-2); }
 .ru-invited { background: #FFD23F; color: #17122B; border-radius: 18px; padding: 13px 15px; font-weight: 800; font-size: 17px; line-height: 1.2; }
 .ru-gamecard { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 20px; background: var(--ru-surface); color: var(--ru-card-ink); box-shadow: 0 4px 0 var(--ru-page-lip); }
@@ -606,7 +602,7 @@ html:not([lang="en"]) .ru-case-item .nm { hyphens: auto; overflow-wrap: anywhere
 .ru-event .chip[data-topic="films"] { background: #E42132; color: #FFFFFF; }
 .ru-event .ru-calllocknote { margin: 0; font-weight: 800; font-size: 13px; color: var(--ru-muted); opacity: 1; }
 .ru-event > b { font-weight: 900; font-size: 18px; line-height: 1.15; }
-.ru-event .go { display: flex; align-items: center; gap: 4px; font-weight: 800; font-size: 14.5px; color: var(--ru-accent); }
+.ru-event .go { display: flex; align-items: center; gap: 4px; font-weight: 700; font-size: 15px; color: inherit; }
 .ru-event.done { opacity: 0.85; }
 /* Round 24: Call it every week: the time left on every card (red under a day), the week line, the leaderboard card, past
    calls smaller, the live timer on a call's page, the lock-in sheet, the result card, the leaderboard page. */

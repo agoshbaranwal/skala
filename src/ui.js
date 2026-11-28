@@ -726,7 +726,9 @@
     return h("button", { class: "ru-round", type: "button", "data-act": act, "aria-label": label, title: label, onclick: fn }, icon(d, 20, "currentColor", 2.3));
   }
   function pageHead(title, back) {
-    return h("header", { class: "ru-top ru-subtop" }, back ? roundButton("back", tx("Back"), PATH.back, back) : null, h("h1", { class: "ru-page-title", text: title }));
+    const t = h("h1", { class: "ru-page-title", text: title });
+    requestAnimationFrame(() => fitText(t, 20)); // Round 30: a sub-page's title stays on one line (smaller, never wrapped)
+    return h("header", { class: "ru-top ru-subtop" }, back ? roundButton("back", tx("Back"), PATH.back, back) : null, t);
   }
   function label(text) { return h("h2", { class: "ru-label", text: text }); }
 

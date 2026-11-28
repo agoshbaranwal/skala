@@ -90,7 +90,7 @@
 .ru-btn:disabled {  cursor: default; transform: none; }
 .ru-btn-primary:disabled { opacity: 1;    }
 .ru-panel .ru-btn-primary:disabled, .ru-detail .ru-btn-primary:disabled, .ru-stopcard .ru-btn-primary:disabled, .ru-card .ru-btn-primary:disabled { background: var(--ru-soft); color: var(--ru-muted); }
-.ru-btn-primary {    font-size: 17px; min-height: 54px;  }
+.ru-btn-primary {    font-size: 17px; min-height: 52px;  }
 .ru-btn-primary:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ru-cta-lip); }
 
 .ru-btn-danger { background: #C4321F; color: #FFFFFF; font-weight: 800; box-shadow: 0 4px 0 #8A1F11; }
@@ -216,7 +216,7 @@ html[lang="ko"] .ru-cat-name { word-break: keep-all; }
 .ru-filters { display: flex; gap: 6px; min-width: 0; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
 .ru-filters::-webkit-scrollbar { display: none; }
 .ru-filters button { flex: none; min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ru-lift); color: var(--ru-on-page); font-weight: 700; font-size: 14px; cursor: pointer; }
-.ru-filters button[aria-pressed="true"] { background: #FFFFFF; color: #17122B; }
+
 @media (hover: hover) {
   .ru-cat:hover { transform: translateY(-2px); box-shadow: 0 7px 0 rgba(10, 6, 30, 0.26); }
   .ru-btn:hover { filter: brightness(1.03); }
@@ -244,7 +244,7 @@ html[lang="ko"] .ru-cat-name { word-break: keep-all; }
 .ru-yhead { display: flex; align-items: center; justify-content: space-between; gap: 10px;   }
 .ru-yhead h2 { margin: 0;    }
 
-.ru-bests { display: grid;  gap: 0;  }
+.ru-card.ru-bests { display: grid;  gap: 0;  } /* Round 30: only You's card (the Your bests page is .ru-bests too, and turned into a narrow grid) */
 .ru-bests .row { display: flex; align-items: center; justify-content: space-between; gap: 8px;  }
 .ru-bests .row:nth-child(odd) { border-right: 1px solid var(--ru-hair); }
 .ru-bests .nm { display: flex; flex-direction: column; min-width: 0; }
@@ -512,7 +512,7 @@ div.ru-row { cursor: default; }
   padding: 20px; display: flex; flex-direction: column; gap: 8px; max-height: calc(100% - 40px); overflow-y: auto;
   animation: ru-fade 180ms ease both;
 }
-.ru-detail-x { position: absolute; right: 12px; top: 12px; width: 40px; height: 40px; background: var(--ru-soft); }
+.ru-detail-x { position: absolute; right: 12px; top: 12px; }
 .ru-detail h3 { margin: 0; padding-right: 44px; font-weight: 800; font-size: 28px; letter-spacing: -0.8px; line-height: 1.05; }
 .ru-detail .big { font-weight: 800; font-size: 50px; letter-spacing: -2px; line-height: 1; overflow-wrap: anywhere; }
 .ru-detail .prop { font-weight: 500; font-size: 14px; color: var(--ru-muted); }

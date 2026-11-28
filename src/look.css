@@ -73,9 +73,8 @@
 .ru .ru-n { font-family: var(--ru-num); font-weight: 400; letter-spacing: 0.2px; }
 .ru :is(.ru-ntabs, .ru-minilevels) { padding: 4px; border-radius: 999px; background: var(--ru-lift); }
 .ru :is(.ru-ntabs, .ru-minilevels) button { min-height: 36px; color: var(--k-mute); font-size: 14px; font-weight: 600; }
-.ru :is(.ru-ntabs button[aria-selected="true"], .ru-minilevels button[aria-checked="true"]) { background: var(--ru-page); color: var(--ru-on-page); font-weight: 700; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), inset 0 0 0 1px var(--ru-lift-2); }
-.ru .ru-hfilter button { min-height: 32px; padding: 0 14px; background: none; color: var(--ru-on-page); box-shadow: inset 0 0 0 1px var(--ru-lift-2); font-size: 14px; font-weight: 600; }
-.ru .ru-hfilter button[aria-pressed="true"] { background: var(--ru-on-page); color: var(--ru-page); box-shadow: none; }
+.ru :is(.ru-ntabs button[aria-selected="true"], .ru-minilevels button[aria-checked="true"], .ru-seg button[aria-checked="true"]) { background: var(--ru-violet); color: #FFFFFF; font-weight: 700; box-shadow: none; }
+.ru[data-theme="dark"] :is(.ru-ntabs button[aria-selected="true"], .ru-minilevels button[aria-checked="true"], .ru-seg button[aria-checked="true"]) { color: #17122B; }
 
 /* ---- History: this week in figures, then the games as a results table ---- */
 .ru .ru-hweek, .ru .ru-card.ru-hweek { display: flex; align-items: center; gap: 12px; padding: 4px 0; border-radius: 0; box-shadow: none; background: none; }
@@ -84,7 +83,8 @@
 .ru .ru-hweek .v .ru-n { font-size: 30px; line-height: 34px; color: var(--ru-on-page); }
 .ru .ru-hweek .ru-weekshare { min-height: 40px;  }
 .ru .ru-hday { gap: 0; }
-.ru .ru-hday h3 { margin: 12px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--a-rule); color: var(--ru-on-page); }
+.ru .ru-hday h3 { display: flex; align-items: center; gap: 10px; margin: 12px 0 4px; color: var(--ru-on-page); }
+.ru .ru-hday h3::after { content: ""; flex: 1; height: 1px; background: var(--a-rule); }
 .ru .ru-hgame { min-height: 64px; padding: 10px 0; gap: 12px; border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid var(--ru-lift-2); }
 .ru .ru-hgame .tx b { font-size: 16px; line-height: 20px; font-weight: 600; }
 .ru .ru-hgame .tx small { font-size: 13px; line-height: 16px; color: var(--k-mute); }
@@ -114,7 +114,7 @@
 .ru .ru-fpeople .ru-fchip + .ru-fchip { border-top: 0; }
 .ru .ru-fpeople .ru-fchip small { grid-row: 2; color: var(--k-mute); }
 .ru .ru-fpeople .ru-fchip > :is(.ru-fact, .ru-fstate) {   justify-self: start; min-height: 0; padding: 0; background: none; box-shadow: none; font-size: 13px; font-weight: 700; }
-.ru .ru-fpeople .ru-fchip > .ru-fact { color: var(--ru-violet); }
+.ru .ru-fpeople .ru-fchip > .ru-fact { color: var(--ru-on-page); }
 .ru .ru-fpeople .ru-fchip > .ru-fstate.done { color: #0B7A4B; }
 .ru .ru-fpeople .ru-fchip .hh {   font-family: var(--ru-num); font-size: 26px; line-height: 28px; letter-spacing: 1px; }
 .ru .ru-fpeople .ru-fchip .hh i { font-style: normal; color: #A1A1AA; }
@@ -158,7 +158,6 @@
 .ru .ru-switch .knob { box-shadow: none; }
 .ru .ru-seg { padding: 4px; border-radius: 999px; background: var(--ru-lift); }
 .ru .ru-seg button { min-height: 36px; border-radius: 999px; font-weight: 600; }
-.ru .ru-seg button[aria-checked="true"] { background: var(--ru-violet); color: #FFFFFF; font-weight: 700; }
 .ru .ru-fturn .ru-card.ru-rows { padding: 0; }
 .ru .ru-ftable .ru-gbox, .ru .ru-friends .ru-page-in .ru-ftable .ru-gbox { height: auto; min-height: 150px; gap: 10px; }
 /* his words: Friends "shouldn't be filled with empty spaces in either phone or pc": alone on the page, the boxes stand tall */
@@ -178,7 +177,7 @@
 .ru .ru-settings .ru-setcard {  border-bottom: 1px solid var(--ru-lift-2); }
 
 /* ---- All topics, a topic, its categories ---- */
-.ru .ru-search { height: 48px; margin: 0; border-radius: 999px; background: var(--ru-lift); box-shadow: none; }
+.ru .ru-search { height: 52px; margin: 0; border-radius: 12px; background: var(--ru-lift); box-shadow: none; }
 .ru .ru-mixrow { border-radius: 0; background: none; box-shadow: none; padding: 0; border-top: 1px solid var(--a-rule); border-bottom: 1px solid var(--ru-lift-2); }
 
 .ru .ru-cat { position: relative; overflow: hidden; height: 132px; padding: 0; border-radius: 12px; justify-content: flex-end; box-shadow: none; background: var(--ru-photo); color: #FFFFFF; }
@@ -203,7 +202,7 @@
 /* The press (Josh Comeau's 3D button): down in 34 ms, back on a spring in 250 ms. Every piece below uses it. */
 .ru :is(.ru-x .ru-info .ru-plain, .ru-game .ru-info .ru-plain, .ru-x-tot .ru-x-pick, .ru-qzopt, .ru-sptile, .ru-fftile, .ru-x .ru-btn-primary, .ru-panel .ru-btn) { transition: transform 250ms var(--k-spring), box-shadow 250ms var(--k-spring), background-color 150ms, border-color 150ms; } /* a verdict's ring comes at once (Round 26), no fade */
 /* Keys: Exit and the gear, white with an ink outline and a lip. */
-.ru :is(.ru-x, .ru-game) .ru-info .ru-plain { width: 40px; height: 40px; border-radius: 14px; background: var(--k-face); color: var(--ru-on-page); border: 2.5px solid var(--k-line); box-shadow: 0 3px 0 var(--k-lip); }
+.ru :is(.ru-x, .ru-game) .ru-info .ru-plain { width: 40px; height: 40px; border-radius: 12px; background: var(--k-face); color: var(--ru-on-page); border: 2.5px solid var(--k-line); box-shadow: 0 3px 0 var(--k-lip); }
 .ru :is(.ru-x, .ru-game) .ru-info .ru-plain:active { transform: translateY(3px); box-shadow: 0 0 0 var(--k-lip); transition-duration: 34ms; }
 .ru :is(.ru-x, .ru-game) .ru-info .ru-plain svg { stroke-width: 2.6; }
 .ru .ru-xinfo .ru-gameart, .ru .ru-game .ru-gameart { width: 34px; height: 34px; padding: 0; border-radius: 10px; overflow: hidden; background: var(--k-face); box-shadow: 0 0 0 2.5px var(--k-line); }
@@ -252,7 +251,7 @@
 .ru .ru-x-tot :is(.ru-x-pick, .ru-x-was) > :is(.ru-x-plate, .val) { position: relative; z-index: 2; }
 .ru .ru-x-tot .ru-x-plate { order: 2; align-self: stretch; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 2.5px solid #111114; border-radius: 14px; background: #FFFFFF; color: #111114; box-shadow: 0 3px 0 #111114; text-align: left; }
 .ru .ru-x-tot :is(.ru-x-pick, .ru-x-was) .ru-x-plate b, .ru .ru-x-tot :is(.ru-x-pick, .ru-x-was):is(.win, .lose) .ru-x-plate b { color: #111114; font-size: 15px; line-height: 18px; font-weight: 800; letter-spacing: 0; }
-.ru .ru-x-tot :is(.ru-x-pick, .ru-x-was) .ru-x-plate small { color: #5F5F66; opacity: 1; font-size: 13px; line-height: 16px; font-weight: 600; -webkit-line-clamp: 1; line-clamp: 1; }
+.ru .ru-x-tot :is(.ru-x-pick, .ru-x-was) .ru-x-plate small { color: #5F5F66; opacity: 1; font-size: 13px; line-height: 16px; font-weight: 600; -webkit-line-clamp: 2; line-clamp: 2; } /* Round 30: two lines, as table.css meant (one cut most of them) */
 .ru .ru-x-tot :is(.ru-x-pick, .ru-x-was) .val { order: 1; margin: 0 0 6px 4px; font-size: clamp(40px, 14cqw, 58px); line-height: 1.05; color: #FFFFFF; -webkit-text-stroke: 7px #111114; paint-order: stroke fill; text-shadow: 0 4px 0 #111114; }
 .ru .ru-x-tot :is(.ru-x-pick, .ru-x-was).win { outline: 3px solid #12B76A; box-shadow: 0 0 0 3px #0B7A4B, 0 10px 0 3px #0B7A4B; transform: translateY(-4px); }
 .ru .ru-x-tot :is(.ru-x-pick, .ru-x-was).lose { outline: 3px solid #E5484D; box-shadow: 0 0 0 3px #B4232A, 0 6px 0 3px #B4232A; animation: ru-qzshake 0.24s; }
@@ -490,3 +489,44 @@
 .ru .ru-ftable .ru-gbox .gname { align-self: stretch; min-width: 0; } @container rankup (max-width: 359px) {  } .ru .ru-ftable .ru-gbox .gname b { max-width: 100%; }
 html[lang="ko"] .ru-x-tot :is(.ru-x-pick, .ru-x-was) b { word-break: keep-all; } /* Korean breaks between words, never inside one */
 .ru .ru-sptile .nm { min-width: 0; max-width: 100%; } /* Spot: a long name is fitted to its tile, never cut (Kangchendzönga, Kilimandscharo) */
+
+/* ==== Round 30: one style for each shared piece (the design sweep's rules 2, 3, 6, 7, 8, 9, 15) ======================= */
+/* One round icon button on pages, sheets and cards: the 40 px grey circle (games keep the 40 px key above). */
+.ru :is(.ru-round, .ru-sheet .x, .ru-detail-x, .ru-demo > .x) { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--ru-lift); color: inherit; box-shadow: none; display: grid; place-items: center; flex: none; cursor: pointer; }
+.ru .ru-round { color: var(--ru-on-page); }
+.ru[data-theme="dark"] :is(.ru-sheet .x, .ru-detail-x) { background: var(--ru-lift-2); }
+/* One section label: the overline, then a hairline to the edge. A setting's name in a sheet is one too. */
+.ru .ru-setlb { display: flex; align-items: center; justify-content: flex-start; gap: 10px; margin: 0; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.ru .ru-setlb::after { content: ""; flex: 1; min-width: 16px; height: 1px; background: var(--a-rule); }
+/* One field: 52 tall, r12, a grey well, no border or shadow, 16 px words; dates and times the same. */
+.ru .ru-in { height: 52px; border: 0; border-radius: 12px; padding: 0 14px; background: var(--ru-lift); color: inherit; box-shadow: none; font-size: 16px; }
+.ru[data-theme="dark"] .ru-sheet .ru-in { background: var(--ru-lift-2); }
+.ru .ru-in[type="datetime-local"] { -webkit-appearance: none; appearance: none; display: flex; align-items: center; color-scheme: light; }
+.ru[data-theme="dark"] .ru-in[type="datetime-local"] { color-scheme: dark; }
+/* Filter chips: one height; the chosen one is ink. */
+.ru :is(.ru-hfilter, .ru-filters) button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--ru-on-page); box-shadow: inset 0 0 0 1px var(--ru-lift-2); font-size: 14px; font-weight: 600; }
+.ru :is(.ru-hfilter, .ru-filters) button[aria-pressed="true"] { background: var(--ru-on-page); color: var(--ru-page); box-shadow: none; }
+/* Links in the app: ink, 15/700, never purple or underlined. */
+.ru .ru-link { color: inherit; font-size: 15px; font-weight: 700; text-decoration: none; }
+/* A sub-page's title is one line beside the back circle: a long one is set smaller (ui.js pageHead), never wrapped. */
+.ru .ru-subtop .ru-page-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* A field's name above it is an overline too (Call it's closing time). */
+.ru .ru-calllock > span { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+/* Rush on a computer: the header and the scoreboard stand in the game's own column (they were pinned to the window's
+   edges, and the hearts' half of the scoreboard to its left). Film mode keeps the phone's narrower column for all of it. */
+@container rankup (min-width: 900px) {
+  .ru .ru-x.ru-x-tot > :is(.ru-xinfo, .ru-xstrip, .ru-survbar, .ru-rushbar) { width: 100%; max-width: 760px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+  .ru[data-film="true"] .ru-x.ru-x-tot > :is(.ru-xinfo, .ru-xstrip, .ru-survbar, .ru-rushbar) { max-width: 480px; }
+  /* Film mode upright on a computer: the two cards share the room under the question (they kept 340 px each and spilled over the score and the address). */
+  .ru[data-film="true"] .ru-x-tot .ru-x-pair > :is(.ru-x-pick, .ru-x-was) { flex: 1 1 0; min-height: 0; height: auto; aspect-ratio: auto; }
+  .ru[data-film="true"] .ru-x-tot .ru-x-pair > .ru-x-or { align-self: flex-end; margin: -14px 18px; } /* off the first card's name plate */
+}
+/* The verdict bar never cuts a name ("It's Great Pyramid of Giza"): two lines, a little smaller, before an ellipsis. */
+.ru .ru-qzsheet .hd { height: auto; min-height: 52px; padding-top: 4px; padding-bottom: 6px; }
+.ru .ru-qzsheet .hd b { white-space: normal; line-height: 1.15; text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+/* The answer sheet is white print in dark too, so its Next stays the ink key (a light key vanished on it). */
+.ru[data-theme="dark"] .ru-x :is(.ru-qzsheet, .ru-survmiss) .ru-btn-primary { background: #111114; color: #FFFFFF; box-shadow: 0 5px 0 #000000; }
+/* On the Settings page Sound is a row of the GAME group (its own overline under GAME read as a second section). */
+.ru .ru-settings .ru-setlb { padding-top: 12px; font-size: 16px; line-height: 20px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.ru .ru-settings .ru-setlb::after { display: none; }
+@container rankup (max-width: 359px) { .ru .ru-qzsheet .hd b { font-size: 20px; } }

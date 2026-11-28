@@ -6,9 +6,9 @@
 @container rankup (min-width: 1180px) { .ru .ru-homecol.ru-play { display: flex; } }
 
 /* ---- the label of a shelf or a section: an overline, a hairline to the edge, and its link ---- */
-.ru .ru-lbl { display: flex; align-items: center; gap: 8px; min-height: 24px; margin: 6px 0 0; }
+.ru .ru-lbl { display: flex; align-items: center; gap: 10px; min-height: 24px; margin: 6px 0 0; }
 .ru .ru-lbl h2 { margin: 0; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ru-on-page); white-space: nowrap; }
-.ru .ru-lbl > i { flex: 1; height: 1px; background: var(--ru-hline, #E7E7EA); }
+.ru .ru-lbl > i { flex: 1; height: 1px; background: var(--a-rule); }
 .ru .ru-lblheart { display: inline-grid; color: #E5484D; }
 .ru .ru-lblheart svg { width: 14px; height: 13px; fill: currentColor; }
 .ru .ru-lbllink { display: inline-flex; align-items: center; gap: 2px; padding: 4px 0 4px 6px; border: 0; background: none; color: var(--ru-on-page); font: 700 15px/1 var(--ru-font); cursor: pointer; }
@@ -148,7 +148,7 @@
 .ru .ru-wempty { display: grid; gap: 6px; padding: 14px; border: 2.5px solid #111114; border-radius: 18px; background: #FFD23F; color: #111114; box-shadow: 0 4px 0 #111114; }
 .ru .ru-wempty b { font-size: 17px; font-weight: 800; }
 .ru .ru-wempty small { font-size: 14px; font-weight: 600; color: #3F3F46; }
-.ru .ru-wempty .ru-btn { margin-top: 6px; min-height: 48px; }
+.ru .ru-wempty .ru-btn { margin-top: 6px; min-height: 52px; }
 .ru .ru-wrow .ru-beat, .ru .ru-yellow .ru-beat { background: #111114; color: #FFFFFF; border: 0; box-shadow: none; }
 
 /* Friends' three game boxes: a fixed height so they never run past a computer's screen (the test sweep's #7). */

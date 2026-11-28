@@ -170,7 +170,7 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 @container rankup (max-width: 359px) {  }
 
 /* ---- Survival: three hearts where Rush's clock is ---- */
-.ru .ru-survbar {  align-items: center;   margin: 2px 0 4px; }
+.ru .ru-survbar {  align-items: center;   margin: 2px auto 4px; }
 .ru .ru-survheart { display: inline-flex; color: var(--ru-wrong); transition: transform 200ms, opacity 200ms; }
 .ru .ru-survheart.lost { animation: ru-heartlost 420ms ease both; }
 @keyframes ru-heartlost { 30% { transform: scale(1.35); } 100% { transform: scale(1); } }
@@ -362,8 +362,6 @@ html[data-lang="ru"] .ru, html[data-lang="ja"] .ru, html[data-lang="ko"] .ru, ht
 
 /* ---- Round 28: Friends restructured (your turn · start a game · your friends), flat and aligned ---------------------- */
 .ru .ru-ftop { display: flex; align-items: center; justify-content: space-between; }
-.ru .ru-iconbtn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #F4F4F5; color: #111114; display: grid; place-items: center; flex: none; cursor: pointer; }
-.ru[data-theme="dark"] .ru-iconbtn { background: #232328; color: #F4F4F5; }
 .ru .ru-fturn > section + section {  }
 .ru .ru-fturn .ru-card { margin: 0; }
 .ru .ru-ftable { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));  padding: 0; background: none; box-shadow: none; border: 0; transform: none; }
