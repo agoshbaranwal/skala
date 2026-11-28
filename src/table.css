@@ -11,7 +11,7 @@
 .ru .ru-seep[data-next="normal"] { --seep: var(--c-normal); }
 .ru .ru-seep[data-next="hard"] { --seep: var(--c-hard); }
 /* Words standing on the world are white; cards keep their ink. */
-.ru .ru-climbs .ru-title, .ru .ru-climbs .ru-xstrip, .ru .ru-climbs .ru-xstrip b, .ru .ru-climbs .ru-xstrip .best,
+.ru .ru-climbs .ru-title, .ru .ru-climbs .ru-ctstrip, .ru .ru-climbs .ru-ctstrip b, /* Round 30: not Rush and Quiz's white scoreboard: "best" was white on its grey pill */
 .ru .ru-climbs .ru-x-q h1, .ru .ru-climbs .ru-streak, .ru .ru-climbs .ru-streak b { color: #FFFFFF; }
 .ru .ru-climbs .ru-bar .ru-plain { background: #FFFFFF; color: #111114; border: 2.5px solid #111114; box-shadow: 0 3px 0 #111114; }
 .ru .ru-climbs .ru-bar .ru-plain:active { transform: translateY(3px); box-shadow: 0 0 0 #111114; }
@@ -270,8 +270,25 @@
 .ru .ct-low .ru-cthandcard .lab { left: 50px; right: 8px; bottom: 8px; }
 .ru .ct-low .ru-cthandcard .lab small { -webkit-line-clamp: 1; }
 /* A wide number gives way before a name does: the number is fitted to at most half the band, the name keeps two lines. */
-.ru .ru-ctcard .val { max-width: 50%; overflow: hidden; }
+.ru .ru-ctcard .val { max-width: 50%; }
 @container rankup (max-width: 359px) { .ru .ru-ctcard:not(.cmp, .sl, .xs) .nm { font-size: 13px; } .ru .ru-ctcard:not(.cmp) .th { display: none; } .ru .ru-ctcard .band { padding-left: 10px; } } /* 320 px: the photo is right under the band, so its thumbnail goes and the name gets the room */
 /* The Card Table on a computer: the old road's three-column padding and 28 px gaps don't apply (they cost a short window
    the column, and narrowed it to 280 px on a wide one). */
 @container rankup (min-width: 900px) { .ru .ru-game.ru-ct { padding: 8px 0 0; gap: 0; } }
+/* A short phone (320 x 640): the Quiz's question block and time bar give back room, so the answer sheet never sits on
+   the answers. */
+@media (max-height: 700px) {
+  .ru .ru-x-real > .ru-qzq { height: 56px; }
+  .ru .ru-x-real > .ru-qzq h1 { font-size: 26px; }
+  .ru .ru-x-real > .ru-qztime { margin-bottom: 8px; }
+  .ru .ru-x-real.answered .ru-qzarea.lay-hero .ru-qzhero { display: none; } /* answered: the four answers (with the right one lit) matter more than the photo */
+  .ru .ru-x-real.answered .ru-qzarea, .ru .ru-x-real.answered .ru-qzopts.grid { gap: 4px; }
+  .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.row { min-height: 0; }
+  .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.row .th { width: 24px; height: 24px; }
+  .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.row .nm { font-size: 13px; line-height: 1.1; }
+  .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.row .v { font-size: 18px; }
+  .ru .ru-x-real.answered .ru-qzarea.order .ring { width: 24px; height: 24px; font-size: 15px; }
+  .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.num { min-height: 0; padding-top: 4px; padding-bottom: 4px; }
+  .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.num .who { display: none; } /* the sheet names the one you picked */
+  .ru .ru-x-real > .ru-qzsheet .fa { font-size: 14px; line-height: 18px; }
+}
