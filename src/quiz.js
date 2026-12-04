@@ -91,6 +91,7 @@
     const poolOf = (d, st) => {
       const ks = kindOk(d), cards = ks ? d.cards.filter((c) => ks.has(c.id)) : d.cards;
       let p = cards.filter((c) => E.knownIn(c, region) <= KNOWN_MAX[st]);
+      if (p.length < 24 && KNOWN_MAX[st] === 1) p = cards.filter((c) => E.knownIn(c, region) <= 2); // Round 30 after (his note: three ways in Sugar showed the same cards): an easy pool under 24 cards (Sugar in India: 14) takes the next tier too, so the cards and the fewer-repeats memory have room
       if (p.length < 12) p = cards.filter((c) => E.knownIn(c, region) < 9);
       if (p.length < 12) p = cards.slice();
       if (!o.seed) p = this.freshOf(d.id, p); // Round 29 (A7): what came up lately in any way, last
@@ -186,7 +187,7 @@
         this.xHead(deck0 ? deck0.name : d.name, lvl, null, d.id),
         this.xStrip(lvl, best0, h("div", { class: "ru-streak" }, rich("{n} right", { n: h("b", { text: String(right) }) }))),
         segs(),
-        given !== null && k === 0 ? h("div", { class: "ru-x-banner ru-qzbanner", text: o.beatName ? tx("{name} got {n}", { name: o.beatName, n: given }) : tx("Your friend got {n}", { n: given }) }) : null,
+        given !== null && k === 0 && !o.madeUp ? h("div", { class: "ru-x-banner ru-qzbanner", text: o.beatName ? tx("{name} got {n}", { name: o.beatName, n: given }) : tx("Your friend got {n}", { n: given }) }) : null,
         h("div", { class: "ru-x-q ru-qzq", "data-kind": q.kind }, h("h1", { text: question })),
         h("div", { class: "ru-qztime", "aria-hidden": "true" }, h("i")),
         area,
@@ -262,6 +263,16 @@
           else if (b.dataset.right) b.classList.add("win");
         });
         if (el) { el.classList.remove("lock"); if (!ok) el.classList.add("lose"); }
+        // Round 30 after (his words): an order question then shows the right order: the cards glide into it, the explanation stays.
+        if (q.kind === "order") setTimeout(() => {
+          const area = this.el.querySelector(".ru-qzarea.order"); if (!area || this.xRun !== token) return;
+          const rows = [...area.querySelectorAll(".ru-qzopt")], top = new Map(rows.map((r) => [r, r.getBoundingClientRect().top]));
+          want.forEach((c) => { const r = rows.find((b) => q.opts[+b.dataset.opt] === c); if (r) area.appendChild(r); });
+          if (this.reduce) return;
+          rows.forEach((r) => { const dy = top.get(r) - r.getBoundingClientRect().top; if (!dy) return;
+            r.style.transition = "none"; r.style.transform = "translateY(" + dy + "px)"; void r.offsetWidth;
+            r.style.transition = "transform 0.45s cubic-bezier(.2,.8,.2,1)"; r.style.transform = ""; });
+        }, 500);
         const hero = this.el.querySelector(".ru-qzhero .val"); if (hero) { hero.textContent = hero.dataset.v; hero.parentElement.classList.add("shown");
           // Round 30: the name never runs under the number (320 px: "Virender Sehwag" under 17,253): it gets what the number leaves, on two lines if it must.
           const nm = hero.parentElement.querySelector(".nm"); if (nm) { const room = hero.parentElement.clientWidth - hero.offsetWidth - 34; if (room > 60 && nm.offsetWidth > room) { nm.style.maxWidth = room + "px"; nm.classList.add("wrap"); } } }
@@ -307,7 +318,7 @@
       const first = asked.map((a) => this.findCard(a[0])).filter(Boolean);
       const star = first.find((f, i) => asked[i][1] && f.c.pic) || first.find((f) => f.c.pic) || first[0];
       const near = !better && best0 > right && best0 - right <= 3;
-      const sub = [given !== null && T._.beatLine ? T._.beatLine(right, given, o.beatName) : better && best0 ? tx("New best, up from {n}", { n: best0 }) : near ? tx("{n} from your best", { n: best0 - right }) : best0 ? tx("Your best is {n}", { n: Math.max(best0, right) }) : "", bestRun >= 3 ? tx("Best run {n}", { n: bestRun }) : ""].filter(Boolean).join(" · ");
+      const sub = [given !== null && T._.beatLine ? T._.beatLine(right, given, o.beatName, o.madeUp) : better && best0 ? tx("New best, up from {n}", { n: best0 }) : near ? tx("{n} from your best", { n: best0 - right }) : best0 ? tx("Your best is {n}", { n: Math.max(best0, right) }) : "", bestRun >= 3 ? tx("Best run {n}", { n: bestRun }) : ""].filter(Boolean).join(" · ");
       const missedC = asked.filter((a) => !a[1]).map((a) => (this.findCard(a[0]) || {}).c).filter(Boolean);
       this.endPanel({ title: tx("{a} of {b}", { a: right, b: QUIZ_N }), sub: sub, best: !!(better && best0), lesson: this.factLesson ? this.factLesson(missedC.concat(first.map((f) => f.c))) : null,
         marks: marks, lead: (better && best0) || (given !== null && right > given) ? "share" : null, art: right >= 8 ? "medal" : "flag",

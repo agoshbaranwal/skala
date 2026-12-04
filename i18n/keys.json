@@ -3,7 +3,7 @@
   "key": "“{x}” is already there",
   "kind": "text",
   "uses": [
-   "more.js:1517 se were left out: {list}\", { n: MAX, list: left.join(\", \") }) : dup ? tx(\"“{x}” is already there\", { x: dup }) : \"\";"
+   "more.js:1520 se were left out: {list}\", { n: MAX, list: left.join(\", \") }) : dup ? tx(\"“{x}” is already there\", { x: dup }) : \"\";"
   ]
  },
  {
@@ -55,7 +55,7 @@
   "key": "{days} in a row",
   "kind": "text",
   "uses": [
-   "more.js:776 tx(\"A whole year\") : n === 100 ? tx(\"100 days, very few get here\") : tx(\"{days} in a row\", { days: plural(n, \"day\", \"days\") });"
+   "more.js:779 tx(\"A whole year\") : n === 100 ? tx(\"100 days, very few get here\") : tx(\"{days} in a row\", { days: plural(n, \"day\", \"days\") });"
   ]
  },
  {
@@ -69,7 +69,7 @@
   "key": "{freezes} left",
   "kind": "text",
   "uses": [
-   "more.js:988 frozen ? h(\"p\", { class: \"sub\", text: n.left ? tx(\"{freezes} left\", { freezes: plural(n.left, \"freeze\", \"freeze"
+   "more.js:991 frozen ? h(\"p\", { class: \"sub\", text: n.left ? tx(\"{freezes} left\", { freezes: plural(n.left, \"freeze\", \"freeze"
   ]
  },
  {
@@ -90,8 +90,8 @@
   "key": "{games} back your {n}-day streak",
   "kind": "text",
   "uses": [
-   "more.js:831 h(\"p\", { class: \"sub\", text: tx(\"{games} back your {n}-day streak\", { games: plural(left, \"more game brings\", \"",
-   "more.js:835 this.say(tx(\"{a} of {b}\", { a: done, b: REPAIR_GAMES }) + \", \" + tx(\"{games} back your {n}-day streak\", { games: plural(left, \"more game brings\", \""
+   "more.js:834 h(\"p\", { class: \"sub\", text: tx(\"{games} back your {n}-day streak\", { games: plural(left, \"more game brings\", \"",
+   "more.js:838 this.say(tx(\"{a} of {b}\", { a: done, b: REPAIR_GAMES }) + \", \" + tx(\"{games} back your {n}-day streak\", { games: plural(left, \"more game brings\", \""
   ]
  },
  {
@@ -112,37 +112,37 @@
   "key": "{n} categories",
   "kind": "text",
   "uses": [
-   "play.js:321 class: \"shade\", \"aria-hidden\": \"true\" }), h(\"p\", { class: \"ct\", text: tx(\"{n} categories\", { n: I.num(t.decks.length) }) }), h(\"b\", {"
+   "play.js:329 class: \"shade\", \"aria-hidden\": \"true\" }), h(\"p\", { class: \"ct\", text: tx(\"{n} categories\", { n: I.num(t.decks.length) }) }), h(\"b\", {"
   ]
  },
  {
   "key": "{n} day streak",
   "kind": "text",
   "uses": [
-   "more.js:799 \" thawed\" : \"\"), role: \"dialog\", \"aria-modal\": \"true\", \"aria-label\": tx(\"{n} day streak\", { n: m.to }), onclick: () => close() },",
-   "more.js:809 this.say(tx(\"{n} day streak\", { n: m.to }) + \", \" + momentWords(m, m.to)"
+   "more.js:802 \" thawed\" : \"\"), role: \"dialog\", \"aria-modal\": \"true\", \"aria-label\": tx(\"{n} day streak\", { n: m.to }), onclick: () => close() },",
+   "more.js:812 this.say(tx(\"{n} day streak\", { n: m.to }) + \", \" + momentWords(m, m.to)"
   ]
  },
  {
   "key": "{n} day streak on {title}",
   "kind": "text",
   "uses": [
-   "more.js:841 const text = tx(\"{n} day streak on {title}\", { n: n, title: this.o.title });"
+   "more.js:844 const text = tx(\"{n} day streak on {title}\", { n: n, title: this.o.title });"
   ]
  },
  {
   "key": "{n} day streak!",
   "kind": "text",
   "uses": [
-   "more.js:798 const headline = big ? tx(\"{n} day streak!\", { n: m.to }) : m.best ? tx(\"Longest streak"
+   "more.js:801 const headline = big ? tx(\"{n} day streak!\", { n: m.to }) : m.best ? tx(\"Longest streak"
   ]
  },
  {
   "key": "{n} from your best",
   "kind": "text",
   "uses": [
-   "more.js:546 , up from {n}\", { n: best0 }) : best0 > right && best0 - right <= 3 ? tx(\"{n} from your best\", { n: best0 - right }) : Math.max(best0, rig",
-   "quiz.js:310 better && best0 ? tx(\"New best, up from {n}\", { n: best0 }) : near ? tx(\"{n} from your best\", { n: best0 - right }) : best0 ? tx(\"Your be"
+   "more.js:549 , up from {n}\", { n: best0 }) : best0 > right && best0 - right <= 3 ? tx(\"{n} from your best\", { n: best0 - right }) : Math.max(best0, rig",
+   "quiz.js:321 better && best0 ? tx(\"New best, up from {n}\", { n: best0 }) : near ? tx(\"{n} from your best\", { n: best0 - right }) : best0 ? tx(\"Your be"
   ]
  },
  {
@@ -164,7 +164,7 @@
   "kind": "text",
   "uses": [
    "ui.js:1985 h(\"b\", { class: \"v\", text: b.m === \"classic\" ? tx(\"{n} in a row\", { n: b.n }) : b.m === \"real\" ? tx(\"{a} of {",
-   "more.js:477 if (this.sticker) this.sticker(tx(\"{n} in a row\", { n: run }), \"run\");"
+   "more.js:480 if (this.sticker) this.sticker(tx(\"{n} in a row\", { n: run }), \"run\");"
   ]
  },
  {
@@ -206,22 +206,22 @@
   "key": "{n} is {x}",
   "kind": "text",
   "uses": [
-   "quiz.js:273 const owner = !ok && x && q.kind === \"number\" ? tx(\"{n} is {x}\", { n: fmt(x), x: x.label }) : !ok && x && (q"
+   "quiz.js:284 const owner = !ok && x && q.kind === \"number\" ? tx(\"{n} is {x}\", { n: fmt(x), x: x.label }) : !ok && x && (q"
   ]
  },
  {
   "key": "{n} is the most, so these were left out: {list}",
   "kind": "text",
   "uses": [
-   "more.js:1517 err.textContent = left.length ? tx(\"{n} is the most, so these were left out: {list}\", { n: MAX, list: left.join(\", \") }) : dup ?"
+   "more.js:1520 err.textContent = left.length ? tx(\"{n} is the most, so these were left out: {list}\", { n: MAX, list: left.join(\", \") }) : dup ?"
   ]
  },
  {
   "key": "{n} lives left",
   "kind": "text",
   "uses": [
-   "more.js:364 = () => h(\"div\", { class: \"ru-survbar\", role: \"status\", \"aria-label\": tx(\"{n} lives left\", { n: lives }) },",
-   "more.js:374 ar.dataset.last = String(lives === 1); bar.setAttribute(\"aria-label\", tx(\"{n} lives left\", { n: lives })); return; }"
+   "more.js:367 = () => h(\"div\", { class: \"ru-survbar\", role: \"status\", \"aria-label\": tx(\"{n} lives left\", { n: lives }) },",
+   "more.js:377 ar.dataset.last = String(lives === 1); bar.setAttribute(\"aria-label\", tx(\"{n} lives left\", { n: lives })); return; }"
   ]
  },
  {
@@ -249,7 +249,7 @@
   "key": "{n} of us have ranked",
   "kind": "text",
   "uses": [
-   "more.js:1681 words = head + \"\\n\" + tx(\"{n} of us have ranked\", { n: d.count }) + (t.odd ? \"\\n\" + tx(\"Odd o"
+   "more.js:1684 words = head + \"\\n\" + tx(\"{n} of us have ranked\", { n: d.count }) + (t.odd ? \"\\n\" + tx(\"Odd o"
   ]
  },
  {
@@ -270,7 +270,7 @@
   "key": "{n} ranked",
   "kind": "text",
   "uses": [
-   "more.js:1714 system-ui, sans-serif\"; x.fillText(tx(\"The group's order\") + \" · \" + tx(\"{n} ranked\", { n: d.count }), 80, 285);"
+   "more.js:1717 system-ui, sans-serif\"; x.fillText(tx(\"The group's order\") + \" · \" + tx(\"{n} ranked\", { n: d.count }), 80, 285);"
   ]
  },
  {
@@ -285,7 +285,7 @@
   "key": "{n} right before the third miss",
   "kind": "text",
   "uses": [
-   "more.js:551 const inTime = surv ? tx(\"{n} right before the third miss\", { n: right }) : tx(\"{n} right in {s} second"
+   "more.js:554 const inTime = surv ? tx(\"{n} right before the third miss\", { n: right }) : tx(\"{n} right in {s} second"
   ]
  },
  {
@@ -313,7 +313,7 @@
   "key": "{n} right in {s} seconds",
   "kind": "text",
   "uses": [
-   "more.js:551 inTime = surv ? tx(\"{n} right before the third miss\", { n: right }) : tx(\"{n} right in {s} seconds\", { n: right, s: RUSH_TIME });"
+   "more.js:554 inTime = surv ? tx(\"{n} right before the third miss\", { n: right }) : tx(\"{n} right in {s} seconds\", { n: right, s: RUSH_TIME });"
   ]
  },
  {
@@ -336,14 +336,14 @@
   "key": "{n} to beat your best",
   "kind": "text",
   "uses": [
-   "more.js:420 ht <= 3 ? h(\"p\", { class: \"ru-survnote\", \"aria-live\": \"polite\", text: tx(\"{n} to beat your best\", { n: best0 - right }) }) :"
+   "more.js:423 ht <= 3 ? h(\"p\", { class: \"ru-survnote\", \"aria-live\": \"polite\", text: tx(\"{n} to beat your best\", { n: best0 - right }) }) :"
   ]
  },
  {
   "key": "{n} to go",
   "kind": "text",
   "uses": [
-   "more.js:1040 days}\", { days: plural(nextM, \"day\", \"days\") }) }), h(\"span\", { text: tx(\"{n} to go\", { n: toGo }) })),"
+   "more.js:1043 days}\", { days: plural(nextM, \"day\", \"days\") }) }), h(\"span\", { text: tx(\"{n} to go\", { n: toGo }) })),"
   ]
  },
  {
@@ -351,7 +351,7 @@
   "kind": "text",
   "uses": [
    "ui.js:3075 nd ? stand.label || stand.line : \"\", streakN >= 2 ? \"\\ud83d\\udd25 \" + tx(\"{n}-day streak\", { n: streakN }) : \"\"].filter(Boolean);",
-   "more.js:931 \"aria-label\": tx(\"{n}-day streak\", { n: s.n }) + \", \" + this.streakLine(), onc"
+   "more.js:934 \"aria-label\": tx(\"{n}-day streak\", { n: s.n }) + \", \" + this.streakLine(), onc"
   ]
  },
  {
@@ -365,21 +365,21 @@
   "key": "{n}% of the way",
   "kind": "text",
   "uses": [
-   "more.js:1041 h(\"div\", { class: \"bar\", role: \"img\", \"aria-label\": tx(\"{n}% of the way\", { n: pct }) }, h(\"i\", { style: \"width:\" + p"
+   "more.js:1044 h(\"div\", { class: \"bar\", role: \"img\", \"aria-label\": tx(\"{n}% of the way\", { n: pct }) }, h(\"i\", { style: \"width:\" + p"
   ]
  },
  {
   "key": "{n}% the same order",
   "kind": "text",
   "uses": [
-   "more.js:1628 { text: tx(\"You and {name}\", { name: r.name }) }), h(\"span\", { text: tx(\"{n}% the same order\", { n: t.twin.score }) })));"
+   "more.js:1631 { text: tx(\"You and {name}\", { name: r.name }) }), h(\"span\", { text: tx(\"{n}% the same order\", { n: t.twin.score }) })));"
   ]
  },
  {
   "key": "{n}% the same order as you",
   "kind": "text",
   "uses": [
-   "more.js:1627 : tx(\"Your twin\") }), h(\"span\", { text: r.name }), h(\"small\", { text: tx(\"{n}% the same order as you\", { n: t.twin.score }) }))"
+   "more.js:1630 : tx(\"Your twin\") }), h(\"span\", { text: r.name }), h(\"small\", { text: tx(\"{n}% the same order as you\", { n: t.twin.score }) }))"
   ]
  },
  {
@@ -414,15 +414,15 @@
   "key": "{name} got {n}",
   "kind": "text",
   "uses": [
-   "more.js:215 == given ? tx(\"A tie with {name} on {n}\", { name: name, n: given }) : tx(\"{name} got {n}\", { name: name, n: given });",
-   "more.js:417 & !marks.length ? h(\"div\", { class: \"ru-x-banner\", text: o.beatName ? tx(\"{name} got {n}\", { name: o.beatName, n: given }) : tx(\"Your"
+   "more.js:217 == given ? tx(\"A tie with {name} on {n}\", { name: name, n: given }) : tx(\"{name} got {n}\", { name: name, n: given });",
+   "more.js:420 th && !o.madeUp ? h(\"div\", { class: \"ru-x-banner\", text: o.beatName ? tx(\"{name} got {n}\", { name: o.beatName, n: given }) : tx(\"Your"
   ]
  },
  {
   "key": "{name} has ranked already, try {name} S",
   "kind": "text",
   "uses": [
-   "more.js:1590 if (got && got.error === \"taken\") { err.textContent = tx(\"{name} has ranked already, try {name} S\", { name: n }); return; }"
+   "more.js:1593 if (got && got.error === \"taken\") { err.textContent = tx(\"{name} has ranked already, try {name} S\", { name: n }); return; }"
   ]
  },
  {
@@ -436,7 +436,7 @@
   "key": "{name} is blocked",
   "kind": "text",
   "uses": [
-   "more.js:2205 this.say(tx(\"{name} is blocked\", { name: x.name }));"
+   "more.js:2208 this.say(tx(\"{name} is blocked\", { name: x.name }));"
   ]
  },
  {
@@ -457,14 +457,14 @@
   "key": "{name} started this",
   "kind": "text",
   "uses": [
-   "more.js:1577 (\"{name} started this, {n} have ranked\", { name: d.n, n: d.count }) : tx(\"{name} started this\", { name: d.n }) }),"
+   "more.js:1580 (\"{name} started this, {n} have ranked\", { name: d.n, n: d.count }) : tx(\"{name} started this\", { name: d.n }) }),"
   ]
  },
  {
   "key": "{name} started this, {n} have ranked",
   "kind": "text",
   "uses": [
-   "more.js:1577 again ? null : h(\"div\", { class: \"ru-x-banner\", text: d.count > 1 ? tx(\"{name} started this, {n} have ranked\", { name: d.n, n: d.count }) : tx(\"{name} sta"
+   "more.js:1580 again ? null : h(\"div\", { class: \"ru-x-banner\", text: d.count > 1 ? tx(\"{name} started this, {n} have ranked\", { name: d.n, n: d.count }) : tx(\"{name} sta"
   ]
  },
  {
@@ -501,7 +501,7 @@
   "key": "{name}'s order:",
   "kind": "text",
   "uses": [
-   "more.js:1305 h(\"p\", { class: \"ru-small\", text: name ? tx(\"{name}'s order:\", { name: name }) : tx(\"Their order:\") }),",
+   "more.js:1308 h(\"p\", { class: \"ru-small\", text: name ? tx(\"{name}'s order:\", { name: name }) : tx(\"Their order:\") }),",
    "party.js:76 class: \"ru-x-h\", text: me ? tx(\"Your {what}\", { what: list.what }) : tx(\"{name}'s order:\", { name: d.maker }) }),"
   ]
  },
@@ -509,7 +509,7 @@
   "key": "{names} ranked it",
   "kind": "text",
   "uses": [
-   "more.js:1641 h(\"p\", { class: \"ru-sub\", text: tx(\"{names} ranked it\", { names: names(who) }) }),"
+   "more.js:1644 h(\"p\", { class: \"ru-sub\", text: tx(\"{names} ranked it\", { names: names(who) }) }),"
   ]
  },
  {
@@ -523,8 +523,8 @@
   "key": "{people} ranked",
   "kind": "text",
   "uses": [
-   "more.js:1461 row.querySelector(\"small\").textContent = tx(\"{people} ranked\", { people: plural(d.count, \"person\", \"people",
-   "more.js:1576 pageHead(tx(\"{people} ranked\", { people: plural(d.count, \"person\", \"people"
+   "more.js:1464 row.querySelector(\"small\").textContent = tx(\"{people} ranked\", { people: plural(d.count, \"person\", \"people",
+   "more.js:1579 pageHead(tx(\"{people} ranked\", { people: plural(d.count, \"person\", \"people"
   ]
  },
  {
@@ -538,28 +538,28 @@
   "key": "{s} s",
   "kind": "text",
   "uses": [
-   "quiz.js:275 rue\" }), h(\"b\", { text: head }), ok && ms < 4000 ? h(\"small\", { text: tx(\"{s} s\", { s: I.dec1 ? I.dec1(Math.round(ms / 100) /"
+   "quiz.js:286 rue\" }), h(\"b\", { text: head }), ok && ms < 4000 ? h(\"small\", { text: tx(\"{s} s\", { s: I.dec1 ? I.dec1(Math.round(ms / 100) /"
   ]
  },
  {
   "key": "{s} s left",
   "kind": "text",
   "uses": [
-   "more.js:290 s: \"in\" }, h(\"b\", { text: tx(\"Paused\") }), h(\"p\", { class: \"t\", text: tx(\"{s} s left\", { s: Math.ceil(timeLeft() / 1000) }) }),"
+   "more.js:293 s: \"in\" }, h(\"b\", { text: tx(\"Paused\") }), h(\"p\", { class: \"t\", text: tx(\"{s} s left\", { s: Math.ceil(timeLeft() / 1000) }) }),"
   ]
  },
  {
   "key": "{s} seconds ahead of your best",
   "kind": "text",
   "uses": [
-   "more.js:472 ng(dt >= 0); g.hidden = false; g.setAttribute(\"aria-label\", dt >= 0 ? tx(\"{s} seconds ahead of your best\", { s: I.dec1(Math.round(dt * 10) / 10) }) :"
+   "more.js:475 ng(dt >= 0); g.hidden = false; g.setAttribute(\"aria-label\", dt >= 0 ? tx(\"{s} seconds ahead of your best\", { s: I.dec1(Math.round(dt * 10) / 10) }) :"
   ]
  },
  {
   "key": "{s} seconds behind your best",
   "kind": "text",
   "uses": [
-   "more.js:472 conds ahead of your best\", { s: I.dec1(Math.round(dt * 10) / 10) }) : tx(\"{s} seconds behind your best\", { s: I.dec1(Math.round(-dt * 10) / 10) }));"
+   "more.js:475 conds ahead of your best\", { s: I.dec1(Math.round(dt * 10) / 10) }) : tx(\"{s} seconds behind your best\", { s: I.dec1(Math.round(-dt * 10) / 10) }));"
   ]
  },
  {
@@ -610,8 +610,8 @@
   "key": "{x} is {n}",
   "kind": "text",
   "uses": [
-   "more.js:506 h(\"p\", { class: \"who\" }, tx(\"{x} is {n}\", { x: c.label, n: fmtv(c) }) + \" \\u00B7 \", h",
-   "more.js:506 x: c.label, n: fmtv(c) }) + \" \\u00B7 \", h(\"span\", { class: \"v\", text: tx(\"{x} is {n}\", { x: other.label, n: fmtv(other) }) })),"
+   "more.js:509 h(\"p\", { class: \"who\" }, tx(\"{x} is {n}\", { x: c.label, n: fmtv(c) }) + \" \\u00B7 \", h",
+   "more.js:509 x: c.label, n: fmtv(c) }) + \" \\u00B7 \", h(\"span\", { class: \"v\", text: tx(\"{x} is {n}\", { x: other.label, n: fmtv(other) }) })),"
   ]
  },
  {
@@ -639,15 +639,15 @@
   "key": "+{n} s",
   "kind": "text",
   "uses": [
-   "more.js:476 left += RUSH_BONUS * 1000; flash(\"ru-plus\", tx(\"+{n} s\", { n: RUSH_BONUS }));",
-   "more.js:479 buzz([12, 30, 18], \"success\"); this.say(tx(\"+{n} s\", { n: RUSH_BONUS }));"
+   "more.js:479 left += RUSH_BONUS * 1000; flash(\"ru-plus\", tx(\"+{n} s\", { n: RUSH_BONUS }));",
+   "more.js:482 buzz([12, 30, 18], \"success\"); this.say(tx(\"+{n} s\", { n: RUSH_BONUS }));"
   ]
  },
  {
   "key": "−{n} s",
   "kind": "text",
   "uses": [
-   "more.js:487 else { left -= RUSH_PENALTY * 1000; flash(\"ru-minus\", tx(\"−{n} s\", { n: RUSH_PENALTY })); }"
+   "more.js:490 else { left -= RUSH_PENALTY * 1000; flash(\"ru-minus\", tx(\"−{n} s\", { n: RUSH_PENALTY })); }"
   ]
  },
  {
@@ -661,7 +661,7 @@
   "key": "100 days, very few get here",
   "kind": "text",
   "uses": [
-   "more.js:776 ? tx(\"A whole month\") : n === 365 ? tx(\"A whole year\") : n === 100 ? tx(\"100 days, very few get here\") : tx(\"{days} in a row\", { days: plural(n, \""
+   "more.js:779 ? tx(\"A whole month\") : n === 365 ? tx(\"A whole year\") : n === 100 ? tx(\"100 days, very few get here\") : tx(\"{days} in a row\", { days: plural(n, \""
   ]
  },
  {
@@ -676,7 +676,7 @@
   "kind": "text",
   "uses": [
    "more.js:147 he higher one\")), step(2, tx(\"A wrong one costs 5 seconds\")), step(3, tx(\"3 right in a row adds 3 seconds\"))),",
-   "more.js:422 pan\", { text: tx(\"A wrong one costs 5 seconds\") }), h(\"span\", { text: tx(\"3 right in a row adds 3 seconds\") })) : null),"
+   "more.js:425 pan\", { text: tx(\"A wrong one costs 5 seconds\") }), h(\"span\", { text: tx(\"3 right in a row adds 3 seconds\") })) : null),"
   ]
  },
  {
@@ -690,7 +690,7 @@
   "key": "7 days makes it a habit",
   "kind": "text",
   "uses": [
-   "more.js:774 if (m.kind === \"first\") return tx(\"7 days makes it a habit\");"
+   "more.js:777 if (m.kind === \"first\") return tx(\"7 days makes it a habit\");"
   ]
  },
  {
@@ -704,30 +704,30 @@
   "key": "A barking dog",
   "kind": "text",
   "uses": [
-   "more.js:1334 p\"); }, get items() { return [tx(\"An alarm clock\"), tx(\"Cold water\"), tx(\"A barking dog\"), tx(\"A phone call\"), tx(\"Building work next"
+   "more.js:1337 p\"); }, get items() { return [tx(\"An alarm clock\"), tx(\"Cold water\"), tx(\"A barking dog\"), tx(\"A phone call\"), tx(\"Building work next"
   ]
  },
  {
   "key": "A freeze covered the day you missed",
   "kind": "text",
   "uses": [
-   "more.js:979 ? (n.days === 1 ? tx(\"A freeze covered the day you missed\") : tx(\"Freezes covered the {n} days you miss"
+   "more.js:982 ? (n.days === 1 ? tx(\"A freeze covered the day you missed\") : tx(\"Freezes covered the {n} days you miss"
   ]
  },
  {
   "key": "A freeze saved your streak",
   "kind": "text",
   "uses": [
-   "more.js:921 if (st === \"frozen\") return tx(\"A freeze saved your streak\");",
-   "more.js:994 this.say(frozen ? tx(\"A freeze saved your streak\") : (repair ? tx(\"Bring your {n}-day streak b"
+   "more.js:924 if (st === \"frozen\") return tx(\"A freeze saved your streak\");",
+   "more.js:997 this.say(frozen ? tx(\"A freeze saved your streak\") : (repair ? tx(\"Bring your {n}-day streak b"
   ]
  },
  {
   "key": "A friend",
   "kind": "text",
   "uses": [
-   "more.js:2219 h(\"span\", { class: \"tx\" }, h(\"b\", { text: b.name || tx(\"A friend\") })),",
-   "play.js:230 return { id: x.id, key: x.key, name: goodName(x.name) || tx(\"A friend\"), score: x.score, deck: deck, deckName: deck"
+   "more.js:2222 h(\"span\", { class: \"tx\" }, h(\"b\", { text: b.name || tx(\"A friend\") })),",
+   "play.js:238 return { id: x.id, key: x.key, name: goodName(x.name) || tx(\"A friend\"), score: x.score, deck: deck, deckName: deck"
   ]
  },
  {
@@ -756,14 +756,14 @@
   "key": "A missed flight",
   "kind": "text",
   "uses": [
-   "more.js:1335 turn [tx(\"Rain every day\"), tx(\"Lost luggage\"), tx(\"Food poisoning\"), tx(\"A missed flight\"), tx(\"Sunburn\")]; } }"
+   "more.js:1338 turn [tx(\"Rain every day\"), tx(\"Lost luggage\"), tx(\"Food poisoning\"), tx(\"A missed flight\"), tx(\"Sunburn\")]; } }"
   ]
  },
  {
   "key": "A party",
   "kind": "text",
   "uses": [
-   "more.js:1233 ays to spend a weekend\"); }, get items() { return [tx(\"Sleeping in\"), tx(\"A party\"), tx(\"Sport\"), tx(\"Films and series\"), tx(\"S"
+   "more.js:1236 ays to spend a weekend\"); }, get items() { return [tx(\"Sleeping in\"), tx(\"A party\"), tx(\"Sport\"), tx(\"Films and series\"), tx(\"S"
   ]
  },
  {
@@ -784,14 +784,14 @@
   "key": "A phone call",
   "kind": "text",
   "uses": [
-   "more.js:1334 return [tx(\"An alarm clock\"), tx(\"Cold water\"), tx(\"A barking dog\"), tx(\"A phone call\"), tx(\"Building work next door\")]; } },"
+   "more.js:1337 return [tx(\"An alarm clock\"), tx(\"Cold water\"), tx(\"A barking dog\"), tx(\"A phone call\"), tx(\"Building work next door\")]; } },"
   ]
  },
  {
   "key": "A quick game keeps your {n}-day streak going",
   "kind": "text",
   "uses": [
-   "more.js:737 is waiting\", { n: \"%n\" }), tx(\"One game makes it {n}\", { n: \"%m\" }), tx(\"A quick game keeps your {n}-day streak going\", { n: \"%n\" })], start: [tx(\"Today's puzzle i"
+   "more.js:740 is waiting\", { n: \"%n\" }), tx(\"One game makes it {n}\", { n: \"%m\" }), tx(\"A quick game keeps your {n}-day streak going\", { n: \"%n\" })], start: [tx(\"Today's puzzle i"
   ]
  },
  {
@@ -806,14 +806,14 @@
   "key": "A tie with {name} on {n}",
   "kind": "text",
   "uses": [
-   "more.js:215 ou beat {name}'s {n}!\", { name: name, n: given }) : score === given ? tx(\"A tie with {name} on {n}\", { name: name, n: given }) : tx(\"{name} got"
+   "more.js:217 ou beat {name}'s {n}!\", { name: name, n: given }) : score === given ? tx(\"A tie with {name} on {n}\", { name: name, n: given }) : tx(\"{name} got"
   ]
  },
  {
   "key": "A tie with your friend on {n}",
   "kind": "text",
   "uses": [
-   "more.js:216 ? tx(\"You beat your friend's {n}!\", { n: given }) : score === given ? tx(\"A tie with your friend on {n}\", { n: given }) : tx(\"Your friend got {n}\", {"
+   "more.js:218 ? tx(\"You beat your friend's {n}!\", { n: given }) : score === given ? tx(\"A tie with your friend on {n}\", { n: given }) : tx(\"Your friend got {n}\", {"
   ]
  },
  {
@@ -827,21 +827,21 @@
   "key": "A whole month",
   "kind": "text",
   "uses": [
-   "more.js:776 if (m.milestone) return n === 7 ? tx(\"A whole week\") : n === 30 ? tx(\"A whole month\") : n === 365 ? tx(\"A whole year\") : n === 10"
+   "more.js:779 if (m.milestone) return n === 7 ? tx(\"A whole week\") : n === 30 ? tx(\"A whole month\") : n === 365 ? tx(\"A whole year\") : n === 10"
   ]
  },
  {
   "key": "A whole week",
   "kind": "text",
   "uses": [
-   "more.js:776 if (m.milestone) return n === 7 ? tx(\"A whole week\") : n === 30 ? tx(\"A whole month\") : n === 36"
+   "more.js:779 if (m.milestone) return n === 7 ? tx(\"A whole week\") : n === 30 ? tx(\"A whole month\") : n === 36"
   ]
  },
  {
   "key": "A whole year",
   "kind": "text",
   "uses": [
-   "more.js:776 7 ? tx(\"A whole week\") : n === 30 ? tx(\"A whole month\") : n === 365 ? tx(\"A whole year\") : n === 100 ? tx(\"100 days, very few get he"
+   "more.js:779 7 ? tx(\"A whole week\") : n === 30 ? tx(\"A whole month\") : n === 365 ? tx(\"A whole year\") : n === 100 ? tx(\"100 days, very few get he"
   ]
  },
  {
@@ -849,7 +849,7 @@
   "kind": "text",
   "uses": [
    "more.js:147 ide ? tx(\"Click the higher one\") : tx(\"Tap the higher one\")), step(2, tx(\"A wrong one costs 5 seconds\")), step(3, tx(\"3 right in a row adds 3 secon",
-   "more.js:422 p\", { class: \"ru-x-rules\", \"aria-live\": \"polite\" }, h(\"span\", { text: tx(\"A wrong one costs 5 seconds\") }), h(\"span\", { text: tx(\"3 right in a row"
+   "more.js:425 p\", { class: \"ru-x-rules\", \"aria-live\": \"polite\" }, h(\"span\", { text: tx(\"A wrong one costs 5 seconds\") }), h(\"span\", { text: tx(\"3 right in a row"
   ]
  },
  {
@@ -877,7 +877,7 @@
   "key": "About freezes",
   "kind": "text",
   "uses": [
-   "more.js:1018 \"ru-qbtn\", type: \"button\", \"data-act\": \"freeze-rules\", \"aria-label\": tx(\"About freezes\"), \"aria-expanded\": \"false\", \"aria-controls\":"
+   "more.js:1021 \"ru-qbtn\", type: \"button\", \"data-act\": \"freeze-rules\", \"aria-label\": tx(\"About freezes\"), \"aria-expanded\": \"false\", \"aria-controls\":"
   ]
  },
  {
@@ -892,36 +892,36 @@
   "key": "Accept",
   "kind": "text",
   "uses": [
-   "more.js:2010 h(\"button\", { type: \"button\", \"data-act\": \"cookies-yes\", text: tx(\"Accept\"), onclick: () => this.setCookies(true) }))))",
-   "more.js:2082 u-btn ru-btn-primary\", type: \"button\", \"data-act\": \"terms-yes\", text: tx(\"Accept\"), onclick: yes }));"
+   "more.js:2013 h(\"button\", { type: \"button\", \"data-act\": \"cookies-yes\", text: tx(\"Accept\"), onclick: () => this.setCookies(true) }))))",
+   "more.js:2085 u-btn ru-btn-primary\", type: \"button\", \"data-act\": \"terms-yes\", text: tx(\"Accept\"), onclick: yes }));"
   ]
  },
  {
   "key": "Account",
   "kind": "text",
   "uses": [
-   "more.js:2150 return out.concat([label(tx(\"Account\")), h(\"div\", { class: \"ru-card ru-rows\" },"
+   "more.js:2153 return out.concat([label(tx(\"Account\")), h(\"div\", { class: \"ru-card ru-rows\" },"
   ]
  },
  {
   "key": "Action",
   "kind": "text",
   "uses": [
-   "more.js:1325 eturn tx(\"Best kind of film\"); }, get items() { return [tx(\"Comedy\"), tx(\"Action\"), tx(\"Horror\"), tx(\"Romance\"), tx(\"Thriller\""
+   "more.js:1328 eturn tx(\"Best kind of film\"); }, get items() { return [tx(\"Comedy\"), tx(\"Action\"), tx(\"Horror\"), tx(\"Romance\"), tx(\"Thriller\""
   ]
  },
  {
   "key": "Add",
   "kind": "text",
   "uses": [
-   "more.js:1495 const addBtn = h(\"button\", { class: \"ru-btn\", type: \"button\", text: tx(\"Add\"), \"data-act\": \"add\", onclick: () => { take(a"
+   "more.js:1498 const addBtn = h(\"button\", { class: \"ru-btn\", type: \"button\", text: tx(\"Add\"), \"data-act\": \"add\", onclick: () => { take(a"
   ]
  },
  {
   "key": "Add {n} more to rank",
   "kind": "text",
   "uses": [
-   "more.js:1532 = !d.q.trim() ? tx(\"Write the debate first\") : d.items.length < MIN ? tx(\"Add {n} more to rank\", { n: MIN - d.items.length }) : \"\";"
+   "more.js:1535 = !d.q.trim() ? tx(\"Write the debate first\") : d.items.length < MIN ? tx(\"Add {n} more to rank\", { n: MIN - d.items.length }) : \"\";"
   ]
  },
  {
@@ -935,7 +935,7 @@
   "key": "Add another",
   "kind": "text",
   "uses": [
-   "more.js:1502 er = full ? tx(\"That's {n}, the most\", { n: MAX }) : d.items.length ? tx(\"Add another\") : tx(\"Type one\");"
+   "more.js:1505 er = full ? tx(\"That's {n}, the most\", { n: MAX }) : d.items.length ? tx(\"Add another\") : tx(\"Type one\");"
   ]
  },
  {
@@ -949,15 +949,15 @@
   "key": "Add Skala to your home screen first",
   "kind": "text",
   "uses": [
-   "more.js:1103 \"tx\" }, h(\"b\", { text: tx(\"Evening reminder\") }), h(\"small\", { text: tx(\"Add Skala to your home screen first\") })));"
+   "more.js:1106 \"tx\" }, h(\"b\", { text: tx(\"Evening reminder\") }), h(\"small\", { text: tx(\"Add Skala to your home screen first\") })));"
   ]
  },
  {
   "key": "Add your name first",
   "kind": "text",
   "uses": [
-   "more.js:1554 if (!n) { err.textContent = tx(\"Add your name first\"); name.focus(); return; }",
-   "more.js:1585 if (!n) { err.textContent = tx(\"Add your name first\"); name.focus(); return; }"
+   "more.js:1557 if (!n) { err.textContent = tx(\"Add your name first\"); name.focus(); return; }",
+   "more.js:1588 if (!n) { err.textContent = tx(\"Add your name first\"); name.focus(); return; }"
   ]
  },
  {
@@ -979,7 +979,7 @@
   "key": "All but one agree",
   "kind": "text",
   "uses": [
-   "more.js:1630 \"all\" }, h(\"b\", { text: t.all.but === null ? tx(\"Everyone agrees\") : tx(\"All but one agree\") }), h(\"span\", { text: agree(d, t) })));"
+   "more.js:1633 \"all\" }, h(\"b\", { text: t.all.but === null ? tx(\"Everyone agrees\") : tx(\"All but one agree\") }), h(\"span\", { text: agree(d, t) })));"
   ]
  },
  {
@@ -993,8 +993,8 @@
   "key": "All topics",
   "kind": "text",
   "uses": [
-   "play.js:290 ction\", { class: \"ru-shelfsec\", \"data-shelf\": \"topics\", \"aria-label\": tx(\"All topics\") },",
-   "play.js:291 h(\"div\", { class: \"ru-lbl\" }, h(\"h2\", { text: tx(\"All topics\") }), h(\"i\", { \"aria-hidden\": \"true\" }),"
+   "play.js:298 ction\", { class: \"ru-shelfsec\", \"data-shelf\": \"topics\", \"aria-label\": tx(\"All topics\") },",
+   "play.js:299 h(\"div\", { class: \"ru-lbl\" }, h(\"h2\", { text: tx(\"All topics\") }), h(\"i\", { \"aria-hidden\": \"true\" }),"
   ]
  },
  {
@@ -1009,14 +1009,14 @@
   "key": "Always being late",
   "kind": "text",
   "uses": [
-   "more.js:1331 Most annoying habit\"); }, get items() { return [tx(\"Chewing loudly\"), tx(\"Always being late\"), tx(\"Phone at the table\"), tx(\"Dishes left"
+   "more.js:1334 Most annoying habit\"); }, get items() { return [tx(\"Chewing loudly\"), tx(\"Always being late\"), tx(\"Phone at the table\"), tx(\"Dishes left"
   ]
  },
  {
   "key": "An alarm clock",
   "kind": "text",
   "uses": [
-   "more.js:1334 get q() { return tx(\"Worst way to wake up\"); }, get items() { return [tx(\"An alarm clock\"), tx(\"Cold water\"), tx(\"A barking dog\"), tx("
+   "more.js:1337 get q() { return tx(\"Worst way to wake up\"); }, get items() { return [tx(\"An alarm clock\"), tx(\"Cold water\"), tx(\"A barking dog\"), tx("
   ]
  },
  {
@@ -1030,8 +1030,8 @@
   "key": "Around 8 pm, if you haven't played that day",
   "kind": "text",
   "uses": [
-   "more.js:1098 \"tx\" }, h(\"b\", { text: tx(\"Evening reminder\") }), h(\"small\", { text: tx(\"Around 8 pm, if you haven't played that day\") })), h(\"span\", { class: \"knob\", \"aria-hidde",
-   "more.js:1108 \"tx\" }, h(\"b\", { text: tx(\"Evening reminder\") }), h(\"small\", { text: tx(\"Around 8 pm, if you haven't played that day\") })), h(\"span\", { class: \"knob\", \"aria-hidde"
+   "more.js:1101 \"tx\" }, h(\"b\", { text: tx(\"Evening reminder\") }), h(\"small\", { text: tx(\"Around 8 pm, if you haven't played that day\") })), h(\"span\", { class: \"knob\", \"aria-hidde",
+   "more.js:1111 \"tx\" }, h(\"b\", { text: tx(\"Evening reminder\") }), h(\"small\", { text: tx(\"Around 8 pm, if you haven't played that day\") })), h(\"span\", { class: \"knob\", \"aria-hidde"
   ]
  },
  {
@@ -1046,7 +1046,7 @@
   "key": "Autumn",
   "kind": "text",
   "uses": [
-   "more.js:1319 ); }, get items() { return [tx(\"Summer\"), tx(\"Winter\"), tx(\"Spring\"), tx(\"Autumn\")]; } },"
+   "more.js:1322 ); }, get items() { return [tx(\"Summer\"), tx(\"Winter\"), tx(\"Spring\"), tx(\"Autumn\")]; } },"
   ]
  },
  {
@@ -1090,22 +1090,22 @@
   "key": "Beach",
   "kind": "text",
   "uses": [
-   "more.js:1232 ) { return tx(\"favourite kinds of holiday\"); }, get items() { return [tx(\"Beach\"), tx(\"Mountains\"), tx(\"City break\"), tx(\"Roa"
+   "more.js:1235 ) { return tx(\"favourite kinds of holiday\"); }, get items() { return [tx(\"Beach\"), tx(\"Mountains\"), tx(\"City break\"), tx(\"Roa"
   ]
  },
  {
   "key": "Beat it",
   "kind": "text",
   "uses": [
-   "play.js:179 a-act\": \"beat-it\", onclick: (e) => this.beatIt(c, e.currentTarget) }, tx(\"Beat it\")));",
-   "play.js:254 eat\", type: \"button\", \"data-act\": \"beat-it\", onclick: () => c.go() }, tx(\"Beat it\")))),"
+   "play.js:187 a-act\": \"beat-it\", onclick: (e) => this.beatIt(c, e.currentTarget) }, tx(\"Beat it\")));",
+   "play.js:262 eat\", type: \"button\", \"data-act\": \"beat-it\", onclick: () => c.go() }, tx(\"Beat it\")))),"
   ]
  },
  {
   "key": "Being invisible",
   "kind": "text",
   "uses": [
-   "more.js:1234 n tx(\"favourite superpowers\"); }, get items() { return [tx(\"Flying\"), tx(\"Being invisible\"), tx(\"Reading minds\"), tx(\"Teleporting\"), tx"
+   "more.js:1237 n tx(\"favourite superpowers\"); }, get items() { return [tx(\"Flying\"), tx(\"Being invisible\"), tx(\"Reading minds\"), tx(\"Teleporting\"), tx"
   ]
  },
  {
@@ -1152,49 +1152,49 @@
   "key": "Best breakfast",
   "kind": "text",
   "uses": [
-   "more.js:1326 { id: \"breakfast\", get q() { return tx(\"Best breakfast\"); }, get items() { return [tx(\"Eggs\"), tx(\"P"
+   "more.js:1329 { id: \"breakfast\", get q() { return tx(\"Best breakfast\"); }, get items() { return [tx(\"Eggs\"), tx(\"P"
   ]
  },
  {
   "key": "Best day of the week",
   "kind": "text",
   "uses": [
-   "more.js:1324 { id: \"day\", get q() { return tx(\"Best day of the week\"); }, get items() { return [tx(\"Friday\"), tx("
+   "more.js:1327 { id: \"day\", get q() { return tx(\"Best day of the week\"); }, get items() { return [tx(\"Friday\"), tx("
   ]
  },
  {
   "key": "Best Friends character",
   "kind": "text",
   "uses": [
-   "more.js:1318 { id: \"friends\", get q() { return tx(\"Best Friends character\"); }, items: [\"Rachel\", \"Monica\", \"Phoebe\", \""
+   "more.js:1321 { id: \"friends\", get q() { return tx(\"Best Friends character\"); }, items: [\"Rachel\", \"Monica\", \"Phoebe\", \""
   ]
  },
  {
   "key": "Best ice cream flavour",
   "kind": "text",
   "uses": [
-   "more.js:1323 { id: \"icecream\", get q() { return tx(\"Best ice cream flavour\"); }, get items() { return [tx(\"Chocolate\"),"
+   "more.js:1326 { id: \"icecream\", get q() { return tx(\"Best ice cream flavour\"); }, get items() { return [tx(\"Chocolate\"),"
   ]
  },
  {
   "key": "Best kind of film",
   "kind": "text",
   "uses": [
-   "more.js:1325 { id: \"film\", get q() { return tx(\"Best kind of film\"); }, get items() { return [tx(\"Comedy\"), tx("
+   "more.js:1328 { id: \"film\", get q() { return tx(\"Best kind of film\"); }, get items() { return [tx(\"Comedy\"), tx("
   ]
  },
  {
   "key": "Best pizza place in town",
   "kind": "text",
   "uses": [
-   "more.js:1338 \"), tx(\"Which film tonight?\"), tx(\"Where should we go on the trip?\"), tx(\"Best pizza place in town\")];"
+   "more.js:1341 \"), tx(\"Which film tonight?\"), tx(\"Where should we go on the trip?\"), tx(\"Best pizza place in town\")];"
   ]
  },
  {
   "key": "Best pizza topping",
   "kind": "text",
   "uses": [
-   "more.js:1321 { id: \"pizza\", get q() { return tx(\"Best pizza topping\"); }, get items() { return [tx(\"Extra cheese\""
+   "more.js:1324 { id: \"pizza\", get q() { return tx(\"Best pizza topping\"); }, get items() { return [tx(\"Extra cheese\""
   ]
  },
  {
@@ -1208,7 +1208,7 @@
   "key": "Best run {n}",
   "kind": "text",
   "uses": [
-   "quiz.js:310 our best is {n}\", { n: Math.max(best0, right) }) : \"\", bestRun >= 3 ? tx(\"Best run {n}\", { n: bestRun }) : \"\"].filter(Boolean).join("
+   "quiz.js:321 our best is {n}\", { n: Math.max(best0, right) }) : \"\", bestRun >= 3 ? tx(\"Best run {n}\", { n: bestRun }) : \"\"].filter(Boolean).join("
   ]
  },
  {
@@ -1223,21 +1223,21 @@
   "key": "Best season",
   "kind": "text",
   "uses": [
-   "more.js:1319 { id: \"season\", get q() { return tx(\"Best season\"); }, get items() { return [tx(\"Summer\"), tx("
+   "more.js:1322 { id: \"season\", get q() { return tx(\"Best season\"); }, get items() { return [tx(\"Summer\"), tx("
   ]
  },
  {
   "key": "Best snack at 2 am",
   "kind": "text",
   "uses": [
-   "more.js:1332 { id: \"latenight\", get q() { return tx(\"Best snack at 2 am\"); }, get items() { return [tx(\"Instant noodl"
+   "more.js:1335 { id: \"latenight\", get q() { return tx(\"Best snack at 2 am\"); }, get items() { return [tx(\"Instant noodl"
   ]
  },
  {
   "key": "Best way to travel",
   "kind": "text",
   "uses": [
-   "more.js:1320 { id: \"travel\", get q() { return tx(\"Best way to travel\"); }, get items() { return [tx(\"Train\"), tx(\""
+   "more.js:1323 { id: \"travel\", get q() { return tx(\"Best way to travel\"); }, get items() { return [tx(\"Train\"), tx(\""
   ]
  },
  {
@@ -1267,14 +1267,14 @@
   "key": "Bike",
   "kind": "text",
   "uses": [
-   "more.js:1320 ms() { return [tx(\"Train\"), tx(\"Flight\"), tx(\"Road trip\"), tx(\"Bus\"), tx(\"Bike\")]; } },"
+   "more.js:1323 ms() { return [tx(\"Train\"), tx(\"Flight\"), tx(\"Road trip\"), tx(\"Bus\"), tx(\"Bike\")]; } },"
   ]
  },
  {
   "key": "Biryani",
   "kind": "text",
   "uses": [
-   "more.js:1231 { return tx(\"favourite foods\"); }, get items() { return [tx(\"Pizza\"), tx(\"Biryani\"), tx(\"Sushi\"), tx(\"Ice cream\"), tx(\"Tacos\")]"
+   "more.js:1234 { return tx(\"favourite foods\"); }, get items() { return [tx(\"Pizza\"), tx(\"Biryani\"), tx(\"Sushi\"), tx(\"Ice cream\"), tx(\"Tacos\")]"
   ]
  },
  {
@@ -1288,22 +1288,22 @@
   "key": "Block",
   "kind": "text",
   "uses": [
-   "more.js:2179 lass: \"ru-link ru-report\", type: \"button\", \"data-act\": \"block\", text: tx(\"Block\"), onclick: () => this.blockPick(ps, after) }",
-   "more.js:2192 ru-btn ru-btn-danger\", type: \"button\", \"data-act\": \"block-yes\", text: tx(\"Block\") });"
+   "more.js:2182 lass: \"ru-link ru-report\", type: \"button\", \"data-act\": \"block\", text: tx(\"Block\"), onclick: () => this.blockPick(ps, after) }",
+   "more.js:2195 ru-btn ru-btn-danger\", type: \"button\", \"data-act\": \"block-yes\", text: tx(\"Block\") });"
   ]
  },
  {
   "key": "Block {name}?",
   "kind": "text",
   "uses": [
-   "more.js:2195 h(\"h3\", { id: \"ru-blk-q\", text: tx(\"Block {name}?\", { name: x.name }) }),"
+   "more.js:2198 h(\"h3\", { id: \"ru-blk-q\", text: tx(\"Block {name}?\", { name: x.name }) }),"
   ]
  },
  {
   "key": "Block a player",
   "kind": "text",
   "uses": [
-   "more.js:2186 h(\"h3\", { id: \"ru-blk-title\", text: tx(\"Block a player\") }),"
+   "more.js:2189 h(\"h3\", { id: \"ru-blk-title\", text: tx(\"Block a player\") }),"
   ]
  },
  {
@@ -1311,7 +1311,7 @@
   "kind": "text",
   "uses": [
    "ui.js:1391 this.cloud && this.blockedPage ? row(\"blocked\", tx(\"Blocked players\"), null, () => this.blockedPage(from)) : null",
-   "more.js:2213 this.page(\"blocked\", \"you\", [pageHead(tx(\"Blocked players\"), back), box]);"
+   "more.js:2216 this.page(\"blocked\", \"you\", [pageHead(tx(\"Blocked players\"), back), box]);"
   ]
  },
  {
@@ -1346,16 +1346,16 @@
   "key": "Bring it back",
   "kind": "text",
   "uses": [
-   "more.js:991 ata-act\": \"moment-continue\", text: frozen ? tx(\"Continue\") : repair ? tx(\"Bring it back\") : tx(\"Play\"), onclick: (e) => { e.stopPropa",
-   "more.js:1028 primary\", type: \"button\", \"data-act\": \"streak-play\", text: s.repair ? tx(\"Bring it back\") : tx(\"Play now\"), onclick: () => this.playN"
+   "more.js:994 ata-act\": \"moment-continue\", text: frozen ? tx(\"Continue\") : repair ? tx(\"Bring it back\") : tx(\"Play\"), onclick: (e) => { e.stopPropa",
+   "more.js:1031 primary\", type: \"button\", \"data-act\": \"streak-play\", text: s.repair ? tx(\"Bring it back\") : tx(\"Play now\"), onclick: () => this.playN"
   ]
  },
  {
   "key": "Bring your {n}-day streak back",
   "kind": "text",
   "uses": [
-   "more.js:985 xt: frozen ? tx(\"Your {n}-day streak is safe\", { n: n.n }) : repair ? tx(\"Bring your {n}-day streak back\", { n: n.n }) : tx(\"Your streak ended\") }),",
-   "more.js:994 this.say(frozen ? tx(\"A freeze saved your streak\") : (repair ? tx(\"Bring your {n}-day streak back\", { n: n.n }) : tx(\"Your streak ended\")) + \","
+   "more.js:988 xt: frozen ? tx(\"Your {n}-day streak is safe\", { n: n.n }) : repair ? tx(\"Bring your {n}-day streak back\", { n: n.n }) : tx(\"Your streak ended\") }),",
+   "more.js:997 this.say(frozen ? tx(\"A freeze saved your streak\") : (repair ? tx(\"Bring your {n}-day streak back\", { n: n.n }) : tx(\"Your streak ended\")) + \","
   ]
  },
  {
@@ -1377,14 +1377,14 @@
   "key": "Building work next door",
   "kind": "text",
   "uses": [
-   "more.js:1334 m clock\"), tx(\"Cold water\"), tx(\"A barking dog\"), tx(\"A phone call\"), tx(\"Building work next door\")]; } },"
+   "more.js:1337 m clock\"), tx(\"Cold water\"), tx(\"A barking dog\"), tx(\"A phone call\"), tx(\"Building work next door\")]; } },"
   ]
  },
  {
   "key": "Bus",
   "kind": "text",
   "uses": [
-   "more.js:1320 }, get items() { return [tx(\"Train\"), tx(\"Flight\"), tx(\"Road trip\"), tx(\"Bus\"), tx(\"Bike\")]; } },"
+   "more.js:1323 }, get items() { return [tx(\"Train\"), tx(\"Flight\"), tx(\"Road trip\"), tx(\"Bus\"), tx(\"Bike\")]; } },"
   ]
  },
  {
@@ -1498,21 +1498,21 @@
   "kind": "text",
   "uses": [
    "ui.js:1502 on\", { class: \"ru-btn\", type: \"button\", \"data-act\": \"reset-no\", text: tx(\"Cancel\") });",
-   "more.js:2168 h(\"button\", { class: \"ru-btn ru-btn-plain\", type: \"button\", text: tx(\"Cancel\"), onclick: () => close() })));"
+   "more.js:2171 h(\"button\", { class: \"ru-btn ru-btn-plain\", type: \"button\", text: tx(\"Cancel\"), onclick: () => close() })));"
   ]
  },
  {
   "key": "Cat",
   "kind": "text",
   "uses": [
-   "more.js:1235 () { return tx(\"favourite pets\"); }, get items() { return [tx(\"Dog\"), tx(\"Cat\"), tx(\"Fish\"), tx(\"Rabbit\"), tx(\"Parrot\")]; }"
+   "more.js:1238 () { return tx(\"favourite pets\"); }, get items() { return [tx(\"Dog\"), tx(\"Cat\"), tx(\"Fish\"), tx(\"Rabbit\"), tx(\"Parrot\")]; }"
   ]
  },
  {
   "key": "Categories",
   "kind": "text",
   "uses": [
-   "play.js:404 h(\"div\", { class: \"ru-lbl\" }, h(\"h2\", { text: tx(\"Categories\") }), h(\"i\", { \"aria-hidden\": \"true\" })),"
+   "play.js:412 h(\"div\", { class: \"ru-lbl\" }, h(\"h2\", { text: tx(\"Categories\") }), h(\"i\", { \"aria-hidden\": \"true\" })),"
   ]
  },
  {
@@ -1528,7 +1528,7 @@
   "kind": "plural",
   "uses": [
    "ui.js:1489 h(\"p\", { text: tx(\"{cats}, {n} tiles\", { cats: plural(this.decks.length, \"category\", \"categories\"), n: I.num(tiles)",
-   "play.js:348 h\", autocomplete: \"off\", placeholder: tx(\"Search {cats}\", { cats: T._.plural(this.decks.length, \"category\", \"categories\") }), \"aria-label\":"
+   "play.js:356 h\", autocomplete: \"off\", placeholder: tx(\"Search {cats}\", { cats: T._.plural(this.decks.length, \"category\", \"categories\") }), \"aria-label\":"
   ]
  },
  {
@@ -1542,8 +1542,8 @@
   "key": "Cereal",
   "kind": "text",
   "uses": [
-   "more.js:1326 est breakfast\"); }, get items() { return [tx(\"Eggs\"), tx(\"Pancakes\"), tx(\"Cereal\"), tx(\"Toast\"), tx(\"Fruit\")]; } }",
-   "more.js:1332 }, get items() { return [tx(\"Instant noodles\"), tx(\"Leftover pizza\"), tx(\"Cereal\"), tx(\"Chocolate\"), tx(\"Toast\")]; } },"
+   "more.js:1329 est breakfast\"); }, get items() { return [tx(\"Eggs\"), tx(\"Pancakes\"), tx(\"Cereal\"), tx(\"Toast\"), tx(\"Fruit\")]; } }",
+   "more.js:1335 }, get items() { return [tx(\"Instant noodles\"), tx(\"Leftover pizza\"), tx(\"Cereal\"), tx(\"Chocolate\"), tx(\"Toast\")]; } },"
   ]
  },
  {
@@ -1565,21 +1565,21 @@
   "key": "Change it",
   "kind": "text",
   "uses": [
-   "more.js:1277 tton\", { class: \"ru-btn\", type: \"button\", \"data-act\": \"change\", text: tx(\"Change it\"), onclick: () => this.knowMe(list.id) }))"
+   "more.js:1280 tton\", { class: \"ru-btn\", type: \"button\", \"data-act\": \"change\", text: tx(\"Change it\"), onclick: () => this.knowMe(list.id) }))"
   ]
  },
  {
   "key": "Change my order",
   "kind": "text",
   "uses": [
-   "more.js:1651 ton\", { class: \"ru-link\", type: \"button\", \"data-act\": \"change\", text: tx(\"Change my order\"), onclick: () => this.settleRankIt(code, d,"
+   "more.js:1654 ton\", { class: \"ru-link\", type: \"button\", \"data-act\": \"change\", text: tx(\"Change my order\"), onclick: () => this.settleRankIt(code, d,"
   ]
  },
  {
   "key": "Change the list",
   "kind": "text",
   "uses": [
-   "more.js:1548 { class: \"ru-link\", type: \"button\", \"data-act\": \"change-list\", text: tx(\"Change the list\"), onclick: () => this.settleWrite({ q: d.q,"
+   "more.js:1551 { class: \"ru-link\", type: \"button\", \"data-act\": \"change-list\", text: tx(\"Change the list\"), onclick: () => this.settleWrite({ q: d.q,"
   ]
  },
  {
@@ -1594,15 +1594,15 @@
   "key": "Chewing loudly",
   "kind": "text",
   "uses": [
-   "more.js:1331 get q() { return tx(\"Most annoying habit\"); }, get items() { return [tx(\"Chewing loudly\"), tx(\"Always being late\"), tx(\"Phone at the"
+   "more.js:1334 get q() { return tx(\"Most annoying habit\"); }, get items() { return [tx(\"Chewing loudly\"), tx(\"Always being late\"), tx(\"Phone at the"
   ]
  },
  {
   "key": "Chocolate",
   "kind": "text",
   "uses": [
-   "more.js:1323 t q() { return tx(\"Best ice cream flavour\"); }, get items() { return [tx(\"Chocolate\"), tx(\"Vanilla\"), tx(\"Strawberry\"), tx(\"Pista",
-   "more.js:1332 { return [tx(\"Instant noodles\"), tx(\"Leftover pizza\"), tx(\"Cereal\"), tx(\"Chocolate\"), tx(\"Toast\")]; } },"
+   "more.js:1326 t q() { return tx(\"Best ice cream flavour\"); }, get items() { return [tx(\"Chocolate\"), tx(\"Vanilla\"), tx(\"Strawberry\"), tx(\"Pista",
+   "more.js:1335 { return [tx(\"Instant noodles\"), tx(\"Leftover pizza\"), tx(\"Cereal\"), tx(\"Chocolate\"), tx(\"Toast\")]; } },"
   ]
  },
  {
@@ -1616,7 +1616,7 @@
   "key": "City break",
   "kind": "text",
   "uses": [
-   "more.js:1232 of holiday\"); }, get items() { return [tx(\"Beach\"), tx(\"Mountains\"), tx(\"City break\"), tx(\"Road trip\"), tx(\"Staying home\")]; } },"
+   "more.js:1235 of holiday\"); }, get items() { return [tx(\"Beach\"), tx(\"Mountains\"), tx(\"City break\"), tx(\"Road trip\"), tx(\"Staying home\")]; } },"
   ]
  },
  {
@@ -1630,7 +1630,7 @@
   "key": "Cleaning the bathroom",
   "kind": "text",
   "uses": [
-   "more.js:1322 items() { return [tx(\"Washing dishes\"), tx(\"Laundry\"), tx(\"Ironing\"), tx(\"Cleaning the bathroom\"), tx(\"Making the bed\")]; } },"
+   "more.js:1325 items() { return [tx(\"Washing dishes\"), tx(\"Laundry\"), tx(\"Ironing\"), tx(\"Cleaning the bathroom\"), tx(\"Making the bed\")]; } },"
   ]
  },
  {
@@ -1674,14 +1674,14 @@
   "key": "Coffee",
   "kind": "text",
   "uses": [
-   "more.js:1236 get what() { return tx(\"favourite drinks\"); }, get items() { return [tx(\"Coffee\"), tx(\"Tea\"), tx(\"Juice\"), tx(\"Fizzy drinks\")"
+   "more.js:1239 get what() { return tx(\"favourite drinks\"); }, get items() { return [tx(\"Coffee\"), tx(\"Tea\"), tx(\"Juice\"), tx(\"Fizzy drinks\")"
   ]
  },
  {
   "key": "Cold water",
   "kind": "text",
   "uses": [
-   "more.js:1334 orst way to wake up\"); }, get items() { return [tx(\"An alarm clock\"), tx(\"Cold water\"), tx(\"A barking dog\"), tx(\"A phone call\"), t"
+   "more.js:1337 orst way to wake up\"); }, get items() { return [tx(\"An alarm clock\"), tx(\"Cold water\"), tx(\"A barking dog\"), tx(\"A phone call\"), t"
   ]
  },
  {
@@ -1695,14 +1695,14 @@
   "key": "Come back tomorrow to make it {n}",
   "kind": "text",
   "uses": [
-   "more.js:779 return tx(\"Come back tomorrow to make it {n}\", { n: n + 1 });"
+   "more.js:782 return tx(\"Come back tomorrow to make it {n}\", { n: n + 1 });"
   ]
  },
  {
   "key": "Comedy",
   "kind": "text",
   "uses": [
-   "more.js:1325 \", get q() { return tx(\"Best kind of film\"); }, get items() { return [tx(\"Comedy\"), tx(\"Action\"), tx(\"Horror\"), tx(\"Romance\"),"
+   "more.js:1328 \", get q() { return tx(\"Best kind of film\"); }, get items() { return [tx(\"Comedy\"), tx(\"Action\"), tx(\"Horror\"), tx(\"Romance\"),"
   ]
  },
  {
@@ -1717,7 +1717,7 @@
   "key": "Continue with Google",
   "kind": "text",
   "uses": [
-   "more.js:2125 } }, h(\"span\", { class: \"g\", \"aria-hidden\": \"true\" }), tx(\"Continue with Google\")));"
+   "more.js:2128 } }, h(\"span\", { class: \"g\", \"aria-hidden\": \"true\" }), tx(\"Continue with Google\")));"
   ]
  },
  {
@@ -1725,7 +1725,7 @@
   "kind": "text",
   "uses": [
    "ui.js:1384 this.counting ? sw(\"cookies\", tx(\"Cookies\"), null, this.counting(), () => { const on =",
-   "more.js:2006 .append(h(\"div\", { class: \"ru-consent\", role: \"dialog\", \"aria-label\": tx(\"Cookies\") },"
+   "more.js:2009 .append(h(\"div\", { class: \"ru-consent\", role: \"dialog\", \"aria-label\": tx(\"Cookies\") },"
   ]
  },
  {
@@ -1801,16 +1801,16 @@
   "key": "day streak|day streak",
   "kind": "plural-word",
   "uses": [
-   "more.js:798 \"{n} day streak!\", { n: m.to }) : m.best ? tx(\"Longest streak yet\") : tnw(m.to, \"day streak\", \"day streak\");",
-   "more.js:858 x.font = \"800 88px Rubik, system-ui, sans-serif\"; x.fillText(tnw(n, \"day streak\", \"day streak\"), 540, 1540);"
+   "more.js:801 \"{n} day streak!\", { n: m.to }) : m.best ? tx(\"Longest streak yet\") : tnw(m.to, \"day streak\", \"day streak\");",
+   "more.js:861 x.font = \"800 88px Rubik, system-ui, sans-serif\"; x.fillText(tnw(n, \"day streak\", \"day streak\"), 540, 1540);"
   ]
  },
  {
   "key": "day|days",
   "kind": "plural",
   "uses": [
-   "more.js:775 games\"), n: m.oldN }) : tx(\"New streak, your best is {days}\", { days: plural(m.prevBest, \"day\", \"days\") });",
-   "more.js:776 0 ? tx(\"100 days, very few get here\") : tx(\"{days} in a row\", { days: plural(n, \"day\", \"days\") });"
+   "more.js:778 games\"), n: m.oldN }) : tx(\"New streak, your best is {days}\", { days: plural(m.prevBest, \"day\", \"days\") });",
+   "more.js:779 0 ? tx(\"100 days, very few get here\") : tx(\"{days} in a row\", { days: plural(n, \"day\", \"days\") });"
   ]
  },
  {
@@ -1832,8 +1832,8 @@
   "key": "Delete my account",
   "kind": "text",
   "uses": [
-   "more.js:2152 row(\"delete-account\", tx(\"Delete my account\"), tx(\"This device keeps its progress\"), () =",
-   "more.js:2229 u-btn ru-btn-danger\", type: \"button\", \"data-act\": \"delete-yes\", text: tx(\"Delete my account\") });"
+   "more.js:2155 row(\"delete-account\", tx(\"Delete my account\"), tx(\"This device keeps its progress\"), () =",
+   "more.js:2232 u-btn ru-btn-danger\", type: \"button\", \"data-act\": \"delete-yes\", text: tx(\"Delete my account\") });"
   ]
  },
  {
@@ -1847,7 +1847,7 @@
   "key": "Delete your account?",
   "kind": "text",
   "uses": [
-   "more.js:2233 h(\"h3\", { id: \"ru-del-title\", text: tx(\"Delete your account?\") }),"
+   "more.js:2236 h(\"h3\", { id: \"ru-del-title\", text: tx(\"Delete your account?\") }),"
   ]
  },
  {
@@ -1876,14 +1876,14 @@
   "key": "Dishes left in the sink",
   "kind": "text",
   "uses": [
-   "more.js:1331 \"Chewing loudly\"), tx(\"Always being late\"), tx(\"Phone at the table\"), tx(\"Dishes left in the sink\"), tx(\"Replying with just k\")]; } },"
+   "more.js:1334 \"Chewing loudly\"), tx(\"Always being late\"), tx(\"Phone at the table\"), tx(\"Dishes left in the sink\"), tx(\"Replying with just k\")]; } },"
   ]
  },
  {
   "key": "Dog",
   "kind": "text",
   "uses": [
-   "more.js:1235 }, get what() { return tx(\"favourite pets\"); }, get items() { return [tx(\"Dog\"), tx(\"Cat\"), tx(\"Fish\"), tx(\"Rabbit\"), tx(\"P"
+   "more.js:1238 }, get what() { return tx(\"favourite pets\"); }, get items() { return [tx(\"Dog\"), tx(\"Cat\"), tx(\"Fish\"), tx(\"Rabbit\"), tx(\"P"
   ]
  },
  {
@@ -1897,22 +1897,22 @@
   "key": "Done",
   "kind": "text",
   "uses": [
-   "more.js:1249 btn ru-btn-primary\", type: \"button\", \"data-act\": \"knowme-next\", text: tx(\"Done\"), disabled: true, onclick: () => {",
-   "more.js:1551 s: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"done\", text: tx(\"Done\"), onclick: async (e) => {"
+   "more.js:1252 btn ru-btn-primary\", type: \"button\", \"data-act\": \"knowme-next\", text: tx(\"Done\"), disabled: true, onclick: () => {",
+   "more.js:1554 s: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"done\", text: tx(\"Done\"), onclick: async (e) => {"
   ]
  },
  {
   "key": "Done for today",
   "kind": "text",
   "uses": [
-   "more.js:919 if (st === \"lit\") return tx(\"Done for today\");"
+   "more.js:922 if (st === \"lit\") return tx(\"Done for today\");"
   ]
  },
  {
   "key": "Done: see my score",
   "kind": "text",
   "uses": [
-   "more.js:1284 s: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"done\", text: tx(\"Done: see my score\"), disabled: true,",
+   "more.js:1287 s: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"done\", text: tx(\"Done: see my score\"), disabled: true,",
    "party.js:94 u-btn ru-btn-primary\", type: \"button\", \"data-act\": \"quiz-done\", text: tx(\"Done: see my score\"), disabled: true, onclick: async () => {"
   ]
  },
@@ -1920,7 +1920,7 @@
   "key": "Done: see the group's order",
   "kind": "text",
   "uses": [
-   "more.js:1582 pe: \"button\", \"data-act\": \"done\", text: again ? tx(\"Save my order\") : tx(\"Done: see the group's order\"), onclick: async (e) => {"
+   "more.js:1585 pe: \"button\", \"data-act\": \"done\", text: again ? tx(\"Save my order\") : tx(\"Done: see the group's order\"), onclick: async (e) => {"
   ]
  },
  {
@@ -1964,7 +1964,7 @@
   "key": "Drinks",
   "kind": "text",
   "uses": [
-   "more.js:1236 { id: \"drink\", get name() { return tx(\"Drinks\"); }, get what() { return tx(\"favourite drink"
+   "more.js:1239 { id: \"drink\", get name() { return tx(\"Drinks\"); }, get what() { return tx(\"favourite drink"
   ]
  },
  {
@@ -2007,14 +2007,14 @@
   "key": "Eggs",
   "kind": "text",
   "uses": [
-   "more.js:1326 ast\", get q() { return tx(\"Best breakfast\"); }, get items() { return [tx(\"Eggs\"), tx(\"Pancakes\"), tx(\"Cereal\"), tx(\"Toast\"),"
+   "more.js:1329 ast\", get q() { return tx(\"Best breakfast\"); }, get items() { return [tx(\"Eggs\"), tx(\"Pancakes\"), tx(\"Cereal\"), tx(\"Toast\"),"
   ]
  },
  {
   "key": "Eight tiles today, can you get them all?",
   "kind": "text",
   "uses": [
-   "more.js:737 start: [tx(\"Today's puzzle is waiting\"), tx(\"One quick game today?\"), tx(\"Eight tiles today, can you get them all?\")] } }), { headers: { \"Content-Type\": \"applic"
+   "more.js:740 start: [tx(\"Today's puzzle is waiting\"), tx(\"One quick game today?\"), tx(\"Eight tiles today, can you get them all?\")] } }), { headers: { \"Content-Type\": \"applic"
   ]
  },
  {
@@ -2043,29 +2043,29 @@
   "key": "Evening reminder",
   "kind": "text",
   "uses": [
-   "more.js:1098 h(\"span\", { class: \"tx\" }, h(\"b\", { text: tx(\"Evening reminder\") }), h(\"small\", { text: tx(\"Around 8 pm, if",
-   "more.js:1103 ta-act\": \"reminder-info\" }, h(\"span\", { class: \"tx\" }, h(\"b\", { text: tx(\"Evening reminder\") }), h(\"small\", { text: tx(\"Add Skala to you"
+   "more.js:1101 h(\"span\", { class: \"tx\" }, h(\"b\", { text: tx(\"Evening reminder\") }), h(\"small\", { text: tx(\"Around 8 pm, if",
+   "more.js:1106 ta-act\": \"reminder-info\" }, h(\"span\", { class: \"tx\" }, h(\"b\", { text: tx(\"Evening reminder\") }), h(\"small\", { text: tx(\"Add Skala to you"
   ]
  },
  {
   "key": "Evening reminder off",
   "kind": "text",
   "uses": [
-   "more.js:1133 this.say(tx(\"Evening reminder off\"));"
+   "more.js:1136 this.say(tx(\"Evening reminder off\"));"
   ]
  },
  {
   "key": "Evening reminder on",
   "kind": "text",
   "uses": [
-   "more.js:1125 if (ok) { this.st.set(\"reminder\", true); this.say(tx(\"Evening reminder on\")); }"
+   "more.js:1128 if (ok) { this.st.set(\"reminder\", true); this.say(tx(\"Evening reminder on\")); }"
   ]
  },
  {
   "key": "Every 7 days you earn a freeze for a day you miss",
   "kind": "text",
   "uses": [
-   "more.js:1016 h(\"p\", { text: tx(\"Every 7 days you earn a freeze for a day you miss\") }),"
+   "more.js:1019 h(\"p\", { text: tx(\"Every 7 days you earn a freeze for a day you miss\") }),"
   ]
  },
  {
@@ -2100,28 +2100,28 @@
   "key": "Everyone agrees",
   "kind": "text",
   "uses": [
-   "more.js:1630 -call all\", \"data-call\": \"all\" }, h(\"b\", { text: t.all.but === null ? tx(\"Everyone agrees\") : tx(\"All but one agree\") }), h(\"span\", { t"
+   "more.js:1633 -call all\", \"data-call\": \"all\" }, h(\"b\", { text: t.all.but === null ? tx(\"Everyone agrees\") : tx(\"All but one agree\") }), h(\"span\", { t"
   ]
  },
  {
   "key": "Everyone but {name} put {item} first",
   "kind": "text",
   "uses": [
-   "more.js:1389 me && !me ? tx(\"Everyone but you put {item} first\", { item: item }) : tx(\"Everyone but {name} put {item} first\", { name: who.me ? me : who.name, item: item"
+   "more.js:1392 me && !me ? tx(\"Everyone but you put {item} first\", { item: item }) : tx(\"Everyone but {name} put {item} first\", { name: who.me ? me : who.name, item: item"
   ]
  },
  {
   "key": "Everyone but you put {item} first",
   "kind": "text",
   "uses": [
-   "more.js:1389 return who.me && !me ? tx(\"Everyone but you put {item} first\", { item: item }) : tx(\"Everyone but {name} p"
+   "more.js:1392 return who.me && !me ? tx(\"Everyone but you put {item} first\", { item: item }) : tx(\"Everyone but {name} p"
   ]
  },
  {
   "key": "Everyone put {item} first",
   "kind": "text",
   "uses": [
-   "more.js:1387 if (t.all.but === null) return tx(\"Everyone put {item} first\", { item: item });"
+   "more.js:1390 if (t.all.but === null) return tx(\"Everyone put {item} first\", { item: item });"
   ]
  },
  {
@@ -2135,7 +2135,7 @@
   "key": "Everyone's order",
   "kind": "text",
   "uses": [
-   "more.js:1634 st all = h(\"details\", { class: \"ru-allorders\" }, h(\"summary\", { text: tx(\"Everyone's order\") }),"
+   "more.js:1637 st all = h(\"details\", { class: \"ru-allorders\" }, h(\"summary\", { text: tx(\"Everyone's order\") }),"
   ]
  },
  {
@@ -2157,7 +2157,7 @@
   "key": "Extra cheese",
   "kind": "text",
   "uses": [
-   "more.js:1321 , get q() { return tx(\"Best pizza topping\"); }, get items() { return [tx(\"Extra cheese\"), tx(\"Mushroom\"), tx(\"Pepperoni\"), tx(\"Olive"
+   "more.js:1324 , get q() { return tx(\"Best pizza topping\"); }, get items() { return [tx(\"Extra cheese\"), tx(\"Mushroom\"), tx(\"Pepperoni\"), tx(\"Olive"
   ]
  },
  {
@@ -2179,42 +2179,42 @@
   "key": "favourite drinks",
   "kind": "text",
   "uses": [
-   "more.js:1236 id: \"drink\", get name() { return tx(\"Drinks\"); }, get what() { return tx(\"favourite drinks\"); }, get items() { return [tx(\"Coffee\"), tx("
+   "more.js:1239 id: \"drink\", get name() { return tx(\"Drinks\"); }, get what() { return tx(\"favourite drinks\"); }, get items() { return [tx(\"Coffee\"), tx("
   ]
  },
  {
   "key": "favourite foods",
   "kind": "text",
   "uses": [
-   "more.js:1231 { id: \"food\", get name() { return tx(\"Foods\"); }, get what() { return tx(\"favourite foods\"); }, get items() { return [tx(\"Pizza\"), tx(\""
+   "more.js:1234 { id: \"food\", get name() { return tx(\"Foods\"); }, get what() { return tx(\"favourite foods\"); }, get items() { return [tx(\"Pizza\"), tx(\""
   ]
  },
  {
   "key": "favourite kinds of holiday",
   "kind": "text",
   "uses": [
-   "more.js:1232 d: \"trip\", get name() { return tx(\"Holidays\"); }, get what() { return tx(\"favourite kinds of holiday\"); }, get items() { return [tx(\"Beach\"), tx(\""
+   "more.js:1235 d: \"trip\", get name() { return tx(\"Holidays\"); }, get what() { return tx(\"favourite kinds of holiday\"); }, get items() { return [tx(\"Beach\"), tx(\""
   ]
  },
  {
   "key": "favourite pets",
   "kind": "text",
   "uses": [
-   "more.js:1235 { id: \"pet\", get name() { return tx(\"Pets\"); }, get what() { return tx(\"favourite pets\"); }, get items() { return [tx(\"Dog\"), tx(\"Ca"
+   "more.js:1238 { id: \"pet\", get name() { return tx(\"Pets\"); }, get what() { return tx(\"favourite pets\"); }, get items() { return [tx(\"Dog\"), tx(\"Ca"
   ]
  },
  {
   "key": "favourite superpowers",
   "kind": "text",
   "uses": [
-   "more.js:1234 power\", get name() { return tx(\"Superpowers\"); }, get what() { return tx(\"favourite superpowers\"); }, get items() { return [tx(\"Flying\"), tx("
+   "more.js:1237 power\", get name() { return tx(\"Superpowers\"); }, get what() { return tx(\"favourite superpowers\"); }, get items() { return [tx(\"Flying\"), tx("
   ]
  },
  {
   "key": "favourite ways to spend a weekend",
   "kind": "text",
   "uses": [
-   "more.js:1233 \"weekend\", get name() { return tx(\"Weekends\"); }, get what() { return tx(\"favourite ways to spend a weekend\"); }, get items() { return [tx(\"Sleeping in\")"
+   "more.js:1236 \"weekend\", get name() { return tx(\"Weekends\"); }, get what() { return tx(\"favourite ways to spend a weekend\"); }, get items() { return [tx(\"Sleeping in\")"
   ]
  },
  {
@@ -2271,22 +2271,22 @@
   "key": "Films and series",
   "kind": "text",
   "uses": [
-   "more.js:1233 get items() { return [tx(\"Sleeping in\"), tx(\"A party\"), tx(\"Sport\"), tx(\"Films and series\"), tx(\"Seeing family\")]; } },"
+   "more.js:1236 get items() { return [tx(\"Sleeping in\"), tx(\"A party\"), tx(\"Sport\"), tx(\"Films and series\"), tx(\"Seeing family\")]; } },"
   ]
  },
  {
   "key": "Finish {games} today to bring back your {n}-day streak",
   "kind": "text",
   "uses": [
-   "more.js:775 if (m.kind === \"restart\") return m.repair ? tx(\"Finish {games} today to bring back your {n}-day streak\", { games: plural(m.repair, \"more game\", \"mor",
-   "more.js:918 if (s.repair) return tx(\"Finish {games} today to bring back your {n}-day streak\", { games: plural(REPAIR_GAMES - s.repair.gam"
+   "more.js:778 if (m.kind === \"restart\") return m.repair ? tx(\"Finish {games} today to bring back your {n}-day streak\", { games: plural(m.repair, \"more game\", \"mor",
+   "more.js:921 if (s.repair) return tx(\"Finish {games} today to bring back your {n}-day streak\", { games: plural(REPAIR_GAMES - s.repair.gam"
   ]
  },
  {
   "key": "Finish {n} games today to bring it back",
   "kind": "text",
   "uses": [
-   "more.js:987 repair ? h(\"p\", { class: \"sub\", text: tx(\"Finish {n} games today to bring it back\", { n: REPAIR_GAMES }) }) : null,"
+   "more.js:990 repair ? h(\"p\", { class: \"sub\", text: tx(\"Finish {n} games today to bring it back\", { n: REPAIR_GAMES }) }) : null,"
   ]
  },
  {
@@ -2315,14 +2315,14 @@
   "key": "First thing to save in a fire",
   "kind": "text",
   "uses": [
-   "more.js:1333 { id: \"fire\", get q() { return tx(\"First thing to save in a fire\"); }, get items() { return [tx(\"My phone\"), t"
+   "more.js:1336 { id: \"fire\", get q() { return tx(\"First thing to save in a fire\"); }, get items() { return [tx(\"My phone\"), t"
   ]
  },
  {
   "key": "Fish",
   "kind": "text",
   "uses": [
-   "more.js:1235 tx(\"favourite pets\"); }, get items() { return [tx(\"Dog\"), tx(\"Cat\"), tx(\"Fish\"), tx(\"Rabbit\"), tx(\"Parrot\")]; } },"
+   "more.js:1238 tx(\"favourite pets\"); }, get items() { return [tx(\"Dog\"), tx(\"Cat\"), tx(\"Fish\"), tx(\"Rabbit\"), tx(\"Parrot\")]; } },"
   ]
  },
  {
@@ -2336,21 +2336,21 @@
   "key": "Fizzy drinks",
   "kind": "text",
   "uses": [
-   "more.js:1236 nks\"); }, get items() { return [tx(\"Coffee\"), tx(\"Tea\"), tx(\"Juice\"), tx(\"Fizzy drinks\"), tx(\"Water\")]; } }"
+   "more.js:1239 nks\"); }, get items() { return [tx(\"Coffee\"), tx(\"Tea\"), tx(\"Juice\"), tx(\"Fizzy drinks\"), tx(\"Water\")]; } }"
   ]
  },
  {
   "key": "Flight",
   "kind": "text",
   "uses": [
-   "more.js:1320 eturn tx(\"Best way to travel\"); }, get items() { return [tx(\"Train\"), tx(\"Flight\"), tx(\"Road trip\"), tx(\"Bus\"), tx(\"Bike\")]; }"
+   "more.js:1323 eturn tx(\"Best way to travel\"); }, get items() { return [tx(\"Train\"), tx(\"Flight\"), tx(\"Road trip\"), tx(\"Bus\"), tx(\"Bike\")]; }"
   ]
  },
  {
   "key": "Flying",
   "kind": "text",
   "uses": [
-   "more.js:1234 what() { return tx(\"favourite superpowers\"); }, get items() { return [tx(\"Flying\"), tx(\"Being invisible\"), tx(\"Reading minds\")"
+   "more.js:1237 what() { return tx(\"favourite superpowers\"); }, get items() { return [tx(\"Flying\"), tx(\"Being invisible\"), tx(\"Reading minds\")"
   ]
  },
  {
@@ -2378,14 +2378,14 @@
   "key": "Food poisoning",
   "kind": "text",
   "uses": [
-   "more.js:1335 ); }, get items() { return [tx(\"Rain every day\"), tx(\"Lost luggage\"), tx(\"Food poisoning\"), tx(\"A missed flight\"), tx(\"Sunburn\")]; } }"
+   "more.js:1338 ); }, get items() { return [tx(\"Rain every day\"), tx(\"Lost luggage\"), tx(\"Food poisoning\"), tx(\"A missed flight\"), tx(\"Sunburn\")]; } }"
   ]
  },
  {
   "key": "Foods",
   "kind": "text",
   "uses": [
-   "more.js:1231 { id: \"food\", get name() { return tx(\"Foods\"); }, get what() { return tx(\"favourite foods"
+   "more.js:1234 { id: \"food\", get name() { return tx(\"Foods\"); }, get what() { return tx(\"favourite foods"
   ]
  },
  {
@@ -2400,21 +2400,21 @@
   "key": "freeze|freezes",
   "kind": "plural",
   "uses": [
-   "more.js:988 h(\"p\", { class: \"sub\", text: n.left ? tx(\"{freezes} left\", { freezes: plural(n.left, \"freeze\", \"freezes\") }) : tx(\"No freezes left\") }"
+   "more.js:991 h(\"p\", { class: \"sub\", text: n.left ? tx(\"{freezes} left\", { freezes: plural(n.left, \"freeze\", \"freezes\") }) : tx(\"No freezes left\") }"
   ]
  },
  {
   "key": "Freezes covered the {n} days you missed",
   "kind": "text",
   "uses": [
-   "more.js:979 ? (n.days === 1 ? tx(\"A freeze covered the day you missed\") : tx(\"Freezes covered the {n} days you missed\", { n: n.days }))"
+   "more.js:982 ? (n.days === 1 ? tx(\"A freeze covered the day you missed\") : tx(\"Freezes covered the {n} days you missed\", { n: n.days }))"
   ]
  },
  {
   "key": "Friday",
   "kind": "text",
   "uses": [
-   "more.js:1324 get q() { return tx(\"Best day of the week\"); }, get items() { return [tx(\"Friday\"), tx(\"Saturday\"), tx(\"Sunday\"), tx(\"Monday\")"
+   "more.js:1327 get q() { return tx(\"Best day of the week\"); }, get items() { return [tx(\"Friday\"), tx(\"Saturday\"), tx(\"Sunday\"), tx(\"Monday\")"
   ]
  },
  {
@@ -2436,21 +2436,21 @@
   "kind": "text",
   "uses": [
    "ui.js:720 this.friends ? tab(\"friends\", tx(\"Friends\"), PATH.friends, () => this.friends()) : null",
-   "more.js:1178 { class: \"ru-top ru-ftop\" }, h(\"h1\", { class: \"ru-page-title\", text: tx(\"Friends\") }),"
+   "more.js:1181 { class: \"ru-top ru-ftop\" }, h(\"h1\", { class: \"ru-page-title\", text: tx(\"Friends\") }),"
   ]
  },
  {
   "key": "Friends you've played with can see if you played today's puzzle",
   "kind": "text",
   "uses": [
-   "more.js:2102 y on this device\"), tx(\"Plays and shares are counted with no names\"), tx(\"Friends you've played with can see if you played today's puzzle\"), tx(\"In a game with friends, your first nam"
+   "more.js:2105 y on this device\"), tx(\"Plays and shares are counted with no names\"), tx(\"Friends you've played with can see if you played today's puzzle\"), tx(\"In a game with friends, your first nam"
   ]
  },
  {
   "key": "Fruit",
   "kind": "text",
   "uses": [
-   "more.js:1326 ms() { return [tx(\"Eggs\"), tx(\"Pancakes\"), tx(\"Cereal\"), tx(\"Toast\"), tx(\"Fruit\")]; } }"
+   "more.js:1329 ms() { return [tx(\"Eggs\"), tx(\"Pancakes\"), tx(\"Cereal\"), tx(\"Toast\"), tx(\"Fruit\")]; } }"
   ]
  },
  {
@@ -2465,7 +2465,7 @@
   "kind": "plural-word",
   "uses": [
    "ui.js:1317 h(\"div\", { class: \"ru-ystats\" }, stat(s.games, tnw(s.games, \"game played\", \"games played\")), stat(s.tiles, tnw(s.tiles, \"",
-   "more.js:889 [[String(w.games), tnw(w.games, \"game played\", \"games played\")], [pct, tx(\"placed right\")], ["
+   "more.js:892 [[String(w.games), tnw(w.games, \"game played\", \"games played\")], [pct, tx(\"placed right\")], ["
   ]
  },
  {
@@ -2473,7 +2473,7 @@
   "kind": "plural",
   "uses": [
    "ui.js:1998 h(\"span\", { class: \"v\" }, bigNums(plural(w.games, \"game\", \"games\") + (w.pct === null ? \"\" : \"",
-   "more.js:873 on {name}: {games}, {pct} placed right\", { name: this.o.title, games: plural(w.games, \"game\", \"games\"), pct: pct });"
+   "more.js:876 on {name}: {games}, {pct} placed right\", { name: this.o.title, games: plural(w.games, \"game\", \"games\"), pct: pct });"
   ]
  },
  {
@@ -2510,7 +2510,7 @@
   "key": "Go on",
   "kind": "text",
   "uses": [
-   "more.js:291 \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"resume\", text: tx(\"Go on\"), onclick: () => { card.remove(); paused = f"
+   "more.js:294 \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"resume\", text: tx(\"Go on\"), onclick: () => { card.remove(); paused = f"
   ]
  },
  {
@@ -2580,6 +2580,14 @@
   ]
  },
  {
+  "key": "High score {n}",
+  "kind": "text",
+  "uses": [
+   "more.js:216 ore === given ? tx(\"You matched the high score, {n}\", { n: given }) : tx(\"High score {n}\", { n: given });",
+   "play.js:186 h(\"div\", { class: \"tx\" }, h(\"b\", { text: c.madeUp ? tx(\"High score {n}\", { n: c.score }) : tx(\"{name} got {n}\", { na"
+  ]
+ },
+ {
   "key": "High@@volume",
   "kind": "text",
   "uses": [
@@ -2590,7 +2598,7 @@
   "key": "Higher",
   "kind": "text",
   "uses": [
-   "more.js:418 : \"ru-x-q\" }, h(\"h1\", { text: T._.sayLines(deck.id).q || (deck.top || tx(\"Higher\")) + \"?\" }),",
+   "more.js:421 : \"ru-x-q\" }, h(\"h1\", { text: T._.sayLines(deck.id).q || (deck.top || tx(\"Higher\")) + \"?\" }),",
    "quiz.js:54 const thanLine = (d, r) => { const t = say(d).than || ((d.top || tx(\"Higher\")) + \" \" + tx(\"than\"));"
   ]
  },
@@ -2635,7 +2643,7 @@
   "key": "Holidays",
   "kind": "text",
   "uses": [
-   "more.js:1232 { id: \"trip\", get name() { return tx(\"Holidays\"); }, get what() { return tx(\"favourite kinds"
+   "more.js:1235 { id: \"trip\", get name() { return tx(\"Holidays\"); }, get what() { return tx(\"favourite kinds"
   ]
  },
  {
@@ -2650,7 +2658,7 @@
   "key": "Horror",
   "kind": "text",
   "uses": [
-   "more.js:1325 kind of film\"); }, get items() { return [tx(\"Comedy\"), tx(\"Action\"), tx(\"Horror\"), tx(\"Romance\"), tx(\"Thriller\")]; } },"
+   "more.js:1328 kind of film\"); }, get items() { return [tx(\"Comedy\"), tx(\"Action\"), tx(\"Horror\"), tx(\"Romance\"), tx(\"Thriller\")]; } },"
   ]
  },
  {
@@ -2946,7 +2954,7 @@
   "key": "How well do you know {name}?",
   "kind": "text",
   "uses": [
-   "more.js:1288 h(\"div\", { class: \"ru-x-banner\", text: name ? tx(\"How well do you know {name}?\", { name: name }) : tx(\"How well do you know",
+   "more.js:1291 h(\"div\", { class: \"ru-x-banner\", text: name ? tx(\"How well do you know {name}?\", { name: name }) : tx(\"How well do you know",
    "party.js:111 h(\"div\", { class: \"ru-x-banner\", text: tx(\"How well do you know {name}?\", { name: d.maker }) }),"
   ]
  },
@@ -2962,7 +2970,7 @@
   "key": "How well do you know me? Rank my {what}",
   "kind": "text",
   "uses": [
-   "more.js:1270 const text = tx(\"How well do you know me? Rank my {what}\", { what: list.what });",
+   "more.js:1273 const text = tx(\"How well do you know me? Rank my {what}\", { what: list.what });",
    "party.js:66 ink = this.linkWith({ quiz: d.code, n: d.maker, w: list.id }), text = tx(\"How well do you know me? Rank my {what}\", { what: list.what });"
   ]
  },
@@ -2970,14 +2978,14 @@
   "key": "How well do you know your friend?",
   "kind": "text",
   "uses": [
-   "more.js:1288 r\", text: name ? tx(\"How well do you know {name}?\", { name: name }) : tx(\"How well do you know your friend?\") }),"
+   "more.js:1291 r\", text: name ? tx(\"How well do you know {name}?\", { name: name }) : tx(\"How well do you know your friend?\") }),"
   ]
  },
  {
   "key": "How well do your friends know you?",
   "kind": "text",
   "uses": [
-   "more.js:1257 h(\"h2\", { class: \"ru-x-h\", text: tx(\"How well do your friends know you?\") }),"
+   "more.js:1260 h(\"h2\", { class: \"ru-x-h\", text: tx(\"How well do your friends know you?\") }),"
   ]
  },
  {
@@ -2991,14 +2999,14 @@
   "key": "I forgot",
   "kind": "text",
   "uses": [
-   "more.js:1330 ) { return [tx(\"My alarm didn't go off\"), tx(\"Traffic was terrible\"), tx(\"I forgot\"), tx(\"I was on my way\"), tx(\"My phone died\")"
+   "more.js:1333 ) { return [tx(\"My alarm didn't go off\"), tx(\"Traffic was terrible\"), tx(\"I forgot\"), tx(\"I was on my way\"), tx(\"My phone died\")"
   ]
  },
  {
   "key": "I got {a} of {b} on {name}'s {what}",
   "kind": "text",
   "uses": [
-   "more.js:1299 const text = name ? tx(\"I got {a} of {b} on {name}'s {what}\", { a: right, b: truth.length, name: name, wh",
+   "more.js:1302 const text = name ? tx(\"I got {a} of {b} on {name}'s {what}\", { a: right, b: truth.length, name: name, wh",
    "party.js:71 const told = tx(\"I got {a} of {b} on {name}'s {what}\", { a: right, b: most, name: d.maker, what: l"
   ]
  },
@@ -3006,35 +3014,35 @@
   "key": "I got {a} of {b} on your {what}",
   "kind": "text",
   "uses": [
-   "more.js:1299 what}\", { a: right, b: truth.length, name: name, what: list.what }) : tx(\"I got {a} of {b} on your {what}\", { a: right, b: truth.length, what: list.wha"
+   "more.js:1302 what}\", { a: right, b: truth.length, name: name, what: list.what }) : tx(\"I got {a} of {b} on your {what}\", { a: right, b: truth.length, what: list.wha"
   ]
  },
  {
   "key": "I was on my way",
   "kind": "text",
   "uses": [
-   "more.js:1330 My alarm didn't go off\"), tx(\"Traffic was terrible\"), tx(\"I forgot\"), tx(\"I was on my way\"), tx(\"My phone died\")]; } },"
+   "more.js:1333 My alarm didn't go off\"), tx(\"Traffic was terrible\"), tx(\"I forgot\"), tx(\"I was on my way\"), tx(\"My phone died\")]; } },"
   ]
  },
  {
   "key": "I've ranked it, your turn",
   "kind": "text",
   "uses": [
-   "more.js:1675 if (what === \"debate\") words = head + \"\\n\" + tx(\"I've ranked it, your turn\");"
+   "more.js:1678 if (what === \"debate\") words = head + \"\\n\" + tx(\"I've ranked it, your turn\");"
   ]
  },
  {
   "key": "Ice cream",
   "kind": "text",
   "uses": [
-   "more.js:1231 \"); }, get items() { return [tx(\"Pizza\"), tx(\"Biryani\"), tx(\"Sushi\"), tx(\"Ice cream\"), tx(\"Tacos\")]; } },"
+   "more.js:1234 \"); }, get items() { return [tx(\"Pizza\"), tx(\"Biryani\"), tx(\"Sushi\"), tx(\"Ice cream\"), tx(\"Tacos\")]; } },"
   ]
  },
  {
   "key": "Ideas",
   "kind": "text",
   "uses": [
-   "more.js:1523 h(\"div\", { class: \"ru-swipe\", role: \"group\", \"aria-label\": tx(\"Ideas\") }, ideas().map((x) => h(\"button\", { class:"
+   "more.js:1526 h(\"div\", { class: \"ru-swipe\", role: \"group\", \"aria-label\": tx(\"Ideas\") }, ideas().map((x) => h(\"button\", { class:"
   ]
  },
  {
@@ -3048,7 +3056,7 @@
   "key": "In {s} seconds",
   "kind": "text",
   "uses": [
-   "more.js:548 n: bestRun }) : \"\"].filter(Boolean).join(\" \\u00B7 \") || (surv ? \"\" : tx(\"In {s} seconds\", { s: RUSH_TIME }));"
+   "more.js:551 n: bestRun }) : \"\"].filter(Boolean).join(\" \\u00B7 \") || (surv ? \"\" : tx(\"In {s} seconds\", { s: RUSH_TIME }));"
   ]
  },
  {
@@ -3069,7 +3077,7 @@
   "key": "In a game with friends, your first name and score are shared with them and deleted after 7 days",
   "kind": "text",
   "uses": [
-   "more.js:2102 x(\"Friends you've played with can see if you played today's puzzle\"), tx(\"In a game with friends, your first name and score are shared with them and deleted after 7 days\"), tx(\"When you play a friend's challenge, yo"
+   "more.js:2105 x(\"Friends you've played with can see if you played today's puzzle\"), tx(\"In a game with friends, your first name and score are shared with them and deleted after 7 days\"), tx(\"When you play a friend's challenge, yo"
   ]
  },
  {
@@ -3099,7 +3107,7 @@
   "key": "Instant noodles",
   "kind": "text",
   "uses": [
-   "more.js:1332 , get q() { return tx(\"Best snack at 2 am\"); }, get items() { return [tx(\"Instant noodles\"), tx(\"Leftover pizza\"), tx(\"Cereal\"), tx(\"Ch"
+   "more.js:1335 , get q() { return tx(\"Best snack at 2 am\"); }, get items() { return [tx(\"Instant noodles\"), tx(\"Leftover pizza\"), tx(\"Cereal\"), tx(\"Ch"
   ]
  },
  {
@@ -3127,7 +3135,7 @@
   "key": "Ironing",
   "kind": "text",
   "uses": [
-   "more.js:1322 hore\"); }, get items() { return [tx(\"Washing dishes\"), tx(\"Laundry\"), tx(\"Ironing\"), tx(\"Cleaning the bathroom\"), tx(\"Making th"
+   "more.js:1325 hore\"); }, get items() { return [tx(\"Washing dishes\"), tx(\"Laundry\"), tx(\"Ironing\"), tx(\"Cleaning the bathroom\"), tx(\"Making th"
   ]
  },
  {
@@ -3141,7 +3149,7 @@
   "key": "It may have closed or the link was cut short",
   "kind": "text",
   "uses": [
-   "more.js:1737 h(\"p\", { class: \"ru-sub\", text: d && d.error === \"gone\" ? tx(\"It may have closed or the link was cut short\") : offline() }),"
+   "more.js:1740 h(\"p\", { class: \"ru-sub\", text: d && d.error === \"gone\" ? tx(\"It may have closed or the link was cut short\") : offline() }),"
   ]
  },
  {
@@ -3155,22 +3163,22 @@
   "key": "It was {days}",
   "kind": "text",
   "uses": [
-   "more.js:980 your best is {n}\", { days: plural(n.n, \"day\", \"days\"), n: n.best }) : tx(\"It was {days}\", { days: plural(n.n, \"day\", \"days\") });"
+   "more.js:983 your best is {n}\", { days: plural(n.n, \"day\", \"days\"), n: n.best }) : tx(\"It was {days}\", { days: plural(n.n, \"day\", \"days\") });"
   ]
  },
  {
   "key": "It was {days}, your best is {n}",
   "kind": "text",
   "uses": [
-   "more.js:980 : n.best > n.n ? tx(\"It was {days}, your best is {n}\", { days: plural(n.n, \"day\", \"days\"), n: n.be"
+   "more.js:983 : n.best > n.n ? tx(\"It was {days}, your best is {n}\", { days: plural(n.n, \"day\", \"days\"), n: n.be"
   ]
  },
  {
   "key": "It's {x}",
   "kind": "text",
   "uses": [
-   "more.js:505 }, h(\"span\", { class: \"mk\", \"aria-hidden\": \"true\" }), h(\"b\", { text: tx(\"It's {x}\", { x: other.label }) })),",
-   "quiz.js:272 = ok ? tx(\"Right\") : timeUp ? tx(\"Time's up\") : q.kind === \"number\" ? tx(\"It's {x}\", { x: fmt(q.c) }) : q.kind === \"order\" || q."
+   "more.js:508 }, h(\"span\", { class: \"mk\", \"aria-hidden\": \"true\" }), h(\"b\", { text: tx(\"It's {x}\", { x: other.label }) })),",
+   "quiz.js:283 = ok ? tx(\"Right\") : timeUp ? tx(\"Time's up\") : q.kind === \"number\" ? tx(\"It's {x}\", { x: fmt(q.c) }) : q.kind === \"order\" || q."
   ]
  },
  {
@@ -3227,7 +3235,7 @@
   "key": "Juice",
   "kind": "text",
   "uses": [
-   "more.js:1236 favourite drinks\"); }, get items() { return [tx(\"Coffee\"), tx(\"Tea\"), tx(\"Juice\"), tx(\"Fizzy drinks\"), tx(\"Water\")]; } }"
+   "more.js:1239 favourite drinks\"); }, get items() { return [tx(\"Coffee\"), tx(\"Tea\"), tx(\"Juice\"), tx(\"Fizzy drinks\"), tx(\"Water\")]; } }"
   ]
  },
  {
@@ -3249,28 +3257,28 @@
   "key": "Keep your scores on every device",
   "kind": "text",
   "uses": [
-   "more.js:2257 h(\"span\", { text: mode === \"challenge\" ? tx(\"Keep your scores on every device\") : tx(\"Keep your streak on every device\") })"
+   "more.js:2260 h(\"span\", { text: mode === \"challenge\" ? tx(\"Keep your scores on every device\") : tx(\"Keep your streak on every device\") })"
   ]
  },
  {
   "key": "Keep your streak and medals on every device",
   "kind": "text",
   "uses": [
-   "more.js:2261 h(\"p\", { text: tx(\"Keep your streak and medals on every device\") }),"
+   "more.js:2264 h(\"p\", { text: tx(\"Keep your streak and medals on every device\") }),"
   ]
  },
  {
   "key": "Keep your streak and medals on every phone",
   "kind": "text",
   "uses": [
-   "more.js:2140 h(\"p\", { class: \"ru-small\", text: tx(\"Keep your streak and medals on every phone\") }),"
+   "more.js:2143 h(\"p\", { class: \"ru-small\", text: tx(\"Keep your streak and medals on every phone\") }),"
   ]
  },
  {
   "key": "Keep your streak on every device",
   "kind": "text",
   "uses": [
-   "more.js:2257 text: mode === \"challenge\" ? tx(\"Keep your scores on every device\") : tx(\"Keep your streak on every device\") }),"
+   "more.js:2260 text: mode === \"challenge\" ? tx(\"Keep your scores on every device\") : tx(\"Keep your streak on every device\") }),"
   ]
  },
  {
@@ -3307,7 +3315,7 @@
   "key": "Laundry",
   "kind": "text",
   "uses": [
-   "more.js:1322 urn tx(\"Worst chore\"); }, get items() { return [tx(\"Washing dishes\"), tx(\"Laundry\"), tx(\"Ironing\"), tx(\"Cleaning the bathroom\")"
+   "more.js:1325 urn tx(\"Worst chore\"); }, get items() { return [tx(\"Washing dishes\"), tx(\"Laundry\"), tx(\"Ironing\"), tx(\"Cleaning the bathroom\")"
   ]
  },
  {
@@ -3344,7 +3352,7 @@
   "key": "Leftover pizza",
   "kind": "text",
   "uses": [
-   "more.js:1332 Best snack at 2 am\"); }, get items() { return [tx(\"Instant noodles\"), tx(\"Leftover pizza\"), tx(\"Cereal\"), tx(\"Chocolate\"), tx(\"Toast\")"
+   "more.js:1335 Best snack at 2 am\"); }, get items() { return [tx(\"Instant noodles\"), tx(\"Leftover pizza\"), tx(\"Cereal\"), tx(\"Chocolate\"), tx(\"Toast\")"
   ]
  },
  {
@@ -3359,14 +3367,14 @@
   "key": "Less than 2 hours left to keep your {n}-day streak",
   "kind": "text",
   "uses": [
-   "more.js:924 x(\"Less than an hour left to keep your {n}-day streak\", { n: s.n }) : tx(\"Less than 2 hours left to keep your {n}-day streak\", { n: s.n })) : tx(\"Play today to keep your"
+   "more.js:927 x(\"Less than an hour left to keep your {n}-day streak\", { n: s.n }) : tx(\"Less than 2 hours left to keep your {n}-day streak\", { n: s.n })) : tx(\"Play today to keep your"
   ]
  },
  {
   "key": "Less than an hour left to keep your {n}-day streak",
   "kind": "text",
   "uses": [
-   "more.js:924 return left <= 2 ? (left === 1 ? tx(\"Less than an hour left to keep your {n}-day streak\", { n: s.n }) : tx(\"Less than 2 hours left to"
+   "more.js:927 return left <= 2 ? (left === 1 ? tx(\"Less than an hour left to keep your {n}-day streak\", { n: s.n }) : tx(\"Less than 2 hours left to"
   ]
  },
  {
@@ -3394,7 +3402,7 @@
   "key": "Lists",
   "kind": "text",
   "uses": [
-   "more.js:1259 h(\"div\", { class: \"ru-filters ru-lists\", role: \"group\", \"aria-label\": tx(\"Lists\") }, LISTS.map((l) => h(\"button\", { type: \"bu",
+   "more.js:1262 h(\"div\", { class: \"ru-filters ru-lists\", role: \"group\", \"aria-label\": tx(\"Lists\") }, LISTS.map((l) => h(\"button\", { type: \"bu",
    "party.js:44 h(\"div\", { class: \"ru-filters ru-lists\", role: \"group\", \"aria-label\": tx(\"Lists\") }, LISTS.map((l) => h(\"button\", { type: \"bu"
   ]
  },
@@ -3402,14 +3410,14 @@
   "key": "Loading",
   "kind": "text",
   "uses": [
-   "more.js:2212 div\", { class: \"ru-card ru-rows\" }, h(\"p\", { class: \"ru-small\", text: tx(\"Loading\") }));"
+   "more.js:2215 div\", { class: \"ru-card ru-rows\" }, h(\"p\", { class: \"ru-small\", text: tx(\"Loading\") }));"
   ]
  },
  {
   "key": "Loading the debate…",
   "kind": "text",
   "uses": [
-   "more.js:1731 x(\"Settle it\"), () => this.settle()), h(\"p\", { class: \"ru-sub\", text: tx(\"Loading the debate…\") })]);"
+   "more.js:1734 x(\"Settle it\"), () => this.settle()), h(\"p\", { class: \"ru-sub\", text: tx(\"Loading the debate…\") })]);"
   ]
  },
  {
@@ -3453,28 +3461,28 @@
   "key": "Longest streak",
   "kind": "text",
   "uses": [
-   "more.js:1035 stat(plural(Math.max(s.best || 0, s.n), \"day\", \"days\"), tx(\"Longest streak\")),"
+   "more.js:1038 stat(plural(Math.max(s.best || 0, s.n), \"day\", \"days\"), tx(\"Longest streak\")),"
   ]
  },
  {
   "key": "Longest streak yet",
   "kind": "text",
   "uses": [
-   "more.js:798 const headline = big ? tx(\"{n} day streak!\", { n: m.to }) : m.best ? tx(\"Longest streak yet\") : tnw(m.to, \"day streak\", \"day streak\");"
+   "more.js:801 const headline = big ? tx(\"{n} day streak!\", { n: m.to }) : m.best ? tx(\"Longest streak yet\") : tnw(m.to, \"day streak\", \"day streak\");"
   ]
  },
  {
   "key": "Lost it? Win 3 games the day you're back to get it back",
   "kind": "text",
   "uses": [
-   "more.js:1017 h(\"p\", { text: tx(\"Lost it? Win 3 games the day you're back to get it back\") }));"
+   "more.js:1020 h(\"p\", { text: tx(\"Lost it? Win 3 games the day you're back to get it back\") }));"
   ]
  },
  {
   "key": "Lost luggage",
   "kind": "text",
   "uses": [
-   "more.js:1335 thing on a holiday\"); }, get items() { return [tx(\"Rain every day\"), tx(\"Lost luggage\"), tx(\"Food poisoning\"), tx(\"A missed flight\""
+   "more.js:1338 thing on a holiday\"); }, get items() { return [tx(\"Rain every day\"), tx(\"Lost luggage\"), tx(\"Food poisoning\"), tx(\"A missed flight\""
   ]
  },
  {
@@ -3517,7 +3525,7 @@
   "key": "Make your own",
   "kind": "text",
   "uses": [
-   "more.js:1309 s: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"make\", text: tx(\"Make your own\"), onclick: () => this.knowMe(list.id) }),",
+   "more.js:1312 s: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"make\", text: tx(\"Make your own\"), onclick: () => this.knowMe(list.id) }),",
    "party.js:85 on\", { class: \"ru-btn\", type: \"button\", \"data-act\": \"quiz-own\", text: tx(\"Make your own\"), onclick: () => this.quizMake(d.list) })),"
   ]
  },
@@ -3539,14 +3547,14 @@
   "key": "Making the bed",
   "kind": "text",
   "uses": [
-   "more.js:1322 dishes\"), tx(\"Laundry\"), tx(\"Ironing\"), tx(\"Cleaning the bathroom\"), tx(\"Making the bed\")]; } },"
+   "more.js:1325 dishes\"), tx(\"Laundry\"), tx(\"Ironing\"), tx(\"Cleaning the bathroom\"), tx(\"Making the bed\")]; } },"
   ]
  },
  {
   "key": "me",
   "kind": "text",
   "uses": [
-   "more.js:1672 link = this.cloud ? this.debateLink(code) : \"\", me = this.myName() || tx(\"me\");"
+   "more.js:1675 link = this.cloud ? this.debateLink(code) : \"\", me = this.myName() || tx(\"me\");"
   ]
  },
  {
@@ -3597,7 +3605,7 @@
   "key": "Mint",
   "kind": "text",
   "uses": [
-   "more.js:1323 n [tx(\"Chocolate\"), tx(\"Vanilla\"), tx(\"Strawberry\"), tx(\"Pistachio\"), tx(\"Mint\")]; } },"
+   "more.js:1326 n [tx(\"Chocolate\"), tx(\"Vanilla\"), tx(\"Strawberry\"), tx(\"Pistachio\"), tx(\"Mint\")]; } },"
   ]
  },
  {
@@ -3634,8 +3642,8 @@
   "key": "Mix of every topic",
   "kind": "text",
   "uses": [
-   "play.js:294 h(\"div\", { class: \"ru-hlist\" }, row(\"mix\", PATH.dice, tx(\"Mix of every topic\"), () => this.playMix()))))",
-   "play.js:346 icon(PATH.dice, 22, \"currentColor\", 2.3), h(\"span\", { text: tx(\"Mix of every topic\") }), icon(PATH.next, 16, \"currentColor\", 2.6"
+   "play.js:302 h(\"div\", { class: \"ru-hlist\" }, row(\"mix\", PATH.dice, tx(\"Mix of every topic\"), () => this.playMix()))))",
+   "play.js:354 icon(PATH.dice, 22, \"currentColor\", 2.3), h(\"span\", { text: tx(\"Mix of every topic\") }), icon(PATH.next, 16, \"currentColor\", 2.6"
   ]
  },
  {
@@ -3664,7 +3672,7 @@
   "key": "Monday",
   "kind": "text",
   "uses": [
-   "more.js:1324 }, get items() { return [tx(\"Friday\"), tx(\"Saturday\"), tx(\"Sunday\"), tx(\"Monday\")]; } },"
+   "more.js:1327 }, get items() { return [tx(\"Friday\"), tx(\"Saturday\"), tx(\"Sunday\"), tx(\"Monday\")]; } },"
   ]
  },
  {
@@ -3678,16 +3686,16 @@
   "key": "more game brings|more games bring",
   "kind": "plural",
   "uses": [
-   "more.js:831 { class: \"sub\", text: tx(\"{games} back your {n}-day streak\", { games: plural(left, \"more game brings\", \"more games bring\"), n: old }) }),",
-   "more.js:835 AIR_GAMES }) + \", \" + tx(\"{games} back your {n}-day streak\", { games: plural(left, \"more game brings\", \"more games bring\"), n: old }));"
+   "more.js:834 { class: \"sub\", text: tx(\"{games} back your {n}-day streak\", { games: plural(left, \"more game brings\", \"more games bring\"), n: old }) }),",
+   "more.js:838 AIR_GAMES }) + \", \" + tx(\"{games} back your {n}-day streak\", { games: plural(left, \"more game brings\", \"more games bring\"), n: old }));"
   ]
  },
  {
   "key": "more game|more games",
   "kind": "plural",
   "uses": [
-   "more.js:775 tx(\"Finish {games} today to bring back your {n}-day streak\", { games: plural(m.repair, \"more game\", \"more games\"), n: m.oldN }) : tx(\"New st",
-   "more.js:918 tx(\"Finish {games} today to bring back your {n}-day streak\", { games: plural(REPAIR_GAMES - s.repair.games, \"more game\", \"more games\"), n: s"
+   "more.js:778 tx(\"Finish {games} today to bring back your {n}-day streak\", { games: plural(m.repair, \"more game\", \"more games\"), n: m.oldN }) : tx(\"New st",
+   "more.js:921 tx(\"Finish {games} today to bring back your {n}-day streak\", { games: plural(REPAIR_GAMES - s.repair.games, \"more game\", \"more games\"), n: s"
   ]
  },
  {
@@ -3702,15 +3710,15 @@
   "key": "More with friends",
   "kind": "text",
   "uses": [
-   "more.js:1187 h(\"h2\", { class: \"ru-label ru-fstart\", text: tx(\"More with friends\") }),",
-   "more.js:1188 h(\"section\", { class: \"ru-ftable\", \"aria-label\": tx(\"More with friends\") },"
+   "more.js:1190 h(\"h2\", { class: \"ru-label ru-fstart\", text: tx(\"More with friends\") }),",
+   "more.js:1191 h(\"section\", { class: \"ru-ftable\", \"aria-label\": tx(\"More with friends\") },"
   ]
  },
  {
   "key": "Most annoying habit",
   "kind": "text",
   "uses": [
-   "more.js:1331 { id: \"habit\", get q() { return tx(\"Most annoying habit\"); }, get items() { return [tx(\"Chewing loudl"
+   "more.js:1334 { id: \"habit\", get q() { return tx(\"Most annoying habit\"); }, get items() { return [tx(\"Chewing loudl"
   ]
  },
  {
@@ -3731,7 +3739,7 @@
   "key": "most played",
   "kind": "text",
   "uses": [
-   "more.js:889 ames played\")], [pct, tx(\"placed right\")], [w.top ? w.top.name : \"–\", tx(\"most played\")]].forEach(([v, words], i) => {"
+   "more.js:892 ames played\")], [pct, tx(\"placed right\")], [w.top ? w.top.name : \"–\", tx(\"most played\")]].forEach(([v, words], i) => {"
   ]
  },
  {
@@ -3752,14 +3760,14 @@
   "key": "Mountains",
   "kind": "text",
   "uses": [
-   "more.js:1232 (\"favourite kinds of holiday\"); }, get items() { return [tx(\"Beach\"), tx(\"Mountains\"), tx(\"City break\"), tx(\"Road trip\"), tx(\"Sta"
+   "more.js:1235 (\"favourite kinds of holiday\"); }, get items() { return [tx(\"Beach\"), tx(\"Mountains\"), tx(\"City break\"), tx(\"Road trip\"), tx(\"Sta"
   ]
  },
  {
   "key": "Mushroom",
   "kind": "text",
   "uses": [
-   "more.js:1321 x(\"Best pizza topping\"); }, get items() { return [tx(\"Extra cheese\"), tx(\"Mushroom\"), tx(\"Pepperoni\"), tx(\"Olives\"), tx(\"Pineapp"
+   "more.js:1324 x(\"Best pizza topping\"); }, get items() { return [tx(\"Extra cheese\"), tx(\"Mushroom\"), tx(\"Pepperoni\"), tx(\"Olives\"), tx(\"Pineapp"
   ]
  },
  {
@@ -3774,35 +3782,35 @@
   "key": "My alarm didn't go off",
   "kind": "text",
   "uses": [
-   "more.js:1330 { return tx(\"Worst excuse for being late\"); }, get items() { return [tx(\"My alarm didn't go off\"), tx(\"Traffic was terrible\"), tx(\"I forgot\")"
+   "more.js:1333 { return tx(\"Worst excuse for being late\"); }, get items() { return [tx(\"My alarm didn't go off\"), tx(\"Traffic was terrible\"), tx(\"I forgot\")"
   ]
  },
  {
   "key": "My laptop",
   "kind": "text",
   "uses": [
-   "more.js:1333 tems() { return [tx(\"My phone\"), tx(\"Old photos\"), tx(\"My passport\"), tx(\"My laptop\"), tx(\"The pet\")]; } },"
+   "more.js:1336 tems() { return [tx(\"My phone\"), tx(\"Old photos\"), tx(\"My passport\"), tx(\"My laptop\"), tx(\"The pet\")]; } },"
   ]
  },
  {
   "key": "My passport",
   "kind": "text",
   "uses": [
-   "more.js:1333 a fire\"); }, get items() { return [tx(\"My phone\"), tx(\"Old photos\"), tx(\"My passport\"), tx(\"My laptop\"), tx(\"The pet\")]; } },"
+   "more.js:1336 a fire\"); }, get items() { return [tx(\"My phone\"), tx(\"Old photos\"), tx(\"My passport\"), tx(\"My laptop\"), tx(\"The pet\")]; } },"
   ]
  },
  {
   "key": "My phone",
   "kind": "text",
   "uses": [
-   "more.js:1333 return tx(\"First thing to save in a fire\"); }, get items() { return [tx(\"My phone\"), tx(\"Old photos\"), tx(\"My passport\"), tx(\"M"
+   "more.js:1336 return tx(\"First thing to save in a fire\"); }, get items() { return [tx(\"My phone\"), tx(\"Old photos\"), tx(\"My passport\"), tx(\"M"
   ]
  },
  {
   "key": "My phone died",
   "kind": "text",
   "uses": [
-   "more.js:1330 ), tx(\"Traffic was terrible\"), tx(\"I forgot\"), tx(\"I was on my way\"), tx(\"My phone died\")]; } },"
+   "more.js:1333 ), tx(\"Traffic was terrible\"), tx(\"I forgot\"), tx(\"I was on my way\"), tx(\"My phone died\")]; } },"
   ]
  },
  {
@@ -3816,14 +3824,14 @@
   "key": "My week",
   "kind": "text",
   "uses": [
-   "more.js:887 x.font = \"900 120px Rubik, system-ui, sans-serif\"; x.fillText(tx(\"My week\"), 90, 380);"
+   "more.js:890 x.font = \"900 120px Rubik, system-ui, sans-serif\"; x.fillText(tx(\"My week\"), 90, 380);"
   ]
  },
  {
   "key": "My week on {name}: {games}, {pct} placed right",
   "kind": "text",
   "uses": [
-   "more.js:873 const text = tx(\"My week on {name}: {games}, {pct} placed right\", { name: this.o.title, games: plural(w.games"
+   "more.js:876 const text = tx(\"My week on {name}: {games}, {pct} placed right\", { name: this.o.title, games: plural(w.games"
   ]
  },
  {
@@ -3868,21 +3876,21 @@
   "key": "New streak, your best is {days}",
   "kind": "text",
   "uses": [
-   "more.js:775 { games: plural(m.repair, \"more game\", \"more games\"), n: m.oldN }) : tx(\"New streak, your best is {days}\", { days: plural(m.prevBest, \"day\", \"days\") }"
+   "more.js:778 { games: plural(m.repair, \"more game\", \"more games\"), n: m.oldN }) : tx(\"New streak, your best is {days}\", { days: plural(m.prevBest, \"day\", \"days\") }"
   ]
  },
  {
   "key": "New this week",
   "kind": "text",
   "uses": [
-   "play.js:289 this.shelf({ key: \"new\", title: tx(\"New this week\"), decks: fresh }),"
+   "play.js:297 this.shelf({ key: \"new\", title: tx(\"New this week\"), decks: fresh }),"
   ]
  },
  {
   "key": "Next",
   "kind": "text",
   "uses": [
-   "more.js:508 s: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"next\", text: tx(\"Next\"), onclick: go }))));",
+   "more.js:511 s: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"next\", text: tx(\"Next\"), onclick: go }))));",
    "modes.js:339 \", \"data-act\": \"next\", text: set >= FF_SETS ? tx(\"See how you did\") : tx(\"Next\"), onclick: go })); const b = nx.querySelecto"
   ]
  },
@@ -3890,14 +3898,14 @@
   "key": "Next milestone: {days}",
   "kind": "text",
   "uses": [
-   "more.js:1040 h(\"div\", { class: \"hd\" }, h(\"b\", { text: tx(\"Next milestone: {days}\", { days: plural(nextM, \"day\", \"days\") }) }),"
+   "more.js:1043 h(\"div\", { class: \"hd\" }, h(\"b\", { text: tx(\"Next milestone: {days}\", { days: plural(nextM, \"day\", \"days\") }) }),"
   ]
  },
  {
   "key": "Next month",
   "kind": "text",
   "uses": [
-   "more.js:1073 h(\"button\", { class: \"ru-plain\", type: \"button\", \"aria-label\": tx(\"Next month\"), disabled: atEnd, onclick: () => shift(1) }"
+   "more.js:1076 h(\"button\", { class: \"ru-plain\", type: \"button\", \"aria-label\": tx(\"Next month\"), disabled: atEnd, onclick: () => shift(1) }"
   ]
  },
  {
@@ -3940,21 +3948,21 @@
   "key": "Next: your order",
   "kind": "text",
   "uses": [
-   "more.js:1530 s: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"next\", text: tx(\"Next: your order\"), onclick: () => {"
+   "more.js:1533 s: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"next\", text: tx(\"Next: your order\"), onclick: () => {"
   ]
  },
  {
   "key": "No category matches “{q}”",
   "kind": "text",
   "uses": [
-   "play.js:336 empty.textContent = shown ? \"\" : tx(\"No category matches “{q}”\", { q: q });"
+   "play.js:344 empty.textContent = shown ? \"\" : tx(\"No category matches “{q}”\", { q: q });"
   ]
  },
  {
   "key": "No freezes left",
   "kind": "text",
   "uses": [
-   "more.js:988 \"{freezes} left\", { freezes: plural(n.left, \"freeze\", \"freezes\") }) : tx(\"No freezes left\") }) : null,"
+   "more.js:991 \"{freezes} left\", { freezes: plural(n.left, \"freeze\", \"freezes\") }) : tx(\"No freezes left\") }) : null,"
   ]
  },
  {
@@ -4005,7 +4013,7 @@
   "key": "Not bad",
   "kind": "text",
   "uses": [
-   "more.js:1303 l\", { name: name }) : tx(\"You know your friend well\")) : right >= 2 ? tx(\"Not bad\") : name ? tx(\"Time to get to know {name} bet",
+   "more.js:1306 l\", { name: name }) : tx(\"You know your friend well\")) : right >= 2 ? tx(\"Not bad\") : name ? tx(\"Time to get to know {name} bet",
    "party.js:70 tx(\"You know {name} well\", { name: d.maker }) : right >= most * 0.3 ? tx(\"Not bad\") : tx(\"Time to get to know {name} better\", {"
   ]
  },
@@ -4029,7 +4037,7 @@
   "key": "Not quite",
   "kind": "text",
   "uses": [
-   "quiz.js:272 t's {x}\", { x: fmt(q.c) }) : q.kind === \"order\" || q.kind === \"fit\" ? tx(\"Not quite\") : tx(\"It's {x}\", { x: q.c.label });"
+   "quiz.js:283 t's {x}\", { x: fmt(q.c) }) : q.kind === \"order\" || q.kind === \"fit\" ? tx(\"Not quite\") : tx(\"It's {x}\", { x: q.c.label });"
   ]
  },
  {
@@ -4080,7 +4088,7 @@
   "key": "Number",
   "kind": "text",
   "uses": [
-   "quiz.js:163 tion = q.kind === \"number\" ? (T._.numQ ? T._.numQ(d) : (d.property || tx(\"Number\")) + \"?\") : q.kind === \"top\" ? (d.top || tx(\"",
+   "quiz.js:164 tion = q.kind === \"number\" ? (T._.numQ ? T._.numQ(d) : (d.property || tx(\"Number\")) + \"?\") : q.kind === \"top\" ? (d.top || tx(\"",
    "words.js:31 mQ = (d) => (d && NUMQ[d.id] ? tx(NUMQ[d.id]) : ((d && d.property) || tx(\"Number\")) + \"?\");"
   ]
  },
@@ -4103,22 +4111,22 @@
   "key": "Odd one out",
   "kind": "text",
   "uses": [
-   "more.js:1621 h(\"div\", { class: \"ru-call odd\", \"data-call\": \"odd\" }, h(\"b\", { text: tx(\"Odd one out\") }), h(\"span\", { text: r.me ? tx(\"You\") : r."
+   "more.js:1624 h(\"div\", { class: \"ru-call odd\", \"data-call\": \"odd\" }, h(\"b\", { text: tx(\"Odd one out\") }), h(\"span\", { text: r.me ? tx(\"You\") : r."
   ]
  },
  {
   "key": "Odd one out so far: {name}",
   "kind": "text",
   "uses": [
-   "more.js:1681 \"\\n\" + tx(\"{n} of us have ranked\", { n: d.count }) + (t.odd ? \"\\n\" + tx(\"Odd one out so far: {name}\", { name: oddName }) : \"\") +"
+   "more.js:1684 \"\\n\" + tx(\"{n} of us have ranked\", { n: d.count }) + (t.odd ? \"\\n\" + tx(\"Odd one out so far: {name}\", { name: oddName }) : \"\") +"
   ]
  },
  {
   "key": "Odd one out: {name}",
   "kind": "text",
   "uses": [
-   "more.js:1685 (t.odd ? \"\\n\" + tx(\"Odd one out: {name}\", { name: oddName }) : \"\") + (agreed ? \"\\n\" +",
-   "more.js:1723 const line = t.odd ? tx(\"Odd one out: {name}\", { name: d.ranks[t.odd.who].name }) : t.all"
+   "more.js:1688 (t.odd ? \"\\n\" + tx(\"Odd one out: {name}\", { name: oddName }) : \"\") + (agreed ? \"\\n\" +",
+   "more.js:1726 const line = t.odd ? tx(\"Odd one out: {name}\", { name: d.ranks[t.odd.who].name }) : t.all"
   ]
  },
  {
@@ -4139,7 +4147,7 @@
   "key": "Offensive",
   "kind": "text",
   "uses": [
-   "more.js:2167 h(\"div\", { class: \"ru-actions\" }, pick(\"offensive\", tx(\"Offensive\")), pick(\"spam\", tx(\"Spam\")), pick(\"other\", t"
+   "more.js:2170 h(\"div\", { class: \"ru-actions\" }, pick(\"offensive\", tx(\"Offensive\")), pick(\"spam\", tx(\"Spam\")), pick(\"other\", t"
   ]
  },
  {
@@ -4153,35 +4161,42 @@
   "key": "Old photos",
   "kind": "text",
   "uses": [
-   "more.js:1333 t thing to save in a fire\"); }, get items() { return [tx(\"My phone\"), tx(\"Old photos\"), tx(\"My passport\"), tx(\"My laptop\"), tx(\"Th"
+   "more.js:1336 t thing to save in a fire\"); }, get items() { return [tx(\"My phone\"), tx(\"Old photos\"), tx(\"My passport\"), tx(\"My laptop\"), tx(\"Th"
   ]
  },
  {
   "key": "Olives",
   "kind": "text",
   "uses": [
-   "more.js:1321 tems() { return [tx(\"Extra cheese\"), tx(\"Mushroom\"), tx(\"Pepperoni\"), tx(\"Olives\"), tx(\"Pineapple\")]; } },"
+   "more.js:1324 tems() { return [tx(\"Extra cheese\"), tx(\"Mushroom\"), tx(\"Pepperoni\"), tx(\"Olives\"), tx(\"Pineapple\")]; } },"
   ]
  },
  {
   "key": "One game makes it {n}",
   "kind": "text",
   "uses": [
-   "more.js:737 words: { streak: [tx(\"Your {n}-day streak is waiting\", { n: \"%n\" }), tx(\"One game makes it {n}\", { n: \"%m\" }), tx(\"A quick game keeps your {"
+   "more.js:740 words: { streak: [tx(\"Your {n}-day streak is waiting\", { n: \"%n\" }), tx(\"One game makes it {n}\", { n: \"%m\" }), tx(\"A quick game keeps your {"
+  ]
+ },
+ {
+  "key": "One question, four answers",
+  "kind": "text",
+  "uses": [
+   "play.js:141 const what = now === \"real\" ? tx(\"One question, four answers\") : now === \"classic\" ? tx(\"Put the cards in"
   ]
  },
  {
   "key": "One quick game today?",
   "kind": "text",
   "uses": [
-   "more.js:737 treak going\", { n: \"%n\" })], start: [tx(\"Today's puzzle is waiting\"), tx(\"One quick game today?\"), tx(\"Eight tiles today, can you get them al"
+   "more.js:740 treak going\", { n: \"%n\" })], start: [tx(\"Today's puzzle is waiting\"), tx(\"One quick game today?\"), tx(\"Eight tiles today, can you get them al"
   ]
  },
  {
   "key": "Only you so far, send it to the group",
   "kind": "text",
   "uses": [
-   "more.js:1609 this.cloud ? h(\"div\", { class: \"ru-x-banner\", text: tx(\"Only you so far, send it to the group\") }) : null,"
+   "more.js:1612 this.cloud ? h(\"div\", { class: \"ru-x-banner\", text: tx(\"Only you so far, send it to the group\") }) : null,"
   ]
  },
  {
@@ -4203,28 +4218,28 @@
   "key": "or",
   "kind": "text",
   "uses": [
-   "more.js:423 ir\" + (come ? \" come\" : \"\") }, A, h(\"span\", { class: \"ru-x-or\", text: tx(\"or\") }), B),"
+   "more.js:426 ir\" + (come ? \" come\" : \"\") }, A, h(\"span\", { class: \"ru-x-or\", text: tx(\"or\") }), B),"
   ]
  },
  {
   "key": "Or pick one",
   "kind": "text",
   "uses": [
-   "more.js:1475 label(tx(\"Or pick one\")),"
+   "more.js:1478 label(tx(\"Or pick one\")),"
   ]
  },
  {
   "key": "Pancakes",
   "kind": "text",
   "uses": [
-   "more.js:1326 ) { return tx(\"Best breakfast\"); }, get items() { return [tx(\"Eggs\"), tx(\"Pancakes\"), tx(\"Cereal\"), tx(\"Toast\"), tx(\"Fruit\")]; }"
+   "more.js:1329 ) { return tx(\"Best breakfast\"); }, get items() { return [tx(\"Eggs\"), tx(\"Pancakes\"), tx(\"Cereal\"), tx(\"Toast\"), tx(\"Fruit\")]; }"
   ]
  },
  {
   "key": "Parrot",
   "kind": "text",
   "uses": [
-   "more.js:1235 get items() { return [tx(\"Dog\"), tx(\"Cat\"), tx(\"Fish\"), tx(\"Rabbit\"), tx(\"Parrot\")]; } },"
+   "more.js:1238 get items() { return [tx(\"Dog\"), tx(\"Cat\"), tx(\"Fish\"), tx(\"Rabbit\"), tx(\"Parrot\")]; } },"
   ]
  },
  {
@@ -4253,8 +4268,8 @@
   "key": "Paused",
   "kind": "text",
   "uses": [
-   "more.js:289 lass: \"ru-pause\", role: \"dialog\", \"aria-modal\": \"true\", \"aria-label\": tx(\"Paused\") },",
-   "more.js:290 h(\"div\", { class: \"in\" }, h(\"b\", { text: tx(\"Paused\") }), h(\"p\", { class: \"t\", text: tx(\"{s} s le"
+   "more.js:292 lass: \"ru-pause\", role: \"dialog\", \"aria-modal\": \"true\", \"aria-label\": tx(\"Paused\") },",
+   "more.js:293 h(\"div\", { class: \"in\" }, h(\"b\", { text: tx(\"Paused\") }), h(\"p\", { class: \"t\", text: tx(\"{s} s le"
   ]
  },
  {
@@ -4268,7 +4283,7 @@
   "key": "Pepperoni",
   "kind": "text",
   "uses": [
-   "more.js:1321 pping\"); }, get items() { return [tx(\"Extra cheese\"), tx(\"Mushroom\"), tx(\"Pepperoni\"), tx(\"Olives\"), tx(\"Pineapple\")]; } },"
+   "more.js:1324 pping\"); }, get items() { return [tx(\"Extra cheese\"), tx(\"Mushroom\"), tx(\"Pepperoni\"), tx(\"Olives\"), tx(\"Pineapple\")]; } },"
   ]
  },
  {
@@ -4311,22 +4326,22 @@
   "key": "person|people",
   "kind": "plural",
   "uses": [
-   "more.js:1461 .querySelector(\"small\").textContent = tx(\"{people} ranked\", { people: plural(d.count, \"person\", \"people\") });",
-   "more.js:1576 pageHead(tx(\"{people} ranked\", { people: plural(d.count, \"person\", \"people\") }), again ? () => this.sett"
+   "more.js:1464 .querySelector(\"small\").textContent = tx(\"{people} ranked\", { people: plural(d.count, \"person\", \"people\") });",
+   "more.js:1579 pageHead(tx(\"{people} ranked\", { people: plural(d.count, \"person\", \"people\") }), again ? () => this.sett"
   ]
  },
  {
   "key": "Pets",
   "kind": "text",
   "uses": [
-   "more.js:1235 { id: \"pet\", get name() { return tx(\"Pets\"); }, get what() { return tx(\"favourite pets\""
+   "more.js:1238 { id: \"pet\", get name() { return tx(\"Pets\"); }, get what() { return tx(\"favourite pets\""
   ]
  },
  {
   "key": "Phone at the table",
   "kind": "text",
   "uses": [
-   "more.js:1331 get items() { return [tx(\"Chewing loudly\"), tx(\"Always being late\"), tx(\"Phone at the table\"), tx(\"Dishes left in the sink\"), tx(\"Replyin"
+   "more.js:1334 get items() { return [tx(\"Chewing loudly\"), tx(\"Always being late\"), tx(\"Phone at the table\"), tx(\"Dishes left in the sink\"), tx(\"Replyin"
   ]
  },
  {
@@ -4347,7 +4362,7 @@
   "key": "Pick {n}",
   "kind": "text",
   "uses": [
-   "quiz.js:164 (d.top || tx(\"Higher\")) + \"?\" : q.kind === \"order\" ? firstWords(d) : tx(\"Pick {n}\", { n: q.opts.filter((c) => c.value > q.ref.v"
+   "quiz.js:165 (d.top || tx(\"Higher\")) + \"?\" : q.kind === \"order\" ? firstWords(d) : tx(\"Pick {n}\", { n: q.opts.filter((c) => c.value > q.ref.v"
   ]
  },
  {
@@ -4361,37 +4376,37 @@
   "key": "Pick all {n} first",
   "kind": "text",
   "uses": [
-   "more.js:1250 if (!picked) { err.textContent = tx(\"Pick all {n} first\", { n: list.items.length }); return; }",
-   "more.js:1553 if (!picked) { err.textContent = tx(\"Pick all {n} first\", { n: d.items.length }); return; }"
+   "more.js:1253 if (!picked) { err.textContent = tx(\"Pick all {n} first\", { n: list.items.length }); return; }",
+   "more.js:1556 if (!picked) { err.textContent = tx(\"Pick all {n} first\", { n: d.items.length }); return; }"
   ]
  },
  {
   "key": "Pick all {n} in their order",
   "kind": "text",
   "uses": [
-   "more.js:1282 const allOf = () => tx(\"Pick all {n} in their order\", { n: list.items.length });"
+   "more.js:1285 const allOf = () => tx(\"Pick all {n} in their order\", { n: list.items.length });"
   ]
  },
  {
   "key": "Pick one again to change it",
   "kind": "text",
   "uses": [
-   "more.js:1260 t.disabled = !order; err.textContent = \"\"; hint.textContent = order ? tx(\"Pick one again to change it\") : \"\"; }, null, true),",
-   "more.js:1290 { picked = order; done.disabled = !order; hint.textContent = order ? tx(\"Pick one again to change it\") : allOf(); }, null, true),"
+   "more.js:1263 t.disabled = !order; err.textContent = \"\"; hint.textContent = order ? tx(\"Pick one again to change it\") : \"\"; }, null, true),",
+   "more.js:1293 { picked = order; done.disabled = !order; hint.textContent = order ? tx(\"Pick one again to change it\") : allOf(); }, null, true),"
   ]
  },
  {
   "key": "Pick them in your order, favourite first",
   "kind": "text",
   "uses": [
-   "more.js:1258 h(\"p\", { class: \"ru-sub\", text: tx(\"Pick them in your order, favourite first\") }),"
+   "more.js:1261 h(\"p\", { class: \"ru-sub\", text: tx(\"Pick them in your order, favourite first\") }),"
   ]
  },
  {
   "key": "Pick your favourites",
   "kind": "text",
   "uses": [
-   "play.js:400 h(\"h2\", { class: \"ru-onbtitle\" }, h(\"span\", { text: tx(\"Pick your favourites\") }), counter),"
+   "play.js:408 h(\"h2\", { class: \"ru-onbtitle\" }, h(\"span\", { text: tx(\"Pick your favourites\") }), counter),"
   ]
  },
  {
@@ -4413,21 +4428,21 @@
   "key": "Pineapple",
   "kind": "text",
   "uses": [
-   "more.js:1321 n [tx(\"Extra cheese\"), tx(\"Mushroom\"), tx(\"Pepperoni\"), tx(\"Olives\"), tx(\"Pineapple\")]; } },"
+   "more.js:1324 n [tx(\"Extra cheese\"), tx(\"Mushroom\"), tx(\"Pepperoni\"), tx(\"Olives\"), tx(\"Pineapple\")]; } },"
   ]
  },
  {
   "key": "Pistachio",
   "kind": "text",
   "uses": [
-   "more.js:1323 t items() { return [tx(\"Chocolate\"), tx(\"Vanilla\"), tx(\"Strawberry\"), tx(\"Pistachio\"), tx(\"Mint\")]; } },"
+   "more.js:1326 t items() { return [tx(\"Chocolate\"), tx(\"Vanilla\"), tx(\"Strawberry\"), tx(\"Pistachio\"), tx(\"Mint\")]; } },"
   ]
  },
  {
   "key": "Pizza",
   "kind": "text",
   "uses": [
-   "more.js:1231 , get what() { return tx(\"favourite foods\"); }, get items() { return [tx(\"Pizza\"), tx(\"Biryani\"), tx(\"Sushi\"), tx(\"Ice cream\""
+   "more.js:1234 , get what() { return tx(\"favourite foods\"); }, get items() { return [tx(\"Pizza\"), tx(\"Biryani\"), tx(\"Sushi\"), tx(\"Ice cream\""
   ]
  },
  {
@@ -4515,7 +4530,7 @@
   "key": "Play now",
   "kind": "text",
   "uses": [
-   "more.js:1028 n\", \"data-act\": \"streak-play\", text: s.repair ? tx(\"Bring it back\") : tx(\"Play now\"), onclick: () => this.playNow() }) : null,"
+   "more.js:1031 n\", \"data-act\": \"streak-play\", text: s.repair ? tx(\"Bring it back\") : tx(\"Play now\"), onclick: () => this.playNow() }) : null,"
   ]
  },
  {
@@ -4529,28 +4544,28 @@
   "key": "Play today to keep your {n}-day streak",
   "kind": "text",
   "uses": [
-   "more.js:924 (\"Less than 2 hours left to keep your {n}-day streak\", { n: s.n })) : tx(\"Play today to keep your {n}-day streak\", { n: s.n });"
+   "more.js:927 (\"Less than 2 hours left to keep your {n}-day streak\", { n: s.n })) : tx(\"Play today to keep your {n}-day streak\", { n: s.n });"
   ]
  },
  {
   "key": "Play today to make it {n}",
   "kind": "text",
   "uses": [
-   "more.js:926 return tx(\"Play today to make it {n}\", { n: s.n + 1 });"
+   "more.js:929 return tx(\"Play today to make it {n}\", { n: s.n + 1 });"
   ]
  },
  {
   "key": "Play today's game: {deck}",
   "kind": "text",
   "uses": [
-   "play.js:156 btn ru-todaykey\", type: \"button\", \"data-play\": \"daily\", \"aria-label\": tx(\"Play today's game: {deck}\", { deck: deck.name }), onclick: play },"
+   "play.js:162 btn ru-todaykey\", type: \"button\", \"data-play\": \"daily\", \"aria-label\": tx(\"Play today's game: {deck}\", { deck: deck.name }), onclick: play },"
   ]
  },
  {
   "key": "Play together",
   "kind": "text",
   "uses": [
-   "more.js:1189 box(\"together\", \"g-together\", tx(\"Play together\"), \"\", () => this.together(), false),"
+   "more.js:1192 box(\"together\", \"g-together\", tx(\"Play together\"), \"\", () => this.together(), false),"
   ]
  },
  {
@@ -4571,7 +4586,7 @@
   "key": "Play with friends",
   "kind": "text",
   "uses": [
-   "more.js:1179 : \"ru-round\", type: \"button\", \"data-act\": \"add-friend\", \"aria-label\": tx(\"Play with friends\"), onclick: () => this.together() }, icon(\"M9",
+   "more.js:1182 : \"ru-round\", type: \"button\", \"data-act\": \"add-friend\", \"aria-label\": tx(\"Play with friends\"), onclick: () => this.together() }, icon(\"M9",
    "friends.js:91 head(tx(\"Play with friends\"), o.back ? () => { close(); o.back(); } : nu"
   ]
  },
@@ -4586,7 +4601,7 @@
   "key": "played",
   "kind": "text",
   "uses": [
-   "more.js:1065 String(day === today), \"aria-label\": d + (kind === \"played\" ? \", \" + tx(\"played\") : kind === \"frozen\" ? \", \" + tx(\"saved by a"
+   "more.js:1068 String(day === today), \"aria-label\": d + (kind === \"played\" ? \", \" + tx(\"played\") : kind === \"frozen\" ? \", \" + tx(\"saved by a"
   ]
  },
  {
@@ -4629,7 +4644,7 @@
   "key": "Plays and shares are counted with no names",
   "kind": "text",
   "uses": [
-   "more.js:2102 device unless you sign in\") : tx(\"Your scores stay on this device\"), tx(\"Plays and shares are counted with no names\"), tx(\"Friends you've played with can see if"
+   "more.js:2105 device unless you sign in\") : tx(\"Your scores stay on this device\"), tx(\"Plays and shares are counted with no names\"), tx(\"Friends you've played with can see if"
   ]
  },
  {
@@ -4673,7 +4688,7 @@
   "key": "Previous month",
   "kind": "text",
   "uses": [
-   "more.js:1071 h(\"button\", { class: \"ru-plain\", type: \"button\", \"aria-label\": tx(\"Previous month\"), disabled: atStart, onclick: () => shift(-1"
+   "more.js:1074 h(\"button\", { class: \"ru-plain\", type: \"button\", \"aria-label\": tx(\"Previous month\"), disabled: atStart, onclick: () => shift(-1"
   ]
  },
  {
@@ -4687,7 +4702,7 @@
   "key": "Privacy",
   "kind": "text",
   "uses": [
-   "more.js:2007 \" \", h(\"a\", { href: privacy, target: \"_blank\", rel: \"noopener\", text: tx(\"Privacy\") })),"
+   "more.js:2010 \" \", h(\"a\", { href: privacy, target: \"_blank\", rel: \"noopener\", text: tx(\"Privacy\") })),"
   ]
  },
  {
@@ -4695,7 +4710,7 @@
   "kind": "text",
   "uses": [
    "ui.js:1394 [[\"privacy\", tx(\"Privacy policy\")], [\"terms\", tx(\"Terms of Use\")]].map(([a, w",
-   "more.js:2081 inks\" }, link(\"terms.html\", tx(\"Terms of Use\")), link(\"privacy.html\", tx(\"Privacy policy\"))),"
+   "more.js:2084 inks\" }, link(\"terms.html\", tx(\"Terms of Use\")), link(\"privacy.html\", tx(\"Privacy policy\"))),"
   ]
  },
  {
@@ -4709,7 +4724,7 @@
   "key": "Put {item} {a}, the group says {b}",
   "kind": "text",
   "uses": [
-   "more.js:1622 tems[t.odd.item], a: ord(t.odd.put + 1), b: ord(t.odd.group + 1) }) : tx(\"Put {item} {a}, the group says {b}\", { item: d.items[t.odd.item], a: ord(t.odd.p"
+   "more.js:1625 tems[t.odd.item], a: ord(t.odd.put + 1), b: ord(t.odd.group + 1) }) : tx(\"Put {item} {a}, the group says {b}\", { item: d.items[t.odd.item], a: ord(t.odd.p"
   ]
  },
  {
@@ -4717,6 +4732,13 @@
   "kind": "text",
   "uses": [
    "modes.js:23 esh, get name() { return tx(\"Fastest Finger\"); }, get line() { return tx(\"Put four in order, fast\"); } };"
+  ]
+ },
+ {
+  "key": "Put the cards in order",
+  "kind": "text",
+  "uses": [
+   "play.js:141 w === \"real\" ? tx(\"One question, four answers\") : now === \"classic\" ? tx(\"Put the cards in order\") : tx(\"Two cards, tap the bigger one\");"
   ]
  },
  {
@@ -4745,14 +4767,14 @@
   "key": "Rabbit",
   "kind": "text",
   "uses": [
-   "more.js:1235 te pets\"); }, get items() { return [tx(\"Dog\"), tx(\"Cat\"), tx(\"Fish\"), tx(\"Rabbit\"), tx(\"Parrot\")]; } },"
+   "more.js:1238 te pets\"); }, get items() { return [tx(\"Dog\"), tx(\"Cat\"), tx(\"Fish\"), tx(\"Rabbit\"), tx(\"Parrot\")]; } },"
   ]
  },
  {
   "key": "Rain every day",
   "kind": "text",
   "uses": [
-   "more.js:1335 q() { return tx(\"Worst thing on a holiday\"); }, get items() { return [tx(\"Rain every day\"), tx(\"Lost luggage\"), tx(\"Food poisoning\"),"
+   "more.js:1338 q() { return tx(\"Worst thing on a holiday\"); }, get items() { return [tx(\"Rain every day\"), tx(\"Lost luggage\"), tx(\"Food poisoning\"),"
   ]
  },
  {
@@ -4767,7 +4789,7 @@
   "key": "Rank {name}'s {what}",
   "kind": "text",
   "uses": [
-   "more.js:1289 h(\"h2\", { class: \"ru-x-h\", text: name ? tx(\"Rank {name}'s {what}\", { name: name, what: list.what }) : tx(\"Rank",
+   "more.js:1292 h(\"h2\", { class: \"ru-x-h\", text: name ? tx(\"Rank {name}'s {what}\", { name: name, what: list.what }) : tx(\"Rank",
    "party.js:112 h(\"h2\", { class: \"ru-x-h\", text: tx(\"Rank {name}'s {what}\", { name: d.maker, what: list.what }) }),"
   ]
  },
@@ -4775,21 +4797,21 @@
   "key": "Rank their {what}",
   "kind": "text",
   "uses": [
-   "more.js:1289 name ? tx(\"Rank {name}'s {what}\", { name: name, what: list.what }) : tx(\"Rank their {what}\", { what: list.what }) }),"
+   "more.js:1292 name ? tx(\"Rank {name}'s {what}\", { name: name, what: list.what }) : tx(\"Rank their {what}\", { what: list.what }) }),"
   ]
  },
  {
   "key": "Ranked anywhere from {a} to {b}",
   "kind": "text",
   "uses": [
-   "more.js:1632 h(\"small\", { text: tx(\"Ranked anywhere from {a} to {b}\", { a: ord(t.split.hi + 1), b: ord(t.split.lo"
+   "more.js:1635 h(\"small\", { text: tx(\"Ranked anywhere from {a} to {b}\", { a: ord(t.split.hi + 1), b: ord(t.split.lo"
   ]
  },
  {
   "key": "Reading minds",
   "kind": "text",
   "uses": [
-   "more.js:1234 wers\"); }, get items() { return [tx(\"Flying\"), tx(\"Being invisible\"), tx(\"Reading minds\"), tx(\"Teleporting\"), tx(\"Time travel\")]; } }"
+   "more.js:1237 wers\"); }, get items() { return [tx(\"Flying\"), tx(\"Being invisible\"), tx(\"Reading minds\"), tx(\"Teleporting\"), tx(\"Time travel\")]; } }"
   ]
  },
  {
@@ -4811,7 +4833,7 @@
   "key": "Reject",
   "kind": "text",
   "uses": [
-   "more.js:2009 h(\"button\", { type: \"button\", \"data-act\": \"cookies-no\", text: tx(\"Reject\"), onclick: () => this.setCookies(false) }),"
+   "more.js:2012 h(\"button\", { type: \"button\", \"data-act\": \"cookies-no\", text: tx(\"Reject\"), onclick: () => this.setCookies(false) }),"
   ]
  },
  {
@@ -4825,28 +4847,28 @@
   "key": "Reminders",
   "kind": "text",
   "uses": [
-   "more.js:2146 const out = rem ? [label(tx(\"Reminders\")), h(\"div\", { class: \"ru-card ru-rows\" }, re"
+   "more.js:2149 const out = rem ? [label(tx(\"Reminders\")), h(\"div\", { class: \"ru-card ru-rows\" }, re"
   ]
  },
  {
   "key": "Remove {x}",
   "kind": "text",
   "uses": [
-   "more.js:1499 tton\", { class: \"ru-chip ru-chip-dark\", type: \"button\", \"aria-label\": tx(\"Remove {x}\", { x: x }), onclick: () => { d.items.splice("
+   "more.js:1502 tton\", { class: \"ru-chip ru-chip-dark\", type: \"button\", \"aria-label\": tx(\"Remove {x}\", { x: x }), onclick: () => { d.items.splice("
   ]
  },
  {
   "key": "Replying with just k",
   "kind": "text",
   "uses": [
-   "more.js:1331 eing late\"), tx(\"Phone at the table\"), tx(\"Dishes left in the sink\"), tx(\"Replying with just k\")]; } },"
+   "more.js:1334 eing late\"), tx(\"Phone at the table\"), tx(\"Dishes left in the sink\"), tx(\"Replying with just k\")]; } },"
   ]
  },
  {
   "key": "Report",
   "kind": "text",
   "uses": [
-   "more.js:2159 ass: \"ru-link ru-report\", type: \"button\", \"data-act\": \"report\", text: tx(\"Report\"), onclick: () => {"
+   "more.js:2162 ass: \"ru-link ru-report\", type: \"button\", \"data-act\": \"report\", text: tx(\"Report\"), onclick: () => {"
   ]
  },
  {
@@ -4861,7 +4883,7 @@
   "key": "Report this",
   "kind": "text",
   "uses": [
-   "more.js:2166 h(\"h3\", { id: \"ru-rep-title\", text: tx(\"Report this\") }),"
+   "more.js:2169 h(\"h3\", { id: \"ru-rep-title\", text: tx(\"Report this\") }),"
   ]
  },
  {
@@ -4921,15 +4943,15 @@
   "key": "Road trip",
   "kind": "text",
   "uses": [
-   "more.js:1232 get items() { return [tx(\"Beach\"), tx(\"Mountains\"), tx(\"City break\"), tx(\"Road trip\"), tx(\"Staying home\")]; } },",
-   "more.js:1320 way to travel\"); }, get items() { return [tx(\"Train\"), tx(\"Flight\"), tx(\"Road trip\"), tx(\"Bus\"), tx(\"Bike\")]; } },"
+   "more.js:1235 get items() { return [tx(\"Beach\"), tx(\"Mountains\"), tx(\"City break\"), tx(\"Road trip\"), tx(\"Staying home\")]; } },",
+   "more.js:1323 way to travel\"); }, get items() { return [tx(\"Train\"), tx(\"Flight\"), tx(\"Road trip\"), tx(\"Bus\"), tx(\"Bike\")]; } },"
   ]
  },
  {
   "key": "Romance",
   "kind": "text",
   "uses": [
-   "more.js:1325 ); }, get items() { return [tx(\"Comedy\"), tx(\"Action\"), tx(\"Horror\"), tx(\"Romance\"), tx(\"Thriller\")]; } },"
+   "more.js:1328 ); }, get items() { return [tx(\"Comedy\"), tx(\"Action\"), tx(\"Horror\"), tx(\"Romance\"), tx(\"Thriller\")]; } },"
   ]
  },
  {
@@ -4951,36 +4973,36 @@
   "key": "Saturday",
   "kind": "text",
   "uses": [
-   "more.js:1324 rn tx(\"Best day of the week\"); }, get items() { return [tx(\"Friday\"), tx(\"Saturday\"), tx(\"Sunday\"), tx(\"Monday\")]; } },"
+   "more.js:1327 rn tx(\"Best day of the week\"); }, get items() { return [tx(\"Friday\"), tx(\"Saturday\"), tx(\"Sunday\"), tx(\"Monday\")]; } },"
   ]
  },
  {
   "key": "Save my order",
   "kind": "text",
   "uses": [
-   "more.js:1582 tn ru-btn-primary\", type: \"button\", \"data-act\": \"done\", text: again ? tx(\"Save my order\") : tx(\"Done: see the group's order\"), onclic"
+   "more.js:1585 tn ru-btn-primary\", type: \"button\", \"data-act\": \"done\", text: again ? tx(\"Save my order\") : tx(\"Done: see the group's order\"), onclic"
   ]
  },
  {
   "key": "Save your progress",
   "kind": "text",
   "uses": [
-   "more.js:2139 h(\"h2\", { id: \"ru-save-title\", class: \"ru-account-h\", text: tx(\"Save your progress\") }),",
-   "more.js:2258 save-progress\", text: mode === \"challenge\" ? tx(\"Save your scores\") : tx(\"Save your progress\"), onclick: () => {"
+   "more.js:2142 h(\"h2\", { id: \"ru-save-title\", class: \"ru-account-h\", text: tx(\"Save your progress\") }),",
+   "more.js:2261 save-progress\", text: mode === \"challenge\" ? tx(\"Save your scores\") : tx(\"Save your progress\"), onclick: () => {"
   ]
  },
  {
   "key": "Save your scores",
   "kind": "text",
   "uses": [
-   "more.js:2258 : \"button\", \"data-act\": \"save-progress\", text: mode === \"challenge\" ? tx(\"Save your scores\") : tx(\"Save your progress\"), onclick: () =>"
+   "more.js:2261 : \"button\", \"data-act\": \"save-progress\", text: mode === \"challenge\" ? tx(\"Save your scores\") : tx(\"Save your progress\"), onclick: () =>"
   ]
  },
  {
   "key": "saved by a freeze",
   "kind": "text",
   "uses": [
-   "more.js:1065 (kind === \"played\" ? \", \" + tx(\"played\") : kind === \"frozen\" ? \", \" + tx(\"saved by a freeze\") : \"\") }, String(d)));"
+   "more.js:1068 (kind === \"played\" ? \", \" + tx(\"played\") : kind === \"frozen\" ? \", \" + tx(\"saved by a freeze\") : \"\") }, String(d)));"
   ]
  },
  {
@@ -5016,14 +5038,14 @@
   "key": "Search {cats}",
   "kind": "text",
   "uses": [
-   "play.js:348 search-in\", enterkeyhint: \"search\", autocomplete: \"off\", placeholder: tx(\"Search {cats}\", { cats: T._.plural(this.decks.length, \"cate"
+   "play.js:356 search-in\", enterkeyhint: \"search\", autocomplete: \"off\", placeholder: tx(\"Search {cats}\", { cats: T._.plural(this.decks.length, \"cate"
   ]
  },
  {
   "key": "Search categories",
   "kind": "text",
   "uses": [
-   "play.js:348 plural(this.decks.length, \"category\", \"categories\") }), \"aria-label\": tx(\"Search categories\"),"
+   "play.js:356 plural(this.decks.length, \"category\", \"categories\") }), \"aria-label\": tx(\"Search categories\"),"
   ]
  },
  {
@@ -5073,14 +5095,14 @@
   "key": "Seeing family",
   "kind": "text",
   "uses": [
-   "more.js:1233 x(\"Sleeping in\"), tx(\"A party\"), tx(\"Sport\"), tx(\"Films and series\"), tx(\"Seeing family\")]; } },"
+   "more.js:1236 x(\"Sleeping in\"), tx(\"A party\"), tx(\"Sport\"), tx(\"Films and series\"), tx(\"Seeing family\")]; } },"
   ]
  },
  {
   "key": "Send",
   "kind": "text",
   "uses": [
-   "play.js:258 ign({ p: \"today\" }, this.fromParams())), e.currentTarget, \"today\") }, tx(\"Send\")));"
+   "play.js:266 ign({ p: \"today\" }, this.fromParams())), e.currentTarget, \"today\") }, tx(\"Send\")));"
   ]
  },
  {
@@ -5103,7 +5125,7 @@
   "kind": "text",
   "uses": [
    "ui.js:2929 given ? shareBtn(\" ru-btn-primary\", given.madeUp ? tx(\"Challenge\") : tx(\"Send it back\"))",
-   "more.js:567 : [given !== null && !o.madeUp ? tx(\"Send it back\") : tx(\"Challenge\"), (e) => this.shareText(te"
+   "more.js:570 : [given !== null && !o.madeUp ? tx(\"Send it back\") : tx(\"Challenge\"), (e) => this.shareText(te"
   ]
  },
  {
@@ -5117,7 +5139,7 @@
   "key": "Send to friends",
   "kind": "text",
   "uses": [
-   "more.js:1276 s: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"send\", text: tx(\"Send to friends\"), onclick: (e) => this.shareText(text, link,",
+   "more.js:1279 s: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"send\", text: tx(\"Send to friends\"), onclick: (e) => this.shareText(text, link,",
    "party.js:82 u-btn ru-btn-primary\", type: \"button\", \"data-act\": \"quiz-send\", text: tx(\"Send to friends\"), onclick: (e) => this.shareText(text, link,"
   ]
  },
@@ -5125,22 +5147,22 @@
   "key": "Send to the group",
   "kind": "text",
   "uses": [
-   "more.js:1611 s: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"send\", text: tx(\"Send to the group\"), onclick: (e) => this.settleSend(code, d, \"",
-   "more.js:1647 s: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"send\", text: tx(\"Send to the group\"), onclick: (e) => this.settleSend(code, d, \""
+   "more.js:1614 s: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"send\", text: tx(\"Send to the group\"), onclick: (e) => this.settleSend(code, d, \"",
+   "more.js:1650 s: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"send\", text: tx(\"Send to the group\"), onclick: (e) => this.settleSend(code, d, \""
   ]
  },
  {
   "key": "Send today's game",
   "kind": "text",
   "uses": [
-   "play.js:257 : h(\"div\", { class: \"ru-wempty\" }, h(\"b\", { text: tx(\"Send today's game\") }), h(\"small\", { text: tx(\"When a friend pl"
+   "play.js:265 : h(\"div\", { class: \"ru-wempty\" }, h(\"b\", { text: tx(\"Send today's game\") }), h(\"small\", { text: tx(\"When a friend pl"
   ]
  },
  {
   "key": "Send your score back",
   "kind": "text",
   "uses": [
-   "more.js:1310 n\", { class: \"ru-btn\", type: \"button\", \"data-act\": \"send-back\", text: tx(\"Send your score back\"), onclick: (e) => this.shareText(text, \"\", e"
+   "more.js:1313 n\", { class: \"ru-btn\", type: \"button\", \"data-act\": \"send-back\", text: tx(\"Send your score back\"), onclick: (e) => this.shareText(text, \"\", e"
   ]
  },
  {
@@ -5155,8 +5177,8 @@
   "key": "Settle it",
   "kind": "text",
   "uses": [
-   "more.js:1470 pageHead(tx(\"Settle it\"), back(this)),",
-   "more.js:1545 pageHead(tx(\"Settle it\"), () => (d.own ? this.settleWrite(d) : this."
+   "more.js:1473 pageHead(tx(\"Settle it\"), back(this)),",
+   "more.js:1548 pageHead(tx(\"Settle it\"), () => (d.own ? this.settleWrite(d) : this."
   ]
  },
  {
@@ -5171,14 +5193,14 @@
   "key": "Share my streak",
   "kind": "text",
   "uses": [
-   "more.js:1029 { class: \"ru-btn\", type: \"button\", \"data-act\": \"streak-share\", text: tx(\"Share my streak\"), onclick: (e) => this.shareStreak(s.n, e.cu"
+   "more.js:1032 { class: \"ru-btn\", type: \"button\", \"data-act\": \"streak-share\", text: tx(\"Share my streak\"), onclick: (e) => this.shareStreak(s.n, e.cu"
   ]
  },
  {
   "key": "Share the final order",
   "kind": "text",
   "uses": [
-   "more.js:1650 utton\", { class: \"ru-btn\", type: \"button\", \"data-act\": \"final\", text: tx(\"Share the final order\"), onclick: (e) => this.settleSend(code, d, \""
+   "more.js:1653 utton\", { class: \"ru-btn\", type: \"button\", \"data-act\": \"final\", text: tx(\"Share the final order\"), onclick: (e) => this.settleSend(code, d, \""
   ]
  },
  {
@@ -5200,36 +5222,36 @@
   "key": "Sign out",
   "kind": "text",
   "uses": [
-   "more.js:2136 ton\", { class: \"ru-btn\", type: \"button\", \"data-act\": \"signout\", text: tx(\"Sign out\"), onclick: async () => { await this.cloud.si",
-   "more.js:2151 row(\"signout\", tx(\"Sign out\"), this.cloud.session().email || null, async"
+   "more.js:2139 ton\", { class: \"ru-btn\", type: \"button\", \"data-act\": \"signout\", text: tx(\"Sign out\"), onclick: async () => { await this.cloud.si",
+   "more.js:2154 row(\"signout\", tx(\"Sign out\"), this.cloud.session().email || null, async"
   ]
  },
  {
   "key": "Signed in as {who}",
   "kind": "rich",
   "uses": [
-   "more.js:2135 h(\"p\", null, rich(\"Signed in as {who}\", { who: h(\"b\", { text: s.email || tx(\"you\""
+   "more.js:2138 h(\"p\", null, rich(\"Signed in as {who}\", { who: h(\"b\", { text: s.email || tx(\"you\""
   ]
  },
  {
   "key": "Signed in, your progress is saved",
   "kind": "text",
   "uses": [
-   "more.js:1952 in\") { this.note(\"signin\"); this.after = () => { this.you(); this.say(tx(\"Signed in, your progress is saved\")); }; }"
+   "more.js:1955 in\") { this.note(\"signin\"); this.after = () => { this.you(); this.say(tx(\"Signed in, your progress is saved\")); }; }"
   ]
  },
  {
   "key": "Signed out",
   "kind": "text",
   "uses": [
-   "more.js:2151 ync () => { await this.cloud.signOut(); this.settings(from); this.say(tx(\"Signed out\")); }),"
+   "more.js:2154 ync () => { await this.cloud.signOut(); this.settings(from); this.say(tx(\"Signed out\")); }),"
   ]
  },
  {
   "key": "Signed out, your progress stays on this device",
   "kind": "text",
   "uses": [
-   "more.js:2136 click: async () => { await this.cloud.signOut(); this.you(); this.say(tx(\"Signed out, your progress stays on this device\")); } }));"
+   "more.js:2139 click: async () => { await this.cloud.signOut(); this.you(); this.say(tx(\"Signed out, your progress stays on this device\")); } }));"
   ]
  },
  {
@@ -5243,14 +5265,14 @@
   "key": "Skip",
   "kind": "text",
   "uses": [
-   "play.js:399 \", onclick: () => { this.st.set(\"favsAsked\", true); this.home(); } }, tx(\"Skip\"))),"
+   "play.js:407 \", onclick: () => { this.st.set(\"favsAsked\", true); this.home(); } }, tx(\"Skip\"))),"
   ]
  },
  {
   "key": "Sleeping in",
   "kind": "text",
   "uses": [
-   "more.js:1233 urn tx(\"favourite ways to spend a weekend\"); }, get items() { return [tx(\"Sleeping in\"), tx(\"A party\"), tx(\"Sport\"), tx(\"Films and"
+   "more.js:1236 urn tx(\"favourite ways to spend a weekend\"); }, get items() { return [tx(\"Sleeping in\"), tx(\"A party\"), tx(\"Sport\"), tx(\"Films and"
   ]
  },
  {
@@ -5272,14 +5294,14 @@
   "kind": "text",
   "uses": [
    "ui.js:3422 tion\"), tx(\"The fact\"), tx(\"The translation\"), tx(\"The source link\"), tx(\"Something else\")];",
-   "more.js:2167 offensive\", tx(\"Offensive\")), pick(\"spam\", tx(\"Spam\")), pick(\"other\", tx(\"Something else\")),"
+   "more.js:2170 offensive\", tx(\"Offensive\")), pick(\"spam\", tx(\"Spam\")), pick(\"other\", tx(\"Something else\")),"
   ]
  },
  {
   "key": "Something in the list isn't allowed",
   "kind": "text",
   "uses": [
-   "more.js:1559 (!got || got.error) { err.textContent = got && got.error === \"bad\" ? tx(\"Something in the list isn't allowed\") : offline(); return; }"
+   "more.js:1562 (!got || got.error) { err.textContent = got && got.error === \"bad\" ? tx(\"Something in the list isn't allowed\") : offline(); return; }"
   ]
  },
  {
@@ -5315,7 +5337,7 @@
   "key": "Spam",
   "kind": "text",
   "uses": [
-   "more.js:2167 ass: \"ru-actions\" }, pick(\"offensive\", tx(\"Offensive\")), pick(\"spam\", tx(\"Spam\")), pick(\"other\", tx(\"Something else\")),"
+   "more.js:2170 ass: \"ru-actions\" }, pick(\"offensive\", tx(\"Offensive\")), pick(\"spam\", tx(\"Spam\")), pick(\"other\", tx(\"Something else\")),"
   ]
  },
  {
@@ -5329,7 +5351,7 @@
   "key": "Split the group",
   "kind": "text",
   "uses": [
-   "more.js:1631 iv\", { class: \"ru-call split\", \"data-call\": \"split\" }, h(\"b\", { text: tx(\"Split the group\") }), h(\"span\", { text: d.items[t.split.item]"
+   "more.js:1634 iv\", { class: \"ru-call split\", \"data-call\": \"split\" }, h(\"b\", { text: tx(\"Split the group\") }), h(\"span\", { text: d.items[t.split.item]"
   ]
  },
  {
@@ -5337,7 +5359,7 @@
   "kind": "text",
   "uses": [
    "ui.js:1207 const GROUP_ORDER = [\"Sport\", \"Film and TV\", \"Music\", \"Games\", \"Celebrities\"",
-   "more.js:1233 weekend\"); }, get items() { return [tx(\"Sleeping in\"), tx(\"A party\"), tx(\"Sport\"), tx(\"Films and series\"), tx(\"Seeing family\""
+   "more.js:1236 weekend\"); }, get items() { return [tx(\"Sleeping in\"), tx(\"A party\"), tx(\"Sport\"), tx(\"Films and series\"), tx(\"Seeing family\""
   ]
  },
  {
@@ -5373,7 +5395,7 @@
   "key": "Spring",
   "kind": "text",
   "uses": [
-   "more.js:1319 (\"Best season\"); }, get items() { return [tx(\"Summer\"), tx(\"Winter\"), tx(\"Spring\"), tx(\"Autumn\")]; } },"
+   "more.js:1322 (\"Best season\"); }, get items() { return [tx(\"Summer\"), tx(\"Winter\"), tx(\"Spring\"), tx(\"Autumn\")]; } },"
   ]
  },
  {
@@ -5395,15 +5417,15 @@
   "key": "Start a debate",
   "kind": "text",
   "uses": [
-   "more.js:1738 ss: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"new\", text: tx(\"Start a debate\"), onclick: () => this.settle() })]);"
+   "more.js:1741 ss: \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"new\", text: tx(\"Start a debate\"), onclick: () => this.settle() })]);"
   ]
  },
  {
   "key": "Start a new debate",
   "kind": "text",
   "uses": [
-   "more.js:1614 button\", { class: \"ru-link\", type: \"button\", \"data-act\": \"new\", text: tx(\"Start a new debate\"), onclick: () => this.settle() })",
-   "more.js:1652 button\", { class: \"ru-link\", type: \"button\", \"data-act\": \"new\", text: tx(\"Start a new debate\"), onclick: () => this.settle() }))"
+   "more.js:1617 button\", { class: \"ru-link\", type: \"button\", \"data-act\": \"new\", text: tx(\"Start a new debate\"), onclick: () => this.settle() })",
+   "more.js:1655 button\", { class: \"ru-link\", type: \"button\", \"data-act\": \"new\", text: tx(\"Start a new debate\"), onclick: () => this.settle() }))"
   ]
  },
  {
@@ -5417,7 +5439,7 @@
   "key": "Start playing",
   "kind": "text",
   "uses": [
-   "play.js:406 : \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"start\", text: tx(\"Start playing\"), onclick: done })))"
+   "play.js:414 : \"ru-btn ru-btn-primary\", type: \"button\", \"data-act\": \"start\", text: tx(\"Start playing\"), onclick: done })))"
   ]
  },
  {
@@ -5431,7 +5453,7 @@
   "key": "Staying home",
   "kind": "text",
   "uses": [
-   "more.js:1232 urn [tx(\"Beach\"), tx(\"Mountains\"), tx(\"City break\"), tx(\"Road trip\"), tx(\"Staying home\")]; } },"
+   "more.js:1235 urn [tx(\"Beach\"), tx(\"Mountains\"), tx(\"City break\"), tx(\"Road trip\"), tx(\"Staying home\")]; } },"
   ]
  },
  {
@@ -5452,28 +5474,28 @@
   "key": "Strawberry",
   "kind": "text",
   "uses": [
-   "more.js:1323 m flavour\"); }, get items() { return [tx(\"Chocolate\"), tx(\"Vanilla\"), tx(\"Strawberry\"), tx(\"Pistachio\"), tx(\"Mint\")]; } },"
+   "more.js:1326 m flavour\"); }, get items() { return [tx(\"Chocolate\"), tx(\"Vanilla\"), tx(\"Strawberry\"), tx(\"Pistachio\"), tx(\"Mint\")]; } },"
   ]
  },
  {
   "key": "Streak",
   "kind": "text",
   "uses": [
-   "more.js:1023 pageHead(tx(\"Streak\"), back),"
+   "more.js:1026 pageHead(tx(\"Streak\"), back),"
   ]
  },
  {
   "key": "streak freeze|streak freezes",
   "kind": "plural",
   "uses": [
-   "more.js:756 ss: \"ru-fzbadge\" + (cls ? \" \" + cls : \"\"), role: \"img\", \"aria-label\": plural(n, \"streak freeze\", \"streak freezes\") },"
+   "more.js:759 ss: \"ru-fzbadge\" + (cls ? \" \" + cls : \"\"), role: \"img\", \"aria-label\": plural(n, \"streak freeze\", \"streak freezes\") },"
   ]
  },
  {
   "key": "Streak freezes",
   "kind": "text",
   "uses": [
-   "more.js:1036 , { class: \"row\" }, freezeBadge(fz, 46), rulesBtn), h(\"span\", { text: tx(\"Streak freezes\") }))),"
+   "more.js:1039 , { class: \"row\" }, freezeBadge(fz, 46), rulesBtn), h(\"span\", { text: tx(\"Streak freezes\") }))),"
   ]
  },
  {
@@ -5487,50 +5509,50 @@
   "key": "Summer",
   "kind": "text",
   "uses": [
-   "more.js:1319 season\", get q() { return tx(\"Best season\"); }, get items() { return [tx(\"Summer\"), tx(\"Winter\"), tx(\"Spring\"), tx(\"Autumn\")];"
+   "more.js:1322 season\", get q() { return tx(\"Best season\"); }, get items() { return [tx(\"Summer\"), tx(\"Winter\"), tx(\"Spring\"), tx(\"Autumn\")];"
   ]
  },
  {
   "key": "Sunburn",
   "kind": "text",
   "uses": [
-   "more.js:1335 y\"), tx(\"Lost luggage\"), tx(\"Food poisoning\"), tx(\"A missed flight\"), tx(\"Sunburn\")]; } }"
+   "more.js:1338 y\"), tx(\"Lost luggage\"), tx(\"Food poisoning\"), tx(\"A missed flight\"), tx(\"Sunburn\")]; } }"
   ]
  },
  {
   "key": "Sunday",
   "kind": "text",
   "uses": [
-   "more.js:1324 of the week\"); }, get items() { return [tx(\"Friday\"), tx(\"Saturday\"), tx(\"Sunday\"), tx(\"Monday\")]; } },"
+   "more.js:1327 of the week\"); }, get items() { return [tx(\"Friday\"), tx(\"Saturday\"), tx(\"Sunday\"), tx(\"Monday\")]; } },"
   ]
  },
  {
   "key": "Superpowers",
   "kind": "text",
   "uses": [
-   "more.js:1234 { id: \"power\", get name() { return tx(\"Superpowers\"); }, get what() { return tx(\"favourite super"
+   "more.js:1237 { id: \"power\", get name() { return tx(\"Superpowers\"); }, get what() { return tx(\"favourite super"
   ]
  },
  {
   "key": "Survival",
   "kind": "text",
   "uses": [
-   "more.js:554 const text = this.o.title + \" · \" + (surv ? tx(\"Survival\") : tx(\"Rush\")) + \" · \" + where + \"\\n\" + (who",
-   "more.js:563 ? star.d.id : null, kicker: [o.daily ? tx(\"Today's puzzle\") : surv ? tx(\"Survival\") : tx(\"Rush\"), deck0 ? deck0.name : tx(\"Mix\""
+   "more.js:557 const text = this.o.title + \" · \" + (surv ? tx(\"Survival\") : tx(\"Rush\")) + \" · \" + where + \"\\n\" + (who",
+   "more.js:566 ? star.d.id : null, kicker: [o.daily ? tx(\"Today's puzzle\") : surv ? tx(\"Survival\") : tx(\"Rush\"), deck0 ? deck0.name : tx(\"Mix\""
   ]
  },
  {
   "key": "Sushi",
   "kind": "text",
   "uses": [
-   "more.js:1231 vourite foods\"); }, get items() { return [tx(\"Pizza\"), tx(\"Biryani\"), tx(\"Sushi\"), tx(\"Ice cream\"), tx(\"Tacos\")]; } },"
+   "more.js:1234 vourite foods\"); }, get items() { return [tx(\"Pizza\"), tx(\"Biryani\"), tx(\"Sushi\"), tx(\"Ice cream\"), tx(\"Tacos\")]; } },"
   ]
  },
  {
   "key": "Tacos",
   "kind": "text",
   "uses": [
-   "more.js:1231 ) { return [tx(\"Pizza\"), tx(\"Biryani\"), tx(\"Sushi\"), tx(\"Ice cream\"), tx(\"Tacos\")]; } },"
+   "more.js:1234 ) { return [tx(\"Pizza\"), tx(\"Biryani\"), tx(\"Sushi\"), tx(\"Ice cream\"), tx(\"Tacos\")]; } },"
   ]
  },
  {
@@ -5573,7 +5595,7 @@
   "key": "Tea",
   "kind": "text",
   "uses": [
-   "more.js:1236 return tx(\"favourite drinks\"); }, get items() { return [tx(\"Coffee\"), tx(\"Tea\"), tx(\"Juice\"), tx(\"Fizzy drinks\"), tx(\"Water"
+   "more.js:1239 return tx(\"favourite drinks\"); }, get items() { return [tx(\"Coffee\"), tx(\"Tea\"), tx(\"Juice\"), tx(\"Fizzy drinks\"), tx(\"Water"
   ]
  },
  {
@@ -5587,7 +5609,7 @@
   "key": "Teleporting",
   "kind": "text",
   "uses": [
-   "more.js:1234 ) { return [tx(\"Flying\"), tx(\"Being invisible\"), tx(\"Reading minds\"), tx(\"Teleporting\"), tx(\"Time travel\")]; } },"
+   "more.js:1237 ) { return [tx(\"Flying\"), tx(\"Being invisible\"), tx(\"Reading minds\"), tx(\"Teleporting\"), tx(\"Time travel\")]; } },"
   ]
  },
  {
@@ -5616,7 +5638,7 @@
   "kind": "text",
   "uses": [
    "ui.js:1394 [[\"privacy\", tx(\"Privacy policy\")], [\"terms\", tx(\"Terms of Use\")]].map(([a, w]) => h(\"a\", { class: \"ru-row\",",
-   "more.js:2079 h(\"h2\", { id: \"ru-terms-h\", text: tx(\"Terms of Use\") }),"
+   "more.js:2082 h(\"h2\", { id: \"ru-terms-h\", text: tx(\"Terms of Use\") }),"
   ]
  },
  {
@@ -5630,14 +5652,14 @@
   "key": "Thanks, we'll look at it",
   "kind": "text",
   "uses": [
-   "more.js:2163 close(); this.say(r.ok ? tx(\"Thanks, we'll look at it\") : offline());"
+   "more.js:2166 close(); this.say(r.ok ? tx(\"Thanks, we'll look at it\") : offline());"
   ]
  },
  {
   "key": "That debate has closed",
   "kind": "text",
   "uses": [
-   "more.js:1591 if (got && got.error === \"gone\") { this.settle(tx(\"That debate has closed\")); return; }"
+   "more.js:1594 if (got && got.error === \"gone\") { this.settle(tx(\"That debate has closed\")); return; }"
   ]
  },
  {
@@ -5651,14 +5673,14 @@
   "key": "That sign-in link didn't work, ask for a new one",
   "kind": "text",
   "uses": [
-   "more.js:1953 if (came === \"failed\") this.after = () => { this.you(); this.say(tx(\"That sign-in link didn't work, ask for a new one\")); };"
+   "more.js:1956 if (came === \"failed\") this.after = () => { this.you(); this.say(tx(\"That sign-in link didn't work, ask for a new one\")); };"
   ]
  },
  {
   "key": "That's {n}, the most",
   "kind": "text",
   "uses": [
-   "more.js:1502 add.placeholder = full ? tx(\"That's {n}, the most\", { n: MAX }) : d.items.length ? tx(\"Add anot"
+   "more.js:1505 add.placeholder = full ? tx(\"That's {n}, the most\", { n: MAX }) : d.items.length ? tx(\"Add anot"
   ]
  },
  {
@@ -5679,8 +5701,8 @@
   "key": "The debate",
   "kind": "text",
   "uses": [
-   "more.js:1486 maxlength: \"80\", placeholder: tx(\"What's the debate?\"), \"aria-label\": tx(\"The debate\"), enterkeyhint: \"next\",",
-   "more.js:1522 label(tx(\"The debate\")), q,"
+   "more.js:1489 maxlength: \"80\", placeholder: tx(\"What's the debate?\"), \"aria-label\": tx(\"The debate\"), enterkeyhint: \"next\",",
+   "more.js:1525 label(tx(\"The debate\")), q,"
   ]
  },
  {
@@ -5694,29 +5716,29 @@
   "key": "The fire",
   "kind": "text",
   "uses": [
-   "more.js:1025 h(\"div\", { class: \"fl\", role: \"button\", tabindex: \"0\", \"aria-label\": tx(\"The fire\"), onclick: () => flame.tap(), onkeydown: (e)"
+   "more.js:1028 h(\"div\", { class: \"fl\", role: \"button\", tabindex: \"0\", \"aria-label\": tx(\"The fire\"), onclick: () => flame.tap(), onkeydown: (e)"
   ]
  },
  {
   "key": "The group's order",
   "kind": "text",
   "uses": [
-   "more.js:1643 label(tx(\"The group's order\")),",
-   "more.js:1714 5C5677\"; x.font = \"600 36px Rubik, system-ui, sans-serif\"; x.fillText(tx(\"The group's order\") + \" · \" + tx(\"{n} ranked\", { n: d.count }),"
+   "more.js:1646 label(tx(\"The group's order\")),",
+   "more.js:1717 5C5677\"; x.font = \"600 36px Rubik, system-ui, sans-serif\"; x.fillText(tx(\"The group's order\") + \" · \" + tx(\"{n} ranked\", { n: d.count }),"
   ]
  },
  {
   "key": "The group's order ({n} ranked):",
   "kind": "text",
   "uses": [
-   "more.js:1684 words = head + \"\\n\" + tx(\"The group's order ({n} ranked):\", { n: d.count }) + \"\\n\" + t.group.map((it, k"
+   "more.js:1687 words = head + \"\\n\" + tx(\"The group's order ({n} ranked):\", { n: d.count }) + \"\\n\" + t.group.map((it, k"
   ]
  },
  {
   "key": "The last seven days",
   "kind": "text",
   "uses": [
-   "more.js:762 return h(\"div\", { class: \"ru-week\", role: \"img\", \"aria-label\": tx(\"The last seven days\") }, [6, 5, 4, 3, 2, 1, 0].map((back) => {"
+   "more.js:765 return h(\"div\", { class: \"ru-week\", role: \"img\", \"aria-label\": tx(\"The last seven days\") }, [6, 5, 4, 3, 2, 1, 0].map((back) => {"
   ]
  },
  {
@@ -5737,7 +5759,7 @@
   "key": "The pet",
   "kind": "text",
   "uses": [
-   "more.js:1333 tx(\"My phone\"), tx(\"Old photos\"), tx(\"My passport\"), tx(\"My laptop\"), tx(\"The pet\")]; } },"
+   "more.js:1336 tx(\"My phone\"), tx(\"Old photos\"), tx(\"My passport\"), tx(\"My laptop\"), tx(\"The pet\")]; } },"
   ]
  },
  {
@@ -5765,7 +5787,7 @@
   "key": "Their order:",
   "kind": "text",
   "uses": [
-   "more.js:1305 ass: \"ru-small\", text: name ? tx(\"{name}'s order:\", { name: name }) : tx(\"Their order:\") }),"
+   "more.js:1308 ass: \"ru-small\", text: name ? tx(\"{name}'s order:\", { name: name }) : tx(\"Their order:\") }),"
   ]
  },
  {
@@ -5786,14 +5808,14 @@
   "key": "This debate isn't here",
   "kind": "text",
   "uses": [
-   "more.js:1736 h(\"h2\", { class: \"ru-x-h\", text: tx(\"This debate isn't here\") }),"
+   "more.js:1739 h(\"h2\", { class: \"ru-x-h\", text: tx(\"This debate isn't here\") }),"
   ]
  },
  {
   "key": "This device keeps its progress",
   "kind": "text",
   "uses": [
-   "more.js:2152 row(\"delete-account\", tx(\"Delete my account\"), tx(\"This device keeps its progress\"), () => this.confirmDeleteAccount(from), tru"
+   "more.js:2155 row(\"delete-account\", tx(\"Delete my account\"), tx(\"This device keeps its progress\"), () => this.confirmDeleteAccount(from), tru"
   ]
  },
  {
@@ -5857,7 +5879,7 @@
   "key": "Thriller",
   "kind": "text",
   "uses": [
-   "more.js:1325 () { return [tx(\"Comedy\"), tx(\"Action\"), tx(\"Horror\"), tx(\"Romance\"), tx(\"Thriller\")]; } },"
+   "more.js:1328 () { return [tx(\"Comedy\"), tx(\"Action\"), tx(\"Horror\"), tx(\"Romance\"), tx(\"Thriller\")]; } },"
   ]
  },
  {
@@ -5885,14 +5907,14 @@
   "key": "Time left",
   "kind": "text",
   "uses": [
-   "more.js:369 arts() : h(\"div\", { class: \"ru-rushbar\", role: \"timer\", \"aria-label\": tx(\"Time left\"), \"data-low\": String(timeLeft() < 10000) },"
+   "more.js:372 arts() : h(\"div\", { class: \"ru-rushbar\", role: \"timer\", \"aria-label\": tx(\"Time left\"), \"data-low\": String(timeLeft() < 10000) },"
   ]
  },
  {
   "key": "Time to get to know {name} better",
   "kind": "text",
   "uses": [
-   "more.js:1303 x(\"You know your friend well\")) : right >= 2 ? tx(\"Not bad\") : name ? tx(\"Time to get to know {name} better\", { name: name }) : tx(\"Time to get to know y",
+   "more.js:1306 x(\"You know your friend well\")) : right >= 2 ? tx(\"Not bad\") : name ? tx(\"Time to get to know {name} better\", { name: name }) : tx(\"Time to get to know y",
    "party.js:70 me} well\", { name: d.maker }) : right >= most * 0.3 ? tx(\"Not bad\") : tx(\"Time to get to know {name} better\", { name: d.maker });"
   ]
  },
@@ -5900,14 +5922,14 @@
   "key": "Time to get to know your friend better",
   "kind": "text",
   "uses": [
-   "more.js:1303 \") : name ? tx(\"Time to get to know {name} better\", { name: name }) : tx(\"Time to get to know your friend better\") })),"
+   "more.js:1306 \") : name ? tx(\"Time to get to know {name} better\", { name: name }) : tx(\"Time to get to know your friend better\") })),"
   ]
  },
  {
   "key": "Time travel",
   "kind": "text",
   "uses": [
-   "more.js:1234 ing\"), tx(\"Being invisible\"), tx(\"Reading minds\"), tx(\"Teleporting\"), tx(\"Time travel\")]; } },"
+   "more.js:1237 ing\"), tx(\"Being invisible\"), tx(\"Reading minds\"), tx(\"Teleporting\"), tx(\"Time travel\")]; } },"
   ]
  },
  {
@@ -5915,7 +5937,7 @@
   "kind": "text",
   "uses": [
    "modes.js:328 st verdict = ok ? tx(\"Perfect · {s} s\", { s: secs(ms) }) : timedOut ? tx(\"Time's up\") : tx(\"{n} of 4 in place\", { n: inPlace });",
-   "quiz.js:272 const head = ok ? tx(\"Right\") : timeUp ? tx(\"Time's up\") : q.kind === \"number\" ? tx(\"It's {x}\", { x:"
+   "quiz.js:283 const head = ok ? tx(\"Right\") : timeUp ? tx(\"Time's up\") : q.kind === \"number\" ? tx(\"It's {x}\", { x:"
   ]
  },
  {
@@ -5929,7 +5951,7 @@
   "key": "To play, accept the Terms of Use and confirm you're 13 or older",
   "kind": "text",
   "uses": [
-   "more.js:2080 h(\"p\", { class: \"ru-fp-sub\", text: tx(\"To play, accept the Terms of Use and confirm you're 13 or older\") }),"
+   "more.js:2083 h(\"p\", { class: \"ru-fp-sub\", text: tx(\"To play, accept the Terms of Use and confirm you're 13 or older\") }),"
   ]
  },
  {
@@ -5943,8 +5965,8 @@
   "key": "Toast",
   "kind": "text",
   "uses": [
-   "more.js:1326 ); }, get items() { return [tx(\"Eggs\"), tx(\"Pancakes\"), tx(\"Cereal\"), tx(\"Toast\"), tx(\"Fruit\")]; } }",
-   "more.js:1332 stant noodles\"), tx(\"Leftover pizza\"), tx(\"Cereal\"), tx(\"Chocolate\"), tx(\"Toast\")]; } },"
+   "more.js:1329 ); }, get items() { return [tx(\"Eggs\"), tx(\"Pancakes\"), tx(\"Cereal\"), tx(\"Toast\"), tx(\"Fruit\")]; } }",
+   "more.js:1335 stant noodles\"), tx(\"Leftover pizza\"), tx(\"Cereal\"), tx(\"Chocolate\"), tx(\"Toast\")]; } },"
   ]
  },
  {
@@ -5960,7 +5982,7 @@
   "kind": "text",
   "uses": [
    "ui.js:2935 this.endPhoto(topCard, deck && deck.id, [mode === \"daily\" ? tx(\"Today's game\") : tour ? tx(\"World Tour\") : tx(\"Rank\"), dec",
-   "play.js:149 ction\", { class: \"ru-today2\" + (result ? \" done\" : \"\"), \"aria-label\": tx(\"Today's game\"), style: this.picStyle(null, deck.id) },"
+   "play.js:155 ction\", { class: \"ru-today2\" + (result ? \" done\" : \"\"), \"aria-label\": tx(\"Today's game\"), style: this.picStyle(null, deck.id) },"
   ]
  },
  {
@@ -5975,8 +5997,8 @@
   "key": "Today's puzzle is waiting",
   "kind": "text",
   "uses": [
-   "more.js:737 A quick game keeps your {n}-day streak going\", { n: \"%n\" })], start: [tx(\"Today's puzzle is waiting\"), tx(\"One quick game today?\"), tx(\"Eight til",
-   "more.js:1091 Today(), s.n > 0 ? tx(\"Your {n}-day streak is waiting\", { n: s.n }) : tx(\"Today's puzzle is waiting\"));"
+   "more.js:740 A quick game keeps your {n}-day streak going\", { n: \"%n\" })], start: [tx(\"Today's puzzle is waiting\"), tx(\"One quick game today?\"), tx(\"Eight til",
+   "more.js:1094 Today(), s.n > 0 ? tx(\"Your {n}-day streak is waiting\", { n: s.n }) : tx(\"Today's puzzle is waiting\"));"
   ]
  },
  {
@@ -5997,21 +6019,21 @@
   "key": "Topics",
   "kind": "text",
   "uses": [
-   "play.js:402 h(\"div\", { class: \"ru-lbl\" }, h(\"h2\", { text: tx(\"Topics\") }), h(\"i\", { \"aria-hidden\": \"true\" })),"
+   "play.js:410 h(\"div\", { class: \"ru-lbl\" }, h(\"h2\", { text: tx(\"Topics\") }), h(\"i\", { \"aria-hidden\": \"true\" })),"
   ]
  },
  {
   "key": "Traffic was terrible",
   "kind": "text",
   "uses": [
-   "more.js:1330 being late\"); }, get items() { return [tx(\"My alarm didn't go off\"), tx(\"Traffic was terrible\"), tx(\"I forgot\"), tx(\"I was on my way\"), tx("
+   "more.js:1333 being late\"); }, get items() { return [tx(\"My alarm didn't go off\"), tx(\"Traffic was terrible\"), tx(\"I forgot\"), tx(\"I was on my way\"), tx("
   ]
  },
  {
   "key": "Train",
   "kind": "text",
   "uses": [
-   "more.js:1320 , get q() { return tx(\"Best way to travel\"); }, get items() { return [tx(\"Train\"), tx(\"Flight\"), tx(\"Road trip\"), tx(\"Bus\"),"
+   "more.js:1323 , get q() { return tx(\"Best way to travel\"); }, get items() { return [tx(\"Train\"), tx(\"Flight\"), tx(\"Road trip\"), tx(\"Bus\"),"
   ]
  },
  {
@@ -6025,7 +6047,7 @@
   "key": "Triviw is now Skala",
   "kind": "text",
   "uses": [
-   "more.js:1945 this.moved); if (this.moved === \"played\") setTimeout(() => this.toast(tx(\"Triviw is now Skala\"), 5000), 700); this.moved = null; }"
+   "more.js:1948 this.moved); if (this.moved === \"played\") setTimeout(() => this.toast(tx(\"Triviw is now Skala\"), 5000), 700); this.moved = null; }"
   ]
  },
  {
@@ -6039,23 +6061,30 @@
   "key": "Turn on notifications for Skala in your phone's settings",
   "kind": "text",
   "uses": [
-   "more.js:1097 { this.st.set(\"reminder\", true); this.nativeRemind(); } else this.say(tx(\"Turn on notifications for Skala in your phone's settings\")); b.disabled = false; redraw(); } },",
-   "more.js:1123 if (perm !== \"granted\") { this.say(tx(\"Turn on notifications for Skala in your phone's settings\")); return false; }"
+   "more.js:1100 { this.st.set(\"reminder\", true); this.nativeRemind(); } else this.say(tx(\"Turn on notifications for Skala in your phone's settings\")); b.disabled = false; redraw(); } },",
+   "more.js:1126 if (perm !== \"granted\") { this.say(tx(\"Turn on notifications for Skala in your phone's settings\")); return false; }"
+  ]
+ },
+ {
+  "key": "Two cards, tap the bigger one",
+  "kind": "text",
+  "uses": [
+   "play.js:141 , four answers\") : now === \"classic\" ? tx(\"Put the cards in order\") : tx(\"Two cards, tap the bigger one\");"
   ]
  },
  {
   "key": "Type one",
   "kind": "text",
   "uses": [
-   "more.js:1492 nput\", { class: \"ru-in\", type: \"text\", maxlength: \"300\", placeholder: tx(\"Type one\"), \"aria-label\": tx(\"Type one thing to rank\")",
-   "more.js:1502 's {n}, the most\", { n: MAX }) : d.items.length ? tx(\"Add another\") : tx(\"Type one\");"
+   "more.js:1495 nput\", { class: \"ru-in\", type: \"text\", maxlength: \"300\", placeholder: tx(\"Type one\"), \"aria-label\": tx(\"Type one thing to rank\")",
+   "more.js:1505 's {n}, the most\", { n: MAX }) : d.items.length ? tx(\"Add another\") : tx(\"Type one\");"
   ]
  },
  {
   "key": "Type one thing to rank",
   "kind": "text",
   "uses": [
-   "more.js:1492 \"text\", maxlength: \"300\", placeholder: tx(\"Type one\"), \"aria-label\": tx(\"Type one thing to rank\"), enterkeyhint: \"done\", autocapitalize: \"sen"
+   "more.js:1495 \"text\", maxlength: \"300\", placeholder: tx(\"Type one\"), \"aria-label\": tx(\"Type one thing to rank\"), enterkeyhint: \"done\", autocapitalize: \"sen"
   ]
  },
  {
@@ -6070,29 +6099,29 @@
   "key": "Unblock",
   "kind": "text",
   "uses": [
-   "more.js:2220 ink\", type: \"button\", \"data-act\": \"unblock\", \"data-key\": b.key, text: tx(\"Unblock\"), onclick: async (e) => {"
+   "more.js:2223 ink\", type: \"button\", \"data-act\": \"unblock\", \"data-key\": b.key, text: tx(\"Unblock\"), onclick: async (e) => {"
   ]
  },
  {
   "key": "Up to {n} for now",
   "kind": "text",
   "uses": [
-   "play.js:377 if (on && chosen.size >= FAV_MAX) { this.toast(tx(\"Up to {n} for now\", { n: FAV_MAX }), 1800); buzz([20, 30, 20]);"
+   "play.js:385 if (on && chosen.size >= FAV_MAX) { this.toast(tx(\"Up to {n} for now\", { n: FAV_MAX }), 1800); buzz([20, 30, 20]);"
   ]
  },
  {
   "key": "Used before",
   "kind": "text",
   "uses": [
-   "more.js:1496 st again = h(\"div\", { class: \"ru-swipe\", role: \"group\", \"aria-label\": tx(\"Used before\") });",
-   "more.js:1497 const againWrap = h(\"div\", null, h(\"p\", { class: \"ru-small\", text: tx(\"Used before\") }), again);"
+   "more.js:1499 st again = h(\"div\", { class: \"ru-swipe\", role: \"group\", \"aria-label\": tx(\"Used before\") });",
+   "more.js:1500 const againWrap = h(\"div\", null, h(\"p\", { class: \"ru-small\", text: tx(\"Used before\") }), again);"
   ]
  },
  {
   "key": "Vanilla",
   "kind": "text",
   "uses": [
-   "more.js:1323 (\"Best ice cream flavour\"); }, get items() { return [tx(\"Chocolate\"), tx(\"Vanilla\"), tx(\"Strawberry\"), tx(\"Pistachio\"), tx(\"Min"
+   "more.js:1326 (\"Best ice cream flavour\"); }, get items() { return [tx(\"Chocolate\"), tx(\"Vanilla\"), tx(\"Strawberry\"), tx(\"Pistachio\"), tx(\"Min"
   ]
  },
  {
@@ -6129,29 +6158,29 @@
   "key": "Waiting for you",
   "kind": "text",
   "uses": [
-   "play.js:176 return h(\"section\", { class: \"ru-yellow\", \"aria-label\": tx(\"Waiting for you\"), \"data-made-up\": c.madeUp ? \"true\" : null }",
-   "play.js:259 return h(\"section\", { class: \"ru-fwait\", \"aria-label\": tx(\"Waiting for you\") }, h(\"div\", { class: \"ru-lbl\" }, h(\"h2\", {"
+   "play.js:184 return h(\"section\", { class: \"ru-yellow\", \"aria-label\": tx(\"Waiting for you\"), \"data-made-up\": c.madeUp ? \"true\" : null }",
+   "play.js:267 return h(\"section\", { class: \"ru-fwait\", \"aria-label\": tx(\"Waiting for you\") }, h(\"div\", { class: \"ru-lbl\" }, h(\"h2\", {"
   ]
  },
  {
   "key": "Washing dishes",
   "kind": "text",
   "uses": [
-   "more.js:1322 \"chore\", get q() { return tx(\"Worst chore\"); }, get items() { return [tx(\"Washing dishes\"), tx(\"Laundry\"), tx(\"Ironing\"), tx(\"Cleaning"
+   "more.js:1325 \"chore\", get q() { return tx(\"Worst chore\"); }, get items() { return [tx(\"Washing dishes\"), tx(\"Laundry\"), tx(\"Ironing\"), tx(\"Cleaning"
   ]
  },
  {
   "key": "Water",
   "kind": "text",
   "uses": [
-   "more.js:1236 ) { return [tx(\"Coffee\"), tx(\"Tea\"), tx(\"Juice\"), tx(\"Fizzy drinks\"), tx(\"Water\")]; } }"
+   "more.js:1239 ) { return [tx(\"Coffee\"), tx(\"Tea\"), tx(\"Juice\"), tx(\"Fizzy drinks\"), tx(\"Water\")]; } }"
   ]
  },
  {
   "key": "We use cookies to improve the game",
   "kind": "text",
   "uses": [
-   "more.js:2007 h(\"p\", null, tx(\"We use cookies to improve the game\"), \" \", h(\"a\", { href: privacy, target: \"_bla"
+   "more.js:2010 h(\"p\", null, tx(\"We use cookies to improve the game\"), \" \", h(\"a\", { href: privacy, target: \"_bla"
   ]
  },
  {
@@ -6165,7 +6194,7 @@
   "key": "Weekends",
   "kind": "text",
   "uses": [
-   "more.js:1233 { id: \"weekend\", get name() { return tx(\"Weekends\"); }, get what() { return tx(\"favourite ways"
+   "more.js:1236 { id: \"weekend\", get name() { return tx(\"Weekends\"); }, get what() { return tx(\"favourite ways"
   ]
  },
  {
@@ -6201,7 +6230,7 @@
   "key": "What to rank, {a} to {b}",
   "kind": "text",
   "uses": [
-   "more.js:1525 label(tx(\"What to rank, {a} to {b}\", { a: MIN, b: MAX })),"
+   "more.js:1528 label(tx(\"What to rank, {a} to {b}\", { a: MIN, b: MAX })),"
   ]
  },
  {
@@ -6215,7 +6244,7 @@
   "key": "What's the debate?",
   "kind": "text",
   "uses": [
-   "more.js:1486 input\", { class: \"ru-in\", type: \"text\", maxlength: \"80\", placeholder: tx(\"What's the debate?\"), \"aria-label\": tx(\"The debate\"), enterkeyhi"
+   "more.js:1489 input\", { class: \"ru-in\", type: \"text\", maxlength: \"80\", placeholder: tx(\"What's the debate?\"), \"aria-label\": tx(\"The debate\"), enterkeyhi"
   ]
  },
  {
@@ -6229,7 +6258,7 @@
   "key": "When a friend plays it, their score shows here",
   "kind": "text",
   "uses": [
-   "play.js:257 pty\" }, h(\"b\", { text: tx(\"Send today's game\") }), h(\"small\", { text: tx(\"When a friend plays it, their score shows here\") }),"
+   "play.js:265 pty\" }, h(\"b\", { text: tx(\"Send today's game\") }), h(\"small\", { text: tx(\"When a friend plays it, their score shows here\") }),"
   ]
  },
  {
@@ -6320,21 +6349,21 @@
   "key": "When you play a friend's challenge, your first name and score go back to them and are deleted after 30 days",
   "kind": "text",
   "uses": [
-   "more.js:2102 first name and score are shared with them and deleted after 7 days\"), tx(\"When you play a friend's challenge, your first name and score go back to them and are deleted after 30 days\")]"
+   "more.js:2105 first name and score are shared with them and deleted after 7 days\"), tx(\"When you play a friend's challenge, your first name and score go back to them and are deleted after 30 days\")]"
   ]
  },
  {
   "key": "Where shall we eat tonight?",
   "kind": "text",
   "uses": [
-   "more.js:1338 const ideas = () => [tx(\"Where shall we eat tonight?\"), tx(\"Which film tonight?\"), tx(\"Where shoul"
+   "more.js:1341 const ideas = () => [tx(\"Where shall we eat tonight?\"), tx(\"Which film tonight?\"), tx(\"Where shoul"
   ]
  },
  {
   "key": "Where should we go on the trip?",
   "kind": "text",
   "uses": [
-   "more.js:1338 () => [tx(\"Where shall we eat tonight?\"), tx(\"Which film tonight?\"), tx(\"Where should we go on the trip?\"), tx(\"Best pizza place in town\")];"
+   "more.js:1341 () => [tx(\"Where shall we eat tonight?\"), tx(\"Which film tonight?\"), tx(\"Where should we go on the trip?\"), tx(\"Best pizza place in town\")];"
   ]
  },
  {
@@ -6377,7 +6406,7 @@
   "key": "Which film tonight?",
   "kind": "text",
   "uses": [
-   "more.js:1338 const ideas = () => [tx(\"Where shall we eat tonight?\"), tx(\"Which film tonight?\"), tx(\"Where should we go on the trip?\"), tx("
+   "more.js:1341 const ideas = () => [tx(\"Where shall we eat tonight?\"), tx(\"Which film tonight?\"), tx(\"Where should we go on the trip?\"), tx("
   ]
  },
  {
@@ -6399,7 +6428,7 @@
   "key": "Which one: {v}?",
   "kind": "text",
   "uses": [
-   "quiz.js:163 ind === \"top\" ? (d.top || tx(\"Highest\")) + \"?\" : q.kind === \"which\" ? tx(\"Which one: {v}?\", { v: shown(d, q.c.value) })"
+   "quiz.js:164 ind === \"top\" ? (d.top || tx(\"Highest\")) + \"?\" : q.kind === \"which\" ? tx(\"Which one: {v}?\", { v: shown(d, q.c.value) })"
   ]
  },
  {
@@ -6435,7 +6464,7 @@
   "key": "Winter",
   "kind": "text",
   "uses": [
-   "more.js:1319 () { return tx(\"Best season\"); }, get items() { return [tx(\"Summer\"), tx(\"Winter\"), tx(\"Spring\"), tx(\"Autumn\")]; } },"
+   "more.js:1322 () { return tx(\"Best season\"); }, get items() { return [tx(\"Summer\"), tx(\"Winter\"), tx(\"Spring\"), tx(\"Autumn\")]; } },"
   ]
  },
  {
@@ -6480,42 +6509,42 @@
   "key": "Worst chore",
   "kind": "text",
   "uses": [
-   "more.js:1322 { id: \"chore\", get q() { return tx(\"Worst chore\"); }, get items() { return [tx(\"Washing dishe"
+   "more.js:1325 { id: \"chore\", get q() { return tx(\"Worst chore\"); }, get items() { return [tx(\"Washing dishe"
   ]
  },
  {
   "key": "Worst excuse for being late",
   "kind": "text",
   "uses": [
-   "more.js:1330 { id: \"excuse\", get q() { return tx(\"Worst excuse for being late\"); }, get items() { return [tx(\"My alarm didn"
+   "more.js:1333 { id: \"excuse\", get q() { return tx(\"Worst excuse for being late\"); }, get items() { return [tx(\"My alarm didn"
   ]
  },
  {
   "key": "Worst thing on a holiday",
   "kind": "text",
   "uses": [
-   "more.js:1335 { id: \"badtrip\", get q() { return tx(\"Worst thing on a holiday\"); }, get items() { return [tx(\"Rain every da"
+   "more.js:1338 { id: \"badtrip\", get q() { return tx(\"Worst thing on a holiday\"); }, get items() { return [tx(\"Rain every da"
   ]
  },
  {
   "key": "Worst way to wake up",
   "kind": "text",
   "uses": [
-   "more.js:1334 { id: \"wakeup\", get q() { return tx(\"Worst way to wake up\"); }, get items() { return [tx(\"An alarm cloc"
+   "more.js:1337 { id: \"wakeup\", get q() { return tx(\"Worst way to wake up\"); }, get items() { return [tx(\"An alarm cloc"
   ]
  },
  {
   "key": "Write the debate first",
   "kind": "text",
   "uses": [
-   "more.js:1532 const problem = !d.q.trim() ? tx(\"Write the debate first\") : d.items.length < MIN ? tx(\"Add {n} more t"
+   "more.js:1535 const problem = !d.q.trim() ? tx(\"Write the debate first\") : d.items.length < MIN ? tx(\"Add {n} more t"
   ]
  },
  {
   "key": "Write your own",
   "kind": "text",
   "uses": [
-   "more.js:1473 () }, h(\"span\", { class: \"plus\", \"aria-hidden\": \"true\", text: \"+\" }), tx(\"Write your own\")),"
+   "more.js:1476 () }, h(\"span\", { class: \"plus\", \"aria-hidden\": \"true\", text: \"+\" }), tx(\"Write your own\")),"
   ]
  },
  {
@@ -6537,7 +6566,7 @@
   "key": "Wrong, {x} is higher",
   "kind": "text",
   "uses": [
-   "more.js:497 this.say(ok ? tx(\"Right\") : tx(\"Wrong, {x} is higher\", { x: other.label }));"
+   "more.js:500 this.say(ok ? tx(\"Right\") : tx(\"Wrong, {x} is higher\", { x: other.label }));"
   ]
  },
  {
@@ -6558,8 +6587,8 @@
   "key": "you",
   "kind": "text",
   "uses": [
-   "more.js:1604 (d.ranks || []).filter((r) => !r.me).map((r) => r.name).concat(me ? [tx(\"you\")] : []);",
-   "more.js:2135 p\", null, rich(\"Signed in as {who}\", { who: h(\"b\", { text: s.email || tx(\"you\") }) })),"
+   "more.js:1607 (d.ranks || []).filter((r) => !r.me).map((r) => r.name).concat(me ? [tx(\"you\")] : []);",
+   "more.js:2138 p\", null, rich(\"Signed in as {who}\", { who: h(\"b\", { text: s.email || tx(\"you\") }) })),"
   ]
  },
  {
@@ -6567,7 +6596,7 @@
   "kind": "text",
   "uses": [
    "ui.js:2101 \", { text: o.c.label }), o === it.pick ? h(\"i\", { class: \"you\", text: tx(\"You\") }) : null),",
-   "more.js:1621 odd\" }, h(\"b\", { text: tx(\"Odd one out\") }), h(\"span\", { text: r.me ? tx(\"You\") : r.name }),"
+   "more.js:1624 odd\" }, h(\"b\", { text: tx(\"Odd one out\") }), h(\"span\", { text: r.me ? tx(\"You\") : r.name }),"
   ]
  },
  {
@@ -6581,22 +6610,29 @@
   "key": "You and {name}",
   "kind": "text",
   "uses": [
-   "more.js:1628 \"div\", { class: \"ru-call twin\", \"data-call\": \"twin\" }, h(\"b\", { text: tx(\"You and {name}\", { name: r.name }) }), h(\"span\", { text: tx("
+   "more.js:1631 \"div\", { class: \"ru-call twin\", \"data-call\": \"twin\" }, h(\"b\", { text: tx(\"You and {name}\", { name: r.name }) }), h(\"span\", { text: tx("
   ]
  },
  {
   "key": "You beat {name}'s {n}!",
   "kind": "text",
   "uses": [
-   "more.js:215 if (name) return score > given ? tx(\"You beat {name}'s {n}!\", { name: name, n: given }) : score === given"
+   "more.js:217 if (name) return score > given ? tx(\"You beat {name}'s {n}!\", { name: name, n: given }) : score === given"
+  ]
+ },
+ {
+  "key": "You beat the high score of {n}!",
+  "kind": "text",
+  "uses": [
+   "more.js:216 if (madeUp) return score > given ? tx(\"You beat the high score of {n}!\", { n: given }) : score === given ? tx(\"You m"
   ]
  },
  {
   "key": "You beat your friend's {n}!",
   "kind": "text",
   "uses": [
-   "ui.js:2908 Line ? root.Triviw._.beatLine(score, given.score, given.name) : won ? tx(\"You beat your friend's {n}!\", { n: given.score }) : score === given.score",
-   "more.js:216 return score > given ? tx(\"You beat your friend's {n}!\", { n: given }) : score === given ? tx(\"A tie"
+   "ui.js:2908 iviw._.beatLine(score, given.score, given.name, given.madeUp) : won ? tx(\"You beat your friend's {n}!\", { n: given.score }) : score === given.score",
+   "more.js:218 return score > given ? tx(\"You beat your friend's {n}!\", { n: given }) : score === given ? tx(\"A tie"
   ]
  },
  {
@@ -6611,7 +6647,7 @@
   "key": "You can change what Play shows anytime: tap the heart on any topic or category",
   "kind": "text",
   "uses": [
-   "play.js:401 class: \"ic\", \"aria-hidden\": \"true\" }, heartSvg()), h(\"span\", { text: tx(\"You can change what Play shows anytime: tap the heart on any topic or category\") })),"
+   "play.js:409 class: \"ic\", \"aria-hidden\": \"true\" }, heartSvg()), h(\"span\", { text: tx(\"You can change what Play shows anytime: tap the heart on any topic or category\") })),"
   ]
  },
  {
@@ -6632,8 +6668,8 @@
   "key": "You earned a streak freeze",
   "kind": "text",
   "uses": [
-   "more.js:806 m.freeze ? h(\"p\", { class: \"fz\" }, T.Flame.icon(\"frozen\", 26, 1).el, tx(\"You earned a streak freeze\")) : null,",
-   "more.js:809 eak\", { n: m.to }) + \", \" + momentWords(m, m.to) + (m.freeze ? \", \" + tx(\"You earned a streak freeze\") : \"\"));"
+   "more.js:809 m.freeze ? h(\"p\", { class: \"fz\" }, T.Flame.icon(\"frozen\", 26, 1).el, tx(\"You earned a streak freeze\")) : null,",
+   "more.js:812 eak\", { n: m.to }) + \", \" + momentWords(m, m.to) + (m.freeze ? \", \" + tx(\"You earned a streak freeze\") : \"\"));"
   ]
  },
  {
@@ -6675,7 +6711,7 @@
   "key": "You haven't blocked anyone",
   "kind": "text",
   "uses": [
-   "more.js:2226 : [h(\"p\", { class: \"ru-small\", text: r.ok ? tx(\"You haven't blocked anyone\") : offline() })]));"
+   "more.js:2229 : [h(\"p\", { class: \"ru-small\", text: r.ok ? tx(\"You haven't blocked anyone\") : offline() })]));"
   ]
  },
  {
@@ -6689,7 +6725,7 @@
   "key": "You know {name} well",
   "kind": "text",
   "uses": [
-   "more.js:1303 h(\"p\", { class: \"ru-sub\", text: right >= 4 ? (name ? tx(\"You know {name} well\", { name: name }) : tx(\"You know your friend",
+   "more.js:1306 h(\"p\", { class: \"ru-sub\", text: right >= 4 ? (name ? tx(\"You know {name} well\", { name: name }) : tx(\"You know your friend",
    "party.js:70 : right >= most * 0.5 ? tx(\"You know {name} well\", { name: d.maker }) : right >= most * 0.3 ?"
   ]
  },
@@ -6697,7 +6733,14 @@
   "key": "You know your friend well",
   "kind": "text",
   "uses": [
-   "more.js:1303 xt: right >= 4 ? (name ? tx(\"You know {name} well\", { name: name }) : tx(\"You know your friend well\")) : right >= 2 ? tx(\"Not bad\") : name ? tx(\""
+   "more.js:1306 xt: right >= 4 ? (name ? tx(\"You know {name} well\", { name: name }) : tx(\"You know your friend well\")) : right >= 2 ? tx(\"Not bad\") : name ? tx(\""
+  ]
+ },
+ {
+  "key": "You matched the high score, {n}",
+  "kind": "text",
+  "uses": [
+   "more.js:216 (\"You beat the high score of {n}!\", { n: given }) : score === given ? tx(\"You matched the high score, {n}\", { n: given }) : tx(\"High score {n}\", { n: g"
   ]
  },
  {
@@ -6718,7 +6761,7 @@
   "key": "You put {item} {a}, the group says {b}",
   "kind": "text",
   "uses": [
-   "more.js:1622 h(\"small\", { text: r.me ? tx(\"You put {item} {a}, the group says {b}\", { item: d.items[t.odd.item], a: ord(t.odd.p"
+   "more.js:1625 h(\"small\", { text: r.me ? tx(\"You put {item} {a}, the group says {b}\", { item: d.items[t.odd.item], a: ord(t.odd.p"
   ]
  },
  {
@@ -6732,7 +6775,7 @@
   "key": "You said {x}",
   "kind": "text",
   "uses": [
-   "more.js:1307 ss: \"nm\" }, list.items[i], order[k] === i ? null : h(\"small\", { text: tx(\"You said {x}\", { x: list.items[order[k]] }) }))))),"
+   "more.js:1310 ss: \"nm\" }, list.items[i], order[k] === i ? null : h(\"small\", { text: tx(\"You said {x}\", { x: list.items[order[k]] }) }))))),"
   ]
  },
  {
@@ -6761,7 +6804,7 @@
   "key": "You won't see their names, games or challenges, and they can't join your games",
   "kind": "text",
   "uses": [
-   "more.js:2196 h(\"p\", { id: \"ru-blk-t\", text: tx(\"You won't see their names, games or challenges, and they can't join your games\") }),"
+   "more.js:2199 h(\"p\", { id: \"ru-blk-t\", text: tx(\"You won't see their names, games or challenges, and they can't join your games\") }),"
   ]
  },
  {
@@ -6775,7 +6818,7 @@
   "key": "You: {place}",
   "kind": "text",
   "uses": [
-   "more.js:1645 ? h(\"span\", { class: \"you\" + (mypos[it] === k ? \" same\" : \"\"), text: tx(\"You: {place}\", { place: ord(mypos[it] + 1) }) }) : null)))"
+   "more.js:1648 ? h(\"span\", { class: \"you\" + (mypos[it] === k ? \" same\" : \"\"), text: tx(\"You: {place}\", { place: ord(mypos[it] + 1) }) }) : null)))"
   ]
  },
  {
@@ -6790,15 +6833,15 @@
   "key": "Your {n}-day streak is safe",
   "kind": "text",
   "uses": [
-   "more.js:985 h(\"p\", { class: \"w\", text: frozen ? tx(\"Your {n}-day streak is safe\", { n: n.n }) : repair ? tx(\"Bring your {n}-d"
+   "more.js:988 h(\"p\", { class: \"w\", text: frozen ? tx(\"Your {n}-day streak is safe\", { n: n.n }) : repair ? tx(\"Bring your {n}-d"
   ]
  },
  {
   "key": "Your {n}-day streak is waiting",
   "kind": "text",
   "uses": [
-   "more.js:737 tringify({ n: s.n, last: s.last, best: s.best || 0, words: { streak: [tx(\"Your {n}-day streak is waiting\", { n: \"%n\" }), tx(\"One game makes it {n}\", {",
-   "more.js:1091 Native.remindSet(this.playedToday(), s.n > 0 ? tx(\"Your {n}-day streak is waiting\", { n: s.n }) : tx(\"Today's puzzle is waiting"
+   "more.js:740 tringify({ n: s.n, last: s.last, best: s.best || 0, words: { streak: [tx(\"Your {n}-day streak is waiting\", { n: \"%n\" }), tx(\"One game makes it {n}\", {",
+   "more.js:1094 Native.remindSet(this.playedToday(), s.n > 0 ? tx(\"Your {n}-day streak is waiting\", { n: s.n }) : tx(\"Today's puzzle is waiting"
   ]
  },
  {
@@ -6806,35 +6849,35 @@
   "kind": "text",
   "uses": [
    "ui.js:1867 \") { const l = later().findList && later().findList(x.li); return l ? tx(\"Your {what}\", { what: l.what }) : tx(\"Know me\"); }",
-   "more.js:1273 h(\"h2\", { class: \"ru-x-h\", text: tx(\"Your {what}\", { what: list.what }) }),"
+   "more.js:1276 h(\"h2\", { class: \"ru-x-h\", text: tx(\"Your {what}\", { what: list.what }) }),"
   ]
  },
  {
   "key": "Your account",
   "kind": "text",
   "uses": [
-   "more.js:2134 return h(\"section\", { class: \"ru-card ru-account in\", \"aria-label\": tx(\"Your account\") },"
+   "more.js:2137 return h(\"section\", { class: \"ru-card ru-account in\", \"aria-label\": tx(\"Your account\") },"
   ]
  },
  {
   "key": "Your account and saved progress will be deleted, and you can't undo it",
   "kind": "text",
   "uses": [
-   "more.js:2234 h(\"p\", { id: \"ru-del-text\", text: tx(\"Your account and saved progress will be deleted, and you can't undo it\") }),"
+   "more.js:2237 h(\"p\", { id: \"ru-del-text\", text: tx(\"Your account and saved progress will be deleted, and you can't undo it\") }),"
   ]
  },
  {
   "key": "Your account was deleted",
   "kind": "text",
   "uses": [
-   "more.js:2246 this.say(tx(\"Your account was deleted\"));"
+   "more.js:2249 this.say(tx(\"Your account was deleted\"));"
   ]
  },
  {
   "key": "Your best is {n}",
   "kind": "text",
   "uses": [
-   "more.js:546 {n} from your best\", { n: best0 - right }) : Math.max(best0, right) ? tx(\"Your best is {n}\", { n: Math.max(best0, right) }) : \"\");",
+   "more.js:549 {n} from your best\", { n: best0 - right }) : Math.max(best0, right) ? tx(\"Your best is {n}\", { n: Math.max(best0, right) }) : \"\");",
    "modes.js:357 const sub = [words, better && best0 ? tx(\"New best\") : best0 ? tx(\"Your best is {n}\", { n: best0.s }) : \"\"].filter(Boolean).join("
   ]
  },
@@ -6866,37 +6909,37 @@
   "key": "Your categories",
   "kind": "text",
   "uses": [
-   "play.js:287 this.shelf({ key: \"mine\", title: tx(\"Your categories\"), heart: true, decks: mine }),"
+   "play.js:295 this.shelf({ key: \"mine\", title: tx(\"Your categories\"), heart: true, decks: mine }),"
   ]
  },
  {
   "key": "Your debates",
   "kind": "text",
   "uses": [
-   "more.js:1451 const box = h(\"section\", { class: \"ru-mine\", \"aria-label\": tx(\"Your debates\") }, label(tx(\"Your debates\")));",
-   "more.js:1451 ction\", { class: \"ru-mine\", \"aria-label\": tx(\"Your debates\") }, label(tx(\"Your debates\")));"
+   "more.js:1454 const box = h(\"section\", { class: \"ru-mine\", \"aria-label\": tx(\"Your debates\") }, label(tx(\"Your debates\")));",
+   "more.js:1454 ction\", { class: \"ru-mine\", \"aria-label\": tx(\"Your debates\") }, label(tx(\"Your debates\")));"
   ]
  },
  {
   "key": "Your first name",
   "kind": "text",
   "uses": [
-   "more.js:1202 : \"ru-in\", type: \"text\", maxlength: \"20\", placeholder: placeholder || tx(\"Your first name\"), \"aria-label\": label_ || tx(\"Your first nam",
-   "more.js:1202 holder: placeholder || tx(\"Your first name\"), \"aria-label\": label_ || tx(\"Your first name\"), autocomplete: \"given-name\", autocapitalize"
+   "more.js:1205 : \"ru-in\", type: \"text\", maxlength: \"20\", placeholder: placeholder || tx(\"Your first name\"), \"aria-label\": label_ || tx(\"Your first nam",
+   "more.js:1205 holder: placeholder || tx(\"Your first name\"), \"aria-label\": label_ || tx(\"Your first name\"), autocomplete: \"given-name\", autocapitalize"
   ]
  },
  {
   "key": "Your first name (optional)",
   "kind": "text",
   "uses": [
-   "more.js:1245 const name = this.nameBox(tx(\"Your first name (optional)\"), tx(\"Your first name\"));"
+   "more.js:1248 const name = this.nameBox(tx(\"Your first name (optional)\"), tx(\"Your first name\"));"
   ]
  },
  {
   "key": "Your freeze kept it going",
   "kind": "text",
   "uses": [
-   "more.js:778 if (m.kind === \"thawed\") return tx(\"Your freeze kept it going\");"
+   "more.js:781 if (m.kind === \"thawed\") return tx(\"Your freeze kept it going\");"
   ]
  },
  {
@@ -6904,7 +6947,7 @@
   "kind": "text",
   "uses": [
    "ui.js:2908 given.score ? tx(\"You tied with your friend on {n}\", { n: score }) : tx(\"Your friend got {n}\", { n: given.score }));",
-   "more.js:216 score === given ? tx(\"A tie with your friend on {n}\", { n: given }) : tx(\"Your friend got {n}\", { n: given });"
+   "more.js:218 score === given ? tx(\"A tie with your friend on {n}\", { n: given }) : tx(\"Your friend got {n}\", { n: given });"
   ]
  },
  {
@@ -6934,21 +6977,21 @@
   "key": "Your longest streak yet",
   "kind": "text",
   "uses": [
-   "more.js:777 if (m.best) return tx(\"Your longest streak yet\");"
+   "more.js:780 if (m.best) return tx(\"Your longest streak yet\");"
   ]
  },
  {
   "key": "Your order",
   "kind": "text",
   "uses": [
-   "more.js:1612 me ? label(tx(\"Your order\")) : null,"
+   "more.js:1615 me ? label(tx(\"Your order\")) : null,"
   ]
  },
  {
   "key": "Your own debate",
   "kind": "text",
   "uses": [
-   "more.js:1521 pageHead(tx(\"Your own debate\"), () => this.settle()),"
+   "more.js:1524 pageHead(tx(\"Your own debate\"), () => this.settle()),"
   ]
  },
  {
@@ -6984,14 +7027,14 @@
   "kind": "text",
   "uses": [
    "ui.js:1492 (this.privacyText ? this.privacyText() : [tx(\"Your scores stay on this device\")]).map((t) => h(\"p\", { text: t })),",
-   "more.js:2102 gnInOn() ? tx(\"Your scores stay on this device unless you sign in\") : tx(\"Your scores stay on this device\"), tx(\"Plays and shares are counted with no n"
+   "more.js:2105 gnInOn() ? tx(\"Your scores stay on this device unless you sign in\") : tx(\"Your scores stay on this device\"), tx(\"Plays and shares are counted with no n"
   ]
  },
  {
   "key": "Your scores stay on this device unless you sign in",
   "kind": "text",
   "uses": [
-   "more.js:2102 ? [this.signInOn() ? tx(\"Your scores stay on this device unless you sign in\") : tx(\"Your scores stay on this device\"), tx"
+   "more.js:2105 ? [this.signInOn() ? tx(\"Your scores stay on this device unless you sign in\") : tx(\"Your scores stay on this device\"), tx"
   ]
  },
  {
@@ -7005,30 +7048,30 @@
   "key": "Your streak ended",
   "kind": "text",
   "uses": [
-   "more.js:981 ia-modal\": \"true\", \"aria-label\": frozen ? tx(\"Your streak is safe\") : tx(\"Your streak ended\"), onclick: () => close(false) },",
-   "more.js:985 n.n }) : repair ? tx(\"Bring your {n}-day streak back\", { n: n.n }) : tx(\"Your streak ended\") }),"
+   "more.js:984 ia-modal\": \"true\", \"aria-label\": frozen ? tx(\"Your streak is safe\") : tx(\"Your streak ended\"), onclick: () => close(false) },",
+   "more.js:988 n.n }) : repair ? tx(\"Bring your {n}-day streak back\", { n: n.n }) : tx(\"Your streak ended\") }),"
   ]
  },
  {
   "key": "Your streak is back",
   "kind": "text",
   "uses": [
-   "more.js:773 if (m.kind === \"repaired\") return tx(\"Your streak is back\");"
+   "more.js:776 if (m.kind === \"repaired\") return tx(\"Your streak is back\");"
   ]
  },
  {
   "key": "Your streak is safe",
   "kind": "text",
   "uses": [
-   "more.js:981 \"lost\"), role: \"dialog\", \"aria-modal\": \"true\", \"aria-label\": frozen ? tx(\"Your streak is safe\") : tx(\"Your streak ended\"), onclick: () => c"
+   "more.js:984 \"lost\"), role: \"dialog\", \"aria-modal\": \"true\", \"aria-label\": frozen ? tx(\"Your streak is safe\") : tx(\"Your streak ended\"), onclick: () => c"
   ]
  },
  {
   "key": "Your turn",
   "kind": "text",
   "uses": [
-   "more.js:1184 turn.length ? h(\"h2\", { class: \"ru-label ru-fturnh\", text: tx(\"Your turn\") }) : null,",
-   "more.js:1185 turn.length ? h(\"section\", { class: \"ru-fturn\", \"aria-label\": tx(\"Your turn\") }, turn) : null,"
+   "more.js:1187 turn.length ? h(\"h2\", { class: \"ru-label ru-fturnh\", text: tx(\"Your turn\") }) : null,",
+   "more.js:1188 turn.length ? h(\"section\", { class: \"ru-fturn\", \"aria-label\": tx(\"Your turn\") }, turn) : null,"
   ]
  },
  {
@@ -7043,7 +7086,7 @@
   "key": "Your twin",
   "kind": "text",
   "uses": [
-   "more.js:1627 \"div\", { class: \"ru-call twin\", \"data-call\": \"twin\" }, h(\"b\", { text: tx(\"Your twin\") }), h(\"span\", { text: r.name }), h(\"small\","
+   "more.js:1630 \"div\", { class: \"ru-call twin\", \"data-call\": \"twin\" }, h(\"b\", { text: tx(\"Your twin\") }), h(\"span\", { text: r.name }), h(\"small\","
   ]
  },
  {

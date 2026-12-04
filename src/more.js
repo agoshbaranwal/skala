@@ -210,8 +210,10 @@
 
   // A friend's score, when the link carried one.
   // Round 29: the score's owner by name when it's known (the yellow box, a challenge that names its sender).
-  function beatLine(score, given, name) {
+  function beatLine(score, given, name, madeUp) {
     if (given === null || given === undefined) return null;
+    // Round 30 after: the yellow box's own score is a high score, not a person's (his words: "High score", no name in the game)
+    if (madeUp) return score > given ? tx("You beat the high score of {n}!", { n: given }) : score === given ? tx("You matched the high score, {n}", { n: given }) : tx("High score {n}", { n: given });
     if (name) return score > given ? tx("You beat {name}'s {n}!", { name: name, n: given }) : score === given ? tx("A tie with {name} on {n}", { name: name, n: given }) : tx("{name} got {n}", { name: name, n: given });
     return score > given ? tx("You beat your friend's {n}!", { n: given }) : score === given ? tx("A tie with your friend on {n}", { n: given }) : tx("Your friend got {n}", { n: given });
   }
@@ -266,6 +268,7 @@
       if (pools.has(key)) return pools.get(key);
       const cards = kindCards(d);
       let p = cards.filter((c) => E.knownIn(c, region) <= KNOWN_MAX[stage()]);
+      if (p.length < 24 && KNOWN_MAX[stage()] === 1) p = cards.filter((c) => E.knownIn(c, region) <= 2); // Round 30 after (his note: three ways in Sugar showed the same cards): an easy pool under 24 cards (Sugar in India: 14) takes the next tier too, so the cards and the fewer-repeats memory have room
       if (p.length < 8) p = cards.filter((c) => E.knownIn(c, region) < 9); // 9: another region's own card
       if (p.length < 8) p = cards.slice();
       if (alone0) p = this.freshOf(d.id, p); // Round 29 (A7): what came up lately in any way, last
@@ -414,7 +417,7 @@
         // Film mode only (hidden otherwise): the score big at the top and the address at the bottom of the screen.
         h("div", { class: "ru-filmscore", "aria-hidden": "true" }, rich("{n} right", { n: h("b", { text: String(right) }) })),
         o.room && this.roomStrip ? this.roomStrip() : null,
-        given !== null && !marks.length ? h("div", { class: "ru-x-banner", text: o.beatName ? tx("{name} got {n}", { name: o.beatName, n: given }) : tx("Your friend got {n}", { n: given }) }) : null,
+        given !== null && !marks.length && !o.madeUp ? h("div", { class: "ru-x-banner", text: o.beatName ? tx("{name} got {n}", { name: o.beatName, n: given }) : tx("Your friend got {n}", { n: given }) }) : null,
         h("div", { class: "ru-x-q" }, h("h1", { text: T._.sayLines(deck.id).q || (deck.top || tx("Higher")) + "?" }),
           // A first Rush: its rules, under the question, until the first tap (the clock waits for it). Once.
           surv && best0 > 0 && right < best0 && best0 - right <= 3 ? h("p", { class: "ru-survnote", "aria-live": "polite", text: tx("{n} to beat your best", { n: best0 - right }) }) :
@@ -543,7 +546,7 @@
       if (newBest || (given !== null && right > given)) { this.celebrate(); this.sfx("best"); } else this.sfx("over");
       if (this.gameDone) this.gameDone(surv ? "survival" : "rush");
       // The game ends on its best moment (Round 26, peak-end): the best news first, then the longest run in a row.
-      const words = beatLine(right, given, o.beatName) || (newBest && best0 ? tx("New best, up from {n}", { n: best0 }) : best0 > right && best0 - right <= 3 ? tx("{n} from your best", { n: best0 - right }) : Math.max(best0, right) ? tx("Your best is {n}", { n: Math.max(best0, right) }) : "");
+      const words = beatLine(right, given, o.beatName, o.madeUp) || (newBest && best0 ? tx("New best, up from {n}", { n: best0 }) : best0 > right && best0 - right <= 3 ? tx("{n} from your best", { n: best0 - right }) : Math.max(best0, right) ? tx("Your best is {n}", { n: Math.max(best0, right) }) : "");
       let bestRun = 0; marks.reduce((k, ok) => { const r = ok ? k + 1 : 0; bestRun = Math.max(bestRun, r); return r; }, 0);
       const sub = [words, bestRun >= 3 ? tx("Best run: {n} in a row", { n: bestRun }) : ""].filter(Boolean).join(" \u00B7 ") || (surv ? "" : tx("In {s} seconds", { s: RUSH_TIME }));
       const good = !o.room && !o.daily && ((newBest && best0 > 0) || (given !== null && right > given));

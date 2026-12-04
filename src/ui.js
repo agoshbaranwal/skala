@@ -2905,7 +2905,7 @@
     if (given && given.by && !tour && this.sendBack) this.sendBack(given.by, "classic", score, { deck: deck.id, code: given.code, beat: given.score }); // Round 29: the result goes back
     const title = mode === "daily" ? tx("{a} of {b}", { a: g.score, b: g.length || this.o.dailyLength }) : mode === "practice" ? tx("{a} of {b}", { a: g.score, b: g.length }) : tx("{n} right", { n: score });
     const words = [];
-    if (given) words.push(given.name && root.Triviw._.beatLine ? root.Triviw._.beatLine(score, given.score, given.name) : won ? tx("You beat your friend's {n}!", { n: given.score }) : score === given.score ? tx("You tied with your friend on {n}", { n: score }) : tx("Your friend got {n}", { n: given.score }));
+    if (given) words.push(given.name && root.Triviw._.beatLine ? root.Triviw._.beatLine(score, given.score, given.name, given.madeUp) : won ? tx("You beat your friend's {n}!", { n: given.score }) : score === given.score ? tx("You tied with your friend on {n}", { n: score }) : tx("Your friend got {n}", { n: given.score }));
     if (tour) words.push(finished ? tx("You finished the tour!") : tx("You reached stop {a} of {b}", { a: tour.at, b: tour.stops.length }));
     if (tourBest && tour.startedBest) words.push(tx("New best, up from {n}", { n: tour.startedBest }));
     if (mode === "practice") words.push(g.score === g.length ? tx("You got them all") : tx("The rest stay in To practise"));

@@ -301,3 +301,8 @@
 @container rankup (max-width: 359px) { .ru .ru-panel .ru-actions-pair .ru-btn { font-size: 15px; line-height: 1.1; white-space: normal; text-wrap: balance; } }
 /* Round 30 after: on a narrow photo the name wraps beside the number instead of under it (quiz.js sets the width) */
 .ru .ru-qzhero .nm.wrap { white-space: normal; overflow-wrap: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 14px; line-height: 17px; }
+/* Round 30 after (his rule: "no scroll whatsoever in a game"): Rush and the Quiz never scroll; when a miss panel comes up
+   the cards give way (no minimum height) instead of the screen growing past the phone. */
+.ru .ru-x-tot, .ru .ru-x-real { overflow: hidden; overscroll-behavior: none; }
+.ru .ru-x-tot:has(> .ru-survmiss) .ru-x-pair { min-height: 0; }
+.ru .ru-x-tot:has(> .ru-survmiss) :is(.ru-x-pick, .ru-x-was) { min-height: 0; }

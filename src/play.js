@@ -16,7 +16,7 @@
   const { App, h, s, tx, icon, art, win, WAYS, PATH, HEART, TOPICS, flag, byEase, homeDefault, rangeOf, buzz, bars } = T._;
   const fitName = T.fitName, fitText = T.fitText;
 
-  const FAV_MAX = 3; // the first pick (his words: "Ask for upto 3 categories")
+  const FAV_MAX = 2; // the first pick (his words: "Ask for upto 3 categories")
   const ME = { name: "Agosh", pic: "img/agosh.jpg" }; // his pick: his face and a made-up score until a player has friends
 
   // ---- favourites: { t: topic keys, c: category ids }, both in the order hearted --------------------------------------
@@ -136,6 +136,8 @@
           h("span", { text: clockWords() }), icon("M6 9l6 6 6-6", 12, "currentColor", 3)),
         menu));
     });
+    // Round 30 after (his pick, "Mode look"): the chosen way colours the page, and one card says what it is.
+    this.el.dataset.way = now;
     return box;
   };
 
@@ -164,7 +166,9 @@
   App.prototype.madeUpScore = function () {
     const f = this.favs(), w = this.way(), day = E.utcDay();
     const fromTopic = f.t.map((k) => this.topicList().find((t) => t.key === k)).filter(Boolean).map((t) => t.decks[0]);
-    const dk = f.c.map((id) => this.deckById(id)).filter(Boolean)[0] || fromTopic[0] || this.deckById(this.region() === "in" ? "cricketruns" : "height") || this.decks[0];
+    // Round 30 after (his words): a music category for the high score, not calories or the player's own picks
+    const music = ["spotifylisteners", "spotifyfollowers", "albumsales", "streams"].map((id) => this.deckById(id)).filter(Boolean)[0];
+    const dk = music || f.c.map((id) => this.deckById(id)).filter(Boolean)[0] || fromTopic[0] || this.decks[0];
     const n = E.hash("skala:yellow:" + day + ":" + dk.id + ":" + w);
     const score = w === "real" ? 7 + (n % 2) : w === "classic" ? 12 + (n % 5) : this.rushClock() === "inf" ? 14 + (n % 5) : 16 + (n % 6);
     return { name: ME.name, pic: ME.pic, score: score, deck: dk, way: w, madeUp: true };
@@ -175,7 +179,7 @@
     const face = c.pic ? h("img", { class: "face", src: c.pic, alt: "", decoding: "async" }) : h("span", { class: "face ini", text: (c.name || "?").slice(0, 1).toUpperCase() });
     return h("section", { class: "ru-yellow", "aria-label": tx("Waiting for you"), "data-made-up": c.madeUp ? "true" : null },
       face,
-      h("div", { class: "tx" }, h("b", { text: tx("{name} got {n}", { name: c.name, n: c.score }) }), h("small", { text: (c.deck ? c.deck.name : c.deckName || tx("Mix")) + " \u00B7 " + wayName })),
+      h("div", { class: "tx" }, h("b", { text: c.madeUp ? tx("High score {n}", { n: c.score }) : tx("{name} got {n}", { name: c.name, n: c.score }) }), h("small", { text: (c.deck ? c.deck.name : c.deckName || tx("Mix")) + " \u00B7 " + wayName })),
       h("button", { class: "ru-btn ru-beat", type: "button", "data-act": "beat-it", onclick: (e) => this.beatIt(c, e.currentTarget) }, tx("Beat it")));
   };
   App.prototype.beatIt = function (c, from) {
@@ -282,16 +286,15 @@
         this.o.daily ? this.todayCard() : null,
         this.yellowBox(),
         this.wayChips(),
+        // Round 30 after (his words): the mix of every topic just below the modes
+        h("div", { class: "ru-hlist ru-mixrow" }, row("mix", PATH.dice, tx("Mix of every topic"), () => this.playMix())),
         this.carryCard() ? h("div", { class: "ru-carrywrap" }, this.carryCard()) : null,
         topicShelves,
         this.shelf({ key: "mine", title: tx("Your categories"), heart: true, decks: mine }),
-        this.shelf({ key: "recent", title: tx("Keep going"), decks: recent }),
-        this.shelf({ key: "new", title: tx("New this week"), decks: fresh }),
         h("section", { class: "ru-shelfsec", "data-shelf": "topics", "aria-label": tx("All topics") },
           h("div", { class: "ru-lbl" }, h("h2", { text: tx("All topics") }), h("i", { "aria-hidden": "true" }),
             h("button", { class: "ru-lbllink", type: "button", "data-act": "topics", onclick: () => this.topics() }, tx("Search"), icon(PATH.next, 14, "currentColor", 2.8))),
-          h("div", { class: "ru-tcolls" }, topics.map((t) => this.topicTile(t))),
-          h("div", { class: "ru-hlist" }, row("mix", PATH.dice, tx("Mix of every topic"), () => this.playMix()))))
+          h("div", { class: "ru-tcolls" }, topics.map((t) => this.topicTile(t)))))
     ]);
     seen.clear();
     this.fitCards();
