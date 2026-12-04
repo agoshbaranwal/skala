@@ -2134,6 +2134,62 @@
       const close = this.overlay(card, null, false);
     } });
   };
+  /* Round 30 after the release (4 Dec 2026): Block beside Report, wherever players see what other players wrote (both
+   * stores ask apps where players interact for a way to block abusive users). people: the other players on this screen,
+   * [{ key, name }], key being the server's short key for a player (never a device code). Blocking hides them both ways:
+   * their names, rooms, quizzes, calls and challenges, and neither can join a room the other is in (supabase round30_block). */
+  App.prototype.safety = function (kind, code, people, after) {
+    const seen = new Set(), ps = (people || []).filter((x) => x && x.key && x.name && !seen.has(x.key) && seen.add(x.key));
+    const rep = code ? this.reportLink(kind, code) : null;
+    const blk = this.cloud && ps.length ? h("button", { class: "ru-link ru-report", type: "button", "data-act": "block", text: tx("Block"), onclick: () => this.blockPick(ps, after) }) : null;
+    return rep || blk ? h("div", { class: "ru-safety" }, rep, blk) : null;
+  };
+  App.prototype.blockPick = function (ps, after) {
+    if (ps.length === 1) { this.blockAsk(ps[0], after); return; }
+    let close;
+    const card = h("section", { class: "ru-stopcard", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-blk-title" },
+      h("h3", { id: "ru-blk-title", text: tx("Block a player") }),
+      h("div", { class: "ru-actions" }, ps.slice(0, 12).map((x) => h("button", { class: "ru-btn", type: "button", "data-block": x.key, text: x.name, onclick: () => { close(); this.blockAsk(x, after); } })),
+        h("button", { class: "ru-btn ru-btn-plain", type: "button", text: tx("Cancel"), onclick: () => close() })));
+    close = this.overlay(card, null, false);
+  };
+  App.prototype.blockAsk = function (x, after) {
+    const yes = h("button", { class: "ru-btn ru-btn-danger", type: "button", "data-act": "block-yes", text: tx("Block") });
+    const no = h("button", { class: "ru-btn", type: "button", "data-act": "block-no", text: tx("Cancel") });
+    const card = h("section", { class: "ru-stopcard", role: "alertdialog", "aria-modal": "true", "aria-labelledby": "ru-blk-q", "aria-describedby": "ru-blk-t" },
+      h("h3", { id: "ru-blk-q", text: tx("Block {name}?", { name: x.name }) }),
+      h("p", { id: "ru-blk-t", text: tx("You won't see their names, games or challenges, and they can't join your games") }),
+      h("div", { class: "ru-actions" }, yes, no));
+    const close = this.overlay(card, null, false);
+    no.addEventListener("click", () => close());
+    yes.addEventListener("click", async () => {
+      yes.disabled = true;
+      const r = await this.cloud.rpc("block_player", { dev: this.dev(), key: x.key, name: x.name });
+      close();
+      if (!r.ok) { this.say(offline()); return; }
+      this.say(tx("{name} is blocked", { name: x.name }));
+      if (after) after();
+    });
+  };
+  // Settings: the players this device blocked, each with Unblock.
+  App.prototype.blockedPage = async function (from) {
+    const back = () => this.settings(from);
+    const box = h("div", { class: "ru-card ru-rows" }, h("p", { class: "ru-small", text: tx("Loading") }));
+    this.page("blocked", "you", [pageHead(tx("Blocked players"), back), box]);
+    const r = await this.cloud.rpc("my_blocks", { dev: this.dev() });
+    if (!this.el.querySelector(".ru-blockedlist") && this.el.dataset.state !== "blocked") return;
+    const list = r.ok && Array.isArray(r.data) ? r.data : [];
+    box.classList.add("ru-blockedlist");
+    box.replaceChildren(...(list.length ? list.map((b) => h("div", { class: "ru-row" },
+        h("span", { class: "tx" }, h("b", { text: b.name || tx("A friend") })),
+        h("button", { class: "ru-link", type: "button", "data-act": "unblock", "data-key": b.key, text: tx("Unblock"), onclick: async (e) => {
+          e.currentTarget.disabled = true;
+          const u = await this.cloud.rpc("unblock_player", { dev: this.dev(), key: b.key });
+          if (!u.ok) { e.currentTarget.disabled = false; this.say(offline()); return; }
+          this.blockedPage(from);
+        } })))
+      : [h("p", { class: "ru-small", text: r.ok ? tx("You haven't blocked anyone") : offline() })]));
+  };
   App.prototype.confirmDeleteAccount = function (from) {
     const yes = h("button", { class: "ru-btn ru-btn-danger", type: "button", "data-act": "delete-yes", text: tx("Delete my account") });
     const no = h("button", { class: "ru-btn", type: "button", "data-act": "delete-no", text: tx("Cancel") });

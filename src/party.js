@@ -83,7 +83,7 @@
           : h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "quiz-tell", text: tx("Tell {name} my score", { name: d.maker }), onclick: (e) => this.shareText(told, link, e.currentTarget, "quiz-score") }),
         me ? h("button", { class: "ru-btn", type: "button", "data-act": "quiz-new", text: tx("Make another"), onclick: () => this.quizMake(d.list) })
           : h("button", { class: "ru-btn", type: "button", "data-act": "quiz-own", text: tx("Make your own"), onclick: () => this.quizMake(d.list) })),
-      this.reportLink("quiz", d.code)
+      this.safety("quiz", d.code, [{ key: d.makerKey, name: d.maker }].concat(d.board || []).filter((x) => !x.me && !d.mine || (d.mine && !x.me && x.key !== d.makerKey)), () => this.friends())
     ]);
   };
   App.prototype.quizAnswer = function (d) {
@@ -112,7 +112,7 @@
       h("h2", { class: "ru-x-h", text: tx("Rank {name}'s {what}", { name: d.maker, what: list.what }) }),
       ranker(list.items, (order) => { picked = order; done.disabled = !order; }, null, true),
       name, err, done,
-      this.reportLink("quiz", d.code)
+      this.safety("quiz", d.code, [{ key: d.makerKey, name: d.maker }].concat(d.board || []).filter((x) => !x.me && !d.mine || (d.mine && !x.me && x.key !== d.makerKey)), () => this.friends())
     ]);
   };
 
@@ -433,7 +433,7 @@
     } else return this.callPick(d);
     this.page("callit", "friends", [pageHead(tx("Call it"), () => (d.kind === "event" ? this.callHome() : this.friends())), h("h2", { class: "ru-x-h ru-callq", text: qOf(d) }), d.settled || d.void ? null : liveTimer(d), body,
       d.items.some((n) => P.map.has(String(n).toLowerCase())) ? photoLine(this) : null,
-      d.kind === "event" || d.mine ? null : this.reportLink("call", d.code)]);
+      d.kind === "event" ? null : this.safety("call", d.mine ? null : d.code, (d.mine ? [] : [{ key: d.makerKey, name: d.maker }]).concat(d.names || [], d.calls || [], d.table || []).filter((x) => x && !x.me), () => this.friends())]);
   };
   App.prototype.callPick = async function (d) {
     const P = this.photosNow = this.photosNow || await this.callPhotos();
@@ -466,7 +466,7 @@
       ranker(d.items, (order) => { picked = order; lock.disabled = !order; }, null, true, (i) => callPic(P, d.items[i])),
       name, err, lock,
       d.items.some((n) => P.map.has(String(n).toLowerCase())) ? photoLine(this) : null,
-      d.kind === "event" ? null : this.reportLink("call", d.code)
+      d.kind === "event" ? null : this.safety("call", d.code, [{ key: d.makerKey, name: d.maker }].concat(d.names || []).filter((x) => x && !x.me), () => this.friends())
     ]);
   };
   App.prototype.callResult = function (d) {

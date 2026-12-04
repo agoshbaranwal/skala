@@ -181,19 +181,24 @@
         nameBox,
         err,
         h("div", { class: "ru-roomend" }, actions),
-        this.reportLink ? this.reportLink("room", v.code) : null)
+        this.safety ? this.safety("room", v.code, (v.players || []).filter((x) => !x.me), () => this.friends()) : null)
     ]);
     const before = JSON.stringify(v);
     let last = before;
     this.roomEvery(1300, async () => {
       const r = await this.cloud.rpc("get_room", { code: v.code, dev: this.dev() });
-      if (this.el.dataset.state !== "room" || !this.room || this.room.code !== v.code || !r.ok) return;
+      if (this.el.dataset.state !== "room" || !this.room || this.room.code !== v.code) return;
+      // Round 30: gone while open (it ended, or someone here blocked you): the room's own "isn't available" page.
+      if (!r.ok) { if (r.error === "gone") { this.stopRoomPoll(); this.openRoom(v.code); } return; }
       this.room.view = r.data;
       const now = JSON.stringify(r.data.players.map((p) => [p.name, p.state, p.score])) + r.data.started + r.data.joined;
       if (now === last) return;
       last = now;
       const fresh = this.waitingList(r.data);
       if (this.roomList && this.roomList.isConnected) { this.roomList.replaceWith(fresh); this.roomList = fresh; }
+      // Report and Block follow who is in the room (Block names the other players).
+      const sf = this.el.querySelector(".ru-roomwrap > .ru-safety, .ru-roomwrap > .ru-report"), nsf = this.safety ? this.safety("room", v.code, (r.data.players || []).filter((x) => !x.me), () => this.friends()) : null;
+      if (sf && nsf) sf.replaceWith(nsf); else if (!sf && nsf) { const w = this.el.querySelector(".ru-roomwrap"); if (w) w.append(nsf); }
       // Whoever made it pressed Start: everyone waiting goes together.
       if (r.data.started && !v.started && r.data.joined) this.roomCount(r.data);
     });

@@ -903,3 +903,7 @@ html:not([lang="en"]) .ru-case-item .nm { hyphens: auto; overflow-wrap: anywhere
 .ru-termslinks { display: flex; justify-content: center; gap: 20px; margin: 2px 0 6px; }
 .ru-termslinks a { color: var(--ru-ink); font-weight: 700; font-size: 15px; text-decoration: none; }
 .ru-terms .ru-btn-primary { align-self: stretch; }
+/* Round 30 after: Report and Block on one quiet line (more.js safety) */
+.ru-safety { display: flex; justify-content: center; gap: 28px; margin: 18px auto 4px; }
+.ru-safety .ru-report { display: inline-block; margin: 0; }
+.ru-blockedlist .ru-row { justify-content: space-between; }

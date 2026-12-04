@@ -1388,6 +1388,7 @@
         row("rules", tx("How to play"), null, () => this.showHints(true)),
         row("about", tx("About and sources"), tx("Where the numbers come from"), () => this.about()),
         row("credits", tx("Picture credits"), null, () => this.picCredits(() => this.settings(from))),
+        this.cloud && this.blockedPage ? row("blocked", tx("Blocked players"), null, () => this.blockedPage(from)) : null,
         this.o.reportEmail ? row("feedback", tx("Send feedback"), null, () => this.sendFeedback()) : null,
         // Round 30: Terms of Use beside the Privacy policy, the same row, on the site's own address.
         [["privacy", tx("Privacy policy")], ["terms", tx("Terms of Use")]].map(([a, w]) => h("a", { class: "ru-row", href: (this.o.home || root.SKALA_HOME || "https://playskala.vercel.app/").replace(/\/?$/, "/") + a + ".html", target: "_blank", rel: "noopener", "data-act": a }, h("span", { class: "tx" }, h("b", { text: w })), icon(PATH.next, 18, "currentColor", 2.4)))),

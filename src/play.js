@@ -215,7 +215,7 @@
     if (!this.cloud) return;
     if (!force && this.chAt && Date.now() - this.chAt < 60000) return;
     this.chAt = Date.now();
-    const r = await this.cloud.rpc("my_challenges", { inbox: this.inbox() });
+    const r = await this.cloud.rpc("my_challenges", { inbox: this.inbox(), dev: this.dev() }); // Round 30: with the device, so a blocked sender never shows
     if (!r || !r.ok || !Array.isArray(r.data)) return;
     const before = JSON.stringify(this.st.get("chIn", []));
     if (JSON.stringify(r.data) === before) return;
@@ -227,7 +227,7 @@
     const done = new Set(this.st.get("chDone", []));
     return (this.st.get("chIn", []) || []).filter((x) => x && !done.has(x.id) && (x.way === "classic" ? x.code : x.seed)).map((x) => {
       const deck = x.deck && x.deck !== "all" ? this.deckById(x.deck) : null;
-      return { id: x.id, name: goodName(x.name) || tx("A friend"), score: x.score, deck: deck, deckName: deck ? deck.name : tx("Mix"), way: x.way === "survival" ? "rush" : x.way, go: () => this.answerChallenge(x) };
+      return { id: x.id, key: x.key, name: goodName(x.name) || tx("A friend"), score: x.score, deck: deck, deckName: deck ? deck.name : tx("Mix"), way: x.way === "survival" ? "rush" : x.way, go: () => this.answerChallenge(x) };
     });
   };
   App.prototype.challengeWaiting = function () { return this.challengesWaiting()[0] || null; };
@@ -251,7 +251,9 @@
       ? h("div", { class: "ru-card ru-rows" }, list.map((c) => h("div", { class: "ru-row ru-wrow" },
           h("span", { class: "face ini", "aria-hidden": "true", text: c.name.slice(0, 1).toUpperCase() }),
           h("span", { class: "tx" }, h("b", { text: tx("{name} got {n}", { name: c.name, n: c.score }) }), h("small", { text: c.deckName + " \u00B7 " + wayName(c.way) })),
-          h("button", { class: "ru-btn ru-beat", type: "button", "data-act": "beat-it", onclick: () => c.go() }, tx("Beat it")))))
+          h("button", { class: "ru-btn ru-beat", type: "button", "data-act": "beat-it", onclick: () => c.go() }, tx("Beat it")))),
+          // Round 30: Report and Block for the names here (the first names friends typed)
+          this.safety ? this.safety("name", list.map((c) => c.id).join(",").slice(0, 40), list, () => this.loadChallenges(true)) : null)
       : h("div", { class: "ru-wempty" }, h("b", { text: tx("Send today's game") }), h("small", { text: tx("When a friend plays it, their score shows here") }),
           h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "send-today", onclick: (e) => this.shareText(tx("Can you beat me?"), this.linkWith(Object.assign({ p: "today" }, this.fromParams())), e.currentTarget, "today") }, tx("Send")));
     return h("section", { class: "ru-fwait", "aria-label": tx("Waiting for you") }, h("div", { class: "ru-lbl" }, h("h2", { text: tx("Waiting for you") }), h("i", { "aria-hidden": "true" })), body);
