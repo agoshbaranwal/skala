@@ -1934,6 +1934,8 @@
     if (root.TriviwNative && root.TriviwNative.on) { root.TriviwNative.ready(); root.TriviwNative.bar(true); this.nativeRemind(); }
     // Arrived from the old address (moveIn): counted, and someone who had played there is told the new name, once.
     if (this.moved) { this.note("move", null, this.moved); if (this.moved === "played") setTimeout(() => this.toast(tx("Triviw is now Skala"), 5000), 700); this.moved = null; }
+    // Film mode is this device's own setting: it comes back on every load, with or without the cloud (Round 30).
+    this.el.dataset.film = String(this.st.get("film", false) === true);
     if (!this.cloud) return;
     const came = this.cloud.takeTokens();
     if (came === "in") { this.note("signin"); this.after = () => { this.you(); this.say(tx("Signed in, your progress is saved")); }; }
@@ -1951,7 +1953,6 @@
     if (first) this.st.set("seen", localDay());
     // A device that had never played when Round 9 arrived: its first games start easier (see isStarter in ui.js).
     if (first && !this.st.get("hintsSeen", false) && !(this.st.get("stats", {}).games || 0) && !this.st.get("recent", []).length) this.st.set("starter", true);
-    this.el.dataset.film = String(this.st.get("film", false) === true);
     this.openFirst = first;
     this.consentStart();
     this.note("open", null, this.via, first ? 1 : null, { ref: this.viaRef });

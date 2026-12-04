@@ -3359,13 +3359,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Samantha_at_Kushi_Musical_concert_(2)_(cropped).jpg"
  },
- "bollywoodstars-78": {
-  "file": "Kiara_Advani_during_toxic_trailer_launch_event.jpg",
-  "author": "Reaaaan",
-  "licence": "CC0",
-  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Kiara_Advani_during_toxic_trailer_launch_event.jpg"
- },
  "bollywoodstars-80": {
   "file": "Vicky_Kaushal_snapped_promoting_Zara_Hatke_Zara_Bach_Ke_on_the_sets_of_The_Kapil_Sharma_Show_(cropped).jpg",
   "author": "Bollywood Hungama",
@@ -3463,13 +3456,6 @@
   "licence": "CC BY 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Nani_at_an_interview_for_film_companion_(cropped).png"
- },
- "bollywoodstars-94": {
-  "file": "Tara_Sutaria_during_toxic_trailer_launch_event.jpg",
-  "author": "Reaaaan",
-  "licence": "CC0",
-  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Tara_Sutaria_during_toxic_trailer_launch_event.jpg"
  },
  "brandsde-10": {
   "file": "Cafe_Niederegger.jpg",
@@ -11286,8 +11272,8 @@
  "citiesfr-4": {
   "file": "Toulouse_-_vue_du_Vieux_Toulouse_depuis_St_Sernin_06.jpg",
   "author": "Frédéric Neupont",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Toulouse_-_vue_du_Vieux_Toulouse_depuis_St_Sernin_06.jpg"
  },
  "citiesfr-40": {
@@ -27407,8 +27393,8 @@
  "landmarksin-5": {
   "file": "Baby_Tomb-Agra_India02.JPG",
   "author": "Diego Delso",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Baby_Tomb-Agra_India02.JPG"
  },
  "landmarksin-50": {

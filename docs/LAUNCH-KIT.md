@@ -1,5 +1,7 @@
 # Launch kit (Round 21, 14 Nov 2026): going wide
 
+> **Superseded on 4 Dec 2026** by the Claude Doc "Skala launch pack" (https://claude.ai/artifact/8W58vxB29kx8VL3KSNvv4w) and research_notes/Round 30/launch_channels.md. The rules below still hold (typed address, no preview card, one code per place, no ads); the puzzle lines and numbers are out of date. Kept for history.
+
 From the research (research_notes/Round 21/viral_2026.md): no case was found of a LinkedIn post alone making a game
 spread. LinkedIn brings the first few hundred people; the spread came from group chats, Reddit and fan communities,
 daily-game directories and creators. So: LinkedIn is the first ring, not the engine.

@@ -22,14 +22,14 @@ list from his 27 Nov review is ROUND28.md.
 | 1.1 | Every way to play is as fun and clear as Rush and Rank: no clock before you can read, clear feedback on every tap, a sensible length, a satisfying end | Built in Round 28 (clock waits for reading, Spot redone, Quiz, Survival lengths): his play-test next |
 | 1.2 | Each new way to play shows a quick animated demo the first time, skippable | Built in Round 28: his look next |
 | 1.3 | The same ways to play wherever a game starts (today's puzzle, a category, the mix, a friend's link) | Built in Round 28 (friend rooms: Rush and Rank) |
-| 1.4 | The look is refined to a designer's standard on every screen, phone and computer: spacing, alignment, type, colour, cards, buttons, motion | Built in Round 28 (his pick: A's pages, B's game pieces): his review next |
+| 1.4 | The look is refined to a designer's standard on every screen, phone and computer: spacing, alignment, type, colour, cards, buttons, motion | Done in Round 30 (4 Dec): one icon button, one section label, one selected style, one field and one page button everywhere; Rank on short computer windows, card names at 320 px, Film mode and Rush on a computer fixed (ROUND30.md JD1-JD14, before/after sheets in test/out/r30-look/): his review next |
 | 1.5 | Every page has a clear structure (Home, Friends, History, You, Settings), no sentences where a label belongs | Built in Round 28: his review next |
 | 1.6 | A decent photo on every tile and every category cover | 92.6% of live tiles (6,244 of 6,742), every category has a cover (27 Nov); the rest have no honest free photo |
 | 1.7 | Every category is one players know and care about; weak ones cut, Food and drink rebuilt | Done in Round 28: 31 retired, 14 added, Food rebuilt; his review next |
 | 1.8 | The standard trivia mode (Real or fake, redone) | Built in Round 28 as Quiz (his pick A) |
-| 1.9 | Nothing broken on screen in any of the 14 languages, at any phone size, light and dark | Swept 27 Nov (14 languages x 6 widths, the audit in light and dark): every finding fixed or judged a measurement artefact; recheck each round |
+| 1.9 | Nothing broken on screen in any of the 14 languages, at any phone size, light and dark | Swept 27 Nov (14 languages x 6 widths); Round 30 (4 Dec) looked at every screen at 320, 390 and 1280 px in light and dark, English and German, and fixed what it found (German keys at 320, Russian today's card, long titles in Chinese); recheck each round |
 | 1.10 | Plays smoothly on a cheap Android phone and an older iPhone | Open: never tried on a real phone |
-| 1.11 | Every number checked against its source, stale ones refreshed (followers, net worth, prices, streams, population) | Open: the 7 categories added last in Round 28 were fact-checked tile by tile; the rest last in Round 26 |
+| 1.11 | Every number checked against its source, stale ones refreshed (followers, net worth, prices, streams, population) | Done in Round 30 (28 Nov): the two categories not re-read since Round 26 refreshed (Football clubs on Instagram to Nov 2026, Population to UN mid-2025) with the date in their scope line; IPL prices in lakh and crore; one figure per animal across categories; UK cricket ratings. Monthly from now on (Part 6) |
 | 1.12 | Translations read by a native speaker per language (beyond the AI second reader) | His (ask a friend per language) |
 | 1.13 | Automatic checks green: main suite, phone suite, planted mistakes, unit tests, live check | Done for Round 27; rerun each round |
 
@@ -37,16 +37,16 @@ list from his 27 Nov review is ROUND28.md.
 
 | # | Item | Status |
 |---|---|---|
-| 2.1 | Privacy policy matches what the game does (counts, answers kept 90 days, YouTube, friend games) | Done (privacy.html, 26 Nov); recheck after each round |
+| 2.1 | Privacy policy matches what the game does (counts, answers kept 90 days, YouTube, friend games) | Done (privacy.html re-checked 28 Nov against Round 29: three ways, favourites, the challenge inbox code); recheck after each round |
 | 2.2 | Account and data deletion page | Done (delete.html) |
 | 2.3 | Picture licences: only PD, CC0, CC BY, CC BY-SA from Wikimedia Commons, each credited; `python3 tools/pics.py verify` before every release | Done (4,142 re-read 26 Nov, 0 issues); grows with 1.6 |
-| 2.4 | Photos of real people (actors, athletes, Indian film stars): free licences cover the photographer's copyright, not the person's own rights. He chose to go ahead without a lawyer (26 Nov) | Decide again before launch: a lawyer's read is the safe step for a public, store-listed app |
+| 2.4 | Photos of real people (actors, athletes, Indian film stars): free licences cover the photographer's copyright, not the person's own rights. He chose to go ahead without a lawyer (26 Nov) | Decide: the one-page memo is research_notes/Round 30/photos_of_people.md (recommends A: keep them, add a "Report this photo" link and 48-hour removal now, a lawyer before ads or purchases); his pick |
 | 2.5 | Store pictures never lead with a celebrity's face (an advert can read as an endorsement) | Done (the store tool picks a day without people) |
 | 2.6 | YouTube videos: official videos only, YouTube's own player, loaded on tap, channel credited; YouTube may show its own ads | Done; the Play "Contains ads" answer is his (3.6) |
-| 2.7 | The name "Skala": not someone else's trademark for games, free in both stores | Open: check the trademark registers (India, EU, US) and both stores before buying anything with the name |
+| 2.7 | The name "Skala": not someone else's trademark for games, free in both stores | Done (research, 28 Nov; research_notes/Round 30/trademark_skala.md): keep "Skala: Trivia Game" in the stores. Risk low in the US and both stores, low to medium in India (a cookware seller holds SKALA in class 9), medium in the EU (ZEAL Network's EU mark 013003181 covers online games: a lawyer's look before Skala grows in Europe). Filing in India (class 41, Rs 4,500) is his choice |
 | 2.8 | Age rating 13+ (not for children: keeps the Families policy and COPPA out), content rating answers ready | Done (store/LISTING.md) |
 | 2.9 | Cookie/counting consent in the UK and Europe | Done (asked first there) |
-| 2.10 | Terms of use (what players may post in friend games, Call it questions, reports) | Open: none today; write a short one before launch |
+| 2.10 | Terms of use (what players may post in friend games, Call it questions, reports) | Done (terms.html, 28 Nov: 13+, what players may write, Report, removal, no warranty, contact), linked from Settings (in 14 languages) and the store listing |
 
 ## Part 3. The app stores
 
@@ -80,15 +80,15 @@ list from his 27 Nov review is ROUND28.md.
 
 ## Part 5. Getting it to people
 
-The plan from research (docs/LAUNCH-KIT.md): LinkedIn is the first ring, not the engine; the spread comes from group
+The plan from research (now the Claude Doc "Skala launch pack", 4 Dec; docs/LAUNCH-KIT.md is superseded): LinkedIn is the first ring, not the engine; the spread comes from group
 chats, Reddit and fan communities, daily-game directories and creators. Each gets its own link code so the dashboard
 shows what worked.
 
 | # | Item | Status |
 |---|---|---|
-| 5.1 | His LinkedIn post (moved; no date now) | His, after Part 1 |
-| 5.2 | A short vertical video of a Rush run in Film mode | His, at launch |
-| 5.3 | Daily-game directories, Reddit communities, creators | Open: list ready in docs/LAUNCH-KIT.md |
+| 5.1 | His LinkedIn post (moved; no date now) | Drafted (4 Dec): three versions with first comments, codes and posting times in the Claude Doc "Skala launch pack" (https://claude.ai/artifact/8W58vxB29kx8VL3KSNvv4w), replacing the Round 10 pack and docs/LAUNCH-KIT.md; posting is his |
+| 5.2 | A short vertical video of a Rush run in Film mode | Done (4 Dec): two 1080x1920 cuts recorded headless (docs/launch/round30/, not in git), before/after pictures beside them; the build video's shot list is in the launch pack, his to record |
+| 5.3 | Daily-game directories, Reddit communities, creators | Ready (4 Dec): every channel with rules, drafts and codes, a six-week calendar from 7 Dec and what to measure, in the launch pack; research in research_notes/Round 30/launch_channels.md; posting is his |
 | 5.4 | Store buttons on the website, shared links pointing at the stores | Open (after 3.x) |
 
 ## Part 6. After launch (every month)
