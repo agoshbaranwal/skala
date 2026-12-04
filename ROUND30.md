@@ -207,3 +207,10 @@ Release as usual: 13 languages + second read, full checks, deploy, live check, t
 - **Photos (his yes):** tools/pics.py and test/pics.test.mjs accept the UK Open Government Licence; data/pics/titles.json
   started on Luis Suárez. Not run yet: fetch/credits for Attenborough and Suárez, the harder search for ~27 brand/club
   accounts and the 10 turned down today.
+- **Resumed at medium effort and LIVE (4 Dec, night, rankup.js c544953ea1):** every language's Rush descriptions fit
+  three lines at 390 (about 3,200 translated lines shortened, all second-read, 125 corrected; ja/zh Latin text in
+  Inter); photos 6,620 (Attenborough under the UK Open Government Licence, Luis Suárez by hand, stand-ins for Zara, IKEA,
+  FC Bayern, Real Madrid, FC Barcelona, ICC; two shipping photos with adverts replaced); main 2,735/0, phone 2,396/0,
+  live ALL GOOD. Still no photo (every candidate shows the brand or a person): Lacoste, Coca-Cola, Ryanair, UAE Team
+  Emirates, WWE, NBA, Netflix, National Geographic, T-Series. LinkedIn: seven drafts (three rewritten, four new angles)
+  in the launch pack doc.
