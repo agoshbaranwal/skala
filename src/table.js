@@ -621,7 +621,7 @@
     if (!this.coachDue("classic") || !this.g || !this.g.hand || this.reduce) return;
     const game = this.game;
     setTimeout(() => {
-      if (!this.hand || this.moves.length || game !== this.game || this.phase !== "idle" || game.querySelector(".ru-ctdemo")) return;
+      if (!this.g || !this.g.line || !this.hand || this.moves.length || game !== this.game || this.phase !== "idle" || game.querySelector(".ru-ctdemo")) return; // Round 30: left the game before the hint (an error on the home, caught by the new error reports)
       const n = this.g.line.length, gTop = Math.max(1, Math.floor(n / 2));
       const col = this.g.line.slice().reverse(), above = this.items.get(col[gTop - 1].card.id), below = this.items.get(col[Math.min(gTop, n - 1)].card.id);
       if (!above || !below) return;

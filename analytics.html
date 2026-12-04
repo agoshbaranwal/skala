@@ -387,7 +387,7 @@
         : el("p", { class: "note", text: "No new players from your own links yet." }));
     })();
     // 12. Round 30 after (4 Dec): errors on players' phones (what failed, where, which version and platform; never who).
-    const errBox = el("div", { class: "card" }, el("p", { class: "note", text: "Loading…" }));
+    const errBox = el("div", { class: "card errlist" }, el("p", { class: "note", text: "Loading…" }));
     const errors = [el("h2", { text: "Errors on players' phones" }), el("p", { class: "note", text: "Script errors the game hit on real phones and computers in the last 14 days, most frequent first. The same error on the same version is one line with a count." }), errBox];
     (async () => {
       const rr = await call("errors_list", { secret: keyIn.value, days: 14 });

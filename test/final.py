@@ -924,7 +924,8 @@ def counts():
         check(tilev("Players") == players_db and tilev("Visitors") == visitors_db and players_db <= visitors_db, "Players are devices that started a game (%s), Visitors every device that opened it (%s)" % (players_db, visitors_db))
         check("player" in text_of(c, ".summary") and "started" in text_of(c, ".summary"), "the period in one sentence on top")
         # Seen on the live dashboard, 13 Nov 2026: a line left out on short periods showed as the word "null".
-        stray = re.findall(r"\bnull\b|\bundefined\b|\bNaN\b", text_of(c, "#out") or text_of(c))
+        # (the list of players' errors is left out: a real error message may say "null")
+        stray = re.findall(r"\bnull\b|\bundefined\b|\bNaN\b", c.eval("const o = document.querySelector('#out'); if (!o) return document.body.innerText; const k = o.cloneNode(true); k.querySelectorAll('.errlist').forEach((e) => e.remove()); document.body.append(k); const t = k.innerText; k.remove(); return t") or "")
         check(not stray, "no stray null, undefined or NaN anywhere on the dashboard %s" % stray[:3])
         heads = c.eval("return [...document.querySelectorAll('h2')].map(x => x.textContent)")
         check("Friend games" in heads and not any("Settle it" in x for x in heads), "the dashboard has the friend games in place of Settle it %s" % heads)
@@ -4537,6 +4538,7 @@ def round30_ops():
         check("Do they come back?" in page and "retcode" in page and "1 of 2 (50%)" in page, "the dashboard shows it under Your own links")
         check("Errors on players' phones" in page and "Test boom" in page, "and lists the errors")
         shot(c, "r30-analytics")
+    sql("delete from public.events where dev like 'ret0000%' or dev like 'err0000%'"); sql("delete from private.errors where msg in ('Test boom', 'Extension noise')")
 
 def round30_block():
     """Round 30 after the release (4 Dec 2026): Block beside Report (both stores ask apps where players interact for a way
@@ -4544,16 +4546,16 @@ def round30_block():
     join a room the other is in. Settings lists the blocked with Unblock."""
     a, b = phone(), phone()
     try:
-        fresh(a, dev="blk0asha"); put(a, "inbox", "blkasha001")
-        fresh(b, dev="blk0rahu")
+        fresh(a, dev="blk0aaa1"); put(a, "inbox", "blkaaaa001")
+        fresh(b, dev="blk0bbb2")
         # a challenge from Rahul waits in Asha's list
-        sql("insert into public.challenge_results (inbox, dev, name, back, way, deck, seed, rg, score) values ('blkasha001', 'blk0rahu', 'Rahul', 'blkrahul01', 'rush', 'height', 4242, 'w', 9)")
+        sql("insert into public.challenge_results (inbox, dev, name, back, way, deck, seed, rg, score) values ('blkaaaa001', 'blk0bbb2', 'Rahul', 'blkbbbb001', 'rush', 'height', 4242, 'w', 9)")
         a.goto(BASE, settle=1.0); time.sleep(0.6)
         a.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); wait_state(a, "friends"); time.sleep(1.5)
         check("Rahul got 9" in text_of(a, ".ru-fwait"), "Rahul's challenge waits for Asha %r" % text_of(a, ".ru-fwait")[:80])
         check(a.eval("return !!document.querySelector('.ru-fwait .ru-safety [data-act=block]') && !!document.querySelector('.ru-fwait .ru-safety [data-act=report]')"), "  Report and Block under it")
         code = _room(a, "rush", "height")
-        fresh(b, url=BASE + "?room=" + code + "&m=rush&cat=height&n=Asha", dev="blk0rahu"); wait_state(b, "room"); time.sleep(0.3)
+        fresh(b, url=BASE + "?room=" + code + "&m=rush&cat=height&n=Asha", dev="blk0bbb2"); wait_state(b, "room"); time.sleep(0.3)
         type_in(b, ".ru-in", "Rahul"); tap(b, "[data-act=join]", what="Join"); time.sleep(0.6)
         t0 = time.time()
         while time.time() - t0 < 5 and "Rahul" not in text_of(a, ".ru-players"): time.sleep(0.1)
@@ -4564,10 +4566,10 @@ def round30_block():
         ask = text_of(a, ".ru-stopcard")
         check("Block Rahul?" in ask and "can't join your games" in ask, "one other player: 'Block Rahul?' and what it does %r" % ask[:120])
         tap(a, "[data-act=block-yes]", what="Block (yes)"); time.sleep(0.8)
-        check(sql("select count(*) from private.blocks where blocker = 'blk0asha' and blocked = 'blk0rahu'") == "1", "the block is kept on the server")
+        check(sql("select count(*) from private.blocks where blocker = 'blk0aaa1' and blocked = 'blk0bbb2'") == "1", "the block is kept on the server")
         # Rahul's side: the room is gone for him, and the link doesn't let him back in
         time.sleep(2.0)
-        fresh(b, url=BASE + "?room=" + code + "&m=rush&cat=height&n=Asha", dev="blk0rahu"); time.sleep(1.5)
+        fresh(b, url=BASE + "?room=" + code + "&m=rush&cat=height&n=Asha", dev="blk0bbb2"); time.sleep(1.5)
         check(not b.eval("return !!document.querySelector('[data-act=join]')") or "Rahul" not in text_of(a, ".ru-players"), "Rahul can't join Asha's room again (%s)" % ru_state(b))
         # Asha's side: his challenge is gone, his name isn't in her friends
         a.goto(BASE, settle=1.0); time.sleep(0.5)
@@ -4579,18 +4581,21 @@ def round30_block():
         check("Rahul" in text_of(a, ".ru-blockedlist"), "Settings lists Rahul under Blocked players")
         shot(a, "r30-blocked-list")
         tap(a, "[data-act=unblock]", what="Unblock"); time.sleep(1.2)
-        check(sql("select count(*) from private.blocks where blocker = 'blk0asha'") == "0" and "haven't blocked anyone" in text_of(a, ".ru-blockedlist"), "Unblock: gone from the list and the server")
+        check(sql("select count(*) from private.blocks where blocker = 'blk0aaa1'") == "0" and "haven't blocked anyone" in text_of(a, ".ru-blockedlist"), "Unblock: gone from the list and the server")
     finally:
         a.close(); b.close()
     # A quiz and a call made by someone you blocked are gone for you (and yours for them); unblocked, they're back.
-    sql("insert into public.quizzes (code, list, ord, maker, maker_dev) values ('blkquiz001', 'foods', '{1,2,3,4,5}', 'Rahul', 'blk0rahu') on conflict do nothing")
-    sql("insert into public.calls (code, q, items, maker, maker_dev) values ('blkcall001', 'Who wins?', '[\"A\",\"B\",\"C\"]', 'Rahul', 'blk0rahu') on conflict do nothing")
-    key = sql("select private.pkey('blk0rahu')")
-    check("Rahul" in sql("select public.get_quiz('blkquiz001', 'blk0asha')::text") and key in sql("select public.get_quiz('blkquiz001', 'blk0asha')::text"), "before: Asha opens Rahul's quiz, with his key (%s)" % key)
-    check(sql("select public.block_player('blk0asha', '%s', 'Rahul')" % key) == "t", "block_player finds Rahul by his key")
-    check("gone" in sql("select public.get_quiz('blkquiz001', 'blk0asha')") and "gone" in sql("select public.get_call('blkcall001', 'blk0asha')"), "after: his quiz and his call are gone for Asha")
-    check("gone" not in sql("select public.get_quiz('blkquiz001', 'blk0rahu')"), "  (and still there for Rahul himself)")
-    check(sql("select public.unblock_player('blk0asha', '%s')" % key) == "t" and "Rahul" in sql("select public.get_quiz('blkquiz001', 'blk0asha')::text"), "unblocked: back")
+    sql("insert into public.quizzes (code, list, ord, maker, maker_dev) values ('blkquiz001', 'foods', '{1,2,3,4,5}', 'Rahul', 'blk0bbb2') on conflict do nothing")
+    sql("insert into public.calls (code, q, items, maker, maker_dev) values ('blkcall001', 'Who wins?', '[\"A\",\"B\",\"C\"]', 'Rahul', 'blk0bbb2') on conflict do nothing")
+    key = sql("select private.pkey('blk0bbb2')")
+    check("Rahul" in sql("select public.get_quiz('blkquiz001', 'blk0aaa1')::text") and key in sql("select public.get_quiz('blkquiz001', 'blk0aaa1')::text"), "before: Asha opens Rahul's quiz, with his key (%s)" % key)
+    check(sql("select public.block_player('blk0aaa1', '%s', 'Rahul')" % key) == "t", "block_player finds Rahul by his key")
+    check("gone" in sql("select public.get_quiz('blkquiz001', 'blk0aaa1')") and "gone" in sql("select public.get_call('blkcall001', 'blk0aaa1')"), "after: his quiz and his call are gone for Asha")
+    check("gone" not in sql("select public.get_quiz('blkquiz001', 'blk0bbb2')"), "  (and still there for Rahul himself)")
+    check(sql("select public.unblock_player('blk0aaa1', '%s')" % key) == "t" and "Rahul" in sql("select public.get_quiz('blkquiz001', 'blk0aaa1')::text"), "unblocked: back")
+    # leave nothing behind for the parts that check every count and the dashboard
+    sql("delete from public.challenge_results where inbox = 'blkaaaa001'"); sql("delete from public.quizzes where code = 'blkquiz001'"); sql("delete from public.calls where code = 'blkcall001'")
+    sql("delete from private.blocks where blocker in ('blk0aaa1', 'blk0bbb2')"); sql("delete from public.events where dev in ('blk0aaa1', 'blk0bbb2')")
 
 PARTS = {"round30_ops": round30_ops, "round30_block": round30_block, "round30_terms": round30_terms, "round29": round29, "round28": round28, "round27_look": round27_look, "round27_modes": round27_modes, "round27_rush": round27_rush, "round27_more": round27_more, "round26_pics": round26_pics, "round26_game": round26_game, "round26_rush": round26_rush, "round26_places": round26_places, "round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "round21": round21, "round22": round22, "round23": round23, "round24": round24, "round25": round25, "round26": round26, "contrast": contrast, "every_count": every_count}
 
