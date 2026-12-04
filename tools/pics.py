@@ -386,11 +386,27 @@ def find():
     have = sum(1 for v in found.values() if v.get("file"))
     print("found pictures for", have, "of", len(found))
 
+_kind_dl = None
+def is_person(v):
+    """Round 30 after (4 Dec 2026): a picture is of a person (age test, face crop) when Wikidata found a human or a group
+    for it, or when it sits in a people category, unless data/pics/kinds.json says the card is something else: a brand's
+    or club's account among people (Nike a company, Real Madrid a club) has a stand-in photo (a ground, a building, a
+    trophy) that needs no birth date. Before, any card in a people category got the age test and those never shipped."""
+    global _kind_dl
+    k = v.get("kind")
+    if k: return k in ("human", "group", "person")
+    if v["deck"] not in PEOPLE: return False
+    if _kind_dl is None:
+        kinds = load(CARD_KINDS, {})
+        _kind_dl = {(d["id"], c["label"]): kinds[c["id"]] for d in load_decks().values() for c in d["cards"] if c["id"] in kinds}
+    kk = _kind_dl.get((v["deck"], v.get("label")))
+    return not kk or kk == "person"
+
 def usable(v):
     """A found picture that may ship as far as its licence and the person's age go (the eye decides the rest)."""
     lic = (v.get("credit") or {}).get("licence") or ""
     if not v.get("file") or not lic or NOT_FREE.search(lic) or not FREE.match(lic): return False
-    return adult(v) if (v.get("kind") or v["deck"] in PEOPLE) else True
+    return adult(v) if is_person(v) else True
 
 def second_choice(found, only=None):
     """A person whose page photo can't ship (a licence we can't use, a photo from before they were 18 or not surely after,
@@ -427,7 +443,7 @@ def faces(fresh=()):
     exe = os.path.join(REPO, ".cache", "faces")
     if not os.path.exists(exe):
         subprocess.run(["swiftc", "-O", os.path.join(REPO, "tools", "faces.swift"), "-o", exe], check=True)
-    todo = [cid for cid, v in found.items() if (v.get("kind") or v["deck"] in PEOPLE) and v.get("file")
+    todo = [cid for cid, v in found.items() if is_person(v) and v.get("file")
             and os.path.exists(os.path.join(CACHE, "raw", cid)) and (cid not in known or known[cid].get("file") != v["file"] or cid in fresh)]
     if todo:
         r = subprocess.run([exe], input="\n".join(os.path.join(CACHE, "raw", c) for c in todo), capture_output=True, text=True)
@@ -443,7 +459,7 @@ def crop_box(v, w, h, fc):
     from the top of a portrait, and moves to hold the face (Vision's box) with room above it for the hair."""
     s = min(w, h)
     x0, y0 = (w - s) // 2, 0 if h > w * 1.25 else (h - s) // 2
-    if not (v.get("kind") or v["deck"] in PEOPLE): return x0, y0, s
+    if not is_person(v): return x0, y0, s
     fs = [f for f in (fc or []) if f[2] * f[3] > 0.004 * w * h]  # faces in a crowd behind them don't count
     if h > w: y0 = min(int(0.05 * h), h - s)
     if fs:
@@ -521,7 +537,7 @@ def sheets():
     shared = shared_files(found)
     for cid, v in found.items():
         if cid in rejected or cid in shared or (only and v["deck"] not in only): continue  # already turned down, or shared
-        if (v.get("kind") or v["deck"] in PEOPLE) and not adult(v): continue  # never ships (credits); nothing to look at
+        if is_person(v) and not adult(v): continue  # never ships (credits); nothing to look at
         p = os.path.join(OUT, v["deck"], cid + ".webp")
         if os.path.exists(p) and os.path.getmtime(p) > since: by.setdefault(v["deck"], []).append((cid, v, p))
     cols, tw = int(arg("--cols", 6)), int(arg("--tile", 190))  # Round 28: denser sheets (--cols 8 --tile 150) for big batches
@@ -573,8 +589,8 @@ def credits():
         lic = c.get("licence") or ""
         no = ("a card no category has now" if cid not in cards else "turned down by eye" if cid in rejected or turned_down(notfiles, v["file"], cid) else "a picture two cards share" if cid in shared
               else "a licence we may not use" if not lic or NOT_FREE.search(lic) or not FREE.match(lic)  # never one we may not reuse commercially
-              else "not surely an adult in the photo" if (v.get("kind") or v["deck"] in PEOPLE) and not adult(v)
-              else "a person who is not the card" if v["deck"] in PEOPLE and not v.get("kind") else None)
+              else "not surely an adult in the photo" if is_person(v) and not adult(v)
+              else "a person who is not the card" if v["deck"] in PEOPLE and not v.get("kind") and is_person(v) else None)
         if no:
             why[no] = why.get(no, 0) + 1
             os.remove(p); continue
@@ -1324,7 +1340,7 @@ def covers():
         elif flatness(web) > 0.8: why = "flat colours"
         elif min(v.get("size") or [s]) < 800: why = "small original"  # the cover is the same 320 px square; 800 px keeps it crisp
         # text big enough to read on a cover (2% of the square high), inside what the square keeps
-        x0, y0, side = crop_box(v, w, h, (fcs.get(cid) or {}).get("faces") if (v.get("kind") or v["deck"] in PEOPLE) else None)
+        x0, y0, side = crop_box(v, w, h, (fcs.get(cid) or {}).get("faces") if is_person(v) else None)
         tx = [t for t in x.get("text") or [] if t[1] >= 0.4 and len(re.sub(r"\W", "", t[0])) >= 2 and t[2][3] >= 0.02 * side]
         inside = [t for t in tx if t[2][0] + t[2][2] > x0 and t[2][0] < x0 + side and t[2][1] + t[2][3] > y0 and t[2][1] < y0 + side]
         if not why and inside: why = "text: " + inside[0][0][:20]
