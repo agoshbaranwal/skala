@@ -181,3 +181,14 @@ Release as usual: 13 languages + second read, full checks, deploy, live check, t
 - **Script budget** raised from 170 to 172 KB gzipped for the store-required Terms and Block (scripts/build.mjs says why).
 - **Not built, and why:** app links and store buttons (need his Play account and the store addresses); the teaser (the
   script first); the planted-mistakes check (his rule: only after everything, and only after asking him).
+- **Checks for this batch (4 Dec):** main suite 2,732 / 3 failed, then fixed: (1) two dashboard checks broke on my own
+  test data (device codes "blk0asha" contain a name; leftover rows), so the tests now use neutral codes and clean up;
+  (2) the new error reports caught a **real bug**: Rank's first-time hint fired after the player had left the game and
+  threw "Cannot read properties of null (reading 'line')" on the home (table.js coachClassic; guarded). Reruns: the
+  dashboard parts 60/0, coach/round29/round28 130/0, unit 130/130, phone suite 2,4xx / 1.
+  **Known flake, not fixed:** play.py never_stuck "mouse reaches space 0" (a mouse drag to the very top space of Rank
+  on a 1000x570 window) failed 1 run in 3; it passed in every earlier full run today. Owed: find why the top slot
+  sometimes doesn't open under the test's pointer timing.
+- **Release held for his yes:** the Supabase CLI (3.5.0) now refuses to apply production migrations from an agent run
+  without the person's confirmation. Two are waiting (20261204000000_round30_block, 20261204000001_round30_errors_returns);
+  the game's new code needs them (Block, the challenge inbox with the device, error reports), so the deploy waits too.
