@@ -11,52 +11,44 @@ Standard words and no claims we can't back. "Trivia" is back since 26 Nov 2026 (
 - **Short description (Play, 80 max):** Trivia where you put things in order by price, speed, height and year
 
 ## Full description (Play 4,000 max; App Store 4,000 max)
-Which costs more, a Stradivarius or a Boeing? Which is taller, the Eiffel Tower or the Golden Gate Bridge?
-Which came first, the bicycle or the telephone?
+Rewritten 4 Dec 2026 for the game as it is (three ways to play, 100+ categories, 14 languages). About 2,300 characters.
 
-Skala is a trivia game where you put things in order. You don't need to know the answers: each tile hides a number, a
-price, a speed, a height, a year, and you work out where it goes from what you already know. Place it on the path,
-then watch the number roll up. Get it right and the path grows. Get it wrong and it slides to where it really goes,
-with the fact that makes it interesting.
+Which is taller, the Eiffel Tower or the Great Pyramid? Which city has more people, Tokyo or Delhi?
+
+Skala is a trivia game where you put things in order by a number: heights, populations, prices, speeds, years, box
+office, cricket runs. You don't need to know the answer. Each card shows the thing, and you work it out from what you
+already know. Then the real number lands, with a fact worth knowing.
+
+THREE WAYS TO PLAY
+- Rush: two cards, tap the bigger one. Play against the clock or with three lives. It starts easy and gets harder as
+  you keep getting them right.
+- Quiz: one question at a time, four answers. How tall is it? Which came first? Pick the two that fit.
+- Rank: put the cards in order, from the top of the list to the bottom.
 
 EVERY DAY
-- Today's puzzle: the same category for everyone, in Rush or Rank, at Easy, Medium or Hard. Share your result
-  without giving the answers away.
-- A streak of days. Play any game to keep it. You start with 2 streak freezes and earn one every 7 days; if a streak
-  ends after a day or two away, finish 3 games to bring it back.
+- Today's game: the same cards for everyone, so you can compare scores with friends. Share your result without giving
+  the answers away.
+- Keep a streak going. Streak freezes cover a day you miss.
 
-SIX WAYS TO PLAY
-- Rush: two at a time, pick the higher one. How many in 60 seconds?
-- Rank: drag and drop them into order.
-- Survival: Rush without the clock. The third wrong answer ends it.
-- Fastest Finger: put four in order, as fast as you can.
-- Groups: sort sixteen into four groups.
-- Real or fake: one of four numbers is real. Spot it.
-
-50+ CATEGORIES, AND YOURS FIRST
-Movies, sports, food and music, money, nature and science, history, the world, games and famous people: box office,
-transfer fees, calories, caffeine, Spotify streams, net worth, price, height, population, venue capacity and more,
-plus fan packs for cricket, football and K-pop. Easy, Medium and Hard, with bronze, silver and gold medals in every
-category.
-Categories for where you are: in India, car and bike prices in rupees, Indian cities, airports, hill stations and
-long-distance trains; in Europe, football grounds, Champions League finals, Eurovision and mountains; your own country's
-cities, prices or brands in Germany, Spain, France, Italy, the Netherlands, the UK, Austria, Switzerland and Belgium, the
-US and Canada, Australia, Brazil, Mexico, Japan, South Korea and Indonesia. Every tile is chosen from what people where you are know, and every
-amount is on one footing (per 100 ml, one date, one currency). Pictures of the things themselves, and an album for
-every category that fills as you play.
+100+ CATEGORIES, AND YOURS FIRST
+Film and TV, sport, music, food and drink, money, nature and science, history and the world. Pick your favourites and
+Play shows them first. Categories for where you are: in India, cricket, Bollywood, car and bike prices in lakh and
+crore, Indian cities and hill stations; in Europe, football grounds, Champions League finals and mountains; your own
+country's cities and prices in many countries. Every number has a source. Photos of the things themselves, and an
+album for every category that fills as you play.
 
 LEARN AS YOU GO
-Every tile has its real number and a fact, and songs have their official video. After every game, Review shows each answer with the real numbers. History
-keeps every game you play, alone or with friends, with your bests; the tiles you miss come back to practise a day,
-three days and a week later.
+After every game, Review shows each answer with the real numbers. History keeps every game you play, and the cards you
+miss come back to practise a day, three days and a week later.
 
 WITH FRIENDS
-- Play together: send a link and play live with friends. Highest score wins.
-- Know me: put your favourites in order. Find out which friend knows you best.
-- Call it: new predictions every week on the biggest films, sport and tech. Lock in your call before the timer runs out, then see who called it right on the leaderboard.
-- Challenge a friend to the same tiles you played.
+- Challenge a friend to the same cards you played. Their score comes back to you, and you can send it back.
+- Play together: send a link and play live, everyone on the same cards.
+- Know me: put your favourites in order and see which friend knows you best.
+- Call it: predictions on the week's biggest films, sport and tech. See who called it right.
+Report and Block are there wherever players see each other's names.
 
-No ads of our own. No account needed. Plays offline. A colour-blind mode, and feet and miles in the US.
+In 14 languages. No ads of our own. No account needed. A colour-blind mode, and feet and miles in the US.
 
 ## Category and rating
 - **Picture credits (for the listing or a reviewer):** https://playskala.vercel.app/credits.html
@@ -65,8 +57,8 @@ No ads of our own. No account needed. Plays offline. A colour-blind mode, and fe
   privacy page says 13 and over).
 - **Content rating answers (IARC / Apple):** no violence, no sexual content, no gambling or simulated gambling, no
   purchases, no location sharing. **Users interact:** yes (first names and scores in friend games, friends' own
-  Call it questions and options), between people who share a link, not strangers; every such page has a Report link,
-  and reports reach the dashboard. Some tiles name alcoholic drinks (prices, calories): answer "references to
+  Call it questions and options), between people who share a link, not strangers; every such page has a Report and a Block link (Round 30),
+  reports reach the dashboard, and the Terms must be accepted on the first open. Some tiles name alcoholic drinks (prices, calories): answer "references to
   alcohol" if asked. Expected: PEGI 3 or 7 / ESRB Everyone / Apple 9+ (user interaction).
 - **Ads:** none. **In-app purchases:** none.
 
@@ -82,6 +74,12 @@ Matches privacy.html (14 Nov 2026). Corrected the same night for the Android app
   website only, once it is set up).
 - **Other user-generated content:** collected, optional (a friend's Call it question and options, a Know me
   order), for app functionality.
+- **Diagnostics (Round 30, 4 Dec 2026):** Play: Crash logs and Other diagnostics, collected, not shared, for app
+  functionality (fixing errors); not linked to the user. Apple: Crash Data and Other Diagnostic Data, Not Linked to You,
+  App Functionality. What: the error message, file and line, version, platform, browser/system family, screen; no
+  device code. Kept 60 days.
+- **Blocked players:** the blocker's and the blocked device codes and the name seen, for app functionality (safety),
+  until unblocked.
 - **Approximate location:** the website's Vercel Web Analytics reads a country from the visit; the app sends none.
 - **Not collected:** precise location, contacts, photos, audio, files, calendar, financial info, health, messages,
   web browsing history.
@@ -89,9 +87,10 @@ Matches privacy.html (14 Nov 2026). Corrected the same night for the Android app
 - **Privacy policy URL:** https://playskala.vercel.app/privacy.html
 - **Terms of use URL:** https://playskala.vercel.app/terms.html (Round 30; link it in the listing's description footer and the App Store's EULA field)
 - **Account deletion URL (Play):** https://playskala.vercel.app/delete.html
+- **Support URL (Apple requires one; Play's contact website):** https://playskala.vercel.app/support.html
 
 ## Keywords (App Store, 100 characters)
-ranking,daily puzzle,order,higher or lower,timeline,facts,quiz,brain,streak,general knowledge
+trivia,quiz,daily puzzle,higher or lower,ranking,facts,general knowledge,streak,brain,cricket
 
 ## Screenshots
 `shots/` holds the store-size captures made by `tools/store-shots.py` (phone 1080x1920, desktop 1920x1080).
