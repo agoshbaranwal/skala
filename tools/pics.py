@@ -85,7 +85,9 @@ ALL = DECKS + COMPANIES + CLUBS + PEOPLE
 NOT_A_PHOTO = re.compile(r"logo|crest|emblem|wordmark|badge|signature|autograph|coat[ _]of[ _]arms|\bseal\b|icon|flag[ _]of|"
                          r"\bmap\b|locator|poster|cover|banner|\.svg$|\.gif$|\.tiff?$|\.webm$|\.ogv$|\.pdf$|\.djvu$", re.I)
 # Licences a game that may earn money can use (as test/pics.test.mjs): the GFDL alone is not one (it asks for its full text).
-FREE = re.compile(r"^(Public domain|PD|CC0|CC BY(-SA)? [0-9.]+|CC BY-SA|CC BY|CC SA [0-9.]+|FAL|GODL-India|Copyrighted free use|Attribution|No restrictions)", re.I)
+# His yes (4 Dec 2026): the UK Open Government Licence (OGL v1-v3, Commons "OGL 3"; commercial reuse with attribution),
+# credited like CC BY (author, licence, link): David Attenborough's photo is one.
+FREE = re.compile(r"^(Public domain|PD|CC0|CC BY(-SA)? [0-9.]+|CC BY-SA|CC BY|CC SA [0-9.]+|FAL|GODL-India|OGL( v?[123](\.0)?)?\b|Open Government Licence|Copyrighted free use|Attribution|No restrictions)", re.I)
 # ...and on a person's card, never a statue, a waxwork, a cartoon, a grave or a stamp
 NOT_THEM = re.compile(r"\b(statues?|wax|waxwork|tussauds?|caricature|cartoon|mural|graffiti|sculpture|bust|graves?|tomb|memorial|stamps?|plaque|banknote|coins?)\b", re.I)  # on the name with spaces for _
 NOT_FREE = re.compile(r"\bNC\b|\bND\b|non-?commercial|fair use|non-free", re.I)

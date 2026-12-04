@@ -195,3 +195,15 @@ Release as usual: 13 languages + second read, full checks, deploy, live check, t
 - **LIVE 4 Dec 2026, evening** (his yes for the database): the two migrations applied to production; main 8cab731b,
   `rankup.js?v=1b853f1477` on playskala.vercel.app; live check ALL GOOD (6,610 picture credits shown); support, terms and
   privacy pages served; my_blocks, my_challenges(inbox, dev), errors_list and link_returns answer in production.
+
+## Paused 4 Dec (his request: stop safely, restart at medium effort). Where everything stands
+- **Shortening cut Rush descriptions (his "fix everything"):** applied in i18n/<lang>.json, NOT second-read, NOT
+  deployed. Finished and measured 0 clamped at 390: de 483 lines, ru 827, pt 235, it 212, ja 265 (ja still 198 and zh 74
+  clamped, all ENGLISH fallback text from decks with no ja/zh translation: Rubik is wider than Inter; fix by translating
+  those decks, a CSS change for Latin text in ja/zh, or shorter English), zh 2, ko 0. Stopped mid-way (lines applied but
+  not re-measured to 0): es 297, fr 294, nl 274, tr 153, id 176. Every new line is also in test/out/shorten/<lang>.json.
+  Next: re-measure es/fr/nl/tr/id (`python3 test/rushfit.py --langs es,fr,nl,tr,id`), finish them, then second readers
+  for all (brief: docs/translation/BRIEF-R30-SHORTEN.md), build, suites, deploy.
+- **Photos (his yes):** tools/pics.py and test/pics.test.mjs accept the UK Open Government Licence; data/pics/titles.json
+  started on Luis Suárez. Not run yet: fetch/credits for Attenborough and Suárez, the harder search for ~27 brand/club
+  accounts and the 10 turned down today.

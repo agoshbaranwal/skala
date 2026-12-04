@@ -50,9 +50,10 @@ test("every picture's licence allows reuse in a game that may earn money", () =>
   const own = fs.existsSync("data/pics/deckcovers.json") ? JSON.parse(fs.readFileSync("data/pics/deckcovers.json", "utf8")) : {};
   for (const [id, cr] of Object.entries(credits).concat(Object.entries(own).map(([d, x]) => [d + "-cover", x]))) {
     // Free licences that allow reuse in a game that may earn money: public domain, CC0, CC BY and BY-SA (any version or
-    // port), CC SA, the Free Art Licence, India's Government Open Data Licence, "Attribution".
+    // port), CC SA, the Free Art Licence, India's Government Open Data Licence, the UK Open Government Licence (his yes,
+    // 4 Dec 2026), "Attribution".
     // (Round 27: the GFDL alone is no longer enough: it asks for its full text with each use. A picture needs another free licence.)
-    assert.match(cr.licence, /^(Public domain|PD|CC0|CC BY(-SA)? [0-9.]+|CC BY-SA|CC BY|CC SA [0-9.]+|FAL|GODL-India|Copyrighted free use|Attribution|No restrictions)/i, id + ": " + cr.licence);
+    assert.match(cr.licence, /^(Public domain|PD|CC0|CC BY(-SA)? [0-9.]+|CC BY-SA|CC BY|CC SA [0-9.]+|FAL|GODL-India|OGL( v?[123](\.0)?)?\b|Open Government Licence|Copyrighted free use|Attribution|No restrictions)/i, id + ": " + cr.licence);
     assert.doesNotMatch(cr.licence, /\bNC\b|\bND\b|non-?commercial|fair use|non-free/i, id + ": " + cr.licence);
   }
 });
