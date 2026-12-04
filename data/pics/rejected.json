@@ -39,13 +39,11 @@
  "duration-63": "a name board or a coach's side, not the train",
  "duration-66": "a brand name or logo shows: it could look like an endorsement",
  "duration-8": "the wrong thing (a moth for a camera flash, a speedway for a pit stop)",
- "elevation-11": "a logo, not the place",
  "f1points-100": "the face is too small, hidden or dark to tell them apart",
  "f1points-110": "a brand name or logo shows: it could look like an endorsement",
  "f1points-114": "other people as prominent as them in the photo",
  "f1points-118": "a magazine cover, not a photograph of them",
  "f1points-119": "the face is too small, hidden or dark to tell them apart",
- "f1points-68": "a brand name or logo shows: it could look like an endorsement",
  "f1points-98": "a brand name or logo shows: it could look like an endorsement",
  "founded-1": "musicians at a concert, not the restaurant",
  "height-38": "no freedom of panorama there (the research: Louvre pyramid, Atomium, UAE after 1993)",
@@ -116,11 +114,6 @@
  "trains-52": "a route map shows the length: a hint",
  "trains-54": "a name board or a coach's side, not the train",
  "trains-9": "a name board or a coach's side, not the train",
- "transfers-1": "a brand name or logo shows: it could look like an endorsement",
- "transfers-23": "a brand name or logo shows: it could look like an endorsement",
- "transfers-26": "a brand name or logo shows: it could look like an endorsement",
- "transfers-4": "a brand name or logo shows: it could look like an endorsement",
- "transfers-9": "the face is too small, hidden or dark to tell them apart",
  "water-1": "raw beef and pork and hanging carcasses (unpleasant, and beef and pork offend some players)",
  "water-11": "GFDL only: that licence needs its full text with each use (Round 27, before pictures go on)",
  "water-17": "alcohol, and a cereal box for paper (not the thing)",
@@ -165,6 +158,5 @@
  "islandsid-32": "a dark screen or a far view: the thing cannot be seen",
  "islandsid-38": "a protected emblem (the red cross) on a ship, not the island",
  "islandsid-50": "a dark screen or a far view: the thing cannot be seen",
- "islandsid-59": "the wrong thing (a coral reef under water, not the island)",
- "citiesmx-14": "a dark screen or a far view: the thing cannot be seen"
+ "islandsid-59": "the wrong thing (a coral reef under water, not the island)"
 }
