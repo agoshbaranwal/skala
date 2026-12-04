@@ -16,6 +16,10 @@ SHOTS = os.path.join(ROOT, "shots"); os.makedirs(SHOTS, exist_ok=True)
 # Round 27: a store picture never leads with a real person's face (a celebrity in an advert reads as an endorsement), so
 # the page's clock moves to the first day from today whose puzzle isn't in Celebrities (the same for everyone: engine.js).
 import json as _json, subprocess as _sp, cdp as _cdp
+# Round 30 (4 Dec 2026): the Terms of Use are accepted once (src/more.js termsAsk); every page these browsers open starts
+# with them accepted, unless the tab says noTerms (final.py round30_terms tests the sheet itself).
+TERMS_SEED = "; try { if (!sessionStorage.getItem('noTerms') && localStorage.getItem('rankup:rankup:terms') === null) localStorage.setItem('rankup:rankup:terms', '\"2026-12-04\"'); } catch (e) {}"
+_cdp.INIT_SCRIPT = (_cdp.INIT_SCRIPT or "") + TERMS_SEED
 def _first_day():
     js = ("const E=require('./src/engine.js'),m=require('./dist/decks-meta.json'),D=m.decks||m;"
           "for(let i=0;i<60;i++){const t=new Date(Date.now()+i*864e5).toISOString().slice(0,10);const d=E.dailyDeck(D,t);"

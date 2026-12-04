@@ -16,6 +16,11 @@ sys.path.insert(0, os.path.join(REPO, "test")); sys.path.insert(0, os.path.join(
 os.chdir(REPO)
 import final as F
 from cdp import Chrome
+import cdp as _cdp
+# Round 30 (4 Dec 2026): the Terms of Use are accepted once (src/more.js termsAsk); every page these browsers open starts
+# with them accepted, unless the tab says noTerms (final.py round30_terms tests the sheet itself).
+TERMS_SEED = "; try { if (!sessionStorage.getItem('noTerms') && localStorage.getItem('rankup:rankup:terms') === null) localStorage.setItem('rankup:rankup:terms', '\"2026-12-04\"'); } catch (e) {}"
+_cdp.INIT_SCRIPT = (_cdp.INIT_SCRIPT or "") + TERMS_SEED
 OUT = os.path.join(REPO, "test", "out", "look") + "/"; os.makedirs(OUT, exist_ok=True)
 today = dt.date.today(); d = lambda k: (today - dt.timedelta(days=k)).isoformat()
 lived = {"streak": {"n": 12, "last": d(1), "best": 20, "freezes": 2, "played": [d(k) for k in range(1, 13)], "frozen": []},

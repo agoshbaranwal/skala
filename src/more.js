@@ -17,7 +17,7 @@
   "use strict";
   const T = root.Triviw, E = root.RankUpEngine;
   if (!T || !T._) throw new Error("Skala: load ui.js before more.js");
-  const { App, h, icon, plural, label, pageHead, PATH, LEVEL_NAMES, LEVEL_TEXT, buzz, tx, tnw, rich, refill } = T._;
+  const { App, h, icon, plural, label, pageHead, PATH, LEVEL_NAMES, LEVEL_TEXT, buzz, tx, tnw, rich, refill, bars } = T._;
   const I = root.TriviwI18n;
 
   const ICON = {
@@ -319,7 +319,9 @@
     const pair = () => {
       if (kept) {
         const d = kept.deck, p = poolOf(d), i = p.indexOf(kept.card), want = Math.max(1, Math.round(apart(closeness()) * p.length));
-        const near = p.filter((x, j) => x !== kept.card && Math.abs(j - i) >= want && Math.abs(j - i) <= want * 3 && !seen.has(x.id) && !E.closeTo(d, kept.card, x) && E.format(x.value, d.format) !== E.format(kept.card.value, d.format) && ratioOk(d, kept.card, x) && (!T._.apart || T._.apart(kept.card, x)));
+        const near = p.filter((x, j) => x !== kept.card && Math.abs(j - i) >= want && Math.abs(j - i) <= want * 3 && !seen.has(x.id) && !E.closeTo(d, kept.card, x) && E.format(x.value, d.format) !== E.format(kept.card.value, d.format) && ratioOk(d, kept.card, x) && (!T._.apart || T._.apart(kept.card, x))
+          // On Medium the kept card's partner keeps the rule every new pair keeps: one of the two is known well here (Round 30).
+          && (stage() !== "normal" || E.knownIn(kept.card, region) === 1 || E.knownIn(x, region) === 1));
         if (i >= 0 && near.length) { const b = near[Math.floor(rand() * near.length)]; seen.add(b.id); return { deck: d, a: kept.card, b: b, kept: true }; }
         kept = null;
       }
@@ -330,7 +332,12 @@
         const deck = deck0 || mix[Math.floor(rand() * mix.length)];
         const p = poolOf(deck), want = Math.max(1, Math.round(apart(closeness()) * p.length));
         const fi = focus.length && tries < 20 ? p.findIndex((c) => c.id === focus[tries % focus.length]) : -1;
-        const i = fi >= 0 ? fi : Math.floor(rand() * p.length);
+        // On Medium, after 20 tries with no pair that has a card known well here, the pair starts from a card known well
+        // here, so the rule holds and the distance stays (Round 30).
+        // A small pool (22 cities) is soon all seen: then a well-known card comes round again rather than the rule going.
+        const well = stage() === "normal" && tries >= 20 ? p.filter((c) => E.knownIn(c, region) === 1) : [];
+        const known1 = well.filter((c) => !seen.has(c.id)).length ? well.filter((c) => !seen.has(c.id)) : well;
+        const i = fi >= 0 ? fi : known1.length ? p.indexOf(known1[Math.floor(rand() * known1.length)]) : Math.floor(rand() * p.length);
         const lo = Math.max(0, i - want * 2), hi = Math.min(p.length - 1, i + want * 2);
         const near = [];
         // Never two cards that show the same number or sit closer than the category's gap (Round 26): a coin flip. On
@@ -1936,6 +1943,7 @@
     if (this.moved) { this.note("move", null, this.moved); if (this.moved === "played") setTimeout(() => this.toast(tx("Triviw is now Skala"), 5000), 700); this.moved = null; }
     // Film mode is this device's own setting: it comes back on every load, with or without the cloud (Round 30).
     this.el.dataset.film = String(this.st.get("film", false) === true);
+    this.termsAsk();
     if (!this.cloud) return;
     const came = this.cloud.takeTokens();
     if (came === "in") { this.note("signin"); this.after = () => { this.you(); this.say(tx("Signed in, your progress is saved")); }; }
@@ -1989,6 +1997,7 @@
     if (yes) { this.loadVisits(); if (!was) this.note("open", null, this.via, this.openFirst ? 1 : null, { ref: this.viaRef }); }
   };
   App.prototype.consentAsk = function () {
+    if (!this.termsOk()) return; // one thing at a time: the Terms first, then cookies
     if (this.st.get("cookies", null) !== null || !this.consentArea() || this.el.querySelector(".ru-consent")) return;
     const privacy = (this.o.home || root.SKALA_HOME || "https://playskala.vercel.app/").replace(/\/?$/, "/") + "privacy.html";
     this.el.append(h("div", { class: "ru-consent", role: "dialog", "aria-label": tx("Cookies") },
@@ -2014,6 +2023,31 @@
     const m = more || {};
     this.cloud.rpc("count_event", { kind: kind, dev: this.dev(), mode: mode || null, what: what || null, n: typeof n === "number" ? n : null,
       ref: m.ref || null, deck: m.deck || null, tiles: typeof m.tiles === "number" ? m.tiles : null });
+  };
+  /* Round 30 (4 Dec 2026): the Terms of Use, accepted once, with one tap. His words: "if we benefit from having this ...
+   * add a terms of accept. A lot of games have this." Google Play's user-generated content policy asks that players accept
+   * the app's terms before they can write anything other players see (here: names in friend games and challenges, Call it
+   * questions and options, Know me lists) and that the step can't be skipped; App Review asks for the same "I agree".
+   * So: on the first open (and once for players from before), a sheet over whatever opened (the home, a friend's link),
+   * with links to the Terms and the Privacy policy and one Accept; no close, no tap-outside, no Back. When the terms
+   * change in a way that matters, a new TERMS date asks again (terms.html section 7). Cookies are asked after it. */
+  const TERMS = "2026-12-04";
+  App.prototype.termsOk = function () { return this.st.get("terms", null) === TERMS; };
+  App.prototype.termsAsk = function () {
+    if (this.termsOk() || this.el.querySelector(".ru-termsov")) return;
+    const site = (this.o.home || root.SKALA_HOME || "https://playskala.vercel.app/").replace(/\/?$/, "/");
+    const link = (href, words) => h("a", { href: site + href, target: "_blank", rel: "noopener", text: words });
+    let dim;
+    const yes = () => { this.st.set("terms", TERMS); dim.remove(); this.consentAsk(); };
+    const panel = h("section", { class: "ru-sheet ru-terms", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-terms-h" },
+      h("span", { class: "ru-dlicon", "aria-hidden": "true" }, bars()),
+      h("h2", { id: "ru-terms-h", text: tx("Terms of Use") }),
+      h("p", { class: "ru-fp-sub", text: tx("To play, accept the Terms of Use and confirm you're 13 or older") }),
+      h("p", { class: "ru-termslinks" }, link("terms.html", tx("Terms of Use")), link("privacy.html", tx("Privacy policy"))),
+      h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "terms-yes", text: tx("Accept"), onclick: yes }));
+    dim = h("div", { class: "ru-overlay ru-termsov" }, panel);
+    this.el.append(dim);
+    const b = panel.querySelector("[data-act=terms-yes]"); if (b) b.focus({ preventScroll: true });
   };
   /* Round 9: each link that leaves the game carries a short random code (r), so a visit can be traced to the share that
    * brought it and the counts can say which kinds of share bring new players. No name, no device: just the share. */

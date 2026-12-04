@@ -12,7 +12,7 @@ OUT = os.path.join(REPO, "test", "out", "live") + "/"; os.makedirs(OUT, exist_ok
 ok = True
 def check(c_, what):
     global ok; ok &= bool(c_); print(("  ok   " if c_ else "  FAIL ") + what)
-SEED = "if (!sessionStorage.getItem('s')) { sessionStorage.setItem('s', '1'); localStorage.clear(); for (const [k, v] of Object.entries({hintsSeen: true, dlAsked: 'later', cookies: false, favsAsked: true, installNudge: 'done', dev: 'live25r1'})) localStorage.setItem('rankup:rankup:' + k, JSON.stringify(v)); } window.__e = []; addEventListener('error', e => window.__e.push(e.message));"
+SEED = "if (!sessionStorage.getItem('s')) { sessionStorage.setItem('s', '1'); localStorage.clear(); for (const [k, v] of Object.entries({hintsSeen: true, dlAsked: 'later', cookies: false, favsAsked: true, terms: '2026-12-04', installNudge: 'done', dev: 'live25r1'})) localStorage.setItem('rankup:rankup:' + k, JSON.stringify(v)); } window.__e = []; addEventListener('error', e => window.__e.push(e.message));"
 built = json.load(open(os.path.join(REPO, "dist", "decks.json")))["decks"]
 def topics(c):
     """Round 29: All topics lists every category this place gets (the search grid holds them all)."""

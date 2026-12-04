@@ -885,14 +885,15 @@
   "key": "Accept",
   "kind": "text",
   "uses": [
-   "more.js:1997 h(\"button\", { type: \"button\", \"data-act\": \"cookies-yes\", text: tx(\"Accept\"), onclick: () => this.setCookies(true) }))))"
+   "more.js:2000 h(\"button\", { type: \"button\", \"data-act\": \"cookies-yes\", text: tx(\"Accept\"), onclick: () => this.setCookies(true) }))))",
+   "more.js:2040 u-btn ru-btn-primary\", type: \"button\", \"data-act\": \"terms-yes\", text: tx(\"Accept\"), onclick: yes }));"
   ]
  },
  {
   "key": "Account",
   "kind": "text",
   "uses": [
-   "more.js:2080 return out.concat([label(tx(\"Account\")), h(\"div\", { class: \"ru-card ru-rows\" },"
+   "more.js:2108 return out.concat([label(tx(\"Account\")), h(\"div\", { class: \"ru-card ru-rows\" },"
   ]
  },
  {
@@ -1460,7 +1461,7 @@
   "kind": "text",
   "uses": [
    "ui.js:1501 on\", { class: \"ru-btn\", type: \"button\", \"data-act\": \"reset-no\", text: tx(\"Cancel\") });",
-   "more.js:2098 h(\"button\", { class: \"ru-btn ru-btn-plain\", type: \"button\", text: tx(\"Cancel\"), onclick: () => close() })));"
+   "more.js:2126 h(\"button\", { class: \"ru-btn ru-btn-plain\", type: \"button\", text: tx(\"Cancel\"), onclick: () => close() })));"
   ]
  },
  {
@@ -1679,7 +1680,7 @@
   "key": "Continue with Google",
   "kind": "text",
   "uses": [
-   "more.js:2055 } }, h(\"span\", { class: \"g\", \"aria-hidden\": \"true\" }), tx(\"Continue with Google\")));"
+   "more.js:2083 } }, h(\"span\", { class: \"g\", \"aria-hidden\": \"true\" }), tx(\"Continue with Google\")));"
   ]
  },
  {
@@ -1687,7 +1688,7 @@
   "kind": "text",
   "uses": [
    "ui.js:1384 this.counting ? sw(\"cookies\", tx(\"Cookies\"), null, this.counting(), () => { const on =",
-   "more.js:1993 .append(h(\"div\", { class: \"ru-consent\", role: \"dialog\", \"aria-label\": tx(\"Cookies\") },"
+   "more.js:1996 .append(h(\"div\", { class: \"ru-consent\", role: \"dialog\", \"aria-label\": tx(\"Cookies\") },"
   ]
  },
  {
@@ -1794,8 +1795,8 @@
   "key": "Delete my account",
   "kind": "text",
   "uses": [
-   "more.js:2082 row(\"delete-account\", tx(\"Delete my account\"), tx(\"This device keeps its progress\"), () =",
-   "more.js:2103 u-btn ru-btn-danger\", type: \"button\", \"data-act\": \"delete-yes\", text: tx(\"Delete my account\") });"
+   "more.js:2110 row(\"delete-account\", tx(\"Delete my account\"), tx(\"This device keeps its progress\"), () =",
+   "more.js:2131 u-btn ru-btn-danger\", type: \"button\", \"data-act\": \"delete-yes\", text: tx(\"Delete my account\") });"
   ]
  },
  {
@@ -1809,7 +1810,7 @@
   "key": "Delete your account?",
   "kind": "text",
   "uses": [
-   "more.js:2107 h(\"h3\", { id: \"ru-del-title\", text: tx(\"Delete your account?\") }),"
+   "more.js:2135 h(\"h3\", { id: \"ru-del-title\", text: tx(\"Delete your account?\") }),"
   ]
  },
  {
@@ -2405,7 +2406,7 @@
   "key": "Friends you've played with can see if you played today's puzzle",
   "kind": "text",
   "uses": [
-   "more.js:2032 y on this device\"), tx(\"Plays and shares are counted with no names\"), tx(\"Friends you've played with can see if you played today's puzzle\"), tx(\"In a game with friends, your first nam"
+   "more.js:2060 y on this device\"), tx(\"Plays and shares are counted with no names\"), tx(\"Friends you've played with can see if you played today's puzzle\"), tx(\"In a game with friends, your first nam"
   ]
  },
  {
@@ -3031,7 +3032,7 @@
   "key": "In a game with friends, your first name and score are shared with them and deleted after 7 days",
   "kind": "text",
   "uses": [
-   "more.js:2032 x(\"Friends you've played with can see if you played today's puzzle\"), tx(\"In a game with friends, your first name and score are shared with them and deleted after 7 days\"), tx(\"When you play a friend's challenge, yo"
+   "more.js:2060 x(\"Friends you've played with can see if you played today's puzzle\"), tx(\"In a game with friends, your first name and score are shared with them and deleted after 7 days\"), tx(\"When you play a friend's challenge, yo"
   ]
  },
  {
@@ -3211,28 +3212,28 @@
   "key": "Keep your scores on every device",
   "kind": "text",
   "uses": [
-   "more.js:2131 h(\"span\", { text: mode === \"challenge\" ? tx(\"Keep your scores on every device\") : tx(\"Keep your streak on every device\") })"
+   "more.js:2159 h(\"span\", { text: mode === \"challenge\" ? tx(\"Keep your scores on every device\") : tx(\"Keep your streak on every device\") })"
   ]
  },
  {
   "key": "Keep your streak and medals on every device",
   "kind": "text",
   "uses": [
-   "more.js:2135 h(\"p\", { text: tx(\"Keep your streak and medals on every device\") }),"
+   "more.js:2163 h(\"p\", { text: tx(\"Keep your streak and medals on every device\") }),"
   ]
  },
  {
   "key": "Keep your streak and medals on every phone",
   "kind": "text",
   "uses": [
-   "more.js:2070 h(\"p\", { class: \"ru-small\", text: tx(\"Keep your streak and medals on every phone\") }),"
+   "more.js:2098 h(\"p\", { class: \"ru-small\", text: tx(\"Keep your streak and medals on every phone\") }),"
   ]
  },
  {
   "key": "Keep your streak on every device",
   "kind": "text",
   "uses": [
-   "more.js:2131 text: mode === \"challenge\" ? tx(\"Keep your scores on every device\") : tx(\"Keep your streak on every device\") }),"
+   "more.js:2159 text: mode === \"challenge\" ? tx(\"Keep your scores on every device\") : tx(\"Keep your streak on every device\") }),"
   ]
  },
  {
@@ -4094,7 +4095,7 @@
   "key": "Offensive",
   "kind": "text",
   "uses": [
-   "more.js:2097 h(\"div\", { class: \"ru-actions\" }, pick(\"offensive\", tx(\"Offensive\")), pick(\"spam\", tx(\"Spam\")), pick(\"other\", t"
+   "more.js:2125 h(\"div\", { class: \"ru-actions\" }, pick(\"offensive\", tx(\"Offensive\")), pick(\"spam\", tx(\"Spam\")), pick(\"other\", t"
   ]
  },
  {
@@ -4584,7 +4585,7 @@
   "key": "Plays and shares are counted with no names",
   "kind": "text",
   "uses": [
-   "more.js:2032 device unless you sign in\") : tx(\"Your scores stay on this device\"), tx(\"Plays and shares are counted with no names\"), tx(\"Friends you've played with can see if"
+   "more.js:2060 device unless you sign in\") : tx(\"Your scores stay on this device\"), tx(\"Plays and shares are counted with no names\"), tx(\"Friends you've played with can see if"
   ]
  },
  {
@@ -4642,14 +4643,15 @@
   "key": "Privacy",
   "kind": "text",
   "uses": [
-   "more.js:1994 \" \", h(\"a\", { href: privacy, target: \"_blank\", rel: \"noopener\", text: tx(\"Privacy\") })),"
+   "more.js:1997 \" \", h(\"a\", { href: privacy, target: \"_blank\", rel: \"noopener\", text: tx(\"Privacy\") })),"
   ]
  },
  {
   "key": "Privacy policy",
   "kind": "text",
   "uses": [
-   "ui.js:1393 [[\"privacy\", tx(\"Privacy policy\")], [\"terms\", tx(\"Terms of Use\")]].map(([a, w"
+   "ui.js:1393 [[\"privacy\", tx(\"Privacy policy\")], [\"terms\", tx(\"Terms of Use\")]].map(([a, w",
+   "more.js:2039 inks\" }, link(\"terms.html\", tx(\"Terms of Use\")), link(\"privacy.html\", tx(\"Privacy policy\"))),"
   ]
  },
  {
@@ -4765,7 +4767,7 @@
   "key": "Reject",
   "kind": "text",
   "uses": [
-   "more.js:1996 h(\"button\", { type: \"button\", \"data-act\": \"cookies-no\", text: tx(\"Reject\"), onclick: () => this.setCookies(false) }),"
+   "more.js:1999 h(\"button\", { type: \"button\", \"data-act\": \"cookies-no\", text: tx(\"Reject\"), onclick: () => this.setCookies(false) }),"
   ]
  },
  {
@@ -4779,7 +4781,7 @@
   "key": "Reminders",
   "kind": "text",
   "uses": [
-   "more.js:2076 const out = rem ? [label(tx(\"Reminders\")), h(\"div\", { class: \"ru-card ru-rows\" }, re"
+   "more.js:2104 const out = rem ? [label(tx(\"Reminders\")), h(\"div\", { class: \"ru-card ru-rows\" }, re"
   ]
  },
  {
@@ -4800,7 +4802,7 @@
   "key": "Report",
   "kind": "text",
   "uses": [
-   "more.js:2089 ass: \"ru-link ru-report\", type: \"button\", \"data-act\": \"report\", text: tx(\"Report\"), onclick: () => {"
+   "more.js:2117 ass: \"ru-link ru-report\", type: \"button\", \"data-act\": \"report\", text: tx(\"Report\"), onclick: () => {"
   ]
  },
  {
@@ -4815,7 +4817,7 @@
   "key": "Report this",
   "kind": "text",
   "uses": [
-   "more.js:2096 h(\"h3\", { id: \"ru-rep-title\", text: tx(\"Report this\") }),"
+   "more.js:2124 h(\"h3\", { id: \"ru-rep-title\", text: tx(\"Report this\") }),"
   ]
  },
  {
@@ -4919,15 +4921,15 @@
   "key": "Save your progress",
   "kind": "text",
   "uses": [
-   "more.js:2069 h(\"h2\", { id: \"ru-save-title\", class: \"ru-account-h\", text: tx(\"Save your progress\") }),",
-   "more.js:2132 save-progress\", text: mode === \"challenge\" ? tx(\"Save your scores\") : tx(\"Save your progress\"), onclick: () => {"
+   "more.js:2097 h(\"h2\", { id: \"ru-save-title\", class: \"ru-account-h\", text: tx(\"Save your progress\") }),",
+   "more.js:2160 save-progress\", text: mode === \"challenge\" ? tx(\"Save your scores\") : tx(\"Save your progress\"), onclick: () => {"
   ]
  },
  {
   "key": "Save your scores",
   "kind": "text",
   "uses": [
-   "more.js:2132 : \"button\", \"data-act\": \"save-progress\", text: mode === \"challenge\" ? tx(\"Save your scores\") : tx(\"Save your progress\"), onclick: () =>"
+   "more.js:2160 : \"button\", \"data-act\": \"save-progress\", text: mode === \"challenge\" ? tx(\"Save your scores\") : tx(\"Save your progress\"), onclick: () =>"
   ]
  },
  {
@@ -5154,36 +5156,36 @@
   "key": "Sign out",
   "kind": "text",
   "uses": [
-   "more.js:2066 ton\", { class: \"ru-btn\", type: \"button\", \"data-act\": \"signout\", text: tx(\"Sign out\"), onclick: async () => { await this.cloud.si",
-   "more.js:2081 row(\"signout\", tx(\"Sign out\"), this.cloud.session().email || null, async"
+   "more.js:2094 ton\", { class: \"ru-btn\", type: \"button\", \"data-act\": \"signout\", text: tx(\"Sign out\"), onclick: async () => { await this.cloud.si",
+   "more.js:2109 row(\"signout\", tx(\"Sign out\"), this.cloud.session().email || null, async"
   ]
  },
  {
   "key": "Signed in as {who}",
   "kind": "rich",
   "uses": [
-   "more.js:2065 h(\"p\", null, rich(\"Signed in as {who}\", { who: h(\"b\", { text: s.email || tx(\"you\""
+   "more.js:2093 h(\"p\", null, rich(\"Signed in as {who}\", { who: h(\"b\", { text: s.email || tx(\"you\""
   ]
  },
  {
   "key": "Signed in, your progress is saved",
   "kind": "text",
   "uses": [
-   "more.js:1939 in\") { this.note(\"signin\"); this.after = () => { this.you(); this.say(tx(\"Signed in, your progress is saved\")); }; }"
+   "more.js:1942 in\") { this.note(\"signin\"); this.after = () => { this.you(); this.say(tx(\"Signed in, your progress is saved\")); }; }"
   ]
  },
  {
   "key": "Signed out",
   "kind": "text",
   "uses": [
-   "more.js:2081 ync () => { await this.cloud.signOut(); this.settings(from); this.say(tx(\"Signed out\")); }),"
+   "more.js:2109 ync () => { await this.cloud.signOut(); this.settings(from); this.say(tx(\"Signed out\")); }),"
   ]
  },
  {
   "key": "Signed out, your progress stays on this device",
   "kind": "text",
   "uses": [
-   "more.js:2066 click: async () => { await this.cloud.signOut(); this.you(); this.say(tx(\"Signed out, your progress stays on this device\")); } }));"
+   "more.js:2094 click: async () => { await this.cloud.signOut(); this.you(); this.say(tx(\"Signed out, your progress stays on this device\")); } }));"
   ]
  },
  {
@@ -5226,7 +5228,7 @@
   "kind": "text",
   "uses": [
    "ui.js:3421 tion\"), tx(\"The fact\"), tx(\"The translation\"), tx(\"The source link\"), tx(\"Something else\")];",
-   "more.js:2097 offensive\", tx(\"Offensive\")), pick(\"spam\", tx(\"Spam\")), pick(\"other\", tx(\"Something else\")),"
+   "more.js:2125 offensive\", tx(\"Offensive\")), pick(\"spam\", tx(\"Spam\")), pick(\"other\", tx(\"Something else\")),"
   ]
  },
  {
@@ -5269,7 +5271,7 @@
   "key": "Spam",
   "kind": "text",
   "uses": [
-   "more.js:2097 ass: \"ru-actions\" }, pick(\"offensive\", tx(\"Offensive\")), pick(\"spam\", tx(\"Spam\")), pick(\"other\", tx(\"Something else\")),"
+   "more.js:2125 ass: \"ru-actions\" }, pick(\"offensive\", tx(\"Offensive\")), pick(\"spam\", tx(\"Spam\")), pick(\"other\", tx(\"Something else\")),"
   ]
  },
  {
@@ -5569,7 +5571,8 @@
   "key": "Terms of Use",
   "kind": "text",
   "uses": [
-   "ui.js:1393 [[\"privacy\", tx(\"Privacy policy\")], [\"terms\", tx(\"Terms of Use\")]].map(([a, w]) => h(\"a\", { class: \"ru-row\","
+   "ui.js:1393 [[\"privacy\", tx(\"Privacy policy\")], [\"terms\", tx(\"Terms of Use\")]].map(([a, w]) => h(\"a\", { class: \"ru-row\",",
+   "more.js:2037 h(\"h2\", { id: \"ru-terms-h\", text: tx(\"Terms of Use\") }),"
   ]
  },
  {
@@ -5583,7 +5586,7 @@
   "key": "Thanks, we'll look at it",
   "kind": "text",
   "uses": [
-   "more.js:2093 close(); this.say(r.ok ? tx(\"Thanks, we'll look at it\") : offline());"
+   "more.js:2121 close(); this.say(r.ok ? tx(\"Thanks, we'll look at it\") : offline());"
   ]
  },
  {
@@ -5604,7 +5607,7 @@
   "key": "That sign-in link didn't work, ask for a new one",
   "kind": "text",
   "uses": [
-   "more.js:1940 if (came === \"failed\") this.after = () => { this.you(); this.say(tx(\"That sign-in link didn't work, ask for a new one\")); };"
+   "more.js:1943 if (came === \"failed\") this.after = () => { this.you(); this.say(tx(\"That sign-in link didn't work, ask for a new one\")); };"
   ]
  },
  {
@@ -5746,7 +5749,7 @@
   "key": "This device keeps its progress",
   "kind": "text",
   "uses": [
-   "more.js:2082 row(\"delete-account\", tx(\"Delete my account\"), tx(\"This device keeps its progress\"), () => this.confirmDeleteAccount(from), tru"
+   "more.js:2110 row(\"delete-account\", tx(\"Delete my account\"), tx(\"This device keeps its progress\"), () => this.confirmDeleteAccount(from), tru"
   ]
  },
  {
@@ -5876,6 +5879,13 @@
   "kind": "rich",
   "uses": [
    "ui.js:1035 this.o.reportEmail ? h(\"p\", { class: \"ru-creditnote\" }, rich(\"To ask for a picture to be removed or corrected, write to {email}\", { email: h(\"a\", { href: \"mailto:\" + this."
+  ]
+ },
+ {
+  "key": "To play, accept the Terms of Use and confirm you're 13 or older",
+  "kind": "text",
+  "uses": [
+   "more.js:2038 h(\"p\", { class: \"ru-fp-sub\", text: tx(\"To play, accept the Terms of Use and confirm you're 13 or older\") }),"
   ]
  },
  {
@@ -6090,7 +6100,7 @@
   "key": "We use cookies to improve the game",
   "kind": "text",
   "uses": [
-   "more.js:1994 h(\"p\", null, tx(\"We use cookies to improve the game\"), \" \", h(\"a\", { href: privacy, target: \"_bla"
+   "more.js:1997 h(\"p\", null, tx(\"We use cookies to improve the game\"), \" \", h(\"a\", { href: privacy, target: \"_bla"
   ]
  },
  {
@@ -6259,7 +6269,7 @@
   "key": "When you play a friend's challenge, your first name and score go back to them and are deleted after 30 days",
   "kind": "text",
   "uses": [
-   "more.js:2032 first name and score are shared with them and deleted after 7 days\"), tx(\"When you play a friend's challenge, your first name and score go back to them and are deleted after 30 days\")]"
+   "more.js:2060 first name and score are shared with them and deleted after 7 days\"), tx(\"When you play a friend's challenge, your first name and score go back to them and are deleted after 30 days\")]"
   ]
  },
  {
@@ -6498,7 +6508,7 @@
   "kind": "text",
   "uses": [
    "more.js:1595 (d.ranks || []).filter((r) => !r.me).map((r) => r.name).concat(me ? [tx(\"you\")] : []);",
-   "more.js:2065 p\", null, rich(\"Signed in as {who}\", { who: h(\"b\", { text: s.email || tx(\"you\") }) })),"
+   "more.js:2093 p\", null, rich(\"Signed in as {who}\", { who: h(\"b\", { text: s.email || tx(\"you\") }) })),"
   ]
  },
  {
@@ -6738,21 +6748,21 @@
   "key": "Your account",
   "kind": "text",
   "uses": [
-   "more.js:2064 return h(\"section\", { class: \"ru-card ru-account in\", \"aria-label\": tx(\"Your account\") },"
+   "more.js:2092 return h(\"section\", { class: \"ru-card ru-account in\", \"aria-label\": tx(\"Your account\") },"
   ]
  },
  {
   "key": "Your account and saved progress will be deleted, and you can't undo it",
   "kind": "text",
   "uses": [
-   "more.js:2108 h(\"p\", { id: \"ru-del-text\", text: tx(\"Your account and saved progress will be deleted, and you can't undo it\") }),"
+   "more.js:2136 h(\"p\", { id: \"ru-del-text\", text: tx(\"Your account and saved progress will be deleted, and you can't undo it\") }),"
   ]
  },
  {
   "key": "Your account was deleted",
   "kind": "text",
   "uses": [
-   "more.js:2120 this.say(tx(\"Your account was deleted\"));"
+   "more.js:2148 this.say(tx(\"Your account was deleted\"));"
   ]
  },
  {
@@ -6909,14 +6919,14 @@
   "kind": "text",
   "uses": [
    "ui.js:1491 (this.privacyText ? this.privacyText() : [tx(\"Your scores stay on this device\")]).map((t) => h(\"p\", { text: t })),",
-   "more.js:2032 gnInOn() ? tx(\"Your scores stay on this device unless you sign in\") : tx(\"Your scores stay on this device\"), tx(\"Plays and shares are counted with no n"
+   "more.js:2060 gnInOn() ? tx(\"Your scores stay on this device unless you sign in\") : tx(\"Your scores stay on this device\"), tx(\"Plays and shares are counted with no n"
   ]
  },
  {
   "key": "Your scores stay on this device unless you sign in",
   "kind": "text",
   "uses": [
-   "more.js:2032 ? [this.signInOn() ? tx(\"Your scores stay on this device unless you sign in\") : tx(\"Your scores stay on this device\"), tx"
+   "more.js:2060 ? [this.signInOn() ? tx(\"Your scores stay on this device unless you sign in\") : tx(\"Your scores stay on this device\"), tx"
   ]
  },
  {

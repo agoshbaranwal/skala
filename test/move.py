@@ -15,6 +15,11 @@ import os, sys, time, json, subprocess, threading, http.server, socketserver, fu
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "tools"))
 from cdp import Chrome
+import cdp as _cdp
+# Round 30 (4 Dec 2026): the Terms of Use are accepted once (src/more.js termsAsk); every page these browsers open starts
+# with them accepted, unless the tab says noTerms (final.py round30_terms tests the sheet itself).
+TERMS_SEED = "; try { if (!sessionStorage.getItem('noTerms') && localStorage.getItem('rankup:rankup:terms') === null) localStorage.setItem('rankup:rankup:terms', '\"2026-12-04\"'); } catch (e) {}"
+_cdp.INIT_SCRIPT = (_cdp.INIT_SCRIPT or "") + TERMS_SEED
 
 def build(env=None):
     subprocess.run(["node", "scripts/build.mjs"], cwd=REPO, env=dict(os.environ, **(env or {})), check=True, capture_output=True)

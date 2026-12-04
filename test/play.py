@@ -35,6 +35,10 @@ from cdp import Chrome  # noqa: E402
 import cdp as _cdp
 # The grow-into-the-game transition makes a tap land a frame later; the checks read the game at once.
 _cdp.INIT_SCRIPT = "try { delete Document.prototype.startViewTransition; } catch (e) {}"
+# Round 30 (4 Dec 2026): the Terms of Use are accepted once (src/more.js termsAsk); every page these browsers open starts
+# with them accepted, unless the tab says noTerms (final.py round30_terms tests the sheet itself).
+TERMS_SEED = "; try { if (!sessionStorage.getItem('noTerms') && localStorage.getItem('rankup:rankup:terms') === null) localStorage.setItem('rankup:rankup:terms', '\"2026-12-04\"'); } catch (e) {}"
+_cdp.INIT_SCRIPT += TERMS_SEED
 _cdp.TIMEZONE = "Asia/Kolkata"  # a phone in India (Bollywood pack, crore), whatever this machine's own time zone
 from websocket import WebSocketConnectionClosedException as WSClosed  # noqa: E402
 

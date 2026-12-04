@@ -128,3 +128,28 @@ Release as usual: 13 languages + second read, full checks, deploy, live check, t
 | Cricket ratings for the UK; IPL prices in lakh | English greats rated well known for UK players (J7); "₹10 lakh", "₹27 crore" | 4fa9f68d |
 | Refresh stale numbers, the date in the scope line, 13 languages | Clubs to Nov 2026, population to UN mid-2025; both scope lines dated and translated | 4fa9f68d, 4ef53497 |
 | Animations filmed frame by frame | Two Rush runs in Film mode filmed at 30 frames a second of game time and read as contact sheets: the colour climb, the 3-in-a-row stamp, the -5 s tag, the crimson last seconds, the end screen with confetti | docs/launch/round30/*.mp4 |
+
+## After the release (4 Dec, his words: "if we benefit from having this ... add a terms of accept. A lot of games have this. Analyse our situation first then make a decision")
+- **Analysis:** Skala lets players write what other players see (names in friend games and challenges, Call it
+  questions and options, Know me lists). Google Play's user-generated content policy asks that players accept the app's
+  terms before they can do that, and that the step "cannot be skipped"; App Review's 1.2 rejections ask for an explicit
+  "I agree" the same way. A clickwrap (an Accept tap) also holds far better than terms only linked from Settings. The
+  cost is one tap, once. **Decision: add it**, as the sheet most games show on the first open.
+- **Built:** `termsAsk` in src/more.js: on the first open (and once for players from before), a sheet over whatever
+  opened (Play, the favourites pick, a friend's link): the mark, "Terms of Use", one line ("To play, accept the Terms of
+  Use and confirm you're 13 or older", 13 languages, second read changed id, ko, tr, zh), links to terms.html and
+  privacy.html, one Accept. No close, no tap-outside, Escape and Back don't pass it, screen changes keep it
+  (clearLayers skips it). The answer is kept as the terms date (TERMS = "2026-12-04"): a new date asks again. The
+  cookie card in the UK and Europe waits until after Accept. terms.html says how they are accepted, states no tolerance
+  for objectionable content or abusive players, and says a change that matters is asked again.
+- **Tests:** every test and tool browser starts with the terms accepted (TERMS_SEED, off where a tab says noTerms);
+  final.py round30_terms (17 checks: shows, names the age, links both pages, can't be passed, Accept keeps the date,
+  never again, an older date asks again, over a friend's link, German, cookies after it); two planted mistakes added.
+- **Found:** both stores also ask for a way to **block** another player beside Report (Google: "a function for users to
+  block others"; Apple 1.2: "the ability to block abusive users"). Skala has Report, not Block: LAUNCH.md 2.12.
+- **Found by the full suite and fixed (4 Dec): Rush on Medium sometimes dealt two cards the player's region doesn't
+  know well** (Europe: Kolkata v Jakarta). The rule "one card of every Medium pair is known well here" (Round 25) held for
+  a fresh pair but (1) not for the partner of the card that stays after a right answer, and (2) not once a small pool
+  was all seen (a Population game of cities has 22 cards), when the deal fell back to two neighbours. Now the kept
+  card's partner keeps the rule, and after 20 tries a pair starts from a well-known card (one seen before if all have
+  been). round26_rush passed 6 of 6 runs after the fix (it had failed about 1 in 3).

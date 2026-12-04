@@ -665,7 +665,7 @@
   // Removes any panel, details card or rules left on top of the screen.
   App.prototype.clearLayers = function () {
     this.closeOverlay = null;
-    this.el.querySelectorAll(":scope > .ru-overlay, :scope > .ru-hints").forEach((n) => n.remove());
+    this.el.querySelectorAll(":scope > .ru-overlay:not(.ru-termsov), :scope > .ru-hints").forEach((n) => n.remove()); // the Terms stay until Accept
   };
 
   // Leaves the board: stops its loop and anything left on top of it.

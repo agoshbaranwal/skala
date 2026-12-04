@@ -37,7 +37,7 @@ try:
     c.send("Page.addScriptToEvaluateOnNewDocument", source=CLOCK)
     c.send("Animation.enable")
     c.goto(BASE + "config.js", settle=0.3)
-    seed = {"streak": STREAK, "coach:rush": True, "hintsSeen": True, "dlAsked": "later", "favsAsked": True, "film": True, "cookies": False, "installNudge": "done", "rushClock": "60"}
+    seed = {"streak": STREAK, "coach:rush": True, "hintsSeen": True, "dlAsked": "later", "favsAsked": True, "terms": "2026-12-04", "film": True, "cookies": False, "installNudge": "done", "rushClock": "60"}
     js = "localStorage.clear();" + "".join("localStorage.setItem(%s,%s);" % (json.dumps("rankup:rankup:" + k), json.dumps(json.dumps(v))) for k, v in seed.items())
     js += "['fastest','survival','groups','rush'].forEach((w)=>localStorage.setItem('rankup:rankup:coach:demo:'+w,'true')); return 1"
     c.eval(js); c.goto(BASE, settle=2.5)

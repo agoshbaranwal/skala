@@ -894,3 +894,12 @@ html:not([lang="en"]) .ru-case-item .nm { hyphens: auto; overflow-wrap: anywhere
 /* Round 26, pictures on cards: one square box, the same size on every card of a kind, never scaled to the number. */
 .ru-pic { display: block; flex: none; object-fit: cover; background: rgba(23, 18, 43, 0.08); user-select: none; -webkit-user-drag: none; }
 .ru-albumcard .ru-pic { width: 100%; height: auto; aspect-ratio: 16 / 10;  margin-bottom: 4px; }
+/* Round 30 (4 Dec 2026): the Terms of Use, accepted once (more.js termsAsk). The download sheet's look, above anything
+   else that opens (a friend's link, a demo), with no way past it but Accept. */
+.ru-overlay.ru-termsov { z-index: 70; }
+.ru-terms { align-items: center; text-align: center; }
+.ru-terms h2 { margin: 4px 0 0; font-weight: 800; font-size: 26px; letter-spacing: -0.6px; line-height: 1.1; }
+.ru-terms .ru-fp-sub { max-width: 340px; }
+.ru-termslinks { display: flex; justify-content: center; gap: 20px; margin: 2px 0 6px; }
+.ru-termslinks a { color: var(--ru-ink); font-weight: 700; font-size: 15px; text-decoration: none; }
+.ru-terms .ru-btn-primary { align-self: stretch; }

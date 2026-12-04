@@ -9,6 +9,11 @@ import sys, os, shutil, threading, http.server, socketserver, time, re, functool
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "tools"))
 from cdp import Chrome
+import cdp as _cdp
+# Round 30 (4 Dec 2026): the Terms of Use are accepted once (src/more.js termsAsk); every page these browsers open starts
+# with them accepted, unless the tab says noTerms (final.py round30_terms tests the sheet itself).
+TERMS_SEED = "; try { if (!sessionStorage.getItem('noTerms') && localStorage.getItem('rankup:rankup:terms') === null) localStorage.setItem('rankup:rankup:terms', '\"2026-12-04\"'); } catch (e) {}"
+_cdp.INIT_SCRIPT = (_cdp.INIT_SCRIPT or "") + TERMS_SEED
 OLD = sys.argv[1] if len(sys.argv) > 1 else "7a5fcf2"  # Round 9: what his Android showed (Classic, Rush, Higher)
 OUT = os.path.join(REPO, "test", "out", "update"); os.makedirs(OUT, exist_ok=True)
 D = os.path.join(OUT, "served")

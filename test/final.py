@@ -21,6 +21,10 @@ from cdp import Chrome  # noqa: E402
 import cdp as _cdp
 # The grow-into-the-game transition makes a tap land a frame later; the checks read the game at once.
 _cdp.INIT_SCRIPT = "try { delete Document.prototype.startViewTransition; } catch (e) {}"
+# Round 30 (4 Dec 2026): the Terms of Use are accepted once (src/more.js termsAsk); every page these browsers open starts
+# with them accepted, unless the tab says noTerms (final.py round30_terms tests the sheet itself).
+TERMS_SEED = "; try { if (!sessionStorage.getItem('noTerms') && localStorage.getItem('rankup:rankup:terms') === null) localStorage.setItem('rankup:rankup:terms', '\"2026-12-04\"'); } catch (e) {}"
+_cdp.INIT_SCRIPT += TERMS_SEED
 # Players in India see the Bollywood pack and crore (Round 19); the checks run as a phone in India unless a part says
 # otherwise, so they never depend on this machine's own time zone.
 _cdp.TIMEZONE = "Asia/Kolkata"
@@ -4454,13 +4458,62 @@ def round29():
             tap(a, ".ru-yellow [data-act=beat-it]", what="Beat it"); wait_state(a, "tot"); time.sleep(0.3)
             check(text_of(a, ".ru-x-banner") == "Ravi got 2", "  and Beat it replays his game with “Ravi got 2” over it (%r)" % text_of(a, ".ru-x-banner"))
 
-PARTS = {"round29": round29, "round28": round28, "round27_look": round27_look, "round27_modes": round27_modes, "round27_rush": round27_rush, "round27_more": round27_more, "round26_pics": round26_pics, "round26_game": round26_game, "round26_rush": round26_rush, "round26_places": round26_places, "round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "round21": round21, "round22": round22, "round23": round23, "round24": round24, "round25": round25, "round26": round26, "contrast": contrast, "every_count": every_count}
+def round30_terms():
+    """Round 30 (4 Dec 2026), his words: "if we benefit from having this ... add a terms of accept. A lot of games have
+    this." Google Play's user-generated content policy: players accept the terms before they can write what others see,
+    and the step can't be skipped. One sheet on the first open, one tap, once; cookies are asked after it."""
+    no_terms = lambda c: c.eval("sessionStorage.setItem('noTerms', '1'); return 1")
+    sheet = lambda c: c.eval("const d = document.querySelector('.ru-termsov'); return d ? getComputedStyle(d).display !== 'none' : false")
+    with phone() as c:
+        c.goto(BASE + "config.js", settle=0.1); no_terms(c)
+        fresh(c); time.sleep(0.8)
+        check(sheet(c), "a first open shows the Terms of Use sheet")
+        words = text_of(c, ".ru-terms")
+        check("Terms of Use" in words and "13 or older" in words and "Accept" in words, "  it names the Terms, the age, and one Accept %r" % words[:120])
+        links = c.eval("return [...document.querySelectorAll('.ru-terms a')].map(a => a.getAttribute('href'))") or []
+        check(any(l.endswith("terms.html") for l in links) and any(l.endswith("privacy.html") for l in links), "  it links the Terms and the Privacy policy %s" % links)
+        check(not c.eval("return !!document.querySelector('.ru-terms [aria-label=Close], .ru-terms .ru-detail-x')"), "  no close button")
+        mouse(c, "mousePressed", 8, 8); mouse(c, "mouseReleased", 8, 8, 0); time.sleep(0.3)
+        c.send("Input.dispatchKeyEvent", type="keyDown", key="Escape", code="Escape", windowsVirtualKeyCode=27); time.sleep(0.3)
+        check(sheet(c) and store(c, "terms") is None, "  a tap outside and Escape don't get past it")
+        shot(c, "r30-terms")
+        tap(c, "[data-act=terms-yes]", what="Accept"); time.sleep(0.5)
+        check(not sheet(c) and store(c, "terms") == "2026-12-04", "Accept: the sheet goes and the date is kept (%r)" % store(c, "terms"))
+        check(ru_state(c) == "home", "  Play is there underneath (%s)" % ru_state(c))
+        c.goto(BASE, settle=1.0); time.sleep(0.5)
+        check(not sheet(c), "  never asked again on this device")
+        put(c, "terms", "2026-01-01"); c.goto(BASE, settle=1.0); time.sleep(0.5)
+        check(sheet(c), "terms with an older date are asked again")
+        # a friend's link: the sheet over the game it opens; after Accept the game is there
+        fresh(c, url=BASE + "?p=today"); time.sleep(1.0)
+        check(sheet(c) and ru_state(c) == "ready", "a link to today's game: the sheet over the game (%s)" % ru_state(c))
+        tap(c, "[data-act=terms-yes]", what="Accept"); time.sleep(0.4)
+        check(not sheet(c) and ru_state(c) == "ready", "  Accept, and the game is ready to play")
+        # German
+        fresh(c, extra={"lang": "de"}); time.sleep(1.0)
+        de = text_of(c, ".ru-terms")
+        check(sheet(c) and "Nutzungsbedingungen" in de and "13 or older" not in de, "in German: the sheet is in German %r" % de[:100])
+        c.eval("sessionStorage.removeItem('noTerms'); return 1")
+    # the UK and Europe: cookies are asked only after the Terms
+    with phone() as c:
+        c.send("Emulation.setTimezoneOverride", timezoneId="Europe/Berlin")
+        c.goto(BASE + "config.js", settle=0.1); no_terms(c)
+        fresh(c, dev="r30eu001"); time.sleep(1.0)
+        check(sheet(c) and not c.eval("return !!document.querySelector('.ru-consent')"), "in Berlin: the Terms first, no cookie card yet")
+        tap(c, "[data-act=terms-yes]", what="Accept"); time.sleep(0.5)
+        c.eval("const s = document.querySelector('[data-act=skip]'); if (s) s.click(); return 1"); time.sleep(0.6)
+        check(c.eval("const e = document.querySelector('.ru-consent'); return !!e && getComputedStyle(e).display === 'block'"), "  then the cookie card, as before")
+        c.eval("sessionStorage.removeItem('noTerms'); return 1")
+
+PARTS = {"round30_terms": round30_terms, "round29": round29, "round28": round28, "round27_look": round27_look, "round27_modes": round27_modes, "round27_rush": round27_rush, "round27_more": round27_more, "round26_pics": round26_pics, "round26_game": round26_game, "round26_rush": round26_rush, "round26_places": round26_places, "round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "round21": round21, "round22": round22, "round23": round23, "round24": round24, "round25": round25, "round26": round26, "contrast": contrast, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 
 JS = os.path.join(REPO, "dist", "rankup.js")
 CSS = os.path.join(REPO, "dist", "rankup.css")
 FAULTS = [
+    ("the Terms sheet never shows", JS, 'if (this.termsOk() || this.el.querySelector(".ru-termsov")) return;', "return;", "round30_terms"),
+    ("Accept doesn't keep the answer", JS, 'const yes = () => { this.st.set("terms", TERMS);', "const yes = () => {", "round30_terms"),
     # Round 29 (his picks of 27 Nov 2026, ROUND29.md): Play, the ways, the challenge loop, the Card Table, and the sweep's fixes
     ("the first pick takes a fourth heart", JS, "if (on && chosen.size >= FAV_MAX) {", "if (false) {", "round29"),
     ("Start playing forgets the picks", JS, 'this.st.set("favs", { t: t, c: c });', "", "round29"),

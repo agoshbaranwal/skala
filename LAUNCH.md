@@ -47,6 +47,8 @@ list from his 27 Nov review is ROUND28.md.
 | 2.8 | Age rating 13+ (not for children: keeps the Families policy and COPPA out), content rating answers ready | Done (store/LISTING.md) |
 | 2.9 | Cookie/counting consent in the UK and Europe | Done (asked first there) |
 | 2.10 | Terms of use (what players may post in friend games, Call it questions, reports) | Done (terms.html, 28 Nov: 13+, what players may write, Report, removal, no warranty, contact), linked from Settings (in 14 languages) and the store listing |
+| 2.11 | Terms accepted before anyone can write what others see (Google Play's user-generated content policy: "cannot be skipped"; App Review asks for the same "I agree") | Done (4 Dec): a one-time Terms of Use sheet on the first open, one Accept, in 14 languages; a new terms date asks again (src/more.js termsAsk, final.py round30_terms) |
+| 2.12 | Block another player (both stores ask apps where players interact for a way to block abusive users, beside Report) | Open: friend games have Report but no Block |
 
 ## Part 3. The app stores
 
