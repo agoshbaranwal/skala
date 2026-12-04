@@ -431,6 +431,7 @@
   .ru .ru-page.tabbed { padding-left: 288px; }
   .ru .ru-x.ru-x > * { max-width: 760px; }
   .ru .ru-x-tot .ru-x-pair { flex: 0 1 460px; max-height: 480px; }
+  @media (min-height: 1000px) { .ru .ru-x-tot .ru-x-pair { flex-basis: 640px; max-height: 680px; } } /* Round 30 after: a tall tablet (iPad portrait) fills its height */
   .ru .ru-x-tot :is(.ru-x-pick, .ru-x-was) .ru-x-plate b { font-size: 18px; line-height: 22px; }
   .ru .ru-x-tot :is(.ru-x-pick, .ru-x-was) .ru-x-plate small { font-size: 14px; }
   .ru .ru-x-tot :is(.ru-x-pick, .ru-x-was) .val { font-size: 64px; }

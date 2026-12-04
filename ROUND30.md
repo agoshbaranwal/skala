@@ -153,3 +153,31 @@ Release as usual: 13 languages + second read, full checks, deploy, live check, t
   was all seen (a Population game of cities has 22 cards), when the deal fell back to two neighbours. Now the kept
   card's partner keeps the rule, and after 20 tries a pair starts from a well-known card (one seen before if all have
   been). round26_rush passed 6 of 6 runs after the fix (it had failed about 1 in 3).
+
+## His list after the release (4 Dec, "build what you can now")
+- **Block** (both stores ask for it beside Report): see LAUNCH.md 2.12; supabase/migrations/20261204000000_round30_block.sql;
+  `safety()`, `blockPick()`, `blockAsk()`, `blockedPage()` in src/more.js; rooms, Know me, Call it and the challenge inbox
+  (which also gained Report); final.py round30_block (23 checks, two phones, the server's tables).
+- **The Quiz on 320 x 640:** a long name on the photo no longer runs under the number (it wraps beside it, quiz.js
+  measures the room); answered rows get 4 px above and below (all rows still end above the sheet).
+- **Rush descriptions:** two lines held about 34 characters and cut 2,708 of 6,742 English details (40%); a helper
+  shortened all 2,708, which dropped real hints (nationality, field), so the lead reverted that and made the card show
+  three lines instead (look.css), and only the 87 still cut were shortened (f6c50776; test/rushfit.py measures it). Name
+  plates in a pair are as tall as the taller one. Other languages at 390 with three lines are still cut in places: es
+  332, pt 262, fr 326, de 524, it 244, nl 301, ru 862, tr 176, id 194, ja 491, ko 1, zh 76, hi 0
+  (test/out/rushfit-langs.json): owed, his call (about 3,800 translations to shorten, each read twice).
+- **Photos:** 30 tiles that had none (bbff5987, incl. Kiara Advani and Tara Sutaria again), then a tool fix: a brand's
+  or club's account among people (kinds.json) is no longer treated as a person, so its stand-in photo ships; of 30 such
+  photos 20 shipped after a look and 10 were turned down for a brand name or logo in view (cdd5ee12). 6,292 of 6,742
+  live tiles pictured (93.3%, was 92.6%); verify: 6,612 re-read, 0 to look at.
+- **Store listing** (store/LISTING.md): the description rewritten for the game as it is; diagnostics and blocks in the
+  data-safety answers; support URL; keywords with "trivia". Store pictures remade with tools/store-shots.py.
+- **Support page** (support.html), linked from Terms, Privacy, the sitemap and the listing. It says progress stays on the
+  device: update it when Continue with Google goes live (LAUNCH.md 4.8).
+- **Error reports** from real phones (LAUNCH.md 4.5) and **next-day return by link code** (4.4): migration
+  20261204000001; `watchErrors` in src/more.js; analytics.html; final.py round30_ops (8 checks). privacy.html says both.
+- **Backups** (4.6): scripts/backup-db.sh + scripts/backup-install.sh, launchd com.agosh.skala.backup at 03:30,
+  ~/Backups/Skala, newest 30; restored to a scratch database once and the counts matched live.
+- **Script budget** raised from 170 to 172 KB gzipped for the store-required Terms and Block (scripts/build.mjs says why).
+- **Not built, and why:** app links and store buttons (need his Play account and the store addresses); the teaser (the
+  script first); the planted-mistakes check (his rule: only after everything, and only after asking him).

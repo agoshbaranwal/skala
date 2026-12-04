@@ -62,10 +62,11 @@ def capture(c, size):
     for k in range(12):
         a, b = F.tot_cards(c); hi = a if F.CARD[a][1]["value"] > F.CARD[b][1]["value"] else b
         both = c.eval("return [...document.querySelectorAll('.ru-x-pick .ru-pic')].filter(i => i.complete && i.naturalWidth).length") == 2
-        last = k >= 2 and both
+        # Round 30: the shot is the pair waiting for its tap (after a tap the pair is already on its way out, and a 3rd
+        # in a row puts its stamp over the cards); three right first, so the row of answers shows under the clock.
+        if k >= 3 and both: break
         c.eval("document.querySelector(\".ru-x-pick[data-card='%s']\").click(); return 1" % hi)
-        time.sleep(0.12 if last else 1.3)
-        if last: break
+        time.sleep(1.3)
     c.shot(raw(size, "higher"))
     F.fresh(c, extra=lived); time.sleep(0.6)
     c.eval("document.querySelector('.ru-tab[data-tab=friends]').click(); return 1"); time.sleep(0.5); c.shot(raw(size, "friends"))

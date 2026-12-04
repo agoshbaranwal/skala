@@ -48,7 +48,7 @@ list from his 27 Nov review is ROUND28.md.
 | 2.9 | Cookie/counting consent in the UK and Europe | Done (asked first there) |
 | 2.10 | Terms of use (what players may post in friend games, Call it questions, reports) | Done (terms.html, 28 Nov: 13+, what players may write, Report, removal, no warranty, contact), linked from Settings (in 14 languages) and the store listing |
 | 2.11 | Terms accepted before anyone can write what others see (Google Play's user-generated content policy: "cannot be skipped"; App Review asks for the same "I agree") | Done (4 Dec): a one-time Terms of Use sheet on the first open, one Accept, in 14 languages; a new terms date asks again (src/more.js termsAsk, final.py round30_terms) |
-| 2.12 | Block another player (both stores ask apps where players interact for a way to block abusive users, beside Report) | Open: friend games have Report but no Block |
+| 2.12 | Block another player (both stores ask apps where players interact for a way to block abusive users, beside Report) | Done (4 Dec): Block beside Report in rooms, Know me, Call it and challenges; hidden both ways on the server, no joining each other's rooms; Settings › Blocked players with Unblock (final.py round30_block) |
 
 ## Part 3. The app stores
 
@@ -63,7 +63,7 @@ list from his 27 Nov review is ROUND28.md.
 | 3.7 | App links: after Play gives the signing key, `node scripts/assetlinks.mjs <SHA-256s>` so Skala links open the app | Open (needs 3.3) |
 | 3.8 | Apple Developer Program ($99 a year, ID check) | His |
 | 3.9 | Xcode on a Mac, the first iPhone build, then TestFlight testers | Open (needs 3.8; this Mac has never built the iPhone app) |
-| 3.10 | App Store listing, privacy answers, a support page (Apple requires one), reviewer note | Mostly ready (store/LISTING.md); support page Open |
+| 3.10 | App Store listing, privacy answers, a support page (Apple requires one), reviewer note | Mostly ready: listing rewritten 4 Dec (store/LISTING.md), privacy answers include diagnostics and blocks; support page Done (support.html, 4 Dec) |
 | 3.11 | Microsoft Store (optional, free) | Later |
 
 ## Part 4. Running it
@@ -73,9 +73,9 @@ list from his 27 Nov review is ROUND28.md.
 | 4.1 | Web address: stay on playskala.vercel.app, or buy one (skala.game / playskala.com) before the stores, because app links and saved progress tie to it | Decide (DOMAIN.md has the steps) |
 | 4.2 | Database (Supabase free plan) and the keep-awake job; plan for the paid plan if players grow (free pauses after a week idle, limits on size) | Done for now; Decide at launch |
 | 4.3 | Hosting (Vercel): deploy by command (`vercel deploy --prod --archive=tgz`); upload is ~70 MB | Done |
-| 4.4 | Analytics dashboard (analytics.html) and per-link codes (docs/LAUNCH-KIT.md) | Done |
-| 4.5 | Crash and error reports from real phones | Open: none today |
-| 4.6 | Backups of the database (friend games, counts) | Open: rely on Supabase's own; check what the free plan keeps |
+| 4.4 | Analytics dashboard (analytics.html) and per-link codes (docs/LAUNCH-KIT.md) | Done; since 4 Dec also next-day and week-later return per link code, and the error list |
+| 4.5 | Crash and error reports from real phones | Done (4 Dec) for the game's script: errors from real phones reach the analytics page (what and where, version, platform, screen; never who; private.errors, 60 days). Native crashes: Play Console and App Store Connect, once the apps are live |
+| 4.6 | Backups of the database (friend games, counts) | Done (4 Dec): Supabase's free plan keeps no backups, so this Mac dumps the live database every night at 03:30 (scripts/backup-db.sh, launchd com.agosh.skala.backup) into ~/Backups/Skala, newest 30 kept; a dump was restored to a scratch database and its counts matched live |
 | 4.7 | Public contact email (stores show it) | Decide (not his personal Gmail) |
 | 4.8 | Continue with Google (keep progress across devices) on the website | His: the Google sign-in setup (docs/GOOGLE-SIGNIN.md) |
 | 4.9 | The weekly Call it questions need the `claude` command signed in on this Mac | His: `claude login` before 7 Dec 2026 |
