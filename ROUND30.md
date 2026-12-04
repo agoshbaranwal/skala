@@ -73,9 +73,36 @@ Release as usual: 13 languages + second read, full checks, deploy, live check, t
 - [x] Part 2.10 terms.html written; privacy.html re-checked (three ways, favourites, challenge inbox); sitemap, store
   listing
 - [x] Part 2.4 photos memo (research_notes/Round 30/photos_of_people.md); his pick pending
-- [x] Settings links Terms of Use (3094a8f5; translations owed)
+- [x] Settings links Terms of Use (3094a8f5), in 13 languages since 4ef53497
 - [x] Content: refresh (clubs 39/39 to Nov 2026, population 46/72 to UN mid-2025), duplicates, UK cricket ratings, IPL in lakh (4fa9f68d)
 - [x] Design: one icon button, one section label, one selected style, one field; owed UI items; every screen at 320/390/
-  computer, light/dark, en/de (3094a8f5, d6d7c977, 56d5fe1b, 65c22b02, 4c391166, 75d78cab; JD1-JD14); checks after the last of them: main suite 2,687 pass / 0 fail, phone suite 2,512 / 0 (play.py fits: 0 names past two lines at 320; never_stuck green at 1000x570 and 1280x800; final.py names_fit and round9 Film mode green); script 169.4/170 KB gzipped, styles 218.1/225 KB (41.9/44 gzipped). The unit test still lists "Terms of Use" as untranslated in 13 languages
-- [ ] Translations + second read
-- [ ] Checks, look-through, release, LAUNCH.md rows, memory
+  computer, light/dark, en/de (3094a8f5, d6d7c977, 56d5fe1b, 65c22b02, 4c391166, 75d78cab; JD1-JD14); checks after the last of them: main suite 2,687 pass / 0 fail, phone suite 2,512 / 0 (play.py fits: 0 names past two lines at 320; never_stuck green at 1000x570 and 1280x800; final.py names_fit and round9 Film mode green); script 169.4/170 KB gzipped, styles 218.1/225 KB (41.9/44 gzipped)
+- [x] Translations + second read (4 Dec, 4ef53497): "Terms of Use" and the two new scope lines in 13 languages; the
+  second reader kept all 39; unit tests 130/130
+- [x] Found on 4 Dec and fixed (6820eda3, 12a14b4d):
+  - Film mode did not come back on load when the game had no cloud config: the line sat after `if (!this.cloud) return;`
+    in ready(). The live site has the cloud, so players were not hit; found while recording the launch clip.
+  - `tools/pics.py verify` (6,569 pictures re-read on Commons): two Bollywood photos were deleted on Commons
+    (bollywoodstars-78, -94; turned down and hidden, those two tiles ship without a photo), two licences changed to ones
+    we may use (citiesfr-4 now CC0, landmarksin-5 now CC BY-SA 3.0; credited as such). 6,567 credited pictures.
+  - The page's and the install dialog's description still said "50+ categories, six ways to play": now "100+
+    categories, Rush, Quiz and Rank" (the manifest may not say "three ways", an older check).
+- [x] Checks (4 Dec): main suite 2,687 passed / 0 failed and phone suite 2,404 / 0 on the translated build (the phone
+  suite's count moves between runs, 2,404 to 2,512, with the same parts run); after the late fixes, unit tests 130/130
+  and final.py names, round9 and round26_pics 83/0. **The planted-mistakes check was skipped this round at his
+  request** (stopped with SIGINT partway, src/ restored clean; every fault it reached was caught); the last full count
+  is Round 29's 228/228.
+- [ ] Release, live check, memory (below)
+
+## His brief, line by line, against the real screens (4 Dec)
+| His words | What is on screen now | Evidence |
+|---|---|---|
+| Polish every screen, phone and computer, light and dark | One icon button, one section label, one selected style, one field, one page button | test/out/r30-look/compare-*.jpg (14 screens before/after at 320, 390, 1280; light and dark; en and de) |
+| Check at 320, 390 and a computer, in English and German | 43 screens per set, 12 sets after | test/out/r30-look/after-*.jpg |
+| Rank on short computer windows (1000x570, 1280x800 dragging) | The column is 207 px at 1000x570 (was 74), the hand shrinks first; dragging scrolls the top slot into view | play.py never_stuck and desktop_drag green |
+| Card names cut at 320; the hand's label over the "?" | 0 of 6,742 names past two lines at 320, 390 and 1280; the label starts right of the "?" | play.py fits; final.py names_fit 12/12 |
+| Film mode on a computer | Header, score, cards and address in one 480 px column | final.py round9; compare-1280 sheets |
+| Giraffe and Paris with two numbers | Animals share one figure; cities keep two bases, each named in its scope line (J6) | 4fa9f68d |
+| Cricket ratings for the UK; IPL prices in lakh | English greats rated well known for UK players (J7); "₹10 lakh", "₹27 crore" | 4fa9f68d |
+| Refresh stale numbers, the date in the scope line, 13 languages | Clubs to Nov 2026, population to UN mid-2025; both scope lines dated and translated | 4fa9f68d, 4ef53497 |
+| Animations filmed frame by frame | Two Rush runs in Film mode filmed at 30 frames a second of game time and read as contact sheets: the colour climb, the 3-in-a-row stamp, the -5 s tag, the crimson last seconds, the end screen with confetti | docs/launch/round30/*.mp4 |
