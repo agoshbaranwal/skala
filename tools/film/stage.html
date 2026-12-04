@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#F5F4F9;font-family:Inter,sans-serif;color:#111114}
+.t{position:absolute;border-radius:26px;background:#fff;border:2px solid #E4E0F2;box-shadow:0 10px 30px rgba(23,18,43,.06)}
+.t.p{background:#4B2FD0;border-color:#4B2FD0;opacity:.10}.t.y{background:#FFD23F;border-color:#FFD23F;opacity:.35}
+#head{position:absolute;left:0;right:0;top:92px;text-align:center}
+#h1{font-family:Anton;font-size:84px;letter-spacing:1px;text-transform:uppercase;line-height:1}
+#h2{margin-top:18px;font-size:36px;font-weight:600;color:#5B5670}
+#phone{position:absolute;top:330px;left:50%;width:452px;height:978px;border-radius:62px;background:#111114;padding:13px;box-sizing:border-box;box-shadow:0 30px 70px rgba(23,18,43,.22)}
+#phone img{width:100%;height:100%;border-radius:50px;object-fit:cover;display:block}
+#old{position:absolute;top:330px;left:50%;width:452px;height:978px;border-radius:62px;background:#111114;padding:13px;box-sizing:border-box;box-shadow:0 30px 70px rgba(23,18,43,.22)}
+#old img{width:100%;height:100%;border-radius:50px;object-fit:cover;display:block}
+#center{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#logo{width:260px;height:260px;border-radius:58px;box-shadow:0 20px 50px rgba(75,47,208,.25)}
+.big{font-family:Anton;font-size:120px;text-transform:uppercase;line-height:1;margin-top:40px}
+.mid{font-size:44px;font-weight:700;margin-top:22px}
+.sub{font-size:34px;font-weight:600;color:#5B5670;margin-top:16px}
+.url{display:inline-block;margin-top:40px;padding:22px 40px;border-radius:999px;background:#111114;color:#fff;font-size:40px;font-weight:800}
+.small{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-size:20px;color:#8A85A0}
+.in{opacity:0;transform:translateY(24px)}
+</style></head><body>
+<div id="bg"></div>
+<div id="head"><div id="h1"></div><div id="h2"></div></div>
+<div id="old"><img></div><div id="phone"><img></div>
+<div id="center"></div>
+<script>
+const BPM=105.5, BEAT=60/BPM, BAR=4*BEAT;
+const tiles=[];const bg=document.getElementById('bg');
+for(let i=0;i<14;i++){const d=document.createElement('div');d.className='t'+(i%5===0?' p':i%7===3?' y':'');bg.appendChild(d);tiles.push(d);}
+const R=(i,s)=>{const x=Math.sin(i*99.1+s*12.3)*43758.5;return x-Math.floor(x)};
+const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+const S=[
+ {k:'title'},
+ {k:'shot',img:'shots/phone-home.png',h1:'Put things in order',h2:'Every card hides a number'},
+ {k:'rush',h1:'Rush',h2:'Tap the bigger one',len:2},
+ {k:'shot',img:'shots/phone-game.png',h1:'Rank',h2:'Put the cards in order'},
+ {k:'shot',img:'shots/phone-review.png',h1:'Learn as you play',h2:'Every answer, with the real number'},
+ {k:'shot',img:'shots/phone-friends.png',h1:'Play with friends',h2:'Same cards, beat their score'},
+ {k:'how'},
+ {k:'end'}];
+let at=0;S.forEach(s=>{s.a=at;at+=(s.len||1)*BAR;s.b=at});
+const TOTAL=at;
+const show=(el,t0,t)=>{const x=ease((t-t0)/0.3);el.style.opacity=x;el.style.transform='translateY('+(24*(1-x))+'px)'};
+window.TOTAL=TOTAL;
+window.render=function(t){
+ const b=(t%BEAT)/BEAT, pulse=1+0.03*Math.pow(1-b,3);
+ tiles.forEach((d,i)=>{const w=90+R(i,1)*130,h=w*(0.55+R(i,2)*0.6);const x=R(i,3)*1080-60;const y=((R(i,4)*1500-t*(14+R(i,5)*18))%1500+1500)%1500-150;
+  d.style.width=w+'px';d.style.height=h+'px';d.style.left=x+'px';d.style.top=y+'px';d.style.transform='rotate('+((R(i,6)-.5)*24+t*(R(i,7)-.5)*4)+'deg) scale('+(i%3===0?pulse:1)+')';});
+ const s=S.find(x=>t>=x.a&&t<x.b)||S[S.length-1], lt=t-s.a, idx=S.indexOf(s), prev=S[idx-1];
+ const ph=document.getElementById('phone'), old=document.getElementById('old'), c=document.getElementById('center'), h1=document.getElementById('h1'), h2=document.getElementById('h2');
+ c.innerHTML='';h1.textContent='';h2.textContent='';ph.style.display='none';old.style.display='none';
+ const imgOf=(x,tt)=>x.k==='rush'?'rush/'+String(Math.min(139,Math.floor((tt-x.a)*30))).padStart(3,'0')+'.jpg':x.img;
+ if(s.k==='shot'||s.k==='rush'){
+  h1.textContent=s.h1;h2.textContent=s.h2;show(h1,s.a,t);show(h2,s.a+BEAT,t);
+  const xin=ease(lt/0.3);ph.style.display='block';ph.querySelector('img').src=imgOf(s,t);
+  ph.style.transform='translateX(calc(-50% + '+(1080*(1-xin))+'px)) scale('+(1+0.008*Math.pow(1-b,3))+')';
+  if(xin<1&&prev&&(prev.k==='shot'||prev.k==='rush')){old.style.display='block';old.querySelector('img').src=imgOf(prev,prev.b-0.01);old.style.transform='translateX(calc(-50% - '+(1080*xin)+'px))';}
+ } else if(s.k==='title'){
+  const sc=lt<0.35?1+0.12*Math.sin(Math.PI*lt/0.35)*(1-lt/0.35):1;
+  c.innerHTML='<img id="logo" src="logo.png" style="transform:scale('+Math.min(1,lt/0.12)*sc+')"><div class="big in" id="a">I made a game</div><div class="sub in" id="b">A trivia game. It’s called Skala.</div>';
+  show(document.getElementById('a'),s.a+BEAT,t);show(document.getElementById('b'),s.a+2*BEAT,t);
+ } else if(s.k==='how'){
+  c.innerHTML='<div class="sub in" id="a" style="margin:0">How I made it</div><div class="big in" id="b" style="font-size:96px;margin-top:26px">Built with<br>Claude Code</div><div class="mid in" id="c">Four weeks, as a marketer who can’t code</div><div class="sub in" id="d">14 languages · 113 categories</div>';
+  ['a','b','c','d'].forEach((k,i)=>show(document.getElementById(k),s.a+i*BEAT,t));
+ } else {
+  c.innerHTML='<img id="logo" src="logo.png"><div class="big">Skala</div><div class="sub">Free · no sign-up · a new game every day</div><div class="url in" id="u">playskala.vercel.app</div><div class="small">Music: On the Ground by Kevin MacLeod (incompetech.com), CC BY 4.0</div>';
+  show(document.getElementById('u'),s.a+BEAT,t);
+ }
+ return Promise.all([...document.images].map(i=>i.decode().catch(()=>0))).then(()=>document.fonts.ready).then(()=>1);
+};
+</script></body></html>

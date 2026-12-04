@@ -5,8 +5,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = sys.argv[1]; RUSH = sys.argv[2] if len(sys.argv) > 2 else None   # a list.txt of 30 fps Rush frames
 os.makedirs(OUT, exist_ok=True)
-W, H, FPS, BPM = 1080, 1350, 30, 120
-BEAT = 60 / BPM; BAR = 4 * BEAT; TOTAL = 18.0
+W, H, FPS = 1080, 1350, 30
+BPM = float(os.environ.get("BPM", "120"))
+BEAT = 60 / BPM; BAR = 4 * BEAT; TOTAL = 9 * BAR
 BG = (75, 47, 208); INK = (255, 255, 255); YEL = (255, 210, 63)
 FB = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
 font = lambda s: ImageFont.truetype(FB, s)
@@ -25,14 +26,15 @@ ease = lambda x: 1 - (1 - max(0, min(1, x))) ** 3
 def pop(x):  # 0..1 -> overshoot scale
     x = max(0, min(1, x)); return 1 + 0.12 * math.sin(math.pi * x) * (1 - x) if x < 1 else 1
 # scenes: (start, end, kind, payload, caption)
-S = [(0, 2, "title", None, None),
-     (2, 4, "shot", "home", "A trivia game where you put things in order"),
-     (4, 8, "rush", None, "Rush: tap the bigger one"),
-     (8, 10, "shot", "game", "Rank: put them in order"),
-     (10, 12, "shot", "review", "See every answer"),
-     (12, 14, "shot", "streak", "A new game every day"),
-     (14, 16, "shot", "friends", "Challenge your friends"),
-     (16, 18, "end", None, None)]
+B = BAR
+S = [(0, B, "title", None, None),
+     (B, 2 * B, "shot", "home", "A trivia game where you put things in order"),
+     (2 * B, 4 * B, "rush", None, "Rush: tap the bigger one"),
+     (4 * B, 5 * B, "shot", "game", "Rank: put them in order"),
+     (5 * B, 6 * B, "shot", "review", "See every answer"),
+     (6 * B, 7 * B, "shot", "streak", "A new game every day"),
+     (7 * B, 8 * B, "shot", "friends", "Challenge your friends"),
+     (8 * B, 9 * B, "end", None, None)]
 def text_center(d, y, s, f, fill=INK):
     w = d.textlength(s, font=f); d.text(((W - w) / 2, y), s, font=f, fill=fill)
 def phone_img(sc, t):
