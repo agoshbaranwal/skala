@@ -1,0 +1,261 @@
+Skala LinkedIn launch pack
+ · 
+Updated 26 Nov 2026: the post goes out on Tuesday 1 December, 3 to 5 pm India time. Since 11 Nov the game has two ways to play, Rush (the main one) and Rank (it was Classic); Review shows every answer after a game; and Call it gets three new predictions every Monday, with a timer on each and a leaderboard. Nothing calls it trivia. Pictures of the game as it is now are in the repo at store/screens/ (home, Rush, Rank, Review, streak, friends); docs/launch/skala/ and the before-and-after pictures from 10 Nov show older screens.
+The post: four drafts
+Draft A is the one I'd post: it tells three true stories from the build, each with a number, and ends on a question anyone can answer. Every claim in all four is in the story bank and metrics sheet below, with its evidence. Post with the link playskala.vercel.app/?r=linkedin so the analytics dashboard can tell you exactly what this post brought.
+A. The story post (recommended, about 1,500 characters)
+My AI kept writing like an AI.
+So I made it a rule the code enforces.
+I spent the last five days building Skala, a game where you don't need to know the answer. You put things in order: which film made more, which player scored more, which building is taller. You reason your way there.
+I built it with Claude Code as my engineer. I made the product calls, mostly by picking between mockups. Three things I didn't expect:
+The copy gave it away. Early versions were full of long sentences and full stops. My note at the time: "a lot of content that does not seem natural and feels AI". We rewrote every line, shortened all 1,270 facts, and now a test fails the build if a fact runs over 80 characters or ends with a full stop.
+Taste has to become a number. I wanted the streak fire to feel alive, like Flubber. The first version felt clunky, and when we measured it, 28% of its frames were a visible jerk. It was rebuilt so every move is a smooth curve, and a test now checks that the tip never changes speed suddenly.
+AI can't proofread its own translations. The game is in 13 languages. A second, independent reader found 5,273 corrections the first one had missed, including Gandhi being called "Führer" in German.
+The fourth lesson is the one I keep relearning: every automated check passed, and the live site still hid a whole row of buttons on computers in 12 languages. Only looking at it found that.
+It's live, it's free, and today's puzzle is the same for everyone.
+Play: playskala.vercel.app/?r=linkedin
+What did you get? Drop your squares in the comments.
+B. The numbers post
+5 days. 61 categories. 3,704 tiles. 13 languages. 72 bugs planted on purpose.
+That's the build log of Skala, a game I made where you don't need to know the answers, just put things in order.
+What each number taught me:
+5 days: AI made the code fast. The decisions stayed slow, and that's where the time should go.
+61 categories: people only try the ones they can reason about. The easiest ones now come first.
+13 languages: a second, independent reader found 5,273 corrections in the first translation. Never let the same tool check its own work.
+72 planted bugs: to trust the tests, I broke the game on purpose 72 ways and checked each break was caught. One wasn't, because it was planted in code the game no longer used. That's a test of the tests.
+0 sign-ups needed: you can play in one tap, from a link.
+Play today's puzzle: playskala.vercel.app/?r=linkedin
+C. The short one
+You don't need to know the answer to win this game.
+Which made more money: Barbie or Oppenheimer? Which is taller: the Eiffel Tower or the Statue of Liberty? You just put them in order.
+I built Skala in five days with an AI engineer and a lot of opinions. It's in 13 languages, free, and the same puzzle for everyone each day.
+playskala.vercel.app/?r=linkedin
+Tell me your score.
+(All four tiles are real: Barbie $1.448B, Oppenheimer $983M, Eiffel Tower 330 m, Statue of Liberty 93 m.)
+D. The India angle (for an Indian network, or a second post)
+I added an IPL pack to my game. And Bollywood. And K-pop.
+Skala started as "put things in order": box office, heights, populations. Then I asked what people actually argue about with friends. IPL auction prices. Which Shah Rukh film made more. Who has more Instagram followers.
+So there are fan packs now: Cricket, Football, Bollywood, K-pop. 968 new tiles, every number sourced, in 13 languages.
+The rule I made myself keep: no data from anywhere that says "non-commercial use only", because this will be a paid app one day. That cost me a whole category (tourist arrivals). Worth it.
+Cricket fans, start here: playskala.vercel.app/go?pack=cricket&r=linkedin2
+Hooks, endings and the first comment
+LinkedIn shows about 210 characters before "see more", so the first two lines carry the post. Each hook below is true and has its story in the story bank.
+My AI kept writing like an AI. So I made it a rule the code enforces.
+Every test passed. The live site was still broken in 12 languages.
+Gandhi was called "Führer" in my game. Here's how I caught it.
+I broke my own game on purpose 72 times this week.
+You don't need to know the answer to win this game.
+I wanted the fire in my app to feel like Flubber. The first one had a jerk in 28% of its frames.
+Five days, one AI engineer, 13 languages. What actually took the time was the decisions.
+"Come and play with me" sounded like Pennywise. So we rewrote the invite.
+I dropped a whole category because of one line in a licence.
+The best feature in Wordle wasn't Josh Wardle's idea. Here's what I took from that.
+I asked people to put things in order, not to know things. It changes who can win.
+My game has no answers you need to memorise.
+Can a quiz be fair to people who don't know the answers? I built a game to find out.
+What I learned shipping a game in 13 languages in 5 days with AI.
+Second readers made 3,887 corrections to my game's translations this week.
+End with a real question, never "comment for the link":
+What did you get on today's puzzle?
+Which category should I add next?
+Be honest: which one did you get wrong?
+Cricket or Bollywood? Pick the pack and tell me your score.
+First comment, posted by you within a minute:
+The link again for anyone on the app: playskala.vercel.app/?r=linkedin. No sign-up. Today's puzzle is the same for everyone, so you can compare. My score today: [your squares]
+Hook 15 is from this week's Round 10: twelve second readers made 3,887 corrections to the 968 new tiles after each first translator's own check had passed them.
+Carousel: six slides
+Upload it as a PDF document post (1080 x 1350 px slides), one idea per slide, the text big enough to read on a phone. Pictures are in the repo under docs/launch/ (see Visual assets).
+Slide
+Words on the slide
+Picture
+1. Hook
+I built a game you can win without knowing the answers
+The home screen (after/home.png)
+2. Why
+Most quizzes reward memory. Putting things in order lets you reason: does a pizza have more calories than a mango?
+A Rush round, two cards (after/classic.png)
+3. Product and design
+One game, two ways to play: Rush and Rank. The difficulty is the colour of the whole app. No tutorial
+The three modes side by side
+4. Building it
+5 days with Claude Code as my engineer. 1,215 browser checks. 72 bugs planted on purpose to test the tests
+The fire's freeze, before and after (fire-freeze-before-after.png)
+5. What testing taught me
+Every check passed and the live site was still broken in 12 languages. Second readers made 3,887 translation fixes in one week
+The category icons, before and after (before/home-categories.png, after/home.png)
+6. Your turn
+Play today's puzzle and tell me your score: playskala.vercel.app
+Today's result with the coloured squares
+A carousel and a video can't share one post on LinkedIn. Use the carousel with post A, and keep the phone recording for a second post a few days later.
+Story bank
+Seven stories, each a real event with its evidence in the repository. Stories 1 and 5 quote Agosh's own notes, so they are safe to publish; none uses anyone else's words or data.
+Story
+What happened, when
+Evidence
+Decision and lesson
+Safe to publish
+1. "It feels AI"
+9 Nov 2026: reviewing the game, Agosh wrote that a lot of the text "does not seem natural and feels ai. Especially due to all the full stops and the unreasonably long wordings"
+ROUND5.md, first table; test/copy.test.mjs
+Every line rewritten short; all 1,270 facts shortened; a test now fails the build on a fact over 80 characters or ending in a full stop. Lesson: AI copy has tells (length, full stops, explaining), so make the style a rule a machine checks
+Yes, his own words
+2. The fire that jerked
+9-10 Nov: he wanted a fire "owned by a wizard", very active, like Flubber. The first build felt clunky; measured, 28% of its frames were a visible jerk, because it moved by kicks
+src/flame.js header; docs/FIRE-BRIEF.md; the fire checks in test/final.py
+Rebuilt so every move eases in and out; a test checks the tip's change of speed every frame. On 10 Nov "no jumps" became a rule too. Lesson: taste lasts only once it becomes a measurement
+Yes
+3. Gandhi as "Führer"
+9 Nov (Round 6): the game went into 12 more languages, and a separate second reader compared every line with the English
+ROUND6.md (5,273 corrections, with examples)
+Every translation since gets an independent second reader. This week's 968 new tiles got 3,887 fixes that way. Lesson: never let the same tool check its own work
+Yes
+4. Green tests, broken site
+9 Nov: every automated check and 13 readers passed; looking at the live site found a phone-only style hiding the difficulty buttons on computers in 12 languages
+Project memory, Round 6; test/sweep.py
+A sweep now opens every screen in every language at six widths. Lesson: tests certify what you thought of; looking finds the rest
+Yes
+5. The invite that sounded like Pennywise
+10 Nov: the invite said "Come and play with me"; Agosh said it sounded like Pennywise, and "Just Box Office does not make sense"
+ROUND8.md, first rows
+Invites said "Let's try our hand at Box office trivia" until the rename; since 11 Nov they say "Box office puzzle: who gets more right?", because the game isn't trivia. Lesson: a share has to say what's inside
+Yes, his own words
+6. 72 planted bugs
+10 Nov: before each release, 72 bugs are planted one at a time and each must be caught. One slipped: it was planted in code the game no longer calls
+ROUND9.md, checks at ship
+The fault now targets the code in use, and a new check catches it. Lesson: test your tests
+Yes
+7. The category that was dropped
+10 Nov: tourist-arrival numbers came under UN Tourism terms that say non-commercial, and the app will be paid
+ROUND10.md, Stage 2
+Left out, with a rule for every category: only data that may be used commercially. Lesson: check the licence before the build, not after the launch
+Yes
+A story the brief asked for and this build doesn't have yet: what real players did. The game has had 15 devices so far, mostly Agosh and friends testing. Post 2, a month after launch, is where that story belongs.
+Metrics sheet
+Every number here is checked against the repository or the live counts as of 10 Nov 2026; use only these, with their caveat, and say "so far" for anything about players.
+Number
+What it means
+How it was measured
+Caveat
+5 days
+First commit 6 Nov 2026, live 9 Nov, Round 10 on 10 Nov
+git log (40 commits to Round 9)
+Days of work, not hours
+61 categories, 3,704 tiles
+What the game holds after Round 10
+decks/index.json
+13 are fan-pack categories, kept out of the daily puzzle
+13 languages
+English plus 12
+i18n/
+AI translation with an independent AI second reader per language, not paid native translators
+5,273
+Corrections second readers made in Round 6
+ROUND6.md
+One round of many
+3,887
+Corrections second readers made to this week's 968 new tiles, across 12 languages
+Each reader's count, 10 Nov
+Counted by the readers themselves
+1,215 + 2,239 + 107
+Browser checks, layout checks and unit tests at Round 9's release (1,259, 2,243 and 107 at Round 10's)
+ROUND9.md
+A count of checks, not of bugs
+72
+Bugs planted on purpose before Round 9's release, all caught (77 of 77 at Round 10's)
+test/final.py faults
+Each must make a test fail
+15 devices
+Everyone who opened the live game in its first two days
+Counts page, 10 Nov
+Mostly Agosh and friends testing: pre-launch, not players
+Not for publishing: anything about growth, retention or virality. There is no player data yet.
+Three design decisions
+The three choices most worth telling, each with what was considered instead and why it lost.
+Decision
+Considered instead
+Why this one
+Order, not recall: the game asks where something goes, not what it is
+Classic multiple-choice trivia
+Ranking lets a player reason from what they already know (a mango has fewer calories than a pizza), so people who "aren't trivia people" can still score
+One game, two ways: Rush (two at a time, pick the higher, against a 60-second clock) and Rank (put tiles in order, three mistakes and you're out). The difficulty is the colour of the whole app
+Separate games with their own screens
+One look across the modes, so nothing is learned twice; the colour tells you where you are at a glance
+Nothing explained: no tutorial, no lines about how it works
+An onboarding walkthrough
+Agosh's rule: "Same tiles for everyone is a completely unnecessary thing to say". People learn by placing the first tile
+Visual assets and the phone recording
+All pictures are real screens of the game, in the repository under docs/launch/. The before shots were taken from the live site on 10 Nov, before Round 10 went live.
+File
+What it shows
+Use it for
+before/home-categories.png
+The old home: For you tab, big cards, patterned drawings
+Before-and-after of the icons (slide 5)
+before/home-rush.png
+Rush in the old pink
+Before-and-after of the mode colours
+before/higher-game.png
+The old two-card game, crowded top line
+Before-and-after of Classic
+before/streak-page.png
+The old week row under Share my streak
+Before-and-after of the streak week
+fire-freeze-before-after.png
+The freeze frame by frame, then and now
+Slide 4, and the fire story
+after/
+The same four screens after Round 10 (classic-game.png for the two-card game), plus loading.png and download.png
+The after half; before-after.png puts all four pairs on one sheet
+Phone recording, 20 to 25 seconds (iPhone screen recording, portrait, sound off):
+Open playskala.vercel.app in Safari: 2 seconds on the loading screen with the name.
+Tap Today's puzzle (1 second).
+Place three tiles, one wrong on purpose so the colour change shows (10 seconds).
+The finish: the coloured squares and today's comparison line (4 seconds).
+Tap Share and show the message (3 seconds).
+A recording from your own phone reads as more genuine than a screen capture made by a script.
+Free analytics
+The game already counts everything the brief's second post needs, for free: open the analytics dashboard and tag your post's link. One optional switch adds where visitors come from.
+What you have now, no work needed. The private analytics dashboard, playskala.vercel.app/analytics.html, with your key (TRIVIW_COUNTS_KEY in the project's .env.local). For any number of days it shows:
+visitors, games started by mode, shares by kind, and visits each kind of share brought
+new players, and of them: played a second game, came back the next day, came back a week later
+each category's games and average score, and the first game new players chose
+from Round 10: visits by link code, with the visits and new players each code brought
+Tag every link you post yourself. Post playskala.vercel.app/?r=linkedin, and "Your own links" counts what the post brought. Use a new code per place: ?r=li2 for a second post, ?r=whatsapp for the group chat, ?r=cricket for a cricket group. Codes are 4 to 12 lowercase letters or digits.
+One optional switch (2 clicks, free): Vercel Web Analytics. In vercel.com, open the skala project, then Analytics, then Enable, and tell me; I add one line to the page. It adds page views, referrers (linkedin.com, lnkd.in), countries, devices and browsers, with no cookies. The free plan includes 50,000 events a month; past that, collection pauses rather than charging (Vercel pricing).
+When
+Look at
+A good sign (rough guide)
+Hour 1
+Visits by link code (linkedin), games started
+Most visitors start a game
+Day 1
+New players; played a second game
+More than 40% play a second game
+Day 2
+Came back the next day
+Above 25%
+Week 1
+Came back a week later; new players' first categories
+The categories people start on
+If it takes off. Supabase's free database holds 500 MB, about a million counts or roughly 100,000 players, and free projects pause after a week with no activity (Supabase pricing). Vercel's free plan includes 100 GB of transfer a month, roughly 200,000 first visits. It is also for "non-commercial, personal use only" (Vercel Hobby plan), so the move to Pro ($20 a month) comes before the paid app.
+Posting plan
+Post on Tuesday 1 December, 3 to 5 pm India time, and spend the first hour answering comments: early, real comments are what LinkedIn widens a post's reach on.
+The night before: play today's puzzle to check it, and have your squares ready.
+Post draft A with a 20-second phone video of a Rush game (gear, Film mode on: the address shows at the bottom of the screen), the link playskala.vercel.app/?r=linkedin in the text, and the first comment straight after (it can point to this week's Call it: where Avengers: Doomsday's opening weekend lands).
+First hour: reply to every comment with a real answer, not "thanks". Don't edit the post in that hour.
+Send the post to 10 to 15 people who will genuinely play, with one line in your own words ("built this, tell me your score"), never "please like".
+That evening: the friends' group chat plan in docs/LAUNCH-KIT.md, with its own code (?r=whatsapp).
+Day 2 to 3: reply to late comments, and screenshot your analytics dashboard for the second post.
+A few days later: the carousel as its own post (draft C or D), with a new code.
+A month later: post 2, the learning report from the analytics dashboard (the brief's table), with what you changed because of it.
+What the research says, with its limits: published figures disagree and are rarely sourced, but they agree on the direction. Document (PDF carousel) posts get the most engagement of any format, a link in the post costs reach (one article puts it near 60%, unsourced), and a post's first hour decides how widely it is shown (Dataslayer, Feb 2026, citing the van der Blom 2025 algorithm report). The brief is right not to hide the link: the goal is people playing, and the cost of a link is smaller than the cost of a reader who can't find the game.
+Open source and the repository
+Keep the code private for this post: the brief's "inspect the open-source project" call to action doesn't fit a game that will be sold in the app stores. The repository (agoshbaranwal/skala) is private today. Making it public would let anyone copy the game before it reaches the stores, and the licence can't be tightened afterwards for copies already taken.
+Suggested invitation instead: "I'd love feedback. If you're a developer or designer who wants to help build it, message me." A collaborator can then be added privately, with every change reviewed first.
+If you do want it public later, choose a licence that forbids commercial reuse first, and check the category data's terms again, since some sources allow use only inside your own product.
+Sources
+The brief: Trivia_Game_LinkedIn_Launch_Brief.pdf (Wordle example and its four sources are in it)
+The build record: ROUND5.md to ROUND10.md, docs/FIRE-BRIEF.md, docs/LAUNCH-KIT.md, test/final.py in the repository
+Vercel Web Analytics pricing and Vercel Hobby plan, opened 10 Nov 2026
+Supabase pricing, opened 10 Nov 2026
+Dataslayer: LinkedIn algorithm, Feb 2026, opened 10 Nov 2026
