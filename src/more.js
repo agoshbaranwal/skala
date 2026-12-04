@@ -429,6 +429,8 @@
       if (box) { box.dataset.heat = String(heat()); if (marks.length) bar.after(trail()); }
       // A long word ("Hähnchenbrust" on a half-width card) gets a little smaller, never broken in two (his rule, 9 Nov).
       if (box) box.querySelectorAll(".ru-x-pair:not(.going) .ru-x-pick b").forEach((b) => T.fitName(b, 13));
+      // Round 30 after: the two name plates as tall as the taller one, so the names line up when one description takes three lines.
+      if (box) { const pl = [...box.querySelectorAll(".ru-x-pair:not(.going) .ru-x-plate")]; pl.forEach((x) => { x.style.minHeight = ""; }); const hi = Math.max(0, ...pl.map((x) => x.offsetHeight)); if (pl.length === 2 && hi) pl.forEach((x) => { x.style.minHeight = hi + "px"; }); }
       if (gone && box) { const nu = box.querySelector(".ru-x-pair"); if (nu) { gone.classList.remove("come"); gone.classList.add("going"); gone.setAttribute("aria-hidden", "true"); gone.querySelectorAll(".ru-x-pick").forEach((b) => { b.tabIndex = -1; b.removeAttribute("data-card"); b.classList.replace("ru-x-pick", "ru-x-was"); b.removeAttribute("onclick"); b.disabled = true; }); nu.append(gone); setTimeout(() => gone.remove(), 200); } }
       if (!this.xKeys) { this.xKeys = (e) => { if (this.el.dataset.state !== "tot" || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return; const first = e.key === "1" || e.key === "ArrowLeft" || e.key === "ArrowUp", second = e.key === "2" || e.key === "ArrowRight" || e.key === "ArrowDown"; if (!first && !second) return; const picks = this.el.querySelectorAll(".ru-x-pick"); if (picks.length === 2 && !picks[0].disabled) { e.preventDefault(); picks[first ? 0 : 1].click(); } }; document.addEventListener("keydown", this.xKeys); }
       this.xDeck = deck;
