@@ -192,3 +192,6 @@ Release as usual: 13 languages + second read, full checks, deploy, live check, t
 - **Release held for his yes:** the Supabase CLI (3.5.0) now refuses to apply production migrations from an agent run
   without the person's confirmation. Two are waiting (20261204000000_round30_block, 20261204000001_round30_errors_returns);
   the game's new code needs them (Block, the challenge inbox with the device, error reports), so the deploy waits too.
+- **LIVE 4 Dec 2026, evening** (his yes for the database): the two migrations applied to production; main 8cab731b,
+  `rankup.js?v=1b853f1477` on playskala.vercel.app; live check ALL GOOD (6,610 picture credits shown); support, terms and
+  privacy pages served; my_blocks, my_challenges(inbox, dev), errors_list and link_returns answer in production.
