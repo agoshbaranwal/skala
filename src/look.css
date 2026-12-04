@@ -251,7 +251,7 @@
 .ru .ru-x-tot :is(.ru-x-pick, .ru-x-was) > :is(.ru-x-plate, .val) { position: relative; z-index: 2; }
 .ru .ru-x-tot .ru-x-plate { order: 2; align-self: stretch; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 2.5px solid #111114; border-radius: 14px; background: #FFFFFF; color: #111114; box-shadow: 0 3px 0 #111114; text-align: left; }
 .ru .ru-x-tot :is(.ru-x-pick, .ru-x-was) .ru-x-plate b, .ru .ru-x-tot :is(.ru-x-pick, .ru-x-was):is(.win, .lose) .ru-x-plate b { color: #111114; font-size: 15px; line-height: 18px; font-weight: 800; letter-spacing: 0; }
-.ru .ru-x-tot :is(.ru-x-pick, .ru-x-was) .ru-x-plate small { color: #5F5F66; opacity: 1; font-size: 13px; line-height: 16px; font-weight: 600; -webkit-line-clamp: 2; line-clamp: 2; } /* Round 30: two lines, as table.css meant (one cut most of them) */
+.ru .ru-x-tot :is(.ru-x-pick, .ru-x-was) .ru-x-plate small { color: #5F5F66; opacity: 1; font-size: 13px; line-height: 16px; font-weight: 600; -webkit-line-clamp: 3; line-clamp: 3; } /* Round 30: two lines, as table.css meant (one cut most of them) */ /* Round 30 after (4 Dec): three lines; two held about 34 characters and cut 40% of descriptions (test/rushfit.py) */
 .ru .ru-x-tot :is(.ru-x-pick, .ru-x-was) .val { order: 1; margin: 0 0 6px 4px; font-size: clamp(40px, 14cqw, 58px); line-height: 1.05; color: #FFFFFF; -webkit-text-stroke: 7px #111114; paint-order: stroke fill; text-shadow: 0 4px 0 #111114; }
 .ru .ru-x-tot :is(.ru-x-pick, .ru-x-was).win { outline: 3px solid #12B76A; box-shadow: 0 0 0 3px #0B7A4B, 0 10px 0 3px #0B7A4B; transform: translateY(-4px); }
 .ru .ru-x-tot :is(.ru-x-pick, .ru-x-was).lose { outline: 3px solid #E5484D; box-shadow: 0 0 0 3px #B4232A, 0 6px 0 3px #B4232A; animation: ru-qzshake 0.24s; }

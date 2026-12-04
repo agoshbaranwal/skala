@@ -3476,7 +3476,7 @@
   root.RankUp = root.Triviw = {
     version: VERSION,
     // For src/more.js (the extra ways to play, Friends, saved progress): the app and its helpers.
-    _: { refill: refill, roll: roll, bigNums: bigNums, WAYS: WAYS, wayName: wayName, tx: tx, tn: tn, tnw: tnw, rich: rich, sayLines: sayLines, rangeOf: rangeOf, segment: segment, setting: setting, SAY: SAY, App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars, drawMark: drawMark,
+    _: { VERSION: VERSION, refill: refill, roll: roll, bigNums: bigNums, WAYS: WAYS, wayName: wayName, tx: tx, tn: tn, tnw: tnw, rich: rich, sayLines: sayLines, rangeOf: rangeOf, segment: segment, setting: setting, SAY: SAY, App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars, drawMark: drawMark,
       PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars, endArt: endArt, MEDALS: MEDALS, hoursLeftFn: hoursLeft, win: win, art: art, HEART: HEART, RUSH_MEDALS: RUSH_MEDALS, medalName: medalName, artKey: (id) => (root.TriviwArt.has(id) ? id : "mix"), TOPICS: TOPICS, flag: flag, byEase: byEase, homeDefault: homeDefault, rangeOf: rangeOf },
     fitText: fitText,
     fitName: fitName,

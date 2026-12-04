@@ -1945,6 +1945,7 @@
     this.el.dataset.film = String(this.st.get("film", false) === true);
     this.termsAsk();
     if (!this.cloud) return;
+    this.watchErrors();
     const came = this.cloud.takeTokens();
     if (came === "in") { this.note("signin"); this.after = () => { this.you(); this.say(tx("Signed in, your progress is saved")); }; }
     if (came === "failed") this.after = () => { this.you(); this.say(tx("That sign-in link didn't work, ask for a new one")); };
@@ -2017,6 +2018,38 @@
       .then((d) => { if (d && d.ask === true) { this.consentHere = true; this.consentAsk(); } }).catch(() => { /* offline: the time zone stands */ });
   };
 
+  /* Round 30 after (4 Dec 2026), his list: "Crash and error reports from real phones". A script error or a failed promise
+   * on a player's phone goes to the dashboard: the message, the file and line, the app's version, web/android/ios, the
+   * browser and system family, and the screen. Never who (no device code, name or score), at most 5 a visit, each once.
+   * Errors from browser extensions (another file) are left out. Native crashes come from Play Console and App Store
+   * Connect themselves once the apps are in the stores. */
+  App.prototype.watchErrors = function () {
+    if (this.errWatch || !this.cloud || !root.addEventListener) return;
+    this.errWatch = true;
+    const seen = new Set();
+    const cap = root.Capacitor, plat = cap && cap.isNativePlatform && cap.isNativePlatform() ? String(cap.getPlatform ? cap.getPlatform() : "app") : "web";
+    const u = (root.navigator && navigator.userAgent) || "";
+    const os = /Android/.test(u) ? "Android" : /iPhone|iPad|iPod/.test(u) ? "iOS" : /Mac OS X/.test(u) ? "macOS" : /Windows/.test(u) ? "Windows" : /CrOS/.test(u) ? "ChromeOS" : /Linux/.test(u) ? "Linux" : "other";
+    const m = u.match(/(Edg|OPR|SamsungBrowser|Firefox|FxiOS|CriOS|Chrome|Version)\/(\d+)/), ua = os + (m ? " " + (m[1] === "Version" ? "Safari" : m[1]) + " " + m[2] : "");
+    const ver = T._.VERSION || "";
+    const send = (msg, src, stack) => {
+      msg = String(msg || "").slice(0, 300);
+      if (!msg || seen.size >= 5 || seen.has(msg + "|" + src)) return;
+      seen.add(msg + "|" + src);
+      this.cloud.rpc("log_error", { msg: msg, src: String(src || "").slice(0, 200), stack: String(stack || "").slice(0, 1500), ver: String(ver).slice(0, 20), plat: plat, ua: ua, state: this.el.dataset.state || "" });
+    };
+    root.addEventListener("error", (e) => {
+      if (!e || !e.message) return;
+      const file = e.filename || "";
+      if (file && !/rankup|\/dist\//.test(file)) return; // not ours: an extension or another page's script
+      send(e.message, file.replace(/^.*\//, "").replace(/\?.*$/, "") + ":" + (e.lineno || 0) + ":" + (e.colno || 0), e.error && e.error.stack);
+    });
+    root.addEventListener("unhandledrejection", (e) => {
+      const r = e && e.reason;
+      if (!r || !r.stack || !/rankup|\/dist\//.test(String(r.stack))) return; // a promise of ours, with a stack to read
+      send(r.message || String(r), "promise", r.stack);
+    });
+  };
   // One anonymous count: what happened, never who. Nothing at all without the server, or without the player's yes.
   App.prototype.note = function (kind, mode, what, n, more) {
     if (!this.cloud || !this.counting()) return;

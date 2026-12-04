@@ -262,7 +262,9 @@
           else if (b.dataset.right) b.classList.add("win");
         });
         if (el) { el.classList.remove("lock"); if (!ok) el.classList.add("lose"); }
-        const hero = this.el.querySelector(".ru-qzhero .val"); if (hero) { hero.textContent = hero.dataset.v; hero.parentElement.classList.add("shown"); }
+        const hero = this.el.querySelector(".ru-qzhero .val"); if (hero) { hero.textContent = hero.dataset.v; hero.parentElement.classList.add("shown");
+          // Round 30: the name never runs under the number (320 px: "Virender Sehwag" under 17,253): it gets what the number leaves, on two lines if it must.
+          const nm = hero.parentElement.querySelector(".nm"); if (nm) { const room = hero.parentElement.clientWidth - hero.offsetWidth - 34; if (room > 60 && nm.offsetWidth > room) { nm.style.maxWidth = room + "px"; nm.classList.add("wrap"); } } }
         const sc = this.el.querySelector(".ru-xstrip .ru-streak b"); if (sc) { sc.textContent = String(marks.filter(Boolean).length); sc.classList.remove("bump"); void sc.offsetWidth; sc.classList.add("bump"); }
         const sg = this.el.querySelectorAll(".ru-qzsegs i")[k]; if (sg) sg.dataset.s = ok ? "ok" : "no";
         const sheet = this.el.querySelector(".ru-qzsheet");

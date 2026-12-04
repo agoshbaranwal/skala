@@ -375,7 +375,28 @@
       const kinds = { room: "A Play together game", call: "A friend's call", quiz: "A Know me quiz", name: "A name" };
       repBox.replaceChildren(...list.map((r) => el("p", { class: "note", text: (kinds[r.kind] || r.kind) + " " + r.code + " · " + r.reason + " · " + r.n + (r.n === 1 ? " report" : " reports") + " · " + new Date(r.last).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) })));
     })();
-    out.replaceChildren(...head, ...glance, ...spread, ...where, ...best, ...own, ...back, ...play, ...party, ...events, ...reports, ...daily, ...rest);
+    // 5b. Round 30 after (4 Dec): do the players each of his codes brought come back? (the same windows as "Do new players come back?")
+    const retBox = el("div", {}, el("p", { class: "note", text: "Loading…" }));
+    own.push(el("h3", { text: "Do they come back?" }), el("p", { class: "note", text: "Of the new players each code brought: back the next day (counted once 2 days have passed) and a week later (once 9 days have passed). Judge a place by this, not by visits." }), retBox);
+    (async () => {
+      const rr = await call("link_returns", { secret: keyIn.value, days: +daysIn.value });
+      const list = rr && rr.ok ? await rr.json() : null;
+      if (!Array.isArray(list)) { retBox.replaceChildren(el("p", { class: "note", text: "Couldn't load it." })); return; }
+      const of = (n, d) => (d ? n + " of " + d + " (" + Math.round((100 * n) / d) + "%)" : "Too early");
+      retBox.replaceChildren(list.length ? table(["Link code", "New players", "Back the next day", "Back a week later"], list.map((x) => [x.code, x.newPlayers, of(x.nextDay, x.eligibleNextDay), of(x.week, x.eligibleWeek)]), true)
+        : el("p", { class: "note", text: "No new players from your own links yet." }));
+    })();
+    // 12. Round 30 after (4 Dec): errors on players' phones (what failed, where, which version and platform; never who).
+    const errBox = el("div", { class: "card" }, el("p", { class: "note", text: "Loading…" }));
+    const errors = [el("h2", { text: "Errors on players' phones" }), el("p", { class: "note", text: "Script errors the game hit on real phones and computers in the last 14 days, most frequent first. The same error on the same version is one line with a count." }), errBox];
+    (async () => {
+      const rr = await call("errors_list", { secret: keyIn.value, days: 14 });
+      const list = rr && rr.ok ? await rr.json() : null;
+      if (!Array.isArray(list)) { errBox.replaceChildren(el("p", { class: "note", text: "Couldn't load the errors." })); return; }
+      if (!list.length) { errBox.replaceChildren(el("p", { class: "note", text: "No errors in the last 14 days." })); return; }
+      errBox.replaceChildren(table(["Error", "Where", "Times", "Version", "Platform", "Screen", "Last"], list.map((x) => [x.msg, x.src, x.n, x.ver, x.plat + (x.ua ? " · " + x.ua : ""), x.state, new Date(x.last).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })]), true));
+    })();
+    out.replaceChildren(...head, ...glance, ...spread, ...where, ...best, ...own, ...back, ...play, ...party, ...events, ...reports, ...errors, ...daily, ...rest);
   }
   // A turned phone or a resized window draws the charts again at the new width.
   let lastW = innerWidth, redraw = 0;

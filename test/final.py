@@ -4505,6 +4505,39 @@ def round30_terms():
         check(c.eval("const e = document.querySelector('.ru-consent'); return !!e && getComputedStyle(e).display === 'block'"), "  then the cookie card, as before")
         c.eval("sessionStorage.removeItem('noTerms'); return 1")
 
+def round30_ops():
+    """Round 30 after the release (4 Dec 2026), his list: errors from real phones reach the dashboard (what and where,
+    never who), and the dashboard says whether the players each of his link codes brought came back."""
+    with phone() as c:
+        fresh(c, dev="err00001"); time.sleep(0.6)
+        sql("delete from private.errors")
+        c.eval("window.dispatchEvent(new ErrorEvent('error', { message: 'Test boom', filename: location.origin + '/dist/rankup.js?v=1', lineno: 7, colno: 3, error: new Error('Test boom') })); return 1"); time.sleep(1.0)
+        row = sql("select msg || '|' || src || '|' || plat || '|' || n || '|' || state from private.errors where msg = 'Test boom'")
+        check(row.startswith("Test boom|rankup.js:7:3|web|1|"), "a script error on a phone is kept: message, file and line, platform, screen (%s)" % row)
+        check(sql("select count(*) from information_schema.columns where table_schema = 'private' and table_name = 'errors' and column_name in ('dev', 'name', 'email')") == "0", "  and never who: no device, name or email column")
+        c.eval("window.dispatchEvent(new ErrorEvent('error', { message: 'Test boom', filename: location.origin + '/dist/rankup.js?v=1', lineno: 7, colno: 3 })); return 1"); time.sleep(0.6)
+        check(sql("select n from private.errors where msg = 'Test boom'") == "1", "  the same error twice in one visit is sent once")
+        c.eval("window.dispatchEvent(new ErrorEvent('error', { message: 'Extension noise', filename: 'chrome-extension://abc/x.js', lineno: 1, colno: 1 })); return 1"); time.sleep(0.6)
+        check(sql("select count(*) from private.errors where msg = 'Extension noise'") == "0", "  an error from a browser extension is left out")
+        fresh(c, dev="err00002"); time.sleep(0.6)
+        c.eval("window.dispatchEvent(new ErrorEvent('error', { message: 'Test boom', filename: location.origin + '/dist/rankup.js?v=1', lineno: 7, colno: 3 })); return 1"); time.sleep(1.0)
+        check(sql("select n from private.errors where msg = 'Test boom'") == "2", "  another phone with the same error: one line, counted twice")
+    # next-day return by link code: one new player through ?r=retcode three days ago who came back the next day
+    sql("delete from public.events where dev like 'ret0000%'")
+    sql("insert into public.events (kind, dev, ref, at) values ('open', 'ret00001', 'retcode', now() - interval '3 days')")
+    sql("insert into public.events (kind, dev, mode, at) values ('play', 'ret00001', 'rush', now() - interval '3 days' + interval '1 minute')")
+    sql("insert into public.events (kind, dev, mode, at) values ('play', 'ret00001', 'rush', now() - interval '2 days')")
+    sql("insert into public.events (kind, dev, ref, at) values ('open', 'ret00002', 'retcode', now() - interval '3 days')")
+    sql("insert into public.events (kind, dev, mode, at) values ('play', 'ret00002', 'rush', now() - interval '3 days' + interval '1 minute')")
+    got = sql("select x from jsonb_array_elements(public.link_returns('%s', 30)) x where x->>'code' = 'retcode'" % COUNTS_KEY)
+    check('"newPlayers": 2' in got and '"nextDay": 1' in got and '"eligibleNextDay": 2' in got, "link_returns: 2 new players through retcode, 1 back the next day (%s)" % got)
+    with phone() as c:
+        c.goto(BASE + "analytics.html#key=" + COUNTS_KEY, settle=2.5); time.sleep(1.5)
+        page = text_of(c, "body")
+        check("Do they come back?" in page and "retcode" in page and "1 of 2 (50%)" in page, "the dashboard shows it under Your own links")
+        check("Errors on players' phones" in page and "Test boom" in page, "and lists the errors")
+        shot(c, "r30-analytics")
+
 def round30_block():
     """Round 30 after the release (4 Dec 2026): Block beside Report (both stores ask apps where players interact for a way
     to block abusive users). Blocking hides each from the other: names, rooms, quizzes, calls, challenges; and neither can
@@ -4559,7 +4592,7 @@ def round30_block():
     check("gone" not in sql("select public.get_quiz('blkquiz001', 'blk0rahu')"), "  (and still there for Rahul himself)")
     check(sql("select public.unblock_player('blk0asha', '%s')" % key) == "t" and "Rahul" in sql("select public.get_quiz('blkquiz001', 'blk0asha')::text"), "unblocked: back")
 
-PARTS = {"round30_block": round30_block, "round30_terms": round30_terms, "round29": round29, "round28": round28, "round27_look": round27_look, "round27_modes": round27_modes, "round27_rush": round27_rush, "round27_more": round27_more, "round26_pics": round26_pics, "round26_game": round26_game, "round26_rush": round26_rush, "round26_places": round26_places, "round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "round21": round21, "round22": round22, "round23": round23, "round24": round24, "round25": round25, "round26": round26, "contrast": contrast, "every_count": every_count}
+PARTS = {"round30_ops": round30_ops, "round30_block": round30_block, "round30_terms": round30_terms, "round29": round29, "round28": round28, "round27_look": round27_look, "round27_modes": round27_modes, "round27_rush": round27_rush, "round27_more": round27_more, "round26_pics": round26_pics, "round26_game": round26_game, "round26_rush": round26_rush, "round26_places": round26_places, "round19": round19, "langs_party": langs_party, "round10": round10, "round9": round9, "subjects": subjects, "rush_run": rush_run, "langs_wide": langs_wide, "names_fit": names_fit, "room_rules": room_rules, "gear": gear, "rooms": rooms, "passphone": passphone, "langs": langs, "fire": fire, "worlds_quick": worlds_quick, "streak3": streak3, "names": names, "gameover": gameover, "bubble": bubble, "drag": drag, "streak": streak, "streak2": streak2, "nudge": nudge, "gone": gone, "reminders": reminders, "tabs": tabs, "ways": ways, "rush": rush, "settle": settle, "settle_alone": settle_alone, "knowme": knowme, "links": links, "account": account, "counts": counts, "database": database, "coach": coach, "history": history, "friendgames": friendgames, "round21": round21, "round22": round22, "round23": round23, "round24": round24, "round25": round25, "round26": round26, "contrast": contrast, "every_count": every_count}
 
 # ---- planted faults: each must make its part fail --------------------------------------
 

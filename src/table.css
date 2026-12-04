@@ -285,12 +285,12 @@
   .ru .ru-x-real.answered .ru-qzarea, .ru .ru-x-real.answered .ru-qzopts.grid { gap: 4px; }
   .ru .ru-x-real.answered > :is(.ru-qzq, .ru-qztime) { display: none; } /* read already: the verdict says it again */
   .ru .ru-x-real.answered .ru-qzarea { padding-top: 8px; }
-  .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.row { min-height: 30px; }
+  .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.row { min-height: 30px; padding-top: 4px; padding-bottom: 4px; } /* Round 30: a two-line name keeps air above and below */
   .ru .ru-x-real.answered .ru-qzarea .ru-qzref { display: none; } /* "Taller than X" was read; the tiles now show their numbers */
   .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.tile .v { font-size: 17px; -webkit-text-stroke-width: 4px; }
   .ru .ru-x-real.answered .ru-qzarea .ru-qzhero .val { font-size: 34px; line-height: 40px; -webkit-text-stroke-width: 5px; }
   .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.row .th { width: 24px; height: 24px; }
-  .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.row .nm { font-size: 13px; line-height: 1.1; }
+  .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.row .nm { font-size: 13px; line-height: 1.15; }
   .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.row .v { font-size: 18px; }
   .ru .ru-x-real.answered .ru-qzarea.order .ring { width: 24px; height: 24px; font-size: 15px; }
   .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.num { min-height: 0; padding-top: 4px; padding-bottom: 4px; }
@@ -299,3 +299,5 @@
 }
 /* Every end panel's pair on a 320 px phone: a long label ("Noch mal spielen") wraps inside its key instead of running out. */
 @container rankup (max-width: 359px) { .ru .ru-panel .ru-actions-pair .ru-btn { font-size: 15px; line-height: 1.1; white-space: normal; text-wrap: balance; } }
+/* Round 30 after: on a narrow photo the name wraps beside the number instead of under it (quiz.js sets the width) */
+.ru .ru-qzhero .nm.wrap { white-space: normal; overflow-wrap: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 14px; line-height: 17px; }

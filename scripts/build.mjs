@@ -292,7 +292,7 @@ fs.writeFileSync("sw.js", sw);
 
 // site/ holds only what players get, so the scripts, tests and notes stay private.
 fs.rmSync("site", { recursive: true, force: true });
-const extra = ["robots.txt", "sitemap.xml", "privacy.html", "terms.html", "delete.html", "credits.html", "fire.html", "reset.html"]
+const extra = ["robots.txt", "sitemap.xml", "privacy.html", "terms.html", "support.html", "delete.html", "credits.html", "fire.html", "reset.html"]
   .concat(fs.readdirSync("icons").filter((f) => f.endsWith(".png")).map((f) => "icons/" + f))
   .concat(fs.existsSync("splash") ? fs.readdirSync("splash").filter((f) => f.endsWith(".png")).map((f) => "splash/" + f) : [])
   .concat(fs.existsSync("og") ? fs.readdirSync("og").filter((f) => f.endsWith(".jpg")).map((f) => "og/" + f) : [])
