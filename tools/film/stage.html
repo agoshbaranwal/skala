@@ -77,7 +77,7 @@ window.render=function(t){
   c.innerHTML='<img id="logo" src="logo.png" style="transform:scale('+Math.min(1,lt/0.1)*sc+')"><div class="big" id="a">Skala</div><div class="sub" id="b">A daily trivia game</div>';
   show(document.getElementById('a'),s.a+BEAT,t);show(document.getElementById('b'),s.a+2*BEAT,t);
  } else if(s.k==='how'){
-  c.innerHTML='<div class="sub" id="a" style="margin:0">Made with</div><div class="mid" id="b" style="margin-top:14px">Claude Code</div><div class="chips"><div class="chip" id="c">4 weeks</div><div class="chip" id="d">14 languages</div><div class="chip" id="e">113 categories</div></div>';
+  c.innerHTML='<div class="sub" id="a" style="margin:0">One game, everywhere</div><div class="mid" id="b" style="margin-top:14px">Real facts</div><div class="chips"><div class="chip" id="c">6,742 cards</div><div class="chip" id="d">14 languages</div><div class="chip" id="e">113 categories</div></div>';
   ['a','b','c','d','e'].forEach((k,i)=>show(document.getElementById(k),s.a+Math.min(i,3)*BEAT*(i>1?0.75:1),t));
  } else {
   c.innerHTML='<img id="logo" src="logo.png"><div class="big">Skala</div><div class="sub">Free · No sign-up · A new game every day</div><div class="url" id="u">playskala.vercel.app</div><div class="small">Music: On the Ground by Kevin MacLeod (incompetech.com), CC BY 4.0</div>';
