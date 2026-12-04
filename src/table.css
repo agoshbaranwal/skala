@@ -281,9 +281,14 @@
   .ru .ru-x-real > .ru-qzq { height: 56px; }
   .ru .ru-x-real > .ru-qzq h1 { font-size: 26px; }
   .ru .ru-x-real > .ru-qztime { margin-bottom: 8px; }
-  .ru .ru-x-real.answered .ru-qzarea.lay-hero .ru-qzhero { display: none; } /* answered: the four answers (with the right one lit) matter more than the photo */
+  .ru .ru-x-real.answered .ru-qzarea.lay-hero .ru-qzhero { min-height: 0; } /* answered: the photo takes what the four answers leave */
   .ru .ru-x-real.answered .ru-qzarea, .ru .ru-x-real.answered .ru-qzopts.grid { gap: 4px; }
-  .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.row { min-height: 0; }
+  .ru .ru-x-real.answered > :is(.ru-qzq, .ru-qztime) { display: none; } /* read already: the verdict says it again */
+  .ru .ru-x-real.answered .ru-qzarea { padding-top: 8px; }
+  .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.row { min-height: 30px; }
+  .ru .ru-x-real.answered .ru-qzarea .ru-qzref { display: none; } /* "Taller than X" was read; the tiles now show their numbers */
+  .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.tile .v { font-size: 17px; -webkit-text-stroke-width: 4px; }
+  .ru .ru-x-real.answered .ru-qzarea .ru-qzhero .val { font-size: 34px; line-height: 40px; -webkit-text-stroke-width: 5px; }
   .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.row .th { width: 24px; height: 24px; }
   .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.row .nm { font-size: 13px; line-height: 1.1; }
   .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.row .v { font-size: 18px; }
@@ -292,3 +297,5 @@
   .ru .ru-x-real.answered .ru-qzarea .ru-qzopt.num .who { display: none; } /* the sheet names the one you picked */
   .ru .ru-x-real > .ru-qzsheet .fa { font-size: 14px; line-height: 18px; }
 }
+/* Every end panel's pair on a 320 px phone: a long label ("Noch mal spielen") wraps inside its key instead of running out. */
+@container rankup (max-width: 359px) { .ru .ru-panel .ru-actions-pair .ru-btn { font-size: 15px; line-height: 1.1; white-space: normal; text-wrap: balance; } }
