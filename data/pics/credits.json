@@ -2771,6 +2771,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Satyajit_Ray_in_New_York_(cropped).jpg"
  },
+ "birthdays-30": {
+  "file": "David_Attenborough_in_2025.jpg",
+  "author": "https://www.flickr.com/photos/ukgov/",
+  "licence": "OGL 3",
+  "licenceUrl": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3",
+  "page": "https://commons.wikimedia.org/wiki/File:David_Attenborough_in_2025.jpg"
+ },
  "birthdays-31": {
   "file": "Gabriel_Garcia_Marquez.jpg",
   "author": "Jose Lara",
@@ -19880,11 +19887,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg"
  },
  "followers-10": {
-  "file": "Santiagobernabeupanoramav45.JPG",
-  "author": "لا روسا",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Santiagobernabeupanoramav45.JPG"
+  "file": "Estadio_Santiago_Bernabéu_39.jpg",
+  "author": "Luis García (Zaqarbal)",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernab%C3%A9u_39.jpg"
  },
  "followers-100": {
   "file": "TenaciousDO2160623_(38_of_62)_Jack_Black.jpg",
@@ -20075,6 +20082,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Indian_actor_Amitabh_Bachchan.jpg"
  },
+ "followers-135": {
+  "file": "Allianz_Arena_Exterior_Detail.JPG",
+  "author": "Martin Falbisoner",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Allianz_Arena_Exterior_Detail.JPG"
+ },
  "followers-136": {
   "file": "Erling_Haaland_Morocco_v_Norway_7_June_2026-51.jpg",
   "author": "Bryan Berlin",
@@ -20110,12 +20124,26 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Champions_league_cup_Milano_San_Siro_museum.jpg"
  },
+ "followers-140": {
+  "file": "POÄNG_in_“Knisa_Beige”_(45144076894).jpg",
+  "author": "Paulo O from Halifax, Canada",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PO%C3%84NG_in_%E2%80%9CKnisa_Beige%E2%80%9D_(45144076894).jpg"
+ },
  "followers-15": {
   "file": "Apollo_11_Lunar_Lander_-_5927_NASA.jpg",
   "author": "Neil Armstrong",
   "licence": "Public domain",
   "licenceUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Apollo_11_Lunar_Lander_-_5927_NASA.jpg"
+ },
+ "followers-22": {
+  "file": "Zara-salesdesk.jpg",
+  "author": "nl:User:EuroJohn / en:User:EuroJohn",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Zara-salesdesk.jpg"
  },
  "followers-30": {
   "file": "Hugh_Jackman_Is_This_Thing_On-68_(cropped).jpg",
@@ -24036,6 +24064,13 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_(cropped).jpg"
+ },
+ "intlgoals-15": {
+  "file": "Luis_Suárez_NE_Revolution_Inter_Miami_7.9.25-053_(cropped).jpg",
+  "author": "Bryan Berlin",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Luis_Su%C3%A1rez_NE_Revolution_Inter_Miami_7.9.25-053_(cropped).jpg"
  },
  "intlgoals-16": {
   "file": "Erling_Haaland_Morocco_v_Norway_7_June_2026-51.jpg",
@@ -45996,6 +46031,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Ajey_Nagar_2022.jpg"
  },
+ "ytsubs-116": {
+  "file": "ICC_Men's_T20_World_Cup_Trophy_at_COA_-_BugWarp_(20)_(cropped).jpg",
+  "author": "BugWarp",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:ICC_Men%27s_T20_World_Cup_Trophy_at_COA_-_BugWarp_(20)_(cropped).jpg"
+ },
  "ytsubs-117": {
   "file": "Olympiastadion,_Múnich,_Alemania_2012-04-28,_DD_06.JPG",
   "author": "Diego Delso",
@@ -46011,11 +46053,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:GoldInvinciblesTrophy.jpg"
  },
  "ytsubs-119": {
-  "file": "Allianz_Arena_zu_verschiedenen_Zeiten.jpg",
-  "author": "Richard Bartz, Munich aka Makro Freak , Composition Niabot",
-  "licence": "CC BY-SA 2.5",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
-  "page": "https://commons.wikimedia.org/wiki/File:Allianz_Arena_zu_verschiedenen_Zeiten.jpg"
+  "file": "Allianz_Arena_Exterior_Detail.JPG",
+  "author": "Martin Falbisoner",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Allianz_Arena_Exterior_Detail.JPG"
  },
  "ytsubs-18": {
   "file": "KondZilla_(52864335157)_(cropped).jpg",
@@ -46227,6 +46269,13 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Home_of_FIFA_-_front.jpg"
  },
+ "ytsubs-89": {
+  "file": "Camp_Nou_des_de_l'helicòpter.jpg",
+  "author": "Jo",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Camp_Nou_des_de_l%27helic%C3%B2pter.jpg"
+ },
  "ytsubs-9": {
   "file": "Blackpink_Born_Pink_Tour_LA_01.jpg",
   "author": "@aanglerrr (aang)",
@@ -46240,6 +46289,13 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Dua_Lipa-69798_(cropped).jpg"
+ },
+ "ytsubs-91": {
+  "file": "Estadio_Santiago_Bernabéu_39.jpg",
+  "author": "Luis García (Zaqarbal)",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernab%C3%A9u_39.jpg"
  },
  "ytsubs-92": {
   "file": "MadonnaO2171023_(97_of_133)_(53269593787)_(cropped).jpg",
