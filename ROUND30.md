@@ -92,7 +92,22 @@ Release as usual: 13 languages + second read, full checks, deploy, live check, t
   and final.py names, round9 and round26_pics 83/0. **The planted-mistakes check was skipped this round at his
   request** (stopped with SIGINT partway, src/ restored clean; every fault it reached was caught); the last full count
   is Round 29's 228/228.
-- [ ] Release, live check, memory (below)
+- [x] **LIVE 4 Dec 2026** (main 6f996697, pushed; `rankup.js?v=1294f098a0` on playskala.vercel.app and
+  triviw.vercel.app; no database change this round). Live check ALL GOOD (regions and units for Berlin, Kolkata and New
+  York, pictures, Rush in dark mode, 6,560 credits shown, console clean); terms.html, privacy.html and the new
+  description served; German "Nutzungsbedingungen" in the live language file.
+- [x] LAUNCH.md Parts 1, 2 and 5 rows (1.4, 1.9, 1.11, 1.13, 2.1, 2.4, 2.7, 2.10, 5.1-5.3); memory.
+
+## Part 5 (after the release, 4 Dec)
+- The Claude Doc **Skala launch pack**: https://claude.ai/artifact/8W58vxB29kx8VL3KSNvv4w (three LinkedIn versions with
+  first comments, codes and posting times; 12 follow-up posts; the build video's shots and cut; every channel, India
+  first; a six-week calendar from Mon 7 Dec; what to measure; what to check before posting). It replaces the Round 10
+  pack and docs/LAUNCH-KIT.md (marked superseded). Nothing was posted anywhere.
+- docs/launch/round30/: two Rush runs in Film mode, 1080x1920, 30 fps (Height 22.7 s, Indian cities 27.2 s; mp4 not in
+  git), recorded headless with the page's clock slowed to a quarter so each frame is caught, encoded on this Mac with
+  AVFoundation; and two before/after pictures (day 1, the first commit run as it was, next to 4 Dec).
+- Owed to him: the build video (his screen), his picks (photos of real people, filing the name in India), real scores
+  and numbers in the drafts.
 
 ## His brief, line by line, against the real screens (4 Dec)
 | His words | What is on screen now | Evidence |

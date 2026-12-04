@@ -31,7 +31,7 @@ list from his 27 Nov review is ROUND28.md.
 | 1.10 | Plays smoothly on a cheap Android phone and an older iPhone | Open: never tried on a real phone |
 | 1.11 | Every number checked against its source, stale ones refreshed (followers, net worth, prices, streams, population) | Done in Round 30 (28 Nov): the two categories not re-read since Round 26 refreshed (Football clubs on Instagram to Nov 2026, Population to UN mid-2025) with the date in their scope line; IPL prices in lakh and crore; one figure per animal across categories; UK cricket ratings. Monthly from now on (Part 6) |
 | 1.12 | Translations read by a native speaker per language (beyond the AI second reader) | His (ask a friend per language) |
-| 1.13 | Automatic checks green: main suite, phone suite, planted mistakes, unit tests, live check | Done for Round 27; rerun each round |
+| 1.13 | Automatic checks green: main suite, phone suite, planted mistakes, unit tests, live check | Done for Round 30 (4 Dec): main 2,687/0, phone 2,404/0, unit 130/130, live check all good; planted mistakes skipped this round at his request (last full count 228/228, Round 29); rerun each round |
 
 ## Part 2. Legal and policies
 
