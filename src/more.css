@@ -907,3 +907,7 @@ html:not([lang="en"]) .ru-case-item .nm { hyphens: auto; overflow-wrap: anywhere
 .ru-safety { display: flex; justify-content: center; gap: 28px; margin: 18px auto 4px; }
 .ru-safety .ru-report { display: inline-block; margin: 0; }
 .ru-blockedlist .ru-row { justify-content: space-between; }
+/* Round 30 after: on Rush cards in Japanese and Chinese, Latin text (English descriptions of categories not yet
+   translated) is set in Inter, as in English, not the wider Rubik, so it fits the card's three lines. */
+html[lang="ja"] .ru-x-tot .ru-x-plate small { font-family: "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif; }
+html[lang^="zh"] .ru-x-tot .ru-x-plate small { font-family: "Inter", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; }
