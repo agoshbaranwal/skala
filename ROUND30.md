@@ -72,7 +72,14 @@ Release as usual: 13 languages + second read, full checks, deploy, live check, t
 - [x] Part 2.7 trademark research (research_notes/Round 30/trademark_skala.md)
 - [x] Part 2.10 terms.html written; privacy.html re-checked (three ways, favourites, challenge inbox); sitemap, store
   listing
-- [x] Part 2.4 photos memo (research_notes/Round 30/photos_of_people.md); his pick pending
+- [x] Part 2.4 photos memo (research_notes/Round 30/photos_of_people.md). **His pick (4 Dec): keep the photos; the
+  guardrail goes in the Terms, "nothing like report on every card"; people can write through the help or contact
+  section.** terms.html (4 Dec): a line in In short, takedown through Send feedback in Settings or by email within 48
+  hours (section 3), and a photo of a well-known person only next to a fact about them, never to sell, never edited
+  beyond cropping, never made with AI (section 5). There is no accept step for the Terms in the game, and none was
+  added (no friction). Still policy, not code: no real faces in the icon, store pictures, ads or share pictures.
+- [x] Trademark: his question "Do I need to register before launching on Play Store?" Answer: no (Play doesn't ask for a
+  registration); filing stays his choice.
 - [x] Settings links Terms of Use (3094a8f5), in 13 languages since 4ef53497
 - [x] Content: refresh (clubs 39/39 to Nov 2026, population 46/72 to UN mid-2025), duplicates, UK cricket ratings, IPL in lakh (4fa9f68d)
 - [x] Design: one icon button, one section label, one selected style, one field; owed UI items; every screen at 320/390/
