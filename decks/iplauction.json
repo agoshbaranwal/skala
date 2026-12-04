@@ -52,7 +52,7 @@
   {
    "id": "iplauction-3",
    "label": "Cameron Green",
-   "detail": "Australian all-rounder sold to Kolkata, 2026 auction",
+   "detail": "Australian all-rounder sold to Kolkata, 2026",
    "value": 252000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2026_Indian_Premier_League_personnel_changes&oldid=1375677829",
    "known": 2,
@@ -66,7 +66,7 @@
   {
    "id": "iplauction-4",
    "label": "Mitchell Starc",
-   "detail": "Australian left-arm quick sold to Kolkata, 2024 auction",
+   "detail": "Australian left-arm quick sold to Kolkata, 2024",
    "value": 247500000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2024_Indian_Premier_League_personnel_changes&oldid=1376892980",
    "known": 1,
@@ -80,7 +80,7 @@
   {
    "id": "iplauction-5",
    "label": "Venkatesh Iyer",
-   "detail": "Indian all-rounder bought back by Kolkata, 2025 auction",
+   "detail": "Indian all-rounder bought back by Kolkata, 2025",
    "value": 237500000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2025_Indian_Premier_League_personnel_changes&oldid=1375677821",
    "known": 2,
@@ -152,7 +152,7 @@
   {
    "id": "iplauction-11",
    "label": "Jos Buttler",
-   "detail": "English wicketkeeper sold to Gujarat, 2025 auction",
+   "detail": "English wicketkeeper sold to Gujarat, 2025",
    "value": 157500000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2025_Indian_Premier_League_personnel_changes&oldid=1375677821",
    "known": 1,
@@ -167,7 +167,7 @@
   {
    "id": "iplauction-12",
    "label": "Glenn Maxwell",
-   "detail": "Australian all-rounder sold to Bengaluru, 2021 auction",
+   "detail": "Australian all-rounder sold to Bengaluru, 2021",
    "value": 142500000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2021_Indian_Premier_League_personnel_changes&oldid=1366358247",
    "known": 1,
@@ -257,7 +257,7 @@
   {
    "id": "iplauction-21",
    "label": "Kyle Jamieson",
-   "detail": "New Zealand fast bowler sold to Bengaluru, 2021 auction",
+   "detail": "New Zealand fast bowler sold to Bengaluru, 2021",
    "value": 150000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2021_Indian_Premier_League_personnel_changes&oldid=1366358247",
    "known": 3,
@@ -331,7 +331,7 @@
   {
    "id": "iplauction-31",
    "label": "Gerald Coetzee",
-   "detail": "South African fast bowler sold to Mumbai, 2024 auction",
+   "detail": "South African fast bowler sold to Mumbai, 2024",
    "value": 50000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2024_Indian_Premier_League_personnel_changes&oldid=1376892980",
    "known": 3,
@@ -361,7 +361,7 @@
   {
    "id": "iplauction-33",
    "label": "Dewald Brevis",
-   "detail": "South African teen batter sold to Mumbai, 2022 auction",
+   "detail": "South African teen batter sold to Mumbai, 2022",
    "value": 30000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2022_Indian_Premier_League_personnel_changes&oldid=1308471884",
    "known": 2,
@@ -376,7 +376,7 @@
   {
    "id": "iplauction-34",
    "label": "Yashasvi Jaiswal",
-   "detail": "Uncapped Indian opener sold to Rajasthan, 2020 auction",
+   "detail": "Uncapped Indian opener sold to Rajasthan, 2020",
    "value": 24000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2020_Indian_Premier_League_personnel_changes&oldid=1382874492",
    "known": 1,
@@ -391,7 +391,7 @@
   {
    "id": "iplauction-35",
    "label": "Shubman Gill",
-   "detail": "Uncapped Indian batter sold to Kolkata, 2018 auction",
+   "detail": "Uncapped Indian batter sold to Kolkata, 2018",
    "value": 18000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2018_Indian_Premier_League_personnel_changes&oldid=1376699707",
    "known": 1,
@@ -406,7 +406,7 @@
   {
    "id": "iplauction-36",
    "label": "Vaibhav Sooryavanshi",
-   "detail": "Uncapped Indian batter sold to Rajasthan, 2025 auction",
+   "detail": "Uncapped Indian batter sold to Rajasthan, 2025",
    "value": 11000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2025_Indian_Premier_League_personnel_changes&oldid=1375677821",
    "known": 1,
@@ -420,7 +420,7 @@
   {
    "id": "iplauction-37",
    "label": "Rinku Singh",
-   "detail": "Uncapped Indian batter sold to Kolkata, 2018 auction",
+   "detail": "Uncapped Indian batter sold to Kolkata, 2018",
    "value": 8000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2018_Indian_Premier_League_personnel_changes&oldid=1376699707",
    "known": 1,
@@ -435,7 +435,7 @@
   {
    "id": "iplauction-43",
    "label": "Shashank Singh",
-   "detail": "Indian batting all-rounder sold to Rajasthan, 2019 auction",
+   "detail": "Indian batting all-rounder sold to Rajasthan, 2019",
    "value": 3000000,
    "known": 2,
    "kr": {
@@ -450,7 +450,7 @@
   {
    "id": "iplauction-39",
    "label": "Hardik Pandya",
-   "detail": "Uncapped Indian all-rounder sold to Mumbai, 2015 auction",
+   "detail": "Uncapped Indian all-rounder sold to Mumbai, 2015",
    "value": 1000000,
    "source": "https://en.wikipedia.org/w/index.php?title=List_of_2015_Indian_Premier_League_personnel_changes&oldid=1308750509",
    "known": 1,
@@ -465,7 +465,7 @@
   {
    "id": "iplauction-44",
    "label": "Ishan Kishan",
-   "detail": "Indian wicketkeeper bought back by Mumbai, 2022 auction",
+   "detail": "Indian wicketkeeper bought back by Mumbai, 2022",
    "value": 152500000,
    "known": 1,
    "kr": {
@@ -540,7 +540,7 @@
   {
    "id": "iplauction-49",
    "label": "Shikhar Dhawan",
-   "detail": "Indian opening batter sold to Punjab, 2022 auction",
+   "detail": "Indian opening batter sold to Punjab, 2022",
    "value": 82500000,
    "known": 1,
    "kr": {
@@ -584,7 +584,7 @@
   {
    "id": "iplauction-52",
    "label": "Krunal Pandya",
-   "detail": "Indian all-rounder bought back by Mumbai, 2018 auction",
+   "detail": "Indian all-rounder bought back by Mumbai, 2018",
    "value": 88000000,
    "known": 2,
    "kr": {
@@ -613,7 +613,7 @@
   {
    "id": "iplauction-55",
    "label": "Chris Lynn",
-   "detail": "Australian opener bought back by Kolkata, 2018 auction",
+   "detail": "Australian opener bought back by Kolkata, 2018",
    "value": 96000000,
    "known": 3,
    "kr": {

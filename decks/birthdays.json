@@ -26,7 +26,7 @@
   {
    "id": "birthdays-2",
    "label": "Michelangelo",
-   "detail": "Sculptor of David and painter of a famous chapel ceiling",
+   "detail": "Sculptor of David, painter of a famous chapel ceiling",
    "value": 1475,
    "source": "https://en.wikipedia.org/wiki/Michelangelo",
    "known": 1,
@@ -460,7 +460,7 @@
   {
    "id": "birthdays-34",
    "label": "Desmond Tutu",
-   "detail": "South African archbishop and Nobel Peace Prize winner",
+   "detail": "South African archbishop, Nobel Peace Prize winner",
    "value": 1931,
    "source": "https://en.wikipedia.org/wiki/Desmond_Tutu",
    "known": 3,

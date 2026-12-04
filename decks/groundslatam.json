@@ -22,7 +22,7 @@
   {
    "id": "groundslatam-1",
    "label": "Estadio Azteca",
-   "detail": "Home of Club América and Mexico's national team",
+   "detail": "Home of Club América and the Mexico team",
    "value": 87523,
    "known": 1,
    "kr": {
@@ -438,7 +438,7 @@
   {
    "id": "groundslatam-27",
    "label": "Estadio José Antonio Anzoátegui",
-   "detail": "Deportivo Anzoátegui's ground, Puerto La Cruz",
+   "detail": "Deportivo Anzoátegui's ground, Venezuela",
    "value": 37485,
    "known": 3,
    "kr": {

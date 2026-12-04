@@ -170,7 +170,7 @@
   {
    "id": "pricesit-r28-12",
    "label": "Tommaso Muzzi pandoro",
-   "detail": "Verona's star-shaped Christmas cake, Muzzi's classic",
+   "detail": "Verona's star-shaped Christmas cake, by Muzzi",
    "value": 13.5,
    "known": 3,
    "kr": {
@@ -203,7 +203,7 @@
   {
    "id": "pricesit-r28-7",
    "label": "Royal Museums of Turin",
-   "detail": "The Savoy royal palace and its collections, one adult",
+   "detail": "Savoy royal palace and collections, one adult",
    "value": 15,
    "known": 3,
    "kr": {
@@ -318,7 +318,7 @@
   {
    "id": "pricesit-r28-10",
    "label": "Ferrari Museum, Maranello",
-   "detail": "The carmaker's museum by its factory, winter season",
+   "detail": "Carmaker's museum by its factory, in winter",
    "value": 27,
    "known": 2,
    "kr": {

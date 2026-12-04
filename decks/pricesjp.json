@@ -104,7 +104,7 @@
   {
    "id": "pricesjp-r28-5",
    "label": "Lawson Premium Roll Cake",
-   "detail": "Lawson's own cream-filled sponge roll, eaten with a spoon",
+   "detail": "Lawson's cream-filled sponge roll, eaten with a spoon",
    "value": 214,
    "known": 3,
    "kr": {
@@ -121,7 +121,7 @@
   {
    "id": "pricesjp-6",
    "label": "Famichiki",
-   "detail": "FamilyMart's boneless fried chicken from the counter",
+   "detail": "FamilyMart's boneless counter fried chicken",
    "value": 248,
    "known": 1,
    "kr": {
@@ -318,7 +318,7 @@
   {
    "id": "pricesjp-r28-11",
    "label": "Shiroi Koibito",
-   "detail": "Ishiya's white-chocolate biscuits from Hokkaido, box of 9",
+   "detail": "Hokkaido white-chocolate biscuits, box of 9",
    "value": 864,
    "known": 2,
    "kr": {
@@ -385,7 +385,7 @@
   {
    "id": "pricesjp-17",
    "label": "Nijo Castle ticket",
-   "detail": "One adult, the grounds and Ninomaru Palace in Kyoto",
+   "detail": "One adult, grounds and Ninomaru Palace, Kyoto",
    "value": 1300,
    "known": 1,
    "kr": {
@@ -484,7 +484,7 @@
   {
    "id": "pricesjp-r28-17",
    "label": "Rice, 5 kg bag",
-   "detail": "A bag of rice, average across Japan's supermarkets",
+   "detail": "Average across Japan's supermarkets",
    "value": 2747,
    "known": 1,
    "kr": {

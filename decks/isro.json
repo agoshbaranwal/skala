@@ -19,7 +19,7 @@
   {
    "id": "isro-1",
    "label": "First rocket from Thumba",
-   "detail": "American-made sounding rocket fired near Thiruvananthapuram",
+   "detail": "US-made sounding rocket fired near Thiruvananthapuram",
    "value": 1963,
    "known": 1,
    "kr": {
@@ -372,7 +372,7 @@
   {
    "id": "isro-32",
    "label": "Chandrayaan-3",
-   "detail": "Third Moon mission, with the Vikram lander and Pragyan rover",
+   "detail": "Third Moon mission: Vikram lander, Pragyan rover",
    "value": 2023,
    "known": 1,
    "kr": {

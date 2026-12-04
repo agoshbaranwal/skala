@@ -67,7 +67,7 @@
     {
       "id": "tallin-4",
       "label": "Canopy at India Gate",
-      "detail": "Domed pavilion east of the arch, now home to Netaji's statue",
+      "detail": "Domed pavilion by the arch, now with Netaji's statue",
       "value": 22,
       "known": 2,
       "kr": {
@@ -98,7 +98,7 @@
     {
       "id": "tallin-6",
       "label": "Jantar Mantar sundial, Jaipur",
-      "detail": "Vrihat Samrat Yantra, the observatory's huge sundial",
+      "detail": "The observatory's Vrihat Samrat Yantra",
       "value": 27,
       "known": 1,
       "kr": {
@@ -144,7 +144,7 @@
     {
       "id": "tallin-9",
       "label": "Statue of Prosperity",
-      "detail": "Bronze statue of Kempegowda, founder of Bengaluru",
+      "detail": "Bronze statue of Kempegowda, Bengaluru's founder",
       "value": 33,
       "known": 3,
       "kr": {
@@ -431,7 +431,7 @@
     {
       "id": "tallin-28",
       "label": "Indira Sagar Dam",
-      "detail": "Concrete gravity dam on the Narmada, Madhya Pradesh",
+      "detail": "Concrete dam on the Narmada, Madhya Pradesh",
       "value": 92,
       "known": 3,
       "kr": {
@@ -826,7 +826,7 @@
     {
       "id": "tallin-54",
       "label": "Seven Sisters Falls",
-      "detail": "Wide segmented waterfall in Meghalaya's Khasi Hills",
+      "detail": "Segmented falls in Meghalaya's Khasi Hills",
       "value": 315,
       "known": 2,
       "kr": {

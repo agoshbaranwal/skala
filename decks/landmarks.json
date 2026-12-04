@@ -696,7 +696,7 @@
   {
    "id": "landmarks-48",
    "label": "Beijing National Stadium",
-   "detail": "Steel-latticed stadium in Beijing, nicknamed the Bird's Nest",
+   "detail": "Beijing's steel-lattice stadium, the Bird's Nest",
    "value": 2008,
    "source": "https://en.wikipedia.org/wiki/Beijing_National_Stadium",
    "known": 2,
@@ -965,7 +965,7 @@
   {
    "id": "landmarks-68",
    "label": "Independence Hall",
-   "detail": "Philadelphia hall where the US Declaration was signed",
+   "detail": "Philadelphia hall of the US Declaration",
    "value": 1753,
    "source": "https://en.wikipedia.org/wiki/Independence_Hall",
    "known": 3,

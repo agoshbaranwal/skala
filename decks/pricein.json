@@ -608,7 +608,7 @@
     {
       "id": "pricein-r28-35",
       "label": "Hero Splendor Plus",
-      "detail": "Commuter motorbike, base version, ex-showroom Delhi",
+      "detail": "Commuter bike, base version, ex-showroom Delhi",
       "value": 78912,
       "known": 1,
       "kr": {
@@ -688,7 +688,7 @@
     {
       "id": "pricein-r28-39",
       "label": "Maruti Suzuki Alto K10",
-      "detail": "Small petrol hatchback, base version, ex-showroom",
+      "detail": "Small petrol car, base version, ex-showroom",
       "value": 370000,
       "known": 1,
       "kr": {
@@ -832,7 +832,7 @@
     {
       "id": "pricein-r28-48",
       "label": "Mercedes-Benz S-Class",
-      "detail": "Mercedes-Benz's big saloon, base version, ex-showroom",
+      "detail": "Mercedes' big saloon, base model, ex-showroom",
       "value": 22000000,
       "known": 2,
       "kr": {

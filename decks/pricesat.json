@@ -36,7 +36,7 @@
   {
    "id": "pricesat-r28-19",
    "label": "Marillenkrapfen",
-   "detail": "One apricot-jam doughnut from Hofer's in-store bakery",
+   "detail": "Apricot-jam doughnut, Hofer's in-store bakery",
    "value": 0.69,
    "known": 1,
    "kr": {
@@ -128,7 +128,7 @@
   {
    "id": "pricesat-r28-2",
    "label": "St. Stephen's south tower",
-   "detail": "One adult, climbing the stairs of Vienna's cathedral tower",
+   "detail": "One adult, up the stairs of Vienna's cathedral tower",
    "value": 8,
    "known": 1,
    "kr": {
@@ -176,7 +176,7 @@
   {
    "id": "pricesat-r28-5",
    "label": "DomQuartier Salzburg",
-   "detail": "One adult, the cathedral and prince-archbishops' rooms",
+   "detail": "One adult, cathedral and prince-archbishops' rooms",
    "value": 15,
    "known": 3,
    "kr": {
@@ -208,7 +208,7 @@
   {
    "id": "pricesat-r28-7",
    "label": "Pyramidenkogel tower",
-   "detail": "One adult, the wooden lookout tower above Lake Wörth",
+   "detail": "One adult, wooden lookout tower above Lake Wörth",
    "value": 17,
    "known": 3,
    "kr": {
@@ -663,7 +663,7 @@
   {
    "id": "pricesat-46",
    "label": "Best seat, New Year's Concert",
-   "detail": "Top ticket for the Vienna Philharmonic's big concert",
+   "detail": "Top ticket, Vienna Philharmonic's big concert",
    "value": 1320,
    "known": 2,
    "kr": {

@@ -370,7 +370,7 @@
   {
    "id": "citiesjp-23",
    "label": "Himeji",
-   "detail": "Hyogo city with a white UNESCO World Heritage castle",
+   "detail": "Hyogo city with a white UNESCO-listed castle",
    "value": 530495,
    "known": 1,
    "kr": {
@@ -466,7 +466,7 @@
   {
    "id": "citiesjp-29",
    "label": "Takamatsu",
-   "detail": "Shikoku port, gateway to the Seto Inland Sea art islands",
+   "detail": "Shikoku port for the Seto Inland Sea art islands",
    "value": 417496,
    "known": 1,
    "kr": {
@@ -770,7 +770,7 @@
   {
    "id": "citiesjp-48",
    "label": "Nikko",
-   "detail": "Tochigi mountain town with Kegon Falls and Lake Chūzenji",
+   "detail": "Tochigi town with Kegon Falls and Lake Chūzenji",
    "value": 77661,
    "known": 1,
    "kr": {

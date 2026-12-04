@@ -60,7 +60,7 @@
   {
    "id": "olympics-4",
    "label": "Germany",
-   "detail": "European country; East and West Germany count separately",
+   "detail": "East and West Germany count separately",
    "value": 980,
    "source": "https://en.wikipedia.org/w/index.php?title=All-time_Olympic_Games_medal_table&oldid=1382981545",
    "known": 1,
@@ -870,7 +870,7 @@
   {
    "id": "olympics-58",
    "label": "Chile",
-   "detail": "Long, thin country down South America's west coast",
+   "detail": "Long, thin country on South America's west coast",
    "value": 15,
    "source": "https://en.wikipedia.org/w/index.php?title=All-time_Olympic_Games_medal_table&oldid=1382981545",
    "known": 2,

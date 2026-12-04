@@ -68,7 +68,7 @@
   {
    "id": "pricesch-r28-24",
    "label": "Kägi fret minis",
-   "detail": "Chocolate-coated wafers from Toggenburg, a small bag",
+   "detail": "Chocolate wafers from Toggenburg, a small bag",
    "value": 3.95,
    "known": 1,
    "kr": {
@@ -116,7 +116,7 @@
   {
    "id": "pricesch-r28-25",
    "label": "Cappuccino in a café",
-   "detail": "One cappuccino in a café in German-speaking Switzerland",
+   "detail": "A cappuccino in German-speaking Switzerland",
    "value": 5.37,
    "known": 1,
    "kr": {
@@ -132,7 +132,7 @@
   {
    "id": "pricesch-r28-4",
    "label": "Big Mac",
-   "detail": "McDonald's signature burger, bought in Switzerland",
+   "detail": "McDonald's signature burger, in Switzerland",
    "value": 7.3,
    "known": 1,
    "kr": {
@@ -162,7 +162,7 @@
   {
    "id": "pricesch-r28-26",
    "label": "Fondue moitié-moitié",
-   "detail": "Ready-to-melt Gruyère and Vacherin cheese mix, 800 g",
+   "detail": "Ready-to-melt Gruyère and Vacherin mix, 800 g",
    "value": 11.49,
    "known": 1,
    "kr": {
@@ -534,7 +534,7 @@
   {
    "id": "pricesch-r28-17",
    "label": "Glacier Express ride",
-   "detail": "2nd class from Zermatt to St. Moritz, seat booking extra",
+   "detail": "2nd class, Zermatt to St. Moritz, seat booking extra",
    "value": 166,
    "known": 1,
    "kr": {

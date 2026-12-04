@@ -886,7 +886,7 @@
   {
    "id": "rivers-77",
    "label": "Elbe",
-   "detail": "Flows through Dresden and Hamburg to the North Sea",
+   "detail": "Flows past Dresden and Hamburg to the North Sea",
    "value": 1094,
    "source": "https://en.wikipedia.org/wiki/Elbe",
    "known": 2,

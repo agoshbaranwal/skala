@@ -103,7 +103,7 @@
   {
    "id": "pricesfr-r28-4",
    "label": "Angelina's Mont-Blanc",
-   "detail": "Chestnut-cream meringue pastry from the Paris tea room",
+   "detail": "Chestnut-cream meringue pastry, Paris tea room",
    "value": 8.2,
    "known": 3,
    "kr": {
@@ -252,7 +252,7 @@
   {
    "id": "pricesfr-r28-9",
    "label": "Duralex Picardie glasses",
-   "detail": "Six of the tough tumblers found in every school canteen",
+   "detail": "Six of the tough school-canteen tumblers",
    "value": 18.4,
    "known": 2,
    "kr": {
@@ -568,7 +568,7 @@
   {
    "id": "pricesfr-r28-24",
    "label": "Aigle Parcours boots",
-   "detail": "The rubber wellington boots from the French maker",
+   "detail": "Rubber wellington boots from the French maker",
    "value": 170,
    "known": 2,
    "kr": {

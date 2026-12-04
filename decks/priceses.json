@@ -212,7 +212,7 @@
     {
       "id": "priceses-r28-14",
       "label": "Chorizo ibérico",
-      "detail": "A cured paprika sausage from Mercadona, one piece",
+      "detail": "Paprika sausage from Mercadona, one piece",
       "value": 2.5,
       "known": 2,
       "kr": {
@@ -244,7 +244,7 @@
     {
       "id": "priceses-3",
       "label": "Barcelona metro single ticket",
-      "detail": "One trip on the metro, a city bus or the Montjuïc funicular",
+      "detail": "One trip by metro, city bus or Montjuïc funicular",
       "value": 2.9,
       "known": 1,
       "kr": {
@@ -462,7 +462,7 @@
     {
       "id": "priceses-23",
       "label": "Royal Palace and royal kitchen",
-      "detail": "Joint entry to Madrid's Royal Palace and its kitchen",
+      "detail": "Joint entry to Madrid's Royal Palace and kitchen",
       "value": 24,
       "known": 3,
       "kr": {
@@ -508,7 +508,7 @@
     {
       "id": "priceses-r28-27",
       "label": "Bernabéu stadium tour",
-      "detail": "Real Madrid's stadium and museum, at the ticket office",
+      "detail": "Real Madrid's stadium and museum, at the gate",
       "value": 40,
       "known": 2,
       "kr": {
