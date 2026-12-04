@@ -1,8 +1,8 @@
 # LinkedIn: the plain share (4 Dec 2026)
 
-Video: skala-teaser-4x5.mp4 (1080x1350, 20.5 s, the app's own fonts, cuts on the beat of the music; not in git, kept in this
+Video: skala-teaser-4x5.mp4 (1080x1350, 17 s, the app's fonts and colours, cuts on the beat of the music sped up 1.2x to 126.6 BPM; not in git, kept in this
 folder). Music: "On the Ground" by Kevin MacLeod (incompetech.com), CC BY 4.0: the credit is on the end card and must
-also go in the post (last line below). Rebuild: tools/film/stage.html + stage.py, enc, mux (105.5 BPM, first beat 0.197 s).
+also go in the post (last line below). Rebuild: tools/film/stage.html + stage.py, enc, mux (tools/film/stretch 1.2: 126.6 BPM, first beat 0.2815 s; Rush recorded at 390x844 with rec_phone.py).
 Upload the video natively and paste the text below. Code: lipost8.
 
 ---
