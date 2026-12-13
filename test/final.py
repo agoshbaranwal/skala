@@ -23,7 +23,7 @@ import cdp as _cdp
 _cdp.INIT_SCRIPT = "try { delete Document.prototype.startViewTransition; } catch (e) {}"
 # Round 30 (4 Dec 2026): the Terms of Use are accepted once (src/more.js termsAsk); every page these browsers open starts
 # with them accepted, unless the tab says noTerms (final.py round30_terms tests the sheet itself).
-TERMS_SEED = "; try { if (!sessionStorage.getItem('noTerms') && localStorage.getItem('rankup:rankup:terms') === null) localStorage.setItem('rankup:rankup:terms', '\"2026-12-04\"'); if (!sessionStorage.getItem('noTour') && localStorage.getItem('rankup:rankup:coach:modes') === null) localStorage.setItem('rankup:rankup:coach:modes', 'true'); } catch (e) {}"
+TERMS_SEED = "; try { if (!sessionStorage.getItem('noTerms') && localStorage.getItem('rankup:rankup:terms') === null) localStorage.setItem('rankup:rankup:terms', '\"2026-12-04\"'); if (!sessionStorage.getItem('noTour') && localStorage.getItem('rankup:rankup:coach:tour1') === null) localStorage.setItem('rankup:rankup:coach:tour1', 'true'); } catch (e) {}"
 _cdp.INIT_SCRIPT += TERMS_SEED
 # Players in India see the Bollywood pack and crore (Round 19); the checks run as a phone in India unless a part says
 # otherwise, so they never depend on this machine's own time zone.
@@ -4619,12 +4619,12 @@ def dec13():
         tap(c, ".ru-tourcard [data-act=tour-next]", what="Next"); time.sleep(0.4)
         check("rank" in text_of(c, ".ru-tourcard").lower() and "got it" in text_of(c, ".ru-tourcard").lower(), "  then Rank, with Got it")
         tap(c, ".ru-tourcard [data-act=tour-done]", what="Got it"); time.sleep(0.5)
-        check(not tour() and store(c, "coach:modes") is True and c.eval("return document.querySelector('.ru').dataset.way") == "rush", "Got it: the tour goes, is kept as seen, and the way is back to Rush")
+        check(not tour() and store(c, "coach:tour1") is True and c.eval("return document.querySelector('.ru').dataset.way") == "rush", "Got it: the tour goes, is kept as seen, and the way is back to Rush")
         c.goto(BASE, settle=1.2); time.sleep(0.9)
         check(not tour(), "  never shown again on this device")
         fresh(c); time.sleep(1.6)
         tap(c, ".ru-tourskip", what="Skip"); time.sleep(0.4)
-        check(not tour() and store(c, "coach:modes") is True, "Skip ends it at once and counts as seen")
+        check(not tour() and store(c, "coach:tour1") is True, "Skip ends it at once and counts as seen")
         bg = c.eval("return getComputedStyle(document.querySelector('.ru')).backgroundColor")
         check(bg in ("rgb(12, 132, 120)",), "the home is Rush's teal, not a tint (%s)" % bg)
         tap(c, ".ru-waychip[data-way=real]", what="Quiz"); time.sleep(0.5)

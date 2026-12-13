@@ -980,7 +980,7 @@
     if (!n || this.el.querySelector(".ru-moment")) return;
     delete s.notice;
     this.st.set("streak", s);
-    if (this.tourSoon && this.coachDue("modes")) this.tourSoon();
+    if (this.tourSoon && this.coachDue("tour1")) this.tourSoon();
     return; // 13 Dec 2026, his words: no streak screens that disrupt playing; the streak stays on its own page
     const frozen = n.kind === "frozen", repair = !frozen && s.repair;
     const flame = T.Flame.create({ size: 220, state: "lit", tier: T.Flame.tierOf(n.n), still: this.reduce });

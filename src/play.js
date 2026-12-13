@@ -161,18 +161,20 @@
     { w: "real", line: () => tx("10 timed questions. How many can you get right?") },
     { w: "classic", line: () => tx("Put the cards in order, one at a time. Three wrong and the game ends") }
   ];
-  App.prototype.tourSoon = function () { clearTimeout(this.tourWait); this.tourWait = setTimeout(() => this.modesTour(), 650); };
+  // 13 Dec 2026, his rule: everyone who opens the app from now on goes through the tour once (key tour1, set only when it is
+  // finished or skipped); if a sheet or another page is in the way, it waits and tries again.
+  App.prototype.tourSoon = function (n) { clearTimeout(this.tourWait); n = n || 0;
+    this.tourWait = setTimeout(() => { this.modesTour(); if (this.coachDue("tour1") && !this.el.querySelector(".ru-tour") && n < 60) this.tourSoon(n + 1); }, n ? 1500 : 650); };
   App.prototype.modesTour = function (force) {
-    if (!force && (!this.coachDue("modes") || (this.termsOk && !this.termsOk()))) return;
+    if (!force && (!this.coachDue("tour1") || (this.termsOk && !this.termsOk()))) return;
     if (this.el.dataset.state !== "home" || this.el.querySelector(":scope > .ru-overlay, .ru-consent, .ru-tour")) return;
     const chips = this.el.querySelector(".ru-page .ru-waychips");
     if (!chips) return;
-    this.coachSeen("modes");
     const was = this.way(), pack = this.demoTiles ? this.demoTiles(4) : null;
     chips.scrollIntoView({ block: "center" });
     let at = 0, lit = null, bubble = null;
     const ov = h("div", { class: "ru-tour", role: "dialog", "aria-modal": "true", "aria-label": tx("How to play") });
-    const done = () => { if (!ov.isConnected) return; ov.remove(); root.removeEventListener("resize", place); document.removeEventListener("keydown", key, true); this.el.dataset.way = was; this.st.set("way", was); this.home(); };
+    const done = () => { if (!ov.isConnected) return; this.coachSeen("tour1"); ov.remove(); root.removeEventListener("resize", place); document.removeEventListener("keydown", key, true); this.el.dataset.way = was; this.st.set("way", was); this.home(); };
     const key = (e) => { if (e.key === "Escape") { e.preventDefault(); done(); } };
     // A small moving example of each way, on real cards from Height (known everywhere) when they're loaded, plain ones when not.
     const tile = (c, cls) => { const d = pack && pack.deck, img = c && d ? this.pic(c, d.id, "ph") : null;
@@ -386,7 +388,7 @@
     this.fitCards();
     this.loadChallenges();
     if (this.afterHome) this.afterHome();
-    if (this.coachDue("modes")) this.tourSoon();
+    if (this.coachDue("tour1")) this.tourSoon();
     else if (this.askDownloadNow()) setTimeout(() => { if (this.el.dataset.state === "home" && !this.el.querySelector(".ru-overlay") && !this.el.querySelector(".ru-consent") && !this.el.querySelector(".ru-tour")) this.downloadAsk(); }, 900);
   };
   App.prototype.fitCards = function () {
