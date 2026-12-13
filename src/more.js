@@ -317,6 +317,11 @@
     { const recent = alone && !surv ? this.history().filter((x) => x.m === "rush" && x.d === scope && x.l === lvl).slice(0, 2) : [];
       if ((best0 >= 6 && recent.length === 2 && recent.every((x) => x.s < best0 * 0.5)) || (o.ez && !o.daily && !o.room)) { start = Math.max(0, start - 2); easier = true; } }
     const sizeLike = (d) => d && d.format && d.format.kind !== "year" && !/°/.test(d.format.suffix || "") && d.cards.every((c) => c.value > 0);
+    /* 13 Dec 2026 (his note: "randomly easy in even hard and medium"): pairs were chosen by places apart in the category's
+     * list, never by how far apart their numbers are, so in a category whose numbers spread widely (followers, area, years)
+     * a Medium or Hard pair was often obvious: measured, 56% of Medium and 64% of Hard pairs were over 4 times (2.2 on Hard)
+     * or decades apart. Now Medium and Hard pairs come from a band of the numbers themselves (T._.band). */
+    const inBand = (d, x, y, p) => T._.band(d, x, y, stage(), p);
     const ratioOk = (d, x, y) => { if (run >= 5 || !sizeLike(d)) return true; const r = Math.max(x.value, y.value) / Math.min(x.value, y.value), st = stage(); return r >= (st === "easy" ? 3 : st === "normal" ? 1.5 : 1); };
     const timeLeft = () => Math.max(0, left - (since ? performance.now() - since : 0));
     const pair = () => {
@@ -341,12 +346,13 @@
         const well = stage() === "normal" && tries >= 20 ? p.filter((c) => E.knownIn(c, region) === 1) : [];
         const known1 = well.filter((c) => !seen.has(c.id)).length ? well.filter((c) => !seen.has(c.id)) : well;
         const i = fi >= 0 ? fi : known1.length ? p.indexOf(known1[Math.floor(rand() * known1.length)]) : Math.floor(rand() * p.length);
-        const lo = Math.max(0, i - want * 2), hi = Math.min(p.length - 1, i + want * 2);
+        const banded = stage() !== "easy" && tries < 48; // Medium and Hard: any card in the band, wherever it sits in the list
+        const lo = banded ? 0 : Math.max(0, i - want * 2), hi = banded ? p.length - 1 : Math.min(p.length - 1, i + want * 2);
         const near = [];
         // Never two cards that show the same number or sit closer than the category's gap (Round 26): a coin flip. On
         // Medium, one card of every pair is one this region knows well (recognition guides most such choices).
         const anchored = (j) => stage() !== "normal" || tries >= 40 || E.knownIn(p[i], region) === 1 || E.knownIn(p[j], region) === 1;
-        for (let j = lo; j <= hi; j++) { const d = Math.abs(j - i); if (d >= want && d <= want * 2 && !seen.has(p[j].id) && !seen.has(p[i].id) && !(gapOn && E.closeTo(deck, p[i], p[j])) && anchored(j) && (tries >= 45 || ratioOk(deck, p[i], p[j])) && (!T._.apart || T._.apart(p[i], p[j]))) near.push(j); }
+        for (let j = lo; j <= hi; j++) { const d = Math.abs(j - i); if (j !== i && (banded ? inBand(deck, p[i], p[j], p) : d >= want && d <= want * 2) && !seen.has(p[j].id) && !seen.has(p[i].id) && !(gapOn && E.closeTo(deck, p[i], p[j])) && anchored(j) && (tries >= 45 || ratioOk(deck, p[i], p[j])) && (!T._.apart || T._.apart(p[i], p[j]))) near.push(j); }
         if (!near.length && tries < 50) continue;
         let j = near.length ? near[Math.floor(rand() * near.length)] : (i === 0 ? 1 : i - 1);
         if (!near.length && gapOn) { // the nearest card that isn't a coin flip, if there is one
@@ -498,22 +504,24 @@
       if (o.room) { o.room.live = right; o.room.liveTiles = marks.length; o.room.liveMarks = marks; if (this.roomTouched) this.roomTouched(); }
       this.countTile(ok, marks.length === 1);
       this.say(ok ? tx("Right") : tx("Wrong, {x} is higher", { x: other.label }));
-      if (surv && !ok && lives > 0) {
+      if (surv && !ok) { // 13 Dec 2026 (his note: an answer shown too briefly in a game with no clock): the third miss answers in the same sheet, then the results
         this.xWait = setTimeout(() => {
           if (this.xRun !== token) return;
           const fmtv = (x) => E.format(x.value, this.xDeck.format), box = this.el.querySelector(".ru-x-tot");
-          const go = () => { busy = false; if (this.xRun !== token) return; show(); };
+          const go = () => { busy = false; if (this.xRun !== token) return; if (lives <= 0) end(); else show(); };
           // Round 29 (uniformity): a miss answers in the Quiz's answer sheet, the same red line, the numbers, the fact, Next.
           if (box) box.append(h("div", { class: "ru-survmiss ru-qzsheet open", "aria-live": "polite" }, h("div", { class: "in" },
             h("p", { class: "hd no" }, h("span", { class: "mk", "aria-hidden": "true" }), h("b", { text: tx("It's {x}", { x: other.label }) })),
             h("p", { class: "who" }, tx("{x} is {n}", { x: c.label, n: fmtv(c) }) + " \u00B7 ", h("span", { class: "v", text: tx("{x} is {n}", { x: other.label, n: fmtv(other) }) })),
             other.fact ? h("p", { class: "fa", text: other.fact }) : null,
-            h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "next", text: tx("Next"), onclick: go }))));
+            h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": "next", text: lives <= 0 ? tx("See how you did") : tx("Next"), onclick: go }))));
           const nx = box && box.querySelector(".ru-survmiss [data-act=next]"); if (nx) nx.focus({ preventScroll: true });
         }, 650);
         return;
       }
-      this.xWait = setTimeout(() => { busy = false; if (this.xRun !== token) return; if (surv ? lives <= 0 : left <= 0) end(); else show(); }, ok ? 250 : 700); // the pause before the next pair (his pick A, 13 Nov 2026; was 450 and 1100 ms)
+      // The pause before the next pair (his pick A, 13 Nov 2026; was 450 and 1100 ms). With no clock (13 Dec 2026, his note:
+      // "the solution for non timed games is shown for a very short amount of time") both numbers stay a full second.
+      this.xWait = setTimeout(() => { busy = false; if (this.xRun !== token) return; if (surv ? lives <= 0 : left <= 0) end(); else show(); }, ok ? (surv ? 1000 : 250) : 700);
     };
     // A small burst at 5, 10 and 15 right in a row: only the number, over the cards, gone in under a second.
     const burst = (n) => {
@@ -1999,7 +2007,7 @@
   App.prototype.setCookies = function (yes) {
     const was = this.counting();
     this.st.set("cookies", !!yes);
-    const box = this.el.querySelector(".ru-consent"); if (box) box.remove();
+    const box = this.el.querySelector(".ru-consent"); if (box) { box.remove(); if (this.tourSoon) this.tourSoon(); }
     if (yes) { this.loadVisits(); if (!was) this.note("open", null, this.via, this.openFirst ? 1 : null, { ref: this.viaRef }); }
   };
   App.prototype.consentAsk = function () {
@@ -2076,7 +2084,7 @@
     const site = (this.o.home || root.SKALA_HOME || "https://playskala.vercel.app/").replace(/\/?$/, "/");
     const link = (href, words) => h("a", { href: site + href, target: "_blank", rel: "noopener", text: words });
     let dim;
-    const yes = () => { this.st.set("terms", TERMS); dim.remove(); this.consentAsk(); };
+    const yes = () => { this.st.set("terms", TERMS); dim.remove(); this.consentAsk(); if (this.tourSoon) this.tourSoon(); };
     const panel = h("section", { class: "ru-sheet ru-terms", role: "dialog", "aria-modal": "true", "aria-labelledby": "ru-terms-h" },
       h("span", { class: "ru-dlicon", "aria-hidden": "true" }, bars()),
       h("h2", { id: "ru-terms-h", text: tx("Terms of Use") }),

@@ -138,7 +138,84 @@
     });
     // Round 30 after (his pick, "Mode look"): the chosen way colours the page, and one card says what it is.
     this.el.dataset.way = now;
+    if (this.skin) this.skin(now); // the top bar and the page's edges take the way's colour too
     return box;
+  };
+
+  /* ---- the first-open tour of the three ways (13 Dec 2026, his ask: "It takes first time users some time to find out that
+   * there are three different modes on home screen. Add a visual tutorial ... any device that opens Skala after this latest
+   * deploy sees the tutorial. Skippable and very easy to understand"; his pick: the spotlight). The page dims, the real chips
+   * stay lit, and each step chooses one: the page takes its colour, a small moving example shows a turn of it, one line says
+   * what you do. Skip at any time; once per device; Settings > How to play shows it again. */
+  const TOUR = [
+    { w: "rush", line: () => tx("Two cards at a time. Pick the one that answers the question"), sub: () => tx("Play with no clock, or against 60 seconds") },
+    { w: "real", line: () => tx("10 timed questions. How many can you get right?") },
+    { w: "classic", line: () => tx("Put the cards in order, one at a time. Three wrong and the game ends") }
+  ];
+  App.prototype.tourSoon = function () { clearTimeout(this.tourWait); this.tourWait = setTimeout(() => this.modesTour(), 650); };
+  App.prototype.modesTour = function (force) {
+    if (!force && (!this.coachDue("modes") || (this.termsOk && !this.termsOk()))) return;
+    if (this.el.dataset.state !== "home" || this.el.querySelector(":scope > .ru-overlay, .ru-consent, .ru-tour")) return;
+    const chips = this.el.querySelector(".ru-page .ru-waychips");
+    if (!chips) return;
+    this.coachSeen("modes");
+    const was = this.way(), pack = this.demoTiles ? this.demoTiles(4) : null;
+    chips.scrollIntoView({ block: "center" });
+    let at = 0, lit = null, bubble = null;
+    const ov = h("div", { class: "ru-tour", role: "dialog", "aria-modal": "true", "aria-label": tx("How to play") });
+    const done = () => { if (!ov.isConnected) return; ov.remove(); root.removeEventListener("resize", place); document.removeEventListener("keydown", key, true); this.el.dataset.way = was; this.st.set("way", was); this.home(); };
+    const key = (e) => { if (e.key === "Escape") { e.preventDefault(); done(); } };
+    // A small moving example of each way, on real cards from Height (known everywhere) when they're loaded, plain ones when not.
+    const tile = (c, cls) => { const d = pack && pack.deck, img = c && d ? this.pic(c, d.id, "ph") : null;
+      return h("div", { class: "tc " + (cls || "") + (img ? " has-pic" : "") }, img || h("span", { class: "ph" }), h("b", { text: c ? c.label : "" }), h("span", { class: "v", text: c && d ? E.format(c.value, d.format) : "" })); };
+    const fin = () => { const x = h("span", { class: "fin", "aria-hidden": "true" }); x.innerHTML = '<svg viewBox="0 0 48 48"><path d="M18 6a3 3 0 0 1 6 0v14l2-1a3 3 0 0 1 4 1l1 1 2-1a3 3 0 0 1 4 1l1 2 1-.5a3 3 0 0 1 4 2.5V36c0 6-4 10-10 10h-6c-4 0-7-2-9-5l-7-11a3 3 0 0 1 5-3l2 3z" fill="#fff" stroke="#111114" stroke-width="2.2" stroke-linejoin="round"/></svg>'; return x; };
+    const cs = pack ? pack.cards : [null, null, null, null], q = pack ? (T._.sayLines(pack.deck.id).q || "") : "";
+    const demo = (w) => {
+      // The cards come tallest first (cs[0]); the finger taps the left card in Rush and the lower right one in the Quiz.
+      if (w === "rush") return h("div", { class: "td rush" }, q ? h("p", { class: "q", text: q }) : null, h("div", { class: "pair" }, tile(cs[1], "win"), tile(cs[3])), fin());
+      if (w === "real") return h("div", { class: "td real" }, pack && pack.deck.top ? h("p", { class: "q", text: pack.deck.top + "?" }) : null, h("i", { class: "clock" }), h("div", { class: "grid" }, [cs[2], cs[1], cs[3], cs[0]].map((c) => tile(c, c === cs[0] ? "win" : ""))), fin());
+      return h("div", { class: "td classic" }, h("div", { class: "line" }, tile(cs[0], "set"), h("span", { class: "slot" }), tile(cs[3], "set")), tile(cs[2], "come"));
+    };
+    const place = () => {
+      const r = chips.getBoundingClientRect(), vh = root.innerHeight || 700, b = bubble;
+      const end = chips.lastElementChild ? chips.lastElementChild.getBoundingClientRect().right : r.right; // the ring hugs the chips, not the row
+      if (lit) { lit.style.left = r.left + "px"; lit.style.top = r.top + "px"; lit.style.width = Math.min(r.width, end - r.left + 2) + "px"; }
+      if (!b) return;
+      const bh = b.offsetHeight;
+      // A short screen: the chips go up to the top first, so the card fits under them and never covers them.
+      if (r.bottom + 14 + bh > vh - 8 && r.top - 14 - bh < 8 && !place.moved) { place.moved = true; chips.scrollIntoView({ block: "start" });
+        let sc = chips.parentElement; while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+        if (sc && sc !== document.body) sc.scrollTop -= 64; else root.scrollBy(0, -64); // room for Skip above the chips
+        place(); return; }
+      const below = r.bottom + 14 + bh <= vh - 8;
+      b.style.left = Math.max(12, Math.min(r.left, (root.innerWidth || 400) - b.offsetWidth - 12)) + "px";
+      b.style.top = (below ? r.bottom + 14 : Math.max(8, r.top - 14 - bh)) + "px";
+      b.dataset.side = below ? "below" : "above";
+    };
+    const step = () => {
+      const s0 = TOUR[at];
+      this.el.dataset.way = s0.w; // the page takes this way's colour behind the dimming
+      if (lit) lit.remove();
+      lit = chips.cloneNode(true); lit.classList.add("ru-tourlit"); lit.setAttribute("aria-hidden", "true");
+      lit.querySelectorAll("[aria-checked]").forEach((x) => x.setAttribute("aria-checked", String(x.dataset.way === s0.w)));
+      lit.querySelectorAll(".ru-clockmenu").forEach((m) => m.remove());
+      const name = s0.w === "real" ? tx("Quiz") : s0.w === "classic" ? tx("Rank") : tx("Rush");
+      const last = at === TOUR.length - 1;
+      const nb = h("section", { class: "ru-tourcard", "data-w": s0.w },
+        h("p", { class: "hd" }, h("b", { text: name }), h("span", { class: "n", text: (at + 1) + "/" + TOUR.length })),
+        demo(s0.w),
+        h("p", { class: "ln", text: s0.line() }), s0.sub ? h("p", { class: "sb", text: s0.sub() }) : null,
+        h("button", { class: "ru-btn ru-btn-primary", type: "button", "data-act": last ? "tour-done" : "tour-next", text: last ? tx("Got it") : tx("Next"), onclick: () => { if (last) done(); else { at++; step(); } } }));
+      if (bubble) bubble.replaceWith(nb); else ov.append(nb);
+      bubble = nb; ov.append(lit);
+      place(); requestAnimationFrame(place);
+      const btn = nb.querySelector(".ru-btn"); if (btn) btn.focus({ preventScroll: true });
+    };
+    ov.append(h("button", { class: "ru-tourskip", type: "button", "data-act": "tour-skip", text: tx("Skip"), onclick: done }));
+    this.el.append(ov);
+    root.addEventListener("resize", place);
+    document.addEventListener("keydown", key, true);
+    step();
   };
 
   // ---- today's game: one game for everyone, Rank, one tap (D4) ---------------------------------------------------------
@@ -300,7 +377,8 @@
     this.fitCards();
     this.loadChallenges();
     if (this.afterHome) this.afterHome();
-    if (this.askDownloadNow()) setTimeout(() => { if (this.el.dataset.state === "home" && !this.el.querySelector(".ru-overlay") && !this.el.querySelector(".ru-consent")) this.downloadAsk(); }, 900);
+    if (this.coachDue("modes")) this.tourSoon();
+    else if (this.askDownloadNow()) setTimeout(() => { if (this.el.dataset.state === "home" && !this.el.querySelector(".ru-overlay") && !this.el.querySelector(".ru-consent") && !this.el.querySelector(".ru-tour")) this.downloadAsk(); }, 900);
   };
   App.prototype.fitCards = function () {
     const run = () => {

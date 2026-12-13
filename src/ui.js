@@ -665,7 +665,7 @@
   // Removes any panel, details card or rules left on top of the screen.
   App.prototype.clearLayers = function () {
     this.closeOverlay = null;
-    this.el.querySelectorAll(":scope > .ru-overlay:not(.ru-termsov), :scope > .ru-hints").forEach((n) => n.remove()); // the Terms stay until Accept
+    this.el.querySelectorAll(":scope > .ru-overlay:not(.ru-termsov), :scope > .ru-hints, :scope > .ru-tour").forEach((n) => n.remove()); // the Terms stay until Accept
   };
 
   // Leaves the board: stops its loop and anything left on top of it.
@@ -904,7 +904,10 @@
     el.dataset.world = lv === "climb" ? this.stageNow || "easy" : lv; // the climb wears the stage it has reached
     this.ramp = null;
     if (!this.o.page) return; // set inside someone else's page, the game colours only itself
-    const cs = getComputedStyle(el), c = (el.dataset.state === "home" ? cs.getPropertyValue("--ru-home-bg") : cs.getPropertyValue("--ru-page")).trim();
+    // 13 Dec 2026 (full colour): Play, a topic and All topics are the way's own colour, past the edges and in the top bar too.
+    const full = el.dataset.theme !== "dark" && /^(home|topic|topics)$/.test(el.dataset.state || "");
+    if (full) el.dataset.way = this.way();
+    const cs = getComputedStyle(el), c = (full ? cs.getPropertyValue("--way") : el.dataset.state === "home" ? cs.getPropertyValue("--ru-home-bg") : cs.getPropertyValue("--ru-page")).trim();
     if (!c) return;
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", c);
@@ -1162,8 +1165,8 @@
     landmarks: { q: "Which is newer?", than: "Newer than" }, videogames: { q: "Which is newer?", than: "Newer than" }, founded: { q: "Which is newer?", than: "Newer than" },
     albumsales: { q: "Which sold more?", than: "Sold more than", the: "sales" }, gamesales: { q: "Which sold more?", than: "Sold more than", the: "sales" }, followers: { q: "Who has more followers?", than: "More followers than", the: "followers" },
     streams: { q: "Which has more streams?", than: "More streams than", the: "streams" }, population: { q: "Which has more people?", than: "More people than", the: "people" }, stadiums: { q: "Which is bigger?", than: "Bigger than", more: "bigger" },
-    caffeine: { q: "Which has more caffeine?", than: "More caffeine than", the: "caffeine" }, calories: { q: "Which has more calories?", than: "More calories than", the: "calories" }, duration: { q: "Which lasts longer?", than: "Lasts longer than", more: "longer" },
-    preptime: { q: "Which takes longer?", than: "Takes longer than", more: "longer" }, sugar: { q: "Which has more sugar?", than: "More sugar than", the: "sugar" }, water: { q: "Which uses more water?", than: "Uses more water than", the: "water" },
+    caffeine: { q: "Which has more caffeine per 100 ml?", than: "More caffeine than", the: "caffeine" }, calories: { q: "Which has more calories per 100 g?", than: "More calories than", the: "calories" }, duration: { q: "Which lasts longer?", than: "Lasts longer than", more: "longer" },
+    preptime: { q: "Which takes longer?", than: "Takes longer than", more: "longer" }, sugar: { q: "Which has more sugar per 100 ml?", than: "More sugar than", the: "sugar" }, water: { q: "Which uses more water?", than: "Uses more water than", the: "water" },
     // Round 9, Stage 2: the fan packs and the new worldwide categories.
     worldcupgoals: { q: "Which scored more goals?", than: "More goals than", the: "goals" }, clubfollowers: { q: "Which has more followers?", than: "More followers than", the: "followers" },
     clubsfounded: { q: "Which is newer?", than: "Newer than" }, cricketgrounds: { q: "Which is bigger?", than: "Bigger than", more: "bigger" },
@@ -1385,7 +1388,7 @@
       h("div", { class: "ru-card ru-rows" }, this.langSheet ? this.langRow() : null, this.regionRow()),
       label(tx("Help")),
       h("div", { class: "ru-card ru-rows" },
-        row("rules", tx("How to play"), null, () => this.showHints(true)),
+        row("rules", tx("How to play"), null, () => { if (this.modesTour) { this.home(); setTimeout(() => this.modesTour(true), 350); } else this.showHints(true); }), // 13 Dec 2026: the tour of the three ways
         row("about", tx("About and sources"), tx("Where the numbers come from"), () => this.about()),
         row("credits", tx("Picture credits"), null, () => this.picCredits(() => this.settings(from))),
         this.cloud && this.blockedPage ? row("blocked", tx("Blocked players"), null, () => this.blockedPage(from)) : null,
@@ -2649,6 +2652,21 @@
   /* After a tile lands: how it compares with the tile beside it, worked out from
    * the numbers, and its fact if it has one. It goes when you pick up the next tile. */
   // How Classic asks about a category ("Which is taller?"). English has it in SAY; another language in its file.
+  /* 13 Dec 2026: how close a Medium or Hard question's numbers sit. Amounts by how many times one is the other (Medium 1.3 to
+   * 3.5 times, Hard 1.05 to 1.8); years by years apart (Medium 5 to 30, Hard 1 to 12); anything else (temperatures) by places
+   * in the list (Medium within a quarter of it, Hard within a tenth). Easy has no band: its pairs are far apart by design. */
+  const BAND = { normal: { r: [1.3, 3.5], y: [5, 30], at: 0.25 }, hard: { r: [1.05, 1.8], y: [1, 12], at: 0.1 } };
+  // upper: only "not too far apart" (four cards in the Quiz: each next to the next may be closer than the band).
+  function closeBand(d, x, y, st, pool, upper) {
+    const b = BAND[st];
+    if (!b || !d || !x || !y) return true;
+    const f = d.format || {};
+    if (f.kind === "year") { const g = Math.abs(x.value - y.value); return (upper || g >= b.y[0]) && g <= b.y[1]; }
+    if (!/°/.test(f.suffix || "") && x.value >= 0 && y.value >= 0) { const lo = Math.min(x.value, y.value), r = lo > 0 ? Math.max(x.value, y.value) / lo : Infinity; return (upper || r >= b.r[0]) && r <= b.r[1]; }
+    if (!pool || !pool.length) return true;
+    const a = pool.indexOf(x), c = pool.indexOf(y);
+    return a < 0 || c < 0 || Math.abs(a - c) <= Math.max(1, Math.round(pool.length * b.at));
+  }
   function sayLines(id) {
     const own = I.say(id);
     return { q: own ? own.q : (SAY[id] || {}).q };
@@ -3476,7 +3494,7 @@
   root.RankUp = root.Triviw = {
     version: VERSION,
     // For src/more.js (the extra ways to play, Friends, saved progress): the app and its helpers.
-    _: { VERSION: VERSION, refill: refill, roll: roll, bigNums: bigNums, WAYS: WAYS, wayName: wayName, tx: tx, tn: tn, tnw: tnw, rich: rich, sayLines: sayLines, rangeOf: rangeOf, segment: segment, setting: setting, SAY: SAY, App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars, drawMark: drawMark,
+    _: { VERSION: VERSION, band: closeBand, refill: refill, roll: roll, bigNums: bigNums, WAYS: WAYS, wayName: wayName, tx: tx, tn: tn, tnw: tnw, rich: rich, sayLines: sayLines, rangeOf: rangeOf, segment: segment, setting: setting, SAY: SAY, App: App, h: h, s: s, icon: icon, plural: plural, label: label, pageHead: pageHead, roundButton: roundButton, marks: marks, bars: bars, drawMark: drawMark,
       PATH: PATH, TICK: TICK, CROSS: CROSS, LEVEL_NAMES: LEVEL_NAMES, LEVEL_TEXT: LEVEL_TEXT, buzz: buzz, wait: wait, clamp: clamp, hoursLeft: hoursLeft, levelBars: levelBars, endArt: endArt, MEDALS: MEDALS, hoursLeftFn: hoursLeft, win: win, art: art, HEART: HEART, RUSH_MEDALS: RUSH_MEDALS, medalName: medalName, artKey: (id) => (root.TriviwArt.has(id) ? id : "mix"), TOPICS: TOPICS, flag: flag, byEase: byEase, homeDefault: homeDefault, rangeOf: rangeOf },
     fitText: fitText,
     fitName: fitName,

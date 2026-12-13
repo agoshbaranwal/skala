@@ -7531,13 +7531,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:A_cup_and_can_of_Sprite.jpg"
  },
- "caffeine-v3-10": {
-  "file": "Pepsi_lime_330ml_can-front_PNr°0852.jpg",
-  "author": "D-Kuru",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Pepsi_lime_330ml_can-front_PNr%C2%B00852.jpg"
- },
  "caffeine-v3-11": {
   "file": "Dr_Pepper_Dose_2024.jpg",
   "author": "DYVER",
@@ -7622,26 +7615,12 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Lattina_di_Red_Bull.jpg"
  },
- "caffeine-v3-28": {
-  "file": "Green_and_Black's_dark_chocolate_bar_2.jpg",
-  "author": "Mx. Granger",
-  "licence": "CC0",
-  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Green_and_Black%27s_dark_chocolate_bar_2.jpg"
- },
  "caffeine-v3-29": {
   "file": "Fritz_Cola_bottle.jpg",
   "author": "Leeturtle",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Fritz_Cola_bottle.jpg"
- },
- "caffeine-v3-3": {
-  "file": "Milka_Alpine_Milk_Chocolate_bar_100g_with_chunks_broken_off.jpg",
-  "author": "Ubcule",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Milka_Alpine_Milk_Chocolate_bar_100g_with_chunks_broken_off.jpg"
  },
  "caffeine-v3-30": {
   "file": "Caffe_Latte_at_Pulse_Cafe.jpg",
@@ -7818,13 +7797,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Bubble_Tea.png"
  },
- "caffeine-v3-r28-5": {
-  "file": "Tiramisu_-_Raffaele_Diomede.jpg",
-  "author": "Raffaele Diomede from Pordenone, ITALIA",
-  "licence": "CC BY 2.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Tiramisu_-_Raffaele_Diomede.jpg"
- },
  "caffeine-v3-r28-6": {
   "file": "Kombucha_Mature.jpg",
   "author": "Mgarten at English Wikipedia",
@@ -7846,12 +7818,19 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Macro_test._Snapple_-nokia_n97_(3654284015).jpg"
  },
- "calories-v3-10": {
-  "file": "Cheese_burst_paneer_pizza_(2026),_Bengaluru.jpg",
-  "author": "Gpkp",
+ "caffeine-v3-r30-1": {
+  "file": "Espresso_BW_1.jpg",
+  "author": "Berthold Werner",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Espresso_BW_1.jpg"
+ },
+ "caffeine-v3-r30-2": {
+  "file": "A_cup_of_coffee_in_Mohk.jpg",
+  "author": "Peachyeung316",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Cheese_burst_paneer_pizza_(2026),_Bengaluru.jpg"
+  "page": "https://commons.wikimedia.org/wiki/File:A_cup_of_coffee_in_Mohk.jpg"
  },
  "calories-v3-11": {
   "file": "Veg_Maggi.jpg",
@@ -7894,13 +7873,6 @@
   "licence": "CC0",
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Buta-don_001.jpg"
- },
- "calories-v3-19": {
-  "file": "Gyuu-don_001.jpg",
-  "author": "Ocdp",
-  "licence": "CC0",
-  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Gyuu-don_001.jpg"
  },
  "calories-v3-20": {
   "file": "MOS_Burger_Tokyo_Tower.jpg",
@@ -7951,13 +7923,6 @@
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:LOTTE_-_CHOCO_PIE.jpg"
  },
- "calories-v3-28": {
-  "file": "Fried-Chicken-Set.jpg",
-  "author": "Evan-Amos",
-  "licence": "CC0",
-  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Fried-Chicken-Set.jpg"
- },
  "calories-v3-29": {
   "file": "WHOPPER_with_Cheese,_at_Burger_King_(2014.05.04).jpg",
   "author": "Lombroso",
@@ -7993,40 +7958,12 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Modern_Greggs_The_Bakery.jpg"
  },
- "calories-v3-34": {
-  "file": "Baconator.jpg",
-  "author": "The original uploader was KForce at English Wikipedia.",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:Baconator.jpg"
- },
- "calories-v3-35": {
-  "file": "Tim_Hortons,_Kingsville,_Ontario,_2025-06-29.jpg",
-  "author": "Chris Woodrich",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Tim_Hortons,_Kingsville,_Ontario,_2025-06-29.jpg"
- },
  "calories-v3-36": {
   "file": "Pastís_Kinder_Bueno.jpg",
   "author": "Francesc Fort",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Past%C3%ADs_Kinder_Bueno.jpg"
- },
- "calories-v3-37": {
-  "file": "HK_堅尼地城_Kennedy_Town_北街_North_Street_海怡花園_Harbour_View_Garden_shop_Wellcome_store_goods_Starbucks_October_2019_SS2_06.jpg",
-  "author": "KOisTATUCYsi",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:HK_%E5%A0%85%E5%B0%BC%E5%9C%B0%E5%9F%8E_Kennedy_Town_%E5%8C%97%E8%A1%97_North_Street_%E6%B5%B7%E6%80%A1%E8%8A%B1%E5%9C%92_Harbour_View_Garden_shop_Wellcome_store_goods_Starbucks_October_2019_SS2_06.jpg"
- },
- "calories-v3-38": {
-  "file": "Coca-cola_50cl_can_-_Italia.jpg",
-  "author": "M0tty",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Coca-cola_50cl_can_-_Italia.jpg"
  },
  "calories-v3-40": {
   "file": "Jar_of_90_mini_Snickers_bars.JPG",
@@ -8105,27 +8042,6 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:McVeggie_in_Brazil_2018_01.jpg"
  },
- "calories-v3-51": {
-  "file": "Budapest,_BarCraft_2,_amarettós_shake.jpg",
-  "author": "Christo",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Budapest,_BarCraft_2,_amarett%C3%B3s_shake.jpg"
- },
- "calories-v3-52": {
-  "file": "Cappuccino_in_original.jpg",
-  "author": "Vee Satayamas",
-  "licence": "CC BY 2.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Cappuccino_in_original.jpg"
- },
- "calories-v3-53": {
-  "file": "Lattina_di_Red_Bull.jpg",
-  "author": "VincentLR",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Lattina_di_Red_Bull.jpg"
- },
  "calories-v3-54": {
   "file": "Bob's.jpg",
   "author": "Olimor",
@@ -8146,20 +8062,6 @@
   "licence": "CC0",
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:French_Fries.JPG"
- },
- "calories-v3-8": {
-  "file": "Dominos_Pizza_Ahmedabad.JPG",
-  "author": "Nipam Shah",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Dominos_Pizza_Ahmedabad.JPG"
- },
- "calories-v3-9": {
-  "file": "Neapolitan_pizza_at_Trappica_(48701940197).jpg",
-  "author": "Bex Walton from London, England",
-  "licence": "CC BY 2.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Neapolitan_pizza_at_Trappica_(48701940197).jpg"
  },
  "calories-v3-r28-1": {
   "file": "KFC_Original_Recipe_chicken_in_bucket.jpg",
@@ -8202,6 +8104,48 @@
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:A_Subway_restaurant_in_a_strip_mall_in_Franklin,_North_Carolina,_United_States.jpg"
+ },
+ "calories-v3-r30-1": {
+  "file": "2020-02-14_06_09_41_A_sample_of_Heinz_Tomato_Ketchup_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg",
+  "author": "Famartin",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2020-02-14_06_09_41_A_sample_of_Heinz_Tomato_Ketchup_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg"
+ },
+ "calories-v3-r30-10": {
+  "file": "Heinz_Beanz.jpg",
+  "author": "Mx. Granger",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Heinz_Beanz.jpg"
+ },
+ "calories-v3-r30-11": {
+  "file": "Various_kimchi.jpg",
+  "author": "국립국어원",
+  "licence": "CC BY-SA 2.0 kr",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Various_kimchi.jpg"
+ },
+ "calories-v3-r30-4": {
+  "file": "Persea_americana_fruit_2.JPG",
+  "author": "B.navez",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Persea_americana_fruit_2.JPG"
+ },
+ "calories-v3-r30-5": {
+  "file": "Oliven_V1.jpg",
+  "author": "Poyraz 72",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Oliven_V1.jpg"
+ },
+ "calories-v3-r30-7": {
+  "file": "Feijoada_à_brasileira_1.jpg",
+  "author": "Melsj",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Feijoada_%C3%A0_brasileira_1.jpg"
  },
  "carbike-1": {
   "file": "TVS_XL100_motorbike.jpg",

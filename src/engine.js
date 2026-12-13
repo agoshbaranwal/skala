@@ -394,11 +394,34 @@
       cands = band.length ? band : near;
     }
     if (!cands.length) cands = pool;
+    // 13 Dec 2026 (his note: easy cards even on Medium and Hard): a tile whose nearest neighbour on the line is far off in
+    // number (over 3.5 times on Medium, 1.8 on Hard; years 30 and 12 apart) gives way to a closer one when there is one.
+    // Not in a game of set length (today's): its tiles stay the same for everyone.
+    if (!g.length && lineRanks.length && (spread === "close" || (spread === "normal" && g.line.length >= 3))) {
+      const lim = spread === "close" ? NEAR.hard : NEAR.normal;
+      let closer = cands.filter((c) => nearLine(g, c, lim));
+      // A less familiar tile before a far-off one, but never past the least familiar the level deals (Medium: no obscure tile).
+      const cap = Math.max.apply(null, mix.map((x) => x[0]));
+      if (!closer.length) closer = unseen.filter((c) => { const k = knownIn(c, g.region); return k >= want && k <= cap && nearLine(g, c, lim); });
+      if (closer.length) cands = closer;
+    }
     const card = cands[Math.min(cands.length - 1, Math.floor(p * cands.length))];
     g.used.add(card.id);
     return card;
   }
 
+  const NEAR = { normal: { r: 3.5, y: 30 }, hard: { r: 1.8, y: 12 } };
+  function nearLine(g, c, lim) {
+    const fmt = g.deck.format || {};
+    let best = Infinity;
+    for (const e of g.line) {
+      const v = e.card.value;
+      if (fmt.kind === "year") best = Math.min(best, Math.abs(v - c.value) / lim.y);
+      else if (!/°/.test(fmt.suffix || "") && v > 0 && c.value > 0) best = Math.min(best, Math.max(v, c.value) / Math.min(v, c.value) / lim.r);
+      else return true;
+    }
+    return best <= 1;
+  }
   // Would this tile sit too close to one already in the game? The same number shown, or (for amounts, not years) closer
   // than the deck's gap.
   function closeTo(deck, a, b, gap) {

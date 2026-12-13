@@ -9,14 +9,14 @@
   "suffix": " kcal",
   "compactFrom": null
  },
- "scope": "One item or pack as sold, from the chain's own figures",
+ "scope": "Per 100 g. An apple: about 52 kcal",
  "gap": 0.02,
  "cards": [
   {
    "id": "calories-v3-1",
    "label": "McAloo Tikki",
    "detail": "Spiced potato patty burger, McDonald's India",
-   "value": 340,
+   "value": 233,
    "known": 3,
    "kr": {
     "in": 1,
@@ -30,14 +30,14 @@
     "id": 3
    },
    "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "calc": "146 g burger",
-   "fact": "A double-patty McAloo Tikki has 472 kcal"
+   "calc": "146 g burger; per 100 g: 146 g",
+   "fact": "Per serving: 340 kcal"
   },
   {
    "id": "calories-v3-2",
    "label": "McSpicy Paneer",
    "detail": "Crispy fried paneer burger, McDonald's India",
-   "value": 653,
+   "value": 328,
    "known": 3,
    "kr": {
     "in": 1,
@@ -51,14 +51,14 @@
     "id": 3
    },
    "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "calc": "199 g burger",
-   "fact": "It has nearly twice the energy of a McAloo Tikki"
+   "calc": "199 g burger; per 100 g: 199 g",
+   "fact": "Per serving: 653 kcal"
   },
   {
    "id": "calories-v3-3",
    "label": "Chicken Maharaja Mac",
    "detail": "India's chicken version of the Big Mac",
-   "value": 695,
+   "value": 235,
    "known": 3,
    "kr": {
     "in": 1,
@@ -72,7 +72,7 @@
     "id": 3
    },
    "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "calc": "296 g burger",
+   "calc": "296 g burger; per 100 g: 296 g",
    "fact": "Before chicken, India's Maharaja Mac was made with lamb",
    "factSource": "https://en.wikipedia.org/wiki/Big_Mac"
   },
@@ -80,7 +80,7 @@
    "id": "calories-v3-5",
    "label": "McVeggie",
    "detail": "Veg patty burger, McDonald's India",
-   "value": 402,
+   "value": 239,
    "known": 3,
    "kr": {
     "in": 1,
@@ -94,14 +94,14 @@
     "id": 3
    },
    "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "calc": "168 g burger",
-   "fact": "The double-patty McVeggie reaches 570 kcal"
+   "calc": "168 g burger; per 100 g: 168 g",
+   "fact": "Per serving: 402 kcal"
   },
   {
    "id": "calories-v3-6",
    "label": "Chicken McNuggets, six",
    "detail": "Six nuggets, McDonald's India",
-   "value": 255,
+   "value": 266,
    "known": 1,
    "kr": {
     "in": 1,
@@ -115,14 +115,14 @@
     "id": 1
    },
    "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "calc": "96 g",
+   "calc": "96 g; per 100 g: 96 g",
    "fact": "McDonald's India sells veg nuggets too"
   },
   {
    "id": "calories-v3-7",
    "label": "McDonald's medium fries",
    "detail": "Medium fries, McDonald's India",
-   "value": 318,
+   "value": 292,
    "known": 1,
    "kr": {
     "in": 1,
@@ -136,80 +136,15 @@
     "id": 1
    },
    "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "calc": "109 g",
+   "calc": "109 g; per 100 g: 109 g",
    "fact": "McDonald's opened in India in 1996, in Delhi and Mumbai",
    "factSource": "https://en.wikipedia.org/wiki/McDonald%27s_India"
-  },
-  {
-   "id": "calories-v3-8",
-   "label": "Farmhouse pizza",
-   "detail": "Regular veg pizza, Domino's India",
-   "value": 727,
-   "known": 3,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 3,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 3,
-    "kr": 3,
-    "id": 3
-   },
-   "source": "https://www.dominos.co.in/menu",
-   "calc": "Regular hand-tossed, serves one",
-   "fact": "India is Domino's biggest market after the US",
-   "factSource": "https://en.wikipedia.org/wiki/Jubilant_FoodWorks"
-  },
-  {
-   "id": "calories-v3-9",
-   "label": "Margherita pizza",
-   "detail": "Regular cheese pizza, Domino's India",
-   "value": 688,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 2,
-    "us": 2,
-    "au": 2,
-    "br": 2,
-    "latam": 2,
-    "jp": 2,
-    "kr": 2,
-    "id": 2
-   },
-   "source": "https://www.dominos.co.in/menu",
-   "calc": "Regular hand-tossed, serves one",
-   "fact": "Domino's first Indian store opened in New Delhi in 1996",
-   "factSource": "https://en.wikipedia.org/wiki/Jubilant_FoodWorks"
-  },
-  {
-   "id": "calories-v3-10",
-   "label": "Peppy Paneer Cheese Burst",
-   "detail": "Regular paneer pizza with a cheese-filled crust",
-   "value": 1069,
-   "known": 3,
-   "kr": {
-    "in": 1,
-    "eu": 3,
-    "us": 3,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 3,
-    "kr": 3,
-    "id": 3
-   },
-   "source": "https://www.dominos.co.in/menu",
-   "calc": "Regular, serves one",
-   "fact": "The cheese-filled crust adds about 210 kcal"
   },
   {
    "id": "calories-v3-11",
    "label": "Maggi 2-Minute Noodles",
    "detail": "One 75 g serving of masala instant noodles, India",
-   "value": 288,
+   "value": 384,
    "known": 1,
    "kr": {
     "in": 1,
@@ -223,7 +158,7 @@
     "id": 2
    },
    "source": "https://www.maggi.in/en/product/maggi-2-minute-noodles/",
-   "calc": "Per 75 g serving, as on the label",
+   "calc": "Per 75 g serving, as on the label; per 100 g: 75 g",
    "fact": "Maggi began in Switzerland in the 1880s, selling soup flours",
    "factSource": "https://en.wikipedia.org/wiki/Maggi"
   },
@@ -231,7 +166,7 @@
    "id": "calories-v3-12",
    "label": "Haldiram's Aloo Bhujia",
    "detail": "200 g pack of crunchy spiced gram-flour sev",
-   "value": 1128,
+   "value": 564,
    "known": 3,
    "kr": {
     "in": 1,
@@ -245,7 +180,7 @@
     "id": 3
    },
    "source": "https://www.haldirams.com/product/new-at-haldiram-s/aloo-bhujia",
-   "calc": "564 kcal per 100 g x 200 g pack",
+   "calc": "564 kcal per 100 g x 200 g pack; per 100 g: label per 100 g",
    "fact": "Haldiram's began as a shop in Bikaner, Rajasthan, in 1937",
    "factSource": "https://en.wikipedia.org/wiki/Haldiram%27s"
   },
@@ -253,7 +188,7 @@
    "id": "calories-v3-13",
    "label": "Big Mac",
    "detail": "The two-patty classic, McDonald's Japan",
-   "value": 524,
+   "value": 241,
    "known": 1,
    "kr": {
     "in": 1,
@@ -268,13 +203,14 @@
    },
    "source": "https://www.mcdonalds.co.jp/products/1210/",
    "fact": "A Pittsburgh-area franchisee created it in 1967",
-   "factSource": "https://en.wikipedia.org/wiki/Big_Mac"
+   "factSource": "https://en.wikipedia.org/wiki/Big_Mac",
+   "calc": "per 100 g: size 217 g: McDonald's Japan's site gives kcal but no weight; Japanese food site cites the Big Mac's standard product weight (標準製品重量) as 217 g, repeated by other JP sites. USDA SR Legacy US Big Mac is 219 g, consistent."
   },
   {
    "id": "calories-v3-14",
    "label": "Teriyaki McBurger",
    "detail": "Sweet soy-glazed burger, McDonald's Japan",
-   "value": 485,
+   "value": 309,
    "known": 3,
    "kr": {
     "in": 3,
@@ -288,13 +224,14 @@
     "id": 3
    },
    "source": "https://www.mcdonalds.co.jp/products/1070/",
-   "fact": "Its patty is pork, not beef"
+   "fact": "Its patty is pork, not beef",
+   "calc": "per 100 g: size 157 g: Japanese food site gives standard weight (標準重量) 157 g; McDonald's Japan does not publish weights."
   },
   {
    "id": "calories-v3-15",
    "label": "Filet-O-Fish",
    "detail": "Fish fillet burger with tartar sauce",
-   "value": 338,
+   "value": 240,
    "known": 1,
    "kr": {
     "in": 1,
@@ -308,7 +245,7 @@
     "id": 1
    },
    "source": "https://www.mcdonalds.co.jp/products/1110/",
-   "calc": "McDonald's Japan",
+   "calc": "McDonald's Japan; per 100 g: size 141 g: Japanese food site (2023): standard weight 141 g, measured 143 g. Another JP article gives 137 g for an older 326 kcal version; USDA US Filet-O-Fish is 134 g.",
    "fact": "It was invented in 1962 for Catholics skipping meat on Fridays",
    "factSource": "https://en.wikipedia.org/wiki/Filet-O-Fish"
   },
@@ -316,7 +253,7 @@
    "id": "calories-v3-17",
    "label": "Yoshinoya beef bowl",
    "detail": "Regular gyudon, beef and onion on rice",
-   "value": 633,
+   "value": 181,
    "known": 2,
    "kr": {
     "in": 3,
@@ -330,35 +267,15 @@
     "id": 2
    },
    "source": "https://www.yoshinoya.com/pdf/allergy/",
-   "calc": "Regular (namimori), Japan",
+   "calc": "Regular (namimori), Japan; per 100 g: size 349 g: Yoshinoya publishes no weights. Food site weighed a namimori: total 349 g (rice 253 g, beef 101 g). One sample only.",
    "fact": "Yoshinoya opened at Tokyo's fish market in 1899",
    "factSource": "https://en.wikipedia.org/wiki/Yoshinoya"
-  },
-  {
-   "id": "calories-v3-19",
-   "label": "Sukiya Mega beef bowl",
-   "detail": "The biggest size of Sukiya's gyudon",
-   "value": 1365,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 1,
-    "kr": 3,
-    "id": 3
-   },
-   "source": "https://images.zensho.co.jp/materials/sukiya/allergen/nutrition.pdf",
-   "fact": "That's almost twice the energy of a regular bowl"
   },
   {
    "id": "calories-v3-20",
    "label": "MOS Burger",
    "detail": "Japanese burger with meat sauce and tomato",
-   "value": 372,
+   "value": 176,
    "known": 2,
    "kr": {
     "in": 3,
@@ -372,7 +289,7 @@
     "id": 2
    },
    "source": "https://www.mos.jp/menu/pdf/nutrition.pdf",
-   "calc": "211.2 g burger",
+   "calc": "211.2 g burger; per 100 g: 211.2 g",
    "fact": "MOS stands for Mountain, Ocean, Sun",
    "factSource": "https://en.wikipedia.org/wiki/MOS_Burger"
   },
@@ -380,7 +297,7 @@
    "id": "calories-v3-21",
    "label": "Tuna mayo onigiri",
    "detail": "Rice ball wrapped in seaweed, 7-Eleven Japan",
-   "value": 258,
+   "value": 228,
    "known": 2,
    "kr": {
     "in": 3,
@@ -395,13 +312,14 @@
    },
    "source": "https://www.sej.co.jp/products/a/item/040313/",
    "fact": "The wrapper keeps the seaweed crisp until you pull it open",
-   "factSource": "https://en.wikipedia.org/wiki/Onigiri"
+   "factSource": "https://en.wikipedia.org/wiki/Onigiri",
+   "calc": "per 100 g: size 113 g: 7-Eleven Japan shows kcal only. A 2019 food-site weighing found its tuna-mayo onigiri 113 g (then 247 kcal); recipe renewed in 2021, now 258 kcal."
   },
   {
    "id": "calories-v3-22",
    "label": "Cup Noodles Chicken",
    "detail": "One cup of Nissin's instant noodles, US",
-   "value": 290,
+   "value": 453,
    "known": 1,
    "kr": {
     "in": 1,
@@ -415,14 +333,14 @@
     "id": 1
    },
    "source": "https://www.nissinfoods.com/product/cup-noodles/cup-noodles-chicken/",
-   "calc": "64 g cup",
+   "calc": "64 g cup; per 100 g: 64 g",
    "fact": "Nissin first sold Cup Noodles in 1971"
   },
   {
    "id": "calories-v3-23",
    "label": "Pocky Chocolate",
    "detail": "Box of chocolate-coated biscuit sticks",
-   "value": 200,
+   "value": 500,
    "known": 1,
    "kr": {
     "in": 1,
@@ -436,7 +354,7 @@
     "id": 1
    },
    "source": "https://www.pocky.com/products",
-   "calc": "1.41 oz box, US label",
+   "calc": "1.41 oz box, US label; per 100 g: 1.41 oz",
    "fact": "Glico launched Pocky in Japan in 1966",
    "factSource": "https://en.wikipedia.org/wiki/Pocky"
   },
@@ -444,7 +362,7 @@
    "id": "calories-v3-24",
    "label": "Shin Ramyun",
    "detail": "One 120 g pack of spicy Korean noodles",
-   "value": 520,
+   "value": 433,
    "known": 1,
    "kr": {
     "in": 2,
@@ -458,7 +376,7 @@
     "id": 2
    },
    "source": "https://nongshimusa.com/product-detail?pid=1",
-   "calc": "260 kcal per half pack, US label",
+   "calc": "260 kcal per half pack, US label; per 100 g: 120 g",
    "fact": "Nongshim has made it since 1986",
    "factSource": "https://en.wikipedia.org/wiki/Shin_Ramyun"
   },
@@ -466,7 +384,7 @@
    "id": "calories-v3-25",
    "label": "Buldak Hot Chicken Ramen",
    "detail": "One 140 g pack of fiery stir-fried noodles",
-   "value": 560,
+   "value": 400,
    "known": 2,
    "kr": {
     "in": 2,
@@ -480,7 +398,7 @@
     "id": 1
    },
    "source": "https://samyangamerica.com/buldak/original",
-   "calc": "US label",
+   "calc": "US label; per 100 g: 140 g",
    "fact": "Buldak means fire chicken in Korean",
    "factSource": "https://en.wikipedia.org/wiki/Buldak"
   },
@@ -488,7 +406,7 @@
    "id": "calories-v3-26",
    "label": "Orion Choco Pie",
    "detail": "One marshmallow and chocolate cake",
-   "value": 171,
+   "value": 438,
    "known": 1,
    "kr": {
     "in": 2,
@@ -502,56 +420,15 @@
     "id": 2
    },
    "source": "https://www.orionworld.com/goods/view/26?goodsno=5&category=0101",
-   "calc": "2,052 kcal per box of 12, divided by 12",
+   "calc": "2,052 kcal per box of 12, divided by 12; per 100 g: size 39 g: Orion: 12-piece box is 468 g and 2,052 kcal, so 39 g per pie.",
    "fact": "Lotte began selling a Choco Pie of its own in 1979",
    "factSource": "https://en.wikipedia.org/wiki/Choco_pie"
-  },
-  {
-   "id": "calories-v3-27",
-   "label": "PaNas 1",
-   "detail": "Fried chicken, rice and tea, McDonald's Indonesia",
-   "value": 682,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 3,
-    "kr": 3,
-    "id": 1
-   },
-   "source": "https://www.mcdonalds.co.id/menu/panas-1",
-   "fact": "It comes with rice and a fruit tea instead of fries"
-  },
-  {
-   "id": "calories-v3-28",
-   "label": "Ayam Krispy",
-   "detail": "One piece of fried chicken, McDonald's Indonesia",
-   "value": 189,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 3,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 3,
-    "kr": 3,
-    "id": 1
-   },
-   "source": "https://www.mcdonalds.co.id/menu/ayam-krispy-mcdonalds",
-   "fact": "Indonesia's first McDonald's opened in Jakarta in 1991",
-   "factSource": "https://en.wikipedia.org/wiki/List_of_countries_with_McDonald%27s_restaurants"
   },
   {
    "id": "calories-v3-29",
    "label": "Whopper",
    "detail": "Burger King's Whopper, from Hungry Jack's",
-   "value": 582,
+   "value": 208,
    "known": 1,
    "kr": {
     "in": 1,
@@ -565,7 +442,7 @@
     "id": 1
    },
    "source": "https://www.hungryjacks.com.au/menu/whopper",
-   "calc": "2,437 kJ divided by 4.184",
+   "calc": "2,437 kJ divided by 4.184; per 100 g: size 280 g: Hungry Jack's guide (8 Dec 2026): Whopper serving 280 g, 2,437 kJ per serve, 872 kJ/100 g.",
    "fact": "In Australia, Burger King is called Hungry Jack's",
    "factSource": "https://en.wikipedia.org/wiki/Hungry_Jack%27s"
   },
@@ -573,7 +450,7 @@
    "id": "calories-v3-31",
    "label": "Tim Tam",
    "detail": "One chocolate-coated biscuit, Arnott's",
-   "value": 96,
+   "value": 525,
    "known": 2,
    "kr": {
     "in": 3,
@@ -587,7 +464,7 @@
     "id": 3
    },
    "source": "https://www.arnotts.com.au/products/tim-tam-original",
-   "calc": "401 kJ per biscuit divided by 4.184",
+   "calc": "401 kJ per biscuit divided by 4.184; per 100 g: size 18.3 g: Pack nutrition panel: serving 1 biscuit 18.3 g (11 per 200 g pack), 401 kJ per serve, 2,190 kJ/100 g.",
    "fact": "It's named after a horse that won the 1958 Kentucky Derby",
    "factSource": "https://en.wikipedia.org/wiki/Tim_Tam"
   },
@@ -595,7 +472,7 @@
    "id": "calories-v3-32",
    "label": "Meat pie",
    "detail": "Four'N Twenty classic pie, Australia",
-   "value": 425,
+   "value": 243,
    "known": 3,
    "kr": {
     "in": 3,
@@ -609,14 +486,14 @@
     "id": 3
    },
    "source": "https://fourntwenty.com.au/products/classic-meat-pie",
-   "calc": "1,780 kJ per 175 g pie divided by 4.184",
+   "calc": "1,780 kJ per 175 g pie divided by 4.184; per 100 g: 175 g",
    "fact": "The label promises at least 25% meat"
   },
   {
    "id": "calories-v3-33",
    "label": "Greggs sausage roll",
    "detail": "Flaky pastry sausage roll from UK bakery Greggs",
-   "value": 347,
+   "value": 337,
    "known": 2,
    "kr": {
     "in": 3,
@@ -631,55 +508,14 @@
    },
    "source": "https://www.greggs.co.uk/menu/product/sausage-roll-1000446",
    "fact": "Greggs launched a vegan sausage roll in 2019",
-   "factSource": "https://en.wikipedia.org/wiki/Greggs"
-  },
-  {
-   "id": "calories-v3-34",
-   "label": "Baconator",
-   "detail": "Two beef patties with bacon, Wendy's UK",
-   "value": 1010,
-   "known": 2,
-   "kr": {
-    "in": 3,
-    "eu": 2,
-    "us": 1,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 3,
-    "kr": 3,
-    "id": 3
-   },
-   "source": "https://www.wendys.com/en-gb/menu-items/baconator",
-   "fact": "Wendy's left the UK in 2000 and came back in 2021",
-   "factSource": "https://en.wikipedia.org/wiki/Wendy%27s"
-  },
-  {
-   "id": "calories-v3-35",
-   "label": "Tim Hortons Iced Capp",
-   "detail": "16 oz frozen coffee drink, Tim Hortons UK",
-   "value": 305,
-   "known": 3,
-   "kr": {
-    "in": 3,
-    "eu": 3,
-    "us": 1,
-    "au": 3,
-    "br": 3,
-    "latam": 3,
-    "jp": 3,
-    "kr": 3,
-    "id": 3
-   },
-   "source": "https://timhortons.co.uk/information/26",
-   "fact": "Tim Hortons began in Hamilton, Ontario, in 1964",
-   "factSource": "https://en.wikipedia.org/wiki/Tim_Hortons"
+   "factSource": "https://en.wikipedia.org/wiki/Greggs",
+   "calc": "per 100 g: size 103 g: Greggs: portion 103 g, 347 kcal; 337 kcal per 100 g."
   },
   {
    "id": "calories-v3-36",
    "label": "Kinder Bueno",
    "detail": "Pack of two hazelnut cream wafer bars",
-   "value": 244,
+   "value": 567,
    "known": 1,
    "kr": {
     "in": 1,
@@ -693,58 +529,15 @@
     "id": 1
    },
    "source": "https://www.kinder.com/uk/en/kinder-bueno",
-   "calc": "122 kcal per bar x 2, UK label",
+   "calc": "122 kcal per bar x 2, UK label; per 100 g: size 43 g: Kinder UK: bar 21.5 g (122 kcal), single pack of two = 43 g. Label per 100 g is 572 kcal (difference is rounding).",
    "fact": "Ferrero launched it in Italy in 1990",
    "factSource": "https://en.wikipedia.org/wiki/Kinder_Bueno"
-  },
-  {
-   "id": "calories-v3-37",
-   "label": "Starbucks Caramel Frappuccino",
-   "detail": "Grande, blended with ice, whipped cream on top",
-   "value": 367,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "au": 1,
-    "br": 1,
-    "latam": 1,
-    "jp": 1,
-    "kr": 1,
-    "id": 1
-   },
-   "source": "https://www.starbucks.ch/en/menu/product/243850",
-   "calc": "Starbucks Switzerland",
-   "fact": "Starbucks bought the Frappuccino from a Boston-area café in 1994",
-   "factSource": "https://en.wikipedia.org/wiki/Frappuccino"
-  },
-  {
-   "id": "calories-v3-38",
-   "label": "Coca-Cola can",
-   "detail": "355 ml (12 fl oz) can, US",
-   "value": 140,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "au": 1,
-    "br": 1,
-    "latam": 1,
-    "jp": 1,
-    "kr": 1,
-    "id": 1
-   },
-   "source": "https://www.coca-cola.com/us/en/about-us/faq/how-much-sugar-is-in-coca-cola",
-   "fact": "A pharmacist invented it in Atlanta in 1886",
-   "factSource": "https://en.wikipedia.org/wiki/Coca-Cola"
   },
   {
    "id": "calories-v3-40",
    "label": "Snickers",
    "detail": "One full-size peanut and caramel bar, US",
-   "value": 250,
+   "value": 474,
    "known": 1,
    "kr": {
     "in": 1,
@@ -758,7 +551,7 @@
     "id": 1
    },
    "source": "https://www.snickers.com/products/chocolate/snickers-full-size-milk-chocolate-candy-bar-186-oz-bars",
-   "calc": "1.86 oz bar",
+   "calc": "1.86 oz bar; per 100 g: 1.86 oz",
    "fact": "It's named after a horse the Mars family loved",
    "factSource": "https://en.wikipedia.org/wiki/Snickers"
   },
@@ -766,7 +559,7 @@
    "id": "calories-v3-41",
    "label": "Krispy Kreme glazed doughnut",
    "detail": "One Original Glazed ring doughnut",
-   "value": 190,
+   "value": 388,
    "known": 1,
    "kr": {
     "in": 2,
@@ -781,13 +574,14 @@
    },
    "source": "https://images.kktestkitchen.com/ecomm/nutrition/11005-nutrition.pdf",
    "fact": "A lit Hot Now sign means fresh ones are coming off the line",
-   "factSource": "https://en.wikipedia.org/wiki/Krispy_Kreme"
+   "factSource": "https://en.wikipedia.org/wiki/Krispy_Kreme",
+   "calc": "per 100 g: size 49 g: Krispy Kreme branded label in USDA FoodData Central: serving 1 doughnut 49 g, 388 kcal/100 g (= 190 kcal)."
   },
   {
    "id": "calories-v3-42",
    "label": "Chick-fil-A Chicken Sandwich",
    "detail": "Fried chicken fillet and pickles on a bun",
-   "value": 420,
+   "value": 230,
    "known": 2,
    "kr": {
     "in": 3,
@@ -802,13 +596,14 @@
    },
    "source": "https://www.chick-fil-a.com/menu/chick-fil-a-chicken-sandwich",
    "fact": "Every Chick-fil-A closes on Sundays",
-   "factSource": "https://en.wikipedia.org/wiki/Chick-fil-A"
+   "factSource": "https://en.wikipedia.org/wiki/Chick-fil-A",
+   "calc": "per 100 g: size 183 g: Chick-fil-A's site gives no weight. Nutrition database lists 1 sandwich 183 g at 420 kcal; USDA SR Legacy (lab sample, fdcId 170790) has 187 g."
   },
   {
    "id": "calories-v3-43",
    "label": "Crunchwrap Supreme",
    "detail": "Taco Bell's folded, grilled tortilla",
-   "value": 530,
+   "value": 214,
    "known": 2,
    "kr": {
     "in": 2,
@@ -823,13 +618,14 @@
    },
    "source": "https://www.tacobell.com/food/specialties/crunchwrap-supreme",
    "fact": "It was designed in 2005 to be easy to eat in a car",
-   "factSource": "https://en.wikipedia.org/wiki/Crunchwrap_Supreme"
+   "factSource": "https://en.wikipedia.org/wiki/Crunchwrap_Supreme",
+   "calc": "per 100 g: size 248 g: Taco Bell US publishes no weights; Taco Bell's own Finland guide (3/2021) gives Crunchwrap Supreme (beef) 248 g. Older US database entries give 254 g (-> 208.7)."
   },
   {
    "id": "calories-v3-44",
    "label": "Cheesy Gordita Crunch",
    "detail": "Taco Bell taco wrapped in cheesy flatbread",
-   "value": 480,
+   "value": 271,
    "known": 3,
    "kr": {
     "in": 3,
@@ -844,13 +640,14 @@
    },
    "source": "https://www.tacobell.com/food/tacos/cheesy-gordita-crunch",
    "fact": "Glen Bell founded Taco Bell in California in 1962",
-   "factSource": "https://en.wikipedia.org/wiki/Taco_Bell"
+   "factSource": "https://en.wikipedia.org/wiki/Taco_Bell",
+   "calc": "per 100 g: size 177 g: Taco Bell US publishes no weights; Taco Bell Finland guide (3/2021) gives Cheesy Gordita Crunch (beef) 177 g (other editions 172-175 g). Finnish version is 521 kcal vs US 480, so recipe may differ."
   },
   {
    "id": "calories-v3-45",
    "label": "Double-Double",
    "detail": "In-N-Out's two-patty cheeseburger",
-   "value": 610,
+   "value": 213,
    "known": 2,
    "kr": {
     "in": 3,
@@ -864,14 +661,14 @@
     "id": 3
    },
    "source": "https://www.in-n-out.com/docs/default-source/downloads/nutrition_info.pdf",
-   "calc": "287 g with onion",
-   "fact": "Ordered Protein Style, wrapped in lettuce, it drops to 460 kcal"
+   "calc": "287 g with onion; per 100 g: 287 g",
+   "fact": "Per serving: 610 kcal"
   },
   {
    "id": "calories-v3-46",
    "label": "In-N-Out fries",
    "detail": "One order of fries, cut fresh in store",
-   "value": 360,
+   "value": 288,
    "known": 3,
    "kr": {
     "in": 3,
@@ -885,7 +682,7 @@
     "id": 3
    },
    "source": "https://www.in-n-out.com/docs/default-source/downloads/nutrition_info.pdf",
-   "calc": "125 g",
+   "calc": "125 g; per 100 g: 125 g",
    "fact": "In-N-Out prints small Bible verse references on its cups",
    "factSource": "https://en.wikipedia.org/wiki/In-N-Out_Burger"
   },
@@ -893,7 +690,7 @@
    "id": "calories-v3-47",
    "label": "McDonald's soft serve cone",
    "detail": "Vanilla soft serve in a cone, McDonald's India",
-   "value": 100,
+   "value": 154,
    "known": 1,
    "kr": {
     "in": 1,
@@ -907,15 +704,15 @@
     "id": 1
    },
    "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "calc": "65 g",
-   "fact": "With Oreo crumbs on top it reaches 163 kcal",
+   "calc": "65 g; per 100 g: 65 g",
+   "fact": "Per serving: 100 kcal",
    "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
   },
   {
    "id": "calories-v3-48",
    "label": "Hot fudge sundae",
    "detail": "Regular soft serve with hot fudge, McDonald's India",
-   "value": 122,
+   "value": 188,
    "known": 1,
    "kr": {
     "in": 1,
@@ -929,15 +726,15 @@
     "id": 1
    },
    "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "calc": "65 g",
-   "fact": "The medium size has 217 kcal",
+   "calc": "65 g; per 100 g: 65 g",
+   "fact": "Per serving: 122 kcal",
    "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
   },
   {
    "id": "calories-v3-49",
    "label": "KitKat McFlurry",
    "detail": "Regular size, McDonald's India",
-   "value": 210,
+   "value": 250,
    "known": 1,
    "kr": {
     "in": 1,
@@ -951,79 +748,15 @@
     "id": 1
    },
    "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "calc": "84 g",
-   "fact": "With brownie pieces added it reaches 298 kcal",
+   "calc": "84 g; per 100 g: 84 g",
+   "fact": "Per serving: 210 kcal",
    "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
-  },
-  {
-   "id": "calories-v3-51",
-   "label": "McCafé chocolate shake",
-   "detail": "Large 14 oz chocolate shake, McDonald's India",
-   "value": 400,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "au": 1,
-    "br": 1,
-    "latam": 1,
-    "jp": 1,
-    "kr": 1,
-    "id": 1
-   },
-   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "calc": "310 ml",
-   "fact": "The 10 oz size has 271 kcal",
-   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
-  },
-  {
-   "id": "calories-v3-52",
-   "label": "McCafé cappuccino",
-   "detail": "Large 355 ml cappuccino, McDonald's India",
-   "value": 219,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "au": 1,
-    "br": 1,
-    "latam": 1,
-    "jp": 1,
-    "kr": 1,
-    "id": 1
-   },
-   "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "fact": "A small one has 125 kcal",
-   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
-  },
-  {
-   "id": "calories-v3-53",
-   "label": "Red Bull",
-   "detail": "250 ml can of the original",
-   "value": 113,
-   "known": 1,
-   "kr": {
-    "in": 1,
-    "eu": 1,
-    "us": 1,
-    "au": 1,
-    "br": 1,
-    "latam": 1,
-    "jp": 1,
-    "kr": 1,
-    "id": 1
-   },
-   "source": "https://www.redbull.com/ae-en/energydrink/products/red-bull-energy-drink-ingredients-list",
-   "fact": "Red Bull went on sale in Austria in 1987",
-   "factSource": "https://en.wikipedia.org/wiki/Red_Bull"
   },
   {
    "id": "calories-v3-54",
    "label": "Big Bob",
    "detail": "Bob's big double burger, Brazil",
-   "value": 602,
+   "value": 258,
    "known": 3,
    "kr": {
     "in": 3,
@@ -1037,7 +770,7 @@
     "id": 3
    },
    "source": "https://bobs.com.br/media/filer_public/03/69/0369f82c-ada3-4fe9-b605-f4869eee5cdf/nutri_bigbob.png",
-   "calc": "258 kcal per 100 g, a sandwich is 7/3 of that",
+   "calc": "258 kcal per 100 g, a sandwich is 7/3 of that; per 100 g: label per 100 g",
    "fact": "Bob's was founded in Rio in 1952 by tennis champion Bob Falkenburg",
    "factSource": "https://en.wikipedia.org/wiki/Bob%27s"
   },
@@ -1045,7 +778,7 @@
    "id": "calories-v3-r28-1",
    "label": "KFC Original Recipe chicken",
    "detail": "One piece of fried chicken, KFC Japan",
-   "value": 218,
+   "value": 251,
    "known": 1,
    "kr": {
     "in": 1,
@@ -1059,7 +792,7 @@
     "id": 1
    },
    "source": "https://www.kfc.co.jp/api/assets/food-info-nutrition",
-   "calc": "Average 87 g piece, KFC Japan table of 25 Nov 2026",
+   "calc": "Average 87 g piece, KFC Japan table of 25 Nov 2026; per 100 g: 87 g",
    "fact": "A 1970s ad campaign made KFC a Christmas custom in Japan",
    "factSource": "https://en.wikipedia.org/wiki/Observance_of_Christmas_by_country#Japan"
   },
@@ -1067,7 +800,7 @@
    "id": "calories-v3-r28-2",
    "label": "Ferrero Rocher",
    "detail": "One gold-wrapped hazelnut chocolate",
-   "value": 75,
+   "value": 600,
    "known": 1,
    "kr": {
     "in": 1,
@@ -1081,7 +814,7 @@
     "id": 1
    },
    "source": "https://fdc.nal.usda.gov/food-details/2560042/nutrients",
-   "calc": "150 kcal per 2 pieces (25 g), US label, divided by 2",
+   "calc": "150 kcal per 2 pieces (25 g), US label, divided by 2; per 100 g: 150 kcal per 2 pieces (25 g)",
    "fact": "It's named after a grotto at Lourdes, the Rocher de Massabielle",
    "factSource": "https://en.wikipedia.org/wiki/Ferrero_Rocher"
   },
@@ -1089,7 +822,7 @@
    "id": "calories-v3-r28-3",
    "label": "Doritos Nacho Cheese",
    "detail": "1.75 oz (49.6 g) snack bag, US",
-   "value": 240,
+   "value": 484,
    "known": 1,
    "kr": {
     "in": 2,
@@ -1103,7 +836,7 @@
     "id": 2
    },
    "source": "https://fdc.nal.usda.gov/food-details/1460170/nutrients",
-   "calc": "US label of the 1.75 oz bag",
+   "calc": "US label of the 1.75 oz bag; per 100 g: (49.6 g)",
    "fact": "The first Doritos were made at a restaurant inside Disneyland",
    "factSource": "https://en.wikipedia.org/wiki/Doritos"
   },
@@ -1111,7 +844,7 @@
    "id": "calories-v3-r28-4",
    "label": "Kinder Joy",
    "detail": "One egg of cocoa cream and wafer balls, with a toy",
-   "value": 110,
+   "value": 550,
    "known": 1,
    "kr": {
     "in": 1,
@@ -1125,7 +858,7 @@
     "id": 1
    },
    "source": "https://fdc.nal.usda.gov/food-details/2631778/nutrients",
-   "calc": "US label, one 20 g egg",
+   "calc": "US label, one 20 g egg; per 100 g: 20 g",
    "fact": "Ferrero first sold it in Italy in 2001",
    "factSource": "https://en.wikipedia.org/wiki/Kinder_Joy"
   },
@@ -1133,7 +866,7 @@
    "id": "calories-v3-r28-5",
    "label": "Cinnabon Classic Roll",
    "detail": "Cinnamon roll with cream cheese frosting",
-   "value": 880,
+   "value": 365,
    "known": 2,
    "kr": {
     "in": 2,
@@ -1148,13 +881,14 @@
    },
    "source": "https://www.cinnabon.com/menu/classic-roll",
    "fact": "The first Cinnabon opened in a mall near Seattle in December 1985",
-   "factSource": "https://en.wikipedia.org/wiki/Cinnabon"
+   "factSource": "https://en.wikipedia.org/wiki/Cinnabon",
+   "calc": "per 100 g: size 241 g: Earlier Cinnabon guide: Classic Roll '1 (241g)' with the same nutrient row as the current W3 2026 guide (which lists '1 Roll' only). That older PDF link is now dead; another Cinnabon guide says 268 g (-> 328.4)."
   },
   {
    "id": "calories-v3-r28-6",
    "label": "Subway tuna sub",
    "detail": "Regular-size tuna sandwich, Subway Japan",
-   "value": 350,
+   "value": 184,
    "known": 1,
    "kr": {
     "in": 1,
@@ -1168,9 +902,261 @@
     "id": 1
    },
    "source": "https://subway.co.jp/documents/pdf/eiyo.pdf",
-   "calc": "Regular size with the recommended bread, dressing and vegetables",
+   "calc": "Regular size with the recommended bread, dressing and vegetables; per 100 g: size 190 g: Subway Japan's PDF gives no weight. FatSecret JP (archived entry) lists Subway ツナ 1個 (190 g) = 350 kcal, matching the card's kcal exactly.",
    "fact": "Subway began in Bridgeport, Connecticut, in 1965",
    "factSource": "https://en.wikipedia.org/wiki/Subway_(restaurant)"
+  },
+  {
+   "id": "calories-v3-r30-1",
+   "label": "Heinz Tomato Ketchup",
+   "detail": "Tomato ketchup, Kraft Heinz",
+   "value": 102,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 2,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://world.openfoodfacts.org/product/87157239",
+   "calc": "label (EU/UK 570 g bottle): 435 kJ / 102 kcal per 100 g",
+   "fact": "Every 100 g of Heinz Ketchup is made from 148 g of tomatoes"
+  },
+  {
+   "id": "calories-v3-r30-2",
+   "label": "Raffaello",
+   "detail": "Coconut and almond sweets, Ferrero",
+   "value": 627,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 2,
+    "au": 2,
+    "br": 2,
+    "latam": 2,
+    "jp": 3,
+    "kr": 2,
+    "id": 2
+   },
+   "source": "https://world.openfoodfacts.org/product/8000500129364",
+   "calc": "label: 2600 kJ / 627 kcal per 100 g",
+   "fact": "Ferrero first sold Raffaello in 1990"
+  },
+  {
+   "id": "calories-v3-r30-3",
+   "label": "Orbit Spearmint gum",
+   "detail": "Sugar-free chewing gum, Wrigley",
+   "value": 149,
+   "known": 2,
+   "kr": {
+    "in": 1,
+    "eu": 1,
+    "us": 1,
+    "au": 2,
+    "br": 2,
+    "latam": 1,
+    "jp": 3,
+    "kr": 3,
+    "id": 2
+   },
+   "source": "https://world.openfoodfacts.org/product/4009900412117",
+   "calc": "label (EU 64 g tub): 621 kJ / 149 kcal per 100 g",
+   "fact": "All its calories come from sweeteners called polyols, not sugar"
+  },
+  {
+   "id": "calories-v3-r30-4",
+   "label": "Avocado",
+   "detail": "Raw avocado flesh",
+   "value": 160,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 2,
+    "id": 1
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
+   "calc": "USDA SR Legacy 171705: 160 kcal per 100 g",
+   "fact": "Avocados only start to ripen once they are picked from the tree"
+  },
+  {
+   "id": "calories-v3-r30-5",
+   "label": "Olive oil",
+   "detail": "Cooking oil pressed from olives",
+   "value": 884,
+   "known": 1,
+   "kr": {
+    "in": 2,
+    "eu": 1,
+    "us": 1,
+    "au": 1,
+    "br": 1,
+    "latam": 1,
+    "jp": 1,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/171413/nutrients",
+   "calc": "USDA SR Legacy 171413: 884 kcal per 100 g",
+   "fact": "Spain produces more olive oil than any other country"
+  },
+  {
+   "id": "calories-v3-r30-6",
+   "label": "Meiji Bulgaria Yogurt",
+   "detail": "Plain yogurt, Meiji, Japan",
+   "value": 62,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://www.meiji.co.jp/products/yogurt/4902705011625.html",
+   "calc": "maker page: 62 kcal per 100 g (LB81 Plain 400 g)",
+   "fact": "Bulgaria gave Meiji permission to use its name on this yogurt in 1973"
+  },
+  {
+   "id": "calories-v3-r30-7",
+   "label": "Feijoada",
+   "detail": "Black bean and pork stew, Brazil",
+   "value": 117,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 1,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://cfn.org.br/wp-content/uploads/2017/03/taco_4_edicao_ampliada_e_revisada.pdf",
+   "calc": "TACO table (Unicamp), item 540 Feijoada: 117 kcal per 100 g",
+   "fact": "In Brazil, feijoada is a traditional dish for Wednesdays and Saturdays"
+  },
+  {
+   "id": "calories-v3-r30-8",
+   "label": "Tapioca with butter",
+   "detail": "Cassava starch crepe, a Brazilian street snack",
+   "value": 348,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 1,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://cfn.org.br/wp-content/uploads/2017/03/taco_4_edicao_ampliada_e_revisada.pdf",
+   "calc": "TACO table (Unicamp), item 551 Tapioca, com manteiga: 348 kcal per 100 g",
+   "fact": "Brazilian tapioca is made from cassava starch, with no flour or eggs"
+  },
+  {
+   "id": "calories-v3-r30-9",
+   "label": "Amul Butter",
+   "detail": "Salted table butter, Amul, India",
+   "value": 724,
+   "known": 3,
+   "kr": {
+    "in": 1,
+    "eu": 3,
+    "us": 3,
+    "au": 3,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://world.openfoodfacts.org/product/8901262010016",
+   "calc": "label (100 g pack): 724 kcal per 100 g",
+   "fact": "The Amul girl in a polka dot dress has advertised it since 1966"
+  },
+  {
+   "id": "calories-v3-r30-10",
+   "label": "Heinz Beanz",
+   "detail": "Baked beans in tomato sauce, Heinz UK",
+   "value": 81,
+   "known": 3,
+   "kr": {
+    "in": 3,
+    "eu": 1,
+    "us": 2,
+    "au": 1,
+    "br": 3,
+    "latam": 3,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://world.openfoodfacts.org/product/5000157145413",
+   "calc": "label (UK 415 g can): 339 kJ / 81 kcal per 100 g",
+   "fact": "Heinz Beanz were first sold in Britain at Fortnum and Mason in 1901"
+  },
+  {
+   "id": "calories-v3-r30-11",
+   "label": "Kimchi",
+   "detail": "Spicy fermented cabbage, Korea",
+   "value": 15.0,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 2,
+    "us": 2,
+    "au": 2,
+    "br": 3,
+    "latam": 3,
+    "jp": 1,
+    "kr": 1,
+    "id": 2
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170392/nutrients",
+   "calc": "USDA SR Legacy 170392 'Cabbage, kimchi': 15 kcal per 100 g",
+   "fact": "UNESCO lists Korea's kimchi making as a cultural heritage of humanity"
+  },
+  {
+   "id": "calories-v3-r30-12",
+   "label": "Pecans",
+   "detail": "Nuts from a tree native to the US and Mexico",
+   "value": 691,
+   "known": 2,
+   "kr": {
+    "in": 3,
+    "eu": 3,
+    "us": 1,
+    "au": 2,
+    "br": 3,
+    "latam": 2,
+    "jp": 3,
+    "kr": 3,
+    "id": 3
+   },
+   "source": "https://fdc.nal.usda.gov/food-details/170182/nutrients",
+   "calc": "USDA SR Legacy 170182 'Nuts, pecans': 691 kcal per 100 g",
+   "fact": "The pecan is the state tree of Texas"
   }
  ]
 }

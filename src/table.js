@@ -560,7 +560,8 @@
     if (!this.reduce) await wait(res.correct ? 260 : 200);
     if (this.interrupt && this.interrupt()) return;
     if (g.over) {
-      await wait(this.reduce ? 100 : 420);
+      // 13 Dec 2026 (his note on answers shown too briefly): the last card stays in its true place long enough to read.
+      await wait(this.reduce ? 600 : 1500);
       this.phase = "idle";
       if (this.mode === "tour") this.finishStop();
       else if (this.mode === "rush") this.rushRound();

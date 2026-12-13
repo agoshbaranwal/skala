@@ -56,7 +56,8 @@
   const firstWords = (d) => tx("{x} first", { x: d.top || tx("Highest") });
 
   // Four tiles of one category, no two a coin flip, from a window of the pool as wide as the stage allows.
-  function apart4(d, pool, rand, seen, span) {
+  // ok (13 Dec 2026): Medium and Hard also ask that the four sit close in number (T._.band), for the first 35 tries.
+  function apart4(d, pool, rand, seen, span, ok) {
     const fmt = (c) => E.format(c.value, d.format);
     for (let tries = 0; tries < 50; tries++) {
       const free = pool.filter((c) => !seen.has(c.id));
@@ -64,7 +65,7 @@
       const w = Math.max(8, Math.round(free.length * span)), at = Math.floor(rand() * Math.max(1, free.length - w + 1));
       const win = shuffle(free.slice(at, at + w), rand), out = [];
       for (const c of win) { if (out.length >= 4) break; if (out.every((o) => fmt(o) !== fmt(c) && !E.closeTo(d, o, c) && o.value !== c.value && (!T._.apart || T._.apart(o, c)))) out.push(c); }
-      if (out.length === 4) return out;
+      if (out.length === 4 && (!ok || tries >= 35 || ok(out))) return out;
     }
     return null;
   }
@@ -109,17 +110,30 @@
           const withPic = free.filter((c) => c.pic), from = withPic.length ? withPic : free;
           const c = from[Math.floor(rand() * from.length)], i = all.indexOf(c);
           const reach = Math.max(3, Math.round(all.length * reachOf(st)));
-          const near = shuffle(all.filter((x, j) => x !== c && Math.abs(j - i) <= reach && fmt(x) !== fmt(c) && !E.closeTo(d, x, c)), rand), fakes = [];
+          let near = shuffle(all.filter((x, j) => x !== c && Math.abs(j - i) <= reach && fmt(x) !== fmt(c) && !E.closeTo(d, x, c)), rand), fakes = [];
+          // 13 Dec 2026: on Medium and Hard the wrong numbers sit close to the right one (T._.band), when three such are there.
+          if (st !== "easy") { const close = near.filter((x) => T._.band(d, x, c, st, all)); if (close.length >= 3) near = close.concat(near.filter((x) => close.indexOf(x) < 0)); }
           for (const x of near) { if (fakes.length >= 3) break; if (fakes.every((f) => fmt(f) !== fmt(x))) fakes.push(x); }
           if (fakes.length < 3) continue;
           seen.add(c.id);
           return { kind: kind, deck: d, st: st, c: c, opts: [c].concat(fakes).sort((a, b) => a.value - b.value) };
         }
         if (kind === "pair") {
-          const two = apart4(d, pool, rand, seen, SPAN[st]);
-          if (!two) continue;
-          const [a, b] = shuffle(two, rand).slice(0, 2);
-          if (sizeLike(d) && Math.max(a.value, b.value) / Math.min(a.value, b.value) < (st === "easy" ? 2.5 : st === "normal" ? 1.4 : 1.05)) continue;
+          let a = null, b = null;
+          if (st === "easy") {
+            const two = apart4(d, pool, rand, seen, SPAN[st]);
+            if (!two) continue;
+            [a, b] = shuffle(two, rand).slice(0, 2);
+            if (sizeLike(d) && Math.max(a.value, b.value) / Math.min(a.value, b.value) < 2.5) continue;
+          } else {
+            // 13 Dec 2026: Medium and Hard pairs close in number (T._.band), wherever the two sit in the list.
+            const free = shuffle(pool.filter((c) => !seen.has(c.id)), rand);
+            for (const x of free.slice(0, 24)) {
+              const ys = free.filter((y) => y !== x && fmt(y) !== fmt(x) && !E.closeTo(d, x, y) && T._.band(d, x, y, st, pool) && (!T._.apart || T._.apart(x, y)));
+              if (ys.length) { a = x; b = ys[Math.floor(rand() * ys.length)]; break; }
+            }
+            if (!a) continue;
+          }
           seen.add(a.id); seen.add(b.id);
           return { kind: kind, deck: d, st: st, c: a.value > b.value ? a : b, opts: [a, b] };
         }
@@ -132,8 +146,10 @@
             const ri = pool.indexOf(r);
             const far = (x) => (sizeLike(d) ? Math.max(x.value, r.value) / Math.min(x.value, r.value) >= need : Math.abs(pool.indexOf(x) - ri) >= Math.max(2, Math.round(pool.length * rankNeed)));
             const ok = (x) => !seen.has(x.id) && x !== r && far(x) && (!T._.apart || T._.apart(x, r));
-            const up = shuffle(pool.filter((x) => x.value > r.value && ok(x)), rand), down = shuffle(pool.filter((x) => x.value < r.value && ok(x)), rand);
+            let up = shuffle(pool.filter((x) => x.value > r.value && ok(x)), rand), down = shuffle(pool.filter((x) => x.value < r.value && ok(x)), rand);
             const nUp = 1 + Math.floor(rand() * 3);
+            // 13 Dec 2026: on Medium and Hard the four sit near the thing they're measured against, when enough do.
+            if (st !== "easy") { const nearR = (x) => T._.band(d, x, r, st, pool, true), u2 = up.filter(nearR), d2 = down.filter(nearR); if (u2.length >= nUp && d2.length >= 4 - nUp) { up = u2; down = d2; } }
             if (up.length < nUp || down.length < 4 - nUp) continue;
             const four = up.slice(0, nUp).concat(down.slice(0, 4 - nUp));
             if (four.some((x, i) => four.some((y, j) => i < j && E.closeTo(d, x, y)))) continue;
@@ -144,7 +160,8 @@
           seen.add(made.r.id); made.four.forEach((x) => seen.add(x.id));
           return { kind: kind, deck: d, st: st, c: made.r, ref: made.r, opts: made.four };
         }
-        const four = apart4(d, pool, rand, seen, n >= QUIZ_N - 2 ? SPAN.hard : SPAN[st]);
+        const near4 = (f) => { const o = f.slice().sort((a, b) => a.value - b.value); return o.every((c, j) => j === 0 || T._.band(d, o[j - 1], c, st, pool, true)); };
+        const four = apart4(d, pool, rand, seen, n >= QUIZ_N - 2 ? SPAN.hard : SPAN[st], st === "easy" ? null : near4);
         if (!four) continue;
         four.forEach((c) => seen.add(c.id));
         const c = kind === "top" || kind === "order" ? four.slice().sort((a, b) => b.value - a.value)[0] : four[Math.floor(rand() * 4)];

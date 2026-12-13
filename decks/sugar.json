@@ -9,14 +9,14 @@
   "suffix": " g",
   "compactFrom": null
  },
- "scope": "Grams in one can, bottle or cup as sold, from its label",
+ "scope": "Per 100 ml. A teaspoon of sugar: 4 g",
  "gap": 0.02,
  "cards": [
   {
    "id": "sugar-v3-1",
    "label": "Coca-Cola Zero Sugar",
    "detail": "Standard can, sweetened without sugar",
-   "value": 0,
+   "value": 0.0,
    "known": 1,
    "kr": {
     "in": 1,
@@ -30,7 +30,7 @@
     "id": 1
    },
    "source": "https://www.coca-cola.com/gb/en/brands/coca-cola-zero-sugar",
-   "calc": "0 g sugars per 100 ml, UK label",
+   "calc": "0 g sugars per 100 ml, UK label; per 100 ml: label per 100 ml",
    "fact": "It launched in 2005 as Coke Zero",
    "factSource": "https://en.wikipedia.org/wiki/Coca-Cola_Zero_Sugar"
   },
@@ -38,7 +38,7 @@
    "id": "sugar-v3-2",
    "label": "Yakult",
    "detail": "Tiny 65 ml bottle of cultured milk",
-   "value": 8.8,
+   "value": 13.5,
    "known": 1,
    "kr": {
     "in": 2,
@@ -52,14 +52,14 @@
     "id": 1
    },
    "source": "https://www.yakult.co.uk/products/yakult-original/",
-   "calc": "8.8 g per bottle, UK label",
+   "calc": "8.8 g per bottle, UK label; per 100 ml: 65 ml",
    "fact": "Each bottle holds about 20 billion of its live bacteria"
   },
   {
    "id": "sugar-v3-3",
    "label": "Capri-Sun Orange",
    "detail": "200 ml foil pouch with a straw, UK",
-   "value": 8.8,
+   "value": 4.4,
    "known": 1,
    "kr": {
     "in": 3,
@@ -73,7 +73,7 @@
     "id": 3
    },
    "source": "https://www.capri-sun.com/en-gb/products/original/",
-   "calc": "4.4 g per 100 ml x 200 ml",
+   "calc": "4.4 g per 100 ml x 200 ml; per 100 ml: label per 100 ml",
    "fact": "Its recipe changes from country to country to suit local tastes",
    "factSource": "https://www.capri-sun.com/en-gb/"
   },
@@ -81,7 +81,7 @@
    "id": "sugar-v3-4",
    "label": "Sprite (UK)",
    "detail": "330 ml can, as sold in the UK",
-   "value": 14.5,
+   "value": 4.4,
    "known": 1,
    "kr": {
     "in": 1,
@@ -95,7 +95,7 @@
     "id": 1
    },
    "source": "https://www.coca-cola.com/gb/en/brands/sprite",
-   "calc": "4.4 g per 100 ml x 330 ml",
+   "calc": "4.4 g per 100 ml x 330 ml; per 100 ml: label per 100 ml",
    "fact": "India's Sprite has 2.7 times as much sugar per 100 ml",
    "factSource": "https://www.coca-cola.com/in/en/brands/sprite/products"
   },
@@ -103,7 +103,7 @@
    "id": "sugar-v3-5",
    "label": "Fanta Orange (UK)",
    "detail": "330 ml can, as sold in the UK",
-   "value": 14.9,
+   "value": 4.5,
    "known": 1,
    "kr": {
     "in": 1,
@@ -117,7 +117,7 @@
     "id": 1
    },
    "source": "https://www.coca-cola.com/gb/en/brands/fanta",
-   "calc": "4.5 g per 100 ml x 330 ml",
+   "calc": "4.5 g per 100 ml x 330 ml; per 100 ml: label per 100 ml",
    "fact": "Fanta was first made in wartime Germany, in 1940",
    "factSource": "https://en.wikipedia.org/wiki/Fanta"
   },
@@ -125,7 +125,7 @@
    "id": "sugar-v3-6",
    "label": "Fanta Strawberry",
    "detail": "390 ml bottle, as sold in Indonesia",
-   "value": 15.6,
+   "value": 4.0,
    "known": 3,
    "kr": {
     "in": 3,
@@ -139,14 +139,14 @@
     "id": 1
    },
    "source": "https://www.coca-cola.com/id/id/brands/fanta",
-   "calc": "10 g per 250 ml serving x 390 ml",
+   "calc": "10 g per 250 ml serving x 390 ml; per 100 ml: x x 390 ml",
    "fact": "Its label counts one bottle as one and a half servings"
   },
   {
    "id": "sugar-v3-7",
    "label": "Starbucks Caffè Latte",
    "detail": "Grande, 16 fl oz, no syrup",
-   "value": 18,
+   "value": 3.8,
    "known": 1,
    "kr": {
     "in": 1,
@@ -160,7 +160,7 @@
     "id": 1
    },
    "source": "https://www.starbucks.com/apiproxy/v1/ordering/407/hot",
-   "calc": "US menu",
+   "calc": "US menu; per 100 ml: 16 fl oz",
    "fact": "That's a third of the sugar in a Grande Caramel Frappuccino",
    "factSource": "https://www.starbucks.com/apiproxy/v1/ordering/424/iced"
   },
@@ -168,7 +168,7 @@
    "id": "sugar-v3-8",
    "label": "Charged by Thums Up",
    "detail": "250 ml bottle of India's energy drink",
-   "value": 18.3,
+   "value": 7.3,
    "known": 3,
    "kr": {
     "in": 1,
@@ -182,14 +182,14 @@
     "id": 3
    },
    "source": "https://www.coca-cola.com/in/en/brands/charged-by-thums-up",
-   "calc": "7.3 g per 100 ml x 250 ml",
+   "calc": "7.3 g per 100 ml x 250 ml; per 100 ml: label per 100 ml",
    "fact": "Its label says to drink no more than 500 ml a day"
   },
   {
    "id": "sugar-v3-9",
    "label": "Chilsung Cider",
    "detail": "250 ml can of Korean lemon-lime soda",
-   "value": 21,
+   "value": 8.4,
    "known": 3,
    "kr": {
     "in": 3,
@@ -203,7 +203,7 @@
     "id": 3
    },
    "source": "https://fdc.nal.usda.gov/food-details/2085659/nutrients",
-   "calc": "US label of the Lotte Chilsung can",
+   "calc": "US label of the Lotte Chilsung can; per 100 ml: 250 ml",
    "fact": "Its name means seven stars",
    "factSource": "https://en.wikipedia.org/wiki/Chilsung_Cider"
   },
@@ -211,7 +211,7 @@
    "id": "sugar-v3-10",
    "label": "Frestea Jasmine Tea",
    "detail": "350 ml bottle of sweet tea, Indonesia",
-   "value": 21,
+   "value": 6.0,
    "known": 3,
    "kr": {
     "in": 3,
@@ -225,14 +225,14 @@
     "id": 1
    },
    "source": "https://www.coca-cola.com/id/id/brands/frestea",
-   "calc": "15 g per 250 ml serving x 350 ml",
+   "calc": "15 g per 250 ml serving x 350 ml; per 100 ml: x x 350 ml",
    "fact": "Its label serving is 250 ml, less than the smallest bottle"
   },
   {
    "id": "sugar-v3-11",
    "label": "Kuat Guaraná",
    "detail": "350 ml can of Brazilian guaraná soda",
-   "value": 23,
+   "value": 6.6,
    "known": 3,
    "kr": {
     "in": 3,
@@ -246,13 +246,14 @@
     "id": 3
    },
    "source": "https://www.coca-cola.com/br/pt/brands/kuat",
-   "fact": "One can gives 46% of the daily added sugar on its label"
+   "fact": "One can gives 46% of the daily added sugar on its label",
+   "calc": "per 100 ml: 350 ml"
   },
   {
    "id": "sugar-v3-12",
    "label": "Starbucks Iced Matcha Latte",
    "detail": "Grande, 16 fl oz, over ice",
-   "value": 25,
+   "value": 5.3,
    "known": 2,
    "kr": {
     "in": 2,
@@ -266,7 +267,7 @@
     "id": 1
    },
    "source": "https://www.starbucks.com/apiproxy/v1/ordering/468/iced",
-   "calc": "US menu",
+   "calc": "US menu; per 100 ml: 16 fl oz",
    "fact": "It has more sugar than a Grande Caffè Latte",
    "factSource": "https://www.starbucks.com/apiproxy/v1/ordering/407/hot"
   },
@@ -274,7 +275,7 @@
    "id": "sugar-v3-13",
    "label": "Lipton Iced Tea Peach",
    "detail": "500 ml bottle, as sold in the US",
-   "value": 26,
+   "value": 5.2,
    "known": 1,
    "kr": {
     "in": 1,
@@ -289,13 +290,14 @@
    },
    "source": "https://fdc.nal.usda.gov/food-details/1593391/nutrients",
    "fact": "Unilever and PepsiCo make Lipton's iced teas together",
-   "factSource": "https://en.wikipedia.org/wiki/Lipton"
+   "factSource": "https://en.wikipedia.org/wiki/Lipton",
+   "calc": "per 100 ml: 500 ml"
   },
   {
    "id": "sugar-v3-14",
    "label": "Red Bull",
    "detail": "250 ml can of the original",
-   "value": 27,
+   "value": 10.8,
    "known": 1,
    "kr": {
     "in": 1,
@@ -310,13 +312,14 @@
    },
    "source": "https://www.redbull.com/gb-en/energydrink/red-bull-energy-drink",
    "fact": "It grew out of a Thai drink called Krating Daeng",
-   "factSource": "https://en.wikipedia.org/wiki/Red_Bull"
+   "factSource": "https://en.wikipedia.org/wiki/Red_Bull",
+   "calc": "per 100 ml: 250 ml"
   },
   {
    "id": "sugar-v3-15",
    "label": "Banana-flavoured milk",
    "detail": "Binggrae's 240 ml jar-shaped bottle, Korea",
-   "value": 27,
+   "value": 11.2,
    "known": 3,
    "kr": {
     "in": 3,
@@ -330,13 +333,14 @@
     "id": 2
    },
    "source": "https://www.bing.co.kr/product/detail?PDT=123",
-   "fact": "It has topped Korea's brand-power ranking 19 years in a row"
+   "fact": "It has topped Korea's brand-power ranking 19 years in a row",
+   "calc": "per 100 ml: 240 ml"
   },
   {
    "id": "sugar-v3-16",
    "label": "Milkis",
    "detail": "250 ml can of fizzy milk soda, Korea",
-   "value": 30,
+   "value": 12.0,
    "known": 3,
    "kr": {
     "in": 3,
@@ -350,7 +354,7 @@
     "id": 3
    },
    "source": "https://fdc.nal.usda.gov/food-details/2086209/nutrients",
-   "calc": "US label of the Lotte Chilsung can",
+   "calc": "US label of the Lotte Chilsung can; per 100 ml: 250 ml",
    "fact": "Lotte launched it in 1989",
    "factSource": "https://en.wikipedia.org/wiki/Milkis"
   },
@@ -358,7 +362,7 @@
    "id": "sugar-v3-17",
    "label": "Thums Up",
    "detail": "300 ml can of India's strong cola",
-   "value": 31.2,
+   "value": 10.4,
    "known": 3,
    "kr": {
     "in": 1,
@@ -372,7 +376,7 @@
     "id": 3
    },
    "source": "https://www.coca-cola.com/in/en/brands/thums-up/products-thums-up",
-   "calc": "10.4 g per 100 ml x 300 ml",
+   "calc": "10.4 g per 100 ml x 300 ml; per 100 ml: label per 100 ml",
    "fact": "It was created in 1977, after Coca-Cola left India",
    "factSource": "https://en.wikipedia.org/wiki/Thums_Up"
   },
@@ -380,7 +384,7 @@
    "id": "sugar-v3-18",
    "label": "Starbucks Caramel Macchiato",
    "detail": "Grande, 16 fl oz, hot",
-   "value": 33,
+   "value": 7.0,
    "known": 1,
    "kr": {
     "in": 1,
@@ -394,14 +398,14 @@
     "id": 1
    },
    "source": "https://www.starbucks.com/apiproxy/v1/ordering/413/hot",
-   "calc": "US menu",
-   "fact": "A Short has 15 g of sugar, a Venti 42 g"
+   "calc": "US menu; per 100 ml: 16 fl oz",
+   "fact": "Per serving: 33 g"
   },
   {
    "id": "sugar-v3-19",
    "label": "Gatorade Fruit Punch",
    "detail": "591 ml (20 fl oz) bottle, US",
-   "value": 34,
+   "value": 5.8,
    "known": 1,
    "kr": {
     "in": 2,
@@ -416,13 +420,14 @@
    },
    "source": "https://fdc.nal.usda.gov/food-details/2523810/nutrients",
    "fact": "Scientists invented it in 1965 for Florida's football team",
-   "factSource": "https://en.wikipedia.org/wiki/Gatorade"
+   "factSource": "https://en.wikipedia.org/wiki/Gatorade",
+   "calc": "per 100 ml: 591 ml"
   },
   {
    "id": "sugar-v3-20",
    "label": "Calpis Soda",
    "detail": "335 ml can of fizzy cultured milk, Japan",
-   "value": 34.2,
+   "value": 10.2,
    "known": 2,
    "kr": {
     "in": 3,
@@ -436,7 +441,7 @@
     "id": 2
    },
    "source": "https://fdc.nal.usda.gov/food-details/1910501/nutrients",
-   "calc": "US label (Calpico Soda)",
+   "calc": "US label (Calpico Soda); per 100 ml: 335 ml",
    "fact": "It's sold as Calpico in North America",
    "factSource": "https://en.wikipedia.org/wiki/Calpis"
   },
@@ -444,7 +449,7 @@
    "id": "sugar-v3-21",
    "label": "Tropicana orange juice",
    "detail": "355 ml (12 fl oz) bottle, US",
-   "value": 34.6,
+   "value": 9.7,
    "known": 1,
    "kr": {
     "in": 1,
@@ -459,13 +464,14 @@
    },
    "source": "https://fdc.nal.usda.gov/food-details/1460136/nutrients",
    "fact": "None of it is added: all that sugar comes from the oranges",
-   "factSource": "https://www.tropicana.com/products/original/"
+   "factSource": "https://www.tropicana.com/products/original/",
+   "calc": "per 100 ml: 355 ml"
   },
   {
    "id": "sugar-v3-22",
    "label": "Coca-Cola can",
    "detail": "330 ml can, the same recipe in India and the UK",
-   "value": 35,
+   "value": 10.6,
    "known": 1,
    "kr": {
     "in": 1,
@@ -479,7 +485,7 @@
     "id": 1
    },
    "source": "https://coca-cola.com/in/en/brands/coca-cola/products-coca-cola",
-   "calc": "10.6 g per 100 ml x 330 ml",
+   "calc": "10.6 g per 100 ml x 330 ml; per 100 ml: label per 100 ml",
    "fact": "Australia's Coca-Cola has the same 10.6 g per 100 ml",
    "factSource": "https://www.coca-cola.com/au/en/brands/coca-cola/products"
   },
@@ -487,7 +493,7 @@
    "id": "sugar-v3-23",
    "label": "7UP (US)",
    "detail": "355 ml (12 fl oz) can, as sold in the US",
-   "value": 37,
+   "value": 10.4,
    "known": 1,
    "kr": {
     "in": 1,
@@ -501,7 +507,7 @@
     "id": 1
    },
    "source": "https://fdc.nal.usda.gov/food-details/2109524/nutrients",
-   "calc": "25 g per 240 ml x 355 ml",
+   "calc": "25 g per 240 ml x 355 ml; per 100 ml: x x 355 ml",
    "fact": "Early 7UP contained lithium, a mood-calming drug",
    "factSource": "https://en.wikipedia.org/wiki/7_Up"
   },
@@ -509,7 +515,7 @@
    "id": "sugar-v3-24",
    "label": "Kirks Pasito",
    "detail": "375 ml can of passionfruit soda, Australia",
-   "value": 37.5,
+   "value": 10.0,
    "known": 3,
    "kr": {
     "in": 3,
@@ -523,14 +529,14 @@
     "id": 3
    },
    "source": "https://www.coca-cola.com/au/en/brands/kirks/products/kirks",
-   "calc": "10.0 g per 100 ml x 375 ml",
+   "calc": "10.0 g per 100 ml x 375 ml; per 100 ml: label per 100 ml",
    "fact": "It has just 0.5% passionfruit juice"
   },
   {
    "id": "sugar-v3-25",
    "label": "Dr Pepper (US)",
    "detail": "355 ml (12 fl oz) can, as sold in the US",
-   "value": 39,
+   "value": 11.0,
    "known": 1,
    "kr": {
     "in": 2,
@@ -545,13 +551,14 @@
    },
    "source": "https://fdc.nal.usda.gov/food-details/2571093/nutrients",
    "fact": "UK Dr Pepper has under 40% of this sugar per 100 ml",
-   "factSource": "https://www.coca-cola.com/gb/en/brands/dr-pepper"
+   "factSource": "https://www.coca-cola.com/gb/en/brands/dr-pepper",
+   "calc": "per 100 ml: 355 ml"
   },
   {
    "id": "sugar-v3-26",
    "label": "Bundaberg Ginger Beer",
    "detail": "375 ml glass bottle, Australia",
-   "value": 39.8,
+   "value": 10.6,
    "known": 3,
    "kr": {
     "in": 3,
@@ -565,13 +572,14 @@
     "id": 3
    },
    "source": "https://www.bundaberg.com/brew/ginger-beer/",
-   "fact": "It's brewed over three days to a family recipe"
+   "fact": "It's brewed over three days to a family recipe",
+   "calc": "per 100 ml: 375 ml"
   },
   {
    "id": "sugar-v3-28",
    "label": "Pepsi (US)",
    "detail": "355 ml (12 fl oz) can, as sold in the US",
-   "value": 41.2,
+   "value": 11.6,
    "known": 1,
    "kr": {
     "in": 1,
@@ -586,13 +594,14 @@
    },
    "source": "https://fdc.nal.usda.gov/food-details/2653655/nutrients",
    "fact": "It began in 1893 as Brad's Drink",
-   "factSource": "https://en.wikipedia.org/wiki/Pepsi"
+   "factSource": "https://en.wikipedia.org/wiki/Pepsi",
+   "calc": "per 100 ml: 355 ml"
   },
   {
    "id": "sugar-v3-29",
    "label": "Jarritos Mango",
    "detail": "370 ml glass bottle of Mexican soda",
-   "value": 43.3,
+   "value": 11.7,
    "known": 2,
    "kr": {
     "in": 3,
@@ -606,7 +615,7 @@
     "id": 3
    },
    "source": "https://fdc.nal.usda.gov/food-details/2289474/nutrients",
-   "calc": "28.1 g per 240 ml x 370 ml",
+   "calc": "28.1 g per 240 ml x 370 ml; per 100 ml: x x 370 ml",
    "fact": "Mexico has had Jarritos since 1950",
    "factSource": "https://www.jarritos.com/"
   },
@@ -614,7 +623,7 @@
    "id": "sugar-v3-30",
    "label": "AriZona Green Tea",
    "detail": "22 fl oz (650 ml) big can, US",
-   "value": 43.4,
+   "value": 6.7,
    "known": 2,
    "kr": {
     "in": 3,
@@ -628,7 +637,7 @@
     "id": 3
    },
    "source": "https://fdc.nal.usda.gov/food-details/2042392/nutrients",
-   "calc": "16 g per 240 ml x 650 ml",
+   "calc": "16 g per 240 ml x 650 ml; per 100 ml: x x 650 ml",
    "fact": "The price printed on the can has stayed at 99 cents",
    "factSource": "https://en.wikipedia.org/wiki/AriZona_Beverage_Company"
   },
@@ -636,7 +645,7 @@
    "id": "sugar-v3-31",
    "label": "Starbucks White Chocolate Mocha",
    "detail": "Grande, 16 fl oz, hot",
-   "value": 46,
+   "value": 9.7,
    "known": 2,
    "kr": {
     "in": 2,
@@ -650,15 +659,15 @@
     "id": 2
    },
    "source": "https://www.starbucks.com/apiproxy/v1/ordering/420/hot",
-   "calc": "US menu",
-   "fact": "The iced Grande has 4 g less sugar",
+   "calc": "US menu; per 100 ml: 16 fl oz",
+   "fact": "Per serving: 46 g",
    "factSource": "https://www.starbucks.com/apiproxy/v1/ordering/420/iced"
   },
   {
    "id": "sugar-v3-32",
    "label": "Pumpkin Spice Latte",
    "detail": "Starbucks Grande, 16 fl oz, an autumn special",
-   "value": 50,
+   "value": 10.6,
    "known": 1,
    "kr": {
     "in": 2,
@@ -672,7 +681,7 @@
     "id": 2
    },
    "source": "https://www.starbucks.com/apiproxy/v1/ordering/418/hot",
-   "calc": "US menu",
+   "calc": "US menu; per 100 ml: 16 fl oz",
    "fact": "It had no real pumpkin in it until 2015",
    "factSource": "https://en.wikipedia.org/wiki/Pumpkin_Spice_Latte"
   },
@@ -680,7 +689,7 @@
    "id": "sugar-v3-33",
    "label": "Minute Maid Pulpy Orange",
    "detail": "400 ml bottle with orange bits, India",
-   "value": 50.8,
+   "value": 12.7,
    "known": 3,
    "kr": {
     "in": 1,
@@ -694,14 +703,14 @@
     "id": 2
    },
    "source": "https://www.coca-cola.com/in/en/brands/minute-maid",
-   "calc": "12.7 g per 100 ml x 400 ml",
+   "calc": "12.7 g per 100 ml x 400 ml; per 100 ml: label per 100 ml",
    "fact": "Most of it is added: 11.5 g in every 12.7 g"
   },
   {
    "id": "sugar-v3-34",
    "label": "Inca Kola",
    "detail": "500 ml bottle of Peru's golden soda",
-   "value": 52.5,
+   "value": 10.5,
    "known": 3,
    "kr": {
     "in": 3,
@@ -715,7 +724,7 @@
     "id": 3
    },
    "source": "https://www.coca-cola.com/pe/es/brands/inca-kola/productos",
-   "calc": "21 g per 200 ml x 500 ml",
+   "calc": "21 g per 200 ml x 500 ml; per 100 ml: x x 500 ml",
    "fact": "Peruvians have been drinking it since 1935",
    "factSource": "https://en.wikipedia.org/wiki/Inca_Kola"
   },
@@ -723,7 +732,7 @@
    "id": "sugar-v3-36",
    "label": "Monster Energy",
    "detail": "500 ml can of the original green",
-   "value": 56,
+   "value": 11.2,
    "known": 1,
    "kr": {
     "in": 1,
@@ -737,7 +746,7 @@
     "id": 1
    },
    "source": "https://fdc.nal.usda.gov/food-details/2050672/nutrients",
-   "calc": "26.9 g per 240 ml x 500 ml, US label",
+   "calc": "26.9 g per 240 ml x 500 ml, US label; per 100 ml: x x 500 ml",
    "fact": "Monster first went on sale in April 2002",
    "factSource": "https://en.wikipedia.org/wiki/Monster_Energy"
   },
@@ -745,7 +754,7 @@
    "id": "sugar-v3-38",
    "label": "Mountain Dew (US)",
    "detail": "16 fl oz (473 ml) bottle, US",
-   "value": 62,
+   "value": 13.1,
    "known": 1,
    "kr": {
     "in": 1,
@@ -760,13 +769,14 @@
    },
    "source": "https://fdc.nal.usda.gov/food-details/2653663/nutrients",
    "fact": "It was first made in the 1940s to mix with whisky",
-   "factSource": "https://en.wikipedia.org/wiki/Mountain_Dew"
+   "factSource": "https://en.wikipedia.org/wiki/Mountain_Dew",
+   "calc": "per 100 ml: 473 ml"
   },
   {
    "id": "sugar-v3-39",
    "label": "Limca",
    "detail": "600 ml bottle of India's lemon soda",
-   "value": 64.2,
+   "value": 10.7,
    "known": 3,
    "kr": {
     "in": 1,
@@ -780,7 +790,7 @@
     "id": 3
    },
    "source": "https://www.coca-cola.com/in/en/brands/limca",
-   "calc": "10.7 g per 100 ml x 600 ml",
+   "calc": "10.7 g per 100 ml x 600 ml; per 100 ml: label per 100 ml",
    "fact": "It gave its name to India's Limca Book of Records",
    "factSource": "https://en.wikipedia.org/wiki/Limca"
   },
@@ -788,7 +798,7 @@
    "id": "sugar-v3-41",
    "label": "Venti Caramel Frappuccino",
    "detail": "Starbucks Venti, 24 fl oz iced cup",
-   "value": 72,
+   "value": 10.1,
    "known": 2,
    "kr": {
     "in": 2,
@@ -802,7 +812,7 @@
     "id": 2
    },
    "source": "https://www.starbucks.com/apiproxy/v1/ordering/424/iced",
-   "calc": "US menu",
+   "calc": "US menu; per 100 ml: 24 fl oz",
    "fact": "An iced Venti holds 24 fl oz, more than a hot Venti",
    "factSource": "https://www.starbucks.com/apiproxy/v1/ordering/407/hot"
   },
@@ -810,7 +820,7 @@
    "id": "sugar-v3-42",
    "label": "Maaza",
    "detail": "600 ml bottle of mango drink, India",
-   "value": 89.4,
+   "value": 14.9,
    "known": 3,
    "kr": {
     "in": 1,
@@ -824,7 +834,7 @@
     "id": 3
    },
    "source": "https://www.coca-cola.com/in/en/brands/maaza",
-   "calc": "14.9 g per 100 ml x 600 ml",
+   "calc": "14.9 g per 100 ml x 600 ml; per 100 ml: label per 100 ml",
    "fact": "Parle launched it in 1976; Coca-Cola bought it in 1993",
    "factSource": "https://en.wikipedia.org/wiki/Maaza"
   },
@@ -832,7 +842,7 @@
    "id": "sugar-v3-43",
    "label": "Irn-Bru",
    "detail": "330 ml can of Scotland's orange soda",
-   "value": 14.9,
+   "value": 4.5,
    "known": 3,
    "kr": {
     "in": 3,
@@ -846,7 +856,7 @@
     "id": 3
    },
    "source": "https://irn-bru.co.uk/products/irn-bru",
-   "calc": "4.5 g per 100 ml x 330 ml",
+   "calc": "4.5 g per 100 ml x 330 ml; per 100 ml: label per 100 ml",
    "fact": "Its secret recipe includes a tiny amount of iron",
    "factSource": "https://irn-bru.co.uk/pages/faqs"
   },
@@ -854,7 +864,7 @@
    "id": "sugar-v3-44",
    "label": "Almdudler",
    "detail": "350 ml glass bottle of Austrian herbal soda",
-   "value": 27.7,
+   "value": 7.9,
    "known": 3,
    "kr": {
     "in": 3,
@@ -868,7 +878,7 @@
     "id": 3
    },
    "source": "https://almdudler.com/at/almdudler-das-original",
-   "calc": "7.9 g per 100 ml x 350 ml",
+   "calc": "7.9 g per 100 ml x 350 ml; per 100 ml: label per 100 ml",
    "fact": "Its name comes from an Austrian word for yodelling in the Alps",
    "factSource": "https://en.wikipedia.org/wiki/Almdudler"
   },
@@ -876,7 +886,7 @@
    "id": "sugar-v3-46",
    "label": "Orangina",
    "detail": "330 ml can of French orange soda, US label",
-   "value": 32,
+   "value": 9.7,
    "known": 2,
    "kr": {
     "in": 3,
@@ -891,13 +901,14 @@
    },
    "source": "https://fdc.nal.usda.gov/food-details/2159676/nutrients",
    "fact": "A Spanish pharmacist first made it as Naranjina in the 1930s",
-   "factSource": "https://en.wikipedia.org/wiki/Orangina"
+   "factSource": "https://en.wikipedia.org/wiki/Orangina",
+   "calc": "per 100 ml: 330 ml"
   },
   {
    "id": "sugar-v3-47",
    "label": "Frooti",
    "detail": "200 ml pack of India's mango drink",
-   "value": 32,
+   "value": 16.0,
    "known": 3,
    "kr": {
     "in": 1,
@@ -911,7 +922,7 @@
     "id": 3
    },
    "source": "https://fdc.nal.usda.gov/food-details/465661/nutrients",
-   "calc": "US label of Parle's 200 ml pack, 2019",
+   "calc": "US label of Parle's 200 ml pack, 2019; per 100 ml: 200 ml",
    "fact": "Parle Agro launched it in 1985",
    "factSource": "https://en.wikipedia.org/wiki/Frooti"
   },
@@ -919,7 +930,7 @@
    "id": "sugar-v3-48",
    "label": "Guaraná Antarctica",
    "detail": "350 ml can of Brazil's best-known guaraná soda",
-   "value": 36.1,
+   "value": 10.3,
    "known": 3,
    "kr": {
     "in": 3,
@@ -933,7 +944,7 @@
     "id": 3
    },
    "source": "https://fdc.nal.usda.gov/food-details/1912545/nutrients",
-   "calc": "US label of the Brazilian can",
+   "calc": "US label of the Brazilian can; per 100 ml: 350 ml",
    "fact": "Ambev's guaraná soda has been sold since 1921",
    "factSource": "https://en.wikipedia.org/wiki/Guaran%C3%A1_Antarctica"
   },
@@ -941,7 +952,7 @@
    "id": "sugar-v3-49",
    "label": "McDonald's large Coca-Cola",
    "detail": "544 ml fountain cup, McDonald's India",
-   "value": 54.3,
+   "value": 10.0,
    "known": 1,
    "kr": {
     "in": 1,
@@ -955,14 +966,15 @@
     "id": 1
    },
    "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "fact": "A small cup at McDonald's India has 27 g",
-   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
+   "fact": "Per serving: 54 g",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "per 100 ml: 544 ml"
   },
   {
    "id": "sugar-v3-50",
    "label": "McCafé Mocha Frappe",
    "detail": "Large 14 oz iced coffee, McDonald's India",
-   "value": 48.5,
+   "value": 11.7,
    "known": 2,
    "kr": {
     "in": 1,
@@ -976,14 +988,15 @@
     "id": 2
    },
    "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "fact": "Its 10 oz size has 43.6 g",
-   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
+   "fact": "Per serving: 49 g",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "per 100 ml: 14 oz"
   },
   {
    "id": "sugar-v3-51",
    "label": "McCafé American Mud Pie Shake",
    "detail": "Large 14 oz chocolate shake, McDonald's India",
-   "value": 74.7,
+   "value": 18.0,
    "known": 3,
    "kr": {
     "in": 1,
@@ -997,14 +1010,15 @@
     "id": 3
    },
    "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "fact": "About 48 g of it is added sugar",
-   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
+   "fact": "Per serving: 75 g",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "per 100 ml: 14 oz"
   },
   {
    "id": "sugar-v3-52",
    "label": "McCafé KitKat Frappe",
    "detail": "Iced KitKat coffee shake, McDonald's India",
-   "value": 57.4,
+   "value": 18.3,
    "known": 2,
    "kr": {
     "in": 1,
@@ -1018,14 +1032,15 @@
     "id": 2
    },
    "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "fact": "About 32 g of it is added sugar",
-   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
+   "fact": "Per serving: 57 g",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "per 100 ml: size 314 ml: McDonald's India nutrition chart (Apr 2024): KitKat Frappe serving 314 ml, sugars 57.35 g."
   },
   {
    "id": "sugar-v3-53",
    "label": "McDonald's strawberry shake",
    "detail": "Large 14 oz shake, McDonald's India",
-   "value": 55.4,
+   "value": 13.4,
    "known": 1,
    "kr": {
     "in": 1,
@@ -1039,14 +1054,15 @@
     "id": 1
    },
    "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "fact": "The 10 oz size has 37.4 g",
-   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
+   "fact": "Per serving: 55 g",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "per 100 ml: 14 oz"
   },
   {
    "id": "sugar-v3-54",
    "label": "McCafé hot chocolate",
    "detail": "Regular 259 ml cup, McDonald's India",
-   "value": 39.2,
+   "value": 15.1,
    "known": 1,
    "kr": {
     "in": 1,
@@ -1060,14 +1076,15 @@
     "id": 1
    },
    "source": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
-   "fact": "Of that, about 21 g is added sugar; the rest comes from the milk",
-   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf"
+   "fact": "Per serving: 39 g",
+   "factSource": "https://www.mcdonaldsindia.com/pdf/2024/nutrition-information.pdf",
+   "calc": "per 100 ml: 259 ml"
   },
   {
    "id": "sugar-v3-55",
    "label": "Oasis Summer Fruits",
    "detail": "500 ml bottle of fruit drink, UK",
-   "value": 20,
+   "value": 4.0,
    "known": 3,
    "kr": {
     "in": 3,
@@ -1081,14 +1098,14 @@
     "id": 3
    },
    "source": "https://www.coca-cola.com/gb/en/brands/oasis",
-   "calc": "4 g per 100 ml x 500 ml",
+   "calc": "4 g per 100 ml x 500 ml; per 100 ml: label per 100 ml",
    "fact": "It calls itself the UK's number one juice drink on the go"
   },
   {
    "id": "sugar-v3-r28-1",
    "label": "Starbucks Chai Tea Latte",
    "detail": "Venti, 20 fl oz, hot",
-   "value": 42,
+   "value": 7.1,
    "known": 1,
    "kr": {
     "in": 2,
@@ -1102,7 +1119,7 @@
     "id": 1
    },
    "source": "https://www.starbucks.com/apiproxy/v1/ordering/466/hot",
-   "calc": "US menu",
+   "calc": "US menu; per 100 ml: 20 fl oz",
    "fact": "Its black tea is infused with cinnamon and clove",
    "factSource": "https://www.starbucks.com/apiproxy/v1/ordering/466/hot"
   },
@@ -1110,7 +1127,7 @@
    "id": "sugar-v3-r28-2",
    "label": "Costa hot chocolate",
    "detail": "Medium, made with semi-skimmed milk, Costa UK",
-   "value": 31,
+   "value": 10.4,
    "known": 2,
    "kr": {
     "in": 2,
@@ -1124,7 +1141,7 @@
     "id": 2
    },
    "source": "https://cdn.sanity.io/files/w82rk2si/production/bac185d5ca1da2511f7e2b0f61918084e7b1d216.pdf",
-   "calc": "Per 297 ml medium portion, Costa UK guide",
+   "calc": "Per 297 ml medium portion, Costa UK guide; per 100 ml: 297 ml",
    "fact": "Brothers Bruno and Sergio Costa founded Costa in London in 1971",
    "factSource": "https://en.wikipedia.org/wiki/Costa_Coffee"
   },
@@ -1132,7 +1149,7 @@
    "id": "sugar-v3-r28-3",
    "label": "Powerade Mountain Blast",
    "detail": "600 ml bottle of blue sports drink, Australia",
-   "value": 34.8,
+   "value": 5.8,
    "known": 2,
    "kr": {
     "in": 3,
@@ -1146,7 +1163,7 @@
     "id": 3
    },
    "source": "https://www.coca-cola.com/au/en/brands/powerade/products/powerade",
-   "calc": "5.8 g per 100 ml x 600 ml",
+   "calc": "5.8 g per 100 ml x 600 ml; per 100 ml: label per 100 ml",
    "fact": "Coca-Cola first released Powerade in 1988",
    "factSource": "https://en.wikipedia.org/wiki/Powerade"
   },
@@ -1154,7 +1171,7 @@
    "id": "sugar-v3-r28-4",
    "label": "Ocean Spray Cranberry",
    "detail": "15.2 fl oz (450 ml) bottle of juice drink, US",
-   "value": 52.9,
+   "value": 11.8,
    "known": 2,
    "kr": {
     "in": 3,
@@ -1168,7 +1185,7 @@
     "id": 3
    },
    "source": "https://fdc.nal.usda.gov/food-details/1459309/nutrients",
-   "calc": "US label of the single 15.2 fl oz bottle",
+   "calc": "US label of the single 15.2 fl oz bottle; per 100 ml: 450 ml",
    "fact": "Ocean Spray is a cooperative owned by cranberry growers",
    "factSource": "https://en.wikipedia.org/wiki/Ocean_Spray_(cooperative)"
   },
@@ -1176,7 +1193,7 @@
    "id": "sugar-v3-r28-5",
    "label": "Fuze Tea Lemon",
    "detail": "Black tea with lemon and lemongrass, 400 ml, Germany",
-   "value": 28.4,
+   "value": 7.1,
    "known": 2,
    "kr": {
     "in": 3,
@@ -1190,7 +1207,7 @@
     "id": 3
    },
    "source": "https://www.coca-cola.com/de/de/brands/fuze-tea",
-   "calc": "7.1 g per 100 ml x 400 ml",
+   "calc": "7.1 g per 100 ml x 400 ml; per 100 ml: label per 100 ml",
    "fact": "Its German recipe is 92% brewed black tea",
    "factSource": "https://www.coca-cola.com/de/de/brands/fuze-tea"
   },
@@ -1198,7 +1215,7 @@
    "id": "sugar-v3-r28-6",
    "label": "A&W Root Beer",
    "detail": "16.9 fl oz (500 ml) bottle, US",
-   "value": 61,
+   "value": 12.2,
    "known": 2,
    "kr": {
     "in": 3,
@@ -1212,7 +1229,7 @@
     "id": 2
    },
    "source": "https://fdc.nal.usda.gov/food-details/2571090/nutrients",
-   "calc": "US label of the 16.9 fl oz bottle",
+   "calc": "US label of the 16.9 fl oz bottle; per 100 ml: 500 ml",
    "fact": "Roy Allen first sold it at a roadside stand in Lodi, California",
    "factSource": "https://en.wikipedia.org/wiki/A%26W_Root_Beer"
   },
@@ -1220,7 +1237,7 @@
    "id": "sugar-v3-r28-7",
    "label": "Sunkist Orange",
    "detail": "12 fl oz (355 ml) can of orange soda, US",
-   "value": 43,
+   "value": 12.1,
    "known": 2,
    "kr": {
     "in": 3,
@@ -1234,7 +1251,7 @@
     "id": 3
    },
    "source": "https://fdc.nal.usda.gov/food-details/2442918/nutrients",
-   "calc": "US label of the 12 fl oz can",
+   "calc": "US label of the 12 fl oz can; per 100 ml: 355 ml",
    "fact": "In 1980 it became the best-selling orange soda in the US",
    "factSource": "https://en.wikipedia.org/wiki/Sunkist_(soft_drink)"
   }

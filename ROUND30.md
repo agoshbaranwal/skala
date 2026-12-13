@@ -214,3 +214,46 @@ Release as usual: 13 languages + second read, full checks, deploy, live check, t
   live ALL GOOD. Still no photo (every candidate shows the brand or a person): Lacoste, Coca-Cola, Ryanair, UAE Team
   Emirates, WWE, NBA, Netflix, National Geographic, T-Series. LinkedIn: seven drafts (three rewritten, four new angles)
   in the launch pack doc.
+
+## 13 Dec 2026: his five notes on the main game (his picks: full colour, the spotlight tour, per 100 ml / 100 g)
+- **Mode colours darker (pick C, full colour):** on Play, a topic and All topics the page IS the way's colour (Rush
+  #0C8478, Quiz #5B3FD6, Rank #D63339) with white words; the chosen chip white with the colour in it. Cards, today's
+  game and the yellow box keep their own colours. Dark theme unchanged. (src/play.css)
+- **First-open tour of the three ways (pick A, the spotlight):** every device sees it once after this deploy (key
+  coach:modes), after the Terms and the cookie card; the page dims, the real chips stay lit, each step chooses one way
+  (the page takes its colour) with a small moving example on real Height cards and one line in his words' spirit (no
+  "fast", no "bigger": "Two cards at a time. Pick the one that answers the question"; "10 timed questions. How many can
+  you get right?"; "Put the cards in order, one at a time. Three wrong and the game ends"). Skip, Esc, Got it;
+  Settings > How to play shows it again. Every test harness seeds coach:modes (sessionStorage noTour turns it on);
+  final.py dec13 tests it. (src/play.js modesTour)
+- **Difficulty (his "randomly easy in even hard and medium"):** Rush chose pairs by places apart in the list, never by
+  the numbers, so wide-spread categories gave obvious pairs: simulated over 113 categories, 56% of Medium and 64% of Hard
+  pairs were over 4x (Hard 2.2x) or 35 (15) years apart. Now Medium and Hard pairs come from a band of the numbers
+  (T._.band: Medium 1.3-3.5x / 5-30 years, Hard 1.05-1.8x / 1-12 years; temperatures by places): 0% in the same
+  simulation. The Quiz uses the same band (pairs, the four of top/which/order, the wrong numbers, Pick-n). Rank's
+  deal (engine.js nearLine, not today's game) passes over a tile far from its neighbours: Medium 2.0% -> 0.4%, Hard
+  5.1% -> 2.9% obvious (the rest: small less-familiar pools, kept so Hard still leads with less familiar cards; the closer tile never comes from past the level's familiarity, so Medium deals no obscure tile).
+- **Answers shown too briefly in games with no clock:** Rush with no clock holds a right answer's two numbers 1 s
+  (was 0.25 s); its third miss answers in the same sheet as the others, then "See how you did" (was 0.7 s to the
+  results); Rank's last wrong card stays in its true place 1.5 s before the results (was 0.4 s). Timed Rush unchanged.
+- **Amounts (pick B, per 100 ml / 100 g):** caffeine and sugar per 100 ml, calories per 100 g, each with a reference
+  in its basis line, short enough to show whole in a game's header ("Per 100 ml. Brewed coffee: about 40 mg", "Per 100 ml.
+  A teaspoon of sugar: 4 g", "Per 100 g. An apple: about 52 kcal") and in the questions ("Which has more sugar per 100
+  ml?", "How much caffeine in 100 ml?"). Every card's number divided by its serving (the card's own label or source; 40
+  serving sizes researched from the makers' guides, scratchpad sizes_found.json). Facts that compared whole servings
+  ("nearly twice the energy of a McAloo Tikki", "A Short has 15 g") now read "Per serving: 340 kcal" (22 cards, all
+  languages). Left out: solid foods from caffeine (two chocolate bars, tiramisu), drinks from calories (six), Pepsi from
+  caffeine (the same 10.3 mg as Coca-Cola), and seven calories cards whose weight isn't published or doesn't match its
+  figure (three Domino's India pizzas, PaNas 1, Ayam Krispy, Wendy's UK Baconator, Sukiya Mega). New, from makers' labels,
+  USDA or Brazil's TACO table: Espresso, Cappuccino, Fuze Iced Tea Lemon; Heinz Tomato Ketchup, Raffaello, Orbit,
+  Avocado, Olive oil, Meiji Bulgaria Yogurt, Feijoada, Tapioca with butter, Amul Butter, Heinz Beanz, Kimchi, Pecans
+  (caffeine 52 cards, calories 53, both fit for every level). 8 of them pictured (turned down by eye: brand packaging,
+  a painting for Raffaello, a tree for pecans, the Portuguese feijoada). Full sweep of the other 141 categories: none
+  mixes serving sizes (protein is already per 100 g, water per kg; prices and the rest are whole things).
+- **Tests brought up to date with the 4 Dec Play change (543d21c7):** two favourites (not three), "High score N" with no
+  name in the game, no shelf row for a new player; and with today's: the full-colour home, Settings > How to play opening
+  the tour, the new basis lines.
+- **Translations:** the 7 new lines, 3 basis lines and 3 questions in all 13 languages (no second read, his rule); and
+  "Next" fixed where it read as "your turn" (es Le toca, fr À son tour, it Di turno, de, pt, ru, tr, ko, zh): every use
+  is a Next button.
+- Budgets: rankup.js 175 KB gzipped, rankup.css 230 KB raw.

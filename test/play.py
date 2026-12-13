@@ -37,7 +37,7 @@ import cdp as _cdp
 _cdp.INIT_SCRIPT = "try { delete Document.prototype.startViewTransition; } catch (e) {}"
 # Round 30 (4 Dec 2026): the Terms of Use are accepted once (src/more.js termsAsk); every page these browsers open starts
 # with them accepted, unless the tab says noTerms (final.py round30_terms tests the sheet itself).
-TERMS_SEED = "; try { if (!sessionStorage.getItem('noTerms') && localStorage.getItem('rankup:rankup:terms') === null) localStorage.setItem('rankup:rankup:terms', '\"2026-12-04\"'); } catch (e) {}"
+TERMS_SEED = "; try { if (!sessionStorage.getItem('noTerms') && localStorage.getItem('rankup:rankup:terms') === null) localStorage.setItem('rankup:rankup:terms', '\"2026-12-04\"'); if (!sessionStorage.getItem('noTour') && localStorage.getItem('rankup:rankup:coach:modes') === null) localStorage.setItem('rankup:rankup:coach:modes', 'true'); } catch (e) {}"
 _cdp.INIT_SCRIPT += TERMS_SEED
 _cdp.TIMEZONE = "Asia/Kolkata"  # a phone in India (Bollywood pack, crore), whatever this machine's own time zone
 from websocket import WebSocketConnectionClosedException as WSClosed  # noqa: E402
@@ -390,7 +390,7 @@ CONTRAST_JS = """
     if (!own) continue;
     const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
     const cs = getComputedStyle(el); if (cs.visibility === 'hidden') continue;
-    if (el.closest('.ru-overlay, .ru-hints') === null && root.querySelector(':scope > .ru-overlay, :scope > .ru-hints')) continue;
+    if (el.closest('.ru-overlay, .ru-hints, .ru-tour') === null && root.querySelector(':scope > .ru-overlay, :scope > .ru-hints, :scope > .ru-tour')) continue;
     const fg = rgb(cs.color), behind = bgs(el); if (!behind) continue;
     const ratio = Math.min(...behind.map(b => { const L1 = lum(over(fg, b)), L2 = lum(b); return (Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05); }));
     const size = parseFloat(cs.fontSize), bold = parseInt(cs.fontWeight) >= 700;
@@ -860,9 +860,13 @@ def phone_pages():
         tap(c, "[data-act=theme]")
         # How to play and About open from here, with no game going.
         tap(c, "[data-act=rules]")
-        check("goes at the top" in c.eval("return (document.querySelector('.ru-hints-card')||{}).textContent || ''"), "How to play opens from Settings")
+        # 13 Dec 2026: How to play shows the tour of the three ways on Play (it replaced the old hints card there).
+        time.sleep(0.8)
+        check(c.eval("return !!document.querySelector('.ru-tour .ru-tourcard') && document.querySelector('.ru').dataset.state === 'home'"), "How to play opens from Settings (the tour of the three ways, on Play)")
         contrast(c, "rules from settings")
-        key(c, "Escape"); time.sleep(0.1)
+        key(c, "Escape"); time.sleep(0.3)
+        check(not c.eval("return !!document.querySelector('.ru-tour')"), "Escape closes the tour")
+        tap(c, "[data-act=settings]")
         tap(c, "[data-act=about]")
         about = c.eval("return (document.querySelector('.ru-about')||{}).textContent || ''")
         check("Wikipedia" in about and f"{len(SHOWN)} categories" in about and "report it" in about, f"About says where the numbers come from ({about[:60]!r})")
@@ -1661,13 +1665,18 @@ def worlds():
         for theme in ("light", "dark"):
             set_theme(c, theme); what = theme
             home_bg = c.eval("return getComputedStyle(document.querySelector('.ru')).backgroundColor")
-            check(home_bg == ("rgb(255, 255, 255)" if theme == "light" else "rgb(16, 16, 18)"), f"{what}: the home is {'white' if theme == 'light' else 'dark'} ({home_bg})")
+            # 13 Dec 2026 (his pick, full colour): in light, Play is the way's own colour (Rush teal by default); the other
+            # tabs stay white. Past the page's edges and the phone's top bar follow whichever page is showing.
+            check(home_bg == ("rgb(12, 132, 120)" if theme == "light" else "rgb(16, 16, 18)"), f"{what}: the home is {'the way colour' if theme == 'light' else 'dark'} ({home_bg})")
             check(c.eval("return getComputedStyle(document.documentElement).backgroundColor") == home_bg, f"{what}: the page past the edges matches the home")
+            check(c.eval("return document.querySelector('meta[name=theme-color]').content").lower() in ("#0c8478" if theme == "light" else "", c.eval(page_colour).lower()), f"{what}: the phone's top bar matches the home")
+            tab_bg = "rgb(255, 255, 255)" if theme == "light" else home_bg
             no_sideways(c, f"home {what}"); contrast(c, f"home {what}")
             shot(c, f"world-{theme}-home.png")
             for tab in ("learned", "friends", "you"):
                 c.eval(f"document.querySelector('.ru-tab[data-tab={tab}]').click(); return 1"); time.sleep(0.2)
-                check(c.eval("return getComputedStyle(document.querySelector('.ru')).backgroundColor") == home_bg, f"{what}: {tab} is on the same page colour")
+                check(c.eval("return getComputedStyle(document.querySelector('.ru')).backgroundColor") == tab_bg, f"{what}: {tab} is on the page colour ({'white' if theme == 'light' else 'dark'})")
+                check(c.eval("return getComputedStyle(document.documentElement).backgroundColor") == tab_bg, f"{what}: past the edges of {tab} too")
                 contrast(c, f"{tab} {what}")
             colour = c.eval(page_colour); seen[theme] = colour
             check(c.eval("return document.querySelector('meta[name=theme-color]').content") == colour, f"{what}: the phone's top bar is the page's colour")
