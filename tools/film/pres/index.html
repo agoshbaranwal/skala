@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(anton.woff2)}
+@font-face{font-family:Inter;src:url(inter.woff2);font-weight:100 900}
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#F4F4F2;font-family:Inter;color:#111114}
+#hd{position:absolute;left:60px;right:60px;top:72px;text-align:center}
+#t{font-family:Anton;text-transform:uppercase;font-size:96px;line-height:1;letter-spacing:.5px;white-space:nowrap}
+#s{font-size:36px;font-weight:600;color:#55555C;margin-top:18px;line-height:1.25}
+#ph{position:absolute;left:50%;top:330px;width:468px;height:985px;margin-left:-234px;border-radius:58px;background:#111114;padding:12px;box-sizing:border-box;box-shadow:0 40px 90px rgba(17,17,20,.22),0 8px 20px rgba(17,17,20,.12);transform-origin:50% 0}
+#cv{width:444px;height:961px;border-radius:47px;display:block;background:#fff}
+#mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px}
+#mid img{width:210px;height:210px;border-radius:48px;box-shadow:0 20px 50px rgba(83,74,245,.25)}
+#mt{font-family:Anton;text-transform:uppercase;font-size:150px;line-height:1;margin-top:40px}
+#ms{font-size:42px;font-weight:600;color:#55555C;margin-top:22px}
+#url{margin-top:44px;padding:22px 44px;border-radius:999px;background:#111114;color:#fff;font-weight:800;font-size:42px}
+</style></head><body>
+<div id="hd"><div id="t"></div><div id="s"></div></div>
+<div id="ph"><canvas id="cv" width="780" height="1688"></canvas></div>
+<div id="mid"><img src="icon.png"><div id="mt"></div><div id="ms"></div><div id="url">playskala.vercel.app</div></div>
+<script>
+// The story (his words approved on the storyboard, 13 Dec 2026). d = seconds on screen; clip = a recorded scene played at
+// real speed, still = one screen with a slow push-in, card = the name or the end.
+const S=[
+ {d:2.2,card:1,t:'Skala',s:'A trivia game about numbers'},
+ {d:2.6,still:'home',t:'Pick a topic',s:'Film, sports, music, food, the world and more'},
+ {d:4.6,clip:'rush',t:'Rush',s:'Two cards at a time. Pick the one that answers the question'},
+ {d:4.0,clip:'quiz',t:'Quiz',s:'10 timed questions. How many can you get right?'},
+ {d:4.4,clip:'rank',t:'Rank',s:'Put the cards in order. Three wrong and the game ends'},
+ {d:2.8,still:'answer',t:'Every answer, the real number',s:'and a fact to go with it',zoom:[1.0,1.04,0.92]},
+ {d:2.5,still:'today',t:'A new game every day',s:'The same cards for everyone'},
+ {d:2.5,still:'friends',t:'Play a friend',s:'Same cards. Beat their score.'},
+ {d:3.2,card:2,t:'Free. No sign-up.',s:'14 languages, on any phone or computer'}];
+const X=0.35; // the crossfade, seconds
+let at=0; for(const s of S){s.a=at; at+=s.d;} window.TOTAL=at;
+const M=window.MANIFEST; const IM={};
+function load(src){const i=new Image();i.src=src;return i.decode().then(()=>i);}
+window.READY=(async()=>{await document.fonts.load('96px Anton');await document.fonts.load('600 36px Inter');
+ for(const k of Object.keys(M.stills)) IM['s:'+k]=await load(M.stills[k]);
+ for(const k of Object.keys(M.clips)){IM['c:'+k]=[];for(const [tt,src] of M.clips[k]) IM['c:'+k].push([tt,await load(src)]);}
+ return 1;})();
+const cx=document.getElementById('cv').getContext('2d');
+const ease=(x)=>x<0?0:x>1?1:x*x*(3-2*x);
+function frameOf(s,lt){
+ if(s.clip){const f=IM['c:'+s.clip];let b=f[0][1];for(const [tt,im] of f){if(tt<=lt)b=im;else break;}return b;}
+ return IM['s:'+s.still];}
+function draw(s,lt,alpha){
+ const im=frameOf(s,lt); cx.globalAlpha=alpha;
+ let z=1,fy=0.5; if(s.zoom){z=s.zoom[0]+(s.zoom[1]-s.zoom[0])*ease((lt-0.5)/(s.d-1.1));fy=s.zoom[2];}
+ else if(s.still){z=1+0.03*(lt/s.d);}
+ const W=780,H=1688,w=W/z,h=H/z,sx=(W-w)/2,sy=Math.min(H-h,Math.max(0,fy*H-h*fy));
+ cx.drawImage(im,sx*im.naturalWidth/W,sy*im.naturalHeight/H,w*im.naturalWidth/W,h*im.naturalHeight/H,0,0,W,H); cx.globalAlpha=1;}
+const $=(i)=>document.getElementById(i);
+window.render=function(t){
+ let i=S.findIndex(s=>t<s.a+s.d); if(i<0)i=S.length-1; const s=S[i], lt=t-s.a;
+ const prev=i>0?S[i-1]:null, k=ease(lt/X); // 0 -> 1 over the crossfade into this scene
+ // words: the old line fades out and the new one in, a small rise
+ const word=(el,txt,o,dy)=>{if(el.textContent!==txt){el.textContent=txt;el.style.fontSize='96px';let f=96;while(el.scrollWidth>960&&f>50){f-=2;el.style.fontSize=f+'px';}}el.style.opacity=o;el.style.transform='translateY('+dy+'px)';};
+ const showCard=(c)=>{ $('mt').textContent=c.t; $('ms').textContent=c.s; $('url').style.display=c.card===2?'inline-block':'none'; $('mid').querySelector('img').style.width=$('mid').querySelector('img').style.height=(c.card===2?'170px':'210px'); $('mt').style.fontSize=c.card===2?'112px':'150px';};
+ const phoneVis=(x)=>!x.card;
+ let po, co;
+ if(s.card){ showCard(s); co=prev&&phoneVis(prev)?k:1; po=prev&&phoneVis(prev)?1-k:0;
+   $('hd').style.opacity=po; if(prev&&phoneVis(prev)){ $('t').textContent=prev.t; $('s').textContent=prev.s; draw(prev,lt+prev.d,1);} }
+ else { co=prev&&prev.card?1-k:0; if(prev&&prev.card) showCard(prev);
+   po=prev&&prev.card?k:1;
+   // the phone: crossfade the screens
+   if(prev&&!prev.card&&k<1){draw(prev,prev.d,1);draw(s,lt,k);} else draw(s,lt,1);
+   if(prev&&!prev.card&&lt<X){ const h=lt<X/2; word($('t'),h?prev.t:s.t,h?1-lt/(X/2):(lt-X/2)/(X/2),h?0:10*(1-(lt-X/2)/(X/2))); $('s').textContent=h?prev.s:s.s; $('s').style.opacity=$('t').style.opacity; $('s').style.transform=$('t').style.transform;}
+   else { word($('t'),s.t,1,0); $('s').textContent=s.s; $('s').style.opacity=1; $('s').style.transform='none'; }
+   $('hd').style.opacity=po; }
+ $('ph').style.opacity=po; $('ph').style.transform='translateY('+(40*(1-po))+'px)'; $('mid').style.opacity=co;
+ // the end card stays still: no motion in the last scene
+ return 1;};
+window.render(0);
+</script></body></html>

@@ -129,6 +129,7 @@
     const sig = f.sig || 3;
     switch (f.kind) {
       case "year":
+        v = Math.round(v); // a count-up passes through fractions; a year is always whole
         if (v < 0) return -v + " BC";
         if (v < 1000) return "AD " + v;
         return String(v);

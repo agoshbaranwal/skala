@@ -10,6 +10,7 @@ srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Q, dir
 c = Chrome(1080, 1350)
 try:
     c.resize(1080, 1350, dpr=1); c.goto("http://127.0.0.1:%d/index.html" % srv.server_address[1], settle=1.5)
+    c.eval("return window.READY || 1", timeout=300)  # a stage that preloads its pictures says when it is ready
     total = c.eval("return window.TOTAL"); n = int(total * 30); paths = []
     for i in range(n):
         c.eval("return window.render(%f)" % (i / 30))
