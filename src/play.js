@@ -121,16 +121,25 @@
   const CHIPS = ["rush", "real", "classic"];
   App.prototype.wayChips = function (redraw) {
     const now = this.way(), box = h("div", { class: "ru-waychips", role: "radiogroup", "aria-label": tx("How to play") });
-    const pickWay = (w) => { if (this.way() === w) return; this.st.set("way", w); this.tick(); buzz(6); (redraw || (() => this.home()))(); };
+    const pickWay = (w, ev) => { if (this.way() === w) return; this.st.set("way", w); this.tick(); buzz(6);
+      const go = () => (redraw || (() => this.home()))();
+      // 13 Dec 2026 (his ask, from Round 5): the new colour spreads from the tapped chip across the screen.
+      if (!document.startViewTransition || this.reduce) { go(); return; }
+      const t = ev && ev.currentTarget, r0 = t ? t.getBoundingClientRect() : null, x = r0 ? r0.left + r0.width / 2 : root.innerWidth / 2, y = r0 ? r0.top + r0.height / 2 : 120;
+      const doc = document.documentElement, end = () => doc.classList.remove("ru-wipe"); doc.classList.add("ru-wipe");
+      const vt = document.startViewTransition(go);
+      vt.ready.then(() => { const r = Math.hypot(Math.max(x, root.innerWidth - x), Math.max(y, root.innerHeight - y));
+        doc.animate({ clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + r + "px at " + x + "px " + y + "px)"] }, { duration: 520, easing: "cubic-bezier(.3,.6,.2,1)", pseudoElement: "::view-transition-new(root)" }); }).catch(() => {});
+      vt.finished.then(end, end); };
     const clockWords = () => (this.rushClock() === "inf" ? tx("{n} s", { n: "\u221E" }) : tx("{n} s", { n: 60 }));
     CHIPS.forEach((w) => {
       const on = w === now, name = w === "real" ? tx("Quiz") : w === "classic" ? tx("Rank") : tx("Rush");
-      if (w !== "rush") { box.append(h("button", { class: "ru-waychip", type: "button", role: "radio", "aria-checked": String(on), "data-way": w, onclick: () => pickWay(w) }, name)); return; }
+      if (w !== "rush") { box.append(h("button", { class: "ru-waychip", type: "button", role: "radio", "aria-checked": String(on), "data-way": w, onclick: (e) => pickWay(w, e) }, name)); return; }
       const menu = h("div", { class: "ru-clockmenu", role: "menu", hidden: true }, ["inf", "60"].map((v) => h("button", { type: "button", role: "menuitemradio", "aria-checked": String(this.rushClock() === v), "data-clock": v,
         onclick: (e) => { e.stopPropagation(); this.setRushClock(v); this.st.set("way", "rush"); this.tick(); buzz(6); (redraw || (() => this.home()))(); } }, v === "inf" ? tx("{n} s", { n: "\u221E" }) : tx("{n} s", { n: 60 }))));
       const shut = (e) => { if (!menu.hidden && !(e && menu.parentElement.contains(e.target))) { menu.hidden = true; document.removeEventListener("pointerdown", shut, true); } };
       box.append(h("div", { class: "ru-waychip split", role: "radio", "aria-checked": String(on), "data-way": "rush" },
-        h("button", { class: "main", type: "button", onclick: () => pickWay("rush") }, name),
+        h("button", { class: "main", type: "button", onclick: (e) => pickWay("rush", e) }, name),
         h("button", { class: "clk", type: "button", "aria-haspopup": "menu", "aria-label": tx("Clock: {x}", { x: clockWords() }), "data-act": "clock",
           onclick: (e) => { e.stopPropagation(); menu.hidden = !menu.hidden; if (!menu.hidden) setTimeout(() => document.addEventListener("pointerdown", shut, true)); } },
           h("span", { text: clockWords() }), icon("M6 9l6 6 6-6", 12, "currentColor", 3)),

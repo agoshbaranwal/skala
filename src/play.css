@@ -68,7 +68,7 @@
 .ru .ru-ccard .shade, .ru .ru-tcoll .shade, .ru .ru-tband2 .shade { position: absolute; inset: auto 0 0 0; height: 62%; background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .72)); pointer-events: none; }
 .ru .ru-ccard .nm { position: absolute; left: 8px; right: 8px; bottom: 7px; font-size: 14px; line-height: 16px; font-weight: 800; color: #FFFFFF; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; text-wrap: balance; }
 .ru .ru-ccard .badge { position: absolute; left: 6px; top: 6px; padding: 3px 7px; border-radius: 999px; background: #FFFFFF; color: #111114; font-size: 11px; line-height: 13px; font-weight: 800; border: 1.5px solid #111114; }
-.ru .ru-ccard .badge.new { background: #D63339; color: #FFFFFF; } /* white on it: 4.8:1 */
+.ru .ru-ccard .badge.new { background: #B5474B; color: #FFFFFF; } /* white on it: 4.8:1 */
 .ru .ru-ccard.fav > .go, .ru .ru-tcoll.fav > .go { border-color: #E5484D; box-shadow: 0 0 0 2px #E5484D; }
 
 /* The heart: a white button with an ink edge; filled red once it's on Play. */
@@ -172,8 +172,8 @@
 /* Round 30 after (his pick, "Mode look"): Rush teal, Quiz purple, Rank red. The page takes a light tint of the chosen
    way, the chosen chip and the best badges its colour, and one card under the chips says what the way is. */
 .ru { --way: #0C8478; }
-.ru[data-way="real"] { --way: #5B3FD6; }
-.ru[data-way="classic"] { --way: #D63339; }
+.ru[data-way="real"] { --way: #5A4A9E; }
+.ru[data-way="classic"] { --way: #B5474B; }
 /* 13 Dec 2026 (his pick, "Full colour": the tint was too light): the page is the way's own colour, the words on it white,
    the chosen chip white with the way's colour in it. Cards, today's game and the yellow box keep their own colours. */
 .ru:not([data-theme="dark"]):is([data-state="home"], [data-state="topic"], [data-state="topics"]) { background-color: var(--way); }

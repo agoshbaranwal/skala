@@ -234,7 +234,7 @@
 .ru .ru-rushbar .pips b[data-on="true"] { background: #12B76A; box-shadow: inset 0 -3px 0 #0B7A4B; animation: ru-cpop 0.2s both; }
 @keyframes ru-cpop { 0% { transform: scale(0.6); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
 .ru :is(.ru-plus, .ru-minus) { right: auto; left: 58px; top: -8px; padding: 2px 9px; border: 3px solid #FFFFFF; border-radius: 12px; background: #0F9A55; color: #FFFFFF; font-family: var(--ru-num); font-weight: 400; font-size: 20px; line-height: 24px; box-shadow: var(--k-stk); rotate: -8deg; }
-.ru .ru-minus { left: auto; right: 72px; background: #D63339; rotate: 6deg; }
+.ru .ru-minus { left: auto; right: 72px; background: #B5474B; rotate: 6deg; }
 
 /* A sticker: a verdict slapped over the question (3 in a row, New best). */
 .ru .ru-stk { position: absolute; z-index: 30; translate: -50% -50%; pointer-events: none; animation: ru-stk 1.15s both; }
@@ -401,10 +401,10 @@
 /* Lit panels: the tap locks in purple, then the right one glows green; a wrong one goes red and shakes. */
 .ru .ru-qzopt.lock { background: #5B3DF5; border-color: #111114; color: #FFFFFF; box-shadow: 0 4px 0 #111114, inset 0 -4px 0 #3F27C9, 0 0 0 6px rgba(91, 61, 245, 0.2); }
 .ru .ru-qzopt.win { background: #0F9A55; border-color: #111114; color: #FFFFFF; box-shadow: 0 4px 0 #111114, inset 0 -4px 0 #0B7A4B, inset 0 2px 0 #6EE0A8, 0 0 0 6px rgba(18, 183, 106, 0.22), 0 0 28px 4px rgba(18, 183, 106, 0.5); }
-.ru .ru-qzopt.lose { background: #D63339; border-color: #111114; color: #FFFFFF; box-shadow: 0 4px 0 #111114, inset 0 -4px 0 #B4232A; }
+.ru .ru-qzopt.lose { background: #B5474B; border-color: #111114; color: #FFFFFF; box-shadow: 0 4px 0 #111114, inset 0 -4px 0 #B4232A; }
 .ru .ru-qzsheet { margin-top: 16px; margin-bottom: 8px; }
 .ru .ru-qzsheet .hd { height: 52px; padding: 0 8px; border: 2.5px solid #111114; border-radius: 18px; background: #0F9A55; color: #FFFFFF; box-shadow: 0 4px 0 #111114, inset 0 -4px 0 #08663D, inset 0 2px 0 #5CD898; }
-.ru .ru-qzsheet .hd.no { background: #D63339; box-shadow: 0 4px 0 #111114, inset 0 -4px 0 #B4232A; }
+.ru .ru-qzsheet .hd.no { background: #B5474B; box-shadow: 0 4px 0 #111114, inset 0 -4px 0 #B4232A; }
 .ru .ru-qzsheet .hd b { color: #FFFFFF; font-family: var(--ru-poster); font-weight: var(--ru-poster-w); font-size: 24px; text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ru .ru-qzsheet .mk { width: 34px; height: 34px; border: 2.5px solid #FFFFFF; background-size: 18px; box-shadow: 0 0 0 1.5px #111114; animation: ru-cpop2 0.26s 0.2s var(--k-spring) both; }
 .ru .ru-qzsheet .hd.no .mk { background-color: #CF2F35; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); }
